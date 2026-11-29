@@ -15,12 +15,12 @@ recommended_origins:
   - Research
   - Aquatic
 recommended_factions:
-  - Auluran (Life-Shapers)
-  - Entari Combine (Botanists)
-  - Ascendancy
+  - Auluran Clans
+  - The Entari Combine
+  - The Ascendancy
 essential_skills:
   - Medicine
-  - Knowledge (Science \- Biology)
+  - Science
   - Knowledge (Nature)
   - Investigation
 signature_traits:
@@ -46,8 +46,19 @@ modifiers: []
 keywords: 'biologist, savant, rational, intellect, strategist, science, utility'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Auluran (Life-Shapers)
+  - Entari Combine (Botanists)
+recommended_species:
+  - Human (Base)
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Biologist
 
 

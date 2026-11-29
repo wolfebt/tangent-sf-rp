@@ -36,8 +36,11 @@ keywords: >-
 negative_keywords: >-
   heavy bludgeoning, loud demolition, blunt honesty, stationary turret, brute
   assault
+discipline_ids:
+  - metafocus-illusion
+area: area-single-target
+range: range-line-of-sight
 ---
-
 # ANALYZE ILLUSION Invocation
 
 ## Description & Ritual Details

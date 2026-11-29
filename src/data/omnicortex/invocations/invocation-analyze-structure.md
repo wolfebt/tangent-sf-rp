@@ -34,8 +34,11 @@ keywords: >-
   mutation, size alteration, molecular restructuring, petrification, anatomical
   morph, material transmutation
 negative_keywords: 'static purist, pure energy, unalterable dogma, ethereal incorporeal'
+discipline_ids:
+  - metafocus-matter
+area: area-single-target
+range: range-line-of-sight
 ---
-
 # ANALYZE STRUCTURE Invocation
 
 ## Description & Ritual Details

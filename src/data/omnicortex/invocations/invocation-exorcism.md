@@ -31,8 +31,11 @@ keywords: >-
   exorcism, entity banishment, spiritual purge, metaphysical severance, ethereal
   cleansing, unbind possession, alien entity eviction
 negative_keywords: 'demonic pact, void corruption, biological grafting, cybernetic override'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # EXORCISM Invocation
 
 ## Description & Ritual Details

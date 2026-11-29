@@ -12,12 +12,11 @@ society_skills:
   - Etiquette
   - Artisan (Any)
 archetypes:
-  - Aesthete
-  - Socialite
-  - Concierge
-  - Entertainer
-  - Artisan
-  - Security Officer
+  - The Socialite
+  - The Broker
+  - The Thespian
+  - The Maker
+  - The Security Officer
 traits:
   - trait-adaptability
   - trait-diplomacy
@@ -39,6 +38,10 @@ recommended_species:
   - Kongi
   - Skin (Infiltrator Synthetic)
   - Changeling (Doppelganger Hybrid)
+  - Impyrium Regi (Gen-E)
+  - Premian Human
+  - Qeric
+  - Shell (Transferred Organic)
 recommended_factions:
   - Space Tourism Faction Template
   - Incorporated Planetary Syndication (The Syndicate)
@@ -46,6 +49,8 @@ recommended_factions:
   - Dracon Dynasty
   - Corporate Faction Template
   - The Silvermoon Vanguard
+  - The Entari Combine
+  - Interstellar Diplomats Faction Template
 recommended_occupations:
   - Entertainer
   - Representative
@@ -71,8 +76,12 @@ costs:
   cp: 0
   bp: 0
 modifiers: []
+recommended_features:
+  - general-benefit-wealth
+  - general-benefit-status
+  - skill-silver-tongue
+  - general-contacts
 ---
-
 # 1.05.07. ORIGIN: LEISURE (+3 WS)
 
 * **Executive Summary:** Idyllic garden resorts, orbital casino rings, and aristocratic pleasure worlds (Almathea, Entari Prime).

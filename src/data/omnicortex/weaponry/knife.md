@@ -4,7 +4,7 @@ name: Knife
 category: weaponry
 damage: 1d6
 range: '- / 10ft'
-damage_type: Kinetic
+damage_type: damage-kinetic-slashing
 classification: Melee (Slashing)
 wielding: One-Handed
 costs:

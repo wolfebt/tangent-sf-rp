@@ -2,14 +2,14 @@
 id: endocrine-tuner
 name: Endocrine Tuner
 category: augmentations
-location: "Torso / Core"
+location: loc-torso
 nodes: 0
 cost: 160
 design_dc: 10
 craft_dc: 10
 description: Regulates mood and minor hormonal imbalances.
 stigma: None
-type: Fashionware
+type: aug_type-negligible
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Negligible
 keywords: 'endocrine tuner, augmentation, fashionware, negligible, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Torso / Core
+body_location: loc-torso
+augmentation_type_detail: Fashionware
+augmentation_type: aug_type-negligible
 ---
 Category: **3\. The Civilian Standard (Fashionware & Utilities)**
 

@@ -2,9 +2,9 @@
 id: pheromone-synthesizer
 name: Pheromone Synthesizer (Exocrine Graft)
 category: augmentations
-type: Bioware (Graft)
+type: aug_type-bioware
 subcategory: 'Biological: Utility & Sensory'
-location: Torso (Skin Glands)
+location: loc-subdermal
 tech_level: 4
 meta_level: 0
 craft_dc: 15
@@ -26,10 +26,14 @@ description: >-
   Exocrine glands spliced into sweat pores that secrete potent mood-altering
   pheromones.
 mechanic: >-
-  +2 Bonus to Diplomacy, Bluff, or Handler checks against biological
-  targets within 15ft. 5 Nodes, TL 4, CR 15 (640 Cr).
+  +2 Bonus to Diplomacy, Bluff, or Handler checks against biological targets
+  within 15ft. 5 Nodes, TL 4, CR 15 (640 Cr).
 keywords: 'pheromone synthesizer (exocrine graft), augmentation, bioware (graft), tl-4'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Torso (Skin Glands)
+body_location: loc-subdermal
+augmentation_type_detail: Bioware (Graft)
+augmentation_type: aug_type-bioware
 ---
 Category: **Biological: Utility & Sensory**
 

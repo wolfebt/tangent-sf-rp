@@ -15,9 +15,9 @@ recommended_origins:
   - Militaristic
   - Hostile
 recommended_factions:
-  - Syndicate (Liquidators)
-  - Dynasty (Royal Assassins)
-  - Outworlds
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Dracon Dynasty
+  - The Outworlds
 essential_skills:
   - Stealth
   - Acrobatics
@@ -44,8 +44,22 @@ modifiers: []
 keywords: 'silent blade, operative, artisan, adaptable, specialist, stealth, burst damage'
 negative_keywords: 'heavy-plating, blunt-assault, loud, clumsy'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Liquidators)
+  - Dynasty (Royal Assassins)
+recommended_species:
+  - Human (Base)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+recommended_features:
+  - skill-stealthy
+  - special-darksight
+  - general-quick
+  - special-acute-sense
+  - skill-self-sufficient
 ---
-
 # The Silent Blade
 
 

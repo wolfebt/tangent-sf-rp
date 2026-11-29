@@ -8,7 +8,7 @@ ammo: '40'
 description: >-
   Heavy magnetic-toroid cannon launching explosive 10ft-blast spheres of solar
   plasma.
-damage_type: Thermal (Pyro/Cryo)
+damage_type: damage-energy-pyro
 classification: Heavy (Energy)
 wielding: Two-Handed
 costs:

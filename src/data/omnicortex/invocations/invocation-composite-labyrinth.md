@@ -3,7 +3,9 @@ id: invocation-composite-labyrinth
 name: Spatial Labyrinth
 category: invocations
 invocation_type: Composite Invocation
-requisite_disciplines: Illusion + Dimension
+requisite_disciplines: &ref_0
+  - metafocus-illusion
+  - metafocus-dimension
 description: >-
   Bends local dimensions into an infinite, shifting sensory maze from which
   enemies cannot escape.
@@ -33,6 +35,9 @@ keywords: >-
   non-euclidean maze, spatial loop, mirror labyrinth, dimensional trap, endless
   hallway, reality puzzle, folded corridors
 negative_keywords: 'straight corridor, open plain, simple direct charge'
+discipline_ids: *ref_0
+area: area-single-target
+range: range-close
 ---
 # Spatial Labyrinth (Composite Invocation)
 

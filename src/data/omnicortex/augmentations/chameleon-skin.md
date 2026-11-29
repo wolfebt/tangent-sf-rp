@@ -2,14 +2,14 @@
 id: chameleon-skin
 name: Chameleon Skin
 category: augmentations
-location: "Full Body / Systemic"
+location: loc-systemic
 nodes: 4
 cost: 10240
 design_dc: 25
 craft_dc: 25
 description: Active camo-weave. +4 Stealth (Stationary).
 stigma: None
-type: Cybernetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Standard
 keywords: 'chameleon skin, augmentation, cybernetic, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Full Body / Systemic
+body_location: loc-systemic
+augmentation_type_detail: Cybernetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **8\. TL4 Enhanced Augmentations**
 

@@ -3,7 +3,7 @@ id: species-human-brae
 name: Brae Human
 title: Brae Human (Small Stature Variant)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -23,7 +23,7 @@ bonus_skills: 10
 bonus_skill_choices:
   - Acrobatics
   - Stealth
-  - Engineering
+  - Mechanic
   - Piloting
   - Legerdemain
 inherent_features: []
@@ -99,10 +99,12 @@ recommended_origins:
   - Spacer
   - Industrial
   - Urban
+  - Leisure
 recommended_occupations:
   - Builder
   - Merchant
   - Criminal
+  - Entertainer
 keywords: 'diminutive, generational-ship, conduit-crawler, compact-tinkerer, nimble'
 negative_keywords: 'heavy-combat, towering, brute-force'
 cp: 24
@@ -113,7 +115,6 @@ recommended_traits:
   - trait-longevity
   - trait-obfuscate
 ---
-
 # **1.03.Humans.Brae — Brae (Small-Statured Humans)**
 
 ## **Mechanical Summary Matrix**

@@ -1,11 +1,12 @@
 import React, { createContext, useContext, useState, useCallback, useEffect, useMemo } from 'react';
 import { db, auth } from '../../firebase';
-import { collectionGroup, query, where, getDocs, doc, setDoc } from 'firebase/firestore';
+import { collectionGroup, query, where, getDoc, getDocs, doc, setDoc } from 'firebase/firestore';
 import { useFolioIdentity, DEFAULT_CHARACTER } from './FolioIdentityContext';
 import { useFolioStats } from './FolioStatsContext';
 import { enrichItemWithModifiers } from '../../engines/tangentModifierEngine';
 import { createAttackFromWeapon, createArmorFromItem } from '../../utils/combatUtils';
 import { attachCreatorTag } from '../../utils/creatorUtils';
+import { sanitizeFirestoreData } from '../../utils/firestoreUtils';
 import { showToast } from '../ToastContext';
 
 export const DEFAULT_INVENTORY_FALLBACK = {
@@ -21,8 +22,9 @@ export const DEFAULT_INVENTORY_FALLBACK = {
   handleDeleteCompanion: () => {},
   handleToggleDeployCompanion: () => {},
   publicCatalog: [],
+  loadPublicPersonas: async () => [],
   togglePersonaVisibility: () => {},
-  clonePublicPersona: () => {}
+  clonePublicPersona: async () => null
 };
 
 export const FolioInventoryContext = globalThis.__TANGENT_FOLIO_INVENTORY_CONTEXT__ || (globalThis.__TANGENT_FOLIO_INVENTORY_CONTEXT__ = createContext(DEFAULT_INVENTORY_FALLBACK));
@@ -545,60 +547,133 @@ export const FolioInventorySliceProvider = ({ children }) => {
     if (user) {
       try {
         const docRef = doc(db, `users/${user.uid}/personas`, docId);
-        await setDoc(docRef, updated);
+        await setDoc(docRef, sanitizeFirestoreData(updated), { merge: true });
       } catch (err) {
         console.warn('Failed to update persona visibility in cloud:', err);
       }
     }
   }, [characterData, personaRoster, setCharacterData, setPersonaRoster]);
 
-  const clonePublicPersona = useCallback(() => {
-    const user = auth.currentUser;
-    const name = characterData['char-name'] || 'Cloned Operator';
-    const newDocId = `char_${Date.now()}`;
+  const loadPublicPersonas = useCallback(async () => {
+    if (!db) return [];
+    try {
+      const q = query(collectionGroup(db, 'personas'), where('isPublic', '==', true));
+      const snap = await getDocs(q);
+      const items = snap.docs.map(d => {
+        const data = d.data() || {};
+        const resolvedOwner = data.ownerUid || d.ref?.parent?.parent?.id || '';
+        return {
+          ...data,
+          'character-doc-id': d.id,
+          id: d.id,
+          ownerUid: resolvedOwner
+        };
+      });
+      setPublicCatalog(items);
+      return items;
+    } catch (e) {
+      // Silently tolerate offline or unauthenticated catalog reads
+      return [];
+    }
+  }, []);
+
+  const clonePublicPersona = useCallback(async (targetOrOwnerUid = null, maybeDocId = null) => {
+    const user = auth?.currentUser;
+    const isEvent = Boolean(
+      targetOrOwnerUid && (
+        typeof targetOrOwnerUid.preventDefault === 'function' ||
+        typeof targetOrOwnerUid.stopPropagation === 'function' ||
+        targetOrOwnerUid.nativeEvent !== undefined ||
+        targetOrOwnerUid.target !== undefined ||
+        targetOrOwnerUid._reactName !== undefined
+      )
+    );
+
+    let sourcePersona = null;
+    if (!targetOrOwnerUid || isEvent) {
+      sourcePersona = characterData;
+    } else if (typeof targetOrOwnerUid === 'object') {
+      sourcePersona = targetOrOwnerUid;
+    } else if (typeof targetOrOwnerUid === 'string') {
+      const first = targetOrOwnerUid.trim();
+      const second = typeof maybeDocId === 'string' ? maybeDocId.trim() : '';
+      if (second) {
+        sourcePersona =
+          publicCatalog.find(c => (c.ownerUid === first || !c.ownerUid) && (c['character-doc-id'] === second || c.id === second)) ||
+          publicCatalog.find(c => c['character-doc-id'] === second || c.id === second) ||
+          null;
+        if (!sourcePersona && db && first && first !== 'local') {
+          try {
+            const snap = await getDoc(doc(db, 'users', first, 'personas', second));
+            if (snap.exists()) {
+              sourcePersona = { ...snap.data(), 'character-doc-id': snap.id, id: snap.id, ownerUid: first };
+            }
+          } catch (err) {
+            console.warn('[FolioInventory] Failed to fetch public persona for cloning:', err);
+          }
+        }
+      } else {
+        sourcePersona = publicCatalog.find(c => c['character-doc-id'] === first || c.id === first) || null;
+      }
+    }
+
+    if (!sourcePersona || typeof sourcePersona !== 'object') {
+      showToast({ type: 'error', title: 'Clone Failed', message: 'Could not locate the selected public persona.' });
+      return null;
+    }
+
+    const name = sourcePersona['char-name'] || 'Cloned Operator';
+    const newDocId = `char_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
     const rawCloned = {
-      ...characterData,
+      ...DEFAULT_CHARACTER,
+      ...sourcePersona,
       'character-doc-id': newDocId,
+      id: newDocId,
       'char-name': `${name} (Copy)`,
       isPublic: false,
+      is_locked: false,
+      folio_phase: 'development',
+      locked_at: null,
+      inActiveGame: false,
       ownerUid: user ? user.uid : 'local',
       updatedAt: new Date().toISOString()
     };
     const cloned = attachCreatorTag(rawCloned, typeof window !== 'undefined' ? localStorage.getItem('userHandle') : '', user);
 
-    setCharacterData(cloned);
     if (setIsReadOnly) setIsReadOnly(false);
+    setCharacterData(cloned);
     if (setActiveTab) setActiveTab('identity');
 
     if (typeof window !== 'undefined' && window.history && window.history.replaceState) {
-      const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
-      window.history.replaceState({ path: cleanUrl }, '', cleanUrl);
+      const urlParams = new URLSearchParams(window.location.search || '');
+      if (urlParams.has('user') || urlParams.has('id')) {
+        urlParams.delete('user');
+        urlParams.delete('id');
+        urlParams.set('tab', 'identity');
+        urlParams.set('char', newDocId);
+        const nextSearch = urlParams.toString();
+        const cleanUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}`;
+        window.history.replaceState({ path: cleanUrl }, '', cleanUrl);
+      }
     }
 
     if (saveCurrentToRoster) {
-      saveCurrentToRoster(cloned);
+      await saveCurrentToRoster(cloned);
     }
     showToast({ type: 'success', text: `Successfully cloned "${name}" to your local operator roster.` });
-  }, [characterData, saveCurrentToRoster, setActiveTab, setCharacterData, setIsReadOnly]);
+    return cloned;
+  }, [characterData, publicCatalog, saveCurrentToRoster, setActiveTab, setCharacterData, setIsReadOnly]);
 
   // Load public catalog on mount
   useEffect(() => {
     let isMounted = true;
-    const loadPublic = async () => {
-      try {
-        const q = query(collectionGroup(db, 'personas'), where('isPublic', '==', true));
-        const snap = await getDocs(q);
-        if (isMounted) {
-          const items = snap.docs.map(d => ({ ...d.data(), 'character-doc-id': d.id }));
-          setPublicCatalog(items);
-        }
-      } catch (e) {
-        // Silently tolerate offline or unauthenticated catalog reads
+    loadPublicPersonas().then((items) => {
+      if (!isMounted && items) {
+        // Component unmounted before completion; no-op
       }
-    };
-    loadPublic();
+    });
     return () => { isMounted = false; };
-  }, []);
+  }, [loadPublicPersonas]);
 
   const value = useMemo(() => ({
     handleAddItem,
@@ -613,6 +688,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
     handleDeleteCompanion,
     handleToggleDeployCompanion,
     publicCatalog,
+    loadPublicPersonas,
     togglePersonaVisibility,
     clonePublicPersona
   }), [
@@ -627,6 +703,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
     handleDeleteCompanion,
     handleToggleDeployCompanion,
     publicCatalog,
+    loadPublicPersonas,
     togglePersonaVisibility,
     clonePublicPersona
   ]);

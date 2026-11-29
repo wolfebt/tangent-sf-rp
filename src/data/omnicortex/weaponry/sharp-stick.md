@@ -4,7 +4,7 @@ name: Sharp Stick
 category: weaponry
 damage: 1d4
 range: '-'
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Melee (Piercing)
 wielding: One-Handed
 costs:

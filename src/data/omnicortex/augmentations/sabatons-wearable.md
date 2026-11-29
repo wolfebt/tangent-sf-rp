@@ -2,9 +2,9 @@
 id: sabatons-wearable
 name: Sabatons (Wearable Pseudo-Cybernetic)
 category: augmentations
-type: Pseudo-Cybernetic
+type: aug_type-wearable
 subcategory: 12.1 Pseudo-Cybernetics (Wearable Augmentation)
-location: Lower Legs
+location: loc-left-leg
 tech_level: 3
 meta_level: 0
 craft_dc: 10
@@ -30,6 +30,10 @@ mechanic: >-
   must match on both legs. Craft DC 10 (160 Cr).
 keywords: 'sabatons (wearable pseudo-cybernetic), augmentation, pseudo-cybernetic, tl-3'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Lower Legs
+body_location: loc-left-leg
+augmentation_type_detail: Pseudo-Cybernetic
+augmentation_type: aug_type-wearable
 ---
 Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**
 

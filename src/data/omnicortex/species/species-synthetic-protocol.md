@@ -3,7 +3,7 @@ id: species-synthetic-protocol
 name: Protocol (Task Automaton)
 title: Protocol (Specialized Directive Unit)
 category: species
-parent_species: "Synthetics (Artificial Lifeforms)"
+parent_species: Synthetics (Artificial Lifeforms)
 type:
   - species_type-synthetic
 size:
@@ -23,11 +23,11 @@ bonus_attribute_points: 4
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Vocation
+  - Laborer
   - Language
-  - Etiquette
+  - Diplomacy
   - Medicine
-  - Law
+  - Academics
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -112,15 +112,20 @@ traits: &ref_0
 species_traits: *ref_0
 recommended_factions:
   - Corporate Faction Template
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - The Entari Combine
+  - The Mekan Collective
+  - Artificial Life Faction Template
+  - Space Tourism Faction Template
 recommended_origins:
   - Urban
   - Research
+  - Industrial
 recommended_occupations:
   - Specialist
   - Citizen
   - Representative
+  - Builder
 keywords: >-
   directive-processing, medical-protocol, administrative-bot, precision-servant,
   etiquette
@@ -138,7 +143,6 @@ recommended_traits:
   - trait-flight
   - trait-bodyform-sizing
 ---
-
 # **1.03.Synthetics.Protocol — Protocol (Awakened Mekan War Machines)**
 
 ## **Mechanical Summary Matrix**

@@ -9,20 +9,20 @@ primary_attribute: Wisdom
 secondary_attribute: Strength
 recommended_occupations:
   - Adept
-  - Scout (Fey/Auluran origins)
+  - Scout
 recommended_origins:
   - Agricultural
   - Enlightened
   - Hostile
 recommended_factions:
-  - Auluran (Protector Caste)
-  - Alterian Enclave (Rangers)
-  - Entari Combine (Gardeners)
+  - Auluran Clans
+  - The Alterian Enclave
+  - The Entari Combine
 essential_skills:
   - Athletics
   - Stealth
   - Knowledge (Survival)
-  - Discipline (Entropy \- Nature/Life focus)
+  - Nature
 signature_traits:
   - Guardian's Ward
   - Nature's Wrath
@@ -44,8 +44,20 @@ modifiers: []
 keywords: 'warden, sentinel, defender, stability, order, hybrid (magic, melee)'
 negative_keywords: 'fragile, unarmored, timid, evasive-sniper, chaotic-anarchist'
 cp_chassis: 80
+faction_subdivisions:
+  - Auluran (Protector Caste)
+  - Alterian Enclave (Rangers)
+  - Entari Combine (Gardeners)
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Warden
 
 

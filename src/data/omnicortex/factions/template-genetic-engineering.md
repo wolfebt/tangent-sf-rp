@@ -14,11 +14,11 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Humans/Aliens (Genetically Modified)
 typical_archetypes:
-  - The Bioengineer
-  - The Perfected Warrior
-  - The Apex Predator
-  - The Healer
-  - The Reject
+  - The Geneticist
+  - The Veteran
+  - The Manhunter
+  - The Field Medic
+  - The Vagabond
 skill_package:
   - Science (Biology) (+5)
   - Medicine (+5)
@@ -68,7 +68,6 @@ keywords: >-
   genomic-vaults
 negative_keywords: 'genetic-purism, natural-stagnation, bio-conservatism, anti-enhancement'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 08. GENETIC ENGINEERING LAB (+3 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

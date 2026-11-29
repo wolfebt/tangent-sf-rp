@@ -15,9 +15,9 @@ recommended_origins:
   - Spacer
   - Industrial
 recommended_factions:
-  - Outworlds (Scavengers)
-  - Impyrium (Logistics)
-  - Syndicate (Supply)
+  - The Outworlds
+  - Impyrium Dominion
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Knowledge (Technology)
   - Knowledge (Appraisal)
@@ -42,8 +42,20 @@ modifiers: []
 keywords: 'quartermaster, sentinel, defender, stability, order, economy, support'
 negative_keywords: 'mindless-brute, reckless, illiterate, chaotic-anarchist, unreliable'
 cp_chassis: 80
+faction_subdivisions:
+  - Outworlds (Scavengers)
+  - Impyrium (Logistics)
+  - Syndicate (Supply)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Quartermaster
 
 

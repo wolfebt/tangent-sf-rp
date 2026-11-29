@@ -1670,10 +1670,10 @@ export const derivePillarTraitsAndFeatures = ({
   };
 
   const addTrait = (name, source, category, bp = 0, isGranted = true) => {
-    if (!name) return;
+    if (!name) return false;
     const cleanName = String(name).replace(/^trait-/i, '').replace(/[-_]/g, ' ').trim();
     const lookup = cleanName.toLowerCase();
-    if (seenTraits.has(lookup)) return;
+    if (seenTraits.has(lookup)) return false;
     seenTraits.add(lookup);
 
     const detail = traitsList.find(t => (t.name || t.id || '').toLowerCase() === lookup) || {};
@@ -1687,6 +1687,7 @@ export const derivePillarTraitsAndFeatures = ({
       isGranted,
       description: detail.description || detail.mechanics || `Trait granted by ${source}.`
     });
+    return true;
   };
 
   const addFeature = (name, source, category, cp = 3, isGranted = true) => {
@@ -1731,10 +1732,13 @@ export const derivePillarTraitsAndFeatures = ({
 
   // 2. Origin Traits (Default: 2 Free Origin Traits; governed by activeTraitPolicy)
   if (origin && Array.isArray(origin.traits) && activeTraitPolicy.originFreeTraits > 0) {
-    const originPicks = origin.traits.slice(0, activeTraitPolicy.originFreeTraits);
-    originPicks.forEach(t => {
-      addTrait(typeof t === 'object' ? (t.name || t.id) : t, 'origin', 'Origin Trait', 0, true);
-    });
+    let originAdded = 0;
+    for (const t of origin.traits) {
+      if (originAdded >= activeTraitPolicy.originFreeTraits) break;
+      if (addTrait(typeof t === 'object' ? (t.name || t.id) : t, 'origin', 'Origin Trait', 0, true)) {
+        originAdded++;
+      }
+    }
   }
 
   // 2b. Optional Faction Free Traits (Default: 0 Free; active only when a future revision policy enables factionFreeTraits > 0)
@@ -1767,10 +1771,13 @@ export const derivePillarTraitsAndFeatures = ({
 
   // 3. Occupation Traits (Default: 2 Free Occupation Traits; governed by activeTraitPolicy)
   if (occupation && Array.isArray(occupation.traits) && activeTraitPolicy.occupationFreeTraits > 0) {
-    const occuPicks = occupation.traits.slice(0, activeTraitPolicy.occupationFreeTraits);
-    occuPicks.forEach(t => {
-      addTrait(typeof t === 'object' ? (t.name || t.id) : t, 'occupation', 'Occupation Trait', 0, true);
-    });
+    let occAdded = 0;
+    for (const t of occupation.traits) {
+      if (occAdded >= activeTraitPolicy.occupationFreeTraits) break;
+      if (addTrait(typeof t === 'object' ? (t.name || t.id) : t, 'occupation', 'Occupation Trait', 0, true)) {
+        occAdded++;
+      }
+    }
   }
 
   // 4. Archetype Signature Traits (1 CP each)

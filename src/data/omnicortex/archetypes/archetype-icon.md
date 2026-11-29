@@ -15,9 +15,9 @@ recommended_origins:
   - Urban
   - Industrial
 recommended_factions:
-  - Syndicate (Brand Identity)
-  - Coalition (Rebel Face)
-  - Entari
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Coalition of Independent Worlds
+  - The Entari Combine
 essential_skills:
   - Expression (any)
   - Diplomacy
@@ -46,8 +46,21 @@ modifiers: []
 keywords: 'icon, visionary, idealist, leadership, charisma, social influence, leader'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Brand Identity)
+  - Coalition (Rebel Face)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - ability-inspiring-personality
+  - skill-silver-tongue
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Icon
 
 

@@ -13,10 +13,10 @@ wealth_modifier: '0'
 prominent_species: Variable (Usually locals of the occupied world)
 typical_archetypes:
   - The Saboteur
-  - The Guerrilla Fighter
-  - The Charismatic Agitator
+  - The Combat-saboteur
+  - The Demagogue
   - The Smuggler
-  - The Rebel Medic
+  - The Field Medic
 skill_package:
   - Stealth (+5)
   - Mechanics (Sabotage/Explosives) (+4)
@@ -65,7 +65,6 @@ keywords: >-
   anti-hegemonic-underground
 negative_keywords: 'imperial-loyalty, compliant-citizenship, totalitarian-sympathy, authoritarian'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 17. REBEL INSURGENCY (+0 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

@@ -47,7 +47,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 25,
     "design_dc": 25,
-    "body": "State-of-the-art neuro-synthetic crystalline processor designed to host True AI agents.\n\n**Mechanics:** PR 4. Capable of running full True AI and advanced intrusion suites."
+    "body": "State-of-the-art neuro-synthetic crystalline processor designed to host True AI agents.\n\n**Mechanics:** PR 4. Capable of running full True AI and advanced intrusion suites.",
+    "recommended_tl": [
+      "TL 5"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "auto-doc-unit",
@@ -90,7 +96,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 20,
     "design_dc": 20,
-    "body": "Automated surgical and trauma treatment station with micro-manipulator arms.\n\n**Mechanics:** Runs Operation Software (Medicine Rank 10). Stabilizes dying patients and performs surgery autonomously."
+    "body": "Automated surgical and trauma treatment station with micro-manipulator arms.\n\n**Mechanics:** Runs Operation Software (Medicine Rank 10). Stabilizes dying patients and performs surgery autonomously.",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "backpack-storage-unit",
@@ -133,7 +145,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 5,
     "design_dc": 5,
-    "body": "Ruggedized canvas and polymer pack for carrying personal supplies and expedition gear.\n\n**Mechanics:** Increases personal carrying capacity by +2 Slots / Sockets."
+    "body": "Ruggedized canvas and polymer pack for carrying personal supplies and expedition gear.\n\n**Mechanics:** Increases personal carrying capacity by +2 Slots / Sockets.",
+    "recommended_tl": [
+      "TL 1"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "basic-processor",
@@ -177,7 +195,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 10,
     "design_dc": 10,
-    "body": "Entry-level processing unit capable of running basic software scripts.\n\n**Mechanics:** PR 0. Can run standard automated operations scripts."
+    "body": "Entry-level processing unit capable of running basic software scripts.\n\n**Mechanics:** PR 0. Can run standard automated operations scripts.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "basic-tool-kit",
@@ -220,7 +244,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 5,
     "design_dc": 5,
-    "body": "Wrenches, screwdrivers, soldering iron, and manual fabrication tools.\n\n**Mechanics:** Required to make Engineering and Repair checks without penalty."
+    "body": "Wrenches, screwdrivers, soldering iron, and manual fabrication tools.\n\n**Mechanics:** Required to make Engineering and Repair checks without penalty.",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "biotech-device-generic",
@@ -263,7 +293,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 20,
     "design_dc": 20,
-    "body": "Grown rather than manufactured device with organic neural pathways.\n\n**Mechanics:** Regeneration trait (Regenerates 1 HP/hour). Feeding organic matter repairs 1d4 HP instantly (requires Trained Xenobiology)."
+    "body": "Grown rather than manufactured device with organic neural pathways.\n\n**Mechanics:** Regeneration trait (Regenerates 1 HP/hour). Feeding organic matter repairs 1d4 HP instantly (requires Trained Xenobiology).",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "climbing-gear-advanced-grav",
@@ -299,7 +335,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "Apex TL5 grav-attenuator climbing harness and gecko-molecular grip gloves.\n\n**Mechanics:** Grants Advantage on all Athletics checks made to climb or traverse vertical and inverted surfaces."
+    "body": "Apex TL5 grav-attenuator climbing harness and gecko-molecular grip gloves.\n\n**Mechanics:** Grants Advantage on all Athletics checks made to climb or traverse vertical and inverted surfaces.",
+    "recommended_tl": [
+      "TL 5"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "climbing-gear-standard",
@@ -335,7 +377,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "High-tensile synthetic rope, harness, carabiners, and powered pitons.\n\n**Mechanics:** Negates standard equipment penalties on Athletics (Climbing) checks."
+    "body": "High-tensile synthetic rope, harness, carabiners, and powered pitons.\n\n**Mechanics:** Negates standard equipment penalties on Athletics (Climbing) checks.",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "clothing-high-fashion",
@@ -378,7 +426,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 15,
     "design_dc": 15,
-    "body": "Designer social attire woven from luminescent and tailored prestige fabrics.\n\n**Mechanics:** Prestige status symbol. Grants +1 to Social & Etiquette checks in elite society."
+    "body": "Designer social attire woven from luminescent and tailored prestige fabrics.\n\n**Mechanics:** Prestige status symbol. Grants +1 to Social & Etiquette checks in elite society.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "clothing-standard",
@@ -414,7 +468,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "Durable synthetic street clothes suitable for everyday frontier or urban wear.\n\n**Mechanics:** Standard everyday attire. Provides no armor DR; legal in all jurisdictions."
+    "body": "Durable synthetic street clothes suitable for everyday frontier or urban wear.\n\n**Mechanics:** Standard everyday attire. Provides no armor DR; legal in all jurisdictions.",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "comm-unit-holographic",
@@ -450,7 +510,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "Personal wrist or palm communicator with integrated micro-holoprojector.\n\n**Mechanics:** Provides planetary-mesh audio/visual communication and projects the caller's 3D holographic avatar."
+    "body": "Personal wrist or palm communicator with integrated micro-holoprojector.\n\n**Mechanics:** Provides planetary-mesh audio/visual communication and projects the caller's 3D holographic avatar.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "comm-unit-telepathic",
@@ -493,7 +559,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 25,
     "design_dc": 25,
-    "body": "Organic psycho-resonant crystal allowing silent psychic transmission across space.\n\n**Mechanics:** Silent, un-jammable communication. Requires Trained Telepathy or Metafocus."
+    "body": "Organic psycho-resonant crystal allowing silent psychic transmission across space.\n\n**Mechanics:** Silent, un-jammable communication. Requires Trained Telepathy or Metafocus.",
+    "recommended_tl": [
+      "TL 5"
+    ],
+    "recommended_ml": [
+      "ML 2"
+    ]
   },
   {
     "id": "comm-link-audio",
@@ -536,7 +608,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 5,
     "design_dc": 5,
-    "body": "Short-range encrypted audio transceiver.\n\n**Mechanics:** 1-mile tactical line-of-sight range; global when linked to satellite or planetary grid."
+    "body": "Short-range encrypted audio transceiver.\n\n**Mechanics:** 1-mile tactical line-of-sight range; global when linked to satellite or planetary grid.",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "diagnostic-system-stationary",
@@ -572,7 +650,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "Stationary workshop diagnostic computer and deep-scan molecular analyzer.\n\n**Mechanics:** Grants a +4 Bonus to Repair and Engineering checks. Requires Trained proficiency (Rank 6+)."
+    "body": "Stationary workshop diagnostic computer and deep-scan molecular analyzer.\n\n**Mechanics:** Grants a +4 Bonus to Repair and Engineering checks. Requires Trained proficiency (Rank 6+).",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "enviro-field-generator",
@@ -615,7 +699,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 15,
     "design_dc": 15,
-    "body": "Deployable pylon projecting a 20ft atmospheric protection dome.\n\n**Mechanics:** Projects 20ft radius dome. EPR 1. Provides DR 1 against ranged kinetic fire."
+    "body": "Deployable pylon projecting a 20ft atmospheric protection dome.\n\n**Mechanics:** Projects 20ft radius dome. EPR 1. Provides DR 1 against ranged kinetic fire.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "enviro-suit",
@@ -658,7 +748,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 15,
     "design_dc": 15,
-    "body": "Full body containment suit protecting against vacuum and radiation hazards.\n\n**Mechanics:** Provides EPR 3 (Vacuum/Radiation). Uses Supply Die (d10) for Oxygen and Power."
+    "body": "Full body containment suit protecting against vacuum and radiation hazards.\n\n**Mechanics:** Provides EPR 3 (Vacuum/Radiation). Uses Supply Die (d10) for Oxygen and Power.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "enviro-tent",
@@ -701,7 +797,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 15,
     "design_dc": 15,
-    "body": "Inflatable hermetically sealed shelter with air scrubbers sheltering 4 operators.\n\n**Mechanics:** Provides full life support and atmospheric seal against hostile biospheres for 4 occupants."
+    "body": "Inflatable hermetically sealed shelter with air scrubbers sheltering 4 operators.\n\n**Mechanics:** Provides full life support and atmospheric seal against hostile biospheres for 4 occupants.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "expert-software",
@@ -737,7 +839,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "Specialized heuristic software package requiring a Processor Rating (PR) of 2 or higher.\n\n**Mechanics:** Requires PR 2+. Grants an Aid Bonus (+1 at CR 10 / 160 Cr, +2 at CR 15 / 640 Cr, +3 at CR 20 / 2,560 Cr) to a specific Skill Check."
+    "body": "Specialized heuristic software package requiring a Processor Rating (PR) of 2 or higher.\n\n**Mechanics:** Requires PR 2+. Grants an Aid Bonus (+1 at CR 10 / 160 Cr, +2 at CR 15 / 640 Cr, +3 at CR 20 / 2,560 Cr) to a specific Skill Check.",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "field-surgery-clinic",
@@ -773,7 +881,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "Semi-portable sterile surgical suite and diagnostic trauma bay for field operations.\n\n**Mechanics:** Grants a +2 Bonus to Medicine checks. Requires Trained proficiency (Rank 6+) in Medicine."
+    "body": "Semi-portable sterile surgical suite and diagnostic trauma bay for field operations.\n\n**Mechanics:** Grants a +2 Bonus to Medicine checks. Requires Trained proficiency (Rank 6+) in Medicine.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "first-aid-kit",
@@ -816,7 +930,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 5,
     "design_dc": 5,
-    "body": "Bandages, antiseptics, tourniquets, and basic splints.\n\n**Mechanics:** Allows Medicine checks to be made without Improvised Tool penalties."
+    "body": "Bandages, antiseptics, tourniquets, and basic splints.\n\n**Mechanics:** Allows Medicine checks to be made without Improvised Tool penalties.",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "fusion-cutter",
@@ -859,7 +979,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 15,
     "design_dc": 15,
-    "body": "Industrial high-temperature plasma arc cutter slicing through hardened hull plating.\n\n**Mechanics:** Deals 1d10 Structure Points of damage per round to barriers and armor."
+    "body": "Industrial high-temperature plasma arc cutter slicing through hardened hull plating.\n\n**Mechanics:** Deals 1d10 Structure Points of damage per round to barriers and armor.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "glow-rod-flashlight",
@@ -902,7 +1028,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 2,
     "design_dc": 2,
-    "body": "Chemical or LED high-luminescence torch providing bright illumination.\n\n**Mechanics:** Illuminates a 20ft radius cone/sphere for 12 hours."
+    "body": "Chemical or LED high-luminescence torch providing bright illumination.\n\n**Mechanics:** Illuminates a 20ft radius cone/sphere for 12 hours.",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "grav-chute",
@@ -945,7 +1077,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 15,
     "design_dc": 15,
-    "body": "Backpack anti-gravity emitter arresting terminal velocity for orbital or high-altitude drops.\n\n**Mechanics:** Completely negates falling damage upon deployment."
+    "body": "Backpack anti-gravity emitter arresting terminal velocity for orbital or high-altitude drops.\n\n**Mechanics:** Completely negates falling damage upon deployment.",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "hand-scanner-tricorder",
@@ -988,7 +1126,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 15,
     "design_dc": 15,
-    "body": "Handheld active sensor array analyzing biological, radiation, and geological signatures.\n\n**Mechanics:** Active sensor scanning within 50ft radius. Identifies atmospheric toxicity and life signs."
+    "body": "Handheld active sensor array analyzing biological, radiation, and geological signatures.\n\n**Mechanics:** Active sensor scanning within 50ft radius. Identifies atmospheric toxicity and life signs.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "holo-emitter",
@@ -1031,7 +1175,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 10,
     "design_dc": 10,
-    "body": "Projects high-fidelity 3D holographic illusions and binaural directional audio.\n\n**Mechanics:** Projects volumetric image within Close (10m) range. Grants +2 to Deception checks for distractions."
+    "body": "Projects high-fidelity 3D holographic illusions and binaural directional audio.\n\n**Mechanics:** Projects volumetric image within Close (10m) range. Grants +2 to Deception checks for distractions.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "holo-cam",
@@ -1067,7 +1217,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "Multi-angleレーザー/photonic volumetric camera for recording 3D holographic scenes.\n\n**Mechanics:** Captures 3D volumetric spatial data for full Augmented Reality (AR) or Holo-Emitter reconstruction."
+    "body": "Multi-angleレーザー/photonic volumetric camera for recording 3D holographic scenes.\n\n**Mechanics:** Captures 3D volumetric spatial data for full Augmented Reality (AR) or Holo-Emitter reconstruction.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "holophotonic-projector",
@@ -1110,7 +1266,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 30,
     "design_dc": 30,
-    "body": "Creates tactile, solid hard-light matter with physical mass and rigid durability.\n\n**Mechanics:** Creates temporary physical cover (20 HP), furniture, or bridges. Dissolves if powered down."
+    "body": "Creates tactile, solid hard-light matter with physical mass and rigid durability.\n\n**Mechanics:** Creates temporary physical cover (20 HP), furniture, or bridges. Dissolves if powered down.",
+    "recommended_tl": [
+      "TL 5"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "image-projector",
@@ -1153,7 +1315,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 5,
     "design_dc": 5,
-    "body": "Projects a static or looped 2D image and basic audio onto flat surfaces.\n\n**Mechanics:** Visual projection up to 10m. Easily detected as artificial (Perception DC 10)."
+    "body": "Projects a static or looped 2D image and basic audio onto flat surfaces.\n\n**Mechanics:** Visual projection up to 10m. Easily detected as artificial (Perception DC 10).",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "restraints-mag",
@@ -1196,7 +1364,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 10,
     "design_dc": 10,
-    "body": "Biometric magnetic lock cuffs for high-security prisoner containment.\n\n**Mechanics:** Reusable. Requires Strength DC 25 to break or Hack / Electronics DC 20 to open."
+    "body": "Biometric magnetic lock cuffs for high-security prisoner containment.\n\n**Mechanics:** Reusable. Requires Strength DC 25 to break or Hack / Electronics DC 20 to open.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "mag-boots",
@@ -1239,7 +1413,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 10,
     "design_dc": 10,
-    "body": "Electromagnetic clamp boots securing feet to ferrous hull surfaces.\n\n**Mechanics:** Enables walking on metal hulls in Zero-G at half standard movement speed."
+    "body": "Electromagnetic clamp boots securing feet to ferrous hull surfaces.\n\n**Mechanics:** Enables walking on metal hulls in Zero-G at half standard movement speed.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "mechanics-kit-powered",
@@ -1282,7 +1462,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 10,
     "design_dc": 10,
-    "body": "Pneumatic drivers, laser calibrators, and sonic torque wrenches.\n\n**Mechanics:** +1 Bonus to Engineering and Repair checks."
+    "body": "Pneumatic drivers, laser calibrators, and sonic torque wrenches.\n\n**Mechanics:** +1 Bonus to Engineering and Repair checks.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "med-gel",
@@ -1325,7 +1511,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 10,
     "design_dc": 10,
-    "body": "Aerosol antiseptic bio-foam that seals puncture wounds and knits torn flesh.\n\n**Mechanics:** Restores 1d6 HP instantly on application. 1 Single Use."
+    "body": "Aerosol antiseptic bio-foam that seals puncture wounds and knits torn flesh.\n\n**Mechanics:** Restores 1d6 HP instantly on application. 1 Single Use.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "medkit-full",
@@ -1368,7 +1560,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 10,
     "design_dc": 10,
-    "body": "Comprehensive paramedic field kit with diagnostic wand, cauterizer, and stims.\n\n**Mechanics:** +1 Bonus to Medicine checks. Contains 5 clinical uses."
+    "body": "Comprehensive paramedic field kit with diagnostic wand, cauterizer, and stims.\n\n**Mechanics:** +1 Bonus to Medicine checks. Contains 5 clinical uses.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "multi-tool",
@@ -1411,7 +1609,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 10,
     "design_dc": 10,
-    "body": "Foldable precision alloy multi-tool with wire-strippers, blades, and sensors.\n\n**Mechanics:** Replicates any non-powered hand tool."
+    "body": "Foldable precision alloy multi-tool with wire-strippers, blades, and sensors.\n\n**Mechanics:** Replicates any non-powered hand tool.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "omni-tool-programmable",
@@ -1454,7 +1658,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 15,
     "design_dc": 15,
-    "body": "Forearm-mounted holographic and micro-fabrication apparatus replicating power tools.\n\n**Mechanics:** Replicates powered hand tools. Grants +2 Bonus to Engineering checks."
+    "body": "Forearm-mounted holographic and micro-fabrication apparatus replicating power tools.\n\n**Mechanics:** Replicates powered hand tools. Grants +2 Bonus to Engineering checks.",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "operating-theater-hospital",
@@ -1490,7 +1700,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "Full-scale surgical theater equipped with automated life support, laser scalpels, and sterile containment.\n\n**Mechanics:** Grants a +4 Bonus to Medicine checks. Requires Expert proficiency (Rank 11+) in Medicine."
+    "body": "Full-scale surgical theater equipped with automated life support, laser scalpels, and sterile containment.\n\n**Mechanics:** Grants a +4 Bonus to Medicine checks. Requires Expert proficiency (Rank 11+) in Medicine.",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "operation-software",
@@ -1526,7 +1742,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "Automated task-execution software capable of operating hardware or performing routine checks autonomously.\n\n**Mechanics:** Requires PR 0+. Automates skill execution by Taking 10: Basic (Rank 5, CR 10 / 160 Cr), Intermediate (Rank 10, CR 15 / 640 Cr), Advanced (Rank 15, CR 20 / 2,560 Cr)."
+    "body": "Automated task-execution software capable of operating hardware or performing routine checks autonomously.\n\n**Mechanics:** Requires PR 0+. Automates skill execution by Taking 10: Basic (Rank 5, CR 10 / 160 Cr), Intermediate (Rank 10, CR 15 / 640 Cr), Advanced (Rank 15, CR 20 / 2,560 Cr).",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "passive-sensors",
@@ -1562,7 +1784,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "Compact optical camera, directional microphone, and laser rangefinder array.\n\n**Mechanics:** Captures high-definition audio/visual data and rangefinding telemetry without emitting active signals."
+    "body": "Compact optical camera, directional microphone, and laser rangefinder array.\n\n**Mechanics:** Captures high-definition audio/visual data and rangefinding telemetry without emitting active signals.",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "polymorphic-liquid-metal-tool",
@@ -1605,7 +1833,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 25,
     "design_dc": 25,
-    "body": "Smart matter tool flowing instantaneously into any custom scanner, key, or precision instrument.\n\n**Mechanics:** Can transform into any scanner or mechanical tool. Grants +4 Bonus to Engineering/Repair checks."
+    "body": "Smart matter tool flowing instantaneously into any custom scanner, key, or precision instrument.\n\n**Mechanics:** Can transform into any scanner or mechanical tool. Grants +4 Bonus to Engineering/Repair checks.",
+    "recommended_tl": [
+      "TL 5"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "portable-nurse-drone",
@@ -1648,7 +1882,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 15,
     "design_dc": 15,
-    "body": "Hovering triage assistant equipped with diagnostic sensors and surgical supply dispensers.\n\n**Mechanics:** Runs Expert Software (Medicine). Grants +2 Aid Bonus to a character making a Medicine check."
+    "body": "Hovering triage assistant equipped with diagnostic sensors and surgical supply dispensers.\n\n**Mechanics:** Runs Expert Software (Medicine). Grants +2 Aid Bonus to a character making a Medicine check.",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "programmable-matter-device",
@@ -1691,7 +1931,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 25,
     "design_dc": 25,
-    "body": "A canister of \"smart sand\" or fluid picotech metal capable of taking structural form.\n\n**Mechanics:** Reshapes into any Simple tool of Tiny size with Electronics check. [Morphic]: Stores up to 3 Blueprints to switch between as Free Action."
+    "body": "A canister of \"smart sand\" or fluid picotech metal capable of taking structural form.\n\n**Mechanics:** Reshapes into any Simple tool of Tiny size with Electronics check. [Morphic]: Stores up to 3 Blueprints to switch between as Free Action.",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "rations-dehydrated",
@@ -1734,7 +1980,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 0,
     "design_dc": 0,
-    "body": "Nutrient-dense synthetic ration blocks sustaining an operator for 1 day.\n\n**Mechanics:** Restores Supply Die for 1 day of survival."
+    "body": "Nutrient-dense synthetic ration blocks sustaining an operator for 1 day.\n\n**Mechanics:** Restores Supply Die for 1 day of survival.",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "rebreather-air-mask",
@@ -1777,7 +2029,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 10,
     "design_dc": 10,
-    "body": "Facial mask recycling exhaled carbon dioxide and filtering atmospheric toxins.\n\n**Mechanics:** Filters toxins (EPR 2). Contains 2 hours of internal emergency oxygen."
+    "body": "Facial mask recycling exhaled carbon dioxide and filtering atmospheric toxins.\n\n**Mechanics:** Filters toxins (EPR 2). Contains 2 hours of internal emergency oxygen.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "regen-tank",
@@ -1820,7 +2078,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 25,
     "design_dc": 25,
-    "body": "Medical submersion vat filled with accelerated nutrient fluid for deep cellular regeneration.\n\n**Mechanics:** Heals 1 HP per hour; fully regrows lost limbs or synthetic tissues during extended rest."
+    "body": "Medical submersion vat filled with accelerated nutrient fluid for deep cellular regeneration.\n\n**Mechanics:** Heals 1 HP per hour; fully regrows lost limbs or synthetic tissues during extended rest.",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "satellite-uplink",
@@ -1856,7 +2120,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "Portable high-gain folding dish and orbital relay transceiver.\n\n**Mechanics:** Removes terrestrial range limits on linked Comm Units by bouncing signals through orbital satellites."
+    "body": "Portable high-gain folding dish and orbital relay transceiver.\n\n**Mechanics:** Removes terrestrial range limits on linked Comm Units by bouncing signals through orbital satellites.",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "smart-suit",
@@ -1899,7 +2169,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 20,
     "design_dc": 20,
-    "body": "Nanotech weave that dynamically identifies and adapts to environmental hazards.\n\n**Mechanics:** As a Reaction, adapts resistance to provide EPR 4 against specific environmental threats (Heat, Cold, Acid)."
+    "body": "Nanotech weave that dynamically identifies and adapts to environmental hazards.\n\n**Mechanics:** As a Reaction, adapts resistance to provide EPR 4 against specific environmental threats (Heat, Cold, Acid).",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "standard-database-tl3",
@@ -1935,7 +2211,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "Comprehensive digital reference library and indexed planetary encyclopedia.\n\n**Mechanics:** Grants a +2 Bonus to Knowledge and Research checks when consulted."
+    "body": "Comprehensive digital reference library and indexed planetary encyclopedia.\n\n**Mechanics:** Grants a +2 Bonus to Knowledge and Research checks when consulted.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "datapad",
@@ -1979,7 +2261,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 5,
     "design_dc": 5,
-    "body": "Personal touchscreen computing tablet for accessing maps, local data networks, and files.\n\n**Mechanics:** Processor Rating 0. Stores local files and connects to planetary nets."
+    "body": "Personal touchscreen computing tablet for accessing maps, local data networks, and files.\n\n**Mechanics:** Processor Rating 0. Stores local files and connects to planetary nets.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "stim-shot",
@@ -2022,7 +2310,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 5,
     "design_dc": 5,
-    "body": "Neural stimulant injector purging fatigue and trauma shock.\n\n**Mechanics:** Removes Exhausted or Dazed conditions for 1 hour. Character suffers crash (-2 to checks) afterwards."
+    "body": "Neural stimulant injector purging fatigue and trauma shock.\n\n**Mechanics:** Removes Exhausted or Dazed conditions for 1 hour. Character suffers crash (-2 to checks) afterwards.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "thermal-blanket",
@@ -2065,7 +2359,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 2,
     "design_dc": 2,
-    "body": "High-efficiency thermal retention foil reflecting 98% of radiated body heat.\n\n**Mechanics:** Grants Advantage on Survival checks vs. Extreme Cold."
+    "body": "High-efficiency thermal retention foil reflecting 98% of radiated body heat.\n\n**Mechanics:** Grants Advantage on Survival checks vs. Extreme Cold.",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "trauma-patch",
@@ -2108,7 +2408,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 10,
     "design_dc": 10,
-    "body": "Emergency adhesive dermal patch releasing clotting enzymes and stabilizers.\n\n**Mechanics:** Instantly stabilizes a Dying character and stops Bleeding. 1 Single Use."
+    "body": "Emergency adhesive dermal patch releasing clotting enzymes and stabilizers.\n\n**Mechanics:** Instantly stabilizes a Dying character and stops Bleeding. 1 Single Use.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "upgraded-processor",
@@ -2152,7 +2458,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 15,
     "design_dc": 15,
-    "body": "High-speed quantum co-processing unit capable of executing expert software programs.\n\n**Mechanics:** PR 2. Capable of hosting and running Expert Software algorithms."
+    "body": "High-speed quantum co-processing unit capable of executing expert software programs.\n\n**Mechanics:** PR 2. Capable of hosting and running Expert Software algorithms.",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "upgraded-database-tl4",
@@ -2188,7 +2500,13 @@ export const DEFAULT_GEAR = [
     },
     "modifiers": [],
     "modifications": [],
-    "body": "High-density quantum-indexed reference archive with heuristic cross-referencing.\n\n**Mechanics:** Grants a +4 Bonus to Knowledge checks. Requires Trained proficiency in the relevant Knowledge skill."
+    "body": "High-density quantum-indexed reference archive with heuristic cross-referencing.\n\n**Mechanics:** Grants a +4 Bonus to Knowledge checks. Requires Trained proficiency in the relevant Knowledge skill.",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "utility-harness",
@@ -2235,7 +2553,13 @@ export const DEFAULT_GEAR = [
     "weight": 1.5,
     "mechanic": "DR 0, SP 5. Provides 1 modular Socket and +2 Carrying Capacity for belt-mounted gear.",
     "design_dc": 5,
-    "body": "Load-bearing tactical webbing and modular belt harness providing attachment points and quick-draw pouches.\n\n**Mechanics:** DR 0, SP 5. Provides 1 modular Socket and +2 Carrying Capacity for belt-mounted gear."
+    "body": "Load-bearing tactical webbing and modular belt harness providing attachment points and quick-draw pouches.\n\n**Mechanics:** DR 0, SP 5. Provides 1 modular Socket and +2 Carrying Capacity for belt-mounted gear.",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "water-purifier",
@@ -2278,7 +2602,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 5,
     "design_dc": 5,
-    "body": "Micro-filter and UV sterilizer converting irradiated or stagnant water to potable water.\n\n**Mechanics:** Filters 10 liters per hour of toxic water into safe drinking water."
+    "body": "Micro-filter and UV sterilizer converting irradiated or stagnant water to potable water.\n\n**Mechanics:** Filters 10 liters per hour of toxic water into safe drinking water.",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "restraints-zip",
@@ -2321,7 +2651,13 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 2,
     "design_dc": 2,
-    "body": "High-tensile nylon locking ties for securing prisoners.\n\n**Mechanics:** Single use. Requires Strength DC 20 to break."
+    "body": "High-tensile nylon locking ties for securing prisoners.\n\n**Mechanics:** Single use. Requires Strength DC 20 to break.",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   }
 ];
 export const getGearById = (id) => DEFAULT_GEAR.find(g => g.id === id);

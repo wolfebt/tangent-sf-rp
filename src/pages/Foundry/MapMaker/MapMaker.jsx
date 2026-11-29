@@ -2229,7 +2229,6 @@ const MapPane = ({ mapExportPngRef, defaultRole = 'architect', onBackToStory, on
                 imageUrl: el.imageUrl || el.portrait || el.fields?.imageUrl || '',
                 timestamp: Date.now()
               };
-              VttEventBus.emit('broadcast-handout', handout);
               VttEventBus.emit('stage-remote-handout', handout);
               showToast({ type: 'success', text: `Broadcasted "${handout.title}" to Spectator View` });
             }}

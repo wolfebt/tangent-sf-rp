@@ -15,9 +15,9 @@ recommended_origins:
   - Industrial
   - Research
 recommended_factions:
-  - Syndicate (The Grid)
-  - Mekan (The Code)
-  - Ascendancy
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Mekan Collective
+  - The Ascendancy
 essential_skills:
   - Knowledge (Technology)
   - Investigation
@@ -43,8 +43,20 @@ modifiers: []
 keywords: 'decker, savant, rational, intellect, strategist, tech, stealth'
 negative_keywords: 'fragile, unarmored, timid, evasive-sniper, heavy-plating'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (The Grid)
+  - Mekan (The Code)
+recommended_species:
+  - Human (Base)
+  - Android
+  - Cyberform Human
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - skill-stealthy
+  - special-darksight
+  - general-lightning-calculator
 ---
-
 # The Decker
 
 

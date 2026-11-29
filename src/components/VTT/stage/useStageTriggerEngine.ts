@@ -12,6 +12,7 @@ import { useADEStore } from '../../../pages/Foundry/store/adeStore';
 import { useStageStore } from '../../../pages/Foundry/Stage/stageStore';
 import { useEngineStore } from '../../../engine/state/VolatileSharder';
 import { dispatchStageMacroActions } from '../../../services/stageMacroDispatcher';
+import { getVttMultiplayerSync } from '../../../services/vttMultiplayerSyncService';
 import { isPointInRegion } from '../../../engine/cartography/SceneRegionManager';
 import { proAudioMixerService } from '../../../services/proAudioMixerService';
 import { QuickJSSandbox } from '../../../engine/scripting/QuickJSSandbox';
@@ -123,6 +124,32 @@ export function useStageTriggerEngine({
     }
     return true;
   }, []);
+
+  const toggleDoorById = useCallback(
+    (wallId: string, explicitIsOpen?: boolean) => {
+      if (!wallId) return;
+      const walls = Array.isArray(currentMap?.walls) ? currentMap.walls : [];
+      const matchedWall = walls.find((w: any) => w?.id === wallId || w?.label === wallId);
+      const resolvedWallId = matchedWall?.id || wallId;
+      const nextOpen =
+        typeof explicitIsOpen === 'boolean' ? explicitIsOpen : !Boolean(matchedWall?.isOpen);
+      const doorState = nextOpen ? 'open' : 'closed';
+
+      VttEventBus.emit('stage-bulkhead-toggled', {
+        wallId: resolvedWallId,
+        bulkheadId: resolvedWallId,
+        isOpen: nextOpen,
+        doorState
+      } as any);
+
+      try {
+        getVttMultiplayerSync().broadcastDoorToggle(resolvedWallId, nextOpen, doorState);
+      } catch {
+        // Ignore multiplayer sync errors in offline/test runtimes
+      }
+    },
+    [currentMap?.walls]
+  );
 
   const executeTriggerActions = useCallback(
     (trigger: any, ctx: { anchor?: any; token?: any } = {}) => {
@@ -301,6 +328,7 @@ export function useStageTriggerEngine({
                   if (Array.isArray(queued) && queued.length > 0) {
                     dispatchStageMacroActions(queued, {
                       role: 'architect',
+                      onToggleDoor: (wallId: string) => toggleDoorById(wallId),
                       onSetStoryFlag: (k: string, v: any) => useADEStore.getState().setStoryFlag?.(k, v)
                     });
                   }
@@ -311,6 +339,7 @@ export function useStageTriggerEngine({
             } else if (staticActions.length > 0) {
               dispatchStageMacroActions(staticActions, {
                 role: 'architect',
+                onToggleDoor: (wallId: string) => toggleDoorById(wallId),
                 onSetStoryFlag: (k: string, v: any) => useADEStore.getState().setStoryFlag?.(k, v)
               });
             }
@@ -351,11 +380,10 @@ export function useStageTriggerEngine({
             updateMap(currentMap.id, { objects: nextObjects });
           }
           if (action.wallId || typeUpper === 'TOGGLE_DOOR') {
-            VttEventBus.emit('stage-bulkhead-toggled', {
-              wallId: action.wallId || objId || trigger.id,
-              isOpen: action.isOpen ?? true,
-              doorState: (action.isOpen ?? true) ? 'open' : 'closed',
-            } as any);
+            toggleDoorById(
+              action.wallId || objId || trigger.id,
+              typeof action.isOpen === 'boolean' ? action.isOpen : undefined
+            );
           }
         } else if (typeUpper === 'REVEAL_REGION' || typeUpper === 'REVEAL_WAYPOINT') {
           const targetId = action.anchorId || action.regionId || ctx.anchor?.id;
@@ -386,6 +414,7 @@ export function useStageTriggerEngine({
       if (macroStyleActions.length > 0) {
         dispatchStageMacroActions(macroStyleActions, {
           role: 'architect',
+          onToggleDoor: (wallId: string) => toggleDoorById(wallId),
           onSetStoryFlag: (k: string, v: any) => useADEStore.getState().setStoryFlag?.(k, v),
         });
       }
@@ -405,6 +434,7 @@ export function useStageTriggerEngine({
       openFloatingAimeWithPrompt,
       setActiveMapId,
       setActiveScenarioId,
+      toggleDoorById,
       universeState?.scripts,
       updateMap,
       updateScenario,

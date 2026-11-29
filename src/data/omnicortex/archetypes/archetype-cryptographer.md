@@ -15,9 +15,9 @@ recommended_origins:
   - Militaristic
   - Urban
 recommended_factions:
-  - Syndicate (Encryption)
-  - Mekan (Logic)
-  - Ascendancy
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Mekan Collective
+  - The Ascendancy
 essential_skills:
   - Knowledge (Investigation)
   - Knowledge (Language)
@@ -41,8 +41,19 @@ modifiers: []
 keywords: 'cryptographer, savant, rational, intellect, strategist, intel, support'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Encryption)
+  - Mekan (Logic)
+recommended_species:
+  - Human (Base)
+  - Android
+  - Cyberform Human
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Cryptographer
 
 

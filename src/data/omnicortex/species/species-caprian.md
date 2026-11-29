@@ -23,7 +23,7 @@ bonus_skills: 5
 bonus_skill_choices:
   - Athletics
   - Survival
-  - Perception
+  - Alertness
   - Acrobatics
 inherent_features:
   - special-uncanny-sense
@@ -138,10 +138,12 @@ species_traits: *ref_0
 recommended_factions:
   - The Alterian Enclave
   - Coalition of Independent Worlds
+  - Alien Faction Template
 recommended_origins:
   - Hostile
   - Colony
   - Agricultural
+  - Aquatic
 recommended_occupations:
   - Scout
   - Soldier
@@ -157,7 +159,6 @@ recommended_traits:
   - trait-low-light-vision
   - trait-climber
 ---
-
 # **1.03.Caprian — Caprian (Horned Ungulate Humanoids)**
 
 ## **Mechanical Summary Matrix**

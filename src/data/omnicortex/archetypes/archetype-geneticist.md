@@ -9,20 +9,19 @@ primary_attribute: Intellect
 secondary_attribute: Wisdom
 recommended_occupations:
   - Specialist
-  - Scholar (Auluran)
+  - Scholar
 recommended_origins:
   - Research
   - Agricultural
   - Enlightened
 recommended_factions:
-  - Auluran (Bio-Shapers)
-  - Syndicate (Augmenters)
-  - Ascendancy
+  - Auluran Clans
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Ascendancy
 essential_skills:
   - Knowledge (Technology)
   - Knowledge (Medicine)
-  - Knowledge (Science \- Genetics)
-  - Knowledge (Science \- Biology)
+  - Science
 signature_traits:
   - Biotechnologist
   - Adaptive Engineering
@@ -44,8 +43,20 @@ modifiers: []
 keywords: 'geneticist, savant, rational, intellect, strategist, healer, crafter'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Auluran (Bio-Shapers)
+  - Syndicate (Augmenters)
+recommended_species:
+  - Human (Base)
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - skill-biotechnologist
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Geneticist
 
 

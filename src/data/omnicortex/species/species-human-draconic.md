@@ -3,7 +3,7 @@ id: species-human-draconic
 name: Draconic Human
 title: Draconic Human (Dragonkin Bloodline)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -19,9 +19,10 @@ bonus_attribute_points: 1
 specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
-  - Intimidation
+  - Intimidate
   - Athletics
-  - Combat
+  - Melee
+  - Ranged
   - Leadership
 inherent_features:
   - general-benefit-status
@@ -140,6 +141,8 @@ species_traits: *ref_0
 recommended_factions:
   - Dracon Dynasty
   - Military Faction Template
+  - Draconian Order
+  - Cosmic Justice Faction Template
 recommended_origins:
   - Militaristic
   - Enlightened
@@ -162,7 +165,6 @@ recommended_traits:
   - trait-exoskeleton-light
   - trait-resistant
 ---
-
 # **1.03.Humans.Draconic — Draconic (Dragon Blooded Humans)**
 
 ## **Mechanical Summary Matrix**

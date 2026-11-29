@@ -15,9 +15,9 @@ recommended_origins:
   - Urban
   - Militaristic
 recommended_factions:
-  - Syndicate (Infiltrators)
-  - Mekan (Stealth Units)
-  - Ascendancy
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Mekan Collective
+  - The Ascendancy
 essential_skills:
   - Stealth
   - Knowledge (Technology)
@@ -44,8 +44,20 @@ modifiers: []
 keywords: 'ghost, operative, artisan, adaptable, specialist, stealth, tech'
 negative_keywords: 'heavy-plating, blunt-assault, loud, clumsy'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Infiltrators)
+  - Mekan (Stealth Units)
+recommended_species:
+  - Human (Base)
+  - Android
+  - Cyberform Human
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - skill-stealthy
+  - special-darksight
+  - general-lightning-calculator
 ---
-
 # The Ghost
 
 

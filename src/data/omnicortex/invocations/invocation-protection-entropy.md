@@ -31,8 +31,11 @@ keywords: >-
   protection against entropy, decay resistance, anti-necrotic ward, corruption
   shield, void barrier, entropic insulation
 negative_keywords: 'vulnerability, biological rot, infectious plague, acid vulnerability'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # PROTECTION Invocation
 
 ## Description & Ritual Details

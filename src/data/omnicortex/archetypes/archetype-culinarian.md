@@ -15,9 +15,9 @@ recommended_origins:
   - Leisure
   - Colony
 recommended_factions:
-  - Entari Combine (Hospitality)
-  - Auluran (Nurturers)
-  - Outworlds
+  - The Entari Combine
+  - Auluran Clans
+  - The Outworlds
 essential_skills:
   - Vocation (Culinarian)
   - Nature
@@ -46,8 +46,19 @@ modifiers: []
 keywords: 'culinarian, sentinel, defender, stability, order, support, morale'
 negative_keywords: 'chaotic-anarchist, unreliable, reckless-gambler'
 cp_chassis: 80
+faction_subdivisions:
+  - Entari Combine (Hospitality)
+  - Auluran (Nurturers)
+recommended_species:
+  - Human (Base)
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Culinarian
 
 

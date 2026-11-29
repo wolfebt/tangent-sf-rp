@@ -39,7 +39,8 @@ armor_class: Mediumweight
 armor_type: Medium Armor
 mobility_penalty: -1
 body_locations:
-  - Legs
+  - loc-left-leg
+  - loc-right-leg
 craft_dc: 15
 design_dc: 15
 cost: 640

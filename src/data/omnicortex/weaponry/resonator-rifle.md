@@ -7,7 +7,7 @@ classification: Ranged (Energy)
 wielding: Two-Handed
 size: Medium
 damage: 2d8 Sonic
-damage_type: Sonic
+damage_type: damage-energy-sonic
 range: 50ft
 ammo: '30'
 ammunition: '30'

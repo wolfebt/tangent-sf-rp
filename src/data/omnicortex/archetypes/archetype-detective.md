@@ -9,15 +9,15 @@ primary_attribute: Intellect
 secondary_attribute: Wisdom
 recommended_occupations:
   - Agent
-  - Citizen (Law)
+  - Citizen
 recommended_origins:
   - Urban
   - Colony
   - Hostile
 recommended_factions:
-  - Coalition (Marshals)
-  - Syndicate (PIs)
-  - Entari Combine
+  - Coalition of Independent Worlds
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Entari Combine
 essential_skills:
   - Knowledge (Investigation)
   - Insight
@@ -44,8 +44,19 @@ modifiers: []
 keywords: 'detective, savant, rational, intellect, strategist, investigation, perception'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Coalition (Marshals)
+  - Syndicate (PIs)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Detective
 
 

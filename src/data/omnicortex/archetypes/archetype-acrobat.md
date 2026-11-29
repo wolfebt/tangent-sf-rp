@@ -15,8 +15,8 @@ recommended_origins:
   - Spacer
   - Urban
 recommended_factions:
-  - Entari Combine (Performers)
-  - Outworlds (Traveling Shows)
+  - The Entari Combine
+  - The Outworlds
 essential_skills:
   - Acrobatics
   - Athletics
@@ -41,8 +41,19 @@ modifiers: []
 keywords: 'acrobat, operative, artisan, adaptable, specialist, mobility, evasion'
 negative_keywords: 'incompetent, untrained, undisciplined'
 cp_chassis: 80
+faction_subdivisions:
+  - Entari Combine (Performers)
+  - Outworlds (Traveling Shows)
+recommended_species:
+  - Human (Base)
+  - Premian Human
+  - Frellin
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Acrobat
 
 

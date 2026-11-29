@@ -21,7 +21,7 @@ const FolioInput = ({
 }) => {
   const folio = useFolioIdentity();
   const isSheetLocked = Boolean(folio?.isLocked && !folio?.isPlayerOverride);
-  const isInputDisabled = disabled || readOnly || isSheetLocked;
+  const isInputDisabled = disabled || readOnly || isSheetLocked || Boolean(folio?.isReadOnly);
 
   const isTextType = type === 'text' || type === 'textarea';
   const textareaRef = useRef(null);

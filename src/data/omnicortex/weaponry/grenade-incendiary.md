@@ -7,7 +7,7 @@ classification: Ranged (Ballistic)
 wielding: One-Handed
 size: Tiny
 damage: 2d6 Pyro
-damage_type: Thermal (Pyro/Cryo)
+damage_type: damage-energy-pyro
 range: 20ft (Thrown) / 100ft (Launched)
 ammo: '1'
 ammunition: '1'
@@ -43,7 +43,7 @@ description: Thermite-gel incendiary grenade that ignites targets within a 20ft 
 mechanic: >-
   Damage: 2d6 Pyro (Thermal (Pyro/Cryo)) | Range: 20ft (Thrown) / 100ft
   (Launched) | Ammo: 1 | Special: 20ft Blast, Burn | Craft DC: 10 (160 Cr)
-keywords: 'grenade, incendiary, weapon, grenade, thermal (pyro/cryo), tl-2'
+keywords: 'grenade, incendiary, weapon, thermal (pyro/cryo), tl-2'
 negative_keywords: 'unarmed, grapple'
 ---
 Thermite-gel incendiary grenade that ignites targets within a 20ft blast.

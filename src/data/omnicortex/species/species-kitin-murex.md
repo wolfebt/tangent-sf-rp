@@ -3,7 +3,7 @@ id: species-kitin-murex
 name: Murex (Foundation Expression)
 title: Murex (Kitin Foundation Expression / General Purpose Builder & Infantry)
 category: species
-parent_species: "Kitin (Genomatrix Collective)"
+parent_species: Kitin (Genomatrix Collective)
 type:
   - species_type-aberration
 size:
@@ -28,12 +28,13 @@ specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
   - Athletics
-  - Engineering
-  - Combat
+  - Mechanic
+  - Melee
+  - Ranged
   - Survival
-  - Tech
-  - Perception
-  - Pilot
+  - Technology
+  - Alertness
+  - Piloting
   - Science
   - Stealth
   - Medicine
@@ -166,7 +167,6 @@ recommended_traits:
   - trait-scent
   - trait-poison-immunity
 ---
-
 # **1.03.Kitin.Murex — Murex (Foundation & Engineering Expression)**
 
 ## **Mechanical Summary Matrix**

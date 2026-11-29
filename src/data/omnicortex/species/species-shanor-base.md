@@ -3,7 +3,7 @@ id: species-shanor-base
 name: Sha'nor
 title: Sha'nor (Void Aberration)
 category: species
-parent_species: "Sha'Nor (Void Lineages)"
+parent_species: Sha'Nor (Void Lineages)
 type:
   - species_type-aberration
 size:
@@ -23,8 +23,8 @@ bonus_skills: 10
 bonus_skill_choices:
   - Attune
   - Stealth
-  - Intimidation
-  - Discipline
+  - Intimidate
+  - Metaphysics
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -148,7 +148,6 @@ recommended_traits:
   - trait-obfuscate
   - trait-sense-psychic
 ---
-
 # **1.03.ShaNor.Base — Sha'Nor (Harbingers of Entropy)**
 
 ## **Mechanical Summary Matrix**

@@ -3,7 +3,7 @@ id: species-kitin-maantene
 name: Maantene (Recon Expression)
 title: Maantene (Kitin Recon Expression / Quadruped)
 category: species
-parent_species: "Kitin (Genomatrix Collective)"
+parent_species: Kitin (Genomatrix Collective)
 type:
   - species_type-aberration
 size:
@@ -29,12 +29,13 @@ bonus_skills: 10
 bonus_skill_choices:
   - Acrobatics
   - Athletics
-  - Combat
-  - Perception
+  - Melee
+  - Ranged
+  - Alertness
   - Science
   - Stealth
   - Survival
-  - Tech
+  - Technology
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -172,6 +173,7 @@ recommended_origins:
   - Hostile
   - Colony
   - Spacer
+  - Militaristic
 recommended_occupations:
   - Scout
   - Soldier
@@ -193,7 +195,6 @@ recommended_traits:
   - trait-camouflage
   - trait-climber
 ---
-
 # **1.03.Kitin.Maantene — Maantene (Reconnaissance & Strike Expression)**
 
 ## **Mechanical Summary Matrix**

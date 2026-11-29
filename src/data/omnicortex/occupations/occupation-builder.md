@@ -6,13 +6,13 @@ skill_points: 20
 professional_skills:
   - Any Vocation Skills
 archetypes:
-  - Starship Engineer
-  - Cybernetic Technician
-  - Nanotechnology Specialist
-  - Habitat Architect
-  - Weaponsmith
-  - Robotics Engineer
-  - Matter Manipulator
+  - The Maintenance Chief
+  - The Cyberneticist
+  - The Maker
+  - The Architect
+  - The Armorer
+  - The Roboticist
+  - The Magus
 traits:
   - trait-adaptability
   - trait-attention-to-detail
@@ -55,6 +55,17 @@ recommended_species:
   - Mekan (Assimilation Unit)
   - Digon (Gen-E)
   - Orll
+  - Koban
+  - Argynt Human
+  - Brae Human
+  - Risakin (Giant Folk)
+  - Murex (Foundation Expression)
+  - Kongi
+  - Sefalin
+  - Golem (Arcane Construct)
+  - Sentient Machine (Free Droid)
+  - Swarm (Micro-Drone Synthetic)
+  - Weti
 recommended_factions:
   - The Mekan Collective
   - Coalition of Independent Worlds
@@ -62,6 +73,14 @@ recommended_factions:
   - Technological Faction Template
   - Corporate Faction Template
   - Planetary Faction Template
+  - Kitin Collective (The Star Hive)
+  - The Outworlds
+  - Artificial Life Faction Template
+  - Hive Mind Faction Template
+  - Industrial Faction Template
+  - Mutant Faction Template
+  - Post-apocalyptic Faction Template
+  - Sentient Intelligence Faction Template
 recommended_origins:
   - Industrial
   - Colony
@@ -78,8 +97,9 @@ negative_keywords: >-
   frivolous-courtier, destructive-anarchy
 base_ws: 3
 economic_context: Technical trades & manufacturing contracts
+recommended_features:
+  - Skill Features
 ---
-
 # 1.06.03. OCCUPATION: BUILDER (BASE WS 3)
 
 * **Operational Focus:** Engineering, Fabrication, Architecture, Cybernetics, and Repair.

@@ -17,6 +17,7 @@ recommended_factions:
   - The Alterian Enclave
   - Aeld Providence
   - Interstellar Diplomats Faction Template
+  - The Silvermoon Vanguard
 recommended_origins:
   - Enlightened
   - Leisure
@@ -30,8 +31,11 @@ keywords: >-
   lights, dancing globes, luminous orbs, ambient illumination, radiant beacon,
   dark dispeller, festive glow
 negative_keywords: 'pitch blackness, shadow veil, flashbang blinding'
+discipline_ids:
+  - metafocus-energy
+area: area-selective
+range: range-close
 ---
-
 # LIGHTS Invocation
 
 ## Description & Ritual Details

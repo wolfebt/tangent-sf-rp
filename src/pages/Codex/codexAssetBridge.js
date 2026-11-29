@@ -482,7 +482,9 @@ export const adaptItemToCodexFormData = (item, matrix) => {
     base.recommended_occupations = itemRecOccus.length > 0 ? itemRecOccus : parseListField(seed?.recommended_occupations || base.recommended_occupations);
 
     const itemRecSkills = parseListField(item.recommended_skills);
-    base.recommended_skills = itemRecSkills.length > 0 ? itemRecSkills : parseListField(seed?.recommended_skills || base.recommended_skills);
+    base.recommended_skills = itemRecSkills.length > 0
+      ? itemRecSkills
+      : parseListField(item.bonus_skill_choices || seed?.recommended_skills || seed?.bonus_skill_choices || base.recommended_skills);
 
     const modRecFeatures = modsArray
       .filter(m => m && m.type === 'feature' && m.mode === 'recommended')
@@ -531,7 +533,9 @@ export const adaptItemToCodexFormData = (item, matrix) => {
     base.recommended_occupations = itemRecOccus.length > 0 ? itemRecOccus : parseListField(seed?.recommended_occupations || base.recommended_occupations);
 
     const itemRecSkills = parseListField(item.recommended_skills);
-    base.recommended_skills = itemRecSkills.length > 0 ? itemRecSkills : parseListField(seed?.recommended_skills || base.recommended_skills);
+    base.recommended_skills = itemRecSkills.length > 0
+      ? itemRecSkills
+      : parseListField(seed?.recommended_skills || item.skill_package || seed?.skill_package || base.recommended_skills);
 
     const itemRecFeatures = parseListField(item.recommended_features);
     base.recommended_features = itemRecFeatures.length > 0 ? itemRecFeatures : parseListField(seed?.recommended_features || base.recommended_features);
@@ -567,7 +571,9 @@ export const adaptItemToCodexFormData = (item, matrix) => {
     base.recommended_occupations = itemRecOccus.length > 0 ? itemRecOccus : parseListField(seed?.recommended_occupations || base.recommended_occupations);
 
     const itemRecSkills = parseListField(item.recommended_skills);
-    base.recommended_skills = itemRecSkills.length > 0 ? itemRecSkills : parseListField(seed?.recommended_skills || base.recommended_skills);
+    base.recommended_skills = itemRecSkills.length > 0
+      ? itemRecSkills
+      : parseListField(seed?.recommended_skills || item.society_skills || seed?.society_skills || base.recommended_skills);
 
     const itemRecFeatures = parseListField(item.recommended_features);
     base.recommended_features = itemRecFeatures.length > 0 ? itemRecFeatures : parseListField(seed?.recommended_features || base.recommended_features);
@@ -603,7 +609,9 @@ export const adaptItemToCodexFormData = (item, matrix) => {
     base.recommended_origins = itemRecOrigins.length > 0 ? itemRecOrigins : parseListField(seed?.recommended_origins || base.recommended_origins);
 
     const itemRecSkills = parseListField(item.recommended_skills);
-    base.recommended_skills = itemRecSkills.length > 0 ? itemRecSkills : parseListField(seed?.recommended_skills || base.recommended_skills);
+    base.recommended_skills = itemRecSkills.length > 0
+      ? itemRecSkills
+      : parseListField(seed?.recommended_skills || item.professional_skills || seed?.professional_skills || base.recommended_skills);
 
     const itemRecFeatures = parseListField(item.recommended_features || item.features);
     base.recommended_features = itemRecFeatures.length > 0 ? itemRecFeatures : parseListField(seed?.recommended_features || base.recommended_features);
@@ -645,7 +653,9 @@ export const adaptItemToCodexFormData = (item, matrix) => {
     base.recommended_occupations = itemRecOccus.length > 0 ? itemRecOccus : parseListField(seed?.recommended_occupations || base.recommended_occupations);
 
     const itemRecSkills = parseListField(item.recommended_skills);
-    base.recommended_skills = itemRecSkills.length > 0 ? itemRecSkills : parseListField(seed?.recommended_skills || base.recommended_skills);
+    base.recommended_skills = itemRecSkills.length > 0
+      ? itemRecSkills
+      : parseListField(seed?.recommended_skills || base.recommended_skills);
 
     const itemRecFeatures = parseListField(item.recommended_features);
     base.recommended_features = itemRecFeatures.length > 0 ? itemRecFeatures : parseListField(seed?.recommended_features || base.recommended_features);

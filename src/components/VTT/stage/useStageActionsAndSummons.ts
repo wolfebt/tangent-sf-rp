@@ -263,6 +263,8 @@ export const useStageActionsAndSummons = ({
     const selectedTokenIds = Object.keys(engineStore.staticData).filter((tokId) =>
       selectedAssetIds.includes(tokId)
     );
+    const clonedStatics: any[] = [];
+    const clonedPosUpdates: Array<{ id: string; x: number; y: number; z?: number }> = [];
     selectedTokenIds.forEach((tokId, idx) => {
       const srcMapTok = baseTokens.find((t: any) => t?.id === tokId);
       const srcStatic = engineStore.staticData[tokId];
@@ -281,15 +283,32 @@ export const useStageActionsAndSummons = ({
       };
       clonedTokens.push(clonedTok);
       if (srcStatic) {
-        engineStore.loadStaticEntity({
+        clonedStatics.push({
           ...srcStatic,
           id: cloneId,
           name: clonedTok.name
         });
-        engineStore.updatePosition(cloneId, nextX, nextY, Number(srcEph?.elevation_ft ?? srcEph?.z ?? 0) || 0);
+        clonedPosUpdates.push({
+          id: cloneId,
+          x: nextX,
+          y: nextY,
+          z: Number(srcEph?.elevation_ft ?? srcEph?.z ?? 0) || 0
+        });
       }
       newSelectedIds.push(cloneId);
     });
+    if (clonedStatics.length > 0) {
+      if (typeof engineStore.loadStaticEntitiesBatch === 'function') {
+        engineStore.loadStaticEntitiesBatch(clonedStatics);
+      } else {
+        clonedStatics.forEach((ent) => engineStore.loadStaticEntity(ent));
+      }
+      if (typeof engineStore.updatePositionsBatch === 'function') {
+        engineStore.updatePositionsBatch(clonedPosUpdates);
+      } else {
+        clonedPosUpdates.forEach((u) => engineStore.updatePosition(u.id, u.x, u.y, u.z));
+      }
+    }
 
     const nextObjects = [...localObjects, ...clonedObjects];
     const nextWalls = [...localWalls, ...clonedWalls];
@@ -331,14 +350,24 @@ export const useStageActionsAndSummons = ({
     const nudgedTokenIds = Object.keys(engineStore.staticData).filter((tokId) =>
       selectedAssetIds.includes(tokId)
     );
+    const nudgeUpdates: Array<{ id: string; x: number; y: number }> = [];
+    const nudgeBroadcasts: Array<{ id: string; x: number; y: number; z: number }> = [];
     nudgedTokenIds.forEach((tokId) => {
       const eph = engineStore.ephemeralData[tokId];
       if (!eph) return;
       const nextX = eph.x + dx;
       const nextY = eph.y + dy;
-      engineStore.updatePosition(tokId, nextX, nextY);
-      sync.broadcastTokenMove(tokId, nextX, nextY, eph.elevation_ft ?? 0);
+      nudgeUpdates.push({ id: tokId, x: nextX, y: nextY });
+      nudgeBroadcasts.push({ id: tokId, x: nextX, y: nextY, z: eph.elevation_ft ?? 0 });
     });
+    if (nudgeUpdates.length > 0) {
+      if (typeof engineStore.updatePositionsBatch === 'function') {
+        engineStore.updatePositionsBatch(nudgeUpdates);
+      } else {
+        nudgeUpdates.forEach((u) => engineStore.updatePosition(u.id, u.x, u.y));
+      }
+      nudgeBroadcasts.forEach((b) => sync.broadcastTokenMove(b.id, b.x, b.y, b.z));
+    }
     const nextTokens =
       nudgedTokenIds.length > 0 && Array.isArray(currentMap?.tokens)
         ? currentMap.tokens.map((t: any) =>

@@ -15,9 +15,9 @@ recommended_origins:
   - Industrial
   - Colony
 recommended_factions:
-  - Syndicate (Arcologies)
-  - Dynasty (Fortresses)
-  - Mekan (Megastructures)
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Dracon Dynasty
+  - The Mekan Collective
 essential_skills:
   - Vocation (Architect)
   - Knowledge (Technology)
@@ -41,8 +41,20 @@ modifiers: []
 keywords: 'architect, savant, rational, intellect, strategist, builder, support'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Arcologies)
+  - Dynasty (Fortresses)
+  - Mekan (Megastructures)
+recommended_species:
+  - Human (Base)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+  - Android
+  - Cyberform Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Architect
 
 

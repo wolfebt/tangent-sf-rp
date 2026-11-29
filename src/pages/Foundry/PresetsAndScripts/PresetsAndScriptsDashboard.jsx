@@ -257,11 +257,16 @@ export default function PresetsAndScriptsDashboard({ onBackToStory }) {
 
     // Reflect stepped patrol coordinates immediately in live Stage engineStore if loaded
     const eng = useEngineStore.getState();
-    updatedTokens.forEach((tok) => {
-      if (eng.ephemeralData?.[tok.id]) {
-        eng.updatePosition(tok.id, tok.x, tok.y);
+    const posUpdates = updatedTokens
+      .filter((tok) => Boolean(eng.ephemeralData?.[tok.id]))
+      .map((tok) => ({ id: tok.id, x: tok.x, y: tok.y }));
+    if (posUpdates.length > 0) {
+      if (typeof eng.updatePositionsBatch === 'function') {
+        eng.updatePositionsBatch(posUpdates);
+      } else {
+        posUpdates.forEach((u) => eng.updatePosition(u.id, u.x, u.y));
       }
-    });
+    }
 
     // Only emit story-waypoint-tripped when a stepped unit genuinely crosses a real untriggered waypoint
     const waypoints = activeMap.waypoints || [];

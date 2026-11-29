@@ -2,7 +2,7 @@
 id: shock-knuckles
 name: Shock-Knuckles
 category: augmentations
-location: "Arms / Hands"
+location: loc-left-arm
 nodes: 2
 cost: 640
 design_dc: 15
@@ -10,7 +10,7 @@ craft_dc: 15
 description: 1d6 Voltic + Stun chance.
 bp_cost: 1
 stigma: None
-type: Prosthetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -37,6 +37,10 @@ meta_level: 0
 stage: Standard
 keywords: 'shock-knuckles, augmentation, prosthetic, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Arms / Hands
+body_location: loc-left-arm
+augmentation_type_detail: Prosthetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **4.2 Hand & Foot Options (1 CP Per Option)**
 

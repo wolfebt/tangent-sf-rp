@@ -8,16 +8,16 @@ core_concept: Combat Pilot / Skirmisher / Face
 primary_attribute: Agility
 secondary_attribute: Charisma
 recommended_occupations:
-  - Spacer
+  - Drifter
   - Soldier
 recommended_origins:
   - Spacer
   - Colony
   - Militaristic
 recommended_factions:
-  - Coalition (Licensed)
-  - Entari Combine (Security)
-  - Outworlds
+  - Coalition of Independent Worlds
+  - The Entari Combine
+  - The Outworlds
 essential_skills:
   - Knowledge (Technology)
   - Knowledge (Tactics)
@@ -42,8 +42,22 @@ modifiers: []
 keywords: 'privateer, operative, artisan, adaptable, specialist, combat pilot, skirmisher'
 negative_keywords: 'incompetent, untrained, undisciplined'
 cp_chassis: 80
+faction_subdivisions:
+  - Coalition (Licensed)
+  - Entari Combine (Security)
+recommended_species:
+  - Human (Base)
+  - Premian Human
+  - Frellin
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
+  - general-quick
+  - special-acute-sense
 ---
-
 # The Privateer
 
 

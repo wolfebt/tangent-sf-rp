@@ -7,19 +7,19 @@ professional_skills:
   - Any five Physical
   - Knowledge or Vocation Skills within specialized training
 archetypes:
-  - Doctor
-  - Engineer
-  - Roboticist
-  - Cybersecurity Expert
-  - Biotechnologist
-  - Space Pilot
-  - Explorer
-  - Smuggler
-  - Bounty Hunter
-  - Racing Pilot
-  - Extreme Athlete
-  - Gamer
-  - Artist
+  - The Field Medic
+  - The Technician
+  - The Roboticist
+  - The Slicer
+  - The Geneticist
+  - The Ace
+  - The Pioneer
+  - The Smuggler
+  - The Manhunter
+  - The Racer
+  - The Daredevil
+  - The Decker
+  - The Virtuoso
 traits:
   - trait-adaptability
   - trait-expertise
@@ -54,6 +54,38 @@ recommended_species:
   - Skin (Infiltrator Synthetic)
   - Swarm (Micro-Drone Synthetic)
   - Human (Base)
+  - Alterian
+  - Draconian (Scaled Aeld)
+  - Kovian
+  - Dar (Auluran Hunter)
+  - Koda (Auluran Worker)
+  - Caprian
+  - Aquatican (Gen-E)
+  - Gen-E (Base Engineered Human)
+  - Davae (Gen-E)
+  - Digon (Gen-E)
+  - Janissary (Gen-E)
+  - Aquarian Human
+  - B’Dren Human
+  - Danai (Davae Hybrid)
+  - Draconic Human
+  - Varen (Gatekeeper)
+  - Maantene (Recon Expression)
+  - Manelli (Cerebral Expression)
+  - Murex (Foundation Expression)
+  - Rakne (Infiltration Expression)
+  - Syndess (Pilot Expression)
+  - Mobula
+  - Plasm
+  - U’Nonn (Progenitor Sovereign)
+  - Sefalin
+  - Aetherion (Progenitor Construct)
+  - Biomechanical Synthetic
+  - Eidolon (Aetherion Specialist)
+  - Mekan (Assimilation Unit)
+  - Protocol (Task Automaton)
+  - Shell (Transferred Organic)
+  - Weti
 recommended_factions:
   - Technological Faction Template
   - The Ascendancy
@@ -61,6 +93,20 @@ recommended_factions:
   - Genetic Engineering Faction Template
   - Incorporated Planetary Syndication (The Syndicate)
   - The Alterian Enclave
+  - Auluran Clans
+  - Kitin Collective (The Star Hive)
+  - The Silvermoon Vanguard
+  - Alien Faction Template
+  - Artificial Life Faction Template
+  - Corporate Faction Template
+  - Environmental Faction Template
+  - Hive Mind Faction Template
+  - Industrial Faction Template
+  - Mercenary Faction Template
+  - Military Faction Template
+  - Sentient Intelligence Faction Template
+  - Space Exploration Faction Template
+  - Space Tourism Faction Template
 recommended_origins:
   - Research
   - Industrial
@@ -77,8 +123,9 @@ negative_keywords: >-
   superstitious-ritual, careless-operator, sloppy-execution, blunt-force
 base_ws: 3
 economic_context: Contract engineering & technical commissions
+recommended_features:
+  - Skill Features
 ---
-
 # 1.06.13. OCCUPATION: SPECIALIST (BASE WS 3)
 
 * **Operational Focus:** Elite Niche Mastery — Trauma Surgeons, Cyber-Deckers, Test Pilots, Roboticists, and Forensics.

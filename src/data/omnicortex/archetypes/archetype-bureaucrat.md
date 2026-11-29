@@ -8,16 +8,16 @@ core_concept: Logistics / Support / Social Tank
 primary_attribute: Intellect
 secondary_attribute: Charisma
 recommended_occupations:
-  - Citizen (Corporate)
+  - Citizen
   - Representative
 recommended_origins:
   - Urban
   - Colony
   - Industrial
 recommended_factions:
-  - Syndicate (Middle Management)
-  - Impyrium (Administration)
-  - Entari Combine
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Impyrium Dominion
+  - The Entari Combine
 essential_skills:
   - Diplomacy
   - Knowledge (History)
@@ -44,8 +44,19 @@ modifiers: []
 keywords: 'bureaucrat, sentinel, defender, stability, order, logistics, support'
 negative_keywords: 'mindless-brute, reckless, illiterate, chaotic-anarchist, unreliable'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Middle Management)
+  - Impyrium (Administration)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Bureaucrat
 
 

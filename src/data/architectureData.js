@@ -53,7 +53,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "arcology hab-block / megastructure, architecture, structure, urban / megastructure, tl-4, self-contained",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "A self-contained city-in-a-building designed to house millions of citizens with internal weather control, hydroponics, transit, and security.\n\n**Mechanics:** SP: 7,500,000. DR: 18 (Nanocarbon). Modules: 250,000+. Residential Grid (10,000 Coffin + 5,000 Family), Hydroponics, Law Enforcement, Mag-lev transit, Commercial concourse."
+    "body": "A self-contained city-in-a-building designed to house millions of citizens with internal weather control, hydroponics, transit, and security.\n\n**Mechanics:** SP: 7,500,000. DR: 18 (Nanocarbon). Modules: 250,000+. Residential Grid (10,000 Coffin + 5,000 Family), Hydroponics, Law Enforcement, Mag-lev transit, Commercial concourse.",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "armory-module",
@@ -103,7 +109,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "armory facility module, architecture, structure, standard, tl-3, reinforced",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Reinforced security vault fitted with Grade 3 biometric locks and specialized weapon racks.\n\n**Mechanics:** Secure storage holding 50 Slots of gear. Security Grade 3 locks."
+    "body": "Reinforced security vault fitted with Grade 3 biometric locks and specialized weapon racks.\n\n**Mechanics:** Secure storage holding 50 Slots of gear. Security Grade 3 locks.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "black-market-bazaar",
@@ -153,7 +165,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "black market / bazaar, architecture, structure, outlaw / scavenger, tl-2, chaotic",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "A chaotic labyrinth of narrow passages, shipping container stalls, and hidden compartments under floorboards for illicit trade.\n\n**Mechanics:** SP: 1,200. DR: 8 (Patchwork Metal). Modules: 25. Vendor Stalls (15), Hidden Storage (4), Gambling Den (2), Armored Safe Room (4)."
+    "body": "A chaotic labyrinth of narrow passages, shipping container stalls, and hidden compartments under floorboards for illicit trade.\n\n**Mechanics:** SP: 1,200. DR: 8 (Patchwork Metal). Modules: 25. Vendor Stalls (15), Hidden Storage (4), Gambling Den (2), Armored Safe Room (4).",
+    "recommended_tl": [
+      "TL 2"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "brig-module",
@@ -203,7 +221,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "brig detention module, architecture, structure, standard, tl-3, containment",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Heavy containment cell with forcefield bars and anti-tamper locks.\n\n**Mechanics:** Holding cell with Structure 30 Forcefield walls."
+    "body": "Heavy containment cell with forcefield bars and anti-tamper locks.\n\n**Mechanics:** Holding cell with Structure 30 Forcefield walls.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "colonial-prefab-module",
@@ -253,7 +277,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "colonial prefab module, architecture, structure, frontier / modular, tl-3, standardized",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Standardized mass-produced habitat module designed for rapid frontier deployment. Walls are made of multi-layered insulating composites.\n\n**Mechanics:** Structure Points: 500 SP. DR: 12 (Plasteel/Composite). Modules: 10. Life Support (2), Bunks (2), Galley/Mess (2), Comms Array (1), Airlock (1), Storage (2)."
+    "body": "Standardized mass-produced habitat module designed for rapid frontier deployment. Walls are made of multi-layered insulating composites.\n\n**Mechanics:** Structure Points: 500 SP. DR: 12 (Plasteel/Composite). Modules: 10. Life Support (2), Bunks (2), Galley/Mess (2), Comms Array (1), Airlock (1), Storage (2).",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "crystal-sanctum-floating-spire",
@@ -303,7 +333,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 3,
     "keywords": "crystal sanctum / floating spire, architecture, structure, alterian / resonance, tl-5, towering",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Towering spire of psycho-reactive crystal floating weightlessly above ground via psionic resonance fields, housing metaphysical research sanctums.\n\n**Mechanics:** SP: 62,500. DR: 25 (Adaptive). Modules: 1,000. Focus Chamber (100, +4 Meta Skills), Archives (400), Training Halls (200), Levitation Core (100), Psionic Defenses (100)."
+    "body": "Towering spire of psycho-reactive crystal floating weightlessly above ground via psionic resonance fields, housing metaphysical research sanctums.\n\n**Mechanics:** SP: 62,500. DR: 25 (Adaptive). Modules: 1,000. Focus Chamber (100, +4 Meta Skills), Archives (400), Training Halls (200), Levitation Core (100), Psionic Defenses (100).",
+    "recommended_tl": [
+      "TL 5"
+    ],
+    "recommended_ml": [
+      "ML 3"
+    ]
   },
   {
     "id": "cyber-clinic-street-doc",
@@ -353,7 +389,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "cyber-clinic / street doc, architecture, structure, medical / underground, tl-3, compact",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Compact medical clinic tailored for rapid cybernetic surgery, trauma repair, and illicit biological modifications.\n\n**Mechanics:** SP: 200. DR: 12. Modules: 4. Surgical Chair, Autodoc Arm, Sterilization Chamber, Storage."
+    "body": "Compact medical clinic tailored for rapid cybernetic surgery, trauma repair, and illicit biological modifications.\n\n**Mechanics:** SP: 200. DR: 12. Modules: 4. Surgical Chair, Autodoc Arm, Sterilization Chamber, Storage.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "deep-core-mine-drill-site",
@@ -403,7 +445,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "deep core mine / drill site, architecture, structure, extraction, tl-3, inverted",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Inverted subterranean mining architecture spiraling deep into planetary strata with a central plasma drill vaporizing rock.\n\n**Mechanics:** SP: 5,000. DR: 12. Modules: 100. Drilling Rig (40), Mineral Processing (30), Material Elevators (10), Power Plant (20)."
+    "body": "Inverted subterranean mining architecture spiraling deep into planetary strata with a central plasma drill vaporizing rock.\n\n**Mechanics:** SP: 5,000. DR: 12. Modules: 100. Drilling Rig (40), Mineral Processing (30), Material Elevators (10), Power Plant (20).",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "forward-operating-base",
@@ -453,7 +501,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "forward operating base (fob), architecture, structure, militaristic / colony, tl-3, heavily",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Heavily fortified military outpost with ferro-concrete walls, hardened armor plating, automated turret nests, and garrison barracks for 100 troops.\n\n**Mechanics:** SP: 6,000 (+20% Bulwark). DR: 17 (Hardened). Modules: 90. Command/CIC (10), Garrison & Armory (30), Support & Vehicle Bay (20), Defenses & Shields (30)."
+    "body": "Heavily fortified military outpost with ferro-concrete walls, hardened armor plating, automated turret nests, and garrison barracks for 100 troops.\n\n**Mechanics:** SP: 6,000 (+20% Bulwark). DR: 17 (Hardened). Modules: 90. Command/CIC (10), Garrison & Armory (30), Support & Vehicle Bay (20), Defenses & Shields (30).",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "fusion-power-plant",
@@ -503,7 +557,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "fusion power plant, architecture, structure, utility, tl-3, massive",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Massive toroidal magnetic confinement fusion reactor flanked by cooling hypertowers delivering high-yield electrical and plasma power.\n\n**Mechanics:** SP: 15,000. DR: 12 (Radiation Shielded). Modules: 400. Reactor Core (200), Turbines (100), Control Room (50), Cooling Systems (50)."
+    "body": "Massive toroidal magnetic confinement fusion reactor flanked by cooling hypertowers delivering high-yield electrical and plasma power.\n\n**Mechanics:** SP: 15,000. DR: 12 (Radiation Shielded). Modules: 400. Reactor Core (200), Turbines (100), Control Room (50), Cooling Systems (50).",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "holo-deck-module",
@@ -553,7 +613,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "holo-deck simulation module, architecture, structure, standard, tl-4, volumetric",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Volumetric hard-light and sensory simulation chamber for training and recreation.\n\n**Mechanics:** Simulates any planetary environment. XP / Mastery gain from training here is +10%."
+    "body": "Volumetric hard-light and sensory simulation chamber for training and recreation.\n\n**Mechanics:** Simulates any planetary environment. XP / Mastery gain from training here is +10%.",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "med-bay-module",
@@ -603,7 +669,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "med-bay facility module, architecture, structure, standard, tl-3, standardized",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Standardized medical facility module providing sterile triage and treatment bays.\n\n**Mechanics:** Counts as Sterile Environment. Grants +2 to Medical checks."
+    "body": "Standardized medical facility module providing sterile triage and treatment bays.\n\n**Mechanics:** Counts as Sterile Environment. Grants +2 to Medical checks.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "native-longhouse-communal-shelter",
@@ -653,7 +725,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "native longhouse / communal shelter, architecture, structure, native / survivalist, tl-3, elongated",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "A large, elongated single-story structure constructed from heavy timber ribs and tightly woven thatch or treated animal hides. Serves as the central hub for a clan or extended family unit.\n\n**Mechanics:** Structure Points: 400 SP. Damage Resist: 2 (Flammable). Total Modules: 25. Module Configuration: Communal Living (10), Central Hearth (5), Storage (5), Shrine (2), Elder's Quarters (3)."
+    "body": "A large, elongated single-story structure constructed from heavy timber ribs and tightly woven thatch or treated animal hides. Serves as the central hub for a clan or extended family unit.\n\n**Mechanics:** Structure Points: 400 SP. Damage Resist: 2 (Flammable). Total Modules: 25. Module Configuration: Communal Living (10), Central Hearth (5), Storage (5), Shrine (2), Elder's Quarters (3).",
+    "recommended_tl": [
+      "TL 0"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "orbital-alloy-foundry",
@@ -703,7 +781,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "orbital alloy foundry, architecture, structure, heavy industry, tl-4, zero-gravity",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Zero-gravity industrial orbital station equipped with magnetic containment crucibles, nano-lathes, and heavy cargo airlocks for smelting asteroid ore.\n\n**Mechanics:** SP: 11,250. DR: 18 (Heat Shielding). Modules: 200. Smelting Floor (100), Fabrication (50), Docking (20), Power (20), Cooling (10)."
+    "body": "Zero-gravity industrial orbital station equipped with magnetic containment crucibles, nano-lathes, and heavy cargo airlocks for smelting asteroid ore.\n\n**Mechanics:** SP: 11,250. DR: 18 (Heat Shielding). Modules: 200. Smelting Floor (100), Fabrication (50), Docking (20), Power (20), Cooling (10).",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "orbital-habitat",
@@ -753,7 +837,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "orbital habitat, architecture, structure, macro-structuralism, tl-5, massive",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Massive rotating O'Neill cylinder generating artificial gravity, containing self-sustaining biomes, residential districts, and industrial sectors in space.\n\n**Mechanics:** SP: 1,000,000+. Modules: 100,000+. Internal centrifugal gravity, atmosphere cyclers, agricultural bands, and dock collars."
+    "body": "Massive rotating O'Neill cylinder generating artificial gravity, containing self-sustaining biomes, residential districts, and industrial sectors in space.\n\n**Mechanics:** SP: 1,000,000+. Modules: 100,000+. Internal centrifugal gravity, atmosphere cyclers, agricultural bands, and dock collars.",
+    "recommended_tl": [
+      "TL 5"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "orbital-research-station",
@@ -803,7 +893,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "orbital research station, architecture, structure, scientific / high-tech, tl-4, central",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Central vertical core with radiating horizontal research pods isolating hazardous experiments, containing bio-labs, AI servers, and crew quarters.\n\n**Mechanics:** SP: 2,250. DR: 18. Modules: 40. Labs (20), Containment (10), Server Core (5), Living Quarters (5)."
+    "body": "Central vertical core with radiating horizontal research pods isolating hazardous experiments, containing bio-labs, AI servers, and crew quarters.\n\n**Mechanics:** SP: 2,250. DR: 18. Modules: 40. Labs (20), Containment (10), Server Core (5), Living Quarters (5).",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "planetary-shield-generator",
@@ -853,7 +949,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "planetary shield generator, architecture, structure, defensive, tl-4, geodesic",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Geodesic emitter spire supported by heavy pylons projecting an energy barrier capable of deflecting planetary bombardment.\n\n**Mechanics:** SP: 19,200. DR: 50 (Active Shielding). Modules: 250. Emitter Array (150), Reactor Core (80), Cryo Cooling (20)."
+    "body": "Geodesic emitter spire supported by heavy pylons projecting an energy barrier capable of deflecting planetary bombardment.\n\n**Mechanics:** SP: 19,200. DR: 50 (Active Shielding). Modules: 250. Emitter Array (150), Reactor Core (80), Cryo Cooling (20).",
+    "recommended_tl": [
+      "TL 4"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "transit-hub-spaceport-terminal",
@@ -903,7 +1005,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "transit hub / spaceport terminal, architecture, structure, commercial / transit, tl-3, sprawling",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Sprawling transit hub featuring central vaulted atrium, landing pads, hangars, customs gates, duty-free shopping, and automated cargo storage.\n\n**Mechanics:** SP: 60,000. DR: 12. Modules: 2,000. Hangar Bays (1,000), Cargo Warehousing (500), Commercial Concourse (300), Admin/Control (100), Fueling Systems (100)."
+    "body": "Sprawling transit hub featuring central vaulted atrium, landing pads, hangars, customs gates, duty-free shopping, and automated cargo storage.\n\n**Mechanics:** SP: 60,000. DR: 12. Modules: 2,000. Hangar Bays (1,000), Cargo Warehousing (500), Commercial Concourse (300), Admin/Control (100), Fueling Systems (100).",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   },
   {
     "id": "workshop-module",
@@ -953,7 +1061,13 @@ export const DEFAULT_ARCHITECTURE = [
     "meta_level": 0,
     "keywords": "workshop facility module, architecture, structure, standard, tl-3, equipped",
     "negative_keywords": "mobile-infantry, personal-weapon, portable-trinket",
-    "body": "Equipped with heavy tooling benches, diagnostic computers, and repair suites.\n\n**Mechanics:** Contains Engineering Tools. Reduces Crafting Time by 25%."
+    "body": "Equipped with heavy tooling benches, diagnostic computers, and repair suites.\n\n**Mechanics:** Contains Engineering Tools. Reduces Crafting Time by 25%.",
+    "recommended_tl": [
+      "TL 3"
+    ],
+    "recommended_ml": [
+      "ML 0"
+    ]
   }
 ];
 export const getArchitectureById = (id) => DEFAULT_ARCHITECTURE.find(a => a.id === id);

@@ -9,9 +9,11 @@ dr: 5
 sp: 10
 durability: 10
 body_locations:
-  - Torso
-  - Arms
-  - Legs
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 coverage: Standard
 component_slots: 2
 sockets:

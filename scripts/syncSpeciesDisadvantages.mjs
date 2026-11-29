@@ -54,9 +54,16 @@ function syncDisadvantages() {
       rules = `Hindrance: Grants ${refundCP} CP refund upon selection.`;
     }
 
+    const keywords = typeof data.keywords === 'string'
+      ? data.keywords.trim()
+      : (Array.isArray(data.keywords) ? data.keywords.join(', ') : '');
+    const negativeKeywords = typeof data.negative_keywords === 'string'
+      ? data.negative_keywords.trim()
+      : (Array.isArray(data.negative_keywords) ? data.negative_keywords.join(', ') : '');
+
     const rawDisObj = {
       id,
-      code: id.replace('disadvantage-', '').replace('species-', ''),
+      code: data.code || id.replace('disadvantage-', '').replace('species-', ''),
       name,
       category: 'disadvantages',
       disadvantage_type: disType,
@@ -73,6 +80,12 @@ function syncDisadvantages() {
       mechanics,
       mechanic: mechanics,
       rules,
+      special_rules: data.special_rules || rules,
+      ...(data.tier_costs ? { tier_costs: data.tier_costs } : {}),
+      ...(data.notes ? { notes: data.notes } : {}),
+      ...(Array.isArray(data.notesList) ? { notesList: data.notesList } : {}),
+      keywords,
+      negative_keywords: negativeKeywords,
       modifiers: Array.isArray(data.modifiers) ? data.modifiers : [],
       body
     };

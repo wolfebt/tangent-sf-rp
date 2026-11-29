@@ -29,8 +29,11 @@ keywords: >-
   analyze energy, radiation spectrometer, thermal scan, plasma analysis,
   electromagnetic reading, energy signature
 negative_keywords: 'blind guess, uncalibrated instrument, dark matter'
+discipline_ids:
+  - metafocus-energy
+area: area-single-target
+range: range-line-of-sight
 ---
-
 # ANALYZE ENERGY Invocation
 
 ## Description & Ritual Details

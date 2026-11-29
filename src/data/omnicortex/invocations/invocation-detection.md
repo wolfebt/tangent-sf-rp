@@ -36,8 +36,11 @@ keywords: >-
 negative_keywords: >-
   mindless brute, crude demolition, blind aggression, anti-intellectual, loud
   bludgeoning
+discipline_ids:
+  - metafocus-mental
+area: area-cone
+range: range-long
 ---
-
 # DETECTION Invocation
 
 ## Description & Ritual Details

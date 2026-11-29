@@ -39,7 +39,8 @@ armor_class: Jewelry
 armor_type: Jewelry
 mobility_penalty: 0
 body_locations:
-  - Arms
+  - loc-left-arm
+  - loc-right-arm
 craft_dc: 10
 design_dc: 10
 cost: 160

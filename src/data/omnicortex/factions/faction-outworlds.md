@@ -23,7 +23,7 @@ typical_archetypes:
   - The Pioneer
   - The Raider
   - The Smuggler
-  - The Salvage-Specialist
+  - The Salvage-specialist
 skill_package:
   - Mechanics (Jury-Rigging) (+5)
   - Survival (Scavenging) (+4)
@@ -78,16 +78,32 @@ recommended_species:
   - Thorn
   - Jorni
   - Kizin
+  - Prokos (Auluran Biform)
+  - Chimera (Gen-E)
+  - Argynt Human
+  - B’Dren Human
+  - Brae Human
+  - Dwerg Human
+  - Nian Human
+  - Risakin (Giant Folk)
+  - Orll
+  - Eakren (Corrupted Aberration)
+  - Tenen (Sha’nor Spectral)
+  - Sentient Machine (Free Droid)
+  - Truldan
+  - Weti
 recommended_origins:
   - Hostile
   - Colony
   - Spacer
   - Industrial
+  - Agricultural
 recommended_occupations:
   - Drifter
   - Criminal
   - Scout
   - Builder
+  - Merchant
 keywords: >-
   wild-frontier, used-futurism, scrap-salvage, self-rule, rugged-survival,
   kinetic-weaponry, decentralized-anarchy, drift-stations
@@ -95,7 +111,6 @@ negative_keywords: >-
   aristocratic-privilege, clean-spires, corporate-monopoly, rigid-bureaucracy,
   delicate, pampered
 ---
-
 # 1.04. MAJOR FACTION: THE OUTWORLDS (+0 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

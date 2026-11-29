@@ -15,9 +15,9 @@ recommended_origins:
   - Research
   - Leisure
 recommended_factions:
-  - Auluran
-  - Alterian Enclave
-  - Ascendancy
+  - Auluran Clans
+  - The Alterian Enclave
+  - The Ascendancy
 essential_skills:
   - Insight
   - Diplomacy
@@ -43,8 +43,17 @@ modifiers: []
 keywords: 'mystic, visionary, idealist, leadership, charisma, diviner, support'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+recommended_features:
+  - discipline-awakened
+  - discipline-centering
+  - ability-iron-will
 ---
-
 # The Mystic
 
 

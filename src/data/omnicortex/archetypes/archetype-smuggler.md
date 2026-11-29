@@ -15,9 +15,9 @@ recommended_origins:
   - Urban
   - Colony
 recommended_factions:
-  - Outworlds
-  - Coalition
-  - Syndicate (Black Market)
+  - The Outworlds
+  - Coalition of Independent Worlds
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Piloting
   - Stealth
@@ -42,8 +42,20 @@ modifiers: []
 keywords: 'smuggler, operative, artisan, adaptable, specialist, transport, stealth'
 negative_keywords: 'heavy-plating, blunt-assault, loud, clumsy'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Black Market)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - skill-stealthy
+  - special-darksight
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Smuggler
 
 

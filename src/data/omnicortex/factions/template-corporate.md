@@ -12,16 +12,15 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Highly diverse (Humans prevalent)
 typical_archetypes:
-  - The Executive
-  - The Fixer
-  - The Auditor
-  - The Corporate Spy
-  - The PR Rep
-  - The Security Chief
-  - The Data Broker
-  - The R\&D Scientist
-  - The HR Enforcer
-  - The Asset Liquidator
+  - The Company Man
+  - The Broker
+  - The Bureaucrat
+  - The Operative
+  - The Icon
+  - The Security Officer
+  - The Theoretician
+  - The Bailiff
+  - The Manhunter
 skill_package:
   - Finance (+5)
   - Diplomacy (Negotiation) (+5)
@@ -53,6 +52,10 @@ recommended_species:
   - Premian Human
   - Cyberform Human
   - Android
+  - Aquatican (Gen-E)
+  - Janissary (Gen-E)
+  - Protocol (Task Automaton)
+  - Skin (Infiltrator Synthetic)
 recommended_origins:
   - Urban
   - Industrial
@@ -62,6 +65,9 @@ recommended_occupations:
   - Representative
   - Agent
   - Specialist
+  - Builder
+  - Citizen
+  - Entertainer
 keywords: >-
   megacorporate-conglomerate, profit-motive, executive-privilege,
   contract-binding, market-dominance
@@ -69,7 +75,6 @@ negative_keywords: >-
   philanthropy, socialist-collective, spiritual-devotion,
   uncalculated-recklessness
 ---
-
 # 1.04. ARCHETYPAL FACTION: 03. CORPORATE SYNDICATE (+3 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

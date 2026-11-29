@@ -2,7 +2,7 @@
 id: fortified-skeleton
 name: Fortified Skeleton
 category: augmentations
-location: "Full Body / Systemic"
+location: loc-systemic
 nodes: 15
 cost: 40960
 design_dc: 30
@@ -10,7 +10,7 @@ craft_dc: 30
 description: 'DR 10, +1 Strength, DR 20 vs falls.'
 dr: 10
 stigma: None
-type: Cybernetic Armor
+type: aug_type-dermal
 costs:
   cp: 0
   bp: 0
@@ -37,6 +37,10 @@ meta_level: 0
 stage: Heavy
 keywords: 'fortified skeleton, augmentation, cybernetic armor, heavy, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Full Body / Systemic
+body_location: loc-systemic
+augmentation_type_detail: Cybernetic Armor
+augmentation_type: aug_type-dermal
 ---
 Category: **5.1 Integrated Cybernetic Armor**
 

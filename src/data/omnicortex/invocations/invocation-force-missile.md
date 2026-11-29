@@ -29,8 +29,11 @@ keywords: >-
   force missile, kinetic dart, homing projectile, unerring strike, force bolt,
   vector dart, kinetic tracking dart
 negative_keywords: 'missed spray, inaccurate scatter, heavy ballistic artillery, physical arrow'
+discipline_ids:
+  - metafocus-energy
+area: area-single-target
+range: range-medium
 ---
-
 # FORCE MISSILE Invocation
 
 ## Description & Ritual Details

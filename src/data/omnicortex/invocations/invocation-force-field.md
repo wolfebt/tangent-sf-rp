@@ -29,8 +29,11 @@ keywords: >-
   force field, energy bubble, 360 shield, perimeter dome, kinetic sphere,
   hard-light dome, total containment
 negative_keywords: 'flanking opening, unshielded flank, localized weak spot'
+discipline_ids:
+  - metafocus-energy
+area: area-small-burst
+range: range-self-touch
 ---
-
 # FORCE FIELD Invocation
 
 ## Description & Ritual Details

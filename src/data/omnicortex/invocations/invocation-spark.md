@@ -30,8 +30,11 @@ keywords: >-
   spark, electrical discharge, fire starter, ignition arc, micro capacitor,
   campfire kindle, static zap
 negative_keywords: 'megaton blast, flood, freezing blizzard'
+discipline_ids:
+  - metafocus-energy
+area: area-single-target
+range: range-close
 ---
-
 # SPARK Invocation
 
 ## Description & Ritual Details

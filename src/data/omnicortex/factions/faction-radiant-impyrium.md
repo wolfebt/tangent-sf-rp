@@ -23,8 +23,14 @@ typical_archetypes:
   - The Magus
   - The Architect
   - The Theoretician
-  - The Net-Architect
-skill_package: []
+  - The Net-architect
+skill_package:
+  - Academics (+5)
+  - Athletics (+4)
+  - Diplomacy (+4)
+  - Ranged (+3)
+  - Technology (+2)
+  - Architect (+2)
 recommended_features:
   - Awakened
   - Tech Interface
@@ -72,10 +78,12 @@ recommended_species:
   - Human (Base)
   - Impyrium Psion (Gen-E)
   - Janissary (Gen-E)
+  - Digon (Gen-E)
 recommended_origins:
   - Enlightened
   - Urban
   - Research
+  - Militaristic
 recommended_occupations:
   - Adept
   - Scholar
@@ -88,7 +96,6 @@ negative_keywords: >-
   stagnant-decay, barbaric-chaos, primitive-tools, emotional-hysteria,
   crude-scrap, dark-corruption
 ---
-
 # 1.04. THE IMPYRIUM: RADIANT IMPYRIUM — THE ENLIGHTENED AGE (+5 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

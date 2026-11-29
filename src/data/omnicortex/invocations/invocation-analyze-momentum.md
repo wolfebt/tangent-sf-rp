@@ -29,8 +29,11 @@ keywords: >-
   analyze momentum, inertial tracking, vector calculus, kinetic trajectory,
   projectile prediction, velocity scanning
 negative_keywords: 'erratic blind fire, random chaos, uncalculated brawling'
+discipline_ids:
+  - metafocus-energy
+area: area-single-target
+range: range-line-of-sight
 ---
-
 # ANALYZE MOMENTUM Invocation
 
 ## Description & Ritual Details

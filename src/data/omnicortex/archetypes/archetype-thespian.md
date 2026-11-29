@@ -9,15 +9,15 @@ primary_attribute: Charisma
 secondary_attribute: Wisdom
 recommended_occupations:
   - Entertainer
-  - Spy
+  - Agent
 recommended_origins:
   - Urban
   - Leisure
   - Enlightened
 recommended_factions:
-  - Entari Combine (Culture)
-  - Alterian Enclave (High Art)
-  - Syndicate (Media)
+  - The Entari Combine
+  - The Alterian Enclave
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Expression (any)
   - Diplomacy
@@ -44,8 +44,21 @@ modifiers: []
 keywords: 'thespian, operative, artisan, adaptable, specialist, face, infiltrator'
 negative_keywords: 'heavy-plating, blunt-assault, loud, clumsy'
 cp_chassis: 80
+faction_subdivisions:
+  - Entari Combine (Culture)
+  - Alterian Enclave (High Art)
+  - Syndicate (Media)
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - skill-silver-tongue
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Thespian
 
 

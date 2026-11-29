@@ -26,13 +26,27 @@ export const VoiceCommsBar = ({ className = '' }) => {
   const {
     isConnected,
     isConnecting,
+    isReconnecting,
     currentRoomName,
     roomDisplayName,
     isMuted,
     isDeafened,
     isSpeaking,
-    activeSpeakers,
-    participants,
+    activeSpeakers = [],
+    participants = [],
+    participantVolumes = {},
+    setParticipantVolume,
+    canPlaybackAudio = true,
+    startAudioPlayback,
+    connectionQuality,
+    micUnavailable,
+    audioInputDevices = [],
+    audioOutputDevices = [],
+    selectedMicId = '',
+    selectedSpeakerId = '',
+    refreshAudioDevices,
+    switchAudioInput,
+    switchAudioOutput,
     isPushToTalk,
     pttKey,
     isPttPressed,
@@ -41,13 +55,14 @@ export const VoiceCommsBar = ({ className = '' }) => {
     disconnectVoiceRoom,
     toggleMute,
     toggleDeafen,
-    connectionError
+    connectionError,
+    clearConnectionError
   } = useVoiceChat();
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
 
-  if (!isConnected && !isConnecting) {
+  if (!isConnected && !isConnecting && !connectionError) {
     return null;
   }
 
@@ -67,6 +82,32 @@ export const VoiceCommsBar = ({ className = '' }) => {
 
   return (
     <div className={`w-full bg-slate-950/95 border-t border-cyan-500/40 shadow-[0_-4px_20px_rgba(6,182,212,0.15)] select-none font-sans z-30 transition-all ${isNetworkDesktopRoute ? 'md:hidden' : ''} ${className}`}>
+      {connectionError && (
+        <div className="px-3 py-1.5 bg-rose-950/90 border-b border-rose-500/50 text-rose-200 text-[11px] font-mono flex items-center justify-between gap-2">
+          <span className="truncate">VOICE ERROR: {connectionError}</span>
+          <button
+            type="button"
+            onClick={() => clearConnectionError?.()}
+            className="px-1.5 py-0.5 rounded bg-rose-900/80 hover:bg-rose-800 text-rose-100 text-[10px] font-bold shrink-0 cursor-pointer"
+          >
+            DISMISS
+          </button>
+        </div>
+      )}
+      {isConnected && !canPlaybackAudio && (
+        <div className="px-3 py-1.5 bg-amber-950/90 border-b border-amber-500/50 text-amber-200 text-[11px] font-mono flex items-center justify-between gap-2">
+          <span className="truncate">Browser blocked voice audio playback. Click to unlock audio.</span>
+          <button
+            type="button"
+            onClick={() => startAudioPlayback?.()}
+            className="px-2 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-bold shrink-0 cursor-pointer"
+          >
+            ENABLE AUDIO
+          </button>
+        </div>
+      )}
+      {(isConnected || isConnecting) && (
+      <>
       {/* Top Banner / Collapsible Roster */}
       {isExpanded && (
         <div className="p-3 bg-slate-900/95 border-b border-slate-800 text-xs flex flex-col gap-2 max-h-48 overflow-y-auto">
@@ -100,7 +141,7 @@ export const VoiceCommsBar = ({ className = '' }) => {
                   {userHandle ? `@${userHandle}` : currentUser?.displayName || 'Local Operator'}
                 </span>
                 <span className="text-[9.5px] font-mono text-slate-400">
-                  {isMuted ? 'Muted' : isSpeaking ? 'Transmitting...' : 'Ready'}
+                  {micUnavailable ? 'Listen-Only' : isMuted ? 'Muted' : isSpeaking ? 'Transmitting...' : 'Ready'}
                 </span>
               </div>
             </div>
@@ -108,31 +149,50 @@ export const VoiceCommsBar = ({ className = '' }) => {
             {/* Remote Participants */}
             {participants.map((p) => {
               const speaking = activeSpeakers.includes(p.identity) || p.isSpeaking;
+              const vol = p.trackSid ? (participantVolumes[p.trackSid] ?? 1) : 1;
               return (
                 <div 
                   key={p.identity} 
-                  className={`flex items-center gap-2 p-2 rounded-lg border transition-all ${
+                  className={`flex flex-col gap-1.5 p-2 rounded-lg border transition-all ${
                     speaking
                       ? 'bg-cyan-950/40 border-cyan-500/80 shadow-[0_0_10px_rgba(6,182,212,0.3)]'
                       : 'bg-slate-950/60 border-slate-800'
                   }`}
                 >
-                  <div className="relative">
-                    <div className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-[11px] text-white border ${
-                      speaking ? 'bg-cyan-600 border-cyan-400 animate-soft-back-glow' : 'bg-slate-800 border-slate-700'
-                    }`}>
-                      {p.name?.substring(0, 2).toUpperCase() || 'OP'}
+                  <div className="flex items-center gap-2">
+                    <div className="relative">
+                      <div className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-[11px] text-white border ${
+                        speaking ? 'bg-cyan-600 border-cyan-400 animate-soft-back-glow' : 'bg-slate-800 border-slate-700'
+                      }`}>
+                        {p.name?.substring(0, 2).toUpperCase() || 'OP'}
+                      </div>
+                      {speaking && (
+                        <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-cyan-400 animate-soft-badge-glow" />
+                      )}
                     </div>
-                    {speaking && (
-                      <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-cyan-400 animate-soft-badge-glow" />
-                    )}
+                    <div className="flex flex-col min-w-0 flex-1">
+                      <span className="font-bold text-slate-100 truncate text-[11.5px]">{p.name}</span>
+                      <span className="text-[9.5px] font-mono text-slate-400 truncate">
+                        {p.metadata?.personaRole || p.metadata?.role || (speaking ? 'Speaking...' : 'Standby')}
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex flex-col min-w-0 flex-1">
-                    <span className="font-bold text-slate-100 truncate text-[11.5px]">{p.name}</span>
-                    <span className="text-[9.5px] font-mono text-slate-400 truncate">
-                      {p.metadata?.role || (speaking ? 'Speaking...' : 'Standby')}
-                    </span>
-                  </div>
+                  {p.trackSid && (
+                    <div className="flex items-center gap-1.5 text-[9.5px] font-mono text-slate-400">
+                      <Volume2 size={11} className="shrink-0 text-cyan-400" />
+                      <input
+                        type="range"
+                        min={0}
+                        max={1}
+                        step={0.05}
+                        value={vol}
+                        onChange={(e) => setParticipantVolume?.(p.trackSid, parseFloat(e.target.value))}
+                        aria-label={`Volume for ${p.name}`}
+                        className="w-full accent-cyan-400 cursor-pointer h-1"
+                      />
+                      <span className="w-7 text-right">{Math.round(vol * 100)}%</span>
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -145,9 +205,9 @@ export const VoiceCommsBar = ({ className = '' }) => {
         {/* Left: Frequency Info & Waveform */}
         <div className="flex items-center gap-3 min-w-0">
           <div className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-950/80 border border-cyan-500/50 text-cyan-400 shrink-0">
-            <Radio size={16} className={isConnecting ? 'animate-spin' : isSpeaking ? 'animate-bounce' : ''} />
+            <Radio size={16} className={isConnecting || isReconnecting ? 'animate-spin' : isSpeaking ? 'animate-bounce' : ''} />
             <span className={`absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full border border-black ${
-              isConnecting ? 'bg-amber-400 animate-soft-badge-glow' : 'bg-emerald-400 animate-soft-badge-glow shadow-[0_0_6px_#10b981]'
+              isConnecting || isReconnecting ? 'bg-amber-400 animate-soft-badge-glow' : 'bg-emerald-400 animate-soft-badge-glow shadow-[0_0_6px_#10b981]'
             }`} />
           </div>
 
@@ -156,8 +216,14 @@ export const VoiceCommsBar = ({ className = '' }) => {
               <span className="text-xs font-mono font-bold tracking-wide text-cyan-300 uppercase truncate">
                 {roomDisplayName || currentRoomName || 'SECURE COMM FREQ'}
               </span>
-              <span className="hidden sm:inline px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-400 font-mono text-[9px] font-bold border border-cyan-500/40">
-                VOICE LIVE
+              <span className={`hidden sm:inline px-1.5 py-0.2 rounded font-mono text-[9px] font-bold border ${
+                isReconnecting
+                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                  : connectionQuality === 'poor'
+                  ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                  : 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40'
+              }`}>
+                {isReconnecting ? 'RECONNECTING' : connectionQuality === 'poor' ? 'WEAK SIGNAL' : 'VOICE LIVE'}
               </span>
             </div>
 
@@ -229,7 +295,11 @@ export const VoiceCommsBar = ({ className = '' }) => {
           <div className="relative">
             <button
               type="button"
-              onClick={() => setShowSettings(!showSettings)}
+              onClick={() => {
+                const next = !showSettings;
+                setShowSettings(next);
+                if (next) void refreshAudioDevices?.();
+              }}
               className={`p-2 rounded-xl border transition-all cursor-pointer ${
                 showSettings 
                   ? 'bg-cyan-950 border-cyan-500 text-cyan-300' 
@@ -301,6 +371,42 @@ export const VoiceCommsBar = ({ className = '' }) => {
                     </div>
                   )}
 
+                  {audioInputDevices.length > 0 && (
+                    <div>
+                      <label className="block text-[10px] text-slate-400 uppercase mb-1">Microphone</label>
+                      <select
+                        value={selectedMicId}
+                        onChange={(e) => switchAudioInput?.(e.target.value)}
+                        className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-2 py-1 text-xs focus:border-cyan-400 outline-none cursor-pointer"
+                      >
+                        <option value="">System Default</option>
+                        {audioInputDevices.map((d) => (
+                          <option key={d.deviceId} value={d.deviceId}>
+                            {d.label || `Mic ${d.deviceId.slice(0, 6)}`}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
+                  {audioOutputDevices.length > 0 && (
+                    <div>
+                      <label className="block text-[10px] text-slate-400 uppercase mb-1">Output Speaker</label>
+                      <select
+                        value={selectedSpeakerId}
+                        onChange={(e) => switchAudioOutput?.(e.target.value)}
+                        className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-2 py-1 text-xs focus:border-cyan-400 outline-none cursor-pointer"
+                      >
+                        <option value="">System Default</option>
+                        {audioOutputDevices.map((d) => (
+                          <option key={d.deviceId} value={d.deviceId}>
+                            {d.label || `Speaker ${d.deviceId.slice(0, 6)}`}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
                   <div className="text-[9.5px] text-slate-500 italic pt-1 border-t border-slate-900">
                     LiveKit SFU Adaptive Opus Audio (48kHz)
                   </div>
@@ -331,6 +437,8 @@ export const VoiceCommsBar = ({ className = '' }) => {
           </button>
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 };

@@ -2,9 +2,9 @@
 id: bone-spur-extrusions
 name: Bone-Spur Extrusions (Wolverine Claws)
 category: augmentations
-type: Bioware (Genetic/Graft)
+type: aug_type-bioware
 subcategory: 'Biological: Bio-Weapons & Offense'
-location: Arm (Forearm)
+location: loc-left-arm
 tech_level: 4
 meta_level: 0
 craft_dc: 15
@@ -32,6 +32,10 @@ keywords: >-
   bone-spur extrusions (wolverine claws), augmentation, bioware (genetic/graft),
   tl-4
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Arm (Forearm)
+body_location: loc-left-arm
+augmentation_type_detail: Bioware (Genetic/Graft)
+augmentation_type: aug_type-bioware
 ---
 Category: **Biological: Bio-Weapons & Offense**
 

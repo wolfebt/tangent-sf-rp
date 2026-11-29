@@ -7,11 +7,17 @@ import {
   addDoc, 
   updateDoc, 
   deleteDoc, 
+  deleteField,
+  runTransaction,
+  arrayUnion,
+  arrayRemove,
+  writeBatch,
   query, 
   where, 
   orderBy, 
   limit, 
   limitToLast,
+  endBefore,
   onSnapshot, 
   serverTimestamp 
 } from 'firebase/firestore';
@@ -97,35 +103,50 @@ export const ChatService = {
     }
   },
 
+  // Resolve per-viewer DM display name so recipients never see their own handle
+  resolveDmDisplayName(channel, currentUserUid) {
+    if (!channel) return 'Channel';
+    const idStr = String(channel.id || '');
+    const isCharDm =
+      channel.recipientType === 'character' ||
+      Boolean(channel.targetPersona) ||
+      idStr.startsWith('dm_char_');
+    const isDirect = channel.type === 'direct' || idStr.startsWith('dm_');
+
+    if (isDirect && !isCharDm && currentUserUid && channel.memberDetails && typeof channel.memberDetails === 'object') {
+      const otherEntry = Object.entries(channel.memberDetails).find(
+        ([uid, detail]) => uid !== currentUserUid && detail?.handle
+      );
+      if (otherEntry) {
+        return `@${otherEntry[1].handle}`;
+      }
+    }
+    return channel.displayName || (channel.name ? `#${channel.name}` : 'Channel');
+  },
+
   // Subscribe to all channels visible to current user (with instant cache hydration)
   subscribeToUserChannels(currentUser, callback) {
-    // 1. Instantly emit cached channels from IndexedDB if available
+    let active = true;
+    let liveReceived = false;
+
+    // 1. Instantly emit cached channels from IndexedDB if live data hasn't arrived yet
     StorageService.getItem('tangent_channels_cache', null).then(cached => {
+      if (!active || liveReceived) return;
       if (Array.isArray(cached) && cached.length > 0) {
         callback(cached);
       } else {
         callback(DEFAULT_PUBLIC_CHANNELS);
       }
     }).catch(() => {
-      callback(DEFAULT_PUBLIC_CHANNELS);
+      if (active && !liveReceived) {
+        callback(DEFAULT_PUBLIC_CHANNELS);
+      }
     });
 
-    if (isFirestoreQuotaExhausted()) {
-      return () => {};
-    }
-
-    if (!currentUser) {
-      const q = query(
-        collection(db, 'channels'),
-        where('isPublic', '==', true)
-      );
-      return onSnapshot(q, (snapshot) => {
-        const list = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-        callback(list);
-        StorageService.setItem('tangent_channels_cache', list).catch(() => {});
-      }, (err) => {
-        handleFirestoreQuotaError(err);
-      });
+    if (!currentUser || !auth?.currentUser || isFirestoreQuotaExhausted()) {
+      return () => {
+        active = false;
+      };
     }
 
     // Two safe queries combined in memory: public channels + channels user is a member of
@@ -133,6 +154,7 @@ export const ChatService = {
     let memberList = [];
 
     const emitCombined = () => {
+      if (!active) return;
       const map = new Map();
       [...publicList, ...memberList].forEach(ch => {
         map.set(ch.id, ch);
@@ -147,6 +169,7 @@ export const ChatService = {
       where('isPublic', '==', true)
     );
     const unsubPublic = onSnapshot(qPublic, (snap) => {
+      liveReceived = true;
       publicList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       emitCombined();
     }, (err) => {
@@ -158,6 +181,7 @@ export const ChatService = {
       where('members', 'array-contains', currentUser.uid)
     );
     const unsubMember = onSnapshot(qMember, (snap) => {
+      liveReceived = true;
       memberList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       emitCombined();
     }, (err) => {
@@ -165,6 +189,7 @@ export const ChatService = {
     });
 
     return () => {
+      active = false;
       if (unsubPublic) unsubPublic();
       if (unsubMember) unsubMember();
     };
@@ -173,22 +198,29 @@ export const ChatService = {
   // Subscribe to live messages in a specific channel (with instant cache hydration)
   subscribeToMessages(channelId, callback, maxLimit = 100) {
     if (!channelId) return () => {};
+    let active = true;
+    let liveReceived = false;
 
-    // 1. Immediately hydrate cached messages for this channel
+    // 1. Immediately hydrate cached messages for this channel if live snapshot hasn't fired
     StorageService.getItem(`tangent_messages_cache_${channelId}`, null).then(cached => {
+      if (!active || liveReceived) return;
       if (Array.isArray(cached) && cached.length > 0) {
         callback(cached);
       }
     }).catch(() => {});
 
-    if (isFirestoreQuotaExhausted()) {
-      return () => {};
+    if (!auth?.currentUser || isFirestoreQuotaExhausted()) {
+      return () => {
+        active = false;
+      };
     }
 
     const messagesRef = collection(db, 'channels', channelId, 'messages');
     const q = query(messagesRef, orderBy('createdAt', 'asc'), limitToLast(maxLimit));
 
-    return onSnapshot(q, (snapshot) => {
+    const unsub = onSnapshot(q, (snapshot) => {
+      if (!active) return;
+      liveReceived = true;
       const messages = snapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data()
@@ -198,6 +230,33 @@ export const ChatService = {
     }, (err) => {
       handleFirestoreQuotaError(err);
     });
+
+    return () => {
+      active = false;
+      if (unsub) unsub();
+    };
+  },
+
+  // Fetch older paginated messages preceding the earliest loaded message
+  async fetchOlderMessages(channelId, oldestMessage, pageSize = 50) {
+    if (!channelId || !oldestMessage?.createdAt || !db || !auth?.currentUser || isFirestoreQuotaExhausted()) {
+      return [];
+    }
+    try {
+      const messagesRef = collection(db, 'channels', channelId, 'messages');
+      const q = query(
+        messagesRef,
+        orderBy('createdAt', 'asc'),
+        endBefore(oldestMessage.createdAt),
+        limitToLast(pageSize)
+      );
+      const snap = await getDocs(q);
+      return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    } catch (err) {
+      handleFirestoreQuotaError(err);
+      console.warn(`[ChatService] Error fetching older messages for ${channelId}:`, err);
+      return [];
+    }
   },
 
   // Fetch all channel messages snapshot (e.g. for printing or export)
@@ -217,21 +276,28 @@ export const ChatService = {
     }
   },
 
+  // Sliding-window client send rate limiter (6/5s, 25/60s)
+  _messageSendTimestamps: [],
+  _checkSendRateLimit() {
+    const now = Date.now();
+    this._messageSendTimestamps = this._messageSendTimestamps.filter(ts => now - ts < 60000);
+    const recent5s = this._messageSendTimestamps.filter(ts => now - ts < 5000);
+    if (recent5s.length >= 6 || this._messageSendTimestamps.length >= 25) {
+      throw new Error('Rate limit reached. Please wait a moment before transmitting again.');
+    }
+    this._messageSendTimestamps.push(now);
+  },
+
   // Send a message
-  async sendMessage(channelId, messagePayload) {
+  async sendMessage(channelId, messagePayload, options = {}) {
     if (!channelId) throw new Error('Channel ID is required');
 
-    // If channel is marked as read-only (like persona telemetry logs), reject non-log chatter
-    if (db && !messagePayload.isReadOnlyLog) {
-      try {
-        const channelDocRef = doc(db, 'channels', channelId);
-        const cSnap = await getDoc(channelDocRef);
-        if (cSnap.exists() && cSnap.data().isReadOnly) {
-          throw new Error('This frequency is a read-only audit stream. Messages cannot be transmitted here.');
-        }
-      } catch (err) {
-        if (err.message && err.message.includes('read-only')) throw err;
-      }
+    if (options.isReadOnly && !messagePayload.isReadOnlyLog) {
+      throw new Error('This frequency is a read-only audit stream. Messages cannot be transmitted here.');
+    }
+
+    if (!messagePayload.isReadOnlyLog) {
+      this._checkSendRateLimit();
     }
 
     const messagesRef = collection(db, 'channels', channelId, 'messages');
@@ -453,16 +519,16 @@ export const ChatService = {
       ? new Date(uData.lastSeenLocal).getTime()
       : 0;
 
-    // Stale heartbeat beyond 5 minutes (300,000 ms) -> offline
-    if (lastSeenMs && Date.now() - lastSeenMs > 300000) {
+    // Stale heartbeat beyond 6 minutes (360,000 ms) -> offline (aligned with 120s heartbeat)
+    if (lastSeenMs && Date.now() - lastSeenMs > 360000) {
       return 'offline';
     }
 
     if (rawStatus === 'dnd') return 'dnd';
     if (rawStatus === 'idle') return 'idle';
     if (rawStatus === 'online') {
-      // If no heartbeat update in 3.5 minutes, show as idle
-      if (lastSeenMs && Date.now() - lastSeenMs > 210000) {
+      // If no heartbeat update in 4 minutes, show as idle
+      if (lastSeenMs && Date.now() - lastSeenMs > 240000) {
         return 'idle';
       }
       return 'online';
@@ -581,19 +647,27 @@ export const ChatService = {
 
   // Real-time listener for user directory and presence (Zero Read-Amplification)
   subscribeToUsersPresence(currentUserId, callback) {
-    // 1. Immediately emit cached directory if available
+    let active = true;
+    let liveReceived = false;
+
+    // 1. Immediately emit cached directory if live data hasn't arrived yet
     StorageService.getItem('tangent_users_presence_cache', null).then(cached => {
+      if (!active || liveReceived) return;
       if (Array.isArray(cached) && cached.length > 0) {
         callback(cached);
       }
     }).catch(() => {});
 
-    if (isFirestoreQuotaExhausted()) {
-      return () => {};
+    if (!currentUserId || !auth?.currentUser || isFirestoreQuotaExhausted()) {
+      return () => {
+        active = false;
+      };
     }
 
     const usersRef = collection(db, 'users');
-    return onSnapshot(usersRef, (snapshot) => {
+    const unsub = onSnapshot(usersRef, (snapshot) => {
+      if (!active) return;
+      liveReceived = true;
       const userList = [];
       const tombstones = getFolioTombstones();
 
@@ -652,8 +726,14 @@ export const ChatService = {
       callback(userList);
       StorageService.setItem('tangent_users_presence_cache', userList).catch(() => {});
     }, (err) => {
+      handleFirestoreQuotaError(err);
       console.warn('[ChatService] Error listening to user presence:', err);
     });
+
+    return () => {
+      active = false;
+      if (unsub) unsub();
+    };
   },
 
   // Fetch registered users directory and discover associated separate characters across squads and profiles
@@ -730,38 +810,7 @@ export const ChatService = {
         });
       } catch (e) {}
 
-      const userList = Array.from(userMap.values());
-      await Promise.all(userList.map(async (u) => {
-        if (u.characters.length > 0 || (currentUserId && u.uid === currentUserId)) {
-          return;
-        }
-
-        try {
-          const personasRef = collection(db, `users/${u.uid}/personas`);
-          const pSnap = await getDocs(personasRef);
-          pSnap.forEach(pDoc => {
-            const p = pDoc.data();
-            const pId = pDoc.id || p['character-doc-id'] || p.name;
-            const pName = p['char-name'] || p.name;
-            if (pName && !isFolioPersonaDeleted(pId, tombstones) && !isPersonaEmptyTemplate(p) && !p.isDeleted) {
-              if (!u.characters.some(c => (c.id || c['character-doc-id'] || c.name) === pId)) {
-                u.characters.push({
-                  id: pId,
-                  name: pName,
-                  species: p['char-species'] || p.species || 'Human',
-                  role: p['char-concept'] || p.role || p['char-occu'] || 'Specialist',
-                  avatar: p.avatar || null,
-                  ownerUid: u.uid,
-                  ownerHandle: u.userHandle || 'Operator',
-                  isOnline: u.isOnline
-                });
-              }
-            }
-          });
-        } catch (err) {}
-      }));
-
-      return userList;
+      return Array.from(userMap.values());
     } catch (err) {
       console.warn('[ChatService] Error fetching user directory:', err);
       return [];
@@ -846,36 +895,36 @@ export const ChatService = {
     return updates;
   },
 
-  // Add member to channel
+  // Add member to channel (atomic arrayUnion)
   async addChannelMember(channelId, memberUid) {
-    if (!channelId || !memberUid) return;
+    if (!channelId || !memberUid || !db) return;
     const channelRef = doc(db, 'channels', channelId);
-    const snap = await getDoc(channelRef);
-    if (snap.exists()) {
-      const data = snap.data();
-      const currentMembers = Array.isArray(data.members) ? data.members : [];
-      if (!currentMembers.includes(memberUid)) {
-        await updateDoc(channelRef, {
-          members: [...currentMembers, memberUid],
-          updatedAt: serverTimestamp()
-        });
-      }
-    }
+    await updateDoc(channelRef, {
+      members: arrayUnion(memberUid),
+      updatedAt: serverTimestamp()
+    });
   },
 
-  // Remove member from channel
+  // Remove member from channel (atomic arrayRemove)
   async removeChannelMember(channelId, memberUid) {
-    if (!channelId || !memberUid) return;
+    if (!channelId || !memberUid || !db) return;
     const channelRef = doc(db, 'channels', channelId);
-    const snap = await getDoc(channelRef);
-    if (snap.exists()) {
-      const data = snap.data();
-      const currentMembers = Array.isArray(data.members) ? data.members : [];
-      const updated = currentMembers.filter(m => m !== memberUid);
-      await updateDoc(channelRef, {
-        members: updated,
-        updatedAt: serverTimestamp()
-      });
+    await updateDoc(channelRef, {
+      members: arrayRemove(memberUid),
+      updatedAt: serverTimestamp()
+    });
+  },
+
+  // Batch-delete helper for channel message subcollections (chunks of 400)
+  async _batchDeleteChannelMessages(channelId) {
+    if (!db || !channelId) return;
+    const messagesRef = collection(db, 'channels', channelId, 'messages');
+    const snap = await getDocs(messagesRef);
+    const docs = snap.docs || [];
+    for (let i = 0; i < docs.length; i += 400) {
+      const batch = writeBatch(db);
+      docs.slice(i, i + 400).forEach(d => batch.delete(d.ref));
+      await batch.commit();
     }
   },
 
@@ -886,12 +935,14 @@ export const ChatService = {
     }
     if (db && auth?.currentUser && !channelId.startsWith('local_')) {
       try {
+        await this._batchDeleteChannelMessages(channelId).catch(() => {});
         const channelRef = doc(db, 'channels', channelId);
         await deleteDoc(channelRef);
       } catch (e) {
         console.warn('[ChatService] Firestore deleteDoc warning:', e);
       }
     }
+    await StorageService.removeItem(`tangent_messages_cache_${channelId}`).catch(() => {});
     try {
       const cached = (await StorageService.getItem('tangent_channels_cache', [])) || [];
       const updated = cached.filter(c => c.id !== channelId);
@@ -909,11 +960,7 @@ export const ChatService = {
 
     if (!db) return;
 
-    const messagesRef = collection(db, 'channels', channelId, 'messages');
-    const snap = await getDocs(messagesRef);
-
-    const deletePromises = snap.docs.map(docSnap => deleteDoc(docSnap.ref));
-    await Promise.all(deletePromises);
+    await this._batchDeleteChannelMessages(channelId);
 
     // Update parent channel's lastMessage notice
     try {
@@ -934,7 +981,7 @@ export const ChatService = {
   // Broadcast or clear real-time typing status on a channel
   async setChannelTypingStatus(channelId, currentUser, speakingPersona = null, isTyping = true) {
     const uid = typeof currentUser === 'string' ? currentUser : currentUser?.uid;
-    if (!channelId || !uid || !db) return;
+    if (!channelId || !uid || !db || !auth?.currentUser || isFirestoreQuotaExhausted()) return;
     try {
       const channelRef = doc(db, 'channels', channelId);
       const handle = typeof currentUser === 'object' && currentUser
@@ -956,40 +1003,58 @@ export const ChatService = {
               updatedAt: nowMs,
               timestamp: nowMs
             }
-          : null
+          : deleteField()
       }).catch(() => {});
     } catch (e) {
       // Non-critical ephemeral state
     }
   },
 
-  // Toggle an emoji reaction on a channel message
-  async toggleMessageReaction(channelId, messageId, emoji, currentUser) {
+  // Toggle an emoji reaction on a channel message atomically (unified { uids, handles } schema)
+  async toggleMessageReaction(channelId, messageId, emoji, currentUser, operatorHandle = null) {
     const uid = typeof currentUser === 'string' ? currentUser : currentUser?.uid;
     if (!channelId || !messageId || !emoji || !uid || !db) return;
+    const handle = operatorHandle || (typeof currentUser === 'object' && currentUser ? getEffectiveUserHandle(currentUser) : 'Operator');
+
     try {
       const msgRef = doc(db, 'channels', channelId, 'messages', messageId);
-      const snap = await getDoc(msgRef);
-      if (!snap.exists()) return;
-      const data = snap.data();
-      const reactions = { ...(data.reactions || {}) };
-      const existingUsers = Array.isArray(reactions[emoji]) ? [...reactions[emoji]] : [];
-      const hasReacted = existingUsers.includes(uid);
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(msgRef);
+        if (!snap.exists()) return;
+        const data = snap.data();
+        const reactions = { ...(data.reactions || {}) };
+        const rawEntry = reactions[emoji];
 
-      if (hasReacted) {
-        const nextUsers = existingUsers.filter(id => id !== uid);
-        if (nextUsers.length === 0) {
-          delete reactions[emoji];
-        } else {
-          reactions[emoji] = nextUsers;
+        let existingUids = [];
+        let existingHandles = [];
+        if (Array.isArray(rawEntry)) {
+          existingUids = [...rawEntry];
+        } else if (rawEntry && typeof rawEntry === 'object') {
+          existingUids = Array.isArray(rawEntry.uids) ? [...rawEntry.uids] : [];
+          existingHandles = Array.isArray(rawEntry.handles) ? [...rawEntry.handles] : [];
         }
-      } else {
-        reactions[emoji] = [...existingUsers, uid];
-      }
 
-      await updateDoc(msgRef, {
-        reactions,
-        updatedAt: new Date().toISOString()
+        const idx = existingUids.indexOf(uid);
+        if (idx >= 0) {
+          existingUids.splice(idx, 1);
+          if (idx < existingHandles.length) {
+            existingHandles.splice(idx, 1);
+          }
+          if (existingUids.length === 0) {
+            delete reactions[emoji];
+          } else {
+            reactions[emoji] = { uids: existingUids, handles: existingHandles };
+          }
+        } else {
+          existingUids.push(uid);
+          existingHandles.push(handle);
+          reactions[emoji] = { uids: existingUids, handles: existingHandles };
+        }
+
+        tx.update(msgRef, {
+          reactions,
+          updatedAt: new Date().toISOString()
+        });
       });
     } catch (err) {
       console.warn('[ChatService] Failed to toggle reaction:', err);

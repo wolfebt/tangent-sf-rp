@@ -29,8 +29,11 @@ keywords: >-
   barrier, elemental wall, flaming wall, electrified fence, thermal curtain,
   area denial, hazard perimeter
 negative_keywords: 'passable mist, gentle gentle gate, unheated stone'
+discipline_ids:
+  - metafocus-energy
+area: area-wall
+range: range-close
 ---
-
 # BARRIER Invocation
 
 ## Description & Ritual Details

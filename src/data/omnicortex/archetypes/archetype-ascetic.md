@@ -15,9 +15,9 @@ recommended_origins:
   - Hostile
   - Agricultural
 recommended_factions:
-  - Auluran (Dar Mystics)
-  - Mekan (Code Monks)
-  - Outworlds
+  - Auluran Clans
+  - The Mekan Collective
+  - The Outworlds
 essential_skills:
   - Insight
   - Alertness
@@ -42,8 +42,19 @@ modifiers: []
 keywords: 'ascetic, visionary, idealist, leadership, charisma, monk, buffer'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Auluran (Dar Mystics)
+  - Mekan (Code Monks)
+recommended_species:
+  - Human (Base)
+  - Android
+  - Cyberform Human
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Ascetic
 
 

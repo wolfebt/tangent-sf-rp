@@ -8,16 +8,16 @@ core_concept: Transport / Support / Explorer
 primary_attribute: Intellect
 secondary_attribute: Wisdom
 recommended_occupations:
-  - Spacer
+  - Drifter
   - Specialist
 recommended_origins:
   - Spacer
   - Research
   - Colony
 recommended_factions:
-  - Ascendancy (Reach Explorers)
-  - Impyrium (Navigators Guild)
-  - Outworlds
+  - The Ascendancy
+  - Impyrium Dominion
+  - The Outworlds
 essential_skills:
   - Knowledge (Navigation)
   - Pilot
@@ -41,8 +41,20 @@ modifiers: []
 keywords: 'navigator, savant, rational, intellect, strategist, transport, support'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Ascendancy (Reach Explorers)
+  - Impyrium (Navigators Guild)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - skill-ace-pilot
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Navigator
 
 

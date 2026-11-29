@@ -64,8 +64,21 @@ export const TransceiverDeck = () => {
   const {
     isConnected,
     isConnecting,
+    isReconnecting,
     currentRoomName,
     roomDisplayName,
+    connectionError,
+    clearConnectionError,
+    canPlaybackAudio = true,
+    startAudioPlayback,
+    micUnavailable,
+    audioInputDevices = [],
+    audioOutputDevices = [],
+    selectedMicId = '',
+    selectedSpeakerId = '',
+    refreshAudioDevices,
+    switchAudioInput,
+    switchAudioOutput,
     isMuted,
     isDeafened,
     isSpeaking,
@@ -116,6 +129,8 @@ export const TransceiverDeck = () => {
     AudioService.playTerminalBeep(1150, 0.02);
     if (name === 'presence') {
       setStatusDraft(customStatusMessage || '');
+    } else if (name === 'settings') {
+      void refreshAudioDevices?.();
     }
     setActivePopover((prev) => (prev === name ? null : name));
   };
@@ -393,6 +408,46 @@ export const TransceiverDeck = () => {
             </div>
           )}
 
+          {audioInputDevices.length > 0 && (
+            <div>
+              <label className="block text-[9.5px] text-slate-400 uppercase mb-1">
+                Microphone
+              </label>
+              <select
+                value={selectedMicId}
+                onChange={(e) => switchAudioInput?.(e.target.value)}
+                className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-2 py-1 text-xs focus:border-cyan-400 outline-none cursor-pointer"
+              >
+                <option value="">System Default</option>
+                {audioInputDevices.map((d) => (
+                  <option key={d.deviceId} value={d.deviceId}>
+                    {d.label || `Mic ${d.deviceId.slice(0, 6)}`}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          {audioOutputDevices.length > 0 && (
+            <div>
+              <label className="block text-[9.5px] text-slate-400 uppercase mb-1">
+                Output Speaker
+              </label>
+              <select
+                value={selectedSpeakerId}
+                onChange={(e) => switchAudioOutput?.(e.target.value)}
+                className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-2 py-1 text-xs focus:border-cyan-400 outline-none cursor-pointer"
+              >
+                <option value="">System Default</option>
+                {audioOutputDevices.map((d) => (
+                  <option key={d.deviceId} value={d.deviceId}>
+                    {d.label || `Speaker ${d.deviceId.slice(0, 6)}`}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
           <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
             <span className="text-[10px] text-slate-400">Terminal Audio Chirps</span>
             <button
@@ -406,6 +461,34 @@ export const TransceiverDeck = () => {
         </div>
       )}
 
+      {/* ── VOICE ERROR / AUTOPLAY RECOVERY BANNERS ── */}
+      {connectionError && (
+        <div className="px-2.5 py-1.5 bg-rose-950/85 border-b border-rose-500/50 text-rose-200 text-[9.5px] flex items-center justify-between gap-2">
+          <span className="truncate" title={connectionError}>
+            ⚠ {connectionError}
+          </span>
+          <button
+            type="button"
+            onClick={() => clearConnectionError?.()}
+            className="text-rose-300 hover:text-white font-bold shrink-0 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+      {isConnected && !canPlaybackAudio && (
+        <div className="px-2.5 py-1.5 bg-amber-950/85 border-b border-amber-500/50 text-amber-200 text-[9.5px] flex items-center justify-between gap-2">
+          <span className="truncate">Audio playback locked</span>
+          <button
+            type="button"
+            onClick={() => startAudioPlayback?.()}
+            className="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shrink-0 cursor-pointer"
+          >
+            UNLOCK
+          </button>
+        </div>
+      )}
+
       {/* ── ACTIVE VOICE CONNECTION STRIP (Shown when connected/connecting) ── */}
       {(isConnected || isConnecting) && (
         <div className="px-2.5 py-2 bg-gradient-to-r from-emerald-950/60 via-slate-950 to-cyan-950/40 border-b border-emerald-500/30 flex items-center justify-between gap-2">
@@ -414,7 +497,7 @@ export const TransceiverDeck = () => {
               <Radio
                 size={13}
                 className={
-                  isConnecting
+                  isConnecting || isReconnecting
                     ? 'animate-spin'
                     : isSpeaking
                     ? 'animate-pulse text-emerald-300'
@@ -428,11 +511,13 @@ export const TransceiverDeck = () => {
                   {roomDisplayName || currentRoomName || 'VOICE ACTIVE'}
                 </span>
                 <span className="px-1 py-0.1 rounded bg-emerald-500/20 text-emerald-300 text-[8px] font-bold">
-                  {participants.length + 1} IN ROOM
+                  {isReconnecting ? 'RECONNECTING' : `${participants.length + 1} IN ROOM`}
                 </span>
               </div>
               <div className="text-[9px] text-slate-400 truncate">
-                {isPushToTalk
+                {micUnavailable
+                  ? 'Listen-Only (No Mic)'
+                  : isPushToTalk
                   ? isPttPressed
                     ? '⚡ TRANSMITTING PTT...'
                     : `Hold [${pttKey.replace('Key', '')}] to transmit`

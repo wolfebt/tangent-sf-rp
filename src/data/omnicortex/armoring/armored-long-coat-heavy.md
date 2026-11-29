@@ -12,9 +12,11 @@ sp: 25
 durability: 25
 mobility_penalty: -1
 body_locations:
-  - Torso
-  - Arms
-  - Legs
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 coverage: Reinforced
 craft_dc: 15
 design_dc: 15

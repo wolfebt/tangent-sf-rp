@@ -1,20 +1,25 @@
 ---
 id: general-soar
-name: "Soar"
+name: Soar
 category: features
 feature_category: General
 cost_cp: 3
 cost_bp: 3
 is_ranked: false
 is_multiple: false
-prerequisites: "Flight capability (Species trait, cybernetic thrusters, or invocation), Acrobatics 1"
-description: "The character has mastered aerial dynamics, thermals, and high-velocity flight maneuvers."
+prerequisites: >-
+  Flight capability (Species trait, cybernetic thrusters, or invocation),
+  Acrobatics 1
+description: >-
+  The character has mastered aerial dynamics, thermals, and high-velocity flight
+  maneuvers.
 costs:
   cp: 3
   bp: 3
 modifiers: []
+keywords: 'soar, high-altitude-flight, aerial-maneuver, wind-rider, sky-hunter'
+negative_keywords: 'subterranean-confined, heavy-ground-bound, claustrophobic'
 ---
-
 # Soar
 
 **Category**: General Features  

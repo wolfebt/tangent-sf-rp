@@ -2,7 +2,7 @@
 id: weapon-hand
 name: Weapon Hand
 category: augmentations
-location: "Arms / Hands"
+location: loc-left-arm
 nodes: 0
 cost: 160
 design_dc: 10
@@ -10,7 +10,7 @@ craft_dc: 10
 description: Non-retractable weapon replacement.
 bp_cost: 1
 stigma: None
-type: Prosthetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -37,6 +37,10 @@ meta_level: 0
 stage: Heavy
 keywords: 'weapon hand, augmentation, prosthetic, heavy, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Arms / Hands
+body_location: loc-left-arm
+augmentation_type_detail: Prosthetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **4.2 Hand & Foot Options (1 CP Per Option)**
 

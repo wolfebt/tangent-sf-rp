@@ -15,9 +15,9 @@ recommended_origins:
   - Colony
   - Hostile
 recommended_factions:
-  - Outworlds (Drifters)
-  - Coalition (Wanderers)
-  - Ascendancy
+  - The Outworlds
+  - Coalition of Independent Worlds
+  - The Ascendancy
 essential_skills:
   - Pilot
   - Knowledge (Survival)
@@ -46,8 +46,18 @@ keywords: >-
   survivor
 negative_keywords: 'incompetent, untrained, undisciplined'
 cp_chassis: 80
+faction_subdivisions:
+  - Outworlds (Drifters)
+  - Coalition (Wanderers)
+recommended_species:
+  - Human (Base)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - combat-mobility
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Vagabond
 
 

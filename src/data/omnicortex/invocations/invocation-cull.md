@@ -29,8 +29,11 @@ keywords: >-
   cull, execution strike, weakling purge, necrotic harvest, executioner touch,
   vitality drain, final strike
 negative_keywords: 'mercy, protective sanctuary, non-lethal surrender, universal medical aid'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-self-touch
 ---
-
 # CULL Invocation
 
 ## Description & Ritual Details

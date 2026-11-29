@@ -12,11 +12,11 @@ meta_level: '3'
 wealth_modifier: '+2'
 prominent_species: 'Doppelgangers, Elves'
 typical_archetypes:
-  - The Infiltrator
-  - The Shadow Investigator
-  - The Deep Cover Operative
-  - The Silent Assassin
-  - The Mind-Hunter
+  - The Ghost
+  - The Detective
+  - The Operative
+  - The Silent Blade
+  - The Manhunter
 skill_package:
   - Deception (+5)
   - Stealth (+5)
@@ -66,10 +66,12 @@ recommended_species:
   - Alterian
   - Changeling (Doppelganger Hybrid)
   - Skin (Infiltrator Synthetic)
+  - Golem (Arcane Construct)
 recommended_origins:
   - Urban
   - Hostile
   - Spacer
+  - Leisure
 recommended_occupations:
   - Agent
   - Criminal
@@ -82,7 +84,6 @@ negative_keywords: >-
   high-visibility, flamboyant, public-celebrity, loud-artillery, trustful,
   open-diplomacy
 ---
-
 # 1.04. AELD PROVIDENCE: SILVERMOON VANGUARD — DOPPELGANGERS (+3 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

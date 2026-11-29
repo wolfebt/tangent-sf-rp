@@ -15,9 +15,9 @@ recommended_origins:
   - Urban
   - Militaristic
 recommended_factions:
-  - Syndicate (Arms Division)
-  - Coalition (Gun-Runners)
-  - Impyrium (Heirloom Brokers)
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Coalition of Independent Worlds
+  - Impyrium Dominion
 essential_skills:
   - Diplomacy
   - Insight
@@ -46,8 +46,21 @@ modifiers: []
 keywords: 'munitions magnate, sentinel, defender, stability, order, merchant, tech'
 negative_keywords: 'mindless-brute, reckless, illiterate, chaotic-anarchist, unreliable'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Arms Division)
+  - Coalition (Gun-Runners)
+  - Impyrium (Heirloom Brokers)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Android
+  - Cyberform Human
+recommended_features:
+  - general-lightning-calculator
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Munitions Magnate
 
 

@@ -2,9 +2,9 @@
 id: advanced-comm-unit
 name: Advanced Comm Unit
 category: augmentations
-type: Body Modification
+type: aug_type-negligible
 subcategory: '5.2 Core Systems, Implants and Options'
-location: Head / Torso
+location: loc-head
 tech_level: 3
 meta_level: 0
 craft_dc: 15
@@ -30,6 +30,10 @@ mechanic: >-
   Craft DC 15 (640 Cr).
 keywords: 'advanced comm unit, augmentation, body modification, tl-3'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Head / Torso
+body_location: loc-head
+augmentation_type_detail: Body Modification
+augmentation_type: aug_type-negligible
 ---
 Category: **5.2 Core Systems, Implants and Options**
 

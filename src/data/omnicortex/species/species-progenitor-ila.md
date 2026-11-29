@@ -3,7 +3,7 @@ id: species-progenitor-ila
 name: Ila (Progenitor Archon)
 title: Ila (Precursor Entity)
 category: species
-parent_species: "Progenitors (Ancients)"
+parent_species: Progenitors (Ancients)
 type:
   - species_type-entity
 size:
@@ -23,9 +23,9 @@ bonus_skills: 40
 bonus_skill_choices:
   - Attune
   - Science
-  - Discipline
-  - Knowledge
-  - Computation
+  - Metaphysics
+  - Academics
+  - Computers
   - Leadership
 inherent_features: []
 bonus_features: 0
@@ -91,6 +91,8 @@ recommended_factions:
   - The Alterian Enclave
   - Sentient Intelligence Faction Template
   - Cosmic Justice Faction Template
+  - Space Exploration Faction Template
+  - Space Religion Faction Template
 recommended_origins:
   - Enlightened
   - Research
@@ -108,7 +110,6 @@ bp: 111
 cp_cost: 111
 recommended_traits: []
 ---
-
 # **1.03.Progenitors.Ila — Ila (Elohim Progenitors)**
 
 ## **Mechanical Summary Matrix**

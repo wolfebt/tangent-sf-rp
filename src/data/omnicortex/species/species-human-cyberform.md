@@ -3,7 +3,7 @@ id: species-human-cyberform
 name: Cyberform Human
 title: Cyberform Human (Transhuman Cyborg)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -22,10 +22,10 @@ specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
   - Technology
-  - Hacking
+  - Computers
   - Science
   - Piloting
-  - Engineering
+  - Mechanic
 inherent_features:
   - special-augmented
   - special-companion
@@ -148,16 +148,22 @@ traits: &ref_0
   - trait-bodyform-adaptation
 species_traits: *ref_0
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - Technological Faction Template
+  - Coalition of Independent Worlds
+  - Corporate Faction Template
 recommended_origins:
   - Industrial
   - Urban
   - Research
+  - Colony
+  - Spacer
 recommended_occupations:
   - Specialist
   - Builder
   - Soldier
+  - Agent
+  - Criminal
 keywords: >-
   cyborg, neural-socket, optic-hub, titanium-replacement, high-tech,
   nanite-repair
@@ -177,7 +183,6 @@ recommended_traits:
   - trait-synthetic-weapon-opts
   - trait-synthetic-exotic-opt
 ---
-
 # **1.03.Humans.Cyberform — Cyberform (Cybernetically Integrated Humans)**
 
 ## **Mechanical Summary Matrix**

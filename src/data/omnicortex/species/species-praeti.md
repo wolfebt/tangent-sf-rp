@@ -22,7 +22,7 @@ bonus_skill_choices:
   - Alertness
   - Navigation
   - Athletics
-  - Combat (Ranged)
+  - Ranged
   - Survival
 inherent_features:
   - special-uncanny-sense
@@ -127,6 +127,7 @@ recommended_origins:
   - Colony
   - Spacer
   - Militaristic
+  - Aquatic
 recommended_occupations:
   - Scout
   - Soldier
@@ -143,7 +144,6 @@ recommended_traits:
   - trait-dark-sight
   - trait-low-light-vision
 ---
-
 # **1.03.Praeti — Praeti (Saura-Raptric Winged Humanoids)**
 
 ## **Mechanical Summary Matrix**

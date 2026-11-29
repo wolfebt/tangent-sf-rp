@@ -64,6 +64,10 @@ export function validateStageManifest(manifest, mapAsset, storyAsset) {
   };
 }
 
+function stripStageManaged(list) {
+  return Array.isArray(list) ? list.filter((item) => !item?.stageManaged) : [];
+}
+
 /**
  * Compiles a StageManifest and external assets into an executable runtime bundle.
  * @param {Object} options
@@ -90,11 +94,11 @@ export function compileStage({ manifest, mapAsset, storyAsset, elementsCatalog =
   };
 
   // 2. Synthesize runtime tokens & interactive objects from manifest anchors and encounters
-  const synthesizedTokens = [...(baseMap.tokens || [])];
-  const synthesizedObjects = [...(baseMap.objects || [])];
-  const synthesizedWaypoints = [...(baseMap.waypoints || [])];
-  const synthesizedRegions = [...(baseMap.regions || [])];
-  const synthesizedSpawns = [...(baseMap.spawns || [])];
+  const synthesizedTokens = stripStageManaged(baseMap.tokens);
+  const synthesizedObjects = stripStageManaged(baseMap.objects);
+  const synthesizedWaypoints = stripStageManaged(baseMap.waypoints);
+  const synthesizedRegions = stripStageManaged(baseMap.regions);
+  const synthesizedSpawns = stripStageManaged(baseMap.spawns);
   const elementsMap = new Map((elementsCatalog || []).map(e => [e.id, e]));
 
   // Inject anchor-linked elements by canonical type (Persona -> Token, everything else -> Interactive Object)
@@ -110,6 +114,7 @@ export function compileStage({ manifest, mapAsset, storyAsset, elementsCatalog =
       if (normalizeElementType(elem.type) === 'Persona') {
         const token = adeElementToStageToken(elem, { x, y });
         if (token) {
+          token.id = `stage-${manifest.id}-anc-${anchor.id}-tok-${elemId}`;
           token.anchorId = anchor.id;
           token.stageManaged = true;
           synthesizedTokens.push(token);
@@ -117,6 +122,7 @@ export function compileStage({ manifest, mapAsset, storyAsset, elementsCatalog =
       } else {
         const obj = adeElementToInteractiveObject(elem, { x, y });
         if (obj) {
+          obj.id = `stage-${manifest.id}-anc-${anchor.id}-obj-${elemId}`;
           obj.anchorId = anchor.id;
           obj.stageManaged = true;
           if (anchorTriggers.length > 0) obj.triggers = anchorTriggers;
@@ -142,6 +148,7 @@ export function compileStage({ manifest, mapAsset, storyAsset, elementsCatalog =
         const dy = deterministicOffset(`${encounter.id}:${elemId}:${elemIdx}:y`, 30);
         const token = adeElementToStageToken(elem, { x: x + dx, y: y + dy });
         if (token) {
+          token.id = `stage-${manifest.id}-enc-${encounter.id}-tok-${elemId}-${elemIdx}`;
           token.encounterId = encounter.id;
           token.stageManaged = true;
           synthesizedTokens.push(token);

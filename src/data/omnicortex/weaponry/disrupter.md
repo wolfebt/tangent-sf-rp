@@ -6,7 +6,7 @@ damage: 4d6+8 Force
 range: 100ft
 ammo: '20'
 description: Long-range molecular disruptor rifle firing phase-shearing force beams.
-damage_type: Force
+damage_type: damage-kinetic-force
 classification: Ranged (Energy)
 wielding: Two-Handed
 costs:

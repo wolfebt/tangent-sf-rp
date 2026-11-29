@@ -3,7 +3,7 @@ id: species-gene-davae
 name: Davae (Gen-E)
 title: Davae (Hive Psion Transhuman)
 category: species
-parent_species: "Humans (Gen-E)"
+parent_species: Humans (Gen-E)
 type:
   - species_type-humanoid
 size:
@@ -23,7 +23,7 @@ bonus_skills: 5
 bonus_skill_choices:
   - Attune
   - Insight
-  - Discipline
+  - Metaphysics
   - Science
 inherent_features: []
 bonus_features: 2
@@ -138,17 +138,20 @@ traits: &ref_0
   - trait-hive-connection
 species_traits: *ref_0
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - The Ascendancy
   - Sentient Intelligence Faction Template
+  - Genetic Engineering Faction Template
 recommended_origins:
   - Research
   - Enlightened
   - Urban
+  - Leisure
 recommended_occupations:
   - Scholar
   - Adept
   - Specialist
+  - Entertainer
 keywords: 'hive-psion, neural-mesh, cranial-expansion, bio-computing, telepathic-network'
 negative_keywords: 'physical-labor, brute-force, solitary-isolation, psionic-null'
 cp: 27
@@ -164,7 +167,6 @@ recommended_traits:
   - trait-immortal
   - trait-reduced-sustenance
 ---
-
 # **1.03.Humans.Davae — Davae (Silverglass Engineered)**
 
 ## **Mechanical Summary Matrix**

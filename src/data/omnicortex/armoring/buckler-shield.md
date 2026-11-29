@@ -12,7 +12,8 @@ sp: 15
 durability: 15
 mobility_penalty: 0
 body_locations:
-  - Arms
+  - loc-left-arm
+  - loc-right-arm
 coverage: Partial
 craft_dc: 6
 design_dc: 6

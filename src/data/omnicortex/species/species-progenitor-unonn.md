@@ -3,7 +3,7 @@ id: species-progenitor-unonn
 name: U’Nonn (Progenitor Sovereign)
 title: U’Nonn (Ancient Reality Shaper)
 category: species
-parent_species: "Progenitors (Ancients)"
+parent_species: Progenitors (Ancients)
 type:
   - species_type-aberration
 size:
@@ -21,7 +21,10 @@ bonus_attribute_points: 6
 specific_skill_bonuses: []
 bonus_skills: 40
 bonus_skill_choices:
-  - All Categories
+  - Alertness
+  - Athletics
+  - Academics
+  - Diplomacy
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -96,6 +99,7 @@ recommended_occupations:
   - Adept
   - Scholar
   - Specialist
+  - Representative
 keywords: >-
   primordial-sovereign, reality-warping, pure-thought, deific-metaphysics,
   void-command
@@ -105,7 +109,6 @@ bp: 115
 cp_cost: 115
 recommended_traits: []
 ---
-
 # **1.03.Progenitors.UNonn — U'Nonn (Anunnaki Progenitors)**
 
 ## **Mechanical Summary Matrix**

@@ -8,16 +8,16 @@ core_concept: Leader / Buffer / Vehicle Expert
 primary_attribute: Charisma
 secondary_attribute: Intellect
 recommended_occupations:
-  - Spacer
-  - Officer
+  - Drifter
+  - Soldier
 recommended_origins:
   - Spacer
   - Militaristic
   - Colony
 recommended_factions:
-  - Impyrium (Admiralty)
-  - Dynasty (Fleet Lords)
-  - Ascendancy
+  - Impyrium Dominion
+  - Dracon Dynasty
+  - The Ascendancy
 essential_skills:
   - Leadership
   - Diplomacy
@@ -44,8 +44,20 @@ modifiers: []
 keywords: 'commander, visionary, idealist, leadership, charisma, leader, buffer'
 negative_keywords: 'mindless-brute, reckless, illiterate, anti-social, mute'
 cp_chassis: 80
+faction_subdivisions:
+  - Impyrium (Admiralty)
+  - Dynasty (Fleet Lords)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+recommended_features:
+  - general-quick
+  - special-acute-sense
+  - skill-self-sufficient
 ---
-
 # The Commander
 
 

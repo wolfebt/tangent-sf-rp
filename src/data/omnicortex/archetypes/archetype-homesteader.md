@@ -8,16 +8,16 @@ core_concept: Survival / Crafter / Base Builder
 primary_attribute: Stamina
 secondary_attribute: Wisdom
 recommended_occupations:
-  - Citizen (Colonist)
+  - Citizen
   - Scout
 recommended_origins:
   - Agricultural
   - Colony
   - Hostile
 recommended_factions:
-  - Outworlds (Colonists)
-  - Coalition (Settlers)
-  - Dracon Dynasty (Peasantry)
+  - The Outworlds
+  - Coalition of Independent Worlds
+  - Dracon Dynasty
 essential_skills:
   - Knowledge (Survival)
   - Vocation (Farming/Laborer)
@@ -44,8 +44,20 @@ modifiers: []
 keywords: 'homesteader, sentinel, defender, stability, order, survival, crafter'
 negative_keywords: 'chaotic-anarchist, unreliable, reckless-gambler'
 cp_chassis: 80
+faction_subdivisions:
+  - Outworlds (Colonists)
+  - Coalition (Settlers)
+  - Dracon Dynasty (Peasantry)
+recommended_species:
+  - Human (Base)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Homesteader
 
 

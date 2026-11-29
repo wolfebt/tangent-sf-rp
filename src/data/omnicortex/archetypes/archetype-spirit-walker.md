@@ -15,11 +15,11 @@ recommended_origins:
   - Agricultural
   - Hostile
 recommended_factions:
-  - Auluran (Mystics)
-  - Sha'Nor
-  - Outworlds (Shamans)
+  - Auluran Clans
+  - Supernatural Faction Template
+  - The Outworlds
 essential_skills:
-  - Discipline (Entropy \- Order (Nature/Life))
+  - Order
   - Insight
   - Alertness
   - Knowledge (Nature)
@@ -46,8 +46,20 @@ modifiers: []
 keywords: 'spirit-walker, visionary, idealist, leadership, charisma, medium, scout'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Auluran (Mystics)
+  - Outworlds (Shamans)
+recommended_species:
+  - Human (Base)
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-quick
+  - special-acute-sense
+  - skill-self-sufficient
 ---
-
 # The Spirit-Walker
 
 

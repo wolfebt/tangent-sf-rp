@@ -2,9 +2,9 @@
 id: reinforced-frame
 name: Reinforced Frame
 category: augmentations
-type: Limb Upgrade
+type: aug_type-musculoskeletal
 subcategory: 4.4 Limb Upgrades
-location: Limb
+location: loc-torso
 tech_level: 3
 meta_level: 0
 craft_dc: 15
@@ -30,6 +30,10 @@ mechanic: >-
   Cr base / +25% limb cost).
 keywords: 'reinforced frame, augmentation, limb upgrade, tl-3'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Limb
+body_location: loc-torso
+augmentation_type_detail: Limb Upgrade
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **4.4 Limb Upgrades**
 

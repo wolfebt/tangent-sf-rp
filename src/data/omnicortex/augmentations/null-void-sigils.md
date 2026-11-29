@@ -2,9 +2,9 @@
 id: null-void-sigils
 name: Null-Void Sigils (Anti-Magic Tattoos)
 category: augmentations
-type: Meta-Augmentation (Imbued Tattoo)
+type: aug_type-metaphysical
 subcategory: 'Metaphysical: Imbued Tattoos & Somatic Modifications'
-location: Full Body
+location: loc-systemic
 tech_level: 2
 meta_level: 5
 craft_dc: 25
@@ -33,6 +33,10 @@ keywords: >-
   null-void sigils (anti-magic tattoos), augmentation, meta-augmentation (imbued
   tattoo), tl-2
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Full Body
+body_location: loc-systemic
+augmentation_type_detail: Meta-Augmentation (Imbued Tattoo)
+augmentation_type: aug_type-metaphysical
 ---
 Category: **Metaphysical: Imbued Tattoos & Somatic Modifications**
 

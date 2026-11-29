@@ -20,9 +20,9 @@ specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
   - Survival
-  - Animal Handling
+  - Handler
   - Acrobatics
-  - Perception
+  - Alertness
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -154,6 +154,7 @@ recommended_factions:
 recommended_origins:
   - Hostile
   - Agricultural
+  - Colony
 recommended_occupations:
   - Scout
   - Soldier
@@ -173,7 +174,6 @@ recommended_traits:
   - trait-alternate-form
   - trait-immortal
 ---
-
 # **1.03.Asi.Wildling — Wildling (Koban Animist Lineage)**
 
 ## **Mechanical Summary Matrix**

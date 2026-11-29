@@ -24,7 +24,7 @@ specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
   - Alertness
-  - Communication
+  - Diplomacy
   - Science
   - Navigation
   - Attune
@@ -151,6 +151,7 @@ recommended_occupations:
   - Scout
   - Representative
   - Adept
+  - Drifter
 keywords: 'avian, feathered, telepathic, flight, messenger, wind-currents, sensory, tiny'
 negative_keywords: 'subterranean, heavy-armor, claustrophile, brute-force, slow'
 cp: 41
@@ -164,7 +165,6 @@ recommended_traits:
   - trait-immortal
   - trait-obfuscate
 ---
-
 # **1.03.Asi.Frellin — Frellin (Avian Owl-Fey)**
 
 ## **Mechanical Summary Matrix**

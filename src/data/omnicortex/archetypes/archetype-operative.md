@@ -15,9 +15,9 @@ recommended_origins:
   - Militaristic
   - Industrial
 recommended_factions:
-  - Syndicate (Agents)
-  - Impyrium (Spies)
-  - Ascendancy (Intelligence)
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Impyrium Dominion
+  - The Ascendancy
 essential_skills:
   - Stealth
   - Bluff
@@ -44,8 +44,22 @@ modifiers: []
 keywords: 'operative, artisan, adaptable, specialist, stealth, sabotage, utility'
 negative_keywords: 'heavy-plating, blunt-assault, loud, clumsy, mindless-brute'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Agents)
+  - Impyrium (Spies)
+  - Ascendancy (Intelligence)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - skill-stealthy
+  - special-darksight
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Operative
 
 

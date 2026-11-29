@@ -6,12 +6,10 @@ skill_points: 20
 professional_skills:
   - Any Manipulation Skills
 archetypes:
-  - Interstellar Diplomat
-  - Trade Envoy
-  - Peace Negotiator
-  - Intelligence Liaison
-  - Cultural Ambassador
-  - Corporate Administrator
+  - The Envoy
+  - The Arbitrator
+  - The Operative
+  - The Bureaucrat
 traits:
   - trait-analytical
   - trait-conflict-resolution
@@ -57,6 +55,16 @@ recommended_species:
   - Ila (Progenitor Archon)
   - U’Nonn (Progenitor Sovereign)
   - Changeling (Doppelganger Hybrid)
+  - Gen-E (Base Engineered Human)
+  - Impyrium Psion (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Danai (Davae Hybrid)
+  - Draconic Human
+  - Kheen Human
+  - Premian Human
+  - Mondi
+  - Praeti
+  - Protocol (Task Automaton)
 recommended_factions:
   - Interstellar Diplomats Faction Template
   - Political Faction Template
@@ -65,6 +73,15 @@ recommended_factions:
   - The Ascendancy
   - Dracon Dynasty
   - Impyrium Dominion
+  - Aeld Providence
+  - Kitin Collective (The Star Hive)
+  - Radiant Impyrium
+  - Corporate Faction Template
+  - Cosmic Justice Faction Template
+  - Military Faction Template
+  - Planetary Faction Template
+  - Religious Cult Faction Template
+  - Space Religion Faction Template
 recommended_origins:
   - Urban
   - Enlightened
@@ -80,8 +97,10 @@ negative_keywords: >-
   chaotic-rioter, mud-scavenger, reclusive-hermit, reckless-provocateur
 base_ws: 6
 economic_context: Apex political/diplomatic standing
+recommended_features:
+  - Skill Features
+  - Social Features
 ---
-
 # 1.06.09. OCCUPATION: REPRESENTATIVE (BASE WS 6)
 
 * **Operational Focus:** Diplomacy, Governance, Corporate Executive Representation, and Statecraft.

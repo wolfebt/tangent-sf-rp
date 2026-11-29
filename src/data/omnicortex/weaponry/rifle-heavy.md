@@ -5,7 +5,7 @@ category: weaponry
 damage: 3d8
 range: 100ft
 ammo: '20'
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Ranged (Ballistic)
 wielding: Two-Handed
 costs:

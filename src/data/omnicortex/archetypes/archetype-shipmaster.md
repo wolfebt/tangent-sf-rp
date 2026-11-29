@@ -9,15 +9,15 @@ primary_attribute: Intellect
 secondary_attribute: Charisma
 recommended_occupations:
   - Merchant
-  - Spacer
+  - Drifter
 recommended_origins:
   - Spacer
   - Urban
   - Industrial
 recommended_factions:
-  - Outworlds (Freighters)
-  - Entari Combine (Trade Fleet)
-  - Syndicate
+  - The Outworlds
+  - The Entari Combine
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Knowledge (Technology)
   - Leadership
@@ -44,8 +44,19 @@ modifiers: []
 keywords: 'shipmaster, sentinel, defender, stability, order, logistics, transport'
 negative_keywords: 'mindless-brute, reckless, illiterate, chaotic-anarchist, unreliable'
 cp_chassis: 80
+faction_subdivisions:
+  - Outworlds (Freighters)
+  - Entari Combine (Trade Fleet)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Shipmaster
 
 

@@ -2,9 +2,9 @@
 id: symbiotic-venom-gland
 name: Symbiotic Venom Gland
 category: augmentations
-type: Bioware (Symbiote)
+type: aug_type-bioware
 subcategory: 'Biological: Bio-Weapons & Offense'
-location: Head (Jaw) or Arm (Wrist)
+location: loc-head
 tech_level: 4
 meta_level: 0
 craft_dc: 15
@@ -28,6 +28,10 @@ mechanic: >-
   (3 doses/day). 5 Nodes, TL 4, CR 15 (640 Cr).
 keywords: 'symbiotic venom gland, augmentation, bioware (symbiote), tl-4'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Head (Jaw) or Arm (Wrist)
+body_location: loc-head
+augmentation_type_detail: Bioware (Symbiote)
+augmentation_type: aug_type-bioware
 ---
 Category: **Biological: Bio-Weapons & Offense**
 

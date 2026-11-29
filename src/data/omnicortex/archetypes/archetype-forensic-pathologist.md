@@ -8,20 +8,20 @@ core_concept: Investigation / Science / Intel
 primary_attribute: Intellect
 secondary_attribute: Wisdom
 recommended_occupations:
-  - Doctor
+  - Specialist
   - Agent
 recommended_origins:
   - Research
   - Urban
   - Colony
 recommended_factions:
-  - Entari Combine (Justice)
-  - Syndicate (Internal Affairs)
-  - Coalition
+  - The Entari Combine
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Coalition of Independent Worlds
 essential_skills:
   - Knowledge (Medicine)
   - Knowledge (Investigation)
-  - Knowledge (Science \- Biology)
+  - Science
 signature_traits:
   - Forensic Analysis
   - Medical Expertise
@@ -43,8 +43,19 @@ keywords: >-
   science
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Entari Combine (Justice)
+  - Syndicate (Internal Affairs)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Forensic Pathologist
 
 

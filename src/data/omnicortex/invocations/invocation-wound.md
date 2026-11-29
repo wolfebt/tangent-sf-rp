@@ -29,8 +29,11 @@ keywords: >-
   wound, necrotic laceration, flesh tearing, bio-degradation, deep hemorrhage,
   blood rot, lingering trauma
 negative_keywords: 'wound closure, surgical suture, first aid bandage, cellular regeneration'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # WOUND Invocation
 
 ## Description & Ritual Details

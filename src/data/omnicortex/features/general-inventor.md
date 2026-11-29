@@ -1,20 +1,25 @@
 ---
 id: general-inventor
-name: "Inventor"
+name: Inventor
 category: features
 feature_category: General
 cost_cp: 3
 cost_bp: 3
 is_ranked: false
 is_multiple: false
-prerequisites: "None"
-description: "A natural genius for engineering, jury-rigging, and prototyping novel technology, field modifications, and experimental devices."
+prerequisites: None
+description: >-
+  A natural genius for engineering, jury-rigging, and prototyping novel
+  technology, field modifications, and experimental devices.
 costs:
   cp: 3
   bp: 3
 modifiers: []
+keywords: >-
+  inventor, prototype-crafting, engineering-genius, jury-rig, gadgeteer,
+  workshop
+negative_keywords: 'technophobe, anti-innovation, brute-force-only'
 ---
-
 # Inventor
 
 **Category**: General Features  

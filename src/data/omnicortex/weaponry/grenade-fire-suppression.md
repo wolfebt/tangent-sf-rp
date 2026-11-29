@@ -7,7 +7,7 @@ classification: Ranged (Ballistic)
 wielding: One-Handed
 size: Tiny
 damage: Foam
-damage_type: Thermal (Pyro/Cryo)
+damage_type: damage-energy-pyro
 range: 20ft (Thrown) / 100ft (Launched)
 ammo: '1'
 ammunition: '1'
@@ -45,7 +45,7 @@ description: >-
 mechanic: >-
   Damage: Foam (Thermal (Pyro/Cryo)) | Range: 20ft (Thrown) / 100ft (Launched) |
   Ammo: 1 | Special: 20ft Blast, 30pt Protection | Craft DC: 8 (92 Cr)
-keywords: 'grenade, fire suppression, weapon, grenade, thermal (pyro/cryo), tl-2'
+keywords: 'grenade, fire suppression, weapon, thermal (pyro/cryo), tl-2'
 negative_keywords: 'unarmed, grapple'
 ---
 Rapid-expanding endothermic foam canister that extinguishes fires and grants 30pt thermal protection.

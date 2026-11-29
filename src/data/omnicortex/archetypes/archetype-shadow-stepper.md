@@ -8,16 +8,16 @@ core_concept: Stealth / Infiltration / Sabotage
 primary_attribute: Agility
 secondary_attribute: Intellect
 recommended_occupations:
-  - Spy
+  - Agent
   - Criminal
 recommended_origins:
   - Urban
   - Research
   - Industrial
 recommended_factions:
-  - Syndicate (Infiltrators)
-  - Alterian Enclave (Shadows)
-  - Mekan
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Alterian Enclave
+  - The Mekan Collective
 essential_skills:
   - Stealth
   - Disguise
@@ -46,8 +46,22 @@ keywords: >-
   infiltration
 negative_keywords: 'heavy-plating, blunt-assault, loud, clumsy, mindless-brute'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Infiltrators)
+  - Alterian Enclave (Shadows)
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Android
+  - Cyberform Human
+recommended_features:
+  - skill-stealthy
+  - special-darksight
+  - general-quick
+  - special-acute-sense
+  - skill-self-sufficient
 ---
-
 # The Shadow-Stepper
 
 

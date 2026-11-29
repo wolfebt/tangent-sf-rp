@@ -15,8 +15,8 @@ recommended_origins:
   - Industrial
   - Leisure
 recommended_factions:
-  - Syndicate (Asset Protection)
-  - Entari Combine (Constables)
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Entari Combine
 essential_skills:
   - Alertness
   - Insight
@@ -43,8 +43,19 @@ modifiers: []
 keywords: 'security officer, sentinel, defender, stability, order, perception, defense'
 negative_keywords: 'chaotic-anarchist, unreliable, reckless-gambler'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Asset Protection)
+  - Entari Combine (Constables)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Security Officer
 
 

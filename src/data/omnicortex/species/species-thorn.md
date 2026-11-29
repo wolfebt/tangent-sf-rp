@@ -22,7 +22,7 @@ bonus_skill_choices:
   - Survival
   - Medicine
   - Athletics
-  - Attune (Nature)
+  - Attune
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -122,6 +122,11 @@ recommended_factions:
   - Environmental Faction Template
   - The Alterian Enclave
   - Coalition of Independent Worlds
+  - The Outworlds
+  - Alien Faction Template
+  - Mutant Faction Template
+  - Post-apocalyptic Faction Template
+  - Space Pirate Faction Template
 recommended_origins:
   - Hostile
   - Agricultural
@@ -145,7 +150,6 @@ recommended_traits:
   - trait-constriction
   - trait-exoskeleton-light
 ---
-
 # **1.03.Thorn — Thorn (Awakened Verdant Biosphere Guardians)**
 
 ## **Mechanical Summary Matrix**

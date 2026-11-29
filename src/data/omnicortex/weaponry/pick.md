@@ -4,7 +4,7 @@ name: Pick / War Pick
 category: weaponry
 damage: 3d4
 range: '-'
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Melee (Piercing)
 wielding: One-Handed
 costs:

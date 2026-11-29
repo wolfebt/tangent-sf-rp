@@ -2,14 +2,14 @@
 id: optical-camo
 name: Optical Camo
 category: augmentations
-location: "Torso / Core"
+location: loc-torso
 nodes: 5
 cost: 40960
 design_dc: 30
 craft_dc: 30
 description: Advanced total spectrum cloaking.
 stigma: None
-type: Cybernetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Standard
 keywords: 'optical camo, augmentation, cybernetic, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Torso / Core
+body_location: loc-torso
+augmentation_type_detail: Cybernetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **8\. TL4 Enhanced Augmentations**
 

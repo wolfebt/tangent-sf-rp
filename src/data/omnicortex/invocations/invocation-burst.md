@@ -29,8 +29,11 @@ keywords: >-
   burst, explosive detonation, radial plasma nova, concussive fireburst,
   shockwave radius, wide blast, thermal eruption
 negative_keywords: 'single point acupuncture, silent assassination, stealth probe'
+discipline_ids:
+  - metafocus-energy
+area: area-medium-burst
+range: range-medium
 ---
-
 # BURST Invocation
 
 ## Description & Ritual Details

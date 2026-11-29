@@ -35,8 +35,11 @@ keywords: >-
 negative_keywords: >-
   necrosis, acid corrosion, flesh rotting, biological weapon, mechanical
   overhaul
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # CURE Invocation
 
 ## Description & Ritual Details

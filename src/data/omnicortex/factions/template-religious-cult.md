@@ -12,11 +12,10 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Variable
 typical_archetypes:
-  - The Prophet
-  - The Inquisitor
+  - The Oracle
+  - The Arbitrator
   - The Ascetic
-  - The Martyr
-  - The Zealot Vanguard
+  - The Zealot
 skill_package:
   - Discipline (+5)
   - Intimidate (+4)
@@ -65,7 +64,6 @@ negative_keywords: >-
   secular-skepticism, empirical-rationalism, corporate-transaction,
   cynical-pragmatism
 ---
-
 # 1.04. ARCHETYPAL FACTION: 18. RELIGIOUS CULT (+1 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

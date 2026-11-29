@@ -3,7 +3,7 @@ id: species-auluran-dar
 name: Dar (Auluran Hunter)
 title: Dar (Auluran Hunter Caste)
 category: species
-parent_species: "Aulurans (Cat Folk)"
+parent_species: Aulurans (Cat Folk)
 type:
   - species_type-humanoid
 size:
@@ -21,7 +21,7 @@ bonus_attribute_points: 1
 specific_skill_bonuses: []
 bonus_skills: 5
 bonus_skill_choices:
-  - Martial Arts
+  - Melee
   - Survival
   - Acrobatics
   - Stealth
@@ -127,10 +127,12 @@ recommended_factions:
   - Auluran Clans
   - Coalition of Independent Worlds
   - Mercenary Faction Template
+  - Environmental Faction Template
 recommended_origins:
   - Hostile
   - Colony
   - Research
+  - Militaristic
 recommended_occupations:
   - Scout
   - Soldier
@@ -148,7 +150,6 @@ recommended_traits:
   - trait-fast-heal
   - trait-natural-weapons
 ---
-
 # **1.03.Aulurans.Dar — Dar (Auluran Spiritual Apex)**
 
 ## **Mechanical Summary Matrix**

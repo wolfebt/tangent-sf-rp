@@ -5,7 +5,7 @@ category: weaponry
 damage: 2d6
 range: 10ft Reach
 description: Long martial pole-staff granting 10ft reach and trip leverage.
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 classification: Melee (Blunt)
 wielding: Two-Handed
 costs:

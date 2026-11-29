@@ -4,7 +4,7 @@ name: Rock
 category: weaponry
 damage: 1d4
 range: '- / 20ft'
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 classification: Melee (Blunt)
 wielding: One-Handed
 costs:

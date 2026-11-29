@@ -2,9 +2,9 @@
 id: adrenal-hyper-gland
 name: Adrenal Hyper-Gland
 category: augmentations
-type: Bioware (Graft)
+type: aug_type-bioware
 subcategory: 'Biological: Cognitive & Neural'
-location: Torso (Kidneys)
+location: loc-torso
 tech_level: 4
 meta_level: 0
 craft_dc: 20
@@ -30,6 +30,10 @@ mechanic: >-
   saves for 1 min), then suffer 1 Exhaustion. 5 Nodes, TL 4, CR 20 (2,560 Cr).
 keywords: 'adrenal hyper-gland, augmentation, bioware (graft), tl-4'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Torso (Kidneys)
+body_location: loc-torso
+augmentation_type_detail: Bioware (Graft)
+augmentation_type: aug_type-bioware
 ---
 Category: **Biological: Cognitive & Neural**
 

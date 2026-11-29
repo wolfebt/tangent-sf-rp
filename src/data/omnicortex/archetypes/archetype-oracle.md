@@ -9,19 +9,18 @@ primary_attribute: Wisdom
 secondary_attribute: Stamina
 recommended_occupations:
   - Adept
-  - Enlightened
 recommended_origins:
   - Enlightened
   - Research
   - Leisure
 recommended_factions:
-  - Auluran (Mystics)
-  - Alterian Enclave (Seers)
-  - Impyrium (Sanctioned Psykers)
+  - Auluran Clans
+  - The Alterian Enclave
+  - Impyrium Dominion
 essential_skills:
   - Insight
   - Diplomacy
-  - Two Disciplines (Mental/Divination)
+  - Metaphysics
 signature_traits:
   - Prophetic Visions
   - Spiritual Advisor
@@ -43,8 +42,23 @@ modifiers: []
 keywords: 'oracle, visionary, idealist, leadership, charisma, caster, sensor'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Auluran (Mystics)
+  - Alterian Enclave (Seers)
+  - Impyrium (Sanctioned Psykers)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Alterian
+  - Sigal
+recommended_features:
+  - discipline-awakened
+  - discipline-centering
+  - ability-iron-will
+  - general-quick
+  - special-acute-sense
 ---
-
 # The Oracle
 
 

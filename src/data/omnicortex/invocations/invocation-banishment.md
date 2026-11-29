@@ -31,13 +31,15 @@ recommended_occupations:
   - Citizen
 keywords: >-
   banishment, planar binding, minion summoning, temporal acceleration,
-  dimensional tether, creature conjuration, banishment, extradimensional
-  fabrication
+  dimensional tether, creature conjuration, extradimensional fabrication
 negative_keywords: >-
   pure mundane, assembly line manufacturing, heavy cybernetics, terrestrial
   isolation
+discipline_ids:
+  - metafocus-dimension
+area: area-single-target
+range: range-close
 ---
-
 # BANISHMENT Invocation
 
 ## Description & Ritual Details

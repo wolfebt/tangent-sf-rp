@@ -15,9 +15,9 @@ recommended_origins:
   - Colony
   - Urban
 recommended_factions:
-  - Syndicate (Worker Caste)
-  - Outworlds
-  - Mekan (Drones)
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Outworlds
+  - The Mekan Collective
 essential_skills:
   - Athletics
   - Vocation (Laborer)
@@ -42,8 +42,19 @@ modifiers: []
 keywords: 'muscle, sentinel, defender, stability, order, utility, strength'
 negative_keywords: 'chaotic-anarchist, unreliable, reckless-gambler'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Worker Caste)
+  - Mekan (Drones)
+recommended_species:
+  - Human (Base)
+  - Android
+  - Cyberform Human
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Muscle
 
 

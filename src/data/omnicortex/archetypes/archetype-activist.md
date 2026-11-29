@@ -15,9 +15,9 @@ recommended_origins:
   - Colony
   - Enlightened
 recommended_factions:
-  - Coalition (Freedom Movement)
-  - Entari Combine (Ethicists)
-  - Outworlds
+  - Coalition of Independent Worlds
+  - The Entari Combine
+  - The Outworlds
 essential_skills:
   - Diplomacy
   - Insight
@@ -44,8 +44,19 @@ modifiers: []
 keywords: 'activist, visionary, idealist, leadership, charisma, buffer, leader'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Coalition (Freedom Movement)
+  - Entari Combine (Ethicists)
+recommended_species:
+  - Human (Base)
+  - Premian Human
+  - Frellin
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Activist
 
 

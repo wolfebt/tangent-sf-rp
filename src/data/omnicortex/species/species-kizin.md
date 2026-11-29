@@ -26,7 +26,7 @@ bonus_skill_choices:
   - Stealth
   - Investigation
   - Technology
-  - Perception
+  - Alertness
   - Acrobatics
 inherent_features: []
 bonus_features: 0
@@ -144,16 +144,22 @@ traits: &ref_0
 species_traits: *ref_0
 recommended_factions:
   - The Entari Combine
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - Coalition of Independent Worlds
+  - The Outworlds
+  - Criminal Faction Template
+  - Mercenary Faction Template
+  - Space Pirate Faction Template
 recommended_origins:
   - Urban
   - Colony
   - Research
+  - Leisure
 recommended_occupations:
   - Agent
   - Scholar
   - Scout
+  - Criminal
 keywords: 'feline-intellect, forensic-investigator, stealth, deductive, agile, curious'
 negative_keywords: 'brute-force, heavy-armor, reckless'
 cp: 16
@@ -165,7 +171,6 @@ recommended_traits:
   - trait-blind-sense
   - trait-obfuscate
 ---
-
 # **1.03.Kizin — Kizin (Vulpine Humanoids)**
 
 ## **Mechanical Summary Matrix**

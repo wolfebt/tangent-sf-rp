@@ -12,10 +12,12 @@ sp: 50
 durability: 50
 mobility_penalty: -2
 body_locations:
-  - Head
-  - Torso
-  - Arms
-  - Legs
+  - loc-head
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 coverage: Bulwark
 craft_dc: 25
 design_dc: 25

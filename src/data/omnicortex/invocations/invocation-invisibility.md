@@ -30,13 +30,16 @@ recommended_occupations:
   - Criminal
   - Representative
 keywords: >-
-  invisibility, light bending, invisibility, visual glamer, holographic decoy,
-  sensory deception, mirage, optical distortion, social facade, photic blast
+  invisibility, light bending, visual glamer, holographic decoy, sensory
+  deception, mirage, optical distortion, social facade, photic blast
 negative_keywords: >-
   heavy bludgeoning, loud demolition, blunt honesty, stationary turret, brute
   assault
+discipline_ids:
+  - metafocus-illusion
+area: area-single-target
+range: range-self-touch
 ---
-
 # INVISIBILITY Invocation
 
 ## Description & Ritual Details

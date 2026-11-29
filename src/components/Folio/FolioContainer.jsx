@@ -81,6 +81,7 @@ const FolioContainer = () => {
   const tabScrollContainerRef = useRef(null);
   const lastObservedSearchRef = useRef(null);
   const pendingNavSearchRef = useRef(null);
+  const lastLoadedShareRef = useRef(null);
 
   const {
     activeTab: rawActiveTab,
@@ -163,13 +164,6 @@ const FolioContainer = () => {
     return () => window.removeEventListener('set-folio-view-mode', handleSetViewMode);
   }, [setViewMode]);
 
-  // Global Event Listener for Economy Modal
-  useEffect(() => {
-    const handleOpenEconomy = () => setIsEconomyOpen(true);
-    window.addEventListener('open-folio-economy', handleOpenEconomy);
-    return () => window.removeEventListener('open-folio-economy', handleOpenEconomy);
-  }, []);
-
   // Seamless navigation helper that synchronizes active tab and character with browser history
   const handleSelectTab = useCallback((newTab, newCharId = null, pushHistory = true, shouldSave = true) => {
     if (shouldSave && newTab !== 'catalog') {
@@ -181,6 +175,8 @@ const FolioContainer = () => {
     if (newTab === 'catalog') {
       searchParams.set('tab', 'catalog');
       searchParams.delete('char');
+      searchParams.delete('user');
+      searchParams.delete('id');
     } else {
       searchParams.set('tab', newTab);
       if (charId) {
@@ -249,9 +245,18 @@ const FolioContainer = () => {
     const params = new URLSearchParams(location.search);
     const tabParam = params.get('tab');
     const charParam = params.get('char');
+    const userParam = params.get('user');
+    const idParam = params.get('id');
     const curDocId = characterData?.['character-doc-id'] || characterData?.id;
 
-    if (charParam && charParam !== curDocId) {
+    if (userParam && idParam) {
+      const shareKey = `${userParam}:${idParam}`;
+      if (lastLoadedShareRef.current !== shareKey) {
+        lastLoadedShareRef.current = shareKey;
+        handleLoadCloud?.(userParam, idParam);
+      }
+    } else if (charParam && charParam !== curDocId) {
+      lastLoadedShareRef.current = null;
       const tombstones = getFolioTombstones();
       if (!isFolioPersonaDeleted(charParam, tombstones)) {
         switchRosterCharacter?.(charParam);
@@ -273,7 +278,7 @@ const FolioContainer = () => {
         }
       }
     }
-  }, [location.search, characterData, switchRosterCharacter, activeTab, setActiveTab]);
+  }, [location.search, characterData, switchRosterCharacter, handleLoadCloud, activeTab, setActiveTab]);
 
   const handleSelectCharacter = useCallback((docId, targetTab = 'identity') => {
     switchRosterCharacter(docId);
@@ -380,7 +385,12 @@ const FolioContainer = () => {
       'combat': { parent: null, label: 'Tactical & Combat' },
       'companions': { parent: null, label: 'Companions & Units' },
       'property': { parent: null, label: 'Property & Assets Hub' },
+      'property-weaponry': { parent: 'property', parentLabel: 'Property', label: 'Weaponry' },
+      'property-armoring': { parent: 'property', parentLabel: 'Property', label: 'Armoring' },
       'property-gear': { parent: 'property', parentLabel: 'Property', label: 'Equipment & Gear' },
+      'property-mech': { parent: 'property', parentLabel: 'Property', label: 'Mechs & Vehicles' },
+      'property-architecture': { parent: 'property', parentLabel: 'Property', label: 'Architecture & Bases' },
+      'property-other': { parent: 'property', parentLabel: 'Property', label: 'Other Assets' },
       'combat-gear': { parent: 'property', parentLabel: 'Property', label: 'Combat Gear' },
       'property-vehicles': { parent: 'property', parentLabel: 'Property', label: 'Vehicles & Starships' },
       'property-wealth': { parent: 'property', parentLabel: 'Property', label: 'Finances & Wealth' },
@@ -845,9 +855,30 @@ const FolioContainer = () => {
   }, [updateField, handleAddItem, handleAddSkill, userHandle, currentUser, applyArchetypeChassis, applySpeciesAdjustments, confirm]);
 
   const onFileChange = (e) => {
-    const file = e.target.files[0];
+    const file = e.target.files?.[0];
     if (file) handleLoadLocal(file);
+    if (e.target) e.target.value = '';
   };
+
+  const handleInspectPublicPersona = useCallback(async (charOrOwnerUid, maybeDocId = null) => {
+    const loaded = await handleLoadCloud(charOrOwnerUid, maybeDocId);
+    const loadedId = loaded?.['character-doc-id'] || loaded?.id || (
+      typeof charOrOwnerUid === 'object'
+        ? (charOrOwnerUid?.['character-doc-id'] || charOrOwnerUid?.id)
+        : (maybeDocId || charOrOwnerUid)
+    );
+    if (loaded) {
+      handleSelectTab('identity', loadedId, true, false);
+    }
+  }, [handleLoadCloud, handleSelectTab]);
+
+  const handleClonePublicPersonaFromCatalog = useCallback(async (charOrOwnerUid, maybeDocId = null) => {
+    const cloned = await clonePublicPersona(charOrOwnerUid, maybeDocId);
+    if (cloned) {
+      const clonedId = cloned?.['character-doc-id'] || cloned?.id || null;
+      handleSelectTab('identity', clonedId, true, false);
+    }
+  }, [clonePublicPersona, handleSelectTab]);
 
   const handleCloudLoadPrompt = async () => {
     const res = await confirm({
@@ -1058,7 +1089,7 @@ const FolioContainer = () => {
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <button
-                onClick={clonePublicPersona}
+                onClick={() => clonePublicPersona()}
                 className="px-3 py-1 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded uppercase shadow text-[11px] transition-colors flex items-center gap-1"
               >
                 <span>➕</span> Clone to My Roster
@@ -1139,14 +1170,8 @@ const FolioContainer = () => {
               onToggleNetworkEngaged={togglePersonaNetworkEngaged}
               onLoadPublicGallery={loadPublicPersonas}
               publicCatalog={publicCatalog}
-              onSelectPublicPersona={(char) => {
-                handleLoadCloud(char.id);
-                handleSelectTab('identity', char.id);
-              }}
-              onClonePublicPersona={(char) => {
-                clonePublicPersona(char);
-                handleSelectTab('identity');
-              }}
+              onSelectPublicPersona={handleInspectPublicPersona}
+              onClonePublicPersona={handleClonePublicPersonaFromCatalog}
             />
           ) : (viewMode === 'play' || viewMode === 'preview') ? (
             <TacticalPlayView 
@@ -1338,14 +1363,12 @@ const FolioContainer = () => {
             onToggleNetworkEngaged={togglePersonaNetworkEngaged}
             onLoadPublicGallery={loadPublicPersonas}
             publicCatalog={publicCatalog}
-            onSelectPublicPersona={(char) => {
-              handleLoadCloud(char.id);
-              handleSelectTab('identity', char.id);
+            onSelectPublicPersona={(ownerUid, docId) => {
+              handleInspectPublicPersona(ownerUid, docId);
               setIsRosterOpen(false);
             }}
-            onClonePublicPersona={(char) => {
-              clonePublicPersona(char);
-              handleSelectTab('identity');
+            onClonePublicPersona={(ownerUid, docId) => {
+              handleClonePublicPersonaFromCatalog(ownerUid, docId);
               setIsRosterOpen(false);
             }}
           />

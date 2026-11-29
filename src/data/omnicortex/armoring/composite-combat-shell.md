@@ -9,10 +9,12 @@ dr: 20
 sp: 50
 durability: 50
 body_locations:
-  - Head
-  - Torso
-  - Arms
-  - Legs
+  - loc-head
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 coverage: Sealed
 mobility_penalty: -1
 component_slots: 8

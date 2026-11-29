@@ -26,8 +26,9 @@ bonus_skill_choices:
   - Alertness
   - Survival
   - Athletics
-  - Combat
-  - Intimidation
+  - Melee
+  - Ranged
+  - Intimidate
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -138,14 +139,19 @@ recommended_factions:
   - Coalition of Independent Worlds
   - The Entari Combine
   - Military Faction Template
+  - Space Pirate Faction Template
 recommended_origins:
   - Hostile
   - Colony
   - Militaristic
+  - Agricultural
+  - Urban
 recommended_occupations:
   - Soldier
   - Scout
   - Agent
+  - Citizen
+  - Merchant
 keywords: >-
   canine-humanoid, tracker, loyal-bodyguard, scent-master, pack-tactics,
   guardian
@@ -159,7 +165,6 @@ recommended_traits:
   - trait-low-light-vision
   - trait-hardy
 ---
-
 # **1.03.Kannid — Kannid (Canine Pack Humanoids)**
 
 ## **Mechanical Summary Matrix**

@@ -3,7 +3,9 @@ id: invocation-composite-life-transfer
 name: Life Transfer
 category: invocations
 invocation_type: Composite Invocation
-requisite_disciplines: Matter + Entropy
+requisite_disciplines: &ref_0
+  - metafocus-matter
+  - metafocus-entropy
 description: >-
   Siphons organic health and vitality from a target to immediately repair wounds
   on another ally.
@@ -33,6 +35,9 @@ keywords: >-
   vitality drain, blood transfer, metabolic siphon, necrotic heal, life tether,
   sacrificial mending, siphon vitality
 negative_keywords: 'mechanical repair, robotic reboot, battery recharge'
+discipline_ids: *ref_0
+area: area-single-target
+range: range-close
 ---
 # Life Transfer (Composite Invocation)
 

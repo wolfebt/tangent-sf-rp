@@ -14,12 +14,12 @@ society_skills:
   - Knowledge (Survival)
   - Vocation (Any)
 archetypes:
-  - Mariner
-  - Deep Sea Explorer
-  - Marine Biologist
-  - Shipwright
-  - Underwater Salvage Expert
-  - Diver
+  - The Navigator
+  - The Pathfinder
+  - The Biologist
+  - The Maker
+  - The Salvage-specialist
+  - The Pioneer
 traits:
   - trait-adaptability
   - trait-aquatic-construction
@@ -70,8 +70,12 @@ costs:
   cp: 0
   bp: 0
 modifiers: []
+recommended_features:
+  - general-swimmer
+  - ability-environmental-adaptation
+  - ability-great-fortitude
+  - special-low-light-vision
 ---
-
 # 1.05.02. ORIGIN: AQUATIC (+1 WS)
 
 * **Executive Summary:** Pelagic ocean worlds with over 85 percent surface water coverage, inhabited via floating flotillas, sea-stacks, and abyssal domes (Aquatica).

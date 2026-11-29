@@ -29,8 +29,11 @@ keywords: >-
   bolt, line strike, piercing lightning, linear plasma beam, laser bore,
   penetrating ray, coherent beam
 negative_keywords: 'curved arc, wide cloud, gentle illumination'
+discipline_ids:
+  - metafocus-energy
+area: area-line-ray
+range: range-long
 ---
-
 # BOLT Invocation
 
 ## Description & Ritual Details

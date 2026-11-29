@@ -27,7 +27,9 @@ recommended_ml:
 keywords: >-
   precious metal, platinum, iridium, gold, bullion, barter, frontier, entari
   combine, trade
-negative_keywords: ''
+negative_keywords: >-
+  digital-only currency, untraceable crypto, counterfeit, worthless scrap,
+  non-transferable credit
 description: >-
   Assayed and stamped precious metal bullion bar of refined platinum and
   iridium, universally accepted across the Commodities & Exchange Matrix from

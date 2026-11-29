@@ -12,10 +12,10 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Highly Diverse
 typical_archetypes:
-  - The Pirate Captain
+  - The Privateer
   - The Swashbuckler
   - The Quartermaster
-  - The Boarding Specialist
+  - The Shock Trooper
   - The Smuggler
 skill_package:
   - Pilot (Space) (+5)
@@ -63,7 +63,6 @@ keywords: >-
   hyperlane-ambush
 negative_keywords: 'legal-authorities, maritime-customs-compliance, pacifism, fragile-dignity'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 21. SPACE PIRATE FLEET (+1 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

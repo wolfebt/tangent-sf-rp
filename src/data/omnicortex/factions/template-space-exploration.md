@@ -13,10 +13,10 @@ wealth_modifier: '0'
 prominent_species: Diverse (Academic Elite)
 typical_archetypes:
   - The Xenologist
-  - The Astronaut
-  - The Surveyor
+  - The Navigator
+  - The Xeno-surveyor
   - The Astromancer
-  - The Void Medic
+  - The Field Medic
 skill_package:
   - Pilot (Space) (+5)
   - Science (Any) (+5)
@@ -66,7 +66,6 @@ keywords: >-
   first-contact-protocol, cosmic-curiosity
 negative_keywords: 'parochial-isolation, xenophobic-fear, stay-at-home, planetary-entrenchment'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 20. SPACE EXPLORATION CORPS (+2 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

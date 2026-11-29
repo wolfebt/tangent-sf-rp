@@ -7,7 +7,7 @@ range: '-'
 description: >-
   Weighted metal or composite armored gloves that turn punches into lethal
   bludgeoning strikes.
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 classification: Melee (Blunt)
 wielding: One-Handed
 costs:

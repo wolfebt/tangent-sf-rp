@@ -15,9 +15,9 @@ recommended_origins:
   - Urban
   - Militaristic
 recommended_factions:
-  - Impyrium (Forge Masters)
-  - Dynasty (Smiths)
-  - Syndicate
+  - Impyrium Dominion
+  - Dracon Dynasty
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Vocation (Armorer)
   - Vocation (Engineer)
@@ -46,8 +46,19 @@ modifiers: []
 keywords: 'armorer, sentinel, defender, stability, order, crafter, support'
 negative_keywords: 'fragile, unarmored, timid, evasive-sniper, mindless-brute'
 cp_chassis: 80
+faction_subdivisions:
+  - Impyrium (Forge Masters)
+  - Dynasty (Smiths)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Armorer
 
 

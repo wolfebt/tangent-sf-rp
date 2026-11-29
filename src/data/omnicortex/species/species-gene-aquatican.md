@@ -3,7 +3,7 @@ id: species-gene-aquatican
 name: Aquatican (Gen-E)
 title: Aquatican (Syndicate Pelagic Operative)
 category: species
-parent_species: "Humans (Gen-E)"
+parent_species: Humans (Gen-E)
 type:
   - species_type-humanoid
 size:
@@ -23,7 +23,7 @@ bonus_skill_choices:
   - Athletics
   - Stealth
   - Survival
-  - Sabotage
+  - Demolitionist
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -125,7 +125,7 @@ traits: &ref_0
   - trait-aquatic
 species_traits: *ref_0
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - Corporate Faction Template
   - Coalition of Independent Worlds
 recommended_origins:
@@ -152,7 +152,6 @@ recommended_traits:
   - trait-exoskeleton-partial
   - trait-bonded-terrain
 ---
-
 # **1.03.Humans.Aquatican — Aquatican (Syndicate Engineered)**
 
 ## **Mechanical Summary Matrix**

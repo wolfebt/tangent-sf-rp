@@ -1,6 +1,13 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
-import { getFirestore, initializeFirestore, setLogLevel, disableNetwork } from "firebase/firestore";
+import {
+  getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+  setLogLevel,
+  disableNetwork
+} from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 import { getAnalytics, isSupported } from "firebase/analytics";
 import { setInMemoryFirebaseIdToken } from "./utils/firebaseTokenStore.js";
@@ -38,9 +45,32 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-export const db = initializeFirestore(app, {
-  experimentalForceLongPolling: true,
-});
+function createFirestoreInstance() {
+  const canUsePersistentCache =
+    typeof window !== 'undefined' &&
+    typeof indexedDB !== 'undefined';
+
+  if (canUsePersistentCache) {
+    try {
+      return initializeFirestore(app, {
+        experimentalAutoDetectLongPolling: true,
+        localCache: persistentLocalCache({
+          tabManager: persistentMultipleTabManager()
+        })
+      });
+    } catch {
+      // Fallback if persistent cache is blocked (e.g. private browsing) or already initialized
+    }
+  }
+  try {
+    return initializeFirestore(app, {
+      experimentalAutoDetectLongPolling: true,
+    });
+  } catch {
+    return getFirestore(app);
+  }
+}
+export const db = createFirestoreInstance();
 export const storage = getStorage(app);
 
 // Silence internal @firebase/firestore transport backoff spam in the browser console

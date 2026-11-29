@@ -17,6 +17,8 @@ recommended_factions:
   - The Alterian Enclave
   - The Ascendancy
   - Military Faction Template
+  - The Silvermoon Vanguard
+  - Draconian Order
 recommended_origins:
   - Enlightened
   - Militaristic
@@ -29,8 +31,11 @@ keywords: >-
   force armor, hard-light carapace, kinetic deflection suit, energy armor,
   personal ward, barrier skin
 negative_keywords: 'heavy steel plate, rusting iron, unarmored fragility, flesh exposure'
+discipline_ids:
+  - metafocus-energy
+area: area-single-target
+range: range-self-touch
 ---
-
 # FORCE ARMOR Invocation
 
 ## Description & Ritual Details

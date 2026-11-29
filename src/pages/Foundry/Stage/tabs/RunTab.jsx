@@ -50,6 +50,8 @@ export default function RunTab() {
   const boundMap = mapsList.find((m) => m.id === stageManifest.mapId) || mapsList[0] || null;
   const boundScenario = scenariosList.find((s) => s.id === stageManifest.storyId) || scenariosList[0] || null;
 
+  const universeTechLevel = universeState?.techLevel;
+
   // Auto-compile manifest into runtime bundle on mount or manifest updates
   useEffect(() => {
     try {
@@ -58,7 +60,7 @@ export default function RunTab() {
         mapAsset: boundMap,
         storyAsset: boundScenario,
         elementsCatalog: elementsList,
-        universeState
+        universeState: { techLevel: universeTechLevel }
       });
       setCompiledPayload(compiled);
       setCompilerStatus({
@@ -73,7 +75,7 @@ export default function RunTab() {
         warnings: []
       });
     }
-  }, [stageManifest, boundMap, boundScenario, elementsList, universeState]);
+  }, [stageManifest, boundMap, boundScenario, elementsList, universeTechLevel]);
 
   const handleCompile = () => {
     setIsCompiling(true);

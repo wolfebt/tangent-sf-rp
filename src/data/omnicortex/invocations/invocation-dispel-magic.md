@@ -32,8 +32,11 @@ keywords: >-
   dispel magic, unbind enchantment, counter-arcana, metaphysical purge,
   anti-magic ward, spell unraveling, resonance severance
 negative_keywords: 'dark curse, necromancy, chaotic corruption, brute force, crude mechanics'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # DISPEL MAGIC Invocation
 
 ## Description & Ritual Details

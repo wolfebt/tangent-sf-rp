@@ -39,10 +39,12 @@ armor_class: Mediumweight
 armor_type: Medium Armor
 mobility_penalty: -1
 body_locations:
-  - Head
-  - Torso
-  - Arms
-  - Legs
+  - loc-head
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 craft_dc: 18
 design_dc: 18
 cost: 1470

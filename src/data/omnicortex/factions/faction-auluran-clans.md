@@ -14,12 +14,12 @@ prominent_species: 'Aulurans (Dar, Koda, Graa)'
 typical_archetypes:
   - The Warden
   - The Field Medic
-  - The Beast-Handler
+  - The Beast-handler
   - The Pathfinder
   - The Zealot
   - The Oracle
   - The Ascetic
-  - The Spirit-Walker
+  - The Spirit-walker
   - The Magus
   - The Geneticist
   - The Planetologist
@@ -81,6 +81,7 @@ recommended_origins:
   - Hostile
   - Agricultural
   - Enlightened
+  - Aquatic
 recommended_occupations:
   - Scout
   - Soldier
@@ -93,7 +94,6 @@ negative_keywords: >-
   cold-metal, mechanical-cybernetics, pollution, industrial-waste,
   corporate-exploitation, inorganic-stagnation
 ---
-
 # 1.04. MAJOR FACTION: THE AULURAN CLANS (+2 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

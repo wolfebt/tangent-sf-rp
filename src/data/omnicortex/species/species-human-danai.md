@@ -3,7 +3,7 @@ id: species-human-danai
 name: Danai (Davae Hybrid)
 title: Danai (Human-Davae Hybrid)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -22,7 +22,7 @@ specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
   - Attune
-  - Biology
+  - Science
   - Medicine
   - Insight
 inherent_features: []
@@ -143,15 +143,20 @@ traits: &ref_0
 species_traits: *ref_0
 recommended_factions:
   - The Ascendancy
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Rebel Faction Template
 recommended_origins:
   - Urban
   - Research
   - Colony
+  - Leisure
 recommended_occupations:
   - Representative
   - Specialist
   - Scholar
+  - Agent
+  - Criminal
+  - Entertainer
 keywords: 'empathic-diplomat, bio-resonance, gentle-glow, mediator, hybrid-psion'
 negative_keywords: 'brutality, isolation, violent-outburst'
 cp: 13
@@ -166,7 +171,6 @@ recommended_traits:
   - trait-adaptive-skill-set
   - trait-ageless
 ---
-
 # **1.03.Humans.Danai — Danai (Davae Hybrid)**
 
 ## **Mechanical Summary Matrix**

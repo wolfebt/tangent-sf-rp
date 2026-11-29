@@ -6,7 +6,7 @@ damage: 2d8
 range: 200ft
 ammo: '100'
 description: Squad automatic weapon providing sustained suppressive autofire.
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Heavy (Ballistic)
 wielding: Two-Handed
 costs:

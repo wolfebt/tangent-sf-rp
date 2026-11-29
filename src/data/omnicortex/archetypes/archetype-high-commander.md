@@ -8,14 +8,14 @@ core_concept: Leadership / Strategy / Buff
 primary_attribute: Intellect
 secondary_attribute: Charisma
 recommended_occupations:
-  - Soldier (Officer)
-  - Noble
+  - Soldier
+  - Representative
 recommended_origins:
   - Militaristic
-  - Urban (Capital)
+  - Urban
 recommended_factions:
-  - Impyrium (High Command)
-  - Dynasty (High Lord)
+  - Impyrium Dominion
+  - Dracon Dynasty
 essential_skills:
   - Leadership
   - Knowledge (Tactics)
@@ -40,8 +40,19 @@ modifiers: []
 keywords: 'high commander, sentinel, defender, stability, order, leadership, strategy'
 negative_keywords: 'mindless-brute, reckless, illiterate, chaotic-anarchist, unreliable'
 cp_chassis: 80
+faction_subdivisions:
+  - Impyrium (High Command)
+  - Dynasty (High Lord)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The High Commander
 
 

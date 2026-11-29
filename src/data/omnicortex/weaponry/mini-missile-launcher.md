@@ -8,7 +8,7 @@ ammo: 1/2/6
 description: >-
   Multi-tube launcher firing unguided rockets or target-locking smart
   micro-missiles.
-damage_type: Force
+damage_type: damage-kinetic-force
 classification: Heavy (Ballistic)
 wielding: Two-Handed
 costs:

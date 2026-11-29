@@ -17,10 +17,12 @@ recommended_factions:
   - The Alterian Enclave
   - Aeld Providence
   - Supernatural Faction Template
+  - Vajar Tribes
 recommended_origins:
   - Enlightened
   - Colony
   - Agricultural
+  - Aquatic
 recommended_occupations:
   - Adept
   - Scholar
@@ -30,8 +32,11 @@ keywords: >-
   aid, vitality boost, temporary fortitude, moral ward, metabolic surge,
   cellular resilience, protective aura
 negative_keywords: 'necrotic rot, cellular decay, acid damage, curse infliction, brutal violence'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # AID Invocation
 
 ## Description & Ritual Details

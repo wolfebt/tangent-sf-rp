@@ -15,9 +15,9 @@ recommended_origins:
   - Urban
   - Colony
 recommended_factions:
-  - Ascendancy (Judges)
-  - Entari Combine (Ethicists)
-  - Syndicate
+  - The Ascendancy
+  - The Entari Combine
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Insight
   - Knowledge (Law)
@@ -44,8 +44,20 @@ modifiers: []
 keywords: 'arbitrator, visionary, idealist, leadership, charisma, mediator, social'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Ascendancy (Judges)
+  - Entari Combine (Ethicists)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - skill-silver-tongue
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Arbitrator
 
 

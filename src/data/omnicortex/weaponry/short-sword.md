@@ -4,7 +4,7 @@ name: Short Sword
 category: weaponry
 damage: 2d4
 range: '-'
-damage_type: Kinetic
+damage_type: damage-kinetic-slashing
 classification: Melee (Slashing)
 wielding: One-Handed
 costs:

@@ -3,7 +3,7 @@ id: species-gene-digon
 name: Digon (Gen-E)
 title: Digon (Imperial Heavy Shock Trooper)
 category: species
-parent_species: "Humans (Gen-E)"
+parent_species: Humans (Gen-E)
 type:
   - species_type-humanoid
 size:
@@ -29,8 +29,9 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 5
 bonus_skill_choices:
-  - Combat
-  - Intimidation
+  - Melee
+  - Ranged
+  - Intimidate
   - Athletics
 inherent_features:
   - special-rage
@@ -216,6 +217,7 @@ recommended_factions:
   - Impyrium Dominion
   - Radiant Impyrium
   - Military Faction Template
+  - Industrial Faction Template
 recommended_origins:
   - Militaristic
   - Hostile
@@ -245,7 +247,6 @@ recommended_traits:
   - trait-exoskeleton-heavy
   - trait-fast-heal
 ---
-
 # **1.03.Humans.Digon — Digon (Impyrium Shock Clones)**
 
 ## **Mechanical Summary Matrix**

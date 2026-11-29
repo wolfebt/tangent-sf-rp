@@ -6,17 +6,17 @@ skill_points: 20
 professional_skills:
   - Any Non-Combat Skills
 archetypes:
-  - Advocate
-  - Artist
-  - Entrepreneur
-  - Journalist
-  - Scientist
-  - Laborer
-  - Medic
-  - Pilot
-  - Technician
-  - Bureaucrat
-  - Corporate Drone
+  - The Activist
+  - The Virtuoso
+  - The Broker
+  - The Chronicler
+  - The Biologist
+  - The Muscle
+  - The Field Medic
+  - The Ace
+  - The Technician
+  - The Bureaucrat
+  - The Company Man
 traits:
   - trait-adaptability
   - trait-communication
@@ -50,6 +50,11 @@ recommended_species:
   - Kannid
   - Android
   - Awakened Animal
+  - Gen-E (Base Engineered Human)
+  - Impyrium Regi (Gen-E)
+  - Aquarian Human
+  - Protocol (Task Automaton)
+  - Shell (Transferred Organic)
 recommended_factions:
   - Planetary Faction Template
   - Coalition of Independent Worlds
@@ -57,6 +62,11 @@ recommended_factions:
   - Political Faction Template
   - The Entari Combine
   - Corporate Faction Template
+  - Artificial Life Faction Template
+  - Industrial Faction Template
+  - Interstellar Diplomats Faction Template
+  - Space Religion Faction Template
+  - Space Tourism Faction Template
 recommended_origins:
   - Urban
   - Agricultural
@@ -73,8 +83,9 @@ negative_keywords: >-
   nihilistic-anarchist
 base_ws: 2
 economic_context: Standard municipal wage & steady employment
+recommended_features:
+  - General Features
 ---
-
 # 1.06.04. OCCUPATION: CITIZEN (BASE WS 2)
 
 * **Operational Focus:** Everyday Societal Backbone — Corporate Track (White-Collar Management/Finance) or Worker Track (Blue-Collar Labor/Tech).

@@ -3,7 +3,7 @@ id: species-aeld-kovian
 name: Kovian
 title: Kovian (Umbral Aeld)
 category: species
-parent_species: "Aeld (Elven Bloodlines)"
+parent_species: Aeld (Elven Bloodlines)
 type:
   - species_type-humanoid
 size:
@@ -23,10 +23,9 @@ bonus_attribute_points: 1
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Discipline
+  - Metaphysics
   - Stealth
   - Science
-  - Knowledge (Void)
   - Tactics
 inherent_features: []
 bonus_features: 0
@@ -154,7 +153,8 @@ species_traits:
 recommended_factions:
   - Kovian Tribunal
   - The Alterian Enclave
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Aeld Providence
 recommended_origins:
   - Hostile
   - Urban
@@ -164,6 +164,7 @@ recommended_occupations:
   - Soldier
   - Adept
   - Specialist
+  - Criminal
 keywords: >-
   umbral, shadow-magic, covert, lethal, discipline, stealth, night-vision,
   supremacist
@@ -181,7 +182,6 @@ recommended_traits:
   - trait-awakened-arcane
   - trait-awakened-psychic
 ---
-
 # **1.03.Aeld.Kovian — Nocturne (Kovian Aeld)**
 
 ## **Mechanical Summary Matrix**

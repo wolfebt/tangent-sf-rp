@@ -29,8 +29,11 @@ keywords: >-
   force constructs, hard-light architecture, shaped energy, temporary bridges,
   solid light fabrication, construct forging
 negative_keywords: 'crude timber, brick and mortar, heavy masonry, fragile paper'
+discipline_ids:
+  - metafocus-energy
+area: area-selective
+range: range-close
 ---
-
 # FORCE CONSTRUCTS Invocation
 
 ## Description & Ritual Details

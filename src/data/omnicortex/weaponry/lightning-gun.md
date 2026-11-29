@@ -6,7 +6,7 @@ damage: 3d10 Voltic
 range: 250ft
 ammo: '40'
 description: Tesla-coil arc projector discharging 10ft-blast bolts of stunning lightning.
-damage_type: Voltic (Electrical)
+damage_type: damage-energy-voltic
 classification: Heavy (Energy)
 wielding: Two-Handed
 costs:

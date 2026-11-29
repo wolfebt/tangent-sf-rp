@@ -3,7 +3,7 @@ id: species-aeld-draconian
 name: Draconian (Scaled Aeld)
 title: Draconian (Scaled Aeld)
 category: species
-parent_species: "Aeld (Elven Bloodlines)"
+parent_species: Aeld (Elven Bloodlines)
 type:
   - species_type-humanoid
 size:
@@ -21,8 +21,8 @@ bonus_attribute_points: 1
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Combat (Melee)
-  - Intimidation
+  - Melee
+  - Intimidate
   - Attune
   - Survival
   - History
@@ -115,6 +115,8 @@ recommended_factions:
   - Dracon Dynasty
   - The Alterian Enclave
   - Military Faction Template
+  - Draconian Order
+  - Aeld Providence
 recommended_origins:
   - Militaristic
   - Enlightened
@@ -137,7 +139,6 @@ recommended_traits:
   - trait-exoskeleton-light
   - trait-energy-resist
 ---
-
 # **1.03.Aeld.Draconian — Draconian (Scaled Aeld)**
 
 ## **Mechanical Summary Matrix**

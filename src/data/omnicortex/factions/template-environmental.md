@@ -12,16 +12,15 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: 'Variable (Elves, Humans prevalent)'
 typical_archetypes:
-  - The Eco-Warrior
-  - The Shaman
+  - The Warden
+  - The Spirit-walker
   - The Saboteur
-  - The Terraformer
-  - The Beastmaster
-  - The Grove Warden
-  - The Scavenger
-  - The Outrider
-  - The Herbalist
-  - The Radical Activist
+  - The Planetologist
+  - The Beast-handler
+  - The Salvage-specialist
+  - The Pathfinder
+  - The Field Medic
+  - The Activist
 skill_package:
   - Nature (+5)
   - Survival (+5)
@@ -56,10 +55,16 @@ recommended_species:
   - Wildling
   - Awakened Animal
   - Fey (Base)
+  - Ferren
+  - Lin Human
+  - Kongi
+  - Gra'or
+  - Thorn
 recommended_origins:
   - Agricultural
   - Hostile
   - Enlightened
+  - Aquatic
 recommended_occupations:
   - Scout
   - Scholar
@@ -72,7 +77,6 @@ negative_keywords: >-
   strip-mining, industrial-effluent, ecological-destruction,
   excessive-consumerism
 ---
-
 # 1.04. ARCHETYPAL FACTION: 07. ENVIRONMENTAL WARDENS (+1 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

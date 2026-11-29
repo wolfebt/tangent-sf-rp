@@ -7,7 +7,7 @@ classification: Melee (Blunt)
 wielding: Unarmed
 size: Fine
 damage: 1d8
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 range: '-'
 ammo: '-'
 ammunition: '-'

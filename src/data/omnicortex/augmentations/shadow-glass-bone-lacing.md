@@ -2,9 +2,9 @@
 id: shadow-glass-bone-lacing
 name: Shadow-Glass Bone Lacing
 category: augmentations
-type: Meta-Augmentation (Structural)
+type: aug_type-metaphysical
 subcategory: 'Metaphysical: Structural & Systemic Overlays'
-location: Full Skeleton
+location: loc-systemic
 tech_level: 4
 meta_level: 4
 craft_dc: 25
@@ -30,6 +30,10 @@ mechanic: >-
   thermal imaging detection. 20 Nodes, TL 4 / ML 4, CR 25 (10,240 Cr).
 keywords: 'shadow-glass bone lacing, augmentation, meta-augmentation (structural), tl-4'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Full Skeleton
+body_location: loc-systemic
+augmentation_type_detail: Meta-Augmentation (Structural)
+augmentation_type: aug_type-metaphysical
 ---
 Category: **Metaphysical: Structural & Systemic Overlays**
 

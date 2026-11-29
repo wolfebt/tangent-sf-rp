@@ -15,9 +15,9 @@ wealth_modifier: '0'
 prominent_species: Highly diverse
 typical_archetypes:
   - The Shock Trooper
-  - The Sniper
+  - The Ghost
   - The Tactician
-  - The Combat Medic
+  - The Field Medic
   - The Quartermaster
 skill_package:
   - Combat (Any) (+5)
@@ -53,11 +53,17 @@ recommended_species:
   - Janissary (Gen-E)
   - Kizin
   - Orll
+  - Dar (Auluran Hunter)
+  - Chimera (Gen-E)
+  - Nian Human
+  - Rautha Human
+  - Jorni
 recommended_origins:
   - Militaristic
   - Colony
   - Hostile
   - Industrial
+  - Spacer
 recommended_occupations:
   - Soldier
   - Agent
@@ -70,7 +76,6 @@ negative_keywords: >-
   pacifist, unpaid-charity, bureaucratic-inertia, civilian-pampering,
   national-fanaticism
 ---
-
 # 1.04. ARCHETYPAL FACTION: 11. MERCENARY COMPANY (+2 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

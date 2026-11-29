@@ -1,20 +1,25 @@
 ---
 id: ability-toxic-resistance
-name: "Toxic Resistance"
+name: Toxic Resistance
 category: features
 feature_category: Ability
 cost_cp: 3
 cost_bp: 3
 is_ranked: false
 is_multiple: false
-prerequisites: "None"
-description: "The character's physiology metabolizes or neutralizes poisons, venoms, neurotoxins, and biochemical agents with superior efficiency."
+prerequisites: None
+description: >-
+  The character's physiology metabolizes or neutralizes poisons, venoms,
+  neurotoxins, and biochemical agents with superior efficiency.
 costs:
   cp: 3
   bp: 3
 modifiers: []
+keywords: >-
+  toxic-resistance, poison-immunity, chemical-hardened, hazard-survivor,
+  metabolic-filter
+negative_keywords: 'toxin-vulnerable, sterile-bubble, delicate-biology'
 ---
-
 # Toxic Resistance
 
 **Category**: Ability Features  

@@ -3,7 +3,7 @@ id: species-kitin-manelli
 name: Manelli (Cerebral Expression)
 title: Manelli (Kitin Cerebral Expression / Mimetic Humanoid)
 category: species
-parent_species: "Kitin (Genomatrix Collective)"
+parent_species: Kitin (Genomatrix Collective)
 type:
   - species_type-humanoid
 size:
@@ -27,12 +27,12 @@ bonus_skills: 10
 bonus_skill_choices:
   - Academics
   - Attune
-  - Deception
+  - Bluff
   - Diplomacy
   - Insight
   - Language
   - Metaphysics
-  - Perception
+  - Alertness
   - Science
   - Stealth
 inherent_features: []
@@ -200,6 +200,7 @@ recommended_factions:
   - Hive Mind Faction Template
   - The Entari Combine
   - Coalition of Independent Worlds
+  - Interstellar Diplomats Faction Template
 recommended_origins:
   - Colony
   - Research
@@ -231,7 +232,6 @@ recommended_traits:
   - trait-venom-spit
   - trait-toxic-blood
 ---
-
 # **1.03.Kitin.Manelli — Manelli (Cerebral & Diplomatic Expression)**
 
 ## **Mechanical Summary Matrix**

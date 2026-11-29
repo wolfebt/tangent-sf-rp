@@ -35,8 +35,11 @@ keywords: >-
 negative_keywords: >-
   pure mundane, assembly line manufacturing, heavy cybernetics, terrestrial
   isolation
+discipline_ids:
+  - metafocus-dimension
+area: area-medium-burst
+range: range-medium
 ---
-
 # WEB Invocation
 
 ## Description & Ritual Details

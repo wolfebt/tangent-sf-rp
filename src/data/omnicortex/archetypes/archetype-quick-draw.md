@@ -15,9 +15,9 @@ recommended_origins:
   - Colony
   - Militaristic
 recommended_factions:
-  - Outworlds (Gunfighters)
-  - Coalition (Marshals)
-  - Syndicate
+  - The Outworlds
+  - Coalition of Independent Worlds
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Combat (Pistols)
   - Alertness
@@ -46,8 +46,21 @@ modifiers: []
 keywords: 'quick-draw, operative, artisan, adaptable, specialist, burst dps, initiative'
 negative_keywords: 'incompetent, untrained, undisciplined'
 cp_chassis: 80
+faction_subdivisions:
+  - Outworlds (Gunfighters)
+  - Coalition (Marshals)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - karma-seize-initiative
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
 ---
-
 # The Quick-Draw
 
 

@@ -9,15 +9,14 @@ primary_attribute: Charisma
 secondary_attribute: Wisdom
 recommended_occupations:
   - Representative
-  - Noble
 recommended_origins:
   - Urban
   - Leisure
   - Enlightened
 recommended_factions:
-  - Impyrium (Senate)
-  - Coalition (Council)
-  - Entari Combine
+  - Impyrium Dominion
+  - Coalition of Independent Worlds
+  - The Entari Combine
 essential_skills:
   - Diplomacy
   - Bluff
@@ -44,8 +43,20 @@ modifiers: []
 keywords: 'senator, visionary, idealist, leadership, charisma, face, leader'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Impyrium (Senate)
+  - Coalition (Council)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - skill-silver-tongue
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Senator
 
 

@@ -2,14 +2,14 @@
 id: bionic-enhancement
 name: Bionic Enhancement
 category: augmentations
-location: "Torso / Core"
+location: loc-torso
 nodes: 10
 cost: 10240
 design_dc: 25
 craft_dc: 25
 description: +1/+2/+3 Stamina.
 stigma: None
-type: Cybernetic Armor
+type: aug_type-dermal
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Standard
 keywords: 'bionic enhancement, augmentation, cybernetic armor, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Torso / Core
+body_location: loc-torso
+augmentation_type_detail: Cybernetic Armor
+augmentation_type: aug_type-dermal
 ---
 Category: **5.1 Integrated Cybernetic Armor**
 

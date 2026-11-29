@@ -2,14 +2,14 @@
 id: cyber-vox
 name: Cyber-Vox
 category: augmentations
-location: "Head (Sensory / Vocal)"
+location: loc-head
 nodes: 0
 cost: 40
 design_dc: 5
 craft_dc: 5
 description: Basic voice synthesizer. Replicates digital tones.
 stigma: None
-type: Fashionware
+type: aug_type-negligible
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Negligible
 keywords: 'cyber-vox, augmentation, fashionware, negligible, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Head (Sensory / Vocal)
+body_location: loc-head
+augmentation_type_detail: Fashionware
+augmentation_type: aug_type-negligible
 ---
 Category: **3\. The Civilian Standard (Fashionware & Utilities)**
 

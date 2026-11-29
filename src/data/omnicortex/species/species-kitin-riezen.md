@@ -3,7 +3,7 @@ id: species-kitin-riezen
 name: Riezen (Divergent Swarm)
 title: Riezen (Kitin Divergent Swarm / Insect Ooze)
 category: species
-parent_species: "Kitin (Genomatrix Collective)"
+parent_species: Kitin (Genomatrix Collective)
 type:
   - species_type-ooze
   - species_type-aberration
@@ -26,10 +26,11 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
-  - Perception
+  - Alertness
   - Stealth
   - Survival
-  - Combat
+  - Melee
+  - Ranged
   - Attune
 inherent_features: []
 bonus_features: 0
@@ -190,7 +191,6 @@ recommended_traits:
   - trait-venom-spit
   - trait-toxic-blood
 ---
-
 # **1.03.Kitin.Riezen — Riezen (Divergent Parasitic Swarm)**
 
 ## **Mechanical Summary Matrix**

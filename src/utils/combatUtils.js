@@ -4,6 +4,7 @@
  * inventory items (weapons/armoring) and combat representations (attacks/armor).
  */
 import { resolveMetaSkillForInvocation, isSpecialAbility, resolvePowerFoundation } from './metaphysicsUtils.js';
+import { resolveDamageTypeDisplayName, resolveDamageCategory } from './omnicortexDisplayResolvers.js';
 
 
 /**
@@ -144,7 +145,9 @@ export const resolveWeaponCombatSkillAndAttr = (weapon, characterData = {}) => {
   const name = (weapon.name || weapon.title || '').toLowerCase();
   const body = (weapon.body || weapon.description || weapon.notes || '').toLowerCase();
   const cat = (weapon.category || weapon.weapon_type || weapon.subcategory || '').toLowerCase();
-  const dmgType = (weapon.damage_type || weapon.type || weapon.damage || '').toLowerCase();
+  const rawDmgType = weapon.damage_type || weapon.type || weapon.damage || '';
+  const dmgType = resolveDamageTypeDisplayName(rawDmgType).toLowerCase();
+  const dmgCat = resolveDamageCategory(rawDmgType);
 
   let governingSkill = 'combat-ballistic';
   let governingAttr = 'attr-agility';
@@ -176,12 +179,16 @@ export const resolveWeaponCombatSkillAndAttr = (weapon, characterData = {}) => {
   } else if (
     // Energy & Heavy Energy weapons (e.g., Laser Pistol, Plasma Rifle, Plasma Cannon)
     cat.includes('energy') ||
+    String(weapon.damage_type || '').toLowerCase().startsWith('damage-energy-') ||
     dmgType.includes('energy') ||
     dmgType.includes('plasma') ||
     dmgType.includes('laser') ||
     dmgType.includes('ion') ||
     dmgType.includes('photon') ||
     dmgType.includes('radiation') ||
+    dmgCat === 'thermal' ||
+    dmgCat === 'voltic' ||
+    dmgCat === 'radiation' ||
     /\b(blaster|laser|plasma|ion|phaser|disruptor|beam|fusion|photon|maser|pulse|arc|stun pistol|stun rifle)\b/i.test(name)
   ) {
     if (/\b(heavy|cannon|bombard|turret|artillery|lance)\b/i.test(name) || cat.includes('heavy')) {
@@ -280,7 +287,8 @@ export const createAttackFromWeapon = (weapon, characterData = {}, getAttrTotal 
     ? `atk_${weapon.id}` 
     : `atk_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
   const damage = typeof weapon === 'object' ? (weapon.damage || '1d10') : '1d10';
-  const type = typeof weapon === 'object' ? (weapon.damage_type || weapon.type || 'Kinetic') : 'Kinetic';
+  const rawType = typeof weapon === 'object' ? (weapon.damage_type || weapon.type || 'Kinetic') : 'Kinetic';
+  const type = resolveDamageTypeDisplayName(rawType) || 'Kinetic';
   const notes = typeof weapon === 'object' ? buildWeaponNotes(weapon) : '';
   const { governingSkill, governingAttr } = typeof weapon === 'object'
     ? resolveWeaponCombatSkillAndAttr(weapon, characterData)
@@ -683,7 +691,7 @@ export const resolveAllTacticalAttacks = (characterData = {}, getAttrTotal = nul
         attackMod: resolvedMod,
         score: resolvedMod >= 0 ? `+${resolvedMod}` : `${resolvedMod}`,
         range: (atk.range && atk.range !== '-') ? atk.range : ((matchedWeapon && matchedWeapon.range && matchedWeapon.range !== '-') ? matchedWeapon.range : (cat === 'natural' ? 'Melee' : 'Close')),
-        type: atk.damage_type || atk.type || (matchedWeapon && (matchedWeapon.damage_type || matchedWeapon.type)) || (cat === 'natural' ? 'Kinetic / Natural' : 'Kinetic'),
+        type: resolveDamageTypeDisplayName(atk.damage_type || atk.type || (matchedWeapon && (matchedWeapon.damage_type || matchedWeapon.type))) || (cat === 'natural' ? 'Kinetic / Natural' : 'Kinetic'),
         category: cat,
         baseDC: atk.baseDC || (matchedMeta && matchedMeta.baseDC) || null,
         discipline: cat === 'metaphysics' ? (atk.discipline || (matchedMeta && matchedMeta.discipline) || null) : null,
@@ -712,7 +720,7 @@ export const resolveAllTacticalAttacks = (characterData = {}, getAttrTotal = nul
       attackMod: finalMod,
       score: finalMod >= 0 ? `+${finalMod}` : `${finalMod}`,
       range: (typeof w === 'object' && w.range && w.range !== '-') ? w.range : (derivedAtk?.range || 'Close'),
-      type: (typeof w === 'object' && (w.damage_type || w.type)) || derivedAtk?.type || 'Kinetic',
+      type: resolveDamageTypeDisplayName(typeof w === 'object' && (w.damage_type || w.type)) || derivedAtk?.type || 'Kinetic',
       category: 'weapon',
       notes: derivedAtk?.notes || (typeof w === 'object' ? buildWeaponNotes(w) : '')
     });

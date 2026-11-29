@@ -24,6 +24,7 @@ recommended_origins:
   - Spacer
   - Hostile
   - Agricultural
+  - Aquatic
 recommended_occupations:
   - Adept
   - Scholar
@@ -36,8 +37,11 @@ keywords: >-
 negative_keywords: >-
   pure mundane, assembly line manufacturing, heavy cybernetics, terrestrial
   isolation
+discipline_ids:
+  - metafocus-dimension
+area: area-medium-burst
+range: range-medium
 ---
-
 # SPATIAL CONTROL Invocation
 
 ## Description & Ritual Details

@@ -2,9 +2,9 @@
 id: industrial-combat-fbc
 name: 'Full Body Conversion: Industrial / Combat (Heavy)'
 category: augmentations
-type: Full Body Conversion
+type: aug_type-fbc
 subcategory: 10.2 FBC Package Tiers
-location: Full Body
+location: loc-systemic
 tech_level: 3
 meta_level: 0
 craft_dc: 36
@@ -32,6 +32,10 @@ keywords: >-
   full body conversion: industrial / combat (heavy), augmentation, full body
   conversion, tl-3
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Full Body
+body_location: loc-systemic
+augmentation_type_detail: Full Body Conversion
+augmentation_type: aug_type-fbc
 ---
 Category: **10.2 FBC Package Tiers**
 

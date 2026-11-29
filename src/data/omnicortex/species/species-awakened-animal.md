@@ -19,7 +19,7 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
-  - Perception
+  - Alertness
   - Survival
   - Athletics
   - Stealth
@@ -88,6 +88,8 @@ species_traits: *ref_0
 recommended_factions:
   - Coalition of Independent Worlds
   - Environmental Faction Template
+  - Vajar Tribes
+  - Religious Cult Faction Template
 recommended_origins:
   - Agricultural
   - Hostile
@@ -106,7 +108,6 @@ cp_cost: 3
 recommended_traits:
   - trait-acute-senses
 ---
-
 # **1.03.AwakenedAnimal — Awakened Animal**
 
 ## **Mechanical Summary Matrix**

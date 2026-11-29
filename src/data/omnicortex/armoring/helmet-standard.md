@@ -12,7 +12,7 @@ sp: 10
 durability: 10
 mobility_penalty: 0
 body_locations:
-  - Head
+  - loc-head
 coverage: Partial
 craft_dc: 10
 design_dc: 10

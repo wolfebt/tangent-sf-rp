@@ -2,7 +2,7 @@
 id: prosthetic-torso
 name: Prosthetic Torso
 category: augmentations
-location: "Torso / Core"
+location: loc-torso
 nodes: 50
 cost: 40960
 durability: 100 (x2 Hardened)
@@ -10,7 +10,7 @@ design_dc: 30
 craft_dc: 30
 description: "**Nodes:** 50\r\n**Sockets:** 5"
 stigma: None
-type: Prosthetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -37,6 +37,10 @@ meta_level: 0
 stage: Heavy
 keywords: 'prosthetic torso, augmentation, prosthetic, heavy, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Torso / Core
+body_location: loc-torso
+augmentation_type_detail: Prosthetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **4.1 Synth Limbs & Structural Integrity (TL 3\)**
 

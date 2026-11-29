@@ -15,9 +15,9 @@ recommended_origins:
   - Industrial
   - Colony
 recommended_factions:
-  - Coalition (Rebels)
-  - Outworlds (Cults)
-  - Syndicate (Hostile Takeover)
+  - Coalition of Independent Worlds
+  - The Outworlds
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Diplomacy
   - Expression (any)
@@ -44,8 +44,20 @@ modifiers: []
 keywords: 'demagogue, visionary, idealist, leadership, charisma, debuffer, chaos agent'
 negative_keywords: 'mindless-brute, reckless, illiterate, anti-social, mute'
 cp_chassis: 80
+faction_subdivisions:
+  - Coalition (Rebels)
+  - Outworlds (Cults)
+  - Syndicate (Hostile Takeover)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Demagogue
 
 

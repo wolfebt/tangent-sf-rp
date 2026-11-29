@@ -15,9 +15,9 @@ recommended_origins:
   - Hostile
   - Militaristic
 recommended_factions:
-  - Outworlds
-  - Auluran (Scouts)
-  - Coalition
+  - The Outworlds
+  - Auluran Clans
+  - Coalition of Independent Worlds
 essential_skills:
   - Knowledge (Survival)
   - Acrobatics
@@ -42,8 +42,21 @@ modifiers: []
 keywords: 'pathfinder, operative, artisan, adaptable, specialist, stealth, recon'
 negative_keywords: 'heavy-plating, blunt-assault, loud, clumsy'
 cp_chassis: 80
+faction_subdivisions:
+  - Auluran (Scouts)
+recommended_species:
+  - Human (Base)
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - skill-stealthy
+  - special-darksight
+  - general-quick
+  - special-acute-sense
+  - skill-self-sufficient
 ---
-
 # The Pathfinder
 
 

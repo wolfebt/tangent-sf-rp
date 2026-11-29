@@ -2,9 +2,9 @@
 id: telekinetic-anchor-crystals
 name: Telekinetic Anchor Crystals
 category: augmentations
-type: Meta-Augmentation (Structural)
+type: aug_type-metaphysical
 subcategory: 'Metaphysical: Structural & Systemic Overlays'
-location: Legs (Calves)
+location: loc-left-leg
 tech_level: 4
 meta_level: 4
 craft_dc: 15
@@ -33,6 +33,10 @@ keywords: >-
   telekinetic anchor crystals, augmentation, meta-augmentation (structural),
   tl-4
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Legs (Calves)
+body_location: loc-left-leg
+augmentation_type_detail: Meta-Augmentation (Structural)
+augmentation_type: aug_type-metaphysical
 ---
 Category: **Metaphysical: Structural & Systemic Overlays**
 

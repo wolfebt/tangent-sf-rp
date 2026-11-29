@@ -2,9 +2,9 @@
 id: redundant-vital-organs
 name: Redundant Vital Organs (Bioware)
 category: augmentations
-type: Bioware (Graft)
+type: aug_type-bioware
 subcategory: 'Biological: Defense & Survivability'
-location: Torso
+location: loc-torso
 tech_level: 4
 meta_level: 0
 craft_dc: 20
@@ -30,6 +30,10 @@ mechanic: >-
   organ-destroying Critical Hits to Disabled. 15 Nodes, TL 4, CR 20 (2,560 Cr).
 keywords: 'redundant vital organs (bioware), augmentation, bioware (graft), tl-4'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Torso
+body_location: loc-torso
+augmentation_type_detail: Bioware (Graft)
+augmentation_type: aug_type-bioware
 ---
 Category: **Biological: Defense & Survivability**
 

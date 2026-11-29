@@ -29,8 +29,11 @@ keywords: >-
   sunburst, solar radiance, blinding daylight, undead bane, radiant flash,
   thermonuclear flare, blinding nova, solar strike
 negative_keywords: 'pitch darkness, shadowy deceit, nocturnal stealth, void rot'
+discipline_ids:
+  - metafocus-energy
+area: area-medium-burst
+range: range-medium
 ---
-
 # SUNBURST Invocation
 
 ## Description & Ritual Details

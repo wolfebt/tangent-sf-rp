@@ -112,7 +112,7 @@ traits: &ref_0
   - trait-regeneration
 species_traits: *ref_0
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - The Entari Combine
   - Coalition of Independent Worlds
 recommended_origins:
@@ -139,7 +139,6 @@ recommended_traits:
   - trait-energy-immunity
   - trait-energy-resist
 ---
-
 # **1.03.Sefalin — Sefalin (Cephalotauric Deep-Sea Aberrations)**
 
 ## **Mechanical Summary Matrix**

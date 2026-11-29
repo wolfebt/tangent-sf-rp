@@ -3,7 +3,7 @@ id: species-shanor-tenen
 name: Tenen (Sha’nor Spectral)
 title: Tenen (Spectral Void Entity)
 category: species
-parent_species: "Sha'Nor (Void Lineages)"
+parent_species: Sha'Nor (Void Lineages)
 type:
   - species_type-spectral
 size:
@@ -109,6 +109,10 @@ species_traits: *ref_0
 recommended_factions:
   - The Alterian Enclave
   - The Outworlds
+  - Kovian Tribunal
+  - Cosmic Horror Faction Template
+  - Religious Cult Faction Template
+  - Supernatural Faction Template
 recommended_origins:
   - Enlightened
   - Spacer
@@ -124,7 +128,6 @@ cp_cost: 50
 recommended_traits:
   - trait-dark-sight
 ---
-
 # **1.03.ShaNor.Tenen — Tenen (Order-Attuned Sha'Nor Offshoot)**
 
 ## **Mechanical Summary Matrix**

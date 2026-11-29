@@ -12,12 +12,11 @@ society_skills:
   - Vocation (Any)
   - Knowledge (Any)
 archetypes:
-  - Miner
-  - Factory Worker
-  - Engineer
-  - Foreman
-  - Security Officer
-  - Corporate Executive
+  - The Salvage-specialist
+  - The Foreman
+  - The Technician
+  - The Security Officer
+  - The Company Man
 traits:
   - trait-adaptability
   - trait-mechanical-aptitude
@@ -39,6 +38,17 @@ recommended_species:
   - Human (Base)
   - Digon (Gen-E)
   - Orll
+  - Aquatican (Gen-E)
+  - Argynt Human
+  - Brae Human
+  - Risakin (Giant Folk)
+  - Kongi
+  - Plasm
+  - Sefalin
+  - Android
+  - Sentient Machine (Free Droid)
+  - Swarm (Micro-Drone Synthetic)
+  - Weti
 recommended_factions:
   - The Mekan Collective
   - Incorporated Planetary Syndication (The Syndicate)
@@ -46,6 +56,19 @@ recommended_factions:
   - Coalition of Independent Worlds
   - Corporate Faction Template
   - Impyrium Dominion
+  - Dracon Dynasty
+  - Kitin Collective (The Star Hive)
+  - The Outworlds
+  - Artificial Life Faction Template
+  - Criminal Faction Template
+  - Industrial Faction Template
+  - Mercenary Faction Template
+  - Military Faction Template
+  - Mutant Faction Template
+  - Planetary Faction Template
+  - Post-apocalyptic Faction Template
+  - Rebel Faction Template
+  - Sentient Intelligence Faction Template
 recommended_occupations:
   - Builder
   - Specialist
@@ -70,8 +93,12 @@ costs:
   cp: 0
   bp: 0
 modifiers: []
+recommended_features:
+  - ability-great-fortitude
+  - combat-tech-interface
+  - general-endurance
+  - ability-toxic-resistance
 ---
-
 # 1.05.06. ORIGIN: INDUSTRIAL (+2 WS)
 
 * **Executive Summary:** Foundry worlds, orbital shipyards, and automated manufacturing hives that forge the hardware of empires (Braken, Vulcanis).

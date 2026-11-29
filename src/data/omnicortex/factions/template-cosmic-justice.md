@@ -12,16 +12,12 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Highly diverse
 typical_archetypes:
-  - The Paladin
-  - The Judge
-  - The Investigator
-  - The Arbiter
-  - The Inquisitor
+  - The Protector
+  - The Arbitrator
+  - The Detective
   - The Warden
   - The Peacekeeper
-  - The Diplomat
-  - The Ranger
-  - The Truth-Seeker
+  - The Envoy
 skill_package:
   - Investigation (+5)
   - Combat (+5)
@@ -55,6 +51,7 @@ recommended_species:
   - Janissary (Gen-E)
   - Draconic Human
   - Alterian
+  - Ila (Progenitor Archon)
 recommended_origins:
   - Enlightened
   - Militaristic
@@ -69,7 +66,6 @@ keywords: >-
   incorruptible-verdict, defensive-order
 negative_keywords: 'bribery, underworld-cartel, lawless-chaos, arbitrary-cruelty, vigilantism'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 05. COSMIC JUSTICE ORDER (+2 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

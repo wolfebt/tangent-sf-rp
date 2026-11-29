@@ -2,9 +2,9 @@
 id: conduit-scarification
 name: Conduit Scarification (Energy Channeling)
 category: augmentations
-type: Meta-Augmentation (Runification)
+type: aug_type-metaphysical
 subcategory: 'Metaphysical: Imbued Tattoos & Somatic Modifications'
-location: Arms (Both)
+location: loc-left-arm
 tech_level: 2
 meta_level: 4
 craft_dc: 20
@@ -32,6 +32,10 @@ keywords: >-
   conduit scarification (energy channeling), augmentation, meta-augmentation
   (runification), tl-2
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Arms (Both)
+body_location: loc-left-arm
+augmentation_type_detail: Meta-Augmentation (Runification)
+augmentation_type: aug_type-metaphysical
 ---
 Category: **Metaphysical: Imbued Tattoos & Somatic Modifications**
 

@@ -12,16 +12,15 @@ meta_level: '4'
 wealth_modifier: +2 (Biological cultivation monopolies and pharmaceutical yields)
 prominent_species: 'Kitin (Manelli, Murex, Rakne, Maantene, Syndess)'
 typical_archetypes:
-  - The Brood-Master
-  - The Hive Weaver
-  - The Synaptic Pilot
-  - The Biomorphic Shaper
-  - The Swarm Guardian
-  - The Infiltrator
-  - The Scout
-  - The Drone Overseer
+  - The Commander
+  - The Net-architect
+  - The Ace
   - The Geneticist
-  - The Living Engine
+  - The Protector
+  - The Ghost
+  - The Pathfinder
+  - The Roboticist
+  - The Cyberneticist
 skill_package:
   - Awareness (+4)
   - Survival (+4)
@@ -78,7 +77,6 @@ negative_keywords: >-
   individual-ego, democratic-pluralism, dissenting-static, riezen-heresy,
   corporate-greed, mechanical-stagnation, sleep-dependency
 ---
-
 # 1.04. MAJOR FACTION: THE KITIN COLLECTIVE — THE STAR HIVE (+2 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

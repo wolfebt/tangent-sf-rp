@@ -113,8 +113,18 @@ export const FeatureArchitectGuidance = ({
   const [newTlInput, setNewTlInput] = useState('');
   const [newMlInput, setNewMlInput] = useState('');
 
-  const recommendedTl = useMemo(() => normalizeList(formData.recommended_tl), [formData.recommended_tl]);
-  const recommendedMl = useMemo(() => normalizeList(formData.recommended_ml), [formData.recommended_ml]);
+  const recommendedTl = useMemo(() => {
+    const explicit = normalizeList(formData.recommended_tl);
+    if (explicit.length > 0) return explicit;
+    const rawTl = formData.tech_level ?? formData.tl;
+    return (rawTl !== undefined && rawTl !== null && String(rawTl).trim() !== '') ? [`TL ${rawTl}`] : [];
+  }, [formData.recommended_tl, formData.tech_level, formData.tl]);
+  const recommendedMl = useMemo(() => {
+    const explicit = normalizeList(formData.recommended_ml);
+    if (explicit.length > 0) return explicit;
+    const rawMl = formData.meta_level ?? formData.ml;
+    return (rawMl !== undefined && rawMl !== null && String(rawMl).trim() !== '') ? [`ML ${rawMl}`] : [];
+  }, [formData.recommended_ml, formData.meta_level, formData.ml]);
 
   // Tech Level handlers
   const handleToggleTlOption = (optionLabel) => {

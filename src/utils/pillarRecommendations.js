@@ -63,11 +63,37 @@ export const PILLAR_THEMES = {
 export const normalizeFeatureLookup = (raw) => {
   if (!raw) return '';
   const str = typeof raw === 'object' ? (raw.name || raw.title || raw.id || '') : String(raw);
-  return str
-    .replace(/^(feature|trait|hindrance|disadvantage)-/i, '')
+  const trimmed = str.trim();
+  if (/^cat_/i.test(trimmed)) {
+    return trimmed.replace(/[-_]/g, ' ').trim().toLowerCase();
+  }
+  return trimmed
+    .replace(/^(feature|trait|hindrance|disadvantage|general|special|ability|combat|discipline|karma|skill|exotic|social|mental)-/i, '')
     .replace(/[-_]/g, ' ')
     .trim()
     .toLowerCase();
+};
+
+/**
+ * Returns true only when an entry represents an explicit feature category wildcard
+ * (e.g. `cat_discipline_features`, `{ type: 'Category Group' }`, `"Combat Features"`),
+ * preventing individual feature IDs or names like `general-swimmer` or
+ * `ability-environmental-adaptation` from discounting an entire category.
+ */
+export const isCategoryWildcardEntry = (rawItem) => {
+  if (!rawItem) return false;
+  if (typeof rawItem === 'object' && rawItem !== null) {
+    if (rawItem.type === 'Category Group') return true;
+    const objId = String(rawItem.id || '').trim().toLowerCase();
+    if (objId.startsWith('cat_')) return true;
+  }
+  const rawStr = (typeof rawItem === 'object' ? (rawItem.name || rawItem.title || rawItem.id || '') : String(rawItem)).trim().toLowerCase();
+  if (!rawStr) return false;
+  if (rawStr.startsWith('cat_')) return true;
+  if (/^(?:any\s+)?(?:combat|ability|physical|social|mental|karma|skill|general|discipline|meta|exotic|special|racial|racial or special|sensory|acute senses?|augmentation|hindrance|disadvantage)\s+(?:features?|abilities|ability|knacks|line)$/i.test(rawStr)) {
+    return true;
+  }
+  return rawStr === 'acute senses' || rawStr === 'acute sense' || rawStr === 'senses line';
 };
 
 /**
@@ -206,26 +232,27 @@ const addEntryToPillarSet = (featSet, catSet, rawItem) => {
     }
   }
 
-  // Also extract category group patterns if applicable
-  const detectedCats = extractCategoryKeywords(rawStr);
-  detectedCats.forEach(c => catSet.add(c));
+  // Only extract category-wide discounts for explicit category wildcards (cat_* / Category Group / "* Features")
+  if (isCategoryWildcardEntry(rawItem)) {
+    const detectedCats = extractCategoryKeywords(rawStr);
+    detectedCats.forEach(c => catSet.add(c));
 
-  // If it's an object with category/type, record that category
-  if (typeof rawItem === 'object') {
-    if (rawItem.category) {
-      const c = String(rawItem.category).toLowerCase().replace(/feature|features/g, '').trim();
-      if (c) {
-        catSet.add(c);
-        const moreCats = extractCategoryKeywords(c);
-        moreCats.forEach(mc => catSet.add(mc));
+    if (typeof rawItem === 'object') {
+      if (rawItem.category) {
+        const c = String(rawItem.category).toLowerCase().replace(/feature|features/g, '').trim();
+        if (c) {
+          catSet.add(c);
+          const moreCats = extractCategoryKeywords(c);
+          moreCats.forEach(mc => catSet.add(mc));
+        }
       }
-    }
-    if (rawItem.type) {
-      const t = String(rawItem.type).toLowerCase().replace(/feature|features/g, '').trim();
-      if (t) {
-        catSet.add(t);
-        const moreCats = extractCategoryKeywords(t);
-        moreCats.forEach(mc => catSet.add(mc));
+      if (rawItem.type && rawItem.type !== 'Category Group') {
+        const t = String(rawItem.type).toLowerCase().replace(/feature|features/g, '').trim();
+        if (t) {
+          catSet.add(t);
+          const moreCats = extractCategoryKeywords(t);
+          moreCats.forEach(mc => catSet.add(mc));
+        }
       }
     }
   }
@@ -372,9 +399,6 @@ export const extractPillarFeatureSets = (characterData) => {
       }
       if (Array.isArray(fac.traits)) {
         fac.traits.forEach(t => addEntryToPillarSet(facFeatures, facCategories, t));
-      }
-      if (Array.isArray(fac.skill_package)) {
-        fac.skill_package.forEach(sp => addEntryToPillarSet(facFeatures, facCategories, sp));
       }
     }
   }

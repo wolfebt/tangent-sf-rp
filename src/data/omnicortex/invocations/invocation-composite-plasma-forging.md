@@ -3,7 +3,9 @@ id: invocation-composite-plasma-forging
 name: Plasma Forging
 category: invocations
 invocation_type: Composite Invocation
-requisite_disciplines: Matter + Energy
+requisite_disciplines: &ref_0
+  - metafocus-matter
+  - metafocus-energy
 description: >-
   Solidifies superheated plasma into razor-sharp, durable melee weaponry and
   armor plating.
@@ -33,6 +35,9 @@ keywords: >-
   plasma forge, thermic crafting, molten alloy, energized edge, superheated
   armor, forge magi, plasma smithing
 negative_keywords: 'ice cryo, delicate silk, fragile pottery, organic tissue'
+discipline_ids: *ref_0
+area: area-single-target
+range: range-close
 ---
 # Plasma Forging (Composite Invocation)
 

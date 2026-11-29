@@ -2,9 +2,9 @@
 id: echo-chamber-tympanum
 name: Echo-Chamber Tympanum
 category: augmentations
-type: Meta-Augmentation (Sensory)
+type: aug_type-metaphysical
 subcategory: 'Metaphysical: Sensory & Perception Implants'
-location: Head (Ears)
+location: loc-head
 tech_level: 3
 meta_level: 4
 craft_dc: 15
@@ -31,6 +31,10 @@ mechanic: >-
   Cr).
 keywords: 'echo-chamber tympanum, augmentation, meta-augmentation (sensory), tl-3'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Head (Ears)
+body_location: loc-head
+augmentation_type_detail: Meta-Augmentation (Sensory)
+augmentation_type: aug_type-metaphysical
 ---
 Category: **Metaphysical: Sensory & Perception Implants**
 

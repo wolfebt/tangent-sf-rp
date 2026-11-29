@@ -12,11 +12,11 @@ meta_level: '4'
 wealth_modifier: '+3'
 prominent_species: 'Alterian, Doppelganger, Draconian, Kovian, Vajar'
 typical_archetypes:
-  - The Diplomat
-  - The High Architect
-  - The Star Weaver
-  - The Sage
-  - The Shadow Investigator
+  - The Envoy
+  - The Architect
+  - The Astromancer
+  - The Philosopher
+  - The Detective
 skill_package:
   - Attune (+5)
   - Culture (+4)
@@ -66,6 +66,11 @@ recommended_species:
   - Draconian (Scaled Aeld)
   - Kovian
   - Vajar (Wilder)
+  - Ferren
+  - Fey (Base)
+  - Frellin
+  - Koban
+  - Tozen
 recommended_origins:
   - Enlightened
   - Research
@@ -75,6 +80,7 @@ recommended_occupations:
   - Scholar
   - Adept
   - Scout
+  - Entertainer
 keywords: >-
   ancient-lineage, magi-tech-architects, schismatic-history, ethereal-grace,
   elder-wisdom, harmonic-flow, pan-aeld-heritage
@@ -82,7 +88,6 @@ negative_keywords: >-
   crude-machinery, reckless-expansion, heavy-cybernetics,
   short-lived-impulsiveness, unrefined
 ---
-
 # 1.04. AELD PROVIDENCE: OVERVIEW OF THE FIVE FACTIONAL SCHISMS
 
 ## I. Overview of the Five Aeld Factional Schisms

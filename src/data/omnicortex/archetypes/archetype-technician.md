@@ -9,15 +9,15 @@ primary_attribute: Intellect
 secondary_attribute: Agility
 recommended_occupations:
   - Builder
-  - Spacer
+  - Drifter
 recommended_origins:
   - Industrial
   - Spacer
   - Colony
 recommended_factions:
-  - Outworlds (Mechanics)
-  - Coalition (Techs)
-  - Syndicate
+  - The Outworlds
+  - Coalition of Independent Worlds
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Knowledge (Technology)
   - Vocation (Mechanic)
@@ -42,8 +42,20 @@ modifiers: []
 keywords: 'technician, savant, rational, intellect, strategist, support, utility'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Outworlds (Mechanics)
+  - Coalition (Techs)
+recommended_species:
+  - Human (Base)
+  - Android
+  - Cyberform Human
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - general-lightning-calculator
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Technician
 
 

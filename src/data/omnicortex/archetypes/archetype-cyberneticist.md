@@ -8,16 +8,16 @@ core_concept: Healer / Crafter / Buffer
 primary_attribute: Intellect
 secondary_attribute: Wisdom
 recommended_occupations:
-  - Doctor
-  - Engineer
+  - Specialist
+  - Builder
 recommended_origins:
   - Research
   - Industrial
   - Urban
 recommended_factions:
-  - Syndicate (Augmentation Clinics)
-  - Mekan (Integration)
-  - Ascendancy
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Mekan Collective
+  - The Ascendancy
 essential_skills:
   - Knowledge (Medicine)
   - Knowledge (Technology)
@@ -42,8 +42,20 @@ modifiers: []
 keywords: 'cyberneticist, savant, rational, intellect, strategist, healer, crafter'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Augmentation Clinics)
+  - Mekan (Integration)
+recommended_species:
+  - Human (Base)
+  - Android
+  - Cyberform Human
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - general-lightning-calculator
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Cyberneticist
 
 

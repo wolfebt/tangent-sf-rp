@@ -4,7 +4,7 @@ name: Staff
 category: weaponry
 damage: 1d8
 range: '-'
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 classification: Melee (Blunt)
 wielding: Two-Handed
 costs:

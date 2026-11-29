@@ -30,8 +30,11 @@ keywords: >-
   force weapon, hard-light blade, kinetic edge, psionic weapon, energy sword,
   vector spear, unyielding edge
 negative_keywords: 'blunt club, rusted iron, dull machete, projectile slug'
+discipline_ids:
+  - metafocus-energy
+area: area-single-target
+range: range-self-touch
 ---
-
 # FORCE WEAPON Invocation
 
 ## Description & Ritual Details

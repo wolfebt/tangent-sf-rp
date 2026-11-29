@@ -42,7 +42,8 @@ sp: 10
 durability: 10
 mobility_penalty: 0
 body_locations:
-  - Legs
+  - loc-left-leg
+  - loc-right-leg
 component_slots: 2
 mechanic: >-
   DR 10, SP 10. Locations: Legs. Unarmed Kick deals 2d4 Blunt damage. Base

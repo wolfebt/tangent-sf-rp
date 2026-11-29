@@ -6,18 +6,17 @@ skill_points: 20
 professional_skills:
   - Any Knowledge Skills
 archetypes:
-  - Xenology Expert
-  - Geneticist
-  - Linguistics Specialist
-  - Historian
-  - Astrophysicist
-  - Cybernetics Expert
-  - Planetologist
-  - Psionicologist
-  - Roboticist
-  - Scientist
-  - Archaeologist
-  - Cosmologist
+  - The Xenologist
+  - The Geneticist
+  - The Linguist
+  - The Chronicler
+  - The Astromancer
+  - The Cyberneticist
+  - The Planetologist
+  - The Academic
+  - The Roboticist
+  - The Biologist
+  - The Relic Hunter
 traits:
   - trait-adaptability
   - trait-attention-to-detail
@@ -55,6 +54,19 @@ recommended_species:
   - Human (Base)
   - Eidolon (Aetherion Specialist)
   - Manelli (Cerebral Expression)
+  - Davae (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Danai (Davae Hybrid)
+  - Kheen Human
+  - Varen (Gatekeeper)
+  - Syndess (Pilot Expression)
+  - Kizin
+  - Mondi
+  - Ila (Progenitor Archon)
+  - U’Nonn (Progenitor Sovereign)
+  - Sefalin
+  - Tenen (Sha’nor Spectral)
+  - Aetherion (Progenitor Construct)
 recommended_factions:
   - The Ascendancy
   - Technological Faction Template
@@ -62,6 +74,21 @@ recommended_factions:
   - Aeld Providence
   - Sentient Intelligence Faction Template
   - The Mekan Collective
+  - Dracon Dynasty
+  - Draconian Order
+  - The Entari Combine
+  - Impyrium Dominion
+  - Kitin Collective (The Star Hive)
+  - Radiant Impyrium
+  - Cosmic Horror Faction Template
+  - Environmental Faction Template
+  - Genetic Engineering Faction Template
+  - Interstellar Diplomats Faction Template
+  - Political Faction Template
+  - Religious Cult Faction Template
+  - Space Exploration Faction Template
+  - Space Religion Faction Template
+  - Supernatural Faction Template
 recommended_origins:
   - Research
   - Enlightened
@@ -76,8 +103,10 @@ negative_keywords: >-
   unverified-rumor
 base_ws: 3
 economic_context: Academic stipends & institutional grants
+recommended_features:
+  - Skill Features
+  - Mental Features
 ---
-
 # 1.06.10. OCCUPATION: SCHOLAR (BASE WS 3)
 
 * **Operational Focus:** Academic Research, Xenology, Astrophysics, History, and Theoretical Science.

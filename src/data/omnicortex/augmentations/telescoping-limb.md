@@ -2,7 +2,7 @@
 id: telescoping-limb
 name: Telescoping Limb
 category: augmentations
-location: "Torso / Core"
+location: loc-torso
 nodes: 4
 cost: 2560
 design_dc: 20
@@ -10,7 +10,7 @@ craft_dc: 20
 description: Grants +5ft Reach.
 bp_cost: 1
 stigma: None
-type: Prosthetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -37,6 +37,10 @@ meta_level: 0
 stage: Heavy
 keywords: 'telescoping limb, augmentation, prosthetic, heavy, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Torso / Core
+body_location: loc-torso
+augmentation_type_detail: Prosthetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **4.3 Limb Upgrades (1 CP Per Upgrade)**
 

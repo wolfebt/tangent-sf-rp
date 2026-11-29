@@ -2,9 +2,9 @@
 id: impact-reactive-adipose-tissue
 name: Impact-Reactive Adipose Tissue
 category: augmentations
-type: Bioware (Graft)
+type: aug_type-bioware
 subcategory: 'Biological: Defense & Survivability'
-location: Full Body
+location: loc-systemic
 tech_level: 4
 meta_level: 0
 craft_dc: 15
@@ -30,6 +30,10 @@ mechanic: >-
   environmental cold. 15 Nodes, TL 4, CR 15 (640 Cr).
 keywords: 'impact-reactive adipose tissue, augmentation, bioware (graft), tl-4'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Full Body
+body_location: loc-systemic
+augmentation_type_detail: Bioware (Graft)
+augmentation_type: aug_type-bioware
 ---
 Category: **Biological: Defense & Survivability**
 

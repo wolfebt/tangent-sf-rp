@@ -15,8 +15,8 @@ recommended_origins:
   - Urban
   - Industrial
 recommended_factions:
-  - Coalition (Resistance)
-  - Syndicate (Corporate Sabotage)
+  - Coalition of Independent Worlds
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Stealth
   - Acrobatics
@@ -41,8 +41,20 @@ modifiers: []
 keywords: 'saboteur, operative, artisan, adaptable, specialist, stealth, tech'
 negative_keywords: 'heavy-plating, blunt-assault, loud, clumsy, mindless-brute'
 cp_chassis: 80
+faction_subdivisions:
+  - Coalition (Resistance)
+  - Syndicate (Corporate Sabotage)
+recommended_species:
+  - Human (Base)
+  - Android
+  - Cyberform Human
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - skill-stealthy
+  - special-darksight
+  - general-lightning-calculator
 ---
-
 # The Saboteur
 
 

@@ -14,8 +14,7 @@ prominent_species: Draconian (Scaled Aeld)
 typical_archetypes:
   - The Warden
   - The Shock Trooper
-  - The Arcane Custodian
-  - The Relic Guardian
+  - The Relic Hunter
 skill_package:
   - Combat (+5)
   - Attune (+4)
@@ -43,6 +42,7 @@ recommended_species:
   - Draconian (Scaled Aeld)
   - Alterian
   - Vajar (Wilder)
+  - Draconic Human
 recommended_origins:
   - Militaristic
   - Hostile
@@ -59,7 +59,6 @@ negative_keywords: >-
   political-intrigue, corporate-mercantilism, reckless-profiteering,
   unguarded-relics
 ---
-
 # 1.04. AELD PROVIDENCE: THE DRACONIAN ORDER — VAULT WARDENS (+3 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

@@ -8,15 +8,15 @@ core_concept: Face / Info Gatherer / Buffer
 primary_attribute: Charisma
 secondary_attribute: Wisdom
 recommended_occupations:
-  - Citizen (Elite)
+  - Citizen
   - Entertainer
 recommended_origins:
   - Leisure
   - Urban
   - Enlightened
 recommended_factions:
-  - Syndicate (Elites)
-  - Entari Combine
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Entari Combine
   - Dracon Dynasty
 essential_skills:
   - Bluff
@@ -45,8 +45,19 @@ modifiers: []
 keywords: 'socialite, visionary, idealist, leadership, charisma, face, info gatherer'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Elites)
+recommended_species:
+  - Human (Base)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - skill-silver-tongue
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Socialite
 
 

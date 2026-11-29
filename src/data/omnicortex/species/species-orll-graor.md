@@ -27,7 +27,8 @@ bonus_skills: 5
 bonus_skill_choices:
   - Athletics
   - Survival
-  - Combat
+  - Melee
+  - Ranged
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -145,7 +146,6 @@ recommended_traits:
   - trait-fast-heal
   - trait-regeneration
 ---
-
 # **1.03.Orll.GraOr — Gra'Or (Grey Orll)**
 
 ## **Mechanical Summary Matrix**

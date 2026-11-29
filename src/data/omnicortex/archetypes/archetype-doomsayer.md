@@ -9,19 +9,19 @@ primary_attribute: Charisma
 secondary_attribute: Wisdom
 recommended_occupations:
   - Adept
-  - Outcast
+  - Drifter
 recommended_origins:
   - Hostile
   - Spacer
   - Enlightened
 recommended_factions:
-  - Outworlds (Entropy Cults)
-  - Sha'Nor
-  - Coalition
+  - The Outworlds
+  - Supernatural Faction Template
+  - Coalition of Independent Worlds
 essential_skills:
   - Intimidation
   - Diplomacy
-  - Discipline (Entropy \- Chaos)
+  - Chaos
 signature_traits:
   - Harbinger of Doom
   - Embrace the Void
@@ -43,8 +43,16 @@ modifiers: []
 keywords: 'doomsayer, visionary, idealist, leadership, charisma, debuffer, intimidator'
 negative_keywords: 'anti-social, mute, solitary-hermit, null-zone, anti-magic-fanatic'
 cp_chassis: 80
+faction_subdivisions:
+  - Outworlds (Entropy Cults)
+recommended_species:
+  - Human (Base)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Doomsayer
 
 

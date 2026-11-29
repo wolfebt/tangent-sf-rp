@@ -3,7 +3,7 @@ id: species-human-lin
 name: Lin Human
 title: Lin Human (Arboreal Canopy Folk)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -24,7 +24,7 @@ bonus_skill_choices:
   - Acrobatics
   - Survival
   - Athletics
-  - Medicine (Herbal)
+  - Medicine
   - Stealth
 inherent_features: []
 bonus_features: 0
@@ -137,13 +137,21 @@ species_traits: *ref_0
 recommended_factions:
   - Environmental Faction Template
   - Coalition of Independent Worlds
+  - The Ascendancy
+  - The Entari Combine
+  - Interstellar Diplomats Faction Template
+  - Political Faction Template
+  - Space Exploration Faction Template
 recommended_origins:
   - Agricultural
   - Hostile
+  - Colony
 recommended_occupations:
   - Scout
   - Adept
   - Drifter
+  - Citizen
+  - Merchant
 keywords: 'canopy-dweller, symbiotic-flora, arboreal-tail, green-worlder, athletic'
 negative_keywords: 'sterile-metal, deep-space, high-gravity'
 cp: 22
@@ -158,7 +166,6 @@ recommended_traits:
   - trait-low-light-vision
   - trait-bonus-feature
 ---
-
 # **1.03.Humans.Lin — Lin (Arboreal Bio-Tech Humans)**
 
 ## **Mechanical Summary Matrix**

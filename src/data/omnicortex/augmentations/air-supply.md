@@ -2,14 +2,14 @@
 id: air-supply
 name: Air Supply
 category: augmentations
-location: "Torso / Core"
+location: loc-torso
 nodes: 5
 cost: 640
 design_dc: 15
 craft_dc: 15
 description: Internal compressed air; 60 mins of Oxygen.
 stigma: None
-type: Cybernetic Armor
+type: aug_type-dermal
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Standard
 keywords: 'air supply, augmentation, cybernetic armor, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Torso / Core
+body_location: loc-torso
+augmentation_type_detail: Cybernetic Armor
+augmentation_type: aug_type-dermal
 ---
 Category: **5.1 Integrated Cybernetic Armor**
 

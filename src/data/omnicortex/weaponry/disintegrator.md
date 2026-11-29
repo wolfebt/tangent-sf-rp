@@ -6,7 +6,7 @@ damage: 4d6 Corrosive
 range: 250ft
 ammo: '20'
 description: Capital-grade infantry disintegrator cannon dissolving matter in a 5ft blast.
-damage_type: Corrosive (Acid)
+damage_type: damage-energy-corrosive
 classification: Heavy (Energy)
 wielding: Two-Handed
 costs:

@@ -65,6 +65,13 @@ function syncFeatures() {
       }
     }
 
+    const keywords = typeof data.keywords === 'string'
+      ? data.keywords.trim()
+      : (Array.isArray(data.keywords) ? data.keywords.join(', ') : '');
+    const negativeKeywords = typeof data.negative_keywords === 'string'
+      ? data.negative_keywords.trim()
+      : (Array.isArray(data.negative_keywords) ? data.negative_keywords.join(', ') : '');
+
     const rawFeatureObj = {
       id,
       name,
@@ -79,6 +86,10 @@ function syncFeatures() {
       prerequisites: data.prerequisites || data.prerequisite || 'None',
       prerequisite_text: data.prerequisites || data.prerequisite || 'None',
       modifiers: Array.isArray(data.modifiers) ? data.modifiers : [],
+      recommended_tl: data.recommended_tl ?? undefined,
+      recommended_ml: data.recommended_ml ?? undefined,
+      keywords,
+      negative_keywords: negativeKeywords,
       description: data.description || '',
       mechanic: mechanic,
       rules: rules,
@@ -253,6 +264,89 @@ export const getEnrichedFeatureData = (rawInput) => {
     notes: feature.notes || canonical?.notes || '',
     notesList: Array.isArray(feature.notesList) ? feature.notesList : (Array.isArray(canonical?.notesList) ? canonical.notesList : [])
   };
+};
+
+export const CANONICAL_FEATURE_GROUP_ITEMS = [
+  { id: 'cat_any_feature', name: 'Any Feature', category: 'Feature Groups', group: 'groups', type: 'Category Group', isCategoryGroup: true, cp: 3, description: 'Operator may choose any feature from the full 1.08 Features database.' },
+  { id: 'cat_general_features', name: 'General Features', category: 'Feature Groups', group: 'groups', type: 'Category Group', isCategoryGroup: true, cp: 3, description: 'Operator may choose any feature classified under General features.' },
+  { id: 'cat_combat_features', name: 'Combat Features', category: 'Feature Groups', group: 'groups', type: 'Category Group', isCategoryGroup: true, cp: 3, description: 'Operator may choose any feature classified under Combat features.' },
+  { id: 'cat_ability_features', name: 'Ability Features', category: 'Feature Groups', group: 'groups', type: 'Category Group', isCategoryGroup: true, cp: 3, description: 'Operator may choose any feature classified under Ability features.' },
+  { id: 'cat_discipline_features', name: 'Discipline Features', category: 'Feature Groups', group: 'groups', type: 'Category Group', isCategoryGroup: true, cp: 3, description: 'Operator may choose any feature classified under Discipline features.' },
+  { id: 'cat_karma_features', name: 'Karma Features', category: 'Feature Groups', group: 'groups', type: 'Category Group', isCategoryGroup: true, cp: 3, description: 'Operator may choose any feature classified under Karma features.' },
+  { id: 'cat_skill_features', name: 'Skill Features', category: 'Feature Groups', group: 'groups', type: 'Category Group', isCategoryGroup: true, cp: 3, description: 'Operator may choose any feature classified under Skill features.' },
+  { id: 'cat_special_features', name: 'Special Features', category: 'Feature Groups', group: 'groups', type: 'Category Group', isCategoryGroup: true, cp: 3, description: 'Operator may choose any feature classified under Special features.' }
+];
+
+const normalizeFeatureCategoryName = (rawVal) => {
+  const clean = String(rawVal || '').trim().toLowerCase();
+  if (!clean) return 'General';
+  if (clean === 'category group' || clean === 'feature groups' || clean === 'groups') return 'Feature Groups';
+  if (clean.startsWith('abil')) return 'Ability';
+  if (clean.startsWith('comb')) return 'Combat';
+  if (clean.startsWith('disc') || clean.startsWith('meta')) return 'Discipline';
+  if (clean.startsWith('karm')) return 'Karma';
+  if (clean.startsWith('skil')) return 'Skill';
+  if (clean.startsWith('spec') || clean.startsWith('exot')) return 'Special';
+  return 'General';
+};
+
+/**
+ * Builds a clean, deduplicated, category-normalized Features catalog merging canonical 1.08 features
+ * with live Omnicortex dbFeatures.
+ */
+export const buildNormalizedFeaturesCatalog = (dbFeatures = [], { includeFeatureGroups = false } = {}) => {
+  const seenNames = new Set();
+  const result = [];
+
+  if (includeFeatureGroups) {
+    for (const grp of CANONICAL_FEATURE_GROUP_ITEMS) {
+      seenNames.add(grp.name.toLowerCase());
+      result.push({ ...grp });
+    }
+  }
+
+  // 1. Seed all 241 authoritative canonical features first
+  for (const canon of DEFAULT_FEATURES) {
+    const key = String(canon.name || '').trim().toLowerCase();
+    if (!key || seenNames.has(key)) continue;
+    seenNames.add(key);
+    result.push({
+      ...canon,
+      category: normalizeFeatureCategoryName(canon.category || canon.type)
+    });
+  }
+
+  // 2. Append any genuinely custom user-created features from dbFeatures
+  const rawList = Array.isArray(dbFeatures) ? dbFeatures : [];
+  for (const raw of rawList) {
+    if (!raw || typeof raw !== 'object') continue;
+    if (raw.type === 'Category Group' || raw.isCategoryGroup) {
+      const grpName = String(raw.name || raw.id || '').trim();
+      if (grpName && !seenNames.has(grpName.toLowerCase())) {
+        seenNames.add(grpName.toLowerCase());
+        result.push({
+          ...raw,
+          name: grpName,
+          category: 'Feature Groups',
+          group: 'groups',
+          type: 'Category Group',
+          isCategoryGroup: true
+        });
+      }
+      continue;
+    }
+    const enriched = getEnrichedFeatureData(raw);
+    if (!enriched || !enriched.name) continue;
+    const key = enriched.name.trim().toLowerCase();
+    if (seenNames.has(key)) continue;
+    seenNames.add(key);
+    result.push({
+      ...enriched,
+      category: normalizeFeatureCategoryName(enriched.category || enriched.type)
+    });
+  }
+
+  return result;
 };
 `;
 

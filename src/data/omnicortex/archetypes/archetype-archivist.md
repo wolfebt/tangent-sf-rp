@@ -15,9 +15,9 @@ recommended_origins:
   - Research
   - Leisure
 recommended_factions:
-  - Mekan (Memory Banks)
-  - Impyrium (Vaults)
-  - Alterian Enclave
+  - The Mekan Collective
+  - Impyrium Dominion
+  - The Alterian Enclave
 essential_skills:
   - Academics
   - Insight
@@ -44,8 +44,20 @@ modifiers: []
 keywords: 'archivist, savant, rational, intellect, strategist, knowledge, utility'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Mekan (Memory Banks)
+  - Impyrium (Vaults)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Alterian
+  - Sigal
+recommended_features:
+  - skill-silver-tongue
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Archivist
 
 

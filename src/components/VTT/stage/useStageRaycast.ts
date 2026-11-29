@@ -15,6 +15,7 @@ export interface UseStageRaycastProps {
   currentMapTokens: any[];
   engineStore?: {
     updatePosition: (id: string, x: number, y: number) => void;
+    updatePositionsBatch?: (updates: Array<{ id: string; x: number; y: number; z?: number }>) => void;
   };
   bvhBuilderRef?: React.MutableRefObject<BVHBuilder | null>;
 }
@@ -101,7 +102,8 @@ export function useStageRaycast({
 
       // Step all NPC patrol tokens
       const updatedTokens = stepNpcPatrols(allTokens, 20);
-      const updater = engineStoreRef.current?.updatePosition || storeSnapshot.updatePosition;
+      const origById = new Map<string, any>(allTokens.map((t: any) => [t.id, t]));
+      const positionUpdates: Array<{ id: string; x: number; y: number }> = [];
       updatedTokens.forEach((tok: any) => {
         if (tok.script?.type === 'patrol') {
           patrolProgressRef.current.set(tok.id, {
@@ -109,11 +111,26 @@ export function useStageRaycast({
             isReversing: Boolean(tok.script.isReversing)
           });
         }
-        const orig = allTokens.find((t: any) => t.id === tok.id);
+        const orig = origById.get(tok.id);
         if (orig && (orig.x !== tok.x || orig.y !== tok.y)) {
-          updater(tok.id, tok.x, tok.y);
+          positionUpdates.push({ id: tok.id, x: tok.x, y: tok.y });
         }
       });
+
+      if (positionUpdates.length > 0) {
+        const customStore = engineStoreRef.current;
+        if (customStore) {
+          if (typeof customStore.updatePositionsBatch === 'function') {
+            customStore.updatePositionsBatch(positionUpdates);
+          } else {
+            positionUpdates.forEach((u) => customStore.updatePosition(u.id, u.x, u.y));
+          }
+        } else if (typeof storeSnapshot.updatePositionsBatch === 'function') {
+          storeSnapshot.updatePositionsBatch(positionUpdates);
+        } else {
+          positionUpdates.forEach((u) => storeSnapshot.updatePosition(u.id, u.x, u.y));
+        }
+      }
 
       // Evaluate sentry vision against live hero token positions + BVH wall occlusion
       const heroTokens = updatedTokens.filter((t: any) => t.is_persona || t.designation === 'Ally');

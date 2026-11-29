@@ -15,9 +15,9 @@ recommended_origins:
   - Urban
   - Research
 recommended_factions:
-  - Mekan (Constructors)
-  - Syndicate (Engineers)
-  - Ascendancy
+  - The Mekan Collective
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Ascendancy
 essential_skills:
   - Knowledge (Technology)
   - Vocation (Engineer)
@@ -44,8 +44,20 @@ modifiers: []
 keywords: 'maker, savant, rational, intellect, strategist, utility, support'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Mekan (Constructors)
+  - Syndicate (Engineers)
+recommended_species:
+  - Human (Base)
+  - Android
+  - Cyberform Human
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - general-lightning-calculator
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Maker
 
 

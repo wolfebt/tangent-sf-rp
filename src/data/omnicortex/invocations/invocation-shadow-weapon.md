@@ -30,11 +30,14 @@ recommended_occupations:
   - Criminal
   - Scout
 keywords: >-
-  shadow weapon, umbral shadow, shadow weapon, absolute darkness, quasi-real
-  matter, cold chill, shadow step, nether shroud, void strike, shadow conjuring
+  shadow weapon, umbral shadow, absolute darkness, quasi-real matter, cold
+  chill, shadow step, nether shroud, void strike, shadow conjuring
 negative_keywords: 'solar radiance, high noon flare, sterile laboratory, holy temple, open honesty'
+discipline_ids:
+  - metafocus-illusion
+area: area-single-target
+range: range-self-touch
 ---
-
 # SHADOW WEAPON Invocation
 
 ## Description & Ritual Details

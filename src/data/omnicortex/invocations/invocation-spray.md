@@ -29,8 +29,11 @@ keywords: >-
   spray, wide arc discharge, sweeping plasma spray, close quarters ignition,
   suppressing fire, multi-target burn
 negative_keywords: 'distant sniper, single target focus, gentle warmth'
+discipline_ids:
+  - metafocus-energy
+area: area-cone
+range: range-self-touch
 ---
-
 # SPRAY Invocation
 
 ## Description & Ritual Details

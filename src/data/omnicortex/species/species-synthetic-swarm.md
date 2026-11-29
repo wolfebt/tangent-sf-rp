@@ -3,7 +3,7 @@ id: species-synthetic-swarm
 name: Swarm (Micro-Drone Synthetic)
 title: Swarm (Nanite / Micro-Drone Collective)
 category: species
-parent_species: "Synthetics (Artificial Lifeforms)"
+parent_species: Synthetics (Artificial Lifeforms)
 type:
   - species_type-synthetic
   - species_type-ooze
@@ -26,8 +26,8 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Discipline
-  - Hacking
+  - Metaphysics
+  - Computers
   - Stealth
   - Science
 inherent_features: []
@@ -117,7 +117,6 @@ cp_cost: 28
 recommended_traits:
   - trait-dark-sight
 ---
-
 # **1.03.Synthetics.Swarm — Swarm (Nanomachine Hyper-Colony Ooze)**
 
 ## **Mechanical Summary Matrix**

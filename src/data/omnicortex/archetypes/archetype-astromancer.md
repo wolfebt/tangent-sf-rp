@@ -9,15 +9,15 @@ primary_attribute: Intellect
 secondary_attribute: Wisdom
 recommended_occupations:
   - Scholar
-  - Spacer
+  - Drifter
 recommended_origins:
   - Research
   - Spacer
   - Enlightened
 recommended_factions:
-  - Alterian Enclave
-  - Ascendancy
-  - Void-dwelling species
+  - The Alterian Enclave
+  - The Ascendancy
+  - Space Exploration Faction Template
 essential_skills:
   - Academics
   - Knowledge (Technology)
@@ -46,8 +46,15 @@ modifiers: []
 keywords: 'astromancer, savant, rational, intellect, strategist, expert, navigator'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+recommended_features:
+  - discipline-awakened
+  - discipline-centering
+  - ability-iron-will
 ---
-
 # The Astromancer
 
 

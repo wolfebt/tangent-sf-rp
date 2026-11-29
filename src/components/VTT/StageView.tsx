@@ -180,14 +180,23 @@ export const StageView: React.FC<StageViewProps> = ({
       const envAtmo =
         compiledStage.environment?.weather ||
         compiledStage.environment?.lighting?.mode;
+      const mergeStageLayer = (baseArr: any[] = [], compiledArr: any[] = []) => {
+        const baseClean = (Array.isArray(baseArr) ? baseArr : []).filter((x) => !x?.stageManaged);
+        const stageOnly = (Array.isArray(compiledArr) ? compiledArr : []).filter((x) => Boolean(x?.stageManaged));
+        const existingIds = new Set(baseClean.map((x) => x?.id).filter(Boolean));
+        return [...baseClean, ...stageOnly.filter((x) => !x?.id || !existingIds.has(x.id))];
+      };
       return {
-        ...baseMap,
         ...compiledStage.map,
-        ...(envAtmo && !compiledStage.map.atmosphericWeather ? { atmosphericWeather: envAtmo } : {}),
-        tokens: compiledStage.map.tokens || baseMap?.tokens || [],
-        objects: compiledStage.map.objects || baseMap?.objects || [],
-        waypoints: compiledStage.map.waypoints || baseMap?.waypoints || [],
-        regions: compiledStage.map.regions || baseMap?.regions || []
+        ...baseMap,
+        ...(envAtmo && !baseMap?.atmosphericWeather && !compiledStage.map.atmosphericWeather
+          ? { atmosphericWeather: envAtmo }
+          : {}),
+        tokens: mergeStageLayer(baseMap?.tokens, compiledStage.map.tokens),
+        objects: mergeStageLayer(baseMap?.objects, compiledStage.map.objects),
+        waypoints: mergeStageLayer(baseMap?.waypoints, compiledStage.map.waypoints),
+        regions: mergeStageLayer(baseMap?.regions, compiledStage.map.regions),
+        spawns: mergeStageLayer(baseMap?.spawns, compiledStage.map.spawns)
       };
     }
     return baseMap;

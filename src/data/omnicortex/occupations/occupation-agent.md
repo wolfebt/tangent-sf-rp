@@ -9,12 +9,10 @@ professional_skills:
   - Bluff
   - Stealth and one Social or Vocation Skill
 archetypes:
-  - Spy
-  - Intelligence Officer
-  - Cybernetic Infiltrator
-  - Law Enforcement
-  - Psionic Operative
-  - Bounty Hunter
+  - The Operative
+  - The Ghost
+  - The Peacekeeper
+  - The Manhunter
 traits:
   - trait-adaptability
   - trait-combat-skills
@@ -60,6 +58,22 @@ recommended_species:
   - Kannid
   - Human (Base)
   - Whisper
+  - Aquatican (Gen-E)
+  - Impyrium Psion (Gen-E)
+  - Janissary (Gen-E)
+  - B’Dren Human
+  - Rautha Human
+  - Maantene (Recon Expression)
+  - Rakne (Infiltration Expression)
+  - Riezen (Divergent Swarm)
+  - Syndess (Pilot Expression)
+  - Kizin
+  - Plasm
+  - Sha'nor
+  - Intellect Construct (Pure AI)
+  - Shell (Transferred Organic)
+  - Swarm (Micro-Drone Synthetic)
+  - Truldan
 recommended_factions:
   - Incorporated Planetary Syndication (The Syndicate)
   - Kovian Tribunal
@@ -68,6 +82,12 @@ recommended_factions:
   - Interstellar Diplomats Faction Template
   - Political Faction Template
   - The Alterian Enclave
+  - Impyrium Dominion
+  - The Silvermoon Vanguard
+  - Cosmic Justice Faction Template
+  - Mercenary Faction Template
+  - Military Faction Template
+  - Rebel Faction Template
 recommended_origins:
   - Urban
   - Spacer
@@ -84,8 +104,9 @@ negative_keywords: >-
   static-sentry, clumsy-laborer
 base_ws: 2
 economic_context: Operational expense accounts & field stipends
+recommended_features:
+  - General Features
 ---
-
 # 1.06.02. OCCUPATION: AGENT (BASE WS 2)
 
 * **Operational Focus:** Espionage, Intelligence Gathering, Law Enforcement, and Covert Operations.

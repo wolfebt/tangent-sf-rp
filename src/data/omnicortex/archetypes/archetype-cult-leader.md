@@ -15,9 +15,9 @@ recommended_origins:
   - Colony
   - Enlightened
 recommended_factions:
-  - Outworlds
-  - Impyrium (Heretics)
-  - Syndicate (Corporate Cults)
+  - The Outworlds
+  - Impyrium Dominion
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Leadership
   - Diplomacy
@@ -44,8 +44,20 @@ modifiers: []
 keywords: 'cult leader, visionary, idealist, leadership, charisma, leader, buffer'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Impyrium (Heretics)
+  - Syndicate (Corporate Cults)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - skill-silver-tongue
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Cult Leader
 
 

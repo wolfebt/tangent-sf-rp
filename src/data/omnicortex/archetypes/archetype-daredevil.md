@@ -15,9 +15,9 @@ recommended_origins:
   - Spacer
   - Urban
 recommended_factions:
-  - Syndicate (Media Stunts)
-  - Outworlds
-  - Ascendancy
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Outworlds
+  - The Ascendancy
 essential_skills:
   - Athletics
   - Acrobatics
@@ -42,8 +42,19 @@ modifiers: []
 keywords: 'daredevil, operative, artisan, adaptable, specialist, mobility, risk'
 negative_keywords: 'incompetent, untrained, undisciplined'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Media Stunts)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-fearless
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Daredevil
 
 

@@ -2,14 +2,14 @@
 id: interface-sliver
 name: Interface Sliver
 category: augmentations
-location: "Torso / Core"
+location: loc-torso
 nodes: 3
 cost: 640
 design_dc: 15
 craft_dc: 15
 description: Dedicated Cyberjack for 1 Mecha.
 stigma: None
-type: Esoteric
+type: aug_type-metaphysical
 costs:
   cp: 1
   bp: 1
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Standard
 keywords: 'interface sliver, augmentation, esoteric, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Torso / Core
+body_location: loc-torso
+augmentation_type_detail: Esoteric
+augmentation_type: aug_type-metaphysical
 ---
 Category: **9\. TL5 Advanced Augmentations**
 

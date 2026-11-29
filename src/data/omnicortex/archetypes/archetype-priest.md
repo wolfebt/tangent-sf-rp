@@ -15,8 +15,8 @@ recommended_origins:
   - Urban
   - Colony
 recommended_factions:
-  - Impyrium (Orthodoxy)
-  - Dracon Dynasty (Dragon Cults)
+  - Impyrium Dominion
+  - Dracon Dynasty
 essential_skills:
   - Diplomacy
   - Insight
@@ -43,8 +43,20 @@ modifiers: []
 keywords: 'priest, visionary, idealist, leadership, charisma, support, leader'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Impyrium (Orthodoxy)
+  - Dracon Dynasty (Dragon Cults)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+recommended_features:
+  - skill-silver-tongue
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Priest
 
 

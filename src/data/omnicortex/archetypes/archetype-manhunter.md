@@ -15,9 +15,9 @@ recommended_origins:
   - Spacer
   - Colony
 recommended_factions:
-  - Coalition (Bounty Hunters)
-  - Syndicate (Recovery)
-  - Outworlds
+  - Coalition of Independent Worlds
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Outworlds
 essential_skills:
   - Knowledge (Survival)
   - Alertness
@@ -44,8 +44,20 @@ modifiers: []
 keywords: 'manhunter, operative, artisan, adaptable, specialist, hybrid (combat, skill)'
 negative_keywords: 'incompetent, untrained, undisciplined'
 cp_chassis: 80
+faction_subdivisions:
+  - Coalition (Bounty Hunters)
+  - Syndicate (Recovery)
+recommended_species:
+  - Human (Base)
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
 ---
-
 # The Manhunter
 
 

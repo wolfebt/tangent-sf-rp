@@ -3,7 +3,7 @@ id: species-auluran-graa
 name: Graa (Auluran Heavy)
 title: Graa (Auluran Heavy Beast Caste)
 category: species
-parent_species: "Aulurans (Cat Folk)"
+parent_species: Aulurans (Cat Folk)
 type:
   - species_type-beast
 size:
@@ -22,8 +22,8 @@ specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
   - Athletics
-  - Intimidation
-  - Combat (Natural)
+  - Intimidate
+  - Melee
 inherent_features: []
 bonus_features: 1
 bonus_feature_choices: []
@@ -179,6 +179,7 @@ recommended_factions:
 recommended_origins:
   - Hostile
   - Colony
+  - Militaristic
 recommended_occupations:
   - Soldier
   - Scout
@@ -196,7 +197,6 @@ recommended_traits:
   - trait-low-light-vision
   - trait-scent
 ---
-
 # **1.03.Aulurans.Graa — Graa (Auluran Industrial Vanguard)**
 
 ## **Mechanical Summary Matrix**

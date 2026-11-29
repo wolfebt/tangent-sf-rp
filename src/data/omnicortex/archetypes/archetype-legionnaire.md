@@ -8,14 +8,14 @@ core_concept: Tank / Formation Fighter / Discipline
 primary_attribute: Stamina
 secondary_attribute: Strength
 recommended_occupations:
-  - Soldier (Impyrium)
+  - Soldier
   - Representative
 recommended_origins:
   - Militaristic
-  - Urban (Capital)
+  - Urban
 recommended_factions:
-  - Impyrium (Imperial Legion)
-  - Dynasty (Dragoons)
+  - Impyrium Dominion
+  - Dracon Dynasty
 essential_skills:
   - Athletics
   - Intimidation
@@ -42,8 +42,21 @@ modifiers: []
 keywords: 'legionnaire, sentinel, defender, stability, order, tank, formation fighter'
 negative_keywords: 'fragile, unarmored, timid, evasive-sniper, chaotic-anarchist'
 cp_chassis: 80
+faction_subdivisions:
+  - Impyrium (Imperial Legion)
+  - Dynasty (Dragoons)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+recommended_features:
+  - ability-iron-will
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
 ---
-
 # The Legionnaire
 
 

@@ -29,6 +29,7 @@ recommended_occupations:
   - Agent
   - Representative
   - Specialist
+  - Merchant
 keywords: >-
   emotion control, psionic compulsion, synaptic overload, telepathic command,
   neural lock, psychic crush, mind barrier, emotional sway, possession, dream
@@ -36,8 +37,11 @@ keywords: >-
 negative_keywords: >-
   physical brawler, crude mechanic, uneducated drifter, null magic field, brute
   force
+discipline_ids:
+  - metafocus-mental
+area: area-medium-burst
+range: range-long
 ---
-
 # EMOTION CONTROL Invocation
 
 ## Description & Ritual Details

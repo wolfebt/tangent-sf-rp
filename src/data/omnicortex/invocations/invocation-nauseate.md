@@ -28,8 +28,11 @@ keywords: >-
   nauseate, bio-toxin, visceral revulsion, bile sickness, biological debuff,
   cellular disruption, debilitating vertigo
 negative_keywords: 'athletic vigor, iron stomach, clean oxygen, vital health'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # NAUSEATE Invocation
 
 ## Description & Ritual Details

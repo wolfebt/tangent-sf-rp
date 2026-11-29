@@ -31,13 +31,16 @@ recommended_occupations:
   - Specialist
 keywords: >-
   possession, psionic compulsion, synaptic overload, telepathic command, neural
-  lock, psychic crush, mind barrier, emotional sway, possession, dream walk,
-  psychic paralysis
+  lock, psychic crush, mind barrier, emotional sway, dream walk, psychic
+  paralysis
 negative_keywords: >-
   physical brawler, crude mechanic, uneducated drifter, null magic field, brute
   force
+discipline_ids:
+  - metafocus-mental
+area: area-single-target
+range: range-long
 ---
-
 # POSSESSION Invocation
 
 ## Description & Ritual Details

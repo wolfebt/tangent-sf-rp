@@ -2,14 +2,14 @@
 id: psi-implant
 name: Psi Implant
 category: augmentations
-location: "Head / Cranium"
+location: loc-head
 nodes: 3
 cost: 40960
 design_dc: 30
 craft_dc: 30
 description: Awakened (Mental); Grants 100 Essence.
 stigma: None
-type: Esoteric
+type: aug_type-metaphysical
 costs:
   cp: 4
   bp: 4
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Standard
 keywords: 'psi implant, augmentation, esoteric, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Head / Cranium
+body_location: loc-head
+augmentation_type_detail: Esoteric
+augmentation_type: aug_type-metaphysical
 ---
 Category: **9\. TL5 Advanced Augmentations**
 

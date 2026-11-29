@@ -6,14 +6,14 @@ skill_points: 20
 professional_skills:
   - Any Combat Skills
 archetypes:
-  - Infantry
-  - Heavy Weapons Specialist
-  - Sniper
-  - Tactical Officer
-  - Medic
-  - Powered Armor Trooper
-  - Special Forces
-  - Empowered
+  - The Legionnaire
+  - The Demolisher
+  - The Ghost
+  - The Tactician
+  - The Field Medic
+  - The Shock Trooper
+  - The Operative
+  - The Mystic
 traits:
   - trait-adaptability
   - trait-attention-to-detail
@@ -60,6 +60,38 @@ recommended_species:
   - Qeric
   - Weti
   - Sentient Machine (Free Droid)
+  - Kovian
+  - Vajar (Wilder)
+  - Tozen
+  - Wildling
+  - Koda (Auluran Worker)
+  - Caprian
+  - Aquatican (Gen-E)
+  - Gen-E (Base Engineered Human)
+  - Chimera (Gen-E)
+  - Digon (Gen-E)
+  - Argynt Human
+  - Human (Base)
+  - Cyberform Human
+  - Draconic Human
+  - Dwerg Human
+  - Nian Human
+  - Risakin (Giant Folk)
+  - Jorni
+  - Kannid
+  - Murex (Foundation Expression)
+  - Rakne (Infiltration Expression)
+  - Riezen (Divergent Swarm)
+  - Syndess (Pilot Expression)
+  - Kongi
+  - Orll
+  - Gra'or
+  - Praeti
+  - Eakren (Corrupted Aberration)
+  - Android
+  - Biomechanical Synthetic
+  - Golem (Arcane Construct)
+  - Vassoth
 recommended_factions:
   - Military Faction Template
   - Impyrium Dominion
@@ -67,6 +99,19 @@ recommended_factions:
   - Mercenary Faction Template
   - Radiant Impyrium
   - The Silvermoon Vanguard
+  - Draconian Order
+  - Auluran Clans
+  - Coalition of Independent Worlds
+  - Kitin Collective (The Star Hive)
+  - Kovian Tribunal
+  - Vajar Tribes
+  - Alien Faction Template
+  - Cosmic Justice Faction Template
+  - Genetic Engineering Faction Template
+  - Hive Mind Faction Template
+  - Planetary Faction Template
+  - Rebel Faction Template
+  - Space Pirate Faction Template
 recommended_origins:
   - Militaristic
   - Hostile
@@ -83,8 +128,9 @@ negative_keywords: >-
   undisciplined-riot, ivory-tower-academic, delicate-socialite
 base_ws: 1
 economic_context: Military standard-issue ration & field pay
+recommended_features:
+  - Combat Features
 ---
-
 # 1.06.12. OCCUPATION: SOLDIER (BASE WS 1)
 
 * **Operational Focus:** Professional Warfare, Combined Arms, Tactical Command, and Frontline Defense.

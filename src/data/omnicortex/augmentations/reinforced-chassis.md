@@ -2,9 +2,9 @@
 id: reinforced-chassis
 name: Reinforced Chassis
 category: augmentations
-type: Body Modification
+type: aug_type-negligible
 subcategory: '5.2 Core Systems, Implants and Options'
-location: Full Body / Torso
+location: loc-systemic
 tech_level: 3
 meta_level: 0
 craft_dc: 30
@@ -30,6 +30,10 @@ mechanic: >-
   Nodes, 2 CP. Craft DC 30 (40,960 Cr).
 keywords: 'reinforced chassis, augmentation, body modification, tl-3'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Full Body / Torso
+body_location: loc-systemic
+augmentation_type_detail: Body Modification
+augmentation_type: aug_type-negligible
 ---
 Category: **5.2 Core Systems, Implants and Options**
 

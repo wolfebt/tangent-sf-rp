@@ -430,7 +430,10 @@ export const FolioRosterDrawer = ({ onClose, onOpenSheet, onOpenDrawer }) => {
                     ) : (
                       <>
                         <button
-                          onClick={() => handleCopyShareLink(shareUrl, docId)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleCopyShareLink(shareUrl, docId);
+                          }}
                           className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-[10px] font-mono uppercase font-bold flex items-center gap-1 cursor-pointer"
                         >
                           {copiedLink === docId ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
@@ -438,7 +441,8 @@ export const FolioRosterDrawer = ({ onClose, onOpenSheet, onOpenDrawer }) => {
                         </button>
 
                         <button
-                          onClick={() => {
+                          onClick={(e) => {
+                            e.stopPropagation();
                             AudioService.playTerminalBeep(1200, 0.03);
                             clonePublicPersona(char.ownerUid, docId);
                             if (onOpenSheet) onOpenSheet();

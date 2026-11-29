@@ -1,20 +1,23 @@
 ---
 id: physical-wall-crawler
-name: "Wall-Crawler"
+name: Wall-Crawler
 category: features
 feature_category: Special
 cost_cp: 3
 cost_bp: 3
 is_ranked: false
 is_multiple: false
-prerequisites: "None"
-description: "The character can traverse vertical surfaces, sheer walls, and ceilings with ease using microscopic setae, specialized claws, or adhesive secretions."
+prerequisites: None
+description: >-
+  The character can traverse vertical surfaces, sheer walls, and ceilings with
+  ease using microscopic setae, specialized claws, or adhesive secretions.
 costs:
   cp: 3
   bp: 3
 modifiers: []
+keywords: 'wall-crawler, vertical-climb, adhesive-grip, infiltrator, ambush-predator'
+negative_keywords: 'clumsy, heavy-juggernaut, open-plains-bound'
 ---
-
 # Wall-Crawler
 
 **Category**: Physical Features  

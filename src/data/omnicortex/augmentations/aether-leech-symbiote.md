@@ -2,9 +2,9 @@
 id: aether-leech-symbiote
 name: Aether-Leech Symbiote
 category: augmentations
-type: Bioware (Symbiote)
+type: aug_type-bioware
 subcategory: 'Biological: Utility & Sensory'
-location: Spine / Nervous System
+location: loc-torso
 tech_level: 5
 meta_level: 3
 craft_dc: 25
@@ -30,6 +30,10 @@ mechanic: >-
   from ambient radiation). 10 Nodes, TL 5, CR 25 (10,240 Cr).
 keywords: 'aether-leech symbiote, augmentation, bioware (symbiote), tl-5'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Spine / Nervous System
+body_location: loc-torso
+augmentation_type_detail: Bioware (Symbiote)
+augmentation_type: aug_type-bioware
 ---
 Category: **Biological: Utility & Sensory**
 

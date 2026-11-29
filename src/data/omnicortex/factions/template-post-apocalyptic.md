@@ -12,10 +12,10 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Humans (Often bearing minor radiation mutations)
 typical_archetypes:
-  - The Scavenger
-  - The Road-Warrior
-  - The Wasteland Medic
-  - The Tech-Priest (Artifact worshipper)
+  - The Salvage-specialist
+  - The Racer
+  - The Field Medic
+  - The Priest
   - The Raider
 skill_package:
   - Survival (+5)
@@ -76,7 +76,6 @@ keywords: >-
   resource-desperation
 negative_keywords: 'luxurious-excess, post-scarcity, high-fashion, fragile-aristocracy'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 16. POST-APOCALYPTIC CLAN (+0 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

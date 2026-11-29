@@ -12,11 +12,11 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Homogenous to the specific world
 typical_archetypes:
-  - The Planetary Governor
-  - The Trench Veteran
-  - The Local Guide
-  - The Anti-Air Gunner
-  - The Partisan
+  - The Senator
+  - The Veteran
+  - The Pathfinder
+  - The Demolisher
+  - The Revolutionary
 skill_package:
   - History (Local) (+5)
   - Survival (Local Biome) (+5)
@@ -60,12 +60,12 @@ recommended_occupations:
   - Soldier
   - Builder
   - Representative
+  - Merchant
 keywords: >-
   planetary-defense-force, local-sovereignty, homeworld-guard,
   regional-patriotism, territorial-garrison
 negative_keywords: 'intergalactic-empire, nomadic-drifters, foreign-interference, desertion'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 14. PLANETARY DEFENSE (+1 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

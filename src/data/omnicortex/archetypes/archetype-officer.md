@@ -8,16 +8,16 @@ core_concept: Leader / Tactician / Buffer
 primary_attribute: Charisma
 secondary_attribute: Intellect
 recommended_occupations:
-  - Soldier (Officer)
-  - Noble
+  - Soldier
+  - Representative
 recommended_origins:
   - Militaristic
   - Urban
   - Colony
 recommended_factions:
-  - Impyrium (Legions)
+  - Impyrium Dominion
   - Dracon Dynasty
-  - Coalition (Militia)
+  - Coalition of Independent Worlds
 essential_skills:
   - Leadership
   - Knowledge (Tactics)
@@ -42,8 +42,19 @@ modifiers: []
 keywords: 'officer, visionary, idealist, leadership, charisma, leader, tactician'
 negative_keywords: 'mindless-brute, reckless, illiterate, anti-social, mute'
 cp_chassis: 80
+faction_subdivisions:
+  - Impyrium (Legions)
+  - Coalition (Militia)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Officer
 
 

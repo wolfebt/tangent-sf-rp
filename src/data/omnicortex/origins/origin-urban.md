@@ -14,12 +14,12 @@ society_skills:
   - Social (Any)
   - Vocation (Any)
 archetypes:
-  - Street Fixer
-  - Ganger Enforcer
-  - Cyber-Runner
-  - Rooftop Courier
-  - Corporate Drone
-  - City Gumshoe
+  - The Broker
+  - The Muscle
+  - The Decker
+  - The Acrobat
+  - The Company Man
+  - The Detective
 traits:
   - trait-adaptability
   - trait-contacts
@@ -40,6 +40,21 @@ recommended_species:
   - Kizin
   - Danai (Davae Hybrid)
   - Kovian
+  - Alterian
+  - Whisper
+  - Gen-E (Base Engineered Human)
+  - Davae (Gen-E)
+  - Impyrium Psion (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Janissary (Gen-E)
+  - Brae Human
+  - Kheen Human
+  - Premian Human
+  - Rautha Human
+  - Manelli (Cerebral Expression)
+  - Intellect Construct (Pure AI)
+  - Protocol (Task Automaton)
+  - Shell (Transferred Organic)
 recommended_factions:
   - Incorporated Planetary Syndication (The Syndicate)
   - Coalition of Independent Worlds
@@ -48,6 +63,20 @@ recommended_factions:
   - Impyrium Dominion
   - Political Faction Template
   - Interstellar Diplomats Faction Template
+  - Aeld Providence
+  - The Alterian Enclave
+  - The Entari Combine
+  - Kovian Tribunal
+  - Radiant Impyrium
+  - The Silvermoon Vanguard
+  - Artificial Life Faction Template
+  - Cosmic Justice Faction Template
+  - Genetic Engineering Faction Template
+  - Military Faction Template
+  - Planetary Faction Template
+  - Sentient Intelligence Faction Template
+  - Space Tourism Faction Template
+  - Technological Faction Template
 recommended_occupations:
   - Criminal
   - Agent
@@ -72,8 +101,12 @@ costs:
   cp: 0
   bp: 0
 modifiers: []
+recommended_features:
+  - general-underworld-connections
+  - general-connected
+  - general-contacts
+  - general-well-informed
 ---
-
 # 1.05.11. ORIGIN: URBAN (+1 WS)
 
 * **Executive Summary:** Planet-spanning ecumenopolises, 500-story mega-arcologies, and dense metropolitan hives (Premius, Copia, Aurelia).

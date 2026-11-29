@@ -9,14 +9,14 @@ primary_attribute: Wisdom
 secondary_attribute: Charisma
 recommended_occupations:
   - Agent
-  - Soldier (Impyrium)
+  - Soldier
 recommended_origins:
   - Militaristic
-  - Urban (Capital)
+  - Urban
   - Enlightened
 recommended_factions:
-  - Impyrium (Inquisitors)
-  - Auluran (Purists)
+  - Impyrium Dominion
+  - Auluran Clans
   - Dracon Dynasty
 essential_skills:
   - Intimidation
@@ -44,8 +44,21 @@ modifiers: []
 keywords: 'zealot, visionary, idealist, leadership, charisma, social combat, anti-meta'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Impyrium (Inquisitors)
+  - Auluran (Purists)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+recommended_features:
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
+  - skill-silver-tongue
 ---
-
 # The Zealot
 
 

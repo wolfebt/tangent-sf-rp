@@ -36,8 +36,11 @@ keywords: >-
 negative_keywords: >-
   physical brawler, crude mechanic, uneducated drifter, null magic field, brute
   force
+discipline_ids:
+  - metafocus-mental
+area: area-small-burst
+range: range-long
 ---
-
 # SLEEP Invocation
 
 ## Description & Ritual Details

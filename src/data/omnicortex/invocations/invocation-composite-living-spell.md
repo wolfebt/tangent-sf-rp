@@ -3,7 +3,9 @@ id: invocation-composite-living-spell
 name: Living Spell Construct
 category: invocations
 invocation_type: Composite Invocation
-requisite_disciplines: Matter + Energy
+requisite_disciplines: &ref_0
+  - metafocus-matter
+  - metafocus-energy
 description: >-
   Weaves solid physical mass and energy plasma into an autonomous living
   elemental minion.
@@ -33,6 +35,9 @@ keywords: >-
   living spell, arcane homunculus, matter energy fusion, autonomous construct,
   magical elemental, animated plasma, spell organism
 negative_keywords: 'fragile mortal, organic infection, mundane metal'
+discipline_ids: *ref_0
+area: area-single-target
+range: range-close
 ---
 # Living Spell Construct (Composite Invocation)
 

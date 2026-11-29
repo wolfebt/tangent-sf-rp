@@ -7,7 +7,7 @@ classification: Ranged (Ballistic)
 wielding: One-Handed
 size: Tiny
 damage: 5d6 Shrapnel
-damage_type: Kinetic
+damage_type: damage-kinetic-concussive
 range: 20ft (Thrown) / 100ft (Launched)
 ammo: '1'
 ammunition: '1'
@@ -45,7 +45,7 @@ description: >-
 mechanic: >-
   Damage: 5d6 Shrapnel (Kinetic) | Range: 20ft (Thrown) / 100ft (Launched) |
   Ammo: 1 | Special: 10ft Blast, Penetration 10 | Craft DC: 10 (160 Cr)
-keywords: 'grenade, fragmentation, weapon, grenade, kinetic, tl-2'
+keywords: 'grenade, fragmentation, weapon, kinetic, tl-2'
 negative_keywords: 'unarmed, grapple'
 ---
 Pre-notched antipersonnel fragmentation grenade unleashing shrapnel across a 10ft blast.

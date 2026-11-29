@@ -4,7 +4,7 @@ name: Club
 category: weaponry
 damage: 1d6
 range: '- / 10ft'
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 classification: Melee (Blunt)
 wielding: One-Handed
 costs:

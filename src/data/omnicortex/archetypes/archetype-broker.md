@@ -9,15 +9,15 @@ primary_attribute: Charisma
 secondary_attribute: Intellect
 recommended_occupations:
   - Merchant
-  - Spacer
+  - Drifter
 recommended_origins:
   - Urban
   - Spacer
   - Colony
 recommended_factions:
-  - Entari Combine (Merchants)
-  - Syndicate (Traders)
-  - Alterian Enclave
+  - The Entari Combine
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Alterian Enclave
 essential_skills:
   - Diplomacy
   - Insight
@@ -41,8 +41,20 @@ modifiers: []
 keywords: 'broker, sentinel, defender, stability, order, economy, logistics'
 negative_keywords: 'mindless-brute, reckless, illiterate, chaotic-anarchist, unreliable'
 cp_chassis: 80
+faction_subdivisions:
+  - Entari Combine (Merchants)
+  - Syndicate (Traders)
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - skill-silver-tongue
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Broker
 
 

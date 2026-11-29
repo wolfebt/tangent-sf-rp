@@ -1252,6 +1252,13 @@ service cloud.firestore {
       return channelId in ['public_general', 'public_lfg', 'public_codex', 'public_cantina'];
     }
 
+    function isUserCanonicalDmChannelId(channelId) {
+      return channelId is string && (
+        channelId.matches('^dm_(player_|char_)?' + request.auth.uid + '_.*')
+        || channelId.matches('^dm_(player_|char_)?[^_]+_' + request.auth.uid + '(_.*)?$')
+      );
+    }
+
     function isChannelPublic(channelId, data) {
       return ('isPublic' in data && data.isPublic == true)
         || ('type' in data && data.type == 'public')
@@ -1391,11 +1398,14 @@ service cloud.firestore {
     function isValidChannelMessage(data) {
       return data.keys().hasOnly([
           'id', 'channelId', 'text', 'type', 'senderId', 'senderUid',
-          'senderHandle', 'senderMode', 'senderAvatar', 'personaId',
-          'personaName', 'actionType', 'summary', 'details', 'metadata',
-          'docketBlock', 'inviteId', 'groupId', 'groupName', 'groupMetadata',
-          'inviteStatus', 'isReadOnlyLog', 'reactions', 'createdAt',
-          'createdLocalAt', 'updatedAt'
+          'senderHandle', 'senderMode', 'senderAvatar', 'operatorHandle',
+          'senderType', 'addressingMode', 'isIC', 'isArchitect',
+          'architectDetails', 'replyTo', 'broadcastToVtt', 'personaId',
+          'personaName', 'personaDetails', 'targetPersona', 'actionType',
+          'summary', 'details', 'metadata', 'docketBlock', 'inviteId',
+          'groupId', 'groupName', 'groupMetadata', 'inviteStatus',
+          'isReadOnlyLog', 'reactions', 'createdAt', 'createdLocalAt',
+          'updatedAt'
         ])
         && 'senderId' in data && data.senderId is string && data.senderId.size() > 0 && data.senderId.size() <= 128
         && isValidOptionalString(data, 'id', 1, 128)
@@ -1406,8 +1416,18 @@ service cloud.firestore {
         && isValidOptionalNullableString(data, 'senderHandle', 128)
         && isValidOptionalNullableString(data, 'senderMode', 32)
         && isValidOptionalNullableString(data, 'senderAvatar', 2048)
+        && isValidOptionalNullableString(data, 'operatorHandle', 128)
+        && isValidOptionalNullableString(data, 'senderType', 32)
+        && isValidOptionalNullableString(data, 'addressingMode', 32)
+        && (!('isIC' in data) || data.isIC is bool)
+        && (!('isArchitect' in data) || data.isArchitect is bool)
+        && (!('architectDetails' in data) || data.architectDetails == null || (data.architectDetails is map && data.architectDetails.keys().size() <= 15))
+        && (!('replyTo' in data) || data.replyTo == null || (data.replyTo is map && data.replyTo.keys().size() <= 10))
+        && (!('broadcastToVtt' in data) || data.broadcastToVtt is bool)
         && isValidOptionalNullableString(data, 'personaId', 128)
         && isValidOptionalNullableString(data, 'personaName', 200)
+        && (!('personaDetails' in data) || data.personaDetails == null || (data.personaDetails is map && data.personaDetails.keys().size() <= 25))
+        && (!('targetPersona' in data) || data.targetPersona == null || (data.targetPersona is map && data.targetPersona.keys().size() <= 20))
         && isValidOptionalNullableString(data, 'actionType', 64)
         && isValidOptionalNullableString(data, 'summary', 1000)
         && (!('details' in data) || data.details == null || (data.details is string && data.details.size() <= 10000) || (data.details is map && data.details.keys().size() <= 30))
@@ -1445,7 +1465,13 @@ service cloud.firestore {
       allow get: if isAuthenticated() && (
         (
           resource == null
-          && isDefaultPublicChannelId(channelId)
+          && (
+            isDefaultPublicChannelId(channelId)
+            || isUserCanonicalDmChannelId(channelId)
+            || (channelId.matches('^group_chan_.+') && isMemberOfGroupDoc(channelId.replace('^group_chan_', '')))
+            || channelId.matches('^persona_log_.+')
+            || isAdmin()
+          )
         )
         || (
           resource != null
@@ -1486,7 +1512,8 @@ service cloud.firestore {
                         && (
                           !channelId.matches('dm_.*')
                           || (
-                            request.resource.data.get('isPublic', false) == false
+                            isUserCanonicalDmChannelId(channelId)
+                            && request.resource.data.get('isPublic', false) == false
                             && request.resource.data.get('type', '') == 'direct'
                             && 'members' in request.resource.data
                             && request.resource.data.members is list

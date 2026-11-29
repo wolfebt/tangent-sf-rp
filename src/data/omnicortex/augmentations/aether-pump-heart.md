@@ -2,9 +2,9 @@
 id: aether-pump-heart
 name: Aether-Pump Heart
 category: augmentations
-type: Meta-Augmentation (Systemic)
+type: aug_type-metaphysical
 subcategory: 'Metaphysical: Structural & Systemic Overlays'
-location: Torso (Heart)
+location: loc-torso
 tech_level: 4
 meta_level: 5
 craft_dc: 35
@@ -31,6 +31,10 @@ mechanic: >-
   (163,840 Cr).
 keywords: 'aether-pump heart, augmentation, meta-augmentation (systemic), tl-4'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Torso (Heart)
+body_location: loc-torso
+augmentation_type_detail: Meta-Augmentation (Systemic)
+augmentation_type: aug_type-metaphysical
 ---
 Category: **Metaphysical: Structural & Systemic Overlays**
 

@@ -4,6 +4,7 @@ import { generateLiveKitToken, getLiveKitServerUrl, isLiveKitConfigured } from '
 import { AudioService } from '../services/audioService';
 import { useAuth } from './AuthContext';
 import { useFolio } from './FolioContext';
+import { showToast } from './ToastContext';
 import { getEffectiveUserHandle } from '../utils/personaValidationUtils';
 
 const VoiceChatContext = globalThis.__TANGENT_VOICE_CONTEXT__ || (globalThis.__TANGENT_VOICE_CONTEXT__ = createContext(null));
@@ -14,19 +15,27 @@ export const useVoiceChat = () => {
 };
 
 export const VoiceChatProvider = ({ children }) => {
-  const { currentUser, userHandle } = useAuth();
+  const { currentUser, userHandle } = useAuth() || {};
   const folio = useFolio() || {};
   const { activePersona } = folio;
 
   const roomRef = useRef(null);
   const audioElementsRef = useRef(new Map()); // trackSid -> HTMLAudioElement
+  const isConnectingRef = useRef(false);
+  const isPttPressedRef = useRef(false);
+  const wasMutedBeforeDeafenRef = useRef(false);
+  const participantVolumesRef = useRef({});
 
   const [activeRoom, setActiveRoom] = useState(null);
   const [isConnected, setIsConnected] = useState(false);
   const [isConnecting, setIsConnecting] = useState(false);
+  const [isReconnecting, setIsReconnecting] = useState(false);
   const [currentRoomName, setCurrentRoomName] = useState(null);
   const [roomDisplayName, setRoomDisplayName] = useState('');
   const [connectionError, setConnectionError] = useState(null);
+  const [canPlaybackAudio, setCanPlaybackAudio] = useState(true);
+  const [connectionQuality, setConnectionQuality] = useState('unknown');
+  const [micUnavailable, setMicUnavailable] = useState(false);
 
   // Audio States
   const [isMuted, setIsMuted] = useState(false);
@@ -38,11 +47,99 @@ export const VoiceChatProvider = ({ children }) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [activeSpeakers, setActiveSpeakers] = useState([]); // string identities
   const [participants, setParticipants] = useState([]); // array of remote participant info
+  const [participantVolumes, setParticipantVolumes] = useState({}); // trackSid -> 0..1
+
+  // Audio Device Selection State
+  const [audioInputDevices, setAudioInputDevices] = useState([]);
+  const [audioOutputDevices, setAudioOutputDevices] = useState([]);
+  const [selectedMicId, setSelectedMicId] = useState('');
+  const [selectedSpeakerId, setSelectedSpeakerId] = useState('');
 
   // Push-To-Talk Configuration
   const [isPushToTalk, setIsPushToTalk] = useState(false);
   const [pttKey, setPttKey] = useState('KeyV'); // Default 'V'
   const [isPttPressed, setIsPttPressed] = useState(false);
+
+  const clearConnectionError = useCallback(() => {
+    setConnectionError(null);
+  }, []);
+
+  const refreshAudioDevices = useCallback(async () => {
+    if (typeof Room?.getLocalDevices !== 'function') return { inputs: [], outputs: [] };
+    try {
+      const [inputs, outputs] = await Promise.all([
+        Room.getLocalDevices('audioinput').catch(() => []),
+        Room.getLocalDevices('audiooutput').catch(() => [])
+      ]);
+      setAudioInputDevices(Array.isArray(inputs) ? inputs : []);
+      setAudioOutputDevices(Array.isArray(outputs) ? outputs : []);
+      return { inputs: inputs || [], outputs: outputs || [] };
+    } catch {
+      return { inputs: [], outputs: [] };
+    }
+  }, []);
+
+  const switchAudioInput = useCallback(async (deviceId) => {
+    setSelectedMicId(deviceId || '');
+    if (roomRef.current?.switchActiveDevice && deviceId) {
+      try {
+        await roomRef.current.switchActiveDevice('audioinput', deviceId);
+      } catch (err) {
+        console.warn('[VoiceChat] Failed to switch audio input:', err);
+        showToast({ type: 'warning', title: 'Microphone Switch Failed', text: err?.message || 'Unable to switch audio input device.' });
+      }
+    }
+  }, []);
+
+  const switchAudioOutput = useCallback(async (deviceId) => {
+    setSelectedSpeakerId(deviceId || '');
+    if (roomRef.current?.switchActiveDevice && deviceId) {
+      try {
+        await roomRef.current.switchActiveDevice('audiooutput', deviceId);
+      } catch (err) {
+        console.warn('[VoiceChat] Failed to switch audio output:', err);
+        showToast({ type: 'warning', title: 'Speaker Switch Failed', text: err?.message || 'Unable to switch audio output device.' });
+      }
+    }
+  }, []);
+
+  const startAudioPlayback = useCallback(async () => {
+    if (!roomRef.current?.startAudio) return true;
+    try {
+      await roomRef.current.startAudio();
+      setCanPlaybackAudio(roomRef.current.canPlaybackAudio ?? true);
+      return true;
+    } catch (err) {
+      console.warn('[VoiceChat] Audio playback unlock failed:', err);
+      return false;
+    }
+  }, []);
+
+  // Fast track-level mute/unmute when a microphone track is already published
+  const setLocalMicTransmit = useCallback(async (enabled) => {
+    const lp = roomRef.current?.localParticipant;
+    if (!lp) return false;
+    try {
+      const micPub =
+        (typeof lp.getTrackPublication === 'function' && lp.getTrackPublication(Track.Source.Microphone)) ||
+        (lp.audioTrackPublications && Array.from(lp.audioTrackPublications.values())[0]);
+
+      if (micPub) {
+        if (enabled && typeof micPub.unmute === 'function') {
+          await micPub.unmute();
+          return true;
+        }
+        if (!enabled && typeof micPub.mute === 'function') {
+          await micPub.mute();
+          return true;
+        }
+      }
+      await lp.setMicrophoneEnabled(enabled);
+      return true;
+    } catch (err) {
+      throw err;
+    }
+  }, []);
 
   // Refresh participant list from room state
   const syncParticipants = useCallback((room) => {
@@ -57,11 +154,21 @@ export const VoiceChatProvider = ({ children }) => {
         if (p.metadata) meta = JSON.parse(p.metadata);
       } catch (e) {}
 
+      let primaryAudioTrackSid = null;
+      if (p.audioTrackPublications && typeof p.audioTrackPublications.forEach === 'function') {
+        p.audioTrackPublications.forEach((pub) => {
+          if (!primaryAudioTrackSid && pub?.trackSid) {
+            primaryAudioTrackSid = pub.trackSid;
+          }
+        });
+      }
+
       list.push({
         identity: p.identity,
         name: p.name || p.identity,
         isSpeaking: p.isSpeaking,
         isAudioEnabled: p.isMicrophoneEnabled(),
+        trackSid: primaryAudioTrackSid,
         metadata: meta,
         joinedAt: p.joinedAt
       });
@@ -92,10 +199,16 @@ export const VoiceChatProvider = ({ children }) => {
       }
       roomRef.current = null;
     }
+    isConnectingRef.current = false;
+    isPttPressedRef.current = false;
     cleanupAudioElements();
     setActiveRoom(null);
     setIsConnected(false);
     setIsConnecting(false);
+    setIsReconnecting(false);
+    setCanPlaybackAudio(true);
+    setConnectionQuality('unknown');
+    setMicUnavailable(false);
     setCurrentRoomName(null);
     setRoomDisplayName('');
     setActiveSpeakers([]);
@@ -107,9 +220,12 @@ export const VoiceChatProvider = ({ children }) => {
   // Connect to a voice room
   const connectToVoiceRoom = useCallback(async (roomName, displayName = '') => {
     if (!roomName) return false;
+    if (isConnectingRef.current) return false;
+
     if (!isLiveKitConfigured()) {
-      const err = 'LiveKit is not configured. Check VITE_LIVEKIT_URL and API keys in .env.';
+      const err = 'LiveKit is not configured. Check VITE_LIVEKIT_URL and token endpoint in .env.';
       setConnectionError(err);
+      showToast({ type: 'error', title: 'Voice Comms Unavailable', text: err });
       console.warn('[VoiceChat]', err);
       return false;
     }
@@ -128,12 +244,15 @@ export const VoiceChatProvider = ({ children }) => {
       const err = 'Authentication required: You must be logged into an authenticated Terran Net account to access voice channels.';
       setConnectionError(err);
       setIsConnecting(false);
+      showToast({ type: 'warning', title: 'Authentication Required', text: err });
       console.warn('[VoiceChat]', err);
       return false;
     }
 
+    isConnectingRef.current = true;
     setIsConnecting(true);
     setConnectionError(null);
+    setMicUnavailable(false);
 
     const identity = currentUser.uid;
     const effectiveHandle = userHandle || getEffectiveUserHandle(currentUser) || 'Operator';
@@ -142,10 +261,11 @@ export const VoiceChatProvider = ({ children }) => {
       handle: effectiveHandle,
       personaName: personaName,
       species: activePersona?.['char-species'] || activePersona?.species || 'Human',
-      role: activePersona?.['char-concept'] || activePersona?.role || 'Specialist',
+      personaRole: activePersona?.['char-concept'] || activePersona?.role || 'Specialist',
       avatar: activePersona?.avatar || null
     };
 
+    let room = null;
     try {
       const token = await generateLiveKitToken({
         roomName,
@@ -155,14 +275,16 @@ export const VoiceChatProvider = ({ children }) => {
       });
 
       const serverUrl = getLiveKitServerUrl();
-      const room = new Room({
+      room = new Room({
         adaptiveStream: true,
         dynacast: true,
         audioCaptureDefaults: {
           echoCancellation: true,
           noiseSuppression: true,
-          autoGainControl: true
-        }
+          autoGainControl: true,
+          ...(selectedMicId ? { deviceId: selectedMicId } : {})
+        },
+        ...(selectedSpeakerId ? { audioOutput: { deviceId: selectedSpeakerId } } : {})
       });
 
       // Track subscriptions (remote incoming audio)
@@ -171,6 +293,10 @@ export const VoiceChatProvider = ({ children }) => {
           const el = track.attach();
           el.setAttribute('data-participant-identity', participant.identity);
           el.muted = isDeafenedRef.current;
+          const savedVol = participantVolumesRef.current[publication.trackSid];
+          if (typeof savedVol === 'number') {
+            el.volume = Math.max(0, Math.min(1, savedVol));
+          }
           document.body.appendChild(el);
           audioElementsRef.current.set(publication.trackSid, el);
           syncParticipants(room);
@@ -199,6 +325,27 @@ export const VoiceChatProvider = ({ children }) => {
         syncParticipants(room);
       });
 
+      // Playback, reconnection, quality & device telemetry
+      room.on(RoomEvent.AudioPlaybackStatusChanged, () => {
+        setCanPlaybackAudio(Boolean(room.canPlaybackAudio));
+      });
+      room.on(RoomEvent.Reconnecting, () => {
+        setIsReconnecting(true);
+      });
+      room.on(RoomEvent.Reconnected, () => {
+        setIsReconnecting(false);
+      });
+      room.on(RoomEvent.ConnectionQualityChanged, (quality, participant) => {
+        if (!participant || participant === room.localParticipant) {
+          setConnectionQuality(String(quality || 'unknown'));
+        }
+      });
+      room.on(RoomEvent.MediaDevicesError, (devErr) => {
+        const msg = devErr?.message || 'Microphone or audio device error.';
+        setConnectionError(msg);
+        showToast({ type: 'warning', title: 'Audio Device Issue', text: msg });
+      });
+
       // Participant events
       room.on(RoomEvent.ParticipantConnected, () => syncParticipants(room));
       room.on(RoomEvent.ParticipantDisconnected, () => syncParticipants(room));
@@ -210,31 +357,53 @@ export const VoiceChatProvider = ({ children }) => {
       });
 
       await room.connect(serverUrl, token);
+      // Assign roomRef immediately upon connect so teardown / cleanup never leaks a connected room
+      roomRef.current = room;
+      setCanPlaybackAudio(room.canPlaybackAudio ?? true);
 
-      // Publish local microphone track
-      if (!isPushToTalk) {
-        await room.localParticipant.setMicrophoneEnabled(true);
-        setIsMuted(false);
-      } else {
-        await room.localParticipant.setMicrophoneEnabled(false);
+      // Publish local microphone track (with graceful listen-only fallback on mic denial/absence)
+      try {
+        if (!isPushToTalk) {
+          await room.localParticipant.setMicrophoneEnabled(true);
+          setIsMuted(false);
+        } else {
+          await room.localParticipant.setMicrophoneEnabled(false);
+          setIsMuted(true);
+        }
+      } catch (micErr) {
+        console.warn('[VoiceChat] Microphone unavailable; staying connected in listen-only mode:', micErr);
+        setMicUnavailable(true);
         setIsMuted(true);
+        showToast({
+          type: 'warning',
+          title: 'Listen-Only Voice Mode',
+          text: micErr?.message || 'Microphone access denied or unavailable. You can still hear the channel.'
+        });
       }
 
-      roomRef.current = room;
+      isConnectingRef.current = false;
       setActiveRoom(room);
       setIsConnected(true);
       setIsConnecting(false);
       setCurrentRoomName(roomName);
       setRoomDisplayName(displayName || roomName);
       syncParticipants(room);
+      void refreshAudioDevices();
 
       AudioService.playTerminalBeep(1400, 0.05); // Comms online chirp
       return true;
     } catch (err) {
+      const errMsg = err?.message || 'Failed to connect to voice room';
       console.error('[VoiceChat] Failed to connect to room:', err);
-      setConnectionError(err.message || 'Failed to connect to voice room');
-      setIsConnecting(false);
+      if (room && roomRef.current !== room) {
+        try {
+          room.disconnect();
+        } catch {}
+      }
+      isConnectingRef.current = false;
       disconnectVoiceRoom();
+      setConnectionError(errMsg);
+      showToast({ type: 'error', title: 'Voice Comms Failed', text: errMsg });
       return false;
     }
   }, [
@@ -243,91 +412,154 @@ export const VoiceChatProvider = ({ children }) => {
     activePersona,
     isConnected,
     currentRoomName,
-    isDeafened,
     isPushToTalk,
+    selectedMicId,
+    selectedSpeakerId,
     syncParticipants,
-    disconnectVoiceRoom
+    disconnectVoiceRoom,
+    refreshAudioDevices
   ]);
+
+  // Keep mic mute state aligned when toggling Push-To-Talk while connected
+  useEffect(() => {
+    if (!isConnected || !roomRef.current?.localParticipant) return;
+    if (isPushToTalk) {
+      if (!isPttPressedRef.current) {
+        setLocalMicTransmit(false).catch(() => {});
+        setIsMuted(true);
+      }
+    } else if (!isDeafenedRef.current && !micUnavailable) {
+      setLocalMicTransmit(true)
+        .then(() => setIsMuted(false))
+        .catch(() => {});
+    }
+  }, [isConnected, isPushToTalk, micUnavailable, setLocalMicTransmit]);
 
   // Toggle Microphone Mute
   const toggleMute = useCallback(async () => {
     if (!roomRef.current || !roomRef.current.localParticipant) return;
     try {
       const nextMuted = !isMuted;
-      await roomRef.current.localParticipant.setMicrophoneEnabled(!nextMuted);
+      await setLocalMicTransmit(!nextMuted);
       setIsMuted(nextMuted);
+      setMicUnavailable(false);
+      if (!nextMuted && isDeafenedRef.current) {
+        setIsDeafened(false);
+        audioElementsRef.current.forEach((el) => {
+          el.muted = false;
+        });
+      }
       AudioService.playTerminalBeep(nextMuted ? 850 : 1250, 0.03);
     } catch (err) {
       console.warn('[VoiceChat] Error toggling mic:', err);
+      showToast({ type: 'warning', title: 'Microphone Unavailable', text: err?.message || 'Could not enable microphone.' });
     }
-  }, [isMuted]);
+  }, [isMuted, setLocalMicTransmit]);
 
-  // Toggle Deafen (mutes all remote audio elements + mutes mic)
+  // Toggle Deafen (mutes all remote audio elements + mutes mic, restores prior mic state on undeafen)
   const toggleDeafen = useCallback(async () => {
     const nextDeafened = !isDeafened;
     setIsDeafened(nextDeafened);
 
-    // Mute/unmute all attached audio elements
     audioElementsRef.current.forEach((el) => {
       el.muted = nextDeafened;
     });
 
-    // If deafening, also mute local mic
-    if (nextDeafened && roomRef.current?.localParticipant && !isMuted) {
-      await roomRef.current.localParticipant.setMicrophoneEnabled(false);
-      setIsMuted(true);
+    if (nextDeafened) {
+      wasMutedBeforeDeafenRef.current = isMuted;
+      if (roomRef.current?.localParticipant && !isMuted) {
+        await setLocalMicTransmit(false).catch(() => {});
+        setIsMuted(true);
+      }
+    } else if (
+      !wasMutedBeforeDeafenRef.current &&
+      !isPushToTalk &&
+      !micUnavailable &&
+      roomRef.current?.localParticipant
+    ) {
+      await setLocalMicTransmit(true)
+        .then(() => setIsMuted(false))
+        .catch(() => {});
     }
 
     AudioService.playTerminalBeep(nextDeafened ? 600 : 1100, 0.03);
-  }, [isDeafened, isMuted]);
+  }, [isDeafened, isMuted, isPushToTalk, micUnavailable, setLocalMicTransmit]);
 
   // Set participant volume
   const setParticipantVolume = useCallback((trackSid, volume) => {
+    if (!trackSid) return;
+    const clamped = Math.max(0, Math.min(1, Number(volume)));
+    participantVolumesRef.current = { ...participantVolumesRef.current, [trackSid]: clamped };
+    setParticipantVolumes(prev => ({ ...prev, [trackSid]: clamped }));
     const el = audioElementsRef.current.get(trackSid);
     if (el) {
-      el.volume = Math.max(0, Math.min(1, volume));
+      el.volume = clamped;
     }
   }, []);
 
-  // Push-To-Talk Keyboard Handlers
+  // Push-To-Talk Keyboard & Focus-Loss Release Handlers
   useEffect(() => {
     if (!isConnected || !isPushToTalk || !roomRef.current?.localParticipant) return;
 
+    const releasePtt = async (playChirp = true) => {
+      if (!isPttPressedRef.current) return;
+      isPttPressedRef.current = false;
+      setIsPttPressed(false);
+      try {
+        await setLocalMicTransmit(false);
+        setIsMuted(true);
+        if (playChirp) AudioService.playTerminalBeep(950, 0.02); // Squelch out
+      } catch (err) {}
+    };
+
     const handleKeyDown = async (e) => {
-      if (e.code === pttKey && !isPttPressed && !e.repeat) {
-        // If typing inside an input or textarea, ignore unless explicitly configured
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.code === pttKey && !isPttPressedRef.current && !e.repeat) {
         const targetTag = e.target?.tagName?.toLowerCase();
         if (targetTag === 'input' || targetTag === 'textarea' || e.target?.isContentEditable) {
           return;
         }
 
+        isPttPressedRef.current = true;
         setIsPttPressed(true);
         try {
-          await roomRef.current.localParticipant.setMicrophoneEnabled(true);
+          await setLocalMicTransmit(true);
           setIsMuted(false);
           AudioService.playTerminalBeep(1550, 0.02); // Squelch in
-        } catch (err) {}
+        } catch (err) {
+          isPttPressedRef.current = false;
+          setIsPttPressed(false);
+        }
       }
     };
 
     const handleKeyUp = async (e) => {
-      if (e.code === pttKey && isPttPressed) {
-        setIsPttPressed(false);
-        try {
-          await roomRef.current.localParticipant.setMicrophoneEnabled(false);
-          setIsMuted(true);
-          AudioService.playTerminalBeep(950, 0.02); // Squelch out
-        } catch (err) {}
+      if (e.code === pttKey && isPttPressedRef.current) {
+        await releasePtt(true);
+      }
+    };
+
+    const handleWindowBlur = () => {
+      void releasePtt(false);
+    };
+
+    const handleVisibilityChange = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+        void releasePtt(false);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
+    window.addEventListener('blur', handleWindowBlur);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('keyup', handleKeyUp);
+      window.removeEventListener('blur', handleWindowBlur);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, [isConnected, isPushToTalk, pttKey, isPttPressed]);
+  }, [isConnected, isPushToTalk, pttKey, setLocalMicTransmit]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -336,6 +568,7 @@ export const VoiceChatProvider = ({ children }) => {
         roomRef.current.disconnect();
         roomRef.current = null;
       }
+      isConnectingRef.current = false;
       setActiveRoom(null);
       cleanupAudioElements();
     };
@@ -345,14 +578,28 @@ export const VoiceChatProvider = ({ children }) => {
     activeRoom,
     isConnected,
     isConnecting,
+    isReconnecting,
     currentRoomName,
     roomDisplayName,
     connectionError,
+    clearConnectionError,
+    canPlaybackAudio,
+    startAudioPlayback,
+    connectionQuality,
+    micUnavailable,
     isMuted,
     isDeafened,
     isSpeaking,
     activeSpeakers,
     participants,
+    participantVolumes,
+    audioInputDevices,
+    audioOutputDevices,
+    selectedMicId,
+    selectedSpeakerId,
+    refreshAudioDevices,
+    switchAudioInput,
+    switchAudioOutput,
     isPushToTalk,
     pttKey,
     isPttPressed,
@@ -368,14 +615,28 @@ export const VoiceChatProvider = ({ children }) => {
     activeRoom,
     isConnected,
     isConnecting,
+    isReconnecting,
     currentRoomName,
     roomDisplayName,
     connectionError,
+    clearConnectionError,
+    canPlaybackAudio,
+    startAudioPlayback,
+    connectionQuality,
+    micUnavailable,
     isMuted,
     isDeafened,
     isSpeaking,
     activeSpeakers,
     participants,
+    participantVolumes,
+    audioInputDevices,
+    audioOutputDevices,
+    selectedMicId,
+    selectedSpeakerId,
+    refreshAudioDevices,
+    switchAudioInput,
+    switchAudioOutput,
     isPushToTalk,
     pttKey,
     isPttPressed,

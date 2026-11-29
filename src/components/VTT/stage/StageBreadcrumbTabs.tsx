@@ -494,6 +494,18 @@ export const StageBreadcrumbTabs: React.FC<StageBreadcrumbTabsProps> = ({
                   onClick={() => {
                     AudioService.playTerminalBeep(1200, 0.03);
                     setIsProjectMenuOpen(false);
+                    VttEventBus.emit('open-chunk-studio');
+                  }}
+                  className="w-full text-left px-3.5 py-1.5 hover:bg-indigo-950/60 text-indigo-300 hover:text-indigo-200 flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Box size={13} className="text-indigo-400" />
+                  <span>Chunk Studio & Modular Builder</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    AudioService.playTerminalBeep(1200, 0.03);
+                    setIsProjectMenuOpen(false);
                     VttEventBus.emit('open-asset-studio');
                   }}
                   className="w-full text-left px-3.5 py-1.5 hover:bg-amber-950/60 text-amber-300 hover:text-amber-200 flex items-center gap-2 transition-colors cursor-pointer"

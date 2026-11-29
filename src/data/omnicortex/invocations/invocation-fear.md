@@ -30,8 +30,11 @@ keywords: >-
   fear, terror pulse, eldritch dread, nightmare panic, adrenaline paralysis,
   psychological horror, primal fear aura
 negative_keywords: 'unshakable courage, morale boost, fearless inspiration, peaceful calm'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # FEAR Invocation
 
 ## Description & Ritual Details

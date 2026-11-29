@@ -12,11 +12,11 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Humans/Aliens (Heavily Mutated)
 typical_archetypes:
-  - The Mutant Psychic
-  - The Beast-Brute
-  - The Infiltrator
-  - The Under-City Guide
-  - The Wasteland Warlord
+  - The Mystic
+  - The Muscle
+  - The Ghost
+  - The Pathfinder
+  - The Raider
 skill_package:
   - Survival (+5)
   - Stealth (+4)
@@ -51,6 +51,7 @@ recommended_species:
   - Changeling (Doppelganger Hybrid)
   - Chimera (Gen-E)
   - Thorn
+  - Eakren (Corrupted Aberration)
 recommended_origins:
   - Hostile
   - Industrial
@@ -65,7 +66,6 @@ keywords: >-
   scrap-solidarity
 negative_keywords: 'genetic-purity, pristine-palaces, high-society-snobbery, sterile-laboratories'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 13. MUTANT UNDERGROUND (+0 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

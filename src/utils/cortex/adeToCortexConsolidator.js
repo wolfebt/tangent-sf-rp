@@ -20,6 +20,7 @@ import {
   parseNumericLevel,
   parseOptionalFiniteNumber
 } from './cortexCollectionMaps.js';
+import { resolveCanonicalIdFromDisplay } from '../omnicortexDisplayResolvers.js';
 
 /**
  * Resolves the canonical OmniCortex collection key for an ADE element if it belongs to Cortex.
@@ -257,12 +258,35 @@ export function consolidateAdeElementToCortexPayload(element, options = {}) {
       else delete propPayload.damage;
     }
     if (fields.range !== undefined) {
-      if (fields.range) propPayload.range = fields.range;
+      if (fields.range) propPayload.range = resolveCanonicalIdFromDisplay(fields.range, 'range');
       else delete propPayload.range;
     }
     if (fields.location !== undefined) {
-      if (fields.location) propPayload.location = fields.location;
-      else delete propPayload.location;
+      const splitLocTokens = (raw) =>
+        String(raw || '')
+          .split(',')
+          .map((s) => resolveCanonicalIdFromDisplay(s, 'body_location'))
+          .filter(Boolean);
+
+      if (targetCollection === 'armoring' || Array.isArray(rawBase.body_locations)) {
+        const mappedIds = fields.location ? splitLocTokens(fields.location) : [];
+        propPayload.body_locations = mappedIds;
+        if (targetCollection !== 'armoring' || rawBase.location !== undefined) {
+          if (mappedIds.length > 0) propPayload.location = mappedIds.join(', ');
+          else delete propPayload.location;
+        }
+      } else if (fields.location) {
+        const mappedLoc = resolveCanonicalIdFromDisplay(fields.location, 'body_location');
+        propPayload.location = mappedLoc;
+        if (rawBase.body_location !== undefined) {
+          propPayload.body_location = mappedLoc;
+        }
+      } else {
+        delete propPayload.location;
+        if (rawBase.body_location !== undefined) {
+          delete propPayload.body_location;
+        }
+      }
     }
     if (apNum !== undefined) {
       propPayload.ap = apNum;
@@ -521,6 +545,20 @@ export function consolidateAdeElementToCortexPayload(element, options = {}) {
       return fallback ?? [];
     };
 
+    const toCanonicalListIfText = (val, fallback, catalogType) => {
+      if (val === '') return [];
+      if (Array.isArray(val)) {
+        return val.map((item) => resolveCanonicalIdFromDisplay(item, catalogType)).filter(Boolean);
+      }
+      if (typeof val === 'string' && val.trim()) {
+        return val.split(',').map((s) => resolveCanonicalIdFromDisplay(s, catalogType)).filter(Boolean);
+      }
+      return fallback ?? [];
+    };
+
+    const mappedRange = toCanonicalListIfText(fields.range, rawBase.range, 'range');
+    const mappedArea = toCanonicalListIfText(fields.area, rawBase.area, 'area');
+
     return {
       targetCollection,
       payload: {
@@ -539,8 +577,8 @@ export function consolidateAdeElementToCortexPayload(element, options = {}) {
         design_dc: designDcVal,
         cast_time: preferField(fields.cast_time, rawBase.cast_time, ''),
         duration: preferField(fields.duration, rawBase.duration, ''),
-        range: toListIfText(fields.range, rawBase.range),
-        area: toListIfText(fields.area, rawBase.area),
+        range: typeof rawBase.range === 'string' && mappedRange.length === 1 ? mappedRange[0] : mappedRange,
+        area: typeof rawBase.area === 'string' && mappedArea.length === 1 ? mappedArea[0] : mappedArea,
         target: toListIfText(fields.target, rawBase.target),
         effect: toListIfText(fields.effect, rawBase.effect),
         strainBacklash: preferField(fields.strainBacklash, rawBase.strainBacklash, ''),

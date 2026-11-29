@@ -15,9 +15,9 @@ recommended_origins:
   - Colony
   - Enlightened
 recommended_factions:
-  - Entari Combine (Constables)
-  - Ascendancy (Judges)
-  - Coalition
+  - The Entari Combine
+  - The Ascendancy
+  - Coalition of Independent Worlds
 essential_skills:
   - Athletics
   - Diplomacy
@@ -42,8 +42,19 @@ modifiers: []
 keywords: 'peacekeeper, visionary, idealist, leadership, charisma, tank, diplomat'
 negative_keywords: 'fragile, unarmored, timid, evasive-sniper, anti-social'
 cp_chassis: 80
+faction_subdivisions:
+  - Entari Combine (Constables)
+  - Ascendancy (Judges)
+recommended_species:
+  - Human (Base)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
+  - skill-silver-tongue
 ---
-
 # The Peacekeeper
 
 

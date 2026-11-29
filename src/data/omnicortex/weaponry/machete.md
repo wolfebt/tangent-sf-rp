@@ -4,7 +4,7 @@ name: Machete
 category: weaponry
 damage: 1d8
 range: '-'
-damage_type: Kinetic
+damage_type: damage-kinetic-slashing
 classification: Melee (Slashing)
 wielding: One-Handed
 costs:

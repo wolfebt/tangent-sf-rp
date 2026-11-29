@@ -39,10 +39,12 @@ armor_class: Heavyweight
 armor_type: Heavy Armor
 mobility_penalty: -2
 body_locations:
-  - Head
-  - Torso
-  - Arms
-  - Legs
+  - loc-head
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 craft_dc: 22
 design_dc: 22
 cost: 4457

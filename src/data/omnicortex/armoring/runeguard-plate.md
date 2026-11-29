@@ -9,10 +9,12 @@ dr: 25
 sp: 70
 durability: 70
 body_locations:
-  - Head
-  - Torso
-  - Arms
-  - Legs
+  - loc-head
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 coverage: Reinforced
 component_slots: 6
 sockets:

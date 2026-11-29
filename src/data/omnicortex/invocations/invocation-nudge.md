@@ -30,8 +30,11 @@ keywords: >-
   nudge, minor telekinesis, sleight of force, invisible push, small vector
   flick, subtle manipulation
 negative_keywords: 'massive explosion, crushing hydraulic weight, earth shattering'
+discipline_ids:
+  - metafocus-energy
+area: area-single-target
+range: range-close
 ---
-
 # NUDGE Invocation
 
 ## Description & Ritual Details

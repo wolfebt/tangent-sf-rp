@@ -15,9 +15,9 @@ recommended_origins:
   - Industrial
   - Research
 recommended_factions:
-  - Syndicate (Deckers)
-  - Mekan (Code-Weavers)
-  - Ascendancy
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Mekan Collective
+  - The Ascendancy
 essential_skills:
   - Knowledge (Technology)
   - Knowledge (Computers)
@@ -42,8 +42,20 @@ modifiers: []
 keywords: 'slicer, operative, artisan, adaptable, specialist, hacking, intel'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Deckers)
+  - Mekan (Code-Weavers)
+recommended_species:
+  - Human (Base)
+  - Android
+  - Cyberform Human
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - general-lightning-calculator
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Slicer
 
 

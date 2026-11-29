@@ -8,7 +8,7 @@ ammo: '20'
 description: >-
   Directed electrical sidearm discharging high-voltage arcs with selectable stun
   mode.
-damage_type: Voltic (Electrical)
+damage_type: damage-energy-voltic
 classification: Ranged (Energy)
 wielding: One-Handed
 costs:

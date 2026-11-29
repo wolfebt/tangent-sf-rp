@@ -22,7 +22,7 @@ bonus_skill_choices:
   - Stealth
   - Survival
   - Athletics
-  - Trickery
+  - Bluff
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -185,7 +185,6 @@ recommended_traits:
   - trait-alter-form-adv
   - trait-immortal
 ---
-
 # **1.03.Asi.Koban — Koban (Shifter Fey)**
 
 ## **Mechanical Summary Matrix**

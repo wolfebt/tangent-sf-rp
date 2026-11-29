@@ -3,7 +3,7 @@ id: species-kitin-syndess
 name: Syndess (Pilot Expression)
 title: Syndess (Kitin Pilot Expression / Multi-segmented Integration Strain)
 category: species
-parent_species: "Kitin (Genomatrix Collective)"
+parent_species: Kitin (Genomatrix Collective)
 type:
   - species_type-aberration
 size:
@@ -27,11 +27,12 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Pilot
-  - Engineering
-  - Tech
-  - Perception
-  - Combat
+  - Piloting
+  - Mechanic
+  - Technology
+  - Alertness
+  - Melee
+  - Ranged
   - Science
   - Attune
   - Stealth
@@ -165,7 +166,6 @@ recommended_traits:
   - trait-acute-senses
   - trait-adaptive-features
 ---
-
 # **1.03.Kitin.Syndess — Syndess (Synaptic Pilot Core Expression)**
 
 ## **Mechanical Summary Matrix**

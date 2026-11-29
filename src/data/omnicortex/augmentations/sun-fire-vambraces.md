@@ -2,9 +2,9 @@
 id: sun-fire-vambraces
 name: Sun-Fire Vambraces (Impyrium Relic Design)
 category: augmentations
-type: Meta-Augmentation (Offensive)
+type: aug_type-metaphysical
 subcategory: 'Metaphysical: Offensive & Weaponized Implants'
-location: Arms (Forearms)
+location: loc-left-arm
 tech_level: 4
 meta_level: 4
 craft_dc: 25
@@ -33,6 +33,10 @@ keywords: >-
   sun-fire vambraces (impyrium relic design), augmentation, meta-augmentation
   (offensive), tl-4
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Arms (Forearms)
+body_location: loc-left-arm
+augmentation_type_detail: Meta-Augmentation (Offensive)
+augmentation_type: aug_type-metaphysical
 ---
 Category: **Metaphysical: Offensive & Weaponized Implants**
 

@@ -19,6 +19,7 @@ recommended_factions:
   - The Ascendancy
   - Incorporated Planetary Syndication (The Syndicate)
   - Interstellar Diplomats Faction Template
+  - Impyrium Dominion
 recommended_origins:
   - Research
   - Enlightened
@@ -30,14 +31,16 @@ recommended_occupations:
   - Representative
   - Scout
 keywords: >-
-  mind probe, telepathy, mind probe, remote viewing, precognition, sensory
-  expansion, empathy scan, universal translation, cognitive recon, aura
-  detection
+  mind probe, telepathy, remote viewing, precognition, sensory expansion,
+  empathy scan, universal translation, cognitive recon, aura detection
 negative_keywords: >-
   mindless brute, crude demolition, blind aggression, anti-intellectual, loud
   bludgeoning
+discipline_ids:
+  - metafocus-mental
+area: area-single-target
+range: range-close
 ---
-
 # MIND PROBE Invocation
 
 ## Description & Ritual Details

@@ -19,7 +19,7 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
     negative_keywords: 'brute-force, heavy-armor, reckless, technophile-cybernetics, short-sighted'
   },
   'species-aeld-doppelganger': {
-    recommended_factions: ['The Alterian Enclave', 'The Syndicate', 'Criminal Faction Template'],
+    recommended_factions: ['The Alterian Enclave', 'Incorporated Planetary Syndication (The Syndicate)', 'Criminal Faction Template'],
     recommended_origins: ['Urban', 'Spacer', 'Colony'],
     recommended_occupations: ['Agent', 'Criminal', 'Scout', 'Entertainer'],
     keywords: 'shapechanger, mimicry, espionage, stealth, deceptive, adaptive, infiltrator, elusive',
@@ -33,7 +33,7 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
     negative_keywords: 'subterfuge, frail, cowardly, dishonorable, primitive'
   },
   'species-aeld-nocturne': {
-    recommended_factions: ['Kovian Tribunal', 'The Alterian Enclave', 'The Syndicate'],
+    recommended_factions: ['Kovian Tribunal', 'The Alterian Enclave', 'Incorporated Planetary Syndication (The Syndicate)'],
     recommended_origins: ['Hostile', 'Urban', 'Militaristic'],
     recommended_occupations: ['Agent', 'Soldier', 'Adept', 'Specialist'],
     keywords: 'umbral, shadow-magic, covert, lethal, discipline, stealth, night-vision, supremacist',
@@ -51,28 +51,28 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
   // 2. Asi / Fey Lineages (8 Species)
   // ==========================================
   'species-asi-ferren': {
-    recommended_factions: ['Elven Providence', 'Coalition of Independent Worlds', 'Environmental Faction Template'],
+    recommended_factions: ['Aeld Providence', 'Coalition of Independent Worlds', 'Environmental Faction Template'],
     recommended_origins: ['Agricultural', 'Hostile', 'Colony'],
     recommended_occupations: ['Scout', 'Entertainer', 'Drifter'],
     keywords: 'arboreal, nimble, climber, canopy, playful, tail-agility, wilderness, nature',
     negative_keywords: 'heavy-armor, industrial, cybernetics, polluter, sedentary'
   },
   'species-asi-fey-base': {
-    recommended_factions: ['Elven Providence', 'The Alterian Enclave', 'Supernatural Faction Template'],
+    recommended_factions: ['Aeld Providence', 'The Alterian Enclave', 'Supernatural Faction Template'],
     recommended_origins: ['Enlightened', 'Leisure', 'Hostile'],
     recommended_occupations: ['Adept', 'Entertainer', 'Drifter'],
     keywords: 'fey, immortal, glamour, illusions, flight, radiance, nature-magic, trickster',
     negative_keywords: 'cold-iron, heavy-machinery, industrial, blunt, scientific-rigor'
   },
   'species-asi-frellin': {
-    recommended_factions: ['The Entari Combine', 'Coalition of Independent Worlds', 'Elven Providence'],
+    recommended_factions: ['The Entari Combine', 'Coalition of Independent Worlds', 'Aeld Providence'],
     recommended_origins: ['Colony', 'Spacer', 'Enlightened'],
     recommended_occupations: ['Scout', 'Representative', 'Adept'],
     keywords: 'avian, feathered, telepathic, flight, messenger, wind-currents, sensory, tiny',
     negative_keywords: 'subterranean, heavy-armor, claustrophile, brute-force, slow'
   },
   'species-asi-koban': {
-    recommended_factions: ['Elven Providence', 'Coalition of Independent Worlds'],
+    recommended_factions: ['Aeld Providence', 'Coalition of Independent Worlds'],
     recommended_origins: ['Agricultural', 'Colony', 'Hostile'],
     recommended_occupations: ['Scout', 'Builder', 'Drifter'],
     keywords: 'shifter, camouflage, burrower, adaptable, nimble, wilderness, nature-communion',
@@ -86,14 +86,14 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
     negative_keywords: 'melee-combat, physical-strength, heavy-armor, primitive, mud'
   },
   'species-asi-tozen': {
-    recommended_factions: ['Elven Providence', 'Coalition of Independent Worlds'],
+    recommended_factions: ['Aeld Providence', 'Coalition of Independent Worlds'],
     recommended_origins: ['Agricultural', 'Colony', 'Enlightened'],
     recommended_occupations: ['Scout', 'Soldier', 'Scholar'],
     keywords: 'centauroid, fleet-footed, astronomy, archery, open-steppes, proud, nomadic',
     negative_keywords: 'indoor-confined, starship-ductwork, urbanite, cramped-cockpits'
   },
   'species-asi-whisper': {
-    recommended_factions: ['The Alterian Enclave', 'The Syndicate', 'Supernatural Faction Template'],
+    recommended_factions: ['The Alterian Enclave', 'Incorporated Planetary Syndication (The Syndicate)', 'Supernatural Faction Template'],
     recommended_origins: ['Enlightened', 'Urban', 'Spacer'],
     recommended_occupations: ['Agent', 'Adept', 'Scout'],
     keywords: 'ethereal, intangible, light-form, phantasmal, stealth, infiltration, soundless',
@@ -143,28 +143,28 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
   // 4. Engineered Humans / Gen-E (8 Species)
   // ==========================================
   'species-gene-aquatican': {
-    recommended_factions: ['The Syndicate', 'Corporate Faction Template', 'Coalition of Independent Worlds'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'Corporate Faction Template', 'Coalition of Independent Worlds'],
     recommended_origins: ['Aquatic', 'Research', 'Industrial'],
     recommended_occupations: ['Soldier', 'Specialist', 'Agent', 'Scout'],
     keywords: 'pelagic, gilled, deep-trench, aquatic-combat, pressure-hardened, underwater-sabotage',
     negative_keywords: 'dehydration, desert-wasteland, fire, clumsy-on-land'
   },
   'species-gene-base': {
-    recommended_factions: ['The Syndicate', 'The Ascendancy', 'Genetic Engineering Faction Template'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'The Ascendancy', 'Genetic Engineering Faction Template'],
     recommended_origins: ['Research', 'Urban', 'Colony'],
     recommended_occupations: ['Specialist', 'Citizen', 'Soldier', 'Representative'],
     keywords: 'transhuman, genetic-optimization, disease-immunity, clean-genome, adaptive, athletic',
     negative_keywords: 'primitive, bio-purist, degenerative-defects, superstition'
   },
   'species-gene-chimera': {
-    recommended_factions: ['The Syndicate', 'The Outworlds', 'Mercenary Faction Template'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'The Outworlds', 'Mercenary Faction Template'],
     recommended_origins: ['Research', 'Hostile', 'Colony'],
     recommended_occupations: ['Soldier', 'Scout', 'Drifter'],
     keywords: 'gene-spliced, animalistic-traits, thermal-vision, natural-weapons, hardy, predator-reflex',
     negative_keywords: 'high-society-diplomat, pureblood-supremacy, delicate'
   },
   'species-gene-davae': {
-    recommended_factions: ['The Syndicate', 'The Ascendancy', 'Sentient Intelligence Faction Template'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'The Ascendancy', 'Sentient Intelligence Faction Template'],
     recommended_origins: ['Research', 'Enlightened', 'Urban'],
     recommended_occupations: ['Scholar', 'Adept', 'Specialist'],
     keywords: 'hive-psion, neural-mesh, cranial-expansion, bio-computing, telepathic-network',
@@ -192,7 +192,7 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
     negative_keywords: 'manual-labor, dirty-wastelands, subservient, scavenger'
   },
   'species-gene-janissary': {
-    recommended_factions: ['The Syndicate', 'Corporate Faction Template', 'Mercenary Faction Template'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'Corporate Faction Template', 'Mercenary Faction Template'],
     recommended_origins: ['Research', 'Militaristic', 'Urban'],
     recommended_occupations: ['Soldier', 'Agent', 'Specialist'],
     keywords: 'cloned-enforcer, vat-grown, adrenal-boost, targeter-implant, tactical-discipline, obedience',
@@ -203,7 +203,7 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
   // 5. Humans: Core & Variants (17 Species)
   // ==========================================
   'species-human-aquarian': {
-    recommended_factions: ['The Syndicate', 'Coalition of Independent Worlds'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'Coalition of Independent Worlds'],
     recommended_origins: ['Aquatic', 'Colony'],
     recommended_occupations: ['Scout', 'Specialist', 'Citizen'],
     keywords: 'aquatic, hydro-thrusters, diving, coastal-settler, pelagic-life',
@@ -217,7 +217,7 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
     negative_keywords: 'fragile, luxury, delicate, light-gravity'
   },
   'species-human-base': {
-    recommended_factions: ['The Ascendancy', 'The Entari Combine', 'Coalition of Independent Worlds', 'The Syndicate', 'Impyrium Dominion'],
+    recommended_factions: ['The Ascendancy', 'The Entari Combine', 'Coalition of Independent Worlds', 'Incorporated Planetary Syndication (The Syndicate)', 'Impyrium Dominion'],
     recommended_origins: ['Colony', 'Urban', 'Spacer', 'Agricultural'],
     recommended_occupations: ['Citizen', 'Soldier', 'Merchant', 'Scholar', 'Scout'],
     keywords: 'adaptable, ubiquitous, ambitious, versatile, tenacious, core-lineage',
@@ -238,21 +238,21 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
     negative_keywords: 'heavy-combat, towering, brute-force'
   },
   'species-human-changeling': {
-    recommended_factions: ['The Syndicate', 'The Alterian Enclave', 'Criminal Faction Template'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'The Alterian Enclave', 'Criminal Faction Template'],
     recommended_origins: ['Urban', 'Colony'],
     recommended_occupations: ['Agent', 'Entertainer', 'Criminal'],
     keywords: 'hybrid-shifter, persona-mimic, social-chameleon, subtle, disguise',
     negative_keywords: 'obvious, honest, rigid, static-features'
   },
   'species-human-cyberform': {
-    recommended_factions: ['The Syndicate', 'Technological Faction Template'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'Technological Faction Template'],
     recommended_origins: ['Industrial', 'Urban', 'Research'],
     recommended_occupations: ['Specialist', 'Builder', 'Soldier'],
     keywords: 'cyborg, neural-socket, optic-hub, titanium-replacement, high-tech, nanite-repair',
     negative_keywords: 'nature-magic, emp-vulnerable, biological-purist, low-tech'
   },
   'species-human-danai': {
-    recommended_factions: ['The Ascendancy', 'The Syndicate'],
+    recommended_factions: ['The Ascendancy', 'Incorporated Planetary Syndication (The Syndicate)'],
     recommended_origins: ['Urban', 'Research', 'Colony'],
     recommended_occupations: ['Representative', 'Specialist', 'Scholar'],
     keywords: 'empathic-diplomat, bio-resonance, gentle-glow, mediator, hybrid-psion',
@@ -294,14 +294,14 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
     negative_keywords: 'aristocratic, delicate, indoor-sedentary'
   },
   'species-human-premian': {
-    recommended_factions: ['The Syndicate', 'Corporate Faction Template'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'Corporate Faction Template'],
     recommended_origins: ['Urban', 'Leisure'],
     recommended_occupations: ['Merchant', 'Representative', 'Citizen'],
     keywords: 'high-finance, silver-tongue, corporate-mogul, patron-patronage, boardroom',
     negative_keywords: 'wilderness-scavenger, destitute, hermit'
   },
   'species-human-rautha': {
-    recommended_factions: ['The Syndicate', 'Mercenary Faction Template'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'Mercenary Faction Template'],
     recommended_origins: ['Urban', 'Hostile', 'Militaristic'],
     recommended_occupations: ['Scout', 'Agent', 'Soldier'],
     keywords: 'feline-reflexes, parkour, urban-predator, stealth-recon, desert-hunter',
@@ -354,7 +354,7 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
     negative_keywords: 'treason, lone-wolf, stealth-disguise'
   },
   'species-kizin': {
-    recommended_factions: ['The Entari Combine', 'The Syndicate', 'Coalition of Independent Worlds'],
+    recommended_factions: ['The Entari Combine', 'Incorporated Planetary Syndication (The Syndicate)', 'Coalition of Independent Worlds'],
     recommended_origins: ['Urban', 'Colony', 'Research'],
     recommended_occupations: ['Agent', 'Scholar', 'Scout'],
     keywords: 'feline-intellect, forensic-investigator, stealth, deductive, agile, curious',
@@ -417,7 +417,7 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
     negative_keywords: 'heavy-infantry, slugthrower, terrifying'
   },
   'species-sefalin': {
-    recommended_factions: ['The Syndicate', 'The Entari Combine', 'Coalition of Independent Worlds'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'The Entari Combine', 'Coalition of Independent Worlds'],
     recommended_origins: ['Aquatic', 'Research', 'Industrial'],
     recommended_occupations: ['Scholar', 'Specialist', 'Builder'],
     keywords: 'cephalopod-humanoid, chromatophore-skin, multi-tentacle, trench-genius, bio-tech',
@@ -531,14 +531,14 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
   // 10. Synthetics (12 Species)
   // ==========================================
   'species-synthetic-android': {
-    recommended_factions: ['The Syndicate', 'Artificial Life Faction Template', 'The Ascendancy'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'Artificial Life Faction Template', 'The Ascendancy'],
     recommended_origins: ['Industrial', 'Urban', 'Research'],
     recommended_occupations: ['Specialist', 'Citizen', 'Soldier', 'Agent'],
     keywords: 'optronic-chassis, myomer-muscle, modular-hardware, tireless, emotion-neutral',
     negative_keywords: 'biological-disease, starvation, nature-magic'
   },
   'species-synthetic-biomechanical': {
-    recommended_factions: ['The Syndicate', 'Artificial Life Faction Template'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'Artificial Life Faction Template'],
     recommended_origins: ['Research', 'Industrial'],
     recommended_occupations: ['Specialist', 'Soldier', 'Builder'],
     keywords: 'cyber-organic, vat-muscle, titanium-endoskeleton, hybrid-vitality, organ-sleeve',
@@ -573,7 +573,7 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
     negative_keywords: 'organic-healing, nature-communion, biological-purism'
   },
   'species-synthetic-protocol': {
-    recommended_factions: ['Corporate Faction Template', 'The Syndicate', 'The Entari Combine'],
+    recommended_factions: ['Corporate Faction Template', 'Incorporated Planetary Syndication (The Syndicate)', 'The Entari Combine'],
     recommended_origins: ['Urban', 'Research'],
     recommended_occupations: ['Specialist', 'Citizen', 'Representative'],
     keywords: 'directive-processing, medical-protocol, administrative-bot, precision-servant, etiquette',
@@ -594,14 +594,14 @@ export const SPECIES_RECOMMENDATIONS_MAP = {
     negative_keywords: 'subservient-protocol, corporate-loyalty, factory-slave'
   },
   'species-synthetic-shell': {
-    recommended_factions: ['The Syndicate', 'The Ascendancy'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'The Ascendancy'],
     recommended_origins: ['Urban', 'Research', 'Leisure'],
     recommended_occupations: ['Specialist', 'Agent', 'Citizen'],
     keywords: 'cortical-stack, resleeve, transhuman-mind, digitized-consciousness, sleeve-swap',
     negative_keywords: 'permanent-death-fear, natural-aging, bio-purist'
   },
   'species-synthetic-skin': {
-    recommended_factions: ['The Syndicate', 'Corporate Faction Template'],
+    recommended_factions: ['Incorporated Planetary Syndication (The Syndicate)', 'Corporate Faction Template'],
     recommended_origins: ['Urban', 'Research'],
     recommended_occupations: ['Agent', 'Entertainer', 'Criminal'],
     keywords: 'synthetic-flesh, emotional-emulator, infiltrator-android, social-mimic, sleeper-unit',

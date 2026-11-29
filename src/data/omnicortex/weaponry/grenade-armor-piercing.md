@@ -7,7 +7,7 @@ classification: Ranged (Ballistic)
 wielding: One-Handed
 size: Tiny
 damage: 5d6 Force
-damage_type: Force
+damage_type: damage-kinetic-force
 range: 20ft (Thrown) / 100ft (Launched)
 ammo: '1'
 ammunition: '1'
@@ -45,7 +45,7 @@ description: >-
 mechanic: >-
   Damage: 5d6 Force (Force) | Range: 20ft (Thrown) / 100ft (Launched) | Ammo: 1
   | Special: Penetration 10 | Craft DC: 12 (279 Cr)
-keywords: 'grenade, armor piercing, weapon, grenade, force, tl-2'
+keywords: 'grenade, armor piercing, weapon, force, tl-2'
 negative_keywords: 'unarmed, grapple'
 ---
 Shaped-charge warhead or thrown grenade engineered to punch through heavy armor (Penetration 10).

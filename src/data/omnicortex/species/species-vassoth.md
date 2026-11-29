@@ -24,8 +24,9 @@ specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
   - Athletics
-  - Intimidation
-  - Combat
+  - Intimidate
+  - Melee
+  - Ranged
   - Attune
 inherent_features: []
 bonus_features: 0
@@ -140,7 +141,6 @@ recommended_traits:
   - trait-energy-resist
   - trait-exoskeleton-light
 ---
-
 # **1.03.Vassoth — Vassoth (Serpentauric Arcane Guardians)**
 
 ## **Mechanical Summary Matrix**

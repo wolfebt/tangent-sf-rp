@@ -6,7 +6,7 @@ damage: 4d8
 range: 750ft
 ammo: '60'
 description: Heavy infantry laser cannon designed for sustained anti-armor fire at 750ft.
-damage_type: Thermal (Pyro/Cryo)
+damage_type: damage-energy-pyro
 classification: Heavy (Energy)
 wielding: Two-Handed
 costs:

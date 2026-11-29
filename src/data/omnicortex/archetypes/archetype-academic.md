@@ -15,9 +15,9 @@ recommended_origins:
   - Enlightened
   - Urban
 recommended_factions:
-  - Ascendancy (Universities)
-  - Entari Combine (Colleges)
-  - Alterian Enclave
+  - The Ascendancy
+  - The Entari Combine
+  - The Alterian Enclave
 essential_skills:
   - Academics
   - Knowledge (Investigation)
@@ -44,8 +44,19 @@ modifiers: []
 keywords: 'academic, savant, rational, intellect, strategist, intelligence, utility'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Ascendancy (Universities)
+  - Entari Combine (Colleges)
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Academic
 
 

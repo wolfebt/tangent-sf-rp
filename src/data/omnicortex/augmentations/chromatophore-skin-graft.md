@@ -2,9 +2,9 @@
 id: chromatophore-skin-graft
 name: Chromatophore Skin Graft
 category: augmentations
-type: Bioware (Graft)
+type: aug_type-bioware
 subcategory: 'Biological: Utility & Sensory'
-location: Full Body Skin
+location: loc-systemic
 tech_level: 4
 meta_level: 0
 craft_dc: 15
@@ -30,6 +30,10 @@ mechanic: >-
   TL 4, CR 15 (640 Cr).
 keywords: 'chromatophore skin graft, augmentation, bioware (graft), tl-4'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Full Body Skin
+body_location: loc-systemic
+augmentation_type_detail: Bioware (Graft)
+augmentation_type: aug_type-bioware
 ---
 Category: **Biological: Utility & Sensory**
 

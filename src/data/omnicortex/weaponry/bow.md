@@ -4,7 +4,7 @@ name: Bow
 category: weaponry
 damage: 1d8
 range: 50ft
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Ranged (Ballistic)
 wielding: Two-Handed
 costs:

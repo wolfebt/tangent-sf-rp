@@ -5,7 +5,7 @@ category: weaponry
 damage: 2d8
 range: '-'
 description: Massive two-handed war blade requiring Strength 2.
-damage_type: Kinetic
+damage_type: damage-kinetic-slashing
 classification: Melee (Slashing)
 wielding: Two-Handed
 costs:

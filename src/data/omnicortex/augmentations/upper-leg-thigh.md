@@ -2,7 +2,7 @@
 id: upper-leg-thigh
 name: Upper Leg (Thigh)
 category: augmentations
-location: "Legs / Feet"
+location: loc-left-leg
 nodes: 20
 cost: 4457
 durability: '20'
@@ -10,7 +10,7 @@ design_dc: 22
 craft_dc: 22
 description: "**Nodes:** 20\r\n**Sockets:** 4\\\\"
 stigma: None
-type: Prosthetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -37,6 +37,10 @@ meta_level: 0
 stage: Negligible
 keywords: 'upper leg (thigh), augmentation, prosthetic, negligible, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Legs / Feet
+body_location: loc-left-leg
+augmentation_type_detail: Prosthetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **4.1 Synth Limbs & Structural Integrity (TL 3\)**
 

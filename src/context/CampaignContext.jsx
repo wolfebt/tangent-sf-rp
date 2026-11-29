@@ -1839,6 +1839,17 @@ export const StoryProvider = ({ children }) => {
     setActiveMapId(newMap.id);
   };
 
+  const stripStageManagedFromMapPatch = (patch) => {
+    if (!patch || typeof patch !== 'object') return patch;
+    const next = { ...patch };
+    for (const key of ['tokens', 'objects', 'waypoints', 'regions', 'spawns']) {
+      if (Array.isArray(next[key])) {
+        next[key] = next[key].filter((item) => !item?.stageManaged);
+      }
+    }
+    return next;
+  };
+
   const updateMap = (id, updates) => {
     if (isStoryReadOnly) return; // Guard: prevent mutation of read-only stories
     const nowIso = new Date().toISOString();
@@ -1847,16 +1858,17 @@ export const StoryProvider = ({ children }) => {
       const found = existingMaps.some(m => m.id === id);
       if (!found && updates && typeof updates === 'object') {
         const seedFromCatalog = mapsCatalogRef?.current?.find(m => m.id === id) || {};
+        const sanitizedUpdates = stripStageManagedFromMapPatch(updates);
         return {
           ...prev,
-          maps: [...existingMaps, { ...seedFromCatalog, ...updates, id, updatedAt: nowIso }]
+          maps: [...existingMaps, { ...seedFromCatalog, ...sanitizedUpdates, id, updatedAt: nowIso }]
         };
       }
       return {
         ...prev,
         maps: existingMaps.map(m => {
           if (m.id !== id) return m;
-          const resolved = typeof updates === 'function' ? updates(m) : updates;
+          const resolved = stripStageManagedFromMapPatch(typeof updates === 'function' ? updates(m) : updates);
           return {
             ...m,
             ...(resolved || {}),
@@ -1872,12 +1884,12 @@ export const StoryProvider = ({ children }) => {
       if (idx === -1) {
         const seedFromProject = universeStateRef.current?.maps?.find(m => m.id === id);
         if (!seedFromProject) return list;
-        const resolved = typeof updates === 'function' ? updates(seedFromProject) : updates;
+        const resolved = stripStageManagedFromMapPatch(typeof updates === 'function' ? updates(seedFromProject) : updates);
         updatedList = [...list, { ...seedFromProject, ...(resolved || {}), id, updatedAt: nowIso }];
       } else {
         updatedList = list.map(m => {
           if (m.id !== id) return m;
-          const resolved = typeof updates === 'function' ? updates(m) : updates;
+          const resolved = stripStageManagedFromMapPatch(typeof updates === 'function' ? updates(m) : updates);
           return {
             ...m,
             ...(resolved || {}),

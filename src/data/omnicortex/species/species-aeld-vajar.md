@@ -3,7 +3,7 @@ id: species-aeld-vajar
 name: Vajar (Wilder)
 title: Vajar (Wilder Aeld)
 category: species
-parent_species: "Aeld (Elven Bloodlines)"
+parent_species: Aeld (Elven Bloodlines)
 type:
   - species_type-humanoid
 size:
@@ -21,9 +21,9 @@ bonus_skills: 10
 bonus_skill_choices:
   - Survival
   - Athletics
-  - Perception
-  - Animal Handling
-  - Attune (Nature)
+  - Alertness
+  - Handler
+  - Attune
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -153,6 +153,8 @@ recommended_factions:
   - Vajar Tribes
   - The Alterian Enclave
   - Coalition of Independent Worlds
+  - Aeld Providence
+  - Draconian Order
 recommended_origins:
   - Hostile
   - Agricultural
@@ -174,7 +176,6 @@ recommended_traits:
   - trait-regeneration
   - trait-bonded-terrain
 ---
-
 # **1.03.Aeld.Vajar — Vajar (Wilder Aeld)**
 
 ## **Mechanical Summary Matrix**

@@ -15,8 +15,8 @@ recommended_origins:
   - Agricultural
   - Hostile
 recommended_factions:
-  - Outworlds
-  - Coalition
+  - The Outworlds
+  - Coalition of Independent Worlds
 essential_skills:
   - Vocation (Laborer)
   - Knowledge (Survival)
@@ -41,8 +41,14 @@ modifiers: []
 keywords: 'settler, sentinel, defender, stability, order, builder, survivor'
 negative_keywords: 'chaotic-anarchist, unreliable, reckless-gambler'
 cp_chassis: 80
+recommended_species:
+  - Human (Base)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Settler
 
 

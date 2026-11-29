@@ -17,6 +17,7 @@ recommended_factions:
   - The Alterian Enclave
   - The Ascendancy
   - Technological Faction Template
+  - Impyrium Dominion
 recommended_origins:
   - Enlightened
   - Research
@@ -30,8 +31,11 @@ keywords: >-
   telekinesis, psychokinesis, mass levitation, remote manipulation, telekinetic
   flight, object hurling, kinetic grasp
 negative_keywords: 'physical manual labor, rope and pulley, heavy lifting harness'
+discipline_ids:
+  - metafocus-energy
+area: area-single-target
+range: range-medium
 ---
-
 # TELEKINESIS Invocation
 
 ## Description & Ritual Details

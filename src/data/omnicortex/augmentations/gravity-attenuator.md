@@ -2,14 +2,14 @@
 id: gravity-attenuator
 name: Gravity Attenuator
 category: augmentations
-location: "Arms / Hands"
+location: loc-left-arm
 nodes: 3
 cost: 10240
 design_dc: 25
 craft_dc: 25
 description: 'Changes ground plane, Climb +20, Jump +10.'
 stigma: None
-type: Esoteric
+type: aug_type-metaphysical
 costs:
   cp: 1
   bp: 1
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Standard
 keywords: 'gravity attenuator, augmentation, esoteric, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Arms / Hands
+body_location: loc-left-arm
+augmentation_type_detail: Esoteric
+augmentation_type: aug_type-metaphysical
 ---
 Category: **9\. TL5 Advanced Augmentations**
 

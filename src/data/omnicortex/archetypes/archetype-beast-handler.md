@@ -15,9 +15,9 @@ recommended_origins:
   - Hostile
   - Colony
 recommended_factions:
-  - Auluran (Graa Handlers)
-  - Outworlds (Wranglers)
-  - Coalition
+  - Auluran Clans
+  - The Outworlds
+  - Coalition of Independent Worlds
 essential_skills:
   - Vocation (Handler)
   - Knowledge (Survival)
@@ -46,8 +46,21 @@ modifiers: []
 keywords: 'beast-handler, sentinel, defender, stability, order, pet master, utility'
 negative_keywords: 'chaotic-anarchist, unreliable, reckless-gambler'
 cp_chassis: 80
+faction_subdivisions:
+  - Auluran (Graa Handlers)
+  - Outworlds (Wranglers)
+recommended_species:
+  - Human (Base)
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - skill-animal-affinity
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
 ---
-
 # The Beast-Handler
 
 

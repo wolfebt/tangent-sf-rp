@@ -13,10 +13,10 @@ wealth_modifier: '0'
 prominent_species: Variable
 typical_archetypes:
   - The Mystic
-  - The Pilgrim
+  - The Ascetic
   - The Oracle
-  - The Temple Guardian
-  - The Chaplain
+  - The Protector
+  - The Priest
 skill_package:
   - Discipline (+5)
   - History (+4)
@@ -75,7 +75,6 @@ keywords: >-
   solar-devotion
 negative_keywords: 'nihilism, atheistic-materialism, purely-secular, short-term-greed'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 22. SPACE RELIGION — LUMINISM (+2 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

@@ -117,11 +117,47 @@ export function useStageMultiplayerBridge({
     const doc = sync.getDocument();
     const tokensMap = doc.getMap('tactical_tokens');
     const store = useEngineStore.getState();
+    const tokenPosBatch: Array<{ id: string; x: number; y: number; z?: number }> = [];
     tokensMap.forEach((pos: any, tokId: string) => {
       if (pos && typeof pos.x === 'number' && typeof pos.y === 'number') {
-        store.updatePosition(tokId, pos.x, pos.y, pos.z || 0);
+        tokenPosBatch.push({ id: tokId, x: pos.x, y: pos.y, z: pos.z || 0 });
       }
     });
+    if (tokenPosBatch.length > 0) {
+      if (typeof store.updatePositionsBatch === 'function') {
+        store.updatePositionsBatch(tokenPosBatch);
+      } else {
+        tokenPosBatch.forEach((u) => store.updatePosition(u.id, u.x, u.y, u.z));
+      }
+    }
+    const doorsMap = doc.getMap('doors');
+    const doorUpdates: Array<{ doorId: string; isOpen: boolean }> = [];
+    const doorDataById = new Map<string, any>();
+    doorsMap.forEach((d: any, wallId: string) => {
+      if (d && wallId) {
+        doorUpdates.push({ doorId: wallId, isOpen: Boolean(d.isOpen) });
+        doorDataById.set(wallId, d);
+      }
+    });
+    if (doorUpdates.length > 0) {
+      if (setLocalWalls) {
+        setLocalWalls((prev) =>
+          prev.map((w) => {
+            const d = doorDataById.get(w.id);
+            if (!d) return w;
+            return {
+              ...w,
+              isOpen: Boolean(d.isOpen),
+              ...(d.doorState !== undefined ? { doorState: d.doorState } : {}),
+              ...(d.breachHp !== undefined ? { breachHp: d.breachHp } : {})
+            } as WallSegment;
+          })
+        );
+      }
+      if (bvhBuilderRef?.current) {
+        bvhBuilderRef.current.setDoorStatesBatch(doorUpdates);
+      }
+    }
     const vitalsMap = doc.getMap('token_vitals');
     vitalsMap.forEach((v: any, tokId: string) => {
       if (!v) return;

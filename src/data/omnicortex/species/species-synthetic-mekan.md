@@ -3,7 +3,7 @@ id: species-synthetic-mekan
 name: Mekan (Assimilation Unit)
 title: Mekan (Technopathic Assimilator)
 category: species
-parent_species: "Synthetics (Artificial Lifeforms)"
+parent_species: Synthetics (Artificial Lifeforms)
 type:
   - species_type-synthetic
 size:
@@ -24,9 +24,9 @@ specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
   - Technology
-  - Engineering
-  - Hacking
-  - Discipline
+  - Mechanic
+  - Computers
+  - Metaphysics
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -178,6 +178,7 @@ recommended_occupations:
   - Builder
   - Specialist
   - Adept
+  - Merchant
 keywords: >-
   nanite-assimilation, technopathy, modular-adaptation, machine-will,
   hyper-structure
@@ -196,7 +197,6 @@ recommended_traits:
   - trait-flight
   - trait-bodyform-sizing
 ---
-
 # **1.03.Synthetics.Mekan — Mekan (Psychic-Elemental Machine Consensus)**
 
 ## **Mechanical Summary Matrix**

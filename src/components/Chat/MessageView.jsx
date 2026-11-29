@@ -84,7 +84,11 @@ export const MessageView = ({
     speakingMode,
     replyingToMessage,
     setReplyingToMessage,
-    toggleMessageReaction
+    toggleMessageReaction,
+    getChannelDisplayName,
+    hasMoreMessages,
+    loadingOlderMessages,
+    loadOlderMessages
   } = useChat();
   const { 
     isConnected: isVoiceConnected, 
@@ -735,7 +739,7 @@ export const MessageView = ({
               <div className="min-w-0 flex items-center gap-2 flex-1">
                 <h3 className="text-xs sm:text-sm font-bold font-mono text-slate-100 flex items-center gap-1.5 truncate shrink-0">
                   <span className="truncate max-w-[160px] sm:max-w-[240px]">
-                    {activeChannel.displayName || `#${activeChannel.name}`}
+                    {getChannelDisplayName ? getChannelDisplayName(activeChannel) : (activeChannel.displayName || `#${activeChannel.name}`)}
                   </span>
                   {activeChannel.isPublic === false && (
                     <Lock size={11} className="text-amber-400 shrink-0" title="Private Encrypted Frequency" />
@@ -970,6 +974,19 @@ export const MessageView = ({
           ref={containerRef} 
           className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2 select-text no-scrollbar bg-gradient-to-b from-[#080c14] to-[#0a0f1a]"
         >
+          {hasMoreMessages && loadOlderMessages && (
+            <div className="flex justify-center pb-2">
+              <button
+                type="button"
+                disabled={loadingOlderMessages}
+                onClick={() => loadOlderMessages()}
+                className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10.5px] font-mono font-bold text-cyan-300 transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {loadingOlderMessages ? 'LOADING ARCHIVE...' : 'LOAD EARLIER TRANSMISSIONS'}
+              </button>
+            </div>
+          )}
+
           {loading && (
             <div className="py-12 flex items-center justify-center text-cyan-400 font-mono text-xs gap-2">
               <div className="w-4 h-4 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
@@ -1021,7 +1038,17 @@ export const MessageView = ({
               : 'border-l-4 border-l-slate-700 bg-slate-900/30';
 
             const reactionEntries = msg.reactions && typeof msg.reactions === 'object'
-              ? Object.entries(msg.reactions).filter(([, data]) => Array.isArray(data?.uids) && data.uids.length > 0)
+              ? Object.entries(msg.reactions)
+                  .map(([emoji, raw]) => {
+                    if (Array.isArray(raw)) {
+                      return [emoji, { uids: raw, handles: [] }];
+                    }
+                    if (raw && Array.isArray(raw.uids)) {
+                      return [emoji, raw];
+                    }
+                    return null;
+                  })
+                  .filter((entry) => entry && entry[1].uids.length > 0)
               : [];
 
             return (

@@ -36,8 +36,11 @@ keywords: >-
 negative_keywords: >-
   anchored bunker, heavy sedentary, slow trench warfare, crude ballistics,
   terrestrial confinement
+discipline_ids:
+  - metafocus-dimension
+area: area-single-target
+range: range-close
 ---
-
 # VANISH OBJECTS Invocation
 
 ## Description & Ritual Details

@@ -16,6 +16,7 @@ import {
   Users
 } from 'lucide-react';
 import { DEFAULT_SPECIES } from '../../data/speciesData.js';
+import { resolveFeatureDisplayName } from '../../utils/omnicortexDisplayResolvers.js';
 
 /**
  * Normalizes input list into an array of clean string labels.
@@ -97,10 +98,14 @@ export const SpeciesArchitectGuidance = ({
   }, [rawRecOccupations, canonicalSeed]);
 
   const rawRecSkills = normalizeList(formData.recommended_skills);
+  const rawBonusSkillChoices = normalizeList(formData.bonus_skill_choices);
   const recommendedSkills = useMemo(() => {
     if (rawRecSkills.length > 0) return rawRecSkills;
-    return normalizeList(canonicalSeed?.recommended_skills);
-  }, [rawRecSkills, canonicalSeed]);
+    if (rawBonusSkillChoices.length > 0) return rawBonusSkillChoices;
+    const seedRec = normalizeList(canonicalSeed?.recommended_skills);
+    if (seedRec.length > 0) return seedRec;
+    return normalizeList(canonicalSeed?.bonus_skill_choices);
+  }, [rawRecSkills, rawBonusSkillChoices, canonicalSeed]);
 
   const rawRecFeatures = normalizeList(formData.recommended_features);
   const recommendedFeatures = useMemo(() => {
@@ -572,24 +577,28 @@ export const SpeciesArchitectGuidance = ({
               {recommendedFeatures.length === 0 ? (
                 <span className="text-[11px] text-slate-500 italic font-mono py-0.5">None specified</span>
               ) : (
-                recommendedFeatures.map(feat => (
-                  <span
-                    key={feat}
-                    className="px-2 py-0.5 rounded-lg bg-violet-950/60 border border-violet-500/30 text-violet-200 text-[10px] font-mono flex items-center gap-1 shadow-sm"
-                  >
-                    <span>{feat}</span>
-                    {isEditMode && (
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveFeature(feat)}
-                        className="text-slate-400 hover:text-red-400 transition-colors cursor-pointer"
-                        title={`Remove ${feat}`}
-                      >
-                        <X size={10} />
-                      </button>
-                    )}
-                  </span>
-                ))
+                recommendedFeatures.map(feat => {
+                  const displayLabel = resolveFeatureDisplayName(feat, dbData?.features);
+                  return (
+                    <span
+                      key={feat}
+                      className="px-2 py-0.5 rounded-lg bg-violet-950/60 border border-violet-500/30 text-violet-200 text-[10px] font-mono flex items-center gap-1 shadow-sm"
+                      title={displayLabel !== feat ? `Canonical ID: ${feat}` : feat}
+                    >
+                      <span>{displayLabel}</span>
+                      {isEditMode && (
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveFeature(feat)}
+                          className="text-slate-400 hover:text-red-400 transition-colors cursor-pointer"
+                          title={`Remove ${displayLabel}`}
+                        >
+                          <X size={10} />
+                        </button>
+                      )}
+                    </span>
+                  );
+                })
               )}
             </div>
           </div>

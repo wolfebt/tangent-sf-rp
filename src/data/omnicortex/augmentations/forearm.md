@@ -2,7 +2,7 @@
 id: forearm
 name: Forearm
 category: augmentations
-location: "Arms / Hands"
+location: loc-left-arm
 nodes: 10
 cost: 2560
 durability: '10'
@@ -10,7 +10,7 @@ design_dc: 20
 craft_dc: 20
 description: "**Nodes:** 10\r\n**Sockets:** 2\\"
 stigma: None
-type: Prosthetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -37,6 +37,10 @@ meta_level: 0
 stage: Negligible
 keywords: 'forearm, augmentation, prosthetic, negligible, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Arms / Hands
+body_location: loc-left-arm
+augmentation_type_detail: Prosthetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **4.1 Synth Limbs & Structural Integrity (TL 3\)**
 

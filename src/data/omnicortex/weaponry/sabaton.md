@@ -5,7 +5,7 @@ category: weaponry
 damage: 2d4
 range: '-'
 description: Heavy plated combat boots reinforcing kick attacks.
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 classification: Melee (Blunt)
 wielding: One-Handed
 costs:

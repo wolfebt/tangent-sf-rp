@@ -166,14 +166,23 @@ export class VttMultiplayerSyncService {
     // 5. Observe tactical token positions
     const tokenObserver = (event: Y.YMapEvent<any>, transaction: Y.Transaction) => {
       if (transaction.origin !== 'network') return;
+      const posBatch: Array<{ id: string; x: number; y: number; z?: number }> = [];
       event.changes.keys.forEach((change, key) => {
         if (change.action === 'add' || change.action === 'update') {
           const data = this.tacticalTokensMap.get(key);
           if (data && typeof data.x === 'number' && typeof data.y === 'number') {
-            useEngineStore.getState().updatePosition(key, data.x, data.y, data.z || 0);
+            posBatch.push({ id: key, x: data.x, y: data.y, z: data.z || 0 });
           }
         }
       });
+      if (posBatch.length > 0) {
+        const store = useEngineStore.getState();
+        if (typeof store.updatePositionsBatch === 'function') {
+          store.updatePositionsBatch(posBatch);
+        } else {
+          posBatch.forEach((u) => store.updatePosition(u.id, u.x, u.y, u.z));
+        }
+      }
     };
     this.tacticalTokensMap.observe(tokenObserver);
     this.unsubscribers.push(() => this.tacticalTokensMap.unobserve(tokenObserver));

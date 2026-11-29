@@ -2,9 +2,9 @@
 id: sub-dermal-chitin-plating
 name: Sub-Dermal Chitin Plating
 category: augmentations
-type: Bioware (Genetic)
+type: aug_type-bioware
 subcategory: 'Biological: Defense & Survivability'
-location: Torso / Full Body
+location: loc-systemic
 tech_level: 4
 meta_level: 0
 craft_dc: 20
@@ -30,6 +30,10 @@ mechanic: >-
   stack with worn armor). 20 Nodes, TL 4, CR 20 (2,560 Cr).
 keywords: 'sub-dermal chitin plating, augmentation, bioware (genetic), tl-4'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Torso / Full Body
+body_location: loc-systemic
+augmentation_type_detail: Bioware (Genetic)
+augmentation_type: aug_type-bioware
 ---
 Category: **Biological: Defense & Survivability**
 

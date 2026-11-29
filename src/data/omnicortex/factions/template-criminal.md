@@ -12,16 +12,14 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Highly diverse
 typical_archetypes:
-  - The Crime Boss
-  - The Con Artist
-  - The Enforcer
+  - The Kingpin
+  - The Grifter
+  - The Muscle
   - The Smuggler
   - The Slicer
-  - The Fence
-  - The Hitman
-  - The Getaway Driver
-  - The Extortionist
-  - The Bouncer
+  - The Broker
+  - The Silent Blade
+  - The Racer
 skill_package:
   - Streetwise (+5)
   - Intimidate (+4)
@@ -52,6 +50,12 @@ recommended_species:
   - Scrap (Junkframe Synthetic)
   - Kizin
   - Premian Human
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Maantene (Recon Expression)
+  - Rakne (Infiltration Expression)
+  - Riezen (Divergent Swarm)
+  - Vassoth
 recommended_origins:
   - Urban
   - Industrial
@@ -68,7 +72,6 @@ negative_keywords: >-
   lawful-governance, regulatory-compliance, transparent-audit,
   altruistic-charity
 ---
-
 # 1.04. ARCHETYPAL FACTION: 04. CRIMINAL CARTEL (+2 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

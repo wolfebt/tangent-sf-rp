@@ -15,12 +15,12 @@ society_skills:
   - Alertness
   - Tactics
 archetypes:
-  - Shock Trooper
-  - Sharpshooter
-  - Combat Medic
-  - Tactician
-  - Military Engineer
-  - Military Intelligence Officer
+  - The Shock Trooper
+  - The Quick-draw
+  - The Field Medic
+  - The Tactician
+  - The Armorer
+  - The Operative
 traits:
   - trait-combat-trained
   - trait-disciplined
@@ -42,6 +42,15 @@ recommended_species:
   - Qeric
   - Weti
   - Sentient Machine (Free Droid)
+  - Kovian
+  - Digon (Gen-E)
+  - Impyrium Psion (Gen-E)
+  - Draconic Human
+  - Kannid
+  - Orll
+  - Praeti
+  - Golem (Arcane Construct)
+  - Vassoth
 recommended_factions:
   - Military Faction Template
   - Impyrium Dominion
@@ -49,6 +58,8 @@ recommended_factions:
   - Mercenary Faction Template
   - Radiant Impyrium
   - Cosmic Justice Faction Template
+  - Draconian Order
+  - Genetic Engineering Faction Template
 recommended_occupations:
   - Soldier
   - Specialist
@@ -73,8 +84,12 @@ costs:
   cp: 0
   bp: 0
 modifiers: []
+recommended_features:
+  - combat-combat-expertise
+  - combat-defensive-combat-training
+  - general-tough
+  - ability-iron-will
 ---
-
 # 1.05.08. ORIGIN: MILITARISTIC (+0 WS)
 
 * **Executive Summary:** Fortress worlds, fleet academies, and martial bastions where every citizen is drilled from youth in the art of war (Aurelia, Draconis).

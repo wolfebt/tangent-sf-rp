@@ -9,17 +9,15 @@ professional_skills:
   - Awareness
   - Stealth and one Knowledge or Vocation
 archetypes:
-  - Smuggler
-  - Fixer
-  - Assassin
-  - Forger
-  - Crime Boss
-  - Tech Thief
-  - Saboteur
-  - Information Broker
-  - Arms Dealer
-  - Slaver
-  - Hacker
+  - The Smuggler
+  - The Broker
+  - The Silent Blade
+  - The Grifter
+  - The Kingpin
+  - The Saboteur
+  - The Munitions Magnate
+  - The Raider
+  - The Decker
 traits:
   - trait-aggressiveness
   - trait-b-e
@@ -57,6 +55,7 @@ recommended_species:
   - B’Dren Human
   - Human (Base)
   - Skin (Infiltrator Synthetic)
+  - Brae Human
 recommended_factions:
   - Criminal Faction Template
   - Space Pirate Faction Template
@@ -64,6 +63,11 @@ recommended_factions:
   - The Outworlds
   - Kovian Tribunal
   - Rebel Faction Template
+  - Coalition of Independent Worlds
+  - The Silvermoon Vanguard
+  - Cosmic Horror Faction Template
+  - Mutant Faction Template
+  - Post-apocalyptic Faction Template
 recommended_origins:
   - Urban
   - Hostile
@@ -80,8 +84,10 @@ negative_keywords: >-
   royal-chivalry
 base_ws: 4
 economic_context: Underworld liquidity & black-market fencing
+recommended_features:
+  - Skill Features
+  - Connected
 ---
-
 # 1.06.05. OCCUPATION: CRIMINAL (BASE WS 4)
 
 * **Operational Focus:** Underworld Enterprise — Heists, Smuggling, Slicing, Assassination, and Black-Market Syndicates.

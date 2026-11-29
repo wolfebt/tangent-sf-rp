@@ -15,9 +15,9 @@ recommended_origins:
   - Militaristic
   - Colony
 recommended_factions:
-  - Coalition (Rebels)
-  - Syndicate (Demolitions)
-  - Impyrium
+  - Coalition of Independent Worlds
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Impyrium Dominion
 essential_skills:
   - Knowledge (Technology)
   - Knowledge (Tactics)
@@ -46,8 +46,20 @@ keywords: >-
   demolition
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Coalition (Rebels)
+  - Syndicate (Demolitions)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
 ---
-
 # The Combat-Saboteur
 
 

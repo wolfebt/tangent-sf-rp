@@ -32,8 +32,11 @@ keywords: >-
 negative_keywords: >-
   amputation, permanent necrosis, irreversible decay, cybernetic limb
   replacement
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # REGENERATE Invocation
 
 ## Description & Ritual Details

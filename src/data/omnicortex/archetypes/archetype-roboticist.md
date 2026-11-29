@@ -8,16 +8,16 @@ core_concept: Crafter / Minion Master / Tech
 primary_attribute: Intellect
 secondary_attribute: Agility
 recommended_occupations:
-  - Engineer
+  - Builder
   - Scholar
 recommended_origins:
   - Research
   - Industrial
   - Urban
 recommended_factions:
-  - Mekan (Self-Study)
-  - Syndicate (Drone Works)
-  - Ascendancy
+  - The Mekan Collective
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Ascendancy
 essential_skills:
   - Knowledge (Technology)
   - Vocation (Engineer)
@@ -41,8 +41,20 @@ modifiers: []
 keywords: 'roboticist, savant, rational, intellect, strategist, crafter, minion master'
 negative_keywords: 'fragile, unarmored, timid, evasive-sniper, mindless-brute'
 cp_chassis: 80
+faction_subdivisions:
+  - Mekan (Self-Study)
+  - Syndicate (Drone Works)
+recommended_species:
+  - Human (Base)
+  - Android
+  - Cyberform Human
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - general-lightning-calculator
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Roboticist
 
 

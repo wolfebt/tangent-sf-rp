@@ -149,6 +149,7 @@ recommended_factions:
   - Aeld Providence
   - Coalition of Independent Worlds
   - Environmental Faction Template
+  - Vajar Tribes
 recommended_origins:
   - Agricultural
   - Hostile
@@ -172,7 +173,6 @@ recommended_traits:
   - trait-immortal
   - trait-obfuscate
 ---
-
 # **1.03.Asi.Ferren — Ferren (Arboreal Sciurine Asi)**
 
 ## **Mechanical Summary Matrix**

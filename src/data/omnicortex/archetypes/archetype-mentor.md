@@ -15,9 +15,9 @@ recommended_origins:
   - Urban
   - Enlightened
 recommended_factions:
-  - Ascendancy (Academics)
-  - Impyrium (Masters)
-  - Entari Combine
+  - The Ascendancy
+  - Impyrium Dominion
+  - The Entari Combine
 essential_skills:
   - Diplomacy
   - Knowledge (Academics)
@@ -44,8 +44,19 @@ modifiers: []
 keywords: 'mentor, visionary, idealist, leadership, charisma, buffer, support'
 negative_keywords: 'mindless-brute, reckless, illiterate, anti-social, mute'
 cp_chassis: 80
+faction_subdivisions:
+  - Ascendancy (Academics)
+  - Impyrium (Masters)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Mentor
 
 

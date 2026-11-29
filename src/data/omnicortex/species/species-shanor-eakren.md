@@ -3,7 +3,7 @@ id: species-shanor-eakren
 name: Eakren (Corrupted Aberration)
 title: Eakren (Void-Warped Mutant)
 category: species
-parent_species: "Sha'Nor (Void Lineages)"
+parent_species: Sha'Nor (Void Lineages)
 type:
   - species_type-aberration
 size:
@@ -19,9 +19,10 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
-  - Combat
+  - Melee
+  - Ranged
   - Survival
-  - Intimidation
+  - Intimidate
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -92,6 +93,7 @@ species_traits: *ref_0
 recommended_factions:
   - The Outworlds
   - Mutant Faction Template
+  - Cosmic Horror Faction Template
 recommended_origins:
   - Hostile
   - Colony
@@ -115,7 +117,6 @@ recommended_traits:
   - trait-bodyform-weapon-opts
   - trait-immortal
 ---
-
 # **1.03.ShaNor.Eakren — Eakren (Sha'Nor Corrupted)**
 
 ## **Mechanical Summary Matrix**

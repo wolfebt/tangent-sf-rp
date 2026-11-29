@@ -27,7 +27,8 @@ bonus_skills: 0
 bonus_skill_choices:
   - Stealth
   - Survival
-  - Combat
+  - Melee
+  - Ranged
   - Athletics
 inherent_features: []
 bonus_features: 0
@@ -104,7 +105,6 @@ cp_cost: 23
 recommended_traits:
   - trait-natural-weapons
 ---
-
 # **1.03.Truldan — Truldan (Amphibious Regenerating Trolls)**
 
 ## **Mechanical Summary Matrix**

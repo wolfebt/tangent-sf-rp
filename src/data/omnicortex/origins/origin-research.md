@@ -13,12 +13,11 @@ society_skills:
   - Knowledge (Technology)
   - Vocation (Any)
 archetypes:
-  - Scientist
-  - Analyst
-  - Theorist
-  - Archivist
-  - Technician
-  - Security Officer
+  - The Biologist
+  - The Theoretician
+  - The Archivist
+  - The Technician
+  - The Security Officer
 traits:
   - trait-adaptability
   - trait-analytical-thinking
@@ -40,6 +39,25 @@ recommended_species:
   - Impyrium Psion (Gen-E)
   - Gen-E (Base Engineered Human)
   - Swarm (Micro-Drone Synthetic)
+  - Dar (Auluran Hunter)
+  - Aquatican (Gen-E)
+  - Chimera (Gen-E)
+  - Davae (Gen-E)
+  - Janissary (Gen-E)
+  - Cyberform Human
+  - Danai (Davae Hybrid)
+  - Varen (Gatekeeper)
+  - Kizin
+  - Mondi
+  - Ila (Progenitor Archon)
+  - Sefalin
+  - Aetherion (Progenitor Construct)
+  - Biomechanical Synthetic
+  - Eidolon (Aetherion Specialist)
+  - Mekan (Assimilation Unit)
+  - Protocol (Task Automaton)
+  - Shell (Transferred Organic)
+  - Skin (Infiltrator Synthetic)
 recommended_factions:
   - The Ascendancy
   - Technological Faction Template
@@ -47,6 +65,16 @@ recommended_factions:
   - Sentient Intelligence Faction Template
   - Genetic Engineering Faction Template
   - The Alterian Enclave
+  - Aeld Providence
+  - Kitin Collective (The Star Hive)
+  - Radiant Impyrium
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Alien Faction Template
+  - Artificial Life Faction Template
+  - Cosmic Horror Faction Template
+  - Space Exploration Faction Template
+  - Space Religion Faction Template
+  - Supernatural Faction Template
 recommended_occupations:
   - Scholar
   - Specialist
@@ -71,8 +99,12 @@ costs:
   cp: 0
   bp: 0
 modifiers: []
+recommended_features:
+  - skill-educated
+  - general-eidetic-memory
+  - combat-tech-interface
+  - general-lightning-calculator
 ---
-
 # 1.05.09. ORIGIN: RESEARCH (+2 WS)
 
 * **Executive Summary:** University worlds, deep-space science stations, and classified black-site laboratories (New Aurelia, Altheria).

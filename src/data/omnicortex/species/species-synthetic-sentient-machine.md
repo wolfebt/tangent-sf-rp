@@ -3,7 +3,7 @@ id: species-synthetic-sentient-machine
 name: Sentient Machine (Free Droid)
 title: Sentient Machine (Awakened Industrial Bot)
 category: species
-parent_species: "Synthetics (Artificial Lifeforms)"
+parent_species: Synthetics (Artificial Lifeforms)
 type:
   - species_type-synthetic
 size:
@@ -24,14 +24,19 @@ bonus_attribute_points: 4
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Repair
+  - Mechanic
   - Athletics
-  - Engineering
-  - Combat (Heavy)
+  - Heavy Weapons
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
-recommended_features: []
+recommended_features:
+  - special-augmented
+  - general-lightning-calculator
+  - general-photographic-memory
+  - combat-tech-interface
+  - ability-indomitable-will
+  - general-quick
 disadvantages: []
 stigma: Severe Synthetic (-4)
 tech_level: '4'
@@ -72,10 +77,16 @@ recommended_factions:
   - The Outworlds
   - Artificial Life Faction Template
   - Coalition of Independent Worlds
+  - The Entari Combine
+  - The Mekan Collective
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Rebel Faction Template
+  - Sentient Intelligence Faction Template
 recommended_origins:
   - Industrial
   - Colony
   - Spacer
+  - Militaristic
 recommended_occupations:
   - Builder
   - Soldier
@@ -88,7 +99,6 @@ cp_cost: 45
 recommended_traits:
   - trait-bodyform-sizing
 ---
-
 # **1.03.Synthetics.SentientMachine — Sentient Machine (Industrial/Military Robot)**
 
 ## **Mechanical Summary Matrix**

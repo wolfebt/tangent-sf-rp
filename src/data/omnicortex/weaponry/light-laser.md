@@ -6,7 +6,7 @@ damage: 2d8
 range: 750ft
 ammo: '100'
 description: Squad support pulse-laser cannon with 750ft range and Penetrating 10.
-damage_type: Thermal (Pyro/Cryo)
+damage_type: damage-energy-pyro
 classification: Heavy (Energy)
 wielding: Two-Handed
 costs:

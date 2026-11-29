@@ -3,7 +3,7 @@ id: species-human-changeling
 name: Changeling (Doppelganger Hybrid)
 title: Changeling (Human-Aeld Hybrid)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -21,9 +21,9 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 5
 bonus_skill_choices:
-  - Deception
+  - Bluff
   - Insight
-  - Persuasion
+  - Diplomacy
   - Stealth
 inherent_features: []
 bonus_features: 0
@@ -123,16 +123,23 @@ traits: &ref_0
   - trait-alter-form-basic
 species_traits: *ref_0
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - The Alterian Enclave
   - Criminal Faction Template
+  - The Entari Combine
+  - The Silvermoon Vanguard
+  - Cosmic Horror Faction Template
+  - Mutant Faction Template
 recommended_origins:
   - Urban
   - Colony
+  - Leisure
 recommended_occupations:
   - Agent
   - Entertainer
   - Criminal
+  - Merchant
+  - Representative
 keywords: 'hybrid-shifter, persona-mimic, social-chameleon, subtle, disguise'
 negative_keywords: 'obvious, honest, rigid, static-features'
 cp: 9
@@ -145,7 +152,6 @@ recommended_traits:
   - trait-sense-psychic
   - trait-obfuscate
 ---
-
 # **1.03.Humans.Changeling — Changeling (Doppelganger Hybrid)**
 
 ## **Mechanical Summary Matrix**

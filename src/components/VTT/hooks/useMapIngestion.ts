@@ -219,6 +219,7 @@ export function useMapIngestion({
         store.loadStaticEntitiesBatch(staticBatch);
 
         const nextCoordMap = new Map<string, { x: number; y: number }>();
+        const posBatch: Array<{ id: string; x: number; y: number }> = [];
         mapTokens.forEach((t: any) => {
           const tx = t.x ?? 140;
           const ty = t.y ?? 140;
@@ -226,9 +227,16 @@ export function useMapIngestion({
           const prevCoords = lastMapTokenCoordsRef.current.get(t.id);
           const hasEphemeral = Boolean(useEngineStore.getState().ephemeralData[t.id]);
           if (isMapSwitch || !hasEphemeral || !prevCoords || prevCoords.x !== tx || prevCoords.y !== ty) {
-            store.updatePosition(t.id, tx, ty);
+            posBatch.push({ id: t.id, x: tx, y: ty });
           }
         });
+        if (posBatch.length > 0) {
+          if (typeof store.updatePositionsBatch === 'function') {
+            store.updatePositionsBatch(posBatch);
+          } else {
+            posBatch.forEach((u) => store.updatePosition(u.id, u.x, u.y));
+          }
+        }
         lastMapTokenCoordsRef.current = nextCoordMap;
 
         if (isMapSwitch) {

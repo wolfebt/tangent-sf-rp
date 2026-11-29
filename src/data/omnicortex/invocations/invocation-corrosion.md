@@ -29,8 +29,11 @@ keywords: >-
   corrosion, hyper-acid, molecular dissolution, armor eating, industrial sludge,
   caustic liquefaction, metal etching, acid spray
 negative_keywords: 'acid proof, pristine chrome, non-reactive polymer, restorative mending'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # CORROSION Invocation
 
 ## Description & Ritual Details

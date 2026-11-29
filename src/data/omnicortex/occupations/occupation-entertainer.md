@@ -6,15 +6,11 @@ skill_points: 20
 professional_skills:
   - Any Expression Skills
 archetypes:
-  - Holographic Performer
-  - Psionic Entertainer
-  - Circus Performer
-  - Comedian
-  - Dancer
-  - Storyteller
-  - Musician
-  - Actor
-  - Courtesan
+  - The Virtuoso
+  - The Thespian
+  - The Acrobat
+  - The Chronicler
+  - The Socialite
 traits:
   - trait-adaptability
   - trait-charismatic
@@ -52,6 +48,9 @@ recommended_species:
   - Kongi
   - Human (Base)
   - Changeling (Doppelganger Hybrid)
+  - Doppelganger (Shifter)
+  - Qeric
+  - Skin (Infiltrator Synthetic)
 recommended_factions:
   - Space Tourism Faction Template
   - The Entari Combine
@@ -74,8 +73,10 @@ negative_keywords: >-
   joyless-stoicism
 base_ws: 5
 economic_context: Celebrity patronage & public bookings
+recommended_features:
+  - Skill Features
+  - Social Features
 ---
-
 # 1.06.07. OCCUPATION: ENTERTAINER (BASE WS 5)
 
 * **Operational Focus:** Performance Arts, Holo-Media, Oratory, Courtesan Intrigue, and Cultural Influence.

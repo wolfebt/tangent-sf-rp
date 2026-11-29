@@ -12,10 +12,12 @@ sp: 40
 durability: 40
 mobility_penalty: -2
 body_locations:
-  - Head
-  - Torso
-  - Arms
-  - Legs
+  - loc-head
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 coverage: Reinforced
 craft_dc: 12
 design_dc: 12

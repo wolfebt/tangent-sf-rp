@@ -12,8 +12,9 @@ sp: 40
 durability: 40
 mobility_penalty: -1
 body_locations:
-  - Torso
-  - Arms
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
 coverage: Standard
 craft_dc: 22
 design_dc: 22

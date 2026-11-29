@@ -3,7 +3,7 @@ id: species-synthetic-biomechanical
 name: Biomechanical Synthetic
 title: Biomechanical (Cyber-Organic Hybrid)
 category: species
-parent_species: "Synthetics (Artificial Lifeforms)"
+parent_species: Synthetics (Artificial Lifeforms)
 type:
   - species_type-synthetic
 size:
@@ -24,10 +24,10 @@ specific_skill_bonuses: []
 bonus_skills: 20
 bonus_skill_choices:
   - Science
-  - Engineering
+  - Mechanic
   - Medicine
   - Athletics
-  - Discipline
+  - Metaphysics
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -89,7 +89,7 @@ traits: &ref_0
   - trait-adaptive-features
 species_traits: *ref_0
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - Artificial Life Faction Template
 recommended_origins:
   - Research
@@ -108,7 +108,6 @@ cp_cost: 47
 recommended_traits:
   - trait-acute-senses
 ---
-
 # **1.03.Synthetics.Biomechanical — Biomechanical (Bio-Printed Synthetic)**
 
 ## **Mechanical Summary Matrix**

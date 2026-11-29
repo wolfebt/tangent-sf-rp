@@ -21,11 +21,11 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Discipline
+  - Metaphysics
   - Attune
   - Science
   - Diplomacy
-  - Philosophy
+  - Academics
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -147,6 +147,7 @@ recommended_origins:
   - Enlightened
   - Research
   - Spacer
+  - Colony
 recommended_occupations:
   - Scholar
   - Adept
@@ -166,7 +167,6 @@ recommended_traits:
   - trait-ageless
   - trait-immortal
 ---
-
 # **1.03.Mondi — Mondi (Luminous Psionic Mentors)**
 
 ## **Mechanical Summary Matrix**

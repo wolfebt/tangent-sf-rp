@@ -15,9 +15,9 @@ recommended_origins:
   - Spacer
   - Urban
 recommended_factions:
-  - Dynasty (Duelists)
-  - Outworlds (Pirates)
-  - Entari
+  - Dracon Dynasty
+  - The Outworlds
+  - The Entari Combine
 essential_skills:
   - Acrobatics
   - Athletics
@@ -42,8 +42,19 @@ modifiers: []
 keywords: 'swashbuckler, operative, artisan, adaptable, specialist, melee dps, mobility'
 negative_keywords: 'incompetent, untrained, undisciplined'
 cp_chassis: 80
+faction_subdivisions:
+  - Dynasty (Duelists)
+  - Outworlds (Pirates)
+recommended_species:
+  - Human (Base)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Swashbuckler
 
 

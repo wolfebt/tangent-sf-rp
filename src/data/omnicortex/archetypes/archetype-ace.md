@@ -8,16 +8,16 @@ core_concept: Vehicle Specialist / Transport
 primary_attribute: Agility
 secondary_attribute: Intellect
 recommended_occupations:
-  - Spacer
+  - Drifter
   - Specialist
 recommended_origins:
   - Spacer
   - Militaristic
   - Industrial
 recommended_factions:
-  - Coalition (Smugglers)
-  - Ascendancy (Test Pilots)
-  - Syndicate (Interceptors)
+  - Coalition of Independent Worlds
+  - The Ascendancy
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Knowledge (Technology)
   - Pilot
@@ -42,8 +42,19 @@ modifiers: []
 keywords: 'ace, operative, artisan, adaptable, specialist, vehicle specialist, transport'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Coalition (Smugglers)
+  - Ascendancy (Test Pilots)
+  - Syndicate (Interceptors)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
 ---
-
 # The Ace
 
 

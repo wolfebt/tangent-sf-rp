@@ -112,10 +112,12 @@ recommended_origins:
   - Spacer
   - Industrial
   - Colony
+  - Militaristic
 recommended_occupations:
   - Builder
   - Specialist
   - Scout
+  - Soldier
 keywords: '18-inch-simian, duct-repair, gremlin-mechanic, tiny-infiltrator, hyper-agile'
 negative_keywords: 'heavy-combat, high-strength, lumbering'
 cp: 20
@@ -124,7 +126,6 @@ cp_cost: 20
 recommended_traits:
   - trait-acute-senses
 ---
-
 # **1.03.Weti — Weti (Tiny Arboreal Simian Engineers)**
 
 ## **Mechanical Summary Matrix**

@@ -29,8 +29,11 @@ keywords: >-
   storm, lightning tempest, plasma storm, hurricane ionization, atmospheric
   catastrophe, sustained fury, scorched tempest
 negative_keywords: 'mild breeze, clear sky, peaceful lullaby'
+discipline_ids:
+  - metafocus-energy
+area: area-cylinder
+range: range-long
 ---
-
 # STORM Invocation
 
 ## Description & Ritual Details

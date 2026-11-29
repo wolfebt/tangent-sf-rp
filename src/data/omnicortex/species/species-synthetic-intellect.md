@@ -3,7 +3,7 @@ id: species-synthetic-intellect
 name: Intellect Construct (Pure AI)
 title: Intellect Construct (Autonomous Mind Core)
 category: species
-parent_species: "Synthetics (Artificial Lifeforms)"
+parent_species: Synthetics (Artificial Lifeforms)
 type:
   - species_type-synthetic
 size:
@@ -29,10 +29,9 @@ bonus_attribute_points: 8
 specific_skill_bonuses: []
 bonus_skills: 40
 bonus_skill_choices:
-  - Computation
-  - Hacking
+  - Computers
   - Science
-  - Engineering
+  - Mechanic
   - Tactics
   - Attune
 inherent_features:
@@ -99,6 +98,7 @@ recommended_factions:
   - The Mekan Collective
   - The Ascendancy
   - Sentient Intelligence Faction Template
+  - Technological Faction Template
 recommended_origins:
   - Research
   - Urban
@@ -116,7 +116,6 @@ bp: 47
 cp_cost: 47
 recommended_traits: []
 ---
-
 # **1.03.Synthetics.IntellectConstruct — Intellect Construct (Mainframe / Vessel AI)**
 
 ## **Mechanical Summary Matrix**

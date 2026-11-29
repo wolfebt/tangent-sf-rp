@@ -15,14 +15,14 @@ recommended_origins:
   - Enlightened
   - Spacer
 recommended_factions:
-  - Mekan (Code Researchers)
-  - Ascendancy (Theorists)
-  - Alterian Enclave
+  - The Mekan Collective
+  - The Ascendancy
+  - The Alterian Enclave
 essential_skills:
   - Academics
-  - Knowledge (Science \- Physics)
+  - Physics
   - Knowledge (Technology)
-  - Knowledge (Science \- Mathematics)
+  - Science
 signature_traits:
   - Logical Deduction
   - Innovative Thinking
@@ -46,8 +46,20 @@ modifiers: []
 keywords: 'theoretician, savant, rational, intellect, strategist, research, utility'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Mekan (Code Researchers)
+  - Ascendancy (Theorists)
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Android
+  - Cyberform Human
+recommended_features:
+  - general-lightning-calculator
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Theoretician
 
 

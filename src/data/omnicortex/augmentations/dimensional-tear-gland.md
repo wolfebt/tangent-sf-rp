@@ -2,9 +2,9 @@
 id: dimensional-tear-gland
 name: Dimensional Tear Gland
 category: augmentations
-type: Meta-Augmentation (Offensive)
+type: aug_type-metaphysical
 subcategory: 'Metaphysical: Offensive & Weaponized Implants'
-location: Head (Throat) or Hand (Palm)
+location: loc-head
 tech_level: 5
 meta_level: 5
 craft_dc: 30
@@ -31,6 +31,10 @@ mechanic: >-
   Nodes, TL 5 / ML 5, CR 30 (40,960 Cr).
 keywords: 'dimensional tear gland, augmentation, meta-augmentation (offensive), tl-5'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Head (Throat) or Hand (Palm)
+body_location: loc-head
+augmentation_type_detail: Meta-Augmentation (Offensive)
+augmentation_type: aug_type-metaphysical
 ---
 Category: **Metaphysical: Offensive & Weaponized Implants**
 

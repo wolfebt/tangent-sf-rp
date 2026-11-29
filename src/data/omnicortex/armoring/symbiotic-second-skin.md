@@ -9,10 +9,12 @@ dr: 8
 sp: 25
 durability: 25
 body_locations:
-  - Head
-  - Torso
-  - Arms
-  - Legs
+  - loc-head
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 coverage: Full Body
 component_slots: 2
 sockets:

@@ -4,7 +4,7 @@ name: Spear
 category: weaponry
 damage: 2d6
 range: '- / 20ft'
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Melee (Piercing)
 wielding: Two-Handed
 costs:

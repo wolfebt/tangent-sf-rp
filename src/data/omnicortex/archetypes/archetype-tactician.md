@@ -9,15 +9,14 @@ primary_attribute: Intellect
 secondary_attribute: Charisma
 recommended_occupations:
   - Soldier
-  - Officer
 recommended_origins:
   - Militaristic
   - Urban
   - Spacer
 recommended_factions:
-  - Impyrium (High Command)
+  - Impyrium Dominion
   - Dracon Dynasty
-  - Mekan (War Minds)
+  - The Mekan Collective
 essential_skills:
   - Knowledge (Tactics)
   - Leadership
@@ -44,8 +43,19 @@ modifiers: []
 keywords: 'tactician, savant, rational, intellect, strategist, leader, support'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Impyrium (High Command)
+  - Mekan (War Minds)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Tactician
 
 

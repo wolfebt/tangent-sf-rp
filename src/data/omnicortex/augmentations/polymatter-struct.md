@@ -2,9 +2,9 @@
 id: polymatter-struct
 name: Polymatter Structure
 category: augmentations
-type: Apex Nanoware
+type: aug_type-nanotech
 subcategory: 9. TL5 Advanced Augmentations
-location: Limb / Chassis
+location: loc-torso
 tech_level: 5
 meta_level: 0
 craft_dc: 25
@@ -28,6 +28,10 @@ mechanic: >-
   of limited reshaping (+25% Cost, 0 CP).
 keywords: 'polymatter structure, augmentation, apex nanoware, tl-5'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Limb / Chassis
+body_location: loc-torso
+augmentation_type_detail: Apex Nanoware
+augmentation_type: aug_type-nanotech
 ---
 Category: **9. TL5 Advanced Augmentations**
 

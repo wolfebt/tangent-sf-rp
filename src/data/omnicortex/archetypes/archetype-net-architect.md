@@ -15,9 +15,9 @@ recommended_origins:
   - Industrial
   - Research
 recommended_factions:
-  - Syndicate (Mesh Architects)
-  - Mekan (Grid Weavers)
-  - Ascendancy
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Mekan Collective
+  - The Ascendancy
 essential_skills:
   - Knowledge (Computers)
   - Vocation (Engineer)
@@ -47,8 +47,20 @@ modifiers: []
 keywords: 'net-architect, savant, rational, intellect, strategist, tech, logistics'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Mesh Architects)
+  - Mekan (Grid Weavers)
+recommended_species:
+  - Human (Base)
+  - Android
+  - Cyberform Human
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - general-lightning-calculator
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Net-Architect
 
 

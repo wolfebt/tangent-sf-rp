@@ -2,14 +2,14 @@
 id: comm-implant
 name: Comm Implant
 category: augmentations
-location: "Torso / Core"
+location: loc-torso
 nodes: 1
 cost: 160
 design_dc: 10
 craft_dc: 10
 description: Coded transceiver (Continental range/Network).
 stigma: None
-type: Cybernetic Armor
+type: aug_type-dermal
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Standard
 keywords: 'comm implant, augmentation, cybernetic armor, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Torso / Core
+body_location: loc-torso
+augmentation_type_detail: Cybernetic Armor
+augmentation_type: aug_type-dermal
 ---
 Category: **5.1 Integrated Cybernetic Armor**
 

@@ -198,3 +198,78 @@ test('Stage Compiler: multi-stage map reuse preserves independent manifests', ()
   assert.equal(compiledNight.environment.lighting.mode, 'pitch_black');
   assert.notEqual(compiledDay.stageId, compiledNight.stageId);
 });
+
+test('Stage Compiler: compileStage produces deterministic IDs and strips pre-existing stageManaged overlays', () => {
+  const pollutedMap = {
+    id: 'map-round3-1',
+    title: 'Reactor Bay',
+    gridType: 'hex',
+    tokens: [
+      { id: 'tok-base', label: 'Operator', x: 100, y: 100 },
+      { id: 'stale-stage-tok', label: 'Old Encounter Sentry', x: 220, y: 220, stageManaged: true }
+    ],
+    objects: [
+      { id: 'obj-base', label: 'Bench', x: 50, y: 50 },
+      { id: 'stale-stage-obj', label: 'Old Terminal', x: 300, y: 300, stageManaged: true }
+    ],
+    waypoints: [
+      { id: 'wp-base', name: 'Manual WP', x: 80, y: 80 },
+      { id: 'stale-stage-wp', name: 'Old WP', x: 180, y: 180, stageManaged: true }
+    ],
+    regions: [
+      { id: 'reg-base', name: 'Manual Region', bounds: { x: 0, y: 0, width: 50, height: 50 } },
+      { id: 'stale-stage-reg', name: 'Old Region', bounds: { x: 10, y: 10, width: 40, height: 40 }, stageManaged: true }
+    ],
+    spawns: [
+      { id: 'sp-base', name: 'Base Spawn', x: 10, y: 10 },
+      { id: 'stale-stage-sp', name: 'Old Spawn', x: 20, y: 20, stageManaged: true }
+    ]
+  };
+
+  const manifest = {
+    id: 'stage-r3',
+    title: 'Reactor Lockdown',
+    mapId: 'map-round3-1',
+    anchors: [
+      { id: 'anc-term', name: 'Terminal', kind: 'object', pos: { x: 400, y: 200 }, elementIds: ['el-term', 'el-npc'] }
+    ],
+    encounters: [
+      { id: 'enc-1', active: true, anchorId: 'anc-term', tokenElementIds: ['el-npc'] }
+    ],
+    triggers: []
+  };
+
+  const elementsCatalog = [
+    { id: 'el-term', title: 'Core Console', type: 'Property', fields: {} },
+    { id: 'el-npc', title: 'Security Drone', type: 'Persona', fields: { hp: 25 } }
+  ];
+
+  const run1 = compileStage({ manifest, mapAsset: pollutedMap, elementsCatalog });
+  const run2 = compileStage({ manifest, mapAsset: run1.map, elementsCatalog });
+
+  // Stale stageManaged items stripped, base items preserved
+  assert.ok(!run1.map.tokens.some(t => t.id === 'stale-stage-tok'));
+  assert.ok(run1.map.tokens.some(t => t.id === 'tok-base'));
+  assert.ok(!run1.map.objects.some(o => o.id === 'stale-stage-obj'));
+  assert.ok(run1.map.objects.some(o => o.id === 'obj-base'));
+  assert.ok(!run1.map.waypoints.some(w => w.id === 'stale-stage-wp'));
+  assert.ok(run1.map.waypoints.some(w => w.id === 'wp-base'));
+  assert.ok(!run1.map.regions.some(r => r.id === 'stale-stage-reg'));
+  assert.ok(run1.map.regions.some(r => r.id === 'reg-base'));
+  assert.ok(!run1.map.spawns.some(s => s.id === 'stale-stage-sp'));
+  assert.ok(run1.map.spawns.some(s => s.id === 'sp-base'));
+
+  // Re-compiling against run1.map is idempotent (same counts & exact deterministic IDs)
+  assert.equal(run1.map.tokens.length, 3); // tok-base + anchor persona + encounter persona
+  assert.equal(run2.map.tokens.length, 3);
+  assert.deepEqual(
+    run1.map.tokens.map(t => t.id),
+    run2.map.tokens.map(t => t.id),
+    'Synthesized token IDs must be deterministic across compilations'
+  );
+  assert.deepEqual(
+    run1.map.objects.map(o => o.id),
+    run2.map.objects.map(o => o.id),
+    'Synthesized object IDs must be deterministic across compilations'
+  );
+});

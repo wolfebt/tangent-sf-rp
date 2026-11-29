@@ -17,14 +17,20 @@ typical_archetypes:
   - The Operative
   - The Saboteur
   - The Slicer
-  - The Shadow-Stepper
+  - The Shadow-stepper
   - The Zealot
   - The Doomsayer
   - The Magus
   - The Aristocrat
   - The Cryptographer
   - The Astromancer
-skill_package: []
+skill_package:
+  - Stealth (+4)
+  - Entropy (+4)
+  - Intimidate (+3)
+  - Academics (+3)
+  - Melee (+3)
+  - Awareness (+3)
 recommended_features: &ref_0
   - Darksight
   - Sneak Attack
@@ -57,6 +63,7 @@ recommended_species:
   - Kovian
   - Doppelganger (Shifter)
   - Tenen (Sha’nor Spectral)
+  - B’Dren Human
 recommended_origins:
   - Hostile
   - Enlightened
@@ -73,7 +80,6 @@ negative_keywords: >-
   harmonious-diplomacy, altruism, open-trade, forgiving, bright-aesthetic,
   egalitarian, mercy
 ---
-
 # 1.04. AELD PROVIDENCE: KOVIAN TRIBUNAL — NOCTURNE (+3 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

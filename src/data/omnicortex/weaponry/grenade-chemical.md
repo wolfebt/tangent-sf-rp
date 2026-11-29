@@ -7,7 +7,7 @@ classification: Ranged (Ballistic)
 wielding: One-Handed
 size: Tiny
 damage: Drug dosage
-damage_type: Corrosive (Acid)
+damage_type: damage-energy-corrosive
 range: 20ft (Thrown) / 100ft (Launched)
 ammo: '1'
 ammunition: '1'
@@ -45,7 +45,7 @@ description: >-
 mechanic: >-
   Damage: Drug dosage (Corrosive (Acid)) | Range: 20ft (Thrown) / 100ft
   (Launched) | Ammo: 1 | Special: 20ft Blast, fills cube | Craft DC: 10 (160 Cr)
-keywords: 'grenade, chemical, weapon, grenade, corrosive (acid), tl-2'
+keywords: 'grenade, chemical, weapon, corrosive (acid), tl-2'
 negative_keywords: 'unarmed, grapple'
 ---
 Aerosol dispersal canister saturating a 20ft blast zone with a chemical or drug payload.

@@ -9,11 +9,8 @@ professional_skills:
   - Stealth
   - Survival and one Knowledge or Vocation Skill
 archetypes:
-  - Space Scout
-  - Planetary Scout
-  - Reconnaissance Scout
-  - Urban Scout
-  - Wilderness Scout
+  - The Pathfinder
+  - The Warden
 traits:
   - trait-adaptability
   - trait-camouflage
@@ -52,6 +49,35 @@ recommended_species:
   - Maantene (Recon Expression)
   - Wildling
   - Human (Base)
+  - Doppelganger (Shifter)
+  - Whisper
+  - Graa (Auluran Heavy)
+  - Prokos (Auluran Biform)
+  - Awakened Animal
+  - Caprian
+  - Aquatican (Gen-E)
+  - Chimera (Gen-E)
+  - Aquarian Human
+  - B’Dren Human
+  - Lin Human
+  - Nian Human
+  - Rautha Human
+  - Jorni
+  - Kannid
+  - Murex (Foundation Expression)
+  - Syndess (Pilot Expression)
+  - Kizin
+  - Kongi
+  - Mobula
+  - Orll
+  - Gra'or
+  - Praeti
+  - Qeric
+  - Eakren (Corrupted Aberration)
+  - Tenen (Sha’nor Spectral)
+  - Thorn
+  - Truldan
+  - Weti
 recommended_factions:
   - The Outworlds
   - Space Exploration Faction Template
@@ -59,6 +85,15 @@ recommended_factions:
   - Auluran Clans
   - Aeld Providence
   - Vajar Tribes
+  - The Ascendancy
+  - Draconian Order
+  - Kitin Collective (The Star Hive)
+  - Alien Faction Template
+  - Environmental Faction Template
+  - Hive Mind Faction Template
+  - Mutant Faction Template
+  - Post-apocalyptic Faction Template
+  - Supernatural Faction Template
 recommended_origins:
   - Hostile
   - Colony
@@ -75,8 +110,10 @@ negative_keywords: >-
   nearsighted
 base_ws: 1
 economic_context: Frontier surveying & expedition bounties
+recommended_features:
+  - General Features
+  - Acute Sense
 ---
-
 # 1.06.11. OCCUPATION: SCOUT (BASE WS 1)
 
 * **Operational Focus:** Reconnaissance, Pathfinding, Surveying, Survival, and Sniper Overwatch.

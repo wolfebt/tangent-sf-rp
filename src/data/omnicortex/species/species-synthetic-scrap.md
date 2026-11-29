@@ -3,7 +3,7 @@ id: species-synthetic-scrap
 name: Scrap (Junkframe Synthetic)
 title: Scrap (Kit-Bashed Autonomous Frame)
 category: species
-parent_species: "Synthetics (Artificial Lifeforms)"
+parent_species: Synthetics (Artificial Lifeforms)
 type:
   - species_type-synthetic
 size:
@@ -23,9 +23,8 @@ bonus_attribute_points: 3
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Engineering
-  - Repair
-  - Combat (Improvised)
+  - Mechanic
+  - Melee
   - Streetwise
 inherent_features:
   - special-heavy-augmentations
@@ -78,10 +77,16 @@ species_traits: *ref_0
 recommended_factions:
   - The Outworlds
   - Coalition of Independent Worlds
+  - Criminal Faction Template
+  - Industrial Faction Template
+  - Mutant Faction Template
+  - Post-apocalyptic Faction Template
+  - Space Pirate Faction Template
 recommended_origins:
   - Industrial
   - Hostile
   - Colony
+  - Spacer
 recommended_occupations:
   - Builder
   - Drifter
@@ -93,7 +98,6 @@ bp: 45
 cp_cost: 45
 recommended_traits: []
 ---
-
 # **1.03.Synthetics.Scraps — Scraps (Repurposed & Salvaged Androids)**
 
 ## **Mechanical Summary Matrix**

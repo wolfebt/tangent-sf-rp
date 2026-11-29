@@ -3,7 +3,7 @@ id: species-synthetic-android
 name: Android
 title: Android (Synthetic Humanoid)
 category: species
-parent_species: "Synthetics (Artificial Lifeforms)"
+parent_species: Synthetics (Artificial Lifeforms)
 type:
   - species_type-synthetic
 size:
@@ -25,11 +25,11 @@ bonus_attribute_points: 2
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Computation
-  - Engineering
+  - Computers
+  - Mechanic
   - Science
   - Technology
-  - Discipline
+  - Metaphysics
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -97,9 +97,15 @@ traits: &ref_0
   - trait-synthetic-base-traits
 species_traits: *ref_0
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - Artificial Life Faction Template
   - The Ascendancy
+  - The Entari Combine
+  - The Mekan Collective
+  - Corporate Faction Template
+  - Sentient Intelligence Faction Template
+  - Space Tourism Faction Template
+  - Technological Faction Template
 recommended_origins:
   - Industrial
   - Urban
@@ -109,6 +115,7 @@ recommended_occupations:
   - Citizen
   - Soldier
   - Agent
+  - Scholar
 keywords: 'optronic-chassis, myomer-muscle, modular-hardware, tireless, emotion-neutral'
 negative_keywords: 'biological-disease, starvation, nature-magic'
 cp: 47
@@ -116,7 +123,6 @@ bp: 47
 cp_cost: 47
 recommended_traits: []
 ---
-
 # **1.03.Synthetics.Android — Android (Standard Syndicate Synthetic)**
 
 ## **Mechanical Summary Matrix**

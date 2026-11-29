@@ -3,7 +3,7 @@ id: species-human-dwerg
 name: Dwerg Human
 title: Dwerg Human (Forge Folk)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -23,11 +23,11 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Craft
-  - Engineering
+  - Artificer
+  - Mechanic
   - Athletics
-  - Science (Geology)
-  - Combat (Heavy)
+  - Science
+  - Heavy Weapons
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -133,14 +133,21 @@ species_traits: *ref_0
 recommended_factions:
   - The Entari Combine
   - The Outworlds
+  - Coalition of Independent Worlds
+  - Dracon Dynasty
+  - Planetary Faction Template
+  - Technological Faction Template
 recommended_origins:
   - Industrial
   - Spacer
   - Hostile
+  - Colony
 recommended_occupations:
   - Builder
   - Soldier
   - Merchant
+  - Citizen
+  - Specialist
 keywords: 'asteroid-miner, forge-craft, dense-bone, foundry-armor, tenacious, blacksmith'
 negative_keywords: 'graceful-aerial, swimming, frail'
 cp: 21
@@ -154,7 +161,6 @@ recommended_traits:
   - trait-exoskeleton-partial
   - trait-hardy
 ---
-
 # **1.03.Humans.Dwerg — Dwerg (High-Gravity Subterranean Humans)**
 
 ## **Mechanical Summary Matrix**

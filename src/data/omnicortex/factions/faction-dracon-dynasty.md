@@ -88,11 +88,13 @@ recommended_origins:
   - Colony
   - Industrial
   - Enlightened
+  - Leisure
 recommended_occupations:
   - Soldier
   - Representative
   - Merchant
   - Scholar
+  - Adept
 keywords: >-
   feudal-technocracy, dragon-knights, noblesse-oblige, space-monarchy,
   ancestral-veneration, high-diplomacy, honorable-combat, draconic-lineage
@@ -100,7 +102,6 @@ negative_keywords: >-
   chaotic-anarchy, corporate-greed, disposable-technology, cowardly,
   dishonorable, scrappy, swarm-tactics
 ---
-
 # 1.04. MAJOR FACTION: THE DRACON DYNASTY (+2 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

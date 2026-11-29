@@ -2,14 +2,14 @@
 id: servo-arm
 name: Servo-Arm
 category: augmentations
-location: "Arms / Hands"
+location: loc-left-arm
 nodes: 25
 cost: 2560
 design_dc: 20
 craft_dc: 20
 description: Fully articulated manipulator. Often paired.
 stigma: None
-type: Cybernetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Negligible
 keywords: 'servo-arm, augmentation, cybernetic, negligible, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Arms / Hands
+body_location: loc-left-arm
+augmentation_type_detail: Cybernetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **12.1 Mechanics of the Wearable**
 

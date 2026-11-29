@@ -7,7 +7,7 @@ classification: Ranged (Ballistic)
 wielding: One-Handed
 size: Tiny
 damage: Snare
-damage_type: Kinetic
+damage_type: damage-kinetic-concussive
 range: 20ft (Thrown) / 100ft (Launched)
 ammo: '1'
 ammunition: '1'
@@ -43,7 +43,7 @@ description: Tangle-foam or adhesive web grenade that snares targets in a 10ft b
 mechanic: >-
   Damage: Snare (Kinetic) | Range: 20ft (Thrown) / 100ft (Launched) | Ammo: 1 |
   Special: 10ft Blast, Reflex/Might save | Craft DC: 10 (160 Cr)
-keywords: 'grenade, restraint, weapon, grenade, kinetic, tl-3'
+keywords: 'grenade, restraint, weapon, kinetic, tl-3'
 negative_keywords: 'unarmed, grapple'
 ---
 Tangle-foam or adhesive web grenade that snares targets in a 10ft blast.

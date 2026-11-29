@@ -8,7 +8,7 @@ ammo: '10'
 description: >-
   Linear accelerator cannon firing a relativistic 5ft line of ionizing
   particles.
-damage_type: Force
+damage_type: damage-kinetic-force
 classification: Heavy (Energy)
 wielding: Two-Handed
 costs:

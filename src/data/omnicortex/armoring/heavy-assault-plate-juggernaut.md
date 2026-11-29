@@ -9,10 +9,12 @@ dr: 30
 sp: 80
 durability: 80
 body_locations:
-  - Head
-  - Torso
-  - Arms
-  - Legs
+  - loc-head
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 coverage: Bulwark
 mobility_penalty: -2
 component_slots: 10

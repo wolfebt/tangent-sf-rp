@@ -10,8 +10,12 @@ import {
   checkItemMatchesPillar,
   getPillarFeatureRecommendations,
   getFeatureDiscountedCost,
+  isCategoryWildcardEntry,
   PILLAR_THEMES
 } from '../../src/utils/pillarRecommendations.js';
+import { DEFAULT_SPECIES } from '../../src/data/speciesData.js';
+import { DEFAULT_FACTIONS } from '../../src/data/factionsData.js';
+import { DEFAULT_FEATURES } from '../../src/data/featuresData.js';
 
 test('Pillar Themes: All 5 Identity Pillars defined with correct canonical colors', () => {
   assert.equal(PILLAR_THEMES.archetype.colorHex, '#f59e0b'); // Amber
@@ -221,5 +225,66 @@ test('Pillar Recommendations: Feature cost discount calculation (getFeatureDisco
   const multiPillarCost = getFeatureDiscountedCost(multiPillarFeat, multiPillarSets, mockChar);
   assert.equal(multiPillarCost.cost, 1, 'Multi-pillar discounts stack down to 1 CP');
   assert.equal(multiPillarCost.discountCount, 2);
+});
+
+test('Pillar Recommendations: No category-wide discount leaks from individual feature slugs or faction skill_package', () => {
+  // 1. Aquarian Human must NOT leak general/special/ability/mental category discounts
+  const aquarianSets = extractPillarFeatureSets({ 'char-species': 'species-human-aquarian' });
+  assert.equal(aquarianSets.species.categories.size, 0, 'Aquarian Human should have 0 category wildcards');
+
+  const aquarianDiscounted = DEFAULT_FEATURES.filter(
+    f => getFeatureDiscountedCost(f, aquarianSets, { 'char-species': 'species-human-aquarian' }).isDiscounted
+  );
+  assert.ok(
+    aquarianDiscounted.length <= 15,
+    `Aquarian Human should discount only direct/synonym matches (<= 15, down from 121), got ${aquarianDiscounted.length}`
+  );
+  for (const unrelated of [
+    { name: 'Engineering Whiz', category: 'General' },
+    { name: 'Power Strike', category: 'Combat' },
+    { name: 'Silver Tongue', category: 'Social' },
+    { name: 'Iron Will', category: 'Mental' }
+  ]) {
+    assert.equal(
+      getFeatureDiscountedCost(unrelated, aquarianSets, { 'char-species': 'species-human-aquarian' }).isDiscounted,
+      false,
+      `Aquarian Human must not leak category discount onto ${unrelated.name}`
+    );
+  }
+
+  // 2. Explicit cat_* wildcards must still work
+  const feySets = extractPillarFeatureSets({ 'char-species': 'species-asi-fey-base' });
+  assert.ok(feySets.species.categories.has('discipline'), 'cat_discipline_features should still grant discipline category discount');
+
+  // 3. Every species in DEFAULT_SPECIES may only hold categories backed by explicit cat_* or wildcard entries
+  for (const sp of DEFAULT_SPECIES) {
+    const sets = extractPillarFeatureSets({ 'char-species': sp.id });
+    const hasExplicitWildcard = [...(sp.recommended_features || []), ...(sp.bonus_feature_choices || [])]
+      .some(entry => isCategoryWildcardEntry(entry));
+    if (!hasExplicitWildcard) {
+      assert.equal(
+        sets.species.categories.size,
+        0,
+        `Species ${sp.id} leaked unintended categories: ${[...sets.species.categories].join(', ')}`
+      );
+    }
+  }
+
+  // 4. Factions must not leak category discounts from skill_package ("Combat (+3)") or individual features
+  for (const fac of DEFAULT_FACTIONS) {
+    const sets = extractPillarFeatureSets({ 'char-faction': fac.id });
+    const hasExplicitWildcard = [
+      ...(fac.recommended_features || []),
+      ...(fac.bonus_features || []),
+      ...(fac.features || [])
+    ].some(entry => isCategoryWildcardEntry(entry));
+    if (!hasExplicitWildcard) {
+      assert.equal(
+        sets.faction.categories.size,
+        0,
+        `Faction ${fac.id} leaked unintended categories: ${[...sets.faction.categories].join(', ')}`
+      );
+    }
+  }
 });
 

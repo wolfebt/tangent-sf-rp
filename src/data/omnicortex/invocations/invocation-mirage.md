@@ -31,12 +31,15 @@ recommended_occupations:
   - Representative
 keywords: >-
   mirage, light bending, invisibility, visual glamer, holographic decoy, sensory
-  deception, mirage, optical distortion, social facade, photic blast
+  deception, optical distortion, social facade, photic blast
 negative_keywords: >-
   heavy bludgeoning, loud demolition, blunt honesty, stationary turret, brute
   assault
+discipline_ids:
+  - metafocus-illusion
+area: area-large-burst
+range: range-long
 ---
-
 # MIRAGE Invocation
 
 ## Description & Ritual Details

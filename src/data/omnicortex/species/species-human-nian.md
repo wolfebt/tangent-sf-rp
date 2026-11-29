@@ -3,7 +3,7 @@ id: species-human-nian
 name: Nian Human
 title: Nian Human (Armored Variant)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -26,8 +26,8 @@ specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
   - Athletics
-  - Intimidation
-  - Combat (Brawling)
+  - Intimidate
+  - Melee
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -161,10 +161,14 @@ recommended_factions:
 recommended_origins:
   - Hostile
   - Colony
+  - Research
 recommended_occupations:
   - Soldier
   - Drifter
   - Scout
+  - Citizen
+  - Scholar
+  - Specialist
 keywords: 'calcified-armor, abrasive-badlands, rugged-survivor, heavy-slugthrower, tough'
 negative_keywords: 'aristocratic, delicate, indoor-sedentary'
 cp: 8
@@ -181,7 +185,6 @@ recommended_traits:
   - trait-bonded-terrain
   - trait-hardy
 ---
-
 # **1.03.Humans.Nian — Nian (Calcified Dermal Humans)**
 
 ## **Mechanical Summary Matrix**

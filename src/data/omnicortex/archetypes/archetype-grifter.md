@@ -15,9 +15,9 @@ recommended_origins:
   - Leisure
   - Spacer
 recommended_factions:
-  - Outworlds (Con Artists)
-  - Syndicate (Espionage)
-  - Entari
+  - The Outworlds
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Entari Combine
 essential_skills:
   - Diplomacy
   - Bluff
@@ -42,8 +42,20 @@ modifiers: []
 keywords: 'grifter, operative, artisan, adaptable, specialist, social stealth, deceiver'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Outworlds (Con Artists)
+  - Syndicate (Espionage)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - skill-silver-tongue
+  - skill-stealthy
+  - special-darksight
 ---
-
 # The Grifter
 
 

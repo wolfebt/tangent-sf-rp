@@ -81,7 +81,8 @@ export const ChannelSidebar = ({
     deleteChannel,
     pendingCharacterNotes = [],
     userDirectory = [],
-    startDirectMessage
+    startDirectMessage,
+    getChannelDisplayName
   } = useChat();
 
   const { 
@@ -411,7 +412,7 @@ export const ChannelSidebar = ({
                   ? 'font-extrabold text-amber-200 [text-shadow:0_0_6px_rgba(245,158,11,0.4)]' 
                   : 'font-bold'
               }`}>
-                {channel.displayName || `#${channel.name}`}
+                {getChannelDisplayName ? getChannelDisplayName(channel) : (channel.displayName || `#${channel.name}`)}
               </span>
 
               {isUnread && (

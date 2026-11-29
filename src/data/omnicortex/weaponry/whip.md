@@ -7,7 +7,7 @@ range: 10ft Reach
 description: >-
   Flexible braided lash capable of disarming or entangling targets at 10ft
   reach.
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 classification: Melee (Slashing)
 wielding: One-Handed
 costs:

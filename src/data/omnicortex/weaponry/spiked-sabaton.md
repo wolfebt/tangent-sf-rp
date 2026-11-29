@@ -5,7 +5,7 @@ category: weaponry
 damage: 2d6
 range: '-'
 description: Armored greaves and boots fitted with toe and heel spikes.
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Melee (Piercing)
 wielding: One-Handed
 costs:

@@ -3,7 +3,7 @@ id: species-synthetic-golem
 name: Golem (Arcane Construct)
 title: Golem (Arcane / Heavy Magitech Construct)
 category: species
-parent_species: "Synthetics (Artificial Lifeforms)"
+parent_species: Synthetics (Artificial Lifeforms)
 type:
   - species_type-synthetic
 size:
@@ -25,8 +25,9 @@ bonus_attribute_points: 6
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Combat
-  - Intimidation
+  - Melee
+  - Ranged
+  - Intimidate
   - Athletics
 inherent_features: []
 bonus_features: 0
@@ -79,12 +80,14 @@ species_traits: *ref_0
 recommended_factions:
   - The Alterian Enclave
   - The Silvermoon Vanguard
+  - Supernatural Faction Template
 recommended_origins:
   - Enlightened
   - Militaristic
 recommended_occupations:
   - Soldier
   - Builder
+  - Adept
 keywords: >-
   runic-stone, arcane-matrix, obsidian-sentinel, heavy-fortification,
   unstoppable
@@ -95,7 +98,6 @@ cp_cost: 45
 recommended_traits:
   - trait-bodyform-sizing
 ---
-
 # **1.03.Synthetics.Golem — Golem (Arcane Metaphysical Construct)**
 
 ## **Mechanical Summary Matrix**

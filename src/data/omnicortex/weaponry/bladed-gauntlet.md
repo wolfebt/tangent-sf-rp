@@ -5,7 +5,7 @@ category: weaponry
 damage: 2d4
 range: '-'
 description: Reinforced gauntlet fitted with forearm-mounted slashing blades.
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 classification: Melee (Slashing)
 wielding: One-Handed
 costs:

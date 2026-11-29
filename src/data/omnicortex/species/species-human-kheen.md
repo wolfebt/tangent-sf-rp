@@ -3,7 +3,7 @@ id: species-human-kheen
 name: Kheen Human
 title: Kheen Human (Aeld Hybrid)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -21,7 +21,7 @@ bonus_skills: 5
 bonus_skill_choices:
   - Diplomacy
   - Attune
-  - Perception
+  - Alertness
   - Culture
 inherent_features: []
 bonus_features: 0
@@ -121,6 +121,7 @@ species_traits: *ref_0
 recommended_factions:
   - The Entari Combine
   - The Alterian Enclave
+  - Planetary Faction Template
 recommended_origins:
   - Urban
   - Enlightened
@@ -129,6 +130,8 @@ recommended_occupations:
   - Representative
   - Merchant
   - Scholar
+  - Citizen
+  - Drifter
 keywords: 'half-aeld, cultural-bridge, diplomatic-emissary, refined, longevity, harmony'
 negative_keywords: 'feral, brute-force, primitive-tribal'
 cp: 16
@@ -140,7 +143,6 @@ recommended_traits:
   - trait-longevity
   - trait-reduced-sustenance
 ---
-
 # **1.03.Humans.Kheen — Kheen (Aeld-Human Hybrid)**
 
 ## **Mechanical Summary Matrix**

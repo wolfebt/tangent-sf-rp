@@ -9,20 +9,19 @@ primary_attribute: Intellect
 secondary_attribute: Stamina
 recommended_occupations:
   - Scholar
-  - Explorer
+  - Scout
 recommended_origins:
   - Research
   - Colony
   - Hostile
 recommended_factions:
-  - Auluran (Terraformers)
-  - Ascendancy
-  - Entari Combine
+  - Auluran Clans
+  - The Ascendancy
+  - The Entari Combine
 essential_skills:
   - Academics
   - Knowledge (Survival)
-  - Knowledge (Science \- Geology)
-  - Knowledge (Science \- Biology)
+  - Science
 signature_traits:
   - Planetary Savant
   - Field Researcher
@@ -44,8 +43,18 @@ modifiers: []
 keywords: 'planetologist, savant, rational, intellect, strategist, science, survival'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Auluran (Terraformers)
+recommended_species:
+  - Human (Base)
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Planetologist
 
 

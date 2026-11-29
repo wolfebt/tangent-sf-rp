@@ -25,9 +25,10 @@ specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
   - Athletics
-  - Intimidation
-  - Combat
-  - Engineering (Heavy)
+  - Intimidate
+  - Melee
+  - Ranged
+  - Mechanic
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -144,10 +145,12 @@ recommended_origins:
   - Hostile
   - Agricultural
   - Industrial
+  - Leisure
 recommended_occupations:
   - Builder
   - Soldier
   - Scout
+  - Entertainer
 keywords: >-
   simian-colossus, canopy-climber, prehensile-limbs, crushing-biceps,
   mega-jungle
@@ -161,7 +164,6 @@ recommended_traits:
   - trait-exoskeleton-partial
   - trait-patagia
 ---
-
 # **1.03.Kongi — Kongi (High-Gravity Simian Humanoids)**
 
 ## **Mechanical Summary Matrix**

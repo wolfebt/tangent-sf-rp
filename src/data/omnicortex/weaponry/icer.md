@@ -6,7 +6,7 @@ damage: 3d8 Cryo
 range: 250ft
 ammo: '20'
 description: Heavy endothermic projector that flash-freezes a 10ft blast zone.
-damage_type: Thermal (Pyro/Cryo)
+damage_type: damage-energy-cryo
 classification: Heavy (Energy)
 wielding: Two-Handed
 costs:

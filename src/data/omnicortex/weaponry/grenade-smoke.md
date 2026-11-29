@@ -7,7 +7,7 @@ classification: Ranged (Ballistic)
 wielding: One-Handed
 size: Tiny
 damage: Smoke
-damage_type: Kinetic
+damage_type: damage-kinetic-concussive
 range: 20ft (Thrown) / 100ft (Launched)
 ammo: '1'
 ammunition: '1'
@@ -45,7 +45,7 @@ description: >-
 mechanic: >-
   Damage: Smoke (Kinetic) | Range: 20ft (Thrown) / 100ft (Launched) | Ammo: 1 |
   Special: 20ft initial Blast, fills cubes | Craft DC: 5 (40 Cr)
-keywords: 'grenade, smoke, weapon, grenade, kinetic, tl-2'
+keywords: 'grenade, smoke, weapon, kinetic, tl-2'
 negative_keywords: 'unarmed, grapple'
 ---
 Aerosol canister deploying a dense thermal-and-optical smoke screen across a 20ft area.

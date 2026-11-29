@@ -5,7 +5,7 @@ category: weaponry
 damage: 2d6
 range: 20ft
 description: Weighted combat net woven with flesh-tearing steel barbs.
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Ranged (Ballistic)
 wielding: Two-Handed
 costs:

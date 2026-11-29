@@ -26,7 +26,7 @@ bonus_skills: 0
 bonus_skill_choices:
   - Acrobatics
   - Stealth
-  - Perception
+  - Alertness
   - Legerdemain
 inherent_features: []
 bonus_features: 0
@@ -78,10 +78,12 @@ recommended_origins:
   - Agricultural
   - Colony
   - Leisure
+  - Militaristic
 recommended_occupations:
   - Entertainer
   - Merchant
   - Scout
+  - Soldier
 keywords: >-
   patagial-glider, tiny-charmer, canopy-scamper, charismatic, acrobatic,
   friendly
@@ -91,7 +93,6 @@ bp: 17
 cp_cost: 17
 recommended_traits: []
 ---
-
 # **1.03.Qeric — Qeric (Six-Limbed Arboreal Gliders)**
 
 ## **Mechanical Summary Matrix**

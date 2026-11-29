@@ -2,9 +2,9 @@
 id: load-lifter-rig
 name: Load-Lifter Rig (Wearable)
 category: augmentations
-type: Pseudo-Cybernetic
+type: aug_type-wearable
 subcategory: 12.1 Pseudo-Cybernetics (Wearable Augmentation)
-location: Full Body
+location: loc-systemic
 tech_level: 3
 meta_level: 0
 craft_dc: 30
@@ -30,6 +30,10 @@ mechanic: >-
   Leg). Craft DC 30 (40,960 Cr).
 keywords: 'load-lifter rig (wearable), augmentation, pseudo-cybernetic, tl-3'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Full Body
+body_location: loc-systemic
+augmentation_type_detail: Pseudo-Cybernetic
+augmentation_type: aug_type-wearable
 ---
 Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**
 

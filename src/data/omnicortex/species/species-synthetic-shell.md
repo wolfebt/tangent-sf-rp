@@ -3,7 +3,7 @@ id: species-synthetic-shell
 name: Shell (Transferred Organic)
 title: Shell (Sleeve for Organic Mind)
 category: species
-parent_species: "Synthetics (Artificial Lifeforms)"
+parent_species: Synthetics (Artificial Lifeforms)
 type:
   - species_type-synthetic
 size:
@@ -21,7 +21,10 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
-  - All Categories (Retains Previous Organic Training)
+  - Alertness
+  - Athletics
+  - Academics
+  - Diplomacy
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -89,12 +92,13 @@ traits: &ref_0
   - trait-synthetic-base-traits
 species_traits: *ref_0
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - The Ascendancy
 recommended_origins:
   - Urban
   - Research
   - Leisure
+  - Spacer
 recommended_occupations:
   - Specialist
   - Agent
@@ -112,7 +116,6 @@ recommended_traits:
   - trait-synthetic-weapon-opts
   - trait-synthetic-exotic-opt
 ---
-
 # **1.03.Synthetics.Shell — Shell (Cybernetic Consciousness Vessel)**
 
 ## **Mechanical Summary Matrix**

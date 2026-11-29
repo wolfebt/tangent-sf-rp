@@ -36,8 +36,11 @@ keywords: >-
 negative_keywords: >-
   anchored bunker, heavy sedentary, slow trench warfare, crude ballistics,
   terrestrial confinement
+discipline_ids:
+  - metafocus-dimension
+area: area-wall
+range: range-close
 ---
-
 # DEMIPLANE Invocation
 
 ## Description & Ritual Details

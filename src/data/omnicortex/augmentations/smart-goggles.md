@@ -2,14 +2,14 @@
 id: smart-goggles
 name: Smart Goggles
 category: augmentations
-location: "Torso / Core"
+location: loc-torso
 nodes: 5
 cost: 160
 design_dc: 10
 craft_dc: 10
 description: 'Image Enhance, HUD, and Zoom.'
 stigma: None
-type: Cybernetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Negligible
 keywords: 'smart goggles, augmentation, cybernetic, negligible, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Torso / Core
+body_location: loc-torso
+augmentation_type_detail: Cybernetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **12.1 Mechanics of the Wearable**
 

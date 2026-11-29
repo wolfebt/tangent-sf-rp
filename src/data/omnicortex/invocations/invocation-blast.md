@@ -29,8 +29,11 @@ keywords: >-
   blast, plasma shot, fire blast, lightning bolt, single target devastation,
   thermal incinerator, concentrated energy
 negative_keywords: 'non-lethal stun, stealth dart, peaceful dialogue'
+discipline_ids:
+  - metafocus-energy
+area: area-single-target
+range: range-medium
 ---
-
 # BLAST Invocation
 
 ## Description & Ritual Details

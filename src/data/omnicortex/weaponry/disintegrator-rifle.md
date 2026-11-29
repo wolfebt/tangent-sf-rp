@@ -7,7 +7,7 @@ classification: Ranged (Energy)
 wielding: Two-Handed
 size: Medium
 damage: 3d6 Corrosive
-damage_type: Corrosive (Acid)
+damage_type: damage-energy-corrosive
 range: 50ft
 ammo: '10'
 ammunition: '10'

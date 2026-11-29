@@ -12,10 +12,10 @@ meta_level: '4'
 wealth_modifier: '+3'
 prominent_species: Alterian (High Aeld)
 typical_archetypes:
-  - The Diplomat
-  - The High Architect
-  - The Star Weaver
-  - The Sage
+  - The Envoy
+  - The Architect
+  - The Astromancer
+  - The Philosopher
 skill_package:
   - Attune (+5)
   - Diplomacy (+4)
@@ -63,15 +63,35 @@ recommended_species:
   - Alterian
   - Fey (Base)
   - Changeling (Doppelganger Hybrid)
+  - Doppelganger (Shifter)
+  - Draconian (Scaled Aeld)
+  - Kovian
+  - Vajar (Wilder)
+  - Sigal
+  - Whisper
+  - Caprian
+  - Kheen Human
+  - Varen (Gatekeeper)
+  - Mondi
+  - Ila (Progenitor Archon)
+  - Tenen (Sha’nor Spectral)
+  - Aetherion (Progenitor Construct)
+  - Eidolon (Aetherion Specialist)
+  - Golem (Arcane Construct)
+  - Thorn
 recommended_origins:
   - Enlightened
   - Research
   - Urban
+  - Aquatic
+  - Leisure
 recommended_occupations:
   - Representative
   - Scholar
   - Adept
   - Specialist
+  - Agent
+  - Entertainer
 keywords: >-
   arcane-affinity, magi-tech, long-view, high-refinement, diplomacy,
   crystalline-architecture, solar-sails, gerontocracy
@@ -79,7 +99,6 @@ negative_keywords: >-
   brute-force, heavy-armor, reckless, technophile-cybernetics, short-sighted,
   crude-industrial
 ---
-
 # 1.04. AELD PROVIDENCE: ALTERIAN ENCLAVE — CELESTINE (+3 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

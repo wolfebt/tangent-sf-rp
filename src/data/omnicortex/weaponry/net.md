@@ -5,7 +5,7 @@ category: weaponry
 damage: 1d6
 range: 20ft
 description: Weighted mesh net thrown to entangle and immobilize targets.
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Ranged (Ballistic)
 wielding: Two-Handed
 costs:

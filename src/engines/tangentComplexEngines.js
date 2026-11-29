@@ -648,30 +648,30 @@ export function getAugmentationLocation(aug) {
   if (!aug || typeof aug !== 'object') return 'Torso';
   let raw = aug.location || aug.body_location || aug.slot || '';
   if (Array.isArray(raw)) raw = raw[0] || '';
-  const loc = String(raw).trim().toLowerCase();
+  const loc = String(raw).trim().toLowerCase().replace(/[-_]/g, ' ');
 
   if (loc.includes('head') || loc.includes('cran') || loc.includes('eye') || loc.includes('opt') || loc.includes('neural') || loc.includes('brain') || loc.includes('sensory')) {
     return 'Head';
   }
-  if (loc.includes('left arm') || loc.includes('left_arm') || loc.includes('leftarm') || loc.includes('left hand') || loc.includes('left wrist') || loc.includes('l arm')) {
+  if (loc.includes('left arm') || loc.includes('leftarm') || loc.includes('left hand') || loc.includes('left wrist') || loc.includes('l arm')) {
     return 'LeftArm';
   }
-  if (loc.includes('right arm') || loc.includes('right_arm') || loc.includes('rightarm') || loc.includes('right hand') || loc.includes('right wrist') || loc.includes('r arm')) {
+  if (loc.includes('right arm') || loc.includes('rightarm') || loc.includes('right hand') || loc.includes('right wrist') || loc.includes('r arm')) {
     return 'RightArm';
   }
   if (loc.includes('arm') || loc.includes('hand') || loc.includes('wrist') || loc.includes('bionic arm')) {
     return 'LeftArm';
   }
-  if (loc.includes('left leg') || loc.includes('left_leg') || loc.includes('leftleg') || loc.includes('left foot') || loc.includes('l leg')) {
+  if (loc.includes('left leg') || loc.includes('leftleg') || loc.includes('left foot') || loc.includes('l leg')) {
     return 'LeftLeg';
   }
-  if (loc.includes('right leg') || loc.includes('right_leg') || loc.includes('rightleg') || loc.includes('right foot') || loc.includes('r leg')) {
+  if (loc.includes('right leg') || loc.includes('rightleg') || loc.includes('right foot') || loc.includes('r leg')) {
     return 'RightLeg';
   }
   if (loc.includes('leg') || loc.includes('foot') || loc.includes('feet') || loc.includes('tread') || loc.includes('locomotion')) {
     return 'LeftLeg';
   }
-  if (loc.includes('torso') || loc.includes('core') || loc.includes('chest') || loc.includes('dermal') || loc.includes('organ') || loc.includes('spine') || loc.includes('heart') || loc.includes('internal')) {
+  if (loc.includes('torso') || loc.includes('core') || loc.includes('chest') || loc.includes('dermal') || loc.includes('subdermal') || loc.includes('systemic') || loc.includes('organ') || loc.includes('spine') || loc.includes('heart') || loc.includes('internal')) {
     return 'Torso';
   }
   return 'Torso';

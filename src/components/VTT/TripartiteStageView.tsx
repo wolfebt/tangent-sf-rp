@@ -616,16 +616,20 @@ export const TripartiteStageView: React.FC<TripartiteStageViewProps> = ({
     activeScenario?.title
   ]);
 
+  const activeStageManifest = useStageStore((s) => s.stageManifest);
+  const stageManifestsByStory = useStageStore((s) => s.manifestsByStory);
+  const storyId = universeState?.id || 'default';
+  const storyStages = Array.isArray(universeState?.stages) ? universeState.stages : undefined;
+  const universeTechLevel = universeState?.techLevel;
+
   const effectiveCompiledStage = useMemo(() => {
     if (props.compiledStage) return props.compiledStage;
     if (!stageIdParam) return null;
-    const stageState = useStageStore.getState();
-    const storyStages = Array.isArray(universeState?.stages) ? universeState.stages : [];
-    const scopedBucket = stageState?.manifestsByStory?.[universeState?.id || 'default'] || [];
+    const scopedBucket = stageManifestsByStory?.[storyId] || [];
     const matchedManifest =
-      storyStages.find((s: any) => s?.id === stageIdParam) ||
+      (storyStages || []).find((s: any) => s?.id === stageIdParam) ||
       scopedBucket.find((s: any) => s?.id === stageIdParam) ||
-      (stageState?.stageManifest?.id === stageIdParam ? stageState.stageManifest : null);
+      (activeStageManifest?.id === stageIdParam ? activeStageManifest : null);
     if (!matchedManifest) return null;
     const boundMap = availableMaps.find((m: any) => m.id === matchedManifest.mapId) || currentMap || null;
     const boundScenario = flatScenarios.find((s: any) => s.id === matchedManifest.storyId) || activeScenario || null;
@@ -635,12 +639,25 @@ export const TripartiteStageView: React.FC<TripartiteStageViewProps> = ({
         mapAsset: boundMap,
         storyAsset: boundScenario,
         elementsCatalog: elementsCatalog || [],
-        universeState
+        universeState: { techLevel: universeTechLevel }
       });
     } catch {
       return null;
     }
-  }, [props.compiledStage, stageIdParam, universeState, availableMaps, currentMap, flatScenarios, activeScenario, elementsCatalog]);
+  }, [
+    props.compiledStage,
+    stageIdParam,
+    storyId,
+    storyStages,
+    universeTechLevel,
+    activeStageManifest,
+    stageManifestsByStory,
+    availableMaps,
+    currentMap,
+    flatScenarios,
+    activeScenario,
+    elementsCatalog
+  ]);
 
   // Seed adeStore storyFlags from compiledStage.variables
   useEffect(() => {

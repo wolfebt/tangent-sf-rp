@@ -3,7 +3,7 @@ id: species-human-argynt
 name: Argynt Human
 title: Argynt Human (Heavy Gravity Variant)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -24,7 +24,7 @@ specific_skill_bonuses: []
 bonus_skills: 5
 bonus_skill_choices:
   - Science
-  - Engineering
+  - Mechanic
   - Medicine
   - Athletics
 inherent_features: []
@@ -127,13 +127,20 @@ species_traits:
 recommended_factions:
   - The Outworlds
   - Coalition of Independent Worlds
+  - Impyrium Dominion
+  - Military Faction Template
 recommended_origins:
   - Hostile
   - Industrial
+  - Leisure
 recommended_occupations:
   - Builder
   - Soldier
   - Drifter
+  - Citizen
+  - Entertainer
+  - Merchant
+  - Representative
 keywords: 'radiation-immune, colloidal-silver, heavy-worlder, resilient, miner'
 negative_keywords: 'fragile, luxury, delicate, light-gravity'
 cp: 15
@@ -146,7 +153,6 @@ recommended_traits:
   - trait-reduced-sustenance
   - trait-hardy
 ---
-
 # **1.03.Humans.Argynt — Argynt (Aether-Touched Humans)**
 
 ## **Mechanical Summary Matrix**

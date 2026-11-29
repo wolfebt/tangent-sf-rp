@@ -64,7 +64,10 @@ export const ChatProvider = ({ children }) => {
 
   const [channels, setChannels] = useState(DEFAULT_PUBLIC_CHANNELS);
   const [activeChannelId, setActiveChannelId] = useState('public_general');
-  const [messages, setMessages] = useState([]);
+  const [liveMessages, setLiveMessages] = useState([]);
+  const [olderMessages, setOlderMessages] = useState([]);
+  const [hasMoreMessages, setHasMoreMessages] = useState(false);
+  const [loadingOlderMessages, setLoadingOlderMessages] = useState(false);
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [isCommsDockOpen, setIsCommsDockOpen] = useState(false);
   const [unreadCounts, setUnreadCounts] = useState({});
@@ -121,6 +124,8 @@ export const ChatProvider = ({ children }) => {
   const hiddenIdleTimerRef = useRef(null);
   const typingTimeoutRef = useRef(null);
   const lastTypingSentRef = useRef(0);
+  const lastNotifiedMsgIdByChannelRef = useRef({});
+  const [typingTick, setTypingTick] = useState(0);
 
   const [lastReadTimestamps, setLastReadTimestamps] = useState(() => {
     try {
@@ -323,10 +328,19 @@ export const ChatProvider = ({ children }) => {
     ChatService.initDefaultChannels();
   }, [currentUser]);
 
-  // Live Activity Telemetry descriptor for current user
+  const activeChannelMeta = useMemo(() => {
+    const ch = channels.find(c => c.id === activeChannelId);
+    return {
+      id: ch?.id || activeChannelId || null,
+      type: ch?.type || null,
+      displayName: ch?.displayName || null,
+      name: ch?.name || null
+    };
+  }, [channels, activeChannelId]);
+
+  // Live Activity Telemetry descriptor for current user (depends on primitives to avoid presence churn)
   const currentActivity = useMemo(() => {
     const path = location?.pathname || '';
-    const ch = channels.find(c => c.id === activeChannelId);
     const pName = selectedPersona?.name || selectedPersona?.['char-name'] || null;
     const pId = selectedPersona?.id || selectedPersona?.['character-doc-id'] || null;
 
@@ -360,11 +374,11 @@ export const ChatProvider = ({ children }) => {
         personaName: pName
       };
     }
-    if (ch) {
-      const isDirect = ch.type === 'direct' || String(ch.id).startsWith('dm_');
+    if (activeChannelMeta.id) {
+      const isDirect = activeChannelMeta.type === 'direct' || String(activeChannelMeta.id).startsWith('dm_');
       return {
         type: isDirect ? 'dm' : 'channel',
-        label: isDirect ? 'In Encrypted Direct Comms' : `HoloNet: ${ch.displayName || `#${ch.name}`}`,
+        label: isDirect ? 'In Encrypted Direct Comms' : `HoloNet: ${activeChannelMeta.displayName || `#${activeChannelMeta.name || 'general'}`}`,
         channelId: activeChannelId,
         squadId: null,
         personaId: pId,
@@ -379,7 +393,17 @@ export const ChatProvider = ({ children }) => {
       personaId: pId,
       personaName: pName
     };
-  }, [location?.pathname, channels, activeChannelId, activeGroup, activeChannelGroup, selectedPersona]);
+  }, [
+    location?.pathname,
+    activeChannelMeta.id,
+    activeChannelMeta.type,
+    activeChannelMeta.displayName,
+    activeChannelMeta.name,
+    activeChannelId,
+    activeGroup,
+    activeChannelGroup,
+    selectedPersona
+  ]);
 
   // Presence Heartbeat & Window Lifecycle Management (with 90s Tab-Blur Hysteresis)
   useEffect(() => {
@@ -415,7 +439,7 @@ export const ChatProvider = ({ children }) => {
         ? manualPresenceStatus
         : (isHidden ? 'idle' : 'online');
       ChatService.updateUserPresence(currentUser, statusToSend, buildExtra());
-    }, 60000);
+    }, 120000);
 
     const handleVisibilityChange = () => {
       const isVisible = document.visibilityState === 'visible';
@@ -578,30 +602,41 @@ export const ChatProvider = ({ children }) => {
     }
   }, [currentUser]);
 
-  // Subscribe to active channel messages
+  // Subscribe to active channel messages (with pagination reset & deduped notifications)
   useEffect(() => {
     if (!activeChannelId) return;
 
+    setOlderMessages([]);
+    setHasMoreMessages(false);
+    setLoadingOlderMessages(false);
     setLoadingMessages(true);
+    let initializedForChannel = false;
+
     const unsubscribe = ChatService.subscribeToMessages(activeChannelId, (newMessages) => {
-      setMessages(newMessages);
+      setLiveMessages(newMessages);
       setLoadingMessages(false);
+      if (newMessages.length >= 100) {
+        setHasMoreMessages(true);
+      }
 
       if (newMessages.length > 0) {
         const lastMsg = newMessages[newMessages.length - 1];
-        const isNotOwn = currentUser && lastMsg.senderId && lastMsg.senderId !== currentUser.uid;
+        const prevNotifiedId = lastNotifiedMsgIdByChannelRef.current[activeChannelId];
+        lastNotifiedMsgIdByChannelRef.current[activeChannelId] = lastMsg.id;
 
-        // Play subtle chirp if a new message arrives and it's not our own
-        if (isNotOwn) {
+        const isNewArrival = initializedForChannel && prevNotifiedId !== lastMsg.id;
+        initializedForChannel = true;
+
+        const isNotOwn = currentUser && lastMsg.senderId && lastMsg.senderId !== currentUser.uid;
+        if (isNewArrival && isNotOwn) {
           AudioService.playTerminalBeep(1350, 0.03);
         }
 
-        // If user is not currently viewing Comms or window is in background, track message as unseen
         const isViewing = typeof window !== 'undefined' && 
           (window.location.pathname.startsWith('/network') || window.location.pathname.startsWith('/comms')) && 
           document.visibilityState === 'visible';
 
-        if (!isViewing && isNotOwn) {
+        if (isNewArrival && !isViewing && isNotOwn) {
           setUnreadCounts(prev => ({
             ...prev,
             [activeChannelId]: (prev[activeChannelId] || 0) + 1
@@ -609,6 +644,8 @@ export const ChatProvider = ({ children }) => {
         } else if (isViewing) {
           markChannelAsRead(activeChannelId);
         }
+      } else {
+        initializedForChannel = true;
       }
     });
 
@@ -616,6 +653,48 @@ export const ChatProvider = ({ children }) => {
       if (unsubscribe) unsubscribe();
     };
   }, [activeChannelId, currentUser, markChannelAsRead]);
+
+  // Merge paginated older messages with live snapshot stream (deduplicated by ID)
+  const messages = useMemo(() => {
+    if (olderMessages.length === 0) return liveMessages;
+    const seen = new Set();
+    const merged = [];
+    for (const m of olderMessages) {
+      if (m?.id && !seen.has(m.id)) {
+        seen.add(m.id);
+        merged.push(m);
+      }
+    }
+    for (const m of liveMessages) {
+      if (m?.id && !seen.has(m.id)) {
+        seen.add(m.id);
+        merged.push(m);
+      }
+    }
+    return merged;
+  }, [olderMessages, liveMessages]);
+
+  const loadOlderMessages = useCallback(async () => {
+    if (!activeChannelId || loadingOlderMessages || !hasMoreMessages) return [];
+    const earliest = olderMessages[0] || liveMessages[0];
+    if (!earliest?.createdAt) {
+      setHasMoreMessages(false);
+      return [];
+    }
+    setLoadingOlderMessages(true);
+    try {
+      const older = await ChatService.fetchOlderMessages(activeChannelId, earliest, 50);
+      if (older.length < 50) {
+        setHasMoreMessages(false);
+      }
+      if (older.length > 0) {
+        setOlderMessages(prev => [...older, ...prev]);
+      }
+      return older;
+    } finally {
+      setLoadingOlderMessages(false);
+    }
+  }, [activeChannelId, loadingOlderMessages, hasMoreMessages, olderMessages, liveMessages]);
 
   const activeChannel = useMemo(() => {
     return channels.find(c => c.id === activeChannelId) || DEFAULT_PUBLIC_CHANNELS[0];
@@ -1240,7 +1319,18 @@ export const ChatProvider = ({ children }) => {
     ChatService.setChannelTypingStatus(activeChannelId, currentUser, displayName, true);
   }, [currentUser, activeChannelId, activeChannel, speakingMode, isCurrentChannelArchitect, selectedPersona, squadEnrolledPersona, currentUserCharacters, userHandle]);
 
-  // Active typing users in current channel (within last 6 seconds, excluding self)
+  // Periodically expire stale typing indicators when typingUsers map has active entries
+  useEffect(() => {
+    const map = activeChannel?.typingUsers;
+    const hasEntries = map && typeof map === 'object' && Object.values(map).some(Boolean);
+    if (!hasEntries) return;
+    const timer = setInterval(() => {
+      setTypingTick(t => t + 1);
+    }, 2000);
+    return () => clearInterval(timer);
+  }, [activeChannel?.typingUsers]);
+
+  // Active typing users in current channel (within last 6.5 seconds, excluding self)
   const activeTypingUsers = useMemo(() => {
     const map = activeChannel?.typingUsers;
     if (!map || typeof map !== 'object') return [];
@@ -1259,7 +1349,7 @@ export const ChatProvider = ({ children }) => {
       }
     });
     return list;
-  }, [activeChannel?.typingUsers, currentUser?.uid]);
+  }, [activeChannel?.typingUsers, currentUser?.uid, typingTick]);
 
   // Toggle emoji reaction on a message in the active channel
   const toggleMessageReaction = useCallback(async (messageId, emoji, targetChannelId = null) => {
@@ -1366,7 +1456,7 @@ export const ChatProvider = ({ children }) => {
     };
 
     AudioService.playTerminalBeep(1550, 0.04);
-    await ChatService.sendMessage(channelId, payload);
+    await ChatService.sendMessage(channelId, payload, { isReadOnly: Boolean(targetChan?.isReadOnly) });
   }, [activeChannelId, channels, activeChannel, activeChannelGroup, activeGroup, currentUser, userHandle, speakingMode, isCurrentChannelArchitect, selectedPersona, squadEnrolledPersona, currentUserCharacters, broadcastToVtt, openAuthModal, showToast]);
 
   const sendMessage = useCallback(async (text, customPayload = {}) => {
@@ -1493,7 +1583,7 @@ export const ChatProvider = ({ children }) => {
     ChatService.setChannelTypingStatus(targetChannelId, currentUser, operatorHandle, false);
 
     AudioService.playTerminalBeep(1450, 0.02);
-    await ChatService.sendMessage(targetChannelId, payload);
+    await ChatService.sendMessage(targetChannelId, payload, { isReadOnly: Boolean(targetChan?.isReadOnly) });
   }, [activeChannelId, channels, activeChannel, activeChannelGroup, activeGroup, currentUser, userHandle, speakingMode, isCurrentChannelArchitect, selectedPersona, squadEnrolledPersona, currentUserCharacters, sendDiceRoll, broadcastToVtt, replyingToMessage, openAuthModal, showToast]);
 
   // Pulse an Architect Docket Block directive card directly into the Squad's Comms channel
@@ -1660,6 +1750,10 @@ export const ChatProvider = ({ children }) => {
     await ChatService.clearChannelMessages(channelId, operator);
   }, [userHandle, currentUser]);
 
+  const getChannelDisplayName = useCallback((channel) => {
+    return ChatService.resolveDmDisplayName(channel, currentUser?.uid);
+  }, [currentUser?.uid]);
+
   const value = {
     channels,
     publicChannels,
@@ -1693,8 +1787,12 @@ export const ChatProvider = ({ children }) => {
     isCurrentChannelArchitect,
     squadEnrolledPersona,
     selectChannel,
+    getChannelDisplayName,
     messages,
     loadingMessages,
+    hasMoreMessages,
+    loadingOlderMessages,
+    loadOlderMessages,
     isCommsDockOpen,
     setIsCommsDockOpen,
     toggleCommsDock,

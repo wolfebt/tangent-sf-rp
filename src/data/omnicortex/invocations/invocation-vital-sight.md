@@ -30,8 +30,11 @@ keywords: >-
   vital sight, aura diagnostics, metabolic scanning, health detection, heartbeat
   aura, biological vision, cellular resonance scan
 negative_keywords: 'blind scan, technological thermal optic, mechanical sonar, blind spot'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-line-of-sight
 ---
-
 # VITAL SIGHT Invocation
 
 ## Description & Ritual Details

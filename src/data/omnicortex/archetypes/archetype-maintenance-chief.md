@@ -9,15 +9,15 @@ primary_attribute: Intellect
 secondary_attribute: Agility
 recommended_occupations:
   - Builder
-  - Spacer
+  - Drifter
 recommended_origins:
   - Industrial
   - Spacer
   - Urban
 recommended_factions:
-  - Mekan (Maintenance Hubs)
-  - Syndicate (Grid Techs)
-  - Impyrium
+  - The Mekan Collective
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Impyrium Dominion
 essential_skills:
   - Knowledge (Technology)
   - Vocation (Engineer)
@@ -46,8 +46,19 @@ modifiers: []
 keywords: 'maintenance chief, sentinel, defender, stability, order, support, repair'
 negative_keywords: 'mindless-brute, reckless, illiterate, chaotic-anarchist, unreliable'
 cp_chassis: 80
+faction_subdivisions:
+  - Mekan (Maintenance Hubs)
+  - Syndicate (Grid Techs)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Android
+  - Cyberform Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Maintenance Chief
 
 

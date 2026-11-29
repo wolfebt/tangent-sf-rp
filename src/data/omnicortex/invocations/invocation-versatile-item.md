@@ -34,8 +34,11 @@ keywords: >-
   size alteration, molecular restructuring, petrification, anatomical morph,
   material transmutation
 negative_keywords: 'static purist, pure energy, unalterable dogma, ethereal incorporeal'
+discipline_ids:
+  - metafocus-matter
+area: area-single-target
+range: range-self-touch
 ---
-
 # VERSATILE ITEM Invocation
 
 ## Description & Ritual Details

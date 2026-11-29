@@ -3,7 +3,7 @@ id: species-human-base
 name: Human (Base)
 title: Human (Standard Baseline)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -19,12 +19,11 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Physical Skills
-  - Mental Skills
-  - Persuasion
+  - Athletics
+  - Academics
+  - Diplomacy
   - Streetwise
   - Technology
-  - Athletics
 inherent_features: []
 bonus_features: 1
 bonus_feature_choices: []
@@ -61,19 +60,45 @@ recommended_factions:
   - The Ascendancy
   - The Entari Combine
   - Coalition of Independent Worlds
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - Impyrium Dominion
+  - Dracon Dynasty
+  - The Outworlds
+  - Radiant Impyrium
+  - Corporate Faction Template
+  - Cosmic Justice Faction Template
+  - Criminal Faction Template
+  - Industrial Faction Template
+  - Interstellar Diplomats Faction Template
+  - Mercenary Faction Template
+  - Military Faction Template
+  - Planetary Faction Template
+  - Political Faction Template
+  - Rebel Faction Template
+  - Religious Cult Faction Template
+  - Space Exploration Faction Template
+  - Space Pirate Faction Template
+  - Space Religion Faction Template
+  - Space Tourism Faction Template
 recommended_origins:
   - Colony
   - Urban
   - Spacer
   - Agricultural
+  - Industrial
 recommended_occupations:
   - Citizen
   - Soldier
   - Merchant
   - Scholar
   - Scout
+  - Agent
+  - Builder
+  - Criminal
+  - Drifter
+  - Entertainer
+  - Representative
+  - Specialist
 keywords: 'adaptable, ubiquitous, ambitious, versatile, tenacious, core-lineage'
 negative_keywords: 'environmental-extremophile, biologically-inflexible'
 cp: 13
@@ -81,7 +106,6 @@ bp: 13
 cp_cost: 13
 recommended_traits: []
 ---
-
 # **1.03.Humans.Base — Baseline Humans**
 
 ## **Mechanical Summary Matrix**

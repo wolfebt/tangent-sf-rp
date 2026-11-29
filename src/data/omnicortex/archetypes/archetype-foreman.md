@@ -8,16 +8,16 @@ core_concept: Leadership / Logistics / Intimidation
 primary_attribute: Charisma
 secondary_attribute: Stamina
 recommended_occupations:
-  - Citizen (Worker)
+  - Citizen
   - Builder
 recommended_origins:
   - Industrial
   - Colony
   - Urban
 recommended_factions:
-  - Syndicate (Labor Oversight)
-  - Outworlds (Mine Bosses)
-  - Impyrium
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Outworlds
+  - Impyrium Dominion
 essential_skills:
   - Intimidation
   - Leadership
@@ -44,8 +44,19 @@ modifiers: []
 keywords: 'foreman, sentinel, defender, stability, order, leadership, logistics'
 negative_keywords: 'chaotic-anarchist, unreliable, reckless-gambler, anti-social, mute'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Labor Oversight)
+  - Outworlds (Mine Bosses)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Foreman
 
 

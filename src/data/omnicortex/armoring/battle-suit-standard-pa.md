@@ -9,10 +9,12 @@ dr: 40
 sp: 120
 durability: 120
 body_locations:
-  - Head
-  - Torso
-  - Arms
-  - Legs
+  - loc-head
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 coverage: Bulwark
 component_slots: 15
 sockets:

@@ -133,6 +133,7 @@ const FolioFacadeBridge = ({ children }) => {
     allowPlayerOverride: identity.allowPlayerOverride,
     isPlayerOverride: identity.isPlayerOverride,
     isFolioLockedOut: identity.isFolioLockedOut,
+    setIsReadOnly: identity.setIsReadOnly,
     lockPersona: identity.lockPersona,
     unlockPersona: identity.unlockPersona,
     setPersonaAllowPlayerOverride: identity.setPersonaAllowPlayerOverride,
@@ -193,6 +194,7 @@ const FolioFacadeBridge = ({ children }) => {
     handleToggleDeployCompanion: inventory.handleToggleDeployCompanion,
     publicCatalog: inventory.publicCatalog,
     publicPersonas: inventory.publicCatalog,
+    loadPublicPersonas: inventory.loadPublicPersonas,
     togglePersonaVisibility: inventory.togglePersonaVisibility,
     clonePublicPersona: inventory.clonePublicPersona,
 
@@ -232,7 +234,7 @@ const FolioFacadeBridge = ({ children }) => {
     setIsGMConfirmed: vitals.setIsGMConfirmed,
     isProtectedGameStat: vitals.isProtectedGameStat,
     isDynamicOperationalStat: vitals.isDynamicOperationalStat,
-    isReadOnly: vitals.isReadOnly
+    isReadOnly: Boolean(identity.isReadOnly ?? vitals.isReadOnly)
   }), [identity, stats, inventory, vitals]);
 
   return (

@@ -15,10 +15,10 @@ wealth_modifier: '0'
 prominent_species: Variable (Usually homogenous to their ruling government)
 typical_archetypes:
   - The Officer
-  - The Special Forces Operative
-  - The Artillery Specialist
-  - The Combat Pilot
-  - The Drill Instructor
+  - The Operative
+  - The Demolisher
+  - The Ace
+  - The Veteran
 skill_package:
   - Combat (Any) (+5)
   - Tactics (+5)
@@ -51,6 +51,11 @@ recommended_species:
   - Janissary (Gen-E)
   - Rautha Human
   - Argynt Human
+  - Draconian (Scaled Aeld)
+  - Graa (Auluran Heavy)
+  - Digon (Gen-E)
+  - Draconic Human
+  - Kannid
 recommended_origins:
   - Militaristic
   - Industrial
@@ -65,7 +70,6 @@ keywords: >-
   combined-arms, martial-doctrine
 negative_keywords: 'insubordination, mutinous, undisciplined-militia, pacifism, loose-mercenary'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 12. MILITARY ARMADA (+2 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

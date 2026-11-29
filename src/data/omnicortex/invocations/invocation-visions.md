@@ -36,8 +36,11 @@ keywords: >-
 negative_keywords: >-
   mindless brute, crude demolition, blind aggression, anti-intellectual, loud
   bludgeoning
+discipline_ids:
+  - metafocus-mental
+area: area-single-target
+range: range-self-touch
 ---
-
 # VISIONS Invocation
 
 ## Description & Ritual Details

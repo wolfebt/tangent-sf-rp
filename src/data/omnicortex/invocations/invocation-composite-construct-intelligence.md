@@ -3,7 +3,9 @@ id: invocation-composite-construct-intelligence
 name: Construct Intelligence
 category: invocations
 invocation_type: Composite Invocation
-requisite_disciplines: Mental + Energy
+requisite_disciplines: &ref_0
+  - metafocus-mental
+  - metafocus-energy
 description: >-
   Imbues an inanimate computer network or robotic chassis with an awakened
   pseudo-sentient spirit.
@@ -33,6 +35,9 @@ keywords: >-
   technomancy, synthetic sapience, machine spirit, cyber cognition, matrix
   awakening, energy infusion, AI animism
 negative_keywords: 'feral primal, biological purity, anti-tech, stone age'
+discipline_ids: *ref_0
+area: area-single-target
+range: range-close
 ---
 # Construct Intelligence (Composite Invocation)
 

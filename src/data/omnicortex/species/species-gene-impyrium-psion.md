@@ -3,7 +3,7 @@ id: species-gene-impyrium-psion
 name: Impyrium Psion (Gen-E)
 title: Impyrium Psion (Imperial Inquisitor)
 category: species
-parent_species: "Humans (Gen-E)"
+parent_species: Humans (Gen-E)
 type:
   - species_type-humanoid
 size:
@@ -23,9 +23,9 @@ bonus_skills: 10
 bonus_skill_choices:
   - Attune
   - Insight
-  - Discipline
+  - Metaphysics
   - Investigation
-  - Intimidation
+  - Intimidate
 inherent_features:
   - general-benefit-status
 bonus_features: 0
@@ -150,10 +150,12 @@ species_traits: *ref_0
 recommended_factions:
   - Impyrium Dominion
   - Radiant Impyrium
+  - The Ascendancy
 recommended_origins:
   - Enlightened
   - Militaristic
   - Urban
+  - Research
 recommended_occupations:
   - Adept
   - Agent
@@ -170,7 +172,6 @@ recommended_traits:
   - trait-low-light-vision
   - trait-longevity
 ---
-
 # **1.03.Humans.ImpyriumPsion — Impyrium Psion**
 
 ## **Mechanical Summary Matrix**

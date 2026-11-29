@@ -15,9 +15,9 @@ recommended_origins:
   - Urban
   - Leisure
 recommended_factions:
-  - Alterian Enclave (Historians)
-  - Impyrium (Archivists)
-  - Entari Combine
+  - The Alterian Enclave
+  - Impyrium Dominion
+  - The Entari Combine
 essential_skills:
   - Expression (Oratory)
   - Knowledge (History)
@@ -46,8 +46,20 @@ modifiers: []
 keywords: 'chronicler, visionary, idealist, leadership, charisma, bard, historian'
 negative_keywords: 'mindless-brute, reckless, illiterate, anti-social, mute'
 cp_chassis: 80
+faction_subdivisions:
+  - Alterian Enclave (Historians)
+  - Impyrium (Archivists)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Alterian
+  - Sigal
+recommended_features:
+  - skill-silver-tongue
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Chronicler
 
 

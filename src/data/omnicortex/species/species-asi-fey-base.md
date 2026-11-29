@@ -22,9 +22,9 @@ specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
   - Attune
-  - Perception
-  - Trickery
-  - Performance
+  - Alertness
+  - Bluff
+  - Acting
   - Stealth
 inherent_features: []
 bonus_features: 0
@@ -113,6 +113,9 @@ recommended_factions:
   - Aeld Providence
   - The Alterian Enclave
   - Supernatural Faction Template
+  - Environmental Faction Template
+  - Religious Cult Faction Template
+  - Space Religion Faction Template
 recommended_origins:
   - Enlightened
   - Leisure
@@ -131,7 +134,6 @@ recommended_traits:
   - trait-regeneration
   - trait-immortal
 ---
-
 # **1.03.Asi.Fey — Fey (Diminutive Anthropomorphic Asi)**
 
 ## **Mechanical Summary Matrix**

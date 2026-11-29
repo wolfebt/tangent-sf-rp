@@ -56,11 +56,16 @@ export function deployCompiledPackage(
   }
 
   // Update token positions in ephemeral state
-  tokens.forEach((tok: any) => {
-    if (tok.x != null && tok.y != null) {
-      engineStore.updatePosition(tok.id, tok.x, tok.y);
+  const posUpdates = tokens
+    .filter((tok: any) => tok.x != null && tok.y != null)
+    .map((tok: any) => ({ id: tok.id, x: tok.x, y: tok.y }));
+  if (posUpdates.length > 0) {
+    if (typeof (engineStore as any).updatePositionsBatch === 'function') {
+      (engineStore as any).updatePositionsBatch(posUpdates);
+    } else {
+      posUpdates.forEach((u) => engineStore.updatePosition(u.id, u.x, u.y));
     }
-  });
+  }
 
   // 2. Prepare tokens and objects for map state
   const patchedTokens = tokens.map((t: any) => ({

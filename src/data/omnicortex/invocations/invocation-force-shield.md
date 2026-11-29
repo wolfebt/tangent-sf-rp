@@ -17,6 +17,8 @@ recommended_factions:
   - The Alterian Enclave
   - The Ascendancy
   - Military Faction Template
+  - Impyrium Dominion
+  - Draconian Order
 recommended_origins:
   - Enlightened
   - Militaristic
@@ -29,8 +31,11 @@ keywords: >-
   force shield, reaction parry, hard-light buckler, impact deflection, kinetic
   intercept, instantaneous shield
 negative_keywords: 'slow parry, heavy tower shield, encumbered defense'
+discipline_ids:
+  - metafocus-energy
+area: area-single-target
+range: range-self-touch
 ---
-
 # FORCE SHIELD Invocation
 
 ## Description & Ritual Details

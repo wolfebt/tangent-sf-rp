@@ -15,9 +15,9 @@ recommended_origins:
   - Colony
   - Urban
 recommended_factions:
-  - Coalition (Independence)
-  - Outworlds
-  - Syndicate (Unionizers)
+  - Coalition of Independent Worlds
+  - The Outworlds
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Leadership
   - Diplomacy
@@ -43,8 +43,19 @@ modifiers: []
 keywords: 'revolutionary, visionary, idealist, leadership, charisma, leader, agitator'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Coalition (Independence)
+  - Syndicate (Unionizers)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Revolutionary
 
 

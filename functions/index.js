@@ -84,12 +84,66 @@ function applyCorsHeaders(req, res, methods = 'POST, OPTIONS', headers = 'Conten
   res.set('Access-Control-Allow-Headers', headers);
 }
 
+function parseVoiceRoomTarget(safeRoomName) {
+  let normalized = safeRoomName;
+  let prefixType = '';
+  if (normalized.startsWith('tangent_freq_')) {
+    prefixType = 'tangent_freq_';
+    normalized = normalized.slice('tangent_freq_'.length);
+  } else if (normalized.startsWith('tangent_squad_')) {
+    prefixType = 'tangent_squad_';
+    normalized = normalized.slice('tangent_squad_'.length);
+  } else if (normalized.startsWith('tangent_team_')) {
+    prefixType = 'tangent_team_';
+    normalized = normalized.slice('tangent_team_'.length);
+  }
+  return { normalized, prefixType };
+}
+
+function sanitizeVoiceMetadata(rawMetadata, { isPrivileged, isRoomArchitect }) {
+  let parsed = {};
+  if (rawMetadata && typeof rawMetadata === 'object' && !Array.isArray(rawMetadata)) {
+    parsed = rawMetadata;
+  } else if (typeof rawMetadata === 'string' && rawMetadata.trim()) {
+    try {
+      const candidate = JSON.parse(rawMetadata);
+      if (candidate && typeof candidate === 'object' && !Array.isArray(candidate)) {
+        parsed = candidate;
+      }
+    } catch {
+      parsed = {};
+    }
+  }
+
+  const safeMeta = {};
+  const blockedAuthorityKeys = new Set(['isGm', 'serverRole', 'admin', 'isAdmin', 'role']);
+  for (const [k, v] of Object.entries(parsed)) {
+    if (blockedAuthorityKeys.has(k)) continue;
+    if (v === null || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) {
+      safeMeta[k] = v;
+    } else if (typeof v === 'string') {
+      safeMeta[k] = k === 'avatar' ? v.slice(0, 2048) : v.slice(0, 128);
+    }
+  }
+  if (typeof parsed.personaRole === 'string') {
+    safeMeta.personaRole = parsed.personaRole.slice(0, 128);
+  } else if (typeof parsed.role === 'string') {
+    safeMeta.personaRole = parsed.role.slice(0, 128);
+  }
+
+  const serverRole = isPrivileged ? 'admin' : (isRoomArchitect ? 'architect' : 'operative');
+  safeMeta.serverRole = serverRole;
+  safeMeta.isGm = Boolean(isPrivileged || isRoomArchitect);
+
+  return JSON.stringify(safeMeta);
+}
+
 /**
  * Cloud Function: getLiveKitToken
  * Securely signs LiveKit JWT tokens server-side for authenticated users only.
  */
 exports.getLiveKitToken = onRequest({ region: 'us-central1', invoker: 'public' }, async (req, res) => {
-  applyCorsHeaders(req, res, 'POST, OPTIONS', 'Content-Type, Authorization');
+  applyCorsHeaders(req, res, 'POST, OPTIONS', 'Content-Type, Authorization, X-Firebase-AppCheck');
 
   if (req.method === 'OPTIONS') {
     return res.status(204).send('');
@@ -105,6 +159,19 @@ exports.getLiveKitToken = onRequest({ region: 'us-central1', invoker: 'public' }
     decodedUser = await authenticateRequest(req);
   } catch (authErr) {
     return res.status(401).json({ error: authErr.message || 'Authentication required' });
+  }
+
+  // Optional / enforced Firebase App Check verification
+  const appCheckToken = req.headers?.['x-firebase-appcheck'];
+  if (process.env.ENFORCE_APP_CHECK === 'true' && !appCheckToken) {
+    return res.status(401).json({ error: 'App Check token required.' });
+  }
+  if (appCheckToken && typeof admin.appCheck === 'function') {
+    try {
+      await admin.appCheck().verifyToken(String(appCheckToken));
+    } catch {
+      return res.status(401).json({ error: 'Invalid App Check token.' });
+    }
   }
 
   if (!checkUserRateLimit(decodedUser.uid)) {
@@ -126,10 +193,10 @@ exports.getLiveKitToken = onRequest({ region: 'us-central1', invoker: 'public' }
       return res.status(400).json({ error: 'Invalid parameter: name exceeds 128 characters.' });
     }
 
-    const serializedMetadata = metadata !== undefined
-      ? (typeof metadata === 'string' ? metadata : JSON.stringify(metadata))
-      : '';
-    if (serializedMetadata.length > 2048) {
+    const rawMetadataLength = metadata !== undefined
+      ? (typeof metadata === 'string' ? metadata : JSON.stringify(metadata)).length
+      : 0;
+    if (rawMetadataLength > 2048) {
       return res.status(400).json({ error: 'Invalid parameter: metadata exceeds 2048 characters.' });
     }
 
@@ -137,12 +204,21 @@ exports.getLiveKitToken = onRequest({ region: 'us-central1', invoker: 'public' }
     // If identity is provided in body, only allow override if user has admin/GM role.
     const isPrivileged = !!(decodedUser.admin || decodedUser.role === 'admin' || decodedUser.role === 'GM');
     const identity = (isPrivileged && req.body?.identity) ? String(req.body.identity) : decodedUser.uid;
+    let isRoomArchitect = isPrivileged;
 
-    // Room membership ACL check for scoped group/campaign rooms when Firestore is available
+    // Room membership ACL check for scoped rooms when Firestore is available
     if (!isPrivileged && typeof admin.firestore === 'function') {
       const db = admin.firestore();
-      if (safeRoomName.startsWith('group_chan_') || safeRoomName.startsWith('group_')) {
-        const groupId = safeRoomName.replace(/^group_(?:chan_)?/, '');
+      const { normalized, prefixType } = parseVoiceRoomTarget(safeRoomName);
+
+      if (!normalized) {
+        return res.status(400).json({ error: 'Invalid room identifier.' });
+      }
+
+      if (normalized.startsWith('public_') || safeRoomName === 'tangent_team_general') {
+        isRoomArchitect = false;
+      } else if (prefixType === 'tangent_squad_' || normalized.startsWith('group_chan_') || normalized.startsWith('group_')) {
+        const groupId = normalized.replace(/^group_(?:chan_)?/, '');
         if (!groupId) {
           return res.status(400).json({ error: 'Invalid group room identifier.' });
         }
@@ -153,11 +229,13 @@ exports.getLiveKitToken = onRequest({ region: 'us-central1', invoker: 'public' }
         const gData = groupSnap.data() || {};
         const members = Array.isArray(gData.members) ? gData.members : [];
         const coArchs = Array.isArray(gData.coArchitects) ? gData.coArchitects : [];
-        if (gData.creatorId !== decodedUser.uid && !members.includes(decodedUser.uid) && !coArchs.includes(decodedUser.uid)) {
+        const isGroupArch = gData.creatorId === decodedUser.uid || coArchs.includes(decodedUser.uid);
+        if (!isGroupArch && !members.includes(decodedUser.uid)) {
           return res.status(403).json({ error: 'Forbidden: Not a member of the target group room.' });
         }
-      } else if (safeRoomName.startsWith('campaign_')) {
-        const campaignId = safeRoomName.replace(/^campaign_/, '');
+        isRoomArchitect = isGroupArch;
+      } else if (normalized.startsWith('campaign_')) {
+        const campaignId = normalized.replace(/^campaign_/, '');
         if (!campaignId) {
           return res.status(400).json({ error: 'Invalid campaign room identifier.' });
         }
@@ -168,10 +246,47 @@ exports.getLiveKitToken = onRequest({ region: 'us-central1', invoker: 'public' }
         const cData = campSnap.data() || {};
         const memberIds = Array.isArray(cData.memberIds) ? cData.memberIds : [];
         const gmIds = Array.isArray(cData.gmIds) ? cData.gmIds : [];
-        if (cData.ownerId !== decodedUser.uid && !memberIds.includes(decodedUser.uid) && !gmIds.includes(decodedUser.uid)) {
+        const isCampArch = cData.ownerId === decodedUser.uid || gmIds.includes(decodedUser.uid);
+        if (!isCampArch && !memberIds.includes(decodedUser.uid)) {
           return res.status(403).json({ error: 'Forbidden: Not a member of the target campaign room.' });
         }
+        isRoomArchitect = isCampArch;
+      } else {
+        // Channel-backed rooms: dm_*, custom_*, persona_log_*, tangent_freq_<channelId>, or direct channel IDs
+        const chanSnap = await db.collection('channels').doc(normalized).get();
+        if (!chanSnap.exists) {
+          return res.status(403).json({ error: 'Forbidden: Target voice channel does not exist.' });
+        }
+        const chData = chanSnap.data() || {};
+        const members = Array.isArray(chData.members) ? chData.members : [];
+        const isChanPublic = chData.isPublic === true || chData.type === 'public';
+        const isChanCreator = chData.createdById === decodedUser.uid || chData.createdBy === decodedUser.uid;
+        let isAuthorized = isChanPublic || isChanCreator || members.includes(decodedUser.uid);
+        let isGroupArch = false;
+
+        if (chData.groupId) {
+          const groupSnap = await db.collection('game_groups').doc(String(chData.groupId)).get();
+          if (groupSnap.exists) {
+            const gData = groupSnap.data() || {};
+            const gMembers = Array.isArray(gData.members) ? gData.members : [];
+            const gCoArchs = Array.isArray(gData.coArchitects) ? gData.coArchitects : [];
+            isGroupArch = gData.creatorId === decodedUser.uid || gCoArchs.includes(decodedUser.uid);
+            if (isGroupArch || gMembers.includes(decodedUser.uid)) {
+              isAuthorized = true;
+            }
+          }
+        }
+
+        if (!isAuthorized) {
+          return res.status(403).json({ error: 'Forbidden: Not authorized for target voice channel.' });
+        }
+        isRoomArchitect = isChanCreator || isGroupArch;
       }
+    }
+
+    const serializedMetadata = sanitizeVoiceMetadata(metadata, { isPrivileged, isRoomArchitect });
+    if (serializedMetadata.length > 2048) {
+      return res.status(400).json({ error: 'Invalid parameter: metadata exceeds 2048 characters.' });
     }
 
     apiKey = process.env.LIVEKIT_API_KEY || getLegacyConfig().livekit?.api_key || '';

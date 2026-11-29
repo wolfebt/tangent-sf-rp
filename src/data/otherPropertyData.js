@@ -519,7 +519,7 @@ export const DEFAULT_OTHER_PROPERTY = [
       5
     ],
     "keywords": "precious metal, platinum, iridium, gold, bullion, barter, frontier, entari combine, trade",
-    "negative_keywords": "",
+    "negative_keywords": "digital-only currency, untraceable crypto, counterfeit, worthless scrap, non-transferable credit",
     "description": "Assayed and stamped precious metal bullion bar of refined platinum and iridium, universally accepted across the Commodities & Exchange Matrix from primitive worlds to Entari Combine ports.",
     "notes": "Retains full exchange value across all Tech Levels and disconnected frontier sectors.",
     "mechanic": "Universal physical trade commodity worth 640 Cr (CR 15 value).",

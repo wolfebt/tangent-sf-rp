@@ -2,14 +2,14 @@
 id: insectoid-limb
 name: Insectoid Limb
 category: augmentations
-location: "Arms / Hands"
+location: loc-left-arm
 nodes: 12
 cost: 10240
 design_dc: 25
 craft_dc: 25
 description: "**Modifier:** As Synth Arm/Leg, +50% Cost, +5 DC.\r\n**Nodes:** 12"
 stigma: None
-type: Cybernetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Negligible
 keywords: 'insectoid limb, augmentation, cybernetic, negligible, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Arms / Hands
+body_location: loc-left-arm
+augmentation_type_detail: Cybernetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **4.4 Exotic Limbs (TL 4\)**
 

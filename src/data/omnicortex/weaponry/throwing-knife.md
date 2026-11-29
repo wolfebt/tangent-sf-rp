@@ -5,7 +5,7 @@ category: weaponry
 damage: 2d4
 range: 20ft
 description: Aerodynamically balanced blade weighted for silent ranged throws.
-damage_type: Kinetic
+damage_type: damage-kinetic-slashing
 classification: Melee (Piercing)
 wielding: One-Handed
 costs:

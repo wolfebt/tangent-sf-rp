@@ -15,9 +15,9 @@ recommended_origins:
   - Urban
   - Enlightened
 recommended_factions:
-  - Entari Combine (Culture)
-  - Alterian Enclave
-  - Syndicate (Media)
+  - The Entari Combine
+  - The Alterian Enclave
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Acrobatics
   - Expression (any)
@@ -44,8 +44,20 @@ modifiers: []
 keywords: 'virtuoso, operative, artisan, adaptable, specialist, social, distraction'
 negative_keywords: 'incompetent, untrained, undisciplined'
 cp_chassis: 80
+faction_subdivisions:
+  - Entari Combine (Culture)
+  - Syndicate (Media)
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+recommended_features:
+  - skill-silver-tongue
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Virtuoso
 
 

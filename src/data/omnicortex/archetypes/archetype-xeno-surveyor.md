@@ -15,9 +15,9 @@ recommended_origins:
   - Spacer
   - Research
 recommended_factions:
-  - Ascendancy (Reach Surveyors)
-  - Outworlds
-  - Auluran
+  - The Ascendancy
+  - The Outworlds
+  - Auluran Clans
 essential_skills:
   - Knowledge (Survival)
   - Navigation
@@ -44,8 +44,18 @@ modifiers: []
 keywords: 'xeno-surveyor, savant, rational, intellect, strategist, exploration, science'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Ascendancy (Reach Surveyors)
+recommended_species:
+  - Human (Base)
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Xeno-Surveyor
 
 

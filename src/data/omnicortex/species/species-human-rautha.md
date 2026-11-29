@@ -3,7 +3,7 @@ id: species-human-rautha
 name: Rautha Human
 title: Rautha Human (Predator Variant)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -24,7 +24,7 @@ specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
   - Acrobatics
-  - Perception
+  - Alertness
   - Stealth
   - Survival
   - Athletics
@@ -103,16 +103,21 @@ traits: &ref_0
   - trait-scent
 species_traits: *ref_0
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - Mercenary Faction Template
+  - Coalition of Independent Worlds
+  - Military Faction Template
+  - Post-apocalyptic Faction Template
 recommended_origins:
   - Urban
   - Hostile
   - Militaristic
+  - Agricultural
 recommended_occupations:
   - Scout
   - Agent
   - Soldier
+  - Drifter
 keywords: 'feline-reflexes, parkour, urban-predator, stealth-recon, desert-hunter'
 negative_keywords: 'slow, clumsy, heavy-armor, aquatic'
 cp: 36
@@ -120,7 +125,6 @@ bp: 36
 cp_cost: 36
 recommended_traits: []
 ---
-
 # **1.03.Humans.Rautha — Rautha (Caudal Variant Humans)**
 
 ## **Mechanical Summary Matrix**

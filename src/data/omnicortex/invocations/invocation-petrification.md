@@ -31,11 +31,14 @@ recommended_occupations:
   - Scholar
 keywords: >-
   petrification, transmutation, bio-grafting, shapeshifting, cellular mutation,
-  size alteration, molecular restructuring, petrification, anatomical morph,
-  material transmutation
+  size alteration, molecular restructuring, anatomical morph, material
+  transmutation
 negative_keywords: 'static purist, pure energy, unalterable dogma, ethereal incorporeal'
+discipline_ids:
+  - metafocus-matter
+area: area-single-target
+range: range-medium
 ---
-
 # PETRIFICATION Invocation
 
 ## Description & Ritual Details

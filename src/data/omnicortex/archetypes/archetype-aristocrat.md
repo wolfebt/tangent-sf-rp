@@ -8,16 +8,16 @@ core_concept: Resource Access / Face / Leader
 primary_attribute: Charisma
 secondary_attribute: Intellect
 recommended_occupations:
-  - Noble
+  - Representative
   - Citizen
 recommended_origins:
   - Leisure
   - Urban
   - Enlightened
 recommended_factions:
-  - Dracon Dynasty (Nobility)
-  - Impyrium (Patricians)
-  - Alterian Enclave (Elders)
+  - Dracon Dynasty
+  - Impyrium Dominion
+  - The Alterian Enclave
 essential_skills:
   - Diplomacy
   - Knowledge (History)
@@ -44,8 +44,20 @@ modifiers: []
 keywords: 'aristocrat, visionary, idealist, leadership, charisma, resource access, face'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Dracon Dynasty (Nobility)
+  - Impyrium (Patricians)
+  - Alterian Enclave (Elders)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Alterian
+  - Sigal
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Aristocrat
 
 

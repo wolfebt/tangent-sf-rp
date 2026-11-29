@@ -5,7 +5,7 @@ category: weaponry
 damage: 5d8
 range: 500ft
 ammo: '10'
-damage_type: Kinetic
+damage_type: damage-kinetic-concussive
 classification: Heavy (Ballistic)
 wielding: Two-Handed
 costs:

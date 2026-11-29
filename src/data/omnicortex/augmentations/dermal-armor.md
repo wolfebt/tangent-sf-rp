@@ -2,14 +2,14 @@
 id: dermal-armor
 name: Dermal Armor
 category: augmentations
-location: "Full Body / Systemic"
+location: loc-systemic
 nodes: 4
 cost: 2560
 design_dc: 20
 craft_dc: 20
 description: See Integrated Cybernetic Armor (Section 5.1).
 stigma: None
-type: Cybernetic Armor
+type: aug_type-dermal
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Standard
 keywords: 'dermal armor, augmentation, cybernetic armor, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Full Body / Systemic
+body_location: loc-systemic
+augmentation_type_detail: Cybernetic Armor
+augmentation_type: aug_type-dermal
 ---
 Category: **5.1 Integrated Cybernetic Armor**
 

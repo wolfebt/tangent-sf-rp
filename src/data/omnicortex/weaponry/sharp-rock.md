@@ -4,7 +4,7 @@ name: Sharp Rock
 category: weaponry
 damage: 1d4
 range: '- / 20ft'
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Melee (Slashing)
 wielding: One-Handed
 costs:

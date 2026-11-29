@@ -2,14 +2,14 @@
 id: holophotonic-gear
 name: Holophotonic Gear
 category: augmentations
-location: "Torso / Core"
+location: loc-torso
 nodes: 3
 cost: 2560
 design_dc: 20
 craft_dc: 20
 description: Implanted Holophotonic Emitter.
 stigma: None
-type: Esoteric
+type: aug_type-metaphysical
 costs:
   cp: 1
   bp: 1
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Standard
 keywords: 'holophotonic gear, augmentation, esoteric, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Torso / Core
+body_location: loc-torso
+augmentation_type_detail: Esoteric
+augmentation_type: aug_type-metaphysical
 ---
 Category: **9\. TL5 Advanced Augmentations**
 

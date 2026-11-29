@@ -7,7 +7,7 @@ classification: Ranged (Ballistic)
 wielding: One-Handed
 size: Tiny
 damage: Frictionless oil
-damage_type: Kinetic
+damage_type: damage-kinetic-concussive
 range: 20ft (Thrown) / 100ft (Launched)
 ammo: '1'
 ammunition: '1'
@@ -45,7 +45,7 @@ description: >-
 mechanic: >-
   Damage: Frictionless oil (Kinetic) | Range: 20ft (Thrown) / 100ft (Launched) |
   Ammo: 1 | Special: 20ft Blast, Reflex CR 20 | Craft DC: 10 (160 Cr)
-keywords: 'grenade, slick, weapon, grenade, kinetic, tl-3'
+keywords: 'grenade, slick, weapon, kinetic, tl-3'
 negative_keywords: 'unarmed, grapple'
 ---
 Coats a 20ft area in frictionless polymer lubricant requiring a CR 20 Reflex save to remain standing.

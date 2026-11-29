@@ -9,15 +9,15 @@ primary_attribute: Charisma
 secondary_attribute: Intellect
 recommended_occupations:
   - Agent
-  - Citizen (Corporate)
+  - Citizen
 recommended_origins:
   - Urban
   - Industrial
   - Leisure
 recommended_factions:
-  - Syndicate (Executives)
-  - Entari Combine (Trade Reps)
-  - Ascendancy
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Entari Combine
+  - The Ascendancy
 essential_skills:
   - Diplomacy
   - Insight
@@ -46,8 +46,19 @@ modifiers: []
 keywords: 'company man, sentinel, defender, stability, order, resource access, face'
 negative_keywords: 'mindless-brute, reckless, illiterate, chaotic-anarchist, unreliable'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Executives)
+  - Entari Combine (Trade Reps)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Company Man
 
 

@@ -15,9 +15,9 @@ recommended_origins:
   - Militaristic
   - Colony
 recommended_factions:
-  - Ascendancy (Judiciaries)
-  - Impyrium (Legalists)
-  - Entari Combine
+  - The Ascendancy
+  - Impyrium Dominion
+  - The Entari Combine
 essential_skills:
   - Knowledge (Investigation)
   - Knowledge (Law)
@@ -44,8 +44,20 @@ modifiers: []
 keywords: 'bailiff, sentinel, defender, stability, order, law enforcement, control'
 negative_keywords: 'fragile, unarmored, timid, evasive-sniper, chaotic-anarchist'
 cp_chassis: 80
+faction_subdivisions:
+  - Ascendancy (Judiciaries)
+  - Impyrium (Legalists)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - skill-silver-tongue
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Bailiff
 
 

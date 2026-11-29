@@ -3,7 +3,7 @@ id: species-gene-impyrium-regi
 name: Impyrium Regi (Gen-E)
 title: Impyrium Regi (Imperial High Blood)
 category: species
-parent_species: "Humans (Gen-E)"
+parent_species: Humans (Gen-E)
 type:
   - species_type-humanoid
 size:
@@ -23,8 +23,8 @@ bonus_skills: 20
 bonus_skill_choices:
   - Diplomacy
   - Leadership
-  - Commerce
-  - Law
+  - Business
+  - Academics
   - History
   - Attune
 inherent_features:
@@ -146,10 +146,12 @@ recommended_origins:
   - Urban
   - Enlightened
   - Leisure
+  - Militaristic
 recommended_occupations:
   - Representative
   - Scholar
   - Citizen
+  - Soldier
 keywords: >-
   high-blood, aristocracy, imperial-regalia, command-aura, intellect,
   gene-perfection
@@ -167,7 +169,6 @@ recommended_traits:
   - trait-longevity
   - trait-reduced-sustenance
 ---
-
 # **1.03.Humans.ImpyriumRegi — Impyrium Regi (High Nobility)**
 
 ## **Mechanical Summary Matrix**

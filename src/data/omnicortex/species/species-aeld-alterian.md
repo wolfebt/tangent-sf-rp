@@ -3,7 +3,7 @@ id: species-aeld-alterian
 name: Alterian
 title: Alterian (Aeld Conclave)
 category: species
-parent_species: "Aeld (Elven Bloodlines)"
+parent_species: Aeld (Elven Bloodlines)
 type:
   - species_type-humanoid
 size:
@@ -23,7 +23,7 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 20
 bonus_skill_choices:
-  - Arcane
+  - Metaphysics
   - Diplomacy
   - Attune
   - Science
@@ -164,15 +164,24 @@ recommended_factions:
   - The Alterian Enclave
   - The Silvermoon Vanguard
   - The Ascendancy
+  - Aeld Providence
+  - Draconian Order
+  - Cosmic Justice Faction Template
+  - Interstellar Diplomats Faction Template
+  - Political Faction Template
+  - Space Exploration Faction Template
+  - Space Religion Faction Template
 recommended_origins:
   - Enlightened
   - Research
   - Urban
+  - Leisure
 recommended_occupations:
   - Representative
   - Scholar
   - Adept
   - Specialist
+  - Entertainer
 keywords: >-
   arcane-affinity, magi-tech, diplomacy, long-view, high-refinement, scholarly,
   mediation, graceful
@@ -188,7 +197,6 @@ recommended_traits:
   - trait-low-light-vision
   - trait-martial-arts
 ---
-
 # **1.03.Aeld.Alterian — Celestine (Alterian Aeld)**
 
 ## **Mechanical Summary Matrix**

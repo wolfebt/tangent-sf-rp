@@ -12,11 +12,10 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Cosmopolitan Elite
 typical_archetypes:
-  - The Galactic Guide
-  - The Thrill-Seeker
-  - The Cruise Director
-  - The VIP Security
+  - The Pathfinder
+  - The Daredevil
   - The Socialite
+  - The Protector
 skill_package:
   - Vocation (Hospitality/Entertainment) (+5)
   - Diplomacy (+4)
@@ -76,7 +75,6 @@ keywords: >-
   interstellar-getaways, VIP-concierge
 negative_keywords: 'austere-survival, grime, battlefield-horrors, toxic-hazards, poverty'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 23. SPACE TOURISM GUILD (+3 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

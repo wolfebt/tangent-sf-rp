@@ -6,7 +6,7 @@ damage: 2d10 Voltic
 range: 50ft
 ammo: '20'
 description: High-amperage electrolaser rifle built for non-lethal suppression and stun.
-damage_type: Voltic (Electrical)
+damage_type: damage-energy-voltic
 classification: Ranged (Energy)
 wielding: Two-Handed
 costs:

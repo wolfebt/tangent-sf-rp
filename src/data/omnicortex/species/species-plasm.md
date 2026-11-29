@@ -20,7 +20,7 @@ specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
   - Stealth
-  - Discipline
+  - Metaphysics
   - Science
   - Attune
 inherent_features: []
@@ -99,10 +99,12 @@ species_traits: *ref_0
 recommended_factions:
   - Coalition of Independent Worlds
   - Alien Faction Template
+  - Supernatural Faction Template
 recommended_origins:
   - Hostile
   - Industrial
   - Colony
+  - Aquatic
 recommended_occupations:
   - Specialist
   - Drifter
@@ -118,7 +120,6 @@ recommended_traits:
   - trait-energy-resist
   - trait-flight
 ---
-
 # **1.03.Plasm — Plasm (Mutable Amorphous Ooze)**
 
 ## **Mechanical Summary Matrix**

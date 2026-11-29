@@ -74,6 +74,9 @@ function syncOccupations() {
       recommended_species: recSpecies,
       recommended_factions: recFactions,
       recommended_origins: recOrigins,
+      recommended_skills: Array.isArray(data.recommended_skills) && data.recommended_skills.length > 0
+        ? data.recommended_skills
+        : (Array.isArray(data.professional_skills) ? data.professional_skills : (existing.professional_skills || [])),
       keywords,
       negative_keywords: negativeKeywords,
       costs: data.costs || existing.costs || {

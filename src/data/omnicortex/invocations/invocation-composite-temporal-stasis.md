@@ -3,7 +3,9 @@ id: invocation-composite-temporal-stasis
 name: Temporal Stasis
 category: invocations
 invocation_type: Composite Invocation
-requisite_disciplines: Entropy + Dimension
+requisite_disciplines: &ref_0
+  - metafocus-entropy
+  - metafocus-dimension
 description: >-
   Locks a target or zone in absolute time freeze, halting all physical
   degradation, bleeding, and chemical reactions.
@@ -33,6 +35,9 @@ keywords: >-
   temporal stasis, time freeze, preservation bubble, chronological lock,
   entropic halt, dimensional suspension, absolute stasis
 negative_keywords: 'rushed haste, rapid fire, kinetic burst, unstable chaos'
+discipline_ids: *ref_0
+area: area-single-target
+range: range-close
 ---
 # Temporal Stasis (Composite Invocation)
 

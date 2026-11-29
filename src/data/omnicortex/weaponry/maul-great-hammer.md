@@ -5,7 +5,7 @@ category: weaponry
 damage: 2d8
 range: '-'
 description: Massive two-handed war hammer requiring Strength 2.
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 classification: Melee (Blunt)
 wielding: Two-Handed
 costs:

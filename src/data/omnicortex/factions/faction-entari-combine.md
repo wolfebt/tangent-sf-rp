@@ -79,11 +79,26 @@ recommended_species:
   - Android
   - Sentient Machine (Free Droid)
   - Lin Human
+  - Frellin
+  - Koda (Auluran Worker)
+  - Brae Human
+  - Dwerg Human
+  - Kheen Human
+  - Kannid
+  - Manelli (Cerebral Expression)
+  - Kizin
+  - Praeti
+  - Qeric
+  - Sefalin
+  - Protocol (Task Automaton)
+  - Weti
 recommended_origins:
   - Leisure
   - Urban
   - Agricultural
   - Enlightened
+  - Aquatic
+  - Spacer
 recommended_occupations:
   - Merchant
   - Representative
@@ -98,7 +113,6 @@ negative_keywords: >-
   warmongering, militant-oppression, ruthless-exploitation, toxic-industrial,
   xenophobia, austerity, violent-enforcement
 ---
-
 # 1.04. MAJOR FACTION: THE ENTARI COMBINE (+3 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

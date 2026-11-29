@@ -9,15 +9,15 @@ primary_attribute: Intellect
 secondary_attribute: Charisma
 recommended_occupations:
   - Scholar
-  - Diplomat
+  - Representative
 recommended_origins:
   - Research
   - Spacer
   - Enlightened
 recommended_factions:
-  - Entari Combine (First Contact)
-  - Alterian Enclave
-  - Ascendancy
+  - The Entari Combine
+  - The Alterian Enclave
+  - The Ascendancy
 essential_skills:
   - Knowledge (Culture)
   - Diplomacy
@@ -42,8 +42,18 @@ modifiers: []
 keywords: 'xenologist, savant, rational, intellect, strategist, face, knowledge'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Entari Combine (First Contact)
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Xenologist
 
 

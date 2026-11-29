@@ -9,7 +9,7 @@ dr: 15
 sp: 15
 durability: 15
 body_locations:
-  - Head
+  - loc-head
 coverage: Partial
 component_slots: 1
 sockets:

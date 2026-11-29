@@ -3,7 +3,7 @@ id: species-aeld-doppelganger
 name: Doppelganger (Shifter)
 title: Doppelganger (Shifter Aeld)
 category: species
-parent_species: "Aeld (Elven Bloodlines)"
+parent_species: Aeld (Elven Bloodlines)
 type:
   - species_type-humanoid
 size:
@@ -21,11 +21,11 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 5
 bonus_skill_choices:
-  - Deception
+  - Bluff
   - Insight
   - Stealth
   - Streetwise
-  - Persuasion
+  - Diplomacy
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -146,8 +146,11 @@ species_traits:
   - trait-alter-form-basic
 recommended_factions:
   - The Alterian Enclave
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - Criminal Faction Template
+  - Aeld Providence
+  - Kovian Tribunal
+  - The Silvermoon Vanguard
 recommended_origins:
   - Urban
   - Spacer
@@ -172,7 +175,6 @@ recommended_traits:
   - trait-regeneration
   - trait-adaptive-features
 ---
-
 # **1.03.Aeld.Doppelganger — Doppelganger (Silvermoon Shifters)**
 
 ## **Mechanical Summary Matrix**

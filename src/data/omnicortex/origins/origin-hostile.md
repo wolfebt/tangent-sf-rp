@@ -13,12 +13,11 @@ society_skills:
   - Combat (Any)
   - Vocation (Any)
 archetypes:
-  - Survivalist
-  - Warrior
-  - Scavenger
-  - Shaman
-  - Mutant
-  - Outcast
+  - The Pathfinder
+  - The Veteran
+  - The Salvage-specialist
+  - The Spirit-walker
+  - The Vagabond
 traits:
   - trait-combat-skills
   - trait-intuition
@@ -40,6 +39,35 @@ recommended_species:
   - Eakren (Corrupted Aberration)
   - Risakin (Giant Folk)
   - Scrap (Junkframe Synthetic)
+  - Draconian (Scaled Aeld)
+  - Ferren
+  - Fey (Base)
+  - Koban
+  - Wildling
+  - Dar (Auluran Hunter)
+  - Koda (Auluran Worker)
+  - Prokos (Auluran Biform)
+  - Awakened Animal
+  - Caprian
+  - Chimera (Gen-E)
+  - Digon (Gen-E)
+  - Argynt Human
+  - Dwerg Human
+  - Lin Human
+  - Nian Human
+  - Jorni
+  - Kannid
+  - Maantene (Recon Expression)
+  - Murex (Foundation Expression)
+  - Riezen (Divergent Swarm)
+  - Syndess (Pilot Expression)
+  - Kongi
+  - Mobula
+  - Orll
+  - Plasm
+  - Sha'nor
+  - Thorn
+  - Truldan
 recommended_factions:
   - The Outworlds
   - Post-apocalyptic Faction Template
@@ -48,6 +76,18 @@ recommended_factions:
   - Kovian Tribunal
   - Mercenary Faction Template
   - Alien Faction Template
+  - Auluran Clans
+  - Coalition of Independent Worlds
+  - Draconian Order
+  - Kitin Collective (The Star Hive)
+  - The Silvermoon Vanguard
+  - Cosmic Horror Faction Template
+  - Environmental Faction Template
+  - Hive Mind Faction Template
+  - Rebel Faction Template
+  - Religious Cult Faction Template
+  - Space Pirate Faction Template
+  - Supernatural Faction Template
 recommended_occupations:
   - Soldier
   - Scout
@@ -72,8 +112,12 @@ costs:
   cp: 0
   bp: 0
 modifiers: []
+recommended_features:
+  - ability-environmental-adaptation
+  - general-tough
+  - general-endurance
+  - skill-self-sufficient
 ---
-
 # 1.05.05. ORIGIN: HOSTILE (+0 WS)
 
 * **Executive Summary:** Deathworlds, quarantine zones, high-gravity super-earths, and corrosive hellscapes where the environment itself tries to kill inhabitants daily (Omin II, Tavros, Vulcanis).

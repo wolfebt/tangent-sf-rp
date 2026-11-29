@@ -9,15 +9,14 @@ primary_attribute: Strength
 secondary_attribute: Agility
 recommended_occupations:
   - Soldier
-  - Mercenary
 recommended_origins:
   - Militaristic
   - Hostile
   - Industrial
 recommended_factions:
-  - Coalition (Heavy Support)
-  - Impyrium (Legionnaires)
-  - Mekan (Siege Units)
+  - Coalition of Independent Worlds
+  - Impyrium Dominion
+  - The Mekan Collective
 essential_skills:
   - Knowledge (Technology)
   - Athletics
@@ -43,8 +42,20 @@ modifiers: []
 keywords: 'demolisher, sentinel, defender, stability, order, dps, area denial'
 negative_keywords: 'chaotic-anarchist, unreliable, reckless-gambler'
 cp_chassis: 80
+faction_subdivisions:
+  - Coalition (Heavy Support)
+  - Impyrium (Legionnaires)
+  - Mekan (Siege Units)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Android
+  - Cyberform Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Demolisher
 
 

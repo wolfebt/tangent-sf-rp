@@ -2,14 +2,14 @@
 id: adrenaline-shield
 name: Adrenaline Shield
 category: augmentations
-location: "Torso / Core"
+location: loc-torso
 nodes: 5
 cost: 2560
 design_dc: 20
 craft_dc: 20
 description: 10 temp Vitality when hit (Free action).
 stigma: None
-type: Cybernetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Standard
 keywords: 'adrenaline shield, augmentation, cybernetic, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Torso / Core
+body_location: loc-torso
+augmentation_type_detail: Cybernetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **8\. TL4 Enhanced Augmentations**
 

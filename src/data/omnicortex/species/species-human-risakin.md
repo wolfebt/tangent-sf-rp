@@ -3,7 +3,7 @@ id: species-human-risakin
 name: Risakin (Giant Folk)
 title: Risakin (Heavy-World Giant)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -24,8 +24,8 @@ specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
   - Athletics
-  - Intimidation
-  - Combat (Heavy Weapons)
+  - Intimidate
+  - Heavy Weapons
   - Survival
 inherent_features: []
 bonus_features: 2
@@ -108,6 +108,7 @@ species_traits: *ref_0
 recommended_factions:
   - The Outworlds
   - Industrial Faction Template
+  - Dracon Dynasty
 recommended_origins:
   - Hostile
   - Industrial
@@ -123,7 +124,6 @@ cp_cost: 34
 recommended_traits:
   - trait-mighty-surge
 ---
-
 # **1.03.Humans.Risakin — Risakin (Giant Folk)**
 
 ## **Mechanical Summary Matrix**

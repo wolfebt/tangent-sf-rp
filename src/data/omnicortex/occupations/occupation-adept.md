@@ -6,14 +6,11 @@ skill_points: 20
 professional_skills:
   - Disciplines (Attune or any known Metafocus Skill)
 archetypes:
-  - Combatant
-  - Psionic
-  - Psychic
-  - Mystic
-  - Magician
-  - Sorcerer
-  - Priest
-  - Shaman
+  - The Shock Trooper
+  - The Mystic
+  - The Magus
+  - The Priest
+  - The Spirit-walker
 traits:
   - trait-enhanced-abilities
   - trait-heightened-senses
@@ -55,6 +52,22 @@ recommended_species:
   - Eidolon (Aetherion Specialist)
   - Tenen (Sha’nor Spectral)
   - Golem (Arcane Construct)
+  - Kovian
+  - Vajar (Wilder)
+  - Frellin
+  - Dar (Auluran Hunter)
+  - Davae (Gen-E)
+  - Lin Human
+  - Varen (Gatekeeper)
+  - Riezen (Divergent Swarm)
+  - Mondi
+  - Gra'or
+  - U’Nonn (Progenitor Sovereign)
+  - Sha'nor
+  - Aetherion (Progenitor Construct)
+  - Mekan (Assimilation Unit)
+  - Thorn
+  - Vassoth
 recommended_factions:
   - The Alterian Enclave
   - The Ascendancy
@@ -63,6 +76,22 @@ recommended_factions:
   - Supernatural Faction Template
   - Space Religion Faction Template
   - Religious Cult Faction Template
+  - Auluran Clans
+  - Draconian Order
+  - Impyrium Dominion
+  - Kitin Collective (The Star Hive)
+  - Kovian Tribunal
+  - The Mekan Collective
+  - Radiant Impyrium
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Vajar Tribes
+  - Artificial Life Faction Template
+  - Cosmic Horror Faction Template
+  - Cosmic Justice Faction Template
+  - Environmental Faction Template
+  - Genetic Engineering Faction Template
+  - Sentient Intelligence Faction Template
+  - Technological Faction Template
 recommended_origins:
   - Enlightened
   - Research
@@ -79,8 +108,13 @@ negative_keywords: >-
   low-tech-peasant, illiterate-scavenger
 base_ws: 4
 economic_context: Metaphysical expertise & arcane consulting
+recommended_features:
+  - Discipline Features
+  - Acute Sense
+  - Scent
+  - Darksight
+  - Low Light Vision
 ---
-
 # 1.06.01. OCCUPATION: ADEPT (BASE WS 4)
 
 * **Operational Focus:** Metaphysical Mastery — Psionics, Arcane Magic, Divine Channeling, and Monastic Martial Arts.

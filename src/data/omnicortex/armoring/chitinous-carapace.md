@@ -9,10 +9,12 @@ dr: 20
 sp: 60
 durability: 60
 body_locations:
-  - Head
-  - Torso
-  - Arms
-  - Legs
+  - loc-head
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 coverage: Sealed
 component_slots: 6
 sockets:

@@ -12,11 +12,10 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Highly Cosmopolitan
 typical_archetypes:
-  - The Politician
-  - The Campaign Strategist
-  - The Lobbyist
-  - The Spin-Doctor
-  - The Black-Ops Fixer
+  - The Senator
+  - The Strategist
+  - The Demagogue
+  - The Operative
 skill_package:
   - Diplomacy (+5)
   - Insight (+5)
@@ -64,7 +63,6 @@ keywords: >-
   separatist-manifesto, popular-agitation
 negative_keywords: 'apolitical-passivity, military-autocracy, pure-anarchy, mindless-obedience'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 15. POLITICAL MOVEMENT (+2 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

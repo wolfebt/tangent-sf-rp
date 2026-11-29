@@ -299,6 +299,28 @@ test('Firestore Rules: Story Foundry assets, Universe state, Commlink public cha
     'Commlink channel messages must NOT permit non-admin senderId == system spoofing'
   );
 
+  // Commlink ChatContext message fields, resource==null get for canonical rooms, and DM anti-squatting
+  assert.match(
+    rulesText,
+    /function\s+isValidChannelMessage\(data\)\s*\{[\s\S]*?'operatorHandle'[\s\S]*?'senderType'[\s\S]*?'addressingMode'[\s\S]*?'isIC'[\s\S]*?'isArchitect'[\s\S]*?'architectDetails'[\s\S]*?'replyTo'[\s\S]*?'broadcastToVtt'[\s\S]*?'personaDetails'[\s\S]*?'targetPersona'/,
+    'isValidChannelMessage must allow all ChatContext message fields while preserving hasOnly()'
+  );
+  assert.match(
+    rulesText,
+    /function\s+isUserCanonicalDmChannelId\(channelId\)\s*\{[\s\S]*?request\.auth\.uid/,
+    'isUserCanonicalDmChannelId helper must bind canonical DM IDs to request.auth.uid'
+  );
+  assert.match(
+    rulesText,
+    /match\s+\/channels\/\{channelId\}\s*\{[\s\S]*?allow\s+get:\s*if\s+isAuthenticated\(\)\s*&&\s*\([\s\S]*?resource\s*==\s*null[\s\S]*?isDefaultPublicChannelId\(channelId\)[\s\S]*?isUserCanonicalDmChannelId\(channelId\)[\s\S]*?group_chan_/,
+    '/channels/{channelId} allow get must support resource == null checks for default public, canonical DM, and group channels'
+  );
+  assert.match(
+    rulesText,
+    /allow\s+create:[\s\S]*?!channelId\.matches\('dm_\.\*'\)[\s\S]*?isUserCanonicalDmChannelId\(channelId\)/,
+    '/channels/{channelId} allow create must enforce isUserCanonicalDmChannelId(channelId) to prevent DM ID squatting'
+  );
+
   // Story asset modification policy simulation
   assert.equal(RulesPolicySimulator.canModifyStoryAsset(alice, { authorUid: 'alice' }), true);
   assert.equal(RulesPolicySimulator.canModifyStoryAsset(alice, { creatorId: 'bob' }), false);

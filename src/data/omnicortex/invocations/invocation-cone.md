@@ -29,8 +29,11 @@ keywords: >-
   cone, breath weapon, flamethrower arc, frontal sweep, arc lightning spray,
   widespread incineration, dragon breath
 negative_keywords: 'pinpoint sniper, rear defense, non-violent suppression'
+discipline_ids:
+  - metafocus-energy
+area: area-cone
+range: range-self-touch
 ---
-
 # CONE Invocation
 
 ## Description & Ritual Details

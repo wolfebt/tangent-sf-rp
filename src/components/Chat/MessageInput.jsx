@@ -195,7 +195,16 @@ export const MessageInput = ({ isCompact = false }) => {
     }
 
     setText('');
-    await sendMessage(msgToSend);
+    try {
+      await sendMessage(msgToSend);
+    } catch (err) {
+      setText(msgToSend);
+      showToast({
+        type: 'error',
+        title: 'Transmission Failed',
+        text: err?.message || 'Unable to transmit message.'
+      });
+    }
   };
 
   const handleKeyDown = (e) => {
@@ -413,7 +422,7 @@ export const MessageInput = ({ isCompact = false }) => {
           {replyingToMessage && (
             <div className="flex items-center justify-between gap-2 mb-2 px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-cyan-500/40 text-[10px] font-mono text-slate-300">
               <div className="flex items-center gap-1.5 min-w-0 truncate">
-                <span className="text-cyan-400 font-bold shrink-0">↩ REPLYING TO {replyingToMessage.senderName}:</span>
+                <span className="text-cyan-400 font-bold shrink-0">↩ REPLYING TO {replyingToMessage.senderHandle || replyingToMessage.operatorHandle || 'Operator'}:</span>
                 <span className="text-slate-400 italic truncate">&ldquo;{replyingToMessage.text}&rdquo;</span>
               </div>
               <button

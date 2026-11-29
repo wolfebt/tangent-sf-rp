@@ -2,14 +2,14 @@
 id: light-tattoo
 name: Light Tattoo
 category: augmentations
-location: "Full Body / Systemic"
+location: loc-systemic
 nodes: 0
 cost: 40
 design_dc: 5
 craft_dc: 5
 description: Bioluminescent or animated decorative tattoos.
 stigma: None
-type: Fashionware
+type: aug_type-negligible
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Negligible
 keywords: 'light tattoo, augmentation, fashionware, negligible, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Full Body / Systemic
+body_location: loc-systemic
+augmentation_type_detail: Fashionware
+augmentation_type: aug_type-negligible
 ---
 Category: **3\. The Civilian Standard (Fashionware & Utilities)**
 

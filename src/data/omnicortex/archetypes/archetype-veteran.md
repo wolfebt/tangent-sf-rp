@@ -9,15 +9,14 @@ primary_attribute: Strength
 secondary_attribute: Stamina
 recommended_occupations:
   - Soldier
-  - Mercenary
 recommended_origins:
   - Militaristic
   - Hostile
   - Colony
 recommended_factions:
-  - Coalition (Rangers)
-  - Dynasty (Men-at-Arms)
-  - Outworlds (Survivors)
+  - Coalition of Independent Worlds
+  - Dracon Dynasty
+  - The Outworlds
 essential_skills:
   - Acrobatics
   - Alertness
@@ -44,8 +43,21 @@ modifiers: []
 keywords: 'veteran, sentinel, defender, stability, order, dps, tank'
 negative_keywords: 'fragile, unarmored, timid, evasive-sniper, chaotic-anarchist'
 cp_chassis: 80
+faction_subdivisions:
+  - Coalition (Rangers)
+  - Dynasty (Men-at-Arms)
+  - Outworlds (Survivors)
+recommended_species:
+  - Human (Base)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
 ---
-
 # The Veteran
 
 

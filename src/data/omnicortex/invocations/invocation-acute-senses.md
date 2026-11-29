@@ -19,6 +19,8 @@ recommended_factions:
   - The Ascendancy
   - Incorporated Planetary Syndication (The Syndicate)
   - Interstellar Diplomats Faction Template
+  - Auluran Clans
+  - Vajar Tribes
 recommended_origins:
   - Research
   - Enlightened
@@ -36,8 +38,11 @@ keywords: >-
 negative_keywords: >-
   mindless brute, crude demolition, blind aggression, anti-intellectual, loud
   bludgeoning
+discipline_ids:
+  - metafocus-mental
+area: area-single-target
+range: range-self-touch
 ---
-
 # ACUTE SENSES Invocation
 
 ## Description & Ritual Details

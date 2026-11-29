@@ -21,6 +21,7 @@ recommended_origins:
   - Enlightened
   - Research
   - Agricultural
+  - Aquatic
 recommended_occupations:
   - Adept
   - Specialist
@@ -29,8 +30,11 @@ keywords: >-
   life control, vitality stewardship, metabolic equilibrium, bio-harmonic
   regulation, essence governance, organic vital mastery
 negative_keywords: 'violent slaughter, reckless destruction, necrotic rot, cybernetic replacement'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # LIFE CONTROL Invocation
 
 ## Description & Ritual Details

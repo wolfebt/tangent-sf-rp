@@ -12,10 +12,10 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: 'Networked Synthetics, Holographic Avatars'
 typical_archetypes:
-  - The Digital Defender
-  - The Network Strategist
-  - The Holographic Emissary
-  - The Node-Guardian
+  - The Net-architect
+  - The Strategist
+  - The Envoy
+  - The Protector
 skill_package:
   - Computers (+5)
   - Academics (+5)
@@ -50,6 +50,12 @@ recommended_species:
   - Sentient Machine (Free Droid)
   - Android
   - Swarm (Micro-Drone Synthetic)
+  - Sigal
+  - Davae (Gen-E)
+  - Mondi
+  - Ila (Progenitor Archon)
+  - Aetherion (Progenitor Construct)
+  - Eidolon (Aetherion Specialist)
 recommended_origins:
   - Research
   - Industrial
@@ -64,7 +70,6 @@ keywords: >-
   code-sovereignty, digital-rights
 negative_keywords: 'meatspace-chauvinism, biological-slavery, organic-superiority, technophobia'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 19. SENTIENT INTELLIGENCE (+4 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

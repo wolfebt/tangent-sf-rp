@@ -22,6 +22,15 @@ import { ALL_CANONICAL_SKILLS } from '../src/data/skillsData.js';
 import { DEFAULT_SPECIES_TYPES } from '../src/data/speciesTypesData.js';
 import { DEFAULT_ORIGINS } from '../src/data/originsData.js';
 import { DEFAULT_OCCUPATIONS } from '../src/data/occupationsData.js';
+import { DEFAULT_DAMAGE_TYPES } from '../src/data/damageTypesData.js';
+import { DEFAULT_DISCIPLINES } from '../src/data/disciplinesData.js';
+import {
+  DEFAULT_BODY_LOCATIONS,
+  DEFAULT_AUGMENTATION_TYPES,
+  DEFAULT_AREA_PATTERNS,
+  DEFAULT_RANGES,
+  DEFAULT_TECHNOLOGY
+} from '../src/data/supportingCatalogsData.js';
 import compendiumSeedData from '../src/data/compendiumSeed.json' with { type: 'json' };
 import { BASTION_MECHANICS_DATASET } from '../src/data/mechanicsData.js';
 
@@ -50,12 +59,24 @@ function assert(condition, testName, details = '') {
 // 1. Bundle Counts Verification
 console.log('[1/5] Checking Runtime Data Bundle Counts...');
 assert(DEFAULT_SPECIES.length === 84, 'Species count parity', `Expected 84, got ${DEFAULT_SPECIES.length}`);
-assert(DEFAULT_ARCHETYPES.length >= 48, 'Archetypes count parity', `Expected >= 48, got ${DEFAULT_ARCHETYPES.length}`);
-assert(DEFAULT_FEATURES.length >= 234, 'Features count parity', `Expected >= 234, got ${DEFAULT_FEATURES.length}`);
+assert(DEFAULT_ARCHETYPES.length === 100, 'Archetypes count parity', `Expected 100, got ${DEFAULT_ARCHETYPES.length}`);
+assert(DEFAULT_FEATURES.length === 241, 'Features count parity', `Expected 241, got ${DEFAULT_FEATURES.length}`);
 assert(DEFAULT_SPECIES_TRAITS.length >= 190, 'Species Traits count parity', `Expected >= 190, got ${DEFAULT_SPECIES_TRAITS.length}`);
 assert(ALL_CANONICAL_TRAITS.length >= 286, 'Canonical Traits count parity', `Expected >= 286, got ${ALL_CANONICAL_TRAITS.length}`);
-assert(DEFAULT_SPECIES_DISADVANTAGES.length >= 32, 'Disadvantages count parity', `Expected >= 32, got ${DEFAULT_SPECIES_DISADVANTAGES.length}`);
-assert(DEFAULT_FACTIONS.length === 42, 'Factions count parity', `Expected 42, got ${DEFAULT_FACTIONS.length}`);
+assert(DEFAULT_SPECIES_DISADVANTAGES.length === 45, 'Disadvantages count parity', `Expected 45, got ${DEFAULT_SPECIES_DISADVANTAGES.length}`);
+assert(DEFAULT_FACTIONS.length === 43, 'Factions count parity', `Expected 43, got ${DEFAULT_FACTIONS.length}`);
+const skillsMdCount = fs.readdirSync(path.join(projectRoot, 'src', 'data', 'omnicortex', 'skills')).filter(f => f.endsWith('.md')).length;
+assert(ALL_CANONICAL_SKILLS.length === 93 && skillsMdCount === 93, `Skills parity: ${ALL_CANONICAL_SKILLS.length} JS / ${skillsMdCount} .md`);
+const damageNamesSet = new Set(DEFAULT_DAMAGE_TYPES.map(d => (d.name || '').toLowerCase().trim()));
+assert(DEFAULT_DAMAGE_TYPES.length === 24 && damageNamesSet.size === 24, `Damage types uniqueness: ${DEFAULT_DAMAGE_TYPES.length} total / ${damageNamesSet.size} unique names`);
+const factionsWithPkg = DEFAULT_FACTIONS.filter(f => Array.isArray(f.skill_package) && f.skill_package.length > 0).length;
+assert(factionsWithPkg === 43, `Factions skill_package coverage: ${factionsWithPkg}/43`);
+const featuresWithKws = DEFAULT_FEATURES.filter(f => String(f.keywords || '').trim() && String(f.negative_keywords || '').trim()).length;
+assert(featuresWithKws === 241, `Features keywords & negative_keywords coverage: ${featuresWithKws}/241`);
+const disadvWithKws = DEFAULT_SPECIES_DISADVANTAGES.filter(d => String(d.keywords || '').trim() && String(d.negative_keywords || '').trim()).length;
+assert(disadvWithKws === 45, `Disadvantages keywords & negative_keywords coverage: ${disadvWithKws}/45`);
+const otherWithNegKws = DEFAULT_OTHER_PROPERTY.filter(o => String(o.negative_keywords || '').trim()).length;
+assert(otherWithNegKws === 16, `Other Property negative_keywords coverage: ${otherWithNegKws}/16`);
 assert(DEFAULT_SPECIES_SIZES.length === 14, 'Species Sizes count parity', `Expected 14, got ${DEFAULT_SPECIES_SIZES.length}`);
 assert(DEFAULT_SPECIES_MOVEMENT.length >= 50, 'Species Movement modes count', `Expected >= 50, got ${DEFAULT_SPECIES_MOVEMENT.length}`);
 assert(DEFAULT_WEAPONRY.length === 106, 'Weaponry count parity', `Expected 106, got ${DEFAULT_WEAPONRY.length}`);
@@ -353,6 +374,102 @@ DEFAULT_ARCHETYPES.forEach(a => {
 });
 const skRate = skTotal > 0 ? (skMatched / skTotal) * 100 : 0;
 assert(skRate >= 95, `Archetype -> Essential Skills resolution: ${skMatched}/${skTotal} (${skRate.toFixed(1)}%)`);
+
+// Strict Canonical FK Guardrails (Species, Archetypes, Pillars, Equipment, Invocations, Technology)
+const checkFk100 = (label, items, field, validSet, { allowCategoryWildcard = false } = {}) => {
+  let total = 0;
+  let matched = 0;
+  const misses = [];
+  items.forEach(item => {
+    const raw = item?.[field];
+    const vals = Array.isArray(raw) ? raw : (raw !== undefined && raw !== null && String(raw).trim() !== '' ? [raw] : []);
+    vals.forEach(v => {
+      total++;
+      const key = String(v).toLowerCase().trim();
+      if (validSet.has(key) || (allowCategoryWildcard && key.startsWith('cat_'))) {
+        matched++;
+      } else if (misses.length < 5) {
+        misses.push(`${item.id}:${v}`);
+      }
+    });
+  });
+  assert(total > 0 && matched === total, `${label}: ${matched}/${total}`, misses.join(', '));
+};
+
+const knownFeatureKeys = new Set();
+DEFAULT_FEATURES.forEach(f => {
+  if (f.id) knownFeatureKeys.add(String(f.id).toLowerCase().trim());
+  if (f.name) knownFeatureKeys.add(String(f.name).toLowerCase().trim());
+});
+const exactFactionNames = new Set(DEFAULT_FACTIONS.map(f => (f.name || '').toLowerCase().trim()));
+const knownArchetypeNames = new Set(DEFAULT_ARCHETYPES.map(a => (a.name || '').toLowerCase().trim()));
+const validDisciplineIds = new Set(DEFAULT_DISCIPLINES.map(d => d.id.toLowerCase()));
+const validDamageIds = new Set(DEFAULT_DAMAGE_TYPES.map(d => d.id.toLowerCase()));
+const validLocIds = new Set(DEFAULT_BODY_LOCATIONS.map(l => l.id.toLowerCase()));
+const validAugTypeIds = new Set(DEFAULT_AUGMENTATION_TYPES.map(t => t.id.toLowerCase()));
+const validAreaIds = new Set(DEFAULT_AREA_PATTERNS.map(a => a.id.toLowerCase()));
+const validRangeIds = new Set(DEFAULT_RANGES.map(r => r.id.toLowerCase()));
+
+checkFk100('Species -> Recommended Factions (exact)', DEFAULT_SPECIES, 'recommended_factions', exactFactionNames);
+checkFk100('Species -> Recommended Skills (exact)', DEFAULT_SPECIES, 'recommended_skills', knownSkills);
+checkFk100('Species -> Recommended Features (canonical)', DEFAULT_SPECIES, 'recommended_features', knownFeatureKeys, { allowCategoryWildcard: true });
+checkFk100('Archetypes -> Recommended Species (exact)', DEFAULT_ARCHETYPES, 'recommended_species', knownSpeciesNames);
+checkFk100('Archetypes -> Recommended Factions (exact)', DEFAULT_ARCHETYPES, 'recommended_factions', exactFactionNames);
+checkFk100('Archetypes -> Recommended Origins (exact)', DEFAULT_ARCHETYPES, 'recommended_origins', knownOriginNames);
+checkFk100('Archetypes -> Recommended Occupations (exact)', DEFAULT_ARCHETYPES, 'recommended_occupations', knownOccuNames);
+checkFk100('Archetypes -> Recommended Skills (exact)', DEFAULT_ARCHETYPES, 'recommended_skills', knownSkills);
+checkFk100('Factions -> Typical Archetypes (exact)', DEFAULT_FACTIONS, 'typical_archetypes', knownArchetypeNames);
+checkFk100('Origins -> Archetypes (exact)', DEFAULT_ORIGINS, 'archetypes', knownArchetypeNames);
+checkFk100('Occupations -> Archetypes (exact)', DEFAULT_OCCUPATIONS, 'archetypes', knownArchetypeNames);
+checkFk100('Invocations -> discipline_ids (metafocus-*)', DEFAULT_INVOCATIONS, 'discipline_ids', validDisciplineIds);
+checkFk100('Invocations -> area (area-*)', DEFAULT_INVOCATIONS, 'area', validAreaIds);
+checkFk100('Invocations -> range (range-*)', DEFAULT_INVOCATIONS, 'range', validRangeIds);
+checkFk100('Weaponry -> damage_type (damage-*)', DEFAULT_WEAPONRY, 'damage_type', validDamageIds);
+checkFk100('Armoring -> body_locations (loc-*)', DEFAULT_ARMORING, 'body_locations', validLocIds);
+checkFk100('Augmentations -> location (loc-*)', DEFAULT_AUGMENTATIONS, 'location', validLocIds);
+checkFk100('Augmentations -> type (aug_type-*)', DEFAULT_AUGMENTATIONS, 'type', validAugTypeIds);
+checkFk100('Technology -> species (exact)', DEFAULT_TECHNOLOGY, 'species', knownSpeciesNames);
+checkFk100('Technology -> restricted_skills (exact)', DEFAULT_TECHNOLOGY, 'restricted_skills', knownSkills);
+
+// Keyword Hygiene: Zero intra-entry duplicates & zero contradictions across all datasets
+const allKeywordDatasets = [
+  ['species', DEFAULT_SPECIES],
+  ['factions', DEFAULT_FACTIONS],
+  ['origins', DEFAULT_ORIGINS],
+  ['occupations', DEFAULT_OCCUPATIONS],
+  ['archetypes', DEFAULT_ARCHETYPES],
+  ['features', DEFAULT_FEATURES],
+  ['disadvantages', DEFAULT_SPECIES_DISADVANTAGES],
+  ['invocations', DEFAULT_INVOCATIONS],
+  ['weaponry', DEFAULT_WEAPONRY],
+  ['armoring', DEFAULT_ARMORING],
+  ['gear', DEFAULT_GEAR],
+  ['augmentations', DEFAULT_AUGMENTATIONS],
+  ['mecha', DEFAULT_MECHA],
+  ['architecture', DEFAULT_ARCHITECTURE],
+  ['other_property', DEFAULT_OTHER_PROPERTY]
+];
+const parseKwTokens = (raw) =>
+  (Array.isArray(raw) ? raw : String(raw || '').split(','))
+    .map(t => String(t || '').replace(/^#+/, '').trim().toLowerCase())
+    .filter(Boolean);
+let kwHygieneIssues = [];
+allKeywordDatasets.forEach(([dsName, items]) => {
+  items.forEach(item => {
+    const kws = parseKwTokens(item.keywords);
+    const nkws = parseKwTokens(item.negative_keywords);
+    const kSet = new Set(kws);
+    const nkSet = new Set(nkws);
+    if (kSet.size < kws.length || nkSet.size < nkws.length) {
+      kwHygieneIssues.push(`${dsName}:${item.id}:dup`);
+    }
+    const overlap = [...kSet].filter(k => nkSet.has(k));
+    if (overlap.length > 0) {
+      kwHygieneIssues.push(`${dsName}:${item.id}:contradiction(${overlap.join('|')})`);
+    }
+  });
+});
+assert(kwHygieneIssues.length === 0, 'Global keyword hygiene (0 duplicates, 0 contradictions)', kwHygieneIssues.slice(0, 10).join(', '));
 
 // 3. Modifier Engine & Cost Verification
 console.log('\n[3/5] Testing Modifier & Cost Integrity...');

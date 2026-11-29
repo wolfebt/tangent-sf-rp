@@ -29,8 +29,11 @@ keywords: >-
   suffocate, oxygen deprivation, vacuum choke, respiratory crushing,
   asphyxiation, lung collapse, silent strangulation
 negative_keywords: 'fresh air, hyperbaric oxygen, scuba life support, deep breathing'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # SUFFOCATE Invocation
 
 ## Description & Ritual Details

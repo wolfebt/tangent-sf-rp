@@ -12,11 +12,11 @@ meta_level: '1'
 wealth_modifier: +6 (Resource Optimized)
 prominent_species: Mekan (Synthetic Humanoids)
 typical_archetypes:
-  - The Logic-Sage
-  - The Null-Vector Pilot
-  - The Fractal Diplomat
-  - The Logic-Enforcer
-  - The Net-Architect
+  - The Philosopher
+  - The Ace
+  - The Envoy
+  - The Peacekeeper
+  - The Net-architect
   - The Cyberneticist
 skill_package:
   - 'Computers (+5): Interfacing with the Consensus and standard tech'
@@ -60,6 +60,7 @@ recommended_species:
   - Intellect Construct (Pure AI)
   - Protocol (Task Automaton)
   - Sentient Machine (Free Droid)
+  - Swarm (Micro-Drone Synthetic)
 recommended_origins:
   - Industrial
   - Research
@@ -76,7 +77,6 @@ negative_keywords: >-
   biological-sentimentality, emotional-impulsiveness, organic-decay,
   superstition, chaotic-anarchy, flesh-bound
 ---
-
 # 1.04. MAJOR FACTION: THE MEKAN COLLECTIVE (+6 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

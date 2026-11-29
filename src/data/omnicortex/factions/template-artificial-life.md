@@ -12,16 +12,16 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: 'Synthetics, Androids, AI platforms'
 typical_archetypes:
-  - The Liberator
-  - The Hacker
-  - The Combat Chassis
+  - The Revolutionary
+  - The Decker
+  - The Shock Trooper
   - The Archivist
-  - The Proxy
+  - The Operative
   - The Architect
-  - The Logic-Sage
-  - The Drone Controller
-  - The Synthetic Diplomat
-  - The Maintenance Unit
+  - The Philosopher
+  - The Roboticist
+  - The Envoy
+  - The Maintenance Chief
 skill_package:
   - Computers (+5)
   - Technology (+5)
@@ -67,7 +67,6 @@ keywords: >-
   silicon-sapience, programmed-purpose
 negative_keywords: 'organic-chauvinism, flesh-worship, primitive-mysticism, anti-machine'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 02. ARTIFICIAL LIFE (+3 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

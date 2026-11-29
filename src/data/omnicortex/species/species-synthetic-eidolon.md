@@ -3,7 +3,7 @@ id: species-synthetic-eidolon
 name: Eidolon (Aetherion Specialist)
 title: Eidolon (Silicon / Crystalline Entity)
 category: species
-parent_species: "Synthetics (Artificial Lifeforms)"
+parent_species: Synthetics (Artificial Lifeforms)
 type:
   - species_type-synthetic
 size:
@@ -21,10 +21,10 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
-  - Discipline
+  - Metaphysics
   - Science
   - Attune
-  - Computation
+  - Computers
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -78,6 +78,7 @@ species_traits: *ref_0
 recommended_factions:
   - The Alterian Enclave
   - Sentient Intelligence Faction Template
+  - The Ascendancy
 recommended_origins:
   - Enlightened
   - Research
@@ -96,7 +97,6 @@ cp_cost: 21
 recommended_traits:
   - trait-dark-sight
 ---
-
 # **1.03.Synthetics.Eidolon — Eidolon (Holophotonic Silicon Specialists)**
 
 ## **Mechanical Summary Matrix**

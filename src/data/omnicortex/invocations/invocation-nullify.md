@@ -29,8 +29,11 @@ keywords: >-
   nullify, energy extinction, magic void, metaphysical dampening, active
   neutralization, entropy sink, dampening field
 negative_keywords: 'energy amplification, spell surge, luminous flare, hyper-charge'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # NULLIFY Invocation
 
 ## Description & Ritual Details

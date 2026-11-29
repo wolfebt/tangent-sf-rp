@@ -3,7 +3,7 @@ id: species-synthetic-skin
 name: Skin (Infiltrator Synthetic)
 title: Skin (Synthetic Replicant / Infiltrator)
 category: species
-parent_species: "Synthetics (Artificial Lifeforms)"
+parent_species: Synthetics (Artificial Lifeforms)
 type:
   - species_type-synthetic
 size:
@@ -23,9 +23,9 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Deception
+  - Bluff
   - Insight
-  - Persuasion
+  - Diplomacy
   - Stealth
   - Technology
 inherent_features: []
@@ -116,15 +116,18 @@ species_traits:
   - trait-alter-form-basic
   - trait-adaptive-features
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - Corporate Faction Template
+  - The Silvermoon Vanguard
 recommended_origins:
   - Urban
   - Research
+  - Leisure
 recommended_occupations:
   - Agent
   - Entertainer
   - Criminal
+  - Specialist
 keywords: >-
   synthetic-flesh, emotional-emulator, infiltrator-android, social-mimic,
   sleeper-unit
@@ -139,7 +142,6 @@ recommended_traits:
   - trait-synthetic-weapon-opts
   - trait-camouflage
 ---
-
 # **1.03.Synthetics.Skins — Skins (Bio-Mimetic Infiltrator Androids)**
 
 ## **Mechanical Summary Matrix**

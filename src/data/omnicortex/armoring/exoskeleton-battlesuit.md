@@ -39,10 +39,12 @@ armor_class: Heavyweight
 armor_type: Powered Armor
 mobility_penalty: 0
 body_locations:
-  - Head
-  - Torso
-  - Arms
-  - Legs
+  - loc-head
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 craft_dc: 30
 design_dc: 30
 cost: 40960

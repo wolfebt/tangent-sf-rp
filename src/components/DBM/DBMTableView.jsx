@@ -13,6 +13,14 @@ import { CodexIngestionModal } from '../../pages/Codex/CodexIngestionModal';
 import { calculateCreditValue, calculateMaterialCost } from '../../engines/tangentEconEngine';
 import { isPropertyCategory } from '../../utils/tangentSchemaAdapters';
 import { OmnicortexTooltip, SpeciesBuildCostTooltipCard } from '../Codex/SpeciesStudioTooltips';
+import {
+  resolveBodyLocationDisplayName,
+  resolveDamageTypeDisplayName,
+  resolveAugmentationTypeDisplayName,
+  resolveAreaPatternDisplayName,
+  resolveRangeDisplayName,
+  resolveDisciplineDisplayName
+} from '../../utils/omnicortexDisplayResolvers';
 
 export const CATEGORY_TO_CODEX_MATRIX = {
   weaponry: 'weaponry',
@@ -114,6 +122,12 @@ const formatRelationalString = (str) => {
   if (str.startsWith('trait-')) {
     return str.replace('trait-', '').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   }
+  if (str.startsWith('loc-')) return resolveBodyLocationDisplayName(str);
+  if (str.startsWith('damage-')) return resolveDamageTypeDisplayName(str);
+  if (str.startsWith('aug_type-')) return resolveAugmentationTypeDisplayName(str);
+  if (str.startsWith('area-')) return resolveAreaPatternDisplayName(str);
+  if (str.startsWith('range-')) return resolveRangeDisplayName(str);
+  if (str.startsWith('metafocus-')) return resolveDisciplineDisplayName(str);
   if (str.includes('_') && !str.includes(' ')) {
     return str.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   }

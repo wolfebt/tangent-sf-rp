@@ -9,15 +9,14 @@ primary_attribute: Charisma
 secondary_attribute: Wisdom
 recommended_occupations:
   - Representative
-  - Noble
 recommended_origins:
   - Urban
   - Enlightened
   - Leisure
 recommended_factions:
-  - Entari Combine (Diplomats)
-  - Alterian Enclave (Ambassadors)
-  - Ascendancy
+  - The Entari Combine
+  - The Alterian Enclave
+  - The Ascendancy
 essential_skills:
   - Diplomacy
   - Insight
@@ -44,8 +43,21 @@ modifiers: []
 keywords: 'envoy, visionary, idealist, leadership, charisma, face, shield'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Entari Combine (Diplomats)
+  - Alterian Enclave (Ambassadors)
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Premian Human
+  - Frellin
+recommended_features:
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
+  - skill-silver-tongue
 ---
-
 # The Envoy
 
 

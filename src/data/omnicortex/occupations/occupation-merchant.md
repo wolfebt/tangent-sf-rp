@@ -6,18 +6,14 @@ skill_points: 20
 professional_skills:
   - Any Manipulation Skills
 archetypes:
-  - Store Owner
-  - Traveling Merchant
-  - Merchant Prince
-  - Smuggler
-  - Resource Gatherer
-  - Diplomatic Trader
-  - Fence
-  - Information Broker
-  - Art Dealer
-  - Curator
-  - Arms Dealer
-  - Pawnbroker
+  - The Quartermaster
+  - The Vagabond
+  - The Munitions Magnate
+  - The Smuggler
+  - The Pioneer
+  - The Envoy
+  - The Broker
+  - The Archivist
 traits:
   - trait-adaptability
   - trait-appraisal
@@ -58,6 +54,10 @@ recommended_species:
   - Varen (Gatekeeper)
   - Changeling (Doppelganger Hybrid)
   - Mekan (Assimilation Unit)
+  - Brae Human
+  - Kheen Human
+  - Premian Human
+  - Qeric
 recommended_factions:
   - Incorporated Planetary Syndication (The Syndicate)
   - The Entari Combine
@@ -65,6 +65,12 @@ recommended_factions:
   - Corporate Faction Template
   - The Outworlds
   - Planetary Faction Template
+  - Dracon Dynasty
+  - Criminal Faction Template
+  - Industrial Faction Template
+  - Interstellar Diplomats Faction Template
+  - Space Pirate Faction Template
+  - Space Tourism Faction Template
 recommended_origins:
   - Urban
   - Spacer
@@ -80,8 +86,10 @@ negative_keywords: >-
   anti-commercial-anarchist, self-destructive-rage, gift-economy-only
 base_ws: 5
 economic_context: Commercial enterprise & capital leverage
+recommended_features:
+  - Skill Features
+  - Connected
 ---
-
 # 1.06.08. OCCUPATION: MERCHANT (BASE WS 5)
 
 * **Operational Focus:** Interstellar Trade, Speculative Cargo, Brokering, Appraisal, and Supply Chains.

@@ -7,20 +7,18 @@ professional_skills:
   - Pilot
   - Survival and any three Knowledge or Vocation Skills
 archetypes:
-  - Scavenger
-  - Smuggler
-  - Bounty Hunter
-  - Spy
-  - Space Trucker
-  - Mercenary
-  - Explorer
-  - Space Pirate
-  - Salvage Expert
-  - Prospector
-  - Freelance Mechanic
-  - Information Broker
-  - Bodyguard
-  - Medical Specialist
+  - The Salvage-specialist
+  - The Smuggler
+  - The Manhunter
+  - The Operative
+  - The Shipmaster
+  - The Veteran
+  - The Pioneer
+  - The Privateer
+  - The Technician
+  - The Broker
+  - The Protector
+  - The Field Medic
 traits:
   - trait-adaptability
   - trait-adventurous-spirit
@@ -66,6 +64,26 @@ recommended_species:
   - Jorni
   - Human (Base)
   - Sentient Machine (Free Droid)
+  - Fey (Base)
+  - Koban
+  - Graa (Auluran Heavy)
+  - Prokos (Auluran Biform)
+  - Awakened Animal
+  - Chimera (Gen-E)
+  - Argynt Human
+  - Lin Human
+  - Nian Human
+  - Risakin (Giant Folk)
+  - Murex (Foundation Expression)
+  - Riezen (Divergent Swarm)
+  - Mobula
+  - Orll
+  - Plasm
+  - Sha'nor
+  - Eakren (Corrupted Aberration)
+  - Thorn
+  - Truldan
+  - Vassoth
 recommended_factions:
   - The Outworlds
   - Coalition of Independent Worlds
@@ -73,6 +91,12 @@ recommended_factions:
   - Post-apocalyptic Faction Template
   - Space Exploration Faction Template
   - Rebel Faction Template
+  - Criminal Faction Template
+  - Mercenary Faction Template
+  - Mutant Faction Template
+  - Religious Cult Faction Template
+  - Space Pirate Faction Template
+  - Supernatural Faction Template
 recommended_origins:
   - Spacer
   - Hostile
@@ -89,8 +113,9 @@ negative_keywords: >-
   locked-vault, sedentary-lifestyle
 base_ws: 1
 economic_context: Transient gig economy & day labor
+recommended_features:
+  - General Features
 ---
-
 # 1.06.06. OCCUPATION: DRIFTER (BASE WS 1)
 
 * **Operational Focus:** Nomadic Survival, Scavenging, Freelance Mercenary Work, and Frontier Independence.

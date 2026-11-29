@@ -36,8 +36,11 @@ keywords: >-
 negative_keywords: >-
   pure mundane, assembly line manufacturing, heavy cybernetics, terrestrial
   isolation
+discipline_ids:
+  - metafocus-dimension
+area: area-single-target
+range: range-close
 ---
-
 # SUMMON CREATURE Invocation
 
 ## Description & Ritual Details

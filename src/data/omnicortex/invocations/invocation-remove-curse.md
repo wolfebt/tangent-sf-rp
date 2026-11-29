@@ -31,8 +31,11 @@ keywords: >-
   remove curse, hex breaking, jinx purge, malevolent bond severance, spiritual
   purification, counter-malediction, clean aura
 negative_keywords: 'curse weaving, malevolent retribution, dark pact, necrotic infection'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # REMOVE CURSE Invocation
 
 ## Description & Ritual Details

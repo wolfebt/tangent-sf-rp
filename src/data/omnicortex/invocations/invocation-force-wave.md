@@ -29,8 +29,11 @@ keywords: >-
   force wave, kinetic shockwave, telekinetic repulse, crowd clearing push,
   concussive wave, mass knockdown
 negative_keywords: 'pinpoint needle, single target precision, gentle nudge'
+discipline_ids:
+  - metafocus-energy
+area: area-cone
+range: range-self-touch
 ---
-
 # FORCE WAVE Invocation
 
 ## Description & Ritual Details

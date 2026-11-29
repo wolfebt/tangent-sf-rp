@@ -23,7 +23,7 @@ typical_archetypes:
   - The Strategist
   - The Astromancer
   - The Theoretician
-  - The Xeno-Surveyor
+  - The Xeno-surveyor
 skill_package:
   - 'Pilot (Space) (+4): A culture of explorers'
   - 'Discipline (1 or 2 Meta-Skills) (+4): Mental training is mandatory'
@@ -79,6 +79,16 @@ recommended_species:
   - Lin Human
   - Alterian
   - Eidolon (Aetherion Specialist)
+  - Sigal
+  - Gen-E (Base Engineered Human)
+  - Davae (Gen-E)
+  - Danai (Davae Hybrid)
+  - Varen (Gatekeeper)
+  - Mondi
+  - Praeti
+  - Android
+  - Intellect Construct (Pure AI)
+  - Shell (Transferred Organic)
 recommended_origins:
   - Enlightened
   - Research
@@ -88,6 +98,7 @@ recommended_occupations:
   - Scholar
   - Scout
   - Representative
+  - Specialist
 keywords: >-
   psionic-utopian, psi-tech, meritocratic, radiant-ideal, crystal-spire,
   visionary, mental-discipline, the-reach-exiles
@@ -95,7 +106,6 @@ negative_keywords: >-
   stagnant-tradition, bureaucratic-decay, brute-force, anti-magic,
   industrial-pollution, cybernetic-mutilation
 ---
-
 # 1.04. MAJOR FACTION: THE ASCENDANCY (+4 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

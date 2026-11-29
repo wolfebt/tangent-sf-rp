@@ -296,6 +296,9 @@ function syncSpecies() {
       recommended_factions: Array.isArray(data.recommended_factions) ? data.recommended_factions : [],
       recommended_origins: Array.isArray(data.recommended_origins) ? data.recommended_origins : [],
       recommended_occupations: Array.isArray(data.recommended_occupations) ? data.recommended_occupations : [],
+      recommended_skills: Array.isArray(data.recommended_skills) && data.recommended_skills.length > 0
+        ? data.recommended_skills
+        : (Array.isArray(data.bonus_skill_choices) ? data.bonus_skill_choices : []),
       keywords: typeof data.keywords === 'string' ? data.keywords.trim() : (Array.isArray(data.keywords) ? data.keywords.join(', ') : ''),
       negative_keywords: typeof data.negative_keywords === 'string' ? data.negative_keywords.trim() : (Array.isArray(data.negative_keywords) ? data.negative_keywords.join(', ') : ''),
       description: data.description || '',

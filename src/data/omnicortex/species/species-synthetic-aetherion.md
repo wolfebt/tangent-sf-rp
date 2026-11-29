@@ -3,7 +3,7 @@ id: species-synthetic-aetherion
 name: Aetherion (Progenitor Construct)
 title: Aetherion (Aether-Powered Golem)
 category: species
-parent_species: "Synthetics (Artificial Lifeforms)"
+parent_species: Synthetics (Artificial Lifeforms)
 type:
   - species_type-synthetic
 size:
@@ -21,11 +21,11 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
-  - Engineering
-  - Architecture
+  - Mechanic
+  - Architect
   - Science
   - Attune
-  - Discipline
+  - Metaphysics
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -95,7 +95,6 @@ cp_cost: 25
 recommended_traits:
   - trait-dark-sight
 ---
-
 # **1.03.Synthetics.Aetherion — Aetherion (Progenitor Aether-Construct)**
 
 ## **Mechanical Summary Matrix**

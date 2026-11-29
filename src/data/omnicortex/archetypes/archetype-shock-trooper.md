@@ -9,15 +9,15 @@ primary_attribute: Agility
 secondary_attribute: Strength
 recommended_occupations:
   - Soldier
-  - Spacer
+  - Drifter
 recommended_origins:
   - Spacer
   - Militaristic
   - Aquatic
 recommended_factions:
-  - Impyrium (Void Marines)
-  - Syndicate (Drop Troops)
-  - Dynasty (Knights)
+  - Impyrium Dominion
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Dracon Dynasty
 essential_skills:
   - Athletics
   - Acrobatics
@@ -46,8 +46,21 @@ keywords: >-
   specialist
 negative_keywords: 'chaotic-anarchist, unreliable, reckless-gambler'
 cp_chassis: 80
+faction_subdivisions:
+  - Impyrium (Void Marines)
+  - Syndicate (Drop Troops)
+  - Dynasty (Knights)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+recommended_features:
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
 ---
-
 # The Shock Trooper
 
 

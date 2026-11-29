@@ -1,20 +1,25 @@
 ---
 id: ability-environmental-adaptation
-name: "Environmental Adaptation"
+name: Environmental Adaptation
 category: features
 feature_category: Ability
 cost_cp: 3
 cost_bp: 3
 is_ranked: false
 is_multiple: false
-prerequisites: "None"
-description: "The character's physiology adapts rapidly to hostile ecological extremes, including vacuum exposure, thermal shifts, and high radiation."
+prerequisites: None
+description: >-
+  The character's physiology adapts rapidly to hostile ecological extremes,
+  including vacuum exposure, thermal shifts, and high radiation.
 costs:
   cp: 3
   bp: 3
 modifiers: []
+keywords: >-
+  environmental-adaptation, extreme-climate, temperature-tolerance, survivalist,
+  biome-resilient
+negative_keywords: 'fragile-constitution, climate-dependent, pampered'
 ---
-
 # Environmental Adaptation
 
 **Category**: Ability Features  

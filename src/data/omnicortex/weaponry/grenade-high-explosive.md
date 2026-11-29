@@ -7,7 +7,7 @@ classification: Ranged (Ballistic)
 wielding: One-Handed
 size: Tiny
 damage: 5d8 Force
-damage_type: Force
+damage_type: damage-kinetic-force
 range: 20ft (Thrown) / 100ft (Launched)
 ammo: '1'
 ammunition: '1'
@@ -45,7 +45,7 @@ description: >-
 mechanic: >-
   Damage: 5d8 Force (Force) | Range: 20ft (Thrown) / 100ft (Launched) | Ammo: 1
   | Special: 10ft Blast, Impact Damage | Craft DC: 12 (279 Cr)
-keywords: 'grenade, high explosive, weapon, grenade, force, tl-2'
+keywords: 'grenade, high explosive, weapon, force, tl-2'
 negative_keywords: 'unarmed, grapple'
 ---
 High-explosive demolition charge dealing 5d8 Force impact damage in a 10ft blast.

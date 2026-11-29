@@ -6,7 +6,7 @@ damage: 4d8
 range: 200ft
 ammo: '100'
 description: Heavy-caliber support weapon capable of shredding cover and light vehicles.
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Heavy (Ballistic)
 wielding: Two-Handed
 costs:

@@ -3,7 +3,7 @@ id: species-auluran-koda
 name: Koda (Auluran Worker)
 title: Koda (Auluran Builder Caste)
 category: species
-parent_species: "Aulurans (Cat Folk)"
+parent_species: Aulurans (Cat Folk)
 type:
   - species_type-humanoid
 size:
@@ -23,9 +23,8 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
-  - Craft (Bio-Tech)
+  - Mechanic
   - Athletics
-  - Engineering
   - Science
 inherent_features: []
 bonus_features: 0
@@ -129,10 +128,12 @@ recommended_factions:
   - Auluran Clans
   - The Entari Combine
   - Coalition of Independent Worlds
+  - Industrial Faction Template
 recommended_origins:
   - Colony
   - Industrial
   - Hostile
+  - Agricultural
 recommended_occupations:
   - Builder
   - Soldier
@@ -150,7 +151,6 @@ recommended_traits:
   - trait-fast-heal
   - trait-natural-weapons
 ---
-
 # **1.03.Aulurans.Koda — Koda (Auluran Tactical Hunter)**
 
 ## **Mechanical Summary Matrix**

@@ -34,8 +34,11 @@ keywords: >-
   reinforcement, gravimetric flight, kinetic anchor, attribute enhancement,
   material fortification, structural reinforcement
 negative_keywords: 'ethereal spirit, fragile illusion, mental only, pure light, non-physical'
+discipline_ids:
+  - metafocus-matter
+area: area-single-target
+range: range-self-touch
 ---
-
 # ENHANCEMENT Invocation
 
 ## Description & Ritual Details

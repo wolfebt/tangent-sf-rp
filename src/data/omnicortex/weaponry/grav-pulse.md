@@ -8,7 +8,7 @@ ammo: '20'
 description: >-
   Heavy gravitic siege projector creating localized 5ft-blast gravity-shear
   explosions.
-damage_type: Force
+damage_type: damage-kinetic-force
 classification: Heavy (Energy)
 wielding: Two-Handed
 costs:

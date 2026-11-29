@@ -69,9 +69,11 @@ export const ChannelSettingsModal = ({ isOpen, onClose, channel, messages = [] }
       setIsPublic(targetChannel.isPublic !== false);
       setErrorMsg('');
       setSuccessMsg('');
-      refreshUserDirectory();
+      if (userDirectory.length === 0) {
+        refreshUserDirectory();
+      }
     }
-  }, [isOpen, targetChannel, refreshUserDirectory]);
+  }, [isOpen, targetChannel, userDirectory.length, refreshUserDirectory]);
 
   if (!isOpen || !targetChannel) return null;
 

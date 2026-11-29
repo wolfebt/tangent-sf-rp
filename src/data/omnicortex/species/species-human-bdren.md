@@ -3,7 +3,7 @@ id: species-human-bdren
 name: B’Dren Human
 title: B’Dren Human (Nocturnal Variant)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -21,10 +21,9 @@ bonus_attribute_points: 1
 specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
-  - Perception
+  - Alertness
   - Stealth
   - Acrobatics
-  - Alertness
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -153,6 +152,7 @@ recommended_occupations:
   - Scout
   - Agent
   - Specialist
+  - Criminal
 keywords: 'nocturnal, twilight-world, tapetum-eyes, low-light-reflex, dark-adapted'
 negative_keywords: 'blinding-sunlight, open-plains, desert-heat'
 cp: 13
@@ -166,7 +166,6 @@ recommended_traits:
   - trait-bonded-terrain
   - trait-longevity
 ---
-
 # **1.03.Humans.BDren — B'Dren**
 
 ## **Mechanical Summary Matrix**

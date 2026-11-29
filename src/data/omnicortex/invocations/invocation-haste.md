@@ -19,6 +19,7 @@ recommended_factions:
   - Supernatural Faction Template
   - The Alterian Enclave
   - Alien Faction Template
+  - Auluran Clans
 recommended_origins:
   - Enlightened
   - Spacer
@@ -35,8 +36,11 @@ keywords: >-
 negative_keywords: >-
   pure mundane, assembly line manufacturing, heavy cybernetics, terrestrial
   isolation
+discipline_ids:
+  - metafocus-dimension
+area: area-single-target
+range: range-self-touch
 ---
-
 # HASTE Invocation
 
 ## Description & Ritual Details

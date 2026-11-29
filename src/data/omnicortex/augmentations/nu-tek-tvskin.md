@@ -2,14 +2,14 @@
 id: nu-tek-tvskin
 name: Nu-Tek TVSkin
 category: augmentations
-location: "Full Body / Systemic"
+location: loc-systemic
 nodes: 0
 cost: 640
 design_dc: 15
 craft_dc: 15
 description: Skin acts as a programmable vidscreen.
 stigma: None
-type: Fashionware
+type: aug_type-negligible
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Negligible
 keywords: 'nu-tek tvskin, augmentation, fashionware, negligible, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Full Body / Systemic
+body_location: loc-systemic
+augmentation_type_detail: Fashionware
+augmentation_type: aug_type-negligible
 ---
 Category: **3\. The Civilian Standard (Fashionware & Utilities)**
 

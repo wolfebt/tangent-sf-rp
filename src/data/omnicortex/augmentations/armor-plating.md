@@ -2,7 +2,7 @@
 id: armor-plating
 name: Armor Plating
 category: augmentations
-location: "Full Body / Systemic"
+location: loc-systemic
 nodes: 5
 cost: 640
 design_dc: 15
@@ -13,7 +13,7 @@ description: >-
 bp_cost: 1
 dr: 10
 stigma: None
-type: Prosthetic
+type: aug_type-musculoskeletal
 costs:
   cp: 1
   bp: 1
@@ -40,6 +40,10 @@ meta_level: 0
 stage: Standard
 keywords: 'armor plating, augmentation, prosthetic, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Full Body / Systemic
+body_location: loc-systemic
+augmentation_type_detail: Prosthetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **4.3 Limb Upgrades (1 CP Per Upgrade)**
 

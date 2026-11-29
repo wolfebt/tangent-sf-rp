@@ -15,9 +15,9 @@ recommended_origins:
   - Industrial
   - Colony
 recommended_factions:
-  - Syndicate (Shadow Boards)
-  - Coalition (Crime Lords)
-  - Outworlds
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Coalition of Independent Worlds
+  - The Outworlds
 essential_skills:
   - Intimidation
   - Leadership
@@ -44,8 +44,19 @@ modifiers: []
 keywords: 'kingpin, visionary, idealist, leadership, charisma, leader, minion master'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Syndicate (Shadow Boards)
+  - Coalition (Crime Lords)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Kingpin
 
 

@@ -12,16 +12,12 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Variable (Often mutated or corrupted)
 typical_archetypes:
-  - The Cultist
-  - The Occultist
+  - The Zealot
+  - The Magus
   - The Doomsayer
-  - The Corrupted
-  - The Void-Caller
-  - The Awakened
-  - The Sacrifice
-  - The Harbinger
-  - The Eldritch Scholar
-  - The Mad Prophet
+  - The Astromancer
+  - The Mystic
+  - The Ascetic
 skill_package:
   - Discipline (+5)
   - Occult (+5)
@@ -52,6 +48,7 @@ recommended_species:
   - Tenen (Sha’nor Spectral)
   - Eakren (Corrupted Aberration)
   - Changeling (Doppelganger Hybrid)
+  - Sha'nor
 recommended_origins:
   - Hostile
   - Enlightened
@@ -65,7 +62,6 @@ keywords: >-
   forbidden-knowledge, aberrant-devotion
 negative_keywords: 'rational-humanism, bright-optimism, public-safety, mundane-stability'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 06. COSMIC HORROR CULT (+1 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

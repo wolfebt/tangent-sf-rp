@@ -1750,18 +1750,6 @@
     "body": "# Kinetic: Slashing (Cutting)\n\n**Category**: Damage Types & Energy Profiles\n\n## Overview\nSlashing damage focuses on cutting and tearing targets, often causing wide, jagged wounds and potentially severing limbs or causing significant bleeding. It is particularly effective against unarmored or lightly armored opponents, and can also exploit vulnerable seams in heavier armor.\n\n### Metaphysical\n- **Blade Evocation**: Manifesting telekinetic or metaphysical cutting arcs that slice through matter.\n- **Wind Blades**: Razor-sharp currents of accelerated atmospheric force.\n\n### Archaic Tech\n- **Axes and Hatchets**: Powerful chopping tools cleaving flesh and bone.\n- **Swords**: Scimitars, katanas, and broadswords excelling at slicing sweeps.\n- **Sickles and Scythes**: Curved blades designed for hooking and wide sweeping cuts.\n\n### Modern Tech\n- **Machetes and Kukris**: Heavy angled blades optimized for hacking and slashing through dense brush or armor weave.\n- **Chain Weapons**: Segmented blades linked by high-tensile chains (chain whips, kusarigama).\n- **Vibroblades**: High-frequency oscillating blades that rapidly shear through organic flesh and composite weave.\n\n### Advanced Tech\n- **Monomolecular Blades**: Single-atom-thick molecular edges that slice through almost any material with surgical ease.\n- **Energy Swords**: Coherent photonic blades cutting through armor and cauterizing wounds.\n- **Plasma Swords**: Superheated plasma arcs that melt armor plates and deal additional thermal damage.\n\n### Tactical Notes\nCritical strikes with slashing weapons trigger the **Bleeding status effect** (1d4 ongoing damage per round, ignoring Armor DR)."
   },
   {
-    "id": "damage-mental",
-    "name": "Psyche / Mental Damage",
-    "category": "damage_types",
-    "description": "Direct psychic trauma and neural disruption targeting the mind. Bypasses physical armor completely; resisted by Willpower and Reason.",
-    "costs": {
-      "cp": 0,
-      "bp": 0
-    },
-    "modifiers": [],
-    "body": "# Psyche / Mental Damage\n\n**Category**: Damage Types & Energy Profiles\n\n## Overview\nMental damage targets the conscious mind, neural synapses, and psyche rather than the physical flesh.\n- **Armor Bypass**: **Completely ignores Physical Armor DR**. Resisted exclusively by mental discipline, **Willpower Saves**, and psychic wards.\n\n### Metaphysical\n- **Psychic Assault**: Projecting pure telepathic force into an adversary's brain, inflicting agony or unconsciousness.\n- **Emotional Manipulation**: Flooding enemy minds with panic, despair, or uncontrollable frenzy.\n- **Mental Intrusion & Mind Blast**: Shattering conscious thought, inducing amnesia, or seizing motor control.\n\n### Advanced Tech\n- **Psychic Amplifiers**: Neural headgear amplifying the psionic output of trained espers.\n- **Neural Disruptors**: Electromagnetic microwave beams scrambling brain synapses to cause disorientation and blackout.\n- **Mind Control Transceivers**: Cybernetic overrides commanding enemy nervous systems.\n\n### Tactical Notes\nMental attacks induce the **Dazed** (1 action/turn, no reactions) or **Stunned** status on failed saves, making them devastating against heavily armored brutes with low mental defenses."
-  },
-  {
     "id": "damage-psyche-mental",
     "name": "Psyche / Mental Damage",
     "category": "damage_types",

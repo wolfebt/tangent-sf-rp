@@ -8,7 +8,7 @@ ammo: '15'
 description: >-
   Heavy hard-light photonic cannon projecting massive 8d8 solid-light impacts at
   750ft.
-damage_type: Thermal (Pyro/Cryo)
+damage_type: damage-energy-pyro
 classification: Heavy (Energy)
 wielding: Two-Handed
 costs:

@@ -31,6 +31,13 @@ import {
   resolveSynthesisDescriptorsForAsset,
   appendSynthesisToContent
 } from './cortexSynthesisDescriptors.js';
+import {
+  resolveBodyLocationsDisplay,
+  resolveFeatureListDisplay,
+  resolveRangeDisplay,
+  resolveAreaDisplay,
+  resolveAugmentationTypeDisplayName
+} from '../omnicortexDisplayResolvers.js';
 
 const projectedCortexWeakCache = new WeakMap();
 const projectedFolioWeakCache = new WeakMap();
@@ -92,7 +99,7 @@ export function projectOmnicortexRecordToAdeElement(record, collectionKey, optio
       size: toText(record.size || 'Medium'),
       oneLinePitch: record.oneLinePitch || toText(record.stigma) || '',
       physicalDescription: record.physiologyBiology || record.description || record.body || synthesis.summaryText || '',
-      abilitiesPowers: record.mechanic || toText(record.trait) || toText(record.inherent_features) || '',
+      abilitiesPowers: record.mechanic || toText(record.trait) || resolveFeatureListDisplay(record.inherent_features) || '',
       behaviorDiet: record.cultureSociety || record.dietaryLifecycle || '',
       habitatOrigin: record.homeworld || synthesis.sceneryText || '',
       roleInWorld: record.roleInSetting || '',
@@ -154,12 +161,15 @@ export function projectOmnicortexRecordToAdeElement(record, collectionKey, optio
       weight: record.weight !== undefined ? String(record.weight) : '',
       mechanic: record.mechanic || '',
       damage: toText(record.damage),
-      range: toText(record.range),
+      range: resolveRangeDisplay(record.range),
       ap: record.ap !== undefined ? String(record.ap) : '',
       dr: (record.dr ?? record.dr_rating) !== undefined ? String(record.dr ?? record.dr_rating) : '',
       sp: (record.sp ?? record.durability) !== undefined ? String(record.sp ?? record.durability) : '',
       nodes_consumed: (record.nodes_consumed ?? record.nodes) !== undefined ? String(record.nodes_consumed ?? record.nodes) : '',
-      location: toText(record.location || record.body_locations || record.coverage || record.footprint || record.frame),
+      location: resolveBodyLocationsDisplay(record.location || record.body_locations || record.coverage || record.footprint || record.frame),
+      ...(collectionKey === 'augmentations' && (record.augmentation_type || record.type)
+        ? { augmentationType: resolveAugmentationTypeDisplayName(record.augmentation_type || record.type) }
+        : {}),
       mechanismPowerSource: record.mechanismPowerSource || toText(record.power_source || record.propulsion),
       socialEconomicImpact: record.societalImpact || record.socialEconomicImpact || '',
       weaknesses: record.limitationsCosts || record.weaknesses || '',
@@ -318,8 +328,8 @@ export function projectOmnicortexRecordToAdeElement(record, collectionKey, optio
       design_dc: record.design_dc !== undefined && record.design_dc !== null ? String(record.design_dc) : '',
       cast_time: record.cast_time || '',
       duration: record.duration || '',
-      range: toText(record.range),
-      area: toText(record.area),
+      range: resolveRangeDisplay(record.range),
+      area: resolveAreaDisplay(record.area),
       target: toText(record.target),
       effect: toText(record.effect),
       mechanic: record.mechanic || '',

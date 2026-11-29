@@ -14,12 +14,11 @@ society_skills:
   - Knowledge (Any)
   - Vocation (Any)
 archetypes:
-  - Pioneer
-  - Homesteader
-  - Prospector
-  - Engineer
-  - Doctor
-  - Soldier
+  - The Pioneer
+  - The Homesteader
+  - The Technician
+  - The Field Medic
+  - The Legionnaire
 traits:
   - trait-adaptability
   - trait-adventurous-spirit
@@ -42,6 +41,41 @@ recommended_species:
   - Jorni
   - Mondi
   - Sentient Machine (Free Droid)
+  - Doppelganger (Shifter)
+  - Vajar (Wilder)
+  - Ferren
+  - Koban
+  - Tozen
+  - Dar (Auluran Hunter)
+  - Graa (Auluran Heavy)
+  - Koda (Auluran Worker)
+  - Prokos (Auluran Biform)
+  - Awakened Animal
+  - Caprian
+  - Gen-E (Base Engineered Human)
+  - Chimera (Gen-E)
+  - Aquarian Human
+  - B’Dren Human
+  - Changeling (Doppelganger Hybrid)
+  - Danai (Davae Hybrid)
+  - Nian Human
+  - Kannid
+  - Maantene (Recon Expression)
+  - Manelli (Cerebral Expression)
+  - Murex (Foundation Expression)
+  - Rakne (Infiltration Expression)
+  - Riezen (Divergent Swarm)
+  - Syndess (Pilot Expression)
+  - Kizin
+  - Plasm
+  - Praeti
+  - Qeric
+  - Eakren (Corrupted Aberration)
+  - Mekan (Assimilation Unit)
+  - Scrap (Junkframe Synthetic)
+  - Truldan
+  - Vassoth
+  - Weti
 recommended_factions:
   - The Outworlds
   - Coalition of Independent Worlds
@@ -49,6 +83,19 @@ recommended_factions:
   - Space Exploration Faction Template
   - Impyrium Dominion
   - Rebel Faction Template
+  - The Ascendancy
+  - Dracon Dynasty
+  - Kitin Collective (The Star Hive)
+  - Alien Faction Template
+  - Criminal Faction Template
+  - Hive Mind Faction Template
+  - Industrial Faction Template
+  - Mercenary Faction Template
+  - Mutant Faction Template
+  - Political Faction Template
+  - Post-apocalyptic Faction Template
+  - Religious Cult Faction Template
+  - Space Pirate Faction Template
 recommended_occupations:
   - Builder
   - Scout
@@ -73,8 +120,11 @@ costs:
   cp: 0
   bp: 0
 modifiers: []
+recommended_features:
+  - skill-self-sufficient
+  - general-endurance
+  - combat-weapon-improvisation
 ---
-
 # 1.05.03. ORIGIN: COLONY (+0 WS)
 
 * **Executive Summary:** Newly chartered frontier settlements, terraforming outposts, and rugged pioneer towns carving civilization out of untamed worlds.

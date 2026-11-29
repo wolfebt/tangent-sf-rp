@@ -29,8 +29,11 @@ keywords: >-
   revivify, cardiac defibrillation, soul recall, resuscitation, cellular
   revival, shock-revive, biological restart, spark of life
 negative_keywords: 'irreversible death, rigor mortis, body disintegration, organ harvesting'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-self-touch
 ---
-
 # REVIVIFY Invocation
 
 ## Description & Ritual Details

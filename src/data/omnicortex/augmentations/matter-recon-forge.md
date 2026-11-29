@@ -2,14 +2,14 @@
 id: matter-recon-forge
 name: Matter Recon Forge
 category: augmentations
-location: "Torso / Core"
+location: loc-torso
 nodes: 3
 cost: 655360
 design_dc: 40
 craft_dc: 40
 description: Resurrects from single cell in 1d4 days.
 stigma: None
-type: Esoteric
+type: aug_type-metaphysical
 costs:
   cp: 5
   bp: 5
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Extreme
 keywords: 'matter recon forge, augmentation, esoteric, extreme, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Torso / Core
+body_location: loc-torso
+augmentation_type_detail: Esoteric
+augmentation_type: aug_type-metaphysical
 ---
 Category: **9\. TL5 Advanced Augmentations**
 

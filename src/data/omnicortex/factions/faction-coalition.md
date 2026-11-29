@@ -80,17 +80,59 @@ recommended_species:
   - Rautha Human
   - Dwerg Human
   - Cyberform Human
+  - Vajar (Wilder)
+  - Ferren
+  - Frellin
+  - Koban
+  - Tozen
+  - Wildling
+  - Dar (Auluran Hunter)
+  - Koda (Auluran Worker)
+  - Prokos (Auluran Biform)
+  - Awakened Animal
+  - Caprian
+  - Aquatican (Gen-E)
+  - Aquarian Human
+  - Argynt Human
+  - Lin Human
+  - Jorni
+  - Kannid
+  - Maantene (Recon Expression)
+  - Manelli (Cerebral Expression)
+  - Murex (Foundation Expression)
+  - Rakne (Infiltration Expression)
+  - Syndess (Pilot Expression)
+  - Kizin
+  - Kongi
+  - Mobula
+  - Orll
+  - Gra'or
+  - Plasm
+  - Praeti
+  - Qeric
+  - Sefalin
+  - Scrap (Junkframe Synthetic)
+  - Sentient Machine (Free Droid)
+  - Thorn
+  - Truldan
+  - Vassoth
+  - Weti
 recommended_origins:
   - Colony
   - Industrial
   - Hostile
   - Agricultural
+  - Aquatic
+  - Spacer
+  - Urban
 recommended_occupations:
   - Drifter
   - Soldier
   - Builder
   - Criminal
   - Scout
+  - Citizen
+  - Merchant
 keywords: >-
   frontier-grit, industrial, independent-colonies, rugged, used-future,
   survivalist, marshal-justice, self-determination
@@ -98,7 +140,6 @@ negative_keywords: >-
   high-society, aristocratic-refinement, pure-arcane, high-magic, deific,
   post-scarcity
 ---
-
 # 1.04. MAJOR FACTION: COALITION OF INDEPENDENT WORLDS (+0 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

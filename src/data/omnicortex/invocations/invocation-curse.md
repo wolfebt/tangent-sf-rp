@@ -30,8 +30,11 @@ keywords: >-
   curse, malediction, hex, misfortune aura, doom mark, karmic unraveling, fatal
   hex, lingering blight
 negative_keywords: 'divine blessing, fortune boost, clean aura, joyful celebration'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # CURSE Invocation
 
 ## Description & Ritual Details

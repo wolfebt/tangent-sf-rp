@@ -36,8 +36,11 @@ keywords: >-
 negative_keywords: >-
   anchored bunker, heavy sedentary, slow trench warfare, crude ballistics,
   terrestrial confinement
+discipline_ids:
+  - metafocus-dimension
+area: area-single-target
+range: range-line-of-sight
 ---
-
 # MEASURE Invocation
 
 ## Description & Ritual Details

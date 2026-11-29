@@ -14,12 +14,12 @@ prominent_species: Vajar (Wild Aeld)
 typical_archetypes:
   - The Warden
   - The Veteran
-  - The Beast-Handler
+  - The Beast-handler
   - The Pathfinder
   - The Raider
   - The Oracle
   - The Ascetic
-  - The Spirit-Walker
+  - The Spirit-walker
   - The Magus
   - The Planetologist
   - The Biologist
@@ -91,7 +91,6 @@ negative_keywords: >-
   high-tech-machinery, cybernetics, urban-sprawl, bureaucratic-filing,
   civilized-court, pollution, artificial-ai
 ---
-
 # 1.04. AELD PROVIDENCE: VAJAR TRIBES — WILDER PRIMALCY (+0 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

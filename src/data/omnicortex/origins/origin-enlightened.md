@@ -16,12 +16,12 @@ society_skills:
   - Knowledge (Religion)
   - Vocation (Any)
 archetypes:
-  - Arcanist
-  - Psionic
-  - Seer
-  - Scholar
-  - Spiritual Guide
-  - Envoy
+  - The Magus
+  - The Mystic
+  - The Oracle
+  - The Academic
+  - The Mentor
+  - The Envoy
 traits:
   - trait-empathy
   - trait-curiosity
@@ -42,6 +42,17 @@ recommended_species:
   - Tenen (Sha’nor Spectral)
   - Golem (Arcane Construct)
   - Eidolon (Aetherion Specialist)
+  - Frellin
+  - Tozen
+  - Davae (Gen-E)
+  - Impyrium Psion (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Draconic Human
+  - Kheen Human
+  - Varen (Gatekeeper)
+  - Mondi
+  - Aetherion (Progenitor Construct)
+  - Thorn
 recommended_factions:
   - The Alterian Enclave
   - The Ascendancy
@@ -50,6 +61,20 @@ recommended_factions:
   - Supernatural Faction Template
   - Religious Cult Faction Template
   - Space Religion Faction Template
+  - Auluran Clans
+  - Draconian Order
+  - The Entari Combine
+  - Impyrium Dominion
+  - Kovian Tribunal
+  - The Mekan Collective
+  - Radiant Impyrium
+  - Vajar Tribes
+  - Cosmic Horror Faction Template
+  - Cosmic Justice Faction Template
+  - Environmental Faction Template
+  - Interstellar Diplomats Faction Template
+  - Political Faction Template
+  - Space Exploration Faction Template
 recommended_occupations:
   - Adept
   - Scholar
@@ -74,8 +99,12 @@ costs:
   cp: 0
   bp: 0
 modifiers: []
+recommended_features:
+  - skill-educated
+  - discipline-awakened
+  - ability-iron-will
+  - discipline-centering
 ---
-
 # 1.05.04. ORIGIN: ENLIGHTENED (+2 WS)
 
 * **Executive Summary:** Worlds saturated with strong ley lines, Aetherium crystal formations, or monastic academies where Metaphysics is woven into daily life (Altheria, New Aurelia).

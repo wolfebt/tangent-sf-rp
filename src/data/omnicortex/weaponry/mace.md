@@ -4,7 +4,7 @@ name: Mace
 category: weaponry
 damage: 2d4
 range: '-'
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 classification: Melee (Blunt)
 wielding: One-Handed
 costs:

@@ -29,8 +29,11 @@ keywords: >-
   blight, ecological rot, flora desolation, harvest decay, bio-withering,
   virulent necrosis, soil corruption, ecological ruin
 negative_keywords: 'agricultural bloom, hydroponic harvest, verdant forest, vital healing'
+discipline_ids:
+  - metafocus-entropy
+area: area-medium-burst
+range: range-close
 ---
-
 # BLIGHT Invocation
 
 ## Description & Ritual Details

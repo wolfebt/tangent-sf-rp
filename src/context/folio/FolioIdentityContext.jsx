@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { db, auth, isFirestoreQuotaExhausted, handleFirestoreQuotaError } from '../../firebase';
-import { collection, doc, setDoc, getDocs, onSnapshot, deleteDoc, arrayUnion } from 'firebase/firestore';
+import { collection, collectionGroup, doc, getDoc, getDocs, onSnapshot, query, setDoc, deleteDoc, arrayUnion, where } from 'firebase/firestore';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useDBM } from '../DBMContext';
 import { attachCreatorTag } from '../../utils/creatorUtils';
@@ -9,6 +9,7 @@ import { StorageService } from '../../services/storageService';
 import { AudioService } from '../../services/audioService';
 import { 
   isStoryElementData, 
+  isMcmCharacterData,
   convertPersonaElementToFolio, 
   convertMcmToFolioPersona,
   convertFolioToMcmRecord,
@@ -303,6 +304,8 @@ export const DEFAULT_IDENTITY_FALLBACK = {
   allowPlayerOverride: false,
   isPlayerOverride: false,
   isFolioLockedOut: false,
+  isReadOnly: false,
+  setIsReadOnly: () => {},
   lockPersona: () => {},
   unlockPersona: () => {},
   setPersonaAllowPlayerOverride: () => {},
@@ -339,6 +342,13 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [activeTab]);
   const [cloudSaveStatus, setCloudSaveStatus] = useState('idle');
   const [lastSavedTime, setLastSavedTime] = useState(null);
+  const [isReadOnly, setIsReadOnlyState] = useState(false);
+  const isReadOnlyRef = useRef(false);
+  const setIsReadOnly = useCallback((nextVal) => {
+    const resolved = Boolean(typeof nextVal === 'function' ? nextVal(isReadOnlyRef.current) : nextVal);
+    isReadOnlyRef.current = resolved;
+    setIsReadOnlyState(resolved);
+  }, []);
 
   const dbContext = useDBM() || {};
   const dbData = dbContext.dbData || {};
@@ -443,7 +453,10 @@ export const FolioIdentitySliceProvider = ({ children }) => {
           _cloudSynced: true,
           updatedAt: new Date().toISOString()
         }, typeof window !== 'undefined' ? localStorage.getItem('userHandle') : '', user);
-        await setDoc(ref, finalized, { merge: true });
+        const cloudPayload = sanitizeFirestoreData(
+          Object.fromEntries(Object.entries(finalized).filter(([, v]) => v !== undefined))
+        );
+        await setDoc(ref, cloudPayload, { merge: true });
         setCloudSaveStatus('saved');
         setLastSavedTime(new Date());
       } catch (err) {
@@ -537,7 +550,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
               }, typeof window !== 'undefined' ? localStorage.getItem('userHandle') : '', user);
 
               const uploadId = tagged['character-doc-id'];
-              setDoc(doc(db, 'users', user.uid, 'personas', uploadId), tagged, { merge: true }).catch(() => {});
+              setDoc(doc(db, 'users', user.uid, 'personas', uploadId), sanitizeFirestoreData(tagged), { merge: true }).catch(() => {});
               mergedRoster.push(tagged);
             }
           });
@@ -556,6 +569,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
 
       // E. Reconcile Active Character
       setCharacterData(cur => {
+        if (isReadOnlyRef.current) return cur;
         const curDocId = cur ? (cur['character-doc-id'] || cur.id) : null;
         const currentTombstones = getFolioTombstones();
         const isCurDeleted = !cur || isFolioPersonaDeleted(cur, currentTombstones) || (curDocId && isFolioPersonaDeleted(curDocId, currentTombstones));
@@ -652,6 +666,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     );
     const target = (!isEvent && overrideData && typeof overrideData === 'object') ? overrideData : characterData;
     if (!target || typeof target !== 'object' || isEvent) return;
+    if (isReadOnlyRef.current && (!overrideData || isEvent)) return;
 
     const docId = target['character-doc-id'] || target.id;
     if (!docId) return;
@@ -724,6 +739,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [characterData, triggerSave]);
 
   const updateField = useCallback((field, value) => {
+    if (isReadOnlyRef.current) return;
     setCharacterData(prev => {
       // 1. If updating identity selection
       if (['char-species', 'char-archetype', 'char-occu', 'char-secondary-occu', 'char-origin', 'char-secondary-origin', 'char-faction'].includes(field)) {
@@ -802,6 +818,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [dbData, triggerSave]);
 
   const updateFields = useCallback((updates = {}) => {
+    if (isReadOnlyRef.current) return;
     if (!updates || typeof updates !== 'object') return;
     setCharacterData(prev => {
       const next = { ...prev };
@@ -843,6 +860,15 @@ export const FolioIdentitySliceProvider = ({ children }) => {
 
   // Roster methods
   const saveCurrentToRoster = useCallback(async (charToSave = null) => {
+    if (!charToSave && isReadOnlyRef.current) {
+      showToast({
+        type: 'info',
+        title: 'Read-Only Persona',
+        message: 'Clone this public persona to your roster to save changes.'
+      });
+      return null;
+    }
+
     if (cloudSaveTimeoutRef.current) {
       clearTimeout(cloudSaveTimeoutRef.current);
     }
@@ -927,10 +953,11 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     if (characterData && (characterData['character-doc-id'] || characterData.id)) {
       const curDocId = characterData['character-doc-id'] || characterData.id;
       if (curDocId === docId) {
+        setIsReadOnly(false);
         setActiveTab(prev => (prev === 'catalog' ? 'identity' : prev));
         return;
       }
-      if (!isFolioPersonaDeleted(characterData, tombstones) && !isFolioPersonaDeleted(curDocId, tombstones) && !isPersonaEmptyTemplate(characterData)) {
+      if (!isReadOnlyRef.current && !isFolioPersonaDeleted(characterData, tombstones) && !isFolioPersonaDeleted(curDocId, tombstones) && !isPersonaEmptyTemplate(characterData)) {
         setPersonaRoster(prev => {
           const cleanPrev = prev.filter(p => !isFolioPersonaDeleted(p, tombstones));
           const idx = cleanPrev.findIndex(p => (p['character-doc-id'] === curDocId || p.id === curDocId));
@@ -962,6 +989,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     }
     if (!found) return;
     const sanitized = sanitizeSubAttributes(sanitizeCharacterSkills(found));
+    setIsReadOnly(false);
     setCharacterData(sanitized);
     StorageService.setItem('personaFolioData', sanitized);
     try {
@@ -1197,6 +1225,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       id: docId,
       isNewBlank: true
     });
+    setIsReadOnly(false);
     setCharacterData(blank);
     StorageService.setItem('personaFolioData', blank);
     try {
@@ -1222,52 +1251,248 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, []);
 
   const handleSaveLocal = useCallback(() => {
-    saveCurrentToRoster();
-  }, [saveCurrentToRoster]);
-
-  const handleLoadLocal = useCallback((importedJson) => {
+    if (!characterData || typeof characterData !== 'object') return false;
     try {
-      let rawData = typeof importedJson === 'string' ? JSON.parse(importedJson) : importedJson;
+      const rawName = characterData['char-name'] || 'persona';
+      const cleanName = rawName.toLowerCase().trim().replace(/[^a-z0-9_-]/g, '_') || 'persona';
+      const fileName = `${cleanName}-folio.json`;
+      const dataStr = JSON.stringify(characterData, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast({ type: 'success', title: 'Folio Exported', message: `Downloaded "${fileName}".` });
+      return true;
+    } catch (e) {
+      showToast({ type: 'error', title: 'Export Failed', message: e.message || 'Could not download folio JSON.' });
+      return false;
+    }
+  }, [characterData]);
+
+  const handleLoadLocal = useCallback(async (importedInput) => {
+    if (!importedInput) return null;
+    try {
+      let rawPayload = importedInput;
+      const isBlobLike = (typeof Blob !== 'undefined' && importedInput instanceof Blob) || typeof importedInput?.text === 'function';
+      if (isBlobLike) {
+        rawPayload = typeof importedInput.text === 'function'
+          ? await importedInput.text()
+          : await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = (ev) => resolve(ev.target?.result || '');
+              reader.onerror = () => reject(new Error('Failed to read file'));
+              reader.readAsText(importedInput);
+            });
+      }
+
+      let rawData = typeof rawPayload === 'string' ? JSON.parse(rawPayload) : rawPayload;
+      if (!rawData || typeof rawData !== 'object') {
+        throw new Error('Invalid persona JSON payload.');
+      }
+
       if (isStoryElementData(rawData)) {
         rawData = convertPersonaElementToFolio(rawData);
+      } else if (isMcmCharacterData(rawData)) {
+        rawData = convertMcmToFolioPersona(rawData);
       }
-      const sanitized = sanitizeSubAttributes(sanitizeCharacterSkills(rawData));
+
+      if (!rawData || typeof rawData !== 'object') {
+        throw new Error('Could not parse persona data from file.');
+      }
+
+      const resolvedDocId = rawData['character-doc-id'] || rawData.id || `char_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+      const merged = {
+        ...DEFAULT_CHARACTER,
+        ...rawData,
+        'character-doc-id': resolvedDocId,
+        id: resolvedDocId,
+        updatedAt: new Date().toISOString()
+      };
+
+      const sanitized = sanitizeSubAttributes(sanitizeCharacterSkills(merged));
+      setIsReadOnly(false);
       setCharacterData(sanitized);
       StorageService.setItem('personaFolioData', sanitized);
       try {
         localStorage.setItem('personaFolioData', JSON.stringify(sanitized));
         localStorage.setItem('tangent_folio_character', JSON.stringify(sanitized));
       } catch (e) {}
+
+      const tombstones = getFolioTombstones();
+      if (!isFolioPersonaDeleted(sanitized, tombstones) && !isPersonaEmptyTemplate(sanitized)) {
+        setPersonaRoster(prev => {
+          const cleanPrev = prev.filter(p => !isFolioPersonaDeleted(p, tombstones));
+          const idx = cleanPrev.findIndex(p => (p['character-doc-id'] === resolvedDocId || p.id === resolvedDocId));
+          let next;
+          if (idx >= 0) {
+            next = [...cleanPrev];
+            next[idx] = sanitized;
+          } else {
+            next = [...cleanPrev, sanitized];
+          }
+          StorageService.setItem('personaRoster', next);
+          try {
+            localStorage.setItem('personaRoster', JSON.stringify(next));
+            localStorage.setItem('tangent_folio_roster', JSON.stringify(next));
+          } catch (e) {}
+          return next;
+        });
+        saveToCloudDebounced(sanitized);
+      }
+
       setActiveTab('identity');
-      showToast({ type: 'success', title: 'Import Successful', message: 'Persona loaded from JSON file.' });
+      showToast({ type: 'success', title: 'Import Successful', message: `Loaded "${sanitized['char-name'] || 'Persona'}" from JSON.` });
+      return sanitized;
     } catch (e) {
       showToast({ type: 'error', title: 'Import Failed', message: e.message });
+      return null;
     }
-  }, []);
+  }, [saveToCloudDebounced]);
 
-  const handleLoadCloud = useCallback(async () => {
-    const user = auth.currentUser;
-    if (!user?.uid) return;
+  const handleLoadCloud = useCallback(async (targetOrOwnerUid = null, maybeDocId = null) => {
+    const applyLoadedPersona = (rawDoc, resolvedDocId, resolvedOwnerUid = '') => {
+      if (!rawDoc || typeof rawDoc !== 'object') return null;
+      const sanitized = sanitizeSubAttributes(sanitizeCharacterSkills({
+        ...DEFAULT_CHARACTER,
+        ...rawDoc,
+        'character-doc-id': resolvedDocId,
+        id: resolvedDocId,
+        ownerUid: resolvedOwnerUid || rawDoc.ownerUid || ''
+      }));
+
+      const currentUid = auth?.currentUser?.uid || null;
+      const effectiveOwner = sanitized.ownerUid || resolvedOwnerUid || '';
+      const isForeignPublic = Boolean(
+        (effectiveOwner && effectiveOwner !== 'local' && effectiveOwner !== currentUid) ||
+        (sanitized.isPublic && !currentUid)
+      );
+
+      setIsReadOnly(isForeignPublic);
+      setCharacterData(sanitized);
+
+      if (!isForeignPublic) {
+        StorageService.setItem('personaFolioData', sanitized);
+        try {
+          localStorage.setItem('personaFolioData', JSON.stringify(sanitized));
+          localStorage.setItem('tangent_folio_character', JSON.stringify(sanitized));
+        } catch (e) {}
+      }
+
+      setActiveTab('identity');
+      setCloudSaveStatus('saved');
+      return sanitized;
+    };
+
+    // Case 1: Zero-arg reload of signed-in user's own cloud roster
+    if (!targetOrOwnerUid) {
+      const user = auth?.currentUser;
+      if (!user?.uid) return null;
+      try {
+        setCloudSaveStatus('loading');
+        const snap = await getDocs(collection(db, 'users', user.uid, 'personas'));
+        const tombstones = getFolioTombstones();
+        const docs = snap.docs
+          .map(d => ({ ...d.data(), 'character-doc-id': d.id, id: d.id }))
+          .filter(c => !isFolioPersonaDeleted(c, tombstones) && !isPersonaEmptyTemplate(c))
+          .map(c => sanitizeSubAttributes(sanitizeCharacterSkills(c)));
+
+        setPersonaRoster(docs);
+        StorageService.setItem('personaRoster', docs);
+        try {
+          localStorage.setItem('personaRoster', JSON.stringify(docs));
+          localStorage.setItem('tangent_folio_roster', JSON.stringify(docs));
+        } catch (e) {}
+        setCloudSaveStatus('saved');
+        return docs;
+      } catch (e) {
+        setCloudSaveStatus('error');
+        return null;
+      }
+    }
+
     try {
       setCloudSaveStatus('loading');
-      const snap = await getDocs(collection(db, 'users', user.uid, 'personas'));
-      const tombstones = getFolioTombstones();
-      const docs = snap.docs
-        .map(d => ({ ...d.data(), 'character-doc-id': d.id }))
-        .filter(c => !isFolioPersonaDeleted(c, tombstones) && !isPersonaEmptyTemplate(c))
-        .map(c => sanitizeSubAttributes(sanitizeCharacterSkills(c)));
 
-      setPersonaRoster(docs);
-      StorageService.setItem('personaRoster', docs);
-      try {
-        localStorage.setItem('personaRoster', JSON.stringify(docs));
-        localStorage.setItem('tangent_folio_roster', JSON.stringify(docs));
-      } catch (e) {}
-      setCloudSaveStatus('saved');
+      // Case 2: Public persona object passed directly (e.g. from RosterCatalogView)
+      if (typeof targetOrOwnerUid === 'object') {
+        const obj = targetOrOwnerUid;
+        const docId = obj['character-doc-id'] || obj.id;
+        const ownerUid = obj.ownerUid || (typeof maybeDocId === 'string' ? maybeDocId : '') || '';
+        if (db && ownerUid && ownerUid !== 'local' && docId) {
+          try {
+            const snap = await getDoc(doc(db, 'users', ownerUid, 'personas', docId));
+            if (snap.exists()) {
+              return applyLoadedPersona({ ...snap.data(), 'character-doc-id': snap.id, id: snap.id }, snap.id, ownerUid);
+            }
+          } catch (err) {
+            // Fall back to the provided catalog object
+          }
+        }
+        return docId ? applyLoadedPersona(obj, docId, ownerUid) : null;
+      }
+
+      // Case 3: Share link / explicit (ownerUid, docId)
+      if (typeof targetOrOwnerUid === 'string' && typeof maybeDocId === 'string' && maybeDocId.trim()) {
+        const ownerUid = targetOrOwnerUid.trim();
+        const docId = maybeDocId.trim();
+        if (db) {
+          const snap = await getDoc(doc(db, 'users', ownerUid, 'personas', docId));
+          if (snap.exists()) {
+            return applyLoadedPersona(snap.data(), snap.id, ownerUid);
+          }
+        }
+        setCloudSaveStatus('saved');
+        showToast({ type: 'warn', title: 'Persona Not Found', message: `Could not locate shared persona "${docId}".` });
+        return null;
+      }
+
+      // Case 4: Single docId string (check own roster/cloud doc first, then public catalog)
+      if (typeof targetOrOwnerUid === 'string') {
+        const docId = targetOrOwnerUid.trim();
+        if (!docId) return null;
+
+        const localMatch = personaRoster.find(p => p['character-doc-id'] === docId || p.id === docId);
+        if (localMatch) {
+          return applyLoadedPersona(localMatch, docId, localMatch.ownerUid || auth?.currentUser?.uid || '');
+        }
+
+        const user = auth?.currentUser;
+        if (db && user?.uid) {
+          try {
+            const ownSnap = await getDoc(doc(db, 'users', user.uid, 'personas', docId));
+            if (ownSnap.exists()) {
+              return applyLoadedPersona(ownSnap.data(), ownSnap.id, user.uid);
+            }
+          } catch (err) {}
+        }
+
+        if (db) {
+          const q = query(collectionGroup(db, 'personas'), where('isPublic', '==', true));
+          const pubSnap = await getDocs(q);
+          const matchDoc = pubSnap.docs.find(d => d.id === docId || d.data()?.['character-doc-id'] === docId);
+          if (matchDoc) {
+            const data = matchDoc.data();
+            const resolvedOwner = data.ownerUid || matchDoc.ref?.parent?.parent?.id || '';
+            return applyLoadedPersona(data, matchDoc.id, resolvedOwner);
+          }
+        }
+
+        setCloudSaveStatus('saved');
+        showToast({ type: 'warn', title: 'Persona Not Found', message: `Could not locate cloud persona "${docId}".` });
+        return null;
+      }
     } catch (e) {
       setCloudSaveStatus('error');
+      showToast({ type: 'error', title: 'Cloud Load Failed', message: e.message || 'Unable to fetch cloud persona.' });
+      return null;
     }
-  }, []);
+    return null;
+  }, [personaRoster, setIsReadOnly]);
 
   // Listen for persona-deleted events across the app
   useEffect(() => {
@@ -1375,10 +1600,11 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   const applyGuidedCharacter = useCallback(async (draft) => {
     if (!draft) return null;
     const sanitized = sanitizeSubAttributes(sanitizeCharacterSkills(draft));
+    setIsReadOnly(false);
     setCharacterData(sanitized);
     const saved = await saveCurrentToRoster(sanitized);
     return saved;
-  }, [saveCurrentToRoster]);
+  }, [saveCurrentToRoster, setIsReadOnly]);
 
   const importMcmCharacterToFolio = useCallback(async (mcmEntry, options = {}) => {
     if (!mcmEntry) return null;
@@ -1399,6 +1625,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     };
 
     const sanitized = sanitizeSubAttributes(sanitizeCharacterSkills(hydrated));
+    setIsReadOnly(false);
     setCharacterData(sanitized);
     setIsCharacterSelected(true);
     setViewMode(options.lockForVtt ? 'play' : 'builder');
@@ -1496,6 +1723,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     });
     setViewMode('play');
     showToast({ type: 'info', title: 'Persona Sealed', message: 'Persona is now locked for VTT tactical play.' });
+    return true;
   }, [updateFields]);
 
   const unlockPersona = useCallback(() => {
@@ -1686,6 +1914,8 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     allowPlayerOverride,
     isPlayerOverride,
     isFolioLockedOut,
+    isReadOnly,
+    setIsReadOnly,
     lockPersona,
     unlockPersona,
     setPersonaAllowPlayerOverride,
@@ -1738,6 +1968,8 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     allowPlayerOverride,
     isPlayerOverride,
     isFolioLockedOut,
+    isReadOnly,
+    setIsReadOnly,
     lockPersona,
     unlockPersona,
     setPersonaAllowPlayerOverride,

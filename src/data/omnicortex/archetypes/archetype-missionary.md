@@ -15,9 +15,9 @@ recommended_origins:
   - Colony
   - Spacer
 recommended_factions:
-  - Impyrium (State Religion)
-  - Entari Combine (Ethical)
-  - Ascendancy
+  - Impyrium Dominion
+  - The Entari Combine
+  - The Ascendancy
 essential_skills:
   - Diplomacy
   - Insight
@@ -44,8 +44,19 @@ modifiers: []
 keywords: 'missionary, visionary, idealist, leadership, charisma, face, healer'
 negative_keywords: 'anti-social, mute, solitary-hermit'
 cp_chassis: 80
+faction_subdivisions:
+  - Impyrium (State Religion)
+  - Entari Combine (Ethical)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Missionary
 
 

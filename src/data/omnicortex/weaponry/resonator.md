@@ -6,7 +6,7 @@ damage: 3d8 Sonic
 range: 250ft
 ammo: '60'
 description: Wide-aperture acoustic cannon unleashing 10ft-blast sonic shockwaves.
-damage_type: Sonic
+damage_type: damage-energy-sonic
 classification: Heavy (Energy)
 wielding: Two-Handed
 costs:

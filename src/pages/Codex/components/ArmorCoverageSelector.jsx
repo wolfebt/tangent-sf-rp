@@ -24,6 +24,35 @@ import {
   calculateArmorMobility, 
   calculateArmorSockets 
 } from '../../../engines/tangentItemEngines';
+import { resolveBodyLocationShortName } from '../../../utils/omnicortexDisplayResolvers';
+
+const CANONICAL_ARMOR_LOCS = ['loc-head', 'loc-torso', 'loc-left-arm', 'loc-right-arm', 'loc-left-leg', 'loc-right-leg'];
+const LEGACY_ARMOR_LOC_MAP = {
+  head: ['loc-head'],
+  torso: ['loc-torso'],
+  arms: ['loc-left-arm', 'loc-right-arm'],
+  leftarm: ['loc-left-arm'],
+  'left arm': ['loc-left-arm'],
+  rightarm: ['loc-right-arm'],
+  'right arm': ['loc-right-arm'],
+  legs: ['loc-left-leg', 'loc-right-leg'],
+  leftleg: ['loc-left-leg'],
+  'left leg': ['loc-left-leg'],
+  rightleg: ['loc-right-leg'],
+  'right leg': ['loc-right-leg']
+};
+
+const normalizeArmorLocations = (raw) => {
+  if (!Array.isArray(raw)) return ['loc-torso', 'loc-head', 'loc-left-arm', 'loc-right-arm', 'loc-left-leg', 'loc-right-leg'];
+  const out = [];
+  raw.forEach((loc) => {
+    const s = String(loc || '').trim();
+    const low = s.toLowerCase();
+    const mapped = LEGACY_ARMOR_LOC_MAP[low] || (s.startsWith('loc-') ? [s] : [s]);
+    mapped.forEach((m) => { if (m && !out.includes(m)) out.push(m); });
+  });
+  return out;
+};
 
 export const ArmorCoverageSelector = ({
   formData = {},
@@ -44,9 +73,7 @@ export const ArmorCoverageSelector = ({
     : [];
   const [newLayerName, setNewLayerName] = useState('');
   const [newLayerDR, setNewLayerDR] = useState(4);
-  const bodyLocations = Array.isArray(formData.body_locations) 
-    ? formData.body_locations 
-    : ['Torso', 'Head', 'LeftArm', 'RightArm', 'LeftLeg', 'RightLeg'];
+  const bodyLocations = normalizeArmorLocations(formData.body_locations);
 
   const computedSP = calculateArmorSP({
     baseSP: formData.durability,
@@ -267,7 +294,7 @@ export const ArmorCoverageSelector = ({
               Protected Body Regions
             </label>
             <div className="flex flex-wrap items-center gap-1.5">
-              {['Head', 'Torso', 'LeftArm', 'RightArm', 'LeftLeg', 'RightLeg'].map((loc) => {
+              {CANONICAL_ARMOR_LOCS.map((loc) => {
                 const isSelected = bodyLocations.includes(loc);
                 return (
                   <button
@@ -281,7 +308,7 @@ export const ArmorCoverageSelector = ({
                     }`}
                   >
                     <Check size={11} className={isSelected ? 'text-emerald-400' : 'opacity-0'} />
-                    <span>{loc}</span>
+                    <span>{resolveBodyLocationShortName(loc)}</span>
                   </button>
                 );
               })}

@@ -6,7 +6,7 @@ damage: 2d8 Cryo
 range: 50ft
 ammo: '10'
 description: Cryogenic beam rifle that encases targets in brittle rime ice.
-damage_type: Thermal (Pyro/Cryo)
+damage_type: damage-energy-cryo
 classification: Ranged (Energy)
 wielding: Two-Handed
 costs:

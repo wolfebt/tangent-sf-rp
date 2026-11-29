@@ -3,7 +3,7 @@ id: species-gene-janissary
 name: Janissary (Gen-E)
 title: Janissary (Syndicate Elite Enforcer)
 category: species
-parent_species: "Humans (Gen-E)"
+parent_species: Humans (Gen-E)
 type:
   - species_type-humanoid
 size:
@@ -21,12 +21,13 @@ bonus_attribute_points: 2
 specific_skill_bonuses: []
 bonus_skills: 20
 bonus_skill_choices:
-  - Combat
+  - Melee
+  - Ranged
   - Tactics
   - Athletics
-  - Discipline
+  - Metaphysics
   - Stealth
-  - Perception
+  - Alertness
 inherent_features:
   - special-augmented
 bonus_features: 1
@@ -154,9 +155,14 @@ description: >-
 traits: &ref_0 []
 species_traits: *ref_0
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - Corporate Faction Template
   - Mercenary Faction Template
+  - Impyrium Dominion
+  - Radiant Impyrium
+  - Cosmic Justice Faction Template
+  - Genetic Engineering Faction Template
+  - Military Faction Template
 recommended_origins:
   - Research
   - Militaristic
@@ -179,7 +185,6 @@ recommended_traits:
   - trait-exoskeleton-partial
   - trait-fast-heal
 ---
-
 # **1.03.Humans.Janissary — Janissary (Syndicate Clone Soldiers)**
 
 ## **Mechanical Summary Matrix**

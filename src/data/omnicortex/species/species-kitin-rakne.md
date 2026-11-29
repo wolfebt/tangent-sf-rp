@@ -3,7 +3,7 @@ id: species-kitin-rakne
 name: Rakne (Infiltration Expression)
 title: Rakne (Kitin Infiltration Expression / Arachno-Tauric)
 category: species
-parent_species: "Kitin (Genomatrix Collective)"
+parent_species: Kitin (Genomatrix Collective)
 type:
   - species_type-aberration
 size:
@@ -30,15 +30,16 @@ specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
   - Athletics
-  - Combat
-  - Engineering
+  - Melee
+  - Ranged
+  - Mechanic
   - Medicine
-  - Perception
-  - Pilot
+  - Alertness
+  - Piloting
   - Science
   - Stealth
   - Survival
-  - Tech
+  - Technology
 inherent_features: []
 bonus_features: 0
 bonus_feature_choices: []
@@ -187,7 +188,6 @@ recommended_traits:
   - trait-exoskeleton-light
   - trait-exoskeleton-heavy
 ---
-
 # **1.03.Kitin.Rakne — Rakne (Infiltration & Web-Architect Expression)**
 
 ## **Mechanical Summary Matrix**

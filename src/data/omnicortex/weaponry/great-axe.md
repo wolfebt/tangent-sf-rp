@@ -5,7 +5,7 @@ category: weaponry
 damage: 2d8
 range: '-'
 description: Heavy two-handed executioner or berserker axe requiring Strength 2.
-damage_type: Kinetic
+damage_type: damage-kinetic-slashing
 classification: Melee (Slashing)
 wielding: Two-Handed
 costs:

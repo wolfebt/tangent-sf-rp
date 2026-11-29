@@ -12,11 +12,11 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: 'Undead, Witches, Shapeshifters, Cursed Humans'
 typical_archetypes:
-  - The Shapeshifter
-  - The Occultist
-  - The Night-Guardian
-  - The Thrall
-  - The Ancient Aristocrat
+  - The Escapologist
+  - The Magus
+  - The Protector
+  - The Zealot
+  - The Aristocrat
 skill_package:
   - Occult (+5)
   - Stealth (+5)
@@ -52,6 +52,8 @@ recommended_species:
   - Tenen (Sha’nor Spectral)
   - Golem (Arcane Construct)
   - Plasm
+  - U’Nonn (Progenitor Sovereign)
+  - Sha'nor
 recommended_origins:
   - Enlightened
   - Hostile
@@ -66,7 +68,6 @@ keywords: >-
   spiritual-communion, arcane-mysteries
 negative_keywords: 'purely-mundane, hard-science-dogma, materialist-reductionism, anti-magic'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 24. SUPERNATURAL CABAL (+2 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

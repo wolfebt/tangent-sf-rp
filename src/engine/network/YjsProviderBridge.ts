@@ -191,7 +191,7 @@ export class YjsProviderBridge {
 
   /**
    * Sends a targeted encrypted/reliable whisper payload (0x04) over LiveKit to explicit recipient identities
-   * (or all participants with GM/Architect metadata when destinationIdentities is omitted).
+   * (or all participants with server-verified GM/Architect metadata when destinationIdentities is omitted).
    */
   public sendWhisper(data: any, destinationIdentities?: string[]): boolean {
     if (!this.isConnected || !this.room?.localParticipant) return false;
@@ -205,20 +205,42 @@ export class YjsProviderBridge {
       let targets = Array.isArray(destinationIdentities) && destinationIdentities.length > 0
         ? destinationIdentities
         : undefined;
-      if (!targets && this.room?.remoteParticipants && typeof this.room.remoteParticipants.forEach === 'function') {
+      if (!targets) {
         const gmIds: string[] = [];
-        this.room.remoteParticipants.forEach((p: any) => {
-          const metaStr = String(p?.metadata || '').toLowerCase();
-          if (metaStr.includes('"gm"') || metaStr.includes('"architect"') || metaStr.includes('"admin"')) {
-            if (p.identity) gmIds.push(p.identity);
+        if (this.room?.remoteParticipants && typeof this.room.remoteParticipants.forEach === 'function') {
+          this.room.remoteParticipants.forEach((p: any) => {
+            let parsedMeta: any = null;
+            try {
+              parsedMeta = p?.metadata ? JSON.parse(String(p.metadata)) : null;
+            } catch {
+              parsedMeta = null;
+            }
+            const isVerifiedGm = Boolean(
+              parsedMeta &&
+              (parsedMeta.isGm === true ||
+                parsedMeta.serverRole === 'architect' ||
+                parsedMeta.serverRole === 'gm' ||
+                parsedMeta.serverRole === 'admin')
+            );
+            if (isVerifiedGm && p.identity) {
+              gmIds.push(p.identity);
+            }
+          });
+        }
+        if (gmIds.length === 0) {
+          if (data?.senderRole === 'architect' && this.room.localParticipant?.identity) {
+            gmIds.push(this.room.localParticipant.identity);
+          } else {
+            console.warn('[Yjs Bridge] No verified GM/Architect peer present for targeted whisper; dropping packet to prevent broadcast leak.');
+            return false;
           }
-        });
-        if (gmIds.length > 0) targets = gmIds;
+        }
+        targets = gmIds;
       }
 
       this.room.localParticipant.publishData(payload, {
         reliable: true,
-        ...(targets ? { destinationIdentities: targets } : {})
+        destinationIdentities: targets
       });
       return true;
     } catch (error) {

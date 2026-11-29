@@ -15,15 +15,14 @@ recommended_origins:
   - Research
   - Urban
 recommended_factions:
-  - Alterian Enclave (Arcanists)
-  - Dracon Dynasty (Sorcerers)
-  - Auluran (Shamans)
+  - The Alterian Enclave
+  - Dracon Dynasty
+  - Auluran Clans
 essential_skills:
   - Alertness
-  - Two Disciplines (e.g
+  - Attune
   - Energy
   - Dimension)
-  - Attune
 signature_traits:
   - Arcane Mastery
   - Spell Weaving
@@ -45,8 +44,21 @@ modifiers: []
 keywords: 'magus, savant, rational, intellect, strategist, artillery, utility'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Alterian Enclave (Arcanists)
+  - Dracon Dynasty (Sorcerers)
+  - Auluran (Shamans)
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+recommended_features:
+  - discipline-awakened
+  - discipline-centering
+  - ability-iron-will
 ---
-
 # The Magus
 
 

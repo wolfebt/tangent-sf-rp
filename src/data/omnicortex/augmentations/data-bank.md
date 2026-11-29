@@ -2,14 +2,14 @@
 id: data-bank
 name: Data Bank
 category: augmentations
-location: "Head / Cranium"
+location: loc-head
 nodes: 1
 cost: 640
 design_dc: 15
 craft_dc: 15
 description: 'Secure storage for 1,000+ Yottabytes.'
 stigma: None
-type: Neural
+type: aug_type-neural
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Standard
 keywords: 'data bank, augmentation, neural, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Head / Cranium
+body_location: loc-head
+augmentation_type_detail: Neural
+augmentation_type: aug_type-neural
 ---
 Category: **7\. Brain Modifications (TL 3\)**
 

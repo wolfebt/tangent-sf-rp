@@ -25,7 +25,7 @@ bonus_skills: 0
 bonus_skill_choices:
   - Navigation
   - Survival
-  - Combat (Ranged)
+  - Ranged
   - Athletics
 inherent_features: []
 bonus_features: 0
@@ -121,7 +121,6 @@ recommended_traits:
   - trait-acute-senses
   - trait-fast-heal
 ---
-
 # **1.03.Asi.Tozen — Tozen (Cervine Centaurid Asi)**
 
 ## **Mechanical Summary Matrix**

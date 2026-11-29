@@ -43,7 +43,9 @@ export const CreateChannelModal = ({ isOpen, onClose }) => {
 
   useEffect(() => {
     if (isOpen) {
-      refreshUserDirectory();
+      if (userDirectory.length === 0) {
+        refreshUserDirectory();
+      }
       setError(null);
       setChannelName('');
       setChannelTopic('');
@@ -51,7 +53,7 @@ export const CreateChannelModal = ({ isOpen, onClose }) => {
       setSelectedCharacters([]);
       setGroupCharSearch('');
     }
-  }, [isOpen, refreshUserDirectory]);
+  }, [isOpen, userDirectory.length, refreshUserDirectory]);
 
   if (!isOpen) return null;
 

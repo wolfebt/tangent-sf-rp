@@ -32,8 +32,11 @@ keywords: >-
   stabilize, trauma triage, hemorrhage halt, mortality halt, emergency
   stabilization, vital stasis, combat medic surge
 negative_keywords: 'fatal bleed, blood loss, decapitation, fatal shock, lethal poison'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-self-touch
 ---
-
 # STABILIZE Invocation
 
 ## Description & Ritual Details

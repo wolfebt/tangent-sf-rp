@@ -15,9 +15,9 @@ recommended_origins:
   - Colony
   - Spacer
 recommended_factions:
-  - Coalition (Combat Medics)
-  - Auluran (Healer Caste)
-  - Outworlds (Sawbones)
+  - Coalition of Independent Worlds
+  - Auluran Clans
+  - The Outworlds
 essential_skills:
   - Medicine
   - Athletics
@@ -43,8 +43,20 @@ modifiers: []
 keywords: 'field medic, sentinel, defender, stability, order, healer, light infantry'
 negative_keywords: 'fragile, unarmored, timid, evasive-sniper, chaotic-anarchist'
 cp_chassis: 80
+faction_subdivisions:
+  - Coalition (Combat Medics)
+  - Auluran (Healer Caste)
+  - Outworlds (Sawbones)
+recommended_species:
+  - Human (Base)
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Field Medic
 
 

@@ -15,8 +15,8 @@ recommended_origins:
   - Hostile
   - Militaristic
 recommended_factions:
-  - Coalition (Rangers)
-  - Outworlds (Sheriffs)
+  - Coalition of Independent Worlds
+  - The Outworlds
 essential_skills:
   - Intimidation
   - Diplomacy
@@ -43,8 +43,19 @@ modifiers: []
 keywords: 'marshal, sentinel, defender, stability, order, social, combat'
 negative_keywords: 'chaotic-anarchist, unreliable, reckless-gambler'
 cp_chassis: 80
+faction_subdivisions:
+  - Coalition (Rangers)
+  - Outworlds (Sheriffs)
+recommended_species:
+  - Human (Base)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
+  - skill-silver-tongue
 ---
-
 # The Marshal
 
 

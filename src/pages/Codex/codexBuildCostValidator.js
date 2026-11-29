@@ -17,6 +17,7 @@ import {
   calculateSpeciesBP,
   calculateInvocationDC
 } from '../../engines/tangentEntityEngines.js';
+import { resolveDamageTypeDisplayName } from '../../utils/omnicortexDisplayResolvers.js';
 import {
   SPECIES_TYPES,
   SPECIES_SIZES,
@@ -1348,7 +1349,7 @@ export function extractPropertyBuildCostItems({
       value: `+${baseDC} DC`,
       cost: baseDC,
       status: 'valid',
-      note: `Damage: ${data.damage || '1d6'} (${data.damage_type || 'Kinetic'}) • Size: ${sizeKey} • TL ${tlNum}`
+      note: `Damage: ${data.damage || '1d6'} (${resolveDamageTypeDisplayName(data.damage_type || 'Kinetic')}) • Size: ${sizeKey} • TL ${tlNum}`
     });
 
     if (Array.isArray(data.modifications)) {

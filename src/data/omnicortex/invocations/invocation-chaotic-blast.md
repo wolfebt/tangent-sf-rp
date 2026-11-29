@@ -29,8 +29,11 @@ keywords: >-
   chaotic blast, entropic disruption, raw chaos, unpredictable resonance,
   reality tear, matter unmaking, volatile blast
 negative_keywords: 'ordered shielding, precision calibration, sterile cleanroom, lawful restraint'
+discipline_ids:
+  - metafocus-entropy
+area: area-medium-burst
+range: range-close
 ---
-
 # CHAOTIC BLAST Invocation
 
 ## Description & Ritual Details

@@ -12,11 +12,11 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Cosmopolitan (A mix of all species)
 typical_archetypes:
-  - The Ambassador
+  - The Envoy
   - The Peacekeeper
-  - The Analyst
-  - The Bodyguard
-  - The Spy
+  - The Theoretician
+  - The Protector
+  - The Operative
 skill_package:
   - Diplomacy (+5)
   - Insight (+5)
@@ -70,12 +70,12 @@ recommended_occupations:
   - Scholar
   - Merchant
   - Citizen
+  - Agent
 keywords: >-
   diplomatic-protocol, embassy-corps, treaty-negotiation, galactic-concord,
   cultural-mediation
 negative_keywords: 'isolationist, shoot-first, warmongering, xenophobic, erratic-aggression'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 10. INTERSTELLAR DIPLOMATS (+3 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

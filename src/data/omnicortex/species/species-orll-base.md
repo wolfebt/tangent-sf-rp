@@ -27,8 +27,9 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 5
 bonus_skill_choices:
-  - Combat
-  - Intimidation
+  - Melee
+  - Ranged
+  - Intimidate
   - Athletics
   - Survival
 inherent_features:
@@ -192,13 +193,16 @@ recommended_factions:
   - Coalition of Independent Worlds
   - The Outworlds
   - Mercenary Faction Template
+  - Alien Faction Template
 recommended_origins:
   - Hostile
   - Militaristic
+  - Industrial
 recommended_occupations:
   - Soldier
   - Drifter
   - Scout
+  - Builder
 keywords: 'insectoid-berserker, brutal-strength, chitin-hide, combat-rage, scrap-weapons'
 negative_keywords: 'diplomacy, delicate-tech, scholar, peaceful'
 cp: 12
@@ -210,7 +214,6 @@ recommended_traits:
   - trait-regeneration
   - trait-scent
 ---
-
 # **1.03.Orll.Base — Orll (Mountain Lineage)**
 
 ## **Mechanical Summary Matrix**

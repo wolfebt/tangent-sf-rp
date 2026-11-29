@@ -3,7 +3,9 @@ id: invocation-composite-machine-spirit
 name: Machine Spirit Interface
 category: invocations
 invocation_type: Composite Invocation
-requisite_disciplines: Mental + Energy
+requisite_disciplines: &ref_0
+  - metafocus-mental
+  - metafocus-energy
 description: >-
   Psychic-electronic interface commanding computer matrices and shipboard AI
   directly through pure thought.
@@ -33,6 +35,9 @@ keywords: >-
   neural jack, machine interface, cyber communion, datastream communion,
   electronic control, technopathic link, mainframe whisper
 negative_keywords: 'low tech wasteland, illiterate nomad, organic exclusive'
+discipline_ids: *ref_0
+area: area-single-target
+range: range-close
 ---
 # Machine Spirit Interface (Composite Invocation)
 

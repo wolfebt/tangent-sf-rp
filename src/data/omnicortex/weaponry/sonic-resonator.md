@@ -6,7 +6,7 @@ damage: 1d8 Sonic
 range: 25ft
 ammo: '30'
 description: Acoustic wave pistol with selectable lethal/non-lethal harmonic stun output.
-damage_type: Sonic
+damage_type: damage-energy-sonic
 classification: Ranged (Energy)
 wielding: One-Handed
 costs:

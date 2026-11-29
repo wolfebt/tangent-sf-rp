@@ -30,8 +30,11 @@ keywords: >-
   blessing, fortune surge, aura enhancement, metaphysical favor, alignment
   bonus, harmonic resonance, morale grace
 negative_keywords: 'hex, misfortune curse, dark omen, bio-toxin, ruthless slaughter'
+discipline_ids:
+  - metafocus-entropy
+area: area-aura
+range: range-close
 ---
-
 # BLESSING Invocation
 
 ## Description & Ritual Details

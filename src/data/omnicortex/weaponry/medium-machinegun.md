@@ -6,7 +6,7 @@ damage: 3d8
 range: 200ft
 ammo: '100'
 description: Belt-fed general-purpose machinegun for infantry fire support.
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Heavy (Ballistic)
 wielding: Two-Handed
 costs:

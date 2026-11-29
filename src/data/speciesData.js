@@ -311,7 +311,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 20,
     "bonus_skill_choices": [
-      "Arcane",
+      "Metaphysics",
       "Diplomacy",
       "Attune",
       "Science",
@@ -340,18 +340,34 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "The Alterian Enclave",
       "The Silvermoon Vanguard",
-      "The Ascendancy"
+      "The Ascendancy",
+      "Aeld Providence",
+      "Draconian Order",
+      "Cosmic Justice Faction Template",
+      "Interstellar Diplomats Faction Template",
+      "Political Faction Template",
+      "Space Exploration Faction Template",
+      "Space Religion Faction Template"
     ],
     "recommended_origins": [
       "Enlightened",
       "Research",
-      "Urban"
+      "Urban",
+      "Leisure"
     ],
     "recommended_occupations": [
       "Representative",
       "Scholar",
       "Adept",
-      "Specialist"
+      "Specialist",
+      "Entertainer"
+    ],
+    "recommended_skills": [
+      "Metaphysics",
+      "Diplomacy",
+      "Attune",
+      "Science",
+      "Language"
     ],
     "keywords": "arcane-affinity, magi-tech, diplomacy, long-view, high-refinement, scholarly, mediation, graceful",
     "negative_keywords": "brute-force, heavy-armor, reckless, technophile-cybernetics, short-sighted",
@@ -530,11 +546,11 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 5,
     "bonus_skill_choices": [
-      "Deception",
+      "Bluff",
       "Insight",
       "Stealth",
       "Streetwise",
-      "Persuasion"
+      "Diplomacy"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -556,8 +572,11 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Scattered across Conclave and Syndicate Worlds",
     "recommended_factions": [
       "The Alterian Enclave",
-      "The Syndicate",
-      "Criminal Faction Template"
+      "Incorporated Planetary Syndication (The Syndicate)",
+      "Criminal Faction Template",
+      "Aeld Providence",
+      "Kovian Tribunal",
+      "The Silvermoon Vanguard"
     ],
     "recommended_origins": [
       "Urban",
@@ -569,6 +588,13 @@ export const DEFAULT_SPECIES = [
       "Criminal",
       "Scout",
       "Entertainer"
+    ],
+    "recommended_skills": [
+      "Bluff",
+      "Insight",
+      "Stealth",
+      "Streetwise",
+      "Diplomacy"
     ],
     "keywords": "shapechanger, mimicry, espionage, stealth, deceptive, adaptive, infiltrator, elusive",
     "negative_keywords": "inflexible, heavy-armor, conspicuous, loud, static-form",
@@ -708,8 +734,8 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Combat (Melee)",
-      "Intimidation",
+      "Melee",
+      "Intimidate",
       "Attune",
       "Survival",
       "History"
@@ -730,7 +756,9 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "Dracon Dynasty",
       "The Alterian Enclave",
-      "Military Faction Template"
+      "Military Faction Template",
+      "Draconian Order",
+      "Aeld Providence"
     ],
     "recommended_origins": [
       "Militaristic",
@@ -742,6 +770,13 @@ export const DEFAULT_SPECIES = [
       "Adept",
       "Representative",
       "Specialist"
+    ],
+    "recommended_skills": [
+      "Melee",
+      "Intimidate",
+      "Attune",
+      "Survival",
+      "History"
     ],
     "keywords": "draconic, noble, armored-scales, martial-discipline, honor-bound, breath-weapon, feudal",
     "negative_keywords": "subterfuge, frail, cowardly, dishonorable, primitive",
@@ -936,10 +971,9 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Discipline",
+      "Metaphysics",
       "Stealth",
       "Science",
-      "Knowledge (Void)",
       "Tactics"
     ],
     "inherent_features": [],
@@ -961,7 +995,8 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "Kovian Tribunal",
       "The Alterian Enclave",
-      "The Syndicate"
+      "Incorporated Planetary Syndication (The Syndicate)",
+      "Aeld Providence"
     ],
     "recommended_origins": [
       "Hostile",
@@ -972,7 +1007,14 @@ export const DEFAULT_SPECIES = [
       "Agent",
       "Soldier",
       "Adept",
-      "Specialist"
+      "Specialist",
+      "Criminal"
+    ],
+    "recommended_skills": [
+      "Metaphysics",
+      "Stealth",
+      "Science",
+      "Tactics"
     ],
     "keywords": "umbral, shadow-magic, covert, lethal, discipline, stealth, night-vision, supremacist",
     "negative_keywords": "gregarious, daylight-dependent, naive, diplomatic-mediator, reckless",
@@ -1158,9 +1200,9 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Survival",
       "Athletics",
-      "Perception",
-      "Animal Handling",
-      "Attune (Nature)"
+      "Alertness",
+      "Handler",
+      "Attune"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -1185,7 +1227,9 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "Vajar Tribes",
       "The Alterian Enclave",
-      "Coalition of Independent Worlds"
+      "Coalition of Independent Worlds",
+      "Aeld Providence",
+      "Draconian Order"
     ],
     "recommended_origins": [
       "Hostile",
@@ -1197,6 +1241,13 @@ export const DEFAULT_SPECIES = [
       "Soldier",
       "Drifter",
       "Adept"
+    ],
+    "recommended_skills": [
+      "Survival",
+      "Athletics",
+      "Alertness",
+      "Handler",
+      "Attune"
     ],
     "keywords": "feral, primal, tracker, wilderness, survivalist, predator, agile, tribal",
     "negative_keywords": "high-tech, urbanite, heavy-armor, bureaucratic, academic",
@@ -1407,7 +1458,8 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "Aeld Providence",
       "Coalition of Independent Worlds",
-      "Environmental Faction Template"
+      "Environmental Faction Template",
+      "Vajar Tribes"
     ],
     "recommended_origins": [
       "Agricultural",
@@ -1418,6 +1470,13 @@ export const DEFAULT_SPECIES = [
       "Scout",
       "Entertainer",
       "Drifter"
+    ],
+    "recommended_skills": [
+      "Acrobatics",
+      "Stealth",
+      "Athletics",
+      "Survival",
+      "Legerdemain"
     ],
     "keywords": "arboreal, nimble, climber, canopy, playful, tail-agility, wilderness, nature",
     "negative_keywords": "heavy-armor, industrial, cybernetics, polluter, sedentary",
@@ -1545,9 +1604,9 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 10,
     "bonus_skill_choices": [
       "Attune",
-      "Perception",
-      "Trickery",
-      "Performance",
+      "Alertness",
+      "Bluff",
+      "Acting",
       "Stealth"
     ],
     "inherent_features": [],
@@ -1567,7 +1626,10 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "Aeld Providence",
       "The Alterian Enclave",
-      "Supernatural Faction Template"
+      "Supernatural Faction Template",
+      "Environmental Faction Template",
+      "Religious Cult Faction Template",
+      "Space Religion Faction Template"
     ],
     "recommended_origins": [
       "Enlightened",
@@ -1578,6 +1640,13 @@ export const DEFAULT_SPECIES = [
       "Adept",
       "Entertainer",
       "Drifter"
+    ],
+    "recommended_skills": [
+      "Attune",
+      "Alertness",
+      "Bluff",
+      "Acting",
+      "Stealth"
     ],
     "keywords": "fey, immortal, glamour, illusions, flight, radiance, nature-magic, trickster",
     "negative_keywords": "cold-iron, heavy-machinery, industrial, blunt, scientific-rigor",
@@ -1744,7 +1813,7 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 10,
     "bonus_skill_choices": [
       "Alertness",
-      "Communication",
+      "Diplomacy",
       "Science",
       "Navigation",
       "Attune"
@@ -1776,7 +1845,15 @@ export const DEFAULT_SPECIES = [
     "recommended_occupations": [
       "Scout",
       "Representative",
-      "Adept"
+      "Adept",
+      "Drifter"
+    ],
+    "recommended_skills": [
+      "Alertness",
+      "Diplomacy",
+      "Science",
+      "Navigation",
+      "Attune"
     ],
     "keywords": "avian, feathered, telepathic, flight, messenger, wind-currents, sensory, tiny",
     "negative_keywords": "subterranean, heavy-armor, claustrophile, brute-force, slow",
@@ -1980,7 +2057,7 @@ export const DEFAULT_SPECIES = [
       "Stealth",
       "Survival",
       "Athletics",
-      "Trickery"
+      "Bluff"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -2013,6 +2090,12 @@ export const DEFAULT_SPECIES = [
       "Scout",
       "Builder",
       "Drifter"
+    ],
+    "recommended_skills": [
+      "Stealth",
+      "Survival",
+      "Athletics",
+      "Bluff"
     ],
     "keywords": "shifter, camouflage, burrower, adaptable, nimble, wilderness, nature-communion",
     "negative_keywords": "conspicuous, rigid, metallic-cybernetics, heavy-weapons",
@@ -2143,10 +2226,10 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Discipline",
-      "Attune (Energy)",
-      "Knowledge (Physics)",
-      "Computation"
+      "Metaphysics",
+      "Attune",
+      "Physics",
+      "Computers"
     ],
     "inherent_features": [
       "general-photographic-memory"
@@ -2176,6 +2259,12 @@ export const DEFAULT_SPECIES = [
       "Scholar",
       "Adept",
       "Specialist"
+    ],
+    "recommended_skills": [
+      "Metaphysics",
+      "Attune",
+      "Physics",
+      "Computers"
     ],
     "keywords": "elemental, photon, telekinesis, high-intellect, non-corporeal, eidetic-memory, radiant",
     "negative_keywords": "melee-combat, physical-strength, heavy-armor, primitive, mud",
@@ -2302,7 +2391,7 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Navigation",
       "Survival",
-      "Combat (Ranged)",
+      "Ranged",
       "Athletics"
     ],
     "inherent_features": [],
@@ -2332,6 +2421,12 @@ export const DEFAULT_SPECIES = [
       "Scout",
       "Soldier",
       "Scholar"
+    ],
+    "recommended_skills": [
+      "Navigation",
+      "Survival",
+      "Ranged",
+      "Athletics"
     ],
     "keywords": "centauroid, fleet-footed, astronomy, archery, open-steppes, proud, nomadic",
     "negative_keywords": "indoor-confined, starship-ductwork, urbanite, cramped-cockpits",
@@ -2494,7 +2589,7 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Misty Ether-Glades",
     "recommended_factions": [
       "The Alterian Enclave",
-      "The Syndicate",
+      "Incorporated Planetary Syndication (The Syndicate)",
       "Supernatural Faction Template"
     ],
     "recommended_origins": [
@@ -2506,6 +2601,12 @@ export const DEFAULT_SPECIES = [
       "Agent",
       "Adept",
       "Scout"
+    ],
+    "recommended_skills": [
+      "Stealth",
+      "Attune",
+      "Insight",
+      "Investigation"
     ],
     "keywords": "ethereal, intangible, light-form, phantasmal, stealth, infiltration, soundless",
     "negative_keywords": "loud, heavy-infantry, conspicuous, physical-labor",
@@ -2686,9 +2787,9 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 0,
     "bonus_skill_choices": [
       "Survival",
-      "Animal Handling",
+      "Handler",
       "Acrobatics",
-      "Perception"
+      "Alertness"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -2714,12 +2815,19 @@ export const DEFAULT_SPECIES = [
     ],
     "recommended_origins": [
       "Hostile",
-      "Agricultural"
+      "Agricultural",
+      "Colony"
     ],
     "recommended_occupations": [
       "Scout",
       "Soldier",
       "Drifter"
+    ],
+    "recommended_skills": [
+      "Survival",
+      "Handler",
+      "Acrobatics",
+      "Alertness"
     ],
     "keywords": "totem-shifter, apex-predator, feral, pack-bond, wilderness, primal-instinct",
     "negative_keywords": "urban-court, high-technology, starship-bridge, academic-formal",
@@ -2864,7 +2972,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 5,
     "bonus_skill_choices": [
-      "Martial Arts",
+      "Melee",
       "Survival",
       "Acrobatics",
       "Stealth",
@@ -2888,18 +2996,27 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "Auluran Clans",
       "Coalition of Independent Worlds",
-      "Mercenary Faction Template"
+      "Mercenary Faction Template",
+      "Environmental Faction Template"
     ],
     "recommended_origins": [
       "Hostile",
       "Colony",
-      "Research"
+      "Research",
+      "Militaristic"
     ],
     "recommended_occupations": [
       "Scout",
       "Soldier",
       "Adept",
       "Specialist"
+    ],
+    "recommended_skills": [
+      "Melee",
+      "Survival",
+      "Acrobatics",
+      "Stealth",
+      "Athletics"
     ],
     "keywords": "feline, hunter, arboreal, living-symbiotes, biotechnology, prehensile, agile, psychic",
     "negative_keywords": "clumsy, heavy-armor, aquatic, cybernetic-dependent, pacifist",
@@ -3109,8 +3226,8 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 0,
     "bonus_skill_choices": [
       "Athletics",
-      "Intimidation",
-      "Combat (Natural)"
+      "Intimidate",
+      "Melee"
     ],
     "inherent_features": [],
     "bonus_features": 1,
@@ -3141,12 +3258,18 @@ export const DEFAULT_SPECIES = [
     ],
     "recommended_origins": [
       "Hostile",
-      "Colony"
+      "Colony",
+      "Militaristic"
     ],
     "recommended_occupations": [
       "Soldier",
       "Scout",
       "Drifter"
+    ],
+    "recommended_skills": [
+      "Athletics",
+      "Intimidate",
+      "Melee"
     ],
     "keywords": "quadruped, beast-juggernaut, crushing-power, apex-carnivore, charge, natural-armor",
     "negative_keywords": "fine-manipulation, marksmanship, tool-crafting, academic, urban-formal",
@@ -3298,9 +3421,8 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [
-      "Craft (Bio-Tech)",
+      "Mechanic",
       "Athletics",
-      "Engineering",
       "Science"
     ],
     "inherent_features": [],
@@ -3321,17 +3443,24 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "Auluran Clans",
       "The Entari Combine",
-      "Coalition of Independent Worlds"
+      "Coalition of Independent Worlds",
+      "Industrial Faction Template"
     ],
     "recommended_origins": [
       "Colony",
       "Industrial",
-      "Hostile"
+      "Hostile",
+      "Agricultural"
     ],
     "recommended_occupations": [
       "Builder",
       "Soldier",
       "Specialist"
+    ],
+    "recommended_skills": [
+      "Mechanic",
+      "Athletics",
+      "Science"
     ],
     "keywords": "feline-artisan, bio-architect, chitin-breeder, digitigrade, dense-muscle, athletic",
     "negative_keywords": "sedentary, fragile, metallic-machinery, technophobia",
@@ -3546,7 +3675,7 @@ export const DEFAULT_SPECIES = [
       "Survival",
       "Medicine",
       "Athletics",
-      "Perception"
+      "Alertness"
     ],
     "inherent_features": [
       "ability-great-fortitude"
@@ -3581,12 +3710,19 @@ export const DEFAULT_SPECIES = [
     "recommended_origins": [
       "Hostile",
       "Colony",
-      "Spacer"
+      "Spacer",
+      "Research"
     ],
     "recommended_occupations": [
       "Scout",
       "Drifter",
       "Specialist"
+    ],
+    "recommended_skills": [
+      "Survival",
+      "Medicine",
+      "Athletics",
+      "Alertness"
     ],
     "keywords": "cryo-adapted, biform-shifter, tundra-hunter, dual-form, thermal-fur, resilient",
     "negative_keywords": "heat-intolerant, desert-dweller, static-form, fragile",
@@ -3743,7 +3879,7 @@ export const DEFAULT_SPECIES = [
       "Athletics",
       "Stealth",
       "Survival",
-      "Sabotage"
+      "Demolitionist"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -3761,7 +3897,7 @@ export const DEFAULT_SPECIES = [
     "meta_level": "3",
     "homeworld": "Deep-Sea Gen-E Habitats",
     "recommended_factions": [
-      "The Syndicate",
+      "Incorporated Planetary Syndication (The Syndicate)",
       "Corporate Faction Template",
       "Coalition of Independent Worlds"
     ],
@@ -3775,6 +3911,12 @@ export const DEFAULT_SPECIES = [
       "Specialist",
       "Agent",
       "Scout"
+    ],
+    "recommended_skills": [
+      "Athletics",
+      "Stealth",
+      "Survival",
+      "Demolitionist"
     ],
     "keywords": "pelagic, gilled, deep-trench, aquatic-combat, pressure-hardened, underwater-sabotage",
     "negative_keywords": "dehydration, desert-wasteland, fire, clumsy-on-land",
@@ -3936,10 +4078,11 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 5,
     "bonus_skill_choices": [
-      "Perception",
+      "Alertness",
       "Athletics",
       "Survival",
-      "Combat"
+      "Melee",
+      "Ranged"
     ],
     "inherent_features": [],
     "bonus_features": 2,
@@ -3959,19 +4102,29 @@ export const DEFAULT_SPECIES = [
     "meta_level": "2+",
     "homeworld": "Bio-Foundry Laboratories",
     "recommended_factions": [
-      "The Syndicate",
+      "Incorporated Planetary Syndication (The Syndicate)",
       "The Outworlds",
-      "Mercenary Faction Template"
+      "Mercenary Faction Template",
+      "Genetic Engineering Faction Template",
+      "Mutant Faction Template"
     ],
     "recommended_origins": [
       "Research",
       "Hostile",
-      "Colony"
+      "Colony",
+      "Spacer"
     ],
     "recommended_occupations": [
       "Soldier",
       "Scout",
       "Drifter"
+    ],
+    "recommended_skills": [
+      "Alertness",
+      "Athletics",
+      "Survival",
+      "Melee",
+      "Ranged"
     ],
     "keywords": "gene-spliced, animalistic-traits, thermal-vision, natural-weapons, hardy, predator-reflex",
     "negative_keywords": "high-society-diplomat, pureblood-supremacy, delicate",
@@ -4149,7 +4302,7 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Attune",
       "Insight",
-      "Discipline",
+      "Metaphysics",
       "Science"
     ],
     "inherent_features": [],
@@ -4166,19 +4319,28 @@ export const DEFAULT_SPECIES = [
     "meta_level": "4",
     "homeworld": "Davae Hive Laboratories",
     "recommended_factions": [
-      "The Syndicate",
+      "Incorporated Planetary Syndication (The Syndicate)",
       "The Ascendancy",
-      "Sentient Intelligence Faction Template"
+      "Sentient Intelligence Faction Template",
+      "Genetic Engineering Faction Template"
     ],
     "recommended_origins": [
       "Research",
       "Enlightened",
-      "Urban"
+      "Urban",
+      "Leisure"
     ],
     "recommended_occupations": [
       "Scholar",
       "Adept",
-      "Specialist"
+      "Specialist",
+      "Entertainer"
+    ],
+    "recommended_skills": [
+      "Attune",
+      "Insight",
+      "Metaphysics",
+      "Science"
     ],
     "keywords": "hive-psion, neural-mesh, cranial-expansion, bio-computing, telepathic-network",
     "negative_keywords": "physical-labor, brute-force, solitary-isolation, psionic-null",
@@ -4461,8 +4623,9 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 5,
     "bonus_skill_choices": [
-      "Combat",
-      "Intimidation",
+      "Melee",
+      "Ranged",
+      "Intimidate",
       "Athletics"
     ],
     "inherent_features": [
@@ -4489,7 +4652,8 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "Impyrium Dominion",
       "Radiant Impyrium",
-      "Military Faction Template"
+      "Military Faction Template",
+      "Industrial Faction Template"
     ],
     "recommended_origins": [
       "Militaristic",
@@ -4500,6 +4664,12 @@ export const DEFAULT_SPECIES = [
       "Soldier",
       "Builder",
       "Specialist"
+    ],
+    "recommended_skills": [
+      "Melee",
+      "Ranged",
+      "Intimidate",
+      "Athletics"
     ],
     "keywords": "shock-trooper, reinforced-skeleton, heavy-infantry, high-pain-threshold, boarding-party",
     "negative_keywords": "subtle-espionage, delicate-craft, diplomacy, psionics, agile-flight",
@@ -4659,7 +4829,7 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Science",
       "Athletics",
-      "Discipline",
+      "Metaphysics",
       "Medicine"
     ],
     "inherent_features": [],
@@ -4680,7 +4850,7 @@ export const DEFAULT_SPECIES = [
     "meta_level": "2",
     "homeworld": "Neo-Genesis Laboratories",
     "recommended_factions": [
-      "The Syndicate",
+      "Incorporated Planetary Syndication (The Syndicate)",
       "The Ascendancy",
       "Genetic Engineering Faction Template"
     ],
@@ -4694,6 +4864,12 @@ export const DEFAULT_SPECIES = [
       "Citizen",
       "Soldier",
       "Representative"
+    ],
+    "recommended_skills": [
+      "Science",
+      "Athletics",
+      "Metaphysics",
+      "Medicine"
     ],
     "keywords": "transhuman, genetic-optimization, disease-immunity, clean-genome, adaptive, athletic",
     "negative_keywords": "primitive, bio-purist, degenerative-defects, superstition",
@@ -4867,9 +5043,9 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Attune",
       "Insight",
-      "Discipline",
+      "Metaphysics",
       "Investigation",
-      "Intimidation"
+      "Intimidate"
     ],
     "inherent_features": [
       "general-benefit-status"
@@ -4894,17 +5070,26 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Imperia Core",
     "recommended_factions": [
       "Impyrium Dominion",
-      "Radiant Impyrium"
+      "Radiant Impyrium",
+      "The Ascendancy"
     ],
     "recommended_origins": [
       "Enlightened",
       "Militaristic",
-      "Urban"
+      "Urban",
+      "Research"
     ],
     "recommended_occupations": [
       "Adept",
       "Agent",
       "Representative"
+    ],
+    "recommended_skills": [
+      "Attune",
+      "Insight",
+      "Metaphysics",
+      "Investigation",
+      "Intimidate"
     ],
     "keywords": "inquisitor, telepathy, precognition, imperial-authority, mental-domination, battle-psion",
     "negative_keywords": "physical-labor, anti-authoritarian, tech-hack, primitive",
@@ -5078,8 +5263,8 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Diplomacy",
       "Leadership",
-      "Commerce",
-      "Law",
+      "Business",
+      "Academics",
       "History",
       "Attune"
     ],
@@ -5106,12 +5291,22 @@ export const DEFAULT_SPECIES = [
     "recommended_origins": [
       "Urban",
       "Enlightened",
-      "Leisure"
+      "Leisure",
+      "Militaristic"
     ],
     "recommended_occupations": [
       "Representative",
       "Scholar",
-      "Citizen"
+      "Citizen",
+      "Soldier"
+    ],
+    "recommended_skills": [
+      "Diplomacy",
+      "Leadership",
+      "Business",
+      "Academics",
+      "History",
+      "Attune"
     ],
     "keywords": "high-blood, aristocracy, imperial-regalia, command-aura, intellect, gene-perfection",
     "negative_keywords": "manual-labor, dirty-wastelands, subservient, scavenger",
@@ -5295,12 +5490,13 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 20,
     "bonus_skill_choices": [
-      "Combat",
+      "Melee",
+      "Ranged",
       "Tactics",
       "Athletics",
-      "Discipline",
+      "Metaphysics",
       "Stealth",
-      "Perception"
+      "Alertness"
     ],
     "inherent_features": [
       "special-augmented"
@@ -5323,9 +5519,14 @@ export const DEFAULT_SPECIES = [
     "meta_level": "3",
     "homeworld": "Syndicate Citadel Academies",
     "recommended_factions": [
-      "The Syndicate",
+      "Incorporated Planetary Syndication (The Syndicate)",
       "Corporate Faction Template",
-      "Mercenary Faction Template"
+      "Mercenary Faction Template",
+      "Impyrium Dominion",
+      "Radiant Impyrium",
+      "Cosmic Justice Faction Template",
+      "Genetic Engineering Faction Template",
+      "Military Faction Template"
     ],
     "recommended_origins": [
       "Research",
@@ -5336,6 +5537,15 @@ export const DEFAULT_SPECIES = [
       "Soldier",
       "Agent",
       "Specialist"
+    ],
+    "recommended_skills": [
+      "Melee",
+      "Ranged",
+      "Tactics",
+      "Athletics",
+      "Metaphysics",
+      "Stealth",
+      "Alertness"
     ],
     "keywords": "cloned-enforcer, vat-grown, adrenal-boost, targeter-implant, tactical-discipline, obedience",
     "negative_keywords": "creative-freethinking, rebellious, pacifist, emotional-expression",
@@ -5502,7 +5712,7 @@ export const DEFAULT_SPECIES = [
       "Athletics",
       "Survival",
       "Navigation",
-      "Science (Oceanography)"
+      "Science"
     ],
     "inherent_features": [],
     "bonus_features": 1,
@@ -5521,7 +5731,7 @@ export const DEFAULT_SPECIES = [
     "meta_level": "2",
     "homeworld": "Aquaria & Pelagic Colony Worlds",
     "recommended_factions": [
-      "The Syndicate",
+      "Incorporated Planetary Syndication (The Syndicate)",
       "Coalition of Independent Worlds"
     ],
     "recommended_origins": [
@@ -5532,6 +5742,12 @@ export const DEFAULT_SPECIES = [
       "Scout",
       "Specialist",
       "Citizen"
+    ],
+    "recommended_skills": [
+      "Athletics",
+      "Survival",
+      "Navigation",
+      "Science"
     ],
     "keywords": "aquatic, hydro-thrusters, diving, coastal-settler, pelagic-life",
     "negative_keywords": "arid-desert, heavy-foundry, claustrophobia",
@@ -5682,7 +5898,7 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 5,
     "bonus_skill_choices": [
       "Science",
-      "Engineering",
+      "Mechanic",
       "Medicine",
       "Athletics"
     ],
@@ -5702,16 +5918,29 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Argyntia (Heavy Metal World)",
     "recommended_factions": [
       "The Outworlds",
-      "Coalition of Independent Worlds"
+      "Coalition of Independent Worlds",
+      "Impyrium Dominion",
+      "Military Faction Template"
     ],
     "recommended_origins": [
       "Hostile",
-      "Industrial"
+      "Industrial",
+      "Leisure"
     ],
     "recommended_occupations": [
       "Builder",
       "Soldier",
-      "Drifter"
+      "Drifter",
+      "Citizen",
+      "Entertainer",
+      "Merchant",
+      "Representative"
+    ],
+    "recommended_skills": [
+      "Science",
+      "Mechanic",
+      "Medicine",
+      "Athletics"
     ],
     "keywords": "radiation-immune, colloidal-silver, heavy-worlder, resilient, miner",
     "negative_keywords": "fragile, luxury, delicate, light-gravity",
@@ -5888,10 +6117,9 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [
-      "Perception",
+      "Alertness",
       "Stealth",
-      "Acrobatics",
-      "Alertness"
+      "Acrobatics"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -5923,7 +6151,13 @@ export const DEFAULT_SPECIES = [
     "recommended_occupations": [
       "Scout",
       "Agent",
-      "Specialist"
+      "Specialist",
+      "Criminal"
+    ],
+    "recommended_skills": [
+      "Alertness",
+      "Stealth",
+      "Acrobatics"
     ],
     "keywords": "nocturnal, twilight-world, tapetum-eyes, low-light-reflex, dark-adapted",
     "negative_keywords": "blinding-sunlight, open-plains, desert-heat",
@@ -6034,7 +6268,7 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Acrobatics",
       "Stealth",
-      "Engineering",
+      "Mechanic",
       "Piloting",
       "Legerdemain"
     ],
@@ -6056,12 +6290,21 @@ export const DEFAULT_SPECIES = [
     "recommended_origins": [
       "Spacer",
       "Industrial",
-      "Urban"
+      "Urban",
+      "Leisure"
     ],
     "recommended_occupations": [
       "Builder",
       "Merchant",
-      "Criminal"
+      "Criminal",
+      "Entertainer"
+    ],
+    "recommended_skills": [
+      "Acrobatics",
+      "Stealth",
+      "Mechanic",
+      "Piloting",
+      "Legerdemain"
     ],
     "keywords": "diminutive, generational-ship, conduit-crawler, compact-tinkerer, nimble",
     "negative_keywords": "heavy-combat, towering, brute-force",
@@ -6214,9 +6457,9 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 5,
     "bonus_skill_choices": [
-      "Deception",
+      "Bluff",
       "Insight",
-      "Persuasion",
+      "Diplomacy",
       "Stealth"
     ],
     "inherent_features": [],
@@ -6236,18 +6479,31 @@ export const DEFAULT_SPECIES = [
     "meta_level": "3",
     "homeworld": "Various Cosmopolitan Stations",
     "recommended_factions": [
-      "The Syndicate",
+      "Incorporated Planetary Syndication (The Syndicate)",
       "The Alterian Enclave",
-      "Criminal Faction Template"
+      "Criminal Faction Template",
+      "The Entari Combine",
+      "The Silvermoon Vanguard",
+      "Cosmic Horror Faction Template",
+      "Mutant Faction Template"
     ],
     "recommended_origins": [
       "Urban",
-      "Colony"
+      "Colony",
+      "Leisure"
     ],
     "recommended_occupations": [
       "Agent",
       "Entertainer",
-      "Criminal"
+      "Criminal",
+      "Merchant",
+      "Representative"
+    ],
+    "recommended_skills": [
+      "Bluff",
+      "Insight",
+      "Diplomacy",
+      "Stealth"
     ],
     "keywords": "hybrid-shifter, persona-mimic, social-chameleon, subtle, disguise",
     "negative_keywords": "obvious, honest, rigid, static-features",
@@ -6434,10 +6690,10 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 10,
     "bonus_skill_choices": [
       "Technology",
-      "Hacking",
+      "Computers",
       "Science",
       "Piloting",
-      "Engineering"
+      "Mechanic"
     ],
     "inherent_features": [
       "special-augmented",
@@ -6456,18 +6712,31 @@ export const DEFAULT_SPECIES = [
     "meta_level": "3",
     "homeworld": "Cygnus Arcologies & Orbital Rings (secluded research solar system)",
     "recommended_factions": [
-      "The Syndicate",
-      "Technological Faction Template"
+      "Incorporated Planetary Syndication (The Syndicate)",
+      "Technological Faction Template",
+      "Coalition of Independent Worlds",
+      "Corporate Faction Template"
     ],
     "recommended_origins": [
       "Industrial",
       "Urban",
-      "Research"
+      "Research",
+      "Colony",
+      "Spacer"
     ],
     "recommended_occupations": [
       "Specialist",
       "Builder",
-      "Soldier"
+      "Soldier",
+      "Agent",
+      "Criminal"
+    ],
+    "recommended_skills": [
+      "Technology",
+      "Computers",
+      "Science",
+      "Piloting",
+      "Mechanic"
     ],
     "keywords": "cyborg, neural-socket, optic-hub, titanium-replacement, high-tech, nanite-repair",
     "negative_keywords": "nature-magic, emp-vulnerable, biological-purist, low-tech",
@@ -6648,7 +6917,7 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 0,
     "bonus_skill_choices": [
       "Attune",
-      "Biology",
+      "Science",
       "Medicine",
       "Insight"
     ],
@@ -6671,17 +6940,28 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Danai Enclaves",
     "recommended_factions": [
       "The Ascendancy",
-      "The Syndicate"
+      "Incorporated Planetary Syndication (The Syndicate)",
+      "Rebel Faction Template"
     ],
     "recommended_origins": [
       "Urban",
       "Research",
-      "Colony"
+      "Colony",
+      "Leisure"
     ],
     "recommended_occupations": [
       "Representative",
       "Specialist",
-      "Scholar"
+      "Scholar",
+      "Agent",
+      "Criminal",
+      "Entertainer"
+    ],
+    "recommended_skills": [
+      "Attune",
+      "Science",
+      "Medicine",
+      "Insight"
     ],
     "keywords": "empathic-diplomat, bio-resonance, gentle-glow, mediator, hybrid-psion",
     "negative_keywords": "brutality, isolation, violent-outburst",
@@ -6853,9 +7133,10 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [
-      "Intimidation",
+      "Intimidate",
       "Athletics",
-      "Combat",
+      "Melee",
+      "Ranged",
       "Leadership"
     ],
     "inherent_features": [
@@ -6877,7 +7158,9 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Dracon Dynasty Capitals",
     "recommended_factions": [
       "Dracon Dynasty",
-      "Military Faction Template"
+      "Military Faction Template",
+      "Draconian Order",
+      "Cosmic Justice Faction Template"
     ],
     "recommended_origins": [
       "Militaristic",
@@ -6887,6 +7170,13 @@ export const DEFAULT_SPECIES = [
       "Soldier",
       "Representative",
       "Specialist"
+    ],
+    "recommended_skills": [
+      "Intimidate",
+      "Athletics",
+      "Melee",
+      "Ranged",
+      "Leadership"
     ],
     "keywords": "dragon-blood, feudal-knight, iridescent-scales, heat-hardened, commanding",
     "negative_keywords": "cowardly, dishonorable, treacherous",
@@ -7051,11 +7341,11 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Craft",
-      "Engineering",
+      "Artificer",
+      "Mechanic",
       "Athletics",
-      "Science (Geology)",
-      "Combat (Heavy)"
+      "Science",
+      "Heavy Weapons"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -7074,17 +7364,31 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Nidavellir Asteroid Belt",
     "recommended_factions": [
       "The Entari Combine",
-      "The Outworlds"
+      "The Outworlds",
+      "Coalition of Independent Worlds",
+      "Dracon Dynasty",
+      "Planetary Faction Template",
+      "Technological Faction Template"
     ],
     "recommended_origins": [
       "Industrial",
       "Spacer",
-      "Hostile"
+      "Hostile",
+      "Colony"
     ],
     "recommended_occupations": [
       "Builder",
       "Soldier",
-      "Merchant"
+      "Merchant",
+      "Citizen",
+      "Specialist"
+    ],
+    "recommended_skills": [
+      "Artificer",
+      "Mechanic",
+      "Athletics",
+      "Science",
+      "Heavy Weapons"
     ],
     "keywords": "asteroid-miner, forge-craft, dense-bone, foundry-armor, tenacious, blacksmith",
     "negative_keywords": "graceful-aerial, swimming, frail",
@@ -7145,12 +7449,11 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Physical Skills",
-      "Mental Skills",
-      "Persuasion",
+      "Athletics",
+      "Academics",
+      "Diplomacy",
       "Streetwise",
-      "Technology",
-      "Athletics"
+      "Technology"
     ],
     "inherent_features": [],
     "bonus_features": 1,
@@ -7166,21 +7469,54 @@ export const DEFAULT_SPECIES = [
       "The Ascendancy",
       "The Entari Combine",
       "Coalition of Independent Worlds",
-      "The Syndicate",
-      "Impyrium Dominion"
+      "Incorporated Planetary Syndication (The Syndicate)",
+      "Impyrium Dominion",
+      "Dracon Dynasty",
+      "The Outworlds",
+      "Radiant Impyrium",
+      "Corporate Faction Template",
+      "Cosmic Justice Faction Template",
+      "Criminal Faction Template",
+      "Industrial Faction Template",
+      "Interstellar Diplomats Faction Template",
+      "Mercenary Faction Template",
+      "Military Faction Template",
+      "Planetary Faction Template",
+      "Political Faction Template",
+      "Rebel Faction Template",
+      "Religious Cult Faction Template",
+      "Space Exploration Faction Template",
+      "Space Pirate Faction Template",
+      "Space Religion Faction Template",
+      "Space Tourism Faction Template"
     ],
     "recommended_origins": [
       "Colony",
       "Urban",
       "Spacer",
-      "Agricultural"
+      "Agricultural",
+      "Industrial"
     ],
     "recommended_occupations": [
       "Citizen",
       "Soldier",
       "Merchant",
       "Scholar",
-      "Scout"
+      "Scout",
+      "Agent",
+      "Builder",
+      "Criminal",
+      "Drifter",
+      "Entertainer",
+      "Representative",
+      "Specialist"
+    ],
+    "recommended_skills": [
+      "Athletics",
+      "Academics",
+      "Diplomacy",
+      "Streetwise",
+      "Technology"
     ],
     "keywords": "adaptable, ubiquitous, ambitious, versatile, tenacious, core-lineage",
     "negative_keywords": "environmental-extremophile, biologically-inflexible",
@@ -7322,7 +7658,7 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Diplomacy",
       "Attune",
-      "Perception",
+      "Alertness",
       "Culture"
     ],
     "inherent_features": [],
@@ -7343,7 +7679,8 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Border Worlds & Conclave Embassies",
     "recommended_factions": [
       "The Entari Combine",
-      "The Alterian Enclave"
+      "The Alterian Enclave",
+      "Planetary Faction Template"
     ],
     "recommended_origins": [
       "Urban",
@@ -7353,7 +7690,15 @@ export const DEFAULT_SPECIES = [
     "recommended_occupations": [
       "Representative",
       "Merchant",
-      "Scholar"
+      "Scholar",
+      "Citizen",
+      "Drifter"
+    ],
+    "recommended_skills": [
+      "Diplomacy",
+      "Attune",
+      "Alertness",
+      "Culture"
     ],
     "keywords": "half-aeld, cultural-bridge, diplomatic-emissary, refined, longevity, harmony",
     "negative_keywords": "feral, brute-force, primitive-tribal",
@@ -7526,7 +7871,7 @@ export const DEFAULT_SPECIES = [
       "Acrobatics",
       "Survival",
       "Athletics",
-      "Medicine (Herbal)",
+      "Medicine",
       "Stealth"
     ],
     "inherent_features": [],
@@ -7546,16 +7891,31 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Lin-Shur Canopies",
     "recommended_factions": [
       "Environmental Faction Template",
-      "Coalition of Independent Worlds"
+      "Coalition of Independent Worlds",
+      "The Ascendancy",
+      "The Entari Combine",
+      "Interstellar Diplomats Faction Template",
+      "Political Faction Template",
+      "Space Exploration Faction Template"
     ],
     "recommended_origins": [
       "Agricultural",
-      "Hostile"
+      "Hostile",
+      "Colony"
     ],
     "recommended_occupations": [
       "Scout",
       "Adept",
-      "Drifter"
+      "Drifter",
+      "Citizen",
+      "Merchant"
+    ],
+    "recommended_skills": [
+      "Acrobatics",
+      "Survival",
+      "Athletics",
+      "Medicine",
+      "Stealth"
     ],
     "keywords": "canopy-dweller, symbiotic-flora, arboreal-tail, green-worlder, athletic",
     "negative_keywords": "sterile-metal, deep-space, high-gravity",
@@ -7758,8 +8118,8 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 0,
     "bonus_skill_choices": [
       "Athletics",
-      "Intimidation",
-      "Combat (Brawling)"
+      "Intimidate",
+      "Melee"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -7783,12 +8143,21 @@ export const DEFAULT_SPECIES = [
     ],
     "recommended_origins": [
       "Hostile",
-      "Colony"
+      "Colony",
+      "Research"
     ],
     "recommended_occupations": [
       "Soldier",
       "Drifter",
-      "Scout"
+      "Scout",
+      "Citizen",
+      "Scholar",
+      "Specialist"
+    ],
+    "recommended_skills": [
+      "Athletics",
+      "Intimidate",
+      "Melee"
     ],
     "keywords": "calcified-armor, abrasive-badlands, rugged-survivor, heavy-slugthrower, tough",
     "negative_keywords": "aristocratic, delicate, indoor-sedentary",
@@ -7924,10 +8293,10 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Commerce",
-      "Persuasion",
+      "Business",
+      "Diplomacy",
       "Streetwise",
-      "Law",
+      "Academics",
       "Insight"
     ],
     "inherent_features": [],
@@ -7947,17 +8316,31 @@ export const DEFAULT_SPECIES = [
     "meta_level": "3",
     "homeworld": "Premia (Syndicate Financial Hub)",
     "recommended_factions": [
-      "The Syndicate",
-      "Corporate Faction Template"
+      "Incorporated Planetary Syndication (The Syndicate)",
+      "Corporate Faction Template",
+      "Coalition of Independent Worlds",
+      "Criminal Faction Template",
+      "Planetary Faction Template",
+      "Political Faction Template",
+      "Rebel Faction Template",
+      "Space Tourism Faction Template"
     ],
     "recommended_origins": [
       "Urban",
-      "Leisure"
+      "Leisure",
+      "Colony"
     ],
     "recommended_occupations": [
       "Merchant",
       "Representative",
       "Citizen"
+    ],
+    "recommended_skills": [
+      "Business",
+      "Diplomacy",
+      "Streetwise",
+      "Academics",
+      "Insight"
     ],
     "keywords": "high-finance, silver-tongue, corporate-mogul, patron-patronage, boardroom",
     "negative_keywords": "wilderness-scavenger, destitute, hermit",
@@ -8075,7 +8458,7 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 10,
     "bonus_skill_choices": [
       "Acrobatics",
-      "Perception",
+      "Alertness",
       "Stealth",
       "Survival",
       "Athletics"
@@ -8095,18 +8478,30 @@ export const DEFAULT_SPECIES = [
     "meta_level": "2",
     "homeworld": "Rautha Prime",
     "recommended_factions": [
-      "The Syndicate",
-      "Mercenary Faction Template"
+      "Incorporated Planetary Syndication (The Syndicate)",
+      "Mercenary Faction Template",
+      "Coalition of Independent Worlds",
+      "Military Faction Template",
+      "Post-apocalyptic Faction Template"
     ],
     "recommended_origins": [
       "Urban",
       "Hostile",
-      "Militaristic"
+      "Militaristic",
+      "Agricultural"
     ],
     "recommended_occupations": [
       "Scout",
       "Agent",
-      "Soldier"
+      "Soldier",
+      "Drifter"
+    ],
+    "recommended_skills": [
+      "Acrobatics",
+      "Alertness",
+      "Stealth",
+      "Survival",
+      "Athletics"
     ],
     "keywords": "feline-reflexes, parkour, urban-predator, stealth-recon, desert-hunter",
     "negative_keywords": "slow, clumsy, heavy-armor, aquatic",
@@ -8228,8 +8623,8 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 10,
     "bonus_skill_choices": [
       "Athletics",
-      "Intimidation",
-      "Combat (Heavy Weapons)",
+      "Intimidate",
+      "Heavy Weapons",
       "Survival"
     ],
     "inherent_features": [],
@@ -8248,7 +8643,8 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Risak (Super-Earth)",
     "recommended_factions": [
       "The Outworlds",
-      "Industrial Faction Template"
+      "Industrial Faction Template",
+      "Dracon Dynasty"
     ],
     "recommended_origins": [
       "Hostile",
@@ -8258,6 +8654,12 @@ export const DEFAULT_SPECIES = [
       "Builder",
       "Soldier",
       "Drifter"
+    ],
+    "recommended_skills": [
+      "Athletics",
+      "Intimidate",
+      "Heavy Weapons",
+      "Survival"
     ],
     "keywords": "heavy-gravity, giant-human, hydraulic-power, massive-reach, crusher",
     "negative_keywords": "tight-ducts, stealth, tiny, agile-aerial",
@@ -8415,8 +8817,8 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Attune",
       "Navigation",
-      "Science (Astrophysics)",
-      "Discipline"
+      "Science",
+      "Metaphysics"
     ],
     "inherent_features": [
       "ability-indomitable-will"
@@ -8447,7 +8849,14 @@ export const DEFAULT_SPECIES = [
     "recommended_occupations": [
       "Scholar",
       "Adept",
-      "Specialist"
+      "Specialist",
+      "Merchant"
+    ],
+    "recommended_skills": [
+      "Attune",
+      "Navigation",
+      "Science",
+      "Metaphysics"
     ],
     "keywords": "stargate-navigator, spatial-slipstream, awakened-teleport, gate-kin, cosmic-recall",
     "negative_keywords": "ground-bound, claustrophobic, tech-phobic",
@@ -8544,7 +8953,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [
-      "Perception",
+      "Alertness",
       "Survival",
       "Athletics",
       "Stealth"
@@ -8566,7 +8975,9 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Various (Any wild biome or bio-foundry)",
     "recommended_factions": [
       "Coalition of Independent Worlds",
-      "Environmental Faction Template"
+      "Environmental Faction Template",
+      "Vajar Tribes",
+      "Religious Cult Faction Template"
     ],
     "recommended_origins": [
       "Agricultural",
@@ -8577,6 +8988,12 @@ export const DEFAULT_SPECIES = [
       "Scout",
       "Drifter",
       "Citizen"
+    ],
+    "recommended_skills": [
+      "Alertness",
+      "Survival",
+      "Athletics",
+      "Stealth"
     ],
     "keywords": "uplifted-beast, quadruped-speed, acute-senses, pack-instinct, companion-fighter",
     "negative_keywords": "fine-tools, speech-inhibited, corporate-executive",
@@ -8746,7 +9163,7 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Athletics",
       "Survival",
-      "Perception",
+      "Alertness",
       "Acrobatics"
     ],
     "inherent_features": [
@@ -8771,17 +9188,25 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Capria (Highland World)",
     "recommended_factions": [
       "The Alterian Enclave",
-      "Coalition of Independent Worlds"
+      "Coalition of Independent Worlds",
+      "Alien Faction Template"
     ],
     "recommended_origins": [
       "Hostile",
       "Colony",
-      "Agricultural"
+      "Agricultural",
+      "Aquatic"
     ],
     "recommended_occupations": [
       "Scout",
       "Soldier",
       "Specialist"
+    ],
+    "recommended_skills": [
+      "Athletics",
+      "Survival",
+      "Alertness",
+      "Acrobatics"
     ],
     "keywords": "caprine, mountaineer, ungulate-legs, high-gravity, perimeter-warden, horns",
     "negative_keywords": "flat-plains, oceanic, slow, uncoordinated",
@@ -8936,7 +9361,8 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Athletics",
       "Survival",
-      "Combat"
+      "Melee",
+      "Ranged"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -8966,6 +9392,12 @@ export const DEFAULT_SPECIES = [
       "Scout",
       "Soldier",
       "Adept"
+    ],
+    "recommended_skills": [
+      "Athletics",
+      "Survival",
+      "Melee",
+      "Ranged"
     ],
     "keywords": "photosynthetic-orll, sun-healer, green-chitin, solar-canopy, natural-resilience",
     "negative_keywords": "subterranean, dark-space, void",
@@ -9234,7 +9666,8 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Athletics",
       "Survival",
-      "Combat",
+      "Melee",
+      "Ranged",
       "Stealth"
     ],
     "inherent_features": [],
@@ -9259,16 +9692,26 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Jorn (Bog & Marsh World)",
     "recommended_factions": [
       "Coalition of Independent Worlds",
-      "Mercenary Faction Template"
+      "Mercenary Faction Template",
+      "The Outworlds",
+      "Post-apocalyptic Faction Template"
     ],
     "recommended_origins": [
       "Hostile",
-      "Colony"
+      "Colony",
+      "Spacer"
     ],
     "recommended_occupations": [
       "Soldier",
       "Scout",
       "Drifter"
+    ],
+    "recommended_skills": [
+      "Athletics",
+      "Survival",
+      "Melee",
+      "Ranged",
+      "Stealth"
     ],
     "keywords": "reptilian, rapid-regeneration, swamp-hunter, severed-limb-regrowth, hardy",
     "negative_keywords": "arid-desert, delicate, fragile",
@@ -9433,8 +9876,9 @@ export const DEFAULT_SPECIES = [
       "Alertness",
       "Survival",
       "Athletics",
-      "Combat",
-      "Intimidation"
+      "Melee",
+      "Ranged",
+      "Intimidate"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -9456,17 +9900,30 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "Coalition of Independent Worlds",
       "The Entari Combine",
-      "Military Faction Template"
+      "Military Faction Template",
+      "Space Pirate Faction Template"
     ],
     "recommended_origins": [
       "Hostile",
       "Colony",
-      "Militaristic"
+      "Militaristic",
+      "Agricultural",
+      "Urban"
     ],
     "recommended_occupations": [
       "Soldier",
       "Scout",
-      "Agent"
+      "Agent",
+      "Citizen",
+      "Merchant"
+    ],
+    "recommended_skills": [
+      "Alertness",
+      "Survival",
+      "Athletics",
+      "Melee",
+      "Ranged",
+      "Intimidate"
     ],
     "keywords": "canine-humanoid, tracker, loyal-bodyguard, scent-master, pack-tactics, guardian",
     "negative_keywords": "treason, lone-wolf, stealth-disguise",
@@ -9643,7 +10100,7 @@ export const DEFAULT_SPECIES = [
       "Stealth",
       "Investigation",
       "Technology",
-      "Perception",
+      "Alertness",
       "Acrobatics"
     ],
     "inherent_features": [],
@@ -9666,18 +10123,31 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Kiz-Dar",
     "recommended_factions": [
       "The Entari Combine",
-      "The Syndicate",
-      "Coalition of Independent Worlds"
+      "Incorporated Planetary Syndication (The Syndicate)",
+      "Coalition of Independent Worlds",
+      "The Outworlds",
+      "Criminal Faction Template",
+      "Mercenary Faction Template",
+      "Space Pirate Faction Template"
     ],
     "recommended_origins": [
       "Urban",
       "Colony",
-      "Research"
+      "Research",
+      "Leisure"
     ],
     "recommended_occupations": [
       "Agent",
       "Scholar",
-      "Scout"
+      "Scout",
+      "Criminal"
+    ],
+    "recommended_skills": [
+      "Stealth",
+      "Investigation",
+      "Technology",
+      "Alertness",
+      "Acrobatics"
     ],
     "keywords": "feline-intellect, forensic-investigator, stealth, deductive, agile, curious",
     "negative_keywords": "brute-force, heavy-armor, reckless",
@@ -9852,9 +10322,10 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 0,
     "bonus_skill_choices": [
       "Athletics",
-      "Intimidation",
-      "Combat",
-      "Engineering (Heavy)"
+      "Intimidate",
+      "Melee",
+      "Ranged",
+      "Mechanic"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -9881,12 +10352,21 @@ export const DEFAULT_SPECIES = [
     "recommended_origins": [
       "Hostile",
       "Agricultural",
-      "Industrial"
+      "Industrial",
+      "Leisure"
     ],
     "recommended_occupations": [
       "Builder",
       "Soldier",
-      "Scout"
+      "Scout",
+      "Entertainer"
+    ],
+    "recommended_skills": [
+      "Athletics",
+      "Intimidate",
+      "Melee",
+      "Ranged",
+      "Mechanic"
     ],
     "keywords": "simian-colossus, canopy-climber, prehensile-limbs, crushing-biceps, mega-jungle",
     "negative_keywords": "tiny-spaces, aerial-glide, frail",
@@ -9984,7 +10464,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [
-      "Perception",
+      "Alertness",
       "Navigation",
       "Athletics",
       "Stealth"
@@ -10014,6 +10494,12 @@ export const DEFAULT_SPECIES = [
       "Scout",
       "Drifter",
       "Specialist"
+    ],
+    "recommended_skills": [
+      "Alertness",
+      "Navigation",
+      "Athletics",
+      "Stealth"
     ],
     "keywords": "manta-biform, aerial-glide, sonar-echolocation, pelagic-dive, winged, gas-giant",
     "negative_keywords": "confined-corridors, arid-desert, subterranean",
@@ -10187,11 +10673,11 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Discipline",
+      "Metaphysics",
       "Attune",
       "Science",
       "Diplomacy",
-      "Philosophy"
+      "Academics"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -10218,12 +10704,20 @@ export const DEFAULT_SPECIES = [
     "recommended_origins": [
       "Enlightened",
       "Research",
-      "Spacer"
+      "Spacer",
+      "Colony"
     ],
     "recommended_occupations": [
       "Scholar",
       "Adept",
       "Representative"
+    ],
+    "recommended_skills": [
+      "Metaphysics",
+      "Attune",
+      "Science",
+      "Diplomacy",
+      "Academics"
     ],
     "keywords": "harmonic-telepathy, floating-levitation, luminous, ancient-wisdom, high-psionics",
     "negative_keywords": "physical-brawling, dirt, manual-labor, heavy-armor",
@@ -10450,8 +10944,9 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 5,
     "bonus_skill_choices": [
-      "Combat",
-      "Intimidation",
+      "Melee",
+      "Ranged",
+      "Intimidate",
       "Athletics",
       "Survival"
     ],
@@ -10482,16 +10977,26 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "Coalition of Independent Worlds",
       "The Outworlds",
-      "Mercenary Faction Template"
+      "Mercenary Faction Template",
+      "Alien Faction Template"
     ],
     "recommended_origins": [
       "Hostile",
-      "Militaristic"
+      "Militaristic",
+      "Industrial"
     ],
     "recommended_occupations": [
       "Soldier",
       "Drifter",
-      "Scout"
+      "Scout",
+      "Builder"
+    ],
+    "recommended_skills": [
+      "Melee",
+      "Ranged",
+      "Intimidate",
+      "Athletics",
+      "Survival"
     ],
     "keywords": "insectoid-berserker, brutal-strength, chitin-hide, combat-rage, scrap-weapons",
     "negative_keywords": "diplomacy, delicate-tech, scholar, peaceful",
@@ -10609,7 +11114,7 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 10,
     "bonus_skill_choices": [
       "Stealth",
-      "Discipline",
+      "Metaphysics",
       "Science",
       "Attune"
     ],
@@ -10627,17 +11132,25 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Varies (Deep Space Nebulae & Bio-Vats)",
     "recommended_factions": [
       "Coalition of Independent Worlds",
-      "Alien Faction Template"
+      "Alien Faction Template",
+      "Supernatural Faction Template"
     ],
     "recommended_origins": [
       "Hostile",
       "Industrial",
-      "Colony"
+      "Colony",
+      "Aquatic"
     ],
     "recommended_occupations": [
       "Specialist",
       "Drifter",
       "Agent"
+    ],
+    "recommended_skills": [
+      "Stealth",
+      "Metaphysics",
+      "Science",
+      "Attune"
     ],
     "keywords": "amorphous-ooze, vent-flow, shape-molding, fluid-regeneration, acid-immunity",
     "negative_keywords": "rigid-armor, fixed-clothing, skeletal",
@@ -10781,7 +11294,7 @@ export const DEFAULT_SPECIES = [
       "Alertness",
       "Navigation",
       "Athletics",
-      "Combat (Ranged)",
+      "Ranged",
       "Survival"
     ],
     "inherent_features": [
@@ -10808,12 +11321,20 @@ export const DEFAULT_SPECIES = [
     "recommended_origins": [
       "Colony",
       "Spacer",
-      "Militaristic"
+      "Militaristic",
+      "Aquatic"
     ],
     "recommended_occupations": [
       "Scout",
       "Soldier",
       "Representative"
+    ],
+    "recommended_skills": [
+      "Alertness",
+      "Navigation",
+      "Athletics",
+      "Ranged",
+      "Survival"
     ],
     "keywords": "avian-winged, eagle-eyes, marksman-sniper, aerial-supremacy, plumage, vantage",
     "negative_keywords": "subterranean, water-logging, cramped",
@@ -10896,7 +11417,7 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Acrobatics",
       "Stealth",
-      "Perception",
+      "Alertness",
       "Legerdemain"
     ],
     "inherent_features": [],
@@ -10916,12 +11437,20 @@ export const DEFAULT_SPECIES = [
     "recommended_origins": [
       "Agricultural",
       "Colony",
-      "Leisure"
+      "Leisure",
+      "Militaristic"
     ],
     "recommended_occupations": [
       "Entertainer",
       "Merchant",
-      "Scout"
+      "Scout",
+      "Soldier"
+    ],
+    "recommended_skills": [
+      "Acrobatics",
+      "Stealth",
+      "Alertness",
+      "Legerdemain"
     ],
     "keywords": "patagial-glider, tiny-charmer, canopy-scamper, charismatic, acrobatic, friendly",
     "negative_keywords": "heavy-infantry, slugthrower, terrifying",
@@ -11084,7 +11613,7 @@ export const DEFAULT_SPECIES = [
     "meta_level": "4",
     "homeworld": "Sefal (Abyssal Ocean World)",
     "recommended_factions": [
-      "The Syndicate",
+      "Incorporated Planetary Syndication (The Syndicate)",
       "The Entari Combine",
       "Coalition of Independent Worlds"
     ],
@@ -11097,6 +11626,12 @@ export const DEFAULT_SPECIES = [
       "Scholar",
       "Specialist",
       "Builder"
+    ],
+    "recommended_skills": [
+      "Stealth",
+      "Science",
+      "Medicine",
+      "Athletics"
     ],
     "keywords": "cephalopod-humanoid, chromatophore-skin, multi-tentacle, trench-genius, bio-tech",
     "negative_keywords": "arid-desert, rigid, clumsy",
@@ -11247,7 +11782,7 @@ export const DEFAULT_SPECIES = [
       "Survival",
       "Medicine",
       "Athletics",
-      "Attune (Nature)"
+      "Attune"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -11263,7 +11798,12 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "Environmental Faction Template",
       "The Alterian Enclave",
-      "Coalition of Independent Worlds"
+      "Coalition of Independent Worlds",
+      "The Outworlds",
+      "Alien Faction Template",
+      "Mutant Faction Template",
+      "Post-apocalyptic Faction Template",
+      "Space Pirate Faction Template"
     ],
     "recommended_origins": [
       "Hostile",
@@ -11274,6 +11814,12 @@ export const DEFAULT_SPECIES = [
       "Adept",
       "Scout",
       "Drifter"
+    ],
+    "recommended_skills": [
+      "Survival",
+      "Medicine",
+      "Athletics",
+      "Attune"
     ],
     "keywords": "plant-humanoid, briar-armor, photosynthetic-sap, root-communion, verdant",
     "negative_keywords": "fire, industrial-pollution, herbicide",
@@ -11379,7 +11925,8 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Stealth",
       "Survival",
-      "Combat",
+      "Melee",
+      "Ranged",
       "Athletics"
     ],
     "inherent_features": [],
@@ -11405,6 +11952,13 @@ export const DEFAULT_SPECIES = [
       "Scout",
       "Drifter",
       "Agent"
+    ],
+    "recommended_skills": [
+      "Stealth",
+      "Survival",
+      "Melee",
+      "Ranged",
+      "Athletics"
     ],
     "keywords": "amphibious, chameleon-camouflage, prehensile-tongue, mangrove-stalker, regeneration",
     "negative_keywords": "dry-desert, heavy-metal, fire",
@@ -11547,8 +12101,9 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 0,
     "bonus_skill_choices": [
       "Athletics",
-      "Intimidation",
-      "Combat",
+      "Intimidate",
+      "Melee",
+      "Ranged",
       "Attune"
     ],
     "inherent_features": [],
@@ -11576,6 +12131,13 @@ export const DEFAULT_SPECIES = [
       "Soldier",
       "Drifter",
       "Adept"
+    ],
+    "recommended_skills": [
+      "Athletics",
+      "Intimidate",
+      "Melee",
+      "Ranged",
+      "Attune"
     ],
     "keywords": "serpentine-colossus, crushing-constriction, heat-sensing-pits, venom, massive",
     "negative_keywords": "stealth-in-crowds, pilot-small-cockpit, tiny",
@@ -11722,12 +12284,21 @@ export const DEFAULT_SPECIES = [
     "recommended_origins": [
       "Spacer",
       "Industrial",
-      "Colony"
+      "Colony",
+      "Militaristic"
     ],
     "recommended_occupations": [
       "Builder",
       "Specialist",
-      "Scout"
+      "Scout",
+      "Soldier"
+    ],
+    "recommended_skills": [
+      "Acrobatics",
+      "Stealth",
+      "Legerdemain",
+      "Athletics",
+      "Technology"
     ],
     "keywords": "18-inch-simian, duct-repair, gremlin-mechanic, tiny-infiltrator, hyper-agile",
     "negative_keywords": "heavy-combat, high-strength, lumbering",
@@ -11930,12 +12501,13 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Acrobatics",
       "Athletics",
-      "Combat",
-      "Perception",
+      "Melee",
+      "Ranged",
+      "Alertness",
       "Science",
       "Stealth",
       "Survival",
-      "Tech"
+      "Technology"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -11962,13 +12534,25 @@ export const DEFAULT_SPECIES = [
     "recommended_origins": [
       "Hostile",
       "Colony",
-      "Spacer"
+      "Spacer",
+      "Militaristic"
     ],
     "recommended_occupations": [
       "Scout",
       "Soldier",
       "Specialist",
       "Agent"
+    ],
+    "recommended_skills": [
+      "Acrobatics",
+      "Athletics",
+      "Melee",
+      "Ranged",
+      "Alertness",
+      "Science",
+      "Stealth",
+      "Survival",
+      "Technology"
     ],
     "keywords": "insectoid-aberration, recon-expression, mantis-leaper, active-camouflage, four-arms, dual-skeletal, torpor, vibration-sense, vanta-black, arid-predator, collective-recon",
     "negative_keywords": "individualism, diplomatic-court, fragile, sleep-vulnerable",
@@ -12228,12 +12812,12 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Academics",
       "Attune",
-      "Deception",
+      "Bluff",
       "Diplomacy",
       "Insight",
       "Language",
       "Metaphysics",
-      "Perception",
+      "Alertness",
       "Science",
       "Stealth"
     ],
@@ -12258,7 +12842,8 @@ export const DEFAULT_SPECIES = [
       "Kitin Collective (The Star Hive)",
       "Hive Mind Faction Template",
       "The Entari Combine",
-      "Coalition of Independent Worlds"
+      "Coalition of Independent Worlds",
+      "Interstellar Diplomats Faction Template"
     ],
     "recommended_origins": [
       "Colony",
@@ -12269,6 +12854,18 @@ export const DEFAULT_SPECIES = [
       "Representative",
       "Specialist",
       "Scholar"
+    ],
+    "recommended_skills": [
+      "Academics",
+      "Attune",
+      "Bluff",
+      "Diplomacy",
+      "Insight",
+      "Language",
+      "Metaphysics",
+      "Alertness",
+      "Science",
+      "Stealth"
     ],
     "keywords": "humanoid-kitin, cerebral-expression, brood-master, mimetic-humanoid, hive-chorus, genetic-memory, telepathic-link, torpor, green-blooded, insectivore-omnivore",
     "negative_keywords": "berserker-rage, isolation, xenophobic, individualist",
@@ -12445,12 +13042,13 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 10,
     "bonus_skill_choices": [
       "Athletics",
-      "Engineering",
-      "Combat",
+      "Mechanic",
+      "Melee",
+      "Ranged",
       "Survival",
-      "Tech",
-      "Perception",
-      "Pilot",
+      "Technology",
+      "Alertness",
+      "Piloting",
       "Science",
       "Stealth",
       "Medicine"
@@ -12486,6 +13084,19 @@ export const DEFAULT_SPECIES = [
       "Specialist",
       "Scout",
       "Drifter"
+    ],
+    "recommended_skills": [
+      "Athletics",
+      "Mechanic",
+      "Melee",
+      "Ranged",
+      "Survival",
+      "Technology",
+      "Alertness",
+      "Piloting",
+      "Science",
+      "Stealth",
+      "Medicine"
     ],
     "keywords": "murex, foundation-expression, general-purpose, builder, infantry, hive-infrastructure, four-arms, dual-skeletal, fatigue-resistance, pheromonal-synthesis, matte-obsidian",
     "negative_keywords": "individualist, diplomatic-ambassador, frail",
@@ -12687,15 +13298,16 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 10,
     "bonus_skill_choices": [
       "Athletics",
-      "Combat",
-      "Engineering",
+      "Melee",
+      "Ranged",
+      "Mechanic",
       "Medicine",
-      "Perception",
-      "Pilot",
+      "Alertness",
+      "Piloting",
       "Science",
       "Stealth",
       "Survival",
-      "Tech"
+      "Technology"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -12728,6 +13340,19 @@ export const DEFAULT_SPECIES = [
       "Agent",
       "Soldier",
       "Specialist"
+    ],
+    "recommended_skills": [
+      "Athletics",
+      "Melee",
+      "Ranged",
+      "Mechanic",
+      "Medicine",
+      "Alertness",
+      "Piloting",
+      "Science",
+      "Stealth",
+      "Survival",
+      "Technology"
     ],
     "keywords": "arachnid-kitin, infiltration-expression, arachno-tauric, four-arms, dual-skeletal, resin-weaver, climber, tremorsense, high-tensile-webbing, obsidian-chitin, collective-hands",
     "negative_keywords": "diplomatic-court, baseline-humanoid, fragile, open-plains",
@@ -12938,10 +13563,11 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [
-      "Perception",
+      "Alertness",
       "Stealth",
       "Survival",
-      "Combat",
+      "Melee",
+      "Ranged",
       "Attune"
     ],
     "inherent_features": [],
@@ -12972,6 +13598,14 @@ export const DEFAULT_SPECIES = [
       "Soldier",
       "Adept",
       "Agent"
+    ],
+    "recommended_skills": [
+      "Alertness",
+      "Stealth",
+      "Survival",
+      "Melee",
+      "Ranged",
+      "Attune"
     ],
     "keywords": "divergent-swarm, insect-ooze, psionic-static, counter-chorus, host-zombification, honey-paper-manufacture, blindsight, fast-heal-regeneration, nbc-survivor, toxic-cloud",
     "negative_keywords": "orderly-chorus, solitary-humanoid, rigid-endoskeleton",
@@ -13145,11 +13779,12 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Pilot",
-      "Engineering",
-      "Tech",
-      "Perception",
-      "Combat",
+      "Piloting",
+      "Mechanic",
+      "Technology",
+      "Alertness",
+      "Melee",
+      "Ranged",
       "Science",
       "Attune",
       "Stealth",
@@ -13186,6 +13821,19 @@ export const DEFAULT_SPECIES = [
       "Soldier",
       "Agent",
       "Scholar"
+    ],
+    "recommended_skills": [
+      "Piloting",
+      "Mechanic",
+      "Technology",
+      "Alertness",
+      "Melee",
+      "Ranged",
+      "Science",
+      "Attune",
+      "Stealth",
+      "Insight",
+      "Medicine"
     ],
     "keywords": "syndess, pilot-expression, integration-strain, biomorphic-mecha, synaptic-integration, ghost-in-the-machine, chorus-synchronization, multidextrous-many-limbed, g-force-immunity",
     "negative_keywords": "mechanical-cockpit, manual-controls, solitary-pilot",
@@ -13287,9 +13935,9 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Attune",
       "Science",
-      "Discipline",
-      "Knowledge",
-      "Computation",
+      "Metaphysics",
+      "Academics",
+      "Computers",
       "Leadership"
     ],
     "inherent_features": [],
@@ -13309,7 +13957,9 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "The Alterian Enclave",
       "Sentient Intelligence Faction Template",
-      "Cosmic Justice Faction Template"
+      "Cosmic Justice Faction Template",
+      "Space Exploration Faction Template",
+      "Space Religion Faction Template"
     ],
     "recommended_origins": [
       "Enlightened",
@@ -13320,6 +13970,14 @@ export const DEFAULT_SPECIES = [
       "Scholar",
       "Adept",
       "Representative"
+    ],
+    "recommended_skills": [
+      "Attune",
+      "Science",
+      "Metaphysics",
+      "Academics",
+      "Computers",
+      "Leadership"
     ],
     "keywords": "precursor-archon, megastructure-builder, deific-intellect, luminous-singularity, ancient",
     "negative_keywords": "primitive, mundane-labor, disposable, short-lived",
@@ -13424,7 +14082,10 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 40,
     "bonus_skill_choices": [
-      "All Categories"
+      "Alertness",
+      "Athletics",
+      "Academics",
+      "Diplomacy"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -13451,7 +14112,14 @@ export const DEFAULT_SPECIES = [
     "recommended_occupations": [
       "Adept",
       "Scholar",
-      "Specialist"
+      "Specialist",
+      "Representative"
+    ],
+    "recommended_skills": [
+      "Alertness",
+      "Athletics",
+      "Academics",
+      "Diplomacy"
     ],
     "keywords": "primordial-sovereign, reality-warping, pure-thought, deific-metaphysics, void-command",
     "negative_keywords": "subservient, mortal-fragility, physical-tool",
@@ -13568,9 +14236,10 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [
-      "Combat",
+      "Melee",
+      "Ranged",
       "Survival",
-      "Intimidation"
+      "Intimidate"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -13585,7 +14254,8 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Corrupted Fringe Outposts",
     "recommended_factions": [
       "The Outworlds",
-      "Mutant Faction Template"
+      "Mutant Faction Template",
+      "Cosmic Horror Faction Template"
     ],
     "recommended_origins": [
       "Hostile",
@@ -13595,6 +14265,12 @@ export const DEFAULT_SPECIES = [
       "Drifter",
       "Soldier",
       "Scout"
+    ],
+    "recommended_skills": [
+      "Melee",
+      "Ranged",
+      "Survival",
+      "Intimidate"
     ],
     "keywords": "void-mutant, warp-touched, chaotic-physiology, resilient-aberration, fringe-dweller",
     "negative_keywords": "pureblood-society, stable-form, pristine",
@@ -13747,8 +14423,8 @@ export const DEFAULT_SPECIES = [
     "bonus_skill_choices": [
       "Attune",
       "Stealth",
-      "Intimidation",
-      "Discipline"
+      "Intimidate",
+      "Metaphysics"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -13776,6 +14452,12 @@ export const DEFAULT_SPECIES = [
       "Adept",
       "Agent",
       "Drifter"
+    ],
+    "recommended_skills": [
+      "Attune",
+      "Stealth",
+      "Intimidate",
+      "Metaphysics"
     ],
     "keywords": "void-aberration, dark-matter, semi-corporeal, entropy-harbinger, phase-shift",
     "negative_keywords": "solar-radiance, biological-healing, clumsy",
@@ -13929,7 +14611,11 @@ export const DEFAULT_SPECIES = [
     "homeworld": "The Twilight Rifts",
     "recommended_factions": [
       "The Alterian Enclave",
-      "The Outworlds"
+      "The Outworlds",
+      "Kovian Tribunal",
+      "Cosmic Horror Faction Template",
+      "Religious Cult Faction Template",
+      "Supernatural Faction Template"
     ],
     "recommended_origins": [
       "Enlightened",
@@ -13939,6 +14625,11 @@ export const DEFAULT_SPECIES = [
       "Scholar",
       "Adept",
       "Scout"
+    ],
+    "recommended_skills": [
+      "Stealth",
+      "Attune",
+      "Insight"
     ],
     "keywords": "benign-spectral, chronicler, twilight-rift, spatial-observer, intangible-glide",
     "negative_keywords": "predatory-vampire, physical-brawler, loud",
@@ -14019,11 +14710,11 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [
-      "Engineering",
-      "Architecture",
+      "Mechanic",
+      "Architect",
       "Science",
       "Attune",
-      "Discipline"
+      "Metaphysics"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -14051,6 +14742,13 @@ export const DEFAULT_SPECIES = [
       "Scholar",
       "Adept",
       "Specialist"
+    ],
+    "recommended_skills": [
+      "Mechanic",
+      "Architect",
+      "Science",
+      "Attune",
+      "Metaphysics"
     ],
     "keywords": "aether-powered, progenitor-golem, builder-construct, high-metaphysics, synthetic-humanoid",
     "negative_keywords": "rust, primitive-clockwork, organic-flesh",
@@ -14159,11 +14857,11 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Computation",
-      "Engineering",
+      "Computers",
+      "Mechanic",
       "Science",
       "Technology",
-      "Discipline"
+      "Metaphysics"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -14179,9 +14877,15 @@ export const DEFAULT_SPECIES = [
     "meta_level": "0",
     "homeworld": "Vulcan (Syndicate Synthetic World)",
     "recommended_factions": [
-      "The Syndicate",
+      "Incorporated Planetary Syndication (The Syndicate)",
       "Artificial Life Faction Template",
-      "The Ascendancy"
+      "The Ascendancy",
+      "The Entari Combine",
+      "The Mekan Collective",
+      "Corporate Faction Template",
+      "Sentient Intelligence Faction Template",
+      "Space Tourism Faction Template",
+      "Technological Faction Template"
     ],
     "recommended_origins": [
       "Industrial",
@@ -14192,7 +14896,15 @@ export const DEFAULT_SPECIES = [
       "Specialist",
       "Citizen",
       "Soldier",
-      "Agent"
+      "Agent",
+      "Scholar"
+    ],
+    "recommended_skills": [
+      "Computers",
+      "Mechanic",
+      "Science",
+      "Technology",
+      "Metaphysics"
     ],
     "keywords": "optronic-chassis, myomer-muscle, modular-hardware, tireless, emotion-neutral",
     "negative_keywords": "biological-disease, starvation, nature-magic",
@@ -14295,10 +15007,10 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 20,
     "bonus_skill_choices": [
       "Science",
-      "Engineering",
+      "Mechanic",
       "Medicine",
       "Athletics",
-      "Discipline"
+      "Metaphysics"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -14313,7 +15025,7 @@ export const DEFAULT_SPECIES = [
     "meta_level": "2",
     "homeworld": "Bio-Mech Nexus Habitats",
     "recommended_factions": [
-      "The Syndicate",
+      "Incorporated Planetary Syndication (The Syndicate)",
       "Artificial Life Faction Template"
     ],
     "recommended_origins": [
@@ -14324,6 +15036,13 @@ export const DEFAULT_SPECIES = [
       "Specialist",
       "Soldier",
       "Builder"
+    ],
+    "recommended_skills": [
+      "Science",
+      "Mechanic",
+      "Medicine",
+      "Athletics",
+      "Metaphysics"
     ],
     "keywords": "cyber-organic, vat-muscle, titanium-endoskeleton, hybrid-vitality, organ-sleeve",
     "negative_keywords": "pure-organic, purist-tech, anti-cyborg",
@@ -14404,10 +15123,10 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [
-      "Discipline",
+      "Metaphysics",
       "Science",
       "Attune",
-      "Computation"
+      "Computers"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -14424,7 +15143,8 @@ export const DEFAULT_SPECIES = [
     "homeworld": "The Monolith Worlds of Aetheria",
     "recommended_factions": [
       "The Alterian Enclave",
-      "Sentient Intelligence Faction Template"
+      "Sentient Intelligence Faction Template",
+      "The Ascendancy"
     ],
     "recommended_origins": [
       "Enlightened",
@@ -14435,6 +15155,12 @@ export const DEFAULT_SPECIES = [
       "Scholar",
       "Adept",
       "Specialist"
+    ],
+    "recommended_skills": [
+      "Metaphysics",
+      "Science",
+      "Attune",
+      "Computers"
     ],
     "keywords": "silicon-crystalline, photonic-pathways, consensus-hive, zero-point-energy, chrono-shaper",
     "negative_keywords": "dirty-oil, primitive-slugthrower, rust",
@@ -14531,8 +15257,9 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Combat",
-      "Intimidation",
+      "Melee",
+      "Ranged",
+      "Intimidate",
       "Athletics"
     ],
     "inherent_features": [],
@@ -14547,7 +15274,8 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Sanctum Vaults & Ancient Spire Ruins",
     "recommended_factions": [
       "The Alterian Enclave",
-      "The Silvermoon Vanguard"
+      "The Silvermoon Vanguard",
+      "Supernatural Faction Template"
     ],
     "recommended_origins": [
       "Enlightened",
@@ -14555,7 +15283,14 @@ export const DEFAULT_SPECIES = [
     ],
     "recommended_occupations": [
       "Soldier",
-      "Builder"
+      "Builder",
+      "Adept"
+    ],
+    "recommended_skills": [
+      "Melee",
+      "Ranged",
+      "Intimidate",
+      "Athletics"
     ],
     "keywords": "runic-stone, arcane-matrix, obsidian-sentinel, heavy-fortification, unstoppable",
     "negative_keywords": "agile-acrobatics, hacking, subtle-espionage",
@@ -14674,10 +15409,9 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 40,
     "bonus_skill_choices": [
-      "Computation",
-      "Hacking",
+      "Computers",
       "Science",
-      "Engineering",
+      "Mechanic",
       "Tactics",
       "Attune"
     ],
@@ -14696,7 +15430,8 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "The Mekan Collective",
       "The Ascendancy",
-      "Sentient Intelligence Faction Template"
+      "Sentient Intelligence Faction Template",
+      "Technological Faction Template"
     ],
     "recommended_origins": [
       "Research",
@@ -14707,6 +15442,13 @@ export const DEFAULT_SPECIES = [
       "Scholar",
       "Specialist",
       "Agent"
+    ],
+    "recommended_skills": [
+      "Computers",
+      "Science",
+      "Mechanic",
+      "Tactics",
+      "Attune"
     ],
     "keywords": "disembodied-mind, floating-core, drone-commander, digital-psionics, computing-singularity",
     "negative_keywords": "physical-endurance, melee-brawler, heavy-armor",
@@ -14914,9 +15656,9 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 10,
     "bonus_skill_choices": [
       "Technology",
-      "Engineering",
-      "Hacking",
-      "Discipline"
+      "Mechanic",
+      "Computers",
+      "Metaphysics"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -14948,7 +15690,14 @@ export const DEFAULT_SPECIES = [
     "recommended_occupations": [
       "Builder",
       "Specialist",
-      "Adept"
+      "Adept",
+      "Merchant"
+    ],
+    "recommended_skills": [
+      "Technology",
+      "Mechanic",
+      "Computers",
+      "Metaphysics"
     ],
     "keywords": "nanite-assimilation, technopathy, modular-adaptation, machine-will, hyper-structure",
     "negative_keywords": "organic-healing, nature-communion, biological-purism",
@@ -15094,11 +15843,11 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Vocation",
+      "Laborer",
       "Language",
-      "Etiquette",
+      "Diplomacy",
       "Medicine",
-      "Law"
+      "Academics"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -15112,17 +15861,29 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Mekan Prime",
     "recommended_factions": [
       "Corporate Faction Template",
-      "The Syndicate",
-      "The Entari Combine"
+      "Incorporated Planetary Syndication (The Syndicate)",
+      "The Entari Combine",
+      "The Mekan Collective",
+      "Artificial Life Faction Template",
+      "Space Tourism Faction Template"
     ],
     "recommended_origins": [
       "Urban",
-      "Research"
+      "Research",
+      "Industrial"
     ],
     "recommended_occupations": [
       "Specialist",
       "Citizen",
-      "Representative"
+      "Representative",
+      "Builder"
+    ],
+    "recommended_skills": [
+      "Laborer",
+      "Language",
+      "Diplomacy",
+      "Medicine",
+      "Academics"
     ],
     "keywords": "directive-processing, medical-protocol, administrative-bot, precision-servant, etiquette",
     "negative_keywords": "rogue-anarchy, combat-frenzy, wilderness",
@@ -15206,9 +15967,8 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Engineering",
-      "Repair",
-      "Combat (Improvised)",
+      "Mechanic",
+      "Melee",
       "Streetwise"
     ],
     "inherent_features": [
@@ -15225,17 +15985,28 @@ export const DEFAULT_SPECIES = [
     "homeworld": "Junk Worlds & Scrapyard Moons",
     "recommended_factions": [
       "The Outworlds",
-      "Coalition of Independent Worlds"
+      "Coalition of Independent Worlds",
+      "Criminal Faction Template",
+      "Industrial Faction Template",
+      "Mutant Faction Template",
+      "Post-apocalyptic Faction Template",
+      "Space Pirate Faction Template"
     ],
     "recommended_origins": [
       "Industrial",
       "Hostile",
-      "Colony"
+      "Colony",
+      "Spacer"
     ],
     "recommended_occupations": [
       "Builder",
       "Drifter",
       "Criminal"
+    ],
+    "recommended_skills": [
+      "Mechanic",
+      "Melee",
+      "Streetwise"
     ],
     "keywords": "kit-bashed, junkframe, welded-chassis, scrapper-survivor, improvised-parts",
     "negative_keywords": "luxury-sleek, factory-standard, pureblood",
@@ -15315,15 +16086,21 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Repair",
+      "Mechanic",
       "Athletics",
-      "Engineering",
-      "Combat (Heavy)"
+      "Heavy Weapons"
     ],
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_feature_choices": [],
-    "recommended_features": [],
+    "recommended_features": [
+      "special-augmented",
+      "general-lightning-calculator",
+      "general-photographic-memory",
+      "combat-tech-interface",
+      "ability-indomitable-will",
+      "general-quick"
+    ],
     "stigma": "Severe Synthetic (-4)",
     "tech_level": "4",
     "meta_level": "0",
@@ -15331,17 +16108,28 @@ export const DEFAULT_SPECIES = [
     "recommended_factions": [
       "The Outworlds",
       "Artificial Life Faction Template",
-      "Coalition of Independent Worlds"
+      "Coalition of Independent Worlds",
+      "The Entari Combine",
+      "The Mekan Collective",
+      "Incorporated Planetary Syndication (The Syndicate)",
+      "Rebel Faction Template",
+      "Sentient Intelligence Faction Template"
     ],
     "recommended_origins": [
       "Industrial",
       "Colony",
-      "Spacer"
+      "Spacer",
+      "Militaristic"
     ],
     "recommended_occupations": [
       "Builder",
       "Soldier",
       "Drifter"
+    ],
+    "recommended_skills": [
+      "Mechanic",
+      "Athletics",
+      "Heavy Weapons"
     ],
     "keywords": "awakened-industrial, free-droid, labor-rebel, heavy-mechanic, emancipated",
     "negative_keywords": "subservient-protocol, corporate-loyalty, factory-slave",
@@ -15446,7 +16234,10 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [
-      "All Categories (Retains Previous Organic Training)"
+      "Alertness",
+      "Athletics",
+      "Academics",
+      "Diplomacy"
     ],
     "inherent_features": [],
     "bonus_features": 0,
@@ -15462,18 +16253,25 @@ export const DEFAULT_SPECIES = [
     "meta_level": "0",
     "homeworld": "Resleeve Clinics & Transhuman Stations",
     "recommended_factions": [
-      "The Syndicate",
+      "Incorporated Planetary Syndication (The Syndicate)",
       "The Ascendancy"
     ],
     "recommended_origins": [
       "Urban",
       "Research",
-      "Leisure"
+      "Leisure",
+      "Spacer"
     ],
     "recommended_occupations": [
       "Specialist",
       "Agent",
       "Citizen"
+    ],
+    "recommended_skills": [
+      "Alertness",
+      "Athletics",
+      "Academics",
+      "Diplomacy"
     ],
     "keywords": "cortical-stack, resleeve, transhuman-mind, digitized-consciousness, sleeve-swap",
     "negative_keywords": "permanent-death-fear, natural-aging, bio-purist",
@@ -15607,9 +16405,9 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Deception",
+      "Bluff",
       "Insight",
-      "Persuasion",
+      "Diplomacy",
       "Stealth",
       "Technology"
     ],
@@ -15627,17 +16425,27 @@ export const DEFAULT_SPECIES = [
     "meta_level": "1",
     "homeworld": "Covert Black Labs",
     "recommended_factions": [
-      "The Syndicate",
-      "Corporate Faction Template"
+      "Incorporated Planetary Syndication (The Syndicate)",
+      "Corporate Faction Template",
+      "The Silvermoon Vanguard"
     ],
     "recommended_origins": [
       "Urban",
-      "Research"
+      "Research",
+      "Leisure"
     ],
     "recommended_occupations": [
       "Agent",
       "Entertainer",
-      "Criminal"
+      "Criminal",
+      "Specialist"
+    ],
+    "recommended_skills": [
+      "Bluff",
+      "Insight",
+      "Diplomacy",
+      "Stealth",
+      "Technology"
     ],
     "keywords": "synthetic-flesh, emotional-emulator, infiltrator-android, social-mimic, sleeper-unit",
     "negative_keywords": "clunky-metal, obvious-robot, conspicuous",
@@ -15753,8 +16561,8 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Discipline",
-      "Hacking",
+      "Metaphysics",
+      "Computers",
       "Stealth",
       "Science"
     ],
@@ -15784,6 +16592,12 @@ export const DEFAULT_SPECIES = [
       "Specialist",
       "Agent",
       "Builder"
+    ],
+    "recommended_skills": [
+      "Metaphysics",
+      "Computers",
+      "Stealth",
+      "Science"
     ],
     "keywords": "micro-drone-cloud, distributed-intelligence, vent-seepage, nanite-fabrication, dispersed",
     "negative_keywords": "single-bullet-target, solid-frame, skeletal",

@@ -2,9 +2,9 @@
 id: beast-spirit-totem-inks
 name: Beast-Spirit Totem Inks
 category: augmentations
-type: Meta-Augmentation (Imbued Tattoo)
+type: aug_type-metaphysical
 subcategory: 'Metaphysical: Imbued Tattoos & Somatic Modifications'
-location: Torso (Chest or Back)
+location: loc-torso
 tech_level: 2
 meta_level: 3
 craft_dc: 15
@@ -30,6 +30,10 @@ mechanic: >-
   (1d6) for 1 minute. 10 Nodes, TL 2 / ML 3, CR 15 (640 Cr).
 keywords: 'beast-spirit totem inks, augmentation, meta-augmentation (imbued tattoo), tl-2'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Torso (Chest or Back)
+body_location: loc-torso
+augmentation_type_detail: Meta-Augmentation (Imbued Tattoo)
+augmentation_type: aug_type-metaphysical
 ---
 Category: **Metaphysical: Imbued Tattoos & Somatic Modifications**
 

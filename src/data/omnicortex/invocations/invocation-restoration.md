@@ -30,8 +30,11 @@ keywords: >-
   restoration, condition cleansing, attribute restoration, paralysis cure,
   blindness removal, full biological restoration, homeostasis
 negative_keywords: 'toxic poisoning, nerve destruction, debilitating paralysis, permanent blind'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-close
 ---
-
 # RESTORATION Invocation
 
 ## Description & Ritual Details

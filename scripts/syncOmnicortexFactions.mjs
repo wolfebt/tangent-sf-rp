@@ -39,6 +39,11 @@ function syncFactions() {
     const keywords = typeof data.keywords === 'string' ? data.keywords.trim() : (Array.isArray(data.keywords) ? data.keywords.join(', ') : '');
     const negativeKeywords = typeof data.negative_keywords === 'string' ? data.negative_keywords.trim() : (Array.isArray(data.negative_keywords) ? data.negative_keywords.join(', ') : '');
 
+    const skillPkg = Array.isArray(data.skill_package) ? data.skill_package : (data.skill_package ? [data.skill_package] : []);
+    const recSkills = Array.isArray(data.recommended_skills) && data.recommended_skills.length > 0
+      ? data.recommended_skills
+      : skillPkg.map(s => String(s).replace(/\s*\([+-]\d+\).*$/, '').replace(/:\s*[+-]\d+.*$/, '').trim()).filter(Boolean);
+
     const factionObj = {
       id,
       name,
@@ -53,7 +58,8 @@ function syncFactions() {
       wealth_modifier: data.wealth_modifier ? String(data.wealth_modifier) : '0',
       prominent_species: data.prominent_species || '',
       typical_archetypes: Array.isArray(data.typical_archetypes) ? data.typical_archetypes : [],
-      skill_package: Array.isArray(data.skill_package) ? data.skill_package : (data.skill_package ? [data.skill_package] : []),
+      skill_package: skillPkg,
+      recommended_skills: recSkills,
       recommended_species: recSpecies,
       recommended_origins: recOrigins,
       recommended_occupations: recOccupations,

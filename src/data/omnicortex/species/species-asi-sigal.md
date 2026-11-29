@@ -21,10 +21,10 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Discipline
-  - Attune (Energy)
-  - Knowledge (Physics)
-  - Computation
+  - Metaphysics
+  - Attune
+  - Physics
+  - Computers
 inherent_features:
   - general-photographic-memory
 bonus_features: 0
@@ -138,7 +138,6 @@ recommended_traits:
   - trait-immortal
   - trait-sense-magic
 ---
-
 # **1.03.Asi.Sigal — Sigal (Crystalline Elemental Asi)**
 
 ## **Mechanical Summary Matrix**

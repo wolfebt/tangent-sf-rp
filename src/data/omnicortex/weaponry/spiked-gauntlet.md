@@ -5,7 +5,7 @@ category: weaponry
 damage: 2d6
 range: '-'
 description: Reinforced combat gauntlets studded with armor-piercing knuckle spikes.
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 classification: Melee (Piercing)
 wielding: One-Handed
 costs:

@@ -1,7 +1,7 @@
 /**
  * Canonical Factions Database for Tangent SF RP
  * Auto-generated from src/data/omnicortex/factions/
- * Total Factions: 42
+ * Total Factions: 43
  */
 
 export const DEFAULT_FACTIONS = [
@@ -19,11 +19,11 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "+3",
     "prominent_species": "Alterian, Doppelganger, Draconian, Kovian, Vajar",
     "typical_archetypes": [
-      "The Diplomat",
-      "The High Architect",
-      "The Star Weaver",
-      "The Sage",
-      "The Shadow Investigator"
+      "The Envoy",
+      "The Architect",
+      "The Astromancer",
+      "The Philosopher",
+      "The Detective"
     ],
     "skill_package": [
       "Attune (+5)",
@@ -32,12 +32,24 @@ export const DEFAULT_FACTIONS = [
       "Diplomacy (+4)",
       "Combat (+3)"
     ],
+    "recommended_skills": [
+      "Attune",
+      "Culture",
+      "Academics",
+      "Diplomacy",
+      "Combat"
+    ],
     "recommended_species": [
       "Alterian",
       "Doppelganger (Shifter)",
       "Draconian (Scaled Aeld)",
       "Kovian",
-      "Vajar (Wilder)"
+      "Vajar (Wilder)",
+      "Ferren",
+      "Fey (Base)",
+      "Frellin",
+      "Koban",
+      "Tozen"
     ],
     "recommended_origins": [
       "Enlightened",
@@ -48,7 +60,8 @@ export const DEFAULT_FACTIONS = [
       "Representative",
       "Scholar",
       "Adept",
-      "Scout"
+      "Scout",
+      "Entertainer"
     ],
     "recommended_features": [
       "Benefit (Status)",
@@ -120,15 +133,15 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Variable (Non-Human)",
     "typical_archetypes": [
-      "The Scout",
-      "The Hunter",
-      "The Emissary",
-      "The Bio-Shaper",
-      "The Survivor",
-      "The Brute",
-      "The Observer",
-      "The Hive-Node",
-      "The Infiltrator",
+      "The Pathfinder",
+      "The Manhunter",
+      "The Envoy",
+      "The Geneticist",
+      "The Vagabond",
+      "The Muscle",
+      "The Archivist",
+      "The Mystic",
+      "The Ghost",
       "The Xenologist"
     ],
     "skill_package": [
@@ -138,12 +151,24 @@ export const DEFAULT_FACTIONS = [
       "Stealth (+4)",
       "Combat (Any) (+3)"
     ],
+    "recommended_skills": [
+      "Survival",
+      "Athletics",
+      "Awareness",
+      "Stealth",
+      "Combat (Any)"
+    ],
     "recommended_species": [
       "Orll",
       "Plasm",
       "Thorn",
       "Vassoth",
-      "Caprian"
+      "Caprian",
+      "Murex (Foundation Expression)",
+      "Riezen (Divergent Swarm)",
+      "Syndess (Pilot Expression)",
+      "Mobula",
+      "U’Nonn (Progenitor Sovereign)"
     ],
     "recommended_origins": [
       "Hostile",
@@ -210,16 +235,16 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Synthetics, Androids, AI platforms",
     "typical_archetypes": [
-      "The Liberator",
-      "The Hacker",
-      "The Combat Chassis",
+      "The Revolutionary",
+      "The Decker",
+      "The Shock Trooper",
       "The Archivist",
-      "The Proxy",
+      "The Operative",
       "The Architect",
-      "The Logic-Sage",
-      "The Drone Controller",
-      "The Synthetic Diplomat",
-      "The Maintenance Unit"
+      "The Philosopher",
+      "The Roboticist",
+      "The Envoy",
+      "The Maintenance Chief"
     ],
     "skill_package": [
       "Computers (+5)",
@@ -227,6 +252,13 @@ export const DEFAULT_FACTIONS = [
       "Academics (Physics/Math) (+4)",
       "Mechanics (+3)",
       "Combat (+3)"
+    ],
+    "recommended_skills": [
+      "Computers",
+      "Technology",
+      "Academics (Physics/Math)",
+      "Mechanics",
+      "Combat"
     ],
     "recommended_species": [
       "Android",
@@ -304,12 +336,12 @@ export const DEFAULT_FACTIONS = [
     "typical_archetypes": [
       "The Warden",
       "The Field Medic",
-      "The Beast-Handler",
+      "The Beast-handler",
       "The Pathfinder",
       "The Zealot",
       "The Oracle",
       "The Ascetic",
-      "The Spirit-Walker",
+      "The Spirit-walker",
       "The Magus",
       "The Geneticist",
       "The Planetologist",
@@ -323,6 +355,14 @@ export const DEFAULT_FACTIONS = [
       "Animal Handling: +3",
       "Combat: +2"
     ],
+    "recommended_skills": [
+      "Nature (Biology)",
+      "Survival",
+      "Medicine",
+      "Stealth",
+      "Animal Handling",
+      "Combat"
+    ],
     "recommended_species": [
       "Dar (Auluran Hunter)",
       "Graa (Auluran Heavy)",
@@ -332,7 +372,8 @@ export const DEFAULT_FACTIONS = [
     "recommended_origins": [
       "Hostile",
       "Agricultural",
-      "Enlightened"
+      "Enlightened",
+      "Aquatic"
     ],
     "recommended_occupations": [
       "Scout",
@@ -431,25 +472,75 @@ export const DEFAULT_FACTIONS = [
       "Pilot (Ground/Atmo) (+3)",
       "Remaining 4 allocated to Combat or Utility"
     ],
+    "recommended_skills": [
+      "Bluff",
+      "Survival",
+      "Streetwise",
+      "Mechanics",
+      "Pilot (Ground/Atmo)",
+      "Remaining 4 allocated to Combat or Utility"
+    ],
     "recommended_species": [
       "Human (Base)",
       "Premian Human",
       "Rautha Human",
       "Dwerg Human",
-      "Cyberform Human"
+      "Cyberform Human",
+      "Vajar (Wilder)",
+      "Ferren",
+      "Frellin",
+      "Koban",
+      "Tozen",
+      "Wildling",
+      "Dar (Auluran Hunter)",
+      "Koda (Auluran Worker)",
+      "Prokos (Auluran Biform)",
+      "Awakened Animal",
+      "Caprian",
+      "Aquatican (Gen-E)",
+      "Aquarian Human",
+      "Argynt Human",
+      "Lin Human",
+      "Jorni",
+      "Kannid",
+      "Maantene (Recon Expression)",
+      "Manelli (Cerebral Expression)",
+      "Murex (Foundation Expression)",
+      "Rakne (Infiltration Expression)",
+      "Syndess (Pilot Expression)",
+      "Kizin",
+      "Kongi",
+      "Mobula",
+      "Orll",
+      "Gra'or",
+      "Plasm",
+      "Praeti",
+      "Qeric",
+      "Sefalin",
+      "Scrap (Junkframe Synthetic)",
+      "Sentient Machine (Free Droid)",
+      "Thorn",
+      "Truldan",
+      "Vassoth",
+      "Weti"
     ],
     "recommended_origins": [
       "Colony",
       "Industrial",
       "Hostile",
-      "Agricultural"
+      "Agricultural",
+      "Aquatic",
+      "Spacer",
+      "Urban"
     ],
     "recommended_occupations": [
       "Drifter",
       "Soldier",
       "Builder",
       "Criminal",
-      "Scout"
+      "Scout",
+      "Citizen",
+      "Merchant"
     ],
     "recommended_features": [
       "Tough",
@@ -521,16 +612,15 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Highly diverse (Humans prevalent)",
     "typical_archetypes": [
-      "The Executive",
-      "The Fixer",
-      "The Auditor",
-      "The Corporate Spy",
-      "The PR Rep",
-      "The Security Chief",
-      "The Data Broker",
-      "The R\\&D Scientist",
-      "The HR Enforcer",
-      "The Asset Liquidator"
+      "The Company Man",
+      "The Broker",
+      "The Bureaucrat",
+      "The Operative",
+      "The Icon",
+      "The Security Officer",
+      "The Theoretician",
+      "The Bailiff",
+      "The Manhunter"
     ],
     "skill_package": [
       "Finance (+5)",
@@ -539,11 +629,22 @@ export const DEFAULT_FACTIONS = [
       "Insight (+3)",
       "Streetwise (+3)"
     ],
+    "recommended_skills": [
+      "Finance",
+      "Diplomacy (Negotiation)",
+      "Computers",
+      "Insight",
+      "Streetwise"
+    ],
     "recommended_species": [
       "Human (Base)",
       "Premian Human",
       "Cyberform Human",
-      "Android"
+      "Android",
+      "Aquatican (Gen-E)",
+      "Janissary (Gen-E)",
+      "Protocol (Task Automaton)",
+      "Skin (Infiltrator Synthetic)"
     ],
     "recommended_origins": [
       "Urban",
@@ -554,7 +655,10 @@ export const DEFAULT_FACTIONS = [
       "Merchant",
       "Representative",
       "Agent",
-      "Specialist"
+      "Specialist",
+      "Builder",
+      "Citizen",
+      "Entertainer"
     ],
     "recommended_features": [
       "Benefit (Wealth)",
@@ -613,16 +717,12 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Variable (Often mutated or corrupted)",
     "typical_archetypes": [
-      "The Cultist",
-      "The Occultist",
+      "The Zealot",
+      "The Magus",
       "The Doomsayer",
-      "The Corrupted",
-      "The Void-Caller",
-      "The Awakened",
-      "The Sacrifice",
-      "The Harbinger",
-      "The Eldritch Scholar",
-      "The Mad Prophet"
+      "The Astromancer",
+      "The Mystic",
+      "The Ascetic"
     ],
     "skill_package": [
       "Discipline (+5)",
@@ -631,10 +731,18 @@ export const DEFAULT_FACTIONS = [
       "Survival (+3)",
       "Stealth (+3)"
     ],
+    "recommended_skills": [
+      "Discipline",
+      "Occult",
+      "Intimidate",
+      "Survival",
+      "Stealth"
+    ],
     "recommended_species": [
       "Tenen (Sha’nor Spectral)",
       "Eakren (Corrupted Aberration)",
-      "Changeling (Doppelganger Hybrid)"
+      "Changeling (Doppelganger Hybrid)",
+      "Sha'nor"
     ],
     "recommended_origins": [
       "Hostile",
@@ -703,16 +811,12 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Highly diverse",
     "typical_archetypes": [
-      "The Paladin",
-      "The Judge",
-      "The Investigator",
-      "The Arbiter",
-      "The Inquisitor",
+      "The Protector",
+      "The Arbitrator",
+      "The Detective",
       "The Warden",
       "The Peacekeeper",
-      "The Diplomat",
-      "The Ranger",
-      "The Truth-Seeker"
+      "The Envoy"
     ],
     "skill_package": [
       "Investigation (+5)",
@@ -721,11 +825,19 @@ export const DEFAULT_FACTIONS = [
       "Insight (+3)",
       "Law (+3)"
     ],
+    "recommended_skills": [
+      "Investigation",
+      "Combat",
+      "Diplomacy",
+      "Insight",
+      "Law"
+    ],
     "recommended_species": [
       "Human (Base)",
       "Janissary (Gen-E)",
       "Draconic Human",
-      "Alterian"
+      "Alterian",
+      "Ila (Progenitor Archon)"
     ],
     "recommended_origins": [
       "Enlightened",
@@ -799,16 +911,14 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Highly diverse",
     "typical_archetypes": [
-      "The Crime Boss",
-      "The Con Artist",
-      "The Enforcer",
+      "The Kingpin",
+      "The Grifter",
+      "The Muscle",
       "The Smuggler",
       "The Slicer",
-      "The Fence",
-      "The Hitman",
-      "The Getaway Driver",
-      "The Extortionist",
-      "The Bouncer"
+      "The Broker",
+      "The Silent Blade",
+      "The Racer"
     ],
     "skill_package": [
       "Streetwise (+5)",
@@ -817,11 +927,24 @@ export const DEFAULT_FACTIONS = [
       "Mechanics (Security) (+4)",
       "Combat (+3)"
     ],
+    "recommended_skills": [
+      "Streetwise",
+      "Intimidate",
+      "Stealth",
+      "Mechanics (Security)",
+      "Combat"
+    ],
     "recommended_species": [
       "Human (Base)",
       "Scrap (Junkframe Synthetic)",
       "Kizin",
-      "Premian Human"
+      "Premian Human",
+      "Doppelganger (Shifter)",
+      "Changeling (Doppelganger Hybrid)",
+      "Maantene (Recon Expression)",
+      "Rakne (Infiltration Expression)",
+      "Riezen (Divergent Swarm)",
+      "Vassoth"
     ],
     "recommended_origins": [
       "Urban",
@@ -910,6 +1033,14 @@ export const DEFAULT_FACTIONS = [
       "Tactics (+3): Large scale warfare",
       "Ride/Pilot (+3): Mounting beasts or mecha"
     ],
+    "recommended_skills": [
+      "Combat (1 or 2 Skills)",
+      "History (Lineage)",
+      "Diplomacy (Command)",
+      "Intimidate",
+      "Tactics",
+      "Ride/Pilot"
+    ],
     "recommended_species": [
       "Draconian (Scaled Aeld)",
       "Draconic Human",
@@ -921,13 +1052,15 @@ export const DEFAULT_FACTIONS = [
       "Militaristic",
       "Colony",
       "Industrial",
-      "Enlightened"
+      "Enlightened",
+      "Leisure"
     ],
     "recommended_occupations": [
       "Soldier",
       "Representative",
       "Merchant",
-      "Scholar"
+      "Scholar",
+      "Adept"
     ],
     "recommended_features": [
       "Benefit (Status)",
@@ -1001,8 +1134,7 @@ export const DEFAULT_FACTIONS = [
     "typical_archetypes": [
       "The Warden",
       "The Shock Trooper",
-      "The Arcane Custodian",
-      "The Relic Guardian"
+      "The Relic Hunter"
     ],
     "skill_package": [
       "Combat (+5)",
@@ -1011,10 +1143,18 @@ export const DEFAULT_FACTIONS = [
       "Academics (+4)",
       "Intimidate (+3)"
     ],
+    "recommended_skills": [
+      "Combat",
+      "Attune",
+      "Survival",
+      "Academics",
+      "Intimidate"
+    ],
     "recommended_species": [
       "Draconian (Scaled Aeld)",
       "Alterian",
-      "Vajar (Wilder)"
+      "Vajar (Wilder)",
+      "Draconic Human"
     ],
     "recommended_origins": [
       "Militaristic",
@@ -1079,16 +1219,15 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Variable (Elves, Humans prevalent)",
     "typical_archetypes": [
-      "The Eco-Warrior",
-      "The Shaman",
+      "The Warden",
+      "The Spirit-walker",
       "The Saboteur",
-      "The Terraformer",
-      "The Beastmaster",
-      "The Grove Warden",
-      "The Scavenger",
-      "The Outrider",
-      "The Herbalist",
-      "The Radical Activist"
+      "The Planetologist",
+      "The Beast-handler",
+      "The Salvage-specialist",
+      "The Pathfinder",
+      "The Field Medic",
+      "The Activist"
     ],
     "skill_package": [
       "Nature (+5)",
@@ -1097,16 +1236,29 @@ export const DEFAULT_FACTIONS = [
       "Mechanics (Sabotage) (+3)",
       "Athletics (+3)"
     ],
+    "recommended_skills": [
+      "Nature",
+      "Survival",
+      "Stealth",
+      "Mechanics (Sabotage)",
+      "Athletics"
+    ],
     "recommended_species": [
       "Dar (Auluran Hunter)",
       "Wildling",
       "Awakened Animal",
-      "Fey (Base)"
+      "Fey (Base)",
+      "Ferren",
+      "Lin Human",
+      "Kongi",
+      "Gra'or",
+      "Thorn"
     ],
     "recommended_origins": [
       "Agricultural",
       "Hostile",
-      "Enlightened"
+      "Enlightened",
+      "Aquatic"
     ],
     "recommended_occupations": [
       "Scout",
@@ -1177,11 +1329,11 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Humans/Aliens (Genetically Modified)",
     "typical_archetypes": [
-      "The Bioengineer",
-      "The Perfected Warrior",
-      "The Apex Predator",
-      "The Healer",
-      "The Reject"
+      "The Geneticist",
+      "The Veteran",
+      "The Manhunter",
+      "The Field Medic",
+      "The Vagabond"
     ],
     "skill_package": [
       "Science (Biology) (+5)",
@@ -1189,6 +1341,13 @@ export const DEFAULT_FACTIONS = [
       "Survival (+4)",
       "Athletics (+3)",
       "Combat (Any) (+3)"
+    ],
+    "recommended_skills": [
+      "Science (Biology)",
+      "Medicine",
+      "Survival",
+      "Athletics",
+      "Combat (Any)"
     ],
     "recommended_species": [
       "Gen-E (Base Engineered Human)",
@@ -1270,11 +1429,11 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Insectoid, Biological horrors, or networked Synthetics",
     "typical_archetypes": [
-      "The Drone",
-      "The Synapse Node",
-      "The Infiltrator",
-      "The Siege-Breaker",
-      "The Queen"
+      "The Operative",
+      "The Mystic",
+      "The Ghost",
+      "The Demolisher",
+      "The High Commander"
     ],
     "skill_package": [
       "Awareness (+5)",
@@ -1282,6 +1441,13 @@ export const DEFAULT_FACTIONS = [
       "Combat (Melee) (+4)",
       "Survival (+4)",
       "Stealth (+3)"
+    ],
+    "recommended_skills": [
+      "Awareness",
+      "Athletics",
+      "Combat (Melee)",
+      "Survival",
+      "Stealth"
     ],
     "recommended_species": [
       "Maantene (Recon Expression)",
@@ -1376,26 +1542,45 @@ export const DEFAULT_FACTIONS = [
       "The Priest",
       "The Archivist"
     ],
-    "skill_package": [],
+    "skill_package": [
+      "Academics (History) (+5)",
+      "Diplomacy (Command) (+4)",
+      "Melee (+4)",
+      "Athletics (+3)",
+      "Intimidate (+2)",
+      "Administrator (+2)"
+    ],
+    "recommended_skills": [
+      "Academics (History)",
+      "Diplomacy (Command)",
+      "Melee",
+      "Athletics",
+      "Intimidate",
+      "Administrator"
+    ],
     "recommended_species": [
       "Human (Base)",
       "Impyrium Regi (Gen-E)",
       "Impyrium Psion (Gen-E)",
       "Janissary (Gen-E)",
-      "Argynt Human"
+      "Argynt Human",
+      "Digon (Gen-E)"
     ],
     "recommended_origins": [
       "Urban",
       "Militaristic",
       "Industrial",
-      "Enlightened"
+      "Enlightened",
+      "Agricultural",
+      "Colony"
     ],
     "recommended_occupations": [
       "Soldier",
       "Representative",
       "Agent",
       "Scholar",
-      "Adept"
+      "Adept",
+      "Citizen"
     ],
     "recommended_features": [
       "Benefit (Status)",
@@ -1477,7 +1662,7 @@ export const DEFAULT_FACTIONS = [
       "The Socialite",
       "The Decker",
       "The Cyberneticist",
-      "The Net-Architect",
+      "The Net-architect",
       "The Saboteur"
     ],
     "skill_package": [
@@ -1488,24 +1673,54 @@ export const DEFAULT_FACTIONS = [
       "Insight (+2): Reading people in negotiations",
       "Diplomacy (+2): Closing the deal"
     ],
+    "recommended_skills": [
+      "Computers",
+      "Vocation (Any)",
+      "Academics",
+      "Technology",
+      "Insight",
+      "Diplomacy"
+    ],
     "recommended_species": [
       "Premian Human",
       "Cyberform Human",
       "Android",
       "Skin (Infiltrator Synthetic)",
-      "Sentient Machine (Free Droid)"
+      "Sentient Machine (Free Droid)",
+      "Doppelganger (Shifter)",
+      "Kovian",
+      "Whisper",
+      "Aquatican (Gen-E)",
+      "Gen-E (Base Engineered Human)",
+      "Chimera (Gen-E)",
+      "Davae (Gen-E)",
+      "Janissary (Gen-E)",
+      "Aquarian Human",
+      "Human (Base)",
+      "Changeling (Doppelganger Hybrid)",
+      "Danai (Davae Hybrid)",
+      "Rautha Human",
+      "Kizin",
+      "Sefalin",
+      "Biomechanical Synthetic",
+      "Protocol (Task Automaton)",
+      "Shell (Transferred Organic)"
     ],
     "recommended_origins": [
       "Urban",
       "Industrial",
-      "Research"
+      "Research",
+      "Aquatic",
+      "Leisure"
     ],
     "recommended_occupations": [
       "Merchant",
       "Agent",
       "Specialist",
       "Criminal",
-      "Adept"
+      "Adept",
+      "Builder",
+      "Entertainer"
     ],
     "recommended_features": [
       "Augmented",
@@ -1567,6 +1782,108 @@ export const DEFAULT_FACTIONS = [
     "body": "# 1.04. MAJOR FACTION: INCORPORATED PLANETARY SYNDICATION — THE SYNDICATE (+4 WS)\n\n## Executive Summary & Nov 2 Canonical Game Data\n* **Archetype:** Hyper-Capitalist Megacorporate Directorate | **Capital:** Premius (`A:8:5:6:10:1:7:4:2`)\n* **Tech / Meta Level:** TL 4 / ML 2 | **EUFT Starting Wealth Modifier:** **+4 WS** *(Canonical EUFT Table; legacy +3 WS)*\n* **Overview & Doctrine:** The galaxy's premier economic superpower. In the Syndicate, citizenship is a subscription tier, law is corporate contract enforcement, and armies of Drop-Marines, Deckers, and Liquidators protect quarterly margins across the MESH.\n* **Prominent Species:** Humans (Premian, Base, Cyberform, Gen-E), Androids, Manelli Envoys.\n* **Canonical Faction Skill Package (20 SP):** Computers, Bluff, Diplomacy, Barter, Insight, Streetwise, Ballistic, Energy, Knowledge (Business, Technology, Trade), Vocation (Administrator, Broker, Engineer). *(Standard Preset: Computers +4, Vocation: Any +4, Academics +4, Knowledge: Technology +4, Insight +2, Diplomacy +2).*\n* **Canonical Recommended Features (-1 CP Discount):** Augmented, Heavy Augmentations, Benefit (Wealth), Benefit (Clearance), Coding Master, Computer Specialist, Digital Expert, Connected, Contacts, Deceitful, Gearhead, Silver Tongue, Tech Interface, Nimble Fingers, Well Informed.\n* **Typical Archetypes:** The Bureaucrat, The Munitions Magnate, The Company Man, The Ghost, The Broker, The Foreman, The Kingpin, The Socialite, The Decker, The Cyberneticist, The Net-Architect, The Saboteur.\n* **Unique Tech/Materials:** 'The Mesh', Adaptive Corp-Spec gear, Holographic UI.\n* **CRISP Visual Semiotics:** Sleek white-and-chrome arcology spires (surrounded by preserved Premian forests), faceless gold-visored Drop-Marine armor, cyan AR HUD overlays, and tailored nanofiber suits.\n\nSYNDICATE\nFACTION DESCRIPTION\nThe Incorporated Planetary Syndication (Syndicate) represents a unique evolution of human civilization in the Tangent universe. Unlike the feudal nature of the Dynasty or the ancient stagnation of the Impyrium, the Syndicate is a High-Tech Cyberocracy—a society run like a massive, efficient, and interconnected business entity where information equates to governance.\nThe defining characteristic of the Syndicate is the Seamless Integration of technology into daily life. This is not an invasive hive-mind or a robotic government, but rather a culture of Technical Facilitation. Syndicate society is supported by the \"Mesh,\" a ubiquitous Augmented Reality and data network that overlays the physical world. This system removes the \"friction\" of existence—bureaucracy, miscommunication, and logistical delays are eliminated by instant, secure data sharing. The interconnected information of the MESH is constantly analyzed to maximize the overall efficiency of the Syndicate as a whole, while simultaneously optimizing the life paths and productivity of individual citizens.\nCulturally, the Syndicate views Transhumanism as a professional standard and a quality-of-life improvement. Cybernetics and bio-mods are common, not to strip away humanity, but to enhance it—allowing a pilot to react faster, an artist to see more colors, or an executive to process data more efficiently. They are pragmatic and agile, willing to pivot strategies instantly based on real-time analytics, making them the most adaptive of the major powers.\nOverview\nThe Syndicate is a High-Tech Cyberocracy run like a business. Supported by the \"Mesh\" (a ubiquitous AR network), they value Efficiency, Profit, and Transhumanism. They are the most adaptive faction, viewing cybernetics as professional upgrades.\nKey Themes: Corporate Intrigue, High-Tech Convenience, Surveillance State, \"The Mesh.\"\nRelationship to Others: The galaxy's vendor; they trade with everyone but are trusted by no one; hated rivals of the Impyrium.\n\nCORE IDENTITY\n* Official Designation: The Incorporated Planetary Syndication\n* Colloquialisms: The Corp / The Suits / The Mesh\n* Archetype: Cyber-Corporate / High-Tech Cyberocracy\n* Driving Mandate: Eliminate Friction; Maximize Efficiency.\n* Symbol/Sigil: The Hexagon (representing the Hive/Mesh).\n* Capital/Key World: Premius (The Corporate Core).\n\nSOCIOLOGICAL PROFILE\nIdeology & Culture\n* Core Beliefs: \"Friction is failure.\" Efficiency is moral. Additionally, the populace holds a casual reverence for \"The Lady,\" an entity believed to reside in the Premian system. Originally deified by the ancient Premian people, this belief has evolved into a cultural cornerstone rather than a strict religion, framing power and fortune as gifts to be respected.\n* Social Structure: Corporate Hierarchy (Intern to Board Member).\n* Philosophy: Consumerism / The Market (The Invisible Hand).\n* Magic/Psionics: Abilities are viewed as gifts from The Lady and are expected to be used for the greater good. High-functioning individuals are actively recruited and inducted into the Premian Mystics or the Syndicate PsiCorp.\nDemographics\n* Primary Species: Humans (Syndicate Genotype - Sleek/Modified).\n\nIV. STRATEGIC ASSETS\nInfrastructure & Industry\n* Data-Core Networks: Planetary-scale server Spires processing real-time telemetry across the Mesh.\n* Automated Hydro-Stacks: Vertical agriculture complexes ensuring complete resource efficiency.\nMilitary & Defense\n* Orbital Drop Marines: Shock troops in Vanta Black power armor deployed via low-orbit drop pods.\n* Forward Operating Nodes: Rapidly deployable modular defense bases equipped with kinetic barrier fields.\n\nMECHANICS (GAME DATA)\nAdvancements\n* Tech Level: 4 (High-Tech / Cybernetic)\n   * Focus: Consumer electronics, Cybernetics, AI, Mass Surveillance (\"The Mesh\").\n   * Aesthetic: Adaptive Neo-Futurism.\n* Meta Level: 2 (Regulated)\n   * Focus: \"The Lady\" (Cultural Reverence). Abilities are recruited into the PsiCorp or Premian Mystics. Unsanctioned use is a crime.\nFaction Skill Package (20 Points)\nThe Syndicate education system produces specialists who understand systems, data, and social maneuvering.\n* Computers (+4): Navigating the Mesh is as essential as reading.\n* Vocation (Any) (+4): Training in a tradecraft.\n* Academics (+4): A foundation in logical principles.\n* Technology (+4): Using and maintaining high-tech gear.\n* Insight (+2): Reading people in a negotiation.\n* Diplomacy (+2): Closing the deal.\nRecommended Features (1 CP Discount)\nMembers of the Syndicate can purchase these features at a discount during character creation.\n* Augmented: You start with a sophisticated cybernetic limb or implant (Tier 1).\n* Mesh-Link: A neural interface allowing hands-free access to the local data-net. Note: The Syndicate's Mesh-Link consolidates a Comm Implant and ID Chip, and is available as an implant or removable coin-sized node and does not require the Augmentation feature or CP cost. It is upgradeable to a Cyber Jack.\n\nVISUAL SEMIOTICS (AESTHETICS)\nDesign Directive: \"Adaptive Neo-Futurism.\"\nA synthesis of Neo-Militarism and Eco-Corp aesthetics known as Adaptive Neo-Futurism. The architecture is characterized by functional forms of white architectural concrete and \"Federal Grey\" brushed steel. Parks in the city and greenery inside buildings will be well manicured. Lighting is defined by \"The Blue Line\"—recessed Cerulean blue emissive strips tracing the architectural geometry. Dark, smoked glass surfaces create high specularity and deep reflections. The atmosphere is defensive, prestigious, and highly efficient. Mega-City but clean, a city of multi levels.\nPalette\n* Civilian / Corporate: White Architectural Concrete, \"Federal Grey\" Brushed Steel.\n* Military: Vanta Black (Armor and Vehicles), Dark Grey & Black (Structures and Ships).\n* Secondary: Dark Smoked Glass, Black Composite.\n* Accent: \"The Blue Line\" (Recessed Cerulean Emissive Strips), Dark Grey accents on Military gear.\nLighting\n* Key Style: \"The Blue Line.\" Recessed emissive strips tracing architectural geometry. High specularity reflections on smoked glass.\n* Mood: Defensive, Prestigious, Highly Efficient, High-Tech Stronghold.\nShape Language\n* The Hexagon: The primary motif, representing the Mesh and efficient packing. Found in floor tiles, armor plating, holographic interfaces, and urban grid layouts.\n* Neo-Futurism: Architectural ribs, chamfered edges, and functional forms.\n* Biophilic Fortification: Manicured greenery integrated into sterile, defensive structures.\n* Multi-Level: Verticality defined by clean, stacked layers.\nGear Aesthetic\n* \"Adaptive Corp-Spec\": Equipment features Federal Grey casing with white accents and cyan status lights. It looks expensive, durable, and proprietary. Military gear shifts to Vanta Black with Dark Grey accents.\n* Holographic UI: Physical buttons are rare. Guns and tools project their own cyan diagnostic screens.\nAtmosphere Tokens\n* Neo-Futurism, structural permanence, military prestige, biophilic fortification, grey steel and white concrete, Vanta Black armor, dark glass, cyan emissive lighting, architectural ribs, chamfered edges, sterile but breathable, high-tech stronghold, hexagonal tiling.\n\nSCENES & ENVIRONMENTS\nA. The Spire Lobby (The Bureaucracy)\n* Context: The ground floor of a Megacorp tower.\n* Atmosphere: Defensive prestige. The floor is polished white concrete with inlaid hexagonal patterns, reflecting the \"Blue Line\" emissive strips running up the walls.\n* Sensory: Complete silence despite thousands of people moving. The MESH dampens footstep audio and projects private \"sound bubbles\" for conversations.\n* Activity: Drones buzz silently overhead. People move in perfect, algorithmically generated streams to avoid collision.\nB. The Hydro-Stack (The Green Engine)\n* Context: Industrial food production levels.\n* Atmosphere: Sterile but breathable. Vertical racks of genetically perfect plants stretching up for 50 stories inside grey steel silos.\n* Visuals: Manicured greenery maintained by \"Gardener\" bots. The lighting is a mix of growth-magenta and the standard Cerulean strips.\n* Contrast: It is nature, but fortified and manicured. No dirt, no chaos, just biomass production.\nC. The Restriction Zone (The Friction Layer)\n* Context: The \"Shadow Burbs\" located in the lower levels, deep beneath the pristine Spires and mostly disconnected from the MESH.\n* Atmosphere: Vibrant, chaotic, and unregulated. Unlike the sterile silence of the upper levels, this area is filled with the noise of life—music, shouting vendors, and the hum of unauthorized machinery. It thrives in the shadows of the corporation.\n* Visuals: The sleek white paneling of the upper city is stripped away here, revealing the rusted steel skeleton and concrete foundation. Neon graffiti covers the walls, and jury-rigged power cables siphon energy from the main lines.\n* Sociology: These communities enjoy high technology without the corporate overwatch. While the Syndicate government officially disapproves of these \"squatters,\" they are legally protected by the ancient indigenous land rights of the Premian people, creating a tense but stable diplomatic standoff in the city's underbelly.\nD. The Forward Operating Node (The Perimeter)\n* Context: A rapidly deployed military outpost on a hostile frontier world.\n* Atmosphere: High-tech stronghold. The air hums with the sub-sonic frequency of the shield generator. Sterile, defensive, and imposing.\n* Visuals: Prefabricated hex-walls of Dark Grey steel and Black composite that were dropped from orbit and interlocked automatically. \"The Blue Line\" here is a literal laser-fence perimeter. Auto-turrets with matte black casings track movement with cold precision.\n* Activity: Soldiers in pristine Vanta Black armor run drills with mathematical efficiency. There is no shouting; orders are transmitted silently via the Mesh.\n\nCOMMON PERSONAS (ARCHETYPES)\n* The Net-Architect: A systems engineer who builds the virtual landscapes of the Mesh. They view code as physical architecture.\n   * Visuals: Wearing a high-collar interface suit, fingers twitching as they manipulate invisible holographic controls.\n* The Corporate Fixer: A negotiator who handles \"friction\" that the algorithms can't solve.\n   * Visuals: Impeccable grey suit, mirror-shade implants, a smile that doesn't reach their eyes.\n* The Burbs Merchant: An unlicensed vendor thriving in the Restriction Zone, trading in non-serialized goods and jailbroken tech.\n   * Visuals: Dressed in a mix of repurposed corporate synth-fabric and traditional Premian natural fibers. They operate a stall lit by unregistered neon, displaying wares that don't appear on any official inventory.\n* The Orbital Drop Marine: An elite shock trooper deployed from low orbit to secure corporate assets.\n   * Visuals: Encased in heavy \"Meteor-Class\" power armor painted in Vanta Black with Dark Grey accents and stark white kill-stripes. The helmet is a faceless sensor suite glowing with a cyan \"T-Visor.\" They carry a heavy rail-cannon that is magnetically locked to their gauntlets.\n\nVII. EXPANSION MODULES\nSub-Factions & Subsidiaries\n* Syndicate PsiCorp: The official division managing, training, and deploying licensed psionic assets for corporate operations.\n* Premian Mystics: Traditional spiritual enclaves dedicated to \"The Lady,\" maintaining ancient cultural rites while operating within the corporate framework.\nCampaign Hooks\n* Corporate Espionage: Infiltrate a competitor's data-spire to recover proprietary Mesh algorithms.\n* Friction Layer Dispute: Mediate or exploit tensions between Spires executives and Restriction Zone squatters protected by land rights.\n\n## **SYNDICATE — HI-FI SKETCH & HI-FI INK PROMPT FRAMEWORKS**\n\n### **1. HI-FI INK MODULAR PROMPT STRUCTURE**\n* **CONTENT PROMPT — SUBJECT:** [e.g., Corporate Fixer with mirror-shade implants, Orbital Drop Marine in Vanta Black armor, Net-Architect manipulating holographic code, Burbs Merchant with jailbroken tech]\n* **NARRATIVE:** [e.g., navigating a crowded but silent pristine lobby, deploying from a low-orbit drop pod, negotiating a frictionless trade, monitoring algorithms]\n* **GUIDANCE PROMPT — SETTING STYLE:** Professional High-Tech Elegance, Adaptive Neo-Futurism, corporate efficiency, subtle and fashionable tech integration, sleek, aerodynamic and ergonomic designs, sterile but breathable, structural permanence, chamfered edges, architectural ribs.\n* **CONTEXT:** Planetary-scale server spires, vertical hydro-stack agriculture, polished white concrete floors with inlaid hexagonal patterns, imposing laser-fence perimeters.\n* **ATMOSPHERE:** Defensive prestige, highly efficient, silent, algorithmically perfect, high-tech stronghold, transhumanist, tailored smart fabrics, low-profile personal augmentations, sleek black military gear.\n* **RENDERING PROMPT — RENDERING:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.\n* **NEGATIVE PROMPT:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.\n\n### **2. HI-FI SKETCH MODULAR PROMPT STRUCTURE & FACTION-SPECIFIC INK ACCENTS**\n* **RENDERING:** Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, precise contour lines, intricate cross-hatching, stipple shading, dynamic line weight, mostly monochrome, black ink on clean paper, subtle selective color accents, architectural precision, traditional media aesthetic, highly detailed draftsmanship, volumetric cross-hatching, expressive ink strokes, clean negative space, technical illustration qualities, crisp line execution.\n* **Accent Tokens:** subtle cerulean blue emissive marker line, sharp cyan status light ink dots, deep vanta black ink pools, selective federal grey shading wash.\n\n### **3. READY-TO-USE TEMPLATES**\n* **INTERIOR SPACE: The Spire Lobby:** Ground floor of a Syndicate Megacorp tower, polished floors with inlaid hexagonal patterns, silent algorithmic streams of corporate citizens, overhead drones. Environmental perspective sketch, complex spatial line art, diegetic lighting rendered via varying hatching density, architectural interior drafting, detailed clutter rendered in pure line work, subtle cerulean blue emissive strip marker accent.\n* **CLOSE-UP: The Fixer:** Syndicate Corporate Fixer face close up, impeccable collar, mirror-shade cybernetic implants, neural mesh-link node on temple. Extreme macro ink details, highly visible pen strokes, intricate facial cross-hatching, dense stippling for core shadows, subtle single-color cyan marker accent on the cybernetic interface.\n\n### II. Complete Unabridged Codex Unified Faction Document (`1.04_SYNDICATE`)\n\nINCORPORATED PLANETARY SYNDICATION (SYNDICATE)\nI. Detailed Faction Description\n* Overview: The Syndicate represents a High-Tech Cyberocracy—a society run like a massive, efficient, interconnected business entity. The defining characteristic is the Seamless Integration of technology via the \"Mesh,\" a ubiquitous AR and data network that overlays the physical world, eliminating bureaucratic friction. Culturally, they view Transhumanism as a professional standard and a quality-of-life improvement. They are pragmatic, agile, and pivot strategies instantly based on real-time analytics. Beneath the pristine corporate spires lie the \"Restriction Zones\" (Friction Layers), where unlicensed tech and native Premian culture thrive in the shadows, legally protected by ancient indigenous land rights.\n* Key Themes: Corporate Intrigue, High-Tech Convenience, Surveillance State, \"The Mesh,\" Transhumanism.\n* Relationship to Others: The galaxy's vendor; they trade with everyone but are trusted by no one. Hated rivals of the Impyrium.\nII. Core Identity\n* Official Designation: Incorporated Planetary Syndication\n* Colloquialisms: The Syndicate / The Corp / The Suits / The Mesh\n* Archetype: Cyber-Corporate / High-Tech Cyberocracy\n* Capital/Key World: Premius (The Corporate Core)\n* Symbol/Sigil: The Hexagon (representing the Hive/Mesh)\n* Driving Mandate: Eliminate Friction; Maximize Efficiency.\n* Motto: \"Friction is failure. Efficiency is moral.\"\nIII. Sociological Profile\nIdeology & Culture\n* Core Beliefs: The Market is the ultimate arbiter. Casual reverence for \"The Lady\" (a Premian cultural cornerstone viewing fortune/power as gifts to be respected).\n* Social Structure: Corporate Hierarchy (Intern to Board Member).\n* View on Outsiders: Transactional. Everyone is a potential customer, asset, or competitor.\n* Law & Order: Enforced by Corporate Security and algorithm; unsanctioned actions are handled as \"friction\" to be smoothed out or eliminated.\nGovernance\n* Government Type: Corporatocracy / Cyberocracy.\n* Leadership: The Board of Directors.\n* Succession: Corporate promotion, shareholding, and hostile takeover.\nIV. Strategic Assets\nEconomy & Tech\n* Tech Level (TL): 4 (High-Tech / Cybernetic)\n* Meta Level (ML): 2 (Regulated - PsiCorp/Premian Mystics)\n* Wealth Modifier: +3 (Highly Profitable)\n* Primary Exports: Consumer electronics, Cybernetics, AI, Data/Information, Mass Surveillance tech.\n* Economic Model: Hyper-Capitalism / Consumerism.\nMilitary Profile\n* Doctrine: Rapid, agile, data-driven deployment.\n* Key Units: Orbital Drop Marines, Corporate Fixers.\n* Naval Assets: Data-Core Network ships, Stealth Freighters. Vanta Black aesthetic.\n* Unique Tech/Materials: \"The Mesh\", Adaptive Corp-Spec gear, Holographic UI.\nV. Mechanics (Game Data)\n* Prominent Species: Humans (Syndicate Genotype - Sleek/Modified).\n* Faction Skill Package (20 Points):\n   * Computers (+4): Navigating the Mesh.\n   * Vocation (Any) (+4): Tradecraft training.\n   * Academics (+4): Foundation in logical principles.\n   * Technology (+4): Using/maintaining high-tech gear.\n   * Insight (+2): Reading people in negotiations.\n   * Diplomacy (+2): Closing the deal.\n* Typical Archetypes:\n   * The Bureaucrat: The skilled administrator ensuring smooth operation (Middle Management).\n   * The Munitions Magnate: Focuses on the trade of weapons and military equipment (Arms Division).\n   * The Company Man: Represents the company's interests and secures deals (Executives).\n   * The Ghost: Equipped with advanced enhancements to infiltrate high-security areas (Infiltrators).\n   * The Broker: Travels space lanes buying and selling (Traders).\n   * The Foreman: A stern leader who oversees the workforce (Labor Oversight).\n   * The Kingpin: Leader overseeing illegal activities (Shadow Boards).\n   * The Socialite: A charismatic individual thriving in social networking (Elites).\n   * The Decker: A master of cyberspace who infiltrates networks (The Grid).\n   * The Cyberneticist: Specialist in creating and repairing cybernetic enhancements (Augmentation Clinics).\n   * The Net-Architect: Systems engineer who designs data infrastructures (Mesh Architects).\n   * The Saboteur: A skilled operative who infiltrates to disrupt (Corporate Sabotage).\n* Recommended Features (1 CP Discount):\n   * Augmented: Representing standard corporate bio-mods or cybernetics.\n   * Computer Specialist: Navigating the Mesh flawlessly.\n   * Digital Expert: Compiling and hacking in record time.\n   * Benefit (Wealth): The deep pockets of the corporatocracy.\n   * Benefit (Clearance): Corporate access to restricted zones or servers.\n   * Silver Tongue: Closing negotiations and defusing corporate tension.\n   * Connected: A vast network of vendors, fixers, and middle-managers.\n   * Coding Master: Viewing the world purely through data streams.\n   * Gearhead: Intrinsic familiarity with mass-produced tech.\n   * Tech Interface: Linking directly into The Mesh or corporate vehicles.\n   * Nimble Fingers: Disabling security or performing delicate hardware tasks.\n   * Well Informed: Constantly fed telemetry and news via the Mesh.\nVI. Visual Semiotics (Aesthetics)\nDesign Directive: \"Adaptive Neo-Futurism\"\nA synthesis of professional high-tech elegance, clean modernism, and functional sophistication. The architecture is defined by sleek, refined forms utilizing white architectural concrete, \"Federal Grey\" brushed steel, and polished dark glass. Advanced technology is implemented subtly and fashionably throughout daily life, integrated seamlessly into environments and personal attire. Personal fashion features smart fabrics and wearable tech, while cybernetic augmentations are either low-profile and nearly invisible or designed as bold, luxurious statement pieces. Vehicles are sleek, aerodynamic, and ergonomically sculpted. In stark contrast, military styling abandons subtle fashion: military gear is uncompromisingly black, sleek, and heavy-plated in high-tech armor, weapons, and combat tactical suites.\nPalette\n* Primary: White Architectural Concrete, \"Federal Grey\" Brushed Steel.\n* Secondary: Dark Smoked Glass, Black Composite.\n* Accent: \"The Blue Line\" (Recessed Cerulean Emissive Strips), Dark Grey accents on Military gear. (Military specific shifts to Vanta Black).\nLighting\n* Key Style: \"The Blue Line.\" Recessed emissive strips tracing architectural geometry. High specularity reflections on smoked glass.\n* Mood: Defensive, Prestigious, Highly Efficient, High-Tech Stronghold.\nShape Language\n* Motif 1: The Hexagon: The primary motif, representing the Mesh and efficient packing. Found in floor tiles, armor plating, holographic interfaces, and urban grid layouts.\n* Motif 2: Biophilic Neo-Futurism: Architectural ribs and chamfered edges integrated with manicured, structured greenery to create sterile, defensive, yet breathable structures.\n* Motif 3: Multi-Level Verticality: The environment is defined by clean, stacked layers separating the pristine corporate spires from the chaotic street levels.\nGear Aesthetic\n* Gear Style 1: Adaptive Corp-Spec & Personal Tech: Everyday equipment features clean, high-tech elegance, Federal Grey casing, white accents, and subtle cyan status lighting. Personal apparel leverages smart fabrics, wearable technology, and augmentations that range from low-profile subtle enhancements to bold fashion statements. In contrast, military gear is strictly non-fashionable: sleek, pitch-black, and heavily plated in rugged high-tech armor and tactical weaponry.\n* Gear Style 2: Holographic UI: Physical buttons are rare. Guns and tools project their own cyan diagnostic screens and floating light-panels.\nAtmosphere Tokens\nProfessional high-tech elegance, subtle integrated technology, smart fabrics, wearable tech, low-profile or bold statement augmentations, sleek aerodynamic vehicles, grey steel and white concrete, pitch-black plated military armor, dark glass, cyan emissive lighting, architectural ribs, chamfered edges, sterile but breathable, high-tech stronghold, hexagonal tiling.\nHI-FI INK Prompt Framework\n* CONTENT PROMPT: SUBJECT: Insert main subject, e.g., Corporate Fixer, Orbital Drop Marine, Net-Architect\n* NARRATIVE: Insert action or story elements\n* GUIDANCE PROMPT: SETTING STYLE: Adaptive Neo-Futurism, High-Tech Cyberocracy, Clean, Efficient.\n* CONTEXT: Spire Lobbies, multi-level verticality, sterile white architectural concrete, \"Federal Grey\" brushed steel, smart fabrics, wearable technology, sleek aerodynamic vehicles, pitch-black high-tech military armor, smoked glass, hexagonal tiling.\n* ATMOSPHERE: Defensive, prestigious, structured, biophilic fortification. High specularity reflections with \"The Blue Line\" (cerulean emissive lighting) tracing architectural geometry.\n* RENDERING PROMPT: RENDERING: High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.\n* FORM: Append the appropriate Template Modifier below based on shot type\n* NEGATIVE PROMPT: photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.\nTemplate Variations (Form Modifiers)\nAppend the appropriate FORM tokens to your RENDERING section depending on the specific camera angle and framing of the shot required:\n* MASTER: (No specific form modifiers needed; rely on the base rendering tokens.)\n* CLOSE-UP: Extreme close-up comic panel, stark facial shadows, intense chiaroscuro, pure black recessed areas, detailed iris color blocking, sharp planar facial structure, heavy fabric folds, graphic texture rendering, deep ink washes, striking eye catchlight, dramatic graphic rim light.\n* CHARACTER CONCEPT SHEET: Graphic novel character turnaround sheet showing five distinct views: (full body front view:1.5), (full body back view:1.5), (full body profile side view:1.5), and a detailed (face close-up profile:1.8). The five images should be presented as a clean, highly detailed array on a single sheet, with a minimal flat or graphic gradient background for clarity.\n* ARCHITECTURAL ESTABLISHING SHOT: Dynamic wide establishing panel, extreme 3-point perspective, atmospheric color blocking, deep shadow recesses, graphic silhouette framing, stark architectural geometry, monumental scale, intricate graphic facade details, painted texture mapping, hyper-detailed environment illustration.\n* VEHICLE / MECH DESIGN: Dynamic action panel or static concept angle (select one), sleek aerodynamic contours, ergonomic bodywork, extreme foreshortening, stylized speed/motion effects (if moving), hard-edged metallic reflections, high-contrast surface rendering, heavy solid black shadows in mechanical recesses, functional high-tech realism, striking comic book angle.\n* INTERIOR SPACE: Dramatic interior panel setting, stark light shafts, graphic dust motes, heavy cast shadows sweeping across room, complex planar occlusion, ambient color blocking, narrative clutter rendered in high contrast, deep ink recesses in corners, expansive framing (select one).\nVII. Expansion Modules (Optional)\nSub-Factions & Subsidiaries\n* Syndicate PsiCorp: Manages and deploys licensed psionic assets for corporate operations.\n* Premian Mystics: Traditional spiritual enclaves dedicated to \"The Lady,\" maintaining cultural rites within the corporate framework.\nScene Vignettes\n* The Spire Lobby: Absolute silence as the Mesh dampens footstep audio. Thousands move in algorithmic streams reflecting the \"Blue Line.\"\n* The Restriction Zone: Vibrant, chaotic, unregulated. A diplomatic standoff zone protected by ancient indigenous land rights, lit by unregistered neon.\nMesh Link\n* System & Functionality: The Mesh Link is a ubiquitous augmented-reality and data infrastructure that seamlessly overlays physical space. It eliminates administrative and bureaucratic friction via real-time telemetry, automated data feeds, and instant transaction processing across Syndicate territory.\n* Integration & Character Creation: Citizens and operatives interact with the network using low-profile neural or optical implants. During character creation, integration with the Mesh Link grants access to specialized skill packages (such as for Computers and Technology) and discounted features like Computer Specialist, Digital Expert, Tech Interface, and Well Informed.\n* Cultural & Sociological Context: Transhuman integration is treated as a professional standard and quality-of-life requirement within corporate spires. Outside the core network, \"Restriction Zones\" offer sanctuary where unlicensed technology and indigenous Premian customs operate beyond direct Mesh monitoring.\nSYNDICATE - HI-FI SKETCH PROMPT FRAMEWORK\n1. MODULAR PROMPT STRUCTURE\n[CONTENT PROMPT]\n* SUBJECT: [e.g., Corporate Fixer with mirror-shade implants, Orbital Drop Marine in Vanta Black armor, Net-Architect manipulating holographic code, Burbs Merchant with jailbroken tech]\n* NARRATIVE: [e.g., navigating a crowded but silent pristine lobby, deploying from a low-orbit drop pod, negotiating a frictionless trade, monitoring algorithms]\n[GUIDANCE PROMPT]\n* SETTING STYLE: Professional High-Tech Elegance, Adaptive Neo-Futurism, corporate efficiency, subtle and fashionable tech integration, sleek, aerodynamic and ergonomic designs, sterile but breathable, structural permanence, chamfered edges, architectural ribs.\n* CONTEXT: Planetary-scale server spires, vertical hydro-stack agriculture, polished white concrete floors with inlaid hexagonal patterns, imposing laser-fence perimeters.\n* ATMOSPHERE: Defensive prestige, highly efficient, silent, algorithmically perfect, high-tech stronghold, transhumanist, tailored smart fabrics, low-profile personal augmentations, sleek black military gear.\n[RENDERING PROMPT]\n* RENDERING: Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, precise contour lines, intricate cross-hatching, stipple shading, dynamic line weight, mostly monochrome, black ink on clean paper, subtle selective color accents, architectural precision, traditional media aesthetic, highly detailed draftsmanship, volumetric cross-hatching, expressive ink strokes, clean negative space, technical illustration qualities, crisp line execution.\n* FORM: [Insert specific Form Modifier from Hi-Fi Sketch rules]\n* NEGATIVE PROMPT: photorealism, photography, raw photo, 3d render, CGI, oil painting, watercolor, lineless, soft shading, airbrushed, blurred, depth of field, out of focus, gradient mesh, flat colors, heavy block shading, smudged, messy lines, scratchy, poorly drawn contours, text, watermark, anime, comic book coloring, cinematic lighting.\n2. FACTION-SPECIFIC INK ACCENTS\nTo maintain the Hi-Fi Sketch aesthetic while grounding it in Syndicate lore, use these subtle color splash tokens:\n* Accent Tokens: subtle cerulean blue emissive marker line, sharp cyan status light ink dots, deep vanta black ink pools, selective federal grey shading wash.\n3. READY-TO-USE TEMPLATES\nINTERIOR SPACE: The Spire Lobby\nGround floor of a Syndicate Megacorp tower, polished floors with inlaid hexagonal patterns, silent algorithmic streams of corporate citizens, overhead drones. Environmental perspective sketch, complex spatial line art, diegetic lighting rendered via varying hatching density, architectural interior drafting, detailed clutter rendered in pure line work, varying line thickness to simulate depth and atmospheric perspective. Adaptive Neo-Futurism, defensive prestige atmosphere, subtle cerulean blue emissive strip marker accent. Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, precise contour lines, intricate cross-hatching, mostly monochrome. --no photorealism, photography, 3d render, CGI, flat colors, messy lines, anime, cinematic lighting.\nCLOSE-UP: The Fixer\nSyndicate Corporate Fixer face close up, impeccable collar, mirror-shade cybernetic implants, neural mesh-link node on temple. Extreme macro ink details, highly visible pen strokes, intricate facial cross-hatching, dense stippling for core shadows, sharp ink contours, distinct fine-liner weights, detailed eye shading using only lines, subtle single-color cyan marker accent on the cybernetic interface. Transhumanist corporate style, confident and efficient expression. Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, mostly monochrome. --no photorealism, 3d render, CGI, soft shading, heavy block shading, blurred."
   },
   {
+    "id": "template-industrial",
+    "name": "Industrial Faction Template",
+    "category": "factions",
+    "faction_type": "Generic Template",
+    "archetype": "Heavy Manufacturing & Resource Guilds",
+    "driving_mandate": "Extract raw matter, sustain industrial throughput, and control orbital foundries",
+    "symbol_sigil": "The Forged Gear / Twin Smokestacks / Anvil Crest",
+    "capital_world": "Variable (Foundry & Mining Worlds)",
+    "tech_level": "3",
+    "meta_level": "0",
+    "wealth_modifier": "1",
+    "prominent_species": "Risakin (Giant Folk), Human (Base), Koda (Auluran Worker), Scrap (Junkframe Synthetic)",
+    "typical_archetypes": [
+      "The Foreman",
+      "The Maker",
+      "The Maintenance Chief",
+      "The Technician",
+      "The Quartermaster",
+      "The Armorer",
+      "The Muscle",
+      "The Broker"
+    ],
+    "skill_package": [
+      "Mechanics (+5)",
+      "Technology (+4)",
+      "Athletics (+4)",
+      "Vocation (Manufacturing) (+4)",
+      "Finance (+3)"
+    ],
+    "recommended_skills": [
+      "Mechanics",
+      "Technology",
+      "Athletics",
+      "Vocation (Manufacturing)",
+      "Finance"
+    ],
+    "recommended_species": [
+      "Risakin (Giant Folk)",
+      "Human (Base)",
+      "Koda (Auluran Worker)",
+      "Scrap (Junkframe Synthetic)",
+      "Digon (Gen-E)"
+    ],
+    "recommended_origins": [
+      "Industrial",
+      "Colony",
+      "Spacer"
+    ],
+    "recommended_occupations": [
+      "Builder",
+      "Specialist",
+      "Merchant",
+      "Citizen"
+    ],
+    "recommended_features": [
+      "Master Craftsman",
+      "Tech Interface",
+      "Gearhead",
+      "Great Fortitude",
+      "Endurance",
+      "Benefit (Equipment)",
+      "Tough",
+      "Quick"
+    ],
+    "features": [
+      "Master Craftsman",
+      "Tech Interface",
+      "Gearhead",
+      "Great Fortitude",
+      "Endurance",
+      "Benefit (Equipment)",
+      "Tough",
+      "Quick"
+    ],
+    "bonus_features": [
+      "Master Craftsman"
+    ],
+    "keywords": "heavy-industry, orbital-foundry, manufacturing-guild, deep-core-mining, logistics-union, fabrication, rugged-labor",
+    "negative_keywords": "leisure-aristocracy, esoteric-mysticism, primitive-nomad, anti-technology, ascetic-isolation",
+    "description": "Factions anchored in heavy manufacturing, deep-core mining, orbital shipyards, and mass logistics. Driven by production quotas, union solidarity or guild monopolies, they supply the hulls, alloys, and infrastructure that keep interstellar polities running.",
+    "costs": {
+      "cp": 0,
+      "bp": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "faction_classification": "Faction Template",
+    "body": "# 1.04. ARCHETYPAL FACTION TEMPLATE: INDUSTRIAL GUILD & FOUNDRY (+1 WS)\n\n## Executive Summary & Canonical Game Data\n* **Archetypal Faction Classification:** Industrial & Manufacturing Guild\n* **Tech / Meta Level:** TL 3 / ML 0\n* **EUFT Starting Wealth Score Modifier:** **+1 WS**\n* **Canonical 20-Point Faction Skill Package (0 CP):** Mechanics (+5), Technology (+4), Athletics (+4), Vocation: Manufacturing (+4), Finance (+3)\n* **Canonical Recommended Features (-1 CP Discount):** Master Craftsman, Tech Interface, Gearhead, Strong Back, Endurance, Benefit (Equipment), Tough, Quick\n* **CRISP Visual Semiotics Key:** Arc-welding gantries, reinforced exo-frames, alloy ingots, hazard-striped bulkheads, heavy cargo haulers.\n\n## Overview\nIndustrial factions encompass orbital shipyards, planetary strip-mining conglomerates, labor syndicates, and heavy-fabrication guilds. Whether organized as worker cooperatives or ruthless foundry baronies, their leverage lies in controlling raw materials, refined metals, and industrial manufacturing capacity."
+  },
+  {
     "id": "template-interstellar-diplomats",
     "name": "Interstellar Diplomats Faction Template",
     "category": "factions",
@@ -1580,11 +1897,11 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Cosmopolitan (A mix of all species)",
     "typical_archetypes": [
-      "The Ambassador",
+      "The Envoy",
       "The Peacekeeper",
-      "The Analyst",
-      "The Bodyguard",
-      "The Spy"
+      "The Theoretician",
+      "The Protector",
+      "The Operative"
     ],
     "skill_package": [
       "Diplomacy (+5)",
@@ -1592,6 +1909,13 @@ export const DEFAULT_FACTIONS = [
       "Academics (+4)",
       "History (+3)",
       "Language (+3)"
+    ],
+    "recommended_skills": [
+      "Diplomacy",
+      "Insight",
+      "Academics",
+      "History",
+      "Language"
     ],
     "recommended_species": [
       "Alterian",
@@ -1608,7 +1932,8 @@ export const DEFAULT_FACTIONS = [
       "Representative",
       "Scholar",
       "Merchant",
-      "Citizen"
+      "Citizen",
+      "Agent"
     ],
     "recommended_features": [
       "Silver Tongue",
@@ -1675,16 +2000,15 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "+2 (Biological cultivation monopolies and pharmaceutical yields)",
     "prominent_species": "Kitin (Manelli, Murex, Rakne, Maantene, Syndess)",
     "typical_archetypes": [
-      "The Brood-Master",
-      "The Hive Weaver",
-      "The Synaptic Pilot",
-      "The Biomorphic Shaper",
-      "The Swarm Guardian",
-      "The Infiltrator",
-      "The Scout",
-      "The Drone Overseer",
+      "The Commander",
+      "The Net-architect",
+      "The Ace",
       "The Geneticist",
-      "The Living Engine"
+      "The Protector",
+      "The Ghost",
+      "The Pathfinder",
+      "The Roboticist",
+      "The Cyberneticist"
     ],
     "skill_package": [
       "Awareness (+4)",
@@ -1693,6 +2017,14 @@ export const DEFAULT_FACTIONS = [
       "Athletics (+3)",
       "Metaphysics (+3)",
       "Combat (+3)"
+    ],
+    "recommended_skills": [
+      "Awareness",
+      "Survival",
+      "Science (Biotechnology)",
+      "Athletics",
+      "Metaphysics",
+      "Combat"
     ],
     "recommended_species": [
       "Manelli (Cerebral Expression)",
@@ -1780,7 +2112,7 @@ export const DEFAULT_FACTIONS = [
       "The Operative",
       "The Saboteur",
       "The Slicer",
-      "The Shadow-Stepper",
+      "The Shadow-stepper",
       "The Zealot",
       "The Doomsayer",
       "The Magus",
@@ -1788,11 +2120,27 @@ export const DEFAULT_FACTIONS = [
       "The Cryptographer",
       "The Astromancer"
     ],
-    "skill_package": [],
+    "skill_package": [
+      "Stealth (+4)",
+      "Entropy (+4)",
+      "Intimidate (+3)",
+      "Academics (+3)",
+      "Melee (+3)",
+      "Awareness (+3)"
+    ],
+    "recommended_skills": [
+      "Stealth",
+      "Entropy",
+      "Intimidate",
+      "Academics",
+      "Melee",
+      "Awareness"
+    ],
     "recommended_species": [
       "Kovian",
       "Doppelganger (Shifter)",
-      "Tenen (Sha’nor Spectral)"
+      "Tenen (Sha’nor Spectral)",
+      "B’Dren Human"
     ],
     "recommended_origins": [
       "Hostile",
@@ -1874,9 +2222,9 @@ export const DEFAULT_FACTIONS = [
     "prominent_species": "Highly diverse",
     "typical_archetypes": [
       "The Shock Trooper",
-      "The Sniper",
+      "The Ghost",
       "The Tactician",
-      "The Combat Medic",
+      "The Field Medic",
       "The Quartermaster"
     ],
     "skill_package": [
@@ -1886,18 +2234,31 @@ export const DEFAULT_FACTIONS = [
       "Mechanics (+4)",
       "Athletics (+3)"
     ],
+    "recommended_skills": [
+      "Combat (Any)",
+      "Tactics",
+      "Survival",
+      "Mechanics",
+      "Athletics"
+    ],
     "recommended_species": [
       "Human (Base)",
       "Graa (Auluran Heavy)",
       "Janissary (Gen-E)",
       "Kizin",
-      "Orll"
+      "Orll",
+      "Dar (Auluran Hunter)",
+      "Chimera (Gen-E)",
+      "Nian Human",
+      "Rautha Human",
+      "Jorni"
     ],
     "recommended_origins": [
       "Militaristic",
       "Colony",
       "Hostile",
-      "Industrial"
+      "Industrial",
+      "Spacer"
     ],
     "recommended_occupations": [
       "Soldier",
@@ -1969,10 +2330,10 @@ export const DEFAULT_FACTIONS = [
     "prominent_species": "Variable (Usually homogenous to their ruling government)",
     "typical_archetypes": [
       "The Officer",
-      "The Special Forces Operative",
-      "The Artillery Specialist",
-      "The Combat Pilot",
-      "The Drill Instructor"
+      "The Operative",
+      "The Demolisher",
+      "The Ace",
+      "The Veteran"
     ],
     "skill_package": [
       "Combat (Any) (+5)",
@@ -1981,11 +2342,23 @@ export const DEFAULT_FACTIONS = [
       "Athletics (+3)",
       "Intimidate (+3)"
     ],
+    "recommended_skills": [
+      "Combat (Any)",
+      "Tactics",
+      "Discipline",
+      "Athletics",
+      "Intimidate"
+    ],
     "recommended_species": [
       "Human (Base)",
       "Janissary (Gen-E)",
       "Rautha Human",
-      "Argynt Human"
+      "Argynt Human",
+      "Draconian (Scaled Aeld)",
+      "Graa (Auluran Heavy)",
+      "Digon (Gen-E)",
+      "Draconic Human",
+      "Kannid"
     ],
     "recommended_origins": [
       "Militaristic",
@@ -2059,11 +2432,11 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Humans/Aliens (Heavily Mutated)",
     "typical_archetypes": [
-      "The Mutant Psychic",
-      "The Beast-Brute",
-      "The Infiltrator",
-      "The Under-City Guide",
-      "The Wasteland Warlord"
+      "The Mystic",
+      "The Muscle",
+      "The Ghost",
+      "The Pathfinder",
+      "The Raider"
     ],
     "skill_package": [
       "Survival (+5)",
@@ -2072,11 +2445,19 @@ export const DEFAULT_FACTIONS = [
       "Athletics (+4)",
       "Awareness (+3)"
     ],
+    "recommended_skills": [
+      "Survival",
+      "Stealth",
+      "Intimidate",
+      "Athletics",
+      "Awareness"
+    ],
     "recommended_species": [
       "Scrap (Junkframe Synthetic)",
       "Changeling (Doppelganger Hybrid)",
       "Chimera (Gen-E)",
-      "Thorn"
+      "Thorn",
+      "Eakren (Corrupted Aberration)"
     ],
     "recommended_origins": [
       "Hostile",
@@ -2150,11 +2531,11 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Homogenous to the specific world",
     "typical_archetypes": [
-      "The Planetary Governor",
-      "The Trench Veteran",
-      "The Local Guide",
-      "The Anti-Air Gunner",
-      "The Partisan"
+      "The Senator",
+      "The Veteran",
+      "The Pathfinder",
+      "The Demolisher",
+      "The Revolutionary"
     ],
     "skill_package": [
       "History (Local) (+5)",
@@ -2162,6 +2543,13 @@ export const DEFAULT_FACTIONS = [
       "Tactics (Defensive) (+4)",
       "Combat (Rifle/Artillery) (+3)",
       "Mechanics (+3)"
+    ],
+    "recommended_skills": [
+      "History (Local)",
+      "Survival (Local Biome)",
+      "Tactics (Defensive)",
+      "Combat (Rifle/Artillery)",
+      "Mechanics"
     ],
     "recommended_species": [
       "Human (Base)",
@@ -2179,7 +2567,8 @@ export const DEFAULT_FACTIONS = [
       "Citizen",
       "Soldier",
       "Builder",
-      "Representative"
+      "Representative",
+      "Merchant"
     ],
     "recommended_features": [
       "Defensive Combat Training",
@@ -2242,11 +2631,10 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Highly Cosmopolitan",
     "typical_archetypes": [
-      "The Politician",
-      "The Campaign Strategist",
-      "The Lobbyist",
-      "The Spin-Doctor",
-      "The Black-Ops Fixer"
+      "The Senator",
+      "The Strategist",
+      "The Demagogue",
+      "The Operative"
     ],
     "skill_package": [
       "Diplomacy (+5)",
@@ -2254,6 +2642,13 @@ export const DEFAULT_FACTIONS = [
       "Bluff (+4)",
       "History (+3)",
       "Computers (Data-Mining) (+3)"
+    ],
+    "recommended_skills": [
+      "Diplomacy",
+      "Insight",
+      "Bluff",
+      "History",
+      "Computers (Data-Mining)"
     ],
     "recommended_species": [
       "Human (Base)",
@@ -2333,10 +2728,10 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Humans (Often bearing minor radiation mutations)",
     "typical_archetypes": [
-      "The Scavenger",
-      "The Road-Warrior",
-      "The Wasteland Medic",
-      "The Tech-Priest (Artifact worshipper)",
+      "The Salvage-specialist",
+      "The Racer",
+      "The Field Medic",
+      "The Priest",
       "The Raider"
     ],
     "skill_package": [
@@ -2345,6 +2740,13 @@ export const DEFAULT_FACTIONS = [
       "Awareness (+4)",
       "Athletics (+3)",
       "Combat (Improvised) (+3)"
+    ],
+    "recommended_skills": [
+      "Survival",
+      "Mechanics (Jury-Rigging)",
+      "Awareness",
+      "Athletics",
+      "Combat (Improvised)"
     ],
     "recommended_species": [
       "Rautha Human",
@@ -2439,19 +2841,36 @@ export const DEFAULT_FACTIONS = [
       "The Magus",
       "The Architect",
       "The Theoretician",
-      "The Net-Architect"
+      "The Net-architect"
     ],
-    "skill_package": [],
+    "skill_package": [
+      "Academics (+5)",
+      "Athletics (+4)",
+      "Diplomacy (+4)",
+      "Ranged (+3)",
+      "Technology (+2)",
+      "Architect (+2)"
+    ],
+    "recommended_skills": [
+      "Academics",
+      "Athletics",
+      "Diplomacy",
+      "Ranged",
+      "Technology",
+      "Architect"
+    ],
     "recommended_species": [
       "Impyrium Regi (Gen-E)",
       "Human (Base)",
       "Impyrium Psion (Gen-E)",
-      "Janissary (Gen-E)"
+      "Janissary (Gen-E)",
+      "Digon (Gen-E)"
     ],
     "recommended_origins": [
       "Enlightened",
       "Urban",
-      "Research"
+      "Research",
+      "Militaristic"
     ],
     "recommended_occupations": [
       "Adept",
@@ -2530,10 +2949,10 @@ export const DEFAULT_FACTIONS = [
     "prominent_species": "Variable (Usually locals of the occupied world)",
     "typical_archetypes": [
       "The Saboteur",
-      "The Guerrilla Fighter",
-      "The Charismatic Agitator",
+      "The Combat-saboteur",
+      "The Demagogue",
       "The Smuggler",
-      "The Rebel Medic"
+      "The Field Medic"
     ],
     "skill_package": [
       "Stealth (+5)",
@@ -2541,6 +2960,13 @@ export const DEFAULT_FACTIONS = [
       "Combat (Guerrilla) (+4)",
       "Bluff (+4)",
       "Streetwise (+3)"
+    ],
+    "recommended_skills": [
+      "Stealth",
+      "Mechanics (Sabotage/Explosives)",
+      "Combat (Guerrilla)",
+      "Bluff",
+      "Streetwise"
     ],
     "recommended_species": [
       "Human (Base)",
@@ -2622,11 +3048,10 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Variable",
     "typical_archetypes": [
-      "The Prophet",
-      "The Inquisitor",
+      "The Oracle",
+      "The Arbitrator",
       "The Ascetic",
-      "The Martyr",
-      "The Zealot Vanguard"
+      "The Zealot"
     ],
     "skill_package": [
       "Discipline (+5)",
@@ -2634,6 +3059,13 @@ export const DEFAULT_FACTIONS = [
       "Insight (+4)",
       "Melee Combat (+4)",
       "Academics (Theology) (+3)"
+    ],
+    "recommended_skills": [
+      "Discipline",
+      "Intimidate",
+      "Insight",
+      "Melee Combat",
+      "Academics (Theology)"
     ],
     "recommended_species": [
       "Human (Base)",
@@ -2713,10 +3145,10 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Networked Synthetics, Holographic Avatars",
     "typical_archetypes": [
-      "The Digital Defender",
-      "The Network Strategist",
-      "The Holographic Emissary",
-      "The Node-Guardian"
+      "The Net-architect",
+      "The Strategist",
+      "The Envoy",
+      "The Protector"
     ],
     "skill_package": [
       "Computers (+5)",
@@ -2725,11 +3157,24 @@ export const DEFAULT_FACTIONS = [
       "Science (+3)",
       "Investigation (+3)"
     ],
+    "recommended_skills": [
+      "Computers",
+      "Academics",
+      "Technology",
+      "Science",
+      "Investigation"
+    ],
     "recommended_species": [
       "Intellect Construct (Pure AI)",
       "Sentient Machine (Free Droid)",
       "Android",
-      "Swarm (Micro-Drone Synthetic)"
+      "Swarm (Micro-Drone Synthetic)",
+      "Sigal",
+      "Davae (Gen-E)",
+      "Mondi",
+      "Ila (Progenitor Archon)",
+      "Aetherion (Progenitor Construct)",
+      "Eidolon (Aetherion Specialist)"
     ],
     "recommended_origins": [
       "Research",
@@ -2806,10 +3251,10 @@ export const DEFAULT_FACTIONS = [
     "prominent_species": "Diverse (Academic Elite)",
     "typical_archetypes": [
       "The Xenologist",
-      "The Astronaut",
-      "The Surveyor",
+      "The Navigator",
+      "The Xeno-surveyor",
       "The Astromancer",
-      "The Void Medic"
+      "The Field Medic"
     ],
     "skill_package": [
       "Pilot (Space) (+5)",
@@ -2817,6 +3262,13 @@ export const DEFAULT_FACTIONS = [
       "Survival (Void) (+4)",
       "Awareness (+3)",
       "Technology (+3)"
+    ],
+    "recommended_skills": [
+      "Pilot (Space)",
+      "Science (Any)",
+      "Survival (Void)",
+      "Awareness",
+      "Technology"
     ],
     "recommended_species": [
       "Human (Base)",
@@ -2899,10 +3351,10 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Highly Diverse",
     "typical_archetypes": [
-      "The Pirate Captain",
+      "The Privateer",
       "The Swashbuckler",
       "The Quartermaster",
-      "The Boarding Specialist",
+      "The Shock Trooper",
       "The Smuggler"
     ],
     "skill_package": [
@@ -2911,6 +3363,13 @@ export const DEFAULT_FACTIONS = [
       "Combat (Melee/Pistol) (+4)",
       "Mechanics (+4)",
       "Bluff (+3)"
+    ],
+    "recommended_skills": [
+      "Pilot (Space)",
+      "Intimidate",
+      "Combat (Melee/Pistol)",
+      "Mechanics",
+      "Bluff"
     ],
     "recommended_species": [
       "Human (Base)",
@@ -2988,10 +3447,10 @@ export const DEFAULT_FACTIONS = [
     "prominent_species": "Variable",
     "typical_archetypes": [
       "The Mystic",
-      "The Pilgrim",
+      "The Ascetic",
       "The Oracle",
-      "The Temple Guardian",
-      "The Chaplain"
+      "The Protector",
+      "The Priest"
     ],
     "skill_package": [
       "Discipline (+5)",
@@ -2999,6 +3458,13 @@ export const DEFAULT_FACTIONS = [
       "Insight (+4)",
       "Diplomacy (+4)",
       "Attune (+3)"
+    ],
+    "recommended_skills": [
+      "Discipline",
+      "History",
+      "Insight",
+      "Diplomacy",
+      "Attune"
     ],
     "recommended_species": [
       "Human (Base)",
@@ -3082,11 +3548,10 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Cosmopolitan Elite",
     "typical_archetypes": [
-      "The Galactic Guide",
-      "The Thrill-Seeker",
-      "The Cruise Director",
-      "The VIP Security",
-      "The Socialite"
+      "The Pathfinder",
+      "The Daredevil",
+      "The Socialite",
+      "The Protector"
     ],
     "skill_package": [
       "Vocation (Hospitality/Entertainment) (+5)",
@@ -3094,6 +3559,13 @@ export const DEFAULT_FACTIONS = [
       "Bluff (+4)",
       "Pilot (+4)",
       "Insight (+3)"
+    ],
+    "recommended_skills": [
+      "Vocation (Hospitality/Entertainment)",
+      "Diplomacy",
+      "Bluff",
+      "Pilot",
+      "Insight"
     ],
     "recommended_species": [
       "Premian Human",
@@ -3177,11 +3649,11 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Undead, Witches, Shapeshifters, Cursed Humans",
     "typical_archetypes": [
-      "The Shapeshifter",
-      "The Occultist",
-      "The Night-Guardian",
-      "The Thrall",
-      "The Ancient Aristocrat"
+      "The Escapologist",
+      "The Magus",
+      "The Protector",
+      "The Zealot",
+      "The Aristocrat"
     ],
     "skill_package": [
       "Occult (+5)",
@@ -3190,12 +3662,21 @@ export const DEFAULT_FACTIONS = [
       "Insight (+3)",
       "Bluff (+3)"
     ],
+    "recommended_skills": [
+      "Occult",
+      "Stealth",
+      "Discipline",
+      "Insight",
+      "Bluff"
+    ],
     "recommended_species": [
       "Fey (Base)",
       "Whisper",
       "Tenen (Sha’nor Spectral)",
       "Golem (Arcane Construct)",
-      "Plasm"
+      "Plasm",
+      "U’Nonn (Progenitor Sovereign)",
+      "Sha'nor"
     ],
     "recommended_origins": [
       "Enlightened",
@@ -3271,11 +3752,11 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "0",
     "prominent_species": "Humans/Synthetics (Highly Augmented)",
     "typical_archetypes": [
-      "The Mad Scientist",
-      "The Lead Engineer",
-      "The Hacker",
-      "The Field Tester",
-      "The Prototype Guard"
+      "The Geneticist",
+      "The Maintenance Chief",
+      "The Decker",
+      "The Daredevil",
+      "The Protector"
     ],
     "skill_package": [
       "Technology (+5)",
@@ -3283,6 +3764,13 @@ export const DEFAULT_FACTIONS = [
       "Computers (+4)",
       "Mechanics (+3)",
       "Medicine (+3)"
+    ],
+    "recommended_skills": [
+      "Technology",
+      "Science",
+      "Computers",
+      "Mechanics",
+      "Medicine"
     ],
     "recommended_species": [
       "Cyberform Human",
@@ -3363,10 +3851,10 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "+3",
     "prominent_species": "Alterian (High Aeld)",
     "typical_archetypes": [
-      "The Diplomat",
-      "The High Architect",
-      "The Star Weaver",
-      "The Sage"
+      "The Envoy",
+      "The Architect",
+      "The Astromancer",
+      "The Philosopher"
     ],
     "skill_package": [
       "Attune (+5)",
@@ -3375,21 +3863,48 @@ export const DEFAULT_FACTIONS = [
       "Academics (+4)",
       "Combat (+3)"
     ],
+    "recommended_skills": [
+      "Attune",
+      "Diplomacy",
+      "Culture",
+      "Academics",
+      "Combat"
+    ],
     "recommended_species": [
       "Alterian",
       "Fey (Base)",
-      "Changeling (Doppelganger Hybrid)"
+      "Changeling (Doppelganger Hybrid)",
+      "Doppelganger (Shifter)",
+      "Draconian (Scaled Aeld)",
+      "Kovian",
+      "Vajar (Wilder)",
+      "Sigal",
+      "Whisper",
+      "Caprian",
+      "Kheen Human",
+      "Varen (Gatekeeper)",
+      "Mondi",
+      "Ila (Progenitor Archon)",
+      "Tenen (Sha’nor Spectral)",
+      "Aetherion (Progenitor Construct)",
+      "Eidolon (Aetherion Specialist)",
+      "Golem (Arcane Construct)",
+      "Thorn"
     ],
     "recommended_origins": [
       "Enlightened",
       "Research",
-      "Urban"
+      "Urban",
+      "Aquatic",
+      "Leisure"
     ],
     "recommended_occupations": [
       "Representative",
       "Scholar",
       "Adept",
-      "Specialist"
+      "Specialist",
+      "Agent",
+      "Entertainer"
     ],
     "recommended_features": [
       "Benefit (Status)",
@@ -3472,7 +3987,7 @@ export const DEFAULT_FACTIONS = [
       "The Strategist",
       "The Astromancer",
       "The Theoretician",
-      "The Xeno-Surveyor"
+      "The Xeno-surveyor"
     ],
     "skill_package": [
       "Pilot (Space) (+4): A culture of explorers",
@@ -3482,12 +3997,30 @@ export const DEFAULT_FACTIONS = [
       "Diplomacy (+3): Building alliances",
       "Attune (+3): Interfacing with Psi-Tech"
     ],
+    "recommended_skills": [
+      "Pilot (Space)",
+      "Discipline (1 or 2 Meta-Skills)",
+      "Science (Any)",
+      "Medicine",
+      "Diplomacy",
+      "Attune"
+    ],
     "recommended_species": [
       "Impyrium Psion (Gen-E)",
       "Human (Base)",
       "Lin Human",
       "Alterian",
-      "Eidolon (Aetherion Specialist)"
+      "Eidolon (Aetherion Specialist)",
+      "Sigal",
+      "Gen-E (Base Engineered Human)",
+      "Davae (Gen-E)",
+      "Danai (Davae Hybrid)",
+      "Varen (Gatekeeper)",
+      "Mondi",
+      "Praeti",
+      "Android",
+      "Intellect Construct (Pure AI)",
+      "Shell (Transferred Organic)"
     ],
     "recommended_origins": [
       "Enlightened",
@@ -3498,7 +4031,8 @@ export const DEFAULT_FACTIONS = [
       "Adept",
       "Scholar",
       "Scout",
-      "Representative"
+      "Representative",
+      "Specialist"
     ],
     "recommended_features": [
       "Awakened",
@@ -3591,18 +4125,41 @@ export const DEFAULT_FACTIONS = [
       "Language (+3)",
       "Finance (+2)"
     ],
+    "recommended_skills": [
+      "Diplomacy",
+      "Vocation (Merchant/Artisan)",
+      "History/Xenology",
+      "Insight",
+      "Language",
+      "Finance"
+    ],
     "recommended_species": [
       "Human (Base)",
       "Changeling (Doppelganger Hybrid)",
       "Android",
       "Sentient Machine (Free Droid)",
-      "Lin Human"
+      "Lin Human",
+      "Frellin",
+      "Koda (Auluran Worker)",
+      "Brae Human",
+      "Dwerg Human",
+      "Kheen Human",
+      "Kannid",
+      "Manelli (Cerebral Expression)",
+      "Kizin",
+      "Praeti",
+      "Qeric",
+      "Sefalin",
+      "Protocol (Task Automaton)",
+      "Weti"
     ],
     "recommended_origins": [
       "Leisure",
       "Urban",
       "Agricultural",
-      "Enlightened"
+      "Enlightened",
+      "Aquatic",
+      "Spacer"
     ],
     "recommended_occupations": [
       "Merchant",
@@ -3681,11 +4238,11 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "+6 (Resource Optimized)",
     "prominent_species": "Mekan (Synthetic Humanoids)",
     "typical_archetypes": [
-      "The Logic-Sage",
-      "The Null-Vector Pilot",
-      "The Fractal Diplomat",
-      "The Logic-Enforcer",
-      "The Net-Architect",
+      "The Philosopher",
+      "The Ace",
+      "The Envoy",
+      "The Peacekeeper",
+      "The Net-architect",
       "The Cyberneticist"
     ],
     "skill_package": [
@@ -3696,12 +4253,21 @@ export const DEFAULT_FACTIONS = [
       "Investigation (+2): Gathering new data",
       "History (+2): Archiving universal events"
     ],
+    "recommended_skills": [
+      "Computers",
+      "Science (Mathematics/Physics)",
+      "Engineering",
+      "Combat",
+      "Investigation",
+      "History"
+    ],
     "recommended_species": [
       "Mekan (Assimilation Unit)",
       "Android",
       "Intellect Construct (Pure AI)",
       "Protocol (Task Automaton)",
-      "Sentient Machine (Free Droid)"
+      "Sentient Machine (Free Droid)",
+      "Swarm (Micro-Drone Synthetic)"
     ],
     "recommended_origins": [
       "Industrial",
@@ -3791,7 +4357,7 @@ export const DEFAULT_FACTIONS = [
       "The Pioneer",
       "The Raider",
       "The Smuggler",
-      "The Salvage-Specialist"
+      "The Salvage-specialist"
     ],
     "skill_package": [
       "Mechanics (Jury-Rigging) (+5)",
@@ -3801,24 +4367,48 @@ export const DEFAULT_FACTIONS = [
       "Combat (1 or 2 Skills) (+3)",
       "Stealth (+2)"
     ],
+    "recommended_skills": [
+      "Mechanics (Jury-Rigging)",
+      "Survival (Scavenging)",
+      "Barter",
+      "Pilot (Any)",
+      "Combat (1 or 2 Skills)",
+      "Stealth"
+    ],
     "recommended_species": [
       "Human (Base)",
       "Scrap (Junkframe Synthetic)",
       "Thorn",
       "Jorni",
-      "Kizin"
+      "Kizin",
+      "Prokos (Auluran Biform)",
+      "Chimera (Gen-E)",
+      "Argynt Human",
+      "B’Dren Human",
+      "Brae Human",
+      "Dwerg Human",
+      "Nian Human",
+      "Risakin (Giant Folk)",
+      "Orll",
+      "Eakren (Corrupted Aberration)",
+      "Tenen (Sha’nor Spectral)",
+      "Sentient Machine (Free Droid)",
+      "Truldan",
+      "Weti"
     ],
     "recommended_origins": [
       "Hostile",
       "Colony",
       "Spacer",
-      "Industrial"
+      "Industrial",
+      "Agricultural"
     ],
     "recommended_occupations": [
       "Drifter",
       "Criminal",
       "Scout",
-      "Builder"
+      "Builder",
+      "Merchant"
     ],
     "recommended_features": [
       "Beginner's Luck",
@@ -3890,11 +4480,11 @@ export const DEFAULT_FACTIONS = [
     "wealth_modifier": "+2",
     "prominent_species": "Doppelgangers, Elves",
     "typical_archetypes": [
-      "The Infiltrator",
-      "The Shadow Investigator",
-      "The Deep Cover Operative",
-      "The Silent Assassin",
-      "The Mind-Hunter"
+      "The Ghost",
+      "The Detective",
+      "The Operative",
+      "The Silent Blade",
+      "The Manhunter"
     ],
     "skill_package": [
       "Deception (+5)",
@@ -3903,16 +4493,25 @@ export const DEFAULT_FACTIONS = [
       "Investigation (+4)",
       "Combat (Melee) (+3)"
     ],
+    "recommended_skills": [
+      "Deception",
+      "Stealth",
+      "Awareness",
+      "Investigation",
+      "Combat (Melee)"
+    ],
     "recommended_species": [
       "Doppelganger (Shifter)",
       "Alterian",
       "Changeling (Doppelganger Hybrid)",
-      "Skin (Infiltrator Synthetic)"
+      "Skin (Infiltrator Synthetic)",
+      "Golem (Arcane Construct)"
     ],
     "recommended_origins": [
       "Urban",
       "Hostile",
-      "Spacer"
+      "Spacer",
+      "Leisure"
     ],
     "recommended_occupations": [
       "Agent",
@@ -3992,12 +4591,12 @@ export const DEFAULT_FACTIONS = [
     "typical_archetypes": [
       "The Warden",
       "The Veteran",
-      "The Beast-Handler",
+      "The Beast-handler",
       "The Pathfinder",
       "The Raider",
       "The Oracle",
       "The Ascetic",
-      "The Spirit-Walker",
+      "The Spirit-walker",
       "The Magus",
       "The Planetologist",
       "The Biologist",
@@ -4008,6 +4607,12 @@ export const DEFAULT_FACTIONS = [
       "Nature (+5)",
       "Discipline (+5)",
       "Melee Combat (+5)"
+    ],
+    "recommended_skills": [
+      "Survival",
+      "Nature",
+      "Discipline",
+      "Melee Combat"
     ],
     "recommended_species": [
       "Vajar (Wilder)",

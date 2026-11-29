@@ -2,9 +2,9 @@
 id: myomeric-tendril-grafts
 name: Myomeric Tendril Grafts
 category: augmentations
-type: Bioware (Graft)
+type: aug_type-bioware
 subcategory: 'Biological: Bio-Weapons & Offense'
-location: Torso (Back/Shoulders)
+location: loc-torso
 tech_level: 4
 meta_level: 0
 craft_dc: 20
@@ -30,6 +30,10 @@ mechanic: >-
   on Grapple checks). 15 Nodes, TL 4, CR 20 (2,560 Cr).
 keywords: 'myomeric tendril grafts, augmentation, bioware (graft), tl-4'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Torso (Back/Shoulders)
+body_location: loc-torso
+augmentation_type_detail: Bioware (Graft)
+augmentation_type: aug_type-bioware
 ---
 Category: **Biological: Bio-Weapons & Offense**
 

@@ -39,7 +39,7 @@ armor_class: Mediumweight
 armor_type: Medium Armor
 mobility_penalty: 0
 body_locations:
-  - Head
+  - loc-head
 craft_dc: 12
 design_dc: 12
 cost: 279

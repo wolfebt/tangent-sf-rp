@@ -1,20 +1,23 @@
 ---
 id: sensory-night-vision
-name: "Night Vision"
+name: Night Vision
 category: features
 feature_category: Special
 cost_cp: 3
 cost_bp: 3
 is_ranked: false
 is_multiple: false
-prerequisites: "None"
-description: "Your character can see in the dark, giving them an advantage in low-light and pitch-black conditions."
+prerequisites: None
+description: >-
+  Your character can see in the dark, giving them an advantage in low-light and
+  pitch-black conditions.
 costs:
   cp: 3
   bp: 3
 modifiers: []
+keywords: 'night-vision, low-light-optics, nocturnal, shadow-stalker, dark-adapted'
+negative_keywords: 'sun-blinded, daylight-dependent, flare-vulnerable'
 ---
-
 # Night Vision
 
 **Category**: Sensory Features  

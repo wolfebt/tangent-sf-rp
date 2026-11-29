@@ -3,7 +3,7 @@ id: species-human-premian
 name: Premian Human
 title: Premian Human (Merchant Folk)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -19,10 +19,10 @@ bonus_attribute_points: 1
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Commerce
-  - Persuasion
+  - Business
+  - Diplomacy
   - Streetwise
-  - Law
+  - Academics
   - Insight
 inherent_features: []
 bonus_features: 0
@@ -116,11 +116,18 @@ description: >-
 traits: &ref_0 []
 species_traits: *ref_0
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - Corporate Faction Template
+  - Coalition of Independent Worlds
+  - Criminal Faction Template
+  - Planetary Faction Template
+  - Political Faction Template
+  - Rebel Faction Template
+  - Space Tourism Faction Template
 recommended_origins:
   - Urban
   - Leisure
+  - Colony
 recommended_occupations:
   - Merchant
   - Representative
@@ -136,7 +143,6 @@ recommended_traits:
   - trait-longevity
   - trait-resistant
 ---
-
 # **1.03.Humans.Premian — Premian (Syndicate High-Standard Humans)**
 
 ## **Mechanical Summary Matrix**

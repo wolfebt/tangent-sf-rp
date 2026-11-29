@@ -7,7 +7,7 @@ classification: Ranged (Ballistic)
 wielding: One-Handed
 size: Tiny
 damage: Stun (2d10)
-damage_type: Sonic
+damage_type: damage-energy-sonic
 range: 20ft (Thrown) / 100ft (Launched)
 ammo: '1'
 ammunition: '1'
@@ -43,7 +43,7 @@ description: Non-lethal flash-concussion grenade dealing 2d10 Stun across a 20ft
 mechanic: >-
   Damage: Stun (2d10) (Sonic) | Range: 20ft (Thrown) / 100ft (Launched) | Ammo:
   1 | Special: 20ft Blast, Non-Lethal | Craft DC: 10 (160 Cr)
-keywords: 'grenade, concussion, weapon, grenade, sonic, tl-2'
+keywords: 'grenade, concussion, weapon, sonic, tl-2'
 negative_keywords: 'unarmed, grapple'
 ---
 Non-lethal flash-concussion grenade dealing 2d10 Stun across a 20ft blast.

@@ -15,9 +15,9 @@ recommended_origins:
   - Research
   - Urban
 recommended_factions:
-  - Alterian Enclave (Sages)
-  - Mekan (Code Adherents)
-  - Ascendancy
+  - The Alterian Enclave
+  - The Mekan Collective
+  - The Ascendancy
 essential_skills:
   - Academics
   - Insight
@@ -46,8 +46,19 @@ modifiers: []
 keywords: 'philosopher, visionary, idealist, leadership, charisma, support, lore'
 negative_keywords: 'mindless-brute, reckless, illiterate, anti-social, mute'
 cp_chassis: 80
+faction_subdivisions:
+  - Alterian Enclave (Sages)
+  - Mekan (Code Adherents)
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Android
+  - Cyberform Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Philosopher
 
 

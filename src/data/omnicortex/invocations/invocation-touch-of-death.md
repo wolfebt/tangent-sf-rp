@@ -29,8 +29,11 @@ keywords: >-
   touch of death, lethal necrosis, death touch, instant cellular collapse,
   necrotic execution, marrow death, black touch
 negative_keywords: 'touch of life, healing warmth, vital spark, defibrillation'
+discipline_ids:
+  - metafocus-entropy
+area: area-single-target
+range: range-self-touch
 ---
-
 # TOUCH OF DEATH Invocation
 
 ## Description & Ritual Details

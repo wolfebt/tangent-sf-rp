@@ -33,6 +33,7 @@ import {
   checkAugmentationStageCompatibility
 } from '../../../engines/tangentComplexEngines';
 import { getEnrichedAugmentationData } from '../../../data/augmentationsData';
+import { resolveAugmentationTypeDisplayName, resolveBodyLocationShortName } from '../../../utils/omnicortexDisplayResolvers';
 import FolioTooltip from '../shared/FolioTooltip';
 
 // Lazy Loaded Augmentation Diagnostics Modal
@@ -141,8 +142,10 @@ export const AugmentationsManager = ({
       const q = searchQuery.toLowerCase();
       const name = (aug.name || aug.title || '').toLowerCase();
       const desc = (aug.description || aug.summary || '').toLowerCase();
-      const type = (aug.type || aug.augmentation_type || '').toLowerCase();
-      return name.includes(q) || desc.includes(q) || type.includes(q);
+      const rawType = aug.type || aug.augmentation_type || '';
+      const type = `${rawType} ${resolveAugmentationTypeDisplayName(rawType)} ${aug.augmentation_type_detail || ''}`.toLowerCase();
+      const locLabel = `${location} ${resolveBodyLocationShortName(aug.location || aug.body_location || '')}`.toLowerCase();
+      return name.includes(q) || desc.includes(q) || type.includes(q) || locLabel.includes(q);
     });
   }, [augmentationsList, activeSlotFilter, activeStageFilter, searchQuery]);
 

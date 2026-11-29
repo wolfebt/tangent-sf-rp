@@ -3,7 +3,7 @@ id: species-auluran-prokos
 name: Prokos (Auluran Biform)
 title: Prokos (Auluran Biform Shifter)
 category: species
-parent_species: "Aulurans (Cat Folk)"
+parent_species: Aulurans (Cat Folk)
 type:
   - species_type-humanoid
 size:
@@ -24,7 +24,7 @@ bonus_skill_choices:
   - Survival
   - Medicine
   - Athletics
-  - Perception
+  - Alertness
 inherent_features:
   - ability-great-fortitude
 bonus_features: 0
@@ -179,6 +179,7 @@ recommended_origins:
   - Hostile
   - Colony
   - Spacer
+  - Research
 recommended_occupations:
   - Scout
   - Drifter
@@ -195,7 +196,6 @@ recommended_traits:
   - trait-scent
   - trait-prehensile-tail
 ---
-
 # **1.03.Aulurans.Prokos — Prokos (Arctic Biform Auluran)**
 
 ## **Mechanical Summary Matrix**

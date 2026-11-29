@@ -664,3 +664,79 @@ test('EF-1 Strict OmniCortex Write Gate & sanitizeElementDocId', async () => {
   assert.equal(savedToCortex.cat, 'weaponry');
   assert.equal(adminRes.dbmSyncStatus, 'synced');
 });
+
+test('Round 3: OmniCortex normalized IDs project to human labels in ADE and consolidate back to canonical IDs without corruption', () => {
+  // 1. Armoring with canonical body_locations IDs
+  const armorRecord = {
+    id: 'armored-jacket-heavy',
+    name: 'Heavy Armored Jacket',
+    dr: 15,
+    body_locations: ['loc-torso', 'loc-left-arm', 'loc-right-arm']
+  };
+  const projArmor = projectOmnicortexRecordToAdeElement(armorRecord, 'armoring');
+  assert.equal(projArmor.fields.location, 'Torso, Left Arm, Right Arm');
+
+  const consArmor = consolidateAdeElementToCortexPayload(projArmor);
+  assert.deepEqual(consArmor.payload.body_locations, ['loc-torso', 'loc-left-arm', 'loc-right-arm']);
+
+  // 2. Augmentation with loc-head and aug_type-musculoskeletal
+  const augRecord = {
+    id: 'accelerator',
+    name: 'Neural Accelerator',
+    type: 'aug_type-musculoskeletal',
+    augmentation_type: 'aug_type-musculoskeletal',
+    location: 'loc-head',
+    body_location: 'loc-head',
+    nodes_consumed: 2
+  };
+  const projAug = projectOmnicortexRecordToAdeElement(augRecord, 'augmentations');
+  assert.equal(projAug.fields.location, 'Head');
+  assert.ok(projAug.fields.augmentationType && !projAug.fields.augmentationType.startsWith('aug_type-'));
+
+  const consAug = consolidateAdeElementToCortexPayload(projAug);
+  assert.equal(consAug.payload.location, 'loc-head');
+  assert.equal(consAug.payload.body_location, 'loc-head');
+
+  // 3. Invocation with canonical range-* and area-* IDs (scalar preservation)
+  const invRecord = {
+    id: 'invocation-accel-decay',
+    name: 'Accelerated Decay',
+    discipline: 'Entropy + Dimension',
+    range: 'range-close',
+    area: 'area-single-target',
+    meta_level: 2,
+    design_dc: '18'
+  };
+  const projInv = projectOmnicortexRecordToAdeElement(invRecord, 'invocations');
+  assert.ok(projInv.fields.range && !projInv.fields.range.startsWith('range-'));
+  assert.ok(projInv.fields.area && !projInv.fields.area.startsWith('area-'));
+
+  const consInv = consolidateAdeElementToCortexPayload(projInv);
+  assert.equal(consInv.payload.range, 'range-close');
+  assert.equal(consInv.payload.area, 'area-single-target');
+  const invCheck = validateDbmEntry('invocations', consInv.payload);
+  assert.equal(invCheck.valid, true, `Consolidated invocation should validate cleanly: ${invCheck.errors.join(', ')}`);
+
+  // 4. Species with canonical inherent_features IDs + category wildcards
+  const speciesRecord = {
+    id: 'species-test-1',
+    name: 'Test Kin',
+    inherent_features: ['cat_ability_features']
+  };
+  const projSpecies = projectOmnicortexRecordToAdeElement(speciesRecord, 'species');
+  assert.equal(projSpecies.fields.abilitiesPowers, 'Ability Features (Category)');
+
+  // 5. Free-text values pass through unchanged
+  const freeTextWeapon = {
+    id: 'wpn-custom-free',
+    name: 'Custom Gauss Rifle',
+    range: '80m',
+    location: 'Two-Handed'
+  };
+  const projFree = projectOmnicortexRecordToAdeElement(freeTextWeapon, 'weaponry');
+  assert.equal(projFree.fields.range, '80m');
+  assert.equal(projFree.fields.location, 'Two-Handed');
+  const consFree = consolidateAdeElementToCortexPayload(projFree);
+  assert.equal(consFree.payload.range, '80m');
+  assert.equal(consFree.payload.location, 'Two-Handed');
+});

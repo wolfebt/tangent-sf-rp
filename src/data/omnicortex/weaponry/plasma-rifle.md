@@ -7,7 +7,7 @@ classification: Ranged (Energy)
 wielding: Two-Handed
 size: Medium
 damage: 3d6 Pyro
-damage_type: Thermal (Pyro/Cryo)
+damage_type: damage-energy-pyro
 range: 50ft
 ammo: '20'
 ammunition: '20'

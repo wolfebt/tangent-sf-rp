@@ -15,9 +15,9 @@ recommended_origins:
   - Research
   - Spacer
 recommended_factions:
-  - Entari Combine (Translators)
-  - Alterian Enclave
-  - Ascendancy
+  - The Entari Combine
+  - The Alterian Enclave
+  - The Ascendancy
 essential_skills:
   - Knowledge (Language)
   - Diplomacy
@@ -44,8 +44,18 @@ modifiers: []
 keywords: 'linguist, savant, rational, intellect, strategist, intel, face'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Entari Combine (Translators)
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Premian Human
+  - Frellin
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Linguist
 
 

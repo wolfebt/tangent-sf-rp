@@ -15,9 +15,9 @@ recommended_origins:
   - Leisure
   - Spacer
 recommended_factions:
-  - Outworlds (Fugitives)
-  - Syndicate (Extractors)
-  - Coalition
+  - The Outworlds
+  - Incorporated Planetary Syndication (The Syndicate)
+  - Coalition of Independent Worlds
 essential_skills:
   - Acrobatics
   - Legerdemain
@@ -44,8 +44,19 @@ modifiers: []
 keywords: 'escapologist, operative, artisan, adaptable, specialist, evasion, utility'
 negative_keywords: 'incompetent, untrained, undisciplined'
 cp_chassis: 80
+faction_subdivisions:
+  - Outworlds (Fugitives)
+  - Syndicate (Extractors)
+recommended_species:
+  - Human (Base)
+  - Doppelganger (Shifter)
+  - Changeling (Doppelganger Hybrid)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Escapologist
 
 

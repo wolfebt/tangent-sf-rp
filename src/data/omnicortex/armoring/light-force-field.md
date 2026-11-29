@@ -12,10 +12,12 @@ sp: 20
 durability: 20
 mobility_penalty: 0
 body_locations:
-  - Head
-  - Torso
-  - Arms
-  - Legs
+  - loc-head
+  - loc-torso
+  - loc-left-arm
+  - loc-right-arm
+  - loc-left-leg
+  - loc-right-leg
 coverage: Standard
 craft_dc: 15
 design_dc: 15

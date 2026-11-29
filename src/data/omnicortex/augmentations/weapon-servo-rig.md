@@ -2,9 +2,9 @@
 id: weapon-servo-rig
 name: Weapon Servo Rig (Wearable)
 category: augmentations
-type: Pseudo-Cybernetic
+type: aug_type-wearable
 subcategory: 12.1 Pseudo-Cybernetics (Wearable Augmentation)
-location: Torso (Side)
+location: loc-torso
 tech_level: 3
 meta_level: 0
 craft_dc: 15
@@ -30,6 +30,10 @@ mechanic: >-
   Interface Port. Craft DC 15 (640 Cr).
 keywords: 'weapon servo rig (wearable), augmentation, pseudo-cybernetic, tl-3'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Torso (Side)
+body_location: loc-torso
+augmentation_type_detail: Pseudo-Cybernetic
+augmentation_type: aug_type-wearable
 ---
 Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**
 

@@ -23,7 +23,7 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 0
 bonus_skill_choices:
-  - Perception
+  - Alertness
   - Navigation
   - Athletics
   - Stealth
@@ -109,7 +109,6 @@ cp_cost: 18
 recommended_traits:
   - trait-acute-senses
 ---
-
 # **1.03.Mobula — Mobula (Pelagic Manta-Shifters)**
 
 ## **Mechanical Summary Matrix**

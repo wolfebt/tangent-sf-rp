@@ -24,7 +24,13 @@ typical_archetypes:
   - The Chronicler
   - The Priest
   - The Archivist
-skill_package: []
+skill_package:
+  - Academics (History) (+5)
+  - Diplomacy (Command) (+4)
+  - Melee (+4)
+  - Athletics (+3)
+  - Intimidate (+2)
+  - Administrator (+2)
 recommended_features:
   - Benefit (Status)
   - Benefit (Equipment)
@@ -73,17 +79,21 @@ recommended_species:
   - Impyrium Psion (Gen-E)
   - Janissary (Gen-E)
   - Argynt Human
+  - Digon (Gen-E)
 recommended_origins:
   - Urban
   - Militaristic
   - Industrial
   - Enlightened
+  - Agricultural
+  - Colony
 recommended_occupations:
   - Soldier
   - Representative
   - Agent
   - Scholar
   - Adept
+  - Citizen
 keywords: >-
   imperial-hegemony, golden-brutalism, heirloom-tech, bureaucratic-order,
   aristocratic-pride, legionnaire, code-of-forefathers
@@ -91,7 +101,6 @@ negative_keywords: >-
   chaotic, scrappy, primitive, nomadic, frontier-anarchy, radical-cybernetics,
   organic-growth
 ---
-
 # 1.04. THE IMPYRIUM: IMPYRIUM DOMINION — THE SHADOW OF THE SUN (+3 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

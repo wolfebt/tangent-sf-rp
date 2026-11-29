@@ -5,7 +5,7 @@ category: weaponry
 damage: 2d4
 range: 30ft
 description: Curved hardwood hunting stick shaped for stable spinning flight.
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 classification: Melee (Blunt)
 wielding: One-Handed
 costs:

@@ -2,14 +2,14 @@
 id: aether-node
 name: Aether-Node
 category: augmentations
-location: "Full Body / Systemic"
+location: loc-systemic
 nodes: 3
 cost: 163840
 design_dc: 35
 craft_dc: 35
 description: Access 1 Metafocus (No Awakened req).
 stigma: None
-type: Esoteric
+type: aug_type-metaphysical
 costs:
   cp: 4
   bp: 4
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Standard
 keywords: 'aether-node, augmentation, esoteric, standard, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Full Body / Systemic
+body_location: loc-systemic
+augmentation_type_detail: Esoteric
+augmentation_type: aug_type-metaphysical
 ---
 Category: **9\. TL5 Advanced Augmentations**
 

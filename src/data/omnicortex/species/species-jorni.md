@@ -25,7 +25,8 @@ bonus_skills: 0
 bonus_skill_choices:
   - Athletics
   - Survival
-  - Combat
+  - Melee
+  - Ranged
   - Stealth
 inherent_features: []
 bonus_features: 0
@@ -204,9 +205,12 @@ species_traits: *ref_0
 recommended_factions:
   - Coalition of Independent Worlds
   - Mercenary Faction Template
+  - The Outworlds
+  - Post-apocalyptic Faction Template
 recommended_origins:
   - Hostile
   - Colony
+  - Spacer
 recommended_occupations:
   - Soldier
   - Scout
@@ -232,7 +236,6 @@ recommended_traits:
   - trait-hardy
   - trait-venom
 ---
-
 # **1.03.Jorni — Jorni (Semi-Aquatic Reptilian Humanoids)**
 
 ## **Mechanical Summary Matrix**

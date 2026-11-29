@@ -3,7 +3,7 @@ id: species-human-varen
 name: Varen (Gatekeeper)
 title: Varen (Warp Gatekeeper Human)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -23,8 +23,8 @@ bonus_skills: 10
 bonus_skill_choices:
   - Attune
   - Navigation
-  - Science (Astrophysics)
-  - Discipline
+  - Science
+  - Metaphysics
 inherent_features:
   - ability-indomitable-will
 bonus_features: 0
@@ -138,6 +138,7 @@ recommended_occupations:
   - Scholar
   - Adept
   - Specialist
+  - Merchant
 keywords: >-
   stargate-navigator, spatial-slipstream, awakened-teleport, gate-kin,
   cosmic-recall
@@ -151,7 +152,6 @@ recommended_traits:
   - trait-low-light-vision
   - trait-awakened-arcane
 ---
-
 # **1.03.Humans.Varen — Varen (The Gatekeepers)**
 
 ## **Mechanical Summary Matrix**

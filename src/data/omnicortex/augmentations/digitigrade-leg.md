@@ -2,14 +2,14 @@
 id: digitigrade-leg
 name: Digitigrade Leg
 category: augmentations
-location: "Legs / Feet"
+location: loc-left-leg
 nodes: 15
 cost: 2560
 design_dc: 20
 craft_dc: 20
 description: "**Modifier:** As Synth Leg, +25% Cost.\r\n**Nodes:** 15"
 stigma: None
-type: Cybernetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Negligible
 keywords: 'digitigrade leg, augmentation, cybernetic, negligible, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Legs / Feet
+body_location: loc-left-leg
+augmentation_type_detail: Cybernetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **4.4 Exotic Limbs (TL 4\)**
 

@@ -3,7 +3,7 @@ id: species-human-aquarian
 name: Aquarian Human
 title: Aquarian Human (Water Variant)
 category: species
-parent_species: "Humans (Variants)"
+parent_species: Humans (Variants)
 type:
   - species_type-humanoid
 size:
@@ -22,7 +22,7 @@ bonus_skill_choices:
   - Athletics
   - Survival
   - Navigation
-  - Science (Oceanography)
+  - Science
 inherent_features: []
 bonus_features: 1
 bonus_feature_choices: []
@@ -136,7 +136,7 @@ species_traits:
   - trait-water-sense
   - trait-aquatic
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - Coalition of Independent Worlds
 recommended_origins:
   - Aquatic
@@ -158,7 +158,6 @@ recommended_traits:
   - trait-bonded-terrain
   - trait-low-light-vision
 ---
-
 # **1.03.Humans.Aquarian — Aquarian (Aquarius Native)**
 
 ## **Mechanical Summary Matrix**

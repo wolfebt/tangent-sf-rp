@@ -8,7 +8,7 @@ ammo: '50'
 description: >-
   High-energy support laser cannon that slices through armored bulkheads at
   750ft.
-damage_type: Thermal (Pyro/Cryo)
+damage_type: damage-energy-pyro
 classification: Heavy (Energy)
 wielding: Two-Handed
 costs:

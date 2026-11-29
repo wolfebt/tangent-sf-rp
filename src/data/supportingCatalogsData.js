@@ -9404,18 +9404,19 @@ export const DEFAULT_TECHNOLOGY = [
       "Water"
     ],
     "species": [
-      "Fae",
+      "Fey (Base)",
       "Koban",
-      "Thorns"
+      "Thorn"
     ],
+    "factions": [],
     "restricted_skills": [
       "Piloting",
-      "Engineering",
-      "Computer"
+      "Engineer",
+      "Computers"
     ],
     "description": "TL 0 describes cultures operating outside complex mechanical technology, relying on organic strength, survival strategies, or inherent metaphysics. Spans Nascent (stone/bone), Standard (bronze/iron/wheel), and Advanced (steel/clockwork/alchemy).",
-    "mechanic": "Education Bonus: Alertness +2, Survival +2, 1 Skill +2 (Limited Selection). Cannot select Piloting, Engineering, or Computer skills at character creation. Equipment has the Degrading trait.",
-    "note": "Associated Species: Fae, Koban, Thorns."
+    "mechanic": "Education Bonus: Alertness +2, Survival +2, 1 Skill +2 (Limited Selection). Cannot select Piloting, Engineer, or Computers skills at character creation. Equipment has the Degrading trait.",
+    "note": "Associated Species: Fey (Base), Koban, Thorn."
   },
   {
     "id": "technology_tl_1",
@@ -9432,19 +9433,20 @@ export const DEFAULT_TECHNOLOGY = [
       "Early Fossil Fuels"
     ],
     "species": [
-      "Caprians",
-      "Orlls",
+      "Caprian",
+      "Orll",
       "Truldan",
       "Vassoth",
       "Weti"
     ],
+    "factions": [],
     "restricted_skills": [
       "Piloting",
-      "Computer"
+      "Computers"
     ],
     "description": "TL 1 marks the transition from the Iron Age to the Industrial Revolution. Foundries enable mass metallurgy, steam engines, locomotives, rifled firearms, and early DC electricity and biplanes.",
     "mechanic": "Education Bonus: 2 Vocation skills +2, 4 Skills +2 (Limited Selection). Base Cost Modifier: -5 CR. No advanced electronics or energy shielding.",
-    "note": "Associated Species: Caprians, Orlls, Truldan, Vassoth, Weti."
+    "note": "Associated Species: Caprian, Orll, Truldan, Vassoth, Weti."
   },
   {
     "id": "technology_tl_2",
@@ -9461,15 +9463,16 @@ export const DEFAULT_TECHNOLOGY = [
       "Renewables"
     ],
     "species": [
-      "Brei",
-      "Dwergs",
-      "Prokoss",
-      "Qerics",
-      "Terran Humans"
+      "Brae Human",
+      "Dwerg Human",
+      "Prokos (Auluran Biform)",
+      "Qeric",
+      "Human (Base)"
     ],
+    "factions": [],
     "description": "TL 2 is comparable to Modern Earth through early solar system colonization. Defined by global digital networks, silicon micro-processing, roller vehicles, orbital rocketry, genetic sequencing, and ballistic kevlar/ceramic armor.",
     "mechanic": "Education Bonus: +20 Skill Points (Modern Education System). Base Cost Modifier: -5 CR. Protective gear features the Ballistic Weave trait.",
-    "note": "Associated Species: Brei, Dwergs, Prokoss, Qerics, Terran Humans."
+    "note": "Associated Species: Brae Human, Dwerg Human, Prokos (Auluran Biform), Qeric, Human (Base)."
   },
   {
     "id": "technology_tl_3",
@@ -9486,14 +9489,17 @@ export const DEFAULT_TECHNOLOGY = [
       "Fusion"
     ],
     "species": [
-      "Alterians",
+      "Alterian",
+      "Draconian (Scaled Aeld)"
+    ],
+    "factions": [
       "Dracon Dynasty",
-      "Coalition",
-      "Outworlds"
+      "Coalition of Independent Worlds",
+      "The Outworlds"
     ],
     "description": "TL 3 is the galactic baseline for interstellar expansion via stationary Precursor Jump Gates and early Tangent Space discovery. Features fusion torch ships, GEV hovercraft, myomer walkers, industrial cybernetics, and holographic transceivers. Gravity is spin or thrust only.",
     "mechanic": "Education Bonus: +30 Skill Points (Advanced Education System). Base Cost Modifier: +0 CR. Equipment features the Modular trait (universal ports and batteries).",
-    "note": "Associated Species & Factions: Alterians, Dynasty, most Independent factions, Outworlds."
+    "note": "Associated Species & Factions: Alterian, Draconian (Scaled Aeld), Dracon Dynasty, Coalition of Independent Worlds, The Outworlds."
   },
   {
     "id": "technology_tl_4",
@@ -9510,16 +9516,20 @@ export const DEFAULT_TECHNOLOGY = [
       "Aetherium Integration"
     ],
     "species": [
-      "Impyrium",
-      "Aulurans",
-      "Manelli",
-      "Davae",
-      "Sefalin",
-      "Syndicate"
+      "Impyrium Regi (Gen-E)",
+      "Dar (Auluran Hunter)",
+      "Manelli (Cerebral Expression)",
+      "Davae (Gen-E)",
+      "Sefalin"
+    ],
+    "factions": [
+      "Impyrium Dominion",
+      "Auluran Clans",
+      "Incorporated Planetary Syndication (The Syndicate)"
     ],
     "description": "TL 4 masters matter and force: artificial grav-plating, inertial dampeners, independent Tangent Drives (Warp), clinical immortality, trans-neural interfaces, nanocarbon smart-matter, and directed-energy/plasma dominance.",
     "mechanic": "Education Bonus: +40 Skill Points (Highly Advanced Education System). Base Cost Modifier: +5 CR. Equipment inherently possesses the Self-Repairing trait (regenerates 1 SP/hour).",
-    "note": "Associated Species & Factions: Impyrium, Aulurans, Manelli, Davae, Sefalin, Syndicate."
+    "note": "Associated Species & Factions: Impyrium Regi (Gen-E), Dar (Auluran Hunter), Manelli (Cerebral Expression), Davae (Gen-E), Sefalin, Impyrium Dominion, Auluran Clans, Incorporated Planetary Syndication (The Syndicate)."
   },
   {
     "id": "technology_tl_5",
@@ -9536,13 +9546,16 @@ export const DEFAULT_TECHNOLOGY = [
       "Zero-Point Energy"
     ],
     "species": [
-      "Mekan",
+      "Mekan (Assimilation Unit)",
       "Mondi",
-      "Sha’Nor"
+      "Sha'nor"
+    ],
+    "factions": [
+      "The Mekan Collective"
     ],
     "description": "TL 5 is the apex of material science where hardware and software merge. Defined by thought-responsive Polymatter, solid-light Holophotonics, Dyson megastructures (Mekan Prime, Bastion), dimensional compression, and digital immortality.",
     "mechanic": "Education Bonus: +50 Skill Points (Cutting-Edge Education System). Base Cost Modifier: +10 CR. Equipment features the Morphic (Polymatter) or Weightless (Holophotonic) traits.",
-    "note": "Associated Species: Mekan, Mondi, Sha’Nor. (Above TL 5 lies TL X: Transgalactic, the non-player domain of the Progenitors / The Makers)."
+    "note": "Associated Species & Factions: Mekan (Assimilation Unit), Mondi, Sha'nor, The Mekan Collective. (Above TL 5 lies TL X: Transgalactic, the non-player domain of the Progenitors / The Makers)."
   }
 ];
 

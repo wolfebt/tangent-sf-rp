@@ -6,7 +6,7 @@ damage: 6d6+12 Force
 range: 200ft
 ammo: '40'
 description: Heavy harmonic disruptor cannon with Penetrating 20 phase-force output.
-damage_type: Force
+damage_type: damage-kinetic-force
 classification: Heavy (Energy)
 wielding: Two-Handed
 costs:

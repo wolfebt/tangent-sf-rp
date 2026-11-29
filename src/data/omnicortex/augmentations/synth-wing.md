@@ -2,14 +2,14 @@
 id: synth-wing
 name: Synth Wing
 category: augmentations
-location: "Legs / Feet"
+location: loc-left-leg
 nodes: 20
 cost: 40960
 design_dc: 30
 craft_dc: 30
 description: "**Modifier:** As Leg (Flight), +100% Cost, +5 DC.\r\n**Nodes:** 20"
 stigma: None
-type: Cybernetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -36,6 +36,10 @@ meta_level: 0
 stage: Negligible
 keywords: 'synth wing, augmentation, cybernetic, negligible, tl-3, general'
 negative_keywords: 'pure-organic-baseline, unaugmented, technophobe, primitive'
+body_location_detail: Legs / Feet
+body_location: loc-left-leg
+augmentation_type_detail: Cybernetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **4.4 Exotic Limbs (TL 4\)**
 

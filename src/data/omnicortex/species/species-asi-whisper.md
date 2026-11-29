@@ -123,7 +123,7 @@ species_traits:
   - trait-flight
 recommended_factions:
   - The Alterian Enclave
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - Supernatural Faction Template
 recommended_origins:
   - Enlightened
@@ -145,7 +145,6 @@ recommended_traits:
   - trait-acute-senses
   - trait-fast-heal
 ---
-
 # **1.03.Asi.Whisper — Whisper (Luminous Wisp Shifter Asi)**
 
 ## **Mechanical Summary Matrix**

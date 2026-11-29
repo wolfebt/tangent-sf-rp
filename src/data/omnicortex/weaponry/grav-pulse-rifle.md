@@ -7,7 +7,7 @@ classification: Ranged (Energy)
 wielding: Two-Handed
 size: Medium
 damage: 4d10
-damage_type: Force
+damage_type: damage-kinetic-force
 range: 50ft
 ammo: '10'
 ammunition: '10'

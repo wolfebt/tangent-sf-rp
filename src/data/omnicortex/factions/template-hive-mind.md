@@ -12,11 +12,11 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: 'Insectoid, Biological horrors, or networked Synthetics'
 typical_archetypes:
-  - The Drone
-  - The Synapse Node
-  - The Infiltrator
-  - The Siege-Breaker
-  - The Queen
+  - The Operative
+  - The Mystic
+  - The Ghost
+  - The Demolisher
+  - The High Commander
 skill_package:
   - Awareness (+5)
   - Athletics (+4)
@@ -68,7 +68,6 @@ negative_keywords: >-
   individualistic-ego, personal-wealth, rebellion, dissenting-opinion,
   selfish-gain
 ---
-
 # 1.04. ARCHETYPAL FACTION: 09. HIVE MIND COLLECTIVE (+2 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

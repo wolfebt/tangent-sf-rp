@@ -37,7 +37,7 @@ armor_class: Lightweight
 armor_type: Light Armor
 mobility_penalty: 0
 body_locations:
-  - Torso
+  - loc-torso
 craft_dc: 10
 design_dc: 10
 cost: 160

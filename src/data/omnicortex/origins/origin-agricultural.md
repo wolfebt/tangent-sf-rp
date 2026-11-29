@@ -14,12 +14,12 @@ society_skills:
   - Knowledge (Technology)
   - Vocation (Any)
 archetypes:
-  - Farmer
-  - Hunter
-  - Preservationist
-  - Pilot
-  - Technician
-  - Community Leader
+  - The Homesteader
+  - The Manhunter
+  - The Warden
+  - The Ace
+  - The Technician
+  - The Mentor
 traits:
   - trait-animal-husbandry
   - trait-botanical-knowledge
@@ -40,6 +40,12 @@ recommended_species:
   - Koda (Auluran Worker)
   - Awakened Animal
   - Thorn
+  - Vajar (Wilder)
+  - Wildling
+  - Caprian
+  - Kongi
+  - Gra'or
+  - Qeric
 recommended_factions:
   - Auluran Clans
   - Environmental Faction Template
@@ -47,6 +53,10 @@ recommended_factions:
   - Impyrium Dominion
   - The Outworlds
   - Coalition of Independent Worlds
+  - The Entari Combine
+  - Kitin Collective (The Star Hive)
+  - Vajar Tribes
+  - Hive Mind Faction Template
 recommended_occupations:
   - Builder
   - Citizen
@@ -72,8 +82,12 @@ costs:
   cp: 0
   bp: 0
 modifiers: []
+recommended_features:
+  - general-endurance
+  - skill-self-sufficient
+  - ability-great-fortitude
+  - ability-environmental-adaptation
 ---
-
 # 1.05.01. ORIGIN: AGRICULTURAL (+0 WS)
 
 * **Executive Summary:** Agrarian breadbasket worlds dedicated to mega-scale crop cultivation, hydroponics, and livestock ranching (Sentaris, Karkinos).

@@ -12,11 +12,11 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Humans/Synthetics (Highly Augmented)
 typical_archetypes:
-  - The Mad Scientist
-  - The Lead Engineer
-  - The Hacker
-  - The Field Tester
-  - The Prototype Guard
+  - The Geneticist
+  - The Maintenance Chief
+  - The Decker
+  - The Daredevil
+  - The Protector
 skill_package:
   - Technology (+5)
   - Science (+5)
@@ -65,7 +65,6 @@ keywords: >-
   cybernetic-communion
 negative_keywords: 'luddite-primitive, technophobia, organic-purity, anti-cybernetics'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 25. TECHNOLOGICAL GUILD (+3 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

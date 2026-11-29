@@ -2,9 +2,9 @@
 id: hive-mind-node-symbiote
 name: Hive-Mind Node Symbiote
 category: augmentations
-type: Bioware (Symbiote)
+type: aug_type-bioware
 subcategory: 'Biological: Cognitive & Neural'
-location: Head (Cerebral Cortex)
+location: loc-head
 tech_level: 5
 meta_level: 4
 craft_dc: 25
@@ -30,6 +30,10 @@ mechanic: >-
   the same symbiote. 5 Nodes, TL 5, CR 25 (10,240 Cr).
 keywords: 'hive-mind node symbiote, augmentation, bioware (symbiote), tl-5'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Head (Cerebral Cortex)
+body_location: loc-head
+augmentation_type_detail: Bioware (Symbiote)
+augmentation_type: aug_type-bioware
 ---
 Category: **Biological: Cognitive & Neural**
 

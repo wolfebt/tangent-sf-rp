@@ -31,13 +31,16 @@ recommended_occupations:
   - Specialist
 keywords: >-
   mind barrier, psionic compulsion, synaptic overload, telepathic command,
-  neural lock, psychic crush, mind barrier, emotional sway, possession, dream
-  walk, psychic paralysis
+  neural lock, psychic crush, emotional sway, possession, dream walk, psychic
+  paralysis
 negative_keywords: >-
   physical brawler, crude mechanic, uneducated drifter, null magic field, brute
   force
+discipline_ids:
+  - metafocus-mental
+area: area-single-target
+range: range-self-touch
 ---
-
 # MIND BARRIER Invocation
 
 ## Description & Ritual Details

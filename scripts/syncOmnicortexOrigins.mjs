@@ -65,6 +65,10 @@ function syncOrigins() {
       recommended_species: Array.isArray(data.recommended_species) ? data.recommended_species : (existing.recommended_species || []),
       recommended_factions: Array.isArray(data.recommended_factions) ? data.recommended_factions : (existing.recommended_factions || []),
       recommended_occupations: Array.isArray(data.recommended_occupations) ? data.recommended_occupations : (existing.recommended_occupations || []),
+      recommended_skills: Array.isArray(data.recommended_skills) && data.recommended_skills.length > 0
+        ? data.recommended_skills
+        : (Array.isArray(data.society_skills) ? data.society_skills : (existing.society_skills || [])),
+      recommended_features: Array.isArray(data.recommended_features) ? data.recommended_features : (existing.recommended_features || []),
       keywords,
       negative_keywords: negativeKeywords,
       costs: data.costs || existing.costs || { cp: 0, bp: 0 },

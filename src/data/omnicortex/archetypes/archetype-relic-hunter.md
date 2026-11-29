@@ -9,15 +9,15 @@ primary_attribute: Intellect
 secondary_attribute: Stamina
 recommended_occupations:
   - Scholar
-  - Explorer
+  - Scout
 recommended_origins:
   - Research
   - Colony
   - Spacer
 recommended_factions:
-  - Alterian Enclave (Lore)
-  - Syndicate (Profit)
-  - Ascendancy (Research)
+  - The Alterian Enclave
+  - Incorporated Planetary Syndication (The Syndicate)
+  - The Ascendancy
 essential_skills:
   - Knowledge (Investigation)
   - Knowledge (History)
@@ -44,8 +44,21 @@ modifiers: []
 keywords: 'relic hunter, savant, rational, intellect, strategist, explorer, lore expert'
 negative_keywords: 'mindless-brute, reckless, illiterate, null-zone, anti-magic-fanatic'
 cp_chassis: 80
+faction_subdivisions:
+  - Alterian Enclave (Lore)
+  - Syndicate (Profit)
+  - Ascendancy (Research)
+recommended_species:
+  - Human (Base)
+  - Alterian
+  - Sigal
+  - Android
+  - Cyberform Human
+recommended_features:
+  - general-lightning-calculator
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Relic Hunter
 
 

@@ -5,7 +5,7 @@ category: weaponry
 damage: 2d8
 range: 60ft
 ammo: '10'
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Ranged (Ballistic)
 wielding: One-Handed
 costs:

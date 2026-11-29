@@ -10,7 +10,7 @@ description: >-
   Reinforced synthetic cranium housing (SP 20 [x2 Hardened], 10 Nodes). Required
   alongside Prosthetic Torso and all limbs for Full Body Conversion (FBC).
 stigma: None
-type: Prosthetic
+type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
@@ -38,11 +38,15 @@ stage: Heavy
 keywords: 'prosthetic cranium (skull), augmentation, prosthetic, tl-3'
 negative_keywords: 'unaugmented, pure-organic'
 subcategory: 4.1 Synth Limbs & Structural Integrity
-location: Head
+location: loc-head
 nodes: 10
 sp: 20
 dr: 0
 mechanic: 'SP 20 (x2 Hardened), Capacity: 10 Nodes (1 Socket). Craft DC 25 (10,240 Cr).'
+body_location_detail: Head
+body_location: loc-head
+augmentation_type_detail: Prosthetic
+augmentation_type: aug_type-musculoskeletal
 ---
 Category: **4.1 Synth Limbs & Structural Integrity**
 

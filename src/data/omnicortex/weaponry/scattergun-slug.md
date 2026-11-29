@@ -5,7 +5,7 @@ category: weaponry
 damage: 5d8
 range: 50ft
 ammo: '10'
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Ranged (Ballistic)
 wielding: Two-Handed
 costs:
@@ -40,11 +40,11 @@ rate_of_fire: Single
 craft_dc: 15
 design_dc: 15
 cost: 640
-special: 'Solid Slug (Point Blank 10ft: +5 Strike, Advantage Dmg)'
+special: 'Solid Slug (Point Blank 10ft: +5 Strike / Advantage Dmg'
 description: Combat shotgun chambered for heavy solid sabot slugs.
 mechanic: >-
   Damage: 5d8 (Kinetic) | Range: 50ft | Ammo: 10 | Special: Solid Slug (Point
-  Blank 10ft: +5 Strike, Advantage Dmg) | Craft DC: 15 (640 Cr)
+  Blank 10ft: +5 Strike / Advantage Dmg | Craft DC: 15 (640 Cr)
 ---
 Combat shotgun chambered for heavy solid sabot slugs.
 

@@ -29,8 +29,11 @@ keywords: >-
   cloud, persistent thermal fog, burning plasma cloud, smoke obscuration, mobile
   hazard, choking heat, area ignition
 negative_keywords: 'clear visibility, air purifier, vacuum cleanroom'
+discipline_ids:
+  - metafocus-energy
+area: area-large-burst
+range: range-medium
 ---
-
 # CLOUD Invocation
 
 ## Description & Ritual Details

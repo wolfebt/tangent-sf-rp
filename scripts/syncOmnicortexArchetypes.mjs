@@ -8,6 +8,82 @@ import {
   DEFAULT_ARCHETYPES,
   CANONICAL_SPHERES
 } from '../src/data/archetypesData.js';
+import { ALL_CANONICAL_SKILLS, resolveCanonicalSkillAlias } from '../src/data/skillsData.js';
+
+const CANONICAL_SKILL_LOOKUP = new Map(
+  ALL_CANONICAL_SKILLS.map(s => [s.name.toLowerCase().trim(), s.name])
+);
+
+const ARCHETYPE_SKILL_FALLBACKS = {
+  'intimidation': ['Intimidate'],
+  'pilot': ['Piloting'],
+  'linguistics': ['Language'],
+  'languages': ['Language'],
+  'animal handling': ['Handler'],
+  'endurance': ['Athletics'],
+  'etiquette': ['Diplomacy'],
+  'social': ['Diplomacy'],
+  'combat': ['Melee', 'Ranged'],
+  'combat (any)': ['Melee', 'Ranged'],
+  'combat (melee)': ['Melee'],
+  'combat (ranged)': ['Ranged'],
+  'combat (pistol)': ['Ranged'],
+  'combat (pistols)': ['Ranged'],
+  'combat (rifle)': ['Ranged'],
+  'combat (rifle/pistol)': ['Ranged'],
+  'combat (melee/pistol)': ['Melee', 'Ranged'],
+  'combat (melee/ranged)': ['Melee', 'Ranged'],
+  'combat (melee/heavy)': ['Melee', 'Heavy Weapons'],
+  'combat (heavy)': ['Heavy Weapons'],
+  'combat (gunnery)': ['Heavy Weapons'],
+  'combat (sniper or blades)': ['Ranged', 'Melee'],
+  'expression (any)': ['Acting'],
+  'dimension)': ['Metaphysics'],
+  'discipline (divination)': ['Metaphysics'],
+  'knowledge (law)': ['Academics'],
+  'knowledge (law/streetwise)': ['Academics', 'Streetwise'],
+  'vocation (administration)': ['Administrator'],
+  'vocation (management)': ['Administrator'],
+  'vocation (farming/laborer)': ['Farmer', 'Laborer'],
+  'vocation (general)': ['Laborer']
+};
+
+function normalizeArchetypeRecommendedSkills(rawList = []) {
+  const out = [];
+  const seen = new Set();
+  for (const raw of rawList) {
+    if (!raw || typeof raw !== 'string') continue;
+    const cleaned = raw.replace(/\s*\([+-]\d+\)\s*$/, '').trim();
+    const low = cleaned.toLowerCase();
+    let mapped = null;
+    if (CANONICAL_SKILL_LOOKUP.has(low)) {
+      mapped = [CANONICAL_SKILL_LOOKUP.get(low)];
+    } else if (ARCHETYPE_SKILL_FALLBACKS[low]) {
+      mapped = ARCHETYPE_SKILL_FALLBACKS[low];
+    } else {
+      const inner = low.match(/\(([^)]+)\)/);
+      const innerKey = inner ? inner[1].trim() : '';
+      const prefixKey = low.replace(/\s*\([^)]*\)/g, '').trim();
+      if (innerKey && CANONICAL_SKILL_LOOKUP.has(innerKey)) {
+        mapped = [CANONICAL_SKILL_LOOKUP.get(innerKey)];
+      } else if (innerKey && ARCHETYPE_SKILL_FALLBACKS[innerKey]) {
+        mapped = ARCHETYPE_SKILL_FALLBACKS[innerKey];
+      } else if (CANONICAL_SKILL_LOOKUP.has(prefixKey)) {
+        mapped = [CANONICAL_SKILL_LOOKUP.get(prefixKey)];
+      } else {
+        const viaAlias = resolveCanonicalSkillAlias(low) || (innerKey && resolveCanonicalSkillAlias(innerKey)) || resolveCanonicalSkillAlias(prefixKey);
+        if (viaAlias?.name) mapped = [viaAlias.name];
+      }
+    }
+    for (const sName of mapped || []) {
+      if (sName && !seen.has(sName)) {
+        seen.add(sName);
+        out.push(sName);
+      }
+    }
+  }
+  return out;
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -102,14 +178,22 @@ function syncArchetypes() {
       flavor,
       quote,
       core_concept: data.core_concept || existing.core_concept || '',
+      recommended_species: Array.isArray(data.recommended_species) ? data.recommended_species : (existing.recommended_species || []),
       recommended_occupations: Array.isArray(data.recommended_occupations) ? data.recommended_occupations : (existing.recommended_occupations || []),
       recommended_origins: Array.isArray(data.recommended_origins) ? data.recommended_origins : (existing.recommended_origins || []),
       recommended_factions: Array.isArray(data.recommended_factions) ? data.recommended_factions : (existing.recommended_factions || []),
+      ...(Array.isArray(data.faction_subdivisions) && data.faction_subdivisions.length > 0 ? { faction_subdivisions: data.faction_subdivisions } : {}),
       primary_attribute: primaryAttr,
       secondary_attribute: secondaryAttr,
       key_attributes: data.key_attributes || existing.key_attributes || `${primaryAttr} (Primary), ${secondaryAttr} (Secondary).`,
       essential_skills: Array.isArray(data.essential_skills) ? data.essential_skills : (existing.essential_skills || []),
+      recommended_skills: normalizeArchetypeRecommendedSkills(
+        Array.isArray(data.recommended_skills) && data.recommended_skills.length > 0
+          ? data.recommended_skills
+          : (Array.isArray(data.essential_skills) ? data.essential_skills : (existing.essential_skills || []))
+      ),
       signature_features: sigFeatures,
+      recommended_features: Array.isArray(data.recommended_features) ? data.recommended_features : (existing.recommended_features || []),
       signature_traits: sigTraits,
       traits,
       tactical_role: data.tactical_role || existing.tactical_role || '',

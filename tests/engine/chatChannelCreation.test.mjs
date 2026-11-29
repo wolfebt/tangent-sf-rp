@@ -146,6 +146,36 @@ async function runTests() {
   });
   console.log('✔ Test 10 passed: All default channels comply with firestore public security rules');
 
+  // Test 11: DM displayName resolves to the OTHER participant per viewer
+  const dmChan = {
+    id: 'dm_player_alice_bob',
+    type: 'direct',
+    recipientType: 'player',
+    displayName: '@Bob',
+    memberDetails: {
+      alice: { handle: 'Alice' },
+      bob: { handle: 'Bob' }
+    }
+  };
+  assert.strictEqual(ChatService.resolveDmDisplayName(dmChan, 'alice'), '@Bob');
+  assert.strictEqual(ChatService.resolveDmDisplayName(dmChan, 'bob'), '@Alice');
+  console.log('✔ Test 11 passed: resolveDmDisplayName shows recipient handle to each party');
+
+  // Test 12: Client-side send rate limiter blocks burst spam (>6 messages per 5s)
+  ChatService._messageSendTimestamps = [];
+  for (let i = 0; i < 6; i++) {
+    ChatService._checkSendRateLimit();
+  }
+  let rateLimited = false;
+  try {
+    ChatService._checkSendRateLimit();
+  } catch (err) {
+    rateLimited = /Rate limit reached/i.test(err.message);
+  }
+  ChatService._messageSendTimestamps = [];
+  assert.ok(rateLimited, '7th rapid message within 5s must be rate-limited');
+  console.log('✔ Test 12 passed: Client-side send rate limiter prevents message spam');
+
   console.log('\nAll Frequencies & Channels (Create, Edit, Delete) tests PASSED successfully!');
 }
 

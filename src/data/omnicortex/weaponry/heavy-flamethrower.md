@@ -6,7 +6,7 @@ damage: 4d6 Pyro
 range: 60ft
 ammo: 6/12
 description: Backpack-fed military incinerator projecting a 60ft torrent of liquid fire.
-damage_type: Thermal (Pyro/Cryo)
+damage_type: damage-energy-pyro
 classification: Heavy (Ballistic)
 wielding: Two-Handed
 costs:

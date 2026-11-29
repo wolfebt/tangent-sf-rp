@@ -13,12 +13,12 @@ society_skills:
   - Knowledge (Survival)
   - Vocation (Any)
 archetypes:
-  - Freighter Captain
-  - Explorer
-  - Mercenary
-  - Smuggler
-  - Technician
-  - Merchant
+  - The Shipmaster
+  - The Pioneer
+  - The Veteran
+  - The Smuggler
+  - The Technician
+  - The Broker
 traits:
   - trait-combat-training
   - trait-independence
@@ -39,6 +39,29 @@ recommended_species:
   - Shell (Transferred Organic)
   - Chimera (Gen-E)
   - Scrap (Junkframe Synthetic)
+  - Doppelganger (Shifter)
+  - Sigal
+  - Whisper
+  - Prokos (Auluran Biform)
+  - B’Dren Human
+  - Brae Human
+  - Dwerg Human
+  - Maantene (Recon Expression)
+  - Murex (Foundation Expression)
+  - Rakne (Infiltration Expression)
+  - Riezen (Divergent Swarm)
+  - Syndess (Pilot Expression)
+  - Mondi
+  - Praeti
+  - Ila (Progenitor Archon)
+  - U’Nonn (Progenitor Sovereign)
+  - Sha'nor
+  - Tenen (Sha’nor Spectral)
+  - Aetherion (Progenitor Construct)
+  - Eidolon (Aetherion Specialist)
+  - Intellect Construct (Pure AI)
+  - Swarm (Micro-Drone Synthetic)
+  - Weti
 recommended_factions:
   - The Outworlds
   - Coalition of Independent Worlds
@@ -46,6 +69,10 @@ recommended_factions:
   - Space Exploration Faction Template
   - Space Pirate Faction Template
   - Mercenary Faction Template
+  - The Silvermoon Vanguard
+  - Industrial Faction Template
+  - Space Religion Faction Template
+  - Space Tourism Faction Template
 recommended_occupations:
   - Drifter
   - Scout
@@ -70,8 +97,12 @@ costs:
   cp: 0
   bp: 0
 modifiers: []
+recommended_features:
+  - general-zero-g-training
+  - combat-tech-interface
+  - ability-environmental-adaptation
+  - ability-lightning-reflexes
 ---
-
 # 1.05.10. ORIGIN: SPACER (+1 WS)
 
 * **Executive Summary:** Born and raised aboard deep-space freighters, orbital stations, generation ships, or asteroid habitats (The Scrapyard).

@@ -12,15 +12,15 @@ meta_level: '0'
 wealth_modifier: '0'
 prominent_species: Variable (Non-Human)
 typical_archetypes:
-  - The Scout
-  - The Hunter
-  - The Emissary
-  - The Bio-Shaper
-  - The Survivor
-  - The Brute
-  - The Observer
-  - The Hive-Node
-  - The Infiltrator
+  - The Pathfinder
+  - The Manhunter
+  - The Envoy
+  - The Geneticist
+  - The Vagabond
+  - The Muscle
+  - The Archivist
+  - The Mystic
+  - The Ghost
   - The Xenologist
 skill_package:
   - Survival (+5)
@@ -53,6 +53,11 @@ recommended_species:
   - Thorn
   - Vassoth
   - Caprian
+  - Murex (Foundation Expression)
+  - Riezen (Divergent Swarm)
+  - Syndess (Pilot Expression)
+  - Mobula
+  - U’Nonn (Progenitor Sovereign)
 recommended_origins:
   - Hostile
   - Colony
@@ -66,7 +71,6 @@ keywords: >-
   instinctual-caste, alien-territory
 negative_keywords: 'human-centrism, terrestrial-culture, urban-bureaucracy, conventional-diplomacy'
 ---
-
 # 1.04. ARCHETYPAL FACTION: 01. ALIEN ENCLAVE (+1 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

@@ -30,8 +30,11 @@ keywords: >-
   force barrier, impassable energy wall, hard-light fortification, blast
   bulkhead, perimeter shield, kinetic wall
 negative_keywords: 'porous wire fence, open terrain, unfortified gap, flimsy wood'
+discipline_ids:
+  - metafocus-energy
+area: area-wall
+range: range-close
 ---
-
 # FORCE BARRIER Invocation
 
 ## Description & Ritual Details

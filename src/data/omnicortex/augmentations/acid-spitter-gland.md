@@ -2,9 +2,9 @@
 id: acid-spitter-gland
 name: Acid-Spitter Gland
 category: augmentations
-type: Bioware (Graft)
+type: aug_type-bioware
 subcategory: 'Biological: Bio-Weapons & Offense'
-location: Head (Throat)
+location: loc-head
 tech_level: 4
 meta_level: 0
 craft_dc: 15
@@ -30,6 +30,10 @@ mechanic: >-
   standard restraints in 1 round. 5 Nodes, TL 4, CR 15 (640 Cr).
 keywords: 'acid-spitter gland, augmentation, bioware (graft), tl-4'
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Head (Throat)
+body_location: loc-head
+augmentation_type_detail: Bioware (Graft)
+augmentation_type: aug_type-bioware
 ---
 Category: **Biological: Bio-Weapons & Offense**
 

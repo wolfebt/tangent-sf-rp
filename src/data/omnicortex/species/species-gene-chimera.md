@@ -3,7 +3,7 @@ id: species-gene-chimera
 name: Chimera (Gen-E)
 title: Chimera (Splice Transhuman)
 category: species
-parent_species: "Humans (Gen-E)"
+parent_species: Humans (Gen-E)
 type:
   - species_type-humanoid
 size:
@@ -19,10 +19,11 @@ bonus_attribute_points: 2
 specific_skill_bonuses: []
 bonus_skills: 5
 bonus_skill_choices:
-  - Perception
+  - Alertness
   - Athletics
   - Survival
-  - Combat
+  - Melee
+  - Ranged
 inherent_features: []
 bonus_features: 2
 bonus_feature_choices: []
@@ -142,13 +143,16 @@ traits: &ref_0
   - trait-bodyform-mutation
 species_traits: *ref_0
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - The Outworlds
   - Mercenary Faction Template
+  - Genetic Engineering Faction Template
+  - Mutant Faction Template
 recommended_origins:
   - Research
   - Hostile
   - Colony
+  - Spacer
 recommended_occupations:
   - Soldier
   - Scout
@@ -167,7 +171,6 @@ recommended_traits:
   - trait-scent
   - trait-longevity
 ---
-
 # **1.03.Humans.Chimera — Chimera (Spliced Gen-E)**
 
 ## **Mechanical Summary Matrix**

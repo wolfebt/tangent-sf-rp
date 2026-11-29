@@ -3,7 +3,7 @@ id: species-gene-base
 name: Gen-E (Base Engineered Human)
 title: Gen-E (Standard Engineered Transhuman)
 category: species
-parent_species: "Humans (Gen-E)"
+parent_species: Humans (Gen-E)
 type:
   - species_type-humanoid
 size:
@@ -21,7 +21,7 @@ bonus_skills: 5
 bonus_skill_choices:
   - Science
   - Athletics
-  - Discipline
+  - Metaphysics
   - Medicine
 inherent_features: []
 bonus_features: 1
@@ -142,7 +142,7 @@ description: >-
 traits: &ref_0 []
 species_traits: *ref_0
 recommended_factions:
-  - The Syndicate
+  - Incorporated Planetary Syndication (The Syndicate)
   - The Ascendancy
   - Genetic Engineering Faction Template
 recommended_origins:
@@ -168,7 +168,6 @@ recommended_traits:
   - trait-fast-heal
   - trait-longevity
 ---
-
 # **1.03.Humans.GenE — Gen-E (Base Engineered Humans)**
 
 ## **Mechanical Summary Matrix**

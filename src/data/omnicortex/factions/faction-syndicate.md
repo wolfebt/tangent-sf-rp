@@ -22,7 +22,7 @@ typical_archetypes:
   - The Socialite
   - The Decker
   - The Cyberneticist
-  - The Net-Architect
+  - The Net-architect
   - The Saboteur
 skill_package:
   - 'Computers (+4): Navigating the Mesh'
@@ -71,16 +71,38 @@ recommended_species:
   - Android
   - Skin (Infiltrator Synthetic)
   - Sentient Machine (Free Droid)
+  - Doppelganger (Shifter)
+  - Kovian
+  - Whisper
+  - Aquatican (Gen-E)
+  - Gen-E (Base Engineered Human)
+  - Chimera (Gen-E)
+  - Davae (Gen-E)
+  - Janissary (Gen-E)
+  - Aquarian Human
+  - Human (Base)
+  - Changeling (Doppelganger Hybrid)
+  - Danai (Davae Hybrid)
+  - Rautha Human
+  - Kizin
+  - Sefalin
+  - Biomechanical Synthetic
+  - Protocol (Task Automaton)
+  - Shell (Transferred Organic)
 recommended_origins:
   - Urban
   - Industrial
   - Research
+  - Aquatic
+  - Leisure
 recommended_occupations:
   - Merchant
   - Agent
   - Specialist
   - Criminal
   - Adept
+  - Builder
+  - Entertainer
 keywords: >-
   cyber-corporate, the-mesh, high-tech-cyberocracy, transhumanist,
   analytics-driven, slick-efficiency, corporate-espionage, algorithmic-control
@@ -88,7 +110,6 @@ negative_keywords: >-
   nature-worship, low-tech, mystic-ritual, altruistic, feudal-chivalry,
   unaugmented-purism, primitive
 ---
-
 # 1.04. MAJOR FACTION: INCORPORATED PLANETARY SYNDICATION — THE SYNDICATE (+4 WS)
 
 ## Executive Summary & Nov 2 Canonical Game Data

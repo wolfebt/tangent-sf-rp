@@ -15,9 +15,9 @@ recommended_origins:
   - Militaristic
   - Leisure
 recommended_factions:
-  - Impyrium (Praetorians)
-  - Dynasty (House Guard)
-  - Syndicate (Asset Protection)
+  - Impyrium Dominion
+  - Dracon Dynasty
+  - Incorporated Planetary Syndication (The Syndicate)
 essential_skills:
   - Athletics
   - Alertness
@@ -44,8 +44,21 @@ modifiers: []
 keywords: 'protector, sentinel, defender, stability, order, tank, interceptor'
 negative_keywords: 'fragile, unarmored, timid, evasive-sniper, chaotic-anarchist'
 cp_chassis: 80
+faction_subdivisions:
+  - Impyrium (Praetorians)
+  - Dynasty (House Guard)
+  - Syndicate (Asset Protection)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Draconian (Scaled Aeld)
+  - Draconic Human
+recommended_features:
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
 ---
-
 # The Protector
 
 

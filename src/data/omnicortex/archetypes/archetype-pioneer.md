@@ -15,9 +15,9 @@ recommended_origins:
   - Spacer
   - Research
 recommended_factions:
-  - Ascendancy (Explorers)
-  - Outworlds
-  - Coalition
+  - The Ascendancy
+  - The Outworlds
+  - Coalition of Independent Worlds
 essential_skills:
   - Knowledge (Survival)
   - Knowledge (Navigation)
@@ -44,8 +44,19 @@ modifiers: []
 keywords: 'pioneer, operative, artisan, adaptable, specialist, scout, knowledge'
 negative_keywords: 'incompetent, untrained, undisciplined'
 cp_chassis: 80
+faction_subdivisions:
+  - Ascendancy (Explorers)
+recommended_species:
+  - Human (Base)
+  - Dar (Auluran Hunter)
+  - Vajar (Wilder)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - general-quick
+  - special-acute-sense
+  - skill-self-sufficient
 ---
-
 # The Pioneer
 
 

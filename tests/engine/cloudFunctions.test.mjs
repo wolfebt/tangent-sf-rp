@@ -31,15 +31,24 @@ let mockFunctionsConfig = {
   }
 };
 
+let mockFirestoreImpl = null;
+
 const originalLoad = Module._load;
 Module._load = function (request, parent, isMain) {
   if (request === 'firebase-admin') {
-    return {
+    const adminMock = {
       initializeApp: () => {},
       auth: () => ({
         verifyIdToken: (token) => mockVerifyIdTokenImpl(token)
       })
     };
+    Object.defineProperty(adminMock, 'firestore', {
+      enumerable: true,
+      get() {
+        return mockFirestoreImpl ? () => mockFirestoreImpl : undefined;
+      }
+    });
+    return adminMock;
   }
   if (request === 'firebase-functions') {
     return {
@@ -194,7 +203,11 @@ test('Cloud Functions [getLiveKitToken]: Enforces mandatory roomName and prevent
   assert.equal(decodedPayload.sub, 'player-uid-123');
   assert.equal(decodedPayload.video.room, 'tactical-sector-7');
   assert.equal(decodedPayload.video.roomJoin, true);
-  assert.equal(decodedPayload.metadata, JSON.stringify({ squad: 'Vanguard' }));
+  assert.deepEqual(JSON.parse(decodedPayload.metadata), {
+    squad: 'Vanguard',
+    serverRole: 'operative',
+    isGm: false
+  });
 });
 
 test('Cloud Functions [getLiveKitToken]: Allows GM/Admin role to override identity for NPC/bot broadcasting', async () => {
@@ -390,6 +403,137 @@ test('Cloud Functions [geminiProxy]: Validates auth, prompt parameter, and forwa
   }
 });
 
+test('Cloud Functions [getLiveKitToken]: Enforces normalized room ACLs (tangent_freq_, tangent_squad_, dm_, custom_, public_) and stamps server-authoritative metadata', async () => {
+  const mockDocs = {
+    'game_groups/squad1': {
+      creatorId: 'player-uid-123',
+      coArchitects: [],
+      members: ['player-uid-123', 'member-uid-456']
+    },
+    'channels/dm_player_a_b': {
+      type: 'direct',
+      isPublic: false,
+      createdById: 'player-uid-123',
+      members: ['player-uid-123', 'member-uid-456']
+    },
+    'channels/custom_priv1': {
+      type: 'custom',
+      isPublic: false,
+      createdById: 'owner-uid-789',
+      members: ['owner-uid-789', 'player-uid-123']
+    }
+  };
+
+  const prevVerify = mockVerifyIdTokenImpl;
+  mockVerifyIdTokenImpl = async (token) => {
+    if (token === 'creator-token') return { uid: 'player-uid-123', name: 'Creator' };
+    if (token === 'member-token') return { uid: 'member-uid-456', name: 'Member' };
+    if (token === 'outsider-token') return { uid: 'outsider-uid-000', name: 'Outsider' };
+    return prevVerify(token);
+  };
+
+  mockFirestoreImpl = {
+    collection: (colName) => ({
+      doc: (docId) => ({
+        get: async () => {
+          const data = mockDocs[`${colName}/${docId}`];
+          return data ? { exists: true, data: () => data } : { exists: false, data: () => undefined };
+        }
+      })
+    })
+  };
+
+  try {
+    // 1. Non-member blocked from tangent_freq_group_chan_squad1 and tangent_squad_squad1
+    for (const roomName of ['tangent_freq_group_chan_squad1', 'tangent_squad_squad1']) {
+      const outsiderCtx = createMockHttpContext({
+        method: 'POST',
+        headers: { authorization: 'Bearer outsider-token' },
+        body: { roomName }
+      });
+      await getLiveKitToken(outsiderCtx.req, outsiderCtx.res);
+      assert.equal(outsiderCtx.res.getStatusCode(), 403, `Outsider must be rejected for ${roomName}`);
+    }
+
+    // 2. Creator gets architect serverRole & isGm: true; standard member gets operative & isGm: false even when trying to spoof metadata
+    const creatorCtx = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer creator-token' },
+      body: { roomName: 'tangent_freq_group_chan_squad1', metadata: { handle: 'Creator', role: 'Pilot' } }
+    });
+    await getLiveKitToken(creatorCtx.req, creatorCtx.res);
+    assert.equal(creatorCtx.res.getStatusCode(), 200);
+    const creatorPayload = JSON.parse(Buffer.from(creatorCtx.res.getBody().token.split('.')[1], 'base64url').toString('utf8'));
+    const creatorMeta = JSON.parse(creatorPayload.metadata);
+    assert.equal(creatorMeta.serverRole, 'architect');
+    assert.equal(creatorMeta.isGm, true);
+
+    const memberSpoofCtx = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer member-token' },
+      body: {
+        roomName: 'tangent_squad_squad1',
+        metadata: { handle: 'Member', role: 'GM', isGm: true, serverRole: 'admin' }
+      }
+    });
+    await getLiveKitToken(memberSpoofCtx.req, memberSpoofCtx.res);
+    assert.equal(memberSpoofCtx.res.getStatusCode(), 200);
+    const memberPayload = JSON.parse(Buffer.from(memberSpoofCtx.res.getBody().token.split('.')[1], 'base64url').toString('utf8'));
+    const memberMeta = JSON.parse(memberPayload.metadata);
+    assert.equal(memberMeta.serverRole, 'operative', 'Server must overwrite spoofed serverRole');
+    assert.equal(memberMeta.isGm, false, 'Server must overwrite spoofed isGm');
+    assert.equal(memberMeta.role, undefined, 'Raw client role key must be stripped');
+    assert.equal(memberMeta.personaRole, 'GM', 'Display persona role is preserved separately from authority');
+
+    // 3. DM & private custom channel ACL checks
+    const dmOutsider = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer outsider-token' },
+      body: { roomName: 'tangent_freq_dm_player_a_b' }
+    });
+    await getLiveKitToken(dmOutsider.req, dmOutsider.res);
+    assert.equal(dmOutsider.res.getStatusCode(), 403);
+
+    const dmMember = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer member-token' },
+      body: { roomName: 'tangent_freq_dm_player_a_b' }
+    });
+    await getLiveKitToken(dmMember.req, dmMember.res);
+    assert.equal(dmMember.res.getStatusCode(), 200);
+
+    const customOutsider = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer outsider-token' },
+      body: { roomName: 'tangent_freq_custom_priv1' }
+    });
+    await getLiveKitToken(customOutsider.req, customOutsider.res);
+    assert.equal(customOutsider.res.getStatusCode(), 403);
+
+    const customMember = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer creator-token' },
+      body: { roomName: 'tangent_freq_custom_priv1' }
+    });
+    await getLiveKitToken(customMember.req, customMember.res);
+    assert.equal(customMember.res.getStatusCode(), 200);
+
+    // 4. Public channel admits any authenticated user as operative
+    const publicCtx = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer outsider-token' },
+      body: { roomName: 'tangent_freq_public_general' }
+    });
+    await getLiveKitToken(publicCtx.req, publicCtx.res);
+    assert.equal(publicCtx.res.getStatusCode(), 200);
+    const pubPayload = JSON.parse(Buffer.from(publicCtx.res.getBody().token.split('.')[1], 'base64url').toString('utf8'));
+    assert.equal(JSON.parse(pubPayload.metadata).isGm, false);
+  } finally {
+    mockFirestoreImpl = null;
+    mockVerifyIdTokenImpl = prevVerify;
+  }
+});
+
 test('Cloud Functions [geminiImageProxy]: Auth guard, model allowlist, prompt bounds, Imagen success & secret redaction', async () => {
   assert.equal(typeof geminiImageProxy, 'function');
 
@@ -477,6 +621,137 @@ test('Cloud Functions [geminiImageProxy]: Auth guard, model allowlist, prompt bo
     }
   } finally {
     globalThis.fetch = origFetch;
+  }
+});
+
+test('Cloud Functions [getLiveKitToken]: Enforces normalized room ACLs (tangent_freq_, tangent_squad_, dm_, custom_, public_) and stamps server-authoritative metadata', async () => {
+  const mockDocs = {
+    'game_groups/squad1': {
+      creatorId: 'player-uid-123',
+      coArchitects: [],
+      members: ['player-uid-123', 'member-uid-456']
+    },
+    'channels/dm_player_a_b': {
+      type: 'direct',
+      isPublic: false,
+      createdById: 'player-uid-123',
+      members: ['player-uid-123', 'member-uid-456']
+    },
+    'channels/custom_priv1': {
+      type: 'custom',
+      isPublic: false,
+      createdById: 'owner-uid-789',
+      members: ['owner-uid-789', 'player-uid-123']
+    }
+  };
+
+  const prevVerify = mockVerifyIdTokenImpl;
+  mockVerifyIdTokenImpl = async (token) => {
+    if (token === 'creator-token') return { uid: 'player-uid-123', name: 'Creator' };
+    if (token === 'member-token') return { uid: 'member-uid-456', name: 'Member' };
+    if (token === 'outsider-token') return { uid: 'outsider-uid-000', name: 'Outsider' };
+    return prevVerify(token);
+  };
+
+  mockFirestoreImpl = {
+    collection: (colName) => ({
+      doc: (docId) => ({
+        get: async () => {
+          const data = mockDocs[`${colName}/${docId}`];
+          return data ? { exists: true, data: () => data } : { exists: false, data: () => undefined };
+        }
+      })
+    })
+  };
+
+  try {
+    // 1. Non-member blocked from tangent_freq_group_chan_squad1 and tangent_squad_squad1
+    for (const roomName of ['tangent_freq_group_chan_squad1', 'tangent_squad_squad1']) {
+      const outsiderCtx = createMockHttpContext({
+        method: 'POST',
+        headers: { authorization: 'Bearer outsider-token' },
+        body: { roomName }
+      });
+      await getLiveKitToken(outsiderCtx.req, outsiderCtx.res);
+      assert.equal(outsiderCtx.res.getStatusCode(), 403, `Outsider must be rejected for ${roomName}`);
+    }
+
+    // 2. Creator gets architect serverRole & isGm: true; standard member gets operative & isGm: false even when trying to spoof metadata
+    const creatorCtx = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer creator-token' },
+      body: { roomName: 'tangent_freq_group_chan_squad1', metadata: { handle: 'Creator', role: 'Pilot' } }
+    });
+    await getLiveKitToken(creatorCtx.req, creatorCtx.res);
+    assert.equal(creatorCtx.res.getStatusCode(), 200);
+    const creatorPayload = JSON.parse(Buffer.from(creatorCtx.res.getBody().token.split('.')[1], 'base64url').toString('utf8'));
+    const creatorMeta = JSON.parse(creatorPayload.metadata);
+    assert.equal(creatorMeta.serverRole, 'architect');
+    assert.equal(creatorMeta.isGm, true);
+
+    const memberSpoofCtx = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer member-token' },
+      body: {
+        roomName: 'tangent_squad_squad1',
+        metadata: { handle: 'Member', role: 'GM', isGm: true, serverRole: 'admin' }
+      }
+    });
+    await getLiveKitToken(memberSpoofCtx.req, memberSpoofCtx.res);
+    assert.equal(memberSpoofCtx.res.getStatusCode(), 200);
+    const memberPayload = JSON.parse(Buffer.from(memberSpoofCtx.res.getBody().token.split('.')[1], 'base64url').toString('utf8'));
+    const memberMeta = JSON.parse(memberPayload.metadata);
+    assert.equal(memberMeta.serverRole, 'operative', 'Server must overwrite spoofed serverRole');
+    assert.equal(memberMeta.isGm, false, 'Server must overwrite spoofed isGm');
+    assert.equal(memberMeta.role, undefined, 'Raw client role key must be stripped');
+    assert.equal(memberMeta.personaRole, 'GM', 'Display persona role is preserved separately from authority');
+
+    // 3. DM & private custom channel ACL checks
+    const dmOutsider = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer outsider-token' },
+      body: { roomName: 'tangent_freq_dm_player_a_b' }
+    });
+    await getLiveKitToken(dmOutsider.req, dmOutsider.res);
+    assert.equal(dmOutsider.res.getStatusCode(), 403);
+
+    const dmMember = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer member-token' },
+      body: { roomName: 'tangent_freq_dm_player_a_b' }
+    });
+    await getLiveKitToken(dmMember.req, dmMember.res);
+    assert.equal(dmMember.res.getStatusCode(), 200);
+
+    const customOutsider = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer outsider-token' },
+      body: { roomName: 'tangent_freq_custom_priv1' }
+    });
+    await getLiveKitToken(customOutsider.req, customOutsider.res);
+    assert.equal(customOutsider.res.getStatusCode(), 403);
+
+    const customMember = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer creator-token' },
+      body: { roomName: 'tangent_freq_custom_priv1' }
+    });
+    await getLiveKitToken(customMember.req, customMember.res);
+    assert.equal(customMember.res.getStatusCode(), 200);
+
+    // 4. Public channel admits any authenticated user as operative
+    const publicCtx = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer outsider-token' },
+      body: { roomName: 'tangent_freq_public_general' }
+    });
+    await getLiveKitToken(publicCtx.req, publicCtx.res);
+    assert.equal(publicCtx.res.getStatusCode(), 200);
+    const pubPayload = JSON.parse(Buffer.from(publicCtx.res.getBody().token.split('.')[1], 'base64url').toString('utf8'));
+    assert.equal(JSON.parse(pubPayload.metadata).isGm, false);
+  } finally {
+    mockFirestoreImpl = null;
+    mockVerifyIdTokenImpl = prevVerify;
   }
 });
 

@@ -6,7 +6,7 @@ damage: 6d8
 range: 25ft cone
 ammo: '10'
 description: Wide-mouth room-clearing scattergun unleashing a broad 25ft shrapnel cone.
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Ranged (Ballistic)
 wielding: Two-Handed
 costs:
@@ -41,10 +41,10 @@ rate_of_fire: Single
 craft_dc: 15
 design_dc: 15
 cost: 640
-special: '+10ft spread, -1d damage (Point Blank 10ft: +5 Strike, Advantage Dmg)'
+special: '+10ft spread, -1d damage (Point Blank 10ft: +5 Strike / Advantage Dmg'
 mechanic: >-
   Damage: 6d8 (Kinetic) | Range: 25ft cone | Ammo: 10 | Special: +10ft spread,
-  -1d damage (Point Blank 10ft: +5 Strike, Advantage Dmg) | Craft DC: 15 (640
+  -1d damage (Point Blank 10ft: +5 Strike / Advantage Dmg | Craft DC: 15 (640
   Cr)
 ---
 Wide-mouth room-clearing scattergun unleashing a broad 25ft shrapnel cone.

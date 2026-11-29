@@ -87,16 +87,30 @@ export default defineConfig(({ command, mode }) => {
         : {})
     },
     server: {
-    watch: {
-      ignored: [
-        '**/docs/!(game_rules)/**',
-        '**/src/data/omnicortex/compendium/**',
-        '**/playwright-report/**',
-        '**/test-results/**',
-        '**/.git/**'
-      ]
-    }
-  },
+      proxy: {
+        '/getLiveKitToken': {
+          target: env.VITE_FUNCTIONS_PROXY_TARGET || 'http://127.0.0.1:5001/tangent-rpg-dbm/us-central1',
+          changeOrigin: true,
+        },
+        '/geminiProxy': {
+          target: env.VITE_FUNCTIONS_PROXY_TARGET || 'http://127.0.0.1:5001/tangent-rpg-dbm/us-central1',
+          changeOrigin: true,
+        },
+        '/geminiImageProxy': {
+          target: env.VITE_FUNCTIONS_PROXY_TARGET || 'http://127.0.0.1:5001/tangent-rpg-dbm/us-central1',
+          changeOrigin: true,
+        },
+      },
+      watch: {
+        ignored: [
+          '**/docs/!(game_rules)/**',
+          '**/src/data/omnicortex/compendium/**',
+          '**/playwright-report/**',
+          '**/test-results/**',
+          '**/.git/**'
+        ]
+      }
+    },
   build: {
     chunkSizeWarningLimit: 5000,
     rollupOptions: {
@@ -175,7 +189,7 @@ export default defineConfig(({ command, mode }) => {
         globPatterns: ['**/*.{html,ico,png,svg,jpg,jpeg,webp}'],
         maximumFileSizeToCacheInBytes: 10000000,
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api/, /^\/__(.*)/],
+        navigateFallbackDenylist: [/^\/api/, /^\/__(.*)/, /^\/getLiveKitToken/, /^\/geminiProxy/, /^\/geminiImageProxy/],
         runtimeCaching: [
           {
             urlPattern: /\/data\/compendiumSeed\.json$/i,
@@ -192,7 +206,7 @@ export default defineConfig(({ command, mode }) => {
             }
           },
           {
-            urlPattern: /^\/api\/.*/i,
+            urlPattern: /^\/(api\/.*|getLiveKitToken|geminiProxy|geminiImageProxy)/i,
             handler: 'NetworkOnly'
           },
           {

@@ -7,7 +7,7 @@ range: 10ft Reach
 description: >-
   Weighted steel fighting chain with 10ft reach capable of entangling limbs and
   weapons.
-damage_type: Kinetic
+damage_type: damage-kinetic-blunt
 classification: Melee (Blunt)
 wielding: Two-Handed
 costs:

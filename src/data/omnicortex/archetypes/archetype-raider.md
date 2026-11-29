@@ -15,8 +15,8 @@ recommended_origins:
   - Colony
   - Militaristic
 recommended_factions:
-  - Outworlds (Pirates)
-  - Coalition (Rebels)
+  - The Outworlds
+  - Coalition of Independent Worlds
 essential_skills:
   - Intimidation
   - Athletics
@@ -41,8 +41,18 @@ modifiers: []
 keywords: 'raider, operative, artisan, adaptable, specialist, aggression, survival'
 negative_keywords: 'incompetent, untrained, undisciplined'
 cp_chassis: 80
+faction_subdivisions:
+  - Outworlds (Pirates)
+  - Coalition (Rebels)
+recommended_species:
+  - Human (Base)
+  - Gen-E (Base Engineered Human)
+  - Argynt Human
+recommended_features:
+  - combat-combat-expertise
+  - general-tough
+  - combat-weapon-focus
 ---
-
 # The Raider
 
 

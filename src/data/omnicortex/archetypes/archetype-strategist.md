@@ -16,9 +16,9 @@ recommended_origins:
   - Urban
   - Militaristic
 recommended_factions:
-  - Mekan (Logic Engines)
-  - Impyrium (Tacticians)
-  - Ascendancy
+  - The Mekan Collective
+  - Impyrium Dominion
+  - The Ascendancy
 essential_skills:
   - Knowledge (Investigation)
   - Insight
@@ -45,8 +45,19 @@ modifiers: []
 keywords: 'strategist, savant, rational, intellect, utility, investigation, puzzle solver'
 negative_keywords: 'mindless-brute, reckless, illiterate'
 cp_chassis: 80
+faction_subdivisions:
+  - Mekan (Logic Engines)
+  - Impyrium (Tacticians)
+recommended_species:
+  - Human (Base)
+  - Janissary (Gen-E)
+  - Impyrium Regi (Gen-E)
+  - Android
+  - Cyberform Human
+recommended_features:
+  - general-quick
+  - ability-iron-will
 ---
-
 # The Strategist
 
 

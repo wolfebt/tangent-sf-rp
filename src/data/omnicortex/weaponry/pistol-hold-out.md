@@ -6,7 +6,7 @@ damage: 1d8
 range: 20ft
 ammo: '2'
 description: Palm-sized derringer or backup pistol built for deep concealment.
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Ranged (Ballistic)
 wielding: One-Handed
 costs:

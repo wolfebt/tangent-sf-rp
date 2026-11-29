@@ -5,7 +5,7 @@ category: weaponry
 damage: By Grenade (*)
 range: 100ft
 ammo: 1/10
-damage_type: Kinetic
+damage_type: damage-kinetic-concussive
 classification: Heavy (Ballistic)
 wielding: Two-Handed
 costs:

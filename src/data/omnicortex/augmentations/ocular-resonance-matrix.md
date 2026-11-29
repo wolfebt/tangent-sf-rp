@@ -2,9 +2,9 @@
 id: ocular-resonance-matrix
 name: Ocular Resonance Matrix (Ethersight Lenses)
 category: augmentations
-type: Meta-Augmentation (Sensory)
+type: aug_type-metaphysical
 subcategory: 'Metaphysical: Sensory & Perception Implants'
-location: Head (Eyes)
+location: loc-head
 tech_level: 4
 meta_level: 4
 craft_dc: 20
@@ -33,6 +33,10 @@ keywords: >-
   ocular resonance matrix (ethersight lenses), augmentation, meta-augmentation
   (sensory), tl-4
 negative_keywords: 'unaugmented, pure-organic'
+body_location_detail: Head (Eyes)
+body_location: loc-head
+augmentation_type_detail: Meta-Augmentation (Sensory)
+augmentation_type: aug_type-metaphysical
 ---
 Category: **Metaphysical: Sensory & Perception Implants**
 

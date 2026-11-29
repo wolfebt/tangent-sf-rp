@@ -7,7 +7,7 @@ range: 10ft Reach
 description: >-
   Heavy axe-and-spike head mounted on a long haft for sweeping reach and trip
   attacks.
-damage_type: Kinetic
+damage_type: damage-kinetic-slashing
 classification: Melee (Slashing)
 wielding: Two-Handed
 costs:

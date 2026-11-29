@@ -6,7 +6,7 @@ damage: 2d6 Pyro
 range: 30ft
 ammo: 4/8
 description: Pressurized chemical projector saturating targets in sticky napalm.
-damage_type: Thermal (Pyro/Cryo)
+damage_type: damage-energy-pyro
 classification: Heavy (Ballistic)
 wielding: Two-Handed
 costs:

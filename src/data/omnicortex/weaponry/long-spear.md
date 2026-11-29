@@ -5,7 +5,7 @@ category: weaponry
 damage: 2d6
 range: 10ft Reach
 description: Long-shafted infantry pike with 10ft reach and tripping capability.
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Melee (Piercing)
 wielding: Two-Handed
 costs:

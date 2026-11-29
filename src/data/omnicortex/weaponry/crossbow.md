@@ -4,7 +4,7 @@ name: Crossbow
 category: weaponry
 damage: 2d6
 range: 75ft
-damage_type: Kinetic
+damage_type: damage-kinetic-piercing
 classification: Ranged (Ballistic)
 wielding: Two-Handed
 costs:
