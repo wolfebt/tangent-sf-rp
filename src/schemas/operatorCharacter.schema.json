@@ -1,0 +1,421 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tangent-rpg.bastion/schemas/operator_character.schema.json",
+  "title": "Tangent Operator Character Sheet (v6 Canonical)",
+  "type": "object",
+  "required": [
+    "name",
+    "power_tier",
+    "cp_budget",
+    "identity",
+    "attributes",
+    "saves",
+    "pools",
+    "skills",
+    "features",
+    "equipment_udu"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "power_tier": {
+      "type": "string",
+      "enum": [
+        "Tier 1: Operative (150-199 CP)",
+        "Tier 2: Tactical (200-299 CP)",
+        "Tier 3: Strategic (300-449 CP)",
+        "Tier 4: Mythic (450+ CP)"
+      ]
+    },
+    "cp_budget": {
+      "type": "object",
+      "required": [
+        "total_cp_budget",
+        "archetype_chassis_cp",
+        "customization_cp_spent",
+        "personal_hindrance_cp_gained",
+        "net_cp_balanced"
+      ],
+      "properties": {
+        "total_cp_budget": {
+          "type": "integer",
+          "minimum": 150,
+          "description": "Base creation budget (150 CP for starting Tier 1 Operators)"
+        },
+        "archetype_chassis_cp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80,
+          "description": "Optional Suggested Archetype Guidance CP (0 to 80 CP at straight 1-for-1 CP rates per LAW-58, or 0 for 150-CP Free-Build)"
+        },
+        "customization_cp_spent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "personal_hindrance_cp_gained": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Capped at +10 CP; Species disadvantages and Stigmas are exempt"
+        },
+        "species_disadvantage_cp_refund": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "award_points_earned": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Post-creation Award Points (AP) spent 1-for-1 (1 AP = 1 CP)"
+        },
+        "ap_debt": {
+          "type": "integer",
+          "maximum": 0,
+          "description": "Revivification Award Points Debt (-5 AP Debt per clinical death revivification)"
+        },
+        "background_trait_policy": {
+          "type": "string",
+          "enum": [
+            "faction_2_origin_2_occupation_2",
+            "origin_2_occupation_2",
+            "origin_1_faction_1_occupation_2",
+            "origin_2_occupation_2_faction_1"
+          ],
+          "description": "Canonical LAW-04 default faction_2_origin_2_occupation_2 grants 2 Faction + 2 Origin + 2 Occupation = 6 Free Traits (0 CP)"
+        },
+        "net_cp_balanced": {
+          "type": "boolean",
+          "const": true
+        },
+        "tl_ml_choice_bank_cp": {
+          "type": "integer",
+          "description": "+/-10 CP per step from Baseline TL 3 / ML 3 up to Playable TL 5 / ML 5 (100% exempt from +10 CP personal hindrance cap per LAW-34)"
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "species",
+        "archetype",
+        "faction",
+        "origin",
+        "occupation"
+      ],
+      "properties": {
+        "species": {
+          "type": "string"
+        },
+        "archetype": {
+          "type": "string"
+        },
+        "faction": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "occupation": {
+          "type": "string"
+        },
+        "mbti_profile": {
+          "type": "string"
+        }
+      }
+    },
+    "attributes": {
+      "type": "object",
+      "required": [
+        "STR",
+        "AGI",
+        "STA",
+        "INT",
+        "WIS",
+        "CHA"
+      ],
+      "properties": {
+        "STR": {
+          "type": "integer",
+          "description": "Strength (Might)"
+        },
+        "AGI": {
+          "type": "integer",
+          "description": "Agility (Reflex)"
+        },
+        "STA": {
+          "type": "integer",
+          "description": "Stamina (Fortitude & Base Toughness; never scales Vitality/Health)"
+        },
+        "INT": {
+          "type": "integer",
+          "description": "Intellect (Reason)"
+        },
+        "WIS": {
+          "type": "integer",
+          "description": "Wisdom (Willpower)"
+        },
+        "CHA": {
+          "type": "integer",
+          "description": "Charisma (Etiquette)"
+        }
+      }
+    },
+    "saves": {
+      "type": "object",
+      "description": "Active = 2d10 + 2 + (2 * Attr) + Feature; Passive CR = 12 + (2 * Attr) + Feature",
+      "required": [
+        "might",
+        "reflex",
+        "fortitude",
+        "reason",
+        "willpower",
+        "etiquette"
+      ],
+      "properties": {
+        "might": {
+          "$ref": "#/$defs/save_pair"
+        },
+        "reflex": {
+          "$ref": "#/$defs/save_pair"
+        },
+        "fortitude": {
+          "$ref": "#/$defs/save_pair"
+        },
+        "reason": {
+          "$ref": "#/$defs/save_pair"
+        },
+        "willpower": {
+          "$ref": "#/$defs/save_pair"
+        },
+        "etiquette": {
+          "$ref": "#/$defs/save_pair"
+        }
+      }
+    },
+    "pools": {
+      "type": "object",
+      "required": [
+        "chassis_biology",
+        "vitality_max",
+        "health_max",
+        "structure_max",
+        "cp_spent_on_pools",
+        "base_toughness_from_sta",
+        "stability_points_max",
+        "karma_max"
+      ],
+      "properties": {
+        "chassis_biology": {
+          "type": "string",
+          "enum": [
+            "Biological",
+            "Synthetic/Construct"
+          ]
+        },
+        "vitality_max": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "health_max": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "structure_max": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cp_spent_on_pools": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "base_toughness_from_sta": {
+          "type": "integer",
+          "description": "Equals STA score; subtracts point-for-point after Armor DR down to a 0 damage floor"
+        },
+        "effective_stacked_armor_dr": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Diminishing Returns Cross-Domain Armor DR: Highest Domain DR + sum(ceil(Additional Domain DR / 5))"
+        },
+        "armor_domains": {
+          "type": "object",
+          "properties": {
+            "biological_dr": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cybernetic_dr": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "metaphysical_dr": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wearable_dr": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "stability_points_max": {
+          "type": "integer",
+          "description": "STA + 5"
+        },
+        "karma_max": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "essence_max": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "STR + AGI + STA + INT + WIS + CHA + Attune Rank"
+        }
+      }
+    },
+    "skills": {
+      "type": "object",
+      "required": [
+        "background_sp_allocated",
+        "customization_sp_allocated",
+        "entries"
+      ],
+      "properties": {
+        "background_sp_allocated": {
+          "type": "integer",
+          "const": 60
+        },
+        "customization_sp_allocated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "skill_name",
+              "rank",
+              "governing_attribute",
+              "total_modifier"
+            ],
+            "properties": {
+              "skill_name": {
+                "type": "string"
+              },
+              "rank": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20,
+                "description": "Base Skill Rank (0-20; Character Creation cap = Rank 11)"
+              },
+              "governing_attribute": {
+                "type": "string",
+                "enum": [
+                  "STR",
+                  "AGI",
+                  "STA",
+                  "INT",
+                  "WIS",
+                  "CHA"
+                ]
+              },
+              "specializations": {
+                "type": "array",
+                "description": "Built-up Specialization sub-skills (Rank 1-10 at 1 SP/CP each; requires Base Skill Rank >= 6; unlocks effective Ranks 21-30)",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "rank"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "rank": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10
+                    }
+                  }
+                }
+              },
+              "specialties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "total_modifier": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "traits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hindrances": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "equipment_udu": {
+      "type": "object",
+      "required": [
+        "wealth_score",
+        "sockets_used",
+        "sockets_max"
+      ],
+      "properties": {
+        "wealth_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "liquid_credits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sockets_used": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sockets_max": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "save_pair": {
+      "type": "object",
+      "required": [
+        "active_bonus",
+        "passive_cr"
+      ],
+      "properties": {
+        "active_bonus": {
+          "type": "integer"
+        },
+        "passive_cr": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

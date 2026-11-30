@@ -37,3 +37,7 @@ functions/.secret.local
 playwright-report/
 test-results/
 inspection-screenshots/
+
+# Compendium compiler cache and staging outputs
+.cache/
+build/

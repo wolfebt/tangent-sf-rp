@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tangent-rpg.bastion/schemas/mecha_automata.schema.json",
+  "title": "Tangent Tier 2 Mecha, Vehicle & Automata Stat Block",
+  "type": "object",
+  "required": [
+    "designation",
+    "classification",
+    "tech_level",
+    "faction_skin",
+    "size_and_scale",
+    "structure_and_defense",
+    "udu_mounts",
+    "economics",
+    "propulsion",
+    "loadout"
+  ],
+  "properties": {
+    "designation": {
+      "type": "string"
+    },
+    "classification": {
+      "type": "string"
+    },
+    "tech_level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "meta_level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6
+    },
+    "faction_skin": {
+      "type": "string"
+    },
+    "size_and_scale": {
+      "type": "object",
+      "required": [
+        "size_category",
+        "scale_multiplier",
+        "garaging_mounts_required",
+        "garaging_modules_required"
+      ],
+      "properties": {
+        "size_category": {
+          "type": "string",
+          "enum": [
+            "Small",
+            "Medium",
+            "Large",
+            "Huge",
+            "Gargantuan",
+            "Colossal",
+            "Enormous",
+            "Titanic",
+            "Super Gargantuan",
+            "Mega Colossal"
+          ]
+        },
+        "scale_multiplier": {
+          "type": "number",
+          "enum": [
+            0.5,
+            1,
+            2,
+            5,
+            10,
+            20,
+            40,
+            80,
+            160,
+            320
+          ]
+        },
+        "garaging_mounts_required": {
+          "type": "number",
+          "description": "Equals scale_multiplier (1 Mount = 1x Scale Multiplier)"
+        },
+        "garaging_modules_required": {
+          "type": "number",
+          "description": "garaging_mounts_required / 10"
+        }
+      }
+    },
+    "structure_and_defense": {
+      "type": "object",
+      "required": [
+        "table_base_sp_precalculated",
+        "tl_sp_multiplier",
+        "final_sp",
+        "armor_dr",
+        "defense_cr"
+      ],
+      "properties": {
+        "table_base_sp_precalculated": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Pre-calculated SP from Size Table; never multiply by scale_multiplier"
+        },
+        "tl_sp_multiplier": {
+          "type": "number",
+          "minimum": 0.5
+        },
+        "final_sp": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "armor_dr": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shield_dr": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defense_cr": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "udu_mounts": {
+      "type": "object",
+      "required": [
+        "total_mounts_capacity",
+        "mounts_allocated",
+        "vft_extra_forms"
+      ],
+      "properties": {
+        "total_mounts_capacity": {
+          "type": "number",
+          "minimum": 0.5
+        },
+        "mounts_allocated": {
+          "type": "number",
+          "minimum": 0
+        },
+        "vft_extra_forms": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "-10% Mount capacity per extra Variable Form Technology mode"
+        }
+      }
+    },
+    "economics": {
+      "type": "object",
+      "required": [
+        "final_crafting_cr",
+        "credit_value",
+        "pristine_material_cost_50pct",
+        "scrap_mass_value_required_5x"
+      ],
+      "properties": {
+        "final_crafting_cr": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "credit_value": {
+          "type": "integer",
+          "minimum": 8
+        },
+        "pristine_material_cost_50pct": {
+          "type": "number",
+          "minimum": 4
+        },
+        "scrap_mass_value_required_5x": {
+          "type": "number",
+          "minimum": 40
+        }
+      }
+    },
+    "propulsion": {
+      "type": "object",
+      "required": [
+        "system_type",
+        "base_speed_ft",
+        "scaled_tactical_speed_ft",
+        "handling_mod"
+      ],
+      "properties": {
+        "system_type": {
+          "type": "string"
+        },
+        "base_speed_ft": {
+          "type": "number",
+          "minimum": 0
+        },
+        "scaled_tactical_speed_ft": {
+          "type": "number",
+          "minimum": 0
+        },
+        "handling_mod": {
+          "type": "integer"
+        }
+      }
+    },
+    "automata_core": {
+      "type": "object",
+      "required": [
+        "is_automata"
+      ],
+      "properties": {
+        "is_automata": {
+          "type": "boolean"
+        },
+        "processor_rating": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "total_skill_ranks": {
+          "type": "integer"
+        },
+        "max_skill_rank_cap": {
+          "type": "integer"
+        },
+        "initiative_formula": {
+          "type": "string"
+        }
+      }
+    },
+    "loadout": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "mounts_used",
+          "base_damage",
+          "scaled_damage"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "mounts_used": {
+            "type": "number",
+            "minimum": 0
+          },
+          "base_damage": {
+            "type": "string"
+          },
+          "scaled_damage": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

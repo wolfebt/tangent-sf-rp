@@ -1,0 +1,4603 @@
+{
+  "ssot_version": "6.309",
+  "source_folder_id": "1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3",
+  "generated_at": "2026-11-30T17:15:14.930Z",
+  "total_active_docs": 309,
+  "docs": [
+    {
+      "queue_id": "Q-001",
+      "gdoc_id": "1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM",
+      "name": "00.02 BASTION CORE FORMULAS & ERRATA ENGINE",
+      "canonical_path": "00.02 BASTION CORE FORMULAS & ERRATA ENGINE",
+      "volume": "root",
+      "plane_a_category": "core-formulas",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics"
+      ],
+      "cache_rel_path": "00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md",
+      "modifiedTime": "2026-11-30T07:59:03.977Z"
+    },
+    {
+      "queue_id": "00.03",
+      "gdoc_id": "1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo",
+      "name": "00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE",
+      "canonical_path": "00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE",
+      "volume": "root",
+      "plane_a_category": "aesthetics",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [],
+      "cache_rel_path": "00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE.md",
+      "modifiedTime": "2026-11-29T10:02:12.239Z"
+    },
+    {
+      "queue_id": "Q-002",
+      "gdoc_id": "1xlMcxhyrf1KL8R5ruEvQA2V6roc72k73GakMYqYluuM",
+      "name": "1.00 INTRODUCTION",
+      "canonical_path": "operator/1.00 INTRODUCTION",
+      "volume": "operator",
+      "plane_a_category": "introduction",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "universe"
+      ],
+      "cache_rel_path": "operator/1.00 INTRODUCTION.md",
+      "modifiedTime": "2026-11-18T12:10:23.348Z"
+    },
+    {
+      "queue_id": "Q-003",
+      "gdoc_id": "1-f3RAns1CeMgQ0kG4GxlJfQ_2kp-6pFOOKNrQzeB3q8",
+      "name": "1.00.Glossary",
+      "canonical_path": "operator/introduction/1.00.Glossary",
+      "volume": "operator",
+      "plane_a_category": "glossary",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "universe"
+      ],
+      "cache_rel_path": "operator/introduction/1.00.Glossary.md",
+      "modifiedTime": "2026-11-18T14:18:18.951Z"
+    },
+    {
+      "queue_id": "Q-004",
+      "gdoc_id": "1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM",
+      "name": "1.01 CHARACTER CREATION",
+      "canonical_path": "operator/1.01 CHARACTER CREATION",
+      "volume": "operator",
+      "plane_a_category": "character-creation",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "traits"
+      ],
+      "cache_rel_path": "operator/1.01 CHARACTER CREATION.md",
+      "modifiedTime": "2026-11-18T14:53:13.110Z"
+    },
+    {
+      "queue_id": "Q-005",
+      "gdoc_id": "1VbbE0iTE7svdiHpk3NFC4kKhHbUR_bgrzj81L9qWA3w",
+      "name": "1.01.PipelineIdentity",
+      "canonical_path": "operator/character_creation/1.01.PipelineIdentity",
+      "volume": "operator",
+      "plane_a_category": "character-creation",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "traits"
+      ],
+      "cache_rel_path": "operator/character_creation/1.01.PipelineIdentity.md",
+      "modifiedTime": "2026-11-18T16:33:18.265Z"
+    },
+    {
+      "queue_id": "Q-006",
+      "gdoc_id": "1MJgNuVrcFnze0aIZ-VHl2H7yMuZZ4XJm5tEVdbzUuIw",
+      "name": "1.01.PipelineCapabilities",
+      "canonical_path": "operator/character_creation/1.01.PipelineCapabilities",
+      "volume": "operator",
+      "plane_a_category": "character-creation",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "traits"
+      ],
+      "cache_rel_path": "operator/character_creation/1.01.PipelineCapabilities.md",
+      "modifiedTime": "2026-11-18T16:33:46.063Z"
+    },
+    {
+      "queue_id": "Q-007",
+      "gdoc_id": "1W8WflPtBjsKAcWcFCaqSj215mFKUnTMdWUlYyfDjocQ",
+      "name": "1.01.StartingWealthAndMeta",
+      "canonical_path": "operator/character_creation/1.01.StartingWealthAndMeta",
+      "volume": "operator",
+      "plane_a_category": "character-creation",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "traits"
+      ],
+      "cache_rel_path": "operator/character_creation/1.01.StartingWealthAndMeta.md",
+      "modifiedTime": "2026-11-18T16:32:47.820Z"
+    },
+    {
+      "queue_id": "Q-008",
+      "gdoc_id": "1a3Yn21-bvpa1EH6uMJODTaIQ79A6YTkZlfpeE9ZSIFc",
+      "name": "1.01.Attributes",
+      "canonical_path": "operator/character_creation/1.01.Attributes",
+      "volume": "operator",
+      "plane_a_category": "character-creation",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "traits"
+      ],
+      "cache_rel_path": "operator/character_creation/1.01.Attributes.md",
+      "modifiedTime": "2026-11-18T17:34:06.738Z"
+    },
+    {
+      "queue_id": "Q-009",
+      "gdoc_id": "1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA",
+      "name": "1.01.Perception",
+      "canonical_path": "operator/character_creation/1.01.Perception",
+      "volume": "operator",
+      "plane_a_category": "character-creation",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "traits"
+      ],
+      "cache_rel_path": "operator/character_creation/1.01.Perception.md",
+      "modifiedTime": "2026-11-26T11:26:08.471Z"
+    },
+    {
+      "queue_id": "Q-010",
+      "gdoc_id": "1Lc0Ss-SZLnwu29d23cx89NXtzux5YLjzxdU0ONnRS5Q",
+      "name": "1.01.VitalityHealthStructure",
+      "canonical_path": "operator/character_creation/1.01.VitalityHealthStructure",
+      "volume": "operator",
+      "plane_a_category": "character-creation",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "traits"
+      ],
+      "cache_rel_path": "operator/character_creation/1.01.VitalityHealthStructure.md",
+      "modifiedTime": "2026-11-28T07:30:58.844Z"
+    },
+    {
+      "queue_id": "Q-011",
+      "gdoc_id": "17L3kQWg1uSY7PW81_1PbQHsH2Kq2DFm8ftDwdarUMnc",
+      "name": "1.01.Karma",
+      "canonical_path": "operator/character_creation/1.01.Karma",
+      "volume": "operator",
+      "plane_a_category": "character-creation",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "traits"
+      ],
+      "cache_rel_path": "operator/character_creation/1.01.Karma.md",
+      "modifiedTime": "2026-11-18T20:29:45.193Z"
+    },
+    {
+      "queue_id": "Q-012",
+      "gdoc_id": "1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo",
+      "name": "1.01.Movement",
+      "canonical_path": "operator/character_creation/1.01.Movement",
+      "volume": "operator",
+      "plane_a_category": "character-creation",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "traits"
+      ],
+      "cache_rel_path": "operator/character_creation/1.01.Movement.md",
+      "modifiedTime": "2026-11-26T12:40:24.901Z"
+    },
+    {
+      "queue_id": "Q-013",
+      "gdoc_id": "1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA",
+      "name": "1.01.RestAndDying",
+      "canonical_path": "operator/character_creation/1.01.RestAndDying",
+      "volume": "operator",
+      "plane_a_category": "character-creation",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "traits"
+      ],
+      "cache_rel_path": "operator/character_creation/1.01.RestAndDying.md",
+      "modifiedTime": "2026-11-19T03:24:57.885Z"
+    },
+    {
+      "queue_id": "Q-014",
+      "gdoc_id": "1PbEsE6e45XxDinb2L7x-W3DK4cD9JBuklv2BM2sg-uU",
+      "name": "1.01.Experience",
+      "canonical_path": "operator/character_creation/1.01.Experience",
+      "volume": "operator",
+      "plane_a_category": "character-creation",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "traits"
+      ],
+      "cache_rel_path": "operator/character_creation/1.01.Experience.md",
+      "modifiedTime": "2026-11-19T04:06:30.549Z"
+    },
+    {
+      "queue_id": "Q-015",
+      "gdoc_id": "1iBQfvuKzAmL7JBWbYlK6MgLV8a41R9nJnTornzRSvAI",
+      "name": "1.02 ARCHETYPES",
+      "canonical_path": "operator/1.02 ARCHETYPES",
+      "volume": "operator",
+      "plane_a_category": "archetypes",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "archetypes"
+      ],
+      "cache_rel_path": "operator/1.02 ARCHETYPES.md",
+      "modifiedTime": "2026-11-19T06:09:29.079Z"
+    },
+    {
+      "queue_id": "Q-016",
+      "gdoc_id": "1Lhq1NSt0G7BlDKkvQ5qsGJgba6hKcvtOZHSUuLY64Gg",
+      "name": "1.02.Sentinels",
+      "canonical_path": "operator/archetypes/1.02.Sentinels",
+      "volume": "operator",
+      "plane_a_category": "archetypes",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "archetypes"
+      ],
+      "cache_rel_path": "operator/archetypes/1.02.Sentinels.md",
+      "modifiedTime": "2026-11-19T06:37:11.143Z"
+    },
+    {
+      "queue_id": "Q-017",
+      "gdoc_id": "1wrDqjndXyQuSBSHL5mtS9T28jPeNkYGJIss4ibLOpKk",
+      "name": "1.02.Operatives",
+      "canonical_path": "operator/archetypes/1.02.Operatives",
+      "volume": "operator",
+      "plane_a_category": "archetypes",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "archetypes"
+      ],
+      "cache_rel_path": "operator/archetypes/1.02.Operatives.md",
+      "modifiedTime": "2026-11-19T07:01:19.884Z"
+    },
+    {
+      "queue_id": "Q-018",
+      "gdoc_id": "1Jyb3gyabjhfzwP94FzSk-f3nkb8EdnubCOHvOvtY0o0",
+      "name": "1.02.Visionaries",
+      "canonical_path": "operator/archetypes/1.02.Visionaries",
+      "volume": "operator",
+      "plane_a_category": "archetypes",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "archetypes"
+      ],
+      "cache_rel_path": "operator/archetypes/1.02.Visionaries.md",
+      "modifiedTime": "2026-11-19T07:17:08.624Z"
+    },
+    {
+      "queue_id": "Q-019",
+      "gdoc_id": "1lZtpeTt7TKinTLYKuVj1qU7toqCuOFwZQtxuqZBzKTI",
+      "name": "1.02.Savants",
+      "canonical_path": "operator/archetypes/1.02.Savants",
+      "volume": "operator",
+      "plane_a_category": "archetypes",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "archetypes"
+      ],
+      "cache_rel_path": "operator/archetypes/1.02.Savants.md",
+      "modifiedTime": "2026-11-19T07:40:18.975Z"
+    },
+    {
+      "queue_id": "Q-020",
+      "gdoc_id": "17rFE4JssPFLPLO_CHmzLawFClSCmvAXaBvWhpgqIAjo",
+      "name": "1.02.SignatureFeatures",
+      "canonical_path": "operator/archetypes/1.02.SignatureFeatures",
+      "volume": "operator",
+      "plane_a_category": "archetypes",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "features",
+        "archetypes"
+      ],
+      "cache_rel_path": "operator/archetypes/1.02.SignatureFeatures.md",
+      "modifiedTime": "2026-11-19T07:57:17.317Z"
+    },
+    {
+      "queue_id": "Q-021",
+      "gdoc_id": "1IK6i2gpncpzMIBTrxHSSMYG9cyjKNfos_0C-7l7YB40",
+      "name": "1.02.MBTIMapping",
+      "canonical_path": "operator/archetypes/1.02.MBTIMapping",
+      "volume": "operator",
+      "plane_a_category": "archetypes",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "archetypes"
+      ],
+      "cache_rel_path": "operator/archetypes/1.02.MBTIMapping.md",
+      "modifiedTime": "2026-11-19T08:10:22.815Z"
+    },
+    {
+      "queue_id": "Q-022",
+      "gdoc_id": "1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q",
+      "name": "1.03 SPECIES",
+      "canonical_path": "operator/1.03 SPECIES",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/1.03 SPECIES.md",
+      "modifiedTime": "2026-11-23T07:29:38.635Z"
+    },
+    {
+      "queue_id": "Q-023",
+      "gdoc_id": "18xvlW8VnXFsJgk7fO7u2LjTscgL7zpDvg9JVF9OEUMc",
+      "name": "1.03.Aeld (Aeld Base Heritage)",
+      "canonical_path": "operator/species/aeld/1.03.Aeld (Aeld Base Heritage)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/aeld/1.03.Aeld (Aeld Base Heritage).md",
+      "modifiedTime": "2026-11-21T04:57:27.246Z"
+    },
+    {
+      "queue_id": "Q-024",
+      "gdoc_id": "1mb92HVgtL3Ssl_gdeRhdQ7AblfDp20NZDhKM1UFqEsI",
+      "name": "1.03.Aeld.Alterian (Celestine)",
+      "canonical_path": "operator/species/aeld/1.03.Aeld.Alterian (Celestine)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/aeld/1.03.Aeld.Alterian (Celestine).md",
+      "modifiedTime": "2026-11-21T05:18:53.561Z"
+    },
+    {
+      "queue_id": "Q-025",
+      "gdoc_id": "16veHxGOSZoB9ptsz3K2Hh4XT0Ehs4U8Mu7Db5kL92ug",
+      "name": "1.03.Aeld.Doppelganger (Silvermoon)",
+      "canonical_path": "operator/species/aeld/1.03.Aeld.Doppelganger (Silvermoon)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/aeld/1.03.Aeld.Doppelganger (Silvermoon).md",
+      "modifiedTime": "2026-11-24T04:35:12.842Z"
+    },
+    {
+      "queue_id": "Q-026",
+      "gdoc_id": "1lbF3iyCTMV7MT4B_gO3bPZKFpvoflf_6LLKMGyggKwQ",
+      "name": "1.03.Aeld.Draconian (Scaled)",
+      "canonical_path": "operator/species/aeld/1.03.Aeld.Draconian (Scaled)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/aeld/1.03.Aeld.Draconian (Scaled).md",
+      "modifiedTime": "2026-11-21T06:15:57.040Z"
+    },
+    {
+      "queue_id": "Q-027",
+      "gdoc_id": "1-UHwlHPsHbIfa7NyhACK5oTo-qLNvkW1N39oNJB2JYw",
+      "name": "1.03.Aeld.Kovian (Nocturne)",
+      "canonical_path": "operator/species/aeld/1.03.Aeld.Kovian (Nocturne)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/aeld/1.03.Aeld.Kovian (Nocturne).md",
+      "modifiedTime": "2026-11-21T05:15:30.778Z"
+    },
+    {
+      "queue_id": "Q-028",
+      "gdoc_id": "1EFcb12He3gXAawGZdGhFeKMjuWASNuoN2lRhDOpoak0",
+      "name": "1.03.Aeld.Vajar (Wilder)",
+      "canonical_path": "operator/species/aeld/1.03.Aeld.Vajar (Wilder)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/aeld/1.03.Aeld.Vajar (Wilder).md",
+      "modifiedTime": "2026-11-24T05:15:17.291Z"
+    },
+    {
+      "queue_id": "Q-029",
+      "gdoc_id": "1DY8N_bCJAnasZIzGSr88ILG3MKTkwTsyik27K-bdQzA",
+      "name": "1.03.Asi (Asi Base Heritage)",
+      "canonical_path": "operator/species/asi/1.03.Asi (Asi Base Heritage)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/asi/1.03.Asi (Asi Base Heritage).md",
+      "modifiedTime": "2026-11-19T15:18:05.968Z"
+    },
+    {
+      "queue_id": "Q-030",
+      "gdoc_id": "13C-gOMKLHXJ3TNMcxlvmQ3Sah71nzIzed4SWCfnmP1U",
+      "name": "1.03.Asi.Ferren",
+      "canonical_path": "operator/species/asi/1.03.Asi.Ferren",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/asi/1.03.Asi.Ferren.md",
+      "modifiedTime": "2026-11-19T14:49:41.420Z"
+    },
+    {
+      "queue_id": "Q-031",
+      "gdoc_id": "1QQ8VF9qshI87dcIy-l7rYGrTsHTTlt50cd-hJnXPWBA",
+      "name": "1.03.Asi.Fey",
+      "canonical_path": "operator/species/asi/1.03.Asi.Fey",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/asi/1.03.Asi.Fey.md",
+      "modifiedTime": "2026-11-19T13:13:38.429Z"
+    },
+    {
+      "queue_id": "Q-032",
+      "gdoc_id": "1qXAw1m1Trn-qK9IdpfYji3frwZ1-RM6QEVRaN-Ht450",
+      "name": "1.03.Asi.Frellin",
+      "canonical_path": "operator/species/asi/1.03.Asi.Frellin",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/asi/1.03.Asi.Frellin.md",
+      "modifiedTime": "2026-11-19T13:34:48.599Z"
+    },
+    {
+      "queue_id": "Q-033",
+      "gdoc_id": "1-c15j_mZ02wYIx_Zvr5Gb1nMCV4mw3Fut4I9WdFsdPo",
+      "name": "1.03.Asi.Koban",
+      "canonical_path": "operator/species/asi/1.03.Asi.Koban",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/asi/1.03.Asi.Koban.md",
+      "modifiedTime": "2026-11-19T14:52:01.004Z"
+    },
+    {
+      "queue_id": "Q-034",
+      "gdoc_id": "1whn65cMQc7jIi902twlOUxn0H8QDTgN-6jBmu6EkJ60",
+      "name": "1.03.Asi.Sigal",
+      "canonical_path": "operator/species/asi/1.03.Asi.Sigal",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/asi/1.03.Asi.Sigal.md",
+      "modifiedTime": "2026-11-19T14:23:31.332Z"
+    },
+    {
+      "queue_id": "Q-035",
+      "gdoc_id": "1nxvw2JvC5wAkrvawbpz7fQkCqAtmTKpdJuPf61SKgHY",
+      "name": "1.03.Asi.Tozen",
+      "canonical_path": "operator/species/asi/1.03.Asi.Tozen",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/asi/1.03.Asi.Tozen.md",
+      "modifiedTime": "2026-11-19T14:50:44.914Z"
+    },
+    {
+      "queue_id": "Q-036",
+      "gdoc_id": "1sY67DJy9N2EPWxvhyC7MgUoO1eD0I52ukJANEFX-Wmc",
+      "name": "1.03.Asi.Whisper",
+      "canonical_path": "operator/species/asi/1.03.Asi.Whisper",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/asi/1.03.Asi.Whisper.md",
+      "modifiedTime": "2026-11-19T15:28:09.704Z"
+    },
+    {
+      "queue_id": "Q-037",
+      "gdoc_id": "1R_lvoRJXZkEwRuf9LxC2B-bWPxokLa5QNZ3FOJ3n3MM",
+      "name": "1.03.Asi.Wildling",
+      "canonical_path": "operator/species/asi/1.03.Asi.Wildling",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/asi/1.03.Asi.Wildling.md",
+      "modifiedTime": "2026-11-19T15:58:59.584Z"
+    },
+    {
+      "queue_id": "Q-038",
+      "gdoc_id": "1owT1E3dV_do-InWR70eqWm7GbMutMewmPGhj-2eco-I",
+      "name": "1.03.Aulurans (Auluran Base Heritage)",
+      "canonical_path": "operator/species/auluran/1.03.Aulurans (Auluran Base Heritage)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/auluran/1.03.Aulurans (Auluran Base Heritage).md",
+      "modifiedTime": "2026-11-20T07:13:44.218Z"
+    },
+    {
+      "queue_id": "Q-039",
+      "gdoc_id": "19kQ3_pnt9z82vwbciumBnfE2prCbzoF1JtIuMu-my_0",
+      "name": "1.03.Aulurans.Dar",
+      "canonical_path": "operator/species/auluran/1.03.Aulurans.Dar",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/auluran/1.03.Aulurans.Dar.md",
+      "modifiedTime": "2026-11-19T17:37:54.721Z"
+    },
+    {
+      "queue_id": "Q-040",
+      "gdoc_id": "1tVWo81e83IVnhH-WW6r6EhhW2KrQbkBtyetgEWCCdxc",
+      "name": "1.03.Aulurans.Graa",
+      "canonical_path": "operator/species/auluran/1.03.Aulurans.Graa",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/auluran/1.03.Aulurans.Graa.md",
+      "modifiedTime": "2026-11-19T22:56:11.717Z"
+    },
+    {
+      "queue_id": "Q-041",
+      "gdoc_id": "1by5e6S4E8QVZ6KsG4bo_buDkSBk0EfECc82cWo5O06A",
+      "name": "1.03.Aulurans.Koda",
+      "canonical_path": "operator/species/auluran/1.03.Aulurans.Koda",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/auluran/1.03.Aulurans.Koda.md",
+      "modifiedTime": "2026-11-20T06:47:55.135Z"
+    },
+    {
+      "queue_id": "Q-042",
+      "gdoc_id": "16s9pdXaYIp2h4FxNZo9lgExGj8H0L_tZLZI27wjoWEE",
+      "name": "1.03.Aulurans.Prokos",
+      "canonical_path": "operator/species/auluran/1.03.Aulurans.Prokos",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/auluran/1.03.Aulurans.Prokos.md",
+      "modifiedTime": "2026-11-20T07:27:52.172Z"
+    },
+    {
+      "queue_id": "Q-043",
+      "gdoc_id": "1NHP3XngDY03HkAmVbZ99IHLc0KWavByyLJnFgyj-3pU",
+      "name": "1.03.Humans (Human Base Heritage & Offshoot Overview)",
+      "canonical_path": "operator/species/human/1.03.Humans (Human Base Heritage & Offshoot Overview)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans (Human Base Heritage & Offshoot Overview).md",
+      "modifiedTime": "2026-11-24T05:57:03.248Z"
+    },
+    {
+      "queue_id": "Q-044",
+      "gdoc_id": "1WjWmIc1AfirUAB7L-cKs-bHLoidLIxWTaVmglLpwPXM",
+      "name": "1.03.Humans.Base",
+      "canonical_path": "operator/species/human/1.03.Humans.Base",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Base.md",
+      "modifiedTime": "2026-11-21T05:35:12.873Z"
+    },
+    {
+      "queue_id": "Q-045",
+      "gdoc_id": "1vbPc7ElW0XVNbgt3x89bbPdH_4YZjihGneDMi0uLiPE",
+      "name": "1.03.Humans.Aquarian",
+      "canonical_path": "operator/species/human/1.03.Humans.Aquarian",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Aquarian.md",
+      "modifiedTime": "2026-11-21T05:35:51.528Z"
+    },
+    {
+      "queue_id": "Q-046",
+      "gdoc_id": "1jM9aC6gbVQljwVea3Gy0HZ8KwfFjD68lPRN8Pq9o9Ck",
+      "name": "1.03.Humans.Argynt",
+      "canonical_path": "operator/species/human/1.03.Humans.Argynt",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Argynt.md",
+      "modifiedTime": "2026-11-21T05:19:11.358Z"
+    },
+    {
+      "queue_id": "Q-047",
+      "gdoc_id": "19bPBa97MrS-0jO5Jy2Zs_4HEvEO3s3pj2zYb8x-cibQ",
+      "name": "1.03.Humans.BDren",
+      "canonical_path": "operator/species/human/1.03.Humans.BDren",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.BDren.md",
+      "modifiedTime": "2026-11-21T05:16:30.633Z"
+    },
+    {
+      "queue_id": "Q-048",
+      "gdoc_id": "1kWbBOLJjihi_rVTn6CCypbbtbGbZKIKrsGeK3mD1oH8",
+      "name": "1.03.Humans.Brae",
+      "canonical_path": "operator/species/human/1.03.Humans.Brae",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Brae.md",
+      "modifiedTime": "2026-11-21T05:20:16.911Z"
+    },
+    {
+      "queue_id": "Q-049",
+      "gdoc_id": "1NBu7dpt0IaYUB8MTAkbp-O-qa0__Whnq5d9ZtwiUDfQ",
+      "name": "1.03.Humans.Changeling",
+      "canonical_path": "operator/species/human/1.03.Humans.Changeling",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Changeling.md",
+      "modifiedTime": "2026-11-21T05:20:34.763Z"
+    },
+    {
+      "queue_id": "Q-050",
+      "gdoc_id": "1He6UqmxosYAX6eavMzJepCe70Ot10VkTQ6gyBQaOP8Y",
+      "name": "1.03.Humans.Cyberform",
+      "canonical_path": "operator/species/human/1.03.Humans.Cyberform",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Cyberform.md",
+      "modifiedTime": "2026-11-21T05:21:31.689Z"
+    },
+    {
+      "queue_id": "Q-051",
+      "gdoc_id": "15iLVsCv4M6ArmA7659-MaTYiEM0b8EBtTC_tEWR3OxE",
+      "name": "1.03.Humans.Danai",
+      "canonical_path": "operator/species/human/1.03.Humans.Danai",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Danai.md",
+      "modifiedTime": "2026-11-21T05:55:52.702Z"
+    },
+    {
+      "queue_id": "Q-052",
+      "gdoc_id": "1igjQi0uv36BUgOAjVBbH-NDlOXOhzNik2bxBoUS45T8",
+      "name": "1.03.Humans.Draconic",
+      "canonical_path": "operator/species/human/1.03.Humans.Draconic",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Draconic.md",
+      "modifiedTime": "2026-11-21T06:15:04.833Z"
+    },
+    {
+      "queue_id": "Q-053",
+      "gdoc_id": "1pmJtfGXuW_0r9KvXYZ_sX2A2YybEroiNpjr87wjJM8E",
+      "name": "1.03.Humans.Dwerg",
+      "canonical_path": "operator/species/human/1.03.Humans.Dwerg",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Dwerg.md",
+      "modifiedTime": "2026-11-21T09:33:06.500Z"
+    },
+    {
+      "queue_id": "Q-054",
+      "gdoc_id": "1tYdEdkPa0V0ANg8XyBhRYpeJ5iVQo_zejAQHtmtjk-M",
+      "name": "1.03.Humans.Kheen",
+      "canonical_path": "operator/species/human/1.03.Humans.Kheen",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Kheen.md",
+      "modifiedTime": "2026-11-21T09:56:06.067Z"
+    },
+    {
+      "queue_id": "Q-055",
+      "gdoc_id": "1w7Io0QhEhlJ5inDbdDta8bL0AQx1V41oYtBBOqGUPoM",
+      "name": "1.03.Humans.Lin",
+      "canonical_path": "operator/species/human/1.03.Humans.Lin",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Lin.md",
+      "modifiedTime": "2026-11-21T10:16:07.948Z"
+    },
+    {
+      "queue_id": "Q-056",
+      "gdoc_id": "1XB35DAZ5QAROEkI3S8N67vT2EfzbYaXti1d2Gi8Hm_E",
+      "name": "1.03.Humans.Nian",
+      "canonical_path": "operator/species/human/1.03.Humans.Nian",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Nian.md",
+      "modifiedTime": "2026-11-21T11:42:32.016Z"
+    },
+    {
+      "queue_id": "Q-057",
+      "gdoc_id": "16Cnj_eZxoodQMveNCzKDh2C-hy__GxGcSdeKbZt84H0",
+      "name": "1.03.Humans.Premian",
+      "canonical_path": "operator/species/human/1.03.Humans.Premian",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Premian.md",
+      "modifiedTime": "2026-11-23T20:35:02.653Z"
+    },
+    {
+      "queue_id": "Q-058",
+      "gdoc_id": "19tE2SGoBWok6dyxzeA1RUZ8oCcyNcaj7E-9O2TdWFfM",
+      "name": "1.03.Humans.Rautha",
+      "canonical_path": "operator/species/human/1.03.Humans.Rautha",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Rautha.md",
+      "modifiedTime": "2026-11-21T12:35:10.138Z"
+    },
+    {
+      "queue_id": "Q-059",
+      "gdoc_id": "1F2nf4BoReMg3a0Vv1LdpQo82scxWVDVTuywrFQ3Vh2Y",
+      "name": "1.03.Humans.Risakin",
+      "canonical_path": "operator/species/human/1.03.Humans.Risakin",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Risakin.md",
+      "modifiedTime": "2026-11-21T13:23:59.624Z"
+    },
+    {
+      "queue_id": "Q-060",
+      "gdoc_id": "1qeT1vROvmOqKhcTjgl_RwYSPmj2xiLzWHi09BJWtpUI",
+      "name": "1.03.Humans.Varen",
+      "canonical_path": "operator/species/human/1.03.Humans.Varen",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Varen.md",
+      "modifiedTime": "2026-11-21T13:46:33.072Z"
+    },
+    {
+      "queue_id": "Q-061",
+      "gdoc_id": "1SfuXK4_d48Ll6AM_FzFDMuK3cs91rdaao_C6CjFgq5Y",
+      "name": "1.03.Humans.GenE (Engineered Human Base Heritage)",
+      "canonical_path": "operator/species/human/1.03.Humans.GenE (Engineered Human Base Heritage)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.GenE (Engineered Human Base Heritage).md",
+      "modifiedTime": "2026-11-24T06:00:39.496Z"
+    },
+    {
+      "queue_id": "Q-062",
+      "gdoc_id": "1wZtUeb-JQGXbIwpAZRrn_GF4uqA6hJ0P12swJSBKacE",
+      "name": "1.03.Humans.Aquatican",
+      "canonical_path": "operator/species/human/1.03.Humans.Aquatican",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Aquatican.md",
+      "modifiedTime": "2026-11-21T14:36:58.814Z"
+    },
+    {
+      "queue_id": "Q-063",
+      "gdoc_id": "19cnauNxkBNdPKY5IikF_r0mthrRxnZhBlMpaBJ6kd9w",
+      "name": "1.03.Humans.Chimera",
+      "canonical_path": "operator/species/human/1.03.Humans.Chimera",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Chimera.md",
+      "modifiedTime": "2026-11-21T15:02:58.870Z"
+    },
+    {
+      "queue_id": "Q-064",
+      "gdoc_id": "1aHZCyFn5EtOERDE_UbIUovKcJ1LcV2i6ciJ-bqzk-IU",
+      "name": "1.03.Humans.Davae",
+      "canonical_path": "operator/species/human/1.03.Humans.Davae",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Davae.md",
+      "modifiedTime": "2026-11-21T15:32:31.540Z"
+    },
+    {
+      "queue_id": "Q-065",
+      "gdoc_id": "1Kt3kKU6hvHaj0GoOaYJxijn0e9_KWwJmKcuZeFTjYPM",
+      "name": "1.03.Humans.Digon",
+      "canonical_path": "operator/species/human/1.03.Humans.Digon",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Digon.md",
+      "modifiedTime": "2026-11-21T15:51:44.480Z"
+    },
+    {
+      "queue_id": "Q-066",
+      "gdoc_id": "1yFOVpEJWxmOQY6iXmc1Nqr0Fehju0aKH8I6a6NIVKXk",
+      "name": "1.03.Humans.ImpyriumPsion",
+      "canonical_path": "operator/species/human/1.03.Humans.ImpyriumPsion",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.ImpyriumPsion.md",
+      "modifiedTime": "2026-11-24T05:38:59.066Z"
+    },
+    {
+      "queue_id": "Q-067",
+      "gdoc_id": "1SP9SgAfdNpH9m6cFciaMMcskUayfzrcwFtoKyWXTFv4",
+      "name": "1.03.Humans.ImpyriumRegi",
+      "canonical_path": "operator/species/human/1.03.Humans.ImpyriumRegi",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.ImpyriumRegi.md",
+      "modifiedTime": "2026-11-24T05:43:29.003Z"
+    },
+    {
+      "queue_id": "Q-068",
+      "gdoc_id": "1O_V-xXhO_1CAtbh2AFToNdLf8iV9SvVP1Y_rJS2XanY",
+      "name": "1.03.Humans.Janissary",
+      "canonical_path": "operator/species/human/1.03.Humans.Janissary",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/human/1.03.Humans.Janissary.md",
+      "modifiedTime": "2026-11-21T18:50:54.263Z"
+    },
+    {
+      "queue_id": "Q-069",
+      "gdoc_id": "1XL2My_bSMN32fBQQK7ztWTlZ1V7Unvd2YtdI9h5OoxQ",
+      "name": "1.03.Kitin (Kitin Base Heritage)",
+      "canonical_path": "operator/species/kitin/1.03.Kitin (Kitin Base Heritage)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/kitin/1.03.Kitin (Kitin Base Heritage).md",
+      "modifiedTime": "2026-11-22T03:11:05.795Z"
+    },
+    {
+      "queue_id": "Q-070",
+      "gdoc_id": "12ZcLjWjiWvUszmAUfzv1MWe4Yc4rzvBPjo3Qu5BYmy0",
+      "name": "1.03.Kitin.Maantene",
+      "canonical_path": "operator/species/kitin/1.03.Kitin.Maantene",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/kitin/1.03.Kitin.Maantene.md",
+      "modifiedTime": "2026-11-21T20:22:26.337Z"
+    },
+    {
+      "queue_id": "Q-071",
+      "gdoc_id": "1HiCjPprZmtlP1D2eCzyLqG9vO8YfpuiAdgEmest5uu8",
+      "name": "1.03.Kitin.Manelli",
+      "canonical_path": "operator/species/kitin/1.03.Kitin.Manelli",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/kitin/1.03.Kitin.Manelli.md",
+      "modifiedTime": "2026-11-22T01:55:57.349Z"
+    },
+    {
+      "queue_id": "Q-072",
+      "gdoc_id": "1eJebBVlpreOCYCcCn6mEwvpakz0Oys-lCfM9OojOIHU",
+      "name": "1.03.Kitin.Murex",
+      "canonical_path": "operator/species/kitin/1.03.Kitin.Murex",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/kitin/1.03.Kitin.Murex.md",
+      "modifiedTime": "2026-11-22T01:54:06.652Z"
+    },
+    {
+      "queue_id": "Q-073",
+      "gdoc_id": "1wh3JPGwd64IaVLFbwml2xgR177OVaMgRwIQHxsGXhBE",
+      "name": "1.03.Kitin.Rakne",
+      "canonical_path": "operator/species/kitin/1.03.Kitin.Rakne",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/kitin/1.03.Kitin.Rakne.md",
+      "modifiedTime": "2026-11-22T02:18:37.637Z"
+    },
+    {
+      "queue_id": "Q-074",
+      "gdoc_id": "1TKRlTm6inQnD7y2MhDWyHdw6cDN20NxFcAEMDkhcMnc",
+      "name": "1.03.Kitin.Riezen",
+      "canonical_path": "operator/species/kitin/1.03.Kitin.Riezen",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/kitin/1.03.Kitin.Riezen.md",
+      "modifiedTime": "2026-11-22T02:38:09.483Z"
+    },
+    {
+      "queue_id": "Q-075",
+      "gdoc_id": "1R91TiFduNutCAoQQlbuqc3NlKM_MQxM0bnCW5MmX_QQ",
+      "name": "1.03.Kitin.Syndess",
+      "canonical_path": "operator/species/kitin/1.03.Kitin.Syndess",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/kitin/1.03.Kitin.Syndess.md",
+      "modifiedTime": "2026-11-22T03:10:32.473Z"
+    },
+    {
+      "queue_id": "Q-076",
+      "gdoc_id": "1rDH0ISNzuxdzFw2Z5K73lB4U2-YNJsSehwpwoSbkJKg",
+      "name": "1.03.Orll (Orll Base Heritage)",
+      "canonical_path": "operator/species/orll/1.03.Orll (Orll Base Heritage)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/orll/1.03.Orll (Orll Base Heritage).md",
+      "modifiedTime": "2026-11-22T03:58:52.366Z"
+    },
+    {
+      "queue_id": "Q-077",
+      "gdoc_id": "1ho83dr_EmwvbX6H_0XuMsawOdNmgzmopI2b3M2WdEo4",
+      "name": "1.03.Orll.Base",
+      "canonical_path": "operator/species/orll/1.03.Orll.Base",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/orll/1.03.Orll.Base.md",
+      "modifiedTime": "2026-11-22T04:15:11.839Z"
+    },
+    {
+      "queue_id": "Q-078",
+      "gdoc_id": "1ulpXCRxDPm94URTXPjC9X2bqJKf8irLLHB4tOFAQvBM",
+      "name": "1.03.Orll.GraOr",
+      "canonical_path": "operator/species/orll/1.03.Orll.GraOr",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/orll/1.03.Orll.GraOr.md",
+      "modifiedTime": "2026-11-22T04:42:43.581Z"
+    },
+    {
+      "queue_id": "Q-079",
+      "gdoc_id": "1OkZOxnc2wpgiaXpEAjP551ALIyX10DguVHxZcQkzOms",
+      "name": "1.03.Progenitors (Progenitor Base Heritage)",
+      "canonical_path": "operator/species/progenitor/1.03.Progenitors (Progenitor Base Heritage)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/progenitor/1.03.Progenitors (Progenitor Base Heritage).md",
+      "modifiedTime": "2026-11-22T05:45:43.792Z"
+    },
+    {
+      "queue_id": "Q-080",
+      "gdoc_id": "1X4sZLikpVSB34Gt3AtESVHTp7LSvEhny_P5hrX5Le4w",
+      "name": "1.03.Progenitors.Ila",
+      "canonical_path": "operator/species/progenitor/1.03.Progenitors.Ila",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/progenitor/1.03.Progenitors.Ila.md",
+      "modifiedTime": "2026-11-22T13:19:35.392Z"
+    },
+    {
+      "queue_id": "Q-081",
+      "gdoc_id": "1C0HNhcgeZKehz0TwqIYXgcP8j9C4gYa7hU1UllY7iyk",
+      "name": "1.03.Progenitors.UNonn",
+      "canonical_path": "operator/species/progenitor/1.03.Progenitors.UNonn",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/progenitor/1.03.Progenitors.UNonn.md",
+      "modifiedTime": "2026-11-22T12:03:53.147Z"
+    },
+    {
+      "queue_id": "Q-082",
+      "gdoc_id": "1SenPogxSnJXJurBuZsi1k3tM40xVNDFCxotTgbMdZkc",
+      "name": "1.03.ShaNor (Sha'Nor Base Heritage)",
+      "canonical_path": "operator/species/shanor/1.03.ShaNor (Sha'Nor Base Heritage)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/shanor/1.03.ShaNor (Sha'Nor Base Heritage).md",
+      "modifiedTime": "2026-11-22T06:12:15.893Z"
+    },
+    {
+      "queue_id": "Q-083",
+      "gdoc_id": "1rC8Db-FnEFwGhzq34X9yAU9ZNQYF1nEiEbNFUjfD_Rs",
+      "name": "1.03.ShaNor.Base",
+      "canonical_path": "operator/species/shanor/1.03.ShaNor.Base",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/shanor/1.03.ShaNor.Base.md",
+      "modifiedTime": "2026-11-22T06:33:12.177Z"
+    },
+    {
+      "queue_id": "Q-084",
+      "gdoc_id": "1cmeI7ACbLnog00ilc6HV7WtraIPFb7PCsXmAIy5NemQ",
+      "name": "1.03.ShaNor.Tenen",
+      "canonical_path": "operator/species/shanor/1.03.ShaNor.Tenen",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/shanor/1.03.ShaNor.Tenen.md",
+      "modifiedTime": "2026-11-22T06:41:09.751Z"
+    },
+    {
+      "queue_id": "Q-085",
+      "gdoc_id": "1l8ZQvXLN1P3wFLqubSJUWf1hX6Nalih_fajXI9_rK6k",
+      "name": "1.03.ShaNor.Eakren",
+      "canonical_path": "operator/species/shanor/1.03.ShaNor.Eakren",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/shanor/1.03.ShaNor.Eakren.md",
+      "modifiedTime": "2026-11-22T07:13:24.013Z"
+    },
+    {
+      "queue_id": "Q-086",
+      "gdoc_id": "16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo",
+      "name": "1.03.Synthetics (Synthetic Base Heritage)",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics (Synthetic Base Heritage)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics (Synthetic Base Heritage).md",
+      "modifiedTime": "2026-11-22T12:27:45.845Z"
+    },
+    {
+      "queue_id": "Q-087",
+      "gdoc_id": "11rMpJkK3xgsKL5o-zkiVAOrcu8EW9xHdDzos7QGeQJs",
+      "name": "1.03.Synthetics.Aetherion",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics.Aetherion",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Aetherion.md",
+      "modifiedTime": "2026-11-22T12:02:48.046Z"
+    },
+    {
+      "queue_id": "Q-088",
+      "gdoc_id": "1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU",
+      "name": "1.03.Synthetics.Android",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics.Android",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Android.md",
+      "modifiedTime": "2026-11-22T12:25:52.908Z"
+    },
+    {
+      "queue_id": "Q-089",
+      "gdoc_id": "1K3o6qMbvtrgIJbaeE9cMRjwjyiT6qOaG6OKFb_i4kt0",
+      "name": "1.03.Synthetics.Biomechanical",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics.Biomechanical",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Biomechanical.md",
+      "modifiedTime": "2026-11-22T12:51:31.351Z"
+    },
+    {
+      "queue_id": "Q-090",
+      "gdoc_id": "1fz_cIRvW59bxPIoHhJLws7F_b6xKDpIgIoPXY3GOHvw",
+      "name": "1.03.Synthetics.Eidolon",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics.Eidolon",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Eidolon.md",
+      "modifiedTime": "2026-11-22T13:18:09.093Z"
+    },
+    {
+      "queue_id": "Q-091",
+      "gdoc_id": "1FYBYf_g2vU-AE7NHQhn4CAxJz68Gz_HlYnOK_BflEM0",
+      "name": "1.03.Synthetics.Golem",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics.Golem",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Golem.md",
+      "modifiedTime": "2026-11-22T13:49:34.669Z"
+    },
+    {
+      "queue_id": "Q-092",
+      "gdoc_id": "1s65yN772JKpSytkNqLg1ykffAQZ5vLdtm9g3NDV-XKA",
+      "name": "1.03.Synthetics.IntellectConstruct",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics.IntellectConstruct",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.IntellectConstruct.md",
+      "modifiedTime": "2026-11-22T14:43:28.722Z"
+    },
+    {
+      "queue_id": "Q-093",
+      "gdoc_id": "1hzglf011Ae2mHxUPKQjCOBBSac5V1Vy5H3CSzEZmfBU",
+      "name": "1.03.Synthetics.Mekan",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics.Mekan",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Mekan.md",
+      "modifiedTime": "2026-11-22T15:16:38.143Z"
+    },
+    {
+      "queue_id": "Q-094",
+      "gdoc_id": "1Q7oIYBBv62PZVbzSrgSDVszZsT4_ticUIo2UeKWGbNk",
+      "name": "1.03.Synthetics.Protocol",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics.Protocol",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Protocol.md",
+      "modifiedTime": "2026-11-22T17:59:48.267Z"
+    },
+    {
+      "queue_id": "Q-095",
+      "gdoc_id": "1eFd2KByj48KAikPZzlq-6CCA1OqyJiP9EFKtL_XgW1U",
+      "name": "1.03.Synthetics.Scraps",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics.Scraps",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Scraps.md",
+      "modifiedTime": "2026-11-22T18:18:22.877Z"
+    },
+    {
+      "queue_id": "Q-096",
+      "gdoc_id": "1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA",
+      "name": "1.03.Synthetics.SentientMachine",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics.SentientMachine",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.SentientMachine.md",
+      "modifiedTime": "2026-11-22T18:38:26.634Z"
+    },
+    {
+      "queue_id": "Q-097",
+      "gdoc_id": "1jMa_M7ZiCWUQLKtOKKJoqUyS9cfGkxnTxyGQSddL5vQ",
+      "name": "1.03.Synthetics.Shell",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics.Shell",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Shell.md",
+      "modifiedTime": "2026-11-22T19:01:12.173Z"
+    },
+    {
+      "queue_id": "Q-098",
+      "gdoc_id": "1OyZ1cmPQyL9yJJGU8N2HtT4FD7YgbR7SJ817ujhVW0M",
+      "name": "1.03.Synthetics.Skins",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics.Skins",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Skins.md",
+      "modifiedTime": "2026-11-22T19:23:36.142Z"
+    },
+    {
+      "queue_id": "Q-099",
+      "gdoc_id": "1vWhaqacXeKOj31J9UoJ6UHOhjNsUb3B07pbCY_lOizA",
+      "name": "1.03.Synthetics.Swarm",
+      "canonical_path": "operator/species/synthetic/1.03.Synthetics.Swarm",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Swarm.md",
+      "modifiedTime": "2026-11-22T19:42:16.141Z"
+    },
+    {
+      "queue_id": "Q-100",
+      "gdoc_id": "12mJYAKEst4Zv7d7B-Otq46ipgGVw1reeIigPFPfpiE8",
+      "name": "1.03.AwakenedAnimal",
+      "canonical_path": "operator/species/xeno/1.03.AwakenedAnimal",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.AwakenedAnimal.md",
+      "modifiedTime": "2026-11-22T20:15:27.757Z"
+    },
+    {
+      "queue_id": "Q-101",
+      "gdoc_id": "1eWq2w7uUqi8ckiWN-x86RzoOGVJwT4F7aqAg2R_h0Co",
+      "name": "1.03.Caprian",
+      "canonical_path": "operator/species/xeno/1.03.Caprian",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.Caprian.md",
+      "modifiedTime": "2026-11-22T20:38:09.704Z"
+    },
+    {
+      "queue_id": "Q-102",
+      "gdoc_id": "15xwBRmefsmNz4pJvdEDJl_fA88hvRWUWe7How9jNUtA",
+      "name": "1.03.Jorni",
+      "canonical_path": "operator/species/xeno/1.03.Jorni",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.Jorni.md",
+      "modifiedTime": "2026-11-22T20:55:37.799Z"
+    },
+    {
+      "queue_id": "Q-103",
+      "gdoc_id": "1PqBZkT03jbfl-NO4OpoGAtVB9RFpoC9Wo1JiDCziFeU",
+      "name": "1.03.Kannid (Kannid Base Heritage)",
+      "canonical_path": "operator/species/kannid/1.03.Kannid (Kannid Base Heritage)",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/kannid/1.03.Kannid (Kannid Base Heritage).md",
+      "modifiedTime": "2026-11-22T21:20:35.406Z"
+    },
+    {
+      "queue_id": "Q-104",
+      "gdoc_id": "11sD2GQuVq9YRbZ-M776h516Fq55-CjzrbgEcGEngB7Q",
+      "name": "1.03.Kannid.Lupan",
+      "canonical_path": "operator/species/kannid/1.03.Kannid.Lupan",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/kannid/1.03.Kannid.Lupan.md",
+      "modifiedTime": "2026-11-22T21:41:19.711Z"
+    },
+    {
+      "queue_id": "Q-105",
+      "gdoc_id": "171gh2gBUkGl7V1OWw8P004kWPYXg31Xrs3Jw2nxfFcU",
+      "name": "1.03.Kannid.Kizen",
+      "canonical_path": "operator/species/kannid/1.03.Kannid.Kizen",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/kannid/1.03.Kannid.Kizen.md",
+      "modifiedTime": "2026-11-22T21:54:10.714Z"
+    },
+    {
+      "queue_id": "Q-106",
+      "gdoc_id": "1GB-OFCTKhYGa3i856opwrK9kH_8OXsQCL23_2ZXvaq8",
+      "name": "1.03.Kongi",
+      "canonical_path": "operator/species/xeno/1.03.Kongi",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.Kongi.md",
+      "modifiedTime": "2026-11-22T23:38:31.256Z"
+    },
+    {
+      "queue_id": "Q-107",
+      "gdoc_id": "1DubdXOSzqIBCV2G8AvNstRONr9jZhXMwQSANukSyB6Q",
+      "name": "1.03.Mobula",
+      "canonical_path": "operator/species/xeno/1.03.Mobula",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.Mobula.md",
+      "modifiedTime": "2026-11-22T23:51:26.642Z"
+    },
+    {
+      "queue_id": "Q-108",
+      "gdoc_id": "1d5Bx0RjDUQ9Xj2ZFfgnuc9hxYy3X3SU-aG8_tBkqAjo",
+      "name": "1.03.Mondi",
+      "canonical_path": "operator/species/xeno/1.03.Mondi",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.Mondi.md",
+      "modifiedTime": "2026-11-23T00:17:34.828Z"
+    },
+    {
+      "queue_id": "Q-109",
+      "gdoc_id": "13yIpq1YVr5AlkaSra7gFtXq8z3vxqluji9_rcBWQWMU",
+      "name": "1.03.Plasm",
+      "canonical_path": "operator/species/xeno/1.03.Plasm",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.Plasm.md",
+      "modifiedTime": "2026-11-23T01:11:24.831Z"
+    },
+    {
+      "queue_id": "Q-110",
+      "gdoc_id": "1hHvlMGVcSf01ZjmockmBzjFFiUh56T6tgGGy-x5uRHE",
+      "name": "1.03.Praeti",
+      "canonical_path": "operator/species/xeno/1.03.Praeti",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.Praeti.md",
+      "modifiedTime": "2026-11-23T05:43:05.594Z"
+    },
+    {
+      "queue_id": "Q-111",
+      "gdoc_id": "1rburfhltc-UJKBmBL6OcoNsR7ECj-L0Ck1kxD5-NsHE",
+      "name": "1.03.Qeric",
+      "canonical_path": "operator/species/xeno/1.03.Qeric",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.Qeric.md",
+      "modifiedTime": "2026-11-23T05:56:10.191Z"
+    },
+    {
+      "queue_id": "Q-112",
+      "gdoc_id": "1OaHofTEpffZNvLBcomym-YtYN7oqg0vjrmh2oB6c5-0",
+      "name": "1.03.Sefalin",
+      "canonical_path": "operator/species/xeno/1.03.Sefalin",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.Sefalin.md",
+      "modifiedTime": "2026-11-23T06:15:58.140Z"
+    },
+    {
+      "queue_id": "Q-113",
+      "gdoc_id": "1CaJaP_0L8HNRvSWTyoVGtKrSMdTg27yds1XOFDTbJ-A",
+      "name": "1.03.Thorn",
+      "canonical_path": "operator/species/xeno/1.03.Thorn",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.Thorn.md",
+      "modifiedTime": "2026-11-23T06:34:17.689Z"
+    },
+    {
+      "queue_id": "Q-114",
+      "gdoc_id": "12Lr-2hc6HGmh18ueN40Q_HWDEnp3IbuB4tC91ys18TE",
+      "name": "1.03.Truldan",
+      "canonical_path": "operator/species/xeno/1.03.Truldan",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.Truldan.md",
+      "modifiedTime": "2026-11-23T06:48:38.775Z"
+    },
+    {
+      "queue_id": "Q-115",
+      "gdoc_id": "17rg6DaHy6Xr81-KUMwUX2K4DPKk14vO_FkNawkaEcIk",
+      "name": "1.03.Vassoth",
+      "canonical_path": "operator/species/xeno/1.03.Vassoth",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.Vassoth.md",
+      "modifiedTime": "2026-11-23T07:02:13.513Z"
+    },
+    {
+      "queue_id": "Q-116",
+      "gdoc_id": "1zRlP8rUyfn9FcCKuhw7xwOXqEkxmFd7t8aicEua4ioE",
+      "name": "1.03.Weti",
+      "canonical_path": "operator/species/xeno/1.03.Weti",
+      "volume": "operator",
+      "plane_a_category": "species",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species",
+        "species_lineage"
+      ],
+      "cache_rel_path": "operator/species/xeno/1.03.Weti.md",
+      "modifiedTime": "2026-11-23T07:27:59.041Z"
+    },
+    {
+      "queue_id": "Q-117",
+      "gdoc_id": "1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA",
+      "name": "1.04 FACTIONS",
+      "canonical_path": "operator/1.04 FACTIONS",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/1.04 FACTIONS.md",
+      "modifiedTime": "2026-11-25T15:26:12.350Z"
+    },
+    {
+      "queue_id": "Q-118",
+      "gdoc_id": "1EZJc2ItPdlWMY5tXK9gY1-7aSuvArVYqCPhIBgNU26U",
+      "name": "1.04.Impyrium.Ascendancy",
+      "canonical_path": "operator/factions/1.04.Impyrium.Ascendancy",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.Impyrium.Ascendancy.md",
+      "modifiedTime": "2026-11-24T05:45:45.017Z"
+    },
+    {
+      "queue_id": "Q-119",
+      "gdoc_id": "1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M",
+      "name": "1.04.AuluranClans",
+      "canonical_path": "operator/factions/1.04.AuluranClans",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.AuluranClans.md",
+      "modifiedTime": "2026-11-24T05:34:33.896Z"
+    },
+    {
+      "queue_id": "Q-120",
+      "gdoc_id": "15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc",
+      "name": "1.04.Coalition",
+      "canonical_path": "operator/factions/1.04.Coalition",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.Coalition.md",
+      "modifiedTime": "2026-11-24T05:34:33.889Z"
+    },
+    {
+      "queue_id": "Q-121",
+      "gdoc_id": "1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE",
+      "name": "1.04.DraconDynasty",
+      "canonical_path": "operator/factions/1.04.DraconDynasty",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.DraconDynasty.md",
+      "modifiedTime": "2026-11-24T05:34:33.882Z"
+    },
+    {
+      "queue_id": "Q-122",
+      "gdoc_id": "1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc",
+      "name": "1.04.EntariCombine",
+      "canonical_path": "operator/factions/1.04.EntariCombine",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.EntariCombine.md",
+      "modifiedTime": "2026-11-25T15:27:54.947Z"
+    },
+    {
+      "queue_id": "Q-123",
+      "gdoc_id": "16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM",
+      "name": "1.04.KitinCollective",
+      "canonical_path": "operator/factions/1.04.KitinCollective",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.KitinCollective.md",
+      "modifiedTime": "2026-11-24T05:34:33.927Z"
+    },
+    {
+      "queue_id": "Q-124",
+      "gdoc_id": "1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA",
+      "name": "1.04.MekanCollective",
+      "canonical_path": "operator/factions/1.04.MekanCollective",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.MekanCollective.md",
+      "modifiedTime": "2026-11-24T05:34:33.884Z"
+    },
+    {
+      "queue_id": "Q-125",
+      "gdoc_id": "1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0",
+      "name": "1.04.Outworlds",
+      "canonical_path": "operator/factions/1.04.Outworlds",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.Outworlds.md",
+      "modifiedTime": "2026-11-24T05:34:33.898Z"
+    },
+    {
+      "queue_id": "Q-126",
+      "gdoc_id": "1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M",
+      "name": "1.04.Syndicate",
+      "canonical_path": "operator/factions/1.04.Syndicate",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.Syndicate.md",
+      "modifiedTime": "2026-11-24T05:34:34.063Z"
+    },
+    {
+      "queue_id": "Q-127",
+      "gdoc_id": "1MilKb-HWRGnlS1HgiCz9ymmCnsqPYXAQU6v5-y7RuYw",
+      "name": "1.04.AeldProvidence",
+      "canonical_path": "operator/factions/1.04.AeldProvidence",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.AeldProvidence.md",
+      "modifiedTime": "2026-11-24T05:20:10.688Z"
+    },
+    {
+      "queue_id": "Q-128",
+      "gdoc_id": "17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I",
+      "name": "1.04.AeldProvidence.AlterianEnclave",
+      "canonical_path": "operator/factions/1.04.AeldProvidence.AlterianEnclave",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.AeldProvidence.AlterianEnclave.md",
+      "modifiedTime": "2026-11-23T22:25:44.930Z"
+    },
+    {
+      "queue_id": "Q-129",
+      "gdoc_id": "1xFzJNIu_ZlcUOdEg5y7lwjz_LXTlqqGibQXAuOSJnJ8",
+      "name": "1.04.AeldProvidence.DraconianOrder",
+      "canonical_path": "operator/factions/1.04.AeldProvidence.DraconianOrder",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.AeldProvidence.DraconianOrder.md",
+      "modifiedTime": "2026-11-23T23:34:18.603Z"
+    },
+    {
+      "queue_id": "Q-130",
+      "gdoc_id": "18b5CFifd_C68EcLBAUXFd0mvaXM8NA-XjVB6UzLR7Xs",
+      "name": "1.04.AeldProvidence.KovianTribunal",
+      "canonical_path": "operator/factions/1.04.AeldProvidence.KovianTribunal",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.AeldProvidence.KovianTribunal.md",
+      "modifiedTime": "2026-11-24T03:59:57.041Z"
+    },
+    {
+      "queue_id": "Q-131",
+      "gdoc_id": "1tHE9W-exdRo_QRcb-ehiIsWLg8L91SNX8qpBVqdQic4",
+      "name": "1.04.AeldProvidence.SilvermoonVanguard",
+      "canonical_path": "operator/factions/1.04.AeldProvidence.SilvermoonVanguard",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.AeldProvidence.SilvermoonVanguard.md",
+      "modifiedTime": "2026-11-24T04:36:06.131Z"
+    },
+    {
+      "queue_id": "Q-132",
+      "gdoc_id": "1ni1TpHBSQOkqOe7jhb9PUjn1Qh18Obm4l17TaEFIakI",
+      "name": "1.04.AeldProvidence.VajarTribes",
+      "canonical_path": "operator/factions/1.04.AeldProvidence.VajarTribes",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.AeldProvidence.VajarTribes.md",
+      "modifiedTime": "2026-11-24T05:19:33.349Z"
+    },
+    {
+      "queue_id": "Q-133",
+      "gdoc_id": "1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8",
+      "name": "1.04.Impyrium.Dominion",
+      "canonical_path": "operator/factions/1.04.Impyrium.Dominion",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.Impyrium.Dominion.md",
+      "modifiedTime": "2026-11-24T06:44:24.434Z"
+    },
+    {
+      "queue_id": "Q-134",
+      "gdoc_id": "1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M",
+      "name": "1.04.Impyrium.Radiant",
+      "canonical_path": "operator/factions/1.04.Impyrium.Radiant",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/1.04.Impyrium.Radiant.md",
+      "modifiedTime": "2026-11-24T07:51:14.318Z"
+    },
+    {
+      "queue_id": "Q-135",
+      "gdoc_id": "1Fx7Zj-JBUkWSojMGhW3pqnyenZs3qNFgAX8R0Anhav4",
+      "name": "1.04.Alien",
+      "canonical_path": "operator/factions/secondary/1.04.Alien",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.Alien.md",
+      "modifiedTime": "2026-11-24T08:39:07.918Z"
+    },
+    {
+      "queue_id": "Q-136",
+      "gdoc_id": "1vE6CNDwu3UbxdnsNYF9F3eR-JUorRjJ_RJ0msOWXTvE",
+      "name": "1.04.ArtificialLife",
+      "canonical_path": "operator/factions/secondary/1.04.ArtificialLife",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.ArtificialLife.md",
+      "modifiedTime": "2026-11-24T09:03:54.002Z"
+    },
+    {
+      "queue_id": "Q-137",
+      "gdoc_id": "1FGzrxBOHeg5L-s7r-bL1dsjOkhk9-WDEp0cc_G4PWcc",
+      "name": "1.04.Corporate",
+      "canonical_path": "operator/factions/secondary/1.04.Corporate",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.Corporate.md",
+      "modifiedTime": "2026-11-24T09:28:59.676Z"
+    },
+    {
+      "queue_id": "Q-138",
+      "gdoc_id": "1K3Op9baRsN6rpVVbbMl15IQXs_uvS1hpBkO3kQtmAEc",
+      "name": "1.04.Criminal",
+      "canonical_path": "operator/factions/secondary/1.04.Criminal",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.Criminal.md",
+      "modifiedTime": "2026-11-24T09:59:56.674Z"
+    },
+    {
+      "queue_id": "Q-139",
+      "gdoc_id": "1_1yfFGek7p2D5rNWpCq0IZmiVDtggbHCVOF0LeSuuug",
+      "name": "1.04.CosmicJustice",
+      "canonical_path": "operator/factions/secondary/1.04.CosmicJustice",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.CosmicJustice.md",
+      "modifiedTime": "2026-11-24T10:37:28.108Z"
+    },
+    {
+      "queue_id": "Q-140",
+      "gdoc_id": "1XfpciOOy_r01STrfr2W1yDQIzdmA-_hBo2w1FDGOcrQ",
+      "name": "1.04.CosmicHorror",
+      "canonical_path": "operator/factions/secondary/1.04.CosmicHorror",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.CosmicHorror.md",
+      "modifiedTime": "2026-11-24T10:58:31.759Z"
+    },
+    {
+      "queue_id": "Q-141",
+      "gdoc_id": "1yPrA9HWvkEg3RX8-P8ZCvFRuEKDZQiLgIpm4XS3kYIs",
+      "name": "1.04.Environmental",
+      "canonical_path": "operator/factions/secondary/1.04.Environmental",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.Environmental.md",
+      "modifiedTime": "2026-11-24T11:16:04.301Z"
+    },
+    {
+      "queue_id": "Q-142",
+      "gdoc_id": "1HJKqIwyTlyqhSrW7MBwDT--6y1XbGMasOUoduuKQCHQ",
+      "name": "1.04.GeneticEngineering",
+      "canonical_path": "operator/factions/secondary/1.04.GeneticEngineering",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.GeneticEngineering.md",
+      "modifiedTime": "2026-11-24T11:37:20.819Z"
+    },
+    {
+      "queue_id": "Q-143",
+      "gdoc_id": "1E7Pu6AjlCXUjuJRYmIRDmvpYteDMBN5k32djganqE5o",
+      "name": "1.04.HiveMind",
+      "canonical_path": "operator/factions/secondary/1.04.HiveMind",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.HiveMind.md",
+      "modifiedTime": "2026-11-24T12:01:12.527Z"
+    },
+    {
+      "queue_id": "Q-144",
+      "gdoc_id": "13GsssI0QWQyxLj5XHxa9d4KdhypBnuw7Q11Ho-xnjbY",
+      "name": "1.04.InterstellarDiplomats",
+      "canonical_path": "operator/factions/secondary/1.04.InterstellarDiplomats",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.InterstellarDiplomats.md",
+      "modifiedTime": "2026-11-24T12:21:03.575Z"
+    },
+    {
+      "queue_id": "Q-145",
+      "gdoc_id": "1ta761m6u6iKGJMdKp5L05zWey0LbP5wODNKCRs_kO3Q",
+      "name": "1.04.Mercenary",
+      "canonical_path": "operator/factions/secondary/1.04.Mercenary",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.Mercenary.md",
+      "modifiedTime": "2026-11-24T12:35:37.847Z"
+    },
+    {
+      "queue_id": "Q-146",
+      "gdoc_id": "1Ajt5TtRT-bovpirSiD7AsD6UnC_MQ6earsTTiXf-aMI",
+      "name": "1.04.Military",
+      "canonical_path": "operator/factions/secondary/1.04.Military",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.Military.md",
+      "modifiedTime": "2026-11-24T13:44:40.657Z"
+    },
+    {
+      "queue_id": "Q-147",
+      "gdoc_id": "1NhvgYJRm3SeLzSBOUnAI9jcHLzdTXYEEInDiBh-kuK8",
+      "name": "1.04.Mutant",
+      "canonical_path": "operator/factions/secondary/1.04.Mutant",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.Mutant.md",
+      "modifiedTime": "2026-11-24T14:05:12.484Z"
+    },
+    {
+      "queue_id": "Q-148",
+      "gdoc_id": "1sov5fSFdkzGT3r2TdzeVD2BOAAVuTvns6zggp80uxFo",
+      "name": "1.04.Planetary",
+      "canonical_path": "operator/factions/secondary/1.04.Planetary",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.Planetary.md",
+      "modifiedTime": "2026-11-24T14:23:27.016Z"
+    },
+    {
+      "queue_id": "Q-149",
+      "gdoc_id": "11RtE8gjf4iLjpdX4VnIr6edM8HXLksqC_kR2t-vCHNE",
+      "name": "1.04.Political",
+      "canonical_path": "operator/factions/secondary/1.04.Political",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.Political.md",
+      "modifiedTime": "2026-11-24T14:44:30.568Z"
+    },
+    {
+      "queue_id": "Q-150",
+      "gdoc_id": "1FN7bD90jq3LKIwSjzfnQBrqODeuzhM_MXEgJXsrcC8g",
+      "name": "1.04.PostApocalyptic",
+      "canonical_path": "operator/factions/secondary/1.04.PostApocalyptic",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.PostApocalyptic.md",
+      "modifiedTime": "2026-11-24T15:16:17.069Z"
+    },
+    {
+      "queue_id": "Q-151",
+      "gdoc_id": "1VeRf1RByGURRCp9OdK0mwHr_Hr-RYfG9Ezc28382DuQ",
+      "name": "1.04.Rebel",
+      "canonical_path": "operator/factions/secondary/1.04.Rebel",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.Rebel.md",
+      "modifiedTime": "2026-11-24T15:42:49.006Z"
+    },
+    {
+      "queue_id": "Q-152",
+      "gdoc_id": "1LglYO-zunjKz_sScQ9p0059SNdH4bxupAsUMXeIg_Vw",
+      "name": "1.04.ReligiousCult",
+      "canonical_path": "operator/factions/secondary/1.04.ReligiousCult",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.ReligiousCult.md",
+      "modifiedTime": "2026-11-24T16:10:58.844Z"
+    },
+    {
+      "queue_id": "Q-153",
+      "gdoc_id": "1wUTvG-XovAP2PXegLG9x43w_2c8CJVLTUzdpIPRp7sM",
+      "name": "1.04.SentientIntelligence",
+      "canonical_path": "operator/factions/secondary/1.04.SentientIntelligence",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.SentientIntelligence.md",
+      "modifiedTime": "2026-11-24T16:50:11.170Z"
+    },
+    {
+      "queue_id": "Q-154",
+      "gdoc_id": "16U29H-RRV0jPwY53_KtLw8T7EO0XnJaR_5sTbF3SsDw",
+      "name": "1.04.SpaceExploration",
+      "canonical_path": "operator/factions/secondary/1.04.SpaceExploration",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.SpaceExploration.md",
+      "modifiedTime": "2026-11-24T17:13:11.246Z"
+    },
+    {
+      "queue_id": "Q-155",
+      "gdoc_id": "16vglP4oy8KoSUvqNjDJrqPaTv0HF9ouklRhv-noXbIs",
+      "name": "1.04.SpacePirate",
+      "canonical_path": "operator/factions/secondary/1.04.SpacePirate",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.SpacePirate.md",
+      "modifiedTime": "2026-11-24T17:35:06.504Z"
+    },
+    {
+      "queue_id": "Q-156",
+      "gdoc_id": "14aQcZvpYCmT6uqpgosmd6IC1Fv60kdWuteHhUn2AKRM",
+      "name": "1.04.SpaceReligion",
+      "canonical_path": "operator/factions/secondary/1.04.SpaceReligion",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.SpaceReligion.md",
+      "modifiedTime": "2026-11-24T18:01:09.227Z"
+    },
+    {
+      "queue_id": "Q-157",
+      "gdoc_id": "1xm_mE_r5IFE-E7CTpQwrZj-QUKIRdZxBWQSqNTlPk7M",
+      "name": "1.04.SpaceTourism",
+      "canonical_path": "operator/factions/secondary/1.04.SpaceTourism",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.SpaceTourism.md",
+      "modifiedTime": "2026-11-24T18:41:05.583Z"
+    },
+    {
+      "queue_id": "Q-158",
+      "gdoc_id": "1xDpXp6jF7N2_TuD1euwYhm8YlSA-kpOM_TXVG51qNh0",
+      "name": "1.04.Supernatural",
+      "canonical_path": "operator/factions/secondary/1.04.Supernatural",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.Supernatural.md",
+      "modifiedTime": "2026-11-24T19:17:13.304Z"
+    },
+    {
+      "queue_id": "Q-159",
+      "gdoc_id": "19jGS6Gr_3b7VcIZDxoHBC4xGieZl4MRP48mY9NYIe4o",
+      "name": "1.04.Technological",
+      "canonical_path": "operator/factions/secondary/1.04.Technological",
+      "volume": "operator",
+      "plane_a_category": "factions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "operator/factions/secondary/1.04.Technological.md",
+      "modifiedTime": "2026-11-25T15:29:16.772Z"
+    },
+    {
+      "queue_id": "Q-160",
+      "gdoc_id": "1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY",
+      "name": "1.05 ORIGINS",
+      "canonical_path": "operator/1.05 ORIGINS",
+      "volume": "operator",
+      "plane_a_category": "origins",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "origins",
+        "setting"
+      ],
+      "cache_rel_path": "operator/1.05 ORIGINS.md",
+      "modifiedTime": "2026-11-25T15:30:00.599Z"
+    },
+    {
+      "queue_id": "Q-161",
+      "gdoc_id": "1xbE9muIfkgoXzgYOdEP6I4GFPuqZ2ylVnLN_zF7x-Uw",
+      "name": "1.05.Agricultural",
+      "canonical_path": "operator/origins/1.05.Agricultural",
+      "volume": "operator",
+      "plane_a_category": "origins",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "origins",
+        "setting"
+      ],
+      "cache_rel_path": "operator/origins/1.05.Agricultural.md",
+      "modifiedTime": "2026-11-25T04:30:47.632Z"
+    },
+    {
+      "queue_id": "Q-162",
+      "gdoc_id": "1-FJPffQvOqIrrZdHGJX0Vb7XFG90MzzZJeDQ8aYdwuM",
+      "name": "1.05.Aquatic",
+      "canonical_path": "operator/origins/1.05.Aquatic",
+      "volume": "operator",
+      "plane_a_category": "origins",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "origins",
+        "setting"
+      ],
+      "cache_rel_path": "operator/origins/1.05.Aquatic.md",
+      "modifiedTime": "2026-11-25T04:50:42.876Z"
+    },
+    {
+      "queue_id": "Q-163",
+      "gdoc_id": "1iDwe2-hk6rz_RTwN_kh5e3nvTe6xOdPueU3QW6XeCYQ",
+      "name": "1.05.Colony",
+      "canonical_path": "operator/origins/1.05.Colony",
+      "volume": "operator",
+      "plane_a_category": "origins",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "origins",
+        "setting"
+      ],
+      "cache_rel_path": "operator/origins/1.05.Colony.md",
+      "modifiedTime": "2026-11-25T05:04:29.068Z"
+    },
+    {
+      "queue_id": "Q-164",
+      "gdoc_id": "1rnIDic4jWECUW5ffeUGOZX0VRwGMHEWf-4pxlUD6Csg",
+      "name": "1.05.Enlightened",
+      "canonical_path": "operator/origins/1.05.Enlightened",
+      "volume": "operator",
+      "plane_a_category": "origins",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "origins",
+        "setting"
+      ],
+      "cache_rel_path": "operator/origins/1.05.Enlightened.md",
+      "modifiedTime": "2026-11-25T05:32:33.726Z"
+    },
+    {
+      "queue_id": "Q-165",
+      "gdoc_id": "1tnlu4cQWKzlmrtmMT-xZLiv4EYZ9INCGctee5IYR5Mg",
+      "name": "1.05.Hostile",
+      "canonical_path": "operator/origins/1.05.Hostile",
+      "volume": "operator",
+      "plane_a_category": "origins",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "origins",
+        "setting"
+      ],
+      "cache_rel_path": "operator/origins/1.05.Hostile.md",
+      "modifiedTime": "2026-11-25T05:53:54.363Z"
+    },
+    {
+      "queue_id": "Q-166",
+      "gdoc_id": "1U9VWcOGEz8zQKBKxOrK4E-DENCyt9tT0jLSW04yFnhQ",
+      "name": "1.05.Industrial",
+      "canonical_path": "operator/origins/1.05.Industrial",
+      "volume": "operator",
+      "plane_a_category": "origins",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "origins",
+        "setting"
+      ],
+      "cache_rel_path": "operator/origins/1.05.Industrial.md",
+      "modifiedTime": "2026-11-25T15:30:45.342Z"
+    },
+    {
+      "queue_id": "Q-167",
+      "gdoc_id": "1fEvVkCSLTl66kXXiKhLGmVlaUI4jdnLHZ8sYAPeCw0o",
+      "name": "1.05.Leisure",
+      "canonical_path": "operator/origins/1.05.Leisure",
+      "volume": "operator",
+      "plane_a_category": "origins",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "origins",
+        "setting"
+      ],
+      "cache_rel_path": "operator/origins/1.05.Leisure.md",
+      "modifiedTime": "2026-11-25T07:27:17.277Z"
+    },
+    {
+      "queue_id": "Q-168",
+      "gdoc_id": "1MK71ZjjSrBz4BhGPbGgp7_-cKhila7wTzpm7HYNTrhs",
+      "name": "1.05.Militaristic",
+      "canonical_path": "operator/origins/1.05.Militaristic",
+      "volume": "operator",
+      "plane_a_category": "origins",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "origins",
+        "setting"
+      ],
+      "cache_rel_path": "operator/origins/1.05.Militaristic.md",
+      "modifiedTime": "2026-11-25T07:53:14.454Z"
+    },
+    {
+      "queue_id": "Q-169",
+      "gdoc_id": "17DKkRhxrIB0N30aBPycPM_azS8yqgq_3WYCCdvOD4dI",
+      "name": "1.05.Research",
+      "canonical_path": "operator/origins/1.05.Research",
+      "volume": "operator",
+      "plane_a_category": "origins",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "origins",
+        "setting"
+      ],
+      "cache_rel_path": "operator/origins/1.05.Research.md",
+      "modifiedTime": "2026-11-25T11:31:30.843Z"
+    },
+    {
+      "queue_id": "Q-170",
+      "gdoc_id": "1wIlhP0b5A3olxdTcgLb9zUzaQSpMj5f4vZ1JfCHwLrw",
+      "name": "1.05.Spacer",
+      "canonical_path": "operator/origins/1.05.Spacer",
+      "volume": "operator",
+      "plane_a_category": "origins",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "origins",
+        "setting"
+      ],
+      "cache_rel_path": "operator/origins/1.05.Spacer.md",
+      "modifiedTime": "2026-11-25T11:50:41.328Z"
+    },
+    {
+      "queue_id": "Q-171",
+      "gdoc_id": "1UAp6VZiVr-uJn-GvRuop1nNp1HfgVm2qTH3AIegZ9aE",
+      "name": "1.05.Urban",
+      "canonical_path": "operator/origins/1.05.Urban",
+      "volume": "operator",
+      "plane_a_category": "origins",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "origins",
+        "setting"
+      ],
+      "cache_rel_path": "operator/origins/1.05.Urban.md",
+      "modifiedTime": "2026-11-25T12:14:49.115Z"
+    },
+    {
+      "queue_id": "Q-172",
+      "gdoc_id": "1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4",
+      "name": "1.06 OCCUPATIONS",
+      "canonical_path": "operator/1.06 OCCUPATIONS",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/1.06 OCCUPATIONS.md",
+      "modifiedTime": "2026-11-25T19:06:58.924Z"
+    },
+    {
+      "queue_id": "Q-173",
+      "gdoc_id": "1MHcE-W3Nwg7cR7Y3FAUZ_cE9xtMRui_yYBDOIbY1Ev0",
+      "name": "1.06.Adept",
+      "canonical_path": "operator/occupations/1.06.Adept",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/occupations/1.06.Adept.md",
+      "modifiedTime": "2026-11-25T13:36:17.751Z"
+    },
+    {
+      "queue_id": "Q-174",
+      "gdoc_id": "1532u6XlW2cQF5h_abQM0N3PppHxp1Ow8DaH3y2w24-k",
+      "name": "1.06.Agent",
+      "canonical_path": "operator/occupations/1.06.Agent",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/occupations/1.06.Agent.md",
+      "modifiedTime": "2026-11-25T15:48:29.791Z"
+    },
+    {
+      "queue_id": "Q-175",
+      "gdoc_id": "1tgrrgrutK1ao8tt0_tEqcSaf5Jrf59wxX5RZ2K5ZFqg",
+      "name": "1.06.Builder",
+      "canonical_path": "operator/occupations/1.06.Builder",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/occupations/1.06.Builder.md",
+      "modifiedTime": "2026-11-25T15:49:33.085Z"
+    },
+    {
+      "queue_id": "Q-176",
+      "gdoc_id": "1gJ_gXlmyKmUCvF-vDRHaF4kPj85i393ZkuGpCcTTfcQ",
+      "name": "1.06.Citizen",
+      "canonical_path": "operator/occupations/1.06.Citizen",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/occupations/1.06.Citizen.md",
+      "modifiedTime": "2026-11-25T16:05:42.518Z"
+    },
+    {
+      "queue_id": "Q-177",
+      "gdoc_id": "1PiNRgj2nXtqNpCyH1dkvVOW-UxIIAXrTE0kUZ1Q8TJs",
+      "name": "1.06.Criminal",
+      "canonical_path": "operator/occupations/1.06.Criminal",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/occupations/1.06.Criminal.md",
+      "modifiedTime": "2026-11-25T16:33:17.885Z"
+    },
+    {
+      "queue_id": "Q-178",
+      "gdoc_id": "1xeYuUbIrOM9E5PN3QBycgyH1sBrhtG_3Ba_Lt8HIeJI",
+      "name": "1.06.Drifter",
+      "canonical_path": "operator/occupations/1.06.Drifter",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/occupations/1.06.Drifter.md",
+      "modifiedTime": "2026-11-25T16:55:59.807Z"
+    },
+    {
+      "queue_id": "Q-179",
+      "gdoc_id": "1HGcCR3GGL67jOOuOc5Qw4s--6CyNYCa2Pm9-yWm0ahc",
+      "name": "1.06.Entertainer",
+      "canonical_path": "operator/occupations/1.06.Entertainer",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/occupations/1.06.Entertainer.md",
+      "modifiedTime": "2026-11-25T17:11:27.236Z"
+    },
+    {
+      "queue_id": "Q-180",
+      "gdoc_id": "1ofGjFL3YLIAZXgMO2qBLrKixyY7iwf1M9y70Y5v_WG8",
+      "name": "1.06.Merchant",
+      "canonical_path": "operator/occupations/1.06.Merchant",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/occupations/1.06.Merchant.md",
+      "modifiedTime": "2026-11-25T17:26:08.607Z"
+    },
+    {
+      "queue_id": "Q-181",
+      "gdoc_id": "18Th6c3uUK3GgElYQzU868Dfb7dGZlJufGZ9dAI0XBf0",
+      "name": "1.06.Representative",
+      "canonical_path": "operator/occupations/1.06.Representative",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/occupations/1.06.Representative.md",
+      "modifiedTime": "2026-11-25T17:39:35.757Z"
+    },
+    {
+      "queue_id": "Q-182",
+      "gdoc_id": "11_6FKuklAM_ib5TzQ2ufSldIyx_SdB-ju1XJfYq_aCE",
+      "name": "1.06.Scholar",
+      "canonical_path": "operator/occupations/1.06.Scholar",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/occupations/1.06.Scholar.md",
+      "modifiedTime": "2026-11-25T17:54:28.318Z"
+    },
+    {
+      "queue_id": "Q-183",
+      "gdoc_id": "1D3d0IjOz8SduDic1ao-CZfl0FXLKz1lkIfsGWPOTmDI",
+      "name": "1.06.Scout",
+      "canonical_path": "operator/occupations/1.06.Scout",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/occupations/1.06.Scout.md",
+      "modifiedTime": "2026-11-25T18:12:00.672Z"
+    },
+    {
+      "queue_id": "Q-184",
+      "gdoc_id": "1sHGQoQ7t12C7eRioDY9SbXmxmHhjV5wm7YpWr0ZPxqY",
+      "name": "1.06.Soldier",
+      "canonical_path": "operator/occupations/1.06.Soldier",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/occupations/1.06.Soldier.md",
+      "modifiedTime": "2026-11-25T19:08:18.394Z"
+    },
+    {
+      "queue_id": "Q-185",
+      "gdoc_id": "1nKauxPCQkG3i7AX0HfHu3LBlWcRexuB4Y07EfGFOBeU",
+      "name": "1.06.Specialist",
+      "canonical_path": "operator/occupations/1.06.Specialist",
+      "volume": "operator",
+      "plane_a_category": "occupations",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "occupations"
+      ],
+      "cache_rel_path": "operator/occupations/1.06.Specialist.md",
+      "modifiedTime": "2026-11-25T19:23:12.776Z"
+    },
+    {
+      "queue_id": "Q-186",
+      "gdoc_id": "1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw",
+      "name": "1.07 SKILLS",
+      "canonical_path": "operator/1.07 SKILLS",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/1.07 SKILLS.md",
+      "modifiedTime": "2026-11-26T14:26:56.474Z"
+    },
+    {
+      "queue_id": "Q-187",
+      "gdoc_id": "1dDxJBkVnF9-8xqAb0Vg9I5HHP6DMe80ymbeCqk2xUGs",
+      "name": "1.07.Mechanics.SkillChecks",
+      "canonical_path": "operator/skills/1.07.Mechanics.SkillChecks",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mechanics.SkillChecks.md",
+      "modifiedTime": "2026-11-26T12:33:22.319Z"
+    },
+    {
+      "queue_id": "Q-188",
+      "gdoc_id": "1IUsnz0FDch7CyMX7FeLDUlExPMOkcz-rODp1r0x-NtY",
+      "name": "1.07.Mechanics.SkillUse",
+      "canonical_path": "operator/skills/1.07.Mechanics.SkillUse",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mechanics.SkillUse.md",
+      "modifiedTime": "2026-11-26T12:33:58.940Z"
+    },
+    {
+      "queue_id": "Q-189",
+      "gdoc_id": "1NvRg937Asu-cz5ubKoovmrW22zsBMS--ZBqUJVYv2gk",
+      "name": "1.07.Mechanics.SkillGroups",
+      "canonical_path": "operator/skills/1.07.Mechanics.SkillGroups",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mechanics.SkillGroups.md",
+      "modifiedTime": "2026-11-26T12:41:17.464Z"
+    },
+    {
+      "queue_id": "Q-190",
+      "gdoc_id": "17eBeZumKO-iLADA-ULiT74NWRQMXr96pq2kdTDK1afM",
+      "name": "1.07.Mechanics.Specialization",
+      "canonical_path": "operator/skills/1.07.Mechanics.Specialization",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mechanics.Specialization.md",
+      "modifiedTime": "2026-11-27T13:26:04.020Z"
+    },
+    {
+      "queue_id": "Q-191",
+      "gdoc_id": "1SwyIvn0Hs_HhRUtWe_MAoVPC6m6CpDp-3gJ7dbMBdDw",
+      "name": "1.07.Mechanics.Learning",
+      "canonical_path": "operator/skills/1.07.Mechanics.Learning",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mechanics.Learning.md",
+      "modifiedTime": "2026-11-26T10:42:20.612Z"
+    },
+    {
+      "queue_id": "Q-192",
+      "gdoc_id": "1DBNZ_dwGuDiOqxAHWoUE9uBwqh86MNF0Q4-KQw3F-RQ",
+      "name": "1.07.Mechanics.SynergyAndAdvantage",
+      "canonical_path": "operator/skills/1.07.Mechanics.SynergyAndAdvantage",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mechanics.SynergyAndAdvantage.md",
+      "modifiedTime": "2026-11-26T12:42:47.871Z"
+    },
+    {
+      "queue_id": "Q-193",
+      "gdoc_id": "1roCsGGlpQGo-Czpxv8SzjRZ_WXnmuQdF8Kut58QU3nM",
+      "name": "1.07.Mechanics.TimeAndFocus",
+      "canonical_path": "operator/skills/1.07.Mechanics.TimeAndFocus",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mechanics.TimeAndFocus.md",
+      "modifiedTime": "2026-11-26T12:43:27.568Z"
+    },
+    {
+      "queue_id": "Q-194",
+      "gdoc_id": "13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc",
+      "name": "1.07.Physical",
+      "canonical_path": "operator/skills/1.07.Physical",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Physical.md",
+      "modifiedTime": "2026-11-26T13:10:54.043Z"
+    },
+    {
+      "queue_id": "Q-195",
+      "gdoc_id": "1F9LzwzE3o2NZQdcicAAVj3XeRMWFsklQN1LJ8cH52Vk",
+      "name": "1.07.Mental.Core",
+      "canonical_path": "operator/skills/1.07.Mental.Core",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mental.Core.md",
+      "modifiedTime": "2026-11-26T13:29:58.655Z"
+    },
+    {
+      "queue_id": "Q-196",
+      "gdoc_id": "1QJ3jGkq1fieYPAjzCAPZdXz16Bt3obI_i6d8htrQzbA",
+      "name": "1.07.Mental.Knowledge",
+      "canonical_path": "operator/skills/1.07.Mental.Knowledge",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mental.Knowledge.md",
+      "modifiedTime": "2026-11-26T14:30:53.155Z"
+    },
+    {
+      "queue_id": "Q-197",
+      "gdoc_id": "1AmOuk-CL7Qr8MNy0nv7e_E1DX7Qf4PY7RQbPipmlbEE",
+      "name": "1.07.Mental.Knowledge.N_T",
+      "canonical_path": "operator/skills/1.07.Mental.Knowledge.N_T",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mental.Knowledge.N_T.md",
+      "modifiedTime": "2026-11-26T14:50:34.469Z"
+    },
+    {
+      "queue_id": "Q-198",
+      "gdoc_id": "1gLrQDkVme84NiMA8QZD7SjrX_f-8aqVDjuWF8G3Cl-w",
+      "name": "1.07.Mental.Vocation",
+      "canonical_path": "operator/skills/1.07.Mental.Vocation",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mental.Vocation.md",
+      "modifiedTime": "2026-11-26T15:36:35.339Z"
+    },
+    {
+      "queue_id": "Q-199",
+      "gdoc_id": "1QFkKvXFiokZEcxZjnF4qQuNBrq1IZBHGFH7y2Bzeqb0",
+      "name": "1.07.Mental.Vocation.A_C",
+      "canonical_path": "operator/skills/1.07.Mental.Vocation.A_C",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mental.Vocation.A_C.md",
+      "modifiedTime": "2026-11-26T15:53:57.646Z"
+    },
+    {
+      "queue_id": "Q-200",
+      "gdoc_id": "1czZfi4ACMaGlLhGsxT02msnfBEl2IUBHikODsRDklAA",
+      "name": "1.07.Mental.Vocation.C_G",
+      "canonical_path": "operator/skills/1.07.Mental.Vocation.C_G",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mental.Vocation.C_G.md",
+      "modifiedTime": "2026-11-26T16:15:09.723Z"
+    },
+    {
+      "queue_id": "Q-201",
+      "gdoc_id": "1VJZfM92s37JIQms4YObEwKs0FQZ8B2ogPHIVxNUkJGY",
+      "name": "1.07.Mental.Vocation.H_W",
+      "canonical_path": "operator/skills/1.07.Mental.Vocation.H_W",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Mental.Vocation.H_W.md",
+      "modifiedTime": "2026-11-26T16:40:55.592Z"
+    },
+    {
+      "queue_id": "Q-202",
+      "gdoc_id": "1mJbUSNe8oIMs5VHG1IuysXGxhK5ZZ7vZscQLBM370bo",
+      "name": "1.07.Social.Expression",
+      "canonical_path": "operator/skills/1.07.Social.Expression",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Social.Expression.md",
+      "modifiedTime": "2026-11-26T17:07:38.391Z"
+    },
+    {
+      "queue_id": "Q-203",
+      "gdoc_id": "1Nznt3VJWobUwNGl3rUIRiM0iztM66_-XootmbA0kfzQ",
+      "name": "1.07.Social.Expression.O_W",
+      "canonical_path": "operator/skills/1.07.Social.Expression.O_W",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Social.Expression.O_W.md",
+      "modifiedTime": "2026-11-26T17:30:53.375Z"
+    },
+    {
+      "queue_id": "Q-204",
+      "gdoc_id": "1SFFQ7RpAnRG06xeQoKpzYScmyFn2D3EWvKHDSvFCOAM",
+      "name": "1.07.Social.Manipulation",
+      "canonical_path": "operator/skills/1.07.Social.Manipulation",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Social.Manipulation.md",
+      "modifiedTime": "2026-11-26T18:34:34.428Z"
+    },
+    {
+      "queue_id": "Q-205",
+      "gdoc_id": "1V-dpa2FipqAYWAg9FtwxIdg41uCMNX-VxyVj_5a9_zw",
+      "name": "1.07.Combat",
+      "canonical_path": "operator/skills/1.07.Combat",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Combat.md",
+      "modifiedTime": "2026-11-26T19:06:39.133Z"
+    },
+    {
+      "queue_id": "Q-206",
+      "gdoc_id": "1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY",
+      "name": "1.07.Metaphysics",
+      "canonical_path": "operator/skills/1.07.Metaphysics",
+      "volume": "operator",
+      "plane_a_category": "skills",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "skills"
+      ],
+      "cache_rel_path": "operator/skills/1.07.Metaphysics.md",
+      "modifiedTime": "2026-11-28T22:53:00.102Z"
+    },
+    {
+      "queue_id": "Q-207",
+      "gdoc_id": "1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw",
+      "name": "1.08 FEATURES",
+      "canonical_path": "operator/1.08 FEATURES",
+      "volume": "operator",
+      "plane_a_category": "features",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "features"
+      ],
+      "cache_rel_path": "operator/1.08 FEATURES.md",
+      "modifiedTime": "2026-11-27T14:12:20.590Z"
+    },
+    {
+      "queue_id": "Q-208",
+      "gdoc_id": "1A_Bnm1ysgoS7iDRv2WN9QmZKe-SZORuzn57ENEYg-QY",
+      "name": "1.08.AbilityFeatures",
+      "canonical_path": "operator/features/1.08.AbilityFeatures",
+      "volume": "operator",
+      "plane_a_category": "features",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "features"
+      ],
+      "cache_rel_path": "operator/features/1.08.AbilityFeatures.md",
+      "modifiedTime": "2026-11-26T23:59:38.726Z"
+    },
+    {
+      "queue_id": "Q-209",
+      "gdoc_id": "1EVVITcnpyDTn-zFQ3ZSxIRLyBvWfu7vHrIxf6dMtrMw",
+      "name": "1.08.CombatFeatures",
+      "canonical_path": "operator/features/1.08.CombatFeatures",
+      "volume": "operator",
+      "plane_a_category": "features",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "features"
+      ],
+      "cache_rel_path": "operator/features/1.08.CombatFeatures.md",
+      "modifiedTime": "2026-11-27T10:20:12.998Z"
+    },
+    {
+      "queue_id": "Q-210",
+      "gdoc_id": "1Pb4oi5MvXf80RzyOFjOZFHsq9Xx1Jy9AYE2QtwhpvBk",
+      "name": "1.08.CombatFeatures.D_W",
+      "canonical_path": "operator/features/1.08.CombatFeatures.D_W",
+      "volume": "operator",
+      "plane_a_category": "features",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "features"
+      ],
+      "cache_rel_path": "operator/features/1.08.CombatFeatures.D_W.md",
+      "modifiedTime": "2026-11-27T10:19:23.496Z"
+    },
+    {
+      "queue_id": "Q-211",
+      "gdoc_id": "1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s",
+      "name": "1.08.DisciplineFeatures",
+      "canonical_path": "operator/features/1.08.DisciplineFeatures",
+      "volume": "operator",
+      "plane_a_category": "features",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "features"
+      ],
+      "cache_rel_path": "operator/features/1.08.DisciplineFeatures.md",
+      "modifiedTime": "2026-11-27T10:37:06.935Z"
+    },
+    {
+      "queue_id": "Q-212",
+      "gdoc_id": "13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk",
+      "name": "1.08.GeneralFeatures",
+      "canonical_path": "operator/features/1.08.GeneralFeatures",
+      "volume": "operator",
+      "plane_a_category": "features",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "features"
+      ],
+      "cache_rel_path": "operator/features/1.08.GeneralFeatures.md",
+      "modifiedTime": "2026-11-27T11:03:21.147Z"
+    },
+    {
+      "queue_id": "Q-213",
+      "gdoc_id": "1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE",
+      "name": "1.08.GeneralFeatures.N_Z",
+      "canonical_path": "operator/features/1.08.GeneralFeatures.N_Z",
+      "volume": "operator",
+      "plane_a_category": "features",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "features"
+      ],
+      "cache_rel_path": "operator/features/1.08.GeneralFeatures.N_Z.md",
+      "modifiedTime": "2026-11-27T11:59:53.644Z"
+    },
+    {
+      "queue_id": "Q-214",
+      "gdoc_id": "12_sILRWMfyyu4z_Om2C8CNAYMdFJtnPKSO2ujZLpji0",
+      "name": "1.08.KarmaFeatures",
+      "canonical_path": "operator/features/1.08.KarmaFeatures",
+      "volume": "operator",
+      "plane_a_category": "features",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "features"
+      ],
+      "cache_rel_path": "operator/features/1.08.KarmaFeatures.md",
+      "modifiedTime": "2026-11-27T12:43:16.639Z"
+    },
+    {
+      "queue_id": "Q-215",
+      "gdoc_id": "10z8d-5oDhSyhKaf8zKKaCTtbjuVczBt9ibAGr0u-FdM",
+      "name": "1.08.SkillFeatures",
+      "canonical_path": "operator/features/1.08.SkillFeatures",
+      "volume": "operator",
+      "plane_a_category": "features",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "features"
+      ],
+      "cache_rel_path": "operator/features/1.08.SkillFeatures.md",
+      "modifiedTime": "2026-11-27T13:23:59.244Z"
+    },
+    {
+      "queue_id": "Q-216",
+      "gdoc_id": "1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA",
+      "name": "1.08.SkillFeatures.M_Z",
+      "canonical_path": "operator/features/1.08.SkillFeatures.M_Z",
+      "volume": "operator",
+      "plane_a_category": "features",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "features"
+      ],
+      "cache_rel_path": "operator/features/1.08.SkillFeatures.M_Z.md",
+      "modifiedTime": "2026-11-27T13:23:20.064Z"
+    },
+    {
+      "queue_id": "Q-217",
+      "gdoc_id": "1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c",
+      "name": "1.08.SpecialFeatures",
+      "canonical_path": "operator/features/1.08.SpecialFeatures",
+      "volume": "operator",
+      "plane_a_category": "features",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "features"
+      ],
+      "cache_rel_path": "operator/features/1.08.SpecialFeatures.md",
+      "modifiedTime": "2026-11-27T14:05:28.229Z"
+    },
+    {
+      "queue_id": "Q-218",
+      "gdoc_id": "1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8",
+      "name": "1.09 HINDRANCES",
+      "canonical_path": "operator/1.09 HINDRANCES",
+      "volume": "operator",
+      "plane_a_category": "hindrances",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "disadvantages"
+      ],
+      "cache_rel_path": "operator/1.09 HINDRANCES.md",
+      "modifiedTime": "2026-11-27T14:49:46.849Z"
+    },
+    {
+      "queue_id": "Q-219",
+      "gdoc_id": "175uKLCR2rtcP3yHD97SJUpKfNCwRNej_0RSzPH8sqas",
+      "name": "1.09.Physical",
+      "canonical_path": "operator/hindrances/1.09.Physical",
+      "volume": "operator",
+      "plane_a_category": "hindrances",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "disadvantages"
+      ],
+      "cache_rel_path": "operator/hindrances/1.09.Physical.md",
+      "modifiedTime": "2026-11-27T15:01:20.134Z"
+    },
+    {
+      "queue_id": "Q-220",
+      "gdoc_id": "1BvMBcZmWTZMWHhUBzmBs8fXMCumvMbkUb1iuZ6lJVTg",
+      "name": "1.09.MentalAndPsychological",
+      "canonical_path": "operator/hindrances/1.09.MentalAndPsychological",
+      "volume": "operator",
+      "plane_a_category": "hindrances",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "disadvantages"
+      ],
+      "cache_rel_path": "operator/hindrances/1.09.MentalAndPsychological.md",
+      "modifiedTime": "2026-11-27T16:22:46.291Z"
+    },
+    {
+      "queue_id": "Q-221",
+      "gdoc_id": "1-koWN5pdANHFYDpt3sAhD3BXo4lZWMq7PhQU-e5l3E0",
+      "name": "1.09.SocialAndBackground",
+      "canonical_path": "operator/hindrances/1.09.SocialAndBackground",
+      "volume": "operator",
+      "plane_a_category": "hindrances",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "disadvantages"
+      ],
+      "cache_rel_path": "operator/hindrances/1.09.SocialAndBackground.md",
+      "modifiedTime": "2026-11-27T16:49:05.400Z"
+    },
+    {
+      "queue_id": "Q-222",
+      "gdoc_id": "14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4",
+      "name": "1.10 SCALING",
+      "canonical_path": "operator/1.10 SCALING",
+      "volume": "operator",
+      "plane_a_category": "scaling",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species_size",
+        "mechanics"
+      ],
+      "cache_rel_path": "operator/1.10 SCALING.md",
+      "modifiedTime": "2026-11-27T17:12:21.712Z"
+    },
+    {
+      "queue_id": "Q-223",
+      "gdoc_id": "1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I",
+      "name": "2.00 ECONOMATRIX",
+      "canonical_path": "operator/2.00 ECONOMATRIX",
+      "volume": "operator",
+      "plane_a_category": "economatrix",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "other"
+      ],
+      "cache_rel_path": "operator/2.00 ECONOMATRIX.md",
+      "modifiedTime": "2026-11-27T17:56:50.963Z"
+    },
+    {
+      "queue_id": "Q-224",
+      "gdoc_id": "1IrGPES5a8AQMVb2n0O4ilMCxHkqrjBrUo47kPmV0CG8",
+      "name": "2.00.WealthAndLiquidity",
+      "canonical_path": "operator/economatrix/2.00.WealthAndLiquidity",
+      "volume": "operator",
+      "plane_a_category": "economatrix",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "other"
+      ],
+      "cache_rel_path": "operator/economatrix/2.00.WealthAndLiquidity.md",
+      "modifiedTime": "2026-11-27T18:14:24.305Z"
+    },
+    {
+      "queue_id": "Q-225",
+      "gdoc_id": "17dcfU-XlDvwObMmSB5K3NIOFsqFt5Q7M4BFGyIhUDKk",
+      "name": "2.00.CraftingAndValuation",
+      "canonical_path": "operator/economatrix/2.00.CraftingAndValuation",
+      "volume": "operator",
+      "plane_a_category": "economatrix",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "other"
+      ],
+      "cache_rel_path": "operator/economatrix/2.00.CraftingAndValuation.md",
+      "modifiedTime": "2026-11-27T18:37:18.089Z"
+    },
+    {
+      "queue_id": "Q-226",
+      "gdoc_id": "1zGv7qJmhLBBIbdffA4lahEKo9wESIO5D5f-pIEVmfMY",
+      "name": "2.00.InterstellarTrade",
+      "canonical_path": "operator/economatrix/2.00.InterstellarTrade",
+      "volume": "operator",
+      "plane_a_category": "economatrix",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "other"
+      ],
+      "cache_rel_path": "operator/economatrix/2.00.InterstellarTrade.md",
+      "modifiedTime": "2026-11-27T18:56:55.228Z"
+    },
+    {
+      "queue_id": "Q-227",
+      "gdoc_id": "1r3SmGb_ADZ_c09b58dLp6W1IzCv449scQwUHsBHVVms",
+      "name": "2.00.Equipment",
+      "canonical_path": "operator/economatrix/2.00.Equipment",
+      "volume": "operator",
+      "plane_a_category": "economatrix",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "other"
+      ],
+      "cache_rel_path": "operator/economatrix/2.00.Equipment.md",
+      "modifiedTime": "2026-11-27T19:16:02.692Z"
+    },
+    {
+      "queue_id": "Q-228",
+      "gdoc_id": "1nKM_0GmJTmTvax8fqHlNyViCTyAKKMI_zH56f-kzafI",
+      "name": "2.00.WeaponModifications",
+      "canonical_path": "operator/economatrix/2.00.WeaponModifications",
+      "volume": "operator",
+      "plane_a_category": "economatrix",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "other"
+      ],
+      "cache_rel_path": "operator/economatrix/2.00.WeaponModifications.md",
+      "modifiedTime": "2026-11-27T19:33:44.780Z"
+    },
+    {
+      "queue_id": "Q-229",
+      "gdoc_id": "1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y",
+      "name": "2.00.Armor",
+      "canonical_path": "operator/economatrix/2.00.Armor",
+      "volume": "operator",
+      "plane_a_category": "economatrix",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "other"
+      ],
+      "cache_rel_path": "operator/economatrix/2.00.Armor.md",
+      "modifiedTime": "2026-11-28T07:31:31.718Z"
+    },
+    {
+      "queue_id": "Q-230",
+      "gdoc_id": "1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A",
+      "name": "2.00.Augmentations",
+      "canonical_path": "operator/economatrix/2.00.Augmentations",
+      "volume": "operator",
+      "plane_a_category": "economatrix",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "other"
+      ],
+      "cache_rel_path": "operator/economatrix/2.00.Augmentations.md",
+      "modifiedTime": "2026-11-27T20:48:16.862Z"
+    },
+    {
+      "queue_id": "Q-231",
+      "gdoc_id": "1kxyU_WkbUjv6UDZNVXTBNN9U1J2KwqYE-7FEpieaFnk",
+      "name": "2.00.Augmentations.AdvancedAndFBC",
+      "canonical_path": "operator/economatrix/2.00.Augmentations.AdvancedAndFBC",
+      "volume": "operator",
+      "plane_a_category": "economatrix",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "other"
+      ],
+      "cache_rel_path": "operator/economatrix/2.00.Augmentations.AdvancedAndFBC.md",
+      "modifiedTime": "2026-11-27T22:17:09.395Z"
+    },
+    {
+      "queue_id": "Q-232",
+      "gdoc_id": "1nAG779rGcOpiszGQaJgPqsGPrO3uiCZ0sH4OXks0Dd0",
+      "name": "2.00.Mecha",
+      "canonical_path": "operator/economatrix/2.00.Mecha",
+      "volume": "operator",
+      "plane_a_category": "economatrix",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "other"
+      ],
+      "cache_rel_path": "operator/economatrix/2.00.Mecha.md",
+      "modifiedTime": "2026-11-27T22:57:46.040Z"
+    },
+    {
+      "queue_id": "Q-233",
+      "gdoc_id": "1Hx4yQljPNxXI9hN9Yi21dXF07Lhi0eWCYlc_vU4nTbs",
+      "name": "2.00.Mecha.MilitaryAndAerospace",
+      "canonical_path": "operator/economatrix/2.00.Mecha.MilitaryAndAerospace",
+      "volume": "operator",
+      "plane_a_category": "economatrix",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "other"
+      ],
+      "cache_rel_path": "operator/economatrix/2.00.Mecha.MilitaryAndAerospace.md",
+      "modifiedTime": "2026-11-27T23:36:31.103Z"
+    },
+    {
+      "queue_id": "Q-234",
+      "gdoc_id": "1kz9VmwOS-vnAjwM7Ah4Lj4D50BWpVz4Ypwa39S-v2Gc",
+      "name": "2.00.Mecha.NauticalAndWalkers",
+      "canonical_path": "operator/economatrix/2.00.Mecha.NauticalAndWalkers",
+      "volume": "operator",
+      "plane_a_category": "economatrix",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "other"
+      ],
+      "cache_rel_path": "operator/economatrix/2.00.Mecha.NauticalAndWalkers.md",
+      "modifiedTime": "2026-11-28T05:36:29.909Z"
+    },
+    {
+      "queue_id": "Q-235",
+      "gdoc_id": "1XfAnQVNyGR1icDV6l-1esY40pOmPcav1YEoAOV3s4Qg",
+      "name": "2.00.Architecture",
+      "canonical_path": "operator/economatrix/2.00.Architecture",
+      "volume": "operator",
+      "plane_a_category": "economatrix",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "other"
+      ],
+      "cache_rel_path": "operator/economatrix/2.00.Architecture.md",
+      "modifiedTime": "2026-11-28T06:12:12.859Z"
+    },
+    {
+      "queue_id": "Q-236",
+      "gdoc_id": "1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14",
+      "name": "3.00 COMBAT",
+      "canonical_path": "operator/3.00 COMBAT",
+      "volume": "operator",
+      "plane_a_category": "combat",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics"
+      ],
+      "cache_rel_path": "operator/3.00 COMBAT.md",
+      "modifiedTime": "2026-11-28T07:32:17.438Z"
+    },
+    {
+      "queue_id": "Q-237",
+      "gdoc_id": "1FVlWHcDfXX0eQb2PWLZkd84X8tJmrQFwqbjJcF95kRk",
+      "name": "3.00.Edge",
+      "canonical_path": "operator/combat/3.00.Edge",
+      "volume": "operator",
+      "plane_a_category": "combat",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics"
+      ],
+      "cache_rel_path": "operator/combat/3.00.Edge.md",
+      "modifiedTime": "2026-11-28T07:32:54.482Z"
+    },
+    {
+      "queue_id": "Q-238",
+      "gdoc_id": "1_kqujZgX4Qclsf4Wj-tNzJH1dmTKUQCgWUwdd6XaynM",
+      "name": "3.00.DamageAndLocations",
+      "canonical_path": "operator/combat/3.00.DamageAndLocations",
+      "volume": "operator",
+      "plane_a_category": "combat",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics"
+      ],
+      "cache_rel_path": "operator/combat/3.00.DamageAndLocations.md",
+      "modifiedTime": "2026-11-28T14:17:05.596Z"
+    },
+    {
+      "queue_id": "Q-239",
+      "gdoc_id": "17_xB95aH0vBngdAURcSMF9mpaPx_Ja1MQWm2RiTVvpg",
+      "name": "3.00.DamageTypes",
+      "canonical_path": "operator/combat/3.00.DamageTypes",
+      "volume": "operator",
+      "plane_a_category": "combat",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics"
+      ],
+      "cache_rel_path": "operator/combat/3.00.DamageTypes.md",
+      "modifiedTime": "2026-11-28T08:17:06.563Z"
+    },
+    {
+      "queue_id": "Q-240",
+      "gdoc_id": "1M8Km3rzQpADuziB4IJN8dyxJ8PA4IgRq8zyL1DPtS5Q",
+      "name": "3.00.StatusEffects",
+      "canonical_path": "operator/combat/3.00.StatusEffects",
+      "volume": "operator",
+      "plane_a_category": "combat",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics"
+      ],
+      "cache_rel_path": "operator/combat/3.00.StatusEffects.md",
+      "modifiedTime": "2026-11-28T14:50:27.559Z"
+    },
+    {
+      "queue_id": "Q-241",
+      "gdoc_id": "1sNXolQweyWQSVvnPh3FqDdtovPW5_RD8czMZ5p-AJ20",
+      "name": "3.00.VehicularCombat",
+      "canonical_path": "operator/combat/3.00.VehicularCombat",
+      "volume": "operator",
+      "plane_a_category": "combat",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics"
+      ],
+      "cache_rel_path": "operator/combat/3.00.VehicularCombat.md",
+      "modifiedTime": "2026-11-28T09:00:03.404Z"
+    },
+    {
+      "queue_id": "Q-242",
+      "gdoc_id": "1O6xCWxVOQKsvJMwpFPY6v_e7R7vGEFX4TJJaPu1mCMY",
+      "name": "4.00 METAPHYSICS",
+      "canonical_path": "operator/4.00 METAPHYSICS",
+      "volume": "operator",
+      "plane_a_category": "metaphysics",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "invocations",
+        "disciplines"
+      ],
+      "cache_rel_path": "operator/4.00 METAPHYSICS.md",
+      "modifiedTime": "2026-11-28T22:52:37.249Z"
+    },
+    {
+      "queue_id": "Q-243",
+      "gdoc_id": "1Hu9XaiIzKqkpDugJaRR86L1xGL3tKe8msT4TRHrSDmE",
+      "name": "4.00.SensoryManifestations",
+      "canonical_path": "operator/metaphysics/4.00.SensoryManifestations",
+      "volume": "operator",
+      "plane_a_category": "metaphysics",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "invocations",
+        "disciplines"
+      ],
+      "cache_rel_path": "operator/metaphysics/4.00.SensoryManifestations.md",
+      "modifiedTime": "2026-11-28T10:34:20.337Z"
+    },
+    {
+      "queue_id": "Q-244",
+      "gdoc_id": "1yf96dNIA328BVldDGHuSzVd0gJ789iSjQJT9oCNRmGg",
+      "name": "4.00.Dimension",
+      "canonical_path": "operator/metaphysics/4.00.Dimension",
+      "volume": "operator",
+      "plane_a_category": "metaphysics",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "invocations",
+        "disciplines"
+      ],
+      "cache_rel_path": "operator/metaphysics/4.00.Dimension.md",
+      "modifiedTime": "2026-11-28T12:22:39.923Z"
+    },
+    {
+      "queue_id": "Q-245",
+      "gdoc_id": "1WR41BEHeW9OG5SEILC89YNYMwAJi0QhTINHHhyXtBsk",
+      "name": "4.00.Energy",
+      "canonical_path": "operator/metaphysics/4.00.Energy",
+      "volume": "operator",
+      "plane_a_category": "metaphysics",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "invocations",
+        "disciplines"
+      ],
+      "cache_rel_path": "operator/metaphysics/4.00.Energy.md",
+      "modifiedTime": "2026-11-28T12:21:49.696Z"
+    },
+    {
+      "queue_id": "Q-246",
+      "gdoc_id": "1H7gHdN-YBSQ3Ur-Ex_9_C7Ru1uuCk3dGgTxkr5tmJ14",
+      "name": "4.00.Entropy",
+      "canonical_path": "operator/metaphysics/4.00.Entropy",
+      "volume": "operator",
+      "plane_a_category": "metaphysics",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "invocations",
+        "disciplines"
+      ],
+      "cache_rel_path": "operator/metaphysics/4.00.Entropy.md",
+      "modifiedTime": "2026-11-28T12:54:59.410Z"
+    },
+    {
+      "queue_id": "Q-247",
+      "gdoc_id": "1RiBfbS8GmPC-bvM93JSr7irxyTbjVjSPIWWXkIlH9mc",
+      "name": "4.00.Illusion",
+      "canonical_path": "operator/metaphysics/4.00.Illusion",
+      "volume": "operator",
+      "plane_a_category": "metaphysics",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "invocations",
+        "disciplines"
+      ],
+      "cache_rel_path": "operator/metaphysics/4.00.Illusion.md",
+      "modifiedTime": "2026-11-28T13:11:31.120Z"
+    },
+    {
+      "queue_id": "Q-248",
+      "gdoc_id": "1rfSba79Vovc2D7CAe5PYsuL4IY0aFxEo07bDBf4mMKQ",
+      "name": "4.00.Matter",
+      "canonical_path": "operator/metaphysics/4.00.Matter",
+      "volume": "operator",
+      "plane_a_category": "metaphysics",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "invocations",
+        "disciplines"
+      ],
+      "cache_rel_path": "operator/metaphysics/4.00.Matter.md",
+      "modifiedTime": "2026-11-28T14:14:31.191Z"
+    },
+    {
+      "queue_id": "Q-249",
+      "gdoc_id": "1HjcBpX83gSPxpQHwMsAXhyf8v8q6w2zBq7dG39CqFd0",
+      "name": "4.00.Mental",
+      "canonical_path": "operator/metaphysics/4.00.Mental",
+      "volume": "operator",
+      "plane_a_category": "metaphysics",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "invocations",
+        "disciplines"
+      ],
+      "cache_rel_path": "operator/metaphysics/4.00.Mental.md",
+      "modifiedTime": "2026-11-28T14:48:51.659Z"
+    },
+    {
+      "queue_id": "Q-250",
+      "gdoc_id": "1-KmtQDR3bLcS5a3Vrqai6mvQbcj8xmFqmee3G4Krpus",
+      "name": "00.00 GM GUIDELINES",
+      "canonical_path": "architect/00.00 GM GUIDELINES",
+      "volume": "architect",
+      "plane_a_category": "architect/gm-guidelines",
+      "plane_a_visibility": "architect",
+      "plane_b_datasets": [
+        "mechanics",
+        "scene"
+      ],
+      "cache_rel_path": "architect/00.00 GM GUIDELINES.md",
+      "modifiedTime": "2026-11-28T22:54:00.365Z"
+    },
+    {
+      "queue_id": "Q-251",
+      "gdoc_id": "1QJZfIGuVFVzw2VQ5wwwhynybbONCgKce6jNQRUpXSmQ",
+      "name": "02 ECONOMY AND WEALTH",
+      "canonical_path": "architect/02 ECONOMY AND WEALTH",
+      "volume": "architect",
+      "plane_a_category": "economatrix-euft",
+      "plane_a_visibility": "split",
+      "plane_b_datasets": [
+        "mechanics",
+        "universe"
+      ],
+      "cache_rel_path": "architect/02 ECONOMY AND WEALTH.md",
+      "modifiedTime": "2026-11-28T16:12:18.898Z"
+    },
+    {
+      "queue_id": "Q-252",
+      "gdoc_id": "1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g",
+      "name": "02.Economy.UnifiedFieldTheory",
+      "canonical_path": "architect/economy/02.Economy.UnifiedFieldTheory",
+      "volume": "architect",
+      "plane_a_category": "economatrix-euft",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics"
+      ],
+      "cache_rel_path": "architect/economy/02.Economy.UnifiedFieldTheory.md",
+      "modifiedTime": "2026-11-29T11:28:03.446Z"
+    },
+    {
+      "queue_id": "Q-253",
+      "gdoc_id": "1HPrW_6zjDvpCu1cMeNyvbcTm0hAUVclgy8IFiTRx-8A",
+      "name": "02.Economy.InterstellarTrade",
+      "canonical_path": "architect/economy/02.Economy.InterstellarTrade",
+      "volume": "architect",
+      "plane_a_category": "architect/trade",
+      "plane_a_visibility": "architect",
+      "plane_b_datasets": [
+        "mechanics",
+        "universe"
+      ],
+      "cache_rel_path": "architect/economy/02.Economy.InterstellarTrade.md",
+      "modifiedTime": "2026-11-28T18:36:44.161Z"
+    },
+    {
+      "queue_id": "Q-254",
+      "gdoc_id": "1Ij1mqu7qXJ0r6JeIfso3pYq8IUclfe_hLjf2SDL4_N0",
+      "name": "05.00.CosmicEntities",
+      "canonical_path": "architect/05.00.CosmicEntities",
+      "volume": "architect",
+      "plane_a_category": "architect/cosmic-entities",
+      "plane_a_visibility": "split",
+      "plane_b_datasets": [
+        "modular_characters",
+        "universe"
+      ],
+      "cache_rel_path": "architect/05.00.CosmicEntities.md",
+      "modifiedTime": "2026-11-28T20:41:44.432Z"
+    },
+    {
+      "queue_id": "Q-255",
+      "gdoc_id": "1YnETrWJT5vlmx1B5BTMmNhmS8FFgTN09f5jsceDTxYw",
+      "name": "99. METAPHYSICS",
+      "canonical_path": "architect/99. METAPHYSICS",
+      "volume": "architect",
+      "plane_a_category": "metaphysics-forge",
+      "plane_a_visibility": "split",
+      "plane_b_datasets": [
+        "philosophy",
+        "gear",
+        "mechanics"
+      ],
+      "cache_rel_path": "architect/99. METAPHYSICS.md",
+      "modifiedTime": "2026-11-28T22:53:21.821Z"
+    },
+    {
+      "queue_id": "Q-256",
+      "gdoc_id": "1ThfVBa-QxMXknw01-dvSNq1UyoKLmA_v6q9H9bwMhJM",
+      "name": "04.TheResonance",
+      "canonical_path": "architect/metaphysics/04.TheResonance",
+      "volume": "architect",
+      "plane_a_category": "metaphysics-forge",
+      "plane_a_visibility": "split",
+      "plane_b_datasets": [
+        "philosophy",
+        "mechanics"
+      ],
+      "cache_rel_path": "architect/metaphysics/04.TheResonance.md",
+      "modifiedTime": "2026-11-28T22:53:43.607Z"
+    },
+    {
+      "queue_id": "Q-257",
+      "gdoc_id": "1wFbZGX5k4USkMee5JFkNY9K4mu38wyMxCBt5AH9kcT0",
+      "name": "99.Metaphysics.InvocationMatrix",
+      "canonical_path": "architect/metaphysics/99.Metaphysics.InvocationMatrix",
+      "volume": "architect",
+      "plane_a_category": "metaphysics-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics",
+        "invocations"
+      ],
+      "cache_rel_path": "architect/metaphysics/99.Metaphysics.InvocationMatrix.md",
+      "modifiedTime": "2026-11-28T22:50:26.833Z"
+    },
+    {
+      "queue_id": "Q-258",
+      "gdoc_id": "1gyJr69SwPgwk4K7lyKF7oEshj36EDDTa4xUixws9lcA",
+      "name": "99.Metaphysics.MetaTechMatrix",
+      "canonical_path": "architect/metaphysics/99.Metaphysics.MetaTechMatrix",
+      "volume": "architect",
+      "plane_a_category": "metaphysics-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "gear",
+        "meta-tech"
+      ],
+      "cache_rel_path": "architect/metaphysics/99.Metaphysics.MetaTechMatrix.md",
+      "modifiedTime": "2026-11-28T23:11:42.097Z"
+    },
+    {
+      "queue_id": "Q-259",
+      "gdoc_id": "1MleFCRMsm2K2wolfasOz7aJDduDK124m4WUgw8h-aNc",
+      "name": "99. MODULAR CHARACTER MATRIX",
+      "canonical_path": "architect/99. MODULAR CHARACTER MATRIX",
+      "volume": "architect",
+      "plane_a_category": "architect/mcm",
+      "plane_a_visibility": "architect",
+      "plane_b_datasets": [
+        "modular_characters",
+        "special_abilities"
+      ],
+      "cache_rel_path": "architect/99. MODULAR CHARACTER MATRIX.md",
+      "modifiedTime": "2026-11-29T00:12:56.682Z"
+    },
+    {
+      "queue_id": "Q-260",
+      "gdoc_id": "1NAaSiijXqoawBd7jWFOQLvga7S6FFLX2AfKEqG5fgbk",
+      "name": "99.Character.ModuleA.TierChassis",
+      "canonical_path": "architect/characters/99.Character.ModuleA.TierChassis",
+      "volume": "architect",
+      "plane_a_category": "architect/mcm",
+      "plane_a_visibility": "architect",
+      "plane_b_datasets": [
+        "modular_characters",
+        "special_abilities"
+      ],
+      "cache_rel_path": "architect/characters/99.Character.ModuleA.TierChassis.md",
+      "modifiedTime": "2026-11-29T01:18:40.201Z"
+    },
+    {
+      "queue_id": "Q-261",
+      "gdoc_id": "1ofdl7Yl9tgL7KNn3xB8MsXvEPS0RgUCtLTkxV1gP3fk",
+      "name": "99.Character.ModuleB.CompetencyRoles",
+      "canonical_path": "architect/characters/99.Character.ModuleB.CompetencyRoles",
+      "volume": "architect",
+      "plane_a_category": "architect/mcm",
+      "plane_a_visibility": "architect",
+      "plane_b_datasets": [
+        "modular_characters",
+        "special_abilities"
+      ],
+      "cache_rel_path": "architect/characters/99.Character.ModuleB.CompetencyRoles.md",
+      "modifiedTime": "2026-11-29T01:37:12.492Z"
+    },
+    {
+      "queue_id": "Q-262",
+      "gdoc_id": "12Tw4wms9f5fM4Y-wmtrLatl3znwQR3XdXbIyf6IUJRQ",
+      "name": "99.Character.ModuleC_E.BiologySoulLifepath",
+      "canonical_path": "architect/characters/99.Character.ModuleC_E.BiologySoulLifepath",
+      "volume": "architect",
+      "plane_a_category": "architect/mcm",
+      "plane_a_visibility": "architect",
+      "plane_b_datasets": [
+        "modular_characters",
+        "special_abilities"
+      ],
+      "cache_rel_path": "architect/characters/99.Character.ModuleC_E.BiologySoulLifepath.md",
+      "modifiedTime": "2026-11-29T01:52:55.517Z"
+    },
+    {
+      "queue_id": "Q-263",
+      "gdoc_id": "1fddo-P9rmsgoM0Lb9sbOgQJ0oPx9oQ-jTQndN2eNq-U",
+      "name": "99.Character.ModuleE.LifepathSchema",
+      "canonical_path": "architect/characters/99.Character.ModuleE.LifepathSchema",
+      "volume": "architect",
+      "plane_a_category": "architect/mcm",
+      "plane_a_visibility": "architect",
+      "plane_b_datasets": [
+        "modular_characters",
+        "special_abilities"
+      ],
+      "cache_rel_path": "architect/characters/99.Character.ModuleE.LifepathSchema.md",
+      "modifiedTime": "2026-11-29T02:04:53.140Z"
+    },
+    {
+      "queue_id": "Q-264",
+      "gdoc_id": "13x4OU3f-YSfP1qc0eeGoQztiMo45aTKYBNZc75Q-2uM",
+      "name": "99.Character.ModuleF_G.GenreAndVisuals",
+      "canonical_path": "architect/characters/99.Character.ModuleF_G.GenreAndVisuals",
+      "volume": "architect",
+      "plane_a_category": "architect/mcm",
+      "plane_a_visibility": "architect",
+      "plane_b_datasets": [
+        "modular_characters",
+        "special_abilities"
+      ],
+      "cache_rel_path": "architect/characters/99.Character.ModuleF_G.GenreAndVisuals.md",
+      "modifiedTime": "2026-11-29T08:21:20.850Z"
+    },
+    {
+      "queue_id": "Q-265",
+      "gdoc_id": "1JeadAxZBzCHeB81wEb4KemmsWJUICtQSEYG27cFmXjE",
+      "name": "04.03.BestiaryAndXenofauna",
+      "canonical_path": "architect/characters/04.03.BestiaryAndXenofauna",
+      "volume": "architect",
+      "plane_a_category": "architect/mcm",
+      "plane_a_visibility": "architect",
+      "plane_b_datasets": [
+        "modular_characters",
+        "special_abilities"
+      ],
+      "cache_rel_path": "architect/characters/04.03.BestiaryAndXenofauna.md",
+      "modifiedTime": "2026-11-29T08:45:23.514Z"
+    },
+    {
+      "queue_id": "Q-266",
+      "gdoc_id": "1jmy9uGcsr76XemeTP69VNgkjrIaCPy5KH6Qk74WpBM8",
+      "name": "99. MODULAR COMPANION MATRIX",
+      "canonical_path": "architect/99. MODULAR COMPANION MATRIX",
+      "volume": "architect",
+      "plane_a_category": "companions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "companions"
+      ],
+      "cache_rel_path": "architect/99. MODULAR COMPANION MATRIX.md",
+      "modifiedTime": "2026-11-29T08:59:22.321Z"
+    },
+    {
+      "queue_id": "Q-267",
+      "gdoc_id": "11Biw6yB_oZ0-6m7VKy6A9gpgEos2APVr1PQaNovlIOk",
+      "name": "99.Companion.FormPackages",
+      "canonical_path": "architect/companions/99.Companion.FormPackages",
+      "volume": "architect",
+      "plane_a_category": "companions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "companions"
+      ],
+      "cache_rel_path": "architect/companions/99.Companion.FormPackages.md",
+      "modifiedTime": "2026-11-29T09:12:12.715Z"
+    },
+    {
+      "queue_id": "Q-268",
+      "gdoc_id": "1fCXnBtB6mXp5IYKBzJ9df0GqSdZq2tTGR2eT6kS_DQQ",
+      "name": "99.Companion.FunctionAndExamples",
+      "canonical_path": "architect/companions/99.Companion.FunctionAndExamples",
+      "volume": "architect",
+      "plane_a_category": "companions",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "companions"
+      ],
+      "cache_rel_path": "architect/companions/99.Companion.FunctionAndExamples.md",
+      "modifiedTime": "2026-11-29T09:38:35.097Z"
+    },
+    {
+      "queue_id": "Q-269",
+      "gdoc_id": "1bZWmVyuj0J8ex050nOfm0gWz3pNCfDiIc9WPwVLTJMI",
+      "name": "99. MODULAR FACTION MATRIX",
+      "canonical_path": "architect/99. MODULAR FACTION MATRIX",
+      "volume": "architect",
+      "plane_a_category": "architect/factions",
+      "plane_a_visibility": "split",
+      "plane_b_datasets": [
+        "factions",
+        "societies"
+      ],
+      "cache_rel_path": "architect/99. MODULAR FACTION MATRIX.md",
+      "modifiedTime": "2026-11-29T10:07:30.850Z"
+    },
+    {
+      "queue_id": "Q-270",
+      "gdoc_id": "18_eBLONch6EmCbSWxevCpsYt7QqNVR2LRFyIABk2D1Y",
+      "name": "99. MODULAR PLANETARY MATRIX",
+      "canonical_path": "architect/99. MODULAR PLANETARY MATRIX",
+      "volume": "architect",
+      "plane_a_category": "planetary-atlas",
+      "plane_a_visibility": "split",
+      "plane_b_datasets": [
+        "planetary_design",
+        "world",
+        "setting"
+      ],
+      "cache_rel_path": "architect/99. MODULAR PLANETARY MATRIX.md",
+      "modifiedTime": "2026-11-29T10:34:43.366Z"
+    },
+    {
+      "queue_id": "Q-271",
+      "gdoc_id": "1e57uAWRVFcpyyJa0h8BUpPG-0bt0mQoVSLSAkDa_2BI",
+      "name": "99.Planetary.AstrophysicsAndGeophysics",
+      "canonical_path": "architect/planetary/99.Planetary.AstrophysicsAndGeophysics",
+      "volume": "architect",
+      "plane_a_category": "planetary-atlas",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "planetary_design",
+        "world",
+        "setting"
+      ],
+      "cache_rel_path": "architect/planetary/99.Planetary.AstrophysicsAndGeophysics.md",
+      "modifiedTime": "2026-11-29T10:50:05.666Z"
+    },
+    {
+      "queue_id": "Q-272",
+      "gdoc_id": "1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc",
+      "name": "99.Planetary.CivilizationAndEconomy",
+      "canonical_path": "architect/planetary/99.Planetary.CivilizationAndEconomy",
+      "volume": "architect",
+      "plane_a_category": "planetary-atlas",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "planetary_design",
+        "world",
+        "setting"
+      ],
+      "cache_rel_path": "architect/planetary/99.Planetary.CivilizationAndEconomy.md",
+      "modifiedTime": "2026-11-29T11:26:09.816Z"
+    },
+    {
+      "queue_id": "Q-273",
+      "gdoc_id": "1S9EDZS3CyhDwgS9Ugdwq0nSyzaKznRh25qFZTJagKlo",
+      "name": "99.Planetary.HazardsAndEncounters",
+      "canonical_path": "architect/planetary/99.Planetary.HazardsAndEncounters",
+      "volume": "architect",
+      "plane_a_category": "planetary-atlas",
+      "plane_a_visibility": "architect",
+      "plane_b_datasets": [
+        "planetary_design",
+        "world",
+        "setting"
+      ],
+      "cache_rel_path": "architect/planetary/99.Planetary.HazardsAndEncounters.md",
+      "modifiedTime": "2026-11-29T11:43:26.964Z"
+    },
+    {
+      "queue_id": "Q-274",
+      "gdoc_id": "12T5J3j13FDJra7NRkGy0Uvv83KQMxPSph1W6qiiNOe4",
+      "name": "04.00.StarAtlasAndGazetteer",
+      "canonical_path": "architect/planetary/04.00.StarAtlasAndGazetteer",
+      "volume": "architect",
+      "plane_a_category": "planetary-atlas",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "planetary_design",
+        "world",
+        "setting"
+      ],
+      "cache_rel_path": "architect/planetary/04.00.StarAtlasAndGazetteer.md",
+      "modifiedTime": "2026-11-29T12:07:39.940Z"
+    },
+    {
+      "queue_id": "Q-275",
+      "gdoc_id": "1o8yBBLMQ2hpAxi9eqnhvD8CyYLkP8b_T5fAQFgpB4eI",
+      "name": "99. MODULAR SPECIES MATRIX",
+      "canonical_path": "architect/99. MODULAR SPECIES MATRIX",
+      "volume": "architect",
+      "plane_a_category": "species-forge",
+      "plane_a_visibility": "split",
+      "plane_b_datasets": [
+        "species_type",
+        "species_movement",
+        "trait",
+        "species"
+      ],
+      "cache_rel_path": "architect/99. MODULAR SPECIES MATRIX.md",
+      "modifiedTime": "2026-11-29T12:33:50.716Z"
+    },
+    {
+      "queue_id": "Q-276",
+      "gdoc_id": "1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg",
+      "name": "99.Species.ChassisAndMovement",
+      "canonical_path": "architect/species/99.Species.ChassisAndMovement",
+      "volume": "architect",
+      "plane_a_category": "species-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "species_type",
+        "species_movement"
+      ],
+      "cache_rel_path": "architect/species/99.Species.ChassisAndMovement.md",
+      "modifiedTime": "2026-11-29T12:49:23.554Z"
+    },
+    {
+      "queue_id": "Q-277",
+      "gdoc_id": "1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60",
+      "name": "99.Species.TraitsAndDisadvantages",
+      "canonical_path": "architect/species/99.Species.TraitsAndDisadvantages",
+      "volume": "architect",
+      "plane_a_category": "species-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "trait"
+      ],
+      "cache_rel_path": "architect/species/99.Species.TraitsAndDisadvantages.md",
+      "modifiedTime": "2026-11-29T15:48:48.148Z"
+    },
+    {
+      "queue_id": "Q-278",
+      "gdoc_id": "14PfCv4BTVc-qdduuV6f5mYv2qKTtL2mXlqyqmLuMaBg",
+      "name": "04.03.01.DragonsCodex",
+      "canonical_path": "architect/species/04.03.01.DragonsCodex",
+      "volume": "architect",
+      "plane_a_category": "species-forge",
+      "plane_a_visibility": "architect",
+      "plane_b_datasets": [
+        "modular_characters",
+        "species"
+      ],
+      "cache_rel_path": "architect/species/04.03.01.DragonsCodex.md",
+      "modifiedTime": "2026-11-29T16:07:56.329Z"
+    },
+    {
+      "queue_id": "Q-279",
+      "gdoc_id": "1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI",
+      "name": "99. TECHNOLOGY",
+      "canonical_path": "architect/99. TECHNOLOGY",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations",
+        "gear",
+        "weaponry",
+        "armoring",
+        "mecha",
+        "architecture",
+        "mechanics"
+      ],
+      "cache_rel_path": "architect/99. TECHNOLOGY.md",
+      "modifiedTime": "2026-11-29T17:43:15.964Z"
+    },
+    {
+      "queue_id": "Q-280",
+      "gdoc_id": "1iGB8dn1aF7DOEt-Ta55gfS7MlWBOc_F7RRBK5yeM3NU",
+      "name": "99.Tech.Levels",
+      "canonical_path": "architect/technology/core/99.Tech.Levels",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics"
+      ],
+      "cache_rel_path": "architect/technology/core/99.Tech.Levels.md",
+      "modifiedTime": "2026-11-29T18:34:40.040Z"
+    },
+    {
+      "queue_id": "Q-281",
+      "gdoc_id": "1YOfs5RA8VevT6Da2szhQWOOjYoxZQ14hHVjKGP4-Ptc",
+      "name": "99.Tech.CivilizationDomains",
+      "canonical_path": "architect/technology/core/99.Tech.CivilizationDomains",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics"
+      ],
+      "cache_rel_path": "architect/technology/core/99.Tech.CivilizationDomains.md",
+      "modifiedTime": "2026-11-29T19:18:56.273Z"
+    },
+    {
+      "queue_id": "Q-282",
+      "gdoc_id": "1lOBcTRMX_juF9AZLIsj9xHv8h8CDf5sMwxWXDjJJpJ8",
+      "name": "06.AetheriumAndAetherite",
+      "canonical_path": "architect/technology/core/06.AetheriumAndAetherite",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics"
+      ],
+      "cache_rel_path": "architect/technology/core/06.AetheriumAndAetherite.md",
+      "modifiedTime": "2026-11-29T19:50:39.614Z"
+    },
+    {
+      "queue_id": "Q-283",
+      "gdoc_id": "1tLFg8RxtNezcMYgzMuXzUtd3v_Gl12evW-nOsJVA8QE",
+      "name": "06.PolyMatterAndPicotech",
+      "canonical_path": "architect/technology/core/06.PolyMatterAndPicotech",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics"
+      ],
+      "cache_rel_path": "architect/technology/core/06.PolyMatterAndPicotech.md",
+      "modifiedTime": "2026-11-29T20:03:47.347Z"
+    },
+    {
+      "queue_id": "Q-284",
+      "gdoc_id": "1DfiM1iYUM9jvME2YPSU7trqsgoEGCkD2UQOrfys171s",
+      "name": "99.Tech.Architecture.ForgeProtocol",
+      "canonical_path": "architect/technology/architecture/99.Tech.Architecture.ForgeProtocol",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "architecture"
+      ],
+      "cache_rel_path": "architect/technology/architecture/99.Tech.Architecture.ForgeProtocol.md",
+      "modifiedTime": "2026-11-29T20:27:04.410Z"
+    },
+    {
+      "queue_id": "Q-285",
+      "gdoc_id": "1gLi3qVQtOu-hiAYWBOo29byxAE-MOT-AiIzvIGuEBUM",
+      "name": "99.Tech.Architecture.ComponentCatalog",
+      "canonical_path": "architect/technology/architecture/99.Tech.Architecture.ComponentCatalog",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "architecture"
+      ],
+      "cache_rel_path": "architect/technology/architecture/99.Tech.Architecture.ComponentCatalog.md",
+      "modifiedTime": "2026-11-29T20:42:08.320Z"
+    },
+    {
+      "queue_id": "Q-286",
+      "gdoc_id": "10Q5ZlHY96VIDW1LVB1sxdNz0QYAS0GFQwlY8EXh0XQI",
+      "name": "99.Tech.Architecture.MobileAndVFT",
+      "canonical_path": "architect/technology/architecture/99.Tech.Architecture.MobileAndVFT",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "architecture"
+      ],
+      "cache_rel_path": "architect/technology/architecture/99.Tech.Architecture.MobileAndVFT.md",
+      "modifiedTime": "2026-11-29T20:54:40.536Z"
+    },
+    {
+      "queue_id": "Q-287",
+      "gdoc_id": "1-5DApf0swrHZ-MHAyBZvWpQuUtoGwEeWJvb6Vrz71jo",
+      "name": "99.Tech.Architecture.ExamplesAndSkins",
+      "canonical_path": "architect/technology/architecture/99.Tech.Architecture.ExamplesAndSkins",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "architecture"
+      ],
+      "cache_rel_path": "architect/technology/architecture/99.Tech.Architecture.ExamplesAndSkins.md",
+      "modifiedTime": "2026-11-29T21:29:45.538Z"
+    },
+    {
+      "queue_id": "Q-288",
+      "gdoc_id": "1pl6WfYBhRiKRhsdSiHmSMjkyGo4Vx0WMj8v3h1MFJbk",
+      "name": "99.Tech.Armor.DesignAndCatalog",
+      "canonical_path": "architect/technology/armor/99.Tech.Armor.DesignAndCatalog",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "armoring"
+      ],
+      "cache_rel_path": "architect/technology/armor/99.Tech.Armor.DesignAndCatalog.md",
+      "modifiedTime": "2026-11-29T23:27:02.161Z"
+    },
+    {
+      "queue_id": "Q-289",
+      "gdoc_id": "1Xu8cwdGj06YsPNiubWxJqN-kCRJ2YLv9aJ7VEUIYRd0",
+      "name": "99.Tech.Armor.EconomyAndExemplars",
+      "canonical_path": "architect/technology/armor/99.Tech.Armor.EconomyAndExemplars",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "armoring"
+      ],
+      "cache_rel_path": "architect/technology/armor/99.Tech.Armor.EconomyAndExemplars.md",
+      "modifiedTime": "2026-11-29T23:43:40.192Z"
+    },
+    {
+      "queue_id": "Q-290",
+      "gdoc_id": "1sRDlk7fjx2mFv1H34Y6VrRAw7IIx2uG_JDP3Kwok0Po",
+      "name": "99.Tech.Augmentations.Cybernetic",
+      "canonical_path": "architect/technology/augmentations/99.Tech.Augmentations.Cybernetic",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations"
+      ],
+      "cache_rel_path": "architect/technology/augmentations/99.Tech.Augmentations.Cybernetic.md",
+      "modifiedTime": "2026-11-30T00:06:45.780Z"
+    },
+    {
+      "queue_id": "Q-291",
+      "gdoc_id": "1eOpwKaZNWKHOf204fBc9fU3bxlQq_73HZdLiUZm9DcQ",
+      "name": "99.Tech.Augmentations.Biological",
+      "canonical_path": "architect/technology/augmentations/99.Tech.Augmentations.Biological",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations"
+      ],
+      "cache_rel_path": "architect/technology/augmentations/99.Tech.Augmentations.Biological.md",
+      "modifiedTime": "2026-11-30T00:28:05.319Z"
+    },
+    {
+      "queue_id": "Q-292",
+      "gdoc_id": "1HlV-2rgWMpuE1koLFTNXCOSBgN6bo9NdCaHSLmlJngg",
+      "name": "99.Tech.Augmentations.Metaphysical",
+      "canonical_path": "architect/technology/augmentations/99.Tech.Augmentations.Metaphysical",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "augmentations"
+      ],
+      "cache_rel_path": "architect/technology/augmentations/99.Tech.Augmentations.Metaphysical.md",
+      "modifiedTime": "2026-11-30T03:32:36.844Z"
+    },
+    {
+      "queue_id": "Q-293",
+      "gdoc_id": "1_Al-m81YEiUeUvSIFXJ2Uqj8_yj59oigZZPIBuenJ2M",
+      "name": "99.Tech.Equipment.Framework",
+      "canonical_path": "architect/technology/equipment/99.Tech.Equipment.Framework",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "gear"
+      ],
+      "cache_rel_path": "architect/technology/equipment/99.Tech.Equipment.Framework.md",
+      "modifiedTime": "2026-11-30T03:55:38.071Z"
+    },
+    {
+      "queue_id": "Q-294",
+      "gdoc_id": "1igDK2495HCmfImsbqG2m9rZJjGEAjT5eI9nwIdPTJ4U",
+      "name": "99.Tech.Equipment.SystemsAndMastercrafting",
+      "canonical_path": "architect/technology/equipment/99.Tech.Equipment.SystemsAndMastercrafting",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "gear"
+      ],
+      "cache_rel_path": "architect/technology/equipment/99.Tech.Equipment.SystemsAndMastercrafting.md",
+      "modifiedTime": "2026-11-30T04:20:52.118Z"
+    },
+    {
+      "queue_id": "Q-295",
+      "gdoc_id": "1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU",
+      "name": "99.Tech.Mecha.ForgeProtocol",
+      "canonical_path": "architect/technology/mecha/99.Tech.Mecha.ForgeProtocol",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mecha"
+      ],
+      "cache_rel_path": "architect/technology/mecha/99.Tech.Mecha.ForgeProtocol.md",
+      "modifiedTime": "2026-11-30T05:22:17.564Z"
+    },
+    {
+      "queue_id": "Q-296",
+      "gdoc_id": "1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY",
+      "name": "99.Tech.Mecha.ComponentsAndWeapons",
+      "canonical_path": "architect/technology/mecha/99.Tech.Mecha.ComponentsAndWeapons",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mecha"
+      ],
+      "cache_rel_path": "architect/technology/mecha/99.Tech.Mecha.ComponentsAndWeapons.md",
+      "modifiedTime": "2026-11-30T05:41:41.504Z"
+    },
+    {
+      "queue_id": "Q-297",
+      "gdoc_id": "1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU",
+      "name": "99.Tech.Mecha.AutomataAndGear",
+      "canonical_path": "architect/technology/mecha/99.Tech.Mecha.AutomataAndGear",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mecha"
+      ],
+      "cache_rel_path": "architect/technology/mecha/99.Tech.Mecha.AutomataAndGear.md",
+      "modifiedTime": "2026-11-30T06:07:49.836Z"
+    },
+    {
+      "queue_id": "Q-298",
+      "gdoc_id": "1xEIg2SsUDRPCyTLxVeovyQakecAq9sbsbx9O1AMufWQ",
+      "name": "99.Tech.Weaponry.ForgeProtocol",
+      "canonical_path": "architect/technology/weaponry/99.Tech.Weaponry.ForgeProtocol",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "weaponry"
+      ],
+      "cache_rel_path": "architect/technology/weaponry/99.Tech.Weaponry.ForgeProtocol.md",
+      "modifiedTime": "2026-11-30T06:34:56.209Z"
+    },
+    {
+      "queue_id": "Q-299",
+      "gdoc_id": "1bMO6g8-Jyk7hR2rxWc1OzUP6Q8XSAp7f4QN5w0P535g",
+      "name": "99.Tech.Weaponry.Catalog",
+      "canonical_path": "architect/technology/weaponry/99.Tech.Weaponry.Catalog",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "weaponry"
+      ],
+      "cache_rel_path": "architect/technology/weaponry/99.Tech.Weaponry.Catalog.md",
+      "modifiedTime": "2026-11-30T07:17:23.738Z"
+    },
+    {
+      "queue_id": "Q-300",
+      "gdoc_id": "1S4sXTSi-EYWoXTRovItgRvItq571dhki7UadWGjHxso",
+      "name": "99.Schema.OperatorCharacter",
+      "canonical_path": "architect/schemas/99.Schema.OperatorCharacter",
+      "volume": "architect",
+      "plane_a_category": "schemas",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [],
+      "cache_rel_path": "architect/schemas/99.Schema.OperatorCharacter.md",
+      "modifiedTime": "2026-11-30T08:02:23.794Z"
+    },
+    {
+      "queue_id": "Q-301",
+      "gdoc_id": "1ln97GscJSJ_pNtCTpKzA3_hevt7pBj2aDWhPKD2FwHs",
+      "name": "99.Schema.EquipmentAndWeaponry",
+      "canonical_path": "architect/schemas/99.Schema.EquipmentAndWeaponry",
+      "volume": "architect",
+      "plane_a_category": "schemas",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [],
+      "cache_rel_path": "architect/schemas/99.Schema.EquipmentAndWeaponry.md",
+      "modifiedTime": "2026-11-30T08:24:08.129Z"
+    },
+    {
+      "queue_id": "Q-302",
+      "gdoc_id": "1LPrz5MOqKywjtJye7WanB-BOlDWvMYOh9NBxu7vcsrw",
+      "name": "99.Schema.MechaAndAutomata",
+      "canonical_path": "architect/schemas/99.Schema.MechaAndAutomata",
+      "volume": "architect",
+      "plane_a_category": "schemas",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [],
+      "cache_rel_path": "architect/schemas/99.Schema.MechaAndAutomata.md",
+      "modifiedTime": "2026-11-30T08:41:22.264Z"
+    },
+    {
+      "queue_id": "Q-303",
+      "gdoc_id": "1c5TiBbawkffBqZMLdcUpw-lZhKEtay4WRd3undXuAeA",
+      "name": "99.Schema.ArchitectureAndBase",
+      "canonical_path": "architect/schemas/99.Schema.ArchitectureAndBase",
+      "volume": "architect",
+      "plane_a_category": "schemas",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [],
+      "cache_rel_path": "architect/schemas/99.Schema.ArchitectureAndBase.md",
+      "modifiedTime": "2026-11-30T12:57:57.038Z"
+    },
+    {
+      "queue_id": "Q-304",
+      "gdoc_id": "1flTJxjblcq3l4Fn6nzDJ-TYVsuR-yQse-3SD_P1QaZU",
+      "name": "99.Schema.PlanetarySystem",
+      "canonical_path": "architect/schemas/99.Schema.PlanetarySystem",
+      "volume": "architect",
+      "plane_a_category": "schemas",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [],
+      "cache_rel_path": "architect/schemas/99.Schema.PlanetarySystem.md",
+      "modifiedTime": "2026-11-30T13:10:32.996Z"
+    },
+    {
+      "queue_id": "Q-305",
+      "gdoc_id": "15-JNKdWYwzc7Kgj2VS-Y-xspd5pVv8XyjAfiLjNhhV4",
+      "name": "99.Schema.BastionLinterAndValidator",
+      "canonical_path": "architect/schemas/99.Schema.BastionLinterAndValidator",
+      "volume": "architect",
+      "plane_a_category": "schemas",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [],
+      "cache_rel_path": "architect/schemas/99.Schema.BastionLinterAndValidator.md",
+      "modifiedTime": "2026-11-30T13:39:41.196Z"
+    },
+    {
+      "queue_id": "Q-306",
+      "gdoc_id": "1uFzab8NA5Lsvr1PgyLC77YZIBjF8mjMbLWe0kVwYIkw",
+      "name": "00.00 MASTER CODEX INDEX",
+      "canonical_path": "00.00 MASTER CODEX INDEX",
+      "volume": "root",
+      "plane_a_category": "governance-routing",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [],
+      "cache_rel_path": "00.00 MASTER CODEX INDEX.md",
+      "modifiedTime": "2026-11-30T14:13:55.797Z"
+    },
+    {
+      "queue_id": "Q-307",
+      "gdoc_id": "1mLAeI-BfX10ffxDCIWXgyMJ02wAsvsV4wjQXWKoE_Gw",
+      "name": "00.01 BASTION SYSTEM PROMPT & ROUTING MANIFEST",
+      "canonical_path": "00.01 BASTION SYSTEM PROMPT & ROUTING MANIFEST",
+      "volume": "root",
+      "plane_a_category": "governance-routing",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [],
+      "cache_rel_path": "00.01 BASTION SYSTEM PROMPT & ROUTING MANIFEST.md",
+      "modifiedTime": "2026-11-30T15:11:41.695Z"
+    },
+    {
+      "queue_id": "Q-308",
+      "gdoc_id": "1lk-uLSBz9aOz-oyY0rjgS37PtmfC-ViTxeWPGL6GSHA",
+      "name": "00.00 README",
+      "canonical_path": "00.00 README",
+      "volume": "root",
+      "plane_a_category": "governance-routing",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [],
+      "cache_rel_path": "00.00 README.md",
+      "modifiedTime": "2026-11-30T15:34:22.264Z"
+    }
+  ]
+}
