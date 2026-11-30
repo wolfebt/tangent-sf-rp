@@ -89,11 +89,20 @@ export const UserGuideView = ({
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '');
 
-  // Scroll to top whenever section changes
+  // Scroll to top immediately whenever section changes
   useEffect(() => {
-    if (containerRef.current) {
-      containerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    const el = containerRef.current;
+    if (!el) return;
+    if (typeof el.scrollTo === 'function') {
+      try {
+        el.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch {
+        try {
+          el.scrollTo(0, 0);
+        } catch {}
+      }
     }
+    el.scrollTop = 0;
   }, [activeSectionId, containerRef]);
 
   const activeSection = USER_GUIDE_SECTIONS.find(s => s.id === activeSectionId) || USER_GUIDE_SECTIONS[0];

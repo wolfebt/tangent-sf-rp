@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useItemInteractions } from '../../utils/interactionUtils';
@@ -713,6 +713,25 @@ export const DBMWikiView = ({
     return list;
   }, []);
 
+  const desktopContentRef = useRef(null);
+  const mobileContentRef = useRef(null);
+
+  const resetArticleScrollToTop = useCallback(() => {
+    [desktopContentRef.current, mobileContentRef.current].forEach((el) => {
+      if (!el) return;
+      if (typeof el.scrollTo === 'function') {
+        try {
+          el.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        } catch {
+          try {
+            el.scrollTo(0, 0);
+          } catch {}
+        }
+      }
+      el.scrollTop = 0;
+    });
+  }, []);
+
   // Tab Switching Handler
   const handleTabClick = (tabKey) => {
     AudioService?.playTerminalBeep?.(1150, 0.02);
@@ -730,6 +749,7 @@ export const DBMWikiView = ({
     }
 
     if (tabKey === 'guide') {
+      resetArticleScrollToTop();
       return;
     }
 
@@ -742,6 +762,7 @@ export const DBMWikiView = ({
         setSelectedArticleId(sorted[0].id);
       }
     }
+    resetArticleScrollToTop();
   };
 
   // Filtered Guide sections when activeTab === 'guide'
@@ -802,9 +823,6 @@ export const DBMWikiView = ({
     });
   }, [searchQuery, activeTab, operatorArticles, architectArticles]);
 
-  const desktopContentRef = useRef(null);
-  const mobileContentRef = useRef(null);
-
   // Handle article selection and auto-sync activeTab with the selected article
   const handleSelectArticle = (itemOrId) => {
     if (!itemOrId) return;
@@ -841,6 +859,8 @@ export const DBMWikiView = ({
         localStorage.setItem('compendium_active_tab', itemPerspective);
       } catch {}
     }
+
+    resetArticleScrollToTop();
   };
 
   // Resolve relative markdown links (e.g. ./species/Aeld/1.03.Aeld.Alterian.md) and [[wiki:...]] links to Compendium articles
@@ -966,6 +986,16 @@ export const DBMWikiView = ({
     }
   }, [activeArticle?.id, activeTab, articleAncestorsMap]);
 
+  // Reset article reading pane to the top immediately whenever the article, tab, or guide section changes
+  useLayoutEffect(() => {
+    resetArticleScrollToTop();
+    if (typeof requestAnimationFrame !== 'function') return undefined;
+    const rafId = requestAnimationFrame(() => {
+      resetArticleScrollToTop();
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [activeArticle?.id, activeTab, activeGuideSectionId, resetArticleScrollToTop]);
+
   // Expand All / Collapse All handler for the active tab's parent articles
   const expandableTabParentIds = useMemo(() => {
     return (currentTabRawArticles || [])
@@ -1054,15 +1084,11 @@ export const DBMWikiView = ({
         localStorage.setItem('compendium_active_tab', 'guide');
         localStorage.setItem('compendium_active_guide_section', targetArticle.id);
       } catch {}
+      resetArticleScrollToTop();
       return;
     }
     handleSelectArticle(targetArticle);
-    if (desktopContentRef.current) {
-      desktopContentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    if (mobileContentRef.current) {
-      mobileContentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    resetArticleScrollToTop();
   };
 
   // Keyboard navigation shortcuts (Alt+ArrowLeft / Alt+ArrowRight)
@@ -1368,10 +1394,15 @@ export const DBMWikiView = ({
   const articleBodyText = activeArticle ? stripDiscrepancyLedger(activeArticle.description || activeArticle.body || '') : '';
 
   const handleScrollToTop = useCallback(() => {
-    if (desktopContentRef.current) {
-      AudioService?.playTerminalBeep?.(1250, 0.015);
-      desktopContentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    AudioService?.playTerminalBeep?.(1250, 0.015);
+    [desktopContentRef.current, mobileContentRef.current].forEach((el) => {
+      if (!el) return;
+      if (typeof el.scrollTo === 'function') {
+        el.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        el.scrollTop = 0;
+      }
+    });
   }, []);
 
   return (
@@ -1399,6 +1430,7 @@ export const DBMWikiView = ({
                 activeSectionId={activeGuideSectionId}
                 onSelectSection={(id) => {
                   setActiveGuideSectionId(id);
+                  resetArticleScrollToTop();
                 }}
                 onNavigate={(target) => {
                   handleNavigateArticle(target);
@@ -1868,6 +1900,7 @@ export const DBMWikiView = ({
                         try {
                           localStorage.setItem('compendium_active_guide_section', sec.id);
                         } catch {}
+                        resetArticleScrollToTop();
                       }}
                       className={`w-full text-left px-2.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-between cursor-pointer border ${
                         isSelected
@@ -1993,6 +2026,7 @@ export const DBMWikiView = ({
               try {
                 localStorage.setItem('compendium_active_guide_section', id);
               } catch {}
+              resetArticleScrollToTop();
             }}
             onNavigate={handleNavigateArticle}
             prevItem={currentPrevArticle}
