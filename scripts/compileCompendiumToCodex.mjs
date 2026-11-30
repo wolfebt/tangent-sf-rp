@@ -53,6 +53,8 @@ async function main() {
   const isDryRunPublish = args.has('--dry-run-publish');
   const isEmulator = args.has('--emulator');
   const isProduction = args.has('--production');
+  const archiveLegacyV5 = args.has('--archive-legacy-v5');
+  const rebuildSeed = args.has('--rebuild-seed');
   const runStage4 = isPublish || isSeedOnly || isDryRunPublish;
 
   console.log('[1/4] Checking Stage 1 Drive delta cache against 309-Doc Manifest (Q-306)...');
@@ -125,6 +127,9 @@ async function main() {
     dryRunPublish: isDryRunPublish,
     emulator: isEmulator,
     allowProduction: isProduction,
+    archiveLegacyV5,
+    skipDeprecationArchive: Boolean(onlyQueueId),
+    skipSeed: Boolean(onlyQueueId) && !rebuildSeed,
   });
   console.log(
     `      Seed: ${receipt.seedOutputPath} (${receipt.ruleChunkCount} chunks: ${receipt.publicChunkCount} public / ${receipt.architectChunkCount} architect, vocab=${receipt.vocabularySize})`

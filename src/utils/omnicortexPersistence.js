@@ -294,6 +294,7 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
   }
 
   let items = (docsList || []).filter(i => {
+    if (!i || i.status === 'deprecated_v5') return false;
     if (isOmnicortexDeleted(i, currentTombstones)) return false;
     if (catKey === 'species' || catKey === 'char-species') {
       const spId = String(i.id || '').toLowerCase().trim();
@@ -393,7 +394,12 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
     });
 
     const existingIds = new Set(items.map(i => (i.id || '').toString().toLowerCase().trim()));
-    const missingSeeds = fallbackSeeds.filter(seed => {
+    const hasOfficialV6Docs = items.some(
+      i => i?._compendium?.source === 'official_compendium' && i?._compendium?.ssot_version === '6.309'
+    );
+    const missingSeeds = hasOfficialV6Docs
+      ? []
+      : fallbackSeeds.filter(seed => {
       if (isOmnicortexDeleted(seed, currentTombstones)) return false;
       const sId = (seed.id || '').toString().toLowerCase().trim();
       if (sId && existingIds.has(sId)) return false;

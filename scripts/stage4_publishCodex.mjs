@@ -241,12 +241,62 @@ export async function buildCompendiumSeedV6(stagingDir, options = {}) {
  * Only documents explicitly tagged `_compendium.source === 'official_compendium'`
  * and NOT marked custom (`is_custom !== true`) may be overwritten or soft-archived.
  */
+const LEGACY_PRE_V6_SEED_PREFIXES = [
+  'species-',
+  'species_lineage-',
+  'species_size-',
+  'archetype-',
+  'faction-',
+  'origin-',
+  'occupation-',
+  'combat-',
+  'physical-',
+  'mental-',
+  'social-',
+  'meta-',
+  'ability-',
+  'feature-',
+  'feat-',
+  'disadvantage-',
+  'invocation-',
+  'philosophy-',
+  'world-',
+  'mech-',
+  'skill-',
+];
+
 export function isOfficialCompendiumDoc(existingData) {
   if (!existingData || typeof existingData !== 'object') return false;
   if (existingData.is_custom === true || existingData.isCustom === true || existingData.homebrew === true) {
     return false;
   }
   return existingData._compendium?.source === 'official_compendium';
+}
+
+/**
+ * Strictly opt-in legacy pre-v6 official seed detector (for `--archive-legacy-v5` cutover).
+ * Protects all user/custom entries (`entry_*`, uid-stamped, `is_custom`, or explicit non-official source).
+ */
+export function isLegacyPreV6OfficialDoc(docId, existingData) {
+  if (!docId || !existingData || typeof existingData !== 'object') return false;
+  const idStr = String(docId).trim();
+  if (!idStr || idStr.startsWith('entry_')) return false;
+  if (
+    existingData.is_custom === true ||
+    existingData.isCustom === true ||
+    existingData.homebrew === true ||
+    existingData.createdBy ||
+    existingData.ownerId ||
+    existingData.userId ||
+    existingData.uid ||
+    existingData.authorId
+  ) {
+    return false;
+  }
+  if (existingData._compendium?.source) {
+    return existingData._compendium.source === 'official_compendium';
+  }
+  return LEGACY_PRE_V6_SEED_PREFIXES.some((prefix) => idStr.startsWith(prefix));
 }
 
 export function isProtectedHomebrewDoc(existingData) {
@@ -362,29 +412,32 @@ export async function syncPlaneBToFirestore(stagingDir, db, options = {}) {
       colUpserted++;
     }
 
-    for (const [existingId, existingData] of existingDocs.entries()) {
-      if (incomingIds.has(existingId)) continue;
-      if (isProtectedHomebrewDoc(existingData)) {
-        protectedHomebrewSkipped++;
-        colProtectedSkipped++;
-        continue;
-      }
-      if (existingData?.status === 'deprecated_v5') {
-        continue;
-      }
+    if (!options.skipDeprecationArchive) {
+      for (const [existingId, existingData] of existingDocs.entries()) {
+        if (incomingIds.has(existingId)) continue;
+        const canArchiveLegacy = options.archiveLegacyV5 === true && isLegacyPreV6OfficialDoc(existingId, existingData);
+        if (!isOfficialCompendiumDoc(existingData) && !canArchiveLegacy) {
+          protectedHomebrewSkipped++;
+          colProtectedSkipped++;
+          continue;
+        }
+        if (existingData?.status === 'deprecated_v5') {
+          continue;
+        }
 
-      await enqueueSet(colRef.doc(existingId), {
-        status: 'deprecated_v5',
-        deprecated_at: isoNow,
-        _compendium: {
-          ...(existingData._compendium || {}),
-          source: 'official_compendium',
-          deprecated_by_version: SSOT_VERSION,
+        await enqueueSet(colRef.doc(existingId), {
+          status: 'deprecated_v5',
           deprecated_at: isoNow,
-        },
-      });
-      softArchivedCount++;
-      colSoftArchived++;
+          _compendium: {
+            ...(existingData._compendium || {}),
+            source: 'official_compendium',
+            deprecated_by_version: SSOT_VERSION,
+            deprecated_at: isoNow,
+          },
+        });
+        softArchivedCount++;
+        colSoftArchived++;
+      }
     }
 
     collections[collectionName] = {

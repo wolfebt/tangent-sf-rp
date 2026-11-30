@@ -15,6 +15,7 @@
     "deploy:rules": "firebase deploy --only firestore:rules,storage",
     "deploy:all": "npm run build && firebase deploy",
     "sync:compendium": "node scripts/syncMasterCanonicalCompendium.mjs",
+    "sync:codex": "node scripts/compileCompendiumToCodex.mjs",
     "verify:rules": "node scripts/verifyRulesFidelity.mjs",
     "sync:species": "node scripts/syncOmnicortexSpecies.mjs",
     "sync:species-traits": "node scripts/syncSpeciesTraits.mjs",
