@@ -228,7 +228,7 @@ DETAILS: [Key mechanical perk, complication, or secret]`;
     try {
       const response = await generateContent({
         prompt: promptMessage,
-        systemInstruction: 'You are AIME, the advanced narrative architect assistant. Return structured brainstorming ideas as requested.'
+        customTaskInstruction: 'Return structured brainstorming ideas in the requested TITLE / SUMMARY / PROSE or DETAILS format.'
       });
 
       const text = typeof response === 'string' ? response : (response?.text || '');

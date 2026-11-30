@@ -1005,8 +1005,9 @@ export interface RagSearchOptions {
 /**
  * Determine whether a RAG chunk is restricted to Architects (Game Masters) only.
  */
-export function isArchitectRestrictedChunk(chunk: RuleChunk): boolean {
+export function isArchitectRestrictedChunk(chunk: Partial<RuleChunk> | RuleChunk): boolean {
   if (!chunk) return false;
+  if (chunk.visibility === 'public') return false;
   if (chunk.visibility === 'architect') return true;
   if (chunk.id && chunk.id.endsWith('-note')) return true;
   if (chunk.title && chunk.title.includes('[Architect Notes & Railguards]')) return true;
@@ -1101,9 +1102,11 @@ export function queryOmnicortexRAG(
     if (!chunk.embedding) continue;
     if (restrictOperator && isArchitectRestrictedChunk(chunk)) continue;
 
+    const chunkTags = Array.isArray(chunk.tags) ? chunk.tags : [];
+
     let chunkContentLower = CHUNK_LOWER_CACHE.get(chunk);
     if (!chunkContentLower) {
-      chunkContentLower = `${chunk.title} ${chunk.tags.join(' ')} ${chunk.text}`.toLowerCase();
+      chunkContentLower = `${chunk.title || ''} ${chunkTags.join(' ')} ${chunk.text || ''}`.toLowerCase();
       CHUNK_LOWER_CACHE.set(chunk, chunkContentLower);
     }
 
@@ -1111,13 +1114,13 @@ export function queryOmnicortexRAG(
     if (activeCatFilter) {
       if (activeCatFilter === 'directives' || activeCatFilter === 'positive_keywords') {
         const isDirectiveChunk = chunk.category === 'directives' || 
-          chunk.tags.some(t => t.toLowerCase().includes('directive') || t.toLowerCase().includes('keyword')) ||
+          chunkTags.some(t => t.toLowerCase().includes('directive') || t.toLowerCase().includes('keyword')) ||
           chunkContentLower.includes('directive') ||
           posKeywords.some(p => chunkContentLower!.includes(p));
         if (!isDirectiveChunk) continue;
       } else if (activeCatFilter === 'railguards' || activeCatFilter === 'negative_keywords') {
         const isRailguardChunk = chunk.category === 'railguards' || 
-          chunk.tags.some(t => t.toLowerCase().startsWith('railguard-') || t.toLowerCase() === 'negative-keywords' || t.toLowerCase().includes('railguard')) ||
+          chunkTags.some(t => t.toLowerCase().startsWith('railguard-') || t.toLowerCase() === 'negative-keywords' || t.toLowerCase().includes('railguard')) ||
           chunkContentLower.includes('railguard') ||
           negKeywords.some(n => chunkContentLower!.includes(n));
         if (!isRailguardChunk) continue;
@@ -1148,7 +1151,7 @@ export function queryOmnicortexRAG(
     }
 
     // Positive Keywords: ADD WEIGHT
-    for (const tag of chunk.tags) {
+    for (const tag of chunkTags) {
       const tagLower = tag.toLowerCase();
       if (lowerQuery.includes(tagLower)) {
         if (tagLower.startsWith('railguard-') || tagLower === 'negative-keywords') {

@@ -118,12 +118,11 @@ export default function ArchitectIdeationModal({
     setFlavorError('');
     AudioService.playTerminalBeep(1100, 0.03);
 
-    const prompt = `You are AIME acting strictly as a responsive sensory flavor layer for the ARCHITECT.
-The Architect has authored this core narrative node:
+    const prompt = `Act strictly as a responsive sensory flavor layer for this core narrative node:
 • Node Type: ${nodeType}
 • Core Narrative Intent: "${architectIntent.trim()}"
 • Primary Objective: "${primaryObjective.trim() || 'Achieve tactical objective'}"
-• Opposing Force: "${opposingForce.trim() || 'Sector Resistance'}" (Target DC: ${targetDC})
+• Opposing Force: "${opposingForce.trim() || 'Sector Resistance'}" (Target CR: ${targetDC})
 
 ACTIVE TACTICAL REALITY VARIABLES:
 • Environmental Weather Preset: ${activeWeatherObj.name} (${activeWeatherObj.category}). ${activeWeatherObj.description}. Weather Rule: "${activeWeatherObj.rule}".

@@ -57,8 +57,7 @@ Briefing / Content: ${activeNode.content?.replace(/<[^>]*>/g, '').slice(0, 400) 
 Scene Beats: ${activeNode.fields?.sceneBeats || 'None'}
 `;
 
-    const prompt = `You are AIME, the narrative AI architect for Tangent Science Fantasy Roleplaying Game (SFF RPG).
-Analyze this scenario:
+    const prompt = `Analyze this scenario and design branching tactical paths:
 ${activeNodeContext}
 
 User Directive: "${branchThemePrompt || 'Generate 3 diverse tactical / narrative branching paths (e.g., Direct Assault, Stealth/Infiltration, Tech/Slicing or Diplomatic)'}"
@@ -72,7 +71,7 @@ FORMAT YOUR OUTPUT AS A STRICT VALID JSON OBJECT:
       "type": "Scene",
       "choiceLabel": "Operator action text (e.g. Slicing the Security Grid)",
       "attribute": "intellect",
-      "checkDc": 13,
+      "checkCr": 13,
       "readAloud": "One atmospheric paragraph (60-90 words) describing the sensory environment upon arriving at this branch.",
       "beats": "1. First beat\\n2. Second beat"
     }

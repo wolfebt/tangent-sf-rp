@@ -274,8 +274,8 @@ Return ONLY valid JSON with these fields:
     "isHazard": boolean,
     "hazardType": "thermal_fire | acid_corrosive | plasma_leak | radiation_leak | biohazard_spore | vacuum",
     "damageFormula": "2d10+X <type> (must use Tangent 2d10 dice notation)",
-    "saveAttribute": "Reflex (AGI) | Fortitude (STA) | Tech (INT) | Will (WIL)",
-    "saveDc": number
+    "saveAttribute": "Reflex (AGI) | Fortitude (STA) | Reason (INT) | Willpower (WIS)",
+    "saveCr": number
   }
 }`;
 
@@ -414,7 +414,7 @@ export async function synthesizeTileRecipeFromPrompt(
         ...rawVtt,
         movementCost: clampFinite(rawVtt.movementCost, 0.5, 4, baseline.vtt.movementCost),
         slipperyFriction: clampFinite(rawVtt.slipperyFriction, 0, 2, baseline.vtt.slipperyFriction),
-        saveDc: clampFinite(rawVtt.saveDc, 5, 35, baseline.vtt.saveDc ?? 14),
+        saveDc: clampFinite(rawVtt.saveCr ?? rawVtt.saveDc, 5, 35, baseline.vtt.saveDc ?? 14),
         lightRadiusBrightFt: clampFinite(rawVtt.lightRadiusBrightFt, 0, 120, baseline.vtt.lightRadiusBrightFt ?? 10),
         lightRadiusDimFt: clampFinite(rawVtt.lightRadiusDimFt, 0, 240, baseline.vtt.lightRadiusDimFt ?? 20)
       }

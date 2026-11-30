@@ -50,7 +50,9 @@ export const CODEX_SYNTHESIZER_PROFILES = {
           'Aeld',
           'Asi (Fey Lineages)',
           'Aulurans',
+          'Kannid',
           'Kitin',
+          'Orll',
           'Synthetics',
           "Sha'nor & Void Lineages",
           'Progenitors'
@@ -1342,9 +1344,9 @@ export const CODEX_SYNTHESIZER_PROFILES = {
           },
           {
             id: 'trait_mech_damage_venom',
-            label: 'Natural Die + Fortitude Save DC (2 CP)',
+            label: 'Natural Die + Passive Save CR (2 CP)',
             badge: 'Advanced • 2 CP',
-            prompt: 'Inflicts natural weapon damage or toxin requiring a DC 11 + 2xSTA Fortitude save.',
+            prompt: 'Inflicts natural weapon damage or toxin requiring a CR 12 + (2 * Attribute) Passive Save.',
             presetParams: { trait_tier: 'Advanced (2 CP)', cp: 2 }
           },
           {
@@ -1381,7 +1383,7 @@ export const CODEX_SYNTHESIZER_PROFILES = {
         id: 'resolution_mechanics',
         label: '2d10 Resolution & Saves',
         directives: [
-          'Fortitude Save DC = 11 + (2 x STA)',
+          'Passive Save CR = 12 + (2 * Attribute)',
           'Grant 2d10 Advantage (+1d10 Keep 2)',
           'Specify Action Economy & Range (30/60 ft)',
           'Scale DR by (STR + 2) Multiplier'
@@ -1393,7 +1395,7 @@ export const CODEX_SYNTHESIZER_PROFILES = {
       '2 CP Advanced Scope (DR / Natural Weapon / Telepathy)',
       '4 CP Elite Scope (Flight / Regen / Extra Limbs)',
       'Include Structured Stat/Skill Modifiers',
-      'Fortitude Save DC = 11 + (2 x STA)',
+      'Passive Save CR = 12 + (2 * Attribute)',
       'Grant 2d10 Advantage (+1d10 Keep 2)',
       'Specify Action Economy & Range (30/60 ft)'
     ]
@@ -1707,13 +1709,13 @@ export const CODEX_SYNTHESIZER_PROFILES = {
   // ─────────────────────────────────────────────────────────────────────────────
   'planetary-design': {
     id: 'planetary-design',
-    synthesizerSubtitle: 'Synthesize world profile, starport & hazard DCs',
+    synthesizerSubtitle: 'Synthesize world profile, starport & hazard CRs',
     conceptSectionLabel: '1. Celestial & Planetary Biome Classification',
     nameField: {
       label: 'Planet / Celestial Body Name',
       placeholder: 'E.g., Valerius-9, Copia Prime, Acheron Rift Station...'
     },
-    parametersSectionLabel: '2. Astrographical & Civilization Parameters',
+    parametersSectionLabel: '2. Astrographical & 9-Digit TWP Parameters',
     showTechLevel: true,
     showMetaLevel: true,
     defaultTl: 3,
@@ -1741,6 +1743,14 @@ export const CODEX_SYNTHESIZER_PROFILES = {
         type: 'select',
         defaultValue: 'B',
         options: ['A', 'B', 'C', 'D', 'E', 'X']
+      },
+      {
+        key: 'law_level',
+        label: 'Law Level (0-15)',
+        type: 'number',
+        defaultValue: 6,
+        min: 0,
+        max: 15
       },
       {
         key: 'survey_dc',
@@ -1926,7 +1936,7 @@ export const CODEX_SYNTHESIZER_PROFILES = {
       'Include Save CR & Damage Dice',
       'Nat 20 Resonant Surge Effect',
       'Nat 2 Psychic Backlash',
-      'Overchannel Burn (+2 HP/pt)',
+      'Overchannel Burn (+2 Vitality/pt)',
       'Bypasses Physical Armor DR'
     ]
   },
@@ -1936,13 +1946,13 @@ export const CODEX_SYNTHESIZER_PROFILES = {
   // ─────────────────────────────────────────────────────────────────────────────
   'meta-tech': {
     id: 'meta-tech',
-    synthesizerSubtitle: 'Synthesize psi-resonant artifact & socket imbuement',
+    synthesizerSubtitle: 'Synthesize 0-KP psi-resonant artifact & socket imbuement',
     conceptSectionLabel: '1. Anomalous Artifact & Imbuement Paradigm',
     nameField: {
       label: 'Meta-Tech Device / Artifact Name',
       placeholder: 'E.g., Chrono-Harmonic Resonance Engine, Aether-Core Glaive...'
     },
-    parametersSectionLabel: '2. Enhancement Architecture, Scale & Attunement DC',
+    parametersSectionLabel: '2. Enhancement Architecture, Scale & Attunement CR',
     showTechLevel: true,
     showMetaLevel: true,
     defaultTl: 4,
@@ -3041,10 +3051,10 @@ export const CODEX_SYNTHESIZER_PROFILES = {
   // ─────────────────────────────────────────────────────────────────────────────
   world: {
     id: 'world',
-    synthesizerSubtitle: 'Synthesize UWP world profile, biosphere & planetary culture',
+    synthesizerSubtitle: 'Synthesize 9-Digit TWP world profile, biosphere & planetary culture',
     conceptSectionLabel: '1. Planetary World Concept & Classification',
     nameField: { label: 'World Name', placeholder: 'E.g., Auriga Prime, Copia, Vesperia IV...' },
-    parametersSectionLabel: '2. Starport Class, Atmosphere & Population Telemetry',
+    parametersSectionLabel: '2. Starport Class, Atmosphere, Law (0-15) & Population Telemetry',
     showTechLevel: true,
     showMetaLevel: true,
     defaultTl: 3,
@@ -3052,16 +3062,17 @@ export const CODEX_SYNTHESIZER_PROFILES = {
     parameters: [
       { key: 'starport', label: 'Starport Class', type: 'select', defaultValue: 'B', options: ['A', 'B', 'C', 'D', 'E', 'X'] },
       { key: 'atmosphere', label: 'Atmosphere Code (0-15)', type: 'number', defaultValue: 6, min: 0, max: 15 },
-      { key: 'population', label: 'Population Code (0-15)', type: 'number', defaultValue: 7, min: 0, max: 15 }
+      { key: 'population', label: 'Population Code (0-15)', type: 'number', defaultValue: 7, min: 0, max: 15 },
+      { key: 'law_level', label: 'Law Level (0-15)', type: 'number', defaultValue: 5, min: 0, max: 15 }
     ],
     concepts: [
       { id: 'core_trade_world', label: 'Core Trade Hub World', badge: 'Starport A • High Pop', suggestedName: 'Auriga Prime', prompt: 'Major interstellar crossroads with orbital shipyards, cosmopolitan spire-cities, and dense trade lanes.', presetParams: { starport: 'A', atmosphere: 6, population: 9, tl: 4, ml: 1 } },
       { id: 'twilight_frontier_world', label: 'Tidally Locked Frontier World', badge: 'Starport C • Terminator Belt', suggestedName: 'Meridian Dusk', prompt: 'Habitable twilight ribbon wedged between scorched dayside deserts and frozen nightside glaciers.', presetParams: { starport: 'C', atmosphere: 5, population: 6, tl: 3, ml: 1 } },
       { id: 'anomalous_relic_world', label: 'Quarantined Precursor World', badge: 'Starport E • High ML', suggestedName: 'Onyx Monolith', prompt: 'Restricted frontier planet dotted with non-Euclidean progenitor ruins and leyline storms.', presetParams: { starport: 'E', atmosphere: 4, population: 3, tl: 3, ml: 4 } }
     ],
-    directivesLabel: '3. UWP Code, Geography, Cultures & Planetary Hooks (Optional)',
-    directivesPlaceholder: 'E.g., Generate canonical UWP string, continental geography, dominant polities, and adventure hooks...',
-    quickDirectives: ['Valid UWP String', 'Geography & Biosphere', 'Dominant Cultures', 'Planetary Conflict Hooks']
+    directivesLabel: '3. 9-Digit TWP Code, 19 Trade Tags (incl. Mi), Geography & Hooks (Optional)',
+    directivesPlaceholder: 'E.g., Generate canonical 9-Digit TWP (Sp:S:A:H:P:G:L:TL:ML, Law 0-15, ML 0-5), Market Cap CR = (TL * 5) + 10, 19 Trade Tags, and planetary hooks...',
+    quickDirectives: ['Valid 9-Digit TWP (Sp:S:A:H:P:G:L:TL:ML)', '19 Trade Tags (incl. Mi) & Market Cap CR', 'Geography & Biosphere', 'Dominant Cultures']
   },
 
   universe: {

@@ -18,11 +18,11 @@ import {
 } from '../../src/services/artistHubFramework.js';
 import { useADEStore } from '../../src/pages/Foundry/store/adeStore.ts';
 
-test('artistHubFramework: Exposes exact 2 styles (HIFI CHROMA & HI-FI SKETCH) and 6 canonical templates', () => {
-  assert.equal(ARTIST_STYLE_OPTIONS.length, 2);
+test('artistHubFramework: Exposes exclusive 00.03 HI-FI CHROMA style and 6 canonical templates', () => {
+  assert.equal(ARTIST_STYLE_OPTIONS.length, 1);
   assert.deepEqual(
     ARTIST_STYLE_OPTIONS.map((s) => s.id),
-    ['hifi_chroma', 'hifi_sketch']
+    ['hifi_chroma']
   );
 
   assert.equal(ARTIST_TEMPLATE_OPTIONS.length, 6);
@@ -32,9 +32,10 @@ test('artistHubFramework: Exposes exact 2 styles (HIFI CHROMA & HI-FI SKETCH) an
   );
 });
 
-test('artistHubFramework: Resolves style and template aliases including spelling variants', () => {
+test('artistHubFramework: Resolves style aliases (incl. retired hifi_sketch fallback) and template variants', () => {
   assert.equal(getArtistStyleById('HIFI CHROMA').id, 'hifi_chroma');
-  assert.equal(getArtistStyleById('HI-FI SKETCH').id, 'hifi_sketch');
+  assert.equal(getArtistStyleById('HI-FI CHROMA').id, 'hifi_chroma');
+  assert.equal(getArtistStyleById('HI-FI SKETCH').id, 'hifi_chroma');
   assert.equal(getArtistStyleById('unknown_style').id, 'hifi_chroma');
 
   assert.equal(getArtistTemplateById('archtectural').id, 'architectural');
@@ -44,7 +45,7 @@ test('artistHubFramework: Resolves style and template aliases including spelling
   assert.equal(getArtistTemplateById('Interior Space').id, 'interior');
 });
 
-test('artistHubFramework: Master template omits empty FORM block while Close-Up & Character Concept include style-specific FORM tokens', () => {
+test('artistHubFramework: Master omits empty FORM block, Character Concept includes 00.03 5-view FORM, and 4k cap is enforced', () => {
   const sections = {
     subject: 'Auluran scout perched on a girder',
     narrative: 'Scanning the lower dockyard for syndicate patrols',
@@ -63,8 +64,10 @@ test('artistHubFramework: Master template omits empty FORM block while Close-Up 
   assert.ok(masterChroma.fullPrompt.includes('[CONTENT PROMPT]'));
   assert.ok(masterChroma.fullPrompt.includes('[GUIDANCE PROMPT]'));
   assert.ok(masterChroma.fullPrompt.includes('[RENDERING PROMPT]'));
-  assert.ok(masterChroma.fullPrompt.includes('pure lineless rendering'));
+  assert.ok(masterChroma.fullPrompt.includes('4k raw imagery'));
+  assert.ok(masterChroma.fullPrompt.includes('lineless rendering'));
   assert.ok(!masterChroma.fullPrompt.includes('FORM:\n'), 'Master native should omit empty FORM block');
+  assert.ok(masterChroma.fullPrompt.length < 4000);
 
   const conceptChroma = compileModularArtistPrompt({
     styleId: 'hifi_chroma',
@@ -72,18 +75,18 @@ test('artistHubFramework: Master template omits empty FORM block while Close-Up 
     aspectRatio: 'native',
     sections
   });
-  assert.ok(conceptChroma.fullPrompt.includes('FORM:\nPainterly character turnaround sheet'));
+  assert.ok(conceptChroma.fullPrompt.includes('FORM:\nMulti-angle character reference'));
   assert.ok(conceptChroma.fullPrompt.includes('(face close-up profile:1.8)'));
 
-  const conceptSketch = compileModularArtistPrompt({
+  const legacyAlias = compileModularArtistPrompt({
     styleId: 'hifi_sketch',
-    templateId: 'character_concept',
+    templateId: 'vehicle',
     aspectRatio: 'native',
     sections
   });
-  assert.ok(conceptSketch.fullPrompt.includes('micron pen illustration'));
-  assert.ok(conceptSketch.fullPrompt.includes('FORM:\nCharacter design sketchbook page'));
-  assert.ok(conceptSketch.fullPrompt.includes('NEGATIVE PROMPT TOKENS:\nphotorealism, photography'));
+  assert.equal(legacyAlias.style.id, 'hifi_chroma');
+  assert.ok(legacyAlias.fullPrompt.includes('High-end industrial photography'));
+  assert.ok(legacyAlias.fullPrompt.includes('NEGATIVE PROMPT TOKENS:\n'));
 });
 
 test('artistHubFramework: Infers appropriate default templates from ADE Element context', () => {

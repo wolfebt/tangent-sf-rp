@@ -10,7 +10,7 @@
       "species_disadvantage_cp_refund": 0,
       "award_points_earned": 0,
       "ap_debt": 0,
-      "background_trait_policy": "origin_2_occupation_2",
+      "background_trait_policy": "faction_2_origin_2_occupation_2",
       "net_cp_balanced": true
     },
     "identity": {
@@ -181,6 +181,8 @@
       "Skill Mastery (Stealth)"
     ],
     "traits": [
+      "Enclave Harmonic Lineage",
+      "Aether-Lattice Literacy",
       "Spire-Born Acute",
       "Grid-Literate",
       "Reconnaissance Protocol",
@@ -275,7 +277,7 @@
         "notes": "Penetration 10"
       },
       {
-        "name": "Vulcan Minigun",
+        "name": "Rotary Gattler Point-Defense Cannon",
         "mounts_used": 1,
         "base_damage": "2d10 Piercing",
         "scaled_damage": "10d10 Piercing",
@@ -329,7 +331,7 @@
         "role": "Continuous power grid + DR 10 Ray Shield"
       },
       {
-        "name": "Vulcan Point-Defense Battery (40 Mounts)",
+        "name": "Rotary Gattler Point-Defense Battery (40 Mounts)",
         "udu_type": "Mount",
         "capacity_used": 40,
         "component_cr": 15,
@@ -338,29 +340,30 @@
     ]
   },
   "PlanetarySystem": {
-    "world_name": "Sentaris Prime",
-    "sector": "Core Worlds Sector (Sol-Analogue)",
+    "world_name": "Premius",
+    "sector": "Core Worlds Sector (Syndicate Capital)",
     "controlling_faction": "The Syndicate",
     "astrophysics": {
       "stellar_class": "G2V (Yellow Main Sequence)",
       "gravity_g": 1.0,
-      "atmosphere_type": "Standard Breathable (Nitrogen-Oxygen)",
-      "hydrosphere_pct": 72,
-      "climate_band": "Temperate Garden"
+      "atmosphere_type": "Standard Breathable (Nitrogen-Oxygen, Code 5)",
+      "hydrosphere_pct": 60,
+      "climate_band": "Temperate Urban-Ecumenopolis"
     },
     "civilization": {
-      "population_tier": "High Population (10+ Billion)",
-      "government_type": "Corporate Hegemony / Plutocratic Board",
+      "twp_string": "A:8:5:6:10:1:7:4:2",
+      "population_tier": "Tens of Billions (Pop 10 = 10^10)",
+      "government_type": "Corporate Hegemony / Secular Civic Directorate (Code 1)",
       "law_level": 7,
       "starport_class": "Class A",
       "tech_level": 4,
-      "meta_level": 3,
+      "meta_level": 2,
+      "market_availability_cap_cr": 30,
       "trade_codes": [
         "Hi",
+        "Ht",
         "In",
-        "Ri",
-        "Ga",
-        "Cp"
+        "Ri"
       ]
     },
     "hazards_and_encounters": {
@@ -368,7 +371,7 @@
       "environmental_save_cr": 10,
       "signature_hazards": [
         "Mesh Surveillance Grid (CR 25 Computers to spoof)",
-        "Lower-Hive Industrial Smog Plumes (EPR 1 in Sub-Sector Slums)"
+        "Lower-Spire Industrial Thermal Plumes (EPR 1 in Sub-Sector Foundries)"
       ]
     }
   },
@@ -403,7 +406,7 @@
         "natural_trigger_min": 20,
         "score_bonus": 10,
         "base_dice_multiplier": 2,
-        "critical_effect": "6d10+4 Pyro / Fire (bypasses Vitality to Health) + Ignite (1/2 dmg for 2 rnds, Fortitude Save CR 16)"
+        "critical_effect": "6d10+4 Pyro / Fire (routes through Layer 2 Shield MP and Vitality first per LAW-06) + Ignite (1/2 dmg for 2 rnds, Fortitude Save CR 16)"
       },
       "fumble_protocol": {
         "natural_trigger_max": 2,

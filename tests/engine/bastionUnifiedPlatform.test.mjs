@@ -447,15 +447,15 @@ test('Phase 2 Canonical Rulings: Cross-Domain Armor Diminishing Returns, 0 Stami
 
   const sysPrompt = composeBastionSystemPrompt({ role: 'operator', intent: 'QUICK_RULING' });
   assert.ok(sysPrompt.includes('Award Points (AP)'));
-  assert.ok(sysPrompt.includes('2 Origin + 2 Occupation'));
+  assert.ok(sysPrompt.includes('2 Faction + 2 Origin + 2 Occupation'));
 
-  // 3. Canonical Background Traits (2 Origin + 2 Occupation = 4 Free) + Future Faction Trait Policy Switch
+  // 3. Canonical Background Traits (LAW-04: 2 Faction + 2 Origin + 2 Occupation = 6 Free Traits) + Legacy Compatibility Switch
   const defaultPolicy = resolveBackgroundTraitPolicy();
   assert.equal(defaultPolicy.id, DEFAULT_BACKGROUND_TRAIT_POLICY);
   assert.equal(defaultPolicy.originFreeTraits, 2);
   assert.equal(defaultPolicy.occupationFreeTraits, 2);
-  assert.equal(defaultPolicy.factionFreeTraits, 0);
-  assert.equal(defaultPolicy.totalFreeBackgroundTraits, 4);
+  assert.equal(defaultPolicy.factionFreeTraits, 2);
+  assert.equal(defaultPolicy.totalFreeBackgroundTraits, 6);
 
   const defaultSynth = synthesizeCharacterWithBastion({
     prompt: 'Cybernetic Vanguard Operator',
@@ -466,9 +466,9 @@ test('Phase 2 Canonical Rulings: Cross-Domain Armor Diminishing Returns, 0 Stami
   const defaultFactionTraits = defaultSynth.character.traits.filter((t) => t.source === 'faction');
   assert.equal(defaultOriginTraits.length, 2);
   assert.equal(defaultOccuTraits.length, 2);
-  assert.equal(defaultFactionTraits.length, 0);
+  assert.equal(defaultFactionTraits.length, 2);
 
-  // Verify future platform revision policy ('origin_2_occupation_2_faction_1') works seamlessly when enabled
+  // Verify legacy/alternative policy ('origin_2_occupation_2_faction_1') works seamlessly when selected
   const expandedFactionSynth = synthesizeCharacterWithBastion({
     prompt: 'Cybernetic Vanguard Operator',
     techLevel: 3,

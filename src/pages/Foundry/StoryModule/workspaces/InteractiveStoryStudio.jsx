@@ -814,7 +814,7 @@ Guidance: ${typeof getActiveGemsText === 'function' ? getActiveGemsText() : 'Sci
       console.warn('Lorebook scanning error:', loreErr);
     }
 
-    const prompt = `You are AIME, the Creative AI Overseer running an interactive Tangent SFF RPG tactical encounter.
+    const prompt = `Run this interactive Tangent SF RP tactical encounter beat:
 ${scenarioContext}
 ${protagonistContext}
 ${lorebookPromptContext}
@@ -822,7 +822,7 @@ Story history so far:
 ${recentBeatsText || 'Scene commencement.'}
 
 INSTRUCTIONS:
-1. Write exactly ONE OR TWO atmospheric paragraphs (120-180 words) depicting direct sensory consequences. Honor Tangent SFF rules (Tech Levels 0-5, kinetic shields, physical armor soak, called shots, and trauma thresholds).
+1. Write exactly ONE OR TWO atmospheric paragraphs (120-180 words) depicting direct sensory consequences. Honor Tangent SF RP rules (Tech Levels 0-5, Shield MP, physical armor soak, called shots, and trauma thresholds).
 2. Conclude with a Decision Gate containing exactly 3 distinct tactical branching options for the next action.
 FORMAT YOUR OUTPUT AS VALID JSON:
 {
@@ -831,9 +831,9 @@ FORMAT YOUR OUTPUT AS VALID JSON:
   "gate": {
     "prompt": "What is the operator's next move?",
     "options": [
-      { "id": "1", "text": "Aggressive or kinetic move...", "skillCheck": "Kinetics / Ballistics CR 12" },
+      { "id": "1", "text": "Aggressive or kinetic move...", "skillCheck": "Athletics / Ballistic CR 12" },
       { "id": "2", "text": "Tactical, technical, or stealth move...", "skillCheck": "Slicing / Stealth CR 13" },
-      { "id": "3", "text": "Diplomatic, psionic, or unconventional move...", "skillCheck": "Perception / Psionics CR 12" }
+      { "id": "3", "text": "Diplomatic, metaphysical, or unconventional move...", "skillCheck": "Alertness / Attune CR 12" }
     ]
   }
 }`;
@@ -870,9 +870,9 @@ FORMAT YOUR OUTPUT AS VALID JSON:
           gate: {
             prompt: "What is your next tactical move?",
             options: [
-              { id: "1", text: "Press offensive from cover", skillCheck: "Ballistics CR 12" },
+              { id: "1", text: "Press offensive from cover", skillCheck: "Ballistic CR 12" },
               { id: "2", text: "Slice terminal to cycle blast doors", skillCheck: "Slicing CR 13" },
-              { id: "3", text: "Reposition and assess perimeter", skillCheck: "Reflex CR 11" }
+              { id: "3", text: "Reposition and assess perimeter", skillCheck: "Agility / Athletics CR 11" }
             ]
           }
         };
@@ -941,7 +941,7 @@ FORMAT YOUR OUTPUT AS VALID JSON:
     AudioService.playTerminalBeep(1100, 0.05);
 
     try {
-      const skillName = epistemicTargetType === 'terminal' ? 'Slicing' : (epistemicTargetType === 'artifact' ? 'Perception' : 'Etiquette');
+      const skillName = epistemicTargetType === 'terminal' ? 'Slicing' : (epistemicTargetType === 'artifact' ? 'Alertness' : 'Etiquette');
       const dc = 12;
 
       const check = adjudicateActionCheck({

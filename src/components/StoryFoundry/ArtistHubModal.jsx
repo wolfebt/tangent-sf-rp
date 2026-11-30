@@ -8,7 +8,6 @@ import {
   Check,
   X,
   Ratio,
-  PenTool,
   Layers,
   User,
   Building2,
@@ -334,11 +333,10 @@ export const ArtistHubModal = ({
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Style Option">
+            <div className="grid grid-cols-1 gap-3" role="radiogroup" aria-label="Style Option">
               {ARTIST_STYLE_OPTIONS.map((s) => {
-                const isSelected = styleId === s.id;
-                const isSketch = s.id === 'hifi_sketch';
-                const StyleIcon = isSketch ? PenTool : Palette;
+                const isSelected = styleId === s.id || style.id === s.id;
+                const StyleIcon = Palette;
 
                 return (
                   <button
@@ -349,9 +347,7 @@ export const ArtistHubModal = ({
                     onClick={() => setStyleId(s.id)}
                     className={`p-3.5 rounded-xl text-left border transition-all flex flex-col justify-between gap-1.5 cursor-pointer group ${
                       isSelected
-                        ? isSketch
-                          ? 'bg-cyan-950/60 border-cyan-400 text-cyan-50 shadow-[0_0_18px_rgba(34,211,238,0.22)] ring-1 ring-cyan-400/50'
-                          : 'bg-purple-950/70 border-purple-400 text-purple-50 shadow-[0_0_18px_rgba(168,85,247,0.28)] ring-1 ring-purple-400/50'
+                        ? 'bg-purple-950/70 border-purple-400 text-purple-50 shadow-[0_0_18px_rgba(168,85,247,0.28)] ring-1 ring-purple-400/50'
                         : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:border-slate-700 hover:bg-slate-800/80 hover:text-slate-200'
                     }`}
                   >
@@ -361,9 +357,7 @@ export const ArtistHubModal = ({
                           size={15}
                           className={
                             isSelected
-                              ? isSketch
-                                ? 'text-cyan-300'
-                                : 'text-purple-300'
+                              ? 'text-purple-300'
                               : 'text-slate-500 group-hover:text-slate-300'
                           }
                         />
@@ -374,9 +368,7 @@ export const ArtistHubModal = ({
                       <span
                         className={`text-[9px] font-mono px-2 py-0.5 rounded-full border uppercase font-bold ${
                           isSelected
-                            ? isSketch
-                              ? 'bg-cyan-900/70 border-cyan-400/60 text-cyan-200'
-                              : 'bg-purple-900/70 border-purple-400/60 text-purple-200'
+                            ? 'bg-purple-900/70 border-purple-400/60 text-purple-200'
                             : 'bg-slate-950 border-slate-800 text-slate-500'
                         }`}
                       >

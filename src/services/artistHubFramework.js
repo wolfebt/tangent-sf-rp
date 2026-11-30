@@ -1,60 +1,36 @@
 /**
  * @file artistHubFramework.js
- * @description Canonical Image Prompt Framework for ADE Artist Hub.
- * Aligns all visual concept synthesis with the official Tangent SF RP modular styles:
- *   - Styles: HIFI CHROMA (Lineless Painted Ink) & HI-FI SKETCH (Micron Pen Line Art)
- *   - Templates: Master, Close-Up, Character Concept, Architectural, Vehicle, Interior
+ * @description Canonical Image Prompt Framework for ADE Artist Hub (00.03 HI-FI CHROMA SSOT v6.309).
+ * Aligns exclusively with HI-FI CHROMA (4k raw imagery, lowercase void black, <4,000 chars)
+ * and the 6 verified 00.03 Shot FORM Templates: MASTER, CLOSE-UP, CHARACTER CONCEPT SHEET,
+ * ARCHITECTURAL ESTABLISHING SHOT, VEHICLE / MECH DESIGN, INTERIOR SPACE.
  */
+
+import {
+  HIFI_CHROMA_BASE_RENDERING,
+  HIFI_CHROMA_BASE_NEGATIVE,
+  HIFI_CHROMA_FORMS,
+  HIFI_CHROMA_MAX_PROMPT_CHARS,
+  sanitizeHiFiChromaText
+} from './hifiChromaCompiler.ts';
 
 export const ARTIST_STYLE_OPTIONS = [
   {
     id: 'hifi_chroma',
-    name: 'HIFI CHROMA',
-    subtitle: 'Painted Ink & Painterly Realism',
-    desc: 'Pure lineless rendering, dense pigment blocking, striking chiaroscuro, wet-on-dry ink washes, and crisp planar forms.',
+    name: 'HI-FI CHROMA',
+    subtitle: '4k Photorealistic Lineless Rendering (00.03 SSOT)',
+    desc: 'Exclusive Tangent SF RP visual engine: 4k raw imagery ceiling, pure lineless rendering, volumetric form, painterly realism, chiaroscuro lighting, and lowercase void black contrast.',
     aiStyleGuidance:
-      'Emphasize rich pigment contrast, planar light-and-shadow separation, vivid color washes, and dramatic chiaroscuro lighting suited for pure lineless painted ink.',
-    renderingTokens:
-      'Hyper-detailed painted ink, painterly realism, micro fine brush strokes, sharp edges, pure lineless rendering, volumetric form, rich ink medium, dense pigment blocking, striking chiaroscuro, wet-on-dry ink blending, crisp planar forms, vivid color washes, meticulous brushwork, cinematic composition, rule of thirds, dramatic low key lighting, intense rim lighting, sharp texture definition, intricate material layering, deep shadow recesses, mixed media digital painting.',
-    negativeTokens:
-      'outlines, border lines, contour lines, black lines, line art, line weight, hatching, cross-hatching, pen strokes, sketch, cartoon, anime, comic book coloring, 3d render, CGI, photorealism, raw photo, airbrushed, blurred, fuzzy, soft edges, flat colors, heavy block shading, smudged, messy, watermark, text.',
+      'Emphasize tactile surface materials, chiaroscuro volumetric contrast, lowercase void black shadows, 4k raw imagery fidelity, and zero Earth/brand touchstones.',
+    renderingTokens: HIFI_CHROMA_BASE_RENDERING,
+    negativeTokens: HIFI_CHROMA_BASE_NEGATIVE,
     formModifiers: {
       master: '',
-      closeup:
-        'Extreme macro painting details, highly visible micro fine brush strokes, sharp planar facial structure, stark lighting contrasts, crisp transitions between ink washes, rich pigment density in core shadows, detailed iris color blocking, sharp painted eye catchlight, intricate material textures rendered without lines.',
-      character_concept:
-        'Painterly character turnaround sheet, precise anatomical proportions, five distinct views: (full body front view:1.5), (full body back view:1.5), (full body profile side view:1.5), and a detailed (face close-up profile:1.8). The five images should be presented as a clean, highly detailed array on a single sheet, with a minimal flat background for clarity.',
-      architectural:
-        'Wide establishing environment painting, dynamic multi-point perspective, sharp architectural geometry, monumental scale, pure painted edges, crisp light and shadow separation, intricate painted masonry and facade details, pure ink wash skies, extreme depth achieved through atmospheric color blocking, hyper-detailed environmental realism.',
-      vehicle:
-        'Dynamic industrial design painting, hard-edged metallic reflections rendered purely with sharp brush strokes, extreme foreshortening, striking high-contrast surface rendering, dense black recesses, painted structural panels without contour lines, highly detailed functional realism, sharp glossy highlights, painted grime and wear.',
-      interior:
-        'Dramatic interior setting, complex spatial painting, sharp light shafts piercing shadows, crisp diegetic lighting, sharp edge occlusion, heavy cast shadows, rich ambient color blocking, expansive framing, hyper-detailed narrative clutter rendered entirely through painterly brushwork and form rather than line.'
-    }
-  },
-  {
-    id: 'hifi_sketch',
-    name: 'HI-FI SKETCH',
-    subtitle: 'Micron Pen & Technical Line Art',
-    desc: 'Fine black ink contour lines, volumetric cross-hatching, stipple shading, clean negative space, and subtle selective color accents.',
-    aiStyleGuidance:
-      'Emphasize crisp structural draftsmanship, tactile surface linework, stark ink-on-paper contrast, clean negative space, and subtle selective marker/ink focal accents.',
-    renderingTokens:
-      'Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, precise contour lines, intricate cross-hatching, stipple shading, dynamic line weight, mostly monochrome, black ink on clean paper, subtle selective color accents, architectural precision, traditional media aesthetic, highly detailed draftsmanship, volumetric cross-hatching, expressive ink strokes, clean negative space, technical illustration qualities, crisp line execution.',
-    negativeTokens:
-      'photorealism, photography, raw photo, 3d render, CGI, oil painting, watercolor, lineless, soft shading, airbrushed, blurred, depth of field, out of focus, gradient mesh, flat colors, heavy block shading, smudged, messy lines, scratchy, poorly drawn contours, text, watermark, anime, comic book coloring, cinematic lighting.',
-    formModifiers: {
-      master: '',
-      closeup:
-        'Extreme macro ink details, highly visible pen strokes, intricate facial cross-hatching, dense stippling for core shadows, sharp ink contours, distinct fine-liner weights, detailed eye shading using only lines, subtle single-color marker accent on focal point.',
-      character_concept:
-        'Character design sketchbook page, precise anatomical draftsmanship, turnaround views: (front view ink sketch:1.5), (back view ink sketch:1.5), (side profile ink sketch:1.5), faint construction lines visible, clean white paper background, highly detailed costume line art, organized sketch array.',
-      architectural:
-        'Architectural ink rendering, traditional multi-point perspective drafting, precise vanishing points, technical drawing style, dense structural cross-hatching, faint wireframe accents, intricate masonry line art, monumental scale conveyed through line density, pure white background.',
-      vehicle:
-        'Industrial design sketch, technical pen illustration, dynamic perspective, wireframe construction lines, high-contrast mechanical hatching, metallic reflections rendered purely in ink lines, exploded view accents, subtle design marker accent colors (e.g., Copic marker splash).',
-      interior:
-        'Environmental perspective sketch, complex spatial line art, diegetic lighting rendered via varying hatching density, architectural interior drafting, detailed clutter rendered in pure line work, varying line thickness to simulate depth and atmospheric perspective.'
+      closeup: HIFI_CHROMA_FORMS.CLOSE_UP.formTokens,
+      character_concept: HIFI_CHROMA_FORMS.CHARACTER_CONCEPT_SHEET.formTokens,
+      architectural: HIFI_CHROMA_FORMS.ARCHITECTURAL_ESTABLISHING_SHOT.formTokens,
+      vehicle: HIFI_CHROMA_FORMS.VEHICLE_MECH_DESIGN.formTokens,
+      interior: HIFI_CHROMA_FORMS.INTERIOR_SPACE.formTokens
     }
   }
 ];
@@ -137,10 +113,15 @@ export const ASPECT_RATIOS = [
  */
 export function getArtistStyleById(styleIdOrName) {
   if (!styleIdOrName) return ARTIST_STYLE_OPTIONS[0];
-  const normalized = String(styleIdOrName).trim().toLowerCase();
+  const normalized = String(styleIdOrName).trim().toLowerCase().replace(/[-\s]+/g, '_');
+  if (normalized === 'hifi_sketch' || normalized === 'hifi_ink') {
+    return ARTIST_STYLE_OPTIONS[0];
+  }
   return (
     ARTIST_STYLE_OPTIONS.find(
-      (s) => s.id.toLowerCase() === normalized || s.name.toLowerCase() === normalized
+      (s) =>
+        s.id.toLowerCase() === normalized ||
+        s.name.toLowerCase().replace(/[-\s]+/g, '_') === normalized
     ) || ARTIST_STYLE_OPTIONS[0]
   );
 }
@@ -354,54 +335,36 @@ export function buildDeterministicModularSections({
   // 4. CONTEXT
   let context = '';
   if (template.id === 'character_concept') {
-    context =
-      style.id === 'hifi_sketch'
-        ? 'Clean, uncluttered white sketchbook paper background with subtle construction guidelines and organized turnaround spacing.'
-        : 'Clean, minimal flat neutral studio background isolating each turnaround view with crisp silhouette separation.';
+    context = 'Deep neutral gray studio backdrop with soft spotlighting isolating each turnaround view with crisp silhouette separation.';
   } else if (fields.geographyArchitecture && template.id !== 'architectural') {
     context = stripHtml(fields.geographyArchitecture);
   } else if (template.id === 'architectural') {
-    context =
-      style.id === 'hifi_sketch'
-        ? 'Monumental sci-fi masonry, alloy superstructures, and multi-point perspective vanishing lines against clean negative space.'
-        : 'Layered sci-fi megastructure facades, weathered alloy and stone geometry, and deep atmospheric horizon planes.';
+    context = 'Layered sci-fi megastructure facades, weathered alloy and mineral geometry, and deep atmospheric horizon planes.';
   } else if (template.id === 'vehicle') {
-    context =
-      style.id === 'hifi_sketch'
-        ? 'Clean technical design presentation space with subtle perspective grid cues and exploded mechanical callout accents.'
-        : 'Industrial hangar or atmospheric slipway framing emphasizing metallic hull silhouettes and scale.';
+    context = 'Industrial hangar or atmospheric slipway framing emphasizing metallic hull silhouettes and functional scale.';
   } else if (template.id === 'interior') {
-    context =
-      'Enclosed sci-fi architectural interior with ribbed bulkheads, exposed conduits, recessed floor grates, and tactile equipment stations.';
+    context = 'Enclosed sci-fi architectural interior with ribbed bulkheads, exposed conduits, recessed floor grates, and tactile equipment stations.';
   } else {
-    context =
-      'Grounded Tangent SFF environment with tactile composite alloys, weathered industrial surfaces, and cohesive worldbuilding detail.';
+    context = 'Grounded Tangent SF environment with tactile composite alloys, weathered industrial surfaces, and cohesive worldbuilding detail.';
   }
 
   // 5. ATMOSPHERE
   const moodHint = [guidance.tone || guidance.Tone, guidance.mood || guidance.Mood]
     .filter(Boolean)
     .join(', ');
-  let atmosphere = '';
-  if (style.id === 'hifi_sketch') {
-    atmosphere = moodHint
-      ? `${moodHint}; crisp ink-on-paper contrast, directional hatching density for volume, and a restrained single-color focal accent.`
-      : 'Crisp black ink contrast on clean paper, volumetric cross-hatching and stipple shadow gradients, with subtle selective color accents.';
-  } else {
-    atmosphere = moodHint
-      ? `${moodHint}; dramatic low-key chiaroscuro, intense rim lighting, rich shadow recesses, and vivid painted ink washes.`
-      : 'Dramatic chiaroscuro lighting, crisp rim-lit edges, deep pigment-rich shadow recesses, and vibrant atmospheric color blocking.';
-  }
+  const atmosphere = moodHint
+    ? `${moodHint}; dramatic low-key chiaroscuro, intense rim lighting, rich void black shadow recesses, and volumetric fog.`
+    : 'Dramatic chiaroscuro lighting, crisp colored rim edges, deep void black shadow recesses, and vibrant atmospheric color blocking.';
 
   const extraNegative = stripHtml(fields.negative_keywords || '');
 
   return {
-    subject,
-    narrative,
-    settingStyle,
-    context,
-    atmosphere,
-    extraNegative
+    subject: sanitizeHiFiChromaText(subject),
+    narrative: sanitizeHiFiChromaText(narrative),
+    settingStyle: sanitizeHiFiChromaText(settingStyle),
+    context: sanitizeHiFiChromaText(context),
+    atmosphere: sanitizeHiFiChromaText(atmosphere),
+    extraNegative: sanitizeHiFiChromaText(extraNegative)
   };
 }
 
@@ -535,25 +498,25 @@ export function parseAimeModularResponse(rawResponse = '', fallbackParams = {}) 
 }
 
 /**
- * Compiles the final production-ready modular prompt strictly adhering to the selected
- * Style Engine (HIFI CHROMA or HI-FI SKETCH) and Template Form Modifier.
+ * Compiles the final production-ready modular prompt strictly adhering to 00.03 HI-FI CHROMA (4k max, <4,000 chars).
  */
 export function compileModularArtistPrompt({
   styleId = 'hifi_chroma',
   templateId = 'master',
   aspectRatio = 'native',
-  sections = {}
+  sections = {},
+  maxChars = HIFI_CHROMA_MAX_PROMPT_CHARS
 } = {}) {
   const style = getArtistStyleById(styleId);
   const template = getArtistTemplateById(templateId);
   const ratioObj = ASPECT_RATIOS.find((r) => r.id === aspectRatio) || ASPECT_RATIOS[0];
 
-  const subject = String(sections.subject || '').trim() || '[Insert main subject]';
-  const narrative = String(sections.narrative || '').trim() || '[Insert action or story elements]';
-  const settingStyle = String(sections.settingStyle || '').trim() || '[Insert overall style]';
-  const context = String(sections.context || '').trim() || '[Insert environmental context]';
-  const atmosphere = String(sections.atmosphere || '').trim() || '[Insert mood and lighting conditions]';
-  const extraNegative = String(sections.extraNegative || '').trim();
+  let subject = sanitizeHiFiChromaText(String(sections.subject || '').trim()) || '[Insert main subject]';
+  let narrative = sanitizeHiFiChromaText(String(sections.narrative || '').trim()) || '[Insert action or story elements]';
+  let settingStyle = sanitizeHiFiChromaText(String(sections.settingStyle || '').trim()) || '[Insert overall style]';
+  let context = sanitizeHiFiChromaText(String(sections.context || '').trim()) || '[Insert environmental context]';
+  let atmosphere = sanitizeHiFiChromaText(String(sections.atmosphere || '').trim()) || '[Insert mood and lighting conditions]';
+  const extraNegative = sanitizeHiFiChromaText(String(sections.extraNegative || '').trim());
 
   const templateFormTokens = style.formModifiers?.[template.id] || '';
   const formParts = [
@@ -563,34 +526,51 @@ export function compileModularArtistPrompt({
   const compiledForm = formParts.join(', ');
 
   const compiledNegative = extraNegative
-    ? `${style.negativeTokens.replace(/\.$/, '')}, ${extraNegative}`
+    ? `${style.negativeTokens}, ${extraNegative}`
     : style.negativeTokens;
 
-  const lines = [
-    '[CONTENT PROMPT]',
-    `SUBJECT:\n${subject}`,
-    '',
-    `NARRATIVE:\n${narrative}`,
-    '',
-    '[GUIDANCE PROMPT]',
-    `SETTING STYLE:\n${settingStyle}`,
-    '',
-    `CONTEXT:\n${context}`,
-    '',
-    `ATMOSPHERE:\n${atmosphere}`,
-    '',
-    '[RENDERING PROMPT]',
-    `RENDERING TOKENS:\n${style.renderingTokens}`
-  ];
+  const buildLines = () => {
+    const lines = [
+      '[CONTENT PROMPT]',
+      `SUBJECT:\n${subject}`,
+      '',
+      `NARRATIVE:\n${narrative}`,
+      '',
+      '[GUIDANCE PROMPT]',
+      `SETTING STYLE:\n${settingStyle}`,
+      '',
+      `CONTEXT:\n${context}`,
+      '',
+      `ATMOSPHERE:\n${atmosphere}`,
+      '',
+      '[RENDERING PROMPT]',
+      `RENDERING TOKENS:\n${style.renderingTokens}`
+    ];
+    if (compiledForm) {
+      lines.push('', `FORM:\n${compiledForm}`);
+    }
+    lines.push('', `NEGATIVE PROMPT TOKENS:\n${compiledNegative}`);
+    return lines.join('\n');
+  };
 
-  if (compiledForm) {
-    lines.push('', `FORM:\n${compiledForm}`);
+  let fullPrompt = buildLines();
+  if (fullPrompt.length > maxChars) {
+    const excess = fullPrompt.length - maxChars + 32;
+    if (narrative.length > excess + 40) {
+      narrative = `${narrative.slice(0, narrative.length - excess).trim()}...`;
+      fullPrompt = buildLines();
+    }
+  }
+  if (fullPrompt.length > maxChars) {
+    const excess = fullPrompt.length - maxChars + 32;
+    if (subject.length > excess + 40) {
+      subject = `${subject.slice(0, subject.length - excess).trim()}...`;
+      fullPrompt = buildLines();
+    }
   }
 
-  lines.push('', `NEGATIVE PROMPT TOKENS:\n${compiledNegative}`);
-
   return {
-    fullPrompt: lines.join('\n'),
+    fullPrompt,
     renderingTokens: style.renderingTokens,
     formTokens: compiledForm,
     negativeTokens: compiledNegative,

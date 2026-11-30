@@ -171,7 +171,7 @@ describe('Phase 2 Canonical Axioms & 99.Schema.BastionLinterAndValidator Regress
     assert.equal(breakdown.purchasedStatsCost, 5);
   });
 
-  it('5. Canonical Essence Formula & Overchannel Burn (2 Direct Health Damage / Point)', () => {
+  it('5. Canonical Essence Formula & LAW-54 Overchannel Burn (2 Unmitigated Vitality Damage / Point -> Health Overflow)', () => {
     const tracker = new EssenceTracker();
     const maxEssence = tracker.calculateMaxEssence(
       { str: 1, agi: 2, sta: 2, int: 4, wis: 3, cha: 1 }, // sum = 13
@@ -180,13 +180,18 @@ describe('Phase 2 Canonical Axioms & 99.Schema.BastionLinterAndValidator Regress
     );
     assert.equal(maxEssence, 30);
 
-    const burn = tracker.processEssenceExpenditure(3, 7); // 4 points overchanneled
+    const burn = tracker.processEssenceExpenditure(3, 7); // 4 points overchanneled -> 8 Vitality
     assert.equal(burn.isOverchanneling, true);
     assert.equal(burn.pointsOverchanneled, 4);
-    assert.equal(burn.healthDamage, 8);
-    assert.equal(burn.vitalityDamage, 0);
+    assert.equal(burn.vitalityDamage, 8);
+    assert.equal(burn.healthDamage, 0);
     assert.equal(burn.bypassesArmorAndToughness, true);
     assert.equal(burn.fortitudeSaveCR, 14);
+
+    // Overflow to Health when Vitality drops to 0
+    const burnOverflow = tracker.processEssenceExpenditure(3, 7, 4); // 4 Vitality left, 8 burn -> 4 Vit + 4 HP
+    assert.equal(burnOverflow.vitalityDamage, 4);
+    assert.equal(burnOverflow.healthDamage, 4);
   });
 
   it('6. Cross-Domain Armor Diminishing Returns, Sneak Attack DR Gate, 0 Minimum Toughness Floor & Vitality-First Routing', () => {

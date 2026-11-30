@@ -13,6 +13,7 @@ import { analyzeCombatPacing } from '../../services/bastionWhisperService.js';
 import { getTacticalBark } from '../../services/tacticalBarksService.js';
 import { useEngineStore, selectAllFusedTokens } from '../state/VolatileSharder.ts';
 import { DamagePipeline } from '../rules/DamagePipeline.ts';
+import { TANGENT_AXIOMS_FULL } from '../../constants/tangentCanonicalAxioms.ts';
 import {
   resolveTangent2d10Check,
   CANONICAL_CRIT_DAMAGE_MULTIPLIER,
@@ -111,20 +112,20 @@ export interface BastionValidationResult {
 const CANONICAL_FILL_SKILLS = [
   'Alertness',
   'Athletics',
-  'Firearms',
+  'Ballistic',
   'Melee',
   'Stealth',
-  'Tactics',
+  'Tactical',
   'Electronics',
   'Computers',
-  'Engineering',
+  'Vocation (Engineer)',
   'Medicine',
-  'Piloting',
+  'Vocation (Pilot)',
   'Survival',
-  'Security',
+  'Defense',
   'Insight',
   'Persuasion',
-  'Resolve',
+  'Attune',
   'Mechanics',
 ];
 
@@ -136,7 +137,7 @@ export class BastionRulesAgent {
 
   /**
    * Generates a fully compliant Tangent character statblock grounded in the 5-Pillar Character Engine
-   * with structured output and 150 BP validation middleware.
+   * with structured output and 150 CP validation middleware (SSOT v6.309).
    */
   public async generateStatblock(
     concept: string,
@@ -154,10 +155,10 @@ export class BastionRulesAgent {
     const synthPillars: any = pillarSynth?.pillars;
 
     const prompt = `
-Generate a canonical Tangent SFF RPG character conforming strictly to 150 Character Points (CP).
+Generate a canonical Tangent SFF RPG character conforming strictly to 150 Character Points (CP) (SSOT v6.309).
 Concept: "${concept}"
 Species: "${synthPillars?.species?.name || species}"
-Archetype: "${synthPillars?.archetype?.name || 'The Operative'}"
+Optional Archetype Guidance: "${synthPillars?.archetype?.name || 'The Operative'}"
 Faction: "${synthPillars?.faction?.name || 'Independent'}"
 Origin: "${synthPillars?.origin?.name || 'Urban'}"
 Occupation: "${synthPillars?.occupation?.name || 'Operative'}"
@@ -165,11 +166,12 @@ Tech Level: TL${techLevel}
 
 Rules:
 - 6 Core Attributes: Strength, Agility, Stamina, Intellect, Wisdom, Charisma.
-- Baseline attributes start at 0 (soft cap +4 at creation). Each +1 costs 5 CP.
-- Three Background Skill Pools grant 60 Free Skill Points (20 Faction + 20 Origin + 20 Occupation = 0 CP).
-- Base Skill Ranks span 0–20 at 1 SP/CP per rank (Character Creation cap is Rank 11 [Stage 3: Expert]; Base Skill ceiling is Rank 20 [Stage 4: Master]). Specializations (Rank 1–10, prerequisite Base Rank 6+) add directly to Base Skill to unlock Ranks 21–30.
-- 4 Background Traits are free (2 Origin + 2 Occupation; Faction traits are optional at 1 CP each, with configurable platform support for future Faction trait revisions); extra traits cost 1 CP. First 4 Recommended Features cost 2 CP each (standard Features 3 CP).
-- Base Vitals: 30 Vitality, 30 Health (60 Structure for Synthetics/Mecha; 1 CP = +5 points). Cross-domain Armor stacks via Diminishing Returns (Highest DR + ceil[Other Layer DR / 5]), and Stamina provides Toughness DR reducing penetrating damage down to a minimum of 0 (never flat VP/HP).
+- Baseline attributes start at 0 (soft cap +4 at creation). Each +1 costs 5 CP (-1 = -5 CP).
+- Three Background Skill Pools grant 60 Free Skill Ranks (20 Faction + 20 Origin + 20 Occupation = 0 CP).
+- Base Skill Ranks span 0–20 at 1 SP/CP per rank (Character Creation cap is Rank 11 [Stage 3: Expert]; Base Skill ceiling is Rank 20 [Stage 4: Master]). Specializations (Rank 1–10, prerequisite Base Rank 6+) add directly to Base Skill to unlock Ranks 21–30. Use canonical 88 skills (e.g. Ballistic, Energy, Alertness, Athletics, Vocation (Engineer), Attune).
+- LAW-04: 6 Background Traits are free (2 Faction + 2 Origin + 2 Occupation at 0 CP); extra traits cost 1 CP. ALL Recommended Features listed on chosen pillars receive -1 CP discount (2 CP each, min 1 CP; standard Features 3 CP).
+- LAW-58: 80-CP Archetypes are optional suggested guidance alongside 150-CP Free-Build.
+- Base Vitals: 30 Vitality, 30 Health (60 Structure for Synthetics/Cosmic Entities; 320 SP FBC; 1 CP = +5 points). Cross-domain Armor stacks via Diminishing Returns (Highest DR + ceil[Other Layer DR / 5]), and Stamina provides Toughness DR down to a minimum of 0 (zero automatic Crit Vitality bypass per LAW-06).
 - Total net CP spent must equal 150 CP (post-creation advancement uses Award Points [AP] at 1 AP = 1 CP).
 `;
 
@@ -201,6 +203,7 @@ Rules:
 
     const response = await VertexAIGateway.generateContent(prompt, {
       model: 'gemini-2.5-flash',
+      systemInstruction: TANGENT_AXIOMS_FULL,
       temperature: 0.2,
       responseMimeType: 'application/json',
       responseSchema: schema
@@ -256,20 +259,20 @@ Rules:
           charisma: Math.max(0, Number(rawAttrs['attr-charisma'] ?? 1))
         },
         skills: Object.keys(pillarSkillsMap).length > 0 ? pillarSkillsMap : {
-          Firearms: 5,
+          Ballistic: 5,
           Athletics: 5,
           Alertness: 4,
           Electronics: 4,
           Stealth: 4,
           Computers: 4,
-          Demolitions: 4,
-          Piloting: 4,
+          'Vocation (Demolitions)': 4,
+          'Vocation (Pilot)': 4,
           Survival: 4,
           Melee: 5,
-          Engineering: 4,
-          Tactics: 4,
+          'Vocation (Engineer)': 4,
+          Tactical: 4,
           Medicine: 4,
-          Security: 5
+          Defense: 5
         },
         traits: [],
         augmentations: [],
@@ -297,8 +300,8 @@ Rules:
 
   /**
    * Validates CP math (150-CP Character Economy, 60 Free Background SP, Base Skill Creation Cap 11,
-   * 4 Free Background Traits, Recommended Features 2 CP / Standard 3 CP) and self-balances deviations
-   * to exact 150-CP compliance without ever violating the Rank 11 creation skill ceiling.
+   * LAW-04 6 Free Background Traits, ALL Recommended Features 2 CP / Standard 3 CP) and self-balances
+   * deviations to exact 150-CP compliance without ever violating the Rank 11 creation skill ceiling.
    */
   public validateAndBalanceBp(draft: TangentCharacterDraft): BastionValidationResult {
     const CREATION_SKILL_CAP = 11;
@@ -334,15 +337,13 @@ Rules:
 
     const skillsBp = Math.max(0, (rawSkillRanks + specRanks - freeBackgroundSp) * this.SKILL_COST_PER_RANK);
 
-    // 4 Background Traits are free (2 Origin + 2 Occupation; Faction traits optional at 1 CP); extra traits cost 1 CP each
+    // LAW-04: 6 Background Traits are free (2 Faction + 2 Origin + 2 Occupation); extra traits cost 1 CP each
     const traitCount = Array.isArray(draft.traits) ? draft.traits.length : 0;
-    const traitsBp = Math.max(0, traitCount - 4) * 1;
+    const traitsBp = Math.max(0, traitCount - 6) * 1;
 
-    // First 4 Recommended Features cost 2 CP each; additional standard features cost 3 CP each
+    // LAW-04: ALL Recommended Features on chosen pillars receive -1 CP discount (2 CP each, min 1 CP)
     const featureCount = Array.isArray(draft.features) ? draft.features.length : 0;
-    const discountedFeatures = Math.min(4, featureCount);
-    const standardFeatures = Math.max(0, featureCount - 4);
-    const featuresCp = discountedFeatures * 2 + standardFeatures * 3;
+    const featuresCp = featureCount * 2;
 
     // Augmentation tier unlocks cost 3 CP per tier feature
     const augmentationsBp = (draft.augmentations || []).length * 3;

@@ -11,20 +11,21 @@ import { scanDynamicLorebook } from './lorebookScanner.ts';
 import { extractAndResolveBracketContext, formatBracketContextForAI } from './hyperlinkResolver.js';
 import { formatCronicleContextForAIME } from './cronicleService.js';
 import { stripGmSecretHtmlBlocks } from '../utils/gmSecretSanitizer.js';
+import { SSOT_VERSION } from '../constants/tangentCanonicalAxioms.ts';
 
 /**
- * Builds the static, immutable KV prefix containing foundational BASTION rules,
- * universe constants, and active Folio base stats for prefix caching.
+ * Builds the canonical rules & campaign persona baseline prefix (SSOT v6.309).
  */
 export function buildStaticRulesPrefix({ campaignName = '', folioCharacter = null } = {}) {
   const prefixParts = [
-    '=== [BASTION CANONICAL STATIC RULES PREFIX — OMNICORTEX ATTUNED] ===',
-    'Foundational Mechanics & Universal Constants (Canonical v6):',
-    '• Dual Resolution (2d10): Checks resolve via 2d10 + Attribute + Skill Rank (Unopposed vs. Challenge Rating CR 15 baseline; Opposed 2d10 + Attack vs. 2d10 + Defense, where Defender wins ties). Axis 1 (Magnitude): Margin +5 High-Degree Success, +10 Critical Success, -5 Severe Failure, -10 Critical Failure. Axis 2 (Fate): Doubles ([2,2]–[9,9]) trigger a Boon on success or Complication on failure; Critical Triumph (Nat 20 [10,10] or expanded threat) adds +10 to the rolled dice value (e.g., 20 -> 30, 19 -> 29) and rolls 2x weapon dice; Critical Fumble (Snake Eyes [1,1] or expanded fumble) replaces the rolled dice value with a flat -10 (Base Score - 10). Strike consolidation is gated strictly behind the Precision Strike / Improved Precision Strike / Greater Precision Strike Combat Features (2x / 3x / 4x base weapon dice; no AP and no Grazing Protocol).',
-    '• Base Vitals & Toughness: Organics start at 30 VP (Vitality) / 30 HP (Health); Synthetics use 60 SP (Structure Points); 1 CP = +5 pool points. Standard damage depletes Vitality first before Health. Stamina grants Toughness DR (min 0 damage floor) rather than inflating base VP/HP; Armor Layering uses Cross-Domain Diminishing Returns (Highest Layer DR + ceil(Other Layer DR / 5) per additional cross-domain layer across Biological, Cybernetic, Metaphysical, and Wearable domains; same-domain wearables use single highest item).',
-    '• Called Shots & 33.3% Trauma: Anatomy targeting (-1 Torso, -2 Head/Arms/Legs/Vitals, -5 Optics/Sensors). Major Wound Trauma triggers at >= 33.3% Target Max HP in a single strike, inflicting anatomical impairment.',
-    '• Tech & Meta Levels (TL 0–5 / ML 0–5): TL-0 Primitive/Archaic, TL-1 Industrial, TL-2 Advanced Electronic, TL-3 Interstellar/Cybernetic (Galactic baseline), TL-4 Nanotech/Hard-Light, TL-5 Progenitor/Precursor; ML 0 Null to ML 5 Cosmic.',
-    '• Economatrix EUFT & Golden Rule: Base Value (Credits) = 10 * 4^(floor(CR / 5)) with Linear Micro-Modifiers (+1 CR x1.30, +2 x1.75, +3 x2.30, +4 x3.00; -1 Flaw x0.75); Purchase CR = Crafting CR = Cost CR; Auto-Buy when Item CR <= Wealth Score; Liquidity Gap = Value(Item CR) - Value(Character WS).',
+    `=== [BASTION CANONICAL STATIC RULES PREFIX — SSOT v${SSOT_VERSION} OMNICORTEX ATTUNED] ===`,
+    'Foundational Mechanics & Universal Constants (Canonical v6.309):',
+    '• Dual Resolution (2d10): Checks resolve via 2d10 + Attribute + Skill Rank vs Challenge Rating (CR 15 unopposed baseline; Opposed 2d10 + Attack vs 2d10 + Defense, where DEFENDER WINS TIES). Axis 1 (Magnitude): Margin +5 High-Degree Success, +10 Critical Success, -5 Severe Failure, -10 Critical Failure. Axis 2 (Fate): Doubles ([2,2]-[9,9]) trigger a Boon on success or Complication on failure; Critical Triumph (Nat 20 [10,10] or expanded threat) adds +10 to the rolled dice value (20 -> 30, 19 -> 29) and rolls 2x base weapon dice (routes through Layer 2 Shield MP & Vitality first; ZERO automatic Vitality bypass per LAW-06); Critical Fumble (Nat 2 [1,1] or expanded fumble) replaces the rolled dice value with a flat -10. Strike consolidation requires Precision Strike / Improved / Greater Precision Strike (2x / 3x / 4x base weapon dice).',
+    '• 6 Attributes, Saves, 150 CP & Pillars (LAW-04 & LAW-58): Strength, Agility, Stamina, Intellect, Wisdom, Charisma (+1 = 5 CP, -1 = -5 CP; Active Save = 2d10 + 2 + 2*Attr; Passive Save CR = 12 + 2*Attr). Starting budget 150 CP via Optional 80-CP Archetype Guidance + 70 CP or 150-CP Free-Build; 60 Free Background SP + 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation at 0 CP) + -1 CP discount on ALL Recommended Features. 88 canonical skills (Alertness, Athletics, Ballistic, Attune, Vocation).',
+    '• Base Vitals, 6-Layer Mitigation & Overchannel (LAW-51, LAW-53 & LAW-54): Organics start at 30 VP / 30 HP; Synthetics/Cosmic use 60 SP (320 SP FBC); 1 CP = +5 pool points (never scaled by Stamina). Mitigation: (1) Avoidance -> (2) Shield MP = 5 * Field DR (* Scale; Voltic x2, Disruptor 0-MP collapse -> Concussive; 1+ MP blocks riders) -> (3) Bypass -> (4) Cross-Domain Diminishing Returns Armor DR (Highest Layer DR + sum(ceil(Other Layer DR / 5)) - Penetration) -> (5) 50/50 Concussive split -> (6) STA/WIS Toughness down to 0 floor -> (7) Vitality-first. Metaphysics runs on 0 KP Essence; Overchannel Burn deals 2 unmitigated Vitality damage per Essence past 0 (overflowing to Health at 0 Vitality).',
+    '• Called Shots & 33.3% Trauma: Torso 0, Legs -1, Head/Arms -2, Optics/Sensors/Weak Points -3. Major Trauma Disabled >= 1/3 Max HP, Destroyed >= 2/3 Max HP (+50% threshold on Synthetics).',
+    '• Tech & Meta Levels (TL 0-5 / ML 0-5 Playable; TL/ML 6 Non-Player): +/-10 CP TL/ML Choice-Bank shifts are exempt from +10 CP Hindrance cap (LAW-11/34).',
+    '• Economatrix EUFT & TWP (LAW-56 & LAW-57): Base_5 = floor(CR/5)*5; Value = round(10 * 4^(Base_5/5) * MicroMod) with {-5:0.25, -2:0.575, -1:0.75 [8 Cr floor], 0:1.0, +1:1.3, +2:1.75, +3:2.3, +4:3.0}; Purchase CR = Crafting CR <= Wealth Score (WS 60 playable cap). Worlds use 9-Digit TWP (Law 0-15, 19 Trade Tags). Visuals use exclusive 4k HI-FI CHROMA (<4,000 chars, lowercase void black).',
     '• Tactical Stances: Guard (+2 Armor DR), Aim (+2 To-Hit), Overcharge (+6 DMG / +2 Heat/Fatigue).'
   ];
 
@@ -117,6 +118,7 @@ export function synthesizeSuperPrompt({
   folioCharacter = null,
   dbData = null,
   returnPrefixStructure = false,
+  includeStaticRulesPrefix = true,
   operatorSafe = false,
   excludeGmSecrets = false,
   perspective = 'architect',
@@ -321,16 +323,18 @@ export function synthesizeSuperPrompt({
     sections.push(effectiveTaskPrompt);
   }
 
-  const staticPrefix = buildStaticRulesPrefix({ campaignName, folioCharacter });
+  const staticPrefix = includeStaticRulesPrefix
+    ? buildStaticRulesPrefix({ campaignName, folioCharacter })
+    : '';
   const dynamicSuffix = sections.join('\n');
 
   if (returnPrefixStructure) {
     return {
       staticPrefix,
       dynamicSuffix,
-      fullPrompt: `${staticPrefix}\n\n${dynamicSuffix}`
+      fullPrompt: staticPrefix ? `${staticPrefix}\n\n${dynamicSuffix}` : dynamicSuffix
     };
   }
 
-  return `${staticPrefix}\n\n${dynamicSuffix}`;
+  return staticPrefix ? `${staticPrefix}\n\n${dynamicSuffix}` : dynamicSuffix;
 }

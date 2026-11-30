@@ -116,7 +116,7 @@ test('Phase 7.2: CombatArbitrator sizes, Opposed vs Unopposed ties, DamagePipeli
   });
   assert.equal(synthCalledOver.limbStatus, 'DISABLED');
   assert.equal(synthCalledOver.requiresMajorWoundCheck, true);
-  assert.equal(synthCalledOver.attackPenalty, -5);
+  assert.equal(synthCalledOver.attackPenalty, -3);
 });
 
 test('Phase 7.3: Canonical 3D scale (14 units/ft) and LoSRaycast3D open-door/window traversal', () => {

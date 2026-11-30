@@ -18,6 +18,10 @@ import {
 import {
   generateCombatCommentary
 } from '../../services/aimeDirectorService.js';
+import {
+  buildAimeSystemInstruction,
+  streamContent as aimeStreamContent
+} from '../../services/aimeService.js';
 
 export interface GroundingContext {
   projectName?: string;
@@ -27,6 +31,9 @@ export interface GroundingContext {
   elementsPresent?: Array<{ id: string; name: string; type: string; tl?: number; ml?: number }>;
   omnicortexLore?: string;
   mandate?: AdeStructuralMandate;
+  role?: 'operator' | 'architect' | string;
+  perspectiveMode?: 'operator' | 'architect' | string;
+  operatorSafe?: boolean;
 }
 
 export interface CombatStrikeTelemetry {
@@ -123,6 +130,8 @@ ${context.omnicortexLore ? `Lore Excerpt: ${context.omnicortexLore}` : ''}
 
   /**
    * Generates a streaming progressive scene beat via async generator with abortable cancellation.
+   * Uses KV-cached buildAimeSystemInstruction({ role }) and live aimeService SSE streaming when available,
+   * falling back cleanly to VertexAIGateway simulation when offline or in mocked test environments.
    */
   public async *streamProse(
     prompt: string,
@@ -130,13 +139,52 @@ ${context.omnicortexLore ? `Lore Excerpt: ${context.omnicortexLore}` : ''}
     signal?: AbortSignal
   ): AsyncGenerator<string, void, unknown> {
     const assembledPrompt = this.assemblePrompt(prompt, context);
+    const resolvedRole =
+      context.role ||
+      context.perspectiveMode ||
+      (context.operatorSafe ? 'operator' : 'architect');
+    const systemInstruction = buildAimeSystemInstruction({ role: resolvedRole });
+
     this.addMessage('user', prompt);
 
     if (signal?.aborted) return;
 
-    // Call Vertex AI Gateway
+    const streamedChunks: string[] = [];
+    let streamError: unknown = null;
+
+    try {
+      await aimeStreamContent({
+        prompt: assembledPrompt,
+        role: resolvedRole,
+        systemInstruction,
+        mandate: context.mandate || null,
+        onChunk: (chunk: string) => {
+          if (chunk) streamedChunks.push(chunk);
+        }
+      });
+    } catch (err) {
+      streamError = err;
+    }
+
+    if (signal?.aborted) return;
+
+    if (streamedChunks.length > 0 && !streamError) {
+      let buffer = '';
+      for (const chunk of streamedChunks) {
+        if (signal?.aborted) break;
+        buffer += chunk;
+        yield chunk;
+      }
+      if (buffer.trim()) {
+        this.addMessage('model', buffer.trim());
+      }
+      return;
+    }
+
+    // Fallback to VertexAIGateway when SSE streaming yielded no chunks or threw offline
     const response = await VertexAIGateway.generateContent(assembledPrompt, {
       model: 'gemini-2.5-flash',
+      systemInstruction,
       temperature: 0.8
     });
 
@@ -144,15 +192,12 @@ ${context.omnicortexLore ? `Lore Excerpt: ${context.omnicortexLore}` : ''}
 
     const fullText = response.text || 'Atmospheric telemetry confirms nominal conditions.';
     const words = fullText.split(' ');
-
-    // Yield in simulated streaming chunks for responsive typing experience
     let buffer = '';
     for (let i = 0; i < words.length; i += 3) {
       if (signal?.aborted) break;
       const chunk = words.slice(i, i + 3).join(' ') + ' ';
       buffer += chunk;
       yield chunk;
-      await new Promise(r => setTimeout(r, 25));
     }
 
     if (buffer.trim()) {

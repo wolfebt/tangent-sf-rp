@@ -116,8 +116,19 @@ test('Omnicortex Skills: 100% Parity for all 93 Canonical Skills', async () => {
 
 test('BASTION Service: System Prompt Adheres to Skill Tier Action Economy (NO AP)', () => {
   const bastionServiceCode = fs.readFileSync(bastionServicePath, 'utf8');
-  assert(bastionServiceCode.includes('Skill Tier Action Economy (NO Action Points / AP)'), 'BASTION prompt must enforce Skill Tier Action Economy');
-  assert(bastionServiceCode.includes('DEFENDER WINS ALL TIES'), 'BASTION prompt must enforce DEFENDER WINS ALL TIES');
+  const canonicalAxiomsCode = fs.readFileSync(
+    path.join(projectRoot, 'src/constants/tangentCanonicalAxioms.ts'),
+    'utf8'
+  );
+  assert(
+    bastionServiceCode.includes('TANGENT_AXIOMS_FULL') &&
+      canonicalAxiomsCode.includes('Skill Tier Action Economy (NO Action Points / AP)'),
+    'BASTION prompt must enforce Skill Tier Action Economy'
+  );
+  assert(
+    canonicalAxiomsCode.includes('DEFENDER WINS ALL TIES'),
+    'BASTION prompt must enforce DEFENDER WINS ALL TIES'
+  );
   assert(!bastionServiceCode.includes('3 AP + 1 Reaction'), 'BASTION prompt must NOT contain legacy 3 AP action economy');
 });
 

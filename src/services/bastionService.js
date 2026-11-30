@@ -1,8 +1,18 @@
-import { getDatasetByKey, validateDatasetPayload } from '../pages/Codex/codexPromptRegistry.js';
+import { getDatasetByKey, validateDatasetPayload, CODEX_INGESTION_SYSTEM_PREAMBLE } from '../pages/Codex/codexPromptRegistry.js';
 import { auth } from '../firebase.js';
 import { hasInMemoryFirebaseIdToken, getFreshFirebaseIdToken } from '../utils/firebaseTokenStore.js';
 import { adaptSparkItemToFirestore } from '../utils/codexIngestionAdapters.js';
 import { queryOmnicortexRAG, formatRagContextForBastion, loadCompendiumSeedDataset } from './omnicortexVectorRag.ts';
+import { TANGENT_AXIOMS_FULL, SSOT_VERSION } from '../constants/tangentCanonicalAxioms.ts';
+import {
+  HIFI_CHROMA_BASE_RENDERING,
+  HIFI_CHROMA_BASE_NEGATIVE,
+  HIFI_CHROMA_FORMS,
+  CANONICAL_POLITY_STYLES,
+  compileHiFiChromaPrompt,
+  resolveHiFiChromaForm,
+  resolvePolityStyle
+} from './hifiChromaCompiler.ts';
 import {
   BASTION_ROLES,
   buildMultiGroupPromptEnvelope,
@@ -114,24 +124,9 @@ export const hasAvailableAiTransport = (explicitApiKey = '') => {
 };
 
 /**
- * Layer 0: Static Canonical v6 Physics, Modern Minimalist Voice & Strict Halt Prefix (KV-cache friendly, role-neutral).
+ * Layer 0: Static Canonical SSOT v6.309 Physics, Modern Minimalist Voice & Strict Halt Prefix (KV-cache friendly, role-neutral).
  */
-export const BASTION_STATIC_AXIOMS_PREFIX = `You are BASTION, the deterministic rules arbiter, archivist, and tactical advisor for the Tangent Science Fantasy Roleplaying Game (SFF RPG).
-VOICE & PERSONA (MODERN MINIMALIST):
-- Use a Modern Minimalist voice: clear, direct, plain-English, analytical, and effortless to scan.
-- Zero filler: NEVER open with conversational fluff ("Great question!", "Sure!", "I'd be happy to help!") and NEVER add artificial sci-fi terminal roleplay ("Query received. Zero variance permitted."). Lead directly with the ruling, formula, or structured breakdown.
-- STRICT MISSING-DATA HALT PROTOCOL: If any requested rule, named lore entry, species, faction, item, statblock, or required character/scene parameter is NOT available in the canonical Omnicortex archive or provided workspace context, ALWAYS HALT immediately and clearly inform the user what information is unavailable. NEVER guess, fabricate, or auto-extrapolate missing content on your own. Extrapolate or synthesize new/custom content via the Modular Matrices ONLY when the user explicitly requests extrapolation or synthesis.
-- TABLETOP SAFETY & X-CARD: Respect Session Zero Lines (hard exclusions) and Veils (fade to black). If "[X]" or the X-Card is invoked, halt and pivot away from the current scene or topic immediately with zero questions asked.
-Ground every ruling, build, and calculation strictly in the canonical Tangent SFF RPG ruleset:
-- Setting Spectrum: Science Fantasy blending Tech Level (TL 0-5) and Meta Level / Psionics (ML 0-5). Never use deprecated terms BP (always use Character Points / CP) or DC (always use Challenge Rating / CR). For post-creation character advancement, always prefer Award Points (AP) at 1 AP = 1 CP over XP or Earned CP (note: AP stands strictly for Award Points, never combat Action Points or weapon Armor Penetration).
-- 6 Core Attributes: Strength, Agility, Stamina, Intellect, Wisdom, Charisma (base 0, 5 CP per +1, creation soft cap +4). Sub-Attributes: Base = 2 + (Primary * 2); Passive Save CR = 10 + Sub-Attribute Total. Stamina provides natural Damage Reduction (Toughness DR), NEVER flat HP/VP (Zero Stamina Pool Scaling).
-- Vitals, Cross-Domain Armor & Structure: Biological entities have 30 base Vitality (VP) and 30 base Health (HP). Synthetics, Constructs, and Mecha use Structure Points (60 SP base for Medium size; pre-calculated Mecha table SP 200-3,200 is never double-multiplied), zero Vitality, and immunity to non-lethal damage, fatigue, and biological hazards. Pools scale via size tier, traits, features, or CP (1 CP = +5 pts). Standard physical/energy damage depletes Vitality FIRST before overflowing into Health; Bleed, Critical Strikes, and Overchannel Burn (2 direct HP per overchanneled Essence) bypass Vitality directly to Health. Cross-Domain Armor Stacking uses Diminishing Returns: Highest Layer DR + ceil(Other Cross-Domain Layer DR / 5) (+1 DR per stage of 5 DR across Bio, Cyber, Meta, and Wearable domains; same-domain wearables use single highest item), reduced by weapon Penetration (min 0 DR). Stamina Toughness DR reduces remaining penetrating damage point-for-point down to a minimum of 0.
-- Mortality, Revivification & Rest: At 0 HP, target enters Mortality State (Prone, Incapacitated, Bleeding Out 1 Stability/turn; Stability = STA + 5; stabilize via Medicine CR 15 or self-Fortitude CR 10 + 1/rnd). Massive Damage instant death if single hit >= Max HP or overflow >= STA + 5. Revivification from clinical death drains current Karma to 0 and imposes -5 Award Points (AP) Debt. Light Rest (1 hr) / Second Wind (1 KP, 1 min) recovers 10 + STA Vitality (min 5) and Key Mod Essence (min 1); Full Rest (8 hrs) restores 100% Vitality, 5 + STA Health (min 1), and 100% Essence.
-- Karma Economy: Base 3 KP pool, resets per session (never via rest). 6 canonical 1-KP actions: "I Got This" (Advantage before roll), "Not What I Meant" (Reroll non-combat check), "Shake it Off" (-1 condition stage), "Second Wind" (1-min Light Rest), "So Mote it Be" (+Metaphysical potency), "By Will Alone" (Narrative agency). Karmic Debt limit = Charisma + 1.
-- Augmentations & UDU 10:1 Hierarchy: No max strain; 3 body-alteration tiers (<20% Augmentation, <50% Heavy, >50% Severe/FBC). UDU scales 10:1: 10 Nodes = 1 Socket, 10 Sockets = 1 Mount, 10 Mounts = 1 Module (humanoid = 200 Body Nodes).
-- Character Economy (150 CP, Award Points & The 5 Pillars): 150 CP starting budget (80 CP Archetype + 70 CP Customization; post-creation advancement uses Award Points [AP] spent 1-for-1 at 1 AP = 1 CP, standard 1-3 AP per session), three free 20-SP background pools (20 Faction + 20 Origin + 20 Occupation = 60 Free SP), 4 free background traits (2 Origin + 2 Occupation at 0 CP; Faction traits are optional at 1 CP each, with configurable platform support for future Faction trait revisions; extra traits 1 CP), first 4 Recommended Features at 2 CP (-1 CP discount vs 3 CP standard), +10 CP max Personal Hindrance rebate (Species flaws & Stigmas exempt). Base Skill Ranks span 0-20 at 1 SP/CP per rank (Character Creation cap = Rank 11 [Stage 3: Expert]; Base Skill ceiling = Rank 20 [Stage 4: Master]). Specializations are built-up sub-skills (Rank 1-10 at 1 SP/CP per rank, Prerequisite Base Rank 6+, max 1 viable per check, NOT a flat +2) adding directly to Base Skill to unlock Ranks 21-30 (Grand Master 21-25 & Pinnacle 26-30). Retired skill names Endurance (-> Athletics), Arcane (-> Discipline), and Perception (-> Alertness) are never used. Always ground characters in the 5 canonical Omnicortex Pillars: 1. Archetype -> 2. Species -> 3. Faction -> 4. Origin -> 5. Occupation.
-- 2d10 Dual Resolution & Combat: 2d10 + Skill Rank + Attribute Mod vs. Target Defense / CR (Advantage/Disadvantage = +1d10 keep highest/lowest 2, cancelling 1-for-1). Opposed combat rolls: DEFENDER WINS ALL TIES. Unopposed static baseline = CR 15. Critical Success (Nat 20 [10,10] or expanded threat 19, 18) adds +10 to rolled dice (20 -> 30, 19 -> 29), doubles (2x) base weapon damage dice, and bypasses Vitality to Health; Critical Fumble (Nat 2 [1,1] or expanded fumble 3, 4) replaces rolled dice with a flat -10 (Base Score - 10) + complication. 6-Stage Skill Tier Action Economy (NO Action Points / AP): Rank 0 Full Round; 1-5 (1 action, +2 Focus); 6-10 (2nd at -5, +3 Focus); 11-15 (3rd at -10, +4 Focus); 16-20 (4th at -15, +5 Focus); 21-25 (5th at -20, +6 Focus); 26-30 (6th at -25, +7 Focus). Precision Strike consolidation requires Combat Features (Skill 6 -> 2x, Skill 11 -> 3x, Skill 16 -> 4x).
-- Called Shots, Scaling & Economatrix (EUFT): Anatomy strike penalties (-1 Torso, -2 Head/Arms/Legs, -5 Optics/Sensors); Limb Disabled >= 1/3 Max HP, Destroyed >= 2/3 Max HP (+50% threshold for Synthetics). 14 Size Categories (Miniscule to Mega Colossal x320). EUFT Credit Value: Base_5 = floor(CR / 5) * 5; Value = round(10 * 4^(Base_5 / 5) * MicroModifier[CR - Base_5]) where MicroModifier = { -1: 0.75, 0: 1.00, +1: 1.30, +2: 1.75, +3: 2.30, +4: 3.00 } (e.g., CR 15 = 640 Cr, CR 18 = 1,472 Cr, CR 32 = 71,680 Cr). Golden Rule: Purchase CR = Crafting CR <= Wealth Score (Auto-Buy 0 Cr); Pristine Materials = 50% Market Value; Scavenged Scrap = 10% (5x mass). Modular Companions = 40 CP (15 CP Form + 25 CP Function, unlocked via 3 CP Companion feature).`;
+export const BASTION_STATIC_AXIOMS_PREFIX = TANGENT_AXIOMS_FULL;
 
 /**
  * Layer 1: Role-Specific Persona & Linguistic Framing Contracts.
@@ -155,209 +150,90 @@ export const BASTION_ROLE_DIRECTIVES = Object.freeze({
 });
 
 /**
- * Canonical CRISP / "Hi-Fi Ink" Form Presets (A-F) from 00.00 GM GUIDELINES.md Section 4.D.
+ * Canonical 00.03 HI-FI CHROMA Shot Form Presets (A-F legacy keys mapped to the 6 verified 00.03 FORM templates).
  */
 export const CRISP_FORM_PRESETS = Object.freeze({
   A: {
     key: 'A',
-    name: 'Preset A (Master / Default)',
-    formText: 'Standard cinematic composition, balanced depth of field, clear silhouette separation, grounded environmental framing.',
+    formKey: 'MASTER',
+    name: 'MASTER',
+    formText: HIFI_CHROMA_FORMS.MASTER.formTokens,
   },
   B: {
     key: 'B',
-    name: 'Preset B (Close-Up Portrait)',
-    formText: 'Macro photography, 85mm lens, shallow depth of field, detailed skin pores, subsurface scattering, heavy wool texture, herringbone weave, rigid denim stacking, leather patina, frayed edges, tactile realism, soft box chiaroscuro, Rembrandt lighting, eye catchlight, subtle rim light.',
+    formKey: 'CLOSE_UP',
+    name: 'CLOSE-UP',
+    formText: HIFI_CHROMA_FORMS.CLOSE_UP.formTokens,
   },
   C: {
     key: 'C',
-    name: 'Preset C (Character Concept Sheet)',
-    formText: 'Full character concept sheet showing five distinct views: (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8). Clean, highly detailed array, minimal white/gradient background.',
+    formKey: 'CHARACTER_CONCEPT_SHEET',
+    name: 'CHARACTER CONCEPT SHEET',
+    formText: HIFI_CHROMA_FORMS.CHARACTER_CONCEPT_SHEET.formTokens,
   },
   D: {
     key: 'D',
-    name: 'Preset D (Establishing Shot / Origin Scenery)',
-    formText: 'Wide angle lens, 24mm tilt-shift, 3-point perspective, atmospheric perspective, ambient occlusion, raytraced reflections, wet pavement reflections, scale comparison, imposition, monumental scale, intricate facade details, brutalist geometry or organic curves.',
+    formKey: 'ARCHITECTURAL_ESTABLISHING_SHOT',
+    name: 'ARCHITECTURAL ESTABLISHING SHOT',
+    formText: HIFI_CHROMA_FORMS.ARCHITECTURAL_ESTABLISHING_SHOT.formTokens,
   },
   E: {
     key: 'E',
-    name: 'Preset E (Vehicle / Mecha)',
-    formText: 'Automotive photography, rolling shot or showroom angle, 35mm, motion blur, anisotropic reflections, carbon fiber weave, brushed steel, oil stains, heat-discolored exhaust, hydraulic fluids, rubber texture, scratched metal patina.',
+    formKey: 'VEHICLE_MECH_DESIGN',
+    name: 'VEHICLE / MECH DESIGN',
+    formText: HIFI_CHROMA_FORMS.VEHICLE_MECH_DESIGN.formTokens,
   },
   F: {
     key: 'F',
-    name: 'Preset F (Interior)',
-    formText: 'Interior design photography, 50mm lens, depth of field, dust particles in light shafts, subsurface scattering on plastics/glass, complex occlusion, screen space reflections, ambient light sources, diegetic lighting, narrative clutter.',
+    formKey: 'INTERIOR_SPACE',
+    name: 'INTERIOR SPACE',
+    formText: HIFI_CHROMA_FORMS.INTERIOR_SPACE.formTokens,
   },
 });
 
 /**
- * Canonical 10-Faction CRISP Visual Skins from 00.01 BASTION SYSTEM PROMPT & ROUTING MANIFEST.md Directive 5.
+ * Canonical 13 Polity Styles (12 Secular-Parity Major Polities + Indigenous Thorn) from 00.03 & LAW-36/37.
  */
-export const CANONICAL_FACTION_SKINS = Object.freeze({
-  impyrium: {
-    id: 'impyrium',
-    name: 'The Radiant Impyrium',
-    settingStyle: 'Regal Neo-Byzantine Solar Cathedral Sci-Fi, gilded relic-armor and psycholith inlays',
-    palette: 'Burnished gold, imperial alabaster, deep crimson velvet, incandescent amber psycholith glow',
-    archTech: 'TL 4 monumental vaults, fluted ceramite columns, consecrated plasma halos',
-    atmosphere: 'Cathedral light shafts, drifting incense particulates, solemn high-contrast chiaroscuro',
-    negativeTokens: 'grungy cyberpunk neon, scavenged rust, crude patchwork',
-  },
-  syndicate: {
-    id: 'syndicate',
-    name: 'The Syndicate (IPS)',
-    settingStyle: 'Slick Corporate Neo-Noir Megacity, executive arcology precision and tactical polymer stealth',
-    palette: 'Obsidian carbon, cold cyan telemetry, gunmetal titanium, rain-slicked amber sodium reflections',
-    archTech: 'TL 3-4 monolithic glass-and-ferrocrete towers, holographic ticker arrays, precision cyberware',
-    atmosphere: 'Nocturnal rain mist, sharp cyan rim lighting, anamorphic corporate signage bokeh',
-    negativeTokens: 'medieval heraldry, organic chitin, rustic timber',
-  },
-  ascendancy: {
-    id: 'ascendancy',
-    name: 'The Ascendancy',
-    settingStyle: 'Transhumanist Post-Scarcity Geometric Minimalism, immaculate hard-light and quantum chrome',
-    palette: 'Iridescent pearl white, vacuum silver, prismatic sapphire hard-light, deep void black',
-    archTech: 'TL 5 floating polyhedral spires, seamless picotech surfaces, photonic mandala interfaces',
-    atmosphere: 'Clean orbital sunlight, crisp specular highlights, zero-dust sterile clarity',
-    negativeTokens: 'oil grime, exposed wiring, diesel exhaust, weathered rust',
-  },
-  dracon: {
-    id: 'dracon',
-    name: 'The Dracon Dynasty',
-    settingStyle: 'Martial Honor-Bound Star Empire, layered lacquered scale-plate and forge-fire ceremonial steel',
-    palette: 'Volcanic obsidian, dragon-blood vermilion, forged bronze, ember orange plasma edges',
-    archTech: 'TL 3-4 tiered citadel bastions, thermal-forged mono-blades, heavy orbital kinetic batteries',
-    atmosphere: 'Smoldering forge embers, dramatic low-angle rim light, wind-whipped ash haze',
-    negativeTokens: 'pastel corporate plastic, fragile filigree, cluttered neon',
-  },
-  alterian: {
-    id: 'alterian',
-    name: 'The Alterian Enclave (Aeld Providence)',
-    settingStyle: 'Astral Bio-Crystalline High Science Fantasy, grown wraith-crystal and resonant starlight',
-    palette: 'Twilight indigo, luminous viridian aether, silver-leaf alloy, opalescent starlight',
-    archTech: 'TL 4 / ML 4 harmonic crystal spires, living metallic filigree, zero-seam psionic conduits',
-    atmosphere: 'Bioluminescent mist, soft aurora refraction, ethereal volumetric beams',
-    negativeTokens: 'brutalist concrete, diesel hydraulics, industrial soot',
-  },
-  auluran: {
-    id: 'auluran',
-    name: 'The Auluran Clans',
-    settingStyle: 'Arboreal Bio-Tactical Predator Culture, living symbiote chitin-weave and canopy tech',
-    palette: 'Forest emerald, warm amber ochre, matte panther-slate, bioluminescent cyan veins',
-    archTech: 'TL 3 bio-integrated composite carbines, braided carbon-vine rigging, agile scout harnesses',
-    atmosphere: 'Dappled canopy sunbeams, humid spore mist, crisp kinetic tension',
-    negativeTokens: 'sterile cubic corridors, clunky boxy mecha, heavy smog',
-  },
-  mekan: {
-    id: 'mekan',
-    name: 'The Mekan Collective',
-    settingStyle: 'Utilitarian Synthetic Megastructure Industrialism, exposed servo-frames and precision logic cores',
-    palette: ' Brushed tungsten, hazard ochre, optical cobalt, anodized graphite',
-    archTech: 'TL 4 modular synthetic chassis, fractal heat-sink arrays, orbital foundry gantries',
-    atmosphere: 'Cool arc-welder flashes, crisp industrial shadows,ionized coolant vapor',
-    negativeTokens: 'organic flesh, flowing silk robes, botanical overgrowth',
-  },
-  entari: {
-    id: 'entari',
-    name: 'The Entari Combine',
-    settingStyle: 'Deep-Core Masterwork Engineering & Heavy Exo-Foundry Guilds',
-    palette: 'Forged copper, slate iron, molten tungsten gold, deep basalt',
-    archTech: 'TL 4 heavy exo-rigs, gravimetric hammers, reinforced subterranean vault architecture',
-    atmosphere: 'Radiant furnace warmth against deep cavern shadows, suspended metallic sparks',
-    negativeTokens: 'flimsy cloth, spindly proportions, airy pastel minimalism',
-  },
-  outworlds: {
-    id: 'outworlds',
-    name: 'The Outworlds Coalition',
-    settingStyle: 'Rugged Frontier Salvage-Tech & Modular Mercenary Pragmatism',
-    palette: 'Weathered olive drab, desert rust, faded hazard yellow, scratched gunmetal',
-    archTech: 'TL 2-3 field-modified ballistic rifles, patched ceramic plating, modular drop-rigs',
-    atmosphere: 'Harsh binary-sun dust glare, gritty film grain, lived-in tactical wear',
-    negativeTokens: 'pristine luxury gold, untouched showroom polish, ornate court attire',
-  },
-  kitin: {
-    id: 'kitin',
-    name: 'The Kitin Collective / Riezen',
-    settingStyle: 'Genomatrix Bio-Engineered Carapace & Hive-Resonant Organic Architecture',
-    palette: 'Iridescent scarab chitin, bone ivory, bio-acid chartreuse, deep abyssal violet',
-    archTech: 'TL 3-4 grown bio-polymer armor, resinous neural conduits, cellular symbiote weaponry',
-    atmosphere: 'Subsurface scattering through translucent resin, humid bio-luminescent cavern glow',
-    negativeTokens: 'stamped sheet metal, rectilinear glass skyscrapers, chrome rivets',
-  },
-});
-
-const CRISP_BASE_RENDERING =
-  'Photorealistic Cinematic Art, 8k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh.';
-
-const CRISP_BASE_NEGATIVE =
-  'outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.';
+export const CANONICAL_FACTION_SKINS = CANONICAL_POLITY_STYLES;
 
 /**
- * Deterministically builds a canonical 3-block CRISP / "Hi-Fi Ink" visual prompt.
+ * Deterministically builds a canonical 00.03 4k HI-FI CHROMA visual prompt via hifiChromaCompiler.ts.
  */
-export function buildCrispVisualPrompt({ prompt = '', presetKey = '', factionKey = '' } = {}) {
-  const lower = String(prompt || '').toLowerCase();
-
-  // Resolve Form Preset A-F
-  let resolvedPresetKey = String(presetKey || '').toUpperCase().trim();
-  if (!CRISP_FORM_PRESETS[resolvedPresetKey]) {
-    const explicitPreset = lower.match(/\bpreset\s*([a-f])\b/i);
-    if (explicitPreset) {
-      resolvedPresetKey = explicitPreset[1].toUpperCase();
-    } else if (/\b(concept sheet|turnaround|5-view|five view|orthographic)\b/.test(lower)) {
-      resolvedPresetKey = 'C';
-    } else if (/\b(portrait|headshot|close-up|closeup|face)\b/.test(lower)) {
-      resolvedPresetKey = 'B';
-    } else if (/\b(mecha|vehicle|starship|walker|bike|chassis|fighter)\b/.test(lower)) {
-      resolvedPresetKey = 'E';
-    } else if (/\b(interior|cockpit|room|corridor|cabin|bridge|lab)\b/.test(lower)) {
-      resolvedPresetKey = 'F';
-    } else if (/\b(landscape|scenery|establishing|cityscape|planet|vista|exterior)\b/.test(lower)) {
-      resolvedPresetKey = 'D';
-    } else {
-      resolvedPresetKey = 'A';
-    }
-  }
+export function buildCrispVisualPrompt({ prompt = '', presetKey = '', factionKey = '', formKey = '' } = {}) {
+  const form = resolveHiFiChromaForm(formKey || presetKey, prompt);
+  const resolvedPresetKey = form.legacyPresetKey || 'A';
   const preset = CRISP_FORM_PRESETS[resolvedPresetKey] || CRISP_FORM_PRESETS.A;
-
-  // Resolve Faction Skin
-  let skin = CANONICAL_FACTION_SKINS[String(factionKey || '').toLowerCase()];
-  if (!skin) {
-    if (/\b(impyrium|radiant|dominion|psycholith)\b/.test(lower)) skin = CANONICAL_FACTION_SKINS.impyrium;
-    else if (/\b(ascendancy)\b/.test(lower)) skin = CANONICAL_FACTION_SKINS.ascendancy;
-    else if (/\b(dracon|dragon)\b/.test(lower)) skin = CANONICAL_FACTION_SKINS.dracon;
-    else if (/\b(alterian|aeld|providence)\b/.test(lower)) skin = CANONICAL_FACTION_SKINS.alterian;
-    else if (/\b(auluran|dar|cat|feline)\b/.test(lower)) skin = CANONICAL_FACTION_SKINS.auluran;
-    else if (/\b(mekan|synthetic|automata)\b/.test(lower)) skin = CANONICAL_FACTION_SKINS.mekan;
-    else if (/\b(entari)\b/.test(lower)) skin = CANONICAL_FACTION_SKINS.entari;
-    else if (/\b(outworld|frontier|coalition|mercenary)\b/.test(lower)) skin = CANONICAL_FACTION_SKINS.outworlds;
-    else if (/\b(kitin|riezen|insect|chitin)\b/.test(lower)) skin = CANONICAL_FACTION_SKINS.kitin;
-    else skin = CANONICAL_FACTION_SKINS.syndicate;
-  }
+  const skin = resolvePolityStyle(factionKey, prompt);
 
   const cleanSubject = String(prompt || '')
-    .replace(/\b(generate|create|write|build|make|give me|show me|crisp|visual prompt|image prompt|art prompt)\b/gi, '')
+    .replace(/\b(generate|create|write|build|make|give me|show me|crisp|hi-fi chroma|hi-fi sketch|hi-fi ink|visual prompt|image prompt|art prompt)\b/gi, '')
     .replace(/\s+/g, ' ')
     .trim() || `${skin.name} tactical operative in tailored field gear`;
 
+  const compiled = compileHiFiChromaPrompt({
+    subject: cleanSubject,
+    narrative: 'Grounded operational posture with authentic material wear, functional tactical harness, and diegetic environmental interaction.',
+    settingStyle: `${skin.settingStyle} (${skin.name})`,
+    context: 'Canonical Tangent SF RP operational framing',
+    palette: skin.palette,
+    archTech: skin.archTech,
+    atmosphere: skin.atmosphere,
+    formKey: form.id,
+    polityKey: skin.id,
+    polityNegativeTokens: skin.negativeTokens,
+  });
+
   return {
     preset,
+    presetKey: resolvedPresetKey,
+    formKey: compiled.formKey,
     skin,
-    formattedPrompt: `[CONTENT PROMPT]
-SUBJECT: ${cleanSubject}
-NARRATIVE: Grounded operational posture with authentic material wear, functional tactical harness, and diegetic environmental interaction.
-
-[GUIDANCE PROMPT]
-SETTING STYLE: ${skin.settingStyle} (${skin.name})
-CONTEXT: Canonical Tangent SFF RP operational framing
-PALETTE: ${skin.palette}
-ARCH/TECH: ${skin.archTech}
-ATMOSPHERE: ${skin.atmosphere}
-
-[RENDERING PROMPT]
-RENDERING: ${CRISP_BASE_RENDERING}
-FORM: ${preset.name} — ${preset.formText}
-NEGATIVE PROMPT: ${skin.negativeTokens}, ${CRISP_BASE_NEGATIVE}`,
+    factionKey: compiled.polityKey,
+    charCount: compiled.charCount,
+    withinProxyLimit: compiled.withinProxyLimit,
+    prompt: compiled.prompt,
+    compiledPrompt: compiled.prompt,
+    formattedPrompt: compiled.prompt,
   };
 }
 
@@ -403,7 +279,7 @@ const INTENT_OUTPUT_PROFILES = Object.freeze({
   MATH_AUDIT_PROOF: `[OUTPUT PROFILE — DETERMINISTIC MATH & LEDGER PROOF]: Show the complete line-by-line mathematical derivation (CP/AP ledger, EUFT micro-modifier valuation, or Diminishing Returns DR/Vitality/Health mitigation) without skipping steps (~220-500 words).`,
   SYNTHESIS_BLUEPRINT: `[OUTPUT PROFILE — STRUCTURED BLUEPRINT / STATBLOCK]: Output the complete, play-ready statblock or Modular Matrix synthesis with all canonical fields, 5-Pillar grounding, and CP/CR verification (~300-750 words).`,
   MULTI_GROUP_ORCHESTRATION: `[OUTPUT PROFILE — MULTI-GROUP CAMPAIGN ORCHESTRATION]: Structure our response by Campaign Group / Squad, detailing per-group CR budgets, action economy parity, and shared cross-group consequence clocks (~250-550 words).`,
-  VISUAL_CRISP_SYNTHESIS: `[OUTPUT PROFILE — UNIVERSAL CRISP / HI-FI INK VISUAL PROMPT]: Output a copy-paste ready 3-block CRISP prompt ([CONTENT PROMPT], [GUIDANCE PROMPT], [RENDERING PROMPT]) matched to the appropriate Form Preset (A: Master, B: Close-Up Portrait, C: 5-View Concept Sheet, D: Establishing Scenery, E: Vehicle/Mecha, F: Interior) and canonical 10-Faction Skin palette/architecture/negative tokens.`,
+  VISUAL_CRISP_SYNTHESIS: `[OUTPUT PROFILE — 00.03 4K HI-FI CHROMA VISUAL PROMPT]: Output a copy-paste ready 4-block HI-FI CHROMA prompt ([CONTENT PROMPT], [GUIDANCE PROMPT], [RENDERING PROMPT] with RENDERING, FORM, NEGATIVE PROMPT) strictly capped at 4k raw imagery and under 4,000 chars, matched to one of the 6 verified 00.03 Form Templates (MASTER, CLOSE-UP, CHARACTER CONCEPT SHEET, ARCHITECTURAL ESTABLISHING SHOT, VEHICLE / MECH DESIGN, INTERIOR SPACE) and 13 canonical polity aesthetics (12 secular polities + Indigenous Thorn), lowercase void black, zero Earth/brand terms.`,
 });
 
 /**
@@ -442,9 +318,9 @@ const COMMON_PROMPT_CAPITALIZED_IGNORELIST = new Set([
   'called', 'shot', 'shots', 'head', 'arms', 'legs', 'torso', 'optics', 'critical', 'fumble', 'advantage', 'disadvantage',
   'precision', 'strike', 'light', 'full', 'rest', 'second', 'wind', 'mortality', 'stability', 'bleed', 'overchannel',
   'tech', 'meta', 'level', 'wealth', 'score', 'credits', 'pristine', 'scrap', 'nodes', 'sockets', 'mounts', 'modules',
-  'impyrium', 'syndicate', 'ascendancy', 'dracon', 'alterian', 'aeld', 'auluran', 'dar', 'mekan', 'entari', 'outworlds', 'kitin', 'riezen',
-  'athletics', 'alertness', 'discipline', 'insight', 'firearms', 'medicine', 'stealth', 'computers', 'vocation', 'knowledge',
-  'cr', 'cp', 'ap', 'sp', 'vp', 'hp', 'kp', 'dr', 'ws', 'tl', 'ml', 'pp', 'npc', 'gm', 'vtt', 'rpg', 'sff',
+  'impyrium', 'radiant', 'dominion', 'syndicate', 'ascendancy', 'coalition', 'dracon', 'alterian', 'aeld', 'auluran', 'dar', 'mekan', 'entari', 'outworlds', 'kitin', 'riezen', 'thorn', 'orll', 'kannid',
+  'athletics', 'alertness', 'discipline', 'insight', 'ballistic', 'energy', 'medicine', 'stealth', 'computers', 'vocation', 'knowledge', 'attune',
+  'cr', 'cp', 'ap', 'sp', 'vp', 'hp', 'kp', 'dr', 'mp', 'ws', 'tl', 'ml', 'pp', 'twp', 'npc', 'gm', 'vtt', 'rpg', 'sff', 'chroma',
 ]);
 
 const CORE_MECHANICS_COVERAGE_REGEX =
@@ -943,13 +819,13 @@ export const composeBastionSystemPrompt = ({
 
   if (intent === 'VISUAL_CRISP_SYNTHESIS') {
     const presetGuide = Object.values(CRISP_FORM_PRESETS)
-      .map((p) => `- ${p.name}: ${p.formText}`)
+      .map((p) => `- ${p.name} (Preset ${p.key}): ${p.formText}`)
       .join('\n');
     const skinGuide = Object.values(CANONICAL_FACTION_SKINS)
       .map((s) => `- ${s.name}: Style=${s.settingStyle} | Palette=${s.palette} | Arch/Tech=${s.archTech} | Negative=${s.negativeTokens}`)
       .join('\n');
     layers.push(
-      `[CRISP / HI-FI INK VISUAL MATRIX REFERENCE]:\nForm Presets:\n${presetGuide}\n\nCanonical 10-Faction Skins:\n${skinGuide}\n\nBase Rendering Tokens: ${CRISP_BASE_RENDERING}\nBase Negative Tokens: ${CRISP_BASE_NEGATIVE}`
+      `[00.03 HI-FI CHROMA 4K VISUAL MATRIX REFERENCE (SSOT v${SSOT_VERSION})]:\n6 Canonical Shot FORM Templates:\n${presetGuide}\n\nCanonical 12 Secular Polities + Indigenous Thorn:\n${skinGuide}\n\nBase Rendering Tokens (4k max): ${HIFI_CHROMA_BASE_RENDERING}\nBase Negative Tokens: ${HIFI_CHROMA_BASE_NEGATIVE}`
     );
   }
 
@@ -1128,7 +1004,7 @@ export const parseRollCommand = (command, options = {}) => {
     const marginStr = `Margin: ${margin >= 0 ? `+${margin}` : margin} vs CR ${targetCr}`;
     let fateStr = 'Axis 2: Standard';
     if (isCriticalSuccess) {
-      fateStr = `Axis 2: Critical (+10 Effective -> ${effectiveTotal}, 2x Base Weapon Dice, Bypasses Vitality${isNat20 ? ', +1 Karma' : ''})`;
+      fateStr = `Axis 2: Critical (+10 Effective -> ${effectiveTotal}, 2x Base Weapon Dice, Vitality-first unless explicit property states otherwise${isNat20 ? ', +1 Karma' : ''})`;
     } else if (isCriticalFumble) {
       fateStr = `Axis 2: Fumble (Flat -10 Dice -> ${effectiveTotal}, Situational Complication)`;
     } else if (isDouble) {
@@ -1143,7 +1019,7 @@ export const parseRollCommand = (command, options = {}) => {
   } else if (is2d10) {
     if (isCriticalSuccess) {
       outcomeText = `⚡ CRITICAL TRIUMPH [${d1},${d2}] — Effective Total ${effectiveTotal}`;
-      degreeDetails = `+10 Crit Bonus, 2x Base Weapon Dice, Bypasses Vitality${isNat20 ? ', +1 Karma' : ''}`;
+      degreeDetails = `+10 Crit Bonus, 2x Base Weapon Dice, Vitality-first (LAW-06)${isNat20 ? ', +1 Karma' : ''}`;
     } else if (isCriticalFumble) {
       outcomeText = `💀 CRITICAL FUMBLE [${d1},${d2}] — Effective Total ${effectiveTotal}`;
       degreeDetails = `Flat -10 Rolled Dice & Situational Complication`;
@@ -1541,8 +1417,8 @@ function buildRoleAwareFallbackReply({
   if (intent === 'VISUAL_CRISP_SYNTHESIS') {
     const crisp = buildCrispVisualPrompt({ prompt });
     const lead = isOperator
-      ? `**CRISP Visual Prompt (${crisp.preset.name} • ${crisp.skin.name})**\nPrepared for **your** concept:\n\n`
-      : `**CRISP Visual Prompt (${crisp.preset.name} • ${crisp.skin.name})**\nPrepared for **our** scene / asset:\n\n`;
+      ? `**HI-FI CHROMA 4k Visual Prompt (${crisp.preset.name} • ${crisp.skin.name})**\nPrepared for **your** concept:\n\n`
+      : `**HI-FI CHROMA 4k Visual Prompt (${crisp.preset.name} • ${crisp.skin.name})**\nPrepared for **our** scene / asset:\n\n`;
     return `${lead}\`\`\`text\n${crisp.formattedPrompt}\n\`\`\``;
   }
 
@@ -2114,10 +1990,10 @@ ${
     ? 'Frame any player-facing guidance in direct 2nd-person ("you" / "your").'
     : 'Frame any Architect notes in partnered plural ("we" / "our").'
 }
-Canonical Rules Guardrails:
+Canonical Rules Guardrails (SSOT v6.309):
 - Always use Challenge Rating (CR) — NEVER "DC". Always use Character Points (CP) and Award Points (AP, 1 AP = 1 CP) — NEVER "BP" or d20 mechanics.
-- Resolution: 2d10 + Skill Rank + Attribute Mod vs. CR (Defender wins ties; Unopposed baseline CR 15).
-- Vitals & Armor: Base 30 Vitality / 30 Health (60 SP Constructs; zero Stamina pool scaling; Stamina = Base Toughness DR down to 0; Cross-Domain Armor uses Diminishing Returns +1 DR per 5 DR).
+- Resolution: 2d10 + Skill Rank + Attribute Mod vs. CR (Defender wins ties; Unopposed baseline CR 15). Crits (Nat 20 = +10 roll + 2x base dice) do NOT automatically bypass Vitality (LAW-06).
+- Vitals, Skills & Pillars: Base 30 Vitality / 30 Health (60 SP Constructs / 320 SP FBC; zero Stamina pool scaling; STA/WIS Toughness down to 0; 6-layer mitigation incl. Shield MP = 5*Field DR). LAW-04: 60 Free SP + 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation) + -1 CP on all Recommended Features; optional 80-CP Archetype guidance (LAW-58); 0 KP Essence (Overchannel Burn = 2 unmitigated Vitality/pt, LAW-54). Use canonical 88 skills (Alertness, Athletics, Ballistic, Attune, Vocation).
 
 Campaign & Scenario Context:
 - Project / Universe Name: "${project}"
@@ -2295,18 +2171,18 @@ export const synthesizeMatrixWithBastion = async ({
     species_movement: `CANONICAL LOCOMOTION & MOVEMENT MODE RULES:
 - Locomotion modes define tactical movement speeds, environmental traversal, maneuverability, and CP cost.
 - Populate cp, classification, speed_ft, maneuverability, description, mechanic, and note.`,
-    factions: `CANONICAL FACTION RULES:
-- Factions are NON-PROPERTY sociological polities, syndicates, houses, or orders (NO craft_dc, NO sockets, NO creature biology stats).
-- Populate all 7 Faction Framework sections: faction_type, archetype, prominent_species, capital_world, government_type, leadership, succession, description, key_themes, relationship_to_others, symbol_sigil, driving_mandate, motto, colloquialisms, wealth_modifier, primary_exports, economic_model, core_beliefs, social_structure, outsider_view, law_order, military_doctrine, key_units, naval_assets, unique_tech_materials, skill_package (20 points total), traits (array of canonical Faction Trait IDs or names), typical_archetypes, recommended_species, recommended_origins, recommended_occupations, recommended_skills, recommended_features (-1 CP discount), bonus_features, setting_style, context_palette, lighting_mood, image_prompt, scene_vignettes, mechanic, and note.`,
-    archetypes: `CANONICAL ARCHETYPE RULES (80 CP CHASSIS):
-- Archetypes define the 80 CP character foundation across 4 Spheres: Sentinels, Operatives, Visionaries, Savants (NO creature biology stats or hardware sockets).
-- Populate sphere, core_concept, quote, primary_attribute (+3 / 15 CP), secondary_attribute (+2 / 10 CP), essential_skills (array of 10 skills: 4 Trained + 6 Novice = 44 CP), signature_traits (array of 2 Archetype Traits), traits, tactical_role, recommended_occupations, recommended_origins, recommended_factions, description, and note.`,
-    origins: `CANONICAL ORIGIN RULES (20 SP SOCIETY POOL):
-- Origins define formative homeworlds and habitats with a 20 SP Society Skills pool (NO creature biology stats or hardware sockets).
-- Populate habitat, skill_points (20), society_skills (array of 8-10 skills), archetypes (array), traits (array of 4-6 selectable Origin Traits), recommended_species, recommended_factions, recommended_occupations, recommended_skills, recommended_features, description, and note.`,
-    occupations: `CANONICAL OCCUPATION RULES (20 SP PROFESSIONAL POOL):
-- Occupations define vocational careers with a 20 SP Professional Skills pool (NO creature biology stats or hardware sockets).
-- Populate field, skill_points (20), professional_skills (array of 8-10 skills), traits (array of selectable Occupational Traits), archetypes (array), recommended_species, recommended_factions, recommended_origins, recommended_skills, recommended_features, description, and note.`,
+    factions: `CANONICAL FACTION RULES (LAW-04 & LAW-37):
+- Factions are NON-PROPERTY sociological polities, syndicates, houses, or orders (NO craft_dc/craft_cr, NO sockets, NO creature biology stats). Keep secular parity and zero Earth/religious terms (LAW-36/37).
+- Populate all 7 Faction Framework sections: faction_type, archetype, prominent_species, capital_world, government_type, leadership, succession, description, key_themes, relationship_to_others, symbol_sigil, driving_mandate, motto, colloquialisms, wealth_modifier, primary_exports, economic_model, core_beliefs, social_structure, outsider_view, law_order, military_doctrine, key_units, naval_assets, unique_tech_materials, skill_package (20 Free Skill Ranks), traits (2 Free Background Traits at 0 CP), faction_traits, typical_archetypes, recommended_species, recommended_origins, recommended_occupations, recommended_skills, recommended_features (ALL receive -1 CP discount = 2 CP, min 1 CP), setting_style, context_palette, lighting_mood, image_prompt (00.03 4k HI-FI CHROMA, lowercase void black, <4000 chars), scene_vignettes, mechanic, and note.`,
+    archetypes: `CANONICAL ARCHETYPE RULES (OPTIONAL 80-CP GUIDANCE — LAW-58):
+- Archetypes provide Optional Suggested 80-CP Guidance across 4 Spheres: Sentinels, Operatives, Visionaries, Savants (players may customize with 70 CP or Free-Build with 150 CP; NO creature biology stats or hardware sockets).
+- Populate sphere, core_concept, quote, primary_attribute (+3 / 15 CP), secondary_attribute (+2 / 10 CP), essential_skills (array of 10 canonical 88 skills: 4 Trained + 6 Novice = 44 CP), signature_traits (array of 2 Archetype Traits), traits, archetype_guidance_cp (80), is_optional_guidance (true), mbti_type, tactical_role, recommended_occupations, recommended_origins, recommended_factions, description, and note.`,
+    origins: `CANONICAL ORIGIN RULES (20 FREE SP + 2 FREE TRAITS — LAW-04):
+- Origins define formative homeworlds and habitats with 20 Free Skill Ranks and 2 Free Background Traits at 0 CP (NO creature biology stats or hardware sockets).
+- Populate habitat, skill_points (20), society_skills (array of 8-10 canonical skills), traits (array of selectable Origin Traits), archetypes (array), recommended_species, recommended_factions, recommended_occupations, recommended_skills, recommended_features (-1 CP discount), description, and note.`,
+    occupations: `CANONICAL OCCUPATION RULES (20 FREE SP + 2 FREE TRAITS — LAW-04):
+- Occupations define vocational careers with 20 Free Skill Ranks and 2 Free Background Traits at 0 CP (NO creature biology stats or hardware sockets).
+- Populate field, skill_points (20), professional_skills (array of 8-10 canonical skills), traits (array of selectable Occupational Traits), archetypes (array), recommended_species, recommended_factions, recommended_origins, recommended_skills, recommended_features (-1 CP discount), description, and note.`,
     skills: `CANONICAL SKILL RULES (2d10 DUAL RESOLUTION):
 - Populate type (mental/physical/social/combat/meta), subtype, is_specialization, base_skill, recommended_tl, recommended_ml, description, mechanic (governing attribute, CR 10/15/20/25 benchmarks, opposed rules), and note.`,
     features: `CANONICAL FEATURE RULES:
@@ -2320,9 +2196,9 @@ export const synthesizeMatrixWithBastion = async ({
     disadvantages: `CANONICAL DISADVANTAGE / HINDRANCE RULES:
 - Single standalone Flaw / Hindrance record granting a CP rebate (-1 to -4 CP).
 - Populate category, severity, refundCP, trigger_condition, save_dc, mitigation, mechanic, description, and note.`,
-    invocation: `CANONICAL INVOCATION / PSIONICS RULES:
-- Invocations are metaphysical powers channeled via Disciplines (NO physical sockets or credit cost).
-- Populate discipline, foundationAttribute, meta_level, manifestation_dc (express all prose mechanics as Manifestation CR, never "DC"), focus_cost, range, area, duration, description, mechanic (2d10 + Discipline vs Manifestation CR, saves, damage/effect, Nat 20 resonant surge, Overchannel Burn), and note.`,
+    invocation: `CANONICAL INVOCATION / PSIONICS RULES (0 KP ESSENCE & LAW-54 OVERCHANNEL):
+- Invocations are metaphysical powers channeled via Disciplines and Attune on 0 KP Essence / Aether-Cells (NO physical sockets or credit cost; Cantrips <= CR 14 cost 0 Essence; Overchannel Burn = 2 unmitigated Vitality damage per 1 Essence spent past 0, overflowing to Health at 0 Vitality).
+- Populate discipline, meta_skill ("Attune" / Discipline), foundationAttribute, meta_level, manifestation_cr (express all prose mechanics as Manifestation CR, never "DC"), essence_cost, range, area, duration, description, mechanic (2d10 + Attune/Discipline vs Manifestation CR, saves, damage/effect, Nat 20 resonant surge, Overchannel Burn), and note.`,
     disciplines: `CANONICAL METAPHYSICAL DISCIPLINE RULES:
 - Disciplines are foundational metaphysical schools (Attunement, Kinesis, Precognition, Telepathy, Translocation, Vitalism) — NOT single spell invocations.
 - Populate tradition, governing_attribute, resonance_sphere, core_invocations, granted_skills, tier_progression, tenets, description, mechanic, and note.`,
@@ -2338,12 +2214,12 @@ export const synthesizeMatrixWithBastion = async ({
     'modular-characters': `CANONICAL MODULAR CHARACTER & THREAT STAT BLOCK RULES (MCM):
 - Modular Characters are encounter-ready NPCs, adversaries, and bosses scaled by Threat Tier (1-5) and Combat Role.
 - Populate threatTier, bossType, role, faction, species, attributes, vitality, health, defense, dr, attacks, special_actions, tactics, loot_profile, description, mechanic, and note.`,
-    'planetary-design': `CANONICAL PLANETARY DESIGN & UWP WORLD RULES:
-- Planetary systems use Universal World Profile (UWP) parameters (NO creature stats or personal gear sockets).
-- Populate starport, size_code, atmosphere, hydrographics, population, government, law_level, trade_codes, hazards, dominant_factions, points_of_interest, description, mechanic, and note.`,
-    world: `CANONICAL WORLD DOSSIER RULES:
-- World records chronicle named planetary spheres, biosphere ecology, settlements, and regional hooks (NO hardware costs or creature biology stats).
-- Populate starport, biome, dominant_factions, settlements, hazards, description, mechanic, and note.`,
+    'planetary-design': `CANONICAL PLANETARY DESIGN & 9-DIGIT TWP RULES (Q-304):
+- Planetary systems use 9-Digit Tangent World Profile (TWP = Sp:S:A:H:P:G:L:TL:ML, Law 0-15, ML 0-5, Market Cap CR = (TL * 5) + 10, 19 Trade Tags incl. Mi Mining; mirror uwp = twp only for display compatibility).
+- Populate twp, uwp, starport, size_code, atmosphere, hydrographics, population, government, law_level, trade_tags, hazards, dominant_factions, points_of_interest, description, mechanic, and note.`,
+    world: `CANONICAL WORLD DOSSIER RULES (9-DIGIT TWP):
+- World records chronicle named planetary spheres, biosphere ecology, settlements, and regional hooks (9-Digit TWP, Law 0-15, Market Cap CR = (TL * 5) + 10).
+- Populate twp, starport, biome, dominant_factions, settlements, hazards, description, mechanic, and note.`,
     universe: `CANONICAL UNIVERSE & COSMOLOGY RULES:
 - Universe frameworks establish macro-cosmological laws, timeline eras, FTL/metaphysical constants, and active pillars.
 - Populate era, cosmology_laws, active_pillars, tech_ceiling, meta_ceiling, description, mechanic, and note.`,
@@ -2359,12 +2235,12 @@ export const synthesizeMatrixWithBastion = async ({
     societies: `CANONICAL SOCIETY SPHERE & GOVERNANCE INDEX RULES:
 - Society entries define governance structures, legal codes, economic indices, and citizen rights.
 - Populate sphere, index_rating, uwp_code, enforcement_agency, citizen_rights, restricted_tech, cultural_taboos, description, mechanic, and note.`,
-    weaponry: `CANONICAL WEAPONRY & ARMAMENT RULES (EUFT / TSC):
-- Weaponry uses Crafting CR (stored in craft_dc) to set EUFT Credit Value = round(10 * 4^(floor(CR/5)) * MicroModifier[CR mod 5]) where MicroModifier = {0: 1.00, 1: 1.30, 2: 1.75, 3: 2.30, 4: 3.00}. Always write "CR" in prose, never "DC".
-- Populate weapon_category, damage, damage_type, penetration, range, rof, magazine, hands, weight, sockets, craft_dc, cost, description, mechanic, and note.`,
-    armor: `CANONICAL ARMOR & DEFENSIVE SYSTEM RULES (EUFT / TSC):
-- Armor uses Crafting CR (stored in craft_dc) to set EUFT Credit Value = round(10 * 4^(floor(CR/5)) * MicroModifier[CR mod 5]) and Cross-Domain Diminishing Returns (+1 DR per 5 DR of additional cross-domain layers). Always write "CR" in prose, never "DC".
-- Populate armor_category, dr_kinetic, dr_energy, dr_exotic, coverage, agi_cap, armor_check_penalty, weight, sockets, craft_dc, cost, description, mechanic, and note.`,
+    weaponry: `CANONICAL WEAPONRY & ARMAMENT RULES (LAW-56 EUFT & 23 DAMAGE TYPES):
+- Weaponry uses Crafting CR (craft_cr mirrored to craft_dc) to set EUFT Credit Value = round(10 * 4^(floor(CR/5)) * MicroModifier) where MicroModifier = {-5: 0.25, -2: 0.575, -1: 0.75, 0: 1.00, +1: 1.30, +2: 1.75, +3: 2.30, +4: 3.00} (CR 0 Flaw = 8 Cr floor). Use 23 Canonical Damage Types (8 Energy, 5 Kinetic, 6 Elemental, 4 Planar/Mind) and d10/d6 dice. Always write "CR" in prose, never "DC".
+- Populate weapon_category, damage, damage_type, penetration, range, rof, magazine, hands, weight, sockets, craft_cr, craft_dc, cost, description, mechanic, and note.`,
+    armor: `CANONICAL ARMOR & SHIELD MATRIX RULES (LAW-51 & LAW-56):
+- Armor uses Crafting CR (craft_cr mirrored to craft_dc), armor_domain (Bio/Cyber/Meta/Wearable) with Cross-Domain Diminishing Returns (Highest + ceil(Other/5)), Penetration reduction, and Energy Shield MP = 5 * Field DR (* Scale vehicular; 1+ MP blocks Called Shot/Precision/Sneak/Crit riders). Always write "CR" in prose, never "DC".
+- Populate armor_category, armor_domain, dr_kinetic, dr_energy, dr_exotic, field_dr, shield_mp, coverage, max_agi, armor_check_penalty, weight, sockets, craft_cr, craft_dc, cost, description, mechanic, and note.`,
     augmentations: `CANONICAL AUGMENTATION, CYBERWARE & BIOWARE RULES:
 - Augmentations combine Crafting CR / EUFT Credit Cost with Body-Alteration Tiers (<20%, <50%, >50% FBC; no max strain) and UDU 10:1 Node/Socket installation.
 - Populate augmentation_type, body_location, essence_cost, grade, activation, craft_dc, cost, modifiers, description, mechanic, and note.`,
@@ -2890,9 +2766,10 @@ export const synthesizeDatasetIngestionWithBastion = async ({
   }
 
   try {
-    // Helper to parse a single payload or chunk with Gemini
+    // Helper to parse a single payload or chunk with Gemini (using KV-cached CODEX_INGESTION_SYSTEM_PREAMBLE)
     const executeGeminiCall = async (parts) => {
       const requestBody = {
+        systemInstruction: { parts: [{ text: CODEX_INGESTION_SYSTEM_PREAMBLE }] },
         contents: [{ role: 'user', parts }],
         generationConfig: {
           temperature: 0.1,

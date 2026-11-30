@@ -142,9 +142,9 @@ describe('Phase 3 Locked BASTION Persona, Halt Invariant, Follow-Up/Gems & CRISP
     assert.ok(!/Archive Halt — Information Unavailable/i.test(extrapReply.text));
   });
 
-  it('4. Supports Universal CRISP / Hi-Fi Ink Visual Synthesis across Presets A-F and all 10 Faction Skins', async () => {
+  it('4. Supports 00.03 4k HI-FI CHROMA Visual Synthesis across Presets A-F and all 13 Polity Styles', async () => {
     assert.deepEqual(Object.keys(CRISP_FORM_PRESETS), ['A', 'B', 'C', 'D', 'E', 'F']);
-    assert.equal(Object.keys(CANONICAL_FACTION_SKINS).length, 10);
+    assert.equal(Object.keys(CANONICAL_FACTION_SKINS).length, 13);
 
     const visualQuery =
       'Generate a CRISP Preset C 5-view character concept sheet for an Alterian Enclave Visionary';
@@ -156,8 +156,10 @@ describe('Phase 3 Locked BASTION Persona, Halt Invariant, Follow-Up/Gems & CRISP
     assert.match(built.formattedPrompt, /\[CONTENT PROMPT\]/);
     assert.match(built.formattedPrompt, /\[GUIDANCE PROMPT\]/);
     assert.match(built.formattedPrompt, /\[RENDERING PROMPT\]/);
+    assert.match(built.formattedPrompt, /4k raw imagery/);
     assert.match(built.formattedPrompt, /full body front view:1\.5/);
     assert.match(built.formattedPrompt, /Alterian Enclave/);
+    assert.ok(built.charCount < 4000);
 
     const chatVisual = await sendBastionChatMessage({
       prompt: 'Create a CRISP Preset E mecha visual prompt for an Entari Combine heavy exo-rig',
@@ -165,7 +167,7 @@ describe('Phase 3 Locked BASTION Persona, Halt Invariant, Follow-Up/Gems & CRISP
     });
     assert.equal(chatVisual.isHalted, false);
     assert.match(chatVisual.text, /\[CONTENT PROMPT\]/);
-    assert.match(chatVisual.text, /Preset E \(Vehicle \/ Mecha\)/);
+    assert.match(chatVisual.text, /VEHICLE \/ MECH DESIGN/);
     assert.match(chatVisual.text, /Entari Combine/);
   });
 

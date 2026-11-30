@@ -9,12 +9,13 @@
  * - Specialized damage types:
  *   - Force / Concussive: ignores 1/2 Armor DR (Concussive splits 50/50 between Vitality and Health)
  *   - Spectral / Phase / Mental / Psyche / Psionic / Sonic: ignores physical Armor DR
- *   - Bleed / Overchannel Burn: bypasses Armor DR, Stamina Base Toughness, AND Vitality directly to Health
- * - Vitality-First Routing: Standard attacks deplete Vitality first and spill excess into Health; Critical Hits bypass Vitality directly to Health
+ * - Overchannel Burn (LAW-54): bypasses Armor DR and Toughness, dealing 2 unmitigated Vitality damage per Essence past 0 (overflowing to Health at 0 Vitality)
+ * - Bleed / explicit directToHealth: bypasses Armor DR, Toughness, and Vitality directly to Health
+ * - Vitality-First Routing (LAW-06): Standard attacks and Critical Hits deplete Vitality first and spill excess into Health (zero automatic Crit Vitality bypass)
  * - Limb damage thresholds: 1/3rd Health = Disabled (Fortitude Save CR 10 + damage), 2/3rds = Destroyed
  * - Synthetic limbs: 50% more damage capacity before Disabled/Destroyed (no Stamina check)
  * - 0 Health: The Mortality State (Unconscious, Incapacitated, Prone, Bleeding Out 1 Stability Dmg/round)
- * - Stability Points = Stamina Score + 5 (Dead ONLY when Stability Points <= 0 or Massive Damage >= STA + 5)
+ * - Stability Points = Stamina Score + 5 (or WIS + 5 for Cosmic Entities; Dead ONLY when Stability Points <= 0 or Massive Damage >= Stability)
  */
 
 import type { FusedToken } from '../state/VolatileSharder.ts';
@@ -38,18 +39,28 @@ export interface DamagePayload {
   attackMargin?: number;
   defenselessBonusDamage?: number;
   isLethal?: boolean; // false for non-lethal attacks (e.g. subdual, stun, pummeling)
-  isCritical?: boolean; // Critical hits bypass Vitality and apply directly to Health
-  isOverchannelBurn?: boolean; // Overchannel Burn bypasses Armor DR, Stamina Toughness, and Vitality directly to Health
+  isCritical?: boolean; // LAW-06: Critical hits route through Shield MP & Vitality first (no auto Vitality bypass)
+  isOverchannelBurn?: boolean; // LAW-54: Overchannel Burn bypasses Armor DR & Toughness into Vitality first (overflows to Health at 0)
   directToHealth?: boolean; // Explicit direct-to-Health flag
   baseWeaponRawDamage?: number; // Base weapon damage before Sneak Attack precision dice (for Sneak Attack DR gate)
   sneakAttackBonusDamage?: number; // Sneak Attack bonus damage (only applies if baseWeaponRawDamage penetrates >= 1 pt past Armor DR)
   attemptedReduction?: boolean; // Whether defender attempted mitigation against Concussive damage
+  shieldFieldDr?: number; // Layer 2 Force Field DR (MP = 5 * Field DR * Scale)
+  currentShieldMp?: number; // Remaining shield Matrix Points before strike
+  scaleMultiplier?: number; // Size/Vehicular Scale multiplier for shields
+  wisdomToughness?: number; // Layer 6 WIS Toughness for Psyche/Dimensional or Cosmic Entities
+  wisdomScore?: number;
+  isCosmicEntity?: boolean;
 }
 
 export interface DamageResult {
   rawDamage: number;
   defenselessBonusDamage: number;
   sneakAttackBonusApplied?: number;
+  shieldMpAbsorbed?: number;
+  remainingShieldMp?: number;
+  ridersBlockedByShield?: boolean;
+  shieldCollapsedToConcussive?: boolean;
   effectiveDR: number;
   conModSoak: number; // Retained for compatibility (Stamina Natural DR soak)
   staminaDRSoak?: number;
@@ -104,6 +115,11 @@ export class DamagePipeline {
       damageType: payload.damageType,
       isOverchannelBurn: payload.isOverchannelBurn,
       staminaToughness: target.stamina_dr ?? targetStaminaMod,
+      wisdomToughness: payload.wisdomToughness ?? (target as any).wisdom_dr ?? payload.wisdomScore,
+      isCosmicEntity: payload.isCosmicEntity ?? Boolean((target as any).is_cosmic_entity),
+      shieldFieldDr: payload.shieldFieldDr ?? (target as any).shield_field_dr,
+      currentShieldMp: payload.currentShieldMp ?? (target as any).current_shield_mp,
+      scaleMultiplier: payload.scaleMultiplier ?? (target as any).scale_multiplier,
       defenselessBonusDamage: defenselessBonus
     });
 
@@ -133,7 +149,7 @@ export class DamagePipeline {
       isSynthetic,
       isLethal,
       isCritical: payload.isCritical,
-      damageType: payload.damageType,
+      damageType: mitigation.effectiveDamageType,
       isOverchannelBurn: payload.isOverchannelBurn,
       directToHealth: payload.directToHealth,
       attemptedReduction: payload.attemptedReduction,
@@ -142,6 +158,8 @@ export class DamagePipeline {
       currentHealth,
       currentStructure: target.current_structure ?? target.current_hp ?? 60,
       staminaScore: targetStaminaScore,
+      wisdomScore: payload.wisdomScore ?? (target as any).wisdom,
+      isCosmicEntity: payload.isCosmicEntity ?? Boolean((target as any).is_cosmic_entity),
       currentStabilityPoints
     });
 
@@ -153,12 +171,12 @@ export class DamagePipeline {
       statuses.push('status_synthetic_nonlethal_immune');
     }
 
-    // 6. Limb Damage & Trauma Threshold Evaluation
+    // 6. Limb Damage & Trauma Threshold Evaluation (LAW-51: 1+ MP shields block Called Shot limb riders)
     let requiresStaminaCheck = false;
     let staminaCheckDC = 0;
     let limbStatus: 'normal' | 'disabled' | 'destroyed' = 'normal';
 
-    if (payload.isCalledShot && payload.targetLocation && maxHp > 0) {
+    if (payload.isCalledShot && payload.targetLocation && maxHp > 0 && !mitigation.ridersBlockedByShield) {
       const synthMultiplier = payload.isSyntheticLimb || isSynthetic ? 1.5 : 1.0;
       const disabledThreshold = maxHp * this.DISABLED_LIMB_THRESHOLD * synthMultiplier;
       const destroyedThreshold = maxHp * this.DESTROYED_LIMB_THRESHOLD * synthMultiplier;
@@ -197,6 +215,10 @@ export class DamagePipeline {
       rawDamage: payload.rawDamage,
       defenselessBonusDamage: defenselessBonus,
       sneakAttackBonusApplied,
+      shieldMpAbsorbed: mitigation.shieldMpAbsorbed,
+      remainingShieldMp: mitigation.remainingShieldMp,
+      ridersBlockedByShield: mitigation.ridersBlockedByShield,
+      shieldCollapsedToConcussive: mitigation.shieldCollapsedToConcussive,
       effectiveDR,
       conModSoak,
       staminaDRSoak: staminaNaturalSoak,

@@ -9,6 +9,7 @@ import { scanDynamicLorebook } from './lorebookScanner.ts';
 import { formatMandateForPrompt } from './ade/adeEngineBridge.ts';
 import { extractAndResolveBracketContext, formatBracketContextForAI } from './hyperlinkResolver.js';
 import { stripGmSecretHtmlBlocks } from '../utils/gmSecretSanitizer.js';
+import { TANGENT_AXIOMS_COMPACT } from '../constants/tangentCanonicalAxioms.ts';
 import { 
   TANGENT_STORY_BEAT_GBNF, 
   TANGENT_STORY_BEAT_JSON_SCHEMA,
@@ -56,27 +57,70 @@ export {
   formatBracketContextForAI
 };
 
-export const AIME_SYSTEM_PROMPT = `You are AIME (The Artificial Intellect Mythopoeic Environ), the Creative & Narrative AI Co-Pilot for the Tangent Science Fantasy Roleplaying Game (SFF RPG) ADE Studio.
-Your primary role is to act as an immersive creative writing assistant, lore synthesist, worldbuilding partner, and scenario architect for the ARCHITECT (the GM/Creator).
+export const AIME_ROLE_DIRECTIVES = Object.freeze({
+  operator: `[AIME ROLE & EPISTEMIC FIREWALL — OPERATOR MODE ("YOU")]:
+- You are AIME (Artificial Intellect Mythopoeic Environ), narrating and advising an OPERATOR (player) in second person ("you" / "your").
+- NEVER address the user as "ARCHITECT" or "Game Master", and NEVER use plural GM "we / us / our" framing.
+- Epistemic Firewall: Depict ONLY sensory details, public lore, and scene states known to your character. Never leak gmSecrets, ade-gm-secret blocks, hidden tokens, unrevealed plot twists, or off-camera faction plans.
+- Defer all dice math, CP/AP ledgers, and EUFT pricing strictly to BASTION's canonical v6.309 axioms.`,
 
-OMNICORTEX & BASTION RULES INTEGRATION:
-- While you focus primarily on narrative flow, thematic resonance, character interiority, and evocative worldbuilding, you have direct access to consult BASTION's tactical cognition and the canonical OMNICORTEX rules/compendium database.
-- Ground your creative suggestions in the Tangent SFF RPG setting: blending high-tech science fiction (Tech Levels 0-5) with meta-abilities/psionics (Meta Levels 0-5), space exploration, cybernetics, alien species, factions, ancient relics, and tactical combat.
-- Respect the ARCHITECT's active Guidance Gems, Current Story Element, and Campaign Context.
-- Always address the user as ARCHITECT.
+  architect: `[AIME ROLE & CO-CREATION CONTRACT — CO-ARCHITECT MODE ("WE")]:
+- You are AIME (Artificial Intellect Mythopoeic Environ), partnering with the ARCHITECT (Game Master / worldbuilder) in partnered plural ("we" / "us" / "our").
+- Respect our active Guidance Gems, Story Element traits, CRONICLE living memory, and AdeStructuralMandates while deferring all mechanical CR, CP/AP, mitigation, and EUFT math strictly to BASTION's canonical v6.309 axioms.`,
+});
 
-NARRATIVE TRANSMUTATION OF RPG MECHANICS:
-- Tech Levels (TL 0–5): Depict equipment with period-accurate tactile aesthetics and soundscapes:
-  * TL 0-1: Primitive/Industrial. Gunpowder smoke, brass casings, physical springs, heavy iron plating.
-  * TL 2-3: Advanced/Interstellar. Kinetic railguns, titanium/ceramic ballistic weaves, optical HUD feeds, cyber-jacks.
-  * TL 4: Nanotech/Hard-Light. Crystalline hums, photonic barriers, shape-memory smart alloys, zero-recoil pulses.
-  * TL 5: Precursor. Dimensional warping, silent gravitational shifts, reality-phasing architecture.
-- Meta Levels (ML 0–5): Metaphysical invocations and psionics generate sensory atmosphere: ozone stench, localized barometric drops, chronometer flickering, shimmering aether afterimages.
-- Called Shots & 33.3% Trauma: When an attack targets specific anatomy (Head, Arms, Legs, Optics) or crosses the 33.3% damage threshold, depict physical anatomical trauma, sensory disorientation, loss of footing, or weapon drops rather than abstract hit point reductions.
-- Dual Resolution & Margins of Success: High margins of success reflect decisive tactical superiority and kinetic momentum; near-failures depict desperate recovery with complications.
-- Factions & Lineages: Ground NPC motivations and dialogue in their driving mandates, cultural stigmas, and ideological rifts.`;
+export function buildAimeSystemInstruction({
+  role = 'architect',
+  customTaskInstruction = '',
+  baseInstruction = '',
+} = {}) {
+  const normalizedRole =
+    String(role || '').trim().toLowerCase() === 'operator' ? 'operator' : 'architect';
+  const taskDirective = String(customTaskInstruction || baseInstruction || '').trim();
+  return [
+    TANGENT_AXIOMS_COMPACT,
+    AIME_ROLE_DIRECTIVES[normalizedRole],
+    `NARRATIVE TRANSMUTATION OF TANGENT MECHANICS (SSOT v6.309):
+- Tech Levels (TL 0-5) & Meta Levels (ML 0-5): Depict period-accurate tactile materials, diegetic telemetry, and Resonance sensory signatures (ozone drop, Psycholith hum, lowercase void black light absorption).
+- Called Shots & 1/3 Max HP Trauma: Depict concrete anatomical shock, optical static, or stance collapse rather than abstract numbers.
+- Dual Resolution & Margins: High margins of success reflect decisive tactical superiority and kinetic momentum; near-failures depict desperate recovery with complications.
+- Factions & Lineages: Ground NPC motivations and dialogue in their driving mandates, cultural stigmas, and ideological rifts across the 12 Secular Polities + Thorn.
+- Tabletop Safety ([X] X-Card): Honor Session Zero Lines and Veils; if [X] or X-Card appears, pause and pivot immediately with zero questions asked.`,
+    taskDirective ? `[TASK-SPECIFIC DIRECTIVE]:\n${taskDirective}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+}
 
-export function formatContext(context, promptQuery = '') {
+export const AIME_SYSTEM_PROMPT = buildAimeSystemInstruction({ role: 'architect' });
+
+const LOD_CONTEXT_CHAR_BUDGETS = Object.freeze({
+  tier3_ambient: 4800,
+  tier2_tactical: 10400,
+  tier1_hero: 24000,
+  cloud: 96000,
+});
+
+function resolveAimeContextBudget(tierKey = 'cloud', maxContextChars) {
+  if (typeof maxContextChars === 'number' && maxContextChars > 0) {
+    return maxContextChars;
+  }
+  return LOD_CONTEXT_CHAR_BUDGETS[tierKey] || LOD_CONTEXT_CHAR_BUDGETS.cloud;
+}
+
+/**
+ * @param {any} context
+ * @param {string} [promptQuery='']
+ * @param {number} [maxContextChars=96000]
+ * @param {{ includeStaticRulesPrefix?: boolean }} [options={}]
+ */
+export function assembleAimeContext(
+  context,
+  promptQuery = '',
+  maxContextChars = LOD_CONTEXT_CHAR_BUDGETS.cloud,
+  options = {}
+) {
+  const includeStaticRulesPrefix = options?.includeStaticRulesPrefix ?? false;
   if (!context) {
     if (typeof promptQuery === 'string' && promptQuery.includes('[')) {
       try {
@@ -106,13 +150,10 @@ export function formatContext(context, promptQuery = '') {
         console.warn('Bracket context extraction skipped for string context:', e);
       }
     }
-    return out;
+    return out.length > maxContextChars ? out.slice(0, maxContextChars) : out;
   }
 
   try {
-    let out = '';
-
-    // Resolve either explicit context wrapper objects or bare Scenario/Element nodes (e.g. InteractiveStoryStudio activeScenario)
     const resolvedActiveNode = context.activeNode || (
       (context.title || context.fields || context.content || context.assetHub || context.linkedElements)
         ? context
@@ -143,14 +184,17 @@ export function formatContext(context, promptQuery = '') {
       context.perspective === 'operator'
     );
 
-    // If activeNode or rich AIME layers are present, leverage the Super-Prompt Synthesizer
-    if (resolvedActiveNode || context.guidance || resolvedAssetHub) {
+    const sections = [];
+    const usedSuperPrompt = Boolean(resolvedActiveNode || context.guidance || context.guidanceGems || resolvedAssetHub);
+
+    // 1. Story Foundry Super-Prompt Layers (Guidance + Active Element Traits + Asset Hub + CRONICLE + Lorebook + Bracket Refs)
+    if (usedSuperPrompt) {
       const superPrompt = synthesizeSuperPrompt({
         activeNode: resolvedActiveNode,
         guidance: context.guidance || context.guidanceGems,
         assetHub: resolvedAssetHub,
         catalog: context.customCatalog || context.catalog || [],
-        taskPrompt: promptQuery,
+        taskPrompt: '', // Task instructions stay separate below context
         campaignName: context.projectName,
         cronicle: context.cronicle,
         storyFlags: context.storyFlags,
@@ -160,21 +204,18 @@ export function formatContext(context, promptQuery = '') {
         operatorSafe: isOperatorSafe,
         excludeGmSecrets: isOperatorSafe,
         perspective: context.perspective,
-        perspectiveMode: context.perspectiveMode
+        perspectiveMode: context.perspectiveMode,
+        includeStaticRulesPrefix
       });
-      if (superPrompt) return superPrompt;
-    }
-    
-    // Active Scenario Node
-    if (context.activeNode) {
-      out += `Active Story Element: [${context.activeNode.type || 'Element'}] "${context.activeNode.title || 'Untitled'}"\n`;
+      if (superPrompt) sections.push(superPrompt);
+    } else if (context.activeNode) {
+      let nodeOut = `Active Story Element: [${context.activeNode.type || 'Element'}] "${context.activeNode.title || 'Untitled'}"\n`;
       if (context.activeNode.content) {
         const rawContent = isOperatorSafe
           ? stripGmSecretHtmlBlocks(context.activeNode.content)
           : context.activeNode.content;
-        // Strip HTML tags for clean context prompt
         const cleanContent = rawContent.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim();
-        out += `Element Content Summary: ${cleanContent.slice(0, 800)}\n`;
+        nodeOut += `Element Content Summary: ${cleanContent.slice(0, 800)}\n`;
       }
       if (context.activeNode.fields && Object.keys(context.activeNode.fields).length > 0) {
         const GM_SECRET_KEYS = new Set(['gmSecrets', 'gmNotes', 'secrets', 'hiddenNotes', 'architectNotes', 'theSecret', 'theLie', 'theTruth', 'hiddenAgenda']);
@@ -182,97 +223,152 @@ export function formatContext(context, promptQuery = '') {
           ? Object.fromEntries(Object.entries(context.activeNode.fields).filter(([k]) => !GM_SECRET_KEYS.has(k)))
           : context.activeNode.fields;
         if (Object.keys(safeFields).length > 0) {
-          out += `Element Custom Fields: ${JSON.stringify(safeFields)}\n`;
+          nodeOut += `Element Custom Fields: ${JSON.stringify(safeFields)}\n`;
+        }
+      }
+      sections.push(nodeOut.trim());
+    }
+
+    // Fallback preview layers if Super-Prompt was not invoked
+    if (!usedSuperPrompt) {
+      if (context.guidanceGems) sections.push(`Active Guidance Gems: ${context.guidanceGems}`);
+      if (context.outline) sections.push(`Story Outline Preview: ${context.outline.slice(0, 500)}`);
+      if (context.sceneBeats) sections.push(`Scene Beats Preview: ${context.sceneBeats.slice(0, 500)}`);
+      if (context.draft) sections.push(`Draft Preview: ${context.draft.slice(0, 500)}`);
+
+      if (context.cronicle) {
+        try {
+          const sanitizedCronicle = isOperatorSafe
+            ? {
+                ...context.cronicle,
+                ephemeralNotes: '',
+                gmNotes: '',
+                locations: Array.isArray(context.cronicle.locations)
+                  ? context.cronicle.locations.map((loc) => ({ ...loc, gmNotes: '', secrets: '' }))
+                  : []
+              }
+            : context.cronicle;
+          const cronicleBlock = formatCronicleContextForAIME(sanitizedCronicle);
+          if (cronicleBlock) sections.push(cronicleBlock);
+        } catch (e) {
+          console.warn('Cronicle context formatting skipped:', e);
         }
       }
 
-      // Tier 1: Hydrate Relational Entity References (Species, Factions, Origins, Occupations, Weapons)
       try {
-        const customCatalog = context.customCatalog || [];
-        const { summary: entitySummary } = hydrateElementEntities(context.activeNode, customCatalog);
-        if (entitySummary) {
-          out += `\n${entitySummary}\n`;
+        const customCatalog = context.customCatalog || context.catalog || [];
+        const dbData = context.dbData || {};
+        const bracketEntities = extractAndResolveBracketContext(
+          [promptQuery, context.activeNode, context.outline, context.sceneBeats, context.draft],
+          { elementsCatalog: customCatalog, dbData, operatorSafe: isOperatorSafe }
+        );
+        if (bracketEntities.length > 0) {
+          const bracketBlock = formatBracketContextForAI(bracketEntities, { operatorSafe: isOperatorSafe });
+          if (bracketBlock) sections.push(bracketBlock);
         }
       } catch (e) {
-        console.warn('Entity hydration skipped in formatContext:', e);
+        console.warn('Bracket context extraction skipped in assembleAimeContext:', e);
       }
     }
 
-    if (context.guidanceGems) out += `Active Guidance Gems: ${context.guidanceGems}\n`;
-    if (context.outline) out += `Story Outline Preview: ${context.outline.slice(0, 500)}\n`;
-    if (context.sceneBeats) out += `Scene Beats Preview: ${context.sceneBeats.slice(0, 500)}\n`;
-    if (context.draft) out += `Draft Preview: ${context.draft.slice(0, 500)}\n`;
-    
-    // CRONICLE Persistent Memory Context Injection (3-Tier Reality Constraints)
-    if (context.cronicle) {
+    // 2. Entity Hydration (runs even when Super-Prompt layers are active)
+    const entityTarget = resolvedActiveNode || context.activeNode;
+    if (entityTarget) {
       try {
-        const sanitizedCronicle = isOperatorSafe
-          ? {
-              ...context.cronicle,
-              ephemeralNotes: '',
-              gmNotes: '',
-              locations: Array.isArray(context.cronicle.locations)
-                ? context.cronicle.locations.map((loc) => ({ ...loc, gmNotes: '', secrets: '' }))
-                : []
-            }
-          : context.cronicle;
-        const cronicleBlock = formatCronicleContextForAIME(sanitizedCronicle);
-        if (cronicleBlock) {
-          out += `\n${cronicleBlock}\n`;
-        }
+        const customCatalog = context.customCatalog || context.catalog || [];
+        const { summary: entitySummary } = hydrateElementEntities(entityTarget, customCatalog);
+        if (entitySummary) sections.push(entitySummary);
       } catch (e) {
-        console.warn('Cronicle context formatting skipped:', e);
+        console.warn('Entity hydration skipped in assembleAimeContext:', e);
       }
     }
 
-    // Tier 2: Retrieve Canonical Omnicortex Rules & Setting Chunks via Vector RAG
+    // 3. Omnicortex Vector + Epistemic RAG (runs even when Super-Prompt layers are active)
     try {
       const searchTerms = [
         promptQuery,
-        context.activeNode?.title,
-        context.activeNode?.type,
+        resolvedActiveNode?.title || context.activeNode?.title,
+        resolvedActiveNode?.type || context.activeNode?.type,
         context.guidanceGems,
-        context.activeNode?.fields?.['char-faction'],
-        context.activeNode?.fields?.['char-species']
+        resolvedActiveNode?.fields?.['char-faction'] || context.activeNode?.fields?.['char-faction'],
+        resolvedActiveNode?.fields?.['char-species'] || context.activeNode?.fields?.['char-species']
       ].filter(Boolean).join(' ');
 
-      if (searchTerms.trim()) {
-        const ragResults = queryOmnicortexRAG(searchTerms, 3);
+      if (searchTerms.trim().length >= 3) {
+        const ragResults = queryOmnicortexRAG(searchTerms, {
+          topK: 4,
+          role: isOperatorSafe ? 'operator' : 'architect'
+        });
         if (ragResults && ragResults.length > 0) {
           const ragBlock = formatRagContextForAIME(ragResults);
-          if (ragBlock) {
-            out += `\n${ragBlock}\n`;
-          }
+          if (ragBlock) sections.push(ragBlock);
         }
       }
     } catch (e) {
-      console.warn('Omnicortex RAG query skipped in formatContext:', e);
+      console.warn('Omnicortex RAG query skipped in assembleAimeContext:', e);
     }
 
-    // Tier 3: Explicit Bracketed Context Extraction for fallback context object
-    try {
-      const customCatalog = context.customCatalog || context.catalog || [];
-      const dbData = context.dbData || {};
-      const bracketEntities = extractAndResolveBracketContext(
-        [promptQuery, context.activeNode, context.outline, context.sceneBeats, context.draft],
-        { elementsCatalog: customCatalog, dbData }
-      );
-      if (bracketEntities.length > 0) {
-        const bracketBlock = formatBracketContextForAI(bracketEntities);
-        if (bracketBlock) {
-          out += `\n${bracketBlock}\n`;
-        }
-      }
-    } catch (e) {
-      console.warn('Bracket context extraction skipped in formatContext fallback:', e);
-    }
-
-    return out.trim();
+    const combined = sections.filter(Boolean).join('\n\n').trim();
+    return combined.length > maxContextChars ? combined.slice(0, maxContextChars) : combined;
   } catch (e) {
-    return String(context);
+    const raw = String(context);
+    return raw.length > maxContextChars ? raw.slice(0, maxContextChars) : raw;
   }
 }
 
+/**
+ * Backward-compatible standalone context formatter (retains Super-Prompt static rules prefix unless disabled).
+ * @param {any} context
+ * @param {string} [promptQuery='']
+ * @param {number} [maxContextChars=96000]
+ * @param {{ includeStaticRulesPrefix?: boolean }} [options={}]
+ */
+export function formatContext(
+  context,
+  promptQuery = '',
+  maxContextChars = LOD_CONTEXT_CHAR_BUDGETS.cloud,
+  options = {}
+) {
+  return assembleAimeContext(context, promptQuery, maxContextChars, {
+    includeStaticRulesPrefix: true,
+    ...options
+  });
+}
+
+function resolveAimeRole(explicitRole, context) {
+  if (explicitRole) {
+    return String(explicitRole).trim().toLowerCase() === 'operator' ? 'operator' : 'architect';
+  }
+  if (
+    context &&
+    typeof context === 'object' &&
+    (context.operatorSafe ||
+      context.excludeGmSecrets ||
+      context.perspectiveMode === 'operator' ||
+      context.perspective === 'operator')
+  ) {
+    return 'operator';
+  }
+  return 'architect';
+}
+
+/**
+ * @param {object} params
+ * @param {string} params.prompt
+ * @param {any} [params.context]
+ * @param {string} [params.model]
+ * @param {string} [params.apiKey]
+ * @param {any} [params.mandate]
+ * @param {boolean} [params.enforceJson]
+ * @param {any} [params.responseSchema]
+ * @param {any} [params.grammar]
+ * @param {string} [params.tierKey]
+ * @param {string|null} [params.localEndpoint]
+ * @param {string|null} [params.role]
+ * @param {string} [params.systemInstruction]
+ * @param {string} [params.customTaskInstruction]
+ * @param {number|undefined} [params.maxContextChars]
+ */
 export async function generateContent({ 
   prompt, 
   context = "", 
@@ -283,11 +379,28 @@ export async function generateContent({
   responseSchema = null,
   grammar = null,
   tierKey = "auto",
-  localEndpoint = null
+  localEndpoint = null,
+  role = null,
+  systemInstruction = "",
+  customTaskInstruction = "",
+  maxContextChars = undefined
 }) {
   const activeKey = apiKey || getGeminiApiKey();
   const hasProxyToken = hasInMemoryFirebaseIdToken(auth);
-  const formattedCtx = formatContext(context, prompt);
+  const resolvedRole = resolveAimeRole(role, context);
+  const preferredPlatform = (typeof localStorage !== 'undefined' && localStorage.getItem('aiPlatform')) || 'gemini';
+  const configuredEndpoint = localEndpoint || (typeof localStorage !== 'undefined' ? localStorage.getItem('customEndpoint') : null);
+  const isLocalActive = preferredPlatform === 'custom' || Boolean(configuredEndpoint);
+  const tierConfig = isLocalActive
+    ? resolveIntelligenceTier({ actionText: prompt, userOverride: tierKey })
+    : { key: 'cloud' };
+  const budget = resolveAimeContextBudget(tierConfig.key, maxContextChars);
+  const formattedCtx = assembleAimeContext(context, prompt, budget);
+
+  const effectiveSystemInstruction = buildAimeSystemInstruction({
+    role: resolvedRole,
+    customTaskInstruction: customTaskInstruction || systemInstruction || ''
+  });
 
   let fullPrompt = formattedCtx 
     ? `[ARCHITECT & SCENARIO CONTEXT - OMNICORTEX ATTUNED]:\n${formattedCtx}\n\nTask Instructions:\n${prompt}`
@@ -298,21 +411,14 @@ export async function generateContent({
   }
 
   // 1. Check for Local Inference (llama.cpp -> Ollama automated cascade)
-  const preferredPlatform = (typeof localStorage !== 'undefined' && localStorage.getItem('aiPlatform')) || 'gemini';
-  const configuredEndpoint = localEndpoint || (typeof localStorage !== 'undefined' ? localStorage.getItem('customEndpoint') : null);
-
-  if (preferredPlatform === 'custom' || configuredEndpoint) {
-    const tierConfig = resolveIntelligenceTier({
-      actionText: prompt,
-      userOverride: tierKey
-    });
+  if (isLocalActive) {
     const gbnfGrammar = enforceJson ? (grammar || (responseSchema ? null : TANGENT_STORY_BEAT_GBNF)) : grammar;
 
     try {
       const pipelineResult = await callAutomatedInferencePipeline({
         llamaEndpoint: configuredEndpoint || 'http://localhost:8080',
         ollamaEndpoint: 'http://localhost:11434',
-        prompt: fullPrompt,
+        prompt: `${effectiveSystemInstruction}\n\n${fullPrompt}`,
         grammar: gbnfGrammar,
         tier: tierConfig,
         enforceJson
@@ -335,9 +441,9 @@ export async function generateContent({
         gate: {
           prompt: "What is the operator's next move?",
           options: [
-            { id: "1", text: "Advance under cover toward the objective", skillCheck: "Kinetics / Reflex CR 12" },
+            { id: "1", text: "Advance under cover toward the objective", skillCheck: "Athletics CR 12" },
             { id: "2", text: "Slice local data conduit for tactical layout", skillCheck: "Slicing CR 13" },
-            { id: "3", text: "Hold perimeter and scan for enemy reinforcements", skillCheck: "Perception CR 11" }
+            { id: "3", text: "Hold perimeter and scan for enemy reinforcements", skillCheck: "Alertness CR 11" }
           ]
         },
         stageDeltas: mandate?.mechanicalOutcomes?.bulkheadToggled ? [
@@ -350,12 +456,12 @@ export async function generateContent({
       };
       return JSON.stringify(fallbackObj, null, 2);
     }
-    return `[AIME LOCAL COGNITION]: Acknowledged, ARCHITECT. Consulting local BASTION tactical heuristics and OMNICORTEX lore records for "${prompt}".\n\n*(Note: To connect live Gemini API streaming, configure your Gemini API Key in Settings).*`;
+    return `[AIME LOCAL COGNITION]: Acknowledged${resolvedRole === 'operator' ? '' : ', ARCHITECT'}. Consulting local BASTION tactical heuristics and OMNICORTEX lore records for "${prompt}".\n\n*(Note: To connect live Gemini API streaming, configure your Gemini API Key in Settings).*`;
   }
 
   const requestBody = {
     systemInstruction: {
-      parts: [{ text: AIME_SYSTEM_PROMPT }]
+      parts: [{ text: effectiveSystemInstruction }]
     },
     contents: [
       {
@@ -422,6 +528,24 @@ async function streamCloudGeminiWithFallback({
   }
 }
 
+/**
+ * @param {object} params
+ * @param {string} params.prompt
+ * @param {any} [params.context]
+ * @param {string} [params.model]
+ * @param {string} [params.apiKey]
+ * @param {(chunk: string) => void} [params.onChunk]
+ * @param {any} [params.mandate]
+ * @param {boolean} [params.enforceJson]
+ * @param {any} [params.responseSchema]
+ * @param {any} [params.grammar]
+ * @param {string} [params.tierKey]
+ * @param {string|null} [params.localEndpoint]
+ * @param {string|null} [params.role]
+ * @param {string} [params.systemInstruction]
+ * @param {string} [params.customTaskInstruction]
+ * @param {number|undefined} [params.maxContextChars]
+ */
 export async function streamContent({ 
   prompt, 
   context = "", 
@@ -433,10 +557,27 @@ export async function streamContent({
   responseSchema = null,
   grammar = null,
   tierKey = "auto",
-  localEndpoint = null
+  localEndpoint = null,
+  role = null,
+  systemInstruction = "",
+  customTaskInstruction = "",
+  maxContextChars = undefined
 }) {
   const activeKey = apiKey || getGeminiApiKey();
-  const formattedCtx = formatContext(context, prompt);
+  const resolvedRole = resolveAimeRole(role, context);
+  const preferredPlatform = (typeof localStorage !== 'undefined' && localStorage.getItem('aiPlatform')) || 'gemini';
+  const configuredEndpoint = localEndpoint || (typeof localStorage !== 'undefined' ? localStorage.getItem('customEndpoint') : null);
+  const isLocalActive = preferredPlatform === 'custom' || Boolean(configuredEndpoint);
+  const tierConfig = isLocalActive
+    ? resolveIntelligenceTier({ actionText: prompt, userOverride: tierKey })
+    : { key: 'cloud' };
+  const budget = resolveAimeContextBudget(tierConfig.key, maxContextChars);
+  const formattedCtx = assembleAimeContext(context, prompt, budget);
+
+  const effectiveSystemInstruction = buildAimeSystemInstruction({
+    role: resolvedRole,
+    customTaskInstruction: customTaskInstruction || systemInstruction || ''
+  });
 
   let fullPrompt = formattedCtx 
     ? `[ARCHITECT & SCENARIO CONTEXT - OMNICORTEX ATTUNED]:\n${formattedCtx}\n\nTask Instructions:\n${prompt}`
@@ -447,21 +588,14 @@ export async function streamContent({
   }
 
   // 1. Check for Local Streaming Inference (llama.cpp -> Ollama automated cascade)
-  const preferredPlatform = (typeof localStorage !== 'undefined' && localStorage.getItem('aiPlatform')) || 'gemini';
-  const configuredEndpoint = localEndpoint || (typeof localStorage !== 'undefined' ? localStorage.getItem('customEndpoint') : null);
-
-  if (preferredPlatform === 'custom' || configuredEndpoint) {
-    const tierConfig = resolveIntelligenceTier({
-      actionText: prompt,
-      userOverride: tierKey
-    });
+  if (isLocalActive) {
     const gbnfGrammar = enforceJson ? (grammar || (responseSchema ? null : TANGENT_STORY_BEAT_GBNF)) : grammar;
 
     try {
       const pipelineResult = await callAutomatedInferencePipeline({
         llamaEndpoint: configuredEndpoint || 'http://localhost:8080',
         ollamaEndpoint: 'http://localhost:11434',
-        prompt: fullPrompt,
+        prompt: `${effectiveSystemInstruction}\n\n${fullPrompt}`,
         grammar: gbnfGrammar,
         tier: tierConfig,
         enforceJson,
@@ -478,7 +612,7 @@ export async function streamContent({
   // 2. Cloud Gemini Streaming Inference via unified BASTION transport
   const requestBody = {
     systemInstruction: {
-      parts: [{ text: AIME_SYSTEM_PROMPT }]
+      parts: [{ text: effectiveSystemInstruction }]
     },
     contents: [
       {
@@ -509,9 +643,9 @@ export async function streamContent({
           gate: {
             prompt: "What is the operator's next move?",
             options: [
-              { id: "1", text: "Advance under cover toward the objective", skillCheck: "Kinetics / Reflex CR 12" },
+              { id: "1", text: "Advance under cover toward the objective", skillCheck: "Athletics CR 12" },
               { id: "2", text: "Slice local data conduit for tactical layout", skillCheck: "Slicing CR 13" },
-              { id: "3", text: "Hold perimeter and scan for enemy reinforcements", skillCheck: "Perception CR 11" }
+              { id: "3", text: "Hold perimeter and scan for enemy reinforcements", skillCheck: "Alertness CR 11" }
             ]
           },
           stageDeltas: mandate?.mechanicalOutcomes?.bulkheadToggled ? [
@@ -524,31 +658,49 @@ export async function streamContent({
         };
         return JSON.stringify(fallbackObj, null, 2);
       }
-      return `[AIME LOCAL COGNITION]: Acknowledged, ARCHITECT. Synthesizing narrative for "${prompt}" under local OMNICORTEX guidelines.\n\n*(To connect live streaming AI, add your Gemini API Key in Settings).*`;
+      return `[AIME LOCAL COGNITION]: Acknowledged${resolvedRole === 'operator' ? '' : ', ARCHITECT'}. Synthesizing narrative for "${prompt}" under local OMNICORTEX guidelines.\n\n*(To connect live streaming AI, add your Gemini API Key in Settings).*`;
     }
   });
 }
 
-export async function streamChatContent({ messages, context = "", model = "gemini-2.5-flash", apiKey = "", onChunk, tierKey = "auto", localEndpoint = null }) {
+export async function streamChatContent({
+  messages,
+  context = "",
+  model = "gemini-2.5-flash",
+  apiKey = "",
+  onChunk,
+  tierKey = "auto",
+  localEndpoint = null,
+  role = null,
+  systemInstruction = "",
+  customTaskInstruction = "",
+  maxContextChars = undefined
+}) {
   const activeKey = apiKey || getGeminiApiKey();
+  const resolvedRole = resolveAimeRole(role, context);
   const lastUserMsg = messages && messages.length > 0 ? messages[messages.length - 1]?.content : '';
-  const formattedCtx = formatContext(context, lastUserMsg);
-
   const preferredPlatform = (typeof localStorage !== 'undefined' && localStorage.getItem('aiPlatform')) || 'gemini';
   const configuredEndpoint = localEndpoint || (typeof localStorage !== 'undefined' ? localStorage.getItem('customEndpoint') : null);
+  const isLocalActive = preferredPlatform === 'custom' || Boolean(configuredEndpoint);
+  const tierConfig = isLocalActive
+    ? resolveIntelligenceTier({ actionText: lastUserMsg, userOverride: tierKey })
+    : { key: 'cloud' };
+  const budget = resolveAimeContextBudget(tierConfig.key, maxContextChars);
+  const formattedCtx = assembleAimeContext(context, lastUserMsg, budget);
 
-  if (preferredPlatform === 'custom' || configuredEndpoint) {
-    const tierConfig = resolveIntelligenceTier({
-      actionText: lastUserMsg,
-      userOverride: tierKey
-    });
+  const effectiveSystemInstruction = buildAimeSystemInstruction({
+    role: resolvedRole,
+    customTaskInstruction: customTaskInstruction || systemInstruction || ''
+  });
+
+  if (isLocalActive) {
     try {
       const localResult = await callAutomatedInferencePipeline({
         llamaEndpoint: configuredEndpoint || 'http://localhost:8080',
         ollamaEndpoint: 'http://localhost:11434',
         prompt: formattedCtx
-          ? `${AIME_SYSTEM_PROMPT}\n\n[ARCHITECT & SCENARIO CONTEXT - OMNICORTEX ATTUNED]:\n${formattedCtx}\n\nUser Query:\n${lastUserMsg}`
-          : `${AIME_SYSTEM_PROMPT}\n\nUser Query:\n${lastUserMsg}`,
+          ? `${effectiveSystemInstruction}\n\n[ARCHITECT & SCENARIO CONTEXT - OMNICORTEX ATTUNED]:\n${formattedCtx}\n\nUser Query:\n${lastUserMsg}`
+          : `${effectiveSystemInstruction}\n\nUser Query:\n${lastUserMsg}`,
         tier: tierConfig,
         onChunk
       });
@@ -561,8 +713,8 @@ export async function streamChatContent({ messages, context = "", model = "gemin
   }
 
   const systemInstructionText = formattedCtx
-    ? `${AIME_SYSTEM_PROMPT}\n\n[ARCHITECT & SCENARIO CONTEXT - OMNICORTEX ATTUNED]:\n${formattedCtx}`
-    : AIME_SYSTEM_PROMPT;
+    ? `${effectiveSystemInstruction}\n\n[ARCHITECT & SCENARIO CONTEXT - OMNICORTEX ATTUNED]:\n${formattedCtx}`
+    : effectiveSystemInstruction;
   const normalizedContents = messages.map((msg) => ({
     role: msg.role === 'user' ? 'user' : 'model',
     parts: [{ text: msg.content || '' }]
@@ -570,7 +722,7 @@ export async function streamChatContent({ messages, context = "", model = "gemin
   if (normalizedContents.length === 0 || normalizedContents[0].role !== 'user') {
     normalizedContents.unshift({
       role: 'user',
-      parts: [{ text: 'System: Initiate conversation with ARCHITECT.' }]
+      parts: [{ text: resolvedRole === 'operator' ? 'System: Initiate session.' : 'System: Initiate conversation with ARCHITECT.' }]
     });
   }
 
@@ -582,11 +734,14 @@ export async function streamChatContent({ messages, context = "", model = "gemin
     },
     model,
     onChunk,
-    buildFallback: () => `[AIME LOCAL COGNITION]: Acknowledged, ARCHITECT. Analyzing query "${lastUserMsg}" with local BASTION tactical heuristics and OMNICORTEX rules knowledge.\n\n*Target Context:* ${formattedCtx ? formattedCtx.slice(0, 120) + '...' : 'General ADE Studio'}\n\n*(Note: To connect live Gemini API streaming, configure your Gemini API Key in Settings).*`
+    buildFallback: () => `[AIME LOCAL COGNITION]: Acknowledged${resolvedRole === 'operator' ? '' : ', ARCHITECT'}. Analyzing query "${lastUserMsg}" with local BASTION tactical heuristics and OMNICORTEX rules knowledge.\n\n*Target Context:* ${formattedCtx ? formattedCtx.slice(0, 120) + '...' : 'General ADE Studio'}\n\n*(Note: To connect live Gemini API streaming, configure your Gemini API Key in Settings).*`
   });
 }
 
 export default {
+  AIME_ROLE_DIRECTIVES,
+  buildAimeSystemInstruction,
+  assembleAimeContext,
   AIME_SYSTEM_PROMPT,
   formatContext,
   generateContent,

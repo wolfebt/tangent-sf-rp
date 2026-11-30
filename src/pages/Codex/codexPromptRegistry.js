@@ -28,6 +28,17 @@ import {
   Globe,
   Dna
 } from 'lucide-react';
+import { TANGENT_AXIOMS_FULL, SSOT_VERSION } from '../../constants/tangentCanonicalAxioms.ts';
+
+/**
+ * Shared immutable KV-cached system preamble for all 35 Codex dataset ingestion prompts (SSOT v6.309).
+ */
+export const CODEX_INGESTION_SYSTEM_PREAMBLE = `${TANGENT_AXIOMS_FULL}
+
+[CODEX INGESTION & DUAL-KEY COMPATIBILITY RULES (SSOT v${SSOT_VERSION})]:
+- Output strictly valid raw JSON with zero conversational wrappers, zero LaTeX ($...$), and zero ASCII-36 currency symbols (write Credits, Cr, MCr, BCr).
+- Emit canonical v6.309 field names alongside dual-key read aliases where requested: cp + costs.bp, craft_cr + craft_dc, penetration + ap, max_agi + max_dex, armor_domain + field_dr + shield_mp, and 9-digit twp + uwp.
+- Visual prompts must adhere exclusively to 00.03 4k HI-FI CHROMA (<4,000 chars, lowercase void black, zero 8k/16k outside negative_keywords).`;
 
 /**
  * Strips LaTeX math notation ($...$ or $$...$$) and replaces with plain text.
@@ -94,7 +105,7 @@ export const OMNICORTEX_DATASETS = [
   {
     "name": "String (Common name of the specific sub-species, e.g., 'Dar' or 'Celestine')",
     "title": "String (Formal cultural or caste title, e.g., 'Dar (Auluran Hunter Caste)')",
-    "parent_species": "String (Exact canonical lineage: 'Aeld (Elven Bloodlines)', 'Asi (Fey Lineages)', 'Aulurans (Cat Folk)', 'Humans (Gen-E)', 'Humans (Variants)', 'Independent Xenotypes', 'Kitin (Genomatrix Collective)', 'Progenitors (Ancients)', 'Sha\\'Nor (Void Lineages)', 'Synthetics (Artificial Lifeforms)')",
+    "parent_species": "String (Exact canonical lineage: 'Aeld (Elven Bloodlines)', 'Asi (Fey Lineages)', 'Aulurans (Cat Folk)', 'Humans (Gen-E)', 'Humans (Variants)', 'Independent Xenotypes', 'Kannid', 'Kitin (Genomatrix Collective)', 'Orll', 'Progenitors (Ancients)', 'Sha\\'Nor (Void Lineages)', 'Synthetics (Artificial Lifeforms)')",
     "description": "String (1-2 sentence elevator pitch of the species)",
     "stigma": "String (Reaction penalty, e.g., 'Xeno (-2)' or 'None')",
     "homeworld": "String (Origin planet or habitat, e.g., 'Aulura Prime')",
@@ -257,7 +268,7 @@ export const OMNICORTEX_DATASETS = [
       recommended_ml: ["ML 0"],
       keywords: "combat, accuracy, aim, ranged, focus",
       negative_keywords: "melee, brute force, primitive",
-      prerequisite: ["Firearms 3+", "Reflex 3+"],
+      prerequisite: ["Ballistic 3+", "Agility 3+"],
       costs: {
         bp: 5,
         credits: 0,
@@ -503,20 +514,23 @@ export const OMNICORTEX_DATASETS = [
       "String (Recommended skills, e.g. 'Survival', 'Mechanics', 'Small Arms')"
     ],
     "recommended_features": [
-      "String (Tailored faction features available at 1 CP discount, e.g. 'Tough', 'Pain Tolerance', 'Endurance', 'Burst Attack', 'Weapon Improvisation', 'Gearhead', 'Benefit (Authority)', 'Tracker')"
+      "String (Tailored faction features available at -1 CP discount, i.e., 2 CP, e.g. 'Tough', 'Pain Tolerance', 'Vocation', 'Burst Attack', 'Weapon Improvisation', 'Gearhead', 'Benefit (Authority)', 'Tracker')"
+    ],
+    "faction_traits": [
+      "String (2 Free Faction Traits at 0 CP under LAW-04, e.g. 'Independent Grit', 'Jack of All Trades')"
     ],
     "bonus_features": [
-      "String (Inherent or distinctive faction perks/traits, e.g. 'Independent Grit', 'Jack of All Trades')"
+      "String (Legacy alias for faction_traits)"
     ],
     "keywords": "String (Comma-separated guidance keywords / directives, e.g. 'frontier, industrial, self-reliant, militaristic')",
     "negative_keywords": "String (Comma-separated negative railguards, e.g. 'pacifist, primitive, core-loyalist')",
     "origin_profession_traits": [
       "String (Origin, career, or rank traits with game rules, e.g. 'Penal Recruit (Ranger): Advantage on Willpower saves vs Fear; Disadvantage on Social checks against Coalition Authority')"
     ],
-    "setting_style": "String (HIFI CHROMA SETTING STYLE visual genre, e.g. 'Dieselpunk, Used Future, Frontier Industrialists, Blocky and Functional')",
-    "context_palette": "String (HIFI CHROMA CONTEXT architectural silhouettes, environmental context, and color palette, e.g. 'Brutalist prefabs, heavy refineries, hazard stripes; Palette: Dust Brown, Faded Denim, Olive Drab')",
-    "lighting_mood": "String (HIFI CHROMA ATMOSPHERE visual atmosphere, interior lighting, and tone, e.g. 'Industrial decay, smog-choked, oppressive low-key industrial lighting, sodium vapor')",
-    "image_prompt": "String (Comprehensive HIFI CHROMA modular AI image prompt for cinematic rendering of faction scenes and operatives)",
+    "setting_style": "String (00.03 HI-FI CHROMA SETTING STYLE visual genre, e.g. 'Used-Future Frontier Industrial, Modular Utility, Blocky and Functional')",
+    "context_palette": "String (00.03 HI-FI CHROMA CONTEXT architectural silhouettes, environmental context, and color palette, e.g. 'Heavy refineries, hazard stripes; Palette: Dust Brown, Slate, Olive Drab, lowercase void black contrast')",
+    "lighting_mood": "String (00.03 HI-FI CHROMA ATMOSPHERE visual atmosphere, interior lighting, and tone, e.g. 'Volumetric dust shafts, moody low-key industrial lighting, warm amber vapor')",
+    "image_prompt": "String (Comprehensive 4k HI-FI CHROMA modular AI image prompt under 4,000 chars, lowercase void black, zero 8k/16k)",
     "attitude": "String (Default demeanor in diplomacy and negotiations)",
     "goals": "String (Short-term and long-term strategic plans)",
     "social_strengths": "String (Institutional advantages, industrial scale, intelligence networks)",
@@ -544,9 +558,9 @@ export const OMNICORTEX_DATASETS = [
 
 **PARSING HEURISTICS & RULES:**
 1. **Snake Case Keys:** Use snake_case for all multi-word keys (e.g. driving_mandate, social_structure, symbol_sigil, tech_level, prominent_species).
-2. **20-Point Skill Packages:** Preserve the exact skill points allocations in the \`skill_package\` array.
-3. **Recommended Features Discount:** Extract recommended features into \`recommended_features\` (players receive these at a 1 CP discount).
-4. **HIFI CHROMA Protocols:** Accurately extract the HIFI CHROMA visual synthesis protocols into \`setting_style\` (SETTING STYLE), \`context_palette\` (CONTEXT), \`lighting_mood\` (ATMOSPHERE), and \`image_prompt\` (complete HIFI CHROMA modular prompt).
+2. **LAW-04 Background Package:** Preserve 20 Free Skill Ranks in \`skill_package\`, 2 Free Faction Traits in \`faction_traits\` (mirrored to \`bonus_features\`), and ALL Recommended Features at -1 CP discount (2 CP, min 1 CP) in \`recommended_features\`.
+3. **Recommended Features Discount:** Extract recommended features into \`recommended_features\` (ALL Pillar Recommended Features receive -1 CP discount per LAW-04).
+4. **4k HI-FI CHROMA Protocols (LAW-42 & LAW-55):** Accurately extract the 00.03 HI-FI CHROMA visual synthesis protocols into \`setting_style\`, \`context_palette\`, \`lighting_mood\`, and \`image_prompt\` (4k raw imagery max, <4,000 chars, lowercase void black, zero Earth/brand terms).
 5. **Clean Numeric Levels:** Ensure \`tech_level\` and \`meta_level\` are integer numbers (0-5).
 6. **Output Requirement:** Output ONLY the valid JSON array of objects. Do NOT wrap in conversational prose.
 
@@ -619,7 +633,7 @@ export const OMNICORTEX_DATASETS = [
       recommended_features: [
         "Tough",
         "Pain Tolerance",
-        "Endurance",
+        "Athletics",
         "Burst Attack",
         "Weapon Improvisation",
         "Gearhead",
@@ -630,6 +644,10 @@ export const OMNICORTEX_DATASETS = [
         "Crushing Blow",
         "Headstrong"
       ],
+      faction_traits: [
+        "Independent Grit",
+        "Jack of All Trades"
+      ],
       bonus_features: [
         "Independent Grit",
         "Jack of All Trades"
@@ -637,40 +655,40 @@ export const OMNICORTEX_DATASETS = [
       recommended_species: ["Humans (Hardened Frontier Genotype)"],
       recommended_origins: ["Frontier Outpost", "Industrial Heavy"],
       recommended_occupations: ["Soldier", "Technical & Crafting", "Civilian & Labor"],
-      recommended_skills: ["Survival", "Mechanics", "Small Arms", "Pilot"],
+      recommended_skills: ["Survival", "Mechanics", "Ballistic", "Vocation (Pilot)"],
       keywords: "frontier, industrial, self-reliant, militaristic, grit, used-future",
       negative_keywords: "pacifist, primitive, core-loyalist, psionic-elite",
       origin_profession_traits: [
         "Penal Recruit (Ranger): Gain Advantage on Willpower saves vs Fear; Disadvantage on Social checks against Coalition Authority (due to 'The Bit').",
-        "Federal Authority (Marshal): Supreme Jurisdiction to commandeer vehicles/access scenes using Status/Intimidate."
+        "Federal Authority (Marshal): Supreme Jurisdiction to commandeer vehicles/access scenes using Diplomacy/Intimidation."
       ],
-      setting_style: "Dieselpunk, Used Future, Frontier Industrialists, Blocky and Functional",
-      context_palette: "Brutalist prefabs, heavy refineries, hazard stripes, hydraulic cables, heavy treads, rust, rotary cannons, ballistic cloth dusters. Palette: Dust Brown, Faded Denim, Olive Drab (Frontier); Rain Grey, Sodium Yellow (Urban).",
-      lighting_mood: "Industrial decay, smog-choked, oppressive. Low-key industrial lighting, harsh sun, or perpetual rain with neon glare and sodium vapor.",
-      image_prompt: "Brutalist frontier outpost in a dust-choked alien canyon, massive tracked industrial land-trains, battered colonial marshals in duster coats with heavy kinetic rifles, hazard yellow markings, sodium vapor lighting, cinematic dieselpunk sci-fi.",
+      setting_style: "Used-Future Frontier Industrial, Modular Utility, Blocky and Functional",
+      context_palette: "Ferrocrete prefabs, heavy refineries, hazard stripes, hydraulic cables, heavy treads, rust, rotary cannons, ballistic cloth dusters. Palette: Dust Brown, Faded Cloth, Olive Drab (Frontier); Slate Grey, Amber Hazard (Urban), void black shadows.",
+      lighting_mood: "Industrial haze, low-key volumetric lighting, harsh solar glare, or perpetual rain with cold cyan reflections and warm amber vapor.",
+      image_prompt: "Industrial frontier outpost in a dust-choked alien canyon, massive tracked land-trains, weathered colonial marshals in ballistic trenchcoats with heavy kinetic rifles, hazard yellow markings, warm amber vapor lighting, Photorealistic Cinematic Art, 4k raw imagery, void black shadow depth.",
       attitude: "Fiercely protective, skeptical of core authorities, pragmatic",
       goals: "Preserve frontier sovereignty, expand Copian agrarian trade, resist Core World hegemony",
       social_strengths: "Extreme resilience, industrial manufacturing scale, self-reliant population",
       social_weaknesses: "Rampant oligarchic corruption, internal class resentment, volatile penal legions",
       scene_vignettes: [
         "The Marshal Garrison: 2-story reinforced concrete prefab blockhouse holding back frontier outlaws.",
-        "Hephaestus Refinery: 5-story industrial spire belching sulfur into smog-choked skies over slum habs.",
-        "The Copia Agri-Spire: 20-story brutalist greenhouse accelerating synthetic grain harvests."
+        "Thermal Refinery: 5-story industrial spire venting sulfur into hazy skies over hab-blocks.",
+        "The Copia Agri-Spire: 20-story geometric greenhouse accelerating synthetic grain harvests."
       ],
-      expansion_modules: "The Copia System (The Gilded Heart): Hephaestus-V (The Forge), The Agrarian Trinity (Demeter, Ceres-Alpha, Sylvanus), Helios Orbital Arrays, Tartarus Asteroid Belt.",
+      expansion_modules: "The Copia System (The Gilded Heart): Thermal-V (The Forge), The Agrarian Core, Orbital Arrays, Ring Asteroid Belt.",
       modifiers: [
         { target: "Wealth Score", type: "wealth", value: 0, mode: "inherent" }
       ],
       costs: {
+        cp: 0,
         bp: 0,
         credits: 0,
         nodes: 0,
         sockets: 0,
-        strain: 0,
-        focus: 0,
-        ap: 0
+        essence: 0,
+        kp: 0
       },
-      mechanic: "Operators from this faction receive 20 points for faction skills and can purchase recommended features at a 1 CP discount.",
+      mechanic: "Operators from this faction receive 20 Free Skill Ranks, 2 Free Faction Traits at 0 CP, and -1 CP discount (2 CP, min 1 CP) on all Recommended Features.",
       note: "Architect Secret: Copian robber-barons secretly fund frontier raiders to drive independent homesteaders into debt and corporate vassalage."
     }
   },
@@ -703,15 +721,15 @@ export const OMNICORTEX_DATASETS = [
     "tech_level": 3,
     "meta_level": 0,
     "modifiers": [
-      { "target": "Firearms", "type": "skill", "value": 1, "mode": "inherent" },
+      { "target": "Ballistic", "type": "skill", "value": 1, "mode": "inherent" },
       { "target": "General Skill Pool", "type": "skill", "value": 2, "mode": "choice_pool" }
     ],
-    "mechanic": "String (Operational rules, resource access, and career perks)",
+    "mechanic": "String (Operational rules, 20 Free SP pool, 2 Free Traits, -1 CP all Recommended Features, and career perks)",
     "recommended_species": ["String (Recommended species suited for this occupation)"],
     "recommended_factions": ["String (Recommended factions employing or commissioning this role)"],
     "recommended_origins": ["String (Recommended origins where this vocation naturally emerges)"],
-    "recommended_skills": ["String (Recommended professional skills)"],
-    "recommended_features": ["String (Recommended features granted with -1 CP discount)"],
+    "recommended_skills": ["String (Recommended canonical 88 skills)"],
+    "recommended_features": ["String (Recommended features — ALL receive -1 CP discount = 2 CP, min 1 CP per LAW-04)"],
     "keywords": "String (Comma-separated positive directives adding weight for AI and operators)",
     "negative_keywords": "String (Comma-separated negative railguards reducing weight for AI and operators)",
     "note": "String or null (Common contacts, starting gear packages, Architect hooks)"
@@ -719,7 +737,7 @@ export const OMNICORTEX_DATASETS = [
 ]
 
 **PARSING HEURISTICS & RULES:**
-1. **Skill & Attribute Packages:** Convert granted vocational skills and attribute adjustments into discrete entries inside the modifiers array.
+1. **Skill & Attribute Packages (LAW-04):** Occupations grant 20 Free Skill Ranks, 2 Free Traits at 0 CP, and -1 CP on ALL Recommended Features. Convert granted vocational skills into discrete entries using canonical 88 skill names (e.g. Ballistic, Athletics, Alertness, Vocation (Engineer)).
 2. **Demographic & Mechanical Synergies:** Extract recommended_species, recommended_factions, recommended_origins, recommended_skills, and recommended_features (-1 CP discount) into string arrays.
 3. **AI Guidance:** Extract keywords (adds weight) and negative_keywords (reduces weight / railguards) for operator and AI reference.
 4. **Output Requirement:** Output ONLY the valid JSON block.
@@ -736,20 +754,20 @@ export const OMNICORTEX_DATASETS = [
     sampleItem: {
       name: "Void Marine",
       description: "Frontline zero-gravity breach and boarding specialists trained for ship-to-ship tactical actions.",
-      prerequisite: ["Might 2+", "Stamina 2+"],
+      prerequisite: ["Strength 2+", "Stamina 2+"],
       trait: ["Zero-G Combatant"],
       tech_level: 3,
       meta_level: 0,
       modifiers: [
-        { target: "Firearms", type: "skill", value: 2, mode: "inherent" },
+        { target: "Ballistic", type: "skill", value: 2, mode: "inherent" },
         { target: "Armor Handling", type: "skill", value: 1, mode: "inherent" },
         { target: "Athletics", type: "skill", value: 1, mode: "inherent" }
       ],
-      mechanic: "Suffers no penalties to movement or weapon recoil while operating in low or zero gravity.",
+      mechanic: "Grants 20 Free SP and 2 Free Traits; suffers no penalties to movement or recoil while operating in zero gravity.",
       recommended_species: ["Human (Spacer)", "Synthetics"],
-      recommended_factions: ["Ascendancy Fleet", "Free Trade Consortium"],
+      recommended_factions: ["The Ascendancy", "The Coalition"],
       recommended_origins: ["Deep Void & Station", "Military Stronghold"],
-      recommended_skills: ["Firearms", "Armor Handling", "Athletics"],
+      recommended_skills: ["Ballistic", "Zero-G", "Athletics"],
       recommended_features: ["Zero-G Combatant", "Breach Specialist"],
       keywords: "void, boarding, tactical, zero-g, kinetic",
       negative_keywords: "diplomacy, unarmed, peaceful, primitive",
@@ -768,10 +786,10 @@ export const OMNICORTEX_DATASETS = [
     targetCollection: 'invocations',
     icon: Zap,
     color: '#a855f7',
-    description: 'Parse raw psionics, metaphysics, invocations, and special abilities into structured JSON documents with AP, strain, focus, and critical effects.',
+    description: 'Parse raw psionics, metaphysics, invocations, and special abilities into structured JSON documents with 0-KP Essence cost, manifestation CR, and LAW-54 Overchannel Burn.',
     promptText: `# SYSTEM INSTRUCTIONS: OMNICORTEX INVOCATION PARSER
 
-**ROLE:** You are an expert data engineer and RPG rules architect for Tangent SFF RPG. Your task is to parse raw magical, psionic, and meta-ability documentation into strict JSON documents for the OMNICORTEX database.
+**ROLE:** You are an expert data engineer and RPG rules architect for Tangent SF RP. Your task is to parse raw metaphysical and invocation documentation into strict JSON documents for the OMNICORTEX database (SSOT v6.309).
 
 **TASK:** Parse the provided text into a JSON array of objects adhering strictly to the schema below.
 
@@ -780,13 +798,14 @@ export const OMNICORTEX_DATASETS = [
   {
     "name": "String (Name of the invocation or special ability)",
     "description": "String (Narrative manifestation and sensory phenomenon)",
-    "discipline": "String (Associated discipline, e.g., 'telekinesis', 'pyromancy', 'biomancy')",
-    "meta_skill": "String (Governing skill, e.g., 'Metaphysics')",
+    "discipline": "String (Associated Metafocus discipline, e.g., 'meta-cosmic', 'meta-elemental', 'meta-bio', 'meta-mind', 'meta-shift', 'meta-will')",
+    "meta_skill": "String (Governing skill: 'Attune' or specific Metafocus discipline)",
     "area": ["String (Area pattern, e.g., 'Single Target', '10ft Radius Sphere', 'Cone')"],
     "effect": ["String (Effect type, e.g., 'Kinetic Force', 'Direct Damage', 'Barrier')"],
     "range": ["String (Range band, e.g., 'Touch', 'Short (30ft)', 'Extreme (1000m)')"],
     "target": ["String (Target restrictions, e.g., 'One Sophont', 'Unliving Matter')"],
     "prerequisite": ["String (Required Meta Level, discipline ranks, or features)"],
+    "manifestation_cr": 18,
     "design_dc": 18,
     "craft_dc": 18,
     "tech_level": 0,
@@ -795,18 +814,18 @@ export const OMNICORTEX_DATASETS = [
     "duration": "String (Duration of effect, e.g., 'Instant', 'Sustained (Concentration)', '1 Hour')",
     "critical_details": {
       "score": "20",
-      "effect": ["String (Standard crit rider)"],
+      "effect": ["String (Standard crit rider — hits Shield MP & Vitality first; zero auto Vitality bypass per LAW-06)"],
       "success_effect": ["String (Critical success manifestation)"],
-      "failure_effect": ["String (Critical fumble or psychic backlash)"]
+      "failure_effect": ["String (Critical fumble or Overchannel Burn: 2 unmitigated Vitality per 1 Essence past 0)"]
     },
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
       "sockets": 0,
-      "strain": 2,
-      "focus": 2,
-      "ap": 2
+      "essence": 2,
+      "kp": 0
     },
     "sockets": {
       "max": 0,
@@ -817,15 +836,15 @@ export const OMNICORTEX_DATASETS = [
     "modifiers": [
       { "target": "Target Name", "type": "discipline", "value": 1, "mode": "inherent" }
     ],
-    "mechanic": "String (Exact combat mechanics, damage formulas, saves, DCs, opposed checks)",
-    "note": "String or null (Synergies, failure consequences, material foci)"
+    "mechanic": "String (Exact combat mechanics, damage formulas, saves as Passive Save CR, opposed checks)",
+    "note": "String or null (Synergies, Overchannel Burn +2 Vitality/pt, material foci)"
   }
 ]
 
 **PARSING HEURISTICS & RULES:**
-1. **Resource Accounting:** Map action points to costs.ap, strain expenditure to costs.strain, and focus expenditure to costs.focus.
+1. **0-KP Essence Accounting (LAW-20 & LAW-54):** Store Essence expenditure in costs.essence and keep costs.kp = 0 (Karma Points NEVER fuel Metaphysics). Cantrips <= CR 14 cost 0 Essence; Overchannel Burn deals 2 unmitigated Vitality per 1 Essence past 0 (overflowing to Health at 0 Vitality).
 2. **Arrays for Patterns:** area, effect, range, target, and prerequisite MUST be arrays of strings.
-3. **No LaTeX:** Write all damage and DC expressions as plain text (e.g. 2d8+3, CR 15 + ML).
+3. **No LaTeX:** Write all damage and CR expressions as plain text (e.g. 2d10+3 Kinetic, CR 15 + ML; never write DC).
 4. **Output Requirement:** Output ONLY the valid JSON block.
 
 **INPUT TEXT:**
@@ -838,14 +857,15 @@ export const OMNICORTEX_DATASETS = [
     ],
     sampleItem: {
       name: "Kinetic Lance",
-      description: "A focused pulse of compressed psionic force visible as an atmospheric distortion that pierces armor.",
-      discipline: "telekinesis",
-      meta_skill: "Metaphysics",
+      description: "A focused pulse of compressed metaphysical force visible as an atmospheric distortion.",
+      discipline: "meta-cosmic",
+      meta_skill: "Attune",
       area: ["Single Target"],
-      effect: ["Kinetic Force", "Armor Piercing"],
+      effect: ["Kinetic Force", "Penetrating"],
       range: ["Medium (60ft)"],
       target: ["One Visible Target"],
-      prerequisite: ["Meta Level 2+", "Telekinesis Rank 2"],
+      prerequisite: ["Meta Level 2+", "Meta-Cosmic Rank 2"],
+      manifestation_cr: 18,
       design_dc: 18,
       craft_dc: 18,
       tech_level: 0,
@@ -855,17 +875,17 @@ export const OMNICORTEX_DATASETS = [
       critical_details: {
         score: "20",
         effect: ["Target is knocked prone"],
-        success_effect: ["Double Damage and pushed back 15ft"],
-        failure_effect: ["Psychic backlash deals 1d4 Focus burn to caster"]
+        success_effect: ["2x Base Dice and pushed back 15ft (Vitality-first unless Shield MP absorbed)"],
+        failure_effect: ["Overchannel backlash triggers Fortitude Save CR 10 + Overchanneled"]
       },
       costs: {
+        cp: 0,
         bp: 0,
         credits: 0,
         nodes: 0,
         sockets: 0,
-        strain: 1,
-        focus: 2,
-        ap: 2
+        essence: 1,
+        kp: 0
       },
       sockets: {
         max: 0,
@@ -874,8 +894,8 @@ export const OMNICORTEX_DATASETS = [
         allocated: []
       },
       modifiers: [],
-      mechanic: "Make a Metaphysics vs. Defense check. On hit, deals 3d8 Kinetic damage with AP 4.",
-      note: "Can be overcharged for +1d8 per additional Focus point spent."
+      mechanic: "Make an Attune + WIS check vs Defense (Defender wins ties). On hit, deals 3d10 Kinetic damage with Penetration 4.",
+      note: "Overchannel Burn inflicts 2 unmitigated Vitality per Essence point spent below 0 (LAW-54)."
     }
   },
 
@@ -1078,7 +1098,7 @@ export const OMNICORTEX_DATASETS = [
     },
     "modifications": [],
     "modifiers": [
-      { "target": "Perception", "type": "skill", "value": 2, "mode": "inherent" }
+      { "target": "Alertness", "type": "skill", "value": 2, "mode": "inherent" }
     ],
     "mechanic": "String (Operational rules, sensor ranges, battery life, activated abilities)",
     "note": "String or null (Maintenance, recharge cycles, table notes)"
@@ -1146,7 +1166,7 @@ export const OMNICORTEX_DATASETS = [
       },
       modifications: [],
       modifiers: [
-        { target: "Perception", type: "skill", value: 2, mode: "inherent" }
+        { target: "Alertness", type: "skill", value: 2, mode: "inherent" }
       ],
       mechanic: "Active ping reveals hidden targets within 200m line of sight. Battery lasts 24 operational hours.",
       note: "Can be linked to smartlink HUD."
@@ -1183,6 +1203,7 @@ export const OMNICORTEX_DATASETS = [
     "keywords": "String (Comma-separated search keywords / positive directives, e.g. 'ballistic, assault, kinetic, rapid fire, armor piercing')",
     "negative_keywords": "String (Comma-separated negative railguards / exclusions, e.g. 'pacifist, non-lethal, primitive, stealth only')",
     "availability": "String (e.g., 'Common', 'Restricted', 'Military', 'Illegal')",
+    "craft_cr": 18,
     "design_dc": 18,
     "craft_dc": 18,
     "size": ["species_size-medium"],
@@ -1190,7 +1211,7 @@ export const OMNICORTEX_DATASETS = [
     "quality": "String (Exact enum: 'Bad', 'Poor', 'Standard', 'Good', 'Exceptional', 'Mastercrafted')",
     "durability": 30,
     "prerequisite": ["String (Required strength, features, or proficiency)"],
-    "skill": "String (Governing skill, e.g., 'Rifles', 'Heavy Ballistic', 'Blades', 'Unarmed')",
+    "skill": "String (Canonical 88 skill: 'Ballistic', 'Energy', 'Heavy Weapons', 'Heavy Energy', 'Melee', 'Ranged', 'Unarmed')",
     "special": ["String (Weapon tags, e.g., 'Concealable', 'Silent', 'High Recoil', 'Stun')"],
     "area": ["String or null"],
     "effect": ["String or null"],
@@ -1199,8 +1220,9 @@ export const OMNICORTEX_DATASETS = [
     "origin": ["String (Faction or planetary origin)"],
     "creator": ["String (Manufacturer)"],
     "classification": "String (Exact enum: 'Melee (Slashing)', 'Melee (Blunt)', 'Melee (Piercing)', 'Ranged (Ballistic)', 'Heavy (Ballistic)', 'Ranged (Energy)', 'Heavy (Energy)')",
-    "damage": "String (Dice expression: '2d8+2', '3d6', '1d10')",
-    "damage_type": "String (Exact enum: 'Kinetic', 'Force', 'Thermal (Pyro/Cryo)', 'Voltic (Electrical)', 'Sonic', 'Corrosive (Acid)', 'Psychic/Metaphysical')",
+    "damage": "String (Canonical Dice expression: '2d10+2', '3d10', '2d6')",
+    "damage_type": "String (23 Canonical Types: 'Energy', 'Thermal', 'Cryo', 'Voltic', 'Disruptor', 'EMP', 'Ion', 'Radiation', 'Kinetic', 'Force', 'Concussive', 'Sonic', 'Bleed', 'Acid', 'Corrosive', 'Biological', 'Toxin', 'Disease', 'Asphyxiation', 'Psyche', 'Dimensional', 'Phase', 'Spectral')",
+    "penetration": 2,
     "ap": 2,
     "ammunition": "String (Capacity and type, e.g., '30 (Standard Ballistic Magazine)', '10 (Heavy Power Cell)')",
     "power_source": "String (Standard Magazine, Power Cell, Chemical Reactor, None)",
@@ -1213,18 +1235,18 @@ export const OMNICORTEX_DATASETS = [
     "component": ["String (Integrated scopes, muzzles, grips)"],
     "critical_details": {
       "score": "20",
-      "effect": ["String (Critical hit effect)"],
-      "success_effect": ["Double Damage"],
+      "effect": ["String (Critical hit effect — Vitality-first per LAW-06 unless explicit weapon property states otherwise)"],
+      "success_effect": ["2x Base Weapon Damage Dice"],
       "failure_effect": ["Weapon Jam / Misfire"]
     },
     "costs": {
+      "cp": 0,
       "bp": 0,
-      "credits": 750,
+      "credits": 640,
       "nodes": 0,
       "sockets": 3,
-      "strain": 0,
-      "focus": 0,
-      "ap": 0
+      "essence": 0,
+      "kp": 0
     },
     "sockets": {
       "max": 3,
@@ -1234,14 +1256,14 @@ export const OMNICORTEX_DATASETS = [
     },
     "modifications": [],
     "modifiers": [],
-    "mechanic": "String (Full tactical rules, recoil effects, special attack options)",
+    "mechanic": "String (Full tactical rules, Penetration, recoil effects, special attack options — never write DC)",
     "note": "String or null (Maintenance, ammunition costs, Architect notes)"
   }
 ]
 
 **PARSING HEURISTICS & RULES:**
-1. **Discrete Mechanical Fields:** Never combine damage and damage type into one string. damage is the dice string (e.g. 2d8), damage_type is the enum (e.g. Kinetic).
-2. **Penetration:** Armor penetration rating is stored as a number in ap.
+1. **Discrete Mechanical Fields:** Never combine damage and damage type into one string. damage is the canonical dice string (e.g. 2d10 or 2d6), damage_type is one of the 23 Canonical Damage Types.
+2. **Penetration & Dual-Key Compatibility:** Store Penetration rating in both penetration and ap; store Crafting CR in craft_cr, craft_dc, and design_dc; verify EUFT price via LAW-56.
 3. **No LaTeX:** Use plain text formulas.
 4. **Output Requirement:** Output ONLY the valid JSON block.
 
@@ -1267,14 +1289,15 @@ export const OMNICORTEX_DATASETS = [
       keywords: "energy, plasma, carbine, rapid fire, thermal burn",
       negative_keywords: "pacifist, non-lethal, primitive, acoustic",
       availability: "Restricted",
+      craft_cr: 20,
       design_dc: 20,
       craft_dc: 20,
       size: ["species_size-medium"],
       weight: 3.5,
       quality: "Standard",
       durability: 35,
-      prerequisite: ["Energy Weapons 2+"],
-      skill: "Energy Weapons",
+      prerequisite: ["Energy 2+"],
+      skill: "Energy",
       special: ["Thermal Burn"],
       area: [],
       effect: [],
@@ -1283,8 +1306,9 @@ export const OMNICORTEX_DATASETS = [
       origin: ["Solari Foundries"],
       creator: ["Solari Ordnance"],
       classification: "Ranged (Energy)",
-      damage: "3d8",
-      damage_type: "Thermal (Pyro/Cryo)",
+      damage: "2d10+4",
+      damage_type: "Thermal",
+      penetration: 3,
       ap: 3,
       ammunition: "24 (Standard Cell)",
       power_source: "Power Cell",
@@ -1298,17 +1322,17 @@ export const OMNICORTEX_DATASETS = [
       critical_details: {
         score: "19-20",
         effect: ["Target ignited for 1d6 ongoing thermal damage"],
-        success_effect: ["Double Damage and melts 1 point of armor DR"],
+        success_effect: ["2x Base Weapon Dice and reduces armor DR by 1"],
         failure_effect: ["Thermal vent overheat requires 1 round cool down"]
       },
       costs: {
+        cp: 0,
         bp: 0,
-        credits: 1100,
+        credits: 2560,
         nodes: 0,
         sockets: 3,
-        strain: 0,
-        focus: 0,
-        ap: 0
+        essence: 0,
+        kp: 0
       },
       sockets: {
         max: 3,
@@ -1318,8 +1342,8 @@ export const OMNICORTEX_DATASETS = [
       },
       modifications: [],
       modifiers: [],
-      mechanic: "Burst fire expends 3 rounds for +2 to attack roll or +1d8 damage.",
-      note: "Cell replacement requires 1 AP."
+      mechanic: "Burst fire expends 3 charges for +2 to attack check or +1d10 damage.",
+      note: "Cell reload uses standard action economy."
     }
   },
 
@@ -1353,21 +1377,26 @@ export const OMNICORTEX_DATASETS = [
     "keywords": "String (Comma-separated search keywords / positive directives, e.g. 'ballistic, powered exoskeleton, sealed, heavy plate, stealth mesh')",
     "negative_keywords": "String (Comma-separated negative railguards / exclusions, e.g. 'stealth, high-mobility, unarmored, primitive, unpowered')",
     "availability": "String (e.g., 'Common', 'Restricted', 'Military')",
+    "craft_cr": 16,
     "design_dc": 16,
     "craft_dc": 16,
     "size": ["species_size-medium"],
     "weight": 8.0,
     "quality": "String (Exact enum: 'Bad', 'Poor', 'Standard', 'Good', 'Exceptional', 'Mastercrafted')",
     "durability": 50,
-    "prerequisite": ["String (Armor proficiencies or minimum Might)"],
-    "skill": "String (Governing skill, e.g., 'Armor Handling', 'Combat Defense')",
+    "prerequisite": ["String (Armor proficiencies or minimum Strength)"],
+    "skill": "String (Governing skill: 'Defense', 'Exosuit', 'Vocation')",
     "origin": ["String (Faction or planetary origin)"],
     "creator": ["String (Manufacturer)"],
     "design": ["String (Design model)"],
     "classification": ["String (Civilian, Ballistic, Sealed, Powered)"],
     "material": ["String (Materials: 'Plasteel', 'Ceramite', 'Titanium Mesh', 'Carbon Weave')"],
     "body_locations": ["String (Locations covered: 'Full Body', 'Torso', 'Head', 'Limbs')"],
+    "armor_domain": "String (Exact enum: 'Bio', 'Cyber', 'Meta', 'Wearable')",
+    "field_dr": 0,
+    "shield_mp": 0,
     "coverage": "String (Exact enum: 'Partial', 'Standard', 'Sealed', 'Reinforced', 'Bulwark')",
+    "max_agi": 4,
     "max_dex": 4,
     "mobility_penalty": 0,
     "faction_skin": "String (Cultural skin)",
@@ -1406,8 +1435,8 @@ export const OMNICORTEX_DATASETS = [
 ]
 
 **PARSING HEURISTICS & RULES:**
-1. **Agility Limits:** max_dex and mobility_penalty MUST be numbers.
-2. **Exact Coverage:** coverage must strictly be one of: Partial, Standard, Sealed, Reinforced, Bulwark.
+1. **Agility Limits & Shield MP (LAW-51):** max_agi (mirrored to max_dex) and mobility_penalty MUST be numbers. When field_dr > 0, compute shield_mp = 5 * field_dr * scale (1+ MP blocks Called Shot/Precision/Sneak/Crit riders).
+2. **Exact Coverage & Armor Domain:** coverage must be Partial, Standard, Sealed, Reinforced, or Bulwark; armor_domain must be Bio, Cyber, Meta, or Wearable (Cross-Domain Diminishing Returns = Highest + ceil(Other/5)).
 3. **Output Requirement:** Output ONLY the valid JSON block.
 
 **INPUT TEXT:**
@@ -1541,7 +1570,13 @@ export const OMNICORTEX_DATASETS = [
     "modifications": [],
     "modifiers": [],
     "mechanic": "String (Reactor output, cockpit life support, ejection protocols, movement speeds)",
-    "note": "String or null (Maintenance cycles, fuel requirements, field repair DCs)",
+    "note": "String or null (Maintenance cycles, fuel requirements, field repair CRs)",
+    "mount_allocation": {
+      "usable_mounts_total": "5 * Scale",
+      "class_a_envelope": "Array (k * Scale envelope systems incl. [Scale - 1]M Multi-Crew Consoles & 0.5 * Scale FTL)",
+      "class_b_discrete": "Array (0M Step 3 primary core/cockpit/drive & 0M Ready Drums)",
+      "garaging_tier": "String (14-tier footprint: 0M micro-drone locker Miniscule-Tiny, 0.5M Small, 1M = 1x Scale Medium..Mega Colossal)"
+    },
     "recommended_tl": ["TL 3", "TL 4"],
     "recommended_ml": ["ML 0"],
     "keywords": "String (Comma-separated positive resonance directives e.g., 'heavy assault, frontline armor, bipedal walker, jump jets')",
@@ -1550,8 +1585,8 @@ export const OMNICORTEX_DATASETS = [
 ]
 
 **PARSING HEURISTICS & RULES:**
-1. **Hardpoint Sockets:** Frame mounting hardpoints are stored in sockets.max with tier 'Hardpoint'.
-2. **Durability:** Structure Points (sp) and Damage Resistance (dr) must be numbers.
+1. **LAW-57 Two-Class Tier 2 Mounts & 14-Tier Garaging:** Mecha usable mounts = 5 * Scale split between Class A Hull-Envelope (k * Scale) and Class B Discrete (0M core/cockpit/drive & 0M Ready Drums). Garaging footprint follows 14-tier scaling (0M locker, 0.5M Small, 1M = 1x Scale Medium to Mega Colossal 320M). Keep sockets.tier = 'Hardpoint' for UI compatibility.
+2. **Pre-Calculated Durability:** Structure Points (sp) and Damage Resistance (dr) are pre-calculated table numbers (never double-multiply).
 3. **Output Requirement:** Output ONLY the valid JSON block.
 
 **INPUT TEXT:**
@@ -1631,7 +1666,7 @@ export const OMNICORTEX_DATASETS = [
 [
   {
     "name": "String (Structure Designation / Blueprint Name)",
-    "style": "String (Architectural style, e.g., 'Brutalist', 'Gothic Arcology', 'Modular High-Tech')",
+    "style": "String (Architectural style, e.g., 'Brutalist', 'Monumental Citadel Arcology', 'Modular High-Tech')",
     "footprint": "String (Exact enum: 'Miniscule', 'Fine', 'Diminutive', 'Tiny', 'Small', 'Medium', 'Large', 'Huge', 'Gargantuan', 'Colossal', 'Enormous', 'Titanic', 'Super Gargantuan', 'Mega Colossal')",
     "height_class": "String (Exact enum: 'Single', 'Duplex', 'Multi-Story', 'Mid-Rise', 'High-Rise', 'Skyscraper')",
     "stories": 4,
@@ -1675,7 +1710,7 @@ export const OMNICORTEX_DATASETS = [
 ]
 
 **PARSING HEURISTICS & RULES:**
-1. **Module Capacity:** Facility modules (medical bays, hangars, barracks) are counted in sockets.max with tier 'Module'.
+1. **Module Capacity & Two-Tier 20% Mobile Architecture Tax (Q-303):** Facility modules are counted in sockets.max with tier 'Module'. Mobile architectures apply max(0.5 Mounts [0.05 Modules], 20%) below 1.0 Module vs ceil(20% Modules, min 1.0 Module) at 1.0+ Modules, plus 2% annual upkeep; Disconnected Modules price separately from Shell CR.
 2. **Output Requirement:** Output ONLY the valid JSON block.
 
 **INPUT TEXT:**
@@ -1874,7 +1909,7 @@ export const OMNICORTEX_DATASETS = [
 ]
 
 **PARSING HEURISTICS & RULES:**
-1. **Array Normalization:** origin_traits, native_languages, recommended_species, recommended_factions, recommended_occupations, recommended_skills, and recommended_features MUST be arrays of strings.
+1. **LAW-04 Sociological Grant & Array Normalization:** Origins grant 20 Free Skill Ranks, 2 Free Traits at 0 CP, and -1 CP (2 CP, min 1 CP) on ALL Recommended Features. origin_traits, native_languages, recommended_species, recommended_factions, recommended_occupations, recommended_skills, and recommended_features MUST be arrays of strings.
 2. **Modifiers:** Convert granted starting skill bonuses or attribute perks into structured modifier objects.
 3. **AI Guidance:** Extract keywords (adds weight) and negative_keywords (reduces weight / railguards) for operator and AI reference.
 4. **Output Requirement:** Output ONLY the valid JSON block.
@@ -1948,6 +1983,9 @@ export const OMNICORTEX_DATASETS = [
     "name": "String (Archetype title, e.g., 'Vanguard', 'Decker', 'Infiltrator')",
     "role": "String (Tactical / narrative function: 'Combat', 'Support', 'Tech', 'Mystic', 'Leadership', 'Survival')",
     "sphere": "String (Core sphere: 'Sentinels', 'Operatives', 'Visionaries', 'Savants')",
+    "archetype_guidance_cp": 80,
+    "is_optional_guidance": true,
+    "mbti_type": "String (4-letter MBTI alignment from 1.02.MBTIMapping, e.g. 'ISTJ', 'INTJ')",
     "description": "String (Narrative overview, combat profile, and team role)",
     "tech_level": 3,
     "meta_level": 0,
@@ -2050,24 +2088,24 @@ export const OMNICORTEX_DATASETS = [
     "meta_level": 0,
     "prerequisite": ["String (Required attributes, species, or conditions)"],
     "modifiers": [
-      { "target": "Perception", "type": "skill", "value": 1, "mode": "inherent" }
+      { "target": "Alertness", "type": "skill", "value": 1, "mode": "inherent" }
     ],
     "costs": {
-      "bp": 5,
+      "cp": 1,
+      "bp": 1,
       "credits": 0,
       "nodes": 0,
       "sockets": 0,
-      "strain": 0,
-      "focus": 0,
-      "ap": 0
+      "essence": 0,
+      "kp": 0
     },
-    "mechanic": "String (Active / passive tabletop mechanics, dice bonuses, roll advantages)",
+    "mechanic": "String (Active / passive tabletop mechanics, 2d10 modifiers, roll advantages)",
     "note": "String or null (Stacking rules and interaction notes)"
   }
 ]
 
 **PARSING HEURISTICS & RULES:**
-1. **CP Accounting:** cost_cp and costs.bp MUST match the positive integer cost.
+1. **CP Accounting (1 CP Pillar Traits):** Pillar traits cost 1 CP (cost_cp = 1, costs.cp = 1, costs.bp = 1; Species Traits use 1/2/4 CP). cost_cp and costs.bp MUST match.
 2. **Associations:** Fill origin_association, occupation_association, or species_association where applicable.
 3. **Output Requirement:** Output ONLY the valid JSON block.
 
@@ -2082,7 +2120,7 @@ export const OMNICORTEX_DATASETS = [
     sampleItem: {
       name: "Prehensile Tail",
       trait_type: "Species Trait",
-      cost_cp: 5,
+      cost_cp: 1,
       origin_association: null,
       occupation_association: null,
       species_association: "Aulurans",
@@ -2094,13 +2132,13 @@ export const OMNICORTEX_DATASETS = [
         { target: "Athletics", type: "skill", value: 1, mode: "inherent" }
       ],
       costs: {
-        bp: 5,
+        cp: 1,
+        bp: 1,
         credits: 0,
         nodes: 0,
         sockets: 0,
-        strain: 0,
-        focus: 0,
-        ap: 0
+        essence: 0,
+        kp: 0
       },
       mechanic: "Allows holding an additional small object or weapon and grants advantage on climbing balance checks.",
       note: "Cannot be used to fire heavy two-handed weaponry."
@@ -2408,7 +2446,7 @@ Output ONLY a JSON array of Companion objects with keys: name, companion_type, f
       companion_rank: 3,
       cp: 3,
       description: 'Armored quadruped sensor-hound linked to its handler via encrypted neural telemetry.',
-      mechanic: 'Grants +2 Perception watch perimeter and 1d8 bite/taser grapple.'
+      mechanic: 'Grants +2 Alertness watch perimeter and 1d10 bite/taser grapple.'
     }
   },
   {
@@ -2434,7 +2472,7 @@ Output ONLY a JSON array of Modular Character statblock objects with keys: name,
       meta_level: 1,
       threat_rating: 20,
       description: 'Thermoptic-cloaked corporate wetwork operative armed with silenced flechette pistols.',
-      mechanic: 'Ambush Strike (+2d6 damage vs flat-footed targets); Thermoptic Cloak (+4 Stealth).'
+      mechanic: 'Ambush Strike (+2d6 damage when base attack penetrates Armor DR & Shield MP = 0); Thermoptic Cloak (+4 Stealth).'
     }
   },
   {
@@ -2445,22 +2483,25 @@ Output ONLY a JSON array of Modular Character statblock objects with keys: name,
     targetCollection: 'special_abilities',
     icon: Sparkles,
     color: '#facc15',
-    description: 'Parse standalone Special Abilities (5 CP base) built on Attribute Foundations and the 5-Step Invocation Matrix.',
+    description: 'Parse standalone Special Abilities (5 CP base) built on Attribute Foundations and the 5-Step Invocation Matrix (0 KP Essence).',
     promptText: `# SYSTEM INSTRUCTIONS: OMNICORTEX SPECIAL ABILITIES PARSER
-Output ONLY a JSON array of Special Ability objects with keys: name, isSpecialAbility (true), foundationAttribute, discipline, focus, meta_level, manifestation_dc, focus_cost, cp (5), description, mechanic.`,
+Output ONLY a JSON array of Special Ability objects with keys: name, isSpecialAbility (true), foundationAttribute, discipline, focus, meta_level, manifestation_cr, essence_cost, kp (0), cp (5), description, mechanic.`,
     expectedKeys: ['name', 'foundationAttribute', 'discipline', 'focus', 'manifestation_dc', 'focus_cost', 'cp', 'description', 'mechanic'],
     sampleItem: {
       name: 'Aetheric Resonance Pulse',
       isSpecialAbility: true,
       foundationAttribute: 'attr-wisdom',
       discipline: 'Energy',
-      focus: 'Kinesis',
+      focus: 'Meta-Cosmic',
       meta_level: 2,
+      manifestation_cr: 15,
       manifestation_dc: 15,
-      focus_cost: 3,
+      essence_cost: 1,
+      focus_cost: 1,
+      kp: 0,
       cp: 5,
       description: 'Releases a focused shockwave of harmonic aether from the caster.',
-      mechanic: 'CR 15 Wisdom + Rank check; 2d8 Force damage in 15 ft cone, Essence cost 3.'
+      mechanic: 'CR 15 Wisdom + Rank check; 2d10 Force damage in 15 ft cone, Essence cost 1 (0 KP; Overchannel Burn = 2 unmitigated Vitality/pt).'
     }
   },
   {
@@ -2471,19 +2512,22 @@ Output ONLY a JSON array of Special Ability objects with keys: name, isSpecialAb
     targetCollection: 'gear',
     icon: Zap,
     color: '#a855f7',
-    description: 'Parse psi-amplifiers, imbued resonance weaponry, void-drive artifacts, and quantum catalyst devices.',
+    description: 'Parse Aether-Cell amplifiers, imbued resonance weaponry, void-drive artifacts, and quantum catalyst devices (0 KP Essence).',
     promptText: `# SYSTEM INSTRUCTIONS: OMNICORTEX META-TECH PARSER
-Output ONLY a JSON array of Meta-Tech artifact objects with keys: name, enhancement_type ("Passive" | "Active" | "Consumable" | "Amplifier"), tech_level, meta_level, craft_dc, cost, description, mechanic.`,
+Output ONLY a JSON array of Meta-Tech artifact objects with keys: name, enhancement_type ("Passive" | "Active" | "Consumable" | "Amplifier"), tech_level, meta_level, craft_cr, craft_dc, cost, aether_cell_cr, kp (0), description, mechanic.`,
     expectedKeys: ['name', 'enhancement_type', 'tech_level', 'meta_level', 'craft_dc', 'cost', 'description', 'mechanic'],
     sampleItem: {
       name: 'Chrono-Harmonic Resonance Engine',
       enhancement_type: 'Active',
       tech_level: 4,
       meta_level: 3,
+      craft_cr: 28,
       craft_dc: 28,
-      cost: 20480,
+      aether_cell_cr: 18,
+      kp: 0,
+      cost: 294400,
       description: 'Crystalline phase-capacitor that briefly dilates local reaction windows.',
-      mechanic: '1/scene spend 2 Focus to gain an extra Move Action; Backlash on natural 1.'
+      mechanic: '1/scene spend 2 Essence from Aether-Cell (0 KP); Overchannel Burn deals 2 unmitigated Vitality/pt past 0 Essence.'
     }
   },
   {
@@ -2494,44 +2538,54 @@ Output ONLY a JSON array of Meta-Tech artifact objects with keys: name, enhancem
     targetCollection: 'planetary_design',
     icon: Globe,
     color: '#10b981',
-    description: 'Parse star systems, planetary UWP telemetry, biomes, starports, settlements, and environmental hazards.',
+    description: 'Parse star systems, 9-digit TWP telemetry (Law 0-15, ML 0-5, Market Cap CR = [TL*5]+10, 19 Trade Tags incl. Mi), biomes, starports, settlements, and hazards.',
     promptText: `# SYSTEM INSTRUCTIONS: OMNICORTEX PLANETARY DESIGN PARSER
-Output ONLY a JSON array of Planetary Design objects with keys: name, planet_type, starClass, starport, size, atmosphere, hydrography, population, techLevel, metaLevel, dominant_faction, survey_dc, settlements, hazards, description, mechanic.`,
+Output ONLY a JSON array of Planetary Design objects with keys: name, planet_type, twp, uwp, starClass, starport, size, atmosphere, hydrography, population, law_level (0-15), techLevel, metaLevel (0-5), market_cap_cr ((TL * 5) + 10), trade_tags (array from 19 tags incl. Mi Mining), dominant_faction, survey_cr, settlements, hazards, description, mechanic.`,
     expectedKeys: ['name', 'planet_type', 'starport', 'techLevel', 'dominant_faction', 'survey_dc', 'settlements', 'hazards', 'description', 'mechanic'],
     sampleItem: {
       name: 'Valerius-9 Arcology Prime',
       planet_type: 'Ecumenopolis (City Planet)',
+      twp: 'A:8:6:5:9:6:8:4:1',
+      uwp: 'A:8:6:5:9:6:8:4:1',
       starClass: 'G',
       starport: 'A',
+      law_level: 8,
       techLevel: 4,
       metaLevel: 1,
+      market_cap_cr: 30,
+      trade_tags: ['Hi', 'In', 'Ri', 'Ht'],
       dominant_faction: 'The Syndicate',
+      survey_cr: 20,
       survey_dc: 20,
       settlements: 'Spire Meridian, Orbital Ring Alpha',
       hazards: 'Acid rain inversions, lower-undercity radiation',
       description: 'A continent-spanning corporate ecumenopolis crowned by orbital tether rings.',
-      mechanic: 'CR 20 Survival/Streetwise in Undercity sectors; Class A Starport shipyard access.'
+      mechanic: 'CR 20 Survival/Streetwise in Undercity sectors; Class A Starport; Market Cap CR 30.'
     }
   },
   {
     key: 'world',
     code: 'PROMPT W1',
-    label: 'World Profiles & UWP',
+    label: 'World Profiles & 9-Digit TWP',
     matrixId: 'world',
     targetCollection: 'world',
     icon: Globe,
     color: '#818cf8',
-    description: 'Parse world profiles, Universal World Profile (UWP) codes, geography, biospheres, and planetary cultures.',
+    description: 'Parse world profiles, canonical 9-Digit Tangent World Profile (TWP) codes (Law 0-15, ML 0-5, 19 Trade Tags incl. Mi), geography, biospheres, and planetary cultures.',
     promptText: `# SYSTEM INSTRUCTIONS: OMNICORTEX WORLD PROFILE PARSER
-Output ONLY a JSON array of World Profile objects with keys: name, universe, uwp, starport, size, atmosphere, population, tech_level, meta_level, highConcept, geography, culture, description.`,
+Output ONLY a JSON array of World Profile objects with keys: name, universe, twp (9-digit Sp:S:A:H:P:G:L:TL:ML), uwp (mirror of twp), starport, size, atmosphere, population, law_level (0-15), tech_level, meta_level (0-5), market_cap_cr ((TL * 5) + 10), trade_tags (19 canonical tags incl. Mi Mining), highConcept, geography, culture, description.`,
     expectedKeys: ['name', 'uwp', 'starport', 'tech_level', 'meta_level', 'highConcept', 'geography', 'culture', 'description'],
     sampleItem: {
       name: 'Auriga Prime',
       universe: 'Tangent Space Continuum',
-      uwp: 'A647944-4',
+      twp: 'A:6:4:7:9:4:6:4:2',
+      uwp: 'A:6:4:7:9:4:6:4:2',
       starport: 'A',
+      law_level: 6,
       tech_level: 4,
       meta_level: 2,
+      market_cap_cr: 30,
+      trade_tags: ['Hi', 'In', 'Ri', 'Mi'],
       highConcept: 'Tidally locked twilight trade hub bridging Core and Frontier lanes.',
       geography: 'Habitable terminator ribbon between sun-scorched wastes and darkside glaciers.',
       culture: 'Cosmopolitan mercantile guilds and solar-harvester syndicates.',

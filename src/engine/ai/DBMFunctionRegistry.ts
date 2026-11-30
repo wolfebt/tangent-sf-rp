@@ -13,7 +13,11 @@ import { queryOmnicortexRAG } from '../../services/omnicortexVectorRag.ts';
 import { queryRulebook } from '../../services/rulebookRagService.js';
 import { synthesizeAdversaryTactic } from '../../services/adversaryAiService.js';
 import { analyzeCombatPacing, executeWhisperCardAction } from '../../services/bastionWhisperService.js';
-import { calculateCreditValue } from '../../engines/tangentEconEngine.js';
+import {
+  calculateCreditValue,
+  getComplexityTierV6,
+  MAX_PLAYABLE_WEALTH_SCORE
+} from '../../engines/tangentEconEngine.js';
 import {
   compute2d10HitOdds,
   calculateDamageMitigation,
@@ -95,7 +99,7 @@ export class DBMFunctionRegistryService {
         name: 'resolve_called_shot',
         allowedRoles: ['operator', 'architect'],
         description:
-          'Resolves attack penalty and critical trauma consequence for called shots on limbs, head, or sensors (33.3% Disabled / 66.7% Destroyed thresholds).',
+          'Resolves attack penalty (Torso 0, Legs -1, Head/Arms -2, Optics/Sensors -3) and critical trauma consequence for called shots (33.3% Disabled / 66.7% Destroyed; +50% on Synthetics).',
         parameters: {
           type: 'object',
           properties: {
@@ -106,7 +110,8 @@ export class DBMFunctionRegistryService {
             },
             incomingDamage: { type: 'integer', description: 'Raw damage before DR' },
             armorDr: { type: 'integer', description: 'Armor DR at location' },
-            targetMaxHp: { type: 'integer', description: 'Target maximum HP (default 30)' }
+            isSynthetic: { type: 'boolean', description: 'True if target is Synthetic (+50% threshold)' },
+            targetMaxHp: { type: 'integer', description: 'Target maximum HP (default 30, or 60 synthetic)' }
           },
           required: ['targetLocation', 'incomingDamage', 'armorDr']
         }
@@ -115,7 +120,7 @@ export class DBMFunctionRegistryService {
         name: 'calculate_armor_mitigation',
         allowedRoles: ['operator', 'architect'],
         description:
-          'Computes effective Armor DR using canonical Cross-Domain Diminishing Returns stacking (Highest DR + ceil[Other Cross-Domain Layer DR / 5], or optional single_highest for same-domain comparisons), Stamina Toughness DR (reducing penetrating damage down to 0), Weapon Penetration, and Vitality/Health/Structure pool overflow.',
+          'Computes 6-layer mitigation: Layer 2 Shield MP (5 * Field DR * Scale; Voltic x2 vs MP; Disruptor collapse -> Concussive; 1+ MP blocks riders), Cross-Domain Diminishing Returns Armor DR, Weapon Penetration, 50/50 Concussive split, STA/WIS Toughness (min 0), and Vitality-first routing (zero auto crit Vitality bypass; Overchannel Burn hits unmitigated Vitality first).',
         parameters: {
           type: 'object',
           properties: {
@@ -125,8 +130,17 @@ export class DBMFunctionRegistryService {
               items: { type: 'integer' },
               description: 'Array of cross-domain Armor DR values on the hit location (e.g. [8, 5])'
             },
+            shieldFieldDr: { type: 'integer', description: 'Optional Layer 2 Force Field DR (MP = 5 * Field DR * Scale)' },
+            currentShieldMp: { type: 'integer', description: 'Optional remaining Shield Matrix Points (MP) before impact' },
+            scaleMultiplier: { type: 'number', description: 'Optional vehicle/structure scale multiplier (default 1)' },
             staminaToughness: { type: 'integer', description: 'Natural Stamina Toughness DR (reduces penetrating damage down to min 0)' },
+            wisdomToughness: { type: 'integer', description: 'Metaphysical Wisdom Toughness DR vs Psyche/Dimensional or on Cosmic Entities' },
             penetration: { type: 'integer', description: 'Weapon Penetration value (default 0)' },
+            damageType: { type: 'string', description: 'Canonical damage type (kinetic, energy, voltic, disruptor, force, concussive, psyche, dimensional, bleed, etc.)' },
+            isConcussive: { type: 'boolean', description: '50/50 split between Vitality and Health on penetrating damage' },
+            isCriticalHit: { type: 'boolean', description: 'Critical Strike indicator (routes Shield MP & Vitality first; LAW-06 no auto bypass)' },
+            isOverchannelBurn: { type: 'boolean', description: 'Overchannel Burn (LAW-54: unmitigated Vitality first, overflows to Health)' },
+            isCosmicEntity: { type: 'boolean', description: 'Cosmic Entity flag (WIS Toughness & WIS + 5 Stability)' },
             isForceDamage: { type: 'boolean', description: 'Force kinetic damage halves effective Armor DR' },
             isSynthetic: { type: 'boolean', description: 'True for 60 SP Synthetic/Mecha structure chassis' },
             currentVitality: { type: 'integer', description: 'Current Vitality Pool (default 30)' },
@@ -144,7 +158,7 @@ export class DBMFunctionRegistryService {
         name: 'audit_operator_cp_ledger',
         allowedRoles: ['operator', 'architect'],
         description:
-          'Deterministically audits a character build against the 150-CP budget (and optional post-creation Award Points / AP), 60 Free Background SP, Base Skill (0-20, Creation Cap 11) + Specialization (1-10) rules, 4 Free Background Traits (2 Origin + 2 Occupation by default; configurable traitPolicy for future Faction trait revisions), and +10 CP Personal Hindrance cap.',
+          'Deterministically audits a character build against the 150-CP budget (Optional 80-CP Archetype Guidance + 70 CP or 150-CP Free-Build per LAW-58; post-creation Award Points / AP), 60 Free Background SP, Base Skill (0-20, Creation Cap 11) + Specialization (1-10) rules, LAW-04 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation) + -1 CP on ALL Recommended Features, +10 CP Personal Hindrance cap, and cap-exempt +/-10 CP TL/ML Choice Bank (LAW-11/34).',
         parameters: {
           type: 'object',
           properties: {
@@ -169,14 +183,16 @@ export class DBMFunctionRegistryService {
               description: 'Optional list of Specializations (Rank 1-10, requires parent Base Skill >= 6)'
             },
             freeBackgroundSpUsed: { type: 'integer', description: 'Free Background SP allocated (max 60: 20 Faction + 20 Origin + 20 Occupation)' },
-            recommendedFeatureCount: { type: 'integer', description: 'Count of Recommended Features purchased at 2 CP each (max 4 discounted)' },
+            recommendedFeatureCount: { type: 'integer', description: 'Count of pillar Recommended Features purchased at 2 CP each (-1 CP discount on ALL per LAW-04)' },
             standardFeatureRanks: { type: 'integer', description: 'Total standard Feature ranks at 3 CP each' },
             extraTraitCount: { type: 'integer', description: 'Traits beyond free background traits (1 CP each)' },
             traitPolicy: {
               type: 'string',
-              enum: ['origin_2_occupation_2', 'origin_1_faction_1_occupation_2', 'origin_2_occupation_2_faction_1'],
-              description: 'Background free trait policy (default origin_2_occupation_2: 2 Origin + 2 Occupation = 4 Free Traits)'
+              enum: ['faction_2_origin_2_occupation_2', 'origin_2_occupation_2', 'origin_1_faction_1_occupation_2', 'origin_2_occupation_2_faction_1'],
+              description: 'Background free trait policy (default faction_2_origin_2_occupation_2: 6 Free Traits)'
             },
+            archetypeGuidanceCp: { type: 'integer', description: 'Optional suggested Archetype guidance allocation (0 to 80 CP per LAW-58)' },
+            tlMlChoiceBankCp: { type: 'integer', description: 'TL/ML Choice-Bank shift (+/-10 CP/step from TL3/ML3, exempt from +10 CP Hindrance cap per LAW-11/34)' },
             awardPointsEarned: { type: 'integer', description: 'Post-creation Award Points (AP) earned (1 AP = 1 CP budget expansion)' },
             personalHindranceCp: { type: 'integer', description: 'CP gained from Personal Hindrances (capped at +10 CP)' },
             vitalityUpgradesCp: { type: 'integer', description: 'CP spent on +5 VP/HP/SP upgrades' },
@@ -188,14 +204,15 @@ export class DBMFunctionRegistryService {
         name: 'evaluate_economatrix_acquisition',
         allowedRoles: ['operator', 'architect'],
         description:
-          'Evaluates Economatrix (EUFT) Tangent Standard Curve credit value with linear micro-modifiers, Auto-Buy eligibility (CR <= WS), Liquidity Gap, Pristine Material cost (50%), and Scrap value (10%).',
+          'Evaluates Economatrix (EUFT / LAW-56) credit value with linear micro-modifiers (-5, -2, -1, 0..+4), Complexity Tier label (CR 0 Scrap to CR 80 Plot-Scale), WS 60 playable ceiling, Auto-Buy eligibility (CR <= WS), Liquidity Gap, Pristine Material cost (50%), and Scrap value (10%).',
         parameters: {
           type: 'object',
           properties: {
             itemCr: { type: 'number', description: 'Item Purchase/Crafting Challenge Rating (CR)' },
             itemCostDc: { type: 'number', description: 'Legacy alias for itemCr' },
-            wealthScore: { type: 'number', description: 'Character Wealth Score (WS)' },
-            hasFlaw: { type: 'boolean', description: 'Optional -1 CR flaw discount (0.75x)' }
+            wealthScore: { type: 'number', description: 'Character Wealth Score (WS, playable ceiling 60)' },
+            hasFlaw: { type: 'boolean', description: 'Optional -1 CR flaw discount (0.75x, 8 Cr floor at CR 0)' },
+            microMod: { type: 'number', description: 'Optional EUFT linear micro-modifier (-5 Clean Down-Tier x0.25, -2 Clean TL2 x0.575, -1 Flaw x0.75, 0..+4)' }
           },
           required: ['wealthScore']
         }
@@ -403,15 +420,15 @@ export class DBMFunctionRegistryService {
         const destroyedThreshold = Math.ceil(((maxHpVal * 2) / 3) * synthMult);
         const saveCR = 10 + netDamage;
 
-        // Canonical 3.00 COMBAT.md called-shot strike penalties (sensors/eyes = -5, torso = -1, limbs = -2)
+        // Canonical 3.00.DamageAndLocations called-shot strike penalties (Torso 0, Legs -1, Head/Arms -2, Optics/Sensors -3)
         const penaltyMap: Record<string, number> = {
-          torso: -1,
+          torso: 0,
+          legs: -1,
           head: -2,
           arms: -2,
           limbs: -2,
-          legs: -2,
-          sensors: -5,
-          optics: -5
+          sensors: -3,
+          optics: -3
         };
         const saveMap: Record<string, string> = {
           head: 'Reason Save vs Damage',
@@ -460,11 +477,19 @@ export class DBMFunctionRegistryService {
         const {
           incomingDamage = 0,
           armorLayers = [],
+          shieldFieldDr = 0,
+          currentShieldMp,
+          scaleMultiplier = 1,
           staminaToughness,
+          wisdomToughness,
           penetration = 0,
           isForceDamage = false,
           damageType,
+          isConcussive = false,
           isCritical = false,
+          isCriticalHit = false,
+          isOverchannelBurn = false,
+          isCosmicEntity = false,
           isLethal = true,
           isSynthetic = false,
           currentVitality = 30,
@@ -472,7 +497,9 @@ export class DBMFunctionRegistryService {
           stackingMode = 'diminishing_returns',
         } = tool.args || {};
 
-        const resolvedDmgType = damageType || (isForceDamage ? 'force' : 'kinetic');
+        const resolvedDmgType = isConcussive
+          ? 'concussive'
+          : (damageType || (isForceDamage ? 'force' : 'kinetic'));
         const resolvedToughness = isSynthetic
           ? (staminaToughness !== undefined ? Math.max(0, Number(staminaToughness) || 0) : 0)
           : Math.max(0, Number(staminaToughness ?? 0) || 0);
@@ -480,9 +507,15 @@ export class DBMFunctionRegistryService {
         const mitigation = calculateDamageMitigation({
           rawDamage: Number(incomingDamage || 0),
           armorLayers: Array.isArray(armorLayers) ? armorLayers : [],
+          shieldFieldDr: Number(shieldFieldDr || 0),
+          currentShieldMp: currentShieldMp !== undefined ? Number(currentShieldMp) : undefined,
+          scaleMultiplier: Number(scaleMultiplier || 1),
           penetration: Number(penetration || 0),
           damageType: resolvedDmgType,
+          isOverchannelBurn: Boolean(isOverchannelBurn),
           staminaToughness: resolvedToughness,
+          wisdomToughness: wisdomToughness !== undefined ? Number(wisdomToughness) : undefined,
+          isCosmicEntity: Boolean(isCosmicEntity),
           stackingMode
         });
 
@@ -490,18 +523,25 @@ export class DBMFunctionRegistryService {
           netDamage: mitigation.netDamage,
           isSynthetic: Boolean(isSynthetic),
           isLethal: isLethal !== false,
-          isCritical: Boolean(isCritical),
-          damageType: resolvedDmgType,
+          isCritical: Boolean(isCritical || isCriticalHit),
+          isOverchannelBurn: Boolean(isOverchannelBurn),
+          damageType: mitigation.effectiveDamageType,
           hasVitalityPool: !isSynthetic,
           currentVitality: Number(currentVitality),
           currentHealth: Number(currentHealth),
-          currentStructure: Number(currentHealth)
+          currentStructure: Number(currentHealth),
+          isCosmicEntity: Boolean(isCosmicEntity),
+          wisdomScore: wisdomToughness !== undefined ? Number(wisdomToughness) : undefined
         });
 
         if (isSynthetic) {
           return {
             incomingDamage: Number(incomingDamage || 0),
             stackingMode,
+            shieldMpAbsorbed: mitigation.shieldMpAbsorbed,
+            remainingShieldMp: mitigation.remainingShieldMp,
+            ridersBlockedByShield: mitigation.ridersBlockedByShield,
+            shieldCollapsedToConcussive: mitigation.shieldCollapsedToConcussive,
             singleHighestDr: mitigation.singleHighestDr,
             diminishingReturnsDr: mitigation.diminishingReturnsDr,
             effectiveArmorDr: mitigation.effectiveArmorDr,
@@ -516,16 +556,22 @@ export class DBMFunctionRegistryService {
         return {
           incomingDamage: Number(incomingDamage || 0),
           stackingMode,
+          shieldMpAbsorbed: mitigation.shieldMpAbsorbed,
+          remainingShieldMp: mitigation.remainingShieldMp,
+          ridersBlockedByShield: mitigation.ridersBlockedByShield,
+          shieldCollapsedToConcussive: mitigation.shieldCollapsedToConcussive,
           singleHighestDr: mitigation.singleHighestDr,
           diminishingReturnsDr: mitigation.diminishingReturnsDr,
           effectiveArmorDr: mitigation.effectiveArmorDr,
           naturalToughnessDr: resolvedToughness,
+          wisdomToughnessApplied: wisdomToughness ?? 0,
           totalMitigation: mitigation.totalMitigation,
           finalDamage: routing.netDamage,
           absorbedByVitality: routing.vitalityDamage,
           overflowToHealth: routing.healthDamage,
           remainingVitality: routing.remainingVitality,
           remainingHealth: routing.remainingHealth,
+          maxStabilityPoints: routing.maxStabilityPoints,
           enteredMortalityState: routing.entersMortalityState,
         };
       }
@@ -540,7 +586,9 @@ export class DBMFunctionRegistryService {
           standardFeatureRanks = 0,
           featuresCp: directFeaturesCp,
           extraTraitCount = 0,
-          traitPolicy = 'origin_2_occupation_2',
+          traitPolicy = 'faction_2_origin_2_occupation_2',
+          archetypeGuidanceCp = 0,
+          tlMlChoiceBankCp = 0,
           awardPointsEarned = 0,
           personalHindranceCp = 0,
           vitalityUpgradesCp = 0,
@@ -548,11 +596,13 @@ export class DBMFunctionRegistryService {
         } = tool.args || {};
 
         const policyMap: Record<string, { originFree: number; factionFree: number; occupationFree: number; totalFree: number }> = {
+          faction_2_origin_2_occupation_2: { originFree: 2, factionFree: 2, occupationFree: 2, totalFree: 6 },
           origin_2_occupation_2: { originFree: 2, factionFree: 0, occupationFree: 2, totalFree: 4 },
           origin_1_faction_1_occupation_2: { originFree: 1, factionFree: 1, occupationFree: 2, totalFree: 4 },
           origin_2_occupation_2_faction_1: { originFree: 2, factionFree: 1, occupationFree: 2, totalFree: 5 },
         };
-        const resolvedTraitPolicy = policyMap[String(traitPolicy)] || policyMap.origin_2_occupation_2;
+        const resolvedPolicyId = policyMap[String(traitPolicy)] ? String(traitPolicy) : 'faction_2_origin_2_occupation_2';
+        const resolvedTraitPolicy = policyMap[resolvedPolicyId];
 
         const attrKeys = ['strength', 'agility', 'stamina', 'intellect', 'wisdom', 'charisma'];
         let attributesCp = 0;
@@ -595,24 +645,28 @@ export class DBMFunctionRegistryService {
 
         const cappedFreeSp = Math.min(60, Math.max(0, Number(freeBackgroundSpUsed) || 0));
         const skillsCp = Math.max(0, totalBaseSkillRanks + totalSpecRanks - cappedFreeSp);
-        const discountedRecFeatures = Math.min(4, Math.max(0, Number(recommendedFeatureCount) || 0));
-        const overflowRecFeatures = Math.max(0, (Number(recommendedFeatureCount) || 0) - 4);
+        // LAW-04: ALL Recommended Features on chosen pillars receive -1 CP discount (2 CP each, min 1 CP)
+        const recFeatureCount = Math.max(0, Number(recommendedFeatureCount) || 0);
         const featuresCp =
           directFeaturesCp !== undefined
             ? Math.max(0, Number(directFeaturesCp) || 0)
-            : discountedRecFeatures * 2 +
-              (overflowRecFeatures + Math.max(0, Number(standardFeatureRanks) || 0)) * 3;
+            : recFeatureCount * 2 +
+              Math.max(0, Number(standardFeatureRanks) || 0) * 3;
         const traitsCp = Math.max(0, Number(extraTraitCount) || 0) * 1;
         const vitalsCp = Math.max(0, Number(vitalityUpgradesCp) || 0);
         const cappedHindranceRebate = Math.min(10, Math.max(0, Number(personalHindranceCp) || 0));
         if ((Number(personalHindranceCp) || 0) > 10) {
-          warnings.push(`Personal Hindrance rebate capped at +10 CP (submitted +${personalHindranceCp} CP; Species flaws & Stigmas exempt).`);
+          warnings.push(`Personal Hindrance rebate capped at +10 CP (submitted +${personalHindranceCp} CP; Species flaws, Stigmas, and TL/ML Choice-Bank shifts are exempt).`);
         }
+
+        // LAW-11 & LAW-34: +/-10 CP TL/ML Choice-Bank shifts are 100% exempt from +10 CP hindrance cap
+        const choiceBankCp = Number(tlMlChoiceBankCp) || 0;
+        const guidanceCp = Math.min(80, Math.max(0, Number(archetypeGuidanceCp) || 0));
 
         const earnedAp = Math.max(0, Number(awardPointsEarned) || 0);
         const effectiveCpCeiling = 150 + earnedAp;
         const netCpSpent =
-          attributesCp + skillsCp + featuresCp + traitsCp + vitalsCp - cappedHindranceRebate;
+          attributesCp + skillsCp + featuresCp + traitsCp + vitalsCp + choiceBankCp - cappedHindranceRebate;
 
         return {
           startingCpBudget: 150,
@@ -621,20 +675,23 @@ export class DBMFunctionRegistryService {
           netCpSpent,
           totalCpSpent: netCpSpent,
           remainingCp: effectiveCpCeiling - netCpSpent,
+          archetypeGuidanceCp: guidanceCp,
+          isOptionalArchetypeGuidance: true,
           isCompliant: netCpSpent <= effectiveCpCeiling && warnings.length === 0,
           activeTraitPolicy: {
-            id: policyMap[String(traitPolicy)] ? String(traitPolicy) : 'origin_2_occupation_2',
+            id: resolvedPolicyId,
             ...resolvedTraitPolicy,
           },
           breakdown: {
             attributesCp,
             totalSkillAndSpecRanks: totalBaseSkillRanks + totalSpecRanks,
             freeBackgroundSpApplied: cappedFreeSp,
-            freeBackgroundTraitsGranted: resolvedTraitPolicy?.totalFree ?? 0,
+            freeBackgroundTraitsGranted: resolvedTraitPolicy?.totalFree ?? 6,
             skillsCp,
             featuresCp,
             traitsCp,
             vitalsCp,
+            tlMlChoiceBankCp: choiceBankCp,
             personalHindranceRebateCp: cappedHindranceRebate,
           },
           warnings,
@@ -644,12 +701,16 @@ export class DBMFunctionRegistryService {
       case 'evaluate_economatrix_acquisition': {
         const rawCr = tool.args?.itemCr ?? tool.args?.itemCostDc ?? 10;
         const itemCr = Number(rawCr) || 0;
-        const wealthScore = Number(tool.args?.wealthScore ?? 10) || 0;
+        const submittedWs = Number(tool.args?.wealthScore ?? 10) || 0;
+        const effectiveWs = Math.min(MAX_PLAYABLE_WEALTH_SCORE, Math.max(0, submittedWs));
+        const wsExceededPlayableCap = submittedWs > MAX_PLAYABLE_WEALTH_SCORE;
         const hasFlaw = Boolean(tool.args?.hasFlaw);
+        const microMod = tool.args?.microMod !== undefined ? Number(tool.args.microMod) : (hasFlaw ? -1 : 0);
 
-        const itemCreditValue = calculateCreditValue(itemCr, { hasFlaw });
-        const characterWealthValue = calculateCreditValue(wealthScore);
-        const isAutoBuy = itemCr <= wealthScore;
+        const itemCreditValue = calculateCreditValue(itemCr, { hasFlaw, microMod });
+        const characterWealthValue = calculateCreditValue(effectiveWs);
+        const tierInfo = getComplexityTierV6(itemCr);
+        const isAutoBuy = itemCr <= effectiveWs;
         const liquidityGapCredits = isAutoBuy ? 0 : Math.max(0, itemCreditValue - characterWealthValue);
         const pristineMaterialCredits = Math.round(itemCreditValue * 0.5);
         const scavengedScrapValueCredits = Math.round(itemCreditValue * 0.1);
@@ -658,11 +719,17 @@ export class DBMFunctionRegistryService {
           itemCr,
           purchaseCr: itemCr,
           craftingCr: itemCr,
+          complexityTierLabel: tierInfo.label,
+          complexityBenchmarkCr: tierInfo.benchmarkCr,
+          microModApplied: microMod,
           // Legacy aliases preserved for backward compatibility
           itemCostDc: itemCr,
           purchaseDc: itemCr,
           craftingDc: itemCr,
-          wealthScore,
+          wealthScore: effectiveWs,
+          submittedWealthScore: submittedWs,
+          playableWealthCeiling: MAX_PLAYABLE_WEALTH_SCORE,
+          wsExceededPlayableCap,
           itemCreditValue,
           characterWealthValue,
           pristineMaterialCredits,
@@ -670,9 +737,9 @@ export class DBMFunctionRegistryService {
           isAutoBuy,
           liquidityGapCredits,
           goldenRuleVerified: true,
-          summary: isAutoBuy
-            ? `Auto-Bought (0 Cr liquid cost — Item CR ${itemCr} <= Wealth Score ${wealthScore}).`
-            : `Requires Liquidity Gap payment of ${liquidityGapCredits.toLocaleString()} Cr (Item Value ${itemCreditValue.toLocaleString()} Cr - WS Value ${characterWealthValue.toLocaleString()} Cr; Pristine Crafting Materials: ${pristineMaterialCredits.toLocaleString()} Cr).`
+          summary: `${isAutoBuy
+            ? `Auto-Bought (0 Cr liquid cost — Item CR ${itemCr} <= Wealth Score ${effectiveWs}).`
+            : `Requires Liquidity Gap payment of ${liquidityGapCredits.toLocaleString()} Cr (Item Value ${itemCreditValue.toLocaleString()} Cr - WS Value ${characterWealthValue.toLocaleString()} Cr; Pristine Materials: ${pristineMaterialCredits.toLocaleString()} Cr).`} Tier: ${tierInfo.label}.${wsExceededPlayableCap ? ` Warning: Submitted WS ${submittedWs} capped at WS ${MAX_PLAYABLE_WEALTH_SCORE} playable ceiling.` : ''}`
         };
       }
 

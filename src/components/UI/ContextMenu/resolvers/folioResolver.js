@@ -459,7 +459,8 @@ export function resolveFolioMenu(context, appState, handlers) {
     const invName = entityData?.name || entityData?.title || 'Selected Invocation';
     const discName = entityData?.discipline || 'Metaphysics';
     const invLevel = entityData?.level !== undefined ? `Level ${entityData.level}` : (entityData?.rank !== undefined ? `Rank ${entityData.rank}` : 'Invocation');
-    const dcDisplay = entityData?.manifestation_dc || entityData?.baseDC ? `DC ${entityData.manifestation_dc || entityData.baseDC}` : 'DC 15';
+    const crVal = entityData?.manifestation_cr || entityData?.manifestation_dc || entityData?.baseCR || entityData?.baseDC;
+    const dcDisplay = crVal ? `CR ${crVal}` : 'CR 15';
 
     items.push(
       {
@@ -739,7 +740,7 @@ export function resolveFolioMenu(context, appState, handlers) {
         aiType: 'BASTION',
         onClick: () => executeBastionPrompt({
           title: `Economatrix Valuation: ${itemName}`,
-          prompt: `Calculate the canonical Economatrix market value for ${itemName} using the Tangent Standard Curve: Value (Credits) = 10 * 4^(Crafting DC / 5). Break down the item's Crafting DC (base chassis, modifications, and any TL/ML or design modifiers), resulting Credit Value, and Purchase DC vs. Wealth Score threshold.`,
+          prompt: `Calculate the canonical Economatrix market value for ${itemName} using the Base-5 EUFT curve: Value (Cr) = round(10 * 4^(floor(CR / 5)) * MicroMod). Break down the item's Crafting CR (base chassis, modifications, and any TL/ML or clean down-tier modifiers), resulting Credit Value, and Purchase CR vs. Wealth Score threshold.`,
           context: `Item: ${itemName}`
         })
       }

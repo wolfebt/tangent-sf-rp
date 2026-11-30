@@ -1564,18 +1564,28 @@ export const derivePillarSkills = ({
 };
 
 /**
- * Configurable Background Free Trait Policies.
- * - Default ('origin_2_occupation_2'): 2 Free Origin Traits + 2 Free Occupation Traits = 4 Free Background Traits
- *   (Faction traits are optional 1 CP purchases; Faction free traits are reserved for potential future revision).
- * - Future Revision Options ('origin_1_faction_1_occupation_2' | 'origin_2_occupation_2_faction_1'):
- *   Selectable via traitPolicy parameter or localStorage ('tangent_background_trait_policy').
+ * Configurable Background Free Trait Policies (SSOT v6.309).
+ * - Default ('faction_2_origin_2_occupation_2' — LAW-04): 2 Faction + 2 Origin + 2 Occupation = 6 Free Background Traits at 0 CP.
+ * - Legacy / Compatibility Policies preserved ('origin_2_occupation_2', etc.) via traitPolicy or localStorage.
  */
-export const DEFAULT_BACKGROUND_TRAIT_POLICY = 'origin_2_occupation_2';
+export const DEFAULT_BACKGROUND_TRAIT_POLICY = 'faction_2_origin_2_occupation_2';
 
 export const BACKGROUND_TRAIT_POLICIES = Object.freeze({
+  faction_2_origin_2_occupation_2: Object.freeze({
+    id: 'faction_2_origin_2_occupation_2',
+    label: 'Canonical v6 (2 Faction + 2 Origin + 2 Occupation = 6 Free Traits)',
+    originFreeTraits: 2,
+    occupationFreeTraits: 2,
+    factionFreeTraits: 2,
+    freeFactionTraits: 2,
+    freeOriginTraits: 2,
+    freeOccupationTraits: 2,
+    totalFreeBackgroundTraits: 6,
+    totalFreeTraits: 6,
+  }),
   origin_2_occupation_2: Object.freeze({
     id: 'origin_2_occupation_2',
-    label: '2 Origin + 2 Occupation (4 Free Traits; Faction Optional at 1 CP)',
+    label: 'Legacy (2 Origin + 2 Occupation = 4 Free Traits)',
     originFreeTraits: 2,
     occupationFreeTraits: 2,
     factionFreeTraits: 0,
@@ -1583,7 +1593,7 @@ export const BACKGROUND_TRAIT_POLICIES = Object.freeze({
   }),
   origin_1_faction_1_occupation_2: Object.freeze({
     id: 'origin_1_faction_1_occupation_2',
-    label: '1 Origin + 1 Faction + 2 Occupation (4 Free Traits Revision Option)',
+    label: '1 Origin + 1 Faction + 2 Occupation (4 Free Traits Option)',
     originFreeTraits: 1,
     occupationFreeTraits: 2,
     factionFreeTraits: 1,
@@ -1591,7 +1601,7 @@ export const BACKGROUND_TRAIT_POLICIES = Object.freeze({
   }),
   origin_2_occupation_2_faction_1: Object.freeze({
     id: 'origin_2_occupation_2_faction_1',
-    label: '2 Origin + 2 Occupation + 1 Faction (5 Free Traits Revision Option)',
+    label: '2 Origin + 2 Occupation + 1 Faction (5 Free Traits Option)',
     originFreeTraits: 2,
     occupationFreeTraits: 2,
     factionFreeTraits: 1,
@@ -1741,13 +1751,15 @@ export const derivePillarTraitsAndFeatures = ({
     }
   }
 
-  // 2b. Optional Faction Free Traits (Default: 0 Free; active only when a future revision policy enables factionFreeTraits > 0)
+  // 2b. Faction Free Traits (LAW-04 default: 2 Free Faction Traits at 0 CP)
   if (faction && activeTraitPolicy.factionFreeTraits > 0) {
     const rawFactionTraits = Array.isArray(faction.traits) && faction.traits.length > 0
       ? faction.traits
-      : Array.isArray(faction.recommended_traits) && faction.recommended_traits.length > 0
-        ? faction.recommended_traits
-        : [];
+      : Array.isArray(faction.faction_traits) && faction.faction_traits.length > 0
+        ? faction.faction_traits
+        : Array.isArray(faction.recommended_traits) && faction.recommended_traits.length > 0
+          ? faction.recommended_traits
+          : [];
     let factionPicks = rawFactionTraits.slice(0, activeTraitPolicy.factionFreeTraits);
     // Fallback to grounded canonical traitsList when a Faction catalog entry has not yet been populated with explicit .traits
     if (factionPicks.length < activeTraitPolicy.factionFreeTraits && Array.isArray(traitsList) && traitsList.length > 0) {
@@ -2628,6 +2640,9 @@ export const calculateRulesLedger = ({
   extraTraitsCount = 0,
   vitalityUpgradesCp = 0,
   personalHindranceCp = 0,
+  tlMlChoiceBankCp = 0,
+  archetypeGuidanceCp = 0,
+  isOptionalArchetypeGuidance = true,
   awardPointsEarned = 0,
   traitPolicy = DEFAULT_BACKGROUND_TRAIT_POLICY,
   dbData = {}
@@ -2689,15 +2704,18 @@ export const calculateRulesLedger = ({
     validationErrors.push(`Personal Hindrance rebate (${rawHindranceRebate} CP) exceeds maximum +10 CP cap.`);
   }
 
-  // CP Costs according to compendium 1.00 / 1.01: TL3 is baseline (0 CP); 10 CP per level difference
+  // CP Costs according to compendium SSOT v6.309 (LAW-11/34: +/-10 CP TL/ML Choice-Bank shifts are cap-exempt)
   const attrBPCost = totalRawAttrPoints * 5;
   const speciesBPCost = Number(species?.cp ?? species?.costs?.bp ?? 0) || 0;
   const tlBPCost = (tl - 3) * 10;
+  const choiceBankNetCp = Number(tlMlChoiceBankCp) || 0;
+  const guidanceCp = Math.max(0, Number(archetypeGuidanceCp) || 0);
 
   const totalSpent =
     attrBPCost +
     speciesBPCost +
     tlBPCost +
+    choiceBankNetCp +
     extraSkillCp +
     featuresCostCp +
     traitsCostCp +
@@ -2766,10 +2784,14 @@ export const calculateRulesLedger = ({
     bpSpent: totalSpent,
     bpRemaining,
     traitPolicy: resolvedTraitPolicy,
+    isOptionalArchetypeGuidance: Boolean(isOptionalArchetypeGuidance),
+    archetypeGuidanceCp: guidanceCp,
+    fbcStandardStructurePoints: 320,
     breakdown: {
       attributesCost: attrBPCost,
       speciesCost: speciesBPCost,
       techLevelCost: tlBPCost,
+      tlMlChoiceBankCp: choiceBankNetCp,
       skillsCost: extraSkillCp,
       featuresCost: featuresCostCp,
       traitsCost: traitsCostCp,

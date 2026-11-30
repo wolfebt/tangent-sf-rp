@@ -1115,11 +1115,12 @@ export function formatBracketContextForAI(resolvedList = [], { operatorSafe = fa
       if (c.inherent_attribute_modifiers) {
         lines.push(`  - Attribute Modifiers: ${JSON.stringify(c.inherent_attribute_modifiers)}`);
       }
-      if (c.damage || c.armor_dr || c.craft_dc || c.dc) {
+      if (c.damage || c.armor_dr || c.craft_cr || c.craft_dc || c.cr || c.dc) {
+        const crVal = c.craft_cr ?? c.craft_dc ?? c.cr ?? c.dc;
         const stats = [
           c.damage ? `Damage: ${c.damage}` : '',
           c.armor_dr ? `Armor DR: ${c.armor_dr}` : '',
-          (c.craft_dc || c.dc) ? `DC: ${c.craft_dc || c.dc}` : ''
+          crVal ? `CR: ${crVal}` : ''
         ].filter(Boolean);
         if (stats.length > 0) lines.push(`  - Mechanical Specs: ${stats.join(' | ')}`);
       }

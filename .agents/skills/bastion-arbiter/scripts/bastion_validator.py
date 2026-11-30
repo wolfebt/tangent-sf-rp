@@ -67,6 +67,8 @@ REQUIRED_HUB_HEADERS = [
 ]
 
 LINEAR_MICRO_MODS: Dict[int, float] = {
+    -5: 0.25,
+    -2: 0.575,
     -1: 0.75,
     0: 1.00,
     1: 1.30,
@@ -112,7 +114,7 @@ def calculate_euft_value(cr: int, has_flaw: bool = False, wealth_score: Optional
         mult = LINEAR_MICRO_MODS[offset]
 
     base_val = 10 * (4 ** (base_cr // 5))
-    exact_val = round(base_val * mult)
+    exact_val = max(8, round(base_val * mult)) if (cr == 0 and offset == -1) else round(base_val * mult)
     pristine_50 = exact_val * 0.5
     pristine_out = int(pristine_50) if pristine_50.is_integer() else round(pristine_50, 2)
     scrap_10 = exact_val * 0.1
@@ -277,6 +279,7 @@ def validate_operator_math(data: Dict[str, Any], label: str) -> List[str]:
         + cp.get("customization_cp_spent", 0)
         - cp.get("personal_hindrance_cp_gained", 0)
         - cp.get("species_disadvantage_cp_refund", 0)
+        - cp.get("tl_ml_choice_bank_cp", 0)
     )
     budget_target = cp.get("total_cp_budget", 150) + ap_earned
     if expected_total != budget_target:

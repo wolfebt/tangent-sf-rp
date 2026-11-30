@@ -288,6 +288,11 @@ export interface DamageMitigationInput {
   damageType?: string | undefined;
   isOverchannelBurn?: boolean | undefined;
   staminaToughness?: number | undefined;
+  wisdomToughness?: number | undefined;
+  isCosmicEntity?: boolean | undefined;
+  shieldFieldDr?: number | undefined;
+  currentShieldMp?: number | undefined;
+  scaleMultiplier?: number | undefined;
   stackingMode?: 'diminishing_returns' | 'single_highest' | undefined;
   defenselessBonusDamage?: number | undefined;
 }
@@ -297,6 +302,12 @@ export interface DamageMitigationResult {
   effectiveRawDamage: number;
   defenselessBonusDamage: number;
   sneakAttackBonusApplied: number;
+  maxShieldMp: number;
+  shieldMpAbsorbed: number;
+  remainingShieldMp: number;
+  ridersBlockedByShield: boolean;
+  shieldCollapsedToConcussive: boolean;
+  effectiveDamageType: string;
   singleHighestDr: number;
   diminishingReturnsDr: number;
   stackedArmorDr: number;
@@ -308,18 +319,67 @@ export interface DamageMitigationResult {
   bypassesAllMitigation: boolean;
 }
 
+const MENTAL_PLANAR_TYPES = new Set(['psyche', 'psionic', 'mental', 'dimensional']);
+
 /**
- * Canonical damage mitigation pipeline:
- * 1) Stack armor layers (diminishing returns)
- * 2) Apply damage-type DR bypass (Bleed, Spectral/Phase, Sonic, Dimensional, Mental/Psionic) or halving (Force, Concussive)
+ * Canonical 6-layer damage mitigation pipeline (SSOT v6.309):
+ * 1) Layer 2 Outer Force Field Matrix Points (MP = 5 * Field DR * Scale; Voltic x2 vs MP; Disruptor collapse -> Concussive; 1+ MP blocks riders)
+ * 2) Damage-type DR bypass (Bleed, Spectral/Phase, Sonic, Dimensional, Mental/Psyche) or halving (Force, Concussive)
  * 3) Subtract clamped Penetration >= 0 (AFTER halving)
- * 4) Gate Sneak Attack bonus on baseWeaponRaw - effectiveArmorDr >= 1
- * 5) Subtract Stamina Base Toughness down to 0 floor (never minimum 1)
+ * 4) Gate Sneak Attack bonus on baseWeaponRaw - effectiveArmorDr >= 1 (unless blocked by active Shield MP)
+ * 5) Subtract STA Base Toughness (or WIS Metaphysical Toughness for Psyche/Dimensional or Cosmic Entities) down to 0 floor
  */
 export function calculateDamageMitigation(input: DamageMitigationInput): DamageMitigationResult {
-  const dmgType = String(input.damageType || 'kinetic').trim().toLowerCase();
+  const baseDmgType = String(input.damageType || 'kinetic').trim().toLowerCase();
   const bypassesAllMitigation =
-    FULL_MITIGATION_BYPASS_TYPES.has(dmgType) || Boolean(input.isOverchannelBurn);
+    FULL_MITIGATION_BYPASS_TYPES.has(baseDmgType) || Boolean(input.isOverchannelBurn);
+
+  // Layer 2: Energy Shields (MP = 5 * Field DR * Scale)
+  const scaleMult = Math.max(1, Number(input.scaleMultiplier) || 1);
+  const fieldDr = Math.max(0, Number(input.shieldFieldDr) || 0);
+  const maxShieldMp = fieldDr > 0 ? 5 * fieldDr * scaleMult : 0;
+  const startingShieldMp = Math.max(
+    0,
+    input.currentShieldMp !== undefined ? Number(input.currentShieldMp) || 0 : maxShieldMp
+  );
+
+  let effectiveRawDamage = Math.max(0, Number(input.rawDamage) || 0);
+  const defenselessBonus = Math.max(0, Number(input.defenselessBonusDamage) || 0);
+  let remainingShieldMp = startingShieldMp;
+  let shieldMpAbsorbed = 0;
+  let ridersBlockedByShield = false;
+  let shieldCollapsedToConcussive = false;
+  let effectiveDmgType = baseDmgType;
+  let overflowAfterShield = effectiveRawDamage;
+
+  if (!bypassesAllMitigation && startingShieldMp > 0) {
+    // Active shields (>= 1 MP before hit) disperse Called Shot, Precision Strike, Sneak Attack, and Crit riders
+    ridersBlockedByShield = true;
+
+    if (baseDmgType === 'disruptor') {
+      shieldMpAbsorbed = Math.min(startingShieldMp, effectiveRawDamage);
+      remainingShieldMp = 0;
+      shieldCollapsedToConcussive = true;
+      effectiveDmgType = 'concussive';
+      overflowAfterShield = Math.max(0, effectiveRawDamage - shieldMpAbsorbed);
+    } else if (baseDmgType === 'voltic') {
+      const doubled = effectiveRawDamage * 2;
+      if (doubled <= startingShieldMp) {
+        shieldMpAbsorbed = doubled;
+        remainingShieldMp = startingShieldMp - doubled;
+        overflowAfterShield = 0;
+      } else {
+        shieldMpAbsorbed = startingShieldMp;
+        remainingShieldMp = 0;
+        // Convert remaining Voltic energy past shield depletion back to 1x hull/armor damage
+        overflowAfterShield = Math.max(0, effectiveRawDamage - Math.floor(startingShieldMp / 2));
+      }
+    } else {
+      shieldMpAbsorbed = Math.min(startingShieldMp, effectiveRawDamage);
+      remainingShieldMp = Math.max(0, startingShieldMp - shieldMpAbsorbed);
+      overflowAfterShield = Math.max(0, effectiveRawDamage - shieldMpAbsorbed);
+    }
+  }
 
   const layers = input.armorLayers || [];
   const singleHighestDr = calculateCrossDomainArmorDR(layers, 'single_highest');
@@ -328,9 +388,9 @@ export function calculateDamageMitigation(input: DamageMitigationInput): DamageM
     input.stackingMode === 'single_highest' ? singleHighestDr : diminishingReturnsDr;
 
   let typeAdjustedDr = stackedArmorDr;
-  if (bypassesAllMitigation || DR_BYPASS_DAMAGE_TYPES.has(dmgType)) {
+  if (bypassesAllMitigation || DR_BYPASS_DAMAGE_TYPES.has(effectiveDmgType)) {
     typeAdjustedDr = 0;
-  } else if (DR_HALVING_DAMAGE_TYPES.has(dmgType)) {
+  } else if (DR_HALVING_DAMAGE_TYPES.has(effectiveDmgType)) {
     typeAdjustedDr = Math.floor(stackedArmorDr / 2);
   }
 
@@ -338,7 +398,6 @@ export function calculateDamageMitigation(input: DamageMitigationInput): DamageM
   const clampedPen = Math.max(0, Number.isFinite(Number(rawPen)) ? Number(rawPen) : 0);
   const effectiveArmorDr = bypassesAllMitigation ? 0 : Math.max(0, typeAdjustedDr - clampedPen);
 
-  let effectiveRawDamage = Math.max(0, Number(input.rawDamage) || 0);
   let sneakAttackBonusApplied = 0;
   if (input.sneakAttackBonusRaw !== undefined && input.sneakAttackBonusRaw > 0) {
     const sneak = Math.max(0, Number(input.sneakAttackBonusRaw) || 0);
@@ -346,19 +405,36 @@ export function calculateDamageMitigation(input: DamageMitigationInput): DamageM
       input.baseWeaponRaw !== undefined
         ? Math.max(0, Number(input.baseWeaponRaw) || 0)
         : Math.max(0, effectiveRawDamage - sneak);
-    if (baseWeaponRaw - effectiveArmorDr >= 1) {
+
+    if (ridersBlockedByShield) {
+      sneakAttackBonusApplied = 0;
+      effectiveRawDamage = baseWeaponRaw;
+      overflowAfterShield = startingShieldMp > 0 && overflowAfterShield > 0
+        ? Math.max(0, baseWeaponRaw - shieldMpAbsorbed)
+        : overflowAfterShield;
+    } else if (baseWeaponRaw - effectiveArmorDr >= 1) {
       sneakAttackBonusApplied = sneak;
       effectiveRawDamage = baseWeaponRaw + sneak;
+      if (startingShieldMp === 0) overflowAfterShield = effectiveRawDamage;
     } else {
       sneakAttackBonusApplied = 0;
       effectiveRawDamage = baseWeaponRaw;
+      if (startingShieldMp === 0) overflowAfterShield = baseWeaponRaw;
     }
   }
 
-  const defenselessBonus = Math.max(0, Number(input.defenselessBonusDamage) || 0);
-  const totalRaw = effectiveRawDamage + defenselessBonus;
-  const penetrating = Math.max(0, totalRaw - effectiveArmorDr);
-  const toughness = bypassesAllMitigation ? 0 : Math.max(0, Number(input.staminaToughness) || 0);
+  const totalRawPastShield =
+    startingShieldMp > 0
+      ? overflowAfterShield + (remainingShieldMp === 0 ? defenselessBonus : 0)
+      : effectiveRawDamage + defenselessBonus;
+  const penetrating = Math.max(0, totalRawPastShield - effectiveArmorDr);
+
+  const usesWisToughness =
+    Boolean(input.isCosmicEntity) || MENTAL_PLANAR_TYPES.has(effectiveDmgType);
+  const resolvedToughness = usesWisToughness && input.wisdomToughness !== undefined
+    ? Number(input.wisdomToughness) || 0
+    : Number(input.staminaToughness) || 0;
+  const toughness = bypassesAllMitigation ? 0 : Math.max(0, resolvedToughness);
 
   let netDamage = 0;
   let staminaSoak = 0;
@@ -372,16 +448,32 @@ export function calculateDamageMitigation(input: DamageMitigationInput): DamageM
     effectiveRawDamage,
     defenselessBonusDamage: defenselessBonus,
     sneakAttackBonusApplied,
+    maxShieldMp,
+    shieldMpAbsorbed,
+    remainingShieldMp,
+    ridersBlockedByShield,
+    shieldCollapsedToConcussive,
+    effectiveDamageType: effectiveDmgType,
     singleHighestDr,
     diminishingReturnsDr,
     stackedArmorDr,
     typeAdjustedDr,
     effectiveArmorDr,
     staminaSoak,
-    totalMitigation: effectiveArmorDr + staminaSoak,
+    totalMitigation: shieldMpAbsorbed + effectiveArmorDr + staminaSoak,
     netDamage,
     bypassesAllMitigation
   };
+}
+
+export function calculateStabilityPool(
+  staminaScore: number,
+  options?: { isCosmicEntity?: boolean | undefined; wisdomScore?: number | undefined }
+): number {
+  if (options?.isCosmicEntity) {
+    return Math.max(1, (Number(options.wisdomScore) || 0) + 5);
+  }
+  return Math.max(1, (Number(staminaScore) || 0) + 5);
 }
 
 export interface PoolRoutingInput {
@@ -398,6 +490,8 @@ export interface PoolRoutingInput {
   currentHealth?: number | undefined;
   currentStructure?: number | undefined;
   staminaScore?: number | undefined;
+  wisdomScore?: number | undefined;
+  isCosmicEntity?: boolean | undefined;
   currentStabilityPoints?: number | undefined;
 }
 
@@ -418,25 +512,27 @@ export interface PoolRoutingResult {
 
 /**
  * Routes net post-mitigation damage into Synthetic Structure or Organic Vitality -> Health -> Mortality State.
+ * SSOT v6.309 LAW-06 & LAW-54:
+ * - Critical Hits do NOT automatically bypass Vitality (route Vitality-first unless explicit directToHealth / Bleed).
+ * - Overchannel Burn bypasses Armor DR & Toughness in mitigation, and routes unmitigated into Vitality first (overflowing to Health at 0 Vitality).
  */
 export function routePoolDamage(input: PoolRoutingInput): PoolRoutingResult {
   let netDamage = Math.max(0, Number(input.netDamage) || 0);
   const isSynthetic = Boolean(input.isSynthetic);
   const isLethal = input.isLethal !== false;
-  const isCritical = Boolean(input.isCritical);
   const dmgType = String(input.damageType || 'kinetic').trim().toLowerCase();
   const bypassesVitality = Boolean(
-    (isCritical && isLethal) ||
-      Boolean(input.isOverchannelBurn) ||
-      Boolean(input.directToHealth) ||
-      dmgType === 'bleed'
+    Boolean(input.directToHealth) || dmgType === 'bleed'
   );
   const hasVitalityPool = input.hasVitalityPool !== undefined ? Boolean(input.hasVitalityPool) : true;
   const curVit = Math.max(0, Number(input.currentVitality) || 0);
   const curHp = Math.max(0, Number(input.currentHealth ?? 30) || 0);
   const curStruct = Math.max(0, Number(input.currentStructure ?? 60) || 0);
   const staScore = Number(input.staminaScore) || 0;
-  const maxStability = Math.max(1, staScore + 5);
+  const maxStability = calculateStabilityPool(staScore, {
+    isCosmicEntity: input.isCosmicEntity,
+    wisdomScore: input.wisdomScore
+  });
 
   let vitalityDamage = 0;
   let healthDamage = 0;

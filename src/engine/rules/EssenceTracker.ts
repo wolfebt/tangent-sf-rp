@@ -3,8 +3,8 @@
  * @description Stage 5.7 / 6.4: Canonical 4.00 METAPHYSICS.md Essence & Overchannel Tracking.
  * - Max Essence = (STR + AGI + STA + INT + WIS + CHA) + Attune Rank + Sum of All Metafocus Discipline Ranks
  * - Effects with CR <= 14 cost 0 Essence (Cantrips); Free-Casting adds +50% Essence surcharge
- * - Overchanneling ("The Burn"): Casting below 0 Essence deals 2 Direct Health Damage per point overchanneled
- *   (bypassing Armor DR and Stamina Toughness) + Fortitude Save vs CR (10 + Points Overchanneled).
+ * - Overchanneling ("The Burn" — LAW-54): Casting below 0 Essence deals 2 unmitigated Vitality Damage per point overchanneled
+ *   (overflowing to Health only when Vitality reaches 0) + Fortitude Save vs CR (10 + Points Overchanneled).
  */
 
 export interface EssenceAttributeSet {
@@ -29,8 +29,9 @@ export interface OngoingSpellEffect {
 export interface OverchannelResult {
   isOverchanneling: boolean;
   pointsOverchanneled: number;
-  healthDamage: number;             // 2 Direct Health Damage per point overchanneled ("The Burn")
-  vitalityDamage: number;           // 0 — Overchannel Burn bypasses Vitality directly to Health
+  totalBurnDamage?: number;
+  healthDamage: number;             // Overflow Health damage when currentVitality < totalBurnDamage
+  vitalityDamage: number;           // LAW-54: 2 unmitigated Vitality damage per point overchanneled
   bypassesArmorAndToughness: boolean;
   fortitudeSaveCR: number;          // CR 10 + Points Overchanneled
   fortitudeSaveDC: number;          // Backward-compatible alias for fortitudeSaveCR
@@ -131,19 +132,30 @@ export class EssenceTracker {
   }
 
   /**
-   * Deducts Essence and returns an OverchannelResult detailing Direct Health Burn and Fortitude Save CR if dropped below 0.
+   * Deducts Essence and returns an OverchannelResult detailing unmitigated Vitality Burn
+   * (overflowing to Health when Vitality hits 0, LAW-54) and Fortitude Save CR if dropped below 0.
    */
-  public processEssenceExpenditure(currentEssence: number, cost: number): OverchannelResult {
+  public processEssenceExpenditure(
+    currentEssence: number,
+    cost: number,
+    currentVitality?: number
+  ): OverchannelResult {
     const newEssence = currentEssence - cost;
 
     if (newEssence < 0) {
       const pointsOverchanneled = Math.abs(newEssence);
+      const totalBurn = pointsOverchanneled * 2; // LAW-54: 2 unmitigated Vitality Damage per point overchanneled
+      const hasVitalityArg = typeof currentVitality === 'number' && Number.isFinite(currentVitality);
+      const availVit = hasVitalityArg ? Math.max(0, currentVitality) : totalBurn;
+      const vitalityDamage = Math.min(availVit, totalBurn);
+      const healthDamage = hasVitalityArg ? Math.max(0, totalBurn - vitalityDamage) : 0;
       const saveCR = 10 + pointsOverchanneled;
       return {
         isOverchanneling: true,
         pointsOverchanneled,
-        healthDamage: pointsOverchanneled * 2, // 2 Direct Health Damage per point overchanneled ("The Burn")
-        vitalityDamage: 0,
+        totalBurnDamage: totalBurn,
+        healthDamage,
+        vitalityDamage,
         bypassesArmorAndToughness: true,
         fortitudeSaveCR: saveCR,
         fortitudeSaveDC: saveCR,
@@ -154,6 +166,7 @@ export class EssenceTracker {
     return {
       isOverchanneling: false,
       pointsOverchanneled: 0,
+      totalBurnDamage: 0,
       healthDamage: 0,
       vitalityDamage: 0,
       bypassesArmorAndToughness: false,

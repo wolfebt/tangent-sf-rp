@@ -397,9 +397,9 @@ export function convertPersonaToVttToken(
     character_doc_id: persona.id,
     skills: {
       Combat: 10,
-      Perception: 10,
+      Alertness: 10,
       Athletics: 8,
-      Reflexes: 10
+      Acrobatics: 10
     },
     attributes: {
       str: 2,

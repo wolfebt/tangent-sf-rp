@@ -2411,9 +2411,9 @@ export function applyDamageToEntity({
     };
   }
 
-  // Biological / living targets
+  // Biological / living targets (LAW-06: no automatic Crit Vitality bypass; LAW-54: Overchannel Burn hits unmitigated Vitality first)
   const wasInMortalityState = Boolean(inMortalityState || isAtDeathsDoor || currentHealth <= 0);
-  const bypassesVitality = Boolean((isCritical && !isNonLethal) || bypassesAllMitigation || directToHealth || bypassVitality);
+  const bypassesVitality = Boolean(dmgType === 'bleed' || directToHealth || bypassVitality);
 
   let newVitality = currentVitality;
   let newHealth = currentHealth;

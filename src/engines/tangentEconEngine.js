@@ -20,11 +20,14 @@ import {
 } from './tangentConstants.js';
 
 /**
- * Canonical EUFT Linear Micro-Modifiers for intra-bracket CR offsets (+0 to +4) per 4.00 ECONOMICS.md:
+ * Canonical EUFT Linear Micro-Modifiers for intra-bracket CR offsets (-5, -2, -1, +0 to +4) per LAW-56:
  * Base_5 = floor(CR / 5) * 5; Base Credits = 10 * 4^(Base_5 / 5)
- * +0 = 1.00x, +1 = 1.30x, +2 = 1.75x, +3 = 2.30x, +4 = 3.00x; Flaw = 0.75x
+ * -5 (Clean Down-Tier) = 0.25x, -2 (Clean TL 2) = 0.575x, -1 (Flaw) = 0.75x (8 Cr floor at CR 0 Flaw),
+ * +0 = 1.00x, +1 = 1.30x, +2 = 1.75x, +3 = 2.30x, +4 = 3.00x
  */
 export const EUFT_MICRO_MODIFIERS = Object.freeze({
+  '-5': 0.25,
+  '-2': 0.575,
   '-1': 0.75,
   0: 1.00,
   1: 1.30,
@@ -34,12 +37,41 @@ export const EUFT_MICRO_MODIFIERS = Object.freeze({
 });
 
 export const EUFT_FLAW_MODIFIER = 0.75;
+export const MAX_PLAYABLE_WEALTH_SCORE = 60;
+
+/**
+ * LAW-56 Skill-Stage Complexity Tiers (CR 0 Scrap to CR 60 Sovereign Playable Ceiling & CR 80 Plot-Scale).
+ */
+export const COMPLEXITY_TIERS_V6 = Object.freeze([
+  { minCr: 0, maxCr: 4, label: 'Scrap / Crude', benchmarkCr: 0, benchmarkCredits: 10 },
+  { minCr: 5, maxCr: 9, label: 'Simple / Mass-Market', benchmarkCr: 5, benchmarkCredits: 40 },
+  { minCr: 10, maxCr: 14, label: 'Novice / Civilian', benchmarkCr: 10, benchmarkCredits: 160 },
+  { minCr: 15, maxCr: 19, label: 'Trained / Professional', benchmarkCr: 15, benchmarkCredits: 640 },
+  { minCr: 20, maxCr: 24, label: 'Expert / Military-Spec', benchmarkCr: 20, benchmarkCredits: 2560 },
+  { minCr: 25, maxCr: 29, label: 'Master / Elite Spec-Ops', benchmarkCr: 25, benchmarkCredits: 10240 },
+  { minCr: 30, maxCr: 34, label: 'Grand Master / Capital Craft', benchmarkCr: 30, benchmarkCredits: 40960 },
+  { minCr: 35, maxCr: 39, label: 'Pinnacle / Vanguard Prototype', benchmarkCr: 35, benchmarkCredits: 163840 },
+  { minCr: 40, maxCr: 44, label: 'Legendary / Polity Flagship', benchmarkCr: 40, benchmarkCredits: 655360 },
+  { minCr: 45, maxCr: 49, label: 'Mythic / Precursor Relic', benchmarkCr: 45, benchmarkCredits: 2621440 },
+  { minCr: 50, maxCr: 59, label: 'Transcendent / Citadel Asset', benchmarkCr: 50, benchmarkCredits: 10485760 },
+  { minCr: 60, maxCr: 79, label: 'Sovereign Playable Ceiling', benchmarkCr: 60, benchmarkCredits: 167772160 },
+  { minCr: 80, maxCr: 999, label: 'Plot-Scale Megastructure', benchmarkCr: 80, benchmarkCredits: 42949672960 }
+]);
+
+export function getComplexityTierV6(cr) {
+  const numCr = Math.max(0, Math.round(Number(cr) || 0));
+  return (
+    COMPLEXITY_TIERS_V6.find((t) => numCr >= t.minCr && numCr <= t.maxCr) ||
+    COMPLEXITY_TIERS_V6[COMPLEXITY_TIERS_V6.length - 1]
+  );
+}
 
 /**
  * Unified Financial Theory (EUFT / TSC): Calculate credit value from Crafting/Purchase CR.
- * Formula: Base_5 = floor(CR / 5) * 5; Value = round((10 * 4^(Base_5 / 5)) * MicroModifier[CR - Base_5])
+ * Formula: Base_5 = floor(CR / 5) * 5; Value = round((10 * 4^(Base_5 / 5)) * MicroModifier)
+ * Supports explicit negative micro-modifiers (-5 = 0.25x, -2 = 0.575x, -1 = 0.75x) and hasFlaw.
  * @param {number} cr - Crafting or item Challenge Rating / DC (0-80)
- * @param {number|{ hasFlaw?: boolean, microMod?: number, microMods?: number }} [options] - Optional micro-modifier (-1 flaw or +0..+4) or options object
+ * @param {number|{ hasFlaw?: boolean, microMod?: number, microMods?: number }} [options] - Optional micro-modifier (-5, -2, -1 or +0..+4) or options object
  * @returns {number} Market value in credits (rounded to nearest integer)
  */
 export function calculateCreditValue(cr, options = {}) {
@@ -47,17 +79,19 @@ export function calculateCreditValue(cr, options = {}) {
   if (numCr < 0) return 10;
   let intCr = Math.round(numCr);
 
-  let hasFlaw = false;
+  let explicitNegMicro = null;
   if (typeof options === 'number') {
     if (options < 0) {
-      hasFlaw = true;
+      explicitNegMicro = Math.round(options);
     } else if (options > 0 && intCr % 5 === 0) {
       intCr += Math.min(4, Math.round(options));
     }
   } else if (options && typeof options === 'object') {
     const rawMicro = Number(options.microMod ?? options.microMods ?? 0) || 0;
-    if (options.hasFlaw || options.flaw || rawMicro < 0) {
-      hasFlaw = true;
+    if (rawMicro < 0) {
+      explicitNegMicro = Math.round(rawMicro);
+    } else if (options.hasFlaw || options.flaw) {
+      explicitNegMicro = -1;
     } else if (rawMicro > 0 && intCr % 5 === 0) {
       intCr += Math.min(4, Math.round(rawMicro));
     }
@@ -66,9 +100,10 @@ export function calculateCreditValue(cr, options = {}) {
   const base5 = Math.floor(intCr / 5) * 5;
   const offset = intCr - base5;
   const baseCredits = 10 * Math.pow(4, base5 / 5);
-  const microMult = hasFlaw
-    ? EUFT_FLAW_MODIFIER
-    : (EUFT_MICRO_MODIFIERS[offset] ?? Math.pow(4, offset / 5));
+  const microMult =
+    explicitNegMicro !== null
+      ? (EUFT_MICRO_MODIFIERS[explicitNegMicro] ?? EUFT_FLAW_MODIFIER)
+      : (EUFT_MICRO_MODIFIERS[offset] ?? Math.pow(4, offset / 5));
   return Math.round(baseCredits * microMult);
 }
 

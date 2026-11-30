@@ -27,7 +27,7 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
     cleanup();
   });
 
-  it('renders both Style options and all 6 canonical Templates, updating the compiled prompt live on selection', () => {
+  it('renders exclusive 00.03 HI-FI CHROMA style and all 6 canonical Templates, updating the compiled prompt live on selection', () => {
     render(
       <ArtistHubModal
         isOpen={true}
@@ -37,11 +37,9 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
       />
     );
 
-    // Style options present
-    const chromaRadio = screen.getByRole('radio', { name: /HIFI CHROMA/i });
-    const sketchRadio = screen.getByRole('radio', { name: /HI-FI SKETCH/i });
+    // Style option present (exclusive 00.03 HI-FI CHROMA)
+    const chromaRadio = screen.getByRole('radio', { name: /HI-FI CHROMA/i });
     expect(chromaRadio.getAttribute('aria-checked')).toBe('true');
-    expect(sketchRadio.getAttribute('aria-checked')).toBe('false');
 
     // All 6 template options present; Persona context auto-selects Character Concept
     const masterBtn = screen.getByRole('radio', { name: /Master/i });
@@ -58,20 +56,14 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
     expect(vehicleBtn).toBeTruthy();
     expect(interiorBtn).toBeTruthy();
 
-    // Verify initial HIFI CHROMA + CHARACTER CONCEPT SHEET tokens appear
-    expect(document.body.textContent).toContain('Painterly character turnaround sheet');
-    expect(document.body.textContent).toContain('pure lineless rendering');
+    // Verify initial 00.03 HI-FI CHROMA + CHARACTER CONCEPT SHEET tokens appear
+    expect(document.body.textContent).toContain('Multi-angle character reference');
+    expect(document.body.textContent).toContain('4k raw imagery');
 
-    // Switch style to HI-FI SKETCH -> live updates rendering & form tokens
-    fireEvent.click(sketchRadio);
-    expect(sketchRadio.getAttribute('aria-checked')).toBe('true');
-    expect(document.body.textContent).toContain('micron pen illustration');
-    expect(document.body.textContent).toContain('Character design sketchbook page');
-
-    // Switch template to Vehicle -> live updates form tokens to industrial design sketch
+    // Switch template to Vehicle -> live updates form tokens to 00.03 industrial photography
     fireEvent.click(vehicleBtn);
     expect(vehicleBtn.getAttribute('aria-checked')).toBe('true');
-    expect(document.body.textContent).toContain('Industrial design sketch, technical pen illustration');
+    expect(document.body.textContent).toContain('High-end industrial photography');
 
     // Switch template to Master -> omits FORM block
     fireEvent.click(masterBtn);
@@ -79,7 +71,7 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
     expect(document.body.textContent).not.toContain('FORM:\n');
   });
 
-  it('passes structured style, template, and compiled modular prompt to onApplyAsset', () => {
+  it('normalizes legacy hifi_sketch prop safely to canonical hifi_chroma and passes compiled prompt to onApplyAsset', () => {
     const onApplyAsset = vi.fn();
     const onClose = vi.fn();
 
@@ -99,13 +91,14 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
 
     expect(onApplyAsset).toHaveBeenCalledTimes(1);
     const payload = onApplyAsset.mock.calls[0][0];
-    expect(payload.styleId).toBe('hifi_sketch');
-    expect(payload.style).toBe('HI-FI SKETCH');
+    expect(payload.styleId).toBe('hifi_chroma');
+    expect(payload.style).toBe('HI-FI CHROMA');
     expect(payload.templateId).toBe('vehicle');
     expect(payload.template).toBe('VEHICLE / MECH DESIGN');
     expect(payload.prompt).toContain('[CONTENT PROMPT]');
     expect(payload.prompt).toContain('[GUIDANCE PROMPT]');
     expect(payload.prompt).toContain('[RENDERING PROMPT]');
+    expect(payload.prompt).toContain('4k raw imagery');
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

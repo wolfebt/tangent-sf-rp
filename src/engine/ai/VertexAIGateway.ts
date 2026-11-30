@@ -21,7 +21,7 @@ import { auth } from '../../firebase.js';
 import { getFreshFirebaseIdToken } from '../../utils/firebaseTokenStore.js';
 
 export interface AIRequestOptions {
-  model?: 'gemini-2.5-flash' | 'gemini-2.5-flash-lite' | 'gemini-2.5-pro' | 'gemini-2.0-flash' | 'gemini-1.5-pro' | 'gemini-1.5-flash';
+  model?: 'gemini-2.5-flash' | 'gemini-2.5-flash-lite' | 'gemini-2.5-pro' | 'gemini-2.0-flash';
   temperature?: number;
   maxOutputTokens?: number;
   responseMimeType?: 'text/plain' | 'application/json';

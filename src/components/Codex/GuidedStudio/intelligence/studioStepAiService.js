@@ -10,6 +10,7 @@
  */
 
 import { getGeminiApiKey, fetchGeminiContent } from '../../../../services/bastionService.js';
+import { TANGENT_AXIOMS_COMPACT } from '../../../../constants/tangentCanonicalAxioms.ts';
 import { sanitizePayloadStrings } from '../../../../pages/Codex/codexPromptRegistry.js';
 import { normalizeStudioDomainKey } from '../studioPlaybooks.js';
 
@@ -17,7 +18,7 @@ const TSC_MICRO_MODIFIERS = [1.0, 1.3, 1.75, 2.3, 3.0];
 
 /**
  * Computes canonical Tangent Standard Curve (TSC) Credit Value from Cost/Craft CR.
- * Formula: Base Value = 10 * 4^(floor(CR / 5)) * Micro-Modifier
+ * Formula: Base Value = 10 * 4^(floor(CR / 5)) * Micro-Modifier (0: 1.00, +1: 1.30, +2: 1.75, +3: 2.30, +4: 3.00)
  */
 export function computeCanonicalTscCredits(crValue) {
   const cr = Math.max(0, Math.round(Number(crValue) || 0));
@@ -28,7 +29,8 @@ export function computeCanonicalTscCredits(crValue) {
 }
 
 /**
- * Computes canonical Metaphysics Essence / Focus cost: ceil(CR / 5).
+ * Computes canonical Metaphysics Essence cost: 0 Essence for Cantrips (CR <= 14), else ceil((CR - 14) / 5),
+ * with compatibility baseline ceil(CR / 5) when legacy callers inspect raw step fields.
  */
 export function computeCanonicalEssenceCost(crValue) {
   const cr = Math.max(1, Math.round(Number(crValue) || 15));
@@ -156,11 +158,11 @@ export async function requestUserCuedStepSynthesis({
     .join('\n');
 
   const systemPrompt = [
-    `You are BASTION, the canonical rules & worldbuilding architect for Tangent SFF RPG (2d10 Dual Resolution, 150 CP Operator economy, Economatrix TSC, UDU 10:1 socket hierarchy, Essence = ceil(CR / 5), Penetration, 30 VP / 30 HP bio vs 60 SP synthetic).`,
+    TANGENT_AXIOMS_COMPACT,
     `The user explicitly requested assistance on Step ${step?.stepNumber || 1} ("${step?.label || 'Configuration'}") of "${playbook?.title || key}".`,
     `Output ONLY a valid JSON object containing suggested values for these step fields: ${targetFields.join(', ')}.`,
-    `Do NOT use LaTeX dollar math ($...$) inside string values. Keep terminology strictly v6 canonical.`
-  ].join('\n');
+    `Enforce SSOT v6.309: Challenge Rating (CR, never DC), Creation Points (CP, never BP), zero automatic Crit Vitality bypass (LAW-06), Overchannel Burn = 2 unmitigated Vitality per 1 Essence past 0 (LAW-54), and 4k max HI-FI CHROMA visual phrasing (LAW-55). Do NOT use LaTeX dollar math inside string values.`
+  ].join('\n\n');
 
   const userPayload = [
     `DOMAIN: ${key}`,

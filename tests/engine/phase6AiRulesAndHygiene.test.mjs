@@ -270,8 +270,8 @@ test('AI Pipeline Convergence: SSE tool parsing, AIME bare context, SuperPrompt 
     assert.ok(prefix.includes('Cross-Domain Diminishing Returns'));
     assert.ok(prefix.includes('ceil(Other Layer DR / 5)'));
     assert.ok(!prefix.includes('100% + Second Highest'));
-    assert.ok(prefix.includes('-5 Optics/Sensors'));
-    assert.ok(!prefix.includes('-3 Optics'));
+    assert.ok(prefix.includes('Optics/Sensors/Weak Points -3'));
+    assert.ok(!prefix.includes('-5 Optics'));
 
     const synth = synthesizeSuperPrompt({
       activeNode: {

@@ -109,12 +109,12 @@ test('Phase 2: DBMFunctionRegistry registers and executes canonical Stage 7 tool
   assert.equal(typeof oddsRes.hitProbabilityPercent, 'number');
   assert.ok(oddsRes.tacticalModifiersSummary.length > 0);
 
-  // 3. resolve_called_shot (canonical optics penalty is -5 per 3.00 COMBAT.md)
+  // 3. resolve_called_shot (canonical 3.00.DamageAndLocations optics penalty is -3)
   const shotRes = await DBMFunctionRegistry.executeToolCall({
     name: 'resolve_called_shot',
     args: { targetLocation: 'optics', incomingDamage: 28, armorDr: 6, targetMaxHp: 30 }
   });
-  assert.equal(shotRes.attackPenalty, -5);
+  assert.equal(shotRes.attackPenalty, -3);
   assert.ok(shotRes.netDamage > 0);
   assert.ok(shotRes.traumaEffect.includes('Blindness'));
 
@@ -398,7 +398,7 @@ test('Phase 6: VertexAIGateway 4-tier transport, executeWithTools multi-turn loo
       assert.equal(execRes.isSimulated, false);
       assert.equal(execRes.toolCalls.length, 1);
       assert.equal(execRes.toolCalls[0].name, 'resolve_called_shot');
-      assert.equal(execRes.toolCalls[0].result.attackPenalty, -5);
+      assert.equal(execRes.toolCalls[0].result.attackPenalty, -3);
       assert.ok(execRes.text.includes('Optics shattered'));
       const followUpBody = JSON.parse(calls[1].init.body);
       assert.equal(followUpBody.contents[1].role, 'model');

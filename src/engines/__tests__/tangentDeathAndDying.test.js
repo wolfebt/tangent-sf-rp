@@ -28,7 +28,7 @@ describe('Tangent Death & Dying Canonical Mechanics', () => {
     assert.equal(result.incapacitated, false);
   });
 
-  it('2. Vitality-first routing & Bleed/Overchannel direct-to-Health bypass', () => {
+  it('2. Vitality-first routing, Bleed direct-to-Health bypass & LAW-54 Overchannel Vitality-first burn', () => {
     // Standard damage depletes Vitality first before Health
     const standardResult = applyDamageToEntity({
       currentHealth: 10,
@@ -42,7 +42,7 @@ describe('Tangent Death & Dying Canonical Mechanics', () => {
     assert.equal(standardResult.newHealth, 5, 'Remaining 5 damage spills into Health');
     assert.equal(standardResult.incapacitated, false);
 
-    // Bleed / Overchannel Burn bypasses Vitality directly to Health
+    // Bleed bypasses Armor DR, Toughness, and Vitality directly to Health
     const bleedResult = applyDamageToEntity({
       currentHealth: 10,
       currentVitality: 25,
@@ -60,6 +60,18 @@ describe('Tangent Death & Dying Canonical Mechanics', () => {
     assert.equal(bleedResult.unconscious, true, 'Character at 0 Health must be Unconscious');
     assert.equal(bleedResult.prone, true, 'Character at 0 Health must fall Prone');
     assert.equal(bleedResult.droppedHeldItems, true, 'Character at 0 Health must drop held items');
+
+    // LAW-54 Overchannel Burn bypasses Armor/Toughness into Vitality first (overflows to Health at 0)
+    const burnResult = applyDamageToEntity({
+      currentHealth: 30,
+      currentVitality: 6,
+      incomingDamage: 8,
+      isOverchannelBurn: true,
+      toughness: 5,
+      armorDR: 10
+    });
+    assert.equal(burnResult.newVitality, 0);
+    assert.equal(burnResult.newHealth, 28);
   });
 
   it('3. 0 Health Unified Mortality State: Unconscious, Prone, Bleeding Out, Stability = STA + 5', () => {
