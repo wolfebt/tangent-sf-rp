@@ -20,20 +20,25 @@ Before executing new feature tasks (or whenever asked to check the latest handof
   - Antigravity Workspace Root (non-Git): `d:\_ Data\Tangent SF RP`
   - Application & Git Repository Root: `d:\_ Data\Tangent SF RP\TANGENT SF RP react project`
   - Run all `git`, `npm`, `node`, `firebase`, `vitest`, and `playwright` commands inside `TANGENT SF RP react project`.
-  - Keep `.agents/rules/drive-bridge.md` mirrored between the workspace root and the React repo root if updated.
+  - Consolidated rules lookup: `d:\_ Data\Tangent SF RP\.agents\rules` is linked via an NTFS Directory Junction directly to `d:\_ Data\Tangent SF RP\TANGENT SF RP react project\.agents\rules` (single Git-tracked source of truth; no manual mirroring required).
 
 ## 2. Pre-Execution Intake Protocol
 When instructed to check the latest handoff, pull a Gemini Chat spec, or begin a feature with a matching `TANGENT_` document in `_ANTIGRAVITY`:
 1. **Fetch Full Handoff:** List `My Drive/_ANTIGRAVITY` directly with `gdrive readonly ls 1-Zg5nFK6iRaXhq8mYbsytXUrsCkw0tLd` and read the complete content of the matching `TANGENT_*` handoff file (`gdrive readonly download` for `.md` or `gdocs readonly read` / `gdrive readonly export --format md` for native Docs) before modifying any local code.
 2. **Verify Git Branch & Working Tree Hygiene:** Inspect `git -C "d:\_ Data\Tangent SF RP\TANGENT SF RP react project" status -sb` and confirm the active branch matches the handoff's **Target Git Branch**. If unrelated uncommitted changes exist on the current branch, STOP and confirm with the user before switching branches, stashing, or editing overlapping files.
-3. **Respect Protected Paths & Domain Conventions:**
+3. **Respect Tiered Protected Paths & Domain Conventions:**
    - Never edit, move, or reformat any path listed under **Read-Only / Protected Paths** in the handoff without explicit user approval in chat.
-   - Default Tangent SF RP protected / restricted paths unless explicitly scoped in the handoff:
-     - `.env`, `functions/.env`, `.firebaserc` (credentials and project bindings)
-     - `firestore.rules`, `storage.rules` (security rules; any Firestore rules edit MUST be delegated to the `firestore-rules-author` subagent and verified with `npm run test:security`)
-     - `docs/game_rules/**` (canonical BASTION / Tangent SF RP rules SSOT)
-     - `src/pages/Foundry/ElementForge/elementSchemas.js` and `scripts/syncMasterCanonicalCompendium.mjs` (canonical schemas and compendium sync pipeline)
-     - `tangent archive/**` (historical archive)
+   - Default Tangent SF RP path governance (unless explicitly overridden in a handoff):
+     - **Tier 1 — Strictly Locked (Never Edit Without Explicit User Approval in Chat):**
+       - `.env`, `functions/.env`, `.firebaserc` (credentials and project bindings)
+       - `firestore.rules`, `storage.rules` (security rules; any Firestore rules edit MUST be delegated to the `firestore-rules-author` subagent and verified with `npm run test:security`)
+       - `tangent archive/**` (immutable historical archive)
+       - Canonical Google Drive SSOT & read-only archives (`TANGENT_RP_CONSOLIDATED_COMPENDIUM`, `MD FILES`, `/rules_archive`, `_ _ TANGENT RP CODEX _ _`) — strictly `gdrive readonly`
+     - **Tier 2 — Sync-Pipeline Managed (No Ad-Hoc Manual Prose Edits):**
+       - `docs/game_rules/**` (local mirror of Drive SSOT; authorized to sync automatically from Drive/cache via `scripts/syncGameRulesFromCache.mjs` + `npm run sync:compendium` + `npm run verify:rules`, never ad-hoc manual edits to game rules prose without approval)
+     - **Tier 3 — Test-Guarded Engineering Code (Editable, Gate via Tests):**
+       - `scripts/syncMasterCanonicalCompendium.mjs` (verify edits with `npm run sync:compendium`, `npm run verify:rules`, and `tests/engine/omnicortexCompendiumSync.test.mjs`)
+       - `src/pages/Foundry/ElementForge/elementSchemas.js` (verify edits with `npm run test:engine` and `npm run test:hooks`)
    - Follow Story Foundry terminology: UI panels, modules, sub-components, widgets, and tools in Story Foundry are referred to as **elements**.
 4. **Pre-Edit Summary:** Summarize the parsed file targets, protected boundaries, and acceptance/verification criteria in 3 to 5 concise lines before executing multi-file edits.
 
