@@ -14,7 +14,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","technology","99.tech.mecha.automataandgear","matrix"]
-updatedAt: "2026-11-04T09:33:29.330Z"
+updatedAt: "2026-11-30T18:37:20.645Z"
 costs:
   bp: 0
   credits: 0
@@ -37,168 +37,179 @@ sockets:
   allocated: []
 ---
 
-# **AUTOMATA INTEGRATION, SPECIALIZED GEAR & ECONOMICS**
+# **99.Tech.Mecha.AutomataAndGear — Automata Integration, Specialized Gear, Vehicle Economics & Entry Schema**
 
-### **3. Automata Integration Protocol (Instructional Guide)**
+* **Queue ID & Subfolder Slot:** Q-297 \| Mecha Matrix Sub-Module 03 of 03 in [mecha/](https://drive.google.com/drive/folders/1qQjBa-LrqyF_dkXv1BYmjGGAb87abRHk) (architect/technology/mecha/99.Tech.Mecha.AutomataAndGear) \| **\[LOCKED — CLEAN EDITION — CLOSES MECHA MATRIX SUITE 100%\]**  
+* **Parent Hub, Sibling Mecha Modules & Next Suite Handoff:** [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) (Q-279 — Master Technology Hub) \| [99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit) (Q-295 — Mecha 01 of 03\) \| [99.Tech.Mecha.ComponentsAndWeapons](https://docs.google.com/document/d/1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY/edit) (Q-296 — Mecha 02 of 03\) \| [99.Schema.MechaAndAutomata](https://docs.google.com/document/d/1LPrz5MOqKywjtJye7WanB-BOlDWvMYOh9NBxu7vcsrw/edit) (Q-302 — Tier 2 Validation Schema) \| Forward Suite Handoff: [99.Tech.Weaponry.ForgeProtocol](https://docs.google.com/document/d/1xEIg2SsUDRPCyTLxVeovyQakecAq9sbsbx9O1AMufWQ/edit) (Q-298 — Weaponry Matrix 01 of 02\)  
+* **Volume I, Companion & Economic Partner Modules:** [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022) \| [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (Q-186) \| [1.07.Physical](https://docs.google.com/document/d/13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc/edit) (Q-194) \| [1.07.Combat](https://docs.google.com/document/d/1V-dpa2FipqAYWAg9FtwxIdg41uCMNX-VxyVj_5a9_zw/edit) (Q-196) \| [2.00.CraftingAndValuation](https://docs.google.com/document/d/17dcfU-XlDvwObMmSB5K3NIOFsqFt5Q7M4BFGyIhUDKk/edit) (Q-225) \| [2.00.Equipment](https://docs.google.com/document/d/1r3SmGb_ADZ_c09b58dLp6W1IzCv449scQwUHsBHVVms/edit) (Q-227) \| [2.00.Mecha](https://docs.google.com/document/d/1nAG779rGcOpiszGQaJgPqsGPrO3uiCZ0sH4OXks0Dd0/edit) (Q-232) \| [3.00.DamageTypes](https://docs.google.com/document/d/17_xB95aH0vBngdAURcSMF9mpaPx_Ja1MQWm2RiTVvpg/edit) (Q-238) \| [4.00.Mental](https://docs.google.com/document/d/1HjcBpX83gSPxpQHwMsAXhyf8v8q6w2zBq7dG39CqFd0/edit) (Q-247) \| [02 ECONOMY AND WEALTH](https://docs.google.com/document/d/1QJZfIGuVFVzw2VQ5wwwhynybbONCgKce6jNQRUpXSmQ/edit) (Q-251) \| [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) (Q-252) \| [99\. MODULAR COMPANION MATRIX](https://docs.google.com/document/d/1jmy9uGcsr76XemeTP69VNgkjrIaCPy5KH6Qk74WpBM8/edit) (Q-266) \| [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit) (Q-276) \| [99.Tech.Equipment.SystemsAndMastercrafting](https://docs.google.com/document/d/1igDK2495HCmfImsbqG2m9rZJjGEAjT5eI9nwIdPTJ4U/edit) (Q-294)  
+* **Mechanical & Aesthetic Governance (LAW-26):** **\[SSOT POINTER\]** Inherits all 2d10 against Challenge Rating (CR) resolution (Defender wins all opposed combat ties per **LAW-06**), Character Point (CP) and Award Point (AP) currency (**LAW-02 & LAW-13** — AP stands exclusively for Award Points; 0 Credit-for-CP substitution), **RIP-095 & LAW-33** PR 0–2 / Persona PR 4 Automata contrasted with PR 3+ Sentient Synthetics (**29 CP** Foundation), Force Field **Matrix Points (MP \= 5 x Field DR x Scale)** and **Cross-Domain Diminishing Returns Armor Stacking** on Regime 1 wearable Power Armor contrasted with pre-calculated Hull Structure Points (SP) on Regime 2 enclosed vehicles (**LAW-03, LAW-51, LAW-53, & Rule 12**), Base-5 EUFT Credit valuation and Skill-Stage Complexity Tiers (**LAW-08 & LAW-56**), canonical **Tier 2 Mecha Mount Allocation & Two-Class Envelope Scaling** (**LAW-57 / RIP-099**), and 4k maximum resolution composable visual synthesis (**LAW-42 & LAW-55**) from [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) and [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03).
 
-When a Mecha is equipped with a Computer Core instead of a traditional Cockpit, it sheds the need for a biological pilot and transitions into an **Automata**. Because these vehicles operate independently, they must possess their own mechanical stat block representing their strength, logic, and operational skill sets.
+## **I. The 4-Step Automata Integration Protocol (Instructional Guide)**
 
-**Instructional Parameters:**
+When a Mecha, drone, walker, or starship is equipped with an onboard Computer Logic Core in place of a biological manual cockpit ([99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit) Step 3), it sheds the requirement for a living pilot and transitions into an **Automata**. Because these unmanned vehicles operate independently on the tactical grid, they possess a deterministic mechanical stat block derived strictly from their physical chassis and installed processor rating.
 
-* **Who:** Game Masters designing automated encounters, combat encounters, or defensive perimeters; Players deploying autonomous drones, synthetic companions, or unmanned mecha.
-* **What:** A systematic, four-step procedure to calculate the physical and mental statistics of unmanned, AI-driven Mecha (Automata), transitioning them from static equipment into independent actors.
-* **Where/When:** Executed during the finalization phase of the Mecha Forge Protocol (Step 6), or utilized anytime a Player acquires a robotic companion.
-* **Why:** To ensure automated units operate with mathematically consistent attributes and skills tied strictly to their chassis size and processor rating, preventing arbitrary stat blocks and preserving Ludonarrative Consistency.
-* **How:** Execute the following four-step generation sequence to finalize the Automata's independent stat block.
+* **EUFT Wealth-Purchased Automata (0 CP) Contrasted with Bonded Companion Cohorts (3 CP \= 40 CP Cohort):** Commercial, military, and industrial Automata acquired through Wealth Score (WS) or liquid Credits under this module cost **0 Character Points (CP)**—functioning as replaceable, hackable, and salvageable vehicular equipment. Conversely, when an Operator invests **3 CP** (2 CP if Recommended) into the Companion Feature under [99\. MODULAR COMPANION MATRIX](https://docs.google.com/document/d/1jmy9uGcsr76XemeTP69VNgkjrIaCPy5KH6Qk74WpBM8/edit) (Q-266; see [99.Companion.FormPackages](https://docs.google.com/document/d/11Biw6yB_oZ0-6m7VKy6A9gpgEos2APVr1PQaNovlIOk/edit) Q-267), they unlock a bonded, scaling **40 CP Cohort** (15 CP Form Package \+ 25 CP Function Package, \+10 CP per extra rank).
 
-#### **Step 1: Calculate Physical Attributes (The Chassis)**
+### **Instructional Parameters**
 
-An Automata's physical capabilities are entirely dictated by the hardware of its Frame and Size Category. They do not roll for these stats; they are intrinsic constants of the engineering.
+* **Who:** Architects designing automated security perimeters, rogue war-machines, and combat encounters; Operators deploying autonomous recon drones, fire-support walkers, or unmanned wingmen.  
+* **What:** A systematic four-step procedure calculating the physical and mental attributes, hard-coded skill matrices, and 2d10 initiative of unmanned, AI-driven Mecha (Automata), transitioning them from static equipment into independent tactical actors.  
+* **Where / When:** Executed immediately following Step 6 of [99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit) (Q-295) whenever a construct is forged or acquired with an onboard Computer Core.  
+* **Why:** Ensures automated units operate with mathematically consistent attributes and skill ceilings tied strictly to chassis size and Processor Rating (PR), preventing arbitrary drone stat blocks and preserving ludonarrative consistency.  
+* **How:** Execute Steps 1 through 4 sequentially below to finalize the Automata's independent stat block, then validate against [99.Schema.MechaAndAutomata](https://docs.google.com/document/d/1LPrz5MOqKywjtJye7WanB-BOlDWvMYOh9NBxu7vcsrw/edit) (Q-302).
 
-* **Strength:** Equal to the Chassis's STR/CBT MOD (from the Step 1 Size Table). *Example: A Large Automata possesses a +2 Strength modifier.* Upgrades like Myomer Musculature (+4 Strength) are added directly to this base modifier.
-* **Agility:** Base 0 + Handling Mod (from the Step 2 Body Type Table) + any localized mobility upgrades. *Example: A Racing Drone frame possesses +4 Agility.*
-* **Stamina:** Automata do not possess Stamina or Vitality as they are inorganic constructs. They rely entirely on their Structure Points (SP) and Damage Resistance (DR). They are immune to biological effects, poisons, disease, and fatigue.
+### **Step 1: Calculate Physical Attributes (The Hardware Chassis)**
 
-#### **Step 2: Calculate Mental Attributes (The Processor Core)**
+An Automata never rolls for physical attributes; its physical capabilities are engineering constants fixed by its Frame, Size Category, and installed actuators:
 
-Automata rely on their **Processor Rating (PR)** to determine their cognitive capability and reaction times. The PR is strictly gated by the Tech Level of the installed Computer Core (as defined in the Computational Assets ecosystem).
+* **Strength (STR):** Equals the chassis's **STR Modifier** from the Step 1 Size Table in [99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit) across all 14 Size Tiers (**Miniscule \-32** through **Colossal \+16**, **Enormous \+32**, **Titanic \+64**, **Super Gargantuan \+128**, and **Mega Colossal \+256**; for example, a Large Automata possesses \+2 STR), stacked directly with internal actuator upgrades such as Hydraulic Servos (+2 STR, 1 Mount) or Myomer Musculature (+4 STR, 1 Mount; bundled at 0 extra Mounts inside 2-Mount Reverse-Joint legs).  
+* **Agility (AGI):** Equals **Base 0 \+ Frame Handling Modifier** from the Step 2 Body Type Table (Platform \-4, Industrial/Walker \-2, Personal/Humanoid \+0, Creature/Winged \+2, Racing/Interceptor \+4) plus any localized mobility or telemetry reflex upgrades (for example, a Racing Drone frame possesses \+4 AGI).  
+* **Stamina (STA — Inorganic Construct Immunity):** Automata do not possess biological Stamina or Vitality; they rely exclusively on pre-calculated **Structure Points (SP)**, outer Force Field **Matrix Points (MP)**, and Hull **Damage Resistance (DR)**. Inorganic Automata are immune to biological poisons, disease, radiation sickness, suffocation, vacuum, and physical fatigue, while taking **x2 damage from Voltic** attacks unless insulated ([3.00.DamageTypes](https://docs.google.com/document/d/17_xB95aH0vBngdAURcSMF9mpaPx_Ja1MQWm2RiTVvpg/edit)).
 
-* **TL 2 (Basic Logic):** PR 0. Intellect 0, Wisdom -2, Charisma -4. *Cannot adapt to unknown variables.*
-* **TL 3 (Algorithmic AI):** PR 1. Intellect +1, Wisdom -1, Charisma -2. *Standard trade and security drones.*
-* **TL 4 (Heuristic AI):** PR 2. Intellect +2, Wisdom 0, Charisma 0. *Advanced combat automata capable of predictive tactics.*
-* **TL 5 (Persona AI):** PR 4. Intellect +4, Wisdom +2, Charisma +4 (Possesses a fully simulated, charming personality overlay).
+### **Step 2: Calculate Mental Attributes (The Processor Core — PR 0–4 & RIP-095 / LAW-33)**
 
-#### **Step 3: Allocate Skill Matrices (Software)**
+Automata rely on their **Processor Rating (PR)**—gated strictly by the Tech Level (TL) of the installed Computer Core—to determine cognitive capability, sensor synthesis, and reaction speed:
 
-Automata do not possess natural life experiences; their skills are hard-coded into their logic matrices via Expert Software and Operation Software.
+| Installed AI Core Tier | Tech Level | Processor Rating (PR) | Intellect (INT) | Wisdom (WIS) | Charisma (CHA) | Cognitive Autonomy & RIP-095 / LAW-33 Sapience Boundary |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| **Basic Logic Core** | TL 2 | **PR 0** | 0 | \-2 | \-4 | Rigid deterministic scripts; cannot adapt to unknown variables without controller input; mindless organic telepathy immunity (**RIP-095**) |
+| **Algorithmic AI** | TL 3 | **PR 1** | \+1 | \-1 | \-2 | Standard commercial trade, cargo, repair, and perimeter security drones; mindless psychic immunity, vulnerable to *Machine Link* |
+| **Heuristic AI** | TL 4 | **PR 2** | \+2 | 0 | 0 | Advanced combat Automata capable of real-time predictive flanking and target triage; mindless psychic immunity, vulnerable to *Machine Link* |
+| **Sentient AI Threshold** *(Entity Cross-Walk)* | TL 4–5 | **PR 3+** *(Sapient)* | \+3 *(Base)* | \+1 *(Base)* | \+2 *(Base)* | **Crosses from Equipment to Entity:** Governed as a playable/NPC **Synthetic** ([1.03.Synthetics.IntellectConstruct](https://docs.google.com/document/d/1s65yN772JKpSytkNqLg1ykffAQZ5vLdtm9g3NDV-XKA/edit) / [1.03.Synthetics.SentientMachine](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit), **29 CP** Combined Foundation \[14 CP Heritage \+ 15 CP Chassis\], Base **60 SP**, **Advantage** on Mental Saves per **LAW-33 & RIP-095**) |
+| **Persona AI** *(Non-Sapient Shell)* | TL 5 | **PR 4** | \+4 | \+2 | \+4 | High-fidelity simulated personality overlay (CHA \= PR \= \+4) that stops strictly short of true self-aware Synthetic consciousness; remains Tier 2 Automata equipment |
 
-* **Base Skill Ranks:** An Automata receives a total number of Skill Ranks equal to `(PR + 1) * 5`. These are typically allocated primarily to Combat, Piloting, and Alertness.
-* **Hard-Coded Limits:** An Automata cannot possess a Skill Rank higher than `PR * 3` (Minimum cap of 5 for PR 0 and PR 1 drones).
-* **Targeting Computers:** If a specific Targeting Computer module is installed onto the chassis (e.g., Basic +1, AI +2), this bonus acts as an Equipment Bonus applied *on top* of their base calculated Attack skill.
+* **Mindless Psychic Immunity Contrasted with Digital Intrusion (RIP-095):** Non-sapient Automata (PR 0–2 and unawakened PR 4 Persona overlays) lack an organic psyche or soul-pattern, rendering them immune to biological fear, morale coercion, and organic-mind telepathy while remaining targetable by [4.00.Mental](https://docs.google.com/document/d/1HjcBpX83gSPxpQHwMsAXhyf8v8q6w2zBq7dG39CqFd0/edit) *Machine Link*, technopathic invocations, and opposed [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) Computers electronic warfare slicing.
 
-#### **Step 4: Establish Action Economy & Initiative**
+### **Step 3: Allocate Skill Matrices (Hard-Coded Software Loadout)**
 
-Automata roll their own Initiative and operate independently in the combat order, functioning identically to an NPC.
+Automata do not possess organic life experiences (0 Sociological Background SP); their skills are hard-coded into ROM and neural logic matrices via Expert Software and Operation Software:
 
-* **Initiative Formula:** `2d10 + Agility Mod + Alertness Skill + PR`. (The PR represents their literal processing speed and ability to prioritize threats in milliseconds).
-* **Operational Directives:** Semi-autonomous Automata must be given commands (requiring a Move Action from a controller via a comm-link) to change their primary directive. Fully autonomous units follow their programmed threat-assessment matrices without the need for external input.
+* **Base Skill Ranks Formula:** An Automata receives **Total Skill Ranks \= (PR \+ 1\) x 5** (PR 0 \= 5 Ranks, PR 1 \= 10 Ranks, PR 2 \= 15 Ranks, PR 4 \= 25 Ranks), allocated across canonical [1.07.Combat](https://docs.google.com/document/d/1V-dpa2FipqAYWAg9FtwxIdg41uCMNX-VxyVj_5a9_zw/edit) skills (Ballistic, Energy, Heavy Weapons, Heavy Energy, Melee, Unarmed, Ranged, Defense), [1.07.Physical](https://docs.google.com/document/d/13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc/edit) Piloting / Stealth, and Alertness.  
+* **Hard-Coded Skill Cap:** No individual skill on an Automata may exceed **max(5, PR x 3\)** (Cap 5 for PR 0 and PR 1 drones; Cap 6 for PR 2 Heuristic units; Cap 12 for PR 4 Persona units).  
+* **Targeting Computer Hardware Bonuses:** Chassis-mounted Targeting Computers (Basic \+1, PR 2 AI \+2 from [99.Tech.Mecha.ComponentsAndWeapons](https://docs.google.com/document/d/1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY/edit) Section 1.3, 1 Mount) apply as an **Equipment Bonus** on top of the Automata's hard-coded Combat Skill Rank.
 
-### **Specialized Gear and Utility Ecosystems**
+### **Step 4: Establish Action Economy, Directives & 2d10 Initiative (LAW-06 & LAW-48)**
 
-Beyond combat and architecture, the Equipment Matrix codifies the rules for exploration, survival, and computational problem-solving, ensuring that all gear interfaces seamlessly with core gameplay loops.
+Automata roll independent Initiative and operate on their own turn in the combat order identically to an NPC, following the **6-Stage Skill Tier Action Economy** (**LAW-48**; Stage 1 Ranks 1–5 \= 1 attack, Stage 2 Ranks 6–10 \= optional 2nd attack at \-5, Stage 3 Ranks 11–12 \= optional 3rd attack at \-10; **Defender wins all opposed combat ties** per **LAW-06**):
 
-**Advanced Grown Technologies (Biotech Protocols)** Factions utilizing grown biotechnology (like the Auluran and Thorn) subvert traditional battery mechanics, requiring distinct operational rules. Grown tech is subject to three core protocols:
+* **Canonical Automata Initiative Formula:** **Automata Initiative \= 2d10 \+ Agility Modifier \+ Alertness Skill Rank \+ Processor Rating (PR)** (where \+PR reflects literal millisecond threat prioritization).  
+* **Operational Directives:** Semi-autonomous (**PR 0–1**) Automata execute their active standing directive until an authorized controller spends a **Move Action** via comm-link to issue a new primary command. Fully autonomous (**PR 2 and PR 4**) Automata dynamically reprioritize battlefield threats via onboard heuristic matrices without consuming controller actions.
 
-* **Symbiosis (Bonding):** Living gear must genetically and bio-electrically "bond" with a host over a 24-hour attunement period. Failure to attune results in a persistent -2 operational penalty across all checks.
-* **Sustenance (Feeding):** Grown technology cannot be recharged via a power grid; it requires nutrient consumption. Minor items (Diminutive/Tiny size) feed harmlessly on the user's waste heat and dead skin flakes. Heavy weapons and armor must be fully submerged in a Nutrient Solution (costing 10 Cr per dose) once per week, lest they degrade and gain the "Broken" (Starving) condition.
-* **Bio-Repair:** Damage to living gear is healed via Medicine or Xenobiology checks rather than Engineering. A healthy host naturally facilitates the automatic regeneration of 1 Structure Point per hour for their bonded equipment.
+## **II. Specialized Gear, Grown Biotechnology & Utility Ecosystems**
 
-**Specific Factional Innovations:**
+Beyond combat frames and static architecture, the Technology Matrix codifies the specialized support ecosystems—biotech, programmable matter, computing decks, sensors, workshops, medical bays, and survival rigs—that interface directly with Tier 2 Mecha Mounts and Tier 1 Personal Sockets (synchronized 100% with [99.Tech.Equipment.SystemsAndMastercrafting](https://docs.google.com/document/d/1igDK2495HCmfImsbqG2m9rZJjGEAjT5eI9nwIdPTJ4U/edit) Q-294 and [2.00.Equipment](https://docs.google.com/document/d/1r3SmGb_ADZ_c09b58dLp6W1IzCv449scQwUHsBHVVms/edit) Q-227).
 
-* **Empathic Carapace (Auluran):** Reactive armor that adapts when struck by energy (Fire/Cold/Elec), granting DR +5 against that specific energy type for the remainder of the Scene.
-* **Chorist Node (Auluran):** A grown neural-graft transceiver. Allows Telepathy (1 mile radius) with other Node users and grants Advantage on Empathy checks.
-* **Sunglass Laminates (Alterian):** Crystalline structures grown from silica and light. Acts as a solar capacitor, recharging energy weapons automatically in sunlight.
-* **Hive-Resin (Kitin):** A secreted construction material lighter than plasteel but self-sealing. Structures grant +2 to Stealth (sound dampening) inside them.
+### **1\. Advanced Grown Technologies (Biotech Protocols — LAW-12 & LAW-20)**
 
-**Programmable Matter and Utility Devices** Beyond the organic growth of the Auluran, high-tech factions utilize advanced material science for everyday utility. **Programmable Matter**, often referred to as "Picotech" (TL 4, CR 25), consists of a canister of smart sand or fluid metal that can be commanded to reshape into any Simple tool, requiring user instruction to shift forms. Visual utility is provided by **Image Projectors**, which scale from TL 2 (CR 5) units projecting 2D images with sound, up to TL 3 (CR 10) Holo Emitters capable of projecting localized 3D holograms.
+Polities utilizing cultivated biotechnology—specifically [1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit), [1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit), and [1.03.Thorn](https://docs.google.com/document/d/1CaJaP_0L8HNRvSWTyoVGtKrSMdTg27yds1XOFDTbJ-A/edit)—subvert conventional battery logistics under three biological protocols:
 
-**Computational Assets and Software Systems** Computers and digital decks are defined by their Processor Rating (PR). A **Basic Processor** (TL 3, CR 10) operates at PR 0, capable only of simple calculations and data storage. **Advanced Processors** (TL 5, CR 25) reach PR 4 and can host robust Persona AIs, possessing pseudo-intelligence and a Charisma score equal to their PR. Computers run specialized software to aid users:
+* **Symbiosis (Bio-Electrical Bonding):** Living vehicles and gear must genetically and bio-electrically bond with their host over a **24-hour attunement period** (0 KP; metaphysical conduits draw Personal Essence per **LAW-20**). Operating unattuned living hardware imposes a persistent **\-2 penalty** across all checks.  
+* **Sustenance (Metabolic Feeding):** Grown hardware cannot recharge from an electrical grid; it requires metabolic nutrients. Minor items (Diminutive / Tiny) feed harmlessly on host body heat and skin trace minerals. Heavy weapons, armor suits, and living walkers must soak in a **Nutrient Solution (10 Cr per dose)** once per week (scaled by vehicle size) or degrade into the **Broken (Starving)** condition.  
+* **Bio-Repair (LAW-12):** Structural damage to living hulls and gear is treated via standalone **Medicine**, **Vocation (Doctor)**, or **Knowledge (Science — Xenobiology)** checks rather than mechanical engineering; a healthy bonded host also facilitates automatic regeneration of **1 SP per hour** on personal/companion biotech gear.  
+* **Signature Factional Bio-Crystal Innovations:**  
+  * **Empathic Carapace (**[1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit)**):** Reactive living armor that adapts when struck by **Pyro**, **Cryo**, or **Voltic** energy ([3.00.DamageTypes](https://docs.google.com/document/d/17_xB95aH0vBngdAURcSMF9mpaPx_Ja1MQWm2RiTVvpg/edit)), granting **\+5 DR** against that specific energy type for the remainder of the Scene.  
+  * **Chorist Node (**[1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit)**, CR 15 \[640 Cr\]):** Grown neural-graft transceiver enabling [4.00.Mental](https://docs.google.com/document/d/1HjcBpX83gSPxpQHwMsAXhyf8v8q6w2zBq7dG39CqFd0/edit) *Telepathy* within a **1 mile (1.6 km)** radius with other Node wearers and granting **Advantage** (3d10 keep highest 2\) on [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) Insight empathy checks.  
+  * **Sunglass Laminates (**[1.04.AeldProvidence.AlterianEnclave](https://docs.google.com/document/d/17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I/edit)**):** Crystalline silica-photonic matrices acting as passive solar capacitors that recharge energy weapons and auxiliary cells automatically in direct starlight.  
+  * **Hive-Resin (**[1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit)**):** Secreted structural biopolymer lighter than plasteel yet self-sealing against micro-breaches, granting **\+2 Stealth** (acoustic sound-dampening) inside resin hulls and structures.
 
-* **Expert Software:** (Ranging from CR 10 to CR 30) Grants a direct +1 to +5 Aid Bonus to specific Skill checks.
-* **Operation Software:** Allows a user to automatically "Take 10" on specific skill checks when the software is active, critically reducing the risk of catastrophic failure during routine high-stakes operations, such as orbital astrogation or systemic hacking.
+### **2\. Programmable Matter, Computing, Surveillance, Workshops, Medical & Survival Rigs**
 
-**Surveillance and Communications** Information gathering and transmission are categorized into three distinct operational spheres:
+* **Programmable Matter & Image Projectors (LAW-45 & LAW-48):** **Programmable Matter ("Picotech" Canister, TL 4, CR 25 Master \[10,240 Cr\])** houses smart-matter alloy storing up to **3 Simple tool blueprints**, reconfiguring **once per round as a Free Action** on command ([06.PolyMatterAndPicotech](https://docs.google.com/document/d/1tLFg8RxtNezcMYgzMuXzUtd3v_Gl12evW-nOsJVA8QE/edit) Q-283). Visual projectors scale from **TL 2 2D AV Projectors (CR 5 Untrained \[40 Cr\])** up to **TL 3 3D Holo Emitters (CR 10 Novice \[160 Cr\])**.  
+* **Computational Assets & Software Systems:** Portable and vehicular decks scale from **Basic Processors (TL 3, PR 0, CR 10 Novice \[160 Cr\])** to **Advanced Persona Processors (TL 5, PR 4, CR 25 Master \[10,240 Cr\], CHA \+4)**, executing **Expert Software (CR 10–30 \[160–40,960 Cr\], \+1 to \+5 Aid Bonus)** and **Operation Software** (unlocking **Routine Base 10 \[Take 10\]** on high-stakes orbital astrogation, trauma surgery, or Computers intrusion).  
+* **Surveillance, Communications & Counter-Intelligence:** Passive optics span **TL 2 Rangefinders / Cameras (CR 5 \[40 Cr\])** and **TL 3 Holo-Cams (CR 10 \[160 Cr\])**; communications span **TL 2 AV Radios (CR 5 \[40 Cr\])**, **TL 3 Holographic Transceivers (CR 10 \[160 Cr\])**, and **TL 4–5 Planetary Telepathic Arrays (CR 25 \[10,240 Cr\]**, requiring [4.00.Mental](https://docs.google.com/document/d/1HjcBpX83gSPxpQHwMsAXhyf8v8q6w2zBq7dG39CqFd0/edit) *Telepathy*); counter-intelligence spans **TL 2 Scrambler Units (CR 10 \[160 Cr\])** and **TL 4 Quantum Encryption Suites (CR 20 \[2,560 Cr\])**.  
+* **Vocation Facilities, Diagnostics, Multi-Tools & Medical Suites (LAW-10, LAW-12 & LAW-21):**  
+  * **Vocation Tool Hierarchy:** **Basic Tools** (portable belt/pack, CR 5 \[40 Cr\], Trained req., \+0 bonus, 1 user), **Full Set** (semi-portable caddy, CR 10 \[160 Cr\], Trained req., \+2 Equipment Bonus, 2 users), **Shop / Lab** (dedicated room/bay, CR 20 \[2,560 Cr\], Expert req., \+4 Equipment Bonus, 5 users), and **Facility** (campus/multi-module complex, CR 30 \[40,960 Cr\], Master req., \+6 Equipment Bonus, 10+ users).  
+  * **Diagnostics, Databases & Multi-Tools:** Diagnostics and Knowledge Databases grant **\+2 (TL 3\) / \+4 (TL 4\) / \+6 (TL 5\)** to Trained Vocation (Engineer / Armorer) repair and Knowledge checks; **Multi-Tools** replicate unpowered tools at **TL 3 (CR 10 \[160 Cr\], \+0)**, powered tools at **TL 4 (CR 15 \[640 Cr\], \+2)**, and polymorphic tools at **TL 5 (CR 25 \[10,240 Cr\], \+4)**.  
+  * **Medical Tools (Biological Health Scope — LAW-10 & LAW-21):** Heal living biological **Health** (never mechanical SP, which requires **Trained \[Rank 6+\] Vocation \[Engineer / Armorer\]** per **LAW-12**): **Field Surgery Pack** (Tiny, CR 10 \[160 Cr\], \+2 Medicine), **Portable Nurse** (TL 3, CR 15 \[640 Cr\], Expert Software secondary aid), **Autodoc** (TL 4, CR 20 \[2,560 Cr\], PR 1–2 Operation Software robotic surgeon), **Operating Theater** (Medium bay, CR 20 \[2,560 Cr\], \+4 Medicine), and **Medical Lab** (1.0 Module facility, CR 30 \[40,960 Cr\], \+6 multi-patient trauma bay).  
+* **Environmental & Vertical Traversal Gear:** Advanced field purifiers and condenser canteens restore degraded **Supply Dice** in the wilderness; **Enviro Fields (TL 3, CR 15 \[640 Cr\])** project a **20 ft (6 m)** radius dome of **Environmental Protection Rating (EPR) 1**; climbing rigs progress from **Standard Pitons/Ropes (TL 2, CR 5 \[40 Cr\])**, **Improved Harnesses (TL 3, CR 10 \[160 Cr\], \+1 per Athletics skill stage)**, and **Electro-Adhesive Grips (TL 4, CR 15 \[640 Cr\], Routine Base 10 on climb checks)** up to **Grav Attenuators (TL 5, CR 25 \[10,240 Cr\], Advantage on all climbing and vertical traversal checks)**.
 
-* **Passive Sensors:** Range from simple TL 2 (CR 5) Rangefinders and Cameras to TL 3 (CR 10) Holo-Cams.
-* **Comm Units:** Dictate connection scale: Audio/Visual radios (TL 2, CR 5) handle standard comms, Holographic transceivers (TL 3, CR 10) project 3D representations, and Telepathic arrays (TL 4/5, CR 25) allow for planetary-scale communication requiring the Telepathy skill.
-* **Counter-Intel:** To protect this data, gear includes TL 2 (CR 10) Scrambler Units and advanced TL 4 (CR 20) Encryption Suites.
+## **III. Economic Integration: The Tangent Standard Economics (EUFT)**
 
-**Vocation Tools and Facilities** Vocation tools provide direct Equipment Bonuses to relevant skill checks, scaling rapidly with the facility's volumetric footprint and the number of users supported:
+The foundational economic breakthrough of the Tangent Matrix (cross-referenced with [02 ECONOMY AND WEALTH](https://docs.google.com/document/d/1QJZfIGuVFVzw2VQ5wwwhynybbONCgKce6jNQRUpXSmQ/edit) Q-251 and [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) Q-252) is the complete elimination of economic dissonance—the fracture in legacy tabletop systems where linear item prices collapse across science-fiction scales because a starship represents an order-of-magnitude leap in manufacturing complexity over a personal rifle. Tangent resolves this with one axiom: **Complexity Determines Value.** Every physical asset's price derives deterministically from the societal skill (**Crafting CR**) and industrial labor (**Productivity Points**) required to forge it.
 
-* **Basic Tools:** A portable belt or pack (CR 5) that requires Trained skill but offers no intrinsic bonus, supporting 1 user.
-* **Full Set:** A semi-portable caddy (CR 10) requiring Trained skill, granting a +2 Equipment Bonus and supporting 2 users.
-* **Shop/Lab:** A dedicated room (CR 20) requiring Expert skill, granting a +4 Equipment Bonus and supporting 5 users.
-* **Facility:** A building or campus (CR 30) requiring Master skill, granting a +6 Equipment Bonus and supporting 10 or more users.
+### **1\. The Tangent Standard Curve (Base-5 EUFT & LAW-56 Complexity Tiers)**
 
-**Specific tool systems integrate directly into this hierarchy:**
+Because the engineering gulf between a survival knife and an interstellar dreadnought is logarithmic, every physical asset sits on the **Base-5 Tangent Standard Curve** (**LAW-08 & LAW-56 / RIP-098**): decompose any Crafting CR into **Base\_5\_CR \= floor(CR / 5\) x 5**, compute **Base\_5\_Value (Credits) \= 10 x 4^(Base\_5\_CR / 5\)** (quadrupling every 5 CR), and apply **Linear Micro-Modifiers** for non-multiples of 5 (**\+1 CR \= x1.30**, **\+2 CR \= x1.75**, **\+3 CR \= x2.30**, **\+4 CR \= x3.00**, **\-1 CR Flaw \= x0.75**; never use fractional exponents). Complexity Tiers align directly to [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) via nominal roll **9 (Base\_5\_CR \= 9 \+ Stage Entry Rank)**:
 
-* **Diagnostics Systems & Databases:** Grant scaling bonuses (+2 at TL 3, +4 at TL 4, and +6 at TL 5) to Repair and Knowledge checks respectively.
-* **Multi-Tools:** Replicate non-powered tools at TL 3 (CR 10), powered tools at TL 4 (CR 15, +2 Bonus), and become fully polymorphic at TL 5 (CR 25, +4 Bonus).
-* **Medical Tools:** Follow exact scaling rules. A Field Surgery Pack acts as a basic kit (Tiny, CR 10) granting a +2 Equipment Bonus to Medicine. A Portable Nurse is a TL 3 unit running Expert Software acting as an automated secondary aid. An Autodoc is a TL 4 (CR 20) autonomous robotic surgeon capable of running Operation Software independently. Operating Theaters are Medium-sized room installations (CR 20) granting a +4 Equipment Bonus. A Medical Lab requires a Facility-sized architectural Module (CR 30), granting a +6 Equipment Bonus and supporting multiple trauma patients simultaneously.
+| Craft CR | LAW-56 Complexity Tier | Exact EUFT Credit Value | Pristine Materials (50%) | Representative Personal, Vehicular & Strategic Assets |
+| :---- | :---- | :---: | :---: | :---- |
+| **CR 0** | **Scrap***(Baseline)* | **10 Cr** | 5 Cr | Raw ore, ration bar, improvised wooden club |
+| **CR 5** | **Untrained***(Stage 0: 9 \+ 0\)* | **40 Cr** | 20 Cr | Combat knife, backpack, basic clothing, bandages, AV radio |
+| **CR 10** | **Novice***(Stage 1: 9 \+ 1\)* | **160 Cr** | 80 Cr | Sidearm pistol, longsword, light armor, commlink, Miniscule micro-drone, Extra Ammo Bin |
+| **CR 15** | **Trained***(Stage 2: 9 \+ 6\)* | **640 Cr** | 320 Cr | Service rifle, plate mail, medkit, hoverboard, Rotary Autocannon-Minigun |
+| **CR 20** | **Expert***(Stage 3: 9 \+ 11\)* | **2,560 Cr** | 1,280 Cr | Plasma rifle, sealed enviro-suit, light ATV/pod, Vibro-Blade, Siege Howitzer |
+| **CR 25** | **Master***(Stage 4: 9 \+ 16\)* | **10,240 Cr** | 5,120 Cr | Cybernetic limb (+ Straight CP), hoverbike, Large walker hull, Heavy Railgun, Picotech Canister |
+| **CR 30** | **Grand Master***(Stage 5: 9 \+ 21\)* | **40,960 Cr** | 20,480 Cr | Medium Humanoid Power Armor, Huge tank/dropship, Antimatter Core, Aegis-V Walker |
+| **CR 35** | **Pinnacle***(Stage 6: 9 \+ 26\)* | **163,840 Cr** | 81,920 Cr | Gargantuan corvette/dropship hull, Tachyon Lance, Adamantine/Neutronium plating |
+| **CR 40** | **Legendary***(Beyond-Mortal)* | **655,360 Cr** | 327,680 Cr | Colossal frigate hull, field Nano-Forge bay, Titan Mass Driver, fortified keep |
+| **CR 45** | **Mythic***(Capital Engineering)* | **2,621,440 Cr** (\~2.62 MCr) | 1,310,720 Cr | Enormous fleet cruiser / assault carrier, Titan Nova Cannon, revivification bay |
+| **CR 50** | **Transcendent***(Fleet Flagship)* | **10,485,760 Cr** (\~10.49 MCr) | 5,242,880 Cr | Titanic battlecruiser / colony ark, planetary shield generator |
+| **CR 60** | **Sovereign***(Playable Ceiling)* | **167,772,160 Cr** (\~167.77 MCr) | 83,886,080 Cr | Super Gargantuan system dreadnought, Titanic arcology, Precursor relic *(CR 80 Plot-Scale \= 42,949,672,960 Cr)* |
 
-**Environmental and Survival Gear** Exploration equipment interfaces directly with the core survival mechanics, specifically the degradation and restoration of the Supply Die. Advanced purifiers and survival canteens allow characters to actively restore degraded Supply Dice in the field without returning to civilization. To mitigate extreme climates, explorers utilize **Enviro Fields**, a TL 3 (CR 15) deployable generator that establishes a 20ft radius of Environmental Protection Rating (EPR) 1, shielding occupants from hostile weather and extreme temperatures. For vertical traversal, climbing gear scales significantly by era: Standard gear (TL 2, CR 5) relies on ropes and pitons, Improved gear (TL 3, CR 10) grants a +1 bonus per Athletics skill stage, and Electro-Adhesive grips (TL 4, CR 15) allow a user to automatically Take 10 on climb checks. At the apex of traversal technology, **Grav Attenuators**, a TL 5 (CR 25) mobility device, grant a user Advantage on all climbing and traversal checks by entirely dampening localized gravity.
+### **2\. Wealth Score (WS), Non-Pooling Rule & Financial Status Hierarchy (LAW-13 & Rule 12\)**
 
-### **Economic Integration: The Tangent Standard Economics**
+Whereas internal cybernetic, biological, and metaphysical augmentations require **both** Straight **Character Points (CP)** for innate capability shifts and EUFT Credit/WS acquisition (**0** free CP Credit pools and **0** Credit-for-CP substitution per **LAW-05 & LAW-13**), external equipment, vehicles, and starships are governed exclusively by **Wealth Score (WS)** (playable Operator ceiling **WS 60**). Under the **Golden Rule of Tangent Wealth**, an Operator automatically acquires personal-use assets with **Item Crafting CR at or below WS** for **0 liquid Credits** (**Purchase CR \= Crafting CR**; squads may pool liquid Credits, salvage, and trade profits toward shared vehicles, but **may never combine or add Wealth Scores** across players):
 
-The Tangent Standard Economics posits a singular, mathematically rigorous solution: **Complexity Determines Value.** The market price of an item is simply the societal aggregate of the skill (Crafting CR) and time required to produce it.
+| Wealth Score (WS) | Financial Status | Creation CP Cost | Exact EUFT Auto-Buy Band (Codex Rounded Band) | Socio-Economic Lifestyle & Vehicular Ownership Benchmark |
+| :---- | :---- | :---: | :---- | :---- |
+| **0** | **Indebted** | \-5 CP *(Hindrance)* | 0 Cr | Debt servitude or penal colony; zero personal vehicle equity |
+| **1 – 4** | **Impoverished** | 0 CP | 10 – 30 Cr | Squatter or drifter; scavenges rations and improvised tools |
+| **5 – 9** | **Struggling** | 2 CP | 40 – 120 Cr (40 – 150 Cr) | Shared hab-bunk, public transit pass, basic hand tools (Auto-Buy CR 5\) |
+| **10 – 14** | **Middle Class** | 5 CP | 160 – 480 Cr (160 – 600 Cr) | Private apartment, steady wage, Miniscule drone or cycle (Auto-Buy CR 10\) |
+| **15 – 19** | **Affluent** | 10 CP | 640 – 1,920 Cr (640 – 2,500 Cr) | High-end condo, personal hoverboard or moto-drone (Auto-Buy CR 15\) |
+| **20 – 29** | **Wealthy / Tycoon** | 20 CP | 2,560 – 30,720 Cr (2.5K – 40K Cr) | Estate, private security, civilian car, hoverbike, or Large scout walker (Auto-Buy CR 20–25) |
+| **30 – 39** | **Hegemon** | 35 CP | 40,960 – 491,520 Cr (41K – 650K Cr) | Skyscraper penthouse, small corporation, Power Armor, Huge tank/shuttle (Auto-Buy CR 30–35) |
+| **40 – 49** | **Industrialist** | 50 CP | 655,360 – 7,864,320 Cr (650K – 10M Cr) | Megacorp executive; owns Colossal corvettes/frigates and Enormous cruisers (Auto-Buy CR 40–45) |
+| **50 – 59** | **Dynastic** | 70 CP | 10.49M – 125.83M Cr (10M – 167M Cr) | High nobility or Megacorp CEO; owns orbital stations and Titanic flagships (Auto-Buy CR 50+) |
+| **60 – 69** | **System Lord** *(WS 60 Playable Cap)* | 95 CP *(WS 60\)* | 167.77M – 2.01B Cr (167M – 2.6B Cr) | Governs a star system; funds colonization and commands Super Gargantuan dreadnoughts |
+| **70 – 79** | **Sector Ruler** *(Non-Player)* | 125 CP *(NPC)* | 2.68B – 32.21B Cr (2.6B – 42B Cr) | Rules a stellar cluster/sector; funds planetary terraforming |
+| **80+** | **Faction Ruler** *(Plot-Scale)* | 160 CP *(NPC)* | 42.95B+ Cr (42B+ Cr) | Sovereign head of state; post-scarcity industrial command; builds Mega Colossal ring-nodes |
 
-**1. The Tangent Standard Curve (TSC)**
-`Value (Credits) = 10 * 4^(CR / 5)`
+### **3\. The Liquidity Gap, Fence Drag & Fleet Upkeep**
 
-**The Master Valuation Table**
+To prevent "infinite money loops" where characters auto-buy free lifestyle gear and resell it for liquid profit, Tangent enforces strict market friction:
 
-| CR | COMPLEXITY | CREDITS | EXAMPLES (SCI-FI / FANTASY) |
-| :--- | :--- | :--- | :--- |
-| 0 | Scrap | 10 | Raw ore, ration bar, wooden club. |
-| 5 | Simple | 40 | Knife, backpack, basic clothing, bandages. |
-| 10 | Standard | 160 | Pistol, sword, light armor, commlink. |
-| 15 | Advanced | 640 | Rifle, plate mail, medkit, hacking tool. |
-| 20 | Expert | 2,560 | Plasma weapon, full environmental suit, masterwork gear. |
-| 25 | Master | 10,240 | Cybernetic limb, hoverbike, magic ring, heavy weapon. |
-| 30 | Grandmaster | 40,960 | Power armor, golem, personal shuttle, rare artifact. |
-| 35 | Heroic | 163,840 | AI Core, fighter jet, small starship hull. |
-| 40 | Legendary | 655,360 | Corvette-class ship, legendary artifact, fortress. |
-| 45 | Mythic | 2,621,440 | Frigate, resurrection chamber, moon base module. |
-| 50 | Transcendent | 10,485,760 Cr | Dreadnought, planetary shield generator. |
+* **The Liquidity Constraint (Gap Rule):** When seeking a vehicle or component whose Crafting CR exceeds one's Wealth Score, passive lifestyle leverage covers only the WS floor and the buyer pays the exact difference in liquid Credits: **Liquid Cost \= Value(Item CR) \- Value(Character WS)**. *Worked Proof:* An Affluent **WS 15** Operator (Auto-Buy floor **640 Cr**) purchasing a **CR 18** Stealth Suit (**640 x 2.30 \= 1,472 Cr** exact; \~1,470 Cr Codex rounded) pays **1,472 \- 640 \= 832 Credits** exact (\~830 Cr rounded) from adventuring funds.  
+* **Liquidity Drag (The Fence Rate) & 2% Upkeep:** **Legal Goods** resell at **50%** of Credit Value (matching the **50% Pristine Material Cost**, locking buy-craft-resell loops at **0%** arbitrage profit without specialized Merchant features or scavenged feedstock); **Black Market / Stolen Hulls** fence at **20%–25%**; and **Scavenged Scrap** retains **10%** value (requiring **5x Final Credit Value** in raw salvaged mass to satisfy the 50% crafting material threshold). Active vehicles incur **2% of Total Credit Value** in annual/cycle maintenance upkeep.
 
-**2. Wealth Score and Purchasing Power**
-**The Golden Rule of Tangent Wealth:** A character may automatically purchase any item with a Crafting CR equal to or less than their Wealth Score without depleting liquid Credits or reducing their baseline Wealth Score (`Purchase CR = Crafting CR`).
+### **4\. The Productivity Engine & Macro-Scale Shipyard Labor Pools (Q-225)**
 
-**3. The Liquidity Gap and Friction Mechanics**
-* **The Liquidity Constraint (The Gap Rule):** `Cost (Liquid) = Value (Item CR) - Value (Wealth Score)`
-* **Liquidity Drag (The Fence Rate):** Legal goods sell at 50% of Total Value; Black market or stolen goods sell at 20-25% of Total Value; Scrap sells at 10% of Total Value (requiring 5x the item's Credit Value in unrefined scrap mass to meet the 50% crafting material requirement).
+Because Credit Value scales exponentially, linear crafting output would require centuries to finish a starship. The **Productivity Engine** scales output via infrastructure tiers (**Target PP \= Final Credit Value**; **Daily PP \= \[2d10 Craft Check Result \- 10\] x Tool Tier Multiplier x Crew Size**):
 
-**4. The Productivity Engine and Macro-Economics**
-`Daily Progress (PP) = (Craft Check Result - 10) * Tool Tier Multiplier`
+| Tool Infrastructure Tier | Multiplier | Minimum Labor Pool (Q-225) & Shipyard Production Benchmarks |
+| :---- | :---: | :---- |
+| **Tier 0 — Improvised** | **x1** | Solitary / Any: Bare hands, stone tools, field jury-rigging |
+| **Tier 1 — Basic** | **x10** | Solitary / Any: Portable power tools, residential garage (a **CR 30 \[40,960 PP\]** Mech Suit takes **409.6 days** at Craft Check 20 yielding 100 PP/day) |
+| **Tier 2 — Advanced** | **x50** | Solitary / Any: Dedicated machine shop or carrier hangar bay (32.8 days on CR 30 Mech Suit at Check 35 yielding 1,250 PP/day) |
+| **Tier 3 — Industrial** | **x200** | **Minimum 10-Worker Labor Pool** (required for **Huge–Colossal** hulls; solo crafter capped at **Vocation Rank x 100 PP/day**). A naval shipyard of **1,000 engineers** averaging Check 15 generates **1,000,000 PP/day**, completing a **CR 50 (10,485,760 PP) Titanic Dreadnought in 10.49 days (\~10.5 days)** while consuming **5,242,880 Cr (\~5.25 MCr)** in raw hull alloys per ship |
+| **Bio — Cultivation Vats** | **x1,000** *(x200 frontier)* | Bio-Facility: [1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) / [1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit) Hyper-Growth Vats (x1,000 apex vat; x200 colonial vat); requires Medicine / Knowledge (Ecology / Xenobiology) \+ Vocation (Engineer) |
+| **Tier 4 — Nanoforge** | **x1,000** | Specialized TL 4 Molecular Swarm: Materializes a **CR 30 (40,960 PP)** Mech Suit in **under 2 days** (1.37 days at Check 40 yielding 30,000 PP/day) |
+| **Tier 5 — Genesis** | **x5000** | **Minimum 100-Specialist Labor Pool** (required for **Enormous+** starships & sovereign nodes; solo crafter capped at **Vocation Rank x 100 PP/day**): Thought-responsive Polymatter loom, Holophotonic array, or pinnacle metaphysical forge |
 
-### **Standardization Protocols: Vehicle Entry Format**
+# **IV. Standardization Protocols: Canonical Vehicle / Automata Entry Schema & Worked Exemplar**
 
-When committing a new vehicle design to the master lore compendium or a character sheet, utilize the following format block for uniformity:
+## **1\. Canonical Vehicle & Automata Stat-Sheet Entry Schema (LAW-51, LAW-53 & LAW-57 Synced)**
 
-**Name:** Model Name / Designation  
-**Classification:** e.g., Ground Transport, Aero-Fighter  
-**Tech/Meta Level:** 0-5  
-**Faction/Origin:** e.g., Syndicate, Dynasty  
-**Cost/Wealth:** Crafting CR / Credit Value
+Every custom or canonical vehicle and Automata profile committed to campaign play or validated under [99.Schema.MechaAndAutomata](https://docs.google.com/document/d/1LPrz5MOqKywjtJye7WanB-BOlDWvMYOh9NBxu7vcsrw/edit) (Q-302) follows this six-block structure:
 
-**CORE STATISTICS**
-* **Size Category:** Medium to Titanic
-* **Scale:** x1 to x80
-* **Structure (SP):** Total Structure Points (Pre-calculated in Size Table; if reduced to 50% SP, roll on System Failure Table)
-* **Mounts:** Total Capacity (Garaging cost = 1 Mount per 1 Scale Multiplier)
-* **Damage Resistance (DR):** Value
-* **Defense (CR):** `Base 10 + Pilot Agility Modifier + Vehicle Combat Mod (Scale) + Handling Mod (Body Type)`
+* **Header Block:** **Name / Model Designation** \| **Classification & Regime** (Regime 1 Wearable Power Armor contrasted with Regime 2 Enclosed Rover, Walker, Interceptor, Automata, or Starship) \| **Tech / Meta Level** (TL 0–5 / ML 0–5) \| **Polity / Origin Skin** ([99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit) Section III) \| **Cost / Wealth** (Final Crafting CR, LAW-56 Tier, Exact EUFT Credit Value, 50% Pristine Materials, 5x Scrap Mass, & 2% Annual Upkeep).  
+* **Core Statistics:** **Size Category** (Miniscule to Mega Colossal) \| **Scale Multiplier** (-5ds to x320) \| **Pre-Calculated Structure (SP)** (Table SP x TL Structural Multiplier; 50% SP System Failure threshold, 0 SP Disabled/Wrecked, \-50% Max SP Catastrophic Destruction) \| **Usable Mounts & Garaging** (Allocated / Total Mounts \[5 x Scale minus VFT Tax\]; Hangar Berth \= **1 Mount per 1x Scale Multiplier**, 10 Mounts \= 1.0 Module) \| **Mitigation Profile** (Outer Force Field **Field DR \+ Matrix Points \[MP \= 5 x Field DR x Scale\]** & regen rate; Regime 1 **LAW-03 / LAW-53** Cross-Domain Diminishing Returns Armor Stacking \+ STA Base Toughness to a 0 floor contrasted with Regime 2 Primary Hull DR) \| **Vehicular Defense (CR)** (**10 \+ Pilot/Automata AGI \[or INT Console Base\] \+ Size Combat Mod \+ Frame Handling Mod \+ Neural/Telemetry Bonus**; Defender wins ties per **LAW-06**; Static CR 5 \+ Size Mod parked; **LAW-48** Jinking Reaction).  
+* **Movement & Propulsion:** **Primary & Extra Modes** \| **Power Core** (0M Primary, 2M Aux) \| **Tactical Speed** (Base ft/rd \[m/rd\] x Scale Multiplier; Overland / Orbital / FTL) \| **Handling Modifier** (applied to Piloting, piloted Initiative, and Defense CR).  
+* **Crew, Automata Core & Logistics (LAW-57):** **Control** (0M Manual Cockpit / PR 0–2 Core or 2M Armored Neural Pod / Secondary Bridge) \| **Multi-Crew Consoles** (\[Scale \- 1\] Mounts on Large+ multi-crew hulls; 1M PR 2 AI Core offsets 5 stations) \| **Passengers, Life Support & Cargo** (0.5M Jump-Seat / 1M Crash-Couch / 2M Sleeper; 1M Life Support per 5 crew; Unallocated Locker \= 100 kg/M contrasted with Dedicated Cargo Bay \= **100 kg x Scale \[220 lbs x Scale\] per Mount**).  
+* **Systems, Weapons & Ammunition Loadout:** Itemized **LAW-57** Class A and Class B Mount ledger across Propulsion, Armor, Force Fields, Weapons (Base to Scaled Damage in [3.00.DamageTypes](https://docs.google.com/document/d/17_xB95aH0vBngdAURcSMF9mpaPx_Ja1MQWm2RiTVvpg/edit), Weapon Penetration, Dual-Unit Range), Ammunition (0M Ready Drum \[10 actions / 4 salvoes\] \+ 1M Extra Ammo Bins \+ CASE Blowout Panels), and Utility/Sensors.  
+* **Composable HI-FI CHROMA Visuals (LAW-42 & LAW-55):** **Layer 1 (\[CONTENT PROMPT\])** Agnostic Chassis & Hardpoint Geometry \+ **Layer 2 (\[GUIDANCE PROMPT\] & \[ATMOSPHERE\])** Polity Material & Lighting Palette, delegating Layer-3 rendering exclusively to [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) capped at **4k maximum resolution**.
 
-**MOVEMENT & PROPULSION**
-* **Primary Mode:** Type
-* **Engine Type:** Type
-* **Speed:** Tactical / Travel
-* **Handling/Maneuverability:** Modifier value applied to Initiative & Pilot Checks
+## **2\. Worked Zero-Placeholder Exemplar: Aegis-V Automated Siege Walker (Q-302 Synced)**
 
-**CREW & CAPACITY**
-* **Pilot:** Required Mounts
-* **Crew/Gunners:** Additional Stations (Minimum = Scale Multiplier, unless AI equipped)
-* **Passengers/Cargo:** Mounts Allocated
-
-**SYSTEMS & LOADOUT**
-* **Mounts:** Location
-* **Weapon:** Name (Scale: Mecha/Personal, Dmg: X)
-* **Defensive Systems:** Shields, Smoke
-* **Utility/Sensors:** Radar, Drills
-
-**AESTHETICS & VISUALS**
-* **The Structure:** Silhouette
-* **The Motif:** Theme
-* **Texture/Material:** Surface detail
-* **Lighting/Atmosphere:** Mood
-
+* **Header Block:** **Aegis-V Automated Siege Walker** \| **Classification:** Heavy Autonomous Reverse-Joint Battle Walker (Regime 2 **Automata**) \| **Tech / Meta Level:** TL 4 / ML 0 \| **Polity / Origin:** [1.04.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) *(Monolithic Clean-Room Sanctum)* \| **Valuation:** **CR 30 Grand Master** (**40,960 Credits**; 20,480 Cr Pristine Materials; 4,096 Cr Scrap Resale; 204,800 Cr Unrefined Scrap Mass; 819.2 Cr Annual 2% Upkeep; Minimum 10-Worker Tier 3 Shipyard or Tier 4 Nanoforge).  
+* **Core Statistics:** **Size:** Huge (16–32 ft / 4.9–9.8 m) \| **Scale Multiplier:** x5 \| **Pre-Calculated Structure (SP):** 250 SP base (**750 SP** with x3.0 heavy TL 4 nanocarbon structural reinforcement; Self-Repairing **1 SP/hr**; 50% System Failure threshold **375 SP**; Disabled at 0 SP; Destroyed at \-375 SP) \| **Usable Mounts:** **22 / 25 Mounts** allocated (**3 Mounts reserve** \= **300 kg \[660 lbs\] / 300 Sockets** unallocated locker, OR **1,500 kg \[3,300 lbs\]** pressurized Cargo Bay / Extra CASE Ammo Bins; **Hangar Garaging:** **5 Mounts \= 0.5 Modules**) \| **Mitigation:** Outer Kinetic Barrier (**Field DR 10–15 \+ 250 MP \[50 x 5\]**, regenerating **25 MP/rd** while unbreached and blocking \-5 Called Shots & Critical System Failures) \+ Primary Hull **DR 15** (Nanocarbon Weave; Voltic x2 against shields/construct) \| **Vehicular Defense (CR):** **CR 12** (Base 10 \+ \+2 Automata AGI \- 4 Huge Size Mod \+ \+2 Reverse-Joint Handling \+ \+2 Mesh Telemetry Reflex; Defender wins ties).  
+* **Automata Core (PR 2 Heuristic AI — 0 Mounts Step 3 Integral, RIP-095):** **STR \+4** (Huge; Myomer bundled in Reverse-Joint legs), **AGI \+2**, **STA —** (Inorganic Construct Immunity), **INT \+2**, **WIS 0**, **CHA 0** (mindless psychic immunity; vulnerable to *Machine Link* & Computers slicing) \| **Hard-Coded Skills (15 Ranks, Cap 6):** [1.07.Combat](https://docs.google.com/document/d/1V-dpa2FipqAYWAg9FtwxIdg41uCMNX-VxyVj_5a9_zw/edit) Heavy Weapons 6 (Stage 2: 2nd attack at \-5), Alertness 6, [1.07.Physical](https://docs.google.com/document/d/13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc/edit) Piloting 3 \| **Initiative:** **2d10 \+ 10** (+2 AGI \+ 6 Alertness \+ 2 PR; fully autonomous heuristic threat triage).  
+* **Itemized LAW-57 Mount Ledger (22 / 25 Mounts Used):**  
+  * **Reverse-Joint Myomer Actuators (Class B Propulsion — 2 Mounts):** Base 40 ft x 5 \= **200 ft/rd (61 m/rd)** Tactical Speed; \+2 Athletics (Jump).  
+  * **Nanocarbon Weave Hull Plating (Class A Envelope — 1 x 5 \= 5 Mounts):** Primary Hull **DR 15**; TL 4 Self-Repairing (1 SP/hr).  
+  * **Kinetic Barrier Generator (Class A Envelope — 2 x 5 \= 10 Mounts):** Outer **Field DR 10–15 \+ 250 MP** against Kinetic/Physical strikes (**25 MP/rd** unbreached TL 4 regen).  
+  * **Heavy Railgun — Linear Cannon (Class B Heavy Hardpoint — 4 Mounts):** Base 4d10 x 5 \= **20d10 Piercing**, **Weapon Penetration 10**, Range **10 miles (16 km)** (2 miles x 5), **10-shot Ready Drum** included (0M).  
+  * **Rotary Autocannon-Minigun (Class B Light Hardpoint — 1 Mount):** Base 2d10 x 5 \= **10d10 Piercing**, Auto-Fire point-defense suppression, Range **10,000 ft (3,048 m)** (2,000 ft x 5), **10-action Ready Drum** included (0M).  
+* **HI-FI CHROMA Visual Synthesis (00.03 Delegated — 4k Max Resolution):**  
+  * **Layer 1 (\[CONTENT PROMPT\]):** A 24-foot (7.3-meter) Huge bipedal reverse-jointed autonomous siege walker with a dorsal 4-Mount linear railgun spine, chin-mounted 1-Mount rotary six-barrel autocannon, faceted hexagonal shield-emitter shoulders, and digitigrade brushed-alloy legs, zero pilot canopy.  
+  * **Layer 2 (\[GUIDANCE PROMPT\] & \[ATMOSPHERE\]):** [1.04.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) seamless matte-white nanocarbon carapace contrasted with void black sensor apertures, recessed cyan Mesh telemetry ribbons, and faint hexagonal kinetic-barrier refraction under diffuse clean-room hangar lighting (Layer-3 rendering delegated to [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) at **4k** max).

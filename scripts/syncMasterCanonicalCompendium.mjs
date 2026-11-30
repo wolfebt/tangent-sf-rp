@@ -136,6 +136,9 @@ const CUSTOM_SUBARTICLE_ORDER = [
   '1.03.Humans.Risakin.md',
   '1.03.Humans.Varen.md',
   '1.03.Jorni.md',
+  '1.03.Kannid.md',
+  '1.03.Kannid.Kizen.md',
+  '1.03.Kannid.Lupan.md',
   '1.03.Kitin.md',
   '1.03.Kitin.Murex.md',
   '1.03.Kitin.Maantene.md',
@@ -143,8 +146,6 @@ const CUSTOM_SUBARTICLE_ORDER = [
   '1.03.Kitin.Rakne.md',
   '1.03.Kitin.Riezen.md',
   '1.03.Kitin.Syndess.md',
-  '1.03.Kannid.md',
-  '1.03.Kizin.md',
   '1.03.Kongi.md',
   '1.03.Mobula.md',
   '1.03.Mondi.md',
@@ -180,16 +181,16 @@ const CUSTOM_SUBARTICLE_ORDER = [
   '1.03.Truldan.md',
   '1.03.Vassoth.md',
   '1.03.Weti.md',
-  // 1.04 Factions (Exact Directory Index Order from 1.04 FACTIONS.md)
-  '1.04.Major.DraconDynasty.md',
-  '1.04.Major.Syndicate.md',
-  '1.04.Major.EntariCombine.md',
-  '1.04.Major.Coalition.md',
-  '1.04.Major.Outworlds.md',
-  '1.04.Major.Ascendancy.md',
-  '1.04.Major.MekanCollective.md',
-  '1.04.Major.AuluranClans.md',
-  '1.04.Major.KitinCollective.md',
+  // 1.04 Factions (SSOT v6.309)
+  '1.04.DraconDynasty.md',
+  '1.04.Syndicate.md',
+  '1.04.EntariCombine.md',
+  '1.04.Coalition.md',
+  '1.04.Outworlds.md',
+  '1.04.Impyrium.Ascendancy.md',
+  '1.04.MekanCollective.md',
+  '1.04.AuluranClans.md',
+  '1.04.KitinCollective.md',
   '1.04.AeldProvidence.md',
   '1.04.AeldProvidence.AlterianEnclave.md',
   '1.04.AeldProvidence.SilvermoonVanguard.md',
@@ -198,31 +199,31 @@ const CUSTOM_SUBARTICLE_ORDER = [
   '1.04.AeldProvidence.VajarTribes.md',
   '1.04.Impyrium.Dominion.md',
   '1.04.Impyrium.Radiant.md',
-  '1.04.Archetypal.Alien.md',
-  '1.04.Archetypal.ArtificialLife.md',
-  '1.04.Archetypal.Corporate.md',
-  '1.04.Archetypal.Criminal.md',
-  '1.04.Archetypal.CosmicJustice.md',
-  '1.04.Archetypal.CosmicHorror.md',
-  '1.04.Archetypal.Environmental.md',
-  '1.04.Archetypal.GeneticEngineering.md',
-  '1.04.Archetypal.HiveMind.md',
-  '1.04.Archetypal.InterstellarDiplomats.md',
-  '1.04.Archetypal.Mercenary.md',
-  '1.04.Archetypal.Military.md',
-  '1.04.Archetypal.Mutant.md',
-  '1.04.Archetypal.Planetary.md',
-  '1.04.Archetypal.Political.md',
-  '1.04.Archetypal.PostApocalyptic.md',
-  '1.04.Archetypal.Rebel.md',
-  '1.04.Archetypal.ReligiousCult.md',
-  '1.04.Archetypal.SentientIntelligence.md',
-  '1.04.Archetypal.SpaceExploration.md',
-  '1.04.Archetypal.SpacePirate.md',
-  '1.04.Archetypal.SpaceReligion.md',
-  '1.04.Archetypal.SpaceTourism.md',
-  '1.04.Archetypal.Supernatural.md',
-  '1.04.Archetypal.Technological.md',
+  '1.04.Alien.md',
+  '1.04.ArtificialLife.md',
+  '1.04.Corporate.md',
+  '1.04.Criminal.md',
+  '1.04.CosmicJustice.md',
+  '1.04.CosmicHorror.md',
+  '1.04.Environmental.md',
+  '1.04.GeneticEngineering.md',
+  '1.04.HiveMind.md',
+  '1.04.InterstellarDiplomats.md',
+  '1.04.Mercenary.md',
+  '1.04.Military.md',
+  '1.04.Mutant.md',
+  '1.04.Planetary.md',
+  '1.04.Political.md',
+  '1.04.PostApocalyptic.md',
+  '1.04.Rebel.md',
+  '1.04.ReligiousCult.md',
+  '1.04.SentientIntelligence.md',
+  '1.04.SpaceExploration.md',
+  '1.04.SpacePirate.md',
+  '1.04.SpaceReligion.md',
+  '1.04.SpaceTourism.md',
+  '1.04.Supernatural.md',
+  '1.04.Technological.md',
   // 1.05 Origins
   '1.05.Agricultural.md',
   '1.05.Aquatic.md',
@@ -542,8 +543,11 @@ function formatArticleDisplayName(fileObj) {
     return formatted;
   }
 
-  // Subfolder file: e.g. "1.01.VitalityHealthStructure", "1.03.Aeld.Alterian", "99.Tech.Mecha.ForgeProtocol", "04.03.BestiaryAndXenofauna"
-  const parts = cleanFileName.split('.');
+  // Subfolder file: strip trailing parenthetical display suffix before token splitting
+  const parenMatch = cleanFileName.match(/\s*\(([^)]+)\)\s*$/);
+  const parenLabel = parenMatch ? parenMatch[1].trim() : '';
+  const idStem = cleanFileName.replace(/\s*\([^)]*\)\s*$/, '').trim();
+  const parts = idStem.split('.');
   if (fileObj.relBranch.startsWith('architect/')) {
     let idx = 0;
     while (idx < parts.length && /^\d+$/.test(parts[idx])) {
@@ -563,13 +567,14 @@ function formatArticleDisplayName(fileObj) {
 
   if (parts.length >= 3 && /^\d+$/.test(parts[0]) && /^\d+$/.test(parts[1])) {
     const numPrefix = `${parts[0]}.${parts[1]}`;
-    if (numPrefix === '1.04' && parts[2] === 'Archetypal' && parts[3]) {
-      const archLabel = ARCHETYPAL_FACTION_LABELS[parts[3]] || humanizeToken(parts[3]);
+    if (numPrefix === '1.04' && (fileObj.relBranch === 'operator/factions/secondary' || (parts[2] === 'Archetypal' && parts[3]))) {
+      const tokenKey = parts[2] === 'Archetypal' ? parts[3] : parts[2];
+      const archLabel = ARCHETYPAL_FACTION_LABELS[tokenKey] || humanizeToken(tokenKey);
       return `1.04 Archetypal: ${archLabel}`;
     }
     const rest = parts.slice(2).map(humanizeToken);
     if (rest.length === 1) {
-      if (fileObj.relBranch.startsWith('operator/species/')) {
+      if (fileObj.relBranch.startsWith('operator/species/') && !fileObj.relBranch.endsWith('/xeno')) {
         return `${numPrefix} ${rest[0]} (Lineage Overview)`;
       }
       return `${numPrefix} ${rest[0]}`;
@@ -577,18 +582,23 @@ function formatArticleDisplayName(fileObj) {
     if (rest.length === 2 && rest[1] === 'Base') {
       return `${numPrefix} ${rest[0]}: ${rest[0]} (Base)`;
     }
-    return `${numPrefix} ${rest[0]}: ${rest.slice(1).join(' — ')}`;
+    const baseTitle = `${numPrefix} ${rest[0]}: ${rest.slice(1).join(' — ')}`;
+    if (parenLabel && !baseTitle.toLowerCase().includes(parenLabel.toLowerCase())) {
+      return `${baseTitle} (${parenLabel})`;
+    }
+    return baseTitle;
   }
 
   return cleanFileName;
 }
 
 /**
- * Builds canonical article ID from branch and filename.
+ * Builds canonical article ID from branch and filename, normalizing trailing parenthetical labels.
  */
 function makeArticleId(subfolderKey, fileName) {
   const cleanFileName = fileName.replace(/\.md$/i, '').trim();
-  const rawSlug = cleanFileName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
+  const idStem = cleanFileName.replace(/\s*\([^)]*\)\s*$/, '').trim();
+  const rawSlug = idStem.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
   const normalizedSlug = rawSlug.replace(/-1$/, '');
   return `doc-${subfolderKey}-${normalizedSlug}`;
 }
@@ -656,7 +666,8 @@ function resolveHierarchyMetadata(fileObj, articleId) {
   const relBranch = (fileObj.relBranch || '').toLowerCase();
   const fileName = fileObj.fileName;
   const cleanFileName = fileName.replace(/\.md$/i, '').trim();
-  const parts = cleanFileName.split('.');
+  const idStem = cleanFileName.replace(/\s*\([^)]*\)\s*$/, '').trim();
+  const parts = idStem.split('.');
 
   const isOp = relBranch === 'operator' || relBranch.startsWith('operator/');
   const isArch = relBranch === 'architect' || relBranch.startsWith('architect/');
@@ -686,7 +697,21 @@ function resolveHierarchyMetadata(fileObj, articleId) {
 
   // 2. Special 2-level nesting in operator/species/<lineage>
   if (relBranch.startsWith('operator/species/')) {
-    const isLineageOverview = parts.length === 3;
+    const isXenoStandalone = branchSegments[2] === 'xeno';
+    const isLineageOverview = !isXenoStandalone && parts.length === 3;
+
+    if (isXenoStandalone) {
+      return {
+        parent: masterDocId,
+        masterDocId,
+        isMasterDoc: false,
+        category,
+        perspective,
+        entry_type: 'Standalone Species',
+        subfolderKey,
+        domainTag: 'species'
+      };
+    }
 
     if (isLineageOverview) {
       return {
@@ -718,9 +743,22 @@ function resolveHierarchyMetadata(fileObj, articleId) {
     };
   }
 
-  // 3. Special 2-level nesting in operator/factions for AeldProvidence Enclaves
-  if (relBranch === 'operator/factions') {
-    if (cleanFileName.startsWith('1.04.AeldProvidence.') && parts.length === 4) {
+  // 3. Special 2-level nesting in operator/factions and operator/factions/secondary
+  if (relBranch === 'operator/factions' || relBranch === 'operator/factions/secondary') {
+    if (relBranch === 'operator/factions/secondary') {
+      return {
+        parent: masterDocId,
+        masterDocId,
+        isMasterDoc: false,
+        category,
+        perspective,
+        entry_type: 'Generic Faction Template',
+        subfolderKey,
+        domainTag: 'factions'
+      };
+    }
+
+    if (idStem.startsWith('1.04.AeldProvidence.') && parts.length === 4) {
       const aeldParentId = makeArticleId('operator', '1.04.AeldProvidence.md');
       return {
         parent: aeldParentId,
@@ -734,17 +772,14 @@ function resolveHierarchyMetadata(fileObj, articleId) {
       };
     }
 
-    const isMajorOrImpyriumOrAeld =
-      cleanFileName.startsWith('1.04.Major.') ||
-      cleanFileName.startsWith('1.04.Impyrium.') ||
-      cleanFileName === '1.04.AeldProvidence';
+    const isArchetypal = idStem.startsWith('1.04.Archetypal.');
     return {
       parent: masterDocId,
       masterDocId,
       isMasterDoc: false,
       category,
       perspective,
-      entry_type: isMajorOrImpyriumOrAeld ? 'Primary Faction' : 'Generic Faction Template',
+      entry_type: isArchetypal ? 'Generic Faction Template' : 'Primary Faction',
       subfolderKey,
       domainTag: 'factions'
     };
@@ -797,33 +832,38 @@ function resolveHierarchyMetadata(fileObj, articleId) {
  * Sorts sibling files cleanly according to canonical Tangent rulebook order.
  */
 function compareSiblingFiles(a, b) {
+  const stripParen = (fn) => fn.replace(/\s*\([^)]*\)(?=\.md$)/i, '');
+  const baseA = stripParen(a.fileName);
+  const baseB = stripParen(b.fileName);
+
   // 1. Check custom sub-article order
-  const customIdxA = CUSTOM_SUBARTICLE_ORDER.indexOf(a.fileName);
-  const customIdxB = CUSTOM_SUBARTICLE_ORDER.indexOf(b.fileName);
+  const customIdxA = CUSTOM_SUBARTICLE_ORDER.indexOf(baseA);
+  const customIdxB = CUSTOM_SUBARTICLE_ORDER.indexOf(baseB);
   if (customIdxA !== -1 && customIdxB !== -1) return customIdxA - customIdxB;
   if (customIdxA !== -1) return -1;
   if (customIdxB !== -1) return 1;
 
   // 2. In 1.03 SPECIES: sort Major Lineages before Standalone Species
   if (a.relBranch.startsWith('operator/species') && b.relBranch.startsWith('operator/species')) {
-    const aIsLineageFolder = a.relBranch !== 'operator/species';
-    const bIsLineageFolder = b.relBranch !== 'operator/species';
+    const aIsLineageFolder = a.relBranch !== 'operator/species' && a.relBranch !== 'operator/species/xeno';
+    const bIsLineageFolder = b.relBranch !== 'operator/species' && b.relBranch !== 'operator/species/xeno';
     if (aIsLineageFolder !== bIsLineageFolder) {
       return aIsLineageFolder ? -1 : 1;
     }
   }
 
-  // 3. In 1.04 FACTIONS: sort Major -> AeldProvidence -> Impyrium -> Archetypal
-  if (a.relBranch === 'operator/factions' && b.relBranch === 'operator/factions') {
-    const getFactionTier = (fn) => {
-      if (fn.startsWith('1.04.Major.')) return 1;
+  // 3. In 1.04 FACTIONS: sort primary factions before secondary templates
+  if (a.relBranch.startsWith('operator/factions') && b.relBranch.startsWith('operator/factions')) {
+    const getFactionTier = (fObj) => {
+      if (fObj.relBranch === 'operator/factions/secondary') return 4;
+      const fn = fObj.fileName;
       if (fn.startsWith('1.04.AeldProvidence')) return 2;
       if (fn.startsWith('1.04.Impyrium.')) return 3;
       if (fn.startsWith('1.04.Archetypal.')) return 4;
-      return 5;
+      return 1;
     };
-    const tierA = getFactionTier(a.fileName);
-    const tierB = getFactionTier(b.fileName);
+    const tierA = getFactionTier(a);
+    const tierB = getFactionTier(b);
     if (tierA !== tierB) return tierA - tierB;
   }
 
@@ -990,6 +1030,7 @@ export function syncCanonicalCompendium({ silent = false } = {}) {
       mechanic: '',
       guide: '',
       note: '',
+      ssot_version: '6.309',
       updatedAt: stats.mtime.toISOString()
     };
 

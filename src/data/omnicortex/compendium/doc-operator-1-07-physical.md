@@ -7,14 +7,14 @@ isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 185
+order: 186
 perspective: "operator"
 entry_type: "Skill Category"
 tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","skills","1.07.physical","mechanics"]
-updatedAt: "2026-11-04T09:33:29.574Z"
+updatedAt: "2026-11-30T18:37:20.504Z"
 costs:
   bp: 0
   credits: 0
@@ -37,118 +37,113 @@ sockets:
   allocated: []
 ---
 
-# **1.07.01 PHYSICAL SKILLS**
+# **1.07.Physical — Physical Skills Compendium (Acrobatics, Athletics, Piloting & Stealth)**
 
-## **PHYSICAL SKILLS SUMMARY MATRIX**
+* **Compendium Classification:** Queue Item **Q-194** (\[SKILL DIRECTORY MODULE — CLEAN EDITION\]) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes)  
+* **Parent Chapter Hub:**[1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (Q-186)  
+* **Canonical Mechanical Authority:**[00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) (Q-009), [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit) (Q-012), and Source A ([1.07.Physical.md](https://drive.google.com/file/d/1etS44snMMc9yD59S7OsWyAH-8TcdQcvg/view))  
+* **Codex Source Authority:** Source B ([Codex 1.07 SKILLS](https://docs.google.com/document/d/1mjixv5rlRqd68R0LWOG806G_b3kWx-ofhkxDNhk-ZCE/edit) — I. PHYSICAL SKILLS Compendium)  
+* **Master Queue & Errata Reference:**[00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit) (Q-194, shifted \+2 from baseline Q-192) and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
+* **Focus Statement:** Complete unabridged definitions, single-attribute governing Ability Scores (LAW-44), Challenge Rating (CR) benchmarks, [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit) pace multipliers and Two-Tier Movement Fatigue rules (LAW-22), full-round Accelerated Movement vs. split-round 1x Base Speed and Athletics/Acrobatics-intertwined successive actions (LAW-45), Concussive impact mitigation (LAW-18), Martial Arts Agility grapple substitution (LAW-30), opposed Wisdom (WIS)-based Perception Track detection (LAW-44), and all 40 canonical Specialties across the four Physical Skills (Acrobatics, Athletics, Piloting, and Stealth) in Tangent SF RP.  
+* **Mechanical Governance (LAW-26):** All core 2d10 \+ Skill Rank \+ Governing Attribute Modifier \+ Situational Modifiers vs. CR checks (LAW-06: (2 \+ N)d10 keep-2 Advantage/Disadvantage, Defender Wins All Opposed Combat Ties, flat \-10 Fumble), universal straight 1 CP \= 1 Base Skill Rank pricing across Operators and all 83 Species with zero heritage package discount (LAW-05 & LAW-33: Ranks 0–20, Creation Cap Rank 11, built atop the 60 SP \+ 6 Free Background Traits \+ Dual-Access \-1 CP Recommended Features sociological baseline in LAW-04 and 1 AP \= 1 CP advancement in LAW-24), [1.07.Mechanics.Specialization](https://docs.google.com/document/d/17eBeZumKO-iLADA-ULiT74NWRQMXr96pq2kdTDK1afM/edit) eligibility at Base Skill Rank 6+ (1 CP / 1 SP / 1 AP \= \+1 Specialization Rank 1–10, or \+3 immediate Specialization Ranks via the 3 CP Standard / 2 CP Recommended *Skill Specialization* Feature in [1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit) per RIP-082), unpowered heavy armor and encumbrance mobility penalties ([2.00.Armor](https://docs.google.com/document/d/1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y/edit)), single-attribute skill governance and the WIS-based Perception Track (LAW-44), and the 7-action successive skill and combat action line with commitment-based movement (LAW-45) are governed by [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit), [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit), [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit), and [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit).
 
-| Skill Name | Governing Attribute | Core Task CRs | Canonical Specialties |
-| :--- | :--- | :--- | :---: |
-| **Acrobatics** | Agility (`AGI`) | Balance (`CR 10–20+`), Tumble (`CR 15`), Break Fall (`CR 15`) | 10 Specialties |
-| **Athletics** | Strength (`STR`) | Climb (`CR 10–25`), Jump (`CR = ft`), Swim (`CR 10–20`) | 10 Specialties |
-| **Piloting** | Agility (`AGI`) or Intellect (`INT`) | Sharp Turn (`CR 15`), Threading the Needle (`CR 25`) | 10 Specialties |
-| **Stealth** | Agility (`AGI`) | Hide (Opposed by `Alertness`), Move Silently (`-5` at full speed) | 10 Specialties |
+# **Part I — Alignment & Summary Matrix (Physical Skills Summary Matrix)**
 
----
+| Skill Name | Governing Attribute (LAW-44) | Core Task Challenge Ratings (CR), Paces & Opposed Rules | Key Movement, Combat & Feature Synergies | Canonical Specialties |
+| :---- | :---- | :---- | :---- | :---- |
+| **Acrobatics** | **Agility (AGI)** | Balance (CR 10 narrow surface to CR 20+ razor edge), Tumble (CR 15 through threatened space), Break Fall (CR 15 ignores first 10 ft, \+10 ft per \+5 over CR 15; LAW-18 Concussive mitigation before 50/50 split), Flight Strain (CR 10+ Surge/Glide, CR 15+ Dive/Hover across 5-Tier Aerial Scale \-8 to \+8) | *Soar* ([1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit): 5x Surge, 9x Dive, \+2 flight endurance), *Steady* (+2), *Graceful* (+1), *Stealthy* (+2 *Escapology*); LAW-45 split-round acrobatic move checks (+0 / \-5 / \-10 to \-30) | 10 Specialties |
+| **Athletics** | **Strength (STR)** | Climb (CR 10 Easy 1/2x, CR 15 Mod. 1/4x, CR 20–25 Sheer 1/10x; Scaling \-5, Fast \-10), Jump (CR \= ft running; 2x CR standing), Swim (CR 10 calm to CR 20 stormy at 1/2x Walk; fail by 5+ risks drowning), Two-Tier Fatigue (CR 15 Fortitude burst/march \-\> 5 Vit or 2 Hea \+ *Exhausted*; 1-min \-1 strain) | *Runner* (5x Run, 7x Sprint, \+2 endurance), *Swimmer* (1x/2x/3x Walk, stormy Take 10, 3x STA breath), *Climber* (1x/2x/3x/6x Walk, stress Take 10, retain AGI Defense), *Martial Arts* (LAW-30 AGI Grapple); LAW-45 full-round Accelerated vs. split-round 1x \+ intertwined move checks | 10 Specialties |
+| **Piloting** | **Agility (AGI)** *(INT Transposed Base in* [1.07.Mechanics.TimeAndFocus](https://docs.google.com/document/d/1roCsGGlpQGo-Czpxv8SzjRZ_WXnmuQdF8Kut58QU3nM/edit)*)* | Normal Travel / *Ride* Mounts (no roll), Sharp High-Speed Turn (CR 15), Threading the Needle / Extreme Combat Stunt (CR 25), Crash / Glance Evasion (LAW-18 Concussive mitigation before Vehicle SP or 50/50 bio split) | *Aeronaut* (Unpowered Advantage), *Gifted / Crack / Ace Pilot* ([1.08.SkillFeatures](https://docs.google.com/document/d/10z8d-5oDhSyhKaf8zKKaCTtbjuVczBt9ibAGr0u-FdM/edit): \+2/+4/+6 & \+10%/+20%/+30% max speed), *Spacer* (+2), [1.06.Scout](https://docs.google.com/document/d/1D3d0IjOz8SduDic1ao-CZfl0FXLKz1lkIfsGWPOTmDI/edit) *Pilot* (+2); *Knowledge (Navigation)* for astrogation (LAW-43); LAW-45 helm \+ gunnery/systems action coupling | 10 Specialties |
+| **Stealth** | **Agility (AGI)** | Hide (requires cover/concealment; sets CR for Default Perception WIS \+ Alertness \+ INT Mod), Move Silently (1/2x speed \+0, full 1x speed \-5; Crawl \+2 / Slow Crawl \+4), *Sensor Evasion* (opposes scanner CR or Tech Perception WIS \+ Knowledge \[Technology\] \+ INT Mod per LAW-44) | *Camouflage* ([1.06.Scout](https://docs.google.com/document/d/1D3d0IjOz8SduDic1ao-CZfl0FXLKz1lkIfsGWPOTmDI/edit): full 1x speed at 0 penalty), *Stalker* (Take 10 under active watch/pursuit), *Stealthy* ([1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit): \+4 Stealth, \+2 *Escapology* & *Legerdemain*); LAW-45 split-round stealth move actions | 10 Specialties |
 
-# **PHYSICAL SKILLS**
+# **Part II — Complete Unabridged Physical Skill Profiles, Mechanics & 40 Specialties**
 
-These skills rely on the character's bodily fitness, coordination, and agility.
+These skills rely on the character's bodily fitness, coordination, and agility. Across Volume I: The Operator's Manual, Physical Skills govern neuromuscular equilibrium, raw muscular conditioning, spatial reflexes, vehicular and mounted helm control, and silent infiltration—interfacing directly with [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit) (LAW-22), [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) (LAW-44), and the 7-action successive skill and combat action line in [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (LAW-45).
 
-  
+## **1\. Acrobatics**
 
-## **Acrobatics**
+* **Governing Ability:** **Agility (AGI)**  
+* **Description:** Acrobatics is the skill of performing feats of gymnastics, extraordinary balance, and dance (and related performance arts), and breaking falls. It is used whenever a character attempts to make a physical maneuver that requires agility, balance, and coordination. This can include things like jumping over obstacles, swinging from ropes, or performing aerial maneuvers. The ability to perform feats of gymnastics, balance, tumbling, and breaking falls. It covers keeping one's footing on slippery surfaces or tightropes and maneuvering through threatened areas without being hit—including vaulting over deck barricades, swinging from gantry cables, keeping one's footing on slick or narrow starship girders, propelling oneself through microgravity, and tumbling through enemy-threatened spaces without being struck.  
+* **Core Mechanics, Movement Integration & Benchmark CRs:**  
+  * **Balance:** CR 10 (narrow surface, beam, or slick deckplate) to CR 20+ (razor edge, razor-thin ledge, or violently pitching starship hull).  
+  * **Tumble:** CR 15 to move through an enemy's threatened area without provoking an attack ([3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit) & [3.00.Edge](https://docs.google.com/document/d/1FVlWHcDfXX0eQb2PWLZkd84X8tJmrQFwqbjJcF95kRk/edit)).  
+  * **Break Fall & Concussive Impact Mitigation (LAW-18):** Reduce falling damage—CR 15 ignores the first 10 feet of fall distance (plus an additional 10 feet per full 5 points by which the check exceeds CR 15). Per **LAW-18** ([1.01.VitalityHealthStructure](https://docs.google.com/document/d/1Lc0Ss-SZLnwu29d23cx89NXtzux5YLjzxdU0ONnRS5Q/edit) & [3.00.DamageTypes](https://docs.google.com/document/d/17_xB95aH0vBngdAURcSMF9mpaPx_Ja1MQWm2RiTVvpg/edit)), successful **Acrobatics** mitigation subtracts directly from raw **Concussive** falling or collision impact damage *before* net remaining Concussive trauma divides **50% Vitality / 50% Health** on biological characters (or applies **100% to Structure Points \[SP\]** on Synthetics and Constructs).  
+  * **Flying Strain, 5-Tier Aerial Maneuverability & Soar (LAW-22):** In [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit), **Acrobatics** governs sustained aerial pace checks—CR 10+ for *Surge* (4x Flight Speed) or *Gliding* (1x Flight descending, \+2 stability), and CR 15+ for *Diving* (2x Current Speed, up to 8x Flight) or *Hover / Controlled Descent* (at or below 1/2x Flight)—rolled once per minute at a cumulative \-1 penalty per consecutive check (1 non-lethal Vitality damage per 5 points missed \+ matching-CR **Willpower Save**, requiring CR 15+ *Controlled Descent* to avoid plummeting). Every flyer, winged companion, and grav-pack operates on the **5-Tier Aerial Maneuverability Scale**: *Clumsy* (-8 Acrobatics, no Hover, 10 ft/45-deg turn), *Poor* (-4 Acrobatics, no Hover, 5 ft/45-deg turn), *Average* (+0 Acrobatics, CR 15 Hover, 5 ft/45-deg turn), *Good* (+4 Acrobatics, free Hover, 1/2x backward flight, 5 ft/90-deg turn), and *Perfect* (+8 Acrobatics, free Hover & 0 ft instant vector reversal). The **Soar** Feature ([1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit): *Flight* & Acrobatics 1\) upgrades *Surge* to **5x Flight Speed** and *Diving* up to **9x Flight Speed**, granting **\+2** to **Acrobatics** flight-endurance checks; [1.08.SkillFeatures](https://docs.google.com/document/d/10z8d-5oDhSyhKaf8zKKaCTtbjuVczBt9ibAGr0u-FdM/edit) *Graceful* (+1 Agility non-attack checks & \+1 Reflex), [1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit) *Steady* (+2 Acrobatics/Athletics & \+1 Reflex), and *Stealthy* (+2 *Escapology*) stack cleanly.  
+  * **Full-Round Accelerated vs. Split-Round Acrobatic Move Actions (LAW-45):** Committing the entire 6-second round strictly to aerial or parkour movement uses full-round Accelerated Movement paces ([1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit)) without successive split penalties. When splitting a round across different actions, acrobatic movement maneuvers (*Tumble*, vaulting, tight-beam traverse, *Dive & Roll*, *Kip-Up*, or zero-G rebounds) use **1x Base Movement Speed** per move action and check **Acrobatics** along the **LAW-45 successive action penalty line** ([1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit): **1st Action \+0** and **2nd Action \-5** open to anyone at Effective Rank 0+; **3rd \-10**, **4th \-15**, **5th \-20**, **6th \-25**, and **7th \[Max\] \-30** requiring Effective Ranks **10+ / 15+ / 20+ / 25+ / 30** each across **all** skills coupled in the round).  
+* **Canonical Specialties (10):**  
+  1. **Tumbling:** Executing offensive or defensive rolls across hard or hazardous terrain.  
+  2. **Tightrope & Ledge Balancing:** Retaining equilibrium along narrow beams, girders, and razor edges.  
+  3. **Parkour & Free-Running:** Traversing complex vertical and urban environments at full speed.  
+  4. **Breakfalling:** Mitigating kinetic shock and impact damage from catastrophic falls.  
+  5. **Zero-G Maneuvering:** Propelling, rotating, and anchoring oneself in microgravity or vacuum.  
+  6. **Escapology:** Slipping bonds, manacles, energy cuffs, and narrow biological entrapments.  
+  7. **Wall-Running:** Using kinetic momentum to traverse perpendicular surfaces briefly.  
+  8. **Aerial Trapeze & Swing:** Calculating and grabbing ropes, cables, and swinging hazards in motion.  
+  9. **Dive & Roll:** Clearing sudden ground-level traps, blast radii, or closing bulkheads.  
+  10. **Kip-Up & Rapid Recovery:** Snapping instantly to one's feet from a prone state without defensive penalties.
 
-  - **Ability:** Agility
-  - **Description:** Acrobatics is the skill of performing feats of gymnastics, extraordinary balance, and dance (and related performance arts), and breaking falls. It is used whenever a character attempts to make a physical maneuver that requires agility, balance, and coordination. This can include things like jumping over obstacles, swinging from ropes, or performing aerial maneuvers. The ability to perform feats of gymnastics, balance, tumbling, and breaking falls. It covers keeping one's footing on slippery surfaces or tightropes and maneuvering through threatened areas without being hit.
-  - **Mechanics:**
+## **2\. Athletics**
 
-- *Balance:* CR 10 (narrow surface) to CR 20+ (razor edge).
-  - *Tumble:* CR 15 to move through an enemy's threatened area without provoking an attack.
-  - *Break Fall:* Reduce falling damage (CR 15 ignores first 10ft).
+* **Governing Ability:** **Strength (STR)**  
+* **Description:** Athletics is the skill of a character's general physical capabilities – running, jumping, climbing, swimming, and other broadly physical activities. It reflects a character's overall fitness and physical prowess. Athletics is used whenever a character attempts to perform a physical feat that requires strength and endurance. A measure of general physical prowess. It encompasses running, jumping, climbing, swimming, and lifting heavy objects—extending across sustained forced marches, scaling exterior starship hulls, zero-G cargo hauling, high-G circulatory conditioning, door breaching, and close-quarters grappling exertion.  
+* **Core Mechanics, Movement Integration & Benchmark CRs:**  
+  * **Climb & Climber Feature (LAW-22):** CR 10 (rope with knots or ladder-braced wall at **1/2x Walk Speed**), CR 15 (moderate rough cliff or structural conduit at **1/4x Walk Speed**), to CR 20–25 (sheer surface, wet stone, or smooth starship hull at **1/10x Walk Speed**); accelerated vertical paces in [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit) include *Scaling* (1x Walk at \-5 Climb & \-2 subtlety), *Fast Ascent* (2x Walk at \-10 Climb & \-4 subtlety), and *Fast Descent* (4x Walk at CR 20 or \-10 Climb & \-4 subtlety). The **Climber** Feature ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit): Athletics 1\) upgrades standard *Climbing* to full **1x Walk Speed**, *Scaling* to **2x Walk**, *Fast Ascent* to **3x Walk**, and *Fast Descent* to **6x Walk**, allows **Taking 10** on **Athletics (Climbing)** under stress or threat, and retains the climber's **Agility bonus to Defense**.  
+  * **Jump:** CR equals the horizontal distance cleared in feet with a running start (doubled CR or halved distance cleared from a standing start).  
+  * **Swim & Swimmer Feature (LAW-22):** CR 10 (calm water) to CR 20 (stormy water or turbulent currents) at baseline **1/2x Walk Speed** (accelerated *Glide* 2x Swim \= 1x Walk at CR 10+ & \-2 subtlety; *Stroke* 4x Swim \= 2x Walk at CR 15+ & \-4 subtlety; *Treading* at or below 1/2x Swim at CR 5+ for up to \+2 stationary stability); failure by 5 or more risks submersion and drowning. The **Swimmer** Feature ([1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit): Athletics 1\) upgrades *Swimming* to full **1x Walk Speed**, *Glide* to **2x Walk**, and *Stroke* to **3x Walk**, grants **Taking 10** on **Athletics (Swimming)** in turbulent or stormy water, and extends underwater breath-holding to **3x Stamina Score** in combat rounds (minimum 3 rounds).  
+  * **Ground Paces, Runner & Two-Tier Movement Fatigue (LAW-22):** In [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit), the **Runner** Feature ([1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit): STR 1, AGI 1, STA 1\) increases *Running* from 4x to **5x Walk Speed** and *Sprinting* from 6x to **7x Walk Speed** and grants **\+2** to **Athletics** running-endurance checks (*Quick / Quicker / Quickest* add \+10 / \+20 / \+30 ft Base Speed and \+1 / \+2 / \+3 Initiative per LAW-29). Movement exertion follows **Two-Tier Movement Fatigue**: (Tier 1\) after **5 consecutive rounds of Sprinting** or **10 minutes of hurried overland travel** (*Jog* 2x or faster), roll a **CR 15 Fortitude Save**—suffering **5 non-lethal Vitality damage** on failure, or **2 direct Health damage \+ the Exhausted condition** ([3.00.StatusEffects](https://docs.google.com/document/d/1M8Km3rzQpADuziB4IJN8dyxJ8PA4IgRq8zyL1DPtS5Q/edit): \-2 active checks, 50% speed) if Vitality is already 0 (LAW-10); (Tier 2\) during sustained high-pace maneuvering beyond 1 minute (*Running* CR 10+, *Sprinting* CR 15+, continuous *Swimming*/*Climbing*, dense *Burrowing* alongside Vocation \[Mining\], or momentum *Flicker Rush* CR 10+), roll **Athletics** once per minute at a **cumulative \-1 penalty per consecutive check** (1 Vitality damage per 5 points missed \+ matching-CR **Willpower Save** to hold pace).  
+  * **Full-Round Accelerated Movement vs. Split-Round Intertwined Move Actions (LAW-45):** If a persona commits the entire round strictly to movement, they use full-round **Accelerated Movement** paces as usual ([1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit)) without successive split penalties. When splitting the round across different actions, standard movement uses **1x Base Movement Speed** per movement action (direct walking/mode speed, using cover, or evasive actions in [3.00.Edge](https://docs.google.com/document/d/1FVlWHcDfXX0eQb2PWLZkd84X8tJmrQFwqbjJcF95kRk/edit)), and weaving **additional move actions intertwined during or between other actions** is checked with **Athletics** along the **LAW-45 successive action penalty line** ([1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit): **1st Action \+0** & **2nd Action \-5** universal at Effective Rank 0+; **3rd \-10**, **4th \-15**, **5th \-20**, **6th \-25**, and **7th \[Max\] \-30** requiring Effective Ranks **10+ / 15+ / 20+ / 25+ / 30** each across **all** coupled skills in the round—strictly distinct from [1.07.Mechanics.SynergyAndAdvantage](https://docs.google.com/document/d/1DBNZ_dwGuDiOqxAHWoUE9uBwqh86MNF0Q4-KQw3F-RQ/edit) LAW-16 Skill Synergy).  
+  * **Grapple Wrestling & Martial Arts Agility Substitution (LAW-30):** Close-quarters **Grapple Wrestling** (Specialty \#8) and contested holds default to Strength (**Athletics** or **Unarmed** in [1.07.Combat](https://docs.google.com/document/d/1V-dpa2FipqAYWAg9FtwxIdg41uCMNX-VxyVj_5a9_zw/edit), where Defender Wins All Opposed Combat Ties per LAW-06). Operators with the **Martial Arts** Combat Feature (2 CP, **LAW-30**, [1.08.CombatFeatures.D\_W](https://docs.google.com/document/d/1Pb4oi5MvXf80RzyOFjOZFHsq9Xx1Jy9AYE2QtwhpvBk/edit)) may substitute **Agility (AGI)** in place of **Strength (STR)** on all Grapple checks.  
+* **Canonical Specialties (10):**  
+  1. **Sprinting:** Short-burst explosive acceleration over open terrain.  
+  2. **Endurance Running:** Long-distance marches and prolonged pursuits without fatigue.  
+  3. **Vertical & Long Jumping:** Clearing horizontal chasms and scaling sheer heights by leaping.  
+  4. **Rock & Hull Climbing:** Scaling sheer cliffs, metal lattice bulkheads, and exterior starship hulls.  
+  5. **Swimming & Diving:** Navigating high-viscosity liquids, aquatic currents, and submerged operations.  
+  6. **Powerlifting & Hauling:** Lifting, pressing, and dragging massive bulk, collapsed beams, and heavy machinery.  
+  7. **Forceful Throwing:** Hurling objects, grenades, or improvised bludgeons with maximum velocity.  
+  8. **Grapple Wrestling:** Overpowering and pinning opponents through superior bodily mass and leverage.  
+  9. **High-G Conditioning:** Resisting the physical and circulatory strain of high-gravity worlds and high-G acceleration.  
+  10. **Breaching & Forcing:** Kicking in heavy security doors, forcing airlocks, and smashing barriers.
 
-- **Specialties:** 
-      
-      - **Tumbling:** Executing offensive or defensive rolls across hard or hazardous terrain.
-      - **Tightrope & Ledge Balancing:** Retaining equilibrium along narrow beams, girders, and razor edges.
-      - **Parkour & Free-Running:** Traversing complex vertical and urban environments at full speed.
-      - **Breakfalling:** Mitigating kinetic shock and impact damage from catastrophic falls.
-      - **Zero-G Maneuvering:** Propelling, rotating, and anchoring oneself in microgravity or vacuum.
-      - **Escapology:** Slipping bonds, manacles, energy cuffs, and narrow biological entrapments.
-      - **Wall-Running:** Using kinetic momentum to traverse perpendicular surfaces briefly.
-      - **Aerial Trapeze & Swing:** Calculating and grabbing ropes, cables, and swinging hazards in motion.
-      - **Dive & Roll:** Clearing sudden ground-level traps, blast radii, or closing bulkheads.
-      - **Kip-Up & Rapid Recovery:** Snapping instantly to one's feet from a prone state without defensive penalties.
+## **3\. Piloting**
 
-  
+* **Governing Ability: Agility (AGI)** — single canonical governing attribute for manual reaction, helm reflexes, mount riding, and combat maneuvering (**LAW-44**). Per [1.07.Mechanics.TimeAndFocus](https://docs.google.com/document/d/1roCsGGlpQGo-Czpxv8SzjRZ_WXnmuQdF8Kut58QU3nM/edit), **Intellect (INT)** serves as a canonical Architect-approved **Transposed Skill Base** for cybernetic telemetry links, neural flight rigs, and sensor-guided capital ship helms, while FTL jump-plotting and astrogation resolve via Intellect **Knowledge (Navigation)** ([1.07.Mental.Knowledge.N\_T](https://docs.google.com/document/d/1AmOuk-CL7Qr8MNy0nv7e_E1DX7Qf4PY7RQbPipmlbEE/edit)) per **LAW-43**.  
+* **Description:** Piloting is the skill of operating mecha, vehicles of various types, such as aircraft, spacecraft, or boats. It reflects a character's ability to navigate, steer, and control various vehicles. Piloting is used whenever a character attempts to pilot a vehicle, whether in combat or during a peaceful journey. This can include things like flying a spaceship through an asteroid field, navigating a boat through a storm, or driving a car through a high-speed chase. In **Tangent SF RP**, **Piloting** encompasses wheeled and tracked vehicles, hovercraft, grav-speeders, watercraft, submersibles, atmospheric aircraft, sub-orbital shuttles, starfighters, capital ships, bipedal or multipedal mecha, EVA thruster rigs, and combat or expeditionary mounts (serving as the canonical **Ride** skill alias in [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit), whereas animal training, calming, and husbandry use **Vocation \[Handler\]** in [1.07.Mental.Vocation.H\_W](https://docs.google.com/document/d/1VJZfM92s37JIQms4YObEwKs0FQZ8B2ogPHIVxNUkJGY/edit) per LAW-43).  
+* **Core Mechanics, Vehicular Integration & Benchmark CRs:**  
+  * **Normal Operation:** No roll required for standard, non-hazardous travel under normal conditions (including routine vehicle transit, orbital station-keeping, or mounted travel).  
+  * **Stunts, Combat Maneuvers & Feature Synergies (LAW-22):** CR depends on maneuver difficulty and environmental hazard (CR 15 for sharp turns at speed or hard braking, up to CR 25 for "threading the needle" through narrow structural gaps, canyon trenches, or dense debris fields; atmospheric craft apply the **5-Tier Aerial Maneuverability** modifiers of \-8 *Clumsy* to \+8 *Perfect* in [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit)). Dedicated pilot Features in [1.08.SkillFeatures](https://docs.google.com/document/d/10z8d-5oDhSyhKaf8zKKaCTtbjuVczBt9ibAGr0u-FdM/edit) and [1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit) include **Aeronaut** (Advantage on Unpowered Piloting), **Gifted Pilot \-\> Crack Pilot \-\> Ace Pilot** (+2 / \+4 / \+6 Piloting and \+10% / \+20% / \+30% Maximum Vehicle Speed at Piloting Ranks 6 / 11 / 16), **Spacer** (+2 Starship Operation), and [1.06.Scout](https://docs.google.com/document/d/1D3d0IjOz8SduDic1ao-CZfl0FXLKz1lkIfsGWPOTmDI/edit) **Pilot** (+2 Piloting).  
+  * **Crash & Collision Concussive Mitigation (LAW-18):** During vehicular collisions, hard forced landings, or glancing rams ([3.00.VehicularCombat](https://docs.google.com/document/d/1sNXolQweyWQSVvnPh3FqDdtovPW5_RD8czMZ5p-AJ20/edit)), emergency evasive **Piloting** checks mitigate raw **Concussive** impact damage *before* net remaining Concussive trauma applies **100% to pre-calculated Vehicle/Mecha Structure Points (SP)** ([2.00.Mecha](https://docs.google.com/document/d/1nAG779rGcOpiszGQaJgPqsGPrO3uiCZ0sH4OXks0Dd0/edit)) or splits **50% Vitality / 50% Health** on biological riders and crew (**LAW-18**).  
+  * **Coupled Helm, Gunnery & Systems Actions (LAW-45):** When a pilot, mecha operator, or mounted outrider couples **Piloting** maneuvers with other unassociated actions in the same 6-second round—such as firing cockpit-linked **Ballistic**, **Energy**, or **Heavy Weapons** ([1.07.Combat](https://docs.google.com/document/d/1V-dpa2FipqAYWAg9FtwxIdg41uCMNX-VxyVj_5a9_zw/edit)), rerouting power via **Vocation (Engineer)**, sweeping vectors via **Knowledge (Navigation)**, or running electronic countermeasures via **Computers**—penalties track continuously along the **LAW-45 successive action line** (**1st \+0** & **2nd \-5** open to anyone at Effective Rank 0+; **3rd \-10** through **7th \[Max\] \-30** requiring Effective Ranks **10+ / 15+ / 20+ / 25+ / 30** each in **Piloting** and **all** coupled skills used that round).  
+* **Canonical Specialties (10):**  
+  1. **Wheeled & Tracked Vehicles:** Driving rovers, combat buggies, tanks, and mobile command platforms.  
+  2. **Hovercraft & Grav-Speeders:** Operating repulsorlift bikes, grav-skimmers, and low-altitude platforms.  
+  3. **Atmospheric Aircraft:** Flying atmospheric jets, rotorcraft, gunships, and gliders.  
+  4. **Sub-Orbital Shuttles:** Piloting orbital dropships, landers, and transit shuttles through atmospheric entry.  
+  5. **Starfighters & Dogfighting:** High-speed space combat, interceptor maneuvers, and close-quarters dogfights.  
+  6. **Capital Ships & Freighters:** Navigating massive multi-deck vessels, bulk freighters, and naval cruisers.  
+  7. **Mecha & Walkers:** Piloting bipedal or multipedal combat chassis and industrial bipedal rigs.  
+  8. **Watercraft & Submersibles:** Commanding surface naval boats, aquatic hydrofoils, and deep-sea exploration pods.  
+  9. **EVA Thruster Packs:** Precision thruster control during spacewalks and exterior repairs.  
+  10. **Combat Stunts & Evasion:** Threading asteroid clusters, evading surface-to-air missiles, and extreme defensive barrel rolls.
 
-## **Athletics**
+## **4\. Stealth**
 
-  - **Ability:** Strength
-  - **Description:** Athletics is the skill of a character's general physical capabilities – running, jumping, climbing, swimming, and other broadly physical activities. It reflects a character's overall fitness and physical prowess. Athletics is used whenever a character attempts to perform a physical feat that requires strength and endurance. A measure of general physical prowess. It encompasses running, jumping, climbing, swimming, and lifting heavy objects.
-  - **Mechanics:**
+* **Governing Ability:** **Agility (AGI)**  
+* **Description:** Stealth is the skill of moving quietly and remaining hidden from view. It reflects a character's ability to avoid detection and move silently. Stealth is used whenever a character attempts to sneak past guards, hide from enemies, or remain undetected while spying. This can include things like sneaking through a dark alley, hiding behind a tree, or crawling through a ventilation shaft. The ability to move silently and remain unseen. This is an opposed check against an observer's *Alertness*—extending across corporate arcologies, maintenance ducts, crowded spaceport avenues, alien wilderness foliage, and electronic sensor perimeters under the **LAW-44 Wisdom (WIS)-based Perception Track** ([1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit)).  
+* **Core Mechanics, Opposed Detection & Benchmark CRs:**  
+  * **Hide (LAW-44 Default Perception Opposition):** Requires cover, concealment, shadow, camouflage, or crowd screening; your 2d10 \+ Stealth Rank \+ Agility \+ Modifiers check result becomes the target CR for any organic or general observer's **Default Perception (Alertness)** check in [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) (**Active:** 2d10 \+ WIS \+ Alertness Rank \+ INT Bonus/Penalty \+ Modifiers; **Passive CR:** 10 \+ WIS \+ Alertness Rank \+ INT Bonus/Penalty).  
+  * **Sensor Evasion (Specialty \#5 — LAW-44 Tech Perception Opposition):** Evading infrared scanners, thermal cameras, motion trackers, LIDAR sweeps, and bio-scanners resolves against either a static device CR or an active console operator's **Tech Perception** check in [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) (**Active:** 2d10 \+ WIS \+ Knowledge \[Technology\] Rank \+ INT Bonus/Penalty \+ Modifiers; **Passive CR:** 10 \+ WIS \+ Knowledge \[Technology\] Rank \+ INT Bonus/Penalty, whereas supernatural aura/weave detection uses pure WIS \+ Attune Rank **Meta Perception**).  
+  * **Move Silently, Split-Round Stealth Movement (LAW-45) & Trait/Feature Synergies:** Characters move silently at **half base movement speed (1/2x)** without penalty (+0; *Crawl* at 1/2x Walk grants **\+2 Stealth** and *Slow Crawl* at 1/4x Walk grants **\+4 Stealth** while *Prone* per [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit)). Moving faster up to **full base movement speed (1x)** imposes a **\-5 penalty** unless negated by the [1.06.Scout](https://docs.google.com/document/d/1D3d0IjOz8SduDic1ao-CZfl0FXLKz1lkIfsGWPOTmDI/edit) **Camouflage** Occupational Trait (full-round Accelerated Movement imposes \-2 *Jog*, \-4 *Running*, or \-8 *Sprinting* subtlety penalties, while coupling **Stealth** repositioning with attacks or technical actions in a split-action round follows the **LAW-45** \+0 / \-5 / \-10 to \-30 successive penalty line). Operators with the **Stalker** Occupational Trait ([1.06.Scout](https://docs.google.com/document/d/1D3d0IjOz8SduDic1ao-CZfl0FXLKz1lkIfsGWPOTmDI/edit) & [1.06.Soldier](https://docs.google.com/document/d/1sHGQoQ7t12C7eRioDY9SbXmxmHhjV5wm7YpWr0ZPxqY/edit)) may **Take 10** on **Stealth** checks even when rushed or under active watch/pursuit, while the [1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit) **Stealthy** Feature (Agility 2\) grants **\+4 to Stealth** and **\+2 to Acrobatics (Escapology)** and **Expression (Legerdemain)** alongside adaptive chromatophore chameleon armor ([2.00.Armor](https://docs.google.com/document/d/1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y/edit)).  
+* **Canonical Specialties (10):**  
+  1. **Silent Movement:** Walking, running, and shifting weight across creaky, dry, or metal grating without noise.  
+  2. **Camouflage & Concealment:** Blending into natural foliage, rubble, or static shadows using environmental gear.  
+  3. **Urban Infiltration:** Skulking through corporate arcologies, maintenance ducts, alleyways, and populated zones.  
+  4. **Wilderness Stalking:** Approaching targets through alien jungles, tundras, or rocky outcroppings without disturbing wildlife.  
+  5. **Sensor Evasion:** Avoiding infrared scanners, thermal cameras, motion trackers, and bio-scanners.  
+  6. **Tailing & Shadowing:** Following marks through crowded spaceports or urban avenues without alerting them.  
+  7. **Crowd Blending:** Disappearing into pedestrian traffic and public plazas via nondescript body language.  
+  8. **Vibration & Scent Masking:** Evading tracking beasts and species relying on non-visual olfactory or acoustic senses.  
+  9. **Quick-Cover Snapping:** Darting between cover zones while security patrols or camera sweeps cycle past.  
+  10. **Infiltration Rigging:** Placing acoustic and optical cloaks over gear to silence rattling holsters and gear packs.
 
-- *Climb:* CR 10 (rope with knots) to CR 25 (sheer surface). Speed is usually half base speed.
-  - *Jump:* CR equals the distance in feet (running start).
-  - *Swim:* CR 10 (calm water) to CR 20 (stormy water). Failure by 5 or more risks drowning.
-
-- **Specialties:** 
-      
-      - **Sprinting:** Short-burst explosive acceleration over open terrain.
-      - **Endurance Running:** Long-distance marches and prolonged pursuits without fatigue.
-      - **Vertical & Long Jumping:** Clearing horizontal chasms and scaling sheer heights by leaping.
-      - **Rock & Hull Climbing:** Scaling sheer cliffs, metal lattice bulkheads, and exterior starship hulls.
-      - **Swimming & Diving:** Navigating high-viscosity liquids, aquatic currents, and submerged operations.
-      - **Powerlifting & Hauling:** Lifting, pressing, and dragging massive bulk, collapsed beams, and heavy machinery.
-      - **Forceful Throwing:** Hurling objects, grenades, or improvised bludgeons with maximum velocity.
-      - **Grapple Wrestling:** Overpowering and pinning opponents through superior bodily mass and leverage.
-      - **High-G Conditioning:** Resisting the physical and circulatory strain of high-gravity worlds and high-G acceleration.
-      - **Breaching & Forcing:** Kicking in heavy security doors, forcing airlocks, and smashing barriers.
-
-  
-
-## **Piloting**
-
-  - **Ability:** Agility (Reaction) or Intellect (Navigation/Systems)
-  - **Description:** Piloting is the skill of operating mecha, vehicles of various types, such as aircraft, spacecraft, or boats. It reflects a character's ability to navigate, steer, and control various vehicles. Piloting is used whenever a character attempts to pilot a vehicle, whether in combat or during a peaceful journey. This can include things like flying a spaceship through an asteroid field, navigating a boat through a storm, or driving a car through a high-speed chase. 
-  - **Mechanics:**
-
-- *Normal Operation:* No roll required for standard travel.
-  - *Stunts/Combat:* CR depends on maneuver difficulty (CR 15 for sharp turns at speed, CR 25 for "threading the needle").
-
-- **Specialties:** 
-      
-      - **Wheeled & Tracked Vehicles:** Driving rovers, combat buggies, tanks, and mobile command platforms.
-      - **Hovercraft & Grav-Speeders:** Operating repulsorlift bikes, grav-skimmers, and low-altitude platforms.
-      - **Atmospheric Aircraft:** Flying atmospheric jets, rotorcraft, gunships, and gliders.
-      - **Sub-Orbital Shuttles:** Piloting orbital dropships, landers, and transit shuttles through atmospheric entry.
-      - **Starfighters & Dogfighting:** High-speed space combat, interceptor maneuvers, and close-quarters dogfights.
-      - **Capital Ships & Freighters:** Navigating massive multi-deck vessels, bulk freighters, and naval cruisers.
-      - **Mecha & Walkers:** Piloting bipedal or multipedal combat chassis and industrial bipedal rigs.
-      - **Watercraft & Submersibles:** Commanding surface naval boats, aquatic hydrofoils, and deep-sea exploration pods.
-      - **EVA Thruster Packs:** Precision thruster control during spacewalks and exterior repairs.
-      - **Combat Stunts & Evasion:** Threading asteroid clusters, evading surface-to-air missiles, and extreme defensive barrel rolls.
-
-  
-
-## **Stealth**
-
-  - **Ability:** Agility
-  - **Description:** Stealth is the skill of moving quietly and remaining hidden from view. It reflects a character's ability to avoid detection and move silently. Stealth is used whenever a character attempts to sneak past guards, hide from enemies, or remain undetected while spying. This can include things like sneaking through a dark alley, hiding behind a tree, or crawling through a ventilation shaft. The ability to move silently and remain unseen. This is an opposed check against an observer's *Alertness*.
-  - **Mechanics:**
-
-- *Hide:* Your check becomes the CR for the enemy's Perception/Alertness check. Requires cover or concealment.
-  - *Move Silently:* Move at half speed without penalty. Moving faster imposes penalties (-5 for full speed).
-
-- **Specialties:** 
-      
-      - **Silent Movement:** Walking, running, and shifting weight across creaky, dry, or metal grating without noise.
-      - **Camouflage & Concealment:** Blending into natural foliage, rubble, or static shadows using environmental gear.
-      - **Urban Infiltration:** Skulking through corporate arcologies, maintenance ducts, alleyways, and populated zones.
-      - **Wilderness Stalking:** Approaching targets through alien jungles, tundras, or rocky outcroppings without disturbing wildlife.
-      - **Sensor Evasion:** Avoiding infrared scanners, thermal cameras, motion trackers, and bio-scanners.
-      - **Tailing & Shadowing:** Following marks through crowded spaceports or urban avenues without alerting them.
-      - **Crowd Blending:** Disappearing into pedestrian traffic and public plazas via nondescript body language.
-      - **Vibration & Scent Masking:** Evading tracking beasts and species relying on non-visual olfactory or acoustic senses.
-      - **Quick-Cover Snapping:** Darting between cover zones while security patrols or camera sweeps cycle past.
-      - **Infiltration Rigging:** Placing acoustic and optical cloaks over gear to silence rattling holsters and gear packs.
 

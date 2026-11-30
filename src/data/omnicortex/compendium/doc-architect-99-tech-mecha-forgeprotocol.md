@@ -14,7 +14,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","technology","99.tech.mecha.forgeprotocol","matrix"]
-updatedAt: "2026-11-04T09:33:29.330Z"
+updatedAt: "2026-11-30T18:37:20.643Z"
 costs:
   bp: 0
   credits: 0
@@ -37,329 +37,223 @@ sockets:
   allocated: []
 ---
 
-# **MECHA MATRIX**  
-  
-## **THE STRUCTURE OF MOBILITY**  
-  
-  
-### **The Definition of Mecha**  
-  
-In the Tangent system, the term **MECHA** is an all-encompassing classification. It serves as the universal mechanical umbrella covering **all** varieties of vehicles, constructs, and mobility devices. This includes, but is not limited to: personal conveyances like skateboards and hoverbikes; autonomous or remote-controlled drones; civilian cars and rovers; aquatic boats and submersibles; atmospheric aircraft; heavy bipedal walkers; and colossal interstellar spaceships. Regardless of whether a construct is powered or non-powered, operates on land, water, in the air, or within the vacuum of space, and whether it is physically piloted, remotely operated, or governed by autonomous AI, it is built and classified under the Mecha Matrix.  
-  
+# **99.Tech.Mecha.ForgeProtocol — Mecha Matrix: The Structure of Mobility & 6-Step Forge Protocol**
 
-  
-**Autonomy and Sentience (The Automata Distinction):**  
-  
-Within this classification, any Mecha operating via an onboard AI control system is designated as an **AUTOMATA**. Automata possess low-level AI and autonomous programming (Reactive or Limited Memory) sufficient for independent operation, but they lack true sapience. If a construct houses a fully conscious, self-aware AI, it crosses the threshold from **equipment** to **entity**. Such beings are considered members of the **Synthetic** species (specifically an Intellect Construct or Sentient Machine, as appropriate for the design) and are governed by standard character and NPC creation rules.  
-  
-The study of this vehicular transport within the Tangent universe extends far beyond the utilitarian metrics of propulsion and cargo capacity; it is a discipline that intersects engineering, sociology, xenology, and political philosophy. A vehicle, in this context, serves as a mobile artifact of its originating civilization—a kinetic declaration of cultural values manifest in steel, ceramic, or grown biological matter.  
-  
-When analyzing the transportation assets of the major galactic powers, one observes a distinct bifurcation between the "Agnostic Chassis"—the fundamental, physics-compliant engineering skeleton—and the "Cultural Skin," the aesthetic and functional overlay that aligns the machine with a faction’s specific technological ethos.  
-  
-  
-  
-### **The Matrix of Eras and Technological Sub-Strata**  
-  
-The efficiency, durability, and operational methodology of an item's chassis are explicitly gated by its Tech Level (TL) and its resulting Complexity Stage. The matrix of "Eras and Comparative Technology" serves as the definitive guideline for understanding the availability and sophistication of equipment across the galaxy.  
-  
-Technological progress in Tangent is not a rigid ladder, but a fluid spectrum deeply influenced by resource availability, environmental pressures, and cultural dogma. To provide a baseline mechanical standard before exploring the nuanced sub-strata, all materials and passive traits are broadly categorized by their primary era.  
-  
+* **Queue ID & Subfolder Slot:** Q-295 \\\| Mecha Matrix Sub-Module 01 of 03 in [mecha/](https://drive.google.com/drive/folders/1qQjBa-LrqyF_dkXv1BYmjGGAb87abRHk) (architect/technology/mecha/99.Tech.Mecha.ForgeProtocol) \\\| **\[LOCKED — CLEAN EDITION\]**  
+* **Parent Hub & Sibling Mecha Modules:** [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) (Q-279 — Master Technology Hub) \\\| [99.Tech.Mecha.ComponentsAndWeapons](https://docs.google.com/document/d/1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY/edit) (Q-296 — Mecha 02 of 03\) \\\| [99.Tech.Mecha.AutomataAndGear](https://docs.google.com/document/d/1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU/edit) (Q-297 — Mecha 03 of 03\) \\\| [99.Schema.MechaAndAutomata](https://docs.google.com/document/d/1LPrz5MOqKywjtJye7WanB-BOlDWvMYOh9NBxu7vcsrw/edit) (Q-302 — Tier 2 Validation Schema)  
+* **Volume I & Economic Partner Modules:** [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit) (Q-222) \\\| [2.00.CraftingAndValuation](https://docs.google.com/document/d/17dcfU-XlDvwObMmSB5K3NIOFsqFt5Q7M4BFGyIhUDKk/edit) (Q-225) \\\| [2.00.Mecha](https://docs.google.com/document/d/1nAG779rGcOpiszGQaJgPqsGPrO3uiCZ0sH4OXks0Dd0/edit) (Q-232) \\\| [2.00.Mecha.MilitaryAndAerospace](https://docs.google.com/document/d/1Hx4yQljPNxXI9hN9Yi21dXF07Lhi0eWCYlc_vU4nTbs/edit) (Q-233) \\\| [2.00.Mecha.NauticalAndWalkers](https://docs.google.com/document/d/1kz9VmwOS-vnAjwM7Ah4Lj4D50BWpVz4Ypwa39S-v2Gc/edit) (Q-234) \\\| [3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit) (Q-236) \\\| [3.00.VehicularCombat](https://docs.google.com/document/d/1sNXolQweyWQSVvnPh3FqDdtovPW5_RD8czMZ5p-AJ20/edit) (Q-241) \\\| [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) (Q-252) \\\| [02.Economy.InterstellarTrade](https://docs.google.com/document/d/1HPrW_6zjDvpCu1cMeNyvbcTm0hAUVclgy8IFiTRx-8A/edit) (Q-253)  
+* **Mechanical & Aesthetic Governance (LAW-26):** **\[SSOT POINTER\]** Inherits all 2d10 against Challenge Rating (CR) resolution (Defender wins all opposed combat ties per **LAW-06**), Character Point (CP) and Award Point (AP) currency (**LAW-02** — AP stands exclusively for Award Points), Force Field **Matrix Points (MP \= 5 x Field DR x Scale)** and **Cross-Domain Diminishing Returns Armor Stacking** on Regime 1 wearable Power Armor contrasted with pre-calculated Hull Structure Points (SP) on Regime 2 enclosed vehicles (**LAW-03, LAW-51, LAW-53, & Rule 12**), Base-5 EUFT Credit valuation and Skill-Stage Complexity Tiers (**LAW-08, LAW-35, & LAW-56**), canonical **Tier 2 Mecha Mount Allocation & Two-Class Envelope Scaling** (**LAW-57 / RIP-099**), and 4k maximum resolution composable visual synthesis (**LAW-42 & LAW-55**) from [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) and [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03).
 
-  
-| TL | ERA | MATERIAL COMPOSITION | PASSIVE TRAIT |  
-| :---- | :---- | :---- | :---- |  
-| 1-2 | Analog | Stamped Metal, Plastic | None |  
-| 3 | Digital | Aluminum, Composite | **Modular:** Universal ports; share batteries/charge. |  
-| 4 | Enhanced | Smart-Fabric, Nanocarbon | **Self-Repairing:** Regens 1 SP/hour. Mastery of Shields/Directed Energy. |  
-| 5 | Advanced | Polymatter, Hard-Light | **Morphic / Weightless:** Instant reconfiguration and mass projection. |  
-  
-To accurately represent the nuance of innovation within these eras, each Tech Level is further divided into three distinct sub-strata: **Nascent (TL-)**, representing experimental and bulky prototypes; **Standard (TL)**, representing refined and mass-produced baselines; and **Advanced (TL+)**, representing optimized miniaturization bordering on the capabilities of the next era.  
-  
+# **I. The Structure of Mobility & The Definition of Mecha**
 
-  
-#### **TL 0: The Stone Age (Primitive / Pre-Industrial)**
+In the Tangent system, the term **MECHA** is an all-encompassing engineering classification. It serves as the universal mechanical umbrella covering **all** varieties of vehicles, constructs, and mobility devices across the galaxy. This includes, without limitation: personal conveyances such as skateboards, exoskeletons, and hoverbikes; autonomous or remote-controlled reconnaissance drones; civilian cars and armored rovers; aquatic surface boats and deep-trench submersibles; atmospheric aircraft and dropships; heavy bipedal and multi-legged walkers; and colossal interstellar starships. Regardless of whether a construct is powered or non-powered, operates on land, on or beneath water, in the air, or within the hard vacuum of space—and regardless of whether it is physically piloted, remotely operated, or governed by autonomous artificial intelligence—it is built, scaled, and adjudicated under the Mecha Matrix.
 
-Operating entirely outside of complex mechanical dependence, TL 0 equipment relies on inherent magic, survival strategies, or deep cultural dogma that rejects fragility in favor of organic strength. Materials consist of unworked stone, bone, wood, and animal hides in the Nascent stage, advancing to bronze, iron, and masonry in the Standard stage. Equipment at this tier possesses the **"Degrading"** trait, breaking easily under sustained stress, and offers minimal Damage Resistance (DR). Vehicular propulsion relies entirely on biological traction or environmental wind. (Base Cost Modifier: N/A)  
-  
+## **Autonomy and Sentience (The Automata Distinction — RIP-095 & LAW-33)**
 
-  
-#### **TL 1: The Metal Age (Industrial / Mechanical)**
+Within this classification, any Mecha operating independently via an onboard AI control system in place of a biological pilot is designated as an **AUTOMATA** (see [99.Tech.Mecha.AutomataAndGear](https://docs.google.com/document/d/1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU/edit)). Automata (PR 0–2 non-sapient logic cores and PR 4 non-awakened persona shells) possess bounded Reactive or Limited Memory programming sufficient for independent threat assessment and tactical execution, yet they lack true self-aware sapience; they remain **equipment** governed by vehicular Structure Points (SP), Damage Resistance (DR), and Processor Ratings (PR), enjoying mindless immunity to biological fear and telepathic morale effects while remaining vulnerable to [4.00.Mental](https://docs.google.com/document/d/1HjcBpX83gSPxpQHwMsAXhyf8v8q6w2zBq7dG39CqFd0/edit) *Machine Link* and electronic warfare (**RIP-095**).  
+Once a construct houses a fully conscious, self-aware artificial intelligence (PR 3+ Sentient Synthetic threshold), it crosses the ontological threshold from **equipment** to **entity**. Such beings belong to the playable **Synthetic** species classification—such as an [1.03.Synthetics.IntellectConstruct](https://docs.google.com/document/d/1s65yN772JKpSytkNqLg1ykffAQZ5vLdtm9g3NDV-XKA/edit) or [1.03.Synthetics.SentientMachine](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit) under [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) and [99\. MODULAR SPECIES MATRIX](https://docs.google.com/document/d/1o8yBBLMQ2hpAxi9eqnhvD8CyYLkP8b_T5fAQFgpB4eI/edit)—combining the 14 CP Synthetic Heritage with a 15 CP [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit) physical chassis (**29 CP Combined Playable Synthetic Foundation**, Base 60 SP, 150 CP starting Operator budget per **LAW-33**), receiving **Advantage** (3d10 keep highest 2\) on Mental Saves against organic telepathy while remaining susceptible to digital/technopathic intrusion (**RIP-095**).  
+The study of vehicular transport within the Tangent universe extends far beyond the utilitarian metrics of propulsion and cargo capacity; it is a discipline that intersects mechanical engineering, sociology, xenology, and political philosophy. A vehicle, in this context, serves as a mobile artifact of its originating civilization—a kinetic declaration of cultural values manifest in steel, ceramic, crystal, or cultivated biological matter. When analyzing the transportation assets of the major galactic powers, one observes a distinct bifurcation between the **Agnostic Chassis**—the fundamental, physics-compliant engineering skeleton of size, SP, and Mounts—and the **Cultural Skin**, the aesthetic and functional overlay that aligns the machine with a polity's specific technological ethos.
 
-Marking the transition from the Iron Age to the Industrial Revolution, TL 1 is characterized by the harnessing of fire for foundries, allowing for mass metallurgy. Power sources shift from muscle and wind to coal, steam, and early fossil fuels. Nascent technologies include intricate clockwork mechanisms akin to the Antikythera mechanism, complex architectural domes, alchemy, plate armor, and crossbows, as well as stationary steam engines and the printing press. Standard innovations introduce internal combustion, early photography, and rudimentary vaccines. Advanced TL 1+ borders on the digital, featuring direct current  electricity, radio, biplanes, early X-Rays, and chemical weapons. Equipment here is heavy, highly durable, but imposes significant check penalties due to its unrefined ergonomics. (Base Cost Modifier: -5 CR)  
-  
+# **II. The Matrix of Eras and Technological Sub-Strata**
 
-  
-#### **TL 2: The Data Age (Digital / Information)**
+The efficiency, durability, and operational methodology of an item's chassis are gated by its **Tech Level (TL)** and its resulting Complexity Stage (cross-referenced with [99.Tech.Levels](https://docs.google.com/document/d/1iGB8dn1aF7DOEt-Ta55gfS7MlWBOc_F7RRBK5yeM3NU/edit) Q-280 and [99.Tech.CivilizationDomains](https://docs.google.com/document/d/1YOfs5RA8VevT6Da2szhQWOOjYoxZQ14hHVjKGP4-Ptc/edit) Q-281; playable Operator personal calibration caps at TL 5 under **LAW-11**). Technological progress in Tangent is not a rigid ladder, but a fluid spectrum shaped by resource availability, environmental pressures, and cultural philosophy. Before exploring the developmental sub-strata, all vehicular hull materials and passive traits are categorized by their primary era:
 
-Comparable to modern Earth, TL 2 spans from early telegraphy to the colonization of the local solar system. Power generation relies on advanced hydrocarbons, fission, and renewable infrastructure. The era is defined by global connectivity, digital networks, and the miniaturization of electronics. Ground propulsion is dominated by Roller Vehicles (wheels and tracks), while atmospheric flight relies on airfoils and chemical jet turbines. Nascent tech includes jet engines, orbital rocketry, and fission bombs. The Standard era perfects GPS, reusable rockets, and genetic sequencing. The Advanced TL 2+ tier borders on cybernetic integration, featuring quantum prototypes, functional virtual reality, nascent artificial intelligence algorithms, and prototype railguns. Protective equipment utilizes kevlar, ceramic plates, and advanced alloys, possessing a **"Ballistic Weave"** trait that highly resists piercing kinetic trauma. (Base Cost Modifier: -5 CR)  
-  
+| Tech Level | Era Classification | Material Composition | Intrinsic Passive Trait | Base Chassis CR Modifier (LAW-35) |
+| :---- | :---- | :---- | :---- | :---- |
+| **TL 0** | **Stone Age (Primitive)** | Unworked stone, bone, timber, animal hides (TL-) advancing to bronze, wrought iron, masonry (TL) | **Degrading:** Breaks under sustained combat stress; minimal DR; biological traction or wind only | Baseline Primitive (Non-Industrial) |
+| **TL 1–2** | **Analog / Data Age** | Cast iron, riveted/stamped steel, polymers, Aramid ballistic fiber, early ceramics | **Heavy (TL 1\) / Ballistic Weave (TL 2):** High kinetic pierce resistance at TL 2; no universal port sharing | **\-5 CR** per step (x0.25 Clean Down-Tier Value; 0 malfunction flaw) |
+| **TL 3** | **Digital / Space Age** | Aerospace aluminum, titanium-ceramic composites, memory alloys | **Modular:** Universal data/power ports, shared battery/fuel standards, vacuum-ready hermetic seals | **\+0 CR** (x1.00 Galactic Trade Baseline) |
+| **TL 4** | **Enhanced / Stellar Age** | Programmable smart-fabrics, nanocarbon weaves, phase-shift hull composites | **Self-Repairing:** Regenerates 1 SP/hour automatically via localized nanotech; mastery of MP shields & gravitics | **\+5 CR** (x4.00 Value; x3.0 Heavy Structural SP Option) |
+| **TL 5** | **Advanced / Galactic Age** | Synthetic Polymatter, tactile Holophotonic hard-light | **Morphic / Weightless:** Once-per-round Free Action hull reconfiguration and zero-bulk dormant emitters | **\+10 CR** (x16.00 Value; Playable Ceiling per **LAW-11**) |
 
-  
-#### **TL 3: The Space Age (Stellar / The Gate Era)**
+To represent the nuance of innovation within these eras, each Tech Level is divided into three developmental sub-strata: **Nascent (TL-)**, representing experimental and bulky prototypes; **Standard (TL)**, representing refined and mass-produced baselines; and **Advanced (TL+)**, representing optimized miniaturization bordering on the capabilities of the next era. Under **LAW-35**, deliberately manufacturing rugged lower-TL (TL 1–2) vehicles on TL 3+ industrial lines applies \-5 CR per \-1 TL step (x0.25 Credit Value and Target PP) with **zero unfamiliarity or reliability penalties** (distinct from cobbled same-tier Jury-Rigged \-5 CR salvage).
 
-The dawn of interstellar expansion, breaking the bonds of the home star system. Power is generated via Thorium reactors and Hydrogen fuel cells. A critical limitation of this era is that artificial gravity remains achievable only via spin or thrust; manipulation of gravitons is not yet mastered. TL 3 represents the galactic baseline for common trade, featuring reaction mass space flight (Ionic or Fusion), memory materials with limited shape retention, and molecular nanotechnology. Ground movement sees the introduction of GEV (Hover) technology and Mecha (Walkers) driven by myomer musculature. Advanced TL 3+ pushes the limits of thermodynamics with the discovery of Tangent Space for faster-than-light travel, holographic transceivers, and energy shields that impose massive power drains. TL 3 equipment is defined by the **"Modular"** trait, featuring universal data ports, standard charging protocols, and vacuum-ready hermetic seals. (Base Cost Modifier: +0 CR)  
-  
+## **Detailed Vehicular Era Progression (TL 0 through TL 5\)**
 
-  
-#### **TL 4: The Stellar Age (Galactic / The Warp Era)**
+* **TL 0 — The Stone Age (Primitive / Pre-Industrial):** Operating outside complex mechanical industry, TL 0 conveyances rely on biological draft traction, paddles, sails, inherent metaphysical Resonance, or cultural traditions that favor organic endurance over fragile machinery. Materials consist of unworked stone, bone, timber, and cured hides in the Nascent (TL 0-) stage, advancing to bronze, wrought iron, and dressed masonry in the Standard (TL 0\) stage. Equipment at this tier carries the **Degrading** trait, fracturing under sustained heavy stress and offering minimal Damage Resistance (DR). (Base Cost Modifier: Primitive Baseline)  
+* **TL 1 — The Metal Age (Industrial / Mechanical):** Marking the transition from bloomery ironwork to mass industrial foundries, TL 1 harnesses high-heat metallurgy as power shifts from muscle and wind to coal, pressurized steam, and early refined hydrocarbons. Nascent (TL 1-) engineering produces intricate brass astrolabe-gearing and clockwork mechanisms, structural masonry domes, alchemical compounds, plate barding, crossbows, stationary steam engines, and movable-type presses. Standard (TL 1\) innovations introduce internal-combustion piston engines, chemical photography, and foundational immunization. Advanced (TL 1+) borders on the information era, introducing direct-current electrical grids, wireless radio telegraphy, early airframes, radiographic imaging, and industrial chemical ordnance. Vehicles here are heavy and durable, but impose ergonomic handling penalties due to unassisted mechanical linkages. (Base Cost Modifier: \-5 CR Clean Down-Tier)  
+* **TL 2 — The Data Age (Digital / Information):** Spanning global telecommunications networks through intra-system orbital flight, TL 2 generates power via refined hydrocarbons, nuclear fission, and solar/hydroelectric grids, defined by digital networking and solid-state transistor miniaturization. Ground mobility is dominated by **Roller Vehicles** (wheeled and tracked platforms), while atmospheric flight relies on fixed/rotary airfoils and chemical jet turbines. Nascent (TL 2-) tech fields turbojets, multi-stage orbital boosters, and fission warheads. Standard (TL 2\) perfects planetary orbital positioning networks, reusable launch vehicles, and genomic sequencing. Advanced (TL 2+) borders on cybernetic integration, fielding early quantum processors, immersive virtual interfaces, PR 0 basic logic algorithms, and prototype electromagnetic railguns. Protective hulls employ Aramid ballistic fiber, sintered ceramic plates, and rolled homogeneous alloys carrying the **Ballistic Weave** trait against piercing kinetic trauma. (Base Cost Modifier: \-5 CR Clean Down-Tier)  
+* **TL 3 — The Space Age (Stellar / The Gate Era):** The dawn of interstellar expansion and the galactic baseline for commerce. Power derives from compact Thorium fission-pile reactors and high-density Hydrogen fuel cells. A defining physical constraint of TL 3 is that artificial gravity remains achievable only via centrifugal spin or linear thrust—direct graviton manipulation is not yet mastered. TL 3 establishes reaction-mass spaceflight (high-impulse Ion and Fusion drives), shape-memory alloys with bounded state retention, and industrial molecular assembly. Ground mobility introduces **GEV (Ground-Effect Hover)** skimmers and bipedal/quadruped **Mecha (Walkers)** driven by electro-active myomer musculature. Advanced (TL 3+) pushes thermodynamic limits with fixed-aperture Tangent Gate faster-than-light transit, holographic transceivers, and early high-drain deflector screens (0 MP/round passive combat regeneration until reset per **LAW-51**). All TL 3 hardware carries the **Modular** trait—featuring universal data buses, standardized charge couplings, and vacuum-ready hermetic seals. (Base Cost Modifier: \+0 CR Baseline)  
+* **TL 4 — The Stellar Age (Galactic / The Warp Era):** The operational standard of major interstellar powers (such as the Impyrium successor states and the Syndicate), characterized by engineered mastery over matter and force fields. Power generation shifts to magnetically bottled antimatter, catalyzed cold fusion, and refined Aetherium cores (see [06.AetheriumAndAetherite](https://docs.google.com/document/d/1lOBcTRMX_juF9AZLIsj9xHv8h8CDf5sMwxWXDjJJpJ8/edit) Q-282). TL 4 masters gravitonics through deck grav-plating, high-G inertial dampeners, silent repulsorlift flight, and independent starship Tangent Drives capable of off-grid FTL jumps. Biological fragility is offset by cellular longevity regimens and direct trans-neural cockpit links (+2 Initiative and Reflex/Vehicular Defense). Nanoscale programmable smart-fabrics, nanocarbon weaves, and phase-shift composites grant all TL 4 hulls the **Self-Repairing** trait (1 SP/hour autonomous nanotech hull restoration) alongside 5+ MP/round regenerative Force Fields (**LAW-51**); conventional low-velocity slugthrowers give way to hyper-velocity rail drivers, plasma lances, and particle beams. (Base Cost Modifier: \+5 CR)  
+* **TL 5 — The Galactic Age (Cosmic / The Singularity):** The playable technological ceiling (**LAW-11**), exemplified by apex [1.04.MekanCollective](https://docs.google.com/document/d/1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA/edit) and [1.03.Mondi](https://docs.google.com/document/d/1d5Bx0RjDUQ9Xj2ZFfgnuc9hxYy3X3SU-aG8_tBkqAjo/edit) engineering (see [06.PolyMatterAndPicotech](https://docs.google.com/document/d/1tLFg8RxtNezcMYgzMuXzUtd3v_Gl12evW-nOsJVA8QE/edit) Q-283). Its pillars are matter-energy replication, spatial-fold compression, and reactionless gravitonic flight (200+ ft / 60+ m base speed), dissolving the boundary between hardware and software through two signature substrates (Base Cost Modifier: \+10 CR):  
+  * **Polymatter (Morphic):** A synthetic programmable liquid-metal lattice suspended in quantum-magnetic containment that responds instantaneously to digital or telepathic commands. Polymatter hulls possess the **Morphic** trait, reconfiguring geometry **once per round as a Free Action** at the start of the pilot's turn (**LAW-45 & LAW-48**) and executing **Base Substance Exchange**—assimilating raw stone or metallic salvage directly into the chassis matrix to restore SP or reallocate structural mass.  
+  * **Holophotonics (Weightless):** Tactile, force-bearing solid-light constructs projected from a **Fine** (0-Socket, under 0.01 kg / 0.35 oz) crystalline emitter. Dormant emitters carry zero encumbrance bulk when inactive, snapping into full load-bearing vehicular or exosuit geometry (Weightless trait) as a once-per-round Free Action when energized.
 
-The domain of high-tier galactic factions (like the Impyrium and Syndicate), characterized by a practical mastery over matter and force where standard physics are treated as a mere suggestion. Power generation shifts to antimatter, cold fusion, and Aetherium integration. This era masters gravity with artificial grav-plating, inertial dampeners, and repulsorlift hover technology. Starships feature independent Tangent Drives for FTL travel without relying on fixed gate networks. Biological limitations are bypassed via "Clinical Immortality" cellular treatments and trans-neural interfaces that turn the biological brain into a supercomputer terminal. Material science is defined by programmable materials engineered at the nanoscale. Equipment utilizes smart-fabrics, nanocarbon weaves, and phase-shift armor. All TL 4 equipment inherently possesses the **"Self-Repairing"** trait, regenerating 1 Structure Point per hour due to localized nanotech. Kinetic weaponry becomes entirely obsolete unless chemically or magnetically hyper-accelerated to keep pace with directed energy and plasma. (Base Cost Modifier: +5 CR)  
-  
+# **III. Faction-Specific Vehicular Design Philosophies (13-Paradigm Matrix)**
 
-  
-#### **TL 5: The Galactic Age (Cosmic / The Singularity)**
+Across the 12 Major Galactic Polities of [1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit) (distinguishing all three Impyrium successor states per **LAW-40** and separating [1.04.Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) from [1.04.Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit)) plus indigenous [1.03.Thorn](https://docs.google.com/document/d/1CaJaP_0L8HNRvSWTyoVGtKrSMdTg27yds1XOFDTbJ-A/edit) bio-arboreal craft, secular engineering doctrines (**LAW-36 & LAW-37**) shape how an Agnostic Chassis manifests in play:
 
-The realm of "God-Like" power (Mekan and Mondi entities), representing the apex of material science. The pillars of this era are matter-energy conversion (replicators), dimensional compression (folding space), and absolute gravitonic control. The distinction between hardware and software vanishes completely. Equipment at this tier relies heavily on two exotic technologies:  
-  
-* **Polymatter:** Polymatter is a synthetic, programmable substrate existing in a hyper-potential state. It is composed of true liquid metal held in a magnetic suspension that reacts instantaneously to telepathic or digital commands. Equipment forged from Polymatter possesses the **"Morphic"** trait, allowing it to reshape as a Free Action into complex mechanical forms, such as shifting from a sensory scanner into a lethal weapon. Polymatter also utilizes Base Substance Exchange, integrating ambient foreign matter (rock, steel scrap) directly into its matrix to increase its mass or repair structural damage.   
-* **Holophotonics:** Holophotonics, developed by highly advanced entities, consist of programmable hard-light constructs. Unlike visual illusions, these are tactile, functional photons capable of exerting kinetic force, bearing immense weight, and cutting through steel. Holophotonic gear grants the **"Weightless"** trait. The physical emitter is often the size of a piece of Fine jewelry (0 Sockets), carrying zero bulk when inactive, but projecting full functional mass when triggered. (Base Cost Modifier: +10 CR)  
-  
-  
-  
-  
-### **Faction-Specific Design Philosophies**  
-  
-**The Syndicate (Corporate Utopia / High-Tech Sanctum):**  
-  
-* **Aesthetic:** "The Apple Store Cathedral." Designs are hyper-efficient, seamless, and sterile. Materials are matte white composites, brushed aluminum, and holographic interfaces.   
-* **Philosophy:** Technical Facilitation. Vehicles are integrated into the "Mesh" network. Citizens in good standing have optimum capabilities of the system. For non-citizens the features are often subscription-based; with failure to tithe resulting in "Penance Mode" (reduced functionality).   
-* **Signature:** Hexagonal tiling, cyan data-streams, anti-gravity propulsion, expensive, clean and modular construction.  
-  
-**The Impyrium (Stagnant Grandeur / Heirloom Industrial):**  
-  
-* **Aesthetic:** "Celestial Neo-Sumerian." Massive, brutalist structures clad in gold filigree and polished white marble. Vehicles look solid and imposing.   
-* **Philosophy:** Enduring Dominance. Technology is maintained by ritual as much as technical understanding. Gear relies on "Relic Sockets" that accept only ancient, authorized archeotech components, rejecting modern/alien modifications.   
-* **Signature:** Solar motifs (8 pointed star), heavy physical plating, slow but unstoppable momentum.  
-  
-**The Dracon Dynasty (Feudal Protection / Warmth):**  
-  
-* **Aesthetic:** "High-Fantasy Industrial." Heavy, blocky silhouettes reminiscent of castles or keeps. Warm lighting (orange/gold), tapestries in cockpits, and heraldic crests.   
-* **Philosophy:** Noblesse Oblige. Vehicles are built to protect the pilot and project authority. They prioritize armor and durability over speed.   
-* **Signature:** Dragon-inspired motifs (scales, crests), heavy kinetic/thermal weaponry, and "Void Castle" ship designs that prioritize structural integrity.  
-  
-**The Ascendancy (Enlightened Innovation / Solar Renaissance):**  
-  
-* **Aesthetic:** "Smart City Solarpunk." Clean curves, glass canopies, and white hulls with blue energy accents. A hopeful, forward-looking design language.   
-* **Philosophy:** Adaptive Progress. Unlike the Impyrium, they innovate rapidly. Their tech is user-friendly, heavily shielded, and designed for agility and precision.   
-* **Signature:** Variable-geometry wings, high-efficiency ion drives, and non-lethal weapon options integrated alongside lethal ones.  
-  
-**The Coalition & Outworlds (Used Future / Scrappy Industrial):**  
-  
-* **Aesthetic:** "Space Western Noir." Scavenged parts, exposed wiring, welded patch-jobs, and hazard stripes. Nothing is new; everything is repurposed.   
-* **Philosophy:** Survival Pragmatism. If it works, fly it. Redundancy is key because maintenance is sporadic.   
-* **Signature:** Asymmetrical hulls, ballistic weaponry (cheap ammo), oversized engines bolted onto frames, and "Franken-ships" made of mismatched parts.  
-  
-**The Alterian Enclave (Magi-Tech Refinement / Crystal Spires):**  
-  
-* **Aesthetic:** "Interstellar Art Nouveau." Impossible grace, solar sails, white ceramic fused with living wood, and crystalline matrices.   
-* **Philosophy:** The Long View. Vehicles are works of art designed to last centuries. Magic is treated as a rigorous science integrated into engineering.   
-* **Signature:** Silent propulsion, energy-based weaponry (Sun-Lances), and open, airy cockpit designs protected by force fields rather than glass.  
-  
-**The Auluran (Symbiotic Growth / Bioluminescent Jungle):**  
-  
-* **Aesthetic:** "Living Tech." Ships and mecha are grown, not built. Chitinous hulls, vascular corridors, and bioluminescent lighting.   
-* **Philosophy:** Biological Imperative. The vehicle is a living organism bonded to the pilot. It heals damage (Regeneration) rather than requiring repair.   
-* **Signature:** No hard angles, fluid/organic shapes, spore/acid-based weaponry, and neural-link control interfaces that require biological compatibility.  
-  
-**The Mekan (Geometric Logic / Pure Code):**  
-  
-* **Aesthetic:** "Fractal Perfection." Perfect geometric shapes (spheres, tetrahedrons), floating components held by magnetism, and shifting "polymatter" surfaces.   
-* **Philosophy:** The Code. Form follows function instantaneously. A vehicle might reconfigure its entire shape mid-combat to adapt to a threat.   
-* **Signature:** Liquid metal hulls, hard-light projections, and "Swarm" tactics where many small units act as a single large entity.  
-  
-**The Entari Combine (Cosmopolitan Trade / Eco-Luxury):**  
-  
-* **Aesthetic:** "Galactic Senate." A blend of the best features from other factions, smoothed over with a luxury finish. High-end materials, comfortable interiors, and non-threatening silhouettes.   
-* **Philosophy:** Ethical Efficiency. Technology designed for trade, diplomacy, and comfort. High reliability and low emissions.   
-* **Signature:** Universal docking rings, advanced translation/comms suites, and concealed weaponry (peaceful appearance, deadly defense).  
-  
-**The Thorn (Primal Growth / Rooted Defense):**  
-  
-* **Aesthetic:** Bark-plate, vine-wrapped tech, glowing chlorophyll veins.   
-* **Philosophy:** Primal Growth. Vehicles and mecha are highly durable, rough, and naturally camouflaged with their native environments.   
-* **Signature:** Rooted stabilizers (+2 to resist Trip/Bull Rush), woodland camouflage capabilities.  
-  
-**The Kitin (Hive-Resin / Swarm Logic):**  
-  
-* **Aesthetic:** Hive-resin composites, organic structures, green vein-piping.   
-* **Philosophy:** The Swarm. Their engineering relies on incredibly rigid yet remarkably lightweight organic construction.   
-* **Signature:** Secreted self-sealing resin, telepathic hive-mind communication integration, acoustically absorbent materials for stealth.  
-  
-  
-  
-### **THE UNIVERSAL SCALE: MODULES VS. MOUNTS**  
-  
-To ensure absolute mathematical consistency across personal inventory, vehicular engineering, and architectural design, the matrix relies upon the **Universal Displacement Unit (UDU)** hierarchy. When designing architecture, ships, or planetary macro-structures, builders must manage two distinct tiers of capacity: **Modules** and **Mounts**.  
-  
+| Polity / Lineage Authority | Architectural Silhouette & Hull Finish | Secular Engineering Philosophy (LAW-37) | Signature Mechanical & Visual Motifs |
+| :---- | :---- | :---- | :---- |
+| [1.04.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) *(Corporate Technocracy)* | **Monolithic Clean-Room Sanctum:** Seamless matte-white nanocarbon shells, brushed alloy trim, frameless holographic canopies | **Algorithmic Facilitation:** Continuous Mesh telemetry sync; full-tier citizen optimization contrasted with **Restricted Compliance Throttling** (-2 Handling/Fire-Control) on delinquent leased hulls | Hexagonal hull tiling, cyan Mesh data-ribbons, whisper-silent repulsorlift drives, sterile modular bays |
+| [1.04.Impyrium.Dominion](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit) *(Martial Hegemony)* | **Monumental Siege Brutalism:** Slab-sided bastion hulls clad in burnished brass/gold relief and pale composite stone-ceramic | **Enduring State Supremacy:** Maintained through strict guild codices and heirloom standardization; **Authorized Relic Mounts** reject unlicensed alien aftermarket modules without CR 25 cipher bypass | Eight-pointed solar state crests, super-heavy physical armor slabs, relentless armored breakthrough momentum |
+| [1.04.Impyrium.Ascendancy](https://docs.google.com/document/d/1EZJc2ItPdlWMY5tXK9gY1-7aSuvArVYqCPhIBgNU26U/edit) *(Solar Renaissance)* | **High-Albedo Civic Aero-Spire:** Sweeping laminar curves, panoramic transparent-alloy canopies, pearlescent white hulls with azure trim | **Adaptive Civic Progress:** Rapid R\&D iteration, intuitive trans-neural ergonomics, redundant MP barriers, and high-agility precision | Variable-geometry VFT wings, high-impulse ion/repulsor drives, integrated non-lethal stun/tractor arrays alongside primary lances |
+| [1.04.Impyrium.Radiant](https://docs.google.com/document/d/1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M/edit) *(Harmonic Continuity)* | **Luminous Harmonic Spire:** Fluted ivory-gold hulls inlaid with phase-tuned Psycholith and Aetherite resonance ribs | **Secular Civic Harmony:** Precision psycho-acoustic dampening and harmonic shield phasing disciplined through philosophical statecraft (**LAW-37 & LAW-40**) | Golden-white corona emitters (+2 MP per Shield Mount against Psyche/Disruption), choir-tuned stabilizer fins, radiant lance batteries |
+| [1.04.DraconDynasty](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit) *(Feudal Bastion)* | **Armored Keep Industrialism:** Steeply angled fortress silhouettes, warm amber/gold cockpit illumination, woven banners, house crests | **Chivalric Wardship:** Engineered as mobile keeps to shield pilot and crew while projecting dynastic authority, favoring SP and Hull DR over raw top speed | Overlapping dragon-scale reactive plates, heavy kinetic/pyro-plasma lances, "Star-Keep" spinal dreadnought hulls |
+| [1.04.Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) *(Frontier Defense Pact)* | **Standardized Field Utilitarian:** Olive-drab and slate modular armor blocks, roll-caged canopies, external quick-swap ammo panniers | **Standardized Frontier Readiness:** Deliberate **LAW-35** Clean Down-Tiering (TL 2–3 \-5 CR ruggedization with zero Fumble flaw) so colonial militias can print and repair parts anywhere | Interchangeable tread/walker bogies, reliable rotary autocannons, external tow winches, high-visibility rescue markings |
+| [1.04.Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) *(Scavenged Fringe)* | **Salvage-Welded Industrial:** Mismatched hull plating, exposed coolant braids, torch-welded patch seams, yellow-black hazard striping | **Survival Pragmatism:** Redundant mechanical bypasses built for lawless fringe scarcity; supports hasty **Jury-Rigged (-5 CR)** **Splice-Hulls** cobbled from battlefield salvage | Asymmetrical kitbashed frames, cheap slug/explosive ordnance, oversized salvaged thrusters bolted onto stripped skeletons |
+| [1.04.AeldProvidence.AlterianEnclave](https://docs.google.com/document/d/17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I/edit) *(Aether-Crystal Craft)* | **Curvilinear Crystal-Arboreal:** Sweeping photon sails, vitrified white ceramic fused seamlessly with living heartwood and cut Aetherium | **The Long View:** Heirloom craft built to endure centuries, treating metaphysical Resonance (0 KP Essence/Aether-Cell fueling; **LAW-54** 2 Vitality Overchannel Burn) as exact science | Silent gravitic/photon-sail glide, Sun-Lance energy batteries, open airy cockpits warded by invisible MP force fields |
+| [1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) *(Symbiotic Biotech)* | **Cultivated Bio-Carapace:** Vat-grown chitinous shells, pulsing vascular conduits, bioluminescent neural nodes, zero sharp corners | **Biological Imperative:** Living symbiont vehicles (24-hr attunement or \-2 checks; 10 Cr/week nutrient bath; 1 SP/hr host bio-regeneration; healed via [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) Medicine or Xenobiology) | Fluid pelagic/insectoid curves, corrosive bio-plasma/spore ordnance, neural-graft cockpits (0 KP Essence channel per **LAW-20**) |
+| [1.04.MekanCollective](https://docs.google.com/document/d/1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA/edit) *(Geometric Code)* | **Polyhedral Singularity:** Precision spheres, octahedrons, and void black non-reflective facets with magnetically levitated sub-assemblies | **The Code:** Form follows function instantaneously; frames execute TL 5 once-per-round Free Action Polymatter shifts (**LAW-45/48**) mid-engagement | Liquid-metal Polymatter skins, tactile Holophotonic hard-light projections, distributed PR 2–4 Swarm fire-control |
+| [1.04.EntariCombine](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc/edit) *(Mercantile Eco-Luxury)* | **Cosmopolitan Diplomat-Cruiser:** Satin-smooth aerodynamic hulls blending elite galactic styling with ergonomic multi-species cabins | **Ethical Efficiency:** Engineered for interstellar trade, multi-stature/xeno diplomacy (+0 Cr universal controls per **LAW-32**), ultra-low emissions, and long-haul reliability | Universal docking collars, sovereign-grade translation/comm suites, flush concealed defensive point-defense turrets |
+| [1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit) *(Eusocial Hive-Resin)* | **Ribbed Hive-Resin Carapace:** Ultra-lightweight secreted amber/emerald hive-resin shells, laminated organic struts, emerald vein-piping | **The Swarm:** Rigid low-mass organic engineering optimized for coordinated pack maneuvers, rapid tunnel/void deployment, and acoustic damping | Self-sealing Hive-Resin hulls (+2 [1.07.Physical](https://docs.google.com/document/d/13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc/edit) Stealth acoustic baffling) and telepathic hive-comm relays |
+| [1.03.Thorn](https://docs.google.com/document/d/1CaJaP_0L8HNRvSWTyoVGtKrSMdTg27yds1XOFDTbJ-A/edit) *(Primal Ironwood)* | **Living Ironwood Bastion:** Gnarled ironwood bark-plating, braided vine-tendon actuators, glowing emerald chlorophyll veins | **Primal Growth:** Grown arboreal walkers and skiffs naturally camouflaged within forest and jungle biomes, drawing supplemental solar-metabolic sustainment | **Rooted Stabilizers** (+2 **Knockback Stability** bonus to resist Trip, Push, and Knockback — distinct from STA \+ 5 Mortality Stability) and woodland camouflage |
 
-  
-#### **Tier 3: The Module (Rooms & Facilities)** The **Module** is the baseline unit of macro-scale structural volume (representing roughly 400 square feet of functional space, or a 20x20 ft area, up to a Maximum 10 Tons displacement). In architectural terms, a Module represents a physical room or a massive internal facility—such as a generator room, a barracks, a medical bay, or a vehicle hangar. A building's total Size and Height determine how many Modules it can hold.  
-  
+* 
 
-  
-#### **Tier 2: The Mount (Hardpoints & Sub-Scale Gear)** The **Mount** is a sub-scale hardpoint (Maximum 100 kg displacement). In architectural and capital-ship design, Mounts are used for functional components that do not require an entire room. This includes exterior structural armor plating, energy shield emitters, defense turrets, sensor dishes, and localized utility nodes.  
-  
+# **IV. Universal Scale: Modules Contrasted with Mounts & Hangar Garaging**
 
-  
-#### **The 10:1 Integration Rule**
-The UDU hierarchy relies on a strict 10:1 conversion ratio. **1 Module equals 10 Usable Mounts.** When constructing a base, an architect can dedicate a full Module to a room, or they can partition that Module into 10 external or internal Mounts to install heavy defenses, armor, and specialized gear.  
-  
-| Scale Category | Architectural Application | Integration Bottleneck |  
-| :---- | :---- | :---- |  
-| **Tier 0: Nodes** | Implant scale, biology. | 10 Usable Nodes = 1 Socket |  
-| **Tier 1: Socket** | Personal gear, handheld items. | — |  
-| **Tier 2: Mount** | Hardpoints: Armor, Weapons, Shields, Sensors. | 1 Mount = 10 Sockets |  
-| **Tier 3: Module** | Facilities: Rooms, Hangars, Cores, Barracks. | 1 Module = 10 Mounts |  
-  
-  
-  
-#### **Dimensional Footprint and Base Complexity**  
-  
-Every discrete piece of equipment is assigned a Size Category, which dictates its base Structure Points (SP) and its baseline Crafting Challenge Rating (CR). This establishes the unflavored mechanical reality of the Agnostic Chassis.  
-  
-| Size | Common Examples | Mass | Capacity | Structure | Crafting CR |  
-| :---- | :---- | :---- | :---- | :---- | :---- |  
-| Fine | Data-chip, Jewelry, Piercing | \< 0.01 kg | (2 Nodes) | 2 SP | CR 5 (Simple) |  
-| Diminutive | Datapad, Stim-injector, Sensor Fob | \< 1 kg | 1 Socket | 5 SP | CR 5 (Simple) |  
-| Tiny | Pistol, Medkit, Hand Tool | \< 5 kg | 2 Sockets | 10 SP | CR 10 (Standard) |  
-| Small | Rifle, Backpack Unit, Enviro-Suit | \< 10 kg | 4 Sockets | 20 SP | CR 15 (Advanced) |  
-| Medium | Heavy Tool, Portable Generator | \< 25 kg | 8 Sockets | 40 SP | CR 20 (Expert) |  
-| Mecha | Emplacement, Vehicle Weapon | \< 100 kg | Mounts | 100 SP (Medium) | CR 30 (Grandmaster) |  
-| Structure | Building, Campus, Laboratory | \> 10 Tons | Modules | 500+ SP | Variable |  
-  
-Items classified as "Fine" possess a mass so negligible they do not consume standard Socket capacity for inventory management. They may serve as minor aesthetic additions or highly miniaturized components, though they remain subject to standard durability constraints.  
-  
-  
-  
-#### **Integration Rules**  
-  
-* **Installing Personal Gear on Mecha:** A Vehicle/Mech can equip Personal-scale weapons or equipment. These take up negligible space. Up to 10 Sockets worth of items can be actively installed in a single 1 Mount hardpoint.   
-* **Storing Personal Gear:** Up to 100 Sockets worth of items could be stored in the cargo/utility bay of 1 Mount.   
-* **Garaging Mecha in Architecture:** Lower sized mecha is based on displaced mass of the Mecha vs the Module (at 10 Tons of capacity), at upper ranges (huge and larger) adapt the ratio of approximately 1 Module per Scale multiplier to garage the mecha. For large ships use the conversion of 10 Mounts to 1 Module for ease of calculation and economy of space.   
-* **Medium** (Human Size x1 Scale, \<8ft, \<500 lbs): Requires \~0.025 Modules (40 units fit in 1 Module).   
-* **Large** (X2 Scale, \<16ft, \<2 tons): Requires 0. Modules (2 units fit in 1 Module).   
-* **Huge** (x5 Scale, \<32ft, \<16 tons): Requires 5\\* Full Modules (Hangar Bay) per unit.   
-* **Gargantuan** (x10 Scale, \<64ft, \<125 tons): Requires 10\\* Full Modules (Heavy Bay) per unit.   
-* **Colossal** (x20 Scale, \<128ft, \<1K tons): Requires 20\\* Full Modules (Launch Gantry) per unit.  
-  
-  
-  
-#### **Equipment Modification and Mastercrafting**  
-  
-Equipment in Tangent is inherently modular, capable of evolving alongside the character through the utilization of UDU Capacity (Sockets for Personal Gear, Mounts for Mecha, Modules for Architecture). Weapons, armor, and utility gear possess a baseline UDU Capacity derived from their Size Category.  
-  
-UDU Capacity allows for the installation of optics, barrel attachments, biometric locks, or payload alterations. Installing a Sniper Scope consumes 1 UDU Capacity slot and increases Range Increment by 50% while penalizing short-range strikes. Installing an Under-barrel Grenade launcher consumes 2 UDU Capacity slots.  
-  
-* **Standard Upgrades:** Each mundane module costs its listed UDU Capacity amount and increases the Crafting CR by +5 (or +10 for TL4/TL5 items).   
-* **Mastercrafting (Bonus Capacity):** High-quality manufacturing allows armor and weapons to exceed standard limits. For every 5 points an Acquisition or Crafting check exceeds the item's Base CR, the item gains 1 Bonus UDU Slot (up to a maximum of 1 per TL of the item).  
-  
-  
-  
-**UDU Compression:** If a build requires more capacity than physically available, advanced engineering can compress the hardware at a severe premium.  
-  
-* **Efficient Design:** -25% UDU Capacity cost (Round up). Adds +5 CR.   
-* **Miniaturized:** -50% UDU Capacity cost (Round up). Requires Tech Level +1 over item base. Adds +10 CR.   
-* **Integrated:** 0 UDU Capacity (Fused to chassis). Cannot be removed. Adds +5 CR.  
-  
-  
-  
-### **The Mecha Forge Protocol (Instructional Guide)**  
-  
-This section details the mechanical rules and procedural steps for constructing Mecha, Vehicles, Drones, and Starships. This protocol ensures that complexity directly correlates to financial value, build time, and battlefield capability.  
-  
-**Instructional Parameters:**  
-  
-* **Who:** Game Masters constructing world assets, combat encounters, and loot drops; Players engaging in mechanical engineering, downtime crafting, or commissioning new builds.   
-* **What:** A rigorous, sequential design matrix that explicitly links physical size, technological complexity, and tactical power to the Wealth Score (WS) requirements and Build Time parameters.   
-* **Where/When:** Utilized during pre-game preparation, world-building phases, or at the crafting table during extended downtime sessions. Must be completed before a vehicle can be fielded in play.   
-* **Why:** To ensure that all vehicular and macro-mobility assets remain mathematically viable, economically balanced, and narratively consistent within the Tangent Standard Economic Curve, preventing ludonarrative dissonance where heavy capital ships cost less than advanced sniper rifles.   
-* **How:** Execute the following step-by-step construction protocol.  
-  
-  
-#### **Step 1: Establish Chassis Size & Scale**  
-  
-Vehicles define their physical footprint by their Size Category and Scale Multiplier, which permanently dictates their baseline Structural Points (SP) and module capacity (Mounts). The Base Market CR represents the Crafting CR (and Wealth Score requirement) for a bare chassis of this size at Tech Level 3\.  
-  
-*Instructional Execution:* Select the desired size from the table below. Note the Scale Multiplier, as this will multiply the damage and range of all weapons equipped to this chassis.  
-  
-| SIZE | SCALE\\* | STR/CBT MOD | STEALTH | STRUCTURE | MOUNTS | CR | EXAMPLE |  
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |  
-| Miniscule | -5ds (1/12) | -32 / +32 | +20 | 5 | 0.5 | 10 | Micro-Drone |  
-| Fine | -4ds (1/6) | -16 / +16 | +16 | 10 | 1 | 12 | Spy Bot |  
-| Diminutive | -3ds (1/3) | -8 / +8 | +12 | 20 | 2 | 15 | Hoverboard |  
-| Tiny | -2ds (1/2) | -4 / +4 | +8 | 30 | 3 | 18 | Moto-Drone |  
-| Small | -1ds (2/3) | -2 / +2 | +4 | 40 | 4 | 20 | ATV, Pod |  
-| Medium | +/- 0 (Base) | 0 / 0 | 0 | 50 | 5 | 22 | Cycle, Power Armor |  
-| Large | x2 | +2 / -2 | -4 | 100 | 10 | 25 | Car, Walker |  
-| Huge | x5 | +4 / -4 | -8 | 250 | 25 | 30 | Tank, Dropship |  
-| Gargantuan | x10 | +8 / -8 | -16 | 500 | 50 | 35 | Corvette |  
-| Colossal | x20 | +16 / -16 | -32 | 1,000 | 100 | 40 | Frigate |  
-| Enormous\\*\\* | x40 | +32 / -32 | NO | 2,500 | 200 | 45 | Capital Ship |  
-| Titanic\\*\\* | x80 | +64 / -64 | NO | 5,000 | 400 | 50 | Colony Ship |  
-| Super Gargantuan\\*\\* | x160 | NO | NO | 10,000 | 800 | 60 | System Dreadnought |  
-| Mega Colossal\\*\\* | x320 | NO | NO | 20,000 | 1,600 | 80 | Dyson Node |  
-  
-*\\* ds: Die Step (reduce die type, e.g., d10 -\> d8). xN: Multiply dice count/value.* *\\*\\* Starship Scale Note: Enormous+ sizes use Proximity Damage rules (see Combat).*  
-  
-  
-#### **Step 2: Define Body Type & Configuration**  
-  
-The physical form of the chassis dictates its utility, its Handling Modifier (crucial for Piloting checks and Initiative), and its Complexity Modifier (which is added to the Base Market CR).  
-  
-*Instructional Execution:* Select a Frame Type. Add the Complexity CR to your running total, and record the Handling Mod, which will be used in vehicular combat.  
-  
-| FRAME | EXAMPLES | HANDLING MOD | COMPLEXITY |  
-| :---- | :---- | :---- | :---- |  
-| Creature | Minibots, Drones, Biomimetics | +2 | +5 CR |  
-| Humanoid | Remote Bodies, Power Armor, Mecha | +0 | +8 CR |  
-| Industrial | Construction Bots, Cargo Haulers | -2 | -2 CR |  
-| Personal | Hoverboards, Bikes, Cars | +0 | +0 CR |  
-| Platform | Tanks, Buses, Boats, Stations | -4 | +2 CR |  
-| Racing | Interceptors, Speeders | +4 | +5 CR |  
-| Walker | Heavy Mecha, Spider Tanks | -2 | +5 CR |  
-| Winged | Fighters, Shuttles, Ornithopters | +2 | +2 CR |  
-  
-*Valuation Example:* A Medium Humanoid Power Armor (TL 3). Calculation: Medium Base (CR 22\) + Humanoid (CR +8) + TL3 (CR +0) = Final Base CR 30\. It possesses +0 Handling.  
-  
-  
-#### **Step 3: Implement Core Chassis Configuration (Free Systems)**  
-  
-To ensure the Mounts listed above are available for Payload/Weaponry, specific mandatory systems are considered integral to the chassis and DO NOT consume your Mount limit.  
-  
-*Instructional Execution:* Define the narrative source of the following free systems based on the Tech Level chosen:  
-  
-* **Primary Engine:** Power core appropriate for Tech Level/Size (e.g., Combustion for TL2, Fusion for TL3).   
-* **Basic Locomotion:** Standard movement type (Treads, Legs, Hover) providing base speed.   
-* **Control System:** Cockpit (Pilot) or Computer Core (Remote/Automata).  
-  
-  
-#### **Step 4: Execute System Integration and Mount Allocation**  
-  
-Allocate functional systems, weapons, and armor into the remaining chassis Mounts.  
-  
-*Instructional Execution:* Select components from Sections 1.1 through 2.4. Subtract their Mount cost from your chassis total. Add their individual CR Modifiers to your running total if upgrading.  
-  
-* **Weaponry Standard:** 1 Mount accepts 1 Weapon of the host's Size Category.   
-* **Weaponry Battery:** 1 Mount can house 2 Weapons (1 size smaller) or 4 Weapons (2 sizes smaller).   
-* **Spinal Weapons:** Requires All Available Mounts for an upscaled weapon, next size scale (Min. 4 Mounts).   
-* **Logistics:** 1 Mount = 100kg of dedicated cargo storage.   
-* **Crew Capacity Rule:** A vehicle requires 1 Crew Station (1 Mount) per Tier of Scale above Medium to operate efficiently (Large = 2 Crew, Huge = 5 Crew, Gargantuan = 10 Crew). This requirement can be mitigated by installing advanced AI Targeting/Piloting Computers.  
-  
-  
-#### **Step 5: Armor Layering & Defense Calculation**  
-  
-Armor provides Damage Resistance (DR) but must be scaled to the size of the Mecha.  
-  
-*Instructional Execution:* Choose an Armor Plating type (Section 1.2). Multiply its base Mount Cost by your Mecha's Scale Modifier. Subtract this from your total Mounts. Then, calculate your vehicle's Defense.  
-  
-* **Defense (CR) Formula:** Base 10 + Pilot's Agility Modifier + Vehicle Combat Mod (from Size) + Vehicle Handling Mod (from Body Type).  
-  
-  
-#### **Step 6: Finalization & The Productivity Engine (Economics)**  
-  
-Sum the final CR of the chassis and all applied systems. Calculate the final Credit Value and Build Time.  
-  
-*Instructional Execution:* \\* **Value Calculation:** Plug the final CR into the formula: Value (Credits) = 10 \\* 4^(CR / 5). If purchasing, verify the character possesses a Wealth Score (WS) equal to or greater than the CR. If not, they must pay the liquid credit difference.  
-  
-* **Build Time:** If crafting, the Target Productivity Points (PP) required to finish the vehicle equals its Credit Value. Calculate Daily Progress: Daily PP = (Craft Check Result - 10\) \\* Tool Tier Multiplier. Divide the Total Value by the Daily PP to find the number of days required to build the Mecha.
+To maintain exact mathematical consistency across personal inventory, vehicular engineering, and architectural design, the Mecha Matrix relies upon the **Universal Displacement Unit (UDU)** 10:1 hierarchy (cross-referenced with [99.Tech.Architecture.ForgeProtocol](https://docs.google.com/document/d/1DfiM1iYUM9jvME2YPSU7trqsgoEGCkD2UQOrfys171s/edit) Q-284 and [99.Tech.Equipment.Framework](https://docs.google.com/document/d/1_Al-m81YEiUeUvSIFXJ2Uqj8_yj59oigZZPIBuenJ2M/edit) Q-293):
 
+* **Tier 3 — The Module (Rooms & Facilities):** Baseline unit of macro-scale structural volume representing roughly 400 sq ft (37.2 sq m, a 20 x 20 ft / 6 x 6 m bay) up to a maximum 10 Metric Tons (11 Short Tons) displacement. In architectural and starship engineering, a **Module** represents a full functional room or facility—such as a main reactor hall, crew barracks, surgical bay, or flight-deck hangar.  
+* **Tier 2 — The Mount (Hardpoints & Sub-Scale Gear):** Vehicular sub-scale hardpoint representing up to 100 kg (220 lbs) baseline (x1) dry component mass. In vehicular and capital-ship design, **Mounts** house functional subsystems that do not require an entire 20 x 20 ft room—including exterior hull armor layers, Force Field emitters, weapon turrets, propulsion drives, ammo drums, sensor dishes, and crew consoles.  
+* **The 10:1 Integration Rule:** **1 Module \= 10 Usable Mounts \= 100 Personal Sockets \= 1,000 Implant Nodes.** An architect or shipwright may dedicate a full 1.0 Module to a facility room or partition that Module into 10 Mounts for weapons, armor, shields, or docked vehicles.
+
+| Agnostic Footprint / UDU Tier | Representative Examples | Mass / Footprint Ceiling (LAW-25) | Native UDU Capacity & 10:1 Ratio | Base Structure (SP) | Base Craft CR & LAW-56 Tier (EUFT Value) |
+| :---- | :---- | :---- | :---- | ----- | :---- |
+| **Tier 0: Node (Implant)** | Neural lace, pineal crystal, subdermal weave | Under 0.01 kg (10 g / 0.35 oz) | 10 Usable Nodes \= 1 Socket (200 Humanoid / 100 Tiny body cap) | Construct / Bio Pool | Variable (CR 15–40 \+ Straight CP per **LAW-13**) |
+| **Fine (Personal)** | Data-chip, signet jewelry, dormant Holophotonic ring | Under 0.1 kg (3.5 oz) | 2 Nodes / **0 Sockets** *(negligible inventory bulk)* | 2 SP | **CR 5 Untrained** (40 Cr) |
+| **Diminutive (Personal)** | Datapad, medical auto-injector, sensor fob | Under 1 kg (2.2 lbs) | 1 Socket (10 Nodes) | 5 SP | **CR 5 Untrained** (40 Cr) |
+| **Tiny (Personal)** | Sidearm pistol, trauma kit, precision hand tool | Under 5 kg (11 lbs) | 2 Sockets | 10 SP | **CR 10 Novice** (160 Cr) |
+| **Small (Personal)** | Service rifle, backpack generator, sealed enviro-suit | Under 10 kg (22 lbs) | 4 Sockets | 20 SP | **CR 15 Trained** (640 Cr) |
+| **Medium (Personal)** | Crew-served tripod weapon, portable field generator | Under 25 kg (55 lbs) | 8 Sockets (10 Sockets \= 1 Mount) | 40 SP | **CR 20 Expert** (2,560 Cr) |
+| **Tier 2: Mecha Hardpoint** | Pintle emplacement, vehicle turret, walker actuator | Up to 100 kg (220 lbs at x1 base) | **Mounts** (10 Mounts \= 1 Module) | 50–100+ SP *(by Chassis)* | **CR 30 Grand Master** (40,960 Cr reference) |
+| **Tier 3: Structure Module** | Outpost room, hangar bay, starship cargo module | 400 sq ft (37.2 sq m), up to 10 Metric Tons (11 Short Tons) | **Modules** (1 Module \= 10 Mounts) | 500+ SP *(by Footprint)* | Variable (CR 15 to CR 60 Sovereign \[167,772,160 Cr\]) |
+
+Items classified as **Fine** possess mass so negligible (under 0.1 kg / 3.5 oz) that they consume **0 standard Personal Sockets** for inventory management, serving as micro-accessories or dormant TL 5 Holophotonic emitters while remaining subject to 2 SP item durability if directly targeted.
+
+## **Cross-Scale Integration, Stature Ergonomics & Hangar Garaging Rules**
+
+* **Installing Personal Gear on Mecha (10:1 Active Mount Rule):** Up to **10 Personal Sockets** of personal-scale weapons, sensors, or electronics can be actively wired, powered, and triggered inside a single **1 Mount** vehicular hardpoint.  
+* **Storing Personal Gear in Unallocated Mounts (100:1 Locker Rule Contrasted with Scaled Cargo Bays):** Each unallocated x1 Mount holds **100 Personal Sockets (100 kg / 220 lbs)** of unpowered personal gear in utility lockers; when outfitted as a dedicated **Cargo Bay** (TL 2, CR 10), freight capacity scales by chassis volume at **100 kg x Scale Multiplier** per Chassis Mount (**LAW-57**; see Step 4).  
+* **Stature & Xeno Cockpit / Conveyance Scaling (LAW-32):** Personal-scale conveyances and Regime 1 wearable exosuits built natively for **Small** Operators (-1ds) apply **\-1 CR (x0.75 Credit Value)** and for **Tiny** Operators (-2ds) apply **\-2 CR (x0.50 Credit Value)**; custom non-humanoid xeno control geometry costs **\+0 Cr** when forged natively during Step 3, or requires a **CR 10–12** [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) Vocation (Engineer / Mechanic) ergonomic refit (40–280 Cr) post-manufacture.  
+* **Canonical Hangar Garaging Rule (1 Mount \= 1x Scale Multiplier — Rule 12 & Q-232 Table 0.1):** When docking or garaging active combat-ready Mecha, vehicles, and sub-craft inside an architectural facility ([99.Tech.Architecture.ComponentCatalog](https://docs.google.com/document/d/1gLi3qVQtOu-hiAYWBOo29byxAE-MOT-AiIzvIGuEBUM/edit) Q-285) or carrier vessel (1 Module \= 10 Architectural Mounts), hangar bay consumption equals **1 Mount per 1x Scale Multiplier** of the garaged craft across all 14 Size Tiers (preserving launch clearance, gantry access, and rearming space):  
+  * **Miniscule to Tiny Drones (1/12 to 1/2 Scale, under 4 ft / 1.2 m):** Stow inside personal/utility lockers (Miniscule under 1 Node, Fine 1 Node, Diminutive 2 Nodes, Tiny 5 Nodes / 0.5 Socket).  
+  * **Small (-1ds personal / x0.5 Mecha garaging, under 6 ft / 1.8 m, under 250 lbs / 113 kg):** **0.5 Mounts (5 Sockets / 0.05 Modules)** — 20 light ATVs, escape pods, or compact hover-skiffs per 1.0 Module hangar bay.  
+  * **Medium (x1 Scale, under 8 ft / 2.4 m, under 500 lbs / 227 kg):** **1 Mount (10 Sockets / 0.1 Modules)** — 10 combat-ready hover-cycles or Power Armor gantry berths per 1.0 Module hangar *(up to 40 dormant, unpowered Power Armor suits at \~0.025 Modules each when sealed in dead-storage shipping crates)*.  
+  * **Large (x2 Scale, under 16 ft / 4.9 m, under 2 Short Tons / 1.8 Metric Tons):** **2 Mounts (0.2 Modules)** — 5 ground cars, patrol skiffs, or light tactical walkers per 1.0 Module motor pool.  
+  * **Huge (x5 Scale, under 32 ft / 9.8 m, under 16 Short Tons / 14.5 Metric Tons):** **5 Mounts (0.5 Modules)** — 2 main battle tanks, heavy assault walkers, or starfighters per 1.0 Module hangar bay.  
+  * **Gargantuan (x10 Scale, under 64 ft / 19.5 m, under 125 Short Tons / 113 Metric Tons):** **10 Mounts (1.0 Full Module)** — 1 platoon dropship, siege strider, or strike corvette per Heavy Bay Module.  
+  * **Colossal (x20 Scale, under 128 ft / 39 m, under 1,000 Short Tons / 907 Metric Tons):** **20 Mounts (2.0 Full Modules)** — 1 escort frigate, free trader, or super-heavy walker per dual-module Launch Gantry.  
+  * **Enormous (x40, under 256 ft / 78 m) & Titanic (x80, under 512 ft / 156 m):** **40 Mounts (4.0 Modules)** and **80 Mounts (8.0 Modules)** respectively in capital orbital drydocks or abyssal submarine pens.  
+  * **Super Gargantuan (Colossus-Class x160, under 1,024 ft / 312 m) & Mega Colossal (Behemoth-Class x320, over 1,024 ft / 312 m):** **160 Mounts (16.0 Modules)** and **320 Mounts (32.0 Modules)** in orbital fleet anchorage slips.
+
+## **UDU Modification, Mastercrafting & Single-Tier Hardware Compression (Q-225 & LAW-11)**
+
+Equipment and vehicles evolve through modular UDU slots (Sockets for personal arms, Mounts for Mecha, Modules for Architecture)—for example, fitting a personal Sniper Optic (1 Socket, \+50% range increment, close-quarters penalty) or Under-Barrel Launcher (2 Sockets), or slotting vehicular sensors and cannons into chassis Mounts:
+
+* **Standard Component Upgrades:** Each non-integral component consumes its listed Mount cost (**LAW-57**) and adds its upgrade CR delta (+5 CR standard at TL 1–3, \+10 CR at TL 4–5, or specific catalog CR in [99.Tech.Mecha.ComponentsAndWeapons](https://docs.google.com/document/d/1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY/edit)).  
+* **Mastercrafting (Bonus Chassis Mounts):** High-precision fabrication allows a frame to exceed standard UDU limits. For every **5 full points** by which a Crafting or Commissioning check (2d10 \+ Vocation \[Engineer\] \+ INT) exceeds the chassis's Base CR, the frame gains **\+1 Bonus Mount**, capped strictly at **\+1 Bonus Mount per Tech Level (TL)** of the chassis (max \+5 Bonus Mounts at playable TL 5).  
+* **UDU Hardware Compression (Max 1 Compression Tier Ceiling per Q-225):** Engineers may miniaturize individual subsystems at steep complexity surcharges, subject to a strict ceiling of **at most 1 compression tier per component** (and 1 UDU Tier maximum—Tier 3 Architectural Modules never compress into Tier 1 Personal Sockets, and TL \+ 1 prerequisites obey the playable TL 5 ceiling under **LAW-11**):  
+  * **Efficient Design:** **\-25% Mount cost** (rounded up; minimum 0.5 Mounts on sub-Medium drones, 1 Mount standard). Adds **\+5 CR**.  
+  * **Miniaturized:** **\-50% Mount cost** (rounded up). Requires **Tech Level \+ 1** over component base (max TL 5). Adds **\+10 CR**.  
+  * **Integrated (Chassis-Fused):** **0 external modular clearance overhead** (permanently fused into structural framing; cannot be swapped or salvaged intact without hull demolition; still counts base Mount allocation on Hull-Envelope Armor/Shields). Adds **\+5 CR**.
+
+# **V. The 6-Step Mecha Forge Protocol (Instructional Guide)**
+
+## **Instructional Parameters**
+
+* **Who:** Architects constructing campaign encounters, naval fleets, and world assets; Operators engineering custom walkers, combat drones, mobile bases, or squad starships during downtime.  
+* **What:** A deterministic six-step design pipeline linking physical footprint, frame ergonomics, canonical **LAW-57** Mount allocations, and 6-Layer combat mitigation directly to EUFT Wealth Score (WS), Credit Value (Cr), and Productivity Point (PP) build schedules.  
+* **Where / When:** Executed during pre-session campaign preparation, worldbuilding, or downtime shipyard fabrication prior to fielding any custom vehicle or Automata on the tactical grid.  
+* **Why:** Ensures every vehicular asset remains mathematically consistent across [2.00.Mecha](https://docs.google.com/document/d/1nAG779rGcOpiszGQaJgPqsGPrO3uiCZ0sH4OXks0Dd0/edit) (Q-232–Q-234) and [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) (Q-252), preventing ludonarrative breakdown where heavy warships cost less than personal rifles.  
+* **How:** Execute Steps 1 through 6 sequentially below, validating the completed statblock against [99.Schema.MechaAndAutomata](https://docs.google.com/document/d/1LPrz5MOqKywjtJye7WanB-BOlDWvMYOh9NBxu7vcsrw/edit) (Q-302).
+
+## **Step 1: Establish Chassis Size & Scale (14-Tier Pre-Calculated SP Table)**
+
+Select the vehicle's **Size Category** below. **Critical Rule 12 Invariant:** Chassis **Structure Points (SP)** in this table are **already pre-calculated** for structural mass—**never** multiply table SP a second time by the Scale Multiplier (TL 4 heavy structural reinforcement multiplies table SP by up to x3.0 when specified). Record the **Scale Multiplier** (Usable Chassis Mounts \= 5 x Scale Multiplier for Medium and above), which multiplies **mounted weapon damage dice, tactical movement speed, area of effect, and weapon engagement range** (Save CRs never scale), alongside the bare TL 3 Base Market CR and **LAW-56** Complexity Tier:
+
+| Size Category | Scale Multiplier (ds / xN) | Hull Length Envelope (LAW-25) | STR / Combat Mod | Stealth Mod | Pre-Calculated Base SP | Usable Chassis Mounts | Bare TL 3 CR (LAW-56 Tier) | Bare TL 3 EUFT Credit Value | Canonical Platform Examples |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| **Miniscule** | \-5ds (1/12) | Under 0.5 ft (0.15 m) | \-32 / \+32 | \+20 | 5 SP | 0.5 Mounts (5 Sockets) | **CR 10** *(Novice)* | 160 Cr | Insectoid micro-drone, smart-mote |
+| **Fine** | \-4ds (1/6) | 0.5–1 ft (0.15–0.3 m) | \-16 / \+16 | \+16 | 10 SP | 1 Mount | **CR 12** *(Novice \+2)* | 280 Cr (160 x 1.75) | Palm spy-bot, holo-beacon orb |
+| **Diminutive** | \-3ds (1/3) | 1–2 ft (0.3–0.6 m) | \-8 / \+8 | \+12 | 20 SP | 2 Mounts | **CR 15** *(Trained)* | 640 Cr | Hoverboard, grapple-drone |
+| **Tiny** | \-2ds (1/2) | 2–4 ft (0.6–1.2 m) | \-4 / \+4 | \+8 | 30 SP | 3 Mounts | **CR 18** *(Trained \+3)* | 1,472 Cr (640 x 2.30) | Combat moto-drone, cargo mule |
+| **Small** | \-1ds (2/3; x0.5 Berth) | 4–6 ft (1.2–1.8 m) | \-2 / \+2 | \+4 | 40 SP | 4 Mounts | **CR 20** *(Expert)* | 2,560 Cr | Light ATV, escape pod, micro-sub |
+| **Medium** | x1 *(Base)* | 6–8 ft (1.8–2.4 m) | \+0 / \+0 | \+0 | 50 SP | 5 Mounts | **CR 22** *(Expert \+2)* | 4,480 Cr (2,560 x 1.75) | Hover-cycle, Hard-Suit / Power Armor |
+| **Large** | x2 | 8–16 ft (2.4–4.9 m) | \+2 / \-2 | \-4 | 100 SP | 10 Mounts | **CR 25** *(Master)* | 10,240 Cr | Civilian car, light tactical walker |
+| **Huge** | x5 | 16–32 ft (4.9–9.8 m) | \+4 / \-4 | \-8 | 250 SP | 25 Mounts | **CR 30** *(Grand Master)* | 40,960 Cr | Main battle tank, heavy walker, fighter |
+| **Gargantuan** | x10 | 32–64 ft (9.8–19.5 m) | \+8 / \-8 | \-16 | 500 SP | 50 Mounts | **CR 35** *(Pinnacle)* | 163,840 Cr | Assault dropship, siege strider, corvette |
+| **Colossal** | x20 | 64–128 ft (19.5–39 m) | \+16 / \-16 | \-32 | 1,000 SP | 100 Mounts | **CR 40** *(Legendary)* | 655,360 Cr | Escort frigate, free trader, cargo sub |
+| **Enormous** *(Starship)* | x40 | 128–256 ft (39–78 m) | \+32 / \-32 | Impossible | 2,500 SP | 200 Mounts | **CR 45** *(Mythic)* | 2,621,440 Cr (\~2.62 MCr) | Heavy cruiser, planetary assault carrier |
+| **Titanic** *(Starship)* | x80 | 256–512 ft (78–156 m) | \+64 / \-64 | Impossible | 5,000 SP | 400 Mounts | **CR 50** *(Transcendent)* | 10,485,760 Cr (\~10.49 MCr) | Fleet battlecruiser, colony ark, leviathan sub |
+| **Super Gargantuan** *(Colossus-Class)* | x160 | 512–1,024 ft (156–312 m) | \+128 / \-128 | Impossible | 10,000 SP | 800 Mounts | **CR 60** *(Sovereign Ceiling)* | 167,772,160 Cr (\~167.77 MCr) | System dreadnought, mobile citadel |
+| **Mega Colossal** *(Behemoth-Class)* | x320 | Over 1,024 ft (312 m) | \+256 / \-256 | Impossible | 20,000 SP | 1,600 Mounts | **CR 80** *(Plot-Scale)* | 42,949,672,960 Cr (\~42.95 BCr) | Orbital ring-node, world-engine (10 x 4^16) |
+
+* **Die Step (ds) & Capital Proximity Splash Rules (LAW-18 & Q-222):** Sub-Medium \-ds steps reduce weapon damage dice down the polyhedral chain (d12 to d10 to d8 to d6 to d4), whereas Large+ (xN) platforms multiply weapon damage dice count, tactical speed, and engagement range directly by N. **Enormous (x40) and larger** capital weapons inflict **Proximity Splash Damage** equal to **1/10th (10%)** of raw weapon output within a radius of **0.5 x Chassis STR Modifier in feet** (Enormous 16 ft / 5 m, Titanic 32 ft / 10 m, Super Gargantuan 64 ft / 20 m, Mega Colossal 128 ft / 39 m); against unshielded biological targets this concussive blastwave splits **50% Vitality / 50% Health** after **LAW-03** stacked DR and STA Base Toughness (**LAW-18**), and against vehicles/constructs it applies 100% to SP after Hull DR.
+
+## **Step 2: Define Body Type & Frame Configuration**
+
+Select one **Frame Type** below, adding its **Complexity CR Modifier** to your running Chassis CR and recording its **Handling Modifier** (applied to [1.07.Physical](https://docs.google.com/document/d/13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc/edit) Piloting maneuver checks, piloted Vehicular Initiative, and active Vehicular Defense CR):
+
+| Frame Type | Representative Chassis Examples | Handling Modifier | Frame Complexity CR Modifier |
+| :---- | :---- | :---: | :---: |
+| **Creature (Biomimetic)** | Quadruped hunter-bots, avian recon drones, symbiotic beast-frames | \+2 | \+5 CR |
+| **Humanoid (Articulated)** | Full-articulation Mecha, Regime 1 Power Armor, remote synth-shells | \+0 | \+8 CR |
+| **Industrial (Heavy Duty)** | Construction exo-loaders, strip-mining crawlers, bulk cargo haulers | \-2 | \-2 CR |
+| **Personal / Standard** | Hoverboards, street cycles, civilian sedans, utility skiffs | \+0 | \+0 CR |
+| **Platform (Armored Hull)** | Main battle tanks, armored troop carriers, wet-navy cruisers, barges | \-4 | \+2 CR |
+| **Racing / Interceptor** | Supersonic aero-interceptors, vector-thrust speeders, dart fighters | \+4 | \+5 CR |
+| **Walker (Non-Humanoid)** | Reverse-joint gun-striders, hexapod arachnid tanks, siege quads | \-2 | \+5 CR |
+| **Winged / Aero** | Multi-role strike fighters, atmospheric VTOL shuttles, ornithopters | \+2 | \+2 CR |
+
+* **Worked Bare-Frame Valuation Benchmark:** A TL 3 **Medium Humanoid Power Armor** skeleton combines Medium Base (CR 22\) \+ Humanoid Frame (+8 CR) \+ TL 3 Era (+0 CR) \= **Final Bare Frame CR 30 (40,960 Credits**, Grand Master Tier, 50 SP, 5 Mounts, \+0 Handling).
+
+## **Step 3: Implement Core Chassis Configuration (Zero-Mount Integral Systems)**
+
+So that all listed chassis Mounts remain available for tactical armor, shields, upgraded drives, weapons, ammunition, crew, and cargo, **three baseline core systems** are structurally integral (**0 Mounts**) on every completed frame:
+
+* **1\. Primary Power Engine (0 Mounts):** One baseline power core appropriate to the chassis's Tech Level (TL 2 internal combustion, TL 3 fuel-cell / micro-fusion, TL 4 antimatter / Aetherium core, or TL 5 zero-point node; upgrading the primary core to a higher-CR catalog reactor adds its CR delta at **0 Mounts**, whereas adding a **Redundant / Auxiliary Core** consumes **2 Mounts** per **LAW-57**).  
+* **2\. Basic Locomotion Assembly (0 Mounts):** One baseline movement system matching the frame (Standard Wheels / Treads, baseline hull thrusters, or unenhanced baseline legs; replacing this with a specialized Section 1.1 drive or adding **Extra / Secondary Propulsion** consumes **1–3 Mounts** per **LAW-57**).  
+* **3\. Primary Control Interface (0 Mounts):** One single-operator **Standard Manual Cockpit / Saddle** (for a biological or Synthetic pilot, sized natively for the pilot's species at \+0 Cr per **LAW-32**) **OR** one baseline **PR 0–2 Automata Logic Core** (transitioning the unit to an independent Automata in [99.Tech.Mecha.AutomataAndGear](https://docs.google.com/document/d/1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU/edit)).
+
+## **Step 4: Execute System Integration & Canonical Tier 2 Mount Allocation (LAW-57 / RIP-099)**
+
+Allocate protective envelopes, upgraded or secondary propulsion, crew/passenger compartments, weaponry, ammunition bins, sensors, and cargo bays from [99.Tech.Mecha.ComponentsAndWeapons](https://docs.google.com/document/d/1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY/edit) (Q-296) into the frame's usable Mount budget (Usable Mounts \= \[5 x Scale\] \- VFT Tax on Medium+). Under **LAW-57 / RIP-099**, every Tier 2 component obeys the **Two-Class Mount Scaling Law**:
+
+* **Class A — Hull-Envelope Proportional Systems (k x Scale Multiplier Mounts):** Full-hull armor shells (1x–4x Scale), perimeter Force Field arrays (2x–3x Scale), Psionic Ward lattices (1x Scale), starship FTL drives (0.5x Scale), Multi-Form VFT transformation servos (10% \= 0.5x Scale per extra form), and unautomated Multi-Crew Duty Consoles (\[Scale \- 1\] Mounts) scale proportionally with Scale Multiplier so hull-wide systems always consume a consistent percentage (1x Scale \= 20%) of any Medium through Mega Colossal frame.  
+* **Class B — Discrete Hardpoint & Compartment Systems (Flat Mount Count at Host Scale):** Cockpits, passenger seats, upgraded/extra propulsion drives, weapon turrets, ammunition magazines, sensors, utility bays, and cargo holds consume their **exact flat Mount count** below while operating at the host chassis's native scale:
+
+| Subsystem Category | Component / Configuration Tier | Canonical Mount Cost (LAW-57) | Operational Scope, Scaling & Cross-Module Rules |
+| :---- | :---- | :---: | :---- |
+| **Control & Cockpits** *(Class B)* | **Primary Manual Cockpit / Saddle OR PR 0–2 Core** | **0 Mounts** | Integral Step 3 control (1 operator; \+0 Cr native xeno/stature ergonomics per **LAW-32**) |
+| **Control & Cockpits** *(Class B)* | **Armored Trans-Neural Link Pod OR Secondary Bridge** | **2 Mounts** | Direct neural interface (+2 Initiative & Vehicular Defense; preserves VF-9 2M pod) or redundant co-pilot bridge; **Pod Ejection** \= **1 Mount** per cockpit |
+| **Crew & Life Support** *(Class A / B)* | **Multi-Crew Duty Consoles (Large+ Multi-Crew Hulls)** | **(Scale \- 1\) Mounts** | 1 Mount per extra crew station beyond 0M Pilot (Large \+1M \[2 crew\], Huge \+4M \[5 crew\], Gargantuan \+9M \[10 crew\], Colossal \+19M \[20 crew\]); 0M on single-pilot fighters/walkers; each **AI Targeting / Automation Core (1 Mount, TL 4 CR 25\)** offsets up to **5 crew stations** |
+| **Crew & Life Support** *(Class B)* | **Passenger Seating, Sleeper Cabins & Life Support** | **0.5M / 1M / 2M** \+ **1M / 5 Crew** | **Troop Jump-Seats** \= **0.5 Mounts** per Medium passenger (2 troops/1M); **Standard Crash-Couch** \= **1 Mount** per passenger (10 Sockets kit included); **Long-Haul Sleeper Cabin** \= **2 Mounts** per occupant (5 cabins \= 10M \= 1.0 Hab Module); **Sealed Life Support (24-hr)** \= **1 Mount per 5 occupants** |
+| **Propulsion & Core** *(Class B / A)* | **Upgraded Primary Drive OR Extra / Secondary Drive** | **1–3 Mounts** *(per drive)* | 0M baseline drive; **1M** Suspension, Omni-Wheels, Hydraulics, Myomer Legs, Rotor, Ballast/Screw; **2M** Quadruped, Reverse-Joint, Vectored Jet, Anti-Grav Repulsor, Hydro-Jet; **3M** Gravitonic Orbital; installing a **second independent movement mode** without VFT pays its full **1–3 Mounts** |
+| **Propulsion & Core** *(Class B / A)* | **Boosters, FTL Drives, Aux Cores & Internal Actuators** | **1–2M** / **0.5 x Scale** | **Jump Jets (TL 3 CR 18\)** \= **1M**; **Afterburner (TL 3 CR 20, \+50% Sprint 1/rd)** \= **1M**; **Starship FTL / Fold Drive (Gargantuan+, TL 4–5)** \= **0.5 x Scale Mounts (10% hull)**; **Auxiliary Power Core / Shield Capacitor** \= **2M**; **Hydraulic Servos (+2 STR)**, **Myomer (+4 STR)**, or **Gyro Stabilizers** \= **1M** each (0M extra Myomer when bundled in 2M Reverse-Joint) |
+| **Weapon Hardpoints** *(Class B)* | **Sub-Scale Pintle / Point-Defense Battery** | **1 Mount** | Wires up to 10 Personal Sockets of infantry arms (10:1), OR **2 weapons of \-1 Size Category**, OR **4 fire-linked weapons of \-2 Size Categories** |
+| **Weapon Hardpoints** *(Class B)* | **Light Mecha Weapons, Basic Melee & Countermeasures** | **1–2 Mounts** | **1M:** Rotary Minigun, Pulse Laser, Ion/Voltic Blaster, Pneumatic Fist/Ram, Arc-Whip, Smoke/Chaff; **2M:** Light Autocannon, ATGM Pod, Plasma Flamer, Chainsaw, Vibro-Blade, Pile Bunker, Beam Saber, Mining Drill Laser, Tractor Beam |
+| **Weapon Hardpoints** *(Class B)* | **Heavy Line Weapons, Super-Heavy & Spinal / Handheld** | **3–6M** / **10–12M** / **Spinal** | **3M:** Gravity Hammer; **4M:** Heavy Railgun, Heavy Particle Beam, Tachyon Lance, Drone Hive; **5M:** Siege Howitzer, PPC; **6M:** MAC; **10M:** Titan Mass Driver; **12M:** Titan Nova Cannon; **Spinal \+1 Size Upscale** (fixed forward) \= **2x weapon base Mounts (min 4M and min 40% \[2 x Scale\] of hull Mounts)**; **Handheld Mecha Arms (Humanoid)** carry 1–3M/hand (up to 6M 2-handed) at **0 torso Mounts** (+1M external mag-holster) |
+| **Ammunition & Reloads** *(Class B)* | **Integral Ready Drum Contrasted with Extra Magazine Bins & CASE** | **0M Ready** / **1M per Bin** | Energy/Melee \= **0M** (Plasma Flamer includes 10-cone tank); Ballistic/Kinetic guns include **1 Ready Drum (10 firing actions / 20 single shots)** at **0 extra Mounts** (ATGM/Spike \= **4 ready salvoes**); **Extra Ammo Bin (TL 2 CR 10\)** \= **1 Mount** (+2 full reloads \[+20 actions\] for 1–2M Light guns, \+8 missiles, OR \+1 full reload \[+10 actions / \+4 heavy shells\] for 3–6M Heavy guns; 2M/reload on 10–12M Titan drivers; **CASE Blowout Panels** \= \+0M, \+2 CR preventing 2d10 x Scale breach cook-off) |
+| **Armor, Shields & Wards** *(Class A)* | **Hull Plating, Force Fields, Coatings & VFT Servo Tax** | **1x–4x Scale** / **0M** | **Plating:** Steel/Reactive/Nanocarbon \= **1x Scale**, Ceramic \= **2x Scale**, Adamantine/Neutronium \= **4x Scale**; **Force Fields:** Deflector/Kinetic \= **2x Scale**, Omnishield/Hard-Light \= **3x Scale**; **Psionic Ward:** **1x Scale**; **Stealth/Thermal Coatings:** **0M**; **VFT Multi-Form Tax:** **\-10% (0.5x Scale, rounded up)** per extra form |
+| **Cargo, Fuel & Hangars** *(Class B)* | **Utility Lockers, Scaled Cargo Bays, Fuel & Sub-Bays** | **1+ Mounts** / **Carried\_Scale** | **Unallocated Locker (0 CR):** 100 kg (220 lbs) / 100 Sockets per Mount; **Dedicated Cargo Bay (TL 2 CR 10, 1+M):** **100 kg x Scale (220 lbs x Scale) per Mount** (Medium 100 kg, Large 200 kg, Huge 500 kg, Gargantuan 1.0 Metric Ton \[matches Q-253 10M \= 1 Module \= 10 Tons\], Colossal 2.0 Metric Tons); **Smuggler Shielding (TL 4 CR 20):** \+1M; **Fuel Bunker (TL 2 CR 10):** **1M** (+100% range; 0.25x Scale per \+1 FTL jump); **Carrier Sub-Craft Berth:** **Carried\_Scale Mounts** (Carried Size at or below Host Size \- 2 internally, Host Size \- 1 external clamp; **Sensors/Targeting 1–2M**, **ECM/Auto-Doc 2M**, **Nano-Forge 4M**) |
+
+## **Step 5: Armor Mitigation, Force Field Matrix Points (MP) & Vehicular Defense (CR)**
+
+Select external Hull Plating and optional Force Field generators ([99.Tech.Mecha.ComponentsAndWeapons](https://docs.google.com/document/d/1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY/edit) Section 1.2), multiplying Class A envelope Mount costs by Scale Multiplier (for example, 1 x Scale Nanocarbon Weave on a Huge x5 walker consumes 5 Mounts, and a 2 x Scale Kinetic Barrier consumes 10 Mounts, matching Aegis-V's 22 / 25 Mount ledger in [99.Tech.Mecha.AutomataAndGear](https://docs.google.com/document/d/1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU/edit)). Apply the canonical **6-Layer Mitigation & Regime Boundary Rules** (**LAW-02, LAW-03, LAW-06, LAW-18, LAW-44, LAW-48, LAW-51, & LAW-53**; cross-referenced with [2.00.Mecha.NauticalAndWalkers](https://docs.google.com/document/d/1kz9VmwOS-vnAjwM7Ah4Lj4D50BWpVz4Ypwa39S-v2Gc/edit) Q-234 and [3.00.VehicularCombat](https://docs.google.com/document/d/1sNXolQweyWQSVvnPh3FqDdtovPW5_RD8czMZ5p-AJ20/edit) Q-241):
+
+* **Outer Force Fields (Matrix Points \[MP\] — LAW-02 & LAW-51):** Vehicular shields project Pre-Matrix **Field DR** plus a temporary **Matrix Point (MP \= 5 x Field DR x Scale Multiplier)** buffer (AP is reserved strictly for Award Points). Standard TL 3 deflectors regenerate **0 MP/round** passively during combat until reset, whereas TL 4+ barriers regenerate **5 x Scale MP/round** (5 MP/round personal x1 baseline) while active and unbreached (1+ MP). While MP remains at 1 or higher, the active field disperses pinpoint vectors—blocking \-5 Weak-Point / Subsystem Called Shots, Precision Strike multipliers, Sneak Attack dice, and 2d10 Critical subsystem failure rolls (**Voltic** deals x2 damage to shields; if a harmonic **Disruptor** attack collapses a field to 0 MP, remaining overflow strikes the hull as DR-ignoring **Concussive** SP damage per **LAW-18 & LAW-51**).  
+* **Regime 1 Wearable Exosuits & Power Armor Contrasted with Regime 2 Enclosed Vehicles & Walkers (LAW-03 & LAW-53):**  
+  * **Regime 1 — Human-Scale Wearable Power Armor (Medium / Large worn directly over an Operator's limbs):** Functions as the Operator's **Wearable / Exosuit** armor domain, stacking with **Biological**, **Cybernetic / Subdermal**, and **Metaphysical** DR via **Cross-Domain Diminishing Returns Armor Stacking** (Effective Stacked DR \= Highest\_Domain\_DR \+ sum\[ceil(Additional\_Domain\_DR / 5)\]), followed by Weapon Penetration and Layer 5 STA Base Toughness down to a **0 damage floor**.  
+  * **Regime 2 — Enclosed Cockpit Vehicles, Battle Walkers, Automata & Starships:** Attacks resolve against the vehicle's outer Force Field (MP), then its **single highest primary Hull Plating DR** (redundant physical hull plates do not stack on the same chassis, though a **Metaphysical Psionic Ward Lattice** adds cross-domain diminishing-returns DR \+ceil\[Ward\_DR / 5\] against metaphysical/psionic strikes), deducting net damage from pre-calculated **Chassis SP**. If a Crew Compartment breach or spalling shockwave reaches embarked personnel inside, each crew member mitigates that internal trauma using their own personal **LAW-03** stacked armor DR and STA Base Toughness.  
+* **Vehicular Defense (CR), Helm Transposition, Jinking & Initiative (LAW-06, LAW-44, LAW-48 & Q-241):**  
+  * **Active Piloted / Automata Vehicular Defense (CR):** **Vehicular Defense (CR) \= 10 \+ Operator AGI (or INT Console Base) \+ Vehicle Size Combat Mod \+ Frame Handling Mod \+ Neural/Shield Bonus** (**Defender wins all opposed combat ties** per **LAW-06**—attackers must strictly exceed Vehicular Defense CR). Under **LAW-44**, capital/bridge helmsmen steering via fly-by-wire tactical consoles on Gargantuan+ vessels may substitute **INT (Transposed Console Base)** for AGI (AGI governs manual sticks, saddles, and neural pods). Parked, powered-down, or unpiloted vehicles present **Static Defense CR 5 \+ Vehicle Size Combat Mod** (minimum CR 1).  
+  * **Evasive Jinking Reaction (LAW-48) & Handling Initiative:** Once per round when targeted, a pilot with Piloting Rank 1+ may spend their **Reaction** to roll 2d10 \+ Piloting \+ AGI (or INT) \+ Frame Handling Mod \+ Size Combat Mod as temporary Defense CR against that attack at the cost of **\-50% Tactical Speed** on their next turn. Piloted vehicles act on **2d10 \+ Pilot AGI \+ Alertness \+ Frame Handling Mod** (+2 with Trans-Neural Link; independent Automata roll 2d10 \+ Automata AGI \+ Alertness \+ PR).
+
+## **Step 6: Economic Finalization, Shipyard Labor Pools & Hull Repair (LAW-08, LAW-12, LAW-56 & Q-225)**
+
+Sum the Total Build CR (or apply Highest-Complexity / Differential VFT pricing where specified in [99.Tech.Mecha.ComponentsAndWeapons](https://docs.google.com/document/d/1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY/edit) Q-296) across Base Chassis CR, Tech Level modifier (-5 CR down-tier to \+10 CR TL 5), Frame Complexity, and installed upgrade CR deltas, then resolve acquisition, construction, and sustainment under [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) (Q-252) and [2.00.CraftingAndValuation](https://docs.google.com/document/d/17dcfU-XlDvwObMmSB5K3NIOFsqFt5Q7M4BFGyIhUDKk/edit) (Q-225):
+
+* **Base-5 EUFT Credit Valuation & Skill-Stage Complexity Tiers (LAW-08 & LAW-56 / RIP-098):** Decompose Final Build CR into **Base\_5\_CR \= floor(CR / 5\) x 5** (Base\_5\_Value \= 10 x 4^\[Base\_5\_CR / 5\]), then multiply by the exact **Linear Micro-Modifier** (+0 CR \= x1.00, \+1 CR \= x1.30, \+2 CR \= x1.75, \+3 CR \= x2.30, \+4 CR \= x3.00, \-1 CR Flaw \= x0.75; never use fractional exponents). Complexity Stages align to [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) via nominal roll **9 (Base\_5\_CR \= 9 \+ Stage Entry Rank)**: CR 5 Untrained (40 Cr), CR 10 Novice (160 Cr), CR 15 Trained (640 Cr), CR 20 Expert (2,560 Cr), CR 25 Master (10,240 Cr), CR 30 Grand Master (40,960 Cr), CR 35 Pinnacle (163,840 Cr), CR 40 Legendary (655,360 Cr), CR 45 Mythic (2,621,440 Cr), CR 50 Transcendent (10,485,760 Cr), and **CR 60 Sovereign Playable Ceiling (167,772,160 Cr)** (CR 80 Plot-Scale \= 42,949,672,960 Cr).  
+* **Wealth Score (WS), Non-Pooling Rule & WS 60 Playable Cap (Rule 12):** Playable Operator WS caps at **WS 60**. If Final Mecha CR is at or below an Operator's WS, requisition/acquisition requires **0 liquid Credits**; if Final Mecha CR exceeds WS, **Liquidity Gap (Credits) \= Value(Mecha CR) \- Value(Operator WS)**. Squads **may pool liquid Credits, salvage, and trade profits** toward a shared ship or walker, but **may never add or combine Wealth Scores** across players.  
+* **Material Feedstock, Scavenged Scrap & 2% Fleet Upkeep:** Pristine manufacturing materials cost **50%** of Final Credit Value (legal resale \= 50%; black-market fence \= 20%–25%). Unrefined **Scavenged Scrap** retains **10%** value, requiring **5x Final Credit Value** in raw salvaged mass to satisfy the 50% feedstock floor. Routine consumables, lubricants, dock calibration, and reactor maintenance average **2% of Total Credit Value** per operating cycle/year.  
+* **Productivity Engine & Minimum Shipyard Labor Pools (Q-225):** **Target PP \= Final Credit Value**; **Daily PP \= (2d10 Craft Check Result \- 10\) x Tool Tier Multiplier x Crew Size** (Tier 0 Improvised x1, Tier 1 Basic Shop x10, Tier 2 Advanced Bay x50, Tier 3 Industrial Line x200, Tier 4 Nanoforge / Bio-Cultivation Vat x1,000, Tier 5 Genesis Loom x5,000). Constructing **Huge through Colossal** hulls on Tier 3 (x200) lines requires a **minimum 10-worker industrial crew**, and **Enormous+** starships or Tier 5 (x5,000) looms require a **minimum 100-specialist shipyard pool**; a solitary engineer operating Tier 3 or Tier 5 infrastructure without the required crew caps progress at **Vocation Skill Rank x 100 PP/day**.  
+* **Hull Thresholds (50% / 0 SP / \-50% Max SP) & LAW-12 Structural Repair:** At **50% Max SP** (or on an unshielded Critical Hit), roll 2d10 on the Vehicular System Failure Table in [99.Tech.Mecha.ComponentsAndWeapons](https://docs.google.com/document/d/1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY/edit); at **0 SP**, the vehicle is **Disabled / Wrecked** (power, weapons, and propulsion offline, remaining salvageable until driven to **\-50% Maximum SP**, which inflicts **Catastrophic Total Hull Destruction**). Permanent mechanical SP restoration requires **Trained (Rank 6+) Vocation (Engineer / Armorer)** (CR \= 15 \+ SP Damage under combat/field siege conditions; Vocation \[Mechanic\] performs temporary jury-rigged field patches), whereas living [1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit), [1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit), and [1.03.Thorn](https://docs.google.com/document/d/1CaJaP_0L8HNRvSWTyoVGtKrSMdTg27yds1XOFDTbJ-A/edit) biotech hulls are treated via standalone **Medicine**, **Vocation (Doctor)**, or **Knowledge (Science — Xenobiology)** (**LAW-12**).
+
+# **VI. Composable HI-FI CHROMA Vehicular Visual Synthesis (LAW-42 & LAW-55)**
+
+All visual rendering for Mecha, ground vehicles, submersibles, walkers, and starships delegates Layer-3 camera, form-template, lighting, and negative-prompt execution exclusively to [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03), capped strictly at **4k maximum resolution** (**LAW-42 & LAW-55**):
+
+* **Layer 1 — Agnostic Chassis & Hardpoint Geometry (\[CONTENT PROMPT\]):** Specify exact Step 1 Size & dual-unit hull envelope (6–8 ft / 1.8–2.4 m Medium Power Armor up to 256–512 ft / 78–156 m Titanic battlecruiser), Step 2 Frame silhouette (Reverse-Joint Walker, Winged Interceptor, Armored Platform), visible **LAW-57** Class B hardpoints (dorsal 4-Mount Heavy Railgun, chin 1-Mount Rotary Minigun, external CASE blowout panels, landing/gantry struts), and surface material wear.  
+* **Layer 2 — Polity Engineering Overlay (\[GUIDANCE PROMPT\] & \[ATMOSPHERE\]):** Apply one of the 13 Section III polity overlays—such as [1.04.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) seamless matte-white hexagonal nanocarbon with cyan Mesh telemetry, [1.04.Impyrium.Radiant](https://docs.google.com/document/d/1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M/edit) fluted ivory-gold Psycholith harmonic ribs, [1.04.MekanCollective](https://docs.google.com/document/d/1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA/edit) void black polyhedral Polymatter facets with levitating sub-assemblies, or [1.04.Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) torch-welded salvage plating and hazard striping—without embedding retired rendering tags or resolution strings above 4k.

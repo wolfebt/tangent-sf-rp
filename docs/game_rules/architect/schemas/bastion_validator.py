@@ -25,7 +25,9 @@ import sys
 from typing import Any, Dict, List, Optional, Tuple
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_SCHEMAS_PATH = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "assets", "schemas.json"))
+_VENDORED_SCHEMA = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "src", "schemas", "bastionSchemasV6.json"))
+_SKILL_SCHEMA = os.path.normpath(os.path.join(SCRIPT_DIR, "..", ".agents", "skills", "bastion-arbiter", "assets", "schemas.json"))
+DEFAULT_SCHEMAS_PATH = _VENDORED_SCHEMA if os.path.exists(_VENDORED_SCHEMA) else _SKILL_SCHEMA
 
 PROHIBITED_PATTERNS: List[Tuple[str, re.Pattern]] = [
     ("Rule 1 (1d20/d20/2d20)", re.compile(r"\b(?:1d20|2d20|d20)\b", re.I)),
@@ -67,6 +69,8 @@ REQUIRED_HUB_HEADERS = [
 ]
 
 LINEAR_MICRO_MODS: Dict[int, float] = {
+    -5: 0.25,
+    -2: 0.575,
     -1: 0.75,
     0: 1.00,
     1: 1.30,
@@ -112,7 +116,7 @@ def calculate_euft_value(cr: int, has_flaw: bool = False, wealth_score: Optional
         mult = LINEAR_MICRO_MODS[offset]
 
     base_val = 10 * (4 ** (base_cr // 5))
-    exact_val = round(base_val * mult)
+    exact_val = max(8, round(base_val * mult)) if (cr == 0 and offset == -1) else round(base_val * mult)
     pristine_50 = exact_val * 0.5
     pristine_out = int(pristine_50) if pristine_50.is_integer() else round(pristine_50, 2)
     scrap_10 = exact_val * 0.1
@@ -277,6 +281,7 @@ def validate_operator_math(data: Dict[str, Any], label: str) -> List[str]:
         + cp.get("customization_cp_spent", 0)
         - cp.get("personal_hindrance_cp_gained", 0)
         - cp.get("species_disadvantage_cp_refund", 0)
+        - cp.get("tl_ml_choice_bank_cp", 0)
     )
     budget_target = cp.get("total_cp_budget", 150) + ap_earned
     if expected_total != budget_target:
@@ -768,6 +773,178 @@ def audit_json_file(filepath: str, schemas_path: str = DEFAULT_SCHEMAS_PATH, for
     return findings
 
 
+STAGING_PROSE_SCANNERS: List[Tuple[str, re.Pattern]] = [
+    ("Legacy Dice (d20)", re.compile(r"\b(?:1d20|2d20|d20)\b", re.I)),
+    ("Legacy Difficulty Class (DC)", re.compile(r"\b(?:Difficulty Class|DCs?)\b")),
+    ("Legacy Build Points (BP)", re.compile(r"\bBuild Points?\b|\b\d+[- ]BP\b")),
+    ("Legacy Dexterity Attribute", re.compile(r"(?<!main-hand )\bDexterity\b")),
+    ("Legacy Constitution Attribute", re.compile(r"(?<!draconic )(?<!larval )\bConstitution\b")),
+    ("Legacy Action Points", re.compile(r"\bAction Points?\b", re.I)),
+    ("Positive 8k/16k Render Tag", re.compile(r"\b(?:8k|16k)\b", re.I)),
+    ("Retired Visual System (CRISP)", re.compile(r"\bCRISP\b")),
+    ("ASCII-36 Currency ($)", re.compile(r"\$\d")),
+]
+
+STAGING_SCRUBBERS: List[re.Pattern] = [
+    re.compile(r"```.*?```", re.S),
+    re.compile(r"Never\s+(?:use|emit|apply|allow|charge|add|stack|state)[^\n.;|]*", re.I),
+    re.compile(r"\(\s*(?:never|not|replaces(?:\s+legacy)?|zero|no)\s+[^)]+\)", re.I),
+    re.compile(r"(?:zero|no)\s+(?:combat\s+)?action\s+points[^\n.;|]*", re.I),
+    re.compile(r"never\s+denotes\s+(?:combat\s+)?action\s+points[^\n.;|]*", re.I),
+    re.compile(r"retir(?:es|ing|ed)\s+(?:the\s+)?(?:legacy|obsolete)[^\n.;|]*", re.I),
+    re.compile(r"retir(?:es|ing|ed)[^\n.;|]*\b\d+[- ]?(?:CP|BP)\b[^\n.;|]*", re.I),
+    re.compile(r"NEGATIVE\s+PROMPT[^\n]*", re.I),
+    re.compile(r"doll-like,\s*8k,\s*16k[^\n]*", re.I),
+]
+
+
+def _scrub_staging_prose(text: str) -> str:
+    cleaned = str(text or "")
+    for pat in STAGING_SCRUBBERS:
+        cleaned = pat.sub(" ", cleaned)
+    return cleaned
+
+
+def audit_codex_staging_dir(target_dir: str, schemas_path: str = DEFAULT_SCHEMAS_PATH, strict: bool = False) -> Tuple[List[str], Dict[str, int]]:
+    findings: List[str] = []
+    counts = {"md": 0, "json": 0, "tabular": 0}
+
+    summary_path = os.path.join(target_dir, "compile_summary.json")
+    if os.path.isfile(summary_path):
+        counts["json"] += 1
+        try:
+            with open(summary_path, "r", encoding="utf-8-sig") as f:
+                summary = json.load(f)
+            if summary.get("totalDocs", 0) > 1:
+                if summary.get("totalDocs") != 309:
+                    findings.append(f"{summary_path}: Expected 309 active docs, got {summary.get('totalDocs')}")
+                if not summary.get("allTargetsMatched"):
+                    findings.append(f"{summary_path}: Canonical Phase 2 target counts did not all match")
+        except Exception as exc:
+            findings.append(f"{summary_path}: Failed to parse compile_summary.json ({exc})")
+
+    report_path = os.path.join(target_dir, "stage3_audit_report.json")
+    if os.path.isfile(report_path):
+        counts["json"] += 1
+        try:
+            with open(report_path, "r", encoding="utf-8-sig") as f:
+                rep = json.load(f)
+            if rep.get("brokenActiveLinksCount", 0) > 0:
+                findings.append(f"{report_path}: {rep['brokenActiveLinksCount']} broken active Compendium link(s)")
+            if rep.get("duplicateIdsCount", 0) > 0:
+                findings.append(f"{report_path}: {rep['duplicateIdsCount']} duplicate entity/chunk ID(s)")
+        except Exception as exc:
+            findings.append(f"{report_path}: Failed to parse stage3_audit_report.json ({exc})")
+
+    crosslink_path = os.path.join(target_dir, "crosslink_index.json")
+    if os.path.isfile(crosslink_path):
+        counts["json"] += 1
+
+    # Validate Plane A chunks
+    plane_a_path = os.path.join(target_dir, "plane_a_chunks.json")
+    if os.path.isfile(plane_a_path):
+        counts["json"] += 1
+        try:
+            with open(plane_a_path, "r", encoding="utf-8-sig") as f:
+                chunks = json.load(f)
+            seen_ids = set()
+            for idx, chunk in enumerate(chunks):
+                lbl = f"{plane_a_path}[{idx}]"
+                cid = chunk.get("id")
+                if not cid:
+                    findings.append(f"{lbl}: Missing chunk.id")
+                elif cid in seen_ids:
+                    findings.append(f"{lbl}: Duplicate chunk.id {cid!r}")
+                else:
+                    seen_ids.add(cid)
+                for req_k in ("title", "category", "citation", "text", "tags", "status", "visibility", "source_gdoc_id", "queue_id"):
+                    if req_k not in chunk or chunk[req_k] in (None, ""):
+                        findings.append(f"{lbl} ({cid}): Missing required field {req_k!r}")
+                if chunk.get("visibility") not in ("public", "architect"):
+                    findings.append(f"{lbl} ({cid}): Invalid visibility {chunk.get('visibility')!r}")
+                citation = str(chunk.get("citation", ""))
+                if strict and "99.Schema.BastionLinterAndValidator" not in citation and chunk.get("category") != "schemas":
+                    prose = _scrub_staging_prose(chunk.get("text_hydrated") or chunk.get("text") or "")
+                    for pat_label, pat in STAGING_PROSE_SCANNERS:
+                        if pat.search(prose):
+                            findings.append(f"{lbl} ({cid}): {pat_label}")
+        except Exception as exc:
+            findings.append(f"{plane_a_path}: Invalid JSON ({exc})")
+
+    # Validate Plane B datasets
+    datasets_dir = os.path.join(target_dir, "plane_b_datasets")
+    if os.path.isdir(datasets_dir):
+        for fn in sorted(os.listdir(datasets_dir)):
+            if not fn.endswith(".json"):
+                continue
+            counts["json"] += 1
+            ds_key = fn[:-5]
+            fp = os.path.join(datasets_dir, fn)
+            try:
+                with open(fp, "r", encoding="utf-8-sig") as f:
+                    records = json.load(f)
+            except Exception as exc:
+                findings.append(f"{fp}: Invalid JSON ({exc})")
+                continue
+
+            seen_ds_ids = set()
+            for idx, rec in enumerate(records):
+                lbl = f"{fp}[{idx}]"
+                rid = rec.get("id")
+                if not rid:
+                    findings.append(f"{lbl}: Missing entity id")
+                elif rid in seen_ds_ids:
+                    findings.append(f"{lbl}: Duplicate entity id {rid!r}")
+                else:
+                    seen_ds_ids.add(rid)
+
+                comp_meta = rec.get("_compendium") or {}
+                if comp_meta.get("ssot_version") != "6.309":
+                    findings.append(f"{lbl} ({rid}): Expected _compendium.ssot_version == '6.309', got {comp_meta.get('ssot_version')!r}")
+
+                if isinstance(rec.get("cp"), (int, float)):
+                    costs = rec.get("costs") or {}
+                    if costs.get("cp") != rec["cp"] or costs.get("bp") != rec["cp"]:
+                        findings.append(f"{lbl} ({rid}): Dual-key costs.cp / costs.bp mismatch against cp={rec['cp']}")
+
+                if ds_key == "archetypes":
+                    if rec.get("cp") != 80 or rec.get("is_optional_guidance") is not True:
+                        findings.append(f"{lbl} ({rid}): Archetype must carry cp=80 and is_optional_guidance=true")
+                elif ds_key in ("factions", "origins", "occupations"):
+                    if rec.get("free_skill_ranks") != 20 or rec.get("free_background_traits") != 2 or rec.get("recommended_feature_discount_cp") != 1:
+                        findings.append(f"{lbl} ({rid}): LAW-04 pillar grants mismatch (20 SP / 2 traits / -1 CP)")
+                elif ds_key == "invocations":
+                    if rec.get("karma_cost") != 0 or rec.get("overchannel_burn_per_essence") != 2:
+                        findings.append(f"{lbl} ({rid}): LAW-20/54 Invocation must carry karma_cost=0 and overchannel_burn_per_essence=2")
+                elif ds_key == "world":
+                    twp = str(rec.get("twp", ""))
+                    if rec.get("uwp") != twp or len(twp.split(":")) != 9:
+                        findings.append(f"{lbl} ({rid}): Invalid 9-digit TWP / UWP mirror ({twp!r})")
+                    law_lvl = rec.get("law_level")
+                    if isinstance(law_lvl, (int, float)) and not (0 <= law_lvl <= 15):
+                        findings.append(f"{lbl} ({rid}): TWP Law Level {law_lvl} out of range 0..15")
+
+                cr_val = rec.get("craft_cr") if isinstance(rec.get("craft_cr"), int) else rec.get("cr")
+                cred_val = rec.get("credit_value")
+                if isinstance(cr_val, int) and isinstance(cred_val, (int, float)):
+                    euft = calculate_euft_value(cr_val)
+                    if abs(cred_val - euft["credit_value"]) > 0.5:
+                        findings.append(f"{lbl} ({rid}): EUFT mismatch for CR {cr_val}: {cred_val} != {euft['credit_value']}")
+
+                if strict:
+                    prose = _scrub_staging_prose(
+                        " ".join(
+                            str(rec.get(k) or "")
+                            for k in ("name", "description_hydrated", "description", "effect", "summary", "overview", "core_tenet")
+                        )
+                    )
+                    for pat_label, pat in STAGING_PROSE_SCANNERS:
+                        if pat.search(prose):
+                            findings.append(f"{lbl} ({rid}): {pat_label}")
+
+    return findings, counts
+
+
 def _parse_number(val: str) -> Optional[float]:
     cleaned = re.sub(r"[,_\s$]|Cr(?:edits?)?\b", "", str(val or ""), flags=re.I).strip()
     if not cleaned:
@@ -829,6 +1006,7 @@ def main() -> int:
     parser.add_argument("target", nargs="?", default=".", help="File or directory to audit (.md, .json, .tsv, .csv)")
     parser.add_argument("--schemas", default=DEFAULT_SCHEMAS_PATH, help="Path to schemas.json")
     parser.add_argument("--schema", default=None, help="Explicit schema name for JSON validation")
+    parser.add_argument("--strict", action="store_true", help="Enable strict SSOT v6.309 prose & invariant checks on staged Codex payloads")
     parser.add_argument("--ssot", action="store_true", help="Enforce Two-Tier /game_rules Hub & Leaf structural checks on .md files")
     parser.add_argument("--calc-euft", type=int, default=None, metavar="CR", help="Calculate canonical EUFT valuation for a Crafting CR")
     parser.add_argument("--flaw", action="store_true", help="Apply -1 CR Flaw (x0.75) to --calc-euft")
@@ -879,6 +1057,15 @@ def main() -> int:
 
     if os.path.isfile(target):
         _process_file(target)
+    elif os.path.isdir(target) and (
+        os.path.isfile(os.path.join(target, "plane_a_chunks.json"))
+        or os.path.isdir(os.path.join(target, "plane_b_datasets"))
+    ):
+        staging_findings, staging_counts = audit_codex_staging_dir(target, schemas_path=args.schemas, strict=args.strict)
+        all_findings.extend(staging_findings)
+        counts["md"] += staging_counts["md"]
+        counts["json"] += staging_counts["json"]
+        counts["tabular"] += staging_counts["tabular"]
     elif os.path.isdir(target):
         for root, _, files in sorted(os.walk(target)):
             for fn in sorted(files):

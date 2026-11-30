@@ -7,14 +7,14 @@ isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 186
+order: 187
 perspective: "operator"
 entry_type: "Skill Category"
 tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","skills","1.07.mental.core","mechanics"]
-updatedAt: "2026-11-04T09:33:29.561Z"
+updatedAt: "2026-11-30T18:37:20.505Z"
 costs:
   bp: 0
   credits: 0
@@ -37,65 +37,82 @@ sockets:
   allocated: []
 ---
 
-# **1.07.02 MENTAL SKILLS (CORE)**
+# **1.07.Mental.Core — Core Mental Skills Compendium (Alertness & Academics)**
 
-## **CORE MENTAL SKILLS SUMMARY MATRIX**
+* **Compendium Classification:** Queue Item **Q-195** (`[SKILL DIRECTORY MODULE — CLEAN EDITION]`) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes)  
+* **Parent Chapter Hub:** [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (Q-186)  
+* **Canonical Mechanical Authority:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) (Q-009), and Source A ([1.07.Mental.Core.md](https://drive.google.com/file/d/1Zn8wnAHLISW1TEXVNl1Nx-xvPJtIskMK/view))  
+* **Codex Source Authority:** Source B ([Codex 1.07 SKILLS](https://docs.google.com/document/d/1mjixv5rlRqd68R0LWOG806G_b3kWx-ofhkxDNhk-ZCE/edit) — II. MENTAL SKILLS: Core Mental Skills — Alertness & Academics)  
+* **Master Queue & Errata Reference:** [00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit) (Q-195, shifted \+2 from baseline Q-193) and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
+* **Focus Statement:** Complete unabridged definitions, single-attribute governing Ability Scores (LAW-44), Wisdom (WIS)-based Default Perception Track formulas with point-for-point Intellect (INT) bonus/penalty ([1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit)), environmental visibility and range modifiers, six-domain perceptual and analytical boundaries, LAW-45 successive mid-round sensory sweeps and console monitoring, LAW-16 Passive and Active scholarly Skill Synergy, Extended and Meticulous/Rushed archive research scaling ([1.07.Mechanics.TimeAndFocus](https://docs.google.com/document/d/1roCsGGlpQGo-Czpxv8SzjRZ_WXnmuQdF8Kut58QU3nM/edit)), and all 20 canonical Specialties across the two universal Core Mental Skills (**Alertness** and **Academics**) in **Tangent SF RP**.  
+* **Mechanical Governance (LAW-26):** All core 2d10 \+ Skill Rank \+ Governing Attribute Modifier \+ Situational Modifiers vs. CR checks (LAW-06: (2 \+ N)d10 keep-2 Advantage/Disadvantage, Defender Wins All Opposed Combat Ties, flat \-10 Fumble), universal straight 1 CP \= 1 Base Skill Rank pricing across Operators and all 83 Species with zero heritage package discount (LAW-05 & LAW-33: Ranks 0–20, Creation Cap Rank 11, built atop the 60 SP \+ 6 Free Background Traits \+ Dual-Access \-1 CP Recommended Features sociological baseline in LAW-04 and 1 AP \= 1 CP advancement in LAW-24), [1.07.Mechanics.Specialization](https://docs.google.com/document/d/17eBeZumKO-iLADA-ULiT74NWRQMXr96pq2kdTDK1afM/edit) eligibility at Base Skill Rank 6+ (1 CP / 1 SP / 1 AP \= \+1 Specialization Rank 1–10, or \+3 immediate Specialization Ranks via the 3 CP Standard / 2 CP Recommended *Skill Specialization* Feature in [1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit) per RIP-082), single-attribute skill governance and the WIS-based Perception Track (LAW-44), and the 7-action successive skill and combat action line with commitment-based movement (LAW-45) are governed by [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit), [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit), and [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit).
 
-| Skill Name | Governing Attribute | Core Task CRs | Canonical Specialties |
-| :--- | :--- | :--- | :---: |
-| **Alertness** | Perception (`INT + WIS`) | Spot/Listen (Opposed by `Stealth`), Search (`CR 10–30`) | 10 Specialties |
-| **Academics** | Intellect (`INT`) | Library/Database Research (`CR 15+`) | 10 Specialties |
+# **Part I — Alignment & Summary Matrix (Core Mental Skills & Perceptual Domain Matrix)**
 
----
+## **Section 1\. Core Mental Skills Summary Matrix**
 
-# **MENTAL SKILLS**
+| Skill Name | Governing Attribute (LAW-44) | Core Task Challenge Ratings (CR), Perception Formulas & Opposed Rules | Key Trait, Feature & Synergy Hooks | Canonical Specialties |
+| :---- | :---- | :---- | :---- | :---: |
+| **Alertness** | **Wisdom (WIS)** *(gains point-for-point INT Bonus/Penalty on the Default Perception Track per LAW-44)* | **Active Default Perception:** 2d10 \+ WIS \+ Alertness Rank \+ INT Mod \+ Mods; **Passive Default Perception CR:** 10 \+ WIS \+ Alertness Rank \+ INT Mod \+ Static Mods; Spot / Listen (opposed by [1.07.Physical](https://docs.google.com/document/d/13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc/edit) Stealth, [1.07.Social.Expression](https://docs.google.com/document/d/1mJbUSNe8oIMs5VHG1IuysXGxhK5ZZ7vZscQLBM370bo/edit) Disguise, or Legerdemain); Search (CR 10 easy to CR 30 microscopic detail); Range (-1 / 10 ft) & Dim Light (-2 to \-5) | *Perceptive* ([1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit): \+2 Alertness, \+1 Insight), *Advanced Sense* ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit): Take 10 while climbing/sprinting/fighting/piloting per LAW-28), [1.06.Scout](https://docs.google.com/document/d/1D3d0IjOz8SduDic1ao-CZfl0FXLKz1lkIfsGWPOTmDI/edit) *Keen Observation* & [1.06.Soldier](https://docs.google.com/document/d/1sHGQoQ7t12C7eRioDY9SbXmxmHhjV5wm7YpWr0ZPxqY/edit) *Observant* (Take 10\) / *Attention to Detail* (+2); Focused Task (-5); LAW-45 coupled active sweeps (+0 / \-5 / \-10 to \-30) | 10 Specialties |
+| **Academics** | **Intellect (INT)** *(WIS Transposed Base in* [1.07.Mechanics.TimeAndFocus](https://docs.google.com/document/d/1roCsGGlpQGo-Czpxv8SzjRZ_WXnmuQdF8Kut58QU3nM/edit)) | Library / Planetary Database Research (CR 10 public record, CR 15 obscure cross-indexed entry, CR 20–25 fragmented/censored scholarship, CR 30+ lost pre-collapse archive), Source Verification, General Education & Philosophical Inquiry (LAW-43) | *Educated* ([1.08.SkillFeatures](https://docs.google.com/document/d/10z8d-5oDhSyhKaf8zKKaCTtbjuVczBt9ibAGr0u-FdM/edit): \+2 Academics, \+1 all Knowledge Skills), *Researcher* ([1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit): \+2 Academics & Scholarly Archiving), *Logical* (+2 Reason & Take 10); LAW-16 Passive (+2 at 5–9, \+4 at 10+) & Active (CR 10, \+1 per \+5) Synergy; Q-191 Study Aids & Q-193 4-Step Meticulous (+2/+4/+6/+8) | 10 Specialties |
 
-These skills utilize the character's mind, education, and sensory acuity.
+## **Section 2\. Six-Domain Sensory, Perceptual & Analytical Boundary Matrix (LAW-43 & LAW-44)**
 
-  
+| Operational Question at the Table | Perceptual / Analytical Mode | Governing Canonical Skill & Formula (LAW-44) | Canonical Module Location |
+| :---- | :---- | :---- | :---- |
+| *"Do I spot the camouflaged sniper, hear the vent grate shift, notice the pickpocket, or catch a passive console blip?"* | **Default Perception (Environmental)** | **Alertness** — Single-Stat Base: **WIS**; Active: 2d10 \+ WIS \+ Alertness \+ INT Mod; Passive CR: 10 \+ WIS \+ Alertness \+ INT Mod | [1.07.Mental.Core](https://docs.google.com/document/d/1F9LzwzE3o2NZQdcicAAVj3XeRMWFsklQN1LJ8cH52Vk/edit) (Q-195, This Document) & [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) (Q-009) |
+| *"Is the station administrator lying, hiding hostility, or speaking under blackmail duress?"* | **Social Perception (Interpersonal)** | **Insight** — Single-Stat Base: **WIS**; Active: 2d10 \+ WIS \+ Insight \+ INT Mod; Passive CR: 10 \+ WIS \+ Insight \+ INT Mod | [1.07.Social.Manipulation](https://docs.google.com/document/d/1SFFQ7RpAnRG06xeQoKpzYScmyFn2D3EWvKHDSvFCOAM/edit) (Q-204) |
+| *"Do I resolve a stealth hull's thermal signature on deep-space telemetry or detect a hidden micro-transmitter?"* | **Tech Perception (Instrument / Sensor)** | **Knowledge (Technology)** — Single-Stat Base: **INT** (2d10 \+ INT \+ Rank on general diagnostics/theory); Tech Perception Track: 2d10 \+ WIS \+ Rank \+ INT Mod (Passive CR: 10 \+ WIS \+ Rank \+ INT Mod) | [1.07.Mental.Knowledge.N\_T](https://docs.google.com/document/d/1AmOuk-CL7Qr8MNy0nv7e_E1DX7Qf4PY7RQbPipmlbEE/edit) (Q-197) |
+| *"Do I sense an active psionic mind-probe, dimensional rift resonance, or cloaked metaphysical aura?"* | **Meta Perception (Awakened Resonance)** | **Attune** — Single-Stat Base: **WIS** (requires *Awakened*); Active: 2d10 \+ WIS \+ Attune (0 INT Mod); Passive CR: 10 \+ WIS \+ Attune (0 INT Mod) | [1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit) (Q-206) |
+| *"What caliber weapon caused this blast pattern, and how did the intruder bypass the vault?"* | **Forensic & Deductive Analysis** | **Knowledge (Investigation)** — Single-Stat Base: **INT** (2d10 \+ INT \+ Investigation Rank) | [1.07.Mental.Knowledge](https://docs.google.com/document/d/1QJ3jGkq1fieYPAjzCAPZdXz16Bt3obI_i6d8htrQzbA/edit) (Q-196) |
+| *"Can I locate an obscure historical treaty, verify a cited study, or synthesize cross-disciplinary papers?"* | **Scholarly Research & Synthesis** | **Academics** — Single-Stat Base: **INT** (2d10 \+ INT \+ Academics Rank; distinct from salaried *Vocation \[Archivist / Researcher\]* in Q-199 / Q-201) | [1.07.Mental.Core](https://docs.google.com/document/d/1F9LzwzE3o2NZQdcicAAVj3XeRMWFsklQN1LJ8cH52Vk/edit) (Q-195, This Document) |
 
-## **ALERTNESS**
+# **Part II — Complete Unabridged Core Mental Skill Profiles, Mechanics & 20 Specialties**
 
-  - **Ability:** Perception (Intellect + Wisdom)
-  - **Description:** Alertness is the skill of being aware of one's surroundings and noticing changes or potential threats in the environment. It reflects a character's ability to pay attention to details and react quickly to unexpected situations. Alertness is used whenever a character needs to be aware of their surroundings, whether it's to avoid danger or to gather information. This can include things like noticing a hidden door, detecting a trap, or identifying a potential ambush.
-  - **Mechanics:**
+These skills utilize the character's mind, education, and sensory acuity. Unlike the twenty specialized **Knowledge** disciplines ([1.07.Mental.Knowledge](https://docs.google.com/document/d/1QJ3jGkq1fieYPAjzCAPZdXz16Bt3obI_i6d8htrQzbA/edit) Q-196 and [1.07.Mental.Knowledge.N\_T](https://docs.google.com/document/d/1AmOuk-CL7Qr8MNy0nv7e_E1DX7Qf4PY7RQbPipmlbEE/edit) Q-197) and twenty-seven salaried **Vocation** trades ([1.07.Mental.Vocation](https://docs.google.com/document/d/1gLrQDkVme84NiMA8QZD7SjrX_f-8aqVDjuWF8G3Cl-w/edit) Q-198 through [1.07.Mental.Vocation.H\_W](https://docs.google.com/document/d/1VJZfM92s37JIQms4YObEwKs0FQZ8B2ogPHIVxNUkJGY/edit) Q-201), **Alertness** and **Academics** serve as the two universal Core Mental foundations applicable across every mission environment (LAW-43).
 
-- *Spot/Listen:* Opposed by Stealth.
-  - *Search:* CR 10 (easy) to CR 30 (microscopic detail).
+## **1\. Alertness**
 
-- **Specialties:** 
-      
-      - **Visual Spotting:** Identifying hidden snipers, optical glints, camouflaged personnel, and concealed traps.
-      - **Auditory Listening:** Eavesdropping through bulkheads, picking out hushed footsteps, and identifying weapon charging hums.
-      - **Ambush Detection:** Sensing structural irregularities, kill-zone geometry, and unnatural environmental stillness.
-      - **Concealed Object Search:** Uncovering secret compartments, hidden weapon holsters, false deckplates, and covert bugs.
-      - **Scent & Pheromone Recognition:** Identifying chemical signatures, ozone leaks, and tracking alien scents.
-      - **Sensor Feed Monitoring:** Catching blips, radar ghosting, and telemetry spikes on passive scanner consoles.
-      - **Danger Sense & Intuition:** Reading subtle atmospheric pressure changes and gut feelings before violence erupts.
-      - **Counter-Surveillance Alertness:** Noticing when you are being tailed, scanned, or watched from high vantage points.
-      - **Micro-Detail Inspection:** Spotting minute hairline fractures in bulkheads, micro-cameras, and hairline tripwires.
-      - **Motion Tracking:** Tracking high-speed peripheral movement across low-light and visual-clutter environments.
+* **Governing Ability:** **Wisdom (WIS)** (single governing skill attribute per **LAW-44**; on the Persona Folio's Default Perception Track in [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit), **Alertness** checks and Passive thresholds also gain a point-for-point Bonus or Penalty from **Intellect \[INT\]**)  
+* **Description:** Alertness is the skill of being aware of one's surroundings and noticing changes or potential threats in the environment. It reflects a character's ability to pay attention to details and react quickly to unexpected situations. Alertness is used whenever a character needs to be aware of their surroundings, whether it's to avoid danger or to gather information. This can include things like noticing a hidden door, detecting a trap, or identifying a potential ambush. Across science-fantasy operations, it governs immediate sensory acuity across visual, auditory, olfactory, and passive instrument channels—whether avoiding combat surprise, spotting a concealed bulkhead seam, detecting a hairline tripwire, noticing a pickpocket's hand, or catching an anomalous sensor blip before danger strikes.  
+* **Core Mechanics, Benchmark CRs & Perception Track Integration:**  
+  * **Spot / Listen (Active vs. Passive Default Perception — LAW-44):** Opposed directly by an adversary's [1.07.Physical](https://docs.google.com/document/d/13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc/edit) **Stealth** check (*Hide / Move Silently*), or by [1.07.Social.Expression](https://docs.google.com/document/d/1mJbUSNe8oIMs5VHG1IuysXGxhK5ZZ7vZscQLBM370bo/edit) **Disguise** or **Legerdemain** where applicable. Under non-distracted patrol or watch conditions, compare the observer's action-free **Passive Default Perception CR** (**10 \+ WIS \+ Alertness Rank \+ INT Bonus/Penalty \+ Static Feature/Sensor Modifiers**) against the infiltrator's check result; when actively sweeping a sector, roll **2d10 \+ WIS \+ Alertness Rank \+ INT Bonus/Penalty \+ Situational Modifiers**.  
+  * **Search:** **CR 10** (easy—locating an obvious latch or hasty concealment) to **CR 20** (well-crafted secret compartment or hidden weapon holster) up to **CR 30** (microscopic detail—spotting minute hairline bulkhead fractures, micro-cameras, or monofilament tripwires).  
+  * **Environmental Range, Lighting & Sensory Modifiers (**[1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit)): Standard sensory checks suffer **\-1 per 10 feet** of distance (or per sensor range increment on passive console feeds) and **\-2 to \-5 in Dim Light**, fog, smoke, or heavy visual clutter; visual **Alertness** checks **automatically fail in Total Darkness** unless the observer possesses specialized darkvision, thermal/low-light optics, radar, echolocation, or non-visual olfactory/acoustic senses (such as Specialty \#5 *Scent & Pheromone Recognition* or \#2 *Auditory Listening*).  
+  * **Taking 10 Under Stress, Traits, Features & Distraction (LAW-28):** The **Advanced Sense** Special Feature ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit), innate to species such as [1.03.Asi.Ferren](https://docs.google.com/document/d/13C-gOMKLHXJ3TNMcxlvmQ3Sah71nzIzed4SWCfnmP1U/edit)) allows an Operator to **Take 10 on Alertness** even while simultaneously climbing, sprinting, fighting, or piloting (LAW-28). Likewise, the [1.06.Scout](https://docs.google.com/document/d/1D3d0IjOz8SduDic1ao-CZfl0FXLKz1lkIfsGWPOTmDI/edit) **Keen Observation** trait and [1.06.Soldier](https://docs.google.com/document/d/1sHGQoQ7t12C7eRioDY9SbXmxmHhjV5wm7YpWr0ZPxqY/edit) **Observant** trait allow Taking 10 on **Alertness** in tense field zones or guard watches, [1.06.Soldier](https://docs.google.com/document/d/1sHGQoQ7t12C7eRioDY9SbXmxmHhjV5wm7YpWr0ZPxqY/edit) **Attention to Detail** grants **\+2 to Alertness**, and the [1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit) **Perceptive** Feature grants **\+2 to Alertness** and **\+1 to Insight** (stacking under standard single-Feature-modifier rules in [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit)), whereas locking into a [1.07.Mechanics.TimeAndFocus](https://docs.google.com/document/d/1roCsGGlpQGo-Czpxv8SzjRZ_WXnmuQdF8Kut58QU3nM/edit) **Focused Task** (+2 to the primary task) imposes **\-5 on Alertness** against outside approaches.  
+  * **Coupled Mid-Round Sensory Sweeps & Console Monitoring (LAW-45):** While Passive Default Perception operates continuously at **0 action cost**, executing an **active mid-round Alertness sweep** or **\#6 Sensor Feed Monitoring** check during or after combat attacks, [1.07.Physical](https://docs.google.com/document/d/13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc/edit) **Piloting** helm maneuvers, or **Athletics**/**Acrobatics** split-round movement follows the **LAW-45** successive action line: **1st action at \+0** and **2nd action at \-5** are available universally (Effective Rank 0+), while **3rd (-10 at Rank 10+)**, **4th (-15 at Rank 15+)**, **5th (-20 at Rank 20+)**, **6th (-25 at Rank 25+)**, and **7th Max (-30 at Rank 30\)** require **every coupled skill used in the round** to meet the Effective Rank gate (Base \+ Specialization). Deep technical waveform decryption or active sensor lock-breaking routes to Tech Perception (**WIS \+ Knowledge \[Technology\] Rank \+ INT Mod**) in [1.07.Mental.Knowledge.N\_T](https://docs.google.com/document/d/1AmOuk-CL7Qr8MNy0nv7e_E1DX7Qf4PY7RQbPipmlbEE/edit) (Q-197).  
+* **Canonical Specialties (10):**  
+  1. **Visual Spotting:** Identifying hidden snipers, optical glints, camouflaged personnel, and concealed traps.  
+  2. **Auditory Listening:** Eavesdropping through bulkheads, picking out hushed footsteps, and identifying weapon charging hums.  
+  3. **Ambush Detection:** Sensing structural irregularities, kill-zone geometry, and unnatural environmental stillness.  
+  4. **Concealed Object Search:** Uncovering secret compartments, hidden weapon holsters, false deckplates, and covert bugs.  
+  5. **Scent & Pheromone Recognition:** Identifying chemical signatures, ozone leaks, and tracking alien scents.  
+  6. **Sensor Feed Monitoring:** Catching blips, radar ghosting, and telemetry spikes on passive scanner consoles.  
+  7. **Danger Sense & Intuition:** Reading subtle atmospheric pressure changes and gut feelings before violence erupts.  
+  8. **Counter-Surveillance Alertness:** Noticing when you are being tailed, scanned, or watched from high vantage points.  
+  9. **Micro-Detail Inspection:** Spotting minute hairline fractures in bulkheads, micro-cameras, and hairline tripwires.  
+  10. **Motion Tracking:** Tracking high-speed peripheral movement across low-light and visual-clutter environments.
 
-  
+## **2\. Academics**
 
-## **ACADEMICS**
+* **Governing Ability:** **Intellect (INT)** (single governing skill attribute per **LAW-44**; **Wisdom \[WIS\]** may be authorized by the Architect as a [1.07.Mechanics.TimeAndFocus](https://docs.google.com/document/d/1roCsGGlpQGo-Czpxv8SzjRZ_WXnmuQdF8Kut58QU3nM/edit) Transposed Skill Base for contemplative philosophical or oral-tradition inquiry)  
+* **Description:** Academics is the skill of knowledge acquisition and analysis. It reflects a character's ability to research and understand complex topics. Academics is used whenever a character needs to research a topic, analyze data, or draw conclusions based on evidence. This can include things like researching a new technology, analyzing an artwork or deciphering old texts. Across interstellar institutions, it reflects broad higher education, philosophical inquiry (routing **Philosophy** alongside [1.07.Mental.Knowledge.N\_T](https://docs.google.com/document/d/1AmOuk-CL7Qr8MNy0nv7e_E1DX7Qf4PY7RQbPipmlbEE/edit) **Knowledge \[Religion\]** per LAW-43), bibliographic methodology, and the ability to query planetary or galactic archives, evaluate source credibility, and synthesize findings across unfamiliar fields.  
+* **Core Mechanics, Benchmark CRs, Synergy & Time Scaling:**  
+  * **Archive & Database Research:** **CR 10** (locating standard cataloged public records), **CR 15** (to find obscure or cross-indexed information in a library, university repository, or planetary database), **CR 20–25** (reconstructing fragmented, censored, or multi-lingual scholastic sources), and **CR 30+** (uncovering buried pre-collapse citations across scattered sector archives).  
+  * **Passive & Active Scholarly Synergy (LAW-16):** Under [1.07.Mechanics.SynergyAndAdvantage](https://docs.google.com/document/d/1DBNZ_dwGuDiOqxAHWoUE9uBwqh86MNF0Q4-KQw3F-RQ/edit), **Academics** grants **Passive Skill Synergy** (**\+2 at 5–9 Ranks**; **\+4 at 10+ Ranks**) or **Active Skill Synergy** (rolling against **CR 10** to grant **\+1 per full 5 points above CR 10**) when conducting cross-disciplinary theoretical synthesis alongside specialized **Knowledge** checks, supporting **Reason (INT)** logic/deduction checks, or preparing background dossiers.  
+  * **Instruction, Curricula & Downtime Study Aids (Q-191):** Under [1.07.Mechanics.Learning](https://docs.google.com/document/d/1SwyIvn0Hs_HhRUtWe_MAoVPC6m6CpDp-3gJ7dbMBdDw/edit), high **Academics** proficiency (especially Specialties \#5 *Pedagogy & Instruction* and \#6 *Technical Writing*) governs authoring structured **Study Aids**, designing institutional curricula, and leading Study Groups or Instructor-guided downtime training periods.  
+  * **Extended Archive Projects & Meticulous / Rushed Time Modifiers (Q-193):** Deep archival translations and multi-volume syntheses resolve as Extended Skill Checks or scale via [1.07.Mechanics.TimeAndFocus](https://docs.google.com/document/d/1roCsGGlpQGo-Czpxv8SzjRZ_WXnmuQdF8Kut58QU3nM/edit): **4-Step Meticulous** research grants **\+2 / \+4 / \+6 / \+8** at \+50% / \+100% / \+150% / \+200% base time (increasing to **\+3 per step** at Expert Rank 11–15 or with the [1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit) **Meticulous** Feature, and **\+3 / \+6 / \+9 / \+12** at Master Rank 16–20), whereas **3-Step Rushed** datanet queries incur **\-2 / \-4 / \-8** at \-25% / \-50% / \-75% base time (-3 reduction at Expert, \-4 at Master, halved to **\-1 / \-2 / \-4** at Grand Master Rank 21–25).  
+  * **Skill Features & Strict Vocation / Knowledge Taxonomy Boundaries (LAW-43):** The [1.08.SkillFeatures](https://docs.google.com/document/d/10z8d-5oDhSyhKaf8zKKaCTtbjuVczBt9ibAGr0u-FdM/edit) **Educated** Feature (Academics 5, Any Knowledge 5\) grants **\+2 to Academics** and **\+1 to ALL Knowledge Skills**; **Logical** grants **\+2 to Logic (Reason) checks** and stress-proof **Take 10**; and [1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit) **Researcher** grants **\+2 to Academics** and **Academics (Scholarly Archiving / Research)** checks. Per **LAW-43**, **Academics** governs universal scholarly methodology and theoretical synthesis (0 Starting WS bonus), whereas salaried institutional employment, physical media preservation, and EUFT research contracts belong to **Vocation (Archivist)** ([1.07.Mental.Vocation.A\_C](https://docs.google.com/document/d/1QFkKvXFiokZEcxZjnF4qQuNBrq1IZBHGFH7y2Bzeqb0/edit) Q-199) and **Vocation (Researcher)** ([1.07.Mental.Vocation.H\_W](https://docs.google.com/document/d/1VJZfM92s37JIQms4YObEwKs0FQZ8B2ogPHIVxNUkJGY/edit) Q-201), granting \+1 WS to \+6 WS across Stages 1–6 (LAW-15).  
+* **Canonical Specialties (10):**  
+  1. **Research Methodology:** Efficiently querying galactic libraries, university databases, and scholarly compendiums.  
+  2. **Critical Epistemology:** Evaluating the validity, systemic bias, and objective truth of complex source materials.  
+  3. **Data Synthesis:** Cross-referencing disparate academic fields to extrapolate working theories and hypotheses.  
+  4. **Scholarly Archiving:** Classifying, indexing, and citing academic literature according to galactic standards.  
+  5. **Pedagogy & Instruction:** Formulating structured curricula to teach complex theoretical concepts to novices.  
+  6. **Technical Writing:** Drafting comprehensive peer-reviewed papers, grant proposals, and white papers.  
+  7. **Abstract Logic:** Solving complex mathematical logic gates, philosophical proofs, and systemic dilemmas.  
+  8. **Linguistic Philology:** Tracing the roots, evolution, and semantic mutations of languages across galactic eras.  
+  9. **Comparative Sociology:** Analyzing societal development structures across disparate humanoid and alien cultures.  
+  10. **Scholastic Peer Review:** Detecting fabrication, confirmation bias, and flawed datasets in published scientific reports.
 
-  - **Ability:** Intellect
-  - **Description:** Academics is the skill of knowledge acquisition and analysis. It reflects a character's ability to research and understand complex topics. Academics is used whenever a character needs to research a topic, analyze data, or draw conclusions based on evidence. This can include things like researching a new technology, analyzing an artwork or deciphering old texts. 
-  - **Mechanics:**
-
-- *Research:* CR 15 to find obscure information in a library/database.
-
-- **Specialties:** 
-      
-      - **Research Methodology:** Efficiently querying galactic libraries, university databases, and scholarly compendiums.
-      - **Critical Epistemology:** Evaluating the validity, systemic bias, and objective truth of complex source materials.
-      - **Data Synthesis:** Cross-referencing disparate academic fields to extrapolate working theories and hypotheses.
-      - **Scholarly Archiving:** Classifying, indexing, and citing academic literature according to galactic standards.
-      - **Pedagogy & Instruction:** Formulating structured curricula to teach complex theoretical concepts to novices.
-      - **Technical Writing:** Drafting comprehensive peer-reviewed papers, grant proposals, and white papers.
-      - **Abstract Logic:** Solving complex mathematical logic gates, philosophical proofs, and systemic dilemmas.
-      - **Linguistic Philology:** Tracing the roots, evolution, and semantic mutations of languages across galactic eras.
-      - **Comparative Sociology:** Analyzing societal development structures across disparate humanoid and alien cultures.
-      - **Scholastic Peer Review:** Detecting fabrication, confirmation bias, and flawed datasets in published scientific reports.
 

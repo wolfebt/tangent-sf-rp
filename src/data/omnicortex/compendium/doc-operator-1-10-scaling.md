@@ -7,14 +7,14 @@ isMasterDoc: true
 masterDocId: "doc-operator-1-10-scaling"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 220
+order: 221
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","source-of-truth","1.10 scaling","mechanics"]
-updatedAt: "2026-11-04T09:33:29.359Z"
+updatedAt: "2026-11-30T18:37:20.544Z"
 costs:
   bp: 0
   credits: 0
@@ -38,139 +38,127 @@ sockets:
 ---
 
 # **1.10 SCALING**
-## Overview & Mechanical Authority Block
 
-* **Canonical Archive Path:** `/game_rules/operator/1.10 SCALING.md`
-* **Codex Source Reference:** `/_ _ TANGENT RP CODEX _ _/1.10 SCALING (File ID: 1xbjLAz3kV1rZkY2gKrzpYgzi0jHSG2PUn0VlDRetKwU)`
-* **Mechanical Authority (`/game_rules` Wins):**
-* **Pre-Calculated Vehicle & Mecha SP Rule (Rule 12):** Vehicle and Mecha Structure Points (`SP`) in the size/chassis tables are **already pre-calculated** for their scale. Apply the **Scale Multiplier ONLY to weapon damage dice, movement speed, area of effect, and range**—never multiply vehicle table SP a second time.
-* **Garaging & Hangar Conversion (`1 Mount = 1 Scale Multiplier`):** Garaging a vehicle/mecha requires `1 Mount` per `x1` Scale Multiplier (`Medium x1 = 1 Mount`, `Large x2 = 2 Mounts`, `Huge x5 = 5 Mounts`, `Gargantuan x10 = 10 Mounts / 1 Module`, `Colossal x20 = 20 Mounts / 2 Modules`).
-* **Difficulty Nomenclature:** Uses **Saving Throw Challenge Ratings (`Save CRs`)** across all chassis and invocation rules.
-* **Textual Completeness (`_ _ TANGENT RP CODEX _ _` Wins):** 100% of original lore paragraphs, examples, tables, and rules entries restored verbatim with zero redactions, ellipses, or placeholders.
+* **Compendium Classification:** Queue Item **Q-222** (\[CHAPTER HUB — CLEAN EDITION\]) — Volume I: The Operator's Manual, Chapter 1.10 SCALING (Universal 14-Tier Size, Scaling, UDU Hangar Garaging, Chassis Meta-Tech & Relative Combat Modifier Engine — Concluding Volume I Core Character & Scaling Chapters 1.00–1.10)  
+* **Compendium Root:** [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes \| 232 Canonical Features \| 26 Canonical Hindrance Families)  
+* **Pinned Mechanical & Aesthetic Authorities:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) \| [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03) \| Source A ([rules\_archive/1.10 SCALING.md](https://drive.google.com/file/d/1H4owVlhn1LNVJwxF6_q5s_9CpeDMWvui/view) & [operator/1.10 SCALING.md](https://drive.google.com/file/d/1fNo1w97NIRiTwop3G3FmvcjgJPRW1jlz/view)) \| Source B ([Codex 1.10 SCALING](https://docs.google.com/document/d/1xbjLAz3kV1rZkY2gKrzpYgzi0jHSG2PUn0VlDRetKwU/edit))  
+* **Master Queue & Errata Reference:** [00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit) (Q-222, shifted \+2 from baseline Q-220) and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
+* **Volume I & Volume II Companion Hubs & Modules:** [1.01.Attributes](https://docs.google.com/document/d/1a3Yn21-bvpa1EH6uMJODTaIQ79A6YTkZlfpeE9ZSIFc/edit) (Q-008) \| [1.01.VitalityHealthStructure](https://docs.google.com/document/d/1Lc0Ss-SZLnwu29d23cx89NXtzux5YLjzxdU0ONnRS5Q/edit) (Q-010) \| [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit) (Q-012) \| [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022) \| [1.03.Aulurans.Graa](https://docs.google.com/document/d/1tVWo81e83IVnhH-WW6r6EhhW2KrQbkBtyetgEWCCdxc/edit) (Q-040) \| [1.03.Humans.Brae](https://docs.google.com/document/d/1kWbBOLJjihi_rVTn6CCypbbtbGbZKIKrsGeK3mD1oH8/edit) (Q-048) \| [1.03.Weti](https://docs.google.com/document/d/1zRlP8rUyfn9FcCKuhw7xwOXqEkxmFd7t8aicEua4ioE/edit) (Q-116) \| [1.07.Physical](https://docs.google.com/document/d/13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc/edit) (Q-194) \| [1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit) (Q-211) \| [1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit) (Q-213) \| [1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit) (Q-217) \| [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit) (Q-218) \| [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit) (Q-223) \| [2.00.Armor](https://docs.google.com/document/d/1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y/edit) (Q-229) \| [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit) (Q-230) \| [2.00.Mecha](https://docs.google.com/document/d/1nAG779rGcOpiszGQaJgPqsGPrO3uiCZ0sH4OXks0Dd0/edit) (Q-232) \| [2.00.Architecture](https://docs.google.com/document/d/1XfAnQVNyGR1icDV6l-1esY40pOmPcav1YEoAOV3s4Qg/edit) (Q-235) \| [3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit) (Q-236) \| [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) \| [99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit) \| [99.Metaphysics.MetaTechMatrix](https://docs.google.com/document/d/1gyJr69SwPgwk4K7lyKF7oEshj36EDDTa4xUixws9lcA/edit) (Q-256) \| [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit)
 
----
+## **Overview & Mechanical Authority Block**
 
-## Part I — Alignment & Summary Matrix Table
+* **Pre-Calculated Vehicle & Mecha SP Rule (Rule 12 — [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) Q-001):** Vehicle and Mecha Structure Points (SP) listed in the vehicular and mecha chassis size tables ([2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit), [2.00.Mecha](https://docs.google.com/document/d/1nAG779rGcOpiszGQaJgPqsGPrO3uiCZ0sH4OXks0Dd0/edit), [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit), and [99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit)) are **already pre-calculated** for their chassis scale. During play, apply the **Scale Multiplier ONLY to weapon damage dice, movement speed, area of effect, and weapon range**—never multiply listed vehicle or mecha table SP a second time by the Scale Multiplier. Raw biological creatures and unlisted mundane objects not drawn from a pre-calculated vehicle table continue to multiply base SP by their Scaling Modifier.  
+* **10:1 UDU Hangar & Garaging Conversion (1 Mount \= 1x Scale Multiplier):** Universal Displacement Units (UDU) follow the strict 10:1 hierarchy (10 Nodes \= 1 Socket \[up to 1 kg\]; 10 Sockets \= 1 Mount \[up to 100 kg\]; 10 Mounts \= 1 Module \[up to 10 Tons / 20x20 ft bay\]). Stowing or garaging a scaled vehicle or mecha inside a carrier or architectural structure ([2.00.Architecture](https://docs.google.com/document/d/1XfAnQVNyGR1icDV6l-1esY40pOmPcav1YEoAOV3s4Qg/edit)) requires hangar capacity equal to **1 Mount per x1 Scale Multiplier** (Small \= 5 Sockets / 0.5 Mounts / 0.05 Modules \[while retaining its 2/3 fractional Scaling Modifier for carrying capacity, speed/range scaling, and unlisted SP\]; Medium x1 \= 1 Mount / 10 Sockets / 0.1 Modules; Large x2 \= 2 Mounts / 0.2 Modules; Huge x5 \= 5 Mounts / 0.5 Modules; Gargantuan x10 \= 10 Mounts / 1.0 Module; Colossal x20 \= 20 Mounts / 2.0 Modules).  
+* **Persona Scale Layering, Small/Tiny Personal Gear Valuation & Augmentation Node Caps (LAW-08, LAW-25, LAW-32 & RIP-070):** Playable Species and Feature size shifts ([1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) Q-022, [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit), and [1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit) Q-217 *Dwarfism* & *Giant*) apply their Scale Attribute Layer (*Tiny*: \-4 STR / \+4 AGI; *Small*: \-2 STR / \+2 AGI; *Large*: \+2 STR / \-2 AGI) **after** the \+4 Character Creation Attribute Soft Cap ([1.01.Attributes](https://docs.google.com/document/d/1a3Yn21-bvpa1EH6uMJODTaIQ79A6YTkZlfpeE9ZSIFc/edit) Q-008), operating alongside relative Size Combat Modifier, Stealth Modifier, and ±4 per-step Knockdown/Grapple Size Stability. Under **LAW-32** and **RIP-070**, personal armor, clothing, harnesses, and sub-Medium weapons tailored for **Small** Operators ([1.03.Humans.Brae](https://docs.google.com/document/d/1kWbBOLJjihi_rVTn6CCypbbtbGbZKIKrsGeK3mD1oH8/edit) Q-048, *Dwarfism*) apply **\-1 CR (x0.75 EUFT value)** and **Tiny** Operators ([1.03.Weti](https://docs.google.com/document/d/1zRlP8rUyfn9FcCKuhw7xwOXqEkxmFd7t8aicEua4ioE/edit) Q-116) apply **\-2 CR (x0.50 EUFT value)** strictly for Credit (Cr) and Wealth Score (WS) cost determination only (1x full cost on unscaled electronics and implants; Tiny biological/cybernetic chassis hold **100 Nodes** vs. the 200-Node Medium humanoid baseline in [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit)).  
+* **Core Resolution, Mitigation & Essence-Only Chassis Meta-Tech (LAW-02, LAW-03, LAW-06, LAW-18 & LAW-20):** All checks and Saving Throw Challenge Ratings (**Save CRs**) resolve via 2d10 \+ Modifiers vs. CR (Defender Wins All Opposed Combat Ties). Incoming damage mitigates through Outer Force Field Matrix Points (**MP**), **Cross-Domain Diminishing Returns Armor Stacking** (Effective Stacked DR \= Highest\_Domain\_DR \+ sum\[ceil(Additional\_Domain\_DR / 5)\] minus Weapon Penetration), and Stamina Base Toughness (with biological Concussive overblast splitting 50% Vitality / 50% Health per **LAW-18**). Under **LAW-20**, chassis-mounted Meta-Tech ([99.Metaphysics.MetaTechMatrix](https://docs.google.com/document/d/1gyJr69SwPgwk4K7lyKF7oEshj36EDDTa4xUixws9lcA/edit) Q-256) draws strictly on Aether Cells, host reactor cores, or an Awakened operator's Essence (0 Karma \[KP\] is ever spent on Metaphysics).
 
-### **1. Master Size & Scaling Table (14 Universal Size Categories)**
+# **Part I — Alignment & Summary Matrix Table**
 
-| Size Category | Scaling Modifier\* | Strength Modifier | Combat Modifier (Def/Atk) | Stealth Modifier | Height / Length | Typical Weight | Natural Reach | Hangar / Garaging Space (`1 Mount = 1x Scale`) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Miniscule** | `-5ds` (`1/12`) | `-32` | `+32` | `+20` | `< 1 in` | `< 1 oz` | `1 in` | `< 1 Node` |
-| **Fine** | `-4ds` (`1/6`) | `-16` | `+16` | `+16` | `< 6 in` | `< 1/8 lb` | `6 in` | `1 Node` |
-| **Diminutive** | `-3ds` (`1/3`) | `-8` | `+8` | `+12` | `< 1 ft` | `< 1 lb` | `1 ft` | `2 Nodes` |
-| **Tiny** | `-2ds` (`1/2`) | `-4` | `+4` | `+8` | `< 2 ft` | `< 8 lbs` | `2 ft` | `5 Nodes` |
-| **Small** | `-1ds` (`2/3`) | `-2` | `+2` | `+4` | `< 4 ft` | `< 60 lbs` | `3 ft` | `5 Sockets` (`0.5 Mounts`) |
-| ***Medium*** | ***`x1` (Base)*** | ***`+0`*** | ***`+0`*** | ***`+0`*** | ***`4 to 8 ft`*** | ***`60 to 500 lbs`*** | ***`5 ft`*** | ***`1 Mount` (`10 Sockets`)*** |
-| **Large** | `x2` | `+2` | `-2` | `-4` | `8 to 16 ft` | `500 lbs to 2 Tons` | `10 ft` | `2 Mounts` (`0.2 Modules`) |
-| **Huge** | `x5` | `+4` | `-4` | `-8` | `16 to 32 ft` | `2 to 16 Tons` | `15 ft` | `5 Mounts` (`0.5 Modules`) |
-| **Gargantuan** | `x10` | `+8` | `-8` | `-16` | `32 to 64 ft` | `16 to 125 Tons` | `20 ft` | `10 Mounts` (`1.0 Module`) |
-| **Colossal** | `x20` | `+16` | `-16` | `-32` | `64 to 128 ft` | `125 to 1,000 Tons` | `25 ft` | `20 Mounts` (`2.0 Modules`) |
-| **Enormous\*\*** | `x40` | `+32` | `-32` | Impossible (`NO`) | `128 to 512 ft` | `1K to 16K Tons` | `—` | `40 Mounts` (`4.0 Modules`) |
-| **Titanic\*\*** | `x80` | `+64` | `-64` | Impossible (`NO`) | `512 to 1,024 ft` | `16K to 144K Tons` | `—` | `80 Mounts` (`8.0 Modules`) |
-| **Super Gargantuan\*\*** | `x160` | `+128` | `-128` | Impossible (`NO`) | `1,024 to 5,280 ft` | `144K to 50M Tons` | `—` | `160 Mounts` (`16.0 Modules`) |
-| **Mega Colossal\*\*** | `x320` | `+256` | `-256` | Impossible (`NO`) | `1 Mile+` | `50M Tons+` | `—` | `320 Mounts` (`32.0 Modules`) |
+## **1\. Master Size & Scaling Matrix (All 14 Universal Size Categories & Hangar Garaging)**
 
----
+* 
 
-## Part II — Complete Unabridged Profiles & Rules Entries
+| Size Category | Scaling Modifier (\*) | Strength Modifier | Combat Modifier (Def/Atk) | Stealth Modifier | Height / Length (LAW-25 Metric) | Typical Weight (Metric) | Natural Reach (Tactical Metric) | Hangar / Garaging Space (1 Mount \= 1x Scale) |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| **Miniscule** | \-5ds (1/12) | \-32 | \+32 | \+20 | Under 1 in (under 2.5 cm) | Under 1 oz (under 28 g) | 1 in (2.5 cm) | Under 1 Node |
+| **Fine** | \-4ds (1/6) | \-16 | \+16 | \+16 | 1 to 6 in (up to 15 cm) | Under 1/8 lb (under 57 g) | 6 in (15 cm) | 1 Node |
+| **Diminutive** | \-3ds (1/3) | \-8 | \+8 | \+12 | 6 in to 1 ft (up to 0.30 m) | Under 1 lb (under 0.45 kg) | 1 ft (0.3 m) | 2 Nodes |
+| **Tiny** | \-2ds (1/2) | \-4 | \+4 | \+8 | 1 to 2 ft (0.30 to 0.61 m) | 1 to 8 lbs (up to 3.6 kg) | 2 ft (0.6 m) | 5 Nodes |
+| **Small** | \-1ds (2/3) | \-2 | \+2 | \+4 | 2 to 4 ft (0.61 to 1.22 m) | 8 to 60 lbs (up to 27 kg) | 3 ft (1 m) | 5 Sockets (0.5 Mounts / 0.05 Modules) |
+| ***Medium*** | ***x1 (Base)*** | ***\+0*** | ***\+0*** | ***\+0*** | ***4 to 8 ft (1.22 to 2.44 m)*** | ***60 to 500 lbs (27 to 227 kg)*** | ***5 ft (1.5 m)*** | ***1 Mount (10 Sockets / 0.1 Modules)*** |
+| **Large** | x2 | \+2 | \-2 | \-4 | 8 to 16 ft (2.44 to 4.88 m) | 500 lbs to 2 Tons (up to 1.8 t) | 10 ft (3 m) | 2 Mounts (0.2 Modules) |
+| **Huge** | x5 | \+4 | \-4 | \-8 | 16 to 32 ft (4.88 to 9.75 m) | 2 to 16 Tons (1.8 to 14.5 t) | 15 ft (5 m) | 5 Mounts (0.5 Modules) |
+| **Gargantuan** | x10 | \+8 | \-8 | \-16 | 32 to 64 ft (9.75 to 19.5 m) | 16 to 125 Tons (14.5 to 113 t) | 20 ft (7 m) | 10 Mounts (1.0 Module) |
+| **Colossal** | x20 | \+16 | \-16 | \-32 | 64 to 128 ft (19.5 to 39.0 m) | 125 to 1,000 Tons (113 to 907 t) | 25 ft (8 m) | 20 Mounts (2.0 Modules) |
+| **Enormous (\*\*)** | x40 | \+32 | \-32 | Impossible (NO) | 128 to 512 ft (39.0 to 156 m) | 1K to 16K Tons (0.9K to 14.5K t) | — | 40 Mounts (4.0 Modules) |
+| **Titanic (\*\*)** | x80 | \+64 | \-64 | Impossible (NO) | 512 to 1,024 ft (156 to 312 m) | 16K to 144K Tons (14.5K to 131K t) | — | 80 Mounts (8.0 Modules) |
+| **Super Gargantuan (\*\*)** | x160 | \+128 | \-128 | Impossible (NO) | 1,024 to 5,280 ft (312 m to 1.61 km) | 144K to 50M Tons (131K to 45.4M t) | — | 160 Mounts (16.0 Modules) |
+| **Mega Colossal (\*\*)** | x320 | \+256 | \-256 | Impossible (NO) | 1 Mile+ (1.61 km+) | 50M Tons+ (45.4M t+) | — | 320 Mounts (32.0 Modules) |
 
-### **1. Unabridged Scaling System Overview & Core Principles**
+## **2\. Table Footnotes, Shipyard Class Aliases & Modifier Definitions**
 
-**This scaling system determines how a creature, mecha, vehicle, structure, or object's physical size affects its attributes and abilities.**
+* **(\*) Sub-Medium Die-Step Reductions (-1ds through \-5ds), Multi-Die Stepping & Multiplier Scope:** Each **\-1 / \-2 / \-3 / \-4 / \-5 ds** lowers each individual base weapon damage die's side value along the canonical die progression chain: **d12 to d10 to d8 to d6 to d4 to d3 to d2 to 1 point minimum** (for multi-die base weapons such as a 2d6 Greatsword or Shotgun, step each die down individually: 2d6 to 2d4 at \-1ds, 2d3 at \-2ds, 2d2 at \-3ds, and 2 flat points minimum at \-4ds or lower before attribute/skill modifiers). Fractional scaling multipliers (**2/3, 1/2, 1/3, 1/6, 1/12**) and super-Medium multipliers (**x2 through x320**) apply to **Weapon Damage Dice, Movement Speed, Area of Effect, Weapon Ranges, and Carrying Capacity** (see Part II Section 2 for the critical Rule 12 distinction between biological/unlisted SP and pre-calculated Vehicle/Mecha table SP in [2.00.Mecha](https://docs.google.com/document/d/1nAG779rGcOpiszGQaJgPqsGPrO3uiCZ0sH4OXks0Dd0/edit) Q-232; note that **Small** uses **2/3** for carrying capacity, range/area, and unlisted SP while occupying **5 Sockets / 0.5 Mounts** of hangar garaging displacement).  
+* **(\*\*) Starship Scale (Enormous+ — Indirect Proximity Damage, LAW-03 / LAW-18 Mitigation & Shipyard Class Aliases):** Against Medium-sized personal targets, capital-ship scale modifiers are overwhelming. Direct hits from capital ship weaponry typically vaporize unprotected small targets in the primary impact zone and **ALSO inflict 1/10 (10%) Indirect Proximity Damage** (from concussive splash effect, shockwave overblast, thermal wash, and shrapnel debris) to all targets not directly hit within a blast perimeter radius equal to **half (1/2) the attacker's Size Strength Modifier in feet** (**16 ft / 5 m** at *Enormous* \[+32 STR\], **32 ft / 11 m** at *Titanic* \[+64 STR\], **64 ft / 21 m** at *Super Gargantuan* \[+128 STR\], and **128 ft / 43 m** at *Mega Colossal* \[+256 STR\]), in addition to any normal area of effect of the weapon. Concussive overblast splash mitigates through Outer Force Field Matrix Points (**MP**), **LAW-03** Cross-Domain Diminishing Returns Armor DR, and Stamina Base Toughness, then divides **50% Vitality / 50% Health** on biological targets (**LAW-18**) or applies **100% to Structure Points (SP)** on Synthetics, Constructs, and Vehicles. In naval and shipyard catalogs ([2.00.Mecha](https://docs.google.com/document/d/1nAG779rGcOpiszGQaJgPqsGPrO3uiCZ0sH4OXks0Dd0/edit) Q-232), *Super Gargantuan (x160)* corresponds to **Colossus-Class** capital hulls and *Mega Colossal (x320)* corresponds to **Behemoth-Class** dreadnoughts/stations (with **x640+ Leviathan-Class** reserved exclusively for Architect plot-scale world-ships and orbital megastructures).  
+  * **Starship Proximity Example:** A **Titanic** capital warship (x80 damage multiplier, \+64 Strength Modifier) fires on a planetary colony—the direct strike inflicts an x80 damage multiple on targets in the impact zone (likely vaporizing unprotected small targets) and **also deals one-tenth (1/10) of that total scaled damage across a 32 ft (11 m) radius** (64 / 2 \= 32 ft) from concussive overblast and shrapnel debris, in addition to any intrinsic area effect of the weapon system.  
+* **Strength Modifier Definition:** The adjustment to average baseline Strength attributable directly to physical size and mass.  
+* **Combat Modifier Definition:** The size-derived adjustment from physical silhouette and mass to Agility as well as Attack (Strike) and Defense rolls in relation to the size of the opponent (+0 baseline when fighting another Medium-sized combatant; see Part II Section 2.6 for Persona Scale Layering and Part II Section 4 for fluid non-Medium relative calculations across all 14 x 14 pairings).
 
-#### **Size Categories**
+# **Part II — Complete Unabridged Profiles & Rules Entries**
 
-Creatures, mecha, and objects are classified into 14 universal size categories (e.g., *Tiny, Medium, Huge, Gargantuan, Colossal*) that determine their general physical dimensions and scaling modifiers.
+## **1\. Scaling System Overview & Core Principles**
 
-#### **Scaling Modifiers**
+**This scaling system determines how a creature, mecha, vehicle, architectural structure, or object's physical size affects and governs its attributes, reach, mobility, stealth profile, carrying capacity, and battlefield lethality.**
 
-These modifiers are applied to various attributes and abilities based on size. For example, a **Gargantuan** creature or chassis has a `x10` scaling modifier, meaning its weapon damage dice, movement speed, area of effect, ranges, and carrying capacity are multiplied by `10`.
+* **Size Categories:** Every creature, drone, mecha, vehicle, starship, structure, and physical object in Tangent is classified into one of **fourteen (14) universal Size Categories** (*Miniscule, Fine, Diminutive, Tiny, Small, Medium, Large, Huge, Gargantuan, Colossal, Enormous, Titanic, Super Gargantuan,* and *Mega Colossal*) that determine its general physical dimensions and baseline scaling modifiers.  
+* **Scaling Modifiers:** These modifiers are applied directly to spatial and kinetic attributes and abilities based on size. For example, a **Gargantuan** creature or walker carries an **x10 Scaling Modifier**, meaning its weapon damage dice, movement speeds, areas of effect, weapon ranges, and carrying capacity are multiplied by **10**.  
+* **Strength and Combat Modifiers:** Physical size reshapes both raw power and target profile. Larger creatures and hulls generally possess higher **Strength Modifiers** thanks to immense leverage and mass, yet lower effective evasion and Defense relative to smaller opponents due to their silhouette—represented by negative **Combat Modifiers** against smaller foes (while Tiny and Small creatures carry negative Strength Modifiers alongside positive Combat Modifiers).  
+* **Stealth Modifier (**[1.07.Physical](https://docs.google.com/document/d/13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc/edit) Q-194): Larger creatures, walkers, and hulls are much easier to spot visually and track on sensors, incurring progressively steeper negative **Stealth Modifiers**—culminating in total impossibility (**Impossible / NO**) of conventional unassisted Stealth once an entity reaches **Enormous (x40)** starship scale and above.  
+* **Special Rules for Starships:** Capital starship-scale entities (*Enormous, Titanic, Super Gargantuan,* and *Mega Colossal*) enforce additional battlefield rules, including **1/10 (10%) Indirect Proximity Damage** within **(Size Strength Modifier / 2\) feet** to smaller surface or personal-scale targets not directly struck.
 
-#### **Strength and Combat Modifiers**
+## **2\. Scaling in Combat, Rule 12 Vehicle/Mecha SP & Persona Scale Layering**
 
-Size also affects Strength and Combat abilities. Larger creatures generally have higher **Strength Modifiers** (the adjustment to average Strength due to size) but lower effective Agility and Defense relative to smaller opponents due to their mass and silhouette, represented by the **Combat Modifier** (the adjustment from size to Agility as well as Attack and Defense in relation to the size of the opponent).
+**Incoming damage is NEVER divided or reduced due to a target being a larger Size Category.** Instead, larger targets naturally possess proportionally increased **Structure Points (SP)** and heavier **Armor Damage Reduction (DR)** conferred by their heavier frame and armor plating ([2.00.Armor](https://docs.google.com/document/d/1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y/edit) Q-229 & [3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit) Q-236):
 
-#### **Stealth Modifier**
+1. **Attack Rolls & Natural Reach:** In equal-size engagements, size adds \+0 to attack rolls, whereas against differently sized targets an attacker's size adjusts Strike rolls relative to the defender's size via the **Relative Combat Modifier** (Section 4). Larger creatures and mecha also command extended **Natural Reach** (**10 ft / 3 m** at *Large*, **15 ft / 5 m** at *Huge*, **20 ft / 7 m** at *Gargantuan*, and **25 ft / 8 m** at *Colossal*, vs. **5 ft / 1.5 m** *Medium*, **3 ft / 1 m** *Small*, and **2 ft / 0.6 m** *Tiny*), governing melee threat zones and **LAW-48** *Reactive Strikes*.  
+2. **Damage and Structure (Rule 12 — Biological/Unlisted Entities vs. Pre-Calculated Vehicle/Mecha Tables):**  
+   * **Biological Creatures & Unlisted Raw Objects:** When scaling a raw biological creature or a generic unlisted object not drawn from a manufactured vehicle chassis table, multiply **both** the number of base Weapon Damage Dice and its baseline Structure Points (SP) by the **Scaling Modifier**, meaning larger fauna deal significantly more damage and are considerably tougher.  
+   * **Pre-Calculated Vehicle & Mecha Chassis Tables ([00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) Q-001):** Across Tangent's vehicular, walker, and starship catalogs ([2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit) Q-223, [2.00.Mecha](https://docs.google.com/document/d/1nAG779rGcOpiszGQaJgPqsGPrO3uiCZ0sH4OXks0Dd0/edit) Q-232, [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit), and [99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit)), **all Structure Points (SP) listed in vehicle and mecha size tables are ALREADY pre-calculated for that chassis scale**. During play, **apply the active chassis Scale Multiplier ONLY to mounted weapon damage dice, movement speed, area of effect, and weapon range—NEVER multiply a vehicle or mecha's listed table SP a second time by the Scale Multiplier.**  
+3. **Defense:** The **Relative Combat Modifier** adjusts a creature, operative, or vehicle's effective Defense and Strike scores dynamically based on its size relative to its opponent (Static Defense \= 10 \+ Agility \+ Defense Skill Rank \+ Shield / Relative Size Combat / Cover Modifiers; Section 4).  
+4. **Distance, Speed & Area (**[1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit) Q-012): Movement speeds, weapon range increments, and blast/area radii are multiplied directly by the **Scaling Modifier**, enabling larger walkers, fighters, and starships to cover ground rapidly and engage across multi-kilometer envelopes.  
+5. **Standard Tactical Scale Quick-Reference & Hangar Garaging (1 Mount \= 1x Scale Multiplier):**  
+   * **Medium (x1 Scale — Human Baseline):** 4 to 8 ft (1.22 to 2.44 m), 60 to 500 lbs (27 to 227 kg), 1 Socket personal gear scale — stowing a Medium personal vehicle/exosuit requires **1 Mount** (10 Sockets / 0.1 Modules) of hangar garaging space *(Small chassis require **5 Sockets / 0.5 Mounts / 0.05 Modules**)*.  
+   * **Large (x2 Scale — Power Loader / Heavy Enforcer / [Graa](https://docs.google.com/document/d/1tVWo81e83IVnhH-WW6r6EhhW2KrQbkBtyetgEWCCdxc/edit)):** 8 to 16 ft (2.44 to 4.88 m), 500 lbs to 2 Tons (up to 1.8 t) — requires **2 Mounts** (0.2 Modules) of hangar garaging space.  
+   * **Huge (x5 Scale — Tactical Striker Mecha / Main Battle Tank):** 16 to 32 ft (4.88 to 9.75 m), 2 to 16 Tons (1.8 to 14.5 t) — requires **5 Mounts** (0.5 Modules) of hangar garaging space.  
+   * **Gargantuan (x10 Scale — Siege Walker / Heavy Dropship):** 32 to 64 ft (9.75 to 19.5 m), 16 to 125 Tons (14.5 to 113 t) — requires **10 Mounts** (1.0 Module) of hangar garaging space.  
+   * **Colossal (x20 Scale — Super-Heavy Titan / Corvette):** 64 to 128 ft (19.5 to 39.0 m), 125 to 1,000 Tons (113 to 907 t) — requires **20 Mounts** (2.0 Modules) of hangar garaging space.  
+6. **Playable Persona & Species Scale Layering, Stability & Personal Gear Valuation (LAW-32 & RIP-070):**  
+   * **Post-Soft-Cap Attribute Layer & Combat Modifiers:** When a playable Operator or Companion belongs to a non-Medium lineage ([1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) Q-022 & [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit)) or selects *Dwarfism* or *Giant* ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit) Q-217), the **Scale Attribute Layer** (**Tiny**: \-4 STR, \+4 AGI; **Small**: \-2 STR, \+2 AGI; **Large**: \+2 STR, \-2 AGI) applies **after** the \+4 Character Creation Attribute Soft Cap (allowing up to \+8 effective AGI on a Tiny \[[Weti](https://docs.google.com/document/d/1zRlP8rUyfn9FcCKuhw7xwOXqEkxmFd7t8aicEua4ioE/edit)\], \+6 effective AGI on a Small \[[Brae](https://docs.google.com/document/d/1kWbBOLJjihi_rVTn6CCypbbtbGbZKIKrsGeK3mD1oH8/edit)\], or \+6 effective STR on a Large \[[Graa](https://docs.google.com/document/d/1tVWo81e83IVnhH-WW6r6EhhW2KrQbkBtyetgEWCCdxc/edit)\]), alongside their relative **Size Combat Modifier** (+4 Tiny, \+2 Small, \-2 Large vs. Medium), **Stealth Modifier** (+8 Tiny, \+4 Small, \-4 Large), and **Size Knockdown / Grapple / Bull-Rush Stability Modifier** (**±4 per size step** from Medium: Miniscule \-20, Fine \-16, Diminutive \-12, Tiny \-8, Small \-4, Medium \+0, Large \+4, Huge \+8, Gargantuan \+12, Colossal \+16). By contrast, virtual leverage features such as *Myostatin Hypertrophy* ([1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit) Q-213) count \+1 Size Category strictly for Grapple, carrying/lifting capacity, and breaking objects while incurring **0** Size Defense or Stealth penalty.  
+   * **Small (-1 CR) & Tiny (-2 CR) Personal Gear Valuation, Augmentation Nodes & Conduit Clearance:** Personal armor, clothing, harnesses, and scaled personal weapons (-1ds Small, \-2ds Tiny) tailored for **Small** Operators apply a **\-1 CR adjustment (x0.75 EUFT Credit value per LAW-32)** and **Tiny** Operators apply a **\-2 CR adjustment (x0.50 EUFT Credit value per RIP-070)** strictly for Credit (Cr) and Wealth Score (WS) cost determination only, without altering item Tech Level or Crafting, Repair, or Operation CR (unscaled microelectronics, comms, and implants remain 1x full cost). Tiny personal anatomies hold **100 Augmentation Nodes** (half the 200-Node Medium humanoid baseline in [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit) Q-230) and move at full tactical speed through **6 to 12 in (15 to 30 cm)** maintenance conduits and ventilation shafts (half-speed squeeze down to **4 in / 10 cm**).
 
-Larger creatures and vehicles are generally much easier to spot and track on sensors, reflected in their negative **Stealth Modifiers** (and total impossibility of conventional Stealth at `Enormous` starship scale and above).
+## **3\. Meta-Tech (Magi-Tech, Psi-Tech) & Chassis-Mounted Invocations**
 
-#### **Special Rules for Starships (`Enormous+` Proximity Damage)**
+When a **Meta-Tech projector or matrix** ([99.Metaphysics.MetaTechMatrix](https://docs.google.com/document/d/1gyJr69SwPgwk4K7lyKF7oEshj36EDDTa4xUixws9lcA/edit) Q-256) is installed into a vehicle, mecha, or starship **Mount** or **Module**, the invocation channels through the massive power core and emitter arrays of the host hull rather than a lone caster's personal body:
 
-Starship-scale entities (`Enormous`, `Titanic`, `Super Gargantuan`, and `Mega Colossal`) have additional rules, including **Indirect Proximity Damage** to smaller targets:
-* **\* Sub-Medium Die Step Reductions (`-1ds` to `-5ds`):** `-1 / -2 / -3 / -4 / -5 ds` lower the weapon damage die side value accordingly along the progression chain: `d12 -> d10 -> d8 -> d6 -> d4 -> d3 -> d2 -> 1 point minimum`.
-* **\*\* Starship Scale (`Enormous+` — Proximity Damage):** Modifiers are extreme against Medium targets. Overwhelming attacks from capital ships often simply vaporize small targets in the direct blast and **ALSO deal `1/10` (`10%`) Indirect Proximity Damage** (splash effect, concussive overblast, thermal wash, and shrapnel debris) to targets not directly hit within a radius equal to **half (`1/2`) the attacker's Size Strength Modifier in feet**, in addition to any normal area of effect of the attack.
-  * *Example:* A **Titanic** capital warship (`x80` damage multiplier, `+64` Strength Modifier) fires on a planetary colony—the blast vaporizes small targets in the direct impact zone with an `x80` damage multiple and **also deals one-tenth (`1/10`) of that total damage across a `32 ft` radius** (`64 / 2 = 32 ft`) from overblast and debris, in addition to any area effect of the weapon.
+* **UDU Meta-Conversion Capacity & LAW-20 Essence / Aether-Cell Fueling:** Under the 10:1 UDU Meta-Conversion Matrix ([99.Metaphysics.MetaTechMatrix](https://docs.google.com/document/d/1gyJr69SwPgwk4K7lyKF7oEshj36EDDTa4xUixws9lcA/edit)), personal **Tier 1 Sockets** hold up to **Rank 10 (1 Socket)**, **Rank 20 (2 Sockets)**, or **Rank 30 (3 Sockets)** invocations at x1 personal scale, whereas a vehicular **Tier 2 Mount** or architectural **Tier 3 Module** houses any installed Invocation up to **Rank 30 (Pinnacle)** at full chassis scale. Per **LAW-20**, **0 Karma (KP)** is ever spent on Metaphysics: chassis-mounted Meta-Tech is powered either by internal **Aether Cells / host reactor output** or by an Awakened pilot channeling personal **Essence** through *Tech Interface* ([1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit) Q-211).  
+* **The Chassis Scaling Rule:** The installed Meta-Tech device applies the **Scaling Multiplier of the Host Chassis** to **ALL numerical spatial and damage-dice potency parameters of the Invocation**, including **Damage Dice, Range, and Area of Effect**:  
+  * **Formula:** **(Base Invocation Damage Dice) x (Host Chassis Scale Multiplier) \= Final Scaled Invocation Damage Dice**  
+* **Unscaled Difficulty & Non-Spatial Parameters:** **Saving Throw Challenge Ratings (Save CRs)** and non-spatial status effect values (such as round durations or flat condition penalties that would not be altered by physical size or output volume) **remain unchanged**.  
+* **Worked Huge Mecha & Meta-Tech Example:** A **Huge** creature or mecha (**x5** Scaling Modifier) deals **five times (x5) the BASE DAMAGE DICE** with its weapons and has its **MOVEMENT SPEEDS** and **RANGES** multiplied by **five (x5)** (while a biological Huge creature multiplies unlisted base SP by x5, and a manufactured Huge Mecha uses its pre-calculated Huge chassis table SP directly without double-multiplying), adjusting Defense and Strike via the relative Combat Modifier. This multiplier applies equally to **Meta-Tech and Invocations** generated by a chassis of this size: for example, a *Fireball (Energy: Elemental Burst)* Invocation (**5d6** base damage) projected from a **Huge Mecha (x5 Scale)** deals **x5 Damage**—expanding 5d6 to **25d6 Fire damage**—and multiplies both its **Range** and **Blast Radius** by **5**, whereas **Saving Throw Challenge Ratings (Save CRs)** and non-spatial effect values remain unchanged.
 
----
+## **4\. Relative Combat Modifiers Between Non-Medium Combatants**
 
-### **2. Scaling in Combat & The Canonical Vehicle/Mecha SP Rule**
+**Shown Combat Modifiers in the Master Size Table (Part I) are based on attacking or defending against a Medium-sized (+0) target; whenever neither—or only one—combatant is Medium, Combat Modifiers adjust dynamically based on the exact Attacker and Defender size pairing across all 14 x 14 combinations:**
 
-**Damage is NOT reduced due to a target being a larger size.** Larger targets naturally possess proportionally increased **Structure Points (SP)** and heavier **Armor Damage Reduction (DR)** from their heavier frame and armor plating:
+### **A. Larger-Than-Medium Attacker (Large through Mega Colossal)**
 
-1. **Attack Rolls & Reach:** The Attacker's size adjusts attack rolls relative to the target's size via the **Combat Modifier** (Section 4), and larger creatures/mecha gain extended **Natural Reach** (`10 ft` for Large up to `25 ft` for Colossal).
-2. **Damage and Structure (Biological/Unlisted vs. Pre-Calculated Vehicle Tables):**
-   * **Biological Creatures & Unlisted Objects:** For raw biological creatures or generic objects not drawn from a pre-calculated vehicle table, the number of Weapon Damage Dice and baseline Structure Points are multiplied by the **Scaling Modifier**, meaning larger creatures deal significantly more damage and are considerably tougher.
-   * **Pre-Calculated Vehicle & Mecha Table SP (`/game_rules` Mechanical Authority):** In the vehicular and mecha catalogs (`operator/2.00 EQUIPMENT.md`, `architect/99. TECHNOLOGY.md`, and `architect/technology/mecha/`), the **Structure Points (SP) listed in vehicle and mecha size tables are ALREADY pre-calculated for that chassis size**. During play, **apply the active Scale Multiplier ONLY to weapon damage dice, movement speed, area of effect, and weapon range—NEVER multiply a vehicle or mecha's table SP a second time by the Scale Multiplier.**
-3. **Defense:** The **Combat Modifier** adjusts a creature or vehicle's Defense and Strike scores based on its size relative to its target.
-4. **Distance & Speed:** Movement speeds, weapon ranges, and areas of effect are multiplied by the **Scaling Modifier**, allowing larger entities to cover more ground and engage across vast distances.
-5. **Hangar & Garaging Conversion (`1 Mount = 1 Scale Multiplier`):** Stowing or garaging a scaled vehicle or mecha inside a carrier or architectural structure requires hangar bay capacity equal to **`1 Mount` per `x1` Scale Multiplier** (`10 Mounts = 1 Module`):
-   * ***Medium (`x1` Scale):*** Human size, `< 8 ft`, `< 500 lbs` — requires **`1 Mount`** (`0.1 Modules`).
-   * ***Large (`x2` Scale):*** `< 16 ft`, `< 2 Tons` — requires **`2 Mounts`** (`0.2 Modules`).
-   * ***Huge (`x5` Scale):*** `< 32 ft`, `< 16 Tons` — requires **`5 Mounts`** (`0.5 Modules`).
-   * ***Gargantuan (`x10` Scale):*** `< 64 ft`, `< 125 Tons` — requires **`10 Mounts`** (`1.0 Module`).
-   * ***Colossal (`x20` Scale):*** `< 128 ft`, `< 1,000 Tons` — requires **`20 Mounts`** (`2.0 Modules`).
+1. **Case A1 — Target is Smaller Than Medium (Opposite Sides of Medium):**  
+   * **Rule:** **Subtract** the Target's Combat Modifier from the Attacker's Combat Modifier to determine the net Combat Modifier on the attack:  
+   * **Formula:** **Actual Combat Modifier \= Attacker's Combat Modifier \- Target's Combat Modifier**  
+   * **Worked Example:** A **Large** creature (Combat Modifier \-2) attacks a **Small** creature (Combat Modifier \+2). The actual Combat Modifier for the attack is **\-4** (-2 \- 2 \= \-4), granting the nimble Small creature a significant evasion advantage.  
+2. **Case A2 — Target is Larger Than Medium, Yet Smaller Than the Attacker (Same Side of Medium):**  
+   * **Rule:** **Divide** the larger Attacker's Combat Modifier magnitude by the smaller Defender's Combat Modifier magnitude, applying the result as a **negative penalty** to the larger attacker (equivalently a positive defensive edge for the smaller of the two giant combatants):  
+   * **Formula:** **Actual Combat Modifier \= \-\|Attacker's Combat Modifier / Defender's Combat Modifier\|**  
+   * **Worked Example:** A **Huge** creature (Combat Modifier \-4) attacks a **Large** creature (Combat Modifier \-2). The actual Combat Modifier for the attack is **\-2** (-\|-4 / \-2\| \= \-2), granting the Large creature a moderate agility advantage over its Huge opponent.  
+3. **Case A3 — Target is Even Larger Than the Larger-Than-Medium Attacker (Same Side of Medium):**  
+   * **Rule:** **Divide** the larger Defender's Combat Modifier magnitude by the smaller Attacker's Combat Modifier magnitude, applying the result as a **positive accuracy bonus** to the smaller of the two giant combatants:  
+   * **Formula:** **Actual Combat Modifier \= \+\|Defender's Combat Modifier / Attacker's Combat Modifier\|**  
+   * **Worked Example:** A **Large** walker (Combat Modifier \-2) attacks a **Huge** creature (Combat Modifier \-4). Dividing \|-4\| by \|-2\| yields **\+2** (+4 against a *Gargantuan* \[-8\] hull), symmetrically mirroring the Huge attacker's \-2 penalty in Case A2.
 
----
+### **B. Smaller-Than-Medium Attacker (Small down to Miniscule)**
 
-### **3. Meta-Tech (Magi-Tech, Psi-Tech) & Chassis-Mounted Invocations**
+1. **Case B1 — Target is Larger Than Medium (Opposite Sides of Medium):**  
+   * **Rule:** **Subtract** the Target's Combat Modifier from the Attacker's Combat Modifier to determine the net Combat Modifier on the attack:  
+   * **Formula:** **Actual Combat Modifier \= Attacker's Combat Modifier \- Target's Combat Modifier**  
+   * **Worked Example:** A **Small** creature (Combat Modifier \+2) attacks a **Large** creature (Combat Modifier \-2). The actual Combat Modifier for the attack is **\+4** (2 \- \[-2\] \= \+4), granting the Small creature a significant accuracy advantage despite its smaller size and weaponry.  
+2. **Case B2 — Target is Smaller Than Medium, Yet Larger Than the Attacker (Same Side of Medium):**  
+   * **Rule:** **Divide** the tinier Attacker's Combat Modifier by the larger Defender's Combat Modifier, applying the positive ratio to the tinier attacker's accuracy roll:  
+   * **Formula:** **Actual Combat Modifier \= \+\|Attacker's Combat Modifier / Defender's Combat Modifier\|**  
+   * **Worked Example:** A **Tiny** creature (Combat Modifier \+4) attacks a **Small** creature (Combat Modifier \+2). The actual Combat Modifier for the attack is **\+2** (4 / 2 \= \+2), granting the Tiny creature a moderate precision advantage against the Small target.  
+3. **Case B3 — Target is Even Smaller Than the Smaller-Than-Medium Attacker (Same Side of Medium):**  
+   * **Rule:** **Divide** the tinier Defender's Combat Modifier by the Attacker's Combat Modifier, applying the magnitude as a **negative penalty** on the larger sub-Medium attacker's Strike roll:  
+   * **Formula:** **Actual Combat Modifier \= \-\|Defender's Combat Modifier / Attacker's Combat Modifier\|**  
+   * **Worked Example:** A **Small** operative (Combat Modifier \+2) attacks a **Tiny** recon drone (Combat Modifier \+4). Dividing 4 by 2 yields **\-2** (-4 against a *Diminutive* \[+8\] target), symmetrically mirroring the Tiny attacker's \+2 bonus in Case B2.
 
-When a **Meta-Tech device** (`../architect/metaphysics/99.Metaphysics.MetaTechMatrix.md`) is installed into a vehicle, mecha, or starship **Mount** or **Module**, it utilizes the massive power core and emitters of the host vehicle.
+### **C. Equal-Size Combatants (Same Size Category)**
 
-* **The Rule:** The device applies the **Scaling Multiplier of the Host Chassis** to **ALL numerical spatial and potency parameters of the Invocation**, including **Damage Dice, Range, and Area of Effect**:
-
-```text
-(Base Invocation Damage Dice) x (Chassis Scale Multiplier) = Final Invocation Damage Dice
-```
-
-#### **Example**
-
-A **Huge** creature or mecha with a `x5` scaling modifier deals five times (`x5`) the **BASE DAMAGE DICE** with its weapons, has its **MOVEMENT SPEEDS** and **RANGES** multiplied by five (`x5`) (while a biological creature multiplies unlisted SP by `x5`, and a manufactured Huge Mecha uses its pre-calculated Huge table SP directly), and has its Defense score adjusted based on the relative **Combat Modifier**.
-
-This multiplier applies to **Meta-Tech and Invocations** as well when generated by a chassis of this size: for example, a *Fireball (Energy: Elemental Burst)* Invocation (`5d6` base damage) projected from a **Huge Mecha (`x5` Scale)** deals **`x5` Damage** (`5d6` expanded to **`25d6` damage**), and its **Range and Blast Radius are multiplied by `5`**—while **Saving Throw Challenge Ratings (`Save CRs`)** and non-spatial status effect values that would not be altered by physical size remain unchanged.
-
----
-
-### **4. Relative Combat Modifiers Between Non-Medium Combatants**
-
-***Shown Combat Modifiers in the Master Size Table are based on attacking or defending against a Medium-sized (`+0`) target; modifiers are fluid based on Attacker and Defender sizes.***
-
-#### **A. Larger than Medium Attacker**
-
-1. **If the Target is Smaller than Medium (Opposite Sides of Medium):**
-   * Subtract the Target's Combat Modifier from the Attacker's Combat Modifier to determine the actual Modifier:
-   * `Actual Combat Modifier = Attacker's Combat Modifier - Target's Combat Modifier`
-   * *Example:* A **Large** creature (`Combat Modifier -2`) attacks a **Small** creature (`Combat Modifier +2`). The actual Combat Modifier for the attack is **`-4`** (`-2 - 2 = -4`), granting the Small creature a significant advantage.
-2. **If the Target is Larger than Medium (but Smaller than the Attacker — Same Side of Medium):**
-   * Divide the Attacker's Combat Modifier by the Defender's Combat Modifier (applied as a negative penalty to the larger attacker, or positive bonus to the smaller defender):
-   * `Actual Combat Modifier = -|Attacker's Combat Modifier / Defender's Combat Modifier|`
-   * *Example:* A **Huge** creature (`Combat Modifier -4`) attacks a **Large** creature (`Combat Modifier -2`). The actual Combat Modifier for the attack is **`-2`** (`-4 / -2 = -2`), granting the Large creature a moderate advantage.
-
-#### **B. Smaller than Medium Attacker**
-
-1. **If the Target is Larger than Medium (Opposite Sides of Medium):**
-   * Subtract the Target's Combat Modifier from the Attacker's Combat Modifier to determine the actual Modifier:
-   * `Actual Combat Modifier = Attacker's Combat Modifier - Target's Combat Modifier`
-   * *Example:* A **Small** creature (`Combat Modifier +2`) attacks a **Large** creature (`Combat Modifier -2`). The actual Combat Modifier for the attack is **`+4`** (`2 - (-2) = +4`), granting the Small creature a significant accuracy advantage despite its smaller size.
-2. **If the Target is Smaller than Medium (but Larger than the Attacker — Same Side of Medium):**
-   * Divide the Attacker's Combat Modifier by the Defender's Combat Modifier:
-   * `Actual Combat Modifier = Attacker's Combat Modifier / Defender's Combat Modifier`
-   * *Example:* A **Tiny** creature (`Combat Modifier +4`) attacks a **Small** creature (`Combat Modifier +2`). The actual Combat Modifier for the attack is **`+2`** (`4 / 2 = +2`), granting the Tiny creature a moderate advantage.
-
----
-
-## Part III — Discrepancy & Restoration Ledger
-
-* **DISC-311A (Unabridged Codex Section & Example Restoration):** Restored 100% of the original headings (`Size Categories`, `Scaling Modifiers`, `Strength and Combat Modifiers`, `Stealth Modifier`, `Special Rules for Starships`, `Scaling in Combat`, `Meta-Tech`, `Example`, and `Relative Combat Modifiers`) and quick-reference scale callouts from Codex `1.10 SCALING`.
-* **DISC-311B (Rule 12 Pre-Calculated Vehicle SP & Garaging Normalization):** Enforced the canonical distinction between biological/unlisted SP scaling and pre-calculated Vehicle/Mecha table SP (Scale Multiplier applies only to weapon damage, movement speed, area, and range), integrated the `1 Mount = 1 Scale Multiplier` garaging rule, and normalized `Save DCs` to `Save CRs`.
-
+* Whenever two combatants occupy the **exact same Size Category** (for example, two *Huge* mecha dueling one another, or two *Small* operatives trading fire), their relative size difference is zero—resulting in a net **\+0 Relative Combat Modifier** between them (only size differences create relative accuracy or evasion shifts), while all scaled weapon damage dice, natural reach, movement speeds, areas of effect, and weapon ranges remain fully active at their respective Scale Multiplier.

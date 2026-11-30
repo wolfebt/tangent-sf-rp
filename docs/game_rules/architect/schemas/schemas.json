@@ -46,11 +46,9 @@
           },
           "archetype_chassis_cp": {
             "type": "integer",
-            "enum": [
-              0,
-              80
-            ],
-            "description": "80 CP standard Archetype Chassis or 0 CP for 150-CP Free-Build"
+            "minimum": 0,
+            "maximum": 80,
+            "description": "Optional Suggested Archetype Guidance CP (0 to 80 CP at straight 1-for-1 CP rates per LAW-58, or 0 for 150-CP Free-Build)"
           },
           "customization_cp_spent": {
             "type": "integer",
@@ -79,15 +77,20 @@
           "background_trait_policy": {
             "type": "string",
             "enum": [
+              "faction_2_origin_2_occupation_2",
               "origin_2_occupation_2",
               "origin_1_faction_1_occupation_2",
               "origin_2_occupation_2_faction_1"
             ],
-            "description": "Default origin_2_occupation_2 grants 2 Origin + 2 Occupation = 4 Free Traits (0 CP)"
+            "description": "Canonical LAW-04 default faction_2_origin_2_occupation_2 grants 2 Faction + 2 Origin + 2 Occupation = 6 Free Traits (0 CP)"
           },
           "net_cp_balanced": {
             "type": "boolean",
             "const": true
+          },
+          "tl_ml_choice_bank_cp": {
+            "type": "integer",
+            "description": "+/-10 CP per step from Baseline TL 3 / ML 3 up to Playable TL 5 / ML 5 (100% exempt from +10 CP personal hindrance cap per LAW-34)"
           }
         }
       },
@@ -381,7 +384,8 @@
         "properties": {
           "wealth_score": {
             "type": "integer",
-            "minimum": 0
+            "minimum": 0,
+            "maximum": 60
           },
           "liquid_credits": {
             "type": "integer",
@@ -923,7 +927,7 @@
           "law_level": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 10
+            "maximum": 15
           },
           "starport_class": {
             "type": "string",
@@ -939,7 +943,7 @@
           "tech_level": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 5
+            "maximum": 6
           },
           "meta_level": {
             "type": "integer",
@@ -951,6 +955,14 @@
             "items": {
               "type": "string"
             }
+          },
+          "twp_string": {
+            "type": "string",
+            "description": "9-Digit Tangent World Profile Sp:S:A:H:P:G:L:TL:ML"
+          },
+          "market_availability_cap_cr": {
+            "type": "integer",
+            "minimum": 10
           }
         }
       },
@@ -1065,18 +1077,20 @@
           },
           "micro_modifier_delta": {
             "type": "integer",
-            "minimum": -1,
+            "minimum": -5,
             "maximum": 4
           },
           "micro_multiplier": {
             "type": "number",
             "enum": [
+              0.25,
+              0.575,
               0.75,
-              1.0,
+              1,
               1.3,
               1.75,
               2.3,
-              3.0
+              3
             ]
           },
           "final_item_cr": {
@@ -1204,7 +1218,7 @@
               "base_dice_multiplier": {
                 "type": "integer",
                 "const": 2,
-                "description": "2x Base Weapon Damage Dice (bypasses Vitality to Health)"
+                "description": "2x Base Weapon Damage Dice (routes through Layer 2 Shield MP and Vitality first; zero automatic Vitality-to-Health critical bypass per LAW-06)"
               },
               "critical_effect": {
                 "type": "string"

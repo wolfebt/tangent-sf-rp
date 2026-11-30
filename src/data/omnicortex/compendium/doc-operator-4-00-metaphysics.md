@@ -7,14 +7,14 @@ isMasterDoc: true
 masterDocId: "doc-operator-4-00-metaphysics"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 240
+order: 241
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","source-of-truth","4.00 metaphysics","mechanics"]
-updatedAt: "2026-11-08T20:27:25.767Z"
+updatedAt: "2026-11-30T18:37:20.575Z"
 costs:
   bp: 0
   credits: 0
@@ -37,310 +37,260 @@ sockets:
   allocated: []
 ---
 
-# **4.00 METAPHYSICS**
+# **4.00 METAPHYSICS — The Omni-Codex of Metaphysic Invocations & Reality Manipulation**
 
-> **Module Scope:** Metafocus Levels (ML 0–6), Awakening, Attune vs. CR Casting Engine, Essence Pools, Composite Casting & Toll
+1. **Compendium Classification:** Queue Item **`Q-242`** (`[CHAPTER HUB — CLEAN EDITION]`) — Volume I: The Operator's Manual, Chapter 4.00 METAPHYSICS (operator/4.00 METAPHYSICS — Master Reality Manipulation, Channeling, Potency, Essence & Invocation Hub)  
+2. **Compendium Root & Child Metaphysics Directory:** [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) — Governing Child Modules: [4.00.SensoryManifestations](https://docs.google.com/document/d/1Hu9XaiIzKqkpDugJaRR86L1xGL3tKe8msT4TRHrSDmE/edit) (Q-243), [4.00.Dimension](https://docs.google.com/document/d/1yf96dNIA328BVldDGHuSzVd0gJ789iSjQJT9oCNRmGg/edit) (Q-244), [4.00.Energy](https://docs.google.com/document/d/1WR41BEHeW9OG5SEILC89YNYMwAJi0QhTINHHhyXtBsk/edit) (Q-245), [4.00.Entropy](https://docs.google.com/document/d/1H7gHdN-YBSQ3Ur-Ex_9_C7Ru1uuCk3dGgTxkr5tmJ14/edit) (Q-246), [4.00.Illusion](https://docs.google.com/document/d/1RiBfbS8GmPC-bvM93JSr7irxyTbjVjSPIWWXkIlH9mc/edit) (Q-247), [4.00.Matter](https://docs.google.com/document/d/1rfSba79Vovc2D7CAe5PYsuL4IY0aFxEo07bDBf4mMKQ/edit) (Q-248), and [4.00.Mental](https://docs.google.com/document/d/1HjcBpX83gSPxpQHwMsAXhyf8v8q6w2zBq7dG39CqFd0/edit) (Q-249)  
+3. **Pinned Mechanical & Aesthetic Authorities:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) \| [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03) \| Source A ([rules\_archive/operator/4.00 METAPHYSICS.md](https://drive.google.com/file/d/1IPMMYybaaNAPxwmv06HEgUfU1QETMZE7/view) & [operator/4.00 METAPHYSICS.md](https://drive.google.com/file/d/1QcsqrP3-srPxEHE7jvQbu705lXWW2uRo/view)) \| Source B ([4.00 METAPHYSICS (Codex)](https://docs.google.com/document/d/12zphGvSgXtXO1CFIiV7zrbZbIpHAPFi1kDmLN6GOwVE/edit) lines 1–256)  
+4. **Master Queue & Errata Reference:** [00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit) (Q-242, shifted \+2 from baseline Q-240) and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit) (LAW-01 through LAW-52 & RIP-091)  
+5. **Companion Volume I & Volume II Hubs:** [1.01.StartingWealthAndMeta](https://docs.google.com/document/d/1W8WflPtBjsKAcWcFCaqSj215mFKUnTMdWUlYyfDjocQ/edit) (Q-007 — LAW-15 Essence & 2 x Personal ML Focus Cap) \| [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) (Q-009 — LAW-44 Pure WIS Meta Perception) \| [1.01.Karma](https://docs.google.com/document/d/17L3kQWg1uSY7PW81_1PbQHsH2Kq2DFm8ftDwdarUMnc/edit) (Q-011 — LAW-20 Zero-Karma Essence Rule) \| [1.01.RestAndDying](https://docs.google.com/document/d/1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA/edit) (Q-013 — LAW-09 & LAW-23 Light/Full Rest Essence & Mortality) \| [1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit) (Q-206) \| [1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit) (Q-211) \| [1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit) (Q-212) \| [2.00.Armor](https://docs.google.com/document/d/1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y/edit) (Q-229) \| [2.00.Augmentations.AdvancedAndFBC](https://docs.google.com/document/d/1kxyU_WkbUjv6UDZNVXTBNN9U1J2KwqYE-7FEpieaFnk/edit) (Q-231) \| [3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit) (Q-236) \| [3.00.DamageAndLocations](https://docs.google.com/document/d/1_kqujZgX4Qclsf4Wj-tNzJH1dmTKUQCgWUwdd6XaynM/edit) (Q-238) \| [3.00.DamageTypes](https://docs.google.com/document/d/17_xB95aH0vBngdAURcSMF9mpaPx_Ja1MQWm2RiTVvpg/edit) (Q-239) \| [3.00.StatusEffects](https://docs.google.com/document/d/1M8Km3rzQpADuziB4IJN8dyxJ8PA4IgRq8zyL1DPtS5Q/edit) (Q-240) \| [99\. METAPHYSICS](https://docs.google.com/document/d/1YnETrWJT5vlmx1B5BTMmNhmS8FFgTN09f5jsceDTxYw/edit) \| [99.Metaphysics.InvocationMatrix](https://docs.google.com/document/d/1wFbZGX5k4USkMee5JFkNY9K4mu38wyMxCBt5AH9kcT0/edit) \| [99.Metaphysics.MetaTechMatrix](https://docs.google.com/document/d/1gyJr69SwPgwk4K7lyKF7oEshj36EDDTa4xUixws9lcA/edit)  
+6. **Chapter Scope:** Metafocus Levels (ML 0–6), Personal ML 3 Choice-Bank Parity (LAW-11, LAW-15, LAW-32 & LAW-34), Awakening & the Metaphysical Triad (Attune, Discipline, Invocation), Source Attributes (Intellect, Wisdom, Charisma), Channeling & Potency Calculation (Take 10 versus 2d10), Free-Casting versus Codified Invocations, LAW-52 Universal 1d8 Potential Damage/Healing/Repair Scaling (1d8 \+ 1d8 per Stage up to Rank 20 \= 2d8–5d8, plus \+1d8 per Invocation Rank) & Voluntary Down-Powered CR / Essence Economy, Environmental Activation CRs (CR 5–35+), Criticals, Surges, Transposition & Internalized Strain, Skill-Based Successive Action Track Viability in and out of Combat (LAW-45 & LAW-52: 1st \+0, 2nd \-5, 3rd–7th Skill-Rank Gated at \-10 to \-30), Metafoci Range & Geometric Area Modifiers (LAW-25 Metric Parity), Meta Combat, Force Field (LAW-51) & Cross-Domain DR (LAW-03) Mitigation, 2-Step Active Counter-Effects, Composite Invocations, Essence Pool & Burn Mechanics (LAW-09, LAW-20 & LAW-23), and the Chapter 4.00 Metaphysics Directory Index.
 
-## Overview & Mechanical Authority Block
+# **Overview & Mechanical Authority Block**
 
-* **Mechanical Authority (`/game_rules` Wins):** Core Resolution `2d10 + Skill Rank + Attribute Modifier + Situational Modifiers vs. Challenge Rating (CR)`; Advantage/Disadvantage `+1d10` per stack (keep highest 2 / lowest 2); Critical Hit (`Natural 20` / double-10s on `2d10`, or expanded threat range `19, 18, and lower`) = `Rolled Dice + 10` (e.g., `20 -> 30`, `19 -> 29`) + `2x Base Weapon Damage Dice` + Critical Effect; Fumble (`Natural 2` / double-1s on `2d10`, or expanded fumble range `3, 4, and higher`) = `Rolled Dice becomes flat -10` + Situational Complication.
-* **Character & Pool Axioms:** `150 CP` starting budget (`80 CP` Archetype Chassis + `70 CP` Customization); `60 SP` free Background skills (`20 SP` Faction + `20 SP` Origin + `20 SP` Occupation + `4 Recommended Features` + `4 Traits` at `0 CP`); Universal Straight Pricing (`+5 CP` per `+1` Attribute, `-5 CP` per `-1`, `1 CP` per `1` Skill Rank); Personal Hindrance Cap `+10 CP` (Species-level disadvantages and Stigmas exempt); `Base 30 Vitality` and `Base 30 Health` (`Base 60 Structure Points [SP]` for Synthetics/Constructs), scaled strictly at `+5 points per 1 CP` spent with **zero Stamina scaling**; Stamina Modifier subtracts point-for-point from incoming damage as **Base Toughness** after effective **Armor DR** (**Diminishing Returns Armor Stacking**: use the single highest DR as base, plus `+1 DR` per stage of 5 [`0 = +0`, `1–5 = +1`, `6–10 = +2`, `11–15 = +3`, etc.] calculated separately for each additional layer).
-* **EUFT & UDU Invariants:** Base 5-CR Valuation `Value (Credits) = 10 * 4^(CR / 5)`; Linear Micro-Modifiers (`+1 CR = x1.30`, `+2 CR = x1.75`, `+3 CR = x2.30`, `+4 CR = x3.00`, `-1 CR Flaw = x0.75`); Pristine Materials = `50%` of Credit Value, Scavenged Scrap = `10%` value (`5x Item Credit Value` in unrefined scrap mass); `10:1` UDU Hierarchy (`10 Nodes = 1 Socket`, `10 Sockets = 1 Mount`, `10 Mounts = 1 Module`); Mecha table SP is pre-calculated (apply Scale Multiplier only to weapon damage, movement speed, and weapon range; Garaging `1 Mount = 1 Scale Multiplier`).
+* **Core 2d10 Resolution, Opposed Combat Ties, Criticals & Fumbles (LAW-06):** Core Resolution uses 2d10 \+ Skill Rank \+ Governing Attribute Modifier \+ Situational Modifiers against Challenge Rating (CR). Unopposed checks meet or exceed static CR; in all opposed combat attack rolls, **Defender Wins All Ties** (an offensive Metaphysical Strike must strictly exceed Target Defense CR). Advantage and Disadvantage add \+1d10 per stack (keep highest 2 or lowest 2 dice; opposing stacks cancel 1-for-1). A **Critical Hit** (Natural 20 / double-10s on 2d10, or expanded threat range 19, 18, and lower) resolves as Rolled Dice \+ 10 (for example, 20 becomes 30, 19 becomes 29, 18 becomes 28 before modifiers) plus 2x Chosen Manifested Base Damage Dice plus Static Modifiers plus Dramatic Effect Amplification / Elemental Critical Effect—routing lethal Metaphysical attacks directly to Health (or Structure Points \[SP\] on Synthetics, Constructs, and Vehicles) and non-lethal psychic/stun manifestations to Vitality (with zero Vitality buffering on lethal trauma per LAW-10). A **Fumble** (Natural 2 / double-1s on 2d10, or expanded fumble range 3, 4, and higher) replaces the rolled 2d10 value with a flat \-10 (Base Score \- 10\) plus a Disastrous Backfire and Self-Target Resistance Check.  
+* **Operator Creation, Symmetrical 6-Trait Backgrounds, Dual-Track Pools & Essence Axioms (LAW-04, LAW-05, LAW-09, LAW-10, LAW-15, LAW-18 & LAW-20):** Operators build from a 150 CP starting budget (80 CP Archetype Chassis \+ 70 CP Customization) and 60 SP free Background skills across Faction (20 SP \+ 2 Free Traits), Origin (20 SP \+ 2 Free Traits), and Occupation (20 SP \+ 2 Free Traits), totaling 60 Background Skill Ranks \+ **6 Free Background Traits** \+ Recommended Features (-1 CP discount: 2 CP instead of 3 CP, minimum 1 CP per LAW-04), using Universal Straight Pricing (+5 CP per \+1 Attribute, \-5 CP per \-1 Attribute, 1 CP per 1 Base Skill Rank \[Creation Cap Rank 11\], 1 CP per 1 Specialization / Invocation Rank \[Ranks 1–10\], 1 AP \= 1 CP advancement per LAW-24) and a \+10 CP Personal Hindrance Cap (innate Species disadvantages, Stigmas, and LAW-34 TL/ML Choice-Bank refunds exempt). Personal pools start at Base 30 Vitality and Base 30 Health (Base 60 Structure Points \[SP\] for Synthetics, Constructs, and FBC frames), scaled strictly at \+5 points per 1 CP spent (Standard Creation Cap 60 / 60 / 120 SP per LAW-18) with zero Stamina pool scaling. **Baseline Essence Pool \= STR \+ AGI \+ STA \+ INT \+ WIS \+ CHA \+ Permanent Attune Rank** (+5 Maximum Essence per 1 CP / 1 AP direct pool upgrade per LAW-09; zero Karma Points \[0 KP\] are ever spent on Metaphysics per LAW-20—all simultaneous amplifications spend Essence or 2 unmitigated Vitality per 1 Essence via The Burn \[overflowing into lethal Health only at 0 Vitality per LAW-10 & LAW-54; 2 SP on Base 60 SP Synthetics/Constructs\]).  
+* **Universal 1d8 Metaphysical Potential Output, Voluntary Down-Powering, Force Fields & Cross-Domain DR (LAW-02, LAW-03, LAW-44, LAW-45, LAW-51 & LAW-52):** Across all Metaphysical Disciplines, potential offensive damage, biological healing, and construct/object Structure Point (SP) repair unify onto **d8** dice (LAW-52): **Discipline Skill Base Potential \= 1d8 \+ 1d8 per Discipline Skill Stage up to Base Rank 20** (Stage 1 Novice Ranks 1–5 \= **2d8**, Stage 2 Trained Ranks 6–10 \= **3d8**, Stage 3 Expert Ranks 11–15 \= **4d8**, Stage 4 Master Ranks 16–20 \= **5d8**), plus **\+1d8 per learned Invocation Rank** (Ranks 1–10, treated as a Discipline Specialization). Because higher output, range, area, and duration escalate Activation CR and upfront Essence cost, practitioners may voluntarily manifest **lesser-powered effects at lower Activation CRs** for higher reliability and Essence economy. Because Metaphysics is a skill-based action, Metafocus Discipline Skills and Invocations (paired with Attune) are fully viable on the LAW-45 Universal 7-Action Successive Track both **in combat and out of combat** (1st Action \+0, ungated 2nd Action \-5, and 3rd through 7th Actions at \-10 / \-15 / \-20 / \-25 / \-30 gated at Effective Skill Ranks 10+ / 15+ / 20+ / 25+ / 30 across Attune and Discipline \+ Invocation Rank), and integrate with LAW-44 Pure WIS Meta Perception (2d10 \+ WIS \+ Attune, 0 INT Modifier), LAW-02 & LAW-51 Outer Force Field Matrix Points (MP), and LAW-03 Cross-Domain Diminishing Returns Armor Stacking (Effective Stacked DR \= Highest\_Domain\_DR \+ sum of ceil\[Additional\_Domain\_DR / 5\] across Biological, Cybernetic/Subdermal, Metaphysical, and Wearable/Exosuit domains minus Penetration, followed by point-for-point Stamina Base Toughness down to a 0 floor).
 
-## Part I — Alignment & Summary Matrix Table
+# **1\. The Omni-Codex of Metaphysic Invocations and Reality Manipulation**
 
-| Section ID | Module / Sub-System Name | Mechanical Authority & Rule Governance | Restoration Status |
-| :--- | :--- | :--- | :---: |
-| **Section 01** | **The Omni-Codex of Metaphysic Invocations and Reality Manipulation** | Canonical `/game_rules` 2d10 vs. CR & EUFT Verified | `100% Restored` |
-| **Section 02** | **Metafocus Level (ML)** | Canonical `/game_rules` 2d10 vs. CR & EUFT Verified | `100% Restored` |
-| **Section 03** | **Core Mechanics & Awakening** | Canonical `/game_rules` 2d10 vs. CR & EUFT Verified | `100% Restored` |
-| **Section 04** | **Awakening & Disciplines** | Canonical `/game_rules` 2d10 vs. CR & EUFT Verified | `100% Restored` |
-| **Section 05** | **Skills Breakdown** | Canonical `/game_rules` 2d10 vs. CR & EUFT Verified | `100% Restored` |
-| **Section 06** | **Source Attribute** | Canonical `/game_rules` 2d10 vs. CR & EUFT Verified | `100% Restored` |
-| **Section 07** | **The Mechanics of Casting** | Canonical `/game_rules` 2d10 vs. CR & EUFT Verified | `100% Restored` |
-| **Section 08** | **The Calculation** | Canonical `/game_rules` 2d10 vs. CR & EUFT Verified | `100% Restored` |
-| **Section 09** | **Free-Casting vs. Invocations** | Canonical `/game_rules` 2d10 vs. CR & EUFT Verified | `100% Restored` |
-| **Section 10** | **Metaphysic Checks & Difficulty** | Canonical `/game_rules` 2d10 vs. CR & EUFT Verified | `100% Restored` |
-| **Section 11** | **Criticals & Failure** | Canonical `/game_rules` 2d10 vs. CR & EUFT Verified | `100% Restored` |
-| **Section 12** | **Metafoci Components** | Canonical `/game_rules` 2d10 vs. CR & EUFT Verified | `100% Restored` |
+The manipulation of reality within the Tangent framework is not merely the rote recitation of arcane syllables, but the deliberate restructuring of universal constants through the focused application of conscious will. This engine operates on a unified triad of mechanics—**Attune**, **Discipline**, and **Invocation**—which collectively empower Awakened Operators to command phenomena that defy conventional physics.  
+Unlike rigid pre-memorized spell-slot systems where powers are discrete, fire-and-forget memory packets that vanish upon recitation, Tangent's Metaphysics engine models a fluid, skill-stage-driven manipulation of fundamental energy substrates—whether conceptualized by the practitioner as empirical Psycho-Physics, Quantum Field Harmonics, the Aetheric Weave, Akashic Resonance, Syntropic Order, Cthonic Dissonance, or the Void (LAW-36 & LAW-37).
 
----
+* **Layer-1 Metaphysical Conduit Visual Baseline (LAW-42):** An Awakened practitioner centers their posture as ambient dust motes, psycholith filaments, or geometric harmonic ripples gather around outstretched palms, neural temples, or a calibrated focus rod—color-keyed to their active Discipline and cultural paradigm in [4.00.SensoryManifestations](https://docs.google.com/document/d/1Hu9XaiIzKqkpDugJaRR86L1xGL3tKe8msT4TRHrSDmE/edit) (Q-243) and rendered via [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit).
 
-## Part II — Complete Unabridged Profiles & Rules Entries
+## **1.1 Metafocus Level (ML 0–6) & Personal Choice-Bank Parity (LAW-11, LAW-15, LAW-32 & LAW-34)**
 
-## **The Omni-Codex of Metaphysic Invocations and Reality Manipulation**
+Directly parallel to a civilization's Technological Level (TL), **Metafocus Level (ML)** measures the prevalence, institutional integration, and ambient mastery of Metaphysics within a society, species, or demographic (expanded for worldbuilding in [99\. METAPHYSICS](https://docs.google.com/document/d/1YnETrWJT5vlmx1B5BTMmNhmS8FFgTN09f5jsceDTxYw/edit)):
 
-The manipulation of reality within the Tangent framework is not merely the recitation of arcane words, but the deliberate restructuring of universal constants through the application of will. This system operates on a distinct triad of mechanics—Attune, Discipline, and Invocation—which collectively allow for the harnessing of powers that defy standard physics. Unlike "Vancian" magic systems where spells are distinct, immutable memory packets that vanish upon use, the Metaphysic system implies a fluid, skill-based manipulation of energy sources, whether they be the Void, the Weave, or the Quantum Field.
+* **Starting Discipline Skill Cap (2 x Personal ML — LAW-11, LAW-15 & LAW-32):** Multiply a character's **Personal ML** by 2 to determine a starting Operator's maximum Character Creation Rank in Metafocus Discipline Focus Skills (ML 1 \= Rank 2, ML 2 \= Rank 4, **ML 3 Default \= Rank 6**, ML 4 \= Rank 8, ML 5 \= Rank 10). By default under LAW-32, every playable Operator begins on the universal **Personal ML 3 (Cultured / Standard Resonance Integration)** baseline at **0 CP** (Starting Focus Cap \= Rank 6), while Species and Faction ML ratings serve as narrative origin guidelines with zero automatic CP charge or refund.  
+* **High Meta & Low Meta Choice-Bank Adjustments (LAW-11 & LAW-34):** During character creation, an Operator may raise Personal ML via **High Meta** ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit) Q-212) at **\+10 CP per \+1 ML** up to the playable ceiling of **ML 5** (ML 4 \= \+10 CP / Focus Cap Rank 8; ML 5 \= \+20 CP / Focus Cap Rank 10; Operators selecting ML 4–5 narrative Species or Factions receive an explicit Upgrade Suggestion if personal parity is desired). Conversely, voluntarily stepping Personal ML down via **Metaphysically Impaired / Low Meta** in [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit) (Q-218) refunds **\+10 CP per \-1 ML** down to ML 0 (ML 2 \= \+10 CP / Focus Cap Rank 4; ML 1 \= \+20 CP / Focus Cap Rank 2; ML 0 \= \+30 CP / unawakened Null), and these Species & Faction TL/ML Choice-Bank refunds are **100% exempt** from the \+10 CP Personal Hindrance Limit (LAW-34).  
+* **Attune Exemption & Creation Ceiling (LAW-05 & LAW-15):** The universal **Attune** conduit skill is **not** capped by 2 x Personal ML—an Operator from a low-ML background may possess raw Attune talent far exceeding formal doctrinal schooling, subject only to the universal Character Creation Base Skill Cap of **Rank 11** (Base Skill ceiling Rank 20 in post-creation play).
 
-  
+#### ***Table 1.1 — Metafocus Level (ML 0–6) Societal & Personal Capability Matrix***
 
-### **Metafocus Level (ML)**
+| ML Tier | Classification | Societal & Mechanical Description | Canonical Species / Polity Examples |
+| :---- | :---- | :---- | :---- |
+| **0** | **Null** | Zero native Metaphysics practitioners; reality-altering phenomena are treated as myth, anomaly, or purely materialist neurochemistry. Personal ML 0 (+30 CP Low Meta Choice-Bank refund) cannot wield active Metaphysics. | Non-resonant / Isolated Null enclaves, Vulcanis, Void Dead Zones |
+| **1** | **Rare** | Negligible ratio of Meta users (Starting Focus Cap: Rank 2 at Personal ML 1); practitioners are either harshly judged and persecuted or burdened with immense superstitious expectation. | Skeptical frontier colonies / Majority of low-resonance baseline societies |
+| **2** | **Selective** | Higher incidence of "in-tune" individuals operating in minorities, covert orders, black-ops cells, or reclusive sects (Starting Focus Cap: Rank 4 at Personal ML 2); early stage of metaphysical enlightenment. | Special Ops Psi-Cells, Esoteric Orders, Outworlds Shamans |
+| **3** | **Cultured** | Uncommon yet socially accepted and institutionalized Meta usage across varied Adept, philosophical, and psycho-physical orders (**Universal Operator Default at 0 CP — Starting Focus Cap: Rank 6**). *Awakened* is commonly a Recommended Feature (2 CP) of native backgrounds and species. | Auluran Clans, Dracon Dynasty, Entari Combine, Impyrium Dominion, Baseline Humanity |
+| **4** | **Standardized** | Everyday, widespread Meta usage evident throughout civic, military, and architectural life via TL/ML Meta-Tech (+10 CP High Meta for Personal ML 4 — Starting Focus Cap: Rank 8). *Awakened* is frequently bundled inside fixed-CP Species packages (LAW-26 & LAW-33). | Alterian Enclave, Impyrium.Ascendancy, Impyrium Regi & Impyrium Psion, Sefalin, Thorn |
+| **5** | **Advanced** | Ubiquitous apex Meta mastery (+20 CP High Meta Playable Operator Ceiling — Starting Focus Cap: Rank 10); reality-shaping resonance is practiced prominently across society without verbal or somatic crutches. | Mondi, Sha'Nor (Archival: Shar Knor), Radiant Impyrium apex |
+| **6** | **Deific** | Transcended cosmic entities casually rewriting macro-reality constants by thought alone. **NOT AVAILABLE TO PLAYER OPERATORS** (restricted strictly to non-player cosmic/precursor plot phenomena per LAW-11 & LAW-26). | Progenitor-tier entities (Ila & U'Nonn), Fundamental Cosmic Constants |
 
-Comparable to the Technological Level of a society, the Metafocus Level determines the prominence of Metaphysics within a civilization or demographic. Double the ML to determine a starting character’s maximum level in Metafocus Discipline Skills. (Note: The *Attune* skill is not limited by ML).
+# **2\. Core Mechanics & Awakening**
 
-|  |  |  |  |
-| :-: | :-: | :-: | :-: |
-| **ML** | **CLASSIFICATION** | **DESCRIPTION** | **EXAMPLES** |
-| **0** | Null  | No native Meta users. | None |
-| **1** | Rare  | Negligible ratio of Meta Users; likely to be harshly judged or highly expected of. | Skeptical / Most races |
-| **2** | Selective  | More ‘in tune’ people but in minorities or reclusive. Early stage of Enlightenment.  | Special Ops, Cults |
-| **3** | Cultured  | Uncommon but accepted Meta Usage (Adepts of various types). Awakened as a recommended feature of the species. | Aulurans, Dynasty, Impyrium |
-| **4** | Standardized  | Common Meta Usage; used by many and evident in society. Awakened as a granted feature of the species. | Alterians, Impyrium Regi, Psion |
-| **5** | Advanced  | Very Common Meta Usage; prominent usage by everyone. | Mondi, Shar Knor |
-| ***6*** | *Deific*  | *Transcended; casually affecting reality. NOT AVAILABLE TO PCs.* | *Progenitor types* |
+Metafocus Disciplines represent trained and intuitive mastery over the six foundational axes of reality (**Dimension**, **Energy**, **Entropy**, **Illusion**, **Matter**, and **Mental**) and their twelve specialized Focus Skills ([1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit) Q-206). One unified ruleset governs every archetype of practitioner—whether secular Psycho-Physicists, Studied Arcanists, Transcendental Psychics, Contemplative Monastics, Devout Priests, Civic Syntropic Arbiters, Akashic Channelers, Primal Shamans, or Wild Latent Talents (LAW-37).
 
-  
+## **2.1 Awakening & Discipline Acquisition**
 
-### **Core Mechanics & Awakening**
+* **Initial Acquisition (Awakened Feature):** To wield Metaphysics, a character must possess the **Awakened** Feature ([1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit) Q-211: 3 CP Standard / 2 CP Recommended—or implant a TL 5 **Psi Implant** / Aether-Node from [2.00.Augmentations.AdvancedAndFBC](https://docs.google.com/document/d/1kxyU_WkbUjv6UDZNVXTBNN9U1J2KwqYE-7FEpieaFnk/edit) Q-231 under LAW-13 EUFT Credit/Wealth parity; non-Awakened characters may alternatively purchase a single standalone Invocation via **Special Ability** in Q-211). Upon initial Awakening, the Operator unlocks training access to the universal **Attune** skill plus the **2 Metafocus Skills** belonging to their chosen primary Discipline, investing Skill Points / CP at 1-for-1 straight pricing (LAW-05).  
+* **Expanding into Additional Disciplines:** Additional purchases of the *Awakened* Feature are required to unlock additional Disciplines (each purchase granting training access to that Discipline's 2 Metafocus Skills). *Attune* is unlocked once upon initial Awakening and serves all unlocked Disciplines universally.  
+* **Schools of Thought & Cross-Tradition Study:** Formal academies, psycho-physical institutes, monastic orders, and sanctums typically teach within a single coherent School of Thought (for example, Arcane Formulaic to Arcane Formulaic, or Controlled Psychic to Controlled Psychic). Studying Disciplines or Invocations from a divergent School of Thought (such as a Mekan logic-psychic deciphering Thorn verdant biomancy) is viable during Downtime Study, but incurs increased study complexity and Learning CR modifiers proportional to the philosophical gulf (see [1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit) Q-206).
 
-Metafocus Disciplines represent the knowledge and ability to consciously alter reality. This covers all metaphysical powers including Studied Arcanists, Transcendental Psychics, Devout Priests, Akashic Channelers, and Latent Abilities.
+## **2.2 Metaphysical Skills Breakdown**
 
-  
+7. **Attune Skill (The Conduit & Meta Perception — LAW-44 & LAW-45):** A general multi-purpose skill for opening a conduit to one's power source, drawing and stabilizing energy, aiming offensive Meta strikes, maintaining Concentration under fire (+4 with *Combat Casting*), and setting the Resistance Save CR of effects. Required for all Disciplines. Innate Attune Minor Abilities listed under a Discipline require no check to use.  
+8. **Meta Perception Track (LAW-44):** On the Persona Folio's Perception Track ([1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) Q-009), sensing ambient aetheric currents, active psychic conduits, and dimensional anomalies uses pure **Wisdom \+ Attune Skill Rank** (Active Meta Perception \= 2d10 \+ WIS \+ Attune Rank \+ Modifiers; Passive Meta Perception CR \= 10 \+ WIS \+ Attune Rank) with **0 Intellect (INT) bonus or penalty**.  
+9. **Skill-Based Successive Action Track Viability (LAW-45 & LAW-52 — In & Out of Combat):** Because Metaphysics is resolved as a skill-based action rather than a once-per-turn spell slot, **Attune**, **Metafocus Discipline Skills**, and **Invocations** operate directly on the Universal 7-Action Successive Track ([1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) Q-186 & [3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit) Q-236) both **during combat and outside of combat** (Action 1 at \+0, Action 2 at \-5, and Actions 3–7 at \-10 through \-30 gated by Effective Skill Ranks 10+ through 30; Section 3.4).  
+10. **Metafocus Skills (12 Pattern-Shaping Skills across 6 Disciplines):** The specific skills of manipulating patterns that govern operational range, geometry, duration, efficiency, and base potential dice (**Dimension:** *Summoning* & *Teleport*; **Energy:** *Elemental* & *Force*; **Entropy:** *Chaos* & *Order*; **Illusion:** *Phantasm* & *Shadow*; **Matter:** *Enhancement* & *Transmutation*; **Mental:** *Projection* & *Sense*):  
+* **Minor Abilities (Minor Manifestations / Rote Tricks):** Baseline minor manifestations listed under each Metafocus Skill require no dice roll to perform once trained (Rank 1+); their utility scales automatically with the Operator's Skill Stage (Stage 1 at Ranks 1–5 through Stage 6 at Effective Ranks 26–30).  
+* **Sensing:** Rolled to detect controlled metaphysical forces at work and identify the active Discipline, School of Thought, or lingering resonance signature.  
+* **Learning & Mundane Skill Synergy (LAW-16 & LAW-43):** Checked during downtime study to codify new Invocations into permanent rote mastery. Prior to resolving a complex Invocation or ritual, an Operator may also roll a logically connected academic **Knowledge** or applied **Vocation** skill (such as *Knowledge \[Medicine\]* for *Entropy: Order* cellular surgery or *Knowledge \[Physics\]* for *Energy* containment) against **CR 10**, adding **\+1 per full 5 points scored over CR 10** (LAW-16).
 
-## **Awakening & Disciplines:**
+## **2.3 Source Attribute (Key Ability & Tradition Parity — LAW-37 & LAW-44)**
 
-  - Acquisition: Characters must attain Disciplines through Awakening. Skill points must be allotted to Attune and each Discipline’s 2 Metafocus Skills.
-  - Expansion: Additional purchases of Awakening are required to attain other Disciplines (gaining access to the 2 skills from each). Note: *Attune* is learned with the initial Awakening and applies to all.
-  - Schools of Thought: Many Schools teaching various disciplines will be limited in teaching others of a like school (e.g., Magic & Magic, Psychic & Psychic). Studying from a different School of Thought may be possible but will be more complicated depending on the severity of the difference (see *Basics - Skills, Learning*).
+Chosen permanently upon Awakening (while *Attune* defaults to Wisdom before tradition transposition, and *Versatile Source* in [1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit) Q-211 unlocks a secondary Mental attribute strictly for channeling and Save CRs rather than Meta Perception), the practitioner's **Key Ability** defines both the mathematical base of their casting checks and the sensory philosophy of their tradition:
 
-  
+* **Intellect-Based (Reason, Calculation & Logic):** Controlled / Analytical Psychic, Formulaic Arcane, Akashic, and Secular Psycho-Physics / Quantum Metascience (normalized from archival Intelligence).  
+* **Wisdom-Based (Willpower, Conviction & Intuition):** Secular Contemplative / Philosophical Centering, Syntropic / Dissonant Conviction, Devotional / Astral Orders, Nature / Primal, and Cosmic Resonance (LAW-37).  
+* **Charisma-Based (Presence, Confidence & Dominance):** Harmonic / Expressive Resonance (Bardic), Innate / Hereditary Bloodlines, and Pact-Bound / Channeler Traditions.
 
-## **Skills Breakdown:**
+# **3\. The Mechanics of Casting**
 
-  - Attune Skill: A general multi-purpose skill for drawing and channeling energy. Required for all Disciplines. Attune Abilities listed under each Discipline require no check to use.
-  - Metafocus Skills: The specific skills of manipulating patterns (determines efficiency).
-      
-      - Minor Abilities: Cantrips/tricks listed for each skill require no roll to use; benefits are based on the skill stage.
-      - Sensing: Used to sense controlled forces at work and identify effects/sources.
-      - Learning: Skill checked to learn Invocations and other similar effects.
+## **3.1 The Channeling, Potency & Potential Output Calculation (LAW-52)**
 
-  
+Every metaphysical manifestation resolves through two coordinated functions—**Channeling (Attune)** and **Pattern-Shaping (Discipline)**—paired with the practitioner's chosen **Potential Output Level**:
 
-## **Source Attribute**
+11. **Attune Check (Conduit Activation, Strike Accuracy & Target Resistance Save CR):**  
+* **Attune Total \= 2d10 \+ Key Attribute Modifier \+ Attune Skill Rank \+ Centering / Situational / Range / Multi-Target Modifiers** (or **10 \+ Key Attribute Modifier \+ Attune Skill Rank** when eligible to Take 10).  
+* Determines whether the caster successfully opens and stabilizes the conduit against the **Final Activation Challenge Rating (CR)**, serves as the **Attack Roll (Strike)** against Target Defense CR in combat (Defender Wins All Ties per LAW-06), and sets the **Resistance Save CR** (opposing target Active Saves: Fortitude \= 2d10 \+ 2 \+ 2 x STA, Reflex \= 2d10 \+ 2 \+ 2 x AGI, or Willpower \= 2d10 \+ 2 \+ 2 x WIS).  
+12. **Discipline Shaping Check (Severity, Stage Achievement & Potential Output Control):**  
+* **Discipline Total \= Key Attribute Modifier \+ Metafocus Skill Rank \+ Invocation Rank \+ 10 \[Codified Take-10\] (or \+ 2d10 \[Rolled / Free-Cast\]) \+ Discipline Focus / Area Modifiers**  
+* Governs pattern stability, geometric shaping, duration, and how much of the practitioner's **Maximum Potential Output** (**1d8 \+ 1d8 per Base Discipline Stage \[2d8 to 5d8 across Ranks 1–20\] \+ 1d8 per Invocation Rank** per LAW-52; Section 5.3) is safely brought to bear against the chosen Final Activation CR.
 
-The Key Ability is chosen at Awakening and determines the "flavor" of the source.
+## **3.2 Free-Casting versus Codified Invocations**
 
-  - Intellect Based (Reason and Logic): Psychic, Arcane, Akashic.
-  - Wisdom Based (Willpower and Intuition): Divine, Nature, Cosmic.
-  - Charisma Based (Confidence and Dominance): Bardic, Hereditary, Granted.
+### **A. Free-Casting (Spontaneous Reality-Shaping)**
 
-  
+* **Concept:** Improvised, real-time weaving of a novel effect narrated by the Operator within the thematic scope and current Skill Stage of their unlocked Metafocus Skill—without relying on a pre-codified Invocation formula.  
+* **Execution Process:** Declare the desired effect parameters and output tier (up to the Base Discipline Skill's Maximum Potential of **1d8 \+ 1d8 per Stage** \[2d8 at Ranks 1–5 up to 5d8 at Ranks 16–20\] with \+0 Invocation Rank bonus), spend the upfront Essence dictated by the resulting Final Activation CR, roll a live **2d10 Attune Check** to open and aim the conduit, and roll a live **2d10 Metafocus Discipline Check** to shape the effect's severity.  
+* **Risk Profile:** High Volatility. Subject to natural Fumbles, Energy Surges, Energy Transposition, and heightened **1d6 Non-Lethal Vitality Strain per 5 points of failure** on a failed check (Sections 4 and 7.3).
 
----
-## **The Mechanics of Casting**
+### **B. Codified Invocations (Rote Specializations — LAW-50 & LAW-52)**
 
-### **The Calculation**
+* **Concept:** Practiced, repeatable metaphysical techniques etched into neural, somatic, and harmonic muscle memory—treated mechanically as **Discipline Skill Specializations** (1 CP at creation or 1 AP post-creation per Rank, Ranks 1–10).  
+* **Dual Specialization Benefit (+1 Check & \+1d8 Potential Output per Rank):** Each learned Rank in a Codified Invocation adds **\+1 per Invocation Rank** directly to the parent Metafocus Discipline Skill check **and** adds **\+1d8 per Invocation Rank** to the manifestation's Maximum Potential Damage, Healing, or Structure Repair pool (Section 5.3).  
+* **Operational Safety (Take 10 Equilibrium — Synchronized with Q-206 & Q-211):** Because a Codified Invocation follows a proven harmonic pathway, the practitioner automatically **"Takes 10"** by default on the Metafocus Discipline shaping check outside immediate combat duress (**Potency \= Key Attribute \+ Metafocus Skill Rank \+ Invocation Rank \+ 10**), eliminating Discipline dice fumbles completely. Under active combat threat or violent distraction, a practitioner rolls 2d10 normally unless possessing **Balanced Center** (allowing Take 10 on Discipline Focus checks in combat) or **Focused Center** (allowing Take 10 on Attune checks in combat) from [1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit) (Q-211), or **Stage 5 Virtuoso / Stage 6 Golden Rule** mastery ([1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit) Q-206). Even when eligible to Take 10, a caster may voluntarily roll 2d10 when pushing for peak output or Critical amplification, and may apply the **Successive Action Track** (Section 3.4: 2nd action at \-5, 3rd–7th at \-10 to \-30 by Effective Skill Rank, or \-5 Rushed compression on extended multi-round tasks), **Meticulous Ritual Cadence** (+2 / \+4 / \+6 / \+8 over extended time), or **Discipline Empower** (Full-Round Commitment adding \+1d8 Effect Die and \+5 check per round up to max\[STA, WIS\] rounds in Q-211).
 
-The potency of an effect is calculated as follows:
+## **3.3 Environmental Activation Difficulty (Base CR) & Voluntary Power Scaling**
 
-[Key Ability + Discipline Skill Level + Invocation Level + 10 (or 2d10)]
+The starting Challenge Rating to open and stabilize a metaphysical conduit begins with ambient physical and tactical chaos, and then adjusts upward or downward based on how heavily the practitioner pushes **Output Dice, Range, Area, and Multi-Target scope** (Sections 5.1–5.3 and 7.2):
 
-  - Attune Check: Used to determine the Difficulty of the Resistance of an Effect or the Evasion of an Attack.
-  - Discipline Check: Used to determine the severity of Effects and/or Damage.
-
-  
-
-### **Free-Casting vs. Invocations**
-
-1.  **## **Free-Casting (Spontaneous):**  
-      - Involves a narrative of the effect within the confines of the Discipline’s level.
-      - Process: Make an Attune check to draw/channel energy (sets CR/Attack), followed by a Discipline Skill check for severity.
-      - Risks: High volatility.
-2.  **## **Invocations (Codified):**  
-      - Represents rote muscle memory.
-      - Bonus: Invocation Levels are added to the Discipline Skill checks they are based on. (Invocations are considered Discipline Specializations).
-      - Operational Safety: The user effectively "Takes 10" by default on the Discipline check (Calculation: Key + Skill + Invocation + 10). A roll may still be attempted if a better result is desired.
-
-  
-
-### **Metaphysic Checks & Difficulty**
-
-Base CR for activating a Metafocus Discipline or Invocation:
-
-  - Very Easy (CR 5): Safe Quiet Area, Sanctum, Laboratory, Library.
-  - Easy (CR 10): Casual, Non-Hostile Environment, Walking, Passenger in Vehicle.
-  - Average (CR 15): Very Active or Hostile Environment, Vigorous Movement, Combat.
-  - Difficult (CR 20): Extreme Activity, Crashing, Uncontrolled Fall.
-
-  
-
-### **Criticals & Failure**
-
-  - Critical Success: Adds +10 in addition to the rolled dice value (e.g., 20 -> 30, 19 -> 29) and produces a dramatic improvement of the effect.
-  - Critical Mistake (Fumble): Replaces the rolled dice value with a flat -10 (subtracting 10 from the caster's base check score) and triggers a disastrous backfire (GM's call).
-  - Energy Surge (Attune <= 0): An Attune check resulting in 0 or less becomes an uncontrolled energy surge (wrong target, area effect, unintended consequence).
-  - Fizzle/Transposition (Discipline <= 0): A Discipline check resulting in 0 or less causes a different effect than desired: from a dramatic fizzle to transposed energy.
-  - Internalized Strain (Failure): Failing a check deals 1 point of Non-Lethal Damage per 5 points of failure. This is painful strain from Channeling and cannot be absorbed by Stamina or Armor.
-  - Fumble: Requires a check to see if the caster suffers the effect themselves (Check based on type of Effect).
-
-  
-
-### **Metafoci Components**
-
-Ranges & Modifiers
-
-|  |  |  |
-| :-: | :-: | :-: |
-| Range | Distance | Check Modifier |
-| Melee / Point Blank | 5 ft (Small/Med) | +5 to Check |
-| Close | Up to 100 ft | None |
-| Medium | Up to 500 ft | -5 to Check |
-| Long | Up to 2,500 ft | -10 to Check |
-| Extended | Miles+ | -15 to Check |
-| Note for Extended: | Target or location must be accurately detected or known well. |   |
-
-  
-
-### **Targeting & Area Effects**
-
-  - Multiple Targets: -5 to Attune check per extra target with full effect for each. Otherwise, damage/effects are divided amongst subjects.
-  - Area Effects:
-      
-      - Blast (10 ft radius sphere): -5 to Focus Skill check.
-      - Line (5 ft wide x 60 ft long): -10 to Focus Skill check.
-      - Cone (90 ft long x 45 ft wide): -15 to Focus Skill check.
-
-  
-
-### **Damage Calculation**
-
-1d6 per Stage achieved with the check (after all modifiers). *(Note: Some specific Disciplines, like Force, may utilize d8s as a specific exception, but d6 is the standard).*
-
-Meta Combat
-
-  - Attack Roll: Attune is used for the Attack Roll. Target defense is treated as similar attacks.
-  - Counter Effect: A defender may attempt to nullify an incoming effect.
-      
-      - Step 1: Attune is used by Attacker and Defender.
-      - Step 2: If the Defender has a higher success, they may make an Opposed Metafocus Skill check.
-      - Resolution: If Attacker succeeds the opposed check, the Effect is normal. If Defender wins, the Effect is countered and nullified.
-  - Resolution: Damage, Range, and other factors are determined by the level of the Metafocus Skill.
-
-  
-  
-
----
-## **Composite Invocations: The Synthesis of Disciplines**
-
-Composite Invocations require ranks in multiple Disciplines. 
-
-Rule: Invocation Level is added to the *lowest* of the requisite Discipline Skills used.
-
-  - Magitech & Cybermancy (Mental + Energy): Machine Spirit (Interface), Construct Intellect (AI).
-  - Biostasis & Time Warping (Entropy + Dimension): Temporal Stasis (Freeze time), Accelerated Decay (Rapid aging).
-  - Elemental Constructs (Matter + Energy): Living Spell (Minion), Plasma Forging (Energy weapons).
-  - Spatial Illusions (Illusion + Dimension): Labyrinth (Infinite maze), Shadow Step Assault (Teleport attacks).
-  - Biomancy (Matter + Entropy): Life Transfer (Drain/Heal), Flesh Crafting (Reshaping).
-
-  
-
----
-## **The Essence Pool Calculation**
-
-Your character’s total Essence capacity represents their comprehensive "lodestar"—the intersection of biological/synthetic substrate, channeling precision, and breadth of metaphysical study.
-
-**Essence Pool = (Sum of all 6 Ability Scores) + (Attune Skill Rank) + (Total Ranks in all known Discipline Skills).**
-
-  
-
-  - **Ability Substrate:** Since the average human ability score is zero, the pool begins with the character's natural or engineered aptitudes. Physical attributes (Strength, Agility, Stamina) contribute to the "containment" of energy, while Mental attributes (Intellect, Wisdom, Charisma) determine the "flavor" and depth of the source. Permanent modifications, such as improved with experience, augmentations or a permanent injury, will affect the Essence score but temporary adjustments do not affect it unless specifically stated.
-
-  
-
-  - **The Conduit (Attune):** Adding the **Attune** rank ensures that as a character becomes more precise in opening conduits to their power source, their capacity to hold that energy expands. Again only permanent modifications to Attune will adjust the Essence score.
-
-  
-
-  - **The Breadth (Disciplines):** Total ranks from skills in all known Disciplines (e.g., Energy, Matter, Entropy) represent the character's cumulative understanding of reality's "Code". Ranks from the discipline skills are specifically counted - ranks in Invocations are not counted towards the Essence total, only the ranks from the skills listed under each discipline are used (such as for the Energy Discipline we will use the ranks from Elemental and Force but not from the Fireball or Teleknesis Invocations).
-
-  
-
-### **The Essence Cost Scale**
-
-In this framework, the metabolic or spiritual cost of an invocation is determined by the **Base CR** required to activate the effect based on the current environment and stress levels.
-
-|  |  |  |  |
-| :-: | :-: | :-: | :-: |
-| **Difficulty** | **Base CR** | **Essence**  | **Environmental Context** |
-| **Very Easy** | CR 5 | **0**  | Safe areas, Sanctums, Libraries, Laboratories. |
-| **Easy** | CR 10 | **0**  | Casual travel, walking, non-hostile environments. |
-| **Average** | CR 15 | **1**  | Combat, vigorous movement, active hostility. |
-| **Difficult** | CR 20 | **2**  | Extreme activity, uncontrolled falls, crashing. |
-| **Very Difficult** | CR 25 | **3**  | High-intensity chaos, environmental catastrophes. |
-| **Nearly Impossible** | CR 30 | **4**  | Legendary feats, global reality shifts. |
-| **Miraculous** | CR 35 | **5**  | Progenitor-tier interactions (rarely for PCs). |
-
-  
-
-## **Strategic Implications for Invocations**
-
-This cost structure fundamentally changes the economy of **Codified Invocations** and **Free-Casting**:
-
-  
-
-### **1. Operational Safety (Codified Invocations)**
-
-Codified Invocations represent rote muscle memory where a user can effectively **"Take 10"** on their Discipline check.
-
-  - **The "Sanctum" Bonus:** If an Arcanist performs a learned ritual in a laboratory (CR 5), they pay **0 Essence**, as their familiarity and the stable environment minimize the toll on their internal reservoir.
-  - **The Combat Tax:** Using the same invocation in a firefight (CR 15) imposes an immediate **1 Essence** cost to stabilize the conduit amidst the chaos.
-
-  
-
-### **2. Free-Casting and Volatility**
-
-**Free-Casting** (spontaneous metaphysics) remains high-risk.
-
-  - If a player attempts a spontaneous effect in a **Difficult** environment (CR 20), they must spend **2 Essence** upfront.
-  - **Failure and Feedback:** If the check fails, the Essence is still consumed, and the character suffers **Internalized Strain** (1d6 points of Non-Lethal damage per 5 points of failure).
-  - **Energy Surges:** If an **Attune** result is 0 or less, the Essence cost for that increment is doubled as the reservoir "leaks" into the environment during the surge.
-
-  
-
-### **3. Scaling for Higher Tiers**
-
-As characters develop their training and skills, their Essence Pool grows, allowing them to absorb the higher costs of Master and Pinnacle tier effects.
-
-  - **Extreme Range/Area:** Large area effects (Cones/Lines) or Extended ranges often push the CR into the 25–30+ range. A character must have a substantial pool to manifest these legendary feats frequently.
-
-  
-
-### **Essence Recovery and The Toll**
-
-  - **Light Rest:** Allows for the recovery of Essence equal to the character's **Key Ability Modifier** (minimum 1) per hour.
-  - **Full Rest (6-8 Hours):** Fully restores the Essence Pool as the body and mind realign with the universal constant.
-  - **The Burn:** If a character's Essence Pool is empty, they may "burn" their own life force to power an invocation. Each point of Essence needed deals **2 points of direct Health damage** (not absorbed by armor or Stamina), representing the physical destruction of the body as it acts as an unshielded conduit.
-
-  
-  
-  
-
----
----
-
-# **METAPHYSICS INVOCATION DIRECTORY INDEX**
-
-Complete invocation catalogs for all six Metaphysic Disciplines (and their twelve Foci) are organized in the `./metaphysics/` directory:
-
-* **[Entropy Invocations](./metaphysics/4.00.Entropy.md)** — *Chaos Invocations (Cull through Chaotic Blast) and Order Invocations (Vital Sight through Exorcism)*
-* **[Dimension Invocations](./metaphysics/4.00.Dimension.md)** — *Summoning Invocations (Conjure Sustenance through Haste) and Teleport Invocations (Measure through Gate)*
-* **[Energy Invocations](./metaphysics/4.00.Energy.md)** — *Elemental Invocations (Analyze Energy through Lights) and Force Invocations (Analyze Momentum through Force Field)*
-* **[Illusion Invocations](./metaphysics/4.00.Illusion.md)** — *Phantasm Invocations (Analyze Illusion through Obscure) and Shadow Invocations (Light Manipulation through Shadow Assault)*
-* **[Matter Invocations](./metaphysics/4.00.Matter.md)** — *Enhancement Invocations (Reinforced Item through Fly) and Transmutation Invocations (Analyze Structure through Mutation)*
-* **[Mental Invocations](./metaphysics/4.00.Mental.md)** — *Projection Invocations (Telepathy through Emotion Control) and Sense Invocations (Analyze Psyche through Super-Sense)*
-* **[Codex: Meta-Sensory Manifestations](./metaphysics/4.00.SensoryManifestations.md)** — *Visual, auditory, and somatic signatures for Psychic, Magic, and Divine manifestations*
-
----
-
----
-
-## Part III — Discrepancy & Restoration Ledger
-
-* **DISC-414 (4.00 Metaphysics Core Framework Restoration):** Restored 100% of the Omni-Codex of Metaphysic Invocations, Metafocus Level (ML 0–6), Core Mechanics & Awakening, Free-Casting vs. Codified Invocations, Criticals & Failure, Composite Invocations, Essence Pool Calculation, and Strategic Implications from `/_ _ TANGENT RP CODEX _ _/4.00 METAPHYSICS` (Lines 1–260), normalizing `10 (or 2d10)` to `10 (or 2d10)` and `CR` to `CR`.
-* **DISC-STAGE2-AUDIT (4.00 METAPHYSICS.md):** Purged all legacy d20/DC/BP/Dexterity/Constitution/Awareness/Sense Motive/Linguistics tokens, converted all LaTeX and fenced code blocks into 100% plain-text Markdown, removed all ellipses and HTML comments, and verified 100% textual completeness against `_ _ TANGENT RP CODEX _ _`.
-* **STAGE 4 POST-GENERATION VERIFICATION CHECKLIST:**
-  * `[x]` 100 percent of Codex text and entries restored with zero redactions, ellipses, or placeholders.
-  * `[x]` All CP/SP/CR/EUFT/UDU math verified against `/game_rules` canonical mechanics (`150 CP` budget, `80 CP` chassis, `60 SP` background, Base 30 Vitality & Health, zero Stamina scaling, Stamina Base Toughness, Armor Layering Cap, feature-gated `Precision Strike`, EUFT `10 * 4^(CR/5)` with Linear Micro-Modifiers).
-  * `[x]` Zero instances of `"Recommended Features"` (all converted to `"Recommended Features"`).
-  * `[x]` 100 percent clean plain-text Markdown formatting (`bastion_validator.py`: 0 violations).
-
+* **Very Easy (CR 5 — 0 Essence):** Safe, quiet, controlled space—Attuned Sanctum, Laboratory, Archive, Library, or Meditation Chamber.  
+* **Easy (CR 10 — 0 Essence):** Casual, non-hostile environment—walking calmly, camp rest, or riding smoothly as a vehicle passenger.  
+* **Average (CR 15 — 1 Essence):** Active or hostile tactical environment—live Combat, vigorous movement/evasion, or heavy weather.  
+* **Difficult (CR 20 — 2 Essence):** Extreme physical turmoil—crashing vehicles, zero-G tumbling, or an uncontrolled freefall (escalating to **CR 25 Very Difficult \[3 Essence\]**, **CR 30 Nearly Impossible \[4 Essence\]**, and **CR 35 Miraculous \[5 Essence\]** as higher Potential Output stages, Long/Extended ranges, or Blast/Line/Cone geometries are stacked; conversely, choosing a **lesser-powered output** keeps the Final Activation CR and Essence cost low per LAW-52).
+
+## **3.4 Metaphysics as a Skill-Based Action on the Successive Action Track (LAW-45 & LAW-52)**
+
+Because reality manipulation in Tangent SF RP is a **skill-based action** rather than an isolated once-per-round spell slot, **Metafocus Discipline Skills and Invocations** (together with their paired **Attune** conduit checks) are **100% viable on the Universal 7-Action Successive Action Track** ([1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) Q-186 & [3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit) Q-236) **whether in active combat or outside of combat**:
+
+* **Universal Successive Action Progression (Repeated Casts or Mixed-Skill Combinations):**  
+* **Action 1 (+0 Penalty):** Any Awakened practitioner (Effective Rank 1+) executes their 1st Metaphysical manifestation in a 6-second round at **\+0**.  
+* **Action 2 (-5 Penalty, Ungated):** Any Awakened practitioner may execute a **2nd Metaphysical manifestation**—or weave a Metaphysical manifestation before or after a weapon strike, a 1x Base Speed movement action, or any non-combat skill check—in the same 6-second round at **\-5** (replacing the need for separate quickened-spell feats for basic double-casting; note *Blitz Attack* in [1.08.CombatFeatures](https://docs.google.com/document/d/1EVVITcnpyDTn-zFQ3ZSxIRLyBvWfu7vHrIxf6dMtrMw/edit) Q-209 grants 1 unpenalized, unindexed 1x Base Speed combat move action alongside the track).  
+* **Actions 3 through 7 (Skill-Rank Gated & Cumulative Penalties):** Executing a 3rd or subsequent action in the same 6-second round requires **every skill used across the round's coupled sequence**—specifically **Effective Attune Rank** (Base Attune \+ applicable Attune Specialty), **Effective Metafocus Rank** (**Base Metafocus Discipline Skill Rank \[0–20\] \+ Learned Invocation Rank \[1–10\] \= Effective Rank \[0–30\]** per LAW-50), and any coupled martial or mundane skill—to hold at least the minimum Effective Rank gate:  
+* **Action 3 (-10 Penalty):** Requires **Effective Skill Rank 10+** across all skills used in the round.  
+* **Action 4 (-15 Penalty):** Requires **Effective Skill Rank 15+** across all skills used in the round.  
+* **Action 5 (-20 Penalty):** Requires **Effective Skill Rank 20+** across all skills used in the round.  
+* **Action 6 (-25 Penalty):** Requires **Effective Skill Rank 25+** across all skills used in the round (Base \+ Specialization / Invocation Rank).  
+* **Action 7 (-30 Penalty — Absolute Maximum):** Requires **Effective Skill Rank 30** across all skills used in the round (Base Rank 20 \+ Specialization / Invocation Rank 10).  
+* **Check Penalties, Per-Cast Essence & Down-Powering Synergy (LAW-52):** Each successive Metaphysical action applies its track penalty (-5 through \-30) to both its **Attune** check and (whenever rolled rather than Taking 10\) its **Metafocus Discipline** check, and pays its own upfront **Essence** cost based on its Final Activation CR. Outside combat in a calm **CR 5–10 (0 Essence)** setting, a skilled practitioner can rapid-sequence multiple utility, triage, or fabrication Invocations in a single 6-second round at 0 Essence; in combat, dialing follow-up Action 2 (-5) or Action 3 (-10) casts down to **lesser-powered 1d8 or 2d8 pulses** keeps their Final Activation CR low, offsetting the successive penalty while conserving Essence.  
+* **Full-Round & Ritual Commitments (Undivided Focus & Member Exchange Protocol — LAW-52):** Invocations, rituals, and features explicitly designated as **Full-Round Commitments** (such as *Summon Creature*, *Plane Shift*, *Storm*, *Force Field*, *Revivify*, *Dominate*, or *Discipline Empower* multi-round overcharging) or multi-round **Ritual Commitments** (such as 1-Minute *Conjure Sustenance* or 1-Hour *Find Familiar* and *Demiplane*) remain 100% viable dedicated commitment actions and **require full, undivided commitment during every round of casting to complete properly, with no other actions usable** on the practitioner's Successive Action Track during those rounds (zero secondary attacks, movement actions, or auxiliary invocations). On extended or multi-participant **Rituals**, **certain rituals allow scheduled exchange or relay rotation of participating secondary members** depending on the ongoing mechanics of the ritual, provided the primary ritual conduit remains **continuous and uninterrupted without distractions**; any unscheduled distraction, physical hit, or broken focus immediately disrupts the ritual unless stabilized via an immediate Attune Concentration check.
+
+# **4\. Criticals, Surges, Transposition & Internalized Strain**
+
+* **Critical Success (Natural 20 on 2d10, or Expanded Threat Range 19, 18 — LAW-06 & LAW-10):** Adds **\+10** directly to the rolled dice value (Rolled Dice \+ 10: 20 becomes 30, 19 becomes 29, 18 becomes 28 per [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit)) and produces a dramatic amplification of the Invocation (**2x chosen manifested d8 damage dice** on an offensive strike, doubled duration or area, or bonus Elemental Critical Effect from [3.00.DamageTypes](https://docs.google.com/document/d/17_xB95aH0vBngdAURcSMF9mpaPx_Ja1MQWm2RiTVvpg/edit) Q-239—striking Health directly on lethal effects or Vitality on stun/psychic effects).  
+* **Critical Mistake / Fumble (Natural 2 — Double-1s on 2d10):** Replaces the rolled dice value with a flat **\-10** (subtracting 10 from the caster's base modifier score), triggers a disastrous metaphysical backfire adjudicated by the Architect, and forces an immediate **Self-Target Saving Throw / Resistance Check** (matched to the Invocation's resistance vector) to avoid suffering the full effect personally.  
+* **Uncontrolled Energy Surge (Total Attune Check Result of 0 or Lower):** Whenever situational penalties or a fumble drive an Attune check total to **0 or lower**, the conduit ruptures into an uncontrolled **Energy Surge**—striking a random unintended target, discharging as an unshaped area burst centered on the caster, or warping local space, while **doubling (2x) the Essence drained** for that activation (Section 7.3).  
+* **Fizzle / Energy Transposition (Total Discipline Check Result of 0 or Lower):** Whenever a rolled Metafocus Discipline check total drops to **0 or lower**, the pattern collapses into an unintended outcome—ranging from a loud sensory fizzle to **transposed energy** (for example, intended cellular healing manifesting as kinetic shock, or thermal plasma transposing into blinding smoke).  
+* **Internalized Channeling Strain (Failed Check Feedback — Dual Codified versus Free-Cast Rule & LAW-10):** Failing a metaphysical check inflicts painful bio-neural feedback directly to **Vitality** (Non-Lethal damage; ignores Armor DR, Force Fields, and Stamina Base Toughness, overflowing into lethal Health only if Vitality reaches 0 per LAW-10; applied to unified SP on Awakened Synthetics):  
+* **Failed Codified Invocation Check:** Inflicts **1 flat point of Non-Lethal Vitality Strain per full 5 points of failure** (reflecting structured rote containment dampening the conduit whiplash).  
+* **Failed Spontaneous Free-Casting Check:** Inflicts **1d6 points of Non-Lethal Vitality Strain per full 5 points of failure** (reflecting raw, unbuffered reality-shaping backlash).
+
+# **5\. Metafoci Range, Area, Universal 1d8 Potential Output & Counter-Effects**
+
+## **5.1 Metafoci Range Brackets & Check Modifiers (LAW-25 Metric Parity)**
+
+#### ***Table 5.1 — Metafoci Range Brackets & Conduit Check / CR Modifiers***
+
+| Range Category | Effective Distance (Imperial / LAW-25 Metric) | Attune Check Modifier (Equivalent CR Shift) |
+| :---- | :---- | :---- |
+| **Melee / Point Blank** | Touch to 5 ft / 1.5 m (Small / Medium reach) | **\+5 to Check** (-5 Effective CR, min Base CR 5\) |
+| **Close** | Up to 100 ft / 30 m | **\+0** (Standard Tactical Baseline) |
+| **Medium** | Up to 500 ft / 150 m | **\-5 to Check** (+5 Effective CR / \+1 Essence step) |
+| **Long** | Up to 2,500 ft / 750 m | **\-10 to Check** (+10 Effective CR / \+2 Essence steps) |
+| **Extended** | Miles+ / Kilometers+ (Planetary / Scrying reach) | **\-15 to Check** (+15 Effective CR / \+3 Essence steps) |
+
+* **Extended Range Targeting Prerequisite:** To project an Invocation at **Extended (Miles+ / Kilometers+)** range, the target or destination coordinates must be accurately detected via active sensory Metaphysics (*Scrying*, *Detection*, or *Mind Sense* in [4.00.Mental](https://docs.google.com/document/d/1HjcBpX83gSPxpQHwMsAXhyf8v8q6w2zBq7dG39CqFd0/edit) Q-249) or intimately known firsthand by the practitioner.
+
+## **5.2 Multi-Targeting & Geometric Area Modifiers (LAW-25)**
+
+13. **Multiple Discrete Targets:**  
+* **Full Potency Split (-5 Attune / \+5 Effective CR per Extra Target):** Accept a **\-5 penalty** to the Attune check (equivalent to \+5 Effective Activation CR) for each additional discrete target beyond the first to apply 100% of the chosen manifested effect/damage to every target.  
+* **Divided Potency (0 Penalty / \+0 CR):** Apply zero extra Attune penalty and divide the rolled total damage dice or effect magnitude evenly among the selected targets.  
+14. **Geometric Area-of-Effect (AoE) Shaping (Applied to the Metafocus Discipline Check / Effective CR):**  
+* **Blast (10 ft / 3 m radius sphere):** **\-5** to Metafocus Discipline Skill check (+5 Effective CR).  
+* **Line (5 ft wide x 60 ft long / 1.5 m x 18 m beam):** **\-10** to Metafocus Discipline Skill check (+10 Effective CR).  
+* **Cone (90 ft long x 45 ft wide / 27 m x 13.5 m terminal spread):** **\-15** to Metafocus Discipline Skill check (+15 Effective CR).
+
+## **5.3 Universal 1d8 Potential Output Scaling & Voluntary Down-Powering (LAW-52)**
+
+Under **LAW-52 (RIP-091)**, all Metaphysical Disciplines unify potential offensive damage, biological cellular healing (*Entropy: Order*), and structural/construct repair (*Matter* / *Order*, operating alongside mundane LAW-12 *Vocation \[Engineer\]* Rank 6+ repair) onto a single **1d8** progression—retiring mixed legacy d4, d6, and 2d6 stage dice across Volume I and Volume II:
+
+* **Discipline Skill Base Potential (1d8 \+ 1d8 per Stage up to Base Skill Rank 20):**  
+* **Stage 1 — Novice (Base Discipline Ranks 1–5):** **2d8** Maximum Base Potential (1d8 foundational conduit \+ 1d8 Stage 1).  
+* **Stage 2 — Trained (Base Discipline Ranks 6–10):** **3d8** Maximum Base Potential (1d8 \+ 2d8).  
+* **Stage 3 — Expert (Base Discipline Ranks 11–15):** **4d8** Maximum Base Potential (1d8 \+ 3d8).  
+* **Stage 4 — Master (Base Discipline Ranks 16–20, Base Skill Ceiling):** **5d8** Maximum Base Potential (1d8 \+ 4d8; capped at Base Rank 20 so Invocation Specialization ranks never double-count).  
+* **Invocation Specialization Bonus (+1d8 per Invocation Rank):** Because a learned **Invocation** operates as a **Discipline Specialization** (Ranks 1–10 at 1 CP / 1 AP per Rank), it adds **\+1d8 per Rank of the Invocation** directly to the Discipline Skill's potential output:  
+* **Maximum Potential Output Pool \= (1 \+ Base Discipline Stage \[1 to 4, max 5d8 at Rank 20\])d8 \+ (Invocation Rank \[0 to 10\])d8** (ranging from **2d8** for a Rank 1–5 Free-Cast up to **15d8** for a Base Rank 20 Master casting a Rank 10 Apex Invocation).  
+* **Geometric Area Die-Step Dispersion (LAW-52 / RIP-092 — d8 Direct, d6 Small Area, d4 Larger Area):** While potential dice count always equals **1 \+ Base Discipline Stage (1–4) \+ Learned Invocation Rank (0–10)**, spreading a waveform across an area steps the die size down deterministically: **Single-Target / Direct** manifestations (damage, healing, or SP repair) roll **d8** (2d8–5d8 \+ 1d8/Rank); **Small Area** manifestations (up to 15 ft / 4.5 m radius or cone, 5 ft / 1.5 m wide lines, and wall pass-through contact) step down 1 die type to **d6** (2d6–5d6 \+ 1d6/Rank); and **Larger Area** manifestations (20 ft+ / 6 m+ radius spheres/clouds and 30 ft+ / 9 m+ cones/cylinders) step down 2 die types to **d4** (2d4–5d4 \+ 1d4/Rank, restoring **d6** if voluntarily choked down into a 10–15 ft / 3–4.5 m Small Area footprint).  
+* **Potential Output versus Chosen Power Level (Voluntary Down-Powered CR & Essence Economy — LAW-52):**  
+* A practitioner's Maximum Potential Output represents their **ceiling, not a mandatory floor**. Unleashing higher Output Stages (+5 CR per Stage step pushed above Stage 1 Novice output, or \+2 CR per individual extra \+1d8 Invocation die harnessed when fine-tuning), longer Ranges, or larger AoE geometries raises the **Final Activation CR**—demanding both a higher check result and higher upfront **Essence** expenditure on the Section 7.2 Cost Scale (CR 5–10 \= 0 Essence, CR 15 \= 1 Essence, CR 20 \= 2 Essence, CR 25 \= 3 Essence, CR 30 \= 4 Essence, CR 35+ \= 5+ Essence).  
+* **Lesser-Powered / Throttled Casting Option:** Before rolling, an Operator may always choose to manifest a **lesser-powered effect**—selecting a lower Effective Stage or fewer d8 dice than their Maximum Potential (all the way down to a controlled **1d8** low-signature pulse or **2d8** Stage 1 baseline) and tighter range/area—to **keep the Final Activation CR low** for **ease of success** (reliable hits, safe Take-10 execution, zero Vitality Strain) and/or **Essence economy** (conserving Essence across prolonged missions).
+
+#### ***Table 5.3 — Universal 1d8 Metaphysical Potential Output & Voluntary Down-Powered Economy Matrix (LAW-52)***
+
+| Base Discipline Rank Band (Skill Stage) | Base Discipline Potential (1d8 \+ 1d8/Stage) | \+ Invocation Specialty Bonus (+1d8 / Inv. Rank) | Total Maximum Potential Output Pool | Full-Output Tactical CR & Upfront Essence Benchmark (Combat Base CR 15\) | Voluntary Down-Powered Option (Ease of Success & Essence Economy) |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| **Ranks 1–5 (Stage 1: Novice)** | **2d8** | \+0d8 (Free-Cast) or \+1d8 to \+5d8 | **2d8 to 7d8** | Stage 1 Baseline: **CR 15 (1 Essence)** in combat; **CR 5–10 (0 Essence)** in calm/sanctum | Dial down to **1d8** minimal pulse (-2 CR, min ambient Base CR) for high-reliability accuracy or zero-strain safety. |
+| **Ranks 6–10 (Stage 2: Trained)** | **3d8** | \+1d8 to \+10d8 (Inv. Ranks 1–10) | **3d8 to 13d8** | Pushing Stage 2 (+5 CR): **CR 20 (2 Essence)** (+2 CR per extra Invocation d8 harnessed) | Cast at Stage 1 (**2d8**, or **1d8**) at **CR 15 (1 Essence)** in combat or **CR 10 (0 Essence)** out of combat. |
+| **Ranks 11–15 (Stage 3: Expert)** | **4d8** | \+1d8 to \+10d8 (Inv. Ranks 1–10) | **4d8 to 14d8** | Pushing Stage 3 (+10 CR): **CR 25 (3 Essence)** before Range/AoE escalations | Throttle to Stage 1 (**2d8**, CR 15 / 1 Essence) or Stage 2 (**3d8**, CR 20 / 2 Essence) to conserve Essence and guarantee hits. |
+| **Ranks 16–20 (Stage 4: Master Ceiling)** | **5d8** *(Cap at Base Rank 20\)* | \+1d8 to \+10d8 (Inv. Ranks 1–10; unlocks Effective Ranks 21–30) | **5d8 to 15d8** | Pushing Stage 4 (+15 CR): **CR 30 (4 Essence)**; Apex Multi-Die / AoE surges reach **CR 35+ (5+ Essence)** | Freely select **any lower tier (1d8 up to 4d8+)** to step Activation CR down by \-5 CR per Stage withheld (saving 1–3+ Essence per cast). |
+
+## **5.4 Meta Combat, Force Field / Armor Mitigation & Active Counter-Effects (LAW-02, LAW-03, LAW-06, LAW-48 & LAW-51)**
+
+* **Offensive Metaphysical Strike & Defense Ties (LAW-06):** The caster rolls **Attune** (2d10 \+ Key Attribute Modifier \+ Attune Skill Rank \+ Modifiers) as their Attack Roll (Strike) against the target's Static or Active Defense CR ([3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit) Q-236 & [3.00.DamageAndLocations](https://docs.google.com/document/d/1_kqujZgX4Qclsf4Wj-tNzJH1dmTKUQCgWUwdd6XaynM/edit) Q-238). Defender Wins All Opposed Combat Ties—the Attune Strike must **strictly exceed** Target Defense CR to hit.  
+* **Sequential Mitigation Against Force Fields & Cross-Domain Armor (LAW-02, LAW-03, LAW-10 & LAW-51):**  
+* **Layer 1 (Aura) & Layer 2 (Fields) — Pre-Field Aura Reduction & Dual-Source Outer Force Fields (LAW-02, LAW-03, LAW-51, LAW-52 & LAW-53):** First, at **Layer 1: Aura (Pre-Fields)**, ambient boundary reductions such as Matter: *Resistance* (`5 x Stage` against a chosen energy/hazard type in [4.00.Matter](https://docs.google.com/document/d/1rfSba79Vovc2D7CAe5PYsuL4IY0aFxEo07bDBf4mMKQ/edit) Q-248) apply **outside any Force Fields** (if multiple Aura modifiers apply, take the single best value, sparing Field MP). Next, at **Layer 2: Fields**, all technology-based Field Generators ([2.00.Armor](https://docs.google.com/document/d/1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y/edit) Q-229) belong to the **Tech** source, and all cast Force barrier Invocations (*Force Armor*, *Force Shield*, *Force Barrier*, and *Force Field* in [4.00.Energy](https://docs.google.com/document/d/1WR41BEHeW9OG5SEILC89YNYMwAJi0QhTINHHhyXtBsk/edit) Q-245) belong to the **Meta** source (`MP = 5 x Calculated Field DR`, 0 MP/round passive regen). Multiple fields of the same source never stack—only **1 Tech-source field** and **1 Meta-source field** may be active simultaneously, stacking Field DR via LAW-03 Diminishing Returns (`Highest_Field_DR + ceil[Secondary_Field_DR / 5]`; Human/Mekan Meta-Tech defaults to Tech-source; resonant Aeld/Auluran Meta-Tech defaults to Meta-source). Pure Psyche / Mental Invocations bypass kinetic screens and physical armor to contest **Layer 3: Barrier** (*Mind Barrier*) and Willpower directly.  
+* **Layers 3–6 — Barrier, Armor Layers, Corpus & Stamina (LAW-03, LAW-10, LAW-53 & RIP-094):** Surviving damage proceeds inward across: **Layer 3: Barrier** (after Fields, before Armor, taking the single best value—such as Matter: *Protection* `5/Stage`, Entropy: *Protection / Ward* in [4.00.Entropy](https://docs.google.com/document/d/1H7gHdN-YBSQ3Ur-Ex_9_C7Ru1uuCk3dGgTxkr5tmJ14/edit) Q-246, and Mental: *Mind Barrier* `5/Stage` Psychic in [4.00.Mental](https://docs.google.com/document/d/1HjcBpX83gSPxpQHwMsAXhyf8v8q6w2zBq7dG39CqFd0/edit) Q-249); **Layer 4: Armor Layers** (stacking Wearable/Exosuit, Cybernetic/Subdermal, and Natural/Biological/Integrated protection via LAW-03 Diminishing Returns `Highest_Type_DR + sum of ceil[Other_Type_DR / 5]` minus Weapon Penetration); **Layer 5: Corpus** (after Armor, before Stamina, taking the single best value—including Matter: **Stoneskin** `5 + 2/Stage + 1/Rank` with an ablative lithic cap \= `5 x Value` \[35–115 pts\], Matter: *Elasticity* `5/Stage` Blunt/Concussive, and General Features *Tough* `5` Non-Lethal & *Unbreakable Skeleton* `5` Blunt/Concussive/Falling); and **Layer 6: Stamina** (subtracting the defender's **current actual Stamina Attribute Score only**, minimum 0, with zero non-attribute modifiers, down to a **0 damage floor**). Net lethal Metaphysical damage depletes Health directly (or SP on Synthetics/Constructs; Concussive splits 50% Vitality / 50% Health on biological targets per LAW-18), while stun/psychic trauma depletes Vitality.  
+* **2-Step Active Counter-Effect Protocol (Counter-Channeling — LAW-48 Off-Line Reaction):** An Awakened defender with line of effect may expend an Immediate **Reaction** (off-line from the LAW-45 7-Action Line) and pay the matching upfront environmental Essence cost to unravel an incoming Invocation mid-cast:  
+15. **Step 1 — Attune Conduit Contest:** Both Attacker and Defender compare their **Attune** check totals.  
+16. **Step 2 — Opposed Metafocus Unraveling:** **Only if the Defender achieves a strictly higher Attune result than the Attacker** (Defender Attune strictly exceeds Attacker Attune), the Defender earns an immediate **Opposed Metafocus Discipline Skill Check**—rolling a matching or diametrically opposing Discipline Focus, *Entropy: Order — Order Unraveling (Dispel)*, or *Entropy: Chaos — Nullify* ([4.00.Entropy](https://docs.google.com/document/d/1H7gHdN-YBSQ3Ur-Ex_9_C7Ru1uuCk3dGgTxkr5tmJ14/edit) Q-246) against the Attacker's Discipline Potency total.  
+17. **Resolution:** If the Attacker wins or ties the opposed Discipline check, the Invocation resolves normally. If the Defender strictly wins the opposed Discipline check, the incoming Invocation is completely countered and disperses harmlessly.  
+* **Worked Deterministic 2d10 Channeling, Down-Powering & Counter-Effect Proof:** An Alterian Arcanist (INT \+3, *Attune* Rank 8, *Energy: Elemental* Rank 11 \[Stage 3 \= **4d8** base potential\], *Pyro Blast* Invocation Rank 2 \[**\+2d8** specialty bonus\] \= **6d8 Maximum Potential**) fights in a live **CR 15** firefight. Rather than pushing all 6d8 at CR 29 (3 Essence), the Arcanist **voluntarily down-powers** to a crisp **3d8** Stage 2 *Pyro Blast* at Close range (80 ft / 24 m) against **CR 20 (2 Essence)**. Rolling 2d10 \[7, 8\] \= 15 \+ 3 (INT) \+ 8 (Attune) \= 26, the Arcanist clears CR 20 and beats a hostile Cultist's Defense CR 19 (26 strictly exceeds 19). Before damage lands, an enemy Kovian Adept (WIS \+3, *Attune* Rank 9, *Entropy: Chaos* Rank 10\) spends a Reaction and 2 Essence to Counter-Effect, rolling Attune 2d10 \[8, 9\] \= 17 \+ 3 \+ 9 \= 29 (strictly exceeding 26 to unlock Step 2). On the Opposed Discipline check, the Arcanist's routine Discipline total is 3 \+ 11 \+ 2 \+ 10 \= 26, while the Kovian rolls 2d10 \[6, 7\] \= 13 \+ 3 \+ 10 \= 26—a tie, which the Attacker wins, delivering 3d8 \[6, 5, 7\] \= 18 Pyro damage into the target's mitigation track\! Because both *Attune* (Rank 8\) and *Energy: Elemental \+ Pyro Blast* (Effective Rank 13\) support an ungated **Action 2 (-5)** on the Successive Action Track (LAW-45 & LAW-52), the Arcanist immediately follows up in the same round with a lesser-powered **2d8** Stage 1 *Pyro Blast* at **CR 15 (1 Essence)**, rolling 2d10 \[7, 6\] \= 13 \+ 3 \+ 8 \- 5 (2nd Action) \= 19 to finish a second wounded skirmisher (Defense CR 17\) while spending only 3 Essence across both blasts combined.
+
+# **6\. Composite Invocations: The Synthesis of Disciplines**
+
+**Composite Invocations** weave two or more distinct Disciplines into unified magi-tech, temporal, illusory-spatial, or biomantic phenomena, requiring *Awakened* access and trained Ranks in **every** constituent Discipline.
+
+* **Governing Lowest-Skill Law (LAW-52 Integrated):** When calculating Discipline Potency and Base Stage Potential (1d8 \+ 1d8 per Stage up to Base Rank 20\) for a Composite Invocation, the practitioner uses the **lowest** of the required Metafocus Discipline Skills involved, adding the Composite Invocation's Rank (+1 check and \+1d8 potential output per Rank) to that lowest requisite skill—rewarding balanced multi-disciplinary mastery across five canonical synthesis traditions:  
+* **Magitech & Cybermancy (Mental \+ Energy):** *Technopathic Machine Link* (direct empathic/psionic machine interface; when directed at a sentient Synthetic in [1.03.Synthetics](https://docs.google.com/document/d/16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo/edit) Q-086–Q-099, functions strictly as non-controlling two-way *Telepathy*—never overriding or compelling volition—and sentient Synthetics roll all checks and Saving Throws against Mental effects at **Advantage** if not already more resistant or immune per [4.00.Mental](https://docs.google.com/document/d/1HjcBpX83gSPxpQHwMsAXhyf8v8q6w2zBq7dG39CqFd0/edit) Q-249 & RIP-095), *Construct Intellect* (imbuing non-sapient synthetic frames with autonomous heuristic cognition).  
+* **Biostasis & Time Warping (Entropy \+ Dimension):** *Temporal Stasis* (locking a target or chamber outside local time-flow), *Accelerated Decay* (rapid entropic aging of matter, seals, or organic tissue).  
+* **Elemental Constructs (Matter \+ Energy):** *Living Invocation / Elemental Servant* (autonomous elemental minion), *Plasma Forging* (condensing coherent thermal or voltic energy into wieldable physical blades and armaments).  
+* **Spatial Illusions (Illusion \+ Dimension):** *Labyrinth* (folding local space and multi-sensory phantasms into a recursive maze), *Shadow Step Assault* (blending umbral cloaking with instantaneous short-range teleportation strikes).  
+* **Biomancy (Matter \+ Entropy):** *Life Transfer* (siphoning biological vitality from one organism to knit another), *Flesh Crafting* (surgical transmutation and living biological grafting, pairing with *Biotechnology* in [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit) Q-230).  
+* **Layer-1 Composite Manifestation Visual Baseline (LAW-42):** Overlapping dual-chroma harmonic rings—such as cyan neural telemetry lattices braided with white-hot plasma filaments (*Magitech*), or deep indigo spatial folds rimmed in geometric gold stasis seals (*Biostasis*)—rendered cleanly via [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit).
+
+# **7\. The Essence Pool, Environmental Cost Scale & The Toll**
+
+## **7.1 Canonical Essence Pool Formula (LAW-09 Standard & High-Resonance Campaign Variant)**
+
+An Operator's **Essence Pool** represents their total bio-neural and harmonic "lodestar"—the intersection of physical somatic containment, mental source depth, and conduit precision:
+
+* **Canonical Standard Essence Pool Formula (LAW-09 & LAW-15 — Default Across All Compendium Builds):**  
+* **Maximum Essence Pool \= (STR \+ AGI \+ STA \+ INT \+ WIS \+ CHA) \+ (Permanent Attune Skill Rank) \+ (5 x CP / AP Invested Directly in Essence Reservoir)**  
+18. **Ability Substrate (All 6 Permanent Attributes):** Because the baseline human attribute modifier is 0, permanent Physical attributes (**Strength, Agility, Stamina**—governing somatic energy containment) and Mental attributes (**Intellect, Wisdom, Charisma**—governing source depth) establish foundational capacity. Permanent changes (AP advancement, cybernetic/genetic augmentations, permanent trauma, or Aetheric Bleed) recalculate Maximum Essence; temporary short-term buffs or debuffs do not alter the pool ceiling unless explicitly stated.  
+19. **The Conduit (Permanent Attune Rank):** Every permanent Rank in **Attune** adds **\+1 Maximum Essence**, reflecting finer conduit efficiency.  
+20. **Direct Reservoir Expansion (+5 Essence per 1 CP / 1 AP — LAW-09):** Operators may reinforce their bio-spiritual reservoir directly at **\+5 Maximum Essence per 1 CP** during creation (or **1 AP** post-creation; plus **\+10 Essence** hardware capacitor when fitted with a TL 5 *Psi Implant* in [2.00.Augmentations.AdvancedAndFBC](https://docs.google.com/document/d/1kxyU_WkbUjv6UDZNVXTBNN9U1J2KwqYE-7FEpieaFnk/edit) Q-231).  
+* **Optional High-Resonance Campaign Variant — "The Breadth" (Preserved Archival Omni-Codex Rule — LAW-27):** For Architects running high-powered, spell-intensive Omni-Codex campaigns where multi-disciplinary scholarship expands raw endurance without separate CP pool purchases, the Architect may enable **The Breadth**, adding **\+(Total Permanent Ranks Across All Known Core Metafocus Discipline Skills)** (the 12 core Focus Skills: *Summoning, Teleport, Elemental, Force, Chaos, Order, Phantasm, Shadow, Enhancement, Transmutation, Projection,* and *Sense*). Even under this variant, Ranks invested in specific **Invocations** (such as *Pyro Blast* or *Telekinesis*) are **never** added to Maximum Essence—only core Discipline Focus Skill Ranks count.
+
+## **7.2 Environmental & Complexity Essence Cost Scale (CR 5 through CR 35+)**
+
+Unlike static spell-point lists, upfront Essence expenditure scales dynamically with the **Final Activation CR** imposed by ambient environmental turmoil, chosen LAW-52 Output Stage, Range, and Area escalations (Upfront Essence \= max\[0, floor((Final Activation CR \- 10\) / 5)\]):
+
+#### ***Table 7.2 — Environmental & Complexity Activation CR to Essence Cost Matrix***
+
+| Difficulty Tier | Final Activation CR | Upfront Essence Cost | Typical Operational & Power-Scaling Context |
+| :---- | :---- | :---- | :---- |
+| **Very Easy** | **CR 5** | **0 Essence** | Safe quiet areas, Sanctums, Libraries, Crystal Spires, Secure Laboratories (*"The Sanctum Bonus"*). |
+| **Easy** | **CR 10** | **0 Essence** | Casual non-hostile travel, calm walking, steady vehicle transit, or down-powered Stage 1 utility work. |
+| **Average** | **CR 15** | **1 Essence** | Active Combat (*"The Combat Tax"*), vigorous movement, hostile firefights at Stage 1 / Close baseline. |
+| **Difficult** | **CR 20** | **2 Essence** | Extreme physical turmoil (vehicle crashes, zero-G spin, freefall) **or** pushing Stage 2 Output / Medium Range / Blast AoE in combat. |
+| **Very Difficult** | **CR 25** | **3 Essence** | High-intensity battlefield cataclysms **or** pushing Stage 3 Output / Long Range / Line AoE escalations. |
+| **Nearly Impossible** | **CR 30** | **4 Essence** | Master-tier Stage 4 Output salvos, wide Cone sieges, or regional reality shifts. |
+| **Miraculous** | **CR 35+** | **5+ Essence** *(+1 per \+5 CR)* | Pinnacle / Multi-Rank Invocation apex discharges, Extended-range planetary interventions, or Progenitor-adjacent phenomena. |
+
+## **7.3 Strategic Economy, Voluntary Down-Powering, Essence Recovery & "The Burn" (LAW-20 & LAW-23)**
+
+* **Sanctum Ritual Efficiency versus Combat Tax & Down-Powering (LAW-52):** Performing a codified ritual (*Find Familiar*, *Demiplane*, *Restoration*) inside a calm **CR 5** Laboratory or Crystal Sanctum ([2.00.Architecture](https://docs.google.com/document/d/1XfAnQVNyGR1icDV6l-1esY40pOmPcav1YEoAOV3s4Qg/edit) Q-235) costs **0 Essence**, whereas hurling that same Discipline into a **CR 15** firefight imposes an immediate **1 Essence** Combat Tax—escalating to **2–5+ Essence** when stacking full Stage 2–4+ d8 potential dice, Cones, or Extended ranges into **CR 20–35+**. Mastering **Voluntary Down-Powering** (throttling a Master's output down to a lean 2d8 or 3d8 pulse when finishing a wounded target or conserving reserves) is the hallmark of veteran Awakened Operators.  
+* **Zero-Karma Metaphysical Fueling (LAW-20):** Zero Karma Points (**0 KP**) are ever spent on Metaphysics ([1.01.Karma](https://docs.google.com/document/d/17L3kQWg1uSY7PW81_1PbQHsH2Kq2DFm8ftDwdarUMnc/edit) Q-011). All simultaneous Invocation duration extensions (such as extending *Summon Creature*, *Create Object*, or *Shadow* constructs from 1 Round/Stage to 1 Minute/Stage), potency boosts, and metaphysical Feature activations spend **1+ Essence** (or *The Burn* below).  
+* **Free-Casting Volatility & Energy Surge Leakage:** Attempting spontaneous Free-Casting in a **CR 20** crisis consumes **2 Essence upfront** even if the check fails (alongside **1d6 Vitality Strain per 5 points failed**); if an Attune check drops to **0 or lower** (Energy Surge), the Essence cost for that activation is **doubled (2x)** as uncontained Essence vents violently into the environment.  
+* **Essence Recovery & Life-Force "Burn" (LAW-10 & LAW-23):**  
+* **Light Rest (LAW-23 — Up to 4 per Day):** Recovers **Key Attribute Modifier (minimum 1\) Essence** per completed Light Rest—whether taken as a 1-hour Nap, 2-hour Lounging pause, or 3-hour Light Duty watch ([1.01.RestAndDying](https://docs.google.com/document/d/1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA/edit) Q-013).  
+* **Full Rest (6–8 Hours Sleep & Sleepless Lineage Equivalence — LAW-23):** Restores **100% of Maximum Essence**. Sleepless and meditative-trance lineages—including **Synthetics, Fey, and Kitin** designating one 1–3 hour Light Rest, and **Alterians, Mondi, and Operators with Short Sleeper** completing a 4-hour meditative trance—claim this Full Rest Essence restoration **once per 24-hour day** (while physical Synthetic SP still requires LAW-12 engineering or dedicated repair abilities).  
+* **The Burn (Overchanneling at 0 Essence — LAW-10 & LAW-54):** When an Operator's Essence Pool is empty (**0 Essence**, or insufficient for a cast's upfront cost), they may voluntarily **"burn"** their own living body as an unshielded conduit—suffering 2 points of unmitigated Vitality damage (or 2 Structure Points \[SP\] of internal core burnout on Base 60 SP Awakened Synthetics/Constructs) per 1 point of Essence required, completely bypassing Force Field MP, Armor DR, and Stamina Base Toughness and overflowing into lethal Health only when Vitality reaches 0 per LAW-10 & LAW-54.
+
+# **8\. Chapter 4.00 Metaphysics Sub-Module Directory Index**
+
+All sensory manifestation guidelines and complete Invocation grimoires for the six Metaphysic Disciplines reside in operator/metaphysics/ (governed by this Chapter Hub's **LAW-52 Universal 1d8 Potential Output & Down-Powering Engine** and paired with Volume II Architect engineering in [99\. METAPHYSICS](https://docs.google.com/document/d/1YnETrWJT5vlmx1B5BTMmNhmS8FFgTN09f5jsceDTxYw/edit), [04.TheResonance](https://docs.google.com/document/d/1ThfVBa-QxMXknw01-dvSNq1UyoKLmA_v6q9H9bwMhJM/edit), [99.Metaphysics.InvocationMatrix](https://docs.google.com/document/d/1wFbZGX5k4USkMee5JFkNY9K4mu38wyMxCBt5AH9kcT0/edit), and [99.Metaphysics.MetaTechMatrix](https://docs.google.com/document/d/1gyJr69SwPgwk4K7lyKF7oEshj36EDDTa4xUixws9lcA/edit)):
+
+21. **Q-243 —** [4.00.SensoryManifestations](https://docs.google.com/document/d/1Hu9XaiIzKqkpDugJaRR86L1xGL3tKe8msT4TRHrSDmE/edit): Visual, Palette, Audio, and Tactile Manifestation Guidelines across Psychic (*Controlled, Focused, Wild*), Arcane / Weave (*Arcane, Nature, Void*), and Conviction / Syntropic-Cthonic (*Celestial Order, Infernal Chaos*) Traditions \+ 13-Row Discipline Coloration Matrix.  
+22. **Q-244 —** [4.00.Dimension](https://docs.google.com/document/d/1yf96dNIA328BVldDGHuSzVd0gJ789iSjQJT9oCNRmGg/edit): *Summoning* Invocations (*Conjure Sustenance* through *Haste* — 8 Invocations) and *Teleport* Invocations (*Measure* through *Gate* — 8 Invocations).  
+23. **Q-245 —** [4.00.Energy](https://docs.google.com/document/d/1WR41BEHeW9OG5SEILC89YNYMwAJi0QhTINHHhyXtBsk/edit): *Elemental* Invocations (*Analyze Energy* through *Lights* — 13 Invocations \+ 5 Elemental Critical Effects) and *Force* Invocations (*Analyze Momentum* through *Force Field* — 12 Invocations).  
+24. **Q-246 —** [4.00.Entropy](https://docs.google.com/document/d/1H7gHdN-YBSQ3Ur-Ex_9_C7Ru1uuCk3dGgTxkr5tmJ14/edit): *Chaos* Invocations (*Cull* through *Chaotic Blast* — 11 Invocations) and *Order* Invocations (*Vital Sight* through *Exorcism* — 13 Invocations).  
+25. **Q-247 —** [4.00.Illusion](https://docs.google.com/document/d/1RiBfbS8GmPC-bvM93JSr7irxyTbjVjSPIWWXkIlH9mc/edit): *Phantasm* Invocations (*Analyze Illusion* through *Obscure* — 11 Invocations) and *Shadow* Invocations (*Light Manipulation* through *Shadow Assault* — 5 Invocations).  
+26. **Q-248 —** [4.00.Matter](https://docs.google.com/document/d/1rfSba79Vovc2D7CAe5PYsuL4IY0aFxEo07bDBf4mMKQ/edit): *Enhancement* Invocations (*Reinforced Item* through *Repair* — 15 Invocations) and *Transmutation* Invocations (*Analyze Structure* through *Mutation* — 8 Invocations).  
+27. **Q-249 —** [4.00.Mental](https://docs.google.com/document/d/1HjcBpX83gSPxpQHwMsAXhyf8v8q6w2zBq7dG39CqFd0/edit): *Projection* Invocations (*Telepathy* through *Memory Edit* — 16 Invocations) and *Sense* Invocations (*Analyze Psyche* through *Super-Sense* — 11 Invocations).

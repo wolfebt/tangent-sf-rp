@@ -7,14 +7,14 @@ isMasterDoc: false
 masterDocId: "doc-operator-1-01-character-creation"
 category: "operator_rule"
 parent: "doc-operator-1-01-character-creation"
-order: 11
+order: 10
 perspective: "operator"
 entry_type: "Character Creation Rule"
 tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","character_creation","1.01.karma","mechanics"]
-updatedAt: "2026-11-04T09:33:29.376Z"
+updatedAt: "2026-11-30T18:37:20.249Z"
 costs:
   bp: 0
   credits: 0
@@ -37,101 +37,127 @@ sockets:
   allocated: []
 ---
 
-# 1.01.07 KARMA & PLOT POINTS
+# **1.01.07 KARMA & PLOT POINTS (1.01.Karma)**
 
-## **Mechanical Summary Matrix**| Karma / Meta-Resource | Cost / Limit | Activation Timing | Primary Mechanical & Narrative Effect |
-| :--- | :---: | :--- | :--- |
-| **Karma Pool Baseline** | `Base 3 KP` | Session Start Reset | Resets to maximum at the start of each game session (never via rest); `+1 KP` for Heroic actions. |
-| **1. I Got This** | `1 KP` | Declared **Before** Roll | Grants **Advantage** (`+1d10`, keep highest 2 on `2d10`; or roll damage dice twice and take higher) on any single roll. |
-| **2. Not What I Meant** | `1 KP` | Immediately **After** Roll | Rerolls a failed **Attribute Check** or **non-combat Skill Check** (excludes combat attack/damage rolls; must accept 2nd roll). |
-| **3. Shake it Off** | `1 KP` | Anytime While Affected | Reduces the severity of a temporary condition (*Poisoned, Stunned, Blinded, Exhausted*) by **1 stage**. |
-| **4. Second Wind** | `1 KP` | `1 Full Minute` Focus | Grants the full benefits of a **Light Rest** without requiring `1–3 hours` of downtime. |
-| **5. So Mote it Be** | `1 KP` | Simultaneous w/ Use | Activates a Metaphysic **Karma Feat** or boosts the power, range, or duration of a Metaphysic Discipline check. |
-| **6. By Will Alone** | `1 KP` | Proposed to Architect | Attempts a theoretically possible heroic feat or one-time rule/feature emulation at the Architect's discretion. |
-| **Plot Points** | Scenario-Bound | Anytime in Scenario | Temporary Architect-awarded narrative resource tracked separately from the Karma Pool maximum. |
-| **Negative Karma** | Max `CHA + 1` | When at `0 KP` | Allows spending into Karmic Debt; Architect calls in debt as **Disadvantage**, **Forced Rerolls**, or **NPC Benefits**. |
+* **Consolidation Queue ID:** Q-011 (\[CORE MODULE — CLEAN EDITION\] — TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM/operator/character\_creation/1.01.Karma)  
+* **Parent Chapter Hub:** [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit)  
+* **Canonical Formula & Errata Authority:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit) (307 Active Compendium Modules \| 83 Playable Species \+ 11 Lineage Hubs \| 100 Canonical 80-CP Archetypes)  
+* **Companion Cross-References:** [1.01.Attributes](https://docs.google.com/document/d/1a3Yn21-bvpa1EH6uMJODTaIQ79A6YTkZlfpeE9ZSIFc/edit) · [1.01.RestAndDying](https://docs.google.com/document/d/1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA/edit) · [1.07.Mechanics.SynergyAndAdvantage](https://docs.google.com/document/d/1DBNZ_dwGuDiOqxAHWoUE9uBwqh86MNF0Q4-KQw3F-RQ/edit) · [1.08.KarmaFeatures](https://docs.google.com/document/d/12_sILRWMfyyu4z_Om2C8CNAYMdFJtnPKSO2ujZLpji0/edit) · [1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit) · [4.00 METAPHYSICS](https://docs.google.com/document/d/1O6xCWxVOQKsvJMwpFPY6v_e7R7vGEFX4TJJaPu1mCMY/edit)  
+* **Focus Statement:** Complete rules for the **Karma Pool (Base 3 KP)**, Session Reset restoration, **Karmic Blessing (+2 Max KP, capped at Base 3 \+ max(0, Sum of All 6 Permanent Attribute Scores))**, all five universal 1 KP expenditure options (**I Got This**, **Not What I Meant**, **Shake it Off**, **Second Wind**, **By Will Alone**), the **Essence-Gated Metaphysical Amplification Rule** (replacing legacy Karma spending on Metaphysics), **Plot Points**, and **Negative Karma (Charisma Score \+ 1 Karmic Debt Limit)**.
 
-### 1. Karma Pool Basics
+# **Overview & Mechanical Authority Block**
 
-**Karma** is a foundational aspect of the Tangent SF RP system that provides players with a limited resource they can strategically use to influence various aspects of the game. It serves as a pool of points that can be spent to affect dice rolls, modify character actions, and even shape narrative outcomes.
+Every rule, formula, and character creation procedure in **Volume I: The Operator\&apos;s Manual** (operator/) is governed by these canonical mechanical invariants ([00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)):
 
-* **Default Pool (`3 KP`):** Characters have **3 Karma Points (KP)** by default.
-* **Session Reset:** Karma resets to maximum (Default `3`) at the start of every game session. It does **not** regenerate via rest.
-* **Heroic Gain:** The Architect may award **1 Karma Point** immediately for "Heroic" or "Awesome" actions.
-* **Restoration:** All Karma Points are fully restored at the start of each game session, and characters may also regain Karma Points through significant story moments (chapter milestones) or by performing "heroic" or awesome actions. Karma Points are never recovered by Light or Full Rest.
-* **Increasing Maximum Karma:** The **Karmic Blessing** Feature (`1.08.KarmaFeatures.md`) allows characters to increase their maximum Karma Pool by `+1` point (or more at higher tiers) per rank of the feature. Certain Origin and Occupation Traits (*Versatility, Guile, Critical Thinking, Risk-Taking, Self-Sufficiency*) also grant `+1` maximum Karma. Otherwise, the pool may be permanently increased by storyline milestones and Architect prerogative.
+* **Core Resolution & Opposed Ties (LAW-06):** 2d10 \+ Skill Rank \+ Attribute Modifier \+ Situational Modifiers vs. Challenge Rating (CR). Unopposed checks meet-or-beat static CR; in opposed combat rolls, **Defender Wins All Ties** (attacker must strictly exceed Defense). **Perception Base (INT \+ WIS)** governs all uses of Alertness, Attune, Insight, and Knowledge (Technology) (LAW-17), and active Skill Synergy grants \+1 per full 5 points over CR 10 on Attribute Checks and Saving Throws (LAW-16).  
+* **Advantage & Disadvantage:** Roll \+1d10 per stack of Advantage (keep the highest 2 dice) or Disadvantage (keep the lowest 2 dice). Opposing stacks cancel 1-for-1.  
+* **Critical Hit & Flat \-10 Fumble Resolution (LAW-06):**  
+  * **Critical Hit (Natural 20 / double-10s on 2d10, or expanded threat range 19, 18):** Attack Roll Total \= Rolled Dice \+ 10 (Natural 20 becomes 30, 19 becomes 29, 18 becomes 28\) \+ Base Attack Score, dealing 2x Base Weapon Damage Dice \+ Static Modifiers (rolled once) \+ Weapon/Elemental Critical Effect and Hit Location Impediment (lethal weapon strikes already target Health directly, whereas non-lethal stun/subdual crits target Vitality).  
+  * **Fumble (Natural 2 / double-1s on 2d10, or expanded fumble range 3, 4):** Replaces the rolled 2d10 dice total with a **flat \-10** (Total Score \= Base Attack/Check Score \- 10 across all fumble thresholds) \+ Situational Complication.  
+* **Character Point (CP) & Award Point (AP) Economy (LAW-02 & LAW-05):** Starting Operators receive **150 Character Points (CP)**, structured as an **80-CP Archetype Chassis** (100 Canonical Archetypes: \+3 Primary Attribute 15 CP, \+2 Secondary Attribute 10 CP, 4 Essential Skills at Rank 6 24 CP, 6 Supporting Skills at Rank 3 18 CP, 2 Signature Traits 2 CP \+ 3 Recommended Core Features 9 CP or 6 CP discounted with 3 CP flex \= 13 CP) plus a **70-CP Customization Budget** (or 150 CP Free-Build). Post-creation advancement uses **Award Points (AP)** (1 AP \= 1 CP); **AP stands exclusively for Award Points**, while Force Field shield pools use **Matrix Points (MP)** and armor-piercing uses **Weapon Penetration**.  
+* **Symmetrical 3-Pillar Sociological Backgrounds (60 SP \+ 6 Free Traits at 0 CP — LAW-04 & LAW-14):** Each of **Factions** ([1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit)), **Origins** ([1.05 ORIGINS](https://docs.google.com/document/d/1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY/edit)), and **Occupations** ([1.06 OCCUPATIONS](https://docs.google.com/document/d/1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4/edit)) grants **20 Skill Ranks (20 SP) \+ 2 Free Traits \+ Pillar Recommended Features** (-1 CP discount: 2 CP instead of 3 CP, minimum 1 CP), totaling **60 Background Skill Ranks \+ 6 Free Background Traits** (1 CP per extra trait). Practiced Vocations grant \+1 WS per 5-Rank Stage (+1 to \+6 WS, LAW-15).  
+* **Universal 1-for-1 Pricing, Personal TL/ML Shifts & Augmentation Law (LAW-05, LAW-11, LAW-13):** \+5 CP per \+1 Attribute, \-5 CP per \-1 Attribute, 1 CP per 1 Base Skill Rank (Ranks 0–20, Creation Cap Rank 11; Starting Metafocus Discipline Focus Cap \= 2 x Personal ML, Attune exempt, LAW-15), 1 CP per 1 Specialization Rank (Ranks 1–10 at Base 6+), and 1 CP per \+1 Skill Check or Save Modifier. Standard Operators begin at **Baseline TL 3 & ML 3** (+10 CP per \+1 up to Max Playable Operator TL 5 & ML 5; 10 CP Hindrance per \-1 below 3, capped at \+10 CP). All augmentations carry straight CP pricing plus a mandatory EUFT Credit (Cr) / Wealth Score (WS) hardware cost (LAW-13).  
+* **Dual-Track Pools, Mitigation, Synthetic Repair & Mortality (LAW-03, LAW-09, LAW-10, LAW-12, LAW-18):** Biological characters start with **Base 30 Vitality** (non-lethal endurance/buildup; overflows only at 0 Vitality; Rapid Recovery 10 \+ STA (min 5\) Light Rest / 100% Full Rest) and **Base 30 Health** (direct lethal trauma; Slow Recovery 0 Light Rest / 5 \+ STA (min 1\) Full Rest, 2x under CR 15 Knowledge (Medicine) Long-Term Care); Synthetics/Constructs start with **Base 60 Structure Points (SP)** (repaired via Vocation (Engineer) Rank 6+ and comparable TL/ML equipment vs. CR \= 15 \+ Area Structure Damage). Pools scale strictly at **\+5 points per 1 CP** (Standard Creation Cap: 60 Vitality / 60 Health / 120 SP, zero Stamina scaling); Biological Concussive damage splits 50% Vitality / 50% Health (100% SP on Synthetics). Damage resolves via (1) Force Field Matrix Points (MP) \-\&gt; (2) **Cross-Domain Diminishing Returns Armor Stacking** (Highest\_Domain\_DR \+ sum(ceil(Additional\_Domain\_DR / 5))) minus Weapon Penetration \-\&gt; (3) STA Base Toughness (0 floor). At 0 Health, Stability \= STA \+ 5 (WIS \+ 5 non-corporeal), escalating Fortitude Save CR 10 \+ 1/round (self-stabilize by 5+, external CR 15 Knowledge (Medicine)), death at 0 Stability or single hit \&gt;= STA, and revivification incurs **\-5 Award Points (AP) Debt** and 0 Karma. **Essence Pool \= Sum(6 Attributes) \+ Attune Rank** (+5/CP), and all Metaphysical amplifications spend **Essence** rather than Karma (LAW-20).  
+* **Personal Hindrance Cap (+10 CP Maximum):** Personal character Hindrances grant at most **\+10 CP** during creation. Innate Species disadvantages, Non-Attribute (-25 CP) structural flaws, and Stigmas are exempt.
 
-### 2. Using Karma Points (`1 KP` Expenditures)
+# **Part I — Alignment & Summary Matrix Table**
 
-Karma Points can be spent to activate various effects, though they do not guarantee an automatic success. These effects are in addition to any other modifiers and stack accordingly. Critical failures (`Natural 2` / double-1s on `2d10`) and critical successes (`Natural 20` / double-10s on `2d10`) are adjudicated according to standard core resolution mechanics.
+| Karma / Narrative Resource | Cost / Limit | Activation Timing | Primary Mechanical & Narrative Effect |
+| :---- | :---- | :---- | :---- |
+| **Karma Pool Baseline** | Base 3 KP | Session Start Reset | Resets to maximum at the start of each game session (never via rest); \+1 KP awarded immediately for Heroic actions; \+2 Max KP per *Karmic Blessing* purchase (up to Base 3 \+ max(0, Sum of 6 Attributes)). |
+| **1\. I Got This** | 1 KP | Declared **Before** Roll | Grants **Advantage** (+1d10, keep highest 2 dice on 2d10; or roll weapon damage dice twice and take the higher total) on any single roll. |
+| **2\. Not What I Meant** | 1 KP | Immediately **After** Roll | Rerolls a failed **Attribute Check** or **non-combat Skill Check** (excludes combat attack and damage rolls; must accept second roll). |
+| **3\. Shake it Off** | 1 KP | Anytime While Affected | Reduces the severity of a temporary condition (*Poisoned, Stunned, Blinded, Exhausted, Frightened*) by **1 stage** (or clears a single-stage condition). |
+| **4\. Second Wind** | 1 KP | 1 Full Minute Focus (10 Rounds) | Grants full **Light Rest** benefits (10 \+ STA (min 5\) Vitality, Key Attribute Modifier (min 1\) Essence, clears Fatigue/Exhausted, refreshes Synthetic operational energy and encounter features; 0 Health / 0 physical SP). |
+| **5\. By Will Alone** | 1 KP | Proposed to Architect | Attempts a theoretically possible heroic action, one-time rule nudge, or temporary basic Feature emulation at the Architect's discretion. |
+| **Metaphysical Amplification (Essence Domain)** | **1+ Essence** (0 KP) | Simultaneous w/ Casting | Metaphysic Discipline and Invocation boosts (potency, range, 1 Round/Stage \-\> 1 Minute/Stage duration, and metaphysical Feature enhancements) spend **Essence** under [4.00 METAPHYSICS](https://docs.google.com/document/d/1O6xCWxVOQKsvJMwpFPY6v_e7R7vGEFX4TJJaPu1mCMY/edit), never Karma. |
+| **Plot Points** | Scenario-Bound | Anytime in Scenario | Temporary Architect-awarded narrative resource tracked separately from the Karma Pool maximum for the current scenario or story arc. |
+| **Negative Karma** | Max CHA \+ 1 (min 1\) | When at 0 KP | Allows spending into Karmic Debt; Architect calls in debt (1 point cleared per backlash) as **Disadvantage**, **Forced Rerolls**, or **NPC Benefits**. |
 
-#### 1. I Got This (Roll with Advantage — `1 KP`)
+# **Part II — Complete Unabridged Profiles & Rules Entries**
+
+## **1\. Karma Pool Basics**
+
+**Karma** is a foundational aspect of the Tangent SF RP system that provides players with a limited probability-shaping and narrative resource they can strategically use to influence pivotal moments in play. It serves as a pool of points spent to sway dice rolls, push past physical limits, and shape dramatic outcomes, while general Operator Karma specializations reside in [1.08.KarmaFeatures](https://docs.google.com/document/d/12_sILRWMfyyu4z_Om2C8CNAYMdFJtnPKSO2ujZLpji0/edit).
+
+* **Default Pool (3 KP):** Characters begin play with **3 Karma Points (3 KP)** by default.  
+* **Session Reset:** Karma resets to maximum (Default 3 KP, or the character\&apos;s modified Maximum Karma Pool) at the start of every game session. It does **not** regenerate via Light Rest or Full Rest.  
+* **Heroic Gain:** The Architect may award **1 Karma Point (1 KP)** immediately for exceptional "Heroic" or "Awesome" actions during play.  
+* **Restoration & Revivification Drain:** All Karma Points are fully restored at the start of each game session, and characters may also regain Karma Points through significant story moments (chapters or campaign milestones) or heroic actions. Karma Points are never recovered by Light or Full Rest. Upon **Revivification** from clinical death ([1.01.RestAndDying](https://docs.google.com/document/d/1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA/edit)), the character immediately loses all remaining Karma Points (**Karma Pool drops to 0**) alongside incurring **\-5 Award Points (AP) Debt**.  
+  **Increasing Maximum Karma (Karmic Blessing & Background Traits):**  
+  1. **Karmic Blessing Feature (+2 Max KP per Purchase):** Purchasing the **Karmic Blessing** Feature (\[Multiple\], 3 CP Standard / 2 CP Recommended in [1.08.KarmaFeatures](https://docs.google.com/document/d/12_sILRWMfyyu4z_Om2C8CNAYMdFJtnPKSO2ujZLpji0/edit)) permanently increases the character\&apos;s **Maximum Karma Pool by \+2 Karma Points** per purchase (for example, raising Default 3 KP to 5 KP on the first purchase and unlocking 4+ Max KP prerequisites such as *Charmed*). Feature purchases of *Karmic Blessing* cannot raise a character\&apos;s Maximum Karma Pool above **Base 3 \+ max(0, Sum of All 6 Permanent Attribute Scores)** (minimum ceiling of 5 KP on the first purchase; see [1.01.Attributes](https://docs.google.com/document/d/1a3Yn21-bvpa1EH6uMJODTaIQ79A6YTkZlfpeE9ZSIFc/edit)).  
+  2. **Background Traits & Milestones (+1 Max KP):** Qualifying Sociological Background Traits (*Versatility, Guile, Critical Thinking, Risk-Taking, Self-Sufficiency*) grant **\+1 Maximum Karma Point**, and the pool may also be permanently increased through campaign storyline milestones and Architect prerogative.
+
+## **2\. Using Karma Points (1 KP Universal Expenditures)**
+
+Karma Points can be spent by any Operator to activate the five universal 1 KP effects below, though spending Karma never guarantees an automatic success unless paired with a specific Feature such as *Ultimate Effort* ([1.08.KarmaFeatures](https://docs.google.com/document/d/12_sILRWMfyyu4z_Om2C8CNAYMdFJtnPKSO2ujZLpji0/edit)). These effects apply in addition to other valid modifiers and stack accordingly ([1.07.Mechanics.SynergyAndAdvantage](https://docs.google.com/document/d/1DBNZ_dwGuDiOqxAHWoUE9uBwqh86MNF0Q4-KQw3F-RQ/edit)). Critical failures (Natural 2 / double-1s on 2d10, flat \-10 replacement) and critical successes (Natural 20 / double-10s on 2d10, Rolled Dice \+ 10\) resolve according to standard core resolution rules ([3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit)). General Operator **Karma Features** in [1.08.KarmaFeatures](https://docs.google.com/document/d/12_sILRWMfyyu4z_Om2C8CNAYMdFJtnPKSO2ujZLpji0/edit) (*Beginner's Luck, Believer, Devout, True Faith, Charmed, Inspiration, Seize Initiative, Surge, Ultimate Effort*) are likewise open to all qualifying Operators under their own listed 0 KP, 1 KP, or 2 KP costs and timing windows.
+
+### **1\. I Got This (Roll with Advantage — 1 KP)**
 
 This Karma Point expenditure option allows players to gain **Advantage** on any single roll:
 
-* **Declaration:** The player must declare they are using *"I Got This"* **before** making the roll.
-* **Any Single Roll:** It can be used on any dice roll, including ability/attribute checks, skill checks, attack rolls, saving throws, and even damage rolls. This versatility makes it a valuable tool across every situation.
-* **Advantage:** On a `2d10` check, gaining Advantage means rolling an extra `+1d10` (`3d10` total) and keeping the **highest 2 dice** (or on a damage roll, rolling the damage dice twice and taking the higher result). This significantly increases the character's chance of success.
+* **Declaration:** The player must declare they are using *"I Got This"* **before** making the roll.  
+* **Any Single Roll:** It can be used on any dice roll, including Attribute Checks, Skill Checks, Attack Rolls, Saving Throws, and Weapon Damage Rolls. This versatility makes it valuable across every operational situation.  
+* **Advantage Mechanics:** On a 2d10 check, gaining Advantage means rolling an extra **\+1d10** (3d10 total) and keeping the **highest 2 dice**; on a weapon damage roll, it means rolling the weapon\&apos;s damage dice twice and taking the higher total ([3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit)).
 
-#### 2. Not What I Meant (Non-Combat Reroll — `1 KP`)
+### **2\. Not What I Meant (Non-Combat Reroll — 1 KP)**
 
-This option of the Karma mechanic allows a player to reroll an Attribute Check or a non-combat Skill Check:
+This Karma expenditure allows a player to reroll a failed Attribute Check or non-combat Skill Check:
 
-* **Timing:** The player must declare they are using *"Not What I Meant"* **immediately after** the initial roll.
-* **Scope:** It applies strictly to **Attribute Checks** (*Strength/Might, Agility/Reflex, Stamina/Fortitude, Intellect/Reason, Wisdom/Willpower, Charisma/Etiquette*) and **non-combat Skill Checks** (*Knowledge [Technology], Knowledge [Medicine], Computers, Diplomacy,* etc.). This **excludes** attack rolls, damage rolls, and other combat-specific rolls.
-* **Acceptance:** The second roll's result must be accepted, even if it is worse than the first.
+* **Timing:** The player must declare they are using *"Not What I Meant"* **immediately after** the initial roll.  
+* **Scope:** It applies strictly to **Attribute Checks and Saving Throws** (*Strength/Might, Agility/Reflex, Stamina/Fortitude, Intellect/Reason, Wisdom/Willpower, Charisma/Etiquette* — [1.01.Attributes](https://docs.google.com/document/d/1a3Yn21-bvpa1EH6uMJODTaIQ79A6YTkZlfpeE9ZSIFc/edit)) and **non-combat Skill Checks** (*Knowledge (Technology), Knowledge (Medicine), Computers, Diplomacy*, and other non-combat skills — [1.07.Mental.Knowledge](https://docs.google.com/document/d/1QJ3jGkq1fieYPAjzCAPZdXz16Bt3obI_i6d8htrQzbA/edit)). This **excludes** combat attack rolls, damage rolls, and active combat defense rolls.  
+* **Acceptance:** The second roll\&apos;s result must be accepted, even if it is lower than the first.
 
-#### 3. Shake it Off (Condition Severity Reduction — `1 KP`)
+### **3\. Shake it Off (Condition Severity Reduction — 1 KP)**
 
-This Karma Point expenditure option allows characters to reduce the severity of temporary conditions affecting them:
+This Karma Point expenditure option allows characters to reduce the severity of temporary conditions affecting them ([3.00.StatusEffects](https://docs.google.com/document/d/1M8Km3rzQpADuziB4IJN8dyxJ8PA4IgRq8zyL1DPtS5Q/edit)):
 
-* **Temporary Conditions:** These are short-term effects that hinder a character's abilities or actions. Examples include being *Poisoned*, *Stunned*, *Blinded*, *Exhausted*, or *Frightened*.
-* **Severity Stages:** Many conditions have severity levels, such as *Poisoned (Minor, Major, Critical)*.
-* **One Stage Reduction:** Spending a Karma Point (`1 KP`) allows the character to reduce the condition's severity by **one stage**. For example, a character suffering from *Major Poisoning* reduces it to *Minor Poisoning* (and a single-stage condition is shaken off).
-* **Timing:** This can be used anytime the character is suffering from a temporary condition.
+* **Temporary Conditions:** Applies to short-term debilitating effects that hinder a character\&apos;s abilities or actions, including *Poisoned*, *Stunned*, *Blinded*, *Exhausted*, or *Frightened*.  
+* **Severity Stages:** Many conditions progress across severity tiers, such as *Poisoned (Minor, Major, Critical)*.  
+* **One Stage Reduction:** Spending **1 Karma Point (1 KP)** reduces the condition\&apos;s severity by **one stage**. For example, a character suffering from *Major Poisoning* reduces it to *Minor Poisoning*, while a single-stage temporary condition is shaken off completely.  
+* **Timing:** May be declared anytime while the character is suffering from a qualifying temporary condition.
 
-#### 4. Second Wind (Instant Light Rest — `1 KP`)
+### **4\. Second Wind (Instant Light Rest — 1 KP)**
 
-This Karma Point expenditure option allows a character to quickly refresh their abilities and resources, bypassing the need for a Light Rest:
+This Karma Point expenditure option allows a character to rapidly refresh their non-lethal reserves and encounter cooldowns, bypassing the multi-hour duration of a standard Light Rest:
 
-* **Replaces Light Rest:** A **Light Rest** (`1.01.RestAndDying.md`) is a short period of downtime (`1 to 3 hours`) during which characters recover spent Vitality (`10 + STA`), Essence, or limited-use features. *"Second Wind"* allows a character to achieve the exact same benefits without needing to take a multi-hour Light Rest.
-* **1 Full Minute:** Using *"Second Wind"* requires the character to spend **1 full minute** (10 rounds) focusing on themselves and their inner reserves. This represents the character drawing upon their willpower and determination to push through fatigue and replenish their energy.
-* **Specific Benefits:** The exact benefits of using *"Second Wind"* depend on the character's traits, abilities, and features. Generally, it restores Light Rest Vitality/Essence and refreshes abilities that have a limited number of uses per encounter/rest period, such as special attacks, traits, or features.
+* **Replaces Light Rest (1 to 3 Hours):** A standard **Light Rest** ([1.01.RestAndDying](https://docs.google.com/document/d/1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA/edit)) requires 1 to 3 hours of low-intensity downtime (Nap, Lounging, or Light Duty, up to 4/day). *"Second Wind"* grants the exact recovery benefits of a completed Light Rest without requiring hours of downtime.  
+* **1 Full Minute (10 Rounds):** Using *"Second Wind"* requires the character to spend **1 full minute (10 combat rounds)** focusing inward on breathing, equilibrium, and willpower.  
+* **Exact Pool & Feature Recovery (LAW-10 & LAW-12):** Completing *"Second Wind"* restores **10 \+ Stamina Score Vitality (minimum 5\)**, restores **Key Attribute Modifier Essence (minimum 1\)**, clears Fatigue / *Exhausted*, refreshes Synthetic and Construct operational energy states, and resets traits or features keyed to an encounter or Light Rest cooldown. In accordance with Dual-Track trauma and construct repair laws, *"Second Wind"* restores **0 lethal Health** and **0 physical Structure Points (SP)** (which require Full Rest / medical care or Vocation (Engineer) Rank 6+ physical repair respectively).
 
-#### 5. So Mote it Be (Metaphysical Amplification — `1 KP`)
+### **5\. By Will Alone (Heroic Rule-Bending — 1 KP)**
 
-This Karma Point expenditure option interacts with a character's metaphysical abilities, enhancing their power or enabling special feats:
+This expenditure allows characters to attempt extraordinary, narrative-defining actions that push past the boundaries of their normal capabilities:
 
-* **Metaphysics Users:** This option is available exclusively to characters who have access to metaphysical abilities (*Awakened* or *Special Ability*), such as magic, psychic powers, or other supernatural Resonance forces.
-* **Karma Feat Activation:** A Karma Point (`1 KP`) can be spent to activate a **Karma Feat**, which is a special ability or enhancement tied to the character's metaphysical disciplines (`1.08.KarmaFeatures.md`). These feats grant temporary bonuses, unique metamagic effects, or powerful amplified manifestations.
-* **Skill Boost:** Alternatively, a Karma Point can be used to boost the effectiveness of a metaphysical skill check. This can increase the power of an invocation, expand the range of a psychic ability, or extend the duration of a supernatural effect (such as extending *Dimension [Summoning]* or *Illusion [Shadow]* from `1 Round per Rank` to `1 Minute per Rank`).
-* **Simultaneous Use:** The Karma Point expenditure must be declared **simultaneously** with the use of the metaphysical skill or feat. This means the player decides to use *"So Mote it Be"* at the exact same time they declare they are using the skill or feat, **not** after the roll is made.
+* **Architect\&apos;s Discretion:** Players propose an exceptional action, and the Architect adjudicates whether it is plausible within the physics, stakes, and tone of the scene and the character\&apos;s potential.  
+* **Possible but Challenging:** The proposed feat must be theoretically achievable through extreme effort, improvisation, or situational leverage even if not covered by an existing skill or owned Feature. Valid applications include a one-time situational rule nudge for a single action, temporary one-scene emulation of a basic Feature, or utilizing an environmental detail in an unexpected heroic way.  
+* **Karma Point Cost:** Attempting the action costs **1 Karma Point (1 KP)** upfront, regardless of whether the subsequent roll succeeds or fails.  
+* **No Automatic Success:** Spending the Karma Point unlocks the attempt rather than guaranteeing the outcome; the Architect may require an Attribute Check, Skill Check, or elevated CR challenge to resolve execution.
 
-#### 6. By Will Alone (Heroic Rule-Bending — `1 KP`)
+### **Metaphysical Amplification Domain Boundary (Essence Replaces Karma on Metaphysics)**
 
-This is a unique Karma Point expenditure, allowing characters to attempt actions that push the boundaries of their normal capabilities:
+Metaphysical manifestations, Discipline enhancements, and Invocation boosts are governed exclusively by the **Essence Pool** (STR \+ AGI \+ STA \+ INT \+ WIS \+ CHA \+ Attune Rank) rather than the Karma Pool:
 
-* **Architect's Discretion:** The core of *"By Will Alone"* is the Architect's judgment. Players propose an action, and the Architect decides if it is possible within the game world and the character's potential.
-* **Possible but Challenging:** The action must be something that is not explicitly covered by the character's existing skills or abilities, but is theoretically achievable with extreme effort, luck, or a strong narrative justification. The effect can involve a one-time nudge of a rule for one action or event in the character's favor, the temporary emulation of a basic Feature for the event or scene, and similar low-end temporary game tweaks for character agency (with the Architect's approval for the ongoing story).
-* **Karma Point Cost:** Attempting the action requires spending **1 Karma Point (`1 KP`)**, regardless of success or failure. This represents the character tapping into their deepest inner reserves or pushing their luck.
-* **No Guarantee:** Even with a Karma Point spent, success is not guaranteed. The Architect may call for an Attribute Check, a Skill Check, or a unique high-CR challenge to resolve the action's outcome.
+* **Zero Karma Expenditure on Metaphysic Boosts:** Practitioners with *Awakened* or *Special Ability* ([1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)) do **not** spend Karma Points to activate metaphysical boosts or Invocation extensions (replacing legacy *"So Mote it Be"* / *"Karma Feat"* spending).  
+* **Simultaneous Essence Amplification:** Whenever an Awakened practitioner amplifies a metaphysical manifestation—such as extending Invocation duration from 1 Round per Stage to 1 Minute per Stage (for example, *Summon Creature* or *Create Object* in [4.00.Dimension](https://docs.google.com/document/d/1yf96dNIA328BVldDGHuSzVd0gJ789iSjQJT9oCNRmGg/edit) and umbral manifestations in [4.00 METAPHYSICS](https://docs.google.com/document/d/1O6xCWxVOQKsvJMwpFPY6v_e7R7vGEFX4TJJaPu1mCMY/edit)), boosting Discipline potency/range, or fueling metaphysical Feature enhancements—that amplification is paid in **Essence** (1 Essence simultaneous surcharge in addition to any environmental activation Essence cost, or via 2 direct unmitigated Health per 1 Essence under *The Burn* when at 0 Essence), declared **simultaneously** when casting. *(Note: Awakened Operators may still use universal Karma options such as **Second Wind** to recover Key Attribute Modifier (min 1\) Essence via a 1-minute Light Rest, or **I Got This** prior to a roll.)*
 
-### 3. Plot Points
+## **3\. Plot Points**
 
-**Plot Points** are a special resource in Tangent SF RP, awarded by the Architect to players who actively engage with the story and its challenges:
+**Plot Points** are a scenario-specific narrative resource awarded by the Architect to players who actively lean into dramatic complications and story challenges:
 
-* **Separate from Karma Pool:** Plot Points function similarly to Karma Points, allowing players to influence rolls and actions. However, they are a separate resource and **do not count toward the character's Karma Pool maximum**.
-* **Temporary and Specific:** Plot Points are temporary and must be used within the specific scenario or story arc they were awarded in. This encourages players to use them strategically and think about how they can best contribute to the unfolding narrative.
-* **Compensation and Balance:** Plot Points are often granted to characters who find themselves in situations beyond their control (such as narrative ambushes, capture, or unavoidable setbacks), as a form of compensation or to help balance the challenges they face. This ensures that all players have a meaningful impact on the story, even when circumstances are stacked against them.
+* **Separate from Karma Pool:** Plot Points spend just like Karma Points (1 Plot Point for any standard 1 KP expenditure), but they are tracked separately and **do not count toward or against the character\&apos;s Maximum Karma Pool**.  
+* **Temporary and Scenario-Bound:** Plot Points are temporary and expire at the conclusion of the specific scenario, mission, or story arc in which they were awarded, encouraging immediate tactical and dramatic use rather than hoarding.  
+* **Compensation and Narrative Balance:** Architects frequently award Plot Points when characters endure unavoidable plot setbacks beyond their control—such as narrative ambushes, capture, equipment loss, or scripted emergencies—ensuring every Operator retains meaningful agency in pivotal scenes.
 
-### 4. Negative Karma (Karmic Debt)
+## **4\. Negative Karma (Karmic Debt)**
 
-**Negative Karma** allows characters to push their luck past zero and face future narrative and mechanical consequences for their actions:
+**Negative Karma** allows desperate Operators to push their fortune below zero at the price of binding future adversity:
 
-* **Architect's Discretion:** The allowance of Negative Karma is at the Architect's discretion, who decides when and how to apply its backlash effects, tailoring them to the specific situation and the character's actions. Incurring Negative Karma points is initiated by the players themselves.
-* **Spending Karma into the Negatives (`Charisma Score + 1` Limit):** Characters can choose to spend Karma Points even when they have none (`0 KP`) left, effectively going into **"Karmic Debt."** This debt is strictly limited to a maximum of the character's **Charisma Score + 1** (minimum `1` at `CHA 0`).
-* **Karmic Effects:** Negative Karma Points allow the Architect to introduce various effects that hinder the character or benefit their opponents. These effects are narrative and mechanical in nature, reflecting the character's misfortune or the universe balancing the scales (each triggered effect clears `1` point of Negative Karma debt):
-  * **Disadvantage on Rolls:** A common Karmic effect is imposing **Disadvantage** on the character's `2d10` rolls (rolling an extra `+1d10` and keeping the lowest 2 dice), significantly reducing their chances of success at a critical moment.
-  * **Rerolls:** The Architect may also force the character to **reroll** a successful roll, introducing sudden uncertainty and potentially turning a victory into a failure.
-  * **NPC Benefits:** Negative Karma can also positively affect NPCs who are directly opposing the character. This can manifest as increased luck, improved skill execution, or unexpected tactical advantages that help them overcome the character's efforts.
+* **Architect\&apos;s Discretion:** Allowing Negative Karma in a campaign or scene rests with the Architect, who determines when and how accumulated Karmic Debt comes due. Entering Karmic Debt is always initiated voluntarily by the player.  
+* **Spending into Karmic Debt (Charisma Score \+ 1 Limit):** When at **0 KP**, a character may continue spending Karma Points into negative values ("Karmic Debt") up to a maximum debt ceiling equal to **Charisma Score \+ 1 (minimum 1 point of debt capacity at CHA 0 or lower)**.  
+* **Karmic Backlash Effects (1-for-1 Debt Clearing):** Each time the Architect triggers one of the following narrative or mechanical backlash effects against an indebted Operator, **1 point of Negative Karma debt is cleared**:  
+  * **Disadvantage on Rolls:** The Architect imposes **Disadvantage** on a critical 2d10 check (rolling \+1d10 and keeping the **lowest 2 dice**), sharply increasing failure risk at a decisive moment.  
+  * **Forced Rerolls:** The Architect forces the indebted character to **reroll a successful check or attack**, potentially turning a narrow triumph into a setback.  
+  * **Opposition Benefits:** Fortune swings directly in favor of an opposing NPC or hazard—granting an adversary Advantage, a sudden tactical opening, or an unexpected environmental break against the character.
+
 

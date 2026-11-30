@@ -7,14 +7,14 @@ isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 200
+order: 201
 perspective: "operator"
 entry_type: "Skill Mechanics"
 tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","skills","1.07.mechanics.skillgroups","mechanics"]
-updatedAt: "2026-11-10T19:53:09.875Z"
+updatedAt: "2026-11-30T18:37:20.499Z"
 costs:
   bp: 0
   credits: 0
@@ -37,338 +37,161 @@ sockets:
   allocated: []
 ---
 
-# **1.07.14 SKILL GROUPS & TITLES (DETAILED TIERS)**
+# **1.07.Mechanics.SkillGroups — Skill Groups, Background Allocations & Detailed Tier Titles**
 
-## **SKILL RANK TIERS & BENEFITS MATRIX**
+* **Queue ID & Roster Classification:** Q-189 — CORE SKILL MECHANICS MODULE — CLEAN EDITION (Child Skill Module 03 of 20 in [operator/skills/](https://drive.google.com/drive/folders/1oQeSYK39A4p8ZSu-LHbwwk4Mnkcoyzre) — Volume I: The Operator's Manual, Chapter 1.07 SKILLS across the 309 Active Native Google Documents of [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3))  
+* **Compendium Path:** TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM/operator/skills/1.07.Mechanics.SkillGroups  
+* **Breadcrumb & Canonical Skill Authority (LAW-01 through LAW-45):** Governed by parent chapter hub [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (Q-186), pinned mathematical engine [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit) (Q-004), [1.01.StartingWealthAndMeta](https://docs.google.com/document/d/1W8WflPtBjsKAcWcFCaqSj215mFKUnTMdWUlYyfDjocQ/edit) (Q-007), [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) (Q-009), [1.01.Experience](https://docs.google.com/document/d/1PbEsE6e45XxDinb2L7x-W3DK4cD9JBuklv2BM2sg-uU/edit) (Q-010), [1.01.Karma](https://docs.google.com/document/d/17L3kQWg1uSY7PW81_1PbQHsH2Kq2DFm8ftDwdarUMnc/edit) (Q-011), [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022), [1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit) (Q-117), [1.05 ORIGINS](https://docs.google.com/document/d/1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY/edit) (Q-160), and [1.06 OCCUPATIONS](https://docs.google.com/document/d/1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4/edit) (Q-172). Enforces 2d10 bell-curve resolution vs. Challenge Rating (CR), Defender Wins All Opposed Combat Ties (LAW-06), universal straight 1 CP \= 1 Skill Rank pricing across Operators and all 83 Playable Species (LAW-05 & LAW-33; 1 AP \= 1 CP post-creation per LAW-24), symmetrical 0-CP 60-SP \+ 6 Free Background Traits (2 Faction \+ 2 Origin \+ 2 Occupation, Max \+2 WS total trait cap & Cross-Pillar Non-Stacking) \+ Dual-Access Recommended Features (-1 CP \-\> 2 CP, min 1 CP per LAW-04 & RIP-006), Operator TL 3 / ML 3 at 0 CP baseline vs. Civilizational NPC Education Benchmarks (LAW-14, LAW-32, LAW-34), 6-stage \+1 WS to \+6 WS Vocation progression & 2 x Personal ML starting Discipline Focus cap (LAW-15, RIP-081), Vocation (Engineer) Rank 6+ SP repair (LAW-12), Active CR 10 Synergy (LAW-16), Single-Stat Skill Governance & WIS-Based Perception Track (LAW-44), 0 KP Essence-only Metaphysics (LAW-20), CR 15 Knowledge (Medicine) (LAW-21), strict 27-Vocation vs. 20-Knowledge taxonomy (LAW-43), and the 7-action successive skill and combat action line (LAW-45 — full-round movement commitment uses Accelerated Movement paces in [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit), while split-action rounds use 1x Base Speed plus Athletics/Acrobatics-checked intertwined move actions).  
+* **Archive Provenance:** Synthesized 100% unabridged from Source A ([1.07.Mechanics.SkillGroups.md](https://drive.google.com/file/d/1h4lEkXZWxrbf-7VOqU5eMJ5dzJaTieko/view) & [1.07 SKILLS.md](https://drive.google.com/file/d/1zxoF-XLirmBPf1MpbTuSQ5CWx8Kao41f/view)) and Source B ([Codex 1.07 SKILLS](https://docs.google.com/document/d/1mjixv5rlRqd68R0LWOG806G_b3kWx-ofhkxDNhk-ZCE/edit) — SKILL SOURCES lines 220–235, SKILL GROUPS & TITLES lines 305–360, and Detailed Tier Breakdowns: Untrained through Pinnacle lines 2096–2317), with resolved Stage-2 discrepancies archived in [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit) and indexed in [00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit).  
+* **Focus Statement:** Complete unabridged governance of the five canonical Skill Groups (80 Base Skills with 800 Specialties \+ Attune with 10 Specialties \+ 6 Disciplines / 12 Foci \= 87 Canonical Skills / 93 Foci-Expanded Tracks), Character Creation Background Skill Allocations (Species \+ 20 SP Faction \+ 20 SP Origin \+ 20 SP Occupation \= 60 SP at 0 CP plus Civilizational TL/ML calibration), and all seven detailed Skill Rank Tier profiles (Untrained Rank 0 through Pinnacle Rank 26–30) across Physical, Mental, Social, Technical, and Combat domains.
 
-| Rank Range | Tier Title | Rushed Work Modifier | Meticulous Work Modifier | Special Tier Capabilities |
-| :---: | :--- | :---: | :---: | :--- |
-| **0** | **Untrained** | 1 step worse (`-4/-8`) | 1 step worse (`+0/+2/+4`) | Clumsy execution; cannot attempt Trained-Only tasks without features. |
-| **1 – 5** | **Novice** | Standard (`-2/-4/-8`) | Standard (`+2/+4/+6/+8`) | Apprentice proficiency; unlocks Trained-Only checks. |
-| **6 – 10** | **Trained** | Standard (`-2/-4/-8`) | Standard (`+2/+4/+6/+8`) | Professional competence; unlocks Skill Specialization & `+2` Synergy. |
-| **11 – 15** | **Expert** | Reduced by `3` (`+1` per stage) | `+3` per step | **Skillful Professional:** Rapid execution; `+4` Synergy. |
-| **16 – 20** | **Master** | Reduced by `4` | `+4` per step (`+50%`: `3/6/9/12`) | **Base Skill Ceiling (`Max 20`):** Masterwork precision and sector-wide renown. |
-| **21 – 25** | **Grand Master** *(Base + Spec)* | Halved (`-1/-2/-4`) | `+5` per step | **Virtuoso (`Skill + 1 Spec`):** May choose to **Take 10** in any situation. |
-| **26 – 30** | **Pinnacle** *(Base + Spec)* | Reduced by `5` / Halved | `+5` per step | **Golden Rule & Advantage (`Skill + 1 Spec`):** May **Take 10** in any situation & roll with **Advantage**. |
+# **Part I — Background Allocation Sources & 7-Tier Progression Matrices**
 
-> **Canonical Range Rule:** Base Skill Ranks progress from **`0` to `20`** (`Untrained` through `Master`). Reaching **`21–30`** (`Grand Master` and `Pinnacle`) requires adding **1 Specialization Sub-Skill (`Rank 1–10`, `1 SP/CP` per rank)** to the Base Skill.
+## **Section 1\. Foundational Skill Allocation Sources Matrix (LAW-04, LAW-05, LAW-14, LAW-15, LAW-32, & LAW-34)**
 
----
+| Creation Source | Canonical Allocation | CP / AP Cost | Governing Scope & Canonical Constraints |
+| :---- | :---- | :---- | :---- |
+| [**Species Heritage**](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) | Variable by Species Lineage | **1 CP \= 1 Rank** (Fixed Species CP per LAW-05 & LAW-33) | Reflects innate biological instincts, educational systems, or species-wide cultural traditions (0 package discount). |
+| [**Faction Affiliation**](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit) | 20 Skill Points (SP) \+ 2 Free Faction Traits | 0 CP Baseline | Allocated across suggested civic, martial, academic, or metaphysical Faction skills; grants Dual-Access \-1 CP Recommended Features. |
+| [**Origin Upbringing**](https://docs.google.com/document/d/1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY/edit) | 20 Skill Points (SP) \+ 2 Free Origin Traits | 0 CP Baseline | Allocated across planetary/habitat Society Skills (Agricultural through Urban); grants Dual-Access \-1 CP Recommended Features. |
+| [**Occupation Career**](https://docs.google.com/document/d/1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4/edit) | 20 Skill Points (SP) \+ 2 Free Occupation Traits | 0 CP Baseline | Allocated across career Professional Skills (Adept through Specialist); completes **60 SP \+ 6 Free Traits** (Max \+2 WS cap & Non-Stacking per LAW-04) \+ Dual-Access \-1 CP Features (RIP-006). |
+| [**Tech & Meta Levels**](https://docs.google.com/document/d/1W8WflPtBjsKAcWcFCaqSj215mFKUnTMdWUlYyfDjocQ/edit) | Personal TL 3 / ML 3 Default vs. NPC TL/ML Benchmarks | 0 CP Default (+/-10 CP Personal Shift; LAW-34 Cap-Exempt Refunds) | Operator 0-CP 60 SP comes strictly from Faction+Origin+Occupation (LAW-14); Civilizational TL/ML Benchmarks (+10–+50 SP) calibrate NPC/world baselines; starting Discipline Focus Cap \= **2 x Personal ML** (Attune Cap 11 per LAW-15). |
+| [**CP / AP Customization**](https://docs.google.com/document/d/1PbEsE6e45XxDinb2L7x-W3DK4cD9JBuklv2BM2sg-uU/edit) | Freeform Operator Choice (Base & Rank 6+ Specializations) | **1 CP \= 1 Rank** (1 AP \= 1 CP Post-Creation per LAW-24) | Combined starting Base Skill Ranks from all sources cannot exceed **Rank 11** (Expert entry) at creation; Base ceiling Rank 20 (Master), Rank 30 (Pinnacle) with Specialization. |
 
-# **SKILL GROUPS & TITLES**
+## **Section 2\. Detailed 7-Tier Skill Rank Progression, Successive Actions (LAW-45), Vocation WS & Time Matrix**
 
-Skills are categorized into five groups: Physical Skills, Mental Skills (further divided into Knowledge and Vocation categories), Social Skills (including Manipulation and Expression categories), Metafocus Skills (encompassing Metafocus Disciplines, Attune and Special Abilities), and Combat Skills (unarmed combat, defense and all weapons training).
+| Rank Range | Tier Title | Rushed Work Modifier | Meticulous Work Modifier (4 Steps) | Successive Actions (LAW-45 — All Coupled Skills) & Focus | Special Tier Capabilities, Synergy & Vocation WS (LAW-15) |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| **0** | **Stage 0: Untrained** | 1 step worse (-4 / \-8; \-75% barred) | 1 step worse (+0 / \+2 / \+4 / \+6) | 1st (+0) & 2nd (-5) Universal (-2 Unskilled) / \+0 Focus | Clumsy execution; barred from Trained-Only tasks without qualifying Features/skillsofts. |
+| **1 – 5** | **Stage 1: Novice** | Standard (-2 / \-4 / \-8) | Standard (+2 / \+4 / \+6 / \+8) | 1st (+0) & 2nd (-5) Universal / \+2 Focus | Apprentice proficiency; unlocks elementary Trained-Only checks; **\+1 WS** (Vocation); \+2 Passive Synergy at 5 Ranks (+ Active \+1 per 5 over CR 10 per LAW-16). |
+| **6 – 10** | **Stage 2: Trained** | Standard (-2 / \-4 / \-8) | Standard (+2 / \+4 / \+6 / \+8) | 1st (+0) & 2nd (-5); Rank 10+ \-\> 3rd (-10) / \+3 Focus | Professional competence (CR 15 baseline); unlocks **Skill Specialization** (Rank 6+ per LAW-05), LAW-12 Vocation (Engineer) SP repair, Precision Strike (2x), \+2 Synergy (5–9 Ranks), and **\+2 WS** (Vocation). |
+| **11 – 15** | **Stage 3: Expert** | Reduced by 3 (0 / \-1 / \-5) | \+3 per step (+3 / \+5 / \+7 / \+9 pre-Master) | Rank 10+ \-\> 3rd (-10); Rank 15+ \-\> 4th (-15) / \+4 Focus | **Skillful Professional** (Rank 11 Creation Cap): Rapid execution, Precision Strike (3x), \+4 Passive Synergy (10+ Ranks), and **\+3 WS** (Vocation). |
+| **16 – 20** | **Stage 4: Master** | Reduced by 4 (0 / 0 / \-4) | \+50% (+3 / \+6 / \+9 / \+12) | Rank 15+ \-\> 4th (-15); Rank 20+ \-\> 5th (-20) / \+5 Focus | **Aesthetics** (Rank 20 Base Skill Ceiling): Masterwork precision, Precision Strike (4x), sector-wide renown, and **\+4 WS** (Vocation). |
+| **21 – 25** | **Stage 5: Grand Master** | Halved (-1 / \-2 / \-4) | \+50% (+3 / \+6 / \+9 / \+12+) | Rank 20+ \-\> 5th (-20); Rank 25+ \-\> 6th (-25) / \+6 Focus | **Virtuoso** (Base \+ Specialization): May choose to **Take 10 under pressure** (non-combat duress) and **\+5 WS** (Vocation). |
+| **26 – 30** | **Stage 6: Pinnacle** | Halved / Reduced by 5 (0 / 0 / \-3) | \+5 per step (+5 / \+10 / \+15 / \+20 mythic) | Rank 25+ \-\> 6th (-25); Rank 30 \-\> 7th Max (-30) / \+7 Focus | **Golden Rule** (Base 20 \+ Spec 6–10): May **Take 10 in any situation** (including active combat) and **\+6 WS** (Vocation per LAW-15; active 2d10 \+ 1d10 Advantage via 1 KP "I Got This" or 1 Essence Metaphysical Specialty per LAW-19 & LAW-20). |
 
-Depending on the skills level with specializations there are ranks, each with a unique title. These titles serve to highlight the character's proficiency and offer additional advantages.
+# **Part II — Skill Groups & Unabridged Character Creation Allocation Sources**
 
-  
-  
+## **Section 1\. The Five Canonical Skill Groups (80 Base Skills / 87 Canonical Skills / 93 Foci-Expanded Tracks)**
 
-## **Untrained (Skill Rank 0)**
+Skills are categorized into five groups: Physical Skills, Mental Skills (further divided into Core Mental, Knowledge, and Vocation categories), Social Skills (including Manipulation and Expression categories), Metafocus Skills (encompassing Metafocus Disciplines, Attune, and Special Abilities), and Combat Skills (unarmed combat, defense, and all weapons training):
 
-This represents the base level for a character with no formal training or practical experience in a particular skill. Their attempts to utilize the skill will be clumsy, inefficient, and often unsuccessful. This lack of expertise can manifest in various ways depending on the skill in question.
+1. **Physical Skills (4 Skills / 40 Specialties —** [1.07.Physical](https://docs.google.com/document/d/13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc/edit)**):** Relying on bodily fitness, coordination, strength (STR), and agility (AGI) (Acrobatics incl. Escapology, Athletics per LAW-22, Piloting incl. mounts, and Stealth).  
+2. **Mental Skills (49 Skills / 490 Specialties —** [1.07.Mental.Core](https://docs.google.com/document/d/1F9LzwzE3o2NZQdcicAAVj3XeRMWFsklQN1LJ8cH52Vk/edit)**,** [Knowledge](https://docs.google.com/document/d/1QJ3jGkq1fieYPAjzCAPZdXz16Bt3obI_i6d8htrQzbA/edit)**,** [Knowledge N\_T](https://docs.google.com/document/d/1AmOuk-CL7Qr8MNy0nv7e_E1DX7Qf4PY7RQbPipmlbEE/edit)**, &** [Vocation](https://docs.google.com/document/d/1gLrQDkVme84NiMA8QZD7SjrX_f-8aqVDjuWF8G3Cl-w/edit)**):** Encompassing 2 Core Mental skills (Alertness \[WIS base; \+INT bonus/penalty on Perception Track per LAW-44\] and standalone Academics), 20 specialized Knowledge fields (Appraisal through Trade, with CR 15 Knowledge \[Medicine\] stabilization per LAW-21 and INT Knowledge \[Technology\] \[WIS \+ Rank \+ INT on Tech Perception per LAW-44\]), and 27 professional Vocation trades (Administrator through Weaponsmith, granting \+1 WS to \+6 WS across Stages 1–6 per LAW-15 and LAW-12 Vocation \[Engineer\] Rank 6+ SP repair, strictly partitioned from Knowledges per LAW-43).  
+3. **Social Skills (19 Skills / 190 Specialties —** [1.07.Social.Manipulation](https://docs.google.com/document/d/1SFFQ7RpAnRG06xeQoKpzYScmyFn2D3EWvKHDSvFCOAM/edit)**,** [Expression](https://docs.google.com/document/d/1mJbUSNe8oIMs5VHG1IuysXGxhK5ZZ7vZscQLBM370bo/edit)**, &** [Expression O\_W](https://docs.google.com/document/d/1Nznt3VJWobUwNGl3rUIRiM0iztM66_-XootmbA0kfzQ/edit)**):** Divided into 7 interpersonal Manipulation skills (Insight \[WIS base; \+INT bonus/penalty on Social Perception Track per LAW-44\], Barter, Bluff, Diplomacy, Intimidate, Leadership, Streetwise) and 12 artistic/performative Expression skills (Acting through Wind).  
+4. **Metafocus Skills (7 Skills / 13 Foci-Expanded Tracks —** [1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit)**):** Encompassing metaphysical channeling (Attune \[WIS base; pure WIS \+ Rank on Meta Perception Track with 0 INT modifier per LAW-44; 10 Specialties; Creation Cap Rank 11\]), the 6 Metafocus Disciplines (Dimension, Energy, Entropy, Illusion, Matter, Mental subdividing into 12 Foci; starting Focus Rank capped at 2 x Personal ML per LAW-15), and 47 supernatural Special Abilities / Invocations (requiring Awakened or innate Species capability; spending Essence only with **0 KP Karma** per LAW-20).  
+5. **Combat Skills (8 Skills / 80 Specialties —** [1.07.Combat](https://docs.google.com/document/d/1V-dpa2FipqAYWAg9FtwxIdg41uCMNX-VxyVj_5a9_zw/edit)**):** Covering unarmed combat, active defense, and all Archaic (Defense, Melee, Ranged, Unarmed), Modern (Ballistic, Heavy Weapons), and Advanced (Energy, Heavy Energy) weapons training (2d10 **Defender Wins All Opposed Combat Ties** per LAW-06).
 
-  
+Depending on the skill's level with specializations ([1.07.Mechanics.Specialization](https://docs.google.com/document/d/17eBeZumKO-iLADA-ULiT74NWRQMXr96pq2kdTDK1afM/edit)), there are ranks, each with a unique title. These titles serve to highlight the character's proficiency and offer additional mechanical advantages.
 
-### **Physical Skills (Athletics, Acrobatics)**
+## **Section 2\. Unabridged Skill Sources (SPECIES, FACTION, ORIGIN, & OCCUPATION)**
 
-An untrained character might struggle with basic maneuvers, be prone to stumbling or falling, and lack the finesse or technique to perform complex actions effectively.
+### **Species (LAW-05 & LAW-33)**
 
-  
+The number of Skill Points a character receives during character creation can vary depending on the species they choose ([1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) — priced straight at 1 CP per 1 Skill Rank within each Species' invariant fixed CP package per LAW-05 and LAW-33). This reflects the diversity of educational systems and cultural values placed on learning and skill development across different species in the game world.  
+Some species, like humans, might have a relatively standardized education system, granting a fixed number of Skill Points to all characters of that species. Others, like the Alterians, might have a more focused education system where individual aptitude and achievements are shown with focused scores and specializations. Still others, like the Dwerg, might have a strong cultural emphasis on certain skills, granting bonus points in those areas specifically, but for the entire Species.  
+This variability adds another layer of customization to character creation, allowing players to choose a species that aligns with their desired skill set and playstyle. It also encourages players to think about the cultural and educational background of their chosen species, enriching the role-playing experience and adding depth to the game world.
 
-### **Mental Skills (Medicine, Investigation)**
+### **Faction (20 Skill Points \+ 2 Free Traits at 0 CP)**
 
-An untrained character might lack the knowledge or analytical ability to solve problems, draw accurate conclusions, or understand complex information related to the skill.
+Faction ([1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit)) represents a group or organization they are aligned with. This affiliation not only shapes their worldview and goals but also provides them with certain advantages in the form of Skill Points, 2 Free Faction Traits (0 CP), and Dual-Access Recommended Features (-1 CP discount to 2 CP, minimum 1 CP per LAW-04).  
+Upon choosing a Faction during character creation, you receive **20 Skill Points** that can be allocated towards skills that are suggested or encouraged by that Faction. This allows you to tailor your character's abilities to better fit the Faction's focus and expertise. For example, a character joining a militaristic faction might receive suggested skills like Ballistic, Melee, and Knowledge (Tactics), while a character joining a scientific faction might receive suggested skills like Knowledge (Science), Knowledge (Technology), and Knowledge (Medicine).
 
-  
+### **Origin (20 Skill Points \+ 2 Free Traits at 0 CP)**
 
-### **Social Skills (Diplomacy, Bluff)**
+Origin ([1.05 ORIGINS](https://docs.google.com/document/d/1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY/edit)) refers to a character's upbringing and background. It represents the foundation upon which their life experiences and worldview are built. During character creation, players can choose from a variety of Origins, each offering unique benefits in the form of Skill Points, 2 Free Origin Traits (0 CP), and Dual-Access Recommended Features (-1 CP discount per LAW-04).  
+Each Origin grants **20 Skill Points** that can be allocated towards skills that are relevant to the character's background. For example, a character with a Nomad frontier origin might put points into Knowledge (Survival), Vocation (Handler), and Alertness, while a character with an Aristocrat origin might invest in Knowledge (Culture), Diplomacy, and Knowledge (History). This allows players to tailor their character's abilities to reflect their upbringing and experiences.
 
-An untrained character might be awkward, easily flustered, or transparent in their attempts to influence or deceive others.
+### **Occupation (20 Skill Points \+ 2 Free Traits at 0 CP)**
 
-  
+Occupation ([1.06 OCCUPATIONS](https://docs.google.com/document/d/1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4/edit)) represents their chosen profession or career. This not only defines their area of expertise and Base Wealth Score (Base WS 1 to Base WS 6\) but also provides them with specific benefits during character creation.  
+When you choose an Occupation for your character, you receive **20 Skill Points** (completing the symmetrical **60 Skill Ranks** foundational background allocation alongside 20 SP from Faction and 20 SP from Origin, plus **6 Free Background Traits** \[2 Faction \+ 2 Origin \+ 2 Occupation, extra traits 1 CP / 1 AP each, Max \+2 WS total trait cap & Cross-Pillar Non-Stacking per LAW-04\] and **Dual-Access Recommended Features** \[-1 CP discount to 2 CP, minimum 1 CP per LAW-04 & RIP-006\] at 0 CP) that must be allocated towards skills directly related to that profession. This ensures your character has a solid foundation in the skills necessary for their chosen career. For example, a character who selects the [1.06.Soldier](https://docs.google.com/document/d/1sHGQoQ7t12C7eRioDY9SbXmxmHhjV5wm7YpWr0ZPxqY/edit) occupation might allocate their Skill Points towards Ballistic, Melee, Knowledge (Tactics), Knowledge (Survival), and Athletics. A character who chooses the [1.06.Scholar](https://docs.google.com/document/d/11_6FKuklAM_ib5TzQ2ufSldIyx_SdB-ju1XJfYq_aCE/edit) occupation might focus on Knowledge (Science), Knowledge (History), Academics, and Knowledge (Language).  
+This system allows you to tailor your character's abilities to their profession, making them more effective and believable in their chosen field. It also encourages you to think about the specific skills and knowledge that would be required for your character's Occupation, adding depth and realism to their background and capabilities.
 
-### **Technical Skills (Computers, Engineering)**
+# **Part III — Complete Unabridged Skill Rank Tier Profiles (Ranks 0 through 30\)**
 
-An untrained character might be unable to operate or repair even basic devices, and their attempts to interact with complex systems could lead to disastrous outcomes.
+## **Tier 0: Untrained (Skill Rank 0\)**
 
-  
+This represents the base level for a character with no formal training or practical experience in a particular skill. Their attempts to use the skill will be clumsy, inefficient, and often unsuccessful (1 step worse Rushed \-4 / \-8 / \-75% barred and Meticulous \+0 / \+2 / \+4 / \+6 time modifiers per [1.07.Mechanics.SkillUse](https://docs.google.com/document/d/1IUsnz0FDch7CyMX7FeLDUlExPMOkcz-rODp1r0x-NtY/edit) and [1.07.Mechanics.TimeAndFocus](https://docs.google.com/document/d/1roCsGGlpQGo-Czpxv8SzjRZ_WXnmuQdF8Kut58QU3nM/edit)). This lack of expertise can manifest in various ways depending on the skill in question:
 
-### **Combat Skills (Melee, Ballistic)**
+* **Physical Skills (Athletics, Acrobatics):** An untrained character might struggle with basic maneuvers, be prone to stumbling or falling, and lack the finesse or technique to perform complex actions effectively.  
+* **Mental Skills (Knowledge \[Medicine\], Knowledge \[Investigation\]):** An untrained character might lack the knowledge or analytical ability to solve problems, draw accurate conclusions, or understand complex information related to the skill (and is barred from Trained-Only procedures).  
+* **Social Skills (Diplomacy, Bluff):** An untrained character might be awkward, easily flustered, or transparent in their attempts to influence or deceive others.  
+* **Technical Skills (Computers, Vocation \[Engineer\] / Knowledge \[Technology\]):** An untrained character might be unable to operate or repair even basic devices, and their attempts to interact with complex systems could lead to disastrous outcomes.  
+* **Combat Skills (Melee, Ballistic):** An untrained character might be clumsy and ineffective in combat, lacking the precision, timing, and tactical awareness to use weapons or defend themselves effectively (-2 Unskilled combat penalty; 1st at \+0 & 2nd at \-5 universal per LAW-45).
 
-An untrained character might be clumsy and ineffective in combat, lacking the precision, timing, and tactical awareness to utilize weapons or defend themselves effectively.
+Overall, the Untrained skill level represents a starting point for characters in Tangent. It highlights the importance of skill development and encourages players to think creatively about how their characters can overcome challenges despite their initial lack of expertise.
 
-  
+## **Tier 1: Novice (Skill Rank 1–5)**
 
-*Overall, the "Untrained" skill level represents a starting point for characters in Tangent. It highlights the importance of skill development and encourages players to think creatively about how their characters can overcome challenges despite their initial lack of expertise.*
+A character at the Novice level possesses a foundational understanding of the skill (+1 WS in a practiced Vocation per LAW-15; 1st Action at \+0 & ungated 2nd Action at \-5 per LAW-45, \+2 Focus). They have grasped the basic concepts and techniques, but their execution is still unrefined and inefficient. Think of them as an apprentice learning the ropes. They may be slow to start a task, require more time to complete it, and their work might lack the polish of a more experienced individual. However, they are eager to learn and improve. With practice and guidance, they can progress to higher levels of proficiency.
 
-  
-  
+* **Physical Skills:** A novice swordsman might know the basic stances and strikes but lack the speed and precision of a trained warrior. A novice climber might be able to scale simple walls but struggle with more challenging terrain.  
+* **Mental Skills:** A novice medic might understand basic anatomy and first aid but lack the experience to diagnose complex illnesses or perform intricate procedures. A novice investigator might be able to gather basic clues but struggle to piece together complex mysteries.  
+* **Social Skills:** A novice diplomat might know the basic etiquette and protocols of negotiation but lack the finesse and subtlety to navigate complex political situations. A novice merchant might be able to haggle for simple deals but struggle to negotiate favorable terms in a competitive market.  
+* **Technical Skills:** A novice mechanic might be able to perform basic repairs and maintenance but lack the knowledge to troubleshoot complex malfunctions or modify existing systems. A novice computer programmer might be able to write simple code but struggle with more advanced algorithms or software architecture.  
+* **Combat Skills:** A novice archer might be able to hit stationary targets but struggle to track moving targets or adjust for wind and distance. A novice pilot might be able to fly a basic aircraft or shuttlecraft but struggle with advanced maneuvers or aerial combat.
 
-## **Novice (Skill Rank 1-5)**
+While Novice characters may not be the most skilled or efficient, they offer significant potential for growth and development. With experience and training ([1.07.Mechanics.Learning](https://docs.google.com/document/d/1SwyIvn0Hs_HhRUtWe_MAoVPC6m6CpDp-3gJ7dbMBdDw/edit)), they can hone their abilities and progress to higher skill levels, becoming valuable assets to their team and the world around them.
 
-A character at the Novice level possesses a foundational understanding of the skill. They have grasped the basic concepts and techniques, but their execution is still unrefined and inefficient. Think of them as an apprentice learning the ropes. They may be slow to start a task, require more time to complete it, and their work might lack the polish of a more experienced individual. However, they are eager to learn and improve. With practice and guidance, they can progress to higher levels of proficiency.
+## **Tier 2: Trained (Skill Rank 6–10)**
 
-  
+At this level, the character demonstrates professional competence in the skill (CR 15 professional baseline; \+2 WS in a practiced Vocation per LAW-15; Rank 10 unlocks 3rd Successive Action at \-10 across Rank 10+ coupled skills per LAW-45, \+3 Focus; unlocks **Skill Specializations** at Rank 6+ per LAW-05 and LAW-12 Vocation \[Engineer\] Structure Point repair). They have a solid grasp of the fundamental techniques and can apply them effectively in various situations. Their work is of good quality, meeting the standards expected of a trained professional. They are reliable and efficient, able to complete tasks in a timely manner with minimal supervision.
 
-### **Physical Skills**
+* **Physical Skills:** A trained swordsman can execute complex maneuvers with speed and precision, adapting their fighting style to different opponents and situations. A trained climber can navigate challenging terrain with confidence, using specialized equipment and techniques to overcome obstacles.  
+* **Mental Skills:** A trained medic can diagnose and treat a wide range of illnesses and injuries (CR 15 Knowledge \[Medicine\] stabilization & Long-Term Care per LAW-21), using their knowledge of anatomy, physiology, and pharmacology to provide effective care. A trained investigator can analyze complex crime scenes, identify patterns and inconsistencies, and draw accurate conclusions based on evidence.  
+* **Social Skills:** A trained diplomat can navigate complex social and political situations with grace and tact, using their understanding of cultural norms, power dynamics, and negotiation strategies to achieve favorable outcomes. A trained merchant can negotiate complex deals, assess market trends, and build profitable relationships with suppliers and customers.  
+* **Technical Skills:** A trained mechanic or engineer can troubleshoot and repair complex machinery (LAW-12 Rank 6+ SP repair), using diagnostic tools and their understanding of engineering principles to identify and resolve problems. A trained computer programmer can design and implement sophisticated software solutions, using their knowledge of programming languages, algorithms, and data structures.  
+* **Combat Skills:** A trained archer can hit moving targets with accuracy, adjusting for distance, wind, and other environmental factors. A trained pilot can execute advanced maneuvers and engage in aerial combat with skill and confidence.
 
-A novice swordsman might know the basic stances and strikes but lack the speed and precision of a trained warrior. A novice climber might be able to scale simple walls but struggle with more challenging terrain.
+Characters at the Trained skill level are valuable assets in any team or organization. They possess the knowledge, experience, and reliability to contribute effectively to a wide range of tasks and challenges. While they may not be masters of their craft, they are respected professionals who can be counted on to get the job done.
 
-  
+## **Tier 3: Expert (Skill Rank 11–15)**
 
-### **Mental Skills**
+Characters who reach the Expert level in a skill (**Rank 11 is the maximum starting Base Skill Rank at character creation** per LAW-05; \+3 WS in a practiced Vocation per LAW-15; \+4 Passive Synergy at 10+ Ranks; Rank 15 unlocks 4th Successive Action at \-15 across Rank 15+ coupled skills per LAW-45, \+4 Focus) are exceptionally proficient and knowledgeable. They can perform tasks with remarkable speed and efficiency, often completing them in a fraction of the time it would take someone less skilled. This level of expertise allows them to take on more complex and challenging tasks (CR 20\) with confidence.
 
-A novice medic might understand basic anatomy and first aid but lack the experience to diagnose complex illnesses or perform intricate procedures. A novice investigator might be able to gather basic clues but struggle to piece together complex mysteries.
+* **Skillful Professional (Rushed Penalty Reduction & Meticulous Step Boost):** One of the key benefits of being an Expert is the reduced penalty for rushing ([1.07.Mechanics.TimeAndFocus](https://docs.google.com/document/d/1roCsGGlpQGo-Czpxv8SzjRZ_WXnmuQdF8Kut58QU3nM/edit)). In Tangent, when a character tries to complete a task quickly, they usually incur a penalty (-2 / \-4 / \-8) to their skill check, reflecting the increased risk of making mistakes. However, Experts have honed their skills to the point where they can work rapidly without sacrificing too much accuracy or precision. This means they can take swift action in time-sensitive situations or accomplish more in a shorter amount of time. Rush Penalty is reduced by 1 point per skill stage (-3 reduction at **Expert**, \-4 reduction at **Master**, halved to \-1 / \-2 / \-4 at **Grand Master**, and reduced by \-5 / halved at **Pinnacle**, to a 0 penalty ceiling), while the base Meticulous bonus rises to \+3 per step (+3 / \+5 / \+7 / \+9 prior to Master's \+50% multiplier).  
+* **Physical Skills:** An expert swordsman can perform complex maneuvers flawlessly, adapting their fighting style on the fly to counter their opponent's moves. An expert climber can ascend a sheer cliff face with incredible speed and agility, using their knowledge of the rock and their own body to find the most efficient route.  
+* **Mental Skills:** An expert medic can quickly diagnose and treat even the most complex injuries and illnesses, drawing upon their vast knowledge and experience to make life-saving decisions. An expert investigator can analyze a crime scene in minutes, piecing together seemingly unrelated clues to form a coherent picture of the events.  
+* **Social Skills:** An expert diplomat can defuse tense negotiations, build rapport with even the most hostile individuals, and find creative solutions to seemingly intractable problems. An expert merchant can anticipate market fluctuations, negotiate complex trade deals, and build a vast network of contacts and allies.  
+* **Technical Skills:** An expert mechanic can disassemble and reassemble complex machinery blindfolded, diagnose and repair malfunctions with minimal tools, and even design and build their own custom devices. An expert computer programmer can write and debug code at lightning speed, optimize algorithms for maximum efficiency, and even develop their own programming languages.  
+* **Combat Skills:** An expert archer can hit multiple targets with pinpoint accuracy, even while moving or under duress. An expert pilot can perform breathtaking aerial maneuvers, outmaneuvering their opponents and pushing their aircraft or starfighter to the limits of its capabilities.
 
-  
+Characters at the Expert skill level are highly sought-after for their exceptional abilities. They are often leaders, innovators, and problem-solvers who can be relied upon to handle even the most difficult and demanding tasks. Their expertise not only makes them valuable assets but also inspires and motivates those around them.
 
-### **Social Skills**
+## **Tier 4: Master (Skill Rank 16–20)**
 
-A novice diplomat might know the basic etiquette and protocols of negotiation but lack the finesse and subtlety to navigate complex political situations. A novice merchant might be able to haggle for simple deals but struggle to negotiate favorable terms in a competitive market.
+A character who attains the Master level in a skill (**Rank 20 is the ceiling for unspecialized Base Skill Ranks**; \+4 WS in a practiced Vocation per LAW-15; Rank 20 unlocks 5th Successive Action at \-20 across Rank 20+ coupled skills per LAW-45, \+5 Focus) is at the pinnacle of their profession. They possess an unparalleled understanding of the skill, its nuances, and its underlying principles. Their work is not only of exceptional quality (CR 25 standard) but also bears the mark of their unique style and expertise. They have a deep intuition for the task at hand, allowing them to anticipate challenges, identify creative solutions, and achieve results that others would deem impossible.
 
-  
+* **Aesthetics (Enhanced Meticulous Bonus):** One of the key benefits of being a Master is the increased bonus for meticulous work. In Tangent, when a character takes their time and focuses on precision and detail, they can gain a bonus to their skill check, reflecting the improved quality of their work. Masters, with their exceptional skill and experience, receive an even greater bonus for meticulous work, allowing them to produce truly outstanding results: the Meticulous bonus increases by **\+50% (x1.5 across all 4 steps, granting \+3, \+6, \+9, or \+12** as locked in [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit), superseding the flat \+4 per-stage draft shorthand).  
+* **Physical Skills:** A master swordsman moves with effortless grace and precision, their blade a blur as they anticipate and counter their opponent's every move. A master climber dances across impossible terrain, defying gravity and finding holds where none seem to exist.  
+* **Mental Skills:** A master medic possesses an almost intuitive understanding of the human or xeno body, able to diagnose rare diseases with a single touch and perform complex surgeries with unparalleled skill. A master investigator can unravel the most intricate mysteries, seeing patterns and connections that others miss and reconstructing events with uncanny accuracy.  
+* **Social Skills:** A master diplomat can broker peace between warring nations, charm even the most hardened cynics, and inspire loyalty and devotion in their followers. A master merchant can manipulate markets, forge alliances with powerful figures, and amass vast wealth and influence.  
+* **Technical Skills:** A master mechanic can build complex machines from scrap, repair ancient artifacts with modern tools, and even create entirely new technologies that push the boundaries of what is possible. A master computer programmer can write code that is both elegant and efficient, design complex software architectures, and even develop artificial intelligences that rival the human mind.  
+* **Combat Skills:** A master archer can hit a target from a mile away, split an arrow in mid-flight, and even shoot around corners with uncanny accuracy. A master pilot can perform seemingly impossible feats of aerial acrobatics, outmaneuvering entire squadrons and emerging unscathed from the most dangerous dogfights.
 
-### **Technical Skills**
+Characters at the Master skill level are legendary figures, renowned for their exceptional abilities and accomplishments. They are often sought out as mentors, advisors, and leaders, and their expertise can shape the course of history. Their mastery not only inspires awe and admiration but also pushes the boundaries of what is possible within their chosen field.
 
-A novice mechanic might be able to perform basic repairs and maintenance but lack the knowledge to troubleshoot complex malfunctions or modify existing systems. A novice computer programmer might be able to write simple code but struggle with more advanced algorithms or software architecture.
+## **Tier 5: Grand Master (Skill Rank 21–25)**
 
-  
+A Grand Master in Tangent (achieved by combining high Base Skill Ranks with a Rank 1–10 **Skill Specialization** per [1.07.Mechanics.Specialization](https://docs.google.com/document/d/17eBeZumKO-iLADA-ULiT74NWRQMXr96pq2kdTDK1afM/edit); \+5 WS in a practiced Vocation per LAW-15; Rank 25 unlocks 6th Successive Action at \-25 across Rank 25+ coupled skills per LAW-45, \+6 Focus) represents an exceptional level of skill mastery, surpassing even the impressive capabilities of a Master. These individuals are true virtuosos, possessing an almost intuitive understanding of their chosen skill and its underlying principles. Their expertise allows them to perform complex techniques and maneuvers with remarkable ease and precision, often appearing effortless to those less skilled.
 
-### **Combat Skills**
+* **Virtuoso (Take 10 Under Pressure & Halved Rushed Penalties):** A Grand Master's Rushed work penalties are reduced by half (-1 at \-25% time, \-2 at \-50% time, and \-4 at \-75% time), and they may choose to **Take 10 under pressure** (high-stress non-combat situations within their specialized domain, reserving active-combat Take 10 for **Pinnacle** Rank 26+ per [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit)). This likely guarantees success, even in the face of extremely difficult tasks or overwhelming odds. Their mastery is so complete that failure is almost unthinkable. They can perform their chosen skill specialization with effortless grace, precision, and creativity, achieving results that others can only dream of.  
+* **Physical Skills:** A grand master athlete exhibits superhuman strength, speed, and endurance, effortlessly conquering physical challenges. A grand master acrobat displays breathtaking grace and agility, defying gravity and performing impossible feats of balance and movement.  
+* **Mental Skills:** Medical grand masters intuitively understand the human or xeno body, diagnose rare diseases, perform complex surgeries, and develop groundbreaking treatments. Investigative grand masters excel at observation, analysis, and deduction, solving mysteries and bringing criminals to justice.  
+* **Social Skills:** A grand master of Diplomacy can sway anyone to their view, reading people, understanding their motivations, and tailoring arguments to their desires and fears. A grand master of Bluff can seamlessly blend into any social situation, manipulate others without their knowledge, and achieve their goals undetected.  
+* **Technical Skills:** A grand master hacker commands computer systems and networks, manipulating data and creating artificial intelligences with precision. A grand master engineer excels in design, construction, and innovation, pushing engineering boundaries with groundbreaking technologies.  
+* **Combat Skills:** Grand master swordsmen are highly skilled, can anticipate and counter opponents' attacks, disarm, and deliver lethal strikes. Grand master marksmen can hit targets at incredible distances, compensate for environmental factors, and shoot multiple targets in rapid succession.
 
-A novice archer might be able to hit stationary targets but struggle to track moving targets or adjust for wind and distance. A novice pilot might be able to fly a basic aircraft but struggle with advanced maneuvers or aerial combat.
+## **Tier 6: Pinnacle (Skill Rank 26–30)**
 
-  
+This represents the absolute zenith of skill mastery and specialization (Base Skill Rank 20 \+ Specialization Rank 6–10 \= Effective Rank 26–30; **\+6 WS in a practiced Vocation per LAW-15 & RIP-081**; Effective Rank 30 unlocks the absolute maximum 7th Successive Action at \-30 across Rank 30 coupled skills per LAW-45, \+7 Focus), a level of expertise so rare and exceptional that it borders on the superhuman. Characters who achieve Pinnacle rank in a skill are considered living legends, their abilities the stuff of myths and stories. They possess an intuitive understanding of their craft, able to perform feats that seem impossible to others. With this level of Skill, Metaphysic Special Abilities or apex augmentations will likely be used to help define their capabilities.
 
-*While Novice characters may not be the most skilled or efficient, they offer significant potential for growth and development. With experience and training, they can hone their abilities and progress to higher skill levels, becoming valuable assets to their team and the world around them.*
+* **The Golden Rule (Take 10 in Any Situation & Resource-Backed Advantage):** Per [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit), a Pinnacle character may choose to **Take 10 in any situation, including active combat or extreme high-stress scenarios** (while Rushed penalties are halved / reduced by \-5 down to 0 / 0 / \-3, and Meticulous steps grant \+5 per stage). When choosing to roll actively in high-stakes CR 30–CR 35+ scenarios rather than Taking 10, a Pinnacle specialist may invoke 2d10 \+ 1d10 **Advantage** (keeping the highest 2 dice) by expending 1 KP ("I Got This" on mundane physical, mental, social, or combat checks per LAW-19) or 1 Essence via a Metaphysical Specialty (0 KP on Metaphysics per LAW-20), without granting uncosted always-on 3d10 on every roll.  
+* **Physical Skills:** A pinnacle swordsman can deflect bullets with their blade, strike multiple opponents in the blink of an eye, and even anticipate attacks before they happen. A pinnacle climber can scale sheer cliffs without ropes or equipment, leaping impossible distances and finding footholds where none seem to exist.  
+* **Mental Skills:** A pinnacle medic can heal grievous wounds with a touch, diagnose rare diseases with a glance, and even extend the lifespan of the dying. A pinnacle investigator can solve the most baffling mysteries, uncovering hidden truths and exposing the most cunning criminals.  
+* **Social Skills:** A pinnacle diplomat can negotiate peace between bitter enemies, inspire entire nations to follow their vision, and manipulate events on a global scale. A pinnacle merchant can build a financial empire, control entire industries, and influence the fate of worlds.  
+* **Technical Skills:** A pinnacle mechanic can create devices that defy the laws of physics, repair ancient artifacts with futuristic technology, and even build machines that can think and feel. A pinnacle computer programmer can hack into the most secure systems, create artificial intelligences that exceed human capabilities, and with metaphysics even rewrite the fundamental code of reality.  
+* **Combat Skills:** A pinnacle archer can shoot a target through a keyhole from a hundred yards away, hit multiple targets with a single arrow, and seemingly guide their arrows with their mind. A pinnacle pilot can perform impossible aerial maneuvers, dodge enemy fire with preternatural reflexes, and even fly through the heart of a storm unscathed.
 
-  
-  
-
-## **Trained (Skill Rank 6-10)**
-
-At this level, the character demonstrates professional competence in the skill. They have a solid grasp of the fundamental techniques and can apply them effectively in various situations. Their work is of good quality, meeting the standards expected of a trained professional. They are reliable and efficient, able to complete tasks in a timely manner with minimal supervision.
-
-  
-
-### **Physical Skills**
-
-A trained swordsman can execute complex maneuvers with speed and precision, adapting their fighting style to different opponents and situations. A trained climber can navigate challenging terrain with confidence, utilizing specialized equipment and techniques to overcome obstacles.
-
-  
-
-### **Mental Skills**
-
-A trained medic can diagnose and treat a wide range of illnesses and injuries, utilizing their knowledge of anatomy, physiology, and pharmacology to provide effective care. A trained investigator can analyze complex crime scenes, identify patterns and inconsistencies, and draw accurate conclusions based on evidence.
-
-  
-
-### **Social Skills**
-
-A trained diplomat can navigate complex social and political situations with grace and tact, utilizing their understanding of cultural norms, power dynamics, and negotiation strategies to achieve favorable outcomes. A trained merchant can negotiate complex deals, assess market trends, and build profitable relationships with suppliers and customers.
-
-  
-
-### **Technical Skills**
-
-A trained mechanic can troubleshoot and repair complex machinery, utilizing diagnostic tools and their understanding of engineering principles to identify and resolve problems. A trained computer programmer can design and implement sophisticated software solutions, utilizing their knowledge of programming languages, algorithms, and data structures.
-
-  
-
-### **Combat Skills**
-
-A trained archer can hit moving targets with accuracy, adjusting for distance, wind, and other environmental factors. A trained pilot can execute advanced maneuvers and engage in aerial combat with skill and confidence.
-
-  
-
-*Characters at the Trained skill level are valuable assets in any team or organization. They possess the knowledge, experience, and reliability to contribute effectively to a wide range of tasks and challenges. While they may not be masters of their craft, they are respected professionals who can be counted on to get the job done.*
-
-  
-  
-
-## **Expert (Skill Rank 11-15)**
-
-Characters who reach the Expert level in a skill are exceptionally proficient and knowledgeable. They can perform tasks with remarkable speed and efficiency, often completing them in a fraction of the time it would take someone less skilled. This level of expertise allows them to take on more complex and challenging tasks with confidence.
-
-  
-
-### **Skillful Professional**
-
-One of the key benefits of being an Expert is the reduced penalty for rushing. In Tangent, when a character tries to complete a task quickly, they usually incur a penalty to their skill check, reflecting the increased risk of making mistakes. However, Experts have honed their skills to the point where they can work rapidly without sacrificing too much accuracy or precision. This means they can take swift action in time-sensitive situations or accomplish more in a shorter amount of time. 
-
-Rush Penalty is reduced by 1 point per skill stage (-3 at Expert, -4 at Master and -5 at Pinnacle).
-
-  
-
-### **Physical Skills**
-
-An expert swordsman can perform complex maneuvers flawlessly, adapting their fighting style on the fly to counter their opponent's moves. An expert climber can ascend a sheer cliff face with incredible speed and agility, using their knowledge of the rock and their own body to find the most efficient route.
-
-  
-
-### **Mental Skills**
-
-An expert medic can quickly diagnose and treat even the most complex injuries and illnesses, drawing upon their vast knowledge and experience to make life-saving decisions. An expert investigator can analyze a crime scene in minutes, piecing together seemingly unrelated clues to form a coherent picture of the events.
-
-  
-
-### **Social Skills**
-
-An expert diplomat can defuse tense negotiations, build rapport with even the most hostile individuals, and find creative solutions to seemingly intractable problems. An expert merchant can anticipate market fluctuations, negotiate complex trade deals, and build a vast network of contacts and allies.
-
-  
-
-### **Technical Skills**
-
-An expert mechanic can disassemble and reassemble complex machinery blindfolded, diagnose and repair malfunctions with minimal tools, and even design and build their own custom devices. An expert computer programmer can write and debug code at lightning speed, optimize algorithms for maximum efficiency, and even develop their own programming languages.
-
-  
-
-### **Combat Skills**
-
-An expert archer can hit multiple targets with pinpoint accuracy, even while moving or under duress. An expert pilot can perform breathtaking aerial maneuvers, outmaneuvering their opponents and pushing their aircraft to the limits of its capabilities.
-
-  
-
-*Characters at the Expert skill level are highly sought-after for their exceptional abilities. They are often leaders, innovators, and problem-solvers who can be relied upon to handle even the most difficult and demanding tasks. Their expertise not only makes them valuable assets but also inspires and motivates those around them.*
-
-  
-  
-
-## **Master (Skill Rank 16-20)**
-
-A character who attains the Master level in a skill is at the pinnacle of their profession. They possess an unparalleled understanding of the skill, its nuances, and its underlying principles. Their work is not only of exceptional quality but also bears the mark of their unique style and expertise.  They have a deep intuition for the task at hand, allowing them to anticipate challenges, identify creative solutions, and achieve results that others would deem impossible.
-
-  
-
-### **Aesthetics** 
-
-One of the key benefits of being a Master is the increased bonus for meticulous work. In Tangent, when a character takes their time and focuses on precision and detail, they can gain a bonus to their skill check, reflecting the improved quality of their work. Masters, with their exceptional skill and experience, receive an even greater bonus for meticulous work, allowing them to produce truly outstanding results. 
-
-Meticulous bonus increased by 1 point per skill stage (+3 at Expert, +4 at Master and +5 at Pinnacle).
-
-  
-
-### **Physical Skills**
-
-A master swordsman moves with effortless grace and precision, their blade a blur as they anticipate and counter their opponent's every move. A master climber dances across impossible terrain, defying gravity and finding holds where none seem to exist.
-
-  
-
-### **Mental Skills**
-
-A master medic possesses an almost intuitive understanding of the human body, able to diagnose rare diseases with a single touch and perform complex surgeries with unparalleled skill. A master investigator can unravel the most intricate mysteries, seeing patterns and connections that others miss and reconstructing events with uncanny accuracy.
-
-  
-
-### **Social Skills**
-
-A master diplomat can broker peace between warring nations, charm even the most hardened cynics, and inspire loyalty and devotion in their followers. A master merchant can manipulate markets, forge alliances with powerful figures, and amass vast wealth and influence.
-
-  
-
-### **Technical Skills**
-
-A master mechanic can build complex machines from scrap, repair ancient artifacts with modern tools, and even create entirely new technologies that push the boundaries of what is possible. A master computer programmer can write code that is both elegant and efficient, design complex software architectures, and even develop artificial intelligences that rival the human mind.
-
-  
-
-### **Combat Skills**
-
-A master archer can hit a target from a mile away, split an arrow in mid-flight, and even shoot around corners with uncanny accuracy. A master pilot can perform seemingly impossible feats of aerial acrobatics, outmaneuvering entire squadrons and emerging unscathed from the most dangerous dogfights.
-
-  
-
-*Characters at the Master skill level are legendary figures, renowned for their exceptional abilities and accomplishments. They are often sought out as mentors, advisors, and leaders, and their expertise can shape the course of history. Their mastery not only inspires awe and admiration but also pushes the boundaries of what is possible within their chosen field.*
-
-  
-  
-
-## **Grand Master (Skill Rank 21-25)**
-
-A Grand Master in Tangent represents an exceptional level of skill mastery, surpassing even the impressive capabilities of a Master. These individuals are true virtuosos, possessing an almost intuitive understanding of their chosen skill and its underlying principles. Their expertise allows them to perform complex techniques and maneuvers with remarkable ease and precision, often appearing effortless to those less skilled.
-
-  
-
-### **Virtuoso**
-
-May choose to take 10 in any situation. This likely guarantees success, even in the face of extremely difficult tasks or overwhelming odds.Their mastery is so complete that failure is almost unthinkable. They can perform their chosen skill specialization with effortless grace, precision, and creativity, achieving results that others can only dream of.
-
-  
-
-### **Physical Skills**
-
-A grand master athlete exhibits superhuman strength, speed, and endurance, effortlessly conquering physical challenges. A grand master acrobat displays breathtaking grace and agility, defying gravity and performing impossible feats of balance and movement.
-
-  
-
-### **Mental Skills**
-
-Medical grand masters intuitively understand the human body, diagnose rare diseases, perform complex surgeries, and develop groundbreaking treatments. Investigative grand masters excel at observation, analysis, and deduction, solving mysteries and bringing criminals to justice.
-
-  
-
-### **Social Skills**
-
-A grand master of persuasion can sway anyone to their view, reading people, understanding their motivations, and tailoring arguments to their desires and fears. A grand master of deception can seamlessly blend into any social situation, manipulate others without their knowledge, and achieve their goals undetected.
-
-  
-
-### **Technical Skills**
-
-A grand master hacker commands computer systems and networks, manipulating data and creating artificial intelligences with precision. A grand master engineer excels in design, construction, and innovation, pushing engineering boundaries with groundbreaking technologies.
-
-  
-
-### **Combat Skills**
-
-Grand master swordsmen are highly skilled, can anticipate and counter opponents' attacks, disarm, and deliver lethal strikes. Grand master marksmen can hit targets at incredible distances, compensate for environmental factors, and shoot multiple targets in rapid succession.
-
-  
-  
-
-## **Pinnacle (Skill Rank 26-30)**
-
-This represents the absolute zenith of skill mastery and specialization, a level of expertise so rare and exceptional that it borders on the superhuman. Characters who achieve Pinnacle rank in a skill are considered living legends, their abilities the stuff of myths and stories. They possess an intuitive understanding of their craft, able to perform feats that seem impossible to others. With this level of Skill Metaphysic Special Abilities will likely be used to help define their capabilities. 
-
-  
-
-### **Advantage**
-
-May choose to roll with advantage, meaning they roll twice and take the higher result. This significantly increases their chances of success, especially in high-stakes or challenging situations.
-
-  
-
-### **Physical Skills**
-
-A pinnacle swordsman can deflect bullets with their blade, strike multiple opponents in the blink of an eye, and even anticipate attacks before they happen. A pinnacle climber can scale sheer cliffs without ropes or equipment, leaping impossible distances and finding footholds where none seem to exist.
-
-  
-
-### **Mental Skills**
-
-A pinnacle medic can heal grievous wounds with a touch, diagnose rare diseases with a glance, and even extend the lifespan of the dying. A pinnacle investigator can solve the most baffling mysteries, uncovering hidden truths and exposing the most cunning criminals.
-
-  
-
-### **Social Skills**
-
-A pinnacle diplomat can negotiate peace between bitter enemies, inspire entire nations to follow their vision, and manipulate events on a global scale. A pinnacle merchant can build a financial empire, control entire industries, and influence the fate of worlds.
-
-  
-
-### **Technical Skills**
-
-A pinnacle mechanic can create devices that defy the laws of physics, repair ancient artifacts with futuristic technology, and even build machines that can think and feel. A pinnacle computer programmer can hack into the most secure systems, create artificial intelligences that exceed human capabilities, and with metaphysics even rewrite the fundamental code of reality.
-
-  
-
-### **Combat Skills**
-
-A pinnacle archer can shoot a target through a keyhole from a hundred yards away, hit multiple targets with a single arrow, seemingly guide their arrows with their mind. A pinnacle pilot can perform impossible aerial maneuvers, dodge enemy fire with preternatural reflexes, and even fly through the heart of a storm unscathed.
-
-  
-
-*Pinnacle characters are rare and exceptional individuals who have dedicated their lives to mastering their chosen skill. They are the best of the best, and their abilities can change the world.*
-
+Pinnacle characters are rare and exceptional individuals who have dedicated their lives to mastering their chosen skill. They are the best of the best, and their abilities can change the world.

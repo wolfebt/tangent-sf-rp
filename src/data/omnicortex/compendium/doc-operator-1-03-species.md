@@ -14,7 +14,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","source-of-truth","1.03 species","mechanics"]
-updatedAt: "2026-11-04T09:33:29.343Z"
+updatedAt: "2026-11-30T18:37:20.264Z"
 costs:
   bp: 0
   credits: 0
@@ -37,633 +37,354 @@ sockets:
   allocated: []
 ---
 
-# **1.03 SPECIES — MASTER SPECIES CATALOG & TAXONOMIC INDEX**
+# **1.03 SPECIES ([CHAPTER & LINEAGE HUB — CLEAN EDITION](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit))**
 
-## Overview & Mechanical Authority Block
+* **Compendium Queue ID & Module Path:** Q-022 (CHAPTER & LINEAGE HUB \#01 OF 12 — CLEAN EDITION — [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM/operator/](https://drive.google.com/drive/folders/109K_I7o5DR2hs828GwaiDMdxCcEPpr0m) \-\> 1.03 SPECIES)  
+* **Canonical Formula & Synchronization Authorities:**[00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit), [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit), and [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit)  
+* **Compendium Directory Scope:**[operator/species/](https://drive.google.com/drive/folders/1-LowGG9CJiCzGGivHWELjUumeKVrL7PN) (83 Playable Species & Subspecies \+ 12 Lineage Hubs across 11 Taxonomic Subfolders, Q-022 through Q-116) and Volume II Engineering Suite ([99\. MODULAR SPECIES MATRIX](https://docs.google.com/document/d/1o8yBBLMQ2hpAxi9eqnhvD8CyYLkP8b_T5fAQFgpB4eI/edit), [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit), and [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit))  
+* **Focus Statement:** The master taxonomic directory, 1-for-1 Straight-CP valuation standard, Unified 5-Step Stigma & Alien Mind Factor ladder, 13-Field Compact Stat Block, and 9-Section Unified Species & Lineage Document Template for the **83 Playable Species & Subspecies** and **12 Lineage Hubs** of **Tangent SF RP**.
 
-* **Canonical Archive Path:** `/game_rules/operator/1.03 SPECIES.md`
-* **Primary Codex & Rules Sources:** `01.03 SPECIES (work), 05.02.Progenitor.Ila, 05.02.Progenitor.U'Nonn, 1.03 SPECIES.md`
-* **Mechanical Authority (`/game_rules` Wins):**
-  * **Universal Straight CP Pricing (Rule #9):** Positive species attribute modifiers cost **`+5 CP` per `+1`**, negative species attribute penalties refund **`-5 CP` per `-1`**, and species skill ranks cost **`1 CP` per `1` Skill Rank** (**`5 CP` per `5` Ranks**) with **zero package discount**.
-  * **Vitality, Health & Synthetic Structure (Rule #8):** Biological characters begin with **Base `30` Vitality** and **Base `30` Health**; Synthetics and Constructs combine both pools into **Base `60` Structure Points (SP)**. Pools scale strictly at **`+5` points per `1 CP` spent** and are **never scaled by Stamina** (Stamina Modifier provides point-for-point **Base Toughness** damage reduction after Armor DR; Mortality `Stability Points = Stamina Score + 5`).
-  * **Personal Hindrance Cap Exemption (Rule #10):** Innate species disadvantages, biological flaws, and social Stigmas are factored directly into the net Species Package CP cost and **do not count toward the Operator's `+10 CP` personal Hindrance cap**.
-  * **Core Resolution & Nomenclature (Rules #1–#7, #11):** All checks and saves resolve via `2d10 + Skill Rank + Attribute Modifier vs. Challenge Rating (CR)`. All difficulty targets, currency, attributes, skills, and feature headers use canonical nomenclature (**`Challenge Rating (CR)`**, **`Character Points (CP)`**, **`Strength`**, **`Agility`**, **`Stamina`**, **`Intellect`**, **`Wisdom`**, **`Charisma`**, **`Alertness`**, **`Insight`**, **`Knowledge (Language)`**, **`Vocation (Handler)`**, and **`Recommended Features`**).
+# **Overview & Mechanical Authority Block**
 
-## Part I — Alignment & Summary Matrix Table
+* Every species profile, lineage base heritage, custom xeno build, and character creation package in **Volume I: The Operator's Manual** ([operator/](https://drive.google.com/drive/folders/109K_I7o5DR2hs828GwaiDMdxCcEPpr0m)) is governed by these canonical mechanical invariants (LAW-01 through LAW-34 in [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)):  
+  * **Core Resolution, Combat Ties, Crits & Fumbles (LAW-06):** 2d10 \+ Skill Rank \+ Attribute Modifier \+ Situational Modifiers vs. Challenge Rating (CR). Unopposed checks meet-or-beat static CR; **in opposed combat rolls, Defender Wins All Ties** (attacker must strictly exceed Defense). Advantage/Disadvantage rolls \+1d10 per stack and keeps the highest or lowest 2 dice. **Critical Hit** (Natural 20 or expanded threat 19, 18\) \= Rolled Dice \+ 10 (20 \-\> 30, 19 \-\> 29, 18 \-\> 28\) \+ 2x Base Weapon Damage Dice \+ Static Modifiers \+ Critical Effect & Hit Location Impediment (lethal strikes hit Health directly; non-lethal subdual/stun crits hit Vitality). **Fumble** (Natural 2 or expanded 3, 4\) replaces rolled dice with a **flat \-10** (Base Score \- 10\) \+ Complication.  
+  * **Character Point (CP) & Award Point (AP) Economy (LAW-02, LAW-24 & LAW-25):** Starting Operators enter play at **Tier 5 (Professional \= 150 CP)** on the unified **21-Tier (Tiers 0–20) Universal Power Scale** ([1.01.Experience](https://docs.google.com/document/d/1PbEsE6e45XxDinb2L7x-W3DK4cD9JBuklv2BM2sg-uU/edit), scaling in 25-CP increments with **Tier 9 \= Vanguard** at 250 CP), allocating an **80-CP Archetype Chassis** ([1.02 ARCHETYPES](https://docs.google.com/document/d/1iBQfvuKzAmL7JBWbYlK6MgLV8a41R9nJnTornzRSvAI/edit): 15 \+ 10 \+ 24 \+ 18 \+ 13 \= 80 CP) plus a **70-CP Customization Budget** (from which net Species CP Cost is paid) or 150 CP full point-buy. Post-creation advancement uses **Award Points (AP)** exclusively (1 AP \= 1 CP; Force Field shields use **Matrix Points (MP)**, and weapon armor-piercing uses **Weapon Penetration** / **Penetration**).  
+  * **Universal 1-for-1 Straight CP Pricing (LAW-05):** Across all 83 Playable Species, 12 Lineage Hubs, Companions (40 CP base), Bestiary, and Cosmic Entities, positive Species Attribute modifiers cost **\+5 CP per \+1**, negative Species Attribute penalties grant **\-5 CP per \-1** (Non-Attribute \= \-25 CP per missing attribute), innate Species Base Skill Ranks cost **1 CP per 1 Rank** (5 CP per 5 Ranks, 0–20, Creation Cap Rank 11 in [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit)), Specialization Ranks cost **1 CP per 1 Rank** (Ranks 1–10 at Base Rank 6+ after *Skill Specialization*, unlocking 21–30), and \+1 Skill Check or Save Modifiers cost **1 CP**, with **zero package discount**.  
+  * **Symmetrical 3-Pillar Backgrounds & Cross-Pillar Discount Stacking (LAW-04 & LAW-14):** Alongside their 150 CP budget, playable Operators receive 0-CP Sociological Backgrounds across [1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit), [1.05 ORIGINS](https://docs.google.com/document/d/1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY/edit), and [1.06 OCCUPATIONS](https://docs.google.com/document/d/1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4/edit) (**60 Background Skill Ranks** (20 \+ 20 \+ 20 SP) \+ **6 Free Background Traits** (2 \+ 2 \+ 2)). Features listed under a Species' **Recommended Features** ([1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)) receive a **\-1 CP discount** (2 CP instead of 3 CP), stacking with Faction, Origin, and Occupation Recommended Feature discounts down to a **1 CP minimum floor**.  
+  * **Dual-Track Vitality, Health, Synthetic Structure (SP), Armor DR & Rest (LAW-03, LAW-09, LAW-10, LAW-12, LAW-18, LAW-20 & LAW-23):** Biological species begin with **Base 30 Vitality** (non-lethal endurance/buildup; overflows at 0 Vitality; recovers 10 \+ STA (min 5\) per Light Rest and 100% on Full Rest) and **Base 30 Health** (direct lethal trauma; recovers 0 on Light Rest and 5 \+ STA (min 1\) on Full Rest, 2x under CR 15 Knowledge (Medicine) Long-Term Care per LAW-21). Synthetics and Constructs combine both pools into **Base 60 Structure Points (SP)** (0 SP via rest; physical SP repair requires Vocation (Engineer) Rank 6+ and comparable TL/ML tools vs. CR \= 15 \+ Area Structure Damage per LAW-12). Pools scale strictly at **\+5 points per 1 CP** (60 Vit / 60 Hea / 120 SP Standard Creation Cap; **never scaled by Stamina**). **Stamina Modifier** provides **Base Toughness** (0 floor) after **Cross-Domain Diminishing Returns Armor DR** (Effective Stacked DR \= Highest\_Domain\_DR \+ sum(ceil(Additional\_Domain\_DR / 5)) across *Biological*, *Cybernetic/Subdermal*, *Metaphysical*, and *Wearable/Exosuit* domains). Biological Concussive damage splits 50% Vitality / 50% Health (100% SP on Synthetics). At 0 Health, Stability \= STA \+ 5 (WIS \+ 5 non-corporeal; Fortitude CR 10 \+ 1/round, external CR 15 Knowledge (Medicine)), and revivification restores 1 Health (1/Stage via *Revivify*) with *Exhausted*, 0 KP, and **\-5 Award Points (AP) Debt**. Sleepless, Trance, and Universal Torpor species claim **Full Rest once per 24-hour day** (LAW-23). Metaphysical amplifications spend **Essence** (STR \+ AGI \+ STA \+ INT \+ WIS \+ CHA \+ Attune Rank; 0 KP on Metaphysics per LAW-20).  
+  * **Personal TL / ML Persona Baseline, Upgrade Suggestions, Perception, Movement, Grid Scale & Stigma Exemption (LAW-11, LAW-15, LAW-17, LAW-22, LAW-25, LAW-26, LAW-32 & LAW-34):** Under **LAW-32**, **all playable Operator personas default to a personal TL 3 / ML 3 build at 0 CP** (Starting Metaphysical Discipline Focus Cap \= 2 x Personal ML \= **Rank 6** at ML 3, *Attune* exempt up to Rank 11\) unless adjusted by player choice (+/-10 CP per step up to the **TL 5 / ML 5** Maximum Playable Operator Cap; TL 6 / ML 6 applies solely to \*\*\*\* Non-Player Precursor/Cosmic entities). Listed Species and Faction **TL 0–5 & ML 0–5** ratings serve as narrative origin guidelines with zero automatic CP cost or refund on base Species/Faction selection, and **any TL 4+ or ML 4+ Species or Faction notifies the Operator with an Upgrade Suggestion** (*High Tech* / *High Meta* at \+10 CP per step). Personal gear tailored for **Small-stature** Operators applies **\-1 CR (x0.75 EUFT Linear Micro-Modifier)** strictly for Credit / Wealth Score cost determination only (LAW-08 & LAW-32). **Perception Base (INT \+ WIS)** governs all uses of Alertness, Attune, Insight, and Knowledge (Technology). Movement traits integrate Runner, Swimmer, Climber, Soar, 5-Tier Aerial Maneuverability (LAW-22), and the 3-stage **Quick \-\> Quicker \-\> Quickest** progression (+10 ft Base Speed & \+1 Initiative per stage, LAW-29), using canonical **Tactical Grid Conversions** (5 ft \= 1.5 m (2 m adjacent), 10 ft \= 3 m, 15 ft \= 5 m, 30 ft \= 10 m, 40 ft \= 13 m, 45 ft \= 15 m, 50 ft \= 17 m, 60 ft \= 20 m). Innate Species flaws, **Unified 5-Step Stigmas** (Minor \-1, Typical \-2, Pronounced/Regional \-3, Severe \-4, Extreme/Monstrous/Cosmic \-6, stacking additively across distinct tags), and **voluntary personal TL / ML downgrade refunds** (+10 CP per \-1 step below TL 3 / ML 3 via *Technologically Impaired / Low Tech* or *Metaphysically Impaired / Low Meta* within the Species & Faction TL / ML Choice Bank per **LAW-34**) are **100% exempt** from the \+10 CP personal Hindrance cap.  
+  * **100% Unabridged Source-of-Truth Preservation (LAW-27):** Active Compendium modules preserve 100% of canonical lore paragraphs, mechanical rule clauses, variant scope parentheticals, innate traits, recommended features, personas, scenes, and CRISP rendering tokens with zero redactions, zero omissions, and zero summarization.  
+  * **Single Canonical Package & Fixed Cost Invariant (LAW-33):** Every playable species entry (\[01 of 83\] through \[83 of 83\]) is governed by a **single canonical Straight-CP package** at a **fixed, invariant CP cost**—with **zero CP cost ranges, zero cross-pillar overlap rebates on bundled species features, and zero additional, compact, network-dependent, or secondary CP-cost variants**, with the sole explicit exception of the **Tiburon Aquarian** Mutation Variant in [1.03.Humans.Aquarian](https://docs.google.com/document/d/1vbPc7ElW0XVNbgt3x89bbPdH_4YZjihGneDMi0uLiPE/edit) (Q-045, 8 CP Base \+ Mutation CP).
 
-# **1.03 SPECIES CATALOG**
+## **1.03 Species Catalog Overview & Straight-CP Package Valuation Rules**
 
-Player characters can choose from a diverse range of species and sub-species across the Tangent galaxy, each possessing distinct biological traits, attribute adjustments, cultural stigmas, and technological/metaphysical baselines.
+Player Operators can choose from 83 playable species, subspecies, engineered strains, and synthetic frames across the Tangent galaxy, each possessing distinct biological or construct traits, attribute adjustments, cultural stigmas, and technological or metaphysical baselines:
 
-### **Species Package CP Valuation Rules (Canonical Rule #9 — Universal Straight Pricing)**
-* **Species Attribute Modifiers:** Positive species attribute bonuses cost **5 CP per +1** and negative species attribute penalties grant **-5 CP per -1** (identical to character creation customization — straight values with zero package discount).
-* **Species Skill Ranks:** Cost **5 CP per +5 Skill Ranks** (**1 CP per 1 Skill Rank**; 10 CP for +10 Ranks, 20 CP for +20 Ranks, 40 CP for +40 Ranks — straight values with zero package discount).
-* **Species Trait Tiers:** Categorized as **Basic (1 CP)**, **Advanced (2 CP)**, or **Elite (4 CP)** (`99. MODULAR SPECIES MATRIX.md`).
-* **Recommended Features Discount:** Features listed under a species' **Recommended Features** receive a **1 CP discount** when purchased (2 CP instead of 3 CP, minimum 1 CP; stacks with Occupation recommendations down to 1 CP minimum).
-* **Species Hindrances & Stigmas (Canonical Rule #10):** Innate biological disadvantages and social Stigmas reduce the net CP cost of the Species Package and **do not count toward the character's 10 CP personal Hindrance limit**.
-* **Vitality, Health & Synthetic Structure (Canonical Rule #8):** Biological species start with **Base 30 Vitality and Base 30 Health** (increased strictly by +5 points per 1 CP; Stamina never increases pools and instead grants Base Toughness damage reduction). Synthetics and Constructs combine both pools into **Base 60 Structure Points (SP)** (+5 SP per 1 CP, Suggested Max: 120 SP).
+* **Species Attribute Modifiers (LAW-05):** Positive species attribute bonuses cost **\+5 CP per \+1** and negative species attribute penalties grant **\-5 CP per \-1** (Non-Attribute \= \-25 CP per missing attribute, with zero package discount).  
+* **Species Skill Ranks (LAW-05):** Cost **5 CP per \+5 Skill Ranks** (**1 CP per 1 Base Skill Rank**; 10 CP for \+10 Ranks, 20 CP for \+20 Ranks, 40 CP for \+40 Ranks — straight 1-for-1 values with zero package discount, respecting the Rank 11 Character Creation Cap for Operators).  
+* **Species Trait Tiers (**[99\. MODULAR SPECIES MATRIX](https://docs.google.com/document/d/1o8yBBLMQ2hpAxi9eqnhvD8CyYLkP8b_T5fAQFgpB4eI/edit)): Categorized as **Basic (1 CP)**, **Advanced (2 CP)**, or **Elite (4 CP)**.  
+* **Recommended Features Discount (LAW-04):** Features listed under a species' **Recommended Features** receive a **1 CP discount** when purchased (2 CP instead of 3 CP), stacking with Faction, Origin, and Occupation recommendations down to a **1 CP minimum floor**.  
+* **Species Hindrances & Stigmas (LAW-11 & LAW-26):** Innate biological disadvantages and social Stigmas reduce the net CP cost of the Species Package directly and **are 100% exempt from the character's \+10 CP personal Hindrance limit**.  
+* **Vitality, Health & Synthetic Structure (LAW-10 & LAW-12):** Biological species start with **Base 30 Vitality and Base 30 Health** (+5 points per 1 CP, Standard Creation Cap 60 / 60; Stamina never increases pools and instead grants Base Toughness damage reduction). Synthetics and Constructs combine both pools into **Base 60 Structure Points (SP)** (+5 SP per 1 CP, Standard Creation Cap 120 SP; 0 SP via rest; repaired via Vocation (Engineer) Rank 6+ and comparable TL/ML tools vs. CR \= 15 \+ Area Structure Damage).
 
-## **I. AUDITED SPECIES & SUB-SPECIES CP BREAKDOWN TABLES**
+# **Part I — Alignment & Summary Matrix Table (83 Playable Species \+ 12 Lineage Hubs)**
 
-### **1. Aeld (Elven) Lineages**
-* **Aeld Base Heritage (5 CP):** *Awakened (Arcane — Intellect)* [2 CP], *Lifespan 600+ Years (Longevity)* [1 CP], *Sleepless / Immune to Sleep Effects* [2 CP].
+## **1\. Aeld (Elven) Lineages (`Q-023` through `Q-028`)**
 
-| Species / Sub-Species | Chassis (Cost) | Attribute Modifiers | Species Skills | Lineage Features & Traits | Stigma / Flaws | Total CP |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Alterian (Celestine)** | Humanoid (0) | +1 AGI [5], +1 INT [5] | +10 Disc [10] *(or +20 [20])* | Aeld Base Traits [5] | Minor Xeno (-1) | **24 CP** *(or 34 CP)* |
-| **Doppelganger (Silvermoon)** | Humanoid (0) | +1 CHA [5] | +5 Skills [5] | Aeld Base [5], *Alter Form (Humanoid)* [1], *Sense Evil (60 ft)* [4] | Shifter (-2), Xeno (-2) | **16 CP** |
-| **Draconian (Scaled)** | Humanoid (0) | +1 INT [5], +1 Any [5] | +10 Skills [10] | Aeld Base [5], *Dragonkin Traits* [6], +1 Feature [3] | Dragonkin (-4), Xeno (-2) | **28 CP** *(or 23 CP)* |
-| **Kovian (Nocturne)** | Humanoid (0) | +1 INT [5], +1 Any [5], -1 CHA [-5] | +10 Disc [10] | Aeld Base [5], *Darksight* [1] | Xeno (-2), Supremacist (-2) | **17 CP** |
-| **Vajar (Wilder)** | Humanoid (0) | +2 Any [10] | +10 Skills [10] | *Awakened (Nature)* [2], *Ageless* [2], *Sleepless* [2], *Alter Form (Adv. Animal)* [2], *Mutation* [3] | Feral (-4), Xeno (-2) | **25 CP** |
+* **Aeld Base Heritage (5 CP):***Awakened (Arcane — Intellect)*`[2 CP]`, *Lifespan 600+ Years (Longevity)*`[1 CP]`, *Sleepless / Immune to Sleep Effects* (4-hr trance claims 1/24-hr Full Rest per LAW-23) `[2 CP]`.
 
-### **2. Asi (Fey) Lineages**
-* **Asi Base Heritage (8 CP):** *Fey Chassis* [2–3 CP], *Ageless* [2 CP], *Obfuscate* [2 CP], *Sleepless* [2 CP].
+| Species / Sub-Species | Chassis (Cost) | Attribute Modifiers (5 CP/+1) | Species Skills (1 CP/Rank) | Lineage Features & Traits | Stigma / Flaws | Standard CP (Variant Scope) |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| **Alterian (Celestine)** | Humanoid (0) | `+1 AGI [5]`, `+1 INT [5]` | `+20 Skills [20]` | Aeld Base Traits `[5]` | Minor Xeno (`-1`) | **`34 CP`** |
+| **Doppelganger (Silvermoon)** | Humanoid (0) | `+1 CHA [5]` | `+5 Skills [5]` | Aeld Base `[5]`, *Alter Form (Humanoid — Special Ability)*`[1]`, *Sense Evil (60 ft / 20 m)*`[4]` | Shifter (`-2`), Xeno (`-2`) | **`16 CP`** |
+| **Draconian (Scaled)** | Humanoid (0) | `+1 INT [5], +1 Any [5]` | `+10 Skills [10]` | Aeld Base `[5]`, *Dragonkin Traits* `[6]`, `+1` Feature `[3]` | Dragonkin (`-4`), Xeno (`-2`) | **`28 CP`** |
+| **Kovian (Nocturne)** | Humanoid (0) | `+1 INT [5]`, `+1 Any [5]`, `-1 CHA [-5]` | `+10 Disc [10]` | Aeld Base `[5]`, *Darksight* `[2]` *(optional Darkwalker \[2 Feature / \-2 Monstrous Stigma \= 0 net\] unlocks Alter Self & Bodyform lines)* | Xeno (`-2`), Supremacist (`-2`) | **`18 CP`** |
+| **Vajar (Wilder)** | Humanoid (0) | `+2 Any [10]` | `+10 Skills [10]` | *Awakened (Nature)* `[2]`, *Ageless* `[2]`, *Sleepless* `[2]`, *Alter Form (Adv. Animal — Special Ability)* `[2]`, *Mutation (Animalistic)* `[3]` | Feral (`-4`), Xeno (`-2`) | **`25 CP`** |
 
-| Species / Sub-Species | Chassis (Cost) | Attribute Modifiers | Species Skills | Lineage Features & Traits | Stigma / Flaws | Total CP |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Ferren** | Fey (3) | +1 AGI [5] | +5 Skills [5] | Asi Base [8], *Prehensile Tail* [1], *Climber* [2], *Quick* [2], *Adapted (Arboreal)* [1], *Fast Move* [2] | Fey (-2), Xeno (-2) | **25 CP** |
-| **Fey (Base)** | Fey (3) | +1 CHA [5] | +10 Skills [10] | Asi Base [8], *Diminutive* [6], *Awakened (Nature)* [2], *Flight* [4] | Xeno (-2), Fae (-2) | **34 CP** |
-| **Frellin** | Avian Fey (3) | +1 INT [5], +1 CHA [5] | +10 Skills [10] | Asi Base [8], *Tiny* [4], *Awakened (Arcane)* [2], *Telepathy* [4], *Flight* [4], *Darksight* [2] | Xeno (-2), Animal (-2) | **43 CP** |
-| **Koban** | Shifter Fey (3) | +1 Any [5] | — | Asi Base [8], *Small/Med* [2], *Climber* [2], *Alter Form (Humanoid)* [1], *Awakened (Nature)* [2] | Animal (-2), Xeno (-2) | **19 CP** |
-| **Sigal (Crystal Fae)** | Elemental Fey (3) | +1 INT [5], -8 STR [-40] | +10 Disc [10] | Asi Base [8], *Diminutive* [6], *Awakened (Energy & Illusion)* [4], *Flight (TK)* [4], *Non-Living* [4], *Telekinesis* [2], *Perfect Memory* [2], *Limbless* [-9] | Severe Xeno (-6) | **11 CP** *(37 CP w/o -8 STR)* |
-| **Tozen** | Centaur Fey (3) | +1 AGI [5], +1 WIS [5] | — | Asi Base [8], *Awakened (Nature Wisdom)* [2], *Quadruped* [2], *Quick* [2] | Xeno (-2), Secluded (-1) | **24 CP** |
-| **Whisper** | Shifter Fey (3) | +1 CHA [5] | +10 Skills [10] *(or —)* | Asi Base [8], *Alternate Form (Wisp — Fine)* [4], *Awakened (Nature)* [2], *Silent* [2], *Flight* [4] | Fey (-2) | **26–36 CP** |
-| **Wildling** | Shifter Fey (3) | +1 Any [5] | — | Asi Base [8], *Animal Affinity* [2], *Climber* [2], *Alter Form (Animal)* [2], *Awakened (Nature)* [2] | Animal (-2), Xeno (-2) | **20 CP** |
+## **2\. Asi (Fey) Lineages (`Q-029` through `Q-037`)**
 
-### **3. Auluran Lineages**
-* **Auluran Base Heritage (9 CP):** *Biotechnology* [2 CP], *Low-Light Vision* [1 CP], *Prehensile Feet & Tail* [3 CP], *Scent* [1 CP], *Natural Weapons (Claws/Fangs)* [2 CP].
+* **Asi Base Heritage (8 CP, \+3 CP Asi / Fey Subtype Chassis):** *Ageless* `[2 CP]`, *Obfuscate* `[2 CP]`, *Sleepless* `[2 CP]`, *Asi Planar-Tether & Aspect Embodiment Core* `[2 CP]`.
 
-| Species / Sub-Species | Chassis (Cost) | Attribute Modifiers | Species Skills | Lineage Features & Traits | Stigma / Flaws | Total CP |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Dar (Mystic Caste)** | Humanoid (0) | +1 AGI [5], +1 Any [5] | +5 Skills [5] | Auluran Base [9], *Awakened (Psychic)* [2], *Climber* [2], *Martial Arts* [2], *Quick* [2] | Xeno (-2) | **30 CP** |
-| **Koda (Hunter Caste)** | Humanoid (0) | +1 AGI [5], +1 STR [5] | — | Auluran Base [9], *Digitigrade* [1], *Climber* [2], *Quick* [2], *Martial Arts* [2], *Biotechnology* [2] | Xeno (-2) | **26 CP** |
-| **Graa (Apex Quadruped)** | Beast (1) | +1 AGI [5], +2 Any [10] | — | Auluran Base [9], *Large* [2], *Armless* [-4], *Quick* [2], *Martial Arts* [2], *Quadruped* [2], +1 Feature [3] | Animal (-2), Xeno (-2) | **28 CP** *(18–31 CP)* |
-| **Prokos (Arctic Biform)** | Biform (0) | +1 INT [5] | — | Auluran Base [9], *Adapted (Cold)* [1], *Alternate Form (Quadruped)* [2], *Improved Great Fortitude* [2], *Climber* [2], *Quick* [2] | Xeno (-2) | **21 CP** |
+| Species / Sub-Species | Chassis (Cost) | Attribute Modifiers (5 CP/+1) | Species Skills (1 CP/Rank) | Lineage Features & Traits | Stigma / Flaws | Total CP |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| **Ferren** | Fey (3) | `+1 AGI [5]` | `+5 Skills [5]` | Asi Base `[8]`, *Prehensile Tail* `[1]`, *Climber* `[2]`, *Quick (+10 ft, \+1 Init)* `[2]`, *Adapted (Arboreal)* `[1]`, *Fast Move (+10 ft \-\> 50 ft)* `[2]`, *Advanced Sense* `[2]` | Fey (-2), Xeno (-2) | **`27 CP`** |
+| **Fey (Base)** | Fey (3) | `+1 CHA [5]` | `+10 Skills [10]` | Asi Base `[8]`, *Diminutive* `[6]`, *Awakened (Nature)* `[2]`, *Flight* `[4]` | Xeno (-2), Fae (-2) | **`34 CP`** |
+| **Frellin** | Avian Fey (3) | `+1 INT [5], +1 CHA [5]` | `+10 Skills [10]` | Asi Base `[8]`, *Tiny*`[4]`, *Awakened (Arcane)*`[2]`, *Telepathy (Special Ability)*`[4]`, *Flight (2 Wings — Good Hover)*`[4]`, *Darksight*`[2]`, *Natural Weapons (1d3 Beak/Claws)*`[2]`, *Prehensile Feet*`[2]`, *Armless (True Avian)*`[-4]` | Xeno (-2), Animal (-2) | **`43 CP`** |
+| **Koban** | Shifter Fey (3) | `+1 Any [5]` | `0 CP` | Asi Base `[8]`, *Small/Med* `[2]`, *Climber* `[2]`, *Alter Form (Humanoid — Special Ability)* `[1]`, *Awakened (Nature)* `[2]` | Animal (-2), Xeno (-2) | **`19 CP`** |
+| **Sigal (Crystal Fae)** | Elemental Fey (3) | `+1 INT [5]` | `+10 Disc [10]` | Asi Base `[8]`, *Diminutive* `[6]`, *Awakened (Energy & Illusion)* `[4]`, *Flight (TK Hover)* `[4]`, *Non-Living* `[4]`, *Telekinesis* `[2]`, *Photographic Memory* `[2]`, *Limbless* `[-9]` | Severe Xeno (-6) | **`33 CP`** |
+| **Tozen** | Centaur Fey (3) | `+1 AGI [5], +1 WIS [5]` | `0 CP` | Asi Base `[8]`, *Awakened (Nature Wisdom)* `[2]`, *Quadruped (+10 ft)* `[2]`, *Quick (+10 ft \-\> 50 ft, \+1 Init)* `[2]` | Xeno (-2), Secluded / Seclusionist (-1) | **`24 CP`** |
+| **Whisper** | Shifter Fey (3) | `+1 CHA [5]` | `+10 Skills [10]` | Asi Base `[8]`, *Med/Fine* `[0]`, *Alter Form (Choose 1 Category)* `[2]` \+ *Alternate Form (Wisp — Fine)* `[2]`, *Awakened (Nature)* `[2]`, *Silent* `[2]`, *Flight (30 ft)* `[4]` | Fey (-2) | **`36 CP`** |
+| **Wildling** | Shifter Fey (3) | `+1 Any [5]` | `0 CP` | Asi Base `[8]`, *Animal Affinity* `[2]`, *Climber* `[2]`, *Alter Form (Animal)* `[2]`, *Awakened (Nature)* `[2]` | Animal (-2), Xeno (-2) | **`20 CP`** |
 
-### **4. Human Lineages & Engineered Strains (`1.03.Humans.md`)**
+## **3\. Auluran Lineages (`Q-038` onward in `operator/species/auluran/`)**
 
-| Human Lineage / Strain | Attribute Modifiers | Species Skills | Species Features & Traits | Stigma / Taboo | Total CP |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Humans (Base)** | +0 Baseline | +10 Skills [10] | +1 Feature of Choice [2–3] *(Karma Feature recommended)* | — | **12–13 CP** |
-| **Aquarian (Aquarius Native)** | +1 Any [5] | — | *Adapted (Aquatic)* [1], *Amphibious* [1], *Aquatic Strength* [2], *Specialized Senses* [2], *Swimming* [2], +1 Feature [3] | Aquatic Xeno (-3), *Tiburon Taboo* (-5) | **8 CP** *(13 CP w/o Taboo)* |
-| **Argynt (Aether-Touched)** | +1 INT [5], +1 STA [5] | +5 Skills [5] | *Improved Great Fortitude* [2] | Minor Appearance: Blue Skin (-1) | **16 CP** |
-| **B'Dren** | +1 AGI [5], +1 Any [5] | — | *Low-Light Vision* [1], *Quick* [2] | Minor Xeno (-2) | **11 CP** |
-| **Brae** | +1 AGI [5], +1 Any [5] | +10 Skills [10] | *Small Size* [2], *Climber* [2] | — | **24 CP** |
-| **Changeling** | +1 CHA [5] | +5 Skills [5] | *Alter Form (Minor)* [2] | Shifter (-2) | **10 CP** *(9 CP base)* |
-| **Cyberform** | +2 INT [10] | +10 Skills [10] | *Augmented (Body Comp, PicoSurgeons, Smart Link)* [6], *Bodyform Acclimation* [2], *Companion (AI)* [3] | Xeno (-2), Augmented (-4), Maintenance (-4) | **21–25 CP** |
-| **Danai (Davae Hybrid)** | +1 INT [5] | — | *Awakened (Mental)* [2], *Biotechnology* [2], *Hive Connection* [1], +1 Feature [3] | Minor Xeno (-1) | **12 CP** |
-| **Draconic (Dynasty Blood)** | +1 Any [5] | — | *Dragonkin Traits (Low-Light, +2 Insight, 1d6 Claws/Scales)* [6], *Status (Dynasty)* [3], +1 Feature [3] | Draconic (-2) | **15 CP** *(9 CP base)* |
-| **Dwerg (High-G)** | +1 STR [5], +1 STA [5] | +10 Vocation [10] | *Mighty Surge* [2], *Low-Light Vision* [1], *Stability* [1] | Minor Xeno (-1) | **23 CP** |
-| **Kheen (Half-Aeld)** | +2 Any [10] | +5 Skills [5] | *Low-Light Vision* [1] | — | **16 CP** *(13 CP base)* |
-| **Lin (Arboreal Bio-Tech)** | +1 INT [5] | +10 Skills [10] | *Adapted (Arboreal)* [1], *Awakened (Nature Psychic)* [2], *Biotechnology* [2], *Climber* [2], *Prehensile Tail* [1] | Xeno (-2) | **21 CP** |
-| **Nian (Calcified)** | +1 STR [5], +1 STA [5], -1 CHA [-5] | — | *Brutal* [2], *Exoskeleton (Partial)* [1] | — | **8 CP** *(21 CP w/ Heavy)* |
-| **Premian (Syndicate Native)** | +1 Any [5] | +10 Skills [10] | +1 Recommended Feature Discount [1] | — | **15–16 CP** |
-| **Rautha (Caudal Variant)** | +2 AGI [10], +2 STA [10] | +10 Skills [10] | *Fast (40 ft)* [2], *Jumper* [1], *Low-Light Vision* [1], *Prehensile Tail* [1], *Scent* [1] | Xeno (-2) | **34–36 CP** |
-| **Risakin (Giant Folk)** | +2 STR [10], +2 STA [10] *(+Large)* | +10 Skills [10] | *Large Size (60 ft, +2 STR, -2 AGI)* [2], +2 Features [4] | Xeno (-2), Giant (-3) | **31–34 CP** |
-| **Varen (Gatekeepers)** | +1 INT [5], +1 Any [5] | +10 Skills [10] | *Awakened (Dimension)* [2], *Indomitable Will* [2], *Special Ability: Teleportal & Homing* [4–6] | — | **28–30 CP** |
-| **Gen-E (Base Engineered)** | +2 Any [10] | +5 Skills [5] | +1 Feature [3] | Engineered (-6 / Variable) | **12 CP** *(18 CP un-stigmatized)* |
-| **Aquatican (Engineered)** | +1 Any [5] | +5 Skills [5] | *Adapted (Aquatic)* [1], *Amphibious* [1], *Swim Speed* [2], *Swimmer* [2] | Aquatic Xeno (-3) | **11–13 CP** |
-| **Chimera (Spliced)** | +2 Any [10] | +5 Skills [5] | +2 Species Features [4], *Mutation* [3] | Genetic (-2), Bestial (-2), Unstable (-11) | **7 CP** *(18–19 CP stable)* |
-| **Davae (Silverglass)** | +1 INT [5], +1 Any [5] | +5 Focus [5] | *Awakened (Psychic)* [2], *Telepathy* [2], *Biotechnology* [2], *Hive Connection* [1] | Xeno (-2) | **20 CP** |
-| **Digon (Shock Clone)** | +1 STR, +1 AGI, +1 STA [15], -1 INT, -1 CHA [-10] | +5 Skills [5] | *Brutal* [2], *Exoskeleton (Partial)* [1], *Rage* [3] | Xeno (-2), Savage (-2) | **12 CP** *(8 CP w/ Severe Savage)* |
-| **Impyrium Psion** | +1 WIS [5], +1 Any [5] | +10 Skills [10] | *Awakened (Psychic)* [2], *Status (Impyrium)* [3] | — | **25 CP** |
-| **Impyrium Regi** | +2 INT [10] | +20 Skills [20] | *Adaptive Aspects* [2], *Awakened (Psychic)* [2], *Status (Nobility)* [3] | — | **37 CP** |
-| **Janissary (Clone Soldier)** | +2 Any [10], -1 CHA [-5] | +20 Combat/Mil [20] | *Combat Reflexes / Conditioning* [2] | Clone Servitude (-5) | **22 CP** |
+* **Auluran Base Heritage (`9 CP`):** *Biotechnology* `[2 CP]`, *Low-Light Vision* `[1 CP]`, *Prehensile Feet & Tail* `[3 CP]`, *Scent* `[1 CP]`, *Natural Weapons (Claws/Fangs)* `[2 CP]`.
 
-### **5. Kitin Collective (The Star Hive) & Riezen (`1.03.Kitin.md`)**
-* **Kitin Base Heritage (8 CP):** *Awakened (Psychic — Chorus)* [2 CP], *Biotechnology* [2 CP], *Hive-Link* [2 CP], *Universal Torpor (4 hrs conscious rest; immune to sleep)* [2 CP].
+| Species / Sub-Species | Chassis (Cost) | Attribute Modifiers (5 CP/+1) | Species Skills (1 CP/Rank) | Lineage Features & Traits | Stigma / Flaws | Total CP |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| **Dar (Mystic Caste)** | Humanoid (0) | `+1 AGI [5]`, `+1 Any [5]` | `+5 Skills [5]` | Auluran Base `[9]`, *Awakened (Psychic — Mental)* `[2]`, *Climber* `[2]`, *Martial Arts (1d6)* `[2]`, *Quick (40 ft / 13 m, \+1 Init)* `[2]` | Xeno (-2) | **`30 CP`** |
+| **Koda (Hunter Caste)** | Humanoid (0) | `+1 AGI [5]`, `+1 STR [5]` | `0 CP` | Auluran Base `[9]`, *Digitigrade* `[1]`, *Climber* `[2]`, *Quick (50 ft / 17 m, \+1 Init)* `[2]`, *Martial Arts (1d6)* `[2]` | Xeno (-2) | **`24 CP`** |
+| **Graa (Apex Quadruped)** | Beast (1) | `+1 AGI [5]`, `+2 Any [10]` | `0 CP` | Auluran Base `[9]`, *Large* `[2]`, *Armless* `[-4]`, *Quick (50 ft / 17 m, \+1 Init)* `[2]`, *Martial Arts (1d10)* `[2]`, *Quadruped* `[2]`, `+1` Feature `[3]` | Animal (-2), Xeno (-2) | **`28 CP`** |
+| **Prokos (Arctic Biform)** | Biform (0) | `+1 INT [5]` | `0 CP` | Auluran Base `[9]`, *Digitigrade*`[1]`, *Climber*`[2]`, *Quick (50 ft / 17 m bipedal & 60 ft / 20 m quad, \+1 Init)*`[2]`, *Adapted (Cold)*`[1]`, *Alternate Form (Quadruped)*`[2]`, *Incredible Fortitude*`[2]` | Xeno (-2) | **`22 CP`** |
 
-| Kitin Expression | Classification & Size | Attribute Modifiers (5 CP/+1) | Skills | Strain Features | Stigma / Flaws | Total CP |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Manelli (Cerebral)** | Medium Humanoid (Mimetic) | +2 INT [10], +2 WIS [10], +1 CHA [5] | +10 Any [10] | Kitin Base [8], *Mimetic Form (+2 Disguise)* [2], *Genetic Memory* [2], *Blindsense (EM/Scent)* [2], *TL 4* [4] | Severe Xeno (-6 revealed / -2 hidden) | **47 CP** |
-| **Murex (Foundation)** | Medium Insectoid Humanoid | +2 STR [10], +2 STA [10], -1 WIS [-5], -1 CHA [-5] | +10 Any [10] | Kitin Base [8], *Multidextrous (4 Arms)* [4], *Dual Skeleton + Chitin (DR 15)* [4], *Enhanced Strength* [2], *Fatigue Resist* [2], *Pheromones* [2], *Quick (40 ft)* [2], *Climber* [2], *Resin Secretion* [2] | Severe Xeno (-5) | **41 CP** |
-| **Rakne (Infiltration)** | Medium Arachno-Tauric | +2 STR [10], +2 AGI [10], -1 STA [-5], -1 CHA [-5] | +10 Any [10] | Kitin Base [8], *Multidextrous (4 Arms)* [4], *Climber (40 ft)* [2], *Dual Skeleton + Chitin (DR 15)* [4], *Enhanced Strength* [2], *Resin & Weaver* [4], *Uncanny Vibration Sense* [2], *Camouflage* [2], *Quick + Quadruped (40 ft)* [4] | Severe Xeno / Monstrous (-8) | **42 CP** |
-| **Maantene (Recon)** | Medium Quadruped Mantid | +2 AGI [10], +1 STA [5], -1 CHA [-5] | +10 Any [10] | Kitin Base [8], *Leaper* [2], *Dual Skeleton + Chitin (DR 15)* [4], *Enhanced Strength* [2], *Active Vanta-Camouflage* [4], *Quadruped* [2], *Multidextrous (4 Arms)* [4], *Uncanny Vibration Sense* [2] | Severe Xeno (-7) | **41 CP** |
-| **Syndess (Pilot Core)** | Small Insectoid Larva | +2 INT [10], +2 AGI [10], -2 STR [-10], -2 STA [-10] (0 net) | +10 Any [10] | Kitin Base [8], *Synaptic Mecha Integration* [2], *Multidextrous (30+ filaments)* [2], *G-Force Immunity* [2], *Blindsense (EM)* [2], *Dual Skeleton + Chitin (DR 15)* [4], *Climber* [2], *Genetic Memory* [2], *Property Boon (+4 WS)* [2], *TL 4* [5] | Severe Xeno (-4), *Fragile Frame* (-2) | **35 CP** |
-| **Riezen (Divergent Swarm)** | Large Swarm of Fine Insects | +2 AGI [10], -2 CHA [-10] (0 net) | — | *Hive Mind Swarm* [2], *Telepathic* [2], *Host Zombification* [2], *Psionic Static (-2 Wis/Psi to Manelli, jams Chorus)* [2], *Fast Heal & Regeneration* [4], *Honey/Paper Webbing* [1], *Sleepless* [2], *Adapted* [2], *Blindsight* [2], *Exoskeleton (Light)* [2], *Flight (30 ft)* [4], *Swarm Body* [7] | Severe Xeno & Monstrous (-6) | **26 CP** |
+## **4\. Human Lineages & Engineered (`Gen-E`) Strains (`operator/species/human/`)**
 
-* **Standardized Kitin / Riezen Toxin CRs:**
-  * **Toxic Blood (Ingested):** **Fortitude Save CR = 11 + (2 * Stamina)**; failure inflicts Pain Incapacitation for 1 hour (Severe Nausea on a successful save). *Prerequisites: Stamina 1, Poison Immunity.*
-  * **Venomous Saliva (Injected Bite):** **Fortitude Save CR = 11 + (2 * Stamina)**; failure inflicts Paralysis for 1 hour (Drugged / -2 all checks on a successful save). *Prerequisites: Toxic Blood, Stamina 2.*
-  * **Venom Spit (Contact, Range 15 ft):** **Fortitude Save CR = 11 + (2 * Stamina)**; failure inflicts **Blinded** for 10+ minutes. *Prerequisites: Toxic Blood, Stamina 2.*
+| Human Lineage / Strain | Chassis | Attribute Modifiers (5 CP/+1) | Species Skills (1 CP/Rank) | Species Features & Traits | Stigma / Taboo | Standard CP (Variant Scope) |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| **Humans (Base)** | Humanoid (0) | `+0 Baseline` | `+10 Skills [10]` | `+2` Recommended Features of Choice `[4]` *(Karma & adaptable Features)* | None (0) | **`14 CP`** |
+| **Aquarian (Aquarius Native)** | Humanoid (0) | `+1 Any [5]` | `0 CP` | *Adapted (Aquatic)* `[1]`, *Amphibious* `[1]`, *Aquatic Strength* `[2]`, *Echolocation (Submerged Blindsense)* `[2]`, *Swimming* `[2]`, `+1` Feature `[3]` *(Tiburon Variant: \+Mutation at 3 & Bodyform Suite incl. out-of-species Bodyform Mutation)* | Minor Appearance & Aquatic Xeno (`-3`), Tiburon Taboo (`-5`) (Tiburon Variant: \-6 Feral/Aquatic, \-5 Diet/Frenzy) | **`8 CP`** *(8 CP \+ Mutation CP Tiburon Variant)* |
+| **Argynt (Aether-Touched)** | Humanoid (0) | `+1 INT [5], +1 STA [5]` | `+5 Skills [5]` | *Incredible Fortitude (Codex: Improved Great Fortitude; aether-infused silver)* `[2]` | Minor Appearance: Blue Skin (-1) | **`16 CP`** |
+| **B'Dren** (\[\*\*\]) | Humanoid (0) | `+1 AGI [5], +1 Any [5]` | `0 CP` | *Low-Light Vision* `[1]`, *Quick (40 ft / 13 m, \+1 Init)* `[2]` | Typical Xeno / Off-Reach (-2) | **`11 CP`** |
+| **Brae** (\[\*\]) | Humanoid (0) | `+1 AGI [5], +1 Any [5]` *\*(+Small: \+2 AGI, \-2 STR)\** | `+10 Skills [10]` | *Small Size (30 ft / 10 m, \-1 CR gear cost)* `[2]`, *Climber (30 ft / 10 m)* `[2]` | Minor Appearance: 3 ft Stature (-1) | **`23 CP`** |
+| **Changeling** | Humanoid (0) | `+1 CHA [5]` | `+5 Skills [5]` | *Alter Form (Minor — \+5 Disguise)* `[2]` | Shifter (-2) | **`10 CP`** |
+| **Cyberform** (\[\*\]) | Humanoid (0) | `+2 INT [10]` | `+10 Skills [10]` | *Congenital Picotech (Body Comp, PicoSurgeons \-\> Fast Heal, Smart Link)* `[6]`, *Bodyform Adaptation* `[2]`, *Companion (AI)* `[3]` | Xeno (-2), Augmented (-4) | **`25 CP`** |
+| **Danai (Davae Hybrid)** | Humanoid (0) | `+1 INT [5]` | `0 CP` | *Awakened (Mental)* \[2\], *Biotechnology* \[2\], *Hive Connection (Davae Collective)* \[2\], `+1` Feature \[3\] | Minor Xeno (-1) | **`13 CP`** |
+| **Draconic (Dynasty Blood)** ((D) \[\*\]) | Humanoid (0) | `+1 Any [5]` | `0 CP` | *Dragonkin Traits (Draconic unlock, Low-Light, \+2 Insight & \+2 Alertness, 1d6 Claws/Fangs/Horns & Scales)* `[6]`, *Benefit: Status (Dracon Dynasty)* `[3]`, `+1` Feature `[3]` | Draconic (-2) | **`15 CP`** |
+| **Dwerg (High-G)** (\[\*\]) | Humanoid (0) | `+1 STR [5], +1 STA [5]` | `+10 Vocation [10]` | *Mighty Surge* \[2\], *Low-Light Vision* \[1\], *Stable Footed (Stability)* \[1\] | Minor Xeno (-1) | **`23 CP`** |
+| **Kheen (Half-Aeld)** | Humanoid (0) | `+2 Any [10]` | `+5 Skills [5]` | *Low-Light Vision* `[1]` | None (0) | **`16 CP`** |
+| **Lin (Arboreal Bio-Tech)** (\[\*\]) | Humanoid (0) | `+1 INT [5]` | `+10 Skills [10]` | *Adapted (Arboreal)*`[1]`, *Awakened (Nature Psychic — INT)*`[2]`, *Biotechnology*`[2]`, *Climber (30 ft / 10 m)*`[2]`, *Prehensile Tail (Soft Fur)*`[1]` | Xeno (-2) | **`21 CP`** |
+| **Nian (Calcified)** (\[\*\*\]) | Humanoid (0) | `+1 STR [5], +1 STA [5], -1 CHA [-5]` | `0 CP` | *Brutal* \[2\], *Exoskeleton (Partial — LAW-03)* \[1\] | None (0) | **`8 CP`** |
+| [**Premian (Syndicate Native)**](https://docs.google.com/document/d/16Cnj_eZxoodQMveNCzKDh2C-hy__GxGcSdeKbZt84H0/edit) **(S)** | Humanoid (0) | `+1 Any [5]` | `+10 Skills [10]` | None (0) | None (0) | **`15 CP`** |
+| [**Rautha (Caudal Variant)**](https://docs.google.com/document/d/19tE2SGoBWok6dyxzeA1RUZ8oCcyNcaj7E-9O2TdWFfM/edit) **(\[\*\])** | Humanoid (0) | `+2 AGI [10], +2 STA [10]` | `+10 Skills [10]` | *Quick (Codex: Fast — 40 ft / 13 m, \+1 Init)* `[2]`, *Jumper* `[1]`, *Low-Light Vision* `[1]`, *Prehensile Tail (Finely Scaled)* `[1]`, *Scent* `[1]` | Xeno (-2) | **`34 CP`** |
+| [**Risakin (Giant Folk)**](https://docs.google.com/document/d/1F2nf4BoReMg3a0Vv1LdpQo82scxWVDVTuywrFQ3Vh2Y/edit) **(\[\*\])** | Humanoid (0) | `+2 STR [10], +2 STA [10]` *\*(+Large: \+2 STR, \-2 AGI)\** | `+10 Skills [10]` | *Large Size (10–12 ft / 3.05–3.66 m, 60 ft / 20 m)* `[2]`, \+2 Granted Recommended Features of Choice `[4]` | Xeno (-2), Pronounced Giant (-3) | **`31 CP`** |
+| [**Varen (Gatekeepers)**](https://docs.google.com/document/d/1qeT1vROvmOqKhcTjgl_RwYSPmj2xiLzWHi09BJWtpUI/edit) **(\[\*\])** | Humanoid (0) | `+1 INT [5], +1 Any [5]` | `+10 Skills [10]` | *Awakened (Dimension — Psychic, INT)* \[2\], *Indomitable Will* \[2\], *Special Ability: Teleportal* \[2\], *Special Ability: Homing* \[2\] | None (0) | **`28 CP`** |
+| [**Gen-E (Base Engineered)**](https://docs.google.com/document/d/1SfuXK4_d48Ll6AM_FzFDMuK3cs91rdaao_C6CjFgq5Y/edit) **(\*)** | Humanoid (0) | `+2 Any (10)` | `+5 Skills (5)` | `+1 Granted Feature of Choice (3)` | Typical Engineered (-2) | **`16 CP`** |
+| [**Aquatican (Syndicate Tiburon-Stabilized)**](https://docs.google.com/document/d/1wZtUeb-JQGXbIwpAZRrn_GF4uqA6hJ0P12swJSBKacE/edit) **(S) (\*)** | Humanoid (0) | `+1 Any (5)` | `+5 Skills (5)` | *Adapted (Aquatic)* (1), *Amphibious (1 mi / 1.61 km)* (1), *Natural Swim Speed (30 ft / 10 m)* (2), *Swimmer* (2) | Appearance & Aquatic Xeno (-3) | **`13 CP`** |
+| [**Chimera (Xeno- & Fauna-Spliced)**](https://docs.google.com/document/d/19cnauNxkBNdPKY5IikF_r0mthrRxnZhBlMpaBJ6kd9w/edit) **(\*)** | Humanoid (0) | `+2 Any (10)` | `+5 Skills (5)` | `+2` Bio Species/Special Features `(4)`, *Mutation* (3) | Genetic (-2), Bestial/Xeno (-2) | **`18 CP`** |
+| [**Davae (Silverglass)**](https://docs.google.com/document/d/1aHZCyFn5EtOERDE_UbIUovKcJ1LcV2i6ciJ-bqzk-IU/edit) **(\*)** | Humanoid (0) | `+1 INT (5), +1 Any (5)` | `+5 Focus (5)` | *Awakened (Psychic)* (2), *Telepathy (500 ft / 150 m)* (4), *Biotechnology* (2), *Hive Connection (Davae Collective)* (2), `+2` Granted Features of Choice (6) | Xeno (-2) | **`29 CP`** |
+| [**Digon (Shock Clone)**](https://docs.google.com/document/d/1Kt3kKU6hvHaj0GoOaYJxijn0e9_KWwJmKcuZeFTjYPM/edit) **(I) (\*) (\*\*)** | Humanoid (0) | `+1 STR, +1 AGI, +1 STA (15), -1 INT, -1 CHA (-10)` | `+20 Combat (Defense, Archaic & Energy, 20)` | *Brutal* (2), *Exoskeleton (Partial — LAW-03)* (1), *Rage* (3) | Xeno (-2), Severe Savage (-4) | **`25 CP`** |
+| [**Impyrium Psion (Radiant Psitech Guide)**](https://docs.google.com/document/d/1yFOVpEJWxmOQY6iXmc1Nqr0Fehju0aKH8I6a6NIVKXk/edit) **(I) (\*) (\*\*) (\*\*\*)** | Humanoid (0) | `+1 WIS (5), +1 Any (5)` | `+10 Skills (10)` | *Awakened (Psychic — WIS)* (2), *Benefit: Status (Impyrium)* (3) | None (0) | **`25 CP`** |
+| [**Impyrium Regi (Founding High Nobility)**](https://docs.google.com/document/d/1SP9SgAfdNpH9m6cFciaMMcskUayfzrcwFtoKyWXTFv4/edit) **(I) (\*) (\*\*) (\*\*\*)** | Humanoid (0) | `+2 INT (10)` | `+20 Skills (+10 Disc/Attune + +10 Any, 20)` | *Adaptive Aspects* (2), *Awakened (Psychic — INT)* (2), *Benefit: Status (Impyrium Nobility)* (3) | None (0) | **`37 CP`** |
+| [**Janissary (Syndicate Clone Soldier)**](https://docs.google.com/document/d/1O_V-xXhO_1CAtbh2AFToNdLf8iV9SvVP1Y_rJS2XanY/edit) **(S) (\*)** | Humanoid (0) | `+2 Any (10), -1 CHA (-5)` | `+20 Combat & Mil. Ops (20)` | *Decanting Augmentation Allocation (LAW-13)* (3), \+1 Combat Feature (2) | Typical Xeno: Social Disconnection (-2) | **`28 CP`** |
 
-### **6. Synthetic, Verdant, Aberration & Independent Xeno Lineages**
+## **5\. Kitin Collective (The Star Hive) & Riezen ([operator/species/kitin/](https://drive.google.com/drive/folders/1H0QXXgE-hJutQtJtl7ZHQpOgx7PQQrn7) — `Q-069` through `Q-075`)**
 
-| Species / Sub-Species | Classification & Size | Attribute Modifiers | Skills | Core Species Features & Traits | Stigma | Total CP |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Mekan (Consensus)** | Medium Synthetic (TL 5) | +2 INT [10], +1 Any [5], -1 CHA [-5] | +10 Skills [10] | *Synthetic Package (Base 60 Structure = Vit + Hea, Self-Sustaining, Sleepless, Immune to Bio/Poison/Asphyxiation)* [13], *Polymatter Integrated Tools* [4], *Consensus Mind Link* [2] | Synthetic (-2) | **37 CP** |
-| **Android (Standard)** | Medium Synthetic (TL 3+) | +2 Any [10], +1 INT [5], -1 CHA [-5] | — | *Synthetic Package* [13] | Synthetic (-2) | **21 CP** |
-| **Scrap Android** | Medium Synthetic (TL 3) | +3 Any [15], -2 CHA [-10] | +10 Skills [10] | *Synthetic Package* [13], *Heavy Augmentation* [2] | Synthetic (-2) | **28 CP** |
-| **Skin (Bio-Synthetic)** | Medium Synthetic (TL 4) | +2 Any [10] | +10 Skills [10] | *Synthetic Package* [13], *Alter Self / Biotech Sheath* [2] | Secret Infiltrator (-6) | **29 CP** |
-| **Biomechanical** | Medium Bio-Synthetic (TL 4) | +2 Any [10], -2 CHA [-10] | +20 Skills [20] | *Synthetic Package* [13], *Adaptive Aspects* [2], *Biotech Regeneration* [4] | Xeno Synthetic (-4) | **35 CP** |
-| **Golem (Arcane)** | Medium Construct (TL 1 / ML 4) | +6 Physical [30], -2 INT [-10], -2 CHA [-10] | +10 Skills [10] | *Synthetic/Construct Package* [13] | Meta & Severe Synthetic (-6) | **27 CP** |
-| **Sentient Machine** | Medium/Large Construct (TL 3) | +3 Physical [15], -2 CHA [-10] | +10 Skills [10] | *Synthetic Package* [13] | Severe Synthetic (-4) | **24 CP** |
-| **Intellect Construct (AI)** | Mainframe / Ship Core (TL 3+) | No Physical [-75], +2 INT [10], +6 Mental [30] | +100 Skills [100] | *Synthetic Digital Core* [13] | Severe Synthetic (-4) | **74 CP** |
-| **Thorn (Verdant)** | Medium Verdant (TL 0 / ML 4) | +2 Any [10] | — | *Verdant Package* [12], *Adaptive Aspects (4)* [2], *Ageless & Immortal* [6], *Alter Form (Plant)* [2], *Awakened (Entropy)* [2], *Chloroplast* [2], *Fast Heal & Regeneration* [6], *Non-Typical Anatomy* [4] | Severe Xeno / Savage (-6 to -14) | **32–40 CP** |
-| **Sha'Nor (Base)** | Medium Spectral Aberration (TL 5 / ML 5) | +1 WIS [5], +1 Any [5] | +10 Skills [10] | *Ageless & Immortal* [6], *Alter Form (Adv)* [2], *Awakened (Void)* [2], *Bodyform* [2], *Fast Heal & Regen* [6], *Flight* [4], *Non-Typical* [4], *Semi-Corporeal* [4], *Telepathic* [4], *Vampiric Flaw* [-4] | Severe Xeno & Monstrous (-8) | **42–43 CP** |
-| **Tenen (Order Sha'Nor)** | Medium Spectral (TL 5 / ML 5) | +1 WIS / +1 Any [5] | +10 Skills [10] | Same as Sha'Nor with *Awakened (Cosmic/Order)* and **no Vampiric Flaw** | Xeno (-2) | **48–50 CP** |
-| **Eakren (Corrupted)** | Variable Aberration (TL 1 / ML 1) | Standard PC Stats | — | *Aberration Chassis* [1], *Animal Body / Bodyform Adaptation*, *Mutation* | Beast / Monstrous (-4) | **1 CP** *(+Traits)* |
-| **Orll (Base)** | Medium Humanoid (TL 1 / ML 2) | +2 STR [10], +2 STA [10], -1 INT [-5], -1 CHA [-5] | +5 Skills [5] | *Exoskeleton (Light)* [2], *Rage* [3] | Savage (-4), Xeno (-2) | **14 CP** |
-| **Gra'Or (Grey Orll)** | Medium Humanoid (TL 1 / ML 2) | +2 STR [10], +2 STA [10], -1 CHA [-5] | +5 Skills [5] | *Chloroplast* [2], *Exoskeleton (Light)* [2] | Xeno (-2) | **22 CP** |
-| **Sefalin** | Medium Cephalotauric (TL 4) | +2 Any [10] | — | *Quick* [2], *Chameleon* [2], *Amphibious* [2], *Biotechnology* [2], *Prehensile Tentacles* [2] | Xeno (-2) | **18 CP** |
-| **Truldan** | Medium Amphibian (TL 1 / ML 3) | +1 STR [5], +1 STA [5] | — | *Amphibious* [2], *Chameleon* [2], *Fast Heal* [2], *Regeneration* [2] | Severe Xeno (-4) | **14 CP** |
-| **Qeric** | Small Hexapod (TL 1 / ML 3) | +1 AGI [5], +1 CHA [5] | — | *Beast* [1], *Small* [2], *Climbing* [2], *Patagia (Glide)* [2], *Multidextrous* [2], *Uncanny Scent* [2] | Severe Xeno (-2) | **19 CP** |
-| **Vassoth** | Medium Serpentauric (TL 1 / ML 3) | +2 STR [10], +2 AGI [10] | +10 Skills [10] | *Venom* [2], *Constriction (12–18 ft tail)* [2] | Severe Xeno (-2) | **32 CP** |
-| **Weti** | Tiny Simian (TL 1 / ML 3) | +2 AGI [10] | +10 Skills [10] | *Tiny Size* [4], *Climbing* [2], *Prehensile Tail* [2], *Quick* [2] | Severe Xeno (-4) | **26 CP** |
+* **Kitin Base Heritage (8 CP —** [1.03.Kitin](https://docs.google.com/document/d/1XL2My_bSMN32fBQQK7ztWTlZ1V7Unvd2YtdI9h5OoxQ/edit)**, Lineage Hub \#07 of 12):** *Awakened (Psychic — Chorus, INT or WIS)* `[2 CP, 0 KP Essence-only per LAW-20]`, *Biotechnology* `[2 CP, +2 bio-tech synergy; LAW-13 Cr/WS on personal grown gear]`, *Hive Connection / Hive-Link (The Chorus)* `[2 CP #39, 0 Alien Mind Factor within Collective, full Operator agency]`, *Universal Torpor / Sleepless* `[2 CP, 4-hr conscious rest claims 1/24-hr Full Rest per LAW-23; immune to sleep]`. Included in all 5 Star-Hive Collective Expressions (Q-070 through Q-073 & Q-075); **explicitly excluded** from non-Collective **Riezen** (Q-074). Copper-Hemocyanin *Radiation Advantage* is unlocked via [1.04.Major.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit) (Q-121) Recommended affinity (`-1 CP`). **All Kitin hold a TL 3 / ML 3 minimum**, with Core Collective Supervisory & Directorship Expressions ([Manelli](https://docs.google.com/document/d/1HiCjPprZmtlP1D2eCzyLqG9vO8YfpuiAdgEmest5uu8/edit) Q-071 & [Syndess](https://docs.google.com/document/d/1R91TiFduNutCAoQQlbuqc3NlKM_MQxM0bnCW5MmX_QQ/edit) Q-075, curating Hive *Genetic Memories* and steering biomorphic development) holding **Narrative Origin TL 4 / ML 4** (0 CP automatic per LAW-32) and all Operational Expressions ([Maantene](https://docs.google.com/document/d/12ZcLjWjiWvUszmAUfzv1MWe4Yc4rzvBPjo3Qu5BYmy0/edit), [Murex](https://docs.google.com/document/d/1eJebBVlpreOCYCcCn6mEwvpakz0Oys-lCfM9OojOIHU/edit), [Rakne](https://docs.google.com/document/d/1wh3JPGwd64IaVLFbwml2xgR177OVaMgRwIQHxsGXhBE/edit)) plus divergent [Riezen](https://docs.google.com/document/d/1TKRlTm6inQnD7y2MhDWyHdw6cDN20NxFcAEMDkhcMnc/edit) holding **Narrative Origin TL 3 / ML 3**. Per **RIP-047**, any Collective Kitin may enter a **Chrysalis** to metamorphose into another Star-Hive Expression (reconciling net CP differences via AP), and any Collective Kitin possessing **Immortality** (*Immortal* Feature or Species Trait in [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)) has their entire psyche and Essence preserved within the *Genomatrix* and *Genetic Memories* genomic-psychic structure to be re-expressed into a new body as needed.
 
-## **II. COMPLETE 85-SPECIES MASTER LIST & CHARACTER POINT BREAKDOWN**
+| Kitin Expression / Strain | Classification, Size & Tactical Speed (`LAW-25` / `LAW-29`) | Attribute Modifiers (`5 CP` / `+1`) | Species Skills (`1 CP` / Rank) | Innate Strain Features & Traits (`LAW-03` & `LAW-32`) | Stigma / Biological Flaws (`LAW-11` & `LAW-31`) | Canonical Package (`LAW-33`) |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| [**Maantene (Recon)**](https://docs.google.com/document/d/12ZcLjWjiWvUszmAUfzv1MWe4Yc4rzvBPjo3Qu5BYmy0/edit) ((\*) (\*\*), 42 of 83, Q-070) | Medium Quadruped Mantid (`0`, `40 ft / 13 m` Ground/Leaping) | `+2 AGI [10]`, `+1 STA [5]`, `-1 CHA [-5]` | `+10 Any [10]` | Kitin Base `[8]`, *Leaper* `[2]`, *Dual Skeleton \+ Chitin (DR 15 Bio Domain)* `[4]`, *Enhanced Strength* `[2]`, *Active Vanta-Camouflage (+4 Stealth)* `[4]`, *Quadruped* `[2]`, *Multidextrous (4 Arms)* `[4]`, *Uncanny Vibration Sense (30 ft / 10 m, \+4 Alertness)* `[2]` | Severe Xeno (-4) & Pronounced Quadruped-Mantid Carnivore (-3) (-7 additive) | **41 CP** |
+| [**Manelli (Cerebral)**](https://docs.google.com/document/d/1HiCjPprZmtlP1D2eCzyLqG9vO8YfpuiAdgEmest5uu8/edit) ((\*) (\*\*), 43 of 83, Q-071) | Medium Humanoid — Mimetic (`0`, `30 ft / 10 m`) | `+2 INT [10]`, `+2 WIS [10]`, `+1 CHA [5]` | `+10 Any [10]` | Kitin Base `[8]`, *Mimetic Form (+2 Disguise & Bluff)*`[2]`, *Genetic Memory (+2 History & Science: Biotech)*`[2]`, *Blind Sense — Scent & EM (30 ft / 10 m)*`[2]`*(Narrative TL 4 / ML 4 at 0 CP per LAW-32)* | Extreme Xeno / Secret Hive Infiltrator & Exposed Brood-Master (-6; \-2 undercover escalating to \-6 revealed) | **`43 CP`** |
+| [**Murex (Foundation)**](https://docs.google.com/document/d/1eJebBVlpreOCYCcCn6mEwvpakz0Oys-lCfM9OojOIHU/edit) ((\*) (\*\*), 44 of 83, Q-072) | Medium Insectoid Humanoid (`0`, `40 ft / 13 m` Ground & Climb, `+1 Init`) | `+2 STR [10]`, `+2 STA [10]`, `-1 WIS [-5]`, `-1 CHA [-5]` | `+10 Any [10]` | Kitin Base `[8]`, *Multidextrous (4 Arms)* `[4]`, *Dual Skeleton \+ Chitin (DR 15 Bio Domain)* `[4]`, *Enhanced Strength* `[2]`, *Fatigue Resist* `[2]`, *Pheromonal Synthesis* `[2]`, *Quick (40 ft / 13 m, \+1 Init)* `[2]`, *Climber (40 ft / 13 m)* `[2]`, *Resin Secretion* `[2]` *(Narrative TL 3 / ML 3\)* | Severe Xeno (-4) & Pronounced Faceless Four-Armed Drone Morphology (-3) (-7 additive) | **`41 CP`** |
+| [**Rakne (Infiltration)**](https://docs.google.com/document/d/1wh3JPGwd64IaVLFbwml2xgR177OVaMgRwIQHxsGXhBE/edit) ((\*) (\*\*), 45 of 83, Q-073) | Medium Arachno-Tauric (0, 50 ft / 17 m Ground & Climb, \+1 Init) | `+2 STR [10]`, `+2 AGI [10]`, `-1 STA [-5]`, `-1 CHA [-5]` | `+10 Any [10]` | Kitin Base \[8\], *Multidextrous (4 Arms)* \[4\], *Climber (50 ft / 17 m)* \[2\], *Dual Skeleton \+ Chitin (DR 15 Bio Domain)* \[4\], *Enhanced Strength* \[2\], *Resin & Weaver* \[4\], *Uncanny Vibration Sense (30 ft / 10 m, \+4 Alertness)* \[2\], *Camouflage (+2 Stealth)* \[2\], *Quick \+ Quadruped (50 ft / 17 m, \+1 Init, \+4 Stability)* \[4\] *(Narrative TL 3 / ML 3\)* | Monstrous Arachno-Tauric Predator (-6) & Typical Xeno (-2) (-8 additive) | **42 CP** |
+| [**Riezen (Divergent Swarm)**](https://docs.google.com/document/d/1TKRlTm6inQnD7y2MhDWyHdw6cDN20NxFcAEMDkhcMnc/edit) ((\*), 46 of 83, Q-074) | Large Swarm of Fine Insects (`0`, `30 ft / 10 m` Flight; **Non-Collective**) | `+2 AGI [10]`, `-2 CHA [-10]` (`0` net) | `0 CP` | *Swarm Body & Hive Mind* `[9]`, *Telepathic* `[2]`, *Host Zombification* `[2]`, *Psionic Static (-2 Wis/Psi to Manelli, jams Chorus)* `[2]`, *Fast Heal & Regeneration* `[4]`, *Honey/Paper Webbing* `[1]`, *Sleepless* `[2]`, *Adapted* `[2]`, *Blindsight* `[2]`, *Exoskeleton (Light)* `[2]`, *Flight (30 ft / 10 m)* `[4]` *(Narrative TL 3 / ML 3\)* | Severe Xeno (-4) & Typical Parasitic Husk-Horror (-2) (-6 additive) | **`26 CP`** |
+| [**Syndess (Pilot Core)**](https://docs.google.com/document/d/1R91TiFduNutCAoQQlbuqc3NlKM_MQxM0bnCW5MmX_QQ/edit) ((\*) (\*\*), 47 of 83, Q-075) | Small (`3 ft / 0.91 m`, `-1 CR` gear) Insectoid Larva (`0`, `30 ft / 10 m` Crawl & Climb) | `+2 INT [10]`, `+2 AGI [10]`, `-2 STR [-10]`, `-2 STA [-10]` (`0` net) | `+10 Any [10]` | Kitin Base `[8]`, *Synaptic Mecha Integration* `[2]`, *Multidextrous (30+ filaments)* `[2]`, *G-Force Immunity* `[2]`, *Blindsense (EM/Vibration)* `[2]`, *Dual Skeleton \+ Chitin (DR 15 Bio Domain)* `[4]`, *Climber* `[2]`, *Genetic Memory* `[2]`, *Property Boon (+4 WS)* `[2]` *(Narrative TL 4 / ML 4 at 0 CP per LAW-32)* | Exposed Severe Xeno (-4; Minor Xeno \-1 concealed in mecha), *Fragile Frame* (-2 outside mecha) (-6 total) | **`30 CP`** |
 
-# **MASTER LIST & Character Point BREAKDOWN**
+* **Standardized Kitin / Riezen Toxin Challenge Ratings (`CRs`):**  
+  * **Toxic Blood (Ingested):** **Fortitude Save `CR = 11 + (2 * Stamina)`**; failure inflicts Pain Incapacitation for `1 hour` (Severe Nausea on a successful save). *Prerequisites: Stamina 1, Poison Immunity.*  
+  * **Venomous Saliva (Injected Bite):** **Fortitude Save `CR = 11 + (2 * Stamina)`**; failure inflicts Paralysis for `1 hour` (Drugged / `-2` all checks on a successful save). *Prerequisites: Toxic Blood, Stamina 2\.*  
+  * **Venom Spit (Contact, Range `15 ft / 5 m`):** **Fortitude Save `CR = 11 + (2 * Stamina)`**; failure inflicts **Blinded** for `10+ minutes`. *Prerequisites: Toxic Blood, Stamina 2\.*
 
-|  |  |  |  |  |  |  |
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| **SPECIES / SUBSPECIES** | **TYPE (COST)** | **ATTRIBUTES** | **SKILLS** | **FEATURES & TRAITS** | **STIGMA** | **TOTAL CP** |
-| ## **AELD** | *Awakened (Arcane) \\[2\\], Lifespan 600+ \\[1\\], Immune to Sleep \\[2\\] {5* base*}* |  |  |  |  |  |
-| **- ALTERIAN** | Humanoid (0) | \+1 Agi \\[5\\]\+1 Int \\[5\\] | \+20 \\[20\\] | Aeld Traits \\[5\\] | Minor Xeno (-1) | 34 |
-| **- DOPPELGANGER** | Humanoid (0) | \+1 Cha \\[5\\] | \+5 \\[5\\] | Aeld Traits \\[5\\]Alter Form (Humanoid - Special Ability) \\[1\\]Sense Evil \\[4\\] | Shifter (-2)Xeno (-2) | 16 |
-| **- DRACONIAN** | Humanoid (0) | \+1 Int \\[5\\] | \+10 \\[10\\] | Aeld Traits \\[5\\]Dragonkin Traits \\[6\\]\+1 Feature \\[3\\] | Dragonkin (-4)Xeno (-2) | 23 |
-| **- KOVIAN** | Humanoid (0) | \+1 Int \\[5\\]\+1 Any \\[5\\]\-1 Cha \\[-5\\] | \+10 Disc \\[10\\] | Aeld Traits \\[5\\]  | Xeno (-2)Supremacist (-2) | 16 |
-| **- VAJAR** | Humanoid (0) | \+2 Ability \\[10\\] | \+10 \\[10\\] | Awakened (Nature) \\[2\\]Ageless \\[2\\]Immune to Sleep \\[2\\]Alter Forms (Adv. Animal - Special Ability) \\[2\\]Mutation (Animalistic) \\[3\\] | Feral (-4)Xeno (-2) | 25 |
-| ## **ASI** | *Ageless \\[2\\], Obfuscate \\[2\\], Sleepless \\[2\\] {8* base*}* |  |  |  |  |  |
-| **- FERREN** | Fey (3) | \+1 Agi \\[5\\] | \+5 \\[5\\] | Asi Traits \\[8\\]Prehensile Tail \\[1\\]Climber \\[2\\]Quick \\[2\\]Adapted (Arboreal) \\[1\\]Fast Move \\[2\\] | Fey (-2)Xeno (-2) | 25 |
-| **- FEY (BASE)** | Fey (3) | \+1 Cha \\[5\\] | \+10 \\[10\\] | Asi Traits \\[8\\]Diminutive \\[6\\]Awakened (Nature) \\[2\\]Flight \\[4\\] | Xeno (-2)Fae (-2) | 34 |
-| **- FRELLIN** | Avian Fey (3) | \+1 Int \\[5\\]\+1 Cha \\[5\\] | \+10 \\[10\\] | Asi Traits \\[8\\]Tiny \\[4\\]Awakened (Arcane) \\[2\\]Telepathy (Special Ability) \\[4\\]Flight \\[4\\]Darksight \\[2\\] | Xeno (-2)Animal (-2) | 43 |
-| **- KOBAN** | Shifter Fey (3) | \+1 Ability \\[5\\] | \- | Asi Traits \\[8\\]Small/Med \\[2\\]Climber \\[2\\]Alter Form (Humanoid - Special Ability) \\[1\\]Awakened (Nature) \\[2\\] | Animal (-2)Xeno (-2) | 19 |
-| **- SIGAL** | Elemental Fey (3) | \+1 Int \\[5\\]\-8 Str \\[-40\\] | \+10 Disc \\[10\\] | Asi Traits \\[8\\]Diminutive \\[6\\]Awakened (Energy/Illusion) \\[4\\]Flight (TK) \\[4\\]Non-Living \\[4\\]TK (Special Ability) \\[2\\]Perfect Memory \\[2\\] | Severe Xeno (-6) | 11 *(37)* |
-| **- TOZEN** | Centaur Fey (3) | \+1 Agi \\[5\\]\+1 Wis \\[5\\] | \- | Asi Traits \\[8\\]Awakened (Natural Wisdom) \\[2\\]Quadruped \\[2\\]Quick \\[2\\] | Xeno (-2)Seclusionist (-1) | 24 |
-| **- WHISPER** | Shifter Fey (3) | \+1 Cha \\[5\\] | \- | Asi Traits \\[8\\]Med/Fine \\[0\\]Alter Form (Wisp -Special Ability) \\[4\\]Awakened (Nature) \\[2\\]Silent \\[2\\]Flight \\[4\\] | Fey (-2) | 26 |
-| **- WILDLING** | Shifter Fey (3) | \+1 Ability \\[5\\] | \- | Asi Traits \\[8\\]Animal Affinity \\[2\\]Climber \\[2\\]Alter Form (Animal) \\[2\\]Awakened (Nature) \\[2\\] | Animal (-2) Xeno (-2) | 20 |
-| ## **AULURANS** | *Biotechnology \\[2\\], Low Light Vision \\[1\\], Prehensile Feet/Tail \\[3\\], Scent \\[1\\], Nat. Weapons \\[2\\] {9* base*}* |  |  |  |  |  |
-| **- DAR** | Humanoid (0) | \+1 Agi \\[5\\]\+1 Ability \\[5\\] | \+5 \\[5\\] | Auluran \\[9\\]Awakened (Psychic) \\[2\\]Climber \\[2\\]Martial Arts \\[2\\]Quick \\[2\\] | Xeno (-2) | 30 |
-| **- GRAA** | Beast (1) | \+1 Agi \\[5\\]\+2 Ability \\[10\\] | \- | Auluran \\[9\\]Large \\[2\\]Armless \\[-4\\]Quick \\[2\\]Martial Arts \\[2\\]Quadruped \\[2\\]\+1 Feature \\[3\\] | Animal (-2)Xeno (-2) | 28 |
-| **- KODA** | Humanoid (0) | \+1 Agi \\[5\\]\+1 Str \\[5\\] | \- | Auluran \\[9\\]Digitigrade \\[1\\]Climber \\[2\\]Quick \\[2\\]Martial Arts \\[2\\]Biotechnology \\[2\\] | Xeno (-2) | 26 |
-| **- PROKOS** | Biform (Humanoid - Beast) (0) | \+1 Int \\[5\\] | \- | Auluran \\[9\\]Digitigrade \\[1\\]Climber \\[2\\]Quick \\[2\\]Adapted (Cold) \\[1\\]Alternate Form (Special Ability) \\[2\\]Improved Great Fortitude \\[2\\] | Xeno (-2) | 22 |
-| ## **AWAKENED ANIMAL** | Beast (1) | PC Stats | \- | Animal Body (Features/Disadvantages based on species) | Beast (-4) | Varies |
-| ## **CAPRIAN** | Humanoid (0) | \+1 Sta \\[5\\] | \+5 \\[5\\] | Ungulate Legs \\[1\\]Uncanny Senses (Hearing/Sight) \\[4\\]Quick \\[2\\] | Xeno (-2) | 15 |
-| ## **HUMANS** |   |  |  |  |  |  |
-| **- HUMANS (BASE)** | Humanoid (0) | \- | \+10 \\[10\\] | \+1 Feature \\[2–3\\] | \- | 12–13 |
-| **- AQUARIAN** | Humanoid (0) | \+1 Ability \\[5\\] | \- | Adapted (Aquatic) \\[1\\]Amphibious \\[1\\]Aquatic Strength \\[2\\]Specialized Senses \\[2\\]Swimming \\[2\\]\+1 Feature \\[3\\] | Aquatic Xeno (-3) | 13 |
-| **- ARGYNT** | Humanoid (0) | \+1 Int \\[5\\] | \+5 \\[5\\] | Improved Great Fortitude \\[2\\] | Blue Skin (-1) | 11 |
-| **- B’DREN** | Humanoid (0) | \+1 Agi \\[5\\]\+1 Ability \\[5\\] | \- | Low Light Vision \\[1\\]Quick \\[2\\] | \- | 13 |
-| **- BRAE** | Humanoid (0) | \+1 Agi \\[5\\]\+1 Ability \\[5\\] | \+10 \\[10\\] | Small Size \\[2\\]Climber \\[2\\] | \- | 24 |
-| **- CHANGELING** | Humanoid (0) | \+1 Cha \\[5\\] | \+5 \\[5\\] | Alter Form (Minor) \\[1\\] | Shifter (-2) | 9 |
-| **- CYBERFORM** | Humanoid (0) | \+2 Int \\[10\\] | \+10 \\[10\\] | Augmented (Body Comp, PicoSurgeons, Smart Link) \\[6\\]Bodyform Acclimation \\[2\\]Companion (AI) \\[3\\] | Xeno (-2)Augmented (-4) | 25 |
-| **- DANAI** | Humanoid (0) | \+1 Int \\[5\\] | \- | Awakened (Mental) \\[2\\]Biotechnology \\[2\\]Hive Connection \\[2\\]\+1 Feature \\[3\\] | Minor Xeno (-1) | 13 |
-| **- DRACONIC** | Humanoid (0) | \+1 Ability \\[5\\] | \- | Dragonkin Traits \\[6\\]Status (Dynasty) \\[3\\]\+1 Feature \\[3\\] | Draconic (-2) | 15 |
-| **- DWERG** | Humanoid (0) | \+1 Str \\[5\\]\+1 Sta \\[5\\] | \+10 Voc \\[10\\] | Mighty Surge \\[2\\] | Minor Xeno (-1) | 21 |
-| **- ENGINEERED HUMANS** |   |  |  |  |  |  |
-|   - **\\*\\*AQUATICAN\\*\\*** | Humanoid (0) | \+1 Ability \\[5\\] | \+5 \\[5\\] | Adapted (Aquatic) \\[1\\]Amphibious \\[1\\]Natural Swim Speed \\[2\\]Swimmer \\[2\\] | Aquatic Xeno (-3) | 13 |
-|   - **\\*\\*CHIMERA\\*\\*** | Humanoid (0) | \+2 Ability \\[10\\] | \+5 \\[5\\] | \+2 Species/Special Features (any) \\[4\\]Mutation \\[3\\] | Genetic (-2)Beastial (-2) | 18 |
-|   - **\\*\\*DAVAE\\*\\*** | Humanoid (0) | \+1 Int \\[5\\]\+1 Ability \\[5\\] | \+5 Focus \\[5\\] | Awakened (Psychic) \\[2\\]Telepathy \\[4\\]Biotechnology \\[2\\]Hive Connection \\[2\\]\+2 Features \\[6\\] | Xeno (-2) | 29 |
-|   - **\\*\\*DIGON\\*\\*** | Humanoid (0) | \+1 Str\+1 Agi\+1 Sta \\[15\\]\-1 Int\-1 Cha \\[-10\\] | \+5 \\[5\\] | Brutal \\[2\\]Exoskeleton (Partial) \\[1\\]Rage \\[3\\] | Xeno (-2)Savage (-4) | 10 |
-|   - **\\*\\*GEN-E\\*\\*** | Humanoid (0) | \+2 Ability \\[10\\] | \+5 \\[5\\] | \+1 Feature \\[3\\] | \- | 18 |
-|   - **\\*\\*IMPYRIUM PSION\\*\\*** | Humanoid (0) | \+1 Wis \\[5\\]\+1 Ability \\[5\\] | \+10 \\[10\\] | Awakened (Psychic) \\[2\\]Status (Impyrium) \\[3\\] | \- | 25 |
-|   - **\\*\\*IMPYRIUM REGI\\*\\*** | Humanoid (0) | \+2 Int \\[10\\] | \+20 \\[20\\] | Adaptive Aspects \\[2\\]Awakened (Psychic) \\[2\\]Status (Nobility) \\[3\\] | \- | 37 |
-|   - **\\*\\*JANISSARY\\*\\*** | Humanoid (0) | \+2 Ability \\[10\\]\-1 Cha \\[-5\\] | \+20 Combat \\[20\\] | Augmented \\[3\\]\+1 Combat Feature \\[2\\] | Xeno (-2) | 28 |
-| **- KHEEN** | Humanoid (0) | \+2 Ability \\[10\\] | \+5 \\[5\\] | Low Light Vision \\[1\\] | \- | 16 |
-| **- LIN** | Humanoid (0) | \+1 Int \\[5\\] | \+10 \\[10\\] | Adapted (Arboreal) \\[1\\]Awakened (Nature/Psychic) \\[2\\]Biotech \\[2\\]Climber \\[2\\]Prehensile Tail \\[1\\] | Xeno (-2) | 21 |
-| **- NIAN** | Humanoid (0) | \+1 Str \\[5\\]\+1 Sta \\[5\\]\-1 Cha \\[-5\\] | \- | Brutal \\[2\\]Exoskeleton (Partial) \\[1\\] | \- | 8 |
-| **- PREMIAN** | Humanoid (0) | \+1 Ability \\[5\\] | \+10 \\[10\\] | \- | \- | 15 |
-| **- RAUTHA** | Humanoid (0) | \+2 Agi \\[10\\]\+2 Sta \\[10\\] | \+10 \\[10\\] | Fast \\[2\\]Jumper \\[1\\]Low Light \\[1\\]Prehensile Tail \\[1\\]Scent \\[1\\] | Xeno (-2) | 34 |
-| **- RISAKIN** | Humanoid (0) | \+2 Str \\[10\\]\+2 Sta \\[10\\] | \+10 \\[10\\] | Large \\[2\\]\+2 Features \\[6\\] | Xeno (-2)Giant (-2) | 34 |
-| **- VAREN** **(Gatekeepers)** | Humanoid (0) | \+1 Int \\[5\\]\+1 Ability \\[5\\] | \+10 \\[10\\] | Awakened (Dimension/Psychic) \\[2\\]Indomitable Will \\[2\\]Teleportal (Special Ability) \\[3\\]Homing (Special Ability) \\[3\\] | \- | 30 |
-| ## **JORNI** | Reptile (0) | \+1 Str \\[5\\]\+1 Sta \\[5\\] | \- | Climber \\[2\\]Digitigrade \\[1\\]Fast Heal \\[2\\]Long Prehensile Tail \\[2\\]Regeneration \\[4\\]Swimmer \\[2\\] | Xeno (-2) | 21 |
-| ## **KITIN** | *Awakened (Psychic) \\[2\\], Biotechnology \\[2\\], Hive Connection \\[2\\], Sleepless \\[2\\] {8* base*}* |  |  |  |  |  |
-| **- MAANTENE** | Insectoid Aberration (1) | \- | \+5 \\[5\\] | Kitin \\[8\\]Exoskeleton \\[2\\]Multidextrous \\[2\\]Leaper \\[1\\]Quadruped \\[2\\]Quick \\[2\\] | Severe Xeno (-4) | 19 *(41 Strain)* |
-| **- MANELLI** | Insectoid Humanoid (0) | \+1 Wis \\[5\\]\+1 Ability \\[5\\] | \- | Kitin \\[8\\]  | Xeno (-2) | 16 *(47 Strain)* |
-| **- RAKNE** | Insectoid Aberration (1) | \+1 Str \\[5\\]\+1 Agi \\[5\\]\-1 Sta \\[-5\\]\-1 Cha \\[-5\\] | \- | Kitin \\[8\\]Climber \\[2\\]Multidextrous \\[2\\]Quick \\[2\\]Quadruped \\[2\\]Quick \\[2\\] | Severe Xeno (-4) | 15 *(42 Strain)* |
-| **- RIEZEN** | Insectoid Swarm (4) | \+2 Agi \\[10\\] | \- | Kitin \\[8\\]Adapted \\[1\\]Blind Sight \\[4\\]Exoskeleton \\[1\\]Fast Heal/Regen \\[6\\]Telepathic \\[2\\]Swarm Entity \\[6\\]Large / Huge Size \\[4\\] | Monstrous (-4), Xeno (-2) | 40 *(26 Strain)* |
-| ## **KANNID** | Humanoid (0) | \+1 Agi \\[5\\]\+1 Sta \\[5\\] | \- | Digitigrade \\[1\\]Quick \\[2\\]Uncanny Senses (Scent/Hearing) \\[8\\] | Xeno (-2) | 19 |
-| ## **KIZIN** | Humanoid (0) | \+1 Int \\[5\\]\+1 Agi \\[5\\] | \+5 \\[5\\] | Digitigrade \\[1\\]Low Light Vision \\[1\\]Scent \\[1\\] | Xeno (-2) | 16 |
-| ## **KONGI** | Humanoid (0) | \+2 Str \\[10\\]\+1 Agi \\[5\\] | \- | Climber \\[2\\]Low Light \\[1\\]Mighty Surge \\[2\\]Prehensile Tail/Feet \\[3\\]Scent \\[1\\]Climb Speed \\[2\\] | Minor Xeno (-1) | 25 |
-| ## **MOBULA** | Biform (Humanoid - Beast) (1) | \+1 Agi \\[5\\]\+1 Sta \\[5\\] | \- | Adapted (Aquatic) \\[1\\]Amphibious \\[1\\]Alternate Form (Special Ability) \\[2\\]Echolocation \\[2\\]Uncanny Sense (Vision) \\[4\\]Swim Speed \\[2\\] | Severe Xeno (-4) | 19 |
-| ## **MONDI** | Humanoid (0) | \+2 Int \\[10\\] | \+10 Disc \\[10\\] | Awakened (Psychic) \\[2\\]Telepathic \\[4\\]Adaptive Aspects \\[2\\]Flight (TK) \\[4\\] | Xeno (-2), Luminescent (-1) | 29 |
-| ## **ORLL** | Humanoid (0) | \+2 Str\+2 Sta \\[20\\]\-1 Int\-1 Cha \\[-10\\] | \+5 \\[5\\] | Exoskeleton (Light) \\[2\\]Rage \\[3\\] | Savage (-4), Xeno (-2) | 14 |
-| **- GRA'OR** | Humanoid (0) | \+2 Str \\[10\\]\+2 Sta \\[10\\]\-1 Cha \\[-5\\] | \+5 \\[5\\] | Chloroplast \\[2\\]Exoskeleton \\[2\\] | Xeno (-2) | 22 |
-| ## **PLASM** | Ooze (4) | \- | \+10 \\[10\\] | Adaptive Aspects \\[2\\]Alter Form (Adv) (Special Ability) \\[2\\]Awakened (Cosmic) \\[2\\]Bodyform Adaptation \\[2\\]Fast Heal \\[2\\]Regen \\[4\\]Telepathic \\[4\\] | Severe Xeno (-4) | 28 |
-| ## **PRAETI** | Humanoid (0) | \+2 Ability \\[10\\] | \+10 \\[10\\] | Uncanny Sense (Vision) \\[4\\]Flight (Winged) \\[4\\] | Xeno (-2) | 26 |
-| ## **PROGENITORS** | *Awakened x6 \\[12\\], Telepathy \\[2\\], TK \\[2\\], Fast Heal \\[2\\], Regen \\[2\\], Ageless \\[2\\], Immortal \\[4\\] {26}* |  |  |  |  |  |
-| **- ILA** | Entity (24) | \+4 Int \\[20\\] | \+40 \\[40\\] | Progenitor \\[26\\]Corporeal as desired \\[4\\]Large Size \\[2\\]Flicker Movement \\[4\\] | Deific (-6)Xeno (-2) | 112 |
-| ## **- U’NONN** | Aberration (1) | \+4 Int \\[20\\]\+6 Ability \\[30\\] | \+40 \\[40\\] | Progenitor \\[26\\]Large Size \\[2\\] | Deific (-6)Xeno (-2) | 111 |
-| ## **QERIC** | Beast (1) | \+1 Agi \\[5\\]\+1 Cha \\[5\\] | \- | Small \\[2\\]Climbing \\[2\\]Patagia \\[1\\]Multidextrous \\[2\\]Uncanny Senses (Scent) \\[4\\]Climb Speed \\[2\\] | Severe Xeno (-4) | 20 |
-| ## **SEFALIN** | Aberration (1) | \- | \+5 \\[5\\] | Adapted (Deep Sea) \\[1\\]Awakened (Psychic) \\[2\\]Amphibious \\[1\\]Biotech \\[2\\]Chameleon \\[2\\]Fast Heal \\[2\\]Tentacles \\[2\\]Quick \\[2\\]Regen \\[4\\] | Xeno (-2) | 22 |
-| ## **SHA’NOR** | Aberration (1) | \+1 Wis \\[5\\]\+1 Ability \\[5\\] | \+10 \\[10\\] | Ageless \\[2\\]Alter Form (Advanced - Special Ability) \\[2\\]Awakened (Void) \\[2\\]Bodyform \\[2\\]Fast Heal \\[2\\]Immortal \\[4\\]Non-Typical Anatomy \\[4\\]Regen \\[4\\]Semi-Corporeal \\[4\\]Telepathic \\[4\\]Flight \\[4\\]Vampiric \\[-4\\] | Monstrous (-6)Xeno (-2) | 43 |
-| **- TENEN** | Spectral (1) | \+1 Ability \\[5\\] | \+10 \\[10\\] | Ageless \\[2\\]Alter Form (Advanced - Special Ability) \\[2\\]Awakened (Void) \\[2\\]Bodyform \\[2\\]Fast Heal \\[2\\]Immortal \\[4\\]Non-Typical Anatomy \\[4\\]Regen \\[4\\]Semi-Corporeal \\[4\\]Telepathic \\[4\\]Flight \\[4\\] | Xeno (-2) | 48 |
-| **- EAKREN** | Aberration (1) | PC Stats | \- | Corrupted Traits \\[Varies\\]Mutation \\[Varies\\]Origin Traits \\[Varies\\] | Monstrous (-4) | Varies |
-| ## **SYNTHETICS** | Immune to Asphyxiation, Bleeding, Critical Damage, Starvation, Sleep and Biological Ailments or Needs (Food, Air, etc) \\[9\\], No separate Vitality buffer; combine Base Vitality (30) and Base Health (30) into **Base 60 Structure Points (SP)** (increased strictly by +5 SP per 1 CP spent) - MUST BE REPAIRED \\[-3\\], Digitized Mind - make any check vs mental effects at Advantage \\[2\\], Robotic Strength - considered one category larger for lifting, grappling, etc as beneficial \\[2\\], Resilient Design - DR 5/- \\[2\\], Low-Light Vision \\[2\\] {14 base} |  |  |  |  |  |
-| **- ANDROID** | Synthetic (15) | \+1 Int \\[5\\]\+2 Ability \\[10\\]\-1 Cha \\[-5\\] | \+10 \\[10\\] | Synthetic \\[14\\]   | \- | 49 |
-|   - **\\*\\*SCRAP\\*\\*** | Synthetic (15) | \+3 Any \\[15\\]\-2 Cha \\[-10\\] | \+10 \\[10\\] | Synthetic \\[14\\] Heavy Augmentation \\[4\\] | Synthetic (-2) | 46 |
-|   - **\\*\\*SKIN\\*\\*** | Synthetic (15) | \+2 Any \\[10\\] | \+10 \\[10\\] | Synthetic \\[14\\] Alter Self (Advanced) \\[2\\] | Secret (-6) | 45 |
-| **- BIOMECHANICAL** | Synthetic (15) | \+2 Ability \\[10\\]\-2 Cha \\[-10\\] | \+20 \\[20\\] | Synthetic \\[14\\] Adaptive Aspects \\[2\\] | Xeno (-2) | 49 |
-| **- EIDOLON** **(Aetherion)** | Synthetic (15) | \- | \- | Synthetic \\[14\\] TL 5 / ML 5 \\[20\\] | Synthetic (-2) Severe Xeno (-6) | 41 |
-| **- GOLEM** | Synthetic (15) | \+6 Phys \\[30\\]\-2 Int\-2 Cha \\[-20\\] | \+10 \\[10\\] | Synthetic \\[14\\] High Meta and Lower Technology used to design and build. | Severe (-4) | 45 |
-| **- INTELLECT** | Synthetic (15) | \+2 Int \\[10\\]\+8 Mental \\[40\\]No Phys \\[-75\\] | \+40 \\[40\\] | Synthetic \\[14\\] Communications \\[2\\]Companion (Remotes) \\[3\\]Small Size \\[2\\] | Severe (-4) | 47 |
-| **- MEKAN** | Synthetic (15) / Entity (-) | \+2 Int \\[10\\] | \+10 \\[10\\] | Synthetic \\[14\\] Double Adaptive Aspects \\[4\\]Telepathic \\[4\\]Tech Assimilation (Special Ability) \\[4\\]Technopathic/Technokinetic (Special Ability) \\[6\\] | Severe (-4) | 59 |
-| **- PROTOCOL** | Synthetic (15) | \+4 Ability \\[20\\]\-2 Cha \\[-10\\] | \+10 \\[10\\] | Synthetic \\[14\\] Adaptive Aspects \\[2\\]Tech Assimilation (Special Ability) \\[4\\] | Severe (-4)Anti-Organic (-2) | 49 |
-| **- SENTIENT MACHINE** | Synthetic (15) | \+3 Phys \\[15\\]\-2 Cha \\[-10\\] | \+10 \\[10\\] | Synthetic \\[14\\]   | Synthetic (-4) | 40 |
-| **- SHELL** | Synthetic (15) | Varies | \- | Synthetic \\[14\\] Housing for Organic Consciousness | Synthetic (-2) | 27 |
-| **- SWARM** | Ooze (4) | \+1 Int \\[5\\]\-8 Str \\[-40\\] | \+10 Disc \\[10\\] | Synthetic \\[14\\] Hive Mind \\[2\\]Fine Size \\[6\\] | Severe (-4) | -3 *(28)* |
-| ## **THORN** | Verdant (9) | \+2 Ability \\[10\\] | \- | Adaptive Aspects \\[2\\]Ageless \\[2\\]Alter Form \\[1\\]Atmosphere Variant \\[1\\]Awakened \\[2\\]Chloroplast \\[2\\]Fast Heal \\[2\\]Immortal \\[4\\]Non-Typical Anatomy \\[4\\]Regen \\[4\\]Verdant \\[1\\] | Severe Xeno (-4) | 40 |
-| ## **TRULDAN** | Humanoid (0) | \+1 Sta \\[5\\]\+1 Agi \\[5\\]\+1 Str \\[5\\] | \- | Amphibious \\[1\\]Chameleon \\[2\\]Exoskeleton (Light) \\[2\\]Fast Heal \\[2\\]Reach \\[1\\]Regeneration \\[4\\] | Severe Xeno (-4) | 23 |
-| ## **VASSOTH** | Humanoid (0) | \+1 Str \\[5\\]\+1 Agi \\[5\\] | \- | Large (12-18ft) \\[2\\]Awakened \\[2\\]Constriction \\[2\\]Venom \\[2\\] | Severe Xeno (-4) | 14 |
-| ## **WETI** | Beast (1) | \+1 Agi \\[5\\] | \+10 \\[10\\] | Tiny \\[4\\]Climbing \\[2\\]Prehensile Tail \\[1\\]Quick \\[2\\] | Beast (-4)Xeno (-2) | 19 |
+## **6\. Synthetic, Verdant, Spectral, Progenitor, Kannid & Independent Xeno Lineages (Q-076 through Q-116)**
 
-# *85 species*
+* **Synthetic Combined Foundation (29 CP \= 15 CP Synthetic Type \+ 14 CP Synthetic Base Heritage —** [1.03.Synthetics](https://docs.google.com/document/d/16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo/edit)**, Lineage Hub \#11 of 12):***Biological Immunities* (Asphyxiation, Bleeding, Critical Damage, Starvation, Sleep, Disease, Biological Poisons, and Biological Needs; 1/24-hr Light Rest \= Full Rest energy refresh per LAW-23) `[9 CP]`, **Base 60 Structure Points (SP)** (Base 30 Vit \+ Base 30 Hea, \+5 SP per 1 CP up to 120 SP Cap, 100% Concussive to SP per LAW-18, 0 SP via rest; **Must Be Repaired** via Vocation \[Engineer\] Rank 6+ and comparable TL/ML tools vs. CR \= 15 \+ Area Structure Damage per LAW-12; STA \+ 5 Mortality Stability per LAW-09, or WIS \+ 5 on non-physical AI cores) `[-3 CP]`, *Digitized Mind* (Advantage vs. Mental effects) `[2 CP]`, *Robotic Strength* (+1 Size Category for lifting, carrying, dragging, and grappling whenever beneficial) `[2 CP]`, *Resilient Design* (DR 5 physical in the Cybernetic/Construct Domain, stacking via LAW-03 Cross-Domain Diminishing Returns ahead of STA Base Toughness) `[2 CP]`, and *Low-Light Vision*`[2 CP]` \= **14 CP Base Traits** (+15 CP Synthetic Type \= **29 CP Combined Foundation**; [Swarm](https://docs.google.com/document/d/1vWhaqacXeKOj31J9UoJ6UHOhjNsUb3B07pbCY_lOizA/edit) Q-099 uses 4 CP Synthetic Ooze; all 13 CP Section I Compact variants retired per LAW-33; Narrative Origin TL 1–5 / ML 0–5 w/ LAW-32 Upgrade Suggestions & LAW-34 cap-exempt TL/ML downgrade refunds; post-assembly Augmentations, assimilated gear, and replacement drones carry mandatory LAW-13 EUFT Cr/WS hardware valuation).  
+* **Progenitor Base Heritage (26 CP —** [1.03.Progenitors](https://docs.google.com/document/d/1OkZOxnc2wpgiaXpEAjP551ALIyX10DguVHxZcQkzOms/edit)**, Lineage Hub \#09 of 12):** *Awakened (x6 — All Six Disciplines, Intellect-Based; 0 KP Essence-only per LAW-20)* `[12 CP]`, *Telepathy* `[2 CP]`, *Telekinesis (TK)* `[2 CP]`, *Fast Heal (2x rest recovery per LAW-10)* `[2 CP]`, *Regeneration (1 Health/hr)* `[2 CP]`, *Ageless* `[2 CP]`, *Immortal* `[4 CP]` \= **26 CP Base Heritage**, locking under **LAW-33** into fixed **(\* \*\*\*) 112 CP** [Ila (Luminous Architect Progenitor)](https://docs.google.com/document/d/1X4sZLikpVSB34Gt3AtESVHTp7LSvEhny_P5hrX5Le4w/edit) (Q-080, 50 of 83; retiring 110 CP variant) and fixed **(\* \*\*\*) 113 CP** [U'Nonn (Astral Gate-Builder Progenitor)](https://docs.google.com/document/d/1C0HNhcgeZKehz0TwqIYXgcP8j9C4gYa7hU1UllY7iyk/edit) (Q-081, 51 of 83; retiring un-flown 111 CP omission); Narrative Origin **TL 5 / ML 5** with **0 CP** automatic offset and *High Tech* / *High Meta* (+10 CP/step) Upgrade Suggestions under **LAW-32**; playable only in Architect-approved Free-Build 150-CP or Tier 9+ Vanguard (250+ CP) campaigns (**LAW-24**).  
+* **Orll Shared Core Foundation (20 CP Shared Core —** [1.03.Orll](https://docs.google.com/document/d/1rDH0ISNzuxdzFw2Z5K73lB4U2-YNJsSehwpwoSbkJKg/edit)**, Lineage Hub \#08 of 12):** Medium Humanoid (0 CP, 6 ft 0 in to 6 ft 8 in / 1.83 to 2.03 m, 30 ft / 10 m Groundspeed), **\+2 Strength** \[10 CP\], **\+2 Stamina** \[10 CP\], **\-1 Charisma** \[-5 CP\], **\+5 Any Skills** \[5 CP\], *Exoskeleton (Light — Biological Armor DR \= STR \* 2 under LAW-03)* \[2 CP\], and *Typical Xeno* \[-2 CP\] \= **20 CP Shared Core**, diverging under **LAW-33** into fixed **14 CP** [Orll (Base)](https://docs.google.com/document/d/1ho83dr_EmwvbX6H_0XuMsawOdNmgzmopI2b3M2WdEo4/edit) (Q-077, \-1 INT \[-5\], *Rage w/ CR 14 Ingrained Check* \[3\], *Severe Savage* \[-4\]) and fixed **22 CP (\*)** [Gra\&apos;Or (Grey Orll)](https://docs.google.com/document/d/1ulpXCRxDPm94URTXPjC9X2bqJKf8irLLHB4tOFAQvBM/edit) (Q-078, *Chloroplast: Daytime Sustenance & 2x Solar Rest Healing* \[2\], \+0 INT, no *Savage* Stigma); Narrative Origin **TL 1 / ML 2** with **0 CP** automatic offset under **LAW-32** (personal **TL 3 / ML 3** Operator default).  
+* **Sha'Nor Shared Spectral Suite (34 CP Spectral Suite —** [1.03.ShaNor](https://docs.google.com/document/d/1SenPogxSnJXJurBuZsi1k3tM40xVNDFCxotTgbMdZkc/edit)**, Lineage Hub \#10 of 12):***Ageless*`[2 CP]`, *Alter Form, Advanced — Special Ability*`[2 CP]`, *Awakened (Wisdom)*`[2 CP, 0 KP Essence-only per LAW-20]`, *Bodyform Adaptation*`[2 CP]`, *Fast Heal (2x rest recovery per LAW-10)*`[2 CP]`, *Flight (While Semi-Corporeal, 30 ft / 10 m Good Hover)*`[4 CP]`, *Immortal*`[4 CP]`, *Non-Typical Anatomy*`[4 CP]`, *Regeneration (1 Health/hr)*`[4 CP]`, *Semi-Corporeal*`[4 CP; WIS + 5 Non-Corporeal vs. STA + 5 Corporeal Stability per LAW-09]`, and *Telepathic*`[4 CP]` \= **34 CP Shared Spectral Suite** (+1 CP Spectral Aberration, \+1 WIS \[5\], \+1 Any \[5\], \+10 Any Skills \[10\]), locking under **LAW-33** into fixed **(\* \*\*\*) 43 CP**[Sha'Nor (Base)](https://docs.google.com/document/d/1rC8Db-FnEFwGhzq34X9yAU9ZNQYF1nEiEbNFUjfD_Rs/edit) (Q-083, 52 of 83; *Vampiric* \[-4\], *Monstrous* \[-6\] \+ *Xeno* \[-2\], retiring 42–43 CP range) and fixed **(\* \*\*\*) 53 CP**[Tenen (Order Sha'Nor)](https://docs.google.com/document/d/1cmeI7ACbLnog00ilc6HV7WtraIPFb7PCsXmAIy5NemQ/edit) (Q-084, 53 of 83; *Awakened: Cosmic — Order*, zero *Vampiric*, *Typical Xeno* \[-2\], retiring 48 CP Master-List shorthand), alongside modular **(\* \*\*\*) 1 CP Base (+Origin & Corrupted Traits)**[Eakren (Corrupted)](https://docs.google.com/document/d/1l8ZQvXLN1P3wFLqubSJUWf1hX6Nalih_fajXI9_rK6k/edit) (Q-085, 54 of 83; \-4 CP *Severe Monstrous / Beast* Stigma); Narrative Origin **TL 5 / ML 5** Spiritual Void/Cosmic Magi-Tech on Sha'Nor/Tenen (2x alien ergonomic penalties; *High Tech* & *High Meta* Upgrade Suggestions per **LAW-32**) and **TL 1 / ML 1** on feral Eakren.  
+* **Kannid Shared Core Foundation (4 CP Shared Core —** [1.03.Kannid](https://docs.google.com/document/d/1PqBZkT03jbfl-NO4OpoGAtVB9RFpoC9Wo1JiDCziFeU/edit)**, Lineage Hub \#12 of 12):** Medium Humanoid (0 CP), **\+1 Agility** (5 CP), *Digitigrade Legs* (1 CP: \+10 ft Groundspeed & \+4 Stability), and *Typical Xeno* (-2 CP) \= **4 CP Shared Core**, diverging under **LAW-33** into fixed **19 CP** [Lupan](https://docs.google.com/document/d/11sD2GQuVq9YRbZ-M776h516Fq55-CjzrbgEcGEngB7Q/edit) (Q-104, 71 of 83; \+1 STA \[5\], *Quick* \[2 \-\> 50 ft / 17 m Groundspeed & \+1 Init per LAW-29\], *Uncanny Senses: Scent & Hearing* \[8\]) and fixed **16 CP** [Kizen](https://docs.google.com/document/d/171gh2gBUkGl7V1OWw8P004kWPYXg31Xrs3Jw2nxfFcU/edit) (Q-105, 72 of 83, archival orthography: *Kizin*; \+1 INT \[5\], \+5 Any Skills \[5\], *Low-Light Vision* \[1\], *Scent* \[1\], 40 ft / 13 m Groundspeed); Narrative Origin **TL 3 / ML 2** with **0 CP** automatic offset under **LAW-32** (personal **TL 3 / ML 3** Operator default; \+10 CP cap-exempt *Low Meta* Choice-Bank refund per **LAW-34**).
 
-## Part II — Complete Unabridged Profiles & Rules Entries
+| Species / Sub-Species | Chassis (Cost) | Attribute Modifiers (5 CP/+1) | Species Skills (1 CP/Rank) | Core Species Features & Traits | Stigma / Flaws | Standard CP (Variant Scope) |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| [**Aetherion (Precursor Builders)**](https://docs.google.com/document/d/11rMpJkK3xgsKL5o-zkiVAOrcu8EW9xHdDzos7QGeQJs/edit) **((\* \*\*\*), 55 of 83, Q-087)** | Synthetic (15 CP, Medium, 30 ft / 10 m) | `+0 Baseline` | `0 CP` | Synthetic Base \[14\], *Precursor Aetheric Builder Construct Suite* \[20\] *(Narrative TL 5 / ML 5\)* | Typical Synthetic \[-2\], Extreme Xeno \[-6\] (-8 additive) | **`41 CP`** |
+| [**Android (Standard)**](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) **((S) (\*), 56 of 83, Q-088)** | Synthetic (15 CP, Medium, 30 ft / 10 m) | `+1 INT [5], +2 Any [10], -1 CHA [-5]` | `+10 Any [10]` | Synthetic Base \[14\] *(Narrative TL 4 / ML 0\)* | Typical Synthetic \[-2\] | **`47 CP`** |
+| [**Biomechanical**](https://docs.google.com/document/d/1K3o6qMbvtrgIJbaeE9cMRjwjyiT6qOaG6OKFb_i4kt0/edit) **((\*), 57 of 83, Q-089)** | Synthetic (15 CP, Medium, 30 ft / 10 m) | `+2 Any [10], -2 CHA [-10]` | `+20 Any [20]` | Synthetic Base \[14\], *Adaptive Aspects* \[2\] *(Narrative TL 4 / ML 2\)* | Typical Xeno \[-2\], Typical Synthetic \[-2\] (-4 additive) | **`47 CP`** |
+| [**Eidolon (Holophotonic Specialists)**](https://docs.google.com/document/d/1fz_cIRvW59bxPIoHhJLws7F_b6xKDpIgIoPXY3GOHvw/edit) **((\* \*\*\*), 58 of 83, Q-090)** | Synthetic (15 CP, Medium, 30 ft / 10 m) | `+0 Baseline` | `0 CP` | Synthetic Base \[14\], *Precursor Polymatter & Holophotonic Specialist Suite* \[20\] *(Narrative TL 5 / ML 5\)* | Typical Synthetic \[-2\], Extreme Xeno \[-6\] (-8 additive) | **`41 CP`** |
+| [**Golem (Arcane)**](https://docs.google.com/document/d/1FYBYf_g2vU-AE7NHQhn4CAxJz68Gz_HlYnOK_BflEM0/edit) **((\*), 59 of 83, Q-091)** | Synthetic Construct (15 CP, Medium, 30 ft / 10 m) | `+6 Physical [30], -2 INT [-10], -2 CHA [-10]` | `+10 Any [10]` | Synthetic Base \[14\], *Arcane-Bound Construct Architecture* \[0\] *(Narrative TL 1 / ML 4\)* | Severe Synthetic \[-4\] | **`45 CP`** |
+| [**Intellect Construct (AI)**](https://docs.google.com/document/d/1s65yN772JKpSytkNqLg1ykffAQZ5vLdtm9g3NDV-XKA/edit) **((\* \*\*\*), 60 of 83, Q-092)** | Synthetic (15 CP, Small Core, Vessel/Remotes) | `+2 INT [10], +8 Mental [40], No Physical [-75]` | `+40 Operational & Knowledge [40]` | Synthetic Base \[14\], *Communications* \[2\], *Companion (Remotes)* \[3\], *Small Core Size* \[2\] *(Narrative TL 4 / ML 0\)* | Severe Synthetic \[-4\] | **`47 CP`** |
+| [**Mekan (Consensus)**](https://docs.google.com/document/d/1hzglf011Ae2mHxUPKQjCOBBSac5V1Vy5H3CSzEZmfBU/edit) **((\*), 61 of 83, Q-093)** | Synthetic / Psychic Entity (15 CP, Medium, 30 ft / 10 m) | `+2 INT [10]` | `+10 Any [10]` | Synthetic Base \[14\], *Double Adaptive Aspects* \[4\], *Telepathic* \[4\], *Tech Assimilation* \[4\], *Mekan Living-Machine, Mech Link (200 ft / 60 m) & Repair Trance (2 SP/rd) Suite* \[6\] *(Narrative TL 5 / ML 3\)* | Severe Synthetic \[-4\] | **`63 CP`** |
+| [**Protocol**](https://docs.google.com/document/d/1Q7oIYBBv62PZVbzSrgSDVszZsT4_ticUIo2UeKWGbNk/edit) **((\*), 62 of 83, Q-094)** | Synthetic (15 CP, Medium, 30 ft / 10 m) | `+4 Any [20], -2 CHA [-10]` | `+10 Any [10]` | Synthetic Base \[14\], *Adaptive Aspects* \[2\], *Tech Assimilation & Mekan Warframe Traits* \[4\] *(Narrative TL 5 / ML 0\)* | Severe Synthetic \[-4\], Anti-Organic \[-2\] (-6 additive) | **`49 CP`** |
+| [**Scraps (Salvaged Android)**](https://docs.google.com/document/d/1eFd2KByj48KAikPZzlq-6CCA1OqyJiP9EFKtL_XgW1U/edit) **((\*), 63 of 83, Q-095)** | Synthetic (15 CP, Medium, 30 ft / 10 m) | `+3 Any [15], -2 CHA [-10]` | `+10 Any [10]` | Synthetic Base \[14\], *Heavy Augmentation Salvage Allocation* \[4\] *(Narrative TL 4 / ML 0\)* | Typical Synthetic \[-2\] | **`46 CP`** |
+| [**Sentient Machine**](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit) **((\*), 64 of 83, Q-096)** | Synthetic (15 CP, Medium, 30 ft / 10 m) | `+4 Physical [20], -2 CHA [-10]` | `+10 Any [10]` | Synthetic Base \[14\] *(Narrative TL 4 / ML 0\)* | Severe Synthetic \[-4\] | **`45 CP`** |
+| [**Shell**](https://docs.google.com/document/d/1jMa_M7ZiCWUQLKtOKKJoqUyS9cfGkxnTxyGQSddL5vQ/edit) **((\*), 65 of 83, Q-097)** | Synthetic (15 CP, Medium, 30 ft / 10 m) | Varies by Host Frame (0 base) | `0 CP` | Synthetic Base \[14\], *Transferred Organic Consciousness Housing* \[0\] *(Narrative TL 4–5 / ML Varies)* | Typical Synthetic \[-2\] | **`27 CP Base`*** **(+Host Frame Modifiers)* |
+| [**Skins (Bio-Mimetic Infiltrator)**](https://docs.google.com/document/d/1OyZ1cmPQyL9yJJGU8N2HtT4FD7YgbR7SJ817ujhVW0M/edit) **((\* \*\*\*), 66 of 83, Q-098)** | Synthetic (15 CP, Medium, 30 ft / 10 m) | `+2 INT (or +2 Any) [10]` | `+10 Any [10]` | Synthetic Base w/ Nanotech Human-Rate SP Healing & Organic/Biotech Compatibility \[14\], *Alter Form (Basic \+10 Disguise)* \[2\], *Adaptive Aspects* \[2\] *(Narrative TL 4 / ML 1\)* | Secret Infiltrator \[-6\] | **`47 CP`** |
+| [**Swarm**](https://docs.google.com/document/d/1vWhaqacXeKOj31J9UoJ6UHOhjNsUb3B07pbCY_lOizA/edit) **((\* \*\*\*), 67 of 83, Q-099)** | Synthetic Ooze (4 CP, Medium Aggregate, 30 ft / 10 m Ground & Flight) | `+1 INT [5]` | `+10 Disc/Tech [10]` | Synthetic Base \[14\], *Hive Mind* \[2\], *Fine Component Colony (bundling \-8 STR dispersed leverage)* \[6\] *(Narrative TL 4–5 / ML 0\)* | Severe Synthetic \[-4\], Typical Xeno \[-2\] (-6 additive) | **`35 CP`** |
+| [**Sha'Nor (Base)**](https://docs.google.com/document/d/1rC8Db-FnEFwGhzq34X9yAU9ZNQYF1nEiEbNFUjfD_Rs/edit) **((\* \*\*\*), 52 of 83, Q-083)** | Spectral Aberration (1 CP, Medium, 30 ft / 10 m Ground & Flight) | `+1 WIS [5], +1 Any [5]` | `+10 Any [10]` | 34 CP Spectral Suite (*Awakened: Void — Wisdom*), *Vampiric* \[-4\] *(Narrative TL 5 / ML 5\)* | Monstrous \[-6\], Xeno \[-2\] (-8 additive) | **`43 CP`** |
+| [**Tenen (Order Sha'Nor)**](https://docs.google.com/document/d/1cmeI7ACbLnog00ilc6HV7WtraIPFb7PCsXmAIy5NemQ/edit) **((\* \*\*\*), 53 of 83, Q-084)** | Spectral Aberration (1 CP, Medium, 30 ft / 10 m Ground & Flight) | `+1 WIS [5], +1 Any [5]` | `+10 Any [10]` | 34 CP Spectral Suite (*Awakened: Cosmic — Order*, **no Vampiric Flaw**) *(Narrative TL 5 / ML 5\)* | Typical Xeno \[-2\] | **`53 CP`** |
+| [**Eakren (Corrupted)**](https://docs.google.com/document/d/1l8ZQvXLN1P3wFLqubSJUWf1hX6Nalih_fajXI9_rK6k/edit) **((\* \*\*\*), 54 of 83, Q-085)** | Variable Aberration (1 CP, Size & Speed Vary) | Standard PC Stats (+/- Origin) | `0 CP` | *Animal / Plant / Humanoid Base Body Traits* \[Varies\], *Bodyform Adaptation* \[Varies\], *Mutation* \[Varies\] *(Narrative TL 1 / ML 1\)* | Severe Monstrous / Beast \[-4\] | **`1 CP Base`*** **(+Origin & Corrupted Traits)* |
+| [**Orll (Base)**](https://docs.google.com/document/d/1ho83dr_EmwvbX6H_0XuMsawOdNmgzmopI2b3M2WdEo4/edit) **(48 of 83, Q-077)** | Humanoid (0 CP, 30 ft / 10 m) | `+2 STR [10], +2 STA [10], -1 INT [-5], -1 CHA [-5]` | `+5 Any [5]` | *Exoskeleton (Light — Bio DR \= STR \* 2\)* \[2\], *Rage (w/ CR 14 Ingrained Check)* \[3\] *(Narrative TL 1 / ML 2\)* | Severe Savage \[-4\], Typical Xeno \[-2\] (-6 additive) | **`14 CP`** |
+| [**Gra\&apos;Or (Grey Orll)**](https://docs.google.com/document/d/1ulpXCRxDPm94URTXPjC9X2bqJKf8irLLHB4tOFAQvBM/edit) **((\*), 49 of 83, Q-078)** | Humanoid (0 CP, 30 ft / 10 m) | `+2 STR [10], +2 STA [10], -1 CHA [-5]` | `+5 Any [5]` | *Chloroplast (Daytime Sustenance & 2x Solar Rest Healing)* \[2\], *Exoskeleton (Light — Bio DR \= STR \* 2\)* \[2\] *(Narrative TL 1 / ML 2\)* | Typical Xeno \[-2\] | **`22 CP`** |
+| [**Ila (Luminous Architect Progenitor)**](https://docs.google.com/document/d/1X4sZLikpVSB34Gt3AtESVHTp7LSvEhny_P5hrX5Le4w/edit) **((\* \*\*\*), 50 of 83, Q-080)** | Entity (24 CP, Large, 60 ft / 20 m Ground & Flight) | `+4 INT [20]` | `+40 Any [40]` | Progenitor Heritage \[26\], *Corporeal Form at Will* \[4\], *Large Size* \[2\], *Flicker & TK Flight Suite* \[4\] *(Narrative TL 5 / ML 5\)* | Deific / Cosmic Precursor \[-6\], Xeno: Entity \[-2\] (-8 additive) | **`112 CP`** |
+| [**U'Nonn (Astral Gate-Builder Progenitor)**](https://docs.google.com/document/d/1C0HNhcgeZKehz0TwqIYXgcP8j9C4gYa7hU1UllY7iyk/edit) **((\* \*\*\*), 51 of 83, Q-081)** | Humanoid Aberration (1 CP, Large, 60 ft / 20 m Ground & Flight) | `+4 INT [20], +6 Any [30]` | `+40 Any [40]` | Progenitor Heritage \[26\], *Large Size* \[2\], *Flight, TK* \[2\] *(Narrative TL 5 / ML 5\)* | Deific / Cosmic Precursor \[-6\], Xeno: Aberration \[-2\] (-8 additive) | **`113 CP`** |
+| [**Awakened Animal**](https://docs.google.com/document/d/12mJYAKEst4Zv7d7B-Otq46ipgGVw1reeIigPFPfpiE8/edit) **((\*\*\*), 68 of 83, Q-100)** | Beast (1 CP w/ Low-Light Vision; Size & Speed Vary) | Typical PC Stats (+/-5 CP per \+/-1 Host Mod) | `0 CP` | *Animal Body* (Size, Locomotion, Senses, Natural Weapons & Respiration Traits; 6 Worked Templates 12–22 CP) *(Narrative TL 0–5 / ML 0–4)* | Severe Beast \[-4\] *(plus Armless \[-4\], Semi-Prehensile \[-2\], or Gill-Bound \[-2\])* | **Varies***(-3 CP Baseline \+ Animal Body Traits)* |
+| [**Caprian**](https://docs.google.com/document/d/1eWq2w7uUqi8ckiWN-x86RzoOGVJwT4F7aqAg2R_h0Co/edit) **((\*\*), 69 of 83, Q-101)** | Humanoid (0 CP, Medium, 50 ft / 17 m Groundspeed, \+1 Init) | `+1 STA [5]` | `+5 Skills [5]` | *Ungulate Legs* \[1\], *Uncanny Senses (Hearing & Sight)* \[4\], *Quick* \[2\] *(Narrative TL 1–3 / ML 2\)* | Typical Xeno \[-2\] | **`15 CP`** |
+| [**Jorni**](https://docs.google.com/document/d/15xwBRmefsmNz4pJvdEDJl_fA88hvRWUWe7How9jNUtA/edit) **((\*), 70 of 83, Q-102)** | Reptile Humanoid (0 CP, Medium, 40 ft / 13 m Ground, Swim, & Climb) | `+1 STR [5], +1 STA [5]` | `0 CP` | *Climber* \[2\], *Digitigrade Legs* \[1\], *Fast Heal* \[2\], *Long Prehensile Tail* \[2\], *Regeneration* \[4\], *Swimmer* \[2\] *(Narrative TL 1 / ML 2\)* | Typical Xeno \[-2\] | **`21 CP`** |
+| [**Lupan (Lupine Pack Folk)**](https://docs.google.com/document/d/11sD2GQuVq9YRbZ-M776h516Fq55-CjzrbgEcGEngB7Q/edit) **(71 of 83, Q-104)** | Humanoid (0 CP, Medium, 50 ft / 17 m Groundspeed, \+1 Init) | `+1 AGI [5], +1 STA [5]` | `0 CP` | Kannid Core: *Digitigrade Legs* \[1\], *Quick* \[2\], *Uncanny Senses (Scent & Hearing)* \[8\] *(Narrative TL 3 / ML 2\)* | Typical Xeno \[-2\] | **`19 CP`** |
+| [**Kizen (Vulpine Tinkerer Folk)**](https://docs.google.com/document/d/171gh2gBUkGl7V1OWw8P004kWPYXg31Xrs3Jw2nxfFcU/edit) **(72 of 83, Q-105)** | Humanoid (0 CP, Medium, 40 ft / 13 m Groundspeed) | `+1 INT [5], +1 AGI [5]` | `+5 Skills [5]` | Kannid Core: *Digitigrade Legs* \[1\], *Low-Light Vision* \[1\], *Scent* \[1\] *(Narrative TL 3 / ML 2\)* | Typical Xeno \[-2\] | **`16 CP`** |
+| [**Kongi**](https://docs.google.com/document/d/1GB-OFCTKhYGa3i856opwrK9kH_8OXsQCL23_2ZXvaq8/edit) **((\*), 73 of 83, Q-106)** | Humanoid (0 CP, Medium, 30 ft / 10 m Ground & Climb) | `+2 STR [10], +1 AGI [5]` | `0 CP` | *Climber* \[2\], *Climb Speed (30 ft / 10 m)* \[2\], *Prehensile Feet & Tail* \[3\], *Mighty Surge* \[2\], *Low-Light Vision* \[1\], *Scent* \[1\] *(Narrative TL 2 / ML 2\)* | Minor Xeno \[-1\] | **`25 CP`** |
+| [**Mobula**](https://docs.google.com/document/d/1DubdXOSzqIBCV2G8AvNstRONr9jZhXMwQSANukSyB6Q/edit) **((\*\*), 74 of 83, Q-107)** | Beast-Humanoid Biform (1 CP, Medium, 30 ft / 10 m Ground & Swim; 60 ft / 20 m Ray Swim) | `+1 AGI [5], +1 STA [5]` | `0 CP` | *Adapted (Aquatic)* \[1\], *Amphibious* \[1\], *Bi-Form (Humanoid & Manta Ray)* \[2\], *Natural Swim Speed (30 / 60 ft)* \[2\], *Echolocation* \[2\], *Uncanny Sense (Vision)* \[4\] *(Narrative TL 2 / ML 3\)* | Severe Xeno \[-4\] | **`19 CP`** |
+| [**Mondi**](https://docs.google.com/document/d/1d5Bx0RjDUQ9Xj2ZFfgnuc9hxYy3X3SU-aG8_tBkqAjo/edit) **((\* \*\*\*), 75 of 83, Q-108)** | Humanoid (0 CP, Medium, 30 ft / 10 m Ground & Good-Hover TK Flight) | `+2 INT [10]` | `+10 Disc/Attune [10]` | *Awakened (Psychic — INT)* \[2\], *Flight (TK Levitation)* \[4\], *Telepathic (100–500 ft / 30–150 m)* \[4\], *Adaptive Aspects (\#1 or \#2)* \[2\] *(Narrative TL 5 / ML 5; 4-hr trance Full Rest per LAW-23)* | Typical Xeno \[-2\], Minor Bioluminescent \[-1\] (-3 additive) | **`29 CP`** |
+| [**Plasm**](https://docs.google.com/document/d/13yIpq1YVr5AlkaSra7gFtXq8z3vxqluji9_rcBWQWMU/edit) **((\* \*\*\*), 76 of 83, Q-109)** | Humanoid-Cohesion Ooze (4 CP, Medium, 30 ft / 10 m Groundspeed; 1 in / 2.5 cm seepage) | `+0 Baseline [0]` | `+10 Any [10]` | *Adaptive Aspects (\#1 or \#2)* \[2\], *Alter Form (Adv.)* \[2\], *Awakened (Cosmic — Matter or Energy, CHA)* \[2\], *Bodyform Adaptation* \[2\], *Fast Heal* \[2\], *Regeneration (1 Health/hr)* \[4\], *Telepathic (100–500 ft / 30–150 m)* \[4\] *(Narrative TL 3 / ML 4\)* | Severe Xeno \[-4\] | **`28 CP`** |
+| [**Praeti**](https://docs.google.com/document/d/1hHvlMGVcSf01ZjmockmBzjFFiUh56T6tgGGy-x5uRHE/edit) **((\*), 77 of 83, Q-110)** | Humanoid — Saura-Raptric (0 CP, Medium, 30 ft / 10 m Groundspeed; 60 ft / 20 m Average Winged Flightspeed) | `+2 Any [10]` | `+10 Any [10]` | *Flight (Winged, 60 ft / 20 m Average; 30 ft / 10 m Confined)* \[4\], *Uncanny Sense (Vision)* \[4\] *(Narrative TL 2 / ML 2\)* | Typical Xeno \[-2\] | **`26 CP`** |
+| [**Qeric**](https://docs.google.com/document/d/1rburfhltc-UJKBmBL6OcoNsR7ECj-L0Ck1kxD5-NsHE/edit) **((\*\*), 78 of 83, Q-111)** | Beast — Six-Limbed Arboreal (1 CP w/ Low-Light Vision; Small \-1 CR gear; 30 ft / 10 m Ground & Climb; 60 ft / 20 m Patagia Glide) | `+1 AGI [5], +1 CHA [5]` *\*(+Small: \+2 AGI, \-2 STR)\** | `0 CP` | *Small Size* \[2\], *Climber* \[2\], *Climb Speed (30 ft / 10 m)* \[2\], *Patagia (60 ft / 20 m Glide)* \[1\], *Multidextrous (6 Limbs)* \[2\], *Uncanny Sense (Scent)* \[4\] *(Narrative TL 1 / ML 2\)* | Severe Xeno \[-4\] | **`20 CP`** |
+| [**Sefalin**](https://docs.google.com/document/d/1OaHofTEpffZNvLBcomym-YtYN7oqg0vjrmh2oB6c5-0/edit) **((\* \*\*), 79 of 83, Q-112)** | Aquatic Aberration — Cephalotauric (1 CP, Medium, 40 ft / 13 m Groundspeed & Swimspeed, \+1 Init) | `+0 Baseline [0]` | `+5 Any [5]` | *Adapted (Deep Sea)* \[1\], *Awakened (Psychic — INT or WIS)* \[2\], *Amphibious* \[1\], *Biotechnology* \[2\], *Chameleon (+5 Stealth & Take 10\)* \[2\], *Fast Heal* \[2\], *Prehensile Tentacles (6 Limbs)* \[2\], *Quick* \[2\], *Regeneration (1 Health/hr)* \[4\] *(Narrative TL 4 / ML 4\)* | Typical Xeno \[-2\] | **`22 CP`** |
+| [**Thorn**](https://docs.google.com/document/d/1CaJaP_0L8HNRvSWTyoVGtKrSMdTg27yds1XOFDTbJ-A/edit) **((\* \*\*\*), 80 of 83, Q-113)** | Verdant Humanoid (9 CP w/ Low-Light, Mental/Paralysis/Poison/Polymorph/Sleep/Stun Immunity & Sleepless; Medium 5 ft / 1.52 m, 30 ft / 10 m Groundspeed) | `+2 Any [10]` | `0 CP` | *Adaptive Aspects (4 Chosen / 1 Active)* \[2\], *Ageless* \[2\], *Alter Form (Plant-Humanoid)* \[1\], *Atmosphere Variant (CO2)* \[1\], *Awakened (Psychic: Nature-Based Entropy, WIS or INT)* \[2\], *Chloroplast* \[2\], *Fast Heal* \[2\], *Immortal* \[4\], *Non-Typical Anatomy* \[4\], *Regeneration (1 Health/hr)* \[4\], *Verdant Overlay* \[1\] *(Narrative TL 0 / ML 4\)* | Severe Xeno \[-4\] | **`40 CP`** |
+| [**Truldan**](https://docs.google.com/document/d/12Lr-2hc6HGmh18ueN40Q_HWDEnp3IbuB4tC91ys18TE/edit) **((\* \*\*), 81 of 83, Q-114)** | Humanoid (0 CP, Medium 7–7.5 ft / 2.13–2.29 m, 30 ft / 10 m Groundspeed & Swimspeed) | `+1 STA [5], +1 AGI [5], +1 STR [5]` | `0 CP` | *Amphibious* \[1\], *Chameleon (+5 Stealth & Take 10\)* \[2\], *Exoskeleton (Light — Bio DR \= STR \* 2\)* \[2\], *Fast Heal* \[2\], *Reach (10 ft / 3 m)* \[1\], *Regeneration (1 Health/hr)* \[4\] *(Narrative TL 1 / ML 3\)* | Severe Xeno \[-4\] | **`23 CP`** |
+| [**Vassoth**](https://docs.google.com/document/d/17rg6DaHy6Xr81-KUMwUX2K4DPKk14vO_FkNawkaEcIk/edit) **((\*\*), 82 of 83, Q-115)** | Humanoid — Serpentauric (0 CP, 12–18 ft / 3.66–5.49 m Coils w/ Medium Upper Body, 30 ft / 10 m Groundspeed) | `+1 STR [5], +1 AGI [5]` | `0 CP` | Large Serpentauric Lower Body (+4 Coiled Stability & 2x Carry) \[2\], Awakened (Arcane / Supernatural) \[2\], Constriction (2x Unarmed Crush) \[2\], Venom (CR \= 11 \+ 2 \* STA) \[2\] (Narrative TL 1 / ML 4; Sa-Sa-Si Protected Colony on Entari) | Severe Xeno \[-4\] | **`14 CP`** |
+| [**Weti**](https://docs.google.com/document/d/1zRlP8rUyfn9FcCKuhw7xwOXqEkxmFd7t8aicEua4ioE/edit) **((\*\*\*), 83 of 83, Q-116)** | Beast — Tiny Arboreal Simian Humanoid (1 CP w/ Low-Light Vision; Tiny \~2 ft / 0.61 m, \-2 CR \[x0.50\] personal gear; 30 ft / 10 m Groundspeed & Climbspeed, \+1 Init) | `+1 AGI [5]` (+Tiny Scale: \+4 AGI, \-4 STR) | `+10 Any [10]` | *Tiny Size* \[4\], *Climber (30 ft / 10 m)* \[2\], *Prehensile Tail* \[1\], *Quick (20 ft \-\> 30 ft / 10 m, \+1 Init)* \[2\] *(Narrative TL 1 Jungle / TL 3 Hub Station Diaspora, ML 3\)* | Severe Beast \[-4\], Typical Xeno \[-2\] (-6 additive; \-2 w/ Crew Sponsorship) | **`19 CP`** |
 
-# **SPECIES FORMAT**  
-  
-## **Character Points (CP) Cost**  
-  
-Each species has a CP cost, which is deducted from the player's starting CP pool. This cost reflects the species' relative power and uniqueness.  
-  
-  
-  
-## **Ability Modifiers**  
-  
-Species provide possible modifiers to one or more of the six core ability scores: Strength, Agility, Stamina, Intellect, Wisdom, and Charisma. These modifiers can either enhance or hinder a character's capabilities in areas related to those abilities.  
-  
-  
-  
-## **Species Traits and Features**  
-  
-Certain traits and features are granted directly as typical for the members of the species. These are unique abilities that further define the species' characteristics. These can range from natural weapons and physical adaptations to innate magical or psychic powers.  
-  
-  
-  
-## **Technology**  
-  
-Each species has a designated technology level, which influences the types of equipment, augmentations, and skills available to characters of that species. This reflects the species' technological advancements and societal norms.  
-  
-  
-  
-## **Stigmas**  
-  
-Some species may have stigmas, which are social modifiers that reflect how other species perceive and interact with them. Stigmas can lead to discrimination, prejudice, or other social challenges for characters of that species \- Minor \-1, Typical \-2, Severe \-4 (adjust as needed depending on individual/group).  
-  
-This Modifier also determines the Alien Mind Factor for Mental Contact (penalty to the initiating) and for a possible additional modifier for use with certain Alien Technologies).  
-  
-  
-  
-Stigmas listed are guidelines based on human-sided views and likely adjusted between different species. Individuals of certain species just may not care to bother with stigmas regardless of typical views or the other side when there is stigmas and discrimination within one’s own species. Players may chose their own views but it may be an issue.  
-  
-  
-  
-## **Awakened Species**  
-  
-Some species are naturally awakened, meaning they have an innate connection to metaphysical forces. This is represented by a designated ability score (Intellect, Wisdom, or Charisma) and a source of power (Arcane, Psychic, or Nature). Awakened species will often have access to a variety of metaphysical abilities and disciplines.  
-  
+# **Part II — Complete Unabridged Profiles & Rules Entries**
 
-| SPECIES BUILDING *\\>Typical Species Traits 1/2/4 pt ea \\>Typical Species Features count as recommended (2 CP ea not 3\\) Recommended Features are in addition to any from Profession (with stacking recommendations bring cost to 1 point minimum) \\>Ability Modifiers (+1 to an Ability for 5pt / \-1 to an Ability as a 5pt Disadvantage) \\>Species Skills (5pt per sets of 5 / 1pt per Rank; no package discount) \\>Stigmas are Disadvantages (-1 for Minor, \-2 for typical and \-3 for Severe) with possible multiples (Xeno \\[Alien (to Humans)\\], Animal \\[Beastlike\\], Dragonkin, Fey, Shifters, Augmented \- or anything that may be superficially judged) \\>Lists of typical and available Species Traits (about 2 to 6\\) with Recommended Traits and Recommended Features (4 to 10 each list) \- available but optional Any Trait or Feature staged will need to count all costs for all included stages, prerequisites for the trait or feature of a species may be skipped if desired, not gaining the abilities or effects. Catalog Notations \\* Powerful Species often with special traits, package will be over 20 points \\*\\* From the other side of the Reach (and if Campaign is Permitting) \\*\\*\\* Special Circumstance or Oddity (and if Campaign is Permitting) \\*\\*\\*\\* Most Likely a Non-Player Species (not generally Campaign permitted) (A) Alterian Conclave, (E) Entari Combine, (D) Dracon Dynasty, (S) Syndicate, (I) Imperium factions* |  
-| :---- |  
-  
-  
+## **1\. Species Format Definitions, Unified 5-Step Stigma Ladder & Alien Mind Factor**
 
-# **SPECIES FORMAT BLOCK**  
-  
-  
-  
-**CP Cost:** [Net Species Package CP Cost under Universal Straight Pricing]  
-  
-**Description:** [Physical, cultural, and historical overview of the species]  
-  
-  
-  
-**Classification:**  
-  
-**Size:**  
-  
-**Movement:**  
-  
-  
-  
-**Tech Level:**  
-  
-**Meta Level:**  
-  
-  
-  
-**Homeworld:**  
-  
-**Stigma:**  
-  
-  
-  
-**Ability Modifiers:**  
-  
-  
-  
-**Skills:**  
-  
-  
-  
-**Species Features:**  
-  
-  
-  
-**Recommended Features:**  
-  
-  
-  
-  
-  
-# **SPECIES CONTENT TEMPLATE**  
-  
+* **Character Points (CP) Cost:** Each playable species has a net CP cost deducted from the player's starting 150 CP pool (80-CP Archetype Chassis \+ 70-CP Customization Budget, or 150 CP Free-Build). This cost reflects the species' net biological, sensory, technological, and metaphysical advantages minus innate flaws and Stigmas.  
+* **Ability Modifiers:** Species provide modifiers to one or more of the six core ability scores: **Strength (STR)**, **Agility (AGI)**, **Stamina (STA)**, **Intellect (INT)**, **Wisdom (WIS)**, and **Charisma (CHA)**, priced strictly at **\+5 CP per \+1** and **\-5 CP per \-1** (Non-Attribute \= \-25 CP).  
+* **Species Traits and Features:** Certain traits and features are granted directly as typical for members of the species—ranging from natural weapons, biological armor (Biological domain under LAW-03), and physical adaptations to innate metaphysical channels.  
+* **Tech Level (TL) & Meta Level (ML) Guidelines, Operator Persona Default & Cap-Exempt Downgrade Refunds (LAW-11, LAW-32 & LAW-34):** Playable species list narrative cultural and ancestral baselines across **TL 0–5** and **ML 0–5** (TL 6 and ML 6 represent hyper-experimental precursor or cosmic phenomena restricted strictly to \*\*\*\* Non-Player entities). Under **LAW-32**, **all playable Operator personas build on a personal TL 3 / ML 3 baseline at 0 CP** unless the player explicitly shifts personal TL or ML tiers by choice (+/-10 CP per \+/-1 step up to the **TL 5 / ML 5** Maximum Playable Operator Cap)—accounting for zero automatic TL/ML CP offsets inside base Species or Faction packages. Whenever an Operator selects a **Species or Faction rated above 3 (TL 4–5 or ML 4–5)**, **notify the Operator with an Upgrade Suggestion** recommending *High Tech* and/or *High Meta* (+10 CP per step) if they wish personal capability parity; conversely, under **LAW-34**, voluntary personal TL or ML downgrades below 3 (*Technologically Impaired / Low Tech* or *Metaphysically Impaired / Low Meta* in [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit), \+10 CP refunded per \-1 step down to TL 0 / ML 0\) belong to the **Species & Faction TL / ML Choice Bank** and are **100% exempt from the Persona's \+10 CP Personal Hindrance Limit**.  
+* **Unified 5-Step Single-Tag Stigma Ladder & Additive Multi-Tag Stacking (LAW-26):**  
+  * **Minor (-1 CP):** Subtle cosmetic or cultural markers (*Blue Skin*, *Minor Xeno*, *Luminescent*, *Seclusionist*).  
+  * **Typical (-2 CP):** Clear non-human physiology, shapeshifter distrust, or factional stereotyping (*Xeno*, *Fey / Fae*, *Shifter*, *Animal*, *Draconic*, *Synthetic*, *Supremacist*, *Anti-Organic*).  
+  * **Pronounced / Regional (-3 CP):** Specialized environmental morphology or imposing physical scale requiring adapted infrastructure (*Aquatic Xeno*, *Pronounced Giant*).  
+  * **Severe (-4 CP):** Stark non-humanoid anatomy, predatory/feral instincts, heavy cybernetic conversion, or visible construct frames (*Severe Xeno*, *Beast*, *Dragonkin*, *Feral*, *Savage*, *Augmented*, *Severe Synthetic*).  
+  * **Extreme / Monstrous / Cosmic (-6 CP):** Terrifying, outlawed, covert-infiltrator, or awe-inducing precursor/spectral forms (*Monstrous*, *Extreme Xeno*, *Secret Infiltrator*, *Engineered Outcast*, *Deific*).  
+  * **Additive Multi-Tag Stacking:** Distinct orthogonal Stigma tags stack additively when a lineage carries multiple independent Stigmas (producing \-5 CP, \-7 CP, or \-8 CP composite totals), and **are 100% exempt from the \+10 CP personal Hindrance cap** (LAW-11).  
+  * **Alien Mind Factor & Sociological Context:** A species' net Stigma modifier also determines the **Alien Mind Factor** for Mental Contact (penalty to the unacclimated initiating mind) and serves as a situational modifier when interfacing with alien-ergonomic technologies. Stigmas reflect human-centered interstellar baselines and shift contextually between polities; players freely choose their character's personal views while navigating external societal complications. Although catalog Stigma values are indexed from the human-majority interstellar viewpoint, Stigma social penalties operate consistently and reciprocally when viewed from the other species' side—aligning the social penalty across both parties whenever Humans or other lineages interact inside non-human jurisdictions (LAW-31).  
+* **Awakened Species:** Naturally awakened species possess an innate connection to the Resonance, represented by a designated key ability (**Intellect**, **Wisdom**, or **Charisma**) and a power tradition (**Arcane**, **Psychic**, **Nature**, **Void**, or **Cosmic**), unlocking Metaphysical Disciplines ([1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit) & [4.00 METAPHYSICS](https://docs.google.com/document/d/1O6xCWxVOQKsvJMwpFPY6v_e7R7vGEFX4TJJaPu1mCMY/edit)).
 
-**\\[SPECIES NAME, PLURAL\\]**  
-  
-**SPECIES**  
-  
-**Identity:** \\[Species\\]  
-  
-**Official Designation:** \\[Full Name\\]  
-  
-**Colloquialisms:** \\[Alias 1\\] / \\[Alias 2\\] / \\[Alias 3\\]  
-  
-**Archetype:** \\[Two to three core defining concepts, e.g., Biomorphic Solarpunk / Eco-Militants\\]  
-  
-**Driving Mandate:** "\\[Core Philosophy/Motto\\]"  
-  
-**Government:** \\[Political System\\] / \\[Economic System\\] or specific Faction  
-  
-**Symbol/Sigil:** \\[Description of Iconography\\]  
-  
-**Capital/Key World:** \\[World Name\\] (\\[Key Feature\\])  
-  
-**Tech Level:** \\[Level \\#\\] (\\[Primary Technology Focus\\])  
-  
-**Meta Level:** \\[Level \\#\\] (\\[Name of Metaphysical System\\])  
-  
-\\[Summary Paragraph: A brief history, stating their origin, major conflict, and current galactic role.\\]  
-  
-  
-  
-**Relationships**  
-  
-**\\[Faction Name 1\\]:** Status (Short description of sentiment/conflict).  
-  
-**\\[Faction Name 2\\]:** Status (Short description of sentiment/conflict).  
-  
-**\\[Faction Name 3\\]:** Status (Short description of sentiment/conflict).  
-  
-  
-  
-**The \\[Core Philosophy\\] Philosophy**  
-  
-\\[The governing philosophy that drives the species' unique technology and culture.\\]  
-  
-**\\[Key Principle 1\\]:** \\[Detailed explanation.\\]  
-  
-**\\[Key Principle 2\\]:** \\[Detailed explanation.\\]  
-  
-**\\[Meta-System Name\\]:** \\[Explanation of the overarching neural/energy/information network, if applicable.\\]  
-  
-\\[Summary Paragraph: A brief explanation of their philosophical views.\\]  
-  
-  
-  
-  
-  
-**Social Structure: Internal Divisions**  
-  
-\\[Outline the key social divisions, whether they are roles, departments, or hierarchies.\\]  
-  
-**\\[Organizational Unit/Role 1\\]**  
-  
-**Focus:** \\[Primary role in society, e.g., Defense, Diplomacy, Science\\].  
-  
-**Visuals:** \\[Key visual identifiers associated with this role\\].  
-  
-**Technology:** \\[Signature technology associated with this unit\\].  
-  
-**\\[Organizational Unit/Role 2\\]**  
-  
-**Focus:** [Primary operational role in society, e.g., Defense, Diplomacy, Science].  
-  
-**Visuals:** [Key visual identifiers associated with this division].  
-  
-**Technology:** [Signature technology associated with this unit].  
-  
-\\[Summary Paragraph: A summary of their political and social structure.\\]  
-  
-  
-  
-  
-  
-**Species Biology (The Biological Chassis)**  
-  
-\\[Describe the common sub-species or major biological variants.\\]  
-  
-**\\[Sub-Species Name 1\\]**  
-  
-**Description:** \\[Physical dimensions, height, weight, movement style, etc.\\].  
-  
-**Visual Motif:** \\[Key identifying visual feature or movement style\\].  
-  
-**Ability Modifiers:** \\[Mechanical bonuses, e.g., \+1 Agility, \+1 Strength\\].  
-  
-**\\[Sub-Species Name 2\\]**  
-  
-**Description:** [Physical dimensions, height, weight, and movement style].  
-  
-**Visual Motif:** [Key identifying visual feature or movement style].  
-  
-**Ability Modifiers:** [Mechanical attribute adjustments, e.g., +1 Agility, +1 Strength].  
-  
-\\[Summary Paragraph: A brief description of the physiology of the species.\\]  
-  
-  
-  
-  
-  
-**Mechanics & Game Data**  
-  
-**Faction Skill Package (\\[Points\\] Points)**  
-  
-**\\[Skill Name 1\\]:** \+X (Brief reason for the bonus)  
-  
-**\\[Skill Name 2\\]:** \+X (Brief reason for the bonus)  
-  
-**\\[Skill Name 3\\]:** \+X (Brief reason for the bonus)  
-  
-  
-  
-**Species Traits**  
-  
-**\\[Trait Name 1\\]:** \\[Mechanical effect description\\].  
-  
-**\\[Trait Name 2\\]:** \\[Mechanical effect description (e.g., natural weapons, movement bonuses)\\].  
-  
-  
-  
-**AI Image Synthesis Framework**  
-  
-**Content Prompt Structure**  
-  
-**SUBJECT:** A Chassis: \\[Sub-Species 1\\]/\\[Sub-Species 2\\]/etc Division: \\[Unit 1\\]/\\[Unit 2\\]/etc in a Location.  
-  
-**VISUALS:** Unit/Role Visuals \+ Chassis Motif.  
-  
-**ACTION:** Dynamic Pose/Action.  
-  
-  
-  
-**Guidance Prompt (\\[Species\\] Aesthetic)**  
-  
-SETTING STYLE: \\[Core Visual Style\\] / \\[Secondary Style\\]. \\[Key Concept\\].  
-  
-CONTEXT: \\[3-4 descriptive concepts\\].  
-  
-ARCHITECTURE/GEAR: \\[List of specific materials, structure types, and gear descriptors\\].  
-  
-ATMOSPHERE: \\[List of sensory and lighting descriptors\\].  
-  
-  
-  
+## **2\. Species Building Construction Rules & Catalog Notations**
 
-# **SPECIES DIRECTORY INDEX**  
-  
-### **Aeld**  
-* [1.03.Aeld (Lineage Overview)](./species/Aeld/1.03.Aeld.md)  
-* [1.03.Aeld.Alterian (Celestine)](./species/Aeld/1.03.Aeld.Alterian.md)  
-* [1.03.Aeld.Doppelganger (Shifters)](./species/Aeld/1.03.Aeld.Doppelganger.md)  
-* [1.03.Aeld.Draconian (Scaled)](./species/Aeld/1.03.Aeld.Draconian.md)  
-* [1.03.Aeld.Kovian (Nocturne)](./species/Aeld/1.03.Aeld.Kovian.md)  
-* [1.03.Aeld.Vajar (Wilder)](./species/Aeld/1.03.Aeld.Vajar.md)  
-  
-### **Asi**  
-* [1.03.Asi (Lineage Overview)](./species/Asi/1.03.Asi.md)  
-* [1.03.Asi.Ferren](./species/Asi/1.03.Asi.Ferren.md)  
-* [1.03.Asi.Fey](./species/Asi/1.03.Asi.Fey.md)  
-* [1.03.Asi.Frellin](./species/Asi/1.03.Asi.Frellin.md)  
-* [1.03.Asi.Koban](./species/Asi/1.03.Asi.Koban.md)  
-* [1.03.Asi.Wildling](./species/Asi/1.03.Asi.Wildling.md)  
-* [1.03.Asi.Sigal](./species/Asi/1.03.Asi.Sigal.md)  
-* [1.03.Asi.Tozen](./species/Asi/1.03.Asi.Tozen.md)  
-* [1.03.Asi.Whisper](./species/Asi/1.03.Asi.Whisper.md)  
-  
-### **Aulurans**  
-* [1.03.Aulurans (Lineage Overview)](./species/Aulurans/1.03.Aulurans.md)  
-* [1.03.Aulurans.Dar](./species/Aulurans/1.03.Aulurans.Dar.md)  
-* [1.03.Aulurans.Koda](./species/Aulurans/1.03.Aulurans.Koda.md)  
-* [1.03.Aulurans.Graa](./species/Aulurans/1.03.Aulurans.Graa.md)  
-* [1.03.Aulurans.Prokos](./species/Aulurans/1.03.Aulurans.Prokos.md)  
-  
-### **Humans (Core, Variants & Engineered)**  
-* [1.03.Humans.Base](./species/Humans/1.03.Humans.Base.md)  
-* [1.03.Humans.Aquarian](./species/Humans/1.03.Humans.Aquarian.md)  
-* [1.03.Humans.Argynt](./species/Humans/1.03.Humans.Argynt.md)  
-* [1.03.Humans.BDren](./species/Humans/1.03.Humans.BDren.md)  
-* [1.03.Humans.Brae](./species/Humans/1.03.Humans.Brae.md)  
-* [1.03.Humans.Changeling](./species/Humans/1.03.Humans.Changeling.md)  
-* [1.03.Humans.Cyberform](./species/Humans/1.03.Humans.Cyberform.md)  
-* [1.03.Humans.Danai](./species/Humans/1.03.Humans.Danai.md)  
-* [1.03.Humans.Draconic](./species/Humans/1.03.Humans.Draconic.md)  
-* [1.03.Humans.Dwerg](./species/Humans/1.03.Humans.Dwerg.md)  
-* [1.03.Humans.Kheen](./species/Humans/1.03.Humans.Kheen.md)  
-* [1.03.Humans.Lin](./species/Humans/1.03.Humans.Lin.md)  
-* [1.03.Humans.Nian](./species/Humans/1.03.Humans.Nian.md)  
-* [1.03.Humans.Premian](./species/Humans/1.03.Humans.Premian.md)  
-* [1.03.Humans.Rautha](./species/Humans/1.03.Humans.Rautha.md)  
-* [1.03.Humans.Risakin](./species/Humans/1.03.Humans.Risakin.md)  
-* [1.03.Humans.Varen](./species/Humans/1.03.Humans.Varen.md)  
-* [1.03.Humans.GenE (Engineered Base)](./species/Humans/1.03.Humans.GenE.md)  
-* [1.03.Humans.Aquatican](./species/Humans/1.03.Humans.Aquatican.md)  
-* [1.03.Humans.Chimera](./species/Humans/1.03.Humans.Chimera.md)  
-* [1.03.Humans.Davae](./species/Humans/1.03.Humans.Davae.md)  
-* [1.03.Humans.Digon](./species/Humans/1.03.Humans.Digon.md)  
-* [1.03.Humans.ImpyriumPsion](./species/Humans/1.03.Humans.ImpyriumPsion.md)  
-* [1.03.Humans.ImpyriumRegi](./species/Humans/1.03.Humans.ImpyriumRegi.md)  
-* [1.03.Humans.Janissary](./species/Humans/1.03.Humans.Janissary.md)  
-  
-### **Kitin**  
-* [1.03.Kitin (Lineage Overview)](./species/Kitin/1.03.Kitin.md)  
-* [1.03.Kitin.Maantene](./species/Kitin/1.03.Kitin.Maantene.md)  
-* [1.03.Kitin.Manelli](./species/Kitin/1.03.Kitin.Manelli.md)  
-* [1.03.Kitin.Murex](./species/Kitin/1.03.Kitin.Murex.md)  
-* [1.03.Kitin.Rakne](./species/Kitin/1.03.Kitin.Rakne.md)  
-* [1.03.Kitin.Riezen](./species/Kitin/1.03.Kitin.Riezen.md)  
-* [1.03.Kitin.Syndess](./species/Kitin/1.03.Kitin.Syndess.md)  
-  
-### **Orll**  
-* [1.03.Orll.Base](./species/Orll/1.03.Orll.Base.md)  
-* [1.03.Orll.GraOr](./species/Orll/1.03.Orll.GraOr.md)  
-  
-### **Progenitors**  
-* [1.03.Progenitors (Lineage Overview)](./species/Progenitors/1.03.Progenitors.md)  
-* [1.03.Progenitors.Ila](./species/Progenitors/1.03.Progenitors.Ila.md)  
-* [1.03.Progenitors.UNonn](./species/Progenitors/1.03.Progenitors.UNonn.md)  
-  
-### **Sha'Nor**  
-* [1.03.ShaNor.Base](./species/ShaNor/1.03.ShaNor.Base.md)  
-* [1.03.ShaNor.Tenen](./species/ShaNor/1.03.ShaNor.Tenen.md)  
-* [1.03.ShaNor.Eakren](./species/ShaNor/1.03.ShaNor.Eakren.md)  
-  
-### **Synthetics**  
-* [1.03.Synthetics (Lineage Overview)](./species/Synthetics/1.03.Synthetics.md)  
-* [1.03.Synthetics.Aetherion](./species/Synthetics/1.03.Synthetics.Aetherion.md)  
-* [1.03.Synthetics.Android](./species/Synthetics/1.03.Synthetics.Android.md)  
-* [1.03.Synthetics.Biomechanical](./species/Synthetics/1.03.Synthetics.Biomechanical.md)  
-* [1.03.Synthetics.Eidolon](./species/Synthetics/1.03.Synthetics.Eidolon.md)  
-* [1.03.Synthetics.Golem](./species/Synthetics/1.03.Synthetics.Golem.md)  
-* [1.03.Synthetics.IntellectConstruct](./species/Synthetics/1.03.Synthetics.IntellectConstruct.md)  
-* [1.03.Synthetics.Mekan](./species/Synthetics/1.03.Synthetics.Mekan.md)  
-* [1.03.Synthetics.Protocol](./species/Synthetics/1.03.Synthetics.Protocol.md)  
-* [1.03.Synthetics.Scraps](./species/Synthetics/1.03.Synthetics.Scraps.md)  
-* [1.03.Synthetics.SentientMachine](./species/Synthetics/1.03.Synthetics.SentientMachine.md)  
-* [1.03.Synthetics.Shell](./species/Synthetics/1.03.Synthetics.Shell.md)  
-* [1.03.Synthetics.Skins](./species/Synthetics/1.03.Synthetics.Skins.md)  
-* [1.03.Synthetics.Swarm](./species/Synthetics/1.03.Synthetics.Swarm.md)  
-  
-### **Independent Species**  
-* [1.03.AwakenedAnimal](./species/1.03.AwakenedAnimal.md)  
-* [1.03.Caprian](./species/1.03.Caprian.md)  
-* [1.03.Jorni](./species/1.03.Jorni.md)  
-* [1.03.Kannid](./species/1.03.Kannid.md)  
-* [1.03.Kizin](./species/1.03.Kizin.md)  
-* [1.03.Kongi](./species/1.03.Kongi.md)  
-* [1.03.Mobula](./species/1.03.Mobula.md)  
-* [1.03.Mondi](./species/1.03.Mondi.md)  
-* [1.03.Plasm](./species/1.03.Plasm.md)  
-* [1.03.Praeti](./species/1.03.Praeti.md)  
-* [1.03.Qeric](./species/1.03.Qeric.md)  
-* [1.03.Sefalin](./species/1.03.Sefalin.md)  
-* [1.03.Thorn](./species/1.03.Thorn.md)  
-* [1.03.Truldan](./species/1.03.Truldan.md)  
-* [1.03.Vassoth](./species/1.03.Vassoth.md)  
-* [1.03.Weti](./species/1.03.Weti.md)
+Custom species and regional variants are engineered using [99\. MODULAR SPECIES MATRIX](https://docs.google.com/document/d/1o8yBBLMQ2hpAxi9eqnhvD8CyYLkP8b_T5fAQFgpB4eI/edit), [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit), and [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit):
 
-All 85+ playable species, sub-species, engineered strains, synthetic frames, and progenitor lineages are indexed above and detailed in full unabridged profiles across the 3 Master Compendiums (`1.03.AeldAndAsi.md`, `1.03.HumansAuluransKitin.md`, `1.03.SyntheticsAndXeno.md`), the 16 Independent Xeno Species files, and the 9 Taxonomic Lineage Subfolders (`Aeld/`, `Asi/`, `Aulurans/`, `Humans/`, `Kitin/`, `Orll/`, `Progenitors/`, `ShaNor/`, `Synthetics/`).
+* **Typical Species Traits:** Priced at **1 / 2 / 4 CP each** (Basic (1 CP), Advanced (2 CP), Elite (4 CP)).  
+* **Typical Species Features (Recommended Features, LAW-04):** Count as recommended (**2 CP each instead of 3 CP**). Species Recommended Feature discounts stack additively with Faction ([1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit)), Origin ([1.05 ORIGINS](https://docs.google.com/document/d/1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY/edit)), and Occupation ([1.06 OCCUPATIONS](https://docs.google.com/document/d/1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4/edit)) recommendations down to a **1 CP minimum floor**.  
+* **Ability Modifiers (LAW-05):** **\+1 to an Ability for \+5 CP** / **\-1 to an Ability as a \-5 CP Disadvantage** (Non-Attribute \= \-25 CP; zero package discount).  
+* **Species Skills (LAW-05):** **5 CP per sets of 5 Ranks** (**1 CP per 1 Base Skill Rank**; zero package discount).  
+* **Stigmas as Package Disadvantages:** Priced on the Unified 5-Step Stigma Ladder (**\-1 Minor**, **\-2 Typical**, **\-3 Pronounced/Regional**, **\-4 Severe**, **\-6 Extreme/Monstrous/Cosmic**), stacking additively across distinct tags (Xeno, Animal/Beast, Dragonkin, Fey/Fae, Shifter, Augmented, Synthetic, Monstrous, Deific) and remaining 100% exempt from the \+10 CP personal Hindrance cap.  
+* **Trait & Feature Lists & Prerequisite Waiver Rule:** Each species defines typical/innate Species Traits (2 to 6\) alongside optional **Recommended Traits** and **Recommended Features** (4 to 10 each). Any staged Trait or Feature counts the cumulative CP costs for all included stages; however, **prerequisites for an innate trait or feature of a species may be skipped if desired by opting not to gain those prerequisite abilities or effects**.  
+* **Single Canonical Package & Fixed Cost Invariant (LAW-33):** Official playable species in Chapter 1.03 lock onto a single canonical Straight-CP package at a fixed CP cost with zero cost ranges, zero cross-pillar overlap rebates on bundled species features, and zero secondary or compact CP-cost variants, excluding only the **Tiburon Aquarian** Mutation Variant ([1.03.Humans.Aquarian](https://docs.google.com/document/d/1vbPc7ElW0XVNbgt3x89bbPdH_4YZjihGneDMi0uLiPE/edit), Q-045). Custom evolutionary or regional templates outside the 83 canonical packages are constructed by the Architect via [99\. MODULAR SPECIES MATRIX](https://docs.google.com/document/d/1o8yBBLMQ2hpAxi9eqnhvD8CyYLkP8b_T5fAQFgpB4eI/edit).  
+* **Catalog Restriction Tier & Faction Origin Notations:**  
+* **Unmarked (Standard):** Core playable species (20 CP or lower, or widely integrated across major polities).  
+  * **\* (Single Asterisk):** Powerful Species, often with specialized innate traits; package exceeds 20 CP.  
+  * **\*\* (Double Asterisk):** Originating from the other side of the Reach (available if Campaign permits).  
+  * **\*\*\* (Triple Asterisk):** Special Circumstance or Oddity (available if Campaign permits).  
+  * **\*\*\*\* (Quadruple Asterisk):** Non-Player Cosmic or Precursor Species (not generally Campaign-permitted, such as Mainframe Intellect Constructs or Progenitors).  
+  * **Faction Origin Tags:** (A) **Alterian Enclave** ([1.04.AeldProvidence.AlterianEnclave](https://docs.google.com/document/d/17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I/edit)), (E) **Entari Combine** ([1.04.Major.EntariCombine](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc/edit)), (D) **Dracon Dynasty** ([1.04.Major.DraconDynasty](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit)), (S) **Incorporated Planetary Syndication (Syndicate)** ([1.04.Major.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit)), (I) **Impyrium** ([1.04.Impyrium.Dominion](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit) & [1.04.Impyrium.Radiant](https://docs.google.com/document/d/1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M/edit)).
 
-## Part III — Discrepancy & Restoration Ledger
+## **3\. Standard 13-Field Compact Species Format Block**
 
-### **Stage 2 Audit Report (`1.03 SPECIES.md`)**
+* **CP Cost:** Net Species Package CP Cost under 1-for-1 Universal Straight Pricing  
+* **Description:** Physical, cultural, and historical overview of the species  
+* **Classification:** Humanoid / Beast / Biform / Aberration / Fey / Synthetic / Ooze / Verdant / Spectral / Entity  
+* **Size:** Fine / Diminutive / Tiny / Small / Medium / Large  
+* **Movement:** Groundspeed, Swimspeed, Climbspeed, or Flightspeed (ft and LAW-25 metric grid scale: 5 ft \= 1.5 m, 10 ft \= 3 m, 15 ft \= 5 m, 30 ft \= 10 m, 40 ft \= 13 m, 45 ft \= 15 m, 50 ft \= 17 m, 60 ft \= 20 m)  
+* **Tech Level:** TL 0–5 and Technological Focus (TL 6 reserved strictly for \*\*\*\* Non-Player Precursor/Cosmic entries)  
+* **Meta Level:** ML 0–5 and Metaphysical Power Source (ML 6 reserved strictly for \*\*\*\* Non-Player Precursor/Cosmic entries)  
+* **Homeworld:** World Name and Sovereign System / Sector  
+* **Stigma:** Unified 5-Step Stigma Tags and Net Modifier (100% exempt from \+10 CP personal Hindrance cap)  
+* **Ability Modifiers:** Attribute Adjustments at \+5 CP per \+1 / \-5 CP per \-1  
+* **Skills:** Innate Base Skill Ranks at 1 CP per Rank  
+* **Species Features:** Innate Species Traits & Features included in Package Cost  
+* **Recommended Features:** Optional Species-Discounted Features at 2 CP instead of 3 CP, stacking with Faction, Origin, and Occupation discounts to a 1 CP minimum
 
-1. **Mechanical Authority Audit (`/game_rules` Wins):**
-   * **Universal Straight CP Pricing:** Verified that all positive attribute modifiers are priced at **`+5 CP` per `+1`**, negative attribute penalties at **`-5 CP` per `-1`**, and species skill ranks at **`1 CP` per `1` Rank (`5 CP` per `5` Ranks)** with zero package discount, superseding legacy `4 BP` package discounts from `01.03 SPECIES (work)`.
-   * **Vitality, Health & Structure Pools:** Verified **Base `30` Vitality / Base `30` Health** for biological species and **Base `60` Structure Points (SP)** for Synthetics/Constructs (`+5` per `1 CP`, zero Stamina scaling; Stamina acts strictly as Base Toughness DR, and legacy `1.5x Health` Synthetic SP formulas are superseded).
-   * **Personal Hindrance Cap Exemption:** Verified that all species-level Stigmas, taboos, and biological flaws reduce net Species Package CP directly and do not count against the `+10 CP` personal Hindrance limit.
-2. **Textual Completeness & Normalization Audit (`_ _ TANGENT RP CODEX _ _` Wins):**
-   * Reconciled all 6 Lineage Summary Tables and the Complete 85-Species Master List under Universal Straight CP Pricing (+5 CP per +1 Attribute, -5 CP per -1 penalty, 1 CP per 1 Skill Rank), replaced template ellipses (`—` / `…`) with explicit descriptive template fields, and linked all 96 sub-files.
+## **4\. Unified 9-Section Species & Lineage Document Template & AI Rendering Protocols (--ssot Division of Labor)**
 
-### **Discrepancy & Restoration Matrix**
+This unified template provides consistent worldbuilding structure and mechanical formatting across all Tangent species entries—accommodating both monolithic species and multi-subspecies lineages (such as Aeld, Asi, Aulurans, Humans, Kitin, and Synthetics) through nested chassis and variant stat blocks.
 
-| Audit Domain | Legacy / Unreconciled State | Canonical Restored State (`/game_rules` + Codex) | Authority Applied |
-| :--- | :--- | :--- | :--- |
-| **Package Pricing** | Legacy `4 BP` per `+1` Attribute and `4 BP` per `5` Skill Ranks; blank or `unpopulated field` CP Cost headers | Straight **`5 CP` per `+1` Attribute**, **`-5 CP` per `-1` penalty**, **`1 CP` per `1` Skill Rank**; explicit net **CP Cost** populated | `/game_rules/operator/1.03 SPECIES.md` |
-| **Health / Structure** | Legacy Stamina-scaled HP or `1.5x Health` Synthetic SP | **Base `30` Vitality / `30` Health** (Biological) or **Base `60` SP** (Synthetic), `+5` per `1 CP`, zero Stamina scaling | `1.01.VitalityHealthStructure.md` |
-| **Nomenclature & Dice** | Legacy `BP`, `DC`, `d20`, `Awareness`, or `"Recommended Features"` | Normalized to **`CP`**, **`CR`**, **`2d10`**, **`Alertness`**, and **`Recommended Features`** | BASTION 12 Normalization Rules |
-| **Lore & Formatting** | Duplicate `# **TITLE** \n **` export headers, `unpopulated field` placeholders, or missing Progenitor Codex sections | 100% unabridged Codex lore, tables, and CRISP prompts restored in clean Markdown with zero redactions or ellipses | `_ _ TANGENT RP CODEX _ _` |
+* **1\. Lineage Hubs & Monolithic Standalone Species (Q-023, Q-029, Q-038, Q-043, Q-061, Q-069, Q-076, Q-079, Q-082, Q-086, Q-103, & Q-100–Q-102 / Q-106–Q-116):** Carry the complete 9-Section Unified Species Schema below without duplicating Volume I's top-level Chapter Hub Mechanical Authority Block (--ssot).  
+* **2\. Subspecies & Strain Leaf Documents (such as Q-024–Q-028):** Pair their complete unabridged subspecies Physiology, Culture, Naming, Part I CP Breakdown Matrix, 13-Field Compact Stat Block, and HI-FI CRISP Visual Prompts with a clean link back to their parent Lineage Hub (zero duplicated parent Authority Block or sibling caste comparison tables).
 
-### **Stage 4 Verification Checklist**
+## **I. System Metadata Block**
 
-* [x] **100% Plain-Text Markdown:** Canonical 4-part file structure applied (Header Block, Part I Summary Matrix, Part II Unabridged Profiles, Part III Discrepancy & Restoration Ledger).
-* [x] **Zero Redactions, Ellipses, or Placeholders:** Confirmed `0` instances of `—`, `…`, or `unpopulated field` across all sections.
-* [x] **Mechanical Normalization (`bastion_validator.py`):** Confirmed `0` occurrences of prohibited legacy terms (`1d20`, `d20`, `DC`, `BP`, `Dexterity`, `Constitution`, `Awareness`, `Sense Motive`, `Linguistics`, `Animal Handling`, `Rolling with Hindrance`, `book_and_page`).
-* [x] **Universal Straight CP Math Verified:** All attribute, skill, trait, and stigma values balance deterministically under Straight CP Pricing.
+For species with multiple subspecies, these represent the base/ancestral values; for singular species, these are absolute:
 
-> **BASTION SOCRATIC CO-DESIGN PROMPT:**
-> 1. *How does your Operator leverage the innate traits and Recommended Features of **1.03 SPECIES — MASTER SPECIES CATALOG** within your starting `150 CP` budget (`80 CP` Archetype Chassis + `70 CP` Customization)?*
-> 2. *When operating outside your home faction's jurisdiction, how will your crew mitigate or exploit this lineage's social Stigma and Alien Mind Factor during diplomatic and metaphysical encounters?*
+| Parameter | Specification |
+| :---- | :---- |
+| Classification | Humanoid / Beast / Biform / Aberration / Synthetic / Ooze / Verdant / Spectral / Entity |
+| Base CP Cost | X CP (Specify net Straight-CP package cost or state "Varies by Subspecies") |
+| Average Size | Fine / Diminutive / Tiny / Small / Medium / Large (and typical height/weight ranges) |
+| Base Movement | X ft Groundspeed (specify Swimspeed, Climbspeed, or Flightspeed if applicable) |
+| Tech Level | TL 0–5 (Primary Technological Theme / Focus; \*\*\*\* TL 6 Non-Player Precursor only) |
+| Meta Level | ML 0–5 (Name of Metaphysical Power Source or Network; \*\*\*\* ML 6 Non-Player Cosmic only) |
+| Homeworld | World Name (Sovereign System / Galactic Location) |
+| Base Stigma | Minor \-1 / Typical \-2 / Pronounced \-3 / Severe \-4 / Extreme \-6 (List specific tags and additive multi-tag total) |
 
+## **II. Faction Identity & Lore Summary**
+
+* **Identity:** Species Name / Faction Group (e.g., The Retaliators / The Great Gardeners)  
+* **Official Designation:** Scientific, ancient, or bureaucratic galactic designation  
+* **Colloquialisms:** Alias 1 / Alias 2 / Alias 3  
+* **Archetype:** Two to three core defining themes (e.g., Biomorphic Solarpunk / Eco-Militants)  
+* **Driving Mandate:** Core philosophy quote or species-wide motto  
+* **Government / Faction Affiliation:** Political System / Economic Structure or Primary Faction  
+* **Capital / Key World:** World Name (Key Feature)  
+* **Symbolic Sigil:** Detailed description of their iconic visual banner, symbol, or crest
+
+## **III. Galactic Relationships**
+
+* **Faction/Species Name 1:** Status (Sentiment). A 1–2 sentence description of political standing, historical tension, or alliance bonds (e.g., Impyrium: Hostile. Ongoing retaliation for historical world-razing).  
+* **Faction/Species Name 2:** Status (Sentiment). A 1–2 sentence description of diplomatic ties, trade treaties, or ideological friction.  
+* **Faction/Species Name 3:** Status (Sentiment). A 1–2 sentence description of border dynamics, shared history, or mutual neutrality.
+
+## **IV. Culture & Philosophy — The \[Philosophy Name\] Philosophy**
+
+An in-depth explanation of the core cultural and intellectual framework driving the species' behavior, morality, technology, and worldview, followed by a concise philosophical summary paragraph:
+
+* **Key Principle 1 (\[Principle Name\]):** Detailed explanation of how this principle affects daily life and galactic policy.  
+* **Key Principle 2 (\[Principle Name\]):** Detailed explanation of its cultural and technological expression.  
+* **The \[Meta-Network Name\] (If Applicable):** Explain any overarching biological, technological, or spiritual network linking the species, such as "The Chorus," a Hive Mind, or a Consciousness Collective.
+
+## **V. Social Structure & Internal Divisions**
+
+A brief introduction explaining how the species organizes its society, castes, departments, or military structures, concluding with a political summary paragraph:
+
+* **Division / Caste / Role Name 1 (e.g., The Warrior Caste):**  
+  * **Focus:** Primary operational role in society (Defense, Science, Exploration, Spiritualism, or Diplomacy).  
+  * **Visual Identifiers:** Key uniforms, environmental lighting, stance, or physical features associated with this group.  
+  * **Signature Technology:** Specific weapons, tools, or augmentations favored by this division.  
+* **Division / Caste / Role Name 2 (e.g., The Scholar Caste):**  
+  * **Focus:** Primary operational role in society.  
+  * **Visual Identifiers:** Key visual identifiers associated with this division.  
+  * **Signature Technology:** Signature technology associated with this unit.
+
+## **VI. Species Biology (The Biological Chassis)**
+
+Detailed anatomical breakdown of the species (sensory capabilities, diet, physical adaptations, reproductive/maturation styles, and physiological summary):
+
+* **Subspecies Variant 1 (\[Name\], e.g., The Dar):**  
+  * **Physical Anatomy / Description:** Detailed description of heights, weights, posture, movement style, limb structure, fur/skin/scale textures, and coloration patterns.  
+  * **Visual Motif:** The key visual impression they project — such as predatory grace, sleek digital integration, or raw physical density.  
+  * **Specialized Adaptations & Ability Modifiers:** Unique biological functions, sensory organs, biochemical resistances, and mechanical attribute adjustments.  
+* **Subspecies Variant 2 (\[Name\], e.g., The Graa):**  
+  * **Physical Anatomy / Description:** Physical dimensions, height, weight, and movement style.  
+  * **Visual Motif:** Key identifying visual feature or movement style.  
+  * **Specialized Adaptations & Ability Modifiers:** Unique biological functions and mechanical attribute adjustments.
+
+## **VII. Mechanics & Game Data**
+
+* **1\. Species / Faction Skill Package (\[X\] CP):**  
+  * *Canonical Valuation (LAW-05): Calculated strictly at the straight rate of **`5 CP per 5 Skill Ranks`** (**`1 CP per 1 Base Skill Rank`**, zero package discount).*  
+  * **Skill Name 1:** `+X Ranks` (Brief thematic reason for the skill package)  
+  * **Skill Name 2:** `+X Ranks` (Brief thematic reason)  
+* **2\. Universal Species Traits:**  
+  * *Baseline Lineage Traits (applied before subspecies modifiers):*  
+  * **Trait/Feature Name 1 (\[CP Cost\]):** Detailed mechanical description of the rule, Advantage, or passive bonus.  
+  * **Trait/Feature Name 2 (\[CP Cost\]):** Detailed mechanical description (e.g., natural weapons, movement bonuses).
+
+## **VIII. Subspecies / Variant Stat Blocks**
+
+* **VARIANT NAME (e.g., KODA AULURAN) — Total CP Cost:** `[X] CP` *(Includes base traits, attributes, skills, and features minus stigmas under Universal Straight CP Pricing.)*  
+  * **Core Attributes & Sizes:** Classification, Size, and Movement.  
+  * **Ability Modifiers:** Positive modifiers cost **`5 CP per +1`**; negative modifiers yield a **`-5 CP disadvantage refund`**.  
+  * **Base Species Features & Traits:** Basic Traits cost 1 CP, Advanced cost 2 CP, Elite cost 4 CP. Recommended features receive a 1 CP discount (2 CP, minimum 1 CP).  
+  * **Stigmas & Disadvantages:** Stigma (\[Tag Name\]) (\[-CP Value\]) — social and mechanical penalties when interacting with non-members, including Alien Mind Factors for mental contact (exempt from the \+10 CP personal Hindrance cap).  
+  * **Recommended Features:** Thematic features, talents, or mutations discounted by 1 CP for this variant.
+
+## **IX. AI Image Synthesis Framework & Standard Rendering Protocols**
+
+* **1\. Content Prompt Structure:**  
+  * **SUBJECT:** A \[Subspecies Variant 1 / Variant 2 / Additional Variant\] \[Caste / Division / Role Name\] in a \[Specific Location matching their lore\].  
+  * **VISUALS:** \[Subspecies anatomy details\] wearing \[Caste visual identifiers and signature armor/robes\], interacting with \[Signature Technology/Weapons\].  
+  * **ACTION:** \[A dynamic, high-character pose, e.g., kneeling in active camouflage, channeling psionic light, inspecting a living bio-circuit\].  
+  * **BACKGROUND:** \[E.g., A sprawling, high-tech solarpunk jungle canopy, or a clinical synthetic fabrication bay on a high-gravity world\].  
+* **2\. Guidance Prompt (\[Species Name\] Aesthetic):**  
+  * **SETTING STYLE:** \[Core visual style / Secondary style, e.g., Biomorphic Solarpunk / Primal Futurism / Obsidian Futurism\].  
+  * **CONTEXT:** \[3–4 evocative thematic terms, e.g., Interstellar Apex Predators, High-Tech Naturalism, Living Biotech, Predatory Tension\].  
+  * **ARCHITECTURE/GEAR:** \[Specific construction materials, curved or 90-degree lines, organic weaves, glowing runic UI colors, bone-grafted plating, chitin, and polymer composites\].  
+  * **ATMOSPHERE:** \[Sensory, lighting, and weather elements, e.g., Humid quiet forest floor, cool silver starlight, volumetric amber shafts of light, pheromone mist\].  
+  * **PALETTE:** \[Dominant and accent colors, e.g., Matte-black, deep forest greens, ochres, accented with toxic green or electric blue warnings\].  
+* **3\. Standard Rendering Protocols:**  
+  * **HI-FI CHROMA:**  
+    * **RENDERING TOKENS:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.  
+    * **NEGATIVE PROMPT TOKENS (—FORM—):** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.  
+  * **HIFI INK:**  
+    * **RENDERING TOKENS:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.  
+    * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.  
+  * **HIFI SKETCH:**  
+    * **RENDERING TOKENS:** Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, precise contour lines, intricate cross-hatching, stipple shading, dynamic line weight, mostly monochrome, black ink on clean paper, subtle selective color accents, architectural precision, traditional media aesthetic, highly detailed draftsmanship, volumetric cross-hatching, expressive ink strokes, clean negative space, technical illustration qualities, crisp line execution.  
+    * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, 3d render, CGI, oil painting, watercolor, lineless, soft shading, airbrushed, blurred, depth of field, out of focus, gradient mesh, flat colors, heavy block shading, smudged, messy lines, scratchy, poorly drawn contours, text, watermark, anime, comic book coloring, cinematic lighting.
+
+## **5\. Master Species Taxonomic Directory Index (11 Subfolders, 12 Lineage Hubs & 83 Playable Species)**
+
+All 83 playable species, subspecies, engineered strains, synthetic frames, and 11 subfolder Lineage Hubs are organized inside [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM/operator/species/](https://drive.google.com/drive/folders/1-LowGG9CJiCzGGivHWELjUumeKVrL7PN), paired with the Volume II engineering modules ([99\. MODULAR SPECIES MATRIX](https://docs.google.com/document/d/1o8yBBLMQ2hpAxi9eqnhvD8CyYLkP8b_T5fAQFgpB4eI/edit), [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit), [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit), and [04.03.01.DragonsCodex](https://docs.google.com/document/d/14PfCv4BTVc-qdduuV6f5mYv2qKTtL2mXlqyqmLuMaBg/edit)):
+
+* **1\. Aeld (**[operator/species/aeld/](https://drive.google.com/drive/folders/1odAGS6mnqkjfM0hww6ZNqw8EUV8hhhTU) **— Q-023 to Q-028):** [1.03.Aeld (Lineage Overview)](https://docs.google.com/document/d/18xvlW8VnXFsJgk7fO7u2LjTscgL7zpDvg9JVF9OEUMc/edit), [1.03.Aeld.Alterian (Celestine)](https://docs.google.com/document/d/1mb92HVgtL3Ssl_gdeRhdQ7AblfDp20NZDhKM1UFqEsI/edit), [1.03.Aeld.Doppelganger (Silvermoon)](https://docs.google.com/document/d/16veHxGOSZoB9ptsz3K2Hh4XT0Ehs4U8Mu7Db5kL92ug/edit), [1.03.Aeld.Draconian (Scaled)](https://docs.google.com/document/d/1lbF3iyCTMV7MT4B_gO3bPZKFpvoflf_6LLKMGyggKwQ/edit), [1.03.Aeld.Kovian (Nocturne)](https://docs.google.com/document/d/1-UHwlHPsHbIfa7NyhACK5oTo-qLNvkW1N39oNJB2JYw/edit), [1.03.Aeld.Vajar (Wilder)](https://docs.google.com/document/d/1EFcb12He3gXAawGZdGhFeKMjuWASNuoN2lRhDOpoak0/edit).  
+* **2\. Asi (operator/species/asi/ — Q-029 to Q-037):** [1.03.Asi (Lineage Overview)](https://docs.google.com/document/d/1DY8N_bCJAnasZIzGSr88ILG3MKTkwTsyik27K-bdQzA/edit), [1.03.Asi.Ferren](https://docs.google.com/document/d/13C-gOMKLHXJ3TNMcxlvmQ3Sah71nzIzed4SWCfnmP1U/edit), [1.03.Asi.Fey](https://docs.google.com/document/d/1QQ8VF9qshI87dcIy-l7rYGrTsHTTlt50cd-hJnXPWBA/edit), [1.03.Asi.Frellin](https://docs.google.com/document/d/1qXAw1m1Trn-qK9IdpfYji3frwZ1-RM6QEVRaN-Ht450/edit), [1.03.Asi.Koban](https://docs.google.com/document/d/1-c15j_mZ02wYIx_Zvr5Gb1nMCV4mw3Fut4I9WdFsdPo/edit), [1.03.Asi.Sigal](https://docs.google.com/document/d/1whn65cMQc7jIi902twlOUxn0H8QDTgN-6jBmu6EkJ60/edit), [1.03.Asi.Tozen](https://docs.google.com/document/d/1nxvw2JvC5wAkrvawbpz7fQkCqAtmTKpdJuPf61SKgHY/edit), [1.03.Asi.Whisper](https://docs.google.com/document/d/1sY67DJy9N2EPWxvhyC7MgUoO1eD0I52ukJANEFX-Wmc/edit), [1.03.Asi.Wildling](https://docs.google.com/document/d/1R_lvoRJXZkEwRuf9LxC2B-bWPxokLa5QNZ3FOJ3n3MM/edit).  
+* **3\. Aulurans (operator/species/auluran/ — Q-038 to Q-042):** [1.03.Aulurans (Lineage Overview)](https://docs.google.com/document/d/1owT1E3dV_do-InWR70eqWm7GbMutMewmPGhj-2eco-I/edit), [1.03.Aulurans.Dar](https://docs.google.com/document/d/19kQ3_pnt9z82vwbciumBnfE2prCbzoF1JtIuMu-my_0/edit), [1.03.Aulurans.Graa](https://docs.google.com/document/d/1tVWo81e83IVnhH-WW6r6EhhW2KrQbkBtyetgEWCCdxc/edit), [1.03.Aulurans.Koda](https://docs.google.com/document/d/1by5e6S4E8QVZ6KsG4bo_buDkSBk0EfECc82cWo5O06A/edit), [1.03.Aulurans.Prokos](https://docs.google.com/document/d/16s9pdXaYIp2h4FxNZo9lgExGj8H0L_tZLZI27wjoWEE/edit).  
+* **4\. Humans — Core, Offshoots & Engineered (operator/species/human/ — Q-043 to Q-068):** [1.03.Humans (Lineage Overview)](https://docs.google.com/document/d/1NHP3XngDY03HkAmVbZ99IHLc0KWavByyLJnFgyj-3pU/edit), [1.03.Humans.Base](https://docs.google.com/document/d/1WjWmIc1AfirUAB7L-cKs-bHLoidLIxWTaVmglLpwPXM/edit), [1.03.Humans.Aquarian](https://docs.google.com/document/d/1vbPc7ElW0XVNbgt3x89bbPdH_4YZjihGneDMi0uLiPE/edit), [1.03.Humans.Argynt](https://docs.google.com/document/d/1jM9aC6gbVQljwVea3Gy0HZ8KwfFjD68lPRN8Pq9o9Ck/edit), [1.03.Humans.BDren](https://docs.google.com/document/d/19bPBa97MrS-0jO5Jy2Zs_4HEvEO3s3pj2zYb8x-cibQ/edit), [1.03.Humans.Brae](https://docs.google.com/document/d/1kWbBOLJjihi_rVTn6CCypbbtbGbZKIKrsGeK3mD1oH8/edit), [1.03.Humans.Changeling](https://docs.google.com/document/d/1NBu7dpt0IaYUB8MTAkbp-O-qa0__Whnq5d9ZtwiUDfQ/edit), [1.03.Humans.Cyberform](https://docs.google.com/document/d/1He6UqmxosYAX6eavMzJepCe70Ot10VkTQ6gyBQaOP8Y/edit), [1.03.Humans.Danai](https://docs.google.com/document/d/15iLVsCv4M6ArmA7659-MaTYiEM0b8EBtTC_tEWR3OxE/edit), [1.03.Humans.Draconic](https://docs.google.com/document/d/1igjQi0uv36BUgOAjVBbH-NDlOXOhzNik2bxBoUS45T8/edit), [1.03.Humans.Dwerg](https://docs.google.com/document/d/1pmJtfGXuW_0r9KvXYZ_sX2A2YybEroiNpjr87wjJM8E/edit), [1.03.Humans.Kheen](https://docs.google.com/document/d/1tYdEdkPa0V0ANg8XyBhRYpeJ5iVQo_zejAQHtmtjk-M/edit), [1.03.Humans.Lin](https://docs.google.com/document/d/1w7Io0QhEhlJ5inDbdDta8bL0AQx1V41oYtBBOqGUPoM/edit), [1.03.Humans.Nian](https://docs.google.com/document/d/1XB35DAZ5QAROEkI3S8N67vT2EfzbYaXti1d2Gi8Hm_E/edit), [1.03.Humans.Premian](https://docs.google.com/document/d/16Cnj_eZxoodQMveNCzKDh2C-hy__GxGcSdeKbZt84H0/edit), [1.03.Humans.Rautha](https://docs.google.com/document/d/19tE2SGoBWok6dyxzeA1RUZ8oCcyNcaj7E-9O2TdWFfM/edit), [1.03.Humans.Risakin](https://docs.google.com/document/d/1F2nf4BoReMg3a0Vv1LdpQo82scxWVDVTuywrFQ3Vh2Y/edit), [1.03.Humans.Varen](https://docs.google.com/document/d/1qeT1vROvmOqKhcTjgl_RwYSPmj2xiLzWHi09BJWtpUI/edit); [1.03.Humans.GenE (Engineered Base Heritage)](https://docs.google.com/document/d/1SfuXK4_d48Ll6AM_FzFDMuK3cs91rdaao_C6CjFgq5Y/edit), [1.03.Humans.Aquatican](https://docs.google.com/document/d/1wZtUeb-JQGXbIwpAZRrn_GF4uqA6hJ0P12swJSBKacE/edit), [1.03.Humans.Chimera](https://docs.google.com/document/d/19cnauNxkBNdPKY5IikF_r0mthrRxnZhBlMpaBJ6kd9w/edit), [1.03.Humans.Davae](https://docs.google.com/document/d/1aHZCyFn5EtOERDE_UbIUovKcJ1LcV2i6ciJ-bqzk-IU/edit), [1.03.Humans.Digon](https://docs.google.com/document/d/1Kt3kKU6hvHaj0GoOaYJxijn0e9_KWwJmKcuZeFTjYPM/edit), [1.03.Humans.ImpyriumPsion](https://docs.google.com/document/d/1yFOVpEJWxmOQY6iXmc1Nqr0Fehju0aKH8I6a6NIVKXk/edit), [1.03.Humans.ImpyriumRegi](https://docs.google.com/document/d/1SP9SgAfdNpH9m6cFciaMMcskUayfzrcwFtoKyWXTFv4/edit), [1.03.Humans.Janissary](https://docs.google.com/document/d/1O_V-xXhO_1CAtbh2AFToNdLf8iV9SvVP1Y_rJS2XanY/edit).  
+* **5\. Kitin (**[operator/species/kitin/](https://drive.google.com/drive/folders/1H0QXXgE-hJutQtJtl7ZHQpOgx7PQQrn7) **— Q-069 to Q-075):** [1.03.Kitin (Lineage Overview)](https://docs.google.com/document/d/1XL2My_bSMN32fBQQK7ztWTlZ1V7Unvd2YtdI9h5OoxQ/edit), [1.03.Kitin.Maantene](https://docs.google.com/document/d/12ZcLjWjiWvUszmAUfzv1MWe4Yc4rzvBPjo3Qu5BYmy0/edit), [1.03.Kitin.Manelli](https://docs.google.com/document/d/1HiCjPprZmtlP1D2eCzyLqG9vO8YfpuiAdgEmest5uu8/edit), [1.03.Kitin.Murex](https://docs.google.com/document/d/1eJebBVlpreOCYCcCn6mEwvpakz0Oys-lCfM9OojOIHU/edit), [1.03.Kitin.Rakne](https://docs.google.com/document/d/1wh3JPGwd64IaVLFbwml2xgR177OVaMgRwIQHxsGXhBE/edit), [1.03.Kitin.Riezen](https://docs.google.com/document/d/1TKRlTm6inQnD7y2MhDWyHdw6cDN20NxFcAEMDkhcMnc/edit), [1.03.Kitin.Syndess](https://docs.google.com/document/d/1R91TiFduNutCAoQQlbuqc3NlKM_MQxM0bnCW5MmX_QQ/edit).  
+* **6\. Orll (**[operator/species/orll/](https://drive.google.com/drive/folders/1TUc6lKpdcMXomfrc1w87GQ7vtY49Etee) **— Q-076 to Q-078):** [1.03.Orll (Lineage Overview)](https://docs.google.com/document/d/1rDH0ISNzuxdzFw2Z5K73lB4U2-YNJsSehwpwoSbkJKg/edit), [1.03.Orll.Base](https://docs.google.com/document/d/1ho83dr_EmwvbX6H_0XuMsawOdNmgzmopI2b3M2WdEo4/edit), [1.03.Orll.GraOr (\*)](https://docs.google.com/document/d/1ulpXCRxDPm94URTXPjC9X2bqJKf8irLLHB4tOFAQvBM/edit).  
+* **7\. Progenitors (**[operator/species/progenitor/](https://drive.google.com/drive/folders/1UZl4HbJeQAFZ1_ez313MsCz23xPXiTCF) **— Q-079 to Q-081):** [1.03.Progenitors (Lineage Overview)](https://docs.google.com/document/d/1OkZOxnc2wpgiaXpEAjP551ALIyX10DguVHxZcQkzOms/edit), [1.03.Progenitors.Ila (\* \*\*\*)](https://docs.google.com/document/d/1X4sZLikpVSB34Gt3AtESVHTp7LSvEhny_P5hrX5Le4w/edit), [1.03.Progenitors.UNonn (\* \*\*\*)](https://docs.google.com/document/d/1C0HNhcgeZKehz0TwqIYXgcP8j9C4gYa7hU1UllY7iyk/edit).  
+* **8\. Sha'Nor (**[operator/species/shanor/](https://drive.google.com/drive/folders/1_-GHyDWJJxghbSD60iRZlHWhoR8FWCkO) **— Q-082 to Q-085):**[1.03.ShaNor (Lineage Overview)](https://docs.google.com/document/d/1SenPogxSnJXJurBuZsi1k3tM40xVNDFCxotTgbMdZkc/edit), [1.03.ShaNor.Base (\* \*\*\*)](https://docs.google.com/document/d/1rC8Db-FnEFwGhzq34X9yAU9ZNQYF1nEiEbNFUjfD_Rs/edit), [1.03.ShaNor.Tenen (\* \*\*\*)](https://docs.google.com/document/d/1cmeI7ACbLnog00ilc6HV7WtraIPFb7PCsXmAIy5NemQ/edit), [1.03.ShaNor.Eakren (\* \*\*\*)](https://docs.google.com/document/d/1l8ZQvXLN1P3wFLqubSJUWf1hX6Nalih_fajXI9_rK6k/edit).  
+* **9\. Synthetics (**[operator/species/synthetic/](https://drive.google.com/drive/folders/1dOCO2iTtaw5BqTh5GnoAy8tAsEQbDUFQ) **— Q-086 to Q-099):**[1.03.Synthetics (Lineage Overview)](https://docs.google.com/document/d/16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo/edit), [1.03.Synthetics.Aetherion](https://docs.google.com/document/d/11rMpJkK3xgsKL5o-zkiVAOrcu8EW9xHdDzos7QGeQJs/edit) (\* \*\*\*), [1.03.Synthetics.Android](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) (S) (\*), [1.03.Synthetics.Biomechanical](https://docs.google.com/document/d/1K3o6qMbvtrgIJbaeE9cMRjwjyiT6qOaG6OKFb_i4kt0/edit) (\*), [1.03.Synthetics.Eidolon](https://docs.google.com/document/d/1fz_cIRvW59bxPIoHhJLws7F_b6xKDpIgIoPXY3GOHvw/edit) (\* \*\*\*), [1.03.Synthetics.Golem](https://docs.google.com/document/d/1FYBYf_g2vU-AE7NHQhn4CAxJz68Gz_HlYnOK_BflEM0/edit) (\*), [1.03.Synthetics.IntellectConstruct](https://docs.google.com/document/d/1s65yN772JKpSytkNqLg1ykffAQZ5vLdtm9g3NDV-XKA/edit) (\* \*\*\*), [1.03.Synthetics.Mekan](https://docs.google.com/document/d/1hzglf011Ae2mHxUPKQjCOBBSac5V1Vy5H3CSzEZmfBU/edit) (\*), [1.03.Synthetics.Protocol](https://docs.google.com/document/d/1Q7oIYBBv62PZVbzSrgSDVszZsT4_ticUIo2UeKWGbNk/edit) (\*), [1.03.Synthetics.Scraps](https://docs.google.com/document/d/1eFd2KByj48KAikPZzlq-6CCA1OqyJiP9EFKtL_XgW1U/edit) (\*), [1.03.Synthetics.SentientMachine](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit) (\*), [1.03.Synthetics.Shell](https://docs.google.com/document/d/1jMa_M7ZiCWUQLKtOKKJoqUyS9cfGkxnTxyGQSddL5vQ/edit) (\*), [1.03.Synthetics.Skins](https://docs.google.com/document/d/1OyZ1cmPQyL9yJJGU8N2HtT4FD7YgbR7SJ817ujhVW0M/edit) (\* \*\*\*), [1.03.Synthetics.Swarm](https://docs.google.com/document/d/1vWhaqacXeKOj31J9UoJ6UHOhjNsUb3B07pbCY_lOizA/edit) (\* \*\*\*).  
+* **10\. Kannid (**[operator/species/kannid/](https://drive.google.com/drive/folders/1H66XIlROi7ie5Pc3YovJhaUmY5rwimDr) **— Q-103 to Q-105):** [1.03.Kannid (Lineage Overview)](https://docs.google.com/document/d/1PqBZkT03jbfl-NO4OpoGAtVB9RFpoC9Wo1JiDCziFeU/edit), [1.03.Kannid.Lupan](https://docs.google.com/document/d/11sD2GQuVq9YRbZ-M776h516Fq55-CjzrbgEcGEngB7Q/edit), [1.03.Kannid.Kizen](https://docs.google.com/document/d/171gh2gBUkGl7V1OWw8P004kWPYXg31Xrs3Jw2nxfFcU/edit).  
+* **11\. Independent Xeno Species (**[operator/species/xeno/](https://drive.google.com/drive/folders/11OYS59A6GSkTGeGSDTGmI2rPN6vGDwvw) **— Q-100 to Q-102 & Q-106 to Q-116):**[1.03.AwakenedAnimal](https://docs.google.com/document/d/12mJYAKEst4Zv7d7B-Otq46ipgGVw1reeIigPFPfpiE8/edit) (\*\*\*), [1.03.Caprian](https://docs.google.com/document/d/1eWq2w7uUqi8ckiWN-x86RzoOGVJwT4F7aqAg2R_h0Co/edit) (\*\*), [1.03.Jorni](https://docs.google.com/document/d/15xwBRmefsmNz4pJvdEDJl_fA88hvRWUWe7How9jNUtA/edit) (\*), [1.03.Kongi](https://docs.google.com/document/d/1GB-OFCTKhYGa3i856opwrK9kH_8OXsQCL23_2ZXvaq8/edit) (\*), [1.03.Mobula](https://docs.google.com/document/d/1DubdXOSzqIBCV2G8AvNstRONr9jZhXMwQSANukSyB6Q/edit) (\*\*), [1.03.Mondi](https://docs.google.com/document/d/1d5Bx0RjDUQ9Xj2ZFfgnuc9hxYy3X3SU-aG8_tBkqAjo/edit) (\* \*\*\*), [1.03.Plasm](https://docs.google.com/document/d/13yIpq1YVr5AlkaSra7gFtXq8z3vxqluji9_rcBWQWMU/edit) (\* \*\*\*), [1.03.Praeti](https://docs.google.com/document/d/1hHvlMGVcSf01ZjmockmBzjFFiUh56T6tgGGy-x5uRHE/edit) (\*), [1.03.Qeric](https://docs.google.com/document/d/1rburfhltc-UJKBmBL6OcoNsR7ECj-L0Ck1kxD5-NsHE/edit) (\*\*), [1.03.Sefalin](https://docs.google.com/document/d/1OaHofTEpffZNvLBcomym-YtYN7oqg0vjrmh2oB6c5-0/edit) (\* \*\*), [1.03.Thorn](https://docs.google.com/document/d/1CaJaP_0L8HNRvSWTyoVGtKrSMdTg27yds1XOFDTbJ-A/edit) (\* \*\*\*), [1.03.Truldan](https://docs.google.com/document/d/12Lr-2hc6HGmh18ueN40Q_HWDEnp3IbuB4tC91ys18TE/edit) (\* \*\*), [1.03.Vassoth](https://docs.google.com/document/d/17rg6DaHy6Xr81-KUMwUX2K4DPKk14vO_FkNawkaEcIk/edit) (\*\*), [1.03.Weti](https://docs.google.com/document/d/1zRlP8rUyfn9FcCKuhw7xwOXqEkxmFd7t8aicEua4ioE/edit) (\*\*\*).  
+  * 

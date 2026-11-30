@@ -7,14 +7,14 @@ isMasterDoc: false
 masterDocId: "doc-operator-1-01-character-creation"
 category: "operator_rule"
 parent: "doc-operator-1-01-character-creation"
-order: 8
+order: 7
 perspective: "operator"
 entry_type: "Character Creation Rule"
 tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","character_creation","1.01.attributes","mechanics"]
-updatedAt: "2026-11-04T09:33:29.376Z"
+updatedAt: "2026-11-30T18:37:20.245Z"
 costs:
   bp: 0
   credits: 0
@@ -37,27 +37,50 @@ sockets:
   allocated: []
 ---
 
-# 1.01.04 ATTRIBUTES & SAVING THROWS
+# **1.01.04 ATTRIBUTES & SAVING THROWS (1.01.Attributes)**
 
-## **Mechanical Summary Matrix**| Attribute | Associated Check / Save | Active Save Formula | Passive Save CR | Core Mechanical Governance |
-| :--- | :--- | :--- | :--- | :--- |
-| **Strength (`STR`)** | **Might Check / Save** | `2d10 + 2 + (2 * STR) + Bonus` | `12 + (2 * STR) + Bonus` | Lifting/carrying capacity, breaking objects, melee/unarmed damage, grappling, stability. |
-| **Agility (`AGI`)** | **Reflex Save** | `2d10 + 2 + (2 * AGI) + Bonus` | `12 + (2 * AGI) + Bonus` | Ranged accuracy, passive Defense (`10 + AGI + Defense + Armor`), Initiative, balance, dodging AoEs. |
-| **Stamina (`STA`)** | **Fortitude Save** | `2d10 + 2 + (2 * STA) + Bonus` | `12 + (2 * STA) + Bonus` | **Base Toughness** (point-for-point wound damage reduction after Armor DR), toxin/disease resistance, `Stability = STA + 5`. *(Never scales Vitality or Health).* |
-| **Intellect (`INT`)** | **Reason Check / Save** | `2d10 + 2 + (2 * INT) + Bonus` | `12 + (2 * INT) + Bonus` | Problem-solving, deduction, codebreaking, science/tech, Arcane/Psychic Metafocus, `Perception (INT + WIS)`. |
-| **Wisdom (`WIS`)** | **Willpower Save** | `2d10 + 2 + (2 * WIS) + Bonus` | `12 + (2 * WIS) + Bonus` | Sensing deception (`Insight`), resisting fear/mental control, Divine/Primal Metafocus, `Perception (INT + WIS)`. |
-| **Charisma (`CHA`)** | **Etiquette Check / Save** | `2d10 + 2 + (2 * CHA) + Bonus` | `12 + (2 * CHA) + Bonus` | Persuasion, leadership, social navigation, Negative Karma debt limit (`CHA + 1`), Hereditary/Bardic Metafocus. |
+* **Queue ID & Roster Tag:** Q-008 \| \[CORE MODULE — CLEAN EDITION\]  
+* **Compendium Location:** [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [operator/](https://drive.google.com/drive/folders/109K_I7o5DR2hs828GwaiDMdxCcEPpr0m) / [character\_creation/](https://drive.google.com/drive/folders/1BHoc07oUDNnTeNg_Ij-y2Mu9cPZahDia) (307 Active Compendium Modules \| 83 Playable Species \+ 11 Lineage Hubs \| 100 Canonical 80-CP Archetypes)  
+* **Parent Chapter Hub & Baseline Authority:** [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit) (Q-004) \| [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) \| [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
+* **Focus Statement:** Complete mechanical and narrative reference for the six Primary Attributes (**Strength**, **Agility**, **Stamina**, **Intellect**, **Wisdom**, **Charisma**), straight \+5 CP / \-5 CP pricing, Non-Attribute (-25 CP) Construct/Entity flaws, General Attribute Checks, Active and Passive Saving Throws (2d10 \+ 2 \+ (2 \* Attr) / CR 12 \+ (2 \* Attr)), and the \+1 per 5 over CR 10 Skill Synergy protocol.
 
-### 1. Cost, Starting Maximum & Tier Benchmarks
+# **Overview & Mechanical Authority Block**
 
-Attributes are a crucial aspect of character creation and gameplay. They represent a character's natural aptitudes and talents, influencing their success in various tasks and challenges. The six core attributes are **Strength (`STR`)**, **Agility (`AGI`)**, **Stamina (`STA`)**, **Intellect (`INT`)**, **Wisdom (`WIS`)**, and **Charisma (`CHA`)**. Each score modifies skill checks that use the associated attribute, providing bonuses or penalties based on the character's strengths or weaknesses. Additionally, attribute checks are used as a fallback for actions not covered by specific skills and as saving throws against harmful effects.
+Every rule, formula, and character creation procedure in **Volume I: The Operator's Manual** ([operator/](https://drive.google.com/drive/folders/109K_I7o5DR2hs828GwaiDMdxCcEPpr0m)) is governed by these canonical mechanical invariants:
 
-* **Cost and Starting Maximum (`+5 CP` per `+1` / `-5 CP` per `-1`):** Both inside a **Species Package** (`1.03 SPECIES.md`) and during post-species customization, for every `+1` point increase in an attribute, the cost is a straight **5 Character Points (CP)** (and every `-1` penalty refunds **-5 CP**, with zero package discount). This cost reflects the significant impact that even a small improvement in an attribute can have on a character's capabilities. For example, a character with a Strength of `+2` can carry more weight and deal more damage in melee combat than a character with a Strength of `+1`. Similarly, a character with a Charisma of `+3` is more likely to persuade others and negotiate favorable outcomes than a character with a Charisma of `+2`.
-* **Balanced Starting Ceiling (`+4` Raw):** The suggested maximum starting attributes of **+4**, adjusted by Species modifiers, provides a balanced approach to character creation. This ensures that characters are not overly powerful at the start of the game, while still allowing players to create characters with unique strengths and weaknesses. By carefully allocating their CP, players can create characters that excel in specific areas while having room for growth and development as the game progresses. Whether they choose to focus on physical prowess, mental acuity, or social influence, the investment in attributes is a crucial step in bringing a character to life.
-* **Paragon Ceiling (`5 + Species Modifier`):** During Character Creation, no Attribute may start higher than **+4** without Species modifiers or purchased Augmentations. The natural upper tier of any Attribute is **5 plus the species modifier**, indicating a biological paragon of their people.
-* **Attributes Modify Skill Checks:** Each point in a character's attributes provides a bonus (or penalty) to Skill Checks that use the associated attribute. For example, a character with an Agility score of `+2` has a `+2` bonus to Skill Checks that use Agility, such as Attack rolls for ranged weapons.
+* **Core Resolution Roll & Combat Ties:** 2d10 \+ Skill Rank \+ Attribute Modifier \+ Situational Modifiers vs. Challenge Rating (CR). Unopposed checks meet-or-beat static CR; in opposed combat rolls, **Defender Wins All Ties** (attacker must strictly exceed Defense).  
+* **Advantage & Disadvantage:** Roll \+1d10 per stack of Advantage (keep the highest 2 dice) or Disadvantage (keep the lowest 2 dice). Opposing stacks cancel 1-for-1.  
+* **Critical Hit Resolution (Natural 20 or expanded threat range 19, 18 on 2d10):** Rolled Dice \+ 10 (20 becomes 30, 19 becomes 29, 18 becomes 28\) \+ 2x Base Weapon Damage Dice \+ Static Modifiers \+ Weapon/Elemental Critical Effect & Hit Location Impediment (there is **NO Vitality-to-Health bypass**: lethal weapon attacks already strike Health directly, whereas non-lethal stun/subdual crits strike Vitality).  
+* **Fumble Resolution (Natural 2 or expanded fumble range 3, 4 on 2d10):** Replaces rolled dice with a flat \-10 (Base Score \- 10\) \+ Situational Complication.  
+* **Character Point (CP) Economy (150 CP Starting Budget):** Starting Operators receive **150 Character Points (CP)**, structured as an **80-CP Archetype Chassis** ([1.02 ARCHETYPES](https://docs.google.com/document/d/1iBQfvuKzAmL7JBWbYlK6MgLV8a41R9nJnTornzRSvAI/edit): Primary Attribute at \+3 \= 15 CP; Secondary Attribute at \+2 \= 10 CP; 4 Essential Skills at Rank 6 \= 24 CP; 6 Supporting Skills at Rank 3 \= 18 CP; 2 Signature Traits at 1 CP each \+ 3 Recommended Core Features at 9 CP, or 6 CP discounted with 3 CP flex \= 13 CP) plus a **70-CP Customization Budget** (or allocated via full custom point-buy).  
+* **Symmetrical 3-Pillar Sociological Background Allocations (0 CP Baseline):** [1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit), [1.05 ORIGINS](https://docs.google.com/document/d/1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY/edit), and [1.06 OCCUPATIONS](https://docs.google.com/document/d/1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4/edit) each grant **20 Skill Ranks (20 SP) \+ 2 Free Traits \+ Recommended Features discount eligibility** (-1 CP discount: 2 CP instead of 3 CP Standard, minimum 1 CP, covering several curated features or a feature group), totaling **60 Background Skill Ranks \+ 6 Free Background Traits** at 0 CP (Extra Traits \= 1 CP each).  
+* **Universal 1-for-1 CP Pricing, Advancement (AP) & Personal TL / ML Cap:** \+5 CP per \+1 Attribute, \-5 CP refund per \-1 Attribute penalty, 1 CP per 1 Base Skill Rank (Ranks 0–20, Creation Cap Rank 11), 1 CP per 1 Specialization Rank (Ranks 1–10 at Base 6+, unlocking Ranks 21–30), and **\+1 Skill Check or Specific Save Modifier \= 1 CP** across Operators, all 83 Species, Companions, Bestiary, and Cosmic Entities. Post-creation advancement uses **Award Points (AP)** exclusively (1 AP \= 1 CP; Force Field shields use **Matrix Points (MP)**, and weapon armor-piercing uses **Weapon Penetration**). Personal Tech and Metafocus Levels default to **Baseline TL 3 & Baseline ML 3** (+10 CP per \+1 up to **Maximum Playable Operator TL 5 & ML 5 at \+20 CP**; TL 6 / ML 6 \= non-playable plot-device/artifact tiers; 10 CP Hindrance per \-1 below 3, personal cap \+10 CP).  
+* **Dual-Track Vitality vs. Health, Synthetic Structure (SP) Repair, Force Field MP & Cross-Domain Armor Stacking:** Biological characters start with **Base 30 Vitality** (non-lethal endurance and buildup, overflowing to Health **only at 0 Vitality**; **Rapid Recovery:** 10 \+ STA \[min 5\] Light Rest or 100% Full Rest) and **Base 30 Health** (direct lethal weapon and high-trauma tolerance; **Slow Recovery:** 0 Light Rest or 5 \+ STA \[min 1\] Full Rest, doubled 2x under CR 15 Medicine Long-Term Care). Synthetics ([1.03.Synthetics](https://docs.google.com/document/d/16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo/edit)) and Constructs combine both into **Base 60 Structure Points (SP)** (restoring SP requires **Structure Repair** via [1.07.Mental.Vocation](https://docs.google.com/document/d/1gLrQDkVme84NiMA8QZD7SjrX_f-8aqVDjuWF8G3Cl-w/edit) at **Vocation (Engineer) Rank 6+** and comparable TL and ML equipment against **Base CR \= 15 \+ Structure Damage Taken to Target Area**). All pools scale strictly at **\+5 points per 1 CP** spent (Suggested Max: 60 each or 120 SP; **NEVER scaled by Stamina**). Incoming damage resolves across (1) Outer Force Field (Field DR into **Matrix Points (MP)**), (2) **Cross-Domain Diminishing Returns Armor Stacking** (Effective Stacked DR \= Highest\_Domain\_DR \+ sum(ceil(Additional\_Domain\_DR / 5))) minus **Weapon Penetration**, and (3) **Stamina (STA) Base Toughness** down to a 0 damage floor.  
+* **Personal Hindrance Cap (+10 CP Maximum) & Mandatory Augmentation Credit Cost (LAW-13):** Personal character Hindrances ([1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit)) grant at most **\+10 CP** during creation (**innate Species disadvantages, Non-Attribute \= \-25 CP, and Stigmas are exempt**). Per **LAW-13**, all augmentations ([2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit)) carry straight CP costs (0 CP civilian; 2 CP standard, 1 CP sub-option/TL 5, 10 CP FBC or 5 CP TL 5\) **and a mandatory EUFT Credit (Cr) / Wealth Score (WS) hardware cost** whether paid or indebted.
 
-#### A. Average Score (`+0`)
+# **Part I — Alignment & Summary Matrix Table**
+
+| Attribute | Associated Check / Save | Active Save Formula | Passive Save CR | Core Mechanical Governance |
+| :---- | :---- | :---- | :---- | :---- |
+| **Strength (STR)** | **Might Check / Save** | 2d10 \+ 2 \+ (2 \* STR) \+ Bonus | 12 \+ (2 \* STR) \+ Bonus | Lifting and carrying capacity, breaking objects, melee and unarmed damage, grappling, physical stability. |
+| **Agility (AGI)** | **Reflex Save** | 2d10 \+ 2 \+ (2 \* AGI) \+ Bonus | 12 \+ (2 \* AGI) \+ Bonus | Ranged accuracy, Static Defense (10 \+ AGI \+ Defense \+ Mods), Initiative, balance, dodging AoEs. |
+| **Stamina (STA)** | **Fortitude Save** | 2d10 \+ 2 \+ (2 \* STA) \+ Bonus | 12 \+ (2 \* STA) \+ Bonus | Base Toughness (point-for-point damage reduction after Force Field MP and Cross-Domain Diminishing Returns Armor DR), toxin/disease/radiation resistance, Rest Recovery bonus (10 \+ STA Light Rest Vit; 5 \+ STA Full Rest Health), Mortality threshold (Stability \= STA \+ 5; instant death on single hit \>= STA at 0 Health). Never scales Vitality, Health, or SP pools. |
+| **Intellect (INT)** | **Reason Check / Save** | 2d10 \+ 2 \+ (2 \* INT) \+ Bonus | 12 \+ (2 \* INT) \+ Bonus | Problem-solving, deduction, codebreaking, science and tech, Arcane and Psychic Metafocus, Perception Base (INT \+ WIS). |
+| **Wisdom (WIS)** | **Willpower Save** | 2d10 \+ 2 \+ (2 \* WIS) \+ Bonus | 12 \+ (2 \* WIS) \+ Bonus | Sensing deception (Insight), resisting fear and mental control, Divine and Primal Metafocus, Perception Base (INT \+ WIS). |
+| **Charisma (CHA)** | **Etiquette Check / Save** | 2d10 \+ 2 \+ (2 \* CHA) \+ Bonus | 12 \+ (2 \* CHA) \+ Bonus | Persuasion, leadership, social navigation, Karmic Debt Limit (CHA \+ 1), Hereditary and Bardic Metafocus. |
+
+# **Part II — Complete Unabridged Profiles & Rules Entries**
+
+## **1\. Cost, Starting Maximum & Tier Benchmarks**
+
+Attributes are a crucial aspect of character creation and gameplay. They represent a character's natural aptitudes and talents, influencing their success in various tasks and challenges. The six core attributes are Strength (STR), Agility (AGI), Stamina (STA), Intellect (INT), Wisdom (WIS), and Charisma (CHA). Each score modifies skill checks that use the associated attribute, providing bonuses or penalties based on the character's strengths or weaknesses. Additionally, attribute checks are used as a fallback for actions not covered by specific skills and as saving throws against harmful effects.
+
+* **Cost and Starting Maximum (+5 CP per \+1 / \-5 CP per \-1):** Both inside a **Species Package** ([1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit)) and during post-species customization, for every \+1 point increase in an attribute, the cost is a straight **5 Character Points (CP)** (and every \-1 penalty refunds **\-5 CP**, with zero package discount). This cost reflects the significant impact that even a small improvement in an attribute has on a character's capabilities. For example, a character with a Strength of \+2 carries more weight and deals more damage in melee combat than a character with a Strength of \+1, and a character with a Charisma of \+3 is more likely to persuade others and negotiate favorable outcomes than a character with a Charisma of \+2.  
+* **Balanced Starting Ceiling (+4 Raw):** The maximum raw starting attribute score of **\+4** prior to Species modifiers ensures characters are balanced at the start of play while allowing distinct strengths, weaknesses, and long-term campaign growth.  
+* **Paragon Ceiling (5 \+ Species Modifier):** During Character Creation, no raw Attribute may start higher than **\+4** before Species modifiers or purchased Augmentations ([2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit)). The natural biological upper tier of any Attribute is **5 plus the Species modifier**, indicating a biological paragon of their people.  
+* **Attributes Modify Skill Checks:** Each point in a character's attributes provides a matching bonus (or penalty) to Skill Checks governed by that attribute (for example, Agility \+2 adds \+2 to ranged weapon Attack rolls).
+
+### **A. Average Score (`+0`)**
 
 The average score for each attribute is **zero (`+0`)**, representing an average human with no particular strengths or weaknesses. This means that the individual possesses a balanced set of skills and abilities, without any significant advantages or disadvantages in any specific area. They are neither exceptionally gifted nor noticeably lacking in any particular domain.
 
@@ -69,183 +92,169 @@ In terms of social skills, the average human has a decent level of empathy, comm
 
 It is important to note that being average does not imply mediocrity or lack of potential. The average human is capable of achieving great things through hard work, dedication, and continuous self-improvement. They can develop their skills and abilities over time, potentially surpassing those with initially higher scores through consistent effort and practice.
 
-#### B. Exceptional Score (`+5` and Above)
+### **B. Exceptional Score (+5 and Above)**
 
 An exceptional attribute grants significant bonuses to related skills and checks, empowering the individual to excel in their chosen endeavors.
 
-With a score of **+5** (or `5 + Species Modifier`), an individual gains a profound understanding and mastery of their attribute. They can effortlessly perform complex tasks and overcome challenging obstacles that would prove daunting to others. Their enhanced perception and coordination allow them to make split-second decisions and execute intricate maneuvers with precision and grace.
+With a score of **\+5** (or `5 + Species Modifier`), an individual gains a profound understanding and mastery of their attribute. They can effortlessly perform complex tasks and overcome challenging obstacles that would prove daunting to others. Their enhanced perception and coordination allow them to make split-second decisions and execute intricate maneuvers with precision and grace.
 
 Furthermore, individuals with an exceptional attribute often inspire awe and admiration in others. Their prowess and skill captivate onlookers, leaving them in awe of the seemingly impossible feats they can accomplish. This recognition can open doors to opportunities and collaborations, enabling the individual to make a lasting impact on the galaxy at large.
 
-#### C. Non-Attribute (`-25 CP` Structural Flaw)
+### **C. Non-Attribute (-25 CP Structural Flaw)**
 
-A character or construct with a **Non-Attribute (`—`)** score in a particular attribute is severely limited in their capabilities. They cannot perform actions that rely on that attribute, and they **automatically fail** all checks associated with it. This is represented as a **-25 CP flaw** in character/chassis creation.
-* *Examples:* Examples of Non-Attribute entities include a stationary Intellect Construct core lacking both **Strength** and **Agility**, or a Simple Automata Mecha running on basic deterministic programming but lacking any actual **Intellect, Wisdom, or Charisma** (not a standard PC, but an architectural/construct example).
+A construct, automata core, or cosmic entity with a **Non-Attribute (—)** score in a particular attribute is fundamentally devoid of that capability. It cannot perform actions that rely on that attribute and automatically fails all unassisted checks associated with it. This is priced as a **\-25 CP structural flaw per missing attribute** in species, construct, or entity chassis design ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit), [99.Tech.Mecha.AutomataAndGear](https://docs.google.com/document/d/1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU/edit)) and, as an innate chassis or species-level disadvantage, **is exempt from the \+10 CP personal Operator Hindrance cap**.
 
-### 2. Attribute Checks & Saving Throws
+* **Examples:** Examples of Non-Attribute entities include a stationary Intellect Construct core lacking both **Strength (—)** and **Agility (—)**, or a Simple Automata frame running deterministic programming while lacking **Intellect (—)**, **Wisdom (—)**, and **Charisma (—)** (architectural and construct chassis examples rather than standard biological Operators).
 
-Attribute checks are a fallback for actions not covered by specific skills. They measure a character's raw capabilities and are used in general checks, saving throws, and optionally as default untrained rolls. Attribute checks encompass a wide range of situations and are categorized into two types: **General Checks** and **Saving Throws**.
+## **2\. Attribute Checks & Saving Throws**
 
-> **CRITICAL ADJUDICATION RULE:** Attribute Checks (and their `2 + [2 * Attribute]` Save bonuses) are **NOT** to replace actual Skill Checks and are to be used as Saves or raw attribute tests—never as a workaround for not having a skill. If a roll is covered by a Skill which the character lacks, the default untrained roll is simply `2d10 + Raw Attribute Score + Modifiers` (with any applicable untrained penalty)—**NOT** an Attribute Save Check.
+Attribute checks are a fallback for actions not covered by specific skills. They measure a character's raw capabilities and are used in general checks and saving throws, categorized into **General Checks** and **Saving Throws**.
 
-#### A. General Checks vs. Saving Throws
+* **Critical Adjudication Rule (Skills vs. Attribute Saves):** Attribute Checks and their **2 \+ (2 \* Attribute)** Save bonuses are **NEVER** used to replace actual Skill Checks or act as a workaround for lacking a skill ([1.07.Mechanics.SkillChecks](https://docs.google.com/document/d/1dDxJBkVnF9-8xqAb0Vg9I5HHP6DMe80ymbeCqk2xUGs/edit)). Whenever an action falls under a canonical Skill that the character lacks, the default untrained roll is simply **2d10 \+ Raw Attribute Score \+ Modifiers** (with any applicable untrained restriction or penalty)—never an Attribute Save Check.
 
-* **General Checks:** General attribute checks are employed when a character attempts an action not directly associated with a specific skill. These checks assess a character's natural abilities and raw proficiency in a particular area. For instance, a character may make a **Strength (Might)** attribute check to break down a jammed door or an **Agility (Reflex)** attribute check to catch a falling object.
-* **Saving Throws:** Saving throws represent a character's ability to resist harmful effects, such as invocations, toxins, traps, or environmental hazards. Each saving throw is associated with a specific attribute score, and the outcome determines whether the character succeeds in negating or mitigating the effect. For example, a character makes a **Stamina (Fortitude)** saving throw to resist poison or a **Wisdom (Willpower)** saving throw to avoid being charmed.
-* **Difficulty & Versatility:** The Challenge Rating (`CR`) of the check is determined by the Architect based on factors such as the task's complexity and the hazard's tier. The result of the check determines whether the character succeeds, fails, or critically succeeds (`Natural 20`) or fumbles (`Natural 2`) in the action. Attribute checks add depth and versatility to Tangent gameplay, allowing characters to navigate a wide range of challenges using their innate capabilities.
+### **A. General Checks vs. Saving Throws**
 
-#### B. How Attribute Checks & Saving Throws Are Made
+* **General Checks:** Employed when a character attempts a raw test of innate capability not directly governed by a specific skill—for instance, making a **Strength (Might)** attribute check to break down a jammed bulkhead door or an **Agility (Reflex)** attribute check to catch a falling object.  
+* **Saving Throws:** Represent a character's ability to resist harmful effects, such as invocations, toxins, traps, or environmental hazards. Each saving throw corresponds to a specific attribute score—for example, rolling a **Stamina (Fortitude)** saving throw to resist poison or a **Wisdom (Willpower)** saving throw to resist mental charm.  
+* **Difficulty & Versatility:** The Challenge Rating (CR) of the check is set by the Architect based on task complexity and hazard tier. The roll determines whether the character succeeds, fails, critically succeeds (Natural 20: Rolled Dice \+ 10), or fumbles (Natural 2: replaces rolled dice with a flat \-10). Attribute checks add versatility to gameplay, encouraging players to leverage their characters' innate strengths while respecting their limitations.
 
-1. **Determine the Relevant Attribute:** Identify which Attribute Score corresponds to the action or resistance roll being attempted.
-2. **Calculate the Base Score:** The base score for an Attribute Check / Active Saving Throw is `2 + (Attribute Score * 2)`:
-   ```text
-   Active Save Roll = 2d10 + 2 + (2 * Attribute Score) + Feature Bonus + Situational Modifiers vs. CR
-   Passive Save CR  = 12 + (2 * Attribute Score) + Feature Bonus
-   ```
-3. **Apply Modifiers:** The Architect may apply modifiers based on the difficulty of the task, environmental factors, gear, or other relevant circumstances.
-4. **Roll the Dice:** Roll **2d10** and add the result to the modified base score.
-5. **Compare to the Challenge Rating (`CR`):** If the total equals or exceeds the **Challenge Rating (CR)** set by the Architect, the check is successful.
+### **B. How Attribute Checks & Saving Throws Are Made**
 
-* **Additional Notes — Attribute Score Improvements & Independent Save Cost:**
-  * **Attribute Score Improvements:** As a character's attributes increase, their Attribute Checks/Saves automatically become more effective, gaining a **+2 point increase** from the recalculation (`2 * Attribute`).
-  * **Independent Save Cost (`1 CP` per `+1`):** Increasing the score of an Attribute Check/Save separately costs **1 Character Point (CP) per +1 point**, without needing to improve the associated Attribute Score.
+1. **Determine the Relevant Attribute:** Identify which Attribute Score corresponds to the raw test or resistance roll being attempted.  
+2. **Calculate the Base Score:** The base score for an Attribute Check / Active Saving Throw is **2 \+ (2 \* Attribute Score)** (**Active Save Roll \= 2d10 \+ 2 \+ (2 \* Attribute Score) \+ Feature Bonus \+ Situational Modifiers vs. CR**; **Passive Save CR \= 12 \+ (2 \* Attribute Score) \+ Feature Bonus**).  
+3. **Apply Modifiers:** Apply situational modifiers from task conditions, environmental factors, gear, or features.  
+4. **Roll the Dice:** Roll **2d10** and add the result to the modified base score.  
+5. **Compare to the Challenge Rating (CR):** If the total meets or exceeds the static **Challenge Rating (CR)** set by the Architect, the check succeeds.  
+* **Attribute Score Improvements:** Whenever a character's permanent Attribute Score increases by \+1, its associated Attribute Check / Save automatically increases by **\+2** via recalculation of 2 \+ (2 \* Attribute).  
+* **Independent Save Cost (1 CP per \+1):** Increasing the score of a specific Attribute Check / Save independently costs **1 Character Point (CP) per \+1 point**, without needing to raise the underlying Attribute Score.
 
-#### C. Types of Challenges
+### **C. Types of Challenges**
 
-1. **Targeted Challenge (vs. Static `CR`):**
-   This is a type of Attribute Check where success or failure is determined by comparing the character's `2d10` roll to a target number set by the Architect, called the **Challenge Rating (CR)**. The CR represents the difficulty of the task, and it can be modified based on various factors like environmental conditions and the complexity of the action being attempted. In a Targeted Challenge used as a saving throw, the character is trying to resist or overcome a harmful effect, such as poison, an invocation, or a hazardous environmental condition. The CR represents the intensity or potency of the effect. If the character's roll meets or exceeds the CR, they successfully resist the effect (either partially or completely). If the roll falls below the CR, they succumb to the effect and suffer its consequences.
-   * *Example (Poison Gas):* A character is exposed to a cloud of poisonous gas. The Architect calls for a **Fortitude** saving throw to resist the poison's effects. The Architect sets the **CR at 15**, considering the potency of the poison. The character rolls **2d10**, adds their Fortitude base score (`2 + 2 * Stamina`) and any other applicable bonuses, and compares the total to `CR 15`. If the total is `15` or higher, the character successfully resists the poison and avoids its harmful effects. If the total is below `15`, the character fails the check and suffers the consequences of the poison, such as taking damage or becoming *Poisoned*.
-2. **Opposed Challenge (Direct Contest):**
-   This type of Attribute Check involves a direct contest between two characters. Instead of comparing a character's roll to a static target number, their `2d10` roll is compared to the opposing character's `2d10` roll. The highest-scoring character wins the challenge (defender wins ties). This mechanic is used in situations where two characters are directly competing or struggling against each other, such as arm wrestling, grappling, or a battle of wills.
-   * *Example (Heated Debate):* Two characters engage in a heated public debate, each trying to persuade the other to their point of view. The Architect calls for an **Opposed Challenge** using Charisma-based **Etiquette** checks. Both characters roll **2d10** and add their Etiquette score. The character with the higher total wins the debate, swaying the audience and the opponent to their side.
+6. **Targeted Challenge (vs. Static CR):** Success or failure is determined by comparing the character's 2d10 roll to a static target **Challenge Rating (CR)** representing the task's difficulty or the harmful effect's intensity. Meeting or exceeding the CR resists or overcomes the effect; falling below the CR incurs its consequences.  
+7. **Example — Poison Gas (Targeted Challenge):** A character exposed to poisonous gas rolls a **Fortitude** saving throw against **CR 15**, rolling **2d10 \+ 2 \+ (2 \* Stamina) \+ applicable bonuses**. A total of 15 or higher resists the toxin; a total below 15 incurs poison damage or the *Poisoned* condition.  
+8. **Opposed Challenge (Direct Contest):** Two characters roll competing 2d10 checks directly against one another rather than a static target number (such as arm wrestling, raw physical contests, or battles of will). The higher total wins, and **the defender wins ties**.  
+9. **Example — Heated Debate (Opposed Challenge):** Two speakers engage in a public contest of social poise using Charisma-based **Etiquette** checks. Both roll **2d10 \+ Etiquette Save Score**, and the higher total sways the audience (with ties favoring the defending stance).
 
-### 3. Skill Synergy on Attribute Checks & Saves (`+1` per `5` Over `CR 10`)
+## **3\. Skill Synergy on Attribute Checks & Saves (+1 per 5 Over CR 10\)**
 
-**Skill Synergy** can also come into play during attribute checks and saving throws, offering characters a chance to apply their formal skill training to enhance their innate capability in specific situations.
+**Skill Synergy** allows characters to apply formal skill training to bolster innate capability during saving throws and complex raw attribute challenges.  
+When a character is subjected to a harmful effect requiring a saving throw (or attempts a complex raw attribute challenge), they may roll a logically relevant skill against **CR 10** prior to resolving the Attribute Check or Save. For every **5 full points** scored over CR 10 on that auxiliary skill check (15 \= \+1, 20 \= \+2, 25 \= \+3, 30 \= \+4), a **\+1 synergy bonus** is added to the Attribute Check or Save, whose final total is then compared against the Architect's target CR.  
+The Architect adjudicates which skills have a clear, logical, and justifiable connection to the saving throw or attribute check being attempted:
 
-When a character is subjected to a harmful effect that requires a saving throw (or a complex raw attribute challenge), they can use a skill that is logically relevant to resisting or mitigating that effect. For example, a character with high **Knowledge (Medicine)** can use it to aid their **Fortitude** saving throw against a disease, or a character with high **Acrobatics** can use it to aid their **Reflex** saving throw against a trap. Another example is using the **Reason (Intellect)** check synergizing with **Knowledge (Language)** to gain a bonus when deciphering ancient inscriptions: the player rolls for **Knowledge (Language)** (`Intellect`); **for every 5 full points scored over CR 10 on the auxiliary skill check, a +1 synergy bonus is added to the Reason check**. The final Reason result is then compared to the Architect's target CR to determine if the character successfully deciphers the inscription.
+10. **Knowledge (Language) and Reason (Intellect):** Roll **Knowledge (Language)** vs. CR 10 first; every 5 full points over CR 10 grants a **\+1** synergy bonus to the **Reason Check** when deciphering ancient inscriptions or alien syntax.  
+11. **Alertness (Perception) and Willpower (Wisdom):** Keen **Alertness** helps pierce sensory trickery, granting **\+1 per 5 full points over CR 10** to a **Willpower Save** against illusions or mind-bending deceptions.  
+12. **Knowledge (Technology) and Fortitude (Stamina):** Understanding reactor physics or malfunctioning machinery via **Knowledge (Technology)** grants **\+1 per 5 full points over CR 10** to a **Fortitude Save** against radiation leaks or technological hazards.  
+13. **Knowledge (Medicine) and Fortitude (Stamina):** Understanding pathology via **Knowledge (Medicine)** grants **\+1 per 5 full points over CR 10** to a **Fortitude Save** against diseases or toxins.  
+14. **Athletics and Reflex (Agility):** Physical conditioning via **Athletics** sharpens sudden evasive reactions, granting **\+1 per 5 full points over CR 10** to a **Reflex Save** against collapsing hazards or sudden physical danger.  
+* **Relevant Skills Rule:** Any auxiliary skill used for Synergy must be logically connected to the saving throw or attribute check as approved by the Architect (for example, **Alertness** aiding a **Willpower** Save against an illusion, or **Knowledge \[Technology\]** aiding a **Fortitude** Save against a technological hazard).
 
-The Architect decides which skills are relevant based on the situation. The skill chosen for synergy must have a clear, logical, and justifiable connection to the saving throw or attribute check being attempted:
+## **4\. Detailed Profiles of the Six Primary Attributes**
 
-1. **Knowledge (Language) and Reason (Intellect):** Roll **Knowledge (Language)** first; every `5` points scored over `CR 10` grants a `+1` bonus to the **Reason Check** when deciphering ancient inscriptions or alien syntax.
-2. **Alertness (Perception) and Willpower (Wisdom):** When faced with an illusion or deception that attempts to manipulate the character's mind, their keen **Alertness** (`Perception`) helps them see through the sensory trickery, granting `+1` per `5` points over `CR 10` to their **Willpower Save** to resist the illusion's effects.
-3. **Knowledge (Technology) and Fortitude (Stamina):** If a character is exposed to a technological hazard, such as a malfunctioning machine or a radiation leak, their **Knowledge (Technology)** helps them understand the nature of the threat and take appropriate shielding precautions, granting `+1` per `5` points over `CR 10` to their **Fortitude Save** to resist the hazard's effects.
-4. **Knowledge (Medicine) and Fortitude (Stamina):** When battling a disease or poison, a character's **Knowledge (Medicine)** allows them to better understand the ailment and its physiological progression, giving them `+1` per `5` points over `CR 10` to their **Fortitude Save** to fight off the long-term effects of the illness.
-5. **Athletics and Reflex (Agility):** A character's **Athletics** training and physical coordination help them react more quickly and effectively to a sudden physical danger, granting `+1` per `5` points over `CR 10` to their **Reflex Save** to avoid a particular attack or collapsing hazard.
+### **I. Strength (`STR`) — Might**
 
-### 4. Detailed Profiles of the Six Primary Attributes
+**Strength** measures a character's physical power, force, and stability. It is a crucial ability for tasks that involve lifting heavy objects, breaking things, and engaging in melee combat ([3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit)). A character with high Strength can wield heavier weapons, grapple with opponents, and resist attempts to push or knock them down.
 
-#### I. Strength (`STR`) — Might
+* **Lifting and Carrying:** Strength determines how much weight a character can lift, carry, and manipulate when moving obstacles, hauling heavy equipment, or grappling opponents.  
+* **Breaking Objects:** Strength is used to force doors, snap restraints, or sunder barriers when opening passages or overcoming physical obstacles.  
+* **Melee Combat:** Strength adds directly to melee and unarmed weapon damage and governs close-quarters grappling, shoving, and overpowering foes.
 
-**Strength** measures a character's physical power, force, and stability. It is a crucial ability for tasks that involve lifting heavy objects, breaking things, and engaging in melee combat. A character with high Strength can wield heavier weapons, grapple with opponents, and resist attempts to push or knock them down.
-
-* **Lifting and Carrying:** Strength determines how much weight a character can lift, carry, and manipulate. This is important for tasks like moving obstacles, carrying heavy equipment, or grappling with opponents.
-* **Breaking Objects:** Strength is also used to break objects like doors, locks, or weapons. This is useful for opening passages, overcoming obstacles, or disarming opponents.
-* **Melee Combat:** In melee combat, Strength is a key factor in determining the damage a character inflicts with melee and unarmed weapons. It also affects their ability to grapple, shove, and overpower opponents in close-quarters combat.
-
-##### Might (`Strength`) Check / Save (`2d10 + 2 + [2 * STR]`)
+#### **Might (`Strength`) Check / Save (`2d10 + 2 + [2 * STR]`)**
 
 This check is used to resolve actions that involve tests of raw physical power:
 
-* **Lifting Heavy Objects:** Characters might need to lift blast gates, move boulders, or carry incapacitated allies. The heavier the object, the higher the Challenge Rating (`CR`) for the Might check.
-* **Bending Bars:** This involves bending prison bars, prying open unpowered bulkhead doors, or manipulating metal objects. Material strength and desired outcome influence the CR.
-* **Breaking Things:** Characters might attempt to break chains, smash through walls, or destroy structural objects. The object's durability and required force determine the CR.
-* **Task Difficulty:** The Architect sets the CR for the Might check based on the difficulty of the task, taking into account factors like the weight of the object, the strength of the material, and any environmental conditions.
-* **Modifiers:** Other modifiers, such as those from tools, exo-frames, equipment, or special abilities, apply to the Might check.
-* **Example:** A character with a **Strength score of `+3`** attempts to bend a reinforced metal bar. The Architect sets the **CR for the Might check at 15**. The character's base score for Might checks is **+8** (`2 + [2 * 3]`). If there are no other modifiers, the character needs to roll a **7 or higher on `2d10`** to succeed.
+* **Lifting Heavy Objects:** Lifting blast gates, shifting boulders, or carrying incapacitated allies (heavier loads increase the Might CR).  
+* **Bending Bars:** Bending prison bars, prying open unpowered bulkhead doors, or deforming structural metal.  
+* **Breaking Things:** Snapping chains, breaching walls, or smashing durable barriers.  
+* **Task Difficulty & Modifiers:** The Architect sets the CR based on weight, material strength, and environment; modifiers from exo-frames, leverage tools, equipment, or features apply.  
+* **Example:** A character with **Strength \+3** attempts to bend a reinforced metal bar (**CR 15**). Their Might base score is **\+8** (2 \+ (2 \* 3)). With no other modifiers, they need to roll **7 or higher on 2d10** to succeed.
 
-#### II. Agility (`AGI`) — Reflex
+### **II. Agility (`AGI`) — Reflex**
 
 **Agility** measures a character's balance, coordination, and nimbleness. It is a crucial attribute for tasks that involve dodging attacks, performing acrobatic feats, and engaging in ranged combat. A character with high Agility can move swiftly, react quickly to danger, and accurately target opponents with ranged weapons.
 
-* **Dodging:** Agility determines a character's ability to dodge incoming attacks, whether in melee or ranged combat (`Passive Defense = 10 + AGI + Defense Skill + Armor/Size Mods`). This is essential for avoiding damage and staying alive in dangerous situations.
-* **Acrobatics:** Agility is also used for performing acrobatic maneuvers, such as jumping, climbing, balancing, and tumbling. This is useful for navigating difficult terrain, escaping from grapples, or performing impressive feats of athleticism.
-* **Ranged Combat & Initiative:** In ranged combat, Agility is a key factor in determining the accuracy of a character's attacks with ranged weapons. It also affects their Initiative, ability to reload, ready weapons quickly, and maintain balance while firing.
+* **Dodging:** Agility anchors **Static Defense (10 \+ AGI \+ Defense Skill \+ Armor/Size Modifiers)** against melee and ranged attacks.  
+* **Acrobatics:** Governs jumping, balancing, tumbling, navigating treacherous terrain, and escaping grapples ([1.07.Physical](https://docs.google.com/document/d/13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc/edit)).  
+* **Ranged Combat & Initiative:** Governs ranged weapon accuracy, combat **Initiative**, rapid weapon readying/reloading, and firing stability.
 
-##### Reflex (`Agility`) Check / Save (`2d10 + 2 + [2 * AGI]`)
+#### **Reflex (`Agility`) Check / Save (`2d10 + 2 + [2 * AGI]`)**
 
 This check measures a character's ability to react swiftly and precisely to unexpected events or sudden changes in their environment:
 
-* **Avoiding Attacks:** This includes area-of-effect attacks like explosions or a dragon's breath weapon, where a successful Reflex save allows the character to dive out of harm's way (halving damage, or negating it entirely with *Evasiveness*). This is crucial for survival in combat situations.
-* **Catching Objects:** Reflex checks are used to determine if a character successfully catches a thrown object, grabs onto a ledge as they fall, or intercepts a moving target. This is important for both combat and non-combat situations.
-* **Performing Agility Feats:** Characters with good Reflex scores are more adept at performing sudden reactive maneuvers, such as leaping over collapsing obstacles, retaining balance on narrow surfaces during tremors, or tumbling out of harm's way.
-* **Task Difficulty:** The Architect sets the Challenge Rating (`CR`) for the Reflex check based on the difficulty of the task, considering factors like the speed of the attack, the size of the object being caught, or the complexity of the maneuver.
-* **Modifiers:** Other modifiers, such as those from features, skills, cover, or environmental conditions, apply to the Reflex check.
-* **Example:** A character with an **Agility score of `+3`** attempts to avoid a fiery blast from an explosion. The Architect sets the **CR for the Reflex save at 15**. The character's base score for Reflex checks is **+8** (`2 + [2 * 3]`). If there are no other modifiers, the character needs to roll a **7 or higher on `2d10`** to successfully dive out of harm's way.
+* **Avoiding Attacks:** Diving clear of area-of-effect blasts such as grenades, plasma vents, or dragon breath (halving damage on a successful Reflex save, or negating it entirely with *Evasiveness*).  
+* **Catching Objects:** Catching thrown items, grabbing a ledge mid-fall, or intercepting fast-moving objects.  
+* **Performing Agility Feats:** Sudden reactive maneuvers such as leaping collapsing chasms or retaining footing during deck tremors.  
+* **Task Difficulty & Modifiers:** The Architect sets the CR based on blast speed, target size, and terrain complexity; modifiers from cover, features, skills, or environment apply.  
+* **Example:** A character with **Agility \+3** attempts to dive clear of a fiery explosion (**CR 15**). Their Reflex base score is **\+8** (2 \+ (2 \* 3)). With no other modifiers, they need to roll **7 or higher on 2d10** to evade the blast.
 
-#### III. Stamina (`STA`) — Fortitude
+### **III. Stamina (`STA`) — Fortitude**
 
 **Stamina** measures a character's endurance, systemic resistance, and physical toughness. A character with high Stamina can endure prolonged exertion, tolerate more damaging injuries, and resist the effects of fatigue, poison, radiation, and other debilitating conditions.
 
-* **Enduring Physical Hardship:** Stamina determines how long a character can perform strenuous activities without succumbing to exhaustion. This includes running, swimming, climbing, and other physically demanding tasks. It also affects their ability to resist the effects of extreme temperatures, hunger, thirst, and sleep deprivation.
-* **Resistances:** Stamina plays a central role in a character's ability to resist diseases, infections, radiation, and biological ailments. This is vital for surviving in harsh frontier environments or when exposed to contagious pathogens.
-* **Base Toughness (Zero Stamina Pool Scaling):** A character's Stamina score serves as their **Base Toughness**, which reduces the damage taken from wounds on a **point-for-point basis** after Armor DR. **Stamina NEVER increases Vitality or Health pools** (which start at Base 30 each and scale strictly at `+5` points per `1 CP`). Stamina also sets the character's Mortality State **Stability Points (`Stamina Score + 5`)**.
+* **Enduring Physical Hardship:** Governs sustained running, swimming, climbing, forced marches, and resistance to extreme temperatures, hunger, thirst, and sleep deprivation.  
+* **Resistances:** Anchors resistance against diseases, infections, radiation, and biological hazards across harsh frontier worlds.  
+* **Base Toughness, Rest Recovery & Mortality Threshold (Zero Stamina Pool Scaling):** A character's Stamina score serves as their **Base Toughness**, reducing incoming damage point-for-point down to a 0 floor after Outer Force Field **Matrix Points (MP)** and **Cross-Domain Diminishing Returns Armor DR** (minus **Weapon Penetration**). **Stamina NEVER increases Vitality, Health, or Structure pools** ([1.01.VitalityHealthStructure](https://docs.google.com/document/d/1Lc0Ss-SZLnwu29d23cx89NXtzux5YLjzxdU0ONnRS5Q/edit): biological Base 30 Vitality and Base 30 Health, or Synthetic Base 60 SP, scaling strictly at \+5 points per 1 CP). Stamina also adds directly to **Rest Recovery** (10 \+ STA \[min 5\] Light Rest Vitality; 5 \+ STA \[min 1\] Full Rest Health) and governs the **Mortality State** ([1.01.RestAndDying](https://docs.google.com/document/d/1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA/edit): **Stability Points \= STA \+ 5**, with instant death occurring at 0 Stability or upon taking a **single hit dealing damage \>= Stamina Score while at 0 Health**).
 
-##### Fortitude (`Stamina`) Check / Save (`2d10 + 2 + [2 * STA]`)
+#### **Fortitude (`Stamina`) Check / Save (`2d10 + 2 + [2 * STA]`)**
 
 This check measures a character's ability to endure and resist physical hardships, toxins, and other debilitating effects:
 
-* **Resisting Poison and Disease:** Characters with high Fortitude are better equipped to withstand the harmful effects of poisons, toxins, diseases, radiation, and other biological hazards. This is crucial for survival in hostile environments or when exposed to dangerous substances.
-* **Enduring Extreme Environments:** Fortitude checks are also used to determine how well a character can cope with extreme temperatures, harsh weather, high gravity, and other environmental hazards. This is important for exploration, survival, and combat in challenging planetary settings.
-* **Pushing Through Exhaustion and Fatigue:** Fortitude represents a character's physical and metabolic resilience, allowing them to push through exhaustion, movement fatigue, and pain. This is crucial for extended physical exertion, prolonged operational focus, or resisting physical interrogation and mortal shock.
-* **Challenge Difficulty:** The Architect sets the CR for the Fortitude check based on the severity of the challenge, taking into account factors like the potency of the poison, the extremity of the temperature, or the intensity of the exertion.
-* **Modifiers:** Other modifiers, such as those from environmental suits, med-stims, features, or special abilities, apply to the Fortitude check.
-* **Example:** A character with a **Stamina score of `+4`** is exposed to a potent neurotoxin. The Architect sets the **CR for the Fortitude save at 18**. The character's base score for Fortitude checks is **+10** (`2 + [2 * 4]`). If there are no other modifiers, the character needs to roll an **8 or higher on `2d10`** to successfully resist the poison's effects.
+* **Resisting Poison and Disease:** Withstanding neurotoxins, venoms, pathogens, radiation, and bio-hazards.  
+* **Enduring Extreme Environments:** Coping with extreme heat or cold, corrosive atmospheres, high gravity, and vacuum exposure.  
+* **Pushing Through Exhaustion and Fatigue:** Sustaining extended physical or operational exertion and resisting pain, interrogation, and mortal shock (including the escalating CR 10 \+ 1/round Dying Fortitude Save).  
+* **Challenge Difficulty & Modifiers:** The Architect sets the CR based on toxin potency, environmental severity, or exertion duration; modifiers from sealed hard-suits, med-stims, and features apply.  
+* **Example:** A character with **Stamina \+4** is exposed to a potent neurotoxin (**CR 18**). Their Fortitude base score is **\+10** (2 \+ (2 \* 4)). With no other modifiers, they need to roll **8 or higher on 2d10** to resist the toxin.
 
-#### IV. Intellect (`INT`) — Reason
+### **IV. Intellect (`INT`) — Reason**
 
-**Intellect** measures a character's reason, logic, and wits. It is a crucial attribute for tasks that involve problem-solving, deduction, and understanding complex information. A character with high Intellect can analyze situations quickly, come up with creative solutions, and excel in fields that require mental acuity, technical engineering, or Arcane/Psychic metaphysics.
+**Intellect** measures a character's reason, logic, and analytical wits. A character with high Intellect analyzes situations rapidly, devises inventive solutions, and excels in technical engineering, scientific research, and Arcane or Psychic metaphysics ([4.00 METAPHYSICS](https://docs.google.com/document/d/1O6xCWxVOQKsvJMwpFPY6v_e7R7vGEFX4TJJaPu1mCMY/edit)).
 
-* **Problem-Solving:** Intellect determines a character's ability to analyze problems, identify patterns, and devise effective solutions. This is important for overcoming obstacles, solving puzzles, and strategizing in challenging situations.
-* **Deduction:** Intellect is also used for making deductions and drawing logical conclusions based on available information. This is useful for forensic investigations, uncovering hidden truths, and predicting the actions of others.
-* **Understanding Complex Information:** Intellect allows a character to comprehend and process complex information, such as technical manuals, scientific theories, computer code, or ancient texts, and contributes directly to **Perception Base (`INT + WIS`)**. This is essential for fields like science, engineering, and medicine.
+* **Problem-Solving:** Analyzing tactical or engineering problems, recognizing patterns, and formulating effective strategies.  
+* **Deduction:** Drawing logical conclusions from forensic evidence, sensor logs, and behavioral clues.  
+* **Understanding Complex Information:** Comprehending technical schematics, scientific theories, computer code, and precursor texts, while contributing directly to **Perception Base (INT \+ WIS)** ([1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit)).
 
-##### Reason (`Intellect`) Check / Save (`2d10 + 2 + [2 * INT]`)
+#### **Reason (`Intellect`) Check / Save (`2d10 + 2 + [2 * INT]`)**
 
 This check assesses a character's capacity for logical thinking, problem-solving, and comprehension of complex information. Reason checks are called for in situations where a character must analyze a problem, identify patterns, deduce solutions, or understand intricate concepts. High Intellect scores significantly enhance a character's performance in these checks:
 
-* **Puzzles and Riddles:** Characters might encounter puzzles, algorithmic locks, or riddles that require logical deduction and problem-solving skills to decipher. The complexity of the puzzle and the time pressure involved affect the Challenge Rating (`CR`) of the Reason check.
-* **Deciphering Codes and Languages:** Characters with strong Reason abilities are better at cracking codes, deciphering cryptic transmissions, and analyzing unfamiliar linguistic structures. The complexity of the code or language and the available clues determine the CR.
-* **Understanding Complex Information:** Characters might need to comprehend dense technical manuals, precursor blueprints, scientific theories, or ancient texts. The density of the information and the character's existing knowledge base affect the CR.
-* **Task Difficulty:** The Architect determines the CR for the Reason check based on the complexity of the task, considering factors like the intricacy of the puzzle, the obscurity of the code, or the density of the information.
-* **Modifiers:** Other modifiers, such as those from skills, features, processor tools, or databases, apply to the Reason check. Reason checks offer a versatile and engaging way to incorporate intellectual challenges into the game, allowing characters to showcase their problem-solving abilities and mental acuity.
-* **Example:** A character with an **Intellect score of `+4`** attempts to solve a riddle that guards a hidden precursor vault. The Architect sets the **CR for the Reason check at 20**. The character's base score for Reason checks is **+10** (`2 + [2 * 4]`). If there are no other modifiers, the character needs to roll a **10 or higher on `2d10`** to successfully solve the riddle.
+* **Puzzles and Riddles:** Solving algorithmic locks, spatial puzzles, or logic gates under time pressure.  
+* **Deciphering Codes and Linguistic Structures:** Cracking encrypted transmissions, decoding cryptic ciphers, and analyzing unfamiliar linguistic structures.  
+* **Understanding Complex Information:** Assimilating dense precursor blueprints, theoretical physics data, or arcane treatises.  
+* **Task Difficulty & Modifiers:** The Architect sets the CR based on cipher intricacy, information density, and available clues; modifiers from skills, processor cores, databases, and features apply.  
+* **Example:** A character with **Intellect \+4** attempts to solve a logic riddle guarding a hidden precursor vault (**CR 20**). Their Reason base score is **\+10** (2 \+ (2 \* 4)). With no other modifiers, they need to roll **10 or higher on 2d10** to solve the riddle.
 
-#### V. Wisdom (`WIS`) — Willpower
+### **V. Wisdom (`WIS`) — Willpower**
 
-**Wisdom** measures a character's insight, intuition, and determination. It is a crucial attribute for tasks that involve sensing deception, resisting fear, and understanding the motivations of others. A character with high Wisdom can perceive hidden truths, remain calm in the face of danger, and make sound judgments even in difficult situations, while anchoring Divine and Primal metaphysical traditions.
+**Wisdom** measures a character's insight, intuition, and inner determination. A character with high Wisdom perceives hidden motives, remains composed under fire, and anchors Divine and Primal metaphysical traditions ([4.00 METAPHYSICS](https://docs.google.com/document/d/1O6xCWxVOQKsvJMwpFPY6v_e7R7vGEFX4TJJaPu1mCMY/edit)).
 
-* **Sensing Deception:** Wisdom determines a character's ability to detect lies, inconsistencies, and hidden agendas (`Insight`). This is important for negotiations, interrogations, and social interactions where trust is a factor.
-* **Resisting Fear:** Wisdom also plays a role in a character's ability to resist fear, panic, and emotional manipulation. This is crucial for staying focused and making rational decisions in dangerous or stressful situations.
-* **Understanding Motivations:** Wisdom allows a character to understand the underlying motivations and desires of others and contributes to **Perception Base (`INT + WIS`)**. This is useful for predicting their actions, finding common ground, and navigating complex social dynamics.
+* **Sensing Deception:** Detecting lies, behavioral inconsistencies, and hidden agendas ([1.07.Social.Manipulation](https://docs.google.com/document/d/1SFFQ7RpAnRG06xeQoKpzYScmyFn2D3EWvKHDSvFCOAM/edit)).  
+* **Resisting Fear:** Resisting panic, intimidation, and emotional manipulation in harrowing encounters.  
+* **Understanding Motivations:** Reading underlying desires and group dynamics while contributing directly to **Perception Base (INT \+ WIS)** ([1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit)) (and setting **WIS \+ 5** Mortality Stability for non-corporeal entities).
 
-##### Willpower (`Wisdom`) Check / Save (`2d10 + 2 + [2 * WIS]`)
+#### **Willpower (`Wisdom`) Check / Save (`2d10 + 2 + [2 * WIS]`)**
 
 This check represents a character's mental fortitude, resilience, and strength of mind. Willpower saves are called upon when a character faces situations that test their determination, resolve, and ability to resist internal or external pressures. A high Wisdom score significantly enhances a character's performance in these checks:
 
-* **Resisting Fear:** When confronted with terrifying creatures, eldritch phenomena, dangerous situations, or overwhelming odds, characters must rely on their Willpower to overcome fear, panic, or despair. This is crucial for maintaining composure, making rational decisions, and taking effective actions in the face of danger.
-* **Overcoming Mental Manipulation:** Characters might encounter enemies or entities that attempt to control their minds, manipulate their emotions, or influence their actions through psychic powers, magic, or other means. Willpower saves determine a character's ability to resist such manipulation, maintain their autonomy, and break free from mental domination.
-* **Maintaining Focus Under Pressure:** In high-stress situations, such as tense negotiations, complex problem-solving, or channeling invocations under fire, characters must rely on their Willpower to stay focused, avoid distractions, and maintain their concentration. This is crucial for achieving success in challenging tasks or overcoming adversity.
-* **Challenge Difficulty:** The Architect sets the CR for the Willpower check based on the intensity of the challenge, considering factors like the severity of the fear, the strength of the mental manipulation, or the level of pressure involved.
-* **Modifiers:** Other modifiers, such as those from skills, features, psychic shielding, or environmental conditions, apply to the Willpower check. Willpower checks offer a versatile and engaging way to incorporate mental challenges into the game, allowing characters to showcase their inner strength, resilience, and determination.
-* **Example:** A character with a **Wisdom score of `+5`** is targeted by a psychic enemy who tries to implant a suggestion in their mind. The Architect calls for a **Willpower save** to resist the psychic attack and sets the **CR for the check at 15**. The character's base score for Willpower checks is **+12** (`2 + [2 * 5]`). If there are no other modifiers, the character needs to roll a **3 or higher on `2d10`** to successfully resist the implanted suggestion.
+* **Resisting Fear:** Maintaining composure and rational action against terrifying xenofauna, cosmic anomalies, or overwhelming odds.  
+* **Overcoming Mental Manipulation:** Resisting psionic domination, arcane compulsions, illusions, and emotional hijacking.  
+* **Maintaining Focus Under Pressure:** Sustaining concentration during high-stakes negotiations, time-critical repairs, or channeling invocations under fire.  
+* **Challenge Difficulty & Modifiers:** The Architect sets the CR based on terror intensity, psionic potency, or operational stress; modifiers from psychic shielding, features, and training apply.  
+* **Example:** A character with **Wisdom \+5** is targeted by a psychic suggestion (**CR 15**). Their Willpower base score is **\+12** (2 \+ (2 \* 5)). With no other modifiers, they need only roll **3 or higher on 2d10** (avoiding a Natural 2 fumble) to shake off the mental intrusion.
 
-#### VI. Charisma (`CHA`) — Etiquette
+### **VI. Charisma (`CHA`) — Etiquette**
 
-**Charisma** measures a character's confidence, assertiveness, and personal magnetism. It is a crucial attribute for tasks that involve persuasion, leadership, and social interaction. A character with high Charisma can influence and inspire others, negotiate effectively, and excel in roles that require social finesse, while setting their Negative Karma limit (`CHA + 1`) and governing Hereditary/Bardic metaphysics.
+**Charisma** measures a character's confidence, assertiveness, and personal magnetism. A character with high Charisma influences and inspires others, negotiates effectively, sets their **Karmic Debt Limit (CHA \+ 1\)** ([1.01.Karma](https://docs.google.com/document/d/17L3kQWg1uSY7PW81_1PbQHsH2Kq2DFm8ftDwdarUMnc/edit)), and governs Hereditary and Bardic metaphysical traditions ([4.00 METAPHYSICS](https://docs.google.com/document/d/1O6xCWxVOQKsvJMwpFPY6v_e7R7vGEFX4TJJaPu1mCMY/edit)).
 
-* **Persuasion:** Charisma determines a character's ability to convince, negotiate, and influence others (`Diplomacy`, `Bluff`, `Barter`). This is important for diplomatic missions, bartering, and social situations where getting people on your side is essential.
-* **Leadership:** Charisma is also used for inspiring and leading others (`Leadership`). A charismatic character can rally troops, boost morale, and command respect even in challenging situations.
-* **Social Interaction:** Charisma allows a character to navigate social situations with ease, making a positive impression and building rapport with others. This is useful for gathering information, making allies, and avoiding conflicts.
+* **Persuasion:** Convincing, negotiating, and influencing others through Diplomacy, Bluff, and Barter.  
+* **Leadership:** Rallying allies, bolstering squad morale, and commanding respect under pressure.  
+* **Social Interaction:** Building rapport, gathering intelligence, and navigating unfamiliar cultural protocols smoothly.
 
-##### Etiquette (`Charisma`) Check / Save (`2d10 + 2 + [2 * CHA]`)
+#### **Etiquette (`Charisma`) Check / Save (`2d10 + 2 + [2 * CHA]`)**
 
-This Attribute Check encompasses a wide range of social skills and interactions, focusing on a character's ability to navigate social situations with grace, tact, and effectiveness. It is not just about being polite; it is about understanding social cues, adapting to different cultural contexts, and achieving desired outcomes through charm, diplomacy, or presence:
+This Attribute Check encompasses a wide range of social skills and interactions, focusing on a character's ability to navigate social situations with grace, tact, and effectiveness. It is not just about being polite; it is about understanding social cues, adapting to different cultural/social contexts, and achieving desired outcomes through charm, diplomacy, persuasion, or presence:
 
-* **Bartering and Negotiating:** Whether haggling for a better price at a frontier market, negotiating a treaty between warring factions, or striking a corporate business deal, Etiquette checks determine a character's raw social poise and effectiveness in these situations. A high Charisma score and proficiency in relevant skills, such as `Diplomacy` or `Bluff`, significantly improve their chances of success.
-* **Navigating Social Gatherings:** From formal Imperial balls and diplomatic receptions to rowdy spacer taverns and back-alley syndicate meetings, Etiquette checks determine how well a character fits in, makes a positive impression, and avoids social faux pas. This is crucial for gathering information, building alliances, or avoiding unnecessary conflicts.
-* **Resolving Social Conflicts:** When disagreements or disputes arise, Etiquette checks can be used to de-escalate tensions, find common ground, and reach a peaceful resolution. This is especially important in situations where violence is not an option or where maintaining positive relationships is crucial.
-* **Task Difficulty:** The Architect sets the CR for the Etiquette check based on the complexity of the social situation, taking into account factors like the cultural context, the power dynamics involved, and the desired outcome.
-* **Modifiers:** Other modifiers, such as those from skills, features, faction reputation, or social standing, apply to the Etiquette check.
-* **Example:** A character with a **Charisma score of `+5`** attends a formal diplomatic reception where they must navigate complex social customs and expectations. The Architect calls for an **Etiquette check** to avoid committing a social faux pas that could offend important dignitaries or undermine their faction's reputation. The Architect sets the **CR for the check at 15**, considering the character's lack of experience in such high-society events. The character's base score for Etiquette checks is **+12** (`2 + [2 * 5]`). Even though the character's humble upbringing provides no cultural bonus to this check, they need only roll a **3 or higher on `2d10`** to rely on their impressive Charisma and avoid embarrassment.
-
+* **Bartering and Negotiating:** Holding poise during frontier trade haggling, diplomatic treaties, or corporate deal-making alongside skills such as Diplomacy and Bluff.  
+* **Navigating Social Gatherings:** Fitting seamlessly into Imperial court balls, diplomatic receptions, spacer cantinas, or syndicate parleys without committing a costly social faux pas.  
+* **Resolving Social Conflicts:** De-escalating volatile standoffs and establishing common ground when violence would prove disastrous.  
+* **Task Difficulty & Modifiers:** The Architect sets the CR based on cultural unfamiliarity, power dynamics, and stakes; modifiers from faction standing, attire, skills, and features apply.  
+* **Example:** A character with **Charisma \+5** attends a formal diplomatic reception (**CR 15**). Their Etiquette base score is **\+12** (2 \+ (2 \* 5)). Even though their humble upbringing provides no cultural bonus, they need only roll **3 or higher on 2d10** (avoiding a Natural 2 fumble) to carry the evening with natural poise.  
+* 

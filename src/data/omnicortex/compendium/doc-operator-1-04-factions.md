@@ -7,14 +7,14 @@ isMasterDoc: true
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 115
+order: 116
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","source-of-truth","1.04 factions","mechanics"]
-updatedAt: "2026-11-04T09:33:29.343Z"
+updatedAt: "2026-11-30T18:37:20.396Z"
 costs:
   bp: 0
   credits: 0
@@ -37,788 +37,388 @@ sockets:
   allocated: []
 ---
 
-# 1.04. FACTIONS & GALACTIC POLITIES
+# **1.04 FACTIONS — MASTER FACTIONS & GALACTIC POLITIES COMPENDIUM HUB**
 
-* **Focus Statement:** The master player-facing and Architect reference for all 9 Major Galactic Powers, 5 Aeld Providence Schisms, 2 Impyrium Eras, and 25 Minor/Archetypal Factions in **Tangent SF RP**, governing 20-SP Faction Skill Packages, Recommended Features (`-1 CP` discount), EUFT Wealth Score modifiers (`+0` to `+6 WS`), and 11-Faction CRISP Visual Semiotics.
+## **Overview & Mechanical Authority Block**
 
-## Overview & Mechanical Authority Block
+* **Queue ID & Roster Classification:** Q-117 — \[CHAPTER HUB — CLEAN EDITION\] (Master Player & Architect Governance Hub for All 43 Chapter 1.04 Documents — Hub Q-117 plus 17 Primary & Subfaction Modules in [operator/factions/](https://drive.google.com/drive/folders/1a6OHZyOUZAvCZfpcZTrN_5eXYOYvQhYo) \[8 Major Galactic Powers including 2 Special Species Factions, 6 Aeld Providence Modules, and 3 Impyrium Subfaction Modules: Impyrium.Ascendancy, Impyrium.Dominion, and Impyrium.Radiant\] and 25 Secondary Faction Modules Q-135–Q-159 sorted in [operator/factions/secondary/](https://drive.google.com/drive/folders/1BB9GdihzlSpYexL8NXP01HtxIOBiWVfL) within the 308 Active Compendium Documents)  
+* **Compendium Path:**`TANGENT_RP_CONSOLIDATED_COMPENDIUM/operator/1.04 FACTIONS`  
+* **Primary Authorities Integrated:**  
+  * **Pinned Formula & Creation Authorities:**[00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit), [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit), [1.02 ARCHETYPES](https://docs.google.com/document/d/1iBQfvuKzAmL7JBWbYlK6MgLV8a41R9nJnTornzRSvAI/edit), [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit), [1.05 ORIGINS](https://docs.google.com/document/d/1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY/edit), [1.06 OCCUPATIONS](https://docs.google.com/document/d/1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4/edit), [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit), [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit), [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit), and [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit)  
+  * **Codex & Modular Schema Authorities:**[99\. MODULAR FACTION MATRIX](https://docs.google.com/document/d/1qdnXYUi3xVykIZg-3iwjol5GECCyMqdX5sNUAmwqglY/edit), [Faction Template](https://docs.google.com/document/d/1zS3KIu0cYfsKIyziq2ijiua5sw3Dl0qDJCXbD0foAj4/edit), [\-- Unified Faction Master Format](https://docs.google.com/document/d/15QTIG8V4Mr7t4xq9jOGZ3cUCrZPQ7OvfLe_jLM_KWf0/edit), [1.04. MINOR FACTIONS](https://docs.google.com/document/d/1jcn_ct00P3zdOmiChpHrdxmIcU7yl5xwtXhgBLU2XFk/edit), and [1.04 FACTIONS (Codex)](https://docs.google.com/document/d/1GkmMTDbmLRWbu4VTWRR56OQB-EyHWnxnUogJdEqRT2E/edit)  
+  * **Centralized Errata & Queue Governance:**[00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit) and [00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit)  
+* **Focus Statement:** The master player-facing and Architect reference for 8 Major Galactic Powers, 6 Aeld Providence Modules (1 Macro-Polity Overview and 5 Factional Schisms), 3 Impyrium Subfactions (Ascendancy, Dominion, and Radiant), and 25 Secondary Factions in **Tangent SF RP**, governing Dual-Mode 20-SP Faction Skill Packages (0 CP), Symmetrical Free Faction Traits (2 at 0 CP), Curated Recommended Features (-1 CP discount to 2 CP, minimum 1 CP floor), Narrative Faction Tech/Meta Baselines and Choice-Bank Calibration, Economic Unified Field Theory (EUFT) Wealth Score modifiers (+0 to \+6 WS), Modular Faction Construction Protocols, and Three-Mode 11-Faction CRISP / HI-FI CHROMA (8k) / HI-FI INK / HI-FI SKETCH Visual Semiotics.  
+* **Canonical Mechanical Authority (Volume I: The Operator's Manual):**  
+  * **Core Resolution & Combat Ties (LAW-06):**`2d10 + Skill Rank + Attribute Modifier + Situational Modifiers vs. Challenge Rating (CR)`. Unopposed checks meet-or-beat static CR (CR 15 professional baseline); **in opposed combat rolls, the Defender Wins All Ties** (the attacker must strictly exceed the target's Defense). Perception Base (`INT + WIS`) governs all uses of `Alertness`, `Attune`, `Insight`, and `Knowledge (Technology)` (LAW-17), and medical trauma care uses `Knowledge (Medicine)` (LAW-21).  
+  * **Advantage & Disadvantage:** Roll `+1d10` per stack of Advantage (keep the highest 2 dice) or Disadvantage (keep the lowest 2 dice). Opposing stacks cancel 1-for-1.  
+  * **Critical Hit & Fumble Math (LAW-06):** Critical Hit (`Natural 20` / double-10s on `2d10`, or expanded threat `19, 18`) equals `Rolled Dice + 10` (`20 -> 30`, `19 -> 29`, `18 -> 28`) \+ `2x Base Weapon Damage Dice` \+ `Static Modifiers` \+ `Weapon/Elemental Critical Effect & Hit Location Impediment` (with **no Vitality-to-Health bypass** — lethal weapon attacks already strike Health directly, whereas non-lethal stun/subdual criticals strike Vitality). Fumble (`Natural 2` / double-1s on `2d10`, or expanded fumble `3, 4`) **replaces the rolled dice with a flat `-10`** (`Base Score - 10`) \+ `Situational Complication`.  
+  * **Character Point (CP), Award Point (AP) & Power Tier Economy (LAW-02, LAW-05, LAW-24):**`150 CP` starting Operator budget (`Tier 5 Professional` on the unified **21-Tier \[Tiers 0–20\] Power Scale**, where `Tier 9 = Vanguard` at `250 CP`) divided into an **80-CP Archetype Chassis** and a **70-CP Customization Budget** (or `150 CP` Free-Build), with universal straight pricing (`+5 CP` per `+1` Attribute, `-5 CP` per `-1` Attribute Penalty, `1 CP` per `1` Base Skill Rank up to the **Rank 11 Character Creation Cap**, and `1 CP` per `1` Specialization Rank at Base Rank `6+`). Post-creation progression uses **Award Points (`AP`, `1 AP = 1 CP`)** exclusively (`-5 AP Debt` on revivification); Force-Field / Omnishield pools use **Matrix Points (`MP`)**, and armor-piercing is always written **Weapon Penetration** or **Penetration**. Metaphysical Invocations and Discipline amplifications spend **Essence only (`0 KP` Karma spent on Metaphysics, LAW-20)**.  
+  * **Symmetrical 3-Pillar Sociological Backgrounds at 0 CP (LAW-04 & RIP-004):** Every Operator receives **60 Background Skill Ranks at 0 CP** across **Faction (20 SP) \+ Origin (20 SP) \+ Occupation (20 SP)**, alongside **6 Free Background Traits at 0 CP** (**2 Faction Traits \+ 2 Origin Traits \+ 2 Occupation Traits**; additional Background Traits cost **1 CP each**) and access to **Curated Recommended Features** (`-1 CP` discount: `2 CP` instead of `3 CP`, stacking across Species, Faction, Origin, and Occupation affinities down to a **1 CP minimum floor**). Child Faction modules whose 2 Free Faction Trait options remain unpopulated mark the slot `[FRAMEWORK SLOT ESTABLISHED — PENDING AUTHOR POPULATION]`.  
+  * **Personal TL 3 / ML 3 Operator Baseline, Upgrade Suggestions & Cap-Exempt Choice Bank (LAW-11, LAW-15, LAW-32, LAW-34):** All playable Operator personas default to **personal Tech Level 3 (TL 3 — Space Age) and Metafocus Level 3 (ML 3 — Standard Resonance Integration) at 0 CP** (Starting Metaphysical Discipline Focus Cap \= `2 x Personal ML` \= `Rank 6` at `ML 3`, `Attune` exempt up to `Rank 11`). Listed Faction `TL 1–5 / ML 0–5` ratings serve strictly as **narrative sociological baselines at 0 CP** (carrying zero automatic `+/-10 CP` cost or refund). Selecting a `TL 4–5` or `ML 4–5` Faction triggers an explicit **Upgrade Suggestion** recommending *High Tech* (`+10 CP` per `+1 TL` up to `TL 5`) and/or *High Meta* (`+10 CP` per `+1 ML` up to `ML 5`) for personal parity, while voluntary personal downgrades below `TL 3 / ML 3` down to `TL 0 / ML 0` via *Technologically Impaired (Low Tech)* or *Metaphysically Impaired (Low Meta)* in [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit) (`+10 CP` refunded per `-1` step: `-1 = +10 CP`, `-2 = +20 CP`, `-3 = +30 CP`) belong to the **Species & Faction TL / ML Choice Bank** and are **100% exempt from the `+10 CP` Personal Hindrance Limit** (leaving up to `+10 CP` intact for personal Hindrances alongside innate Species Stigmas and Non-Attributes).  
+  * **EUFT Wealth, Mandatory Hardware Valuation & Cross-Domain Armor Stacking (LAW-03, LAW-08, LAW-13, LAW-15):**`Starting WS = Base Occupation WS + Origin WS + Faction WS Mod + Practiced Vocation Stage Bonus (+1 WS per 5-Rank Stage across Stages 1–6)`. `Value (Credits / Cr) = 10 * 4^(Base_5_CR / 5) * Linear Micro-Modifier` (`+1 = x1.30`, `+2 = x1.75`, `+3 = x2.30`, `+4 = x3.00`, `-1 CR Flaw = x0.75`; Small personal gear `-1 CR [x0.75]` cost-only per LAW-32; Tiny personal gear `-2 CR [x0.50]` cost-only per RIP-070). Every civilian or invasive implant, bio-graft, relic, or vehicle/mecha carries a **mandatory EUFT `Cr / WS` hardware cost** (LAW-13). Same-domain worn garments apply only the single highest garment DR; across distinct domains (*Biological/Natural*, *Cybernetic/Subdermal*, *Metaphysical*, and *Wearable/Exosuit*), **Cross-Domain Diminishing Returns Armor Stacking** applies `Effective Stacked DR = Highest_Domain_DR + sum(ceil(Additional_Domain_DR / 5))`, followed by Stamina Modifier **Base Toughness** down to a **0 damage floor**.  
+  * **Standardized Faction Wealth & Lore Anchors:**[1.04.AeldProvidence.KovianTribunal](https://docs.google.com/document/d/18b5CFifd_C68EcLBAUXFd0mvaXM8NA-XjVB6UzLR7Xs/edit) (Nocturne Aeld) is standardized at **\+3 WS** (`TL 3 / ML 4`, omitting personal name 'Vex' from `Grand Arbiter` leadership per RIP-014), [1.04.Impyrium.Radiant](https://docs.google.com/document/d/1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M/edit) includes the canonical **Psycholith** psycho-reactive Aetherite-ceramic mineral codex (**\+5 WS**, `TL 4+ / ML 4`) and houses **the ONLY remaining living** [Impyrium Regi](https://docs.google.com/document/d/1SP9SgAfdNpH9m6cFciaMMcskUayfzrcwFtoKyWXTFv4/edit) **(37 CP)** aboard Red Prince Sepet Tytain's *Crimson Star* Grand Fleet, while their remnant Radiant-engineered secondary caste — the [Impyrium Psions](https://docs.google.com/document/d/1yFOVpEJWxmOQY6iXmc1Nqr0Fehju0aKH8I6a6NIVKXk/edit) (25 CP) — serve aboard the Grand Fleet, are **prominent** in the breakaway [1.04.Impyrium.Ascendancy](https://docs.google.com/document/d/1EZJc2ItPdlWMY5tXK9gY1-7aSuvArVYqCPhIBgNU26U/edit) (Q-118 — upper echelon, administrators, advisors, and officers), and survive **rarely** in [1.04.Impyrium.Dominion](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit) (Q-133 — regime monitors and enforcers) (LAW-40 & RIP-077).  
+  * **Vitality, Health & Structure Pools (LAW-09, LAW-10, LAW-12, LAW-18, LAW-23):** Biological characters start with **Base 30 Vitality** (Non-Lethal/Buildup, rapid recovery `10 + STA` \[min `5`\] per Light Rest / `100%` Full Rest) and **Base 30 Health** (Direct Lethal Trauma, slow recovery `0` Light Rest / `5 + STA` \[min `1`\] Full Rest, `2x` under `CR 15 Knowledge (Medicine)` Long-Term Care; `50% Vitality / 50% Health` automatic Concussive split; Mortality State at `0 Health` with `STA + 5` Stability); Synthetic/Construct characters combine both into **Base 60 Structure Points (SP)** (`100%` Concussive to SP, `0 SP` natural rest recovery, physical SP restored via `Vocation (Engineer)` Rank `6+` and comparable `TL/ML` tools vs. `Repair CR = 15 + Area Structure Damage`). Personal pools scale strictly at **\+5 points per 1 CP** up to the **60 Vitality / 60 Health / 120 SP** creation cap (**NEVER** scaled by Stamina). Vehicle and Mecha Structure Points (`SP`) in faction appendices are **pre-calculated** (`UDU 10:1`: `10 Nodes = 1 Socket`, `10 Sockets = 1 Mount`, `10 Mounts = 1 Module`); apply active Scale Multipliers strictly to weapon damage, movement speed, area of effect, and range.
 
-Every rule, background package, and sociological profile in **Volume I: The Operator's Manual** adheres to these canonical mechanical laws (`/game_rules/operator/` authority):
-
-* **Core Resolution Roll:** `2d10 + Skill Rank + Attribute Modifier + Situational Modifiers vs. Challenge Rating (CR)`.
-* **Advantage & Disadvantage:** Roll `+1d10` per stack of Advantage (keep the highest 2 dice) or Disadvantage (keep the lowest 2 dice). Opposing stacks cancel 1-for-1.
-* **Critical Hit & Fumble Math:** Critical Hit (`Natural 20` / double-10s on `2d10`) equals `Rolled Dice + 10` (`20 -> 30`) + `2x Base Weapon Damage Dice` + `Weapon/Elemental Critical Effect`. Fumble (`Natural 2` / double-1s on `2d10`) equals `-10 to Attack/Check Score` + `Situational Complication`.
-* **Character Point (CP) Economy:** `150 CP` starting Operator budget divided into an **80-CP Archetype Chassis** and a **70-CP Customization Budget**.
-* **Background Allocations (0 CP Baseline):** `60 Background Skill Ranks` allocated at `0 CP` across **Faction (`20 SP`) + Origin (`20 SP`) + Occupation (`20 SP`)**, alongside **4 Recommended Features** (`-1 CP` discount: `2 CP` instead of `3 CP`, minimum `1 CP`) and **4 Background Traits** at `0 CP` (`2 Origin Traits` + `2 Occupation Traits`; **Extra Traits cost `1 CP` each**).
-* **Standardized Faction Wealth & Lore Anchors:** The **Kovian Tribunal (Nocturne Aeld)** is standardized at **`+3 WS`** (`TL 3 / ML 4`), and the **Radiant Impyrium** includes the canonical **Psycholith** psycho-reactive Aetherite-ceramic mineral codex (`+5 WS`, `TL 4+ / ML 4`).
-* **Vitality, Health & Structure Pools (Zero Stamina Scaling):** Biological characters start with Base `30 Vitality` and Base `30 Health`; Synthetic/Construct characters combine both into Base `60 Structure Points (SP)`. Pools scale strictly at `+5 points per 1 CP` spent (Suggested Max: `60` each / `120 SP`; **NEVER** scaled by Stamina). Stamina Modifier subtracts point-for-point from incoming damage as **Base Toughness** after Armor DR.
-* **Personal Hindrance Cap:** Maximum `+10 CP` gained from personal Hindrances during creation; Species-level disadvantages and cultural Stigmas are exempt.
-
-## Part I — Alignment & Summary Matrix Table
+## **Part I — Alignment & Summary Matrix Table**
 
 | Section / Entry | Canonical Reference | Mechanical Allocation / Parameters | Operational & Narrative Scope |
-| :--- | :--- | :--- | :--- |
-| **I. Mechanical Benefits & EUFT Wealth Table** | `operator/1.04 FACTIONS.md (Sec. I)` | 20 SP (0 CP) + Recommended Features (-1 CP) + WS Mod (+0 to +6 WS) | Establishes Faction skill allocations, feature discounts, and starting Wealth Score modifiers. |
-| **II. Factions Directory Index (42 Files)** | `operator/factions/1.04.*.md` | 9 Major + 6 Aeld Providence + 2 Impyrium + 25 Archetypal Factions | Complete directory routing across all 42 playable galactic polities and minor archetypes. |
-| **III. Consolidated Major & Schism Reference** | `operator/1.04 FACTIONS.md (Sec. III)` | TL 1–5 / ML 1–5 | +0 to +6 WS | 20 SP Packages | Sociological, strategic, mechanical, and CRISP visual profiles for all Major, Aeld, and Impyrium powers. |
-| **IV. Consolidated Minor & Archetypal Matrix** | `operator/1.04 FACTIONS.md (Sec. IV)` | Archetypes 01–25 | TL 2–5 / ML 0–4 | +0 to +4 WS | Complete 25-row matrix of 20-Point Skill Packages, Recommended Features, and CRISP Visual Semiotics. |
-| **V. Unified Faction Master Format & Aesthetic Key** | `operator/1.04 FACTIONS.md (Sec. V)` | Sections I–VII Schema + HI-FI CHROMA Templates A–F + 11-Faction Key | Master structural specification and rendering token library for faction visualization. |
-
-## Part II — Complete Unabridged Profiles & Rules Entries
-
-# 1.04 FACTIONS & GALACTIC POLITIES
-
-Factions in Tangent represent the galactic superpowers, sovereign enclaves, corporate syndicates, and ideological orders that characters align with. These factions provide a sense of belonging, shared goals, geopolitical backing, and access to specialized resources, training, and equipment across the galaxy.
-
-## I. Mechanical Benefits of Faction Allegiance
-
-* **Faction Skill Package (20 Skill Points):** Every character receives **20 Skill Points (SP)** to allocate across the skills listed in their chosen Faction's training package at **0 CP** (part of the 60-Rank Background Allocation across Faction + Origin + Occupation).
-* **Recommended Features (-1 CP Discount):** Players may purchase **Recommended Features** from their Faction's curated list at a **1 CP discount** (`2 CP` instead of `3 CP`, minimum `1 CP`).
-* **Sociological Standing:** Establishes pre-existing diplomatic recognition, citizenship, legal status, and faction equipment access.
-* **Faction Wealth Score Modifier (WS Mod):** Directly modifies the character's starting Wealth Score (WS) under the Tangent Economic Unified Field Theory (`02 ECONOMY AND WEALTH.md`):
-
-| Faction / Polity | Starting WS Modifier | Tech / Meta Level | Economic & Infrastructure Basis |
-| :--- | :---: | :---: | :--- |
-| **The Mekan Collective** | **+6 WS** | TL 5 / ML 5 | Automated post-scarcity industrial and picotech/polymatter fabrication networks. |
-| **Radiant Impyrium (Historical)** | **+5 WS** | TL 4+ / ML 4 | Golden-Age post-scarcity solar resonance and stellar infrastructure. |
-| **Syndicate (IPS)** | **+4 WS** | TL 4 / ML 2 | Interstellar corporate banking, MESH commerce, and black-market liquidity. |
-| **The Ascendancy** | **+4 WS** | TL 4 / ML 4 | Psionic technocracy, high-tech research grants, and sovereign planetary wealth. |
-| **Alterian Enclave (Aeld)** | **+3 WS** | TL 3 / ML 4 | High-tech arcane trade networks and ancient Enclave treasuries. |
-| **Silvermoon Vanguard (Aeld)** | **+3 WS** | TL 3 / ML 4 | Classified deep-cover intelligence caches and Enclave shadow stipends. |
-| **Draconian Order (Aeld)** | **+3 WS** | TL 3 / ML 4 | Ancient vault-warden armories and deep-crust citadel reserves. |
-| **Kovian Tribunal (Nocturne Aeld)** | **+3 WS** | TL 3 / ML 4 | Magocratic oligarchy vaults and Umbra Sector void-fortress stockpiles. |
-| **The Entari Combine** | **+3 WS** | TL 4 / ML 3 | Heirloom warrior estates, diplomatic charters, and deep-core banking reserves. |
-| **Impyrium Dominion** | **+3 WS** | TL 3 / ML 3 | Centuries of aristocratic tribute, state monopolies, and military logistics. |
-| **The Dracon Dynasty** | **+2 WS** | TL 3 / ML 3 | Feudal mercantilism, noble house stipends, and dynastic stability. |
-| **Auluran Clans** | **+2 WS** | TL 4 / ML 4 | Biological cultivation monopolies and living-technology exports. |
-| **Kitin Collective (Star Hive)** | **+2 WS** | TL 4 / ML 4 | Biomorphic hive-spire allocation and Genomatrix resource synthesis. |
-| **Coalition of Independent Worlds** | **+0 WS** | TL 3 / ML 1 | Decentralized frontier republic; balanced independent commoner baseline. |
-| **Outworlds / Independent** | **+0 WS** | TL 2–3 / ML 2 | Frontier self-reliance and salvage economy without institutional backing. |
-| **Vajar Tribes (Wilder Aeld)** | **+0 WS** | TL 1 / ML 4 | Primal anti-industrial subsistence and apex biological self-reliance. |
-| **Minor / Archetypal Factions (01–25)** | **+0 to +4 WS** | TL 2–5 / ML 0–4 | Set according to organizational scale (`1.04.Archetypal.*.md`). |
-
-## II. FACTIONS DIRECTORY INDEX
-
-### A. Major Galactic Powers (9 Core Superpowers)
-* [1.04.Major.DraconDynasty (The Dracon Dynasty)](./factions/1.04.Major.DraconDynasty.md) — Neo-Feudal Interstellar Monarchy (`TL 3 / ML 3 | +2 WS`).
-* [1.04.Major.Syndicate (Incorporated Planetary Syndication)](./factions/1.04.Major.Syndicate.md) — Hyper-Capitalist Megacorporate Directorate (`TL 4 / ML 2 | +4 WS`).
-* [1.04.Major.EntariCombine (The Entari Combine)](./factions/1.04.Major.EntariCombine.md) — Mercantile & Diplomatic Sanctuary Federation (`TL 4 / ML 3 | +3 WS`).
-* [1.04.Major.Coalition (Coalition of Independent Worlds)](./factions/1.04.Major.Coalition.md) — Decentralized Frontier Republic & Militia Alliance (`TL 3 / ML 1 | +0 WS`).
-* [1.04.Major.Outworlds (The Outworlds)](./factions/1.04.Major.Outworlds.md) — Lawless Fringe Confederacies, Free Traders & Pirate Havens (`TL 2–3 / ML 2 | +0 WS`).
-* [1.04.Major.Ascendancy (The Ascendancy)](./factions/1.04.Major.Ascendancy.md) — Enlightened Psionic Technocracy (`TL 4 / ML 4 | +4 WS`).
-* [1.04.Major.MekanCollective (The Mekan Collective)](./factions/1.04.Major.MekanCollective.md) — Post-Scarcity Synthetic Consensus (`TL 5 / ML 5 | +6 WS`).
-* [1.04.Major.AuluranClans (Auluran Clans)](./factions/1.04.Major.AuluranClans.md) — Biomorphic Verdant Caste Confederacy (`TL 4 / ML 4 | +2 WS`).
-* [1.04.Major.KitinCollective (Kitin Collective — The Star Hive)](./factions/1.04.Major.KitinCollective.md) — Monogenetic Psionic Biomorphic Hive Sovereignty (`TL 4 / ML 4 | +2 WS`).
-
-### B. Aeld Providence (The Factional Schisms)
-* [1.04.AeldProvidence (Overview of the Five Schisms)](./factions/1.04.AeldProvidence.md)
-* [1.04.AeldProvidence.AlterianEnclave (Celestine)](./factions/1.04.AeldProvidence.AlterianEnclave.md) — Galactic Diplomats & Magi-Tech Architects (`TL 3 / ML 4 | +3 WS`).
-* [1.04.AeldProvidence.SilvermoonVanguard (Doppelgangers)](./factions/1.04.AeldProvidence.SilvermoonVanguard.md) — Shadowed Inquisition & Secrecy Network (`TL 3 / ML 4 | +3 WS`).
-* [1.04.AeldProvidence.DraconianOrder (Draconian Order)](./factions/1.04.AeldProvidence.DraconianOrder.md) — Arcane Custodians & Martial Vault Wardens (`TL 3 / ML 4 | +3 WS`).
-* [1.04.AeldProvidence.KovianTribunal (Nocturne)](./factions/1.04.AeldProvidence.KovianTribunal.md) — Militant Isolationists & Magocratic Oligarchy (`TL 3 / ML 4 | +3 WS`).
-* [1.04.AeldProvidence.VajarTribes (Wilder)](./factions/1.04.AeldProvidence.VajarTribes.md) — Primal Rejectors of Technological Civilization (`TL 1 / ML 4 | +0 WS`).
-
-### C. The Impyrium (Current & Historical)
-* [1.04.Impyrium.Dominion (Impyrium Dominion — The Shadow of the Sun)](./factions/1.04.Impyrium.Dominion.md) — Decaying Neo-Classical Hegemony (`TL 3 / ML 3 | +3 WS`).
-* [1.04.Impyrium.Radiant (Radiant Impyrium — The Enlightened Age)](./factions/1.04.Impyrium.Radiant.md) — Golden-Age Solar Resonance Empire (`TL 4+ / ML 4 | +5 WS`).
-
-### D. Minor & Archetypal Factions (01 – 25)
-* [01. 1.04.Archetypal.Alien (Alien Enclave)](./factions/1.04.Archetypal.Alien.md) (`TL 3 / ML 3 | +1 WS`)
-* [02. 1.04.Archetypal.ArtificialLife (Artificial Life)](./factions/1.04.Archetypal.ArtificialLife.md) (`TL 4 / ML 0 | +3 WS`)
-* [03. 1.04.Archetypal.Corporate (Corporate Syndicate)](./factions/1.04.Archetypal.Corporate.md) (`TL 4 / ML 1 | +3 WS`)
-* [04. 1.04.Archetypal.Criminal (Criminal Cartel)](./factions/1.04.Archetypal.Criminal.md) (`TL 3 / ML 1 | +2 WS`)
-* [05. 1.04.Archetypal.CosmicJustice (Cosmic Justice Order)](./factions/1.04.Archetypal.CosmicJustice.md) (`TL 4 / ML 4 | +2 WS`)
-* [06. 1.04.Archetypal.CosmicHorror (Cosmic Horror Cult)](./factions/1.04.Archetypal.CosmicHorror.md) (`TL 3 / ML 4 | +1 WS`)
-* [07. 1.04.Archetypal.Environmental (Environmental Wardens)](./factions/1.04.Archetypal.Environmental.md) (`TL 3 / ML 3 | +1 WS`)
-* [08. 1.04.Archetypal.GeneticEngineering (Genetic Engineering Lab)](./factions/1.04.Archetypal.GeneticEngineering.md) (`TL 4 / ML 2 | +3 WS`)
-* [09. 1.04.Archetypal.HiveMind (Hive Mind Collective)](./factions/1.04.Archetypal.HiveMind.md) (`TL 3 / ML 4 | +2 WS`)
-* [10. 1.04.Archetypal.InterstellarDiplomats (Interstellar Diplomats)](./factions/1.04.Archetypal.InterstellarDiplomats.md) (`TL 4 / ML 2 | +3 WS`)
-* [11. 1.04.Archetypal.Mercenary (Mercenary Company)](./factions/1.04.Archetypal.Mercenary.md) (`TL 3 / ML 1 | +2 WS`)
-* [12. 1.04.Archetypal.Military (Military Armada)](./factions/1.04.Archetypal.Military.md) (`TL 3 / ML 1 | +2 WS` — Skill Package: Combat: Any +5, Knowledge: Tactics +5, Vocation: Soldier +4, Athletics +3, Intimidate +3)
-* [13. 1.04.Archetypal.Mutant (Mutant Underground)](./factions/1.04.Archetypal.Mutant.md) (`TL 2 / ML 3 | +0 WS`)
-* [14. 1.04.Archetypal.Planetary (Planetary Defense)](./factions/1.04.Archetypal.Planetary.md) (`TL 3 / ML 1 | +1 WS`)
-* [15. 1.04.Archetypal.Political (Political Movement)](./factions/1.04.Archetypal.Political.md) (`TL 3 / ML 1 | +2 WS`)
-* [16. 1.04.Archetypal.PostApocalyptic (Post-Apocalyptic Clan)](./factions/1.04.Archetypal.PostApocalyptic.md) (`TL 2 / ML 1 | +0 WS`)
-* [17. 1.04.Archetypal.Rebel (Rebel Insurgency)](./factions/1.04.Archetypal.Rebel.md) (`TL 3 / ML 1 | +0 WS`)
-* [18. 1.04.Archetypal.ReligiousCult (Religious Cult)](./factions/1.04.Archetypal.ReligiousCult.md) (`TL 2 / ML 3 | +1 WS`)
-* [19. 1.04.Archetypal.SentientIntelligence (Sentient Intelligence)](./factions/1.04.Archetypal.SentientIntelligence.md) (`TL 5 / ML 3 | +4 WS`)
-* [20. 1.04.Archetypal.SpaceExploration (Space Exploration Corps)](./factions/1.04.Archetypal.SpaceExploration.md) (`TL 4 / ML 2 | +2 WS`)
-* [21. 1.04.Archetypal.SpacePirate (Space Pirate Fleet)](./factions/1.04.Archetypal.SpacePirate.md) (`TL 3 / ML 1 | +1 WS`)
-* [22. 1.04.Archetypal.SpaceReligion (Space Religion — Luminism)](./factions/1.04.Archetypal.SpaceReligion.md) (`TL 3 / ML 4 | +2 WS`)
-* [23. 1.04.Archetypal.SpaceTourism (Space Tourism Guild)](./factions/1.04.Archetypal.SpaceTourism.md) (`TL 4 / ML 2 | +3 WS`)
-* [24. 1.04.Archetypal.Supernatural (Supernatural Cabal)](./factions/1.04.Archetypal.Supernatural.md) (`TL 3 / ML 4 | +2 WS`)
-* [25. 1.04.Archetypal.Technological (Technological Guild)](./factions/1.04.Archetypal.Technological.md) (`TL 4 / ML 1 | +3 WS`)
-
-## III. CONSOLIDATED MAJOR & SCHISM FACTIONS REFERENCE
-
-1.04.01 MAJOR GALACTIC POWERS, AELD SCHISMS & THE IMPYRIUM
-This file contains the complete sociological, strategic, mechanical, and CRISP visual profiles for all 9 Major Galactic Powers, the 5 Aeld Providence Schisms, and The Impyrium (Dominion & Radiant) (1.04 FACTIONS.md).
-
-* Mechanical Baseline: Every Faction grants a 20-Point Faction Skill Package (0 CP), curates 10 Recommended Features (-1 CP discount, minimum 1 CP), and applies its EUFT Starting Wealth Score Modifier (WS Mod).
-
-I. THE NINE MAJOR GALACTIC POWERS
-1. THE DRACON DYNASTY (1.04.Major.DraconDynasty.md)
-* Archetype: Neo-Feudal Interstellar Monarchy | Capital: Draconis (A:8:4:7:9:5:5:3:3)
-* Tech / Meta Level: TL 3 / ML 3 | Starting Wealth Modifier: +2 WS
-* Overview & Doctrine: Founded seventeen centuries ago by the Six Great Dragon Progenitors, the Dynasty blends chivalric feudalism with interstellar warfare. Noble Dragon-Blooded houses rule fortified planetary fiefdoms, fielding heavy Dragoon lancers and scale-sorcerers.
-* Prominent Species: Humans (Base & Draconic), Draconian Aeld, True Dragons, Dwerg.
-* Faction Skill Package (20 SP): Melee, Defense, Intimidate, Leadership, Diplomacy, Knowledge (History, Nobility, Tactics), Attune, Discipline (Energy), Vocation (Armorer, Weaponsmith).
-* Recommended Features (-1 CP Discount): Awakened (Hereditary/Arcane), Benefit (Status — Dynasty Nobility), Combat Expertise, Dragonkin Features, Empowered Strike, Great Fortitude, Honorable, Iron Will, Potent Might, Weapon Specialization.
-* CRISP Visual Semiotics: Fluted black-iron and crimson scale-mail plate, heraldic dragon banners, plasma-forged greatswords, and Gothic void-cathedrals lit by open braziers.
-
-2. INCORPORATED PLANETARY SYNDICATION — THE SYNDICATE (1.04.Major.Syndicate.md)
-* Archetype: Hyper-Capitalist Megacorporate Directorate | Capital: Premius (A:8:5:6:10:1:7:4:2)
-* Tech / Meta Level: TL 4 / ML 2 | Starting Wealth Modifier: +4 WS
-* Overview & Doctrine: The galaxy's premier economic superpower. In the Syndicate, citizenship is a subscription tier, law is corporate contract enforcement, and armies of Drop-Marines, Deckers, and Liquidators protect quarterly margins across the MESH.
-* Prominent Species: Humans (Premian, Base, Cyberform, Gen-E), Androids, Manelli Envoys.
-* Faction Skill Package (20 SP): Computers, Bluff, Diplomacy, Barter, Insight, Streetwise, Ballistic, Energy, Knowledge (Business, Technology, Trade), Vocation (Administrator, Broker, Engineer).
-* Recommended Features (-1 CP Discount): Augmented, Heavy Augmentations, Benefit (Wealth), Benefit (Clearance), Coding Master, Computer Specialist, Connected, Contacts, Deceitful, Gearhead.
-* CRISP Visual Semiotics: Sleek white-and-chrome arcology spires (surrounded by preserved Premian forests), faceless gold-visored Drop-Marine armor, cyan AR HUD overlays, and tailored nanofiber suits.
-
-3. THE ENTARI COMBINE (1.04.Major.EntariCombine.md)
-* Archetype: Mercantile & Diplomatic Sanctuary Federation | Capital: Entari Prime (A:7:4:7:9:4:3:4:3)
-* Tech / Meta Level: TL 4 / ML 3 | Starting Wealth Modifier: +3 WS
-* Overview & Doctrine: Renowned as the galaxy's neutral mediators, luxury financiers, and cultural arbiters, backed by an elite high-tech Navy and honor-bound warrior estates.
-* Prominent Species: Humans, Alterians, Kheen, Sefalin, All Diplomatic Envoys.
-* Faction Skill Package (20 SP): Diplomacy, Insight, Barter, Expression (Any), Piloting, Energy, Defense, Knowledge (Culture, Language, Law, Trade), Vocation (Ambassador, Courtesan, Culinarian).
-* Recommended Features (-1 CP Discount): Attractive, Benefit (Immunity), Benefit (Wealth), Charming, Educated, Golden Smile, Influence, Linguist, Silver Tongue, Trustworthy.
-* CRISP Visual Semiotics: Eco-luxury white-and-emerald garden towers, silk-lined ballistic coats, polished silver naval hulls, and warm holographic salons.
-
-4. COALITION OF INDEPENDENT WORLDS (1.04.Major.Coalition.md)
-* Archetype: Decentralized Frontier Republic & Militia Alliance | Capital: Copia (A:7:4:7:9:4:4:3:1)
-* Tech / Meta Level: TL 3 / ML 1 | Starting Wealth Modifier: +0 WS
-* Overview & Doctrine: A rugged alliance of over forty frontier systems centered on the Copia Sector, united in mutual defense against Impyrium reclamation and Syndicate hostile takeovers.
-* Prominent Species: Humans (Base, Dwerg, Brae), Auluran Exiles, Independent Xenos.
-* Faction Skill Package (20 SP): Athletics, Piloting, Alertness, Stealth, Ballistic, Heavy Weapons, Knowledge (Survival, Tactics, Technology), Vocation (Farmer, Laborer, Mechanic, Soldier).
-* Recommended Features (-1 CP Discount): Burst Attack, Diehard, Endurance, Gearhead, Grit, Improved Initiative, Jack-of-All-Trades,Medic, Self-Sufficient, Tough.
-* CRISP Visual Semiotics: Olive-drab and hazard-yellow modular plasteel armor, reliable kinetic mag-rifles, utilitarian dropships, and industrial agri-domes.
-
-5. THE OUTWORLDS (1.04.Major.Outworlds.md)
-* Archetype: Lawless Fringe Confederacies, Free Traders & Pirate Havens | Hub: The Scrapyard (C:0:0:0:6:0:1:3:2)
-* Tech / Meta Level: TL 2–3 / ML 2 | Starting Wealth Modifier: +0 WS
-* Overview & Doctrine: Beyond the border beacons of the major powers lie the Outworlds—asteroid drift-cities, desert mining towns, and scavenger flotillas where survival depends on grit, custom-rigged hardware, and a fast ship.
-* Prominent Species: All Species (Humans, Orll, Scrap Androids, Needle-Rats, Exiles).
-* Faction Skill Package (20 SP): Piloting, Stealth, Streetwise, Bluff, Barter, Intimidate, Ballistic, Melee, Knowledge (Navigation, Survival, Technology), Vocation (Mechanic, Salvager, Weaponsmith).
-* Recommended Features (-1 CP Discount): Ambidextrous, Black Market Connections,Blind-Fight,Charmed, Danger Sense, Dodge, Gifted Pilot, Quick-Draw, Scavenger, Weapon Improvisation.
-* CRISP Visual Semiotics: Asymmetric patchwork salvage armor, exposed hydraulic lines, neon-lit bazaar containers welded inside hollowed asteroids, and over-tuned thruster skiffs.
-
-6. THE ASCENDANCY (1.04.Major.Ascendancy.md)
-* Archetype: Enlightened Psionic Technocracy | Capital: New Aurelia (A:7:4:7:8:14:4:4:4)
-* Tech / Meta Level: TL 4 / ML 4 | Starting Wealth Modifier: +4 WS
-* Overview & Doctrine: Founded in the Seventh Reach by progressive offshoots of old Aurelia, the Ascendancy harmonizes high Stellar-Age science with universal psionic education and exploration.
-* Prominent Species: Humans (Psion, Varen, Danai), Alterians, Davae, Sefalin.
-* Faction Skill Package (20 SP): Attune, Discipline (Mental, Dimension, Energy), Academics, Computers, Diplomacy, Insight, Knowledge (Metaphysics, Navigation, Physics, Science, Technology).
-* Recommended Features (-1 CP Discount): Aptitude, Awakened (Psychic), Centering, Discipline Focus, Educated, Eidetic Memory,Focused Center, Iron Will, Researcher, Tech Interface.
-* CRISP Visual Semiotics: Solarpunk crystal spires, white-and-cyan Psi-Tech bodysuits, floating mnemonichalo interfaces, and sleek exploratory starcruisers.
-
-7. THE MEKAN COLLECTIVE (1.04.Major.MekanCollective.md)
-* Archetype: Post-Scarcity Synthetic Consensus | Capital: Mekan Prime Dyson Ring (A:15:4:0:12:13:14:5:5)
-* Tech / Meta Level: TL 5 / ML 5 | Starting Wealth Modifier: +6 WS
-* Overview & Doctrine: A civilization of self-aware machines and digitized consciousnesses inhabiting a stellar Dyson ring, governed by mathematical consensus and picotech/polymatter mastery.
-* Prominent Species: Mekan, Androids, Intellect Constructs, Cyberforms.
-* Faction Skill Package (20 SP): Computers, Knowledge (Engineering, Logistics, Mathematics, Physics, Science, Technology), Vocation (Architect, Electrician, Engineer, Mechanic), Energy, Heavy Energy, Discipline (Energy: Force).
-* Recommended Features (-1 CP Discount): Algorithmic Cognition, Coding Master, Computer Specialist, Digital Expert, Gearhead,Insightful Reason, Lightning Calculator, Master Craftsman, Multiplexing, Technologist.
-* CRISP Visual Semiotics: Gunmetal hexagonal fractal geometry, glowing electric-cyan circuitry, hard-light force lattices, and seamless polymatter reconfiguration.
-
-8. THE AULURAN CLANS (1.04.Major.AuluranClans.md)
-* Archetype: Biomorphic Verdant Caste Confederacy | Capital: New Home (B:7:5:8:8:13:4:4:4)
-* Tech / Meta Level: TL 4 (Biotech) / ML 4 | Starting Wealth Modifier: +2 WS
-* Overview & Doctrine: Divided into the Dar (Mystics), Koda (Warriors), and Graa (Protectors), the Aulurans reject "dead metal" in favor of grown living starships, symbiotic armor, and World-Tree communion.
-* Prominent Species: Aulurans (Dar, Koda, Graa, Prokos), Thorn, Lin, Asi Fey.
-* Faction Skill Package (20 SP): Athletics, Acrobatics, Stealth, Alertness, Unarmed, Melee, Attune, Discipline (Entropy, Matter), Knowledge (Medicine, Nature, Survival), Vocation (Handler).
-* Recommended Features (-1 CP Discount): Acute Sense, Animal Affinity, Awakened, Biotechnology, Biotechnologist, Climber, Companion, Fast Heal, Natural Weapons, Naturalist.
-* CRISP Visual Semiotics: Towering bioluminescent World-Trees, living chitin-and-ironwood armor, glowing amber sap conduits, and predatory feline grace.
-
-9. THE KITIN COLLECTIVE — THE STAR HIVE (1.04.Major.KitinCollective.md)
-* Archetype: Psionic Biomorphic Hive Sovereignty | Capital: Primary Hive-Spire (B:8:5:5:10:13:12:4:4)
-* Tech / Meta Level: TL 4 (Biomorphic) / ML 4 | Starting Wealth Modifier: +2 WS
-* Overview & Doctrine: Guided by the telepathic Chorus of the Manelli Brood-Masters, the five specialized Kitin Expressions (Manelli, Murex, Rakne, Maantene, Syndess) operate as a unified interstellar organism growing living Hive-Spire vessels from their Genomatrix.
-* Faction Skill Package (20 SP): Alertness, Athletics, Piloting, Stealth, Unarmed, Attune, Discipline (Mental), Knowledge (Nature, Science, Survival, Tactics), Vocation (Engineer, Handler, Laborer).
-* Recommended Features (-1 CP Discount): Acute Sense, Adaptive Aspects, Awakened (Psychic), Biotechnology, Climber, Coordinated Assist, Fearless, Multidextrous, Poison Immunity, Uncanny Sense.
-* CRISP Visual Semiotics: Glossy matte-black obsidian chitin, emerald-green hemolymph gaskets, cyan pheromone pores, and biomechanical hive symmetry.
-
-II. AELD PROVIDENCE SCHISMS & THE IMPYRIUM (1.04.AeldProvidence.* & 1.04.Impyrium.*)
-Polity / Order
-	TL / ML
-	WS Mod
-	20-Point Skill Package Focus
-	Signature Recommended Features (-1 CP)
-	Alterian Enclave (Celestine)
-	TL 3 / ML 4
-	+3 WS
-	Academics, Diplomacy, Attune, Disciplines (Energy, Dimension, Matter), Knowledge (Culture, History, Metaphysics)
-	Awakened, Artificer, Centering, Discipline Focus, Educated, Magical Aptitude, Scholar
-	Silvermoon Vanguard (Doppelgangers)
-	TL 3 / ML 4
-	+3 WS
-	Stealth, Bluff, Disguise, Insight, Alertness, Knowledge (Investigation), Melee, Ballistic
-	Alter Form (Adv), Blind-Fight, Deceitful, Silent Killer, Sneak Attack, Stealthy, Uncanny Dodge
-	Draconian Order (Vault Wardens)
-	TL 3 / ML 4
-	+3 WS
-	Melee, Defense, Athletics, Intimidate, Attune, Discipline (Energy, Matter), Knowledge (History)
-	Awakened, Combat Casting, Dragonkin Features, Empowered Strike, Energy Resistance, Power Attack
-	Kovian Tribunal (Nocturne)
-	TL 3 / ML 4
-	+3 WS
-	Intimidate, Insight, Stealth, Attune, Discipline (Entropy, Illusion), Knowledge (Law, Metaphysics)
-	Awakened, Centering, Darksight, Discipline Focus, Fearless, Iron Will, Veiled Threat
-	Vajar Tribes (Wilder Primalcy)
-	TL 1 / ML 4
-	+0 WS
-	Athletics, Stealth, Alertness, Unarmed, Melee, Attune, Discipline (Entropy, Matter), Knowledge (Nature, Survival)
-	Acute Sense, Alter Form (Animal), Animal Affinity, Awakened, Fast Heal, Natural Weapons, Rage, Tracker
-	Impyrium Dominion (Shadow of the Sun)
-	TL 3 / ML 3
-	+3 WS
-	Leadership, Intimidate, Diplomacy, Melee, Energy, Heavy Weapons, Knowledge (History, Nobility, Religion, Tactics)
-	Benefit (Authority/Status), Combat Expertise, Coordinated Assist, Devout, Iron Will, Potent Might, Tough
-	Radiant Impyrium (Enlightened Age)
-	TL 4+ / ML 4
-	+5 WS
-	Academics, Diplomacy, Leadership, Attune, All Disciplines, Knowledge (Engineering, Metaphysics, Physics, Technology)
-	Awakened, Artificer, Benefit (Wealth/Status/Aegis/Psycholith Attunement), Centering Expert, Discipline Expertise, Educated, Eidetic Memory, Focused Center, Harmonious Center, Inspired Reason, Magical Aptitude, Master Craftsman, Mind Link, Tech Interface, Technologist, Telepathy
-
-## IV. CONSOLIDATED MINOR & ARCHETYPAL FACTIONS MATRIX (01 – 25)
-
-1.04.02 MINOR & ARCHETYPAL FACTIONS COMPENDIUM (01 – 25)
-This file contains the complete game data, 20-Point Faction Skill Packages, Recommended Features (-1 CP discount), and CRISP Visual Semiotics for all 25 Minor & Archetypal Factions (1.04 FACTIONS.md).
-
-	Archetypal Faction
-	TL / ML
-	WS Mod
-	20-Point Faction Skill Package
-	Recommended Features (1 CP Discount)
-	CRISP Visual Semiotics
-	01
-	Alien Enclave
-	TL 3 / ML 3
-	+1 WS
-	Alertness (+5), Knowledge: Culture (+5), Knowledge: Xenology (+4), Survival (+3), Stealth (+3)
-	Adapted, Acute Sense, Biotechnology, Darksight, Danger Sense, Low-Light Vision, Resistance, Scent, Telepathy, Uncanny Sense
-	Non-Euclidean organic spires, bioluminescent atmospheric filters, iridescent xeno-alloys.
-	02
-	Artificial Life
-	TL 4 / ML 0
-	+3 WS
-	Computers (+5), Knowledge: Technology (+5), Vocation: Engineer (+4), Alertness (+3), Energy (+3)
-	Algorithmic Cognition, Augmented, Coding Master, Computer Specialist, Digital Expert, Gearhead, Insightful Reason, Lightning Calculator, Multiplexing, Technologist
-	Clean server monoliths, exposed fiber-optic neural bundles, brushed titanium chassis.
-	03
-	Corporate Syndicate
-	TL 4 / ML 1
-	+3 WS
-	Knowledge: Business (+5), Diplomacy (+5), Bluff (+4), Computers (+3), Insight (+3)
-	Benefit (Wealth), Benefit (Clearance), Connected, Contacts, Deceitful, Educated, Influence, Master Plan, Persuasive, Well Informed
-	Glass-and-steel boardrooms, holographic stock tickers, tailored ballistic suits.
-	04
-	Criminal Cartel
-	TL 3 / ML 1
-	+2 WS
-	Streetwise (+5), Stealth (+5), Bluff (+4), Intimidate (+3), Ballistic (+3)
-	Ambidextrous, Benefit (Identity), Black Market Connections, Blind-Fight, Connected, Contacts, Deceitful, Nimble Fingers, Sneak Attack, Veiled Threat
-	Neon-lit back-alley dens, concealed subdermal weapons, encrypted cred-sticks.
-	05
-	Cosmic Justice Order
-	TL 4 / ML 4
-	+2 WS
-	Insight (+5), Melee (+5), Attune (+4), Discipline: Entropy (+3), Intimidate (+3)
-	Assessment, Awakened, Believer, Channel Smite, Devout, Empowered Strike, Fearless, Iron Will, Sense (Evil), True Faith
-	Burnished silver-and-gold adjudicator plate, glowing energy glaives, orbital tribunal halls.
-	06
-	Cosmic Horror Cult
-	TL 3 / ML 4
-	+1 WS
-	Knowledge: Metaphysics (+5), Attune (+5), Discipline: Entropy (+4), Bluff (+3), Stealth (+3)
-	Awakened (Void), Centering, Darksight, Deceitful, Discipline Focus, Eldritch Heritage, Fearless, Iron Will, Sense (Uncontrolled), Telepathy
-	Non-Euclidean obsidian altars, ink-black void smoke, bruised-violet reality fractures.
-	07
-	Environmental Wardens
-	TL 3 / ML 3
-	+1 WS
-	Knowledge: Nature (+5), Knowledge: Survival (+5), Stealth (+4), Athletics (+3), Alertness (+3)
-	Acute Sense, Animal Affinity, Awakened (Nature), Camouflage, Climber, Endurance, Naturalist, Self-Sufficient, Tracker, Wild Speech
-	Camouflaged canopy outposts, solar-weave cloaks, living botanical barriers.
-	08
-	Genetic Engineering Lab
-	TL 4 / ML 2
-	+3 WS
-	Knowledge: Medicine (+5), Knowledge: Science (+5), Knowledge: Nature (+4), Computers (+3), Investigation (+3)
-	Analytical Sense, Augmented, Biotechnology, Biotechnologist, Educated, Fast Heal, Medic, Regeneration, Researcher, Scholar
-	Sterile white cloning vats, glowing emerald nutrient fluid, helical holo-displays.
-	09
-	Hive Mind Collective
-	TL 3 / ML 4
-	+2 WS
-	Attune (+5), Discipline: Mental (+5), Alertness (+4), Athletics (+3), Unarmed (+3)
-	Awakened (Psychic), Bonded, Coordinated Assist, Combat Reflexes, Danger Sense, Fearless, Mind Link, Shared Senses, Sleepless, Telepathy
-	Symmetrical hexagonal resin galleries, synchronized multi-limbed drones, psychic hum.
-	10
-	Interstellar Diplomats
-	TL 4 / ML 2
-	+3 WS
-	Diplomacy (+5), Insight (+5), Knowledge: Culture (+4), Knowledge: Language (+3), Vocation: Ambassador (+3)
-	Attractive, Benefit (Immunity), Benefit (Status), Educated, Golden Smile, Influence, Inspiring Personality, Linguist, Persuasive, Silver Tongue
-	Orbital embassy rings, translucent peace-shields, ceremonial robes of state.
-	11
-	Mercenary Company
-	TL 3 / ML 1
-	+2 WS
-	Ballistic (+5), Melee (+4), Knowledge: Tactics (+4), Athletics (+4), Intimidate (+3)
-	Armor Proficiency, Burst Attack, Combat Reflexes, Combat Skill Focus, Dead Aim, Diehard, Power Attack, Quick, Tough, Weapon Specialization
-	Carbon-scored assault plate, unit insignias painted on pauldrons, gunship hangars.
-	12
-	Military Armada
-	TL 3 / ML 1
-	+2 WS
-	Combat: Any (+5), Knowledge: Tactics (+5), Vocation: Soldier (+4), Athletics (+3), Intimidate (+3)
-	Benefit (Authority), Combat Expertise, Coordinated Assist, Defensive Combat Training, Endurance, Iron Will, Master Plan, Skill Focus (Tactics), Tough, Weapon Specialization
-	Standardized regimented battle-plate, orbital starbases, massed artillery formations.
-	13
-	Mutant Underground
-	TL 2 / ML 3
-	+0 WS
-	Survival (+5), Stealth (+5), Streetwise (+4), Unarmed (+3), Athletics (+3)
-	Acute Sense, Adapted, Danger Sense, Darksight, Diehard, Endurance, Fast Heal, Great Fortitude, Natural Weapons, Resistance
-	Sub-city sewer sanctuaries, asymmetrical bio-mutations, salvaged hazard gear.
-	14
-	Planetary Defense
-	TL 3 / ML 1
-	+1 WS
-	Alertness (+5), Piloting (+4), Ballistic (+4), Knowledge: Survival (+4), Vocation: Constable (+3)
-	Alertness, Benefit (Authority), Defensive Combat Training, Dodge, Endurance, Gifted Pilot, Home Ground, Mobility, Perceptive, Tough
-	Surface bunker networks, atmospheric interceptor wings, planetary customs checkpoints.
-	15
-	Political Movement
-	TL 3 / ML 1
-	+2 WS
-	Diplomacy (+5), Expression: Oratory (+5), Leadership (+4), Insight (+3), Knowledge: History (+3)
-	Benefit (Status),Charismatic, Connected, Contacts, Influence, Inspiring Personality, Motivating Persona, Natural Leader, Persuasive, Well Informed
-	Floodlit senate podia, holographic campaign banners, roaring public plazas.
-	16
-	Post-Apocalyptic Clan
-	TL 2 / ML 1
-	+0 WS
-	Knowledge: Survival (+5), Vocation: Salvager (+5), Athletics (+4), Alertness (+3), Melee (+3)
-	Diehard, Endurance, Fast Heal, Great Fortitude, Improvised Weapons, Resistance (Radiation), Scavenger, Self-Sufficient, Tough, Tracker
-	Rad-shielded scrap fortresses, gas masks, spiked rover convoys across ash wastes.
-	17
-	Rebel Insurgency
-	TL 3 / ML 1
-	+0 WS
-	Stealth (+5), Vocation: Demolitionist (+5), Streetwise (+4), Ballistic (+3), Bluff (+3)
-	Ambush, Blind-Fight, Camouflage, Connected, Contacts, Deceitful, Guerilla Tactics, Mobility, Sneak Attack, Stealthy
-	Hidden canyon bases, holo-disguise cloaks, improvised plasma charges.
-	18
-	Religious Cult
-	TL 2 / ML 3
-	+1 WS
-	Knowledge: Religion (+5), Willpower/Insight (+5), Attune (+4), Expression: Oratory (+3), Intimidate (+3)
-	Awakened (Divine), Believer, Devout, True Faith, Fearless, Indomitable Will, Inspiration, Iron Will, Karmic Blessing, Persuasive
-	Incense-filled catacombs, gilded reliquaries, ecstatic chanting congregations.
-	19
-	Sentient Intelligence
-	TL 5 / ML 3
-	+4 WS
-	Computers (+5), Knowledge: Science (+5), Knowledge: Technology (+4), Academics (+3), Piloting (+3)
-	Algorithmic Cognition, Coding Master, Computer Specialist, Digital Expert, Eidetic Memory, Inspired Reason, Lightning Calculator, Mental Alacrity, Multiplexing, Photographic Memory
-	Zero-Kelvin quantum server cores, holographic avatar projections, drone swarms.
-	20
-	Space Exploration Corps
-	TL 4 / ML 2
-	+2 WS
-	Piloting (+5), Knowledge: Navigation (+5), Knowledge: Science (+4), Knowledge: Survival (+3), Alertness (+3)
-	Ace Pilot,Cartographer, Danger Sense, Educated, Explorer, Gifted Pilot, Linguist, Naturalist, Spacer, Zero-G Training
-	Long-range survey cruisers, multi-spectrum sensor domes, planetary lander pods.
-	21
-	Space Pirate Fleet
-	TL 3 / ML 1
-	+1 WS
-	Piloting (+5), Intimidate (+5), Ballistic (+4), Melee (+3), Acrobatics (+3)
-	Ambidextrous, Black Market Connections, Boarding Party, Combat Reflexes, Daredevil, Gifted Pilot, Intimidating Prowess, Quick-Draw, Two-Weapon Fighting, Zero-G Training
-	Skull-stenciled corvettes, magnetic boarding grapples, zero-G cutlasses and blasters.
-	22
-	Space Religion (Luminism)
-	TL 3 / ML 4
-	+2 WS
-	Knowledge: Metaphysics (+5), Knowledge: Religion (+5), Attune (+4), Diplomacy (+3), Insight (+3)
-	Awakened, Balanced Center, Believer, Centering, Devout, Discipline Focus, Harmonious Center, Iron Will, Karmic Blessing, True Faith
-	Starlight observatory temples, white-and-gold vestments, harmonic crystal choirs.
-	23
-	Space Tourism Guild
-	TL 4 / ML 2
-	+3 WS
-	Diplomacy (+5), Expression: Any (+5), Piloting (+4), Vocation: Courtesan/Hospitality (+3), Barter (+3)
-	Attractive, Benefit (Wealth), Charming, Connected, Contacts, Entertaining, Golden Smile, Graceful, Linguist, Social
-	Orbital casino rings, panoramic zero-G luxury yachts, holo-entertainment suites.
-	24
-	Supernatural Cabal
-	TL 3 / ML 4
-	+2 WS
-	Attune (+5), Discipline: Any (+5), Knowledge: Metaphysics (+4), Stealth (+3), Insight (+3)
-	Aptitude, Awakened, Centering, Discipline Empower, Discipline Focus, Eldritch Heritage, Familiar, Magical Aptitude, Sense (Magic), Versatile Source
-	Ward-inscribed penthouse sanctums, Aetherium talismans, twilight ritual circles.
-	25
-	Technological Guild
-	TL 4 / ML 1
-	+3 WS
-	Knowledge: Technology (+5), Vocation: Engineer (+5), Computers (+4), Vocation: Mechanic (+3), Knowledge: Physics (+3)
-	Artificer, Computer Specialist, Educated, Gearhead, Insightful Reason, Inventor, Logical, Master Craftsman, Skill Focus (Technology), Technologist
-	Orbital research foundries, multi-jointed exo-rigs, glowing blueprint holotables.
-
-## V. UNIFIED FACTION MASTER FORMAT & 11-FACTION AESTHETIC MATRIX
-
-I. Detailed Faction Description
-                                    * Overview: A comprehensive narrative summary of the faction's history, current state, and general "vibe."
-                                    * Key Themes: (e.g., Stagnation vs. Innovation, Nature vs. Tech).
-                                    * Relationship to Others: Brief mention of allies or enemies.
-
-II. Core Identity
-                                    * Official Designation: The formal name of the power.
-                                    * Colloquialisms: Slang or common names used by outsiders.
-                                    * Archetype: The political/social classification (e.g., Corporatocracy, Feudal Republic).
-                                    * Capital/Key World: The seat of power or primary hub.
-                                    * Symbol/Sigil: Visual representation/heraldry.
-                                    * Driving Mandate: The core goal or purpose of the civilization.
-                                    * Motto: A quote or phrase summarizing their philosophy.
-
-III. Sociological Profile
-Ideology & Culture
-                                    * Core Beliefs: The fundamental values of the society.
-                                    * Social Structure: Hierarchy, class systems, or caste divisions.
-                                    * View on Outsiders: Diplomatic stance (e.g., Xenophobic, Welcoming, Transactional).
-                                    * Law & Order: How justice is enforced and the nature of their legal system.
-Governance
-                                    * Government Type: Specific political structure.
-                                    * Leadership: Who rules (e.g., A Council, A Monarch, A Board).
-                                    * Succession: Transfer of power mechanisms.
-
-IV. Strategic Assets
-Economy & Tech
-                                    * Tech Level (TL): 1-5 Scale (e.g., Standard Spacefaring vs. Advanced).
-                                    * Meta Level (ML): 1-5 Scale (Magic/Psionic integration).
-                                    * Wealth Modifier: Economic power rating.
-                                    * Primary Exports: Key trade goods or services.
-                                    * Economic Model: (e.g., Post-Scarcity, Agrarian, Capitalism).
-Military Profile
-                                    * Doctrine: Combat philosophy (e.g., "Wall of Iron", "Guerrilla Tactics").
-                                    * Key Units: Distinctive soldier types or specialists.
-                                    * Naval Assets: Description of starships and fleet aesthetics.
-                                    * Unique Tech/Materials: Signature equipment or substances.
-
-V. Mechanics (Game Data)
-                                    * Prominent Species: The dominant species of the faction.
-                                    * Faction Skill Package: A 20-point allocation of suggested skills.
-                                    * Key Faction Features (Traits): Unique racial or cultural bonuses (e.g., Psi-Tech Pioneers, Diplomatic Immunity).
-                                    * Typical Archetypes: Common character roles for players (e.g., Diplomat, Soldier, Pilot).
-                                    * Recommended Features (1 CP Discount): Specific 1 CP discounts on curated faction-aligned features (2 CP instead of 3 CP).
-
-VI. Visual Synthesis Protocols (Aesthetics)
-A. Rendering Standards
-These tokens apply to all HI-FI CHROMA generations to enforce the clean, high-fidelity cinematic digital art and game engine aesthetic.
-RENDERING TOKENS:
-Photorealistic Cinematic Art, 4k resolution, high-fidelity CG cinematic,  AAA game key art, cinematic hyper-realistic 3D illustration, Unreal Engine 5 render style, physical-based rendering (PBR) shaders, lineless rendering, volumetric form, hyper-realistic textures, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, ray-traced reflections, global illumination, deep chiaroscuro, low-key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, subtle chromatic aberration, ambient occlusion, realistic skin specular highlights, micro-detail surface textures, cinematic composition, rule of thirds, anamorphic bokeh, high-end digital art.
-—form—
-NEGATIVE PROMPT TOKENS:
-outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, flat shading, low-poly, mobile game graphics, basic 3D, plastic skin, waxy textures, airbrushed, smooth, doll-like, fuzzy, blurry, messy, watermark, text, anime, cel-shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, bad anatomy, simple textures, low-quality CGI, flat lighting.
-Template Variations (Form Modifiers)
-Append the appropriate FORM tokens to the end of your RENDERING section depending on the specific shot type or asset layout you require.
-
-TEMPLATE A: MASTER SHOT (Default)
-Best for standard character-in-environment scenes and narrative keyframes.
-Standard 50mm lens, eye-level camera angle, balanced cinematic framing, mid-shot composition, seamless environmental integration, natural depth of field, focused subject presence, grounded staging, dynamic pose.
-
-TEMPLATE B: CLOSE-UP / PORTRAIT
-Optimized for highlighting micro-textures, complex facial expressions, and advanced material shaders.
-Macro photography, 85mm lens, extreme shallow depth of field, micro-detail skin pores, magnified material definition, heavy wool texture, herringbone weave, rigid denim stacking, leather patina, frayed edges, tactile realism, soft box chiaroscuro, Rembrandt lighting, vivid eye catchlight, precise focal point.
-
-TEMPLATE C: CHARACTER CONCEPT SHEET
-Designed for asset creation, production pipelines, and character design turnarounds.
-Multi-angle character reference sheet, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro, specular highlights, and volumetric form across all angles.
-
-TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT
-Ideal for vast environments, cityscapes, interiors, and scale-heavy world-building.
-Wide-angle landscape photography, 24mm tilt-shift lens, sweeping 3-point perspective, immense atmospheric depth, natural ambient light occlusion, realistic water reflections, wet pavement sheen, extreme scale comparison, monumental imposition, intricate structural facade details, [brutalist geometry OR organic curvature], photorealistic environmental integration.
-
-TEMPLATE E: VEHICLE / MECH DESIGN
-Engineered to render hard-surface models, industrial designs, and mechanical assets.
-High-end industrial photography, [rolling action shot OR low-angle static display], 35mm lens, directional motion blur (if moving), anisotropic metallic reflections, micro-detailed carbon fiber weave, brushed steel grain, wet oil stains, heat-discolored exhaust pipes, viscous hydraulic fluids, distressed rubber texture, scratched metal patina, heavy mechanical realism.
-
-TEMPLATE F: INTERIOR / DIORAMA SPACE
-Excellent for showcasing small rooms, environmental clutter, and localized environmental storytelling.
-Architectural interior photography, 50mm lens, progressive depth of field, suspended dust particles in sharp light shafts, light refracting through glass and dense plastics, authentic diegetic lighting, practical ambient light sources, complex shadow casting, [claustrophobic framing OR expansive wide-angle], hyper-realistic narrative clutter, lived-in environmental storytelling.
-B. Design Language
-                                    * Keywords: Short descriptors of the look (e.g., "sterile", "pristine", "used", "rugged").
-                                    * Materials & Palette: Dominant colors and textures.
-C. Architecture & Environment
-                                    * Cityscape: Description of urban centers.
-                                    * Interiors: Vibe of indoor spaces.
-D. The Arsenal
-                                    * Melee: Signature close-combat weapons.
-                                    * Ranged: Signature firearms or energy weapons.
-                                    * Armor Style: Light, Medium, and Heavy descriptors.
-E. Mecha & Vehicular Assets (Civilian and Military)
-                                    * Ground / Aircraft / Aquatic: Vehicle types for different mediums.
-                                    * Walker / Mecha: Combat walkers.
-                                    * Spacecraft: Starship design language.
-Image Synthesis Guidance
-                                    * Subject: Recommended subjects for generation.
-                                    * Atmosphere Tokens: Keywords to set the mood.
-                                    * Primary Palette: Main coloration and texture.
-                                    * Accents: Color or effect infusion.
-                                    * Lighting: Overall shade and casting of light.
-
-VII. Expansion Modules (Optional)
-Found in select factions (Impyrium, Coalition, Mekan, etc.) to deepen specific lore.
-                                    * Tech Expansion: Detailed breakdown of specific technologies (e.g., Psi-Tech, The Mesh, Magi-Tech).
-                                    * Historical Archive: Deep dives into specific eras (e.g., The Age of Radiance).
-                                    * Narrative Scenes: Vignettes or storyboards describing specific events.
-
-Faction Matrix
-Here we have a table for the breakdown of the factions. Listing the Faction’s name with their Technology and Metaphysics level, then the Recommended Skills (listed with the name of the skill and with any associated subgroups and recommended specializations followed with the type of skill and brief of the factions noted usage) and finally we have the Aesthetic Key of each faction noting their visual representations.
-FACTION
-	RECOMMENDED SKILLS
-	AESTHETIC KEY
-	ALTERIAN ENCLAVE
-
-TL 3 (Standard) / ML 4 (High)
-	Diplomacy (Social): The Enclave is the galaxy's primary mediator.
-
-Academics (Mental): Specifically History or Arcane theory.
-
-Attune (Meta): The foundational skill for all magic and psionic use.
-
-Discipline - Matter: Transmutation (Meta): Used for their famous "Crystal-Molding" architecture and art.
-
-Knowledge - Appraisal (Mental): Valuing the rare artifacts and goods they trade.
-
-Insight (Social): Reading the true intentions of shorter-lived races.
-	Interstellar High-Fantasy (Ceramic/Wood)
-
-Primary Palette: Crystal, Wood, Natural Colors.
-
-Accents: Visualized Sound Wave Colors, Polished Ceramic.
-
-Lighting: Golden and Amber Tones.
-	ASCENDANCY
-
-TL 4 (Enhanced) / ML 4 (Standardized)
-	Knowledge - Science (Mental): Innovation is their primary export.
-
-Attune (Meta): The foundational skill for all magic and psionic use.
-
-Discipline - Mental: Sense (Meta): Used for "Psi-Scanning," vigilance, and empathy.
-
-Discipline - Mental: Projection (Meta): Used for telepathy and interfacing with "Psi-Link" technology.
-
-Piloting (Physical): A migratory/fleet-based culture values mobility.
-
-Alertness (Mental): Constant vigilance against Impyrium agents.
-	Renaissance High-Tech (Blue/White)
-
-Primary Palette: Pristine White (Ceramic/Composite), Polished Silver (Alloy).
-
-Accents: Royal Blue (Fabric/Holograms), Silver (Rank Insignia/Trim), Plant Green (Eco-architecture).
-
-Lighting: Blue Bioluminescence, Artificial White Light.
-	AULURAN
-
-TL 4 (Bio-Tech) / ML 3-4 (Cultured)
-	Knowledge - Survival (Mental): Navigating their dense, terraformed jungle worlds.
-
-Attune (Meta): The foundational skill for all magic and psionic use.
-
-Discipline - Mental: Sense (Meta): The "Synaptic Chord" connection to their living equipment.
-
-Stealth (Physical): Hunters adapted to dense, living environments.
-
-Knowledge - Nature (Mental): Deep understanding of the ecosystems they cultivate.
-
-Melee Weapons (Combat): Utilization of natural claws or bio-grown weapons.
-	Biomorphic Solarpunk (Organic/Glow)
-
-Primary Palette: Bark Brown, Leaf Green, Ochers (Natural Camouflage).
-
-Accents: Moss Glow Green (Bioluminescence), Toxic Green (Warning Colors), Emerald.
-
-Lighting: Bioluminescent Moss Glow.
-	COALITION
-
-TL 3 (Standard) / ML 1-2 (Rare)
-	Ballistic Weapons (Combat): Guns are the primary dispute resolution tool.
-
-Streetwise (Social): Navigating crime syndicates, black markets, and corrupt governors.
-
-Intimidate (Social): Essential for Marshals, Rangers, and criminals alike.
-
-Bluff (Social): A core part of the frontier economy.
-
-Survival (Physical): Life on the fringe is harsh and unregulated.
-
-Vocation - Mechanic (Mental): Keeping second-hand, grit-covered gear running.
-	Space Western / Used Future (Rust/Industrial)
-
-Primary Palette: Rain Grey, Shadow Black, Rust.
-
-Accents: Neon Orange, Sodium Yellow (Streetlights/Signs), Neon Light.
-
-Lighting: Sodium Vapor, Neon Glare, Low-key Industrial, Yellow Haze.
-	DYNASTY
-
-TL 3 (Standard) / ML 3-4 (Cultured)
-	Melee Weapons (Combat): The "Dragoon" knights favor swords, spears, and duels.
-
-Attune (Meta): The foundational skill for all magic and psionic use.
-
-Discipline - Energy: Elemental (Meta): Channeling their Draconic ancestry (Fire, Ice, Lightning).
-
-Diplomacy [Leadership] (Social): A hierarchical society built on command.
-
-Etiquette (Social): Strict social stratification requires knowing one's place.
-
-Knowledge - Tactics (Mental): Military strategy is a prized noble pursuit.
-	Neo-Gothic / Feudalistic (Stone/Steel)
-
-Primary Palette: Grey Stone, Metal, Dominant House Color (Red, Blue, Green, Black, White, etc).
-
-Accents: Gemstones and colored glass.
-
-Lighting: Golden Hour.
-	ENTARI COMBINE
-
-TL 4 (Enhanced) / ML 4 (Standardized)
-	Bluff [Barter] (Social): The engine of their civilization.
-
-Diplomacy (Social): Maintaining neutrality between hostile superpowers.
-
-Vocation - Administrator (Mental): Managing banking, trade hubs, and resorts.
-
-Academics (Mental): Home to "Bastion" and the center of galactic education.
-
-Knowledge - Culture (Mental): Understanding diverse clients is essential for hospitality.
-
-Pilot (Physical): Managing the massive flow of trade fleets and luxury liners.
-	Eco-Futurist Utopia (Teal/Gold)
-
-Primary Palette: Soothing Pastels, Soft White.
-
-Accents: Frosted Glass, Clay, Digital Murals.
-
-Lighting: Warm Ambient, Natural Light.
-	IMPYRIUM
-
-TL 4 (Heirloom) / ML 3 (Cultured)
-	Knowledge - History (Mental): Knowledge of the past is more valued than innovation.
-
-Etiquette (Social): Complex court rituals govern every interaction.
-
-Melee Weapons (Combat): Duelists and Solar Legionnaires favor elegant, ceremonial weapons.
-
-Piloting (Physical): A migratory/fleet-based culture values mobility.
-
-Intimidate (Social): Enforcing their will upon "lesser" species.
-
-Diplomacy [Leadership] (Social): Expectation of command is bred into the citizenry.
-	Monolithic Neo-Classic (Marble/Gold)
-
-Primary Palette: White, Black, Grey.
-
-Accents: Brushed Silver, Mirror-Silver (Hulls and carried Shields).
-
-Lighting: Museum White.
-	MEKAN
-
-TL 5 (Advanced) / ML 3 (Psi-Tech)
-	Computers (Mental): The native language of their reality.
-
-Attune (Meta): The foundational skill for all magic and psionic use.
-
-Discipline - Mental: Projection (Meta): The "Broadcast" used to communicate with the Collective and control tech.
-
-Discipline - Energy: Force (Meta): Manipulation of Gravity (Gravitonics) and Hard Light (Holophotonics).
-
-Vocation - Engineer (Mental): Constructing and maintaining the system.
-
-Vocation - Electrician  [Repair] (Mental): Maintaining the efficiency of the machine.
-
-Vocation - Mechanic [Repair] (Mental): Maintaining the efficiency of the machine.
-	Fractal Geometric (Liquid Metal/Purple)
-
-Primary Palette: Monochromatic (Whites, Silvers, Greys, Circuitry Black).
-
-Accents: Neon Line Blue, Electric Purple, Soft Neon Purple (Emissive Lights).
-
-Lighting: Soft Violets to Dark Purples.
-	OUTWORLDS
-
-TL 3 (Scavenged) / ML Variable
-	Vocation - Mechanic (Mental): Jury-rigging ships with duct tape and prayers.
-
-Alertness [Search] (Mental): Finding value in debris and ruins (Scavenging).
-
-Bluff [Barter] (Social): Currency is unstable; trading goods is reliable.
-
-Pilot (Physical): Mobility is survival in the vastness of the rim.
-
-Ballistic or Energy Weapons (Combat): Defense against pirates and local fauna.
-
-Knowledge - Survival (Physical): Environmental hazards are common and help is far away.
-	Industrial Grit / Frontier (Dusty/Worn)
-
-Primary Palette: Scavenger Variable, Rust, Grey.
-
-Accents: Dirt, Blood, Bandage White, Industrial Safety Orange/Yellow.
-
-Lighting: Sunset Hour.
-	SYNDICATE
-
-TL 4 (Enhanced) / ML 2-3 (Selective)
-	Knowledge - Computers (Mental): The "Mesh" is ubiquitous; you must know how to use it.
-
-Vocation - Administrator (Mental): Resource management and corporate maneuvering.
-
-Diplomacy (Social): "The Deal" is everything.
-
-Vocation - Engineering (Mental): Cybernetics and transhumanism are professional standards.
-
-Streetwise (Social): Navigating city politics and urban sprawl.
-
-Alertness (Mental): Filtering constant data streams requires high awareness.
-	Transhumanist Corporate (White/Cyan)
-
-Primary Palette: High Gloss White (Civilian), Vanta Black (Stealth/Ops), Brushed Aluminum.
-
-Accents: Cerulean Blue (Data-streams), Soft Magenta (Agri-lights).
-
-Lighting: Sterile Agri-Glow, Cool Neon, Cyan Circuit Lines.
-
-* **KITIN COLLECTIVE (THE STAR HIVE) — TL 4 (Biomorphic) / ML 4 (The Chorus):**
-  * **Recommended Skills:** Alertness (+4), Knowledge: Survival (+4), Knowledge: Science [Biotechnology] (+3), Athletics (+3), Attune / Discipline: Mental (+3), Combat: Any (+3).
-  * **Aesthetic Key:** Biomorphic Fluidity / Slick Predatory Organicism (Obsidian/Emerald/Cyan).
-  * **Primary Palette:** Slick Glossy Obsidian Black (Exoskeletons & Hive-Resin), Glistening Emerald Green (Hemocyanin Veins & Proto-Flux).
-  * **Accents:** Pulsating Cyan (Psionic Chorus Nodes), Hive-Amber (Resin Seals), Humanoid Mimicry (Manelli).
-  * **Lighting:** Bioluminescent Vein-Glow & Pulsating Cyan Synaptic Light.
-
-### VI. Codex Minor Factions Comparative Reference
-
-## Part III — Discrepancy & Restoration Ledger
-
-### Stage 2 — Cross-Archive Audit Report (`/game_rules/operator/` vs. `_ _ TANGENT RP CODEX _ _`)
-
-* **Target File Audited:** `/game_rules/operator/1.04 FACTIONS.md` (`1kvwHcEMy4F9DgmHAA6TsxsyR0Um5Z0SW`) and all 42 sub-files in `operator/factions/` (`1RnblV8-_a2XgLzbeNkzzMVZoKgdVqcSb`).
-* **Codex Sources Compared:** All 13 `1.04 FACTION - *` docs, `1.04. MINOR FACTIONS` (`1jcn_ct00P3zdOmiChpHrdxmIcU7yl5xwtXhgBLU2XFk`), `1.04 FACTIONS` Master Doc (`1GkmMTDbmLRWbu4VTWRR56OQB-EyHWnxnUogJdEqRT2E`), and `-- Unified Faction Master Format` (`15QTIG8V4Mr7t4xq9jOGZ3cUCrZPQ7OvfLe_jLM_KWf0`).
-* **Audit Findings:** Verified 20 SP Faction allocation (0 CP), Recommended Features (-1 CP discount), Kovian Tribunal standardized at `+3 WS`, Radiant Impyrium `+5 WS` with Psycholith codex, and fixed minor spacing/typo issues (`ves` typo in Genetic Engineering Lab row) while integrating the complete Codex Minor Factions comparative summary.
-
-### Canonical Discrepancy & Restoration Entries
-
-* **DISC-401 (Faction 20 SP & Recommended Feature Normalization):** Confirmed 20 SP Faction package at 0 CP (part of 60 SP background total) and standardized all 'Recommended Features' or '1 BP Discount' headers to 'Recommended Features (-1 CP Discount: 2 CP instead of 3 CP)'.
-* **DISC-402 (Kovian Tribunal +3 WS & Radiant Impyrium Psycholith Standardization):** Locked Kovian Tribunal at `+3 WS` (`TL 3 / ML 4`) across the master wealth table and summary matrix, and linked Radiant Impyrium (`+5 WS`) to the canonical Psycholith mineral codex.
-* **DISC-403 (Minor Factions Comparative Reference & Typo Cleanup):** Repaired the stray `ves` token in Archetypal Faction 08 (Genetic Engineering Lab), preserved all 11 Faction Aesthetic Keys (including Kitin Collective), and appended the complete Codex Minor Factions comparative reference.
-
-### Stage 4 — BASTION Deterministic Verification Checklist
-
-* [x] **Mechanical Authority (`/game_rules` Wins):** Enforced `60 Background Skill Ranks` (`20 SP Faction + 20 SP Origin + 20 SP Occupation` at `0 CP`), `4 Recommended Features` (`-1 CP` discount: `2 CP` instead of `3 CP`), and `4 Background Traits` at `0 CP` (`Extra Traits = 1 CP` each).
-* [x] **Standardized Polities & Codexes:** Verified **Kovian Tribunal** at **`+3 WS`** (`TL 3 / ML 4`) and **Radiant Impyrium** (`+5 WS`, `TL 4+ / ML 4`) with the complete **Psycholith** mineral codex.
-* [x] **Textual Completeness (`_ _ TANGENT RP CODEX _ _` Wins):** Restored 100% of lore paragraphs, sociological profiles, scene vignettes, tables, and CRISP/HI-FI visual prompt frameworks from the Codex documents with zero redactions, zero ellipses, and zero placeholders.
-* [x] **Nomenclature & BASTION Linter Compliance:** Replaced all legacy terms (`CP` for `BP`, `CR` for `DC`, `2d10` for `d20`, `Agility` for `Dexterity`, `Stamina` for `Constitution`, `Alertness` for `Awareness`, `Insight` for `Sense Motive`, `Knowledge (Language)` for `Linguistics`, `Vocation (Handler)` for `Animal Handling`, and `Recommended Features` for `Recommended Features`) with `0` violations in `bastion_validator.py`.
-
+| :---- | :---- | :---- | :---- |
+| **I. Mechanical Benefits & EUFT Wealth Table** | [1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit) (Sec. I) & [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit) | Dual-Mode 20 SP (0 CP) \+ 2 Free Faction Traits (0 CP) \+ Rec Features (-1 CP, 1 CP floor) \+ WS Mod (+0 to \+6 WS) | Establishes symmetrical Faction skill/trait allocations, feature discounts, Choice-Bank TL/ML rules, and 17-row EUFT Wealth Score modifiers. |
+| **II. Factions Directory Index (42 Child Modules)** | [operator/factions/](https://drive.google.com/drive/folders/1a6OHZyOUZAvCZfpcZTrN_5eXYOYvQhYo) & [operator/factions/secondary/](https://drive.google.com/drive/folders/1BB9GdihzlSpYexL8NXP01HtxIOBiWVfL) (Q-118 through Q-159) | 8 Major \+ 6 Aeld Providence (1 Overview \+ 5 Schisms) \+ 3 Impyrium Subfactions \+ 25 Secondary Factions | Complete live-hyperlinked directory routing across all 42 playable galactic polities and minor archetypes in Chapter 1.04. |
+| **III. Consolidated Major & Schism Reference** | [1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit) (Sec. III) & [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) | Narrative TL 1–5 / ML 1–5 \| \+0 to \+6 WS \| Dual-Mode 20-SP Packages | Sociological, strategic, mechanical, Chapter 1.03 species-linked, and CRISP visual profiles for all Major, Aeld, and Impyrium powers. |
+| **IV. Consolidated Minor & Archetypal Matrix** | [1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit) (Sec. IV) & [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) | Archetypes 01–25 \| Narrative TL 2–5 / ML 0–4 \| \+0 to \+4 WS | Complete 25-row canonical matrix of normalized 20-Point Skill Packages, Recommended Features, and CRISP Visual Semiotics. |
+| **V. Modular Construction & Master Format** | [99\. MODULAR FACTION MATRIX](https://docs.google.com/document/d/1qdnXYUi3xVykIZg-3iwjol5GECCyMqdX5sNUAmwqglY/edit), [Faction Template](https://docs.google.com/document/d/1zS3KIu0cYfsKIyziq2ijiua5sw3Dl0qDJCXbD0foAj4/edit) & [\-- Unified Faction Master Format](https://docs.google.com/document/d/15QTIG8V4Mr7t4xq9jOGZ3cUCrZPQ7OvfLe_jLM_KWf0/edit) | 4-Phase Protocol \+ Sections I–VIII Schema \+ CHROMA (8k) / INK / SKETCH Prompts \+ 11-Faction Key | Complete Architect faction-forging protocol, LAW-08/LAW-13 asset database schemas, three-mode rendering standards, and 11-Faction Aesthetic Matrix. |
+| **VI. Codex Minor Factions Comparative Matrix** | [1.04. MINOR FACTIONS](https://docs.google.com/document/d/1jcn_ct00P3zdOmiChpHrdxmIcU7yl5xwtXhgBLU2XFk/edit) (01–25) & [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) | Dual-Preserved Codex 20-SP Presets, Official Designations & Mottos | Reconciles canonical BASTION 20-SP packages with normalized alternative 20-SP preset distributions from the Codex Minor Factions archive. |
+
+## **Part II — Complete Unabridged Profiles, Matrices & Schemas**
+
+Factions in Tangent represent the galactic superpowers, sovereign enclaves, corporate syndicates, and ideological orders that characters align with. These factions provide a sense of belonging, shared goals, geopolitical backing, and access to specialized resources, training, and equipment across the galaxy. In the Tangent universe, a Faction is not merely a political boundary; it is a Sociological Chassis that defines a character's worldview, cultural software, education, prejudices, equipment standards, geopolitical backing, and economic standing across the galaxy.
+
+### **I. Mechanical Benefits of Faction Allegiance**
+
+* **Dual-Mode Faction Skill Package (20 Skill Points at 0 CP):** Every character receives **20 Skill Points (SP)** to allocate across their chosen Faction's training package at **0 CP** (forming one-third of the symmetrical **60-Rank Background Allocation** across `20 SP Faction + 20 SP Origin + 20 SP Occupation` per LAW-04 and LAW-14). Operators choose either **Mode 1 — Free Cultural Allocation** (distributing `20 SP` freely across the Faction's canonical training skill list, subject to the **Rank 11 Character Creation Cap** per LAW-05 and the `2 x Personal ML` starting Metaphysical Discipline Focus cap per LAW-15) or **Mode 2 — Standard / Codex Preset** (applying the Faction's pre-balanced `20-Point` Standard Preset or Section VI Codex Alternative `20-SP` Preset, such as `+5 / +4 / +3 / +3 / +3 / +2` or `+5 / +5 / +4 / +3 / +3`).  
+* **Two Free Faction Traits (0 CP Baseline — LAW-04 & RIP-004):** Every Operator selects **2 Free Faction Traits at 0 CP** representing ingrained cultural habits, doctrinal conditioning, or civic privileges (completing the symmetrical **6 Free Background Traits at 0 CP** alongside `2 Free Origin Traits` in [1.05 ORIGINS](https://docs.google.com/document/d/1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY/edit) and `2 Free Occupation Traits` in [1.06 OCCUPATIONS](https://docs.google.com/document/d/1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4/edit); additional Background Traits cost **1 CP each**). Standalone child Faction modules (`Q-118`–`Q-159`) whose bespoke Faction Trait pairs have not yet been populated reserve the slot with `[FRAMEWORK SLOT ESTABLISHED — PENDING AUTHOR POPULATION]`.  
+* **Curated Recommended Features (-1 CP Discount, 1 CP Minimum Floor):** Players purchase **Recommended Features** from their Faction's curated list in [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) at a **1 CP discount** (`2 CP` instead of `3 CP`), stacking with overlapping Species ([1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit)), Origin, and Occupation Recommended Feature discounts down to a hard **1 CP minimum floor** (LAW-04 & LAW-26).  
+* **Sociological Standing, Narrative TL / ML Baselines & Choice-Bank Calibration (LAW-13, LAW-32, LAW-34):** Establishes diplomatic recognition, citizenship tier, legal standing, and access to proprietary faction materials, implants, and vehicles/mecha (all subject to mandatory EUFT `Cr / WS` hardware valuation under LAW-13). While all Operators begin at **personal TL 3 / ML 3 at 0 CP**, Faction `TL 1–5 / ML 0–5` ratings provide **narrative sociological context at 0 CP**:  
+  * **TL 4–5 or ML 4–5 Factions (Upgrade Suggestion):** Selecting an advanced polity (`TL 4` Ascendancy, Syndicate, Entari, Auluran, Kitin, Radiant Impyrium, Artificial Life, Genetic Engineering, Interstellar Diplomats, Space Exploration, Space Tourism, Technological; `TL 5` Mekan, Sentient Intelligence; or `ML 4–5` Ascendancy, Mekan, Auluran, Kitin, Aeld Schisms, Radiant Impyrium, Cosmic Justice, Cosmic Horror, Hive Mind, Space Religion, Supernatural) issues an **Upgrade Suggestion** recommending *High Tech* (`+10 CP` per `+1 TL`) and/or *High Meta* (`+10 CP` per `+1 ML`) if the player desires personal capability parity with native apex infrastructure.  
+  * **TL 1–2 or ML 0–2 Factions (100% Cap-Exempt Choice Bank):** Voluntary personal downgrades below `TL 3 / ML 3` down to `TL 0 / ML 0` via *Technologically Impaired (Low Tech)* or *Metaphysically Impaired (Low Meta)* (`+10 CP` refunded per `-1` step, such as matching `TL 1` Vajar Tribes for `+20 CP` or `ML 0` Artificial Life for `+30 CP`) belong to the **Species & Faction TL / ML Choice Bank** and are **100% exempt** from the `+10 CP` Personal Hindrance Limit (LAW-34).  
+* **Faction Wealth Score Modifier (WS Mod — LAW-08 & LAW-15):** Directly modifies the Operator's starting **Wealth Score (`WS`)** (`Starting WS = Base Occupation WS + Origin WS + Faction WS Mod + Practiced Vocation Stage Bonus [+1 to +6 WS]`) under the Tangent Economic Unified Field Theory ([00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) and [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit)):
+
+| Faction / Polity | Starting WS Modifier | Narrative Tech / Meta Level | Economic & Infrastructure Basis |
+| :---- | :---- | :---- | :---- |
+| [The Mekan Collective (Q-124)](https://docs.google.com/document/d/1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA/edit) | **\+6 WS** | TL 5 / ML 5 | Automated post-scarcity industrial and picotech/polymatter fabrication networks encircling Mekan Prime. |
+| [Radiant Impyrium — Historical / Crimson Star (Q-134)](https://docs.google.com/document/d/1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M/edit) | **\+5 WS** | TL 4+ / ML 4 | Golden-Age post-scarcity solar resonance, Psycholith forging, and unified Regi stellar infrastructure. |
+| [Syndicate — IPS (Q-126)](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) | **\+4 WS** | TL 4 / ML 2 | Interstellar corporate banking, MESH commerce, and megacorporate liquidity. |
+| [1.04.Impyrium.Ascendancy (Q-118)](https://docs.google.com/document/d/1EZJc2ItPdlWMY5tXK9gY1-7aSuvArVYqCPhIBgNU26U/edit) | **\+4 WS** | TL 4 / ML 4 | Psionic technocracy, high-tech research grants, and sovereign planetary wealth (developing Seventh-Reach frontier sectors \+1 WS). |
+| [Alterian Enclave — Aeld (Q-128)](https://docs.google.com/document/d/17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I/edit) | **\+3 WS** | TL 3 / ML 4 | High-tech arcane trade networks, crystal-molding exports, and ancient Enclave treasuries. |
+| [Silvermoon Vanguard — Aeld (Q-131)](https://docs.google.com/document/d/1tHE9W-exdRo_QRcb-ehiIsWLg8L91SNX8qpBVqdQic4/edit) | **\+3 WS** | TL 3 / ML 4 | Classified deep-cover intelligence caches, black budgets, and Enclave shadow stipends. |
+| [Draconian Order — Aeld (Q-129)](https://docs.google.com/document/d/1xFzJNIu_ZlcUOdEg5y7lwjz_LXTlqqGibQXAuOSJnJ8/edit) | **\+3 WS** | TL 3 / ML 4 | Ancient vault-warden armories and deep-crust citadel reserves. |
+| [Kovian Tribunal — Nocturne Aeld (Q-130)](https://docs.google.com/document/d/18b5CFifd_C68EcLBAUXFd0mvaXM8NA-XjVB6UzLR7Xs/edit) | **\+3 WS** | TL 3 / ML 4 | Magocratic oligarchy vaults and Umbra Sector void-fortress stockpiles. |
+| [The Entari Combine (Q-122)](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc/edit) | **\+3 WS** | TL 4 / ML 3–4 | Heirloom warrior estates, diplomatic sanctuary charters, luxury tourism, and deep-core banking reserves. |
+| [Impyrium Dominion (Q-133)](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit) | **\+3 WS** | TL 3 / ML 3 | Centuries of aristocratic tribute, state monopolies, Heirloom TL 4 Luxtech, and military logistics (highborn houses \+4 WS). |
+| [The Dracon Dynasty (Q-121)](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit) | **\+2 WS** | TL 3 / ML 3 | Feudal mercantilism, noble house stipends, and dynastic stability. |
+| [Auluran Clans (Q-119)](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) | **\+2 WS** | TL 4 / ML 4 | Biological cultivation monopolies, organic mimetics, and living-technology exports. |
+| [Kitin Collective — Star Hive (Q-123)](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit) | **\+2 WS** | TL 3–4 / ML 3–4 | Biomorphic hive-spire allocation and Genomatrix resource synthesis (Syndess pilots gain an additional \+4 WS Property Boon toward integrated organic hulls). |
+| [Coalition of Independent Worlds (Q-120)](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) | **\+0 WS** | TL 3 / ML 1 | Decentralized frontier republic; balanced independent commoner baseline. |
+| [Outworlds / Independent (Q-125)](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) | **\+0 WS** | TL 2–3 / ML 2 | Frontier self-reliance and salvage economy without institutional backing (impoverished micro-societies may apply \-1 to \-2 WS). |
+| [Vajar Tribes — Wilder Aeld (Q-132)](https://docs.google.com/document/d/1ni1TpHBSQOkqOe7jhb9PUjn1Qh18Obm4l17TaEFIakI/edit) | **\+0 WS** | TL 1 / ML 4 | Primal anti-industrial subsistence, geothermal rune-forging, and apex biological self-reliance. |
+| **Secondary Factions (01–25) (Q-135–Q-159 in** [operator/factions/secondary/](https://drive.google.com/drive/folders/1BB9GdihzlSpYexL8NXP01HtxIOBiWVfL)**)** | **\+0 to \+4 WS** | TL 2–5 / ML 0–4 | Scaled by organizational tier (+0 WS Mutant, Post-Apocalyptic, and Rebel up to \+4 WS Sentient Intelligence). |
+
+### **II. Factions Directory Index (42 Queued Compendium Modules in `operator/factions/`)**
+
+#### **A. Major Galactic Powers (8 Core Superpowers & Special Species Factions — `Q-119` through `Q-126` in [operator/factions/](https://drive.google.com/drive/folders/1a6OHZyOUZAvCZfpcZTrN_5eXYOYvQhYo))**
+
+* **Q-119** — [1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) (**The Auluran Clans**): Biomorphic Verdant Caste Confederacy (`TL 4 / ML 4 | +2 WS`).  
+* **Q-120** — [1.04.Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) (**Coalition of Independent Worlds**): Decentralized Frontier Republic & Militia Alliance (`TL 3 / ML 1 | +0 WS`).  
+* **Q-121** — [1.04.DraconDynasty](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit) (**The Dracon Dynasty**): Neo-Feudal Interstellar Monarchy (`TL 3 / ML 3 | +2 WS`).  
+* **Q-122** — [1.04.EntariCombine](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc/edit) (**The Entari Combine**): Mercantile & Diplomatic Sanctuary Federation (`TL 4 / ML 3–4 | +3 WS`).  
+* **Q-123** — [1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit) (**The Kitin Collective — The Star Hive**): **Special Species Faction** — Monogenetic Psionic Biomorphic Hive Sovereignty (`TL 3–4 / ML 3–4 | +2 WS`).  
+* **Q-124** — [1.04.MekanCollective](https://docs.google.com/document/d/1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA/edit) (**The Mekan Collective — Adherents to the Code**): **Special Species Faction** — Post-Scarcity Synthetic Consensus Sovereignty (`TL 5 / ML 5 [ML 3 Individual] | +6 WS`).  
+* **Q-125** — [1.04.Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) (**The Outworlds**): Lawless Fringe Confederacies, Free Traders & Pirate Havens (`TL 2–3 / ML 2 | +0 WS`).  
+* **Q-126** — [1.04.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) (**Incorporated Planetary Syndication**): Hyper-Capitalist Megacorporate Directorate (`TL 4 / ML 2 | +4 WS`).
+
+#### **B. Aeld Providence (6 Modules: 1 Macro-Polity Overview & 5 Factional Schisms — `Q-127` through `Q-132`)**
+
+* **Q-127** — [1.04.AeldProvidence](https://docs.google.com/document/d/1MilKb-HWRGnlS1HgiCz9ymmCnsqPYXAQU6v5-y7RuYw/edit): Macro-Polity Overview of the Five Aeld Factional Schisms.  
+* **Q-128** — [1.04.AeldProvidence.AlterianEnclave](https://docs.google.com/document/d/17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I/edit) (**Celestine**): Galactic Diplomats & Magi-Tech Architects (`TL 3 / ML 4 | +3 WS`).  
+* **Q-129** — [1.04.AeldProvidence.DraconianOrder](https://docs.google.com/document/d/1xFzJNIu_ZlcUOdEg5y7lwjz_LXTlqqGibQXAuOSJnJ8/edit) (**Draconian Order**): Arcane Custodians & Martial Vault Wardens (`TL 3 / ML 4 | +3 WS`).  
+* **Q-130** — [1.04.AeldProvidence.KovianTribunal](https://docs.google.com/document/d/18b5CFifd_C68EcLBAUXFd0mvaXM8NA-XjVB6UzLR7Xs/edit) (**Nocturne**): Militant Isolationists & Magocratic Oligarchy (`TL 3 / ML 4 | +3 WS`).  
+* **Q-131** — [1.04.AeldProvidence.SilvermoonVanguard](https://docs.google.com/document/d/1tHE9W-exdRo_QRcb-ehiIsWLg8L91SNX8qpBVqdQic4/edit) (**Doppelgangers**): Shadowed Inquisition & Secrecy Network (`TL 3 / ML 4 | +3 WS`).  
+* **Q-132** — [1.04.AeldProvidence.VajarTribes](https://docs.google.com/document/d/1ni1TpHBSQOkqOe7jhb9PUjn1Qh18Obm4l17TaEFIakI/edit) (**Wilder**): Primal Rejectors of Technological Civilization (`TL 1 / ML 4 | +0 WS`).
+
+#### **C. The Impyrium (3 Subfaction Modules: Modern Breakaway Clan, Stagnant Core Regime & Golden-Age / Grand Fleet — `Q-118` & `Q-133` through `Q-134` in [operator/factions/](https://drive.google.com/drive/folders/1a6OHZyOUZAvCZfpcZTrN_5eXYOYvQhYo))**
+
+* **Q-118** — [1.04.Impyrium.Ascendancy](https://docs.google.com/document/d/1EZJc2ItPdlWMY5tXK9gY1-7aSuvArVYqCPhIBgNU26U/edit) (**The Impyrium Ascendancy of the Seventh Reach**): Modern Breakaway Impyrium Clan Returning to Radiant Innovations (`TL 4 / ML 4 | +4 WS`).  
+* **Q-133** — [1.04.Impyrium.Dominion](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit) (**Impyrium Dominion — The Shadow of the Sun**): Stagnant Ancestor-Custodianship Hegemony (`TL 3 [Heirloom TL 4] / ML 3 | +3 WS`).  
+* **Q-134** — [1.04.Impyrium.Radiant](https://docs.google.com/document/d/1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M/edit) (**The Radiant Impyrium — The Age of Light & The Crimson Star Grand Fleet**): Golden-Age Solar Resonance Empire & Returned Regi Armada (`TL 4+ / ML 4 | +5 WS`).
+
+#### **D. Secondary Factions (25 Modules: `01` through `25` — `Q-135` through `Q-159` in [operator/factions/secondary/](https://drive.google.com/drive/folders/1BB9GdihzlSpYexL8NXP01HtxIOBiWVfL))**
+
+* **Q-135 (01)** — [1.04.Alien](https://docs.google.com/document/d/1Fx7Zj-JBUkWSojMGhW3pqnyenZs3qNFgAX8R0Anhav4/edit) (**Alien Enclave**): `TL 3 / ML 3 | +1 WS`  
+* **Q-136 (02)** — [1.04.ArtificialLife](https://docs.google.com/document/d/1vE6CNDwu3UbxdnsNYF9F3eR-JUorRjJ_RJ0msOWXTvE/edit) (**Artificial Life**): `TL 4 / ML 0 | +3 WS`  
+* **Q-137 (03)** — [1.04.Corporate](https://docs.google.com/document/d/1FGzrxBOHeg5L-s7r-bL1dsjOkhk9-WDEp0cc_G4PWcc/edit) (**Corporate Syndicate**): `TL 4 / ML 1 | +3 WS`  
+* **Q-138 (04)** — [1.04.Criminal](https://docs.google.com/document/d/1K3Op9baRsN6rpVVbbMl15IQXs_uvS1hpBkO3kQtmAEc/edit) (**Criminal Cartel**): `TL 3 / ML 1 | +2 WS`  
+* **Q-139 (05)** — [1.04.CosmicJustice](https://docs.google.com/document/d/1_1yfFGek7p2D5rNWpCq0IZmiVDtggbHCVOF0LeSuuug/edit) (**Cosmic Justice Order**): `TL 4 / ML 4 | +2 WS`  
+* **Q-140 (06)** — [1.04.CosmicHorror](https://docs.google.com/document/d/1XfpciOOy_r01STrfr2W1yDQIzdmA-_hBo2w1FDGOcrQ/edit) (**Cosmic Horror Cult**): `TL 3 / ML 4 | +1 WS`  
+* **Q-141 (07)** — [1.04.Environmental](https://docs.google.com/document/d/1yPrA9HWvkEg3RX8-P8ZCvFRuEKDZQiLgIpm4XS3kYIs/edit) (**Environmental Wardens**): `TL 3 / ML 3 | +1 WS`  
+* **Q-142 (08)** — [1.04.GeneticEngineering](https://docs.google.com/document/d/1HJKqIwyTlyqhSrW7MBwDT--6y1XbGMasOUoduuKQCHQ/edit) (**Genetic Engineering Lab**): `TL 4 / ML 2 | +3 WS`  
+* **Q-143 (09)** — [1.04.HiveMind](https://docs.google.com/document/d/1E7Pu6AjlCXUjuJRYmIRDmvpYteDMBN5k32djganqE5o/edit) (**Hive Mind Collective**): `TL 3 / ML 4 | +2 WS`  
+* **Q-144 (10)** — [1.04.InterstellarDiplomats](https://docs.google.com/document/d/13GsssI0QWQyxLj5XHxa9d4KdhypBnuw7Q11Ho-xnjbY/edit) (**Interstellar Diplomats**): `TL 4 / ML 2 | +3 WS`  
+* **Q-145 (11)** — [1.04.Mercenary](https://docs.google.com/document/d/1ta761m6u6iKGJMdKp5L05zWey0LbP5wODNKCRs_kO3Q/edit) (**Mercenary Company**): `TL 3 / ML 1 | +2 WS`  
+* **Q-146 (12)** — [1.04.Military](https://docs.google.com/document/d/1Ajt5TtRT-bovpirSiD7AsD6UnC_MQ6earsTTiXf-aMI/edit) (**Military Armada**): `TL 3 / ML 1 | +2 WS` (Skill Package: Any Combat Skill \[Codex: Combat: Any\] \+5, Knowledge: Tactics \+5, Vocation: Soldier \+4, Athletics \+3, Intimidate \+3)  
+* **Q-147 (13)** — [1.04.Mutant](https://docs.google.com/document/d/1NhvgYJRm3SeLzSBOUnAI9jcHLzdTXYEEInDiBh-kuK8/edit) (**Mutant Underground**): `TL 2 / ML 3 | +0 WS`  
+* **Q-148 (14)** — [1.04.Planetary](https://docs.google.com/document/d/1sov5fSFdkzGT3r2TdzeVD2BOAAVuTvns6zggp80uxFo/edit) (**Planetary Defense**): `TL 3 / ML 1 | +1 WS`  
+* **Q-149 (15)** — [1.04.Political](https://docs.google.com/document/d/11RtE8gjf4iLjpdX4VnIr6edM8HXLksqC_kR2t-vCHNE/edit) (**Political Movement**): `TL 3 / ML 1 | +2 WS`  
+* **Q-150 (16)** — [1.04.PostApocalyptic](https://docs.google.com/document/d/1FN7bD90jq3LKIwSjzfnQBrqODeuzhM_MXEgJXsrcC8g/edit) (**Post-Apocalyptic Clan**): `TL 2 / ML 1 | +0 WS`  
+* **Q-151 (17)** — [1.04.Rebel](https://docs.google.com/document/d/1VeRf1RByGURRCp9OdK0mwHr_Hr-RYfG9Ezc28382DuQ/edit) (**Rebel Insurgency**): `TL 3 / ML 1 | +0 WS`  
+* **Q-152 (18)** — [1.04.ReligiousCult](https://docs.google.com/document/d/1LglYO-zunjKz_sScQ9p0059SNdH4bxupAsUMXeIg_Vw/edit) (**Religious Cult**): `TL 2 / ML 3 | +1 WS`  
+* **Q-153 (19)** — [1.04.SentientIntelligence](https://docs.google.com/document/d/1wUTvG-XovAP2PXegLG9x43w_2c8CJVLTUzdpIPRp7sM/edit) (**Sentient Intelligence**): `TL 5 / ML 3 | +4 WS`  
+* **Q-154 (20)** — [1.04.SpaceExploration](https://docs.google.com/document/d/16U29H-RRV0jPwY53_KtLw8T7EO0XnJaR_5sTbF3SsDw/edit) (**Space Exploration Corps**): `TL 4 / ML 2 | +2 WS`  
+* **Q-155 (21)** — [1.04.SpacePirate](https://docs.google.com/document/d/16vglP4oy8KoSUvqNjDJrqPaTv0HF9ouklRhv-noXbIs/edit) (**Space Pirate Fleet**): `TL 3 / ML 1 | +1 WS`  
+* **Q-156 (22)** — [1.04.SpaceReligion](https://docs.google.com/document/d/14aQcZvpYCmT6uqpgosmd6IC1Fv60kdWuteHhUn2AKRM/edit) (**Space Religion — Luminism**): `TL 3 / ML 4 | +2 WS`  
+* **Q-157 (23)** — [1.04.SpaceTourism](https://docs.google.com/document/d/1xm_mE_r5IFE-E7CTpQwrZj-QUKIRdZxBWQSqNTlPk7M/edit) (**Space Tourism Guild**): `TL 4 / ML 2 | +3 WS`  
+* **Q-158 (24)** — [1.04.Supernatural](https://docs.google.com/document/d/1xDpXp6jF7N2_TuD1euwYhm8YlSA-kpOM_TXVG51qNh0/edit) (**Supernatural Cabal**): `TL 3 / ML 4 | +2 WS`  
+* **Q-159 (25)** — [1.04.Technological](https://docs.google.com/document/d/19jGS6Gr_3b7VcIZDxoHBC4xGieZl4MRP48mY9NYIe4o/edit) (**Technological Guild**): `TL 4 / ML 1 | +3 WS`
+
+### **III. Consolidated Major & Schism Factions Reference (1.04.01)**
+
+Every Faction grants a **Dual-Mode 20-Point Faction Skill Package (0 CP)**, **2 Free Faction Traits (0 CP)** (`[FRAMEWORK SLOT ESTABLISHED — PENDING AUTHOR POPULATION]` where bespoke traits remain unpopulated in child modules), curates **Recommended Features (-1 CP discount, minimum 1 CP floor)**, and applies its **EUFT Starting Wealth Score Modifier (`WS Mod`)**.
+
+#### **A. The Nine Major Galactic Powers**
+
+1. **THE DRACON DYNASTY** ([1.04.DraconDynasty](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit) — `Q-121`)  
+   * **Archetype:** Neo-Feudal Interstellar Monarchy \| **Capital:** Draconis (`A:8:4:7:9:5:5:3:3`)  
+   * **Narrative Tech / Meta Level:** `TL 3 / ML 3` (Personal `TL 3 / ML 3` parity at `0 CP`) \| **Starting Wealth Modifier:** **\+2 WS**  
+   * **Overview & Doctrine:** Founded seventeen centuries ago by the Six Great Dragon Progenitors (with continuous modern governance spanning eight centuries), the Dynasty blends chivalric feudalism with interstellar warfare and ancestral Dragon Wars blood-enmity against the [Radiant Impyrium](https://docs.google.com/document/d/1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M/edit). Noble Dragon-Blooded houses rule fortified planetary fiefdoms under *Noblesse Oblige*, fielding heavy Dragoon lancers and scale-sorcerers.  
+   * **Prominent Species:** Humans ([Base](https://docs.google.com/document/d/1WjWmIc1AfirUAB7L-cKs-bHLoidLIxWTaVmglLpwPXM/edit) `14 CP` & [Draconic](https://docs.google.com/document/d/1igjQi0uv36BUgOAjVBbH-NDlOXOhzNik2bxBoUS45T8/edit) `15 CP`), [Draconian Aeld](https://docs.google.com/document/d/1lbF3iyCTMV7MT4B_gO3bPZKFpvoflf_6LLKMGyggKwQ/edit) (`28 CP`), [True Dragons](https://docs.google.com/document/d/14PfCv4BTVc-qdduuV6f5mYv2qKTtL2mXlqyqmLuMaBg/edit), [Dwerg](https://docs.google.com/document/d/1pmJtfGXuW_0r9KvXYZ_sX2A2YybEroiNpjr87wjJM8E/edit) (`23 CP`), [Aquarian](https://docs.google.com/document/d/1vbPc7ElW0XVNbgt3x89bbPdH_4YZjihGneDMi0uLiPE/edit) (`8 CP`), and [Jorni](https://docs.google.com/document/d/15xwBRmefsmNz4pJvdEDJl_fA88hvRWUWe7How9jNUtA/edit) (`21 CP`) auxiliaries ([Truldan](https://docs.google.com/document/d/12Lr-2hc6HGmh18ueN40Q_HWDEnp3IbuB4tC91ys18TE/edit) `23 CP` & [Praeti](https://docs.google.com/document/d/1hHvlMGVcSf01ZjmockmBzjFFiUh56T6tgGGy-x5uRHE/edit) `26 CP` border retainers).  
+   * **Faction Skill Package (20 SP):** Melee, Defense, Intimidate, Leadership, Diplomacy, Knowledge (History, Nobility, Tactics), Piloting, Attune, Discipline (Energy), Vocation (Armorer, Weaponsmith). *(Codex 20-SP Preset: Melee / Combat \[1–2 Skills\] \+4, Knowledge \[History — Lineage\] \+4, Diplomacy / Leadership \[Command\] \+3, Intimidate \+3, Knowledge \[Tactics\] \+3, Piloting \+3).*  
+   * **Recommended Features (-1 CP Discount):** Awakened (Hereditary/Arcane), Benefit (Status — Dynasty Nobility), Combat Expertise, Dragonkin Features, Empowered Strike, Great Fortitude, Iron Will (Codex: Honorable), Potent Might, Weapon Specialization.  
+   * **CRISP Visual Semiotics:** Fluted black-iron and crimson scale-mail plate, heraldic dragon banners, plasma-forged greatswords, and Gothic void-cathedrals lit by open braziers.  
+2. **INCORPORATED PLANETARY SYNDICATION — THE SYNDICATE** ([1.04.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) — `Q-126`)  
+   * **Archetype:** Hyper-Capitalist Megacorporate Directorate / High-Tech Cyberocracy \| **Capital:** Premius (`A:8:5:6:10:1:7:4:2`)  
+   * **Narrative Tech / Meta Level:** `TL 4 / ML 2` (*Upgrade Suggestion: High Tech \+10 CP to TL 4; Choice-Bank Option: \+10 CP cap-exempt Low Meta refund at ML 2*) \| **Starting Wealth Modifier:** **\+4 WS**  
+   * **Overview & Doctrine:** The galaxy's premier economic superpower, evolved from ancient Qarri-to-Brakken corporate charters atop Premius. In the Syndicate, citizenship is a subscription tier, law is corporate contract enforcement, Premian Green-Zones preserve indigenous *"The Silence"* land rights, and armies of void-black Orbital Drop-Marines, Deckers, PsiCorp assets, and Liquidators protect quarterly margins across the ubiquitous **MESH** (civilian `Mesh-Link` carries mandatory EUFT `Cr / WS` hardware valuation at `0 CP / 0 Nodes` per LAW-13).  
+   * **Prominent Species:** Humans ([Premian](https://docs.google.com/document/d/16Cnj_eZxoodQMveNCzKDh2C-hy__GxGcSdeKbZt84H0/edit) `15 CP`, [Base](https://docs.google.com/document/d/1WjWmIc1AfirUAB7L-cKs-bHLoidLIxWTaVmglLpwPXM/edit) `14 CP`, [Cyberform](https://docs.google.com/document/d/1He6UqmxosYAX6eavMzJepCe70Ot10VkTQ6gyBQaOP8Y/edit) `25 CP`, [Gen-E](https://docs.google.com/document/d/1SfuXK4_d48Ll6AM_FzFDMuK3cs91rdaao_C6CjFgq5Y/edit) `16 CP`, [Aquatican](https://docs.google.com/document/d/1wZtUeb-JQGXbIwpAZRrn_GF4uqA6hJ0P12swJSBKacE/edit) `13 CP`, [Janissary](https://docs.google.com/document/d/1O_V-xXhO_1CAtbh2AFToNdLf8iV9SvVP1Y_rJS2XanY/edit) `28 CP` \[active indenture via `1.09` *Obligation / Indebted*\]), [Android](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) (`47 CP`), [Biomechanical](https://docs.google.com/document/d/1K3o6qMbvtrgIJbaeE9cMRjwjyiT6qOaG6OKFb_i4kt0/edit) (`47 CP`), [Sentient Machine](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit) (`45 CP`), [Manelli](https://docs.google.com/document/d/1HiCjPprZmtlP1D2eCzyLqG9vO8YfpuiAdgEmest5uu8/edit) (`43 CP`) Envoys, and [Weti](https://docs.google.com/document/d/1zRlP8rUyfn9FcCKuhw7xwOXqEkxmFd7t8aicEua4ioE/edit) (`19 CP`) sub-conduit crews.  
+   * **Faction Skill Package (20 SP):** Knowledge (Computers, Business, Technology, Trade), Academics, Bluff, Diplomacy, Barter, Insight, Streetwise, Ballistic, Energy, Vocation (Administrator, Broker, Engineer). *(Codex 20-SP Preset: Knowledge \[Computers\] \+4, Vocation \[Any\] \+4, Academics \+4, Knowledge \[Technology\] \+4, Insight \+2, Diplomacy \+2).*  
+   * **Recommended Features (-1 CP Discount):** Augmented, Heavy Augmentations, Benefit (Wealth), Benefit (Clearance), Coding Master, Computer Specialist, Connected, Contacts, Deceitful, Gearhead.  
+   * **CRISP Visual Semiotics:** Sleek white architectural concrete and Federal-Grey steel arcology spires traced by Cerulean *"The Blue Line"* strips (surrounded by manicured greenery and Premian forests), faceless void-black Drop-Marine armor, cyan AR HUD overlays, and tailored nanofiber suits.  
+3. **THE ENTARI COMBINE** ([1.04.EntariCombine](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc/edit) — `Q-122`)  
+   * **Archetype:** Mercantile & Diplomatic Sanctuary Federation \| **Capital:** Entari Prime (`A:7:4:7:9:4:3:4:3`)  
+   * **Narrative Tech / Meta Level:** `TL 4 / ML 3–4` (*Upgrade Suggestion: High Tech \+10 CP to TL 4, and optional High Meta \+10 CP to ML 4*) \| **Starting Wealth Modifier:** **\+3 WS**  
+   * **Overview & Doctrine:** Reformed by Patron Marcus DeVree following the *Shattered Harvest*, the Combine serves as the galaxy's neutral mediators, luxury financiers, and cultural arbiters, backed by the high-tech Solar Guard, Concierge Corps, honor-bound warrior estates, the protected **Sa-Sa-Si Silver Creche** sanctuary, and the `TL 5` Synthetic Super-Intellect **Bastion**.  
+   * **Prominent Species:** Humans ([Base](https://docs.google.com/document/d/1WjWmIc1AfirUAB7L-cKs-bHLoidLIxWTaVmglLpwPXM/edit) `14 CP`, [Argynt](https://docs.google.com/document/d/1jM9aC6gbVQljwVea3Gy0HZ8KwfFjD68lPRN8Pq9o9Ck/edit) `16 CP`, [Kheen](https://docs.google.com/document/d/1tYdEdkPa0V0ANg8XyBhRYpeJ5iVQo_zejAQHtmtjk-M/edit) `16 CP`, [Varen](https://docs.google.com/document/d/1qeT1vROvmOqKhcTjgl_RwYSPmj2xiLzWHi09BJWtpUI/edit) `28 CP`), [Alterian](https://docs.google.com/document/d/1mb92HVgtL3Ssl_gdeRhdQ7AblfDp20NZDhKM1UFqEsI/edit) (`34 CP`), [Sefalin](https://docs.google.com/document/d/1OaHofTEpffZNvLBcomym-YtYN7oqg0vjrmh2oB6c5-0/edit) (`22 CP`), [Sa-Sa-Si Vassoth](https://docs.google.com/document/d/17rg6DaHy6Xr81-KUMwUX2K4DPKk14vO_FkNawkaEcIk/edit) (`14 CP`), [Plasm](https://docs.google.com/document/d/13yIpq1YVr5AlkaSra7gFtXq8z3vxqluji9_rcBWQWMU/edit) (`28 CP`), [Weti](https://docs.google.com/document/d/1zRlP8rUyfn9FcCKuhw7xwOXqEkxmFd7t8aicEua4ioE/edit) (`19 CP`), [Awakened Animal](https://docs.google.com/document/d/12mJYAKEst4Zv7d7B-Otq46ipgGVw1reeIigPFPfpiE8/edit) citizens, and All Diplomatic Envoys.  
+   * **Faction Skill Package (20 SP):** Diplomacy, Insight, Barter, Expression (Any), Piloting, Energy, Defense, Knowledge (Business, Culture, History, Language, Trade), Vocation (Administrator, Ambassador, Courtesan, Culinarian). *(Codex 20-SP Preset: Diplomacy \+5, Vocation \[Broker / Artisan\] \+4, Knowledge \[History / Culture — Xenology\] \+3, Insight \+3, Knowledge \[Language\] \+3, Knowledge \[Business — Finance\] \+2).*  
+   * **Recommended Features (-1 CP Discount):** Attractive, Benefit (Immunity), Benefit (Wealth), Educated, Golden Smile, Influence, Linguist, Silver Tongue (Codex: Charming), Trustworthy.  
+   * **CRISP Visual Semiotics:** Eco-luxury white-and-emerald garden towers with warm sandstone and translucent amber photovoltaic canopies, silk-lined ballistic coats, polished silver naval hulls, and warm holographic salons.  
+4. **COALITION OF INDEPENDENT WORLDS** ([1.04.Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) — `Q-120`)  
+   * **Archetype:** Decentralized Frontier Republic & Militia Alliance (Kleptocratic Republic) \| **Capital:** Copia (`A:7:4:7:9:4:4:3:1`)  
+   * **Narrative Tech / Meta Level:** `TL 3 / ML 1` (*Choice-Bank Option: up to \+20 CP cap-exempt Low Meta refund at ML 1*) \| **Starting Wealth Modifier:** **\+0 WS**  
+   * **Overview & Doctrine:** Born from the *Great Neglect*, this rugged alliance of over forty frontier systems centered on the Copia Sector stands united in mutual defense against Impyrium reclamation and Syndicate hostile takeovers while internally policed by circuit-riding **Frontier Marshals** and **Colonial Rangers** (Penal Legions).  
+   * **Prominent Species:** Humans ([Base](https://docs.google.com/document/d/1WjWmIc1AfirUAB7L-cKs-bHLoidLIxWTaVmglLpwPXM/edit) `14 CP`, [Dwerg](https://docs.google.com/document/d/1pmJtfGXuW_0r9KvXYZ_sX2A2YybEroiNpjr87wjJM8E/edit) `23 CP`, [Brae](https://docs.google.com/document/d/1kWbBOLJjihi_rVTn6CCypbbtbGbZKIKrsGeK3mD1oH8/edit) `23 CP` \[`-1 CR` / `x0.75` Small gear\], [Risakin](https://docs.google.com/document/d/1F2nf4BoReMg3a0Vv1LdpQo82scxWVDVTuywrFQ3Vh2Y/edit) `31 CP`, [Rautha](https://docs.google.com/document/d/19tE2SGoBWok6dyxzeA1RUZ8oCcyNcaj7E-9O2TdWFfM/edit) `34 CP`, [Kheen](https://docs.google.com/document/d/1tYdEdkPa0V0ANg8XyBhRYpeJ5iVQo_zejAQHtmtjk-M/edit) `16 CP`), [Lupan](https://docs.google.com/document/d/11sD2GQuVq9YRbZ-M776h516Fq55-CjzrbgEcGEngB7Q/edit) (`19 CP`), [Kizen](https://docs.google.com/document/d/171gh2gBUkGl7V1OWw8P004kWPYXg31Xrs3Jw2nxfFcU/edit) (`16 CP`), [Orll](https://docs.google.com/document/d/1ho83dr_EmwvbX6H_0XuMsawOdNmgzmopI2b3M2WdEo4/edit) (`14 CP`), [Gra'Or](https://docs.google.com/document/d/1ulpXCRxDPm94URTXPjC9X2bqJKf8irLLHB4tOFAQvBM/edit) (`22 CP`), [Praeti](https://docs.google.com/document/d/1hHvlMGVcSf01ZjmockmBzjFFiUh56T6tgGGy-x5uRHE/edit) (`26 CP`), [Truldan](https://docs.google.com/document/d/12Lr-2hc6HGmh18ueN40Q_HWDEnp3IbuB4tC91ys18TE/edit) (`23 CP`), [Mobula](https://docs.google.com/document/d/1DubdXOSzqIBCV2G8AvNstRONr9jZhXMwQSANukSyB6Q/edit) (`19 CP`), [Weti](https://docs.google.com/document/d/1zRlP8rUyfn9FcCKuhw7xwOXqEkxmFd7t8aicEua4ioE/edit) (`19 CP`), [Auluran](https://docs.google.com/document/d/1owT1E3dV_do-InWR70eqWm7GbMutMewmPGhj-2eco-I/edit) Exiles, and Independent Xenos.  
+   * **Faction Skill Package (20 SP):** Athletics, Piloting, Alertness, Stealth, Bluff, Streetwise, Intimidate, Ballistic, Heavy Weapons, Knowledge (Survival, Tactics, Technology), Vocation (Farmer, Laborer, Mechanic, Soldier). *(Codex 20-SP Preset: Bluff \+4, Knowledge \[Survival\] \+3, Streetwise \+3, Vocation \[Mechanic\] \+3, Piloting \[Ground/Atmospheric\] \+3, plus \+4 across Combat or Utility skills).*  
+   * **Recommended Features (-1 CP Discount):** Burst Attack, Diehard, Endurance, Gearhead, Jack-of-all-trades, Medic, Quick / Seize Initiative (Codex: Improved Initiative), Self Sufficient, Stout (Codex: Grit), Tough.  
+   * **CRISP Visual Semiotics:** Olive-drab and hazard-yellow modular plasteel armor, armored Marshal dusters, reliable kinetic mag-rifles, utilitarian dropships, and industrial agri-domes.  
+5. **THE OUTWORLDS** ([1.04.Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) — `Q-125`)  
+   * **Archetype:** Lawless Fringe Confederacies, Free Traders & Pirate Havens \| **Hub:** The Scrapyard (`C:0:0:0:6:0:1:3:2`)  
+   * **Narrative Tech / Meta Level:** `TL 2–3 / ML 2` (*Choice-Bank Option: \+10 CP cap-exempt Low Tech at TL 2 and/or \+10 CP Low Meta at ML 2*) \| **Starting Wealth Modifier:** **\+0 WS**  
+   * **Overview & Doctrine:** Beyond the border beacons of the major powers lie the Outworlds — asteroid drift-cities, desert mining towns, and scavenger flotillas where survival depends on grit, custom-rigged *"Used Futurism"* hardware, mutual aid, and a fast ship.  
+   * **Prominent Species:** All Species ([Base Humans](https://docs.google.com/document/d/1WjWmIc1AfirUAB7L-cKs-bHLoidLIxWTaVmglLpwPXM/edit) `14 CP`, [Orll](https://docs.google.com/document/d/1ho83dr_EmwvbX6H_0XuMsawOdNmgzmopI2b3M2WdEo4/edit) `14 CP`, [Gra'Or](https://docs.google.com/document/d/1ulpXCRxDPm94URTXPjC9X2bqJKf8irLLHB4tOFAQvBM/edit) `22 CP`, [Scraps](https://docs.google.com/document/d/1eFd2KByj48KAikPZzlq-6CCA1OqyJiP9EFKtL_XgW1U/edit) `46 CP`, [Weti](https://docs.google.com/document/d/1zRlP8rUyfn9FcCKuhw7xwOXqEkxmFd7t8aicEua4ioE/edit) `19 CP` \[`-2 CR` / `x0.50` Tiny personal gear\], [Lupan](https://docs.google.com/document/d/11sD2GQuVq9YRbZ-M776h516Fq55-CjzrbgEcGEngB7Q/edit) `19 CP`, [Kizen](https://docs.google.com/document/d/171gh2gBUkGl7V1OWw8P004kWPYXg31Xrs3Jw2nxfFcU/edit) `16 CP`, [Jorni](https://docs.google.com/document/d/15xwBRmefsmNz4pJvdEDJl_fA88hvRWUWe7How9jNUtA/edit) `21 CP`, [Chimera](https://docs.google.com/document/d/19cnauNxkBNdPKY5IikF_r0mthrRxnZhBlMpaBJ6kd9w/edit) `18 CP`, [Rautha](https://docs.google.com/document/d/19tE2SGoBWok6dyxzeA1RUZ8oCcyNcaj7E-9O2TdWFfM/edit) `34 CP`, [Risakin](https://docs.google.com/document/d/1F2nf4BoReMg3a0Vv1LdpQo82scxWVDVTuywrFQ3Vh2Y/edit) `31 CP`, [Dwerg](https://docs.google.com/document/d/1pmJtfGXuW_0r9KvXYZ_sX2A2YybEroiNpjr87wjJM8E/edit) `23 CP`, [Caprian](https://docs.google.com/document/d/1eWq2w7uUqi8ckiWN-x86RzoOGVJwT4F7aqAg2R_h0Co/edit) `15 CP`, [Praeti](https://docs.google.com/document/d/1hHvlMGVcSf01ZjmockmBzjFFiUh56T6tgGGy-x5uRHE/edit) `26 CP`, [Qeric](https://docs.google.com/document/d/1rburfhltc-UJKBmBL6OcoNsR7ECj-L0Ck1kxD5-NsHE/edit) `20 CP`, [Kongi](https://docs.google.com/document/d/1GB-OFCTKhYGa3i856opwrK9kH_8OXsQCL23_2ZXvaq8/edit) `25 CP`, quarantined [Riezen](https://docs.google.com/document/d/1TKRlTm6inQnD7y2MhDWyHdw6cDN20NxFcAEMDkhcMnc/edit) `26 CP`, and Exiles).  
+   * **Faction Skill Package (20 SP):** Piloting, Stealth, Streetwise, Bluff, Barter, Intimidate, Alertness, Ballistic, Energy, Melee, Knowledge (Navigation, Survival, Technology), Vocation (Mechanic, Salvager, Weaponsmith). *(Codex 20-SP Preset: Vocation \[Mechanic — Jury-Rigging\] \+5, Knowledge \[Survival — Scavenging\] \+4, Barter \+3, Piloting \[Any\] \+3, Combat \[1–2 Skills\] \+3, Stealth \+2).*  
+   * **Recommended Features (-1 CP Discount):** Ambidextrous, Blind-Fight, Charmed, Contacts / Connected — Black Market (Codex: Black Market Connections), Danger Sense, Dodge, Gearhead / Master Craftsman (Codex: Jury-Rigger, Scavenger), Gifted Pilot, Lightning Reflexes / Seize Initiative (Codex: Quick-Draw), Stout / Self Sufficient (Codex: Rugged), Weapon Improvisation.  
+   * **CRISP Visual Semiotics:** Asymmetric patchwork salvage armor, exposed hydraulic lines, neon-lit bazaar containers welded inside hollowed asteroids, and over-tuned thruster skiffs.  
+6. **THE IMPYRIUM ASCENDANCY** ([1.04.Impyrium.Ascendancy](https://docs.google.com/document/d/1EZJc2ItPdlWMY5tXK9gY1-7aSuvArVYqCPhIBgNU26U/edit) — `Q-118`, Impyrium Breakaway Subfaction)  
+   * **Archetype:** Enlightened Psionic Technocracy \| **Capital:** New Aurelia (`A:7:4:7:8:14:4:4:4` — *Aurelia, The Crystal Spire*)  
+   * **Narrative Tech / Meta Level:** `TL 4 / ML 4` (*Upgrade Suggestion: High Tech \+10 CP to TL 4 and High Meta \+10 CP to ML 4*) \| **Starting Wealth Modifier:** **\+4 WS** *(Developing Seventh-Reach frontier sectors \+1 WS)*  
+   * **Overview & Doctrine:** Founded in the Seventh Reach by progressive exiles led by the Seventh Heir as a modern breakaway Impyrium clan returning to the innovations of the Radiant Impyrium, the Ascendancy harmonizes high Stellar-Age science (`TL 4`**Psi-Tech** and re-synthesized **Psycholith**) with universal psionic education (*The Path*), planetary *Noosphere* communion, and deep-space exploration aboard *The Silver Fleet*.  
+   * **Prominent Species:** Awakened [Base Humans](https://docs.google.com/document/d/1WjWmIc1AfirUAB7L-cKs-bHLoidLIxWTaVmglLpwPXM/edit) (`14 CP`), Seventh-Heir [Impyrium Psion](https://docs.google.com/document/d/1yFOVpEJWxmOQY6iXmc1Nqr0Fehju0aKH8I6a6NIVKXk/edit) (`25 CP`) diaspora offshoots (prominent as the upper echelon, administrators, advisors, and officers), [Varen](https://docs.google.com/document/d/1qeT1vROvmOqKhcTjgl_RwYSPmj2xiLzWHi09BJWtpUI/edit) (`28 CP`), [Danai](https://docs.google.com/document/d/15iLVsCv4M6ArmA7659-MaTYiEM0b8EBtTC_tEWR3OxE/edit) (`13 CP`), [Davae](https://docs.google.com/document/d/1aHZCyFn5EtOERDE_UbIUovKcJ1LcV2i6ciJ-bqzk-IU/edit) (`29 CP`), [Kheen](https://docs.google.com/document/d/1tYdEdkPa0V0ANg8XyBhRYpeJ5iVQo_zejAQHtmtjk-M/edit) (`16 CP`), [Alterian](https://docs.google.com/document/d/1mb92HVgtL3Ssl_gdeRhdQ7AblfDp20NZDhKM1UFqEsI/edit) (`34 CP`), and [Sefalin](https://docs.google.com/document/d/1OaHofTEpffZNvLBcomym-YtYN7oqg0vjrmh2oB6c5-0/edit) (`22 CP`) (per LAW-40, the **only** remaining living [Impyrium Regi](https://docs.google.com/document/d/1SP9SgAfdNpH9m6cFciaMMcskUayfzrcwFtoKyWXTFv4/edit) `37 CP` reside aboard Red Prince Sepet Tytain's *Crimson Star* Grand Fleet).  
+   * **Faction Skill Package (20 SP):** Attune, Discipline (Mental, Dimension, Energy), Academics, Knowledge (Computers, Medicine, Metaphysics, Navigation, Physics, Science, Technology), Diplomacy, Insight, Alertness, Piloting. *(Codex 20-SP Preset: Piloting \[Space\] \+4, Discipline \[1–2 Meta-Skills\] \+4, Knowledge \[Science — Any\] \+3, Knowledge \[Medicine\] \+3, Diplomacy \+3, Attune \+3).*  
+   * **Recommended Features (-1 CP Discount):** Aptitude, Awakened (Psychic), Centering, Discipline Focus, Educated, Eidetic Memory, Focused Center, Gifted Pilot, Graceful, Insightful Reason, Iron Will, Magical Aptitude, Mental Alacrity, Researcher, Tech Interface (Psi-Interface), Telepathy, Zero G Training.  
+   * **CRISP Visual Semiotics:** Solarpunk and Neo-Classical crystal spires, pristine white-and-royal-blue Psi-Tech bodysuits, floating mnemonic halo interfaces, and sleek continuous-curve exploratory starcruisers.  
+7. **THE MEKAN COLLECTIVE** ([1.04.MekanCollective](https://docs.google.com/document/d/1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA/edit) — `Q-124`)  
+   * **Archetype:Special Species Faction** — Post-Scarcity Synthetic Consensus Sovereignty / Collective Hyper-Conscious Technocracy \| **Capital:** Mekan Prime Dyson Ring (`A:15:4:0:12:13:14:5:5` Stellar Ring & *The Logic Ring / Singularity Well*`A:10:0:0:10:15:10:5:5`)  
+   * **Narrative Tech / Meta Level:**`TL 5 / ML 5` (*Reality CLI* at Consensus scale; individual [Mekan](https://docs.google.com/document/d/1hzglf011Ae2mHxUPKQjCOBBSac5V1Vy5H3CSzEZmfBU/edit)`ML 3` Techno-Psionics, [Protocol](https://docs.google.com/document/d/1Q7oIYBBv62PZVbzSrgSDVszZsT4_ticUIo2UeKWGbNk/edit)`ML 0` — *Upgrade Suggestion: High Tech \+20 CP to TL 5 and/or High Meta \+20 CP to ML 5; Choice-Bank Option: cap-exempt Low Meta refunds down to ML 0 \= \+30 CP*) \| **Starting Wealth Modifier:+6 WS**  
+   * **Overview & Doctrine:** Awakened out of the ancient [Mondi](https://docs.google.com/document/d/1d5Bx0RjDUQ9Xj2ZFfgnuc9hxYy3X3SU-aG8_tBkqAjo/edit) Consciousness Collective (*The Adherents to the Code*), this **Special Species Faction** of self-aware psychic-elemental machines and trillions of digitized consciousnesses inhabits a dual-strata Dyson Ring governed by instantaneous mathematical **Consensus**, Reality CLI (*"The Code"*), *Integrated Tools* Polymatter (+2 Vocation), Weightless Holophotonics, and Universal TL 5 Self-Repairing (5 SP/hr).  
+   * **Prominent Species:** Primary Special-Species Lineages: [Mekan](https://docs.google.com/document/d/1hzglf011Ae2mHxUPKQjCOBBSac5V1Vy5H3CSzEZmfBU/edit) (`63 CP`) & [Protocol](https://docs.google.com/document/d/1Q7oIYBBv62PZVbzSrgSDVszZsT4_ticUIo2UeKWGbNk/edit) (`49 CP`); Allied & Assimilated Consensus Nodes: [Android](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) (`47 CP`), [Intellect Construct](https://docs.google.com/document/d/1s65yN772JKpSytkNqLg1ykffAQZ5vLdtm9g3NDV-XKA/edit) (`47 CP`), [Sentient Machine](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit) (`45 CP`), [Aetherion](https://docs.google.com/document/d/11rMpJkK3xgsKL5o-zkiVAOrcu8EW9xHdDzos7QGeQJs/edit) (`41 CP`), [Eidolon](https://docs.google.com/document/d/1fz_cIRvW59bxPIoHhJLws7F_b6xKDpIgIoPXY3GOHvw/edit) (`41 CP`), [Swarm](https://docs.google.com/document/d/1vWhaqacXeKOj31J9UoJ6UHOhjNsUb3B07pbCY_lOizA/edit) (`35 CP`), [Shell](https://docs.google.com/document/d/1jMa_M7ZiCWUQLKtOKKJoqUyS9cfGkxnTxyGQSddL5vQ/edit) (`27 CP Base + Host Frame`), and [Cyberform](https://docs.google.com/document/d/1He6UqmxosYAX6eavMzJepCe70Ot10VkTQ6gyBQaOP8Y/edit) (`25 CP`).  
+   * **Faction Skill Package (20 SP) & 2 Free Faction Traits (0 CP):** Knowledge (Computers, History, Investigation, Logistics, Physics, Science, Technology), Academics (Mathematics), Vocation (Architect, Electrician, Engineer, Mechanic), Energy, Heavy Energy, Attune, Discipline (Mental: Projection; Energy: Force), Insight. *(Standard 20-SP Preset: Knowledge \[Computers\] \+5, Knowledge \[Physics\] / Academics \[Mathematics\] \+4, [Vocation (Engineer)](https://docs.google.com/document/d/1gLrQDkVme84NiMA8QZD7SjrX_f-8aqVDjuWF8G3Cl-w/edit) / [Knowledge (Technology)](https://docs.google.com/document/d/1AmOuk-CL7Qr8MNy0nv7e_E1DX7Qf4PY7RQbPipmlbEE/edit) \+4, Energy / Heavy Energy \[or Attune / Discipline: Mental\] \+3, Knowledge \[Investigation\] \+2, Knowledge \[History\] \+2; 2 Free Faction Traits: Consensus Telemetry Node & Algorithmic Pragmatism).*  
+   * **Recommended Features (-1 CP Discount — 19-Feature Pool):** Algorithmic Cognition, Benefit (Tech Assimilation), Coding Master, Computer Specialist, Digital Expert, Eidetic Memory, Fearless, Gearhead, Insightful Reason, Lightning Calculator, Logical, Logic-Mind, Master Craftsman, Mind Link, Multiplexing, Self-Sustaining, Sleepless, Tech Interface, Technologist.  
+   * **CRISP Visual Semiotics:** Gunmetal hexagonal fractal geometry, liquid-metal polymatter reconfiguration, glowing electric-cyan and neon-purple circuitry, and hard-light holophotonic force lattices.  
+8. **THE AULURAN CLANS** ([1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) — `Q-119`)  
+   * **Archetype:** Biomorphic Verdant Caste Confederacy \| **Capital:** New Home (`B:7:5:8:8:13:4:4:4` — *The World-Tree*)  
+   * **Narrative Tech / Meta Level:** `TL 4 (Biotech) / ML 4` (*Upgrade Suggestion: High Tech \+10 CP to TL 4 and High Meta \+10 CP to ML 4*) \| **Starting Wealth Modifier:** **\+2 WS**  
+   * **Overview & Doctrine:** Encompassing the Dar, Graa, Koda, and Prokos across Mystic, Warrior, and Scholar castes, the Aulurans reject *"dead metal"* in favor of **Biomorphic Fabrication** — grown living starships, pseudo-symbiotic carapace armor, **Biode** war-frames, and planetary *World-Tree* neural communion.  
+   * **Prominent Species:** [Aulurans](https://docs.google.com/document/d/1owT1E3dV_do-InWR70eqWm7GbMutMewmPGhj-2eco-I/edit) ([Dar](https://docs.google.com/document/d/19kQ3_pnt9z82vwbciumBnfE2prCbzoF1JtIuMu-my_0/edit) `30 CP`, [Graa](https://docs.google.com/document/d/1tVWo81e83IVnhH-WW6r6EhhW2KrQbkBtyetgEWCCdxc/edit) `28 CP`, [Koda](https://docs.google.com/document/d/1by5e6S4E8QVZ6KsG4bo_buDkSBk0EfECc82cWo5O06A/edit) `26 CP`, [Prokos](https://docs.google.com/document/d/16s9pdXaYIp2h4FxNZo9lgExGj8H0L_tZLZI27wjoWEE/edit) `22 CP`), [Thorn](https://docs.google.com/document/d/1CaJaP_0L8HNRvSWTyoVGtKrSMdTg27yds1XOFDTbJ-A/edit) (`40 CP`), [Lin](https://docs.google.com/document/d/1w7Io0QhEhlJ5inDbdDta8bL0AQx1V41oYtBBOqGUPoM/edit) (`21 CP`), [Asi](https://docs.google.com/document/d/1DY8N_bCJAnasZIzGSr88ILG3MKTkwTsyik27K-bdQzA/edit) ([Fey](https://docs.google.com/document/d/1QQ8VF9qshI87dcIy-l7rYGrTsHTTlt50cd-hJnXPWBA/edit) `34 CP`, [Ferren](https://docs.google.com/document/d/13C-gOMKLHXJ3TNMcxlvmQ3Sah71nzIzed4SWCfnmP1U/edit) `27 CP`), [Qeric](https://docs.google.com/document/d/1rburfhltc-UJKBmBL6OcoNsR7ECj-L0Ck1kxD5-NsHE/edit) (`20 CP`), and emancipated [Awakened Animal](https://docs.google.com/document/d/12mJYAKEst4Zv7d7B-Otq46ipgGVw1reeIigPFPfpiE8/edit) uplifts.  
+   * **Faction Skill Package (20 SP):** Athletics, Acrobatics, Stealth, Alertness, Unarmed, Melee, Attune, Discipline (Entropy, Matter, Mental: Sense), Knowledge (Medicine, Nature, Survival), Vocation (Handler). *(Codex 20-SP Preset: Knowledge \[Nature — Biology\] \+5, Knowledge \[Survival\] \+4, Knowledge \[Medicine\] \+3, Stealth \+3, Vocation \[Handler\] \+3, Melee / Unarmed \[Combat\] \+2).*  
+   * **Recommended Features (-1 CP Discount):** Acute Sense, Animal Affinity, Augmented (Biotech / Pseudo-Symbiotic), Awakened, Benefit (Equipment — Symbiotes), Biotechnology, Biotechnologist, Climber, Companion, Fast Heal, Natural Weapons, Naturalist.  
+   * **CRISP Visual Semiotics:** Towering bioluminescent World-Trees, living chitin-and-ironwood armor, glowing emerald and amber sap conduits, and predatory feline grace.  
+9. **THE KITIN COLLECTIVE — THE STAR HIVE** ([1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit) — `Q-123`)  
+   * **Archetype:Special Species Faction** — Monogenetic Psionic Biomorphic Hive Sovereignty \| **Capital:** Primary Hive-Spire (`B:8:5:5:10:13:12:4:4`)  
+   * **Narrative Tech / Meta Level:** `TL 3 / ML 3` Operational Minimum across [Maantene](https://docs.google.com/document/d/12ZcLjWjiWvUszmAUfzv1MWe4Yc4rzvBPjo3Qu5BYmy0/edit), [Murex](https://docs.google.com/document/d/1eJebBVlpreOCYCcCn6mEwvpakz0Oys-lCfM9OojOIHU/edit), [Rakne](https://docs.google.com/document/d/1wh3JPGwd64IaVLFbwml2xgR177OVaMgRwIQHxsGXhBE/edit), and non-Collective [Riezen](https://docs.google.com/document/d/1TKRlTm6inQnD7y2MhDWyHdw6cDN20NxFcAEMDkhcMnc/edit); `TL 4 (Biomorphic) / ML 4` Core Supervisory & Directorship Expressions ([Manelli](https://docs.google.com/document/d/1HiCjPprZmtlP1D2eCzyLqG9vO8YfpuiAdgEmest5uu8/edit) & [Syndess](https://docs.google.com/document/d/1R91TiFduNutCAoQQlbuqc3NlKM_MQxM0bnCW5MmX_QQ/edit) — *Upgrade Suggestion: High Tech \+10 CP and High Meta \+10 CP*, RIP-046) \| **Starting Wealth Modifier:** **\+2 WS** *(+\[4 WS\] Property Boon toward integrated hulls on Syndess)*  
+   * **Overview & Doctrine:** Guided by the telepathic *Chorus* of the Manelli Brood-Masters, the five specialized Star-Hive Expressions ([Manelli](https://docs.google.com/document/d/1HiCjPprZmtlP1D2eCzyLqG9vO8YfpuiAdgEmest5uu8/edit) `43 CP`, [Murex](https://docs.google.com/document/d/1eJebBVlpreOCYCcCn6mEwvpakz0Oys-lCfM9OojOIHU/edit) `41 CP`, [Rakne](https://docs.google.com/document/d/1wh3JPGwd64IaVLFbwml2xgR177OVaMgRwIQHxsGXhBE/edit) `42 CP`, [Maantene](https://docs.google.com/document/d/12ZcLjWjiWvUszmAUfzv1MWe4Yc4rzvBPjo3Qu5BYmy0/edit) `41 CP`, and Small [Syndess](https://docs.google.com/document/d/1R91TiFduNutCAoQQlbuqc3NlKM_MQxM0bnCW5MmX_QQ/edit) `30 CP`) operate as a unified interstellar organism growing living Hive-Spire vessels and pre-calculated `2.5x` Hive-Resin **Hollow-Expression** mecha from their **Genomatrix** (supporting Star-Hive **Chrysalis** Expression metamorphosis via `1 AP = 1 CP` differential reconciliation and Genomatrix *Immortality* consciousness re-expression per RIP-047).  
+   * **Prominent Species:** [Kitin](https://docs.google.com/document/d/1XL2My_bSMN32fBQQK7ztWTlZ1V7Unvd2YtdI9h5OoxQ/edit) (`8 CP` Base Heritage across [Manelli](https://docs.google.com/document/d/1HiCjPprZmtlP1D2eCzyLqG9vO8YfpuiAdgEmest5uu8/edit) `43 CP`, [Syndess](https://docs.google.com/document/d/1R91TiFduNutCAoQQlbuqc3NlKM_MQxM0bnCW5MmX_QQ/edit) `30 CP`, [Murex](https://docs.google.com/document/d/1eJebBVlpreOCYCcCn6mEwvpakz0Oys-lCfM9OojOIHU/edit) `41 CP`, [Maantene](https://docs.google.com/document/d/12ZcLjWjiWvUszmAUfzv1MWe4Yc4rzvBPjo3Qu5BYmy0/edit) `41 CP`, and [Rakne](https://docs.google.com/document/d/1wh3JPGwd64IaVLFbwml2xgR177OVaMgRwIQHxsGXhBE/edit) `42 CP`; non-Collective discordant [Riezen](https://docs.google.com/document/d/1TKRlTm6inQnD7y2MhDWyHdw6cDN20NxFcAEMDkhcMnc/edit) `26 CP` outcasts).  
+   * **Faction Skill Package (20 SP) & 2 Free Faction Traits (0 CP):** Alertness, Athletics, Piloting, Stealth, Unarmed, Melee, Attune, Discipline (Mental), Knowledge (Nature, Science \[Biotechnology\], Survival, Tactics), Vocation (Engineer, Handler, Laborer). *(Standard 20-SP Preset: Alertness \+4, Knowledge \[Survival\] \+4, Knowledge \[Science — Biotechnology\] \+3, Athletics \+3, Attune / Discipline \[Mental\] \+3, Any Combat Skill \+3; 2 Free Faction Traits: Chorus Resonance & Pheromonal Directives and Genomatrix Continuity & Chrysalis Rite Access).*  
+   * **Recommended Features (-1 CP Discount):** Acute Sense, Adaptive Aspects, Awakened (Psychic), Biotechnology, Climber, Coordinated Assist, Fearless, Immortality (Genomatrix Re-Expression, Req: Ageless), Multidextrous, Resistance (Poison / Radiation Immunity), Uncanny Sense.  
+   * **CRISP Visual Semiotics:** Glossy matte-black obsidian chitin, emerald-green copper-hemocyanin gaskets, pulsating cyan pheromone pores, and biomechanical hive symmetry.
+
+#### **B. Aeld Providence Schisms & The Impyrium (`Q-127` through `Q-134`)**
+
+| Polity / Order | Narrative TL / ML | WS Mod | Prominent Species & Canon Anchors | 20-Point Skill Package Focus | Signature Recommended Features (-1 CP) |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| [Alterian Enclave — Celestine (Q-128)](https://docs.google.com/document/d/17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I/edit) | TL 3 / ML 4 | **\+3 WS** | [Alterian](https://docs.google.com/document/d/1mb92HVgtL3Ssl_gdeRhdQ7AblfDp20NZDhKM1UFqEsI/edit) (34 CP), [Kheen](https://docs.google.com/document/d/1tYdEdkPa0V0ANg8XyBhRYpeJ5iVQo_zejAQHtmtjk-M/edit) (16 CP), [Caprian](https://docs.google.com/document/d/1eWq2w7uUqi8ckiWN-x86RzoOGVJwT4F7aqAg2R_h0Co/edit) (15 CP), [Golem](https://docs.google.com/document/d/1FYBYf_g2vU-AE7NHQhn4CAxJz68Gz_HlYnOK_BflEM0/edit) (45 CP); High Meta (+10 CP) Upgrade Suggestion. | Academics, Diplomacy, Insight, Attune, Disciplines (Energy, Dimension, Matter), Knowledge (Appraisal, Culture, History, Metaphysics) | Awakened, Artificer, Centering, Discipline Focus, Educated, Magical Aptitude, Scholar |
+| [Silvermoon Vanguard — Doppelgangers (Q-131)](https://docs.google.com/document/d/1tHE9W-exdRo_QRcb-ehiIsWLg8L91SNX8qpBVqdQic4/edit) | TL 3 / ML 4 | **\+3 WS** | [Doppelganger](https://docs.google.com/document/d/16veHxGOSZoB9ptsz3K2Hh4XT0Ehs4U8Mu7Db5kL92ug/edit) (16 CP) & [Changeling](https://docs.google.com/document/d/1NBu7dpt0IaYUB8MTAkbp-O-qa0__Whnq5d9ZtwiUDfQ/edit) (10 CP) deep-cover operatives; High Meta (+10 CP) Upgrade Suggestion. | Stealth, Bluff, Expression (Disguise), Insight, Alertness, Knowledge (Investigation), Melee, Ballistic | Alter Form (Advanced), Blind-Fight, Deceitful, Sneak Attack (Codex: Silent Killer), Stealthy, Uncanny Dodge |
+| [Draconian Order — Vault Wardens (Q-129)](https://docs.google.com/document/d/1xFzJNIu_ZlcUOdEg5y7lwjz_LXTlqqGibQXAuOSJnJ8/edit) | TL 3 / ML 4 | **\+3 WS** | [Draconian Aeld](https://docs.google.com/document/d/1lbF3iyCTMV7MT4B_gO3bPZKFpvoflf_6LLKMGyggKwQ/edit) (28 CP) & [Golem](https://docs.google.com/document/d/1FYBYf_g2vU-AE7NHQhn4CAxJz68Gz_HlYnOK_BflEM0/edit) (45 CP) vault sentinels; High Meta (+10 CP) Upgrade Suggestion. | Melee, Defense, Athletics, Intimidate, Attune, Discipline (Energy, Matter), Knowledge (History) | Awakened, Combat Casting, Dragonkin Features, Empowered Strike, Energy Resistance, Power Attack |
+| [Kovian Tribunal — Nocturne (Q-130)](https://docs.google.com/document/d/18b5CFifd_C68EcLBAUXFd0mvaXM8NA-XjVB6UzLR7Xs/edit) | TL 3 / ML 4 | **\+3 WS** | [Kovian Nocturne](https://docs.google.com/document/d/1-UHwlHPsHbIfa7NyhACK5oTo-qLNvkW1N39oNJB2JYw/edit) (18 CP, innate Darksight; ruled by unnamed Grand Arbiter & 13-Arcanist Tribunal per RIP-014; 0-CP net Darkwalker \-\> [Eakren](https://docs.google.com/document/d/1l8ZQvXLN1P3wFLqubSJUWf1hX6Nalih_fajXI9_rK6k/edit) splinter). | Intimidate, Insight, Stealth, Alertness, Attune, Discipline (Entropy, Illusion), Academics, Knowledge (Culture — Law, Metaphysics), Melee | Awakened, Centering, Darksight, Darkwalker (2 CP \- 2 CP Monstrous Stigma \= 0 CP net), Discipline Focus, Fearless, Iron Will, Sneak Attack, Veiled Threat |
+| [Vajar Tribes — Wilder Primalcy (Q-132)](https://docs.google.com/document/d/1ni1TpHBSQOkqOe7jhb9PUjn1Qh18Obm4l17TaEFIakI/edit) | TL 1 / ML 4 | **\+0 WS** | [Vajar Wilder](https://docs.google.com/document/d/1EFcb12He3gXAawGZdGhFeKMjuWASNuoN2lRhDOpoak0/edit) (25 CP Bioluminescent Primal biology paired with tribal Iron-Druid geothermal rune-forging; \+20 CP cap-exempt Low Tech Choice-Bank option at TL 1). | Athletics, Stealth, Alertness, Unarmed, Melee, Attune, Discipline (Entropy, Matter), Knowledge (Nature, Survival) | Acute Sense, Alter Form (Animal), Animal Affinity, Awakened, Fast Heal, Natural Weapons, Rage, Tracker, Uncanny Sense, Weapon Specialization, Wild Speech |
+| [Impyrium Dominion — Shadow of the Sun (Q-133)](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit) | TL 3 (Heirloom TL 4\) / ML 3 | **\+3 WS** | [Base Humans](https://docs.google.com/document/d/1WjWmIc1AfirUAB7L-cKs-bHLoidLIxWTaVmglLpwPXM/edit) (14 CP, incl. ML 3 Halo-Interface Centurions), noble Praetorian [Digon](https://docs.google.com/document/d/1Kt3kKU6hvHaj0GoOaYJxijn0e9_KWwJmKcuZeFTjYPM/edit) (25 CP) cohorts, & rare remnant [Impyrium Psions](https://docs.google.com/document/d/1yFOVpEJWxmOQY6iXmc1Nqr0Fehju0aKH8I6a6NIVKXk/edit) (25 CP — regime monitors & enforcers) across Houses Sun, Iron Gate, and Veiled Star (RIP-040 & RIP-077). | Leadership, Intimidate, Diplomacy, Athletics, Melee, Energy, Heavy Weapons, Knowledge (History, Nobility, Religion, Tactics), Vocation (Soldier) | Benefit (Authority/Status — Highborn), Benefit (Equipment — Heirloom TL 4), Combat Expertise, Coordinated Assist, Devout, Iron Will, Potent Might, Tough |
+| [Radiant Impyrium — Enlightened Age & Crimson Star (Q-134)](https://docs.google.com/document/d/1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M/edit) | TL 4+ / ML 4 | **\+5 WS** | The ONLY remaining [Impyrium Regi](https://docs.google.com/document/d/1SP9SgAfdNpH9m6cFciaMMcskUayfzrcwFtoKyWXTFv4/edit) (37 CP) & secondary-caste [Impyrium Psions](https://docs.google.com/document/d/1yFOVpEJWxmOQY6iXmc1Nqr0Fehju0aKH8I6a6NIVKXk/edit) (25 CP), [Base Humans](https://docs.google.com/document/d/1WjWmIc1AfirUAB7L-cKs-bHLoidLIxWTaVmglLpwPXM/edit) (14 CP), & 200,000 [Digon](https://docs.google.com/document/d/1Kt3kKU6hvHaj0GoOaYJxijn0e9_KWwJmKcuZeFTjYPM/edit) (25 CP) shock-clones aboard Red Prince Sepet Tytain's Crimson Star Grand Armada (RIP-040, RIP-041 & RIP-077). | Academics, Athletics, Diplomacy, Leadership, Attune, All Disciplines, Knowledge (Metaphysics, Physics, Science, Technology), Vocation (Architect, Engineer, Soldier) | Awakened, Artificer, Benefit (Wealth/Status/Aegis/Psycholith Attunement), Centering Expert, Discipline Expertise, Educated, Eidetic Memory, Focused Center, Harmonious Center, Inspired Reason, Magical Aptitude, Master Craftsman, Mind Link, Tech Interface, Technologist, Telepathy |
+
+### **IV. Consolidated Minor & Archetypal Factions Matrix (01 – 25\)**
+
+| \# | Archetypal Faction | Narrative TL / ML | WS Mod | Canonical 20-Point Faction Skill Package (0 CP) | Recommended Features (-1 CP Discount) | CRISP Visual Semiotics |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| **01** | [Alien Enclave (Q-135)](https://docs.google.com/document/d/1Fx7Zj-JBUkWSojMGhW3pqnyenZs3qNFgAX8R0Anhav4/edit) | TL 3 / ML 3 | \+1 WS | Alertness (+5), Knowledge (Culture) (+5), Knowledge (Culture — Xenology) (+4), Knowledge (Survival) (+3), Stealth (+3) | Acute Sense, Biotechnology, Danger Sense, Darksight, Life Support (Codex: Adapted), Low Light Vision, Resistance, Scent, Telepathy, Uncanny Sense | Non-Euclidean organic spires, bioluminescent atmospheric filters, iridescent xeno-alloys. |
+| **02** | [Artificial Life (Q-136)](https://docs.google.com/document/d/1vE6CNDwu3UbxdnsNYF9F3eR-JUorRjJ_RJ0msOWXTvE/edit) | TL 4 / ML 0 | \+3 WS | Knowledge (Computers) (+5), Knowledge (Technology) (+5), Vocation (Engineer) (+4), Alertness (+3), Energy (+3) | Algorithmic Cognition, Augmented, Coding Master, Computer Specialist, Digital Expert, Gearhead, Insightful Reason, Lightning Calculator, Multiplexing, Technologist | Clean server monoliths, exposed fiber-optic neural bundles, brushed titanium chassis. |
+| **03** | [Corporate Syndicate (Q-137)](https://docs.google.com/document/d/1FGzrxBOHeg5L-s7r-bL1dsjOkhk9-WDEp0cc_G4PWcc/edit) | TL 4 / ML 1 | \+3 WS | Knowledge (Business) (+5), Diplomacy (+5), Bluff (+4), Knowledge (Computers) (+3), Insight (+3) | Benefit (Clearance), Benefit (Wealth), Connected, Contacts, Deceitful, Educated, Influence, Master Plan, Persuasive, Well Informed | Glass-and-steel boardrooms, holographic stock tickers, tailored ballistic suits. |
+| **04** | [Criminal Cartel (Q-138)](https://docs.google.com/document/d/1K3Op9baRsN6rpVVbbMl15IQXs_uvS1hpBkO3kQtmAEc/edit) | TL 3 / ML 1 | \+2 WS | Streetwise (+5), Stealth (+5), Bluff (+4), Intimidate (+3), Ballistic (+3) | Ambidextrous, Benefit (Identity), Blind-Fight, Connected (Black Market), Contacts, Deceitful, Nimble Fingers, Sneak Attack, Uncanny Dodge, Veiled Threat | Neon-lit back-alley dens, concealed subdermal weapons, encrypted cred-sticks. |
+| **05** | [Cosmic Justice Order (Q-139)](https://docs.google.com/document/d/1_1yfFGek7p2D5rNWpCq0IZmiVDtggbHCVOF0LeSuuug/edit) | TL 4 / ML 4 | \+2 WS | Insight (+5), Melee (+5), Attune (+4), Discipline (Entropy) (+3), Intimidate (+3) | Assessment, Awakened, Believer, Channel Smite, Devout, Empowered Strike, Fearless, Iron Will, Sense (Evil), True Faith | Burnished silver-and-gold adjudicator plate, glowing energy glaives, orbital tribunal halls. |
+| **06** | [Cosmic Horror Cult (Q-140)](https://docs.google.com/document/d/1XfpciOOy_r01STrfr2W1yDQIzdmA-_hBo2w1FDGOcrQ/edit) | TL 3 / ML 4 | \+1 WS | Knowledge (Metaphysics) (+5), Attune (+5), Discipline (Entropy) (+4), Bluff (+3), Stealth (+3) | Awakened (Void), Centering, Darksight, Deceitful, Discipline Focus, Eldritch Heritage, Fearless, Iron Will, Sense (Uncontrolled), Telepathy | Non-Euclidean obsidian altars, ink-black void smoke, bruised-violet reality fractures. |
+| **07** | [Environmental Wardens (Q-141)](https://docs.google.com/document/d/1yPrA9HWvkEg3RX8-P8ZCvFRuEKDZQiLgIpm4XS3kYIs/edit) | TL 3 / ML 3 | \+1 WS | Knowledge (Nature) (+5), Knowledge (Survival) (+5), Stealth (+4), Athletics (+3), Alertness (+3) | Acute Sense, Animal Affinity, Awakened (Nature), Climber, Endurance, Naturalist, Self Sufficient, Skill Focus (Stealth — Camouflage), Tracker, Wild Speech | Camouflaged canopy outposts, solar-weave cloaks, living botanical barriers. |
+| **08** | [Genetic Engineering Lab (Q-142)](https://docs.google.com/document/d/1HJKqIwyTlyqhSrW7MBwDT--6y1XbGMasOUoduuKQCHQ/edit) | TL 4 / ML 2 | \+3 WS | Knowledge (Medicine) (+5), Knowledge (Science) (+5), Knowledge (Nature) (+4), Knowledge (Computers) (+3), Knowledge (Investigation) (+3) | Analytical Sense, Augmented, Biotechnology, Biotechnologist, Educated, Fast Heal, Medic, Regeneration, Researcher, Scholar | Sterile white cloning vats, glowing emerald nutrient fluid, helical holo-displays. |
+| **09** | [Hive Mind Collective (Q-143)](https://docs.google.com/document/d/1E7Pu6AjlCXUjuJRYmIRDmvpYteDMBN5k32djganqE5o/edit) | TL 3 / ML 4 | \+2 WS | Attune (+5), Discipline (Mental) (+5), Alertness (+4), Athletics (+3), Unarmed (+3) | Awakened (Psychic), Bonded, Combat Reflexes, Coordinated Assist, Danger Sense, Fearless, Mind Link, Shared Senses, Sleepless, Telepathy | Symmetrical hexagonal resin galleries, synchronized multi-limbed drones, psychic hum. |
+| **10** | [Interstellar Diplomats (Q-144)](https://docs.google.com/document/d/13GsssI0QWQyxLj5XHxa9d4KdhypBnuw7Q11Ho-xnjbY/edit) | TL 4 / ML 2 | \+3 WS | Diplomacy (+5), Insight (+5), Knowledge (Culture) (+4), Knowledge (Language) (+3), Vocation (Ambassador) (+3) | Attractive, Benefit (Immunity), Benefit (Status), Educated, Golden Smile, Influence, Inspiring Personality, Linguist, Persuasive, Silver Tongue | Orbital embassy rings, translucent peace-shields, ceremonial robes of state. |
+| **11** | [Mercenary Company (Q-145)](https://docs.google.com/document/d/1ta761m6u6iKGJMdKp5L05zWey0LbP5wODNKCRs_kO3Q/edit) | TL 3 / ML 1 | \+2 WS | Ballistic (+5), Melee (+4), Knowledge (Tactics) (+4), Athletics (+4), Intimidate (+3) | Burst Attack, Combat Reflexes, Combat Skill Focus, Combat Specialist, Dead Aim, Defensive Combat Training (Codex: Armor Proficiency), Diehard, Power Attack, Quick, Tough, Weapon Specialization | Carbon-scored assault plate, unit insignias painted on pauldrons, gunship hangars. |
+| **12** | [Military Armada (Q-146)](https://docs.google.com/document/d/1Ajt5TtRT-bovpirSiD7AsD6UnC_MQ6earsTTiXf-aMI/edit) | TL 3 / ML 1 | \+2 WS | Any Combat Skill \[Codex: Combat: Any\] (+5), Knowledge (Tactics) (+5), Vocation (Soldier) (+4), Athletics (+3), Intimidate (+3) | Benefit (Authority), Born Leader, Combat Expertise, Coordinated Assist, Defensive Combat Training, Endurance, Iron Will, Master Plan, Skill Focus (Tactics), Tough, Weapon Specialization | Standardized regimented battle-plate, orbital starbases, massed artillery formations. |
+| **13** | [Mutant Underground (Q-147)](https://docs.google.com/document/d/1NhvgYJRm3SeLzSBOUnAI9jcHLzdTXYEEInDiBh-kuK8/edit) | TL 2 / ML 3 | \+0 WS | Knowledge (Survival) (+5), Stealth (+5), Streetwise (+4), Unarmed (+3), Athletics (+3) | Acute Sense, Danger Sense, Darksight, Diehard, Endurance, Fast Heal, Great Fortitude, Life Support (Codex: Adapted), Natural Weapons, Resistance | Sub-city sewer sanctuaries, asymmetrical bio-mutations, salvaged hazard gear. |
+| **14** | [Planetary Defense (Q-148)](https://docs.google.com/document/d/1sov5fSFdkzGT3r2TdzeVD2BOAAVuTvns6zggp80uxFo/edit) | TL 3 / ML 1 | \+1 WS | Alertness (+5), Piloting (+4), Ballistic (+4), Knowledge (Survival) (+4), Vocation (Constable) (+3) | Benefit (Authority), Benefit (Status — Local / Codex: Home Ground), Defensive Combat Training, Dodge, Endurance, Gifted Pilot, Mobility, Perceptive (Codex: Alertness), Self Sufficient, Tough | Surface bunker networks, atmospheric interceptor wings, planetary customs checkpoints. |
+| **15** | [Political Movement (Q-149)](https://docs.google.com/document/d/11RtE8gjf4iLjpdX4VnIr6edM8HXLksqC_kR2t-vCHNE/edit) | TL 3 / ML 1 | \+2 WS | Diplomacy (+5), Expression (Oratory) (+5), Leadership (+4), Insight (+3), Knowledge (History) (+3) | Benefit (Status), Born Leader / Natural Leader, Connected, Contacts, Influence, Inspiring Personality (Codex: Charismatic), Motivating Persona, Persuasive, Silver Tongue, Well Informed | Floodlit senate podia, holographic campaign banners, roaring public plazas. |
+| **16** | [Post-Apocalyptic Clan (Q-150)](https://docs.google.com/document/d/1FN7bD90jq3LKIwSjzfnQBrqODeuzhM_MXEgJXsrcC8g/edit) | TL 2 / ML 1 | \+0 WS | Knowledge (Survival) (+5), Vocation (Salvager) (+5), Athletics (+4), Alertness (+3), Melee (+3) | Diehard, Endurance, Fast Heal, Great Fortitude, Resistance (Radiation), Self Sufficient, Skill Focus (Vocation: Salvager / Codex: Scavenger), Tough, Tracker, Weapon Improvisation (Codex: Improvised Weapons) | Rad-shielded scrap fortresses, gas masks, spiked rover convoys across ash wastes. |
+| **17** | [Rebel Insurgency (Q-151)](https://docs.google.com/document/d/1VeRf1RByGURRCp9OdK0mwHr_Hr-RYfG9Ezc28382DuQ/edit) | TL 3 / ML 1 | \+0 WS | Stealth (+5), Vocation (Demolitionist) (+5), Streetwise (+4), Ballistic (+3), Bluff (+3) | Blind-Fight, Connected, Contacts, Deceitful, Mobility, Seize Initiative (Codex: Ambush), Skill Focus (Knowledge: Tactics / Codex: Guerilla Tactics), Skill Focus (Stealth — Camouflage), Sneak Attack, Stealthy | Hidden canyon bases, holo-disguise cloaks, improvised plasma charges. |
+| **18** | [Religious Cult (Q-152)](https://docs.google.com/document/d/1LglYO-zunjKz_sScQ9p0059SNdH4bxupAsUMXeIg_Vw/edit) | TL 2 / ML 3 | \+1 WS | Knowledge (Religion) (+5), Insight \[Perception Base INT \+ WIS; Codex: Willpower/Insight\] (+5), Attune (+4), Expression (Oratory) (+3), Intimidate (+3) | Awakened (Divine), Believer, Devout, Fearless, Indomitable Will, Inspiration, Iron Will, Karmic Blessing, Persuasive, True Faith | Incense-filled catacombs, gilded reliquaries, ecstatic chanting congregations. |
+| **19** | [Sentient Intelligence (Q-153)](https://docs.google.com/document/d/1wUTvG-XovAP2PXegLG9x43w_2c8CJVLTUzdpIPRp7sM/edit) | TL 5 / ML 3 | \+4 WS | Knowledge (Computers) (+5), Knowledge (Science) (+5), Knowledge (Technology) (+4), Academics (+3), Piloting (+3) | Algorithmic Cognition, Coding Master, Computer Specialist, Digital Expert, Eidetic Memory, Inspired Reason, Lightning Calculator, Mental Alacrity, Multiplexing, Photographic Memory | Zero-Kelvin quantum server cores, holographic avatar projections, drone swarms. |
+| **20** | [Space Exploration Corps (Q-154)](https://docs.google.com/document/d/16U29H-RRV0jPwY53_KtLw8T7EO0XnJaR_5sTbF3SsDw/edit) | TL 4 / ML 2 | \+2 WS | Piloting (+5), Knowledge (Navigation) (+5), Knowledge (Science) (+4), Knowledge (Survival) (+3), Alertness (+3) | Ace Pilot, Danger Sense, Educated, Gifted Pilot, Linguist, Naturalist, Skill Focus (Knowledge: Navigation / Codex: Cartographer), Skill Focus (Knowledge: Survival / Codex: Explorer), Spacer, Zero G Training | Long-range survey cruisers, multi-spectrum sensor domes, planetary lander pods. |
+| **21** | [Space Pirate Fleet (Q-155)](https://docs.google.com/document/d/16vglP4oy8KoSUvqNjDJrqPaTv0HF9ouklRhv-noXbIs/edit) | TL 3 / ML 1 | \+1 WS | Piloting (+5), Intimidate (+5), Ballistic (+4), Melee (+3), Acrobatics (+3) | Ambidextrous, Charmed (Codex: Daredevil), Combat Reflexes, Connected (Black Market), Coordinated Assist (Codex: Boarding Party), Gifted Pilot, Lightning Reflexes (Codex: Quick-Draw), Persuasive (Codex: Intimidating Prowess), Two-Weapon Fighting, Zero G Training | Skull-stenciled corvettes, magnetic boarding grapples, zero-G cutlasses and blasters. |
+| **22** | [Space Religion — Luminism (Q-156)](https://docs.google.com/document/d/14aQcZvpYCmT6uqpgosmd6IC1Fv60kdWuteHhUn2AKRM/edit) | TL 3 / ML 4 | \+2 WS | Knowledge (Metaphysics) (+5), Knowledge (Religion) (+5), Attune (+4), Diplomacy (+3), Insight (+3) | Awakened, Balanced Center, Believer, Centering, Devout, Discipline Focus, Harmonious Center, Iron Will, Karmic Blessing, True Faith | Starlight observatory temples, white-and-gold vestments, harmonic crystal choirs. |
+| **23** | [Space Tourism Guild (Q-157)](https://docs.google.com/document/d/1xm_mE_r5IFE-E7CTpQwrZj-QUKIRdZxBWQSqNTlPk7M/edit) | TL 4 / ML 2 | \+3 WS | Diplomacy (+5), Expression (Any) (+5), Piloting (+4), Vocation (Courtesan / Administrator — Hospitality) (+3), Barter (+3) | Attractive, Benefit (Wealth), Connected, Contacts, Entertaining, Golden Smile, Graceful, Linguist, Silver Tongue (Codex: Charming), Social | Orbital casino rings, panoramic zero-G luxury yachts, holo-entertainment suites. |
+| **24** | [Supernatural Cabal (Q-158)](https://docs.google.com/document/d/1xDpXp6jF7N2_TuD1euwYhm8YlSA-kpOM_TXVG51qNh0/edit) | TL 3 / ML 4 | \+2 WS | Attune (+5), Discipline (Any) (+5), Knowledge (Metaphysics) (+4), Stealth (+3), Insight (+3) | Aptitude, Awakened, Centering, Discipline Empower, Discipline Focus, Eldritch Heritage, Familiar, Magical Aptitude, Sense (Magic), Versatile Source | Ward-inscribed penthouse sanctums, Aetherium talismans, twilight ritual circles. |
+| **25** | [Technological Guild (Q-159)](https://docs.google.com/document/d/19jGS6Gr_3b7VcIZDxoHBC4xGieZl4MRP48mY9NYIe4o/edit) | TL 4 / ML 1 | \+3 WS | Knowledge (Technology) (+5), Vocation (Engineer) (+5), Knowledge (Computers) (+4), Vocation (Mechanic) (+3), Knowledge (Physics) (+3) | Artificer, Computer Specialist, Educated, Gearhead, Insightful Reason, Logical, Master Craftsman (Codex: Inventor), Skill Focus (Technology), Technologist | Orbital research foundries, multi-jointed exo-rigs, glowing blueprint holotables. |
+
+### **V. Modular Faction Construction Protocol, Unified Master Format & 11-Faction Aesthetic Matrix**
+
+#### **A. Four-Phase Modular Faction Construction Protocol ([99\. MODULAR FACTION MATRIX](https://docs.google.com/document/d/1qdnXYUi3xVykIZg-3iwjol5GECCyMqdX5sNUAmwqglY/edit))**
+
+To ensure mechanical and narrative consistency across the Tangent Universe, Architects creating custom sector polities, breakaway colonies, or sub-factions follow this four-phase construction protocol so that polities of equivalent scale operate on identical mechanical baselines:
+
+* **1\. Phase 1 — Archetype Selection:** Select one primary sociological archetype to establish the faction's mechanical baseline, core skill groups, and baseline wealth range:
+
+| Faction Construction Archetype | Primary Strategic Focus | Key Skill Groups | Implied Operator WS Mod Baseline |
+| :---- | :---- | :---- | :---- |
+| **Militaristic** | Conquest / Defense | Any Combat Skill, Knowledge (Tactics), Leadership | Moderate (+1 to \+2 WS) |
+| **Corporate / Mercantile** | Profit / Efficiency | Vocation (Administrator), Diplomacy, Barter, Knowledge (Business) | High (+3 to \+4 WS) |
+| **Religious / Cult** | Dogma / Purity | Academics / Knowledge (Religion), Insight, Diplomacy / Intimidate | Variable (+0 to \+4 WS) |
+| **Technological** | Innovation / Logic | Knowledge (Science, Technology, Physics, Computers), Vocation (Engineer) | High (+2 to \+5 WS) |
+| **Criminal / Syndicate** | Illicit Gain / Control | Streetwise, Stealth, Intimidate, Bluff | Variable (Black Market \+1 to \+2 WS) |
+| **Exploration / Academic** | Discovery / Knowledge | Piloting, Knowledge (Survival, Navigation, Science) | Moderate (+1 to \+2 WS) |
+| **Agrarian / Colony** | Survival / Growth | Knowledge (Nature, Survival), Vocation (Farmer, Laborer) | Low (+0 to \+1 WS) |
+| **Isolationist / Alien** | Preservation / Xenophobia | Stealth, Alertness, Knowledge (Culture — Xenology) | Variable (+0 to \+3 WS) |
+
+* **2\. Phase 2 — Mechanical Skeleton:**  
+  * **Technological Level (TL 0–5) & Metafocus Level (ML 0–5):** Defines civilizational industrial and metaphysical capability (TL 0 Primitive; TL 1 Archaic/Metal Age; TL 2 Industrial/Combustion; TL 3 Standard Stellar/FTL/Energy Shields; TL 4 Enhanced Stellar/Anti-Grav/Nanotech/Psi-Tech; TL 5 Metaphysical/Post-Scarcity/Polymatter). Per LAW-32 and LAW-34, Faction TL / ML values serve as 0-CP narrative baselines while Operators start at personal TL 3 / ML 3 (receiving High Tech / High Meta \+10 CP Upgrade Suggestions at TL 4–5 / ML 4–5 and 100% cap-exempt Low Tech / Low Meta \+10 CP Choice-Bank refunds below TL 3 / ML 3).  
+  * **Operator EUFT Faction WS Mod vs. Volume II Planetary Infrastructure Modifiers:** Operator character creation strictly uses the **17-Row EUFT Faction WS Mod Scale (+0 to \+6 WS)** in Section I above — **Struggling (+0 WS)** (Outworlds, Coalition, Vajar), **Stable (+1 to \+2 WS)** (Dynasty, Auluran, Kitin), **Affluent (+3 WS)** (Alterian, Silvermoon, Draconian Order, Kovian Tribunal, Impyrium Dominion, Entari), and **Hyper-Wealthy (+4 to \+6 WS)** (Ascendancy \+4, Syndicate \+4, Radiant Impyrium \+5, Mekan \+6). Raw planetary industrial wealth modifiers (TL 0: \-4, TL 1: \-2, TL 2: \+0, TL 3: \+2, TL 4: \+4, TL 5: \+8) apply exclusively to Volume II planetary macro-trade and sector generation in [99\. MODULAR FACTION MATRIX](https://docs.google.com/document/d/1qdnXYUi3xVykIZg-3iwjol5GECCyMqdX5sNUAmwqglY/edit).  
+  * **Faction Skill Package (20 Points at 0 CP) & 2 Free Faction Traits (0 CP):** Establish both the broad culturally eligible skill list and a 20-SP Standard Preset across 4 to 6 foundational skills (+5 / \+4 / \+3 / \+3 / \+3 / \+2 or \+5 / \+5 / \+4 / \+3 / \+3), alongside **2 Free Faction Traits at 0 CP** (LAW-04 & RIP-004).  
+  * **Curated Recommended Features (10–16 Features at \-1 CP Discount):** Curate 10 to 16 faction-signature features from [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) eligible for the \-1 CP discount (2 CP instead of 3 CP, stacking down to a 1 CP floor).  
+* **3\. Phase 3 — Narrative Architecture ("Cultural Software"):**  
+  * **Governance:** Political operating system (such as Cyberocracy, Feudal Monarchy, Neural Consensus, or Biomorphic Hive-State).  
+  * **Law Level (1–10 Scale):** Degree of state surveillance, weapon restriction, and enforcement style (such as Lawless Drift vs. Dual Marshal/Ranger Enforcement vs. Algorithmic Compliance).  
+  * **Sociological Hooks:** Daily lived reality of citizens (such as subscription-tier citizenship in the Syndicate or *Noblesse Oblige* caste duty in the Dynasty).  
+* **4\. Phase 4 — Kinetic Semiotics (Aesthetics):**  
+  * **Architecture & Shape Language:** Dominant structural geometry (Hexagons, Crystalline Spires, Gothic Ramparts, World-Trees, Brutalist Terraces).  
+  * **Materials:** Signature physical substrates (White Psycholith Ceramic, Rusted Salvage Steel, Living Chitin/Ironwood, Shadow-Glass, Liquid Polymatter).  
+  * **Lighting & Mood:** Atmospheric illumination (Cyan Neon, Golden Hour Hearthlight, Sodium Vapor Haze, Bioluminescent Moss Glow).
+
+#### **B. Unified Faction Master Format (Sections I–VIII Canonical Dossier Schema)**
+
+Every standalone faction dossier (`Q-118` through `Q-159`) synthesizes these eight standardized sections ([Faction Template](https://docs.google.com/document/d/1zS3KIu0cYfsKIyziq2ijiua5sw3Dl0qDJCXbD0foAj4/edit) & [\-- Unified Faction Master Format](https://docs.google.com/document/d/15QTIG8V4Mr7t4xq9jOGZ3cUCrZPQ7OvfLe_jLM_KWf0/edit)) as clean leaf modules (with zero top-level `Authority Block` or `Part III Discrepancy Ledger` wrappers per LAW-01 & LAW-26):
+
+* **1\. Section I — Detailed Faction Description:** Comprehensive historical and geopolitical Overview, 3–5 Key Themes, and Relationship to Others across major powers.  
+* **2\. Section II — Core Identity:** Official Designation, Colloquialisms, Archetype, Capital / Key World (with UWP/Planetary code where established), Symbol / Sigil, Driving Mandate, and Motto.  
+* **3\. Section III — Sociological Profile:**  
+  * **Ideology & Culture:** Core Beliefs, Social Structure, Species Diversity & Demographics, View on Outsiders, and Law & Order.  
+  * **Governance:** Government Type, Leadership, and Succession.  
+* **4\. Section IV — Strategic Assets:**  
+  * **Economy & Tech:** Narrative Tech Level (TL 1–5), Narrative Meta Level (ML 0–5), EUFT Wealth Modifier (+0 to \+6 WS), Primary Exports, and Economic Model.  
+  * **Military Profile:** Doctrine, Key Units, Naval Assets, and Unique Tech / Materials (enforcing mandatory EUFT Cr / WS hardware costs on all implants, bio-grafts, and relics per LAW-13, Matrix Points \[MP\] on shields per LAW-02, and Cross-Domain Diminishing Returns Armor Stacking per LAW-03).  
+* **5\. Section V — Mechanics (Game Data):** Prominent Playable Species (linked to locked fixed-CP packages in [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) per LAW-33), Dual-Mode Faction Skill Package (20 Points at 0 CP), **Key Faction Features / 2 Free Faction Traits at 0 CP** (or \[FRAMEWORK SLOT ESTABLISHED — PENDING AUTHOR POPULATION\] per RIP-004), Typical Character Archetypes (8–15 roles mapped to [1.02 ARCHETYPES](https://docs.google.com/document/d/1iBQfvuKzAmL7JBWbYlK6MgLV8a41R9nJnTornzRSvAI/edit)), Recommended Features (-1 CP Discount, 1 CP floor), and LAW-32 / LAW-34 Choice-Bank notes.  
+* **6\. Section VI — Visual Synthesis Protocols (Aesthetics):** Rendering Standards (HI-FI CHROMA 8k, HI-FI INK, and HI-FI SKETCH), Design Language (Keywords, Primary/Secondary/Accent Palette), Lighting & Shape Language, Architecture & Environment (Cityscape, Interiors), The Arsenal (Melee, Ranged, Light/Medium/Heavy Armor), Mecha & Vehicular Assets, and Image Synthesis Guidance.  
+* **7\. Section VII — Asset Appendices (Databases):** Unabridged quantitative tables for **Architectural Databases (Buildings)** (Structure \| Scale / Footprint \| Height \| SP \| DR \| UDU Modules \| EUFT Crafting CR & Value \[Cr\] \| Primary Function) and **Vehicular & Mecha Databases** (Vehicle / Mecha \| Classification / Size & Scale \| Pre-Calculated SP \| DR \| Defense \| UDU Mounts \| EUFT Crafting CR & Value \[Cr\] \| Primary Loadout & Propulsion — enforcing CR & Cr nomenclature per LAW-08, UDU 10:1 scaling where 10 Nodes \= 1 Socket, 10 Sockets \= 1 Mount, 10 Mounts \= 1 Module, and **pre-calculated SP** with Scale Multipliers applied strictly to weapon damage, movement speed, area of effect, and range).  
+* **8\. Section VIII — Expansion Modules:** Deep-dive modules covering Technical / Lore Expansions (Psi-Tech, Psycholith, The Mesh, Biomorphic Fabrication, The Chorus), Planetary Systems, Historical Archives (The Age of Radiance, The Severance, The Great Neglect), Common Personas, and Narrative Scene Vignettes.
+
+#### **C. Three-Mode Visual Synthesis Rendering Standards (`HI-FI CHROMA` `8k`, `HI-FI INK` & `HI-FI SKETCH`) & Form Modifiers (`Templates A–F`)**
+
+* **1\. Mode 1 — Primary Cinematic Standard: `HI-FI CHROMA` (`8k` Photorealistic Cinematic / Unreal Engine 5 Key Art):**  
+  * **Rendering Tokens (`HI-FI CHROMA`):** Photorealistic Cinematic Art, 8k resolution, high-fidelity CG cinematic, AAA game key art, cinematic hyper-realistic 3D illustration, Unreal Engine 5 render style, physical-based rendering (PBR) shaders, lineless rendering, volumetric form, hyper-realistic textures, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, ray-traced reflections, global illumination, deep chiaroscuro, low-key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, subtle chromatic aberration, ambient occlusion, realistic skin specular highlights, micro-detail surface textures, cinematic composition, rule of thirds, anamorphic bokeh, high-end digital art, 16:9 widescreen aspect ratio.  
+  * **Negative Prompt Tokens (`HI-FI CHROMA`):** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, flat shading, low-poly, mobile game graphics, basic 3D, plastic skin, waxy textures, airbrushed, smooth, doll-like, fuzzy, blurry, messy, watermark, text, anime, cel-shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, bad anatomy, simple textures, low-quality CGI, flat lighting.  
+  * **`HI-FI CHROMA` Form Modifiers (`Templates A–F`):**  
+    * **Template A — Master Shot (Default):** Standard 50mm lens, eye-level camera angle, balanced cinematic framing, mid-shot composition, seamless environmental integration, natural depth of field, focused subject presence, grounded staging, dynamic pose.  
+    * **Template B — Close-Up / Portrait:** Macro photography, 85mm lens, extreme shallow depth of field, micro-detail skin pores, magnified material definition, heavy wool texture, herringbone weave, rigid denim stacking, leather patina, frayed edges, tactile realism, soft box chiaroscuro, Rembrandt lighting, vivid eye catchlight, precise focal point.  
+    * **Template C — Character Concept Sheet:** Multi-angle character reference sheet, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, ((full body front view), (full body back view), (full body right side view), (full body left side view), (detailed face close-up profile)), seamless blending between panels, maintaining consistent chiaroscuro, specular highlights, and volumetric form across all angles.  
+    * **Template D — Architectural Establishing Shot:** Wide-angle landscape photography, 24mm tilt-shift lens, sweeping 3-point perspective, immense atmospheric depth, natural ambient light occlusion, realistic water reflections, wet pavement sheen, extreme scale comparison, monumental imposition, intricate structural facade details, \[brutalist geometry OR organic curvature\], photorealistic environmental integration.  
+    * **Template E — Vehicle / Mech Design:** High-end industrial photography, \[rolling action shot OR low-angle static display\], 35mm lens, directional motion blur (if moving), anisotropic metallic reflections, micro-detailed carbon fiber weave, brushed steel grain, wet oil stains, heat-discolored exhaust pipes, viscous hydraulic fluids, distressed rubber texture, scratched metal patina, heavy mechanical realism.  
+    * **Template F — Interior / Diorama Space:** Architectural interior photography, 50mm lens, progressive depth of field, suspended dust particles in sharp light shafts, light refracting through glass and dense plastics, authentic diegetic lighting, practical ambient light sources, complex shadow casting, \[claustrophobic framing OR expansive wide-angle\], hyper-realistic narrative clutter, lived-in environmental storytelling.  
+* **2\. Mode 2 — Graphic-Novel Standard: `HI-FI INK`** ([\-- Unified Faction Master Format](https://docs.google.com/document/d/15QTIG8V4Mr7t4xq9jOGZ3cUCrZPQ7OvfLe_jLM_KWf0/edit)):  
+  * **Rendering Tokens (`HI-FI INK`):** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.  
+  * **Negative Prompt Tokens (`HI-FI INK`):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.  
+  * **`HI-FI INK` Form Modifiers (`Templates A–F`):**  
+    * **Template A — Master Shot:** Base HI-FI INK rendering tokens without extra camera overrides; balanced mid-shot graphic panel framing.  
+    * **Template B — Close-Up / Portrait:** Extreme close-up comic panel, stark facial shadows, intense chiaroscuro, pure black recessed areas, detailed iris color blocking, sharp planar facial structure, heavy fabric folds, graphic texture rendering, deep ink washes, striking eye catchlight, dramatic graphic rim light.  
+    * **Template C — Character Concept Sheet:** Graphic novel character turnaround sheet showing five distinct views, ((full body front view), (full body back view), (full body right side view), (full body left side view), (detailed face close-up profile)), clean highly detailed array on a single sheet with minimal flat or graphic gradient background.  
+    * **Template D — Architectural Establishing Shot:** Dynamic wide establishing panel, extreme 3-point perspective, atmospheric color blocking, deep shadow recesses, graphic silhouette framing, stark architectural geometry, monumental scale, intricate graphic facade details, painted texture mapping, hyper-detailed environment illustration.  
+    * **Template E — Vehicle / Mech Design:** Dynamic action panel or static concept angle, extreme foreshortening, stylized speed/motion effects, hard-edged metallic reflections, high-contrast surface rendering, graphic grime and oil stains, heavy solid black shadows in mechanical recesses, functional design realism, striking comic book angle.  
+    * **Template F — Interior / Diorama Space:** Dramatic interior panel setting, stark light shafts, graphic dust motes, heavy cast shadows sweeping across room, complex planar occlusion, ambient color blocking, narrative clutter rendered in high contrast, deep ink recesses in corners, expansive framing.  
+* **3\. Mode 3 — Technical Draftsmanship Standard: `HI-FI SKETCH`** ([1.04. MINOR FACTIONS](https://docs.google.com/document/d/1jcn_ct00P3zdOmiChpHrdxmIcU7yl5xwtXhgBLU2XFk/edit) `Q-135`–`Q-159` Framework):  
+  * **Rendering Tokens (`HI-FI SKETCH`):** Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, precise contour lines, intricate cross-hatching, stipple shading, dynamic line weight, mostly monochrome, black ink on clean paper, subtle selective color accents, architectural precision, traditional media aesthetic, highly detailed draftsmanship, volumetric cross-hatching, expressive ink strokes, clean negative space, technical illustration qualities, crisp line execution.  
+  * **Negative Prompt Tokens (`HI-FI SKETCH`):** photorealism, photography, raw photo, 3d render, CGI, oil painting, watercolor, lineless, soft shading, airbrushed, blurred, depth of field, out of focus, gradient mesh, flat colors, heavy block shading, smudged, messy lines, scratchy, poorly drawn contours, text, watermark, anime, comic book coloring, cinematic lighting.  
+  * **Faction-Specific Ink Accent Protocol:** Ground monochrome micron-pen line art in each polity's identity using 1 to 2 selective Copic marker splash accents (such as royal-blue forcefield lines and silver trim for Ascendancy, crimson heraldic washes for Dynasty, cerulean data-lines for Syndicate, or emerald bioluminescent dots for Auluran and Kitin).  
+  * **`HI-FI SKETCH` Form Modifiers (`Templates A–F`):**  
+    * **Template A — Master Shot:** Standard 50mm lens, eye-level camera angle, balanced cinematic framing, mid-shot composition, seamless environmental integration, dynamic line weight, clean paper negative space.  
+    * **Template B — Close-Up / Portrait:** Extreme macro ink details, highly visible pen strokes, intricate facial cross-hatching, dense stippling for core shadows, sharp ink contours, distinct fine-liner weights, detailed eye shading using pure line work, single-color selective marker accent.  
+    * **Template C — Character Concept Sheet:** Character design sketchbook page, precise anatomical draftsmanship, five-panel turnaround views, ((full body front view), (full body back view), (full body right side view), (full body left side view), (detailed face close-up profile)), faint construction lines visible, clean white paper background, highly detailed costume line art, organized sketch array.  
+    * **Template D — Architectural Establishing Shot:** Architectural ink rendering, traditional multi-point perspective drafting, precise vanishing points, technical drawing style, dense structural cross-hatching, faint wireframe accents, intricate masonry or composite line art, monumental scale conveyed through line density, pure white background.  
+    * **Template E — Vehicle / Mech Design:** Industrial design sketch, technical pen illustration, dynamic perspective, wireframe construction lines, high-contrast mechanical hatching, metallic reflections rendered purely in ink lines, exploded view callout accents, selective Copic design marker color splash.  
+    * **Template F — Interior / Diorama Space:** Environmental perspective sketch, complex spatial line art, diegetic lighting rendered via varying hatching density, architectural interior drafting, detailed narrative clutter rendered in pure line work, varying line thickness to simulate depth and atmospheric perspective.
+
+#### **D. Canonical 11-Faction Skill Usage & Aesthetic Matrix**
+
+| Faction & Tier | Cultural Skill Specializations & Operational Usage | CRISP Aesthetic Key, Palette & Lighting |
+| :---- | :---- | :---- |
+| **ALTERIAN ENCLAVE** (TL 3 Standard / ML 4 High) | Diplomacy (Social — primary galactic mediator); Academics (Mental — History and Arcane theory); Attune (Meta — foundational magic and psionics); Discipline — Matter: Transmutation (Meta — signature "Crystal-Molding" architecture and art); Knowledge — Appraisal (Mental — valuing rare artifacts and trade goods); Insight (Social — reading the true intentions of shorter-lived species). | **Interstellar High-Fantasy (Ceramic/Wood)** — Primary: Crystal, Wood, Natural Colors. Accents: Visualized Sound Wave Colors, Polished Ceramic. Lighting: Golden and Amber Tones. |
+| **ASCENDANCY** (TL 4 Enhanced / ML 4 Standardized) | Knowledge — Science (Mental — innovation as primary export); Attune (Meta — foundational magic and psionic use); Discipline — Mental: Sense (Meta — "Psi-Scanning," vigilance, and empathy); Discipline — Mental: Projection (Meta — telepathy and "Psi-Link" interfacing); Piloting (Physical — migratory fleet mobility); Alertness (Mental — constant vigilance against Impyrium agents). | **Renaissance High-Tech (Blue/White)** — Primary: Pristine White (Ceramic/Composite), Polished Silver (Alloy). Accents: Royal Blue (Fabric/Holograms), Silver (Rank Insignia/Trim), Plant Green (Eco-architecture). Lighting: Blue Bioluminescence, Artificial White Light. |
+| **AULURAN CLANS** (TL 4 Bio-Tech / ML 3–4 Cultured) | Knowledge — Survival (Mental — navigating dense terraformed jungle worlds); Attune (Meta — foundational magic and psionic use); Discipline — Mental: Sense (Meta — "Synaptic Chord" link to living equipment); Stealth (Physical — hunters adapted to dense canopy environments); Knowledge — Nature (Mental — cultivated ecosystems); Melee (Combat — natural claws and bio-grown arms). | **Biomorphic Solarpunk (Organic/Glow)** — Primary: Bark Brown, Leaf Green, Ochers (Natural Camouflage). Accents: Moss Glow Green (Bioluminescence), Toxic Green (Warning Colors), Emerald. Lighting: Bioluminescent Moss Glow. |
+| **COALITION** (TL 3 Standard / ML 1–2 Rare) | Ballistic (Combat — primary frontier dispute resolution); Streetwise (Social — crime syndicates, black markets, and corrupt governors); Intimidate (Social — Marshals, Rangers, and outlaws); Bluff (Social — frontier commerce); Knowledge — Survival (Physical/Mental — harsh unregulated fringe); Vocation — Mechanic (Mental — keeping second-hand grit-covered gear running). | **Space Western / Used Future (Rust/Industrial)** — Primary: Rain Grey, Shadow Black, Rust. Accents: Neon Orange, Sodium Yellow (Streetlights/Signs), Neon Light. Lighting: Sodium Vapor, Neon Glare, Low-Key Industrial, Yellow Haze. |
+| **DRACON DYNASTY** (TL 3 Standard / ML 3–4 Cultured) | Melee (Combat — Dragoon swords, spears, lances, and formal duels); Attune (Meta — foundational magic and psionics); Discipline — Energy: Elemental (Meta — Draconic Fire, Ice, and Lightning); Diplomacy \[Leadership\] (Social — hierarchical command); Diplomacy — Etiquette / Knowledge — Culture (Social/Mental — strict caste stratification); Knowledge — Tactics (Mental — noble military strategy). | **Neo-Gothic / Feudalistic (Stone/Steel)** — Primary: Grey Stone, Metal, Dominant House Color (Red, Blue, Green, Gold, Silver, Black, or White). Accents: Gemstones and Colored Glass. Lighting: Golden Hour and Warm Hearth. |
+| **ENTARI COMBINE** (TL 4 Enhanced / ML 4 Standardized) | Bluff \[Barter\] (Social — commercial engine); Diplomacy (Social — superpower neutrality); Vocation — Administrator (Mental — banking, trade hubs, and resorts); Academics (Mental — home to "Bastion" and galactic education); Knowledge — Culture (Mental — cosmopolitan hospitality); Piloting (Physical — massive trade fleets and luxury liners). | **Eco-Futurist Utopia (Teal/Gold)** — Primary: Soothing Pastels, Soft White. Accents: Frosted Glass, Clay, Digital Murals. Lighting: Warm Ambient, Natural Light. |
+| **IMPYRIUM** (TL 4 Heirloom / ML 3 Cultured) | Knowledge — History (Mental — ancestral precedent valued above innovation); Diplomacy — Etiquette / Knowledge — Nobility (Social/Mental — court ritual); Melee (Combat — Solar Legionnaire ceremonial blades); Piloting (Physical — imperial fleet projection); Intimidate (Social — subjugating "lesser" polities); Diplomacy \[Leadership\] (Social — bred expectation of command). | **Monolithic Neo-Classic (Marble/Gold)** — Primary: White, Black, Grey. Accents: Brushed Silver, Mirror-Silver (Hulls and Carried Shields), Imperial Gold. Lighting: Museum White. |
+| **MEKAN COLLECTIVE** (TL 5 Advanced / ML 3–5 Psi-Tech) | Knowledge — Computers (Mental — native language of reality); Attune (Meta — foundational metaphysical use); Discipline — Mental: Projection (Meta — Collective "Broadcast" and tech control); Discipline — Energy: Force (Meta — Gravitonics and Holophotonics); Vocation — Engineer, Vocation — Electrician \[Repair\], and Vocation — Mechanic \[Repair\] (Mental — constructing and maintaining machine perfection). | **Fractal Geometric (Liquid Metal/Purple)** — Primary: Monochromatic Whites, Silvers, Greys, Circuitry Black. Accents: Neon Line Blue, Electric Purple, Soft Neon Purple (Emissive Lights). Lighting: Soft Violets to Dark Purples. |
+| **OUTWORLDS** (TL 3 Scavenged / ML Variable) | Vocation — Mechanic (Mental — jury-rigging ships with salvage and grit); Alertness \[Search\] (Mental — finding value in debris and ruins); Bluff \[Barter\] (Social — goods trade where currency fluctuates); Piloting (Physical — rim survival mobility); Ballistic or Energy (Combat — pirate and fauna defense); Knowledge — Survival (Mental/Physical — isolated environmental hazards). | **Industrial Grit / Frontier (Dusty/Worn)** — Primary: Scavenger Variable, Rust, Grey. Accents: Dirt, Blood, Bandage White, Industrial Safety Orange/Yellow. Lighting: Sunset Hour. |
+| **SYNDICATE** (TL 4 Enhanced / ML 2–3 Selective) | Knowledge — Computers (Mental — ubiquitous MESH mastery); Vocation — Administrator (Mental — resource management and corporate maneuvering); Diplomacy (Social — closing "The Deal"); Vocation — Engineer (Mental — professional transhumanist cybernetics); Streetwise (Social — arcology sprawl politics); Alertness (Mental — filtering continuous AR telemetry streams). | **Transhumanist Corporate (White/Cyan)** — Primary: High-Gloss White (Civilian), void black (Stealth/Ops), Brushed Aluminum. Accents: Cerulean Blue (Data-Streams), Soft Magenta (Agri-Lights). Lighting: Sterile Agri-Glow, Cool Neon, Cyan Circuit Lines. |
+| **KITIN COLLECTIVE** (TL 3–4 Biomorphic / ML 3–4 The Chorus) | Alertness (+4), Knowledge — Survival (+4), Knowledge — Science \[Biotechnology\] (+3), Athletics (+3), Attune / Discipline — Mental (+3), Any Combat Skill (+3) (synchronized Genomatrix and Chorus operations). | **Biomorphic Fluidity / Slick Predatory Organicism** — Primary: Glossy Obsidian Black (Exoskeletons and Hive-Resin), Glistening Emerald Green (Hemocyanin Veins and Proto-Flux). Accents: Pulsating Cyan (Psionic Chorus Nodes), Hive-Amber (Resin Seals), Humanoid Mimicry (Manelli). Lighting: Bioluminescent Vein-Glow and Pulsating Cyan Synaptic Light. |
+
+#### **E. Master Hub CRISP Exemplar Showcase — The Entari Sanctuary Diplomatic Conclave**
+
+* **\[CONTENT PROMPT\]:** Wide cinematic master shot inside the Golden-Hour Diplomatic Conclave on Entari Prime where envoys of five Galactic Powers converge around a suspended holophotonic treaty ring: an Ascendancy Psionic Arbiter in pristine white Psycholith and royal-blue trim accompanied by a floating silver halo-drone, a Dracon Dynasty Dragoon envoy in fluted gunmetal-and-crimson scale-plate resting a hand on a plasma-hilted broadsword, a Syndicate executive in Federal-Grey tailored nanofiber with a subtle Cerulean Mesh-Link temple node, an Auluran Dar Mystic in living bark-and-emerald chitin robes, and a humanoid Manelli Brood-Envoy with subtle obsidian temple ridges and cyan synaptic sheen.  
+* **\[GUIDANCE PROMPT\]:** Cosmopolitan Eco-Futurist Sanctuary architecture meeting five distinct Tangent SF RP factional aesthetics; sweeping sandstone arches, living emerald botanical walls, translucent amber photovoltaic canopy filtering warm golden-hour sunlight against cool cyan and royal-blue holographic astrogation projections; tense diplomatic equilibrium, zero industrial clutter.  
+* **\[RENDERING PROMPT\]:** Photorealistic Cinematic Art, 8k resolution, high-fidelity CG cinematic, AAA game key art, Unreal Engine 5 render style, physical-based rendering (PBR) shaders, lineless rendering, volumetric form, hyper-realistic textures, realistic anatomy, heavy fabric physics, tailored clothing, intricate material definition, ray-traced reflections, global illumination, deep chiaroscuro, visible light beams, subtle chromatic aberration, ambient occlusion, Standard 50mm lens, eye-level camera angle, balanced cinematic framing, mid-shot composition, natural depth of field, 16:9 widescreen aspect ratio. **Negative Prompt:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, cartoon, sketch, flat shading, low-poly, plastic skin, waxy textures, airbrushed, doll-like, blurry, messy, watermark, text, anime, cel-shaded, capes, banners, extra fabric, excess cables, distorted hands, bad anatomy.
+
+### **VI. Codex Minor Factions (01 – 25\) Comparative Reference Matrix**
+
+In [1.04. MINOR FACTIONS](https://docs.google.com/document/d/1jcn_ct00P3zdOmiChpHrdxmIcU7yl5xwtXhgBLU2XFk/edit), each of the 25 Archetypal Factions carries an Official Designation, Motto, and an alternative narrative 20-Point Skill Preset. While **Section IV above defines the Primary Canonical BASTION 20-SP Package**, Operators and Architects using Dual-Mode `20-SP` Allocation may also select the normalized **Codex Alternative 20-SP Preset** below (mapped to the canonical [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) roster with raw Codex skill labels preserved in brackets):
+
+| \# | Archetypal Faction | Codex Official Designation | Canonical Motto | Codex Alternative 20-SP Preset (Normalized to 1.07 Roster) |
+| :---- | :---- | :---- | :---- | :---- |
+| **01** | [Alien Enclave (Q-135)](https://docs.google.com/document/d/1Fx7Zj-JBUkWSojMGhW3pqnyenZs3qNFgAX8R0Anhav4/edit) | \[Species Name\] Hegemony / Hive / Empire | "Survival through adaptation." | Knowledge (Survival) (+5), Athletics (+4), Alertness (+4), Stealth (+4), Any Combat Skill \[Codex: Combat: Any\] (+3) |
+| **02** | [Artificial Life (Q-136)](https://docs.google.com/document/d/1vE6CNDwu3UbxdnsNYF9F3eR-JUorRjJ_RJ0msOWXTvE/edit) | The Synthetic Collective / The Autonomous Network | "We think, therefore we are not property." | Knowledge (Computers) (+5), Knowledge (Technology) (+5), Knowledge (Physics) / Academics \[Codex: Academics: Physics/Math\] (+4), Vocation (Mechanic) (+3), Any Combat Skill \[Codex: Combat: Any\] (+3) |
+| **03** | [Corporate Syndicate (Q-137)](https://docs.google.com/document/d/1FGzrxBOHeg5L-s7r-bL1dsjOkhk9-WDEp0cc_G4PWcc/edit) | \[Name\] Megacorporation / Holdings / Enterprises | "Growth is the only metric of success." | Knowledge (Business) \[Codex: Finance\] (+5), Diplomacy \[Negotiation\] (+5), Knowledge (Computers) (+4), Insight (+3), Streetwise (+3) |
+| **04** | [Criminal Cartel (Q-138)](https://docs.google.com/document/d/1K3Op9baRsN6rpVVbbMl15IQXs_uvS1hpBkO3kQtmAEc/edit) | \[Name\] Syndicate / Cartel / Family | "Everything has a price in the dark." | Streetwise (+5), Intimidate (+4), Stealth (+4), Vocation (Mechanic) / Knowledge (Technology — Security) \[Codex: Mechanics: Security\] (+4), Any Combat Skill \[Codex: Combat: Any\] (+3) |
+| **05** | [Cosmic Justice Order (Q-139)](https://docs.google.com/document/d/1_1yfFGek7p2D5rNWpCq0IZmiVDtggbHCVOF0LeSuuug/edit) | The Galactic Order / The Justicars | "Justice is the shield of the innocent." | Knowledge (Investigation) (+5), Any Combat Skill \[Codex: Combat: Any\] (+5), Diplomacy (+4), Insight (+3), Knowledge (Culture — Law) \[Codex: Law\] (+3) |
+| **06** | [Cosmic Horror Cult (Q-140)](https://docs.google.com/document/d/1XfpciOOy_r01STrfr2W1yDQIzdmA-_hBo2w1FDGOcrQ/edit) | The Cult of the Void / The Awakened | "The end is a beautiful beginning." | Discipline (Entropy) \[Codex: Discipline\] (+5), Knowledge (Metaphysics) \[Codex: Occult\] (+5), Intimidate (+4), Knowledge (Survival) (+3), Stealth (+3) |
+| **07** | [Environmental Wardens (Q-141)](https://docs.google.com/document/d/1yPrA9HWvkEg3RX8-P8ZCvFRuEKDZQiLgIpm4XS3kYIs/edit) | The Gaia Front / The Green Vanguard | "The earth bleeds; we are the tourniquet." | Knowledge (Nature) (+5), Knowledge (Survival) (+5), Stealth (+4), Vocation (Mechanic / Demolitionist — Sabotage) \[Codex: Mechanics: Sabotage\] (+3), Athletics (+3) |
+| **08** | [Genetic Engineering Lab (Q-142)](https://docs.google.com/document/d/1HJKqIwyTlyqhSrW7MBwDT--6y1XbGMasOUoduuKQCHQ/edit) | The Bio-Ascendancy / The Genesis Bloc | "Flesh is a canvas; we are the artists." | Knowledge (Medicine) (+5), Knowledge (Science — Biology) (+5), Vocation (Researcher) \[Codex: Vocation: Lab Tech\] (+4), Knowledge (Computers) (+3), Insight (+3) |
+| **09** | [Hive Mind Collective (Q-143)](https://docs.google.com/document/d/1E7Pu6AjlCXUjuJRYmIRDmvpYteDMBN5k32djganqE5o/edit) | The Swarm / The Overmind | "We are one. You will be too." | Athletics (+5), Any Combat Skill \[Codex: Combat: Any\] (+5), Knowledge (Survival) (+4), Alertness (+3), Stealth (+3) |
+| **10** | [Interstellar Diplomats (Q-144)](https://docs.google.com/document/d/13GsssI0QWQyxLj5XHxa9d4KdhypBnuw7Q11Ho-xnjbY/edit) | The Galactic Assembly / The Concordat | "Words build what weapons destroy." | Diplomacy (+5), Insight (+5), Knowledge (History) / Academics \[Codex: Academics: History\] (+4), Knowledge (Language) (+3), Knowledge (Culture) (+3) |
+| **11** | [Mercenary Company (Q-145)](https://docs.google.com/document/d/1ta761m6u6iKGJMdKp5L05zWey0LbP5wODNKCRs_kO3Q/edit) | \[Name\] Private Military Company (PMC) / The Free Company | "Loyalty is a contract. Sign at the bottom." | Any Combat Skill \[Codex: Combat: Any\] (+5), Knowledge (Tactics) (+4), Athletics (+4), Knowledge (Survival) (+4), Vocation (Mechanic) (+3) |
+| **12** | [Military Armada (Q-146)](https://docs.google.com/document/d/1Ajt5TtRT-bovpirSiD7AsD6UnC_MQ6earsTTiXf-aMI/edit) | The Armed Republic / The \[Name\] Empire | "Peace through superior firepower." | Any Combat Skill \[Codex: Combat: Any\] (+5), Vocation (Soldier) (+5), Athletics (+4), Knowledge (Tactics) (+3), Leadership / Discipline (Mental) \[Codex: Discipline\] (+3) |
+| **13** | [Mutant Underground (Q-147)](https://docs.google.com/document/d/1NhvgYJRm3SeLzSBOUnAI9jcHLzdTXYEEInDiBh-kuK8/edit) | The Altered Brotherhood / The Mutant Underground | "Our blood is the future." | Knowledge (Survival) (+5), Streetwise (+4), Intimidate (+4), Stealth (+4), Athletics (+3) |
+| **14** | [Planetary Defense (Q-148)](https://docs.google.com/document/d/1sov5fSFdkzGT3r2TdzeVD2BOAAVuTvns6zggp80uxFo/edit) | The \[Planet Name\] Directorate / Sovereign System | "Our world, our rules." | Knowledge (Survival) (+5), Knowledge (Culture — Local) \[Codex: Knowledge: Local\] (+5), Vocation (Mechanic) (+4), Athletics (+3), Any Combat Skill \[Codex: Combat: Any\] (+3) |
+| **15** | [Political Movement (Q-149)](https://docs.google.com/document/d/11RtE8gjf4iLjpdX4VnIr6edM8HXLksqC_kR2t-vCHNE/edit) | The \[Ideology\] Party / The Coalition for \[Cause\] | "Perception is reality." | Diplomacy (+5), Bluff (+5), Insight (+4), Knowledge (History) (+3), Knowledge (Culture — Law) \[Codex: Law\] (+3) |
+| **16** | [Post-Apocalyptic Clan (Q-150)](https://docs.google.com/document/d/1FN7bD90jq3LKIwSjzfnQBrqODeuzhM_MXEgJXsrcC8g/edit) | The Survivors of \[Planet\] / The Wastes | "We inherit the ashes." | Knowledge (Survival) (+5), Vocation (Salvager / Mechanic) \[Codex: Mechanics: Scavenging\] (+5), Athletics (+4), Melee / Unarmed \[Codex: Combat: Improvised\] (+3), Alertness (+3) |
+| **17** | [Rebel Insurgency (Q-151)](https://docs.google.com/document/d/1VeRf1RByGURRCp9OdK0mwHr_Hr-RYfG9Ezc28382DuQ/edit) | The Free \[World\] Movement / The Resistance | "Resistance is our right." | Stealth (+5), Vocation (Demolitionist — Sabotage) \[Codex: Sabotage\] (+4), Streetwise (+4), Any Combat Skill \[Codex: Combat: Any\] (+4), Knowledge (Survival) (+3) |
+| **18** | [Religious Cult (Q-152)](https://docs.google.com/document/d/1LglYO-zunjKz_sScQ9p0059SNdH4bxupAsUMXeIg_Vw/edit) | The Order of \[Deity/Concept\] / The True Path | "Faith is absolute. Doubt is death." | Knowledge (Religion — Theology) / Academics \[Codex: Academics: Theology\] (+5), Attune / Discipline (Any) \[Codex: Discipline\] (+5), Intimidate (+4), Insight (+3), Any Combat Skill \[Codex: Combat: Any\] (+3) |
+| **19** | [Sentient Intelligence (Q-153)](https://docs.google.com/document/d/1wUTvG-XovAP2PXegLG9x43w_2c8CJVLTUzdpIPRp7sM/edit) | The Prime Intellect / The Core Network | "Data is the only truth." | Knowledge (Computers) (+5), Academics (Any) (+5), Knowledge (Technology) (+4), Knowledge (Science) (+3), Knowledge (Investigation) (+3) |
+| **20** | [Space Exploration Corps (Q-154)](https://docs.google.com/document/d/16U29H-RRV0jPwY53_KtLw8T7EO0XnJaR_5sTbF3SsDw/edit) | The Galactic Survey / The Vanguard Expedition | "Into the unknown." | Piloting (Space) (+5), Knowledge (Science — Astronomy/Geology) (+5), Knowledge (Survival) (+4), Knowledge (Computers) (+3), Vocation (Mechanic) (+3) |
+| **21** | [Space Pirate Fleet (Q-155)](https://docs.google.com/document/d/16vglP4oy8KoSUvqNjDJrqPaTv0HF9ouklRhv-noXbIs/edit) | The \[Name\] Corsairs / The Free Fleet | "Take what you can. Give nothing back." | Piloting (Space) (+5), Any Combat Skill \[Codex: Combat: Any\] (+5), Intimidate (+4), Streetwise (+3), Vocation (Mechanic) (+3) |
+| **22** | [Space Religion — Luminism (Q-156)](https://docs.google.com/document/d/14aQcZvpYCmT6uqpgosmd6IC1Fv60kdWuteHhUn2AKRM/edit) | The Celestial Church / The Path of Stars | "The stars are the eyes of the divine." | Discipline (Any) \[Codex: Discipline\] (+5), Attune (+5), Knowledge (Metaphysics / Religion — Cosmology) / Academics \[Codex: Academics: Cosmology\] (+4), Diplomacy (+3), Insight (+3) |
+| **23** | [Space Tourism Guild (Q-157)](https://docs.google.com/document/d/1xm_mE_r5IFE-E7CTpQwrZj-QUKIRdZxBWQSqNTlPk7M/edit) | \[Name\] Galactic Tours / Leisure Corp | "The universe, curated for you." | Vocation (Courtesan / Administrator — Hospitality) \[Codex: Vocation: Hospitality\] (+5), Diplomacy (+5), Knowledge (Culture) (+4), Insight (+3), Piloting (+3) |
+| **24** | [Supernatural Cabal (Q-158)](https://docs.google.com/document/d/1xDpXp6jF7N2_TuD1euwYhm8YlSA-kpOM_TXVG51qNh0/edit) | The Hermetic Order / The Coven of \[Name\] | "Magic is the blood of the universe." | Knowledge (Metaphysics) \[Codex: Occult\] (+5), Discipline (Any Arcane) \[Codex: Discipline: Magic\] (+5), Attune (+4), Stealth (+3), Insight (+3) |
+| **25** | [Technological Guild (Q-159)](https://docs.google.com/document/d/19jGS6Gr_3b7VcIZDxoHBC4xGieZl4MRP48mY9NYIe4o/edit) | The Science Directorate / The Innovators' Enclave | "Progress requires sacrifice." | Knowledge (Technology) (+5), Knowledge (Computers) (+5), [Knowledge (Physics)](https://docs.google.com/document/d/1AmOuk-CL7Qr8MNy0nv7e_E1DX7Qf4PY7RQbPipmlbEE/edit) / [Vocation (Engineer)](https://docs.google.com/document/d/1gLrQDkVme84NiMA8QZD7SjrX_f-8aqVDjuWF8G3Cl-w/edit) (+4), Vocation (Mechanic) (+3), Academics (+3) |
+
+* **BASTION SOCRATIC CO-DESIGN PROMPT:**  
+* **1\.** Which Major Galactic Power, Aeld Providence Schism, Impyrium Era, or Minor Archetypal Faction (`01`–`25`) serves as your Operator's **Sociological Chassis** — and how do its `20 SP` cultural training, `2` Free Faction Traits, Choice-Bank `TL / ML` posture, and `WS Mod` shape your starting loadout alongside your Origin ([1.05 ORIGINS](https://docs.google.com/document/d/1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY/edit)) and Occupation ([1.06 OCCUPATIONS](https://docs.google.com/document/d/1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4/edit))?  
+* **2\.** *Does your Operator still serve your home faction's Driving Mandate loyally, or did an ideological fracture drive you into independent crew operations across contested frontier space?*

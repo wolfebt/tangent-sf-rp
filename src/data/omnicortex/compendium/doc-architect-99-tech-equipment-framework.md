@@ -14,7 +14,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","technology","99.tech.equipment.framework","matrix"]
-updatedAt: "2026-11-04T09:33:29.330Z"
+updatedAt: "2026-11-30T18:37:20.640Z"
 costs:
   bp: 0
   credits: 0
@@ -37,324 +37,230 @@ sockets:
   allocated: []
 ---
 
-# **99 - EQUIPMENT MATRIX**  
-  
-# **THE MATERIAL FOUNDATION**  
-  
-  
-  
-## **The Epistemology of Material Assets in Role-Playing Systems**  
-  
-The construction of a coherent speculative fiction ecosystem requires a rigorous integration of narrative philosophy, visual aesthetics, and mechanical function. Within the Tangent universe, the definition of "equipment" extends significantly beyond the utilitarian metrics of damage output or cargo capacity. Gear represents the essential connective tissue bridging the individual actor and a hostile, multi-dimensional reality. It is a kinetic declaration of technological ethos, cultural values, and economic leverage.  
-  
-Historically, the design of economic and material systems within tabletop role-playing games has suffered from a fundamental fracture between narrative ambition and mechanical execution. This economic dissonance arises when the disparate currencies of a game—time, experience, liquid wealth, and crafting effort—fail to exchange at consistent, logical rates. Legacy systems frequently rely on linear pricing models derived from arbitrary utility balance rather than intrinsic complexity, leading to ludonarrative failures where the acquisition of a starship and the forging of a sword operate on entirely incompatible mathematical realities.  
-  
-The Tangent Equipment Matrix resolves this dissonance by synthesizing a unified mechanical engine that standardizes creation, modification, and valuation across all physical assets. It establishes a definitive source of truth by dividing all material objects into two conceptual layers. The first layer is the "Agnostic Chassis," the fundamental, physics-compliant engineering skeleton governed strictly by mass, scale, and complexity. The second layer is the "Cultural Skin," the aesthetic and functional overlay that aligns the machine with a specific faction’s technological paradigm.  
-  
-Crucially, this matrix strictly delineates the externalization of capability from the internalization of the self. While the '99 - AUGMENTATIONS MATRIX' governs the microscopic, biological realities of physiological modification and cybernetic rejection, the Equipment Matrix governs the macroscopic world. External equipment operates independently of biological capacity, interacting instead with the universal laws of spatial displacement and economic valuation.  
-  
-  
-  
-## **The Universal Displacement Unit and the Tier 1 Protocol**  
-  
-To ensure absolute mathematical consistency across personal inventory, vehicular engineering, and architectural design, the matrix relies upon the Universal Displacement Unit (UDU) hierarchy. The UDU system is the spatial foundation of the Tangent universe, dictating capacity limits from the microscopic to the cosmic.  
-  
-The '99 - AUGMENTATIONS MATRIX' establishes "Nodes" as Tier 0\. A Node represents less than 10 grams of mass, serving as the granular unit for internal biological strain and cybernetic installation. The Equipment Matrix, however, operates strictly at Tier 1 and above, bypassing biological strain entirely. The absolute floor for external equipment is the Socket.  
-  
-  
-### **The Socket: The Foundation of Tier 1**  
-  
-A Socket represents the fundamental unit of personal-scale spatial displacement, equating to less than 1 kilogram (2.2 lbs) of mass or functional complexity. The Socket dictates a character's carrying capacity, the number of modifications a weapon chassis can support, and the granular integration of external components.  
-  
-A Standard Fit means a Socket accepts 1 standard modification, attachment, or component. However, items may also feature a single **Minor Option** (e.g., a laser sight, cosmetic light, or concealed pocket) which utilizes negligible bulk and does not consume a Socket.  
-  
-The UDU hierarchy scales exponentially from this baseline to accommodate larger entities and structures without relying on disjointed conversion tables. While preserving the absolute physical displacement metrics of 10g, 1kg, 100kg, and 10 tons, the matrix introduces a consistent 10:1 integration bottleneck across all scales. Just as the biological protocol dictates that only 10 Nodes are actively usable per 1 Socket, this bottleneck is replicated at the macro-scales: a Mount allows for exactly 10 Usable Sockets, and a Module allows for exactly 10 Usable Mounts.  
-  
-| SCALE CATEGORY | DEFINITION AND CAPACITY | INTEGRATION BOTTLENECK |  
-| ----- | ----- | ----- |  
-| **Tier 0: Nodes (Implant Scale)** | A "Node" represents less than 10 grams of mass. | 10 Usable Nodes = 1 Socket |  
-| **Tier 1: Socket (Personal)** | The baseline unit for handheld items, weapon modifications, and cybernetic sub-routines. Maximum 1 kg displacement. | — |  
-| **Tier 2: Mount (Mecha/Vehicle)** | The baseline unit for vehicular weapons, engines, and heavy cargo. Maximum 100 kg displacement. | 1 Mount = 10 Usable Sockets |  
-| **Tier 3: Module (Architecture)** | The baseline unit for structural rooms, capital ship hangars, and planetary facilities. Maximum 10 Tons displacement. | 1 Module = 10 Usable Mounts |  
-  
-This strict hierarchy ensures seamless cross-scale integration. A Mecha (Tier 2\) or a Structure (Tier 3\) can store or equip Personal-scale items (Tier 1\) taking up mathematically accurate space. While a single vehicle Mount designated as a utility bay possesses 100 kilograms of volumetric displacement, its active capacity is capped at precisely 10 Usable Sockets worth of personal equipment. Furthermore, garaging rules remain perfectly consistent: under the canonical Garaging protocol (`1 Mount = 1 Scale Multiplier`, `10 Mounts = 1 Module`), storing a Medium-sized vehicle (`x1` Scale) requires 1 Mount (`0.1 Modules`) of architectural space, a Large vehicle (`x2` Scale) requires 2 Mounts (`0.2 Modules`), a Huge Mecha (`x5` Scale) requires 5 Mounts (`0.5 Modules`), a Gargantuan Mecha (`x10` Scale) requires 10 Mounts (`1.0 Module`), and a Colossal Mecha (`x20` Scale) requires 20 Mounts (`2.0 Modules`).  
-  
-  
-### **Tier 2: The Mount (Hardpoints & Sub-Scale Gear)**  
-  
-The **Mount** is a sub-scale hardpoint (Maximum 100 kg displacement). In architectural and capital-ship design, Mounts are used for functional components that do not require an entire room. This includes exterior structural armor plating, energy shield emitters, defense turrets, sensor dishes, and localized utility nodes.  
-  
-  
-### **Tier 3: The Module (Rooms & Facilities)**  
-  
-The **Module** is the baseline unit of macro-scale structural volume (representing roughly 400 square feet of functional space, or a 20x20 ft area, up to a Maximum 10 Tons displacement). In architectural terms, a Module represents a physical room or a massive internal facility—such as a generator room, a barracks, a medical bay, or a vehicle hangar. A building's total Size and Height determine how many Modules it can hold.  
-  
+# **99.Tech.Equipment.Framework — Equipment Matrix: Material Foundation, UDU Sockets & Manufacturer Paradigms**
 
-  
-### **Dimensional Footprint and Base Complexity**  
-  
-Every discrete piece of equipment is assigned a Size Category, which dictates its default capacity in Sockets, its base Structure Points (SP), and its baseline Crafting Challenge Rating (CR). This establishes the unflavored mechanical reality of the Agnostic Chassis before technological era or cultural skin is applied.  
-  
-| SIZE\ | COMMON EXAMPLES | MASS | CAPACITY | STRUCTURE\ | Crafting CR |  
-| ----- | ----- | :---: | :---: | :---: | ----- |  
-| **Fine** | Data-chip, Jewelry, Piercing | \< 0.01 kg | (2 Nodes) | 2 SP | CR 5 (Simple) |  
-| **Diminutive** | Datapad, Stim-injector, Sensor Fob | \< 1 kg | 1 Socket | 5 SP | CR 5 (Simple) |  
-| **Tiny** | Pistol, Medkit, Hand Tool | \< 5 kg | 2 Sockets | 10 SP | CR 10 (Standard) |  
-| **Small** | Rifle, Backpack Unit, Enviro-Suit | \< 10 kg | 4 Sockets | 20 SP | CR 15 (Advanced) |  
-| **Medium** | Heavy Tool, Portable Generator | \< 25 kg | 8 Sockets | 40 SP | CR 20 (Expert) |  
-| **Mecha** | Emplacement, Vehicle Weapon | \< 100 kg | Mounts | 100 SP (Medium) | CR 30 (Grandmaster) |  
-| **Structure** | Building, Campus, Laboratory | \>10 Tons | Modules | 500+ SP | Variable |  
-  
-Items classified as "Fine" possess a mass so negligible they do not consume standard Socket capacity for inventory management. They may serve as minor aesthetic additions or highly miniaturized components, though they remain subject to standard durability constraints.  
-  
-  
-  
-## **The Matrix of Eras and Technological Sub-Strata**  
-  
-The efficiency, durability, and operational methodology of an item's chassis are explicitly gated by its Tech Level (TL) and its resulting Complexity Stage. The matrix of "Eras and Comparative Technology" serves as the definitive guideline for understanding the availability and sophistication of equipment across the galaxy.  
-  
-Technological progress in Tangent is not a rigid ladder, but a fluid spectrum deeply influenced by resource availability, environmental pressures, and cultural dogma. To provide a baseline mechanical standard before exploring the nuanced sub-strata, all materials and passive traits are broadly categorized by their primary era.  
-  
-| TL | ERA | MATERIAL COMPOSITION | PASSIVE TRAIT |  
-| ----- | ----- | ----- | ----- |  
-| 1-2 | Analog | Stamped Metal, Plastic | None |  
-| 3 | Digital | Aluminum, Composite | **Modular:** Universal ports; share batteries/charge. |  
-| 4 | Enhanced | Smart-Fabric, Nanocarbon | **Self-Repairing:** Regens 1 SP/hour. Mastery of Shields/Hover/Directed Energy. |  
-| 5 | Advanced | Polymatter, Hard-Light | **Morphic / Weightless:** Instant reconfiguration and functional mass projection. |  
-  
-To accurately represent the nuance of innovation within these eras, each Tech Level is further divided into three distinct sub-strata: Nascent (TL-), representing experimental and bulky prototypes; Standard (TL), representing refined and mass-produced baselines; and Advanced (TL+), representing optimized miniaturization bordering on the capabilities of the next era.  
-  
-  
-### **TL 0: The Stone Age (Primitive / Pre-Industrial)**  
-  
-Operating entirely outside of complex mechanical dependence, TL 0 equipment relies on inherent magic, survival strategies, or deep cultural dogma that rejects fragility in favor of organic strength. Materials consist of unworked stone, bone, wood, and animal hides in the Nascent stage, advancing to bronze, iron, and masonry in the Standard stage. Equipment at this tier possesses the "Degrading" trait, breaking easily under sustained stress, and offers minimal Damage Resistance (DR).  
-  
-  
-### **TL 1: The Metal Age (Industrial / Mechanical)**  
-  
-Marking the transition from the Iron Age to the Industrial Revolution, TL 1 is characterized by the harnessing of fire for foundries, allowing for mass metallurgy. Power sources shift from muscle and wind to coal, steam, and early fossil fuels. Nascent technologies include intricate clockwork mechanisms akin to the Antikythera mechanism, complex architectural domes, alchemy, plate armor, and crossbows, as well as stationary steam engines and the printing press. Standard innovations introduce internal combustion, early photography, and rudimentary vaccines. Advanced TL 1+ borders on the digital, featuring direct current (CR) electricity, radio, biplanes, early X-Rays, and chemical weapons. Equipment here is heavy, highly durable, but imposes significant check penalties due to its unrefined ergonomics.  
-  
-  
-### **TL 2: The Data Age (Digital / Information)**  
-  
-Comparable to modern Earth, TL 2 spans from early telegraphy to the colonization of the local solar system. Power generation relies on advanced hydrocarbons, fission, and renewable infrastructure. The era is defined by global connectivity, digital networks, and the miniaturization of electronics. Nascent tech includes jet engines, orbital rocketry, and fission bombs. The Standard era perfects GPS, reusable rockets, and genetic sequencing. The Advanced TL 2+ tier borders on cybernetic integration, featuring quantum prototypes, functional virtual reality, nascent artificial intelligence algorithms, and prototype railguns. Protective equipment utilizes kevlar, ceramic plates, and advanced alloys, possessing a "Ballistic Weave" trait that highly resists piercing kinetic trauma.  
-  
-  
-### **TL 3: The Space Age (Stellar / The Gate Era)**  
-  
-The dawn of interstellar expansion, breaking the bonds of the home star system. Power is generated via Thorium reactors and Hydrogen fuel cells. A critical limitation of this era is that artificial gravity remains achievable only via spin or thrust; manipulation of gravitons is not yet mastered. TL 3 represents the galactic baseline for common trade, featuring reaction mass space flight (Ionic or Fusion), memory materials with limited shape retention, and molecular nanotechnology. Advanced TL 3+ pushes the limits of thermodynamics with the discovery of Tangent Space for faster-than-light travel, holographic transceivers, and energy shields that impose massive power drains. TL 3 equipment is defined by the "Modular" trait, featuring universal data ports, standard charging protocols, and vacuum-ready hermetic seals.  
-  
-  
-### **TL 4: The Stellar Age (Galactic / The Warp Era)**  
-  
-The domain of high-tier galactic factions, characterized by a practical mastery over matter and force where standard physics are treated as a mere suggestion. Power generation shifts to antimatter, cold fusion, and Aetherium integration. This era masters gravity with artificial grav-plating, inertial dampeners, and repulsorlift hover technology. Starships feature independent Tangent Drives for FTL travel without relying on fixed gate networks. Biological limitations are bypassed via "Clinical Immortality" cellular treatments and trans-neural interfaces that turn the biological brain into a supercomputer terminal.  
-  
-Material science at TL 4 is defined by programmable materials engineered at the nanoscale. Equipment utilizes smart-fabrics, nanocarbon weaves, and phase-shift armor. All TL 4 equipment inherently possesses the "Self-Repairing" trait, regenerating 1 Structure Point per hour due to localized nanotech, while kinetic weaponry becomes entirely obsolete unless chemically or magnetically hyper-accelerated to keep pace with directed energy and plasma.  
-  
-  
-### **TL 5: The Galactic Age (Cosmic / The Singularity)**  
-  
-The realm of "God-Like" power, representing the apex of material science. The pillars of this era are matter-energy conversion (replicators), dimensional compression (folding space), and absolute gravitonic control. The distinction between hardware and software vanishes completely. Equipment at this tier relies heavily on two exotic technologies: Polymatter and Holophotonics.  
-  
-Polymatter is a synthetic, programmable substrate existing in a hyper-potential state. It is composed of true liquid metal held in a magnetic suspension that reacts instantaneously to telepathic or digital commands. Equipment forged from Polymatter possesses the "Morphic" trait, allowing it to reshape as a Free Action into complex mechanical forms, such as shifting from a sensory scanner into a lethal weapon. Polymatter also utilizes Base Substance Exchange, integrating ambient foreign matter (rock, steel scrap) directly into its matrix to increase its mass or repair structural damage.  
-  
-Holophotonics, developed by highly advanced entities, consist of programmable hard-light constructs. Unlike visual illusions, these are tactile, functional photons capable of exerting kinetic force, bearing immense weight, and cutting through steel. Holophotonic gear grants the "Weightless" trait. The physical emitter is often the size of a piece of Fine jewelry (0 Sockets), carrying zero bulk when inactive, but projecting full functional mass when triggered.  
-  
-  
-  
-## **Complexity Gates and the Skill Economy**  
-  
-A highly advanced piece of equipment is only as effective as the operator manipulating it. The matrix introduces "Complexity Gates" to simulate the difficulty of mastering disparate technological tiers, directly linking the item's Crafting CR to the Skill Rank required for safe operation.  
-  
-| | CLASSIFICATION | Craft CR | SKILL\ | EFFECT OF OPERATIONAL INCOMPETENCE |  
-| ----- | ----- | ----- | ----- | ----- |  
-| **T1** | **Simple** | CR 0 - 9 | Untrained (0+) | None. The item is universally intuitive. |  
-| **T2** | **Standard** | CR 10 - 14 | Trained (6+) | The user suffers Disadvantage on all operational skill checks. |  
-| **T3** | **Advanced** | CR 15 - 19 | Expert (11+) | Cannot activate secondary or active abilities; passive functions only. |  
-| **T4** | **Experimental** | CR 20+ | Master (16+) | Cannot operate the item safely, severe risk of catastrophic Glitch. |  
-  
-The calculation of saving throws against standard equipment—such as resisting the blast of an explosive round or the voltage of a stun module—is mathematically anchored to this complexity. Unless specifically overridden by the item's stat block, standard Equipment Save CRs are calculated as 10 plus twice the Item Tier, plus the Operator's Key Ability Modifier. This ensures that the efficacy of gear scales logically with both the operator's proficiency and the item's intrinsic sophistication.  
-  
-Furthermore, characters possessing the "Technologist" feature may operate equipment ahead of their era's standard TL, requiring intense specialization across multiple fields (e.g., Biotechnology, Energy, Weaponry). Without this feature, attempting to repair or modify a device above the character's native Technology Level incurs a severe -5 penalty per level of difference.  
-  
-  
-  
-## **The Cultural Skin: Manufacturer Paradigms**  
-  
-While the Agnostic Chassis and its Tech Level dictate the underlying mathematics and material capabilities, the "Cultural Skin" dictates the narrative aesthetics and specific mechanical nuances. A small pistol (2 Sockets, TL 3\) manufactured by the Syndicate is statistically and operationally distinct from the identical chassis manufactured by the Auluran. The Manufacturer Paradigm applies a specific aesthetic overlay and a unique mechanical trait, transforming the vehicle, weapon, or tool into a mobile artifact of its originating civilization.  
-  
-  
-### **The Syndicate (Corporate Futurism)**  
-  
-Functioning as a corporate utopia, the Syndicate prioritizes "Technical Facilitation" and a highly curated user-first experience. Equipment aesthetics mirror an "Apple Store Cathedral"—hyper-efficient, seamless, sterile, and heavily branded with corporate iconography. Construction utilizes matte white composites, brushed aluminum, and ergonomic contouring with cyan holographic data-streams.  
-  
-Syndicate gear possesses the "Integrated System" mechanical trait. The equipment is constantly tethered to the "Mesh" network, granting operators a +2 bonus to Knowledge checks (Computers, Technology, Language) when interfacing with local networks. However, this interconnectivity comes with significant drawbacks for non-citizens; features are frequently locked behind subscription paywalls, and failure to tithe the corporation results in the gear entering "Penance Mode," severely reducing functionality.  
-  
-  
-### **The Impyrium (Heirloom Industrial)**  
-  
-The Impyrium operates under a philosophy of "Enduring Dominance," where technology is maintained through rote tradition and religious ritual rather than genuine scientific understanding. Equipment exhibits a "Celestial Neo-Sumerian" aesthetic—massive, brutalist structures clad in gold filigree, polished white marble, and purity seals. Vehicles and armor appear exceptionally heavy, prioritizing slow but unstoppable momentum.  
-  
-Impyrium gear possesses the "Archeotech" mechanical trait, granting it +2 Damage Resistance (DR) and +2 Hardness due to its ancient, over-engineered reinforcement. However, this gear relies exclusively on "Relic Sockets." An Impyrium item outright rejects modern or alien commercial modifications, accepting only authorized, ancient archeotech components, rendering it highly inflexible in the field.  
-  
-  
-### **The Dracon Dynasty (Feudal Protection)**  
-  
-The Dracon Dynasty adheres to a philosophy of "Noblesse Oblige," where equipment is explicitly designed to protect the user and project absolute authority. Their aesthetic is described as "High-Fantasy Industrial," featuring heavy, blocky silhouettes reminiscent of castles or keeps. Interiors prioritize warmth, utilizing orange and gold lighting, tapestries, and heraldic crests, while exteriors feature dragon-inspired motifs such as sculpted scales.  
-  
-Dracon Dynasty gear is synonymous with the "Bulwark" trait. Their weapons heavily favor devastating kinetic and thermal output, while their armor and vehicular plating prioritize structural integrity over speed, granting a +20% bonus to Structure Points (SP) and an inherent +1 DR. Their starships are constructed as "Void Castles," designed to weather overwhelming sieges.  
-  
-  
-### **The Ascendancy (Enlightened Innovation)**  
-  
-In direct contrast to the stagnant Impyrium, the Ascendancy operates on a philosophy of "Adaptive Progress," innovating rapidly. Their design language is "Smart City Solarpunk," characterized by clean curves, expansive glass canopies, and pristine white hulls accented with blue energy emissions.  
-  
-Ascendancy technology is highly user-friendly, heavily shielded, and designed for agility and precision rather than raw stopping power. Their vehicles feature variable-geometry wings and high-efficiency ion drives, and their tactical doctrine uniquely integrates sophisticated non-lethal weapon options alongside standard lethal armaments, reflecting a hopeful, forward-looking ethos.  
-  
-  
-### **The Coalition & Outworlds (Scrappy Industrial)**  
-  
-Operating on the fringes of the galaxy, the Coalition embraces "Survival Pragmatism". Their aesthetic is "Space Western Noir," defined by the reality that nothing is new and everything is repurposed. Equipment consists of scavenged parts, asymmetrical hulls, exposed wiring, welded patch-jobs, and ubiquitous hazard stripes. Due to sporadic maintenance capabilities, redundancy is prioritized over elegance.  
-  
-Coalition equipment possesses the "Jury-Rigged" mechanical trait. These scavenged items are significantly cheaper to acquire, applying a -5 CR reduction to all acquisition and crafting checks. However, this affordability brings extreme unreliability: on a Natural 1 skill check, the item breaks (permanently disabling a Socket) or triggers a catastrophic failure, such as inflicting 1d4 Fire damage to the operator. Their weaponry heavily favors cheap, loud ballistics and oversized engines bolted haphazardly onto aging frames.  
-  
-  
-### **The Alterian Enclave (Botanical Engineering)**  
-  
-The Alterians treat magic as a rigorous science seamlessly integrated into their engineering, following a philosophy termed "The Long View," where vehicles and tools are works of art designed to endure for centuries. Their aesthetic is "Interstellar Art Nouveau," combining impossible grace, silent propulsion, solar sails, and white ceramic fused intimately with living wood.  
-  
-Alterian gear possesses the "Photosynthesis" and "Naturalist" traits. Equipment acts as a solar capacitor, with energy weapons (such as their signature Sun-Lances) and powered tools automatically regenerating charges and ammunition when exposed to direct sunlight. The organic resonance of the living wood grants the user a +2 bonus to Nature and Survival checks. Their vehicles eschew traditional armor plating, utilizing open, airy cockpit designs protected entirely by advanced force fields.  
-  
-  
-### **The Auluran (Symbiotic Growth)**  
-  
-The Auluran species follows a "Biological Imperative." Their technology is not forged in foundries but grown in vats. The aesthetic is a "Bioluminescent Jungle," featuring chitinous hulls, vascular corridors, pearlescent finishes, and fluid, organic shapes entirely devoid of hard angles. Auluran gear feels warm to the touch and operates as a living organism.  
-  
-Auluran equipment possesses the "Regeneration" and "Symbiosis" traits. The gear actively heals itself, repairing 2 Structure Points per round without the need for mechanical repair. Furthermore, a user can expend 1 Karma to instantly trigger the Symbiosis mechanic, forcing the biological gear to rapidly bond and adapt to a new environmental hazard. Their weaponry utilizes spore and acid-based payloads, operated via neural-link control interfaces that require deep biological compatibility.  
-  
-  
-### **The Mekan (Mechanical Perfection)**  
-  
-Operating entirely on "The Code," the Mekan believe that form must follow function instantaneously. Their aesthetic is one of "Fractal Perfection," utilizing perfect geometric shapes (spheres, tetrahedrons), liquid metal hulls, and components held in suspension by powerful magnetic fields.  
-  
-Mekan equipment relies heavily on TL 5 Polymatter. This grants the "Integrated Tools" trait, allowing the equipment to autonomously shift its physical form to aid the user, granting a +2 bonus to Vocation checks. In combat, a Mekan vehicle might reconfigure its entire shape mid-maneuver to adapt to an incoming threat, and their tactical doctrine relies on "Swarm" operations where many small, polymorphic units coalesce to act as a single massive entity.  
-  
-  
-### **The Entari Combine (Cosmopolitan Trade)**  
-  
-The Entari prioritize "Ethical Efficiency," designing technology specifically for trade, high-end diplomacy, and supreme comfort. Their aesthetic represents a "Galactic Senate" ideal—a highly curated blend of the best features appropriated from other factions, smoothed over with a luxury eco-finish.  
-  
-Entari equipment utilizes silent, seamless nanoweave materials, visually communicating immense wealth and precision. Their vehicles feature universal docking rings and advanced translation suites, maintaining non-threatening silhouettes by utilizing entirely concealed weaponry, presenting a peaceful facade that belies deadly defensive capabilities.  
-  
-  
-### **The Thorn (Primal Growth)**  
-  
-Emphasizing primal growth, Thorn technology is wrapped in bark-plate, vine-wrapped tech, and glowing chlorophyll veins, making it rough, durable, and naturally camouflaged. Thorn gear grants the "Rooted" trait, providing a +2 bonus to resist Trip or Bull Rush attempts, along with a "Camouflage" trait granting a +2 Stealth bonus in wilderness environments.  
-  
-  
-### **The Kitin (Hive-Resin)**  
-  
-Utilizing secreted hive-resin composites arranged in organic structures with green vein-piping, Kitin gear is lightweight and incredibly rigid. It possesses the "Hive-Link" trait, inherently integrating with telepathic hive-mind communications, and the "Lightweight" trait, meaning their armor counts as one category lighter for movement penalties.  
-  
-  
-  
-## **The Tangent Standard Economics**  
-  
-The most significant advancement in the Equipment Matrix is the complete eradication of economic dissonance—the historically persistent fracture between the narrative abstraction of wealth and the mechanical reality of crafting and buying items. In legacy RPG systems, the cost to craft an item is derived from its market price, which is often assigned arbitrarily based on perceived combat utility rather than engineering complexity. This results in linear pricing models that fail catastrophically in science fiction settings; a starship is not merely a very large rifle, it represents an order-of-magnitude leap in manufacturing difficulty.  
-  
-The Tangent Standard Economics posits a singular, mathematically rigorous solution: **Complexity Determines Value**. The market price of an item is simply the societal aggregate of the skill (Crafting CR) and time required to produce it.  
-  
-  
-### **The Tangent Standard Curve (TSC)**  
-  
-Because the gap between a simple survival tool and a dimensional jump-gate is logarithmic, the cost scaling must be exponential. The market price of every physical asset within the Tangent galaxy is generated using the Tangent Standard Curve (TSC) formula. This formula dictates that an item's value in Credits equals a baseline value of 10 Credits (representing the simplest manufactured good or scrap metal at CR 0\) multiplied by a growth factor of 4, raised to the power of the item's Crafting CR divided by 5\. The growth factor of 4 ensures that value inherently quadruples across every tier interval of 5 CR.  
-  
-By strictly adhering to this calculation, all pricing debates are eliminated. This mathematical rigidity allows Game Masters to value any new, homebrew, or precursor artifact instantly simply by assigning it a Crafting CR based on its operational complexity.  
-  
-**The Master Valuation Table:**  
-  
-| CR | COMPLEXITY | VALUE (CREDITS) | EXAMPLES (SCIFI / FANTASY) |  
-| :---: | :---: | :---: | ----- |  
-| **0** | **Scrap** | 10 | Raw ore, ration bar, wooden club. |  
-| **5** | **Simple** | 40 | Knife, backpack, basic clothing, bandages. |  
-| **10** | **Standard** | 160 | Pistol, sword, light armor, commlink. |  
-| **15** | **Advanced** | 640 | Rifle, plate mail, medkit, hacking tool. |  
-| **20** | **Expert** | 2,560 | Plasma weapon, full environmental suit, masterwork gear. |  
-| **25** | **Master** | 10,240 | Cybernetic limb, hoverbike, magic ring, heavy weapon. |  
-| **30** | **Grandmaster** | 40,960 | Power armor, golem, personal shuttle, rare artifact. |  
-| **35** | **Heroic** | 163,840 | AI Core, fighter jet, small starship hull. |  
-| **40** | **Legendary** | 655,360 | Corvette-class ship, legendary artifact, fortress. |  
-| **45** | **Mythic** | 2,621,440 | Frigate, resurrection chamber, moon base module. |  
-| **50** | **Transcendent** | 10,485,760 Cr (~10.49 MCr) | Dreadnought, planetary shield generator. |  
-  
-  
-### **Wealth Score and Purchasing Power**  
-  
-Character economic power is quantified by the Wealth Score (WS), a static rating of economic leverage representing credit rating, active investments, salary, and social capital. The '99 - AUGMENTATIONS MATRIX' utilizes Character Points (CP) for biological tolerance; the Equipment Matrix utilizes Wealth Score for material acquisition, translating a character's intrinsic potential (CP invested at character creation) into extrinsic economic power.  
-  
-The integration of WS and the TSC operates on **The Golden Rule of Tangent Wealth**: A character may automatically purchase any item with a Crafting CR equal to or less than their Wealth Score without depleting liquid Credits or reducing their baseline Wealth Score. This aligns the abstraction of "lifestyle" with the concrete math of item acquisition: Purchase CR = Crafting CR.  
-  
-**Expanded Financial Status Hierarchy:**  
-  
-| WEALTH STATUS | AUTO-BUY LIMIT | LIFESTYLE DESCRIPTION |  
-| ----- | ----- | ----- |  
-| **0 (Indebted)** | 0 Cr | Debt slavery or prison. |  
-| **1 - 4 (Impoverished)** | 10 - 30 Cr | Homeless/Squatter. Scavenges for food. |  
-| **5 - 9 (Struggling)** | 40 - 150 Cr | Shared room in slum. Processed rations. |  
-| **10 - 14 (Middle Class)** | 160 - 600 Cr | Private apt, steady wage. Consumer vehicle. |  
-| **15 - 19 (Affluent)** | 640 - 2,500 Cr | High-end condo. Quality personal vehicle. |  
-| **20 - 29 (Wealthy)** | 2,500 - 40,000 Cr | Large estate, servants. Minor corporate investor. |  
-| **30 - 39 (Hegemon)** | 41K - 650K Cr | Skyscraper penthouse. Owns small corporation. |  
-| **40 - 49 (Industrialist)** | 650K - 10M Cr | Megacorp exec. Owns starships (Corvettes). |  
-| **50 - 59 (Dynastic)** | 10M - 167M Cr | Minor nobility. Owns space stations. |  
-| **60 - 69 (System Lord)** | 167M - 2.6B Cr | Rules a solar system. Owns capital ships. |  
-| **70 - 79 (Sector Ruler)** | 2.6B - 42B Cr | Rules a cluster. Personal flagship is a Dreadnought. |  
-| **80+ (Faction Ruler)** | 42B+ Cr | Emperor. Economy is post-scarcity. |  
-  
-  
-### **The Liquidity Gap and Friction Mechanics**  
-  
-A common failure point in abstract wealth systems is the "infinite money loop," where players attempt to use their passive Wealth Score to acquire high-value items for free and immediately sell them for infinite cash. Tangent mitigates this via strict friction mechanics, ensuring "Loot" (liquid Credits) remains a vital gameplay reward at all tiers.  
-  
-**The Liquidity Constraint (The Gap Rule):** When a character seeks an item with a CR exceeding their Wealth Score, their passive income cannot cover the transaction. They must bridge the gap with liquid Credits. The required liquid cost is calculated by subtracting the Credit value of the character's Wealth Score from the Credit value of the desired item's CR.  
-  
-For example, if an Affluent character (WS 15, Auto-Buy Limit \~640 Cr) wishes to purchase an advanced Stealth Suit (CR 18, Value \~1,470 Cr), the character applies their WS 15 leverage to cover the base lifestyle cost, leaving a remainder of 830 Credits that must be paid in liquid cash from their adventuring savings.  
-  
-**Liquidity Drag (The Fence Rate):** To further prevent market abuse, the economy imposes Liquidity Drag. In real-world economics and RPG simulations, the "Buy" price and "Sell" price are never identical due to fencing effort, market saturation, and legality. The Sell Price of an item is heavily reduced:  
-  
-* Legal goods sell at 50% of Total Value.   
-* Black market or stolen goods sell at 20-25%.   
-* Scrap sells at 10%.  
-  
-Because the raw materials required to craft an item also cost 50% of the item's Total Value, a character who buys materials and crafts an item for immediate resale operates at a 0% profit margin. Profit is only possible through adventuring, scavenging materials for free, or utilizing specialized merchant skills.  
-  
-  
-  
-## **The Productivity Engine and Macro-Economics**  
-  
-Because the Tangent Standard Curve dictates that value scales exponentially, a linear crafting system (e.g., generating 50 credits of value per day) would require literal centuries to build high-end assets, ending campaigns before items are finished. Tangent solves the "Time vs. Cost" paradox through the Productivity Engine, converting effort into Productivity Points (PP).  
-  
-  
-### **The Productivity Formula**  
-  
-To craft an item, the creator must accumulate a Target PP equal exactly to the item's Credit Value. Daily progress is generated based on the crafter's skill variance and the tier of their infrastructure. A creator's Daily Progress in Productivity Points is calculated by taking their Craft Check Result, subtracting 10, and multiplying that number by the tool's Tier Multiplier.  
-  
-The Tool Tier Multiplier is the critical variable that allows the timeline to scale exponentially alongside the item's value:  
-  
-* **Tier 0 (Improvised):** x1 Multiplier. Bare hands, stone tools.   
-* **Tier 1 (Basic):** x10 Multiplier. Handheld power tools, garage kit.   
-* **Tier 2 (Advanced):** x50 Multiplier. Professional machine shop.   
-* **Tier 3 (Industrial):** x200 Multiplier. Automated factory lines.   
-* **Tier 4 (Nanoforge):** x1,000 Multiplier. Molecular assembly swarms.   
-* **Bio (Cultivation):** x1,000 Multiplier. Hyper-Growth Vats (Auluran/Kitin) where items are grown in accelerated nutrient tanks. Requires Medicine/Nature and Engineering checks.   
-* **Tier 5 (Genesis):** x5,000 Multiplier. Thought-responsive Polymatter loom, Holophotonics or Wish-level metaphysical fabrication.  
-  
-Under this engine, a Mastercraft Titan Mech Suit (CR 30, Target PP = 40,960) would take a hobbyist with Basic Tools (x10) over 409 days to build. However, an advanced engineering character utilizing a Nanoforge (x1,000) with a high check result can materialize the identical Mech Suit in less than two days.  
-  
-  
-### **Macro-Scale Construction and Faction Labor Pools**  
-  
-For astronomical projects like a Dreadnought (CR 50, Value \~10. Million Cr) or a Titanic Arcology (CR 60+, Value \~167 Million Cr), individual crafting is physically impossible. Factions utilize **Labor Pools** to execute macro-scale construction. The Daily PP output is simply the sum of individual workers.  
-  
-A shipyard employing 1,000 engineers operating Industrial (x200) tools can generate 1,000,000 PP per day, completing a capital ship in roughly 10.5 days. This macro-economic logic drives factional warfare; maintaining these shipyards requires an uninterrupted flow of massive liquid capital (5,242,880 Cr / ~5.24 Million Cr in Pristine Materials at 50% per ship), forcing factions to fight for territorial resources to keep their production engines fed.
+* **Document Classification:** Queue Item **Q-293** (**\[EQUIPMENT MATRIX SUB-MODULE 01 OF 02 — CLEAN EDITION — OPENS EQUIPMENT MATRIX SUITE\]**) — Volume II: The Architect's Matrix (architect/technology/equipment/99.Tech.Equipment.Framework in [equipment/](https://drive.google.com/drive/folders/1H5tgfDeQQ5LiC4HEjagZJ5IsmS9vg0Ku))  
+* **Canonical Cross-References:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) \| [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03) \| [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) (Q-279) \| [02 ECONOMY AND WEALTH](https://docs.google.com/document/d/1QJZfIGuVFVzw2VQ5wwwhynybbONCgKce6jNQRUpXSmQ/edit) (Q-251) \| [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) (Q-252) \| [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit) (Q-223) \| [2.00.WealthAndLiquidity](https://docs.google.com/document/d/1IrGPES5a8AQMVb2n0O4ilMCxHkqrjBrUo47kPmV0CG8/edit) (Q-224) \| [2.00.CraftingAndValuation](https://docs.google.com/document/d/17dcfU-XlDvwObMmSB5K3NIOFsqFt5Q7M4BFGyIhUDKk/edit) (Q-225) \| [2.00.Equipment](https://docs.google.com/document/d/1r3SmGb_ADZ_c09b58dLp6W1IzCv449scQwUHsBHVVms/edit) (Q-227) \| [99\. MODULAR FACTION MATRIX](https://docs.google.com/document/d/1bZWmVyuj0J8ex050nOfm0gWz3pNCfDiIc9WPwVLTJMI/edit) (Q-269) \| [99.Tech.Levels](https://docs.google.com/document/d/1iGB8dn1aF7DOEt-Ta55gfS7MlWBOc_F7RRBK5yeM3NU/edit) (Q-280) \| [06.PolyMatterAndPicotech](https://docs.google.com/document/d/1tLFg8RxtNezcMYgzMuXzUtd3v_Gl12evW-nOsJVA8QE/edit) (Q-283) \| [99.Tech.Augmentations.Cybernetic](https://docs.google.com/document/d/1sRDlk7fjx2mFv1H34Y6VrRAw7IIx2uG_JDP3Kwok0Po/edit) (Q-290) \| [99.Tech.Equipment.SystemsAndMastercrafting](https://docs.google.com/document/d/1igDK2495HCmfImsbqG2m9rZJjGEAjT5eI9nwIdPTJ4U/edit) (Q-294 — Part II Continuation) \| [99.Schema.EquipmentAndWeaponry](https://docs.google.com/document/d/1ln97GscJSJ_pNtCTpKzA3_hevt7pBj2aDWhPKD2FwHs/edit) (Q-301) \| [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
+* **Primary Sources Consolidated:** 99.Tech.Equipment.Framework (Source A) and 99\. TECHNOLOGY, EQUIPMENT MATRIX Part I (Source B).  
+* **Mechanical & Aesthetic Governance (LAW-26):** **\[SSOT POINTER\]** Governed by [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03), [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) (Q-252), and parent hub [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) (Q-279), synchronized 100% with Volume I partners [2.00.CraftingAndValuation](https://docs.google.com/document/d/17dcfU-XlDvwObMmSB5K3NIOFsqFt5Q7M4BFGyIhUDKk/edit) (Q-225) and [2.00.Equipment](https://docs.google.com/document/d/1r3SmGb_ADZ_c09b58dLp6W1IzCv449scQwUHsBHVVms/edit) (Q-227) and continuing immediately in [99.Tech.Equipment.SystemsAndMastercrafting](https://docs.google.com/document/d/1igDK2495HCmfImsbqG2m9rZJjGEAjT5eI9nwIdPTJ4U/edit) (Q-294): external equipment operates on the strict **10:1 UDU Hierarchy** (**10 Usable Nodes \= 1 Socket \[up to 1 kg / 2.2 lb\]**, **10 Usable Sockets \= 1 Mount \[up to 100 kg / 220 lb\]**, **10 Usable Mounts \= 1 Module \[up to 10 metric tons / 11 short tons\]**; garaging \= **1 Mount per 1x Scale Multiplier**); valuation obeys Base\_5\_CR \= floor(CR / 5\) x 5 (Base\_5\_Value \= 10 x 4^\[Base\_5\_CR / 5\]) \+ Linear Micro-Modifiers and **LAW-56** Skill-Stage Complexity Tiers through **CR 60 Sovereign (167,772,160 Cr)** (**LAW-08 & LAW-56**, with **WS 60** Playable Operator Cap and non-pooling WS); scaled personal wearables and weapons apply **Small \-1 CR (x0.75)** and **Tiny \-2 CR (x0.50)** while unscaled electronics stay 1x (**LAW-32**); deliberate **Down-Tier Fabrication** applies **\-5 CR per \-1 TL** (25% cost & PP, 0 Fumble flaw per **LAW-35**); permanent mechanical SP restoration requires **Trained Vocation (Engineer / Armorer) (Rank 6+)** against CR \= 15 \+ SP Damage (**LAW-12**); symbiotic/meta-tech triggers spend **0 Karma Points (KP)** (**LAW-20 & LAW-54**); playable personal Tech Level caps at **TL 5** (**LAW-11**); and Layer-3 rendering delegates exclusively to **00.03** capped at **4k** maximum resolution (**LAW-42 & LAW-55**).
 
+## **I. The Epistemology of Material Assets in Role-Playing Systems**
+
+Constructing a coherent speculative-fiction and science-fantasy ecosystem demands rigorous alignment across narrative philosophy, industrial design, and deterministic mathematics. Within the Tangent universe, the definition of "equipment" extends far beyond utilitarian metrics of damage output or cargo capacity: gear represents the essential kinetic bridge connecting an individual Operator to a hostile, multi-dimensional reality—a physical declaration of technological ethos, cultural values, and economic leverage.  
+Historically, material and economic subsystems in tabletop role-playing games have suffered from chronic **economic dissonance**: disparate currencies—time, character advancement, liquid wealth, and crafting labor—fail to convert at consistent rates because prices are assigned linearly around arbitrary combat utility rather than intrinsic engineering complexity. That dissonance produces ludonarrative fractures where forging an archaic blade and commissioning an interstellar corvette inhabit incompatible mathematical worlds.  
+The Tangent Equipment Matrix resolves that fracture by standardizing creation, modification, and valuation across all physical assets through two orthogonal conceptual layers:
+
+1. **The Agnostic Chassis:** The unflavored, physics-compliant engineering skeleton governed strictly by mass, scale, **Universal Displacement Units (UDU)**, **Structure Points (SP)**, and **Crafting Challenge Rating (CR)**.  
+2. **The Cultural Skin:** The manufacturer aesthetic and functional paradigm aligning the machine with its originating civilization's technological doctrine.
+
+Crucially, this matrix strictly separates the **externalization of capability** from the **internalization of physiology**: whereas [99.Tech.Augmentations.Cybernetic](https://docs.google.com/document/d/1sRDlk7fjx2mFv1H34Y6VrRAw7IIx2uG_JDP3Kwok0Po/edit) (Q-290), [99.Tech.Augmentations.Biological](https://docs.google.com/document/d/1eOpwKaZNWKHOf204fBc9fU3bxlQq_73HZdLiUZm9DcQ/edit) (Q-291), and [99.Tech.Augmentations.Metaphysical](https://docs.google.com/document/d/1HlV-2rgWMpuE1koLFTNXCOSBgN6bo9NdCaHSLmlJngg/edit) (Q-292) govern microscopic internal Tier 0 Nodes and somatic strain, external equipment operates strictly at **Tier 1 (Sockets) and above**, bypassing internal cellular strain entirely and interacting instead with universal spatial displacement and EUFT valuation.
+
+## **II. The Universal Displacement Unit (UDU) & Tier 1 Socket Protocol**
+
+To guarantee mathematical consistency across personal inventory, vehicular engineering, and architectural design, the Equipment Matrix rests on the **Universal Displacement Unit (UDU)** hierarchy ([1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit) Q-222). Whereas the Augmentations Matrix establishes **Nodes** (under 10 g / 0.35 oz) as Tier 0 for internal biological displacement, the absolute floor for external handheld equipment is the **Tier 1 Socket**.
+
+### ***2.1 The Socket Foundation, Mounts, Modules & the 10:1 Integration Bottleneck***
+
+* **Tier 1 — The Socket (Personal Equipment Baseline):** Equates to **up to 1 kg (2.2 lb)** of physical spatial displacement and power/data routing complexity. Sockets govern personal carrying capacity, weapon and armor modification hardpoints, and handheld kit modularity:  
+  * **Standard Fit (1 Socket):** Accepts 1 standard modification, optical sight, power cell, or sub-assembly.  
+  * **Minor Option (0 Sockets):** Any discrete item may incorporate **1 Minor Option** of negligible bulk (such as an integral micro-flashlight, targeting laser dot, lanyard ring, or concealed micro-pocket) at **0 Socket** cost.  
+* **The 10:1 Cross-Scale Integration Bottleneck:** While raw physical displacement scales exponentially (10 g / 0.35 oz to 1 kg / 2.2 lb to 100 kg / 220 lb to 10 metric tons / 11 short tons), structural bracing, thermal dissipation, and bus routing enforce a universal **10:1 active slot bottleneck** across every scale boundary—just as 10 Usable Nodes equal 1 Socket, 1 Mount supports exactly **10 Usable Sockets** and 1 Module supports exactly **10 Usable Mounts**:
+
+**Table 2.1 — Universal Displacement Unit (UDU) Scale Hierarchy & 10:1 Integration Bottleneck**
+
+| UDU Scale Category | Physical Definition & Volumetric Mass Ceiling | Canonical 10:1 Active Integration Bottleneck |
+| :---- | :---- | :---- |
+| **Tier 0: Nodes (Implant Scale)** | Internal physiological, subdermal, or somatic implant unit (under 10 g / 0.35 oz mass) | **10 Usable Nodes \= 1 Socket** |
+| **Tier 1: Socket (Personal Scale)** | Baseline unit for handheld items, weapon/armor modifications, and personal kits (up to 1 kg / 2.2 lb mass) | **Personal External Floor** (1 Minor Option at 0 Sockets) |
+| **Tier 2: Mount (Mecha / Vehicle Scale)** | Vehicular weapon hardpoint, propulsion bay, or architectural sub-system turret (up to 100 kg / 220 lb mass) | **1 Mount \= 10 Usable Sockets** (100 Sockets inert bulk cargo) |
+| **Tier 3: Module (Architectural Scale)** | Macro-scale structural room (\~400 sq ft / 36 sq m; 20 x 20 ft / 6 x 6 m) or hangar bay (up to 10 metric tons / 11 short tons) | **1 Module \= 10 Usable Mounts** (100 Usable Sockets; 1 Mount \= 1x Garaged Scale) |
+
+* **Tier 2 — The Mount (Vehicular Hardpoints & Sub-Scale Architectural Gear):** A **Mount** is a medium-scale structural hardpoint (**up to 100 kg / 220 lb** displacement). On mecha and vehicles, Mounts house vehicular weapons, propulsion thrusters, and armor upgrades; in architectural and capital-ship design ([99.Tech.Architecture.ForgeProtocol](https://docs.google.com/document/d/1DfiM1iYUM9jvME2YPSU7trqsgoEGCkD2UQOrfys171s/edit) Q-284), Mounts support functional external or corridor sub-systems that do not require an entire room—including exterior armor plating, energy shield emitters, point-defense turrets, sensor dishes, and localized utility relays. Configured as an active armory rack, 1 Mount supports **10 Usable Sockets** of personal gear (up to 100 Sockets when crated inertly as unpowered bulk freight).  
+* **Tier 3 — The Module (Architectural Rooms & Capital Facilities):** A **Module** is the baseline unit of macro-scale structural volume (**approximately 400 sq ft / 36 sq m**, or a **20 x 20 ft / 6 x 6 m** room footprint, up to **10 metric tons / 11 short tons** displacement). Each Module represents a complete functional chamber—such as a fusion reactor hall, medical bay, barracks, laboratory, or vehicle hangar—whose total count is governed by building footprint and story height.  
+* **Cross-Scale Hangar & Mecha Garaging (1 Mount \= 1x Scale Multiplier):** Storing powered exosuits, vehicles, and mecha inside Tier 3 architectural Modules or starship bays strictly obeys **1 Mount \= 1x Scale Multiplier** (10 Mounts \= 1.0 Module; recall that vehicular table SP is pre-calculated per Rule 12):  
+  * **Small (x0.5):** 0.5 Mounts (5 Sockets / 0.05 Modules) \| **Medium (x1):** 1 Mount (10 Sockets / 0.1 Modules) \| **Large (x2):** 2 Mounts (0.2 Modules) \| **Huge (x5):** 5 Mounts (0.5 Modules) \| **Gargantuan (x10):** 10 Mounts (1.0 Module) \| **Colossal (x20):** 20 Mounts (2.0 Modules).
+
+### ***2.2 Dimensional Footprint, Base Chassis Complexity & Stature Gear Valuation***
+
+Every discrete piece of external equipment begins on an unflavored **Size Category Chassis** establishing its default Socket capacity, Base Structure Points (SP), and Baseline Crafting Challenge Rating (CR) before Tech Level or Cultural Skin modifiers are applied:  
+**Table 2.2 — Equipment Dimensional Footprint, Default UDU Capacity & Base Chassis Complexity**
+
+| Chassis Size | Common Equipment Examples | Mass Ceiling (LAW-25) | Default UDU Capacity | Base Structure (SP) | Baseline Craft CR & LAW-56 Tier (Exact EUFT Value) |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| **Fine** | Data-chip, signet jewelry, micro-transponder, holo-ring emitter | Under 0.01 kg / 0.35 oz (up to 0.1 kg / 3.5 oz ornate) | 2 Nodes (0 Inventory Sockets) | 2 SP | **CR 5 Untrained** (40 Cr) |
+| **Diminutive** | Datapad, stim-injector, sensor fob, commlink | Up to 1 kg / 2.2 lb | 1 Socket | 5 SP | **CR 5 Untrained** (40 Cr) |
+| **Tiny** | Sidearm pistol, field medkit, precision hand tool | Up to 5 kg / 11 lb | 2 Sockets | 10 SP | **CR 10 Novice** (160 Cr) |
+| **Small** | Service rifle, load-bearing pack, light enviro-suit | Up to 10 kg / 22 lb | 4 Sockets | 20 SP | **CR 15 Trained** (640 Cr) |
+| **Medium** | Heavy portable generator, tripod crew weapon, breacher | Up to 25 kg / 55 lb | 8 Sockets | 40 SP | **CR 20 Expert** (2,560 Cr) |
+| **Mecha** | Turret emplacement, vehicular cannon, powered exo-frame | Up to 100 kg / 220 lb (per Mount) | Mounts (10 Sockets each) | 100 SP (Medium base) | **CR 30 Grand Master** (40,960 Cr) |
+| **Structure** | Outpost, laboratory, hangar bay, arcology wing | Exceeding 10 metric tons / 11 short tons | Modules (10 Mounts each) | 500+ SP (Footprint table) | **Variable** ([99.Tech.Architecture.ForgeProtocol](https://docs.google.com/document/d/1DfiM1iYUM9jvME2YPSU7trqsgoEGCkD2UQOrfys171s/edit) Footprint CR) |
+
+* **Fine-Scale Inventory Exemption:** Items classified as **Fine** (data-chips, micro-transponders, holophotonic ring emitters, signet jewelry) possess negligible bulk and consume **0 Inventory Sockets** when carried, though they retain 2 SP durability when directly targeted or crushed.  
+* **Non-Medium Operator Stature Gear Valuation** ([1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit) Q-222, **LAW-32 & RIP-070**): Personal clothing, enviro-suits, load-bearing packs, harnesses, and scaled personal weapons tailored for **Small Operators (-1ds)** apply **\-1 CR (x0.75 EUFT Credit value)** and **Tiny Operators (-2ds)** apply **\-2 CR (x0.50 EUFT Credit value)** strictly for Credit, Pristine Material (50%), and Auto-Buy Wealth Score determination (without lowering the item's Tech Level or Crafting/Repair CR), whereas **unscaled electronics, comms, scanners, medkits, and datapads remain 1.0x standard price** ([2.00.Equipment](https://docs.google.com/document/d/1r3SmGb_ADZ_c09b58dLp6W1IzCv449scQwUHsBHVVms/edit) Q-227). Non-humanoid xeno anatomy requires \+0 Cr within native faction supply lines or a CR 10 (160 Cr) / \+1 CR (x1.30) custom gasket/harness refit on foreign off-the-shelf sealed gear.
+
+## **III. The Matrix of Eras & Technological Sub-Strata (TL 0 – TL 5\)**
+
+Technological progress in the Tangent galaxy is a fluid spectrum shaped by resource access, environmental pressures, and civilizational doctrine ([99.Tech.Levels](https://docs.google.com/document/d/1iGB8dn1aF7DOEt-Ta55gfS7MlWBOc_F7RRBK5yeM3NU/edit) Q-280). Each primary **Tech Level (TL)** subdivides into three engineering sub-strata: **Nascent (TL-)** bulky experimental prototypes, **Standard (TL)** mass-produced industrial baselines, and **Advanced (TL+)** miniaturized apex designs bordering on the next era (with playable Operator personal Tech Level strictly capped at **TL 5** under **LAW-11**, while **TL 6** designates ancient Precursor plot-scale relics):  
+**Table 3.1 — Technological Eras, Material Substrates & Inherent Passive Traits (TL 0 – TL 5\)**
+
+| Tech Level | Era Classification | Primary Material Composition | Inherent Era Passive Trait & Operational Signature |
+| :---- | :---- | :---- | :---- |
+| **TL 0** | **Stone Age (Primitive / Pre-Industrial)** | Unworked stone, bone, timber, cured hide (Nascent) to bronze and wrought iron (Standard) | **Degrading:** Fragile under sustained mechanical stress; minimal Damage Resistance (DR). |
+| **TL 1–2** | **Metal & Data Age (Industrial / Digital)** | Forged steel, stamped alloy, early polymers (TL 1\) to Aramid ballistic fiber and sintered ceramics (TL 2\) | **Heavy (TL 1\) / Ballistic Weave (TL 2):** Durable analog/digital construction resisting kinetic piercing trauma without universal interstellar ports. |
+| **TL 3** | **Space Age (Stellar / Gate Era Baseline)** | Plasteel, duranium, aluminum-ceramic composites, memory alloys | **Modular:** Universal data/power buses, interchangeable energy cells, and vacuum-ready hermetic seals (TL 3+ shields: 0 MP/round strained regen). |
+| **TL 4** | **Stellar Age (Galactic / Warp Era)** | Nanoscale smart-fabrics, nanocarbon weave, Aetherite-doped alloys | **Self-Repairing:** Passively regenerates **1 SP per hour**; mastery of independent Tangent Drives, grav-plating, and 5 MP/round Force Fields. |
+| **TL 5** | **Galactic Age (Apex Playable Ceiling — LAW-11)** | Quantum Wellstone **Polymatter**, tactile **Holophotonics** | **Morphic / Weightless:** Once-per-round Free-Action form shifting (**LAW-45 & LAW-48**), Base Substance Exchange, and 0-Socket hard-light projection. |
+
+### ***3.1 Unabridged Era Engineering Profiles (TL 0 – TL 5\) & Clean Down-Tier Pragmatism***
+
+* **TL 0 — The Stone Age (Primitive / Pre-Industrial):** Operates entirely outside complex mechanical industry, relying on muscle leverage, survival craft, or primal Resonance. Materials progress from unworked stone, bone, timber, and cured hide (Nascent) to cast bronze, wrought iron, and dressed masonry (Standard). Equipment at this tier carries the **Degrading** trait, fracturing under sustained stress and offering minimal Damage Resistance (DR).  
+* **TL 1 — The Metal Age (Industrial / Mechanical):** Marks the transition from bloomery ironworks to mass foundry metallurgy powered by coal, steam, and early refined hydrocarbons. Nascent breakthroughs include precision astrolabe-geared clockwork calculators, masonry domes, alchemical compounds, articulated steel plate, crossbows, stationary steam engines, and mechanical printing presses; Standard industry introduces internal combustion, silver-halide photography, and foundational vaccines; Advanced (TL 1+) borders on early electronics with direct-current electrical grids, wireless radio telegraphy, biplanes, early X-ray tubes, and chemical munitions. Hardware is heavy and durable but imposes ergonomic check penalties.  
+* **TL 2 — The Data Age (Digital / Information):** Spans planetary digital telecommunications through intra-system orbital expansion, powered by refined hydrocarbons, nuclear fission, and renewable arrays. Nascent milestones include turbojet aircraft, orbital chemical rocketry, and fission warheads; Standard production perfects global orbital positioning constellations, reusable launch boosters, and somatic gene sequencing; Advanced (TL 2+) borders on cybernetic integration with early quantum processors, immersive virtual-reality rigs, heuristic AI algorithms, and electromagnetic railgun testbeds. Protective gear employs **Aramid ballistic fiber**, sintered ceramic trauma plates, and high-tensile alloys granting **Ballistic Weave** kinetic piercing resistance.  
+* **TL 3 — The Space Age (Stellar / The Gate Era — Galactic Trade Baseline):** Breaks single-system confinement via Thorium fission-bred reactors, high-density hydrogen fuel cells, reaction-mass ion and fusion drives, memory alloys, and early molecular nanotechnology. Artificial gravity remains achievable only via centrifugal spin or linear thrust (graviton manipulation is not yet mastered). Advanced (TL 3+) unlocks fixed **Tangent Space** jump-gates for interstellar transit, volumetric holo-transceivers, and high-drain Layer 2 Force Fields (0 MP/round combat regeneration while strained per **LAW-51**). All TL 3 gear defaults to the **Modular** trait—featuring universal power/data buses, swappable energy cells, and vacuum-ready hermetic seals.  
+* **TL 4 — The Stellar Age (Galactic / The Warp Era):** High-tier galactic civilizations wield antimatter, cold fusion, and Aetherium-coupled reactors alongside independent starship **Tangent Drives** (free of fixed gate networks), artificial grav-plating, inertial dampeners, repulsorlift hover suspension, clinical cellular longevity, and trans-neural brain-computer links. Engineered at the nanoscale from smart-fabrics, nanocarbon weaves, and phase-tempered alloys, all TL 4 equipment inherently possesses **Self-Repairing (1 SP per hour)** (and TL 4+ Force Fields regenerate 5 MP/round while unbreached per **LAW-51**), forcing kinetic arms to adopt chemical-propellant or gravitic hyper-acceleration to match plasma and directed energy.  
+* **TL 5 — The Galactic Age (Apex Playable Era — LAW-11 Ceiling):** Represents the playable zenith of material science—commanding matter-energy replicators, dimensional tesseract compression, and absolute gravitonic control where hardware and software merge across two signature substrates ([06.PolyMatterAndPicotech](https://docs.google.com/document/d/1tLFg8RxtNezcMYgzMuXzUtd3v_Gl12evW-nOsJVA8QE/edit) Q-283):  
+* **Polymatter (Morphic):** Magnetically suspended hyper-potential liquid metal reacting instantaneously to neural or digital commands—reshaping as a **once-per-round Free Action** (**LAW-45 & LAW-48**) between complex mechanical forms (such as shifting from a multi-spectral scanner into a monomolecular blade) and executing **Base Substance Exchange** (assimilating ambient rock or alloy scrap to expand mass or restore SP).  
+  * **Holophotonics (Weightless):** Tactile, load-bearing hard-light constructs projected from a **Fine (0-Socket)** jewelry-scale emitter—carrying zero stowed mass when inactive while exerting full kinetic, structural, or cutting force when energized.  
+* **Deliberate Down-Tier Fabrication (-5 CR per \-1 TL, LAW-35) & Structural Repair (LAW-12):**  
+  * **Clean Down-Tier Manufacturing:** Stepping personal or vehicular gear down \-1 TL applies **\-5 Crafting CR per \-1 TL step** (25% Credit cost, material feedstock, and Target PP per step, while retaining full higher-TL factory multipliers) with **0 Fumble flaw**—widely favored on frontier worlds where rugged TL 2–3 tools operate with 0 lower-TL unfamiliarity penalty.  
+  * **Permanent SP Repair (LAW-12):** Restoring lost SP on inanimate mechanical, synthetic, or composite equipment requires **Trained Vocation (Engineer) or Vocation (Armorer) (Rank 6+)** against **CR \= 15 \+ SP Damage** (Vocation \[Mechanic\] handles routine maintenance or CR 20 temporary field jury-rigging; living biotech gear uses standalone **Medicine**, **Vocation \[Doctor\]**, or **Knowledge \[Science — Xenobiology\]**).
+
+## **IV. Operational Complexity Gates, Equipment Save CRs & Technologist Mastery**
+
+Advanced hardware is only as effective as the Operator wielding it. Section IV establishes **Field Operational Complexity Gates (T1–T4)** linking an item's **Crafting CR** to the minimum **Skill Rank** required to **operate** the item safely in the field (distinct from **LAW-56 Manufacturing Complexity Tiers** in Section VI, which govern forging and laboratory fabrication):  
+**Table 4.1 — Field Operational Complexity Gates (T1–T4) & Incompetence Consequences**
+
+| Operational Tier | Field Classification | Item Craft CR Band | Minimum Safe Operational Skill Rank | Consequence of Operational Incompetence |
+| :---- | :---- | :---- | :---- | :---- |
+| **Tier 1 (T1)** | **Simple** | CR 0 – 9 | **Untrained (Rank 0+)** | None; universally intuitive field operation. |
+| **Tier 2 (T2)** | **Standard** | CR 10 – 14 | **Trained (Rank 6+)** | Unqualified user suffers **Disadvantage** (+1d10, keep lowest 2\) on all operational skill checks with the device. |
+| **Tier 3 (T3)** | **Advanced** | CR 15 – 19 | **Expert (Rank 11+)** | Secondary and active modes locked out; user is restricted to passive or baseline functions only. |
+| **Tier 4 (T4)** | **Experimental** | CR 20+ | **Master (Rank 16+)** | Cannot operate safely; failed operational checks risk a **Catastrophic Glitch**, Socket disablement, or energetic overload. |
+
+* **Standard Equipment Saving Throw Formula:** Unless a specific weapon, munition, or device stat block defines a fixed threshold, active or passive saving throws resisting standard equipment discharges (such as concussive flashbangs, stun batons, or riot aerosols) resolve against:  
+  * **Equipment Save CR \= 10 \+ (2 x Item Operational Complexity Tier \[1 to 4\]) \+ Operator Key Attribute Modifier**  
+* **Cross-Era Disparity & The 17-Field Technologist Feature** ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit) Q-217 & **LAW-11**): Attempting to repair, slice, craft, or modify hardware above one's native personal Tech Level without the **Technologist** feature imposes a **\-5 penalty per Tech Level of disparity** (-1 per TL on basic weapon trigger pulls; 0 penalty when operating gear below personal TL per **LAW-35**). Selecting **Technologist** (3 CP standard / 2 CP Recommended; Prerequisite: INT 3 & Knowledge \[Technology\] 11\) advances effective personal Tech Level by \+1 TL within 1 of the **17 canonical fields** (*Agriculture, Architecture, Biotechnology, Commerce, Communication, Devices, Education, Energy, Manufacturing, Materials, Medicine, Meta Sciences, Science, Society, Synthetic Intelligence, Transportation, Weaponry*), and acquiring 5+ fields permanently advances overall personal Tech Level by \+1 TL up to the playable **TL 5** ceiling (+2 insight bonus when analyzing TL 6 Precursor artifacts).
+
+## **V. The Cultural Skin — Manufacturer Paradigms (All 12 Canonical Polities \+ Thorn Lineage)**
+
+While the Agnostic Chassis and Tech Level establish underlying mass, SP, and CR, the **Cultural Skin** imparts civilizational aesthetics and deterministic manufacturer traits ([99\. MODULAR FACTION MATRIX](https://docs.google.com/document/d/1bZWmVyuj0J8ex050nOfm0gWz3pNCfDiIc9WPwVLTJMI/edit) Q-269). A Tiny 2-Socket TL 3 sidearm assembled in a secular [1.04.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) clean-room behaves fundamentally differently from the identical Agnostic Chassis cultured inside an [1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) spawning vat:
+
+### ***5.1 Master Manufacturer Paradigms Summary Matrix***
+
+**Table 5.1 — Master Manufacturer Paradigms Summary Matrix (All 12 Canonical Polities & Thorn Lineage)**
+
+| Manufacturer / Polity | Endogenous Design Signature (LAW-36 & LAW-37) | Mechanical Manufacturer Trait(s) & Operational Drawbacks |
+| :---- | :---- | :---- |
+| **1\.** [1.04.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) (Secular Corporate) | Monolithic Clean-Room Corporate Sanctum — matte-white composites, brushed alloy, cyan Mesh holo-streams | **Integrated System:** Constant Mesh tether grants **\+2** to standalone **Computers**, **Knowledge (Technology)**, and **Knowledge (Language)** on local networks. **Drawback (Service-Throttling Compliance Mode):** Non-citizens face subscription paywalls; lapsed license fees throttle features. |
+| **2\.** [1.04.Impyrium.Dominion](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit) (Secular Martial Heirloom) | Monumental Solar-Auramite Brutalism — slab-sided white stone-composite, auramite filigree, 8-pointed solar telemetry seals | **Archeotech:** Ancient over-engineered reinforcement grants **\+2 DR** and **\+2 Structural Hardness**. **Drawback (Relic Sockets):** Rejects uncertified commercial or xeno modifications; accepts authorized Imperial archeotech components only. |
+| **3\.** [1.04.Impyrium.Radiant](https://docs.google.com/document/d/1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M/edit) (Sovereign Harmonic Loom) | Luminous Gold-Psycholith Spires — seamless auramite housings inlaid with resonant Psycholith crystal waveguides | **Harmonic Ward-Loom:** Adds **\+2 Matrix Points (MP)** per Socket on integrated Layer 2 Force Fields (**LAW-51**) and zero-latency psycho-harmonic command sync. **Drawback:** Overhaul requires refined Psycholith calibration. |
+| **4\.** [1.04.Impyrium.Ascendancy](https://docs.google.com/document/d/1EZJc2ItPdlWMY5tXK9gY1-7aSuvArVYqCPhIBgNU26U/edit) (Enlightened Innovation) | Luminous Ecological Futurism — swept white ceramic-polymer curves, panoramic canopies, azure ion accents | **Adaptive Progress:** Agile, heavily shielded ergonomics integrating **native non-lethal stun and containment modes** alongside standard lethal fire at **0 Socket** surcharge. |
+| **5\.** [1.04.DraconDynasty](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit) (Chivalric Protection) | Fortified Scale-Clad Industrial — Void-Castle silhouettes, sculpted dragon scales, heraldic crests, amber-gold glow | **Bulwark:** Prioritizes wielder/crew survival and thermal/kinetic stopping power; chassis gains **\+20% Structure Points (SP)** and **\+1 inherent DR**. |
+| **6\.** [1.04.Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) (Standardized Frontier Defense) | Utilitarian Modular Alloy — matte-olive stamped durasteel, universal accessory rails, field-strippable assemblies | **Modular Ruggedization (LAW-35):** Supports Clean Down-Tier fabrication (**\-5 CR per \-1 TL** at 25% cost/PP with **0 Fumble flaw**) and grants **\+2** to **Vocation (Mechanic / Engineer)** field upkeep checks. |
+| **7\.** [1.04.Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) (Scavenged Pragmatism) | Frontier Salvage Pragmatism — asymmetrical welded patch-plates, exposed conduits, hazard stripes, oversized thrusters | **Jury-Rigged (-5 CR):** Reduces same-tier acquisition and crafting CR by **\-5 CR**. **Drawback (Unreliable):** On a **2d10 Fumble (Natural 2\)** operational or attack check, disables **1 Socket** or backfires for **1d4 Pyro (Fire)** damage. |
+| **8\.** [1.04.AeldProvidence.AlterianEnclave](https://docs.google.com/document/d/17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I/edit) (Botanical Magi-Tech) | Harmonic Sylvan-Crystal Geometry — white sunglass ceramic fused with living heartwood, solar sails, crystal matrices | **Photosynthesis & Naturalist:** Power cells and Sun-Lances **passively recharge in direct stellar sunlight**; living-wood resonance grants **\+2** to **Knowledge (Ecology)** and **Knowledge (Survival)**. |
+| **9\.** [1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) (Symbiotic Bio-Growth) | Bioluminescent Amniotic Chitin — vat-grown warm pearlescent chitin, vascular conduits, zero hard metallic angles | **Regeneration & Symbiosis:** Actively heals **2 SP per combat round** (1 SP/hr dormant); spending **1 Essence** (**0 KP** per **LAW-20**; 2 Vitality Overchannel Burn at 0 Essence per **LAW-54**) triggers instant **Symbiosis** environmental adaptation. |
+| **10\.** [1.04.MekanCollective](https://docs.google.com/document/d/1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA/edit) (Algorithmic Perfection) | Suspended Geometric Polymatter — magnetic-levitation spheres and tetrahedrons, quicksilver and void black liquid metal | **Integrated Tools (TL 5 Polymatter):** Shifts via once-per-round **Free Action** (**LAW-45 & LAW-48**) to grant **\+\$2 Equipment Bonus to Vocation checks** and enable tactical **Swarm** coalescence. |
+| **11\.** [1.04.EntariCombine](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc/edit) (Cosmopolitan Trade) | Seamless Diplomatic Nanoweave — whisper-quiet luxury composites, universal docking rings, non-threatening lines | **Ethical Efficiency:** Zero-emission silent operation; all offensive and defensive weaponry remains **100% concealed** until deployed. |
+| **12\.** [1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit) (Secreted Hive-Resin) | Organic Chitin-Resin Composites — ultra-rigid secreted hive-resin threaded with emerald vein-piping | **Hive-Link & Lightweight:** Native telepathic hive-network integration; armor and personal gear count as **1 Weight Category lighter** for movement penalties. |
+| **13\.** [1.03.Thorn](https://docs.google.com/document/d/1CaJaP_0L8HNRvSWTyoVGtKrSMdTg27yds1XOFDTbJ-A/edit) (Primal Bark-Plate Lineage) | Living Ironbark & Vine-Tech — gnarled bark-plate, fibrous vine-actuators, glowing chlorophyll veins | **Rooted & Woodland Camouflage:** Grants **\+2 Knockback / Maneuver Stability** against Trip and Bull Rush (Shove) plus **\+2 Stealth** in natural wilderness biomes. |
+
+### ***5.2 Unabridged Manufacturer Philosophy & Engineering Profiles***
+
+3. [1.04.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) (Secular Corporate Facilitation — LAW-36 & LAW-37): Engineered around *Technical Facilitation* and curated consumer lock-in, Syndicate hardware embodies a *Monolithic Clean-Room Corporate Sanctum* aesthetic—seamless matte-white composites, brushed alloy contours, corporate heraldry, and cyan Mesh holo-streams. Its **Integrated System** trait tethers continuously to local Mesh networks, granting **\+2 to standalone Computers, Knowledge (Technology), and Knowledge (Language)** checks ([1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit)). **Drawback (Service-Throttling Compliance Mode):** Non-shareholders and uncertified users face digital subscription paywalls; missed corporate license fees remotely throttle fire-control and secondary features.  
+4. [1.04.Impyrium.Dominion](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit) (Secular Martial Heirloom — LAW-37 & LAW-40): Operating under a secular military doctrine of *Enduring Dominance* preserved through rigid institutional maintenance protocols and telemetry certification seals, Dominion hardware presents *Monumental Solar-Auramite Brutalism*—massive slab-sided silhouettes clad in auramite, white stone-composite, and 8-pointed solar insignia prioritizing unstoppable momentum. **Archeotech** over-engineering grants **\+2 DR and \+2 Structural Hardness**, paired with **Relic Sockets** that reject uncertified commercial or xeno modifications in favor of authorized Imperial ordnance.  
+5. [1.04.Impyrium.Radiant](https://docs.google.com/document/d/1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M/edit) (Sovereign Psycholith Harmonics — LAW-37 & LAW-40): Forged aboard the Grand Fleet spires of the living Regi cadre, Radiant hardware marries seamless auramite geometry with luminous Psycholith standing-wave waveguides. Its **Harmonic Ward-Loom** trait adds **\+2 Matrix Points (MP) per Socket** on integrated Layer 2 Force Fields (**LAW-51**) and provides zero-latency psycho-harmonic command routing, at the cost of requiring refined Psycholith calibration during overhaul.  
+6. [1.04.Impyrium.Ascendancy](https://docs.google.com/document/d/1EZJc2ItPdlWMY5tXK9gY1-7aSuvArVYqCPhIBgNU26U/edit) (Enlightened Innovation — LAW-40): In direct contrast to stagnant Dominion armories, the Ascendancy pursues *Adaptive Progress* with a *Luminous Ecological Futurism* design language—swept white ceramic-polymer curves, panoramic canopies, variable-geometry fins, and azure ion-shield emitters. **Adaptive Progress** hardware prioritizes precision, shielding, and intuitive ergonomics, integrating **native non-lethal stun and containment modes** alongside standard lethal output at 0 extra Socket cost.  
+7. [1.04.DraconDynasty](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit) (Chivalric Protection): Guided by the *Chivalric Aegis Mandate*, Dynasty foundries craft gear to shield the wielder and project sovereign authority—combining heavy fortified silhouettes, sculpted scale-plate reliefs, heraldic crests, and warm amber-gold reactor illumination (*Void Castles* at starship scale). The **Bulwark** trait favors overwhelming thermal and kinetic authority while granting **\+20% Structure Points (SP) and \+1 inherent DR**.  
+8. [1.04.Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) (Standardized Frontier Defense — LAW-35): Built for hard-pressed colonial militias and multi-world logistics, Coalition arsenals favor *Utilitarian Modular Alloy*—stamped matte-olive durasteel, external standardized tactical accessory rails, and cross-compatible magazines. **Modular Ruggedization** leverages **LAW-35 Clean Down-Tier Fabrication** (-5 CR per \-1 TL step at 25% cost and Target PP with **0 Fumble flaw**) and grants **\+2 to Vocation (Mechanic / Engineer)** field maintenance checks.  
+9. [1.04.Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) (Scavenged Survival Pragmatism): Across lawless fringe belts where nothing is factory-new, Outworlds smiths embrace *Frontier Salvage Pragmatism*—asymmetrical hulls, welded patch plates, exposed conduit bundles, oversized thrusters, and hazard striping. **Jury-Rigged (-5 CR)** reduces acquisition and crafting CR by **\-5 CR** on cobbled same-tier hardware, but imposes **Unreliable**: on a **2d10 Fumble (Natural 2\)** operational or attack roll, the item disables 1 Socket until repaired or backfires for **1d4 Pyro (Fire)** damage to the user.  
+10. [1.04.AeldProvidence.AlterianEnclave](https://docs.google.com/document/d/17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I/edit) (Botanical Magi-Tech): Treating Resonance science and silviculture as a unified art (*The Long View*), Alterian artisans shape *Harmonic Sylvan-Crystal Geometry*—silent solar sails, white sunglass ceramic fused with living heartwood, and open force-screened canopies. **Photosynthesis & Naturalist** enables Sun-Lances and power cells to **passively recharge in direct stellar sunlight** while living-wood resonance grants **\+2 to Knowledge (Ecology) and Knowledge (Survival)** checks.  
+11. [1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) (Symbiotic Bio-Growth — LAW-20 & LAW-54): Following the *Biological Imperative*, Auluran bio-shapers culture warm, living chitinous hulls, pearlescent carapaces, and vascular spore/acid launchers inside Deep Root vats with zero hard metallic angles. **Regeneration & Symbiosis** actively heals **2 SP per combat round** (1 SP/hour dormant, treated via standalone Medicine, Vocation \[Doctor\], or Knowledge \[Science — Xenobiology\]), and spending **1 Essence** (0 KP per **LAW-20**; 2 unmitigated **Vitality** Overchannel Burn if triggered at 0 Essence per **LAW-54**) triggers instant **Symbiosis** adaptation against a new environmental hazard.  
+12. [1.04.MekanCollective](https://docs.google.com/document/d/1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA/edit) (Algorithmic Perfection): Governed by *The Code* where form follows function instantaneously, Mekan frames exhibit *Suspended Geometric Polymatter*—levitating spheres, tetrahedrons, and quicksilver hulls held in magnetic suspension. **Integrated Tools (TL 5 Polymatter)** shifts autonomously as a **once-per-round Free Action** (**LAW-45 & LAW-48**) to assist the user, granting **\+2 Equipment Bonus to Vocation checks** and enabling tactical **Swarm** coalescence across polymorphic sub-units.  
+13. [1.04.EntariCombine](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc/edit) (Cosmopolitan Trade): Engineered for high-stakes diplomacy, trade, and comfort under *Ethical Efficiency*, Entari gear presents *Seamless Diplomatic Nanoweave*—whisper-quiet luxury composites, universal docking collars, and multi-species translation suites whose offensive and defensive arrays remain **100% concealed** beneath non-threatening contours until deployed.  
+14. [1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit) (Secreted Hive-Resin): Molded from ultra-rigid secreted hive-resin threaded with emerald bio-luminescent vein-piping, Kitin equipment carries **Hive-Link & Lightweight**—integrating natively with telepathic brood-link networks while counting as **1 Weight Category lighter** for movement and encumbrance penalties.  
+15. [1.03.Thorn](https://docs.google.com/document/d/1CaJaP_0L8HNRvSWTyoVGtKrSMdTg27yds1XOFDTbJ-A/edit) (Primal Bark-Plate Sub-Lineage): Wrapped in living ironbark plating, fibrous vine-actuators, and glowing chlorophyll veins, Thorn gear grants **Rooted & Woodland Camouflage**—providing **\+2 Knockback / Maneuver Stability** against Trip and Bull Rush (Shove) attempts (distinct from 0-Health STA \+ 5 Stability Points) plus **\+2 to Stealth checks** in natural wilderness biomes.
+
+## **VI. The Tangent Standard Economics & Productivity Engine**
+
+The Equipment Matrix eradicates legacy linear-pricing failure modes through one foundational axiom ([02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) Q-252 & [2.00.CraftingAndValuation](https://docs.google.com/document/d/17dcfU-XlDvwObMmSB5K3NIOFsqFt5Q7M4BFGyIhUDKk/edit) Q-225): **Complexity Determines Value**. Every asset's market price reflects the logarithmic skill and infrastructure required to manufacture it.
+
+### ***6.1 Tangent Standard Curve (TSC), Base\_5\_CR & Linear Micro-Modifiers (LAW-08 & LAW-56)***
+
+* **Canonical Base-5 Exponential Equation (LAW-08):**  
+  * Base\_5\_CR \= floor(CR / 5\) x 5 \| **Base\_5\_Value (Credits) \= 10 x 4 ^ (Base\_5\_CR / 5\)** (quadrupling x4 across every full \+5 CR breakthrough interval from CR 0 \= 10 Cr through the **CR 60 Sovereign Playable Ceiling \= 167,772,160 Cr**).  
+* **Linear Micro-Modifiers (Never Fractional Exponents):** Intermediate CR steps multiply the preceding Base\_5\_Value linearly: **\+1 CR \= x1.30** (+30%), **\+2 CR \= x1.75** (+75%), **\+3 CR \= x2.30** (+130%), **\+4 CR \= x3.00** (+200%), and **\-1 CR Minor Flaw \= x0.75** (-25%).
+
+**Table 6.1 — Master EUFT Valuation & LAW-56 Skill-Stage Complexity Table (CR 0 – CR 60 Sovereign Playable Ceiling)**
+
+| Craft CR | LAW-56 Skill-Stage Complexity Tier | Exact Credit Value (EUFT) | Endogenous Science-Fantasy Asset Benchmarks (LAW-36) |
+| :---- | :---- | :---- | :---- |
+| **CR 0** | **Scrap** | 10 Cr | Unrefined ore chunk, compressed ration bar, salvaged timber cudgel |
+| **CR 5** | **Untrained** | 40 Cr | Utility survival knife, load-bearing backpack, basic street attire, bandages, datapad |
+| **CR 10** | **Novice** | 160 Cr | Service sidearm, forged alloy blade, light scout armor, commlink, field tool caddy |
+| **CR 15** | **Trained** | 640 Cr | Ballistic assault rifle, articulated steel cuirass, advanced medkit, intrusion deck |
+| **CR 20** | **Expert** | 2,560 Cr | Plasma rifle, hermetic enviro-suit, clinical Autodoc, Dedicated Workshop / Bio-Lab |
+| **CR 25** | **Master** | 10,240 Cr | Enhanced cybernetic/bio graft, repulsor hoverbike, Picotech canister, heavy support weapon |
+| **CR 30** | **Grand Master** | 40,960 Cr | Powered exoskeleton battlesuit, arcane construct frame, personal shuttle, Facility Campus |
+| **CR 35** | **Pinnacle** | 163,840 Cr | Sapient AI Core, trans-atmospheric strike interceptor, small starship hull |
+| **CR 40** | **Legendary** | 655,360 Cr | Corvette-class starship, industrial Nanoforge bay, planetary bastion fortress |
+| **CR 45** | **Mythic** | 2,621,440 Cr | Frigate-class warship, cellular regeneration matrix, lunar base sector |
+| **CR 50** | **Immortal** | 10,485,760 Cr (\~10.49 MCr) | Capital Dreadnought hull, planetary theater shield generator |
+| **CR 55** | **Ascendant** | 41,943,040 Cr (\~41.94 MCr) | Orbital starbase hub, system-wide Tangent relay array |
+| **CR 60** | **Sovereign (Playable Ceiling)** | 167,772,160 Cr (\~167.77 MCr) | Sovereign Arcology Sector, fleet carrier flagship, stellar megastructure module |
+
+### ***6.2 Wealth Score (WS), Playable WS 60 Cap, Liquidity Gap & Fence Friction***
+
+Whereas the Augmentations Matrix uses Straight **Character Points (CP)** alongside EUFT Credits for internal somatic integration (**LAW-13**), external gear acquisition is governed by the Operator's **Wealth Score (WS)** ([2.00.WealthAndLiquidity](https://docs.google.com/document/d/1IrGPES5a8AQMVb2n0O4ilMCxHkqrjBrUo47kPmV0CG8/edit) Q-224):
+
+* **The Golden Rule of Tangent Wealth & Non-Pooling Law (Rule 12):** An Operator automatically acquires any standard in-market item whose **Purchase CR is at or below their personal Wealth Score (Item CR at or below WS)** at **0 liquid Credit drain** without lowering their WS. **Wealth Scores never pool across party members**; playable Operator progression caps at **WS 60 (167,772,160 Cr)**, while WS 61–80+ represents Sovereign / Faction plot-scale leverage:
+
+**Table 6.2 — Expanded Financial Status & Auto-Buy Wealth Score Hierarchy (WS 0 – WS 80+)**
+
+| Wealth Status Band | Exact EUFT Auto-Buy Ceiling (Item CR at or below WS) | Socio-Economic Lifestyle & Operational Leverage |
+| :---- | :---- | :---- |
+| **WS 0 (Indebted)** | 0 Cr | Corporate indenture, penal obligation, or zero passive credit access ([1.09.SocialAndBackground](https://docs.google.com/document/d/1-koWN5pdANHFYDpt3sAhD3BXo4lZWMq7PhQU-e5l3E0/edit)). |
+| **WS 1 – 4 (Impoverished)** | 10 – 30 Cr | Frontier squatter or drifter; scavenges rations and improvised Tier 0 gear. |
+| **WS 5 – 9 (Struggling)** | 40 – 120 Cr | Shared hab-bunk; subsists on processed rations and basic Diminutive tools. |
+| **WS 10 – 14 (Middle Class)** | 160 – 480 Cr | Private hab-apartment, steady guild/corporate wage, civilian ground transport. |
+| **WS 15 – 19 (Affluent)** | 640 – 1,920 Cr | High-tier urban condo, personal skimmer, standard Trained-tier tactical kit. |
+| **WS 20 – 29 (Wealthy)** | 2,560 – 30,720 Cr | Private estate, household staff, Master-tier augments and personal hovercraft. |
+| **WS 30 – 39 (Hegemon)** | 40,960 – 491,520 Cr | Spire penthouse, minor corporate directorate, personal shuttle and power armor. |
+| **WS 40 – 49 (Industrialist)** | 655,360 – 7,864,320 Cr | Megacorp executive or noble house scion; commands Corvette-class starships. |
+| **WS 50 – 59 (Dynastic)** | 10,485,760 – 125,829,120 Cr | High dynastic house or orbital station proprietor; fields capital warships. |
+| **WS 60 (Playable Ceiling)** | 167,772,160 Cr (\~167.77 MCr) | **Maximum Playable Operator WS Cap:** Sovereign planetary governor or fleet lord. |
+| **WS 61 – 69 (System Lord — Plot)** | 218,103,808 Cr – \~2.01 BCr | **GM / Faction Plot-Scale:** Rules an entire inhabited star system and orbital yards. |
+| **WS 70 – 80+ (Sector / Faction Sovereign)** | \~2.68 BCr – 42.95+ BCr | **GM / Faction Plot-Scale:** Commands multi-sector armadas and post-scarcity cores. |
+
+* **The Liquidity Constraint (Gap Rule):** When acquiring an item whose CR exceeds the buyer's WS, passive credit leverage covers the WS baseline and the buyer pays the exact difference in liquid Credits:  
+  * **Liquid Credits Required \= Value(Item CR) \- Value(Wealth Score)**  
+  * **Worked Proof:** An Affluent **WS 15** (640 Cr) operative commissioning a **CR 18** Stealth/Sealed Enviro-Rig (Base CR 15 \[640 Cr\] x 2.30 \[+3 CR\] \= 1,472 Cr) pays **1,472 \- 640 \= 832 Credits** exact in liquid cash (\~830 Cr rounded in archival Source B).  
+* **Liquidity Drag (Fence & Salvage Friction):** To eliminate infinite buy-craft-sell loops, market resale is strictly discounted:  
+  * **Legal Resale:** **50%** of Total Value (matching the **50% Pristine Raw Material** crafting threshold to enforce a **0% arbitrage margin** on bought-material crafting).  
+  * **Black Market / Stolen Goods:** **20%–25%** of Total Value.  
+  * **Unrefined Scavenged Scrap:** **10%** of Total Value—requiring **5x the item's Credit Value** in raw salvaged scrap mass (5 x 10% \= 50% material input) to fabricate an item without spending liquid Credits.
+
+### ***6.3 The Productivity Engine, Tool Tier Labor Pools & Shipyard Macro-Economics***
+
+To prevent exponential Science Fantasy prices from stalling campaigns under linear daily crafting rates, the **Productivity Engine** converts labor into **Productivity Points (PP)** scaled by infrastructure multipliers (**LAW-56**):
+
+* **Target & Daily Progress Equations:**  
+  * Target PP \= Item Credit Value \| **Daily Progress (PP) \= (Craft Check Result \- 10\) x Tool Tier Multiplier x Active Crew Size**  
+* **Canonical Tool Tier Multipliers & Minimum Labor Pools (LAW-56):**  
+  * **Tier 0 (Improvised — x1 Multiplier):** Bare hands, field-knapped stone, or makeshift survival tools.  
+  * **Tier 1 (Basic — x10 Multiplier):** Handheld power tools, portable field kit, or home garage bench.  
+  * **Tier 2 (Advanced — x50 Multiplier):** Dedicated precision machine shop, smithy, or shipboard engineering bay.  
+  * **Tier 3 (Industrial — x200 Multiplier \| Minimum Crew: 10 Workers):** Automated factory assembly lines and naval drydock gantries.  
+  * **Tier 4 (Nanoforge — x1,000 Multiplier \| Minimum Crew: 100 Specialists):** Molecular assembly swarms and high-tier corporate fabricators.  
+  * **Bio-Cultivation Vats (x1,000 Multiplier \| Minimum Crew: 100 Specialists; Clinic Vat x200 \= 10 Specialists):** Hyper-growth amniotic nutrient tanks ([1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) / [1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit)) pairing standalone **Medicine** / **Vocation (Doctor)** / **Knowledge (Ecology — Xenobiology)** with **Knowledge (Technology)**.  
+  * **Tier 5 (Genesis — x5,000 Multiplier \| Minimum Crew: 100 Specialists):** Thought-responsive Polymatter looms, hard-light Holophotonic arrays, and apex ML 5 Resonance sanctums.  
+  * **Solitary Crafter Cap:** Working entirely alone without a facility crew caps personal output at **Governing Vocation Skill Rank x 100 PP/day** (while operating a pre-programmed automated Nanoforge bay on a CR 30 Grand Master \[40,960 PP\] Mech Suit compresses over 409 days of x10 garage labor down to under 2–4 days depending on bay crew support).  
+* **Macro-Scale Faction Labor Pools:** A naval shipyard employing **1,000 engineers** averaging Craft Result 15 on **Tier 3 Industrial (x200)** slips (5 x 200 \= 1,000 PP/day per engineer) generates **1,000,000 PP/day**, completing a **CR 50 Immortal Capital Dreadnought** (10,485,760 PP) in **10.49 days** (\~10.5 days) while consuming **5,242,880 Cr** (\~5.24–5.25 MCr at 50%) in pristine hull alloys per vessel—explaining why interstellar polities wage territorial wars over resource supply lines.
+
+## **VII. HI-FI CHROMA Equipment & Manufacturer Visual Semiotics (LAW-36, LAW-42 & LAW-55)**
+
+All visual synthesis for handheld hardware, UDU Socket modules, Polymatter tools, Holophotonic emitters, and faction-skinned equipment separates into three composable layers governed by [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit):
+
+* **Layer 1 (\[CONTENT PROMPT\] — Chassis Scale & Functional Geometry):** Specify Agnostic Chassis scale (Diminutive 1-Socket datapad, Tiny 2-Socket sidearm, Small 4-Socket carbine, Medium 8-Socket field generator), standardized TL 3 modular cell latches, TL 4 nanocarbon self-knitting seams, or Fine 0-Socket Holophotonic emitter rings projecting hard-light blades and barriers.  
+* **Layer 2 (\[GUIDANCE PROMPT\] & \[ATMOSPHERE\] — 13-Paradigm Endogenous Material Palette):** Apply secular faction and era material finishes (**LAW-36 & LAW-37**)—matte-white Syndicate composites with cyan Mesh telemetry, brutalist Dominion auramite, luminous Radiant Psycholith waveguides, sculpted Dracon scale-plate, olive Coalition modular rails, hazard-striped Outworlds weld-patches, Alterian sunglass-and-heartwood, bioluminescent Auluran chitin, suspended void black and quicksilver Mekan polymatter polyhedra, seamless Entari nanoweave, emerald-veined Kitin hive-resin, and living Thorn ironbark.  
+* **Layer 3 (\[RENDERING PROMPT\], FORM Presets A–F & NEGATIVE PROMPT — Delegated Exclusively to 00.03):** Never duplicate camera, rendering, or negative-prompt boilerplate inline; invoke [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) capped strictly at **4k** maximum resolution (**LAW-42 & LAW-55**).

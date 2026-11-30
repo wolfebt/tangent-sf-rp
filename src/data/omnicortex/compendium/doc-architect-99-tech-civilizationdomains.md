@@ -14,7 +14,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","technology","99.tech.civilizationdomains","matrix"]
-updatedAt: "2026-11-04T09:33:29.326Z"
+updatedAt: "2026-11-30T18:37:20.627Z"
 costs:
   bp: 0
   credits: 0
@@ -37,154 +37,236 @@ sockets:
   allocated: []
 ---
 
-# **99.Tech.CivilizationDomains.md**
+# **99.Tech.CivilizationDomains — Asymmetric Civilization Aspects & 17 Technological Domains (TL 0 – TL 5\)**
 
-## **CIVILIZATION ASPECTS & TECHNOLOGICAL DOMAINS**
+* **Compendium Classification:** Queue Item Q-281 (\[CORE TECHNOLOGY SUB-MODULE 02 OF 04 — CLEAN EDITION\]) — Volume II: The Architect's Matrix, Core Technology & Exotic Materials Suite  
+* **Compendium Root & Volume II Folders:** [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) \| [architect/](https://drive.google.com/drive/folders/1hlVYEu4vN7swtb37fw4ozpDu1d4ZoyAM) \| [technology/](https://drive.google.com/drive/folders/1zIwJJzqe8zVUaiypjD_R-4RgOmxp_KUH) \| [core/](https://drive.google.com/drive/folders/1EJp0BB3zo_Kjj1Jw9s3duRgb1zzJZ_5k) (Parent Hub: Q-279 [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) \| Upstream Sibling: Q-280 [99.Tech.Levels](https://docs.google.com/document/d/1iGB8dn1aF7DOEt-Ta55gfS7MlWBOc_F7RRBK5yeM3NU/edit) \| Forward Sibling Handoff: Q-282 [06.AetheriumAndAetherite](https://docs.google.com/document/d/1lOBcTRMX_juF9AZLIsj9xHv8h8CDf5sMwxWXDjJJpJ8/edit))  
+* **SSOT Mechanical & Governance Pointer (LAW-26):** \[SSOT POINTER\] Inherits all 2d10 against Challenge Rating (CR) resolution (Defender wins all opposed combat ties; Critical Hit \= Rolled Dice \+ 10 \+ 2x Base Weapon Damage Dice \+ Critical Effect with zero automatic Vitality-to-Health bypass; Fumble \= flat \-10 \+ Complication per LAW-01 & LAW-06), 150 CP Operator creation (80-CP Archetype Chassis \+ 70-CP Customization; symmetric 60-SP Sociological Background \+ 6 Free Background Traits at 0 CP \+ multi-pillar \-1 CP Recommended Feature discounts stacking down to a 1 CP floor per LAW-04), 0-CP narrative Species and Faction Tech Level baselines contrasted against 100 percent cap-exempt voluntary \+/-10 CP Personal Tech Level Choice-Bank shifts (LAW-11, LAW-32, & LAW-34; [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit)), Base\_5\_CR \= floor(CR / 5\) x 5 \+ Linear Micro-Modifiers (+1 x1.30, \+2 x1.75, \+3 x2.30, \+4 x3.00, \-1 Flaw x0.75) aligned to LAW-56 (RIP-098) Skill-Stage EUFT Complexity Tiers ([02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) & [99.Planetary.CivilizationAndEconomy](https://docs.google.com/document/d/1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc/edit)), RIP-095 PR 0 through PR 2 Automata contrasted with PR 3+ sentient Synthetics, and 4k maximum HI-FI CHROMA visual routing (LAW-42 & LAW-55) directly from [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03), and parent hub [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) (Q-279).  
+* **Governing Cross-References:** [99.Planetary.CivilizationAndEconomy](https://docs.google.com/document/d/1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc/edit) (Q-272) \| [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) \| [1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit) \| [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit) \| [99.Metaphysics.MetaTechMatrix](https://docs.google.com/document/d/1gyJr69SwPgwk4K7lyKF7oEshj36EDDTa4xUixws9lcA/edit) (Q-258) \| [99.Tech.Mecha.AutomataAndGear](https://docs.google.com/document/d/1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU/edit) (Q-297)  
+* **Primary Consolidated Sources:** Source A ([architect/technology/core/99.Tech.CivilizationDomains.md](https://drive.google.com/file/d/1XZde3YYgBw8g4Y9vWZd4v0QbssGyHCuZ/view?usp=drivesdk) & [rules\_archive/architect/technology/core/99.Tech.CivilizationDomains.md](https://drive.google.com/file/d/1A-GQOPrZxZUpTPLajHIw-b9p_Wiv4tCs/view?usp=drivesdk)) and Source B ([99\. TECHNOLOGY](https://docs.google.com/document/d/1o_Ms3H9b_Um-p6aUVrh-MoPGdF0YYDw0mvgtebqIM_c/edit) — Civilization Aspects & Domains, lines 436–565 & 615–617)
 
-Detailed progression tracks across the **16 Civilization Domains** from Tech Level 0 (Stone Age) through Tech Level 5 (Galactic Age):
+# **I. ASYMMETRIC CIVILIZATION DOMAIN PROTOCOL**
 
----
+* **Domain-Specific Tech Levels (Uneven Development Engine):** While every world or faction possesses a headline Planetary Tech Level (TL 0 through TL 5 in [99.Planetary.CivilizationAndEconomy](https://docs.google.com/document/d/1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc/edit)), Architects assign asymmetric domain ratings to model divergent historical and ecological trajectories (such as a frontier warlord state operating at TL 4 in Weaponry and Energy, TL 3 in Transportation, and TL 2 in Medicine and Agriculture).  
+* **Per-Domain EUFT Native Market Ceiling & LAW-56 Skill-Stage Alignment:** Within any specific domain, the highest item Challenge Rating natively manufactured or stocked on open local markets without off-world import surcharges is **Max Domain Item CR \= (Domain TL x 5\) \+ 10**, valued via **Base\_5\_CR \= floor(CR / 5\) x 5** and **Base\_5\_Value \= 10 x 4^(Base\_5\_CR / 5\)** multiplied by Linear Micro-Modifiers (+1 CR \= x1.30, \+2 CR \= x1.75, \+3 CR \= x2.30, \+4 CR \= x3.00, \-1 CR Flaw \= x0.75 per LAW-08 & LAW-56):  
+  * **Domain TL 0:** Max Native **CR 10 Novice** (160 Cr) \| Tier 0 Handmade Tools (**x1 PP**)  
+  * **Domain TL 1:** Max Native **CR 15 Trained** (640 Cr) \| Tier 1 Foundry & Lathe Tools (**x10 PP**)  
+  * **Domain TL 2:** Max Native **CR 20 Expert** (2,560 Cr) \| Tier 2 Robotic & 3D Print Tools (**x50 PP**)  
+  * **Domain TL 3:** Max Native **CR 25 Master** (10,240 Cr) \| Tier 3 Automated Factories (**x200 PP**, minimum 10-worker pool)  
+  * **Domain TL 4:** Max Native **CR 30 Grand Master** (40,960 Cr) \| Tier 4 Nanoforges & Bio-Vats (**x1,000 PP**)  
+  * **Domain TL 5:** Max Native **CR 35+ Pinnacle** (163,840+ Cr) \| Tier 5 Genesis Looms (**x5,000 PP**, minimum 100-worker pool; solitary crafters operating Tier 3 or Tier 5 solo cap at Vocation Skill Rank x 100 PP/day)  
+* **Technologist Field Mapping (17 Canonical Fields — LAW-35):** Each progression track below maps 1-for-1 onto the 17 Fields of Study governed by the **Technologist** feature ([1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit)): \-5 technical check penalty per TL step above personal TL without the matching field (-1 Attack penalty per TL step on straightforward weapon firing), with a minimum of 5 distinct fields required to advance a character's personal Tech Level by \+1 TL.  
+* **Asymmetric Layer-2 HI-FI CHROMA Visual Semiotics (4k Max Routing — LAW-42 & LAW-55):** When synthesizing visual plates for worlds or factions with uneven domain ratings, combine the active domain's era material cues (for example, TL 4 seamless picotech/plasma ordnance carried across TL 1 brick-and-iron municipal streets, using lowercase "void black" for light-absorbing gravitonic darks per LAW-36) inside \[GUIDANCE PROMPT\] and delegate Layer-3 rendering (FORM: 1\. MASTER, 2\. CLOSE-UP, 4\. ARCHITECTURAL ESTABLISHING SHOT, 5\. VEHICLE / MECH DESIGN, or 6\. INTERIOR SPACE) exclusively to [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) capped strictly at **4k maximum resolution** ("4k raw imagery" — replaces higher legacy resolution tags).
 
-### **1. AGRICULTURE**
-*From hunting and gathering to planetary engineering.*
-- **TL 0 (Hunting and Gathering):** Early societies rely on hunting animals and foraging wild plants for sustenance.
-- **TL 1 (Farming):** Domestication of plants and animals, leading to settled agriculture.
-- **TL 2 (Advanced Farming):** Modern farming techniques, including mechanization, irrigation, and synthetic fertilization.
-- **TL 3 (Terraforming):** Manipulation of planetary environments and sealed hydroponic domes to create suitable agricultural conditions.
-- **TL 4 (Planetary Engineering):** Large-scale manipulation of entire planetary biospheres and atmospheric cycles for agricultural output.
-- **TL 5 (Matter Synthesis):** Direct conversion of energy to food and organic matter (Post-Scarcity / Replicators).
+# **II. DETAILED PROGRESSION TRACKS ACROSS ALL 17 CIVILIZATION DOMAINS (TL 0 – TL 5\)**
 
-### **2. ARCHITECTURE**
-*From simple structures to self-assembling megastructures.*
-- **TL 0 (Simple Structures):** Huts, tents, and basic masonry structures.
-- **TL 1 (Advanced Masonry):** Early iron/steel framing and basic urban planning.
-- **TL 2 (Skyscrapers):** Reinforced concrete/steel high-rises (up to 40 stories) and modern urban grids.
-- **TL 3 (Smart Cities & Arcologies):** Plasteel domes, orbital habitats, and modular energy-efficient designs.
-- **TL 4 (Advanced Space Habitats):** Nanocarbon 500-story Mega-Cities, planetoid super-stations, and self-repairing structures.
-- **TL 5 (Megastructures):** Dyson Spheres, Ring Worlds, and Stellar Engineering.
+## **1\. Agriculture**
 
-### **3. BIOTECHNOLOGY**
-*From selective breeding to retro-genetic reengineering.*
-- **TL 0 (Herbalism):** Use of simple medicine, poultices, and natural remedies.
-- **TL 1 (Pharmacology):** Improvements in anatomical knowledge, vaccines, and early pharmacology.
-- **TL 2 (Early Biotech):** 3D-printed biological scaffolds, genetic sequencing, and focused medical sciences.
-- **TL 3 (Genetic Engineering):** Cloned organs, longevity treatments, and basic symbiotic/adaptive bio-machinery.
-- **TL 4 (Gene Editing & Living Machinery):** Programmable bioware, vat-grown vehicles/structures, and clinical immortality.
-- **TL 5 (Advanced Nanobiotechnology):** Thought-responsive morphic bio-equipment, digital consciousness transfer, and instantaneous retro-genetic reengineering.
+From forager-era hunting and gathering to direct energy-to-matter synthesis.
 
-### **4. COMMERCE**
-*From barter systems to post-scarcity economics.*
-- **TL 0 (Barter Systems):** Simple trade networks and direct commodity exchange.
-- **TL 1 (Currency Systems):** Precious-metal coinage, early banking houses, and maritime trade routes.
-- **TL 2 (Modern Financial Systems):** Fiat/digital credit networks and global commodity exchanges.
-- **TL 3 (Interstellar Digital Currencies):** System-wide and gate-relayed credit clearinghouses (Galactic Credits).
-- **TL 4 (Advanced Mesh Economies):** Real-time subscription-reality ledgers and decentralized interstellar finance.
-- **TL 5 (Post-Scarcity):** Base Substance Interchange renders scarcity obsolete; economy is based on energy allocation, complexity, and prestige.
+* **TL 0 — Hunting and Gathering:** Early societies rely on tracking wild fauna and foraging wild flora for daily sustenance.  
+* **TL 1 — Settled Farming:** Domestication of staple crops and livestock, selective breeding, crop rotation, and canal or well irrigation supporting permanent cities.  
+* **TL 2 — Advanced Mechanized Farming:** Industrial tractors, mechanized harvesters, pressurized irrigation, synthetic fertilizers, and pest-resistant cultivars.  
+* **TL 3 — Terraforming & Closed-Loop Hydroponics:** Manipulation of planetary micro-climates alongside sealed orbital and colonial hydroponic and aeroponic domes capable of feeding populations in hostile biomes.  
+* **TL 4 — Planetary Biosphere Engineering:** Continent-scale atmospheric, oceanic, and soil engineering converting entire planetary ecosystems into optimized agricultural breadbaskets.  
+* **TL 5 — Direct Matter Synthesis:** Base Substance Interchange converts raw energy directly into tailored organic cuisine and nutrient matrices (Post-Scarcity Replicators).
 
-### **5. COMMUNICATION**
-*From pictograms to real-time quantum signaling.*
-- **TL 0 (Verbal & Pictograms):** Spoken language, smoke/drum signals, and simple drawings.
-- **TL 1 (Published Text & Signaling):** Printing press, optical semaphores, and early telegraphy/telephone.
-- **TL 2 (Digital Networks):** Radio/flatvid broadcast, global internet, and orbital satellite relays.
-- **TL 3 (Holographic & FTL Courier/Relay):** 3D holographic transceivers and Jump-Gate FTL data relays.
-- **TL 4 (Mnemonic & Hyper-FTL Transceivers):** Thought-based neural communication and tachyon/wormhole FTL arrays.
-- **TL 5 (Quantum Signaler):** Instantaneous real-time communication across any distance via quantum entanglement (Zero Latency).
+## **2\. Architecture**
 
-### **6. DEVICES**
-*From simple machines to holophotonic projections.*
-- **TL 0 (Simple Mechanical):** Levers, pulleys, wedges, and wheels.
-- **TL 1 (Steam & Electromechanical):** Clockwork, steam-powered machinery, and early direct/alternating-current electrical devices.
-- **TL 2 (Integrated Circuits):** Personal computers, smartphones, and silicon microelectronics.
-- **TL 3 (Robotics & Quantum Computing):** Modular personal gear, autonomous drones, and quantum processors.
-- **TL 4 (Brain-Computer Interfaces & Picotech):** Neural-linked devices, programmable matter canisters, and molecular machines.
-- **TL 5 (Holophotonic Projected):** Weightless Fine emitters projecting solid-light tools, weapons, and enclosures from an internal design library.
+From hide shelters and dry-stone huts to self-assembling stellar megastructures (synced with [99.Planetary.CivilizationAndEconomy](https://docs.google.com/document/d/1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc/edit) & [99.Tech.Architecture.ForgeProtocol](https://docs.google.com/document/d/1DfiM1iYUM9jvME2YPSU7trqsgoEGCkD2UQOrfys171s/edit)).
 
-### **7. ENERGY**
-*From biomass to zero-point energy.*
-- **TL 0 (Biomass & Elements):** Muscle, wood fire, wind sails, and waterwheels.
-- **TL 1 (Fossil Fuels):** Coal, steam boilers, oil, and early internal combustion.
-- **TL 2 (Nuclear & Renewables):** Fission reactors, hydrocarbons, and solar/wind grids.
-- **TL 3 (Fusion Power):** Thorium/Helium-3 micro-fusion cores and high-density hydrogen fuel cells.
-- **TL 4 (Antimatter & Aetherite):** Antimatter containment cores, kinetic force reactors, and refined Aetherite cells.
-- **TL 5 (Zero-Point & Quantum):** Harvesting the vacuum potential energy of spacetime and dimensional siphons.
+* **TL 0 — Simple Structures:** Tents, timber lodges, huts, and basic load-bearing masonry structures (culminating in TL 0+ stone domes and aqueducts).  
+* **TL 1 — Advanced Masonry & Early Iron Framing:** Structural cast-iron and steel girders, brick industrial foundries, rail bridges, and planned municipal grids.  
+* **TL 2 — Skyscrapers & Planetary Urban Grids:** Reinforced concrete and structural steel high-rises (up to 40+ stories / \~400 ft / 120 m), seismic dampening, and sustainable urban infrastructure.  
+* **TL 3 — Smart Cities, Arcologies & Orbital Habitats:** Plasteel pressure domes, rotating orbital stations, smart energy-efficient city grids, and modular prefabricated outposts.  
+* **TL 4 — Superstructures & Self-Assembling Habitats:** Nanocarbon 500+ story Mega-Cities (\~5,000+ ft / 1,500+ m), planetoid-scaled orbital super-stations, self-repairing hulls (1 SP/hr), and deep terraforming arcologies.  
+* **TL 5 — Stellar Megastructures:** Completed Dyson Spheres, Dyson Stellar Rings (**Mekan Prime**), Ring Worlds, dimensional compression vaults, and stellar-scale engineering.
 
-### **8. MANUFACTURING**
-*From handmade goods to polymatter looms.*
-- **TL 0 (Handmade — Tier 0 Tools `x1`):** Artisanal goods crafted by hand.
-- **TL 1 (Crafted & Foundry — Tier 1 Tools `x10`):** Blast furnaces, machine lathes, and early assembly lines.
-- **TL 2 (Mass Industrialization — Tier 2 Tools `x50`):** Robotic assembly lines and additive 3D printing.
-- **TL 3 (Automated Factories — Tier 3 Tools `x200`):** Memory materials, constructor drones, and miniaturized fabricators.
-- **TL 4 (Nanoforge & Bio-Cultivation — Tier 4 Tools `x1,000`):** Molecular assembly swarms and hyper-growth amniotic vats.
-- **TL 5 (Genesis Loom — Tier 5 Tools `x5,000`):** Thought-responsive Polymatter looms and matter-energy replicators.
+## **3\. Biotechnology**
 
-### **9. MATERIALS**
-*From natural resources to self-assembling matter.*
-- **TL 0 (Natural Materials):** Wood, bone, hide, stone, and worked bronze/iron (*Degrading* trait).
-- **TL 1 (Synthetic Alloys):** Forged steel, brass, and cast iron (*Heavy* trait).
-- **TL 2 (Advanced Composites):** Kevlar, titanium alloys, polymers, and ceramic plating (*Ballistic Weave* trait).
-- **TL 3 (Metamaterials):** Plasteel, duranium, and shape-memory alloys (*Modular* trait).
-- **TL 4 (Nanotechnology & Picotech):** Nanocarbon, psycholith, grown chitin, and superatomic crystals (*Self-Repairing* trait).
-- **TL 5 (Polymatter & Hard-Light):** Quantum Wellstone liquid metal and holophotonic lattices (*Morphic / Weightless* trait).
+From wild herbalism to instantaneous retro-genetic reengineering.
 
-### **10. MEDICINE**
-*From herbs to retro-genetic reengineering.*
-- **TL 0 (Simple Medicine):** Natural remedies, bone-setting, and herbalism.
-- **TL 1 (Basic Medicine):** Germ theory, antiseptics, vaccines, and early pharmacology.
-- **TL 2 (Focused Medical Sciences):** Antibiotics, MRI diagnostics, organ transplants, and microsurgery.
-- **TL 3 (Augmentations & Cloning):** Vat-cloned replacement organs, cybernetic prosthetics, and regenerative stims.
-- **TL 4 (Clinical Immortality):** PicoSurgeons, full-body resleeving/transplants, and genetic tailoring.
-- **TL 5 (Retro-Genetic & Matter Reconstruction):** Resurrecting a body from a single cell or backed-up digital engram.
+* **TL 0 — Herbalism & Selective Husbandry:** Poultices, natural botanical remedies, and intuitive animal and crop breeding.  
+* **TL 1 — Early Pharmacology:** Anatomical codification, antiseptic chemistry, early vaccines, extracted alkaloids, and hereditary trait-breeding (including early directed lineage selection).  
+* **TL 2 — Early Biotech & Genomic Sequencing:** 3D-printed biological tissue scaffolds, DNA sequencing, focused molecular medicine, and early nanomedicine vectors.  
+* **TL 3 — Genetic Engineering & Adaptive Bio-Tech:** Vat-cloned replacement organs, century-plus longevity treatments, symbiotic grafts, and basic self-healing living machinery.  
+* **TL 4 — Gene Editing & Living Machinery:** Programmable bioware ([99.Tech.Augmentations.Biological](https://docs.google.com/document/d/1eOpwKaZNWKHOf204fBc9fU3bxlQq_73HZdLiUZm9DcQ/edit)), amniotic vat-grown vehicles and structures ([Kitin Collective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit), [Auluran Clans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit), and [Davae](https://docs.google.com/document/d/1aHZCyFn5EtOERDE_UbIUovKcJ1LcV2i6ciJ-bqzk-IU/edit) bio-craft), enhanced genetic tailoring, and seamless bio-integration.  
+* **TL 5 — Advanced Nanobiotechnology & Retro-Genetics:** Thought-responsive morphic bio-equipment, clinical immortality via trans-organic digital consciousness transfer, and instantaneous retro-genetic reengineering rewriting living DNA in minutes.
 
-### **11. META SCIENCES**
-*From folklore to integrated reality engineering.*
-- **TL 0 (Folklore):** Superstition, shamanic rites, and uncatalogued wild talents.
-- **TL 1 (Early Exploration):** Occult lodges and early parapsychological inquiry.
-- **TL 2 (Systematic Study):** Controlled laboratory parapsychology and resonance measurement.
-- **TL 3 (Meta-Technology Foundations):** Aetherium containment and early Magi-Tech/Psi-Tech prototypes.
-- **TL 4 (Advanced Meta-Engineering):** Mass-produced Psi-Tech, Psycholith architecture, and chassis-scaled Amplifiers.
-- **TL 5 (Integrated Reality Science):** Seamless unification of quantum physics and the Resonance Field.
+## **4\. Commerce**
 
-### **12. SCIENCE**
-*From empirical observation to transcendent theory.*
-- **TL 0 (Empirical):** Astronomical calendars, geometry, and natural observation.
-- **TL 1 (Systematic):** Classical mechanics, thermodynamics, and periodic chemistry.
-- **TL 2 (Modern Disciplines):** Relativity, quantum mechanics, and molecular biology.
-- **TL 3 (Advanced Interstellar Theories):** Tangent-space metric physics and xenobiology.
-- **TL 4 (Unified Field Theories):** Gravitonics, picotechnology, and Unified Resonance Dynamics.
-- **TL 5 (Transcendent Theories):** Non-Euclidean dimensional engineering and causal mechanics.
+From direct commodity barter to post-scarcity energy-prestige allocation.
 
-### **13. SOCIETY**
-*From tribal bands to post-scarcity collectives.*
-- **TL 0 (Tribal):** Kinship clans, nomadic bands, and oral custom.
-- **TL 1 (Early Civilizations & Nation-States):** Feudal kingdoms, industrial empires, and written law.
-- **TL 2 (Modern Global Societies):** Planetary nation-states, corporations, and digital mass culture.
-- **TL 3 (System-Wide Governance):** Interplanetary federations, feudal dynasties, and colonial charters.
-- **TL 4 (Highly Interconnected Sector Polities):** Mesh-integrated megacorporations, psionic consensus states, and multi-sector empires.
-- **TL 5 (Post-Scarcity Collectives):** Dyson-scale collectives and transcendent civilizations freed from material scarcity.
+* **TL 0 — Barter Systems:** Direct exchange of food, hides, livestock, and worked stone or metal across local kinship and tribal trade networks.  
+* **TL 1 — Precious-Metal Currency & Banking:** Standardized gold and silver coinage, double-entry bookkeeping, merchant guilds, joint-stock fleets, and early central banks.  
+* **TL 2 — Planetary Digital Financial Systems:** Fiat currencies, instantaneous planetary electronic banking, stock and commodity exchanges, and globalized supply chains.  
+* **TL 3 — Interstellar Digital Credit Clearinghouses:** System-wide cryptographic ledgers and Jump-Gate FTL clearinghouses standardizing trade in Galactic Credits (Cr).  
+* **TL 4 — Advanced Interstellar Mesh Economies:** Real-time tachyon and mnemonic subscription-reality ledgers, decentralized sector-wide financial meshes, and Aetherite-backed reserve clearing.  
+* **TL 5 — Post-Scarcity Allocation:** Base Substance Interchange renders material scarcity and conventional currency obsolete within TL 5 collectives; internal exchange revolves around zero-point energy quotas, computational priority, exotic relics, and consensus prestige.
 
-### **14. SYNTHETIC INTELLIGENCE**
-*From reactive machines to hyper-intellects.*
-- **TL 2 (Early — Reactive Machines, PR 0):** Programmed for reflexive operations; no memory or independent cognition (Smart Devices).
-- **TL 2 (Late — Limited Memory, PR 0):** Uses past data to inform decisions; temporary storage (Virtual Assistants, Simple Automata).
-- **TL 3 (Self-Aware Algorithm / Theory of Mind, PR 1):** Algorithmic AI capable of tactical adaptation and basic autonomy (Standard Automata).
-- **TL 4 (Artificial General Intellect [AGI], PR 2):** Heuristic AI indistinguishable from sapient cognition; Androids and Sentient Machines.
-- **TL 5 (Hyper-Intellect [ASI], PR 4+):** Surpasses organic intelligence across all domains (*Mekan Prime, BASTION*).
+## **5\. Communication**
 
-### **15. TRANSPORTATION**
-*From wheeled wagons to instantaneous spatial transition.*
-- **TL 0 (Wheeled Wagons & Rafts):** Animal traction, oars, and simple sails.
-- **TL 1 (Wind & Steam):** Clipper ships, steam locomotives, and early dirigibles/biplanes.
-- **TL 2 (Rollers, Jets & Rockets):** Internal combustion/EV groundcars, supersonic jets, and chemical orbital rockets.
-- **TL 3 (GEV, Aerodynes & Translux Gates):** Hovercraft, VTOL aerodynes, fusion torchships, and Jump-Gate FTL.
-- **TL 4 (Force Wave, Repulsorlift & Tangent Drives):** Anti-grav skimmers, artificial gravity, and independent FTL warp drives.
-- **TL 5 (Contra-Grav & Spatial Displacement):** Gravitonic flight, phase-shift drives, and personal matter transmitters.
+From spoken oral tradition and pictograms to zero-latency quantum entanglement.
 
-### **16. WEAPONRY**
-*From stone blades to gravitonic and disintegration emitters.*
-- **TL 0 (Archaic Melee & Bows):** Clubs, spears, bows, and forged blades.
-- **TL 1 (Blackpowder):** Muskets, flintlocks, cannons, and early explosives.
-- **TL 2 (Modern Cased Firearms):** Automatic rifles, sniper rifles, and guided missiles.
-- **TL 3 (Mag-Rail & Directed Energy):** Ferrous railguns, lasers, plasma projectors, and vibro-blades.
-- **TL 4 (Particle, Disruptor & Mono-Edge):** Heavy particle beams, force-field disruptors, and monofilament weapons.
-- **TL 5 (Gravitonic, Disintegrator & Holophotonic):** Gravity-pulse emitters, molecular disintegrators, and hard-light weaponry.
+* **TL 0 — Verbal Speech & Pictograms:** Spoken dialects, drum and smoke relays, knotted cords, and painted or carved pictograms.  
+* **TL 1 — Published Print & Electromechanical Signaling:** Written alphabets, movable-type printing presses, optical semaphore towers, wired telegraphs, and early analog telephones.  
+* **TL 2 — Planetary Digital Networks:** Audio/video radio broadcast, flatvid television, cellular networks, fiber-optic planetary internet, and geostationary communication satellites.  
+* **TL 3 — Holographic & FTL Gate Relays:** Full-color 3D Holographic Transceivers, system-wide laser and quantum comm-meshes, and FTL Jump-Gate data couriers and relays.  
+* **TL 4 — Mnemonic & Hyper-FTL Transceivers:** Direct thought-to-thought technological communication via Mnemonic Transceivers and sector-spanning tachyon-pulse and micro-wormhole FTL arrays.  
+* **TL 5 — Quantum Signaller:** Instantaneous, unjammable real-time galactic communication via paired quantum entanglement (Zero Latency across any distance).
 
+## **6\. Devices**
+
+From simple mechanical implements to weightless holophotonic solid-light emitters.
+
+* **TL 0 — Simple Mechanical Implements:** Levers, wedges, inclined planes, pulleys, hand-looms, and wheels (TL 0+ intricate gear-driven clockwork).  
+* **TL 1 — Steam & Early Electromechanical Devices:** Pressurized steam actuators, mechanical calculators, direct-current and alternating-current electric motors, and vacuum-tube instruments.  
+* **TL 2 — Solid-State Integrated Circuits:** Silicon microprocessors, personal computers, handheld smart-comms, digital cameras, and portable battery electronics.  
+* **TL 3 — Modular Robotics & Quantum Devices:** Multi-socket Modular personal gear, autonomous utility drones, holographic wrist-comps, and portable quantum processors.  
+* **TL 4 — Brain-Computer Interfaces & Picotech Canisters:** Wireless neural-linked tools, programmable matter morphic canisters (3+ Blueprints), and molecular micro-machines.  
+* **TL 5 — Holophotonic Projected Multi-Tools:** Weightless Fine emitters (0 Sockets when inactive) projecting solid-light tools, instruments, and shelters on demand from an unlimited internal library.
+
+## **7\. Education (17th Canonical Technologist Field — Contrasted with LAW-04 Operator Backgrounds)**
+
+From oral apprenticeship to direct Singularity neural-engram synthesis (calibrating NPC civilizational baselines; playable Operators always receive their symmetric **60-SP Sociological Background \+ 6 Free Background Traits at 0 CP** per LAW-04).
+
+* **TL 0 — Oral Tradition & Kinship Apprenticeship (+10 SP Civilizational Baseline; Limited — Note 1):** Hands-on survival mentoring, elders' oral lore, and rite-of-passage trials.  
+* **TL 1 — Guild Apprenticeships, Civic Academies & Print Universities (+12 SP Civilizational Baseline; Limited — Note 1):** Craft guilds, secular civic academies alongside classical and monastic universities (LAW-37), printed textbooks, and public literacy campaigns.  
+* **TL 2 — Universal Public Schooling & Digital Universities (+20 SP Civilizational Baseline; Limited — Note 1):** Standardized primary and secondary curricula, research universities, and planetary digital e-learning.  
+* **TL 3 — Interstellar Holo-Academies & Sim-Rigs (+30 SP Civilizational Baseline):** Immersive AR/VR flight and technical simulators, cross-species linguistic databases, and zero baseline skill-category restrictions.  
+* **TL 4 — AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SP Civilizational Baseline):** Personalized non-sapient **PR 2** Heuristic AI tutors (and **PR 3** AGI academic savants per RIP-095), holophotonic training chambers, and mnemonic neural-pathway conditioning.  
+* **TL 5 — Direct Cognitive Matrix Synthesis (+50 SP Civilizational Baseline):** Instantaneous skill-schema comprehension and shared collective archives (**BASTION** and [Mekan Collective](https://docs.google.com/document/d/1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA/edit) consensus lattices).
+
+## **8\. Energy**
+
+From muscle and firewood to zero-point vacuum and dimensional siphons.
+
+* **TL 0 — Biomass & Ambient Elements:** Sapient and animal muscle, wood and peat fires, wind sails, and river waterwheels.  
+* **TL 1 — Fossil Fuels & Steam:** Mined coal, pressurized steam boilers, rendered oils and kerosene, natural gas, and early petroleum combustion.  
+* **TL 2 — Nuclear Fission & Renewables:** Uranium and plutonium fission plants, refined hydrocarbons, hydroelectric dams, and utility-scale solar and wind arrays.  
+* **TL 3 — Micro-Fusion & High-Density Fuel Cells:** Compact Helium-3 and Thorium fusion cores, superconducting energy rings, and portable high-yield hydrogen cells.  
+* **TL 4 — Antimatter, Kinetic Force & Aetherite:** Magnetic-bottle antimatter reactors, muon-catalyzed cold fusion, kinetic force-wave harvesters, and refined Aetherite crystal cores (\~1.8 x 10^17 J/kg; [06.AetheriumAndAetherite](https://docs.google.com/document/d/1lOBcTRMX_juF9AZLIsj9xHv8h8CDf5sMwxWXDjJJpJ8/edit)).  
+* **TL 5 — Zero-Point Vacuum & Dimensional Siphons:** Harvesting the quantum vacuum potential energy of spacetime itself, dark-energy grids, and stellar Dyson harvesters.
+
+## **9\. Manufacturing**
+
+From solitary hand-tools to x5,000 Genesis Looms (synced with the EUFT Productivity Engine in [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit)).
+
+* **TL 0 — Handmade Artisanal Craft (Tier 0 Tools — x1 PP Multiplier):** Individual smithing, carving, weaving, and pottery shaped entirely by hand.  
+* **TL 1 — Foundry & Machine-Lathe Production (Tier 1 Tools — x10 PP Multiplier):** Blast furnaces, drop hammers, interchangeable jigs, and early moving assembly lines.  
+* **TL 2 — Mass Industrialization & 3D Printing (Tier 2 Tools — x50 PP Multiplier):** Computer-numerical-control machining, robotic weld-lines, and polymer or sintered-metal additive printing.  
+* **TL 3 — Automated Factories & Constructor Swarms (Tier 3 Tools — x200 PP Multiplier; Minimum 10-Worker Pool):** Shape-memory fabrication, orbital micro-gravity foundries, constructor drones, and compact shipboard fabricators (solitary crafters operating without a 10-worker pool cap at Vocation Skill Rank x 100 PP/day).  
+* **TL 4 — Nanoforges & Amniotic Bio-Cultivation (Tier 4 Tools — x1,000 PP Multiplier):** Atomic-precision picotech and nanotech molecular nanoforges alongside rapid-growth biological cultivation vats.  
+* **TL 5 — Genesis Looms & Matter Replicators (Tier 5 Tools — x5,000 PP Multiplier; Minimum 100-Worker Pool):** Thought-commanded Polymatter Genesis Looms and direct energy-to-matter replication bays (solitary crafters operating without a 100-worker pool cap at Vocation Skill Rank x 100 PP/day).
+
+## **10\. Materials**
+
+From knapped flint and bronze to Quantum Wellstone Polymatter.
+
+* **TL 0 — Natural & Early Worked Materials:** Wood, bone, cured hide, stone, copper, bronze, and bloomery iron (**Degrading** weapon/armor trait against higher-TL gear).  
+* **TL 1 — Industrial Alloys & Early Synthetics:** Blast-converter and crucible steel, brass, cast iron, cured elastomer rubber, and early cellulose plastics (**Heavy** trait).  
+* **TL 2 — Advanced Composites & Smart Polymers:** High-tensile aramid weaves, titanium-ceramic strike plates, carbon fiber, and early nanomaterials (**Ballistic Weave** trait).  
+* **TL 3 — Spacefaring Metamaterials:** Plasteel, duranium, transparent aluminum, advanced biomaterials, and shape-memory alloys (**Modular** trait).  
+* **TL 4 — Nanocarbon, Picotech & Psycholith:** Self-assembling carbon lattices, Superatomic Crystals (SACs; [06.PolyMatterAndPicotech](https://docs.google.com/document/d/1tLFg8RxtNezcMYgzMuXzUtd3v_Gl12evW-nOsJVA8QE/edit)), psycho-reactive Psycholith, and vat-grown heavy chitin (**Self-Repairing 1 SP/hr** & **Massive Damage Immunity**).  
+* **TL 5 — Polymatter & Holophotonic Lattices:** Quantum Wellstone liquid-metal programmable matter and solid hard-light constructs (**Morphic / Weightless** trait; halves augmentation CP costs and negates 1 Critical Hit per encounter/day).
+
+## **11\. Medicine**
+
+From poultices and bone-setting to cellular resurrection and digital continuity.
+
+* **TL 0 — Simple Folk Medicine:** Herbalism, splints, cauterization, and traditional midwifery.  
+* **TL 1 — Foundational Clinical Medicine:** Germ theory, anesthesia, sterile surgery, radiography (TL 1+), vaccines, and early synthetic pharmaceuticals.  
+* **TL 2 — Focused Medical Sciences:** Broad-spectrum antibiotics, antivirals, MRI and PET imaging, microsurgery, pacemakers, and donor organ transplants.  
+* **TL 3 — Regenerative Trauma & Cloning:** Trauma nanites, vat-cloned autologous replacement organs, full-limb cybernetic prosthetics, and century-plus anti-senescence regimens.  
+* **TL 4 — Clinical Immortality:** Autonomous PicoSurgeons, cortical-stack consciousness backup and full-body Re-Sleeving, and preventative genetic tailoring eliminating hereditary disease.  
+* **TL 5 — Retro-Genetic & Quantum Reconstruction:** Rebuilding a complete living body from a single surviving cell or restoring a continuously backed-up quantum consciousness engram (negating the standard revivification Karma drain to 0 and **\-5 Award Points \[AP\] Debt** when restored through an active continuous-backup matrix per LAW-02 & Rule 8).
+
+## **12\. Meta Sciences**
+
+From uncatalogued folk observation to unified quantum-Resonance engineering ([99.Metaphysics.MetaTechMatrix](https://docs.google.com/document/d/1gyJr69SwPgwk4K7lyKF7oEshj36EDDTa4xUixws9lcA/edit)).
+
+* **TL 0 — Folklore, Oral Naturalism & Shamanic Animism:** Oral taboos, contemplative psycho-physical traditions alongside spirit-totem rites (LAW-37), and instinctive uncatalogued wild talents.  
+* **TL 1 — Philosophical Orders, Esoteric Lodges & Early Parapsychology:** Codified treatises and grimoires, contemplative philosophical orders alongside esoteric guilds (LAW-37), and early observational parapsychology.  
+* **TL 2 — Laboratory Parapsychology:** Controlled statistical testing, neural/bio-resonance instrumentation, and systematic Resonance categorization.  
+* **TL 3 — Meta-Technology Foundations:** Shielded Aetherium containment cells and early Magi-Tech and Psi-Tech hybrid prototypes.  
+* **TL 4 — Industrial Meta-Engineering:** Standardized Aetherite zone-refining (CR 25 Master \= 10,240 Cr), Psycholith resonant architecture, and Mount/Module-scaled Metaphysical Amplifiers (x2 to x80).  
+* **TL 5 — Unified Resonance Engineering:** Complete mathematical and engineering unification of quantum field physics with The Resonance Field (commonplace reality-interface engineering).
+
+## **13\. Science**
+
+From naked-eye skywatching to trans-dimensional causal physics.
+
+* **TL 0 — Empirical Observation:** Seasonal solar and lunar calendars, practical land geometry, and natural taxonomy.  
+* **TL 1 — Classical Systematic Science:** Classical inertial mechanics, thermodynamics, electromagnetism, optics, and periodic chemistry.  
+* **TL 2 — Relativistic & Quantum Disciplines:** Special and general relativity, quantum electrodynamics, nuclear physics, plate tectonics, and molecular biology.  
+* **TL 3 — Interstellar & Tangent-Metric Science:** Higher-dimensional Tangent Space astrogation physics, comparative xenobiology, and fusion plasma magnetohydrodynamics.  
+* **TL 4 — Unified Force Theories:** Applied gravitonics, picometer orbital and superatom engineering, and Unified Resonance Dynamics.  
+* **TL 5 — Transcendent Dimensional Physics:** Multi-brane cosmology, pocket-manifold metric stabilization, and causal/temporal boundary mechanics.
+
+## **14\. Society**
+
+From nomadic kinship bands to post-scarcity Dyson consensus collectives.
+
+* **TL 0 — Kinship Bands & Tribes:** Egalitarian hunter-gatherer bands, clan councils, and oral customary law.  
+* **TL 1 — Nation-States & Industrial Empires:** Feudal monarchies transitioning into constitutional republics, maritime empires, and codified civil and criminal statutes.  
+* **TL 2 — Interconnected Planetary Civilizations:** Global treaty organizations, multinational corporations, planetary media culture, and international trade law.  
+* **TL 3 — System-Wide & Gate Confederations:** Multi-world colonial charters, interstellar feudal dynasties ([Dracon Dynasty](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit)), and federal marshalate jurisdictions ([Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit)).  
+* **TL 4 — Sector-Spanning Mesh Polities:** Hyper-connected megacorporate directorates ([Corporate Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit)), psionic meritocracies ([Impyrium Ascendancy](https://docs.google.com/document/d/1EZJc2ItPdlWMY5tXK9gY1-7aSuvArVYqCPhIBgNU26U/edit)), custodial relic empires ([Impyrium Dominion](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit) & [Radiant Impyrium](https://docs.google.com/document/d/1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M/edit)), and research technocracies ([Entari Combine](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc/edit)).  
+* **TL 5 — Post-Scarcity Consensus Collectives:** Dyson-scale gestalt democracies and synthetic or trans-organic collectives freed from material competition ([Mekan Collective](https://docs.google.com/document/d/1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA/edit)).
+
+## **15\. Synthetic Intelligence (Synced with RIP-095 Automata Contrasted with Sentient Synthetics)**
+
+From pre-digital clockwork linkages to PR 4+ Dyson Hyper-Intellects.
+
+* **TL 0 to TL 1 — Pre-Electronic Precursors (No Processor Rating):** Mechanical water-clocks, perforated-card looms, and mechanical analytical gearworks; purely deterministic linkages with zero cognition.  
+* **TL 2 (Early) — Reactive Machines (PR 0 Automata):** Pre-programmed reflexive logic without persistent memory or learning (industrial robotic arms, smart appliances, basic expert systems).  
+* **TL 2 (Late) — Limited-Memory Systems (PR 0 Automata):** Statistical and neural models utilizing recent data windows for decision support (autonomous groundcars, virtual assistants, generative language networks, simple combat drones).  
+* **TL 3 — Self-Aware Algorithmic Automata (PR 1 Automata — Theory of Mind):** Non-sapient equipment ([99.Tech.Mecha.AutomataAndGear](https://docs.google.com/document/d/1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU/edit)) possessing tactical autonomy, behavioral modeling, and rare emergent awakenings (Standard Automata and shipboard PR 1 comp-cores).  
+* **TL 4 — Heuristic Automata (PR 2\) & Artificial General Intelligence (PR 3 — True AGI Synthetics):** Non-sapient **PR 2** Heuristic AI combat/industrial automata operate alongside sapient **PR 3** True AGI beings indistinguishable from organic cognition across creative and technical domains ([Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit), [Sentient Machines](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit), and [Intellect Constructs](https://docs.google.com/document/d/1s65yN772JKpSytkNqLg1ykffAQZ5vLdtm9g3NDV-XKA/edit) in [1.03.Synthetics](https://docs.google.com/document/d/16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo/edit), granting Mental Save Advantage \+ Machine Link per RIP-095).  
+* **TL 5 — Persona AI Cores (PR 4\) & Sovereign Hyper-Intellects (PR 4+ — ASI):** Unmanned **PR 4** Persona AI overlays alongside transcendent sapient gestalt minds surpassing organic wisdom, speed, and multi-domain synthesis by orders of magnitude (**Mekan Prime** and **BASTION**).
+
+## **16\. Transportation**
+
+From animal-drawn carts to contra-grav and instantaneous spatial folding.
+
+* **TL 0 — Muscle, Oar & Simple Sail:** Foot marches, pack and draft beasts, wheeled wagons, dugout canoes, and coastal rafts.  
+* **TL 1 — Wind Clippers, Rail & Steam:** Square-rigged flotillas, coal-fired rail locomotives, ironclad steamers, dirigibles, and TL 1+ biplanes.  
+* **TL 2 — Rollers, Supersonic Jets & Chemical Rockets:** Wheeled internal-combustion and electric groundcars, commercial airliners, submarines, and multi-stage orbital rockets.  
+* **TL 3 — GEVs, Aerodynes, Torchships & Translux Gates:** Hovercraft, VTOL aerodynes, spin/thrust fusion torchships, and stationary Jump-Gate / Phase-Cancellation FTL.  
+* **TL 4 — Force-Wave Repulsors & Independent Tangent Drives:** Anti-gravity skimmers, inertial-dampened starships, Transphasic off-grid warp drives, and Hyperlux artificial wormhole gates.  
+* **TL 5 — Contra-Grav, Jump Ships & Matter Transmitters:** Reactionless gravitonic flight (personal belts to megastructures), Phase-Shift (TEPS) / Spatial Displacement Jump Ships, and personal teleportation units.
+
+## **17\. Weaponry**
+
+From flint-tipped spears to gravitonic shear and molecular disintegrators ([99.Tech.Weaponry.Catalog](https://docs.google.com/document/d/1bMO6g8-Jyk7hR2rxWc1OzUP6Q8XSAp7f4QN5w0P535g/edit)).
+
+* **TL 0 — Archaic Melee & Muscle-Powered Ranged:** Clubs, spears, slings, self and composite bows, crossbows (TL 0+), and bronze or iron blades.  
+* **TL 1 — Blackpowder & Early Rifled Ordnance:** Matchlocks, flintlocks, percussion rifles, hand-cranked rotary guns, field cannons, and nitroglycerin/dynamite explosives.  
+* **TL 2 — Modern Cased Firearms & Guided Munitions:** Automatic assault rifles, anti-materiel sniper rifles, reactive vehicle armor, cruise missiles, and precision-guided munitions.  
+* **TL 3 — Mag-Rail, Directed Energy & Vibro-Weapons:** Ferrous coilguns and railguns, laser and maser rifles, early plasma projectors, autonomous turret drones, and ultrasonic vibro-blades.  
+* **TL 4 — Particle Beams, Force Disruptors & Monofilament:** Particle Projection Cannons, heavy plasma lances, force-field disruptors, nano-assembler swarms, and mono-molecular blades.  
+* **TL 5 — Gravitonic, Disintegrator & Holophotonic Arsenal:** Weaponized gravity-shear emitters, molecular-bond disintegrator pulses, and instant-forming solid-light weaponry.
+
+# **III. MASTER 17 X 6 CROSS-DOMAIN QUICK-REFERENCE MATRIX**
+
+| Domain / Technologist Field | TL 0 (Stone — CR 10 Novice) | TL 1 (Metal — CR 15 Trained) | TL 2 (Data — CR 20 Expert) | TL 3 (Space Baseline — CR 25 Master) | TL 4 (Stellar — CR 30 Grand Master) | TL 5 (Galactic — CR 35+ Pinnacle) |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| **1\. Agriculture** | Hunting & Foraging | Settled Farming | Mechanized Agribusiness | Hydroponics & Terraforming | Biosphere Engineering | Direct Matter Synthesis |
+| **2\. Architecture** | Huts & Masonry | Iron/Brick Cities | Steel Skyscrapers (40 fl / 400 ft / 120 m) | Arcologies & Stations | 500+ Story Spires (5,000+ ft / 1,500+ m) & Super-Stations | Dyson Megastructures |
+| **3\. Biotechnology** | Herbalism | Pharmacology & Trait-Breeding | DNA & Bio-Scaffolds | Cloned Organs & Grafts | Living Bio-Machinery | Retro-Genetic Rewrite |
+| **4\. Commerce** | Commodity Barter | Coinage & Banks | Fiat Digital Markets | Gate Galactic Credits | Tachyon Mesh Ledgers | Post-Scarcity Quotas |
+| **5\. Communication** | Speech & Pictograms | Print & Telegraph | Radio & Planetary Net | Holo & Gate FTL Relays | Mnemonic & Tachyon FTL | Quantum Signaller (0 Lag) |
+| **6\. Devices** | Simple Machines | Steam & Direct/Alternating Current | Silicon Microchips | Modular & Quantum Gear | Neural BCI & Picotech | Weightless Holophotonics |
+| **7\. Education** | Oral (+10 SP; Note 1\) | Guild/Civic/Print (+12 SP; Note 1\) | Public/Digital (+20 SP; Note 1\) | Holo-Sims (+30 SP) | AI & Mnemonic (+40 SP) | Direct Engram (+50 SP) |
+| **8\. Energy** | Muscle, Fire, Wind | Coal & Steam | Fission & Renewables | Micro-Fusion & Fuel Cells | Antimatter & Aetherite | Zero-Point & Siphons |
+| **9\. Manufacturing** | Handmade (x1) | Foundry (x10) | Robotic/3D (x50) | Auto-Factory (x200; 10+ Crew) | Nanoforge/Vat (x1,000) | Genesis Loom (x5,000; 100+ Crew) |
+| **10\. Materials** | Bone/Bronze (Degrading) | Crucible Steel (Heavy) | Aramid/Composites (Ballistic Weave) | Plasteel (Modular) | Picotech/Psycholith (Self-Repairing) | Polymatter (Morphic/Weightless) |
+| **11\. Medicine** | Poultices & Splints | Vaccines & Antiseptics | Antibiotics & MRI | Cyberware & 100+ yr Life | PicoSurgeons & Re-Sleeving | Single-Cell/Engram Revival (0 AP Debt) |
+| **12\. Meta Sciences** | Oral Naturalism & Animism | Philosophical & Esoteric Lodges | Lab Parapsychology | Early Magi/Psi-Tech | Refined Aetherite & Amps | Unified Resonance Engineering |
+| **13\. Science** | Calendars & Geometry | Classical Mechanics | Relativity & Quantum | Tangent-Space Physics | Gravitonics & Superatoms | Multi-Brane Causality |
+| **14\. Society** | Kinship Clans | Nation-States | Planetary Blocs | Interplanetary Polities | Sector Mesh Empires | Dyson Collectives |
+| **15\. Synthetic Intel.** | None | Mechanical Gearworks | PR 0 Reactive/Limited Automata | PR 1 Algorithmic Automata | PR 2 Heuristic Automata / PR 3 True AGI Synthetics | PR 4 Persona / PR 4+ Hyper-Intellect |
+| **16\. Transportation** | Carts & Dugouts | Sail, Rail & Steam | Rollers, Jets, Rockets | GEV, Torchship, Gates | Grav-Plate & Tangent Drive | Contra-Grav & Teleport |
+| **17\. Weaponry** | Spears & Bows | Blackpowder & Cannon | Cased Guns & Missiles | Railgun, Laser, Vibro | Particle, Disruptor, Mono | Gravitonic & Disintegrator |
+
+* **Note 1 — Civilizational Education SP Contrasted with Operator 60-SP Sociological Background (LAW-04):** Civilizational Education values (+10 SP through \+50 SP) calibrate planetary NPC skill baselines, whereas playable Operators always receive their symmetric **60-SP Sociological Background** (20 SP Faction \+ 20 SP Origin \+ 20 SP Occupation) plus **6 Free Background Traits** at 0 CP. On TL 0 through TL 2 origins, **Limited Skills** prevents baseline training in higher-era skills (such as Piloting, Vocation \[Engineer\], Knowledge \[Technology\], or Computers at TL 0, or digital Computers and energy-shield engineering at TL 1\) without off-world acculturation or the Technologist feature.

@@ -233,7 +233,8 @@ describe('Phase 3 Locked BASTION Persona, Halt Invariant, Follow-Up/Gems & CRISP
     assert.match(manifestMd, /-5 AP Debt/);
     assert.ok(!manifestMd.includes('-5 XP Debt'));
     assert.match(gmGuidelinesMd, /Modern Minimalist Voice/);
-    assert.match(gmGuidelinesMd, /ALWAYS HALT AND INFORM THE USER IMMEDIATELY/);
+    assert.match(gmGuidelinesMd, /Strict Missing-Data Halt Protocol/);
+    assert.match(gmGuidelinesMd, /Data not found in current archives/);
   });
 
   it('8. summarizeUniverseForBastion & composeBastionSystemPrompt compact universeState and strip Operator secrets', () => {

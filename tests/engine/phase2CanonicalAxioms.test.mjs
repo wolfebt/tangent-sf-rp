@@ -444,7 +444,7 @@ describe('Phase 2 Canonical Axioms & 99.Schema.BastionLinterAndValidator Regress
       path.resolve(process.cwd(), 'docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md'),
       'utf8'
     );
-    assert.ok(errataDoc.includes('Universal Attribute & Skill Pricing'));
+    assert.ok(errataDoc.includes('Universal Straight CP Pricing'));
     assert.ok(errataDoc.includes('`+1 Attribute = 5 CP`'));
     assert.ok(errataDoc.includes('`5 Skill Ranks = 5 CP`'));
   });
