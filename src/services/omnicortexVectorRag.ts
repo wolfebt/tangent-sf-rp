@@ -10,6 +10,12 @@ import specializedRules from '../data/omnicortexSpecializedRules.json' with { ty
 import catalogChunks from '../data/bastionCatalogChunks.json' with { type: 'json' };
 import { getOpfsWorkerManager } from './opfsWorkerManager.ts';
 
+export interface SparseEmbedding {
+  i: number[];
+  v: number[];
+  n: number;
+}
+
 export interface RuleChunk {
   id: string;
   category: 'combat' | 'economatrix' | 'udu' | 'metaphysics' | 'character_creation' | 'planetary' | 'bestiary' | 'factions' | 'species' | 'lore' | 'vitals_integrity' | 'scaling' | 'technology' | 'companions' | string;
@@ -18,9 +24,12 @@ export interface RuleChunk {
   text: string;
   tags: string[];
   embedding?: number[];
+  sparseEmbedding?: SparseEmbedding;
   formula?: string;
   status?: string;
   visibility?: 'public' | 'architect';
+  queue_id?: string | null;
+  source_gdoc_id?: string | null;
 }
 
 /**
@@ -52,7 +61,7 @@ export const CANONICAL_FOUNDATIONAL_CHUNKS: RuleChunk[] = [
 - Head (Disorient): -2 to hit. If net damage >= 33.3% max HP, inflicts Disoriented (-2 to all mental/action rolls).
 - Arms (Disarm / Sever): -2 to hit. If net damage >= 33.3% max HP, forces immediate weapon drop and applies Disabled Arm (-4 attack).
 - Legs (Mobility Kill): -2 to hit. If net damage >= 33.3% max HP, inflicts Crippled Leg (halves base movement speed immediately).
-- Optics / Sensors: -5 to hit. If net damage >= 33.3% max HP, inflicts Blind / Sensor Jam (-4 to all ranged checks).`
+- Optics / Sensors: -3 to hit. If net damage >= 33.3% max HP, inflicts Blind / Sensor Jam (-4 to all ranged checks).`
   },
   {
     id: 'rule-combat-stances',
@@ -125,7 +134,7 @@ Base Value (Credits) = 10 * 4^(floor(CR / 5)) * Micro-Modifier (+0 CR = x1.00, +
     title: '150 Character Point (CP) Operator Creation & Award Points (AP) Economy',
     citation: 'Operator Guide 1.01 Character Creation & 1.05 Origins',
     tags: ['150 cp', 'character points', 'award points', 'ap', 'character creation', 'skill pools', 'attributes', 'traits'],
-    text: `Operators in Tangent SFF RP are created using a strict 150 Character Point (CP) budget (80 CP Archetype package + 70 CP Customization):
+    text: `Operators in Tangent SFF RP are created using a strict 150 Character Point (CP) budget (150 CP Free-Build or optional 80 CP Archetype package + 70 CP Customization):
 - Attributes: 5 CP per +1 attribute rank above base 0 (soft cap +4 at creation; -5 CP refund per -1 penalty).
 - Check Bonuses: 1 CP per +1 sub-attribute check score.
 - Skills & Specializations: Base Skill Ranks span 0–20 at 1 SP/CP per rank (Creation cap is Rank 11 [Expert Stage 3]; Base Skill max is Rank 20 [Master Stage 4]). Specializations do NOT grant a flat +2; they are built-up sub-skills (Rank 1–10 at 1 SP/CP per rank, Prerequisite Base Rank 6+, max 1 viable per check) adding directly to Base Skill to unlock the 21–30 range (Grand Master 21–25 & Pinnacle 26–30).
@@ -222,6 +231,21 @@ Base Value (Credits) = 10 * 4^(floor(CR / 5)) * Micro-Modifier (+0 CR = x1.00, +
 - Entities define negative keywords (Railguards) representing boundaries, thematic clashes, or physical incompatibilities.
 - When evaluating candidates, any entity triggering an active railguard keyword is heavily penalized (-0.50 score reduction) or excluded from recommendations.
 - Railguards ensure synthetic entities avoid biological sickness traits, primitive cultures avoid hyper-advanced cyberware defaults, and spiritual factions avoid incompatible dogma.`
+  },
+  {
+    id: 'mech-law-v6-core',
+    category: 'core-formulas',
+    visibility: 'public',
+    status: 'approved',
+    title: 'SSOT v6.309 Cold-Start Canonical Math Laws (LAW-01 through LAW-58)',
+    citation: '00.02 BASTION CORE FORMULAS & ERRATA ENGINE (SSOT v6.309)',
+    formula: 'Check = 2d10 + Skill + Attribute vs CR (Defender Wins Ties); Mitigation = Max Layer DR + sum(ceil(Other Layer DR / 5)); Value = 10 * 4^(floor(CR / 5)) * MicroMod',
+    tags: ['v6.309', 'law-01', 'law-04', 'law-56', 'law-57', 'law-58', '2d10', '6-layer mitigation', 'euft', '150 cp', '4k', 'hi-fi chroma'],
+    text: `SSOT v6.309 Canonical Laws for cold-start adjudication:
+- Resolution: 2d10 + Skill Rank + Attribute Mod vs Challenge Rating (CR) or Active Defense; Opposed Combat Ties ALWAYS go to the Defender.
+- 6-Layer Damage Mitigation: Highest Armor Layer DR + sum(ceil(Other Active Layer DR / 5)) per layer across Natural/Biological, Cybernetic/Subdermal, Metaphysical, and Wearable armor.
+- Economic Unified Field Theory (EUFT / LAW-56): Base Value = 10 * 4^(floor(CR / 5)) * MicroMod (+0=x1.00, +1=x1.30, +2=x1.75, +3=x2.30, +4=x3.00).
+- Economy & Creation: 150 CP Free-Build or optional 80 CP Archetype + 70 CP Customization; advancement via Award Points (AP) = 1 CP; 4k HI-FI CHROMA visual pipeline with lowercase void black.`
   }
 ];
 
@@ -824,6 +848,128 @@ recomputeEmbeddings();
 let compendiumSeedPromise: Promise<void> | null = null;
 let isCompendiumSeedLoaded = false;
 
+// Stage 4 Sparse v6.309 Seed Index (kept isolated from dense CANONICAL_RULES_COMPENDIUM so existing dense invariants & RAM stay clean)
+export const V6_RULES_COMPENDIUM: RuleChunk[] = [];
+let V6_VOCABULARY: string[] = [];
+let V6_VOCABULARY_INDEX: Map<string, number> = new Map();
+const V6_INGESTED_IDS = new Set<string>();
+let compendiumSeedV6Promise: Promise<void> | null = null;
+let isCompendiumSeedV6Loaded = false;
+
+export interface CompendiumSeedV6Bundle {
+  ssot_version?: string;
+  vocabulary?: string[];
+  chunks?: Array<RuleChunk & { sparse?: SparseEmbedding }>;
+}
+
+/**
+ * Ingests a compiled Stage 4 v6.309 seed bundle into the sparse v6 vector index.
+ */
+export function ingestCompendiumSeedV6(bundle: CompendiumSeedV6Bundle | null | undefined): number {
+  if (!bundle || !Array.isArray(bundle.chunks) || bundle.chunks.length === 0) {
+    return 0;
+  }
+
+  if (Array.isArray(bundle.vocabulary) && bundle.vocabulary.length > 0 && V6_VOCABULARY.length === 0) {
+    V6_VOCABULARY = bundle.vocabulary;
+    V6_VOCABULARY_INDEX = new Map(bundle.vocabulary.map((term, idx) => [term, idx]));
+  }
+
+  let added = 0;
+  for (const raw of bundle.chunks) {
+    if (!raw || !raw.id || V6_INGESTED_IDS.has(raw.id)) continue;
+    V6_INGESTED_IDS.add(raw.id);
+    const sparseEmbedding: SparseEmbedding | undefined =
+      raw.sparse && Array.isArray(raw.sparse.i) && Array.isArray(raw.sparse.v)
+        ? raw.sparse
+        : raw.sparseEmbedding;
+    const chunk: RuleChunk = {
+      id: raw.id,
+      category: raw.category || 'lore',
+      title: raw.title || raw.id,
+      citation: raw.citation || '',
+      text: raw.text || '',
+      tags: Array.isArray(raw.tags) ? raw.tags : [],
+      visibility: raw.visibility === 'architect' ? 'architect' : 'public',
+      status: raw.status || 'canonical',
+      queue_id: raw.queue_id ?? null,
+      source_gdoc_id: raw.source_gdoc_id ?? null,
+      ...(raw.formula ? { formula: raw.formula } : {}),
+      ...(sparseEmbedding ? { sparseEmbedding } : {}),
+    };
+    V6_RULES_COMPENDIUM.push(chunk);
+    added++;
+  }
+  isCompendiumSeedV6Loaded = V6_RULES_COMPENDIUM.length > 0;
+  return added;
+}
+
+export async function loadCompendiumSeedV6Dataset(): Promise<void> {
+  if (isCompendiumSeedV6Loaded) return;
+  if (!compendiumSeedV6Promise) {
+    compendiumSeedV6Promise = (async () => {
+      try {
+        const { loadCompendiumSeedV6 } = await import('../utils/compendiumSeedLoader.js');
+        const bundle = (await loadCompendiumSeedV6()) as CompendiumSeedV6Bundle | null;
+        ingestCompendiumSeedV6(bundle);
+      } catch (err) {
+        console.warn('[OmnicortexVectorRAG] v6 seed hydration fallback:', err);
+      }
+    })().finally(() => {
+      if (!isCompendiumSeedV6Loaded) {
+        compendiumSeedV6Promise = null;
+      }
+    });
+  }
+  return compendiumSeedV6Promise;
+}
+
+function computeSparseQueryMap(query: string, vocabIndex: Map<string, number>): { map: Map<number, number>; norm: number } {
+  const map = new Map<number, number>();
+  if (vocabIndex.size === 0) return { map, norm: 0 };
+  const words = query.toLowerCase().replace(/[^a-z0-9_\-\s]/g, ' ').split(/\s+/).filter(Boolean);
+  if (words.length === 0) return { map, norm: 0 };
+
+  const counts = new Map<number, number>();
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (!w) continue;
+    const idx = vocabIndex.get(w);
+    if (idx !== undefined) {
+      counts.set(idx, (counts.get(idx) || 0) + 1);
+    }
+  }
+  let normSq = 0;
+  const invLen = 1 / words.length;
+  for (const [idx, c] of counts.entries()) {
+    const val = c * invLen;
+    map.set(idx, val);
+    normSq += val * val;
+  }
+  return { map, norm: Math.sqrt(normSq) };
+}
+
+function cosineSimilaritySparseV6(
+  queryMap: Map<number, number>,
+  queryNorm: number,
+  sparse: SparseEmbedding
+): number {
+  if (queryNorm === 0 || sparse.n === 0 || queryMap.size === 0) return 0;
+  let dot = 0;
+  const indices = sparse.i;
+  const values = sparse.v;
+  for (let k = 0; k < indices.length; k++) {
+    const idx = indices[k];
+    if (idx === undefined) continue;
+    const qv = queryMap.get(idx);
+    if (qv !== undefined) {
+      dot += qv * (values[k] ?? 0);
+    }
+  }
+  if (dot === 0) return 0;
+  return dot / (queryNorm * sparse.n);
+}
+
 export async function loadCompendiumSeedDataset(): Promise<void> {
   if (isCompendiumSeedLoaded) return;
   if (!compendiumSeedPromise) {
@@ -923,6 +1069,8 @@ export async function loadCompendiumSeedDataset(): Promise<void> {
         } catch (workerErr) {
           console.warn('[OmnicortexVectorRAG] Worker compendium indexing fallback:', workerErr);
         }
+
+        await loadCompendiumSeedV6Dataset().catch(() => {});
 
         isCompendiumSeedLoaded = true;
       })
@@ -1097,9 +1245,19 @@ export function queryOmnicortexRAG(
   const results: RagSearchResult[] = [];
 
   const restrictOperator = activeRole === 'operator' || activeRole === 'operative' || activeRole === 'player';
+  const sparseQuery = V6_VOCABULARY_INDEX.size > 0
+    ? computeSparseQueryMap(query, V6_VOCABULARY_INDEX)
+    : null;
+  const seenChunkIds = new Set<string>();
+  const searchPools: RuleChunk[][] = V6_RULES_COMPENDIUM.length > 0
+    ? [CANONICAL_RULES_COMPENDIUM, V6_RULES_COMPENDIUM]
+    : [CANONICAL_RULES_COMPENDIUM];
 
-  for (const chunk of CANONICAL_RULES_COMPENDIUM) {
-    if (!chunk.embedding) continue;
+  for (const pool of searchPools) {
+   for (const chunk of pool) {
+    if (!chunk.embedding && !chunk.sparseEmbedding) continue;
+    if (seenChunkIds.has(chunk.id)) continue;
+    seenChunkIds.add(chunk.id);
     if (restrictOperator && isArchitectRestrictedChunk(chunk)) continue;
 
     const chunkTags = Array.isArray(chunk.tags) ? chunk.tags : [];
@@ -1129,18 +1287,23 @@ export function queryOmnicortexRAG(
       }
     }
 
-    // Base vector cosine similarity (sparse O(k) dot product)
-    let chunkNorm = CHUNK_NORMS.get(chunk);
-    if (chunkNorm === undefined) {
-      let sq = 0;
-      for (let i = 0; i < chunk.embedding.length; i++) {
-        const v = chunk.embedding[i] ?? 0;
-        sq += v * v;
+    // Base vector cosine similarity (dense or sparse v6 TF-IDF)
+    let score = 0;
+    if (chunk.sparseEmbedding && sparseQuery) {
+      score = cosineSimilaritySparseV6(sparseQuery.map, sparseQuery.norm, chunk.sparseEmbedding);
+    } else if (chunk.embedding) {
+      let chunkNorm = CHUNK_NORMS.get(chunk);
+      if (chunkNorm === undefined) {
+        let sq = 0;
+        for (let i = 0; i < chunk.embedding.length; i++) {
+          const v = chunk.embedding[i] ?? 0;
+          sq += v * v;
+        }
+        chunkNorm = Math.sqrt(sq);
+        CHUNK_NORMS.set(chunk, chunkNorm);
       }
-      chunkNorm = Math.sqrt(sq);
-      CHUNK_NORMS.set(chunk, chunkNorm);
+      score = cosineSimilaritySparse(nonZeroIdx, nonZeroVal, queryNorm, chunk.embedding, chunkNorm);
     }
-    let score = cosineSimilaritySparse(nonZeroIdx, nonZeroVal, queryNorm, chunk.embedding, chunkNorm);
 
     // Direct lexical token coverage across complete unredacted chunk prose (zero loss for rare/hapax lore words)
     for (let i = 0; i < queryContentTokens.length; i++) {
@@ -1205,6 +1368,7 @@ export function queryOmnicortexRAG(
     if (score > 0.05) {
       results.push({ chunk, score });
     }
+   }
   }
 
   // Sort descending by score

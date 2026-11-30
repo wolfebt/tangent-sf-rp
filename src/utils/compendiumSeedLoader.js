@@ -127,3 +127,78 @@ export function ensureCompendiumSeedPrefetched() {
     loadCompendiumSeed().catch(() => {});
   }
 }
+
+let cachedSeedV6 = null;
+let inFlightPromiseV6 = null;
+
+function tryLoadNodeV6Sync() {
+  try {
+    const proc = globalThis['process'];
+    if (!proc || !proc.versions || !proc.versions.node) return null;
+    if (typeof proc.getBuiltinModule !== 'function') return null;
+
+    const fs = proc.getBuiltinModule('node:fs');
+    const pathMod = proc.getBuiltinModule('node:path');
+    const urlMod = proc.getBuiltinModule('node:url');
+    if (!fs || !pathMod || !urlMod) return null;
+
+    const currentDir = pathMod.dirname(urlMod.fileURLToPath(import.meta.url));
+    const seedPath = pathMod.resolve(currentDir, '../../public/data/compendium_seed_v6.json');
+    if (!fs.existsSync(seedPath)) return null;
+
+    const raw = fs.readFileSync(seedPath, 'utf8');
+    const parsed = JSON.parse(raw);
+    return (parsed && typeof parsed === 'object' && Array.isArray(parsed.chunks)) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export function getCachedCompendiumSeedV6() {
+  return cachedSeedV6;
+}
+
+/**
+ * Fetches `/data/compendium_seed_v6.json` in the browser (or loads from public/data in Node)
+ * with de-duplicated single-flight caching.
+ */
+export async function loadCompendiumSeedV6() {
+  if (cachedSeedV6 && Array.isArray(cachedSeedV6.chunks)) {
+    return cachedSeedV6;
+  }
+
+  if (inFlightPromiseV6) {
+    return inFlightPromiseV6;
+  }
+
+  inFlightPromiseV6 = (async () => {
+    const nodeBundle = tryLoadNodeV6Sync();
+    if (nodeBundle) {
+      cachedSeedV6 = nodeBundle;
+      return cachedSeedV6;
+    }
+
+    if (typeof fetch === 'function') {
+      try {
+        const res = await fetch('/data/compendium_seed_v6.json');
+        if (res.ok) {
+          const parsed = await res.json();
+          if (parsed && typeof parsed === 'object' && Array.isArray(parsed.chunks)) {
+            cachedSeedV6 = parsed;
+            return cachedSeedV6;
+          }
+        }
+      } catch (err) {
+        console.warn('[compendiumSeedLoader] v6 seed fetch failed:', err);
+      }
+    }
+
+    return cachedSeedV6;
+  })().finally(() => {
+    if (!cachedSeedV6) {
+      inFlightPromiseV6 = null;
+    }
+  });
+
+  return inFlightPromiseV6;
+}

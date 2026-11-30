@@ -192,7 +192,7 @@ export default defineConfig(({ command, mode }) => {
         navigateFallbackDenylist: [/^\/api/, /^\/__(.*)/, /^\/getLiveKitToken/, /^\/geminiProxy/, /^\/geminiImageProxy/],
         runtimeCaching: [
           {
-            urlPattern: /\/data\/compendiumSeed\.json$/i,
+            urlPattern: /\/data\/compendium(?:Seed|_seed_v6)\.json$/i,
             handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'compendium-seed-cache',

@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /**
  * @file compileCompendiumToCodex.mjs
- * @description Phases 2–3 CLI Orchestrator for the 309-Document SSOT v6.309 Codex Compiler.
+ * @description Phases 2–4 CLI Orchestrator for the 309-Document SSOT v6.309 Codex Compiler.
  *
  * Usage:
  *   node scripts/compileCompendiumToCodex.mjs --dry-run --from-cache
  *   node scripts/compileCompendiumToCodex.mjs --dry-run --only Q-104
- *   node scripts/compileCompendiumToCodex.mjs --dry-run --refresh-manifest
+ *   node scripts/compileCompendiumToCodex.mjs --seed-only --from-cache
+ *   node scripts/compileCompendiumToCodex.mjs --publish --emulator --from-cache
+ *   node scripts/compileCompendiumToCodex.mjs --publish --production --from-cache
  */
 
 import { execFileSync } from 'node:child_process';
@@ -14,6 +16,7 @@ import path from 'node:path';
 import { exportChangedCompendiumDocs, PROJECT_ROOT } from './stage1_exportDrive.mjs';
 import { parseDocsToPlanes, writeStagedPlanes } from './stage2_parseEntities.mjs';
 import { resolveLinksAndAliases } from './stage3_validateAndLink.mjs';
+import { publishSeedAndFirestore } from './stage4_publishCodex.mjs';
 
 function runBastionStrictAudit(stagingDir) {
   const validatorPath = path.join(PROJECT_ROOT, 'scripts', 'bastion_validator.py');
@@ -46,8 +49,13 @@ async function main() {
   const refreshManifest = args.has('--refresh-manifest');
   const skipValidator = args.has('--skip-validator');
   const isPublish = args.has('--publish');
+  const isSeedOnly = args.has('--seed-only');
+  const isDryRunPublish = args.has('--dry-run-publish');
+  const isEmulator = args.has('--emulator');
+  const isProduction = args.has('--production');
+  const runStage4 = isPublish || isSeedOnly || isDryRunPublish;
 
-  console.log('[1/3] Checking Stage 1 Drive delta cache against 309-Doc Manifest (Q-306)...');
+  console.log('[1/4] Checking Stage 1 Drive delta cache against 309-Doc Manifest (Q-306)...');
   const exported = await exportChangedCompendiumDocs({
     onlyQueueId,
     force,
@@ -58,7 +66,7 @@ async function main() {
     `      Ready: ${exported.totalDocs} active doc(s) (${exported.updatedCount} exported, ${exported.cacheHits} cached).`
   );
 
-  console.log('[2/3] Running Stage 2 Markdown AST & Plane A/B Entity Compiler...');
+  console.log('[2/4] Running Stage 2 Markdown AST & Plane A/B Entity Compiler...');
   const compiled = await parseDocsToPlanes(exported.files);
   const { stagingDir, summary } = await writeStagedPlanes(compiled);
 
@@ -84,7 +92,7 @@ async function main() {
     }
   }
 
-  console.log('\n[3/3] Running Stage 3 Cross-Link Hydration, Prose Hygiene & Q-305 Strict Audit...');
+  console.log('\n[3/4] Running Stage 3 Cross-Link Hydration, Prose Hygiene & Q-305 Strict Audit...');
   const stage3 = await resolveLinksAndAliases(compiled, stagingDir);
   const rep = stage3.report;
   console.log(
@@ -106,14 +114,25 @@ async function main() {
     runBastionStrictAudit(stagingDir);
   }
 
-  if (isPublish) {
-    console.log(
-      '\n[PUBLISH GATE] Stage 4 seed bundle & Firestore batch sync (stage4_publishCodex.mjs) are scheduled for Phases 4–5.'
-    );
+  if (!runStage4) {
+    console.log(`\n[DRY-RUN COMPLETE] Stage 1–3 compilation & Q-305 strict audit passed cleanly. Output: ${stagingDir}`);
     return;
   }
 
-  console.log(`\n[DRY-RUN COMPLETE] Stage 1–3 compilation & Q-305 strict audit passed cleanly. Output: ${stagingDir}`);
+  console.log('\n[4/4] Running Stage 4 v6 Seed Bundle & Idempotent Firestore Sync...');
+  const receipt = await publishSeedAndFirestore(stagingDir, {
+    seedOnly: isSeedOnly,
+    dryRunPublish: isDryRunPublish,
+    emulator: isEmulator,
+    allowProduction: isProduction,
+  });
+  console.log(
+    `      Seed: ${receipt.seedOutputPath} (${receipt.ruleChunkCount} chunks: ${receipt.publicChunkCount} public / ${receipt.architectChunkCount} architect, vocab=${receipt.vocabularySize})`
+  );
+  console.log(
+    `      Firestore (${receipt.target}): upserted=${receipt.upsertedCount}/${receipt.entityCount}, batches=${receipt.batchesCommitted}, protectedHomebrewSkipped=${receipt.protectedHomebrewSkipped}, softArchived=${receipt.softArchivedCount}`
+  );
+  console.log('[STAGE 4 COMPLETE] Wrote build/codex_staging/ingestion_receipt_v6_309.json');
 }
 
 main().catch((err) => {
