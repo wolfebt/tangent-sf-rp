@@ -124,6 +124,8 @@ test('Phase 5 — isLegacyPreV6OfficialDoc & syncPlaneBToFirestore protect user 
 
   assert.equal(isLegacyPreV6OfficialDoc(legacyV5Species.id, legacyV5Species), true);
   assert.equal(isLegacyPreV6OfficialDoc(legacyV5Invocation.id, legacyV5Invocation), true);
+  assert.equal(isLegacyPreV6OfficialDoc('template-alien', { name: 'Alien Faction Template' }), true);
+  assert.equal(isLegacyPreV6OfficialDoc('defensive-chitinous-shell-armor', { name: 'Armor (Chitinous Shell)' }), true);
   assert.equal(isLegacyPreV6OfficialDoc(userEntryInvocation.id, userEntryInvocation), false);
   assert.equal(isLegacyPreV6OfficialDoc(userEntryWorld.id, userEntryWorld), false);
 
