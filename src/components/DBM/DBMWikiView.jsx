@@ -50,6 +50,133 @@ export const stripDiscrepancyLedger = (text) => {
   return text.split(/^#{2,3}\s+(?:\*{0,2}(?:Part\s+(?:III|[0-9]+)|Stage\s+[0-9]+)\s*[—:-]\s*\*{0,2})?(?:Discrepancy|Errata)\s*&?\s*(?:Restoration|Errata|Matrix|Entries)?\s*(?:Ledger|Matrix|Entries)?/im)[0].trimEnd();
 };
 
+const MECHANICAL_AUTHORITY_HEADING_RE =
+  /^#{1,3}\s+\*{0,2}(?:(?:I{1,3}|[0-9]+)\.\s+)?(?:(?:Overview\s*(?:&|and)\s*Mechanical\s+Authority\s+Block)|(?:Core\s+System\s+Axioms\s*(?:&|and)\s*Mechanical\s+Authority\s+Block(?:\s*\([^)]*\))?)|(?:Mechanical\s+Authority\s*(?:&|and)\s*Canonical\s+Rules\s+Block)|(?:Canonical\s+Mechanical\s+Authority\b[^\n]*))\*{0,2}\s*:?\s*$/i;
+
+const AUTHORITY_HEADER_META_BULLET_RE =
+  /^\s*\*\s+\*\*(?:Queue ID|Compendium Path|Primary Authorities Integrated|Focus Statement|Document Classification|Subtitle|Compendium Volume|Pinned Cross-References|Compendium Classification|Compendium Root|Master Queue|Volume I|Upstream Archival|Primary Consolidated|Governing Cross-References|Module Scope)/i;
+
+const AUTHORITY_CANON_SUB_BULLET_RE =
+  /^\s*\*\s+\*\*Canonical Mechanical Authority\b/i;
+
+const AUTHORITY_BOILERPLATE_LEADIN_RE =
+  /^(?:Every\s+(?:term|rule|calculation|document|BASTION\s+adjudication|native\s+Google\s+Document|species\s+profile)\b|\*\*PINNED\s+MEMORY\s+REFERENCE:\*\*)/i;
+
+const AUTHORITY_BOLD_LAW_LINE_RE =
+  /^\s*\*\*(?:Core\s+Resolution|Character\s+Point|Symmetrical\s+60-SP|Universal\s+Straight|Dual-Track\s+Integrity|Personal\s+Hindrance|Advantage\s*&|Critical\s+Hit|Fumble|Vitality,|Economic\s+Unified|Feature\s+Pricing|Saving\s+Throws|Resonance\s+Essence|6-Layer|Mecha\s+Scale|Pre-Calculated|10:1\s+UDU|Persona\s+Scale|Base\s+5-CR|Pristine\s+Materials|Down-Tier|Strict\s+10:1|7-Action|Operator\s+Creation|Post-Creation|Core\s+2d10)/i;
+
+/**
+ * Returns true when the article is the canonical 1.00 INTRODUCTION hub,
+ * which is the sole compendium article permitted to display the Overview & Mechanical Authority Block.
+ */
+export const isIntroductionArticle = (article) => {
+  if (!article) return false;
+  const id = String(article.id || '').trim().toLowerCase();
+  const fileName = String(article.fileName || '').trim().toLowerCase();
+  const name = String(article.name || '').trim();
+  return (
+    id === 'doc-operator-1-00-introduction' ||
+    fileName === '1.00 introduction.md' ||
+    /^1\.00\s+introduction$/i.test(name)
+  );
+};
+
+/**
+ * Strips repeated Overview & Mechanical Authority blocks from all compendium articles
+ * except 1.00 INTRODUCTION, while preserving unique chapter metadata, nested subheadings,
+ * and chapter-specific narrative prose.
+ */
+export const stripMechanicalAuthorityBlock = (text, article = null) => {
+  if (!text) return '';
+  if (isIntroductionArticle(article)) {
+    return text;
+  }
+
+  const lines = text.split(/\r?\n/);
+  const out = [];
+  let i = 0;
+  let matchedAny = false;
+
+  while (i < lines.length) {
+    if (!MECHANICAL_AUTHORITY_HEADING_RE.test(lines[i])) {
+      out.push(lines[i]);
+      i++;
+      continue;
+    }
+
+    matchedAny = true;
+    let end = i + 1;
+    while (end < lines.length && !/^#{1,6}\s+/.test(lines[end])) {
+      end++;
+    }
+
+    const preserved = [];
+    let j = i + 1;
+    let inMetaBullet = false;
+
+    while (j < end) {
+      const line = lines[j];
+      const trimmed = line.trim();
+
+      if (!trimmed) {
+        if (preserved.length > 0 && preserved[preserved.length - 1] !== '') {
+          preserved.push('');
+        }
+        j++;
+        continue;
+      }
+
+      if (AUTHORITY_HEADER_META_BULLET_RE.test(line)) {
+        inMetaBullet = true;
+        preserved.push(line);
+        j++;
+        continue;
+      }
+
+      if (inMetaBullet && /^\s{2,}\*\s+/.test(line)) {
+        preserved.push(line);
+        j++;
+        continue;
+      }
+
+      if (AUTHORITY_CANON_SUB_BULLET_RE.test(line) || /^\s*[*+-]\s+/.test(line)) {
+        inMetaBullet = false;
+        j++;
+        continue;
+      }
+
+      inMetaBullet = false;
+      if (AUTHORITY_BOILERPLATE_LEADIN_RE.test(trimmed) || AUTHORITY_BOLD_LAW_LINE_RE.test(trimmed)) {
+        j++;
+        continue;
+      }
+
+      preserved.push(line);
+      j++;
+    }
+
+    while (preserved.length > 0 && preserved[preserved.length - 1] === '') {
+      preserved.pop();
+    }
+
+    if (preserved.length > 0) {
+      out.push(...preserved);
+      out.push('');
+    }
+    i = end;
+  }
+
+  if (!matchedAny) return text;
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd();
+};
+
+/**
+ * Formats a compendium article body for player/user view and search indexing by stripping
+ * internal discrepancy ledgers and non-introduction Mechanical Authority blocks.
+ */
+export const formatCompendiumArticleBody = (text, article = null) =>
+  stripMechanicalAuthorityBlock(stripDiscrepancyLedger(text), article);
+
 const LEGACY_DRIVE_TITLE_ALIASES = Object.freeze({
   '1.05 origin guidelines': 'doc-operator-1-05-origins',
   '1.05 origins': 'doc-operator-1-05-origins',
@@ -923,7 +1050,7 @@ export const DBMWikiView = ({
     return sortedCurrentTabArticles.filter(item => {
       const nameMatch = (item.name || '').toLowerCase().includes(q);
       const fileMatch = (item.fileName || '').toLowerCase().includes(q);
-      const descMatch = stripDiscrepancyLedger(item.description || item.body || '').toLowerCase().includes(q);
+      const descMatch = formatCompendiumArticleBody(item.description || item.body || '', item).toLowerCase().includes(q);
       const typeMatch = (item.entry_type || '').toLowerCase().includes(q);
       const noteMatch = (item.note || '').toLowerCase().includes(q);
       const tagMatch = Array.isArray(item.tags)
@@ -941,7 +1068,7 @@ export const DBMWikiView = ({
     return otherArticles.filter(item => {
       const nameMatch = (item.name || '').toLowerCase().includes(q);
       const fileMatch = (item.fileName || '').toLowerCase().includes(q);
-      const descMatch = stripDiscrepancyLedger(item.description || item.body || '').toLowerCase().includes(q);
+      const descMatch = formatCompendiumArticleBody(item.description || item.body || '', item).toLowerCase().includes(q);
       const typeMatch = (item.entry_type || '').toLowerCase().includes(q);
       return nameMatch || fileMatch || descMatch || typeMatch;
     });
@@ -1293,10 +1420,10 @@ export const DBMWikiView = ({
   const [isChapterIndexOpen, setIsChapterIndexOpen] = useState(false);
 
   // Pre-process inter-wiki links [[Article Name]] and [[Display Label|Target]]
-  // and strip developer-facing Discrepancy & Restoration Ledger from player/user view
-  const preProcessWikiText = (text) => {
+  // and strip developer-facing Discrepancy & Restoration Ledger and non-introduction Mechanical Authority blocks
+  const preProcessWikiText = (text, article = activeArticle) => {
     if (!text) return '';
-    const userViewText = stripDiscrepancyLedger(text);
+    const userViewText = formatCompendiumArticleBody(text, article);
     return userViewText
       .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, (_, label, target) => `[${label.trim()}](wiki:${target.trim()})`)
       .replace(/\[\[([^\]]+)\]\]/g, (_, target) => `[${target.trim()}](wiki:${target.trim()})`);
@@ -1479,7 +1606,7 @@ export const DBMWikiView = ({
     strong: ({node, ...props}) => <strong className="font-bold text-white" {...props} />
   };
 
-  const articleBodyText = activeArticle ? stripDiscrepancyLedger(activeArticle.description || activeArticle.body || '') : '';
+  const articleBodyText = activeArticle ? formatCompendiumArticleBody(activeArticle.description || activeArticle.body || '', activeArticle) : '';
 
   const handleScrollToTop = useCallback(() => {
     AudioService?.playTerminalBeep?.(1250, 0.015);
