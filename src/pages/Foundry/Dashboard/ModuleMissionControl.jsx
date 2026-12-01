@@ -383,7 +383,7 @@ export default function ModuleMissionControl({
               ...el,
               id: elemId,
               title: el.name || el.title,
-              content: el.description || ''
+              content: el.content || el.description || ''
             });
             ingestedCount++;
             types.add(el.type);

@@ -23,6 +23,7 @@
     "build:data": "node scripts/buildAllBundles.mjs",
     "sync:staging": "node scripts/ingestStagedMarkdown.mjs",
     "sync:cross-vault": "node scripts/syncRulebooksToOmnicortexEntities.mjs",
+    "sync:element-framework": "node scripts/generateElementIngestionFrameworkDoc.mjs",
     "audit:markdown": "node scripts/auditMarkdownCompleteness.mjs",
     "test:data": "node scripts/validateDataIntegrity.mjs",
     "test:engine": "node --test \"tests/engine/*.test.mjs\" \"src/engines/__tests__/*.test.js\" \"src/services/*.test.mjs\" \"src/schemas/*.test.mjs\" \"src/components/VTT/tree/*.test.mjs\" \"src/components/Codex/GuidedStudio/*.test.mjs\"",

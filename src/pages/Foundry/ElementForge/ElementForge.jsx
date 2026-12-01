@@ -18,9 +18,10 @@ import EditElementModal from './EditElementModal';
 import { ArtistHubModal } from '../../../components/StoryFoundry/ArtistHubModal';
 import { AimeGuidanceFlyout } from '../../../components/StoryFoundry/AimeGuidanceFlyout';
 import { AudioService } from '../../../services/audioService';
-import { Sparkles, Palette, BookOpen, Plus, Search, Wand2, X, Upload, Download, Database, RefreshCw, ChevronDown, LayoutGrid, List } from 'lucide-react';
+import { Sparkles, Palette, BookOpen, Plus, Search, Wand2, X, Upload, Download, Database, RefreshCw, ChevronDown, LayoutGrid, List, FileCode2 } from 'lucide-react';
 import { ElementCardActions } from './components/ElementCardActions';
 import { DbmBulkPinModal } from './components/DbmBulkPinModal';
+import { IngestionFrameworkModal } from './components/IngestionFrameworkModal';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 import { showToast } from '../../../context/ToastContext';
 import DOMPurify from 'dompurify';
@@ -89,6 +90,7 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
     }
   };
   const [isAimeFlyoutOpen, setIsAimeFlyoutOpen] = useState(false);
+  const [isIngestionGuideOpen, setIsIngestionGuideOpen] = useState(false);
   const [isDraggingOver, setIsDraggingOver] = useState(false);
   const [isActionsMenuOpen, setIsActionsMenuOpen] = useState(false);
   const actionsMenuRef = useRef(null);
@@ -923,6 +925,24 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
 
                     <button
                       type="button"
+                      onClick={() => {
+                        setIsActionsMenuOpen(false);
+                        setIsIngestionGuideOpen(true);
+                      }}
+                      className="w-full text-left px-3.5 py-1.5 hover:bg-slate-850 text-slate-200 hover:text-cyan-300 flex items-center justify-between gap-2 transition-colors cursor-pointer group"
+                      title="View complete 17-type ingestion format, field purposes, and downloadable templates"
+                    >
+                      <div className="flex items-center gap-2">
+                        <FileCode2 size={13} className="text-cyan-400 group-hover:scale-110 transition-transform" />
+                        <span className="font-bold text-slate-200 group-hover:text-cyan-300">Ingestion Format &amp; Templates</span>
+                      </div>
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">
+                        17 Types
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
                       disabled={filteredElements.length === 0}
                       onClick={() => {
                         setIsActionsMenuOpen(false);
@@ -1500,6 +1520,15 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
         isStoryReadOnly={isStoryReadOnly}
         onImportSelected={handleImportSelectedDbm}
       />
+
+      {/* Ingestion Framework & Template Modal */}
+      {isIngestionGuideOpen && (
+        <IngestionFrameworkModal
+          isOpen={isIngestionGuideOpen}
+          onClose={() => setIsIngestionGuideOpen(false)}
+          initialType={activeType}
+        />
+      )}
 
       {/* Edit Modal (Dual-Mode Guided + Sheet Studio) */}
       {isEditModalOpen && (

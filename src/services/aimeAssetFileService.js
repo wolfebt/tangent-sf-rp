@@ -33,7 +33,12 @@ export const EXTENSION_TO_TYPE_MAP = {
   '.metaphysics': 'Metaphysics',
   '.scene': 'Scene',
   '.faction': 'Faction',
+  '.storyarc': 'Story Arc',
+  '.adventure': 'Adventure',
   '.encounter': 'Encounter',
+  '.clue': 'Clue',
+  '.handout': 'Handout',
+  '.map': 'Map',
   '.item': 'Item',
   '.universe': 'Universe',
   '.custom': 'Custom'

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Layers, Map, Sparkles, Cpu, BookOpen, ExternalLink } from 'lucide-react';
 import { AudioService } from '../../services/audioService';
+import { ELEMENT_TYPES } from '../../pages/Foundry/ElementForge/elementSchemas';
 
 const SECTIONS = [
   { id: 'overview', label: '📋 Overview & Workflow' },
@@ -138,14 +139,23 @@ const CONTENT = {
   'element-forge': (
     <div className="space-y-4 text-slate-300 text-sm leading-relaxed">
       <p>
-        The <strong className="text-cyan-300 font-mono">Element Forge</strong> is a schema-driven story element architect:
+        The <strong className="text-cyan-300 font-mono">Element Forge</strong> is a schema-driven story element architect supporting all <strong className="text-amber-300 font-mono">{ELEMENT_TYPES.length} canonical element types</strong> with bidirectional OmniCortex, Persona Folio, and VTT integration:
       </p>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-center">
-        {['Character', 'Location', 'Faction', 'Event', 'Item', 'Lore', 'Session', 'Custom'].map(t => (
+        {ELEMENT_TYPES.map(t => (
           <div key={t} className="bg-slate-800/50 border border-slate-700/50 rounded-lg p-2 font-mono font-bold text-slate-200">
             {t}
           </div>
         ))}
+      </div>
+      <div className="bg-slate-800/40 border border-cyan-500/30 rounded-xl p-3.5 text-xs space-y-1.5">
+        <div className="font-bold text-cyan-300 font-mono uppercase">Markdown &amp; Portable AIME JSON Ingestion</div>
+        <p className="text-slate-300">
+          Drag and drop <code className="text-amber-300 font-mono">.md</code> dossiers (adhering to <code className="text-cyan-300 font-mono">ELEMENTS.md</code> / <code className="text-cyan-300 font-mono">ADE_ELEMENT_INGESTION_FRAMEWORK.md</code>), typed portable files (<code className="text-amber-300 font-mono">.persona</code>, <code className="text-amber-300 font-mono">.property</code>, <code className="text-amber-300 font-mono">.scene</code>, etc.), or <code className="text-amber-300 font-mono">.aime</code> multi-asset bundles directly onto Element Forge.
+        </p>
+        <p className="text-slate-400">
+          Open <strong className="text-slate-200">Actions &rarr; Ingestion Format &amp; Templates</strong> inside Element Forge to inspect every field&apos;s purpose, formatting rules, and downloadable templates for all 17 types.
+        </p>
       </div>
     </div>
   ),

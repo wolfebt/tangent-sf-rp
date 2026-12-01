@@ -7,25 +7,48 @@
 
 import { ELEMENT_SCHEMAS, ELEMENT_TYPES, normalizeElementType } from '../pages/Foundry/ElementForge/elementSchemas.js';
 
-// Canonical type mappings from header or key signatures
+// Canonical type mappings: check explicit "<Type> Development Fields" headers first, then field-signature heuristics
+const HEADER_TYPE_DETECTION_PATTERNS = [
+  { type: 'Story Arc', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Story Arc Development Fields\*{0,2}/i },
+  { type: 'Adventure', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Adventure Development Fields\*{0,2}/i },
+  { type: 'Encounter', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Encounter Development Fields\*{0,2}/i },
+  { type: 'Map', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Map Development Fields\*{0,2}/i },
+  { type: 'Clue', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Clue Development Fields\*{0,2}/i },
+  { type: 'Handout', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Handout Development Fields\*{0,2}/i },
+  { type: 'Faction', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Faction Development Fields\*{0,2}/i },
+  { type: 'Persona', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Persona Development Fields\*{0,2}/i },
+  { type: 'Metaphysics', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Metaphysics Development Fields\*{0,2}/i },
+  { type: 'Philosophy', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Philosophy Development Fields\*{0,2}/i },
+  { type: 'Scene', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Scene Development Fields\*{0,2}/i },
+  { type: 'Setting', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Setting Development Fields\*{0,2}/i },
+  { type: 'Species', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Species Development Fields\*{0,2}/i },
+  { type: 'Property', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Property Development Fields\*{0,2}/i },
+  { type: 'Technology', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Technology Development Fields\*{0,2}/i },
+  { type: 'Universe', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Universe Development Fields\*{0,2}/i },
+  { type: 'World', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}World Development Fields\*{0,2}/i },
+  { type: 'Custom', regex: /(?:^|\n)\s*#{1,3}\s*\*{0,2}Custom Development Fields\*{0,2}/i }
+];
+
 const TYPE_DETECTION_PATTERNS = [
+  ...HEADER_TYPE_DETECTION_PATTERNS,
   { type: 'Faction', regex: /Faction Development Fields|Faction Name/i },
   { type: 'Persona', regex: /Persona Development Fields|Character Portrait|Role in Story|Character Archetype/i },
   { type: 'Metaphysics', regex: /Metaphysics Development Fields|Metaphysics Subcategory|Invocation \/ Discipline \/ Power Name|Governing Meta Skill/i },
-  { type: 'Philosophy', regex: /Philosophy Development Fields|Core Tenet & Guiding Question|Guiding Question/i },
-  { type: 'Scene', regex: /Scene Development Fields|Scene Title \/ Working Name|Opening Beat & Inciting Event/i },
+  { type: 'Philosophy', regex: /Philosophy Development Fields|Belief System \/ Philosophy Name|Core Tenet & Guiding Question|Guiding Question/i },
+  { type: 'Scene', regex: /Scene Development Fields|Scene Title \/ Working Name|Scene Name \/ Slugline|Opening Beat & Inciting Event/i },
   { type: 'Setting', regex: /Setting Development Fields|Setting Name|Primary Conflict \/ Tension/i },
   { type: 'Species', regex: /Species Development Fields|Species Name|Homeworld \/ Plane of Origin|Sentience Level/i },
-  { type: 'Property', regex: /Property Development Fields|Property Subcategory/i },
+  { type: 'Property', regex: /Property Development Fields|Property Subcategory|Property \/ Asset Designation/i },
   { type: 'Technology', regex: /Technology Development Fields|Technology Name|Core Function & Readiness/i },
-  { type: 'Universe', regex: /Universe Development Fields|Universe Name \/ Designation|Ontological Premise/i },
+  { type: 'Universe', regex: /Universe Development Fields|Universe Name \/ Designation|Universe Designation & Pitch|Ontological Premise/i },
   { type: 'World', regex: /World Development Fields|World Name|Core Premise \/ High Concept/i },
-  { type: 'Encounter', regex: /Encounter Type|Setup|Resolution|Mechanics/i },
+  { type: 'Map', regex: /Grid Dimensions \(Width × Height\)|Tactical Scale & Snap|Terrain Biomes & Elevation/i },
+  { type: 'Adventure', regex: /Adventure Module|\*\*Hook:\*\*|\*\*Stakes:\*\*/i },
+  { type: 'Story Arc', regex: /Story Arc|Key Antagonist|Arc Escalation CR/i },
+  { type: 'Encounter', regex: /Encounter Type|Encounter CR|Reinforcement \/ Hazard Clock/i },
   { type: 'Item', regex: /Item Category|Rarity|Attunement/i },
-  { type: 'Adventure', regex: /Adventure Module|Hook|Stakes/i },
-  { type: 'Story Arc', regex: /Story Arc|Key Antagonist/i },
-  { type: 'Clue', regex: /Clue|Information Revealed/i },
-  { type: 'Handout', regex: /Handout/i },
+  { type: 'Clue', regex: /\*\*Clue|\*\*Information Revealed:\*\*|Analysis Skill Required/i },
+  { type: 'Handout', regex: /\*\*Handout Format:\*\*|In-Universe Document Transcript|Decryption \/ Forensics Skill/i },
   { type: 'Custom', regex: /Custom Development Fields|Custom Element|Custom Codex|User Defined Info|Codex Entry/i }
 ];
 
@@ -33,9 +56,11 @@ const TYPE_DETECTION_PATTERNS = [
 const NAME_KEYS = [
   'faction name', 'name', 'character name', 'full name',
   'setting name', 'world name', 'species name', 'technology name',
-  'philosophy name', 'invocation / discipline / power name', 'invocation name', 'discipline name',
-  'universe name / designation', 'universe name',
-  'scene title / working name', 'scene title', 'title', 'element name'
+  'property / asset designation', 'element name / title',
+  'philosophy name', 'belief system / philosophy name',
+  'invocation / discipline / power name', 'invocation name', 'discipline name',
+  'universe name / designation', 'universe designation & pitch', 'universe name',
+  'scene title / working name', 'scene name / slugline', 'scene title', 'title', 'element name'
 ];
 
 /**
@@ -140,6 +165,21 @@ export function parseElementMarkdown(markdownContent, fileName = '') {
   let extractedName = metadata.name || metadata.title || '';
   let extractedSummary = '';
 
+  const normalizedTypeForSchema =
+    detectedType === 'Technology' ? 'Property' : normalizeElementType(detectedType);
+  const targetSchema =
+    ELEMENT_SCHEMAS[detectedType] || ELEMENT_SCHEMAS[normalizedTypeForSchema] || [];
+  const schemaLabelToKey = new Map();
+  for (const fieldDef of targetSchema) {
+    if (fieldDef.label) {
+      schemaLabelToKey.set(fieldDef.label.trim().toLowerCase(), fieldDef.key);
+      schemaLabelToKey.set(normalizeFieldKey(fieldDef.label), fieldDef.key);
+    }
+    if (fieldDef.key) {
+      schemaLabelToKey.set(fieldDef.key.toLowerCase(), fieldDef.key);
+    }
+  }
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
     if (!line) continue;
@@ -156,15 +196,21 @@ export function parseElementMarkdown(markdownContent, fileName = '') {
     const bulletMatch = line.match(/^[\*\-]\s+\*\*([^*:]+?):?\*\*:?\s*(.*)$/);
     if (bulletMatch) {
       const label = bulletMatch[1].trim();
-      let value = bulletMatch[2].trim();
+      const valueParts = bulletMatch[2].trim() ? [bulletMatch[2].trim()] : [];
 
-      // If value is empty or continuation on next line
-      const nextTrimmed = i + 1 < lines.length ? lines[i + 1].trim() : '';
-      if (!value && nextTrimmed && !nextTrimmed.startsWith('*') && !nextTrimmed.startsWith('#') && !nextTrimmed.startsWith('-')) {
-        value = nextTrimmed;
+      // Consume multi-line continuations until blank line, heading, rule, or next bullet key-value
+      while (i + 1 < lines.length) {
+        const nextTrimmed = lines[i + 1].trim();
+        if (!nextTrimmed) break;
+        if (/^#{1,6}\s+/.test(nextTrimmed)) break;
+        if (/^---+$/.test(nextTrimmed)) break;
+        if (/^[\*\-]\s+\*\*[^*:]+?:?\*\*:?/.test(nextTrimmed)) break;
+        if (valueParts.length === 0 && (nextTrimmed.startsWith('*') || nextTrimmed.startsWith('-'))) break;
+        valueParts.push(nextTrimmed);
         i++;
       }
 
+      const value = valueParts.join('\n');
       const cleanVal = cleanFieldValue(value);
       const lowerLabel = label.toLowerCase();
       const camelKey = normalizeFieldKey(label);
@@ -175,12 +221,23 @@ export function parseElementMarkdown(markdownContent, fileName = '') {
       }
 
       // Check if this is the core identity/summary
-      if (!extractedSummary && (lowerLabel.includes('core identity') || lowerLabel.includes('one-sentence summary') || lowerLabel.includes('high concept'))) {
+      if (
+        !extractedSummary &&
+        (lowerLabel.includes('core identity') ||
+          lowerLabel.includes('one-sentence summary') ||
+          lowerLabel.includes('one-line pitch') ||
+          lowerLabel.includes('high concept'))
+      ) {
         extractedSummary = cleanVal;
       }
 
-      // Store in fields
+      // Store in fields by normalized camelCase key and exact canonical schema key
       extractedFields[camelKey] = cleanVal;
+      const schemaKey = schemaLabelToKey.get(lowerLabel) || schemaLabelToKey.get(camelKey);
+      if (schemaKey && (cleanVal !== '' || extractedFields[schemaKey] === undefined)) {
+        extractedFields[schemaKey] = cleanVal;
+      }
+
       // Also map standard schema aliases
       mapSchemaAliases(detectedType, lowerLabel, cleanVal, extractedFields);
     }
@@ -226,15 +283,19 @@ export function parseElementMarkdown(markdownContent, fileName = '') {
   const assetHub = parseJsonMeta(metadata.assetHubJson, []);
   const customFields = parseJsonMeta(metadata.customFieldsJson, []);
 
+  const resolvedPropertySubcategory = metadata.propertySubcategory || extractedFields.propertySubcategory;
+  const resolvedMetaphysicsSubcategory = metadata.metaphysicsSubcategory || extractedFields.metaphysicsSubcategory;
+  const resolvedPersonaSubcategory = metadata.personaSubcategory || extractedFields.personaSubcategory;
+
   const element = {
     id: metadata.id || `elem_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
     name: extractedName || `Untitled ${canonicalType}`,
     title: extractedName || metadata.title || `Untitled ${canonicalType}`,
     type: canonicalType,
     ...(metadata.imageUrl ? { imageUrl: metadata.imageUrl } : {}),
-    ...(metadata.propertySubcategory ? { propertySubcategory: metadata.propertySubcategory } : {}),
-    ...(metadata.metaphysicsSubcategory ? { metaphysicsSubcategory: metadata.metaphysicsSubcategory } : {}),
-    ...(metadata.personaSubcategory ? { personaSubcategory: metadata.personaSubcategory } : {}),
+    ...(resolvedPropertySubcategory ? { propertySubcategory: resolvedPropertySubcategory } : {}),
+    ...(resolvedMetaphysicsSubcategory ? { metaphysicsSubcategory: resolvedMetaphysicsSubcategory } : {}),
+    ...(resolvedPersonaSubcategory ? { personaSubcategory: resolvedPersonaSubcategory } : {}),
     description: resolvedDescription,
     content: extractedContent || resolvedDescription || '',
     fields: extractedFields,
@@ -389,14 +450,19 @@ function mapSchemaAliases(type, lowerLabel, val, fields) {
       fields.meta_skill = val;
     }
     if (lowerLabel.includes('discipline') || lowerLabel.includes('sphere')) fields.discipline = val;
-    if (lowerLabel.includes('difficulty') || lowerLabel.includes('design dc')) fields.design_dc = val;
-    if (lowerLabel.includes('cast time') || lowerLabel.includes('activation')) fields.cast_time = val;
+    if (lowerLabel.includes('difficulty') || lowerLabel.includes('design dc') || lowerLabel.includes('design / invocation cr')) fields.design_dc = val;
+    if (lowerLabel.includes('cast time') || lowerLabel.includes('activation') || lowerLabel.includes('action tier')) fields.cast_time = val;
     if (lowerLabel.includes('range') || lowerLabel.includes('area')) fields.range_area = val;
-    if (lowerLabel.includes('cost') || lowerLabel.includes('focus') || lowerLabel.includes('strain') || lowerLabel.includes('backlash')) {
+    if (
+      lowerLabel.includes('backlash') ||
+      lowerLabel.includes('resource cost') ||
+      lowerLabel.includes('focus') ||
+      (lowerLabel.includes('strain') && !lowerLabel.includes('action tier'))
+    ) {
       fields.costs = val;
       fields.strainBacklash = val;
     }
-    if (lowerLabel.includes('mechanic') || lowerLabel.includes('effect')) fields.mechanic = val;
+    if (lowerLabel.includes('mechanic') || lowerLabel.includes('canonical rules')) fields.mechanic = val;
   }
 
   if (type === 'Technology') {
@@ -458,10 +524,15 @@ function mapSchemaAliases(type, lowerLabel, val, fields) {
     if (lowerLabel.includes('category') || lowerLabel.includes('domain')) fields.category = val;
     if (lowerLabel.includes('summary') || lowerLabel.includes('pitch')) fields.summary = val;
     if (lowerLabel.includes('description') || lowerLabel.includes('details')) fields.description = val;
-    if (lowerLabel.includes('tags') || lowerLabel.includes('keywords')) fields.tags = val;
+    if (
+      lowerLabel.includes('tags') ||
+      (lowerLabel.includes('keywords') && !lowerLabel.includes('guidance') && !lowerLabel.includes('negative'))
+    ) {
+      fields.tags = val;
+    }
   }
 
-  // Shared Dynamic Lorebook & Trigger keys across all types
+  // Shared Dynamic Lorebook, Trigger & Guidance Directive keys across all types
   if (lowerLabel.includes('primary trigger')) fields.primaryTriggers = val;
   if (lowerLabel.includes('secondary trigger')) fields.secondaryTriggers = val;
   if (lowerLabel.includes('trigger logic')) fields.triggerLogic = val;
@@ -471,6 +542,8 @@ function mapSchemaAliases(type, lowerLabel, val, fields) {
   if (lowerLabel.includes('token budget')) fields.loreBudgetTokens = val ? Number(val) || val : val;
   if (lowerLabel.includes('flag requirement') || lowerLabel.includes('require condition')) fields.loreRequireCondition = val;
   if (lowerLabel.includes('flag suppression') || lowerLabel.includes('suppress condition')) fields.loreSuppressCondition = val;
+  if (lowerLabel.includes('guidance keywords') || lowerLabel.includes('positive directives')) fields.keywords = val;
+  if (lowerLabel.includes('negative keywords') || lowerLabel.includes('railguards')) fields.negative_keywords = val;
 }
 
 /**
@@ -532,7 +605,7 @@ export function exportElementToMarkdown(element) {
   }
 
   // 3. Render Fields grouped by Schema Tabs or Default Sections
-  const schema = ELEMENT_SCHEMAS[type] || [];
+  const schema = ELEMENT_SCHEMAS[type] || ELEMENT_SCHEMAS[normalizeElementType(type)] || [];
   const renderedKeys = new Set();
   if (schema.length > 0) {
     const tabs = [...new Set(schema.map(f => f.tab))];
@@ -597,7 +670,8 @@ export function validateElementAgainstSchema(element) {
     return { valid: false, completenessScore: 0, missingRequired: ['type'], fieldCount: 0 };
   }
 
-  const schema = ELEMENT_SCHEMAS[element.type] || [];
+  const normalizedType = element.type === 'Technology' ? 'Property' : normalizeElementType(element.type);
+  const schema = ELEMENT_SCHEMAS[element.type] || ELEMENT_SCHEMAS[normalizedType] || [];
   if (schema.length === 0) {
     return { valid: true, completenessScore: 100, missingRequired: [], fieldCount: Object.keys(element.fields || {}).length };
   }
