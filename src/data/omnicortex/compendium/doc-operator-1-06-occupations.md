@@ -3,11 +3,12 @@ id: "doc-operator-1-06-occupations"
 name: "1.06 OCCUPATIONS"
 fileName: "1.06 OCCUPATIONS.md"
 relPath: "operator/1.06 OCCUPATIONS.md"
+driveDocId: "1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4"
 isMasterDoc: true
 masterDocId: "doc-operator-1-06-occupations"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 171
+order: 172
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-4-00-metaphysics"
 name: "4.00 METAPHYSICS"
 fileName: "4.00 METAPHYSICS.md"
 relPath: "operator/4.00 METAPHYSICS.md"
+driveDocId: "1O6xCWxVOQKsvJMwpFPY6v_e7R7vGEFX4TJJaPu1mCMY"
 isMasterDoc: true
 masterDocId: "doc-operator-4-00-metaphysics"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 241
+order: 242
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

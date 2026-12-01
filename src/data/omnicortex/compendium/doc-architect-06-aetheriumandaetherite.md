@@ -3,11 +3,12 @@ id: "doc-architect-06-aetheriumandaetherite"
 name: "Aetherium & Aetherite"
 fileName: "06.AetheriumAndAetherite.md"
 relPath: "architect/technology/core/06.AetheriumAndAetherite.md"
+driveDocId: "1lOBcTRMX_juF9AZLIsj9xHv8h8CDf5sMwxWXDjJJpJ8"
 isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 29
+order: 34
 perspective: "architect"
 entry_type: "Tech Matrix (core)"
 tl: 3

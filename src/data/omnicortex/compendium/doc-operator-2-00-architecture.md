@@ -3,11 +3,12 @@ id: "doc-operator-2-00-architecture"
 name: "2.00 Architecture"
 fileName: "2.00.Architecture.md"
 relPath: "operator/economatrix/2.00.Architecture.md"
+driveDocId: "1XfAnQVNyGR1icDV6l-1esY40pOmPcav1YEoAOV3s4Qg"
 isMasterDoc: false
 masterDocId: "doc-operator-2-00-economatrix"
 category: "operator_rule"
 parent: "doc-operator-2-00-economatrix"
-order: 226
+order: 227
 perspective: "operator"
 entry_type: "Economatrix Catalog"
 tl: 3

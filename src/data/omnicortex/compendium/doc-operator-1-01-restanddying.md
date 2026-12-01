@@ -3,11 +3,12 @@ id: "doc-operator-1-01-restanddying"
 name: "1.01 Rest & Dying"
 fileName: "1.01.RestAndDying.md"
 relPath: "operator/character_creation/1.01.RestAndDying.md"
+driveDocId: "1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA"
 isMasterDoc: false
 masterDocId: "doc-operator-1-01-character-creation"
 category: "operator_rule"
 parent: "doc-operator-1-01-character-creation"
-order: 12
+order: 13
 perspective: "operator"
 entry_type: "Character Creation Rule"
 tl: 3

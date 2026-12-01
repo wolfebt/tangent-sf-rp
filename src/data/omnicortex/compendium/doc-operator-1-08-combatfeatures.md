@@ -3,11 +3,12 @@ id: "doc-operator-1-08-combatfeatures"
 name: "1.08 Combat Features"
 fileName: "1.08.CombatFeatures.md"
 relPath: "operator/features/1.08.CombatFeatures.md"
+driveDocId: "1EVVITcnpyDTn-zFQ3ZSxIRLyBvWfu7vHrIxf6dMtrMw"
 isMasterDoc: false
 masterDocId: "doc-operator-1-08-features"
 category: "operator_rule"
 parent: "doc-operator-1-08-features"
-order: 210
+order: 211
 perspective: "operator"
 entry_type: "Feature Catalog"
 tl: 3

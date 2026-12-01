@@ -3,11 +3,12 @@ id: "doc-operator-1-04-auluranclans"
 name: "1.04 Auluran Clans"
 fileName: "1.04.AuluranClans.md"
 relPath: "operator/factions/1.04.AuluranClans.md"
+driveDocId: "1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 124
+order: 125
 perspective: "operator"
 entry_type: "Primary Faction"
 tl: 3

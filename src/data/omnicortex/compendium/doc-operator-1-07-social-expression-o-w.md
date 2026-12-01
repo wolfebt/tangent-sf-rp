@@ -3,11 +3,12 @@ id: "doc-operator-1-07-social-expression-o-w"
 name: "1.07 Social: Expression — Expression O – W"
 fileName: "1.07.Social.Expression.O_W.md"
 relPath: "operator/skills/1.07.Social.Expression.O_W.md"
+driveDocId: "1Nznt3VJWobUwNGl3rUIRiM0iztM66_-XootmbA0kfzQ"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-social-expression"
-order: 195
+order: 196
 perspective: "operator"
 entry_type: "Skill Category"
 tl: 3

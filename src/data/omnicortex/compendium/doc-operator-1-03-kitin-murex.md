@@ -3,11 +3,12 @@ id: "doc-operator-1-03-kitin-murex"
 name: "1.03 Kitin: Murex (Foundation Expression)"
 fileName: "1.03.Kitin.Murex.md"
 relPath: "operator/species/kitin/1.03.Kitin.Murex.md"
+driveDocId: "1eJebBVlpreOCYCcCn6mEwvpakz0Oys-lCfM9OojOIHU"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-kitin"
-order: 75
+order: 76
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

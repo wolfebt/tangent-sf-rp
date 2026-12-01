@@ -3,11 +3,12 @@ id: "doc-operator-1-04-mekancollective"
 name: "1.04 The Mekan Collective"
 fileName: "1.04.MekanCollective.md"
 relPath: "operator/factions/1.04.MekanCollective.md"
+driveDocId: "1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 123
+order: 124
 perspective: "operator"
 entry_type: "Primary Faction"
 tl: 3

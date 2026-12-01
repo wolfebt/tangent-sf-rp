@@ -3,11 +3,12 @@ id: "doc-operator-1-03-aeld-vajar"
 name: "1.03 Aeld: Vajar (Wilder)"
 fileName: "1.03.Aeld.Vajar (Wilder).md"
 relPath: "operator/species/aeld/1.03.Aeld.Vajar (Wilder).md"
+driveDocId: "1EFcb12He3gXAawGZdGhFeKMjuWASNuoN2lRhDOpoak0"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-aeld"
-order: 27
+order: 28
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

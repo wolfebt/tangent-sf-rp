@@ -3,11 +3,12 @@ id: "doc-operator-1-03-asi-fey"
 name: "1.03 Asi: Fey (Base)"
 fileName: "1.03.Asi.Fey.md"
 relPath: "operator/species/asi/1.03.Asi.Fey.md"
+driveDocId: "1QQ8VF9qshI87dcIy-l7rYGrTsHTTlt50cd-hJnXPWBA"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-asi"
-order: 29
+order: 30
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

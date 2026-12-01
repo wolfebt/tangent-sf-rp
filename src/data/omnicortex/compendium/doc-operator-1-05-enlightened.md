@@ -3,11 +3,12 @@ id: "doc-operator-1-05-enlightened"
 name: "1.05 Enlightened"
 fileName: "1.05.Enlightened.md"
 relPath: "operator/origins/1.05.Enlightened.md"
+driveDocId: "1rnIDic4jWECUW5ffeUGOZX0VRwGMHEWf-4pxlUD6Csg"
 isMasterDoc: false
 masterDocId: "doc-operator-1-05-origins"
 category: "operator_rule"
 parent: "doc-operator-1-05-origins"
-order: 163
+order: 164
 perspective: "operator"
 entry_type: "Origin Profile"
 tl: 3

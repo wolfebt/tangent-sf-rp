@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-gene"
 name: "1.03 Humans: Gen-E (Base Engineered) (Engineered Human Base Heritage)"
 fileName: "1.03.Humans.GenE (Engineered Human Base Heritage).md"
 relPath: "operator/species/human/1.03.Humans.GenE (Engineered Human Base Heritage).md"
+driveDocId: "1SfuXK4_d48Ll6AM_FzFDMuK3cs91rdaao_C6CjFgq5Y"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 55
+order: 56
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-architect-99-tech-augmentations-metaphysical"
 name: "Tech (Augmentations): Metaphysical"
 fileName: "99.Tech.Augmentations.Metaphysical.md"
 relPath: "architect/technology/augmentations/99.Tech.Augmentations.Metaphysical.md"
+driveDocId: "1HlV-2rgWMpuE1koLFTNXCOSBgN6bo9NdCaHSLmlJngg"
 isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 39
+order: 44
 perspective: "architect"
 entry_type: "Tech Matrix (augmentations)"
 tl: 3

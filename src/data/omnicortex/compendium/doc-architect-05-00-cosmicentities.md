@@ -3,11 +3,12 @@ id: "doc-architect-05-00-cosmicentities"
 name: "COSMIC ENTITIES"
 fileName: "05.00.CosmicEntities.md"
 relPath: "architect/05.00.CosmicEntities.md"
+driveDocId: "1Ij1mqu7qXJ0r6JeIfso3pYq8IUclfe_hLjf2SDL4_N0"
 isMasterDoc: true
 masterDocId: "doc-architect-05-00-cosmicentities"
 category: "architect_matrix"
 parent: "5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)"
-order: 5
+order: 10
 perspective: "architect"
 entry_type: "Architect Matrix"
 tl: 3

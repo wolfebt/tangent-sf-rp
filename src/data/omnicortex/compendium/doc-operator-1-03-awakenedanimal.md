@@ -3,11 +3,12 @@ id: "doc-operator-1-03-awakenedanimal"
 name: "1.03 Awakened Animal"
 fileName: "1.03.AwakenedAnimal.md"
 relPath: "operator/species/xeno/1.03.AwakenedAnimal.md"
+driveDocId: "12mJYAKEst4Zv7d7B-Otq46ipgGVw1reeIigPFPfpiE8"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 42
+order: 43
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-03-synthetics-biomechanical"
 name: "1.03 Synthetics: Biomechanical"
 fileName: "1.03.Synthetics.Biomechanical.md"
 relPath: "operator/species/synthetic/1.03.Synthetics.Biomechanical.md"
+driveDocId: "1K3o6qMbvtrgIJbaeE9cMRjwjyiT6qOaG6OKFb_i4kt0"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-synthetics"
-order: 102
+order: 103
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

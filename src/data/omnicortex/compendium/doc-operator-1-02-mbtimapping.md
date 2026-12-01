@@ -3,11 +3,12 @@ id: "doc-operator-1-02-mbtimapping"
 name: "1.02 MBTIMapping"
 fileName: "1.02.MBTIMapping.md"
 relPath: "operator/archetypes/1.02.MBTIMapping.md"
+driveDocId: "1IK6i2gpncpzMIBTrxHSSMYG9cyjKNfos_0C-7l7YB40"
 isMasterDoc: false
 masterDocId: "doc-operator-1-02-archetypes"
 category: "operator_rule"
 parent: "doc-operator-1-02-archetypes"
-order: 20
+order: 21
 perspective: "operator"
 entry_type: "Operator Archetype"
 tl: 3

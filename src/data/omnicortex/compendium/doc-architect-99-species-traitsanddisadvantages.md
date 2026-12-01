@@ -3,11 +3,12 @@ id: "doc-architect-99-species-traitsanddisadvantages"
 name: "Species: Traits Catalog & Disadvantages"
 fileName: "99.Species.TraitsAndDisadvantages.md"
 relPath: "architect/species/99.Species.TraitsAndDisadvantages.md"
+driveDocId: "1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60"
 isMasterDoc: false
 masterDocId: "doc-architect-99-modular-species-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-species-matrix"
-order: 15
+order: 20
 perspective: "architect"
 entry_type: "Species Design Matrix"
 tl: 3

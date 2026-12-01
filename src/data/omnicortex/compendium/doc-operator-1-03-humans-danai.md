@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-danai"
 name: "1.03 Humans: Danai"
 fileName: "1.03.Humans.Danai.md"
 relPath: "operator/species/human/1.03.Humans.Danai.md"
+driveDocId: "15iLVsCv4M6ArmA7659-MaTYiEM0b8EBtTC_tEWR3OxE"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 52
+order: 53
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

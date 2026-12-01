@@ -3,11 +3,12 @@ id: "doc-operator-1-05-colony"
 name: "1.05 Colony"
 fileName: "1.05.Colony.md"
 relPath: "operator/origins/1.05.Colony.md"
+driveDocId: "1iDwe2-hk6rz_RTwN_kh5e3nvTe6xOdPueU3QW6XeCYQ"
 isMasterDoc: false
 masterDocId: "doc-operator-1-05-origins"
 category: "operator_rule"
 parent: "doc-operator-1-05-origins"
-order: 162
+order: 163
 perspective: "operator"
 entry_type: "Origin Profile"
 tl: 3

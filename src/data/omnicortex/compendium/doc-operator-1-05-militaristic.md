@@ -3,11 +3,12 @@ id: "doc-operator-1-05-militaristic"
 name: "1.05 Militaristic"
 fileName: "1.05.Militaristic.md"
 relPath: "operator/origins/1.05.Militaristic.md"
+driveDocId: "1MK71ZjjSrBz4BhGPbGgp7_-cKhila7wTzpm7HYNTrhs"
 isMasterDoc: false
 masterDocId: "doc-operator-1-05-origins"
 category: "operator_rule"
 parent: "doc-operator-1-05-origins"
-order: 167
+order: 168
 perspective: "operator"
 entry_type: "Origin Profile"
 tl: 3

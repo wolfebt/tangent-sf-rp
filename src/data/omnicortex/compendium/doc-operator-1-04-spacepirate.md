@@ -3,11 +3,12 @@ id: "doc-operator-1-04-spacepirate"
 name: "1.04 Archetypal: 21. Space Pirate"
 fileName: "1.04.SpacePirate.md"
 relPath: "operator/factions/secondary/1.04.SpacePirate.md"
+driveDocId: "16vglP4oy8KoSUvqNjDJrqPaTv0HF9ouklRhv-noXbIs"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 154
+order: 155
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

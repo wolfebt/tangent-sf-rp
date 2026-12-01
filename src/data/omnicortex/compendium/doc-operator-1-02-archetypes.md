@@ -3,11 +3,12 @@ id: "doc-operator-1-02-archetypes"
 name: "1.02 ARCHETYPES"
 fileName: "1.02 ARCHETYPES.md"
 relPath: "operator/1.02 ARCHETYPES.md"
+driveDocId: "1iBQfvuKzAmL7JBWbYlK6MgLV8a41R9nJnTornzRSvAI"
 isMasterDoc: true
 masterDocId: "doc-operator-1-02-archetypes"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 14
+order: 15
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

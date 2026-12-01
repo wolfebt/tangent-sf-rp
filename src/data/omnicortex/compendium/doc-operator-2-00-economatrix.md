@@ -3,11 +3,12 @@ id: "doc-operator-2-00-economatrix"
 name: "2.00 ECONOMATRIX"
 fileName: "2.00 ECONOMATRIX.md"
 relPath: "operator/2.00 ECONOMATRIX.md"
+driveDocId: "1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I"
 isMasterDoc: true
 masterDocId: "doc-operator-2-00-economatrix"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 222
+order: 223
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

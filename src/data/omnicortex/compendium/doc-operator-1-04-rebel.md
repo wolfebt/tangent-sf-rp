@@ -3,11 +3,12 @@ id: "doc-operator-1-04-rebel"
 name: "1.04 Archetypal: 17. Rebel"
 fileName: "1.04.Rebel.md"
 relPath: "operator/factions/secondary/1.04.Rebel.md"
+driveDocId: "1VeRf1RByGURRCp9OdK0mwHr_Hr-RYfG9Ezc28382DuQ"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 150
+order: 151
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

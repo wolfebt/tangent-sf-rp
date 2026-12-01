@@ -3,11 +3,12 @@ id: "doc-architect-02-economy-unifiedfieldtheory"
 name: "Economy: Economic Unified Field Theory"
 fileName: "02.Economy.UnifiedFieldTheory.md"
 relPath: "architect/economy/02.Economy.UnifiedFieldTheory.md"
+driveDocId: "1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g"
 isMasterDoc: false
 masterDocId: "doc-architect-02-economy-and-wealth"
 category: "architect_matrix"
 parent: "doc-architect-02-economy-and-wealth"
-order: 3
+order: 8
 perspective: "architect"
 entry_type: "Economic Matrix"
 tl: 3

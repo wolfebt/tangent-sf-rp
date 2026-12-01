@@ -3,11 +3,12 @@ id: "doc-operator-1-07-mental-knowledge"
 name: "1.07 Mental: Knowledge"
 fileName: "1.07.Mental.Knowledge.md"
 relPath: "operator/skills/1.07.Mental.Knowledge.md"
+driveDocId: "1QJ3jGkq1fieYPAjzCAPZdXz16Bt3obI_i6d8htrQzbA"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 188
+order: 189
 perspective: "operator"
 entry_type: "Skill Category"
 tl: 3

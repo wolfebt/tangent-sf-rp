@@ -3,11 +3,12 @@ id: "doc-operator-1-03-sefalin"
 name: "1.03 Sefalin"
 fileName: "1.03.Sefalin.md"
 relPath: "operator/species/xeno/1.03.Sefalin.md"
+driveDocId: "1OaHofTEpffZNvLBcomym-YtYN7oqg0vjrmh2oB6c5-0"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 93
+order: 94
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

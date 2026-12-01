@@ -3,11 +3,12 @@ id: "doc-operator-3-00-damagetypes"
 name: "3.00 Damage Types"
 fileName: "3.00.DamageTypes.md"
 relPath: "operator/combat/3.00.DamageTypes.md"
+driveDocId: "17_xB95aH0vBngdAURcSMF9mpaPx_Ja1MQWm2RiTVvpg"
 isMasterDoc: false
 masterDocId: "doc-operator-3-00-combat"
 category: "operator_rule"
 parent: "doc-operator-3-00-combat"
-order: 239
+order: 240
 perspective: "operator"
 entry_type: "Combat Module"
 tl: 3

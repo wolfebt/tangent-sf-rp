@@ -3,11 +3,12 @@ id: "doc-operator-1-04-technological"
 name: "1.04 Archetypal: 25. Technological"
 fileName: "1.04.Technological.md"
 relPath: "operator/factions/secondary/1.04.Technological.md"
+driveDocId: "19jGS6Gr_3b7VcIZDxoHBC4xGieZl4MRP48mY9NYIe4o"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 158
+order: 159
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

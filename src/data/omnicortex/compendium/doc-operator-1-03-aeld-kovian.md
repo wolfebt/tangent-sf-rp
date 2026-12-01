@@ -3,11 +3,12 @@ id: "doc-operator-1-03-aeld-kovian"
 name: "1.03 Aeld: Kovian (Nocturne)"
 fileName: "1.03.Aeld.Kovian (Nocturne).md"
 relPath: "operator/species/aeld/1.03.Aeld.Kovian (Nocturne).md"
+driveDocId: "1-UHwlHPsHbIfa7NyhACK5oTo-qLNvkW1N39oNJB2JYw"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-aeld"
-order: 26
+order: 27
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

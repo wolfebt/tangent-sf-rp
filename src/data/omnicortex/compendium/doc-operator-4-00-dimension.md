@@ -3,11 +3,12 @@ id: "doc-operator-4-00-dimension"
 name: "4.00 Dimension"
 fileName: "4.00.Dimension.md"
 relPath: "operator/metaphysics/4.00.Dimension.md"
+driveDocId: "1yf96dNIA328BVldDGHuSzVd0gJ789iSjQJT9oCNRmGg"
 isMasterDoc: false
 masterDocId: "doc-operator-4-00-metaphysics"
 category: "operator_rule"
 parent: "doc-operator-4-00-metaphysics"
-order: 243
+order: 244
 perspective: "operator"
 entry_type: "Metaphysics Discipline"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-03-shanor-base"
 name: "1.03 Sha'Nor: Sha'Nor (Base)"
 fileName: "1.03.ShaNor.Base.md"
 relPath: "operator/species/shanor/1.03.ShaNor.Base.md"
+driveDocId: "1rC8Db-FnEFwGhzq34X9yAU9ZNQYF1nEiEbNFUjfD_Rs"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-shanor"
-order: 95
+order: 96
 perspective: "operator"
 entry_type: "Baseline Species"
 tl: 3

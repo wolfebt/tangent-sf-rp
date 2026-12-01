@@ -3,11 +3,12 @@ id: "doc-operator-1-03-aeld-draconian"
 name: "1.03 Aeld: Draconian (Scaled)"
 fileName: "1.03.Aeld.Draconian (Scaled).md"
 relPath: "operator/species/aeld/1.03.Aeld.Draconian (Scaled).md"
+driveDocId: "1lbF3iyCTMV7MT4B_gO3bPZKFpvoflf_6LLKMGyggKwQ"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-aeld"
-order: 25
+order: 26
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

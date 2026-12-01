@@ -3,11 +3,12 @@ id: "doc-operator-2-00-craftingandvaluation"
 name: "2.00 Crafting Engine & Valuation Tables"
 fileName: "2.00.CraftingAndValuation.md"
 relPath: "operator/economatrix/2.00.CraftingAndValuation.md"
+driveDocId: "17dcfU-XlDvwObMmSB5K3NIOFsqFt5Q7M4BFGyIhUDKk"
 isMasterDoc: false
 masterDocId: "doc-operator-2-00-economatrix"
 category: "operator_rule"
 parent: "doc-operator-2-00-economatrix"
-order: 224
+order: 225
 perspective: "operator"
 entry_type: "Economatrix Catalog"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-06-scholar"
 name: "1.06 Scholar"
 fileName: "1.06.Scholar.md"
 relPath: "operator/occupations/1.06.Scholar.md"
+driveDocId: "11_6FKuklAM_ib5TzQ2ufSldIyx_SdB-ju1XJfYq_aCE"
 isMasterDoc: false
 masterDocId: "doc-operator-1-06-occupations"
 category: "operator_rule"
 parent: "doc-operator-1-06-occupations"
-order: 181
+order: 182
 perspective: "operator"
 entry_type: "Occupation Profile"
 tl: 3

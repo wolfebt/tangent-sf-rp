@@ -3,11 +3,12 @@ id: "doc-operator-1-03-synthetics-sentientmachine"
 name: "1.03 Synthetics: Sentient Machine"
 fileName: "1.03.Synthetics.SentientMachine.md"
 relPath: "operator/species/synthetic/1.03.Synthetics.SentientMachine.md"
+driveDocId: "1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-synthetics"
-order: 109
+order: 110
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

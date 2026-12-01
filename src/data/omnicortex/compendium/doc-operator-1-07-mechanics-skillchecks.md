@@ -3,11 +3,12 @@ id: "doc-operator-1-07-mechanics-skillchecks"
 name: "1.07 Mechanics: Skill Checks"
 fileName: "1.07.Mechanics.SkillChecks.md"
 relPath: "operator/skills/1.07.Mechanics.SkillChecks.md"
+driveDocId: "1dDxJBkVnF9-8xqAb0Vg9I5HHP6DMe80ymbeCqk2xUGs"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 200
+order: 201
 perspective: "operator"
 entry_type: "Skill Mechanics"
 tl: 3

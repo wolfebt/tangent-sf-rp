@@ -3,11 +3,12 @@ id: "doc-operator-1-04-corporate"
 name: "1.04 Archetypal: 03. Corporate"
 fileName: "1.04.Corporate.md"
 relPath: "operator/factions/secondary/1.04.Corporate.md"
+driveDocId: "1FGzrxBOHeg5L-s7r-bL1dsjOkhk9-WDEp0cc_G4PWcc"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 136
+order: 137
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

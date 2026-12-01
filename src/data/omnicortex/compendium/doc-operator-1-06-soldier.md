@@ -3,11 +3,12 @@ id: "doc-operator-1-06-soldier"
 name: "1.06 Soldier"
 fileName: "1.06.Soldier.md"
 relPath: "operator/occupations/1.06.Soldier.md"
+driveDocId: "1sHGQoQ7t12C7eRioDY9SbXmxmHhjV5wm7YpWr0ZPxqY"
 isMasterDoc: false
 masterDocId: "doc-operator-1-06-occupations"
 category: "operator_rule"
 parent: "doc-operator-1-06-occupations"
-order: 183
+order: 184
 perspective: "operator"
 entry_type: "Occupation Profile"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-4-00-entropy"
 name: "4.00 Entropy"
 fileName: "4.00.Entropy.md"
 relPath: "operator/metaphysics/4.00.Entropy.md"
+driveDocId: "1H7gHdN-YBSQ3Ur-Ex_9_C7Ru1uuCk3dGgTxkr5tmJ14"
 isMasterDoc: false
 masterDocId: "doc-operator-4-00-metaphysics"
 category: "operator_rule"
 parent: "doc-operator-4-00-metaphysics"
-order: 245
+order: 246
 perspective: "operator"
 entry_type: "Metaphysics Discipline"
 tl: 3

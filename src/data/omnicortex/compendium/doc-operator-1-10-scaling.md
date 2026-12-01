@@ -3,11 +3,12 @@ id: "doc-operator-1-10-scaling"
 name: "1.10 SCALING"
 fileName: "1.10 SCALING.md"
 relPath: "operator/1.10 SCALING.md"
+driveDocId: "14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4"
 isMasterDoc: true
 masterDocId: "doc-operator-1-10-scaling"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 221
+order: 222
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

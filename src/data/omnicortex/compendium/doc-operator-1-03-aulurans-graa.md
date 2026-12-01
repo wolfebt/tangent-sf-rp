@@ -3,11 +3,12 @@ id: "doc-operator-1-03-aulurans-graa"
 name: "1.03 Aulurans: Graa"
 fileName: "1.03.Aulurans.Graa.md"
 relPath: "operator/species/auluran/1.03.Aulurans.Graa.md"
+driveDocId: "1tVWo81e83IVnhH-WW6r6EhhW2KrQbkBtyetgEWCCdxc"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-aulurans"
-order: 39
+order: 40
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

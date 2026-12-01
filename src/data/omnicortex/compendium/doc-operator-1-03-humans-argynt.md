@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-argynt"
 name: "1.03 Humans: Argynt"
 fileName: "1.03.Humans.Argynt.md"
 relPath: "operator/species/human/1.03.Humans.Argynt.md"
+driveDocId: "1jM9aC6gbVQljwVea3Gy0HZ8KwfFjD68lPRN8Pq9o9Ck"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 47
+order: 48
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-03-kongi"
 name: "1.03 Kongi"
 fileName: "1.03.Kongi.md"
 relPath: "operator/species/xeno/1.03.Kongi.md"
+driveDocId: "1GB-OFCTKhYGa3i856opwrK9kH_8OXsQCL23_2ZXvaq8"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 81
+order: 82
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

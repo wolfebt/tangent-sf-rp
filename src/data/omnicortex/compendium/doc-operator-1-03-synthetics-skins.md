@@ -3,11 +3,12 @@ id: "doc-operator-1-03-synthetics-skins"
 name: "1.03 Synthetics: Skins"
 fileName: "1.03.Synthetics.Skins.md"
 relPath: "operator/species/synthetic/1.03.Synthetics.Skins.md"
+driveDocId: "1OyZ1cmPQyL9yJJGU8N2HtT4FD7YgbR7SJ817ujhVW0M"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-synthetics"
-order: 101
+order: 102
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

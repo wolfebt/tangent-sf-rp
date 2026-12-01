@@ -3,11 +3,12 @@ id: "doc-operator-1-01-pipelinecapabilities"
 name: "1.01 Pipeline II: Capabilities & Loadout"
 fileName: "1.01.PipelineCapabilities.md"
 relPath: "operator/character_creation/1.01.PipelineCapabilities.md"
+driveDocId: "1MJgNuVrcFnze0aIZ-VHl2H7yMuZZ4XJm5tEVdbzUuIw"
 isMasterDoc: false
 masterDocId: "doc-operator-1-01-character-creation"
 category: "operator_rule"
 parent: "doc-operator-1-01-character-creation"
-order: 5
+order: 6
 perspective: "operator"
 entry_type: "Character Creation Rule"
 tl: 3

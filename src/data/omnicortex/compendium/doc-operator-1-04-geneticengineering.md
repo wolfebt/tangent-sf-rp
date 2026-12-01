@@ -3,11 +3,12 @@ id: "doc-operator-1-04-geneticengineering"
 name: "1.04 Archetypal: 08. Genetic Engineering"
 fileName: "1.04.GeneticEngineering.md"
 relPath: "operator/factions/secondary/1.04.GeneticEngineering.md"
+driveDocId: "1HJKqIwyTlyqhSrW7MBwDT--6y1XbGMasOUoduuKQCHQ"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 141
+order: 142
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

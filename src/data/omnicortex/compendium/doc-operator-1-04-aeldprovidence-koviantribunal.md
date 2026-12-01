@@ -3,11 +3,12 @@ id: "doc-operator-1-04-aeldprovidence-koviantribunal"
 name: "1.04 Aeld Providence (The Factional Schisms): 4. Kovian Tribunal (Nocturne)"
 fileName: "1.04.AeldProvidence.KovianTribunal.md"
 relPath: "operator/factions/1.04.AeldProvidence.KovianTribunal.md"
+driveDocId: "18b5CFifd_C68EcLBAUXFd0mvaXM8NA-XjVB6UzLR7Xs"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-aeldprovidence"
-order: 130
+order: 131
 perspective: "operator"
 entry_type: "Primary Faction Enclave"
 tl: 3

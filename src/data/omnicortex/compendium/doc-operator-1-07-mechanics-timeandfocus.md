@@ -3,11 +3,12 @@ id: "doc-operator-1-07-mechanics-timeandfocus"
 name: "1.07 Mechanics: Time & Focus"
 fileName: "1.07.Mechanics.TimeAndFocus.md"
 relPath: "operator/skills/1.07.Mechanics.TimeAndFocus.md"
+driveDocId: "1roCsGGlpQGo-Czpxv8SzjRZ_WXnmuQdF8Kut58QU3nM"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 205
+order: 206
 perspective: "operator"
 entry_type: "Skill Mechanics"
 tl: 3

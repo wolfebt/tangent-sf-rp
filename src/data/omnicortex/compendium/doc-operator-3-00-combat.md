@@ -3,11 +3,12 @@ id: "doc-operator-3-00-combat"
 name: "3.00 COMBAT"
 fileName: "3.00 COMBAT.md"
 relPath: "operator/3.00 COMBAT.md"
+driveDocId: "1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14"
 isMasterDoc: true
 masterDocId: "doc-operator-3-00-combat"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 235
+order: 236
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-aquarian"
 name: "1.03 Humans: Aquarian"
 fileName: "1.03.Humans.Aquarian.md"
 relPath: "operator/species/human/1.03.Humans.Aquarian.md"
+driveDocId: "1vbPc7ElW0XVNbgt3x89bbPdH_4YZjihGneDMi0uLiPE"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 46
+order: 47
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

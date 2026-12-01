@@ -3,11 +3,12 @@ id: "doc-operator-1-03-kitin"
 name: "1.03 Kitin (Lineage Overview)"
 fileName: "1.03.Kitin (Kitin Base Heritage).md"
 relPath: "operator/species/kitin/1.03.Kitin (Kitin Base Heritage).md"
+driveDocId: "1XL2My_bSMN32fBQQK7ztWTlZ1V7Unvd2YtdI9h5OoxQ"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 74
+order: 75
 perspective: "operator"
 entry_type: "Species Lineage"
 tl: 3

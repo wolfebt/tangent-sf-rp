@@ -3,11 +3,12 @@ id: "doc-operator-1-03-synthetics"
 name: "1.03 Synthetics (Lineage Overview)"
 fileName: "1.03.Synthetics (Synthetic Base Heritage).md"
 relPath: "operator/species/synthetic/1.03.Synthetics (Synthetic Base Heritage).md"
+driveDocId: "16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 98
+order: 99
 perspective: "operator"
 entry_type: "Species Lineage"
 tl: 3

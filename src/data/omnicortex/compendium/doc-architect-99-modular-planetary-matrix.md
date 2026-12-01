@@ -3,11 +3,12 @@ id: "doc-architect-99-modular-planetary-matrix"
 name: "MODULAR PLANETARY MATRIX"
 fileName: "99. MODULAR PLANETARY MATRIX.md"
 relPath: "architect/99. MODULAR PLANETARY MATRIX.md"
+driveDocId: "18_eBLONch6EmCbSWxevCpsYt7QqNVR2LRFyIABk2D1Y"
 isMasterDoc: true
 masterDocId: "doc-architect-99-modular-planetary-matrix"
 category: "architect_matrix"
 parent: "5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)"
-order: 21
+order: 26
 perspective: "architect"
 entry_type: "Architect Matrix"
 tl: 3

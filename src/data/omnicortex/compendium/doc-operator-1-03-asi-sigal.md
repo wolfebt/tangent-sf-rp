@@ -3,11 +3,12 @@ id: "doc-operator-1-03-asi-sigal"
 name: "1.03 Asi: Sigal"
 fileName: "1.03.Asi.Sigal.md"
 relPath: "operator/species/asi/1.03.Asi.Sigal.md"
+driveDocId: "1whn65cMQc7jIi902twlOUxn0H8QDTgN-6jBmu6EkJ60"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-asi"
-order: 33
+order: 34
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

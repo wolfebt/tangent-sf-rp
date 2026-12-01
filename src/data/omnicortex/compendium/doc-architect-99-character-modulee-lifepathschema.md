@@ -3,11 +3,12 @@ id: "doc-architect-99-character-modulee-lifepathschema"
 name: "Character (Module E): Backstory & Lifepath Schema"
 fileName: "99.Character.ModuleE.LifepathSchema.md"
 relPath: "architect/characters/99.Character.ModuleE.LifepathSchema.md"
+driveDocId: "1fddo-P9rmsgoM0Lb9sbOgQJ0oPx9oQ-jTQndN2eNq-U"
 isMasterDoc: false
 masterDocId: "doc-architect-99-modular-character-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-character-matrix"
-order: 10
+order: 15
 perspective: "architect"
 entry_type: "Character Matrix Module"
 tl: 3

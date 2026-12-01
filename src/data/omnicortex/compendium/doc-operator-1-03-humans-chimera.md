@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-chimera"
 name: "1.03 Humans: Chimera"
 fileName: "1.03.Humans.Chimera.md"
 relPath: "operator/species/human/1.03.Humans.Chimera.md"
+driveDocId: "19cnauNxkBNdPKY5IikF_r0mthrRxnZhBlMpaBJ6kd9w"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 57
+order: 58
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

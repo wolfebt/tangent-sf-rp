@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-base"
 name: "1.03 Humans: Humans (Base)"
 fileName: "1.03.Humans.Base.md"
 relPath: "operator/species/human/1.03.Humans.Base.md"
+driveDocId: "1WjWmIc1AfirUAB7L-cKs-bHLoidLIxWTaVmglLpwPXM"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 45
+order: 46
 perspective: "operator"
 entry_type: "Baseline Species"
 tl: 3

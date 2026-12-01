@@ -3,11 +3,12 @@ id: "doc-architect-99-planetary-civilizationandeconomy"
 name: "Planetary: Civilization, Economy & Infrastructure"
 fileName: "99.Planetary.CivilizationAndEconomy.md"
 relPath: "architect/planetary/99.Planetary.CivilizationAndEconomy.md"
+driveDocId: "1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc"
 isMasterDoc: false
 masterDocId: "doc-architect-99-modular-planetary-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-planetary-matrix"
-order: 23
+order: 28
 perspective: "architect"
 entry_type: "Planetary Matrix Module"
 tl: 3

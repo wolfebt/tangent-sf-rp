@@ -3,11 +3,12 @@ id: "doc-operator-1-04-spacetourism"
 name: "1.04 Archetypal: 23. Space Tourism"
 fileName: "1.04.SpaceTourism.md"
 relPath: "operator/factions/secondary/1.04.SpaceTourism.md"
+driveDocId: "1xm_mE_r5IFE-E7CTpQwrZj-QUKIRdZxBWQSqNTlPk7M"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 156
+order: 157
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

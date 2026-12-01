@@ -3,11 +3,12 @@ id: "doc-operator-1-02-operatives"
 name: "1.02 Operatives"
 fileName: "1.02.Operatives.md"
 relPath: "operator/archetypes/1.02.Operatives.md"
+driveDocId: "1wrDqjndXyQuSBSHL5mtS9T28jPeNkYGJIss4ibLOpKk"
 isMasterDoc: false
 masterDocId: "doc-operator-1-02-archetypes"
 category: "operator_rule"
 parent: "doc-operator-1-02-archetypes"
-order: 16
+order: 17
 perspective: "operator"
 entry_type: "Operator Archetype"
 tl: 3

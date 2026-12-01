@@ -3,11 +3,12 @@ id: "doc-operator-1-07-mental-vocation"
 name: "1.07 Mental: Vocation"
 fileName: "1.07.Mental.Vocation.md"
 relPath: "operator/skills/1.07.Mental.Vocation.md"
+driveDocId: "1gLrQDkVme84NiMA8QZD7SjrX_f-8aqVDjuWF8G3Cl-w"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 190
+order: 191
 perspective: "operator"
 entry_type: "Skill Category"
 tl: 3

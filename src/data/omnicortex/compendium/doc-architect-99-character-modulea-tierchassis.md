@@ -3,11 +3,12 @@ id: "doc-architect-99-character-modulea-tierchassis"
 name: "Character (Module A): The Tier Chassis"
 fileName: "99.Character.ModuleA.TierChassis.md"
 relPath: "architect/characters/99.Character.ModuleA.TierChassis.md"
+driveDocId: "1NAaSiijXqoawBd7jWFOQLvga7S6FFLX2AfKEqG5fgbk"
 isMasterDoc: false
 masterDocId: "doc-architect-99-modular-character-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-character-matrix"
-order: 7
+order: 12
 perspective: "architect"
 entry_type: "Character Matrix Module"
 tl: 3

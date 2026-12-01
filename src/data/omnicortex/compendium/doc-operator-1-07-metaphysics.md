@@ -3,11 +3,12 @@ id: "doc-operator-1-07-metaphysics"
 name: "1.07 Metaphysics"
 fileName: "1.07.Metaphysics.md"
 relPath: "operator/skills/1.07.Metaphysics.md"
+driveDocId: "1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 198
+order: 199
 perspective: "operator"
 entry_type: "Skill Category"
 tl: 3

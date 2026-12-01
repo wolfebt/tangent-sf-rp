@@ -3,11 +3,12 @@ id: "doc-operator-2-00-armor"
 name: "2.00 Armor"
 fileName: "2.00.Armor.md"
 relPath: "operator/economatrix/2.00.Armor.md"
+driveDocId: "1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y"
 isMasterDoc: false
 masterDocId: "doc-operator-2-00-economatrix"
 category: "operator_rule"
 parent: "doc-operator-2-00-economatrix"
-order: 227
+order: 228
 perspective: "operator"
 entry_type: "Economatrix Catalog"
 tl: 3

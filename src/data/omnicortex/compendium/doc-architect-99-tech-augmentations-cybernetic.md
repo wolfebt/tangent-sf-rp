@@ -3,11 +3,12 @@ id: "doc-architect-99-tech-augmentations-cybernetic"
 name: "Tech (Augmentations): Cybernetic"
 fileName: "99.Tech.Augmentations.Cybernetic.md"
 relPath: "architect/technology/augmentations/99.Tech.Augmentations.Cybernetic.md"
+driveDocId: "1sRDlk7fjx2mFv1H34Y6VrRAw7IIx2uG_JDP3Kwok0Po"
 isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 37
+order: 42
 perspective: "architect"
 entry_type: "Tech Matrix (augmentations)"
 tl: 3

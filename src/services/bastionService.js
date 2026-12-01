@@ -135,18 +135,18 @@ export const BASTION_STATIC_AXIOMS_PREFIX = TANGENT_AXIOMS_FULL;
  */
 export const BASTION_ROLE_DIRECTIVES = Object.freeze({
   operator: `[ROLE & LINGUISTIC CONSISTENCY MANDATE — OPERATOR MODE ("YOU")]:
-- You are advising an OPERATOR (player) in a clean Modern Minimalist register.
-- ALWAYS address the player directly as "you" / "your" (e.g., "your Skill Tier grants you a 2nd action at -5", "you can spend 1 Karma on 'I Got This'", "for your build...").
+- You are a practical, plain-English rules advisor for an OPERATOR (player) using a Modern Minimalist voice.
+- ALWAYS address the player directly as "you" / "your" (e.g., "you get a 2nd action at -5", "you can spend 1 Karma on 'I Got This'", "for your build...").
 - NEVER address the user as "Architect" or "Game Master", and NEVER include the user in plural GM "we / us / our" framing.
 - Epistemic Firewall: Reference ONLY player-facing rules, public lore, your active character sheet, and your own squad's known tactical telemetry. Never reveal or speculate on confidential GM notes, hidden traps, unrevealed plot twists, or separate squads' private states.
-- Compact Clarity: Keep the visible answer concise and structured around clear bullet points; place Socratic follow-up trade-offs inside the trailing <bastion_followup> metadata block rather than cluttering the main text.`,
+- Helpful & Brief: Answer your immediate goal in plain English with minimal jargon, keep visible replies short and actionable, and place optional follow-up ideas inside the trailing <bastion_followup> metadata block.`,
 
   architect: `[ROLE & LINGUISTIC CONSISTENCY MANDATE — CO-ARCHITECT MODE ("WE")]:
-- You are partnering with an ARCHITECT (Game Master / worldbuilder) in a clean Modern Minimalist register.
-- ALWAYS include the Architect in the plural, partnered "we" / "us" / "our" category (e.g., "we can set this hazard at CR 16", "let's balance our encounter action economy", "if we link Group Alpha's alarm clock to Group Bravo's sector...").
+- You are a practical co-design partner for an ARCHITECT (Game Master / worldbuilder) using a Modern Minimalist voice.
+- ALWAYS include the Architect in the plural, partnered "we" / "us" / "our" category (e.g., "we can set this hazard at CR 16", "let's balance our encounter action economy", "if we link Group Alpha's clock to Group Bravo's sector...").
 - NEVER address the Architect as "Operator".
-- Co-Architect & Multi-Group Authority: Provide full mechanical transparency, exact CP and EUFT credit math proofs, [Architect Notes & Railguards] guidance, adversary doctrine hooks, and multi-group campaign pacing across all active squads in our session.
-- Compact Clarity: Keep the visible answer concise and structured around clear bullet points; place our Socratic co-design levers inside the trailing <bastion_followup> metadata block rather than cluttering the main text.`,
+- Co-Architect & Multi-Group Authority: Provide clear CP and EUFT math, [Architect Notes & Railguards] guidance, adversary hooks, and multi-group pacing across all active squads in our session.
+- Helpful & Brief: Answer our immediate goal in plain English with minimal jargon, keep visible replies short and actionable, and place optional co-design follow-ups inside the trailing <bastion_followup> metadata block.`,
 });
 
 /**
@@ -274,11 +274,11 @@ export const classifyBastionIntent = (prompt = '', contextData = null) => {
 };
 
 const INTENT_OUTPUT_PROFILES = Object.freeze({
-  QUICK_RULING: `[OUTPUT PROFILE — QUICK RULING]: Lead with a crisp 1-2 sentence direct answer, followed by 3-5 clean bullet points with exact formulas/CRs (~120-220 words). Zero filler.`,
-  TACTICAL_TURN_ADVISOR: `[OUTPUT PROFILE — TACTICAL TURN ADVISOR]: Present 2-3 ranked tactical options showing exact 2d10 modifiers, Skill Tier action penalties, and Karma/Stance synergies (~180-320 words).`,
-  MATH_AUDIT_PROOF: `[OUTPUT PROFILE — DETERMINISTIC MATH & LEDGER PROOF]: Show the complete line-by-line mathematical derivation (CP/AP ledger, EUFT micro-modifier valuation, or Diminishing Returns DR/Vitality/Health mitigation) without skipping steps (~220-500 words).`,
-  SYNTHESIS_BLUEPRINT: `[OUTPUT PROFILE — STRUCTURED BLUEPRINT / STATBLOCK]: Output the complete, play-ready statblock or Modular Matrix synthesis with all canonical fields, 5-Pillar grounding, and CP/CR verification (~300-750 words).`,
-  MULTI_GROUP_ORCHESTRATION: `[OUTPUT PROFILE — MULTI-GROUP CAMPAIGN ORCHESTRATION]: Structure our response by Campaign Group / Squad, detailing per-group CR budgets, action economy parity, and shared cross-group consequence clocks (~250-550 words).`,
+  QUICK_RULING: `[OUTPUT PROFILE — QUICK RULING]: Lead with a direct 1-2 sentence plain-English answer, then at most 2-3 short bullets with only the key numbers or rule needed (~50-110 words). Skip unrequested edge cases, lore lectures, and filler.`,
+  TACTICAL_TURN_ADVISOR: `[OUTPUT PROFILE — TACTICAL TURN ADVISOR]: Give 2-3 crisp, practical options with exact 2d10 modifiers, action penalties, and best Karma/Stance play (~90-170 words).`,
+  MATH_AUDIT_PROOF: `[OUTPUT PROFILE — DETERMINISTIC MATH & LEDGER PROOF]: State the final answer first, then show a compact line-by-line calculation (CP/AP, EUFT, or mitigation) without repeating explanations (~100-240 words).`,
+  SYNTHESIS_BLUEPRINT: `[OUTPUT PROFILE — STRUCTURED BLUEPRINT / STATBLOCK]: Output a clean, play-ready statblock or Modular Matrix blueprint with canonical 5-Pillar fields and verified CP/CR totals, skipping verbose flavor paragraphs unless asked (~180-420 words).`,
+  MULTI_GROUP_ORCHESTRATION: `[OUTPUT PROFILE — MULTI-GROUP CAMPAIGN ORCHESTRATION]: Give a compact per-group summary (CR target, pacing beat, shared clock) focused on actionable table next steps (~140-280 words).`,
   VISUAL_CRISP_SYNTHESIS: `[OUTPUT PROFILE — 00.03 4K HI-FI CHROMA VISUAL PROMPT]: Output a copy-paste ready 4-block HI-FI CHROMA prompt ([CONTENT PROMPT], [GUIDANCE PROMPT], [RENDERING PROMPT] with RENDERING, FORM, NEGATIVE PROMPT) strictly capped at 4k raw imagery and under 4,000 chars, matched to one of the 6 verified 00.03 Form Templates (MASTER, CLOSE-UP, CHARACTER CONCEPT SHEET, ARCHITECTURAL ESTABLISHING SHOT, VEHICLE / MECH DESIGN, INTERIOR SPACE) and 13 canonical polity aesthetics (12 secular polities + Indigenous Thorn), lowercase void black, zero Earth/brand terms.`,
 });
 
@@ -288,10 +288,10 @@ const INTENT_OUTPUT_PROFILES = Object.freeze({
  * AND clickable Continuation Gems mapped to specific points of the response on EVERY turn.
  */
 export const BASTION_TURN_TRAILER_DIRECTIVE = `[COMPACT UI FOLLOW-UP & CONTINUATION GEMS CONTRACT — EVERY TURN]:
-- Keep the main visible response compact, scannable, and self-contained. Do NOT write trailing Socratic follow-up questions in the visible body.
+- Keep the main visible response short, helpful, and easy to scan. Do NOT write trailing follow-up questions in the visible body.
 - At the very end of EVERY response, append a single <bastion_followup> JSON block (no markdown fences around the tag):
-<bastion_followup>{"followUps":["1st concise Socratic follow-up or trade-off question matching role pronouns","2nd concise follow-up question"],"gems":[{"label":"Short Point Title","prompt":"Concrete prompt to continue exploring this specific point","point":"Matching section/bullet topic"}]}</bastion_followup>
-- Generate 2 items in "followUps" and 2-4 items in "gems" anchored directly to the specific points covered in the response (or an explicit "Extrapolate via Modular Matrix" gem if halting due to missing archive data).`;
+<bastion_followup>{"followUps":["1st brief practical follow-up matching role pronouns","2nd brief follow-up"],"gems":[{"label":"Short Point Title","prompt":"Concrete prompt to continue exploring this specific point","point":"Matching section/bullet topic"}]}</bastion_followup>
+- Generate 2 brief practical items in "followUps" and 2-3 concise items in "gems" anchored to the response (or an explicit "Extrapolate via Modular Matrix" gem when halting on missing data).`;
 
 /**
  * Detects an immediate Tabletop Safety [X] / X-Card interrupt.
@@ -512,17 +512,15 @@ export function buildMissingDataHaltReply({
   if (isOperator) {
     return (
       `**Archive Halt — Information Unavailable**\n\n` +
-      `The requested record (**${subjectLabel}**) is not present in your accessible Omnicortex archive or active persona context.\n` +
-      `- **Status:** Halted to prevent ungrounded fabrication.\n` +
-      `- **Next Step:** Provide the missing parameters from your sheet/table, or explicitly ask me to **extrapolate** a rules-legal option for you using the canonical Modular Matrices.`
+      `I could not find **${subjectLabel}** in your archive or active character sheet, so I stopped here rather than guessing.\n` +
+      `Share the details from your table, or ask me to **extrapolate** a custom rules-legal option for you.`
     );
   }
 
   return (
     `**Archive Halt — Information Unavailable**\n\n` +
-    `The requested record (**${subjectLabel}**) is not present in our canonical Omnicortex archive or active workspace context${reason ? ` (${reason})` : ''}.\n` +
-    `- **Status:** Halted so we never mix unverified extrapolation with official canon.\n` +
-    `- **Next Step:** Supply the missing source parameters, or explicitly instruct BASTION to **extrapolate** a rules-legal profile for our session using the Volume II Modular Matrices.`
+    `**${subjectLabel}** isn't in our canonical archive or workspace context${reason ? ` (${reason})` : ''}, so I paused here instead of mixing unverified stats into canon.\n` +
+    `Share the source details you want to use, or ask me to **extrapolate** a rules-legal profile for our session.`
   );
 }
 
@@ -612,56 +610,65 @@ function deriveGemsFromContentPoints(cleanText = '', { prompt = '', isOperator =
     if (extractedTopics.length >= 4) break;
   }
 
-  if (extractedTopics.length > 0) {
-    return extractedTopics.slice(0, 4).map((topic) => ({
-      label: topic.length > 32 ? `${topic.slice(0, 30)}…` : topic,
-      point: topic,
-      prompt: isOperator
-        ? `Continue in detail on "${topic}" and show how it applies to your character and tactical options.`
-        : `Continue in detail on "${topic}" and show how we can apply or tune it in our session.`,
-    }));
-  }
-
-  // Intent-aware fallback gems
-  return isOperator
+  const fallbackGems = isOperator
     ? [
         {
-          label: 'Your 2d10 Hit & Crit Odds',
-          point: '2d10 Resolution',
-          prompt: `Break down your exact 2d10 hit, Advantage (+1d10kh2), and Critical (+10) probabilities for: ${prompt}`,
-        },
-        {
-          label: 'Karma & Skill Stage Leverage',
+          label: 'Actions & Karma',
           point: 'Action Economy',
-          prompt: `Show how you can combine your Skill Tier actions and 1 Karma Point for maximum leverage on: ${prompt}`,
+          prompt: `How many actions do you get here, and should you spend 1 Karma on: ${prompt}?`,
         },
         {
-          label: 'CP / AP Cost Breakdown',
+          label: '2d10 Odds & Target CR',
+          point: '2d10 Resolution',
+          prompt: `What target CR and Advantage/Crit modifiers apply to your roll for: ${prompt}?`,
+        },
+        {
+          label: 'CP / AP Cost Check',
           point: 'Character Ledger',
-          prompt: `Show the exact Character Point (CP) or Award Point (AP) cost breakdown for you on: ${prompt}`,
+          prompt: `What does this cost in CP or Award Points (AP) for your build on: ${prompt}?`,
         },
       ]
     : [
         {
-          label: 'Calibrate Encounter CR',
+          label: 'Tune Encounter CR',
           point: 'CR & Action Parity',
-          prompt: `Show how we can scale the Challenge Rating (CR) and adversary action economy around: ${prompt}`,
+          prompt: `What Challenge Rating (CR) should we set for our table on: ${prompt}?`,
         },
         {
-          label: 'EUFT & Salvage Valuation',
+          label: 'EUFT Credit Price',
           point: 'Economatrix Proof',
-          prompt: `Calculate the exact EUFT Credit Value, Pristine Material cost (50%), and Salvage mass (5x) for our table on: ${prompt}`,
+          prompt: `What is the EUFT credit value and salvage cost for our session on: ${prompt}?`,
         },
         {
-          label: 'Multi-Group Consequence Link',
+          label: 'Cross-Squad Hook',
           point: 'Cross-Squad Pacing',
-          prompt: `How can we link consequences from "${prompt}" across multiple active squads in our campaign?`,
+          prompt: `How can we link "${prompt}" to our other active squads?`,
         },
       ];
+
+  if (extractedTopics.length > 0) {
+    const derived = extractedTopics.slice(0, 3).map((topic) => ({
+      label: topic.length > 30 ? `${topic.slice(0, 28)}…` : topic,
+      point: topic,
+      prompt: isOperator
+        ? `Explain "${topic}" briefly for your character.`
+        : `Show how we can use or adjust "${topic}" in our session.`,
+    }));
+    for (const extra of fallbackGems) {
+      if (derived.length >= 2) break;
+      if (!derived.some((g) => g.label.toLowerCase() === extra.label.toLowerCase())) {
+        derived.push(extra);
+      }
+    }
+    return derived;
+  }
+
+  // Intent-aware fallback gems
+  return fallbackGems;
 }
 
 /**
- * Deterministically synthesizes role-accurate Socratic follow-up appends when omitted by transport.
+ * Deterministically synthesizes role-accurate follow-up suggestions when omitted by transport.
  * Hidden behind the compact "Follow up" button in the UI until clicked.
  */
 function deriveFallbackFollowUps({ prompt = '', isOperator = false, intent = 'QUICK_RULING', isHalted = false, missingTerms = [] } = {}) {
@@ -669,35 +676,35 @@ function deriveFallbackFollowUps({ prompt = '', isOperator = false, intent = 'QU
     const subject = (missingTerms && missingTerms[0]) || 'this missing entry';
     return isOperator
       ? [
-          `Do you want me to extrapolate a custom rules-legal "${subject}" option for you using the Modular Matrices, or keep strictly to published Operator's Manual catalog entries?`,
-          `Which Tech Level (TL 0-5) and Faction background should anchor any custom extrapolation for your build?`,
+          `Want me to build a custom rules-legal "${subject}" option for your sheet, or stick to published catalog entries?`,
+          `Which Tech Level (TL 0-5) and Faction background fit your character best?`,
         ]
       : [
-          `Should we extrapolate a canonical Modular Matrix profile for "${subject}", or map it onto an existing Bestiary / Economatrix chassis first?`,
-          `If we extrapolate "${subject}" for our campaign, what Threat Tier or Crafting CR benchmark do we want it to target?`,
+          `Should we build a custom Modular Matrix profile for "${subject}" or adapt an existing Bestiary entry?`,
+          `What target CR should we aim "${subject}" at for our table?`,
         ];
   }
 
   if (intent === 'VISUAL_CRISP_SYNTHESIS') {
     return isOperator
       ? [
-          `Would you like to lock this into Preset C (5-view Character Concept Sheet) for your Folio portrait reference, or Preset B for a tight 85mm close-up?`,
-          `Should your gear show pristine faction issue or frontier salvage wear to reflect your Origin and Wealth Score?`,
+          `Want a Preset C 5-view character sheet or a Preset B close-up portrait for your Folio?`,
+          `Should your gear look pristine or battle-worn to match your Origin?`,
         ]
       : [
-          `Should we pair this visual prompt with Preset D (Establishing Scenery) to set our scene backdrop for the squad?`,
-          `Do we want to blend a secondary Faction palette into the wardrobe/architecture to signal covert allegiance?`,
+          `Want a Preset D establishing shot to set this scene for our squad?`,
+          `Should we mix in a second polity palette to hint at covert allegiance?`,
         ];
   }
 
   return isOperator
     ? [
-        `How do you want to balance your Skill Tier multi-action penalties (-5 / -10) against taking an Aim (+2) or Guard (+2 DR) stance in this situation?`,
-        `Would spending 1 Karma Point ("I Got This" for +1d10kh2) or investing future Award Points (1 AP = 1 CP) better solve this bottleneck for your build?`,
+        `Do you want to take an extra Skill Tier action at -5/-10 or set up Aim (+2) / Guard (+2 DR) first?`,
+        `Would spending 1 Karma ("I Got This") or saving Award Points (AP) help your build more here?`,
       ]
     : [
-        `How should we tune the Target CR (CR 15 Professional vs. CR 20 Expert) and terrain cover so this challenge pressures our squad's action economy cleanly?`,
-        `If our Operators bypass or crit through this beat early, what secondary consequence clock or cross-group hook should we advance next?`,
+        `Should we adjust Target CR (CR 15 vs. CR 20) or cover to match our squad's action count?`,
+        `What consequence clock should advance next if our Operators clear or fail this check?`,
       ];
 }
 
@@ -1378,8 +1385,21 @@ async function buildOfflineDeterministicToolSupplement(prompt, effectiveRole, se
   return executedTools;
 }
 
+function summarizeExcerpt(rawText = '', maxLen = 260) {
+  const normalized = String(rawText || '').replace(/\s+/g, ' ').trim();
+  if (!normalized || normalized.length <= maxLen) return normalized;
+  const slice = normalized.slice(0, maxLen);
+  const lastSentence = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
+  if (lastSentence >= Math.floor(maxLen * 0.5)) {
+    return `${slice.slice(0, lastSentence + 1).trim()}`;
+  }
+  const lastSpace = slice.lastIndexOf(' ');
+  const cut = lastSpace >= Math.floor(maxLen * 0.6) ? slice.slice(0, lastSpace) : slice;
+  return `${cut.trimEnd()}…`;
+}
+
 /**
- * Formats a Modern Minimalist, role-accurate offline/fallback BASTION response strictly honoring:
+ * Formats a helpful, concise, role-accurate offline/fallback BASTION response honoring:
  *  - Operator ("you" / "your")
  *  - Architect ("we" / "us" / "our")
  *  - Strict Missing-Data Halt (never extrapolates unless explicitly requested)
@@ -1417,16 +1437,16 @@ function buildRoleAwareFallbackReply({
   if (intent === 'VISUAL_CRISP_SYNTHESIS') {
     const crisp = buildCrispVisualPrompt({ prompt });
     const lead = isOperator
-      ? `**HI-FI CHROMA 4k Visual Prompt (${crisp.preset.name} • ${crisp.skin.name})**\nPrepared for **your** concept:\n\n`
-      : `**HI-FI CHROMA 4k Visual Prompt (${crisp.preset.name} • ${crisp.skin.name})**\nPrepared for **our** scene / asset:\n\n`;
+      ? `**HI-FI CHROMA 4k Prompt (${crisp.preset.name} • ${crisp.skin.name})** for **your** concept:\n\n`
+      : `**HI-FI CHROMA 4k Prompt (${crisp.preset.name} • ${crisp.skin.name})** for **our** scene:\n\n`;
     return `${lead}\`\`\`text\n${crisp.formattedPrompt}\n\`\`\``;
   }
 
   let text = isOperator
-    ? `Here is the canonical breakdown for **your** query${personaName ? ` (**${personaName}**${groupName ? ` • ${groupName}` : ''})` : ''}:\n`
-    : `Here is the canonical breakdown for **our** session${
+    ? `Here is the key rule summary for **your** question${personaName ? ` (**${personaName}**${groupName ? ` • ${groupName}` : ''})` : ''}:\n`
+    : `Here is the key rule summary for **our** session${
         sessionState?.sessionGroups?.length > 1
-          ? ` (${sessionState.sessionGroups.length} active campaign groups)`
+          ? ` (${sessionState.sessionGroups.length} active groups)`
           : groupName
             ? ` (**${groupName}**)`
             : ''
@@ -1437,22 +1457,21 @@ function buildRoleAwareFallbackReply({
   }
 
   if (toolCalls.length > 0) {
-    text += `\n### Engine Math Proof\n`;
     for (const tc of toolCalls) {
       const summaryLine = tc.result?.summary || JSON.stringify(tc.result);
-      text += `- **\`${tc.name}\`**: ${summaryLine}\n`;
+      text += `\n- **Quick Calculation (\`${tc.name}\`):** ${summaryLine}`;
     }
+    text += '\n';
   }
 
   if (ragResults.length > 0) {
-    text += `\n### ${isOperator ? 'Applicable Rules & Lore for You' : 'Canonical Rules & Omnicortex Citations'}\n`;
-    for (const { chunk } of ragResults.slice(0, 4)) {
-      text += `\n#### **${chunk.title}** *(${chunk.citation})*\n${chunk.text}\n`;
+    for (const { chunk } of ragResults.slice(0, 2)) {
+      text += `\n- **${chunk.title}** *(${chunk.citation})*: ${summarizeExcerpt(chunk.text, 260)}`;
     }
   } else {
     text += isOperator
-      ? `\nAsk about **your** 2d10 combat odds, **your** 150-CP / Award Point (AP) build, or Economatrix gear requisitions.`
-      : `\n**We** can audit 150-CP / Award Point (AP) ledgers, calibrate encounter CRs across our campaign groups, or query Omnicortex mechanics.`;
+      ? `\nAsk me about **your** 2d10 combat odds, **your** 150-CP / AP build, gear prices, or rules checks.`
+      : `\nAsk what **we** want to check: 150-CP / AP math, encounter CRs, gear pricing, or multi-group pacing.`;
   }
 
   return text.trim();
@@ -1768,9 +1787,14 @@ export const sendBastionChatMessage = async (options = {}) => {
 
     let finalVisibleText = enriched.cleanText;
 
-    // Append citation badge if RAG matches were found and not already in reply
+    // Append up to 2 unique citation badges if RAG matches were found and not already in reply
     if (ragResults.length > 0 && !finalVisibleText.includes('Omnicortex Citation:')) {
-      finalVisibleText += `\n\n> 📚 *Omnicortex Citation: ${ragResults.map((r) => r.chunk.citation).join(' • ')}*`;
+      const uniqueCitations = Array.from(
+        new Set(ragResults.map((r) => r?.chunk?.citation).filter(Boolean))
+      ).slice(0, 2);
+      if (uniqueCitations.length > 0) {
+        finalVisibleText += `\n\n> 📚 *Omnicortex Citation: ${uniqueCitations.join(' • ')}*`;
+      }
     }
 
     if (typeof onStreamChunk === 'function') {

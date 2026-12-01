@@ -3,11 +3,12 @@ id: "doc-architect-02-economy-and-wealth"
 name: "ECONOMY AND WEALTH"
 fileName: "02 ECONOMY AND WEALTH.md"
 relPath: "architect/02 ECONOMY AND WEALTH.md"
+driveDocId: "1QJZfIGuVFVzw2VQ5wwwhynybbONCgKce6jNQRUpXSmQ"
 isMasterDoc: true
 masterDocId: "doc-architect-02-economy-and-wealth"
 category: "architect_matrix"
 parent: "5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)"
-order: 2
+order: 7
 perspective: "architect"
 entry_type: "Architect Matrix"
 tl: 3

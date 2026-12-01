@@ -3,11 +3,12 @@ id: "doc-operator-1-07-social-manipulation"
 name: "1.07 Social: Manipulation"
 fileName: "1.07.Social.Manipulation.md"
 relPath: "operator/skills/1.07.Social.Manipulation.md"
+driveDocId: "1SFFQ7RpAnRG06xeQoKpzYScmyFn2D3EWvKHDSvFCOAM"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 196
+order: 197
 perspective: "operator"
 entry_type: "Skill Category"
 tl: 3

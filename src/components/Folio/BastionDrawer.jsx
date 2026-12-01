@@ -105,7 +105,7 @@ const CATEGORIES = [
   'Psychology & Metanarrative'
 ];
 
-function buildDefaultBastionGreeting(sessionState) {
+export function buildDefaultBastionGreeting(sessionState) {
   if (sessionState?.isArchitect) {
     const groupCount = sessionState?.sessionGroups?.length || 0;
     const groupNote =
@@ -116,58 +116,58 @@ function buildDefaultBastionGreeting(sessionState) {
       {
         sender: 'bastion',
         isGreeting: true,
-        text: `Ready to assist with our session.${groupNote} Ask about **Encounter CR**, **150-CP / AP Ledgers**, **EUFT Valuation**, **CRISP Visual Prompts**, or **Multi-Group Pacing**. Commands: \`/roll 2d10+6 vs 15\`, \`/persona [concept]\`, \`[X]\` (safety pause), or \`/clear\`.`,
+        text: `Hi — what are we working on?${groupNote} I can help us check rules, balance encounters, price gear, or draft characters. Pick a quick topic below, or use /roll, /persona, or [X].`,
         followUps: [
-          'Should we audit our squad CP/AP ledgers or calibrate encounter CR parity first?',
-          'Do we want to set any Session Zero Lines & Veils or custom directives in the Directives tab?',
+          'Want us to check squad CP/AP totals or set an encounter CR first?',
+          'Need to add any Session Zero Lines & Veils or custom tone rules in Directives?',
         ],
         gems: [
           {
-            label: 'Encounter CR Parity',
+            label: 'Balance Encounter CR',
             point: 'Encounter CR',
-            prompt: 'Break down encounter CR parity and adversary budgeting for our active campaign group.',
+            prompt: 'How should we balance encounter CR and action economy for our active campaign group?',
           },
           {
-            label: 'EUFT Valuation Table',
+            label: 'Price Gear (EUFT)',
             point: 'EUFT Valuation',
-            prompt: 'Show the canonical EUFT Base-5 CR credit valuation formula and Linear Micro-Modifiers for our table.',
+            prompt: 'Give a quick summary of EUFT Base-5 CR credit pricing and micro-modifiers for our table.',
           },
           {
-            label: 'CRISP Visual Prompt',
-            point: 'CRISP Visual Prompts',
-            prompt: 'Generate a CRISP visual prompt (Preset D Establishing Shot) for our current campaign sector.',
+            label: 'HI-FI CHROMA Scene',
+            point: 'Visual Prompts',
+            prompt: 'Generate a 4k HI-FI CHROMA visual prompt (Preset D Establishing Shot) for our current sector.',
           },
         ],
       },
     ];
   }
   const previewTag = sessionState?.isOperatorPreview
-    ? ' *(Operator Preview)*'
+    ? ' (Operator Preview)'
     : '';
   return [
     {
       sender: 'bastion',
       isGreeting: true,
-      text: `Ready to help with your character and rules questions.${previewTag} Ask about **2d10 Combat Odds**, **Your 150-CP / AP Build**, **Economatrix Gear**, or **CRISP Character Art**. Commands: \`/persona [concept]\`, \`/roll 2d10+4 adv vs 15\`, \`[X]\` (safety pause), or \`/clear\`.`,
+      text: `Hi — how can I help with your character or the rules?${previewTag} Ask any question, pick a starter below, or use /roll, /persona, or [X].`,
       followUps: [
-        'Would you like to review your current Skill Stage action economy or audit your 150-CP allocation first?',
-        'Are you looking to price new gear against your Wealth Score or plan your next Award Point (AP) upgrade?',
+        'Want to check how many actions you get per round or review your 150-CP build?',
+        'Looking to price gear against your Wealth Score or spend Award Points (AP)?',
       ],
       gems: [
         {
-          label: 'Your 2d10 Action Economy',
-          point: '2d10 Combat Odds',
-          prompt: 'Break down how many actions you get per round under the 6-Stage Skill Tier economy and how Karma affects your rolls.',
+          label: 'Your Actions & Karma',
+          point: '2d10 Action Economy',
+          prompt: 'Briefly explain how many actions you get per round from Skill Stages and how Karma helps your rolls.',
         },
         {
-          label: '150-CP & AP Build Guide',
+          label: '150-CP & AP Guide',
           point: 'Your 150-CP / AP Build',
-          prompt: 'Summarize how your 150-CP starting budget, 60 free Background SP, 4 free Traits (2 Origin + 2 Occupation), and Award Points (AP) work.',
+          prompt: 'Briefly explain how your 150-CP budget, 60 free Background SP, 6 free Background Traits, and Award Points (AP) work.',
         },
         {
-          label: 'CRISP Portrait Prompt',
-          point: 'CRISP Character Art',
-          prompt: 'Create a CRISP Preset B close-up portrait prompt tailored to your active persona.',
+          label: 'HI-FI CHROMA Portrait',
+          point: 'Character Art',
+          prompt: 'Create a 4k HI-FI CHROMA Preset B close-up portrait prompt for your active persona.',
         },
       ],
     },
@@ -1272,11 +1272,7 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                 {isChatLoading && (
                   <div className="flex items-center gap-2 text-xs text-cyan-400 italic">
                     <div className="w-3 h-3 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
-                    <span>
-                      {sessionState?.isArchitect
-                        ? 'BASTION synchronizing our Co-Architect analysis...'
-                        : 'BASTION analyzing your tactical query...'}
-                    </span>
+                    <span>BASTION is checking the rules...</span>
                   </div>
                 )}
                 <div ref={messagesEndRef} />
@@ -1290,8 +1286,8 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                   onChange={(e) => setInputVal(e.target.value)}
                   placeholder={
                     sessionState?.isArchitect
-                      ? 'Ask our Co-Architect, /roll 2d10+6 vs 15, or /clear...'
-                      : 'Ask your Tactical Advisor, /roll 2d10+4 adv vs 15, or /clear...'
+                      ? 'Ask a rule, price gear, /roll 2d10+6 vs 15, or [X]...'
+                      : 'Ask a rule, check your build, /roll 2d10+4 vs 15, or [X]...'
                   }
                   className="flex-1 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded px-3 py-2 text-xs text-slate-100 outline-none font-mono"
                 />

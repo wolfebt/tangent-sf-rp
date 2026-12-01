@@ -3,11 +3,12 @@ id: "doc-operator-1-03-kitin-rakne"
 name: "1.03 Kitin: Rakne (Infiltration Expression)"
 fileName: "1.03.Kitin.Rakne.md"
 relPath: "operator/species/kitin/1.03.Kitin.Rakne.md"
+driveDocId: "1wh3JPGwd64IaVLFbwml2xgR177OVaMgRwIQHxsGXhBE"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-kitin"
-order: 78
+order: 79
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

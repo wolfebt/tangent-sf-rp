@@ -3,11 +3,12 @@ id: "doc-operator-1-07-mechanics-learning"
 name: "1.07 Mechanics: Learning"
 fileName: "1.07.Mechanics.Learning.md"
 relPath: "operator/skills/1.07.Mechanics.Learning.md"
+driveDocId: "1SwyIvn0Hs_HhRUtWe_MAoVPC6m6CpDp-3gJ7dbMBdDw"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 199
+order: 200
 perspective: "operator"
 entry_type: "Skill Mechanics"
 tl: 3

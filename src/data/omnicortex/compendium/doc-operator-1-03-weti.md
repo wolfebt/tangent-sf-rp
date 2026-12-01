@@ -3,11 +3,12 @@ id: "doc-operator-1-03-weti"
 name: "1.03 Weti"
 fileName: "1.03.Weti.md"
 relPath: "operator/species/xeno/1.03.Weti.md"
+driveDocId: "1zRlP8rUyfn9FcCKuhw7xwOXqEkxmFd7t8aicEua4ioE"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 115
+order: 116
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

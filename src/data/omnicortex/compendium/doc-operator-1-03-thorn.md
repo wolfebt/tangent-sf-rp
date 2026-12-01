@@ -3,11 +3,12 @@ id: "doc-operator-1-03-thorn"
 name: "1.03 Thorn"
 fileName: "1.03.Thorn.md"
 relPath: "operator/species/xeno/1.03.Thorn.md"
+driveDocId: "1CaJaP_0L8HNRvSWTyoVGtKrSMdTg27yds1XOFDTbJ-A"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 112
+order: 113
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

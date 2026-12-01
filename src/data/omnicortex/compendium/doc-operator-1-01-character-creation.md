@@ -3,11 +3,12 @@ id: "doc-operator-1-01-character-creation"
 name: "1.01 CHARACTER CREATION"
 fileName: "1.01 CHARACTER CREATION.md"
 relPath: "operator/1.01 CHARACTER CREATION.md"
+driveDocId: "1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM"
 isMasterDoc: true
 masterDocId: "doc-operator-1-01-character-creation"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 3
+order: 4
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

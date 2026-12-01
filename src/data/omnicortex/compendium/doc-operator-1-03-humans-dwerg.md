@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-dwerg"
 name: "1.03 Humans: Dwerg"
 fileName: "1.03.Humans.Dwerg.md"
 relPath: "operator/species/human/1.03.Humans.Dwerg.md"
+driveDocId: "1pmJtfGXuW_0r9KvXYZ_sX2A2YybEroiNpjr87wjJM8E"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 54
+order: 55
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

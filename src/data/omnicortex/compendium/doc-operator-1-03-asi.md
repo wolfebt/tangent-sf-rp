@@ -3,11 +3,12 @@ id: "doc-operator-1-03-asi"
 name: "1.03 Asi (Lineage Overview)"
 fileName: "1.03.Asi (Asi Base Heritage).md"
 relPath: "operator/species/asi/1.03.Asi (Asi Base Heritage).md"
+driveDocId: "1DY8N_bCJAnasZIzGSr88ILG3MKTkwTsyik27K-bdQzA"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 28
+order: 29
 perspective: "operator"
 entry_type: "Species Lineage"
 tl: 3

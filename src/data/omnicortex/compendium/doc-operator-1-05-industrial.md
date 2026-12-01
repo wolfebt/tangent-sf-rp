@@ -3,11 +3,12 @@ id: "doc-operator-1-05-industrial"
 name: "1.05 Industrial"
 fileName: "1.05.Industrial.md"
 relPath: "operator/origins/1.05.Industrial.md"
+driveDocId: "1U9VWcOGEz8zQKBKxOrK4E-DENCyt9tT0jLSW04yFnhQ"
 isMasterDoc: false
 masterDocId: "doc-operator-1-05-origins"
 category: "operator_rule"
 parent: "doc-operator-1-05-origins"
-order: 165
+order: 166
 perspective: "operator"
 entry_type: "Origin Profile"
 tl: 3

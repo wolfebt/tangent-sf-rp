@@ -3,11 +3,12 @@ id: "doc-operator-1-01-karma"
 name: "1.01 Karma"
 fileName: "1.01.Karma.md"
 relPath: "operator/character_creation/1.01.Karma.md"
+driveDocId: "17L3kQWg1uSY7PW81_1PbQHsH2Kq2DFm8ftDwdarUMnc"
 isMasterDoc: false
 masterDocId: "doc-operator-1-01-character-creation"
 category: "operator_rule"
 parent: "doc-operator-1-01-character-creation"
-order: 10
+order: 11
 perspective: "operator"
 entry_type: "Character Creation Rule"
 tl: 3

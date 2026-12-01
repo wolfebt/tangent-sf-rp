@@ -3,11 +3,12 @@ id: "doc-operator-2-00-equipment"
 name: "2.00 Equipment"
 fileName: "2.00.Equipment.md"
 relPath: "operator/economatrix/2.00.Equipment.md"
+driveDocId: "1r3SmGb_ADZ_c09b58dLp6W1IzCv449scQwUHsBHVVms"
 isMasterDoc: false
 masterDocId: "doc-operator-2-00-economatrix"
 category: "operator_rule"
 parent: "doc-operator-2-00-economatrix"
-order: 230
+order: 231
 perspective: "operator"
 entry_type: "Economatrix Catalog"
 tl: 3

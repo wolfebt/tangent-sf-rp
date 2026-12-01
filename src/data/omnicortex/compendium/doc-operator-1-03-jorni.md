@@ -3,11 +3,12 @@ id: "doc-operator-1-03-jorni"
 name: "1.03 Jorni"
 fileName: "1.03.Jorni.md"
 relPath: "operator/species/xeno/1.03.Jorni.md"
+driveDocId: "15xwBRmefsmNz4pJvdEDJl_fA88hvRWUWe7How9jNUtA"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 70
+order: 71
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

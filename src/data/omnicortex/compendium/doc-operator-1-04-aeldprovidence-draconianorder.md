@@ -3,11 +3,12 @@ id: "doc-operator-1-04-aeldprovidence-draconianorder"
 name: "1.04 Aeld Providence (The Factional Schisms): 3. Draconian Order"
 fileName: "1.04.AeldProvidence.DraconianOrder.md"
 relPath: "operator/factions/1.04.AeldProvidence.DraconianOrder.md"
+driveDocId: "1xFzJNIu_ZlcUOdEg5y7lwjz_LXTlqqGibQXAuOSJnJ8"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-aeldprovidence"
-order: 129
+order: 130
 perspective: "operator"
 entry_type: "Primary Faction Enclave"
 tl: 3

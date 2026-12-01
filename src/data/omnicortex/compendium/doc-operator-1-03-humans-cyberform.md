@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-cyberform"
 name: "1.03 Humans: Cyberform"
 fileName: "1.03.Humans.Cyberform.md"
 relPath: "operator/species/human/1.03.Humans.Cyberform.md"
+driveDocId: "1He6UqmxosYAX6eavMzJepCe70Ot10VkTQ6gyBQaOP8Y"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 51
+order: 52
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

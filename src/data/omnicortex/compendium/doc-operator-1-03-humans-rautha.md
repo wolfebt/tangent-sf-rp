@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-rautha"
 name: "1.03 Humans: Rautha"
 fileName: "1.03.Humans.Rautha.md"
 relPath: "operator/species/human/1.03.Humans.Rautha.md"
+driveDocId: "19tE2SGoBWok6dyxzeA1RUZ8oCcyNcaj7E-9O2TdWFfM"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 67
+order: 68
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

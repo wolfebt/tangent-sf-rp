@@ -3,11 +3,12 @@ id: "doc-operator-1-02-savants"
 name: "1.02 Savants"
 fileName: "1.02.Savants.md"
 relPath: "operator/archetypes/1.02.Savants.md"
+driveDocId: "1lZtpeTt7TKinTLYKuVj1qU7toqCuOFwZQtxuqZBzKTI"
 isMasterDoc: false
 masterDocId: "doc-operator-1-02-archetypes"
 category: "operator_rule"
 parent: "doc-operator-1-02-archetypes"
-order: 18
+order: 19
 perspective: "operator"
 entry_type: "Operator Archetype"
 tl: 3

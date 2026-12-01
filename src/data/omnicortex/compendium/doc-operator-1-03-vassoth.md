@@ -3,11 +3,12 @@ id: "doc-operator-1-03-vassoth"
 name: "1.03 Vassoth"
 fileName: "1.03.Vassoth.md"
 relPath: "operator/species/xeno/1.03.Vassoth.md"
+driveDocId: "17rg6DaHy6Xr81-KUMwUX2K4DPKk14vO_FkNawkaEcIk"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 114
+order: 115
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-architect-99-tech-weaponry-catalog"
 name: "Tech (Weaponry): Catalog"
 fileName: "99.Tech.Weaponry.Catalog.md"
 relPath: "architect/technology/weaponry/99.Tech.Weaponry.Catalog.md"
+driveDocId: "1bMO6g8-Jyk7hR2rxWc1OzUP6Q8XSAp7f4QN5w0P535g"
 isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 32
+order: 37
 perspective: "architect"
 entry_type: "Tech Matrix (weaponry)"
 tl: 3

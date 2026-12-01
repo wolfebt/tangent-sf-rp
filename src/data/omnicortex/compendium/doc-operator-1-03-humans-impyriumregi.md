@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-impyriumregi"
 name: "1.03 Humans: Impyrium Regi"
 fileName: "1.03.Humans.ImpyriumRegi.md"
 relPath: "operator/species/human/1.03.Humans.ImpyriumRegi.md"
+driveDocId: "1SP9SgAfdNpH9m6cFciaMMcskUayfzrcwFtoKyWXTFv4"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 61
+order: 62
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

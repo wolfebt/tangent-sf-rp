@@ -3,11 +3,12 @@ id: "doc-architect-99-companion-functionandexamples"
 name: "Companion: Function Packages & Examples"
 fileName: "99.Companion.FunctionAndExamples.md"
 relPath: "architect/companions/99.Companion.FunctionAndExamples.md"
+driveDocId: "1fCXnBtB6mXp5IYKBzJ9df0GqSdZq2tTGR2eT6kS_DQQ"
 isMasterDoc: false
 masterDocId: "doc-architect-99-modular-companion-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-companion-matrix"
-order: 20
+order: 25
 perspective: "architect"
 entry_type: "Companion Matrix Module"
 tl: 3

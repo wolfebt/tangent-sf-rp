@@ -3,11 +3,12 @@ id: "doc-operator-1-04-aeldprovidence-vajartribes"
 name: "1.04 Aeld Providence (The Factional Schisms): 5. Vajar Tribes (Wilder)"
 fileName: "1.04.AeldProvidence.VajarTribes.md"
 relPath: "operator/factions/1.04.AeldProvidence.VajarTribes.md"
+driveDocId: "1ni1TpHBSQOkqOe7jhb9PUjn1Qh18Obm4l17TaEFIakI"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-aeldprovidence"
-order: 131
+order: 132
 perspective: "operator"
 entry_type: "Primary Faction Enclave"
 tl: 3

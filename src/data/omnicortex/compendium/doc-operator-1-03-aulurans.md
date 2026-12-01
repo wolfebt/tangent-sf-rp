@@ -3,11 +3,12 @@ id: "doc-operator-1-03-aulurans"
 name: "1.03 Aulurans (Lineage Overview)"
 fileName: "1.03.Aulurans (Auluran Base Heritage).md"
 relPath: "operator/species/auluran/1.03.Aulurans (Auluran Base Heritage).md"
+driveDocId: "1owT1E3dV_do-InWR70eqWm7GbMutMewmPGhj-2eco-I"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 37
+order: 38
 perspective: "operator"
 entry_type: "Species Lineage"
 tl: 3

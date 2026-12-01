@@ -3,11 +3,12 @@ id: "doc-architect-99-character-modulef-g-genreandvisuals"
 name: "Character (Modules F–G): Genre & Visual Semiotics"
 fileName: "99.Character.ModuleF_G.GenreAndVisuals.md"
 relPath: "architect/characters/99.Character.ModuleF_G.GenreAndVisuals.md"
+driveDocId: "13x4OU3f-YSfP1qc0eeGoQztiMo45aTKYBNZc75Q-2uM"
 isMasterDoc: false
 masterDocId: "doc-architect-99-modular-character-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-character-matrix"
-order: 11
+order: 16
 perspective: "architect"
 entry_type: "Character Matrix Module"
 tl: 3

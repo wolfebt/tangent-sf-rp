@@ -3,11 +3,12 @@ id: "doc-operator-3-00-vehicularcombat"
 name: "3.00 Vehicular Combat"
 fileName: "3.00.VehicularCombat.md"
 relPath: "operator/combat/3.00.VehicularCombat.md"
+driveDocId: "1sNXolQweyWQSVvnPh3FqDdtovPW5_RD8czMZ5p-AJ20"
 isMasterDoc: false
 masterDocId: "doc-operator-3-00-combat"
 category: "operator_rule"
 parent: "doc-operator-3-00-combat"
-order: 240
+order: 241
 perspective: "operator"
 entry_type: "Combat Module"
 tl: 3

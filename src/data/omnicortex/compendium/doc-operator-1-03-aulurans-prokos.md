@@ -3,11 +3,12 @@ id: "doc-operator-1-03-aulurans-prokos"
 name: "1.03 Aulurans: Prokos"
 fileName: "1.03.Aulurans.Prokos.md"
 relPath: "operator/species/auluran/1.03.Aulurans.Prokos.md"
+driveDocId: "16s9pdXaYIp2h4FxNZo9lgExGj8H0L_tZLZI27wjoWEE"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-aulurans"
-order: 41
+order: 42
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

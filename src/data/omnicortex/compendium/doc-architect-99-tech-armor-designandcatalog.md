@@ -3,11 +3,12 @@ id: "doc-architect-99-tech-armor-designandcatalog"
 name: "Tech (Armor): Armor Design & Catalog"
 fileName: "99.Tech.Armor.DesignAndCatalog.md"
 relPath: "architect/technology/armor/99.Tech.Armor.DesignAndCatalog.md"
+driveDocId: "1pl6WfYBhRiKRhsdSiHmSMjkyGo4Vx0WMj8v3h1MFJbk"
 isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 33
+order: 38
 perspective: "architect"
 entry_type: "Tech Matrix (armor)"
 tl: 3

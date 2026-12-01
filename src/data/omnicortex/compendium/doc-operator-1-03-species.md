@@ -3,11 +3,12 @@ id: "doc-operator-1-03-species"
 name: "1.03 SPECIES"
 fileName: "1.03 SPECIES.md"
 relPath: "operator/1.03 SPECIES.md"
+driveDocId: "1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q"
 isMasterDoc: true
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 21
+order: 22
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

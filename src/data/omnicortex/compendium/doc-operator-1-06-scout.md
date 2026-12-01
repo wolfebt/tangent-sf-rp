@@ -3,11 +3,12 @@ id: "doc-operator-1-06-scout"
 name: "1.06 Scout"
 fileName: "1.06.Scout.md"
 relPath: "operator/occupations/1.06.Scout.md"
+driveDocId: "1D3d0IjOz8SduDic1ao-CZfl0FXLKz1lkIfsGWPOTmDI"
 isMasterDoc: false
 masterDocId: "doc-operator-1-06-occupations"
 category: "operator_rule"
 parent: "doc-operator-1-06-occupations"
-order: 182
+order: 183
 perspective: "operator"
 entry_type: "Occupation Profile"
 tl: 3

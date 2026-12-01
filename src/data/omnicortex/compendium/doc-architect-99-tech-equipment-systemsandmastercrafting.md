@@ -3,11 +3,12 @@ id: "doc-architect-99-tech-equipment-systemsandmastercrafting"
 name: "Tech (Equipment): Systems, Biotech & Mastercrafting"
 fileName: "99.Tech.Equipment.SystemsAndMastercrafting.md"
 relPath: "architect/technology/equipment/99.Tech.Equipment.SystemsAndMastercrafting.md"
+driveDocId: "1igDK2495HCmfImsbqG2m9rZJjGEAjT5eI9nwIdPTJ4U"
 isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 36
+order: 41
 perspective: "architect"
 entry_type: "Tech Matrix (equipment)"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-3-00-damageandlocations"
 name: "3.00 Damage & Hit Locations"
 fileName: "3.00.DamageAndLocations.md"
 relPath: "operator/combat/3.00.DamageAndLocations.md"
+driveDocId: "1_kqujZgX4Qclsf4Wj-tNzJH1dmTKUQCgWUwdd6XaynM"
 isMasterDoc: false
 masterDocId: "doc-operator-3-00-combat"
 category: "operator_rule"
 parent: "doc-operator-3-00-combat"
-order: 238
+order: 239
 perspective: "operator"
 entry_type: "Combat Module"
 tl: 3

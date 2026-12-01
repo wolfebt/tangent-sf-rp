@@ -3,11 +3,12 @@ id: "doc-operator-1-07-mechanics-skillgroups"
 name: "1.07 Mechanics: Skill Groups & Titles"
 fileName: "1.07.Mechanics.SkillGroups.md"
 relPath: "operator/skills/1.07.Mechanics.SkillGroups.md"
+driveDocId: "1NvRg937Asu-cz5ubKoovmrW22zsBMS--ZBqUJVYv2gk"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 201
+order: 202
 perspective: "operator"
 entry_type: "Skill Mechanics"
 tl: 3

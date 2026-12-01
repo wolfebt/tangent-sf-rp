@@ -3,11 +3,12 @@ id: "doc-operator-1-03-synthetics-intellectconstruct"
 name: "1.03 Synthetics: Intellect Construct"
 fileName: "1.03.Synthetics.IntellectConstruct.md"
 relPath: "operator/species/synthetic/1.03.Synthetics.IntellectConstruct.md"
+driveDocId: "1s65yN772JKpSytkNqLg1ykffAQZ5vLdtm9g3NDV-XKA"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-synthetics"
-order: 106
+order: 107
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

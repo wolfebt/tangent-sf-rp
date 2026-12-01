@@ -3,11 +3,12 @@ id: "doc-operator-1-03-asi-tozen"
 name: "1.03 Asi: Tozen"
 fileName: "1.03.Asi.Tozen.md"
 relPath: "operator/species/asi/1.03.Asi.Tozen.md"
+driveDocId: "1nxvw2JvC5wAkrvawbpz7fQkCqAtmTKpdJuPf61SKgHY"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-asi"
-order: 34
+order: 35
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

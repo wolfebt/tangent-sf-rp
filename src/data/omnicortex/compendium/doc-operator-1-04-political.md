@@ -3,11 +3,12 @@ id: "doc-operator-1-04-political"
 name: "1.04 Archetypal: 15. Political"
 fileName: "1.04.Political.md"
 relPath: "operator/factions/secondary/1.04.Political.md"
+driveDocId: "11RtE8gjf4iLjpdX4VnIr6edM8HXLksqC_kR2t-vCHNE"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 148
+order: 149
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-2-00-weaponmodifications"
 name: "2.00 Weapon Modifications"
 fileName: "2.00.WeaponModifications.md"
 relPath: "operator/economatrix/2.00.WeaponModifications.md"
+driveDocId: "1nKM_0GmJTmTvax8fqHlNyViCTyAKKMI_zH56f-kzafI"
 isMasterDoc: false
 masterDocId: "doc-operator-2-00-economatrix"
 category: "operator_rule"
 parent: "doc-operator-2-00-economatrix"
-order: 234
+order: 235
 perspective: "operator"
 entry_type: "Economatrix Catalog"
 tl: 3

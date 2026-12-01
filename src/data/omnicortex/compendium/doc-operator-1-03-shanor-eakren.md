@@ -3,11 +3,12 @@ id: "doc-operator-1-03-shanor-eakren"
 name: "1.03 Sha'Nor: Eakren"
 fileName: "1.03.ShaNor.Eakren.md"
 relPath: "operator/species/shanor/1.03.ShaNor.Eakren.md"
+driveDocId: "1l8ZQvXLN1P3wFLqubSJUWf1hX6Nalih_fajXI9_rK6k"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-shanor"
-order: 97
+order: 98
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-04-spaceexploration"
 name: "1.04 Archetypal: 20. Space Exploration"
 fileName: "1.04.SpaceExploration.md"
 relPath: "operator/factions/secondary/1.04.SpaceExploration.md"
+driveDocId: "16U29H-RRV0jPwY53_KtLw8T7EO0XnJaR_5sTbF3SsDw"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 153
+order: 154
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

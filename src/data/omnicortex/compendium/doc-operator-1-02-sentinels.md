@@ -3,11 +3,12 @@ id: "doc-operator-1-02-sentinels"
 name: "1.02 Sentinels"
 fileName: "1.02.Sentinels.md"
 relPath: "operator/archetypes/1.02.Sentinels.md"
+driveDocId: "1Lhq1NSt0G7BlDKkvQ5qsGJgba6hKcvtOZHSUuLY64Gg"
 isMasterDoc: false
 masterDocId: "doc-operator-1-02-archetypes"
 category: "operator_rule"
 parent: "doc-operator-1-02-archetypes"
-order: 15
+order: 16
 perspective: "operator"
 entry_type: "Operator Archetype"
 tl: 3

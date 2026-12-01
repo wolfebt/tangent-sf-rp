@@ -101,7 +101,7 @@ export const DBMContainer = () => {
 
   // Bastion Modal States
   const [bastionMessages, setBastionMessages] = useState([
-    { role: 'model', text: 'Bastion initialized. Greetings, ARCHITECT! How may I assist with database entries, rules, mechanics, or universe architecture today?' }
+    { role: 'model', text: 'Hi — what can I help us look up, check, or build in the database today?' }
   ]);
   const [bastionInput, setBastionInput] = useState('');
   const [apiKey, setApiKey] = useState(() => getGeminiApiKey());

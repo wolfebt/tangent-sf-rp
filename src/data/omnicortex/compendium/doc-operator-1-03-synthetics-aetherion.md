@@ -3,11 +3,12 @@ id: "doc-operator-1-03-synthetics-aetherion"
 name: "1.03 Synthetics: Aetherion"
 fileName: "1.03.Synthetics.Aetherion.md"
 relPath: "operator/species/synthetic/1.03.Synthetics.Aetherion.md"
+driveDocId: "11rMpJkK3xgsKL5o-zkiVAOrcu8EW9xHdDzos7QGeQJs"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-synthetics"
-order: 104
+order: 105
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

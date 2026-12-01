@@ -3,11 +3,12 @@ id: "doc-operator-1-07-mechanics-specialization"
 name: "1.07 Mechanics: Specialization"
 fileName: "1.07.Mechanics.Specialization.md"
 relPath: "operator/skills/1.07.Mechanics.Specialization.md"
+driveDocId: "17eBeZumKO-iLADA-ULiT74NWRQMXr96pq2kdTDK1afM"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 203
+order: 204
 perspective: "operator"
 entry_type: "Skill Mechanics"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-2-00-mecha-nauticalandwalkers"
 name: "2.00 Mecha: Watercraft, Power Armor & Walkers"
 fileName: "2.00.Mecha.NauticalAndWalkers.md"
 relPath: "operator/economatrix/2.00.Mecha.NauticalAndWalkers.md"
+driveDocId: "1kz9VmwOS-vnAjwM7Ah4Lj4D50BWpVz4Ypwa39S-v2Gc"
 isMasterDoc: false
 masterDocId: "doc-operator-2-00-economatrix"
 category: "operator_rule"
 parent: "doc-operator-2-00-mecha"
-order: 233
+order: 234
 perspective: "operator"
 entry_type: "Economatrix Catalog"
 tl: 3

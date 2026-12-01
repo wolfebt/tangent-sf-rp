@@ -3,11 +3,12 @@ id: "doc-operator-1-03-synthetics-mekan"
 name: "1.03 Synthetics: Mekan"
 fileName: "1.03.Synthetics.Mekan.md"
 relPath: "operator/species/synthetic/1.03.Synthetics.Mekan.md"
+driveDocId: "1hzglf011Ae2mHxUPKQjCOBBSac5V1Vy5H3CSzEZmfBU"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-synthetics"
-order: 107
+order: 108
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

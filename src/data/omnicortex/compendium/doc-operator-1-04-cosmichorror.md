@@ -3,11 +3,12 @@ id: "doc-operator-1-04-cosmichorror"
 name: "1.04 Archetypal: 06. Cosmic Horror"
 fileName: "1.04.CosmicHorror.md"
 relPath: "operator/factions/secondary/1.04.CosmicHorror.md"
+driveDocId: "1XfpciOOy_r01STrfr2W1yDQIzdmA-_hBo2w1FDGOcrQ"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 139
+order: 140
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

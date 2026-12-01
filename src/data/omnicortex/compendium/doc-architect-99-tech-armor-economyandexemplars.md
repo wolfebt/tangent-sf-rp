@@ -3,11 +3,12 @@ id: "doc-architect-99-tech-armor-economyandexemplars"
 name: "Tech (Armor): Armor Economy & Exemplars"
 fileName: "99.Tech.Armor.EconomyAndExemplars.md"
 relPath: "architect/technology/armor/99.Tech.Armor.EconomyAndExemplars.md"
+driveDocId: "1Xu8cwdGj06YsPNiubWxJqN-kCRJ2YLv9aJ7VEUIYRd0"
 isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 34
+order: 39
 perspective: "architect"
 entry_type: "Tech Matrix (armor)"
 tl: 3

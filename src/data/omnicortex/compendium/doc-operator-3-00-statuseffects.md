@@ -3,11 +3,12 @@ id: "doc-operator-3-00-statuseffects"
 name: "3.00 Status Effects"
 fileName: "3.00.StatusEffects.md"
 relPath: "operator/combat/3.00.StatusEffects.md"
+driveDocId: "1M8Km3rzQpADuziB4IJN8dyxJ8PA4IgRq8zyL1DPtS5Q"
 isMasterDoc: false
 masterDocId: "doc-operator-3-00-combat"
 category: "operator_rule"
 parent: "doc-operator-3-00-combat"
-order: 237
+order: 238
 perspective: "operator"
 entry_type: "Combat Module"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-architect-04-03-bestiaryandxenofauna"
 name: "Bestiary & Xenofauna"
 fileName: "04.03.BestiaryAndXenofauna.md"
 relPath: "architect/characters/04.03.BestiaryAndXenofauna.md"
+driveDocId: "1JeadAxZBzCHeB81wEb4KemmsWJUICtQSEYG27cFmXjE"
 isMasterDoc: false
 masterDocId: "doc-architect-99-modular-character-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-character-matrix"
-order: 12
+order: 17
 perspective: "architect"
 entry_type: "Character Matrix Module"
 tl: 3

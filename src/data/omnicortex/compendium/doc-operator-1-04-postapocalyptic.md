@@ -3,11 +3,12 @@ id: "doc-operator-1-04-postapocalyptic"
 name: "1.04 Archetypal: 16. Post-Apocalyptic"
 fileName: "1.04.PostApocalyptic.md"
 relPath: "operator/factions/secondary/1.04.PostApocalyptic.md"
+driveDocId: "1FN7bD90jq3LKIwSjzfnQBrqODeuzhM_MXEgJXsrcC8g"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 149
+order: 150
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

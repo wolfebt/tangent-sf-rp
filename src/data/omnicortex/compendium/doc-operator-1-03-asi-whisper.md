@@ -3,11 +3,12 @@ id: "doc-operator-1-03-asi-whisper"
 name: "1.03 Asi: Whisper"
 fileName: "1.03.Asi.Whisper.md"
 relPath: "operator/species/asi/1.03.Asi.Whisper.md"
+driveDocId: "1sY67DJy9N2EPWxvhyC7MgUoO1eD0I52ukJANEFX-Wmc"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-asi"
-order: 35
+order: 36
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

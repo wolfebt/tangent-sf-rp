@@ -254,3 +254,39 @@ test('Omnicortex Compendium: No Dummy File-Path Placeholders in Seed or Markdown
   }
 });
 
+test('Omnicortex Compendium: Includes 5 Root SSOT Docs, 6 Architect Schema Docs, 2d10 Analysis, and driveDocId Links', () => {
+  const seed = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
+  assert.equal(seed.length, 310, `Expected 310 canonical + supplemental compendium articles, got ${seed.length}`);
+
+  const seedById = new Map(seed.map((a) => [a.id, a]));
+  const expectedAddedIds = [
+    'doc-architect-00-00-master-codex-index',
+    'doc-architect-00-00-readme',
+    'doc-architect-00-01-bastion-system-prompt-routing-manifest',
+    'doc-architect-00-02-bastion-core-formulas-errata-engine',
+    'doc-architect-00-03-aesthetics-hi-fi-chroma-image-prompt-engine',
+    'doc-architect-99-schema-bastionlinterandvalidator',
+    'doc-architect-99-schema-operatorcharacter',
+    'doc-architect-99-schema-equipmentandweaponry',
+    'doc-architect-99-schema-mechaandautomata',
+    'doc-architect-99-schema-architectureandbase',
+    'doc-architect-99-schema-planetarysystem',
+    'doc-operator-1-00-2d10-analysis'
+  ];
+
+  for (const id of expectedAddedIds) {
+    const entry = seedById.get(id);
+    assert(entry, `Added compendium article ${id} missing from compendiumSeed.json`);
+    assert(entry.description && entry.description.length > 500, `Added compendium article ${id} must contain full body text`);
+    assert(
+      entry.parent === '1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)' ||
+      entry.parent === '5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)' ||
+      seedById.has(entry.parent),
+      `Added article ${id} has orphaned parent: ${entry.parent}`
+    );
+  }
+
+  const driveIdCount = seed.filter((a) => Boolean(a.driveDocId)).length;
+  assert(driveIdCount >= 309, `Expected >= 309 articles with driveDocId, got ${driveIdCount}`);
+});
+

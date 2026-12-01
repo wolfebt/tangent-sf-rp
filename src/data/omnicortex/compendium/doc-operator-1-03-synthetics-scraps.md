@@ -3,11 +3,12 @@ id: "doc-operator-1-03-synthetics-scraps"
 name: "1.03 Synthetics: Scraps"
 fileName: "1.03.Synthetics.Scraps.md"
 relPath: "operator/species/synthetic/1.03.Synthetics.Scraps.md"
+driveDocId: "1eFd2KByj48KAikPZzlq-6CCA1OqyJiP9EFKtL_XgW1U"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-synthetics"
-order: 100
+order: 101
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

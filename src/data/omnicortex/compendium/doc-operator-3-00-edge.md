@@ -3,11 +3,12 @@ id: "doc-operator-3-00-edge"
 name: "3.00 Edge"
 fileName: "3.00.Edge.md"
 relPath: "operator/combat/3.00.Edge.md"
+driveDocId: "1FVlWHcDfXX0eQb2PWLZkd84X8tJmrQFwqbjJcF95kRk"
 isMasterDoc: false
 masterDocId: "doc-operator-3-00-combat"
 category: "operator_rule"
 parent: "doc-operator-3-00-combat"
-order: 236
+order: 237
 perspective: "operator"
 entry_type: "Combat Module"
 tl: 3

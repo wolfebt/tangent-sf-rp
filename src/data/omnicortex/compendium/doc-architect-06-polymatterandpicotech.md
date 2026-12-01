@@ -3,11 +3,12 @@ id: "doc-architect-06-polymatterandpicotech"
 name: "Poly-Matter & Picotech"
 fileName: "06.PolyMatterAndPicotech.md"
 relPath: "architect/technology/core/06.PolyMatterAndPicotech.md"
+driveDocId: "1tLFg8RxtNezcMYgzMuXzUtd3v_Gl12evW-nOsJVA8QE"
 isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 30
+order: 35
 perspective: "architect"
 entry_type: "Tech Matrix (core)"
 tl: 3

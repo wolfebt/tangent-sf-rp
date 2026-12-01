@@ -3,11 +3,12 @@ id: "doc-operator-1-04-planetary"
 name: "1.04 Archetypal: 14. Planetary"
 fileName: "1.04.Planetary.md"
 relPath: "operator/factions/secondary/1.04.Planetary.md"
+driveDocId: "1sov5fSFdkzGT3r2TdzeVD2BOAAVuTvns6zggp80uxFo"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 147
+order: 148
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

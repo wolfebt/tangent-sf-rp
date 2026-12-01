@@ -3,11 +3,12 @@ id: "doc-operator-2-00-wealthandliquidity"
 name: "2.00 The Wealth Matrix & Liquid Interface"
 fileName: "2.00.WealthAndLiquidity.md"
 relPath: "operator/economatrix/2.00.WealthAndLiquidity.md"
+driveDocId: "1IrGPES5a8AQMVb2n0O4ilMCxHkqrjBrUo47kPmV0CG8"
 isMasterDoc: false
 masterDocId: "doc-operator-2-00-economatrix"
 category: "operator_rule"
 parent: "doc-operator-2-00-economatrix"
-order: 223
+order: 224
 perspective: "operator"
 entry_type: "Economatrix Catalog"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-03-qeric"
 name: "1.03 Qeric"
 fileName: "1.03.Qeric.md"
 relPath: "operator/species/xeno/1.03.Qeric.md"
+driveDocId: "1rburfhltc-UJKBmBL6OcoNsR7ECj-L0Ck1kxD5-NsHE"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 92
+order: 93
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

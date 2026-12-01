@@ -3,11 +3,12 @@ id: "doc-operator-1-07-mechanics-synergyandadvantage"
 name: "1.07 Mechanics: Synergy & Advantage"
 fileName: "1.07.Mechanics.SynergyAndAdvantage.md"
 relPath: "operator/skills/1.07.Mechanics.SynergyAndAdvantage.md"
+driveDocId: "1DBNZ_dwGuDiOqxAHWoUE9uBwqh86MNF0Q4-KQw3F-RQ"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 204
+order: 205
 perspective: "operator"
 entry_type: "Skill Mechanics"
 tl: 3

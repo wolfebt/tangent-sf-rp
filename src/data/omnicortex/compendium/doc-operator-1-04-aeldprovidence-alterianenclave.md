@@ -3,11 +3,12 @@ id: "doc-operator-1-04-aeldprovidence-alterianenclave"
 name: "1.04 Aeld Providence (The Factional Schisms): 1. Alterian Enclave (Celestine)"
 fileName: "1.04.AeldProvidence.AlterianEnclave.md"
 relPath: "operator/factions/1.04.AeldProvidence.AlterianEnclave.md"
+driveDocId: "17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-aeldprovidence"
-order: 127
+order: 128
 perspective: "operator"
 entry_type: "Primary Faction Enclave"
 tl: 3

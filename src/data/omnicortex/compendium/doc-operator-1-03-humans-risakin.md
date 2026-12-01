@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-risakin"
 name: "1.03 Humans: Risakin"
 fileName: "1.03.Humans.Risakin.md"
 relPath: "operator/species/human/1.03.Humans.Risakin.md"
+driveDocId: "1F2nf4BoReMg3a0Vv1LdpQo82scxWVDVTuywrFQ3Vh2Y"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 68
+order: 69
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

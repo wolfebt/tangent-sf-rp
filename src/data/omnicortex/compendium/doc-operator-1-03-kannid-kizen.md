@@ -3,11 +3,12 @@ id: "doc-operator-1-03-kannid-kizen"
 name: "1.03 Kannid: Kizen"
 fileName: "1.03.Kannid.Kizen.md"
 relPath: "operator/species/kannid/1.03.Kannid.Kizen.md"
+driveDocId: "171gh2gBUkGl7V1OWw8P004kWPYXg31Xrs3Jw2nxfFcU"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-kannid"
-order: 72
+order: 73
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-03-aulurans-dar"
 name: "1.03 Aulurans: Dar"
 fileName: "1.03.Aulurans.Dar.md"
 relPath: "operator/species/auluran/1.03.Aulurans.Dar.md"
+driveDocId: "19kQ3_pnt9z82vwbciumBnfE2prCbzoF1JtIuMu-my_0"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-aulurans"
-order: 38
+order: 39
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

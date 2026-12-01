@@ -3,11 +3,12 @@ id: "doc-operator-1-04-impyrium-dominion"
 name: "1.04 Impyrium: Impyrium Dominion (The Shadow of the Sun)"
 fileName: "1.04.Impyrium.Dominion.md"
 relPath: "operator/factions/1.04.Impyrium.Dominion.md"
+driveDocId: "1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 132
+order: 133
 perspective: "operator"
 entry_type: "Primary Faction"
 tl: 3

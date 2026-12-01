@@ -3,11 +3,12 @@ id: "doc-operator-1-07-combat"
 name: "1.07 Combat"
 fileName: "1.07.Combat.md"
 relPath: "operator/skills/1.07.Combat.md"
+driveDocId: "1V-dpa2FipqAYWAg9FtwxIdg41uCMNX-VxyVj_5a9_zw"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 197
+order: 198
 perspective: "operator"
 entry_type: "Skill Category"
 tl: 3

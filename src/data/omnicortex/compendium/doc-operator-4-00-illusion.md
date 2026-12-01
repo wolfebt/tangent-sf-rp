@@ -3,11 +3,12 @@ id: "doc-operator-4-00-illusion"
 name: "4.00 Illusion"
 fileName: "4.00.Illusion.md"
 relPath: "operator/metaphysics/4.00.Illusion.md"
+driveDocId: "1RiBfbS8GmPC-bvM93JSr7irxyTbjVjSPIWWXkIlH9mc"
 isMasterDoc: false
 masterDocId: "doc-operator-4-00-metaphysics"
 category: "operator_rule"
 parent: "doc-operator-4-00-metaphysics"
-order: 246
+order: 247
 perspective: "operator"
 entry_type: "Metaphysics Discipline"
 tl: 3

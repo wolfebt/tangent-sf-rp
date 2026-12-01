@@ -3,11 +3,12 @@ id: "doc-architect-99-modular-faction-matrix"
 name: "MODULAR FACTION MATRIX"
 fileName: "99. MODULAR FACTION MATRIX.md"
 relPath: "architect/99. MODULAR FACTION MATRIX.md"
+driveDocId: "1bZWmVyuj0J8ex050nOfm0gWz3pNCfDiIc9WPwVLTJMI"
 isMasterDoc: true
 masterDocId: "doc-architect-99-modular-faction-matrix"
 category: "architect_matrix"
 parent: "5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)"
-order: 17
+order: 22
 perspective: "architect"
 entry_type: "Architect Matrix"
 tl: 3

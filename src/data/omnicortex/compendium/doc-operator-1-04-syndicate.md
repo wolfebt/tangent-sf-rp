@@ -3,11 +3,12 @@ id: "doc-operator-1-04-syndicate"
 name: "1.04 Incorporated Planetary Syndication (Syndicate)"
 fileName: "1.04.Syndicate.md"
 relPath: "operator/factions/1.04.Syndicate.md"
+driveDocId: "1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 118
+order: 119
 perspective: "operator"
 entry_type: "Primary Faction"
 tl: 3

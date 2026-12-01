@@ -3,11 +3,12 @@ id: "doc-operator-1-04-supernatural"
 name: "1.04 Archetypal: 24. Supernatural"
 fileName: "1.04.Supernatural.md"
 relPath: "operator/factions/secondary/1.04.Supernatural.md"
+driveDocId: "1xDpXp6jF7N2_TuD1euwYhm8YlSA-kpOM_TXVG51qNh0"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 157
+order: 158
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

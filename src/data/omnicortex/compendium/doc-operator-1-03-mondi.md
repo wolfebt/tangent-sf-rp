@@ -3,11 +3,12 @@ id: "doc-operator-1-03-mondi"
 name: "1.03 Mondi"
 fileName: "1.03.Mondi.md"
 relPath: "operator/species/xeno/1.03.Mondi.md"
+driveDocId: "1d5Bx0RjDUQ9Xj2ZFfgnuc9hxYy3X3SU-aG8_tBkqAjo"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 83
+order: 84
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

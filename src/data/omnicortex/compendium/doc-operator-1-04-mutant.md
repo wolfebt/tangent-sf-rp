@@ -3,11 +3,12 @@ id: "doc-operator-1-04-mutant"
 name: "1.04 Archetypal: 13. Mutant"
 fileName: "1.04.Mutant.md"
 relPath: "operator/factions/secondary/1.04.Mutant.md"
+driveDocId: "1NhvgYJRm3SeLzSBOUnAI9jcHLzdTXYEEInDiBh-kuK8"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 146
+order: 147
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

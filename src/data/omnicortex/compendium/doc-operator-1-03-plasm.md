@@ -3,11 +3,12 @@ id: "doc-operator-1-03-plasm"
 name: "1.03 Plasm"
 fileName: "1.03.Plasm.md"
 relPath: "operator/species/xeno/1.03.Plasm.md"
+driveDocId: "13yIpq1YVr5AlkaSra7gFtXq8z3vxqluji9_rcBWQWMU"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 87
+order: 88
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

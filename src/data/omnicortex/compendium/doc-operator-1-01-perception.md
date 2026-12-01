@@ -3,11 +3,12 @@ id: "doc-operator-1-01-perception"
 name: "1.01 Perception"
 fileName: "1.01.Perception.md"
 relPath: "operator/character_creation/1.01.Perception.md"
+driveDocId: "1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA"
 isMasterDoc: false
 masterDocId: "doc-operator-1-01-character-creation"
 category: "operator_rule"
 parent: "doc-operator-1-01-character-creation"
-order: 8
+order: 9
 perspective: "operator"
 entry_type: "Character Creation Rule"
 tl: 3

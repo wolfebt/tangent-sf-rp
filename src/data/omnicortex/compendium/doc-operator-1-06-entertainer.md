@@ -3,11 +3,12 @@ id: "doc-operator-1-06-entertainer"
 name: "1.06 Entertainer"
 fileName: "1.06.Entertainer.md"
 relPath: "operator/occupations/1.06.Entertainer.md"
+driveDocId: "1HGcCR3GGL67jOOuOc5Qw4s--6CyNYCa2Pm9-yWm0ahc"
 isMasterDoc: false
 masterDocId: "doc-operator-1-06-occupations"
 category: "operator_rule"
 parent: "doc-operator-1-06-occupations"
-order: 178
+order: 179
 perspective: "operator"
 entry_type: "Occupation Profile"
 tl: 3

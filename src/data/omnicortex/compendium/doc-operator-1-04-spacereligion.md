@@ -3,11 +3,12 @@ id: "doc-operator-1-04-spacereligion"
 name: "1.04 Archetypal: 22. Space Religion"
 fileName: "1.04.SpaceReligion.md"
 relPath: "operator/factions/secondary/1.04.SpaceReligion.md"
+driveDocId: "14aQcZvpYCmT6uqpgosmd6IC1Fv60kdWuteHhUn2AKRM"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 155
+order: 156
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-04-religiouscult"
 name: "1.04 Archetypal: 18. Religious Cult"
 fileName: "1.04.ReligiousCult.md"
 relPath: "operator/factions/secondary/1.04.ReligiousCult.md"
+driveDocId: "1LglYO-zunjKz_sScQ9p0059SNdH4bxupAsUMXeIg_Vw"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 151
+order: 152
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

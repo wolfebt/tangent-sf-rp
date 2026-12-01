@@ -3,11 +3,12 @@ id: "doc-operator-1-04-coalition"
 name: "1.04 Coalition of Independent Worlds"
 fileName: "1.04.Coalition.md"
 relPath: "operator/factions/1.04.Coalition.md"
+driveDocId: "15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 120
+order: 121
 perspective: "operator"
 entry_type: "Primary Faction"
 tl: 3

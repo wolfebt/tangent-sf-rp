@@ -3,11 +3,12 @@ id: "doc-operator-1-04-entaricombine"
 name: "1.04 The Entari Combine"
 fileName: "1.04.EntariCombine.md"
 relPath: "operator/factions/1.04.EntariCombine.md"
+driveDocId: "1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 119
+order: 120
 perspective: "operator"
 entry_type: "Primary Faction"
 tl: 3

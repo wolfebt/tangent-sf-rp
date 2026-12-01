@@ -3,11 +3,12 @@ id: "doc-operator-1-06-specialist"
 name: "1.06 Specialist"
 fileName: "1.06.Specialist.md"
 relPath: "operator/occupations/1.06.Specialist.md"
+driveDocId: "1nKauxPCQkG3i7AX0HfHu3LBlWcRexuB4Y07EfGFOBeU"
 isMasterDoc: false
 masterDocId: "doc-operator-1-06-occupations"
 category: "operator_rule"
 parent: "doc-operator-1-06-occupations"
-order: 184
+order: 185
 perspective: "operator"
 entry_type: "Occupation Profile"
 tl: 3

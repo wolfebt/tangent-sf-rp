@@ -3,11 +3,12 @@ id: "doc-operator-2-00-mecha-militaryandaerospace"
 name: "2.00 Mecha: Military Ground, Aircraft & Spacecraft"
 fileName: "2.00.Mecha.MilitaryAndAerospace.md"
 relPath: "operator/economatrix/2.00.Mecha.MilitaryAndAerospace.md"
+driveDocId: "1Hx4yQljPNxXI9hN9Yi21dXF07Lhi0eWCYlc_vU4nTbs"
 isMasterDoc: false
 masterDocId: "doc-operator-2-00-economatrix"
 category: "operator_rule"
 parent: "doc-operator-2-00-mecha"
-order: 232
+order: 233
 perspective: "operator"
 entry_type: "Economatrix Catalog"
 tl: 3

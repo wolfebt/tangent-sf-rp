@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-janissary"
 name: "1.03 Humans: Janissary"
 fileName: "1.03.Humans.Janissary.md"
 relPath: "operator/species/human/1.03.Humans.Janissary.md"
+driveDocId: "1O_V-xXhO_1CAtbh2AFToNdLf8iV9SvVP1Y_rJS2XanY"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 62
+order: 63
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

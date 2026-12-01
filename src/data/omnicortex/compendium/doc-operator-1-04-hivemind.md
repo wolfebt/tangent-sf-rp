@@ -3,11 +3,12 @@ id: "doc-operator-1-04-hivemind"
 name: "1.04 Archetypal: 09. Hive Mind"
 fileName: "1.04.HiveMind.md"
 relPath: "operator/factions/secondary/1.04.HiveMind.md"
+driveDocId: "1E7Pu6AjlCXUjuJRYmIRDmvpYteDMBN5k32djganqE5o"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 142
+order: 143
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

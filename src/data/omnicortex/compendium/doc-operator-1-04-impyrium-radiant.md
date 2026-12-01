@@ -3,11 +3,12 @@ id: "doc-operator-1-04-impyrium-radiant"
 name: "1.04 Impyrium: Radiant Impyrium (The Enlightened Age)"
 fileName: "1.04.Impyrium.Radiant.md"
 relPath: "operator/factions/1.04.Impyrium.Radiant.md"
+driveDocId: "1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 133
+order: 134
 perspective: "operator"
 entry_type: "Primary Faction"
 tl: 3

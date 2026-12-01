@@ -3,11 +3,12 @@ id: "doc-architect-02-economy-interstellartrade"
 name: "Economy: Interstellar Trade & Commerce"
 fileName: "02.Economy.InterstellarTrade.md"
 relPath: "architect/economy/02.Economy.InterstellarTrade.md"
+driveDocId: "1HPrW_6zjDvpCu1cMeNyvbcTm0hAUVclgy8IFiTRx-8A"
 isMasterDoc: false
 masterDocId: "doc-architect-02-economy-and-wealth"
 category: "architect_matrix"
 parent: "doc-architect-02-economy-and-wealth"
-order: 4
+order: 9
 perspective: "architect"
 entry_type: "Economic Matrix"
 tl: 3

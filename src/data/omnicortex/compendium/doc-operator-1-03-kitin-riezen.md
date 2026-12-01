@@ -3,11 +3,12 @@ id: "doc-operator-1-03-kitin-riezen"
 name: "1.03 Kitin: Riezen (Divergent Swarm)"
 fileName: "1.03.Kitin.Riezen.md"
 relPath: "operator/species/kitin/1.03.Kitin.Riezen.md"
+driveDocId: "1TKRlTm6inQnD7y2MhDWyHdw6cDN20NxFcAEMDkhcMnc"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-kitin"
-order: 79
+order: 80
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

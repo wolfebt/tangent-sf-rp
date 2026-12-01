@@ -3,11 +3,12 @@ id: "doc-operator-1-08-karmafeatures"
 name: "1.08 Karma Features"
 fileName: "1.08.KarmaFeatures.md"
 relPath: "operator/features/1.08.KarmaFeatures.md"
+driveDocId: "12_sILRWMfyyu4z_Om2C8CNAYMdFJtnPKSO2ujZLpji0"
 isMasterDoc: false
 masterDocId: "doc-operator-1-08-features"
 category: "operator_rule"
 parent: "doc-operator-1-08-features"
-order: 213
+order: 214
 perspective: "operator"
 entry_type: "Feature Catalog"
 tl: 3

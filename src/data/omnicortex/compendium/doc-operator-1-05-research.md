@@ -3,11 +3,12 @@ id: "doc-operator-1-05-research"
 name: "1.05 Research"
 fileName: "1.05.Research.md"
 relPath: "operator/origins/1.05.Research.md"
+driveDocId: "17DKkRhxrIB0N30aBPycPM_azS8yqgq_3WYCCdvOD4dI"
 isMasterDoc: false
 masterDocId: "doc-operator-1-05-origins"
 category: "operator_rule"
 parent: "doc-operator-1-05-origins"
-order: 168
+order: 169
 perspective: "operator"
 entry_type: "Origin Profile"
 tl: 3

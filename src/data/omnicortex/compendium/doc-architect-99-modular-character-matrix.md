@@ -3,11 +3,12 @@ id: "doc-architect-99-modular-character-matrix"
 name: "MODULAR CHARACTER MATRIX"
 fileName: "99. MODULAR CHARACTER MATRIX.md"
 relPath: "architect/99. MODULAR CHARACTER MATRIX.md"
+driveDocId: "1MleFCRMsm2K2wolfasOz7aJDduDK124m4WUgw8h-aNc"
 isMasterDoc: true
 masterDocId: "doc-architect-99-modular-character-matrix"
 category: "architect_matrix"
 parent: "5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)"
-order: 6
+order: 11
 perspective: "architect"
 entry_type: "Architect Matrix"
 tl: 3

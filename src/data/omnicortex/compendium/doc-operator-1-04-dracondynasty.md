@@ -3,11 +3,12 @@ id: "doc-operator-1-04-dracondynasty"
 name: "1.04 The Dracon Dynasty"
 fileName: "1.04.DraconDynasty.md"
 relPath: "operator/factions/1.04.DraconDynasty.md"
+driveDocId: "1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 117
+order: 118
 perspective: "operator"
 entry_type: "Primary Faction"
 tl: 3

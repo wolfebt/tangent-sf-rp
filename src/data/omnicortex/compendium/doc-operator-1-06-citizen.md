@@ -3,11 +3,12 @@ id: "doc-operator-1-06-citizen"
 name: "1.06 Citizen"
 fileName: "1.06.Citizen.md"
 relPath: "operator/occupations/1.06.Citizen.md"
+driveDocId: "1gJ_gXlmyKmUCvF-vDRHaF4kPj85i393ZkuGpCcTTfcQ"
 isMasterDoc: false
 masterDocId: "doc-operator-1-06-occupations"
 category: "operator_rule"
 parent: "doc-operator-1-06-occupations"
-order: 175
+order: 176
 perspective: "operator"
 entry_type: "Occupation Profile"
 tl: 3

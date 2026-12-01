@@ -3,11 +3,12 @@ id: "doc-operator-1-04-outworlds"
 name: "1.04 Outworlds"
 fileName: "1.04.Outworlds.md"
 relPath: "operator/factions/1.04.Outworlds.md"
+driveDocId: "1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 121
+order: 122
 perspective: "operator"
 entry_type: "Primary Faction"
 tl: 3

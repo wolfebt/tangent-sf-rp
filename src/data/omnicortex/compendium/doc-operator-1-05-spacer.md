@@ -3,11 +3,12 @@ id: "doc-operator-1-05-spacer"
 name: "1.05 Spacer"
 fileName: "1.05.Spacer.md"
 relPath: "operator/origins/1.05.Spacer.md"
+driveDocId: "1wIlhP0b5A3olxdTcgLb9zUzaQSpMj5f4vZ1JfCHwLrw"
 isMasterDoc: false
 masterDocId: "doc-operator-1-05-origins"
 category: "operator_rule"
 parent: "doc-operator-1-05-origins"
-order: 169
+order: 170
 perspective: "operator"
 entry_type: "Origin Profile"
 tl: 3

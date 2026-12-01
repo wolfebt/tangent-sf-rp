@@ -3,11 +3,12 @@ id: "doc-operator-1-03-orll"
 name: "1.03 Orll (Lineage Overview)"
 fileName: "1.03.Orll (Orll Base Heritage).md"
 relPath: "operator/species/orll/1.03.Orll (Orll Base Heritage).md"
+driveDocId: "1rDH0ISNzuxdzFw2Z5K73lB4U2-YNJsSehwpwoSbkJKg"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 84
+order: 85
 perspective: "operator"
 entry_type: "Species Lineage"
 tl: 3

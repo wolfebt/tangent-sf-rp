@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-davae"
 name: "1.03 Humans: Davae"
 fileName: "1.03.Humans.Davae.md"
 relPath: "operator/species/human/1.03.Humans.Davae.md"
+driveDocId: "1aHZCyFn5EtOERDE_UbIUovKcJ1LcV2i6ciJ-bqzk-IU"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 58
+order: 59
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

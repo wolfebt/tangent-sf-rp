@@ -3,6 +3,7 @@ id: "doc-architect-00-00-gm-guidelines"
 name: "GM GUIDELINES"
 fileName: "00.00 GM GUIDELINES.md"
 relPath: "architect/00.00 GM GUIDELINES.md"
+driveDocId: "1-KmtQDR3bLcS5a3Vrqai6mvQbcj8xmFqmee3G4Krpus"
 isMasterDoc: true
 masterDocId: "doc-architect-00-00-gm-guidelines"
 category: "architect_matrix"

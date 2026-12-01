@@ -3,11 +3,12 @@ id: "doc-operator-1-03-kannid-lupan"
 name: "1.03 Kannid: Lupan"
 fileName: "1.03.Kannid.Lupan.md"
 relPath: "operator/species/kannid/1.03.Kannid.Lupan.md"
+driveDocId: "11sD2GQuVq9YRbZ-M776h516Fq55-CjzrbgEcGEngB7Q"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-kannid"
-order: 73
+order: 74
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

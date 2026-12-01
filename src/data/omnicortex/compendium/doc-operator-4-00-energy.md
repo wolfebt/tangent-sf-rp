@@ -3,11 +3,12 @@ id: "doc-operator-4-00-energy"
 name: "4.00 Energy"
 fileName: "4.00.Energy.md"
 relPath: "operator/metaphysics/4.00.Energy.md"
+driveDocId: "1WR41BEHeW9OG5SEILC89YNYMwAJi0QhTINHHhyXtBsk"
 isMasterDoc: false
 masterDocId: "doc-operator-4-00-metaphysics"
 category: "operator_rule"
 parent: "doc-operator-4-00-metaphysics"
-order: 244
+order: 245
 perspective: "operator"
 entry_type: "Metaphysics Discipline"
 tl: 3

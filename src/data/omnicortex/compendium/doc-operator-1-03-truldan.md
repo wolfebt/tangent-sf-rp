@@ -3,11 +3,12 @@ id: "doc-operator-1-03-truldan"
 name: "1.03 Truldan"
 fileName: "1.03.Truldan.md"
 relPath: "operator/species/xeno/1.03.Truldan.md"
+driveDocId: "12Lr-2hc6HGmh18ueN40Q_HWDEnp3IbuB4tC91ys18TE"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 113
+order: 114
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

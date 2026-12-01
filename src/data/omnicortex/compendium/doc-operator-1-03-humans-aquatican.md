@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-aquatican"
 name: "1.03 Humans: Aquatican"
 fileName: "1.03.Humans.Aquatican.md"
 relPath: "operator/species/human/1.03.Humans.Aquatican.md"
+driveDocId: "1wZtUeb-JQGXbIwpAZRrn_GF4uqA6hJ0P12swJSBKacE"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 56
+order: 57
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

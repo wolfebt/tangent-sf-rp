@@ -3,11 +3,12 @@ id: "doc-operator-1-07-skills"
 name: "1.07 SKILLS"
 fileName: "1.07 SKILLS.md"
 relPath: "operator/1.07 SKILLS.md"
+driveDocId: "1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw"
 isMasterDoc: true
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 185
+order: 186
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

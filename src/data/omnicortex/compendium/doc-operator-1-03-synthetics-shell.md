@@ -3,11 +3,12 @@ id: "doc-operator-1-03-synthetics-shell"
 name: "1.03 Synthetics: Shell"
 fileName: "1.03.Synthetics.Shell.md"
 relPath: "operator/species/synthetic/1.03.Synthetics.Shell.md"
+driveDocId: "1jMa_M7ZiCWUQLKtOKKJoqUyS9cfGkxnTxyGQSddL5vQ"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-synthetics"
-order: 110
+order: 111
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-03-progenitors"
 name: "1.03 Progenitors (Lineage Overview)"
 fileName: "1.03.Progenitors (Progenitor Base Heritage).md"
 relPath: "operator/species/progenitor/1.03.Progenitors (Progenitor Base Heritage).md"
+driveDocId: "1OkZOxnc2wpgiaXpEAjP551ALIyX10DguVHxZcQkzOms"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 89
+order: 90
 perspective: "operator"
 entry_type: "Species Lineage"
 tl: 3

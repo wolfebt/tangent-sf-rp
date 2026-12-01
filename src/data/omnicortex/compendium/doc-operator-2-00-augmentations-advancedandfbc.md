@@ -3,11 +3,12 @@ id: "doc-operator-2-00-augmentations-advancedandfbc"
 name: "2.00 Augmentations: Sensory, Neural, TL4–TL5 & FBC"
 fileName: "2.00.Augmentations.AdvancedAndFBC.md"
 relPath: "operator/economatrix/2.00.Augmentations.AdvancedAndFBC.md"
+driveDocId: "1kxyU_WkbUjv6UDZNVXTBNN9U1J2KwqYE-7FEpieaFnk"
 isMasterDoc: false
 masterDocId: "doc-operator-2-00-economatrix"
 category: "operator_rule"
 parent: "doc-operator-2-00-augmentations"
-order: 229
+order: 230
 perspective: "operator"
 entry_type: "Economatrix Catalog"
 tl: 3

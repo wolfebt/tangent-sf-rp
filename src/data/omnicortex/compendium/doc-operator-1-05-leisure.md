@@ -3,11 +3,12 @@ id: "doc-operator-1-05-leisure"
 name: "1.05 Leisure"
 fileName: "1.05.Leisure.md"
 relPath: "operator/origins/1.05.Leisure.md"
+driveDocId: "1fEvVkCSLTl66kXXiKhLGmVlaUI4jdnLHZ8sYAPeCw0o"
 isMasterDoc: false
 masterDocId: "doc-operator-1-05-origins"
 category: "operator_rule"
 parent: "doc-operator-1-05-origins"
-order: 166
+order: 167
 perspective: "operator"
 entry_type: "Origin Profile"
 tl: 3

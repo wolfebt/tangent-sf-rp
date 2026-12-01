@@ -3,11 +3,12 @@ id: "doc-operator-1-03-caprian"
 name: "1.03 Caprian"
 fileName: "1.03.Caprian.md"
 relPath: "operator/species/xeno/1.03.Caprian.md"
+driveDocId: "1eWq2w7uUqi8ckiWN-x86RzoOGVJwT4F7aqAg2R_h0Co"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 43
+order: 44
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

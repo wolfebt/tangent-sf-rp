@@ -3,11 +3,12 @@ id: "doc-operator-1-03-kitin-maantene"
 name: "1.03 Kitin: Maantene (Recon Expression)"
 fileName: "1.03.Kitin.Maantene.md"
 relPath: "operator/species/kitin/1.03.Kitin.Maantene.md"
+driveDocId: "12ZcLjWjiWvUszmAUfzv1MWe4Yc4rzvBPjo3Qu5BYmy0"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-kitin"
-order: 76
+order: 77
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

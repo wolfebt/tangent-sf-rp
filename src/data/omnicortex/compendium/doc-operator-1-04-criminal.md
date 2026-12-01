@@ -3,11 +3,12 @@ id: "doc-operator-1-04-criminal"
 name: "1.04 Archetypal: 04. Criminal"
 fileName: "1.04.Criminal.md"
 relPath: "operator/factions/secondary/1.04.Criminal.md"
+driveDocId: "1K3Op9baRsN6rpVVbbMl15IQXs_uvS1hpBkO3kQtmAEc"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 137
+order: 138
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

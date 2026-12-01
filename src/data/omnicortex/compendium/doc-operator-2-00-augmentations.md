@@ -3,11 +3,12 @@ id: "doc-operator-2-00-augmentations"
 name: "2.00 Augmentations"
 fileName: "2.00.Augmentations.md"
 relPath: "operator/economatrix/2.00.Augmentations.md"
+driveDocId: "1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A"
 isMasterDoc: false
 masterDocId: "doc-operator-2-00-economatrix"
 category: "operator_rule"
 parent: "doc-operator-2-00-economatrix"
-order: 228
+order: 229
 perspective: "operator"
 entry_type: "Economatrix Catalog"
 tl: 3

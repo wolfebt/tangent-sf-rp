@@ -3,11 +3,12 @@ id: "doc-operator-1-09-socialandbackground"
 name: "1.09 Social, Background & Resource"
 fileName: "1.09.SocialAndBackground.md"
 relPath: "operator/hindrances/1.09.SocialAndBackground.md"
+driveDocId: "1-koWN5pdANHFYDpt3sAhD3BXo4lZWMq7PhQU-e5l3E0"
 isMasterDoc: false
 masterDocId: "doc-operator-1-09-hindrances"
 category: "operator_rule"
 parent: "doc-operator-1-09-hindrances"
-order: 220
+order: 221
 perspective: "operator"
 entry_type: "Hindrance Catalog"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-06-merchant"
 name: "1.06 Merchant"
 fileName: "1.06.Merchant.md"
 relPath: "operator/occupations/1.06.Merchant.md"
+driveDocId: "1ofGjFL3YLIAZXgMO2qBLrKixyY7iwf1M9y70Y5v_WG8"
 isMasterDoc: false
 masterDocId: "doc-operator-1-06-occupations"
 category: "operator_rule"
 parent: "doc-operator-1-06-occupations"
-order: 179
+order: 180
 perspective: "operator"
 entry_type: "Occupation Profile"
 tl: 3

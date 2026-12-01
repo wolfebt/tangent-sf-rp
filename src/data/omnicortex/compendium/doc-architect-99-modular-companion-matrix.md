@@ -3,11 +3,12 @@ id: "doc-architect-99-modular-companion-matrix"
 name: "MODULAR COMPANION MATRIX"
 fileName: "99. MODULAR COMPANION MATRIX.md"
 relPath: "architect/99. MODULAR COMPANION MATRIX.md"
+driveDocId: "1jmy9uGcsr76XemeTP69VNgkjrIaCPy5KH6Qk74WpBM8"
 isMasterDoc: true
 masterDocId: "doc-architect-99-modular-companion-matrix"
 category: "architect_matrix"
 parent: "5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)"
-order: 18
+order: 23
 perspective: "architect"
 entry_type: "Architect Matrix"
 tl: 3

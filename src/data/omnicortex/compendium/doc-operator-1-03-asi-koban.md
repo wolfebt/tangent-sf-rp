@@ -3,11 +3,12 @@ id: "doc-operator-1-03-asi-koban"
 name: "1.03 Asi: Koban"
 fileName: "1.03.Asi.Koban.md"
 relPath: "operator/species/asi/1.03.Asi.Koban.md"
+driveDocId: "1-c15j_mZ02wYIx_Zvr5Gb1nMCV4mw3Fut4I9WdFsdPo"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-asi"
-order: 32
+order: 33
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

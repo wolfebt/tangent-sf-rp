@@ -3,11 +3,12 @@ id: "doc-operator-1-01-startingwealthandmeta"
 name: "1.01 Pipeline III: Starting Wealth, Property & Meta"
 fileName: "1.01.StartingWealthAndMeta.md"
 relPath: "operator/character_creation/1.01.StartingWealthAndMeta.md"
+driveDocId: "1W8WflPtBjsKAcWcFCaqSj215mFKUnTMdWUlYyfDjocQ"
 isMasterDoc: false
 masterDocId: "doc-operator-1-01-character-creation"
 category: "operator_rule"
 parent: "doc-operator-1-01-character-creation"
-order: 6
+order: 7
 perspective: "operator"
 entry_type: "Character Creation Rule"
 tl: 3

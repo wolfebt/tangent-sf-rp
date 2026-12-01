@@ -3,11 +3,12 @@ id: "doc-operator-1-03-praeti"
 name: "1.03 Praeti"
 fileName: "1.03.Praeti.md"
 relPath: "operator/species/xeno/1.03.Praeti.md"
+driveDocId: "1hHvlMGVcSf01ZjmockmBzjFFiUh56T6tgGGy-x5uRHE"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 88
+order: 89
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

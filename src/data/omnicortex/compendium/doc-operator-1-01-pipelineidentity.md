@@ -3,11 +3,12 @@ id: "doc-operator-1-01-pipelineidentity"
 name: "1.01 Pipeline I: Identity & Background"
 fileName: "1.01.PipelineIdentity.md"
 relPath: "operator/character_creation/1.01.PipelineIdentity.md"
+driveDocId: "1VbbE0iTE7svdiHpk3NFC4kKhHbUR_bgrzj81L9qWA3w"
 isMasterDoc: false
 masterDocId: "doc-operator-1-01-character-creation"
 category: "operator_rule"
 parent: "doc-operator-1-01-character-creation"
-order: 4
+order: 5
 perspective: "operator"
 entry_type: "Character Creation Rule"
 tl: 3

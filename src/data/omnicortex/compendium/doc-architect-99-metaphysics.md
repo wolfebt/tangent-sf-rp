@@ -3,11 +3,12 @@ id: "doc-architect-99-metaphysics"
 name: "METAPHYSICS"
 fileName: "99. METAPHYSICS.md"
 relPath: "architect/99. METAPHYSICS.md"
+driveDocId: "1YnETrWJT5vlmx1B5BTMmNhmS8FFgTN09f5jsceDTxYw"
 isMasterDoc: true
 masterDocId: "doc-architect-99-metaphysics"
 category: "architect_matrix"
 parent: "5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)"
-order: 47
+order: 52
 perspective: "architect"
 entry_type: "Architect Matrix"
 tl: 3

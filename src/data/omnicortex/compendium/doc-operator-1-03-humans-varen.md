@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-varen"
 name: "1.03 Humans: Varen (Gatekeepers)"
 fileName: "1.03.Humans.Varen.md"
 relPath: "operator/species/human/1.03.Humans.Varen.md"
+driveDocId: "1qeT1vROvmOqKhcTjgl_RwYSPmj2xiLzWHi09BJWtpUI"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 69
+order: 70
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

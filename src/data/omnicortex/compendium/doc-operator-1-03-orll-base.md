@@ -3,11 +3,12 @@ id: "doc-operator-1-03-orll-base"
 name: "1.03 Orll: Orll (Base)"
 fileName: "1.03.Orll.Base.md"
 relPath: "operator/species/orll/1.03.Orll.Base.md"
+driveDocId: "1ho83dr_EmwvbX6H_0XuMsawOdNmgzmopI2b3M2WdEo4"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-orll"
-order: 85
+order: 86
 perspective: "operator"
 entry_type: "Baseline Species"
 tl: 3

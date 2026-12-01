@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-premian"
 name: "1.03 Humans: Premian"
 fileName: "1.03.Humans.Premian.md"
 relPath: "operator/species/human/1.03.Humans.Premian.md"
+driveDocId: "16Cnj_eZxoodQMveNCzKDh2C-hy__GxGcSdeKbZt84H0"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 66
+order: 67
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-04-kitincollective"
 name: "1.04 Kitin Collective (The Star Hive)"
 fileName: "1.04.KitinCollective.md"
 relPath: "operator/factions/1.04.KitinCollective.md"
+driveDocId: "16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 125
+order: 126
 perspective: "operator"
 entry_type: "Primary Faction"
 tl: 3

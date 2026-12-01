@@ -3,11 +3,12 @@ id: "doc-operator-1-01-experience"
 name: "1.01 Experience"
 fileName: "1.01.Experience.md"
 relPath: "operator/character_creation/1.01.Experience.md"
+driveDocId: "1PbEsE6e45XxDinb2L7x-W3DK4cD9JBuklv2BM2sg-uU"
 isMasterDoc: false
 masterDocId: "doc-operator-1-01-character-creation"
 category: "operator_rule"
 parent: "doc-operator-1-01-character-creation"
-order: 13
+order: 14
 perspective: "operator"
 entry_type: "Character Creation Rule"
 tl: 3

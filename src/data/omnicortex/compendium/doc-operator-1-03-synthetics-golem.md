@@ -3,11 +3,12 @@ id: "doc-operator-1-03-synthetics-golem"
 name: "1.03 Synthetics: Golem"
 fileName: "1.03.Synthetics.Golem.md"
 relPath: "operator/species/synthetic/1.03.Synthetics.Golem.md"
+driveDocId: "1FYBYf_g2vU-AE7NHQhn4CAxJz68Gz_HlYnOK_BflEM0"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-synthetics"
-order: 105
+order: 106
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

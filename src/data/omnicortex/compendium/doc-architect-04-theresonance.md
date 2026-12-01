@@ -3,11 +3,12 @@ id: "doc-architect-04-theresonance"
 name: "The Resonance"
 fileName: "04.TheResonance.md"
 relPath: "architect/metaphysics/04.TheResonance.md"
+driveDocId: "1ThfVBa-QxMXknw01-dvSNq1UyoKLmA_v6q9H9bwMhJM"
 isMasterDoc: false
 masterDocId: "doc-architect-99-metaphysics"
 category: "architect_matrix"
 parent: "doc-architect-99-metaphysics"
-order: 48
+order: 53
 perspective: "architect"
 entry_type: "Metaphysics Matrix"
 tl: 3

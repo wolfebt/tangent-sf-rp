@@ -3,11 +3,12 @@ id: "doc-operator-1-03-asi-wildling"
 name: "1.03 Asi: Wildling"
 fileName: "1.03.Asi.Wildling.md"
 relPath: "operator/species/asi/1.03.Asi.Wildling.md"
+driveDocId: "1R_lvoRJXZkEwRuf9LxC2B-bWPxokLa5QNZ3FOJ3n3MM"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-asi"
-order: 36
+order: 37
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

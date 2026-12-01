@@ -3,11 +3,12 @@ id: "doc-operator-1-04-mercenary"
 name: "1.04 Archetypal: 11. Mercenary"
 fileName: "1.04.Mercenary.md"
 relPath: "operator/factions/secondary/1.04.Mercenary.md"
+driveDocId: "1ta761m6u6iKGJMdKp5L05zWey0LbP5wODNKCRs_kO3Q"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 144
+order: 145
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-04-factions"
 name: "1.04 FACTIONS"
 fileName: "1.04 FACTIONS.md"
 relPath: "operator/1.04 FACTIONS.md"
+driveDocId: "1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA"
 isMasterDoc: true
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 116
+order: 117
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-04-environmental"
 name: "1.04 Archetypal: 07. Environmental"
 fileName: "1.04.Environmental.md"
 relPath: "operator/factions/secondary/1.04.Environmental.md"
+driveDocId: "1yPrA9HWvkEg3RX8-P8ZCvFRuEKDZQiLgIpm4XS3kYIs"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 140
+order: 141
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

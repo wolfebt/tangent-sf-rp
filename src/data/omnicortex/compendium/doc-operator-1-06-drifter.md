@@ -3,11 +3,12 @@ id: "doc-operator-1-06-drifter"
 name: "1.06 Drifter"
 fileName: "1.06.Drifter.md"
 relPath: "operator/occupations/1.06.Drifter.md"
+driveDocId: "1xeYuUbIrOM9E5PN3QBycgyH1sBrhtG_3Ba_Lt8HIeJI"
 isMasterDoc: false
 masterDocId: "doc-operator-1-06-occupations"
 category: "operator_rule"
 parent: "doc-operator-1-06-occupations"
-order: 177
+order: 178
 perspective: "operator"
 entry_type: "Occupation Profile"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-4-00-sensorymanifestations"
 name: "4.00 Codex: Meta-Sensory Manifestations"
 fileName: "4.00.SensoryManifestations.md"
 relPath: "operator/metaphysics/4.00.SensoryManifestations.md"
+driveDocId: "1Hu9XaiIzKqkpDugJaRR86L1xGL3tKe8msT4TRHrSDmE"
 isMasterDoc: false
 masterDocId: "doc-operator-4-00-metaphysics"
 category: "operator_rule"
 parent: "doc-operator-4-00-metaphysics"
-order: 242
+order: 243
 perspective: "operator"
 entry_type: "Metaphysics Discipline"
 tl: 3

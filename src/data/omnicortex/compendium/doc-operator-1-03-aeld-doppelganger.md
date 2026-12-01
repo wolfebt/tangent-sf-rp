@@ -3,11 +3,12 @@ id: "doc-operator-1-03-aeld-doppelganger"
 name: "1.03 Aeld: Doppelganger (Silvermoon)"
 fileName: "1.03.Aeld.Doppelganger (Silvermoon).md"
 relPath: "operator/species/aeld/1.03.Aeld.Doppelganger (Silvermoon).md"
+driveDocId: "16veHxGOSZoB9ptsz3K2Hh4XT0Ehs4U8Mu7Db5kL92ug"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-aeld"
-order: 24
+order: 25
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

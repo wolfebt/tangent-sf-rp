@@ -50,6 +50,124 @@ export const stripDiscrepancyLedger = (text) => {
   return text.split(/^#{2,3}\s+(?:\*{0,2}(?:Part\s+(?:III|[0-9]+)|Stage\s+[0-9]+)\s*[—:-]\s*\*{0,2})?(?:Discrepancy|Errata)\s*&?\s*(?:Restoration|Errata|Matrix|Entries)?\s*(?:Ledger|Matrix|Entries)?/im)[0].trimEnd();
 };
 
+const LEGACY_DRIVE_TITLE_ALIASES = Object.freeze({
+  '1.05 origin guidelines': 'doc-operator-1-05-origins',
+  '1.05 origins': 'doc-operator-1-05-origins',
+  '1.06 occupation guidelines': 'doc-operator-1-06-occupations',
+  '1.06 occupations': 'doc-operator-1-06-occupations',
+  '06. tangent - economic unified theory (eut)': 'doc-operator-2-00-economatrix',
+  'tangent - economic unified theory (eut)': 'doc-operator-2-00-economatrix',
+  '00.08 2d10 resolution system': 'doc-operator-1-00-2d10-analysis',
+  '2d10 resolution system': 'doc-operator-1-00-2d10-analysis',
+});
+
+function normalizeDriveLinkLabel(raw = '') {
+  return String(raw || '')
+    .replace(/\\([_*`[\]()#+\-.!])/g, '$1')
+    .replace(/\u00a0/g, ' ')
+    .replace(/\.md$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function stripTitleNumberingAndArticlePrefix(raw = '') {
+  return normalizeDriveLinkLabel(raw)
+    .replace(/^codex\s+/i, '')
+    .replace(/^(?:\d+(?:\.\d+)*\.?\s*[-—:.]?\s*)+/, '')
+    .replace(/\s*\((?:codex|source of truth|special species faction)\)\s*$/i, '')
+    .replace(/^the\s+/i, '')
+    .trim()
+    .toLowerCase();
+}
+
+export function resolveCompendiumHref({ href, linkText = '', articles = [], articleByDriveIdMap = null }) {
+  if (!href || typeof href !== 'string') return null;
+  const trimmed = href.trim();
+
+  // 1. Resolve internal Google Docs/Drive Compendium cross-references in-app
+  const gdocMatch = trimmed.match(/^https?:\/\/(?:docs|drive)\.google\.com\/(?:document|file)\/d\/([a-zA-Z0-9_-]+)/i);
+  if (gdocMatch) {
+    const driveId = gdocMatch[1];
+    if (articleByDriveIdMap && typeof articleByDriveIdMap.get === 'function') {
+      const byMap = articleByDriveIdMap.get(driveId);
+      if (byMap) return byMap;
+    }
+    const byDriveScan = (articles || []).find(item => item.driveDocId === driveId);
+    if (byDriveScan) return byDriveScan;
+
+    // Safe exact normalized link-text fallback for the small tail of legacy Drive IDs
+    const cleanLabel = normalizeDriveLinkLabel(linkText);
+    if (cleanLabel) {
+      const cleanLower = cleanLabel.replace(/^codex\s+/i, '').replace(/\s*\(codex\)\s*$/i, '').trim().toLowerCase();
+      const aliasTargetId = LEGACY_DRIVE_TITLE_ALIASES[cleanLabel.toLowerCase()] || LEGACY_DRIVE_TITLE_ALIASES[cleanLower];
+      if (aliasTargetId) {
+        const aliasHit = (articles || []).find(item => item.id === aliasTargetId);
+        if (aliasHit) return aliasHit;
+      }
+
+      const exactNameHit = (articles || []).find(item => {
+        const n = normalizeDriveLinkLabel(item.name || '').toLowerCase();
+        const fn = normalizeDriveLinkLabel(item.fileName || '').toLowerCase();
+        return n === cleanLower || fn === cleanLower;
+      });
+      if (exactNameHit) return exactNameHit;
+
+      const strippedQuery = stripTitleNumberingAndArticlePrefix(cleanLabel);
+      if (strippedQuery.length >= 5) {
+        const exactStrippedHit = (articles || []).find(item => {
+          const strippedName = stripTitleNumberingAndArticlePrefix(item.name || '');
+          const strippedFile = stripTitleNumberingAndArticlePrefix(item.fileName || '');
+          return strippedName === strippedQuery || strippedFile === strippedQuery;
+        });
+        if (exactStrippedHit) return exactStrippedHit;
+      }
+    }
+    return null;
+  }
+
+  if (/^(https?:|mailto:|tel:)/i.test(trimmed)) return null;
+
+  if (trimmed.startsWith('wiki:')) {
+    const rawTarget = trimmed.replace('wiki:', '').trim();
+    const targetName = rawTarget.toLowerCase().replace(/\.md$/i, '');
+    const exact = (articles || []).find(item => {
+      const n = (item.name || '').toLowerCase();
+      const id = (item.id || '').toLowerCase();
+      const fn = (item.fileName || '').toLowerCase().replace(/\.md$/i, '');
+      const stripped = n.replace(/^[\d.a-z_-]+\s*[—\-:]\s*/i, '').trim();
+      return n === targetName || id === targetName || fn === targetName || stripped === targetName;
+    });
+    if (exact) return exact;
+
+    if (targetName.length >= 3) {
+      return (articles || []).find(item => {
+        const n = (item.name || '').toLowerCase();
+        const fn = (item.fileName || '').toLowerCase().replace(/\.md$/i, '');
+        return n.includes(targetName) || fn.includes(targetName);
+      }) || null;
+    }
+    return null;
+  }
+
+  let withoutHash = trimmed.split('#')[0].split('?')[0];
+  try {
+    withoutHash = decodeURIComponent(withoutHash);
+  } catch {}
+  withoutHash = withoutHash.replace(/\\/g, '/');
+  if (!withoutHash.toLowerCase().endsWith('.md')) return null;
+
+  const baseFileName = withoutHash.split('/').pop().toLowerCase();
+  const cleanRel = withoutHash.replace(/^(\.\/|\.\.\/)+/, '').toLowerCase();
+  const slugCandidate = baseFileName.replace(/\.md$/i, '').replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
+
+  return (articles || []).find(item => {
+    if (item.fileName && item.fileName.toLowerCase() === baseFileName) return true;
+    if (item.relPath && item.relPath.toLowerCase().endsWith(cleanRel)) return true;
+    if (item.id && (item.id.toLowerCase().endsWith(`-${slugCandidate}`) || item.id.toLowerCase() === slugCandidate)) return true;
+    return false;
+  }) || null;
+}
+
 const TreeArticleItem = ({
   item,
   isSelected,
@@ -508,6 +626,7 @@ export const DBMWikiView = ({
     childMap,
     descendantCountMap,
     itemByIdMap,
+    articleByDriveIdMap,
     allArticlesFlat,
     articleAncestorsMap,
     allSectionIds
@@ -541,12 +660,16 @@ export const DBMWikiView = ({
       });
 
     const itemMap = new Map();
+    const driveIdMap = new Map();
     sourceOfTruthItems.forEach(item => {
       if (item.id) {
         itemMap.set(item.id, item);
         itemMap.set(item.id.toLowerCase(), item);
       }
       if (item.name) itemMap.set(item.name.toLowerCase(), item);
+      if (item.driveDocId) {
+        driveIdMap.set(String(item.driveDocId).trim(), item);
+      }
     });
 
     const children = {};
@@ -648,6 +771,7 @@ export const DBMWikiView = ({
       childMap: children,
       descendantCountMap: descCounts,
       itemByIdMap: itemMap,
+      articleByDriveIdMap: driveIdMap,
       allArticlesFlat: sourceOfTruthItems,
       articleAncestorsMap: ancestorsMap,
       allSectionIds: allSecIds
@@ -863,51 +987,15 @@ export const DBMWikiView = ({
     resetArticleScrollToTop();
   };
 
-  // Resolve relative markdown links (e.g. ./species/Aeld/1.03.Aeld.Alterian.md) and [[wiki:...]] links to Compendium articles
-  const resolveMarkdownHrefToArticle = useCallback((href) => {
-    if (!href || typeof href !== 'string') return null;
-    const trimmed = href.trim();
-    if (/^(https?:|mailto:|tel:)/i.test(trimmed)) return null;
-
-    if (trimmed.startsWith('wiki:')) {
-      const rawTarget = trimmed.replace('wiki:', '').trim();
-      const targetName = rawTarget.toLowerCase().replace(/\.md$/i, '');
-      // 1. Exact match on name, id, fileName, or stripped title
-      const exact = (allArticlesFlat || []).find(item => {
-        const n = (item.name || '').toLowerCase();
-        const id = (item.id || '').toLowerCase();
-        const fn = (item.fileName || '').toLowerCase().replace(/\.md$/i, '');
-        const stripped = n.replace(/^[\d.a-z_-]+\s*[—\-:]\s*/i, '').trim();
-        return n === targetName || id === targetName || fn === targetName || stripped === targetName;
-      });
-      if (exact) return exact;
-
-      // 2. Substring match on name or fileName
-      if (targetName.length >= 3) {
-        return (allArticlesFlat || []).find(item => {
-          const n = (item.name || '').toLowerCase();
-          const fn = (item.fileName || '').toLowerCase().replace(/\.md$/i, '');
-          return n.includes(targetName) || fn.includes(targetName);
-        }) || null;
-      }
-      return null;
-    }
-
-    // Strip hash/query and decode URI
-    const withoutHash = decodeURIComponent(trimmed.split('#')[0].split('?')[0]).replace(/\\/g, '/');
-    if (!withoutHash.toLowerCase().endsWith('.md')) return null;
-
-    const baseFileName = withoutHash.split('/').pop().toLowerCase();
-    const cleanRel = withoutHash.replace(/^(\.\/|\.\.\/)+/, '').toLowerCase();
-    const slugCandidate = baseFileName.replace(/\.md$/i, '').replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
-
-    return (allArticlesFlat || []).find(item => {
-      if (item.fileName && item.fileName.toLowerCase() === baseFileName) return true;
-      if (item.relPath && item.relPath.toLowerCase().endsWith(cleanRel)) return true;
-      if (item.id && (item.id.toLowerCase().endsWith(`-${slugCandidate}`) || item.id.toLowerCase() === slugCandidate)) return true;
-      return false;
-    }) || null;
-  }, [allArticlesFlat]);
+  // Resolve relative markdown links, Google Docs SSOT cross-links, and [[wiki:...]] links to Compendium articles
+  const resolveMarkdownHrefToArticle = useCallback((href, linkText = '') => {
+    return resolveCompendiumHref({
+      href,
+      linkText,
+      articles: allArticlesFlat,
+      articleByDriveIdMap,
+    });
+  }, [allArticlesFlat, articleByDriveIdMap]);
 
   const handleJumpToArticle = (targetName) => {
     const raw = (targetName || '').trim();
@@ -1262,7 +1350,7 @@ export const DBMWikiView = ({
 
   const MarkdownComponents = {
     a: ({ node, href, children, ...props }) => {
-      const targetArticle = resolveMarkdownHrefToArticle(href);
+      const targetArticle = resolveMarkdownHrefToArticle(href, extractNodeText(children));
       if (targetArticle) {
         return (
           <button

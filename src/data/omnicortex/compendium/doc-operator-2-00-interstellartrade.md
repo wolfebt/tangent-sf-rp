@@ -3,11 +3,12 @@ id: "doc-operator-2-00-interstellartrade"
 name: "2.00 Interstellar Trade & Commerce"
 fileName: "2.00.InterstellarTrade.md"
 relPath: "operator/economatrix/2.00.InterstellarTrade.md"
+driveDocId: "1zGv7qJmhLBBIbdffA4lahEKo9wESIO5D5f-pIEVmfMY"
 isMasterDoc: false
 masterDocId: "doc-operator-2-00-economatrix"
 category: "operator_rule"
 parent: "doc-operator-2-00-economatrix"
-order: 225
+order: 226
 perspective: "operator"
 entry_type: "Economatrix Catalog"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-07-mental-core"
 name: "1.07 Mental: Core"
 fileName: "1.07.Mental.Core.md"
 relPath: "operator/skills/1.07.Mental.Core.md"
+driveDocId: "1F9LzwzE3o2NZQdcicAAVj3XeRMWFsklQN1LJ8cH52Vk"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 187
+order: 188
 perspective: "operator"
 entry_type: "Skill Category"
 tl: 3

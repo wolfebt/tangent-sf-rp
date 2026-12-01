@@ -3,11 +3,12 @@ id: "doc-operator-1-08-combatfeatures-d-w"
 name: "1.08 Combat Features: Combat D – W"
 fileName: "1.08.CombatFeatures.D_W.md"
 relPath: "operator/features/1.08.CombatFeatures.D_W.md"
+driveDocId: "1Pb4oi5MvXf80RzyOFjOZFHsq9Xx1Jy9AYE2QtwhpvBk"
 isMasterDoc: false
 masterDocId: "doc-operator-1-08-features"
 category: "operator_rule"
 parent: "doc-operator-1-08-combatfeatures"
-order: 211
+order: 212
 perspective: "operator"
 entry_type: "Feature Catalog"
 tl: 3

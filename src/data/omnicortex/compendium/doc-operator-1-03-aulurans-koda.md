@@ -3,11 +3,12 @@ id: "doc-operator-1-03-aulurans-koda"
 name: "1.03 Aulurans: Koda"
 fileName: "1.03.Aulurans.Koda.md"
 relPath: "operator/species/auluran/1.03.Aulurans.Koda.md"
+driveDocId: "1by5e6S4E8QVZ6KsG4bo_buDkSBk0EfECc82cWo5O06A"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-aulurans"
-order: 40
+order: 41
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

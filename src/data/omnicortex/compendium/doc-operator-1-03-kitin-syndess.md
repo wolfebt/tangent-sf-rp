@@ -3,11 +3,12 @@ id: "doc-operator-1-03-kitin-syndess"
 name: "1.03 Kitin: Syndess (Pilot Expression)"
 fileName: "1.03.Kitin.Syndess.md"
 relPath: "operator/species/kitin/1.03.Kitin.Syndess.md"
+driveDocId: "1R91TiFduNutCAoQQlbuqc3NlKM_MQxM0bnCW5MmX_QQ"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-kitin"
-order: 80
+order: 81
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

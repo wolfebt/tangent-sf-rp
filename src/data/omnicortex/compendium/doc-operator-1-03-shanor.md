@@ -3,11 +3,12 @@ id: "doc-operator-1-03-shanor"
 name: "1.03 Sha'Nor (Lineage Overview)"
 fileName: "1.03.ShaNor (Sha'Nor Base Heritage).md"
 relPath: "operator/species/shanor/1.03.ShaNor (Sha'Nor Base Heritage).md"
+driveDocId: "1SenPogxSnJXJurBuZsi1k3tM40xVNDFCxotTgbMdZkc"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 94
+order: 95
 perspective: "operator"
 entry_type: "Species Lineage"
 tl: 3

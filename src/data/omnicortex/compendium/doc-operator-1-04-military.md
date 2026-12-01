@@ -3,11 +3,12 @@ id: "doc-operator-1-04-military"
 name: "1.04 Archetypal: 12. Military"
 fileName: "1.04.Military.md"
 relPath: "operator/factions/secondary/1.04.Military.md"
+driveDocId: "1Ajt5TtRT-bovpirSiD7AsD6UnC_MQ6earsTTiXf-aMI"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 145
+order: 146
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

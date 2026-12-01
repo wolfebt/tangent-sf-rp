@@ -3,11 +3,12 @@ id: "doc-architect-99-metaphysics-metatechmatrix"
 name: "Metaphysics: Meta-Tech Matrix"
 fileName: "99.Metaphysics.MetaTechMatrix.md"
 relPath: "architect/metaphysics/99.Metaphysics.MetaTechMatrix.md"
+driveDocId: "1gyJr69SwPgwk4K7lyKF7oEshj36EDDTa4xUixws9lcA"
 isMasterDoc: false
 masterDocId: "doc-architect-99-metaphysics"
 category: "architect_matrix"
 parent: "doc-architect-99-metaphysics"
-order: 50
+order: 55
 perspective: "architect"
 entry_type: "Metaphysics Matrix"
 tl: 3

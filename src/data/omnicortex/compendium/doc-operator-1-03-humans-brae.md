@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-brae"
 name: "1.03 Humans: Brae"
 fileName: "1.03.Humans.Brae.md"
 relPath: "operator/species/human/1.03.Humans.Brae.md"
+driveDocId: "1kWbBOLJjihi_rVTn6CCypbbtbGbZKIKrsGeK3mD1oH8"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 49
+order: 50
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

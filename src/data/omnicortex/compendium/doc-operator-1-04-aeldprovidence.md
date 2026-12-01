@@ -3,11 +3,12 @@ id: "doc-operator-1-04-aeldprovidence"
 name: "1.04 Aeld Providence (The Factional Schisms)"
 fileName: "1.04.AeldProvidence.md"
 relPath: "operator/factions/1.04.AeldProvidence.md"
+driveDocId: "1MilKb-HWRGnlS1HgiCz9ymmCnsqPYXAQU6v5-y7RuYw"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 126
+order: 127
 perspective: "operator"
 entry_type: "Primary Faction"
 tl: 3

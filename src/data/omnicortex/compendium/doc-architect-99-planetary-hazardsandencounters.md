@@ -3,11 +3,12 @@ id: "doc-architect-99-planetary-hazardsandencounters"
 name: "Planetary: Hazards, Hooks & Encounter Tables"
 fileName: "99.Planetary.HazardsAndEncounters.md"
 relPath: "architect/planetary/99.Planetary.HazardsAndEncounters.md"
+driveDocId: "1S9EDZS3CyhDwgS9Ugdwq0nSyzaKznRh25qFZTJagKlo"
 isMasterDoc: false
 masterDocId: "doc-architect-99-modular-planetary-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-planetary-matrix"
-order: 24
+order: 29
 perspective: "architect"
 entry_type: "Planetary Matrix Module"
 tl: 3

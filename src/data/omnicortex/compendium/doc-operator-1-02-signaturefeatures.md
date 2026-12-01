@@ -3,11 +3,12 @@ id: "doc-operator-1-02-signaturefeatures"
 name: "1.02 Signature Features"
 fileName: "1.02.SignatureFeatures.md"
 relPath: "operator/archetypes/1.02.SignatureFeatures.md"
+driveDocId: "17rFE4JssPFLPLO_CHmzLawFClSCmvAXaBvWhpgqIAjo"
 isMasterDoc: false
 masterDocId: "doc-operator-1-02-archetypes"
 category: "operator_rule"
 parent: "doc-operator-1-02-archetypes"
-order: 19
+order: 20
 perspective: "operator"
 entry_type: "Operator Archetype"
 tl: 3

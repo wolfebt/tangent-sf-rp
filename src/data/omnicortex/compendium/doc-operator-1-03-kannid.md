@@ -3,11 +3,12 @@ id: "doc-operator-1-03-kannid"
 name: "1.03 Kannid (Lineage Overview)"
 fileName: "1.03.Kannid (Kannid Base Heritage).md"
 relPath: "operator/species/kannid/1.03.Kannid (Kannid Base Heritage).md"
+driveDocId: "1PqBZkT03jbfl-NO4OpoGAtVB9RFpoC9Wo1JiDCziFeU"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 71
+order: 72
 perspective: "operator"
 entry_type: "Species Lineage"
 tl: 3

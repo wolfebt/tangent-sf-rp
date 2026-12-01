@@ -3,11 +3,12 @@ id: "doc-operator-1-08-features"
 name: "1.08 FEATURES"
 fileName: "1.08 FEATURES.md"
 relPath: "operator/1.08 FEATURES.md"
+driveDocId: "1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw"
 isMasterDoc: true
 masterDocId: "doc-operator-1-08-features"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 206
+order: 207
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

@@ -29,6 +29,9 @@ const PREFERRED_OP_MASTER_ORDER = [
 
 const PREFERRED_ARCH_MASTER_ORDER = [
   '00.00 GM GUIDELINES.md',
+  '00.00 MASTER CODEX INDEX.md',
+  '00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md',
+  '00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE.md',
   '02 ECONOMY AND WEALTH.md',
   '05.00.CosmicEntities.md',
   '99. MODULAR CHARACTER MATRIX.md',
@@ -37,8 +40,12 @@ const PREFERRED_ARCH_MASTER_ORDER = [
   '99. MODULAR COMPANION MATRIX.md',
   '99. MODULAR PLANETARY MATRIX.md',
   '99. TECHNOLOGY.md',
-  '99. METAPHYSICS.md'
+  '99. METAPHYSICS.md',
+  '99.Schema.BastionLinterAndValidator.md'
 ];
+
+const ROOT_SSOT_MASTER_ID = 'doc-architect-00-00-master-codex-index';
+const SCHEMA_MASTER_ID = 'doc-architect-99-schema-bastionlinterandvalidator';
 
 const SUBFOLDER_TO_MASTER_ID = {
   // Operator subfolders
@@ -62,13 +69,15 @@ const SUBFOLDER_TO_MASTER_ID = {
   'architect/companions': 'doc-architect-99-modular-companion-matrix',
   'architect/planetary': 'doc-architect-99-modular-planetary-matrix',
   'architect/technology': 'doc-architect-99-technology',
-  'architect/metaphysics': 'doc-architect-99-metaphysics'
+  'architect/metaphysics': 'doc-architect-99-metaphysics',
+  'architect/schemas': SCHEMA_MASTER_ID
 };
 
 const CUSTOM_SUBARTICLE_ORDER = [
   // 1.00 Introduction
   '1.00.Introduction.md',
   '1.00.Glossary.md',
+  '1.00.2d10Analysis.md',
   // 1.01 Character Creation
   '1.01.PipelineIdentity.md',
   '1.01.PipelineCapabilities.md',
@@ -359,7 +368,16 @@ const CUSTOM_SUBARTICLE_ORDER = [
   // 99 Metaphysics
   '04.TheResonance.md',
   '99.Metaphysics.InvocationMatrix.md',
-  '99.Metaphysics.MetaTechMatrix.md'
+  '99.Metaphysics.MetaTechMatrix.md',
+  // Root Governance & Engine Specs
+  '00.00 README.md',
+  '00.01 BASTION SYSTEM PROMPT & ROUTING MANIFEST.md',
+  // 99 Schema Specifications
+  '99.Schema.OperatorCharacter.md',
+  '99.Schema.EquipmentAndWeaponry.md',
+  '99.Schema.MechaAndAutomata.md',
+  '99.Schema.ArchitectureAndBase.md',
+  '99.Schema.PlanetarySystem.md'
 ];
 
 const ARCHETYPAL_FACTION_LABELS = {
@@ -521,11 +539,30 @@ function humanizeToken(token) {
     .trim();
 }
 
+const SCHEMA_DISPLAY_TITLES = {
+  '99.Schema.BastionLinterAndValidator.md': 'BASTION SCHEMAS & VALIDATOR',
+  '99.Schema.OperatorCharacter.md': 'Schema: Operator Character',
+  '99.Schema.EquipmentAndWeaponry.md': 'Schema: Equipment & Weaponry',
+  '99.Schema.MechaAndAutomata.md': 'Schema: Mecha & Automata',
+  '99.Schema.ArchitectureAndBase.md': 'Schema: Architecture & Base',
+  '99.Schema.PlanetarySystem.md': 'Schema: Planetary System'
+};
+
 /**
  * Formats a clean, canonical human-readable title for any rule file.
  */
 function formatArticleDisplayName(fileObj) {
+  if (fileObj.customName) return fileObj.customName;
   const cleanFileName = fileObj.fileName.replace(/\.md$/i, '').trim();
+  if (fileObj.relBranch === '') {
+    if (fileObj.fileName.toLowerCase() === '00.00 readme.md') {
+      return 'README — Editorial Governance Guide';
+    }
+    return cleanFileName.replace(/^\d+(?:\.\d+)*\.?\s*[-—:.]?\s*/i, '').trim().toUpperCase();
+  }
+  if (fileObj.relBranch === 'architect/schemas' && SCHEMA_DISPLAY_TITLES[fileObj.fileName]) {
+    return SCHEMA_DISPLAY_TITLES[fileObj.fileName];
+  }
   const isRootMaster = fileObj.relBranch === 'operator' || fileObj.relBranch === 'architect';
 
   if (isRootMaster) {
@@ -622,7 +659,7 @@ function scanRuleFiles(rulesDir) {
       if (entry.isDirectory()) {
         const subRel = relBranch ? `${relBranch}/${entry.name}` : entry.name;
         const normSubRel = subRel.replace(/\\/g, '/').toLowerCase();
-        if (normSubRel === 'architect/archetypes' || normSubRel === 'architect/schemas') {
+        if (normSubRel === 'architect/archetypes') {
           continue;
         }
         traverse(fullPath, subRel);
@@ -635,10 +672,7 @@ function scanRuleFiles(rulesDir) {
         const normalizedRelBranch = relBranch.replace(/\\/g, '/');
         const lowerBranch = normalizedRelBranch.toLowerCase();
         const lowerName = entry.name.toLowerCase();
-        // Skip root-level repo governance/README manifests, legacy architect archetypes, and omnibus species duplicates
-        if (!lowerBranch) {
-          continue;
-        }
+        // Skip legacy architect archetypes and omnibus species duplicates
         if (lowerBranch === 'architect' && lowerName.includes('archetypes')) {
           continue;
         }
@@ -649,7 +683,7 @@ function scanRuleFiles(rulesDir) {
           fullPath,
           fileName: entry.name,
           relBranch: lowerBranch,
-          relPath: `${normalizedRelBranch}/${entry.name}`
+          relPath: normalizedRelBranch ? `${normalizedRelBranch}/${entry.name}` : entry.name
         });
       }
     }
@@ -669,12 +703,31 @@ function resolveHierarchyMetadata(fileObj, articleId) {
   const idStem = cleanFileName.replace(/\s*\([^)]*\)\s*$/, '').trim();
   const parts = idStem.split('.');
 
+  const isRootCore = relBranch === '';
   const isOp = relBranch === 'operator' || relBranch.startsWith('operator/');
-  const isArch = relBranch === 'architect' || relBranch.startsWith('architect/');
+  const isArch = isRootCore || relBranch === 'architect' || relBranch.startsWith('architect/');
   const subfolderKey = isOp ? 'operator' : isArch ? 'architect' : 'core';
-  const rootParent = isOp ? OP_PARENT : isArch ? ARCH_PARENT : 'CORE RULES (SOURCE OF TRUTH)';
-  const category = isOp ? 'operator_rule' : isArch ? 'architect_matrix' : 'core_rule';
-  const perspective = isOp ? 'operator' : isArch ? 'architect' : 'both';
+  const rootParent = isOp ? OP_PARENT : ARCH_PARENT;
+  const category = isOp ? 'operator_rule' : 'architect_matrix';
+  const perspective = isOp ? 'operator' : 'architect';
+
+  // 0. Root Reference & Core Engine SSOT documents (docs/game_rules/*.md)
+  if (isRootCore) {
+    const lowerFile = fileName.toLowerCase();
+    const isGovernanceSub =
+      lowerFile === '00.00 readme.md' ||
+      lowerFile === '00.01 bastion system prompt & routing manifest.md';
+    return {
+      parent: isGovernanceSub ? ROOT_SSOT_MASTER_ID : ARCH_PARENT,
+      masterDocId: isGovernanceSub ? ROOT_SSOT_MASTER_ID : articleId,
+      isMasterDoc: !isGovernanceSub,
+      category: 'architect_matrix',
+      perspective: 'architect',
+      entry_type: isGovernanceSub ? 'Governance Reference' : 'Core Engine Manual',
+      subfolderKey: 'architect',
+      domainTag: lowerFile.includes('aesthetics') ? 'aesthetics' : 'core-engine'
+    };
+  }
 
   // 1. Root Master Document
   if (relBranch === 'operator' || relBranch === 'architect') {
@@ -687,6 +740,21 @@ function resolveHierarchyMetadata(fileObj, articleId) {
       entry_type: isOp ? 'Core Rulebook' : 'Architect Matrix',
       subfolderKey,
       domainTag: cleanFileName.toLowerCase()
+    };
+  }
+
+  // 1b. Architect JSON Schemas & Validator Hub (docs/game_rules/architect/schemas/*.md)
+  if (relBranch === 'architect/schemas') {
+    const isValidatorHub = fileName === '99.Schema.BastionLinterAndValidator.md';
+    return {
+      parent: isValidatorHub ? ARCH_PARENT : SCHEMA_MASTER_ID,
+      masterDocId: SCHEMA_MASTER_ID,
+      isMasterDoc: isValidatorHub,
+      category: 'architect_matrix',
+      perspective: 'architect',
+      entry_type: isValidatorHub ? 'Schema & Validator' : 'JSON Schema Spec',
+      subfolderKey: 'architect',
+      domainTag: 'schemas'
     };
   }
 
@@ -822,7 +890,7 @@ function resolveHierarchyMetadata(fileObj, articleId) {
     isMasterDoc: false,
     category,
     perspective,
-    entry_type: entryTypeMap[domainName] || (isOp ? 'Core Rule' : 'Architect Matrix'),
+    entry_type: fileObj.customEntryType || entryTypeMap[domainName] || (isOp ? 'Core Rule' : 'Architect Matrix'),
     subfolderKey,
     domainTag: domainName
   };
@@ -896,7 +964,37 @@ export function syncCanonicalCompendium({ silent = false } = {}) {
     console.log(`Source: ${rulesDir}`);
   }
 
+  const manifestByRelPath = new Map();
+  const MANIFEST_PATH = path.join(projectRoot, 'scripts', 'compendiumManifest.json');
+  if (fs.existsSync(MANIFEST_PATH)) {
+    try {
+      const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+      for (const entry of manifest?.docs || []) {
+        const relKey = String(entry.cache_rel_path || '').replace(/\\/g, '/').replace(/^\/+/, '').toLowerCase();
+        if (relKey) {
+          manifestByRelPath.set(relKey, {
+            driveDocId: entry.gdoc_id || null,
+            queueId: entry.queue_id || null
+          });
+        }
+      }
+    } catch {}
+  }
+
   const rawFiles = scanRuleFiles(rulesDir);
+  const supplemental2d10Path = path.join(projectRoot, 'docs', '2d10 Analysis.md');
+  if (fs.existsSync(supplemental2d10Path)) {
+    rawFiles.push({
+      fullPath: supplemental2d10Path,
+      fileName: '1.00.2d10Analysis.md',
+      relBranch: 'operator/introduction',
+      relPath: 'docs/2d10 Analysis.md',
+      isSupplementalDoc: true,
+      customId: 'doc-operator-1-00-2d10-analysis',
+      customName: '1.00 2d10 Resolution & Probability Analysis',
+      customEntryType: 'System Analysis'
+    });
+  }
   if (!silent) {
     console.log(`Discovered ${rawFiles.length} markdown rule file(s) across all subfolders.`);
   }
@@ -904,7 +1002,7 @@ export function syncCanonicalCompendium({ silent = false } = {}) {
   // Build root master doc IDs first so subfolder leaf files with identical stems never collide
   const rootMasterIds = new Set(
     rawFiles
-      .filter(f => f.relBranch === 'operator' || f.relBranch === 'architect')
+      .filter(f => f.relBranch === 'operator' || f.relBranch === 'architect' || f.relBranch === '')
       .map(f => {
         const key = f.relBranch === 'operator' ? 'operator' : 'architect';
         return makeArticleId(key, f.fileName);
@@ -913,12 +1011,12 @@ export function syncCanonicalCompendium({ silent = false } = {}) {
 
   // Build candidate article records first
   const candidateNodes = rawFiles.map(fileObj => {
-    const isRootMaster = fileObj.relBranch === 'operator' || fileObj.relBranch === 'architect';
+    const isRootMaster = fileObj.relBranch === 'operator' || fileObj.relBranch === 'architect' || fileObj.relBranch === '';
     const isOp = fileObj.relBranch === 'operator' || fileObj.relBranch.startsWith('operator/');
-    const isArch = fileObj.relBranch === 'architect' || fileObj.relBranch.startsWith('architect/');
+    const isArch = fileObj.relBranch === '' || fileObj.relBranch === 'architect' || fileObj.relBranch.startsWith('architect/');
     const subfolderKey = isOp ? 'operator' : isArch ? 'architect' : 'core';
-    let articleId = makeArticleId(subfolderKey, fileObj.fileName);
-    if (!isRootMaster && rootMasterIds.has(articleId)) {
+    let articleId = fileObj.customId || makeArticleId(subfolderKey, fileObj.fileName);
+    if (!isRootMaster && !fileObj.customId && rootMasterIds.has(articleId)) {
       const branchKey = fileObj.relBranch.replace(/[^a-z0-9]+/g, '-');
       articleId = makeArticleId(branchKey, fileObj.fileName);
     }
@@ -1002,12 +1100,16 @@ export function syncCanonicalCompendium({ silent = false } = {}) {
     branchOrderCounters[hierarchy.subfolderKey] = (branchOrderCounters[hierarchy.subfolderKey] || 0) + 1;
     const orderNum = branchOrderCounters[hierarchy.subfolderKey];
 
+    const manifestMeta = manifestByRelPath.get(String(fileObj.relPath || '').replace(/\\/g, '/').toLowerCase()) || null;
+
     const docArticle = {
       id: articleId,
       name: docName,
       fileName: fileObj.fileName,
       relPath: fileObj.relPath,
       subfolder: fileObj.relBranch,
+      ...(manifestMeta?.driveDocId ? { driveDocId: manifestMeta.driveDocId } : {}),
+      ...(manifestMeta?.queueId ? { queueId: manifestMeta.queueId } : {}),
       isMasterDoc: hierarchy.isMasterDoc,
       masterDocId: hierarchy.masterDocId,
       category: hierarchy.category,
@@ -1063,6 +1165,7 @@ id: "${art.id}"
 name: "${(art.name || '').replace(/"/g, '\\"')}"
 fileName: "${(art.fileName || '').replace(/"/g, '\\"')}"
 relPath: "${(art.relPath || '').replace(/"/g, '\\"')}"
+driveDocId: "${(art.driveDocId || '').replace(/"/g, '\\"')}"
 isMasterDoc: ${Boolean(art.isMasterDoc)}
 masterDocId: "${(art.masterDocId || '').replace(/"/g, '\\"')}"
 category: "${art.category || 'compendium'}"

@@ -3,11 +3,12 @@ id: "doc-operator-1-04-aeldprovidence-silvermoonvanguard"
 name: "1.04 Aeld Providence (The Factional Schisms): 2. Silvermoon Vanguard (Doppelgangers)"
 fileName: "1.04.AeldProvidence.SilvermoonVanguard.md"
 relPath: "operator/factions/1.04.AeldProvidence.SilvermoonVanguard.md"
+driveDocId: "1tHE9W-exdRo_QRcb-ehiIsWLg8L91SNX8qpBVqdQic4"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-aeldprovidence"
-order: 128
+order: 129
 perspective: "operator"
 entry_type: "Primary Faction Enclave"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-04-sentientintelligence"
 name: "1.04 Archetypal: 19. Sentient Intelligence"
 fileName: "1.04.SentientIntelligence.md"
 relPath: "operator/factions/secondary/1.04.SentientIntelligence.md"
+driveDocId: "1wUTvG-XovAP2PXegLG9x43w_2c8CJVLTUzdpIPRp7sM"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 152
+order: 153
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-architect-99-tech-mecha-automataandgear"
 name: "Tech (Mecha): Automata, Specialized Gear & Economics"
 fileName: "99.Tech.Mecha.AutomataAndGear.md"
 relPath: "architect/technology/mecha/99.Tech.Mecha.AutomataAndGear.md"
+driveDocId: "1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU"
 isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 42
+order: 47
 perspective: "architect"
 entry_type: "Tech Matrix (mecha)"
 tl: 3

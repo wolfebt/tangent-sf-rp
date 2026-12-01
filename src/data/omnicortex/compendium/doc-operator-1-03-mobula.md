@@ -3,11 +3,12 @@ id: "doc-operator-1-03-mobula"
 name: "1.03 Mobula"
 fileName: "1.03.Mobula.md"
 relPath: "operator/species/xeno/1.03.Mobula.md"
+driveDocId: "1DubdXOSzqIBCV2G8AvNstRONr9jZhXMwQSANukSyB6Q"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-species"
-order: 82
+order: 83
 perspective: "operator"
 entry_type: "Standalone Species"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-architect-04-03-01-dragonscodex"
 name: "Dragons Codex"
 fileName: "04.03.01.DragonsCodex.md"
 relPath: "architect/species/04.03.01.DragonsCodex.md"
+driveDocId: "14PfCv4BTVc-qdduuV6f5mYv2qKTtL2mXlqyqmLuMaBg"
 isMasterDoc: false
 masterDocId: "doc-architect-99-modular-species-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-species-matrix"
-order: 16
+order: 21
 perspective: "architect"
 entry_type: "Species Design Matrix"
 tl: 3

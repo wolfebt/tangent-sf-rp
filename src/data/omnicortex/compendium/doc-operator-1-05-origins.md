@@ -3,11 +3,12 @@ id: "doc-operator-1-05-origins"
 name: "1.05 ORIGINS"
 fileName: "1.05 ORIGINS.md"
 relPath: "operator/1.05 ORIGINS.md"
+driveDocId: "1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY"
 isMasterDoc: true
 masterDocId: "doc-operator-1-05-origins"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 159
+order: 160
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

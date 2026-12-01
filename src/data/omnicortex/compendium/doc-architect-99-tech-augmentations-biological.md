@@ -3,11 +3,12 @@ id: "doc-architect-99-tech-augmentations-biological"
 name: "Tech (Augmentations): Biological"
 fileName: "99.Tech.Augmentations.Biological.md"
 relPath: "architect/technology/augmentations/99.Tech.Augmentations.Biological.md"
+driveDocId: "1eOpwKaZNWKHOf204fBc9fU3bxlQq_73HZdLiUZm9DcQ"
 isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 38
+order: 43
 perspective: "architect"
 entry_type: "Tech Matrix (augmentations)"
 tl: 3

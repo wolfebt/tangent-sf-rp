@@ -3,11 +3,12 @@ id: "doc-operator-1-04-alien"
 name: "1.04 Archetypal: 01. Alien"
 fileName: "1.04.Alien.md"
 relPath: "operator/factions/secondary/1.04.Alien.md"
+driveDocId: "1Fx7Zj-JBUkWSojMGhW3pqnyenZs3qNFgAX8R0Anhav4"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 134
+order: 135
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

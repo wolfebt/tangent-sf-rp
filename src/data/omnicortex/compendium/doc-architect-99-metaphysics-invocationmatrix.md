@@ -3,11 +3,12 @@ id: "doc-architect-99-metaphysics-invocationmatrix"
 name: "Metaphysics: Invocation Matrix"
 fileName: "99.Metaphysics.InvocationMatrix.md"
 relPath: "architect/metaphysics/99.Metaphysics.InvocationMatrix.md"
+driveDocId: "1wFbZGX5k4USkMee5JFkNY9K4mu38wyMxCBt5AH9kcT0"
 isMasterDoc: false
 masterDocId: "doc-architect-99-metaphysics"
 category: "architect_matrix"
 parent: "doc-architect-99-metaphysics"
-order: 49
+order: 54
 perspective: "architect"
 entry_type: "Metaphysics Matrix"
 tl: 3

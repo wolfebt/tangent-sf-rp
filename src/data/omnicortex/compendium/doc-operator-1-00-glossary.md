@@ -3,6 +3,7 @@ id: "doc-operator-1-00-glossary"
 name: "1.00 Core System Glossary"
 fileName: "1.00.Glossary.md"
 relPath: "operator/introduction/1.00.Glossary.md"
+driveDocId: "1-f3RAns1CeMgQ0kG4GxlJfQ_2kp-6pFOOKNrQzeB3q8"
 isMasterDoc: false
 masterDocId: "doc-operator-1-00-introduction"
 category: "operator_rule"

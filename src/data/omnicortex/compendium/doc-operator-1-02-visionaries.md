@@ -3,11 +3,12 @@ id: "doc-operator-1-02-visionaries"
 name: "1.02 Visionaries"
 fileName: "1.02.Visionaries.md"
 relPath: "operator/archetypes/1.02.Visionaries.md"
+driveDocId: "1Jyb3gyabjhfzwP94FzSk-f3nkb8EdnubCOHvOvtY0o0"
 isMasterDoc: false
 masterDocId: "doc-operator-1-02-archetypes"
 category: "operator_rule"
 parent: "doc-operator-1-02-archetypes"
-order: 17
+order: 18
 perspective: "operator"
 entry_type: "Operator Archetype"
 tl: 3

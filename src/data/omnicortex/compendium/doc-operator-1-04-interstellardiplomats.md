@@ -3,11 +3,12 @@ id: "doc-operator-1-04-interstellardiplomats"
 name: "1.04 Archetypal: 10. Interstellar Diplomats"
 fileName: "1.04.InterstellarDiplomats.md"
 relPath: "operator/factions/secondary/1.04.InterstellarDiplomats.md"
+driveDocId: "13GsssI0QWQyxLj5XHxa9d4KdhypBnuw7Q11Ho-xnjbY"
 isMasterDoc: false
 masterDocId: "doc-operator-1-04-factions"
 category: "operator_rule"
 parent: "doc-operator-1-04-factions"
-order: 143
+order: 144
 perspective: "operator"
 entry_type: "Generic Faction Template"
 tl: 3

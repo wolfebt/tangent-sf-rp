@@ -79,7 +79,7 @@ export const CompendiumApp = () => {
   // Bastion AI Chat Modal State
   const [isBastionOpen, setIsBastionOpen] = useState(false);
   const [bastionMessages, setBastionMessages] = useState([
-    { role: 'model', text: 'Bastion Lore & Omnicortex Catalog Engine initialized. Greetings! How may I assist with game rules, canonical mechanics, species profiles, equipment, or lore today?' }
+    { role: 'model', text: 'Hi — what rule, species, item, or lore detail can I help you find?' }
   ]);
   const [bastionInput, setBastionInput] = useState('');
   const [apiKey] = useState(() => getGeminiApiKey());

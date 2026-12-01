@@ -3,11 +3,12 @@ id: "doc-operator-1-07-social-expression"
 name: "1.07 Social: Expression"
 fileName: "1.07.Social.Expression.md"
 relPath: "operator/skills/1.07.Social.Expression.md"
+driveDocId: "1mJbUSNe8oIMs5VHG1IuysXGxhK5ZZ7vZscQLBM370bo"
 isMasterDoc: false
 masterDocId: "doc-operator-1-07-skills"
 category: "operator_rule"
 parent: "doc-operator-1-07-skills"
-order: 194
+order: 195
 perspective: "operator"
 entry_type: "Skill Category"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-03-aeld-alterian"
 name: "1.03 Aeld: Alterian (Celestine)"
 fileName: "1.03.Aeld.Alterian (Celestine).md"
 relPath: "operator/species/aeld/1.03.Aeld.Alterian (Celestine).md"
+driveDocId: "1mb92HVgtL3Ssl_gdeRhdQ7AblfDp20NZDhKM1UFqEsI"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-aeld"
-order: 23
+order: 24
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

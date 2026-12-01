@@ -3,11 +3,12 @@ id: "doc-operator-1-03-asi-frellin"
 name: "1.03 Asi: Frellin"
 fileName: "1.03.Asi.Frellin.md"
 relPath: "operator/species/asi/1.03.Asi.Frellin.md"
+driveDocId: "1qXAw1m1Trn-qK9IdpfYji3frwZ1-RM6QEVRaN-Ht450"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-asi"
-order: 31
+order: 32
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

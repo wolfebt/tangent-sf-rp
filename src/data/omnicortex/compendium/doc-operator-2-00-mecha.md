@@ -3,11 +3,12 @@ id: "doc-operator-2-00-mecha"
 name: "2.00 Mecha"
 fileName: "2.00.Mecha.md"
 relPath: "operator/economatrix/2.00.Mecha.md"
+driveDocId: "1nAG779rGcOpiszGQaJgPqsGPrO3uiCZ0sH4OXks0Dd0"
 isMasterDoc: false
 masterDocId: "doc-operator-2-00-economatrix"
 category: "operator_rule"
 parent: "doc-operator-2-00-economatrix"
-order: 231
+order: 232
 perspective: "operator"
 entry_type: "Economatrix Catalog"
 tl: 3

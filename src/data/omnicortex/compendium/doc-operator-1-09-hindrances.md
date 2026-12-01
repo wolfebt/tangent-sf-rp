@@ -3,11 +3,12 @@ id: "doc-operator-1-09-hindrances"
 name: "1.09 HINDRANCES"
 fileName: "1.09 HINDRANCES.md"
 relPath: "operator/1.09 HINDRANCES.md"
+driveDocId: "1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8"
 isMasterDoc: true
 masterDocId: "doc-operator-1-09-hindrances"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 217
+order: 218
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-architect-99-tech-weaponry-forgeprotocol"
 name: "Tech (Weaponry): Forge Protocol"
 fileName: "99.Tech.Weaponry.ForgeProtocol.md"
 relPath: "architect/technology/weaponry/99.Tech.Weaponry.ForgeProtocol.md"
+driveDocId: "1xEIg2SsUDRPCyTLxVeovyQakecAq9sbsbx9O1AMufWQ"
 isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 31
+order: 36
 perspective: "architect"
 entry_type: "Tech Matrix (weaponry)"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-03-synthetics-eidolon"
 name: "1.03 Synthetics: Eidolon"
 fileName: "1.03.Synthetics.Eidolon.md"
 relPath: "operator/species/synthetic/1.03.Synthetics.Eidolon.md"
+driveDocId: "1fz_cIRvW59bxPIoHhJLws7F_b6xKDpIgIoPXY3GOHvw"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-synthetics"
-order: 103
+order: 104
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

@@ -3,11 +3,12 @@ id: "doc-operator-1-03-humans-impyriumpsion"
 name: "1.03 Humans: Impyrium Psion"
 fileName: "1.03.Humans.ImpyriumPsion.md"
 relPath: "operator/species/human/1.03.Humans.ImpyriumPsion.md"
+driveDocId: "1yFOVpEJWxmOQY6iXmc1Nqr0Fehju0aKH8I6a6NIVKXk"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-humans"
-order: 60
+order: 61
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

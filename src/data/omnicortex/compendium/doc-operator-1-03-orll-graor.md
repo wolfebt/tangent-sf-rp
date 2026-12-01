@@ -3,11 +3,12 @@ id: "doc-operator-1-03-orll-graor"
 name: "1.03 Orll: Gra'Or"
 fileName: "1.03.Orll.GraOr.md"
 relPath: "operator/species/orll/1.03.Orll.GraOr.md"
+driveDocId: "1ulpXCRxDPm94URTXPjC9X2bqJKf8irLLHB4tOFAQvBM"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-orll"
-order: 86
+order: 87
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

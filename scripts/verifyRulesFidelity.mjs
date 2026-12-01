@@ -28,7 +28,7 @@ function scanAllRuleFiles(dir) {
       if (entry.isDirectory()) {
         const subRel = relBranch ? `${relBranch}/${entry.name}` : entry.name;
         const normSubRel = subRel.replace(/\\/g, '/').toLowerCase();
-        if (normSubRel === 'architect/archetypes' || normSubRel === 'architect/schemas') {
+        if (normSubRel === 'architect/archetypes') {
           continue;
         }
         traverse(fullPath, subRel);
@@ -41,9 +41,6 @@ function scanAllRuleFiles(dir) {
         const normalizedRelBranch = relBranch.replace(/\\/g, '/');
         const lowerBranch = normalizedRelBranch.toLowerCase();
         const lowerName = entry.name.toLowerCase();
-        if (!lowerBranch) {
-          continue;
-        }
         if (lowerBranch === 'architect' && lowerName.includes('archetypes')) {
           continue;
         }
@@ -53,12 +50,23 @@ function scanAllRuleFiles(dir) {
         discovered.push({
           fullPath,
           fileName: entry.name,
-          relBranch: lowerBranch
+          relBranch: lowerBranch,
+          relPath: normalizedRelBranch ? `${normalizedRelBranch}/${entry.name}` : entry.name
         });
       }
     }
   }
   traverse(dir);
+  const supplemental2d10Path = path.resolve(projectRoot, 'docs/2d10 Analysis.md');
+  if (fs.existsSync(supplemental2d10Path)) {
+    discovered.push({
+      fullPath: supplemental2d10Path,
+      fileName: '1.00.2d10Analysis.md',
+      relBranch: 'operator/introduction',
+      relPath: 'docs/2d10 Analysis.md',
+      customId: 'doc-operator-1-00-2d10-analysis'
+    });
+  }
   return discovered;
 }
 
@@ -68,21 +76,22 @@ console.log(`\nVerifying ${ruleFiles.length} rule files from ${RULES_DIR}...`);
 let allMatched = true;
 let totalChars = 0;
 
-ruleFiles.forEach(({ fullPath, fileName, relBranch }) => {
+ruleFiles.forEach(({ fullPath, fileName, relBranch, relPath, customId }) => {
   const content = fs.readFileSync(fullPath, 'utf-8');
   totalChars += content.length;
   const cleanFileName = fileName.replace(/\.md$/i, '').trim();
   const idStem = cleanFileName.replace(/\s*\([^)]*\)\s*$/, '').trim();
-  const subfolderKey = relBranch.replace(/[^a-z0-9]+/g, '-') || 'core';
-  const topFolderKey = (relBranch.split('/')[0] || 'core').replace(/[^a-z0-9]+/g, '-');
+  const subfolderKey = relBranch.replace(/[^a-z0-9]+/g, '-') || 'architect';
+  const topFolderKey = (relBranch.split('/')[0] || 'architect').replace(/[^a-z0-9]+/g, '-');
   const rawSlug = idStem.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
   const normalizedSlug = rawSlug.replace(/-1$/, '');
-  const articleId = `doc-${subfolderKey}-${normalizedSlug}`;
+  const articleId = customId || `doc-${subfolderKey}-${normalizedSlug}`;
   const topArticleId = `doc-${topFolderKey}-${normalizedSlug}`;
 
   const matchedArticle =
     seedData.find(
       a =>
+        (relPath && a.relPath && a.relPath.toLowerCase() === relPath.toLowerCase()) ||
         (a.fileName === fileName && (a.subfolder || '').toLowerCase() === relBranch.toLowerCase()) ||
         a.id === articleId ||
         a.id === `doc-${subfolderKey}-${rawSlug}`

@@ -3,11 +3,12 @@ id: "doc-operator-1-03-synthetics-protocol"
 name: "1.03 Synthetics: Protocol"
 fileName: "1.03.Synthetics.Protocol.md"
 relPath: "operator/species/synthetic/1.03.Synthetics.Protocol.md"
+driveDocId: "1Q7oIYBBv62PZVbzSrgSDVszZsT4_ticUIo2UeKWGbNk"
 isMasterDoc: false
 masterDocId: "doc-operator-1-03-species"
 category: "operator_rule"
 parent: "doc-operator-1-03-synthetics"
-order: 108
+order: 109
 perspective: "operator"
 entry_type: "Species Variant"
 tl: 3

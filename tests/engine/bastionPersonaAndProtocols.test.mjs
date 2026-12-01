@@ -275,4 +275,28 @@ describe('Phase 3 Locked BASTION Persona, Halt Invariant, Follow-Up/Gems & CRISP
     assert.ok(!promptStr.includes('GM Only Trapdoor'), 'Operator prompt must filter isGmOnly/isHidden scenarios');
     assert.ok(!promptStr.includes('SECRET_KEY_123'), 'Operator prompt must keep stripping top-level gmSecrets');
   });
+
+  it('9. Enforces concise, helpful-oriented QUICK_RULING guidance and bounded offline RAG excerpts', async () => {
+    const quickPrompt = composeBastionSystemPrompt({
+      prompt: 'How do ties work in combat?',
+      role: BASTION_ROLES.OPERATOR,
+      intent: 'QUICK_RULING',
+    });
+    assert.match(quickPrompt, /~50-110 words/);
+    assert.match(quickPrompt, /Skip unrequested background lectures/i);
+
+    const offlineReply = await sendBastionChatMessage({
+      prompt: 'How does 2d10 combat defense tie resolution and advantage work?',
+      role: BASTION_ROLES.OPERATOR,
+      apiKey: '',
+    });
+    assert.equal(offlineReply.isHalted, false);
+    const bulletLines = offlineReply.text
+      .split('\n')
+      .filter((line) => line.trim().startsWith('- **'));
+    assert.ok(bulletLines.length <= 3, `Expected at most 3 compact bullets, got ${bulletLines.length}`);
+    for (const line of bulletLines) {
+      assert.ok(line.length <= 380, `Offline bullet excerpt should remain compact, got length ${line.length}`);
+    }
+  });
 });

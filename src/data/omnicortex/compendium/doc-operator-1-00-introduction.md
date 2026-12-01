@@ -3,6 +3,7 @@ id: "doc-operator-1-00-introduction"
 name: "1.00 INTRODUCTION"
 fileName: "1.00 INTRODUCTION.md"
 relPath: "operator/1.00 INTRODUCTION.md"
+driveDocId: "1xlMcxhyrf1KL8R5ruEvQA2V6roc72k73GakMYqYluuM"
 isMasterDoc: true
 masterDocId: "doc-operator-1-00-introduction"
 category: "operator_rule"

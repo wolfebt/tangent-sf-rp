@@ -3,11 +3,12 @@ id: "doc-architect-99-planetary-astrophysicsandgeophysics"
 name: "Planetary: Astrophysics, Geophysics & Biosphere"
 fileName: "99.Planetary.AstrophysicsAndGeophysics.md"
 relPath: "architect/planetary/99.Planetary.AstrophysicsAndGeophysics.md"
+driveDocId: "1e57uAWRVFcpyyJa0h8BUpPG-0bt0mQoVSLSAkDa_2BI"
 isMasterDoc: false
 masterDocId: "doc-architect-99-modular-planetary-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-planetary-matrix"
-order: 22
+order: 27
 perspective: "architect"
 entry_type: "Planetary Matrix Module"
 tl: 3

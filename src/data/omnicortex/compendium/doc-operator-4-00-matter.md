@@ -3,11 +3,12 @@ id: "doc-operator-4-00-matter"
 name: "4.00 Matter"
 fileName: "4.00.Matter.md"
 relPath: "operator/metaphysics/4.00.Matter.md"
+driveDocId: "1rfSba79Vovc2D7CAe5PYsuL4IY0aFxEo07bDBf4mMKQ"
 isMasterDoc: false
 masterDocId: "doc-operator-4-00-metaphysics"
 category: "operator_rule"
 parent: "doc-operator-4-00-metaphysics"
-order: 247
+order: 248
 perspective: "operator"
 entry_type: "Metaphysics Discipline"
 tl: 3
