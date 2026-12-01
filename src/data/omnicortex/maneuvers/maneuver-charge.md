@@ -11,12 +11,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Charge
-
-**Category**: Combat Maneuvers  
-**Action Type**: Full Movement Action
-
-## Mechanics & Edge Bonus
+# Charge **Category**: Combat Maneuvers **Action Type**: Full Movement Action ## Mechanics & Edge Bonus
 - **Requirement**: Must move at least 10 feet in a straight line toward an enemy.
 - **Stance Modifiers**: **-2 Defense** and **-2 Attack** during the charge.
 - **Damage Escalation**: On a successful strike, add **+1d to Attack Damage** and **-1 to strike per stage of speed** (walk, jog, run, sprint).

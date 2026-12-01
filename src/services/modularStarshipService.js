@@ -146,7 +146,7 @@ export const CANONICAL_SUBSYSTEMS = [
     energyMw: 15,
     defenseBonus: 2,
     cost: 45000,
-    description: 'Blinds enemy tracking sensors, granting +2 Defense DC.'
+    description: 'Blinds enemy tracking sensors, granting +2 Defense CR.'
   },
   {
     id: 'hyperdrive_core_mk3',

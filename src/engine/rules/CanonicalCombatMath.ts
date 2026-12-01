@@ -48,16 +48,16 @@ export interface CanonicalSizeEntry {
 }
 
 export const CANONICAL_SIZE_TABLE: readonly CanonicalSizeEntry[] = [
-  { id: 'miniscule', label: 'Miniscule (< 1in)', scaleMultiplier: 0.03125, strikeMod: -32, modifier: -32, defenseMod: 32, baseCR: 47, rawBaseCR: 47 },
-  { id: 'fine', label: 'Fine (< 6in)', scaleMultiplier: 0.0625, strikeMod: -16, modifier: -16, defenseMod: 16, baseCR: 31, rawBaseCR: 31 },
-  { id: 'diminutive', label: 'Diminutive (< 1ft)', scaleMultiplier: 0.125, strikeMod: -8, modifier: -8, defenseMod: 8, baseCR: 23, rawBaseCR: 23 },
-  { id: 'tiny', label: 'Tiny (< 2ft)', scaleMultiplier: 0.25, strikeMod: -4, modifier: -4, defenseMod: 4, baseCR: 19, rawBaseCR: 19 },
-  { id: 'small', label: 'Small (< 4ft)', scaleMultiplier: 0.5, strikeMod: -2, modifier: -2, defenseMod: 2, baseCR: 17, rawBaseCR: 17 },
+  { id: 'miniscule', label: 'Miniscule (< 1in)', scaleMultiplier: 1 / 12, strikeMod: -32, modifier: -32, defenseMod: 32, baseCR: 47, rawBaseCR: 47 },
+  { id: 'fine', label: 'Fine (< 6in)', scaleMultiplier: 1 / 6, strikeMod: -16, modifier: -16, defenseMod: 16, baseCR: 31, rawBaseCR: 31 },
+  { id: 'diminutive', label: 'Diminutive (< 1ft)', scaleMultiplier: 1 / 3, strikeMod: -8, modifier: -8, defenseMod: 8, baseCR: 23, rawBaseCR: 23 },
+  { id: 'tiny', label: 'Tiny (< 2ft)', scaleMultiplier: 0.5, strikeMod: -4, modifier: -4, defenseMod: 4, baseCR: 19, rawBaseCR: 19 },
+  { id: 'small', label: 'Small (< 4ft)', scaleMultiplier: 2 / 3, strikeMod: -2, modifier: -2, defenseMod: 2, baseCR: 17, rawBaseCR: 17 },
   { id: 'medium', label: 'Medium (Base < 8ft)', scaleMultiplier: 1, strikeMod: 0, modifier: 0, defenseMod: 0, baseCR: 15, rawBaseCR: 15 },
   { id: 'large', label: 'Large (< 16ft)', scaleMultiplier: 2, strikeMod: 2, modifier: 2, defenseMod: -2, baseCR: 13, rawBaseCR: 13 },
-  { id: 'huge', label: 'Huge (< 32ft)', scaleMultiplier: 4, strikeMod: 4, modifier: 4, defenseMod: -4, baseCR: 11, rawBaseCR: 11 },
-  { id: 'gargantuan', label: 'Gargantuan (< 64ft)', scaleMultiplier: 8, strikeMod: 8, modifier: 8, defenseMod: -8, baseCR: 7, rawBaseCR: 7 },
-  { id: 'colossal', label: 'Colossal (< 128ft)', scaleMultiplier: 16, strikeMod: 16, modifier: 16, defenseMod: -16, baseCR: 5, rawBaseCR: -1 },
+  { id: 'huge', label: 'Huge (< 32ft)', scaleMultiplier: 5, strikeMod: 4, modifier: 4, defenseMod: -4, baseCR: 11, rawBaseCR: 11 },
+  { id: 'gargantuan', label: 'Gargantuan (< 64ft)', scaleMultiplier: 10, strikeMod: 8, modifier: 8, defenseMod: -8, baseCR: 7, rawBaseCR: 7 },
+  { id: 'colossal', label: 'Colossal (< 128ft)', scaleMultiplier: 20, strikeMod: 16, modifier: 16, defenseMod: -16, baseCR: 5, rawBaseCR: -1 },
   { id: 'enormous', label: 'Enormous (< 256ft)', scaleMultiplier: 40, strikeMod: 32, modifier: 32, defenseMod: -32, baseCR: 5, rawBaseCR: -17 },
   { id: 'titanic', label: 'Titanic (< 512ft)', scaleMultiplier: 80, strikeMod: 64, modifier: 64, defenseMod: -64, baseCR: 5, rawBaseCR: -49 },
   { id: 'super_gargantuan', label: 'SuperGargantuan (Behemoth)', scaleMultiplier: 160, strikeMod: 128, modifier: 128, defenseMod: -128, baseCR: 5, rawBaseCR: -113 },
@@ -290,9 +290,13 @@ export interface DamageMitigationInput {
   staminaToughness?: number | undefined;
   wisdomToughness?: number | undefined;
   isCosmicEntity?: boolean | undefined;
+  auraDr?: number | undefined;
   shieldFieldDr?: number | undefined;
+  secondaryShieldFieldDr?: number | undefined;
   currentShieldMp?: number | undefined;
   scaleMultiplier?: number | undefined;
+  barrierDr?: number | undefined;
+  corpusDr?: number | undefined;
   stackingMode?: 'diminishing_returns' | 'single_highest' | undefined;
   defenselessBonusDamage?: number | undefined;
 }
@@ -302,17 +306,21 @@ export interface DamageMitigationResult {
   effectiveRawDamage: number;
   defenselessBonusDamage: number;
   sneakAttackBonusApplied: number;
+  auraSoak: number;
+  effectiveFieldDr: number;
   maxShieldMp: number;
   shieldMpAbsorbed: number;
   remainingShieldMp: number;
   ridersBlockedByShield: boolean;
   shieldCollapsedToConcussive: boolean;
+  barrierSoak: number;
   effectiveDamageType: string;
   singleHighestDr: number;
   diminishingReturnsDr: number;
   stackedArmorDr: number;
   typeAdjustedDr: number;
   effectiveArmorDr: number;
+  corpusSoak: number;
   staminaSoak: number;
   totalMitigation: number;
   netDamage: number;
@@ -322,48 +330,60 @@ export interface DamageMitigationResult {
 const MENTAL_PLANAR_TYPES = new Set(['psyche', 'psionic', 'mental', 'dimensional']);
 
 /**
- * Canonical 6-layer damage mitigation pipeline (SSOT v6.309):
- * 1) Layer 2 Outer Force Field Matrix Points (MP = 5 * Field DR * Scale; Voltic x2 vs MP; Disruptor collapse -> Concussive; 1+ MP blocks riders)
- * 2) Damage-type DR bypass (Bleed, Spectral/Phase, Sonic, Dimensional, Mental/Psyche) or halving (Force, Concussive)
- * 3) Subtract clamped Penetration >= 0 (AFTER halving)
- * 4) Gate Sneak Attack bonus on baseWeaponRaw - effectiveArmorDr >= 1 (unless blocked by active Shield MP)
- * 5) Subtract STA Base Toughness (or WIS Metaphysical Toughness for Psyche/Dimensional or Cosmic Entities) down to 0 floor
+ * Canonical 6-layer post-hit damage mitigation pipeline (SSOT v6.309 LAW-53):
+ * 1) Layer 1 Aura (pre-fields, best single value)
+ * 2) Layer 2 Fields (max 1 Tech + 1 Meta Force Field via Diminishing Returns; MP = 5 * Field DR * Scale; Voltic x2 vs MP; Disruptor collapse -> Concussive; 1+ MP blocks pinpoint riders)
+ * 3) Layer 3 Barrier (post-fields, pre-armor, best single value)
+ * 4) Layer 4 Armor Layers (Cross-Domain Diminishing Returns; damage-type bypass or halving; clamped Weapon Penetration >= 0; Sneak Attack DR gate)
+ * 5) Layer 5 Corpus (post-armor, pre-Stamina, best single value)
+ * 6) Layer 6 Stamina (current actual STA Attribute Score only, or WIS Metaphysical Toughness for Psyche/Dimensional or Cosmic Entities, down to 0 floor)
  */
 export function calculateDamageMitigation(input: DamageMitigationInput): DamageMitigationResult {
   const baseDmgType = String(input.damageType || 'kinetic').trim().toLowerCase();
   const bypassesAllMitigation =
     FULL_MITIGATION_BYPASS_TYPES.has(baseDmgType) || Boolean(input.isOverchannelBurn);
 
-  // Layer 2: Energy Shields (MP = 5 * Field DR * Scale)
+  let effectiveRawDamage = Math.max(0, Number(input.rawDamage) || 0);
+  const defenselessBonus = Math.max(0, Number(input.defenselessBonusDamage) || 0);
+
+  // Layer 1: Aura (pre-fields, best single value)
+  const auraDr = bypassesAllMitigation ? 0 : Math.max(0, Number(input.auraDr) || 0);
+  const auraSoak = Math.min(effectiveRawDamage, auraDr);
+  const afterAuraDamage = Math.max(0, effectiveRawDamage - auraSoak);
+
+  // Layer 2: Energy Shields (1 Tech + 1 Meta Force Field stacked via Diminishing Returns; MP = 5 * Field DR * Scale)
   const scaleMult = Math.max(1, Number(input.scaleMultiplier) || 1);
-  const fieldDr = Math.max(0, Number(input.shieldFieldDr) || 0);
-  const maxShieldMp = fieldDr > 0 ? 5 * fieldDr * scaleMult : 0;
+  const primaryFieldDr = Math.max(0, Number(input.shieldFieldDr) || 0);
+  const secondaryFieldDr = Math.max(0, Number(input.secondaryShieldFieldDr) || 0);
+  const effectiveFieldDr =
+    secondaryFieldDr > 0
+      ? calculateCrossDomainArmorDR([primaryFieldDr, secondaryFieldDr], 'diminishing_returns')
+      : primaryFieldDr;
+  const maxShieldMp = effectiveFieldDr > 0 ? 5 * effectiveFieldDr * scaleMult : 0;
   const startingShieldMp = Math.max(
     0,
     input.currentShieldMp !== undefined ? Number(input.currentShieldMp) || 0 : maxShieldMp
   );
 
-  let effectiveRawDamage = Math.max(0, Number(input.rawDamage) || 0);
-  const defenselessBonus = Math.max(0, Number(input.defenselessBonusDamage) || 0);
   let remainingShieldMp = startingShieldMp;
   let shieldMpAbsorbed = 0;
   let ridersBlockedByShield = false;
   let shieldCollapsedToConcussive = false;
   let effectiveDmgType = baseDmgType;
-  let overflowAfterShield = effectiveRawDamage;
+  let overflowAfterShield = afterAuraDamage;
 
   if (!bypassesAllMitigation && startingShieldMp > 0) {
     // Active shields (>= 1 MP before hit) disperse Called Shot, Precision Strike, Sneak Attack, and Crit riders
     ridersBlockedByShield = true;
 
     if (baseDmgType === 'disruptor') {
-      shieldMpAbsorbed = Math.min(startingShieldMp, effectiveRawDamage);
+      shieldMpAbsorbed = Math.min(startingShieldMp, afterAuraDamage);
       remainingShieldMp = 0;
       shieldCollapsedToConcussive = true;
       effectiveDmgType = 'concussive';
-      overflowAfterShield = Math.max(0, effectiveRawDamage - shieldMpAbsorbed);
+      overflowAfterShield = Math.max(0, afterAuraDamage - shieldMpAbsorbed);
     } else if (baseDmgType === 'voltic') {
-      const doubled = effectiveRawDamage * 2;
+      const doubled = afterAuraDamage * 2;
       if (doubled <= startingShieldMp) {
         shieldMpAbsorbed = doubled;
         remainingShieldMp = startingShieldMp - doubled;
@@ -372,14 +392,19 @@ export function calculateDamageMitigation(input: DamageMitigationInput): DamageM
         shieldMpAbsorbed = startingShieldMp;
         remainingShieldMp = 0;
         // Convert remaining Voltic energy past shield depletion back to 1x hull/armor damage
-        overflowAfterShield = Math.max(0, effectiveRawDamage - Math.floor(startingShieldMp / 2));
+        overflowAfterShield = Math.max(0, afterAuraDamage - Math.floor(startingShieldMp / 2));
       }
     } else {
-      shieldMpAbsorbed = Math.min(startingShieldMp, effectiveRawDamage);
+      shieldMpAbsorbed = Math.min(startingShieldMp, afterAuraDamage);
       remainingShieldMp = Math.max(0, startingShieldMp - shieldMpAbsorbed);
-      overflowAfterShield = Math.max(0, effectiveRawDamage - shieldMpAbsorbed);
+      overflowAfterShield = Math.max(0, afterAuraDamage - shieldMpAbsorbed);
     }
   }
+
+  // Layer 3: Barrier (after fields, before armor, best single value)
+  const barrierDr = bypassesAllMitigation ? 0 : Math.max(0, Number(input.barrierDr) || 0);
+  const barrierSoak = Math.min(overflowAfterShield, barrierDr);
+  const overflowAfterBarrier = Math.max(0, overflowAfterShield - barrierSoak);
 
   const layers = input.armorLayers || [];
   const singleHighestDr = calculateCrossDomainArmorDR(layers, 'single_highest');
@@ -399,6 +424,7 @@ export function calculateDamageMitigation(input: DamageMitigationInput): DamageM
   const effectiveArmorDr = bypassesAllMitigation ? 0 : Math.max(0, typeAdjustedDr - clampedPen);
 
   let sneakAttackBonusApplied = 0;
+  let adjustedPostBarrier = overflowAfterBarrier;
   if (input.sneakAttackBonusRaw !== undefined && input.sneakAttackBonusRaw > 0) {
     const sneak = Math.max(0, Number(input.sneakAttackBonusRaw) || 0);
     const baseWeaponRaw =
@@ -409,26 +435,38 @@ export function calculateDamageMitigation(input: DamageMitigationInput): DamageM
     if (ridersBlockedByShield) {
       sneakAttackBonusApplied = 0;
       effectiveRawDamage = baseWeaponRaw;
-      overflowAfterShield = startingShieldMp > 0 && overflowAfterShield > 0
-        ? Math.max(0, baseWeaponRaw - shieldMpAbsorbed)
-        : overflowAfterShield;
+      const basePastAura = Math.max(0, baseWeaponRaw - auraSoak);
+      const basePastShield = startingShieldMp > 0 ? Math.max(0, basePastAura - shieldMpAbsorbed) : basePastAura;
+      adjustedPostBarrier = Math.max(0, basePastShield - barrierSoak);
     } else if (baseWeaponRaw - effectiveArmorDr >= 1) {
       sneakAttackBonusApplied = sneak;
       effectiveRawDamage = baseWeaponRaw + sneak;
-      if (startingShieldMp === 0) overflowAfterShield = effectiveRawDamage;
+      if (startingShieldMp === 0 && auraSoak === 0 && barrierSoak === 0) {
+        adjustedPostBarrier = effectiveRawDamage;
+      }
     } else {
       sneakAttackBonusApplied = 0;
       effectiveRawDamage = baseWeaponRaw;
-      if (startingShieldMp === 0) overflowAfterShield = baseWeaponRaw;
+      if (startingShieldMp === 0 && auraSoak === 0 && barrierSoak === 0) {
+        adjustedPostBarrier = baseWeaponRaw;
+      } else {
+        adjustedPostBarrier = Math.max(0, baseWeaponRaw - auraSoak - shieldMpAbsorbed - barrierSoak);
+      }
     }
   }
 
-  const totalRawPastShield =
+  const totalRawPastBarrier =
     startingShieldMp > 0
-      ? overflowAfterShield + (remainingShieldMp === 0 ? defenselessBonus : 0)
-      : effectiveRawDamage + defenselessBonus;
-  const penetrating = Math.max(0, totalRawPastShield - effectiveArmorDr);
+      ? adjustedPostBarrier + (remainingShieldMp === 0 ? defenselessBonus : 0)
+      : adjustedPostBarrier + defenselessBonus;
+  const penetratingArmor = Math.max(0, totalRawPastBarrier - effectiveArmorDr);
 
+  // Layer 5: Corpus (after armor, before Stamina, best single value)
+  const corpusDr = bypassesAllMitigation ? 0 : Math.max(0, Number(input.corpusDr) || 0);
+  const corpusSoak = Math.min(penetratingArmor, corpusDr);
+  const penetratingCorpus = Math.max(0, penetratingArmor - corpusSoak);
+
+  // Layer 6: Stamina Base Toughness (or Wisdom Metaphysical Toughness) down to 0 floor
   const usesWisToughness =
     Boolean(input.isCosmicEntity) || MENTAL_PLANAR_TYPES.has(effectiveDmgType);
   const resolvedToughness = usesWisToughness && input.wisdomToughness !== undefined
@@ -438,9 +476,9 @@ export function calculateDamageMitigation(input: DamageMitigationInput): DamageM
 
   let netDamage = 0;
   let staminaSoak = 0;
-  if (penetrating > 0) {
-    netDamage = Math.max(0, penetrating - toughness);
-    staminaSoak = penetrating - netDamage;
+  if (penetratingCorpus > 0) {
+    netDamage = Math.max(0, penetratingCorpus - toughness);
+    staminaSoak = penetratingCorpus - netDamage;
   }
 
   return {
@@ -448,19 +486,23 @@ export function calculateDamageMitigation(input: DamageMitigationInput): DamageM
     effectiveRawDamage,
     defenselessBonusDamage: defenselessBonus,
     sneakAttackBonusApplied,
+    auraSoak,
+    effectiveFieldDr,
     maxShieldMp,
     shieldMpAbsorbed,
     remainingShieldMp,
     ridersBlockedByShield,
     shieldCollapsedToConcussive,
+    barrierSoak,
     effectiveDamageType: effectiveDmgType,
     singleHighestDr,
     diminishingReturnsDr,
     stackedArmorDr,
     typeAdjustedDr,
     effectiveArmorDr,
+    corpusSoak,
     staminaSoak,
-    totalMitigation: shieldMpAbsorbed + effectiveArmorDr + staminaSoak,
+    totalMitigation: auraSoak + shieldMpAbsorbed + barrierSoak + effectiveArmorDr + corpusSoak + staminaSoak,
     netDamage,
     bypassesAllMitigation
   };
@@ -511,16 +553,19 @@ export interface PoolRoutingResult {
 }
 
 /**
- * Routes net post-mitigation damage into Synthetic Structure or Organic Vitality -> Health -> Mortality State.
- * SSOT v6.309 LAW-06 & LAW-54:
- * - Critical Hits do NOT automatically bypass Vitality (route Vitality-first unless explicit directToHealth / Bleed).
- * - Overchannel Burn bypasses Armor DR & Toughness in mitigation, and routes unmitigated into Vitality first (overflowing to Health at 0 Vitality).
+ * Routes net post-mitigation damage into Synthetic Structure or Organic Health / Vitality -> Mortality State.
+ * SSOT v6.309 LAW-06, LAW-10, LAW-18 & LAW-54:
+ * - Lethal weapon strikes & lethal Critical Hits route directly to Health (zero Vitality buffering).
+ * - Non-lethal strikes (isLethal === false, including non-lethal crits) & Overchannel Burn (isOverchannelBurn) route to Vitality first, overflowing to Health only at 0 Vitality.
+ * - Concussive impacts automatically split 50/50 between Vitality and Health on biologicals (odd point to Vitality first, overflowing to Health at 0 Vitality).
+ * - Bleed / explicit directToHealth always bypass Vitality directly to Health.
  */
 export function routePoolDamage(input: PoolRoutingInput): PoolRoutingResult {
   let netDamage = Math.max(0, Number(input.netDamage) || 0);
   const isSynthetic = Boolean(input.isSynthetic);
   const isLethal = input.isLethal !== false;
   const dmgType = String(input.damageType || 'kinetic').trim().toLowerCase();
+  const isOverchannelBurn = Boolean(input.isOverchannelBurn) || dmgType === 'overchannel_burn';
   const bypassesVitality = Boolean(
     Boolean(input.directToHealth) || dmgType === 'bleed'
   );
@@ -547,12 +592,12 @@ export function routePoolDamage(input: PoolRoutingInput): PoolRoutingResult {
       netDamage = 0;
       syntheticNonLethalImmune = true;
     }
-  } else if (dmgType === 'concussive' || dmgType === 'impact') {
+  } else if ((dmgType === 'concussive' || dmgType === 'impact') && !bypassesVitality && !isOverchannelBurn) {
     if (input.attemptedReduction === false && hasVitalityPool) {
       vitalityDamage = Math.min(curVit, netDamage);
       healthDamage = Math.max(0, netDamage - curVit);
     } else {
-      const halfVit = Math.floor(netDamage / 2);
+      const halfVit = Math.ceil(netDamage / 2);
       const halfHea = netDamage - halfVit;
       if (hasVitalityPool) {
         const vitSpill = Math.max(0, halfVit - curVit);
@@ -563,7 +608,8 @@ export function routePoolDamage(input: PoolRoutingInput): PoolRoutingResult {
         healthDamage = halfHea;
       }
     }
-  } else if (!bypassesVitality && hasVitalityPool) {
+  } else if (!bypassesVitality && hasVitalityPool && (!isLethal || isOverchannelBurn)) {
+    // Non-lethal strikes (including non-lethal Critical Hits) & Overchannel Burn deplete Vitality first, overflowing to Health at 0 Vitality
     if (netDamage <= curVit) {
       vitalityDamage = netDamage;
       healthDamage = 0;
@@ -572,6 +618,7 @@ export function routePoolDamage(input: PoolRoutingInput): PoolRoutingResult {
       healthDamage = netDamage - curVit;
     }
   } else {
+    // Standard lethal strikes, lethal Critical Hits, Bleed & explicit directToHealth target Health directly
     healthDamage = netDamage;
     vitalityDamage = 0;
   }

@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","occupations","1.06.agent","mechanics"]
-updatedAt: "2026-11-30T18:37:20.480Z"
+updatedAt: "2026-12-01T21:51:54.377Z"
 costs:
   bp: 0
   credits: 0

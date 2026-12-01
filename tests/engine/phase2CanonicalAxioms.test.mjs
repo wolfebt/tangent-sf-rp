@@ -136,7 +136,7 @@ describe('Phase 2 Canonical Axioms & 99.Schema.BastionLinterAndValidator Regress
     assert.equal(postCreationMaster.isValid, true);
   });
 
-  it('3. 6-Stage Skill Hierarchy & Retired Skill Alias Resolution (93 Canonical Skills)', () => {
+  it('3. 6-Stage Skill Hierarchy & Retired Skill Alias Resolution (94 Canonical Skill Tracks)', () => {
     assert.equal(SKILL_STAGES.length, 6);
     assert.ok(getSkillStageFromRank(5).name.includes('Novice'));
     assert.ok(getSkillStageFromRank(10).name.includes('Trained'));
@@ -145,7 +145,8 @@ describe('Phase 2 Canonical Axioms & 99.Schema.BastionLinterAndValidator Regress
     assert.ok(getSkillStageFromRank(25).name.includes('Grand Master'));
     assert.ok(getSkillStageFromRank(30).name.includes('Pinnacle'));
 
-    assert.equal(ALL_CANONICAL_SKILLS.length, 93);
+    assert.equal(ALL_CANONICAL_SKILLS.length, 94);
+    assert.equal(ALL_CANONICAL_SKILLS.some(s => s.id === 'mental-sabotage'), true);
     assert.equal(ALL_CANONICAL_SKILLS.some(s => s.id === 'physical-endurance'), false);
     assert.equal(ALL_CANONICAL_SKILLS.some(s => s.id === 'mental-arcane'), false);
     assert.equal(resolveCanonicalSkillAlias('Endurance')?.name, 'Athletics');
@@ -227,8 +228,29 @@ describe('Phase 2 Canonical Axioms & 99.Schema.BastionLinterAndValidator Regress
     assert.equal(blockedSneak.sneakAttackBonusApplied, 0);
     assert.equal(blockedSneak.netDamage, 0);
 
-    // Penetrating Sneak Attack: baseWeaponRawDamage (12) > effectiveDR (11) -> +12 precision applies -> 24 - 11 - 3 = 10 to Vitality first!
+    // Non-Lethal Penetrating Sneak Attack (isLethal: false): baseWeaponRawDamage (12) > effectiveDR (11) -> +12 precision applies -> 24 - 11 - 3 = 10 to Vitality first!
     const penetratingSneak = pipeline.resolveStrike(
+      {
+        rawDamage: 24,
+        baseWeaponRawDamage: 12,
+        sneakAttackBonusDamage: 12,
+        armorPenetration: 0,
+        damageType: 'kinetic',
+        isLethal: false,
+        isCalledShot: false
+      },
+      targetToken,
+      [4, 8, 6],
+      3,
+      3
+    );
+    assert.equal(penetratingSneak.sneakAttackBonusApplied, 12);
+    assert.equal(penetratingSneak.netDamage, 10);
+    assert.equal(penetratingSneak.vitalityDamage, 10);
+    assert.equal(penetratingSneak.healthDamage, 0);
+
+    // Lethal weapon strike (default isLethal: true): bypasses Vitality and strikes Health directly (LAW-06 / LAW-10)
+    const lethalStrike = pipeline.resolveStrike(
       {
         rawDamage: 24,
         baseWeaponRawDamage: 12,
@@ -242,10 +264,9 @@ describe('Phase 2 Canonical Axioms & 99.Schema.BastionLinterAndValidator Regress
       3,
       3
     );
-    assert.equal(penetratingSneak.sneakAttackBonusApplied, 12);
-    assert.equal(penetratingSneak.netDamage, 10);
-    assert.equal(penetratingSneak.vitalityDamage, 10);
-    assert.equal(penetratingSneak.healthDamage, 0);
+    assert.equal(lethalStrike.netDamage, 10);
+    assert.equal(lethalStrike.vitalityDamage, 0);
+    assert.equal(lethalStrike.healthDamage, 10);
 
     // Bleed bypasses Armor DR, Stamina Toughness, AND Vitality directly to Health
     const bleedStrike = pipeline.resolveStrike(

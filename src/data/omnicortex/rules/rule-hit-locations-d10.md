@@ -10,26 +10,12 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Hit Locations & Called Shots (d10 Table)
-
-**Category**: Core Combat Rules & Tables
-
-## Hit Location Determination
-Roll **1d10** on a critical hit or when random location is required. In Melee and Unarmed combat, roll **1d6** unless a Leg Attack or specific maneuver is declared.
-
-### Called Shot Modifiers
+# Hit Locations & Called Shots (d10 Table) **Category**: Core Combat Rules & Tables ## Hit Location Determination
+Roll **1d10** on a critical hit or when random location is required. In Melee and Unarmed combat, roll **1d6** unless a Leg Attack or specific maneuver is declared. ### Called Shot Modifiers
 - **Torso or Leg**: **-2 Strike Penalty**
-- **Head or Arm**: **-4 Strike Penalty**
-
----
-
-## Locations & Trauma Saves Table
-
-| Roll (d10) | Location | Trauma Effect | Save & Failure Severity |
+- **Head or Arm**: **-4 Strike Penalty** --- ## Locations & Trauma Saves Table | Roll (d10) | Location | Trauma Effect | Save & Failure Severity |
 | :---: | :--- | :--- | :--- |
 | **1** | **HEAD** | **KO** | **Reason Save** or Stunned for 1+ rounds*; failure by 10+ = **Unconscious**. |
 | **2, 3, 4** | **TORSO** | **Winded** | **Fortitude Save** or cumulative -2 on actions for 1+ rounds*; failure by 10+ = **Gasping / Incapacitated**. |
 | **5 (R) or 6 (L)** | **ARM** | **Disarmed** | **Reflex Save** or drop held item; failure by 10+ = **Arm Crippled / Non-Functional**. |
-| **7, 8 (R) or 9, 0 (L)**| **LEG** | **Hobbled** | **Might Save** or half speed for 1+ rounds*; failure by 10+ = **Leg Crippled / Non-Functional**. |
-
-\* **Duration of Impediment**: 1 round per point rolled under the save CR (where CR is based directly on the damage dealt).
+| **7, 8 (R) or 9, 0 (L)**| **LEG** | **Hobbled** | **Might Save** or half speed for 1+ rounds*; failure by 10+ = **Leg Crippled / Non-Functional**. | \* **Duration of Impediment**: 1 round per point rolled under the save CR (where CR is based directly on the damage dealt).

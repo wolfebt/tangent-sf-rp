@@ -11,11 +11,7 @@ costs:
 modifiers: []
 ---
 
-# Incapacitated
-
-**Category**: Tactical Conditions & Status Effects
-
-## Mechanics & Debuffs
+# Incapacitated **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs
 When a character takes damage that reduces them to 0 Health:
 - The character falls unconscious immediately.
 - They drop anything they are holding and fall **Prone**.

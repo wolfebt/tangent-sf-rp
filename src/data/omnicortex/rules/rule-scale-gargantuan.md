@@ -11,11 +11,7 @@ costs:
 modifiers: []
 ---
 
-# Scale: Gargantuan (x10)
-
-**Category**: Core Scaling & Size Matrix (1.10 SCALING)
-
-## Canonical Modifiers
+# Scale: Gargantuan (x10) **Category**: Core Scaling & Size Matrix (1.10 SCALING) ## Canonical Modifiers
 - **Scaling Modifier**: x10
 - **Strength Modifier**: +8
 - **Combat Modifier**: -8 (Unopposed Target Size CR Mod: +8)

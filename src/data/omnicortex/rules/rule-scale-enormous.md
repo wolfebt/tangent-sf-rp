@@ -11,11 +11,7 @@ costs:
 modifiers: []
 ---
 
-# Scale: Enormous (x40)
-
-**Category**: Starship Scale Matrix (1.10 SCALING)
-
-## Canonical Modifiers
+# Scale: Enormous (x40) **Category**: Starship Scale Matrix (1.10 SCALING) ## Canonical Modifiers
 - **Scaling Modifier**: x40
 - **Strength Modifier**: +32
 - **Combat Modifier**: -32

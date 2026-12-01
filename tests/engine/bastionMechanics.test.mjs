@@ -27,9 +27,11 @@ test('BASTION Mechanics: Combat Dual Resolution & Skill Tier Actions (NO AP)', (
 
   const actionEco = BASTION_MECHANICS_DATASET.find(r => r.id === 'mech-combat-actions-by-skill-tier');
   assert(actionEco, 'Action economy rule must exist');
-  assert(actionEco.mechanic_formula.includes('Rank 1-5: 1 action'), 'Rank 1-5 grants 1 action');
-  assert(actionEco.mechanic_formula.includes('Rank 6-10: 2nd action (-5)'), 'Rank 6-10 grants 2nd action at -5');
-  assert(actionEco.mechanic_formula.includes('Rank 11-15: 3rd action (-10)'), 'Rank 11-15 grants 3rd action at -10');
+  assert(actionEco.mechanic_formula.includes('1st:+0 & 2nd:-5'), 'Rank 0+ grants 1st (+0) and ungated 2nd (-5) action');
+  assert(actionEco.mechanic_formula.includes('3rd:-10 (10+)'), 'Rank 10+ grants 3rd action at -10');
+  assert(actionEco.mechanic_formula.includes('7th:-30 (30)'), 'Rank 30 grants 7th max action at -30');
+  assert(actionEco.rules_text.includes('Blitz Attack'), 'Must govern LAW-47 Blitz Attack');
+  assert(actionEco.rules_text.includes('Reactive Strikes'), 'Must govern LAW-48 Reactive Strikes');
   assert(actionEco.rules_text.includes('Active Defense'), 'Must govern Active Defense reaction penalty');
 
   const edgeRule = BASTION_MECHANICS_DATASET.find(r => r.id === 'mech-combat-edge-system');
@@ -103,7 +105,7 @@ test('BASTION Mechanics: Vitals & Structure 30 VP / 30 HP / 60 SP Base (No Stami
   assert(vitalsRule.rules_text.includes('Toughness'), 'Stamina must provide natural DR / Toughness');
 });
 
-test('BASTION Mechanics: Karma Points Economy & The 6 Canonical Spending Actions', () => {
+test('BASTION Mechanics: Karma Points Economy & The 5 Canonical Spending Actions', () => {
   const karmaRule = BASTION_MECHANICS_DATASET.find(r => r.id === 'mech-karma-spending-actions');
   assert(karmaRule, 'Karma rule must exist');
   assert(karmaRule.rules_text.includes('3 Karma Points'), 'Default pool must be 3 KP');
@@ -112,7 +114,8 @@ test('BASTION Mechanics: Karma Points Economy & The 6 Canonical Spending Actions
   assert(karmaRule.rules_text.includes('Not What I Meant'), 'Must include "Not What I Meant" Reroll action');
   assert(karmaRule.rules_text.includes('Shake it Off'), 'Must include "Shake it Off" Condition reduction action');
   assert(karmaRule.rules_text.includes('Second Wind'), 'Must include "Second Wind" Light rest action');
-  assert(karmaRule.rules_text.includes('So Mote it Be'), 'Must include "So Mote it Be" Metaphysical potency action');
+  assert(karmaRule.rules_text.includes('NEVER costs Karma Points'), 'Metaphysics must cost 0 Karma Points (LAW-20)');
+  assert(!karmaRule.rules_text.includes('So Mote it Be'), 'Retired So Mote it Be must not appear');
   assert(karmaRule.rules_text.includes('By Will Alone'), 'Must include "By Will Alone" Push limits action');
   assert(karmaRule.rules_text.includes('Charisma score + 1'), 'Karmic Debt must cap at CHA + 1');
 });

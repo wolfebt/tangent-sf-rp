@@ -66,7 +66,7 @@ assert(ALL_CANONICAL_TRAITS.length >= 286, 'Canonical Traits count parity', `Exp
 assert(DEFAULT_SPECIES_DISADVANTAGES.length === 45, 'Disadvantages count parity', `Expected 45, got ${DEFAULT_SPECIES_DISADVANTAGES.length}`);
 assert(DEFAULT_FACTIONS.length === 43, 'Factions count parity', `Expected 43, got ${DEFAULT_FACTIONS.length}`);
 const skillsMdCount = fs.readdirSync(path.join(projectRoot, 'src', 'data', 'omnicortex', 'skills')).filter(f => f.endsWith('.md')).length;
-assert(ALL_CANONICAL_SKILLS.length === 93 && skillsMdCount === 93, `Skills parity: ${ALL_CANONICAL_SKILLS.length} JS / ${skillsMdCount} .md`);
+assert(ALL_CANONICAL_SKILLS.length === 94 && skillsMdCount === 94, `Skills parity: ${ALL_CANONICAL_SKILLS.length} JS / ${skillsMdCount} .md`);
 const damageNamesSet = new Set(DEFAULT_DAMAGE_TYPES.map(d => (d.name || '').toLowerCase().trim()));
 assert(DEFAULT_DAMAGE_TYPES.length === 24 && damageNamesSet.size === 24, `Damage types uniqueness: ${DEFAULT_DAMAGE_TYPES.length} total / ${damageNamesSet.size} unique names`);
 const factionsWithPkg = DEFAULT_FACTIONS.filter(f => Array.isArray(f.skill_package) && f.skill_package.length > 0).length;
@@ -526,7 +526,7 @@ const dualResRule = BASTION_MECHANICS_DATASET.find(r => r.id === 'mech-combat-co
 assert(Boolean(dualResRule && dualResRule.mechanic_formula.includes('2d10')), 'Dual Resolution formula verified');
 
 const actionEcoRule = BASTION_MECHANICS_DATASET.find(r => r.id === 'mech-combat-actions-by-skill-tier');
-assert(Boolean(actionEcoRule && actionEcoRule.mechanic_formula.includes('Rank 1-5: 1 action')), 'Skill Tier Iterative Actions verified');
+assert(Boolean(actionEcoRule && actionEcoRule.mechanic_formula.includes('1st:+0 & 2nd:-5')), 'LAW-45 7-Action Line verified');
 
 const limbRule = BASTION_MECHANICS_DATASET.find(r => r.id === 'mech-combat-disabled-destroyed-thresholds');
 assert(Boolean(limbRule && limbRule.mechanic_formula.includes('1/3 Health')), 'Disabled/Destroyed (1/3 & 2/3 Health) rule verified');

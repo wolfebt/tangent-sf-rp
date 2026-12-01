@@ -11,11 +11,7 @@ costs:
 modifiers: []
 ---
 
-# Scale: Titanic (x80)
-
-**Category**: Starship Scale Matrix (1.10 SCALING)
-
-## Canonical Modifiers
+# Scale: Titanic (x80) **Category**: Starship Scale Matrix (1.10 SCALING) ## Canonical Modifiers
 - **Scaling Modifier**: x80
 - **Strength Modifier**: +64
 - **Combat Modifier**: -64

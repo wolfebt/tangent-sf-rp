@@ -299,7 +299,7 @@ export const DEFAULT_SKILLS = {
             "Micro-Detail Inspection",
             "Motion Tracking"
           ],
-          "governing_attribute": "Perception (Intellect + Wisdom)",
+          "governing_attribute": "Wisdom (LAW-44 Perception Track: WIS + Alertness + INT Mod)",
           "mechanic": "Governing Ability: Perception (Intellect + Wisdom)\n\nMechanics:\n• *Spot/Listen:* Opposed by Stealth.\n• *Search:* CR 10 (easy) to CR 30 (microscopic detail).\n\nSpecialties:\n• Visual Spotting: Identifying hidden snipers, optical glints, camouflaged personnel, and concealed traps.\n• Auditory Listening: Eavesdropping through bulkheads, picking out hushed footsteps, and identifying weapon charging hums.\n• Ambush Detection: Sensing structural irregularities, kill-zone geometry, and unnatural environmental stillness.\n• Concealed Object Search: Uncovering secret compartments, hidden weapon holsters, false deckplates, and covert bugs.\n• Scent & Pheromone Recognition: Identifying chemical signatures, ozone leaks, and tracking alien scents.\n• Sensor Feed Monitoring: Catching blips, radar ghosting, and telemetry spikes on passive scanner consoles.\n• Danger Sense & Intuition: Reading subtle atmospheric pressure changes and gut feelings before violence erupts.\n• Counter-Surveillance Alertness: Noticing when you are being tailed, scanned, or watched from high vantage points.\n• Micro-Detail Inspection: Spotting minute hairline fractures in bulkheads, micro-cameras, and hairline tripwires.\n• Motion Tracking: Tracking high-speed peripheral movement across low-light and visual-clutter environments.",
           "specialty_details": [
             {
@@ -1412,6 +1412,75 @@ export const DEFAULT_SKILLS = {
           "full_text": "### **RELIGION**\n\n  - **Ability:** Intellect\n  - **Description:** Religion is the skill of understanding and practicing religious beliefs. It reflects a character's ability to understand the beliefs and practices of different religions, and to practice their own religion. Religion is used whenever a character needs to interact with people of different faiths, whether it's to negotiate a peace treaty or to perform a religious ceremony. This can include things like understanding religious texts, performing religious rituals, and interpreting religious symbols.\n  - **Mechanics:**\n\n- **Identify Symbol/Rite:** CR 10 (Common) to CR 25 (Secret Cult).\n  - **Theological Debate:** Supported by Diplomacy checks.\n\n- **Specialties:** \n      \n      - **Pantheons & Cosmic Deities:** Recalling the domains, alignments, and mythologies of recognized sector gods.\n      - **Sectarian Cults & Heresies:** Identifying outlawed apocalyptic sects, blood cults, and rogue pseudo-religious factions.\n      - **Liturgical Rites & Rituals:** Conducting, interpreting, or disrupting formal consecrations, ordinations, and purifications.\n      - **Scriptural Hermeneutics:** Quoting chapter and verse from holy texts to win theological arguments or sway monks.\n      - **Funerary Rites & Afterlife Lore:** Knowing the death rites, ossuary designs, and spirit-warding traditions of cultures.\n      - **Sacred Symbolism:** Decoding holy icons, divine glyphs, sacred geometries, and ceremonial vestment colors.\n      - **Ascendant & Precursor Worship:** Understanding sects that deify ancient alien architects or god-machines.\n      - **Prophetic Traditions:** Interpreting ancient religious prophecies, apocalyptic calendars, and omens.\n      - **Ecclesiastical Law:** Navigating church property rights, clerical trials, and sanctuary protections.\n      - **Exorcism & Cleansing:** Identifying canonical rites to purge metaphysical corruption or unclean entities from holy ground."
         },
         {
+          "name": "Sabotage",
+          "id": "mental-sabotage",
+          "group": "mental",
+          "baseAttr": "attr-intellect",
+          "description": "Knowledge (Sabotage) governs purposeful systemic disruption, causal failure-chain modeling, physical lock/trap neutralization, and concealed fault rigging across mechanical, electronic, and organizational systems (LAW-46 / RIP-085).",
+          "keywords": "sabotage, disable device, traps, locks, security bypass, disruption, mental, intellect, cognitive",
+          "negative_keywords": "mindless, instinct-only, brute-only",
+          "specialties": [
+            "Mechanical Locks & Tumblers",
+            "Electronic & Biometric Security Bypass",
+            "Trap, Snare & Anti-Tamper Neutralization",
+            "Alarm, Sensor & Telemetry Spoofing",
+            "Causal Failure-Chain & Bottleneck Modeling",
+            "Vehicular & Starship Subsystem Scuttling",
+            "Weapon, Munition & Ordnance Spiking",
+            "Power-Grid & Industrial Process Disruption",
+            "Supply-Line & Organizational Friction",
+            "Concealed & Delayed Fault Rigging"
+          ],
+          "governing_attribute": "Intellect (AGI Transposed Base for delicate physical locks/traps)",
+          "mechanic": "Governing Ability: Intellect (AGI Transposed Base for delicate physical tumblers, tripwires & anti-tamper triggers)\n\nMechanics:\n• Disable Device / Lock & Trap Neutralization: CR 10-30 (failing by 5+ triggers traps).\n• Systemic Disruption & Causal Chain Analysis: CR 15-25+ (or Opposed vs. Security/Engineer).\n• Mid-Round Action Coupling (LAW-45): Tracks along the universal 7-action successive line.\n\nSpecialties:\n• Mechanical Locks & Tumblers: Picking pin-tumbler cylinders, warded padlocks, combination dials, and archaic vault mechanisms without keys.\n• Electronic & Biometric Security Bypass: Bridging magnetic door strikes, spoofing keypad relays, and defeating optical or DNA access readers.\n• Trap, Snare & Anti-Tamper Neutralization: Disarming tripwires, pressure plates, spring-loaded needles, and fail-deadly case interlocks safely.\n• Alarm, Sensor & Telemetry Spoofing: Looping surveillance feeds, damping motion detectors, and masking physical intrusion signatures across security grids.\n• Causal Failure-Chain & Bottleneck Modeling: Mapping system dependencies to pinpoint the single valve, relay, or schedule slip that cascades into mission-level paralysis.\n• Vehicular & Starship Subsystem Scuttling: Inducing controlled hyperdrive misfires, thruster vector stalls, or landing-gear lockups without hull-destroying explosions.\n• Weapon, Munition & Ordnance Spiking: Tampering with firing pins, cooling jackets, propellant charges, and turret servos so enemy arms fail on demand.\n• Power-Grid & Industrial Process Disruption: Desynchronizing substation transformers, fouling refinery catalysts, and stalling automated assembly lines cleanly.\n• Supply-Line & Organizational Friction: Misrouting cargo manifests, corrupting maintenance schedules, and seeding administrative bottlenecks that stall enemy mobilization.\n• Concealed & Delayed Fault Rigging: Planting timed fatigue fractures, slow coolant leaks, and plausible-deniability malfunctions that evade post-incident forensic audits.",
+          "specialty_details": [
+            {
+              "name": "Mechanical Locks & Tumblers",
+              "description": "Picking pin-tumbler cylinders, warded padlocks, combination dials, and archaic vault mechanisms without keys."
+            },
+            {
+              "name": "Electronic & Biometric Security Bypass",
+              "description": "Bridging magnetic door strikes, spoofing keypad relays, and defeating optical or DNA access readers."
+            },
+            {
+              "name": "Trap, Snare & Anti-Tamper Neutralization",
+              "description": "Disarming tripwires, pressure plates, spring-loaded needles, and fail-deadly case interlocks safely."
+            },
+            {
+              "name": "Alarm, Sensor & Telemetry Spoofing",
+              "description": "Looping surveillance feeds, damping motion detectors, and masking physical intrusion signatures across security grids."
+            },
+            {
+              "name": "Causal Failure-Chain & Bottleneck Modeling",
+              "description": "Mapping system dependencies to pinpoint the single valve, relay, or schedule slip that cascades into mission-level paralysis."
+            },
+            {
+              "name": "Vehicular & Starship Subsystem Scuttling",
+              "description": "Inducing controlled hyperdrive misfires, thruster vector stalls, or landing-gear lockups without hull-destroying explosions."
+            },
+            {
+              "name": "Weapon, Munition & Ordnance Spiking",
+              "description": "Tampering with firing pins, cooling jackets, propellant charges, and turret servos so enemy arms fail on demand."
+            },
+            {
+              "name": "Power-Grid & Industrial Process Disruption",
+              "description": "Desynchronizing substation transformers, fouling refinery catalysts, and stalling automated assembly lines cleanly."
+            },
+            {
+              "name": "Supply-Line & Organizational Friction",
+              "description": "Misrouting cargo manifests, corrupting maintenance schedules, and seeding administrative bottlenecks that stall enemy mobilization."
+            },
+            {
+              "name": "Concealed & Delayed Fault Rigging",
+              "description": "Planting timed fatigue fractures, slow coolant leaks, and plausible-deniability malfunctions that evade post-incident forensic audits."
+            }
+          ],
+          "full_text": "### **SABOTAGE (Knowledge: Sabotage)**\n\n  - **Ability:** Intellect (AGI Transposed Base for delicate physical tumblers, tripwires & anti-tamper triggers)\n  - **Description:** Purposeful systemic disruption, causal failure-chain modeling, physical lock/trap neutralization, and concealed fault rigging across mechanical, electronic, and organizational infrastructure (LAW-46 / RIP-085).",
+          "subcategory": "Knowledges",
+          "categoryLabel": "Mental - Knowledges",
+          "type": "Mental · Knowledges"
+        },
+        {
           "name": "Science",
           "id": "mental-science",
           "group": "mental",
@@ -1629,7 +1698,7 @@ export const DEFAULT_SKILLS = {
             "Security Hardware",
             "Emergency Field-Stripping"
           ],
-          "governing_attribute": "Intellect",
+          "governing_attribute": "Intellect (LAW-44 Tech Perception Track: WIS + Technology + INT Mod)",
           "mechanic": "",
           "specialty_details": [],
           "full_text": "### **Technology**\n\nAdvanced technology, such as skill chips or virtual training programs, can significantly accelerate the learning process and provide additional benefits."
@@ -4514,7 +4583,7 @@ export const DEFAULT_SKILLS = {
             "Body Language Reading",
             "Sincerity Gauging"
           ],
-          "governing_attribute": "Wisdom (or Charisma for active social maneuvering)",
+          "governing_attribute": "Wisdom (LAW-44 Perception Track: WIS + Insight + INT Mod; or CHA for social maneuvering)",
           "mechanic": "Governing Ability: Wisdom (or Charisma for active social maneuvering)\n\nMechanics:\n• **Insight:** Opposed check vs. **Bluff**. Success reveals if the target is lying or hiding something.\n• **Read Situation:** CR 15 to pick up on social dynamics or hidden tension in a room.\n\nSpecialties:\n• Lie Detection: Catching subtle facial tics, vocal pitch spikes, and pupil dilations that expose falsehoods.\n• Emotional Empathy: Sensing buried grief, simmering rage, or sheer panic beneath a calm exterior.\n• Cold Reading: Deducing a stranger's profession, wealth, origin, and marital status from worn clothes and ring marks.\n• Motive Deduction: Figuring out what an individual truly wants—money, vengeance, glory, or safety.\n• Social Tension Assessment: Walking into a crowded cantina or boardroom and instantly sensing imminent violence.\n• Coercion & Blackmail Detection: Spotting when an NPC is speaking under duress, extortion, or psychic domination.\n• Hidden Relationship Spotting: Noticing subtle glances and body orientation that reveal secret lovers or conspirators.\n• Mental Instability Profiling: Recognizing symptoms of paranoia, cyber-psychosis, withdrawal, or chemical imbalance.\n• Body Language Reading: Predicting an opponent's sudden draw, reach for a weapon, or sprint for an exit before it starts.\n• Sincerity Gauging: Determining if a stated apology, peace offer, or surrender is completely authentic or a setup.",
           "specialty_details": [
             {
@@ -5330,7 +5399,7 @@ export const DEFAULT_SKILLS = {
             "Reality Anchor Stabilization",
             "Overcharging Invocations"
           ],
-          "governing_attribute": "Wisdom",
+          "governing_attribute": "Wisdom (LAW-44 Meta Perception: pure WIS + Attune, 0 INT)",
           "mechanic": "Specialties:\n• Conduit Channeling: Opening your physical body and neural pathways to flow raw meta-energy without self-damage.\n• Concentration Under Stress: Sustaining an active invocation while taking direct ballistic damage or running through fire.\n• Spell CR Augmentation: Tightening the metaphysical weave to make your invocations vastly harder for targets to resist.\n• Overcoming Resistance (SR/PR): Pushing raw energy through an enemy's innate spell resistance or psionic dampeners.\n• Runic Circle Scribing: Drawing physical geometric runes on floors to anchor massive, long-duration rituals safely.\n• Metascience Calibration: Tuning sensory implants and detection crystals to measure ambient magical currents accurately.\n• Counter-Magic Shaping: Reading an enemy's incoming energy conduit and weaving an opposite wave to collapse their spell.\n• Ambient Energy Absorption: Siphoning background radiation, ley line energy, or emotional resonance to fuel casting.\n• Reality Anchor Stabilization: Holding your immediate 10-foot space rigid against planar incursions and reality warping.\n• Overcharging Invocations: Pushing the conduit beyond safe redline limits to maximize damage dice at the risk of personal burnout.",
           "specialty_details": [
             {
@@ -5821,7 +5890,10 @@ export const LEGACY_SKILL_ALIASES = {
   'mental-software': 'mental-computers',
   'firstaid': 'Medicine',
   'first aid': 'Medicine',
-  'mental-first-aid': 'mental-medicine'
+  'mental-first-aid': 'mental-medicine',
+  'disable device': 'Sabotage',
+  'disable-device': 'mental-sabotage',
+  'knowledge (sabotage)': 'Sabotage'
 };
 
 /**

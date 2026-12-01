@@ -10,11 +10,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Point Blank Range & Damage Advantage
-
-**Category**: Core Combat Rules & Tables
-
-## Mechanics
+# Point Blank Range & Damage Advantage **Category**: Core Combat Rules & Tables ## Mechanics
 - **Target Distance**: Within Reach / Point Blank range.
-- **Strike Bonus**: **+5 Strike** (Target DC reduced to 10).
+- **Strike Bonus**: **+5 Strike** (Target CR reduced to 10).
 - **Damage Advantage**: For Ballistic and Energy weapons, a shot striking at this range inflicts its **Damage with Advantage** (rolling damage dice twice and taking the highest result) in addition to all other damage modifiers.

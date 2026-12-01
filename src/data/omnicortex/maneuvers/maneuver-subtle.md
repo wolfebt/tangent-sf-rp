@@ -11,11 +11,6 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Subtle
-
-**Category**: Combat Maneuvers  
-**Action Type**: Movement / Stance Condition
-
-## Mechanics & Edge Bonus
+# Subtle **Category**: Combat Maneuvers **Action Type**: Movement / Stance Condition ## Mechanics & Edge Bonus
 - Moving quietly to avoid attention and conceal presence.
 - **Prerequisite Condition**: Required for the availability and execution of stealth-based Skill Actions and unnoticed ambushes.

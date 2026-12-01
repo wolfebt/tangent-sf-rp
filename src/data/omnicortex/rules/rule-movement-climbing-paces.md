@@ -11,16 +11,10 @@ costs:
 modifiers: []
 ---
 
-# Climbing Movement Paces & Vertical Scaling Rules
-
-**Category**: Core Movement Rules  
-
-## Surface Difficulties
-- **Easy (DC 10+)**: 15 ft / rd (1/2 base walk).
-- **Moderate (DC 15+)**: 7.5 ft / rd (1/4 base walk).
-- **Difficult (DC 20+)**: 3 ft / rd (1/10 base walk).
-
-## Accelerated Paces
+# Climbing Movement Paces & Vertical Scaling Rules **Category**: Core Movement Rules ## Surface Difficulties
+- **Easy (CR 10+)**: 15 ft / rd (1/2 base walk).
+- **Moderate (CR 15+)**: 7.5 ft / rd (1/4 base walk).
+- **Difficult (CR 20+)**: 3 ft / rd (1/10 base walk). ## Accelerated Paces
 - **Scaling (1x Walk)**: 30 ft/rd. -2 penalty. Athletics (Climbing) at -5 penalty.
 - **Fast Ascent (2x Walk)**: 60 ft/rd. -4 penalty. Athletics (Climbing) at -10 penalty.
-- **Fast Descent (4x Walk)**: 120 ft/rd. -4 penalty. DC 20 Athletics (Climbing) or -10 penalty.
+- **Fast Descent (4x Walk)**: 120 ft/rd. -4 penalty. CR 20 Athletics (Climbing) or -10 penalty.

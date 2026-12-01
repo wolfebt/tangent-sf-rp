@@ -112,20 +112,33 @@ describe('Tangent SF RP — Canonical Vitality, Health, Structure & Toughness Ru
     });
   });
 
-  describe('Damage Resolution Engine (Vitality-First, 0 Toughness Floor & Spillover)', () => {
-    it('reduces incoming damage point-for-point using Armor DR and Toughness, depleting Vitality first', () => {
-      const result = applyDamageToEntity({
+  describe('Damage Resolution Engine (Lethal Direct-to-Health vs Non-Lethal Vitality-First & 0 Toughness Floor)', () => {
+    it('reduces incoming damage point-for-point using Armor DR and Toughness (non-lethal to Vitality, lethal direct to Health)', () => {
+      const nonLethalResult = applyDamageToEntity({
         currentVitality: 30,
         currentHealth: 30,
         incomingDamage: 12,
         armorDR: 3,
-        toughness: 4 // total soak = 7
+        toughness: 4, // total soak = 7
+        isNonLethal: true
       });
       // 12 - 7 = 5 net damage to Vitality first
-      assert.strictEqual(result.damageSoaked, 7);
-      assert.strictEqual(result.netDamage, 5);
-      assert.strictEqual(result.newVitality, 25);
-      assert.strictEqual(result.newHealth, 30);
+      assert.strictEqual(nonLethalResult.damageSoaked, 7);
+      assert.strictEqual(nonLethalResult.netDamage, 5);
+      assert.strictEqual(nonLethalResult.newVitality, 25);
+      assert.strictEqual(nonLethalResult.newHealth, 30);
+
+      const lethalResult = applyDamageToEntity({
+        currentVitality: 30,
+        currentHealth: 30,
+        incomingDamage: 12,
+        armorDR: 3,
+        toughness: 4,
+        isNonLethal: false
+      });
+      assert.strictEqual(lethalResult.netDamage, 5);
+      assert.strictEqual(lethalResult.newVitality, 30);
+      assert.strictEqual(lethalResult.newHealth, 25);
     });
 
     it('reduces penetrating damage with Stamina natural DR down to a canonical minimum of 0 points', () => {

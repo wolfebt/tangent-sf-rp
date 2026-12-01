@@ -497,7 +497,7 @@ export const VITALITY_HEALTH_STRUCTURE_RULES = {
   suggestedStartingStructureMax: 120,
   toughnessFloor: 0,
   toughnessSource: 'Stamina Ability Score', // Point-for-point Base Toughness DR after single highest Armor DR
-  naturalDRRule: 'All character Stamina acts as Base Toughness (natural DR) and subtracts point-for-point from incoming damage after the single highest Armor DR domain is applied (minimum 0 damage). Stamina NEVER increases Vitality or Health pools.',
+  naturalDRRule: 'All character Stamina acts as Base Toughness (natural DR, Layer 6) and subtracts point-for-point from incoming damage after the LAW-53 mitigation stack (Aura -> Fields -> Barrier -> Armor Layers via Cross-Domain Diminishing Returns -> Corpus -> Stamina), to a minimum of 0 damage. Stamina NEVER increases Vitality or Health pools.',
   nonStandardPhysiologies: ['Synthetic', 'Mecha', 'Construct', 'Elemental', 'Golem', 'Ooze', 'Undead'],
   startingSkillRankCap: 11,
   maxSkillRank: 30,
@@ -505,13 +505,13 @@ export const VITALITY_HEALTH_STRUCTURE_RULES = {
   maxInvocationRank: 30,
   descriptions: {
     systemRule: "In Tangent, a character's ability to endure and recover from damage is represented by Vitality and Health (or Structure for Synthetics and others with non-typical physiology). Tangent does NOT use HP.",
-    staminaScore: "All character Stamina acts as Base Toughness (natural damage reduction) and automatically reduces incoming damage after the single highest Armor DR domain is applied, to a minimum of 0 damage. Stamina never scales Vitality or Health pool maximums.",
+    staminaScore: "All character Stamina acts as Base Toughness (natural damage reduction / DR, Layer 6 of the LAW-53 mitigation chain) and automatically reduces incoming damage after Aura, Fields, Barrier, Armor Layers (Cross-Domain Diminishing Returns), and Corpus, to a minimum of 0 damage. Stamina never scales Vitality or Health pool maximums.",
     startingValuesAndMax: "Characters begin with a base of 30 points in both Vitality and Health (or 60 Structure for Synthetics). Base Vitality and Health are never modified by Stamina, Willpower, or Fortitude. Pools may be increased by spending Character Points (CP) at a rate of 5 points per 1 CP (1 CP = +5 points), with a suggested starting maximum of 60 each (or 120 Structure Points for Synthetics).",
-    concussiveDamage: "Concussive Damage is unique in that it is Heavily Traumatic but dispersed over the entire body. This damage can be divided equally between Vitality and Health if the character attempts to reduce the damage, regardless of whether the attempt is successful. This reflects the potential for both non-lethal and lethal injuries from falls, explosions, crashes, etc. This does not include any additional damage taken for what they may fall into such as spikes, debris, lava, etc.",
-    vitality: "Vitality represents stamina, luck, tactical poise, and non-lethal buffer capacity. Standard combat attacks deplete Vitality first; once Vitality reaches 0, overflow damage strikes Health. The starting base is 30, increased by 5 points per 1 CP (suggested starting max 60).",
-    health: "Health represents physical trauma, bodily tissue, and structural life force. Standard attacks strike Health only after Vitality reaches 0, while Critical Hits, Bleed, and Overchanneling Burn bypass Vitality to strike Health directly. Starting base is 30 (+5 points per 1 CP, suggested starting max 60). At 0 Health, the character enters the Unified Mortality State with Stability Points equal to Stamina Score + 5.",
+    concussiveDamage: "Concussive Damage is automatically divided equally (50% / 50%) between Vitality and Health regardless of mitigation attempts (LAW-18), with any odd single point applied to Vitality first. This reflects combined non-lethal and lethal trauma from falls, explosions, and crashes, excluding secondary hazards like spikes, debris, or lava.",
+    vitality: "Vitality represents stamina, luck, tactical poise, and non-lethal buffer capacity. Non-lethal stun/subdual attacks (including non-lethal criticals), fatigue, toxins, Overchannel Burn (LAW-54), and 50% of Concussive trauma deplete Vitality first; once Vitality reaches 0, overflow damage strikes Health. Starting base is 30 (+5 points per 1 CP, suggested starting max 60).",
+    health: "Health represents physical trauma, bodily tissue, and lethal life force. Lethal weapon strikes, Bleed, and lethal Critical Hits bypass Vitality and strike Health directly (LAW-06/LAW-10). Starting base is 30 (+5 points per 1 CP, suggested starting max 60). At 0 Health, the character enters the Unified Mortality State with Stability Points equal to Stamina Score + 5.",
     structure: "Synthetics and constructs use Structure Points (SP), equal to the total of both Health and Vitality scores, starting at 60 SP and scaling by +5 SP per 1 CP (suggested starting max 120 SP). Synthetics are immune to non-lethal damage, poisons, diseases, suffocation, and biological fatigue.",
-    criticalHits: "Critical hits (Natural 20 on 2d10, or expanded threat range 19, 18...) add +10 in addition to the rolled dice value (e.g., 20 -> 30, 19 -> 29), roll 2x Base Weapon Damage Dice, apply Weapon/Elemental Critical Effects, and bypass Vitality to strike Health directly (unless explicitly non-lethal).",
+    criticalHits: "Critical hits (Natural 20 on 2d10, or expanded threat range 19, 18...) add +10 in addition to the rolled dice value (e.g., 20 -> 30, 19 -> 29), roll 2x Base Weapon Damage Dice, and apply Weapon/Elemental Critical Effects. Lethal Critical Hits strike Health directly; non-lethal Critical Hits deplete Vitality first and overflow to Health at 0 Vitality.",
     skillCaps: "Skills scale up to Rank 30 (Stage 6 Pinnacle), with a starting character creation cap of Rank 11. Specializations max at Rank 10."
   }
 };
@@ -554,9 +554,9 @@ export const DEATH_AND_DYING_RULES = {
     vitality: "Vitality represents tactical poise, luck, and kinetic buffer capacity.",
     health: "Health represents physical trauma, organ integrity, and lethal life force.",
     damageRouting: {
-      nonlethal: "Non-lethal damage depletes Vitality first. Once non-lethal damage exceeds Vitality, excess overflows into Health.",
-      lethal: "Standard combat damage depletes Vitality first. Once Vitality reaches 0, overflow damage strikes Health. Critical Hits, Bleed, and Overchanneling Burn bypass Vitality and strike Health directly.",
-      criticalHits: "Critical hits bypass Vitality and apply damage directly to Health unless the attack is explicitly non-lethal."
+      nonlethal: "Non-lethal damage (stun/subdual, fatigue, toxins, Overchannel Burn LAW-54) depletes Vitality first. Once non-lethal damage exceeds Vitality, excess overflows into Health.",
+      lethal: "Lethal combat attacks, Bleed, and lethal Critical Hits bypass Vitality and strike Health directly (LAW-06/LAW-10). Concussive damage splits 50/50 between Vitality and Health (odd single point to Vitality first, LAW-18).",
+      criticalHits: "Lethal Critical Hits strike Health directly; explicitly non-lethal Critical Hits deplete Vitality first and overflow to Health at 0 Vitality."
     }
   },
   THRESHOLD_OF_DEATH: {
@@ -579,7 +579,7 @@ export const DEATH_AND_DYING_RULES = {
       appliesExhausted: true,
       karmaLoss: "A revived character loses ALL remaining Karma Points (resets to 0).",
       experienceDebt: 5,
-      debtDescription: "Returns at 1 Health with the Exhausted condition, 0 Karma, and a +5 Experience Debt until paid off."
+      debtDescription: "Returns at 1 Health with the Exhausted condition, 0 Karma, and a +5 Award Points (AP) Debt until paid off."
     }
   }
 };

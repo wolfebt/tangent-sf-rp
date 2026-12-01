@@ -10,19 +10,19 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Bleeding Out\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanical Effect\nAt the beginning of the character's turn while at 0 Health, they suffer **1 point of Stability Damage**. If Stability Points reach 0, the character suffers **permanent death**.\n\n## Stability Threshold\nA character has a Stability Points total equal to their **Stamina Score + 5**.\n\n## Cure / Removal\nStabilized if the character receives any magical healing or an ally makes a successful **Medicine Check (DC 15)**."
+    "body": "# Bleeding Out **Category**: Tactical Conditions & Status Effects ## Mechanical Effect\nAt the beginning of the character's turn while at 0 Health, they suffer **1 point of Stability Damage**. If Stability Points reach 0, the character suffers **permanent death**. ## Stability Threshold\nA character has a Stability Points total equal to their **Stamina Score + 5**. ## Cure / Removal\nStabilized if the character receives any magical healing or an ally makes a successful **Medicine Check (CR 15)**."
   },
   {
     "id": "condition-bleeding",
     "name": "Bleeding",
     "category": "conditions",
-    "description": "Target takes 1d4 Damage at start of their turn. Ignores Armor/DR. Cured by Medicine Check (DC 10) or healing ability/item.",
+    "description": "Target takes 1d4 Damage at start of their turn. Ignores Armor/DR. Cured by Medicine Check (CR 10) or healing ability/item.",
     "costs": {
       "cp": 0,
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Bleeding\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanical Effect\nTarget takes **1d4 Damage** at start of their turn. **Ignores Armor/DR**.\n\n## Cure / Removal\n**Medicine Check (DC 10)** or any healing ability/item."
+    "body": "# Bleeding **Category**: Tactical Conditions & Status Effects ## Mechanical Effect\nTarget takes **1d4 Damage** at start of their turn. **Ignores Armor/DR**. ## Cure / Removal\n**Medicine Check (CR 10)** or any healing ability/item."
   },
   {
     "id": "condition-blinded",
@@ -34,19 +34,19 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Blinded\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanical Effect\n**-5 Penalty to Attack/Defense**. Visual Perception fails automatically.\n\n## Cure / Removal\nMedical intervention or Time (Temporary: **1d4 rounds**)."
+    "body": "# Blinded **Category**: Tactical Conditions & Status Effects ## Mechanical Effect\n**-5 Penalty to Attack/Defense**. Visual Perception fails automatically. ## Cure / Removal\nMedical intervention or Time (Temporary: **1d4 rounds**)."
   },
   {
     "id": "condition-burning",
     "name": "Burning",
     "category": "conditions",
-    "description": "Takes 1d6 Fire Damage per round. Panic Check (Will DC 12) or flail/flee. Full Action to extinguish (Stop, Drop, Roll).",
+    "description": "Takes 1d6 Fire Damage per round. Panic Check (Will CR 12) or flail/flee. Full Action to extinguish (Stop, Drop, Roll).",
     "costs": {
       "cp": 0,
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Burning\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanical Effect\nTakes **1d6 Fire Damage** per round. **Panic Check (Will DC 12)** or flail/flee in terror.\n\n## Cure / Removal\n**Full Action** to extinguish (**Stop, Drop, Roll**)."
+    "body": "# Burning **Category**: Tactical Conditions & Status Effects ## Mechanical Effect\nTakes **1d6 Fire Damage** per round. **Panic Check (Will CR 12)** or flail/flee in terror. ## Cure / Removal\n**Full Action** to extinguish (**Stop, Drop, Roll**)."
   },
   {
     "id": "condition-comatose",
@@ -77,7 +77,7 @@ export const DEFAULT_CONDITIONS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Comatose\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nA character who is **Comatose** is in a state of profound unconsciousness:\n- They are completely unaware of their surroundings.\n- They cannot speak, take actions, or make active defense reactions.\n- Automatically fails Reflex saves or active evasion checks.\n- Melee attacks against a comatose creature have Advantage.\n- Characters at Death's Door suffer from this condition until stabilized and healed."
+    "body": "# Comatose **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nA character who is **Comatose** is in a state of profound unconsciousness:\n- They are completely unaware of their surroundings.\n- They cannot speak, take actions, or make active defense reactions.\n- Automatically fails Reflex saves or active evasion checks.\n- Melee attacks against a comatose creature have Advantage.\n- Characters at Death's Door suffer from this condition until stabilized and healed."
   },
   {
     "id": "condition-crippled",
@@ -89,7 +89,7 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Crippled\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nLimb mangled/severed; arm cannot hold gear, leg halves movement speed."
+    "body": "# Crippled **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nLimb mangled/severed; arm cannot hold gear, leg halves movement speed."
   },
   {
     "id": "condition-dazed",
@@ -101,7 +101,7 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Dazed\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanical Effect\nMentally reeling. Only **1 Action per turn** (Move OR Standard). **No Reactions**.\n\n## Cure / Removal\nEnds automatically at the end of the creature's next turn."
+    "body": "# Dazed **Category**: Tactical Conditions & Status Effects ## Mechanical Effect\nMentally reeling. Only **1 Action per turn** (Move OR Standard). **No Reactions**. ## Cure / Removal\nEnds automatically at the end of the creature's next turn."
   },
   {
     "id": "condition-dead",
@@ -132,7 +132,7 @@ export const DEFAULT_CONDITIONS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Dead\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nDeath is reached when the Death's Door clock expires, through massive damage, or catastrophic structural destruction:\n- The character is lifeless and ceases all biological or synthetic life functions.\n- Souls or cognitive matrix detachments may occur depending on setting and cosmology.\n\n## Revivification (\"The High Cost of Dying\")\nReturn from the dead is rare and involves high-level Metaphysics or Tech (TL5). It carries a heavy toll:\n- **Zero Karma:** A revived character loses ALL remaining Karma Points.\n- **-5 Experience Debt:** The character suffers a -5 Experience Debt due to the trauma, taken as a reduction in a trait (or Traits) or as a reduction in accumulated/future experience until the debt is paid."
+    "body": "# Dead **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nDeath is reached when the Death's Door clock expires, through massive damage, or catastrophic structural destruction:\n- The character is lifeless and ceases all biological or synthetic life functions.\n- Souls or cognitive matrix detachments may occur depending on setting and cosmology. ## Revivification (\"The High Cost of Dying\")\nReturn from the dead is rare and involves high-level Metaphysics or Tech (TL5). It carries a heavy toll:\n- **Zero Karma:** A revived character loses ALL remaining Karma Points (resets to 0).\n- **-5 Award Points (AP) Debt:** The character returns at 1 Health with Exhausted and suffers a -5 Award Points (AP) Debt due to the trauma, settled 1-for-1 from future AP awards before advancing new traits."
   },
   {
     "id": "condition-deafened",
@@ -144,7 +144,7 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Deafened\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nCannot hear; acoustic checks auto-fail, -2 on Initiative."
+    "body": "# Deafened **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nCannot hear; acoustic checks auto-fail, -2 on Initiative."
   },
   {
     "id": "condition-deaths-door",
@@ -175,43 +175,43 @@ export const DEFAULT_CONDITIONS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Death's Door\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nIf Health is 0 and Vitality is depleted (0), the character enters the **\"Death's Door\"** state.\n\n- **Condition:** The character is **Comatose** and severely wounded.\n- **The Clock:** The character has a number of rounds equal to their **Stamina Score** to receive medical aid (Minimum 1 round).\n- **Stabilization:** A successful **Medicine (DC 15)** check or the application of healing magic/tech stops the clock. The character remains unconscious but is no longer dying.\n- **Death:** If the clock runs out, the character dies permanently.\n- **Massive Damage:** If the character takes damage equal to or greater than their STA score in a single hit while at Death's Door, they die instantly."
+    "body": "# Death's Door **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nIf Health is 0 and Vitality is depleted (0), the character enters the **\"Death's Door\"** state. - **Condition:** The character is **Comatose** and severely wounded.\n- **The Clock:** The character has a number of rounds equal to their **Stamina Score** to receive medical aid (Minimum 1 round).\n- **Stabilization:** A successful **Medicine (CR 15)** check or the application of healing magic/tech stops the clock. The character remains unconscious but is no longer dying.\n- **Death:** If the clock runs out, the character dies permanently.\n- **Massive Damage:** If the character takes damage equal to or greater than their STA score in a single hit while at Death's Door, they die instantly."
   },
   {
     "id": "condition-destroyed-limb",
     "name": "Destroyed Limb",
     "category": "conditions",
-    "description": "Limb destroyed by catastrophic trauma (2/3 max HP); irreparable without prosthesis.",
+    "description": "Limb destroyed by catastrophic trauma (2/3 Max Health); irreparable without prosthesis.",
     "costs": {
       "cp": 0,
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Destroyed Limb\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nLimb destroyed by catastrophic trauma (2/3 max HP); irreparable without prosthesis."
+    "body": "# Destroyed Limb **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nLimb destroyed by catastrophic trauma (2/3 Max Health); irreparable without prosthesis."
   },
   {
     "id": "condition-disabled-limb",
     "name": "Disabled Limb",
     "category": "conditions",
-    "description": "Limb incapacitated by trauma (1/3 max HP); requires DC 10+damage Stamina save.",
+    "description": "Limb incapacitated by trauma (1/3 Max Health); requires CR 10+damage Stamina save.",
     "costs": {
       "cp": 0,
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Disabled Limb\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nLimb incapacitated by trauma (1/3 max HP); requires DC 10+damage Stamina save."
+    "body": "# Disabled Limb **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nLimb incapacitated by trauma (1/3 Max Health); requires CR 10+damage Stamina save."
   },
   {
     "id": "condition-entangled",
     "name": "Entangled",
     "category": "conditions",
-    "description": "Movement = 0. -2 Penalty to Attack/Defense. No Dodge/Evasion. Strength Check (DC 15) or Cutting free (Structure damage).",
+    "description": "Movement = 0. -2 Penalty to Attack/Defense. No Dodge/Evasion. Strength Check (CR 15) or Cutting free (Structure damage).",
     "costs": {
       "cp": 0,
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Entangled\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanical Effect\n**Movement = 0**. **-2 Penalty to Attack/Defense**. **No Dodge/Evasion**.\n\n## Cure / Removal\n**Strength Check (DC 15)** or cutting free (dealing structure damage to bindings)."
+    "body": "# Entangled **Category**: Tactical Conditions & Status Effects ## Mechanical Effect\n**Movement = 0**. **-2 Penalty to Attack/Defense**. **No Dodge/Evasion**. ## Cure / Removal\n**Strength Check (CR 15)** or cutting free (dealing structure damage to bindings)."
   },
   {
     "id": "condition-exhausted",
@@ -223,7 +223,7 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Exhausted\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanical Effect\n**-2 Penalty to Physical Checks** (Str/Agi/Sta). **Speed -50%**. **No Run/Charge**.\n\n## Cure / Removal\nRequires **8 Hours of Rest** with food and water."
+    "body": "# Exhausted **Category**: Tactical Conditions & Status Effects ## Mechanical Effect\n**-2 Penalty to Physical Checks** (Str/Agi/Sta). **Speed -50%**. **No Run/Charge**. ## Cure / Removal\nRequires **8 Hours of Rest** with food and water."
   },
   {
     "id": "condition-flat-footed",
@@ -235,19 +235,19 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Flat-Footed\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nCaught off guard; loses Agility bonus to Defense, vulnerable to Sneak Attacks."
+    "body": "# Flat-Footed **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nCaught off guard; loses Agility bonus to Defense, vulnerable to Sneak Attacks."
   },
   {
     "id": "condition-freeze",
     "name": "Freeze",
     "category": "conditions",
-    "description": "Target is encased/chilled. Speed = 0. Target gains Vulnerability to Physical & Sonic Dmg. Strength Check (DC 20) to shatter or Fire Dmg to melt.",
+    "description": "Target is encased/chilled. Speed = 0. Target gains Vulnerability to Physical & Sonic Dmg. Strength Check (CR 20) to shatter or Fire Dmg to melt.",
     "costs": {
       "cp": 0,
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Freeze\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanical Effect\nTarget is encased/chilled. **Speed = 0**. Target gains **Vulnerability to Physical & Sonic Damage**.\n\n## Cure / Removal\n**Strength Check (DC 20)** to shatter ice or applying **Fire Damage** to melt."
+    "body": "# Freeze **Category**: Tactical Conditions & Status Effects ## Mechanical Effect\nTarget is encased/chilled. **Speed = 0**. Target gains **Vulnerability to Physical & Sonic Damage**. ## Cure / Removal\n**Strength Check (CR 20)** to shatter ice or applying **Fire Damage** to melt."
   },
   {
     "id": "condition-hobbled",
@@ -259,7 +259,7 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Hobbled\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nLeg injury reducing base movement speed by 50%."
+    "body": "# Hobbled **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nLeg injury reducing base movement speed by 50%."
   },
   {
     "id": "condition-incapacitated",
@@ -271,11 +271,11 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Incapacitated\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nWhen a character takes damage that reduces them to 0 Health:\n- The character falls unconscious immediately.\n- They drop anything they are holding and fall **Prone**.\n- Any excess damage is applied to Vitality (if any remains).\n- The character cannot take actions, move, or make active defense reactions.\n- If Vitality is also depleted (0), the character enters the **Death's Door** state."
+    "body": "# Incapacitated **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nWhen a character takes damage that reduces them to 0 Health:\n- The character falls unconscious immediately.\n- They drop anything they are holding and fall **Prone**.\n- Any excess damage is applied to Vitality (if any remains).\n- The character cannot take actions, move, or make active defense reactions.\n- If Vitality is also depleted (0), the character enters the **Death's Door** state."
   },
   {
     "id": "condition-mortality-state",
-    "name": "Mortality State (0 HP)",
+    "name": "Mortality State (0 Health)",
     "category": "conditions",
     "description": "When Health reaches 0, character falls Prone, is Incapacitated, and enters the Bleeding Out state.",
     "costs": {
@@ -283,7 +283,7 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# The Mortality State (0 Hit Points)\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Conditions\nWhen a character's Health Points reach 0, they immediately enter the **Mortality State**:\n- **Unconscious and Incapacitated**: Immediately falls Prone and is Incapacitated.\n- **Bleeding Out**: Suffers 1 point of Stability Damage at the beginning of each turn.\n- **Stability Threshold**: Stability Points equal **Stamina Score + 5**.\n- **Death**: Reaching 0 Stability Points results in permanent death.\n- **Stabilization**: Magical healing or a successful **Medicine Check (DC 15)** stops the Bleeding Out state."
+    "body": "# The Mortality State (0 Health) **Category**: Tactical Conditions & Status Effects ## Mechanics & Conditions\nWhen a character's Health Points reach 0, they immediately enter the **Mortality State**:\n- **Unconscious and Incapacitated**: Immediately falls Prone and is Incapacitated.\n- **Bleeding Out**: Suffers 1 point of Stability Damage at the beginning of each turn.\n- **Stability Threshold**: Stability Points equal **Stamina Score + 5**.\n- **Death**: Reaching 0 Stability Points results in permanent death.\n- **Stabilization**: Magical healing or a successful **Medicine Check (CR 15)** stops the Bleeding Out state."
   },
   {
     "id": "condition-panicked",
@@ -295,19 +295,19 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Panicked\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nOverwhelmed by fear; must flee from source of terror, dropping held items."
+    "body": "# Panicked **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nOverwhelmed by fear; must flee from source of terror, dropping held items."
   },
   {
     "id": "condition-paralyzed",
     "name": "Paralyzed",
     "category": "conditions",
-    "description": "Motor functions frozen; treated as helpless, Defense DC drops to CR 15 baseline.",
+    "description": "Motor functions frozen; treated as helpless, Defense CR drops to CR 15 baseline.",
     "costs": {
       "cp": 0,
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Paralyzed\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nMotor functions frozen; treated as helpless, Defense DC drops to CR 15 baseline."
+    "body": "# Paralyzed **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nMotor functions frozen; treated as helpless, Defense CR drops to CR 15 baseline."
   },
   {
     "id": "condition-prone",
@@ -319,7 +319,7 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Prone\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanical Effect\nLying on the ground:\n- **Ranged Attacks vs. Target**: Disadvantage (and +2 Defense per range category after Point Blank).\n- **Melee Attacks vs. Target**: Advantage (grants High Ground bonus to melee/point blank foes).\n\n## Cure / Removal\n**Move Action** to stand up."
+    "body": "# Prone **Category**: Tactical Conditions & Status Effects ## Mechanical Effect\nLying on the ground:\n- **Ranged Attacks vs. Target**: Disadvantage (and +2 Defense per range category after Point Blank).\n- **Melee Attacks vs. Target**: Advantage (grants High Ground bonus to melee/point blank foes). ## Cure / Removal\n**Move Action** to stand up."
   },
   {
     "id": "condition-sickened",
@@ -331,7 +331,7 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Sickened\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nNauseated or toxic shock; -2 penalty on all attacks, saves, and skill checks."
+    "body": "# Sickened **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nNauseated or toxic shock; -2 penalty on all attacks, saves, and skill checks."
   },
   {
     "id": "condition-stabilized",
@@ -362,7 +362,7 @@ export const DEFAULT_CONDITIONS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Stabilized\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nA character who has been **Stabilized**:\n- The Death's Door countdown clock is permanently halted.\n- The character is no longer actively dying.\n- The character remains **Unconscious**, **Prone**, and **Incapacitated** at 0 Health until restored by medical attention, rest, or healing effects.\n- If the character takes additional lethal damage while stabilized, they re-enter Death's Door."
+    "body": "# Stabilized **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nA character who has been **Stabilized**:\n- The Death's Door countdown clock is permanently halted.\n- The character is no longer actively dying.\n- The character remains **Unconscious**, **Prone**, and **Incapacitated** at 0 Health until restored by medical attention, rest, or healing effects.\n- If the character takes additional lethal damage while stabilized, they re-enter Death's Door."
   },
   {
     "id": "condition-staggered",
@@ -374,7 +374,7 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Staggered\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nCan take only a single Standard or Movement action per turn, not both."
+    "body": "# Staggered **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nCan take only a single Standard or Movement action per turn, not both."
   },
   {
     "id": "condition-stunned",
@@ -386,7 +386,7 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Stunned\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanical Effect\n**Incapacitated**. Lose all Actions. **Drop held items**. **Defense = Base** (No Agi/Skill modifiers applied).\n\n## Cure / Removal\n**Fortitude Save (CR 15)** at end of turn to recover."
+    "body": "# Stunned **Category**: Tactical Conditions & Status Effects ## Mechanical Effect\n**Incapacitated**. Lose all Actions. **Drop held items**. **Defense = Base** (No Agi/Skill modifiers applied). ## Cure / Removal\n**Fortitude Save (CR 15)** at end of turn to recover."
   },
   {
     "id": "condition-suppressed",
@@ -398,7 +398,7 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Suppressed\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanical Effect\nPinned down by volume of fire. **Leaving cover triggers an immediate Attack of Opportunity** from the suppressing combatant.\n\n## Cure / Removal\nEnemy stops firing, reloads, or is neutralized."
+    "body": "# Suppressed **Category**: Tactical Conditions & Status Effects ## Mechanical Effect\nPinned down by volume of fire. **Leaving cover triggers an immediate Attack of Opportunity** from the suppressing combatant. ## Cure / Removal\nEnemy stops firing, reloads, or is neutralized."
   },
   {
     "id": "condition-winded",
@@ -410,6 +410,6 @@ export const DEFAULT_CONDITIONS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Winded\n\n**Category**: Tactical Conditions & Status Effects\n\n## Mechanics & Debuffs\nSevere torso trauma; Fortitude save or suffer cumulative -2 penalty on actions."
+    "body": "# Winded **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs\nSevere torso trauma; Fortitude save or suffer cumulative -2 penalty on actions."
   }
 ];

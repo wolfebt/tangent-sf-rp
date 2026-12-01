@@ -814,7 +814,7 @@ export const OMNICORTEX_DATASETS = [
     "duration": "String (Duration of effect, e.g., 'Instant', 'Sustained (Concentration)', '1 Hour')",
     "critical_details": {
       "score": "20",
-      "effect": ["String (Standard crit rider — hits Shield MP & Vitality first; zero auto Vitality bypass per LAW-06)"],
+      "effect": ["String (Standard crit rider — routes through Shield MP; lethal crits strike Health directly while non-lethal crits strike Vitality first per LAW-06/LAW-10)"],
       "success_effect": ["String (Critical success manifestation)"],
       "failure_effect": ["String (Critical fumble or Overchannel Burn: 2 unmitigated Vitality per 1 Essence past 0)"]
     },
@@ -2300,11 +2300,11 @@ export const OMNICORTEX_DATASETS = [
       title: "Called Shots & 33.3% Major Wound Trauma",
       category: "combat",
       citation: "docs/game_rules/operator/3.00 COMBAT.md § Called Shots",
-      summary: "Operators can target specific anatomical hit locations at an attack penalty. Dealing 33.3% or more max HP in a single strike inflicts major trauma.",
-      mechanic_formula: "Major Wound = Net Damage >= 33.3% Target Max Health (HP)",
+      summary: "Operators can target specific anatomical hit locations at an attack penalty. Dealing 33.3% or more Max Health in a single strike inflicts major trauma.",
+      mechanic_formula: "Major Wound = Net Damage >= 33.3% Target Max Health",
       rules_text: "Targeting specific anatomy incurs attack roll penalties: Torso +0, Head -2 (Disoriented on major wound), Arms -2 (Disarmed/Disabled), Legs -1 (Crippled), Optics -3 (Blind).",
       examples: [
-        "Head shot dealing 11 damage to a 30 HP target inflicts Disoriented (-2 to all mental/action rolls)."
+        "Head shot dealing 11 damage to a 30 Health target inflicts Disoriented (-2 to all mental/action rolls)."
       ],
       tags: ["combat", "called shots", "head", "arms", "legs", "optics", "trauma", "major wound"],
       status: "pending_approval"

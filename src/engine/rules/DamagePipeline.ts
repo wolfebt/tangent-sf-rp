@@ -11,7 +11,7 @@
  *   - Spectral / Phase / Mental / Psyche / Psionic / Sonic: ignores physical Armor DR
  * - Overchannel Burn (LAW-54): bypasses Armor DR and Toughness, dealing 2 unmitigated Vitality damage per Essence past 0 (overflowing to Health at 0 Vitality)
  * - Bleed / explicit directToHealth: bypasses Armor DR, Toughness, and Vitality directly to Health
- * - Vitality-First Routing (LAW-06): Standard attacks and Critical Hits deplete Vitality first and spill excess into Health (zero automatic Crit Vitality bypass)
+ * - Direct Lethal vs Non-Lethal Dual-Track Routing (LAW-06 & LAW-10): Lethal weapon strikes & lethal Critical Hits strike Health directly (zero Vitality buffering); non-lethal stun/subdual attacks & crits, fatigue, and Overchannel Burn deplete Vitality first and spill excess into Health at 0 Vitality
  * - Limb damage thresholds: 1/3rd Health = Disabled (Fortitude Save CR 10 + damage), 2/3rds = Destroyed
  * - Synthetic limbs: 50% more damage capacity before Disabled/Destroyed (no Stamina check)
  * - 0 Health: The Mortality State (Unconscious, Incapacitated, Prone, Bleeding Out 1 Stability Dmg/round)
@@ -39,15 +39,19 @@ export interface DamagePayload {
   attackMargin?: number;
   defenselessBonusDamage?: number;
   isLethal?: boolean; // false for non-lethal attacks (e.g. subdual, stun, pummeling)
-  isCritical?: boolean; // LAW-06: Critical hits route through Shield MP & Vitality first (no auto Vitality bypass)
+  isCritical?: boolean; // LAW-06: Non-lethal crits target Vitality first; lethal crits target Health directly (zero auto Vitality bypass)
   isOverchannelBurn?: boolean; // LAW-54: Overchannel Burn bypasses Armor DR & Toughness into Vitality first (overflows to Health at 0)
   directToHealth?: boolean; // Explicit direct-to-Health flag
   baseWeaponRawDamage?: number; // Base weapon damage before Sneak Attack precision dice (for Sneak Attack DR gate)
   sneakAttackBonusDamage?: number; // Sneak Attack bonus damage (only applies if baseWeaponRawDamage penetrates >= 1 pt past Armor DR)
   attemptedReduction?: boolean; // Whether defender attempted mitigation against Concussive damage
+  auraDr?: number; // LAW-53 Layer 1 Aura DR (pre-fields, best single value)
   shieldFieldDr?: number; // Layer 2 Force Field DR (MP = 5 * Field DR * Scale)
+  secondaryShieldFieldDr?: number; // LAW-53 Layer 2b second Force Field (1 Tech + 1 Meta stacked via Diminishing Returns)
   currentShieldMp?: number; // Remaining shield Matrix Points before strike
   scaleMultiplier?: number; // Size/Vehicular Scale multiplier for shields
+  barrierDr?: number; // LAW-53 Layer 3 Barrier DR (post-fields, pre-armor, best single value)
+  corpusDr?: number; // LAW-53 Layer 5 Corpus DR (post-armor, pre-Stamina, best single value)
   wisdomToughness?: number; // Layer 6 WIS Toughness for Psyche/Dimensional or Cosmic Entities
   wisdomScore?: number;
   isCosmicEntity?: boolean;
@@ -57,11 +61,14 @@ export interface DamageResult {
   rawDamage: number;
   defenselessBonusDamage: number;
   sneakAttackBonusApplied?: number;
+  auraSoak?: number;
   shieldMpAbsorbed?: number;
   remainingShieldMp?: number;
   ridersBlockedByShield?: boolean;
   shieldCollapsedToConcussive?: boolean;
+  barrierSoak?: number;
   effectiveDR: number;
+  corpusSoak?: number;
   conModSoak: number; // Retained for compatibility (Stamina Natural DR soak)
   staminaDRSoak?: number;
   netDamage: number;
@@ -117,9 +124,13 @@ export class DamagePipeline {
       staminaToughness: target.stamina_dr ?? targetStaminaMod,
       wisdomToughness: payload.wisdomToughness ?? (target as any).wisdom_dr ?? payload.wisdomScore,
       isCosmicEntity: payload.isCosmicEntity ?? Boolean((target as any).is_cosmic_entity),
+      auraDr: payload.auraDr ?? (target as any).aura_dr,
       shieldFieldDr: payload.shieldFieldDr ?? (target as any).shield_field_dr,
+      secondaryShieldFieldDr: payload.secondaryShieldFieldDr ?? (target as any).secondary_shield_field_dr,
       currentShieldMp: payload.currentShieldMp ?? (target as any).current_shield_mp,
       scaleMultiplier: payload.scaleMultiplier ?? (target as any).scale_multiplier,
+      barrierDr: payload.barrierDr ?? (target as any).barrier_dr,
+      corpusDr: payload.corpusDr ?? (target as any).corpus_dr,
       defenselessBonusDamage: defenselessBonus
     });
 
@@ -215,11 +226,14 @@ export class DamagePipeline {
       rawDamage: payload.rawDamage,
       defenselessBonusDamage: defenselessBonus,
       sneakAttackBonusApplied,
+      auraSoak: mitigation.auraSoak,
       shieldMpAbsorbed: mitigation.shieldMpAbsorbed,
       remainingShieldMp: mitigation.remainingShieldMp,
       ridersBlockedByShield: mitigation.ridersBlockedByShield,
       shieldCollapsedToConcussive: mitigation.shieldCollapsedToConcussive,
+      barrierSoak: mitigation.barrierSoak,
       effectiveDR,
+      corpusSoak: mitigation.corpusSoak,
       conModSoak,
       staminaDRSoak: staminaNaturalSoak,
       netDamage,

@@ -8,11 +8,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Hit Location: Arms (-2 to -5)
-
-**Category**: Core Combat Rules & Tables
-
-## Targeting Modifiers & Trauma
+# Hit Location: Arms (-2 to -5) **Category**: Core Combat Rules & Tables ## Targeting Modifiers & Trauma
 - **Arms (Left and Right)**: Hits can disable use of weapons, shields, or held items. **Called Shot -2**.
 - **Upper Arm**: **Called Shot -3**.
 - **Forearm**: **Called Shot -3**.

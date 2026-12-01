@@ -13,6 +13,12 @@ export interface CanonLintDiagnostic {
     | 'NO_D20_RESOLUTION'
     | 'NO_ACTION_POINTS'
     | 'NO_5E_TERMINOLOGY'
+    | 'NO_LEGACY_DC'
+    | 'NO_LEGACY_BP'
+    | 'NO_LEGACY_ATTRIBUTES'
+    | 'NO_RETIRED_SKILLS'
+    | 'NO_LEGACY_VISUAL_TERMS'
+    | 'NO_LATEX_OR_DOLLAR'
     | 'SYNTHETIC_STRUCTURE_CANON'
     | 'ORGANIC_BASELINE_VITALS'
     | 'TECH_LEVEL_BOUNDS'
@@ -86,6 +92,86 @@ export function lintCanonContent(input: CanonLintInput): CanonLintDiagnostic[] {
       suggestion: 'Replace 5e mechanics with Tangent v6 Skill Actions or Resonance cost.',
       matchText: dnd5eMatch[0],
       autoFixReplacement: 'Skill Action'
+    });
+  }
+
+  // 2c. Legacy DC -> Challenge Rating (CR)
+  const dcMatch = plainText.match(/\b(?:Save|Defense|Crafting|Cost|Target|Hazard)\s+DC\b|\bDC\s*\d+\b/i);
+  if (dcMatch) {
+    diagnostics.push({
+      id: `lint_dc_${diagnostics.length}`,
+      ruleCode: 'NO_LEGACY_DC',
+      severity: 'error',
+      message: `Detected legacy DC term "${dcMatch[0]}". Tangent v6 uses Challenge Rating (CR).`,
+      suggestion: 'Replace DC with CR.',
+      matchText: dcMatch[0],
+      autoFixReplacement: 'CR'
+    });
+  }
+
+  // 2d. Legacy BP / Build Points -> Character Points (CP)
+  const bpMatch = plainText.match(/\b(?:\d+\s*BP|Build\s+Points?)\b/i);
+  if (bpMatch) {
+    diagnostics.push({
+      id: `lint_bp_${diagnostics.length}`,
+      ruleCode: 'NO_LEGACY_BP',
+      severity: 'warning',
+      message: `Detected legacy Build Points token "${bpMatch[0]}". Tangent v6 uses Character Points (CP).`,
+      suggestion: 'Replace BP / Build Points with CP.',
+      matchText: bpMatch[0],
+      autoFixReplacement: 'CP'
+    });
+  }
+
+  // 2e. Legacy Attribute Names/Codes -> STR/AGI/STA/INT/WIS/CHA
+  const attrMatch = plainText.match(/\b(?:Constitution|Dexterity)\b|\b(?:MGT|FOC|RES|INS|CON|DEX)\b/);
+  if (attrMatch) {
+    diagnostics.push({
+      id: `lint_attr_${diagnostics.length}`,
+      ruleCode: 'NO_LEGACY_ATTRIBUTES',
+      severity: 'warning',
+      message: `Detected non-canonical attribute token "${attrMatch[0]}". Use STR, AGI, STA, INT, WIS, CHA.`,
+      suggestion: 'Map Constitution -> STA, Dexterity -> AGI, MGT/FOC/RES/INS -> STR/INT/WIS/CHA.',
+      matchText: attrMatch[0]
+    });
+  }
+
+  // 2f. Retired Skill Names -> 1.07 Canonical Skills
+  const retiredSkillMatch = plainText.match(/\b(?:Animal\s+Handling|Subterfuge|Thievery)\b/i);
+  if (retiredSkillMatch) {
+    diagnostics.push({
+      id: `lint_skill_retired_${diagnostics.length}`,
+      ruleCode: 'NO_RETIRED_SKILLS',
+      severity: 'warning',
+      message: `Detected retired skill "${retiredSkillMatch[0]}". Use canonical 1.07 SKILLS tracks.`,
+      suggestion: 'Use Profession (Animal Trainer) / Survival, Stealth / Persuasion (Deception), or Sleight of Hand / Engineering (Security).',
+      matchText: retiredSkillMatch[0]
+    });
+  }
+
+  // 2g. Legacy Visual Tokens -> 00.03 4k HI-FI CHROMA
+  const visualMatch = plainText.match(/\b(?:CRISP|hyper-realistic|photorealistic|8k|16k)\b/i);
+  if (visualMatch) {
+    diagnostics.push({
+      id: `lint_visual_${diagnostics.length}`,
+      ruleCode: 'NO_LEGACY_VISUAL_TERMS',
+      severity: 'warning',
+      message: `Detected legacy visual directive "${visualMatch[0]}". Use 00.03 4k HI-FI CHROMA standards.`,
+      suggestion: 'Replace legacy visual labels with 4k HI-FI CHROMA and lowercase void black.',
+      matchText: visualMatch[0]
+    });
+  }
+
+  // 2h. LaTeX delimiters or $ currency -> Plain-text Markdown & Cr / Credits
+  const latexOrDollarMatch = plainText.match(/\$\$|\\text\{|\$\d+/);
+  if (latexOrDollarMatch) {
+    diagnostics.push({
+      id: `lint_latex_${diagnostics.length}`,
+      ruleCode: 'NO_LATEX_OR_DOLLAR',
+      severity: 'warning',
+      message: `Detected LaTeX delimiter or $ currency symbol ("${latexOrDollarMatch[0]}"). Tangent docs require 100% plain-text Markdown and Cr / Credits.`,
+      suggestion: 'Convert LaTeX formulas to plain text and replace $ currency with Cr / Credits.',
+      matchText: latexOrDollarMatch[0]
     });
   }
 
@@ -219,6 +305,17 @@ export function applyAutoFix(text: string, diagnostic: CanonLintDiagnostic): str
     return String(text || '').replace(
       /\b(bonus\s+actions?|legendary\s+actions?|proficiency\s+bonus|spell\s+slots?)\b/gi,
       diagnostic.autoFixReplacement
+    );
+  }
+  if (diagnostic.ruleCode === 'NO_LEGACY_DC') {
+    return String(text || '').replace(
+      /\b((?:Save|Defense|Crafting|Cost|Target|Hazard)\s+)DC\b|\bDC(\s*\d+)\b/gi,
+      (_, prefix, num) => (prefix ? `${prefix}${diagnostic.autoFixReplacement}` : `${diagnostic.autoFixReplacement}${num || ''}`)
+    );
+  }
+  if (diagnostic.ruleCode === 'NO_LEGACY_BP') {
+    return String(text || '').replace(/\b((\d+\s*)BP|Build\s+Points?)\b/gi, (_, __, numPrefix) =>
+      numPrefix ? `${numPrefix}${diagnostic.autoFixReplacement}` : diagnostic.autoFixReplacement || 'CP'
     );
   }
   return text;

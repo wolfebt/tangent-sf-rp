@@ -10,12 +10,6 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Suppressed
-
-**Category**: Tactical Conditions & Status Effects
-
-## Mechanical Effect
-Pinned down by volume of fire. **Leaving cover triggers an immediate Attack of Opportunity** from the suppressing combatant.
-
-## Cure / Removal
+# Suppressed **Category**: Tactical Conditions & Status Effects ## Mechanical Effect
+Pinned down by volume of fire. **Leaving cover triggers an immediate Attack of Opportunity** from the suppressing combatant. ## Cure / Removal
 Enemy stops firing, reloads, or is neutralized.

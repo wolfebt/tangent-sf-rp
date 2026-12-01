@@ -96,12 +96,13 @@ test('Phase 1 SSOT v6.309 Synchronization & Regression Suite', async (t) => {
   await t.test('2. Static KV-cached axioms, AIME role firewall (operator vs architect), and non-bypassing assembleAimeContext', () => {
     assert.equal(SSOT_VERSION, '6.309');
     assert.ok(TANGENT_AXIOMS_FULL.includes('DEFENDER WINS ALL TIES'));
-    assert.ok(TANGENT_AXIOMS_FULL.includes('ZERO automatic Vitality-to-Health critical bypass'));
+    assert.ok(TANGENT_AXIOMS_FULL.includes('lethal attacks & lethal crits strike Health directly'));
     assert.ok(TANGENT_AXIOMS_FULL.includes('6 Free Background Traits'));
     assert.ok(TANGENT_AXIOMS_FULL.includes('4k max HI-FI CHROMA'));
     assert.ok(TANGENT_AXIOMS_COMPACT.length < 3000);
     assert.equal(TANGENT_LEXICON_MAP.secularPolities.length, 13);
     assert.equal(TANGENT_LEXICON_MAP.damageTypes23.length, 23);
+    assert.equal(TANGENT_LEXICON_MAP.canonicalSkills88.length, 88);
 
     const opSys = buildAimeSystemInstruction({ role: 'operator', customTaskInstruction: 'Keep beats tense.' });
     assert.ok(opSys.startsWith(TANGENT_AXIOMS_COMPACT), 'KV prefix MUST sit cleanly at index 0');
@@ -182,16 +183,51 @@ test('Phase 1 SSOT v6.309 Synchronization & Regression Suite', async (t) => {
   });
 
   await t.test('5. Deterministic engines synced with LAW-04, LAW-06, LAW-51, LAW-53, LAW-54, LAW-56 & Called Shots (0/-1/-2/-3)', async () => {
-    // LAW-06: Critical Hits do NOT automatically bypass Vitality
+    // LAW-06 / LAW-10: Lethal Critical Hits strike Health directly; Non-Lethal Criticals hit Vitality first
+    const lethalCrit = routePoolDamage({
+      netDamage: 12,
+      isSynthetic: false,
+      isCritical: true,
+      isLethal: true,
+      currentVitality: 20,
+      currentHealth: 30
+    });
+    assert.equal(lethalCrit.vitalityDamage, 0);
+    assert.equal(lethalCrit.healthDamage, 12);
+
     const critVit = routePoolDamage({
       netDamage: 12,
       isSynthetic: false,
       isCritical: true,
+      isLethal: false,
       currentVitality: 20,
       currentHealth: 30
     });
     assert.equal(critVit.vitalityDamage, 12);
     assert.equal(critVit.healthDamage, 0);
+
+    // LAW-53: 6-Layer Mitigation Stack (Aura -> Fields -> Barrier -> Armor -> Corpus -> Stamina)
+    const sixLayerMit = calculateDamageMitigation({
+      rawDamage: 25,
+      damageType: 'kinetic',
+      auraDr: 2,
+      shieldFieldDr: 4,
+      secondaryShieldFieldDr: 5, // Cross-domain DR: 5 + ceil(4/5) = 6 -> maxShieldMp = 30
+      currentShieldMp: 6,
+      barrierDr: 3,
+      armorLayers: [5],
+      corpusDr: 2,
+      staminaToughness: 3
+    });
+    assert.equal(sixLayerMit.auraSoak, 2);
+    assert.equal(sixLayerMit.effectiveFieldDr, 6);
+    assert.equal(sixLayerMit.maxShieldMp, 30);
+    assert.equal(sixLayerMit.shieldMpAbsorbed, 6);
+    assert.equal(sixLayerMit.barrierSoak, 3);
+    assert.equal(sixLayerMit.effectiveArmorDr, 5);
+    assert.equal(sixLayerMit.corpusSoak, 2);
+    assert.equal(sixLayerMit.staminaSoak, 3);
+    assert.equal(sixLayerMit.netDamage, 4); // 25 - (2 + 6 + 3 + 5 + 2 + 3) = 4
 
     // LAW-54: Overchannel Burn hits unmitigated Vitality first, overflowing to Health at 0 Vitality
     const tracker = new EssenceTracker();

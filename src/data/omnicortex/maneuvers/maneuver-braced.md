@@ -11,12 +11,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Braced
-
-**Category**: Combat Maneuvers  
-**Action Type**: Stance Action
-
-## Mechanics & Edge Bonus
+# Braced **Category**: Combat Maneuvers **Action Type**: Stance Action ## Mechanics & Edge Bonus
 - Set to receive a Charge or to stay in place.
 - **Block Counter**: Block usable as a counter attack on getting hit (or with a readied weapon).
 - **Anti-Advance**: Bonus is gained against an **Advancing Target**.

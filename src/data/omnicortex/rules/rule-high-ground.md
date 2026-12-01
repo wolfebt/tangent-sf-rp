@@ -8,10 +8,6 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Edge: High Ground
-
-**Category**: Core Combat Rules & Tables
-
-## Mechanics
+# Edge: High Ground **Category**: Core Combat Rules & Tables ## Mechanics
 - **Strike Bonus**: **+2 to Strike**.
 - **Critical Window**: **+2 to Critical Damage Range**.

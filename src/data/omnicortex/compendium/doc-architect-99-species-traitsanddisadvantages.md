@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","species","99.species.traitsanddisadvantages","matrix"]
-updatedAt: "2026-11-30T18:37:20.621Z"
+updatedAt: "2026-12-01T21:51:54.661Z"
 costs:
   bp: 0
   credits: 0

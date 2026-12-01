@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","economatrix","2.00.architecture","mechanics"]
-updatedAt: "2026-11-30T18:37:20.567Z"
+updatedAt: "2026-12-01T21:51:54.530Z"
 costs:
   bp: 0
   credits: 0

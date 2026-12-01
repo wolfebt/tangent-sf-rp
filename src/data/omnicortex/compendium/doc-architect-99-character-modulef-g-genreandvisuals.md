@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","characters","99.character.modulef_g.genreandvisuals","matrix"]
-updatedAt: "2026-11-30T18:37:20.603Z"
+updatedAt: "2026-12-01T21:51:54.606Z"
 costs:
   bp: 0
   credits: 0

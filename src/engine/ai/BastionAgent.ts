@@ -115,18 +115,19 @@ const CANONICAL_FILL_SKILLS = [
   'Ballistic',
   'Melee',
   'Stealth',
-  'Tactical',
-  'Electronics',
-  'Computers',
+  'Knowledge (Tactics)',
+  'Vocation (Electrician)',
+  'Knowledge (Computers)',
   'Vocation (Engineer)',
-  'Medicine',
-  'Vocation (Pilot)',
-  'Survival',
+  'Knowledge (Medicine)',
+  'Piloting',
+  'Knowledge (Survival)',
   'Defense',
   'Insight',
-  'Persuasion',
+  'Diplomacy',
   'Attune',
-  'Mechanics',
+  'Vocation (Mechanic)',
+  'Vocation (Demolitionist)',
 ];
 
 export class BastionRulesAgent {
@@ -168,10 +169,10 @@ Rules:
 - 6 Core Attributes: Strength, Agility, Stamina, Intellect, Wisdom, Charisma.
 - Baseline attributes start at 0 (soft cap +4 at creation). Each +1 costs 5 CP (-1 = -5 CP).
 - Three Background Skill Pools grant 60 Free Skill Ranks (20 Faction + 20 Origin + 20 Occupation = 0 CP).
-- Base Skill Ranks span 0–20 at 1 SP/CP per rank (Character Creation cap is Rank 11 [Stage 3: Expert]; Base Skill ceiling is Rank 20 [Stage 4: Master]). Specializations (Rank 1–10, prerequisite Base Rank 6+) add directly to Base Skill to unlock Ranks 21–30. Use canonical 88 skills (e.g. Ballistic, Energy, Alertness, Athletics, Vocation (Engineer), Attune).
+- Base Skill Ranks span 0–20 at 1 SP/CP per rank (Character Creation cap is Rank 11 [Stage 3: Expert]; Base Skill ceiling is Rank 20 [Stage 4: Master]). Specializations (Rank 1–10, prerequisite Base Rank 6+) add directly to Base Skill to unlock Ranks 21–30 across the LAW-45 7-Action Successive Line. Use canonical 88 skills (e.g. Ballistic, Energy, Alertness, Athletics, Knowledge (Sabotage), Vocation (Engineer), Attune).
 - LAW-04: 6 Background Traits are free (2 Faction + 2 Origin + 2 Occupation at 0 CP); extra traits cost 1 CP. ALL Recommended Features listed on chosen pillars receive -1 CP discount (2 CP each, min 1 CP; standard Features 3 CP).
 - LAW-58: 80-CP Archetypes are optional suggested guidance alongside 150-CP Free-Build.
-- Base Vitals: 30 Vitality, 30 Health (60 Structure for Synthetics/Cosmic Entities; 320 SP FBC; 1 CP = +5 points). Cross-domain Armor stacks via Diminishing Returns (Highest DR + ceil[Other Layer DR / 5]), and Stamina provides Toughness DR down to a minimum of 0 (zero automatic Crit Vitality bypass per LAW-06).
+- Base Vitals & LAW-53 6-Layer Mitigation: 30 Vitality, 30 Health (60 Structure for Synthetics/Cosmic Entities; 320 SP FBC; 1 CP = +5 points). Lethal strikes target Health directly; non-lethal strikes target Vitality first (zero automatic Crit Vitality bypass per LAW-06). Mitigation flows (1) Aura -> (2) Fields -> (3) Barrier -> (4) Armor Layers (Highest DR + ceil[Other Layer DR / 5]) -> (5) Corpus -> (6) Stamina Toughness DR down to 0.
 - Total net CP spent must equal 150 CP (post-creation advancement uses Award Points [AP] at 1 AP = 1 CP).
 `;
 
@@ -262,16 +263,16 @@ Rules:
           Ballistic: 5,
           Athletics: 5,
           Alertness: 4,
-          Electronics: 4,
+          'Vocation (Electrician)': 4,
           Stealth: 4,
-          Computers: 4,
-          'Vocation (Demolitions)': 4,
-          'Vocation (Pilot)': 4,
-          Survival: 4,
+          'Knowledge (Computers)': 4,
+          'Vocation (Demolitionist)': 4,
+          Piloting: 4,
+          'Knowledge (Survival)': 4,
           Melee: 5,
           'Vocation (Engineer)': 4,
-          Tactical: 4,
-          Medicine: 4,
+          'Knowledge (Tactics)': 4,
+          'Knowledge (Medicine)': 4,
           Defense: 5
         },
         traits: [],

@@ -3,28 +3,21 @@ id: rule-skill-focus-actions
 name: Skill Focus & Action Economy Progression
 category: rules
 description: >-
-  Combat actions and Focus Strike bonuses unlocked per Skill Rank tier (Ranks
-  0–30).
+  LAW-45 7-Action Successive Line, Blitz Attack (LAW-47), Reactive Strikes
+  (LAW-48), and 6-Stage Focus Strike bonuses across Skill Ranks 0-30.
 costs:
   cp: 0
   bp: 0
 modifiers: []
 ---
-# Skill Focus & Action Economy Progression
-
-**Category**: Core Combat Rules & Tables
-
-Combat capability is defined by Skill Tier. As a character gains Ranks, they gain additional actions and Focus Strike bonuses.
-
-| Rank Range | Actions | Benchmark / Title | Focus Bonus |
+# Skill Focus & LAW-45 7-Action Economy Progression **Category**: Core Combat Rules & Tables Combat and skill actions follow the universal **LAW-45 7-Action Successive Line** (NO Action Points / AP): | Effective Rank | Unlocked Actions | Benchmark / Title | Focus Bonus |
 | :--- | :--- | :--- | :---: |
-| **0** | Full Round Action | Untrained | — |
-| **1 – 5** | 1st action at base score | Novice / Studied | **+2** |
-| **6 – 10** | 2nd action at base score -5 | Professional / Trained | **+3** |
-| **11 – 15** | 3rd action at base score -10 | Expert | **+4** |
-| **16 – 20** | 4th action at base score -15 | Master | **+5** |
-| **21 – 25** | 5th action at base score -20 | Grand Master | **+6** |
-| **26 – 30** | 6th action at base score -25 | Pinnacle | **+7** |
-
-### Multiple Active Defenses
-A character may also make as many Active Defense checks as allowed based on their Defense Skill Rank (all with a **-5 subsequent penalty** after the first reaction: 1st base, 2nd -5, 3rd -10, etc.).
+| **Rank 0+** | **Action 1 (+0)** & **ungated Action 2 (-5)** | Untrained Baseline (-2 unskilled combat) | **+0** |
+| **Rank 1 – 5** | Action 1 (+0) & Action 2 (-5) | Novice / Studied | **+2** |
+| **Rank 6 – 10** | Action 3 (-10) unlocks at **Effective Rank 10+** | Professional / Trained | **+3** |
+| **Rank 11 – 15** | Action 4 (-15) unlocks at **Effective Rank 15+** | Expert | **+4** |
+| **Rank 16 – 20** | Action 5 (-20) unlocks at **Effective Rank 20+** | Master | **+5** |
+| **Rank 21 – 25** | Action 6 (-25) unlocks at **Effective Rank 25+** | Grand Master | **+6** |
+| **Rank 26 – 30** | Action 7 Max (-30) unlocks at **Effective Rank 30** | Pinnacle | **+7** | ### Blitz Attack (LAW-47) & Reactive Strikes (LAW-48)
+- **Blitz Attack (LAW-47)**: Grants 1 unpenalized, unindexed `1x` Move action during an aggressive advance without taxing the 7-Action Successive Line.
+- **Reactive Strikes & Active Defense (LAW-48)**: Reactions, opportunity strikes, and Active Defense operate off the offensive line at **+0 base score** (`1/round` baseline, or `1 + AGI` with Reflexive features; multiple reactions beyond cap suffer cumulative `-5` per step).

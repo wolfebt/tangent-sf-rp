@@ -118,7 +118,7 @@ const CONTENT = {
             { item: 'Roleplaying in Persona', award: '0 to 2 AP', desc: 'Embodying personality, backstory development, and deep roleplay.' },
             { item: 'Standard Session Pacing', award: '1 to 3 AP', desc: 'Typical award per game session based on pacing/achievements.' },
             { item: 'Epic Actions & Stumping Architect', award: '1 to 5 AP', desc: 'Ad hoc Architect award for unexpected genius turning the tide of battle.' },
-            { item: 'Experience Debt (Revivification)', award: '-5 AP Debt', desc: 'Trauma debt from dying, paid off 1-for-1 from future AP awards.' },
+            { item: 'Award Points (AP) Debt (Revivification)', award: '-5 AP Debt', desc: 'Trauma debt from dying, paid off 1-for-1 from future AP awards.' },
           ].map(e => (
             <div key={e.item} className="flex justify-between items-center py-1 border-b border-slate-700/50">
               <div>

@@ -1338,7 +1338,7 @@ export function calculateNPCCombatBlock({
     ? Number(agility)
     : (tierStats.attributes.agi ?? tierStats.attributes.wis ?? tierStats.attributeBonus);
   
-  // Defense DC = 10 + Agility Mod + Defense Skill Rank (Primary or Secondary based on role)
+  // Defense CR = 10 + Agility Mod + Defense Skill Rank (Primary or Secondary based on role)
   const isDefPrimary = tierStats.keySkills.includes('Defense');
   const defSkillRank = isDefPrimary ? tierStats.primarySkillRank : tierStats.secondarySkillRank;
   const sizeCombatMods = calculateSpeciesCombatModifiers(size);
@@ -1618,7 +1618,7 @@ export function calculateCompanionStats({
   // Attack Bonus = Form Str/Agi + Owner Tier Primary Skill Rank / 2
   const attackBonus = Math.max(str, agi) + Math.round(chassis.primarySkill / 2);
 
-  // Defense DC = 10 + Agi + Chassis DR baseline
+  // Defense CR = 10 + Agi + Chassis DR baseline
   const sizeMods = calculateSpeciesCombatModifiers(size);
   const defenseDC = 10 + agi + sizeMods.defMod;
   const dr = chassis.dr + (size === 'Large' ? 2 : 0);
@@ -2254,6 +2254,9 @@ export function applyDamageToEntity({
   isCritical = false,
   isConcussive = false,
   attemptedReduction = true,
+  auraDr = 0,
+  barrierDr = 0,
+  corpusDr = 0,
   toughness = undefined,
   armorDR = 0,
   armorLayers = [],
@@ -2318,7 +2321,14 @@ export function applyDamageToEntity({
     }
   }
 
-  const damageAfterDefenses = Math.max(0, rawDmg - effectiveArmorDR);
+  // LAW-53 6-Layer Pre/Post Armor Soak (Aura -> Fields -> Barrier -> Armor -> Corpus -> Stamina, 0 floor)
+  const effectiveAuraDR = bypassesAllMitigation ? 0 : Math.max(0, Number(auraDr) || 0);
+  const afterAura = Math.max(0, rawDmg - effectiveAuraDR);
+  const effectiveBarrierDR = bypassesAllMitigation ? 0 : Math.max(0, Number(barrierDr) || 0);
+  const afterBarrier = Math.max(0, afterAura - effectiveBarrierDR);
+  const damageAfterArmor = Math.max(0, afterBarrier - effectiveArmorDR);
+  const effectiveCorpusDR = bypassesAllMitigation ? 0 : Math.max(0, Number(corpusDr) || 0);
+  const damageAfterDefenses = Math.max(0, damageAfterArmor - effectiveCorpusDR);
 
   const effectiveToughness = bypassesAllMitigation
     ? 0
@@ -2326,8 +2336,8 @@ export function applyDamageToEntity({
       ? Math.max(0, Number(toughness) || 0)
       : Math.max(0, Number(staminaScore) || 0));
 
-  // Canonical rule (3.00 COMBAT.md & 1.01.RestAndDying.md):
-  // Total Net Damage = max(0, Raw Damage - Effective Armor DR - Target Stamina Mod)
+  // Canonical rule (LAW-53 / 3.00 COMBAT.md):
+  // Total Net Damage = max(0, Raw Damage - (Aura + Barrier + Effective Armor DR + Corpus + Stamina Toughness))
   const netDamage = damageAfterDefenses > 0
     ? Math.max(0, damageAfterDefenses - effectiveToughness)
     : 0;
@@ -2411,9 +2421,11 @@ export function applyDamageToEntity({
     };
   }
 
-  // Biological / living targets (LAW-06: no automatic Crit Vitality bypass; LAW-54: Overchannel Burn hits unmitigated Vitality first)
+  // Biological / living targets (LAW-06 / LAW-10: lethal strikes & Bleed hit Health directly; LAW-54: Overchannel Burn & non-lethal hit Vitality first)
   const wasInMortalityState = Boolean(inMortalityState || isAtDeathsDoor || currentHealth <= 0);
-  const bypassesVitality = Boolean(dmgType === 'bleed' || directToHealth || bypassVitality);
+  const bypassesVitality = Boolean(
+    dmgType === 'bleed' || directToHealth || bypassVitality || (!isNonLethal && !isOverchannelBurn)
+  );
 
   let newVitality = currentVitality;
   let newHealth = currentHealth;
@@ -2440,7 +2452,7 @@ export function applyDamageToEntity({
     newVitality = remVit;
     newHealth = remHealth;
   } else if (bypassesVitality) {
-    // Critical Hits, Bleed, Overchannel Burn, and explicit directToHealth bypass Vitality directly to Health
+    // Lethal strikes, lethal Critical Hits, Bleed, and explicit directToHealth strike Health directly
     const remHealth = currentHealth - netDamage;
     if (remHealth < 0) {
       excessToStability = Math.abs(remHealth);
@@ -2449,7 +2461,7 @@ export function applyDamageToEntity({
       newHealth = remHealth;
     }
   } else {
-    // Canonical Vitality-First Routing (both standard lethal and non-lethal attacks):
+    // Non-Lethal / Overchannel Burn Vitality-First Routing:
     // Deplete Vitality first; once Vitality hits 0, excess spills into Health; excess past 0 Health reduces Stability.
     let remVit = currentVitality - netDamage;
     if (remVit < 0) {
@@ -2691,7 +2703,7 @@ export const advanceMortalityTurn = advanceDeathClock;
  * Penalties:
  * - Restored to 1 Health with the Exhausted condition applied.
  * - Loses ALL remaining Karma Points (reset to 0).
- * - Suffers +5 Experience Debt.
+ * - Suffers +5 Award Points (AP) Debt.
  *
  * @param {object} params
  * @param {object} params.characterData
@@ -2789,7 +2801,7 @@ export function calculateExperiencePool({ startingCP = 150, earnedAP = 0, spentC
 /**
  * Applies an experience award to a character sheet.
  * Records the award into the experience_awards log and increases earned_ap.
- * Optionally settles active experience debt if requested.
+ * Optionally settles active Award Points (AP) Debt if requested.
  *
  * @param {object} characterData
  * @param {object} awardDetails
@@ -2912,7 +2924,7 @@ export function validateExperienceSpend({
 }
 
 /**
- * Settles outstanding Experience Debt using Award Points (AP) or direct debt reduction.
+ * Settles outstanding Award Points (AP) Debt using Award Points (AP) or direct debt reduction.
  *
  * @param {object} params
  * @param {object} params.characterData

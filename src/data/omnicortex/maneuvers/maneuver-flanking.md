@@ -11,10 +11,5 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Flanking
-
-**Category**: Combat Maneuvers  
-**Action Type**: Tactical Positioning
-
-## Mechanics & Edge Bonus
+# Flanking **Category**: Combat Maneuvers **Action Type**: Tactical Positioning ## Mechanics & Edge Bonus
 Advantage gained when an attacker has allies positioned on multiple sides of the target. This positioning creates an opportunity to exploit openings in the target's defenses, granting a **+2 bonus to hit**.

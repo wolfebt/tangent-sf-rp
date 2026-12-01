@@ -9,9 +9,5 @@ costs:
 modifiers: []
 ---
 
-# Staggered
-
-**Category**: Tactical Conditions & Status Effects
-
-## Mechanics & Debuffs
+# Staggered **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs
 Can take only a single Standard or Movement action per turn, not both.

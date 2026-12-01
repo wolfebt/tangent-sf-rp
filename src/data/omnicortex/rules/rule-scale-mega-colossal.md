@@ -11,11 +11,7 @@ costs:
 modifiers: []
 ---
 
-# Scale: Mega Colossal (x320)
-
-**Category**: Starship Scale Matrix (1.10 SCALING)
-
-## Canonical Modifiers
+# Scale: Mega Colossal (x320) **Category**: Starship Scale Matrix (1.10 SCALING) ## Canonical Modifiers
 - **Scaling Modifier**: x320
 - **Strength Modifier**: +256
 - **Combat Modifier**: -256

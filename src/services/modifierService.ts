@@ -94,7 +94,7 @@ export const MODIFIER_PRESETS: Array<Omit<StoryModifier, 'id' | 'isActive'>> = [
     effects: {
       defenseMod: 4,
       speedMod: -10,
-      customRuleText: '+4 Defense DC against ranged fire; user movement reduced by 10ft.'
+      customRuleText: '+4 Defense CR against ranged fire; user movement reduced by 10ft.'
     }
   },
 

@@ -11,7 +11,7 @@ export const DEFAULT_MANEUVERS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Active Defense\n\n**Category**: Combat Maneuvers  \n**Action Type**: Reaction Action\n\n## Mechanics\n- **Reaction**: Roll an active Defense check (Agility + Defense Skill) to replace static Defense or negate incoming strikes and maneuvers.\n- **Golden Rule**: **Defender wins all ties**.\n- **Iterative Reactions**: Multiple reactions permitted based on Defense Skill Rank. Each consecutive active defense after the first suffers a **cumulative -5 penalty** (1st: base, 2nd: -5, 3rd: -10, 4th: -15, etc.)."
+    "body": "# Active Defense **Category**: Combat Maneuvers **Action Type**: Reaction Action ## Mechanics\n- **Reaction**: Roll an active Defense check (Agility + Defense Skill) to replace static Defense or negate incoming strikes and maneuvers.\n- **Golden Rule**: **Defender wins all ties**.\n- **Iterative Reactions**: Multiple reactions permitted based on Defense Skill Rank. Each consecutive active defense after the first suffers a **cumulative -5 penalty** (1st: base, 2nd: -5, 3rd: -10, 4th: -15, etc.)."
   },
   {
     "id": "maneuver-aiming",
@@ -24,20 +24,20 @@ export const DEFAULT_MANEUVERS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Aiming\n\n**Category**: Combat Maneuvers  \n**Action Type**: Standard / Movement Action\n\n## Mechanics & Edge Bonus\n- **Requirement**: Attacker spends an action to steady their aim and lead the shot; attacker **cannot move before shooting**.\n- **Bonus**: Gain **+2 to Strike per round of Aiming**.\n- **Maximum**: Capped at **1/2 the attacker's Skill Level** (up to Agility x 2 + 2 for moving attacker checks)."
+    "body": "# Aiming **Category**: Combat Maneuvers **Action Type**: Standard / Movement Action ## Mechanics & Edge Bonus\n- **Requirement**: Attacker spends an action to steady their aim and lead the shot; attacker **cannot move before shooting**.\n- **Bonus**: Gain **+2 to Strike per round of Aiming**.\n- **Maximum**: Capped at **1/2 the attacker's Skill Level** (up to Agility x 2 + 2 for moving attacker checks)."
   },
   {
     "id": "maneuver-area-suppression",
     "name": "Area Suppression (Blasting)",
     "category": "maneuvers",
     "action_type": "Full Action / Area Control",
-    "description": "Suppress area. General Area (+2 dice / 5 pts over DC 10); Focused Zone (+100% dice / 10 pts over DC 15). Range penalties doubled.",
+    "description": "Suppress area. General Area (+2 dice / 5 pts over CR 10); Focused Zone (+100% dice / 10 pts over CR 15). Range penalties doubled.",
     "costs": {
       "cp": 0,
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Area Suppression (Blasting)\n\n**Category**: Combat Maneuvers  \n**Action Type**: Full Action / Area Control\n\n## Mechanics\n- All Range Penalties are **Doubled**.\n- **General Area**: Targets take **+2 Damage Dice** for every 5 points the attack roll exceeds DC 10.\n- **Focused Blast Zone**: Targets take **+100% Damage Dice** for every 10 points the attack roll exceeds DC 15."
+    "body": "# Area Suppression (Blasting) **Category**: Combat Maneuvers **Action Type**: Full Action / Area Control ## Mechanics\n- All Range Penalties are **Doubled**.\n- **General Area**: Targets take **+2 Damage Dice** for every 5 points the attack roll exceeds CR 10.\n- **Focused Blast Zone**: Targets take **+100% Damage Dice** for every 10 points the attack roll exceeds CR 15."
   },
   {
     "id": "maneuver-braced",
@@ -50,7 +50,7 @@ export const DEFAULT_MANEUVERS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Braced\n\n**Category**: Combat Maneuvers  \n**Action Type**: Stance Action\n\n## Mechanics & Edge Bonus\n- Set to receive a Charge or to stay in place.\n- **Block Counter**: Block usable as a counter attack on getting hit (or with a readied weapon).\n- **Anti-Advance**: Bonus is gained against an **Advancing Target**.\n- **Recoil & Stability**: Negates penalties for heavy weapon recoil and grants **Advantage against being tripped or shoved**."
+    "body": "# Braced **Category**: Combat Maneuvers **Action Type**: Stance Action ## Mechanics & Edge Bonus\n- Set to receive a Charge or to stay in place.\n- **Block Counter**: Block usable as a counter attack on getting hit (or with a readied weapon).\n- **Anti-Advance**: Bonus is gained against an **Advancing Target**.\n- **Recoil & Stability**: Negates penalties for heavy weapon recoil and grants **Advantage against being tripped or shoved**."
   },
   {
     "id": "maneuver-burst-fire",
@@ -63,20 +63,20 @@ export const DEFAULT_MANEUVERS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Burst Fire (Short)\n\n**Category**: Combat Maneuvers  \n**Action Type**: Standard Ranged Action\n\n## Mechanics\n- **Ammunition**: 3 rounds.\n- **Strike Bonus**: **+1 Strike**.\n- **Range Penalties**: All Range Penalties are **Doubled** during automatic fire."
+    "body": "# Burst Fire (Short) **Category**: Combat Maneuvers **Action Type**: Standard Ranged Action ## Mechanics\n- **Ammunition**: 3 rounds.\n- **Strike Bonus**: **+1 Strike**.\n- **Range Penalties**: All Range Penalties are **Doubled** during automatic fire."
   },
   {
     "id": "maneuver-called-shot",
     "name": "Called Shot",
     "category": "maneuvers",
     "action_type": "Standard Action",
-    "description": "Target specific anatomy/component (-1 to -5 Strike). Successful damage disables or destroys the location.",
+    "description": "Target specific anatomy/component (Torso 0, Legs -1, Head/Arms -2, Optics/Sensors/Weak Points -3). Major wounds (>= 1/3 Health) disable locations.",
     "costs": {
       "cp": 0,
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Called Shot\n\n**Category**: Combat Maneuvers  \n**Action Type**: Standard Action\n\n## Mechanics\n- Attack a specific anatomical location or component at a targeted strike penalty:\n  - Head (-2), Neck/Throat (-4), Eyes/Ears/Nose (-5)\n  - Torso (-1), Chest (-2), Abdomen (-2), Groin (-4)\n  - Arms (-2), Upper Arm (-3), Forearm (-3), Hand (-4), Digits (-5)\n  - Legs (-2), Thigh (-3), Shin (-3), Foot (-4), Digits (-5)\n  - Tentacles/Wings/Fins (-2 to -4)\n- **Trauma**: If successful, damage is applied directly to that location for the purpose of Disabling or Destroying it."
+    "body": "# Called Shot **Category**: Combat Maneuvers **Action Type**: Standard Action ## Mechanics\n- Attack a specific anatomical location or component at the canonical targeted strike modifier: - **Torso (Center Mass)**: `0` (Fortitude Save vs Winded `-2` actions) - **Legs**: `-1` (Might Save vs Hobbled `1/2` speed) - **Head / Arms**: `-2` (Head: Reason Save vs Stunned/KO; Arms: Reflex Save vs Disarmed/Crippled) - **Optics / Sensors / Weak Points (Eyes, Throat, weak joints)**: `-3` (Blind / Sensor Jam on `>= 1/3` Health major wound)\n- **Trauma Thresholds**: `>= 1/3` Max Health disables a limb; `>= 2/3` Max Health destroys it (`+50%` threshold on Synthetics). Active Force Field `>= 1 MP` blocks Called Shot riders (`LAW-51`)."
   },
   {
     "id": "maneuver-charge",
@@ -89,7 +89,7 @@ export const DEFAULT_MANEUVERS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Charge\n\n**Category**: Combat Maneuvers  \n**Action Type**: Full Movement Action\n\n## Mechanics & Edge Bonus\n- **Requirement**: Must move at least 10 feet in a straight line toward an enemy.\n- **Stance Modifiers**: **-2 Defense** and **-2 Attack** during the charge.\n- **Damage Escalation**: On a successful strike, add **+1d to Attack Damage** and **-1 to strike per stage of speed** (walk, jog, run, sprint).\n- **Impact Damage**: Deals an additional **+1 Point of Impact Damage per 10 ft of Speed** (up to a maximum of **+100% increase** in the attack's damage)."
+    "body": "# Charge **Category**: Combat Maneuvers **Action Type**: Full Movement Action ## Mechanics & Edge Bonus\n- **Requirement**: Must move at least 10 feet in a straight line toward an enemy.\n- **Stance Modifiers**: **-2 Defense** and **-2 Attack** during the charge.\n- **Damage Escalation**: On a successful strike, add **+1d to Attack Damage** and **-1 to strike per stage of speed** (walk, jog, run, sprint).\n- **Impact Damage**: Deals an additional **+1 Point of Impact Damage per 10 ft of Speed** (up to a maximum of **+100% increase** in the attack's damage)."
   },
   {
     "id": "maneuver-close-in",
@@ -102,7 +102,7 @@ export const DEFAULT_MANEUVERS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Close In\n\n**Category**: Combat Maneuvers  \n**Action Type**: Movement Action\n\n## Mechanics & Edge Bonus\n- **Guarded Approach**: Defensive advancement toward an opponent at base speed.\n- **No Penalties**: **NO Modifiers** applied and **not counted as an Advancing Target** (does not provoke the Advancing Target extra attack)."
+    "body": "# Close In **Category**: Combat Maneuvers **Action Type**: Movement Action ## Mechanics & Edge Bonus\n- **Guarded Approach**: Defensive advancement toward an opponent at base speed.\n- **No Penalties**: **NO Modifiers** applied and **not counted as an Advancing Target** (does not provoke the Advancing Target extra attack)."
   },
   {
     "id": "maneuver-evasive-movement",
@@ -115,7 +115,7 @@ export const DEFAULT_MANEUVERS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Evasive Movement\n\n**Category**: Combat Maneuvers  \n**Action Type**: Movement Action\n\n## Mechanics & Edge Bonus\n- Fully defensive posture while moving rapidly.\n- **Defense Bonus**: Gain **+1 Defense base**, plus an additional **+1 Defense per 10 ft of Movement Speed** used during the turn."
+    "body": "# Evasive Movement **Category**: Combat Maneuvers **Action Type**: Movement Action ## Mechanics & Edge Bonus\n- Fully defensive posture while moving rapidly.\n- **Defense Bonus**: Gain **+1 Defense base**, plus an additional **+1 Defense per 10 ft of Movement Speed** used during the turn."
   },
   {
     "id": "maneuver-feint",
@@ -128,7 +128,7 @@ export const DEFAULT_MANEUVERS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Feint\n\n**Category**: Combat Maneuvers  \n**Action Type**: Standard Action\n\n## Mechanics & Edge Bonus\n- **Check**: Attacker makes an opposed **Bluff check vs. Insight**.\n- **Success**: Leads the target into a **False Defense**, forcing an opening for a **Sneak Attack at -5 Strike** with the target having **NO Defense**."
+    "body": "# Feint **Category**: Combat Maneuvers **Action Type**: Standard Action ## Mechanics & Edge Bonus\n- **Check**: Attacker makes an opposed **Bluff check vs. Insight**.\n- **Success**: Leads the target into a **False Defense**, forcing an opening for a **Sneak Attack at -5 Strike** with the target having **NO Defense**."
   },
   {
     "id": "maneuver-flanking",
@@ -141,7 +141,7 @@ export const DEFAULT_MANEUVERS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Flanking\n\n**Category**: Combat Maneuvers  \n**Action Type**: Tactical Positioning\n\n## Mechanics & Edge Bonus\nAdvantage gained when an attacker has allies positioned on multiple sides of the target. This positioning creates an opportunity to exploit openings in the target's defenses, granting a **+2 bonus to hit**."
+    "body": "# Flanking **Category**: Combat Maneuvers **Action Type**: Tactical Positioning ## Mechanics & Edge Bonus\nAdvantage gained when an attacker has allies positioned on multiple sides of the target. This positioning creates an opportunity to exploit openings in the target's defenses, granting a **+2 bonus to hit**."
   },
   {
     "id": "maneuver-full-auto",
@@ -154,7 +154,7 @@ export const DEFAULT_MANEUVERS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Full Auto (Long)\n\n**Category**: Combat Maneuvers  \n**Action Type**: Full Action\n\n## Mechanics\n- **Ammunition**: 10+ rounds.\n- **Recoil**: **-1 Recoil Penalty** per 10 rounds fired.\n- **Range Penalties**: All Range Penalties are **Doubled**.\n- **Iterative Hits**: For every point the Attack Roll exceeds the Defense DC, an **additional bullet hits** (up to total rounds fired).\n- **Damage**: Initial hit deals normal weapon damage; each extra hit deals **+1d Damage** (only if initial hit penetrated armor DR)."
+    "body": "# Full Auto (Long) **Category**: Combat Maneuvers **Action Type**: Full Action ## Mechanics\n- **Ammunition**: 10+ rounds.\n- **Recoil**: **-1 Recoil Penalty** per 10 rounds fired.\n- **Range Penalties**: All Range Penalties are **Doubled**.\n- **Iterative Hits**: For every point the Attack Roll exceeds the Defense CR, an **additional bullet hits** (up to total rounds fired).\n- **Damage**: Initial hit deals normal weapon damage; each extra hit deals **+1d Damage** (only if initial hit penetrated armor DR)."
   },
   {
     "id": "maneuver-subtle",
@@ -167,7 +167,7 @@ export const DEFAULT_MANEUVERS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Subtle\n\n**Category**: Combat Maneuvers  \n**Action Type**: Movement / Stance Condition\n\n## Mechanics & Edge Bonus\n- Moving quietly to avoid attention and conceal presence.\n- **Prerequisite Condition**: Required for the availability and execution of stealth-based Skill Actions and unnoticed ambushes."
+    "body": "# Subtle **Category**: Combat Maneuvers **Action Type**: Movement / Stance Condition ## Mechanics & Edge Bonus\n- Moving quietly to avoid attention and conceal presence.\n- **Prerequisite Condition**: Required for the availability and execution of stealth-based Skill Actions and unnoticed ambushes."
   },
   {
     "id": "maneuver-surprise-sneak-attack",
@@ -180,7 +180,7 @@ export const DEFAULT_MANEUVERS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Surprise / Sneak Attack\n\n**Category**: Combat Maneuvers  \n**Action Type**: Ambush / Tactical Strike\n\n## Mechanics & Edge Bonus\n- **Context**: The 'Getting the drop on em'' strike (backstab, sniper shot, ambush, concealed pistol, sudden betrayal). The attack went completely unnoticed until impact.\n- **Target Defense**: Target is completely unaware and **has NO Defense** (cannot make any Defense check to evade or reduce damage).\n- **Attack Modifier**: Made at **-5 to hit**.\n- **Damage**: Damage is rolled at **Advantage** in addition to any precision or sneak attack training bonuses.\n- **Danger Sense**: Characters with the Danger Sense Feature gain an Advantageous check to become aware of an impending attack regardless of the source."
+    "body": "# Surprise / Sneak Attack **Category**: Combat Maneuvers **Action Type**: Ambush / Tactical Strike ## Mechanics & Edge Bonus\n- **Context**: The 'Getting the drop on em'' strike (backstab, sniper shot, ambush, concealed pistol, sudden betrayal). The attack went completely unnoticed until impact.\n- **Target Defense**: Target is completely unaware and **has NO Defense** (cannot make any Defense check to evade or reduce damage).\n- **Attack Modifier**: Made at **-5 to hit**.\n- **Damage**: Damage is rolled at **Advantage** in addition to any precision or sneak attack training bonuses.\n- **Danger Sense**: Characters with the Danger Sense Feature gain an Advantageous check to become aware of an impending attack regardless of the source."
   },
   {
     "id": "maneuver-withdraw",
@@ -193,6 +193,6 @@ export const DEFAULT_MANEUVERS = [
       "bp": 0
     },
     "modifiers": [],
-    "body": "# Withdraw\n\n**Category**: Combat Maneuvers  \n**Action Type**: Movement Action\n\n## Mechanics & Edge Bonus\n- **Defensive Pullback**: Controlled tactical retreat at base speed.\n- **No Penalties**: **NO Modifiers** applied and **not counted as a Retreating Target** (does not provoke the Retreating Target extra attack)."
+    "body": "# Withdraw **Category**: Combat Maneuvers **Action Type**: Movement Action ## Mechanics & Edge Bonus\n- **Defensive Pullback**: Controlled tactical retreat at base speed.\n- **No Penalties**: **NO Modifiers** applied and **not counted as a Retreating Target** (does not provoke the Retreating Target extra attack)."
   }
 ];

@@ -15,7 +15,7 @@ export const HIT_LOCATIONS = [
     saveType: 'Reason',
     savingThrow: 'Reason Save vs Damage (fail by 10+ Unconscious)',
     traumaEffect: 'KO / Stunned: Reason save or Stunned 1 round/pt under CR; fail by 10+ = Unconscious',
-    desc: 'Cranium & Face (-2 Called Shot; Specific Sensory Organs/Optics -5)'
+    desc: 'Cranium & Face (-2 Called Shot; Optics / Sensors / Weak Points -3)'
   },
   {
     id: 'torso',
@@ -24,11 +24,11 @@ export const HIT_LOCATIONS = [
     d10: [2, 3, 4],
     d6: [2, 3, 4],
     multiplier: 1.0,
-    penalty: -1,
+    penalty: 0,
     saveType: 'Fortitude',
     savingThrow: 'Fortitude Save vs Damage (fail by 10+ Incapacitated)',
     traumaEffect: 'Winded: Fortitude save or -2 actions for 1 round/pt under CR; fail by 10+ = Gasping / Incapacitated',
-    desc: 'Center of Mass & Vital Organs (-1 Called Shot)'
+    desc: 'Center of Mass & Vital Organs (0 Called Shot)'
   },
   {
     id: 'right_arm',
@@ -63,11 +63,11 @@ export const HIT_LOCATIONS = [
     d10: [7, 8],
     d6: [],
     multiplier: 1.0,
-    penalty: -2,
+    penalty: -1,
     saveType: 'Might',
     savingThrow: 'Might Save vs Damage (fail by 10+ Crippled)',
     traumaEffect: 'Hobbled: Might save or half speed for 1 round/pt under CR; fail by 10+ = Leg Crippled',
-    desc: 'Locomotion / Stance Anchor (-2 Called Shot)'
+    desc: 'Locomotion / Stance Anchor (-1 Called Shot)'
   },
   {
     id: 'left_leg',
@@ -76,10 +76,10 @@ export const HIT_LOCATIONS = [
     d10: [9, 10],
     d6: [],
     multiplier: 1.0,
-    penalty: -2,
+    penalty: -1,
     saveType: 'Might',
     savingThrow: 'Might Save vs Damage (fail by 10+ Crippled)',
     traumaEffect: 'Hobbled: Might save or half speed for 1 round/pt under CR; fail by 10+ = Leg Crippled',
-    desc: 'Locomotion / Stance Anchor (-2 Called Shot)'
+    desc: 'Locomotion / Stance Anchor (-1 Called Shot)'
   }
 ];

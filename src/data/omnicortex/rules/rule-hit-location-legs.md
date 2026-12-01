@@ -1,20 +1,13 @@
 ---
 id: rule-hit-location-legs
-name: 'Hit Location: Legs (-2 to -5)'
+name: 'Hit Location: Legs (-1 Called Shot)'
 category: rules
-description: 'Legs: Called Shot -2. Thigh: -3. Shin: -3. Foot: -4. Digits: -5.'
+description: 'Legs: Called Shot -1. Hobbled -> Might Save vs Damage done.'
 costs:
   cp: 0
   bp: 0
 modifiers: []
 ---
-# Hit Location: Legs (-2 to -5)
-
-**Category**: Core Combat Rules & Tables
-
-## Targeting Modifiers & Trauma
-- **Legs (Left and Right)**: Hits can reduce movement speed and cause the target to fall prone. **Called Shot -2**.
-- **Thigh**: **Called Shot -3**.
-- **Shin**: **Called Shot -3**.
-- **Foot**: **Called Shot -4**.
-- **Digits**: **Called Shot -5**.
+# Hit Location: Legs (-1 Called Shot) **Category**: Core Combat Rules & Tables ## Targeting Modifiers & Trauma
+- **Legs (Left and Right)**: Hits reduce movement speed or hobbled targets. **Called Shot -1**.
+- **Location Effect**: **Hobbled** — Might Save vs Net Damage dealt (fail = 1/2 movement speed; fail by 10+ = Leg Crippled / Non-Functional).

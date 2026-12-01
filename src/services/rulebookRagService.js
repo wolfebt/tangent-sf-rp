@@ -19,7 +19,7 @@ export const RULEBOOK_CORPUS = [
 - **Roll Formula:** 2d10 + Skill Rank + Attribute Modifier + Situational Modifiers vs. Target Defense / CR. Advantage or Disadvantage adds +1d10 keeping the highest or lowest 2 dice (3d10kh2 / 3d10kl2), cancelling 1-for-1.
 - **Opposed Rolls:** Attacker's Check vs. Defender's Defense Check (2d10 + Agility + Defense Skill). Attacker wins on higher roll. DEFENDER WINS ALL TIES.
 - **Unopposed Baseline:** Standard static difficulty baseline is CR 15 (Average difficulty for a typical medium target at short range, modified for target's Size, Range, and Movement).
-- **Critical Triumph (Natural Double 10s / Expanded Threat 19, 18):** Adds +10 to the rolled dice value (e.g. 20 -> 30, 19 -> 29), doubles base weapon damage dice (2x), bypasses Vitality to strike Health directly, and triggers a Critical Effect (+1 Karma on natural Double 10s).
+- **Critical Triumph (Natural Double 10s / Expanded Threat 19, 18):** Adds +10 to the rolled dice value (e.g. 20 -> 30, 19 -> 29), doubles base weapon damage dice (2x), triggers a Critical Effect (+1 Karma on natural Double 10s), and routes according to lethality (lethal strikes & lethal crits hit Health directly; non-lethal stun/subdual crits hit Vitality first per LAW-06/LAW-10).
 - **Critical Fumble (Natural Double 1s / Expanded Fumble 3, 4):** Replaces the rolled dice total with a flat -10 (Base Score - 10) and triggers a situational complication.
 - **Margin of Success (MoS):** Exceeding the Target Defense by significant margins (+5 Superior, +10 Masterful) triggers amplified effects (e.g. automatic weapon hit accumulation, called shot direct penetration).`
   },
@@ -30,13 +30,13 @@ export const RULEBOOK_CORPUS = [
     source: 'docs/game_rules/operator/1.00 INTRODUCTION.md & 3.00 COMBAT.md',
     page: 83,
     keywords: ['vitality', 'health', 'structure', 'synthetic', 'damage', 'lethal', 'non-lethal', 'nonlethal', 'fatigue', 'stamina', 'toughness', 'cuts', 'burns'],
-    summary: 'Base 30 Vitality (VP) absorbs non-lethal fatigue; Base 30 Health (HP) tracks lethal trauma; Synthetics use a unified 60 SP Structure Pool. Stamina provides Toughness DR, not flat VP/HP.',
-    content: `Tangent SF RP strictly differentiates non-lethal wear from lethal trauma:
-- **🔵 Vitality Pool (Base 30 VP):** Physical resilience, luck, and stamina. Absorbs standard physical/energy combat damage, non-lethal damage, fatigue, and sensory shock FIRST before spilling excess into Health. Stamina does NOT add a flat bonus to base Vitality or Health; pools are increased solely through Size tier, traits, features, or CP purchases (1 CP = +5 pts, no Stamina cap).
-- **🔴 Health Pool (Base 30 HP):** Structural biological integrity and life force. Damage here is lethal trauma (overflow beyond 0 VP, plus Bleed and Overchannel Burn which bypass Vitality, Armor DR, and Stamina directly to Health). Recovers slowly. Reducing Health to 0 enters the Mortality State.
-- **🤖 Structure Pool (Synthetics & Mecha, Base 60 SP for Medium):** Synthetics, androids, vehicles, and mecha possess a unified Structure Pool (replacing Vitality and Health; 1 CP = +5 SP). Synthetics are completely IMMUNE to non-lethal damage, biological toxins, vacuum, and suffocation. Synthetic limbs possess 50% more durability/damage threshold before being Disabled or Destroyed.
-- **🛡️ Cross-Domain Armor Stacking & Toughness (Stamina):** Cross-domain armor layers (Biological, Cybernetic, Metaphysical, Wearable) stack via Diminishing Returns: use the highest single DR as base + ceil(Layer DR / 5) (+1 DR per stage of 5 DR) for each additional cross-domain layer (same-domain wearables apply highest single item). Incoming damage is reduced by Effective Stacked Armor DR + Target Stamina/Toughness (STA) natural Damage Reduction down to a minimum of 0 before penetrating into Vitality or Structure.
-- **⚡ Damage Types:** Kinetic (Blunt, Slashing, Piercing; Force ignores 1/2 DR), Energy (Fire, Cold, Sonic, Voltic, Corrosive, Disruptor), Radiation (Ra-D), and Mental (ignores physical armor).`
+    summary: 'Base 30 Vitality absorbs non-lethal wear; Base 30 Health absorbs lethal trauma (LAW-06/LAW-10); Synthetics use 60 SP. LAW-53 6-Layer Mitigation Stack.',
+    content: `Tangent SF RP strictly differentiates non-lethal wear from lethal trauma (no HP):
+- **🔵 Vitality Pool (Base 30 Vitality):** Physical poise, luck, and non-lethal buffer. Absorbs non-lethal stun/subdual attacks (including non-lethal crits), fatigue, toxins, Overchannel Burn (LAW-54), and 50% of Concussive damage (LAW-18, odd single point to Vitality first) before overflowing into Health at 0 Vitality. Stamina does NOT scale pool maximums; pools increase via Size, Traits, Features, or CP (1 CP = +5 pts).
+- **🔴 Health Pool (Base 30 Health):** Physical trauma and lethal life force. Lethal weapon strikes, Bleed, and lethal Critical Hits bypass Vitality and strike Health directly (LAW-06 / LAW-10). Reaching 0 Health triggers the Mortality State.
+- **🤖 Structure Pool (Synthetics & Mecha, Base 60 SP for Medium):** Synthetics, androids, vehicles, and mecha possess a unified Structure Pool (replacing Vitality and Health; 1 CP = +5 SP; up to 320 SP for FBC). Synthetics are IMMUNE to non-lethal damage, biological toxins, vacuum, and suffocation. Synthetic limbs possess 50% more durability threshold before being Disabled or Destroyed. Biological Mounts keep Vitality/Health (LAW-57).
+- **🛡️ LAW-53 6-Layer Mitigation Stack (Floor 0 Damage):** Incoming damage resolves sequentially through: (1) Aura -> (2) Fields (max 1 Tech + 1 Meta Field stacked via Diminishing Returns; MP = 5 * Field DR * Scale) -> (3) Barrier -> (4) Armor Layers (Cross-Domain Diminishing Returns = Highest Layer DR + sum(ceil(Other Layer DR / 5)) across Bio/Cyber/Meta/Wearable minus Penetration) -> (5) Corpus -> (6) Stamina Toughness (actual STA score only, 0 floor).
+- **⚡ Damage Types:** Kinetic (Blunt, Slashing, Piercing; Force ignores 1/2 DR), Energy (Fire, Cold, Sonic, Voltic, Corrosive, Disruptor), Radiation (Ra-D), and Mental/Planar (ignores physical armor).`
   },
   {
     id: 'massive_damage_death_clock',
@@ -62,18 +62,18 @@ export const RULEBOOK_CORPUS = [
     source: 'docs/game_rules/operator/3.00 COMBAT.md',
     page: 41,
     keywords: ['action', 'economy', 'turn', 'round', 'skill tier', 'standard', 'movement', 'reaction', 'active defense', 'focus'],
-    summary: 'Turn actions are unlocked by Skill Tier (Rank 0: Full Round, 1–5: 1 action, 6–10: 2nd at -5, 11–15: 3rd at -10...). Active Defense has cumulative -5 subsequent penalties.',
-    content: `Combat capability and action budget are determined by Skill Tier (NO Action Points / AP):
-- **Skill Tier Actions:**
-  - **Rank 0 (Untrained):** Full Round Action required for a single check.
-  - **Rank 1–5 (Novice / Studied):** 1st action at base score (+2 Focus Bonus).
-  - **Rank 6–10 (Professional / Trained):** 2nd action at base score -5 (+3 Focus Bonus).
-  - **Rank 11–15 (Expert):** 3rd action at base score -10 (+4 Focus Bonus).
-  - **Rank 16–20 (Master):** 4th action at base score -15 (+5 Focus Bonus).
-  - **Rank 21–25 (Grand Master):** 5th action at base score -20 (+6 Focus Bonus).
-  - **Rank 26–30 (Pinnacle):** 6th action at base score -25 (+7 Focus Bonus).
-- **Active Defense Reactions:** An operator may make as many Active Defense checks as allowed by their Defense Skill Rank, with a cumulative -5 penalty after the first reaction.
-- **Standard Actions:** Attack, Active Defense, Aiming (+2 Strike per round, up to 1/2 Skill Rank), Called Shot (-2 Head/Arms, -1 Legs, -3 Optics), Feint (Bluff vs Insight).
+    summary: 'LAW-45 7-Action Successive Line (Action 1 +0 & Action 2 -5 at Rank 0+; 3rd-7th unlock at 10+/15+/20+/25+/30), Blitz Attack (LAW-47), and off-line Reactive Strikes (+0, LAW-48).',
+    content: `Combat capability and action budget follow the LAW-45 7-Action Successive Line (NO Action Points / AP):
+- **LAW-45 7-Action Successive Line:**
+  - **Rank 0+ (Untrained Baseline):** Action 1 (+0) and ungated Action 2 (-5) (-2 unskilled combat penalty; +0 Focus).
+  - **Rank 1–5 (Novice / Studied):** Action 1 (+0) & Action 2 (-5) (+2 Focus Bonus).
+  - **Rank 6–10 (Professional / Trained):** Action 3 (-10) unlocks at Effective Rank 10+ (+3 Focus Bonus).
+  - **Rank 11–15 (Expert):** Action 4 (-15) unlocks at Effective Rank 15+ (+4 Focus Bonus).
+  - **Rank 16–20 (Master):** Action 5 (-20) unlocks at Effective Rank 20+ (+5 Focus Bonus).
+  - **Rank 21–25 (Grand Master):** Action 6 (-25) unlocks at Effective Rank 25+ (+6 Focus Bonus).
+  - **Rank 26–30 (Pinnacle):** Action 7 Max (-30) unlocks at Effective Rank 30 (+7 Focus Bonus).
+- **Blitz Attack (LAW-47) & Reactive Strikes (LAW-48):** Blitz Attack grants 1 unpenalized, unindexed 1x Move action on an advance; Reactive Strikes and Active Defense operate off-line at +0 base score (1/round or 1 + AGI).
+- **Standard Actions:** Attack, Active Defense, Aiming (+2 Strike per round, up to 1/2 Skill Rank), Called Shot (Torso 0, Legs -1, Head/Arms -2, Optics/Sensors/Weak Points -3), Feint (Bluff vs Insight).
 - **Movement Actions:** Evasive Movement (+1 base Defense, +1 per 10ft speed used), Subtle movement (stealth), Bracing (negates heavy recoil, advantage vs trip/shove).`
   },
   {
@@ -108,36 +108,34 @@ export const RULEBOOK_CORPUS = [
     source: 'docs/game_rules/operator/4.00 METAPHYSICS.md',
     page: 1,
     keywords: ['essence', 'burn', 'strain', 'surge', 'triad', 'attune', 'discipline', 'invocation', 'metaphysics', 'potency'],
-    summary: 'The Triad governs casting: Attune (Accuracy), Discipline (Domain), Invocation (Form). Overspending causes Strain and direct damage.',
-    content: `The Metaphysics framework operates on the Triad system:
+    summary: 'The Triad governs casting (0 KP per LAW-20): Attune, Discipline, Invocation. Universal 1d8 scaling (LAW-52); Overchannel Burn hits Vitality first (LAW-54).',
+    content: `The Metaphysics framework operates on the Triad system (0 Karma Points per LAW-20):
 - **The Triad:**
-  - **Attune (Accuracy/Channeling):** Governing attribute/skill for channeling metaphysical energy.
+  - **Attune (Accuracy/Channeling):** Governing attribute/skill for channeling metaphysical energy (CR 5-10 = 0, CR 15 = 1, +1 per +5 CR).
   - **Discipline (Domain):** The 6 metaphysical disciplines: Dimension, Energy, Entropy, Illusion, Matter, and Mental.
-  - **Invocation (Expression):** The specific geometric form, ray, blast, aura, construct, or weave manifested.
-- **Free Casting vs. Codified Invocations:** Free casting calculates Potency from ML and Discipline rank; codified invocations provide stable, reliable parameters.
-- **Essence Pool, Surge & Strain:**
-  - Essence points fuel invocations.
-  - Channeling past safe limits incurs Strain penalties to physical and mental checks.
-  - Severe essence overburn inflicts unmitigated direct trauma to Health and Vitality.
-- **Metafocus Level (ML):** Scales from ML 0 (Null/Mundane) to ML 5 (Cosmic / Deific Ascendant).`
+  - **Invocation (Expression) & Universal 1d8 Scaling (LAW-52):** All invocations scale uniformly on 1d8 base + 1d8/Stage (1-4) + 1d8/Invocation Rank (d6 Small AoE, d4 Large AoE).
+- **Essence Pool, Surge & Overchannel Burn (LAW-54):**
+  - Essence Pool = Sum of all 6 Core Attributes + Permanent Attune Rank (min 1 when Awakened).
+  - Channeling past 0 Essence incurs **Overchannel Burn**: 2 unmitigated Vitality damage per 1 Essence overdrawn (bypasses Armor DR/Stamina; depletes Vitality first and overflows to Health at 0 Vitality) + Fortitude Save CR 10 + Overchanneled.
+  - Failing a casting check deals Internalized Strain (1 Non-Lethal damage per 5 pts under CR).
+- **Metafocus Level (ML):** Scales from ML 0 (Null/Mundane) to ML 5 (Cosmic / Deific Ascendant; ML 6 NPC only).`
   },
   {
     id: 'karma_system',
     topic: 'Karma System, Heroic Luck & Karmic Debt',
     category: 'Karma & Fate',
-    source: 'docs/game_rules/operator/1.00 INTRODUCTION.md & 1.09 HINDRANCES.md',
+    source: 'docs/game_rules/operator/1.01.Karma.md & 00.02 LAW-20',
     page: 58,
-    keywords: ['karma', 'fate', 'luck', 'reroll', 'i got this', 'not what i meant', 'shake it off', 'second wind', 'so mote it be', 'by will alone', 'triumph', 'debt', 'hindrance'],
-    summary: 'Operators start with Base 3 Karma points, refreshing per session (not rest). 6 canonical spending actions (1 KP each). Karmic Debt caps at Charisma + 1.',
-    content: `Karma represents the flow of destiny and heroic luck in Tangent SF RP:
+    keywords: ['karma', 'fate', 'luck', 'reroll', 'i got this', 'not what i meant', 'shake it off', 'second wind', 'by will alone', 'triumph', 'debt', 'hindrance', 'law-20'],
+    summary: 'Operators start with Base 3 Karma points, refreshing per session (not rest). 5 canonical spending actions (1 KP each; 0 KP on Metaphysics per LAW-20). Karmic Debt caps at Charisma + 1.',
+    content: `Karma represents the flow of destiny and heroic luck in Tangent SF RP (Metaphysics NEVER costs Karma Points per LAW-20):
 - **Pool Size:** Base 3 Karma points for all operators. Refreshes at the start of each game session (does NOT recover via short or long rest).
-- **The 6 Canonical Karma Spending Actions (1 KP each):**
+- **The 5 Canonical Karma Spending Actions (1 KP each):**
   1. *"I Got This" (Advantage):* Declare before rolling to gain Advantage on any single roll (attacks, saves, skills, or damage).
   2. *"Not What I Meant" (Reroll):* Declare immediately after a roll to discard and reroll an ability or non-combat skill check (must accept 2nd roll).
   3. *"Shake it Off" (Condition Mitigation):* Declare anytime afflicted to reduce a condition's severity by 1 stage (e.g., Major to Minor for Poisoned, Stunned, Blinded).
   4. *"Second Wind" (Rapid Focus):* 1 full minute of focus replaces a Light Rest, refreshing daily limited-use abilities, special attacks, and traits.
-  5. *"So Mote it Be" (Metaphysical Potency):* Declare simultaneously with a metaphysical skill or feature to boost potency (range, duration, magnitude) or activate a discipline Karma Feature.
-  6. *"By Will Alone" (Narrative Agency):* Declare with Architect approval to push limits, attempt an impossible action, or emulate a feature for a scene.
+  5. *"By Will Alone" (Narrative Agency):* Declare with Architect approval to push limits, attempt an impossible action, or emulate a feature for a scene.
 - **Critical Triumph Replenishment:** Rolling a natural Critical Triumph (Double 10s) awards +1 Karma (up to maximum pool).
 - **Karmic Debt:** In desperate moments, an operator can spend into negative Karma up to Charisma score + 1, triggering Architect-imposed complications.`
   },
@@ -172,11 +170,11 @@ export const RULEBOOK_CORPUS = [
     source: 'docs/game_rules/operator/1.07 SKILLS.md',
     page: 1,
     keywords: ['skills', 'specialization', 'specializations', 'rank', 'creation cap', '150 cp', '60 sp', 'background', 'grand master', 'pinnacle'],
-    summary: 'Base Skill Ranks span 0–20 (Creation Cap Rank 11) at 1 SP/CP per rank; Specializations (Rank 1–10, prereq Base 6+) add directly to Base Skill to unlock Ranks 21–30.',
+    summary: 'Base Skill Ranks span 0–20 (Creation Cap Rank 11) at 1 SP/CP per rank; Specializations (Rank 1–10, prereq Base 6+) add directly to Base Skill to unlock Ranks 21–30. LAW-04 grants 60 SP + 6 Free Background Traits + -1 CP Recommended Features.',
     content: `Canonical Skill & Specialization Architecture (150-CP Character Economy):
 - **Base Skill Ranks (0–20):** Purchased 1-for-1 at 1 SP or 1 CP per rank. Character creation cap is Rank 11 (Stage 3: Expert); natural Base Skill ceiling is Rank 20 (Stage 4: Master).
 - **Specializations (Rank 1–10 Sub-Skills):** Require Base Skill Rank 6+ (Professional) and cost 1 SP/CP per rank. Specializations do NOT grant a flat +2 bonus; instead, 1 viable Specialization adds its Rank (1–10) directly to the Base Skill Rank, unlocking Stage 5: Grand Master (21–25) and Stage 6: Pinnacle (26–30).
-- **60 Free Background SP:** Operators receive 20 Faction SP + 20 Origin SP + 20 Occupation SP = 60 Free Skill Points at 0 CP cost during creation.`
+- **60 Free Background SP & 6 Free Background Traits (LAW-04):** Operators receive 20 Faction SP + 20 Origin SP + 20 Occupation SP = 60 Free Skill Points, plus 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation) and -1 CP discount on all Recommended Features at 0 CP cost during creation.`
   },
   {
     id: 'starship_bridge',

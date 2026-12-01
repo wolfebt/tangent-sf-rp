@@ -4,7 +4,7 @@ name: "Attune"
 type: meta
 subtype: "general"
 category: skills
-governing_attribute: "Wisdom"
+governing_attribute: "Wisdom (LAW-44 Meta Perception: pure WIS + Attune, 0 INT)"
 description: "Channeling energy, sensing psionic/magical fields, and metaphysical resonance. Unlocked when character possesses any Awakened feature."
 specialties:
   - "Conduit Channeling: Opening your physical body and neural pathways to flow raw meta-energy without self-damage."

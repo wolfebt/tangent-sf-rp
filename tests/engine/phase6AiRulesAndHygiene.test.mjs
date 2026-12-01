@@ -181,11 +181,12 @@ test('CanonicalCombatMath & Cross-Engine Combat Parity', async () => {
   });
   assert.equal(sizeDiff.netAttackMod, 2, 'Large target is +2 easier to hit than Medium');
 
-  // routePoolDamage Vitality-first then Health overflow
+  // routePoolDamage Non-Lethal (Vitality-first then Health overflow) vs Lethal (direct Health)
   const poolRes = routePoolDamage({
     netDamage: 40,
     isSynthetic: false,
     isCritical: false,
+    isLethal: false,
     currentVitality: 30,
     currentHealth: 30,
     staminaScore: 4
@@ -194,6 +195,19 @@ test('CanonicalCombatMath & Cross-Engine Combat Parity', async () => {
   assert.equal(poolRes.healthDamage, 10);
   assert.equal(poolRes.remainingVitality, 0);
   assert.equal(poolRes.remainingHealth, 20);
+
+  const lethalPoolRes = routePoolDamage({
+    netDamage: 12,
+    isSynthetic: false,
+    isCritical: false,
+    currentVitality: 30,
+    currentHealth: 30,
+    staminaScore: 4
+  });
+  assert.equal(lethalPoolRes.vitalityDamage, 0);
+  assert.equal(lethalPoolRes.healthDamage, 12);
+  assert.equal(lethalPoolRes.remainingVitality, 30);
+  assert.equal(lethalPoolRes.remainingHealth, 18);
 });
 
 test('AI Pipeline Convergence: SSE tool parsing, AIME bare context, SuperPrompt v6, MapWalling inlineData, Cronicle model', async () => {

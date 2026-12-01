@@ -4,8 +4,8 @@
     "title": "2d10 Dual Resolution Standard",
     "domain": "resolution & dice",
     "citation": "`docs/game_rules/operator/3.00 COMBAT.md § Core Mechanics`; `src/data/omnicortex/rules/rule-attack-formula.md`",
-    "formula": "\\text{Check Total} = 2d10 + \\text{Attribute Modifier} + \\text{Skill Rank} + \\text{Situational Modifiers}",
-    "text": "[RULE-RES-01] 2d10 Dual Resolution Standard\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Core Mechanics`; `src/data/omnicortex/rules/rule-attack-formula.md`\n- **Domain:** Resolution & Dice\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Core Mechanics`; `src/data/omnicortex/rules/rule-attack-formula.md`\n- **Summary:** All standard checks and combat actions use a two-ten-sided-dice ($2d10$) curve rather than a flat linear $d20$.\n- **Formula:**\n  $$\\text{Check Total} = 2d10 + \\text{Attribute Modifier} + \\text{Skill Rank} + \\text{Situational Modifiers}$$\n- **Opposed Roll Resolution:**\n  - Attacker's Check vs. Defender's Defense Check ($\\text{Agility} + \\text{Defense Skill} + \\text{Modifiers}$).\n  - Attacker strictly exceeds Defender: **Success / Hit**.\n  - Defender strictly exceeds Attacker: **Attacker Misses / Unsuccessful**.\n  - **DEFENDER WINS ALL TIES.**\n- **Unopposed Roll Resolution:**\n  - Target unaware, immobilized, or environme",
+    "formula": "Check Total = 2d10 + Attribute Modifier + Skill Rank + Situational Modifiers",
+    "text": "[RULE-RES-01] 2d10 Dual Resolution Standard\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Core Mechanics`; `src/data/omnicortex/rules/rule-attack-formula.md`\n- **Domain:** Resolution & Dice\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Core Mechanics`; `src/data/omnicortex/rules/rule-attack-formula.md`\n- **Summary:** All standard checks and combat actions use a two-ten-sided-dice (2d10) curve rather than a flat linear d20.\n- **Formula:** Check Total = 2d10 + Attribute Modifier + Skill Rank + Situational Modifiers\n- **Opposed Roll Resolution:** - Attacker's Check vs. Defender's Defense Check (Agility + Defense Skill + Modifiers). - Attacker strictly exceeds Defender: **Success / Hit**. - Defender strictly exceeds Attacker: **Attacker Misses / Unsuccessful**. - **DEFENDER WINS ALL TIES.**\n- **Unopposed Roll Resolution:** - Target unaware, immobilized, or environme",
     "tags": [
       "rule-res-01",
       "2d10",
@@ -16,19 +16,17 @@
   },
   {
     "id": "rule-res-02",
-    "title": "Challenge Rating (CR) & Challenge Rating (CR) Ladder",
+    "title": "Challenge Rating (CR) Ladder & Difficulty Tiers",
     "domain": "resolution & dice",
     "citation": "`docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.02`; `4.00 METAPHYSICS.md § Checks`",
     "formula": "",
-    "text": "[RULE-RES-02] Challenge Rating (CR) & Challenge Rating (CR) Ladder\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.02`; `4.00 METAPHYSICS.md § Checks`\n- **Domain:** Resolution & Dice\n- **Citation:** `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.02`; `4.00 METAPHYSICS.md § Checks`\n- **Standard Difficulty Table:**\n  | Difficulty Tier | CR | Description & Environmental Context |\n  | :--- | :---: | :--- |\n  | **Very Easy** | 5 | Safe, quiet area; controlled laboratory; no pressure. |\n  | **Easy** | 10 | Casual, non-hostile conditions; simple maintenance. |\n  | **Average** | 15 | Active hostile environment; tactical combat; standard target. |\n  | **Difficult** | 20 | Severe chaos; high stress; crashing vehicle; bad weather. |\n  | **Very Difficult** | 25 | Extreme crisis; zero gravity storm; active suppressive fire. |\n  | **Heroic** | 30 | Masterwork threshold; near impossible physical feat. |\n  | **Legendary** | 35+ | Transcendent or",
+    "text": "[RULE-RES-02] Challenge Rating (CR) Ladder & Difficulty Tiers\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.02`; `4.00 METAPHYSICS.md § Checks`\n- **Domain:** Resolution & Dice\n- **Standard Difficulty Table:** - **Very Easy (CR 5):** Safe, quiet area; controlled laboratory; no pressure. - **Easy (CR 10):** Casual, non-hostile conditions; simple maintenance. - **Average (CR 15):** Active hostile environment; tactical combat; standard target. - **Difficult (CR 20):** Severe chaos; high stress; crashing vehicle; bad weather. - **Very Difficult (CR 25):** Extreme crisis; zero gravity storm; active suppressive fire. - **Heroic (CR 30):** Masterwork threshold; near impossible physical feat. - **Legendary (CR 35+):** Transcendent or cosmic feat.",
     "tags": [
       "rule-res-02",
       "challenge",
       "rating",
-      "(cr)",
+      "cr",
       "difficulty",
-      "class",
-      "(dc)",
       "ladder"
     ]
   },
@@ -38,7 +36,7 @@
     "domain": "resolution & dice",
     "citation": "`docs/game_rules/operator/3.00 COMBAT.md § Critical Hits`; `4.00 METAPHYSICS.md § Criticals`",
     "formula": "",
-    "text": "[RULE-RES-03] Critical Hits & Critical Fumbles\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Critical Hits`; `4.00 METAPHYSICS.md § Criticals`\n- **Domain:** Resolution & Dice\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Critical Hits`; `4.00 METAPHYSICS.md § Criticals`\n- **Natural Roll Outcomes:**\n  - **Critical Success (Natural 20 / Double 10s, or expanded threat range 19, 18...):**\n    - Adds $+10$ in addition to the rolled dice value (e.g., $20 \\to 30$, $19 \\to 29$, $18 \\to 28$).\n    - Doubles ($2\\times$) base weapon damage dice and bypasses Vitality to strike Health directly.\n    - Triggers roll on Hit Location / Critical Severity table and applies Weapon/Elemental Critical Effect.\n    - Metaphysics: Dramatic amplification of effect, zero strain.\n  - **Critical Fumble (Natural 2 / Double 1s, or expanded fumble range 3, 4...):**\n    - Replaces the rolled dice value with a flat $-10$ (subtracting $10$ from the character's base check/attack score regardless of whether rolled on $2, 3, 4...$).\n    - Triggers weapon jam, stumble, energy backfire, or loss of action.\n    - Metaphysics: Disastrous backfire; potential self-inflicted damage.",
+    "text": "[RULE-RES-03] Critical Hits & Critical Fumbles\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Critical Hits`; `4.00 METAPHYSICS.md § Criticals`\n- **Domain:** Resolution & Dice\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Critical Hits`; `4.00 METAPHYSICS.md § Criticals`\n- **Natural Roll Outcomes:** - **Critical Success (Natural 20 / Double 10s, or expanded threat range 19, 18...):** - Adds +10 in addition to the rolled dice value (e.g., 20 -> 30, 19 -> 29, 18 -> 28). - Doubles (2*) base weapon damage dice and bypasses Vitality to strike Health directly. - Triggers roll on Hit Location / Critical Severity table and applies Weapon/Elemental Critical Effect. - Metaphysics: Dramatic amplification of effect, zero strain. - **Critical Fumble (Natural 2 / Double 1s, or expanded fumble range 3, 4...):** - Replaces the rolled dice value with a flat -10 (subtracting 10 from the character's base check/attack score regardless of whether rolled on 2, 3, 4...). - Triggers weapon jam, stumble, energy backfire, or loss of action. - Metaphysics: Disastrous backfire; potential self-inflicted damage.",
     "tags": [
       "rule-res-03",
       "critical",
@@ -53,7 +51,7 @@
     "domain": "resolution & dice",
     "citation": "`docs/game_rules/operator/3.00 COMBAT.md § Advantage`; `src/data/omnicortex/rules/advantage-disadvantage.md`",
     "formula": "",
-    "text": "[RULE-RES-04] Advantage & Disadvantage Rolling\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Advantage`; `src/data/omnicortex/rules/advantage-disadvantage.md`\n- **Domain:** Resolution & Dice\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Advantage`; `src/data/omnicortex/rules/advantage-disadvantage.md`\n- **Mechanics:**\n  - **Advantage (`2d10` Checks):** Add $+1d10$ and keep the highest $2$ dice (`3d10kh2`). Damage Advantage rolls weapon damage dice twice and takes the higher total (e.g., Point-Blank ballistic shots, Sneak Attacks against unaware targets).\n  - **Disadvantage (`2d10` Checks):** Add $+1d10$ and keep the lowest $2$ dice (`3d10kl2`).\n  - **1-for-1 Cancellation:** Each source of Advantage cancels one source of Disadvantage before rolling.\n  - Syntax supported in BASTION Dice Dock: `/roll 3d10kh2+mod`, `/roll 3d10kl2+mod`.",
+    "text": "[RULE-RES-04] Advantage & Disadvantage Rolling\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Advantage`; `src/data/omnicortex/rules/advantage-disadvantage.md`\n- **Domain:** Resolution & Dice\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Advantage`; `src/data/omnicortex/rules/advantage-disadvantage.md`\n- **Mechanics:** - **Advantage (`2d10` Checks):** Add +1d10 and keep the highest 2 dice (`3d10kh2`). Damage Advantage rolls weapon damage dice twice and takes the higher total (e.g., Point-Blank ballistic shots, Sneak Attacks against unaware targets). - **Disadvantage (`2d10` Checks):** Add +1d10 and keep the lowest 2 dice (`3d10kl2`). - **1-for-1 Cancellation:** Each source of Advantage cancels one source of Disadvantage before rolling. - Syntax supported in BASTION Dice Dock: `/roll 3d10kh2+mod`, `/roll 3d10kl2+mod`.",
     "tags": [
       "rule-res-04",
       "advantage",
@@ -63,29 +61,27 @@
   },
   {
     "id": "rule-res-05",
-    "title": "Karma Points Economy & The 6 Canonical Spending Actions",
+    "title": "Karma Points Economy & The 5 Canonical Spending Actions (LAW-20)",
     "domain": "resolution & dice",
-    "citation": "`docs/game_rules/operator/2.04 KARMA POINTS & FATE MODIFICATION.md`; `src/data/omnicortex/compendium/2-04-karma-points-fate-modification.md`",
+    "citation": "`docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-20`; `docs/game_rules/operator/1.01.Karma.md`",
     "formula": "",
-    "text": "[RULE-RES-05] Karma Points Economy & The 6 Canonical Spending Actions\nCitation: `docs/game_rules/operator/2.04 KARMA POINTS & FATE MODIFICATION.md`; `src/data/omnicortex/compendium/2-04-karma-points-fate-modification.md`\n- **Domain:** Resolution & Dice\n- **Citation:** `docs/game_rules/operator/2.04 KARMA POINTS & FATE MODIFICATION.md`; `src/data/omnicortex/compendium/2-04-karma-points-fate-modification.md`\n- **Karma Pool Fundamentals:**\n  - **Starting Pool:** Characters possess **3 Karma Points (KP)** by default.\n  - **Session Reset:** Karma resets to maximum (default 3) at the start of each game session. **Karma is NOT recovered via short or long rest.**\n  - **Pool Expansion:** The *Karmic Blessing* feature increases the maximum Karma Pool by **+1 KP per rank**. Otherwise, Architect awards expand the pool at major milestones.\n  - **Heroic Gain:** The Architect may award 1 Karma Point immediately for exceptionally heroic, creative, or awesome actions.\n- **The 6 Canonical Spending Actions (1 KP each):**\n  | A",
+    "text": "[RULE-RES-05] Karma Points Economy & The 5 Canonical Spending Actions (LAW-20)\nCitation: `docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-20`; `docs/game_rules/operator/1.01.Karma.md`\n- **Domain:** Resolution & Dice\n- **Karma Pool Fundamentals:** - **Starting Pool:** Characters possess **3 Karma Points (KP)** by default. - **Session Reset:** Karma resets to maximum (default 3) at the start of each game session. **Karma is NOT recovered via short or long rest.** - **Pool Expansion:** The *Karmic Blessing* feature increases the maximum Karma Pool by **+1 KP per rank**. Otherwise, Architect awards expand the pool at major milestones. - **Metaphysics Rule (LAW-20):** Metaphysics invocations cost **0 Karma Points** (powered by Essence; Karma cannot boost Metaphysics).\n- **The 5 Canonical Spending Actions (1 KP each):** 1. **\"I Got This\":** Declare before rolling -> Advantage on any single roll (attacks, saves, skills, damage). 2. **\"Not What I Meant\":** Declare immediately after roll -> Discard and reroll ability or non-combat skill check (must accept 2nd result; combat attacks excluded). 3. **\"Shake it Off\":** Declare anytime suffering a temporary condition -> Reduce condition severity by 1 stage. 4. **\"Second Wind\":** 1 full minute of focus -> Replaces Light Rest; recharges daily limited-use abilities, traits, and special attacks. 5. **\"By Will Alone\":** Declare with Architect approval -> Push past limits or emulate a feature for a scene.",
     "tags": [
       "rule-res-05",
       "karma",
-      "points",
-      "economy",
-      "the",
-      "canonical",
-      "spending",
-      "actions"
+      "karma points",
+      "law-20",
+      "5 canonical spending actions",
+      "0 kp metaphysics"
     ]
   },
   {
     "id": "rule-attr-01",
-    "title": "The 6 Core Attributes",
+    "title": "The 6 Core Attributes & LAW-44 WIS Perception Track",
     "domain": "attributes",
     "citation": "`docs/game_rules/operator/1.01 CHARACTER CREATION.md § Ability Scores`",
     "formula": "",
-    "text": "[RULE-ATTR-01] The 6 Core Attributes\nCitation: `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Ability Scores`\n- **Domain:** Attributes\n- **Citation:** `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Ability Scores`\n- **Baseline & Cost:**\n  - Human baseline is $0$.\n  - Creation cost: $5\\text{ CP (Character Points)}$ per $+1$ score.\n  - Soft cap at character creation: $+4$ (before species/cybernetic adjustments).\n- **The Core Six:**\n  1. **Strength (STR):** Raw muscle force, melee damage, carrying capacity, heavy thrown weapons.\n  2. **Agility (AGI):** Precision, speed, ranged weapon accuracy, physical defense, reaction timing.\n  3. **Stamina (STA):** Physical endurance, toxin resistance, and **natural Damage Reduction (Toughness)**.\n  4. **Intellect (INT):** Pure deductive logic, engineering crafting, scientific acumen, arcane metaphysics.\n  5. **Wisdom (WIS):** Intuition, perception, situat",
+    "text": "[RULE-ATTR-01] The 6 Core Attributes & LAW-44 WIS Perception Track\nCitation: `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Ability Scores`; `00.02 LAW-44`\n- **Domain:** Attributes\n- **Baseline & Cost:** - Human baseline is 0. Creation cost: 5 CP (Character Points) per +1 score (-5 CP per -1 penalty). Soft cap at creation: +4.\n- **The Core Six:** 1. **Strength (STR):** Raw muscle force, melee damage, carrying capacity, heavy thrown weapons. 2. **Agility (AGI):** Precision, speed, ranged weapon accuracy, physical defense, reaction timing. 3. **Stamina (STA):** Physical endurance, toxin resistance, and **Layer 6 natural Toughness DR (0 floor)**. Never scales Vitality or Health pools. 4. **Intellect (INT):** Pure deductive logic, engineering crafting, scientific acumen, arcane metaphysics. 5. **Wisdom (WIS):** Intuition, **Perception Track (LAW-44)**, situational awareness, divine/nature metaphysics. 6. **Charisma (CHA):** Presence, leadership, persuasion, bardic/hereditary metaphysics.",
     "tags": [
       "rule-attr-01",
       "the",
@@ -99,7 +95,7 @@
     "domain": "attributes",
     "citation": "`docs/game_rules/operator/1.01 CHARACTER CREATION.md § Sub-Attributes`; `attributeUtils.js`",
     "formula": "",
-    "text": "[RULE-ATTR-02] Canonical Sub-Attribute Base Score Derivation\nCitation: `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Sub-Attributes`; `attributeUtils.js`\n- **Domain:** Attributes\n- **Citation:** `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Sub-Attributes`; `attributeUtils.js`\n- **Universal Derivation Equation:**\n  $$\\text{Sub-Attribute Base Score} = 2 + (\\text{Primary Attribute Score} \\times 2)$$\n- **Primary-to-Sub Attribute Pairs:**\n  | Primary Attribute | Derived Sub-Attribute | Canonical In-Game Function |\n  | :--- | :--- | :--- |\n  | **Strength (STR)** | **Might Check** | Heavy lifting, door breaching, resisting knockback, grapple checks. |\n  | **Agility (AGI)** | **Reflex Check** | Initiative order, dodging explosions, evading falling debris. |\n  | **Stamina (STA)** | **Fortitude Check** | Resisting poisons, surviving major wounds, consciousness checks. |\n  | **Intellect (INT)** | **Reason / Logic Check** | Decrypting signals",
+    "text": "[RULE-ATTR-02] Canonical Sub-Attribute Base Score Derivation\nCitation: `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Sub-Attributes`; `attributeUtils.js`\n- **Domain:** Attributes\n- **Citation:** `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Sub-Attributes`; `attributeUtils.js`\n- **Universal Derivation Equation:** Sub-Attribute Base Score = 2 + (Primary Attribute Score * 2)\n- **Primary-to-Sub Attribute Pairs:** | Primary Attribute | Derived Sub-Attribute | Canonical In-Game Function | | :--- | :--- | :--- | | **Strength (STR)** | **Might Check** | Heavy lifting, door breaching, resisting knockback, grapple checks. | | **Agility (AGI)** | **Reflex Check** | Initiative order, dodging explosions, evading falling debris. | | **Stamina (STA)** | **Fortitude Check** | Resisting poisons, surviving major wounds, consciousness checks. | | **Intellect (INT)** | **Reason / Logic Check** | Decrypting signals",
     "tags": [
       "rule-attr-02",
       "canonical",
@@ -111,11 +107,11 @@
   },
   {
     "id": "rule-vit-01",
-    "title": "Biological Vitals (Vitality & Health — 30 Base)",
+    "title": "Biological Vitals (Vitality & Health — 30 Base, LAW-06/LAW-10)",
     "domain": "vitals & integrity",
-    "citation": "`docs/game_rules/operator/1.01 CHARACTER CREATION.md § Vitals`; `src/engines/tangentConstants.js § VITALITY_HEALTH_STRUCTURE_RULES`",
+    "citation": "`docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-06, LAW-10`; `docs/game_rules/operator/1.01.VitalityHealthStructure.md`",
     "formula": "",
-    "text": "[RULE-VIT-01] Biological Vitals (Vitality & Health — 30 Base)\nCitation: `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Vitals`; `src/engines/tangentConstants.js § VITALITY_HEALTH_STRUCTURE_RULES`\n- **Domain:** Vitals & Integrity\n- **Citation:** `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Vitals`; `src/engines/tangentConstants.js § VITALITY_HEALTH_STRUCTURE_RULES`\n- **Starting Base Pools:**\n  $$\\text{Starting Base Vitality} = 30\\text{ Points}$$\n  $$\\text{Starting Base Health} = 30\\text{ Points}$$\n- **Zero Stamina Pool Scaling & Toughness:**\n  - **There is NO Stamina-based bonus added directly to base Vitality or Health.**\n  - Instead, **Stamina provides point-for-point natural Damage Reduction (DR / Toughness)**, reducing penetrating damage down to a minimum of $0$.\n  - Standard physical/energy damage depletes **Vitality FIRST**, spilling excess into Health (Bleed and Overchannel Burn bypass directly to Health).\n  - Vitality and Health pools increase strictly via Size Tier Scaling, Species Traits & Features, or **Character Point (CP) Purchases:** $1\\text{ CP} = +5\\text{ Points}$ (no Stamina cap).",
+    "text": "[RULE-VIT-01] Biological Vitals (Vitality & Health — 30 Base, LAW-06/LAW-10)\nCitation: `docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-06, LAW-10`; `docs/game_rules/operator/1.01.VitalityHealthStructure.md`\n- **Domain:** Vitals & Integrity\n- **Starting Base Pools:** - Starting Base Vitality = 30 Points - Starting Base Health = 30 Points (Tangent NEVER uses HP)\n- **Pool Routing & Stamina Toughness:** - **There is NO Stamina-based bonus added directly to base Vitality or Health.** - **Lethal vs Non-Lethal (LAW-06 / LAW-10):** Lethal weapon strikes, Bleed, and lethal Critical Hits bypass Vitality and strike **Health directly**. Non-lethal stun/subdual, fatigue, toxins, Overchannel Burn (LAW-54), and 50% of Concussive damage (LAW-18, odd point to Vitality first) deplete **Vitality first** and overflow into Health at 0 Vitality. - **Stamina Natural DR (Layer 6):** Stamina provides point-for-point natural Toughness DR after Aura, Fields, Barrier, Armor Layers, and Corpus, reducing incoming damage down to a **minimum of 0 damage**. - Vitality and Health pools increase strictly via Size Tier Scaling, Species Traits & Features, or **Character Point (CP) Purchases:** 1 CP = +5 Points.",
     "tags": [
       "rule-vit-01",
       "biological",
@@ -131,7 +127,7 @@
     "domain": "vitals & integrity",
     "citation": "`docs/game_rules/architect/99. TECHNOLOGY, MECHA MATRIX.md`; `src/engines/tangentConstants.js`",
     "formula": "",
-    "text": "[RULE-VIT-02] Synthetic, Construct & Mecha Integrity (Structure Points — 60 Base)\nCitation: `docs/game_rules/architect/99. TECHNOLOGY, MECHA MATRIX.md`; `src/engines/tangentConstants.js`\n- **Domain:** Vitals & Integrity\n- **Citation:** `docs/game_rules/architect/99. TECHNOLOGY, MECHA MATRIX.md`; `src/engines/tangentConstants.js`\n- **Structure Pool Formula:**\n  $$\\text{Starting Base Structure Points (SP)} = 60\\text{ SP for Medium Size} \\times \\text{Size Scaling Multiplier}$$\n  - **Synthetics, Constructs, and Mecha have ZERO Vitality ($\\text{VP} = 0$).**\n  - Structure increases at $1\\text{ CP} = +5\\text{ Structure Points}$ (pre-calculated Mecha table SP $200\\text{–}3,200$ is never double-multiplied).\n  - **Immunities:** Complete immunity to non-lethal damage, fatigue, biological poisons, disease, suffocation, and sleep.\n  - **Repair:** Cannot recover via biological rest; requires Engineering repair checks, nanite paste, or replacement components.",
+    "text": "[RULE-VIT-02] Synthetic, Construct & Mecha Integrity (Structure Points — 60 Base)\nCitation: `docs/game_rules/architect/99. TECHNOLOGY, MECHA MATRIX.md`; `src/engines/tangentConstants.js`\n- **Domain:** Vitals & Integrity\n- **Citation:** `docs/game_rules/architect/99. TECHNOLOGY, MECHA MATRIX.md`; `src/engines/tangentConstants.js`\n- **Structure Pool Formula:** Starting Base Structure Points (SP) = 60 SP for Medium Size * Size Scaling Multiplier - **Synthetics, Constructs, and Mecha have ZERO Vitality (VP = 0).** - Structure increases at 1 CP = +5 Structure Points (pre-calculated Mecha table SP 200–3,200 is never double-multiplied). - **Immunities:** Complete immunity to non-lethal damage, fatigue, biological poisons, disease, suffocation, and sleep. - **Repair:** Cannot recover via biological rest; requires Engineering repair checks, nanite paste, or replacement components.",
     "tags": [
       "rule-vit-02",
       "synthetic,",
@@ -149,7 +145,7 @@
     "domain": "attributes & vitals",
     "citation": "`docs/game_rules/operator/1.01 CHARACTER CREATION.md § Carrying Capacity`; `tangentScalingEngine.js`",
     "formula": "",
-    "text": "[RULE-VIT-03] Carrying Capacity & Encumbrance Scaling\nCitation: `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Carrying Capacity`; `tangentScalingEngine.js`\n- **Domain:** Attributes & Vitals\n- **Citation:** `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Carrying Capacity`; `tangentScalingEngine.js`\n- **Equations:**\n  $$\\text{Light Load (Unencumbered)} = (\\text{STR} + 5) \\times 10\\text{ lbs} \\times \\text{Scale Multiplier}$$\n  $$\\text{Medium Load (-2 AGI/Reflex)} = (\\text{STR} + 5) \\times 20\\text{ lbs} \\times \\text{Scale Multiplier}$$\n  $$\\text{Maximum Lift (Zero Move)} = (\\text{STR} + 5) \\times 40\\text{ lbs} \\times \\text{Scale Multiplier}$$\n\n---\n\n## DOMAIN 2: CHARACTER CREATION, ADVANCEMENT & THE 5 PILLARS",
+    "text": "[RULE-VIT-03] Carrying Capacity & Encumbrance Scaling\nCitation: `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Carrying Capacity`; `tangentScalingEngine.js`\n- **Domain:** Attributes & Vitals\n- **Citation:** `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Carrying Capacity`; `tangentScalingEngine.js`\n- **Equations:** Light Load (Unencumbered) = (STR + 5) * 10 lbs * Scale Multiplier Medium Load (-2 AGI/Reflex) = (STR + 5) * 20 lbs * Scale Multiplier Maximum Lift (Zero Move) = (STR + 5) * 40 lbs * Scale Multiplier --- ## DOMAIN 2: CHARACTER CREATION, ADVANCEMENT & THE 5 PILLARS",
     "tags": [
       "rule-vit-03",
       "carrying",
@@ -164,7 +160,7 @@
     "domain": "character creation",
     "citation": "`docs/game_rules/operator/1.01 CHARACTER CREATION.md § Character Points`",
     "formula": "",
-    "text": "[RULE-CHAR-01] 150 Character Point (CP) Budget\nCitation: `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Character Points`\n- **Domain:** Character Creation\n- **Citation:** `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Character Points`\n- **Initial Allocation Pool:** $150\\text{ CP (Character Points)}$ ($80\\text{ CP}$ Archetype Package $+ 70\\text{ CP}$ Customization)\n- **Point Costs:**\n  - **Attributes:** $5\\text{ CP}$ per $+1$ score (Base 0, soft cap +4).\n  - **Sub-Attributes:** $1\\text{ CP}$ per $+1$ bonus above base formula.\n  - **Skills:** $1\\text{ CP}$ per rank (Creation Skill Rank cap $11$; absolute max Rank $30$).\n  - **Features:** $3\\text{ CP}$ base cost (minimum $1\\text{ CP}$ with archetype discounts).\n  - **Vitality / Health / Structure:** $1\\text{ CP} = +5\\text{ points}$ (Zero Stamina Pool Scaling, no STA cap).\n  - **Property / Requisitions:** Purchased via Wealth Score or CP conversion.\n- **Award Points (AP):** Experience points awarded during play convert $1\\text{-to-}1$ with CP ($1\\text{ AP} = 1\\text{ CP}$).",
+    "text": "[RULE-CHAR-01] 150 Character Point (CP) Budget\nCitation: `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Character Points`\n- **Domain:** Character Creation\n- **Citation:** `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Character Points`\n- **Initial Allocation Pool:** 150 CP (Character Points) (80 CP Archetype Package + 70 CP Customization)\n- **Point Costs:** - **Attributes:** 5 CP per +1 score (Base 0, soft cap +4). - **Sub-Attributes:** 1 CP per +1 bonus above base formula. - **Skills:** 1 CP per rank (Creation Skill Rank cap 11; absolute max Rank 30). - **Features:** 3 CP base cost (minimum 1 CP with archetype discounts). - **Vitality / Health / Structure:** 1 CP = +5 points (Zero Stamina Pool Scaling, no STA cap). - **Property / Requisitions:** Purchased via Wealth Score or CP conversion.\n- **Award Points (AP):** Experience points awarded during play convert 1-to-1 with CP (1 AP = 1 CP).",
     "tags": [
       "rule-char-01",
       "150",
@@ -180,7 +176,7 @@
     "domain": "character creation",
     "citation": "`bastionService.js § CANONICAL CHARACTER CREATION PROTOCOL`; `bastionCharacterEngine.js`",
     "formula": "",
-    "text": "[RULE-CHAR-02] The 5 Pillars Character Creation Protocol\nCitation: `bastionService.js § CANONICAL CHARACTER CREATION PROTOCOL`; `bastionCharacterEngine.js`\n- **Domain:** Character Creation\n- **Citation:** `bastionService.js § CANONICAL CHARACTER CREATION PROTOCOL`; `bastionCharacterEngine.js`\n- **Execution Mandate:** When generating, validating, or arbitrating personas, BASTION strictly draws from the canonical database across the 5 Pillars in exact sequence:\n  1. **Archetype:** Closest matching canonical Archetype from the 100 Archetypes (Sentinels, Operatives, Visionaries, Savants).\n  2. **Species:** Canonical Species (Humans, Celestine Aeld, Synthetics, Aulurans, Kitin, Gen-E, Dracon, Kovian, Vajar, etc.).\n  3. **Faction:** Canonical Faction (Incorporated Planetary Syndication, Dracon Dynasty, Impyrium Dominion, Coalition of Independent Worlds, etc.).\n  4. **Origin:** Canonical Environmental Origin (Urban/Megacity, Asteroid Belt/Spacer, Agri-World, ",
+    "text": "[RULE-CHAR-02] The 5 Pillars Character Creation Protocol\nCitation: `bastionService.js § CANONICAL CHARACTER CREATION PROTOCOL`; `bastionCharacterEngine.js`\n- **Domain:** Character Creation\n- **Citation:** `bastionService.js § CANONICAL CHARACTER CREATION PROTOCOL`; `bastionCharacterEngine.js`\n- **Execution Mandate:** When generating, validating, or arbitrating personas, BASTION strictly draws from the canonical database across the 5 Pillars in exact sequence: 1. **Archetype:** Closest matching canonical Archetype from the 100 Archetypes (Sentinels, Operatives, Visionaries, Savants). 2. **Species:** Canonical Species (Humans, Celestine Aeld, Synthetics, Aulurans, Kitin, Gen-E, Dracon, Kovian, Vajar, etc.). 3. **Faction:** Canonical Faction (Incorporated Planetary Syndication, Dracon Dynasty, Impyrium Dominion, Coalition of Independent Worlds, etc.). 4. **Origin:** Canonical Environmental Origin (Urban/Megacity, Asteroid Belt/Spacer, Agri-World, ",
     "tags": [
       "rule-char-02",
       "the",
@@ -192,11 +188,11 @@
   },
   {
     "id": "rule-char-03",
-    "title": "The Three 20-Point Background Skill Pools",
+    "title": "The Three 20-Point Background Skill Pools & 6 Free Traits (LAW-04)",
     "domain": "character creation",
-    "citation": "`docs/game_rules/operator/1.01 CHARACTER CREATION.md § Backgrounds`",
+    "citation": "`docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-04`; `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Backgrounds`",
     "formula": "",
-    "text": "[RULE-CHAR-03] The Three 20-Point Background Skill Pools\nCitation: `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Backgrounds`\n- **Domain:** Character Creation\n- **Citation:** `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Backgrounds`\n- **Free Foundational Budget (0 CP Cost):**\n  - **Faction Skill Pool:** $20\\text{ Skill Points (SP)}$ spent within designated Faction skill lists.\n  - **Origin Skill Pool:** $20\\text{ Skill Points (SP)}$ spent within designated Origin skill lists.\n  - **Occupation Skill Pool:** $20\\text{ Skill Points (SP)}$ spent within designated Career skill lists.\n  - **Total Benefit:** Grants exactly $60\\text{ skill ranks}$, $4\\text{ foundational features}$, and $4\\text{ traits}$ for free.",
+    "text": "[RULE-CHAR-03] The Three 20-Point Background Skill Pools & 6 Free Traits (LAW-04)\nCitation: `docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-04`; `docs/game_rules/operator/1.01 CHARACTER CREATION.md § Backgrounds`\n- **Domain:** Character Creation\n- **Free Foundational Budget (0 CP Cost, LAW-04):** - **Faction Skill Pool:** 20 Skill Points (SP) + **2 Free Faction Traits** + -1 CP on Faction Recommended Features. - **Origin Skill Pool:** 20 Skill Points (SP) + **2 Free Origin Traits** + -1 CP on Origin Recommended Features. - **Occupation Skill Pool:** 20 Skill Points (SP) + **2 Free Occupation Traits** + -1 CP on Occupation Recommended Features. - **Total Benefit:** Grants **60 Free Skill Points (SP)**, **6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation)**, and **-1 CP discount** on all Recommended Features (min 1 CP).",
     "tags": [
       "rule-char-03",
       "the",
@@ -213,7 +209,7 @@
     "domain": "character creation",
     "citation": "`docs/game_rules/operator/1.09 HINDRANCES.md § Flaws & Rebates`",
     "formula": "",
-    "text": "[RULE-CHAR-04] Hindrances & Karmic Debt\nCitation: `docs/game_rules/operator/1.09 HINDRANCES.md § Flaws & Rebates`\n- **Domain:** Character Creation\n- **Citation:** `docs/game_rules/operator/1.09 HINDRANCES.md § Flaws & Rebates`\n- **Mechanics:**\n  - Minor Hindrance: Grants $+1\\text{ CP}$ or $+2\\text{ CP}$ rebate to starting pool.\n  - Major Hindrance: Grants $+3\\text{ CP}$ or $+5\\text{ CP}$ rebate.\n  - Maximum allowable rebate from Personal Hindrances: $+10\\text{ CP}$ (Social Stigmas and innate Species flaws are exempt from this cap).\n\n---\n\n## DOMAIN 3: SKILLS, SPECIALIZATION & PROGRESSION ECONOMY",
+    "text": "[RULE-CHAR-04] Hindrances & Karmic Debt\nCitation: `docs/game_rules/operator/1.09 HINDRANCES.md § Flaws & Rebates`\n- **Domain:** Character Creation\n- **Citation:** `docs/game_rules/operator/1.09 HINDRANCES.md § Flaws & Rebates`\n- **Mechanics:** - Minor Hindrance: Grants +1 CP or +2 CP rebate to starting pool. - Major Hindrance: Grants +3 CP or +5 CP rebate. - Maximum allowable rebate from Personal Hindrances: +10 CP (Social Stigmas and innate Species flaws are exempt from this cap). --- ## DOMAIN 3: SKILLS, SPECIALIZATION & PROGRESSION ECONOMY",
     "tags": [
       "rule-char-04",
       "hindrances",
@@ -223,19 +219,19 @@
   },
   {
     "id": "rule-skl-01",
-    "title": "Skill Tiers, Focus Bonuses & Action Economy",
+    "title": "LAW-45 7-Action Successive Line, Focus Bonuses & Action Economy",
     "domain": "skills & combat",
-    "citation": "`docs/game_rules/operator/1.07 SKILLS.md § Ranks`; `3.00 COMBAT.md § Skill Focus & Actions`",
+    "citation": "`docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-45, LAW-47, LAW-48`; `docs/game_rules/operator/3.00 COMBAT.md`",
     "formula": "",
-    "text": "[RULE-SKL-01] Skill Tiers, Focus Bonuses & Action Economy\nCitation: `docs/game_rules/operator/1.07 SKILLS.md § Ranks`; `3.00 COMBAT.md § Skill Focus & Actions`\n- **Domain:** Skills & Combat\n- **Citation:** `docs/game_rules/operator/1.07 SKILLS.md § Ranks`; `3.00 COMBAT.md § Skill Focus & Actions`\n- **Canonical Tier Hierarchy:**\n  | Skill Rank | Classification Tier | Focus Bonus | Actions Allowed Per Turn |\n  | :---: | :--- | :---: | :--- |\n  | **Rank 0** | **Untrained** | $+0$ | Requires Full-Round Action for a single attempt. |\n  | **Rank 1–5** | **Novice / Studied** | $+2$ | 1 Attack / Skill Action at base score. |\n  | **Rank 6–10** | **Professional / Trained**| $+3$ | 2nd Action unlocked at base score $-5$. |\n  | **Rank 11–15**| **Expert** | $+4$ | 3rd Action unlocked at base score $-10$. |\n  | **Rank 16–20**| **Master** | $+5$ | 4th Action unlocked at base score $-15$. |\n  | **Rank 21–25**| **Grand Master** | $+6$ | 5th Action unlocked at bas",
+    "text": "[RULE-SKL-01] LAW-45 7-Action Successive Line, Focus Bonuses & Action Economy\nCitation: `docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-45, LAW-47, LAW-48`; `docs/game_rules/operator/3.00 COMBAT.md`\n- **Domain:** Skills & Combat\n- **Canonical 7-Action Successive Line (LAW-45) & Focus Bonuses:** - **Rank 0+ (Untrained Baseline):** Action 1 (+0) and ungated Action 2 (-5). (Skill Focus Bonus +0 at Rank 0). - **Rank 1-5 (Novice / Studied):** Focus Bonus +2 | Actions 1 (+0) & 2 (-5). - **Rank 6-10 (Professional / Trained):** Focus Bonus +3 | Action 3 (-10) unlocks at Effective Rank 10+. - **Rank 11-15 (Expert):** Focus Bonus +4 | Action 4 (-15) unlocks at Effective Rank 15+. - **Rank 16-20 (Master):** Focus Bonus +5 | Action 5 (-20) unlocks at Effective Rank 20+. - **Rank 21-25 (Grand Master):** Focus Bonus +6 | Action 6 (-25) unlocks at Effective Rank 25+. - **Rank 26-30 (Pinnacle):** Focus Bonus +7 | Action 7 Max (-30) unlocks at Effective Rank 30.\n- **Blitz Attack (LAW-47) & Reactive Strikes (LAW-48):** - **Blitz Attack:** Includes 1 unpenalized, unindexed 1x Move action on an aggressive advance. - **Reactive Strikes (LAW-48):** Reactions and Active Defense operate off the offensive line at +0 base score (1/round, or 1 + AGI).",
     "tags": [
       "rule-skl-01",
-      "skill",
-      "tiers,",
-      "focus",
-      "bonuses",
-      "action",
-      "economy"
+      "law-45",
+      "7-action line",
+      "blitz attack",
+      "reactive strikes",
+      "focus bonus",
+      "skill tiers"
     ]
   },
   {
@@ -244,7 +240,7 @@
     "domain": "skills & combat",
     "citation": "`docs/game_rules/operator/3.00 COMBAT.md § Active Defense`; `rule-opposed-defense.md`",
     "formula": "",
-    "text": "[RULE-SKL-02] Active Defense Reaction Economy\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Active Defense`; `rule-opposed-defense.md`\n- **Domain:** Skills & Combat\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Active Defense`; `rule-opposed-defense.md`\n- **Mechanics:**\n  - Characters may make as many Active Defense checks (parry, block, dodge) per round as allowed by their Defense / Melee Skill Tier.\n  - 1st Active Defense: Performed at base defense rating.\n  - 2nd and subsequent Active Defenses in the same round suffer a cumulative $-5\\text{ penalty}$ per reaction (e.g., 2nd at $-5$, 3rd at $-10$, 4th at $-15$).",
+    "text": "[RULE-SKL-02] Active Defense Reaction Economy\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Active Defense`; `rule-opposed-defense.md`\n- **Domain:** Skills & Combat\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Active Defense`; `rule-opposed-defense.md`\n- **Mechanics:** - Characters may make as many Active Defense checks (parry, block, dodge) per round as allowed by their Defense / Melee Skill Tier. - 1st Active Defense: Performed at base defense rating. - 2nd and subsequent Active Defenses in the same round suffer a cumulative -5 penalty per reaction (e.g., 2nd at -5, 3rd at -10, 4th at -15).",
     "tags": [
       "rule-skl-02",
       "active",
@@ -259,7 +255,7 @@
     "domain": "skills",
     "citation": "`docs/game_rules/operator/1.07 SKILLS.md § Synergy & Transposition`",
     "formula": "",
-    "text": "[RULE-SKL-03] Skill Synergies, Transposition & Focused Tasks\nCitation: `docs/game_rules/operator/1.07 SKILLS.md § Synergy & Transposition`\n- **Domain:** Skills\n- **Citation:** `docs/game_rules/operator/1.07 SKILLS.md § Synergy & Transposition`\n- **Rules:**\n  - **Skill Synergy:** Having 5+ ranks in a synergistic skill grants a $+2$ synergy bonus to related skill checks (e.g., Engineering grants $+2$ to Demolitions).\n  - **Transposition:** An operator attempting a specialized task without the specific skill may transpose a related skill at a $-5\\text{ penalty}$ (e.g., using Heavy Weapons to fire an exotic artillery platform).\n  - **Focused Tasks:** Taking twice the standard time grants $+2\\text{ to-hit / check}$; taking $10\\times$ standard time grants $+5$.\n\n---\n\n## DOMAIN 4: TACTICAL COMBAT ENGINE",
+    "text": "[RULE-SKL-03] Skill Synergies, Transposition & Focused Tasks\nCitation: `docs/game_rules/operator/1.07 SKILLS.md § Synergy & Transposition`\n- **Domain:** Skills\n- **Citation:** `docs/game_rules/operator/1.07 SKILLS.md § Synergy & Transposition`\n- **Rules:** - **Skill Synergy:** Having 5+ ranks in a synergistic skill grants a +2 synergy bonus to related skill checks (e.g., Engineering grants +2 to Demolitions). - **Transposition:** An operator attempting a specialized task without the specific skill may transpose a related skill at a -5 penalty (e.g., using Heavy Weapons to fire an exotic artillery platform). - **Focused Tasks:** Taking twice the standard time grants +2 to-hit / check; taking 10* standard time grants +5. --- ## DOMAIN 4: TACTICAL COMBAT ENGINE",
     "tags": [
       "rule-skl-03",
       "skill",
@@ -274,8 +270,8 @@
     "title": "Initiative Determination",
     "domain": "tactical combat",
     "citation": "`docs/game_rules/operator/3.00 COMBAT.md § Initiative`",
-    "formula": "\\text{Initiative} = 2d10 + \\text{Reflex Save Score} + \\text{Agility Modifier}",
-    "text": "[RULE-CMB-01] Initiative Determination\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Initiative`\n- **Domain:** Tactical Combat\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Initiative`\n- **Formula:**\n  $$\\text{Initiative} = 2d10 + \\text{Reflex Save Score} + \\text{Agility Modifier}$$\n- Highest roll acts first. Ties are strictly broken by raw **Agility Score**, then by raw **Intuition / Wisdom**.\n- Surprised combatants forfeit their first action round.",
+    "formula": "Initiative = 2d10 + Reflex Save Score + Agility Modifier",
+    "text": "[RULE-CMB-01] Initiative Determination\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Initiative`\n- **Domain:** Tactical Combat\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Initiative`\n- **Formula:** Initiative = 2d10 + Reflex Save Score + Agility Modifier\n- Highest roll acts first. Ties are strictly broken by raw **Agility Score**, then by raw **Intuition / Wisdom**.\n- Surprised combatants forfeit their first action round.",
     "tags": [
       "rule-cmb-01",
       "initiative",
@@ -288,7 +284,7 @@
     "domain": "tactical combat",
     "citation": "`docs/game_rules/operator/3.00 COMBAT.md § Edge`; `src/data/omnicortex/rules/rule-edge-modifiers.md`",
     "formula": "",
-    "text": "[RULE-CMB-02] The EDGE Tactical Advantage System\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Edge`; `src/data/omnicortex/rules/rule-edge-modifiers.md`\n- **Domain:** Tactical Combat\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Edge`; `src/data/omnicortex/rules/rule-edge-modifiers.md`\n- **Tactical Modifiers Matrix:**\n  | Tactical Edge | Condition & Rule Text | Attacker Bonus | Defender Impact |\n  | :--- | :--- | :---: | :---: |\n  | **Aiming** | Sights locked onto target. Attacker cannot move. Max bonus $= \\text{AGI} \\times 2 + 2$ or $1/2$ Skill. | $+2 / \\text{round}$ | — |\n  | **Flanking** | Two or more allies engaging target from opposing $90^\\circ+$ angles. | $+2\\text{ Strike}$ | Target loses cover |\n  | **High Ground** | Positioned elevated relative to target (catwalk, ridge, flight). | $+2\\text{ Strike}, +2\\text{ Crit Range}$ | — |\n  | **Advancing Target** | Target approaches attacker without using Cover or Evasive moveme",
+    "text": "[RULE-CMB-02] The EDGE Tactical Advantage System\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Edge`; `src/data/omnicortex/rules/rule-edge-modifiers.md`\n- **Domain:** Tactical Combat\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Edge`; `src/data/omnicortex/rules/rule-edge-modifiers.md`\n- **Tactical Modifiers Matrix:** | Tactical Edge | Condition & Rule Text | Attacker Bonus | Defender Impact | | :--- | :--- | :---: | :---: | | **Aiming** | Sights locked onto target. Attacker cannot move. Max bonus = AGI * 2 + 2 or 1/2 Skill. | +2 / round | — | | **Flanking** | Two or more allies engaging target from opposing 90^\\circ+ angles. | +2 Strike | Target loses cover | | **High Ground** | Positioned elevated relative to target (catwalk, ridge, flight). | +2 Strike, +2 Crit Range | — | | **Advancing Target** | Target approaches attacker without using Cover or Evasive moveme",
     "tags": [
       "rule-cmb-02",
       "the",
@@ -300,11 +296,11 @@
   },
   {
     "id": "rule-cmb-03",
-    "title": "Combat Damage & Soak Calculation",
+    "title": "Combat Damage, LAW-53 6-Layer Mitigation & Lethal Health Routing",
     "domain": "tactical combat",
-    "citation": "`docs/game_rules/operator/3.00 COMBAT.md § Damage & Health`; `rule-damage-calculation.md`",
+    "citation": "`docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-06, LAW-10, LAW-53`; `docs/game_rules/operator/3.00 COMBAT.md`",
     "formula": "",
-    "text": "[RULE-CMB-03] Combat Damage & Soak Calculation\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Damage & Health`; `rule-damage-calculation.md`\n- **Domain:** Tactical Combat\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Damage & Health`; `rule-damage-calculation.md`\n- **Damage Equation:**\n  $$\\text{Effective Damage} = \\max\\bigl(0, (\\text{Weapon Dice} + \\text{Ability Mod} + \\text{Precision/Skill}) - (\\max(0, \\text{Highest Single Armor DR} - \\text{Penetration}) + \\text{Target Stamina DR})\\bigr)$$\n- **Damage Subtypes, Layering & Feature Gating:**\n  - **Vitality-First Routing & Armor Layering Cap:** Standard physical/energy damage depletes Vitality FIRST, spilling excess into Health. Only the single highest worn/implanted/innate Armor DR domain applies (never summed). Minimum damage floor after DR and Stamina soak is $0$.\n  - **Force / Sonic / Psionic / Bleed:** Force ignores $50\\%$ of Armor DR; Sonic & Psionic ignore physical Armor DR; Bleed & Overchannel Burn bypass Vitality, Armor DR, and Stamina directly to Health.\n  - **Weapon Penetration & Sneak Attack Gate:** Weapon Penetration reduces Armor DR ($\\max(0, \\text{DR} - \\text{Penetration})$ — Tangent does not use AP for Armor Penetration or Action Points). Sneak Attack precision bonus applies only if $\\ge 1$ point of base weapon damage penetrates Armor DR.\n  - **Precision Strike Feature Chain (Gated Strike Consolidation):** Strike consolidation is NOT a baseline combat option and there is no Grazing Protocol. Consolidating a single attack as a Standard Action requires possessing **Precision Strike** ($\\text{Combat Skill } 6 \\to 2\\times$ base weapon dice), **Improved Precision Strike** ($\\text{Combat Skill } 11 \\to 3\\times$ base weapon dice), or **Greater Precision Strike** ($\\text{Combat Skill } 16 \\to 4\\times$ base weapon dice).",
+    "text": "[RULE-cmb-03] Combat Damage, LAW-53 6-Layer Mitigation & Lethal Health Routing\nCitation: `docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-06, LAW-10, LAW-53`; `docs/game_rules/operator/3.00 COMBAT.md`\n- **Domain:** Tactical Combat\n- **LAW-53 6-Layer Mitigation Stack (Floor 0 Damage):** Net Damage = max(0, Raw Damage - (Aura + Fields_DR + Barrier + Armor_DR_After_Pen + Corpus + Stamina_DR)) 1. **Aura:** Soul / metaphysical deflection. 2. **Fields:** Up to 1 Tech + 1 Meta Field stacked via Cross-Domain Diminishing Returns (Highest + ceil(Other/5)); MP = 5 * Field DR * Scale. 3. **Barrier:** Physical barrier or cover DR. 4. **Armor Layers:** Combined via Cross-Domain Diminishing Returns (Highest Layer + ceil(each Additional Layer / 5)), reduced by Weapon Penetration (min 0). 5. **Corpus:** Natural hide/chitin/structural DR. 6. **Stamina (Layer 6):** Actual STA Score only, reducing remaining damage to a 0 minimum.\n- **Lethal vs Non-Lethal Routing (LAW-06 / LAW-10 / LAW-18):** - **Lethal Weapon Strikes, Bleed & Lethal Criticals:** Bypass Vitality and strike **Health directly**. - **Non-Lethal (Stun/Subdual, Non-Lethal Crits) & Overchannel Burn (LAW-54):** Deplete Vitality first and overflow into Health at 0 Vitality. - **Concussive Damage (LAW-18):** Automatically splits 50% / 50% between Vitality and Health (odd single point to Vitality first). - **Force & Precision Strike:** Force ignores 50% Armor DR. Precision Strike / Improved / Greater consolidate 2x / 3x / 4x base weapon dice at Combat Skill 6 / 11 / 16.",
     "tags": [
       "rule-cmb-03",
       "combat",
@@ -319,7 +315,7 @@
     "domain": "tactical combat",
     "citation": "`docs/game_rules/operator/3.00 COMBAT.md § Locations & Called Shots`",
     "formula": "",
-    "text": "[RULE-CMB-04] Called Shots & Hit Location Saving Throws\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Locations & Called Shots`\n- **Domain:** Tactical Combat\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Locations & Called Shots`\n- **Called Shot Modifiers & Status Effects:**\n  | Body Location | Called Shot Penalty | Location Effect & Saving Throw | Extreme Failure (Fail by 10+) |\n  | :--- | :---: | :--- | :--- |\n  | **Torso (Center Mass)**| $-1$ (Chest $-2$, Groin $-4$) | **Winded:** Fortitude Save vs. Net Damage. Fail $= -2$ actions. | Gasping / Incapacitated. |\n  | **Head / Sensory** | $-2$ (Neck $-4$, Eyes $-5$) | **Stunned / KO:** Reason Save vs. Net Damage. Fail $=$ Stunned. | Immediate Unconsciousness. |\n  | **Arms / Forelimbs** | $-2$ (Hand $-4$, Digits $-5$) | **Disarmed:** Reflex Save vs. Net Damage. Fail $=$ Drop weapon. | Arm Severed / Crippled. |\n  | **Legs / Hindlimbs** | $-2$ (Foot $-4$, ",
+    "text": "[RULE-CMB-04] Called Shots & Hit Location Saving Throws\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Locations & Called Shots`\n- **Domain:** Tactical Combat\n- **Called Shot Modifiers & Status Effects:** - **Torso (Center Mass):** 0 modifier | **Winded:** Fortitude Save vs Net Damage (Fail = -2 actions; Fail by 10+ = Gasping / Incapacitated). - **Legs / Hindlimbs:** -1 modifier | **Hobbled:** Might Save vs Net Damage (Fail = 1/2 speed; Fail by 10+ = Leg Crippled). - **Head:** -2 modifier | **Stunned / KO:** Reason Save vs Net Damage (Fail = Stunned; Fail by 10+ = Unconscious). - **Arms / Forelimbs:** -2 modifier | **Disarmed:** Reflex Save vs Net Damage (Fail = Drop weapon; Fail by 10+ = Arm Crippled). - **Optics / Sensors / Weak Points:** -3 modifier | Blind / Sensor Jam (-4 ranged checks on 1/3 Health major wound).",
     "tags": [
       "rule-cmb-04",
       "called",
@@ -336,7 +332,7 @@
     "domain": "tactical combat",
     "citation": "`docs/game_rules/operator/3.00 COMBAT.md § Limb Damage`; `rule-limb-disabled-1-3.md`",
     "formula": "",
-    "text": "[RULE-CMB-05] Limb Damage Thresholds: Disabled & Destroyed\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Limb Damage`; `rule-limb-disabled-1-3.md`\n- **Domain:** Tactical Combat\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Limb Damage`; `rule-limb-disabled-1-3.md`\n- **Threshold Formulas:**\n  - **Disabled Limb ($\\ge 1/3\\text{ Max Health}$):**\n    - Suffer $\\ge 1/3$ of max Health in a single strike to a limb disables it (or causes Unconsciousness if to Head).\n    - Requires Stamina Check ($\\text{DC } 10 + \\text{Damage Taken}$) to continue using the limb.\n    - Penalties: $-4$ to all actions (Head), $-4\\text{ STR/AGI}$ (Arm), Halved Ground Speed & no sprinting (Leg).\n  - **Destroyed Limb ($\\ge 2/3\\text{ Max Health}$):**\n    - Suffer $\\ge 2/3$ of max Health to a location mangles, severs, or vaporizes it beyond use.\n    - Head hit at this threshold inflicts instant **Brain Death**.\n  - **Synthetic Limb Advantage:** Synthetic ",
+    "text": "[RULE-CMB-05] Limb Damage Thresholds: Disabled & Destroyed\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Limb Damage`; `rule-limb-disabled-1-3.md`\n- **Domain:** Tactical Combat\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Limb Damage`; `rule-limb-disabled-1-3.md`\n- **Threshold Formulas:** - **Disabled Limb (>= 1/3 Max Health):** - Suffer >= 1/3 of max Health in a single strike to a limb disables it (or causes Unconsciousness if to Head). - Requires Stamina Check (CR 10 + Damage Taken) to continue using the limb. - Penalties: -4 to all actions (Head), -4 STR/AGI (Arm), Halved Ground Speed & no sprinting (Leg). - **Destroyed Limb (>= 2/3 Max Health):** - Suffer >= 2/3 of max Health to a location mangles, severs, or vaporizes it beyond use. - Head hit at this threshold inflicts instant **Brain Death**. - **Synthetic Limb Advantage:** Synthetic ",
     "tags": [
       "rule-cmb-05",
       "limb",
@@ -348,17 +344,17 @@
   },
   {
     "id": "rule-cmb-06",
-    "title": "The Mortality State (0 HP) & Bleedout",
+    "title": "The Mortality State (0 Health) & Stability Points",
     "domain": "tactical combat",
     "citation": "`docs/game_rules/operator/3.00 COMBAT.md § The Mortality State`; `rule-mortality-0hp.md`",
     "formula": "",
-    "text": "[RULE-CMB-06] The Mortality State (0 HP) & Bleedout\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § The Mortality State`; `rule-mortality-0hp.md`\n- **Domain:** Tactical Combat\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § The Mortality State`; `rule-mortality-0hp.md`\n- **Rules:**\n  - When Health Points drop to $0$:\n    1. Operator falls **Prone** and is **Incapacitated**.\n    2. Enters **Bleeding Out** status. At the start of their turn, suffers $1\\text{ point of Stability Damage}$.\n  - **Stability Point Pool:**\n    $$\\text{Stability Points} = \\text{Stamina Score} + 5$$\n  - When Stability Points reach $0$, the operator undergoes clinical death.\n  - **Stabilization:** Bleeding out ceases upon receiving a successful **Medicine Check (CR 15)** or metaphysical healing.",
+    "text": "[RULE-CMB-06] The Mortality State (0 Health) & Stability Points\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § The Mortality State`\n- **Domain:** Tactical Combat\n- **Rules:** - When Health drops to 0 (Tangent never uses HP): 1. Operator falls **Prone** and is **Incapacitated**, dropping held items. 2. Enters **Bleeding Out** status. At the start of their turn, suffers 1 point of Stability Damage. - **Stability Point Pool:** Stability Points = Stamina Score + 5 (minimum 1). - When Stability Points reach 0 (or massive single trauma >= Max Stability), the operator undergoes clinical death. - **Stabilization:** Bleeding out ceases upon receiving a successful **Medicine Check (CR 15)**, metaphysical/tech healing, or beating a Fortitude Stabilization Save by +5.",
     "tags": [
       "rule-cmb-06",
       "the",
       "mortality",
       "state",
-      "hp)",
+      "0 health",
       "bleedout"
     ]
   },
@@ -368,7 +364,7 @@
     "domain": "tactical combat",
     "citation": "`docs/game_rules/operator/3.00 COMBAT.md § Ranged Combat`; `rule-range-categories.md`",
     "formula": "",
-    "text": "[RULE-CMB-07] Ranged Fire, Distance Bands & Automatic Fire\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Ranged Combat`; `rule-range-categories.md`\n- **Domain:** Tactical Combat\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Ranged Combat`; `rule-range-categories.md`\n- **Distance Modifiers:**\n  - **Point Blank (Within Reach):** $+5\\text{ Strike (CR 10)}$, **Damage rolled with Advantage**.\n  - **Short Range (Base Listed):** $+0\\text{ Strike (CR 15)}$.\n  - **Medium Range ($2\\times\\text{ Base}$):** $-5\\text{ Strike (CR 20)}$.\n  - **Long Range ($5\\times\\text{ Base}$):** $-10\\text{ Strike (CR 25)}$.\n  - **Extreme Range ($10\\times\\text{ Base}$):** $-15\\text{ Strike (CR 30)}$.\n- **Fire Modes:**\n  - **Single Shot:** Standard action, 1 munition consumed.\n  - **Short Burst (3 rounds):** $+2\\text{ to-hit}$ or $+1d\\text{ damage}$; consumes 3 rounds.\n  - **Full Automatic:** Sweeps an area or concentrates fire. Iterative recoil applies ",
+    "text": "[RULE-CMB-07] Ranged Fire, Distance Bands & Automatic Fire\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Ranged Combat`; `rule-range-categories.md`\n- **Domain:** Tactical Combat\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Ranged Combat`; `rule-range-categories.md`\n- **Distance Modifiers:** - **Point Blank (Within Reach):** +5 Strike (CR 10), **Damage rolled with Advantage**. - **Short Range (Base Listed):** +0 Strike (CR 15). - **Medium Range (2* Base):** -5 Strike (CR 20). - **Long Range (5* Base):** -10 Strike (CR 25). - **Extreme Range (10* Base):** -15 Strike (CR 30).\n- **Fire Modes:** - **Single Shot:** Standard action, 1 munition consumed. - **Short Burst (3 rounds):** +2 to-hit or +1d damage; consumes 3 rounds. - **Full Automatic:** Sweeps an area or concentrates fire. Iterative recoil applies ",
     "tags": [
       "rule-cmb-07",
       "ranged",
@@ -385,7 +381,7 @@
     "domain": "movement & locomotion",
     "citation": "`docs/game_rules/operator/3.00 COMBAT.md § Movement Modes`; `rule-movement-ground-paces.md`",
     "formula": "",
-    "text": "[RULE-MOV-01] Locomotion Paces & Ground Movement\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Movement Modes`; `rule-movement-ground-paces.md`\n- **Domain:** Movement & Locomotion\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Movement Modes`; `rule-movement-ground-paces.md`\n- **Base Ground Speed:** Humans and medium bipeds have a base speed of $30\\text{ ft per round}$.\n- **Paces Table:**\n  | Pace | Multiplier | Distance / Round | Tactical Restrictions & Penalties |\n  | :--- | :---: | :---: | :--- |\n  | **Walk** | $1\\times$ | $30\\text{ ft}$ | Standard move action; can make attacks without penalty. |\n  | **Jog** | $2\\times$ | $60\\text{ ft}$ | Double move; $-2$ to ranged attack rolls. |\n  | **Run** | $3\\times$ | $90\\text{ ft}$ | Full round move; $-4$ to attack; forces Advancing/Retreating triggers. |\n  | **Sprint** | $4\\times$ | $120\\text{ ft}$ | All actions spent running straight; $-8$ to all actions; cannot evade. |",
+    "text": "[RULE-MOV-01] Locomotion Paces & Ground Movement\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Movement Modes`; `rule-movement-ground-paces.md`\n- **Domain:** Movement & Locomotion\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Movement Modes`; `rule-movement-ground-paces.md`\n- **Base Ground Speed:** Humans and medium bipeds have a base speed of 30 ft per round.\n- **Paces Table:** | Pace | Multiplier | Distance / Round | Tactical Restrictions & Penalties | | :--- | :---: | :---: | :--- | | **Walk** | 1* | 30 ft | Standard move action; can make attacks without penalty. | | **Jog** | 2* | 60 ft | Double move; -2 to ranged attack rolls. | | **Run** | 3* | 90 ft | Full round move; -4 to attack; forces Advancing/Retreating triggers. | | **Sprint** | 4* | 120 ft | All actions spent running straight; -8 to all actions; cannot evade. |",
     "tags": [
       "rule-mov-01",
       "locomotion",
@@ -400,7 +396,7 @@
     "domain": "movement & locomotion",
     "citation": "`src/data/omnicortex/rules/rule-movement-flying-paces.md`; `rule-movement-swimming-paces.md`",
     "formula": "",
-    "text": "[RULE-MOV-02] Specialized Modes (Climbing, Swimming, Flying, Burrowing)\nCitation: `src/data/omnicortex/rules/rule-movement-flying-paces.md`; `rule-movement-swimming-paces.md`\n- **Domain:** Movement & Locomotion\n- **Citation:** `src/data/omnicortex/rules/rule-movement-flying-paces.md`; `rule-movement-swimming-paces.md`\n- **Rules:**\n  - **Climbing & Swimming:** Operates at $1/2\\text{ Base Speed}$ unless the operator possesses specific movement traits or Athletics/Swimming skill ranks.\n  - **Burrowing:** Operates at $1/4\\text{ Base Speed}$ through soft earth, $1/10$ through solid rock (requires specialized equipment/claws).\n  - **Flight:**\n    - High Ground bonus constantly active ($+2\\text{ Strike}, +2\\text{ Crit Range}$) against grounded targets.\n    - **Ramming Impact Damage:** Flying ram deals $1d6\\text{ per } 10\\text{ ft of speed}$ to target and self.",
+    "text": "[RULE-MOV-02] Specialized Modes (Climbing, Swimming, Flying, Burrowing)\nCitation: `src/data/omnicortex/rules/rule-movement-flying-paces.md`; `rule-movement-swimming-paces.md`\n- **Domain:** Movement & Locomotion\n- **Citation:** `src/data/omnicortex/rules/rule-movement-flying-paces.md`; `rule-movement-swimming-paces.md`\n- **Rules:** - **Climbing & Swimming:** Operates at 1/2 Base Speed unless the operator possesses specific movement traits or Athletics/Swimming skill ranks. - **Burrowing:** Operates at 1/4 Base Speed through soft earth, 1/10 through solid rock (requires specialized equipment/claws). - **Flight:** - High Ground bonus constantly active (+2 Strike, +2 Crit Range) against grounded targets. - **Ramming Impact Damage:** Flying ram deals 1d6 per 10 ft of speed to target and self.",
     "tags": [
       "rule-mov-02",
       "specialized",
@@ -417,7 +413,7 @@
     "domain": "movement & locomotion",
     "citation": "`docs/game_rules/operator/3.00 COMBAT.md § Fatigue`; `rule-rest-recovery.md`",
     "formula": "",
-    "text": "[RULE-MOV-03] Fatigue, Exhaustion & Recovery\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Fatigue & Recovery`; `rule-rest-recovery.md`\n- **Domain:** Movement & Locomotion\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Fatigue & Recovery`; `rule-rest-recovery.md`\n- **Exhaustion Stages:**\n  1. **Stage 1 (Winded):** $-2$ to all physical checks, cannot Sprint.\n  2. **Stage 2 (Fatigued):** Half movement speed, $-4$ to all checks.\n  3. **Stage 3 (Exhausted):** Ground speed reduced to $5\\text{ ft}$, $-6$ to all checks, takes $1\\text{ non-lethal damage per round}$ of exertion.\n  4. **Stage 4 (Collapse):** Unconscious for $1d4\\text{ hours}$.\n- **Canonical Rest & Recovery:**\n  - **Light Rest ($1\\text{ hour}$) / Second Wind ($1\\text{ KP}, 1\\text{ min}$):** Recovers $10 + \\text{STA}$ Vitality (minimum $5$) and $\\text{Key Mod}$ Essence (minimum $1$).\n  - **Full Rest ($8\\text{ hours}$):** Restores $100\\%$ Vitality, $5 + \\text{STA}$ Health (minimum $1$; doubled with successful Medicine care or Fast Heal), $100\\%$ Essence, and clears `Exhausted`.\n\n---\n\n## DOMAIN 6: 14-TIER VOLUMETRIC SCALING MATRIX",
+    "text": "[RULE-MOV-03] Fatigue, Exhaustion & Recovery\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Fatigue & Recovery`; `rule-rest-recovery.md`\n- **Domain:** Movement & Locomotion\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Fatigue & Recovery`; `rule-rest-recovery.md`\n- **Exhaustion Stages:** 1. **Stage 1 (Winded):** -2 to all physical checks, cannot Sprint. 2. **Stage 2 (Fatigued):** Half movement speed, -4 to all checks. 3. **Stage 3 (Exhausted):** Ground speed reduced to 5 ft, -6 to all checks, takes 1 non-lethal damage per round of exertion. 4. **Stage 4 (Collapse):** Unconscious for 1d4 hours.\n- **Canonical Rest & Recovery:** - **Light Rest (1 hour) / Second Wind (1 KP, 1 min):** Recovers 10 + STA Vitality (minimum 5) and Key Mod Essence (minimum 1). - **Full Rest (8 hours):** Restores 100% Vitality, 5 + STA Health (minimum 1; doubled with successful Medicine care or Fast Heal), 100% Essence, and clears `Exhausted`. --- ## DOMAIN 6: 14-TIER VOLUMETRIC SCALING MATRIX",
     "tags": [
       "rule-mov-03",
       "fatigue,",
@@ -427,11 +423,11 @@
   },
   {
     "id": "rule-scl-01",
-    "title": "14 Size Categories & Multipliers",
+    "title": "14 Size Categories & Multipliers (1/12 to x320)",
     "domain": "volumetric scaling",
     "citation": "`docs/game_rules/operator/1.10 SCALING.md § Size Categories`",
     "formula": "",
-    "text": "[RULE-SCL-01] 14 Size Categories & Multipliers\nCitation: `docs/game_rules/operator/1.10 SCALING.md § Size Categories`\n- **Domain:** Volumetric Scaling\n- **Citation:** `docs/game_rules/operator/1.10 SCALING.md § Size Categories`\n- **The Master Scaling Table:**\n  | Size Category | Scaling Multiplier | STR Mod | Combat Mod | Stealth Mod | Max Dimension | Max Weight | Reach |\n  | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n  | **Miniscule** | $-5ds$ ($1/12$) | $-32$ | $+32$ | $+20$ | $< 1\\text{ in}$ | $< 1\\text{ oz}$ | $1\\text{ in}$ |\n  | **Fine** | $-4ds$ ($1/6$) | $-16$ | $+16$ | $+16$ | $< 6\\text{ in}$ | $< 1/8\\text{ lb}$| $6\\text{ in}$ |\n  | **Diminutive** | $-3ds$ ($1/3$) | $-8$ | $+8$ | $+12$ | $< 1\\text{ ft}$ | $< 1\\text{ lb}$ | $1\\text{ ft}$ |\n  | **Tiny** | $-2ds$ ($1/2$) | $-4$ | $+4$ | $+8$ | $< 2\\text{ ft}$ | $< 8\\text{ lbs}$ | $2\\text{ ft}$ |\n  | **Small** | $-1ds$ ($2/3$) | $-",
+    "text": "[RULE-SCL-01] 14 Size Categories & Multipliers (1/12 to x320)\nCitation: `docs/game_rules/operator/1.10 SCALING.md § Size Categories`\n- **Domain:** Volumetric Scaling\n- **Canonical Multipliers:** - Miniscule (1/12, STR -32, Combat +32), Fine (1/6, STR -16, Combat +16), Diminutive (1/3, STR -8, Combat +8), Tiny (0.5, STR -4, Combat +4), Small (2/3, STR -2, Combat +2), Medium (x1, STR 0, Combat 0), Large (x2, STR +4, Combat -2), Huge (x5, STR +8, Combat -4), Gargantuan (x10, STR +16, Combat -8), Colossal (x20, STR +32, Combat -12), Enormous (x40, STR +48, Combat -16), Titanic (x80, STR +64, Combat -24), Gigantic (x160, STR +80, Combat -32), Behemoth / Macro (x320, STR +96, Combat -48).",
     "tags": [
       "rule-scl-01",
       "size",
@@ -445,7 +441,7 @@
     "domain": "volumetric scaling",
     "citation": "`docs/game_rules/operator/1.10 SCALING.md § Special Rules for Starships`",
     "formula": "",
-    "text": "[RULE-SCL-02] Starship Proximity Indirect Damage\nCitation: `docs/game_rules/operator/1.10 SCALING.md § Special Rules for Starships`\n- **Domain:** Volumetric Scaling\n- **Citation:** `docs/game_rules/operator/1.10 SCALING.md § Special Rules for Starships`\n- **Rule Text:**\n  - Capital-scale weapons (Enormous+) vaporize smaller targets in the direct blast.\n  - In addition, they deal **$1/10\\text{ Indirect Damage}$** (overpressure, secondary shockwaves, debris) to all targets within a radius equal to:\n    $$\\text{Proximity Blast Radius} = \\frac{\\text{Attacker STR Modifier}}{2}\\text{ in feet}$$",
+    "text": "[RULE-SCL-02] Starship Proximity Indirect Damage\nCitation: `docs/game_rules/operator/1.10 SCALING.md § Special Rules for Starships`\n- **Domain:** Volumetric Scaling\n- **Citation:** `docs/game_rules/operator/1.10 SCALING.md § Special Rules for Starships`\n- **Rule Text:** - Capital-scale weapons (Enormous+) vaporize smaller targets in the direct blast. - In addition, they deal **1/10 Indirect Damage** (overpressure, secondary shockwaves, debris) to all targets within a radius equal to: Proximity Blast Radius = (Attacker STR Modifier / 2) in feet",
     "tags": [
       "rule-scl-02",
       "starship",
@@ -460,7 +456,7 @@
     "domain": "volumetric scaling & metaphysics",
     "citation": "`docs/game_rules/operator/1.10 SCALING.md § Meta-Tech`",
     "formula": "",
-    "text": "[RULE-SCL-03] Meta-Tech Invocation Scale Multiplier\nCitation: `docs/game_rules/operator/1.10 SCALING.md § Meta-Tech`\n- **Domain:** Volumetric Scaling & Metaphysics\n- **Citation:** `docs/game_rules/operator/1.10 SCALING.md § Meta-Tech`\n- **Rule:** When an Invocation or Meta-Tech emitter is installed on a vehicle/mecha chassis, all numerical parameters (Damage Dice, Range, Area of Effect) multiply by the chassis scale:\n  $$\\text{Final Invocation Dice} = \\text{Base Damage Dice} \\times \\text{Chassis Scale Multiplier}$$\n\n---\n\n## DOMAIN 7: ECONOMATRIX, MANUFACTURING & TECH LEVELS",
+    "text": "[RULE-SCL-03] Meta-Tech Invocation Scale Multiplier\nCitation: `docs/game_rules/operator/1.10 SCALING.md § Meta-Tech`\n- **Domain:** Volumetric Scaling & Metaphysics\n- **Citation:** `docs/game_rules/operator/1.10 SCALING.md § Meta-Tech`\n- **Rule:** When an Invocation or Meta-Tech emitter is installed on a vehicle/mecha chassis, all numerical parameters (Damage Dice, Range, Area of Effect) multiply by the chassis scale: Final Invocation Dice = Base Damage Dice * Chassis Scale Multiplier --- ## DOMAIN 7: ECONOMATRIX, MANUFACTURING & TECH LEVELS",
     "tags": [
       "rule-scl-03",
       "meta-tech",
@@ -475,7 +471,7 @@
     "domain": "economatrix",
     "citation": "`docs/game_rules/operator/2.00 ECONOMATRIX.md § Theoretical Framework`",
     "formula": "",
-    "text": "[RULE-ECO-01] Tangent Standard Curve (TSC)\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § Theoretical Framework`\n- **Domain:** Economatrix\n- **Citation:** `docs/game_rules/operator/2.00 ECONOMATRIX.md § Theoretical Framework`\n- **The Universal Valuation Equation & Linear Micro-Modifiers:**\n  $$\\text{Base Market Value (Credits)} = 10 \\times 4^{\\lfloor \\text{CR} / 5 \\rfloor} \\times \\text{Micro-Modifier}$$\n  - **Linear Micro-Modifiers:** $+0\\text{ CR} = \\times 1.00$, $+1\\text{ CR} = \\times 1.30$, $+2\\text{ CR} = \\times 1.75$, $+3\\text{ CR} = \\times 2.30$, $+4\\text{ CR} = \\times 3.00$; $-1\\text{ Flaw} = \\times 0.75$ (e.g., $\\text{CR } 18 = 1,472\\text{ Cr}$, $\\text{CR } 32 = 71,680\\text{ Cr}$).\n  - **Materials & Salvage:** Pristine raw materials $= 50\\%$ Market Value; Fence liquidation $= 10\\%$ base; Unrefined Scrap Mass $= 5\\times$ Credit Value.\n- **Standard Milestone Values:**\n  - $\\text{CR } 0$: $10\\text{ Credits}$ | $\\text{CR } 5$: $40\\text{ Credits}$ | $\\text{CR } 10$: $160\\text{ Credits}$ | $\\text{CR } 15$: $640\\text{ Credits}$ | $\\text{CR } 20$: $2,560\\text{ Credits}$ | $\\text{CR } 25$: $10,240\\text{ Credits}$ | $\\text{CR } 30$: $40,960\\text{ Credits}$.",
+    "text": "[RULE-ECO-01] Tangent Standard Curve (TSC)\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § Theoretical Framework`\n- **Domain:** Economatrix\n- **Citation:** `docs/game_rules/operator/2.00 ECONOMATRIX.md § Theoretical Framework`\n- **The Universal Valuation Equation & Linear Micro-Modifiers:** Base Market Value (Credits) = 10 * 4^{\\lfloor CR / 5 \\rfloor} * Micro-Modifier - **Linear Micro-Modifiers:** +0 CR = * 1.00, +1 CR = * 1.30, +2 CR = * 1.75, +3 CR = * 2.30, +4 CR = * 3.00; -1 Flaw = * 0.75 (e.g., CR 18 = 1,472 Cr, CR 32 = 71,680 Cr). - **Materials & Salvage:** Pristine raw materials = 50% Market Value; Fence liquidation = 10% base; Unrefined Scrap Mass = 5* Credit Value.\n- **Standard Milestone Values:** - CR 0: 10 Credits | CR 5: 40 Credits | CR 10: 160 Credits | CR 15: 640 Credits | CR 20: 2,560 Credits | CR 25: 10,240 Credits | CR 30: 40,960 Credits.",
     "tags": [
       "rule-eco-01",
       "tangent",
@@ -490,7 +486,7 @@
     "domain": "economatrix",
     "citation": "`docs/game_rules/operator/2.00 ECONOMATRIX.md § The Wealth Matrix`",
     "formula": "",
-    "text": "[RULE-ECO-02] The Golden Rule of Tangent Wealth\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § The Wealth Matrix`\n- **Domain:** Economatrix\n- **Citation:** `docs/game_rules/operator/2.00 ECONOMATRIX.md § The Wealth Matrix`\n- **Rule Text:**\n  $$\\text{Purchase CR} = \\text{Crafting CR} \\le \\text{Wealth Score}$$\n  - A character may automatically requisition/purchase any item whose Crafting CR is less than or equal to their Wealth Score without depleting liquid credits or reducing their Wealth Score.",
+    "text": "[RULE-ECO-02] The Golden Rule of Tangent Wealth\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § The Wealth Matrix`\n- **Domain:** Economatrix\n- **Citation:** `docs/game_rules/operator/2.00 ECONOMATRIX.md § The Wealth Matrix`\n- **Rule Text:** Purchase CR = Crafting CR <= Wealth Score - A character may automatically requisition/purchase any item whose Crafting CR is less than or equal to their Wealth Score without depleting liquid credits or reducing their Wealth Score.",
     "tags": [
       "rule-eco-02",
       "the",
@@ -502,15 +498,15 @@
   },
   {
     "id": "rule-eco-03",
-    "title": "Crafting DC Composition (Design Aspects, Sockets & TL/ML Modifiers)",
+    "title": "Crafting CR Composition (Design Aspects, Sockets & TL/ML Modifiers)",
     "domain": "economatrix",
     "citation": "`docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.3`; `99.Tech.Weaponry.ForgeProtocol.md § 7`",
     "formula": "",
-    "text": "[RULE-ECO-03] Crafting DC Composition (Design Aspects, Sockets & TL/ML Modifiers)\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.3`; `99.Tech.Weaponry.ForgeProtocol.md § 7`\n- **Domain:** Economatrix\n- **Citation:** `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.3`; `99.Tech.Weaponry.ForgeProtocol.md § 7`\n- **Rule:** Item price is determined solely by its final **Crafting DC / CR** via $\\text{Value (Cr)} = 10 \\times 4^{(\\text{DC} / 5)}$. Tech Level (TL) and Meta Level (ML) do not multiply price directly; instead, design aspects, socket upgrades ($+5\\text{ DC}$, or $+10\\text{ DC}$ for TL4/TL5 items), Meta-Tech enhancements ($+5\\text{ DC/socket}$), active imbuements ($15 + \\text{Invocation Rank} + \\text{TL Mod}$), regional rarity ($+5\\text{ DC}$), and cultural skins modify the **Crafting DC**.",
+    "text": "[RULE-ECO-03] Crafting CR Composition (Design Aspects, Sockets & TL/ML Modifiers)\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.3`; `99.Tech.Weaponry.ForgeProtocol.md § 7`\n- **Domain:** Economatrix\n- **Rule:** Item price is determined solely by its final **Crafting CR** via Value (Credits) = 10 * 4^(floor(CR / 5)) * MicroMod. Tech Level (TL) and Meta Level (ML) do not multiply price directly; instead, design aspects, socket upgrades (+5 CR, or +10 CR for TL4/TL5 items), Meta-Tech enhancements (+5 CR/socket), active imbuements (15 + Invocation Rank + TL Mod), regional rarity (+5 CR), and cultural skins modify the **Crafting CR**.",
     "tags": [
       "rule-eco-03",
       "crafting",
-      "dc",
+      "cr",
       "composition",
       "tech",
       "meta",
@@ -523,7 +519,7 @@
     "domain": "economatrix & technology",
     "citation": "`docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.01`; `99. TECHNOLOGY.md`",
     "formula": "",
-    "text": "[RULE-ECO-04] Tech Level (TL 0–5) Classifications\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.01`; `99. TECHNOLOGY.md`\n- **Domain:** Economatrix & Technology\n- **Citation:** `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.01`; `99. TECHNOLOGY.md`\n- **The 6 Tech Eras:**\n  - **TL 0 (Primitive / Archaic):** Forged iron, black powder, bows, mechanical gears.\n  - **TL 1 (Industrial / Mechanical):** Combustion engines, rifled ballistics, hydraulic steel plating.\n  - **TL 2 (Advanced Electronic / Modern):** Microchips, Kevlar, early railguns, titanium alloys.\n  - **TL 3 (Interstellar / Cybernetic - Baseline):** Plasma accelerators, neural cyberware, deflector shields, FTL warp drives.\n  - **TL 4 (Nanotech / Hard-Light):** Programmable smart-matter, photonic barriers, cold fusion, bio-synthetic clones.\n  - **TL 5 (Precursor / Singularity):** Dimensional folding, dark energy manipulation, self-repairing chronomet",
+    "text": "[RULE-ECO-04] Tech Level (TL 0–5) Classifications\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.01`; `99. TECHNOLOGY.md`\n- **Domain:** Economatrix & Technology\n- **Citation:** `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.01`; `99. TECHNOLOGY.md`\n- **The 6 Tech Eras:** - **TL 0 (Primitive / Archaic):** Forged iron, black powder, bows, mechanical gears. - **TL 1 (Industrial / Mechanical):** Combustion engines, rifled ballistics, hydraulic steel plating. - **TL 2 (Advanced Electronic / Modern):** Microchips, Kevlar, early railguns, titanium alloys. - **TL 3 (Interstellar / Cybernetic - Baseline):** Plasma accelerators, neural cyberware, deflector shields, FTL warp drives. - **TL 4 (Nanotech / Hard-Light):** Programmable smart-matter, photonic barriers, cold fusion, bio-synthetic clones. - **TL 5 (Precursor / Singularity):** Dimensional folding, dark energy manipulation, self-repairing chronomet",
     "tags": [
       "rule-eco-04",
       "tech",
@@ -539,7 +535,7 @@
     "domain": "economatrix",
     "citation": "`docs/game_rules/operator/2.00 ECONOMATRIX.md § 4.01 Crafting Timetables`",
     "formula": "",
-    "text": "[RULE-ECO-05] 7-Tier Crafting Timetables\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § 4.01 Crafting Timetables`\n- **Domain:** Economatrix\n- **Citation:** `docs/game_rules/operator/2.00 ECONOMATRIX.md § 4.01 Crafting Timetables`\n- **Tiers:**\n  - **Tier 1:** 1 Hour (Consumables, ammunition, field repairs).\n  - **Tier 2:** 8 Hours (Personal weapons, light cyberware, small modifications).\n  - **Tier 3:** 1–3 Days (Powered armor, heavy ordnance, targeting modules).\n  - **Tier 4:** 1–2 Weeks (Atmospheric flyers, industrial machinery, clinic implants).\n  - **Tier 5:** 1 Month (Light spacecraft, armored mecha, orbital shuttles).\n  - **Tier 6:** 6 Months (Frigates, capital escort ships, orbital defense batteries).\n  - **Tier 7:** Years / Megastructures (Dreadnoughts, space stations, planetary terraformers).\n\n---\n\n## DOMAIN 8: METAPHYSICS TRIAD, DISCIPLINES & INVOCATIONS",
+    "text": "[RULE-ECO-05] 7-Tier Crafting Timetables\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § 4.01 Crafting Timetables`\n- **Domain:** Economatrix\n- **Citation:** `docs/game_rules/operator/2.00 ECONOMATRIX.md § 4.01 Crafting Timetables`\n- **Tiers:** - **Tier 1:** 1 Hour (Consumables, ammunition, field repairs). - **Tier 2:** 8 Hours (Personal weapons, light cyberware, small modifications). - **Tier 3:** 1–3 Days (Powered armor, heavy ordnance, targeting modules). - **Tier 4:** 1–2 Weeks (Atmospheric flyers, industrial machinery, clinic implants). - **Tier 5:** 1 Month (Light spacecraft, armored mecha, orbital shuttles). - **Tier 6:** 6 Months (Frigates, capital escort ships, orbital defense batteries). - **Tier 7:** Years / Megastructures (Dreadnoughts, space stations, planetary terraformers). --- ## DOMAIN 8: METAPHYSICS TRIAD, DISCIPLINES & INVOCATIONS",
     "tags": [
       "rule-eco-05",
       "7-tier",
@@ -553,7 +549,7 @@
     "domain": "metaphysics",
     "citation": "`docs/game_rules/operator/4.00 METAPHYSICS.md § Skills Breakdown`",
     "formula": "",
-    "text": "[RULE-META-01] The Metaphysics Triad\nCitation: `docs/game_rules/operator/4.00 METAPHYSICS.md § Skills Breakdown`\n- **Domain:** Metaphysics\n- **Citation:** `docs/game_rules/operator/4.00 METAPHYSICS.md § Skills Breakdown`\n- **The Triad Structure:**\n  1. **Attune Skill:** General energy drawing and channeling skill. Sets the **Challenge Rating (CR)** of the resistance or attack check.\n  2. **Discipline Skill:** Manipulates metaphysical patterns. Sets **Severity and Damage Dice**.\n  3. **Invocations:** Codified muscle memory. Invocations allow casters to **\"Take 10\"** by default on Discipline checks for operational safety.",
+    "text": "[RULE-META-01] The Metaphysics Triad\nCitation: `docs/game_rules/operator/4.00 METAPHYSICS.md § Skills Breakdown`\n- **Domain:** Metaphysics\n- **Citation:** `docs/game_rules/operator/4.00 METAPHYSICS.md § Skills Breakdown`\n- **The Triad Structure:** 1. **Attune Skill:** General energy drawing and channeling skill. Sets the **Challenge Rating (CR)** of the resistance or attack check. 2. **Discipline Skill:** Manipulates metaphysical patterns. Sets **Severity and Damage Dice**. 3. **Invocations:** Codified muscle memory. Invocations allow casters to **\"Take 10\"** by default on Discipline checks for operational safety.",
     "tags": [
       "rule-meta-01",
       "the",
@@ -563,11 +559,11 @@
   },
   {
     "id": "rule-meta-02",
-    "title": "Potency Calculation & \"Take 10\" Rule",
+    "title": "Potency Calculation, Universal 1d8 Scaling & Take-10 Rule (LAW-52)",
     "domain": "metaphysics",
-    "citation": "`docs/game_rules/operator/4.00 METAPHYSICS.md § The Mechanics of Casting`",
+    "citation": "`docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-52`; `docs/game_rules/operator/4.00 METAPHYSICS.md`",
     "formula": "",
-    "text": "[RULE-META-02] Potency Calculation & \"Take 10\" Rule\nCitation: `docs/game_rules/operator/4.00 METAPHYSICS.md § The Mechanics of Casting`\n- **Domain:** Metaphysics\n- **Citation:** `docs/game_rules/operator/4.00 METAPHYSICS.md § The Mechanics of Casting`\n- **Potency Formula:**\n  $$\\text{Potency Score} = \\text{Key Ability} + \\text{Discipline Skill Level} + \\text{Invocation Level} + 10 \\quad \\text{(or } 2d10\\text{)}$$\n  - Casters Take 10 by default to prevent catastrophic failure during tactical operations. They may opt to roll $2d10$ when attempting higher results.",
+    "text": "[RULE-META-02] Potency Calculation, Universal 1d8 Scaling & Take-10 Rule (LAW-52)\nCitation: `docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-52`; `docs/game_rules/operator/4.00 METAPHYSICS.md`\n- **Domain:** Metaphysics\n- **Potency Formula & Output Scaling (LAW-52):** - Potency Score = Key Ability + Discipline Skill Level + Invocation Level + 10 (or 2d10 under duress). - Universal Output Die: **1d8 base + 1d8 per Stage (1-4) + 1d8 per Invocation Rank** (downgrade to d6 for Small AoE or d4 for Large AoE). - Metaphysics uses **0 Karma Points (LAW-20)**.",
     "tags": [
       "rule-meta-02",
       "potency",
@@ -583,7 +579,7 @@
     "domain": "metaphysics",
     "citation": "`docs/game_rules/operator/4.00 METAPHYSICS.md § Disciplines`",
     "formula": "",
-    "text": "[RULE-META-03] The 6 Core Disciplines\nCitation: `docs/game_rules/operator/4.00 METAPHYSICS.md § Disciplines`\n- **Domain:** Metaphysics\n- **Citation:** `docs/game_rules/operator/4.00 METAPHYSICS.md § Disciplines`\n- **Disciplines:**\n  1. **Dimension:** Teleportation, spatial distortion, pocket dimensions, gateway transit.\n  2. **Energy:** Thermal, electrical, acoustic, and radiant energy channeling.\n  3. **Entropy:** Decay, thermal dissipation, kinetic dampening, molecular breakdown.\n  4. **Illusion:** Sensory deception, hard-light holocasting, light bending, phantasms.\n  5. **Matter:** Telekinesis, transmutation, density control, molecular restructuring.\n  6. **Mental:** Telepathy, thought-shielding, sensory empathy, emotional influence.",
+    "text": "[RULE-META-03] The 6 Core Disciplines\nCitation: `docs/game_rules/operator/4.00 METAPHYSICS.md § Disciplines`\n- **Domain:** Metaphysics\n- **Citation:** `docs/game_rules/operator/4.00 METAPHYSICS.md § Disciplines`\n- **Disciplines:** 1. **Dimension:** Teleportation, spatial distortion, pocket dimensions, gateway transit. 2. **Energy:** Thermal, electrical, acoustic, and radiant energy channeling. 3. **Entropy:** Decay, thermal dissipation, kinetic dampening, molecular breakdown. 4. **Illusion:** Sensory deception, hard-light holocasting, light bending, phantasms. 5. **Matter:** Telekinesis, transmutation, density control, molecular restructuring. 6. **Mental:** Telepathy, thought-shielding, sensory empathy, emotional influence.",
     "tags": [
       "rule-meta-03",
       "the",
@@ -597,7 +593,7 @@
     "domain": "metaphysics",
     "citation": "`docs/game_rules/operator/4.00 METAPHYSICS.md § Source Attribute`",
     "formula": "",
-    "text": "[RULE-META-04] Key Abilities & Awakening Sources\nCitation: `docs/game_rules/operator/4.00 METAPHYSICS.md § Source Attribute`\n- **Domain:** Metaphysics\n- **Citation:** `docs/game_rules/operator/4.00 METAPHYSICS.md § Source Attribute`\n- **Attunement Sources:**\n  - **Intellect (INT):** Psychic, Arcane, Akashic schools (Logic and Pattern manipulation).\n  - **Wisdom (WIS):** Divine, Nature, Cosmic schools (Intuition and Faith resonance).\n  - **Charisma (CHA):** Bardic, Hereditary, Granted schools (Willpower projection and Dominance).",
+    "text": "[RULE-META-04] Key Abilities & Awakening Sources\nCitation: `docs/game_rules/operator/4.00 METAPHYSICS.md § Source Attribute`\n- **Domain:** Metaphysics\n- **Citation:** `docs/game_rules/operator/4.00 METAPHYSICS.md § Source Attribute`\n- **Attunement Sources:** - **Intellect (INT):** Psychic, Arcane, Akashic schools (Logic and Pattern manipulation). - **Wisdom (WIS):** Divine, Nature, Cosmic schools (Intuition and Faith resonance). - **Charisma (CHA):** Bardic, Hereditary, Granted schools (Willpower projection and Dominance).",
     "tags": [
       "rule-meta-04",
       "key",
@@ -608,11 +604,11 @@
   },
   {
     "id": "rule-meta-05",
-    "title": "Internalized Strain & Metaphysic Surges",
+    "title": "Essence Pool, Overchannel Burn (LAW-54) & Metaphysic Surges",
     "domain": "metaphysics",
-    "citation": "`docs/game_rules/operator/4.00 METAPHYSICS.md § Criticals & Failure`",
+    "citation": "`docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-54`; `docs/game_rules/operator/4.00 METAPHYSICS.md`",
     "formula": "",
-    "text": "[RULE-META-05] Internalized Strain, Overchannel Burn & Metaphysic Surges\nCitation: `docs/game_rules/operator/4.00 METAPHYSICS.md § Criticals & Failure`\n- **Domain:** Metaphysics\n- **Citation:** `docs/game_rules/operator/4.00 METAPHYSICS.md § Criticals & Failure`\n- **Failure & Overchannel Consequences:**\n  - **Essence Pool:** $(\\text{STR} + \\text{AGI} + \\text{STA} + \\text{INT} + \\text{WIS} + \\text{CHA}) + \\text{Attune Rank} + \\sum \\text{Discipline Ranks}$.\n  - **Overchannel Burn:** Spending past 0 Essence inflicts **$2\\text{ direct Health Damage}$** per point overchanneled (bypasses Vitality, Armor DR, and Stamina) plus a Fortitude Save ($\\text{CR } 10 + \\text{Overchanneled Points}$) to avoid falling Unconscious.\n  - **Internalized Strain:** Failing a casting check inflicts **$1\\text{ point of Non-Lethal Damage per } 5\\text{ points of failure}$** (bypasses Stamina and Armor DR).\n  - **Energy Surge ($\\text{Attune Check } \\le 0$):** Uncontrolled energy discharge hitting random allies or exploding in a radius.\n  - **Fizzle / Transposition ($\\text{Discipline Check } \\le 0$):** The effect fails or mutates into an inverted power manifestation.\n\n---\n\n## DOMAIN 9: MODULAR ENTITIES: COMPANIONS, VEHICLES & MECHA",
+    "text": "[RULE-META-05] Essence Pool, Overchannel Burn (LAW-54) & Metaphysic Surges\nCitation: `docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-54`; `docs/game_rules/operator/4.00 METAPHYSICS.md`\n- **Domain:** Metaphysics\n- **Essence Economy & Overchannel Burn (LAW-54):** - **Essence Pool:** (STR + AGI + STA + INT + WIS + CHA) + Permanent Attune Rank (min 1 when awakened). - **Essence Cost by CR:** CR 5-10 = 0 Essence | CR 15 = 1 Essence | +1 Essence per +5 CR step. - **Overchannel Burn (LAW-54):** Casting past 0 Essence inflicts **2 Vitality damage per 1 Essence overdrawn** (bypasses Armor DR and Stamina; depletes Vitality first and overflows into Health at 0 Vitality) plus a Fortitude Save (CR 10 + Overchanneled Essence) to avoid Unconsciousness. - **Internalized Strain & Surges:** Attune Check <= 0 triggers an Energy Surge; Discipline Check <= 0 causes Fizzle / Transposition.",
     "tags": [
       "rule-meta-05",
       "internalized",
@@ -627,7 +623,7 @@
     "domain": "modular entities",
     "citation": "`docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § Acquisition`; `mechanicsData.js`",
     "formula": "",
-    "text": "[RULE-COMP-01] Companion Feature Unlock & 40 CP Formula\nCitation: `docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § Acquisition`; `mechanicsData.js`\n- **Domain:** Modular Entities\n- **Citation:** `docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § Acquisition`; `mechanicsData.js`\n- **Access Mandate:**\n  - Companions cannot be purchased as simple equipment. Access requires purchasing the **Companion Feature**:\n    - **Cost:** $3\\text{ CP}$ (Prerequisite: Charisma $\\ge 1$).\n    - **Initial Cohort Budget:** $40\\text{ CP Base Budget}$.\n  - **Ranked Progression:**\n    - Taking the feature a 2nd time allows either unlocking a second $40\\text{ CP}$ cohort OR adding $+10\\text{ CP}$ to an existing companion's budget (Rank 1: $40\\text{ CP}$, Rank 2: $50\\text{ CP}$, Rank 3: $60\\text{ CP}$, etc.).",
+    "text": "[RULE-COMP-01] Companion Feature Unlock & 40 CP Formula\nCitation: `docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § Acquisition`; `mechanicsData.js`\n- **Domain:** Modular Entities\n- **Citation:** `docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § Acquisition`; `mechanicsData.js`\n- **Access Mandate:** - Companions cannot be purchased as simple equipment. Access requires purchasing the **Companion Feature**: - **Cost:** 3 CP (Prerequisite: Charisma >= 1). - **Initial Cohort Budget:** 40 CP Base Budget. - **Ranked Progression:** - Taking the feature a 2nd time allows either unlocking a second 40 CP cohort OR adding +10 CP to an existing companion's budget (Rank 1: 40 CP, Rank 2: 50 CP, Rank 3: 60 CP, etc.).",
     "tags": [
       "rule-comp-01",
       "companion",
@@ -642,7 +638,7 @@
     "domain": "modular entities",
     "citation": "`docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § 3. Construction`",
     "formula": "",
-    "text": "[RULE-COMP-02] Modular Construction Matrix (Form + Function)\nCitation: `docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § 3. Construction`\n- **Domain:** Modular Entities\n- **Citation:** `docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § 3. Construction`\n- **Budget Division:**\n  $$\\text{Base Companion Budget (40 CP)} = \\text{Form Package (15 CP)} + \\text{Function Package (25 CP)}$$\n  - **Form Package ($15\\text{ CP}$):** Determines physical anatomy, size category, baseline structure, natural weaponry, and movement modes.\n  - **Function Package ($25\\text{ CP}$):** Determines behavioral AI/instincts, attribute bonuses, trained skills, and specialized protocols (Guardian, Scout, Interceptor).",
+    "text": "[RULE-COMP-02] Modular Construction Matrix (Form + Function)\nCitation: `docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § 3. Construction`\n- **Domain:** Modular Entities\n- **Citation:** `docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § 3. Construction`\n- **Budget Division:** Base Companion Budget (40 CP) = Form Package (15 CP) + Function Package (25 CP) - **Form Package (15 CP):** Determines physical anatomy, size category, baseline structure, natural weaponry, and movement modes. - **Function Package (25 CP):** Determines behavioral AI/instincts, attribute bonuses, trained skills, and specialized protocols (Guardian, Scout, Interceptor).",
     "tags": [
       "rule-comp-02",
       "modular",
@@ -658,7 +654,7 @@
     "domain": "modular entities",
     "citation": "`docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § Step 1`",
     "formula": "",
-    "text": "[RULE-COMP-03] Companion Chassis Typologies\nCitation: `docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § Step 1`\n- **Domain:** Modular Entities\n- **Citation:** `docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § Step 1`\n- **Chassis Types:**\n  - **Biological:** Possesses Vitality and Health; recovers through natural rest and medicine.\n  - **Synthetic:** Structure Points ($60\\text{ SP Base for Medium}$, scaled by size tier); zero Vitality; immune to non-lethal, poison, disease, fatigue; repaired via Engineering.\n  - **Metaphysical:** Uses Essence as health buffer; incorporeal grapple immunity; recovers via attunement rest.",
+    "text": "[RULE-COMP-03] Companion Chassis Typologies\nCitation: `docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § Step 1`\n- **Domain:** Modular Entities\n- **Citation:** `docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § Step 1`\n- **Chassis Types:** - **Biological:** Possesses Vitality and Health; recovers through natural rest and medicine. - **Synthetic:** Structure Points (60 SP Base for Medium, scaled by size tier); zero Vitality; immune to non-lethal, poison, disease, fatigue; repaired via Engineering. - **Metaphysical:** Uses Essence as health buffer; incorporeal grapple immunity; recovers via attunement rest.",
     "tags": [
       "rule-comp-03",
       "companion",
@@ -672,7 +668,7 @@
     "domain": "vehicles & mecha",
     "citation": "`docs/game_rules/architect/99. TECHNOLOGY, MECHA MATRIX.md`; `3.00 COMBAT.md § 3.00.11`",
     "formula": "",
-    "text": "[RULE-VEH-01] Mecha Taxonomy — Vehicles Across All Form Factors\nCitation: `docs/game_rules/architect/99. TECHNOLOGY, MECHA MATRIX.md`; `3.00 COMBAT.md § 3.00.11`\n- **Domain:** Vehicles & Mecha\n- **Citation:** `docs/game_rules/architect/99. TECHNOLOGY, MECHA MATRIX.md`; `3.00 COMBAT.md § 3.00.11`\n- **Universal Vehicle Definition:**\n  - In the Tangent system, **Mecha encompasses vehicles of all sorts across the entire technological spectrum**:\n    - **Personal / Micro-Conveyances:** Hoverboards, jump-harnesses, grav-skiffs.\n    - **Wheeled & Ground Vehicles:** Motorcycles, technicals, armored rovers, personnel carriers, tanks.\n    - **Exoskeletons & Power Armor:** Powered battle frames, industrial power armor, heavy boarding suits.\n    - **Tactical Walkers:** Bipedal scout walkers, heavy assault bipeds, multipedal artillery walkers.\n    - **Atmospheric Aircraft:** Fighter jets, supersonic interceptors, VTOL gunships, planetary shuttles.\n    - **Space",
+    "text": "[RULE-VEH-01] Mecha Taxonomy — Vehicles Across All Form Factors\nCitation: `docs/game_rules/architect/99. TECHNOLOGY, MECHA MATRIX.md`; `3.00 COMBAT.md § 3.00.11`\n- **Domain:** Vehicles & Mecha\n- **Citation:** `docs/game_rules/architect/99. TECHNOLOGY, MECHA MATRIX.md`; `3.00 COMBAT.md § 3.00.11`\n- **Universal Vehicle Definition:** - In the Tangent system, **Mecha encompasses vehicles of all sorts across the entire technological spectrum**: - **Personal / Micro-Conveyances:** Hoverboards, jump-harnesses, grav-skiffs. - **Wheeled & Ground Vehicles:** Motorcycles, technicals, armored rovers, personnel carriers, tanks. - **Exoskeletons & Power Armor:** Powered battle frames, industrial power armor, heavy boarding suits. - **Tactical Walkers:** Bipedal scout walkers, heavy assault bipeds, multipedal artillery walkers. - **Atmospheric Aircraft:** Fighter jets, supersonic interceptors, VTOL gunships, planetary shuttles. - **Space",
     "tags": [
       "rule-veh-01",
       "mecha",
@@ -690,7 +686,7 @@
     "domain": "technology & augmentations",
     "citation": "`docs/game_rules/architect/99. TECHNOLOGY, AUGMENTATIONS MATRIX.md`; `1.08 FEATURES.md`",
     "formula": "",
-    "text": "[RULE-TECH-01] Augmentation System: Body Alteration Tiers (No Max Strain)\nCitation: `docs/game_rules/architect/99. TECHNOLOGY, AUGMENTATIONS MATRIX.md`; `1.08 FEATURES.md`\n- **Domain:** Technology & Augmentations\n- **Citation:** `docs/game_rules/architect/99. TECHNOLOGY, AUGMENTATIONS MATRIX.md`; `1.08 FEATURES.md`\n- **Strain Removal:**\n  - **There is NO maximum strain score limiting cyberware or bioware installations.**\n- **The 3 Body Alteration Tiers:**\n  | Augmentation Tier | Body Alteration % | Feature Required | Mechanical Scope & Access |\n  | :--- | :---: | :--- | :--- |\n  | **Augmentation (Tier 1)** | $< 20\\%$ | **Augmented** (3 CP) | Minor cybernetic limbs, neural interfaces, sensory upgrades, standard dermal plating, utility implants. |\n  | **Heavy Augmentation (Tier 2)**| $< 50\\%$ | **Heavy Augmentations** (3 CP, Prereq: Augmented, STA 2) | Intensive industrial/military replacements, heavy skeletal reinforcement, high-DR armor plating, bulky combat",
+    "text": "[RULE-TECH-01] Augmentation System: Body Alteration Tiers (No Max Strain)\nCitation: `docs/game_rules/architect/99. TECHNOLOGY, AUGMENTATIONS MATRIX.md`; `1.08 FEATURES.md`\n- **Domain:** Technology & Augmentations\n- **Citation:** `docs/game_rules/architect/99. TECHNOLOGY, AUGMENTATIONS MATRIX.md`; `1.08 FEATURES.md`\n- **Strain Removal:** - **There is NO maximum strain score limiting cyberware or bioware installations.**\n- **The 3 Body Alteration Tiers:** | Augmentation Tier | Body Alteration % | Feature Required | Mechanical Scope & Access | | :--- | :---: | :--- | :--- | | **Augmentation (Tier 1)** | < 20% | **Augmented** (3 CP) | Minor cybernetic limbs, neural interfaces, sensory upgrades, standard dermal plating, utility implants. | | **Heavy Augmentation (Tier 2)**| < 50% | **Heavy Augmentations** (3 CP, Prereq: Augmented, STA 2) | Intensive industrial/military replacements, heavy skeletal reinforcement, high-DR armor plating, bulky combat",
     "tags": [
       "rule-tech-01",
       "augmentation",
@@ -709,7 +705,7 @@
     "domain": "environmental hazards",
     "citation": "`docs/game_rules/operator/3.00 COMBAT.md § Zero-G`; `rule-zero-g-environmental-hazards.md`",
     "formula": "",
-    "text": "[RULE-HAZ-01] Zero-G Locomotion & Vacuum Decompression\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Zero-G`; `rule-zero-g-environmental-hazards.md`\n- **Domain:** Environmental Hazards\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Zero-G`; `rule-zero-g-environmental-hazards.md`\n- **Rules:**\n  - **Zero-G Maneuvering:** Requires **Reflex Check (CR 14)** when executing abrupt directional thrust maneuvers; failure results in tumbling and $-4\\text{ to-hit}$.\n  - **Inertial Drift:** Unanchored movement continues unabated in a straight vector each round until reverse thrusters or solid impact occurs.\n  - **Vacuum Decompression:** Biological entities exposed to hard vacuum lose all VP instantly and suffer $2\\text{ HP damage per round}$ from explosive decompression and hypoxia.",
+    "text": "[RULE-HAZ-01] Zero-G Locomotion & Vacuum Decompression\nCitation: `docs/game_rules/operator/3.00 COMBAT.md § Zero-G`; `rule-zero-g-environmental-hazards.md`\n- **Domain:** Environmental Hazards\n- **Citation:** `docs/game_rules/operator/3.00 COMBAT.md § Zero-G`; `rule-zero-g-environmental-hazards.md`\n- **Rules:** - **Zero-G Maneuvering:** Requires **Reflex Check (CR 14)** when executing abrupt directional thrust maneuvers; failure results in tumbling and -4 to-hit. - **Inertial Drift:** Unanchored movement continues unabated in a straight vector each round until reverse thrusters or solid impact occurs. - **Vacuum Decompression:** Biological entities exposed to hard vacuum lose all VP instantly and suffer 2 HP damage per round from explosive decompression and hypoxia.",
     "tags": [
       "rule-haz-01",
       "zero-g",
@@ -724,7 +720,7 @@
     "domain": "conditions & status effects",
     "citation": "`src/data/omnicortex/rules/rule-status-effects-matrix.md`; `3.00 COMBAT.md`",
     "formula": "",
-    "text": "[RULE-STAT-01] Core Status Conditions Matrix\nCitation: `src/data/omnicortex/rules/rule-status-effects-matrix.md`; `3.00 COMBAT.md`\n- **Domain:** Conditions & Status Effects\n- **Citation:** `src/data/omnicortex/rules/rule-status-effects-matrix.md`; `3.00 COMBAT.md`\n- **Condition Definitions:**\n  | Condition | Mechanical Effects & Restrictions | Removal / Duration |\n  | :--- | :--- | :--- |\n  | **Stunned** | Cannot take actions or reactions. Armor DR reduced by $2$. | 1 round per point failed on Reason Save. |\n  | **Winded** | $-2\\text{ penalty}$ to all actions; cannot run or sprint. | Fortitude check or 1 round rest. |\n  | **Disarmed** | Drops held weapon/item $1d6\\text{ ft}$ away. | Action required to retrieve weapon. |\n  | **Hobbled** | Movement speed reduced by $50\\%$; cannot jump or charge. | 1 round per point failed on Might Save. |\n  | **Prone** | $-2\\text{ Strike}$ in melee; $+2\\text{ Def}$ vs ranged; granting $",
+    "text": "[RULE-STAT-01] Core Status Conditions Matrix\nCitation: `src/data/omnicortex/rules/rule-status-effects-matrix.md`; `3.00 COMBAT.md`\n- **Domain:** Conditions & Status Effects\n- **Citation:** `src/data/omnicortex/rules/rule-status-effects-matrix.md`; `3.00 COMBAT.md`\n- **Condition Definitions:** | Condition | Mechanical Effects & Restrictions | Removal / Duration | | :--- | :--- | :--- | | **Stunned** | Cannot take actions or reactions. Armor DR reduced by 2. | 1 round per point failed on Reason Save. | | **Winded** | -2 penalty to all actions; cannot run or sprint. | Fortitude check or 1 round rest. | | **Disarmed** | Drops held weapon/item 1d6 ft away. | Action required to retrieve weapon. | | **Hobbled** | Movement speed reduced by 50%; cannot jump or charge. | 1 round per point failed on Might Save. | | **Prone** | -2 Strike in melee; +2 Def vs ranged; granting $",
     "tags": [
       "rule-stat-01",
       "core",

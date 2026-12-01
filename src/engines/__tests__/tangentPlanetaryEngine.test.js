@@ -2,17 +2,21 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   parseUWP,
+  parseTWP,
   formatUWP,
+  formatTWP,
   getGravityDetails,
   getAtmosphereDetails,
   deriveTradeCodes,
   calculateCommodityModifiers,
   getMarketAvailabilityCap,
   calculateHazardDC,
+  calculateHazardCR,
   generateProceduralPlanet,
   evaluateCivilizationArchetype,
   computePlanetaryStats
 } from '../tangentPlanetaryEngine.js';
+import { TRADE_CODE_DEFINITIONS } from '../../constants/worldbuilding.js';
 
 describe('Tangent SF RP — Phase 5 Planetary Design Calculation Engine (Plan 28)', () => {
   it('parses and formats Universal World Profile (UWP/TWP) strings accurately', () => {
@@ -84,6 +88,14 @@ describe('Tangent SF RP — Phase 5 Planetary Design Calculation Engine (Plan 28
     const desertCodes = deriveTradeCodes(desertWorld);
     assert.ok(desertCodes.includes('De'), 'Should have De code');
     assert.ok(desertCodes.includes('Na'), 'Should have Na code');
+
+    // 6. Mining (Mi): (Size 7+ or Atmos 0-1 w/ Size > 0), Hydro 0-3, Pop 4-8 (19th Trade Code)
+    const miningWorld = { size: 8, atmosphere: 1, hydrography: 2, population: 6, government: 4, lawLevel: 4, techLevel: 3 };
+    const miningCodes = deriveTradeCodes(miningWorld);
+    assert.ok(miningCodes.includes('Mi'), 'Should derive Mi (Mining) trade code');
+    assert.equal(Object.keys(TRADE_CODE_DEFINITIONS).length, 19);
+    assert.equal(formatTWP(parseTWP('A:8:1:2:6:4:4:3:1')), 'A:8:1:2:6:4:4:3:1');
+    assert.equal(calculateHazardCR('Extreme', 1, 8), calculateHazardDC('Extreme', 1, 8));
   });
 
   it('calculates commodity supply and demand market price shifts', () => {

@@ -4,7 +4,7 @@ name: "Insight"
 type: social
 subtype: "manipulation"
 category: skills
-governing_attribute: "Wisdom (or Charisma for active social maneuvering)"
+governing_attribute: "Wisdom (LAW-44 Perception Track: WIS + Insight + INT Mod; or CHA for social maneuvering)"
 description: "Insight is the skill of understanding and empathizing with others. It reflects a character's ability to comprehend and appropriately react to both broad problems of society and interpersonal struggles. Insight is used whenever a character needs to understand the emotions and feelings of others, whether it's to avoid conflict or to build relationships. This can include things like identifying social cues, taking others' perspectives, demonstrating empathy and compassion, and showing concern for the feelings of others. The skill of understanding and empathizing with others. It reflects a character's ability to comprehend and appropriately react to both broad societal problems and interpersonal struggles. Insight is used to read emotions, detect lies, and understand hidden motives."
 specialties:
   - "Lie Detection: Catching subtle facial tics, vocal pitch spikes, and pupil dilations that expose falsehoods."

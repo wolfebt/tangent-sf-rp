@@ -115,7 +115,7 @@ describe('ADE Phase 7 P0 UI Stabilization Suite', () => {
     expect(stored).toEqual({ x: 40, y: 60 });
   });
 
-  it('OperativeCockpitRail renders Pinnacle 6 reactions, Optics (-5) called shot, and executes canonical 2d10 strike', () => {
+  it('OperativeCockpitRail renders Pinnacle 6 reactions, Optics (-3) called shot, and executes canonical 2d10 strike', () => {
     const attacker = {
       id: 'op_pinnacle',
       label: 'Vex',

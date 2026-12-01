@@ -50,14 +50,13 @@ import ArchitectAssetCockpit from './ArchitectAssetCockpit';
 
 /**
  * Resolves the combat skill, rank, and unlocked attack ladder for a weapon/attack
- * strictly according to Tangent canonical RULE-SKL-01 (NO ACTION POINTS):
- * Rank 0: Full Round Action (1 strike)
- * Rank 1-5: 1 Strike (+0 Strike, +2 Focus)
- * Rank 6-10: 2 Strikes (+0, -5, +3 Focus)
- * Rank 11-15: 3 Strikes (+0, -5, -10, +4 Focus)
- * Rank 16-20: 4 Strikes (+0, -5, -10, -15, +5 Focus)
- * Rank 21-25: 5 Strikes (+0, -5, -10, -15, -20, +6 Focus)
- * Rank 26-30: 6 Strikes (+0, -5, -10, -15, -20, -25, +7 Focus)
+ * strictly according to Tangent canonical LAW-45 7-Action Line (NO ACTION POINTS):
+ * Rank 0-9: 2 Strikes (+0, -5) [Rank 0 untrained -2 combat, +0 Focus; 1-5 +2 Focus; 6-9 +3 Focus]
+ * Rank 10-14: 3 Strikes (+0, -5, -10)
+ * Rank 15-19: 4 Strikes (+0, -5, -10, -15)
+ * Rank 20-24: 5 Strikes (+0, -5, -10, -15, -20)
+ * Rank 25-29: 6 Strikes (+0, -5, -10, -15, -20, -25)
+ * Rank 30: 7 Strikes (+0, -5, -10, -15, -20, -25, -30)
  */
 function resolveCombatSkillForWeapon(weapon, persona = {}) {
   const name = (weapon?.name || '').toLowerCase();
@@ -95,38 +94,53 @@ function resolveCombatSkillForWeapon(weapon, persona = {}) {
 
   const rank = parseInt(rankVal ?? 2, 10);
 
-  let unlockedAttacks = 1;
+  let unlockedAttacks = 2;
   let focusBonus = 2;
   let rankTier = 'Novice';
-  let isFullRound = false;
+  const isFullRound = false;
 
   if (rank === 0) {
-    unlockedAttacks = 1;
+    unlockedAttacks = 2;
     focusBonus = 0;
-    rankTier = 'Untrained (Full Round)';
-    isFullRound = true;
+    rankTier = 'Untrained (Rank 0+)';
   } else if (rank <= 5) {
-    unlockedAttacks = 1;
+    unlockedAttacks = 2;
     focusBonus = 2;
     rankTier = 'Novice';
-  } else if (rank <= 10) {
+  } else if (rank <= 9) {
     unlockedAttacks = 2;
     focusBonus = 3;
     rankTier = 'Trained';
-  } else if (rank <= 15) {
+  } else if (rank === 10) {
+    unlockedAttacks = 3;
+    focusBonus = 3;
+    rankTier = 'Trained';
+  } else if (rank <= 14) {
     unlockedAttacks = 3;
     focusBonus = 4;
     rankTier = 'Expert';
-  } else if (rank <= 20) {
+  } else if (rank === 15) {
+    unlockedAttacks = 4;
+    focusBonus = 4;
+    rankTier = 'Expert';
+  } else if (rank <= 19) {
     unlockedAttacks = 4;
     focusBonus = 5;
     rankTier = 'Master';
-  } else if (rank <= 25) {
+  } else if (rank === 20) {
+    unlockedAttacks = 5;
+    focusBonus = 5;
+    rankTier = 'Master';
+  } else if (rank <= 24) {
     unlockedAttacks = 5;
     focusBonus = 6;
     rankTier = 'Grand Master';
-  } else {
+  } else if (rank <= 29) {
     unlockedAttacks = 6;
+    focusBonus = rank === 25 ? 6 : 7;
+    rankTier = rank === 25 ? 'Grand Master' : 'Pinnacle';
+  } else {
+    unlockedAttacks = 7;
     focusBonus = 7;
     rankTier = 'Pinnacle';
   }
@@ -467,10 +481,10 @@ export const OperativeCockpitRail = ({
   // Called Shot lookup
   const activeCalledShot = useMemo(() => {
     if (selectedCalledShotId === 'center_mass' || selectedCalledShotId === 'torso') {
-      return { id: 'center_mass', label: 'Center Mass', penalty: -1, saveType: 'Fortitude', effect: 'Winded (-2 Actions)' };
+      return { id: 'center_mass', label: 'Center Mass', penalty: 0, saveType: 'Fortitude', effect: 'Winded (-2 Actions)' };
     }
     if (selectedCalledShotId === 'optics') {
-      return { id: 'optics', label: 'Optics / Sensors', penalty: -5, saveType: 'Reason', effect: 'Blind / Sensor Jam (-4 Ranged)' };
+      return { id: 'optics', label: 'Optics / Sensors', penalty: -3, saveType: 'Reason', effect: 'Blind / Sensor Jam (-4 Ranged)' };
     }
     const loc = HIT_LOCATIONS.find(h => h.id === selectedCalledShotId);
     if (loc) {
@@ -482,7 +496,7 @@ export const OperativeCockpitRail = ({
         effect: loc.traumaEffect
       };
     }
-    return { id: 'center_mass', label: 'Torso', penalty: -1, saveType: 'Fortitude', effect: 'Winded (-2 Actions)' };
+    return { id: 'center_mass', label: 'Torso', penalty: 0, saveType: 'Fortitude', effect: 'Winded (-2 Actions)' };
   }, [selectedCalledShotId]);
 
   // Canonical Skill & Action Resolutions (RULE-SKL-01 & RULE-SKL-02)
@@ -1409,13 +1423,13 @@ export const OperativeCockpitRail = ({
                 onChange={(e) => setSelectedCalledShotId(e.target.value)}
                 className="bg-slate-900 border border-slate-800 rounded p-1 text-[11px] text-purple-300 outline-none font-mono"
               >
-                <option value="center_mass">Torso: Center Mass (-1 Strike) • Fortitude vs Winded</option>
+                <option value="center_mass">Torso: Center Mass (0 Strike) • Fortitude vs Winded</option>
                 <option value="head">Head (-2 Strike) • Reason vs Stunned/KO</option>
-                <option value="optics">Optics / Sensors (-5 Strike) • Reason vs Blinded</option>
+                <option value="optics">Optics / Sensors (-3 Strike) • Reason vs Blinded</option>
                 <option value="right_arm">Right Arm (-2 Strike) • Reflex vs Disarm</option>
                 <option value="left_arm">Left Arm (-2 Strike) • Reflex vs Disarm</option>
-                <option value="right_leg">Right Leg (-2 Strike) • Might vs Hobbled</option>
-                <option value="left_leg">Left Leg (-2 Strike) • Might vs Hobbled</option>
+                <option value="right_leg">Right Leg (-1 Strike) • Might vs Hobbled</option>
+                <option value="left_leg">Left Leg (-1 Strike) • Might vs Hobbled</option>
               </select>
               <span className="text-[9px] text-slate-500 italic truncate">
                 Save Target: {activeCalledShot.effect}

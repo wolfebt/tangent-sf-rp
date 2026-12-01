@@ -1,20 +1,15 @@
 ---
 id: rule-hit-location-head
-name: 'Hit Location: Head (-2 to -5)'
+name: 'Hit Location: Head (-2) & Optics / Sensors (-3)'
 category: rules
 description: >-
-  Head: Called Shot -2 (double damage / instant death). Neck/Throat: -4.
-  Specific eyes/ears/nose: -5.
+  Head: Called Shot -2 (Reason Save vs Damage). Optics / Sensors / Weak
+  Points: Called Shot -3.
 costs:
   cp: 0
   bp: 0
 modifiers: []
 ---
-# Hit Location: Head (-2 to -5)
-
-**Category**: Core Combat Rules & Tables
-
-## Targeting Modifiers & Trauma
-- **Head**: Critical hits to Cranium/Face, often resulting in double damage or instant death condition. **Called Shot -2**.
-- **Neck / Throat**: Highly vulnerable area; risk of suffocation or fatal bleeding. **Called Shot -4**.
-- **Specific (Eyes, Ears, Nose)**: Precision sensory destruction; causes blindness, deafness, or sensory shock. **Called Shot -5**.
+# Hit Location: Head (-2) & Optics / Sensors (-3) **Category**: Core Combat Rules & Tables ## Targeting Modifiers & Trauma
+- **Head**: Cranium/Face. **Called Shot -2**. **KO** — Reason Save vs Net Damage dealt (fail = Stunned; fail by 10+ = Unconscious).
+- **Optics / Sensors / Weak Points (Eyes, Throat, exposed joints)**: Precision sensory/weak-point targeting. **Called Shot -3** (Blind / Sensor Jam `-4` to ranged checks on `>= 1/3` Health major wound).

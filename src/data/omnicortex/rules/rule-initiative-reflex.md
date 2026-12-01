@@ -10,13 +10,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Initiative Reflex Check
-
-**Category**: Core Combat Rules & Tables
-
-## Mechanics
-\text{Initiative} = 2d10 + \text{Reflex Save} + \text{Agility Mod}
-
-- **Turn Order**: High roll goes first; descending order of initiative totals.
+# Initiative Reflex Check **Category**: Core Combat Rules & Tables ## Mechanics
+Initiative = 2d10 + Reflex Save + Agility Mod - **Turn Order**: High roll goes first; descending order of initiative totals.
 - **Ties**: Resolved in order of higher Agility score, then higher Alertness skill rank.
 - **Modifiers**: Situational modifiers apply based on the encounter context (e.g., Ambush, Surprise Round).

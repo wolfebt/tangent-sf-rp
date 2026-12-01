@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","factions","1.04.religiouscult","mechanics"]
-updatedAt: "2026-11-30T18:37:20.450Z"
+updatedAt: "2026-12-01T21:51:54.314Z"
 costs:
   bp: 0
   credits: 0

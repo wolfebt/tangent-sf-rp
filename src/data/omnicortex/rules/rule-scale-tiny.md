@@ -11,11 +11,7 @@ costs:
 modifiers: []
 ---
 
-# Scale: Tiny (-2ds / 1/2)
-
-**Category**: Core Scaling & Size Matrix (1.10 SCALING)
-
-## Canonical Modifiers
+# Scale: Tiny (-2ds / 1/2) **Category**: Core Scaling & Size Matrix (1.10 SCALING) ## Canonical Modifiers
 - **Scaling Modifier**: -2ds (1/2)
 - **Strength Modifier**: -4
 - **Combat Modifier**: +4 (Unopposed Target Size CR Mod: -4)

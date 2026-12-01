@@ -10,10 +10,6 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Synthetic Limb +50% Durability Threshold
-
-**Category**: Core Combat Rules & Tables
-
-## Mechanics
+# Synthetic Limb +50% Durability Threshold **Category**: Core Combat Rules & Tables ## Mechanics
 - **Synth vs. Bio**: Synthetic limbs can take **50% more damage** before being Disabled or Destroyed than biological ones.
 - Synthetic limbs may **not** get a Stamina check to remain functional once reaching Disabled status.

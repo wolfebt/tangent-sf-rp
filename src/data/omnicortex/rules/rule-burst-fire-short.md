@@ -10,11 +10,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Burst Fire Mechanics
-
-**Category**: Core Combat Rules & Tables
-
-## Mechanics
+# Burst Fire Mechanics **Category**: Core Combat Rules & Tables ## Mechanics
 - **Ammunition**: 3-round burst.
 - **Bonus**: Grants **+1 Strike**.
 - **Range Penalties**: All Range Penalties are **Doubled** during automatic fire.

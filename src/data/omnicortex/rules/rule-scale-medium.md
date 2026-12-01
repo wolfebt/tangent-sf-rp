@@ -11,11 +11,7 @@ costs:
 modifiers: []
 ---
 
-# Scale: Medium (Base x1)
-
-**Category**: Core Scaling & Size Matrix (1.10 SCALING)
-
-## Canonical Modifiers
+# Scale: Medium (Base x1) **Category**: Core Scaling & Size Matrix (1.10 SCALING) ## Canonical Modifiers
 - **Scaling Modifier**: Base (x1)
 - **Strength Modifier**: +/-0
 - **Combat Modifier**: +/-0

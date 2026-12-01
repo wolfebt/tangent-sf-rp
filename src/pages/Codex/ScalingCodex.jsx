@@ -529,7 +529,7 @@ export const ScalingCodex = ({ onOpenBuilder }) => {
                 </h2>
                 <p className="text-xs text-slate-400 font-mono mt-1 leading-relaxed">
                   When a Meta-Tech device or Invocation is generated or installed onto a host vehicle chassis, 
-                  the Scale Multiplier amplifies Damage Dice, Range, and Area, while preserving Save DCs.
+                  the Scale Multiplier amplifies Damage Dice, Range, and Area, while preserving Save CRs.
                 </p>
               </div>
 

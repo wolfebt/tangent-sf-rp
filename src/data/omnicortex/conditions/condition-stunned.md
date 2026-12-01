@@ -10,12 +10,6 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Stunned
-
-**Category**: Tactical Conditions & Status Effects
-
-## Mechanical Effect
-**Incapacitated**. Lose all Actions. **Drop held items**. **Defense = Base** (No Agi/Skill modifiers applied).
-
-## Cure / Removal
+# Stunned **Category**: Tactical Conditions & Status Effects ## Mechanical Effect
+**Incapacitated**. Lose all Actions. **Drop held items**. **Defense = Base** (No Agi/Skill modifiers applied). ## Cure / Removal
 **Fortitude Save (CR 15)** at end of turn to recover.

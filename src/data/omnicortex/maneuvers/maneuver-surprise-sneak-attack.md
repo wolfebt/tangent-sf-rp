@@ -11,12 +11,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Surprise / Sneak Attack
-
-**Category**: Combat Maneuvers  
-**Action Type**: Ambush / Tactical Strike
-
-## Mechanics & Edge Bonus
+# Surprise / Sneak Attack **Category**: Combat Maneuvers **Action Type**: Ambush / Tactical Strike ## Mechanics & Edge Bonus
 - **Context**: The 'Getting the drop on em'' strike (backstab, sniper shot, ambush, concealed pistol, sudden betrayal). The attack went completely unnoticed until impact.
 - **Target Defense**: Target is completely unaware and **has NO Defense** (cannot make any Defense check to evade or reduce damage).
 - **Attack Modifier**: Made at **-5 to hit**.

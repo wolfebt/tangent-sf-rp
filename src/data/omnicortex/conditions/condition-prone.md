@@ -10,14 +10,8 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Prone
-
-**Category**: Tactical Conditions & Status Effects
-
-## Mechanical Effect
+# Prone **Category**: Tactical Conditions & Status Effects ## Mechanical Effect
 Lying on the ground:
 - **Ranged Attacks vs. Target**: Disadvantage (and +2 Defense per range category after Point Blank).
-- **Melee Attacks vs. Target**: Advantage (grants High Ground bonus to melee/point blank foes).
-
-## Cure / Removal
+- **Melee Attacks vs. Target**: Advantage (grants High Ground bonus to melee/point blank foes). ## Cure / Removal
 **Move Action** to stand up.

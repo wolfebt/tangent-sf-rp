@@ -484,8 +484,8 @@ export const DATASET_GUIDANCE = {
       {
         id: 'standard_curve',
         name: 'Tangent Standard Curve (TSC)',
-        description: 'Exponential valuation model mapping Crafting DC (0-80) to market prices.',
-        formula: 'Credit Value = 10 * 4^(DC / 5)'
+        description: 'Exponential valuation model mapping Crafting CR (0-80) to market prices.',
+        formula: 'Credit Value = 10 * 4^(floor(CR / 5)) * MicroMod'
       }
     ]
   },
@@ -946,9 +946,9 @@ const EXTENDED_DOMAIN_GUIDANCE = {
     isProperty: false,
     overview: 'Governs how Kinetic, Energy, Radiation (Ra-D), Force (ignores 1/2 DR), Bleed, and Mental damage interact with Armor DR, Toughness, Vitality, Health, and Structure.',
     canonicalRules: [
-      { id: 'RULE-DMG-01', title: 'Armor Layering & Bypass', summary: 'Single highest Armor DR applies; Force ignores 1/2 DR; Mental ignores physical DR.' }
+      { id: 'RULE-DMG-01', title: 'LAW-53 6-Layer Mitigation & Lethal Routing', summary: 'Aura -> Fields -> Barrier -> Armor Layers (Cross-Domain Diminishing Returns) -> Corpus -> Stamina (0 floor); lethal hits strike Health directly.' }
     ],
-    sections: [{ id: 'dmg_core', name: 'DR Interaction & Secondary Trauma', description: 'Define DR mitigation rules and critical trauma triggers.', formula: 'Net Damage = Raw - (Max Armor DR + STA)' }]
+    sections: [{ id: 'dmg_core', name: 'DR Interaction & Secondary Trauma', description: 'Define DR mitigation rules and critical trauma triggers.', formula: 'Net Damage = max(0, Raw - (Aura + Fields + Barrier + Armor_DR + Corpus + STA))' }]
   },
   maneuvers: {
     id: 'maneuvers',
@@ -958,7 +958,7 @@ const EXTENDED_DOMAIN_GUIDANCE = {
     isProperty: false,
     overview: 'Codifies Guard (+2 DR), Aim (+2 Strike), Overcharge (+6 DMG/+2 Heat), Called Shots, Feints, Grapples, and Evasive Movement.',
     canonicalRules: [
-      { id: 'RULE-MAN-01', title: 'Skill Tier Action Unlock', summary: 'Rank 1–5 = 1st action; Rank 6–10 = 2nd at -5; Rank 11–15 = 3rd at -10.' }
+      { id: 'RULE-MAN-01', title: 'LAW-45 7-Action Line & Reactive Strikes', summary: '1st (+0) & 2nd (-5) at Rank 0+, 3rd (-10) at 10+ up to 7th (-30) at 30; Blitz Attack (LAW-47) & Reactive Strikes (+0, LAW-48).' }
     ],
     sections: [{ id: 'man_core', name: 'Action Cost & Opposed Check', description: 'Specify action type, Strike/Defense offset, and resolution roll.', formula: 'Attacker Check vs. Defender Defense (Ties -> Defender)' }]
   },

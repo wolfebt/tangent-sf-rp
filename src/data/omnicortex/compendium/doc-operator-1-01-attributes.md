@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","character_creation","1.01.attributes","mechanics"]
-updatedAt: "2026-11-30T18:37:20.245Z"
+updatedAt: "2026-12-01T21:51:53.915Z"
 costs:
   bp: 0
   credits: 0

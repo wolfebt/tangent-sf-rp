@@ -10,18 +10,12 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Range Categories & Reach Matrix
-
-**Category**: Core Combat Rules & Tables
-
-| Category | Modifier (DC) | Range Bracket |
+# Range Categories & Reach Matrix **Category**: Core Combat Rules & Tables | Category | Modifier (DC) | Range Bracket |
 | :--- | :---: | :--- |
 | **Melee** * | **0 (15)** | WITHIN REACH |
 | **Point Blank** ** | **+5 (10)** | WITHIN REACH |
 | **Short** | **0 (15)** | Base Range Listed |
 | **Medium** | **-5 (20)** | 2x Base Range |
 | **Long** | **-10 (25)** | Up to 5x Base Range |
-| **Extreme** | **-15 (30)** | Up to 10x Base Range |
-
-\* **Melee Reach by Size**: Tiny and smaller 2 ft, Small and Medium 5 ft, Large and Huge 10 ft.
+| **Extreme** | **-15 (30)** | Up to 10x Base Range | \* **Melee Reach by Size**: Tiny and smaller 2 ft, Small and Medium 5 ft, Large and Huge 10 ft.
 \*\* **Point Blank Advantage**: For Ballistic and Energy Weapons, shots striking at Point Blank inflict Damage with Advantage (rolling damage dice twice and taking the highest result) in addition to the +5 Strike bonus.

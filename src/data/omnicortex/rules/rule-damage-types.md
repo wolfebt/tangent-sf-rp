@@ -10,25 +10,13 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Comprehensive Damage Types Directory
-
-**Category**: Core Combat Rules & Tables
-
-Tangent features a rich ecosystem of damage types, categorized into Kinetic, Energy, and Variative/Elemental profiles:
-
----
-
-## 1. Kinetic Damage Types
+# Comprehensive Damage Types Directory **Category**: Core Combat Rules & Tables Tangent features a rich ecosystem of damage types, categorized into Kinetic, Energy, and Variative/Elemental profiles: --- ## 1. Kinetic Damage Types
 - **Blunt (Crushing)**: Heavy impact trauma against armor plates and skeletal structures.
 - **Slashing (Cutting)**: Edged lacerations causing deep wounds and the **Bleeding** status effect.
 - **Piercing (Puncturing)**: Focused needle/bullet penetration targeting weak points and internal organs.
 - **Force**: Kinetic subtype consisting of concentrated kinetic fields that **ignores 1/2 of Target Armor DR**.
 - **Concussive / Impact**: Whole-body traumatic energy from crashes, falls, and explosions. Split equally between Vitality and Health; ignores or halves DR.
-- **Bleed Damage**: Persistent status effect (1d4 damage/turn, ignores DR) inflicted by slashing/piercing crits.
-
----
-
-## 2. Energy Damage Types
+- **Bleed Damage**: Persistent status effect (1d4 damage/turn, ignores DR) inflicted by slashing/piercing crits. --- ## 2. Energy Damage Types
 - **Pyro / Fire**: Intense heat setting targets ablaze with the **Burning** status effect (1d6/round + panic).
 - **Cryo / Cold**: Endothermic freeze draining speed and inflicting the **Freeze** condition (Speed 0, vulnerable).
 - **Spectral / Phase**: Incorporeal energy that **ignores physical Armor DR entirely** to disrupt life essence.
@@ -36,11 +24,7 @@ Tangent features a rich ecosystem of damage types, categorized into Kinetic, Ene
 - **Voltic / Electrical**: Electrostatic arcs stunning targets and overloading cyberware, robotics, and power conduits.
 - **Corrosive / Disintegration**: Acidic chemical dissolution permanently degrading armor DR and melting flesh.
 - **Ra-D / Radiation**: Ionizing gamma rays inducing radiation sickness, cell necrosis, and mutations.
-- **Force Pulse / Disruption**: Destabilizes molecular bonds, crumbling targets and disintegrating matter.
-
----
-
-## 3. Variative & Elemental Damage Types
+- **Force Pulse / Disruption**: Destabilizes molecular bonds, crumbling targets and disintegrating matter. --- ## 3. Variative & Elemental Damage Types
 - **Air Elemental**: Concussive atmospheric gales knocking foes **Prone** and disrupting flight.
 - **Fire Elemental**: Primal volcanic flame scorching terrain and applying Burning.
 - **Earth Elemental**: Massive lithic crushing weight and seismic tremors.

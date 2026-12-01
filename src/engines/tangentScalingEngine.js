@@ -348,14 +348,14 @@ export function calculateProximityDamage(sizeCategory = 'Enormous', directDamage
 /**
  * Scales an Invocation or Meta-Tech device when installed into a host vehicle/chassis.
  * Applies the Scaling Multiplier of the Host Chassis to ALL numerical parameters
- * (Damage Dice, Range, Area), while preserving Save DCs and non-scaling effect constants.
+ * (Damage Dice, Range, Area), while preserving Save CRs and non-scaling effect constants.
  * 
  * @param {object} invocationParams - Base Invocation parameters
  * @param {string} [invocationParams.name] - Invocation name
  * @param {string} [invocationParams.baseDamage] - Base damage dice (e.g. "5d6")
  * @param {number} [invocationParams.baseRange] - Base range in feet (e.g. 100)
  * @param {number} [invocationParams.baseArea] - Base AoE radius in feet (e.g. 20)
- * @param {number} [invocationParams.saveDC] - Base Save DC (e.g. 15)
+ * @param {number} [invocationParams.saveDC] - Base Save CR (e.g. 15)
  * @param {string} hostChassisSize - Size of host chassis (e.g. "Huge", "Large")
  * @returns {object} Scaled invocation parameters
  */
@@ -388,7 +388,7 @@ export function scaleMetaTechInvocation({
     saveCR: resolvedSaveCR,
     saveDC: resolvedSaveCR,
     saveCRRule: 'Preserved: Save CRs remain unchanged by chassis scale',
-    saveDCRule: 'Preserved: Save DCs remain unchanged by chassis scale',
+    saveDCRule: 'Preserved: Save CRs remain unchanged by chassis scale',
     summary: `${name} hosted on ${size.name} chassis (x${mult} Scale): Damage amplified to ${scaledDamage}, Range ${scaledRange ? `${scaledRange} ft` : 'N/A'}, Area ${scaledArea ? `${scaledArea} ft radius` : 'N/A'}. Save CR ${resolvedSaveCR} is unaffected.`
   };
 }

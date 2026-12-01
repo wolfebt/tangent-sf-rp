@@ -3,51 +3,23 @@ id: rule-metafocus-damage
 name: 'Metafocus: Invocations & Damage Resolution'
 category: rules
 description: >-
-  The universal potency calculation, damage scaling per stage, Attune attack
-  rolls, and opposed Counter Effect resolution.
+  Universal potency calculation, LAW-52 uniform 1d8 scaling (d6 Small AoE, d4
+  Large AoE), 0 KP casting (LAW-20), and opposed Counter Effect resolution.
 costs:
   cp: 0
   bp: 0
 modifiers: []
 ---
 
-# Metafocus: Invocations & Damage Resolution
-
-**Category**: Core Metaphysics & Combat Rules  
-
-## 1. The Potency & Severity Calculation
-The potency of any metaphysical effect is calculated as follows:
-
-$$\text{Potency Score} = [\text{Key Ability} + \text{Discipline Skill Level} + \text{Invocation Level} + 10 \text{ (or } 2d10 \text{)}]$$
-
-- **Attune Check**: Used to determine the Difficulty of the Resistance of an Effect or the Evasion of an Attack.
-- **Discipline Check**: Used to determine the severity of Effects and/or Damage.
-
----
-
-## 2. Damage Calculation
-- **Standard Scaling**: **1d6 per Stage achieved** with the check (after all modifiers).
-  - Novice (Stage 1): 1d6
-  - Trained (Stage 2): 2d6
-  - Expert (Stage 3): 3d6
-  - Master (Stage 4): 4d6
-  - Pinnacle (Stage 5): 5d6
-- **Discipline Exception**: Specific Disciplines, like **Force** (under Energy), utilize **d8s** as a specific exception (`1d8 per Stage`), but `d6` is the standard across all other disciplines.
-
----
-
-## 3. Meta Combat & Attack Resolution
+# Metafocus: Invocations & Universal 1d8 Scaling (LAW-52) **Category**: Core Metaphysics & Combat Rules ## 1. The Potency & Severity Calculation
+`Potency Score = Key Ability + Discipline Skill Level + Invocation Level + 10 (or 2d10)` - **Attune Check**: Sets the Challenge Rating (CR) of Target Resistance or the Attack Roll (`0` Karma Points spent per `LAW-20`).
+- **Discipline Check**: Determines severity of Effects and Damage/Output dice. --- ## 2. Universal 1d8 Output Scaling (LAW-52)
+All metaphysical invocations scale uniformly on **1d8** base dice regardless of Discipline:
+- **Formula**: `1d8 base + 1d8 per Metaphysical Stage (Stages 1-4) + 1d8 per Invocation Rank`
+- **Area of Effect Die Step-Down**: - **Single Target / Touch / Ray**: `d8` (`1d8` per increment) - **Small AoE**: `d6` (`1d6` per increment) - **Large AoE**: `d4` (`1d4` per increment) --- ## 3. Meta Combat & Attack Resolution
 - **Attack Roll**: **Attune** is used for the Attack Roll.
-- **Target Defense**: Target defense is treated similarly to physical or ranged attacks (Evasion / Reflex / Will depending on effect type).
-- **Damage, Range & Factors**: Determined by the level of the active Metafocus Skill and Invocation.
-
----
-
-## 4. Counter Effect (Nullification)
+- **Target Defense**: Target defense resolves against Evasion / Reflex / Will depending on effect vector (Defender wins all opposed combat ties).
+- **Damage, Range & Factors**: Governed by active Stage (1-4) and Invocation Rank. --- ## 4. Counter Effect (Nullification)
 A defender may actively attempt to nullify an incoming metaphysical effect:
-
 - **Step 1 (Attune Opposed)**: **Attune** is rolled by both Attacker and Defender.
-- **Step 2 (Opposed Metafocus Check)**: If the Defender achieves a higher success on the Attune check, they may immediately make an **Opposed Metafocus Skill check** against the incoming effect.
-- **Resolution**:
-  - If the **Attacker succeeds** the opposed check, the Effect resolves normally.
-  - If the **Defender wins**, the incoming Effect is completely **countered and nullified**.
+- **Step 2 (Opposed Metafocus Check)**: If the Defender wins the Attune contest, they make an **Opposed Metafocus Skill check** against the incoming effect; if the Defender wins (ties favor Defender), the effect is **countered and nullified**.

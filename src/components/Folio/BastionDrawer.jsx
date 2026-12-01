@@ -2709,7 +2709,7 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                     : 'Your Operative persona synthesizes sequentially through the 5 canonical pillars:'}
                 </p>
                 <div className="flex flex-wrap items-center gap-1 text-[10px] font-mono">
-                  <span className="px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-600/60">1. Archetype (80 CP)</span>
+                  <span className="px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-600/60">1. Optional Archetype (80 CP)</span>
                   <span className="text-slate-600">→</span>
                   <span className="px-1.5 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-600/60">2. Species</span>
                   <span className="text-slate-600">→</span>
@@ -2720,7 +2720,7 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                   <span className="px-1.5 py-0.5 rounded bg-sky-950/80 text-sky-300 border border-sky-600/60">5. Occupation</span>
                 </div>
                 <p className="text-[10px] text-slate-400">
-                  Grants <strong>4 Free Background Traits</strong> (<strong>2 Origin + 2 Occupation</strong>; Faction traits optional at 1 CP, with configurable support for future Faction trait revisions) grounded strictly in the Omnicortex database.
+                  Grants <strong>6 Free Background Traits</strong> (<strong>2 Faction + 2 Origin + 2 Occupation</strong> at 0 CP) and <strong>-1 CP discount</strong> on all Recommended Features (LAW-04) grounded strictly in the Omnicortex database.
                 </p>
               </div>
 
@@ -2730,7 +2730,7 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                   2. 150 CP Budget, Award Points (AP) &amp; Skills (0–20 + Spec 1–10)
                 </span>
                 <div className="space-y-1 text-[10px] font-mono">
-                  <div>• <strong>150 CP Total Budget:</strong> 80 CP Archetype Chassis + 70 CP Discretionary Pool (+up to 10 CP from Personal Hindrances).</div>
+                  <div>• <strong>150 CP Total Budget:</strong> Optional 80 CP Archetype Chassis + 70 CP Discretionary Pool or 150 CP Free-Build (LAW-58; +up to 10 CP from Personal Hindrances).</div>
                   <div>• <strong>Award Points (AP):</strong> Post-creation advancement currency spent 1-for-1 (<strong>1 AP = 1 CP</strong>; revivification imposes <strong>-5 AP Debt</strong>).</div>
                   <div>• <strong>60 Free Background SP:</strong> 20 Origin SP + 20 Faction SP + 20 Occupation SP.</div>
                   <div>• <strong>Base Skills (Ranks 0–20):</strong> 1 CP/rank; <strong>Creation Cap is Rank 11</strong>.</div>

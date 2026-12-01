@@ -246,8 +246,8 @@ export function buildCrispVisualPrompt({ prompt = '', presetKey = '', factionKey
 export const classifyBastionIntent = (prompt = '', contextData = null) => {
   const q = String(prompt || '').toLowerCase();
   if (
-    /\b(crisp|hi-fi ink|image prompt|art prompt|visual prompt|portrait prompt|concept sheet|render prompt|preset [a-f])\b/.test(q) ||
-    (/\b(visualize|render)\b/.test(q) && /\b(faction|portrait|character|mecha|scene|preset|skin)\b/.test(q))
+    /\b(crisp|hi-fi chroma|hi-fi ink|image prompt|art prompt|visual prompt|portrait prompt|concept sheet|render prompt|preset [a-f])\b/.test(q) ||
+    (/\b(visualize|render)\b/.test(q) && /\b(faction|portrait|character|mecha|scene|preset|skin|polity)\b/.test(q))
   ) {
     return 'VISUAL_CRISP_SYNTHESIS';
   }
@@ -570,19 +570,19 @@ function deriveGemsFromContentPoints(cleanText = '', { prompt = '', isOperator =
       {
         label: 'Preset C (5-View Concept Sheet)',
         point: 'Character Turnaround',
-        prompt: `Regenerate this CRISP visual prompt using Preset C (5-view Character Concept Sheet): ${prompt}`,
+        prompt: `Regenerate this 00.03 HI-FI CHROMA visual prompt using Preset C (5-view Character Concept Sheet): ${prompt}`,
       },
       {
         label: 'Preset B (Close-Up Portrait)',
         point: 'Portrait Framing',
-        prompt: `Regenerate this CRISP visual prompt using Preset B (85mm Close-Up Portrait): ${prompt}`,
+        prompt: `Regenerate this 00.03 HI-FI CHROMA visual prompt using Preset B (85mm Close-Up Portrait): ${prompt}`,
       },
       {
-        label: 'Switch Faction Skin',
-        point: 'Faction Palette',
+        label: 'Switch Polity Style',
+        point: 'Polity Palette',
         prompt: isOperator
-          ? `Show how this CRISP visual prompt shifts across 3 contrasting canonical Faction Skins for your concept.`
-          : `Compare 3 contrasting canonical Faction Skins we can apply to this CRISP visual prompt.`,
+          ? `Show how this 00.03 HI-FI CHROMA visual prompt shifts across 3 contrasting canonical Polity Styles for your concept.`
+          : `Compare 3 contrasting canonical Polity Styles we can apply to this 00.03 HI-FI CHROMA visual prompt.`,
       },
     ];
   }

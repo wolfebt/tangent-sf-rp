@@ -11,11 +11,7 @@ costs:
 modifiers: []
 ---
 
-# Unified Skill Rank Progression
-
-Tangent uses a unified 7-tier skill progression ladder:
-
-| Rank Range | Tier Title | Description & Milestone Perks |
+# Unified Skill Rank Progression Tangent uses a unified 7-tier skill progression ladder: | Rank Range | Tier Title | Description & Milestone Perks |
 | :---: | :--- | :--- |
 | **0** | **Untrained** | No formal training. Relies strictly on raw Ability Score modifier. |
 | **1 - 5** | **Novice** | Apprentice standard. Foundational techniques; slow execution. |

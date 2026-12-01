@@ -119,6 +119,15 @@ test('Auto Combat Resolver: Defender Wins All Ties, Force 1/2 DR penetration, Ca
     assert.equal(critResult.entersMortalityState, true);
     assert.equal(critResult.targetNewHp, 0);
     assert.equal(critResult.isTargetDead, true, 'Massive excess damage exceeding CON+5 stability kills target');
+
+    // 3. Canonical Called Shot penalties: Torso 0, Leg -1, Optics -3
+    Math.random = () => 0.45; // d1=5, d2=5 => base 10
+    const torsoShot = resolveAutonomousAttack({ id: 'atk-1', attackBonus: 3, attributeMod: 2 }, { id: 'def-1', defenseDc: 15 }, { isCalledShot: true, hitLocation: 'torso' });
+    const legShot = resolveAutonomousAttack({ id: 'atk-1', attackBonus: 3, attributeMod: 2 }, { id: 'def-1', defenseDc: 15 }, { isCalledShot: true, hitLocation: 'leg' });
+    const opticsShot = resolveAutonomousAttack({ id: 'atk-1', attackBonus: 3, attributeMod: 2 }, { id: 'def-1', defenseDc: 15 }, { isCalledShot: true, hitLocation: 'optics' });
+    assert.equal(torsoShot.totalAttack, 15);
+    assert.equal(legShot.totalAttack, 14);
+    assert.equal(opticsShot.totalAttack, 12);
   } finally {
     Math.random = origRandom;
   }

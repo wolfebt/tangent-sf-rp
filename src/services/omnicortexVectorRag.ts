@@ -54,14 +54,14 @@ export const CANONICAL_FOUNDATIONAL_CHUNKS: RuleChunk[] = [
     id: 'rule-combat-called-shots',
     category: 'combat',
     title: 'Called Shots & 33.3% Major Wound Trauma',
-    citation: 'Omnicortex 3.02 Damage & Wound Pipeline',
+    citation: 'Omnicortex 3.02 Damage & Wound Pipeline (3.00 COMBAT.md)',
     tags: ['called shot', 'limb targeting', 'trauma', 'major wound', 'head', 'arms', 'legs', 'optics', 'injury'],
     text: `Called Shots allow operators to target specific anatomy with specialized modifiers and trauma outcomes:
-- Torso (Center Mass): -1 to hit, standard trauma (Fortitude Save vs Winded -2 actions).
-- Head (Disorient): -2 to hit. If net damage >= 33.3% max HP, inflicts Disoriented (-2 to all mental/action rolls).
-- Arms (Disarm / Sever): -2 to hit. If net damage >= 33.3% max HP, forces immediate weapon drop and applies Disabled Arm (-4 attack).
-- Legs (Mobility Kill): -2 to hit. If net damage >= 33.3% max HP, inflicts Crippled Leg (halves base movement speed immediately).
-- Optics / Sensors: -3 to hit. If net damage >= 33.3% max HP, inflicts Blind / Sensor Jam (-4 to all ranged checks).`
+- Torso (Center Mass): 0 modifier, standard trauma (Fortitude Save vs Winded -2 actions).
+- Legs (Mobility Kill): -1 to hit. If net damage >= 33.3% max Health, inflicts Hobbled / Crippled Leg (halves base movement speed immediately).
+- Head (Disorient / KO): -2 to hit. If net damage >= 33.3% max Health, inflicts Disoriented (-4 actions) or KO (Reason Save vs net damage).
+- Arms (Disarm / Sever): -2 to hit. If net damage >= 33.3% max Health, forces immediate weapon drop and applies Disabled Arm (-4 STR/AGI).
+- Optics / Sensors / Weak Points: -3 to hit. If net damage >= 33.3% max Health, inflicts Blind / Sensor Jam (-4 to all ranged checks).`
   },
   {
     id: 'rule-combat-stances',
@@ -138,50 +138,50 @@ Base Value (Credits) = 10 * 4^(floor(CR / 5)) * Micro-Modifier (+0 CR = x1.00, +
 - Attributes: 5 CP per +1 attribute rank above base 0 (soft cap +4 at creation; -5 CP refund per -1 penalty).
 - Check Bonuses: 1 CP per +1 sub-attribute check score.
 - Skills & Specializations: Base Skill Ranks span 0–20 at 1 SP/CP per rank (Creation cap is Rank 11 [Expert Stage 3]; Base Skill max is Rank 20 [Master Stage 4]). Specializations do NOT grant a flat +2; they are built-up sub-skills (Rank 1–10 at 1 SP/CP per rank, Prerequisite Base Rank 6+, max 1 viable per check) adding directly to Base Skill to unlock the 21–30 range (Grand Master 21–25 & Pinnacle 26–30).
-- Three 20-Point Background Skill Pools (0 CP): Faction (20 SP), Origin (20 SP), and Occupation (20 SP) = 60 free skill ranks, plus 4 Free Background Traits (2 Origin Traits + 2 Occupation Traits at 0 CP; extra or optional Faction Traits cost 1 CP each; platform maintains a configurable policy option for future Faction trait revisions).
-- Personal Hindrances & Flaws: Grant up to +10 CP maximum rebate at creation (Social Stigmas and innate Species flaws are exempt from this cap).
+- Three 20-Point Background Skill Pools (0 CP, LAW-04): Faction (20 SP), Origin (20 SP), and Occupation (20 SP) = 60 free skill ranks, plus 6 Free Background Traits (2 Faction Traits + 2 Origin Traits + 2 Occupation Traits at 0 CP) and -1 CP cost reduction on all Recommended Features (min 1 CP).
+- Personal Hindrances & Flaws (LAW-34): Grant up to +10 CP maximum rebate at creation (Social Stigmas, cybernetic Stigmas, and innate Species flaws are exempt from this cap).
 - Award Points (AP) Advancement: Post-creation character progression uses Award Points (AP) at 1 AP = 1 CP (preferred over legacy XP or earned CP), restricted to +1 point per attribute or skill rank per milestone award.`
   },
   {
     id: 'rule-planetary-uwp',
     category: 'planetary',
-    title: 'Universal World Profiles (UWP) & 16-Domain Radar',
-    citation: 'Architect Guide 99. Planetary Design Matrix',
-    tags: ['planetary', 'uwp', 'civilization', 'radar', 'gravity', 'atmosphere', 'astrogation', 'world'],
-    text: `Planetary systems are codified using Universal World Profiles:
-- Code: Star Type - Planet Class - Size - Atmosphere - Hydrographics - Population - Tech Level - Law Level.
+    title: '9-Digit Tangent World Profile (TWP), 19 Trade Tags & 16-Domain Radar',
+    citation: 'Architect Guide 99.Planetary.CivilizationAndEconomy.md',
+    tags: ['planetary', 'twp', 'uwp', 'trade codes', 'mi', 'mining', 'civilization', 'radar', 'gravity', 'atmosphere', 'astrogation', 'world'],
+    text: `Planetary systems are codified using the 9-Digit Tangent World Profile (TWP) and 19 Canonical Trade Tags:
+- Code: Starport - Size - Atmosphere - Hydrographics - Population - Government - Law Level - Tech Level - Metafocus Level (Sp:S:A:H:P:G:L:TL:ML).
+- 19 Trade Tags: Ag, As, Ba, De, Fl, Ga, Hi, Ht, Ic, In, Lo, Lt, Mi (Mining), Na, Ni, Po, Ri (Rich), Va, Wa.
 - Locomotion Hazards: Zero-G environments require Reflex checks (CR 14) during sudden directional thruster bursts.
 - Inertia Drift: Uncontrolled vacuum movement continues at current vector until reverse thrust or physical impact occurs.`
   },
   {
     id: 'rule-vitals-30-30-60',
     category: 'vitals_integrity',
-    title: 'Vitals & Structure Pools: 30 VP / 30 HP / 60 SP Base',
-    citation: 'Operator Guide 1.01 Character Creation & 3.00 Combat',
+    title: 'Vitals & Structure Pools: 30 Vitality / 30 Health / 60 SP Base',
+    citation: 'Operator Guide 1.01.VitalityHealthStructure.md & 00.02 LAW-06, LAW-10, LAW-53',
     tags: ['vitals', 'vitality', 'health', 'structure', '30 base', '60 base', 'stamina', 'toughness', 'synthetics', 'armor stacking', 'diminishing returns'],
-    text: `Canonical Vitals, Armor Stacking, and Structure Architecture:
-- Biological Entities: 30 pt base Vitality (VP) and 30 pt base Health (HP). Standard physical/energy damage depletes Vitality FIRST, spilling excess into Health (Bleed and Overchannel Burn bypass directly to Health; Revivification from clinical death imposes -5 Award Points [AP] Debt and drains Karma to 0).
-- Zero Stamina Pool Scaling & 0 Damage Floor: No Stamina-based bonus on Vitality or Health directly. Stamina functions as natural Damage Reduction (Base Toughness), absorbing penetrating damage point-for-point down to a minimum of 0 damage taken.
-- Cross-Domain Armor Diminishing Returns: Across Biological/Natural, Cybernetic/Subdermal, Metaphysical, and Wearable armor domains, use the single highest Armor DR as the base and add +1 DR per stage of 5 DR (ceil[Layer DR / 5]: 1-5 = +1, 6-10 = +2, etc.) calculated separately for each additional active armor layer.
-- Pools increase strictly through Size categories, Traits, Features, or Character Point (CP) / Award Point (AP) purchases (1 CP/AP = +5 points, no Stamina cap).
-- Synthetics, Constructs & Mecha: 60 pt base Structure Points (SP) for Medium size (adjusted by size tier multiplier; pre-calculated Mecha table SP 200-3,200 is not double-multiplied). Zero Vitality, complete immunity to non-lethal damage, fatigue, and biological hazards.`
+    text: `Canonical Vitals, LAW-53 6-Layer Mitigation, and Structure Architecture (Tangent does NOT use HP):
+- Biological Entities: 30 pt base Vitality and 30 pt base Health. Lethal weapon strikes, Bleed, and lethal Critical Hits bypass Vitality and strike Health directly (LAW-06/LAW-10). Non-lethal stun/subdual, fatigue, toxins, Overchannel Burn (LAW-54), and 50% Concussive trauma (LAW-18, odd point to Vitality first) deplete Vitality first and overflow into Health at 0 Vitality. Revivification from clinical death imposes -5 Award Points (AP) Debt and drains Karma to 0.
+- Zero Stamina Pool Scaling & 0 Damage Floor: Stamina never increases Vitality or Health maximums. Stamina acts as Layer 6 Toughness DR after Aura, Fields, Barrier, Armor Layers, and Corpus, reducing incoming damage down to a minimum of 0 damage taken.
+- Cross-Domain Armor Diminishing Returns (LAW-03): Across Biological/Natural, Cybernetic/Subdermal, Metaphysical, and Wearable armor domains, take the single highest Armor DR and add ceil(Other Layer DR / 5) per additional active layer, minus Weapon Penetration.
+- Pools increase strictly through Size categories, Traits, Features, or Character Point (CP) / Award Point (AP) purchases (1 CP/AP = +5 points).
+- Synthetics, Constructs & Mecha: 60 pt base Structure Points (SP) for Medium size (adjusted by Size scaling multiplier, up to 320 SP for FBC; pre-calculated Mecha table SP 200-3,200 is not double-multiplied). Biological Mounts & Living Cavalry keep Vitality/Health per LAW-57. Unmodified non-lethal strikes fail against Synthetics.`
   },
   {
     id: 'rule-karma-spending-actions',
     category: 'combat',
-    title: 'Karma Points Economy & The 6 Canonical Spending Actions',
-    citation: 'Operator Guide 2.04 Karma Points & Fate Modification',
-    tags: ['karma', 'karma points', 'plot points', 'fate', 'advantage', 'reroll', 'shake it off', 'second wind', 'karmic debt'],
-    text: `Karma Points provide narrative and tactical agency:
-- Default Pool: Characters have 3 Karma Points. Resets at the start of each session; does NOT recover via rest.
+    title: 'Karma Points Economy & The 5 Canonical Spending Actions (LAW-20)',
+    citation: 'Operator Guide 1.01.Karma.md & 00.02 LAW-20',
+    tags: ['karma', 'karma points', 'plot points', 'fate', 'advantage', 'reroll', 'shake it off', 'second wind', 'karmic debt', 'law-20'],
+    text: `Karma Points provide tactical and narrative agency (Metaphysics NEVER costs Karma Points per LAW-20):
+- Default Pool: Characters start with 3 Karma Points. Resets to full at the start of each session; does NOT recover via rest.
 - Pool Expansion: Increased via the Karmic Blessing feature (+1 per rank) or Architect milestones.
-- The 6 Canonical Karma Spending Actions (1 KP each):
+- The 5 Canonical Karma Spending Actions (1 KP each):
   1. "I Got This": Declare before rolling -> Advantage on any single roll (attacks, saves, skills, damage).
   2. "Not What I Meant": Declare immediately after roll -> Discard and reroll ability or non-combat check (accept 2nd roll; no combat attacks).
   3. "Shake it Off": Declare anytime afflicted -> Reduce condition severity by 1 stage (e.g. Major to Minor for Poisoned, Stunned, Blinded).
   4. "Second Wind": 1 full minute of focus -> Replaces Light Rest; instantly refreshes daily limited-use abilities, special attacks, and traits.
-  5. "So Mote it Be": Declare simultaneously with metaphysical skill/feature -> Boosts potency (range, duration, magnitude) or activates a discipline Karma Feature.
-  6. "By Will Alone": Declare with Architect approval -> Push limits / narrative agency (attempt unlisted/impossible action, emulate a feature for a scene).
+  5. "By Will Alone": Declare with Architect approval -> Push limits / narrative agency (attempt unlisted/impossible action, emulate a feature for a scene).
 - Karmic Debt: May spend into negative karma up to Charisma score + 1 (triggering Architect-imposed disadvantages or NPC luck).`
   },
   {
@@ -239,13 +239,14 @@ Base Value (Credits) = 10 * 4^(floor(CR / 5)) * Micro-Modifier (+0 CR = x1.00, +
     status: 'approved',
     title: 'SSOT v6.309 Cold-Start Canonical Math Laws (LAW-01 through LAW-58)',
     citation: '00.02 BASTION CORE FORMULAS & ERRATA ENGINE (SSOT v6.309)',
-    formula: 'Check = 2d10 + Skill + Attribute vs CR (Defender Wins Ties); Mitigation = Max Layer DR + sum(ceil(Other Layer DR / 5)); Value = 10 * 4^(floor(CR / 5)) * MicroMod',
-    tags: ['v6.309', 'law-01', 'law-04', 'law-56', 'law-57', 'law-58', '2d10', '6-layer mitigation', 'euft', '150 cp', '4k', 'hi-fi chroma'],
+    formula: 'Check = 2d10 + Skill + Attribute vs CR (Defender Wins Ties); Mitigation = Aura -> Fields -> Barrier -> Armor (Max + sum(ceil(Other/5))) -> Corpus -> STA; Value = 10 * 4^(floor(CR / 5)) * MicroMod',
+    tags: ['v6.309', 'law-01', 'law-04', 'law-45', 'law-52', 'law-53', 'law-54', 'law-56', 'law-57', 'law-58', '2d10', '7-action line', '6-layer mitigation', 'euft', '150 cp', '4k', 'hi-fi chroma'],
     text: `SSOT v6.309 Canonical Laws for cold-start adjudication:
-- Resolution: 2d10 + Skill Rank + Attribute Mod vs Challenge Rating (CR) or Active Defense; Opposed Combat Ties ALWAYS go to the Defender.
-- 6-Layer Damage Mitigation: Highest Armor Layer DR + sum(ceil(Other Active Layer DR / 5)) per layer across Natural/Biological, Cybernetic/Subdermal, Metaphysical, and Wearable armor.
+- Resolution & Action Economy: 2d10 + Skill Rank + Attribute Mod vs CR or Active Defense (Opposed Combat Ties ALWAYS go to the Defender). LAW-45 7-Action Successive Line (1st +0 & 2nd -5 at Rank 0+, 3rd -10 at 10+, up to 7th -30 at 30), Blitz Attack (LAW-47), off-line Reactive Strikes (LAW-48 +0), and WIS Perception Track (LAW-44).
+- 6-Layer Damage Mitigation & Lethal Routing (LAW-53 / LAW-06 / LAW-10): Aura -> Fields (1 Tech + 1 Meta) -> Barrier -> Armor Layers (Max + sum(ceil(Other/5)) - Pen) -> Corpus -> Stamina (0 floor). Lethal strikes & lethal crits hit Health directly; non-lethal, Overchannel Burn (2 Vitality/Essence LAW-54), & 50% Concussive hit Vitality first.
+- Metaphysics (LAW-20 / LAW-52): Universal 1d8 scaling (d6 Small AoE, d4 Large AoE), Essence pool (Sum of 6 Attrs + Perm Attune), 0 Karma Points.
 - Economic Unified Field Theory (EUFT / LAW-56): Base Value = 10 * 4^(floor(CR / 5)) * MicroMod (+0=x1.00, +1=x1.30, +2=x1.75, +3=x2.30, +4=x3.00).
-- Economy & Creation: 150 CP Free-Build or optional 80 CP Archetype + 70 CP Customization; advancement via Award Points (AP) = 1 CP; 4k HI-FI CHROMA visual pipeline with lowercase void black.`
+- Economy & Creation: 150 CP Free-Build or optional 80 CP Archetype + 70 CP Customization (LAW-58), 6 Free Background Traits (LAW-04), Award Points (AP) = 1 CP, 4k HI-FI CHROMA visual pipeline with lowercase void black.`
   }
 ];
 

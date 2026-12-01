@@ -10,15 +10,9 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Unopposed Defense Base CR 15
-
-**Category**: Core Combat Rules & Tables
-
-## Unopposed Roll Mechanics
+# Unopposed Defense Base CR 15 **Category**: Core Combat Rules & Tables ## Unopposed Roll Mechanics
 When the target is not defending, surprised, or stationary:
-\text{Attacker's Ability} + \text{Combat Skill} + \text{Bonuses} \quad \text{vs.} \quad \text{CR 15 (Average Medium Target at Short Range)}
-
-Modified directly by:
+Attacker's Ability + Combat Skill + Bonuses vs. CR 15 (Average Medium Target at Short Range) Modified directly by:
 - Target Size Category (-32 to +16)
 - Range Bracket (Point Blank to Extreme)
 - Movement modifiers (Running, Distance moved, Cover).

@@ -9,9 +9,5 @@ costs:
 modifiers: []
 ---
 
-# Crippled
-
-**Category**: Tactical Conditions & Status Effects
-
-## Mechanics & Debuffs
+# Crippled **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs
 Limb mangled/severed; arm cannot hold gear, leg halves movement speed.

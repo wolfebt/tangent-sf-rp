@@ -28,18 +28,18 @@ describe('Tangent Death & Dying Canonical Mechanics', () => {
     assert.equal(result.incapacitated, false);
   });
 
-  it('2. Vitality-first routing, Bleed direct-to-Health bypass & LAW-54 Overchannel Vitality-first burn', () => {
-    // Standard damage depletes Vitality first before Health
+  it('2. Lethal direct-to-Health routing (LAW-06/LAW-10), Bleed bypass & LAW-54 Overchannel Vitality-first burn', () => {
+    // Standard lethal damage bypasses Vitality and strikes Health directly
     const standardResult = applyDamageToEntity({
       currentHealth: 10,
       currentVitality: 25,
-      incomingDamage: 30,
+      incomingDamage: 8,
       isNonLethal: false,
       toughness: 0
     });
 
-    assert.equal(standardResult.newVitality, 0, 'Vitality should be depleted first');
-    assert.equal(standardResult.newHealth, 5, 'Remaining 5 damage spills into Health');
+    assert.equal(standardResult.newVitality, 25, 'Lethal damage leaves Vitality untouched');
+    assert.equal(standardResult.newHealth, 2, 'Lethal damage reduces Health directly');
     assert.equal(standardResult.incapacitated, false);
 
     // Bleed bypasses Armor DR, Toughness, and Vitality directly to Health
@@ -100,13 +100,13 @@ describe('Tangent Death & Dying Canonical Mechanics', () => {
       currentHealth: 5,
       currentVitality: 5,
       staminaScore: 4,
-      incomingDamage: 15,
+      incomingDamage: 8,
       isNonLethal: false,
       toughness: 0
     });
 
     assert.equal(result.newHealth, 0);
-    assert.equal(result.newVitality, 0);
+    assert.equal(result.newVitality, 5);
     assert.equal(result.isAtDeathsDoor, true, 'Must enter Mortality / Death\'s Door state');
     assert.equal(result.inMortalityState, true);
     assert.equal(result.isComatose, true, 'Condition: Comatose and severely wounded');

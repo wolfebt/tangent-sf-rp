@@ -6,8 +6,8 @@
  * - Critical Triumph (Double 10s): +10 added to rolled dice value (20 -> 30) & Doubles weapon damage dice
  * - Fumble (Double 1s): Rolled dice value becomes flat -10 (Base Score - 10)
  * - Damage = (Weapon Dice + Ability + Bonuses) - (Armor DR + Target STA Mod)
- * - Called Shot location saving throws (Head KO, Torso Winded, Arm Disarmed, Leg Hobbled)
- * - The Mortality State at 0 HP (Unconscious, Incapacitated, Bleeding Out, Stability = STA + 5)
+ * - Called Shot location saving throws (Torso 0, Legs -1, Head/Arms -2, Optics/Sensors -3)
+ * - The Mortality State at 0 Health (Unconscious, Incapacitated, Bleeding Out, Stability = STA + 5)
  */
 
 import { AudioService } from './audioService.js';
@@ -29,12 +29,14 @@ export function resolveAutonomousAttack(attackerToken, targetToken, actionPlan =
   const burstBonus = actionPlan.isBurst ? 1 : 0;
   const pointBlankBonus = actionPlan.isPointBlank ? 5 : 0;
 
-  // Called Shot penalty per 3.00 COMBAT.md: Torso -1, Head -2, Arm -2, Leg -2
+  // Called Shot penalty per 3.00 COMBAT.md: Torso 0, Legs -1, Head/Arms -2, Optics/Sensors/Weak Points -3
   const location = actionPlan.hitLocation || actionPlan.targetLocation || 'torso';
   let calledShotPenalty = 0;
   if (actionPlan.isCalledShot) {
-    if (location === 'torso') calledShotPenalty = -1;
-    else if (location === 'head' || location === 'arm' || location === 'leg') calledShotPenalty = -2;
+    if (location === 'torso' || location === 'center_mass') calledShotPenalty = 0;
+    else if (location === 'leg' || location === 'right_leg' || location === 'left_leg') calledShotPenalty = -1;
+    else if (location === 'head' || location === 'arm' || location === 'right_arm' || location === 'left_arm') calledShotPenalty = -2;
+    else if (location === 'optics' || location === 'sensors' || location === 'weak_point') calledShotPenalty = -3;
   }
 
   // 2. Compute Target Defense CR (CR 15 baseline for Medium at Short range)

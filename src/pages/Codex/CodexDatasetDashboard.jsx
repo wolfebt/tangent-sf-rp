@@ -177,11 +177,11 @@ export const CodexDatasetDashboard = ({
 
             <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3 shadow-md flex flex-col justify-between">
               <div className="flex items-center justify-between text-slate-400 text-xs font-mono uppercase">
-                <span>Avg Crafting DC</span>
+                <span>Avg Crafting CR</span>
                 <Calculator size={14} className="text-purple-400" />
               </div>
               <div className="text-2xl font-mono font-extrabold text-purple-300 mt-1">
-                DC {kpis.avgDc}
+                CR {kpis.avgDc}
               </div>
               <div className="text-[10px] font-mono text-slate-500">
                 Fabrication Benchmark
@@ -337,13 +337,13 @@ export const CodexDatasetDashboard = ({
                       <span>Live Crafting &amp; Valuation Simulator (Property Rule)</span>
                     </div>
                     <p className="text-[11px] text-slate-400 font-sans">
-                      Adjust Crafting DC to preview real-time Tangent Standard Curve results:
+                      Adjust Crafting CR to preview real-time Tangent Standard Curve results:
                     </p>
                   </div>
 
                   <div className="flex items-center gap-3 w-full md:w-auto shrink-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-slate-300 font-mono">DC:</span>
+                      <span className="text-xs text-slate-300 font-mono">CR:</span>
                       <input 
                         type="range"
                         min="5"

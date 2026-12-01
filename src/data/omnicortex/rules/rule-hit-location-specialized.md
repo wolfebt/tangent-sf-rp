@@ -10,11 +10,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Hit Location: Specialized Appendages
-
-**Category**: Core Combat Rules & Tables
-
-## Targeting Modifiers & Trauma
+# Hit Location: Specialized Appendages **Category**: Core Combat Rules & Tables ## Targeting Modifiers & Trauma
 For xenotypes, synthetics, and beasts with non-humanoid anatomy:
 - **Full Limb Size**: **Called Shot -2**.
 - **Half-Limb Size or Thin**: **Called Shot -3**.

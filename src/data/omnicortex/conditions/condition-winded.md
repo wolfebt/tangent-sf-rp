@@ -11,9 +11,5 @@ costs:
 modifiers: []
 ---
 
-# Winded
-
-**Category**: Tactical Conditions & Status Effects
-
-## Mechanics & Debuffs
+# Winded **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs
 Severe torso trauma; Fortitude save or suffer cumulative -2 penalty on actions.

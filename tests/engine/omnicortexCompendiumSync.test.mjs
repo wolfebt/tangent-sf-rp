@@ -102,10 +102,10 @@ test('Omnicortex Compendium: 2d10 Dual Resolution Engine Canon (No d20 Resolutio
   assert(!fs.existsSync(path.join(compDir, '2-01-d20-universal-resolution-engine.md')), 'Legacy d20 file must not exist');
 });
 
-test('Omnicortex Skills: 100% Parity for all 93 Canonical Skills', async () => {
+test('Omnicortex Skills: 100% Parity for all 94 Canonical Skill Tracks (88 Skills)', async () => {
   const { ALL_CANONICAL_SKILLS } = await import('../../src/data/skillsData.js');
   assert(Array.isArray(ALL_CANONICAL_SKILLS), 'SkillsData must export ALL_CANONICAL_SKILLS');
-  assert.equal(ALL_CANONICAL_SKILLS.length, 93, 'Expected exactly 93 canonical skills (retired Endurance & Arcane)');
+  assert.equal(ALL_CANONICAL_SKILLS.length, 94, 'Expected exactly 94 canonical skill tracks incl. Knowledge (Sabotage)');
 
   const skillFiles = new Set(fs.readdirSync(skillsDir));
   ALL_CANONICAL_SKILLS.forEach(s => {

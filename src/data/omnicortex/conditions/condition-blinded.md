@@ -10,12 +10,6 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Blinded
-
-**Category**: Tactical Conditions & Status Effects
-
-## Mechanical Effect
-**-5 Penalty to Attack/Defense**. Visual Perception fails automatically.
-
-## Cure / Removal
+# Blinded **Category**: Tactical Conditions & Status Effects ## Mechanical Effect
+**-5 Penalty to Attack/Defense**. Visual Perception fails automatically. ## Cure / Removal
 Medical intervention or Time (Temporary: **1d4 rounds**).

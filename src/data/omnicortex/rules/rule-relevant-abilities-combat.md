@@ -10,14 +10,9 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Relevant Abilities in Combat Resolution
-
-**Category**: Core Combat Rules & Tables
-
-## Offensive & Defensive Ability Mappings
+# Relevant Abilities in Combat Resolution **Category**: Core Combat Rules & Tables ## Offensive & Defensive Ability Mappings
 - **Strength**: Applied to most melee attacks, brawling strikes, and throwing heavy objects.
 - **Agility**: Governs finesse of light or natural weapons and most ranged physical projectile attacks.
 - **Intellect**: Key to directly weaving and calculating magical and technological effects.
 - **Charisma**: Applied to subtle, emotional, and controlling metaphysical factors.
-- **Stamina & Wisdom (Defensive)**: Not generally used offensively; they protect the body (**Fortitude**) and mind (**Willpower**) defensively.
-  - *Faith Caster Exception*: **Wisdom** may be used in place of Intellect or Charisma in Metaphysic Skill checks for faith-based casters.
+- **Stamina & Wisdom (Defensive)**: Not generally used offensively; they protect the body (**Fortitude**) and mind (**Willpower**) defensively. - *Faith Caster Exception*: **Wisdom** may be used in place of Intellect or Charisma in Metaphysic Skill checks for faith-based casters.

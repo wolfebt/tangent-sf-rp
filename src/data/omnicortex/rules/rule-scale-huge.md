@@ -11,11 +11,7 @@ costs:
 modifiers: []
 ---
 
-# Scale: Huge (x5)
-
-**Category**: Core Scaling & Size Matrix (1.10 SCALING)
-
-## Canonical Modifiers
+# Scale: Huge (x5) **Category**: Core Scaling & Size Matrix (1.10 SCALING) ## Canonical Modifiers
 - **Scaling Modifier**: x5
 - **Strength Modifier**: +4
 - **Combat Modifier**: -4 (Unopposed Target Size CR Mod: +4)

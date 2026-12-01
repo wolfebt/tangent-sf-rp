@@ -4,7 +4,7 @@ name: "Alertness"
 type: mental
 subtype: "general"
 category: skills
-governing_attribute: "Perception (Intellect + Wisdom)"
+governing_attribute: "Wisdom (LAW-44 Perception Track: WIS + Alertness + INT Mod)"
 description: "Alertness is the skill of being aware of one's surroundings and noticing changes or potential threats in the environment. It reflects a character's ability to pay attention to details and react quickly to unexpected situations. Alertness is used whenever a character needs to be aware of their surroundings, whether it's to avoid danger or to gather information. This can include things like noticing a hidden door, detecting a trap, or identifying a potential ambush."
 specialties:
   - "Visual Spotting: Identifying hidden snipers, optical glints, camouflaged personnel, and concealed traps."

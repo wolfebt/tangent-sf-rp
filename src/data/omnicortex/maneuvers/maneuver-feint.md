@@ -11,11 +11,6 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Feint
-
-**Category**: Combat Maneuvers  
-**Action Type**: Standard Action
-
-## Mechanics & Edge Bonus
+# Feint **Category**: Combat Maneuvers **Action Type**: Standard Action ## Mechanics & Edge Bonus
 - **Check**: Attacker makes an opposed **Bluff check vs. Insight**.
 - **Success**: Leads the target into a **False Defense**, forcing an opening for a **Sneak Attack at -5 Strike** with the target having **NO Defense**.

@@ -11,12 +11,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Burst Fire (Short)
-
-**Category**: Combat Maneuvers  
-**Action Type**: Standard Ranged Action
-
-## Mechanics
+# Burst Fire (Short) **Category**: Combat Maneuvers **Action Type**: Standard Ranged Action ## Mechanics
 - **Ammunition**: 3 rounds.
 - **Strike Bonus**: **+1 Strike**.
 - **Range Penalties**: All Range Penalties are **Doubled** during automatic fire.

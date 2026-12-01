@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","schemas","99.schema.planetarysystem","matrix"]
-updatedAt: "2026-11-30T18:37:20.654Z"
+updatedAt: "2026-12-01T21:51:54.737Z"
 costs:
   bp: 0
   credits: 0

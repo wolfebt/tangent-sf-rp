@@ -405,7 +405,7 @@ describe('Skill & Feature Catalog Filter Completeness (Firestore Compound Types 
 
     expect(groups.length).toBe(11);
     expect(physical.length).toBe(4);
-    expect(mental.length).toBe(50); // 49 canonical + 1 custom Voidcraft Astrogation
+    expect(mental.length).toBe(51); // 50 canonical incl. Sabotage + 1 custom Voidcraft Astrogation
     expect(social.length).toBe(19);
     expect(combat.length).toBe(8);
     expect(meta.length).toBe(13);
@@ -449,7 +449,7 @@ describe('Skill & Feature Catalog Filter Completeness (Firestore Compound Types 
     // Primary category pills display exact live counts
     const combatTab = screen.getByRole('button', { name: /^Combat \(8\)$/i });
     const socialTab = screen.getByRole('button', { name: /^Social \(19\)$/i });
-    const mentalTab = screen.getByRole('button', { name: /^Mental \(50\)$/i });
+    const mentalTab = screen.getByRole('button', { name: /^Mental \(51\)$/i });
     const physicalTab = screen.getByRole('button', { name: /^Physical \(4\)$/i });
     const metaTab = screen.getByRole('button', { name: /^Metafocus \(13\)$/i });
     const skillGroupsTab = screen.getByRole('button', { name: /^Skill Groups \(11\)$/i });
@@ -477,8 +477,9 @@ describe('Skill & Feature Catalog Filter Completeness (Firestore Compound Types 
     expect(screen.queryByText(/\+ Arcane/i)).toBeNull();
     expect(screen.getByText(/\+ Alertness/i)).toBeTruthy();
     expect(screen.getByText(/\+ Voidcraft Astrogation/i)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: /^Knowledges \(20\)$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Knowledges \(21\)$/i }));
     expect(screen.getByText(/\+ Metaphysics/i)).toBeTruthy();
+    expect(screen.getByText(/\+ Sabotage/i)).toBeTruthy();
 
     // Physical filter shows exact 4 canonical skills without legacy Endurance, and filters by Ability (STR -> Athletics)
     fireEvent.click(physicalTab);
@@ -540,7 +541,7 @@ describe('Skill & Feature Catalog Filter Completeness (Firestore Compound Types 
 
     expect(screen.getByRole('button', { name: /Skill Groups \(11\)/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Physical \(4\)/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Mental \(50\)/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Mental \(51\)/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Social \(19\)/i })).toBeTruthy();
     const fullModalCombatBtn = screen.getByRole('button', { name: /Combat \(8\)/i });
     expect(screen.getByRole('button', { name: /Metafocus \(13\)/i })).toBeTruthy();

@@ -9,9 +9,5 @@ costs:
 modifiers: []
 ---
 
-# Flat-Footed
-
-**Category**: Tactical Conditions & Status Effects
-
-## Mechanics & Debuffs
+# Flat-Footed **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs
 Caught off guard; loses Agility bonus to Defense, vulnerable to Sneak Attacks.

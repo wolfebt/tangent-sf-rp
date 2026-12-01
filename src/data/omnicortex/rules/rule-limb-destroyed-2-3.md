@@ -9,11 +9,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Limb Damage: Destroyed Threshold (2/3 Health)
-
-**Category**: Core Combat Rules & Tables
-
-## Mechanics
+# Limb Damage: Destroyed Threshold (2/3 Health) **Category**: Core Combat Rules & Tables ## Mechanics
 - **Threshold**: Taking **2/3rds of Health Score** in damage to an area damages it **beyond ANY further use** (Brain Death** if Head).
 - **No Check**: There is **NO saving throw or Stamina check**; the limb is mangled and useless.
 - **Traumatic Shock**: Traumatic Damage Control is immediately required for shock, blood loss, and vital collapse.

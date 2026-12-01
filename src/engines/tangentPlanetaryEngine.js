@@ -151,6 +151,8 @@ export const formatUWP = (data) => {
 };
 
 export const formatUWPString = formatUWP;
+export const parseTWP = parseUWP;
+export const formatTWP = formatUWP;
 
 /**
  * Returns physical gravity details and mechanics from Size class.
@@ -243,6 +245,11 @@ export const deriveTradeCodes = (data) => {
     codes.push('Lt');
   }
 
+  // Mi (Mining): (Size 7+ or Atmos 0-1 w/ Size > 0), Hydro 0-3, Pop 4-8
+  if ((s >= 7 || (a <= 1 && s > 0)) && h <= 3 && p >= 4 && p <= 8) {
+    codes.push('Mi');
+  }
+
   // Na (Non-Ag): Atmos 0-3, Hydro 0-3, Pop 6+
   if (a <= 3 && h <= 3 && p >= 6) {
     codes.push('Na');
@@ -258,7 +265,7 @@ export const deriveTradeCodes = (data) => {
     codes.push('Po');
   }
 
-  // Ri (Rich / Mining): Atmos (6 or 8), Pop 6-8
+  // Ri (Rich): Atmos (6 or 8), Pop 6-8
   if ((a === 6 || a === 8) && p >= 6 && p <= 8) {
     codes.push('Ri');
   }
@@ -476,6 +483,7 @@ export const generateProceduralPlanet = (options = {}) => {
     starClass: starKey,
     orbitalZone,
     uwp: formatUWP(uwpObject),
+    twp: formatUWP(uwpObject),
     uwpData: uwpObject,
     tradeCodes,
     domainRatings: domains,
@@ -604,6 +612,7 @@ export const computePlanetaryStats = (formData = {}) => {
 
   return {
     uwp: uwpString,
+    twp: uwpString,
     uwp_breakdown: uwpData,
     trade_codes: tradeCodes,
     trade_code_count: tradeCodes.length,
@@ -635,3 +644,5 @@ export const computePlanetaryStats = (formData = {}) => {
     computed_at: new Date().toISOString()
   };
 };
+
+export const calculateHazardCR = calculateHazardDC;

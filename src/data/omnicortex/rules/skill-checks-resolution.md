@@ -11,24 +11,18 @@ costs:
 modifiers: []
 ---
 
-# Skill Checks & Difficulty Resolution
-
-## The Core Skill Check Formula
+# Skill Checks & Difficulty Resolution ## The Core Skill Check Formula
 ```
 Check Result = 2d10 + Skill Rank + Governing Ability Score Modifier + Situational Modifiers
 ```
-If the Check Result meets or exceeds the target Challenge Rating (CR) or Difficulty Class (DC), the action succeeds.
-
-## Challenge Rating (CR / DC) Ladder
-- **Simple (DC 0)**: Routine actions (walking, breathing). Automatic success.
-- **Very Easy (DC 5)**: Minimal failure chance (climbing a ladder).
-- **Easy (DC 10)**: Standard competency (driving in light traffic).
-- **Average (DC 15)**: Professional standard (repairing a common device). Baseline for Trained individuals.
-- **Difficult (DC 20)**: Expert standard (bypassing commercial encryption).
-- **Very Difficult (DC 25)**: Master standard (tracking across bare stone).
-- **Nearly Impossible (DC 30)**: Heroic feat (leaping a canyon chasm).
-- **Miraculous (DC 35+)**: Defying probability (convincing a fanatic to surrender).
-
-## Taking 10 and Taking 20
+If the Check Result meets or exceeds the target Challenge Rating (CR) or Difficulty Class (DC), the action succeeds. ## Challenge Rating (CR / DC) Ladder
+- **Simple (CR 0)**: Routine actions (walking, breathing). Automatic success.
+- **Very Easy (CR 5)**: Minimal failure chance (climbing a ladder).
+- **Easy (CR 10)**: Standard competency (driving in light traffic).
+- **Average (CR 15)**: Professional standard (repairing a common device). Baseline for Trained individuals.
+- **Difficult (CR 20)**: Expert standard (bypassing commercial encryption).
+- **Very Difficult (CR 25)**: Master standard (tracking across bare stone).
+- **Nearly Impossible (CR 30)**: Heroic feat (leaping a canyon chasm).
+- **Miraculous (CR 35+)**: Defying probability (convincing a fanatic to surrender). ## Taking 10 and Taking 20
 - **Taking 10**: In non-stressful situations, take a fixed result of 10 instead of rolling 2d10.
 - **Taking 20**: When facing no immediate danger and multiple attempts carry no penalty, take 20 (representing 20x time expenditure).

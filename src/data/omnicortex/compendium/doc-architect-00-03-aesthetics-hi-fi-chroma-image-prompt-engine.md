@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","source-of-truth","aesthetics","00.03 aesthetics — hi-fi chroma image prompt engine","matrix"]
-updatedAt: "2026-11-30T18:37:20.235Z"
+updatedAt: "2026-12-01T21:51:53.893Z"
 costs:
   bp: 0
   credits: 0

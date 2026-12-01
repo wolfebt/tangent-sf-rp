@@ -11,11 +11,6 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Evasive Movement
-
-**Category**: Combat Maneuvers  
-**Action Type**: Movement Action
-
-## Mechanics & Edge Bonus
+# Evasive Movement **Category**: Combat Maneuvers **Action Type**: Movement Action ## Mechanics & Edge Bonus
 - Fully defensive posture while moving rapidly.
 - **Defense Bonus**: Gain **+1 Defense base**, plus an additional **+1 Defense per 10 ft of Movement Speed** used during the turn.

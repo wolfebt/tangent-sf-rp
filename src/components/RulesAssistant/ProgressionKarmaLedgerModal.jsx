@@ -71,7 +71,7 @@ export default function ProgressionKarmaLedgerModal({
                 </span>
               </h2>
               <p className="text-xs text-slate-400">
-                Manage Award Points (AP), Tier progression, Experience Debt, and Karma pools.
+                Manage Award Points (AP), Tier progression, Award Points (AP) Debt, and Karma pools.
               </p>
             </div>
           </div>
@@ -163,7 +163,7 @@ export default function ProgressionKarmaLedgerModal({
                       <span className="text-emerald-400 font-bold">{availableAp} AP</span>
                     </div>
                     <div className="p-1.5 rounded bg-slate-950/80 border border-slate-800">
-                      <span className="text-slate-500 block">Exp Debt</span>
+                      <span className="text-slate-500 block">AP Debt</span>
                       <span className={debt > 0 ? 'text-rose-400 font-bold' : 'text-slate-400'}>{debt} AP</span>
                     </div>
                     <div className="p-1.5 rounded bg-slate-950/80 border border-slate-800">

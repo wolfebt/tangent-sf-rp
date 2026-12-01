@@ -10,11 +10,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Edge: Prone Combat Modifiers
-
-**Category**: Core Combat Rules & Tables
-
-## Mechanics
+# Edge: Prone Combat Modifiers **Category**: Core Combat Rules & Tables ## Mechanics
 When a combatant is on the ground (Prone):
 - **Vs. Melee / Point Blank opponent**: Opponent gains the **High Ground Bonus** (+2 Strike, +2 Crit Range).
 - **Vs. Ranged opponent**: Prone combatant receives a **+2 Defense Bonus** for each Range Category after Point Blank for ground cover (Opponent with High Ground at Range will reduce bonuses based on line of effect accordingly).

@@ -11,11 +11,6 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Close In
-
-**Category**: Combat Maneuvers  
-**Action Type**: Movement Action
-
-## Mechanics & Edge Bonus
+# Close In **Category**: Combat Maneuvers **Action Type**: Movement Action ## Mechanics & Edge Bonus
 - **Guarded Approach**: Defensive advancement toward an opponent at base speed.
 - **No Penalties**: **NO Modifiers** applied and **not counted as an Advancing Target** (does not provoke the Advancing Target extra attack).

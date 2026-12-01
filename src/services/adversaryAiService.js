@@ -32,7 +32,7 @@ export const ADVERSARY_ROLES = {
         action: 'Fire & Fade',
         targetId: target?.id || null,
         targetName: tName,
-        description: `Fire a 3-round burst at ${tName}, then expend Move Action to retreat behind Half Cover (+2 Defense DC).`,
+        description: `Fire a 3-round burst at ${tName}, then expend Move Action to retreat behind Half Cover (+2 Defense CR).`,
         suggestedActionType: 'burst_fire',
         moveMode: 'kite_range',
         appliedCondition: 'Cover',

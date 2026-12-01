@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","occupations","1.06.entertainer","mechanics"]
-updatedAt: "2026-11-30T18:37:20.486Z"
+updatedAt: "2026-12-01T21:51:54.389Z"
 costs:
   bp: 0
   credits: 0

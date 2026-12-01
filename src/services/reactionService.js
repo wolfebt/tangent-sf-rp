@@ -30,7 +30,7 @@ export const CANONICAL_REACTIONS = [
     icon: '🤺',
     trigger: 'Targeted by an incoming melee strike while wielding a melee weapon or energy blade.',
     actionCost: '1 Reaction',
-    effect: 'Add +3 bonus to Defense DC vs. this melee attack. If attacker misses by >=5, riposte for 1d6 damage.',
+    effect: 'Add +3 bonus to Defense CR vs. this melee attack. If attacker misses by >=5, riposte for 1d6 damage.',
     category: 'Defensive',
     rulebook: 'Operator’s Handbook, p. 33'
   },

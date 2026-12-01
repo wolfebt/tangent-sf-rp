@@ -650,10 +650,11 @@ export const TRADE_CODE_DEFINITIONS = {
   In: { code: 'In', name: 'Industrial', desc: 'High pop manufacturing center', exports: 'Weapons, Vehicles, Modules, Electronics', rule: 'Atmos (0-2, 4, 7, 9), Pop 9+' },
   Lo: { code: 'Lo', name: 'Low Pop', desc: 'Pioneer population (< 10,000)', exports: 'Raw Materials', rule: 'Pop 1-3' },
   Lt: { code: 'Lt', name: 'Low Tech', desc: 'Pre-industrial or early industrial society (TL <= 2)', exports: 'Raw Materials, Handicrafts, Textiles', rule: 'TL <= 2, Pop >= 1' },
+  Mi: { code: 'Mi', name: 'Mining', desc: 'Deep-core extraction, mineral refineries, and orbital ore rigs', exports: 'Rare Ores, Heavy Metals, Raw Industrial Minerals', rule: '(Size 7+ or Atmos 0-1 w/ Size > 0), Hydro 0-3, Pop 4-8' },
   Na: { code: 'Na', name: 'Non-Ag', desc: 'Too dry or barren for farming', exports: 'Textiles (Synthetic), Processed Ore', rule: 'Atmos 0-3, Hydro 0-3, Pop 6+' },
   Ni: { code: 'Ni', name: 'Non-Ind', desc: 'Too low pop for heavy industry', exports: 'Raw Materials', rule: 'Pop 4-6' },
   Po: { code: 'Po', name: 'Poor', desc: 'Lacking viable resources or land', exports: 'Scrap, Labor', rule: 'Atmos 2-5, Hydro 0-3' },
-  Ri: { code: 'Ri', name: 'Rich / Mining', desc: 'Economic powerhouse, mineral abundance', exports: 'Luxuries, Advanced Tech, Ores, Crystals', rule: 'Atmos (6 or 8), Pop 6-8' },
+  Ri: { code: 'Ri', name: 'Rich', desc: 'Economic powerhouse, elite luxury and financial markets', exports: 'Luxuries, Advanced Tech, Investment Capital', rule: 'Atmos (6 or 8), Pop 6-8' },
   Va: { code: 'Va', name: 'Vacuum', desc: 'No atmosphere', exports: 'Salvage, Zero-G Goods, Ores', rule: 'Atmos 0' },
   Wa: { code: 'Wa', name: 'Water World', desc: '> 90% water surface', exports: 'Seafood, Hydrogen, Algae, Deuterium', rule: 'Hydro 10+' }
 };
@@ -662,9 +663,9 @@ export const COMMODITIES_CATALOG = [
   { id: 'foodstuffs', name: 'Foodstuffs', sources: ['Ag', 'Ga', 'Wa'], demands: ['In', 'De', 'Ic'], baseCostPerTon: 500, notes: 'Grain, Meat, Spices, Fruit' },
   { id: 'textiles', name: 'Textiles', sources: ['Ag', 'Ni'], demands: ['In', 'Hi'], baseCostPerTon: 1000, notes: 'Cotton, Wool, Polymers, Silk' },
   { id: 'polymers', name: 'Polymers', sources: ['In', 'Fl'], demands: ['Ag', 'Ni'], baseCostPerTon: 4000, notes: 'Plastics, Synthetic Rubber' },
-  { id: 'chemicals', name: 'Chemicals', sources: ['In', 'Fl'], demands: ['Ag', 'Ga'], baseCostPerTon: 5000, notes: 'Fertilizers, Acids, Fuel' },
-  { id: 'metals', name: 'Metals', sources: ['As', 'Ri'], demands: ['In', 'Ht'], baseCostPerTon: 7000, notes: 'Steel, Copper, Aluminum, Titanium' },
-  { id: 'machinery', name: 'Machinery', sources: ['In', 'Hi', 'Ht'], demands: ['Ag', 'Ni'], baseCostPerTon: 15000, notes: 'Tools, Parts, Robots, Vehicles' },
+  { id: 'chemicals', name: 'Chemicals', sources: ['In', 'Fl'], demands: ['Ag', 'Ga', 'Mi'], baseCostPerTon: 5000, notes: 'Fertilizers, Acids, Fuel' },
+  { id: 'metals', name: 'Metals', sources: ['As', 'Ri', 'Mi'], demands: ['In', 'Ht'], baseCostPerTon: 7000, notes: 'Steel, Copper, Aluminum, Titanium' },
+  { id: 'machinery', name: 'Machinery', sources: ['In', 'Hi', 'Ht'], demands: ['Ag', 'Ni', 'Mi'], baseCostPerTon: 15000, notes: 'Tools, Parts, Robots, Vehicles' },
   { id: 'high_tech', name: 'High Tech', sources: ['Ht', 'Ri'], demands: ['Ag', 'Ni', 'Lo'], baseCostPerTon: 50000, notes: 'Computers, Sensors, Grav-Modules' },
   { id: 'luxuries', name: 'Luxuries', sources: ['Ga', 'Ri', 'Wa'], demands: ['Hi', 'Ri'], baseCostPerTon: 100000, notes: 'Art, Gems, Rare Spices, Liquor' },
   { id: 'contraband', name: 'Contraband', sources: ['Ba', 'Lo'], demands: ['Hi', 'In'], baseCostPerTon: 75000, notes: 'Weapons, Combat Drugs, AI Cores (Law 6+)' },
@@ -850,8 +851,8 @@ export const EXPERIENCE_RULES = {
   },
   EXPERIENCE_DEBT: {
     revivificationDebt: 5,
-    repaymentRate: 1, // 1 AP pays off 1 Experience Debt
-    description: 'A revived character suffers a -5 Experience Debt due to trauma. Settled as a reduction in traits or paid down 1-for-1 from future AP awards before new traits are advanced.'
+    repaymentRate: 1, // 1 AP pays off 1 Award Points (AP) Debt
+    description: 'A revived character suffers a -5 Award Points (AP) Debt due to trauma. Settled as a reduction in traits or paid down 1-for-1 from future AP awards before new traits are advanced.'
   },
   SPENDING_COSTS: {
     SKILL_RANK: { costAP: 1, maxIncrement: 1, label: 'Skill Rank' },

@@ -10,11 +10,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Moving Targets & Attackers Tactical Matrix
-
-**Category**: Core Combat Rules & Tables
-
-| Category | Rule | Defender | Attacker | Notes |
+# Moving Targets & Attackers Tactical Matrix **Category**: Core Combat Rules & Tables | Category | Rule | Defender | Attacker | Notes |
 | :--- | :--- | :---: | :---: | :--- |
 | **MOVING TARGETS** | Running Penalty | — | -2 Attack | Applies to ranged attacks. |
 | | Distance-Based (20+ ft) | +2 Defense | — | For movement 20+ feet in a round. |

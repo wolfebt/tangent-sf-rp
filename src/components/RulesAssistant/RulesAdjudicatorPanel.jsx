@@ -236,7 +236,7 @@ const RulesAdjudicatorPanel = ({
               Net Attack Mod: <span className="font-mono text-emerald-400">{adjudication.netAttackMod >= 0 ? `+${adjudication.netAttackMod}` : adjudication.netAttackMod}</span>
             </span>
             <span className="text-cyan-300 text-sm">
-              Target Effective Defense DC: <span className="font-mono text-amber-400">{targetBaseDef + adjudication.netDefenseMod}</span>
+              Target Effective Defense CR: <span className="font-mono text-amber-400">{targetBaseDef + adjudication.netDefenseMod}</span>
             </span>
           </div>
 

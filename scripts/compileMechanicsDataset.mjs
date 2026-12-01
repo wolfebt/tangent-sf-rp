@@ -27,7 +27,7 @@ function addMechanic({
   rules_text,
   examples = [],
   tags = [],
-  status = 'pending_approval'
+  status = 'approved'
 }) {
   mechanics.push({
     id,
@@ -53,8 +53,8 @@ addMechanic({
   title: '2d10 Dual Resolution & Target Defense',
   category: 'combat',
   citation: 'docs/game_rules/operator/3.00 COMBAT.md § Core Mechanics',
-  summary: 'The Attack Roll is 2d10 + Skill Rank + Attribute Mod + Situational Modifiers vs. Target Defense (DC).',
-  mechanic_formula: 'Attack Roll = 2d10 + Skill Rank + Attribute Mod + Situational Modifiers vs Target Defense (DC)',
+  summary: 'The Attack Roll is 2d10 + Skill Rank + Attribute Mod + Situational Modifiers vs. Target Defense (CR).',
+  mechanic_formula: 'Attack Roll = 2d10 + Skill Rank + Attribute Mod + Situational Modifiers vs Target Defense (CR)',
   rules_text: `TANGENT uses a 2d10 dice system for all tactical combat:
 - Opposed Roll: Defender's Agility + Defense Skill (or relevant melee skill) vs. Attacker's Ability + Combat Skill.
   * Attacker wins: Strike / hit.
@@ -72,25 +72,25 @@ addMechanic({
 
 addMechanic({
   id: 'mech-combat-actions-by-skill-tier',
-  title: 'Combat Actions & Iterative Penalty by Skill Tier',
+  title: 'LAW-45 7-Action Successive Line, Blitz Attack & Reactive Strikes',
   category: 'combat',
-  citation: 'docs/game_rules/operator/3.00 COMBAT.md § Skill Focus & Actions',
-  summary: 'Combat actions per turn are unlocked by Skill Rank. Iterative attacks suffer sequential -5 penalties.',
-  mechanic_formula: 'Rank 1-5: 1 action | Rank 6-10: 2nd action (-5) | Rank 11-15: 3rd action (-10) | Rank 16-20: 4th (-15) | Rank 21-25: 5th (-20) | Rank 26-30: 6th (-25)',
-  rules_text: `Combat capability is defined by Skill Tier. As a character gains Ranks, they unlock additional actions:
-- Rank 0 (Untrained): Full Round action required for a single strike.
-- Rank 1–5 (Novice / Studied): 1st action at base score (Focus Bonus +2).
-- Rank 6–10 (Professional / Trained): 2nd action at base score -5 (Focus Bonus +3).
-- Rank 11–15 (Expert): 3rd action at base score -10 (Focus Bonus +4).
-- Rank 16–20 (Master): 4th action at base score -15 (Focus Bonus +5).
-- Rank 21–25 (Grand Master): 5th action at base score -20 (Focus Bonus +6).
-- Rank 26–30 (Pinnacle): 6th action at base score -25 (Focus Bonus +7).
-- Active Defense: Characters may make as many Active Defense checks as allowed by their Defense Skill Rank, with a cumulative -5 penalty after the first reaction.`,
+  citation: 'docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-45, LAW-47, LAW-48 & docs/game_rules/operator/3.00 COMBAT.md',
+  summary: 'Turns use the LAW-45 7-Action Successive Line (Action 1 at +0 and ungated Action 2 at -5 for all Operators, plus Effective Rank unlocks 10+/15+/20+/25+/30 up to Action 7 at -30), Blitz Attack (LAW-47), and off-line Reactive Strikes (LAW-48).',
+  mechanic_formula: '1st:+0 & 2nd:-5 (Rank 0+) | 3rd:-10 (10+) | 4th:-15 (15+) | 5th:-20 (20+) | 6th:-25 (25+) | 7th:-30 (30) | Blitz: 1 unpenalized 1x Move (LAW-47) | Reactive: +0 off-line (LAW-48)',
+  rules_text: `Combat capability follows the LAW-45 7-Action Successive Line (Focus Bonus applies to Skills at Ranks 1-5 +2, 6-10 +3, 11-15 +4, 16-20 +5, 21-25 +6, 26-30 +7):
+- Action 1 (+0) & Action 2 (-5): Available to all Operators starting at Rank 0+ (Action 2 is ungated).
+- Action 3 (-10): Unlocked at Effective Skill Rank 10+ (Trained Focus +3).
+- Action 4 (-15): Unlocked at Effective Skill Rank 15+ (Expert Focus +4).
+- Action 5 (-20): Unlocked at Effective Skill Rank 20+ (Master Focus +5).
+- Action 6 (-25): Unlocked at Effective Skill Rank 25+ (Grand Master Focus +6).
+- Action 7 Max (-30): Unlocked at Effective Skill Rank 30 (Pinnacle Focus +7).
+- Blitz Attack (LAW-47): Includes 1 unpenalized, unindexed 1x Move action on an aggressive rush without taxing the Successive Action Line.
+- Reactive Strikes (LAW-48): Reactions, opportunity attacks, and Active Defense operate off the offensive line at +0 base score (1/round base, or 1 + AGI with Reflexive Training).`,
   examples: [
-    'An Expert swordsman (Rank 12) attacks 3 times in a turn: 1st attack at base score, 2nd attack at base -5, 3rd attack at base -10.',
-    'A Trained defender makes a 2nd Active Defense reaction in the same round at a -5 penalty.'
+    'A Rank 0 recruit takes 2 actions (+0 first, -5 second). An Expert at Rank 15 takes up to 4 successive actions (+0, -5, -10, -15) plus 1 free Blitz move.',
+    'A defender executing an off-line Reactive Strike (LAW-48) rolls at +0 with no Action Line penalty.'
   ],
-  tags: ['actions', 'skill tier', 'iterative penalty', '-5 penalty', 'focus bonus', 'active defense', 'rank']
+  tags: ['actions', 'law-45', '7-action line', 'blitz attack', 'law-47', 'reactive strikes', 'law-48', 'skill tier', 'iterative penalty', '-5 penalty', 'focus bonus', 'active defense', 'rank']
 });
 
 addMechanic({
@@ -141,25 +141,33 @@ addMechanic({
 
 addMechanic({
   id: 'mech-combat-damage-calculation',
-  title: 'Combat Damage & Armor DR Absorption',
+  title: 'Combat Damage, LAW-53 6-Layer Mitigation & Lethal Routing',
   category: 'combat',
-  citation: 'docs/game_rules/operator/3.00 COMBAT.md § Damage & Health',
-  summary: 'Total Damage = (Weapon Dice + Ability Mod + Precision/Skill) - (Target Armor DR + Target STA Mod). Force damage ignores half DR.',
-  mechanic_formula: 'Total Damage = (Weapon Dice + Ability Mod + Precision/Skill Bonuses) - (Target Armor DR + Target STA Mod)',
-  rules_text: `Damage calculation in Tangent sums weapon impact, ability, and skill, mitigated by armor and constitution:
-- Components:
-  * Weapon Dice: Inherent damage capability of weapon.
-  * Relevant Ability: STR for melee/heavy thrown; AGI for light/ranged weapons; INT/WIS/CHA for metaphysical invocations.
-  * Precision Damage: Direct bonus from Combat or Focus Skill Rank, Sneak Attacks, or Precision Strikes (strike consolidation into 2x/3x/4x base weapon dice is strictly gated behind the Precision Strike / Improved Precision Strike / Greater Precision Strike Combat Features).
-  * Target Armor DR & Penetration: Highest single domain Damage Resistance reduced by weapon Penetration (minimum 0 DR).
-  * Target STA Mod: Target natural physical constitution reduces damage taken point-for-point after Armor DR.
-- Force Damage Subtype: Kinetic force energy that completely ignores 1/2 of Target Armor DR.
-- Critical Hit (Natural 20 or expanded threat): Adds +10 in addition to the rolled dice value (e.g., 20 -> 30, 19 -> 29), doubles weapon damage dice, and bypasses Vitality to strike Health directly.
-- Fumble (Natural 2 or expanded fumble): Replaces the rolled dice value with a flat -10 (subtracting 10 from the base attack score); potential fumble consequences.`,
+  citation: 'docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-06, LAW-10, LAW-53',
+  summary: 'Damage passes through the LAW-53 6-Layer Mitigation Stack (Aura -> Fields -> Barrier -> Armor Layers -> Corpus -> Stamina). Lethal weapon strikes & crits hit Health directly; non-lethal/Overchannel Burn hit Vitality first.',
+  mechanic_formula: 'Net = max(0, Raw - (Aura + Fields_DR + Barrier + Armor_DR_After_Pen + Corpus + STA)) | Lethal -> Health | Non-Lethal -> Vitality -> Health',
+  rules_text: `Damage resolution follows LAW-53 6-Layer Mitigation and LAW-06/LAW-10 pool routing:
+- Raw Strike Components:
+  * Weapon Dice + Relevant Ability (STR melee/thrown; AGI light/ranged; INT/WIS/CHA metaphysics) + Precision/Focus bonuses (2x/3x/4x via Precision Strike feats).
+- LAW-53 6-Layer Mitigation Stack (applied in strict sequence, floor 0):
+  1. Aura (Soul/Metaphysical deflection layer).
+  2. Fields (Energy/Shield Fields: up to 1 Tech + 1 Meta field stacked via Cross-Domain Diminishing Returns = Highest + ceil(Other/5); MP = 5 * Field DR * Scale).
+  3. Barrier (Physical cover/deployed shields).
+  4. Armor Layers (Combined via Cross-Domain Diminishing Returns: Highest Layer + ceil(each Additional Layer / 5), minus Weapon Penetration).
+  5. Corpus (Natural hide/chitin/structural DR).
+  6. Stamina (Natural Toughness = actual STA Score only, floor 0).
+- Pool Routing (LAW-06 / LAW-10 / LAW-18):
+  * Lethal Weapon Strikes, Bleed & Lethal Critical Hits: Bypass Vitality and apply directly to Health (or Structure Points for Synthetics/Mecha).
+  * Non-Lethal (Stun/Subdual, Fatigue, Toxins, Non-Lethal Crits) & Overchannel Burn (LAW-54): Deplete Vitality first; overflow to Health at 0 Vitality.
+  * Concussive Trauma (LAW-18): Automatically splits 50% / 50% between Vitality and Health (odd single point to Vitality first).
+- Force Damage Subtype: Kinetic force ignores 1/2 of Target Armor DR.
+- Critical Hit (Natural 20 or expanded threat): Adds +10 to the rolled check, doubles Base Weapon Damage Dice, and routes according to lethal vs non-lethal mode.
+- Fumble (Natural 2 or expanded fumble): Flat -10 to attack check.`,
   examples: [
-    'Attacker with STR +3 and Heavy Blades Rank 4 hits with a 2d8 sword. Raw damage = 2d8 (11) + 3 + 4 = 18. Target has DR 4 armor and STA +2. Total damage = 18 - (4 + 2) = 12.'
+    'Attacker deals 22 lethal damage. Target has Fields DR 4, Armor DR 6 (Pen 2 -> 4), Corpus 1, STA +3. Total Mitigation = 4 + 4 + 1 + 3 = 12. Net 10 lethal damage strikes Health directly.',
+    'Non-lethal stun baton deals 12 net damage: 12 depletes Vitality first before overflowing into Health.'
   ],
-  tags: ['damage', 'armor dr', 'con mod', 'precision damage', 'force damage', 'critical hit', 'natural 20', 'fumble']
+  tags: ['damage', 'law-53', '6-layer mitigation', 'diminishing returns', 'armor dr', 'direct health', 'lethal', 'non-lethal', 'force damage', 'critical hit', 'fumble']
 });
 
 addMechanic({
@@ -167,23 +175,20 @@ addMechanic({
   title: 'Called Shots & Hit Location Saving Throws',
   category: 'combat',
   citation: 'docs/game_rules/operator/3.00 COMBAT.md § Locations & Called Shots',
-  summary: 'Called shots target body anatomy at attack penalties. Hits force location-specific saving throws with impediment durations.',
-  mechanic_formula: 'Called Shots: Torso -1, Head/Arm/Leg -2, Neck/Groin/Hand/Foot -4, Digits/Eyes -5',
+  summary: 'Called shots target body anatomy at attack penalties (Torso 0, Legs -1, Head/Arms -2, Optics/Sensors/Weak Points -3) and trigger location saves.',
+  mechanic_formula: 'Called Shots: Torso 0, Legs -1, Head/Arms -2, Optics/Sensors/Weak Points -3',
   rules_text: `Called shots allow deliberate targeting of vulnerable anatomy (or roll 1d10 on critical hit):
-- Head: Called Shot -2 (Neck -4, Specific eyes/ears/nose -5).
-  * Location Effect: KO -> Reason Save vs Damage done. Failure = Stunned for 1+ rounds; failure by 10+ = Unconscious.
-- Torso: Called Shot -1 (Chest -2, Abdomen -2, Groin/Pelvis -4).
-  * Location Effect: Winded -> Fortitude Save vs Damage done. Failure = cumulative -2 on actions for 1+ rounds; failure by 10+ = Gasping / Incapacitated.
-- Arms: Called Shot -2 (Upper Arm -3, Forearm -3, Hand -4, Digits -5).
-  * Location Effect: Disarmed -> Reflex Save vs Damage done. Failure = drop held item; failure by 10+ = Arm Crippled / Non-Functional.
-- Legs: Called Shot -2 (Thigh -3, Shin -3, Foot -4, Digits -5).
-  * Location Effect: Hobbled -> Might Save vs Damage done. Failure = 1/2 speed for 1+ rounds; failure by 10+ = Leg Crippled / Non-Functional.
-- Specialized (Tentacles / Wings / Fins): Called Shot -2 (full size), -3 (half size), -4 (hand size).
-- Duration of Impediment: Exactly 1 round per point under the save CR (based directly on the damage done).`,
+- Torso: Called Shot 0. Winded -> Fortitude Save vs Damage done (failure = cumulative -2 on actions; fail by 10+ = Gasping / Incapacitated).
+- Legs: Called Shot -1. Hobbled -> Might Save vs Damage done (failure = 1/2 speed; fail by 10+ = Leg Crippled).
+- Head / Arms: Called Shot -2.
+  * Head (KO): Reason Save vs Damage done (failure = Stunned; fail by 10+ = Unconscious).
+  * Arms (Disarmed): Reflex Save vs Damage done (failure = drop held item; fail by 10+ = Arm Crippled).
+- Optics / Sensors / Weak Points (Eyes, Throat, exposed joints): Called Shot -3.
+- Duration of Impediment: 1 round per point under the save CR (based directly on net damage dealt).`,
   examples: [
-    'A called shot to the Head deals 14 damage. Target must make a Reason Save vs CR 14. If target rolls 11 (3 under), target is Stunned for 3 rounds.'
+    'A called shot to the Head (-2) deals 14 damage. Target makes a Reason Save vs CR 14; rolling 11 (3 under) causes Stunned for 3 rounds.'
   ],
-  tags: ['called shots', 'head', 'torso', 'arms', 'legs', 'hit location', 'reason save', 'fortitude save', 'reflex save', 'might save', 'stunned', 'winded', 'disarmed', 'hobbled']
+  tags: ['called shots', 'head', 'torso', 'arms', 'legs', 'optics', 'sensors', 'weak points', 'hit location', 'reason save', 'fortitude save', 'reflex save', 'might save']
 });
 
 addMechanic({
@@ -212,21 +217,21 @@ addMechanic({
 
 addMechanic({
   id: 'mech-combat-mortality-state',
-  title: 'The Mortality State (0 HP) & Stability Points',
+  title: 'The Mortality State (0 Health) & Stability Points',
   category: 'combat',
   citation: 'docs/game_rules/operator/3.00 COMBAT.md § The Mortality State',
-  summary: 'At 0 HP, characters become Incapacitated and suffer 1 Stability Damage per turn (Bleeding Out). Death occurs when Stability Points (STA + 5) reach 0.',
-  mechanic_formula: 'Stability Points = STA Score + 5 | Bleedout Rate = 1 Stability Damage/turn | Stabilization = Medicine CR 15',
-  rules_text: `When Health Points reach 0, characters enter the Mortality State:
-- Unconscious and Incapacitated: Character falls Prone and is Incapacitated immediately.
+  summary: 'At 0 Health, characters become Incapacitated and suffer 1 Stability Damage per turn (Bleeding Out). Death occurs when Stability Points (STA + 5) reach 0.',
+  mechanic_formula: 'Stability Points = STA Score + 5 (min 1) | Bleedout Rate = 1 Stability Damage/turn | Stabilization = Medicine CR 15',
+  rules_text: `When Health reaches 0 (Tangent never uses HP), characters enter the Mortality State:
+- Unconscious and Incapacitated: Character falls Prone and is Incapacitated immediately, dropping held items.
 - Bleeding Out: At the beginning of their turn, the character suffers 1 point of Stability Damage.
-- Stability Threshold: Character has Stability Points equal to Stamina Score + 5.
-- Death: When Stability Points reach 0, the character is clinically dead.
-- Stabilization: Character stops Bleeding Out if they receive metaphysical healing or a successful Medicine Check (CR 15).`,
+- Stability Threshold: Character has Stability Points equal to Stamina Score + 5 (minimum 1).
+- Death: When Stability Points reach 0 (or single-hit massive trauma >= Max Stability), the character is clinically dead.
+- Stabilization: Character stops Bleeding Out if they receive metaphysical/tech healing, a Medicine Check (CR 15), or beat their Fortitude Stabilization Save by +5.`,
   examples: [
-    'An operative with STA +3 drops to 0 HP. They have 8 Stability Points (3 + 5). Each round they lose 1 point. After 8 rounds without medical aid (CR 15), death occurs.'
+    'An operative with STA +3 drops to 0 Health. They have 8 Stability Points (3 + 5). Each round they lose 1 point. After 8 rounds without medical aid (CR 15), death occurs.'
   ],
-  tags: ['mortality state', '0 hp', 'incapacitated', 'bleeding out', 'stability points', 'con + 5', 'stabilization', 'Medicine CR 15']
+  tags: ['mortality state', '0 health', 'incapacitated', 'bleeding out', 'stability points', 'sta + 5', 'stabilization', 'Medicine CR 15']
 });
 
 /* =========================================================================
@@ -275,7 +280,7 @@ addMechanic({
   title: 'Tangent Standard Curve (TSC) & Wealth Score',
   category: 'economatrix',
   citation: 'docs/game_rules/operator/2.00 ECONOMATRIX.md § Theoretical Framework',
-  summary: 'Item value quadruples every +5 DC increment: Value = 10 * 4^(CR / 5). Purchase CR equals Crafting CR.',
+  summary: 'Item value quadruples every +5 CR increment: Value = 10 * 4^(CR / 5). Purchase CR equals Crafting CR.',
   mechanic_formula: 'Value = 10 * 4^(CR / 5) | Purchase CR = Crafting CR <= Wealth Score',
   rules_text: `The Tangent Economic Matrix establishes that Complexity Determines Value:
 - Tangent Standard Curve (TSC): Value = 10 * 4^(CR / 5).
@@ -300,25 +305,29 @@ addMechanic({
 
 addMechanic({
   id: 'mech-metaphysics-triad-casting',
-  title: 'Metaphysics Triad & Take-10 Invocation Casting',
+  title: 'Metaphysics Triad, Universal 1d8 Scaling & Overchannel Burn (LAW-52, LAW-54)',
   category: 'metaphysics',
-  citation: 'docs/game_rules/operator/4.00 METAPHYSICS.md § Core Mechanics',
-  summary: 'Metaphysics operates on Attune, Discipline, and Invocation. Potency = Key Ability + Discipline Skill + Invocation Level + 10 (or 2d10).',
-  mechanic_formula: 'Potency = Key Ability + Discipline Skill Level + Invocation Level + 10 (or 2d10) | Strain = 1 Non-Lethal / 5 pts under CR',
-  rules_text: `Reality manipulation operates on a distinct mechanical triad:
-- Attune Skill: General energy channeling skill. Sets the Challenge Rating of Resistance or Attack check.
-- Discipline Skill: Manipulates patterns; sets Severity and Damage.
-- Invocations: Codified muscle memory. Users "Take 10" by default on Discipline checks for operational safety.
+  citation: 'docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-20, LAW-52, LAW-54 & docs/game_rules/operator/4.00 METAPHYSICS.md',
+  summary: 'Metaphysics operates on Attune, Discipline, and Invocation (0 Karma Points). Damage/effect scales universally on 1d8 steps, powered by Essence (Sum of 6 Attrs + Perm Attune Rank) with Overchannel Burn taking 2 Vitality per Essence overdrawn.',
+  mechanic_formula: 'Output = 1d8 + 1d8/Stage (1-4) + 1d8/Invocation Rank (d6 Small AoE, d4 Large AoE) | Essence = Sum(6 Attrs) + Perm Attune | Burn = 2 Vitality/Essence',
+  rules_text: `Reality manipulation operates on a deterministic Essence economy (0 Karma Points per LAW-20):
+- Attune / Discipline / Invocation Triad:
+  * Attune sets Resistance/Attack CR; Discipline governs invocation pattern (users may Take 10 on Discipline checks out of duress).
+- Universal 1d8 Output Scaling (LAW-52):
+  * All metaphysical invocations scale on a uniform 1d8 baseline: 1d8 base + 1d8 per Metaphysical Stage (Stages 1-4) + 1d8 per Invocation Rank (downgrade die to d6 for Small AoE or d4 for Large AoE).
 - Source Key Ability:
   * Intellect: Psychic, Arcane, Akashic.
   * Wisdom: Divine, Nature, Cosmic.
   * Charisma: Bardic, Hereditary, Granted.
-- Metafocus Levels (ML): ML 0 Null to ML 6 Deific (ML 6 NPC only). Starting character max Discipline skill = 2 * ML.
-- Internalized Strain: Failing a casting check deals 1 point of Non-Lethal Damage per 5 points of failure (bypasses Stamina and Armor).`,
+- Essence Pool & Overchannel Burn (LAW-54):
+  * Max Essence = Sum of all 6 Core Attributes + Permanent Attune Rank (min 1 when awakened).
+  * Essence Cost by CR: CR 5-10 = 0 Essence | CR 15 = 1 Essence | +1 Essence per +5 CR step.
+  * Overchannel Burn (LAW-54): Casting beyond remaining Essence burns 2 Vitality per 1 Essence overdrawn (bypasses Armor/DR, depletes Vitality first and overflows to Health at 0 Vitality).`,
   examples: [
-    'An arcanist with INT +3, Telekinesis Skill 4, and Kinetic Lance Level 2 casts with Take 10 default: Potency = 3 + 4 + 2 + 10 = 19.'
+    'An arcanist casting a CR 20 single-target Stage 2 Rank 1 Kinetic Lance pays 2 Essence and rolls 4d8 total output.',
+    'If the arcanist overdraws by 2 Essence, they suffer 4 Overchannel Burn to Vitality first.'
   ],
-  tags: ['metaphysics', 'attune', 'discipline', 'invocation', 'take 10', 'internalized strain', 'ml', 'key ability']
+  tags: ['metaphysics', 'law-52', 'law-54', '1d8', 'essence', 'overchannel burn', 'attune', 'discipline', 'invocation', '0 kp', 'ml', 'key ability']
 });
 
 /* =========================================================================
@@ -327,23 +336,23 @@ addMechanic({
 
 addMechanic({
   id: 'mech-character-150cp-creation',
-  title: '150 Character Points & Foundational Backgrounds',
+  title: '150 Character Points & Foundational Backgrounds (LAW-04)',
   category: 'character_creation',
-  citation: 'docs/game_rules/operator/1.01 CHARACTER CREATION.md § Character Points',
-  summary: 'Characters start with 150 CP (Character Points). Faction, Origin, and Occupation grant 60 skill ranks, 4 features, and 4 traits for free.',
-  mechanic_formula: 'Total Budget = 150 CP | Attributes: 5 CP per +1 (-5 CP per -1; no package discount) | Skills: 1 CP/rank (5 CP per 5 ranks; no package discount) | Features: 3 CP base',
+  citation: 'docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-04, LAW-58 & docs/game_rules/operator/1.01 CHARACTER CREATION.md',
+  summary: 'Characters start with 150 CP (Character Points), plus free Faction, Origin, and Occupation backgrounds granting 60 skill ranks (SP), 6 Free Background Traits (2+2+2), and -1 CP discount on Recommended Features.',
+  mechanic_formula: 'Total Budget = 150 CP (+ Optional 80 CP Chassis LAW-58) | Attributes: 5 CP/+1 (-5 CP/-1) | Skills: 1 CP/rank | Free BG: 60 SP + 6 Traits',
   rules_text: `Operative creation is governed by strict mathematical allocation:
-- 150 Character Points (CP) starting budget.
+- 150 Character Points (CP) starting budget (can optionally anchor an 80-CP Archetype Chassis leaving 70 CP free per LAW-58).
 - Universal Straight Build Cost (Zero Package Discount): Across Character Creation, Species Packages, Companion Packages, and Bestiary Point-Buy, +1 Attribute = 5 CP (-1 Attribute Penalty = -5 CP refund) and 1 Skill Rank = 1 CP (5 Skill Ranks = 5 CP).
 - 6 Core Attributes: STR, AGI, STA, INT, WIS, CHA. Starting base 0, cost 5 CP per +1 (-5 CP refund per -1), soft cap +4 at creation.
-- Skills & Specializations: Base Skill Ranks span 0–20 at 1 CP (1 SP) per rank universally (Creation cap Rank 11; Base max Rank 20). Specializations are built-up sub-skills (Rank 1–10 at 1 CP/SP per rank, Prerequisite Base Rank 6+, NOT a flat +2) adding directly to Base Skill (max 1 specialization viable per check) to unlock effective Ranks 21–30 (Grand Master 21–25 & Pinnacle 26–30).
-- Features: Base cost 3 CP (Recommended Feature: 2 CP, minimum 1 CP). Species Traits: Basic 1 CP, Advanced 2 CP, Elite 4 CP.
-- Foundational Backgrounds (Faction, Origin, Occupation): Free (0 CP). In total, they grant 60 skill ranks (20 Faction + 20 Origin + 20 Occupation), 4 features, and 4 traits.
-- Award Points (AP): Experience points awarded during play, spent 1-for-1 like CP ($1\\text{ AP} = 1\\text{ CP}$) to advance the character.`,
+- Skills & Specializations: Base Skill Ranks span 0-20 at 1 CP (1 SP) per rank universally (Creation cap Rank 11; Base max Rank 20). Specializations add 1-10 ranks (1 CP/SP each, prereq Base Rank 6+) to unlock effective Ranks 21-30.
+- Features & Traits: Base cost 3 CP (Recommended Feature: 2 CP / -1 CP discount, minimum 1 CP). Species Traits: Basic 1 CP, Advanced 2 CP, Elite 4 CP.
+- Foundational Backgrounds (LAW-04 — Faction, Origin, Occupation): Free (0 CP). In total, they grant 60 Skill Points (20 Faction + 20 Origin + 20 Occupation), 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation), and -1 CP cost reduction on all Recommended Features.
+- Award Points (AP): Progression points earned during play, spent 1-for-1 like CP (1 AP = 1 CP) to advance the character.`,
   examples: [
-    'Operative invests 45 CP into attributes (+3 STR, +3 AGI, +3 STA), 20 CP into extra skills, 12 CP into 4 features, and spends 60 background skill ranks from Faction, Origin, and Career.'
+    'Operative invests 45 CP into attributes (+3 STR, +3 AGI, +3 STA), 20 CP into extra skills, 12 CP into features, and applies 60 free background SP + 6 Free Background Traits from Faction, Origin, and Occupation.'
   ],
-  tags: ['150 cp', 'character creation', 'character points', 'award points', 'attributes', 'skills', 'features', 'backgrounds']
+  tags: ['150 cp', 'law-04', '6 free background traits', 'character creation', 'character points', 'award points', 'attributes', 'skills', 'features', 'backgrounds']
 });
 
 /* =========================================================================
@@ -382,57 +391,56 @@ addMechanic({
 
 addMechanic({
   id: 'mech-vitals-30-30-60',
-  title: 'Vitals & Structure: 30 VP / 30 HP / 60 SP Base (No Stamina Bonus)',
+  title: 'Vitals & Structure: 30 Vitality / 30 Health / 60 SP Base (No Stamina Bonus)',
   category: 'vitals',
-  citation: 'docs/game_rules/operator/1.01 CHARACTER CREATION.md § Vitals & Derivations',
-  summary: 'Characters start with Base Vitality 30, Base Health 30, and Base Structure 60 (for Medium synthetics). Stamina does NOT add to VP or HP, but provides natural DR (Toughness).',
-  mechanic_formula: 'Vitality Base = 30 | Health Base = 30 | Structure Base = 60 * Size Scaling Multiplier | Stamina = Natural DR (Toughness)',
-  rules_text: `Vitals and physical resilience are strictly decoupled from flat stamina additions:
+  citation: 'docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-06, LAW-10 & docs/game_rules/operator/1.01.VitalityHealthStructure.md',
+  summary: 'Characters start with Base Vitality 30, Base Health 30, and Base Structure 60 (for Medium synthetics). Lethal hits strike Health directly; non-lethal/Burn hit Vitality first. Stamina provides natural Layer 6 DR (0 damage floor) without scaling pool maximums.',
+  mechanic_formula: 'Vitality Base = 30 | Health Base = 30 | Structure Base = 60 * Size Scale (up to 320 SP for FBC) | Stamina = Natural Layer 6 DR (0 floor)',
+  rules_text: `Vitals and physical resilience are strictly decoupled from flat Stamina pool additions (Tangent does NOT use HP):
 - Biological Entities:
-  * Base Vitality = 30 points.
-  * Base Health = 30 points.
-  * Stamina does NOT add to base Vitality or Health; instead, Stamina provides point-for-point natural Damage Reduction (DR / Toughness), reducing penetrating damage by a minimum of 1.
-  * Vitality and Health pools can only be increased due to Size tier, Traits, Features, or Character Point (CP) purchases (1 CP = +5 points).
+  * Base Vitality = 30 points (non-lethal stun/subdual, fatigue, toxins, Overchannel Burn LAW-54, and 50% Concussive LAW-18 deplete Vitality first, overflowing to Health at 0).
+  * Base Health = 30 points (lethal weapon strikes, Bleed, and lethal Critical Hits bypass Vitality and strike Health directly per LAW-06/LAW-10).
+  * Stamina does NOT add to base Vitality or Health; instead, Stamina provides point-for-point natural Layer 6 DR (Toughness) after Aura, Fields, Barrier, Armor, and Corpus, reducing incoming damage to a minimum of 0 damage.
+  * Vitality and Health pools can only be increased via Size tier, Traits, Features, or Character Point (CP) purchases (1 CP = +5 points).
 - Synthetics, Constructs & Mecha:
-  * Base Structure = 60 Structure Points (SP) for Medium size, adjusted by Size Tier scaling multiplier.
-  * Zero Vitality (VP = 0). Completely immune to non-lethal damage, biological poisons, disease, sleep, and fatigue.`,
+  * Base Structure = 60 Structure Points (SP) for Medium size, adjusted by Size Tier scaling multiplier (Full Body Conversion cybernetics scale up to 320 SP).
+  * Zero Vitality (unmodified non-lethal strikes fail to affect Synthetics; immune to biological poisons, disease, sleep, and fatigue).`,
   examples: [
-    'Standard human operative starts with 30 VP and 30 HP. Stamina +3 provides DR 3 natural Toughness against penetrating damage.',
-    'Medium synthetic android starts with 60 SP, 0 VP. A Large synthetic frame (x2 scale) starts with 120 SP.'
+    'Standard human operative starts with 30 Vitality and 30 Health. Stamina +3 provides Layer 6 DR 3 natural Toughness (0 damage floor).',
+    'Medium synthetic android starts with 60 SP. A Large synthetic frame (x2 scale) starts with 120 SP; FBC chassis scales up to 320 SP.'
   ],
-  tags: ['vitals', 'vitality', 'health', 'structure', '30 base', '60 base', 'synthetics', 'stamina', 'toughness']
+  tags: ['vitals', 'vitality', 'health', 'structure', '30 base', '60 base', '320 sp', 'synthetics', 'stamina', 'toughness', 'direct health']
 });
 
 /* =========================================================================
-   7. KARMA POINTS ECONOMY: 6 CANONICAL ACTIONS
+   7. KARMA POINTS ECONOMY: 5 CANONICAL ACTIONS (LAW-20)
    ========================================================================= */
 
 addMechanic({
   id: 'mech-karma-spending-actions',
-  title: 'Karma Points Economy & The 6 Canonical Spending Actions',
+  title: 'Karma Points Economy & The 5 Canonical Spending Actions (LAW-20)',
   category: 'core_resolution',
-  citation: 'docs/game_rules/operator/2.04 KARMA POINTS & FATE MODIFICATION.md',
-  summary: 'Characters have a default pool of 3 Karma Points (resets per session, no rest recovery). 6 canonical spending actions (1 KP each) provide narrative and tactical agency.',
-  mechanic_formula: 'Starting Pool = 3 KP | 6 Actions @ 1 KP each | Karmic Debt Limit = Charisma + 1',
+  citation: 'docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-20 & docs/game_rules/operator/1.01.Karma.md',
+  summary: 'Characters have a default pool of 3 Karma Points (resets per session, no rest recovery). Exactly 5 canonical spending actions (1 KP each) provide tactical agency; Metaphysics spends 0 Karma Points.',
+  mechanic_formula: 'Starting Pool = 3 KP | 5 Actions @ 1 KP each | 0 KP on Metaphysics (LAW-20) | Karmic Debt Limit = Charisma + 1',
   rules_text: `Karma represents tactical luck and narrative control:
 - Pool Management:
   * Starting baseline is 3 Karma Points.
   * Resets to full at the start of each session; does NOT recover through short or long rest.
   * Maximum pool increased by the Karmic Blessing feature (+1 per rank) or GM story milestones.
-- The 6 Canonical Karma Spending Actions (1 KP each):
+- The 5 Canonical Karma Spending Actions (1 KP each — Metaphysics NEVER costs Karma Points per LAW-20):
   1. "I Got This": Declared BEFORE rolling. Grants Advantage on any single roll (attacks, saves, checks, damage).
   2. "Not What I Meant": Declared IMMEDIATELY AFTER an initial roll. Discard and reroll an Ability Check or non-combat Skill Check (must accept 2nd result; combat/attack rolls excluded).
   3. "Shake it Off": Declared anytime suffering a temporary condition. Reduces condition severity by 1 stage (e.g. Major to Minor for Poisoned, Stunned, Blinded).
   4. "Second Wind": 1 full minute of focus replaces a Light Rest; recharges daily limited-use abilities, traits, and special attacks.
-  5. "So Mote it Be": Declared simultaneously with a metaphysical skill/feature. Boosts metaphysical potency (range, duration, magnitude) or activates a discipline Karma Feature.
-  6. "By Will Alone": Declared with GM approval. Push past normal limits or emulate a feature for a scene.
+  5. "By Will Alone": Declared with GM approval. Push past normal limits or emulate a feature for a scene.
 - Negative Karma (Karmic Debt):
   * May spend into negative karma up to Charisma score + 1. GM may impose Disadvantages or NPC luck bonuses.`,
   examples: [
     "Operative declares 'I Got This' before firing a plasma sniper shot: rolls 2d10 attack twice with Advantage.",
-    "Operative afflicted by Stunned spends 1 KP on 'Shake it Off' to reduce condition severity to dazed."
+    "Operative afflicted by Stunned spends 1 KP on 'Shake it Off' to reduce condition severity one stage."
   ],
-  tags: ['karma', 'karma points', 'i got this', 'not what i meant', 'shake it off', 'second wind', 'so mote it be', 'by will alone', 'karmic debt']
+  tags: ['karma', 'karma points', 'law-20', '0 kp metaphysics', 'i got this', 'not what i meant', 'shake it off', 'second wind', 'by will alone', 'karmic debt']
 });
 
 /* =========================================================================
@@ -441,51 +449,52 @@ addMechanic({
 
 addMechanic({
   id: 'mech-augmentations-body-alteration-tiers',
-  title: 'Augmentation System: Body Alteration Tiers (No Max Strain)',
+  title: 'Augmentation System: Body Alteration Tiers (No Max Strain, 320 SP FBC Ceiling)',
   category: 'technology',
   citation: 'docs/game_rules/architect/99. TECHNOLOGY, AUGMENTATIONS MATRIX.md',
-  summary: 'The Augmentation system has NO max strain. Tiers are defined by physical body alteration percentages: Augmentation (<20%), Heavy Augmentation (<50%), and Severe Augmentation (>50% up to FBC).',
-  mechanic_formula: 'Tier 1: Augmentation (<20% alteration) | Tier 2: Heavy Augmentation (<50% alteration) | Tier 3: Severe Augmentation (>50% up to FBC)',
+  summary: 'The Augmentation system has NO max strain. Tiers are defined by physical body alteration percentages: Augmentation (<20%), Heavy Augmentation (<50%), and Severe Augmentation (>50% up to FBC, scaling up to 320 SP).',
+  mechanic_formula: 'Tier 1: Augmentation (<20% alteration) | Tier 2: Heavy Augmentation (<50% alteration) | Tier 3: Severe Augmentation (>50% up to FBC / 320 SP ceiling)',
   rules_text: `Cybernetic and biological modifications are categorized without strain ceilings:
 - Strain Ceilings Removed: There is NO maximum strain score limiting cyberware installation.
 - The 3 Body Alteration Tiers:
   1. Augmentation (Tier 1): < 20% body alterations. Minor prosthetics, sensory upgrades, standard subdermal armor, and utility cyberware.
   2. Heavy Augmentation (Tier 2): < 50% body alterations. Extensive industrial/military hardware, structural skeletal reinforcement, and bulky limbs.
-  3. Severe Augmentation (Tier 3): > 50% body alterations up to Full Body Conversion (FBC). More machine or bio-construct than original being; allows radical physiological and size alterations.
+  3. Severe Augmentation (Tier 3): > 50% body alterations up to Full Body Conversion (FBC, scaling up to 320 SP). More machine or bio-construct than original being; allows radical physiological and size alterations.
 - Negligible Fashionware (< 5%): Basic subdermal ID chips, cosmetic bioware, and skinwatches require no feature.`,
   examples: [
     'Operative replaces a cybernetic forearm (<20% body alteration): classified as Tier 1 Augmentation.',
-    'Operative undergoes Full Body Conversion (>50% body alteration): classified as Tier 3 Severe Augmentation.'
+    'Operative undergoes Full Body Conversion (>50% body alteration, up to 320 SP): classified as Tier 3 Severe Augmentation.'
   ],
-  tags: ['augmentations', 'cybernetics', 'bioware', 'no max strain', 'body alteration', 'heavy augmentation', 'severe augmentation', 'full body conversion']
+  tags: ['augmentations', 'cybernetics', 'bioware', 'no max strain', 'body alteration', 'heavy augmentation', 'severe augmentation', 'full body conversion', '320 sp']
 });
 
 /* =========================================================================
-   9. MECHA: UNIVERSAL VEHICULAR TAXONOMY
+   9. MECHA & BIOLOGICAL MOUNTS (LAW-57)
    ========================================================================= */
 
 addMechanic({
   id: 'mech-mecha-vehicles-all-sorts',
-  title: 'Mecha Taxonomy: Vehicles Across All Form Factors',
+  title: 'Mecha Taxonomy & Biological Mount Bifurcation (LAW-57)',
   category: 'technology',
-  citation: 'docs/game_rules/architect/99. TECHNOLOGY, MECHA MATRIX.md',
-  summary: 'Mecha encompasses vehicles of all sorts across the entire technological spectrum — from hoverboards, motorcycles, and cars to power armor, walkers, fighter jets, and starships.',
-  mechanic_formula: 'Mecha Classification: Personal/Mount -> Ground Vehicle -> Power Armor -> Walker -> Atmospheric Aircraft -> Starship',
-  rules_text: `Mecha is the universal vehicle and vehicular chassis classification in Tangent:
-- Universal Scope: Mecha is not limited to giant humanoid robots. It spans:
+  citation: 'docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-57 & docs/game_rules/architect/99. TECHNOLOGY, MECHA MATRIX.md',
+  summary: 'Mecha encompasses mechanical vehicles of all sorts (hoverboards, motorcycles, cars, power armor, walkers, jets, starships) running on Structure Points (SP). Biological Mounts & Living Cavalry remain Vitality/Health (LAW-57).',
+  mechanic_formula: 'Mechanical Mecha = SP (60 * Scale) | Biological Mounts & Living Cavalry = Vitality & Health (LAW-57)',
+  rules_text: `Mecha and mounts follow strict physiological bifurcation (LAW-57):
+- Universal Mechanical Scope (Structure Points):
   * Personal Conveyances: Hoverboards, mag-skiffs, jump-harnesses.
   * Wheeled & Ground Vehicles: Motorcycles, technicals, armored cars, tanks.
   * Exoskeletons & Power Armor: Powered battle suits, heavy environmental rigs.
   * Walkers: Bipedal, tripedal, and quad-legged tactical combat walkers.
   * Atmospheric Aircraft: Fighter jets, VTOL gunships, planetary shuttles.
   * Spacecraft & Starships: System corvettes, frigates, cruisers, dreadnoughts.
-- Vitals & Scale: All mecha operate on Structure Points (60 SP base for Medium size), scaled by the 14 volumetric size categories.
+- Biological Mounts & Living Cavalry (LAW-57): Living steeds, war-beasts, and organic mounts keep Vitality/Health pools rather than Structure Points, scaling with Size Tier and carrying modular tack/barding.
+- Vitals & Scale: Mechanical mecha operate on Structure Points (60 SP base for Medium size), scaled by the 14 volumetric size categories.
 - Modular Sockets: Mecha feature modular socket allocations for weapon hardpoints, sensor suites, shield capacitors, and meta-tech invocation modules.`,
   examples: [
     'A military combat hoverboard is classified under Mecha as a Small personal vehicle with Structure Points.',
-    'An orbital fighter jet is classified under Mecha as a Large/Huge aircraft operating with mecha chassis rules.'
+    'A genetically engineered war-steed uses LAW-57 Biological Mount Vitality/Health pools rather than Structure Points.'
   ],
-  tags: ['mecha', 'vehicles', 'hoverboards', 'motorcycles', 'cars', 'power armor', 'walkers', 'fighter jets', 'starships']
+  tags: ['mecha', 'law-57', 'biological mounts', 'vehicles', 'hoverboards', 'motorcycles', 'cars', 'power armor', 'walkers', 'fighter jets', 'starships']
 });
 
 /* =========================================================================
@@ -558,13 +567,13 @@ addMechanic({
 
 addMechanic({
   id: 'mech-archetype-80cp-chassis-and-cosmic-entities',
-  title: '80-CP Archetype Chassis, Hindrance Cap & Cosmic Entity Template',
+  title: 'Optional 80-CP Archetype Chassis (LAW-58), Hindrance Cap & Cosmic Entity Template',
   category: 'character_creation',
-  citation: 'docs/game_rules/architect/05.00.CosmicEntities.md § II. Canonical Species & Entity Template',
-  summary: 'Starting 150 CP splits into an 80-CP Archetype Chassis + 70-CP Customization. Personal Hindrances cap at +10 CP (Species flaws exempt). Non-Corporeal Cosmic Entities operate on WIS/INT, Metaphysical SP (60 base + 5/CP), and Possession/Manifestation.',
-  mechanic_formula: '150 CP = 80 CP Chassis (15 Pri + 10 Sec + 24 Essential + 18 Supporting + 13 Traits/Features) + 70 CP Custom | Personal Hindrance Cap = +10 CP | Revive = -5 XP Debt & 0 KP',
+  citation: 'docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-58 & docs/game_rules/architect/05.00.CosmicEntities.md',
+  summary: 'Starting 150 CP can optionally anchor an 80-CP Archetype Chassis (LAW-58) + 70-CP Customization. Personal Hindrances cap at +10 CP (Species flaws exempt). Non-Corporeal Cosmic Entities operate on WIS/INT, Metaphysical SP (60 base + 5/CP), and Possession/Manifestation.',
+  mechanic_formula: '150 CP = Optional 80 CP Chassis (15 Pri + 10 Sec + 24 Essential + 18 Supporting + 13 Traits/Features) + 70 CP Custom | Personal Hindrance Cap = +10 CP | Revive = -5 AP Debt & 0 KP',
   rules_text: `Canonical character chassis math, mortality revivification, and non-corporeal entity mechanics:
-- 80-CP Archetype Chassis Breakdown:
+- Optional 80-CP Archetype Chassis Breakdown (LAW-58 — players may instead build purely freeform from 150 CP):
   * Primary Attribute (+3): 15 CP (5 CP per +1)
   * Secondary Attribute (+2): 10 CP (5 CP per +1)
   * 4 Essential Skills at Rank 6 (Trained): 24 CP (1 CP/Rank)
@@ -572,14 +581,14 @@ addMechanic({
   * 2 Signature Traits (1 CP each) + 3 Recommended Core Features (9 CP): 13 CP
 - Personal Hindrance Cap & Revivification:
   * Standard personal character hindrances grant at most +10 CP; Species-level disadvantages and cybernetic Stigmas are exempt from the 10-CP cap.
-  * Returning from clinical death imposes -5 Experience Debt and drains current Karma Points to 0.
+  * Returning from clinical death imposes -5 Award Points (AP) Debt and drains current Karma Points to 0.
 - Cosmic Entities (Non-Corporeal & Extra-Planar Template):
   * Native state lacks physical STR, AGI, and STA; Intellect substitutes for AGI (Phase Defense/Initiative), Wisdom substitutes for STA (Metaphysical Toughness DR & Avatar Stability = WIS + 5), and Charisma governs Avatar Presence.
   * Operates on Base 60 Metaphysical Structure Points (+5 SP per 1 CP), interacting physically via Manifestation (Projected Avatar) or Possession (Mind [Control] Check vs Target Willpower Save: 2d10 + 2 + [2 * WIS] + Feature).`,
   examples: [
     'An extra-planar Egregore manifests an avatar with Base 60 Metaphysical SP; when disrupted at 0 SP, its Avatar Stability is WIS + 5 before banishment for 1d10 days.'
   ],
-  tags: ['80 cp chassis', 'archetype chassis', 'hindrance cap', 'revivification', 'experience debt', 'cosmic entities', 'egregore', 'non-corporeal', 'possession']
+  tags: ['80 cp chassis', 'law-58', 'archetype chassis', 'hindrance cap', 'revivification', 'award points debt', 'cosmic entities', 'egregore', 'non-corporeal', 'possession']
 });
 
 /* =========================================================================

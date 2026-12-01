@@ -224,6 +224,13 @@ test('15.4 canonRulesLinterService: masks armor AP/Award Points while catching c
   const fixed = applyAutoFix('costing 2 AP in combat', apDiag);
   assert.match(fixed, /Action Tier/i);
   assert.equal(/\bAP\b/.test(fixed), false);
+
+  const v6DriftRes = lintCanonContent({
+    text: 'Roll Save DC 15 using Animal Handling for $100.'
+  });
+  assert.ok(v6DriftRes.some((d) => d.ruleCode === 'NO_LEGACY_DC'));
+  assert.ok(v6DriftRes.some((d) => d.ruleCode === 'NO_RETIRED_SKILLS'));
+  assert.ok(v6DriftRes.some((d) => d.ruleCode === 'NO_LATEX_OR_DOLLAR'));
 });
 
 test('15.5 campaignCalendarService: getHolidaysForDate resolves matching recurring holidays', () => {

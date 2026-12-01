@@ -9,9 +9,5 @@ costs:
 modifiers: []
 ---
 
-# Panicked
-
-**Category**: Tactical Conditions & Status Effects
-
-## Mechanics & Debuffs
+# Panicked **Category**: Tactical Conditions & Status Effects ## Mechanics & Debuffs
 Overwhelmed by fear; must flee from source of terror, dropping held items.

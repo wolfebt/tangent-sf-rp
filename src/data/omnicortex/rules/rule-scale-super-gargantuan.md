@@ -11,11 +11,7 @@ costs:
 modifiers: []
 ---
 
-# Scale: Super Gargantuan (x160)
-
-**Category**: Starship Scale Matrix (1.10 SCALING)
-
-## Canonical Modifiers
+# Scale: Super Gargantuan (x160) **Category**: Starship Scale Matrix (1.10 SCALING) ## Canonical Modifiers
 - **Scaling Modifier**: x160
 - **Strength Modifier**: +128
 - **Combat Modifier**: -128
