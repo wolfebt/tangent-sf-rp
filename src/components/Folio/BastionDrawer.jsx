@@ -2904,10 +2904,10 @@ const BastionDrawer = ({ isOpen, onClose }) => {
       <>
         {/* Backdrop Overlay to close on outside click */}
         <div 
-          className="fixed top-[var(--header-height,52px)] inset-x-0 bottom-0 z-40 bg-black/40 backdrop-blur-[2px]" 
+          className="fixed top-[var(--header-height,52px)] inset-x-0 bottom-0 z-[90] bg-black/40 backdrop-blur-[2px]" 
           onClick={onClose} 
         />
-        <div className="fixed top-[var(--header-height,52px)] bottom-0 right-0 z-50 w-full md:w-[50vw] md:min-w-[560px] bg-[#0d1117]/95 border-l border-cyan-500/50 shadow-[-10px_0_30px_rgba(0,0,0,0.8)] flex flex-col font-sans backdrop-blur-md">
+        <div className="fixed top-[var(--header-height,52px)] bottom-0 right-0 z-[95] w-full md:w-[50vw] md:min-w-[560px] bg-[#0d1117]/95 border-l border-cyan-500/50 shadow-[-10px_0_30px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden font-sans backdrop-blur-md">
           {renderInnerContent()}
         </div>
         {archetypeSelectorModal}
@@ -2915,13 +2915,25 @@ const BastionDrawer = ({ isOpen, onClose }) => {
     );
   }
 
+  const headerOffset =
+    typeof window !== 'undefined' && typeof getComputedStyle !== 'undefined'
+      ? Math.ceil(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 64)
+      : 64;
+
   return (
     <>
       <DraggablePanel
         id="bastion-folio-floating-frame"
-        defaultPosition={{ x: Math.max(10, Math.round(window.innerWidth * 0.45)), y: 64 }}
-        className={`fixed z-[110] flex flex-col bg-[#0d1117]/95 border border-cyan-500/50 rounded-xl shadow-[0_0_25px_rgba(34,211,238,0.25)] backdrop-blur-md overflow-hidden font-sans transition-all duration-150 ${
-          isMinimized ? 'w-[320px] h-[48px]' : 'w-[95vw] md:w-[50vw] md:min-w-[560px] h-[78vh] max-h-[760px]'
+        baseZIndex={110}
+        respectHeaderHeight={true}
+        defaultPosition={{
+          x: Math.max(10, Math.round((typeof window !== 'undefined' ? window.innerWidth : 1280) * 0.45)),
+          y: headerOffset + 12,
+        }}
+        className={`fixed top-0 left-0 z-[110] flex flex-col bg-[#0d1117]/95 border border-cyan-500/50 rounded-xl shadow-[0_0_25px_rgba(34,211,238,0.25)] backdrop-blur-md overflow-hidden font-sans transition-all duration-150 ${
+          isMinimized
+            ? 'w-[320px] h-[48px]'
+            : 'w-[95vw] md:w-[50vw] md:min-w-[560px] h-[78vh] max-h-[calc(100vh-var(--header-height,52px)-24px)]'
         }`}
       >
         {renderInnerContent()}

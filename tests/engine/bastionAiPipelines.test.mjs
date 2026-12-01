@@ -430,4 +430,30 @@ test('BASTION AI Pipelines — End-to-End Remediation & Verification Suite', asy
     assert.equal(parsed.title, 'Kael');
     assert.equal(parsed.id, 'test_1');
   });
+
+  await t.test('Gemini Tool Schema Contract: Every array parameter in DBMFunctionRegistry declares items.type', () => {
+    const validateSchemaNode = (node, path) => {
+      if (!node || typeof node !== 'object') return;
+      if (node.type === 'array') {
+        assert.ok(
+          node.items && typeof node.items === 'object' && typeof node.items.type === 'string' && node.items.type.length > 0,
+          `Array schema at ${path} must declare items.type for Gemini functionDeclarations`
+        );
+        validateSchemaNode(node.items, `${path}.items`);
+      }
+      if (node.properties && typeof node.properties === 'object') {
+        for (const [propKey, propVal] of Object.entries(node.properties)) {
+          validateSchemaNode(propVal, `${path}.properties.${propKey}`);
+        }
+      }
+    };
+
+    for (const role of ['architect', 'operator']) {
+      const decls = DBMFunctionRegistry.getDeclarations(role);
+      assert.ok(decls.length > 0, `Expected non-empty declarations for role=${role}`);
+      for (const decl of decls) {
+        validateSchemaNode(decl.parameters, `${role}:${decl.name}.parameters`);
+      }
+    }
+  });
 });

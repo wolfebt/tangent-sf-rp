@@ -1271,7 +1271,10 @@ export const fetchGeminiContent = async (apiKey, requestBody, options = {}) => {
                 piece += part.text;
               }
               if (part?.functionCall) {
-                collectedFunctionCalls.push(part.functionCall);
+                collectedFunctionCalls.push({
+                  functionCall: part.functionCall,
+                  ...(part.thoughtSignature ? { thoughtSignature: part.thoughtSignature } : {}),
+                });
               }
             }
             if (piece) {
@@ -1299,8 +1302,8 @@ export const fetchGeminiContent = async (apiKey, requestBody, options = {}) => {
         if (accumulated) {
           resultParts.push({ text: accumulated });
         }
-        for (const fc of collectedFunctionCalls) {
-          resultParts.push({ functionCall: fc });
+        for (const fcPart of collectedFunctionCalls) {
+          resultParts.push(fcPart);
         }
 
         return {
@@ -1326,18 +1329,23 @@ export const fetchGeminiContent = async (apiKey, requestBody, options = {}) => {
       }
 
       const errorMsg = redactGeminiSecret(data?.error?.message || `HTTP ${response.status}`, apiKey);
-
-      // Stop immediately on API Key authentication / billing / quota / bad request errors
-      if (
-        response.status === 400 ||
+      const lowerErr = errorMsg.toLowerCase();
+      const isKeyOrBillingError =
+        response.status === 401 ||
         response.status === 402 ||
         response.status === 403 ||
-        errorMsg.toLowerCase().includes('api key') ||
-        errorMsg.toLowerCase().includes('prepayment') ||
-        errorMsg.toLowerCase().includes('invalid') ||
-        errorMsg.toLowerCase().includes('unregistered')
-      ) {
+        lowerErr.includes('api key') ||
+        lowerErr.includes('api_key') ||
+        lowerErr.includes('prepayment') ||
+        lowerErr.includes('unregistered');
+
+      if (isKeyOrBillingError) {
         throw new Error(`Gemini API Key Error (${response.status}): ${errorMsg}`);
+      }
+
+      // Stop immediately on malformed/bad request errors without mislabeling as API key errors
+      if (response.status === 400 || lowerErr.includes('invalid')) {
+        throw new Error(`Gemini Request Error (${response.status}): ${errorMsg}`);
       }
       
       // If model is deprecated or not found, try next candidate
@@ -1351,7 +1359,11 @@ export const fetchGeminiContent = async (apiKey, requestBody, options = {}) => {
       const safeErr = new Error(redactGeminiSecret(err?.message || 'Gemini request failed', apiKey));
       lastError = safeErr;
       const msg = safeErr.message || '';
-      if (msg.includes('Gemini API Key Error') || msg.includes('Invalid Gemini API Key')) {
+      if (
+        msg.includes('Gemini API Key Error') ||
+        msg.includes('Gemini Request Error') ||
+        msg.includes('Invalid Gemini API Key')
+      ) {
         throw safeErr;
       }
       if (msg.includes('no longer available') || msg.includes('not found') || msg.includes('404')) {
@@ -1762,7 +1774,10 @@ export const sendBastionChatMessage = async (options = {}) => {
           args: fc.args || {},
           result: toolRes,
         });
-        modelTurnParts.push({ functionCall: { name: fc.name, args: fc.args || {} } });
+        modelTurnParts.push({
+          functionCall: { name: fc.name, args: fc.args || {} },
+          ...(part.thoughtSignature ? { thoughtSignature: part.thoughtSignature } : {}),
+        });
         fnResponseParts.push({
           functionResponse: {
             name: fc.name,

@@ -298,9 +298,13 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
       document.documentElement.style.setProperty('--header-height', '0px');
       return undefined;
     }
+    let isMounted = true;
     const updateHeaderHeight = () => {
+      if (!isMounted) return;
       if (headerRef.current) {
-        const height = headerRef.current.offsetHeight;
+        const height = Math.ceil(
+          headerRef.current.getBoundingClientRect().height || headerRef.current.offsetHeight
+        );
         if (height > 0) {
           document.documentElement.style.setProperty('--header-height', `${height}px`);
         }
@@ -308,6 +312,12 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
     };
 
     updateHeaderHeight();
+
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (isMounted) updateHeaderHeight();
+      }).catch(() => {});
+    }
 
     let ro;
     if (typeof ResizeObserver !== 'undefined' && headerRef.current) {
@@ -317,6 +327,7 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
 
     window.addEventListener('resize', updateHeaderHeight);
     return () => {
+      isMounted = false;
       if (ro) ro.disconnect();
       window.removeEventListener('resize', updateHeaderHeight);
     };

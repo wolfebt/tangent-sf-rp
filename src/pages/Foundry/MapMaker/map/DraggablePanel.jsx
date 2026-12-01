@@ -6,6 +6,8 @@ const DraggablePanel = ({
   id, 
   defaultPosition = { x: 0, y: 0 }, 
   className = '', 
+  baseZIndex = 45,
+  respectHeaderHeight = false,
   children
 }) => {
   const [position, setPosition] = useState(() => {
@@ -19,7 +21,10 @@ const DraggablePanel = ({
     }
     return defaultPosition;
   });
-  const [zIndex, setZIndex] = useState(() => ++nextPanelZIndex);
+  const [zIndex, setZIndex] = useState(() => {
+    nextPanelZIndex = Math.max(nextPanelZIndex, baseZIndex) + 1;
+    return nextPanelZIndex;
+  });
   const [isDragging, setIsDragging] = useState(false);
   const panelRef = useRef(null);
   const positionRef = useRef(position);
@@ -36,8 +41,13 @@ const DraggablePanel = ({
     const winH = window.innerHeight || 720;
     const minVisibleLeft = 8;
     const maxVisibleLeft = Math.max(8, winW - rect.width - 8);
-    const minVisibleTop = 8;
-    const maxVisibleTop = Math.max(8, winH - Math.min(rect.height, 120) - 8);
+    let minVisibleTop = 8;
+    if (respectHeaderHeight && typeof getComputedStyle !== 'undefined') {
+      const rawHeader = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'));
+      const headerOffset = Number.isFinite(rawHeader) && rawHeader > 0 ? Math.ceil(rawHeader) : 52;
+      minVisibleTop = headerOffset + 8;
+    }
+    const maxVisibleTop = Math.max(minVisibleTop, winH - Math.min(rect.height, 120) - 8);
     const targetLeft = Math.max(minVisibleLeft, Math.min(rect.left, maxVisibleLeft));
     const targetTop = Math.max(minVisibleTop, Math.min(rect.top, maxVisibleTop));
     const dx = targetLeft - rect.left;
@@ -68,11 +78,12 @@ const DraggablePanel = ({
     syncClamp();
     window.addEventListener('resize', syncClamp);
     return () => window.removeEventListener('resize', syncClamp);
-  }, [id]);
+  }, [id, respectHeaderHeight]);
 
   const handlePointerDown = (e) => {
     // Bring focused panel to front via React zIndex state (never reparent DOM nodes)
-    setZIndex(++nextPanelZIndex);
+    nextPanelZIndex = Math.max(nextPanelZIndex, baseZIndex) + 1;
+    setZIndex(nextPanelZIndex);
 
     // Do not start drag if clicked on an interactive element (button, input, textarea, select, link, or data-no-drag element)
     if (e.target.closest('button, input, textarea, select, a, [data-no-drag]')) {

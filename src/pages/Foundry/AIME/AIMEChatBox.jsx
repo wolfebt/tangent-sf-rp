@@ -821,12 +821,19 @@ export default function AIMEChatBox({ onClose, contextData, activeNode: propActi
     );
   }
 
+  const headerOffset =
+    typeof window !== 'undefined' && typeof getComputedStyle !== 'undefined'
+      ? Math.ceil(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 64)
+      : 64;
+
   return (
     <DraggablePanel 
       id="aime-floating-copilot"
-      defaultPosition={{ x: Math.max(10, window.innerWidth - 460), y: 64 }}
-      className={`fixed z-[110] flex flex-col bg-[#0d1117]/95 border border-cyan-500/50 rounded-xl shadow-[0_0_25px_rgba(34,211,238,0.25)] backdrop-blur-md overflow-hidden font-sans transition-all duration-150 ${
-        isMinimized ? 'w-[320px] h-[48px]' : 'w-[390px] sm:w-[440px] h-[580px]'
+      baseZIndex={110}
+      respectHeaderHeight={true}
+      defaultPosition={{ x: Math.max(10, (typeof window !== 'undefined' ? window.innerWidth : 1280) - 460), y: headerOffset + 12 }}
+      className={`fixed top-0 left-0 z-[110] flex flex-col bg-[#0d1117]/95 border border-cyan-500/50 rounded-xl shadow-[0_0_25px_rgba(34,211,238,0.25)] backdrop-blur-md overflow-hidden font-sans transition-all duration-150 ${
+        isMinimized ? 'w-[320px] h-[48px]' : 'w-[390px] sm:w-[440px] h-[580px] max-h-[calc(100vh-var(--header-height,52px)-24px)]'
       }`}
     >
       {renderInnerContent()}

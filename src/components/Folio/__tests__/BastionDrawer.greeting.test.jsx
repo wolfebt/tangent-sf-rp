@@ -4,8 +4,48 @@
  * helpful-oriented, role-accurate, and free of unparsed markdown asterisks.
  */
 
-import { describe, it, expect } from 'vitest';
-import { buildDefaultBastionGreeting } from '../BastionDrawer.jsx';
+import React from 'react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, cleanup } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+
+vi.mock('react-router-dom', () => ({
+  useLocation: () => ({ pathname: '/folio', search: '' }),
+}));
+vi.mock('../../../context/FolioContext', () => ({
+  useFolio: () => ({ characterData: null, updateField: vi.fn(), applyGuidedCharacter: vi.fn() }),
+}));
+vi.mock('../../../context/DBMContext', () => ({
+  useDBM: () => ({}),
+}));
+vi.mock('../../../context/CampaignContext', () => ({
+  useCampaign: () => ({}),
+}));
+vi.mock('../../../context/BastionContext', () => ({
+  useBastion: () => ({
+    sessionState: { isArchitect: true, effectiveRole: 'architect', sessionGroups: [] },
+    activeThreadKey: 'default',
+    getThreadMessages: () => null,
+    setThreadMessages: vi.fn(),
+    clearThreadMessages: vi.fn(),
+    activeDrawerTab: 'chat',
+    setActiveDrawerTab: vi.fn(),
+  }),
+}));
+vi.mock('../../Bastion/BastionRoleAndGroupBar', () => ({
+  BastionRoleAndGroupBar: () => <div data-testid="mock-role-bar" />,
+}));
+vi.mock('../../Bastion/BastionWorkspaceFieldGenerator', () => ({
+  BastionWorkspaceFieldGenerator: () => <div data-testid="mock-workspace-gen" />,
+}));
+vi.mock('../../Bastion/BastionFollowUpAndGems', () => ({
+  BastionFollowUpAndGems: () => <div data-testid="mock-followup-gems" />,
+}));
+vi.mock('../../UI/UniversalCatalogModal', () => ({
+  UniversalCatalogModal: () => null,
+}));
+
+import BastionDrawer, { buildDefaultBastionGreeting } from '../BastionDrawer.jsx';
 
 describe('BastionDrawer — Helpful & Concise Introductions', () => {
   it('builds a concise, helpful Operator greeting with direct "you" framing and canonical starter gems', () => {
@@ -37,5 +77,58 @@ describe('BastionDrawer — Helpful & Concise Introductions', () => {
     expect(greeting.text).toMatch(/\bwe\b/i);
     expect(greeting.text).toContain('2 active groups');
     expect(greeting.gems.some((g) => /HI-FI CHROMA/i.test(g.label))).toBe(true);
+  });
+});
+
+describe('BastionDrawer — Floating Modal Viewport & Z-Index Layering', () => {
+  let rectSpy;
+
+  beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.style.setProperty('--header-height', '68px');
+    Element.prototype.scrollIntoView = vi.fn();
+  });
+
+  afterEach(() => {
+    if (rectSpy) rectSpy.mockRestore();
+    cleanup();
+    localStorage.clear();
+  });
+
+  it('anchors floating BASTION modal to top-0 left-0, elevates zIndex above GlobalHUD (100), and clamps negative/top-edge y below --header-height', () => {
+    localStorage.setItem('bastion_folio_dock_mode', 'false');
+    localStorage.setItem(
+      'draggable_panel_bastion-folio-floating-frame',
+      JSON.stringify({ x: 120, y: -30 })
+    );
+
+    rectSpy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function () {
+      if (this.className && String(this.className).includes('top-0 left-0')) {
+        const match = String(this.style.transform || '').match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
+        const tx = match ? Number(match[1]) : 0;
+        const ty = match ? Number(match[2]) : 0;
+        return {
+          x: tx,
+          y: ty,
+          left: tx,
+          top: ty,
+          width: 560,
+          height: 520,
+          right: tx + 560,
+          bottom: ty + 520,
+          toJSON: () => ({}),
+        };
+      }
+      return { x: 0, y: 0, left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0, toJSON: () => ({}) };
+    });
+
+    const { container } = render(<BastionDrawer isOpen={true} onClose={vi.fn()} />);
+    const floatingPanel = container.querySelector('.top-0.left-0');
+    expect(floatingPanel).toBeTruthy();
+    expect(Number(floatingPanel.style.zIndex)).toBeGreaterThan(100);
+
+    const persisted = JSON.parse(localStorage.getItem('draggable_panel_bastion-folio-floating-frame'));
+    expect(persisted.y).toBeGreaterThanOrEqual(76);
+    expect(floatingPanel.style.transform).toContain(`${persisted.y}px`);
   });
 });

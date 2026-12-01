@@ -164,7 +164,15 @@ export class DBMFunctionRegistryService {
           properties: {
             attributes: {
               type: 'object',
-              description: '6 core attribute ranks (strength, agility, stamina, intellect, wisdom, charisma)'
+              description: '6 core attribute ranks (strength, agility, stamina, intellect, wisdom, charisma)',
+              properties: {
+                strength: { type: 'integer' },
+                agility: { type: 'integer' },
+                stamina: { type: 'integer' },
+                intellect: { type: 'integer' },
+                wisdom: { type: 'integer' },
+                charisma: { type: 'integer' }
+              }
             },
             skills: {
               type: 'object',
@@ -240,8 +248,38 @@ export class DBMFunctionRegistryService {
           type: 'object',
           properties: {
             adversaryId: { type: 'string', description: 'VTT token ID when executing directly on useEngineStore' },
-            adversary: { type: 'object', description: 'Adversary token object' },
-            heroes: { type: 'array', description: 'Array of hero token objects' },
+            adversary: {
+              type: 'object',
+              description: 'Adversary token object',
+              properties: {
+                id: { type: 'string' },
+                name: { type: 'string' },
+                role: { type: 'string' },
+                hp: { type: 'integer' },
+                maxHp: { type: 'integer' },
+                vitality: { type: 'integer' },
+                dr: { type: 'integer' },
+                x: { type: 'number' },
+                y: { type: 'number' }
+              }
+            },
+            heroes: {
+              type: 'array',
+              description: 'Array of hero token objects',
+              items: {
+                type: 'object',
+                properties: {
+                  id: { type: 'string' },
+                  name: { type: 'string' },
+                  hp: { type: 'integer' },
+                  maxHp: { type: 'integer' },
+                  vitality: { type: 'integer' },
+                  dr: { type: 'integer' },
+                  x: { type: 'number' },
+                  y: { type: 'number' }
+                }
+              }
+            },
             executeOnStage: { type: 'boolean', description: 'If true, executes the turn directly on useEngineStore' }
           }
         }
@@ -254,7 +292,22 @@ export class DBMFunctionRegistryService {
         parameters: {
           type: 'object',
           properties: {
-            tokens: { type: 'array', description: 'Active VTT tokens' },
+            tokens: {
+              type: 'array',
+              description: 'Active VTT tokens',
+              items: {
+                type: 'object',
+                properties: {
+                  id: { type: 'string' },
+                  name: { type: 'string' },
+                  faction: { type: 'string' },
+                  hp: { type: 'integer' },
+                  maxHp: { type: 'integer' },
+                  vitality: { type: 'integer' },
+                  status: { type: 'string' }
+                }
+              }
+            },
             roundNumber: { type: 'integer', description: 'Current combat round' },
             executeCardId: { type: 'string', description: 'Optional Whisper Card ID to execute (e.g. reinforcement_incursion, environmental_surge, heroic_inspiration)' }
           }
