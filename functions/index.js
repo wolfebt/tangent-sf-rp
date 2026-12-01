@@ -1,9 +1,22 @@
 const functions = require('firebase-functions');
 const { onRequest } = require('firebase-functions/v2/https');
+const { defineSecret } = require('firebase-functions/params');
 const admin = require('firebase-admin');
 const crypto = require('crypto');
 
 admin.initializeApp();
+
+const GEMINI_API_KEY_SECRET = defineSecret('GEMINI_API_KEY');
+
+function getGeminiApiKey() {
+  try {
+    const secretVal = GEMINI_API_KEY_SECRET.value();
+    if (secretVal && String(secretVal).trim()) {
+      return String(secretVal).trim();
+    }
+  } catch {}
+  return process.env.GEMINI_API_KEY || getLegacyConfig().gemini?.key || '';
+}
 
 function getLegacyConfig() {
   try {
@@ -350,6 +363,9 @@ const MAX_IMAGE_REQUESTS_PER_USER_PER_MINUTE = 10;
 const MAX_PROXY_OUTPUT_TOKENS = 8192;
 const MAX_PROXY_BODY_BYTES = 512 * 1024;
 const ALLOWED_GEMINI_MODELS = new Set([
+  'gemini-3.8-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.8-pro',
   'gemini-2.5-flash',
   'gemini-2.5-flash-lite',
   'gemini-2.5-pro',
@@ -358,6 +374,14 @@ const ALLOWED_GEMINI_MODELS = new Set([
   'gemini-flash-latest',
   'gemini-flash-lite-latest'
 ]);
+
+const RETIRED_MODEL_FALLBACK_MAP = {
+  'gemini-2.5-flash': 'gemini-3.8-flash',
+  'gemini-2.0-flash': 'gemini-3.8-flash',
+  'gemini-2.5-flash-lite': 'gemini-3.5-flash-lite',
+  'gemini-2.0-flash-lite': 'gemini-3.5-flash-lite',
+  'gemini-2.5-pro': 'gemini-3.8-pro'
+};
 
 function checkRateLimitWindow(store, uid, limit) {
   if (!uid) return false;
@@ -426,7 +450,9 @@ function redactSecret(text, secret) {
   if (secret && typeof secret === 'string' && secret.length >= 6) {
     clean = clean.split(secret).join('[REDACTED_KEY]');
   }
-  return clean.replace(/AIza[0-9A-Za-z_-]{20,}/g, '[REDACTED_GEMINI_KEY]');
+  return clean
+    .replace(/AIza[0-9A-Za-z_-]{20,}/g, '[REDACTED_GEMINI_KEY]')
+    .replace(/AQ\.[0-9A-Za-z._-]{20,}/g, '[REDACTED_GEMINI_KEY]');
 }
 
 /**
@@ -434,7 +460,7 @@ function redactSecret(text, secret) {
  * Secure gateway for Google Gemini GenAI calls (dedicated to automated reporting).
  * Requires authenticated caller.
  */
-exports.geminiProxy = onRequest({ region: 'us-central1', invoker: 'public' }, async (req, res) => {
+exports.geminiProxy = onRequest({ region: 'us-central1', invoker: 'public', secrets: [GEMINI_API_KEY_SECRET] }, async (req, res) => {
   applyCorsHeaders(req, res, 'POST, OPTIONS', 'Content-Type, Authorization, X-Firebase-AppCheck');
 
   if (req.method === 'OPTIONS') {
@@ -472,7 +498,7 @@ exports.geminiProxy = onRequest({ region: 'us-central1', invoker: 'public' }, as
 
   let geminiKey = '';
   try {
-    geminiKey = process.env.GEMINI_API_KEY || getLegacyConfig().gemini?.key || '';
+    geminiKey = getGeminiApiKey();
     if (!geminiKey) {
       return res.status(500).json({ error: 'Server configuration error: Gemini API key missing.' });
     }
@@ -485,7 +511,7 @@ exports.geminiProxy = onRequest({ region: 'us-central1', invoker: 'public' }, as
     const {
       prompt,
       contents,
-      model = 'gemini-2.5-flash',
+      model = 'gemini-3.8-flash',
       systemInstruction,
       generationConfig,
       tools,
@@ -497,7 +523,7 @@ exports.geminiProxy = onRequest({ region: 'us-central1', invoker: 'public' }, as
       return res.status(400).json({ error: 'Prompt is required for reporting generation.' });
     }
 
-    const safeModel = String(model || 'gemini-2.5-flash').trim();
+    const safeModel = String(model || 'gemini-3.8-flash').trim();
     if (!/^gemini-[a-zA-Z0-9._-]+$/.test(safeModel) || !ALLOWED_GEMINI_MODELS.has(safeModel)) {
       return res.status(400).json({ error: 'Invalid or disallowed Gemini model identifier.' });
     }
@@ -507,7 +533,6 @@ exports.geminiProxy = onRequest({ region: 'us-central1', invoker: 'public' }, as
 
     console.log(`[geminiProxy] Generating report (${reportType || 'general'}) for user: ${decodedUser.uid}`);
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(safeModel)}:generateContent`;
     const normalizedSystemInstruction = systemInstruction
       ? (typeof systemInstruction === 'string' ? { parts: [{ text: systemInstruction }] } : systemInstruction)
       : undefined;
@@ -519,32 +544,44 @@ exports.geminiProxy = onRequest({ region: 'us-central1', invoker: 'public' }, as
       ...(safeTools ? { tools: safeTools } : {})
     };
 
-    const fetchInit = {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': geminiKey
-      },
-      body: JSON.stringify(payload)
-    };
-    if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
-      fetchInit.signal = AbortSignal.timeout(45000);
-    }
-
-    const fetchResponse = await fetch(endpoint, fetchInit);
-
-    let data;
-    if (typeof fetchResponse.text === 'function') {
-      const rawText = await fetchResponse.text();
-      try {
-        data = rawText ? JSON.parse(rawText) : {};
-      } catch {
-        return res.status(502).json({
-          error: redactSecret(`Upstream Gemini returned non-JSON response (HTTP ${fetchResponse.status})`, geminiKey)
-        });
+    const callUpstreamGemini = async (targetModel) => {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent`;
+      const fetchInit = {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': geminiKey
+        },
+        body: JSON.stringify(payload)
+      };
+      if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+        fetchInit.signal = AbortSignal.timeout(45000);
       }
-    } else {
-      data = await fetchResponse.json();
+      const resUpstream = await fetch(endpoint, fetchInit);
+      let parsedData;
+      if (typeof resUpstream.text === 'function') {
+        const rawText = await resUpstream.text();
+        try {
+          parsedData = rawText ? JSON.parse(rawText) : {};
+        } catch {
+          return {
+            status: 502,
+            data: {
+              error: redactSecret(`Upstream Gemini returned non-JSON response (HTTP ${resUpstream.status})`, geminiKey)
+            }
+          };
+        }
+      } else {
+        parsedData = await resUpstream.json();
+      }
+      return { status: resUpstream.status, data: parsedData };
+    };
+
+    let { status: upstreamStatus, data } = await callUpstreamGemini(safeModel);
+    if (upstreamStatus === 404 && RETIRED_MODEL_FALLBACK_MAP[safeModel]) {
+      const fallbackModel = RETIRED_MODEL_FALLBACK_MAP[safeModel];
+      console.warn(`[geminiProxy] Upstream returned 404 for ${safeModel}; retrying with ${fallbackModel}`);
+      ({ status: upstreamStatus, data } = await callUpstreamGemini(fallbackModel));
     }
 
     if (data?.error?.message) {
@@ -557,7 +594,7 @@ exports.geminiProxy = onRequest({ region: 'us-central1', invoker: 'public' }, as
       };
     }
 
-    return res.status(fetchResponse.status).json(data);
+    return res.status(upstreamStatus).json(data);
   } catch (err) {
     const safeMsg = redactSecret(err?.message || 'Internal server error', geminiKey);
     console.error('Error proxying Gemini API reporting request:', safeMsg);
@@ -577,7 +614,7 @@ const ALLOWED_IMAGE_ASPECT_RATIOS = new Set(['1:1', '16:9', '9:16', '4:3', '3:4'
  * Securely proxies authenticated concept art / token generation requests to Imagen 3
  * and Gemini image models without exposing server API keys to browser clients.
  */
-exports.geminiImageProxy = onRequest({ region: 'us-central1', invoker: 'public' }, async (req, res) => {
+exports.geminiImageProxy = onRequest({ region: 'us-central1', invoker: 'public', secrets: [GEMINI_API_KEY_SECRET] }, async (req, res) => {
   applyCorsHeaders(req, res, 'POST, OPTIONS', 'Content-Type, Authorization, X-Firebase-AppCheck');
 
   if (req.method === 'OPTIONS') {
@@ -613,7 +650,7 @@ exports.geminiImageProxy = onRequest({ region: 'us-central1', invoker: 'public' 
 
   let geminiKey = '';
   try {
-    geminiKey = process.env.GEMINI_API_KEY || getLegacyConfig().gemini?.key || '';
+    geminiKey = getGeminiApiKey();
     if (!geminiKey) {
       return res.status(500).json({ error: 'Server configuration error: Gemini API key missing.' });
     }

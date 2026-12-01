@@ -612,7 +612,7 @@ describe('Wave 3: Eliminate Placebo Controls, MapMaker Lag & Tool Unification', 
       expect(screen.getByRole('status')).toHaveTextContent(/Google Gemini API key verified \(HTTP 200\)/i);
     });
     expect(fetchMock).toHaveBeenCalledWith(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash',
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash',
       expect.objectContaining({
         method: 'GET',
         headers: { 'x-goog-api-key': 'AIza-test-key' }

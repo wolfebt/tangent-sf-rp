@@ -57,7 +57,9 @@ export const redactGeminiSecret = (text, activeKey = '') => {
   if (activeKey && typeof activeKey === 'string' && activeKey.trim().length >= 8) {
     clean = clean.split(activeKey.trim()).join('[REDACTED_KEY]');
   }
-  return clean.replace(/AIza[0-9A-Za-z_-]{20,}/g, '[REDACTED_GEMINI_KEY]');
+  return clean
+    .replace(/AIza[0-9A-Za-z_-]{20,}/g, '[REDACTED_GEMINI_KEY]')
+    .replace(/AQ\.[0-9A-Za-z._-]{20,}/g, '[REDACTED_GEMINI_KEY]');
 };
 
 export const getGeminiApiKey = () => {
@@ -1077,10 +1079,9 @@ export const parseRollCommand = (command, options = {}) => {
 };
 
 const GEMINI_FLASH_MODELS = [
-  'gemini-2.5-flash',
-  'gemini-2.5-flash-lite',
-  'gemini-2.0-flash',
+  'gemini-3.8-flash',
   'gemini-flash-latest',
+  'gemini-3.5-flash-lite',
   'gemini-flash-lite-latest'
 ];
 
@@ -1156,40 +1157,73 @@ export const fetchGeminiContent = async (apiKey, requestBody, options = {}) => {
     let idToken = await getFreshFirebaseIdToken(auth, false);
     const proxyUrl = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GEMINI_PROXY_URL) || '/geminiProxy';
     if (idToken) {
-      try {
-        const sendProxyRequest = (bearerToken) => fetch(proxyUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${bearerToken}`
-          },
-          body: JSON.stringify({
-            model: preferredModel || cachedWorkingGeminiModel || GEMINI_FLASH_MODELS[0],
-            contents: requestBody?.contents,
-            systemInstruction: requestBody?.systemInstruction,
-            generationConfig: requestBody?.generationConfig,
-            tools: requestBody?.tools
-          })
-        });
+      const proxyCandidates = Array.from(
+        new Set([preferredModel, cachedWorkingGeminiModel, ...GEMINI_FLASH_MODELS].filter(Boolean))
+      );
+      let lastProxyError = null;
+      for (const candidateModel of proxyCandidates) {
+        try {
+          const sendProxyRequest = (bearerToken) => fetch(proxyUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${bearerToken}`
+            },
+            body: JSON.stringify({
+              model: candidateModel,
+              contents: requestBody?.contents,
+              systemInstruction: requestBody?.systemInstruction,
+              generationConfig: requestBody?.generationConfig,
+              tools: requestBody?.tools
+            })
+          });
 
-        let proxyRes = await sendProxyRequest(idToken);
-        if (proxyRes.status === 401) {
-          const refreshedToken = await getFreshFirebaseIdToken(auth, true);
-          if (refreshedToken && refreshedToken !== idToken) {
-            idToken = refreshedToken;
-            proxyRes = await sendProxyRequest(idToken);
+          let proxyRes = await sendProxyRequest(idToken);
+          if (proxyRes.status === 401) {
+            const refreshedToken = await getFreshFirebaseIdToken(auth, true);
+            if (refreshedToken && refreshedToken !== idToken) {
+              idToken = refreshedToken;
+              proxyRes = await sendProxyRequest(idToken);
+            }
           }
-        }
-        if (proxyRes.ok) {
-          const json = await proxyRes.json();
-          const txt = json?.candidates?.[0]?.content?.parts?.find(p => typeof p?.text === 'string')?.text || '';
-          if (onStreamChunk && txt) {
-            onStreamChunk(txt, txt);
+          if (proxyRes.ok) {
+            cachedWorkingGeminiModel = candidateModel;
+            const json = await proxyRes.json();
+            const txt = json?.candidates?.[0]?.content?.parts?.find(p => typeof p?.text === 'string')?.text || '';
+            if (onStreamChunk && txt) {
+              onStreamChunk(txt, txt);
+            }
+            return json;
           }
-          return json;
+
+          let errJson = null;
+          try {
+            errJson = await proxyRes.json();
+          } catch {}
+          const rawProxyErr = errJson?.error?.message || (typeof errJson?.error === 'string' ? errJson.error : '') || `HTTP ${proxyRes.status}`;
+          const safeProxyErr = redactGeminiSecret(rawProxyErr, apiKey);
+          lastProxyError = new Error(`Gemini Proxy Error (${proxyRes.status}): ${safeProxyErr}`);
+          if (
+            proxyRes.status === 404 ||
+            /no longer available|not found|disallowed gemini model/i.test(safeProxyErr)
+          ) {
+            continue;
+          }
+          throw lastProxyError;
+        } catch (proxyErr) {
+          const safeErr = proxyErr instanceof Error
+            ? new Error(redactGeminiSecret(proxyErr.message, apiKey))
+            : new Error('Cloud Function geminiProxy request failed.');
+          lastProxyError = safeErr;
+          if (/Gemini Proxy Error \(404\)|no longer available|not found|disallowed gemini model/i.test(safeErr.message)) {
+            continue;
+          }
+          console.warn('[BASTION] Cloud Function geminiProxy fallback error:', safeErr.message);
+          throw safeErr;
         }
-      } catch (proxyErr) {
-        console.warn('[BASTION] Cloud Function geminiProxy fallback error:', proxyErr);
+      }
+      if (lastProxyError) {
+        throw lastProxyError;
       }
     }
 

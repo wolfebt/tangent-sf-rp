@@ -64,6 +64,14 @@ Module._load = function (request, parent, isMain) {
         typeof optsOrHandler === 'function' ? optsOrHandler : maybeHandler
     };
   }
+  if (request === 'firebase-functions/params') {
+    return {
+      defineSecret: (name) => ({
+        name,
+        value: () => process.env[name] || ''
+      })
+    };
+  }
   return originalLoad.apply(this, arguments);
 };
 
@@ -352,6 +360,48 @@ test('Cloud Functions [geminiProxy]: Validates auth, prompt parameter, and forwa
     await geminiProxy(defaultCapReq.req, defaultCapReq.res);
     assert.equal(defaultCapReq.res.getStatusCode(), 200);
     assert.equal(inspectedPayload.generationConfig.maxOutputTokens, 8192);
+
+    // Verify gemini-3.8-flash works directly and retired 404 models auto-fallback cleanly
+    const callsMade = [];
+    globalThis.fetch = async (url, init) => {
+      callsMade.push(String(url));
+      if (String(url).includes('models/gemini-2.5-flash:')) {
+        return {
+          status: 404,
+          json: async () => ({ error: { message: 'This model models/gemini-2.5-flash is no longer available' } })
+        };
+      }
+      return {
+        status: 200,
+        json: async () => ({ candidates: [{ content: { parts: [{ text: 'Fallback OK' }] } }] })
+      };
+    };
+
+    const retiredFallbackReq = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer valid-player-token' },
+      body: { prompt: 'Test retired model fallback', model: 'gemini-2.5-flash' }
+    });
+    await geminiProxy(retiredFallbackReq.req, retiredFallbackReq.res);
+    assert.equal(retiredFallbackReq.res.getStatusCode(), 200);
+    assert.ok(callsMade.some((u) => u.includes('models/gemini-3.8-flash:generateContent')));
+
+    // Verify AQ.* API key patterns are redacted from upstream error messages
+    globalThis.fetch = async () => ({
+      status: 403,
+      json: async () => ({
+        error: { message: 'Rejected key AQ.Ab8RN6ExampleSecretToken1234567890 on upstream request' }
+      })
+    });
+    const redactAqReq = createMockHttpContext({
+      method: 'POST',
+      headers: { authorization: 'Bearer valid-player-token' },
+      body: { prompt: 'Test key redaction', model: 'gemini-3.8-flash' }
+    });
+    await geminiProxy(redactAqReq.req, redactAqReq.res);
+    assert.equal(redactAqReq.res.getStatusCode(), 403);
+    assert.ok(!JSON.stringify(redactAqReq.res.getBody()).includes('AQ.Ab8RN6ExampleSecretToken1234567890'));
+    assert.ok(JSON.stringify(redactAqReq.res.getBody()).includes('[REDACTED_GEMINI_KEY]'));
 
     // Verify getLiveKitToken rejects invalid roomName (400)
     const badRoomCtx = createMockHttpContext({

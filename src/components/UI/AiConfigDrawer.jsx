@@ -117,7 +117,7 @@ export const AiConfigDrawer = ({
 
       const trimmedGeminiKey = (geminiApiKey || '').trim();
       if (trimmedGeminiKey) {
-        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash', {
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash', {
           method: 'GET',
           headers: { 'x-goog-api-key': trimmedGeminiKey },
           signal: controller.signal
@@ -157,7 +157,7 @@ export const AiConfigDrawer = ({
           'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({
-          model: 'gemini-2.5-flash',
+          model: 'gemini-3.8-flash',
           contents: [{ role: 'user', parts: [{ text: 'ping' }] }],
           generationConfig: { maxOutputTokens: 4 }
         }),

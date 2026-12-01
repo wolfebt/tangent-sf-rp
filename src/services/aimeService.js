@@ -372,7 +372,7 @@ function resolveAimeRole(explicitRole, context) {
 export async function generateContent({ 
   prompt, 
   context = "", 
-  model = "gemini-2.5-flash", 
+  model = "gemini-3.8-flash", 
   apiKey = "", 
   mandate = null, 
   enforceJson = false,
@@ -485,7 +485,7 @@ export async function generateContent({
 async function streamCloudGeminiWithFallback({
   activeKey,
   requestBody,
-  model = 'gemini-2.5-flash',
+  model = 'gemini-3.8-flash',
   onChunk,
   buildFallback
 }) {
@@ -549,7 +549,7 @@ async function streamCloudGeminiWithFallback({
 export async function streamContent({ 
   prompt, 
   context = "", 
-  model = "gemini-2.5-flash", 
+  model = "gemini-3.8-flash", 
   apiKey = "", 
   onChunk,
   mandate = null,
@@ -666,7 +666,7 @@ export async function streamContent({
 export async function streamChatContent({
   messages,
   context = "",
-  model = "gemini-2.5-flash",
+  model = "gemini-3.8-flash",
   apiKey = "",
   onChunk,
   tierKey = "auto",
