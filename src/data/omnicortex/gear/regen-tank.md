@@ -42,6 +42,8 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 25
 design_dc: 25
+craft_cr: 25
+design_cr: 25
 ---
 Medical submersion vat filled with accelerated nutrient fluid for deep cellular regeneration.
 

@@ -34,6 +34,8 @@ body_location_detail: Head (Cerebral Cortex)
 body_location: loc-head
 augmentation_type_detail: Bioware (Symbiote)
 augmentation_type: aug_type-bioware
+craft_cr: 25
+design_cr: 25
 ---
 Category: **Biological: Cognitive & Neural**
 

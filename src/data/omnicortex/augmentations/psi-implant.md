@@ -40,8 +40,10 @@ body_location_detail: Head / Cranium
 body_location: loc-head
 augmentation_type_detail: Esoteric
 augmentation_type: aug_type-metaphysical
+craft_cr: 30
+design_cr: 30
 ---
-Category: **9\. TL5 Advanced Augmentations**
+Category: **9. TL5 Advanced Augmentations**
 
 **Effect:** Awakened (Mental); Grants 100 Essence.
 **CP:** 4

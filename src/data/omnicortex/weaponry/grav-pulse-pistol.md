@@ -44,9 +44,11 @@ description: >-
   concussions.
 mechanic: >-
   Damage: 2d10 (Force) | Range: 25ft | Ammo: 10 | Special: Impact Force, TL5 |
-  Craft DC: 25 (10,240 Cr)
+  Craft CR: 25 (10,240 Cr)
 keywords: 'grav pulse (pistol), weapon, energy pistol, force, tl-5'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 25
+design_cr: 25
 ---
 Compact TL5 gravitic projector unleashing localized kinetic-gravity concussions.
 

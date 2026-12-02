@@ -44,7 +44,9 @@ cost: 2560
 special: 'Non-Lethal, Stun, TL3'
 mechanic: >-
   Damage: 2d10 Voltic (Voltic (Electrical)) | Range: 50ft | Ammo: 20 | Special:
-  Non-Lethal, Stun, TL3 | Craft DC: 20 (2,560 Cr)
+  Non-Lethal, Stun, TL3 | Craft CR: 20 (2,560 Cr)
+craft_cr: 20
+design_cr: 20
 ---
 High-amperage electrolaser rifle built for non-lethal suppression and stun.
 

@@ -1,50 +1,80 @@
 ---
 id: combined-arms-heavy-tank
-name: Combined-Arms Heavy Tank
 category: mecha
+name: Combined-Arms Heavy Tank
+ssot_name: Combined-Arms Heavy Tank
 classification: Military Ground Vehicle
+domain: Combat Ground
 frame: Tracked Heavy Tank
-propulsion: Tracked
-size: Huge
-crew: '4'
-tech_level: 3
-meta_level: 0
-craft_dc: 28
-design_dc: 28
-cost: 23525
-sp: 340
+size: Gargantuan
+size_variants:
+  - Gargantuan
+scale_multiplier: 10
+sp: 500
+durability: 500
 dr: 38
-durability: 340
+mounts: 50
+internal_mounts: 50
+garaging_mounts: 10
+propulsion: Standard
+crew: '1'
+role: General Purpose Combat
+armament: Energy & Missiles (Laser / Concussive)
+tech_level: 4
+meta_level: 0
+craft_cr: 35
+craft_dc: 35
+design_cr: 35
+design_dc: 35
+cost: 163840
 costs:
   cp: 0
   bp: 0
-  credits: 23525
+  credits: 163840
   nodes: 0
   sockets: 0
   strain: 0
   focus: 0
   ap: 0
+modifiers: []
+modifications: []
+critical_details:
+  score: ''
+  effect: []
+  success_effect: []
+  failure_effect: []
 sockets:
   max: 4
   used: 0
   tier: Socket
   allocated: []
-modifiers: []
-modifications: []
-description: >-
-  A versatile tracked tank equipped with a mix of long-range missiles and
-  point-defense lasers, designed to handle armor, infantry, and aircraft
-  independently.
-mechanic: >-
-  Multi-role heavy tank mounting main energy cannon, missile pods, and
-  point-defense lasers. | SP: 340, DR: 38 | Craft DC: 28 (23,525 Cr)
 keywords: >-
   combined-arms heavy tank, mecha, vehicle, military ground vehicle, tracked
   heavy tank, tl-3
 negative_keywords: 'infantry-only, unmounted'
+description: >-
+  A versatile, self-sufficient tracked heavy battle tank (Gargantuan 500 SP)
+  equipped with a mix of guided missile cells for long-range Concussive
+  engagement and rapid-tracking point-defense Laser emitters (PR 1–2 Automata or
+  Operation Software Strike 20). Engineered to spearhead breakthroughs without
+  dedicated infantry or anti-air escorts, it handles hostile aircraft and light
+  flanking skimmers independently alongside main armor.
+mechanic: >-
+  Armament: Energy & Missiles (Laser / Concussive) | Role: General Purpose
+  Combat | Size: Gargantuan (x10, 500 SP, 50 Internal Mounts, 10 Garaging
+  Mounts) | DR: 38 | Propulsion: Standard | Crew: 1 | Craft CR: 35 (163,840 Cr)
+canonical_path: operator/economatrix/2.00.Mecha.MilitaryAndAerospace
 ---
-A versatile tracked tank equipped with a mix of long-range missiles and point-defense lasers, designed to handle armor, infantry, and aircraft independently.
+A versatile, self-sufficient tracked heavy battle tank (Gargantuan 500 SP) equipped with a mix of guided missile cells for long-range Concussive engagement and rapid-tracking point-defense Laser emitters (PR 1–2 Automata or Operation Software Strike 20). Engineered to spearhead breakthroughs without dedicated infantry or anti-air escorts, it handles hostile aircraft and light flanking skimmers independently alongside main armor.
 
-**Class:** Military Ground Vehicle (Tracked Heavy Tank)
-**Propulsion:** Tracked | **Crew:** 4
-**Mechanics:** Multi-role heavy tank mounting main energy cannon, missile pods, and point-defense lasers. | SP: 340, DR: 38 | Craft DC: 28 (23,525 Cr)
+
+
+**Classification:** Military Ground Vehicle
+
+**Size & Rule-12 Hull:** Gargantuan (x10) | **SP:** 500 (Pre-Calculated) | **DR:** 38 | **Internal Mounts:** 50 | **Hangar Footprint:** 10 Mounts
+
+**Propulsion:** Standard | **Crew:** 1 | **Role:** General Purpose Combat
+
+**Primary Armament:** Energy & Missiles (Laser / Concussive)
+
+**Valuation:** Craft CR 35 / Auto-Buy WS 35 (163,840 Cr)

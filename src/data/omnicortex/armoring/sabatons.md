@@ -48,6 +48,8 @@ component_slots: 2
 mechanic: >-
   DR 10, SP 10. Locations: Legs. Unarmed Kick deals 2d4 Blunt damage. Base
   Sockets: 2.
+craft_cr: 10
+design_cr: 10
 ---
 Reinforced combat boots and lower-leg greaves providing kick protection and foot armor.
 

@@ -40,8 +40,10 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Sensory
 augmentation_type: aug_type-sensory
+craft_cr: 25
+design_cr: 25
 ---
-Category: **6\. Sensory Modifications (TL 3\)**
+Category: **6. Sensory Modifications (TL 3)**
 
 **Effect:** Records all 5 sensations (SimStim).
 **Nodes:** 2

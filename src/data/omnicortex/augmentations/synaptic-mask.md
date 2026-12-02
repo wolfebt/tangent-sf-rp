@@ -40,8 +40,10 @@ body_location_detail: Head / Cranium
 body_location: loc-head
 augmentation_type_detail: Cybernetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 25
+design_cr: 25
 ---
-Category: **8\. TL4 Enhanced Augmentations**
+Category: **8. TL4 Enhanced Augmentations**
 
 **Effect:** Checks vs Mental Effects at Advantage.
 **Nodes:** 2

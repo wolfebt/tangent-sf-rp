@@ -44,7 +44,9 @@ special: Standard Infantry Rifle
 description: 'Standard infantry battle rifle combining range, accuracy, and stopping power.'
 mechanic: >-
   Damage: 2d8 (Kinetic) | Range: 150ft | Ammo: 40 | Special: Standard Infantry
-  Rifle | Craft DC: 15 (640 Cr)
+  Rifle | Craft CR: 15 (640 Cr)
+craft_cr: 15
+design_cr: 15
 ---
 Standard infantry battle rifle combining range, accuracy, and stopping power.
 

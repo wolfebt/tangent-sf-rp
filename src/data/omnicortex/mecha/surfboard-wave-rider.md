@@ -2,25 +2,34 @@
 id: surfboard-wave-rider
 category: mecha
 name: Surfboard / Wave-Rider
+ssot_name: Surfboard / Wave-Rider
+classification: Personal Mobility
 domain: Aquatic
-size: Medium
 frame: Environmental Watercraft
-cost: 53
-craft_dc: 6
-sp: 12
+size: Medium
+size_variants:
+  - Medium
+scale_multiplier: 1
+sp: 50
+durability: 50
 dr: 3
-mounts: 0
-propulsion: Environmental (Wave/Current)
-description: >-
-  A composite board for riding hydro-energy. Speed is equal to the wave/current
-  speed and requires Athletics (Swim) or Profession (Surfer) to operate.
-mechanic: >-
-  Environmental (Wave/Current) propulsion. Requires Athletics (Swim) to maneuver
-  in surf. | SP: 12, DR: 3 | Craft DC: 6 (53 Cr)
+mounts: 5
+internal_mounts: 5
+garaging_mounts: 1
+propulsion: Environmental (Wave / Current)
+crew: '1'
+role: Environmental Watercraft
+tech_level: 2
+meta_level: 0
+craft_cr: 2
+craft_dc: 2
+design_cr: 2
+design_dc: 2
+cost: 18
 costs:
   cp: 0
   bp: 0
-  credits: 53
+  credits: 18
   nodes: 0
   sockets: 0
   strain: 0
@@ -38,19 +47,29 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
-tech_level: 1
 keywords: >-
   surfboard / wave-rider, mecha, vehicle, personal mobility, environmental
   watercraft, tl-1
 negative_keywords: 'infantry-only, unmounted'
-meta_level: 0
-design_dc: 6
-classification: Personal Mobility
-crew: '1'
-durability: 12
+description: >-
+  A buoyant composite hydro-board shaped for riding coastal surf and planetary
+  hydro-energy. Its travel speed equals the active wave or current speed, and
+  operating it in heavy surf uses Athletics (Swim), Acrobatics (Balance), or
+  Piloting (Watercraft) (Physical Skills).
+mechanic: >-
+  Role: Environmental Watercraft | Size: Medium (x1, 50 SP, 5 Internal Mounts, 1
+  Garaging Mounts) | DR: 3 | Propulsion: Environmental (Wave / Current) | Crew:
+  1 | Craft CR: 2 (18 Cr)
+canonical_path: operator/economatrix/2.00.Mecha
 ---
-A composite board for riding hydro-energy. Speed is equal to the wave/current speed and requires Athletics (Swim) or Profession (Surfer) to operate.
+A buoyant composite hydro-board shaped for riding coastal surf and planetary hydro-energy. Its travel speed equals the active wave or current speed, and operating it in heavy surf uses Athletics (Swim), Acrobatics (Balance), or Piloting (Watercraft) (Physical Skills).
 
-**Class:** Personal Mobility (Environmental Watercraft)
-**Propulsion:** Environmental (Wave/Current) | **Crew:** 1
-**Mechanics:** Environmental (Wave/Current) propulsion. Requires Athletics (Swim) to maneuver in surf. | SP: 12, DR: 3 | Craft DC: 6 (53 Cr)
+
+
+**Classification:** Personal Mobility
+
+**Size & Rule-12 Hull:** Medium (x1) | **SP:** 50 (Pre-Calculated) | **DR:** 3 | **Internal Mounts:** 5 | **Hangar Footprint:** 1 Mount
+
+**Propulsion:** Environmental (Wave / Current) | **Crew:** 1 | **Role:** Environmental Watercraft
+
+**Valuation:** Craft CR 2 / Auto-Buy WS 2 (18 Cr)

@@ -53,6 +53,8 @@ collection: armoring
 armor_class: Mediumweight
 armor_type: Variable (Light to Medium)
 mobility_penalty: 0
+craft_cr: 35
+design_cr: 35
 ---
 A suit composed of millions of nanites suspended in a silver fluid. It flows over the wearer like water and can reshape itself on command.
 

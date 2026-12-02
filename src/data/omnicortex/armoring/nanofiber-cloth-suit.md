@@ -49,6 +49,8 @@ collection: armoring
 armor_class: Lightweight
 armor_type: Lightweight
 mobility_penalty: 0
+craft_cr: 10
+design_cr: 10
 ---
 Tailored from advanced ballistic cloth (TL 4). Absorbs kinetic energy and spreads impact. Indistinguishable from high-end business wear.
 

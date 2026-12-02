@@ -44,7 +44,9 @@ special: Direct Fire Cannon
 description: Man-portable 20mm autocannon firing armor-piercing shells up to 500ft.
 mechanic: >-
   Damage: 3d8 (Kinetic) | Range: 500ft | Ammo: 10 | Special: Direct Fire Cannon
-  | Craft DC: 20 (2,560 Cr)
+  | Craft CR: 20 (2,560 Cr)
+craft_cr: 20
+design_cr: 20
 ---
 Man-portable 20mm autocannon firing armor-piercing shells up to 500ft.
 

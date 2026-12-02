@@ -53,6 +53,8 @@ collection: armoring
 armor_class: Lightweight
 armor_type: Light Armor (Psionic)
 mobility_penalty: 0
+craft_cr: 25
+design_cr: 25
 ---
 A tight, shimmering suit made of flexible psycho-reactive crystals. Nearly weightless, turning rigid instantly upon impact.
 

@@ -44,7 +44,9 @@ cost: 10240
 special: '10ft Blast, Stun, TL3'
 mechanic: >-
   Damage: 3d8 Sonic (Sonic) | Range: 250ft | Ammo: 60 | Special: 10ft Blast,
-  Stun, TL3 | Craft DC: 25 (10,240 Cr)
+  Stun, TL3 | Craft CR: 25 (10,240 Cr)
+craft_cr: 25
+design_cr: 25
 ---
 Wide-aperture acoustic cannon unleashing 10ft-blast sonic shockwaves.
 

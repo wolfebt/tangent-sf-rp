@@ -37,6 +37,8 @@ body_location_detail: Legs (Calves)
 body_location: loc-left-leg
 augmentation_type_detail: Meta-Augmentation (Structural)
 augmentation_type: aug_type-metaphysical
+craft_cr: 15
+design_cr: 15
 ---
 Category: **Metaphysical: Structural & Systemic Overlays**
 

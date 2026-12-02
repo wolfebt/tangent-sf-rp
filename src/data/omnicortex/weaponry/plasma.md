@@ -46,7 +46,9 @@ cost: 10240
 special: '10ft Blast, Burn, TL3'
 mechanic: >-
   Damage: 4d6 Pyro (Thermal (Pyro/Cryo)) | Range: 250ft | Ammo: 40 | Special:
-  10ft Blast, Burn, TL3 | Craft DC: 25 (10,240 Cr)
+  10ft Blast, Burn, TL3 | Craft CR: 25 (10,240 Cr)
+craft_cr: 25
+design_cr: 25
 ---
 Heavy magnetic-toroid cannon launching explosive 10ft-blast spheres of solar plasma.
 

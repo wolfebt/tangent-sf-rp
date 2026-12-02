@@ -44,7 +44,9 @@ cost: 2560
 special: Autofire
 mechanic: >-
   Damage: 3d8 (Kinetic) | Range: 200ft | Ammo: 100 | Special: Autofire | Craft
-  DC: 20 (2,560 Cr)
+  CR: 20 (2,560 Cr)
+craft_cr: 20
+design_cr: 20
 ---
 Belt-fed general-purpose machinegun for infantry fire support.
 

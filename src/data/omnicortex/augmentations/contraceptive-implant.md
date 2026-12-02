@@ -40,7 +40,9 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Fashionware
 augmentation_type: aug_type-negligible
+craft_cr: 5
+design_cr: 5
 ---
-Category: **3\. The Civilian Standard (Fashionware & Utilities)**
+Category: **3. The Civilian Standard (Fashionware & Utilities)**
 
 **Effect/Description:** Regulates fertility with perfect reliability.

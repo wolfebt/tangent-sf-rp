@@ -47,6 +47,8 @@ collection: armoring
 armor_class: Lightweight
 armor_type: Lightweight
 mobility_penalty: 0
+craft_cr: 10
+design_cr: 10
 ---
 Standard street-wear lined with a flexible network of plastic or metal alloys. Stops small arms fire while appearing as normal clothing.
 

@@ -30,6 +30,8 @@ sockets:
   allocated: []
 modifiers: []
 modifications: []
+craft_cr: 15
+design_cr: 15
 ---
 Comprehensive digital reference library and indexed planetary encyclopedia.
 

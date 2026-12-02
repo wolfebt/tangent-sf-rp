@@ -11,7 +11,7 @@ wielding: Two-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 279
+  credits: 160
   nodes: 0
   sockets: 0
   strain: 0
@@ -38,13 +38,15 @@ size: Large
 ammo: '-'
 ammunition: '-'
 rate_of_fire: Single
-craft_dc: 12
-design_dc: 12
-cost: 279
+craft_dc: 10
+design_dc: 10
+cost: 160
 special: Str 2
 mechanic: >-
-  Damage: 2d8 (Kinetic) | Range: - | Ammo: - | Special: Str 2 | Craft DC: 12
-  (279 Cr)
+  Damage: 2d8 (Kinetic) | Range: - | Ammo: - | Special: Str 2 | Craft CR: 10
+  (160 Cr)
+craft_cr: 10
+design_cr: 10
 ---
 Massive two-handed war blade requiring Strength 2.
 

@@ -52,6 +52,8 @@ negative_keywords: 'unarmored, fragile, naked, high-acrobatics'
 collection: armoring
 armor_class: Heavyweight
 armor_type: Heavy Armor
+craft_cr: 25
+design_cr: 25
 ---
 Thick slabs of ablative armor and plasteel. Turns the wearer into a walking tank.
 

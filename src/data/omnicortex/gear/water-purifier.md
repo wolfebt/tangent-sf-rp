@@ -40,6 +40,8 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 5
 design_dc: 5
+craft_cr: 5
+design_cr: 5
 ---
 Micro-filter and UV sterilizer converting irradiated or stagnant water to potable water.
 

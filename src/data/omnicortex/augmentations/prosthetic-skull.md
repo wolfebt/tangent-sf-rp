@@ -42,14 +42,16 @@ location: loc-head
 nodes: 10
 sp: 20
 dr: 0
-mechanic: 'SP 20 (x2 Hardened), Capacity: 10 Nodes (1 Socket). Craft DC 25 (10,240 Cr).'
+mechanic: 'SP 20 (x2 Hardened), Capacity: 10 Nodes (1 Socket). Craft CR 25 (10,240 Cr).'
 body_location_detail: Head
 body_location: loc-head
 augmentation_type_detail: Prosthetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 25
+design_cr: 25
 ---
 Category: **4.1 Synth Limbs & Structural Integrity**
 
 Reinforced synthetic cranium housing (SP 20 [x2 Hardened], 10 Nodes). Required alongside Prosthetic Torso and all limbs for Full Body Conversion (FBC).
 
-**Mechanics:** SP 20 (x2 Hardened), Capacity: 10 Nodes (1 Socket). Craft DC 25 (10,240 Cr).
+**Mechanics:** SP 20 (x2 Hardened), Capacity: 10 Nodes (1 Socket). Craft CR 25 (10,240 Cr).

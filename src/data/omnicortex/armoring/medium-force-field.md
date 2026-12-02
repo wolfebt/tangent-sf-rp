@@ -52,6 +52,8 @@ mechanic: >-
   0 SP.
 keywords: 'medium force field (harness), armor, defense, dr-15, device, tl-4'
 negative_keywords: 'unarmored, fragile, naked'
+craft_cr: 20
+design_cr: 20
 ---
 Chest-mounted military field generator providing full-body energy and ballistic dampening.
 

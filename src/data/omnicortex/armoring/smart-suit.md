@@ -54,6 +54,8 @@ keywords: >-
   smart suit (active camo / telemetry), armor, defense, dr-10, mediumweight,
   tl-4
 negative_keywords: 'unarmored, fragile, naked'
+craft_cr: 20
+design_cr: 20
 ---
 Advanced TL4 sealed Skinsuit with integrated biometric telemetry, micro-servos, and adaptive weave.
 

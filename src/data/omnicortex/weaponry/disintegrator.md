@@ -44,7 +44,9 @@ cost: 40960
 special: '5ft Blast, Dissolve, TL5'
 mechanic: >-
   Damage: 4d6 Corrosive (Corrosive (Acid)) | Range: 250ft | Ammo: 20 | Special:
-  5ft Blast, Dissolve, TL5 | Craft DC: 30 (40,960 Cr)
+  5ft Blast, Dissolve, TL5 | Craft CR: 30 (40,960 Cr)
+craft_cr: 30
+design_cr: 30
 ---
 Capital-grade infantry disintegrator cannon dissolving matter in a 5ft blast.
 

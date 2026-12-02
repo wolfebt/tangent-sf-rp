@@ -42,9 +42,11 @@ special: 'Burn, TL3'
 description: Magnetic-accelerator rifle firing superheated bolts of solar-hot plasma.
 mechanic: >-
   Damage: 3d6 Pyro (Thermal (Pyro/Cryo)) | Range: 50ft | Ammo: 20 | Special:
-  Burn, TL3 | Craft DC: 20 (2,560 Cr)
+  Burn, TL3 | Craft CR: 20 (2,560 Cr)
 keywords: 'plasma (rifle), weapon, energy rifle, thermal (pyro/cryo), tl-3'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 20
+design_cr: 20
 ---
 Magnetic-accelerator rifle firing superheated bolts of solar-hot plasma.
 

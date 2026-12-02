@@ -50,6 +50,8 @@ keywords: >-
   crystal sanctum / floating spire, architecture, structure, alterian /
   resonance, tl-5, towering
 negative_keywords: 'mobile-infantry, personal-weapon, portable-trinket'
+craft_cr: 60
+design_cr: 60
 ---
 Towering spire of psycho-reactive crystal floating weightlessly above ground via psionic resonance fields, housing metaphysical research sanctums.
 

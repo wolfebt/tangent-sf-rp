@@ -40,7 +40,9 @@ body_location_detail: Full Body / Systemic
 body_location: loc-systemic
 augmentation_type_detail: Fashionware
 augmentation_type: aug_type-negligible
+craft_cr: 5
+design_cr: 5
 ---
-Category: **3\. The Civilian Standard (Fashionware & Utilities)**
+Category: **3. The Civilian Standard (Fashionware & Utilities)**
 
 **Effect/Description:** Subdermal LED timepiece and calendar.

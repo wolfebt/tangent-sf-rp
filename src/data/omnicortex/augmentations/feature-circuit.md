@@ -40,8 +40,10 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Cybernetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 20
+design_cr: 20
 ---
-Category: **8\. TL4 Enhanced Augmentations**
+Category: **8. TL4 Enhanced Augmentations**
 
 **Effect:** Gain 1 feature (reprogrammable): Limited.
 **Nodes:** 1

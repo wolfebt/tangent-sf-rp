@@ -17,7 +17,7 @@ body_locations:
 coverage: Partial
 craft_dc: 6
 design_dc: 6
-cost: 53
+cost: 52
 component_slots: 1
 sockets:
   max: 1
@@ -27,7 +27,7 @@ sockets:
 costs:
   cp: 0
   bp: 0
-  credits: 53
+  credits: 52
   nodes: 0
   sockets: 0
   strain: 0
@@ -47,6 +47,8 @@ mechanic: '+1 Shield Bonus to Defense. DR 5, SP 15. Base Sockets: 1.'
 keywords: 'buckler / small shield, armor, defense, dr-5, lightweight, tl-1'
 negative_keywords: 'unarmored, fragile, naked'
 carried_shield: +1 Defense
+craft_cr: 6
+design_cr: 6
 ---
 Compact forearm-strapped parrying shield leaving the hand free to hold light items.
 

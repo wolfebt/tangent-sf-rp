@@ -10,7 +10,7 @@ wielding: Two-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 279
+  credits: 160
   nodes: 0
   sockets: 0
   strain: 0
@@ -37,14 +37,16 @@ size: Medium
 ammo: '1'
 ammunition: '1'
 rate_of_fire: Single
-craft_dc: 12
-design_dc: 12
-cost: 279
+craft_dc: 10
+design_dc: 10
+cost: 160
 special: Silent
 description: Mechanical stock-mounted bow firing heavy bolts.
 mechanic: >-
-  Damage: 2d6 (Kinetic) | Range: 75ft | Ammo: 1 | Special: Silent | Craft DC: 12
-  (279 Cr)
+  Damage: 2d6 (Kinetic) | Range: 75ft | Ammo: 1 | Special: Silent | Craft CR: 10
+  (160 Cr)
+craft_cr: 10
+design_cr: 10
 ---
 Mechanical stock-mounted bow firing heavy bolts.
 

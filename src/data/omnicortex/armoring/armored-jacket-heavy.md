@@ -3,11 +3,11 @@ id: armored-jacket-heavy
 name: Armored Jacket (Heavy)
 category: Mediumweight
 dr: 15
-durability: 25
+durability: 40
 description: >-
   Heavy-duty combat jacket reinforced with overlapping ceramic-titanium trauma
   plates.
-sp: 25
+sp: 40
 coverage: Reinforced
 costs:
   cp: 0
@@ -46,8 +46,10 @@ craft_dc: 15
 design_dc: 15
 cost: 640
 component_slots: 4
-mechanic: 'DR 15, SP 25. Penalty: -1 Agility. Locations: Torso, Arms. Base Sockets: 4.'
+mechanic: 'DR 15, SP 40. Penalty: -1 Agility. Locations: Torso, Arms. Base Sockets: 4.'
+craft_cr: 15
+design_cr: 15
 ---
 Heavy-duty combat jacket reinforced with overlapping ceramic-titanium trauma plates.
 
-**Mechanics:** DR 15, SP 25. Penalty: -1 Agility. Locations: Torso, Arms. Base Sockets: 4.
+**Mechanics:** DR 15, SP 40. Penalty: -1 Agility. Locations: Torso, Arms. Base Sockets: 4.

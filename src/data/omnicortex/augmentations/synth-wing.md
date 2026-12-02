@@ -7,7 +7,7 @@ nodes: 20
 cost: 40960
 design_dc: 30
 craft_dc: 30
-description: "**Modifier:** As Leg (Flight), +100% Cost, +5 DC.\r\n**Nodes:** 20"
+description: "**Modifier:** As Leg (Flight), +100% Cost, +5 CR.\r\n**Nodes:** 20"
 stigma: None
 type: aug_type-musculoskeletal
 costs:
@@ -40,8 +40,10 @@ body_location_detail: Legs / Feet
 body_location: loc-left-leg
 augmentation_type_detail: Cybernetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 30
+design_cr: 30
 ---
-Category: **4.4 Exotic Limbs (TL 4\)**
+Category: **4.4 Exotic Limbs (TL 4)**
 
-**Modifier:** As Leg (Flight), +100% Cost, +5 DC.
+**Modifier:** As Leg (Flight), +100% Cost, +5 CR.
 **Nodes:** 20

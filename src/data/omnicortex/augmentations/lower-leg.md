@@ -4,7 +4,7 @@ name: Lower Leg
 category: augmentations
 location: loc-left-leg
 nodes: 15
-cost: 1470
+cost: 1472
 durability: '15'
 design_dc: 18
 craft_dc: 18
@@ -14,7 +14,7 @@ type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
-  credits: 1470
+  credits: 1472
   nodes: 15
   sockets: 0
   strain: 0
@@ -41,8 +41,10 @@ body_location_detail: Legs / Feet
 body_location: loc-left-leg
 augmentation_type_detail: Prosthetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 18
+design_cr: 18
 ---
-Category: **4.1 Synth Limbs & Structural Integrity (TL 3\)**
+Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**
 
 **Nodes:** 15
 **Sockets:** 2\

@@ -16,6 +16,7 @@ import {
   extractAllCanonicalInvocationsFromDocs,
   normalizeInvocationLookupKey,
 } from './lib/parseInvocationV6Doc.mjs';
+import { extractAllCanonicalMechaFromDocs } from './lib/parseMechaV6Doc.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -795,6 +796,108 @@ export const getGearById = (id) => DEFAULT_GEAR.find(g => g.id === id);
 }
 
 // 6. Mecha Sync
+function hydrateLocalMechaFromV6() {
+  const dir = path.join(omniRoot, 'mecha');
+  if (!fs.existsSync(dir)) return;
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort();
+  const existingEntries = files.map((file) => {
+    const fullPath = path.join(dir, file);
+    const parsed = matter(fs.readFileSync(fullPath, 'utf8'));
+    const data = parsed.data || {};
+    return {
+      file,
+      fullPath,
+      data,
+      record: {
+        ...data,
+        id: data.id || file.replace(/\.md$/, ''),
+        name: data.name || data.title || data.id || file.replace(/\.md$/, ''),
+      },
+    };
+  });
+
+  const byId = new Map(existingEntries.map((e) => [e.record.id, e]));
+  const canonical = extractAllCanonicalMechaFromDocs(
+    null,
+    existingEntries.map((e) => e.record)
+  );
+
+  let updated = 0;
+  let created = 0;
+  for (const m of canonical) {
+    const target = byId.get(m.id) || {
+      file: `${m.id}.md`,
+      fullPath: path.join(dir, `${m.id}.md`),
+      data: { id: m.id },
+      record: { id: m.id },
+    };
+    const isNew = !byId.has(m.id);
+
+    const legacyName = target.record.name;
+    const aliases = new Set([...(Array.isArray(target.data?.aliases) ? target.data.aliases : [])]);
+    if (legacyName && legacyName.toLowerCase() !== m.name.toLowerCase()) aliases.add(legacyName);
+    if (m.ssot_name && m.ssot_name.toLowerCase() !== m.name.toLowerCase()) aliases.add(m.ssot_name);
+
+    const frontmatter = {
+      id: m.id,
+      category: 'mecha',
+      name: m.name,
+      ssot_name: m.ssot_name,
+      ...(aliases.size > 0 ? { aliases: [...aliases] } : {}),
+      classification: m.classification,
+      domain: m.domain,
+      frame: m.frame,
+      size: m.size,
+      size_variants: m.size_variants,
+      scale_multiplier: m.scale_multiplier,
+      sp: m.sp,
+      durability: m.durability,
+      dr: m.dr,
+      mounts: m.mounts,
+      internal_mounts: m.internal_mounts,
+      garaging_mounts: m.garaging_mounts,
+      propulsion: m.propulsion,
+      crew: m.crew,
+      role: m.role,
+      ...(m.armament ? { armament: m.armament } : {}),
+      tech_level: m.tech_level,
+      meta_level: m.meta_level,
+      craft_cr: m.craft_cr,
+      craft_dc: m.craft_dc,
+      design_cr: m.design_cr,
+      design_dc: m.design_dc,
+      cost: m.cost,
+      costs: m.costs,
+      modifiers: m.modifiers || [],
+      modifications: m.modifications || [],
+      critical_details: target.data.critical_details || {
+        score: '',
+        effect: [],
+        success_effect: [],
+        failure_effect: [],
+      },
+      sockets: target.data.sockets || {
+        max: 0,
+        used: 0,
+        tier: 'Socket',
+        allocated: [],
+      },
+      keywords: target.data.keywords || '',
+      negative_keywords: target.data.negative_keywords || 'infantry-only, unmounted',
+      description: m.description,
+      mechanic: m.mechanic,
+      ...(m.canonical_path ? { canonical_path: m.canonical_path } : {}),
+    };
+
+    const nextMd = matter.stringify(`${m.body}\n`, frontmatter);
+    fs.writeFileSync(target.fullPath, nextMd, 'utf8');
+    if (isNew) created++;
+    else updated++;
+  }
+
+  console.log(`Hydrated ${canonical.length} canonical mecha markdown files from SSOT v6.309 (updated=${updated}, created=${created})`);
+}
+
 function syncMecha() {
   const dir = path.join(omniRoot, 'mecha');
   if (!fs.existsSync(dir)) return;
@@ -815,9 +918,13 @@ function syncMecha() {
     const tl = data.tech_level !== undefined
       ? parseInt(data.tech_level, 10)
       : (data.tl !== undefined ? parseInt(data.tl, 10) : (existing.tech_level ?? 3));
-    const craftDc = data.craft_dc !== undefined
-      ? parseInt(data.craft_dc, 10)
-      : (data.design_dc !== undefined ? parseInt(data.design_dc, 10) : (existing.craft_dc ?? 20));
+    const craftDc = data.craft_cr !== undefined
+      ? parseInt(data.craft_cr, 10)
+      : (data.craft_dc !== undefined
+        ? parseInt(data.craft_dc, 10)
+        : (data.design_cr !== undefined
+          ? parseInt(data.design_cr, 10)
+          : (data.design_dc !== undefined ? parseInt(data.design_dc, 10) : (existing.craft_dc ?? 20))));
     const credits = (data.costs?.credits > 0 ? data.costs.credits : null) ||
       (data.cost > 0 ? data.cost : null) ||
       (existing.cost > 0 ? existing.cost : null) ||
@@ -830,8 +937,10 @@ function syncMecha() {
       category: 'mecha',
       name,
       cost: credits,
+      craft_cr: craftDc,
       craft_dc: craftDc,
-      design_dc: data.design_dc ?? existing.design_dc ?? craftDc,
+      design_cr: data.design_cr ?? data.design_dc ?? craftDc,
+      design_dc: data.design_dc ?? data.design_cr ?? craftDc,
       tech_level: tl,
       meta_level: data.meta_level ?? existing.meta_level ?? 0,
       recommended_tl: Array.isArray(data.recommended_tl) && data.recommended_tl.length > 0 ? data.recommended_tl : [`TL ${tl}`],
@@ -1083,9 +1192,14 @@ export const DEFAULT_SYNTHESIS = ${JSON.stringify(items, null, 2)};
   console.log(`Successfully synced ${items.length} synthesis profiles to synthesisData.js`);
 }
 
+const fromV6 = process.argv.includes('--from-v6');
 if (process.argv.includes('--invocations-only')) {
   syncInvocations();
+} else if (process.argv.includes('--mecha-only')) {
+  if (fromV6) hydrateLocalMechaFromV6();
+  syncMecha();
 } else {
+  if (fromV6) hydrateLocalMechaFromV6();
   syncWeaponry();
   syncArmoring();
   syncAugmentations();

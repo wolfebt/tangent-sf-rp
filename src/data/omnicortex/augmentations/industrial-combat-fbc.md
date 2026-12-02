@@ -9,14 +9,14 @@ tech_level: 3
 meta_level: 0
 craft_dc: 36
 design_dc: 36
-cost: 250000
+cost: 212992
 nodes: 200
 sp: 260
 dr: 40
 costs:
   cp: 10
   bp: 10
-  credits: 250000
+  credits: 212992
   nodes: 200
   sockets: 20
   strain: 0
@@ -27,7 +27,7 @@ description: >-
   reinforced DR 40 plating.
 mechanic: >-
   Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260
-  SP, DR 40. Costs 10 CP, 250,000 Cr.
+  SP, DR 40. Costs 10 CP, 212,992 Cr.
 keywords: >-
   full body conversion: industrial / combat (heavy), augmentation, full body
   conversion, tl-3
@@ -36,9 +36,11 @@ body_location_detail: Full Body
 body_location: loc-systemic
 augmentation_type_detail: Full Body Conversion
 augmentation_type: aug_type-fbc
+craft_cr: 36
+design_cr: 36
 ---
 Category: **10.2 FBC Package Tiers**
 
 Heavy-duty military and industrial Full Body Conversion chassis with reinforced DR 40 plating.
 
-**Mechanics:** Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 40. Costs 10 CP, 250,000 Cr.
+**Mechanics:** Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 40. Costs 10 CP, 212,992 Cr.

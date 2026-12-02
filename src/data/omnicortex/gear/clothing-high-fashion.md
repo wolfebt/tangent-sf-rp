@@ -38,6 +38,8 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 15
 design_dc: 15
+craft_cr: 15
+design_cr: 15
 ---
 Designer social attire woven from luminescent and tailored prestige fabrics.
 

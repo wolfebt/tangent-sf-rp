@@ -32,6 +32,8 @@ sockets:
   allocated: []
 modifiers: []
 modifications: []
+craft_cr: 5
+design_cr: 5
 ---
 Compact optical camera, directional microphone, and laser rangefinder array.
 

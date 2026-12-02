@@ -44,7 +44,9 @@ special: Thrown (10ft)
 description: Heavy-headed one-handed hammer designed to dent armor and crush bone.
 mechanic: >-
   Damage: 2d4 (Kinetic) | Range: - / 10ft | Ammo: - | Special: Thrown (10ft) |
-  Craft DC: 5 (40 Cr)
+  Craft CR: 5 (40 Cr)
+craft_cr: 5
+design_cr: 5
 ---
 Heavy-headed one-handed hammer designed to dent armor and crush bone.
 

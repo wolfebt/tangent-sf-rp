@@ -38,6 +38,8 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 0
 design_dc: 0
+craft_cr: 0
+design_cr: 0
 ---
 Nutrient-dense synthetic ration blocks sustaining an operator for 1 day.
 

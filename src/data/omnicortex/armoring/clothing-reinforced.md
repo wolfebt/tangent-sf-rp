@@ -2,12 +2,12 @@
 id: clothing-reinforced
 name: Clothing (Reinforced)
 category: Lightweight
-dr: 2
-durability: 10
+dr: 5
+durability: 7
 description: >-
   Everyday street or frontier garments lined with tear-resistant ballistic
   weave.
-sp: 10
+sp: 7
 coverage: Partial
 costs:
   cp: 0
@@ -48,8 +48,10 @@ craft_dc: 10
 design_dc: 10
 cost: 160
 component_slots: 2
-mechanic: 'DR 2, SP 10. Penalty: None. Locations: Torso, Arms, Legs. Base Sockets: 2.'
+mechanic: 'DR 5, SP 7. Penalty: None. Locations: Torso, Arms, Legs. Base Sockets: 2.'
+craft_cr: 10
+design_cr: 10
 ---
 Everyday street or frontier garments lined with tear-resistant ballistic weave.
 
-**Mechanics:** DR 2, SP 10. Penalty: None. Locations: Torso, Arms, Legs. Base Sockets: 2.
+**Mechanics:** DR 5, SP 7. Penalty: None. Locations: Torso, Arms, Legs. Base Sockets: 2.

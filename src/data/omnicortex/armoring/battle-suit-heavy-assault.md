@@ -8,8 +8,8 @@ armor_type: Heavy Armor
 tech_level: 4
 meta_level: 0
 dr: 25
-sp: 50
-durability: 50
+sp: 80
+durability: 80
 mobility_penalty: -2
 body_locations:
   - loc-head
@@ -48,11 +48,13 @@ description: >-
   Heavy assault battle armor built for breach teams and high-intensity siege
   warfare.
 mechanic: >-
-  DR 25, SP 50. Penalty: -2 Agility, -10ft Speed. Locations: Head, Torso, Arms,
+  DR 25, SP 80. Penalty: -2 Agility, -10ft Speed. Locations: Head, Torso, Arms,
   Legs. Base Sockets: 10.
 keywords: 'battle suit (heavy assault), armor, defense, dr-25, heavyweight, tl-4'
 negative_keywords: 'unarmored, fragile, naked'
+craft_cr: 25
+design_cr: 25
 ---
 Heavy assault battle armor built for breach teams and high-intensity siege warfare.
 
-**Mechanics:** DR 25, SP 50. Penalty: -2 Agility, -10ft Speed. Locations: Head, Torso, Arms, Legs. Base Sockets: 10.
+**Mechanics:** DR 25, SP 80. Penalty: -2 Agility, -10ft Speed. Locations: Head, Torso, Arms, Legs. Base Sockets: 10.

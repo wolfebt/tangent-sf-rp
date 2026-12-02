@@ -32,6 +32,8 @@ sockets:
   allocated: []
 modifiers: []
 modifications: []
+craft_cr: 10
+design_cr: 10
 ---
 Portable high-gain folding dish and orbital relay transceiver.
 

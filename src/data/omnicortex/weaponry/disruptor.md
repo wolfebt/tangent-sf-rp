@@ -12,7 +12,7 @@ wielding: Two-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 23525
+  credits: 23552
   nodes: 0
   sockets: 0
   strain: 0
@@ -40,11 +40,13 @@ ammunition: '40'
 rate_of_fire: Single
 craft_dc: 28
 design_dc: 28
-cost: 23525
+cost: 23552
 special: 'Penetrating 20, TL4'
 mechanic: >-
   Damage: 6d6+12 Force (Force) | Range: 200ft | Ammo: 40 | Special: Penetrating
-  20, TL4 | Craft DC: 28 (23,525 Cr)
+  20, TL4 | Craft CR: 28 (23,552 Cr)
+craft_cr: 28
+design_cr: 28
 ---
 Heavy harmonic disruptor cannon with Penetrating 20 phase-force output.
 

@@ -44,7 +44,9 @@ cost: 640
 special: 'Lethal/Non-Lethal, Stun'
 mechanic: >-
   Damage: 1d8 Sonic (Sonic) | Range: 25ft | Ammo: 30 | Special:
-  Lethal/Non-Lethal, Stun | Craft DC: 15 (640 Cr)
+  Lethal/Non-Lethal, Stun | Craft CR: 15 (640 Cr)
+craft_cr: 15
+design_cr: 15
 ---
 Acoustic wave pistol with selectable lethal/non-lethal harmonic stun output.
 

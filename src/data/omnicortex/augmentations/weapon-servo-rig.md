@@ -27,16 +27,18 @@ description: >-
   two-handed heavy weapons.
 mechanic: >-
   Provides 10 internal Nodes and stabilizes 2H Heavy Weapons (0 CP). Requires
-  Interface Port. Craft DC 15 (640 Cr).
+  Interface Port. Craft CR 15 (640 Cr).
 keywords: 'weapon servo rig (wearable), augmentation, pseudo-cybernetic, tl-3'
 negative_keywords: 'unaugmented, pure-organic'
 body_location_detail: Torso (Side)
 body_location: loc-torso
 augmentation_type_detail: Pseudo-Cybernetic
 augmentation_type: aug_type-wearable
+craft_cr: 15
+design_cr: 15
 ---
 Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**
 
 Articulated side/back servo-arm harness designed to stabilize and support two-handed heavy weapons.
 
-**Mechanics:** Provides 10 internal Nodes and stabilizes 2H Heavy Weapons (0 CP). Requires Interface Port. Craft DC 15 (640 Cr).
+**Mechanics:** Provides 10 internal Nodes and stabilizes 2H Heavy Weapons (0 CP). Requires Interface Port. Craft CR 15 (640 Cr).

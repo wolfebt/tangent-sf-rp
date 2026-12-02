@@ -10,7 +10,7 @@ wielding: Two-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 160
+  credits: 40
   nodes: 0
   sockets: 0
   strain: 0
@@ -37,14 +37,16 @@ size: Medium
 ammo: '1'
 ammunition: '1'
 rate_of_fire: Single
-craft_dc: 10
-design_dc: 10
-cost: 160
+craft_dc: 5
+design_dc: 5
+cost: 40
 special: Silent
 description: Traditional stave bow firing fletched arrows silently.
 mechanic: >-
-  Damage: 1d8 (Kinetic) | Range: 50ft | Ammo: 1 | Special: Silent | Craft DC: 10
-  (160 Cr)
+  Damage: 1d8 (Kinetic) | Range: 50ft | Ammo: 1 | Special: Silent | Craft CR: 5
+  (40 Cr)
+craft_cr: 5
+design_cr: 5
 ---
 Traditional stave bow firing fletched arrows silently.
 

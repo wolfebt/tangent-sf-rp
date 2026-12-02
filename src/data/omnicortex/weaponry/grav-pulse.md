@@ -46,7 +46,9 @@ cost: 40960
 special: '5ft Blast, Impact, TL5'
 mechanic: >-
   Damage: 6d10 (Force) | Range: 100ft | Ammo: 20 | Special: 5ft Blast, Impact,
-  TL5 | Craft DC: 30 (40,960 Cr)
+  TL5 | Craft CR: 30 (40,960 Cr)
+craft_cr: 30
+design_cr: 30
 ---
 Heavy gravitic siege projector creating localized 5ft-blast gravity-shear explosions.
 

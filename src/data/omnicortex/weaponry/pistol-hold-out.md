@@ -44,7 +44,9 @@ cost: 160
 special: Pocket Sized
 mechanic: >-
   Damage: 1d8 (Kinetic) | Range: 20ft | Ammo: 2 | Special: Pocket Sized | Craft
-  DC: 10 (160 Cr)
+  CR: 10 (160 Cr)
+craft_cr: 10
+design_cr: 10
 ---
 Palm-sized derringer or backup pistol built for deep concealment.
 

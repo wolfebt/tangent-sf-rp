@@ -46,7 +46,9 @@ description: >-
   armor.
 mechanic: >-
   Damage: 5d8 (Kinetic) | Range: 200ft | Ammo: 10 | Special: Anti-Materiel |
-  Craft DC: 20 (2,560 Cr)
+  Craft CR: 20 (2,560 Cr)
+craft_cr: 20
+design_cr: 20
 ---
 Heavy anti-materiel sniper rifle capable of punching through light vehicle armor.
 

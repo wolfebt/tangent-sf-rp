@@ -36,6 +36,8 @@ body_location_detail: Arms (Both)
 body_location: loc-left-arm
 augmentation_type_detail: Meta-Augmentation (Runification)
 augmentation_type: aug_type-metaphysical
+craft_cr: 20
+design_cr: 20
 ---
 Category: **Metaphysical: Imbued Tattoos & Somatic Modifications**
 

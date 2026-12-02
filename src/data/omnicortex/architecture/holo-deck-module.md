@@ -8,7 +8,7 @@ height_class: Single
 stories: 1
 frame: Standard
 environment: Standard
-cost: 10000
+cost: 10240
 sp: 150
 dr: 10
 modules: 1
@@ -25,7 +25,7 @@ mechanic: >-
 costs:
   cp: 0
   bp: 0
-  credits: 10000
+  credits: 10240
   nodes: 0
   sockets: 0
   strain: 0
@@ -49,6 +49,8 @@ keywords: >-
   holo-deck simulation module, architecture, structure, standard, tl-4,
   volumetric
 negative_keywords: 'mobile-infantry, personal-weapon, portable-trinket'
+craft_cr: 25
+design_cr: 25
 ---
 Volumetric hard-light and sensory simulation chamber for training and recreation.
 

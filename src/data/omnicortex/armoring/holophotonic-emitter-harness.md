@@ -53,6 +53,8 @@ collection: armoring
 armor_class: Device
 armor_type: Light Armor (Projected)
 mobility_penalty: 0
+craft_cr: 30
+design_cr: 30
 ---
 A lightweight harness that projects a suit of "Hard Light" armor only when combat begins. When inactive, the wearer appears unarmored.
 

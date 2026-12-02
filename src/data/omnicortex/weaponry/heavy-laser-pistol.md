@@ -16,11 +16,11 @@ tech_level: 3
 meta_level: 0
 craft_dc: 18
 design_dc: 18
-cost: 1470
+cost: 1472
 costs:
   cp: 0
   bp: 0
-  credits: 1470
+  credits: 1472
   nodes: 0
   sockets: 0
   strain: 0
@@ -42,9 +42,11 @@ special: 'Penetrating 5, TL3'
 description: Overcharged heavy laser sidearm capable of burning through tactical vests.
 mechanic: >-
   Damage: 2d6 (Thermal (Pyro/Cryo)) | Range: 75ft | Ammo: 25 | Special:
-  Penetrating 5, TL3 | Craft DC: 18 (1,470 Cr)
+  Penetrating 5, TL3 | Craft CR: 18 (1,472 Cr)
 keywords: 'heavy laser (pistol), weapon, energy pistol, thermal (pyro/cryo), tl-3'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 18
+design_cr: 18
 ---
 Overcharged heavy laser sidearm capable of burning through tactical vests.
 

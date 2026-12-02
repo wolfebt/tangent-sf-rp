@@ -23,6 +23,14 @@ import { DEFAULT_SPECIES_DISADVANTAGES } from '../src/data/speciesDisadvantagesD
 import { DEFAULT_INVOCATIONS } from '../src/data/invocationsData.js';
 import { DEFAULT_SPECIES_SIZES } from '../src/data/speciesSizeData.js';
 import { ALL_SPECIES_TRAITS, ALL_PILLAR_TRAITS } from '../src/data/speciesTraitsData.js';
+import { DEFAULT_WEAPONRY } from '../src/data/weaponryData.js';
+import { DEFAULT_ARMORING } from '../src/data/armoringData.js';
+import { DEFAULT_GEAR } from '../src/data/gearData.js';
+import { DEFAULT_AUGMENTATIONS } from '../src/data/augmentationsData.js';
+import { DEFAULT_OTHER_PROPERTY } from '../src/data/otherPropertyData.js';
+import { DEFAULT_MECHA } from '../src/data/mechaData.js';
+import { DEFAULT_ARCHITECTURE } from '../src/data/architectureData.js';
+import { extractAllCanonicalMechaFromDocs } from './lib/parseMechaV6Doc.mjs';
 import { LINEAGE_HUB_V6_MECHANICS, SPECIES_V6_MECHANICS } from './data/canonicalSpeciesV6Mechanics.mjs';
 import {
   extractCanonicalArchetypesFromDivision,
@@ -933,6 +941,33 @@ export function extractPlaneBEntities(docEntries = []) {
     /form|package|name/i
   );
 
+  const normalizePropertyDataset = (items = [], datasetKey) =>
+    (items || []).map((item) =>
+      attachDualKeyAliases(
+        {
+          ...item,
+          visibility: item?.visibility || 'public',
+        },
+        datasetKey
+      )
+    );
+
+  const hasAllMechaDocs =
+    byPath.has('operator/economatrix/2.00.Mecha') &&
+    byPath.has('operator/economatrix/2.00.Mecha.MilitaryAndAerospace') &&
+    byPath.has('operator/economatrix/2.00.Mecha.NauticalAndWalkers');
+
+  const mecha = hasAllMechaDocs
+    ? extractAllCanonicalMechaFromDocs(docEntries, DEFAULT_MECHA)
+    : normalizePropertyDataset(DEFAULT_MECHA, 'mecha');
+
+  const weaponry = normalizePropertyDataset(DEFAULT_WEAPONRY, 'weaponry');
+  const armoring = normalizePropertyDataset(DEFAULT_ARMORING, 'armoring');
+  const gear = normalizePropertyDataset(DEFAULT_GEAR, 'gear');
+  const augmentations = normalizePropertyDataset(DEFAULT_AUGMENTATIONS, 'augmentations');
+  const other = normalizePropertyDataset(DEFAULT_OTHER_PROPERTY, 'other');
+  const architecture = normalizePropertyDataset(DEFAULT_ARCHITECTURE, 'architecture');
+
   const datasets = {
     species,
     species_lineage: speciesLineage,
@@ -947,6 +982,13 @@ export function extractPlaneBEntities(docEntries = []) {
     philosophy,
     world,
     mechanics,
+    ...(weaponry.length ? { weaponry } : {}),
+    ...(armoring.length ? { armoring } : {}),
+    ...(gear.length ? { gear } : {}),
+    ...(augmentations.length ? { augmentations } : {}),
+    ...(other.length ? { other } : {}),
+    ...(mecha.length ? { mecha } : {}),
+    ...(architecture.length ? { architecture } : {}),
     ...(trait.length ? { trait } : {}),
     ...(traits.length ? { traits } : {}),
     ...(speciesSize.length ? { species_size: speciesSize } : {}),

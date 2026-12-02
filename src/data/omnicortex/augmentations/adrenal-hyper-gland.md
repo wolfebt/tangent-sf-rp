@@ -34,6 +34,8 @@ body_location_detail: Torso (Kidneys)
 body_location: loc-torso
 augmentation_type_detail: Bioware (Graft)
 augmentation_type: aug_type-bioware
+craft_cr: 20
+design_cr: 20
 ---
 Category: **Biological: Cognitive & Neural**
 

@@ -10,7 +10,7 @@ wielding: One-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 160
+  credits: 40
   nodes: 0
   sockets: 0
   strain: 0
@@ -37,16 +37,18 @@ size: Medium
 ammo: '-'
 ammunition: '-'
 rate_of_fire: Single
-craft_dc: 10
-design_dc: 10
-cost: 160
+craft_dc: 5
+design_dc: 5
+cost: 40
 special: Blunt
 description: >-
   Flanged or spiked bludgeon engineered to transfer shockwaves through rigid
   armor.
 mechanic: >-
-  Damage: 2d4 (Kinetic) | Range: - | Ammo: - | Special: Blunt | Craft DC: 10
-  (160 Cr)
+  Damage: 2d4 (Kinetic) | Range: - | Ammo: - | Special: Blunt | Craft CR: 5 (40
+  Cr)
+craft_cr: 5
+design_cr: 5
 ---
 Flanged or spiked bludgeon engineered to transfer shockwaves through rigid armor.
 

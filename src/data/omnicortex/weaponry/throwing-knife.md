@@ -44,7 +44,9 @@ cost: 40
 special: '(Piercing), Conceal, Thrown'
 mechanic: >-
   Damage: 2d4 (Kinetic) | Range: 20ft | Ammo: 1 | Special: (Piercing), Conceal,
-  Thrown | Craft DC: 5 (40 Cr)
+  Thrown | Craft CR: 5 (40 Cr)
+craft_cr: 5
+design_cr: 5
 ---
 Aerodynamically balanced blade weighted for silent ranged throws.
 

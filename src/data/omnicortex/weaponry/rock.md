@@ -44,7 +44,9 @@ special: 'Improvised / Primitive, Thrown (20ft)'
 description: Heavy stone usable as a primitive bludgeon or thrown projectile.
 mechanic: >-
   Damage: 1d4 (Kinetic) | Range: - / 20ft | Ammo: - | Special: Improvised /
-  Primitive, Thrown (20ft) | Craft DC: 0 (10 Cr)
+  Primitive, Thrown (20ft) | Craft CR: 0 (10 Cr)
+craft_cr: 0
+design_cr: 0
 ---
 Heavy stone usable as a primitive bludgeon or thrown projectile.
 

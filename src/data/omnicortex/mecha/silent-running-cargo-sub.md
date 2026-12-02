@@ -1,49 +1,83 @@
 ---
 id: silent-running-cargo-sub
-name: Silent Running Cargo Submarine
 category: mecha
-classification: Watercraft
+name: Silent Running Cargo Submarine
+ssot_name: Silent Running Cargo Sub
+aliases:
+  - Silent Running Cargo Sub
+classification: Nautical Watercraft
+domain: Aquatic / Submersible
 frame: Submersible Freighter
-propulsion: Magneto-Hydrodynamic (Caterpillar)
 size: Colossal
-crew: '10'
-tech_level: 4
-meta_level: 0
-craft_dc: 30
-design_dc: 30
-cost: 40960
-sp: 600
+size_variants:
+  - Colossal
+scale_multiplier: 20
+sp: 1000
+durability: 1000
 dr: 30
-durability: 600
+mounts: 100
+internal_mounts: 100
+garaging_mounts: 20
+propulsion: Standard
+crew: '1'
+role: Covert Blockade / Logistics
+tech_level: 3
+meta_level: 0
+craft_cr: 45
+craft_dc: 45
+design_cr: 45
+design_dc: 45
+cost: 2621440
 costs:
   cp: 0
   bp: 0
-  credits: 40960
+  credits: 2621440
   nodes: 0
   sockets: 0
   strain: 0
   focus: 0
   ap: 0
+modifiers: []
+modifications: []
+critical_details:
+  score: ''
+  effect: []
+  success_effect: []
+  failure_effect: []
 sockets:
   max: 4
   used: 0
   tier: Socket
   allocated: []
-modifiers: []
-modifications: []
-description: >-
-  A massive underwater cargo freighter utilizing a voiceless magnetohydrodynamic
-  drive to transport high-value contraband or supplies beneath naval blockades.
-mechanic: >-
-  Ultra-quiet MHD cargo submarine (+6 Stealth vs sonar) with large pressurized
-  hold. | SP: 600, DR: 30 | Craft DC: 30 (40,960 Cr)
 keywords: >-
   silent running cargo submarine, mecha, vehicle, watercraft, submersible
   freighter, tl-4
 negative_keywords: 'infantry-only, unmounted'
+description: >-
+  A massive underwater merchant freighter (Colossal 1,000 SP, 20 Mounts / 2.0
+  Modules pen; WS 45 / CR 45 \= 2,621,440 Cr, matching the 200-ton commercial
+  trade benchmark) propelled by a bladeless magnetohydrodynamic (MHD) silent
+  channel drive (+4 Acoustic Stealth with zero cavitating propeller screws).
+  Gliding beneath surface blockades and orbital optical sweeps in near-total
+  silence, it transports high-value cargo, bullion, and prototypes without risk
+  of surface piracy.
+mechanic: >-
+  Bladeless magnetohydrodynamic (MHD) silent channel drive (+4 Acoustic
+  Stealth). | Size: Colossal (x20, 1000 SP, 100 Internal Mounts, 20 Garaging
+  Mounts) | DR: 30 | Propulsion: Standard | Crew: 1 | Craft CR: 45 (2,621,440
+  Cr)
+canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-A massive underwater cargo freighter utilizing a voiceless magnetohydrodynamic drive to transport high-value contraband or supplies beneath naval blockades.
+A massive underwater merchant freighter (Colossal 1,000 SP, 20 Mounts / 2.0 Modules pen; WS 45 / CR 45 \= 2,621,440 Cr, matching the 200-ton commercial trade benchmark) propelled by a bladeless magnetohydrodynamic (MHD) silent channel drive (+4 Acoustic Stealth with zero cavitating propeller screws). Gliding beneath surface blockades and orbital optical sweeps in near-total silence, it transports high-value cargo, bullion, and prototypes without risk of surface piracy.
 
-**Class:** Watercraft (Submersible Freighter)
-**Propulsion:** Magneto-Hydrodynamic (Caterpillar) | **Crew:** 10
-**Mechanics:** Ultra-quiet MHD cargo submarine (+6 Stealth vs sonar) with large pressurized hold. | SP: 600, DR: 30 | Craft DC: 30 (40,960 Cr)
+
+
+**Classification:** Nautical Watercraft (Silent Running Cargo Sub)
+
+**Size & Rule-12 Hull:** Colossal (x20) | **SP:** 1000 (Pre-Calculated) | **DR:** 30 | **Internal Mounts:** 100 | **Hangar Footprint:** 20 Mounts
+
+**Propulsion:** Standard | **Crew:** 1 | **Role:** Covert Blockade / Logistics
+
+**Key Features:** Bladeless magnetohydrodynamic (MHD) silent channel drive (+4 Acoustic Stealth).
+
+**Valuation:** Craft CR 45 / Auto-Buy WS 45 (2,621,440 Cr)

@@ -2,12 +2,12 @@
 id: exoskeleton-battlesuit
 name: Exoskeleton Battlesuit
 category: Heavyweight
-dr: 25
-durability: 50
+dr: 40
+durability: 100
 description: >-
   Servo-assisted powered battlesuit that negates armor weight and augments
   physical strength.
-sp: 50
+sp: 100
 coverage: Bulwark
 costs:
   cp: 0
@@ -50,9 +50,11 @@ design_dc: 30
 cost: 40960
 component_slots: 10
 mechanic: >-
-  DR 25, SP 50. Penalty: None (Powered), +2 Strength. Locations: Head, Torso,
+  DR 40, SP 100. Penalty: None (Powered), +2 Strength. Locations: Head, Torso,
   Arms, Legs. Base Sockets: 10.
+craft_cr: 30
+design_cr: 30
 ---
 Servo-assisted powered battlesuit that negates armor weight and augments physical strength.
 
-**Mechanics:** DR 25, SP 50. Penalty: None (Powered), +2 Strength. Locations: Head, Torso, Arms, Legs. Base Sockets: 10.
+**Mechanics:** DR 40, SP 100. Penalty: None (Powered), +2 Strength. Locations: Head, Torso, Arms, Legs. Base Sockets: 10.

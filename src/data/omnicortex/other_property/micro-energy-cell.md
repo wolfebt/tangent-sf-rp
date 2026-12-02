@@ -36,6 +36,8 @@ costs:
   strain: 0
   focus: 0
   ap: 0
+craft_cr: 0
+design_cr: 0
 ---
 # Micro-Cell (Holdout & Attachment Battery)
 

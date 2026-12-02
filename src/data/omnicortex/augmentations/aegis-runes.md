@@ -37,6 +37,8 @@ body_location_detail: Torso / Full Body
 body_location: loc-systemic
 augmentation_type_detail: Meta-Augmentation (Imbued Tattoo)
 augmentation_type: aug_type-metaphysical
+craft_cr: 15
+design_cr: 15
 ---
 Category: **Metaphysical: Imbued Tattoos & Somatic Modifications**
 

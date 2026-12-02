@@ -40,8 +40,10 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Esoteric
 augmentation_type: aug_type-metaphysical
+craft_cr: 40
+design_cr: 40
 ---
-Category: **9\. TL5 Advanced Augmentations**
+Category: **9. TL5 Advanced Augmentations**
 
 **Effect:** Resurrects from single cell in 1d4 days.
 **CP:** 5

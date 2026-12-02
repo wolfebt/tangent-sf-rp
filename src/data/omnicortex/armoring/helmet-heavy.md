@@ -3,16 +3,16 @@ id: helmet-heavy
 name: Helmet (Heavy)
 category: Mediumweight
 dr: 15
-durability: 15
+durability: 10
 description: >-
   Fully enclosed heavy tactical helmet with reinforced faceplate and ballistic
   visor.
-sp: 15
+sp: 10
 coverage: Partial
 costs:
   cp: 0
   bp: 0
-  credits: 279
+  credits: 280
   nodes: 0
   sockets: 0
   strain: 0
@@ -42,10 +42,12 @@ body_locations:
   - loc-head
 craft_dc: 12
 design_dc: 12
-cost: 279
+cost: 280
 component_slots: 2
-mechanic: 'DR 15, SP 15. Penalty: -1 Perception. Locations: Head. Base Sockets: 2.'
+mechanic: 'DR 15, SP 10. Penalty: -1 Perception. Locations: Head. Base Sockets: 2.'
+craft_cr: 12
+design_cr: 12
 ---
 Fully enclosed heavy tactical helmet with reinforced faceplate and ballistic visor.
 
-**Mechanics:** DR 15, SP 15. Penalty: -1 Perception. Locations: Head. Base Sockets: 2.
+**Mechanics:** DR 15, SP 10. Penalty: -1 Perception. Locations: Head. Base Sockets: 2.

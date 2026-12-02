@@ -2,25 +2,36 @@
 id: subcompact-commuter
 category: mecha
 name: Subcompact Electric Commuter
+ssot_name: Subcompact Commuter
+aliases:
+  - Subcompact Commuter
+classification: Personal Mobility
 domain: Ground
-size: Medium
 frame: Urban Transit
-cost: 279
-craft_dc: 12
-sp: 40
+size: Medium
+size_variants:
+  - Medium
+scale_multiplier: 1
+sp: 50
+durability: 50
 dr: 8
-mounts: 2
+mounts: 5
+internal_mounts: 5
+garaging_mounts: 1
 propulsion: Micro-Motor (Electric)
-description: >-
-  The ubiquitous pod car of the future city, manufactured from printable
-  composites with automated grid-link driving and swiveling seats.
-mechanic: >-
-  Enclosed electric commuter pod with automated grid-link autopilot and basic
-  crash protection. | SP: 40, DR: 8 | Craft DC: 12 (279 Cr)
+crew: '1'
+role: Urban Transit
+tech_level: 2
+meta_level: 0
+craft_cr: 10
+craft_dc: 10
+design_cr: 10
+design_dc: 10
+cost: 160
 costs:
   cp: 0
   bp: 0
-  credits: 279
+  credits: 160
   nodes: 0
   sockets: 0
   strain: 0
@@ -38,19 +49,32 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
-tech_level: 2
 keywords: >-
   subcompact electric commuter, mecha, vehicle, personal mobility, urban
   transit, tl-2
 negative_keywords: 'infantry-only, unmounted'
-meta_level: 0
-design_dc: 12
-classification: Personal Mobility
-crew: 1+1
-durability: 40
+description: >-
+  The ubiquitous "pod" car of the high-density future city. These vehicles are
+  often identical, manufactured in mass runs from inexpensive
+  additive-fabricated composites. They feature fully automated municipal
+  grid-link driving (Piloting with Intellect Transposed Base when overriding
+  grid routing), swiveling cabin seats for social interaction during commutes,
+  and barely enough sacrificial crumple-zone protection to survive a low-speed
+  urban impact.
+mechanic: >-
+  Role: Urban Transit | Size: Medium (x1, 50 SP, 5 Internal Mounts, 1 Garaging
+  Mounts) | DR: 8 | Propulsion: Micro-Motor (Electric) | Crew: 1 | Craft CR: 10
+  (160 Cr)
+canonical_path: operator/economatrix/2.00.Mecha
 ---
-The ubiquitous pod car of the future city, manufactured from printable composites with automated grid-link driving and swiveling seats.
+The ubiquitous "pod" car of the high-density future city. These vehicles are often identical, manufactured in mass runs from inexpensive additive-fabricated composites. They feature fully automated municipal grid-link driving (Piloting with Intellect Transposed Base when overriding grid routing), swiveling cabin seats for social interaction during commutes, and barely enough sacrificial crumple-zone protection to survive a low-speed urban impact.
 
-**Class:** Personal Mobility (Urban Transit)
-**Propulsion:** Micro-Motor (Electric) | **Crew:** 1+1
-**Mechanics:** Enclosed electric commuter pod with automated grid-link autopilot and basic crash protection. | SP: 40, DR: 8 | Craft DC: 12 (279 Cr)
+
+
+**Classification:** Personal Mobility (Subcompact Commuter)
+
+**Size & Rule-12 Hull:** Medium (x1) | **SP:** 50 (Pre-Calculated) | **DR:** 8 | **Internal Mounts:** 5 | **Hangar Footprint:** 1 Mount
+
+**Propulsion:** Micro-Motor (Electric) | **Crew:** 1 | **Role:** Urban Transit
+
+**Valuation:** Craft CR 10 / Auto-Buy WS 10 (160 Cr)

@@ -36,6 +36,8 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 10
 design_dc: 10
+craft_cr: 10
+design_cr: 10
 ---
 Electromagnetic clamp boots securing feet to ferrous hull surfaces.
 

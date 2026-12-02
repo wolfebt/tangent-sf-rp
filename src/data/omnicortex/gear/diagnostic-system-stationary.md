@@ -32,6 +32,8 @@ sockets:
   allocated: []
 modifiers: []
 modifications: []
+craft_cr: 20
+design_cr: 20
 ---
 Stationary workshop diagnostic computer and deep-scan molecular analyzer.
 

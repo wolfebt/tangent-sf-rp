@@ -2,16 +2,16 @@
 id: restraints-zip
 category: gear
 name: Zip Restraints (Pack of 10)
-cost: 5
+cost: 18
 craft_dc: 2
 size: Diminutive
 weight: 0.1
 description: High-tensile nylon locking ties for securing prisoners.
-mechanic: Single use. Requires Strength DC 20 to break.
+mechanic: Single use. Requires Strength CR 20 to break.
 costs:
   cp: 0
   bp: 0
-  credits: 5
+  credits: 18
   nodes: 0
   sockets: 0
   strain: 0
@@ -38,7 +38,9 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 2
 design_dc: 2
+craft_cr: 2
+design_cr: 2
 ---
 High-tensile nylon locking ties for securing prisoners.
 
-**Mechanics:** Single use. Requires Strength DC 20 to break.
+**Mechanics:** Single use. Requires Strength CR 20 to break.

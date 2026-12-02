@@ -30,6 +30,8 @@ sockets:
   allocated: []
 modifiers: []
 modifications: []
+craft_cr: 5
+design_cr: 5
 ---
 High-tensile synthetic rope, harness, carabiners, and powered pitons.
 

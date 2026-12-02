@@ -8,7 +8,7 @@ description: >-
   Load-bearing tactical webbing and modular belt harness providing attachment
   points and quick-draw pouches.
 size: Small
-workspace_scale: Bench
+workspace_scale: None
 costs:
   cp: 0
   bp: 0

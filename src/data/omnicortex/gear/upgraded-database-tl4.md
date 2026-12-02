@@ -34,6 +34,8 @@ sockets:
   allocated: []
 modifiers: []
 modifications: []
+craft_cr: 20
+design_cr: 20
 ---
 High-density quantum-indexed reference archive with heuristic cross-referencing.
 

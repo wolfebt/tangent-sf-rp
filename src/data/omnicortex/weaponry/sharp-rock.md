@@ -44,7 +44,9 @@ special: 'Improvised / Primitive, Thrown (20ft)'
 description: Fractured flint or stone shard used as a primitive cutting or thrown weapon.
 mechanic: >-
   Damage: 1d4 (Kinetic) | Range: - / 20ft | Ammo: - | Special: Improvised /
-  Primitive, Thrown (20ft) | Craft DC: 0 (10 Cr)
+  Primitive, Thrown (20ft) | Craft CR: 0 (10 Cr)
+craft_cr: 0
+design_cr: 0
 ---
 Fractured flint or stone shard used as a primitive cutting or thrown weapon.
 

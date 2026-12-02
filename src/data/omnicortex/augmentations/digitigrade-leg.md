@@ -40,8 +40,10 @@ body_location_detail: Legs / Feet
 body_location: loc-left-leg
 augmentation_type_detail: Cybernetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 20
+design_cr: 20
 ---
-Category: **4.4 Exotic Limbs (TL 4\)**
+Category: **4.4 Exotic Limbs (TL 4)**
 
 **Modifier:** As Synth Leg, +25% Cost.
 **Nodes:** 15

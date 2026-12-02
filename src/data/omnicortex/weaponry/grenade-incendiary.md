@@ -42,9 +42,11 @@ special: '20ft Blast, Burn'
 description: Thermite-gel incendiary grenade that ignites targets within a 20ft blast.
 mechanic: >-
   Damage: 2d6 Pyro (Thermal (Pyro/Cryo)) | Range: 20ft (Thrown) / 100ft
-  (Launched) | Ammo: 1 | Special: 20ft Blast, Burn | Craft DC: 10 (160 Cr)
+  (Launched) | Ammo: 1 | Special: 20ft Blast, Burn | Craft CR: 10 (160 Cr)
 keywords: 'grenade, incendiary, weapon, thermal (pyro/cryo), tl-2'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 10
+design_cr: 10
 ---
 Thermite-gel incendiary grenade that ignites targets within a 20ft blast.
 

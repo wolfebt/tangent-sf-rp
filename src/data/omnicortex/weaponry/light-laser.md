@@ -44,7 +44,9 @@ cost: 10240
 special: 'Penetrating 10, TL3'
 mechanic: >-
   Damage: 2d8 (Thermal (Pyro/Cryo)) | Range: 750ft | Ammo: 100 | Special:
-  Penetrating 10, TL3 | Craft DC: 25 (10,240 Cr)
+  Penetrating 10, TL3 | Craft CR: 25 (10,240 Cr)
+craft_cr: 25
+design_cr: 25
 ---
 Squad support pulse-laser cannon with 750ft range and Penetrating 10.
 

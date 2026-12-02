@@ -40,8 +40,10 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Esoteric
 augmentation_type: aug_type-metaphysical
+craft_cr: 25
+design_cr: 25
 ---
-Category: **9\. TL5 Advanced Augmentations**
+Category: **9. TL5 Advanced Augmentations**
 
 **Effect:** Socket for 4 Feature Circuits.
 **CP:** 4

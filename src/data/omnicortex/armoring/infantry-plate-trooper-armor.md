@@ -2,7 +2,7 @@
 id: infantry-plate-trooper-armor
 category: Heavyweight
 name: Infantry Plate (Trooper Armor)
-cost: 1470
+cost: 1472
 craft_dc: 18
 design_dc: 18
 dr: 15
@@ -29,7 +29,7 @@ mechanic: 'Environmental Seal (6 hours air). DR 15, SP 40. No mobility penalties
 costs:
   cp: 0
   bp: 0
-  credits: 1470
+  credits: 1472
   nodes: 0
   sockets: 0
   strain: 0
@@ -50,6 +50,8 @@ collection: armoring
 armor_class: Heavyweight
 armor_type: Heavyweight
 mobility_penalty: 0
+craft_cr: 18
+design_cr: 18
 ---
 Rigid composite plating covering the entire body, mounted on a sealed bodysuit. Standard military armor for Coalition and Dynasty forces.
 

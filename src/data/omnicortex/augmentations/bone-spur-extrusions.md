@@ -36,6 +36,8 @@ body_location_detail: Arm (Forearm)
 body_location: loc-left-arm
 augmentation_type_detail: Bioware (Genetic/Graft)
 augmentation_type: aug_type-bioware
+craft_cr: 15
+design_cr: 15
 ---
 Category: **Biological: Bio-Weapons & Offense**
 

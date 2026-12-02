@@ -44,7 +44,9 @@ cost: 40
 special: '(Blunt), Returning option'
 mechanic: >-
   Damage: 2d4 (Kinetic) | Range: 30ft | Ammo: 1 | Special: (Blunt), Returning
-  option | Craft DC: 5 (40 Cr)
+  option | Craft CR: 5 (40 Cr)
+craft_cr: 5
+design_cr: 5
 ---
 Curved hardwood hunting stick shaped for stable spinning flight.
 

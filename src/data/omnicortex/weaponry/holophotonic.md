@@ -46,7 +46,9 @@ cost: 40960
 special: 'Ballistic Emulator, TL5'
 mechanic: >-
   Damage: 8d8 (Thermal (Pyro/Cryo)) | Range: 750ft | Ammo: 15 | Special:
-  Ballistic Emulator, TL5 | Craft DC: 30 (40,960 Cr)
+  Ballistic Emulator, TL5 | Craft CR: 30 (40,960 Cr)
+craft_cr: 30
+design_cr: 30
 ---
 Heavy hard-light photonic cannon projecting massive 8d8 solid-light impacts at 750ft.
 

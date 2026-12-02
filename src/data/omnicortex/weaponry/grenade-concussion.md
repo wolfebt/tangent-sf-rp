@@ -42,9 +42,11 @@ special: '20ft Blast, Non-Lethal'
 description: Non-lethal flash-concussion grenade dealing 2d10 Stun across a 20ft blast.
 mechanic: >-
   Damage: Stun (2d10) (Sonic) | Range: 20ft (Thrown) / 100ft (Launched) | Ammo:
-  1 | Special: 20ft Blast, Non-Lethal | Craft DC: 10 (160 Cr)
+  1 | Special: 20ft Blast, Non-Lethal | Craft CR: 10 (160 Cr)
 keywords: 'grenade, concussion, weapon, sonic, tl-2'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 10
+design_cr: 10
 ---
 Non-lethal flash-concussion grenade dealing 2d10 Stun across a 20ft blast.
 

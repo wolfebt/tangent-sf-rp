@@ -2,7 +2,7 @@
 id: armored-pants-partial
 name: Armored Pants (Partial)
 category: Lightweight
-dr: 5
+dr: 10
 durability: 10
 description: >-
   Tactical cargo trousers reinforced with articulated knee and thigh trauma
@@ -12,7 +12,7 @@ coverage: Partial
 costs:
   cp: 0
   bp: 0
-  credits: 279
+  credits: 280
   nodes: 0
   sockets: 0
   strain: 0
@@ -43,10 +43,12 @@ body_locations:
   - loc-right-leg
 craft_dc: 12
 design_dc: 12
-cost: 279
+cost: 280
 component_slots: 3
-mechanic: 'DR 5, SP 10. Penalty: None. Locations: Legs. Base Sockets: 3.'
+mechanic: 'DR 10, SP 10. Penalty: None. Locations: Legs. Base Sockets: 3.'
+craft_cr: 12
+design_cr: 12
 ---
 Tactical cargo trousers reinforced with articulated knee and thigh trauma plates.
 
-**Mechanics:** DR 5, SP 10. Penalty: None. Locations: Legs. Base Sockets: 3.
+**Mechanics:** DR 10, SP 10. Penalty: None. Locations: Legs. Base Sockets: 3.

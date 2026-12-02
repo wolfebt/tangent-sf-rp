@@ -42,6 +42,8 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 25
 design_dc: 25
+craft_cr: 25
+design_cr: 25
 ---
 A canister of "smart sand" or fluid picotech metal capable of taking structural form.
 

@@ -44,7 +44,9 @@ special: Heavy Anti-Armor Cannon
 description: Direct-fire anti-armor siege cannon delivering devastating 7d8 shells.
 mechanic: >-
   Damage: 7d8 (Kinetic) | Range: 500ft | Ammo: 10 | Special: Heavy Anti-Armor
-  Cannon | Craft DC: 25 (10,240 Cr)
+  Cannon | Craft CR: 25 (10,240 Cr)
+craft_cr: 25
+design_cr: 25
 ---
 Direct-fire anti-armor siege cannon delivering devastating 7d8 shells.
 

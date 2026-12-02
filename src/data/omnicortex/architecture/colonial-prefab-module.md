@@ -50,6 +50,8 @@ keywords: >-
   colonial prefab module, architecture, structure, frontier / modular, tl-3,
   standardized
 negative_keywords: 'mobile-infantry, personal-weapon, portable-trinket'
+craft_cr: 20
+design_cr: 20
 ---
 Standardized mass-produced habitat module designed for rapid frontier deployment. Walls are made of multi-layered insulating composites.
 

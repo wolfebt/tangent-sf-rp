@@ -27,16 +27,18 @@ description: >-
   60 internal Nodes.
 mechanic: >-
   Provides Synth Strength and 60 Nodes (6 Head, 30 Torso, 10 each Arm, 12 each
-  Leg). Craft DC 30 (40,960 Cr).
+  Leg). Craft CR 30 (40,960 Cr).
 keywords: 'load-lifter rig (wearable), augmentation, pseudo-cybernetic, tl-3'
 negative_keywords: 'unaugmented, pure-organic'
 body_location_detail: Full Body
 body_location: loc-systemic
 augmentation_type_detail: Pseudo-Cybernetic
 augmentation_type: aug_type-wearable
+craft_cr: 30
+design_cr: 30
 ---
 Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**
 
 Heavy-duty industrial wearable frame providing synthetic lifting strength and 60 internal Nodes.
 
-**Mechanics:** Provides Synth Strength and 60 Nodes (6 Head, 30 Torso, 10 each Arm, 12 each Leg). Craft DC 30 (40,960 Cr).
+**Mechanics:** Provides Synth Strength and 60 Nodes (6 Head, 30 Torso, 10 each Arm, 12 each Leg). Craft CR 30 (40,960 Cr).

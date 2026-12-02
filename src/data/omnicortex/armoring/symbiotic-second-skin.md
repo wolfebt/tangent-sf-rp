@@ -52,6 +52,8 @@ collection: armoring
 armor_class: Lightweight
 armor_type: Light Armor (Biotech)
 mobility_penalty: 0
+craft_cr: 20
+design_cr: 20
 ---
 A semi-translucent, living membrane that bonds to the wearer's epidermis. It regulates temperature, filters toxins, and seals wounds instantly.
 

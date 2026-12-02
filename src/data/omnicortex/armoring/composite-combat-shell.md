@@ -2,7 +2,7 @@
 id: composite-combat-shell
 category: Heavyweight
 name: Composite Combat Shell (Entari/Syndicate)
-cost: 4457
+cost: 4480
 craft_dc: 22
 design_dc: 22
 dr: 20
@@ -32,7 +32,7 @@ mechanic: >-
 costs:
   cp: 0
   bp: 0
-  credits: 4457
+  credits: 4480
   nodes: 0
   sockets: 0
   strain: 0
@@ -52,6 +52,8 @@ negative_keywords: 'unarmored, fragile, naked, high-acrobatics'
 collection: armoring
 armor_class: Heavyweight
 armor_type: Heavy Armor
+craft_cr: 22
+design_cr: 22
 ---
 Advanced molded ceramics that offer superior deflection. Sleek, sealed, and expensive.
 

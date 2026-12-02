@@ -52,6 +52,8 @@ mechanic: >-
   Sockets: 5.
 keywords: 'enviro suit (sealed), armor, defense, dr-5, mediumweight, tl-3'
 negative_keywords: 'unarmored, fragile, naked'
+craft_cr: 15
+design_cr: 15
 ---
 Hermetically sealed hazard and vacuum suit with integrated life support and radiation shielding.
 

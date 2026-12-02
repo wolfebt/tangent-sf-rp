@@ -35,6 +35,8 @@ body_location_detail: Head (Ears)
 body_location: loc-head
 augmentation_type_detail: Meta-Augmentation (Sensory)
 augmentation_type: aug_type-metaphysical
+craft_cr: 15
+design_cr: 15
 ---
 Category: **Metaphysical: Sensory & Perception Implants**
 

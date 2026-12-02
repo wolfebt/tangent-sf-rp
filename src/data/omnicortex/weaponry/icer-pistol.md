@@ -42,9 +42,11 @@ special: 'Freeze, TL3'
 description: Endothermic beam pistol that flash-freezes targets on impact.
 mechanic: >-
   Damage: 1d8 Cryo (Thermal (Pyro/Cryo)) | Range: 25ft | Ammo: 10 | Special:
-  Freeze, TL3 | Craft DC: 15 (640 Cr)
+  Freeze, TL3 | Craft CR: 15 (640 Cr)
 keywords: 'icer (pistol), weapon, energy pistol, thermal (pyro/cryo), tl-3'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 15
+design_cr: 15
 ---
 Endothermic beam pistol that flash-freezes targets on impact.
 

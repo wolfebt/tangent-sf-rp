@@ -37,6 +37,8 @@ body_location_detail: Arms (Forearms)
 body_location: loc-left-arm
 augmentation_type_detail: Meta-Augmentation (Offensive)
 augmentation_type: aug_type-metaphysical
+craft_cr: 25
+design_cr: 25
 ---
 Category: **Metaphysical: Offensive & Weaponized Implants**
 

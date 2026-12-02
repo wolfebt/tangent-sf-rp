@@ -7,7 +7,7 @@ nodes: 1
 cost: 640
 design_dc: 15
 craft_dc: 15
-description: +2 Sight Awareness checks.
+description: +2 Sight Alertness checks.
 stigma: None
 type: aug_type-sensory
 costs:
@@ -40,8 +40,10 @@ body_location_detail: Head (Ocular)
 body_location: loc-head
 augmentation_type_detail: Sensory
 augmentation_type: aug_type-sensory
+craft_cr: 15
+design_cr: 15
 ---
-Category: **6\. Sensory Modifications (TL 3\)**
+Category: **6. Sensory Modifications (TL 3)**
 
-**Effect:** +2 Sight Awareness checks.
+**Effect:** +2 Sight Alertness checks.
 **Nodes:** 1

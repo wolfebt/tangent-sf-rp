@@ -7,9 +7,9 @@ armor_class: Mediumweight
 armor_type: Medium Armor
 tech_level: 3
 meta_level: 0
-dr: 10
-sp: 25
-durability: 25
+dr: 15
+sp: 40
+durability: 40
 mobility_penalty: -1
 body_locations:
   - loc-torso
@@ -47,11 +47,13 @@ description: >-
   Heavy ballistic greatcoat plated with high-density armor inserts across torso,
   arms, and legs.
 mechanic: >-
-  DR 10, SP 25. Penalty: -1 Agility. Locations: Torso, Arms, Legs. Base Sockets:
+  DR 15, SP 40. Penalty: -1 Agility. Locations: Torso, Arms, Legs. Base Sockets:
   5.
 keywords: 'armored long coat (heavy), armor, defense, dr-10, mediumweight, tl-3'
 negative_keywords: 'unarmored, fragile, naked'
+craft_cr: 15
+design_cr: 15
 ---
 Heavy ballistic greatcoat plated with high-density armor inserts across torso, arms, and legs.
 
-**Mechanics:** DR 10, SP 25. Penalty: -1 Agility. Locations: Torso, Arms, Legs. Base Sockets: 5.
+**Mechanics:** DR 15, SP 40. Penalty: -1 Agility. Locations: Torso, Arms, Legs. Base Sockets: 5.

@@ -40,8 +40,10 @@ body_location_detail: Full Body / Systemic
 body_location: loc-systemic
 augmentation_type_detail: Esoteric
 augmentation_type: aug_type-metaphysical
+craft_cr: 35
+design_cr: 35
 ---
-Category: **9\. TL5 Advanced Augmentations**
+Category: **9. TL5 Advanced Augmentations**
 
 **Effect:** Access 1 Metafocus (No Awakened req).
 **CP:** 4

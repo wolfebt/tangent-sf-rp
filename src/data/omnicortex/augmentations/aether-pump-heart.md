@@ -35,6 +35,8 @@ body_location_detail: Torso (Heart)
 body_location: loc-torso
 augmentation_type_detail: Meta-Augmentation (Systemic)
 augmentation_type: aug_type-metaphysical
+craft_cr: 35
+design_cr: 35
 ---
 Category: **Metaphysical: Structural & Systemic Overlays**
 

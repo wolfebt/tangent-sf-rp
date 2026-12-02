@@ -17,7 +17,7 @@ body_locations:
 coverage: Partial
 craft_dc: 16
 design_dc: 16
-cost: 844
+cost: 832
 component_slots: 1
 sockets:
   max: 1
@@ -27,7 +27,7 @@ sockets:
 costs:
   cp: 0
   bp: 0
-  credits: 844
+  credits: 832
   nodes: 0
   sockets: 0
   strain: 0
@@ -49,6 +49,8 @@ mechanic: >-
 keywords: 'projected energy shield (gauntlet), armor, defense, dr-15, device, tl-4'
 negative_keywords: 'unarmored, fragile, naked'
 carried_shield: +2 Defense
+craft_cr: 16
+design_cr: 16
 ---
 Wrist-mounted emitter projecting a disc of coherent plasma-magnetic force on demand.
 

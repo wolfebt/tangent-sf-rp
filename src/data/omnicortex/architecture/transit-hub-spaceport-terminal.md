@@ -49,6 +49,8 @@ keywords: >-
   transit hub / spaceport terminal, architecture, structure, commercial /
   transit, tl-3, sprawling
 negative_keywords: 'mobile-infantry, personal-weapon, portable-trinket'
+craft_cr: 50
+design_cr: 50
 ---
 Sprawling transit hub featuring central vaulted atrium, landing pads, hangars, customs gates, duty-free shopping, and automated cargo storage.
 

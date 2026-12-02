@@ -45,8 +45,10 @@ description: >-
   Balanced two-handed fighting stave crafted from seasoned hardwood or metal
   tube.
 mechanic: >-
-  Damage: 1d8 (Kinetic) | Range: - | Ammo: - | Special: Blunt | Craft DC: 5 (40
+  Damage: 1d8 (Kinetic) | Range: - | Ammo: - | Special: Blunt | Craft CR: 5 (40
   Cr)
+craft_cr: 5
+design_cr: 5
 ---
 Balanced two-handed fighting stave crafted from seasoned hardwood or metal tube.
 

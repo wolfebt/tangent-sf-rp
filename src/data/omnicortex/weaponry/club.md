@@ -44,7 +44,9 @@ special: Thrown (10ft)
 description: 'Simple weighted bludgeon crafted from hardwood, bone, or scrap metal.'
 mechanic: >-
   Damage: 1d6 (Kinetic) | Range: - / 10ft | Ammo: - | Special: Thrown (10ft) |
-  Craft DC: 0 (10 Cr)
+  Craft CR: 0 (10 Cr)
+craft_cr: 0
+design_cr: 0
 ---
 Simple weighted bludgeon crafted from hardwood, bone, or scrap metal.
 

@@ -45,7 +45,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Dehydrated Field Rations (1-Day Pack)\n\nCompact dehydrated nutrient rations sealed in waterproof foil pouches. Provides balanced daily caloric intake for biological operators.\n\n**Mechanics:** 1 Day of food. Restores Supply Die.\n\n**Notes:** 1 day of rations. Restores degraded Supply Die during field survival. Inedible for non-biological entities."
+    "body": "# Dehydrated Field Rations (1-Day Pack)\n\nCompact dehydrated nutrient rations sealed in waterproof foil pouches. Provides balanced daily caloric intake for biological operators.\n\n**Mechanics:** 1 Day of food. Restores Supply Die.\n\n**Notes:** 1 day of rations. Restores degraded Supply Die during field survival. Inedible for non-biological entities.",
+    "craft_cr": 0,
+    "design_cr": 0
   },
   {
     "id": "nutrient-solution-biotech",
@@ -86,7 +88,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Biotech Nutrient Solution (1-Dose Sustenance Bath)\n\nBio-rich enzymatic nutrient suspension required to sustain grown Auluran and Kitin heavy weapons and living carapace armor.\n\n**Mechanics:** Prevents Broken (Starving) condition on grown Biotech heavy weapons and armor for 1 week.\n\n**Notes:** Grown heavy weapons and armor must be submerged in 1 dose of Nutrient Solution once per week, or they degrade and gain the Broken (Starving) condition."
+    "body": "# Biotech Nutrient Solution (1-Dose Sustenance Bath)\n\nBio-rich enzymatic nutrient suspension required to sustain grown Auluran and Kitin heavy weapons and living carapace armor.\n\n**Mechanics:** Prevents Broken (Starving) condition on grown Biotech heavy weapons and armor for 1 week.\n\n**Notes:** Grown heavy weapons and armor must be submerged in 1 dose of Nutrient Solution once per week, or they degrade and gain the Broken (Starving) condition.",
+    "craft_cr": 0,
+    "design_cr": 0
   },
   {
     "id": "standard-kinetic-magazine",
@@ -125,7 +129,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Standard Kinetic Magazine (Caseless Slugs)\n\nStandardized box magazine loaded with chemical-propellant or magnetically primed solid kinetic slugs for ballistic firearms.\n\n**Mechanics:** Restores 1 full magazine of standard Kinetic (Piercing/Blunt) ammunition.\n\n**Notes:** Standard reload for ballistic pistols, submachine guns, rifles, and shotguns."
+    "body": "# Standard Kinetic Magazine (Caseless Slugs)\n\nStandardized box magazine loaded with chemical-propellant or magnetically primed solid kinetic slugs for ballistic firearms.\n\n**Mechanics:** Restores 1 full magazine of standard Kinetic (Piercing/Blunt) ammunition.\n\n**Notes:** Standard reload for ballistic pistols, submachine guns, rifles, and shotguns.",
+    "craft_cr": 0,
+    "design_cr": 0
   },
   {
     "id": "micro-energy-cell",
@@ -166,7 +172,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Micro-Cell (Holdout & Attachment Battery)\n\nSub-miniature high-density capacitor cell engineered for holdout pistols, optical sights, weapon attachments, and diminutive personal electronics.\n\n**Mechanics:** Powers holdout energy weapons, sights, and Fine/Diminutive electronics.\n\n**Notes:** Standard TL 3 modular micro-power source. Negligible mass."
+    "body": "# Micro-Cell (Holdout & Attachment Battery)\n\nSub-miniature high-density capacitor cell engineered for holdout pistols, optical sights, weapon attachments, and diminutive personal electronics.\n\n**Mechanics:** Powers holdout energy weapons, sights, and Fine/Diminutive electronics.\n\n**Notes:** Standard TL 3 modular micro-power source. Negligible mass.",
+    "craft_cr": 0,
+    "design_cr": 0
   },
   {
     "id": "standard-power-cell",
@@ -207,7 +215,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Standard Energy Cell (Universal TL 3 Battery)\n\nUniversal TL 3 modular hydrogen-graphene energy cell used to power directed-energy pistols, SMGs, rifles, energy blades, and field scanners.\n\n**Mechanics:** Standard reload/power source for Pistols, SMGs, Rifles, and Energy Blades.\n\n**Notes:** Features TL 3 Modular universal charging ports compatible across Syndicate, Ascendancy, Coalition, and Combine hardware."
+    "body": "# Standard Energy Cell (Universal TL 3 Battery)\n\nUniversal TL 3 modular hydrogen-graphene energy cell used to power directed-energy pistols, SMGs, rifles, energy blades, and field scanners.\n\n**Mechanics:** Standard reload/power source for Pistols, SMGs, Rifles, and Energy Blades.\n\n**Notes:** Features TL 3 Modular universal charging ports compatible across Syndicate, Ascendancy, Coalition, and Combine hardware.",
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "heavy-power-pack",
@@ -246,7 +256,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Heavy Weapon Power Pack (Backpack Unit)\n\nHigh-output wearable capacitor pack with armored umbilical feed cable designed for heavy energy weapons, plasma launchers, and industrial fusion cutters.\n\n**Mechanics:** Powers Heavy Weapons, Plasma Launchers, and high-drain field emitters.\n\n**Notes:** Worn as a backpack unit or clipped to heavy armor webbing."
+    "body": "# Heavy Weapon Power Pack (Backpack Unit)\n\nHigh-output wearable capacitor pack with armored umbilical feed cable designed for heavy energy weapons, plasma launchers, and industrial fusion cutters.\n\n**Mechanics:** Powers Heavy Weapons, Plasma Launchers, and high-drain field emitters.\n\n**Notes:** Worn as a backpack unit or clipped to heavy armor webbing.",
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "special-payload-magazine",
@@ -286,7 +298,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Special Payload Ammunition Clip (AP / Incendiary / Cryo / EMP)\n\nPrecision-manufactured specialized munition magazine containing tungsten-core Armor-Piercing, Thermal Incendiary, Cryo-Gel, Corrosive Acid, Ionizing EMP, or Non-Lethal Gel rounds.\n\n**Mechanics:** Loads 1 magazine of specialized payload rounds (AP, Incendiary, Cryo, Acid, EMP, or Non-Lethal Gel).\n\n**Notes:** Crafted at CR 10 (160 Cr) per magazine to alter a ballistic or launcher weapon's damage vector or penetration profile."
+    "body": "# Special Payload Ammunition Clip (AP / Incendiary / Cryo / EMP)\n\nPrecision-manufactured specialized munition magazine containing tungsten-core Armor-Piercing, Thermal Incendiary, Cryo-Gel, Corrosive Acid, Ionizing EMP, or Non-Lethal Gel rounds.\n\n**Mechanics:** Loads 1 magazine of specialized payload rounds (AP, Incendiary, Cryo, Acid, EMP, or Non-Lethal Gel).\n\n**Notes:** Crafted at CR 10 (160 Cr) per magazine to alter a ballistic or launcher weapon's damage vector or penetration profile.",
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "plasteel-ingot-bulk",
@@ -325,7 +339,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Refined Plasteel & Titanium Ingot (Industrial Lot)\n\nHigh-tensile space-age structural alloy billet combining polymer matrices with refined titanium-steel alloys. Essential feedstock for workshops and nano-forges.\n\n**Mechanics:** Provides 160 Cr of TL 3 Industrial Raw Materials for crafting or armor/hull repair.\n\n**Notes:** Standard industrial raw material lot (provides 160 Cr of raw material value toward Productivity Engine crafting or structural SP repairs)."
+    "body": "# Refined Plasteel & Titanium Ingot (Industrial Lot)\n\nHigh-tensile space-age structural alloy billet combining polymer matrices with refined titanium-steel alloys. Essential feedstock for workshops and nano-forges.\n\n**Mechanics:** Provides 160 Cr of TL 3 Industrial Raw Materials for crafting or armor/hull repair.\n\n**Notes:** Standard industrial raw material lot (provides 160 Cr of raw material value toward Productivity Engine crafting or structural SP repairs).",
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "nanotube-wire-spool",
@@ -365,7 +381,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Carbon-Nanotube High-Tensile Spool (100m)\n\nBraided molecular carbon-nanotube cord with 10,000 lbs breaking strain and motorized spooling handle. Used in both tactical rigging and composite armor weaving.\n\n**Mechanics:** Supports 5 tons tensile load; usable as tactical rigging or TL 3-4 composite raw material.\n\n**Notes:** Supports up to 5 tons of suspended mass; counts as 160 Cr of industrial carbon-nanotube material."
+    "body": "# Carbon-Nanotube High-Tensile Spool (100m)\n\nBraided molecular carbon-nanotube cord with 10,000 lbs breaking strain and motorized spooling handle. Used in both tactical rigging and composite armor weaving.\n\n**Mechanics:** Supports 5 tons tensile load; usable as tactical rigging or TL 3-4 composite raw material.\n\n**Notes:** Supports up to 5 tons of suspended mass; counts as 160 Cr of industrial carbon-nanotube material.",
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "kitin-hive-resin-composite",
@@ -404,7 +422,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Kitin Hive-Resin Structural Composite\n\nSecreted organic bio-resin composite harvested by the Kitin Collective. Lighter than plasteel, extraordinarily rigid, and naturally self-sealing against micro-breaches.\n\n**Mechanics:** Kitin factional material. Grants Lightweight trait on armor or +2 Stealth (acoustic dampening) in structures.\n\n**Notes:** Armor crafted with Hive-Resin gains the Lightweight trait; architectural bulkheads lined with Hive-Resin grant +2 to Stealth (sound dampening) inside them."
+    "body": "# Kitin Hive-Resin Structural Composite\n\nSecreted organic bio-resin composite harvested by the Kitin Collective. Lighter than plasteel, extraordinarily rigid, and naturally self-sealing against micro-breaches.\n\n**Mechanics:** Kitin factional material. Grants Lightweight trait on armor or +2 Stealth (acoustic dampening) in structures.\n\n**Notes:** Armor crafted with Hive-Resin gains the Lightweight trait; architectural bulkheads lined with Hive-Resin grant +2 to Stealth (sound dampening) inside them.",
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "alterian-sunglass-laminate",
@@ -446,7 +466,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Alterian Sunglass Laminate (Solar Capacitor)\n\nCrystalline structures grown from pure silica and coherent light by Alterian Enclave artisans. Functions as a perpetual solar capacitor.\n\n**Mechanics:** Alterian factional material. Recharges energy weapons and powered tools automatically in direct sunlight.\n\n**Notes:** When integrated into energy weapons or powered tools (Photosynthesis trait), automatically recharges energy cells and ammunition when exposed to direct sunlight."
+    "body": "# Alterian Sunglass Laminate (Solar Capacitor)\n\nCrystalline structures grown from pure silica and coherent light by Alterian Enclave artisans. Functions as a perpetual solar capacitor.\n\n**Mechanics:** Alterian factional material. Recharges energy weapons and powered tools automatically in direct sunlight.\n\n**Notes:** When integrated into energy weapons or powered tools (Photosynthesis trait), automatically recharges energy cells and ammunition when exposed to direct sunlight.",
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "cold-credit-bearer-chit",
@@ -488,7 +510,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Cold Credit Bearer Chit (640 Cr Untraceable Bond)\n\nCryptographically locked physical bearer chit ('Cold Credits') holding 640 standard Credits offline, bypassing the Syndicate Mesh financial surveillance grid.\n\n**Mechanics:** Untraceable offline bearer currency worth 640 Cr (CR 15 value).\n\n**Notes:** Favored by Outworlds freelancers, Coalition traders, and Gray Market fixers for untraceable liquid transactions."
+    "body": "# Cold Credit Bearer Chit (640 Cr Untraceable Bond)\n\nCryptographically locked physical bearer chit ('Cold Credits') holding 640 standard Credits offline, bypassing the Syndicate Mesh financial surveillance grid.\n\n**Mechanics:** Untraceable offline bearer currency worth 640 Cr (CR 15 value).\n\n**Notes:** Favored by Outworlds freelancers, Coalition traders, and Gray Market fixers for untraceable liquid transactions.",
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "platinum-iridium-bullion",
@@ -535,7 +559,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Precious Metal Trade Bullion (Platinum / Iridium Bar)\n\nAssayed and stamped precious metal bullion bar of refined platinum and iridium, universally accepted across the Commodities & Exchange Matrix from primitive worlds to Entari Combine ports.\n\n**Mechanics:** Universal physical trade commodity worth 640 Cr (CR 15 value).\n\n**Notes:** Retains full exchange value across all Tech Levels and disconnected frontier sectors."
+    "body": "# Precious Metal Trade Bullion (Platinum / Iridium Bar)\n\nAssayed and stamped precious metal bullion bar of refined platinum and iridium, universally accepted across the Commodities & Exchange Matrix from primitive worlds to Entari Combine ports.\n\n**Mechanics:** Universal physical trade commodity worth 640 Cr (CR 15 value).\n\n**Notes:** Retains full exchange value across all Tech Levels and disconnected frontier sectors.",
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "resonance-crystal-catalyst",
@@ -578,7 +604,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Resonance Crystal (Meta-Tech Enhancement Catalyst)\n\nNaturally polarized noospheric mineral crystal that vibrates in harmony with Conscious Light. Required to anchor permanent passive Meta-Tech Enhancements into physical Sockets or dermal tattoos.\n\n**Mechanics:** Exotic Meta-Tech catalyst worth 2,560 Cr (CR 20). Required for Passive Enhancements and Imbued Tattoos.\n\n**Notes:** Meta-Tech fabrication requires Resonance Crystals for Passive Enhancements (such as Energy Sheath, Ghost-Strike, or Featherweight), constituting 50% of the final item value."
+    "body": "# Resonance Crystal (Meta-Tech Enhancement Catalyst)\n\nNaturally polarized noospheric mineral crystal that vibrates in harmony with Conscious Light. Required to anchor permanent passive Meta-Tech Enhancements into physical Sockets or dermal tattoos.\n\n**Mechanics:** Exotic Meta-Tech catalyst worth 2,560 Cr (CR 20). Required for Passive Enhancements and Imbued Tattoos.\n\n**Notes:** Meta-Tech fabrication requires Resonance Crystals for Passive Enhancements (such as Energy Sheath, Ghost-Strike, or Featherweight), constituting 50% of the final item value.",
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "refined-aetherium-ampoule",
@@ -619,7 +647,9 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Refined Aetherium Ampoule (Meta-Tech Imbuement Catalyst)\n\nHermetically containment-sealed ampoule of refined Aetherium—the hyper-conductive metaphysical element capable of hard-coding active Invocations into technological hardware.\n\n**Mechanics:** Exotic Meta-Tech catalyst worth 10,240 Cr (CR 25). Required for Active Imbuements and Aether-Node fabrication.\n\n**Notes:** Required as 50% raw material value to fabricate Active Meta-Tech Imbuements (such as Blink Suits or Sun-Fire Vambraces) and TL 4 Aether-integrated power cores."
+    "body": "# Refined Aetherium Ampoule (Meta-Tech Imbuement Catalyst)\n\nHermetically containment-sealed ampoule of refined Aetherium—the hyper-conductive metaphysical element capable of hard-coding active Invocations into technological hardware.\n\n**Mechanics:** Exotic Meta-Tech catalyst worth 10,240 Cr (CR 25). Required for Active Imbuements and Aether-Node fabrication.\n\n**Notes:** Required as 50% raw material value to fabricate Active Meta-Tech Imbuements (such as Blink Suits or Sun-Fire Vambraces) and TL 4 Aether-integrated power cores.",
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "raw-polymatter-canister",
@@ -661,6 +691,8 @@ export const DEFAULT_OTHER_PROPERTY = [
       "focus": 0,
       "ap": 0
     },
-    "body": "# Raw Polymatter Substrate Canister (Mekan Liquid Metal)\n\nA magnetic-lattice containment cylinder holding true TL 5 Polymatter—a programmable liquid-metal substrate existing in a state of hyper-potentiality that reacts instantaneously to neural or digital commands.\n\n**Mechanics:** Apex TL 5 exotic substrate worth 40,960 Cr (CR 30). Enables Morphic equipment fabrication and Base Substance Exchange.\n\n**Notes:** Used in Tier 5 Genesis fabrication and Base Substance Exchange to forge Morphic weapons, armor, and implants."
+    "body": "# Raw Polymatter Substrate Canister (Mekan Liquid Metal)\n\nA magnetic-lattice containment cylinder holding true TL 5 Polymatter—a programmable liquid-metal substrate existing in a state of hyper-potentiality that reacts instantaneously to neural or digital commands.\n\n**Mechanics:** Apex TL 5 exotic substrate worth 40,960 Cr (CR 30). Enables Morphic equipment fabrication and Base Substance Exchange.\n\n**Notes:** Used in Tier 5 Genesis fabrication and Base Substance Exchange to forge Morphic weapons, armor, and implants.",
+    "craft_cr": 30,
+    "design_cr": 30
   }
 ];

@@ -39,7 +39,7 @@ keywords: >-
   quantum
 negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
-base_dc: 15
+base_dc: 5
 design_dc: 15
 ---
 High-speed quantum co-processing unit capable of executing expert software programs.

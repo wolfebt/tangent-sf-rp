@@ -44,6 +44,8 @@ costs:
   strain: 0
   focus: 0
   ap: 0
+craft_cr: 25
+design_cr: 25
 ---
 # Refined Aetherium Ampoule (Meta-Tech Imbuement Catalyst)
 

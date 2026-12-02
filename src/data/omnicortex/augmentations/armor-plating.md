@@ -44,8 +44,10 @@ body_location_detail: Full Body / Systemic
 body_location: loc-systemic
 augmentation_type_detail: Prosthetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 15
+design_cr: 15
 ---
 Category: **4.3 Limb Upgrades (1 CP Per Upgrade)**
 
-**Effect:** Tiered DR 10 / 20 / 40\.
+**Effect:** Tiered DR 10 / 20 / 40.
 **Nodes:** 5

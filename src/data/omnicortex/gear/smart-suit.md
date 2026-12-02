@@ -42,6 +42,8 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 20
 design_dc: 20
+craft_cr: 20
+design_cr: 20
 ---
 Nanotech weave that dynamically identifies and adapts to environmental hazards.
 

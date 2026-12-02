@@ -40,8 +40,10 @@ body_location_detail: Head (Ocular)
 body_location: loc-head
 augmentation_type_detail: Sensory
 augmentation_type: aug_type-sensory
+craft_cr: 25
+design_cr: 25
 ---
-Category: **6\. Sensory Modifications (TL 3\)**
+Category: **6. Sensory Modifications (TL 3)**
 
 **Effect:** Cyber-eye detaches to act as remote spy cam.
 **Nodes:** 3

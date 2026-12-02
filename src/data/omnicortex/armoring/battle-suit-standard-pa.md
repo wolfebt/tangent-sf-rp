@@ -52,6 +52,8 @@ collection: armoring
 armor_class: Heavyweight
 armor_type: Powered Armor
 mobility_penalty: 0
+craft_cr: 30
+design_cr: 30
 ---
 A sealed, armored suit with myomer-muscle underlay. The apex of personal protection.
 

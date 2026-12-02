@@ -48,7 +48,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-head",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** +4 Initiative (stacks with Improved Init).\r\n**Nodes:** 2",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** +4 Initiative (stacks with Improved Init).\r\n**Nodes:** 2",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -56,7 +56,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "acid-spitter-gland",
@@ -100,7 +102,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "adrenal-hyper-gland",
@@ -144,7 +148,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "adrenaline-shield",
@@ -189,7 +195,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** 10 temp Vitality when hit (Free action).\r\n**Nodes:** 5",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** 10 temp Vitality when hit (Free action).\r\n**Nodes:** 5",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -197,7 +203,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "advanced-comm-unit",
@@ -225,7 +233,7 @@ export const DEFAULT_AUGMENTATIONS = [
       "ap": 0
     },
     "description": "Internal coded transceiver providing encrypted planetary-range and network communications.",
-    "mechanic": "Planetary-range coded transceiver and mesh network link. Costs 2 CP, 1 Node. Craft DC 15 (640 Cr).",
+    "mechanic": "Planetary-range coded transceiver and mesh network link. Costs 2 CP, 1 Node. Craft CR 15 (640 Cr).",
     "keywords": "advanced comm unit, augmentation, body modification, tl-3",
     "negative_keywords": "unaugmented, pure-organic",
     "augmentation_type": "aug_type-negligible",
@@ -233,7 +241,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "body_location": "loc-head",
     "modifiers": [],
     "modifications": [],
-    "body": "Category: **5.2 Core Systems, Implants and Options**\n\nInternal coded transceiver providing encrypted planetary-range and network communications.\n\n**Mechanics:** Planetary-range coded transceiver and mesh network link. Costs 2 CP, 1 Node. Craft DC 15 (640 Cr).",
+    "body": "Category: **5.2 Core Systems, Implants and Options**\n\nInternal coded transceiver providing encrypted planetary-range and network communications.\n\n**Mechanics:** Planetary-range coded transceiver and mesh network link. Costs 2 CP, 1 Node. Craft CR 15 (640 Cr).",
     "body_location_detail": "Head / Torso",
     "augmentation_type_detail": "Body Modification",
     "recommended_tl": [
@@ -241,7 +249,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "aegis-runes",
@@ -285,7 +295,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 3"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "aether-leech-symbiote",
@@ -329,7 +341,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 3"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "aether-node",
@@ -374,7 +388,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-systemic",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Access 1 Metafocus (No Awakened req).\r\n**CP:** 4",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Access 1 Metafocus (No Awakened req).\r\n**CP:** 4",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -382,7 +396,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 35,
+    "design_cr": 35
   },
   {
     "id": "aether-pump-heart",
@@ -426,7 +442,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 5"
-    ]
+    ],
+    "craft_cr": 35,
+    "design_cr": 35
   },
   {
     "id": "air-supply",
@@ -479,7 +497,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "alterable-bioform",
@@ -524,7 +544,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** As Alter Form.\r\n**Nodes:** 5",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** As Alter Form.\r\n**Nodes:** 5",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -532,7 +552,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "amphibious-lung-graft",
@@ -576,7 +598,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "amplified-hearing",
@@ -587,7 +611,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "cost": 640,
     "design_dc": 15,
     "craft_dc": 15,
-    "description": "+2 Hearing Awareness checks.",
+    "description": "+2 Hearing Alertness checks.",
     "stigma": "None",
     "type": "aug_type-sensory",
     "costs": {
@@ -621,7 +645,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-head",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** +2 Hearing Awareness checks.\r\n**Nodes:** 1",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** +2 Hearing Alertness checks.\r\n**Nodes:** 1",
     "body_location_detail": "Head (Sensory / Vocal)",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -629,7 +653,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "anti-flare",
@@ -674,7 +700,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-torso",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Counter Bright-Light Blindness.\r\n**Nodes:** 1",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Counter Bright-Light Blindness.\r\n**Nodes:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -682,7 +708,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "anti-shock",
@@ -735,7 +763,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "anti-stun-implant",
@@ -780,7 +810,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-systemic",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Immune to Stun conditions.\r\n**Nodes:** 1",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Immune to Stun conditions.\r\n**Nodes:** 1",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -788,7 +818,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "armor-plating",
@@ -835,7 +867,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-systemic",
-    "body": "Category: **4.3 Limb Upgrades (1 CP Per Upgrade)**\r\n\r\n**Effect:** Tiered DR 10 / 20 / 40\\.\r\n**Nodes:** 5",
+    "body": "Category: **4.3 Limb Upgrades (1 CP Per Upgrade)**\r\n\r\n**Effect:** Tiered DR 10 / 20 / 40.\r\n**Nodes:** 5",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Prosthetic",
     "recommended_tl": [
@@ -843,7 +875,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "battle-gauntlet",
@@ -854,7 +888,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "cost": 40,
     "design_dc": 5,
     "craft_dc": 5,
-    "description": "Reinforced gauntlet. 1d6 Blunt. DR 10\\. Single or pair.",
+    "description": "Reinforced gauntlet. 1d6 Blunt. DR 10. Single or pair.",
     "dr": 10,
     "stigma": "None",
     "type": "aug_type-musculoskeletal",
@@ -889,7 +923,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-left-arm",
-    "body": "Category: **12.1 Mechanics of the Wearable**\r\n\r\n**Location:** Arm\r\n**Nodes:** 8 (Each)\r\n**Description:** Reinforced gauntlet. 1d6 Blunt. DR 10\\. Single or pair.",
+    "body": "Category: **12.1 Mechanics of the Wearable**\r\n\r\n**Location:** Arm\r\n**Nodes:** 8 (Each)\r\n**Description:** Reinforced gauntlet. 1d6 Blunt. DR 10. Single or pair.",
     "body_location_detail": "Arms / Hands",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -897,7 +931,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "beast-spirit-totem-inks",
@@ -941,7 +977,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 3"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "behavioral-inhibitor",
@@ -986,7 +1024,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** Forcibly blocks specific programmed actions.\r\n**Nodes:** 1",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** Forcibly blocks specific programmed actions.\r\n**Nodes:** 1",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -994,7 +1032,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "biomonitor",
@@ -1039,7 +1079,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-torso",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Vitals readout. +2 to Resist Torture/Drugs.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Vitals readout. +2 to Resist Torture/Drugs.",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -1047,7 +1087,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "bionic-enhancement",
@@ -1100,7 +1142,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "biotech-emulator",
@@ -1145,7 +1189,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-bioware",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Use Biotechnology as if Psychic.\r\n**Nodes:** 2",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Use Biotechnology as if Psychic.\r\n**Nodes:** 2",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Bioware",
     "recommended_tl": [
@@ -1153,7 +1197,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "blade-fist-claws",
@@ -1207,7 +1253,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "body-computer",
@@ -1252,7 +1300,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Take 10 on Computer at Advantage / Half time.\r\n**Nodes:** 2",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Take 10 on Computer at Advantage / Half time.\r\n**Nodes:** 2",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -1260,7 +1308,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "body-conversion",
@@ -1305,7 +1355,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Non-Typical Anatomy + Synth chassis use.\r\n**Nodes:** 30",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Non-Typical Anatomy + Synth chassis use.\r\n**Nodes:** 30",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -1313,7 +1363,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "body-weapons",
@@ -1366,7 +1418,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "bodyform-nodes",
@@ -1411,7 +1465,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Grants Bodyform Feature: Multiple (Sta).\r\n**Nodes:** 10",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Grants Bodyform Feature: Multiple (Sta).\r\n**Nodes:** 10",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -1419,7 +1473,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "bone-spur-extrusions",
@@ -1463,7 +1519,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "breathing-filter",
@@ -1516,7 +1574,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "bug-detector",
@@ -1561,7 +1621,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-torso",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Sweep 30ft for active transmissions.\r\n**Nodes:** 1",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Sweep 30ft for active transmissions.\r\n**Nodes:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -1569,7 +1629,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "chameleon-skin",
@@ -1614,7 +1676,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-systemic",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Active camo-weave. +4 Stealth (Stationary).\r\n**Nodes:** 4",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Active camo-weave. +4 Stealth (Stationary).\r\n**Nodes:** 4",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -1622,7 +1684,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "chemskins",
@@ -1667,7 +1731,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-systemic",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Color and pattern changing skin tints.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Color and pattern changing skin tints.",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -1675,7 +1739,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "chromatophore-skin-graft",
@@ -1719,7 +1785,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "climbing-claws",
@@ -1773,7 +1841,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "comm-implant",
@@ -1826,7 +1896,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "conduit-scarification",
@@ -1870,7 +1942,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 4"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "contraceptive-implant",
@@ -1915,7 +1989,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-torso",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Regulates fertility with perfect reliability.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Regulates fertility with perfect reliability.",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -1923,7 +1997,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "control-chips",
@@ -1968,7 +2044,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** Circuits for emotional/mental control.\r\n**Nodes:** 1",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** Circuits for emotional/mental control.\r\n**Nodes:** 1",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -1976,7 +2052,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "cyber-jack",
@@ -2021,7 +2099,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-head",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Operate over Comm: Smart Link, Comm Implant.\r\n**Nodes:** 2",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Operate over Comm: Smart Link, Comm Implant.\r\n**Nodes:** 2",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -2029,7 +2107,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "cyber-mecha-shell",
@@ -2057,7 +2137,7 @@ export const DEFAULT_AUGMENTATIONS = [
       "ap": 0
     },
     "description": "Full-body wearable cyber-mecha shell providing synthetic strength, DR 80, and 100 internal Nodes.",
-    "mechanic": "Provides Synth Strength, DR 80, and 100 Nodes (10 Head, 50 Torso, 15 each Arm, 20 each Leg) plus 1 External Socket per location. Craft DC 40 (655,360 Cr).",
+    "mechanic": "Provides Synth Strength, DR 80, and 100 Nodes (10 Head, 50 Torso, 15 each Arm, 20 each Leg) plus 1 External Socket per location. Craft CR 40 (655,360 Cr).",
     "keywords": "cyber-mecha shell (wearable), augmentation, pseudo-cybernetic, tl-4",
     "negative_keywords": "unaugmented, pure-organic",
     "augmentation_type": "aug_type-wearable",
@@ -2065,7 +2145,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "body_location": "loc-systemic",
     "modifiers": [],
     "modifications": [],
-    "body": "Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**\n\nFull-body wearable cyber-mecha shell providing synthetic strength, DR 80, and 100 internal Nodes.\n\n**Mechanics:** Provides Synth Strength, DR 80, and 100 Nodes (10 Head, 50 Torso, 15 each Arm, 20 each Leg) plus 1 External Socket per location. Craft DC 40 (655,360 Cr).",
+    "body": "Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**\n\nFull-body wearable cyber-mecha shell providing synthetic strength, DR 80, and 100 internal Nodes.\n\n**Mechanics:** Provides Synth Strength, DR 80, and 100 Nodes (10 Head, 50 Torso, 15 each Arm, 20 each Leg) plus 1 External Socket per location. Craft CR 40 (655,360 Cr).",
     "body_location_detail": "Full Body",
     "augmentation_type_detail": "Pseudo-Cybernetic",
     "recommended_tl": [
@@ -2073,7 +2153,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 40,
+    "design_cr": 40
   },
   {
     "id": "cyber-vox",
@@ -2118,7 +2200,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-head",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Basic voice synthesizer. Replicates digital tones.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Basic voice synthesizer. Replicates digital tones.",
     "body_location_detail": "Head (Sensory / Vocal)",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -2126,7 +2208,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "cybersnake-whip",
@@ -2180,7 +2264,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "data-archive",
@@ -2225,7 +2311,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-head",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** As Jack of all Trades Feature.\r\n**Nodes:** 2",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** As Jack of all Trades Feature.\r\n**Nodes:** 2",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -2233,7 +2319,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "data-bank",
@@ -2278,7 +2366,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** Secure storage for 1,000+ Yottabytes.\r\n**Nodes:** 1",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** Secure storage for 1,000+ Yottabytes.\r\n**Nodes:** 1",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -2286,7 +2374,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "deadman-s-switch",
@@ -2331,7 +2421,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** Trigger signal/bomb upon heart stopping.\r\n**Nodes:** 1",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** Trigger signal/bomb upon heart stopping.\r\n**Nodes:** 1",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -2339,7 +2429,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "dermal-armor",
@@ -2392,7 +2484,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "dermal-weave",
@@ -2437,7 +2531,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-systemic",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** +10 DR, +100% Base Heal Rate.\r\n**Nodes:** 10",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** +10 DR, +100% Base Heal Rate.\r\n**Nodes:** 10",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -2445,7 +2539,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "diagnostic-scanner",
@@ -2490,7 +2586,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-left-arm",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Medical scanner embedded in finger or palm.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Medical scanner embedded in finger or palm.",
     "body_location_detail": "Arms / Hands",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -2498,7 +2594,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "digital-encephalon",
@@ -2543,7 +2641,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** Rolling backup of memory.\r\n**Nodes:** 2",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** Rolling backup of memory.\r\n**Nodes:** 2",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -2551,7 +2649,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "digitigrade-leg",
@@ -2596,7 +2696,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-left-leg",
-    "body": "Category: **4.4 Exotic Limbs (TL 4\\)**\r\n\r\n**Modifier:** As Synth Leg, +25% Cost.\r\n**Nodes:** 15",
+    "body": "Category: **4.4 Exotic Limbs (TL 4)**\r\n\r\n**Modifier:** As Synth Leg, +25% Cost.\r\n**Nodes:** 15",
     "body_location_detail": "Legs / Feet",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -2604,7 +2704,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "digitized-consc",
@@ -2649,7 +2751,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-head",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Consciousness migrated to another form.\r\n**CP:** 8",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Consciousness migrated to another form.\r\n**CP:** 8",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -2657,7 +2759,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 35,
+    "design_cr": 35
   },
   {
     "id": "dimensional-tear-gland",
@@ -2701,7 +2805,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 5"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "disguise-system",
@@ -2754,7 +2860,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "distortion-field",
@@ -2799,7 +2907,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-torso",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Blur (10 Min) or Invisibility (1 Min).\r\n**CP:** 1",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Blur (10 Min) or Invisibility (1 Min).\r\n**CP:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -2807,7 +2915,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "echo-chamber-tympanum",
@@ -2851,7 +2961,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 4"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "echolocation-cavity",
@@ -2895,7 +3007,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "ego-overlay",
@@ -2940,7 +3054,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Grants specific Persona Skill Ranks and traits.\r\n**Nodes:** 2",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Grants specific Persona Skill Ranks and traits.\r\n**Nodes:** 2",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -2948,7 +3062,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "empathic-attune",
@@ -2993,7 +3109,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** +1/+2/+3 Charisma.\r\n**Nodes:** 5",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** +1/+2/+3 Charisma.\r\n**Nodes:** 5",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -3001,7 +3117,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "endocrine-tuner",
@@ -3046,7 +3164,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-torso",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Regulates mood and minor hormonal imbalances.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Regulates mood and minor hormonal imbalances.",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -3054,7 +3172,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "enhanced-antibody",
@@ -3107,7 +3227,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "exo-harness",
@@ -3135,7 +3257,7 @@ export const DEFAULT_AUGMENTATIONS = [
       "ap": 0
     },
     "description": "External non-surgical torso strength and armor frame syncing via an Interface Port.",
-    "mechanic": "Grants +1 Strength, DR 10, and provides 20 internal Nodes for hosting wearable mods (0 CP). Craft DC 15 (640 Cr).",
+    "mechanic": "Grants +1 Strength, DR 10, and provides 20 internal Nodes for hosting wearable mods (0 CP). Craft CR 15 (640 Cr).",
     "keywords": "exo-harness (wearable), augmentation, pseudo-cybernetic, tl-3",
     "negative_keywords": "unaugmented, pure-organic",
     "augmentation_type": "aug_type-wearable",
@@ -3143,7 +3265,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "body_location": "loc-torso",
     "modifiers": [],
     "modifications": [],
-    "body": "Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**\n\nExternal non-surgical torso strength and armor frame syncing via an Interface Port.\n\n**Mechanics:** Grants +1 Strength, DR 10, and provides 20 internal Nodes for hosting wearable mods (0 CP). Craft DC 15 (640 Cr).",
+    "body": "Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**\n\nExternal non-surgical torso strength and armor frame syncing via an Interface Port.\n\n**Mechanics:** Grants +1 Strength, DR 10, and provides 20 internal Nodes for hosting wearable mods (0 CP). Craft CR 15 (640 Cr).",
     "body_location_detail": "Torso",
     "augmentation_type_detail": "Pseudo-Cybernetic",
     "recommended_tl": [
@@ -3151,7 +3273,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "extra-shoulders",
@@ -3204,7 +3328,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "feature-circuit",
@@ -3249,7 +3375,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Gain 1 feature (reprogrammable): Limited.\r\n**Nodes:** 1",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Gain 1 feature (reprogrammable): Limited.\r\n**Nodes:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -3257,7 +3383,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "feat-plexus",
@@ -3302,7 +3430,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-torso",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Socket for 4 Feature Circuits.\r\n**CP:** 4",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Socket for 4 Feature Circuits.\r\n**CP:** 4",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -3310,7 +3438,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "flash-comp",
@@ -3355,7 +3485,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-torso",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Advanced strobe immunity.\r\n**Nodes:** 1",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Advanced strobe immunity.\r\n**Nodes:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -3363,7 +3493,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "foot",
@@ -3409,7 +3541,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-left-leg",
-    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3\\)**\r\n\r\n**Nodes:** 5\r\n**Sockets:** 0",
+    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**\r\n\r\n**Nodes:** 5\r\n**Sockets:** 0",
     "body_location_detail": "Legs / Feet",
     "augmentation_type_detail": "Prosthetic",
     "recommended_tl": [
@@ -3417,7 +3549,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "forearm",
@@ -3463,7 +3597,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-left-arm",
-    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3\\)**\r\n\r\n**Nodes:** 10\r\n**Sockets:** 2\\",
+    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**\r\n\r\n**Nodes:** 10\r\n**Sockets:** 2\\",
     "body_location_detail": "Arms / Hands",
     "augmentation_type_detail": "Prosthetic",
     "recommended_tl": [
@@ -3471,7 +3605,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "forearm-shield",
@@ -3525,7 +3661,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "forearm-weapon",
@@ -3579,7 +3717,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "fortified-skeleton",
@@ -3633,7 +3773,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "frequency-scanner",
@@ -3678,7 +3820,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-torso",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Wide-band radio and mesh scanner.\r\n**Nodes:** 1",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Wide-band radio and mesh scanner.\r\n**Nodes:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -3686,7 +3828,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "frictionless-skin",
@@ -3739,7 +3883,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "full-arm-assembly",
@@ -3785,7 +3931,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-left-arm",
-    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3\\)**\r\n\r\n**Nodes:** 30\r\n**Sockets:** 3",
+    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**\r\n\r\n**Nodes:** 30\r\n**Sockets:** 3",
     "body_location_detail": "Arms / Hands",
     "augmentation_type_detail": "Prosthetic",
     "recommended_tl": [
@@ -3793,7 +3939,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "civilian-shell-fbc",
@@ -3806,14 +3954,14 @@ export const DEFAULT_AUGMENTATIONS = [
     "meta_level": 0,
     "craft_dc": 33,
     "design_dc": 33,
-    "cost": 100000,
+    "cost": 94208,
     "nodes": 200,
     "sp": 260,
     "dr": 10,
     "costs": {
       "cp": 10,
       "bp": 10,
-      "credits": 100000,
+      "credits": 94208,
       "nodes": 200,
       "sockets": 20,
       "strain": 0,
@@ -3821,7 +3969,7 @@ export const DEFAULT_AUGMENTATIONS = [
       "ap": 0
     },
     "description": "Total migration of consciousness into a standard humanoid synthetic frame (Light Civilian Shell).",
-    "mechanic": "Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 10. Costs 10 CP, 100,000 Cr.",
+    "mechanic": "Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 10. Costs 10 CP, 94,208 Cr.",
     "keywords": "full body conversion: civilian shell (light), augmentation, full body conversion, tl-3",
     "negative_keywords": "unaugmented, pure-organic",
     "augmentation_type": "aug_type-fbc",
@@ -3829,7 +3977,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "body_location": "loc-systemic",
     "modifiers": [],
     "modifications": [],
-    "body": "Category: **10.2 FBC Package Tiers**\n\nTotal migration of consciousness into a standard humanoid synthetic frame (Light Civilian Shell).\n\n**Mechanics:** Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 10. Costs 10 CP, 100,000 Cr.",
+    "body": "Category: **10.2 FBC Package Tiers**\n\nTotal migration of consciousness into a standard humanoid synthetic frame (Light Civilian Shell).\n\n**Mechanics:** Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 10. Costs 10 CP, 94,208 Cr.",
     "body_location_detail": "Full Body",
     "augmentation_type_detail": "Full Body Conversion",
     "recommended_tl": [
@@ -3837,7 +3985,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 33,
+    "design_cr": 33
   },
   {
     "id": "industrial-combat-fbc",
@@ -3850,14 +4000,14 @@ export const DEFAULT_AUGMENTATIONS = [
     "meta_level": 0,
     "craft_dc": 36,
     "design_dc": 36,
-    "cost": 250000,
+    "cost": 212992,
     "nodes": 200,
     "sp": 260,
     "dr": 40,
     "costs": {
       "cp": 10,
       "bp": 10,
-      "credits": 250000,
+      "credits": 212992,
       "nodes": 200,
       "sockets": 20,
       "strain": 0,
@@ -3865,7 +4015,7 @@ export const DEFAULT_AUGMENTATIONS = [
       "ap": 0
     },
     "description": "Heavy-duty military and industrial Full Body Conversion chassis with reinforced DR 40 plating.",
-    "mechanic": "Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 40. Costs 10 CP, 250,000 Cr.",
+    "mechanic": "Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 40. Costs 10 CP, 212,992 Cr.",
     "keywords": "full body conversion: industrial / combat (heavy), augmentation, full body conversion, tl-3",
     "negative_keywords": "unaugmented, pure-organic",
     "augmentation_type": "aug_type-fbc",
@@ -3873,7 +4023,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "body_location": "loc-systemic",
     "modifiers": [],
     "modifications": [],
-    "body": "Category: **10.2 FBC Package Tiers**\n\nHeavy-duty military and industrial Full Body Conversion chassis with reinforced DR 40 plating.\n\n**Mechanics:** Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 40. Costs 10 CP, 250,000 Cr.",
+    "body": "Category: **10.2 FBC Package Tiers**\n\nHeavy-duty military and industrial Full Body Conversion chassis with reinforced DR 40 plating.\n\n**Mechanics:** Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 40. Costs 10 CP, 212,992 Cr.",
     "body_location_detail": "Full Body",
     "augmentation_type_detail": "Full Body Conversion",
     "recommended_tl": [
@@ -3881,7 +4031,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 36,
+    "design_cr": 36
   },
   {
     "id": "mekan-apex-fbc",
@@ -3894,14 +4046,14 @@ export const DEFAULT_AUGMENTATIONS = [
     "meta_level": 0,
     "craft_dc": 41,
     "design_dc": 41,
-    "cost": 1000000,
+    "cost": 851968,
     "nodes": 200,
     "sp": 260,
     "dr": 120,
     "costs": {
       "cp": 5,
       "bp": 5,
-      "credits": 1000000,
+      "credits": 851968,
       "nodes": 200,
       "sockets": 20,
       "strain": 0,
@@ -3909,7 +4061,7 @@ export const DEFAULT_AUGMENTATIONS = [
       "ap": 0
     },
     "description": "Pinnacle TL5 Mekan Apex powered Full Body Conversion frame with half CP cost and DR 120.",
-    "mechanic": "Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 120 (Powered). Costs 5 CP, 1,000,000 Cr.",
+    "mechanic": "Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 120 (Powered). Costs 5 CP, 851,968 Cr.",
     "keywords": "full body conversion: mekan apex (powered), augmentation, full body conversion, tl-5",
     "negative_keywords": "unaugmented, pure-organic",
     "augmentation_type": "aug_type-fbc",
@@ -3917,7 +4069,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "body_location": "loc-systemic",
     "modifiers": [],
     "modifications": [],
-    "body": "Category: **10.2 FBC Package Tiers**\n\nPinnacle TL5 Mekan Apex powered Full Body Conversion frame with half CP cost and DR 120.\n\n**Mechanics:** Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 120 (Powered). Costs 5 CP, 1,000,000 Cr.",
+    "body": "Category: **10.2 FBC Package Tiers**\n\nPinnacle TL5 Mekan Apex powered Full Body Conversion frame with half CP cost and DR 120.\n\n**Mechanics:** Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 120 (Powered). Costs 5 CP, 851,968 Cr.",
     "body_location_detail": "Full Body",
     "augmentation_type_detail": "Full Body Conversion",
     "recommended_tl": [
@@ -3925,7 +4077,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 41,
+    "design_cr": 41
   },
   {
     "id": "full-leg-assembly",
@@ -3971,7 +4125,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-left-leg",
-    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3\\)**\r\n\r\n**Nodes:** 40\r\n**Sockets:** 4",
+    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**\r\n\r\n**Nodes:** 40\r\n**Sockets:** 4",
     "body_location_detail": "Legs / Feet",
     "augmentation_type_detail": "Prosthetic",
     "recommended_tl": [
@@ -3979,7 +4133,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "ghost-jack",
@@ -4024,7 +4180,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** Interface for digitized consciousness chips.\r\n**Nodes:** 2",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** Interface for digitized consciousness chips.\r\n**Nodes:** 2",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -4032,7 +4188,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "gills",
@@ -4085,7 +4243,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "grappler-hand",
@@ -4139,7 +4299,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "gravity-attenuator",
@@ -4184,7 +4346,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-left-arm",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Changes ground plane, Climb +20, Jump +10.\r\n**CP:** 1",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Changes ground plane, Climb +20, Jump +10.\r\n**CP:** 1",
     "body_location_detail": "Arms / Hands",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -4192,7 +4354,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "gripper-foot",
@@ -4246,7 +4410,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "hammer-fist",
@@ -4300,7 +4466,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "hand",
@@ -4308,7 +4476,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "category": "augmentations",
     "location": "loc-left-arm",
     "nodes": 5,
-    "cost": 844,
+    "cost": 832,
     "durability": "5",
     "design_dc": 16,
     "craft_dc": 16,
@@ -4318,7 +4486,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 844,
+      "credits": 832,
       "nodes": 5,
       "sockets": 0,
       "strain": 0,
@@ -4346,7 +4514,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-left-arm",
-    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3\\)**\r\n\r\n**Nodes:** 5\r\n**Sockets:** 0",
+    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**\r\n\r\n**Nodes:** 5\r\n**Sockets:** 0",
     "body_location_detail": "Arms / Hands",
     "augmentation_type_detail": "Prosthetic",
     "recommended_tl": [
@@ -4354,7 +4522,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 16,
+    "design_cr": 16
   },
   {
     "id": "hive-mind-node-symbiote",
@@ -4398,7 +4568,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 4"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "hollow-fangs",
@@ -4451,7 +4623,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "holo-tattoos",
@@ -4496,7 +4670,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-systemic",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Subdermal projectors for floating 3D holograms.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Subdermal projectors for floating 3D holograms.",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -4504,7 +4678,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "holophotonic-gear",
@@ -4549,7 +4725,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-torso",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Implanted Holophotonic Emitter.\r\n**CP:** 1",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Implanted Holophotonic Emitter.\r\n**CP:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -4557,7 +4733,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "hydraulic-rams",
@@ -4611,7 +4789,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "id-chip",
@@ -4656,7 +4836,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-systemic",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Subdermal identity, licenses, and banking.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Subdermal identity, licenses, and banking.",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -4664,7 +4844,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "image-enhance",
@@ -4675,7 +4857,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "cost": 640,
     "design_dc": 15,
     "craft_dc": 15,
-    "description": "+2 Sight Awareness checks.",
+    "description": "+2 Sight Alertness checks.",
     "stigma": "None",
     "type": "aug_type-sensory",
     "costs": {
@@ -4709,7 +4891,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-head",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** +2 Sight Awareness checks.\r\n**Nodes:** 1",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** +2 Sight Alertness checks.\r\n**Nodes:** 1",
     "body_location_detail": "Head (Ocular)",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -4717,7 +4899,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "impact-reactive-adipose-tissue",
@@ -4761,7 +4945,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "inertial-nullifier",
@@ -4806,7 +4992,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Treat falls as 50ft less.\r\n**Nodes:** 5",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Treat falls as 50ft less.\r\n**Nodes:** 5",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -4814,7 +5000,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "injector-unit",
@@ -4867,7 +5055,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "insectoid-limb",
@@ -4878,7 +5068,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "cost": 10240,
     "design_dc": 25,
     "craft_dc": 25,
-    "description": "**Modifier:** As Synth Arm/Leg, +50% Cost, +5 DC.\r\n**Nodes:** 12",
+    "description": "**Modifier:** As Synth Arm/Leg, +50% Cost, +5 CR.\r\n**Nodes:** 12",
     "stigma": "None",
     "type": "aug_type-musculoskeletal",
     "costs": {
@@ -4912,7 +5102,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-left-arm",
-    "body": "Category: **4.4 Exotic Limbs (TL 4\\)**\r\n\r\n**Modifier:** As Synth Arm/Leg, +50% Cost, +5 DC.\r\n**Nodes:** 12",
+    "body": "Category: **4.4 Exotic Limbs (TL 4)**\r\n\r\n**Modifier:** As Synth Arm/Leg, +50% Cost, +5 CR.\r\n**Nodes:** 12",
     "body_location_detail": "Arms / Hands",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -4920,7 +5110,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "interface-sliver",
@@ -4965,7 +5157,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-torso",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Dedicated Cyberjack for 1 Mecha.\r\n**CP:** 1",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Dedicated Cyberjack for 1 Mecha.\r\n**CP:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -4973,7 +5165,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "internal-gyroscope",
@@ -5026,7 +5220,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "jump-boost-legs",
@@ -5080,7 +5276,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "kinetic-shield",
@@ -5125,7 +5323,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Absorbs 40 dmg before recharge.\r\n**Nodes:** 10",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Absorbs 40 dmg before recharge.\r\n**Nodes:** 10",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -5133,7 +5331,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "laser-eye",
@@ -5178,7 +5378,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-head",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** 2d6 Energy damage with 20ft range.\r\n**Nodes:** 2",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** 2d6 Energy damage with 20ft range.\r\n**Nodes:** 2",
     "body_location_detail": "Head (Ocular)",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -5186,7 +5386,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "light-tattoo",
@@ -5231,7 +5433,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-systemic",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Bioluminescent or animated decorative tattoos.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Bioluminescent or animated decorative tattoos.",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -5239,7 +5441,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "load-lifter-rig",
@@ -5267,7 +5471,7 @@ export const DEFAULT_AUGMENTATIONS = [
       "ap": 0
     },
     "description": "Heavy-duty industrial wearable frame providing synthetic lifting strength and 60 internal Nodes.",
-    "mechanic": "Provides Synth Strength and 60 Nodes (6 Head, 30 Torso, 10 each Arm, 12 each Leg). Craft DC 30 (40,960 Cr).",
+    "mechanic": "Provides Synth Strength and 60 Nodes (6 Head, 30 Torso, 10 each Arm, 12 each Leg). Craft CR 30 (40,960 Cr).",
     "keywords": "load-lifter rig (wearable), augmentation, pseudo-cybernetic, tl-3",
     "negative_keywords": "unaugmented, pure-organic",
     "augmentation_type": "aug_type-wearable",
@@ -5275,7 +5479,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "body_location": "loc-systemic",
     "modifiers": [],
     "modifications": [],
-    "body": "Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**\n\nHeavy-duty industrial wearable frame providing synthetic lifting strength and 60 internal Nodes.\n\n**Mechanics:** Provides Synth Strength and 60 Nodes (6 Head, 30 Torso, 10 each Arm, 12 each Leg). Craft DC 30 (40,960 Cr).",
+    "body": "Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**\n\nHeavy-duty industrial wearable frame providing synthetic lifting strength and 60 internal Nodes.\n\n**Mechanics:** Provides Synth Strength and 60 Nodes (6 Head, 30 Torso, 10 each Arm, 12 each Leg). Craft CR 30 (40,960 Cr).",
     "body_location_detail": "Full Body",
     "augmentation_type_detail": "Pseudo-Cybernetic",
     "recommended_tl": [
@@ -5283,7 +5487,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "lower-leg",
@@ -5291,7 +5497,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "category": "augmentations",
     "location": "loc-left-leg",
     "nodes": 15,
-    "cost": 1470,
+    "cost": 1472,
     "durability": "15",
     "design_dc": 18,
     "craft_dc": 18,
@@ -5301,7 +5507,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 1470,
+      "credits": 1472,
       "nodes": 15,
       "sockets": 0,
       "strain": 0,
@@ -5329,7 +5535,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-left-leg",
-    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3\\)**\r\n\r\n**Nodes:** 15\r\n**Sockets:** 2\\",
+    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**\r\n\r\n**Nodes:** 15\r\n**Sockets:** 2\\",
     "body_location_detail": "Legs / Feet",
     "augmentation_type_detail": "Prosthetic",
     "recommended_tl": [
@@ -5337,7 +5543,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 18,
+    "design_cr": 18
   },
   {
     "id": "magnetic-grip",
@@ -5391,7 +5599,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "magnetic-piercings",
@@ -5436,7 +5646,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-systemic",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Subdermal anchors for modular jewelry.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Subdermal anchors for modular jewelry.",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -5444,7 +5654,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "matter-recon-forge",
@@ -5489,7 +5701,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-torso",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Resurrects from single cell in 1d4 days.\r\n**CP:** 5",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Resurrects from single cell in 1d4 days.\r\n**CP:** 5",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -5497,7 +5709,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 40,
+    "design_cr": 40
   },
   {
     "id": "mech-link",
@@ -5542,7 +5756,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** Mind-to-machine. +1 to +5 Pilot skills.\r\n**Nodes:** 2",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** Mind-to-machine. +1 to +5 Pilot skills.\r\n**Nodes:** 2",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -5550,7 +5764,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "micro-missile-launcher",
@@ -5604,7 +5820,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "micro-optics",
@@ -5649,7 +5867,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-head",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Microscopic Vision.\r\n**Nodes:** 1",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Microscopic Vision.\r\n**Nodes:** 1",
     "body_location_detail": "Head (Ocular)",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -5657,7 +5875,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "muscle-bone-weave",
@@ -5710,7 +5930,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "myomer-weave",
@@ -5755,7 +5977,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-systemic",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Extreme strength without bulk. +4 Might.\r\n**Nodes:** 15",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Extreme strength without bulk. +4 Might.\r\n**Nodes:** 15",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -5763,7 +5985,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "myomeric-tendril-grafts",
@@ -5807,7 +6031,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "nano-groomers",
@@ -5852,7 +6078,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-systemic",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Automated skin, hair, and hygiene maintenance.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Automated skin, hair, and hygiene maintenance.",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -5860,7 +6086,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "nerve-hardwire",
@@ -5905,7 +6133,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** Overclocks nervous system. +1/+2/+3 Agility.\r\n**Nodes:** 5",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** Overclocks nervous system. +1/+2/+3 Agility.\r\n**Nodes:** 5",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -5913,7 +6141,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "nerve-splicing",
@@ -5958,7 +6188,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-systemic",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Damaged nerves reroute; Immune to paralysis.\r\n**Nodes:** 5",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Damaged nerves reroute; Immune to paralysis.\r\n**Nodes:** 5",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -5966,7 +6196,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "neural-processor",
@@ -6011,7 +6243,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** Foundation for CPU mods; +1 Logic.\r\n**Nodes:** 3",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** Foundation for CPU mods; +1 Logic.\r\n**Nodes:** 3",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -6019,7 +6251,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "nightvision",
@@ -6064,7 +6298,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-head",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Night Vision 60ft.\r\n**Nodes:** 2",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Night Vision 60ft.\r\n**Nodes:** 2",
     "body_location_detail": "Head (Ocular)",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -6072,7 +6306,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "nootropic-enhancer",
@@ -6117,7 +6353,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** +1/+2/+3 Intellect.\r\n**Nodes:** 5",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** +1/+2/+3 Intellect.\r\n**Nodes:** 5",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -6125,7 +6361,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "nu-tek-tvskin",
@@ -6170,7 +6408,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-systemic",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Skin acts as a programmable vidscreen.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Skin acts as a programmable vidscreen.",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -6178,7 +6416,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "nugenic-nodes",
@@ -6223,7 +6463,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Longevity / DNA Cleanse / Bio-Renewal.\r\n**Nodes:** 10",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Longevity / DNA Cleanse / Bio-Renewal.\r\n**Nodes:** 10",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -6231,7 +6471,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "null-void-sigils",
@@ -6275,7 +6517,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 5"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "nutrient-processor",
@@ -6328,7 +6572,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "ocular-drone",
@@ -6373,7 +6619,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-head",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Cyber-eye detaches to act as remote spy cam.\r\n**Nodes:** 3",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Cyber-eye detaches to act as remote spy cam.\r\n**Nodes:** 3",
     "body_location_detail": "Head (Ocular)",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -6381,7 +6627,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "ocular-resonance-matrix",
@@ -6425,7 +6673,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 4"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "optical-camo",
@@ -6470,7 +6720,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Advanced total spectrum cloaking.\r\n**Nodes:** 5",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Advanced total spectrum cloaking.\r\n**Nodes:** 5",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -6478,7 +6728,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "pain-filter",
@@ -6523,7 +6775,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** Counters Sense of Pain / Negate Wound penalty.\r\n**Nodes:** 2",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** Counters Sense of Pain / Negate Wound penalty.\r\n**Nodes:** 2",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -6531,7 +6783,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "phase-shift-gen",
@@ -6576,7 +6830,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-torso",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Temporary intangibility to bypass matter.\r\n**CP:** 4",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Temporary intangibility to bypass matter.\r\n**CP:** 4",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -6584,7 +6838,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 35,
+    "design_cr": 35
   },
   {
     "id": "pheromone-emitters",
@@ -6629,7 +6885,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-systemic",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Advantage on Charm/Diplomacy checks.\r\n**Nodes:** 3",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Advantage on Charm/Diplomacy checks.\r\n**Nodes:** 3",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -6637,7 +6893,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "pheromone-synthesizer",
@@ -6681,7 +6939,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "photosynthetic-skin-splicing",
@@ -6725,7 +6985,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "picosurgeons",
@@ -6770,7 +7032,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Grants Fast Heal Feature.\r\n**Nodes:** 8",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Grants Fast Heal Feature.\r\n**Nodes:** 8",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -6778,7 +7040,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "poison-gland-sac",
@@ -6831,7 +7095,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "polymatter-struct",
@@ -6875,7 +7141,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "polymatter-surg",
@@ -6920,7 +7188,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-torso",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Grants Fast Heal and Regeneration Features.\r\n**CP:** 4",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Grants Fast Heal and Regeneration Features.\r\n**CP:** 4",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -6928,7 +7196,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "prehensile-foot",
@@ -6982,7 +7252,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "programmable-bio",
@@ -7027,7 +7299,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-torso",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** As Alter Form (Advanced).\r\n**CP:** 1",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** As Alter Form (Advanced).\r\n**CP:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -7035,7 +7307,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "prosthetic-skull",
@@ -7082,10 +7356,10 @@ export const DEFAULT_AUGMENTATIONS = [
     "nodes": 10,
     "sp": 20,
     "dr": 0,
-    "mechanic": "SP 20 (x2 Hardened), Capacity: 10 Nodes (1 Socket). Craft DC 25 (10,240 Cr).",
+    "mechanic": "SP 20 (x2 Hardened), Capacity: 10 Nodes (1 Socket). Craft CR 25 (10,240 Cr).",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-head",
-    "body": "Category: **4.1 Synth Limbs & Structural Integrity**\n\nReinforced synthetic cranium housing (SP 20 [x2 Hardened], 10 Nodes). Required alongside Prosthetic Torso and all limbs for Full Body Conversion (FBC).\n\n**Mechanics:** SP 20 (x2 Hardened), Capacity: 10 Nodes (1 Socket). Craft DC 25 (10,240 Cr).",
+    "body": "Category: **4.1 Synth Limbs & Structural Integrity**\n\nReinforced synthetic cranium housing (SP 20 [x2 Hardened], 10 Nodes). Required alongside Prosthetic Torso and all limbs for Full Body Conversion (FBC).\n\n**Mechanics:** SP 20 (x2 Hardened), Capacity: 10 Nodes (1 Socket). Craft CR 25 (10,240 Cr).",
     "body_location_detail": "Head",
     "augmentation_type_detail": "Prosthetic",
     "recommended_tl": [
@@ -7093,7 +7367,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "prosthetic-torso",
@@ -7139,7 +7415,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3\\)**\r\n\r\n**Nodes:** 50\r\n**Sockets:** 5",
+    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**\r\n\r\n**Nodes:** 50\r\n**Sockets:** 5",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Prosthetic",
     "recommended_tl": [
@@ -7147,7 +7423,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "psi-implant",
@@ -7192,7 +7470,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-head",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Awakened (Mental); Grants 100 Essence.\r\n**CP:** 4",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Awakened (Mental); Grants 100 Essence.\r\n**CP:** 4",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -7200,7 +7478,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "psychotropic-act",
@@ -7245,7 +7525,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** +1/+2/+3 Wisdom.\r\n**Nodes:** 5",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** +1/+2/+3 Wisdom.\r\n**Nodes:** 5",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -7253,7 +7533,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "quantum-storage",
@@ -7298,7 +7580,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-torso",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Dimensional pocket; stores up to 100kg.\r\n**CP:** 1",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Dimensional pocket; stores up to 100kg.\r\n**CP:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -7306,7 +7588,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "quick-change-mount",
@@ -7360,7 +7644,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "radar-sonar",
@@ -7405,7 +7691,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-head",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Grants Blindsense 30ft.\r\n**Nodes:** 3",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Grants Blindsense 30ft.\r\n**Nodes:** 3",
     "body_location_detail": "Head (Sensory / Vocal)",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -7413,7 +7699,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "radiation-shielding",
@@ -7466,7 +7754,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "rage-implant",
@@ -7511,7 +7801,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Adrenal override. Grants the Rage feature.\r\n**Nodes:** 2",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Adrenal override. Grants the Rage feature.\r\n**Nodes:** 2",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -7519,7 +7809,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "redundant-organs",
@@ -7572,7 +7864,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "redundant-vital-organs",
@@ -7616,7 +7910,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "reflex-co-proc",
@@ -7661,7 +7957,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** Advantage on Reflex Saves vs hazards.\r\n**Nodes:** 3",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** Advantage on Reflex Saves vs hazards.\r\n**Nodes:** 3",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -7669,7 +7965,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "reinforced-chassis",
@@ -7697,7 +7995,7 @@ export const DEFAULT_AUGMENTATIONS = [
       "ap": 0
     },
     "description": "Heavy full-frame structural reinforcement requiring synthetic limbs across the chassis.",
-    "mechanic": "Requires Synth Limbs (all). Grants Strength +3, Stamina +3, DR 40. Consumes 40 Nodes, 2 CP. Craft DC 30 (40,960 Cr).",
+    "mechanic": "Requires Synth Limbs (all). Grants Strength +3, Stamina +3, DR 40. Consumes 40 Nodes, 2 CP. Craft CR 30 (40,960 Cr).",
     "keywords": "reinforced chassis, augmentation, body modification, tl-3",
     "negative_keywords": "unaugmented, pure-organic",
     "augmentation_type": "aug_type-negligible",
@@ -7705,7 +8003,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "body_location": "loc-systemic",
     "modifiers": [],
     "modifications": [],
-    "body": "Category: **5.2 Core Systems, Implants and Options**\n\nHeavy full-frame structural reinforcement requiring synthetic limbs across the chassis.\n\n**Mechanics:** Requires Synth Limbs (all). Grants Strength +3, Stamina +3, DR 40. Consumes 40 Nodes, 2 CP. Craft DC 30 (40,960 Cr).",
+    "body": "Category: **5.2 Core Systems, Implants and Options**\n\nHeavy full-frame structural reinforcement requiring synthetic limbs across the chassis.\n\n**Mechanics:** Requires Synth Limbs (all). Grants Strength +3, Stamina +3, DR 40. Consumes 40 Nodes, 2 CP. Craft CR 30 (40,960 Cr).",
     "body_location_detail": "Full Body / Torso",
     "augmentation_type_detail": "Body Modification",
     "recommended_tl": [
@@ -7713,7 +8011,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "reinforced-frame",
@@ -7741,7 +8041,7 @@ export const DEFAULT_AUGMENTATIONS = [
       "ap": 0
     },
     "description": "Internal structural bracing for a synthetic limb (+25% Structure Points to limb, +25% Base Cost).",
-    "mechanic": "+25% Structure Points to synthetic limb. Costs 1 CP, 2 Nodes. Craft DC 15 (640 Cr base / +25% limb cost).",
+    "mechanic": "+25% Structure Points to synthetic limb. Costs 1 CP, 2 Nodes. Craft CR 15 (640 Cr base / +25% limb cost).",
     "keywords": "reinforced frame, augmentation, limb upgrade, tl-3",
     "negative_keywords": "unaugmented, pure-organic",
     "augmentation_type": "aug_type-musculoskeletal",
@@ -7749,7 +8049,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "body_location": "loc-torso",
     "modifiers": [],
     "modifications": [],
-    "body": "Category: **4.4 Limb Upgrades**\n\nInternal structural bracing for a synthetic limb (+25% Structure Points to limb, +25% Base Cost).\n\n**Mechanics:** +25% Structure Points to synthetic limb. Costs 1 CP, 2 Nodes. Craft DC 15 (640 Cr base / +25% limb cost).",
+    "body": "Category: **4.4 Limb Upgrades**\n\nInternal structural bracing for a synthetic limb (+25% Structure Points to limb, +25% Base Cost).\n\n**Mechanics:** +25% Structure Points to synthetic limb. Costs 1 CP, 2 Nodes. Craft CR 15 (640 Cr base / +25% limb cost).",
     "body_location_detail": "Limb",
     "augmentation_type_detail": "Limb Upgrade",
     "recommended_tl": [
@@ -7757,7 +8057,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "sabatons-wearable",
@@ -7785,7 +8087,7 @@ export const DEFAULT_AUGMENTATIONS = [
       "ap": 0
     },
     "description": "Wearable pseudo-cybernetic lower-leg greaves and boots hosting 10 Nodes per boot.",
-    "mechanic": "2d6 Blunt unarmed kick damage, DR 10, 10 Nodes (Each). Movement modifications must match on both legs. Craft DC 10 (160 Cr).",
+    "mechanic": "2d6 Blunt unarmed kick damage, DR 10, 10 Nodes (Each). Movement modifications must match on both legs. Craft CR 10 (160 Cr).",
     "keywords": "sabatons (wearable pseudo-cybernetic), augmentation, pseudo-cybernetic, tl-3",
     "negative_keywords": "unaugmented, pure-organic",
     "augmentation_type": "aug_type-wearable",
@@ -7793,7 +8095,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "body_location": "loc-left-leg",
     "modifiers": [],
     "modifications": [],
-    "body": "Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**\n\nWearable pseudo-cybernetic lower-leg greaves and boots hosting 10 Nodes per boot.\n\n**Mechanics:** 2d6 Blunt unarmed kick damage, DR 10, 10 Nodes (Each). Movement modifications must match on both legs. Craft DC 10 (160 Cr).",
+    "body": "Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**\n\nWearable pseudo-cybernetic lower-leg greaves and boots hosting 10 Nodes per boot.\n\n**Mechanics:** 2d6 Blunt unarmed kick damage, DR 10, 10 Nodes (Each). Movement modifications must match on both legs. Craft CR 10 (160 Cr).",
     "body_location_detail": "Lower Legs",
     "augmentation_type_detail": "Pseudo-Cybernetic",
     "recommended_tl": [
@@ -7801,7 +8103,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "scrambler",
@@ -7846,7 +8150,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-torso",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Military grade encryption.\r\n**Nodes:** 1",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Military grade encryption.\r\n**Nodes:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -7854,7 +8158,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "sectional-joint",
@@ -7908,7 +8214,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "sensory-recorder",
@@ -7953,7 +8261,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-torso",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Records all 5 sensations (SimStim).\r\n**Nodes:** 2",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Records all 5 sensations (SimStim).\r\n**Nodes:** 2",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -7961,7 +8269,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "sensory-shunt",
@@ -8006,7 +8316,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** Selectively turn off specific physical senses.\r\n**Nodes:** 1",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** Selectively turn off specific physical senses.\r\n**Nodes:** 1",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -8014,7 +8324,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "servo-arm",
@@ -8067,7 +8379,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "shadow-glass-bone-lacing",
@@ -8111,7 +8425,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 4"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "shielding",
@@ -8165,7 +8481,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "shift-tacts",
@@ -8210,7 +8528,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-torso",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Color-changing or patterned contact lenses.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Color-changing or patterned contact lenses.",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -8218,7 +8536,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "shock-knuckles",
@@ -8272,7 +8592,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "shoulder-mount",
@@ -8300,7 +8622,7 @@ export const DEFAULT_AUGMENTATIONS = [
       "ap": 0
     },
     "description": "Smart-linked shoulder turret harness providing independent ranged weapon mounting.",
-    "mechanic": "Provides 10 Nodes on Torso (Shoulder) and mounts 1 ranged weapon with Smart-Link targeting (0 CP). Craft DC 15 (640 Cr).",
+    "mechanic": "Provides 10 Nodes on Torso (Shoulder) and mounts 1 ranged weapon with Smart-Link targeting (0 CP). Craft CR 15 (640 Cr).",
     "keywords": "shoulder mount (wearable), augmentation, pseudo-cybernetic, tl-3",
     "negative_keywords": "unaugmented, pure-organic",
     "augmentation_type": "aug_type-wearable",
@@ -8308,7 +8630,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "body_location": "loc-torso",
     "modifiers": [],
     "modifications": [],
-    "body": "Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**\n\nSmart-linked shoulder turret harness providing independent ranged weapon mounting.\n\n**Mechanics:** Provides 10 Nodes on Torso (Shoulder) and mounts 1 ranged weapon with Smart-Link targeting (0 CP). Craft DC 15 (640 Cr).",
+    "body": "Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**\n\nSmart-linked shoulder turret harness providing independent ranged weapon mounting.\n\n**Mechanics:** Provides 10 Nodes on Torso (Shoulder) and mounts 1 ranged weapon with Smart-Link targeting (0 CP). Craft CR 15 (640 Cr).",
     "body_location_detail": "Torso (Shoulder)",
     "augmentation_type_detail": "Pseudo-Cybernetic",
     "recommended_tl": [
@@ -8316,7 +8638,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "skate-foot",
@@ -8370,7 +8694,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "skill-circuitry",
@@ -8415,7 +8741,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** +2/+4/+6 to one skill (Reprogrammable).\r\n**Nodes:** 1",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** +2/+4/+6 to one skill (Reprogrammable).\r\n**Nodes:** 1",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -8423,7 +8749,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "skill-plexus",
@@ -8431,16 +8759,16 @@ export const DEFAULT_AUGMENTATIONS = [
     "category": "augmentations",
     "location": "loc-torso",
     "nodes": 3,
-    "cost": 2560,
-    "design_dc": 20,
-    "craft_dc": 20,
+    "cost": 10240,
+    "design_dc": 25,
+    "craft_dc": 25,
     "description": "Socket for 4 Skill Circuits.",
     "stigma": "None",
     "type": "aug_type-musculoskeletal",
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 2560,
+      "credits": 10240,
       "nodes": 3,
       "sockets": 0,
       "strain": 0,
@@ -8468,7 +8796,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Socket for 4 Skill Circuits.\r\n**Nodes:** 3",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Socket for 4 Skill Circuits.\r\n**Nodes:** 3",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -8476,7 +8804,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "skinlike-synthskin",
@@ -8487,7 +8817,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "cost": 10240,
     "design_dc": 25,
     "craft_dc": 25,
-    "description": "Looks real (DC 25 Awareness to spot).",
+    "description": "Looks real (CR 25 Alertness to spot).",
     "bp_cost": 1,
     "stigma": "None",
     "type": "aug_type-musculoskeletal",
@@ -8522,7 +8852,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **4.3 Limb Upgrades (1 CP Per Upgrade)**\r\n\r\n**Effect:** Looks real (DC 25 Awareness to spot).\r\n**Nodes:** 0",
+    "body": "Category: **4.3 Limb Upgrades (1 CP Per Upgrade)**\r\n\r\n**Effect:** Looks real (CR 25 Alertness to spot).\r\n**Nodes:** 0",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Prosthetic",
     "recommended_tl": [
@@ -8530,7 +8860,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "skinwatch",
@@ -8575,7 +8907,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-systemic",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Subdermal LED timepiece and calendar.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Subdermal LED timepiece and calendar.",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -8583,7 +8915,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "skull-plating",
@@ -8636,7 +8970,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "smart-goggles",
@@ -8689,7 +9025,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "smart-link",
@@ -8734,7 +9072,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Wireless Mech Link with +2 Gear bonus.\r\n**Nodes:** 1",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Wireless Mech Link with +2 Gear bonus.\r\n**Nodes:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -8742,7 +9080,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "smuggling-compartment",
@@ -8796,7 +9136,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "sound-damper",
@@ -8841,7 +9183,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-head",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Immune to loud noise/deafening.\r\n**Nodes:** 1",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Immune to loud noise/deafening.\r\n**Nodes:** 1",
     "body_location_detail": "Head (Sensory / Vocal)",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -8849,7 +9191,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "speed-boost-legs",
@@ -8903,7 +9247,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "spike-fist-needle",
@@ -8957,7 +9303,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "stabilizer",
@@ -9010,7 +9358,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "sub-dermal-chitin-plating",
@@ -9054,7 +9404,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "subdermal-pocket",
@@ -9099,7 +9451,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-systemic",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** 2x4 inch concealed pocket for data chips.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** 2x4 inch concealed pocket for data chips.",
     "body_location_detail": "Full Body / Systemic",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -9107,7 +9459,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "sun-fire-vambraces",
@@ -9151,7 +9505,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 4"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "surrogate-uplink",
@@ -9196,7 +9552,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Virtually Remote a Synthetic Body.\r\n**Nodes:** 2",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Virtually Remote a Synthetic Body.\r\n**Nodes:** 2",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -9204,7 +9560,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "symbiotic-venom-gland",
@@ -9248,7 +9606,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "synaptic-accelerator",
@@ -9259,7 +9619,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "cost": 10240,
     "design_dc": 25,
     "craft_dc": 25,
-    "description": "Push past bio-limits. +1 Action Point 1/day.",
+    "description": "Pushes nervous throughput past biological ceilings; once per day (1/day), grants 1 free unpenalized bonus action on the LAW-45 7-action line without advancing -5 iterative multi-action penalties.",
     "stigma": "None",
     "type": "aug_type-musculoskeletal",
     "costs": {
@@ -9293,7 +9653,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-head",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Push past bio-limits. +1 Action Point 1/day.\r\n**Nodes:** 3",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Pushes nervous throughput past biological ceilings; once per day (1/day), grants 1 free unpenalized bonus action on the LAW-45 7-action line without advancing -5 iterative multi-action penalties.\r\n**Nodes:** 3",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -9301,7 +9661,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "synaptic-mask",
@@ -9346,7 +9708,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-head",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Checks vs Mental Effects at Advantage.\r\n**Nodes:** 2",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Checks vs Mental Effects at Advantage.\r\n**Nodes:** 2",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -9354,7 +9716,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "synth-organ",
@@ -9400,7 +9764,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3\\)**\r\n\r\n**Nodes:** 5\r\n**Sockets:** 0",
+    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**\r\n\r\n**Nodes:** 5\r\n**Sockets:** 0",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Prosthetic",
     "recommended_tl": [
@@ -9408,7 +9772,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "synth-tentacle",
@@ -9419,7 +9785,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "cost": 163840,
     "design_dc": 35,
     "craft_dc": 35,
-    "description": "**Modifier:** As Synth Arm, +100% Cost, +10 DC.\r\n**Nodes:** 15",
+    "description": "**Modifier:** As Synth Arm, +100% Cost, +10 CR.\r\n**Nodes:** 15",
     "stigma": "None",
     "type": "aug_type-musculoskeletal",
     "costs": {
@@ -9453,7 +9819,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-left-arm",
-    "body": "Category: **4.4 Exotic Limbs (TL 4\\)**\r\n\r\n**Modifier:** As Synth Arm, +100% Cost, +10 DC.\r\n**Nodes:** 15",
+    "body": "Category: **4.4 Exotic Limbs (TL 4)**\r\n\r\n**Modifier:** As Synth Arm, +100% Cost, +10 CR.\r\n**Nodes:** 15",
     "body_location_detail": "Arms / Hands",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -9461,7 +9827,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 35,
+    "design_cr": 35
   },
   {
     "id": "synth-wing",
@@ -9472,7 +9840,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "cost": 40960,
     "design_dc": 30,
     "craft_dc": 30,
-    "description": "**Modifier:** As Leg (Flight), +100% Cost, +5 DC.\r\n**Nodes:** 20",
+    "description": "**Modifier:** As Leg (Flight), +100% Cost, +5 CR.\r\n**Nodes:** 20",
     "stigma": "None",
     "type": "aug_type-musculoskeletal",
     "costs": {
@@ -9506,7 +9874,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-left-leg",
-    "body": "Category: **4.4 Exotic Limbs (TL 4\\)**\r\n\r\n**Modifier:** As Leg (Flight), +100% Cost, +5 DC.\r\n**Nodes:** 20",
+    "body": "Category: **4.4 Exotic Limbs (TL 4)**\r\n\r\n**Modifier:** As Leg (Flight), +100% Cost, +5 CR.\r\n**Nodes:** 20",
     "body_location_detail": "Legs / Feet",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -9514,7 +9882,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "tail",
@@ -9567,7 +9937,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "targeting",
@@ -9612,7 +9984,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-torso",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Sync to Smart Link. +2 Ranged Attack.\r\n**Nodes:** 1",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Sync to Smart Link. +2 Ranged Attack.\r\n**Nodes:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -9620,7 +9992,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "tech-hair",
@@ -9665,7 +10039,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-torso",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Color/light emitting hair; styleable via app.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Color/light emitting hair; styleable via app.",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -9673,7 +10047,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "telekinetic-anchor-crystals",
@@ -9717,7 +10093,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 4"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "teleoptic",
@@ -9762,7 +10140,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-head",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Telescopic zoom. Range penalties 1/2.\r\n**Nodes:** 1",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Telescopic zoom. Range penalties 1/2.\r\n**Nodes:** 1",
     "body_location_detail": "Head (Ocular)",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -9770,7 +10148,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "telescoping-limb",
@@ -9824,7 +10204,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "temporal-stutter",
@@ -9869,7 +10251,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-metaphysical",
     "body_location": "loc-torso",
-    "body": "Category: **9\\. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Extra turn (Time Stop) 1/day.\r\n**CP:** 6",
+    "body": "Category: **9. TL5 Advanced Augmentations**\r\n\r\n**Effect:** Extra turn (Time Stop) 1/day.\r\n**CP:** 6",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Esoteric",
     "recommended_tl": [
@@ -9877,7 +10259,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 35,
+    "design_cr": 35
   },
   {
     "id": "thermograph",
@@ -9922,7 +10306,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-torso",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** See IR and heat patterns.\r\n**Nodes:** 2",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** See IR and heat patterns.\r\n**Nodes:** 2",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -9930,7 +10314,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "tool-hand",
@@ -9984,7 +10370,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "toxin-filter-liver",
@@ -10028,7 +10416,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "tracking-scanner",
@@ -10073,7 +10463,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-torso",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Retinal crosshairs. Move penalties 1/2.\r\n**Nodes:** 1",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Retinal crosshairs. Move penalties 1/2.\r\n**Nodes:** 1",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -10081,7 +10471,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "trans-cerebral",
@@ -10126,7 +10518,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-head",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Brain transplant into other body/system.\r\n**Nodes:** 5",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Brain transplant into other body/system.\r\n**Nodes:** 5",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -10134,7 +10526,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "translator-implant",
@@ -10179,7 +10573,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-neural",
     "body_location": "loc-head",
-    "body": "Category: **7\\. Brain Modifications (TL 3\\)**\r\n\r\n**Effect:** Contains most Languages/Dialects.\r\n**Nodes:** 1",
+    "body": "Category: **7. Brain Modifications (TL 3)**\r\n\r\n**Effect:** Contains most Languages/Dialects.\r\n**Nodes:** 1",
     "body_location_detail": "Head / Cranium",
     "augmentation_type_detail": "Neural",
     "recommended_tl": [
@@ -10187,7 +10581,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "trauma-response",
@@ -10240,7 +10636,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "turn-on-nails",
@@ -10285,7 +10683,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-negligible",
     "body_location": "loc-torso",
-    "body": "Category: **3\\. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Nails that change color, length, or pattern.",
+    "body": "Category: **3. The Civilian Standard (Fashionware & Utilities)**\r\n\r\n**Effect/Description:** Nails that change color, length, or pattern.",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Fashionware",
     "recommended_tl": [
@@ -10293,7 +10691,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "upper-arm",
@@ -10301,7 +10701,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "category": "augmentations",
     "location": "loc-left-arm",
     "nodes": 15,
-    "cost": 4457,
+    "cost": 4480,
     "durability": "15",
     "design_dc": 22,
     "craft_dc": 22,
@@ -10311,7 +10711,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 4457,
+      "credits": 4480,
       "nodes": 15,
       "sockets": 0,
       "strain": 0,
@@ -10339,7 +10739,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-left-arm",
-    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3\\)**\r\n\r\n**Nodes:** 15\r\n**Sockets:** 3\\\\",
+    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**\r\n\r\n**Nodes:** 15\r\n**Sockets:** 3\\\\",
     "body_location_detail": "Arms / Hands",
     "augmentation_type_detail": "Prosthetic",
     "recommended_tl": [
@@ -10347,7 +10747,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 22,
+    "design_cr": 22
   },
   {
     "id": "upper-leg-thigh",
@@ -10355,7 +10757,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "category": "augmentations",
     "location": "loc-left-leg",
     "nodes": 20,
-    "cost": 4457,
+    "cost": 4480,
     "durability": "20",
     "design_dc": 22,
     "craft_dc": 22,
@@ -10365,7 +10767,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 4457,
+      "credits": 4480,
       "nodes": 20,
       "sockets": 0,
       "strain": 0,
@@ -10393,7 +10795,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-left-leg",
-    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3\\)**\r\n\r\n**Nodes:** 20\r\n**Sockets:** 4\\\\",
+    "body": "Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**\r\n\r\n**Nodes:** 20\r\n**Sockets:** 4\\\\",
     "body_location_detail": "Legs / Feet",
     "augmentation_type_detail": "Prosthetic",
     "recommended_tl": [
@@ -10401,7 +10803,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 22,
+    "design_cr": 22
   },
   {
     "id": "voice-disguiser",
@@ -10446,7 +10850,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-sensory",
     "body_location": "loc-head",
-    "body": "Category: **6\\. Sensory Modifications (TL 3\\)**\r\n\r\n**Effect:** Perfect mimicry; +4 Bluff (Audio).\r\n**Nodes:** 1",
+    "body": "Category: **6. Sensory Modifications (TL 3)**\r\n\r\n**Effect:** Perfect mimicry; +4 Bluff (Audio).\r\n**Nodes:** 1",
     "body_location_detail": "Head (Sensory / Vocal)",
     "augmentation_type_detail": "Sensory",
     "recommended_tl": [
@@ -10454,7 +10858,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "water-refiltration",
@@ -10507,7 +10913,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "weapon-hand",
@@ -10561,7 +10969,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "weapon-servo-rig",
@@ -10589,7 +10999,7 @@ export const DEFAULT_AUGMENTATIONS = [
       "ap": 0
     },
     "description": "Articulated side/back servo-arm harness designed to stabilize and support two-handed heavy weapons.",
-    "mechanic": "Provides 10 internal Nodes and stabilizes 2H Heavy Weapons (0 CP). Requires Interface Port. Craft DC 15 (640 Cr).",
+    "mechanic": "Provides 10 internal Nodes and stabilizes 2H Heavy Weapons (0 CP). Requires Interface Port. Craft CR 15 (640 Cr).",
     "keywords": "weapon servo rig (wearable), augmentation, pseudo-cybernetic, tl-3",
     "negative_keywords": "unaugmented, pure-organic",
     "augmentation_type": "aug_type-wearable",
@@ -10597,7 +11007,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "body_location": "loc-torso",
     "modifiers": [],
     "modifications": [],
-    "body": "Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**\n\nArticulated side/back servo-arm harness designed to stabilize and support two-handed heavy weapons.\n\n**Mechanics:** Provides 10 internal Nodes and stabilizes 2H Heavy Weapons (0 CP). Requires Interface Port. Craft DC 15 (640 Cr).",
+    "body": "Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**\n\nArticulated side/back servo-arm harness designed to stabilize and support two-handed heavy weapons.\n\n**Mechanics:** Provides 10 internal Nodes and stabilizes 2H Heavy Weapons (0 CP). Requires Interface Port. Craft CR 15 (640 Cr).",
     "body_location_detail": "Torso (Side)",
     "augmentation_type_detail": "Pseudo-Cybernetic",
     "recommended_tl": [
@@ -10605,7 +11015,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "web-foot",
@@ -10659,7 +11071,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "xr-imager",
@@ -10704,7 +11118,7 @@ export const DEFAULT_AUGMENTATIONS = [
     "negative_keywords": "pure-organic-baseline, unaugmented, technophobe, primitive",
     "augmentation_type": "aug_type-musculoskeletal",
     "body_location": "loc-torso",
-    "body": "Category: **8\\. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Terahertz radiation. See thru objects to 10ft.\r\n**Nodes:** 3",
+    "body": "Category: **8. TL4 Enhanced Augmentations**\r\n\r\n**Effect:** Terahertz radiation. See thru objects to 10ft.\r\n**Nodes:** 3",
     "body_location_detail": "Torso / Core",
     "augmentation_type_detail": "Cybernetic",
     "recommended_tl": [
@@ -10712,7 +11126,9 @@ export const DEFAULT_AUGMENTATIONS = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   }
 ];
 export const getAugmentationById = (id) => DEFAULT_AUGMENTATIONS.find(a => a.id === id);

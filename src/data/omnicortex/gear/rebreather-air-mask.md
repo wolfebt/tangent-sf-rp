@@ -36,6 +36,8 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 10
 design_dc: 10
+craft_cr: 10
+design_cr: 10
 ---
 Facial mask recycling exhaled carbon dioxide and filtering atmospheric toxins.
 

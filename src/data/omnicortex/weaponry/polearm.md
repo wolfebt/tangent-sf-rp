@@ -46,7 +46,9 @@ cost: 160
 special: 'Reach, Trip'
 mechanic: >-
   Damage: 2d6 (Kinetic) | Range: 10ft Reach | Ammo: - | Special: Reach, Trip |
-  Craft DC: 10 (160 Cr)
+  Craft CR: 10 (160 Cr)
+craft_cr: 10
+design_cr: 10
 ---
 Heavy axe-and-spike head mounted on a long haft for sweeping reach and trip attacks.
 

@@ -45,6 +45,8 @@ description: >-
 mechanic: 'DR 10, SP 10. Penalty: None. Locations: Head. Base Sockets: 1.'
 keywords: 'helmet (standard), armor, defense, dr-10, lightweight, tl-2'
 negative_keywords: 'unarmored, fragile, naked'
+craft_cr: 10
+design_cr: 10
 ---
 Open-faced or visored composite combat helmet protecting the cranium from shrapnel and impacts.
 

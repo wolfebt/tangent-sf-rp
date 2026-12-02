@@ -45,8 +45,10 @@ description: >-
   Classic cruciform or curved martial blade forged from high-carbon or alloy
   steel.
 mechanic: >-
-  Damage: 2d6 (Kinetic) | Range: - | Ammo: - | Special: Slashing | Craft DC: 10
+  Damage: 2d6 (Kinetic) | Range: - | Ammo: - | Special: Slashing | Craft CR: 10
   (160 Cr)
+craft_cr: 10
+design_cr: 10
 ---
 Classic cruciform or curved martial blade forged from high-carbon or alloy steel.
 

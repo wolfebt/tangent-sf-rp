@@ -44,9 +44,11 @@ description: >-
   efficiency.
 mechanic: >-
   Damage: 1d10 (Thermal (Pyro/Cryo)) | Range: 75ft | Ammo: 30 | Special:
-  Penetrating 5, TL3 | Craft DC: 15 (640 Cr)
+  Penetrating 5, TL3 | Craft CR: 15 (640 Cr)
 keywords: 'medium laser (pistol), weapon, energy pistol, thermal (pyro/cryo), tl-3'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 15
+design_cr: 15
 ---
 Military-spec pulse laser pistol with Penetrating 5 and high energy efficiency.
 

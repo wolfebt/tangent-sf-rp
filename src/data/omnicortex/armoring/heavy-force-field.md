@@ -52,6 +52,8 @@ mechanic: >-
   to 0 SP.
 keywords: 'heavy force field (backpack), armor, defense, dr-20, device, tl-4'
 negative_keywords: 'unarmored, fragile, naked'
+craft_cr: 25
+design_cr: 25
 ---
 Heavy backpack-mounted capacitor array projecting a high-output personal fortress barrier.
 

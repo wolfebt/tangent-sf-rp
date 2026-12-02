@@ -21,7 +21,7 @@ body_locations:
 coverage: Standard
 craft_dc: 28
 design_dc: 28
-cost: 23525
+cost: 23552
 component_slots: 2
 sockets:
   max: 2
@@ -31,7 +31,7 @@ sockets:
 costs:
   cp: 0
   bp: 0
-  credits: 23525
+  credits: 23552
   nodes: 0
   sockets: 0
   strain: 0
@@ -52,6 +52,8 @@ mechanic: >-
   attacks.
 keywords: 'distortion field (displacement), armor, defense, dr-10, device, tl-5'
 negative_keywords: 'unarmored, fragile, naked'
+craft_cr: 28
+design_cr: 28
 ---
 Refractive spatial-phase emitter that blurs the wearer’s position and bends incoming trajectories.
 

@@ -39,6 +39,8 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 5
 design_dc: 5
+craft_cr: 5
+design_cr: 5
 ---
 Personal touchscreen computing tablet for accessing maps, local data networks, and files.
 

@@ -44,7 +44,9 @@ cost: 10240
 special: '10ft Blast, Freeze, TL3'
 mechanic: >-
   Damage: 3d8 Cryo (Thermal (Pyro/Cryo)) | Range: 250ft | Ammo: 20 | Special:
-  10ft Blast, Freeze, TL3 | Craft DC: 25 (10,240 Cr)
+  10ft Blast, Freeze, TL3 | Craft CR: 25 (10,240 Cr)
+craft_cr: 25
+design_cr: 25
 ---
 Heavy endothermic projector that flash-freezes a 10ft blast zone.
 

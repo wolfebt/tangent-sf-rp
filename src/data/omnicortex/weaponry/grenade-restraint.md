@@ -42,9 +42,11 @@ special: '10ft Blast, Reflex/Might save'
 description: Tangle-foam or adhesive web grenade that snares targets in a 10ft blast.
 mechanic: >-
   Damage: Snare (Kinetic) | Range: 20ft (Thrown) / 100ft (Launched) | Ammo: 1 |
-  Special: 10ft Blast, Reflex/Might save | Craft DC: 10 (160 Cr)
+  Special: 10ft Blast, Reflex/Might save | Craft CR: 10 (160 Cr)
 keywords: 'grenade, restraint, weapon, kinetic, tl-3'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 10
+design_cr: 10
 ---
 Tangle-foam or adhesive web grenade that snares targets in a 10ft blast.
 

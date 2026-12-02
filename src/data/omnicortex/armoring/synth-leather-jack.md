@@ -49,6 +49,8 @@ collection: armoring
 armor_class: Lightweight
 armor_type: Lightweight
 mobility_penalty: 0
+craft_cr: 10
+design_cr: 10
 ---
 A textured bodysuit or jacket made from chemically treated synthetic leather. Common among spacers and urban youth.
 

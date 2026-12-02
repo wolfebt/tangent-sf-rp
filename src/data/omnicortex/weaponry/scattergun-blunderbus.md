@@ -44,8 +44,10 @@ cost: 640
 special: '+10ft spread, -1d damage (Point Blank 10ft: +5 Strike / Advantage Dmg'
 mechanic: >-
   Damage: 6d8 (Kinetic) | Range: 25ft cone | Ammo: 10 | Special: +10ft spread,
-  -1d damage (Point Blank 10ft: +5 Strike / Advantage Dmg | Craft DC: 15 (640
+  -1d damage (Point Blank 10ft: +5 Strike / Advantage Dmg | Craft CR: 15 (640
   Cr)
+craft_cr: 15
+design_cr: 15
 ---
 Wide-mouth room-clearing scattergun unleashing a broad 25ft shrapnel cone.
 

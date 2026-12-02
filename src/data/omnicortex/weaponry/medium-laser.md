@@ -44,7 +44,9 @@ cost: 10240
 special: 'Penetrating 10, TL3'
 mechanic: >-
   Damage: 4d8 (Thermal (Pyro/Cryo)) | Range: 750ft | Ammo: 60 | Special:
-  Penetrating 10, TL3 | Craft DC: 25 (10,240 Cr)
+  Penetrating 10, TL3 | Craft CR: 25 (10,240 Cr)
+craft_cr: 25
+design_cr: 25
 ---
 Heavy infantry laser cannon designed for sustained anti-armor fire at 750ft.
 

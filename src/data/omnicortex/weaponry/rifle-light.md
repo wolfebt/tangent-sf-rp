@@ -44,7 +44,9 @@ special: High Capacity
 description: Lightweight high-capacity carbine or assault rifle.
 mechanic: >-
   Damage: 1d8 (Kinetic) | Range: 200ft | Ammo: 60 | Special: High Capacity |
-  Craft DC: 15 (640 Cr)
+  Craft CR: 15 (640 Cr)
+craft_cr: 15
+design_cr: 15
 ---
 Lightweight high-capacity carbine or assault rifle.
 

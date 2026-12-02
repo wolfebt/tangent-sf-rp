@@ -44,9 +44,11 @@ description: >-
   save to remain standing.
 mechanic: >-
   Damage: Frictionless oil (Kinetic) | Range: 20ft (Thrown) / 100ft (Launched) |
-  Ammo: 1 | Special: 20ft Blast, Reflex CR 20 | Craft DC: 10 (160 Cr)
+  Ammo: 1 | Special: 20ft Blast, Reflex CR 20 | Craft CR: 10 (160 Cr)
 keywords: 'grenade, slick, weapon, kinetic, tl-3'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 10
+design_cr: 10
 ---
 Coats a 20ft area in frictionless polymer lubricant requiring a CR 20 Reflex save to remain standing.
 

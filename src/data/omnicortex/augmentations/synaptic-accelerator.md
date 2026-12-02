@@ -7,7 +7,10 @@ nodes: 3
 cost: 10240
 design_dc: 25
 craft_dc: 25
-description: Push past bio-limits. +1 Action Point 1/day.
+description: >-
+  Pushes nervous throughput past biological ceilings; once per day (1/day),
+  grants 1 free unpenalized bonus action on the LAW-45 7-action line without
+  advancing -5 iterative multi-action penalties.
 stigma: None
 type: aug_type-musculoskeletal
 costs:
@@ -40,8 +43,10 @@ body_location_detail: Head / Cranium
 body_location: loc-head
 augmentation_type_detail: Cybernetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 25
+design_cr: 25
 ---
-Category: **8\. TL4 Enhanced Augmentations**
+Category: **8. TL4 Enhanced Augmentations**
 
-**Effect:** Push past bio-limits. +1 Action Point 1/day.
+**Effect:** Pushes nervous throughput past biological ceilings; once per day (1/day), grants 1 free unpenalized bonus action on the LAW-45 7-action line without advancing -5 iterative multi-action penalties.
 **Nodes:** 3

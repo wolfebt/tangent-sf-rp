@@ -52,6 +52,8 @@ collection: armoring
 armor_class: Heavyweight
 armor_type: Battle Suit (Heavy)
 mobility_penalty: -2
+craft_cr: 30
+design_cr: 30
 ---
 Ancient ceramic or stone-composite armor etched with glowing defensive sigils. It is heavy but resonates with the wearer's aura.
 

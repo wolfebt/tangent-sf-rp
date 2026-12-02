@@ -44,7 +44,9 @@ special: 'Solid Slug (Point Blank 10ft: +5 Strike / Advantage Dmg'
 description: Combat shotgun chambered for heavy solid sabot slugs.
 mechanic: >-
   Damage: 5d8 (Kinetic) | Range: 50ft | Ammo: 10 | Special: Solid Slug (Point
-  Blank 10ft: +5 Strike / Advantage Dmg | Craft DC: 15 (640 Cr)
+  Blank 10ft: +5 Strike / Advantage Dmg | Craft CR: 15 (640 Cr)
+craft_cr: 15
+design_cr: 15
 ---
 Combat shotgun chambered for heavy solid sabot slugs.
 

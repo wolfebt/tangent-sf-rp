@@ -42,9 +42,11 @@ special: 'Dissolve, TL5'
 description: TL5 subatomic sidearm that dissolves molecular bonds on impact.
 mechanic: >-
   Damage: 2d6 Corrosive (Corrosive (Acid)) | Range: 25ft | Ammo: 10 | Special:
-  Dissolve, TL5 | Craft DC: 25 (10,240 Cr)
+  Dissolve, TL5 | Craft CR: 25 (10,240 Cr)
 keywords: 'disintegrator (pistol), weapon, energy pistol, corrosive (acid), tl-5'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 25
+design_cr: 25
 ---
 TL5 subatomic sidearm that dissolves molecular bonds on impact.
 

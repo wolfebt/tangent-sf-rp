@@ -12,7 +12,7 @@ coverage: Reinforced
 costs:
   cp: 0
   bp: 0
-  credits: 4457
+  credits: 4480
   nodes: 0
   sockets: 0
   strain: 0
@@ -47,11 +47,13 @@ body_locations:
   - loc-right-leg
 craft_dc: 22
 design_dc: 22
-cost: 4457
+cost: 4480
 component_slots: 8
 mechanic: >-
   DR 20, SP 40. Penalty: -2 Agility, -5ft Speed. Locations: Head, Torso, Arms,
   Legs. Base Sockets: 8.
+craft_cr: 22
+design_cr: 22
 ---
 Reinforced shock-trooper carapace plating covering the entire body in high-density composite.
 

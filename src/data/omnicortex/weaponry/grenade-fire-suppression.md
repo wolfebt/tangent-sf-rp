@@ -44,9 +44,11 @@ description: >-
   30pt thermal protection.
 mechanic: >-
   Damage: Foam (Thermal (Pyro/Cryo)) | Range: 20ft (Thrown) / 100ft (Launched) |
-  Ammo: 1 | Special: 20ft Blast, 30pt Protection | Craft DC: 8 (92 Cr)
+  Ammo: 1 | Special: 20ft Blast, 30pt Protection | Craft CR: 8 (92 Cr)
 keywords: 'grenade, fire suppression, weapon, thermal (pyro/cryo), tl-2'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 8
+design_cr: 8
 ---
 Rapid-expanding endothermic foam canister that extinguishes fires and grants 30pt thermal protection.
 

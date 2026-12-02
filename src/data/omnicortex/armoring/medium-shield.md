@@ -48,6 +48,8 @@ mechanic: '+2 Shield Bonus to Defense. DR 10, SP 25. Base Sockets: 2.'
 keywords: 'medium / riot shield, armor, defense, dr-10, mediumweight, tl-2'
 negative_keywords: 'unarmored, fragile, naked'
 carried_shield: +2 Defense
+craft_cr: 10
+design_cr: 10
 ---
 Transparent polycarbonate or alloy tactical shield used by security and breach teams.
 

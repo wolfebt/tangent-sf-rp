@@ -34,6 +34,8 @@ body_location_detail: Full Skeleton
 body_location: loc-systemic
 augmentation_type_detail: Meta-Augmentation (Structural)
 augmentation_type: aug_type-metaphysical
+craft_cr: 25
+design_cr: 25
 ---
 Category: **Metaphysical: Structural & Systemic Overlays**
 

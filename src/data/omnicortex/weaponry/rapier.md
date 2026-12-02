@@ -44,7 +44,9 @@ special: 'Finesse, Piercing'
 description: 'Slender, sharply pointed dueling sword designed for agile precision thrusts.'
 mechanic: >-
   Damage: 1d8 (Kinetic) | Range: - | Ammo: - | Special: Finesse, Piercing |
-  Craft DC: 10 (160 Cr)
+  Craft CR: 10 (160 Cr)
+craft_cr: 10
+design_cr: 10
 ---
 Slender, sharply pointed dueling sword designed for agile precision thrusts.
 

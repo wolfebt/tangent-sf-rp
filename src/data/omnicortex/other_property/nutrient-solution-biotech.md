@@ -42,6 +42,8 @@ costs:
   strain: 0
   focus: 0
   ap: 0
+craft_cr: 0
+design_cr: 0
 ---
 # Biotech Nutrient Solution (1-Dose Sustenance Bath)
 

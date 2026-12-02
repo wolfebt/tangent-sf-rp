@@ -27,16 +27,18 @@ description: >-
   boot.
 mechanic: >-
   2d6 Blunt unarmed kick damage, DR 10, 10 Nodes (Each). Movement modifications
-  must match on both legs. Craft DC 10 (160 Cr).
+  must match on both legs. Craft CR 10 (160 Cr).
 keywords: 'sabatons (wearable pseudo-cybernetic), augmentation, pseudo-cybernetic, tl-3'
 negative_keywords: 'unaugmented, pure-organic'
 body_location_detail: Lower Legs
 body_location: loc-left-leg
 augmentation_type_detail: Pseudo-Cybernetic
 augmentation_type: aug_type-wearable
+craft_cr: 10
+design_cr: 10
 ---
 Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**
 
 Wearable pseudo-cybernetic lower-leg greaves and boots hosting 10 Nodes per boot.
 
-**Mechanics:** 2d6 Blunt unarmed kick damage, DR 10, 10 Nodes (Each). Movement modifications must match on both legs. Craft DC 10 (160 Cr).
+**Mechanics:** 2d6 Blunt unarmed kick damage, DR 10, 10 Nodes (Each). Movement modifications must match on both legs. Craft CR 10 (160 Cr).

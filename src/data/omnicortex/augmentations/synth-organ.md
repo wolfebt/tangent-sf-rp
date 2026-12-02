@@ -41,8 +41,10 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Prosthetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 20
+design_cr: 20
 ---
-Category: **4.1 Synth Limbs & Structural Integrity (TL 3\)**
+Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**
 
 **Nodes:** 5
 **Sockets:** 0

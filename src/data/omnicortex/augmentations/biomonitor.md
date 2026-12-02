@@ -40,7 +40,9 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Fashionware
 augmentation_type: aug_type-negligible
+craft_cr: 10
+design_cr: 10
 ---
-Category: **3\. The Civilian Standard (Fashionware & Utilities)**
+Category: **3. The Civilian Standard (Fashionware & Utilities)**
 
 **Effect/Description:** Vitals readout. +2 to Resist Torture/Drugs.

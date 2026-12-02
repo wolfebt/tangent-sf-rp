@@ -34,6 +34,8 @@ sockets:
   allocated: []
 modifiers: []
 modifications: []
+craft_cr: 15
+design_cr: 15
 ---
 Specialized heuristic software package requiring a Processor Rating (PR) of 2 or higher.
 

@@ -46,7 +46,9 @@ cost: 640
 special: 'Lethal/Non-Lethal, Stun'
 mechanic: >-
   Damage: 1d10 Voltic (Voltic (Electrical)) | Range: 25ft | Ammo: 20 | Special:
-  Lethal/Non-Lethal, Stun | Craft DC: 15 (640 Cr)
+  Lethal/Non-Lethal, Stun | Craft CR: 15 (640 Cr)
+craft_cr: 15
+design_cr: 15
 ---
 Directed electrical sidearm discharging high-voltage arcs with selectable stun mode.
 

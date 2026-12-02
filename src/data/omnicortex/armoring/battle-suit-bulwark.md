@@ -3,11 +3,11 @@ id: battle-suit-bulwark
 name: Battle Suit (Bulwark)
 category: Heavyweight
 dr: 30
-durability: 60
+durability: 80
 description: >-
   Maximum-density unpowered fortress armor turning the wearer into a walking
   bunker.
-sp: 60
+sp: 80
 coverage: Bulwark
 costs:
   cp: 0
@@ -50,9 +50,11 @@ design_dc: 30
 cost: 40960
 component_slots: 12
 mechanic: >-
-  DR 30, SP 60. Penalty: -3 Agility, -10ft Speed. Locations: Head, Torso, Arms,
+  DR 30, SP 80. Penalty: -3 Agility, -10ft Speed. Locations: Head, Torso, Arms,
   Legs. Base Sockets: 12.
+craft_cr: 30
+design_cr: 30
 ---
 Maximum-density unpowered fortress armor turning the wearer into a walking bunker.
 
-**Mechanics:** DR 30, SP 60. Penalty: -3 Agility, -10ft Speed. Locations: Head, Torso, Arms, Legs. Base Sockets: 12.
+**Mechanics:** DR 30, SP 80. Penalty: -3 Agility, -10ft Speed. Locations: Head, Torso, Arms, Legs. Base Sockets: 12.

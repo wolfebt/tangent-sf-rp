@@ -40,8 +40,10 @@ body_location_detail: Head / Cranium
 body_location: loc-head
 augmentation_type_detail: Esoteric
 augmentation_type: aug_type-metaphysical
+craft_cr: 35
+design_cr: 35
 ---
-Category: **9\. TL5 Advanced Augmentations**
+Category: **9. TL5 Advanced Augmentations**
 
 **Effect:** Consciousness migrated to another form.
 **CP:** 8

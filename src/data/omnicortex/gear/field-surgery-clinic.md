@@ -34,6 +34,8 @@ sockets:
   allocated: []
 modifiers: []
 modifications: []
+craft_cr: 15
+design_cr: 15
 ---
 Semi-portable sterile surgical suite and diagnostic trauma bay for field operations.
 

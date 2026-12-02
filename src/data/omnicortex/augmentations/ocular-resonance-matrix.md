@@ -37,6 +37,8 @@ body_location_detail: Head (Eyes)
 body_location: loc-head
 augmentation_type_detail: Meta-Augmentation (Sensory)
 augmentation_type: aug_type-metaphysical
+craft_cr: 20
+design_cr: 20
 ---
 Category: **Metaphysical: Sensory & Perception Implants**
 

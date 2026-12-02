@@ -50,6 +50,8 @@ negative_keywords: 'unarmored, fragile, naked, high-acrobatics'
 collection: armoring
 armor_class: Heavyweight
 armor_type: Heavy Armor
+craft_cr: 25
+design_cr: 25
 ---
 Extremely bulky armor designed for bomb disposal or plasma leaks.
 

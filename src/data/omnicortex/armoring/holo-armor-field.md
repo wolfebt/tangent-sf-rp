@@ -52,6 +52,8 @@ mechanic: >-
   barrier.
 keywords: 'holo-armor field (hard-light), armor, defense, dr-25, device, tl-5'
 negative_keywords: 'unarmored, fragile, naked'
+craft_cr: 35
+design_cr: 35
 ---
 Instantly manifests a weightless geometric shell of solid hard-light around the user.
 

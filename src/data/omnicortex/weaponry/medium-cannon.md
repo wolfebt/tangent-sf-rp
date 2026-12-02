@@ -11,7 +11,7 @@ wielding: Two-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 4457
+  credits: 4480
   nodes: 0
   sockets: 0
   strain: 0
@@ -39,12 +39,14 @@ ammunition: '10'
 rate_of_fire: Single
 craft_dc: 22
 design_dc: 22
-cost: 4457
+cost: 4480
 special: Direct Fire Cannon
 description: High-velocity 30mm cannon firing high-explosive armor-piercing rounds.
 mechanic: >-
   Damage: 5d8 (Kinetic) | Range: 500ft | Ammo: 10 | Special: Direct Fire Cannon
-  | Craft DC: 22 (4,457 Cr)
+  | Craft CR: 22 (4,480 Cr)
+craft_cr: 22
+design_cr: 22
 ---
 High-velocity 30mm cannon firing high-explosive armor-piercing rounds.
 

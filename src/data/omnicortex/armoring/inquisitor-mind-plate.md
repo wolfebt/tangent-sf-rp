@@ -2,7 +2,7 @@
 id: inquisitor-mind-plate
 category: Heavyweight
 name: Inquisitor's Mind-Plate
-cost: 23525
+cost: 23552
 craft_dc: 28
 design_dc: 28
 dr: 22
@@ -31,7 +31,7 @@ mechanic: >-
 costs:
   cp: 0
   bp: 0
-  credits: 23525
+  credits: 23552
   nodes: 0
   sockets: 0
   strain: 0
@@ -52,6 +52,8 @@ collection: armoring
 armor_class: Heavyweight
 armor_type: Full Body Armor (Heavy)
 mobility_penalty: -1
+craft_cr: 28
+design_cr: 28
 ---
 Heavy composite armor laced with psychic dampeners and sensory boosters. Designed to hunt rogue psychics and entities.
 

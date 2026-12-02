@@ -11,7 +11,7 @@ wielding: Two-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 160
+  credits: 40
   nodes: 0
   sockets: 0
   strain: 0
@@ -38,13 +38,15 @@ size: Large
 ammo: '-'
 ammunition: '-'
 rate_of_fire: Single
-craft_dc: 10
-design_dc: 10
-cost: 160
+craft_dc: 5
+design_dc: 5
+cost: 40
 special: 'Str 1, Reach, Trip'
 mechanic: >-
   Damage: 2d6 (Kinetic) | Range: 10ft Reach | Ammo: - | Special: Str 1, Reach,
-  Trip | Craft DC: 10 (160 Cr)
+  Trip | Craft CR: 5 (40 Cr)
+craft_cr: 5
+design_cr: 5
 ---
 Long martial pole-staff granting 10ft reach and trip leverage.
 

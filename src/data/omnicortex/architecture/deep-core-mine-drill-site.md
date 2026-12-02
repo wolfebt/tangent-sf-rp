@@ -49,6 +49,8 @@ keywords: >-
   deep core mine / drill site, architecture, structure, extraction, tl-3,
   inverted
 negative_keywords: 'mobile-infantry, personal-weapon, portable-trinket'
+craft_cr: 35
+design_cr: 35
 ---
 Inverted subterranean mining architecture spiraling deep into planetary strata with a central plasma drill vaporizing rock.
 

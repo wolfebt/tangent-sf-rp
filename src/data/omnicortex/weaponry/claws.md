@@ -7,7 +7,7 @@ classification: Melee (Slashing)
 wielding: Unarmed
 size: Fine
 damage: 1d6
-damage_type: damage-kinetic-blunt
+damage_type: damage-kinetic-slashing
 range: '-'
 ammo: '-'
 ammunition: '-'
@@ -44,9 +44,11 @@ description: >-
   combat.
 mechanic: >-
   Damage: 1d6 (Kinetic) | Range: - | Ammo: - | Special: Slashing, Unarmed |
-  Craft DC: 0 (10 Cr)
+  Craft CR: 0 (10 Cr)
 keywords: 'claws, weapon, melee, kinetic, tl-0'
 negative_keywords: 'extreme-range, sniper, orbital'
+craft_cr: 0
+design_cr: 0
 ---
 Sharp natural or retractable talons capable of raking targets in unarmed close combat.
 

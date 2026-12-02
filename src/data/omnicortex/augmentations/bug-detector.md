@@ -40,8 +40,10 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Sensory
 augmentation_type: aug_type-sensory
+craft_cr: 15
+design_cr: 15
 ---
-Category: **6\. Sensory Modifications (TL 3\)**
+Category: **6. Sensory Modifications (TL 3)**
 
 **Effect:** Sweep 30ft for active transmissions.
 **Nodes:** 1

@@ -2,26 +2,37 @@
 id: super-heavy-assault-mech
 category: mecha
 name: Super-Heavy Assault Mech (100-Ton)
+ssot_name: Super-Heavy Assault Mech
+aliases:
+  - Super-Heavy Assault Mech
+classification: Nautical Watercraft
 domain: Ground
-size: Huge
 frame: 100-Ton Bipedal Juggernaut
-cost: 163840
-craft_dc: 35
-sp: 550
+size: Gargantuan
+size_variants:
+  - Gargantuan
+scale_multiplier: 10
+sp: 500
+durability: 500
 dr: 50
-mounts: 16
-propulsion: Bipedal Fusion
-description: >-
-  A 100-ton bipedal monster clad in thick ablative armor and carrying enough
-  autocannons, lasers, and missile pods to level a city block and anchor a
-  battle line.
-mechanic: >-
-  100-Ton apex battle mech (SP 550, DR 50) mounting a massive autocannon,
-  lasers, and LRM racks. | SP: 550, DR: 50 | Craft DC: 35 (163,840 Cr)
+mounts: 50
+internal_mounts: 50
+garaging_mounts: 10
+propulsion: Heavy Bipedal
+crew: '1'
+role: 100-Ton / 110-st Command Mech (Piloted / PR 2 · Regime 2)
+armament: Rotary Siege Autocannon (Kinetic) & Ablative Plate
+tech_level: 3
+meta_level: 0
+craft_cr: 45
+craft_dc: 45
+design_cr: 45
+design_dc: 45
+cost: 2621440
 costs:
   cp: 0
   bp: 0
-  credits: 163840
+  credits: 2621440
   nodes: 0
   sockets: 0
   strain: 0
@@ -39,19 +50,36 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
-tech_level: 4
 keywords: >-
   super-heavy assault mech (100-ton), mecha, vehicle, mecha / walker, 100-ton
   bipedal juggernaut, tl-4
 negative_keywords: 'infantry-only, unmounted'
-meta_level: 0
-design_dc: 35
-classification: Mecha / Walker
-crew: '1'
-durability: 550
+description: >-
+  A 100-metric-ton (110-short-ton, Gargantuan x10 scale, 500 SP, 10 Mounts / 1.0
+  Module; WS 45 / CR 45 \= 2,621,440 Cr) heavy frontline command walker piloted
+  from a heavily reinforced torso cockpit (or remote / PR 2 Automata tactical
+  core) and engineered to draw and survive concentrated enemy fire. Clad in
+  thick sloped ablative composite armor (DR 25–30) and carrying a high-caliber
+  rotary siege autocannon plus secondary missile pods capable of suppressing
+  fortified defensive sectors, it serves as the anchor of a mechanized battle
+  line.
+mechanic: >-
+  Armament: Rotary Siege Autocannon (Kinetic) & Ablative Plate | Role: 100-Ton /
+  110-st Command Mech (Piloted / PR 2 · Regime 2) | Size: Gargantuan (x10, 500
+  SP, 50 Internal Mounts, 10 Garaging Mounts) | DR: 50 | Propulsion: Heavy
+  Bipedal | Crew: 1 | Craft CR: 45 (2,621,440 Cr)
+canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-A 100-ton bipedal monster clad in thick ablative armor and carrying enough autocannons, lasers, and missile pods to level a city block and anchor a battle line.
+A 100-metric-ton (110-short-ton, Gargantuan x10 scale, 500 SP, 10 Mounts / 1.0 Module; WS 45 / CR 45 \= 2,621,440 Cr) heavy frontline command walker piloted from a heavily reinforced torso cockpit (or remote / PR 2 Automata tactical core) and engineered to draw and survive concentrated enemy fire. Clad in thick sloped ablative composite armor (DR 25–30) and carrying a high-caliber rotary siege autocannon plus secondary missile pods capable of suppressing fortified defensive sectors, it serves as the anchor of a mechanized battle line.
 
-**Class:** Mecha / Walker (100-Ton Bipedal Juggernaut)
-**Propulsion:** Bipedal Fusion | **Crew:** 1
-**Mechanics:** 100-Ton apex battle mech (SP 550, DR 50) mounting a massive autocannon, lasers, and LRM racks. | SP: 550, DR: 50 | Craft DC: 35 (163,840 Cr)
+
+
+**Classification:** Nautical Watercraft (Super-Heavy Assault Mech)
+
+**Size & Rule-12 Hull:** Gargantuan (x10) | **SP:** 500 (Pre-Calculated) | **DR:** 50 | **Internal Mounts:** 50 | **Hangar Footprint:** 10 Mounts
+
+**Propulsion:** Heavy Bipedal | **Crew:** 1 | **Role:** 100-Ton / 110-st Command Mech (Piloted / PR 2 · Regime 2)
+
+**Primary Armament:** Rotary Siege Autocannon (Kinetic) & Ablative Plate
+
+**Valuation:** Craft CR 45 / Auto-Buy WS 45 (2,621,440 Cr)

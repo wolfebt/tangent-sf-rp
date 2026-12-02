@@ -12,7 +12,7 @@ coverage: Reinforced
 costs:
   cp: 0
   bp: 0
-  credits: 279
+  credits: 280
   nodes: 0
   sockets: 0
   strain: 0
@@ -46,9 +46,11 @@ body_locations:
   - loc-right-leg
 craft_dc: 12
 design_dc: 12
-cost: 279
+cost: 280
 component_slots: 3
 mechanic: 'DR 5, SP 15. Penalty: None. Locations: Torso, Arms, Legs. Base Sockets: 3.'
+craft_cr: 12
+design_cr: 12
 ---
 Full-length duster or trench coat interwoven with flexible impact-absorbing panels.
 

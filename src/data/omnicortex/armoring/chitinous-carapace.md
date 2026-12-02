@@ -52,6 +52,8 @@ collection: armoring
 armor_class: Heavyweight
 armor_type: Full Body Armor (Biotech)
 mobility_penalty: -1
+craft_cr: 25
+design_cr: 25
 ---
 Heavy, interlocking plates of bio-ceramic bone and insectoid chitin grown over a muscular underlay. Offers superior environmental adaptation.
 

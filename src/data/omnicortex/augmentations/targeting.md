@@ -40,8 +40,10 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Sensory
 augmentation_type: aug_type-sensory
+craft_cr: 20
+design_cr: 20
 ---
-Category: **6\. Sensory Modifications (TL 3\)**
+Category: **6. Sensory Modifications (TL 3)**
 
 **Effect:** Sync to Smart Link. +2 Ranged Attack.
 **Nodes:** 1

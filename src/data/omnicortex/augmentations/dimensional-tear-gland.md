@@ -35,6 +35,8 @@ body_location_detail: Head (Throat) or Hand (Palm)
 body_location: loc-head
 augmentation_type_detail: Meta-Augmentation (Offensive)
 augmentation_type: aug_type-metaphysical
+craft_cr: 30
+design_cr: 30
 ---
 Category: **Metaphysical: Offensive & Weaponized Implants**
 

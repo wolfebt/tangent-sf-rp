@@ -45,6 +45,8 @@ collection: armoring
 armor_class: Mediumweight
 armor_type: Mediumweight
 mobility_penalty: 0
+craft_cr: 10
+design_cr: 10
 ---
 A semi-rigid vest made of ceramic plates over a kevlar weave. Standard issue for police and private security.
 

@@ -2,7 +2,7 @@
 id: armored-pants-heavy
 name: Armored Pants (Heavy)
 category: Mediumweight
-dr: 10
+dr: 15
 durability: 20
 description: >-
   Heavy tactical greaves and plated combat trousers built for frontline
@@ -45,8 +45,10 @@ craft_dc: 15
 design_dc: 15
 cost: 640
 component_slots: 4
-mechanic: 'DR 10, SP 20. Penalty: -1 Agility. Locations: Legs. Base Sockets: 4.'
+mechanic: 'DR 15, SP 20. Penalty: -1 Agility. Locations: Legs. Base Sockets: 4.'
+craft_cr: 15
+design_cr: 15
 ---
 Heavy tactical greaves and plated combat trousers built for frontline firefights.
 
-**Mechanics:** DR 10, SP 20. Penalty: -1 Agility. Locations: Legs. Base Sockets: 4.
+**Mechanics:** DR 15, SP 20. Penalty: -1 Agility. Locations: Legs. Base Sockets: 4.

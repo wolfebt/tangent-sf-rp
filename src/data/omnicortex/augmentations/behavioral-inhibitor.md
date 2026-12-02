@@ -40,8 +40,10 @@ body_location_detail: Head / Cranium
 body_location: loc-head
 augmentation_type_detail: Neural
 augmentation_type: aug_type-neural
+craft_cr: 15
+design_cr: 15
 ---
-Category: **7\. Brain Modifications (TL 3\)**
+Category: **7. Brain Modifications (TL 3)**
 
 **Effect:** Forcibly blocks specific programmed actions.
 **Nodes:** 1

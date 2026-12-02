@@ -40,6 +40,8 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Cybernetic Armor
 augmentation_type: aug_type-dermal
+craft_cr: 15
+design_cr: 15
 ---
 Category: **5.1 Integrated Cybernetic Armor**
 

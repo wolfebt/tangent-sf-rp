@@ -32,6 +32,8 @@ body_location_detail: Limb / Chassis
 body_location: loc-torso
 augmentation_type_detail: Apex Nanoware
 augmentation_type: aug_type-nanotech
+craft_cr: 25
+design_cr: 25
 ---
 Category: **9. TL5 Advanced Augmentations**
 

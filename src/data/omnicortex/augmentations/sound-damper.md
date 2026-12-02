@@ -40,8 +40,10 @@ body_location_detail: Head (Sensory / Vocal)
 body_location: loc-head
 augmentation_type_detail: Sensory
 augmentation_type: aug_type-sensory
+craft_cr: 10
+design_cr: 10
 ---
-Category: **6\. Sensory Modifications (TL 3\)**
+Category: **6. Sensory Modifications (TL 3)**
 
 **Effect:** Immune to loud noise/deafening.
 **Nodes:** 1

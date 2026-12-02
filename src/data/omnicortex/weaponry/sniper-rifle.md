@@ -11,7 +11,7 @@ wielding: Two-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 1470
+  credits: 1472
   nodes: 0
   sockets: 0
   strain: 0
@@ -39,12 +39,14 @@ ammunition: '10'
 rate_of_fire: Single
 craft_dc: 18
 design_dc: 18
-cost: 1470
+cost: 1472
 special: Long Range Marksman
 description: Precision marksman rifle fitted with long-range optics and match-grade barrel.
 mechanic: >-
   Damage: 3d8 (Kinetic) | Range: 300ft | Ammo: 10 | Special: Long Range Marksman
-  | Craft DC: 18 (1,470 Cr)
+  | Craft CR: 18 (1,472 Cr)
+craft_cr: 18
+design_cr: 18
 ---
 Precision marksman rifle fitted with long-range optics and match-grade barrel.
 

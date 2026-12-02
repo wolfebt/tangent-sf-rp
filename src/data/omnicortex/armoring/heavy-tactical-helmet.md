@@ -2,7 +2,7 @@
 id: heavy-tactical-helmet
 category: Mediumweight
 name: Heavy Tactical Helmet
-cost: 279
+cost: 280
 craft_dc: 12
 design_dc: 12
 dr: 15
@@ -24,7 +24,7 @@ mechanic: >-
 costs:
   cp: 0
   bp: 0
-  credits: 279
+  credits: 280
   nodes: 0
   sockets: 0
   strain: 0
@@ -45,6 +45,8 @@ collection: armoring
 armor_class: Mediumweight
 armor_type: Mediumweight
 mobility_penalty: 0
+craft_cr: 12
+design_cr: 12
 ---
 Full-face protection with integrated comms and sensor housing.
 

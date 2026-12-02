@@ -9,14 +9,14 @@ tech_level: 3
 meta_level: 0
 craft_dc: 33
 design_dc: 33
-cost: 100000
+cost: 94208
 nodes: 200
 sp: 260
 dr: 10
 costs:
   cp: 10
   bp: 10
-  credits: 100000
+  credits: 94208
   nodes: 200
   sockets: 20
   strain: 0
@@ -27,7 +27,7 @@ description: >-
   (Light Civilian Shell).
 mechanic: >-
   Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260
-  SP, DR 10. Costs 10 CP, 100,000 Cr.
+  SP, DR 10. Costs 10 CP, 94,208 Cr.
 keywords: >-
   full body conversion: civilian shell (light), augmentation, full body
   conversion, tl-3
@@ -36,9 +36,11 @@ body_location_detail: Full Body
 body_location: loc-systemic
 augmentation_type_detail: Full Body Conversion
 augmentation_type: aug_type-fbc
+craft_cr: 33
+design_cr: 33
 ---
 Category: **10.2 FBC Package Tiers**
 
 Total migration of consciousness into a standard humanoid synthetic frame (Light Civilian Shell).
 
-**Mechanics:** Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 10. Costs 10 CP, 100,000 Cr.
+**Mechanics:** Total Nodes: 200 (10 Head, 50 Torso, 60 Arms, 80 Legs). Total Structure: 260 SP, DR 10. Costs 10 CP, 94,208 Cr.

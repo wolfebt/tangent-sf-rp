@@ -21,7 +21,7 @@ body_locations:
 coverage: Reinforced
 craft_dc: 12
 design_dc: 12
-cost: 279
+cost: 280
 component_slots: 4
 sockets:
   max: 4
@@ -31,7 +31,7 @@ sockets:
 costs:
   cp: 0
   bp: 0
-  credits: 279
+  credits: 280
   nodes: 0
   sockets: 0
   strain: 0
@@ -51,6 +51,8 @@ mechanic: >-
 keywords: 'large / tower shield, armor, defense, dr-15, heavyweight, tl-2'
 negative_keywords: 'unarmored, fragile, naked'
 carried_shield: +4 Defense (Half Cover)
+craft_cr: 12
+design_cr: 12
 ---
 Full-height ballistic breach shield capable of providing mobile half-cover.
 

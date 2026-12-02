@@ -2,26 +2,35 @@
 id: main-battle-tank-standard
 category: mecha
 name: Main Battle Tank (Standard)
+ssot_name: Main Battle Tank (Standard)
+classification: Military Ground Vehicle
 domain: Ground
-size: Huge
 frame: Tracked Combat Tank
-cost: 10240
-craft_dc: 25
-sp: 300
+size: Huge
+size_variants:
+  - Huge
+scale_multiplier: 5
+sp: 250
+durability: 250
 dr: 35
-mounts: 10
-propulsion: Tracked
-description: >-
-  A low-profile tracked vehicle mounting a massive kinetic cannon. Prioritizes
-  frontal armor and hull-down positioning as a reliable frontline assault
-  platform.
-mechanic: >-
-  Heavy tracked MBT mounting a Heavy Kinetic Cannon and coaxial machinegun.
-  Frontal DR 35. | SP: 300, DR: 35 | Craft DC: 25 (10,240 Cr)
+mounts: 25
+internal_mounts: 25
+garaging_mounts: 5
+propulsion: Standard
+crew: '1'
+role: Frontline Assault / Attrition
+armament: Kinetic Cannon (Kinetic)
+tech_level: 3
+meta_level: 0
+craft_cr: 32
+craft_dc: 32
+design_cr: 32
+design_dc: 32
+cost: 71680
 costs:
   cp: 0
   bp: 0
-  credits: 10240
+  credits: 71680
   nodes: 0
   sockets: 0
   strain: 0
@@ -39,19 +48,34 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
-tech_level: 2
 keywords: >-
   main battle tank (standard), mecha, vehicle, military ground vehicle, tracked
   combat tank, tl-2
 negative_keywords: 'infantry-only, unmounted'
-meta_level: 0
-design_dc: 25
-classification: Military Ground Vehicle
-crew: '3'
-durability: 300
+description: >-
+  A low-profile tracked armored fighting vehicle mounting a massive smoothbore
+  or coil-assisted kinetic main cannon (Heavy Weapons). It prioritizes thick
+  sloped frontal glacis armor and hull-down firing positioning. Its fundamental
+  design has remained largely unchanged across centuries because it is
+  inexpensive to mass-produce (eligible for LAW-35 -5 CR TL 2 frontier foundry
+  production), mechanically reliable in mud and dust, and decisive at holding
+  contested ground.
+mechanic: >-
+  Armament: Kinetic Cannon (Kinetic) | Role: Frontline Assault / Attrition |
+  Size: Huge (x5, 250 SP, 25 Internal Mounts, 5 Garaging Mounts) | DR: 35 |
+  Propulsion: Standard | Crew: 1 | Craft CR: 32 (71,680 Cr)
+canonical_path: operator/economatrix/2.00.Mecha.MilitaryAndAerospace
 ---
-A low-profile tracked vehicle mounting a massive kinetic cannon. Prioritizes frontal armor and hull-down positioning as a reliable frontline assault platform.
+A low-profile tracked armored fighting vehicle mounting a massive smoothbore or coil-assisted kinetic main cannon (Heavy Weapons). It prioritizes thick sloped frontal glacis armor and hull-down firing positioning. Its fundamental design has remained largely unchanged across centuries because it is inexpensive to mass-produce (eligible for LAW-35 -5 CR TL 2 frontier foundry production), mechanically reliable in mud and dust, and decisive at holding contested ground.
 
-**Class:** Military Ground Vehicle (Tracked Combat Tank)
-**Propulsion:** Tracked | **Crew:** 3
-**Mechanics:** Heavy tracked MBT mounting a Heavy Kinetic Cannon and coaxial machinegun. Frontal DR 35. | SP: 300, DR: 35 | Craft DC: 25 (10,240 Cr)
+
+
+**Classification:** Military Ground Vehicle
+
+**Size & Rule-12 Hull:** Huge (x5) | **SP:** 250 (Pre-Calculated) | **DR:** 35 | **Internal Mounts:** 25 | **Hangar Footprint:** 5 Mounts
+
+**Propulsion:** Standard | **Crew:** 1 | **Role:** Frontline Assault / Attrition
+
+**Primary Armament:** Kinetic Cannon (Kinetic)
+
+**Valuation:** Craft CR 32 / Auto-Buy WS 32 (71,680 Cr)

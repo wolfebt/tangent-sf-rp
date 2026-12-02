@@ -40,8 +40,10 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Sensory
 augmentation_type: aug_type-sensory
+craft_cr: 10
+design_cr: 10
 ---
-Category: **6\. Sensory Modifications (TL 3\)**
+Category: **6. Sensory Modifications (TL 3)**
 
 **Effect:** Counter Bright-Light Blindness.
 **Nodes:** 1

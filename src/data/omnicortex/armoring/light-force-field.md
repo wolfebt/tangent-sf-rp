@@ -52,6 +52,8 @@ mechanic: >-
   0 SP.
 keywords: 'light force field (belt / gauntlet), armor, defense, dr-10, device, tl-4'
 negative_keywords: 'unarmored, fragile, naked'
+craft_cr: 15
+design_cr: 15
 ---
 Personal belt or bracer emitter projecting a shimmering kinetic-thermal deflection screen.
 

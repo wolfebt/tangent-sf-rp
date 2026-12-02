@@ -46,7 +46,9 @@ cost: 40
 special: Armored Gloves
 mechanic: >-
   Damage: 1d8 (Kinetic) | Range: - | Ammo: - | Special: Armored Gloves | Craft
-  DC: 5 (40 Cr)
+  CR: 5 (40 Cr)
+craft_cr: 5
+design_cr: 5
 ---
 Weighted metal or composite armored gloves that turn punches into lethal bludgeoning strikes.
 

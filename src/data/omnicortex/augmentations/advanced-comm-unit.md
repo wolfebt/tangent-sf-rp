@@ -27,16 +27,18 @@ description: >-
   communications.
 mechanic: >-
   Planetary-range coded transceiver and mesh network link. Costs 2 CP, 1 Node.
-  Craft DC 15 (640 Cr).
+  Craft CR 15 (640 Cr).
 keywords: 'advanced comm unit, augmentation, body modification, tl-3'
 negative_keywords: 'unaugmented, pure-organic'
 body_location_detail: Head / Torso
 body_location: loc-head
 augmentation_type_detail: Body Modification
 augmentation_type: aug_type-negligible
+craft_cr: 15
+design_cr: 15
 ---
 Category: **5.2 Core Systems, Implants and Options**
 
 Internal coded transceiver providing encrypted planetary-range and network communications.
 
-**Mechanics:** Planetary-range coded transceiver and mesh network link. Costs 2 CP, 1 Node. Craft DC 15 (640 Cr).
+**Mechanics:** Planetary-range coded transceiver and mesh network link. Costs 2 CP, 1 Node. Craft CR 15 (640 Cr).

@@ -40,7 +40,9 @@ body_location_detail: Full Body / Systemic
 body_location: loc-systemic
 augmentation_type_detail: Fashionware
 augmentation_type: aug_type-negligible
+craft_cr: 15
+design_cr: 15
 ---
-Category: **3\. The Civilian Standard (Fashionware & Utilities)**
+Category: **3. The Civilian Standard (Fashionware & Utilities)**
 
 **Effect/Description:** Skin acts as a programmable vidscreen.

@@ -3,16 +3,16 @@ id: stealth-suit
 name: Stealth Suit
 category: Lightweight
 dr: 5
-durability: 15
+durability: 10
 description: >-
   Form-fitting thermal-baffled infiltration bodysuit with sound-dampening soles
   and chameleon weave.
-sp: 15
+sp: 10
 coverage: Sealed
 costs:
   cp: 0
   bp: 0
-  credits: 485
+  credits: 480
   nodes: 0
   sockets: 0
   strain: 0
@@ -47,12 +47,14 @@ body_locations:
   - loc-right-leg
 craft_dc: 14
 design_dc: 14
-cost: 485
+cost: 480
 component_slots: 3
 mechanic: >-
-  DR 5, SP 15. Penalty: None. Locations: Head, Torso, Arms, Legs. Base Sockets:
+  DR 5, SP 10. Penalty: None. Locations: Head, Torso, Arms, Legs. Base Sockets:
   3.
+craft_cr: 14
+design_cr: 14
 ---
 Form-fitting thermal-baffled infiltration bodysuit with sound-dampening soles and chameleon weave.
 
-**Mechanics:** DR 5, SP 15. Penalty: None. Locations: Head, Torso, Arms, Legs. Base Sockets: 3.
+**Mechanics:** DR 5, SP 10. Penalty: None. Locations: Head, Torso, Arms, Legs. Base Sockets: 3.

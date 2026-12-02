@@ -32,6 +32,8 @@ body_location_detail: Head (Jaw) or Arm (Wrist)
 body_location: loc-head
 augmentation_type_detail: Bioware (Symbiote)
 augmentation_type: aug_type-bioware
+craft_cr: 15
+design_cr: 15
 ---
 Category: **Biological: Bio-Weapons & Offense**
 

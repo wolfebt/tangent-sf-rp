@@ -44,6 +44,8 @@ costs:
   strain: 0
   focus: 0
   ap: 0
+craft_cr: 15
+design_cr: 15
 ---
 # Alterian Sunglass Laminate (Solar Capacitor)
 

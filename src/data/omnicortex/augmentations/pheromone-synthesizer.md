@@ -34,6 +34,8 @@ body_location_detail: Torso (Skin Glands)
 body_location: loc-subdermal
 augmentation_type_detail: Bioware (Graft)
 augmentation_type: aug_type-bioware
+craft_cr: 15
+design_cr: 15
 ---
 Category: **Biological: Utility & Sensory**
 

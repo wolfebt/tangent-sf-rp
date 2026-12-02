@@ -44,7 +44,9 @@ special: 'Conceal, Thrown (10ft)'
 description: Standard utility and close-combat survival blade.
 mechanic: >-
   Damage: 1d6 (Kinetic) | Range: - / 10ft | Ammo: - | Special: Conceal, Thrown
-  (10ft) | Craft DC: 5 (40 Cr)
+  (10ft) | Craft CR: 5 (40 Cr)
+craft_cr: 5
+design_cr: 5
 ---
 Standard utility and close-combat survival blade.
 

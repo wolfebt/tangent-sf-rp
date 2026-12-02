@@ -47,6 +47,8 @@ design_dc: 5
 cost: 40
 component_slots: 1
 mechanic: 'DR 0, SP 5. Penalty: None. Locations: Torso, Legs. Base Sockets: 1.'
+craft_cr: 5
+design_cr: 5
 ---
 Minimalist or lightweight civilian attire offering basic pocket utility without ballistic protection.
 

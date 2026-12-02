@@ -44,9 +44,11 @@ description: >-
   impact.
 mechanic: >-
   Damage: 3d8 (Thermal (Pyro/Cryo)) | Range: 90ft | Ammo: 15 | Special:
-  Ballistic Emulator, TL5 | Craft DC: 25 (10,240 Cr)
+  Ballistic Emulator, TL5 | Craft CR: 25 (10,240 Cr)
 keywords: 'holophotonic (pistol), weapon, energy pistol, thermal (pyro/cryo), tl-5'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 25
+design_cr: 25
 ---
 Hard-light photonic pistol firing solid-light rounds that emulate ballistic impact.
 

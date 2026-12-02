@@ -32,6 +32,8 @@ sockets:
   allocated: []
 modifiers: []
 modifications: []
+craft_cr: 10
+design_cr: 10
 ---
 Personal wrist or palm communicator with integrated micro-holoprojector.
 

@@ -14,7 +14,7 @@ wielding: Two-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 23525
+  credits: 23552
   nodes: 0
   sockets: 0
   strain: 0
@@ -42,11 +42,13 @@ ammunition: '50'
 rate_of_fire: Single
 craft_dc: 28
 design_dc: 28
-cost: 23525
+cost: 23552
 special: 'Penetrating 10, TL3'
 mechanic: >-
   Damage: 6d8 (Thermal (Pyro/Cryo)) | Range: 750ft | Ammo: 50 | Special:
-  Penetrating 10, TL3 | Craft DC: 28 (23,525 Cr)
+  Penetrating 10, TL3 | Craft CR: 28 (23,552 Cr)
+craft_cr: 28
+design_cr: 28
 ---
 High-energy support laser cannon that slices through armored bulkheads at 750ft.
 

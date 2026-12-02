@@ -16,11 +16,11 @@ tech_level: 2
 meta_level: 0
 craft_dc: 12
 design_dc: 12
-cost: 279
+cost: 280
 costs:
   cp: 0
   bp: 0
-  credits: 279
+  credits: 280
   nodes: 0
   sockets: 0
   strain: 0
@@ -44,9 +44,11 @@ description: >-
   blast.
 mechanic: >-
   Damage: 5d8 Force (Force) | Range: 20ft (Thrown) / 100ft (Launched) | Ammo: 1
-  | Special: 10ft Blast, Impact Damage | Craft DC: 12 (279 Cr)
+  | Special: 10ft Blast, Impact Damage | Craft CR: 12 (280 Cr)
 keywords: 'grenade, high explosive, weapon, force, tl-2'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 12
+design_cr: 12
 ---
 High-explosive demolition charge dealing 5d8 Force impact damage in a 10ft blast.
 

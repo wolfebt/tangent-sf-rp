@@ -40,8 +40,10 @@ body_location_detail: Arms / Hands
 body_location: loc-left-arm
 augmentation_type_detail: Esoteric
 augmentation_type: aug_type-metaphysical
+craft_cr: 25
+design_cr: 25
 ---
-Category: **9\. TL5 Advanced Augmentations**
+Category: **9. TL5 Advanced Augmentations**
 
 **Effect:** Changes ground plane, Climb +20, Jump +10.
 **CP:** 1

@@ -1009,29 +1009,66 @@ export function extractPropertyBuildCostItems({
 
   if (key === 'mecha' || key === 'vehicles') {
     const sizeKey = data.size || 'Medium';
-    const sizeDef = MECHA_SIZES[sizeKey] || MECHA_SIZES.Medium;
-    const hasExplicitBase = data.base_dc !== undefined && data.base_dc !== null && data.base_dc !== '';
-    const baseDC = hasExplicitBase ? Number(data.base_dc) : Number(sizeDef.baseCR ?? sizeDef.baseDC ?? 22);
+    const normalizedSizeKey = String(sizeKey).replace(/\s+/g, '');
+    const sizeDef = MECHA_SIZES[normalizedSizeKey] || MECHA_SIZES[sizeKey] || MECHA_SIZES.Medium;
+    const rawBase = data.base_cr ?? data.base_dc;
+    const hasExplicitBase = rawBase !== undefined && rawBase !== null && rawBase !== '';
+    const baseDC = hasExplicitBase ? Number(rawBase) : Number(sizeDef.baseCR ?? sizeDef.baseDC ?? 22);
 
-    accountedItems.push({
-      category: 'Chassis',
-      label: `Chassis Size: ${sizeKey}`,
-      value: `+${sizeDef.baseDC} DC`,
-      cost: sizeDef.baseDC,
-      status: 'valid',
-      note: `${sizeDef.structure} Base SP • ${sizeDef.scale} Scale • ${sizeDef.mounts} Mounts`
-    });
+    const armorList = Array.isArray(data.armor) ? data.armor : (Array.isArray(data.armor_types) ? data.armor_types : []);
+    const moduleList = Array.isArray(data.modules) ? data.modules : (Array.isArray(data.installed_modules) ? data.installed_modules : []);
+    const compList = Array.isArray(data.components) ? data.components : [];
+    const mountedWeaponsList = Array.isArray(data.mounted_weapons)
+      ? data.mounted_weapons
+      : (Array.isArray(data.weapons) ? data.weapons : []);
+    const systemsList = Array.isArray(data.systems) ? data.systems : [];
+    const vftKey = data.vft_mode || data.vftMode;
+    const skinKey = data.faction_skin || data.skin;
 
-    if (hasExplicitBase && baseDC !== sizeDef.baseDC) {
-      const baseDiff = baseDC - sizeDef.baseDC;
+    const isCustomForgeBuild =
+      hasExplicitBase ||
+      Boolean(data.is_custom_forge) ||
+      mountedWeaponsList.length > 0 ||
+      systemsList.length > 0 ||
+      moduleList.length > 0 ||
+      compList.length > 0 ||
+      armorList.length > 0 ||
+      Boolean(data.propulsion_upgrade) ||
+      Boolean(data.armor_upgrade) ||
+      Boolean(skinKey) ||
+      Boolean(vftKey && vftKey !== 'None') ||
+      Boolean(data.is_rare);
+
+    if (!isCustomForgeBuild) {
       accountedItems.push({
         category: 'Chassis',
-        label: `Base DC Override (${baseDC})`,
-        value: `${baseDiff >= 0 ? '+' : ''}${baseDiff} DC`,
-        cost: baseDiff,
+        label: `Canonical Platform (${sizeKey})`,
+        value: `CR ${craftDC}`,
+        cost: craftDC,
         status: 'valid',
-        note: `Configured Base DC ${baseDC} vs ${sizeKey} Default DC ${sizeDef.baseDC}`
+        note: `${data.sp ?? sizeDef.structure} SP • ${sizeDef.scale} Scale • ${data.mounts ?? sizeDef.mounts} Internal Mounts • TL ${tlNum}`
       });
+    } else {
+      accountedItems.push({
+        category: 'Chassis',
+        label: `Chassis Size: ${sizeKey}`,
+        value: `+${sizeDef.baseDC} CR`,
+        cost: sizeDef.baseDC,
+        status: 'valid',
+        note: `${sizeDef.structure} Base SP • ${sizeDef.scale} Scale • ${sizeDef.mounts} Mounts`
+      });
+
+      if (hasExplicitBase && baseDC !== sizeDef.baseDC) {
+        const baseDiff = baseDC - sizeDef.baseDC;
+        accountedItems.push({
+          category: 'Chassis',
+          label: `Base CR Override (${baseDC})`,
+          value: `${baseDiff >= 0 ? '+' : ''}${baseDiff} CR`,
+          cost: baseDiff,
+          status: 'valid',
+          note: `Configured Base CR ${baseDC} vs ${sizeKey} Default CR ${sizeDef.baseDC}`
+        });
+      }
     }
 
     const resolvedFrameKey = resolveMechaFrameKey(
@@ -1045,31 +1082,31 @@ export function extractPropertyBuildCostItems({
       ? `${resolvedFrameKey} (${rawFrameStr})`
       : resolvedFrameKey;
 
-    if (frameDef.complexityDC !== 0) {
+    if (isCustomForgeBuild && frameDef.complexityDC !== 0) {
       accountedItems.push({
         category: 'Frame',
         label: `Frame Configuration: ${frameLabel}`,
-        value: `${frameDef.complexityDC >= 0 ? '+' : ''}${frameDef.complexityDC} DC`,
+        value: `${frameDef.complexityDC >= 0 ? '+' : ''}${frameDef.complexityDC} CR`,
         cost: frameDef.complexityDC,
         status: 'valid',
         note: `Handling ${frameDef.handlingMod >= 0 ? '+' : ''}${frameDef.handlingMod} • ${frameDef.description}`
       });
     } else {
-      baselineItems.push(`Frame: ${frameLabel} (0 DC)`);
+      baselineItems.push(`Frame: ${frameLabel} (Handling ${frameDef.handlingMod >= 0 ? '+' : ''}${frameDef.handlingMod})`);
     }
 
     const tlMod = tlNum <= 2 ? -5 : tlNum === 3 ? 0 : tlNum === 4 ? 5 : 10;
-    if (tlMod !== 0) {
+    if (isCustomForgeBuild && tlMod !== 0) {
       accountedItems.push({
         category: 'Tech Level',
         label: `Tech Level: TL ${tlNum}`,
-        value: `${tlMod >= 0 ? '+' : ''}${tlMod} DC`,
+        value: `${tlMod >= 0 ? '+' : ''}${tlMod} CR`,
         cost: tlMod,
         status: 'valid',
         note: `Canonical Mecha TL ${tlNum} Base CR modifier`
       });
     } else {
-      baselineItems.push('Tech Level: TL 3 (0 DC)');
+      baselineItems.push(`Tech Level: TL ${tlNum}${isCustomForgeBuild ? ' (0 CR)' : ''}`);
     }
 
     const propKey = data.propulsion || data.propulsion_type;
@@ -1078,7 +1115,7 @@ export function extractPropertyBuildCostItems({
         ? MECHA_PROPULSION.find(p => p.id === propKey || p.name === propKey)
         : null;
       if (propDef) {
-        if (propDef.dcMod !== 0) {
+        if (isCustomForgeBuild && propDef.dcMod !== 0) {
           accountedItems.push({
             category: 'Propulsion',
             label: `Propulsion: ${propDef.name}`,
@@ -1088,12 +1125,13 @@ export function extractPropertyBuildCostItems({
             note: `${propDef.speed} • ${propDef.mounts} Mount(s)`
           });
         } else {
-          baselineItems.push(`Propulsion: ${propDef.name} (0 DC)`);
+          baselineItems.push(`Propulsion: ${propDef.name}`);
         }
+      } else {
+        baselineItems.push(`Propulsion: ${toCleanString(propKey, 'Standard')}`);
       }
     }
 
-    const armorList = Array.isArray(data.armor) ? data.armor : (Array.isArray(data.armor_types) ? data.armor_types : []);
     armorList.forEach(armItem => {
       const armId = typeof armItem === 'string' ? armItem : armItem?.id;
       const armDef = Array.isArray(MECHA_ARMOR_TYPES)
@@ -1111,7 +1149,6 @@ export function extractPropertyBuildCostItems({
       }
     });
 
-    const moduleList = Array.isArray(data.modules) ? data.modules : (Array.isArray(data.installed_modules) ? data.installed_modules : []);
     moduleList.forEach(modItem => {
       const modId = typeof modItem === 'string' ? modItem : modItem?.id;
       const modDef = Array.isArray(MECHA_MODULES)
@@ -1128,12 +1165,11 @@ export function extractPropertyBuildCostItems({
             note: `${modDef.function} (${modDef.mounts} Mounts)`
           });
         } else {
-          baselineItems.push(`Module: ${modDef.name} (0 DC)`);
+          baselineItems.push(`Module: ${modDef.name} (0 CR)`);
         }
       }
     });
 
-    const compList = Array.isArray(data.components) ? data.components : [];
     compList.forEach(compItem => {
       const compId = typeof compItem === 'string' ? compItem : compItem?.id;
       const compDef = Array.isArray(MECHA_COMPONENTS)
@@ -1150,63 +1186,63 @@ export function extractPropertyBuildCostItems({
             note: compDef.notes
           });
         } else {
-          baselineItems.push(`Component: ${compDef.name} (0 DC)`);
+          baselineItems.push(`Component: ${compDef.name} (0 CR)`);
         }
       }
     });
 
-    const vftKey = data.vft_mode || data.vftMode;
     if (vftKey && vftKey !== 'None' && VFT_MODES[vftKey] && VFT_MODES[vftKey].dcMod !== 0) {
       const vDef = VFT_MODES[vftKey];
       accountedItems.push({
         category: 'VFT',
         label: `Variable Form Tech: ${vDef.name}`,
-        value: `+${vDef.dcMod} DC`,
+        value: `+${vDef.dcMod} CR`,
         cost: vDef.dcMod,
         status: 'valid',
         note: vDef.notes || vDef.actionCost
       });
     }
 
-    const skinKey = data.faction_skin || data.skin;
     if (skinKey && MANUFACTURER_SKINS[skinKey]) {
       const sDef = MANUFACTURER_SKINS[skinKey];
       if (sDef.dcMod !== 0) {
         accountedItems.push({
           category: 'Skin',
           label: `Manufacturer Skin: ${sDef.name}`,
-          value: `${sDef.dcMod >= 0 ? '+' : ''}${sDef.dcMod} DC`,
+          value: `${sDef.dcMod >= 0 ? '+' : ''}${sDef.dcMod} CR`,
           cost: sDef.dcMod,
           status: 'valid',
           note: sDef.trait
         });
       } else {
-        baselineItems.push(`Skin: ${sDef.name} (0 DC)`);
+        baselineItems.push(`Skin: ${sDef.name} (0 CR)`);
       }
     }
 
-    formulaDC = calculateMechaDC({
-      baseDC: hasExplicitBase ? baseDC : undefined,
-      size: sizeKey,
-      frame: data.frame || data.frame_type || 'Humanoid',
-      classification: data.classification || data.category || '',
-      name: data.name || '',
-      propulsion: propKey || 'wheels',
-      armor: armorList,
-      modules: moduleList,
-      components: compList,
-      weapons: Array.isArray(data.weapons) ? data.weapons : [],
-      vftMode: vftKey || 'None',
-      tl: tlNum,
-      skin: skinKey
-    });
+    if (isCustomForgeBuild) {
+      formulaDC = calculateMechaDC({
+        baseDC: hasExplicitBase ? baseDC : undefined,
+        size: normalizedSizeKey,
+        frame: data.frame || data.frame_type || 'Humanoid',
+        classification: data.classification || data.category || '',
+        name: data.name || '',
+        propulsion: propKey || 'wheels',
+        armor: armorList,
+        modules: moduleList,
+        components: compList,
+        weapons: mountedWeaponsList,
+        vftMode: vftKey || 'None',
+        tl: tlNum,
+        skin: skinKey
+      });
 
-    const fParts = [
-      `${sizeKey} (${sizeDef.baseDC} DC)`,
-      `${resolvedFrameKey} (${frameDef.complexityDC >= 0 ? '+' : ''}${frameDef.complexityDC} DC)`,
-      `TL ${tlNum} (${tlMod >= 0 ? '+' : ''}${tlMod} DC)`
-    ];
-    formulaSummaryNote = `Mecha Forge Formula: ${fParts.join(' + ')} = DC ${formulaDC} (${calculateCreditValue(formulaDC).toLocaleString()} Cr) vs Stored DC ${craftDC} (${expectedCredits.toLocaleString()} Cr)`;
+      const fParts = [
+        `${sizeKey} (${sizeDef.baseDC} CR)`,
+        `${resolvedFrameKey} (${frameDef.complexityDC >= 0 ? '+' : ''}${frameDef.complexityDC} CR)`,
+        `TL ${tlNum} (${tlMod >= 0 ? '+' : ''}${tlMod} CR)`
+      ];
+      formulaSummaryNote = `Mecha Forge Formula: ${fParts.join(' + ')} = CR ${formulaDC} (${calculateCreditValue(formulaDC).toLocaleString()} Cr) vs Stored CR ${craftDC} (${expectedCredits.toLocaleString()} Cr)`;
+    }
   } else if (key === 'gear' || key === 'equipment') {
     const sizeKey = data.size || 'Small';
     const sizeDef = EQUIPMENT_SIZES[sizeKey] || EQUIPMENT_SIZES.Small;
@@ -1683,8 +1719,11 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
   // ─────────────────────────────────────────────────────────────────────────
   if (isProp) {
     const rawDC =
+      data.craft_cr ??
       data.craft_dc ??
+      data.design_cr ??
       data.design_dc ??
+      computedValues?.craft_cr ??
       computedValues?.craft_dc ??
       computedValues?.design_dc ??
       data.dc ??
@@ -1770,7 +1809,7 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
       };
     } else if (key === 'mecha' || key === 'vehicles') {
       const mountsUsed = Array.isArray(data.hardpoint_assignments) ? data.hardpoint_assignments.length : (Array.isArray(data.modifications) ? data.modifications.length : 0);
-      const maxMounts = Number(data.hardpoints ?? computedValues?.max_hardpoints ?? 6);
+      const maxMounts = Number(data.hardpoints ?? data.internal_mounts ?? data.mounts ?? computedValues?.max_hardpoints ?? 6);
       isOverCapacity = mountsUsed > maxMounts;
       capacityItem = {
         label: 'Frame Hardpoint Allocation',

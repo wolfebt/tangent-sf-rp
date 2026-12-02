@@ -8,12 +8,12 @@ height_class: Skyscraper
 stories: 50
 frame: Dynamic
 environment: Standard
-cost: 42949672960
+cost: 167772160
 sp: 7500000
 dr: 18
 modules: 250000
-design_dc: 80
-craft_dc: 80
+design_dc: 60
+craft_dc: 60
 security_level: Restricted
 primary_purpose: Self-contained city-in-a-building for millions
 description: >-
@@ -26,7 +26,7 @@ mechanic: >-
 costs:
   cp: 0
   bp: 0
-  credits: 42949672960
+  credits: 167772160
   nodes: 0
   sockets: 0
   strain: 0
@@ -50,6 +50,8 @@ keywords: >-
   arcology hab-block / megastructure, architecture, structure, urban /
   megastructure, tl-4, self-contained
 negative_keywords: 'mobile-infantry, personal-weapon, portable-trinket'
+craft_cr: 60
+design_cr: 60
 ---
 A self-contained city-in-a-building designed to house millions of citizens with internal weather control, hydroponics, transit, and security.
 

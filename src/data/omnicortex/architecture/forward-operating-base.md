@@ -8,7 +8,7 @@ height_class: Single
 stories: 1
 frame: Standard
 environment: Standard
-cost: 71316
+cost: 71680
 sp: 6000
 dr: 17
 modules: 90
@@ -25,7 +25,7 @@ mechanic: >-
 costs:
   cp: 0
   bp: 0
-  credits: 71316
+  credits: 71680
   nodes: 0
   sockets: 0
   strain: 0
@@ -49,6 +49,8 @@ keywords: >-
   forward operating base (fob), architecture, structure, militaristic / colony,
   tl-3, heavily
 negative_keywords: 'mobile-infantry, personal-weapon, portable-trinket'
+craft_cr: 32
+design_cr: 32
 ---
 Heavily fortified military outpost with ferro-concrete walls, hardened armor plating, automated turret nests, and garrison barracks for 100 troops.
 

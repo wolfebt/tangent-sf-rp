@@ -40,6 +40,8 @@ costs:
   strain: 0
   focus: 0
   ap: 0
+craft_cr: 0
+design_cr: 0
 ---
 # Dehydrated Field Rations (1-Day Pack)
 

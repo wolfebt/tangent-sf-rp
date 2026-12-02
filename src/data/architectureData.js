@@ -15,12 +15,12 @@ export const DEFAULT_ARCHITECTURE = [
     "stories": 50,
     "frame": "Dynamic",
     "environment": "Standard",
-    "cost": 42949672960,
+    "cost": 167772160,
     "sp": 7500000,
     "dr": 18,
     "modules": 250000,
-    "design_dc": 80,
-    "craft_dc": 80,
+    "design_dc": 60,
+    "craft_dc": 60,
     "security_level": "Restricted",
     "primary_purpose": "Self-contained city-in-a-building for millions",
     "description": "A self-contained city-in-a-building designed to house millions of citizens with internal weather control, hydroponics, transit, and security.",
@@ -28,7 +28,7 @@ export const DEFAULT_ARCHITECTURE = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 42949672960,
+      "credits": 167772160,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -59,7 +59,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 60,
+    "design_cr": 60
   },
   {
     "id": "armory-module",
@@ -71,7 +73,7 @@ export const DEFAULT_ARCHITECTURE = [
     "stories": 1,
     "frame": "Standard",
     "environment": "Standard",
-    "cost": 2000,
+    "cost": 1920,
     "sp": 250,
     "dr": 15,
     "modules": 1,
@@ -84,7 +86,7 @@ export const DEFAULT_ARCHITECTURE = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 2000,
+      "credits": 1920,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -115,7 +117,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 19,
+    "design_cr": 19
   },
   {
     "id": "black-market-bazaar",
@@ -171,7 +175,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "brig-module",
@@ -183,7 +189,7 @@ export const DEFAULT_ARCHITECTURE = [
     "stories": 1,
     "frame": "Standard",
     "environment": "Standard",
-    "cost": 1500,
+    "cost": 1472,
     "sp": 300,
     "dr": 20,
     "modules": 1,
@@ -196,7 +202,7 @@ export const DEFAULT_ARCHITECTURE = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 1500,
+      "credits": 1472,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -227,7 +233,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 18,
+    "design_cr": 18
   },
   {
     "id": "colonial-prefab-module",
@@ -283,7 +291,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "crystal-sanctum-floating-spire",
@@ -339,7 +349,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 3"
-    ]
+    ],
+    "craft_cr": 60,
+    "design_cr": 60
   },
   {
     "id": "cyber-clinic-street-doc",
@@ -351,7 +363,7 @@ export const DEFAULT_ARCHITECTURE = [
     "stories": 1,
     "frame": "Standard",
     "environment": "Standard",
-    "cost": 279,
+    "cost": 280,
     "sp": 200,
     "dr": 12,
     "modules": 4,
@@ -364,7 +376,7 @@ export const DEFAULT_ARCHITECTURE = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 279,
+      "credits": 280,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -395,7 +407,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 12,
+    "design_cr": 12
   },
   {
     "id": "deep-core-mine-drill-site",
@@ -451,7 +465,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 35,
+    "design_cr": 35
   },
   {
     "id": "forward-operating-base",
@@ -463,7 +479,7 @@ export const DEFAULT_ARCHITECTURE = [
     "stories": 1,
     "frame": "Standard",
     "environment": "Standard",
-    "cost": 71316,
+    "cost": 71680,
     "sp": 6000,
     "dr": 17,
     "modules": 90,
@@ -476,7 +492,7 @@ export const DEFAULT_ARCHITECTURE = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 71316,
+      "credits": 71680,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -507,7 +523,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 32,
+    "design_cr": 32
   },
   {
     "id": "fusion-power-plant",
@@ -563,7 +581,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 45,
+    "design_cr": 45
   },
   {
     "id": "holo-deck-module",
@@ -575,7 +595,7 @@ export const DEFAULT_ARCHITECTURE = [
     "stories": 1,
     "frame": "Standard",
     "environment": "Standard",
-    "cost": 10000,
+    "cost": 10240,
     "sp": 150,
     "dr": 10,
     "modules": 1,
@@ -588,7 +608,7 @@ export const DEFAULT_ARCHITECTURE = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 10000,
+      "credits": 10240,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -619,7 +639,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "med-bay-module",
@@ -631,12 +653,12 @@ export const DEFAULT_ARCHITECTURE = [
     "stories": 1,
     "frame": "Standard",
     "environment": "Standard",
-    "cost": 5000,
+    "cost": 4480,
     "sp": 100,
     "dr": 10,
     "modules": 1,
-    "design_dc": 23,
-    "craft_dc": 23,
+    "design_dc": 22,
+    "craft_dc": 22,
     "security_level": "Open",
     "primary_purpose": "Medical installation module",
     "description": "Standardized medical facility module providing sterile triage and treatment bays.",
@@ -644,7 +666,7 @@ export const DEFAULT_ARCHITECTURE = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 5000,
+      "credits": 4480,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -675,7 +697,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 22,
+    "design_cr": 22
   },
   {
     "id": "native-longhouse-communal-shelter",
@@ -687,7 +711,7 @@ export const DEFAULT_ARCHITECTURE = [
     "stories": 1,
     "frame": "Standard",
     "environment": "Standard",
-    "cost": 1470,
+    "cost": 1472,
     "sp": 400,
     "dr": 2,
     "modules": 25,
@@ -700,7 +724,7 @@ export const DEFAULT_ARCHITECTURE = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 1470,
+      "credits": 1472,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -731,7 +755,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 18,
+    "design_cr": 18
   },
   {
     "id": "orbital-alloy-foundry",
@@ -787,7 +813,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 60,
+    "design_cr": 60
   },
   {
     "id": "orbital-habitat",
@@ -799,12 +827,12 @@ export const DEFAULT_ARCHITECTURE = [
     "stories": 100,
     "frame": "Dynamic",
     "environment": "Vacuum / Toxic / Corrosive",
-    "cost": 42949672960,
+    "cost": 167772160,
     "sp": 1000000,
     "dr": 30,
     "modules": 100000,
-    "design_dc": 80,
-    "craft_dc": 80,
+    "design_dc": 60,
+    "craft_dc": 60,
     "security_level": "Restricted",
     "primary_purpose": "Rotating Cylindrical Orbital City & Space Biosphere",
     "description": "Massive rotating O'Neill cylinder generating artificial gravity, containing self-sustaining biomes, residential districts, and industrial sectors in space.",
@@ -812,7 +840,7 @@ export const DEFAULT_ARCHITECTURE = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 42949672960,
+      "credits": 167772160,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -843,7 +871,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 60,
+    "design_cr": 60
   },
   {
     "id": "orbital-research-station",
@@ -855,7 +885,7 @@ export const DEFAULT_ARCHITECTURE = [
     "stories": 5,
     "frame": "Tower",
     "environment": "Vacuum / Toxic / Corrosive",
-    "cost": 23525,
+    "cost": 23552,
     "sp": 2250,
     "dr": 18,
     "modules": 40,
@@ -868,7 +898,7 @@ export const DEFAULT_ARCHITECTURE = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 23525,
+      "credits": 23552,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -899,7 +929,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 28,
+    "design_cr": 28
   },
   {
     "id": "planetary-shield-generator",
@@ -955,7 +987,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 55,
+    "design_cr": 55
   },
   {
     "id": "transit-hub-spaceport-terminal",
@@ -1011,7 +1045,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 50,
+    "design_cr": 50
   },
   {
     "id": "workshop-module",
@@ -1023,12 +1059,12 @@ export const DEFAULT_ARCHITECTURE = [
     "stories": 1,
     "frame": "Standard",
     "environment": "Standard",
-    "cost": 3000,
+    "cost": 3328,
     "sp": 150,
     "dr": 10,
     "modules": 1,
-    "design_dc": 20,
-    "craft_dc": 20,
+    "design_dc": 21,
+    "craft_dc": 21,
     "security_level": "Open",
     "primary_purpose": "Engineering & Manufacturing Workshop",
     "description": "Equipped with heavy tooling benches, diagnostic computers, and repair suites.",
@@ -1036,7 +1072,7 @@ export const DEFAULT_ARCHITECTURE = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 3000,
+      "credits": 3328,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -1067,7 +1103,9 @@ export const DEFAULT_ARCHITECTURE = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 21,
+    "design_cr": 21
   }
 ];
 export const getArchitectureById = (id) => DEFAULT_ARCHITECTURE.find(a => a.id === id);

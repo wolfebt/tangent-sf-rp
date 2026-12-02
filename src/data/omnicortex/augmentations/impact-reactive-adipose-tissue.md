@@ -34,6 +34,8 @@ body_location_detail: Full Body
 body_location: loc-systemic
 augmentation_type_detail: Bioware (Graft)
 augmentation_type: aug_type-bioware
+craft_cr: 15
+design_cr: 15
 ---
 Category: **Biological: Defense & Survivability**
 

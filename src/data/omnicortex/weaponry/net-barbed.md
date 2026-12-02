@@ -44,7 +44,9 @@ cost: 160
 special: 'Entangle, Hooked'
 mechanic: >-
   Damage: 2d6 (Kinetic) | Range: 20ft | Ammo: 1 | Special: Entangle, Hooked |
-  Craft DC: 10 (160 Cr)
+  Craft CR: 10 (160 Cr)
+craft_cr: 10
+design_cr: 10
 ---
 Weighted combat net woven with flesh-tearing steel barbs.
 

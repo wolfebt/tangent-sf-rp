@@ -8,7 +8,7 @@ height_class: Single
 stories: 1
 frame: Standard
 environment: Standard
-cost: 1500
+cost: 1472
 sp: 300
 dr: 20
 modules: 1
@@ -21,7 +21,7 @@ mechanic: Holding cell with Structure 30 Forcefield walls.
 costs:
   cp: 0
   bp: 0
-  credits: 1500
+  credits: 1472
   nodes: 0
   sockets: 0
   strain: 0
@@ -43,6 +43,8 @@ tech_level: 3
 meta_level: 0
 keywords: 'brig detention module, architecture, structure, standard, tl-3, containment'
 negative_keywords: 'mobile-infantry, personal-weapon, portable-trinket'
+craft_cr: 18
+design_cr: 18
 ---
 Heavy containment cell with forcefield bars and anti-tamper locks.
 

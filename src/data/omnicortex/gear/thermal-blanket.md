@@ -2,7 +2,7 @@
 id: thermal-blanket
 category: gear
 name: Thermal Blanket (Reflective)
-cost: 20
+cost: 18
 craft_dc: 2
 size: Diminutive
 weight: 0.2
@@ -11,7 +11,7 @@ mechanic: Grants Advantage on Survival checks vs. Extreme Cold.
 costs:
   cp: 0
   bp: 0
-  credits: 20
+  credits: 18
   nodes: 0
   sockets: 0
   strain: 0
@@ -38,6 +38,8 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 2
 design_dc: 2
+craft_cr: 2
+design_cr: 2
 ---
 High-efficiency thermal retention foil reflecting 98% of radiated body heat.
 

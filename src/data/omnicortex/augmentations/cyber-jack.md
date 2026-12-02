@@ -40,8 +40,10 @@ body_location_detail: Head / Cranium
 body_location: loc-head
 augmentation_type_detail: Cybernetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 20
+design_cr: 20
 ---
-Category: **8\. TL4 Enhanced Augmentations**
+Category: **8. TL4 Enhanced Augmentations**
 
 **Effect:** Operate over Comm: Smart Link, Comm Implant.
 **Nodes:** 2

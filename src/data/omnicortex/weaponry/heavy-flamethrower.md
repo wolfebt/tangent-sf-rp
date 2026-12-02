@@ -44,7 +44,9 @@ cost: 2560
 special: 'Burn, Ignites Flammables'
 mechanic: >-
   Damage: 4d6 Pyro (Thermal (Pyro/Cryo)) | Range: 60ft | Ammo: 6/12 | Special:
-  Burn, Ignites Flammables | Craft DC: 20 (2,560 Cr)
+  Burn, Ignites Flammables | Craft CR: 20 (2,560 Cr)
+craft_cr: 20
+design_cr: 20
 ---
 Backpack-fed military incinerator projecting a 60ft torrent of liquid fire.
 

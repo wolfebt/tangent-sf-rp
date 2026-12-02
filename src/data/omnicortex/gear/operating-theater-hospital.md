@@ -34,6 +34,8 @@ sockets:
   allocated: []
 modifiers: []
 modifications: []
+craft_cr: 20
+design_cr: 20
 ---
 Full-scale surgical theater equipped with automated life support, laser scalpels, and sterile containment.
 

@@ -34,6 +34,8 @@ body_location_detail: Spine / Nervous System
 body_location: loc-torso
 augmentation_type_detail: Bioware (Symbiote)
 augmentation_type: aug_type-bioware
+craft_cr: 25
+design_cr: 25
 ---
 Category: **Biological: Utility & Sensory**
 

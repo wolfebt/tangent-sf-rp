@@ -40,6 +40,8 @@ costs:
   strain: 0
   focus: 0
   ap: 0
+craft_cr: 5
+design_cr: 5
 ---
 # Standard Energy Cell (Universal TL 3 Battery)
 

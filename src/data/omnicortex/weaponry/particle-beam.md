@@ -46,7 +46,9 @@ cost: 10240
 special: '5ft Line, Ra-D, TL3'
 mechanic: >-
   Damage: 2d10 (Force) | Range: 100ft | Ammo: 10 | Special: 5ft Line, Ra-D, TL3
-  | Craft DC: 25 (10,240 Cr)
+  | Craft CR: 25 (10,240 Cr)
+craft_cr: 25
+design_cr: 25
 ---
 Linear accelerator cannon firing a relativistic 5ft line of ionizing particles.
 

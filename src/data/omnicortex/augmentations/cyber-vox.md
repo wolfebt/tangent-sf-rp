@@ -40,7 +40,9 @@ body_location_detail: Head (Sensory / Vocal)
 body_location: loc-head
 augmentation_type_detail: Fashionware
 augmentation_type: aug_type-negligible
+craft_cr: 5
+design_cr: 5
 ---
-Category: **3\. The Civilian Standard (Fashionware & Utilities)**
+Category: **3. The Civilian Standard (Fashionware & Utilities)**
 
 **Effect/Description:** Basic voice synthesizer. Replicates digital tones.

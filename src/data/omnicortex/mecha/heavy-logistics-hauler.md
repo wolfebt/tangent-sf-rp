@@ -1,50 +1,82 @@
 ---
 id: heavy-logistics-hauler
-name: Heavy Logistics Hauler
 category: mecha
+name: Heavy Logistics Hauler
+ssot_name: Heavy Logistics Hauler
 classification: Civilian Vehicle
+domain: Civilian Transit
 frame: Heavy Wheeled/Tracked Truck
-propulsion: Hydrogen Fuel Cell
-size: Huge
-crew: 1+2
-tech_level: 3
-meta_level: 0
-craft_dc: 20
-design_dc: 20
-cost: 2560
-sp: 160
+size: Gargantuan
+size_variants:
+  - Gargantuan
+scale_multiplier: 10
+sp: 500
+durability: 500
 dr: 15
-durability: 160
+mounts: 50
+internal_mounts: 50
+garaging_mounts: 10
+propulsion: Hydrogen Fuel Cell
+crew: 1 + 2
+role: Cargo Transport
+tech_level: 2
+meta_level: 0
+craft_cr: 25
+craft_dc: 25
+design_cr: 25
+design_dc: 25
+cost: 10240
 costs:
   cp: 0
   bp: 0
-  credits: 2560
+  credits: 10240
   nodes: 0
   sockets: 0
   strain: 0
   focus: 0
   ap: 0
+modifiers: []
+modifications: []
+critical_details:
+  score: ''
+  effect: []
+  success_effect: []
+  failure_effect: []
 sockets:
   max: 4
   used: 0
   tier: Socket
   allocated: []
-modifiers: []
-modifications: []
-description: >-
-  A massive multi-wheeled or tracked truck powered by a hydrogen fuel cell,
-  designed to run for weeks without refueling with a sleeper cab and automated
-  defensive turret mount.
-mechanic: >-
-  Long-range cargo hauler with modular flatbed, sleeper cab, and 1 defensive
-  turret hardpoint. | SP: 160, DR: 15 | Craft DC: 20 (2,560 Cr)
 keywords: >-
   heavy logistics hauler, mecha, vehicle, civilian vehicle, heavy
   wheeled/tracked truck, tl-3
 negative_keywords: 'infantry-only, unmounted'
+description: >-
+  A massive, multi-wheeled or tracked overland prime mover powered by
+  high-endurance hydrogen fuel cells (requiring a 10-worker fabrication crew at
+  Gargantuan scale per ; operated commercially via Piloting and Vocation
+  [Transporter]). Designed to run continuously for weeks across continental
+  highways without refueling, it features an insulated sleeper cab, intermodal
+  container locks, and a dorsal automated turret mount (governed by a
+  non-sapient PR 1 Automata / Operation Software Strike 15–25 core & Automata &
+  Gear Reference) for defense against highway raiders on lawless stretches of
+  road.
+mechanic: >-
+  Modular flatbed, ruggedized suspension, long-range fuel cells, turret mount. |
+  Size: Gargantuan (x10, 500 SP, 50 Internal Mounts, 10 Garaging Mounts) | DR:
+  15 | Propulsion: Hydrogen Fuel Cell | Crew: 1 + 2 | Craft CR: 25 (10,240 Cr)
+canonical_path: operator/economatrix/2.00.Mecha
 ---
-A massive multi-wheeled or tracked truck powered by a hydrogen fuel cell, designed to run for weeks without refueling with a sleeper cab and automated defensive turret mount.
+A massive, multi-wheeled or tracked overland prime mover powered by high-endurance hydrogen fuel cells (requiring a 10-worker fabrication crew at Gargantuan scale per ; operated commercially via Piloting and Vocation [Transporter]). Designed to run continuously for weeks across continental highways without refueling, it features an insulated sleeper cab, intermodal container locks, and a dorsal automated turret mount (governed by a non-sapient PR 1 Automata / Operation Software Strike 15–25 core & Automata & Gear Reference) for defense against highway raiders on lawless stretches of road.
 
-**Class:** Civilian Vehicle (Heavy Wheeled/Tracked Truck)
-**Propulsion:** Hydrogen Fuel Cell | **Crew:** 1+2
-**Mechanics:** Long-range cargo hauler with modular flatbed, sleeper cab, and 1 defensive turret hardpoint. | SP: 160, DR: 15 | Craft DC: 20 (2,560 Cr)
+
+
+**Classification:** Civilian Vehicle
+
+**Size & Rule-12 Hull:** Gargantuan (x10) | **SP:** 500 (Pre-Calculated) | **DR:** 15 | **Internal Mounts:** 50 | **Hangar Footprint:** 10 Mounts
+
+**Propulsion:** Hydrogen Fuel Cell | **Crew:** 1 + 2 | **Role:** Cargo Transport
+
+**Key Features:** Modular flatbed, ruggedized suspension, long-range fuel cells, turret mount.
+
+**Valuation:** Craft CR 25 / Auto-Buy WS 25 (10,240 Cr)

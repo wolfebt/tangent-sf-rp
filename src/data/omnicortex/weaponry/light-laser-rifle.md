@@ -44,9 +44,11 @@ description: >-
   5.
 mechanic: >-
   Damage: 1d6 (Thermal (Pyro/Cryo)) | Range: 150ft | Ammo: 50 | Special:
-  Penetrating 5, TL3 | Craft DC: 20 (2,560 Cr)
+  Penetrating 5, TL3 | Craft CR: 20 (2,560 Cr)
 keywords: 'light laser (rifle), weapon, energy rifle, thermal (pyro/cryo), tl-3'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 20
+design_cr: 20
 ---
 Recoilless infantry laser carbine with 50-shot cell capacity and Penetrating 5.
 

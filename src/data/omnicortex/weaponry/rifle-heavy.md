@@ -11,7 +11,7 @@ wielding: Two-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 1470
+  credits: 1472
   nodes: 0
   sockets: 0
   strain: 0
@@ -39,12 +39,14 @@ ammunition: '20'
 rate_of_fire: Single
 craft_dc: 18
 design_dc: 18
-cost: 1470
+cost: 1472
 special: Heavy Bore
 description: Full-bore heavy battle rifle chambered in high-powered cartridges.
 mechanic: >-
   Damage: 3d8 (Kinetic) | Range: 100ft | Ammo: 20 | Special: Heavy Bore | Craft
-  DC: 18 (1,470 Cr)
+  CR: 18 (1,472 Cr)
+craft_cr: 18
+design_cr: 18
 ---
 Full-bore heavy battle rifle chambered in high-powered cartridges.
 

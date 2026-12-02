@@ -2,7 +2,7 @@
 id: survival-hard-suit
 category: Heavyweight
 name: Survival "Hard-Suit"
-cost: 1470
+cost: 1472
 craft_dc: 18
 design_dc: 18
 dr: 15
@@ -29,7 +29,7 @@ mechanic: 'Full Environmental (Immune to gas/vacuum, 24hr Life Support). DR 15, 
 costs:
   cp: 0
   bp: 0
-  credits: 1470
+  credits: 1472
   nodes: 0
   sockets: 0
   strain: 0
@@ -50,6 +50,8 @@ collection: armoring
 armor_class: Heavyweight
 armor_type: Heavyweight
 mobility_penalty: 0
+craft_cr: 18
+design_cr: 18
 ---
 Ruggedized plating over a pressurized under-suit, designed for hostile environments (vacuum, radiation, toxic atmosphere).
 

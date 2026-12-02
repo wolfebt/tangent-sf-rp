@@ -41,6 +41,8 @@ body_location_detail: Arms / Hands
 body_location: loc-left-arm
 augmentation_type_detail: Prosthetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 15
+design_cr: 15
 ---
 Category: **4.3 Limb Upgrades (1 CP Per Upgrade)**
 

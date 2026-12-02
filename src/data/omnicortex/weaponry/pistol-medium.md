@@ -44,7 +44,9 @@ special: Standard Sidearm
 description: Standard military and law-enforcement service sidearm.
 mechanic: >-
   Damage: 2d6 (Kinetic) | Range: 50ft | Ammo: 20 | Special: Standard Sidearm |
-  Craft DC: 10 (160 Cr)
+  Craft CR: 10 (160 Cr)
+craft_cr: 10
+design_cr: 10
 ---
 Standard military and law-enforcement service sidearm.
 

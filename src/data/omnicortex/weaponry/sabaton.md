@@ -11,7 +11,7 @@ wielding: One-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 40
+  credits: 160
   nodes: 0
   sockets: 0
   strain: 0
@@ -38,13 +38,15 @@ size: Small
 ammo: '-'
 ammunition: '-'
 rate_of_fire: Single
-craft_dc: 5
-design_dc: 5
-cost: 40
+craft_dc: 10
+design_dc: 10
+cost: 160
 special: Armored Boots
 mechanic: >-
   Damage: 2d4 (Kinetic) | Range: - | Ammo: - | Special: Armored Boots | Craft
-  DC: 5 (40 Cr)
+  CR: 10 (160 Cr)
+craft_cr: 10
+design_cr: 10
 ---
 Heavy plated combat boots reinforcing kick attacks.
 

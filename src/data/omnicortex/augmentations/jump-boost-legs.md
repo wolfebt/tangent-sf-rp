@@ -41,6 +41,8 @@ body_location_detail: Legs / Feet
 body_location: loc-left-leg
 augmentation_type_detail: Prosthetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 20
+design_cr: 20
 ---
 Category: **4.3 Limb Upgrades (1 CP Per Upgrade)**
 

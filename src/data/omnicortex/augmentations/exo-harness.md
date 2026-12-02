@@ -27,16 +27,18 @@ description: >-
   Port.
 mechanic: >-
   Grants +1 Strength, DR 10, and provides 20 internal Nodes for hosting wearable
-  mods (0 CP). Craft DC 15 (640 Cr).
+  mods (0 CP). Craft CR 15 (640 Cr).
 keywords: 'exo-harness (wearable), augmentation, pseudo-cybernetic, tl-3'
 negative_keywords: 'unaugmented, pure-organic'
 body_location_detail: Torso
 body_location: loc-torso
 augmentation_type_detail: Pseudo-Cybernetic
 augmentation_type: aug_type-wearable
+craft_cr: 15
+design_cr: 15
 ---
 Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**
 
 External non-surgical torso strength and armor frame syncing via an Interface Port.
 
-**Mechanics:** Grants +1 Strength, DR 10, and provides 20 internal Nodes for hosting wearable mods (0 CP). Craft DC 15 (640 Cr).
+**Mechanics:** Grants +1 Strength, DR 10, and provides 20 internal Nodes for hosting wearable mods (0 CP). Craft CR 15 (640 Cr).

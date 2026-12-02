@@ -40,7 +40,9 @@ body_location_detail: Arms / Hands
 body_location: loc-left-arm
 augmentation_type_detail: Fashionware
 augmentation_type: aug_type-negligible
+craft_cr: 10
+design_cr: 10
 ---
-Category: **3\. The Civilian Standard (Fashionware & Utilities)**
+Category: **3. The Civilian Standard (Fashionware & Utilities)**
 
 **Effect/Description:** Medical scanner embedded in finger or palm.

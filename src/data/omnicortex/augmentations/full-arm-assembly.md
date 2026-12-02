@@ -41,8 +41,10 @@ body_location_detail: Arms / Hands
 body_location: loc-left-arm
 augmentation_type_detail: Prosthetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 25
+design_cr: 25
 ---
-Category: **4.1 Synth Limbs & Structural Integrity (TL 3\)**
+Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**
 
 **Nodes:** 30
 **Sockets:** 3

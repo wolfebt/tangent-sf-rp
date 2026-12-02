@@ -11,7 +11,7 @@ wielding: One-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 92
+  credits: 160
   nodes: 0
   sockets: 0
   strain: 0
@@ -38,13 +38,15 @@ size: Small
 ammo: '-'
 ammunition: '-'
 rate_of_fire: Single
-craft_dc: 8
-design_dc: 8
-cost: 92
+craft_dc: 10
+design_dc: 10
+cost: 160
 special: Armored Boots with Spikes
 mechanic: >-
   Damage: 2d6 (Kinetic) | Range: - | Ammo: - | Special: Armored Boots with
-  Spikes | Craft DC: 8 (92 Cr)
+  Spikes | Craft CR: 10 (160 Cr)
+craft_cr: 10
+design_cr: 10
 ---
 Armored greaves and boots fitted with toe and heel spikes.
 

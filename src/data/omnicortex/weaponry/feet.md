@@ -42,9 +42,11 @@ special: 'Blunt, Non-Lethal, Unarmed'
 description: Heavy unarmed kick attack delivering concussive non-lethal blunt trauma.
 mechanic: >-
   Damage: 1d8 (Kinetic) | Range: - | Ammo: - | Special: Blunt, Non-Lethal,
-  Unarmed | Craft DC: 0 (10 Cr)
+  Unarmed | Craft CR: 0 (10 Cr)
 keywords: 'feet (kick), weapon, melee, kinetic, tl-0'
 negative_keywords: 'extreme-range, sniper, orbital'
+craft_cr: 0
+design_cr: 0
 ---
 Heavy unarmed kick attack delivering concussive non-lethal blunt trauma.
 

@@ -10,7 +10,7 @@ wielding: One-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 92
+  credits: 40
   nodes: 0
   sockets: 0
   strain: 0
@@ -37,14 +37,16 @@ size: Small
 ammo: '-'
 ammunition: '-'
 rate_of_fire: Single
-craft_dc: 8
-design_dc: 8
-cost: 92
+craft_dc: 5
+design_dc: 5
+cost: 40
 special: Slashing
 description: Heavy cleaving blade used for frontier bushcraft and brutal close combat.
 mechanic: >-
-  Damage: 1d8 (Kinetic) | Range: - | Ammo: - | Special: Slashing | Craft DC: 8
-  (92 Cr)
+  Damage: 1d8 (Kinetic) | Range: - | Ammo: - | Special: Slashing | Craft CR: 5
+  (40 Cr)
+craft_cr: 5
+design_cr: 5
 ---
 Heavy cleaving blade used for frontier bushcraft and brutal close combat.
 

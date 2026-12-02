@@ -40,6 +40,8 @@ body_location_detail: Full Body / Systemic
 body_location: loc-systemic
 augmentation_type_detail: Cybernetic Armor
 augmentation_type: aug_type-dermal
+craft_cr: 20
+design_cr: 20
 ---
 Category: **5.1 Integrated Cybernetic Armor**
 

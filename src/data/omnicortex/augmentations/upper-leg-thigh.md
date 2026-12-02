@@ -4,7 +4,7 @@ name: Upper Leg (Thigh)
 category: augmentations
 location: loc-left-leg
 nodes: 20
-cost: 4457
+cost: 4480
 durability: '20'
 design_dc: 22
 craft_dc: 22
@@ -14,7 +14,7 @@ type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
-  credits: 4457
+  credits: 4480
   nodes: 20
   sockets: 0
   strain: 0
@@ -41,8 +41,10 @@ body_location_detail: Legs / Feet
 body_location: loc-left-leg
 augmentation_type_detail: Prosthetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 22
+design_cr: 22
 ---
-Category: **4.1 Synth Limbs & Structural Integrity (TL 3\)**
+Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**
 
 **Nodes:** 20
 **Sockets:** 4\\

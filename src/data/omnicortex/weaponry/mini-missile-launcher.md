@@ -46,7 +46,9 @@ cost: 2560
 special: Rocket or Smart
 mechanic: >-
   Damage: By Warhead (*) (Force) | Range: 500ft | Ammo: 1/2/6 | Special: Rocket
-  or Smart | Craft DC: 20 (2,560 Cr)
+  or Smart | Craft CR: 20 (2,560 Cr)
+craft_cr: 20
+design_cr: 20
 ---
 Multi-tube launcher firing unguided rockets or target-locking smart micro-missiles.
 

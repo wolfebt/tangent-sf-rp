@@ -42,9 +42,11 @@ special: 'Blunt, Non-Lethal, Unarmed'
 description: Standard unarmed punch strike dealing non-lethal blunt impact damage.
 mechanic: >-
   Damage: 1d6 (Kinetic) | Range: - | Ammo: - | Special: Blunt, Non-Lethal,
-  Unarmed | Craft DC: 0 (10 Cr)
+  Unarmed | Craft CR: 0 (10 Cr)
 keywords: 'fists (punch), weapon, melee, kinetic, tl-0'
 negative_keywords: 'extreme-range, sniper, orbital'
+craft_cr: 0
+design_cr: 0
 ---
 Standard unarmed punch strike dealing non-lethal blunt impact damage.
 

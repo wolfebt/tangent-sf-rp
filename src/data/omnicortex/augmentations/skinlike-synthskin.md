@@ -7,7 +7,7 @@ nodes: 0
 cost: 10240
 design_dc: 25
 craft_dc: 25
-description: Looks real (DC 25 Awareness to spot).
+description: Looks real (CR 25 Alertness to spot).
 bp_cost: 1
 stigma: None
 type: aug_type-musculoskeletal
@@ -41,8 +41,10 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Prosthetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 25
+design_cr: 25
 ---
 Category: **4.3 Limb Upgrades (1 CP Per Upgrade)**
 
-**Effect:** Looks real (DC 25 Awareness to spot).
+**Effect:** Looks real (CR 25 Alertness to spot).
 **Nodes:** 0

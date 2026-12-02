@@ -1,49 +1,78 @@
 ---
 id: heavy-cargo-repulsor
-name: Heavy Cargo Repulsor
 category: mecha
+name: Heavy Cargo Repulsor
+ssot_name: Heavy Cargo Repulsor
 classification: Utility Vehicle
+domain: Industrial / Utility
 frame: Repulsor Flatbed Barge
-propulsion: Repulsion Field
 size: Huge
-crew: 1 (or Remote)
-tech_level: 3
-meta_level: 0
-craft_dc: 18
-design_dc: 18
-cost: 1470
-sp: 140
+size_variants:
+  - Huge
+scale_multiplier: 5
+sp: 250
+durability: 250
 dr: 12
-durability: 140
+mounts: 25
+internal_mounts: 25
+garaging_mounts: 5
+propulsion: Repulsion Field
+crew: 1 (or PR 0–1 Remote)
+role: Bulk Transport
+tech_level: 4
+meta_level: 0
+craft_cr: 20
+craft_dc: 20
+design_cr: 20
+design_dc: 20
+cost: 2560
 costs:
   cp: 0
   bp: 0
-  credits: 1470
+  credits: 2560
   nodes: 0
   sockets: 0
   strain: 0
   focus: 0
   ap: 0
+modifiers: []
+modifications: []
+critical_details:
+  score: ''
+  effect: []
+  success_effect: []
+  failure_effect: []
 sockets:
   max: 4
   used: 0
   tier: Socket
   allocated: []
-modifiers: []
-modifications: []
-description: >-
-  A flatbed barge held aloft by powerful anti-gravity coils used to move
-  shipping containers or heavy machinery across starport tarmacs.
-mechanic: >-
-  High-capacity repulsor cargo barge with low altitude ceiling and
-  remote/walk-behind control. | SP: 140, DR: 12 | Craft DC: 18 (1,470 Cr)
 keywords: >-
   heavy cargo repulsor, mecha, vehicle, utility vehicle, repulsor flatbed barge,
   tl-3
 negative_keywords: 'infantry-only, unmounted'
+description: >-
+  An unenclosed flatbed barge held aloft by high-load anti-gravity coils with a
+  low ground-effect ceiling. Lacking an onboard cockpit, it is steered either by
+  a walking dockworker with a wireless remote tether or by a non-sapient PR 0–1
+  Automata follow-beacon logic core (Automata & Gear Reference) to shuttle
+  intermodal shipping containers and starship engines across spaceport tarmacs.
+mechanic: >-
+  Open flat deck, high mass capacity, low ground-effect ceiling. | Size: Huge
+  (x5, 250 SP, 25 Internal Mounts, 5 Garaging Mounts) | DR: 12 | Propulsion:
+  Repulsion Field | Crew: 1 (or PR 0–1 Remote) | Craft CR: 20 (2,560 Cr)
+canonical_path: operator/economatrix/2.00.Mecha
 ---
-A flatbed barge held aloft by powerful anti-gravity coils used to move shipping containers or heavy machinery across starport tarmacs.
+An unenclosed flatbed barge held aloft by high-load anti-gravity coils with a low ground-effect ceiling. Lacking an onboard cockpit, it is steered either by a walking dockworker with a wireless remote tether or by a non-sapient PR 0–1 Automata follow-beacon logic core (Automata & Gear Reference) to shuttle intermodal shipping containers and starship engines across spaceport tarmacs.
 
-**Class:** Utility Vehicle (Repulsor Flatbed Barge)
-**Propulsion:** Repulsion Field | **Crew:** 1 (or Remote)
-**Mechanics:** High-capacity repulsor cargo barge with low altitude ceiling and remote/walk-behind control. | SP: 140, DR: 12 | Craft DC: 18 (1,470 Cr)
+
+
+**Classification:** Utility Vehicle
+
+**Size & Rule-12 Hull:** Huge (x5) | **SP:** 250 (Pre-Calculated) | **DR:** 12 | **Internal Mounts:** 25 | **Hangar Footprint:** 5 Mounts
+
+**Propulsion:** Repulsion Field | **Crew:** 1 (or PR 0–1 Remote) | **Role:** Bulk Transport
+
+**Key Features:** Open flat deck, high mass capacity, low ground-effect ceiling.
+
+**Valuation:** Craft CR 20 / Auto-Buy WS 20 (2,560 Cr)

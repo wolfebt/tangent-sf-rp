@@ -12,7 +12,7 @@ wielding: Two-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 1470
+  credits: 1472
   nodes: 0
   sockets: 0
   strain: 0
@@ -40,11 +40,13 @@ ammunition: 4/8
 rate_of_fire: Single
 craft_dc: 18
 design_dc: 18
-cost: 1470
+cost: 1472
 special: 'Burn, Ignites Flammables'
 mechanic: >-
   Damage: 2d6 Pyro (Thermal (Pyro/Cryo)) | Range: 30ft | Ammo: 4/8 | Special:
-  Burn, Ignites Flammables | Craft DC: 18 (1,470 Cr)
+  Burn, Ignites Flammables | Craft CR: 18 (1,472 Cr)
+craft_cr: 18
+design_cr: 18
 ---
 Pressurized chemical projector saturating targets in sticky napalm.
 

@@ -41,6 +41,8 @@ body_location_detail: Arms / Hands
 body_location: loc-left-arm
 augmentation_type_detail: Prosthetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 20
+design_cr: 20
 ---
 Category: **4.2 Hand & Foot Options (1 CP Per Option)**
 

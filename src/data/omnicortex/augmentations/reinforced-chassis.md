@@ -27,16 +27,18 @@ description: >-
   chassis.
 mechanic: >-
   Requires Synth Limbs (all). Grants Strength +3, Stamina +3, DR 40. Consumes 40
-  Nodes, 2 CP. Craft DC 30 (40,960 Cr).
+  Nodes, 2 CP. Craft CR 30 (40,960 Cr).
 keywords: 'reinforced chassis, augmentation, body modification, tl-3'
 negative_keywords: 'unaugmented, pure-organic'
 body_location_detail: Full Body / Torso
 body_location: loc-systemic
 augmentation_type_detail: Body Modification
 augmentation_type: aug_type-negligible
+craft_cr: 30
+design_cr: 30
 ---
 Category: **5.2 Core Systems, Implants and Options**
 
 Heavy full-frame structural reinforcement requiring synthetic limbs across the chassis.
 
-**Mechanics:** Requires Synth Limbs (all). Grants Strength +3, Stamina +3, DR 40. Consumes 40 Nodes, 2 CP. Craft DC 30 (40,960 Cr).
+**Mechanics:** Requires Synth Limbs (all). Grants Strength +3, Stamina +3, DR 40. Consumes 40 Nodes, 2 CP. Craft CR 30 (40,960 Cr).

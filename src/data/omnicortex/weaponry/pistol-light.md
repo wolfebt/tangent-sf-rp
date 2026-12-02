@@ -44,7 +44,9 @@ special: High Capacity
 description: High-capacity semi-automatic sidearm firing low-recoil small-caliber rounds.
 mechanic: >-
   Damage: 1d8 (Kinetic) | Range: 40ft | Ammo: 30 | Special: High Capacity |
-  Craft DC: 10 (160 Cr)
+  Craft CR: 10 (160 Cr)
+craft_cr: 10
+design_cr: 10
 ---
 High-capacity semi-automatic sidearm firing low-recoil small-caliber rounds.
 

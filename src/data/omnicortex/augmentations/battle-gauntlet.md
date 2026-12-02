@@ -7,7 +7,7 @@ nodes: 8
 cost: 40
 design_dc: 5
 craft_dc: 5
-description: Reinforced gauntlet. 1d6 Blunt. DR 10\. Single or pair.
+description: Reinforced gauntlet. 1d6 Blunt. DR 10. Single or pair.
 dr: 10
 stigma: None
 type: aug_type-musculoskeletal
@@ -41,9 +41,11 @@ body_location_detail: Arms / Hands
 body_location: loc-left-arm
 augmentation_type_detail: Cybernetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 5
+design_cr: 5
 ---
 Category: **12.1 Mechanics of the Wearable**
 
 **Location:** Arm
 **Nodes:** 8 (Each)
-**Description:** Reinforced gauntlet. 1d6 Blunt. DR 10\. Single or pair.
+**Description:** Reinforced gauntlet. 1d6 Blunt. DR 10. Single or pair.

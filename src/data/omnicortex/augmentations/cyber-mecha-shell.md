@@ -27,16 +27,18 @@ description: >-
   100 internal Nodes.
 mechanic: >-
   Provides Synth Strength, DR 80, and 100 Nodes (10 Head, 50 Torso, 15 each Arm,
-  20 each Leg) plus 1 External Socket per location. Craft DC 40 (655,360 Cr).
+  20 each Leg) plus 1 External Socket per location. Craft CR 40 (655,360 Cr).
 keywords: 'cyber-mecha shell (wearable), augmentation, pseudo-cybernetic, tl-4'
 negative_keywords: 'unaugmented, pure-organic'
 body_location_detail: Full Body
 body_location: loc-systemic
 augmentation_type_detail: Pseudo-Cybernetic
 augmentation_type: aug_type-wearable
+craft_cr: 40
+design_cr: 40
 ---
 Category: **12.1 Pseudo-Cybernetics (Wearable Augmentation)**
 
 Full-body wearable cyber-mecha shell providing synthetic strength, DR 80, and 100 internal Nodes.
 
-**Mechanics:** Provides Synth Strength, DR 80, and 100 Nodes (10 Head, 50 Torso, 15 each Arm, 20 each Leg) plus 1 External Socket per location. Craft DC 40 (655,360 Cr).
+**Mechanics:** Provides Synth Strength, DR 80, and 100 Nodes (10 Head, 50 Torso, 15 each Arm, 20 each Leg) plus 1 External Socket per location. Craft CR 40 (655,360 Cr).

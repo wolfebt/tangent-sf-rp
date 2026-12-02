@@ -40,8 +40,10 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Bioware
 augmentation_type: aug_type-bioware
+craft_cr: 20
+design_cr: 20
 ---
-Category: **8\. TL4 Enhanced Augmentations**
+Category: **8. TL4 Enhanced Augmentations**
 
 **Effect:** Use Biotechnology as if Psychic.
 **Nodes:** 2

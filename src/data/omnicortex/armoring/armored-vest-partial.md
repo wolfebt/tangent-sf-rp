@@ -2,7 +2,7 @@
 id: armored-vest-partial
 name: Armored Vest (Partial)
 category: Lightweight
-dr: 5
+dr: 10
 durability: 10
 description: Concealable ballistic vest protecting vital chest and abdominal organs.
 sp: 10
@@ -42,8 +42,10 @@ craft_dc: 10
 design_dc: 10
 cost: 160
 component_slots: 2
-mechanic: 'DR 5, SP 10. Penalty: None. Locations: Torso. Base Sockets: 2.'
+mechanic: 'DR 10, SP 10. Penalty: None. Locations: Torso. Base Sockets: 2.'
+craft_cr: 10
+design_cr: 10
 ---
 Concealable ballistic vest protecting vital chest and abdominal organs.
 
-**Mechanics:** DR 5, SP 10. Penalty: None. Locations: Torso. Base Sockets: 2.
+**Mechanics:** DR 10, SP 10. Penalty: None. Locations: Torso. Base Sockets: 2.

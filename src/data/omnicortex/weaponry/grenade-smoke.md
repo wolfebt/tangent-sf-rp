@@ -44,9 +44,11 @@ description: >-
   20ft area.
 mechanic: >-
   Damage: Smoke (Kinetic) | Range: 20ft (Thrown) / 100ft (Launched) | Ammo: 1 |
-  Special: 20ft initial Blast, fills cubes | Craft DC: 5 (40 Cr)
+  Special: 20ft initial Blast, fills cubes | Craft CR: 5 (40 Cr)
 keywords: 'grenade, smoke, weapon, kinetic, tl-2'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 5
+design_cr: 5
 ---
 Aerosol canister deploying a dense thermal-and-optical smoke screen across a 20ft area.
 

@@ -44,7 +44,9 @@ cost: 10240
 special: '10ft Blast, Stun, TL3'
 mechanic: >-
   Damage: 3d10 Voltic (Voltic (Electrical)) | Range: 250ft | Ammo: 40 | Special:
-  10ft Blast, Stun, TL3 | Craft DC: 25 (10,240 Cr)
+  10ft Blast, Stun, TL3 | Craft CR: 25 (10,240 Cr)
+craft_cr: 25
+design_cr: 25
 ---
 Tesla-coil arc projector discharging 10ft-blast bolts of stunning lightning.
 

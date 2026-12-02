@@ -44,7 +44,9 @@ special: Thrown (20ft)
 description: Shafted thrusting weapon balanced for both melee combat and ranged throwing.
 mechanic: >-
   Damage: 2d6 (Kinetic) | Range: - / 20ft | Ammo: - | Special: Thrown (20ft) |
-  Craft DC: 5 (40 Cr)
+  Craft CR: 5 (40 Cr)
+craft_cr: 5
+design_cr: 5
 ---
 Shafted thrusting weapon balanced for both melee combat and ranged throwing.
 

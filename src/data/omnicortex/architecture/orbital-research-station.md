@@ -8,7 +8,7 @@ height_class: Multi-Story
 stories: 5
 frame: Tower
 environment: Vacuum / Toxic / Corrosive
-cost: 23525
+cost: 23552
 sp: 2250
 dr: 18
 modules: 40
@@ -25,7 +25,7 @@ mechanic: >-
 costs:
   cp: 0
   bp: 0
-  credits: 23525
+  credits: 23552
   nodes: 0
   sockets: 0
   strain: 0
@@ -49,6 +49,8 @@ keywords: >-
   orbital research station, architecture, structure, scientific / high-tech,
   tl-4, central
 negative_keywords: 'mobile-infantry, personal-weapon, portable-trinket'
+craft_cr: 28
+design_cr: 28
 ---
 Central vertical core with radiating horizontal research pods isolating hazardous experiments, containing bio-labs, AI servers, and crew quarters.
 

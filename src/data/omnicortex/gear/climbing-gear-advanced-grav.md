@@ -32,6 +32,8 @@ sockets:
   allocated: []
 modifiers: []
 modifications: []
+craft_cr: 25
+design_cr: 25
 ---
 Apex TL5 grav-attenuator climbing harness and gecko-molecular grip gloves.
 

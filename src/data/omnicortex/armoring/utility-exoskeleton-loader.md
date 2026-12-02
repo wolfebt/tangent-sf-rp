@@ -52,6 +52,8 @@ collection: armoring
 armor_class: Heavyweight
 armor_type: Heavyweight
 mobility_penalty: 0
+craft_cr: 30
+design_cr: 30
 ---
 An open-frame hydraulic skeleton used for heavy cargo loading and industrial assembly, amplifying physical strength.
 

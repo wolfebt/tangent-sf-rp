@@ -44,7 +44,9 @@ cost: 10240
 special: 'Penetrating 10, TL4'
 mechanic: >-
   Damage: 4d6+8 Force (Force) | Range: 100ft | Ammo: 20 | Special: Penetrating
-  10, TL4 | Craft DC: 25 (10,240 Cr)
+  10, TL4 | Craft CR: 25 (10,240 Cr)
+craft_cr: 25
+design_cr: 25
 ---
 Long-range molecular disruptor rifle firing phase-shearing force beams.
 

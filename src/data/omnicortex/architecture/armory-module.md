@@ -8,7 +8,7 @@ height_class: Single
 stories: 1
 frame: Standard
 environment: Standard
-cost: 2000
+cost: 1920
 sp: 250
 dr: 15
 modules: 1
@@ -23,7 +23,7 @@ mechanic: Secure storage holding 50 Slots of gear. Security Grade 3 locks.
 costs:
   cp: 0
   bp: 0
-  credits: 2000
+  credits: 1920
   nodes: 0
   sockets: 0
   strain: 0
@@ -45,6 +45,8 @@ tech_level: 3
 meta_level: 0
 keywords: 'armory facility module, architecture, structure, standard, tl-3, reinforced'
 negative_keywords: 'mobile-infantry, personal-weapon, portable-trinket'
+craft_cr: 19
+design_cr: 19
 ---
 Reinforced security vault fitted with Grade 3 biometric locks and specialized weapon racks.
 

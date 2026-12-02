@@ -39,7 +39,7 @@ keywords: >-
   state-of-the-art, neuro-synthetic
 negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
-base_dc: 25
+base_dc: 5
 design_dc: 25
 ---
 State-of-the-art neuro-synthetic crystalline processor designed to host True AI agents.

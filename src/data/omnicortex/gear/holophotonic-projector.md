@@ -42,6 +42,8 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 30
 design_dc: 30
+craft_cr: 30
+design_cr: 30
 ---
 Creates tactile, solid hard-light matter with physical mass and rigid durability.
 

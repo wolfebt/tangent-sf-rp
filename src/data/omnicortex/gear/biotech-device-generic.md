@@ -40,6 +40,8 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 20
 design_dc: 20
+craft_cr: 20
+design_cr: 20
 ---
 Grown rather than manufactured device with organic neural pathways.
 

@@ -44,9 +44,11 @@ description: >-
   drug payload.
 mechanic: >-
   Damage: Drug dosage (Corrosive (Acid)) | Range: 20ft (Thrown) / 100ft
-  (Launched) | Ammo: 1 | Special: 20ft Blast, fills cube | Craft DC: 10 (160 Cr)
+  (Launched) | Ammo: 1 | Special: 20ft Blast, fills cube | Craft CR: 10 (160 Cr)
 keywords: 'grenade, chemical, weapon, corrosive (acid), tl-2'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 10
+design_cr: 10
 ---
 Aerosol dispersal canister saturating a 20ft blast zone with a chemical or drug payload.
 

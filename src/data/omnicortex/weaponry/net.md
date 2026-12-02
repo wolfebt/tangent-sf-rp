@@ -11,7 +11,7 @@ wielding: Two-Handed
 costs:
   cp: 0
   bp: 0
-  credits: 92
+  credits: 40
   nodes: 0
   sockets: 0
   strain: 0
@@ -38,13 +38,15 @@ size: Medium
 ammo: '1'
 ammunition: '1'
 rate_of_fire: Single
-craft_dc: 8
-design_dc: 8
-cost: 92
+craft_dc: 5
+design_dc: 5
+cost: 40
 special: 'Non-Lethal, Entangle'
 mechanic: >-
   Damage: 1d6 (Kinetic) | Range: 20ft | Ammo: 1 | Special: Non-Lethal, Entangle
-  | Craft DC: 8 (92 Cr)
+  | Craft CR: 5 (40 Cr)
+craft_cr: 5
+design_cr: 5
 ---
 Weighted mesh net thrown to entangle and immobilize targets.
 

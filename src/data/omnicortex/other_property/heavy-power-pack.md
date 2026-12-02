@@ -36,6 +36,8 @@ costs:
   strain: 0
   focus: 0
   ap: 0
+craft_cr: 10
+design_cr: 10
 ---
 # Heavy Weapon Power Pack (Backpack Unit)
 

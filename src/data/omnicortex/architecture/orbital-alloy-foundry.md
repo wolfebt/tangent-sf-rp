@@ -49,6 +49,8 @@ keywords: >-
   orbital alloy foundry, architecture, structure, heavy industry, tl-4,
   zero-gravity
 negative_keywords: 'mobile-infantry, personal-weapon, portable-trinket'
+craft_cr: 60
+design_cr: 60
 ---
 Zero-gravity industrial orbital station equipped with magnetic containment crucibles, nano-lathes, and heavy cargo airlocks for smelting asteroid ore.
 

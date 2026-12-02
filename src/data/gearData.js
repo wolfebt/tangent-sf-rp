@@ -45,7 +45,7 @@ export const DEFAULT_GEAR = [
     "keywords": "advanced ai cyberdeck processor, gear, personal-property, tl-5, state-of-the-art, neuro-synthetic",
     "negative_keywords": "primitive-stone, immaterial, intangible",
     "gear_type": "General",
-    "base_dc": 25,
+    "base_dc": 5,
     "design_dc": 25,
     "body": "State-of-the-art neuro-synthetic crystalline processor designed to host True AI agents.\n\n**Mechanics:** PR 4. Capable of running full True AI and advanced intrusion suites.",
     "recommended_tl": [
@@ -53,7 +53,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "auto-doc-unit",
@@ -102,7 +104,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "backpack-storage-unit",
@@ -151,7 +155,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "basic-processor",
@@ -201,7 +207,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "basic-tool-kit",
@@ -250,7 +258,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "biotech-device-generic",
@@ -299,7 +309,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "climbing-gear-advanced-grav",
@@ -341,7 +353,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "climbing-gear-standard",
@@ -383,7 +397,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "clothing-high-fashion",
@@ -432,7 +448,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "clothing-standard",
@@ -444,7 +462,7 @@ export const DEFAULT_GEAR = [
     "meta_level": 0,
     "craft_dc": 2,
     "base_dc": 2,
-    "cost": 13,
+    "cost": 18,
     "description": "Durable synthetic street clothes suitable for everyday frontier or urban wear.",
     "mechanic": "Standard everyday attire. Provides no armor DR; legal in all jurisdictions.",
     "keywords": "clothing (standard), gear, mundane & personal, tl-2",
@@ -453,7 +471,7 @@ export const DEFAULT_GEAR = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 13,
+      "credits": 18,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -474,7 +492,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 2,
+    "design_cr": 2
   },
   {
     "id": "comm-unit-holographic",
@@ -516,7 +536,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "comm-unit-telepathic",
@@ -565,7 +587,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 2"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "comm-link-audio",
@@ -614,7 +638,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "diagnostic-system-stationary",
@@ -656,7 +682,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "enviro-field-generator",
@@ -705,7 +733,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "enviro-suit",
@@ -754,7 +784,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "enviro-tent",
@@ -803,7 +835,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "expert-software",
@@ -845,7 +879,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "field-surgery-clinic",
@@ -887,7 +923,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "first-aid-kit",
@@ -936,7 +974,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "fusion-cutter",
@@ -985,13 +1025,15 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "glow-rod-flashlight",
     "category": "gear",
     "name": "Glow-Rod / High-Beam Flashlight",
-    "cost": 10,
+    "cost": 18,
     "craft_dc": 2,
     "size": "Diminutive",
     "weight": 0.2,
@@ -1000,7 +1042,7 @@ export const DEFAULT_GEAR = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 10,
+      "credits": 18,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -1034,7 +1076,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 2,
+    "design_cr": 2
   },
   {
     "id": "grav-chute",
@@ -1083,7 +1127,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "hand-scanner-tricorder",
@@ -1132,7 +1178,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "holo-emitter",
@@ -1181,7 +1229,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "holo-cam",
@@ -1223,7 +1273,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "holophotonic-projector",
@@ -1272,7 +1324,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 30,
+    "design_cr": 30
   },
   {
     "id": "image-projector",
@@ -1283,7 +1337,7 @@ export const DEFAULT_GEAR = [
     "size": "Tiny",
     "weight": 0.5,
     "description": "Projects a static or looped 2D image and basic audio onto flat surfaces.",
-    "mechanic": "Visual projection up to 10m. Easily detected as artificial (Perception DC 10).",
+    "mechanic": "Visual projection up to 10m. Easily detected as artificial (Perception CR 10).",
     "costs": {
       "cp": 0,
       "bp": 0,
@@ -1315,13 +1369,15 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 5,
     "design_dc": 5,
-    "body": "Projects a static or looped 2D image and basic audio onto flat surfaces.\n\n**Mechanics:** Visual projection up to 10m. Easily detected as artificial (Perception DC 10).",
+    "body": "Projects a static or looped 2D image and basic audio onto flat surfaces.\n\n**Mechanics:** Visual projection up to 10m. Easily detected as artificial (Perception CR 10).",
     "recommended_tl": [
       "TL 2"
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "restraints-mag",
@@ -1332,7 +1388,7 @@ export const DEFAULT_GEAR = [
     "size": "Tiny",
     "weight": 0.5,
     "description": "Biometric magnetic lock cuffs for high-security prisoner containment.",
-    "mechanic": "Reusable. Requires Strength DC 25 to break or Hack / Electronics DC 20 to open.",
+    "mechanic": "Reusable. Requires Strength CR 25 to break or Hack / Electronics CR 20 to open.",
     "costs": {
       "cp": 0,
       "bp": 0,
@@ -1364,13 +1420,15 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 10,
     "design_dc": 10,
-    "body": "Biometric magnetic lock cuffs for high-security prisoner containment.\n\n**Mechanics:** Reusable. Requires Strength DC 25 to break or Hack / Electronics DC 20 to open.",
+    "body": "Biometric magnetic lock cuffs for high-security prisoner containment.\n\n**Mechanics:** Reusable. Requires Strength CR 25 to break or Hack / Electronics CR 20 to open.",
     "recommended_tl": [
       "TL 3"
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "mag-boots",
@@ -1419,7 +1477,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "mechanics-kit-powered",
@@ -1468,7 +1528,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "med-gel",
@@ -1517,7 +1579,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "medkit-full",
@@ -1566,7 +1630,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "multi-tool",
@@ -1615,7 +1681,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "omni-tool-programmable",
@@ -1664,7 +1732,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "operating-theater-hospital",
@@ -1706,7 +1776,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "operation-software",
@@ -1748,7 +1820,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "passive-sensors",
@@ -1790,7 +1864,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "polymorphic-liquid-metal-tool",
@@ -1839,7 +1915,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "portable-nurse-drone",
@@ -1888,7 +1966,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "programmable-matter-device",
@@ -1937,7 +2017,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "rations-dehydrated",
@@ -1986,7 +2068,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 0,
+    "design_cr": 0
   },
   {
     "id": "rebreather-air-mask",
@@ -2035,7 +2119,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "regen-tank",
@@ -2084,7 +2170,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 25,
+    "design_cr": 25
   },
   {
     "id": "satellite-uplink",
@@ -2126,7 +2214,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "smart-suit",
@@ -2175,7 +2265,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "standard-database-tl3",
@@ -2217,7 +2309,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "datapad",
@@ -2267,7 +2361,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "stim-shot",
@@ -2316,13 +2412,15 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "thermal-blanket",
     "category": "gear",
     "name": "Thermal Blanket (Reflective)",
-    "cost": 20,
+    "cost": 18,
     "craft_dc": 2,
     "size": "Diminutive",
     "weight": 0.2,
@@ -2331,7 +2429,7 @@ export const DEFAULT_GEAR = [
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 20,
+      "credits": 18,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -2365,7 +2463,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 2,
+    "design_cr": 2
   },
   {
     "id": "trauma-patch",
@@ -2414,7 +2514,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 10,
+    "design_cr": 10
   },
   {
     "id": "upgraded-processor",
@@ -2456,7 +2558,7 @@ export const DEFAULT_GEAR = [
     "keywords": "upgraded cyberdeck processor, gear, personal-property, tl-4, high-speed, quantum",
     "negative_keywords": "primitive-stone, immaterial, intangible",
     "gear_type": "General",
-    "base_dc": 15,
+    "base_dc": 5,
     "design_dc": 15,
     "body": "High-speed quantum co-processing unit capable of executing expert software programs.\n\n**Mechanics:** PR 2. Capable of hosting and running Expert Software algorithms.",
     "recommended_tl": [
@@ -2464,7 +2566,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 15,
+    "design_cr": 15
   },
   {
     "id": "upgraded-database-tl4",
@@ -2506,7 +2610,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 20,
+    "design_cr": 20
   },
   {
     "id": "utility-harness",
@@ -2516,7 +2622,7 @@ export const DEFAULT_GEAR = [
     "durability": 5,
     "description": "Load-bearing tactical webbing and modular belt harness providing attachment points and quick-draw pouches.",
     "size": "Small",
-    "workspace_scale": "Bench",
+    "workspace_scale": "None",
     "costs": {
       "cp": 0,
       "bp": 0,
@@ -2559,7 +2665,9 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "water-purifier",
@@ -2608,22 +2716,24 @@ export const DEFAULT_GEAR = [
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 5,
+    "design_cr": 5
   },
   {
     "id": "restraints-zip",
     "category": "gear",
     "name": "Zip Restraints (Pack of 10)",
-    "cost": 5,
+    "cost": 18,
     "craft_dc": 2,
     "size": "Diminutive",
     "weight": 0.1,
     "description": "High-tensile nylon locking ties for securing prisoners.",
-    "mechanic": "Single use. Requires Strength DC 20 to break.",
+    "mechanic": "Single use. Requires Strength CR 20 to break.",
     "costs": {
       "cp": 0,
       "bp": 0,
-      "credits": 5,
+      "credits": 18,
       "nodes": 0,
       "sockets": 0,
       "strain": 0,
@@ -2651,13 +2761,15 @@ export const DEFAULT_GEAR = [
     "gear_type": "General",
     "base_dc": 2,
     "design_dc": 2,
-    "body": "High-tensile nylon locking ties for securing prisoners.\n\n**Mechanics:** Single use. Requires Strength DC 20 to break.",
+    "body": "High-tensile nylon locking ties for securing prisoners.\n\n**Mechanics:** Single use. Requires Strength CR 20 to break.",
     "recommended_tl": [
       "TL 2"
     ],
     "recommended_ml": [
       "ML 0"
-    ]
+    ],
+    "craft_cr": 2,
+    "design_cr": 2
   }
 ];
 export const getGearById = (id) => DEFAULT_GEAR.find(g => g.id === id);

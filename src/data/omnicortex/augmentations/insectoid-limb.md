@@ -7,7 +7,7 @@ nodes: 12
 cost: 10240
 design_dc: 25
 craft_dc: 25
-description: "**Modifier:** As Synth Arm/Leg, +50% Cost, +5 DC.\r\n**Nodes:** 12"
+description: "**Modifier:** As Synth Arm/Leg, +50% Cost, +5 CR.\r\n**Nodes:** 12"
 stigma: None
 type: aug_type-musculoskeletal
 costs:
@@ -40,8 +40,10 @@ body_location_detail: Arms / Hands
 body_location: loc-left-arm
 augmentation_type_detail: Cybernetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 25
+design_cr: 25
 ---
-Category: **4.4 Exotic Limbs (TL 4\)**
+Category: **4.4 Exotic Limbs (TL 4)**
 
-**Modifier:** As Synth Arm/Leg, +50% Cost, +5 DC.
+**Modifier:** As Synth Arm/Leg, +50% Cost, +5 CR.
 **Nodes:** 12

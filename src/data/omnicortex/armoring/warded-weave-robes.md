@@ -2,10 +2,10 @@
 id: warded-weave-robes
 category: Lightweight
 name: Warded Weave Robes
-cost: 4457
+cost: 4480
 craft_dc: 22
 design_dc: 22
-dr: 10
+dr: 5
 sp: 15
 durability: 15
 body_locations:
@@ -31,7 +31,7 @@ mechanic: >-
 costs:
   cp: 0
   bp: 0
-  credits: 4457
+  credits: 4480
   nodes: 0
   sockets: 0
   strain: 0
@@ -52,6 +52,8 @@ collection: armoring
 armor_class: Lightweight
 armor_type: Reinforced Clothing (Arcane)
 mobility_penalty: 0
+craft_cr: 22
+design_cr: 22
 ---
 High-quality ballistic cloth embroidered with threads of conductive gold and Aetherium. The runes flare with light when struck, dispersing energy.
 

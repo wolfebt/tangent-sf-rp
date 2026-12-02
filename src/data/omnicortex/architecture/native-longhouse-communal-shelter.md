@@ -8,7 +8,7 @@ height_class: Single
 stories: 1
 frame: Standard
 environment: Standard
-cost: 1470
+cost: 1472
 sp: 400
 dr: 2
 modules: 25
@@ -27,7 +27,7 @@ mechanic: >-
 costs:
   cp: 0
   bp: 0
-  credits: 1470
+  credits: 1472
   nodes: 0
   sockets: 0
   strain: 0
@@ -51,6 +51,8 @@ keywords: >-
   native longhouse / communal shelter, architecture, structure, native /
   survivalist, tl-3, elongated
 negative_keywords: 'mobile-infantry, personal-weapon, portable-trinket'
+craft_cr: 18
+design_cr: 18
 ---
 A large, elongated single-story structure constructed from heavy timber ribs and tightly woven thatch or treated animal hides. Serves as the central hub for a clan or extended family unit.
 

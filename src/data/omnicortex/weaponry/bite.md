@@ -44,9 +44,11 @@ description: >-
   attack.
 mechanic: >-
   Damage: 1d6 (Kinetic) | Range: - | Ammo: - | Special: Piercing, Unarmed |
-  Craft DC: 0 (10 Cr)
+  Craft CR: 0 (10 Cr)
 keywords: 'bite, weapon, melee, kinetic, tl-0'
 negative_keywords: 'extreme-range, sniper, orbital'
+craft_cr: 0
+design_cr: 0
 ---
 Natural or augmented jaws and teeth delivering a puncturing close-combat bite attack.
 

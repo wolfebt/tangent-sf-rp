@@ -2,7 +2,7 @@
 id: scout-suit-infiltration-coat
 category: Mediumweight
 name: Scout Suit / Infiltration Coat
-cost: 279
+cost: 280
 craft_dc: 12
 design_dc: 12
 dr: 10
@@ -28,7 +28,7 @@ mechanic: 'Stealthy (+2 to Stealth checks). DR 10, SP 20.'
 costs:
   cp: 0
   bp: 0
-  credits: 279
+  credits: 280
   nodes: 0
   sockets: 0
   strain: 0
@@ -49,6 +49,8 @@ collection: armoring
 armor_class: Mediumweight
 armor_type: Mediumweight
 mobility_penalty: 0
+craft_cr: 12
+design_cr: 12
 ---
 A matte-black armored long coat or bodysuit using sound-dampening polymers. Covers vital areas while allowing free movement.
 

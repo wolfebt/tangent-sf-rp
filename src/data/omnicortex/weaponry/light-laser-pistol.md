@@ -42,9 +42,11 @@ special: 'Penetrating 5, TL3'
 description: Standard civilian and officer sidearm emitting coherent thermal laser beams.
 mechanic: >-
   Damage: 1d6 (Thermal (Pyro/Cryo)) | Range: 75ft | Ammo: 50 | Special:
-  Penetrating 5, TL3 | Craft DC: 15 (640 Cr)
+  Penetrating 5, TL3 | Craft CR: 15 (640 Cr)
 keywords: 'light laser (pistol), weapon, energy pistol, thermal (pyro/cryo), tl-3'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 15
+design_cr: 15
 ---
 Standard civilian and officer sidearm emitting coherent thermal laser beams.
 

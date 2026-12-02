@@ -44,8 +44,10 @@ cost: 640
 special: '+5ft spread, -1d damage (Point Blank 10ft: +5 Strike / Advantage Dmg'
 mechanic: >-
   Damage: 6d8 (Kinetic) | Range: 50ft cone | Ammo: 10 | Special: +5ft spread,
-  -1d damage (Point Blank 10ft: +5 Strike / Advantage Dmg | Craft DC: 15 (640
+  -1d damage (Point Blank 10ft: +5 Strike / Advantage Dmg | Craft CR: 15 (640
   Cr)
+craft_cr: 15
+design_cr: 15
 ---
 Combat shotgun firing dense buckshot or flechette cones.
 

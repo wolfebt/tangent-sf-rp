@@ -2,7 +2,7 @@
 id: glow-rod-flashlight
 category: gear
 name: Glow-Rod / High-Beam Flashlight
-cost: 10
+cost: 18
 craft_dc: 2
 size: Diminutive
 weight: 0.2
@@ -11,7 +11,7 @@ mechanic: Illuminates a 20ft radius cone/sphere for 12 hours.
 costs:
   cp: 0
   bp: 0
-  credits: 10
+  credits: 18
   nodes: 0
   sockets: 0
   strain: 0
@@ -38,6 +38,8 @@ negative_keywords: 'primitive-stone, immaterial, intangible'
 gear_type: General
 base_dc: 2
 design_dc: 2
+craft_cr: 2
+design_cr: 2
 ---
 Chemical or LED high-luminescence torch providing bright illumination.
 

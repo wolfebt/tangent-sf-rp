@@ -1,27 +1,37 @@
 ---
 id: segway-gyro-pod
 category: mecha
-name: Segway / Gyro-Pod
+name: Self-Balancing Gyro-Pod
+ssot_name: Self-Balancing Gyro-Pod
+aliases:
+  - Segway / Gyro-Pod
+classification: Personal Mobility
 domain: Ground
-size: Small
 frame: Light Powered Transport
-cost: 92
-craft_dc: 8
-sp: 20
+size: Small
+size_variants:
+  - Small
+scale_multiplier: 0.667
+sp: 40
+durability: 40
 dr: 5
-mounts: 0
+mounts: 4
+internal_mounts: 4
+garaging_mounts: 0.5
 propulsion: Micro-Motor (Electric)
-description: >-
-  A self-balancing personal mover for station or city use. Light powered
-  transport with a Micro-Motor (Electric) and Gyro-Stabilizer, offering hours of
-  continuous use.
-mechanic: >-
-  Micro-Motor (Electric) with Gyro-Stabilizer. Self-balancing urban/station
-  transit. | SP: 20, DR: 5 | Craft DC: 8 (92 Cr)
+crew: '1'
+role: Light Powered Transport
+tech_level: 2
+meta_level: 0
+craft_cr: 3
+craft_dc: 3
+design_cr: 3
+design_dc: 3
+cost: 23
 costs:
   cp: 0
   bp: 0
-  credits: 92
+  credits: 23
   nodes: 0
   sockets: 0
   strain: 0
@@ -39,19 +49,30 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
-tech_level: 2
 keywords: >-
   segway / gyro-pod, mecha, vehicle, personal mobility, light powered transport,
   tl-2
 negative_keywords: 'infantry-only, unmounted'
-meta_level: 0
-design_dc: 8
-classification: Personal Mobility
-crew: '1'
-durability: 20
+description: >-
+  A self-balancing two-wheel or mono-sphere personal mover for orbital station
+  decks and city concourses (normalized from archival Segway / Gyro-Pod
+  nomenclature per LAW-36). It is a light powered transport with a silent
+  Micro-Motor (Electric) and an internal Gyro-Stabilizer, offering hours of
+  continuous hands-light transit on a single charge.
+mechanic: >-
+  Role: Light Powered Transport | Size: Small (-1ds (2/3), 40 SP, 4 Internal
+  Mounts, 0.5 Garaging Mounts) | DR: 5 | Propulsion: Micro-Motor (Electric) |
+  Crew: 1 | Craft CR: 3 (23 Cr)
+canonical_path: operator/economatrix/2.00.Mecha
 ---
-A self-balancing personal mover for station or city use. Light powered transport with a Micro-Motor (Electric) and Gyro-Stabilizer, offering hours of continuous use.
+A self-balancing two-wheel or mono-sphere personal mover for orbital station decks and city concourses (normalized from archival Segway / Gyro-Pod nomenclature per LAW-36). It is a light powered transport with a silent Micro-Motor (Electric) and an internal Gyro-Stabilizer, offering hours of continuous hands-light transit on a single charge.
 
-**Class:** Personal Mobility (Light Powered Transport)
-**Propulsion:** Micro-Motor (Electric) | **Crew:** 1
-**Mechanics:** Micro-Motor (Electric) with Gyro-Stabilizer. Self-balancing urban/station transit. | SP: 20, DR: 5 | Craft DC: 8 (92 Cr)
+
+
+**Classification:** Personal Mobility
+
+**Size & Rule-12 Hull:** Small (-1ds (2/3)) | **SP:** 40 (Pre-Calculated) | **DR:** 5 | **Internal Mounts:** 4 | **Hangar Footprint:** 0.5 Mounts
+
+**Propulsion:** Micro-Motor (Electric) | **Crew:** 1 | **Role:** Light Powered Transport
+
+**Valuation:** Craft CR 3 / Auto-Buy WS 3 (23 Cr)

@@ -3,16 +3,16 @@ id: full-body-armor-sealed
 name: Full Body Armor (Sealed)
 category: Mediumweight
 dr: 15
-durability: 30
+durability: 40
 description: >-
   Standard military full-body hard-suit sealed against vacuum and battlefield
   contaminants.
-sp: 30
+sp: 40
 coverage: Sealed
 costs:
   cp: 0
   bp: 0
-  credits: 1470
+  credits: 1472
   nodes: 0
   sockets: 0
   strain: 0
@@ -47,12 +47,14 @@ body_locations:
   - loc-right-leg
 craft_dc: 18
 design_dc: 18
-cost: 1470
+cost: 1472
 component_slots: 6
 mechanic: >-
-  DR 15, SP 30. Penalty: -1 Agility. Locations: Head, Torso, Arms, Legs
+  DR 15, SP 40. Penalty: -1 Agility. Locations: Head, Torso, Arms, Legs
   (Sealed). Base Sockets: 6.
+craft_cr: 18
+design_cr: 18
 ---
 Standard military full-body hard-suit sealed against vacuum and battlefield contaminants.
 
-**Mechanics:** DR 15, SP 30. Penalty: -1 Agility. Locations: Head, Torso, Arms, Legs (Sealed). Base Sockets: 6.
+**Mechanics:** DR 15, SP 40. Penalty: -1 Agility. Locations: Head, Torso, Arms, Legs (Sealed). Base Sockets: 6.

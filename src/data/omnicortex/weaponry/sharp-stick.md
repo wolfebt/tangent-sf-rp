@@ -44,7 +44,9 @@ special: Improvised / Primitive
 description: Fire-hardened wooden stake or sharpened branch.
 mechanic: >-
   Damage: 1d4 (Kinetic) | Range: - | Ammo: - | Special: Improvised / Primitive |
-  Craft DC: 0 (10 Cr)
+  Craft CR: 0 (10 Cr)
+craft_cr: 0
+design_cr: 0
 ---
 Fire-hardened wooden stake or sharpened branch.
 

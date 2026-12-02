@@ -34,6 +34,8 @@ sockets:
   allocated: []
 modifiers: []
 modifications: []
+craft_cr: 10
+design_cr: 10
 ---
 Multi-angleレーザー/photonic volumetric camera for recording 3D holographic scenes.
 

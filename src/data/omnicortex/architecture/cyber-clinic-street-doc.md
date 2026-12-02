@@ -8,7 +8,7 @@ height_class: Single
 stories: 1
 frame: Standard
 environment: Standard
-cost: 279
+cost: 280
 sp: 200
 dr: 12
 modules: 4
@@ -25,7 +25,7 @@ mechanic: >-
 costs:
   cp: 0
   bp: 0
-  credits: 279
+  credits: 280
   nodes: 0
   sockets: 0
   strain: 0
@@ -49,6 +49,8 @@ keywords: >-
   cyber-clinic / street doc, architecture, structure, medical / underground,
   tl-3, compact
 negative_keywords: 'mobile-infantry, personal-weapon, portable-trinket'
+craft_cr: 12
+design_cr: 12
 ---
 Compact medical clinic tailored for rapid cybernetic surgery, trauma repair, and illicit biological modifications.
 

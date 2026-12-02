@@ -4,16 +4,16 @@ name: Skill Plexus
 category: augmentations
 location: loc-torso
 nodes: 3
-cost: 2560
-design_dc: 20
-craft_dc: 20
+cost: 10240
+design_dc: 25
+craft_dc: 25
 description: Socket for 4 Skill Circuits.
 stigma: None
 type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
-  credits: 2560
+  credits: 10240
   nodes: 3
   sockets: 0
   strain: 0
@@ -40,8 +40,10 @@ body_location_detail: Torso / Core
 body_location: loc-torso
 augmentation_type_detail: Cybernetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 25
+design_cr: 25
 ---
-Category: **8\. TL4 Enhanced Augmentations**
+Category: **8. TL4 Enhanced Augmentations**
 
 **Effect:** Socket for 4 Skill Circuits.
 **Nodes:** 3

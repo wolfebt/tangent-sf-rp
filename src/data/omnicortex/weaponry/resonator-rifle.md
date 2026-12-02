@@ -42,9 +42,11 @@ special: 'Lethal/Non-Lethal, Stun'
 description: Focused acoustic rifle delivering lethal or non-lethal harmonic shockwaves.
 mechanic: >-
   Damage: 2d8 Sonic (Sonic) | Range: 50ft | Ammo: 30 | Special:
-  Lethal/Non-Lethal, Stun | Craft DC: 20 (2,560 Cr)
+  Lethal/Non-Lethal, Stun | Craft CR: 20 (2,560 Cr)
 keywords: 'resonator (rifle), weapon, energy rifle, sonic, tl-3'
 negative_keywords: 'unarmed, grapple'
+craft_cr: 20
+design_cr: 20
 ---
 Focused acoustic rifle delivering lethal or non-lethal harmonic shockwaves.
 

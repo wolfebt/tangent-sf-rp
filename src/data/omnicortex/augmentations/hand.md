@@ -4,7 +4,7 @@ name: Hand
 category: augmentations
 location: loc-left-arm
 nodes: 5
-cost: 844
+cost: 832
 durability: '5'
 design_dc: 16
 craft_dc: 16
@@ -14,7 +14,7 @@ type: aug_type-musculoskeletal
 costs:
   cp: 0
   bp: 0
-  credits: 844
+  credits: 832
   nodes: 5
   sockets: 0
   strain: 0
@@ -41,8 +41,10 @@ body_location_detail: Arms / Hands
 body_location: loc-left-arm
 augmentation_type_detail: Prosthetic
 augmentation_type: aug_type-musculoskeletal
+craft_cr: 16
+design_cr: 16
 ---
-Category: **4.1 Synth Limbs & Structural Integrity (TL 3\)**
+Category: **4.1 Synth Limbs & Structural Integrity (TL 3)**
 
 **Nodes:** 5
 **Sockets:** 0

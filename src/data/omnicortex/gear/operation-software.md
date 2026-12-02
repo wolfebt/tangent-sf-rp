@@ -35,6 +35,8 @@ sockets:
   allocated: []
 modifiers: []
 modifications: []
+craft_cr: 15
+design_cr: 15
 ---
 Automated task-execution software capable of operating hardware or performing routine checks autonomously.
 
