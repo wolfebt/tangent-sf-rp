@@ -8,19 +8,22 @@ costs:
   cp: 2
   bp: 2
 description: >-
-  Adjust Physical Abilities in equal trade. Once per day for the entire day.
-  Ranked.
+  Reallocates points among Physical Attribute scores (STR, AGI, STA) in equal
+  1-for-1 trade (+1/-1 per rank) once per day, lasting for the entire 24-hour
+  cycle (Ranked).
 modifiers: []
+ssot_name: Bodyform Structure
+classification: Physical
 ---
 # Bodyform Structure
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Internal biomechanical reconfiguration that redistributes physical attributes.
+Reallocates points among Physical Attribute scores (STR, AGI, STA) in equal 1-for-1 trade (+1/-1 per rank) once per day, lasting for the entire 24-hour cycle (Ranked).
 
 ## Mechanics & Benefit
-Once per day, reallocate Physical Ability scores in equal trade for the entire day (Ranked)
+Reallocates points among Physical Attribute scores (STR, AGI, STA) in equal 1-for-1 trade (+1/-1 per rank) once per day, lasting for the entire 24-hour cycle (Ranked).

@@ -21,4 +21,4 @@ modifiers: []
 Spinnerets produce and manipulate high-tensile natural webbing made from specialized Hive-Resin.
 
 ## Mechanics & Benefit
-Ranged web snare out to 40 ft (entangles target; DC 15 + Sta to break); weave 200 ft rappels and safety nets
+Ranged web snare out to 40 ft (entangles target; CR 15 + Sta to break); weave 200 ft rappels and safety nets

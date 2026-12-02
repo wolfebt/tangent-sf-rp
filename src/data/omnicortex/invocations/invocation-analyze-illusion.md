@@ -1,12 +1,57 @@
 ---
 id: invocation-analyze-illusion
-name: ANALYZE ILLUSION
+v6_id: inv_illusion_analyze_illusion
+name: Analyze Illusion
+aliases:
+  - ANALYZE ILLUSION
 category: invocations
+invocation_type: Canonical Invocation
 discipline: Illusion
-description: ANALYZE ILLUSION invocation for Illusion reality manipulation.
+focus: Phantasm
+metafocus: Phantasm
+meta_skill: 'Illusion: Phantasm'
+discipline_ids:
+  - metafocus-illusion
+requisite_disciplines:
+  - metafocus-illusion
+classification: 'Illusion (Phantasm) \| Sensory \| [Minor] [Rote] [Detection]'
+role: Sensory \
+tags:
+  - Minor
+  - Rote
+  - Detection
+level: 1
+cr: 5
+base_difficulty_text: CR 5 (0 Essence)
+manifestation_dc: 5
+baseDC: 5
+design_dc: 5
+essence_cost: 0
+focus_cost: 0
+karma_cost: 0
+overchannel_burn_per_essence: 2
+casting_time: >-
+  1st/2nd+ Action on the LAW-45 Successive Action Track (Swift optical/resonance
+  check)
+cast_time: >-
+  1st/2nd+ Action on the LAW-45 Successive Action Track (Swift optical/resonance
+  check)
+range: range-line-of-sight
+range_text: Sight
+area: area-single-target
+area_text: Single Suspected Effect or Subject
+duration: Instantaneous
+saving_throw: None
+resistance: None
 costs:
-  cp: 0
-  bp: 0
+  cp: 1
+  bp: 1
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 1
+  focus: 0
+  ap: 2
 modifiers: []
 recommended_species:
   - Whisper
@@ -36,28 +81,27 @@ keywords: >-
 negative_keywords: >-
   heavy bludgeoning, loud demolition, blunt honesty, stationary turret, brute
   assault
-discipline_ids:
-  - metafocus-illusion
-area: area-single-target
-range: range-line-of-sight
+description: >-
+  The practitioner focuses on a visual, holographic, acoustic, or multi-sensory
+  anomaly to test phase coherence and determine whether its sensory signature is
+  false.
+mechanic: >-
+  The practitioner focuses on a visual, holographic, acoustic, or multi-sensory
+  anomaly to test phase coherence and determine whether its sensory signature is
+  false.
+source_doc: operator/metaphysics/4.00.Illusion
+schema_version: v6.309
 ---
-# ANALYZE ILLUSION Invocation
+# Analyze Illusion
 
-## Description & Ritual Details
+**Discipline**: Illusion (Phantasm)  
+**Classification**: Illusion (Phantasm) \| Sensory \| [Minor] [Rote] [Detection]  
+**Base Difficulty**: CR 5 (0 Essence)  
+**Time**: 1st/2nd+ Action on the LAW-45 Successive Action Track (Swift optical/resonance check)  
+**Range**: Sight  
+**Area**: Single Suspected Effect or Subject  
+**Duration**: Instantaneous  
+**Resistance**: None
 
-Classification: Illusion (Phantasm) | Sensory | [Cantrip] [Detection]
-
-Parameters:
-
-  - **Base Difficulty:** 5
-  - **Time:** Swift Action
-  - **Range:** Sight
-  - **Area:** Single Effect
-  - **Duration:** Instantaneous
-  - **Resistance:** None
-
-Effect Description:
-
-The caster focuses on a visual or auditory anomaly to determine if it is false.
-
-Benefit: All Investigation or Alertness checks made to analyze a possible illusion are made at Advantage.
+## Effect Description
+The practitioner focuses on a visual, holographic, acoustic, or multi-sensory anomaly to test phase coherence and determine whether its sensory signature is false.

@@ -96,6 +96,25 @@ export const ArchetypeConfigurator = ({
     return [];
   }, [formData.essential_skills]);
 
+  const supportingSkills = useMemo(() => {
+    if (Array.isArray(formData.supporting_skills)) return formData.supporting_skills;
+    if (typeof formData.supporting_skills === 'string') {
+      return formData.supporting_skills.split(',').map(s => s.trim()).filter(Boolean);
+    }
+    return [];
+  }, [formData.supporting_skills]);
+
+  const signatureFeaturesDetailMap = useMemo(() => {
+    const map = new Map();
+    const list = Array.isArray(formData.signature_features_detail) ? formData.signature_features_detail : [];
+    for (const item of list) {
+      if (item?.name) {
+        map.set(String(item.name).toLowerCase().trim(), item);
+      }
+    }
+    return map;
+  }, [formData.signature_features_detail]);
+
   const signatureTraits = useMemo(() => {
     const raw = formData.signature_traits || formData.traits;
     if (Array.isArray(raw)) return raw;
@@ -501,6 +520,41 @@ export const ArchetypeConfigurator = ({
           )}
         </div>
 
+        <div className="pt-3 border-t border-slate-800/80 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-300">
+              Supporting Skills (6 Novice @ Rank 3 — 18 CP)
+            </span>
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-300">
+              {supportingSkills.length} Skills
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {supportingSkills.length === 0 ? (
+              <span className="text-xs text-slate-500 italic font-mono">No supporting skills defined.</span>
+            ) : (
+              supportingSkills.map(skill => (
+                <span
+                  key={skill}
+                  className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-950/50 border border-emerald-500/40 text-emerald-200 flex items-center gap-1.5 shadow-sm"
+                >
+                  <span>{skill}</span>
+                  {isEditMode && (
+                    <button
+                      type="button"
+                      onClick={() => onChange('supporting_skills', supportingSkills.filter(s => s !== skill))}
+                      className="text-slate-400 hover:text-red-400 transition-colors ml-0.5 cursor-pointer"
+                      title="Remove supporting skill"
+                    >
+                      <X size={12} />
+                    </button>
+                  )}
+                </span>
+              ))
+            )}
+          </div>
+        </div>
+
         {isEditMode && (
           <div className="pt-2 flex items-center gap-2">
             <input
@@ -586,6 +640,8 @@ export const ArchetypeConfigurator = ({
             signatureTraits.map(feat => {
               const rawName = typeof feat === 'object' ? (feat.name || feat.id || '') : String(feat);
               const cleanName = rawName.replace(/^trait-(?:sig-)?/i, '').replace(/[-_]/g, ' ').toLowerCase().trim();
+              const sigDetail = signatureFeaturesDetailMap.get(rawName.toLowerCase().trim())
+                || signatureFeaturesDetailMap.get(cleanName);
               const catalogTraits = [...(dbData?.traits || []), ...ALL_CANONICAL_TRAITS];
               const match = catalogTraits.find(ct => {
                 const ctName = (ct.name || '').toLowerCase().trim();
@@ -593,8 +649,17 @@ export const ArchetypeConfigurator = ({
                 const ctClean = ctId.replace(/^trait-(?:sig-)?/i, '').replace(/[-_]/g, ' ');
                 return ctName === rawName.toLowerCase().trim() || ctName === cleanName || ctClean === cleanName;
               });
-              const desc = (typeof feat === 'object' && (feat.description || feat.desc)) || match?.description || match?.desc || '';
-              const mech = ((typeof feat === 'object' && (feat.mechanic || feat.mechanics)) || match?.mechanic || match?.mechanics || '').replace(/^\[|\]$/g, '').trim();
+              const desc = (typeof feat === 'object' && (feat.description || feat.desc))
+                || sigDetail?.benefit
+                || match?.description
+                || match?.desc
+                || '';
+              const prereq = sigDetail?.prerequisite || '';
+              const mech = ((typeof feat === 'object' && (feat.mechanic || feat.mechanics))
+                || (prereq ? `Prerequisite: ${prereq}` : '')
+                || match?.mechanic
+                || match?.mechanics
+                || '').replace(/^\[|\]$/g, '').trim();
 
               return (
                 <div
@@ -605,11 +670,11 @@ export const ArchetypeConfigurator = ({
                     <div className="flex items-center justify-between gap-2 font-mono font-bold">
                       <div className="flex items-center gap-1.5 text-purple-200">
                         <Sparkles size={12} className="text-purple-400 shrink-0" />
-                        <span>{match?.name || rawName}</span>
+                        <span>{sigDetail?.name || match?.name || rawName}</span>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
                         <span className="px-1.5 py-0.5 rounded text-[10px] bg-purple-500/20 text-purple-300 border border-purple-500/30">
-                          1 CP
+                          {sigDetail ? '2 CP Rec' : '1 CP'}
                         </span>
                         {isEditMode && (
                           <button

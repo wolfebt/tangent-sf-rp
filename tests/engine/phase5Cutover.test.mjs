@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { mergeSeedsWithDocs } from '../../src/utils/omnicortexPersistence.js';
 import {
   isLegacyPreV6OfficialDoc,
+  loadStagedPlaneBDatasets,
   syncPlaneBToFirestore,
 } from '../../scripts/stage4_publishCodex.mjs';
 
@@ -149,8 +150,12 @@ test('Phase 5 — isLegacyPreV6OfficialDoc & syncPlaneBToFirestore protect user 
     nowIso: '2026-11-30T18:10:00.000Z',
   });
 
-  assert.equal(receipt.entityCount, 827);
-  assert.equal(receipt.upsertedCount, 827);
+  const stagedDatasets = await loadStagedPlaneBDatasets(STAGING_DIR);
+  const expectedTotal = Object.values(stagedDatasets).reduce((sum, arr) => sum + arr.length, 0);
+  assert.ok(expectedTotal >= 1408, `Expected >= 1408 staged entities, got ${expectedTotal}`);
+
+  assert.equal(receipt.entityCount, expectedTotal);
+  assert.equal(receipt.upsertedCount, expectedTotal);
   assert.equal(receipt.softArchivedCount, 2, 'Only pre-v6 official hyphen IDs should be soft-archived');
   assert.equal(receipt.protectedHomebrewSkipped, 2, 'Both user entry_* docs must be protected');
 

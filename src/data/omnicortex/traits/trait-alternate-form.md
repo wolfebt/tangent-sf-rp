@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: An additional ‘Natural’ Form.
+description: >-
+  Possesses a second natural biological form (such as a beast, hybrid, or
+  humanoid Biform); because both states are true native forms, the character
+  does not involuntarily revert if shapechange effects are suppressed.
 modifiers: []
+ssot_name: Alternate Form
+classification: Physical
 ---
 # Alternate Form
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Dimorphic or metamorphic biology possessing a second natural physical form.
+Possesses a second natural biological form (such as a beast, hybrid, or humanoid Biform); because both states are true native forms, the character does not involuntarily revert if shapechange effects are suppressed.
 
 ## Mechanics & Benefit
-Can shift into an additional natural form
+Possesses a second natural biological form (such as a beast, hybrid, or humanoid Biform); because both states are true native forms, the character does not involuntarily revert if shapechange effects are suppressed.

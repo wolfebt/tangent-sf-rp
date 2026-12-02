@@ -3,12 +3,175 @@ import path from 'path';
 import matter from 'gray-matter';
 import { fileURLToPath } from 'url';
 import { enrichItemWithModifiers } from '../src/engines/tangentModifierEngine.js';
+import {
+  SSOT_TRAIT_LOCAL_ID_ALIASES,
+  extractAllCanonicalSpeciesTraitsFromDoc,
+  normalizeTraitLookupKey,
+  scrubLegacyTraitTerms,
+} from './lib/parseSpeciesTraitsV6Doc.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 const traitsDir = path.join(projectRoot, 'src', 'data', 'omnicortex', 'traits');
 const targetFile = path.join(projectRoot, 'src', 'data', 'speciesTraitsData.js');
+const v6TraitsDocPath = path.join(
+  projectRoot,
+  'docs',
+  'game_rules',
+  'architect',
+  'species',
+  '99.Species.TraitsAndDisadvantages.md'
+);
+
+function hydrateLocalTraitsFromV6() {
+  if (!fs.existsSync(v6TraitsDocPath)) {
+    throw new Error(`Missing v6 traits rulebook: ${v6TraitsDocPath}`);
+  }
+  const text = fs.readFileSync(v6TraitsDocPath, 'utf8');
+  const ssotTraits = extractAllCanonicalSpeciesTraitsFromDoc({
+    text,
+    meta: { queue_id: 'Q-277' },
+  });
+
+  const ssotById = new Map();
+  const ssotByNorm = new Map();
+  for (const t of ssotTraits) {
+    const aliasId = SSOT_TRAIT_LOCAL_ID_ALIASES[t.name.toLowerCase()];
+    if (aliasId) ssotById.set(aliasId, t);
+    ssotByNorm.set(normalizeTraitLookupKey(t.name), t);
+  }
+
+  // Ensure missing SSOT catalog trait #6 exists as local .md
+  const fixedInnatePath = path.join(traitsDir, 'trait-fixed-heritage-feature-innate.md');
+  if (!fs.existsSync(fixedInnatePath)) {
+    const ssotFixed = ssotTraits.find((t) => /Fixed Heritage Feature/i.test(t.name));
+    if (ssotFixed) {
+      const initBody = [
+        `# ${ssotFixed.name}`,
+        '',
+        '**Category**: TRAITS  ',
+        `**Tier**: ${ssotFixed.tier}  `,
+        '**Type**: Species Trait  ',
+        `**CP Cost**: ${ssotFixed.cp}`,
+        '',
+        '## Description',
+        ssotFixed.description,
+        '',
+        '## Mechanics & Benefit',
+        ssotFixed.mechanic,
+      ].join('\n');
+      const initContent = matter.stringify(initBody + '\n', {
+        id: 'trait-fixed-heritage-feature-innate',
+        name: ssotFixed.name,
+        trait_tier: ssotFixed.tier,
+        trait_type: 'Species Trait',
+        category: 'traits',
+        classification: ssotFixed.classification,
+        costs: { cp: ssotFixed.cp, bp: ssotFixed.cp },
+        description: ssotFixed.description,
+        modifiers: [],
+      });
+      fs.writeFileSync(fixedInnatePath, initContent, 'utf8');
+    }
+  }
+
+  const files = fs.readdirSync(traitsDir).filter((f) => f.endsWith('.md')).sort();
+  let updated = 0;
+
+  for (const file of files) {
+    const fullPath = path.join(traitsDir, file);
+    const raw = fs.readFileSync(fullPath, 'utf8');
+    const parsed = matter(raw);
+    const data = { ...(parsed.data || {}) };
+    let body = (parsed.content || '').trim();
+    let changed = false;
+
+    const id = data.id || file.replace(/\.md$/, '');
+    const traitType = data.trait_type || 'Species Trait';
+    const ssotHit =
+      traitType === 'Species Trait'
+        ? ssotById.get(id) || ssotByNorm.get(normalizeTraitLookupKey(data.name || ''))
+        : null;
+
+    if (ssotHit) {
+      if (data.ssot_name !== ssotHit.name) {
+        data.ssot_name = ssotHit.name;
+        changed = true;
+      }
+      if (data.trait_tier !== ssotHit.tier) {
+        data.trait_tier = ssotHit.tier;
+        changed = true;
+      }
+      const curCp = Number(data.costs?.cp ?? data.cp ?? ssotHit.cp);
+      if (curCp !== ssotHit.cp) {
+        data.costs = { cp: ssotHit.cp, bp: ssotHit.cp };
+        changed = true;
+      }
+      if (!data.classification && ssotHit.classification) {
+        data.classification = ssotHit.classification;
+        changed = true;
+      }
+      const oldDesc = String(data.description || '').trim();
+      if (!oldDesc || ssotHit.description.length > oldDesc.length || /\b(?:DC\s+\d+|BP|vanta-black)\b/i.test(oldDesc)) {
+        data.description = ssotHit.description;
+        changed = true;
+      }
+      const expectedBody = [
+        `# ${data.name || ssotHit.name}`,
+        '',
+        '**Category**: TRAITS  ',
+        `**Tier**: ${ssotHit.tier}  `,
+        '**Type**: Species Trait  ',
+        `**CP Cost**: ${ssotHit.cp}`,
+        '',
+        '## Description',
+        ssotHit.description,
+        '',
+        '## Mechanics & Benefit',
+        ssotHit.mechanic,
+      ].join('\n');
+      if (ssotHit.mechanic.length >= 25 && body !== expectedBody) {
+        body = expectedBody;
+        changed = true;
+      }
+    }
+
+    // Scrub legacy v5 terminology across all trait files
+    const scrubbedDesc = scrubLegacyTraitTerms(String(data.description || ''));
+    if (scrubbedDesc !== String(data.description || '')) {
+      data.description = scrubbedDesc;
+      changed = true;
+    }
+    if (data.mechanic) {
+      const sm = scrubLegacyTraitTerms(String(data.mechanic));
+      if (sm !== String(data.mechanic)) {
+        data.mechanic = sm;
+        changed = true;
+      }
+    }
+    if (data.mechanics) {
+      const sm = scrubLegacyTraitTerms(String(data.mechanics));
+      if (sm !== String(data.mechanics)) {
+        data.mechanics = sm;
+        changed = true;
+      }
+    }
+    const scrubbedBody = scrubLegacyTraitTerms(body);
+    if (scrubbedBody !== body) {
+      body = scrubbedBody;
+      changed = true;
+    }
+
+    if (changed) {
+      const out = matter.stringify(`${body}\n`, data);
+      fs.writeFileSync(fullPath, out, 'utf8');
+      updated++;
+    }
+  }
+
+  console.log(`[--from-v6] Hydrated/scrubbed ${updated} trait .md file(s) from 99.Species.TraitsAndDisadvantages.md.`);
+}
 
 function syncTraits() {
   if (!fs.existsSync(traitsDir)) {
@@ -273,4 +436,7 @@ export const getEnrichedTraitData = (rawInput) => {
   console.log(`Successfully synced ${allTraits.length} canonical traits to: ${targetFile}`);
 }
 
+if (process.argv.includes('--from-v6')) {
+  hydrateLocalTraitsFromV6();
+}
 syncTraits();

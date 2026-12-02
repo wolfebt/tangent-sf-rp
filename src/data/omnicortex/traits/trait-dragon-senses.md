@@ -7,23 +7,27 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Make Awareness Checks with Advantage. Req: Dragonkin, Awareness 11.'
+description: >-
+  Apex sensory acuity rolls all Alertness checks with Advantage (Req: Dragonkin,
+  Alertness Rank 11+ or any Acute / Advanced Sense).
 modifiers:
   - target: Wareness
     type: check_advantage
     value: 1
     mode: inherent
     description: Advantage on Wareness Checks
+ssot_name: Dragon Senses
+classification: Sensory
 ---
 # Dragon Senses
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Apex draconic sensory acuity that misses no detail within its territory.
+Apex sensory acuity rolls all Alertness checks with Advantage (Req: Dragonkin, Alertness Rank 11+ or any Acute / Advanced Sense).
 
 ## Mechanics & Benefit
-Make all Awareness checks at Advantage (Requires: Dragonkin, Awareness 11)
+Apex sensory acuity rolls all Alertness checks with Advantage (Req: Dragonkin, Alertness Rank 11+ or any Acute / Advanced Sense).

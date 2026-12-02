@@ -7,23 +7,27 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: +4 bonus on Fortitude saves against disease and poison
+description: >-
+  Hyper-active immune response grants a +4 species bonus on Fortitude Saves
+  against disease and poison.
 modifiers:
   - target: Fortitude
     type: save
     value: 4
     mode: inherent
     description: +4 on Fortitude Checks
+ssot_name: Healthy
+classification: Defensive
 ---
 # Healthy
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Vigorous immune system and physiological resistance to biological contagions and venoms.
+Hyper-active immune response grants a +4 species bonus on Fortitude Saves against disease and poison.
 
 ## Mechanics & Benefit
-+4 bonus on Fortitude saves against disease and poison
+Hyper-active immune response grants a +4 species bonus on Fortitude Saves against disease and poison.

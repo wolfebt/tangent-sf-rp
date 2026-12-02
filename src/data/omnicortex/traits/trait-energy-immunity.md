@@ -8,24 +8,27 @@ costs:
   cp: 4
   bp: 4
 description: >-
-  Completely Immune to specific Energy Damage. Req: Sta 2, DR 20 vs specific
-  Energy.
+  Complete Immunity to one chosen Energy Damage type (Pyro, Cryo, Sonic, Voltic,
+  or Corrosive; Req: Stamina 2+ and DR 20 against that specific Energy via
+  Energy Resist x2).
 modifiers:
   - target: armor-dr
     type: combat
     value: 20
     mode: inherent
     description: +20 DR
+ssot_name: Energy Immunity
+classification: Physical
 ---
 # Energy Immunity
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-Complete molecular invulnerability to a specific elemental or energy spectrum.
+Complete Immunity to one chosen Energy Damage type (Pyro, Cryo, Sonic, Voltic, or Corrosive; Req: Stamina 2+ and DR 20 against that specific Energy via Energy Resist x2).
 
 ## Mechanics & Benefit
-Completely immune to one specific Energy Damage type (Requires: Sta 2, DR 20 vs that Energy)
+Complete Immunity to one chosen Energy Damage type (Pyro, Cryo, Sonic, Voltic, or Corrosive; Req: Stamina 2+ and DR 20 against that specific Energy via Energy Resist x2).

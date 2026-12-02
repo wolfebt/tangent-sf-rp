@@ -44,10 +44,16 @@ async function main() {
   const args = new Set(process.argv.slice(2));
   const onlyIdx = process.argv.indexOf('--only');
   const onlyQueueId = onlyIdx !== -1 ? process.argv[onlyIdx + 1] : null;
+  const datasetsIdx = process.argv.indexOf('--datasets');
+  const datasetKeysRaw = datasetsIdx !== -1 ? process.argv[datasetsIdx + 1] : null;
+  const datasetKeys = datasetKeysRaw
+    ? datasetKeysRaw.split(',').map((s) => s.trim()).filter(Boolean)
+    : null;
   const fromCache = args.has('--from-cache');
   const force = args.has('--force');
   const refreshManifest = args.has('--refresh-manifest');
   const skipValidator = args.has('--skip-validator');
+  const skipSeed = args.has('--skip-seed');
   const isPublish = args.has('--publish');
   const isSeedOnly = args.has('--seed-only');
   const isDryRunPublish = args.has('--dry-run-publish');
@@ -128,8 +134,9 @@ async function main() {
     emulator: isEmulator,
     allowProduction: isProduction,
     archiveLegacyV5,
+    datasetKeys,
     skipDeprecationArchive: Boolean(onlyQueueId),
-    skipSeed: Boolean(onlyQueueId) && !rebuildSeed,
+    skipSeed: skipSeed || (Boolean(onlyQueueId) && !rebuildSeed),
   });
   console.log(
     `      Seed: ${receipt.seedOutputPath} (${receipt.ruleChunkCount} chunks: ${receipt.publicChunkCount} public / ${receipt.architectChunkCount} architect, vocab=${receipt.vocabularySize})`

@@ -1,12 +1,56 @@
 ---
 id: invocation-confusion
-name: CONFUSION
+v6_id: inv_mental_confusion
+name: Confusion
+aliases:
+  - CONFUSION
 category: invocations
+invocation_type: Canonical Invocation
 discipline: Mental
-description: CONFUSION invocation for Mental reality manipulation.
+focus: Projection
+metafocus: Projection
+meta_skill: 'Mental: Projection'
+discipline_ids:
+  - metafocus-mental
+requisite_disciplines:
+  - metafocus-mental
+classification: 'Mental (Projection) \| Debuff \| [Chaos] [Disorient]'
+role: Debuff \
+tags:
+  - Chaos
+  - Disorient
+level: 3
+cr: 18
+base_difficulty_text: CR 18 (2 Essence baseline)
+manifestation_dc: 18
+baseDC: 18
+design_dc: 18
+essence_cost: 2
+focus_cost: 2
+karma_cost: 0
+overchannel_burn_per_essence: 2
+casting_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+cast_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+range: range-line-of-sight
+range_text: Extended
+area: area-medium-burst
+area_text: 20 ft (6 m) Radius
+duration: 1 Round per Stage
+saving_throw: >-
+  Willpower Save (2d10 + 2 + 2 x WIS against caster's Attune Save CR + Severity
+  bonus, Negates; sentient Synthetics roll at Advantage per RIP-095)
+resistance: >-
+  Willpower Save (2d10 + 2 + 2 x WIS against caster's Attune Save CR + Severity
+  bonus, Negates; sentient Synthetics roll at Advantage per RIP-095)
 costs:
-  cp: 0
-  bp: 0
+  cp: 1
+  bp: 1
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 2
+  focus: 2
+  ap: 2
 modifiers: []
 recommended_species:
   - Alterian
@@ -36,31 +80,41 @@ keywords: >-
 negative_keywords: >-
   physical brawler, crude mechanic, uneducated drifter, null magic field, brute
   force
-discipline_ids:
-  - metafocus-mental
-area: area-medium-burst
-range: range-long
+description: >-
+  Scrambles synaptic and heuristic thought sequencing across the radius, causing
+  afflicted victims to behave erratically (Confused per 3.00.StatusEffects Q-240
+  — roll 1d10 each turn: 1–2 act normally, 3–5 babble/stall in place, 6–8 strike
+  nearest creature, 9–10 flee/self-hinder).
+mechanic: >-
+  Scrambles synaptic and heuristic thought sequencing across the radius, causing
+  afflicted victims to behave erratically (**Confused** per 3.00.StatusEffects
+  Q-240 — roll 1d10 each turn: 1–2 act normally, 3–5 babble/stall in place, 6–8
+  strike nearest creature, 9–10 flee/self-hinder).
+
+
+  * **Duration:** **1 Round per Stage**.
+
+  * **Save CR Escalation:** Willpower Save CR increases by **+1 per Stage**.
+scaling: |-
+  * **Duration:** **1 Round per Stage**.
+  * **Save CR Escalation:** Willpower Save CR increases by **+1 per Stage**.
+source_doc: operator/metaphysics/4.00.Mental
+schema_version: v6.309
 ---
-# CONFUSION Invocation
+# Confusion
 
-## Description & Ritual Details
+**Discipline**: Mental (Projection)  
+**Classification**: Mental (Projection) \| Debuff \| [Chaos] [Disorient]  
+**Base Difficulty**: CR 18 (2 Essence baseline)  
+**Time**: 1st/2nd+ Action on the LAW-45 Successive Action Track  
+**Range**: Extended  
+**Area**: 20 ft (6 m) Radius  
+**Duration**: 1 Round per Stage  
+**Resistance**: Willpower Save (2d10 + 2 + 2 x WIS against caster's Attune Save CR + Severity bonus, Negates; sentient Synthetics roll at Advantage per RIP-095)
 
-Classification: Mental (Projection) | Debuff | [Chaos] [Disorient]
+## Effect Description
+Scrambles synaptic and heuristic thought sequencing across the radius, causing afflicted victims to behave erratically (**Confused** per 3.00.StatusEffects Q-240 — roll 1d10 each turn: 1–2 act normally, 3–5 babble/stall in place, 6–8 strike nearest creature, 9–10 flee/self-hinder).
 
-Parameters:
-
-  - **Base Difficulty:** 18
-  - **Time:** Standard Action
-  - **Range:** Extended
-  - **Area:** 20ft Radius
-  - **Duration:** Rounds/Level
-  - **Resistance:** Will Save (Negates)
-
-Effect Description:
-
-Scrambles the victims' thought patterns, causing erratic behavior.
-
-**Scaling Function:**
-
-  - **Duration:** 1 Round per Stage.
-  - **Severity:** Save CR increases by +1 per Stage.
+## Scaling & Tactical Mechanics
+* **Duration:** **1 Round per Stage**.
+* **Save CR Escalation:** Willpower Save CR increases by **+1 per Stage**.

@@ -7,7 +7,10 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Four legged, +4 Stability, +10 movement speed. Special Accommodations.'
+description: >-
+  Four-legged tauric or beast chassis grants +4 Knockback / Maneuver Stability
+  and +10 ft / +3 m Base Ground Movement Speed (requires custom quadrupedal
+  armor barding and vehicle seating accommodations per LAW-32).
 modifiers:
   - target: Stability
     type: combat
@@ -19,16 +22,18 @@ modifiers:
     value: 10
     mode: inherent
     description: +10 movement
+ssot_name: Quadruped
+classification: Movement
 ---
 # Quadruped
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Four-legged stance providing superior ground speed and resistance to knockdown.
+Four-legged tauric or beast chassis grants +4 Knockback / Maneuver Stability and +10 ft / +3 m Base Ground Movement Speed (requires custom quadrupedal armor barding and vehicle seating accommodations per LAW-32).
 
 ## Mechanics & Benefit
-+4 Stability and +10 ft Movement Speed; requires special accommodations
+Four-legged tauric or beast chassis grants +4 Knockback / Maneuver Stability and +10 ft / +3 m Base Ground Movement Speed (requires custom quadrupedal armor barding and vehicle seating accommodations per LAW-32).

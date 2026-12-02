@@ -82,7 +82,9 @@ export const categoryConfig = {
                     'Humans (Gen-E)',
                     'Humans (Variants)',
                     'Independent Xenotypes',
+                    'Kannid',
                     'Kitin (Genomatrix Collective)',
+                    'Orll',
                     'Progenitors (Ancients)',
                     "Sha'Nor (Void Lineages)",
                     'Synthetics (Artificial Lifeforms)'

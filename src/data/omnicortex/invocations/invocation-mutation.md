@@ -1,12 +1,57 @@
 ---
 id: invocation-mutation
-name: MUTATION
+v6_id: inv_matter_mutation
+name: Mutation
+aliases:
+  - MUTATION
 category: invocations
+invocation_type: Canonical Invocation
 discipline: Matter
-description: MUTATION invocation for Matter reality manipulation.
+focus: Transmutation
+metafocus: Transmutation
+meta_skill: 'Matter: Transmutation'
+discipline_ids:
+  - metafocus-matter
+requisite_disciplines:
+  - metafocus-matter
+classification: 'Matter (Transmutation) \| Buff / Attack \| [Alteration] [Biology] [Direct]'
+role: Buff / Attack \
+tags:
+  - Alteration
+  - Biology
+  - Direct
+level: 3
+cr: 18
+base_difficulty_text: CR 18 (2 Essence baseline)
+manifestation_dc: 18
+baseDC: 18
+design_dc: 18
+essence_cost: 2
+focus_cost: 2
+karma_cost: 0
+overchannel_burn_per_essence: 2
+casting_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+cast_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+range: range-self-touch
+range_text: Touch (5 ft / 1.5 m)
+area: area-single-target
+area_text: Single Biological Creature
+duration: 1 Minute per Stage
+saving_throw: >-
+  Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Negates if
+  unwilling; Knowledge [Medicine] Synergy applies)
+resistance: >-
+  Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Negates if
+  unwilling; Knowledge [Medicine] Synergy applies)
 costs:
-  cp: 0
-  bp: 0
+  cp: 1
+  bp: 1
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 2
+  focus: 2
+  ap: 2
 modifiers: []
 recommended_species:
   - Biomechanical Synthetic
@@ -34,31 +79,54 @@ keywords: >-
   alteration, molecular restructuring, petrification, anatomical morph, material
   transmutation
 negative_keywords: 'static purist, pure energy, unalterable dogma, ethereal incorporeal'
-discipline_ids:
-  - metafocus-matter
-area: area-single-target
-range: range-self-touch
+description: >-
+  Rapidly rewrites somatic tissue to sprout functional biological
+  adaptations—such as aquatic gills, webbed digits, prehensile tails, climbing
+  pads, or calcified bone-blades/claws.
+mechanic: >-
+  Rapidly rewrites somatic tissue to sprout functional biological
+  adaptations—such as aquatic gills, webbed digits, prehensile tails, climbing
+  pads, or calcified bone-blades/claws.
+
+
+  * **Simultaneous Adaptations:** Manifests **1 biological mutation per Stage**
+  up to a total budget of **5 CP worth of traits per Stage** (LAW-05).
+
+  * **Potential Primal Natural Weapon Damage (LAW-52):** When focused into a
+  dedicated metaphysical natural weapon strike (bone-lance, crushing claw, or
+  acid-thorn), potential damage scales at **1d8 + 1d8 per Base Matter Stage
+  (2d8–5d8) + 1d8 per learned Mutation Invocation Rank**
+  Kinetic/Piercing/Slashing damage (voluntarily down-powerable per LAW-52; or
+  standard 1d6 + STR when allocating 2 CP of the Stage budget to a secondary
+  natural weapon alongside utility adaptations).
+scaling: >-
+  * **Simultaneous Adaptations:** Manifests **1 biological mutation per Stage**
+  up to a total budget of **5 CP worth of traits per Stage** (LAW-05).
+
+  * **Potential Primal Natural Weapon Damage (LAW-52):** When focused into a
+  dedicated metaphysical natural weapon strike (bone-lance, crushing claw, or
+  acid-thorn), potential damage scales at **1d8 + 1d8 per Base Matter Stage
+  (2d8–5d8) + 1d8 per learned Mutation Invocation Rank**
+  Kinetic/Piercing/Slashing damage (voluntarily down-powerable per LAW-52; or
+  standard 1d6 + STR when allocating 2 CP of the Stage budget to a secondary
+  natural weapon alongside utility adaptations).
+source_doc: operator/metaphysics/4.00.Matter
+schema_version: v6.309
 ---
-# MUTATION Invocation
+# Mutation
 
-## Description & Ritual Details
+**Discipline**: Matter (Transmutation)  
+**Classification**: Matter (Transmutation) \| Buff / Attack \| [Alteration] [Biology] [Direct]  
+**Base Difficulty**: CR 18 (2 Essence baseline)  
+**Time**: 1st/2nd+ Action on the LAW-45 Successive Action Track  
+**Range**: Touch (5 ft / 1.5 m)  
+**Area**: Single Biological Creature  
+**Duration**: 1 Minute per Stage  
+**Resistance**: Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Negates if unwilling; Knowledge [Medicine] Synergy applies)
 
-Classification: Matter (Transmutation) | Buff/Utility | [Alteration] [Biology]
+## Effect Description
+Rapidly rewrites somatic tissue to sprout functional biological adaptations—such as aquatic gills, webbed digits, prehensile tails, climbing pads, or calcified bone-blades/claws.
 
-Parameters:
-
-  - **Base Difficulty:** 18
-  - **Time:** Standard Action
-  - **Range:** Touch
-  - **Area:** Single Creature
-  - **Duration:** 1 Minute per Stage
-  - **Resistance:** Fortitude (Negates)
-
-Effect Description:
-
-Alters the physical form to produce a specific biological enhancement (gills, claws).
-
-**Scaling Function:**
-
-  - **Magnitude:** Natural Weapon Damage = 1d6 per Stage.
-  - **Quantity:** Number of Mutations = 1 per Stage (Max 5 CP worth per Stage).
+## Scaling & Tactical Mechanics
+* **Simultaneous Adaptations:** Manifests **1 biological mutation per Stage** up to a total budget of **5 CP worth of traits per Stage** (LAW-05).
+* **Potential Primal Natural Weapon Damage (LAW-52):** When focused into a dedicated metaphysical natural weapon strike (bone-lance, crushing claw, or acid-thorn), potential damage scales at **1d8 + 1d8 per Base Matter Stage (2d8–5d8) + 1d8 per learned Mutation Invocation Rank** Kinetic/Piercing/Slashing damage (voluntarily down-powerable per LAW-52; or standard 1d6 + STR when allocating 2 CP of the Stage budget to a secondary natural weapon alongside utility adaptations).

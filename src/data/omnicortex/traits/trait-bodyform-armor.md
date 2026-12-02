@@ -7,18 +7,24 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: Shapechange to gain a protective layer.
+description: >-
+  Morphic shift hardens the outer dermis into a protective carapace or chitinous
+  plate layer granting Biological Domain DR 4 (stacking across Cybernetic,
+  Metaphysical, and Wearable domains via Diminishing Returns per LAW-03 &
+  LAW-53).
 modifiers: []
+ssot_name: Bodyform Armor
+classification: Physical
 ---
 # Bodyform Armor
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Morphic dermal hardening that forms a protective outer shell on command.
+Morphic shift hardens the outer dermis into a protective carapace or chitinous plate layer granting Biological Domain DR 4 (stacking across Cybernetic, Metaphysical, and Wearable domains via Diminishing Returns per LAW-03 & LAW-53).
 
 ## Mechanics & Benefit
-Shapechange to gain a natural protective armor layer
+Morphic shift hardens the outer dermis into a protective carapace or chitinous plate layer granting Biological Domain DR 4 (stacking across Cybernetic, Metaphysical, and Wearable domains via Diminishing Returns per LAW-03 & LAW-53).

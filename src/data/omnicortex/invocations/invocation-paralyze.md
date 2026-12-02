@@ -1,12 +1,58 @@
 ---
 id: invocation-paralyze
-name: PARALYZE
+v6_id: inv_mental_paralyze
+name: Paralyze
+aliases:
+  - PARALYZE
 category: invocations
+invocation_type: Canonical Invocation
 discipline: Mental
-description: PARALYZE invocation for Mental reality manipulation.
+focus: Projection
+metafocus: Projection
+meta_skill: 'Mental: Projection'
+discipline_ids:
+  - metafocus-mental
+requisite_disciplines:
+  - metafocus-mental
+classification: 'Mental (Projection) \| Crowd Control \| [Hold] [Motor Control]'
+role: Crowd Control \
+tags:
+  - Hold
+  - Motor Control
+level: 3
+cr: 18
+base_difficulty_text: CR 18 (2 Essence baseline)
+manifestation_dc: 18
+baseDC: 18
+design_dc: 18
+essence_cost: 2
+focus_cost: 2
+karma_cost: 0
+overchannel_burn_per_essence: 2
+casting_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+cast_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+range: range-line-of-sight
+range_text: Extended
+area: area-selective
+area_text: 1 Creature per Stage
+duration: 1 Round per Stage
+saving_throw: >-
+  Willpower Save (2d10 + 2 + 2 x WIS against caster's Attune Save CR, Negates,
+  with a fresh end-of-turn Willpower Save each round; sentient Synthetics roll
+  at Advantage per RIP-095; 1.03.Thorn Physical/Mental Immunity negates)
+resistance: >-
+  Willpower Save (2d10 + 2 + 2 x WIS against caster's Attune Save CR, Negates,
+  with a fresh end-of-turn Willpower Save each round; sentient Synthetics roll
+  at Advantage per RIP-095; 1.03.Thorn Physical/Mental Immunity negates)
 costs:
-  cp: 0
-  bp: 0
+  cp: 1
+  bp: 1
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 2
+  focus: 2
+  ap: 2
 modifiers: []
 recommended_species:
   - Alterian
@@ -36,31 +82,39 @@ keywords: >-
 negative_keywords: >-
   physical brawler, crude mechanic, uneducated drifter, null magic field, brute
   force
-discipline_ids:
-  - metafocus-mental
-area: area-single-target
-range: range-long
+description: >-
+  Psychically severs voluntary motor signaling between the brain and skeletal
+  musculature, locking targets motionless in place (Paralyzed / Helpless motor
+  lock per 3.00.StatusEffects Q-240).
+mechanic: >-
+  Psychically severs voluntary motor signaling between the brain and skeletal
+  musculature, locking targets motionless in place (**Paralyzed** / Helpless
+  motor lock per 3.00.StatusEffects Q-240).
+
+
+  * **Duration:** **1 Round per Stage**.
+
+  * **Target Capacity:** Locks up to **1 creature per Stage**.
+scaling: |-
+  * **Duration:** **1 Round per Stage**.
+  * **Target Capacity:** Locks up to **1 creature per Stage**.
+source_doc: operator/metaphysics/4.00.Mental
+schema_version: v6.309
 ---
-# PARALYZE Invocation
+# Paralyze
 
-## Description & Ritual Details
+**Discipline**: Mental (Projection)  
+**Classification**: Mental (Projection) \| Crowd Control \| [Hold] [Motor Control]  
+**Base Difficulty**: CR 18 (2 Essence baseline)  
+**Time**: 1st/2nd+ Action on the LAW-45 Successive Action Track  
+**Range**: Extended  
+**Area**: 1 Creature per Stage  
+**Duration**: 1 Round per Stage  
+**Resistance**: Willpower Save (2d10 + 2 + 2 x WIS against caster's Attune Save CR, Negates, with a fresh end-of-turn Willpower Save each round; sentient Synthetics roll at Advantage per RIP-095; 1.03.Thorn Physical/Mental Immunity negates)
 
-Classification: Mental (Projection) | Crowd Control | [Hold] [Motor Control]
+## Effect Description
+Psychically severs voluntary motor signaling between the brain and skeletal musculature, locking targets motionless in place (**Paralyzed** / Helpless motor lock per 3.00.StatusEffects Q-240).
 
-Parameters:
-
-  - **Base Difficulty:** 18
-  - **Time:** Standard Action
-  - **Range:** Extended
-  - **Area:** Single Creature
-  - **Duration:** Rounds/Level
-  - **Resistance:** Will Save (Negates)
-
-Effect Description:
-
-Severs the connection between the target's mind and body, freezing them in place.
-
-**Scaling Function:**
-
-  - **Duration:** 1 Round per Stage per level.
-  - **Quantity:** Number of targets = 1 per Stage.
+## Scaling & Tactical Mechanics
+* **Duration:** **1 Round per Stage**.
+* **Target Capacity:** Locks up to **1 creature per Stage**.

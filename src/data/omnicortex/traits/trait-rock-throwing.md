@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Range increment 60ft. Damage 2d6 + 1.5 Str. Req: Large.'
+description: >-
+  Massive shoulder leverage hurls boulders or heavy debris with a 60 ft / 20 m
+  range increment dealing 2d6 + (1.5 x STR) Blunt damage (Req: Large Size or
+  larger).
 modifiers: []
+ssot_name: Rock Throwing
+classification: Combat
 ---
 # Rock Throwing
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Massive upper-body leverage tuned for hurling boulders and heavy debris.
+Massive shoulder leverage hurls boulders or heavy debris with a 60 ft / 20 m range increment dealing 2d6 + (1.5 x STR) Blunt damage (Req: Large Size or larger).
 
 ## Mechanics & Benefit
-Thrown rocks have a 60 ft range increment and deal 2d6 + 1.5x Str damage (Requires: Large)
+Massive shoulder leverage hurls boulders or heavy debris with a 60 ft / 20 m range increment dealing 2d6 + (1.5 x STR) Blunt damage (Req: Large Size or larger).

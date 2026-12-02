@@ -1,12 +1,67 @@
 ---
 id: invocation-scrying
-name: SCRYING
+v6_id: inv_mental_scrying
+name: Scrying
+aliases:
+  - SCRYING
 category: invocations
+invocation_type: Canonical Invocation
 discipline: Mental
-description: SCRYING invocation for Mental reality manipulation.
+focus: Sense
+metafocus: Sense
+meta_skill: 'Mental: Sense'
+discipline_ids:
+  - metafocus-mental
+requisite_disciplines:
+  - metafocus-mental
+classification: 'Mental (Sense) \| Sensory \| [Remote Viewing] [Divination] [Ritual]'
+role: Sensory \
+tags:
+  - Remote Viewing
+  - Divination
+  - Ritual
+level: 3
+cr: 20
+base_difficulty_text: >-
+  CR 20 (2 Essence baseline; encompassing Clairvoyance / Remote Viewing in
+  Q-206)
+manifestation_dc: 20
+baseDC: 20
+design_dc: 20
+essence_cost: 2
+focus_cost: 2
+karma_cost: 0
+overchannel_burn_per_essence: 2
+casting_time: >-
+  Ritual — 10 Minutes (requires continuous, undivided full commitment across the
+  casting ritual with no other actions usable by the primary seer; secondary
+  telemetry/circle assistants may rotate at scheduled intervals if unbroken per
+  LAW-52)
+cast_time: >-
+  Ritual — 10 Minutes (requires continuous, undivided full commitment across the
+  casting ritual with no other actions usable by the primary seer; secondary
+  telemetry/circle assistants may rotate at scheduled intervals if unbroken per
+  LAW-52)
+range: range-planetary
+range_text: Unlimited (planetary/system/plane familiar coordinate or known subject)
+area: area-single-target
+area_text: Invisible Psychic Sensor Point
+duration: Concentration (up to 10 Minutes per Stage)
+saving_throw: >-
+  Willpower Save (2d10 + 2 + 2 x WIS if locking onto a specific unwilling
+  creature; sentient Synthetics roll at Advantage per RIP-095)
+resistance: >-
+  Willpower Save (2d10 + 2 + 2 x WIS if locking onto a specific unwilling
+  creature; sentient Synthetics roll at Advantage per RIP-095)
 costs:
-  cp: 0
-  bp: 0
+  cp: 1
+  bp: 1
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 2
+  focus: 2
+  ap: 2
 modifiers: []
 recommended_species:
   - Alterian
@@ -36,31 +91,44 @@ keywords: >-
 negative_keywords: >-
   mindless brute, crude demolition, blind aggression, anti-intellectual, loud
   bludgeoning
-discipline_ids:
-  - metafocus-mental
-area: area-single-target
-range: range-planar
+description: >-
+  Projects an invisible clairvoyant and clairaudient sensor point to observe and
+  hear a distant location or known subject in real time.
+mechanic: >-
+  Projects an invisible clairvoyant and clairaudient sensor point to observe and
+  hear a distant location or known subject in real time.
+
+
+  * **Sensor Stealth:** Alertness / Meta Perception CR to spot the invisible
+  sensor (CR 20 baseline) increases by **+2 per Stage**.
+
+  * **Enhanced Telemetry:** At **Stage 3 and higher**, the practitioner's own
+  *Darkvision*, *Detection*, and *Super-Sense* modes operate directly through
+  the remote sensor.
+scaling: >-
+  * **Sensor Stealth:** Alertness / Meta Perception CR to spot the invisible
+  sensor (CR 20 baseline) increases by **+2 per Stage**.
+
+  * **Enhanced Telemetry:** At **Stage 3 and higher**, the practitioner's own
+  *Darkvision*, *Detection*, and *Super-Sense* modes operate directly through
+  the remote sensor.
+source_doc: operator/metaphysics/4.00.Mental
+schema_version: v6.309
 ---
-# SCRYING Invocation
+# Scrying
 
-## Description & Ritual Details
+**Discipline**: Mental (Sense)  
+**Classification**: Mental (Sense) \| Sensory \| [Remote Viewing] [Divination] [Ritual]  
+**Base Difficulty**: CR 20 (2 Essence baseline; encompassing Clairvoyance / Remote Viewing in Q-206)  
+**Time**: Ritual — 10 Minutes (requires continuous, undivided full commitment across the casting ritual with no other actions usable by the primary seer; secondary telemetry/circle assistants may rotate at scheduled intervals if unbroken per LAW-52)  
+**Range**: Unlimited (planetary/system/plane familiar coordinate or known subject)  
+**Area**: Invisible Psychic Sensor Point  
+**Duration**: Concentration (up to 10 Minutes per Stage)  
+**Resistance**: Willpower Save (2d10 + 2 + 2 x WIS if locking onto a specific unwilling creature; sentient Synthetics roll at Advantage per RIP-095)
 
-Classification: Mental (Sense) | Sensory | [Remote Viewing] [Divination]
+## Effect Description
+Projects an invisible clairvoyant and clairaudient sensor point to observe and hear a distant location or known subject in real time.
 
-Parameters:
-
-  - **Base Difficulty:** 20
-  - **Time:** 10 Minutes
-  - **Range:** Unlimited
-  - **Area:** Sensor Point
-  - **Duration:** Concentration
-  - **Resistance:** Will Save (if target is a creature)
-
-Effect Description:
-
-Creates an invisible psychic sensor to see/hear a distant location.
-
-**Scaling Function:**
-
-  - **Clarity:** Sensor visibility reduces (CR to spot increases by +2 per Stage).
-  - **Senses:** At Stage 3+, can use Darkvision/Special Senses through the sensor.
+## Scaling & Tactical Mechanics
+* **Sensor Stealth:** Alertness / Meta Perception CR to spot the invisible sensor (CR 20 baseline) increases by **+2 per Stage**.
+* **Enhanced Telemetry:** At **Stage 3 and higher**, the practitioner's own *Darkvision*, *Detection*, and *Super-Sense* modes operate directly through the remote sensor.

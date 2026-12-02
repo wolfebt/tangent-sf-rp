@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: Adjust to a Racial Trait of which prerequisites are possessed. Ranked.
+description: >-
+  Controlled somatic metamorphosis temporarily manifests any 1 Basic or Advanced
+  Species Trait whose prerequisites the character satisfies (Ranked — +1 active
+  morphed trait per rank).
 modifiers: []
+ssot_name: Bodyform Mutation
+classification: Physical
 ---
 # Bodyform Mutation
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Directed genetic plasticity allowing temporary manifestation of racial traits.
+Controlled somatic metamorphosis temporarily manifests any 1 Basic or Advanced Species Trait whose prerequisites the character satisfies (Ranked — +1 active morphed trait per rank).
 
 ## Mechanics & Benefit
-Shift to gain any Racial Trait for which prerequisites are met (Ranked)
+Controlled somatic metamorphosis temporarily manifests any 1 Basic or Advanced Species Trait whose prerequisites the character satisfies (Ranked — +1 active morphed trait per rank).

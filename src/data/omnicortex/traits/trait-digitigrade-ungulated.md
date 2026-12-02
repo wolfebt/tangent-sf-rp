@@ -7,7 +7,11 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: '+10 Movement Speed and +4 Stability, Special pants and Boots needed.'
+description: >-
+  Spring-loaded digitigrade paws or cloven/hooved ungulate legs grant +10 ft /
+  +3 m Base Ground Movement Speed and +4 Knockback / Maneuver Stability
+  (requires tailored legwear and specialized boots; +0 Cr in native supply, +1
+  CR foreign refit per LAW-32).
 modifiers:
   - target: move-walk
     type: combat
@@ -19,16 +23,18 @@ modifiers:
     value: 4
     mode: inherent
     description: +4 Stability
+ssot_name: Digitigrade / Ungulated
+classification: Movement
 ---
 # Digitigrade / Ungulated
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Elevated toe-walking or hooved lower limb anatomy built for rapid sprinting and balance.
+Spring-loaded digitigrade paws or cloven/hooved ungulate legs grant +10 ft / +3 m Base Ground Movement Speed and +4 Knockback / Maneuver Stability (requires tailored legwear and specialized boots; +0 Cr in native supply, +1 CR foreign refit per LAW-32).
 
 ## Mechanics & Benefit
-+10 ft Movement Speed and +4 Stability; requires specialized pants and boots
+Spring-loaded digitigrade paws or cloven/hooved ungulate legs grant +10 ft / +3 m Base Ground Movement Speed and +4 Knockback / Maneuver Stability (requires tailored legwear and specialized boots; +0 Cr in native supply, +1 CR foreign refit per LAW-32).

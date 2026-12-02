@@ -1,18 +1,45 @@
 ---
 id: discipline-harmonious-center
+v6_id: feat_harmonious_center
 name: Harmonious Center
 category: features
 feature_category: Discipline
+cp: 3
+bp: 3
 cost_bp: 3
+cost_cp: 3
+recommended_cp: 2
 is_ranked: false
+staged: false
 is_multiple: false
-prerequisites: 'Centering Master, Discipline Mastery (in all currently used Disciplines)'
+multi: false
+repeatable: false
+acquisition_type: Basic
+feature_mode: Basic
+prerequisites: >-
+  Centering Master, and Discipline Mastery in all awakened Discipline Focus
+  Skills in which the character holds Rank 1 or higher.
 description: >-
-  The character exists in a state of flow with the universe. Power responds to
-  their will instantly and perfectly.
+  The practitioner exists in effortless flow with universal resonance; reality
+  answers their will immediately and cleanly.
+benefit: >-
+  Whenever all of your trained (Rank 1+) awakened Discipline Focus skills hold
+  Discipline Mastery, you roll *ALL Metafocus checks (Attune and Discipline
+  Focus) with Advantage (+1d10 per net stack, keeping the highest 2 dice;
+  cancels Disadvantage stacks 1-for-1 per LAW-06) for both Save CR (Attune) and
+  Severity/Potency (Discipline Focus*).
+effect: >-
+  Roll all Attune and Discipline Focus Checks with Advantage (+1d10 keep highest
+  2) when all trained (Rank 1+) Foci hold Mastery
 costs:
   cp: 3
   bp: 3
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 0
+  focus: 0
+  ap: 0
 modifiers:
   - target: Discipline
     type: check_advantage
@@ -27,23 +54,23 @@ keywords: >-
   harmonious center, discipline, special-feature, focused-training, mastery,
   harmonious
 negative_keywords: 'incompetent, untrained, vulnerable'
-cost_cp: 3
 mechanic: >-
-  You roll **ALL** Metafocus Checks (Attune and Discipline) with
-  **Advantage**.  
-
-  * **Mechanics:** Roll 2d10 with Advantage for both your Accuracy/CR (Attune)
-  and your Power/Severity (Discipline).
+  Whenever all of your trained (Rank 1+) awakened Discipline Focus skills hold
+  *Discipline Mastery*, you roll **ALL Metafocus checks (*Attune* and
+  *Discipline Focus*)** with **Advantage** (+1d10 per net stack, keeping the
+  highest 2 dice; cancels Disadvantage stacks 1-for-1 per LAW-06) for both Save
+  CR (*Attune*) and Severity/Potency (*Discipline Focus*).
+source_doc: operator/features/1.08.DisciplineFeatures
+schema_version: v6.309
 ---
 # Harmonious Center
 
 **Category**: Discipline Features  
 **Cost**: 3 CP (2 CP if Suggested Feature, minimum 1 CP)  
-**Prerequisite**: Centering Master, Discipline Mastery (in all currently used Disciplines)
+**Prerequisite**: Centering Master, and Discipline Mastery in all awakened Discipline Focus Skills in which the character holds Rank 1 or higher.
 
 ## Description
-The character exists in a state of flow with the universe. Power responds to their will instantly and perfectly.
+The practitioner exists in effortless flow with universal resonance; reality answers their will immediately and cleanly.
 
 ## Mechanics & Benefit
-You roll **ALL** Metafocus Checks (Attune and Discipline) with **Advantage**.  
-* **Mechanics:** Roll 2d10 with Advantage for both your Accuracy/CR (Attune) and your Power/Severity (Discipline).
+Whenever all of your trained (Rank 1+) awakened Discipline Focus skills hold *Discipline Mastery*, you roll **ALL Metafocus checks (*Attune* and *Discipline Focus*)** with **Advantage** (+1d10 per net stack, keeping the highest 2 dice; cancels Disadvantage stacks 1-for-1 per LAW-06) for both Save CR (*Attune*) and Severity/Potency (*Discipline Focus*).

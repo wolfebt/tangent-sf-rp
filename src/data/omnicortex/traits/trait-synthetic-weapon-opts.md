@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Weapons and Weapon Upgrades available as Augmentations. Req: Synthetic, TL2.'
+description: >-
+  Integrated weapon bays allow standard Weapons and Weapon Upgrades to be
+  mounted directly as internal Augmentations (2.00.Augmentations; Req: Synthetic
+  chassis, TL 2+).
 modifiers: []
+ssot_name: Synthetic Weapon Opts
+classification: Physical
 ---
 # Synthetic Weapon Opts
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Integrated weapon mounts and power feeds built into a synthetic frame.
+Integrated weapon bays allow standard Weapons and Weapon Upgrades to be mounted directly as internal Augmentations (2.00.Augmentations; Req: Synthetic chassis, TL 2+).
 
 ## Mechanics & Benefit
-Weapons and Weapon Upgrades may be installed as internal Augmentations (Requires: Synthetic, TL2)
+Integrated weapon bays allow standard Weapons and Weapon Upgrades to be mounted directly as internal Augmentations (2.00.Augmentations; Req: Synthetic chassis, TL 2+).

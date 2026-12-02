@@ -1,12 +1,52 @@
 ---
 id: invocation-protection-entropy
-name: PROTECTION (Entropy)
+v6_id: inv_entropy_protection
+name: Protection
+aliases:
+  - PROTECTION (Entropy)
 category: invocations
+invocation_type: Canonical Invocation
 discipline: Entropy
-description: PROTECTION invocation for Entropy reality manipulation.
+focus: Order
+metafocus: Order
+meta_skill: 'Entropy: Order'
+discipline_ids:
+  - metafocus-entropy
+requisite_disciplines:
+  - metafocus-entropy
+classification: 'Entropy (Order) \| Defense \| [Buff] [Resistance]'
+role: Defense \
+tags:
+  - Buff
+  - Resistance
+level: 2
+cr: 12
+base_difficulty_text: CR 12 (0–1 Essence baseline)
+manifestation_dc: 12
+baseDC: 12
+design_dc: 12
+essence_cost: 1
+focus_cost: 1
+karma_cost: 0
+overchannel_burn_per_essence: 2
+casting_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+cast_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+range: range-close
+range_text: 'Close (25 ft [7.5 m] + 5 ft [1.5 m] per 2 Ranks)'
+area: area-single-target
+area_text: Single Biological or Synthetic Subject
+duration: 10 Minutes per Stage (Scene)
+saving_throw: None
+resistance: None
 costs:
-  cp: 2
-  bp: 2
+  cp: 1
+  bp: 1
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 1
+  focus: 1
+  ap: 2
 modifiers: []
 recommended_species:
   - Alterian
@@ -31,31 +71,48 @@ keywords: >-
   protection against entropy, decay resistance, anti-necrotic ward, corruption
   shield, void barrier, entropic insulation
 negative_keywords: 'vulnerability, biological rot, infectious plague, acid vulnerability'
-discipline_ids:
-  - metafocus-entropy
-area: area-single-target
-range: range-close
+description: >-
+  Sheathes a subject in interlocking Geometric Gold and Crystal White harmonic
+  lattices that stiffen resistance against hostile metaphysical intrusion,
+  planar entities, and Dissonant/Chaos taint.
+mechanic: >-
+  Sheathes a subject in interlocking *Geometric Gold* and *Crystal White*
+  harmonic lattices that stiffen resistance against hostile metaphysical
+  intrusion, planar entities, and Dissonant/Chaos taint.
+
+
+  * **Defensive Bonus:** Grants **+1 per Stage** Ward Bonus to **Active
+  Defense** (2d10 + AGI + Defense Rank) and **all Saving Throws** against
+  metaphysical and planar attacks (plus +1 Metaphysical Domain DR per Stage
+  stacking via LAW-03 Diminishing Returns against Entropic/Cthonic/Empyreal
+  damage).
+
+  * **Duration:** **10 Minutes per Stage** (+5 Minutes per Invocation Rank).
+scaling: >-
+  * **Defensive Bonus:** Grants **+1 per Stage** Ward Bonus to **Active
+  Defense** (2d10 + AGI + Defense Rank) and **all Saving Throws** against
+  metaphysical and planar attacks (plus +1 Metaphysical Domain DR per Stage
+  stacking via LAW-03 Diminishing Returns against Entropic/Cthonic/Empyreal
+  damage).
+
+  * **Duration:** **10 Minutes per Stage** (+5 Minutes per Invocation Rank).
+source_doc: operator/metaphysics/4.00.Entropy
+schema_version: v6.309
 ---
-# PROTECTION Invocation
+# Protection
 
-## Description & Ritual Details
+**Discipline**: Entropy (Order)  
+**Classification**: Entropy (Order) \| Defense \| [Buff] [Resistance]  
+**Base Difficulty**: CR 12 (0–1 Essence baseline)  
+**Time**: 1st/2nd+ Action on the LAW-45 Successive Action Track  
+**Range**: Close (25 ft [7.5 m] + 5 ft [1.5 m] per 2 Ranks)  
+**Area**: Single Biological or Synthetic Subject  
+**Duration**: 10 Minutes per Stage (Scene)  
+**Resistance**: None
 
-Classification: Entropy (Order) | Defense | [Buff] [Resistance]
+## Effect Description
+Sheathes a subject in interlocking *Geometric Gold* and *Crystal White* harmonic lattices that stiffen resistance against hostile metaphysical intrusion, planar entities, and Dissonant/Chaos taint.
 
-Parameters:
-
-  - **Base Difficulty:** 12
-  - **Time:** Standard Action
-  - **Range:** Short
-  - **Area:** Single Creature
-  - **Duration:** Scene
-  - **Resistance:** None
-
-Effect Description:
-
-Grants resistance to specific alignments or metaphysical influences.
-
-**Scaling Function:**
-
-  - **Integrity:** Bonus to AC/Saves = +1 per Stage.
-  - **Duration:** 10 Minutes per Stage.
+## Scaling & Tactical Mechanics
+* **Defensive Bonus:** Grants **+1 per Stage** Ward Bonus to **Active Defense** (2d10 + AGI + Defense Rank) and **all Saving Throws** against metaphysical and planar attacks (plus +1 Metaphysical Domain DR per Stage stacking via LAW-03 Diminishing Returns against Entropic/Cthonic/Empyreal damage).
+* **Duration:** **10 Minutes per Stage** (+5 Minutes per Invocation Rank).

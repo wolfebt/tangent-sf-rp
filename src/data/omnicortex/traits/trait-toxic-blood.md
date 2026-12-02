@@ -7,7 +7,7 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Ingested, DC 11 + 2xSta, Pain Incapacitation 1hr (Severe Nausea on Success).'
+description: 'Ingested, CR 11 + 2xSta, Pain Incapacitation 1hr (Severe Nausea on Success).'
 modifiers: []
 ---
 # Toxic Blood
@@ -18,7 +18,7 @@ modifiers: []
 **CP Cost**: 2
 
 ## Description
-Copper-based hemocyanin blood contains defensive xenotoxins (Ingested DC 11 + 2xSta, Pain Incapacitation 1hr).
+Copper-based hemocyanin blood contains defensive xenotoxins (Ingested CR 11 + 2xSta, Pain Incapacitation 1hr).
 
 ## Mechanics & Benefit
-Ingested toxin: DC 11 + 2xSta Fortitude save or suffer Pain Incapacitation for 1 hour (Severe Nausea on save)
+Ingested toxin: CR 11 + 2xSta Fortitude save or suffer Pain Incapacitation for 1 hour (Severe Nausea on save)

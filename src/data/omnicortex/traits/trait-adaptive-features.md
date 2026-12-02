@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: May change between specific features during a Light Rest. Ranked.
+description: >-
+  Epigenetic or modular neural plasticity allows swapping between designated
+  species-compatible Features during a 1-hour Light Rest (Ranked — 1 swappable
+  Feature slot per rank).
 modifiers: []
+ssot_name: Adaptive Features
+classification: Physical
 ---
 # Adaptive Features
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Metamorphic physiology capable of reconfiguring active biological traits during rest.
+Epigenetic or modular neural plasticity allows swapping between designated species-compatible Features during a 1-hour Light Rest (Ranked — 1 swappable Feature slot per rank).
 
 ## Mechanics & Benefit
-May swap between specific designated features during a Light Rest (Ranked)
+Epigenetic or modular neural plasticity allows swapping between designated species-compatible Features during a 1-hour Light Rest (Ranked — 1 swappable Feature slot per rank).

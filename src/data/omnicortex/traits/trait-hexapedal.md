@@ -7,7 +7,10 @@ category: traits
 costs:
   cp: 4
   bp: 4
-description: 'Six legged, +8 Stability, +20 movement speed. Special Accommodations.'
+description: >-
+  Six-legged insectoid, centauroid, or basilisk chassis granting +8 Knockback /
+  Maneuver Stability and +20 ft / +6 m Base Ground Movement Speed (requires
+  custom six-limb barding and habitat accommodations per LAW-32).
 modifiers:
   - target: Stability
     type: combat
@@ -19,16 +22,18 @@ modifiers:
     value: 20
     mode: inherent
     description: +20 movement
+ssot_name: Hexapedal
+classification: Movement
 ---
 # Hexapedal
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-Six-limbed lower body providing extraordinary stability and rapid ground traversal.
+Six-legged insectoid, centauroid, or basilisk chassis granting +8 Knockback / Maneuver Stability and +20 ft / +6 m Base Ground Movement Speed (requires custom six-limb barding and habitat accommodations per LAW-32).
 
 ## Mechanics & Benefit
-+8 Stability and +20 ft Movement Speed; requires special accommodations
+Six-legged insectoid, centauroid, or basilisk chassis granting +8 Knockback / Maneuver Stability and +20 ft / +6 m Base Ground Movement Speed (requires custom six-limb barding and habitat accommodations per LAW-32).

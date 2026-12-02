@@ -7,18 +7,24 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Does not require food/drink, may eat/digest elixirs for effects.'
+description: >-
+  Sustains life entirely off ambient light, background radiation, or
+  chemosynthesis without requiring solid food or potable water; retains
+  digestive capability to consume bio-elixirs and medical compounds for full
+  benefit.
 modifiers: []
+ssot_name: Autotroph
+classification: Physical
 ---
 # Autotroph
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Self-sustaining metabolic synthesis that bypasses the need for conventional food and water.
+Sustains life entirely off ambient light, background radiation, or chemosynthesis without requiring solid food or potable water; retains digestive capability to consume bio-elixirs and medical compounds for full benefit.
 
 ## Mechanics & Benefit
-Does not require food or drink; may still consume elixirs for their effects
+Sustains life entirely off ambient light, background radiation, or chemosynthesis without requiring solid food or potable water; retains digestive capability to consume bio-elixirs and medical compounds for full benefit.

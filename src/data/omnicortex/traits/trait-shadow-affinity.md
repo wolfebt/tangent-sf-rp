@@ -7,7 +7,9 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: Gain +5 to Stealth when in Shadowy or Dim area.
+description: >-
+  Umbral attunement grants a +5 species bonus on Stealth checks while positioned
+  in shadowy or dim illumination.
 modifiers:
   - target: Stealth when in Shadowy
     type: skill
@@ -19,16 +21,18 @@ modifiers:
     value: 5
     mode: inherent
     description: +5 to Dim area
+ssot_name: Shadow Affinity
+classification: Meta
 ---
 # Shadow Affinity
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Natural comfort and stealth proficiency within dimly lit or umbral environments.
+Umbral attunement grants a +5 species bonus on Stealth checks while positioned in shadowy or dim illumination.
 
 ## Mechanics & Benefit
-+5 bonus to Stealth checks when in shadowy or dim areas
+Umbral attunement grants a +5 species bonus on Stealth checks while positioned in shadowy or dim illumination.

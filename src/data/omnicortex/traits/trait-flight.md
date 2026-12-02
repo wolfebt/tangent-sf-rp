@@ -8,19 +8,22 @@ costs:
   cp: 4
   bp: 4
 description: >-
-  Flight Speed of 2x Ground Speed and Average Maneuverability, uses Acrobatics
-  skill.
+  True biological, gravitic, or energetic flight at 2x Base Ground Speed (such
+  as 60 ft / 20 m on a 30 ft / 10 m frame) with Average Maneuverability,
+  governed by the Acrobatics skill.
 modifiers: []
+ssot_name: Flight
+classification: Movement
 ---
 # Flight
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-True aerodynamic or anti-gravitic flight capability.
+True biological, gravitic, or energetic flight at 2x Base Ground Speed (such as 60 ft / 20 m on a 30 ft / 10 m frame) with Average Maneuverability, governed by the Acrobatics skill.
 
 ## Mechanics & Benefit
-Flight Speed of 2x Ground Speed with Average Maneuverability (uses Acrobatics skill)
+True biological, gravitic, or energetic flight at 2x Base Ground Speed (such as 60 ft / 20 m on a 30 ft / 10 m frame) with Average Maneuverability, governed by the Acrobatics skill.

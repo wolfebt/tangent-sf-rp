@@ -7,7 +7,9 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: +2 dodge bonus to Defense.
+description: >-
+  Ancestral phalanx or evasive conditioning grants a permanent +2 Dodge bonus to
+  active Defense.
 modifiers:
   - target: defense-mod
     type: combat
@@ -19,16 +21,18 @@ modifiers:
     value: 2
     mode: inherent
     description: +2 to Defense
+ssot_name: Defensive Training
+classification: Defensive
 ---
 # Defensive Training
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Conditioned evasive footwork and spatial defense against incoming attacks.
+Ancestral phalanx or evasive conditioning grants a permanent +2 Dodge bonus to active Defense.
 
 ## Mechanics & Benefit
-+2 dodge bonus to Defense
+Ancestral phalanx or evasive conditioning grants a permanent +2 Dodge bonus to active Defense.

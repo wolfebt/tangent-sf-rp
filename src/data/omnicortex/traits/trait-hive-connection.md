@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: Allows members to mentally share information on different levels (Special).
+description: >-
+  Pheromonal-psionic node links members of the same brood or collective (such as
+  1.03.Kitin), allowing instantaneous sharing of sensory feeds, surface alerts,
+  and tactical positioning across Hive range.
 modifiers: []
+ssot_name: Hive Connection
+classification: Meta
 ---
 # Hive Connection
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Shared telepathic sub-routines linking members of a collective consciousness.
+Pheromonal-psionic node links members of the same brood or collective (such as 1.03.Kitin), allowing instantaneous sharing of sensory feeds, surface alerts, and tactical positioning across Hive range.
 
 ## Mechanics & Benefit
-Mentally share information and sensory data across hive members
+Pheromonal-psionic node links members of the same brood or collective (such as 1.03.Kitin), allowing instantaneous sharing of sensory feeds, surface alerts, and tactical positioning across Hive range.

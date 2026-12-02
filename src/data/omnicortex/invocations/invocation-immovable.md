@@ -1,12 +1,52 @@
 ---
 id: invocation-immovable
-name: IMMOVABLE
+v6_id: inv_matter_immovable
+name: Immovable
+aliases:
+  - IMMOVABLE
 category: invocations
+invocation_type: Canonical Invocation
 discipline: Matter
-description: IMMOVABLE invocation for Matter reality manipulation.
+focus: Enhancement
+metafocus: Enhancement
+meta_skill: 'Matter: Enhancement'
+discipline_ids:
+  - metafocus-matter
+requisite_disciplines:
+  - metafocus-matter
+classification: 'Matter (Enhancement) \| Defense \| [Stability] [Anchor]'
+role: Defense \
+tags:
+  - Stability
+  - Anchor
+level: 2
+cr: 15
+base_difficulty_text: CR 15 (1 Essence baseline)
+manifestation_dc: 15
+baseDC: 15
+design_dc: 15
+essence_cost: 1
+focus_cost: 1
+karma_cost: 0
+overchannel_burn_per_essence: 2
+casting_time: 1st/2nd+ Action on the LAW-45 Successive Action Track (Swift stance lock)
+cast_time: 1st/2nd+ Action on the LAW-45 Successive Action Track (Swift stance lock)
+range: range-self-touch
+range_text: Self
+area: area-single-target
+area_text: Personal
+duration: 1 Round + 1 additional Round per Stage (Maintained while stationary)
+saving_throw: None
+resistance: None
 costs:
-  cp: 0
-  bp: 0
+  cp: 1
+  bp: 1
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 1
+  focus: 1
+  ap: 2
 modifiers: []
 recommended_species:
   - Golem (Arcane Construct)
@@ -34,31 +74,44 @@ keywords: >-
   reinforcement, gravimetric flight, kinetic anchor, attribute enhancement,
   material fortification, structural reinforcement
 negative_keywords: 'ethereal spirit, fragile illusion, mental only, pure light, non-physical'
-discipline_ids:
-  - metafocus-matter
-area: area-single-target
-range: range-self-touch
+description: >-
+  Molecularly anchors the practitioner's boots, hooves, talons, or chassis
+  treads directly into the underlying deck plating or stone, rendering them
+  virtually immovable against forced displacement (3.00 COMBAT Q-236).
+mechanic: >-
+  Molecularly anchors the practitioner's boots, hooves, talons, or chassis
+  treads directly into the underlying deck plating or stone, rendering them
+  virtually immovable against forced displacement (3.00 COMBAT Q-236).
+
+
+  * **Anchor Stability:** Grants **+4 per Stage** to opposed **Grapple**,
+  **Trip**, and **Shove / Knockback** resistance checks and Knockdown Stability.
+
+  * **Maintained Lock:** Can be maintained while remaining on the anchored spot
+  for **1 additional Round per Stage**.
+scaling: >-
+  * **Anchor Stability:** Grants **+4 per Stage** to opposed **Grapple**,
+  **Trip**, and **Shove / Knockback** resistance checks and Knockdown Stability.
+
+  * **Maintained Lock:** Can be maintained while remaining on the anchored spot
+  for **1 additional Round per Stage**.
+source_doc: operator/metaphysics/4.00.Matter
+schema_version: v6.309
 ---
-# IMMOVABLE Invocation
+# Immovable
 
-## Description & Ritual Details
+**Discipline**: Matter (Enhancement)  
+**Classification**: Matter (Enhancement) \| Defense \| [Stability] [Anchor]  
+**Base Difficulty**: CR 15 (1 Essence baseline)  
+**Time**: 1st/2nd+ Action on the LAW-45 Successive Action Track (Swift stance lock)  
+**Range**: Self  
+**Area**: Personal  
+**Duration**: 1 Round + 1 additional Round per Stage (Maintained while stationary)  
+**Resistance**: None
 
-Classification: Matter (Enhancement) | Defense | [Stability] [Anchor]
+## Effect Description
+Molecularly anchors the practitioner's boots, hooves, talons, or chassis treads directly into the underlying deck plating or stone, rendering them virtually immovable against forced displacement (3.00 COMBAT Q-236).
 
-Parameters:
-
-  - **Base Difficulty:** 15
-  - **Time:** Swift Action
-  - **Range:** Self
-  - **Area:** Personal
-  - **Duration:** 1 Round (Maintained)
-  - **Resistance:** None
-
-Effect Description:
-
-Makes the caster resistant to being moved, knocked down, or grappled.
-
-**Scaling Function:**
-
-  - **Severity:** CMD Bonus vs Trip/Bull Rush = +4 per Stage.
-  - **Duration:** Can maintain for 1 additional round per Stage.
+## Scaling & Tactical Mechanics
+* **Anchor Stability:** Grants **+4 per Stage** to opposed **Grapple**, **Trip**, and **Shove / Knockback** resistance checks and Knockdown Stability.
+* **Maintained Lock:** Can be maintained while remaining on the anchored spot for **1 additional Round per Stage**.

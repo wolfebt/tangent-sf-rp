@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 4
   bp: 4
-description: Will regrow lost Limbs and Organs with recovery of Health.
+description: >-
+  Stem-cell or morphic regrowth regenerates severed limbs, ruined sensory
+  organs, and internal tissue automatically as Health is restored (Req: Fast
+  Heal).
 modifiers: []
+ssot_name: Regeneration
+classification: Physical
 ---
 # Regeneration
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-Potent stem-cell regeneration capable of regrowing severed limbs and vital organs.
+Stem-cell or morphic regrowth regenerates severed limbs, ruined sensory organs, and internal tissue automatically as Health is restored (Req: Fast Heal).
 
 ## Mechanics & Benefit
-Regrows lost limbs and organs as Health is recovered
+Stem-cell or morphic regrowth regenerates severed limbs, ruined sensory organs, and internal tissue automatically as Health is restored (Req: Fast Heal).

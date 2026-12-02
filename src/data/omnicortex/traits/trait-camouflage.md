@@ -7,23 +7,28 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: Choose a favored terrain type. +4 bonus on Stealth checks within that terrain.
+description: >-
+  Select one favored natural terrain type; chromatophores, fur patterns, or
+  bark-like dermis grant a +4 species bonus on Stealth checks within that
+  terrain.
 modifiers:
   - target: Stealth
     type: skill
     value: 4
     mode: inherent
     description: +4 to Stealth
+ssot_name: Camouflage
+classification: Physical
 ---
 # Camouflage
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Natural coloration or dermal patterning that blends into a native biome.
+Select one favored natural terrain type; chromatophores, fur patterns, or bark-like dermis grant a +4 species bonus on Stealth checks within that terrain.
 
 ## Mechanics & Benefit
-+4 bonus on Stealth checks within one chosen favored terrain type
+Select one favored natural terrain type; chromatophores, fur patterns, or bark-like dermis grant a +4 species bonus on Stealth checks within that terrain.

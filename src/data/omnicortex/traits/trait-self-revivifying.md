@@ -7,23 +7,28 @@ category: traits
 costs:
   cp: 4
   bp: 4
-description: '1/day attempt to resurrect. Cost: 1 Karma, Sta Check CR 20. Req: Immortal.'
+description: >-
+  Once per day upon clinical death, may attempt autonomous self-resurrection by
+  spending 1 Karma Point and passing a Fortitude Save against CR 20, returning
+  at 1 Health (Req: Immortal).
 modifiers:
   - target: Karma
     type: karma
     value: 1
     mode: inherent
     description: +1 to Karma Pool
+ssot_name: Self-Revivifying
+classification: Meta
 ---
 # Self Revivifying
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-Phoenix-like cellular or metaphysical resurrection protocol triggered upon death.
+Once per day upon clinical death, may attempt autonomous self-resurrection by spending 1 Karma Point and passing a Fortitude Save against CR 20, returning at 1 Health (Req: Immortal).
 
 ## Mechanics & Benefit
-1/day attempt to self-resurrect (Cost: 1 Karma, Stamina Check CR 20; Requires: Immortal)
+Once per day upon clinical death, may attempt autonomous self-resurrection by spending 1 Karma Point and passing a Fortitude Save against CR 20, returning at 1 Health (Req: Immortal).

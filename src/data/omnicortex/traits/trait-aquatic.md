@@ -7,7 +7,9 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: +4 racial bonus on Swim checks and may take 10 on swimming checks.
+description: >-
+  Hydrodynamic mastery grants a +4 species bonus on Athletics (Swimming) checks
+  and permits Taking 10 on Swimming checks even when distracted or endangered.
 modifiers:
   - target: Athletics
     type: take_10
@@ -19,16 +21,18 @@ modifiers:
     value: 4
     mode: inherent
     description: +4 to Athletics
+ssot_name: Aquatic
+classification: Movement
 ---
 # Aquatic
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Streamlined aquatic anatomy adapted for effortless underwater propulsion.
+Hydrodynamic mastery grants a +4 species bonus on Athletics (Swimming) checks and permits Taking 10 on Swimming checks even when distracted or endangered.
 
 ## Mechanics & Benefit
-+4 racial bonus on Swim checks and may always Take 10 on Swim checks
+Hydrodynamic mastery grants a +4 species bonus on Athletics (Swimming) checks and permits Taking 10 on Swimming checks even when distracted or endangered.

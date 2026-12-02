@@ -39,13 +39,13 @@ export const SPECIES_LINEAGES = [
   {
     id: 'aulurans',
     name: 'Aulurans (Cat Folk)',
-    aliases: ['Aulurans', 'Aulurans (Cat Folk)', 'Auluran', 'Cat Folk'],
+    aliases: ['Aulurans', 'Aulurans (Cat Folk)', 'Auluran', 'auluran', 'Cat Folk'],
     description: 'Biotechnological feline predators organized into distinct physical castes (Dar, Koda, Graa, Prokos).'
   },
   {
     id: 'humans',
     name: 'Humans (Variants)',
-    aliases: ['Humans', 'Humans (Variants)', 'Humans (Core & Variants)', 'Human'],
+    aliases: ['Humans', 'Humans (Variants)', 'Humans (Core & Variants)', 'Human', 'human'],
     description: 'The versatile, ubiquitous baseline of the galaxy along with regional environmental adaptations.'
   },
   {
@@ -55,36 +55,50 @@ export const SPECIES_LINEAGES = [
     description: 'Laboratory-optimized transhumans, psionic lines, and specialized military combat castes.'
   },
   {
+    id: 'kannid',
+    name: 'Kannid',
+    aliases: ['Kannid', 'kannid', 'Kannid (Lupan / Kizen)', 'Lupan', 'Kizen', 'Kizin'],
+    description: 'Bio-forged canid warriors and loyal pack-bonded trackers split between dominant Lupans and agile Kizen.'
+  },
+  {
     id: 'kitin',
     name: 'Kitin (Genomatrix Collective)',
     aliases: ['Kitin', 'Kitin (Genomatrix Collective)', 'Genomatrix Collective'],
     description: 'Chitinous insectoid beings connected via hive psionics, ranging from diplomatic humanoids to colossus swarm forms.'
   },
   {
-    id: 'synthetics',
-    name: 'Synthetics (Artificial Lifeforms)',
-    aliases: ['Synthetics', 'Synthetics (Artificial Lifeforms)', 'Synthetic', 'Artificial Lifeforms'],
-    description: 'Mechanical, silicon, and digitized entities, from androids and scraps to pure intellect cores and crystalline eidolons.'
-  },
-  {
-    id: 'shanor',
-    name: "Sha'Nor (Void Lineages)",
-    aliases: ["Sha'Nor (Void Lineages)", "Sha'Nor & Void Lineages", "Sha'nor & Void Lineages", "Sha'Nor", "Sha'nor", "Void Lineages"],
-    description: "Semi-corporeal beings born of deep void rifts, wielding reality-warping and spectral powers."
+    id: 'orll',
+    name: 'Orll',
+    aliases: ['Orll', 'orll', "Orll & Gra'Or", 'Orll & GraOr'],
+    description: 'Heavy-world amphibious-descended reptilian bruisers and high-G shock troopers alongside their hulking Gra\'Or cousins.'
   },
   {
     id: 'progenitors',
     name: 'Progenitors (Ancients)',
-    aliases: ['Progenitors', 'Progenitors (Ancients)', 'Progenitor', 'Ancients'],
+    aliases: ['Progenitors', 'Progenitors (Ancients)', 'Progenitor', 'progenitor', 'Ancients'],
     description: 'Ancient deific precursors of immense intellect, matter manipulation, and dimensional mastery.'
+  },
+  {
+    id: 'shanor',
+    name: "Sha'Nor (Void Lineages)",
+    aliases: ["Sha'Nor (Void Lineages)", "Sha'Nor & Void Lineages", "Sha'nor & Void Lineages", "Sha'Nor", "Sha'nor", "ShaNor", "Void Lineages"],
+    description: "Semi-corporeal beings born of deep void rifts, wielding reality-warping and spectral powers."
+  },
+  {
+    id: 'synthetics',
+    name: 'Synthetics (Artificial Lifeforms)',
+    aliases: ['Synthetics', 'Synthetics (Artificial Lifeforms)', 'Synthetic', 'synthetic', 'Artificial Lifeforms'],
+    description: 'Mechanical, silicon, and digitized entities, from androids and scraps to pure intellect cores and crystalline eidolons.'
   },
   {
     id: 'independent',
     name: 'Independent Xenotypes',
-    aliases: ['Independent Xenotypes', 'Independent', 'Xenotypes'],
+    aliases: ['Independent Xenotypes', 'Independent', 'Xenotypes', 'xeno', 'independent xeno'],
     description: 'Diverse sentient alien species native to unique planetary biomes across the Reach.'
   }
 ];
+
+const V6_GEN_E_SLUGS = ['aquatican', 'chimera', 'davae', 'digon', 'impyriumpsion', 'impyriumregi', 'janissary', 'gene'];
 
 export const resolveSpeciesLineage = (rawInput, lineagesList = SPECIES_LINEAGES) => {
   const activeList = Array.isArray(lineagesList) && lineagesList.length > 0 ? lineagesList : SPECIES_LINEAGES;
@@ -92,7 +106,7 @@ export const resolveSpeciesLineage = (rawInput, lineagesList = SPECIES_LINEAGES)
     ? String(rawInput.parent_species || rawInput.lineage || rawInput.name || '')
     : String(rawInput || '');
   const itemId = typeof rawInput === 'object' && rawInput !== null
-    ? String(rawInput.id || '').toLowerCase().trim()
+    ? String(rawInput.id || rawInput.v6_id || '').toLowerCase().trim()
     : '';
   const lower = rawStr.toLowerCase().trim().replace(/^species_lineage-/, '');
 
@@ -119,34 +133,46 @@ export const resolveSpeciesLineage = (rawInput, lineagesList = SPECIES_LINEAGES)
     if (canonicalMatch) return findByIdInActive(canonicalMatch.id);
   }
 
-  if (lower.includes('gen-e') || lower.includes('engineered') || lower === 'gene' || itemId.startsWith('species-gene-')) {
+  if (
+    lower.includes('gen-e') ||
+    lower.includes('engineered') ||
+    lower === 'gene' ||
+    itemId.startsWith('species-gene-') ||
+    V6_GEN_E_SLUGS.some(slug => itemId.includes(`humans_${slug}`))
+  ) {
     return findByIdInActive('gene');
   }
-  if (lower.includes('human') || itemId.startsWith('species-human-')) {
+  if (lower.includes('human') || itemId.startsWith('species-human-') || itemId.startsWith('species_1_03_humans_')) {
     return findByIdInActive('humans');
   }
-  if (lower.includes('aeld') || lower.includes('elven') || itemId.startsWith('species-aeld-')) {
+  if (lower.includes('aeld') || lower.includes('elven') || itemId.startsWith('species-aeld-') || itemId.startsWith('species_1_03_aeld_')) {
     return findByIdInActive('aeld');
   }
-  if (lower.includes('asi') || lower.includes('fey') || itemId.startsWith('species-asi-')) {
+  if (lower.includes('asi') || lower.includes('fey') || itemId.startsWith('species-asi-') || itemId.startsWith('species_1_03_asi_')) {
     return findByIdInActive('asi');
   }
-  if (lower.includes('auluran') || lower.includes('cat folk') || itemId.startsWith('species-auluran-')) {
+  if (lower.includes('auluran') || lower.includes('cat folk') || itemId.startsWith('species-auluran-') || itemId.startsWith('species_1_03_aulurans_')) {
     return findByIdInActive('aulurans');
   }
-  if (lower.includes('kitin') || lower.includes('genomatrix') || itemId.startsWith('species-kitin-')) {
+  if (lower.includes('kannid') || lower.includes('lupan') || lower.includes('kizen') || itemId.startsWith('species-kannid') || itemId.startsWith('species-kizin') || itemId.startsWith('species_1_03_kannid_')) {
+    return findByIdInActive('kannid');
+  }
+  if (lower.includes('kitin') || lower.includes('genomatrix') || itemId.startsWith('species-kitin-') || itemId.startsWith('species_1_03_kitin_')) {
     return findByIdInActive('kitin');
   }
-  if (lower.includes('synthetic') || lower.includes('artificial lifeform') || itemId.startsWith('species-synthetic-')) {
-    return findByIdInActive('synthetics');
+  if (lower.includes('orll') || lower.includes("gra'or") || itemId.startsWith('species-orll') || itemId.startsWith('species_1_03_orll_')) {
+    return findByIdInActive('orll');
   }
-  if (lower.includes("sha'nor") || lower.includes('shanor') || lower.includes('void lineage') || itemId.startsWith('species-shanor-')) {
-    return findByIdInActive('shanor');
-  }
-  if (lower.includes('progenitor') || lower.includes('ancient') || itemId.startsWith('species-progenitor-')) {
+  if (lower.includes('progenitor') || lower.includes('ancient') || itemId.startsWith('species-progenitor-') || itemId.startsWith('species_1_03_progenitors_')) {
     return findByIdInActive('progenitors');
   }
-  if (lower.includes('independent') || lower.includes('xenotype') || itemId.startsWith('species-independent-')) {
+  if (lower.includes("sha'nor") || lower.includes('shanor') || lower.includes('void lineage') || itemId.startsWith('species-shanor-') || itemId.startsWith('species_1_03_shanor_') || itemId.startsWith('species_1_03_sha_nor_')) {
+    return findByIdInActive('shanor');
+  }
+  if (lower.includes('synthetic') || lower.includes('artificial lifeform') || itemId.startsWith('species-synthetic-') || itemId.startsWith('species_1_03_synthetics_')) {
+    return findByIdInActive('synthetics');
+  }
+  if (lower.includes('independent') || lower.includes('xenotype') || lower === 'xeno' || itemId.startsWith('species-independent-') || itemId.startsWith('species_')) {
     return findByIdInActive('independent');
   }
 
@@ -262,6 +288,8 @@ function syncSpecies() {
 
     const speciesObj = {
       id,
+      ...(data.v6_id ? { v6_id: data.v6_id } : {}),
+      ...(data.queue_id ? { queue_id: data.queue_id } : {}),
       name,
       title,
       category,
@@ -271,6 +299,7 @@ function syncSpecies() {
       movement: Array.isArray(data.movement) ? data.movement : (data.movement ? [data.movement] : ['species_movement-bipedal']),
       traits: traits,
       species_traits: traits,
+      trait: traits,
       recommended_traits: cleaned_recommended_traits,
       disadvantages: Array.isArray(data.disadvantages) ? data.disadvantages : [],
       modifiers: modifiers,
@@ -285,14 +314,19 @@ function syncSpecies() {
       bonus_skill_choices: Array.isArray(data.bonus_skill_choices) ? data.bonus_skill_choices : [],
       inherent_features: cleaned_inherent_features,
       bonus_features: typeof data.bonus_features === 'number' ? data.bonus_features : 0,
+      bonus_recommended_features: typeof data.bonus_recommended_features === 'number' ? data.bonus_recommended_features : 0,
       bonus_feature_choices: Array.isArray(data.bonus_feature_choices) ? data.bonus_feature_choices : [],
       recommended_features: cleaned_recommended_features,
       stigma: data.stigma || 'None',
+      ...(data.stigma_notes ? { stigma_notes: data.stigma_notes } : {}),
+      ...(data.tl_note ? { tl_note: data.tl_note } : {}),
+      ...(data.ml_note ? { ml_note: data.ml_note } : {}),
+      ...(data.size_notes ? { size_notes: data.size_notes } : {}),
+      ...(data.movement_notes ? { movement_notes: data.movement_notes } : {}),
+      ...(data.cp_note ? { cp_note: data.cp_note } : {}),
       tech_level: data.tech_level ? String(data.tech_level) : '3',
       meta_level: data.meta_level ? String(data.meta_level) : '1',
       homeworld: data.homeworld || 'Unknown',
-      cp_cost: typeof costs.bp === 'number' ? costs.bp : (typeof data.cp_cost === 'number' ? data.cp_cost : (typeof data.cp === 'number' ? data.cp : 10)),
-      cp: typeof costs.bp === 'number' ? costs.bp : (typeof data.cp === 'number' ? data.cp : 10),
       recommended_factions: Array.isArray(data.recommended_factions) ? data.recommended_factions : [],
       recommended_origins: Array.isArray(data.recommended_origins) ? data.recommended_origins : [],
       recommended_occupations: Array.isArray(data.recommended_occupations) ? data.recommended_occupations : [],
@@ -325,72 +359,9 @@ export const SPECIES_LINEAGES = ${JSON.stringify(SPECIES_LINEAGES, null, 2)};
 
 export const DEFAULT_SPECIES = ${JSON.stringify(speciesList, null, 2)};
 
-export const resolveSpeciesLineage = (rawInput, lineagesList = SPECIES_LINEAGES) => {
-  const activeList = Array.isArray(lineagesList) && lineagesList.length > 0 ? lineagesList : SPECIES_LINEAGES;
-  const rawStr = typeof rawInput === 'object' && rawInput !== null
-    ? String(rawInput.parent_species || rawInput.lineage || rawInput.name || '')
-    : String(rawInput || '');
-  const itemId = typeof rawInput === 'object' && rawInput !== null
-    ? String(rawInput.id || '').toLowerCase().trim()
-    : '';
-  const lower = rawStr.toLowerCase().trim().replace(/^species_lineage-/, '');
+const V6_GEN_E_SLUGS = ['aquatican', 'chimera', 'davae', 'digon', 'impyriumpsion', 'impyriumregi', 'janissary', 'gene'];
 
-  const findByIdInActive = (targetId) =>
-    activeList.find(l => String(l?.id || '').toLowerCase().trim() === targetId) ||
-    SPECIES_LINEAGES.find(l => l.id === targetId) ||
-    null;
-
-  if (lower) {
-    const directMatch = activeList.find(l => {
-      const lId = String(l?.id || '').toLowerCase().trim();
-      const lName = String(l?.name || '').toLowerCase().trim();
-      const lAliases = Array.isArray(l?.aliases) ? l.aliases.map(a => String(a).toLowerCase().trim()) : [];
-      return lId === lower || lName === lower || lAliases.includes(lower);
-    });
-    if (directMatch) return directMatch;
-
-    const canonicalMatch = SPECIES_LINEAGES.find(l => {
-      const lId = l.id.toLowerCase();
-      const lName = l.name.toLowerCase();
-      const lAliases = (l.aliases || []).map(a => a.toLowerCase());
-      return lId === lower || lName === lower || lAliases.includes(lower);
-    });
-    if (canonicalMatch) return findByIdInActive(canonicalMatch.id);
-  }
-
-  if (lower.includes('gen-e') || lower.includes('engineered') || lower === 'gene' || itemId.startsWith('species-gene-')) {
-    return findByIdInActive('gene');
-  }
-  if (lower.includes('human') || itemId.startsWith('species-human-')) {
-    return findByIdInActive('humans');
-  }
-  if (lower.includes('aeld') || lower.includes('elven') || itemId.startsWith('species-aeld-')) {
-    return findByIdInActive('aeld');
-  }
-  if (lower.includes('asi') || lower.includes('fey') || itemId.startsWith('species-asi-')) {
-    return findByIdInActive('asi');
-  }
-  if (lower.includes('auluran') || lower.includes('cat folk') || itemId.startsWith('species-auluran-')) {
-    return findByIdInActive('aulurans');
-  }
-  if (lower.includes('kitin') || lower.includes('genomatrix') || itemId.startsWith('species-kitin-')) {
-    return findByIdInActive('kitin');
-  }
-  if (lower.includes('synthetic') || lower.includes('artificial lifeform') || itemId.startsWith('species-synthetic-')) {
-    return findByIdInActive('synthetics');
-  }
-  if (lower.includes("sha'nor") || lower.includes('shanor') || lower.includes('void lineage') || itemId.startsWith('species-shanor-')) {
-    return findByIdInActive('shanor');
-  }
-  if (lower.includes('progenitor') || lower.includes('ancient') || itemId.startsWith('species-progenitor-')) {
-    return findByIdInActive('progenitors');
-  }
-  if (lower.includes('independent') || lower.includes('xenotype') || itemId.startsWith('species-independent-')) {
-    return findByIdInActive('independent');
-  }
-
-  return null;
-};
+export const resolveSpeciesLineage = ${resolveSpeciesLineage.toString()};
 
 export const resolveSpeciesLineageName = (rawInput, lineagesList = SPECIES_LINEAGES) => {
   const matched = resolveSpeciesLineage(rawInput, lineagesList);

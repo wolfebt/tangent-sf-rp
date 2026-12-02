@@ -9,8 +9,8 @@ costs:
   cp: 2
   bp: 2
 description: >-
-  Innate inquisitiveness and investigative drive toward gathering knowledge and
-  information.
+  Investigative drive grants a +4 species bonus on Diplomacy (Gather
+  Information) checks and +4 on general Knowledge discovery checks.
 modifiers:
   - target: Diplomacy (Gather Information)
     type: skill
@@ -22,17 +22,17 @@ modifiers:
     value: 4
     mode: inherent
     description: +4 to Knowledge Checks
+ssot_name: Curiosity
 ---
 # Curiosity
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
-**Classification**: Trained
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Innate inquisitiveness and investigative drive toward gathering knowledge and information.
+Investigative drive grants a +4 species bonus on Diplomacy (Gather Information) checks and +4 on general Knowledge discovery checks.
 
 ## Mechanics & Benefit
-+4 bonus on Diplomacy checks to gather information, and Knowledge checks.
+Investigative drive grants a +4 species bonus on Diplomacy (Gather Information) checks and +4 on general Knowledge discovery checks.

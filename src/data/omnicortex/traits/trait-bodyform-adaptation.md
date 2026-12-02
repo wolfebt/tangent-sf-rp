@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: Physiology shifts to be compatible with the new environment.
+description: >-
+  Reactive physiological shift reconfigures lungs, pores, and thermal regulation
+  to become compatible with a newly entered planetary environment (1-minute
+  transition).
 modifiers: []
+ssot_name: Bodyform Adaptation
+classification: Physical
 ---
 # Bodyform Adaptation
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Reactive morphic physiology that reconfigures to survive hostile environments.
+Reactive physiological shift reconfigures lungs, pores, and thermal regulation to become compatible with a newly entered planetary environment (1-minute transition).
 
 ## Mechanics & Benefit
-Shift physiology to become compatible with a new environment
+Reactive physiological shift reconfigures lungs, pores, and thermal regulation to become compatible with a newly entered planetary environment (1-minute transition).

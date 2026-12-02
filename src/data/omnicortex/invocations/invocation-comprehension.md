@@ -1,12 +1,52 @@
 ---
 id: invocation-comprehension
-name: COMPREHENSION
+v6_id: inv_mental_comprehension
+name: Comprehension
+aliases:
+  - COMPREHENSION
 category: invocations
+invocation_type: Canonical Invocation
 discipline: Mental
-description: COMPREHENSION invocation for Mental reality manipulation.
+focus: Sense
+metafocus: Sense
+meta_skill: 'Mental: Sense'
+discipline_ids:
+  - metafocus-mental
+requisite_disciplines:
+  - metafocus-mental
+classification: 'Mental (Sense) \| Utility \| [Translation] [Universal]'
+role: Utility \
+tags:
+  - Translation
+  - Universal
+level: 2
+cr: 15
+base_difficulty_text: CR 15 (1 Essence baseline)
+manifestation_dc: 15
+baseDC: 15
+design_dc: 15
+essence_cost: 1
+focus_cost: 1
+karma_cost: 0
+overchannel_burn_per_essence: 2
+casting_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+cast_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+range: range-self-touch
+range_text: Personal
+area: area-single-target
+area_text: Self
+duration: 10 Minutes per Stage
+saving_throw: None
+resistance: None
 costs:
-  cp: 0
-  bp: 0
+  cp: 1
+  bp: 1
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 1
+  focus: 1
+  ap: 2
 modifiers: []
 recommended_species:
   - Alterian
@@ -36,31 +76,46 @@ keywords: >-
 negative_keywords: >-
   mindless brute, crude demolition, blind aggression, anti-intellectual, loud
   bludgeoning
-discipline_ids:
-  - metafocus-mental
-area: area-single-target
-range: range-self-touch
+description: >-
+  Psychically attunes to linguistic intent and symbolic syntax (pairing with
+  Knowledge [Language] in 1.07.Mental.Knowledge Q-196), granting comprehension
+  of any spoken, signed, tactile, or written non-encrypted language (does not
+  auto-break mathematical encryption ciphers).
+mechanic: >-
+  Psychically attunes to linguistic intent and symbolic syntax (pairing with
+  **Knowledge [Language]** in 1.07.Mental.Knowledge Q-196), granting
+  comprehension of any spoken, signed, tactile, or written non-encrypted
+  language (does not auto-break mathematical encryption ciphers).
+
+
+  * **Linguistic Tier:** **Stage 1** understands spoken/signed speech; **Stage
+  2** understands and speaks/signs fluently; and **Stage 3 and higher**
+  understand, speak, read, and write fluently.
+
+  * **Duration:** **10 Minutes per Stage** (+5 Minutes per Invocation Rank).
+scaling: >-
+  * **Linguistic Tier:** **Stage 1** understands spoken/signed speech; **Stage
+  2** understands and speaks/signs fluently; and **Stage 3 and higher**
+  understand, speak, read, and write fluently.
+
+  * **Duration:** **10 Minutes per Stage** (+5 Minutes per Invocation Rank).
+source_doc: operator/metaphysics/4.00.Mental
+schema_version: v6.309
 ---
-# COMPREHENSION Invocation
+# Comprehension
 
-## Description & Ritual Details
+**Discipline**: Mental (Sense)  
+**Classification**: Mental (Sense) \| Utility \| [Translation] [Universal]  
+**Base Difficulty**: CR 15 (1 Essence baseline)  
+**Time**: 1st/2nd+ Action on the LAW-45 Successive Action Track  
+**Range**: Personal  
+**Area**: Self  
+**Duration**: 10 Minutes per Stage  
+**Resistance**: None
 
-Classification: Mental (Sense) | Utility | [Translation] [Universal]
+## Effect Description
+Psychically attunes to linguistic intent and symbolic syntax (pairing with **Knowledge [Language]** in 1.07.Mental.Knowledge Q-196), granting comprehension of any spoken, signed, tactile, or written non-encrypted language (does not auto-break mathematical encryption ciphers).
 
-Parameters:
-
-  - **Base Difficulty:** 15
-  - **Time:** Standard Action
-  - **Range:** Personal
-  - **Area:** Self
-  - **Duration:** Minutes/Level
-  - **Resistance:** None
-
-Effect Description:
-
-Grants the ability to understand any spoken or written language.
-
-**Scaling Function:**
-
-  - **Proficiency:** Stage 1 (Understand) -> Stage 2 (Speak) -> Stage 3 (Read/Write).
-  - **Duration:** 10 Minutes per Stage.
+## Scaling & Tactical Mechanics
+* **Linguistic Tier:** **Stage 1** understands spoken/signed speech; **Stage 2** understands and speaks/signs fluently; and **Stage 3 and higher** understand, speak, read, and write fluently.
+* **Duration:** **10 Minutes per Stage** (+5 Minutes per Invocation Rank).

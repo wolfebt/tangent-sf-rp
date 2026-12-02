@@ -8,19 +8,22 @@ costs:
   cp: 4
   bp: 4
 description: >-
-  See the Invisible, Phased (other-dimensional energies) and Bioluminescence
-  Auras.
+  Perceives Invisible creatures, Phased / Dimensional entities across adjacent
+  ethereal strata, and biological or metaphysical Bioluminescent Resonance Auras
+  even without ambient light (LAW-37).
 modifiers: []
+ssot_name: Ethersight
+classification: Meta
 ---
 # Ether Sight
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-Trans-dimensional ocular perception tuned to invisible, phased, and astral phenomena.
+Perceives Invisible creatures, Phased / Dimensional entities across adjacent ethereal strata, and biological or metaphysical Bioluminescent Resonance Auras even without ambient light (LAW-37).
 
 ## Mechanics & Benefit
-See invisible targets, phased/dimensional entities, and bioluminescent/metaphysical auras
+Perceives Invisible creatures, Phased / Dimensional entities across adjacent ethereal strata, and biological or metaphysical Bioluminescent Resonance Auras even without ambient light (LAW-37).

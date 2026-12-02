@@ -12,6 +12,34 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { attachDualKeyAliases } from '../src/utils/compendiumAdapter.js';
+import { DEFAULT_SPECIES } from '../src/data/speciesData.js';
+import { DEFAULT_ARCHETYPES } from '../src/data/archetypesData.js';
+import { DEFAULT_FACTIONS } from '../src/data/factionsData.js';
+import { DEFAULT_ORIGINS } from '../src/data/originsData.js';
+import { DEFAULT_OCCUPATIONS } from '../src/data/occupationsData.js';
+import { ALL_CANONICAL_SKILLS } from '../src/data/skillsData.js';
+import { DEFAULT_FEATURES } from '../src/data/featuresData.js';
+import { DEFAULT_SPECIES_DISADVANTAGES } from '../src/data/speciesDisadvantagesData.js';
+import { DEFAULT_INVOCATIONS } from '../src/data/invocationsData.js';
+import { DEFAULT_SPECIES_SIZES } from '../src/data/speciesSizeData.js';
+import { ALL_SPECIES_TRAITS, ALL_PILLAR_TRAITS } from '../src/data/speciesTraitsData.js';
+import { LINEAGE_HUB_V6_MECHANICS, SPECIES_V6_MECHANICS } from './data/canonicalSpeciesV6Mechanics.mjs';
+import {
+  extractCanonicalArchetypesFromDivision,
+  parseSignatureFeaturesCatalog,
+} from './lib/parseArchetypeV6Doc.mjs';
+import { extractCanonicalSkillsFromDoc } from './lib/parseSkillV6Doc.mjs';
+import { extractAllCanonicalFeaturesFromDocs } from './lib/parseFeatureV6Doc.mjs';
+import { extractAllCanonicalHindrancesFromDocs } from './lib/parseHindranceV6Doc.mjs';
+import { extractAllCanonicalInvocationsFromDocs } from './lib/parseInvocationV6Doc.mjs';
+import { extractAllCanonicalPhilosophiesFromDoc } from './lib/parsePhilosophyV6Doc.mjs';
+import { extractAllCanonicalWorldsFromDoc } from './lib/parseWorldV6Doc.mjs';
+import { extractAllCanonicalMechanicsFromDoc } from './lib/parseMechanicsV6Doc.mjs';
+import { extractAllCanonicalSpeciesSizesFromDocs } from './lib/parseSpeciesSizeV6Doc.mjs';
+import { buildCanonicalTraitDatasets } from './lib/parseSpeciesTraitsV6Doc.mjs';
+import { extractCanonicalFactionV6, QUEUE_TO_V5_FACTION_ID } from './lib/parseFactionV6Doc.mjs';
+import { extractCanonicalOriginV6, QUEUE_TO_V5_ORIGIN_ID } from './lib/parseOriginV6Doc.mjs';
+import { extractCanonicalOccupationV6, QUEUE_TO_V5_OCCUPATION_ID } from './lib/parseOccupationV6Doc.mjs';
 import { DEFAULT_CACHE_DIR, DEFAULT_MANIFEST_PATH, PROJECT_ROOT } from './stage1_exportDrive.mjs';
 
 export const DEFAULT_STAGING_DIR = path.join(PROJECT_ROOT, 'build', 'codex_staging');
@@ -494,30 +522,72 @@ function extractAttributeModsMap(raw = '') {
 function extractSpeciesAndLineageRecords(docEntries) {
   const species = [];
   const speciesLineage = [];
+  const v5ById = new Map((DEFAULT_SPECIES || []).map((s) => [s.id, s]));
 
   for (const entry of docEntries) {
     if (!entry.text) continue;
     const ast = parseMarkdownAst(entry.text);
     const fields = extractBulletFields(entry.text);
     const h1 = ast.sections.find((s) => s.level === 1)?.heading || entry.meta.name;
+    const cleanBody = unescapeGdocMarkdown(entry.text);
 
     if (
       entry.meta.canonical_path === 'operator/1.03 SPECIES' ||
       LINEAGE_HUB_BASENAMES.has(entry.meta.name)
     ) {
       const cleanName = h1.replace(/^1\.03\.?/i, '').split('—')[0].trim() || entry.meta.name;
+      const mech = LINEAGE_HUB_V6_MECHANICS[entry.meta.queue_id] || null;
+      const fallbackCp = parseIntegerFromText(findMatchingValue(fields, /cp cost|straight-cp/i)) ?? 0;
+      const resolvedCp = mech ? mech.cp : fallbackCp;
+
       speciesLineage.push(
         attachDualKeyAliases(
           {
             id: slugifyId('lineage', entry.meta.name),
-            name: cleanName,
+            name: mech?.name || cleanName,
             full_title: h1,
+            lineage_id: mech?.lineage_id || '',
             queue_id: entry.meta.queue_id,
             source_gdoc_id: entry.meta.gdoc_id,
             canonical_path: entry.meta.canonical_path,
-            cp: parseIntegerFromText(findMatchingValue(fields, /cp cost|straight-cp/i)),
-            focus_statement: findMatchingValue(fields, /focus statement/i),
-            description: extractSectionText(ast, /overview|heritage|description/i).slice(0, 1200),
+            base_chassis: mech?.base_chassis || '',
+            inherent_traits: mech?.inherent_traits || '',
+            subspecies: mech?.subspecies || '',
+            mechanic: mech?.mechanic || '',
+            type: mech?.type || ['species_type-humanoid'],
+            species_type: mech?.species_type || ['species_type-humanoid'],
+            size: mech?.size || ['Medium'],
+            species_size: mech?.species_size || ['Medium'],
+            movement: mech?.movement || ['species_movement-bipedal'],
+            movement_modes: mech?.movement_modes || ['species_movement-bipedal'],
+            traits: mech?.traits || [],
+            species_traits: mech?.species_traits || [],
+            trait: mech?.trait || [],
+            disadvantages: mech?.disadvantages || [],
+            inherent_features: mech?.inherent_features || [],
+            bonus_features: mech?.bonus_features ?? 0,
+            bonus_recommended_features: mech?.bonus_recommended_features ?? 0,
+            attributes: mech?.attributes || {},
+            inherent_attribute_modifiers: mech?.inherent_attribute_modifiers || [],
+            bonus_attribute_points: mech?.bonus_attribute_points ?? 0,
+            bonus_skills: mech?.bonus_skills ?? 0,
+            modifiers: mech?.modifiers || [],
+            stigma: mech?.stigma || 'None',
+            social_stigma: mech?.social_stigma || 'None',
+            stigma_notes: mech?.stigma_notes || '',
+            note: mech?.note || '',
+            tech_level: mech?.tech_level ?? '3',
+            meta_level: mech?.meta_level ?? '3',
+            cp: resolvedCp,
+            bp: resolvedCp,
+            cp_cost: resolvedCp,
+            costs: { cp: resolvedCp, bp: resolvedCp },
+            focus_statement: findMatchingValue(fields, /focus statement/i) || '',
+            description:
+              mech?.description ||
+              extractSectionText(ast, /overview|heritage|description/i).slice(0, 1200) ||
+              '',
+            body: cleanBody,
             visibility: 'public',
           },
           'species_lineage'
@@ -541,31 +611,93 @@ function extractSpeciesAndLineageRecords(docEntries) {
         }
       }
 
-      const cleanTitle = h1.replace(/^\*+\s*/, '').replace(/^1\.03\.[^\s]+\s*—\s*/i, '').trim() || entry.meta.name;
+      const cleanTitle =
+        h1.replace(/^\*+\s*/, '').replace(/^1\.03\.[^\s]+\s*—\s*/i, '').trim() || entry.meta.name;
       const lineageFolder = entry.meta.canonical_path.split('/')[2] || 'xeno';
-      const attrRaw = findMatchingValue(fields, /ability modifiers|attribute modifiers/i) || matrixRow?.['Attribute Modifiers (+5 CP / -5 CP)'] || '';
+      const attrRaw =
+        findMatchingValue(fields, /ability modifiers|attribute modifiers/i) ||
+        matrixRow?.['Attribute Modifiers (+5 CP / -5 CP)'] ||
+        '';
+      const mech = SPECIES_V6_MECHANICS[entry.meta.queue_id] || null;
+      const legacyMeta = mech?.v5_id ? v5ById.get(mech.v5_id) : null;
+      const resolvedCp = mech ? mech.cp : (cpVal ?? 0);
 
       species.push(
         attachDualKeyAliases(
           {
             id: slugifyId('species', entry.meta.name),
-            name: cleanTitle,
+            v5_id: mech?.v5_id || '',
+            name: mech?.name || cleanTitle,
+            title: mech?.title || mech?.name || cleanTitle,
             lineage: lineageFolder,
-            ancestral_lineage: findMatchingValue(fields, /ancestral lineage/i),
-            classification: findMatchingValue(fields, /^classification$/i) || 'Humanoid',
-            size: findMatchingValue(fields, /^size$/i) || 'Medium',
-            movement: findMatchingValue(fields, /^movement$/i),
-            homeworld: findMatchingValue(fields, /^homeworld$/i),
-            stigma: findMatchingValue(fields, /^stigma$/i),
-            tech_level: findMatchingValue(fields, /^tech level$/i),
-            meta_level: findMatchingValue(fields, /^meta level$/i),
-            cp: cpVal ?? 0,
-            attributes: extractAttributeModsMap(attrRaw),
-            species_skills_raw: findMatchingValue(fields, /^skills/i),
-            species_features: splitListValues(findMatchingValue(fields, /^species features/i)),
-            recommended_features: splitListValues(findMatchingValue(fields, /^recommended features/i)),
+            parent_species: mech?.parent_species || lineageFolder,
+            ancestral_lineage: findMatchingValue(fields, /ancestral lineage/i) || mech?.parent_species || '',
+            classification:
+              findMatchingValue(fields, /^classification$/i) ||
+              (mech?.type?.[0] || 'Humanoid'),
+            type: mech?.type || ['species_type-humanoid'],
+            species_type: mech?.species_type || ['species_type-humanoid'],
+            size: mech?.size || ['Medium'],
+            species_size: mech?.species_size || ['Medium'],
+            movement: mech?.movement || ['species_movement-bipedal'],
+            movement_modes: mech?.movement_modes || ['species_movement-bipedal'],
+            speeds: mech?.speeds || findMatchingValue(fields, /^movement$/i) || '30 ft (10 m) Groundspeed',
+            reach: mech?.reach || '5 ft',
+            senses: mech?.senses || '',
+            immunities: mech?.immunities || '',
+            attributes: mech?.attributes || extractAttributeModsMap(attrRaw),
+            inherent_attribute_modifiers: mech?.inherent_attribute_modifiers || [],
+            bonus_attribute_points: mech?.bonus_attribute_points ?? 0,
+            specific_skill_bonuses: mech?.specific_skill_bonuses || [],
+            bonus_skills: mech?.bonus_skills ?? 0,
+            bonus_skill_choices: mech?.bonus_skill_choices || [],
+            species_skills_raw:
+              mech?.species_skills_raw || findMatchingValue(fields, /^skills/i) || '0 Fixed Ranks',
+            traits: mech?.traits || [],
+            species_traits: mech?.species_traits || [],
+            trait: mech?.trait || [],
+            disadvantages: mech?.disadvantages || [],
+            inherent_features: mech?.inherent_features || [],
+            bonus_features: mech?.bonus_features ?? 0,
+            bonus_recommended_features: mech?.bonus_recommended_features ?? 0,
+            bonus_feature_choices: mech?.bonus_feature_choices || [],
+            recommended_features:
+              mech?.recommended_features || splitListValues(findMatchingValue(fields, /^recommended features/i)),
             recommended_feature_discount_cp: 1,
-            description: extractSectionText(ast, /canonical .* profile|unabridged description/i).slice(0, 1200),
+            modifiers: mech?.modifiers || [],
+            stigma: mech?.stigma || findMatchingValue(fields, /^stigma$/i) || 'None',
+            social_stigma: mech?.social_stigma || mech?.stigma || 'None',
+            stigma_notes: mech?.stigma_notes || '',
+            tl_note: mech?.tl_note || '',
+            ml_note: mech?.ml_note || '',
+            size_notes: mech?.size_notes || '',
+            movement_notes: mech?.movement_notes || '',
+            cp_note: mech?.cp_note || '',
+            tech_level: mech?.tech_level ?? findMatchingValue(fields, /^tech level$/i) ?? '3',
+            meta_level: mech?.meta_level ?? findMatchingValue(fields, /^meta level$/i) ?? '3',
+            tl: mech?.tl ?? mech?.tech_level ?? '3',
+            ml: mech?.ml ?? mech?.meta_level ?? '3',
+            homeworld: mech?.homeworld || findMatchingValue(fields, /^homeworld$/i) || 'Unknown',
+            cp: resolvedCp,
+            bp: resolvedCp,
+            cp_cost: resolvedCp,
+            costs: { cp: resolvedCp, bp: resolvedCp },
+            description:
+              mech?.description ||
+              extractSectionText(ast, /canonical .* profile|unabridged description/i).slice(0, 1200) ||
+              '',
+            body: cleanBody,
+            recommended_factions: Array.isArray(legacyMeta?.recommended_factions)
+              ? legacyMeta.recommended_factions
+              : [],
+            recommended_origins: Array.isArray(legacyMeta?.recommended_origins)
+              ? legacyMeta.recommended_origins
+              : [],
+            recommended_occupations: Array.isArray(legacyMeta?.recommended_occupations)
+              ? legacyMeta.recommended_occupations
+              : [],
+            keywords: legacyMeta?.keywords || '',
+            negative_keywords: legacyMeta?.negative_keywords || '',
             queue_id: entry.meta.queue_id,
             source_gdoc_id: entry.meta.gdoc_id,
             canonical_path: entry.meta.canonical_path,
@@ -589,64 +721,26 @@ function extractArchetypes(docEntries) {
     'operator/archetypes/1.02.Savants',
   ]);
 
+  const sfEntry = docEntries.find(
+    (e) => e?.meta?.canonical_path === 'operator/archetypes/1.02.SignatureFeatures'
+  );
+  const sigFeatureMap = parseSignatureFeaturesCatalog(sfEntry?.text || '');
+  const legacyByName = new Map(
+    (DEFAULT_ARCHETYPES || []).map((a) => [String(a.name || '').toLowerCase().trim(), a])
+  );
+
   for (const entry of docEntries) {
     if (!divisionFiles.has(entry.meta.canonical_path) || !entry.text) continue;
-    const ast = parseMarkdownAst(entry.text);
-    const division = path.basename(entry.meta.canonical_path).replace('1.02.', '');
-
-    // Build Part II detail lookup keyed by number prefix (e.g. "01", "26", "51", "76")
-    const part2ByNum = new Map();
-    for (const sec of ast.sections) {
-      const m = sec.heading.match(/^(\d{2,3})\.\s+([^\[]+)/);
-      if (m) {
-        const num = String(Number(m[1])).padStart(2, '0');
-        const fields = extractBulletFields(sec.blocks.map((b) => b.text).join('\n'));
-        part2ByNum.set(num, {
-          core_concept: findMatchingValue(fields, /core concept/i),
-          recommended_factions: splitListValues(findMatchingValue(fields, /recommended factions/i)),
-          recommended_origins: splitListValues(findMatchingValue(fields, /recommended origins/i)),
-          recommended_occupations: splitListValues(findMatchingValue(fields, /recommended occupations/i)),
-          tactical_role: findMatchingValue(fields, /tactical role/i),
-          summary: sec.blocks[0]?.type === 'paragraph' ? stripInlineMarkdown(sec.blocks[0].text) : '',
-        });
-      }
-    }
-
-    const part1Idx = ast.sections.findIndex((s) => /Part I\b/i.test(s.heading));
-    if (part1Idx === -1) continue;
-    const tblSec = ast.sections.slice(part1Idx).find((s) => s.blocks.some((b) => b.type === 'table'));
-    const tbl = tblSec?.blocks.find((b) => b.type === 'table')?.table;
-    if (!tbl) continue;
-
-    for (const { record } of tbl.rows) {
-      const numRaw = record['#'] || record['# (Div #)'] || '';
-      const numMatch = numRaw.match(/\d+/);
-      const archNum = numMatch ? String(Number(numMatch[0])).padStart(2, '0') : '';
-      const name = stripInlineMarkdown(record['Archetype'] || '');
-      if (!name) continue;
-
-      const attrRaw = record['Attributes (+3 Pri / +2 Sec)'] || '';
-      const [priAttr = '', secAttr = ''] = attrRaw.split('/').map((s) => s.trim());
-      const essKey = Object.keys(record).find((k) => /Essential Skills/i.test(k));
-      const supKey = Object.keys(record).find((k) => /Supporting Skills/i.test(k));
-      const sigKey = Object.keys(record).find((k) => /Signature Features/i.test(k));
-      const detail = part2ByNum.get(archNum) || {};
-
+    const records = extractCanonicalArchetypesFromDivision(entry, {
+      legacyByName,
+      sigFeatureMap,
+    });
+    for (const rec of records) {
       archetypes.push(
         attachDualKeyAliases(
           {
-            id: slugifyId('archetype', name),
-            archetype_number: Number(archNum || 0),
-            name,
-            division,
-            cp: 80,
-            is_optional_guidance: true,
-            primary_attribute: priAttr,
-            secondary_attribute: secAttr,
-            essential_skills: splitListValues(record[essKey] || ''),
-            supporting_skills: splitListValues(record[supKey] || ''),
-            signature_features: splitListValues(record[sigKey] || ''),
-            ...detail,
+            id: slugifyId('archetype', rec.name),
+            ...rec,
             queue_id: entry.meta.queue_id,
             source_gdoc_id: entry.meta.gdoc_id,
             canonical_path: entry.meta.canonical_path,
@@ -658,6 +752,7 @@ function extractArchetypes(docEntries) {
     }
   }
 
+  archetypes.sort((a, b) => (a.archetype_number || 0) - (b.archetype_number || 0));
   return archetypes;
 }
 
@@ -665,6 +760,9 @@ function extractSociologicalPillars(docEntries) {
   const factions = [];
   const origins = [];
   const occupations = [];
+  const legacyFactionsById = new Map((DEFAULT_FACTIONS || []).map((f) => [f.id, f]));
+  const legacyOriginsById = new Map((DEFAULT_ORIGINS || []).map((o) => [o.id, o]));
+  const legacyOccupationsById = new Map((DEFAULT_OCCUPATIONS || []).map((o) => [o.id, o]));
 
   for (const entry of docEntries) {
     if (!entry.text) continue;
@@ -674,49 +772,29 @@ function extractSociologicalPillars(docEntries) {
     const h1 = ast.sections.find((s) => s.level === 1)?.heading || entry.meta.name;
 
     if (p.startsWith('operator/factions/') && p !== 'operator/1.04 FACTIONS') {
-      const name = h1.replace(/^1\.04\.[^\s]+\s*—\s*/i, '').replace(/\([^)]*WS[^)]*\)\s*$/i, '').trim();
-      const wsRaw = findMatchingValue(fields, /wealth score|euft starting/i) || h1;
+      const legacyId = QUEUE_TO_V5_FACTION_ID[entry.meta.queue_id] || '';
+      const legacyMeta = legacyId ? legacyFactionsById.get(legacyId) : null;
+      const canonical = extractCanonicalFactionV6(entry, legacyMeta);
       factions.push(
         attachDualKeyAliases(
           {
             id: slugifyId('faction', entry.meta.name),
-            name,
-            designation: findMatchingValue(fields, /official designation/i) || name,
-            archetype: findMatchingValue(fields, /^archetype$/i),
-            is_secondary: p.includes('/secondary/'),
-            ws_modifier: parseIntegerFromText(wsRaw) ?? 0,
-            free_skill_ranks: 20,
-            free_background_traits: 2,
-            recommended_feature_discount_cp: 1,
-            cp: 0,
-            faction_traits_raw: findMatchingValue(fields, /two free faction traits/i),
-            recommended_features: splitListValues(findMatchingValue(fields, /recommended features/i)),
-            description: extractSectionText(ast, /detailed faction description|overview/i).slice(0, 1200),
-            queue_id: entry.meta.queue_id,
-            source_gdoc_id: entry.meta.gdoc_id,
-            canonical_path: p,
-            visibility: 'public',
+            v5_id: legacyId,
+            ...canonical,
           },
           'factions'
         )
       );
     } else if (p.startsWith('operator/origins/')) {
-      const name =
-        findMatchingValue(fields, /origin classification/i).replace(/^\d+\.\s*/, '').split('(')[0].trim() ||
-        entry.meta.name.replace(/^1\.05\./, '');
-      const wsRaw = findMatchingValue(fields, /wealth score/i) || h1;
+      const legacyId = QUEUE_TO_V5_ORIGIN_ID[entry.meta.queue_id] || '';
+      const legacyMeta = legacyId ? legacyOriginsById.get(legacyId) : null;
+      const canonical = extractCanonicalOriginV6(entry, legacyMeta);
       origins.push(
         attachDualKeyAliases(
           {
-            id: slugifyId('origin', name),
-            name,
-            ws_modifier: parseIntegerFromText(wsRaw) ?? 0,
-            free_skill_ranks: 20,
-            free_background_traits: 2,
-            recommended_feature_discount_cp: 1,
-            cp: 0,
-            overview: findMatchingValue(fields, /planetary upbringing overview/i),
-            description: extractSectionText(ast, /executive summary|profile/i).slice(0, 1200),
+            id: slugifyId('origin', canonical.name),
+            v5_id: legacyId,
+            ...canonical,
             queue_id: entry.meta.queue_id,
             source_gdoc_id: entry.meta.gdoc_id,
             canonical_path: p,
@@ -726,21 +804,15 @@ function extractSociologicalPillars(docEntries) {
         )
       );
     } else if (p.startsWith('operator/occupations/')) {
-      const name =
-        findMatchingValue(fields, /occupation designation/i).replace(/^\d+\.\s*/, '').split('(')[0].trim() ||
-        entry.meta.name.replace(/^1\.06\./, '');
-      const wsRaw = findMatchingValue(fields, /base wealth score|euft base wealth/i) || h1;
+      const legacyId = QUEUE_TO_V5_OCCUPATION_ID[entry.meta.queue_id] || '';
+      const legacyMeta = legacyId ? legacyOccupationsById.get(legacyId) : null;
+      const canonical = extractCanonicalOccupationV6(entry, legacyMeta);
       occupations.push(
         attachDualKeyAliases(
           {
-            id: slugifyId('occupation', name),
-            name,
-            base_ws: parseIntegerFromText(wsRaw) ?? 0,
-            free_skill_ranks: 20,
-            free_background_traits: 2,
-            recommended_feature_discount_cp: 1,
-            cp: 0,
-            description: extractSectionText(ast, /sociological career/i).slice(0, 1200),
+            id: slugifyId('occupation', canonical.name),
+            v5_id: legacyId,
+            ...canonical,
             queue_id: entry.meta.queue_id,
             source_gdoc_id: entry.meta.gdoc_id,
             canonical_path: p,
@@ -757,126 +829,21 @@ function extractSociologicalPillars(docEntries) {
 
 function extractSkills(docEntries) {
   const skills = [];
-  const baseSkillDocs = new Map([
-    ['operator/skills/1.07.Physical', { macro: 'Physical', hLevel: 2 }],
-    ['operator/skills/1.07.Mental.Core', { macro: 'Mental (Core)', hLevel: 2 }],
-    ['operator/skills/1.07.Mental.Knowledge', { macro: 'Mental (Knowledge)', hLevel: 2 }],
-    ['operator/skills/1.07.Mental.Knowledge.N_T', { macro: 'Mental (Knowledge)', hLevel: 2 }],
-    ['operator/skills/1.07.Mental.Vocation.A_C', { macro: 'Mental (Vocation)', hLevel: 2 }],
-    ['operator/skills/1.07.Mental.Vocation.C_G', { macro: 'Mental (Vocation)', hLevel: 2 }],
-    ['operator/skills/1.07.Mental.Vocation.H_W', { macro: 'Mental (Vocation)', hLevel: 2 }],
-    ['operator/skills/1.07.Social.Manipulation', { macro: 'Social (Manipulation)', hLevel: 2 }],
-    ['operator/skills/1.07.Social.Expression', { macro: 'Social (Expression)', hLevel: 2 }],
-    ['operator/skills/1.07.Social.Expression.O_W', { macro: 'Social (Expression)', hLevel: 2 }],
-    ['operator/skills/1.07.Combat', { macro: 'Combat', hLevel: 3 }],
-  ]);
+  const legacyByName = new Map();
+  for (const s of ALL_CANONICAL_SKILLS || []) {
+    if (s?.name) {
+      legacyByName.set(String(s.name).toLowerCase().trim(), s);
+    }
+  }
 
   for (const entry of docEntries) {
-    if (!entry.text) continue;
-    const cfg = baseSkillDocs.get(entry.meta.canonical_path);
-    if (cfg) {
-      const ast = parseMarkdownAst(entry.text);
-      for (const sec of ast.sections) {
-        if (sec.level !== cfg.hLevel) continue;
-        const m = sec.heading.match(/^\d+\.\s+(.+)$/);
-        if (!m) continue;
-        const rawTitle = m[1].trim();
-        // Format canonical Vocation / Knowledge prefix if parenthetical tag exists
-        const parenMatch = rawTitle.match(/^([^(]+)\s*\(([^)]+)\)$/);
-        let canonicalName = rawTitle;
-        if (parenMatch) {
-          const inner = parenMatch[2].trim();
-          canonicalName = inner.includes(':')
-            ? inner.replace(/^(Knowledge|Vocation|Combat|Expression|Manipulation):\s*/i, (_, prefix) =>
-                prefix === 'Knowledge' || prefix === 'Vocation' ? `${prefix} (` : ''
-              )
-            : rawTitle;
-          if (/^(Knowledge|Vocation)\s+\([^)]+$/.test(canonicalName)) {
-            canonicalName += ')';
-          }
-          if (/^(Combat|Expression|Manipulation):/i.test(inner)) {
-            canonicalName = parenMatch[1].trim();
-          }
-        }
-        const fields = extractBulletFields(sec.blocks.map((b) => b.text).join('\n'));
-        skills.push(
-          attachDualKeyAliases(
-            {
-              id: slugifyId('skill', canonicalName),
-              name: canonicalName,
-              raw_heading: rawTitle,
-              category: cfg.macro,
-              governing_attribute: findMatchingValue(fields, /governing attribute|key ability/i),
-              cp_per_rank: 1,
-              creation_cap_rank: 11,
-              max_base_rank: 20,
-              max_specialized_rank: 30,
-              description: sec.blocks.map((b) => stripInlineMarkdown(b.text)).join('\n').slice(0, 600),
-              queue_id: entry.meta.queue_id,
-              source_gdoc_id: entry.meta.gdoc_id,
-              canonical_path: entry.meta.canonical_path,
-              visibility: 'public',
-            },
-            'skills'
-          )
-        );
-      }
-      continue;
-    }
+    const p = entry?.meta?.canonical_path;
+    if (!p || !entry.text) continue;
+    if (!p.startsWith('operator/skills/1.07.')) continue;
 
-    if (entry.meta.canonical_path === 'operator/skills/1.07.Metaphysics') {
-      const ast = parseMarkdownAst(entry.text);
-      const seenMeta = new Set();
-      let inSectionB = false;
-      for (const sec of ast.sections) {
-        if (sec.level === 2 && /Section B/i.test(sec.heading)) inSectionB = true;
-        if (sec.level === 2 && /Section C/i.test(sec.heading)) inSectionB = false;
-        if (sec.level === 3 && /^1\.\s+Attune\b/i.test(sec.heading)) {
-          seenMeta.add('Attune');
-          skills.push(
-            attachDualKeyAliases(
-              {
-                id: slugifyId('skill', 'Attune'),
-                name: 'Attune',
-                category: 'Metafocus',
-                governing_attribute: 'Wisdom (WIS)',
-                cp_per_rank: 1,
-                creation_cap_rank: 11,
-                queue_id: entry.meta.queue_id,
-                source_gdoc_id: entry.meta.gdoc_id,
-                canonical_path: entry.meta.canonical_path,
-                visibility: 'public',
-              },
-              'skills'
-            )
-          );
-        }
-        if (inSectionB && sec.level === 3) {
-          const dm = sec.heading.match(/^\d+\.\s+(.+)$/);
-          if (dm && !seenMeta.has(dm[1].trim())) {
-            const discName = `Discipline: ${dm[1].trim()}`;
-            seenMeta.add(dm[1].trim());
-            const fields = extractBulletFields(sec.blocks.map((b) => b.text).join('\n'));
-            skills.push(
-              attachDualKeyAliases(
-                {
-                  id: slugifyId('skill', `meta_${dm[1].trim()}`),
-                  name: discName,
-                  category: 'Metafocus',
-                  foci: splitListValues(findMatchingValue(fields, /^foci$/i)),
-                  governing_attribute: 'INT / WIS / CHA',
-                  cp_per_rank: 1,
-                  queue_id: entry.meta.queue_id,
-                  source_gdoc_id: entry.meta.gdoc_id,
-                  canonical_path: entry.meta.canonical_path,
-                  visibility: 'public',
-                },
-                'skills'
-              )
-            );
-          }
-        }
-      }
+    const extracted = extractCanonicalSkillsFromDoc(entry, legacyByName);
+    for (const rec of extracted) {
+      skills.push(attachDualKeyAliases(rec, 'skills'));
     }
   }
 
@@ -884,325 +851,33 @@ function extractSkills(docEntries) {
 }
 
 function extractFeatures(docEntries) {
-  const features = [];
-  const masterFiles = new Map([
-    ['operator/features/1.08.AbilityFeatures', { tableRe: /Table 1\.08\.01-A/i, category: 'Ability' }],
-    ['operator/features/1.08.CombatFeatures', { tableRe: /Table 1\.08\.02-A/i, category: 'Combat' }],
-    ['operator/features/1.08.DisciplineFeatures', { tableRe: /Table 1\.08\.04-A/i, category: 'Discipline' }],
-    ['operator/features/1.08.GeneralFeatures', { tableRe: /Table 1\.08\.05-A/i, category: 'General' }],
-    ['operator/features/1.08.KarmaFeatures', { tableRe: /Table 1\.08\.07-A/i, category: 'Karma' }],
-    ['operator/features/1.08.SkillFeatures', { tableRe: /Table 1\.08\.08-A/i, category: 'Skill' }],
-    ['operator/features/1.08.SpecialFeatures', { tableRe: /Table 1\.08\.10-A/i, category: 'Special' }],
-  ]);
-
-  const seenNames = new Set();
-
-  for (const entry of docEntries) {
-    const cfg = masterFiles.get(entry.meta.canonical_path);
-    if (!cfg || !entry.text) continue;
-
-    const ast = parseMarkdownAst(entry.text);
-    const startIdx = ast.sections.findIndex((s) => cfg.tableRe.test(s.heading));
-    if (startIdx === -1) continue;
-
-    // Look in the matched section (and immediate Table B subheading if DisciplineFeatures) for first Feature Name table
-    const searchSlice = ast.sections.slice(startIdx, startIdx + 3);
-    let targetTable = null;
-    for (const s of searchSlice) {
-      const tblBlock = s.blocks.find(
-        (b) => b.type === 'table' && b.table && b.table.headers.some((h) => /feature name/i.test(h))
-      );
-      if (tblBlock) {
-        targetTable = tblBlock.table;
-        break;
-      }
-    }
-    if (!targetTable) continue;
-
-    for (const { record } of targetTable.rows) {
-      const nameKey = targetTable.headers.find((h) => /feature name/i.test(h));
-      const preKey = targetTable.headers.find((h) => /prerequisite/i.test(h));
-      const benKey = targetTable.headers.find((h) => /benefit|effect/i.test(h));
-      const spKey = targetTable.headers.find((h) => /special|notes|module/i.test(h));
-
-      const rawName = stripInlineMarkdown(record[nameKey] || '');
-      if (!rawName || seenNames.has(rawName.toLowerCase())) continue;
-      seenNames.add(rawName.toLowerCase());
-
-      const specialNotes = record[spKey] || '';
-      const isApex = /\bapex\b|6\s*cp/i.test(specialNotes);
-
-      features.push(
-        attachDualKeyAliases(
-          {
-            id: slugifyId('feat', rawName),
-            name: rawName,
-            category: cfg.category,
-            cp: isApex ? 6 : 3,
-            recommended_cp: isApex ? 5 : 2,
-            prerequisites: record[preKey] || 'None',
-            effect: record[benKey] || '',
-            special: specialNotes,
-            queue_id: entry.meta.queue_id,
-            source_gdoc_id: entry.meta.gdoc_id,
-            canonical_path: entry.meta.canonical_path,
-            visibility: 'public',
-          },
-          'features'
-        )
-      );
-    }
-  }
-
-  return features;
+  return extractAllCanonicalFeaturesFromDocs(docEntries, DEFAULT_FEATURES);
 }
 
 function extractDisadvantages(docEntries) {
-  const disadvantages = [];
-  const docCfg = new Map([
-    ['operator/hindrances/1.09.Physical', { domain: 'Physical', hLevel: 2 }],
-    ['operator/hindrances/1.09.MentalAndPsychological', { domain: 'Mental & Psychological', hLevel: 2 }],
-    ['operator/hindrances/1.09.SocialAndBackground', { domain: 'Social & Background', hLevel: 3 }],
-  ]);
-
-  for (const entry of docEntries) {
-    const cfg = docCfg.get(entry.meta.canonical_path);
-    if (!cfg || !entry.text) continue;
-    const ast = parseMarkdownAst(entry.text);
-
-    for (const sec of ast.sections) {
-      if (sec.level !== cfg.hLevel) continue;
-      const m = sec.heading.match(/^\d+\.\s+(.+)$/);
-      if (!m) continue;
-      const name = m[1].trim();
-      const bodyText = sec.blocks.map((b) => stripInlineMarkdown(b.text)).join('\n');
-      const cpMatch = bodyText.match(/(\+?\d+)\s*(?:to\s*\+?\d+)?\s*CP\b/i);
-      const cpRefund = cpMatch ? Number(cpMatch[1].replace('+', '')) : 2;
-      const capExempt = /cap[-\s]?exempt|exempt from the \+10 CP/i.test(bodyText);
-
-      disadvantages.push(
-        attachDualKeyAliases(
-          {
-            id: slugifyId('hindrance', name),
-            name,
-            domain: cfg.domain,
-            cp: -Math.abs(cpRefund),
-            cp_refund: Math.abs(cpRefund),
-            cap_exempt: capExempt,
-            description: bodyText.slice(0, 800),
-            queue_id: entry.meta.queue_id,
-            source_gdoc_id: entry.meta.gdoc_id,
-            canonical_path: entry.meta.canonical_path,
-            visibility: 'public',
-          },
-          'disadvantages'
-        )
-      );
-    }
-  }
-
-  return disadvantages;
+  return extractAllCanonicalHindrancesFromDocs(docEntries, DEFAULT_SPECIES_DISADVANTAGES);
 }
 
 function extractInvocations(docEntries) {
-  const invocations = [];
-  const seen = new Set();
-
-  for (const entry of docEntries) {
-    if (!entry.meta.canonical_path.startsWith('operator/metaphysics/') || !entry.text) continue;
-    if (entry.meta.name.includes('SensoryManifestations')) continue;
-
-    const discipline = entry.meta.name.replace(/^4\.00\./, '').trim();
-    const ast = parseMarkdownAst(entry.text);
-
-    for (const sec of ast.sections) {
-      if (sec.level < 2 || sec.level > 3) continue;
-      const m = sec.heading.match(/^\d+\.\s+(.+)$/);
-      if (!m) continue;
-      const name = m[1].trim();
-      const focusParent = sec.headingPath.find((h) => /^[IVX]+\.\s+/.test(h)) || discipline;
-      const key = `${discipline.toLowerCase()}::${name.toLowerCase()}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-
-      const blockText = sec.blocks.map((b) => stripInlineMarkdown(b.text)).join('\n');
-      const fields = extractBulletFields(sec.blocks.map((b) => b.text).join('\n'));
-      const crMatch = blockText.match(/\bCR\s*(\d+)/i);
-      const essMatch = blockText.match(/(\d+)\s*Essence\b/i);
-
-      invocations.push(
-        attachDualKeyAliases(
-          {
-            id: slugifyId('inv', `${discipline}_${name}`),
-            name,
-            discipline,
-            focus: focusParent.replace(/^[IVX]+\.\s+/, '').replace(/\s*Invocations$/i, '').trim(),
-            cr: crMatch ? Number(crMatch[1]) : 15,
-            essence_cost: essMatch ? Number(essMatch[1]) : 1,
-            karma_cost: 0,
-            overchannel_burn_per_essence: 2,
-            range: findMatchingValue(fields, /^range$/i),
-            duration: findMatchingValue(fields, /^duration$/i),
-            saving_throw: findMatchingValue(fields, /saving throw|defense|save/i),
-            description: blockText.slice(0, 900),
-            queue_id: entry.meta.queue_id,
-            source_gdoc_id: entry.meta.gdoc_id,
-            canonical_path: entry.meta.canonical_path,
-            visibility: 'public',
-          },
-          'invocations'
-        )
-      );
-    }
-  }
-
-  return invocations;
+  return extractAllCanonicalInvocationsFromDocs(docEntries, DEFAULT_INVOCATIONS);
 }
 
 function extractPhilosophy(docEntries) {
   const entry = docEntries.find((d) => d.meta.canonical_path === 'architect/metaphysics/04.TheResonance');
   if (!entry || !entry.text) return [];
-  const ast = parseMarkdownAst(entry.text);
-  const matrixSec = ast.sections.find((s) => /2\.2\.1\./.test(s.heading));
-  const tbl = matrixSec?.blocks.find((b) => b.type === 'table')?.table;
-  if (!tbl) return [];
-
-  return tbl.rows
-    .map(({ record }) => {
-      const nameKey = tbl.headers.find((h) => /doctrine|theology/i.test(h));
-      const facKey = tbl.headers.find((h) => /faction|adherents/i.test(h));
-      const tenKey = tbl.headers.find((h) => /tenet/i.test(h));
-      const oriKey = tbl.headers.find((h) => /orientation|governance/i.test(h));
-      const name = stripInlineMarkdown(record[nameKey] || '');
-      if (!name) return null;
-
-      return attachDualKeyAliases(
-        {
-          id: slugifyId('philosophy', name),
-          name,
-          adherents: record[facKey] || '',
-          core_tenet: record[tenKey] || '',
-          resonance_orientation: record[oriKey] || '',
-          queue_id: entry.meta.queue_id,
-          source_gdoc_id: entry.meta.gdoc_id,
-          canonical_path: entry.meta.canonical_path,
-          visibility: 'public',
-        },
-        'philosophy'
-      );
-    })
-    .filter(Boolean);
+  return extractAllCanonicalPhilosophiesFromDoc(entry);
 }
 
 function extractWorlds(docEntries) {
   const entry = docEntries.find((d) => d.meta.canonical_path === 'architect/planetary/04.00.StarAtlasAndGazetteer');
   if (!entry || !entry.text) return [];
-  const ast = parseMarkdownAst(entry.text);
-  const gazSec = ast.sections.find((s) => /II\.\s*MASTER 43-WORLD TWP GAZETTEER/i.test(s.heading));
-  const tbl = gazSec?.blocks.find((b) => b.type === 'table')?.table;
-  if (!tbl) return [];
-
-  return tbl.rows
-    .map(({ record }) => {
-      const name = stripInlineMarkdown(record['World / Megastructure'] || '');
-      if (!name) return null;
-      const twp = stripInlineMarkdown(record['9-Digit TWP String'] || '');
-      const twpParts = twp.split(':').map((p) => p.trim());
-      const tlVal = twpParts[7] !== undefined ? Number(twpParts[7]) : null;
-      const mlVal = twpParts[8] !== undefined ? Number(twpParts[8]) : null;
-      const lawVal = twpParts[6] !== undefined ? Number(twpParts[6]) : null;
-      const tradeTags = splitListValues(record['Derived Trade Codes'] || '');
-      const capStr = record['Native Market Cap (LAW-56)'] || '';
-      const capCr = parseIntegerFromText(capStr) ?? (tlVal !== null && !Number.isNaN(tlVal) ? tlVal * 5 + 10 : null);
-
-      return attachDualKeyAliases(
-        {
-          id: slugifyId('world', name),
-          name,
-          controlling_polity: record['Controlling Polity / Sector'] || '',
-          twp,
-          tech_level: tlVal,
-          meta_level: mlVal,
-          law_level: lawVal,
-          gravity_biome: record['Gravity & Primary Biome / Chassis'] || '',
-          trade_tags: tradeTags,
-          market_cap_cr: capCr,
-          market_cap_label: capStr,
-          queue_id: entry.meta.queue_id,
-          source_gdoc_id: entry.meta.gdoc_id,
-          canonical_path: entry.meta.canonical_path,
-          visibility: 'public',
-        },
-        'world'
-      );
-    })
-    .filter(Boolean);
+  return extractAllCanonicalWorldsFromDoc(entry);
 }
 
 function extractMechanicsLaws(docEntries) {
   const entry = docEntries.find((d) => d.meta.canonical_path === '00.02 BASTION CORE FORMULAS & ERRATA ENGINE');
   if (!entry || !entry.text) return [];
-  const ast = parseMarkdownAst(entry.text);
-  const rules = [];
-  const seen = new Set();
-
-  for (const sec of ast.sections) {
-    for (const blk of sec.blocks) {
-      if (blk.type !== 'table' || !blk.table) continue;
-      const tbl = blk.table;
-      if (tbl.headers.some((h) => /^Rule #$/i.test(h))) {
-        for (const { record } of tbl.rows) {
-          const num = record['Rule #'] || '';
-          const domain = record['Domain'] || '';
-          if (!domain) continue;
-          const id = slugifyId('mech_rule', `${num}_${domain}`);
-          if (seen.has(id)) continue;
-          seen.add(id);
-          rules.push(
-            attachDualKeyAliases(
-              {
-                id,
-                rule_number: parseIntegerFromText(num),
-                name: domain,
-                formula: record['Canonical Formula / Rule'] || '',
-                prohibited: record['Prohibited Legacy Terms'] || '',
-                queue_id: entry.meta.queue_id,
-                source_gdoc_id: entry.meta.gdoc_id,
-                canonical_path: entry.meta.canonical_path,
-                visibility: 'public',
-              },
-              'mechanics'
-            )
-          );
-        }
-      } else if (tbl.headers.some((h) => /^Formula$/i.test(h) || /^Domain$/i.test(h))) {
-        const nameKey = tbl.headers.find((h) => /domain|formula/i.test(h));
-        for (const { record } of tbl.rows) {
-          const name = record['Domain'] || record[nameKey] || '';
-          if (!name) continue;
-          const id = slugifyId('mech_formula', name);
-          if (seen.has(id)) continue;
-          seen.add(id);
-          rules.push(
-            attachDualKeyAliases(
-              {
-                id,
-                name,
-                formula: record['Deterministic Formula / Equation'] || record['Canonical Formula / Rule'] || '',
-                summary: record['Mathematical Governance'] || '',
-                queue_id: entry.meta.queue_id,
-                source_gdoc_id: entry.meta.gdoc_id,
-                canonical_path: entry.meta.canonical_path,
-                visibility: 'public',
-              },
-              'mechanics'
-            )
-          );
-        }
-      }
-    }
-  }
-  return rules;
+  return extractAllCanonicalMechanicsFromDoc(entry);
 }
 
 function extractSimpleTableDataset(entry, headingRe, datasetKey, idPrefix, nameColRe, visibility = 'public') {
@@ -1248,13 +923,8 @@ export function extractPlaneBEntities(docEntries = []) {
   const mechanics = extractMechanicsLaws(docEntries);
 
   const byPath = new Map(docEntries.map((d) => [d.meta.canonical_path, d]));
-  const speciesSize = extractSimpleTableDataset(
-    byPath.get('operator/1.10 SCALING'),
-    /size.*table|14-tier|universal size/i,
-    'species_size',
-    'size',
-    /size|category|tier/i
-  );
+  const speciesSize = extractAllCanonicalSpeciesSizesFromDocs(docEntries, DEFAULT_SPECIES_SIZES);
+  const { trait, traits } = buildCanonicalTraitDatasets(docEntries, ALL_SPECIES_TRAITS, ALL_PILLAR_TRAITS);
   const companions = extractSimpleTableDataset(
     byPath.get('architect/companions/99.Companion.FormPackages'),
     /form packages|summary/i,
@@ -1277,6 +947,8 @@ export function extractPlaneBEntities(docEntries = []) {
     philosophy,
     world,
     mechanics,
+    ...(trait.length ? { trait } : {}),
+    ...(traits.length ? { traits } : {}),
     ...(speciesSize.length ? { species_size: speciesSize } : {}),
     ...(companions.length ? { companions } : {}),
   };

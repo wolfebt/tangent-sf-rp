@@ -7,7 +7,9 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: +2 dodge bonus to Defense when in a specific terrain type.
+description: >-
+  Select one natural terrain category; gains a +2 Dodge bonus to active Defense
+  while fighting within that favored terrain.
 modifiers:
   - target: defense-mod
     type: combat
@@ -15,16 +17,18 @@ modifiers:
     mode: situational
     condition: In Bonded Terrain
     description: +2 Dodge bonus to Defense when in a specific terrain type
+ssot_name: Bonded Terrain
+classification: Defensive
 ---
 # Bonded Terrain
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Instinctive spatial awareness and defensive footing within a native environment.
+Select one natural terrain category; gains a +2 Dodge bonus to active Defense while fighting within that favored terrain.
 
 ## Mechanics & Benefit
-+2 dodge bonus to Defense when in a specific chosen terrain type
+Select one natural terrain category; gains a +2 Dodge bonus to active Defense while fighting within that favored terrain.

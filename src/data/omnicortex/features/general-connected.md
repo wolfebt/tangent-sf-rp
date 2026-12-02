@@ -1,31 +1,59 @@
 ---
 id: general-connected
+v6_id: feat_connected
 name: Connected
 category: features
 feature_category: General
+cp: 3
+bp: 3
 cost_bp: 3
+cost_cp: 3
+recommended_cp: 2
 is_ranked: true
+staged: true
 max_rank: 4
 is_multiple: false
+multi: false
+repeatable: true
+acquisition_type: Staged
+feature_mode: Staged
 prerequisites: Charisma 1
 description: >-
-  The character has friends in low (or high) places. They can call in favors for
-  equipment, information, or safe houses.
+  The character cultivates friends in low—or very high—places and can call in
+  favors for restricted equipment, quiet transport, intelligence, or safehouses.
+benefit: |-
+  You maintain an active favor network scaled by rank (Ranked, Ranks 1–4):
+   Rank 1: Street / Soldier Level (Local gangs, dockworkers, enlisted grunts, and independent couriers).
+   Rank 2: Management / Lieutenant Level (Shop proprietors, precinct sergeants, harbor masters, and squad leaders).
+   Rank 3: Officer / Executive Level (Municipal commissioners, corporate vice presidents, and starship captains).
+   Rank 4: Boss / Director Level (Planetary governors, sector admirals, and syndicate directors).
+effect: >-
+  Call on favors from network contacts (Rank 1 Street/Soldier to Rank 4
+  Boss/Director)
 costs:
   cp: 3
   bp: 3
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 0
+  focus: 0
+  ap: 0
 modifiers: []
 keywords: 'connected, general, special-feature, friends, places, favors'
 negative_keywords: 'incompetent, untrained, vulnerable'
-cost_cp: 3
 mechanic: >-
-  You have a network of contacts.  
-    * *Rank 1:* Street/Soldier level (Gangs, Grunts).  
-    * *Rank 2:* Management/Lieutenant level (Shop owners, Squad leaders).  
-    * *Rank 3:* Officer/Executive level (City officials, Corp VPs).  
-    * *Rank 4:* Boss/Director level (Planetary Governors, Crime Lords).  
-  * **Mechanics:** Make a Charisma check to call in a favor. Difficulty depends
-  on the size of the request.
+  You maintain an active favor network scaled by rank (**Ranked**, Ranks 1–4):
+    * *Rank 1:* **Street / Soldier Level** (Local gangs, dockworkers, enlisted grunts, and independent couriers).
+    * *Rank 2:* **Management / Lieutenant Level** (Shop proprietors, precinct sergeants, harbor masters, and squad leaders).
+    * *Rank 3:* **Officer / Executive Level** (Municipal commissioners, corporate vice presidents, and starship captains).
+    * *Rank 4:* **Boss / Director Level** (Planetary governors, sector admirals, and syndicate directors).
+
+  Roll a Charisma check (2d10 + CHA + Connected Rank, or *Diplomacy* +
+  *Connected* synergy as adjudicated) to call in a favor; target CR scales with
+  the credit value, danger, and urgency of the request.
+source_doc: operator/features/1.08.GeneralFeatures
+schema_version: v6.309
 ---
 # Connected
 
@@ -34,12 +62,13 @@ mechanic: >-
 **Prerequisite**: Charisma 1
 
 ## Description
-The character has friends in low (or high) places. They can call in favors for equipment, information, or safe houses.
+The character cultivates friends in low—or very high—places and can call in favors for restricted equipment, quiet transport, intelligence, or safehouses.
 
 ## Mechanics & Benefit
-You have a network of contacts.  
-  * *Rank 1:* Street/Soldier level (Gangs, Grunts).  
-  * *Rank 2:* Management/Lieutenant level (Shop owners, Squad leaders).  
-  * *Rank 3:* Officer/Executive level (City officials, Corp VPs).  
-  * *Rank 4:* Boss/Director level (Planetary Governors, Crime Lords).  
-* **Mechanics:** Make a Charisma check to call in a favor. Difficulty depends on the size of the request.
+You maintain an active favor network scaled by rank (**Ranked**, Ranks 1–4):
+  * *Rank 1:* **Street / Soldier Level** (Local gangs, dockworkers, enlisted grunts, and independent couriers).
+  * *Rank 2:* **Management / Lieutenant Level** (Shop proprietors, precinct sergeants, harbor masters, and squad leaders).
+  * *Rank 3:* **Officer / Executive Level** (Municipal commissioners, corporate vice presidents, and starship captains).
+  * *Rank 4:* **Boss / Director Level** (Planetary governors, sector admirals, and syndicate directors).
+
+Roll a Charisma check (2d10 + CHA + Connected Rank, or *Diplomacy* + *Connected* synergy as adjudicated) to call in a favor; target CR scales with the credit value, danger, and urgency of the request.

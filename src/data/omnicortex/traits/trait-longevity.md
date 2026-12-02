@@ -7,18 +7,22 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: Effectively doubles age categories.
+description: >-
+  Slowed cellular telomere attrition doubles all biological age category
+  thresholds and maximum natural lifespan.
 modifiers: []
+ssot_name: Longevity
+classification: Physical
 ---
 # Longevity
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Slowed telomere attrition that doubles the natural lifespan across all maturity stages.
+Slowed cellular telomere attrition doubles all biological age category thresholds and maximum natural lifespan.
 
 ## Mechanics & Benefit
-Effectively doubles all age categories
+Slowed cellular telomere attrition doubles all biological age category thresholds and maximum natural lifespan.

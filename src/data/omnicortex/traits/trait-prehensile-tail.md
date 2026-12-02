@@ -7,7 +7,10 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: +2 to Climbing and Balance checks and usable as an off-hand. Special Pants.
+description: >-
+  Muscular grasping tail grants +2 to Athletics (Climbing) and Acrobatics
+  (Balance) checks and functions as an off-hand manipulator for holding light
+  items or pressing controls (requires tailored legwear per LAW-32).
 modifiers:
   - target: Climbing
     type: skill
@@ -19,16 +22,18 @@ modifiers:
     value: 2
     mode: inherent
     description: +2 to Balance
+ssot_name: Prehensile Tail
+classification: Physical
 ---
 # Prehensile Tail
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Dexterous grasping tail capable of holding tools and anchoring balance.
+Muscular grasping tail grants +2 to Athletics (Climbing) and Acrobatics (Balance) checks and functions as an off-hand manipulator for holding light items or pressing controls (requires tailored legwear per LAW-32).
 
 ## Mechanics & Benefit
-+2 to Climbing and Balance checks; usable as an off-hand (requires special pants)
+Muscular grasping tail grants +2 to Athletics (Climbing) and Acrobatics (Balance) checks and functions as an off-hand manipulator for holding light items or pressing controls (requires tailored legwear per LAW-32).

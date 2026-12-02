@@ -7,18 +7,22 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: Charge deals twice the number of damage dice plus 1-1/2 times Str bonus.
+description: >-
+  Lowered horns, tusks, or armored crest inflict 2x base weapon or natural
+  damage dice plus 1.5 x Strength bonus when completing a Charge attack.
 modifiers: []
+ssot_name: Powerful Charge
+classification: Combat
 ---
 # Powerful Charge
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Devastating kinetic impact when hurtling full-speed into an opponent.
+Lowered horns, tusks, or armored crest inflict 2x base weapon or natural damage dice plus 1.5 x Strength bonus when completing a Charge attack.
 
 ## Mechanics & Benefit
-Charge attacks deal double weapon/natural damage dice plus 1.5x Strength bonus
+Lowered horns, tusks, or armored crest inflict 2x base weapon or natural damage dice plus 1.5 x Strength bonus when completing a Charge attack.

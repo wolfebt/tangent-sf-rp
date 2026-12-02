@@ -7,18 +7,22 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Choose from Low-Light Vision line (Dark, Ether, Thermal). Multiple.'
+description: >-
+  Select one sensory mode from the Low-Light Vision progression (Darksight,
+  Ethersight, or Thermal Sight). Multiple (may be taken once per sensory mode).
 modifiers: []
+ssot_name: Dragon Eyes
+classification: Sensory
 ---
 # Dragon Eyes
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Draconic ocular evolution piercing darkness, thermal gradients, or ethereal auras.
+Select one sensory mode from the Low-Light Vision progression (Darksight, Ethersight, or Thermal Sight). Multiple (may be taken once per sensory mode).
 
 ## Mechanics & Benefit
-Choose one vision mode from the Low-Light Vision line (Dark, Ether, or Thermal); may take multiple times
+Select one sensory mode from the Low-Light Vision progression (Darksight, Ethersight, or Thermal Sight). Multiple (may be taken once per sensory mode).

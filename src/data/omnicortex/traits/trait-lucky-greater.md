@@ -7,7 +7,9 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: +2 racial bonus on all saving throws.
+description: >-
+  Deep probability-wave synchronicity grants a +2 species bonus on all six
+  Saving Throws.
 modifiers:
   - target: Fortitude
     type: save
@@ -24,16 +26,18 @@ modifiers:
     value: 2
     mode: inherent
     description: +2 on all saving throws
+ssot_name: 'Lucky, Greater'
+classification: Meta
 ---
 # Lucky, Greater
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Profound synchronistic fortune that turns lethal hazards into narrow escapes.
+Deep probability-wave synchronicity grants a +2 species bonus on all six Saving Throws.
 
 ## Mechanics & Benefit
-+2 racial bonus on all saving throws
+Deep probability-wave synchronicity grants a +2 species bonus on all six Saving Throws.

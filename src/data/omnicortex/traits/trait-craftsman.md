@@ -7,23 +7,27 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: +2 to Specific Vocation.
+description: >-
+  Ancestral guild or biological crafting instinct grants a +2 species bonus to
+  one chosen Vocation skill ([1.07 SKILLS]).
 modifiers:
   - target: Specific Vocation
     type: skill
     value: 2
     mode: inherent
     description: +2 to Specific Vocation
+ssot_name: Craftsman
+classification: Trained
 ---
 # Craftsman
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Innate manual dexterity and cultural tradition in a specialized trade or craft.
+Ancestral guild or biological crafting instinct grants a +2 species bonus to one chosen Vocation skill ([1.07 SKILLS]).
 
 ## Mechanics & Benefit
-+2 bonus to a specific Vocation skill
+Ancestral guild or biological crafting instinct grants a +2 species bonus to one chosen Vocation skill ([1.07 SKILLS]).

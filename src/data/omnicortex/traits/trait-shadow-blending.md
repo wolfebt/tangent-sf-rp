@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: Attacks made against members in dim light have 30% miss chance.
+description: >-
+  Refractive umbral outline causes attacks targeting the creature while in dim
+  light to suffer a 30 percent Miss Chance (unless the attacker possesses
+  Darksight, Thermal Sight, or Blindsight).
 modifiers: []
+ssot_name: Shadow Blending
+classification: Meta
 ---
 # Shadow Blending
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Dermal light-scattering or umbral resonance that obscures the character’s silhouette in low light.
+Refractive umbral outline causes attacks targeting the creature while in dim light to suffer a 30 percent Miss Chance (unless the attacker possesses Darksight, Thermal Sight, or Blindsight).
 
 ## Mechanics & Benefit
-Attacks against you in dim light suffer a 30% miss chance
+Refractive umbral outline causes attacks targeting the creature while in dim light to suffer a 30 percent Miss Chance (unless the attacker possesses Darksight, Thermal Sight, or Blindsight).

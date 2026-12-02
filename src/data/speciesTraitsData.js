@@ -19,15 +19,15 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Physiological adaptation to a specific harsh planetary or environmental biome.",
-    "description": "Physiological adaptation to a specific harsh planetary or environmental biome.",
+    "desc": "Suffers zero environmental penalties or ambient climate damage from one chosen planetary biome or atmosphere band (such as Arctic Tundra, Scorching Desert, Crushing Deep-Sea Pressure, or Thin High-Altitude Air). Multiple (may be taken once per biome).",
+    "description": "Suffers zero environmental penalties or ambient climate damage from one chosen planetary biome or atmosphere band (such as Arctic Tundra, Scorching Desert, Crushing Deep-Sea Pressure, or Thin High-Altitude Air). Multiple (may be taken once per biome).",
     "mechanics": "No penalties or damage from one chosen environment type (may be taken multiple times)",
     "mechanic": "No penalties or damage from one chosen environment type (may be taken multiple times)",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Adapted\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nPhysiological adaptation to a specific harsh planetary or environmental biome.\n\n## Mechanics & Benefit\nNo penalties or damage from one chosen environment type (may be taken multiple times)",
+    "body": "# Adapted\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nSuffers zero environmental penalties or ambient climate damage from one chosen planetary biome or atmosphere band (such as Arctic Tundra, Scorching Desert, Crushing Deep-Sea Pressure, or Thin High-Altitude Air). Multiple (may be taken once per biome).\n\n## Mechanics & Benefit\nSuffers zero environmental penalties or ambient climate damage from one chosen planetary biome or atmosphere band (such as Arctic Tundra, Scorching Desert, Crushing Deep-Sea Pressure, or Thin High-Altitude Air). Multiple (may be taken once per biome).",
     "notes": "[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Rule] Basic Species Trait (1 CP)."
@@ -48,8 +48,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Minor cellular or dermal mutability allowing superficial cosmetic changes within your base category.",
-    "description": "Minor cellular or dermal mutability allowing superficial cosmetic changes within your base category.",
+    "desc": "Minor dermal and facial cosmetic shapechange within the creature's base Size and chassis category, granting a +5 species bonus on Disguise checks.",
+    "description": "Minor dermal and facial cosmetic shapechange within the creature's base Size and chassis category, granting a +5 species bonus on Disguise checks.",
     "mechanics": "Change appearance within base category (+5 to Disguise checks)",
     "mechanic": "Change appearance within base category (+5 to Disguise checks)",
     "rules": "Basic Species Trait (1 CP).",
@@ -64,7 +64,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Alter Form (Basic)\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nMinor cellular or dermal mutability allowing superficial cosmetic changes within your base category.\n\n## Mechanics & Benefit\nChange appearance within base category (+5 to Disguise checks)",
+    "body": "# Alter Form (Basic)\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nMinor dermal and facial cosmetic shapechange within the creature's base Size and chassis category, granting a +5 species bonus on Disguise checks.\n\n## Mechanics & Benefit\nMinor dermal and facial cosmetic shapechange within the creature's base Size and chassis category, granting a +5 species bonus on Disguise checks.",
     "notes": "[Modifier] +5 to Disguise\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +5 to Disguise",
@@ -86,8 +86,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Dual respiratory organs and aquatic physiology suited to both terrestrial and submerged habitats.",
-    "description": "Dual respiratory organs and aquatic physiology suited to both terrestrial and submerged habitats.",
+    "desc": "Possesses dual gill/lung or cutaneous respiration to breathe air and water equally well indefinitely, and gains +10 ft / +3 m to Swim Speed.",
+    "description": "Possesses dual gill/lung or cutaneous respiration to breathe air and water equally well indefinitely, and gains +10 ft / +3 m to Swim Speed.",
     "mechanics": "Breathe air and water equally well, +10 ft to Swim Speed",
     "mechanic": "Breathe air and water equally well, +10 ft to Swim Speed",
     "rules": "Basic Species Trait (1 CP).",
@@ -109,7 +109,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Amphibious\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nDual respiratory organs and aquatic physiology suited to both terrestrial and submerged habitats.\n\n## Mechanics & Benefit\nBreathe air and water equally well, +10 ft to Swim Speed",
+    "body": "# Amphibious\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nPossesses dual gill/lung or cutaneous respiration to breathe air and water equally well indefinitely, and gains +10 ft / +3 m to Swim Speed.\n\n## Mechanics & Benefit\nPossesses dual gill/lung or cutaneous respiration to breathe air and water equally well indefinitely, and gains +10 ft / +3 m to Swim Speed.",
     "notes": "[Modifier] +10 Swim Speed\n[Modifier] +10 to Swim Speed\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +10 Swim Speed",
@@ -123,8 +123,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Defensive",
+    "type": "Defensive",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -132,8 +132,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Instinctive spatial awareness and defensive footing within a native environment.",
-    "description": "Instinctive spatial awareness and defensive footing within a native environment.",
+    "desc": "Select one natural terrain category; gains a +2 Dodge bonus to active Defense while fighting within that favored terrain.",
+    "description": "Select one natural terrain category; gains a +2 Dodge bonus to active Defense while fighting within that favored terrain.",
     "mechanics": "+2 dodge bonus to Defense when in a specific chosen terrain type",
     "mechanic": "+2 dodge bonus to Defense when in a specific chosen terrain type",
     "rules": "Basic Species Trait (1 CP).",
@@ -149,7 +149,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Bonded Terrain\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nInstinctive spatial awareness and defensive footing within a native environment.\n\n## Mechanics & Benefit\n+2 dodge bonus to Defense when in a specific chosen terrain type",
+    "body": "# Bonded Terrain\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nSelect one natural terrain category; gains a +2 Dodge bonus to active Defense while fighting within that favored terrain.\n\n## Mechanics & Benefit\nSelect one natural terrain category; gains a +2 Dodge bonus to active Defense while fighting within that favored terrain.",
     "notes": "[Modifier] +2 Dodge bonus to Defense when in a specific terrain type\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +2 Dodge bonus to Defense when in a specific terrain type",
@@ -162,8 +162,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Trained",
+    "type": "Trained",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -171,15 +171,15 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Natural evolutionary versatility that grants an additional specialized capability.",
-    "description": "Natural evolutionary versatility that grants an additional specialized capability.",
+    "desc": "Lineage versatility grants 1 adaptable species-tier trait or prerequisite-free heritage capability slot selected during character creation (full 3 CP / 2 CP Chapter 1.08 Features embedded in a fixed Species Package pay Straight-CP pricing per LAW-04 & LAW-05).",
+    "description": "Lineage versatility grants 1 adaptable species-tier trait or prerequisite-free heritage capability slot selected during character creation (full 3 CP / 2 CP Chapter 1.08 Features embedded in a fixed Species Package pay Straight-CP pricing per LAW-04 & LAW-05).",
     "mechanics": "Select one extra Feature of choice",
     "mechanic": "Select one extra Feature of choice",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Bonus Feature\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nNatural evolutionary versatility that grants an additional specialized capability.\n\n## Mechanics & Benefit\nSelect one extra Feature of choice",
+    "body": "# Bonus Feature\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nLineage versatility grants 1 adaptable species-tier trait or prerequisite-free heritage capability slot selected during character creation (full 3 CP / 2 CP Chapter 1.08 Features embedded in a fixed Species Package pay Straight-CP pricing per LAW-04 & LAW-05).\n\n## Mechanics & Benefit\nLineage versatility grants 1 adaptable species-tier trait or prerequisite-free heritage capability slot selected during character creation (full 3 CP / 2 CP Chapter 1.08 Features embedded in a fixed Species Package pay Straight-CP pricing per LAW-04 & LAW-05).",
     "notes": "[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Rule] Basic Species Trait (1 CP)."
@@ -200,10 +200,10 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Natural coloration or dermal patterning that blends into a native biome.",
-    "description": "Natural coloration or dermal patterning that blends into a native biome.",
-    "mechanics": "+4 bonus on Stealth checks within one chosen favored terrain type",
-    "mechanic": "+4 bonus on Stealth checks within one chosen favored terrain type",
+    "desc": "Select one favored natural terrain type; chromatophores, fur patterns, or bark-like dermis grant a +4 species bonus on Stealth checks within that terrain.",
+    "description": "Select one favored natural terrain type; chromatophores, fur patterns, or bark-like dermis grant a +4 species bonus on Stealth checks within that terrain.",
+    "mechanics": "- **Stealth Competence**: Grants a **+4 bonus** on all Stealth checks when remaining stationary or moving at half speed through dim light, shadows, subterranean environments, or favored hunting terrain.\n- **Concealed Stalking**: Reduces the penalty for making Stealth checks while maneuvering around obstacles by 50%.",
+    "mechanic": "- **Stealth Competence**: Grants a **+4 bonus** on all Stealth checks when remaining stationary or moving at half speed through dim light, shadows, subterranean environments, or favored hunting terrain.\n- **Concealed Stalking**: Reduces the penalty for making Stealth checks while maneuvering around obstacles by 50%.",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [
@@ -216,7 +216,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Camouflage\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nNatural coloration or dermal patterning that blends into a native biome.\n\n## Mechanics & Benefit\n+4 bonus on Stealth checks within one chosen favored terrain type",
+    "body": "# Camouflage\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nSelect one favored natural terrain type; chromatophores, fur patterns, or bark-like dermis grant a +4 species bonus on Stealth checks within that terrain.\n\n## Mechanics & Benefit\nSelect one favored natural terrain type; chromatophores, fur patterns, or bark-like dermis grant a +4 species bonus on Stealth checks within that terrain.",
     "notes": "[Modifier] +4 to Stealth\n[Rule] Basic Species Trait (1 CP).\n[Prerequisite] Stealth 1",
     "notesList": [
       "[Modifier] +4 to Stealth",
@@ -230,8 +230,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Defensive",
+    "type": "Defensive",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -239,8 +239,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Uncanny feline agility and instinct for twisting away from sudden danger.",
-    "description": "Uncanny feline agility and instinct for twisting away from sudden danger.",
+    "desc": "Reflexive righting instinct: once per Full Rest, roll any Reflex Save (2d10 + 2 + [2 x AGI]) at Advantage (3d10, keep highest 2).",
+    "description": "Reflexive righting instinct: once per Full Rest, roll any Reflex Save (2d10 + 2 + [2 x AGI]) at Advantage (3d10, keep highest 2).",
     "mechanics": "Once per Long Rest, make a Reflex Check at Advantage",
     "mechanic": "Once per Long Rest, make a Reflex Check at Advantage",
     "rules": "Basic Species Trait (1 CP).",
@@ -255,7 +255,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Cat's Luck\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nUncanny feline agility and instinct for twisting away from sudden danger.\n\n## Mechanics & Benefit\nOnce per Long Rest, make a Reflex Check at Advantage",
+    "body": "# Cat's Luck\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nReflexive righting instinct: once per Full Rest, roll any Reflex Save (2d10 + 2 + [2 x AGI]) at Advantage (3d10, keep highest 2).\n\n## Mechanics & Benefit\nReflexive righting instinct: once per Full Rest, roll any Reflex Save (2d10 + 2 + [2 x AGI]) at Advantage (3d10, keep highest 2).",
     "notes": "[Modifier] Advantage on Reflex Checks\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] Advantage on Reflex Checks",
@@ -268,8 +268,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Trained",
+    "type": "Trained",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -277,8 +277,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Subterranean evolutionary heritage attuned to caverns, tunnels, and deep-crust environments.",
-    "description": "Subterranean evolutionary heritage attuned to caverns, tunnels, and deep-crust environments.",
+    "desc": "Subterranean orientation grants a +4 species bonus on Knowledge (Survival) checks made underground or inside cavern networks.",
+    "description": "Subterranean orientation grants a +4 species bonus on Knowledge (Survival) checks made underground or inside cavern networks.",
     "mechanics": "+4 bonus on Survival checks made underground",
     "mechanic": "+4 bonus on Survival checks made underground",
     "rules": "Basic Species Trait (1 CP).",
@@ -293,7 +293,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Cave Dweller\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nSubterranean evolutionary heritage attuned to caverns, tunnels, and deep-crust environments.\n\n## Mechanics & Benefit\n+4 bonus on Survival checks made underground",
+    "body": "# Cave Dweller\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nSubterranean orientation grants a +4 species bonus on Knowledge (Survival) checks made underground or inside cavern networks.\n\n## Mechanics & Benefit\nSubterranean orientation grants a +4 species bonus on Knowledge (Survival) checks made underground or inside cavern networks.",
     "notes": "[Modifier] +4 to Survival\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +4 to Survival",
@@ -306,8 +306,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Trained",
+    "type": "Trained",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -315,15 +315,15 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Innate manual dexterity and cultural tradition in a specialized trade or craft.",
-    "description": "Innate manual dexterity and cultural tradition in a specialized trade or craft.",
+    "desc": "Ancestral guild or biological crafting instinct grants a +2 species bonus to one chosen Vocation skill ([1.07 SKILLS]).",
+    "description": "Ancestral guild or biological crafting instinct grants a +2 species bonus to one chosen Vocation skill ([1.07 SKILLS]).",
     "mechanics": "+2 bonus to a specific Vocation skill",
     "mechanic": "+2 bonus to a specific Vocation skill",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Craftsman\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nInnate manual dexterity and cultural tradition in a specialized trade or craft.\n\n## Mechanics & Benefit\n+2 bonus to a specific Vocation skill",
+    "body": "# Craftsman\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nAncestral guild or biological crafting instinct grants a +2 species bonus to one chosen Vocation skill ([1.07 SKILLS]).\n\n## Mechanics & Benefit\nAncestral guild or biological crafting instinct grants a +2 species bonus to one chosen Vocation skill ([1.07 SKILLS]).",
     "modifier_options": {
       "enabled": true,
       "mode": "group_pool",
@@ -346,8 +346,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Movement",
+    "type": "Movement",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -355,8 +355,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Elevated toe-walking or hooved lower limb anatomy built for rapid sprinting and balance.",
-    "description": "Elevated toe-walking or hooved lower limb anatomy built for rapid sprinting and balance.",
+    "desc": "Spring-loaded digitigrade paws or cloven/hooved ungulate legs grant +10 ft / +3 m Base Ground Movement Speed and +4 Knockback / Maneuver Stability (requires tailored legwear and specialized boots; +0 Cr in native supply, +1 CR foreign refit per LAW-32).",
+    "description": "Spring-loaded digitigrade paws or cloven/hooved ungulate legs grant +10 ft / +3 m Base Ground Movement Speed and +4 Knockback / Maneuver Stability (requires tailored legwear and specialized boots; +0 Cr in native supply, +1 CR foreign refit per LAW-32).",
     "mechanics": "+10 ft Movement Speed and +4 Stability; requires specialized pants and boots",
     "mechanic": "+10 ft Movement Speed and +4 Stability; requires specialized pants and boots",
     "rules": "Basic Species Trait (1 CP).",
@@ -378,7 +378,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Digitigrade / Ungulated\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nElevated toe-walking or hooved lower limb anatomy built for rapid sprinting and balance.\n\n## Mechanics & Benefit\n+10 ft Movement Speed and +4 Stability; requires specialized pants and boots",
+    "body": "# Digitigrade / Ungulated\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nSpring-loaded digitigrade paws or cloven/hooved ungulate legs grant +10 ft / +3 m Base Ground Movement Speed and +4 Knockback / Maneuver Stability (requires tailored legwear and specialized boots; +0 Cr in native supply, +1 CR foreign refit per LAW-32).\n\n## Mechanics & Benefit\nSpring-loaded digitigrade paws or cloven/hooved ungulate legs grant +10 ft / +3 m Base Ground Movement Speed and +4 Knockback / Maneuver Stability (requires tailored legwear and specialized boots; +0 Cr in native supply, +1 CR foreign refit per LAW-32).",
     "notes": "[Modifier] +10 Movement\n[Modifier] +4 Stability\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +10 Movement",
@@ -401,15 +401,15 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Dormant draconic bloodline and genetic markers inherited from ancient dragon lineages.",
-    "description": "Dormant draconic bloodline and genetic markers inherited from ancient dragon lineages.",
+    "desc": "Dormant or active draconic bloodline marker; unlocks eligibility to purchase Dragonkin traits and features (see 04.03.01.DragonsCodex).",
+    "description": "Dormant or active draconic bloodline marker; unlocks eligibility to purchase Dragonkin traits and features (see 04.03.01.DragonsCodex).",
     "mechanics": "Grants access to purchase Dragon lineage traits",
     "mechanic": "Grants access to purchase Dragon lineage traits",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Draconic\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nDormant draconic bloodline and genetic markers inherited from ancient dragon lineages.\n\n## Mechanics & Benefit\nGrants access to purchase Dragon lineage traits",
+    "body": "# Draconic\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nDormant or active draconic bloodline marker; unlocks eligibility to purchase Dragonkin traits and features (see 04.03.01.DragonsCodex).\n\n## Mechanics & Benefit\nDormant or active draconic bloodline marker; unlocks eligibility to purchase Dragonkin traits and features (see 04.03.01.DragonsCodex).",
     "notes": "[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Rule] Basic Species Trait (1 CP)."
@@ -421,8 +421,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Social",
+    "type": "Social",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -430,8 +430,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Refined diplomatic poise and persuasive training for cross-cultural negotiation.",
-    "description": "Refined diplomatic poise and persuasive training for cross-cultural negotiation.",
+    "desc": "Diplomatic poise: once per day, roll either a Bluff or Diplomacy check at Advantage.",
+    "description": "Diplomatic poise: once per day, roll either a Bluff or Diplomacy check at Advantage.",
     "mechanics": "Once per day, make a Bluff or Diplomacy check at Advantage",
     "mechanic": "Once per day, make a Bluff or Diplomacy check at Advantage",
     "rules": "Basic Species Trait (1 CP).",
@@ -455,7 +455,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Emissary\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nRefined diplomatic poise and persuasive training for cross-cultural negotiation.\n\n## Mechanics & Benefit\nOnce per day, make a Bluff or Diplomacy check at Advantage",
+    "body": "# Emissary\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nDiplomatic poise: once per day, roll either a Bluff or Diplomacy check at Advantage.\n\n## Mechanics & Benefit\nDiplomatic poise: once per day, roll either a Bluff or Diplomacy check at Advantage.",
     "notes": "[Modifier] Advantage on Bluff or Diplomacy check (1/Day)\n[Modifier] Advantage on Bluff or Diplomacy check (1/Day)\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] Advantage on Bluff or Diplomacy check (1/Day)",
@@ -478,8 +478,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Concealable leathery or scaled dermal plating reinforcing vital areas of the body.",
-    "description": "Concealable leathery or scaled dermal plating reinforcing vital areas of the body.",
+    "desc": "Concealable leathery, sub-dermal, or lightly scaled integument granting Biological Domain DR = Strength Score + 2 (Req: STR 1+; or [Strength + 2] x 2 on dedicated Heavy Carapace xenofauna at Req: STR 2; stacks across Cybernetic, Metaphysical, and Wearable armor via Cross-Domain Diminishing Returns per LAW-03 & LAW-53).",
+    "description": "Concealable leathery, sub-dermal, or lightly scaled integument granting Biological Domain DR = Strength Score + 2 (Req: STR 1+; or [Strength + 2] x 2 on dedicated Heavy Carapace xenofauna at Req: STR 2; stacks across Cybernetic, Metaphysical, and Wearable armor via Cross-Domain Diminishing Returns per LAW-03 & LAW-53).",
     "mechanics": "DR (Strength + 2) x 2 [Min Str 2, Concealable]",
     "mechanic": "DR (Strength + 2) x 2 [Min Str 2, Concealable]",
     "rules": "Basic Species Trait (1 CP).",
@@ -494,10 +494,39 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Exoskeleton (Partial)\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nConcealable leathery or scaled dermal plating reinforcing vital areas of the body.\n\n## Mechanics & Benefit\nDR (Strength + 2) x 2 [Min Str 2, Concealable]",
+    "body": "# Exoskeleton (Partial)\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nConcealable leathery, sub-dermal, or lightly scaled integument granting Biological Domain DR = Strength Score + 2 (Req: STR 1+; or [Strength + 2] x 2 on dedicated Heavy Carapace xenofauna at Req: STR 2; stacks across Cybernetic, Metaphysical, and Wearable armor via Cross-Domain Diminishing Returns per LAW-03 & LAW-53).\n\n## Mechanics & Benefit\nConcealable leathery, sub-dermal, or lightly scaled integument granting Biological Domain DR = Strength Score + 2 (Req: STR 1+; or [Strength + 2] x 2 on dedicated Heavy Carapace xenofauna at Req: STR 2; stacks across Cybernetic, Metaphysical, and Wearable armor via Cross-Domain Diminishing Returns per LAW-03 & LAW-53).",
     "notes": "[Modifier] +4 Natural DR (Partial Exoskeleton)\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +4 Natural DR (Partial Exoskeleton)",
+      "[Rule] Basic Species Trait (1 CP)."
+    ]
+  },
+  {
+    "id": "trait-fixed-heritage-feature-innate",
+    "name": "Fixed Heritage Feature (Innate)",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Basic",
+    "classification": "Trained",
+    "type": "Trained",
+    "cp": 1,
+    "bp": 1,
+    "costs": {
+      "cp": 1,
+      "bp": 1
+    },
+    "is_ranked": false,
+    "desc": "Select 1 specific prerequisite-free heritage trait or baseline capability at species design time; every member of the species automatically gains that fixed capability.",
+    "description": "Select 1 specific prerequisite-free heritage trait or baseline capability at species design time; every member of the species automatically gains that fixed capability.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Basic Species Trait (1 CP).",
+    "special_rules": "Basic Species Trait (1 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Fixed Heritage Feature (Innate)\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nSelect 1 specific prerequisite-free heritage trait or baseline capability at species design time; every member of the species automatically gains that fixed capability.\n\n## Mechanics & Benefit\nSelect 1 specific prerequisite-free heritage trait or baseline capability at species design time; every member of the species automatically gains that fixed capability.",
+    "notes": "[Rule] Basic Species Trait (1 CP).",
+    "notesList": [
       "[Rule] Basic Species Trait (1 CP)."
     ]
   },
@@ -507,8 +536,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Trained",
+    "type": "Trained",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -516,15 +545,23 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Dedicated cognitive conditioning and specialized training in a chosen discipline.",
-    "description": "Dedicated cognitive conditioning and specialized training in a chosen discipline.",
+    "desc": "Cultural academic rigor grants Skill Focus (+2) in one skill of the character's choice ([1.08 FEATURES]).",
+    "description": "Cultural academic rigor grants Skill Focus (+2) in one skill of the character's choice ([1.08 FEATURES]).",
     "mechanics": "Gain Skill Focus in one chosen skill",
     "mechanic": "Gain Skill Focus in one chosen skill",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "In one",
+        "type": "skill",
+        "value": 2,
+        "mode": "inherent",
+        "description": "+2 to In one"
+      }
+    ],
     "package_traits": [],
-    "body": "# Focused Study\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nDedicated cognitive conditioning and specialized training in a chosen discipline.\n\n## Mechanics & Benefit\nGain Skill Focus in one chosen skill",
+    "body": "# Focused Study\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nCultural academic rigor grants Skill Focus (+2) in one skill of the character's choice ([1.08 FEATURES]).\n\n## Mechanics & Benefit\nCultural academic rigor grants Skill Focus (+2) in one skill of the character's choice ([1.08 FEATURES]).",
     "modifier_options": {
       "enabled": true,
       "mode": "group_pool",
@@ -550,8 +587,9 @@ export const SPECIES_TRAITS_BASIC = [
       "max_skills": 1,
       "value": 2
     },
-    "notes": "[Skill Group Choice] Pick up to 1 skills (+2)\n[Rule] Basic Species Trait (1 CP).",
+    "notes": "[Modifier] +2 to In one\n[Skill Group Choice] Pick up to 1 skills (+2)\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
+      "[Modifier] +2 to In one",
       "[Skill Group Choice] Pick up to 1 skills (+2)",
       "[Rule] Basic Species Trait (1 CP)."
     ]
@@ -571,8 +609,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Adrenaline-fueled berserker response triggered by physical trauma in combat.",
-    "description": "Adrenaline-fueled berserker response triggered by physical trauma in combat.",
+    "desc": "Once per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 5 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.",
+    "description": "Once per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 5 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.",
     "mechanics": "1/day when taking damage, enter frenzy for 1 minute (+2 Sta/Str, -2 Defense)",
     "mechanic": "1/day when taking damage, enter frenzy for 1 minute (+2 Sta/Str, -2 Defense)",
     "rules": "Basic Species Trait (1 CP).",
@@ -604,7 +642,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Frenzy\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nAdrenaline-fueled berserker response triggered by physical trauma in combat.\n\n## Mechanics & Benefit\n1/day when taking damage, enter frenzy for 1 minute (+2 Sta/Str, -2 Defense)",
+    "body": "# Frenzy\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nOnce per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 5 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.\n\n## Mechanics & Benefit\nOnce per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 5 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.",
     "notes": "[Modifier] +2 Strength during Frenzy\n[Modifier] +2 Stamina during Frenzy\n[Penalty] -2 Defense during Frenzy\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +2 Strength during Frenzy",
@@ -619,8 +657,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Trained",
+    "type": "Trained",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -628,8 +666,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Keen eye for assessing material purity, craftsmanship, and market value.",
-    "description": "Keen eye for assessing material purity, craftsmanship, and market value.",
+    "desc": "Instinctive metallurgical and mercantile valuation grants a +4 species bonus on all Knowledge (Appraisal) checks.",
+    "description": "Instinctive metallurgical and mercantile valuation grants a +4 species bonus on all Knowledge (Appraisal) checks.",
     "mechanics": "+4 bonus on all Appraise checks",
     "mechanic": "+4 bonus on all Appraise checks",
     "rules": "Basic Species Trait (1 CP).",
@@ -644,7 +682,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Greedy Eye\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nKeen eye for assessing material purity, craftsmanship, and market value.\n\n## Mechanics & Benefit\n+4 bonus on all Appraise checks",
+    "body": "# Greedy Eye\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nInstinctive metallurgical and mercantile valuation grants a +4 species bonus on all Knowledge (Appraisal) checks.\n\n## Mechanics & Benefit\nInstinctive metallurgical and mercantile valuation grants a +4 species bonus on all Knowledge (Appraisal) checks.",
     "notes": "[Modifier] +4 to Appraise\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +4 to Appraise",
@@ -657,8 +695,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Defensive",
+    "type": "Defensive",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -666,8 +704,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Robust metabolism and innate cellular resilience against toxins and hostile energies.",
-    "description": "Robust metabolism and innate cellular resilience against toxins and hostile energies.",
+    "desc": "Resilient physiology grants a +2 species bonus on saving throws against poison, metaphysical invocations, and innate Resonance or psycho-physical manifestations (LAW-37).",
+    "description": "Resilient physiology grants a +2 species bonus on saving throws against poison, metaphysical invocations, and innate Resonance or psycho-physical manifestations (LAW-37).",
     "mechanics": "+2 racial bonus on saving throws against poison, invocations, and metaphysical abilities",
     "mechanic": "+2 racial bonus on saving throws against poison, invocations, and metaphysical abilities",
     "rules": "Basic Species Trait (1 CP).",
@@ -696,7 +734,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Hardy\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nRobust metabolism and innate cellular resilience against toxins and hostile energies.\n\n## Mechanics & Benefit\n+2 racial bonus on saving throws against poison, invocations, and metaphysical abilities",
+    "body": "# Hardy\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nResilient physiology grants a +2 species bonus on saving throws against poison, metaphysical invocations, and innate Resonance or psycho-physical manifestations (LAW-37).\n\n## Mechanics & Benefit\nResilient physiology grants a +2 species bonus on saving throws against poison, metaphysical invocations, and innate Resonance or psycho-physical manifestations (LAW-37).",
     "notes": "[Modifier] +2 to Saving throws against poison\n[Modifier] +2 to Invocations\n[Modifier] +2 to Metaphysical abilities\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +2 to Saving throws against poison",
@@ -711,8 +749,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Defensive",
+    "type": "Defensive",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -720,8 +758,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Vigorous immune system and physiological resistance to biological contagions and venoms.",
-    "description": "Vigorous immune system and physiological resistance to biological contagions and venoms.",
+    "desc": "Hyper-active immune response grants a +4 species bonus on Fortitude Saves against disease and poison.",
+    "description": "Hyper-active immune response grants a +4 species bonus on Fortitude Saves against disease and poison.",
     "mechanics": "+4 bonus on Fortitude saves against disease and poison",
     "mechanic": "+4 bonus on Fortitude saves against disease and poison",
     "rules": "Basic Species Trait (1 CP).",
@@ -736,7 +774,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Healthy\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nVigorous immune system and physiological resistance to biological contagions and venoms.\n\n## Mechanics & Benefit\n+4 bonus on Fortitude saves against disease and poison",
+    "body": "# Healthy\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nHyper-active immune response grants a +4 species bonus on Fortitude Saves against disease and poison.\n\n## Mechanics & Benefit\nHyper-active immune response grants a +4 species bonus on Fortitude Saves against disease and poison.",
     "notes": "[Modifier] +4 on Fortitude Checks\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +4 on Fortitude Checks",
@@ -760,8 +798,8 @@ export const SPECIES_TRAITS_BASIC = [
     "is_ranked": false,
     "desc": "Excretes biological adhesives, pulp, and amber ooze for nest building and restraint.",
     "description": "Excretes biological adhesives, pulp, and amber ooze for nest building and restraint.",
-    "mechanics": "Construct reinforced nests/barricades (DR 5, 30 SP); coat 10 ft areas in sticky amber ooze (DC 14 save)",
-    "mechanic": "Construct reinforced nests/barricades (DR 5, 30 SP); coat 10 ft areas in sticky amber ooze (DC 14 save)",
+    "mechanics": "Construct reinforced nests/barricades (DR 5, 30 SP); coat 10 ft areas in sticky amber ooze (CR 14 save)",
+    "mechanic": "Construct reinforced nests/barricades (DR 5, 30 SP); coat 10 ft areas in sticky amber ooze (CR 14 save)",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [
@@ -774,7 +812,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Honey & Paper Manufacture\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nExcretes biological adhesives, pulp, and amber ooze for nest building and restraint.\n\n## Mechanics & Benefit\nConstruct reinforced nests/barricades (DR 5, 30 SP); coat 10 ft areas in sticky amber ooze (DC 14 save)",
+    "body": "# Honey & Paper Manufacture\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nExcretes biological adhesives, pulp, and amber ooze for nest building and restraint.\n\n## Mechanics & Benefit\nConstruct reinforced nests/barricades (DR 5, 30 SP); coat 10 ft areas in sticky amber ooze (CR 14 save)",
     "notes": "[Modifier] +5 DR\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +5 DR",
@@ -787,8 +825,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Social",
+    "type": "Social",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -796,8 +834,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Seamless cultural assimilation into cosmopolitan hubs and local social networks.",
-    "description": "Seamless cultural assimilation into cosmopolitan hubs and local social networks.",
+    "desc": "Cosmopolitan adaptability grants a +1 species bonus on Bluff, Disguise, and Knowledge (Culture) checks.",
+    "description": "Cosmopolitan adaptability grants a +1 species bonus on Bluff, Disguise, and Knowledge (Culture) checks.",
     "mechanics": "+1 bonus on Bluff, Disguise, and Knowledge (Culture) checks",
     "mechanic": "+1 bonus on Bluff, Disguise, and Knowledge (Culture) checks",
     "rules": "Basic Species Trait (1 CP).",
@@ -826,7 +864,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Integrated\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nSeamless cultural assimilation into cosmopolitan hubs and local social networks.\n\n## Mechanics & Benefit\n+1 bonus on Bluff, Disguise, and Knowledge (Culture) checks",
+    "body": "# Integrated\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nCosmopolitan adaptability grants a +1 species bonus on Bluff, Disguise, and Knowledge (Culture) checks.\n\n## Mechanics & Benefit\nCosmopolitan adaptability grants a +1 species bonus on Bluff, Disguise, and Knowledge (Culture) checks.",
     "notes": "[Modifier] +1 to Bluff\n[Modifier] +1 to Disguise\n[Modifier] +1 to Knowledge local\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +1 to Bluff",
@@ -841,8 +879,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Sensory",
+    "type": "Sensory",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -850,15 +888,15 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Enhanced retinal photoreceptors sensitive to dim illumination and extended light wavelengths.",
-    "description": "Enhanced retinal photoreceptors sensitive to dim illumination and extended light wavelengths.",
-    "mechanics": "See twice as far in low light; improved spectrum vision into lower IR and UV",
-    "mechanic": "See twice as far in low light; improved spectrum vision into lower IR and UV",
+    "desc": "Sees twice as far in dim illumination (doubling effective light source radii) with Improved Spectrum Vision extending into lower Infrared (IR) and Ultraviolet (UV) bands (upgradeable via Advanced Sense [2 CP] per LAW-28).",
+    "description": "Sees twice as far in dim illumination (doubling effective light source radii) with Improved Spectrum Vision extending into lower Infrared (IR) and Ultraviolet (UV) bands (upgradeable via Advanced Sense [2 CP] per LAW-28).",
+    "mechanics": "You see in dim light (starlight, moonlight, twilight, or distant torchlight) as clearly as if it were bright daylight, retaining full visible-spectrum color perception. You still cannot see in absolute, pitch-black darkness without at least a trace ambient light source.",
+    "mechanic": "You see in dim light (starlight, moonlight, twilight, or distant torchlight) as clearly as if it were bright daylight, retaining full visible-spectrum color perception. You still cannot see in absolute, pitch-black darkness without at least a trace ambient light source.",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Low Light Vision\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nEnhanced retinal photoreceptors sensitive to dim illumination and extended light wavelengths.\n\n## Mechanics & Benefit\nSee twice as far in low light; improved spectrum vision into lower IR and UV",
+    "body": "# Low Light Vision\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nSees twice as far in dim illumination (doubling effective light source radii) with Improved Spectrum Vision extending into lower Infrared (IR) and Ultraviolet (UV) bands (upgradeable via Advanced Sense [2 CP] per LAW-28).\n\n## Mechanics & Benefit\nSees twice as far in dim illumination (doubling effective light source radii) with Improved Spectrum Vision extending into lower Infrared (IR) and Ultraviolet (UV) bands (upgradeable via Advanced Sense [2 CP] per LAW-28).",
     "notes": "[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Rule] Basic Species Trait (1 CP)."
@@ -870,8 +908,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Defensive",
+    "type": "Defensive",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -879,8 +917,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Subtle probabilistic favor and instinct for avoiding catastrophe.",
-    "description": "Subtle probabilistic favor and instinct for avoiding catastrophe.",
+    "desc": "Subtle probability resonance grants a +1 species bonus on all six Saving Throws (Might, Reflex, Fortitude, Reason, Willpower, Etiquette).",
+    "description": "Subtle probability resonance grants a +1 species bonus on all six Saving Throws (Might, Reflex, Fortitude, Reason, Willpower, Etiquette).",
     "mechanics": "+1 racial bonus on all saving throws",
     "mechanic": "+1 racial bonus on all saving throws",
     "rules": "Basic Species Trait (1 CP).",
@@ -909,7 +947,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Lucky, Lesser\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nSubtle probabilistic favor and instinct for avoiding catastrophe.\n\n## Mechanics & Benefit\n+1 racial bonus on all saving throws",
+    "body": "# Lucky, Lesser\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nSubtle probability resonance grants a +1 species bonus on all six Saving Throws (Might, Reflex, Fortitude, Reason, Willpower, Etiquette).\n\n## Mechanics & Benefit\nSubtle probability resonance grants a +1 species bonus on all six Saving Throws (Might, Reflex, Fortitude, Reason, Willpower, Etiquette).",
     "notes": "[Modifier] +1 on all saving throws\n[Modifier] +1 on all saving throws\n[Modifier] +1 on all saving throws\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +1 on all saving throws",
@@ -924,8 +962,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Defensive",
+    "type": "Defensive",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -933,8 +971,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Thickened hide, dense bone, or dermal scales that deflect incoming blows.",
-    "description": "Thickened hide, dense bone, or dermal scales that deflect incoming blows.",
+    "desc": "Thick hide, dense bone plates, or fibrous bark grants +2 Biological Domain DR (stacking with external Wearable, Cybernetic, and Metaphysical armor via Cross-Domain Diminishing Returns per LAW-03 & LAW-53).",
+    "description": "Thick hide, dense bone plates, or fibrous bark grants +2 Biological Domain DR (stacking with external Wearable, Cybernetic, and Metaphysical armor via Cross-Domain Diminishing Returns per LAW-03 & LAW-53).",
     "mechanics": "+2 natural armor bonus",
     "mechanic": "+2 natural armor bonus",
     "rules": "Basic Species Trait (1 CP).",
@@ -949,7 +987,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Natural Armor\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nThickened hide, dense bone, or dermal scales that deflect incoming blows.\n\n## Mechanics & Benefit\n+2 natural armor bonus",
+    "body": "# Natural Armor\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nThick hide, dense bone plates, or fibrous bark grants +2 Biological Domain DR (stacking with external Wearable, Cybernetic, and Metaphysical armor via Cross-Domain Diminishing Returns per LAW-03 & LAW-53).\n\n## Mechanics & Benefit\nThick hide, dense bone plates, or fibrous bark grants +2 Biological Domain DR (stacking with external Wearable, Cybernetic, and Metaphysical armor via Cross-Domain Diminishing Returns per LAW-03 & LAW-53).",
     "notes": "[Modifier] +2 armor\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +2 armor",
@@ -971,15 +1009,15 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Membranous wing-flaps stretching between limbs that catch air currents for controlled gliding.",
-    "description": "Membranous wing-flaps stretching between limbs that catch air currents for controlled gliding.",
+    "desc": "Underarm gliding membranes grant a controlled Gliding Speed equal to 2x Base Ground Speed (such as 60 ft / 20 m on a 30 ft / 10 m frame), adjudicated via Acrobatics checks and pairing with Soar ([1.08 FEATURES] per LAW-22; requires modified upper-body garments).",
+    "description": "Underarm gliding membranes grant a controlled Gliding Speed equal to 2x Base Ground Speed (such as 60 ft / 20 m on a 30 ft / 10 m frame), adjudicated via Acrobatics checks and pairing with Soar ([1.08 FEATURES] per LAW-22; requires modified upper-body garments).",
     "mechanics": "Gliding speed of 2x Ground Speed using Acrobatics; requires special top clothing",
     "mechanic": "Gliding speed of 2x Ground Speed using Acrobatics; requires special top clothing",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Patagia\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nMembranous wing-flaps stretching between limbs that catch air currents for controlled gliding.\n\n## Mechanics & Benefit\nGliding speed of 2x Ground Speed using Acrobatics; requires special top clothing",
+    "body": "# Patagia\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nUnderarm gliding membranes grant a controlled Gliding Speed equal to 2x Base Ground Speed (such as 60 ft / 20 m on a 30 ft / 10 m frame), adjudicated via Acrobatics checks and pairing with Soar ([1.08 FEATURES] per LAW-22; requires modified upper-body garments).\n\n## Mechanics & Benefit\nUnderarm gliding membranes grant a controlled Gliding Speed equal to 2x Base Ground Speed (such as 60 ft / 20 m on a 30 ft / 10 m frame), adjudicated via Acrobatics checks and pairing with Soar ([1.08 FEATURES] per LAW-22; requires modified upper-body garments).",
     "notes": "[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Rule] Basic Species Trait (1 CP)."
@@ -1046,15 +1084,15 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Elongated limbs and extended physical frame allowing strikes at greater distance.",
-    "description": "Elongated limbs and extended physical frame allowing strikes at greater distance.",
+    "desc": "Elongated limbs, serpentine neck, or telescopic appendages extend natural melee reach to 10 ft / 3 m even on a Medium chassis.",
+    "description": "Elongated limbs, serpentine neck, or telescopic appendages extend natural melee reach to 10 ft / 3 m even on a Medium chassis.",
     "mechanics": "Natural melee reach of 10 feet",
     "mechanic": "Natural melee reach of 10 feet",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Reach\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nElongated limbs and extended physical frame allowing strikes at greater distance.\n\n## Mechanics & Benefit\nNatural melee reach of 10 feet",
+    "body": "# Reach\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nElongated limbs, serpentine neck, or telescopic appendages extend natural melee reach to 10 ft / 3 m even on a Medium chassis.\n\n## Mechanics & Benefit\nElongated limbs, serpentine neck, or telescopic appendages extend natural melee reach to 10 ft / 3 m even on a Medium chassis.",
     "notes": "[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Rule] Basic Species Trait (1 CP)."
@@ -1075,15 +1113,15 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Highly efficient metabolic conservation requiring minimal food and water intake.",
-    "description": "Highly efficient metabolic conservation requiring minimal food and water intake.",
+    "desc": "Efficient arid or void-adapted metabolism requires half the standard daily ration of food and potable water.",
+    "description": "Efficient arid or void-adapted metabolism requires half the standard daily ration of food and potable water.",
     "mechanics": "Requires only half the typical food and drink",
     "mechanic": "Requires only half the typical food and drink",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Reduced Sustenance\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nHighly efficient metabolic conservation requiring minimal food and water intake.\n\n## Mechanics & Benefit\nRequires only half the typical food and drink",
+    "body": "# Reduced Sustenance\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nEfficient arid or void-adapted metabolism requires half the standard daily ration of food and potable water.\n\n## Mechanics & Benefit\nEfficient arid or void-adapted metabolism requires half the standard daily ration of food and potable water.",
     "notes": "[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Rule] Basic Species Trait (1 CP)."
@@ -1104,8 +1142,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Unstoppable forward momentum when charging or driving through enemy lines.",
-    "description": "Unstoppable forward momentum when charging or driving through enemy lines.",
+    "desc": "Low center of momentum grants a +2 species bonus on Might / Athletics combat maneuver checks made to Shove, Bull Rush, or Overrun an opponent.",
+    "description": "Low center of momentum grants a +2 species bonus on Might / Athletics combat maneuver checks made to Shove, Bull Rush, or Overrun an opponent.",
     "mechanics": "+2 bonus on combat maneuver checks to bull rush or overrun an opponent",
     "mechanic": "+2 bonus on combat maneuver checks to bull rush or overrun an opponent",
     "rules": "Basic Species Trait (1 CP).",
@@ -1120,7 +1158,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Relentless\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nUnstoppable forward momentum when charging or driving through enemy lines.\n\n## Mechanics & Benefit\n+2 bonus on combat maneuver checks to bull rush or overrun an opponent",
+    "body": "# Relentless\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nLow center of momentum grants a +2 species bonus on Might / Athletics combat maneuver checks made to Shove, Bull Rush, or Overrun an opponent.\n\n## Mechanics & Benefit\nLow center of momentum grants a +2 species bonus on Might / Athletics combat maneuver checks made to Shove, Bull Rush, or Overrun an opponent.",
     "notes": "[Modifier] +2 to Combat maneuver\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +2 to Combat maneuver",
@@ -1133,8 +1171,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Movement",
+    "type": "Movement",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -1142,10 +1180,10 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "High-endurance respiratory and muscular conditioning built for sustained overland sprinting.",
-    "description": "High-endurance respiratory and muscular conditioning built for sustained overland sprinting.",
-    "mechanics": "+4 racial bonus on saves to avoid fatigue, exhaustion, or ill effects from running",
-    "mechanic": "+4 racial bonus on saves to avoid fatigue, exhaustion, or ill effects from running",
+    "desc": "Tireless aerobic stride grants a +4 species bonus on Fortitude Saves to avoid fatigue, exhaustion, or ill effects from extended running, pairing directly with the Runner Feature ([1.08 FEATURES] per LAW-22).",
+    "description": "Tireless aerobic stride grants a +4 species bonus on Fortitude Saves to avoid fatigue, exhaustion, or ill effects from extended running, pairing directly with the Runner Feature ([1.08 FEATURES] per LAW-22).",
+    "mechanics": "Under **LAW-22 & LAW-45 Full-Round Movement Commitments** (1.01.Movement Q-012), when committing your full round to ground movement, you **Run at 5x** your 1x Base Movement Speed (150 ft / 50 m on a 30 ft / 10 m baseline, upgraded from 4x) and **Sprint at 7x** your 1x Base Movement Speed (210 ft / 70 m on a 30 ft / 10 m baseline, upgraded from 6x). In addition, you gain a **+2 bonus** to *Athletics* checks made for running endurance and forced overland paces.",
+    "mechanic": "Under **LAW-22 & LAW-45 Full-Round Movement Commitments** (1.01.Movement Q-012), when committing your full round to ground movement, you **Run at 5x** your 1x Base Movement Speed (150 ft / 50 m on a 30 ft / 10 m baseline, upgraded from 4x) and **Sprint at 7x** your 1x Base Movement Speed (210 ft / 70 m on a 30 ft / 10 m baseline, upgraded from 6x). In addition, you gain a **+2 bonus** to *Athletics* checks made for running endurance and forced overland paces.",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [
@@ -1172,7 +1210,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Runner\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nHigh-endurance respiratory and muscular conditioning built for sustained overland sprinting.\n\n## Mechanics & Benefit\n+4 racial bonus on saves to avoid fatigue, exhaustion, or ill effects from running",
+    "body": "# Runner\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nTireless aerobic stride grants a +4 species bonus on Fortitude Saves to avoid fatigue, exhaustion, or ill effects from extended running, pairing directly with the Runner Feature ([1.08 FEATURES] per LAW-22).\n\n## Mechanics & Benefit\nTireless aerobic stride grants a +4 species bonus on Fortitude Saves to avoid fatigue, exhaustion, or ill effects from extended running, pairing directly with the Runner Feature ([1.08 FEATURES] per LAW-22).",
     "notes": "[Modifier] +4 to Saves to avoid fatigue\n[Modifier] +4 to Exhaustion\n[Modifier] +4 to Ill effects from running\n[Rule] Basic Species Trait (1 CP).\n[Prerequisite] Strength 1, Agility 1, Stamina 1",
     "notesList": [
       "[Modifier] +4 to Saves to avoid fatigue",
@@ -1188,8 +1226,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Sensory / Physical",
+    "type": "Sensory / Physical",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -1197,10 +1235,10 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Heightened olfactory receptors capable of identifying individuals, trails, and biochemical states by smell.",
-    "description": "Heightened olfactory receptors capable of identifying individuals, trails, and biochemical states by smell.",
-    "mechanics": "Identify by smell; +4 to Track and Medical Diagnosis checks",
-    "mechanic": "Identify by smell; +4 to Track and Medical Diagnosis checks",
+    "desc": "Olfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Knowledge (Medicine) olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).",
+    "description": "Olfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Knowledge (Medicine) olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).",
+    "mechanics": "You automatically detect approaching or concealed opponents within **30 feet (10 meters)** by sense of smell (doubled to **60 ft / 20 m** when the target is upwind, halved to **15 ft / 5 m** when downwind; underwater scent applies only for aquatic predators), and you may track creatures across surfaces by scent trail using **Knowledge (Survival)** checks (1.07.Mental.Knowledge.N_T).",
+    "mechanic": "You automatically detect approaching or concealed opponents within **30 feet (10 meters)** by sense of smell (doubled to **60 ft / 20 m** when the target is upwind, halved to **15 ft / 5 m** when downwind; underwater scent applies only for aquatic predators), and you may track creatures across surfaces by scent trail using **Knowledge (Survival)** checks (1.07.Mental.Knowledge.N_T).",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [
@@ -1213,7 +1251,17 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Scent\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nHeightened olfactory receptors capable of identifying individuals, trails, and biochemical states by smell.\n\n## Mechanics & Benefit\nIdentify by smell; +4 to Track and Medical Diagnosis checks",
+    "body": "# Scent\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nOlfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Knowledge (Medicine) olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).\n\n## Mechanics & Benefit\nOlfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Knowledge (Medicine) olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).",
+    "modifier_options": {
+      "enabled": true,
+      "mode": "group_pool",
+      "group_keys": [
+        "mental_knowledges"
+      ],
+      "group_label": "Knowledge Skills",
+      "max_skills": 1,
+      "value": 4
+    },
     "notes": "[Modifier] +4 to Track\n[Rule] Basic Species Trait (1 CP).\n[Prerequisite] Wisdom 1",
     "notesList": [
       "[Modifier] +4 to Track",
@@ -1227,8 +1275,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -1236,8 +1284,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Natural comfort and stealth proficiency within dimly lit or umbral environments.",
-    "description": "Natural comfort and stealth proficiency within dimly lit or umbral environments.",
+    "desc": "Umbral attunement grants a +5 species bonus on Stealth checks while positioned in shadowy or dim illumination.",
+    "description": "Umbral attunement grants a +5 species bonus on Stealth checks while positioned in shadowy or dim illumination.",
     "mechanics": "+5 bonus to Stealth checks when in shadowy or dim areas",
     "mechanic": "+5 bonus to Stealth checks when in shadowy or dim areas",
     "rules": "Basic Species Trait (1 CP).",
@@ -1259,7 +1307,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Shadow Affinity\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nNatural comfort and stealth proficiency within dimly lit or umbral environments.\n\n## Mechanics & Benefit\n+5 bonus to Stealth checks when in shadowy or dim areas",
+    "body": "# Shadow Affinity\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nUmbral attunement grants a +5 species bonus on Stealth checks while positioned in shadowy or dim illumination.\n\n## Mechanics & Benefit\nUmbral attunement grants a +5 species bonus on Stealth checks while positioned in shadowy or dim illumination.",
     "notes": "[Modifier] +5 to Stealth when in Shadowy\n[Modifier] +5 to Dim area\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +5 to Stealth when in Shadowy",
@@ -1273,8 +1321,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -1282,15 +1330,15 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Dermal light-scattering or umbral resonance that obscures the character’s silhouette in low light.",
-    "description": "Dermal light-scattering or umbral resonance that obscures the character’s silhouette in low light.",
+    "desc": "Refractive umbral outline causes attacks targeting the creature while in dim light to suffer a 30 percent Miss Chance (unless the attacker possesses Darksight, Thermal Sight, or Blindsight).",
+    "description": "Refractive umbral outline causes attacks targeting the creature while in dim light to suffer a 30 percent Miss Chance (unless the attacker possesses Darksight, Thermal Sight, or Blindsight).",
     "mechanics": "Attacks against you in dim light suffer a 30% miss chance",
     "mechanic": "Attacks against you in dim light suffer a 30% miss chance",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Shadow Blending\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nDermal light-scattering or umbral resonance that obscures the character’s silhouette in low light.\n\n## Mechanics & Benefit\nAttacks against you in dim light suffer a 30% miss chance",
+    "body": "# Shadow Blending\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nRefractive umbral outline causes attacks targeting the creature while in dim light to suffer a 30 percent Miss Chance (unless the attacker possesses Darksight, Thermal Sight, or Blindsight).\n\n## Mechanics & Benefit\nRefractive umbral outline causes attacks targeting the creature while in dim light to suffer a 30 percent Miss Chance (unless the attacker possesses Darksight, Thermal Sight, or Blindsight).",
     "notes": "[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Rule] Basic Species Trait (1 CP)."
@@ -1302,8 +1350,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -1311,15 +1359,15 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Echoes of ancestral or past-life memories imparting intuitive knowledge.",
-    "description": "Echoes of ancestral or past-life memories imparting intuitive knowledge.",
+    "desc": "Ancestral genetic memory or engram echoes: select two Knowledge skills (or culturally designated lore skills in [1.07 SKILLS]) and gain a +2 species bonus on both.",
+    "description": "Ancestral genetic memory or engram echoes: select two Knowledge skills (or culturally designated lore skills in [1.07 SKILLS]) and gain a +2 species bonus on both.",
     "mechanics": "Choose two skills and gain a +2 racial bonus on both",
     "mechanic": "Choose two skills and gain a +2 racial bonus on both",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Shards of the Past\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nEchoes of ancestral or past-life memories imparting intuitive knowledge.\n\n## Mechanics & Benefit\nChoose two skills and gain a +2 racial bonus on both",
+    "body": "# Shards of the Past\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nAncestral genetic memory or engram echoes: select two Knowledge skills (or culturally designated lore skills in [1.07 SKILLS]) and gain a +2 species bonus on both.\n\n## Mechanics & Benefit\nAncestral genetic memory or engram echoes: select two Knowledge skills (or culturally designated lore skills in [1.07 SKILLS]) and gain a +2 species bonus on both.",
     "modifier_options": {
       "enabled": true,
       "mode": "group_pool",
@@ -1357,8 +1405,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Movement",
+    "type": "Movement",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -1366,17 +1414,26 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Padded footfalls and predatory grace allowing rapid movement without sound.",
-    "description": "Padded footfalls and predatory grace allowing rapid movement without sound.",
+    "desc": "Padded soles or sound-dampening plumage reduce the Stealth penalty for moving at full speed by 5, and allow rolling Stealth while running or sprinting at a -20 penalty instead of automatic detection.",
+    "description": "Padded soles or sound-dampening plumage reduce the Stealth penalty for moving at full speed by 5, and allow rolling Stealth while running or sprinting at a -20 penalty instead of automatic detection.",
     "mechanics": "Reduce Stealth penalty for moving by 5; Stealth checks while running take -20",
     "mechanic": "Reduce Stealth penalty for moving by 5; Stealth checks while running take -20",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "Instead of automatic detection",
+        "type": "skill",
+        "value": -20,
+        "mode": "penalty",
+        "description": "-20 to Instead of automatic detection"
+      }
+    ],
     "package_traits": [],
-    "body": "# Silent Hunter\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nPadded footfalls and predatory grace allowing rapid movement without sound.\n\n## Mechanics & Benefit\nReduce Stealth penalty for moving by 5; Stealth checks while running take -20",
-    "notes": "[Rule] Basic Species Trait (1 CP).",
+    "body": "# Silent Hunter\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nPadded soles or sound-dampening plumage reduce the Stealth penalty for moving at full speed by 5, and allow rolling Stealth while running or sprinting at a -20 penalty instead of automatic detection.\n\n## Mechanics & Benefit\nPadded soles or sound-dampening plumage reduce the Stealth penalty for moving at full speed by 5, and allow rolling Stealth while running or sprinting at a -20 penalty instead of automatic detection.",
+    "notes": "[Penalty] -20 to Instead of automatic detection\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
+      "[Penalty] -20 to Instead of automatic detection",
       "[Rule] Basic Species Trait (1 CP)."
     ]
   },
@@ -1386,8 +1443,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Social",
+    "type": "Social",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -1395,8 +1452,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "eloquent vocal resonance and persuasive social mastery.",
-    "description": "eloquent vocal resonance and persuasive social mastery.",
+    "desc": "Resonant vocal persuasion grants a +2 species bonus on Diplomacy and Bluff checks, and allows Diplomacy attitude shifts of up to three steps instead of two.",
+    "description": "Resonant vocal persuasion grants a +2 species bonus on Diplomacy and Bluff checks, and allows Diplomacy attitude shifts of up to three steps instead of two.",
     "mechanics": "+2 bonus on Diplomacy and Bluff checks; can shift attitude up to three steps",
     "mechanic": "+2 bonus on Diplomacy and Bluff checks; can shift attitude up to three steps",
     "rules": "Basic Species Trait (1 CP).",
@@ -1418,7 +1475,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Silver Tongued\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\neloquent vocal resonance and persuasive social mastery.\n\n## Mechanics & Benefit\n+2 bonus on Diplomacy and Bluff checks; can shift attitude up to three steps",
+    "body": "# Silver Tongued\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nResonant vocal persuasion grants a +2 species bonus on Diplomacy and Bluff checks, and allows Diplomacy attitude shifts of up to three steps instead of two.\n\n## Mechanics & Benefit\nResonant vocal persuasion grants a +2 species bonus on Diplomacy and Bluff checks, and allows Diplomacy attitude shifts of up to three steps instead of two.",
     "notes": "[Modifier] +2 to Diplomacy\n[Modifier] +2 to Bluff\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +2 to Diplomacy",
@@ -1432,8 +1489,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Trained",
+    "type": "Trained",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -1441,15 +1498,15 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Innate cultural or biological aptitude in specialized fields.",
-    "description": "Innate cultural or biological aptitude in specialized fields.",
+    "desc": "Focused hereditary aptitude grants a +2 species bonus divided among noted species-signature skills (+2 to one skill or +1 each to two skills).",
+    "description": "Focused hereditary aptitude grants a +2 species bonus divided among noted species-signature skills (+2 to one skill or +1 each to two skills).",
     "mechanics": "+2 racial bonus to divide among noted skills",
     "mechanic": "+2 racial bonus to divide among noted skills",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Skill Bonus\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nInnate cultural or biological aptitude in specialized fields.\n\n## Mechanics & Benefit\n+2 racial bonus to divide among noted skills",
+    "body": "# Skill Bonus\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nFocused hereditary aptitude grants a +2 species bonus divided among noted species-signature skills (+2 to one skill or +1 each to two skills).\n\n## Mechanics & Benefit\nFocused hereditary aptitude grants a +2 species bonus divided among noted species-signature skills (+2 to one skill or +1 each to two skills).",
     "modifier_options": {
       "enabled": true,
       "mode": "group_pool",
@@ -1487,8 +1544,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Trained",
+    "type": "Trained",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -1496,8 +1553,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Light-footed posture and instinct for remaining unnoticed.",
-    "description": "Light-footed posture and instinct for remaining unnoticed.",
+    "desc": "Natural furtiveness grants a +2 species bonus on Stealth checks.",
+    "description": "Natural furtiveness grants a +2 species bonus on Stealth checks.",
     "mechanics": "+2 racial bonus on Stealth checks",
     "mechanic": "+2 racial bonus on Stealth checks",
     "rules": "Basic Species Trait (1 CP).",
@@ -1512,7 +1569,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Sneaky\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nLight-footed posture and instinct for remaining unnoticed.\n\n## Mechanics & Benefit\n+2 racial bonus on Stealth checks",
+    "body": "# Sneaky\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nNatural furtiveness grants a +2 species bonus on Stealth checks.\n\n## Mechanics & Benefit\nNatural furtiveness grants a +2 species bonus on Stealth checks.",
     "notes": "[Modifier] +2 to Stealth\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +2 to Stealth",
@@ -1525,8 +1582,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Social",
+    "type": "Social",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -1534,15 +1591,15 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Warm, approachable demeanor that quickly repairs strained social interactions.",
-    "description": "Warm, approachable demeanor that quickly repairs strained social interactions.",
+    "desc": "Winning recovery: whenever a Diplomacy check to improve an NPC's attitude fails by 5 or more, the character may retry the check within 24 hours without social lock-out.",
+    "description": "Winning recovery: whenever a Diplomacy check to improve an NPC's attitude fails by 5 or more, the character may retry the check within 24 hours without social lock-out.",
     "mechanics": "If a Diplomacy check to change attitude fails by 5 or more, may retry within 24 hours",
     "mechanic": "If a Diplomacy check to change attitude fails by 5 or more, may retry within 24 hours",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Sociable\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nWarm, approachable demeanor that quickly repairs strained social interactions.\n\n## Mechanics & Benefit\nIf a Diplomacy check to change attitude fails by 5 or more, may retry within 24 hours",
+    "body": "# Sociable\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nWinning recovery: whenever a Diplomacy check to improve an NPC's attitude fails by 5 or more, the character may retry the check within 24 hours without social lock-out.\n\n## Mechanics & Benefit\nWinning recovery: whenever a Diplomacy check to improve an NPC's attitude fails by 5 or more, the character may retry the check within 24 hours without social lock-out.",
     "notes": "[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Rule] Basic Species Trait (1 CP)."
@@ -1554,8 +1611,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Defensive",
+    "type": "Defensive",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -1563,8 +1620,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Low center of gravity and sure-footed stance that resists knockdowns and trips.",
-    "description": "Low center of gravity and sure-footed stance that resists knockdowns and trips.",
+    "desc": "Broad plantar stance or magnetic/suction grip grants a +4 species Knockback / Maneuver Stability bonus while standing on solid ground.",
+    "description": "Broad plantar stance or magnetic/suction grip grants a +4 species Knockback / Maneuver Stability bonus while standing on solid ground.",
     "mechanics": "+4 racial Stability bonus while standing on the ground",
     "mechanic": "+4 racial Stability bonus while standing on the ground",
     "rules": "Basic Species Trait (1 CP).",
@@ -1579,7 +1636,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Stable Footed\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nLow center of gravity and sure-footed stance that resists knockdowns and trips.\n\n## Mechanics & Benefit\n+4 racial Stability bonus while standing on the ground",
+    "body": "# Stable Footed\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nBroad plantar stance or magnetic/suction grip grants a +4 species Knockback / Maneuver Stability bonus while standing on solid ground.\n\n## Mechanics & Benefit\nBroad plantar stance or magnetic/suction grip grants a +4 species Knockback / Maneuver Stability bonus while standing on solid ground.",
     "notes": "[Modifier] +4 Stability\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +4 Stability",
@@ -1592,8 +1649,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Trained",
+    "type": "Trained",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -1601,8 +1658,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Focused predatory lock on a designated quarry.",
-    "description": "Focused predatory lock on a designated quarry.",
+    "desc": "Predatory focus grants a +2 species bonus on Alertness and Stealth checks directed against one designated quarry at a time.",
+    "description": "Predatory focus grants a +2 species bonus on Alertness and Stealth checks directed against one designated quarry at a time.",
     "mechanics": "+2 bonus to Perception and Stealth checks versus one designated target",
     "mechanic": "+2 bonus to Perception and Stealth checks versus one designated target",
     "rules": "Basic Species Trait (1 CP).",
@@ -1624,7 +1681,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Stalker\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nFocused predatory lock on a designated quarry.\n\n## Mechanics & Benefit\n+2 bonus to Perception and Stealth checks versus one designated target",
+    "body": "# Stalker\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nPredatory focus grants a +2 species bonus on Alertness and Stealth checks directed against one designated quarry at a time.\n\n## Mechanics & Benefit\nPredatory focus grants a +2 species bonus on Alertness and Stealth checks directed against one designated quarry at a time.",
     "notes": "[Modifier] +2 to Alertness\n[Modifier] +2 to Stealth\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +2 to Alertness",
@@ -1647,8 +1704,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Muscular counterbalance tail used for agile maneuvers and sweeping strikes.",
-    "description": "Muscular counterbalance tail used for agile maneuvers and sweeping strikes.",
+    "desc": "Muscular counterbalancing tail grants +2 to Trip maneuvers and Acrobatics (Balance) checks, and can strike as a 1d6 Blunt natural weapon (equivalent to a light club).",
+    "description": "Muscular counterbalancing tail grants +2 to Trip maneuvers and Acrobatics (Balance) checks, and can strike as a 1d6 Blunt natural weapon (equivalent to a light club).",
     "mechanics": "+2 to Trip and Balance checks; usable as a club",
     "mechanic": "+2 to Trip and Balance checks; usable as a club",
     "rules": "Basic Species Trait (1 CP).",
@@ -1670,7 +1727,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Tail\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nMuscular counterbalance tail used for agile maneuvers and sweeping strikes.\n\n## Mechanics & Benefit\n+2 to Trip and Balance checks; usable as a club",
+    "body": "# Tail\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nMuscular counterbalancing tail grants +2 to Trip maneuvers and Acrobatics (Balance) checks, and can strike as a 1d6 Blunt natural weapon (equivalent to a light club).\n\n## Mechanics & Benefit\nMuscular counterbalancing tail grants +2 to Trip maneuvers and Acrobatics (Balance) checks, and can strike as a 1d6 Blunt natural weapon (equivalent to a light club).",
     "notes": "[Modifier] +2 to Trip\n[Modifier] +2 to Balance\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +2 to Trip",
@@ -1684,8 +1741,8 @@ export const SPECIES_TRAITS_BASIC = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Social",
+    "type": "Social",
     "cp": 1,
     "bp": 1,
     "costs": {
@@ -1693,8 +1750,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Cosmopolitan intuition tuned to dense cityscapes, civic crowds, and social reading.",
-    "description": "Cosmopolitan intuition tuned to dense cityscapes, civic crowds, and social reading.",
+    "desc": "High-density civic conditioning grants a +2 species bonus on Diplomacy and Insight checks.",
+    "description": "High-density civic conditioning grants a +2 species bonus on Diplomacy and Insight checks.",
     "mechanics": "+2 racial bonus on Diplomacy and Insight checks",
     "mechanic": "+2 racial bonus on Diplomacy and Insight checks",
     "rules": "Basic Species Trait (1 CP).",
@@ -1716,7 +1773,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Urbanite\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nCosmopolitan intuition tuned to dense cityscapes, civic crowds, and social reading.\n\n## Mechanics & Benefit\n+2 racial bonus on Diplomacy and Insight checks",
+    "body": "# Urbanite\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nHigh-density civic conditioning grants a +2 species bonus on Diplomacy and Insight checks.\n\n## Mechanics & Benefit\nHigh-density civic conditioning grants a +2 species bonus on Diplomacy and Insight checks.",
     "notes": "[Modifier] +2 to Diplomacy\n[Modifier] +2 to Insight\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +2 to Diplomacy",
@@ -1725,8 +1782,8 @@ export const SPECIES_TRAITS_BASIC = [
     ]
   },
   {
-    "id": "trait-water-sense",
-    "name": "Water-Sense",
+    "id": "trait-verdant-overlay",
+    "name": "Verdant Overlay",
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Basic",
@@ -1739,15 +1796,44 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Hydro-pressure lateral organs that detect movement and vibrations through liquid mediums.",
-    "description": "Hydro-pressure lateral organs that detect movement and vibrations through liquid mediums.",
+    "desc": "Humanoid plant-symbiotic morphological overlay atop the Verdant chassis.",
+    "description": "Humanoid plant-symbiotic morphological overlay atop the Verdant chassis.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Basic Species Trait (1 CP).",
+    "special_rules": "Basic Species Trait (1 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Verdant Overlay\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nHumanoid plant-symbiotic morphological overlay atop the Verdant chassis.\n\n## Mechanics & Benefit\nHumanoid plant-symbiotic morphological overlay atop the Verdant chassis.",
+    "notes": "[Rule] Basic Species Trait (1 CP).",
+    "notesList": [
+      "[Rule] Basic Species Trait (1 CP)."
+    ]
+  },
+  {
+    "id": "trait-water-sense",
+    "name": "Water-Sense",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Basic",
+    "classification": "Sensory",
+    "type": "Sensory",
+    "cp": 1,
+    "bp": 1,
+    "costs": {
+      "cp": 1,
+      "bp": 1
+    },
+    "is_ranked": false,
+    "desc": "Lateral-line pressure receptors grant Blindsense out to 30 ft / 10 m against any creature or moving object in contact with the same continuous body of water.",
+    "description": "Lateral-line pressure receptors grant Blindsense out to 30 ft / 10 m against any creature or moving object in contact with the same continuous body of water.",
     "mechanics": "Blindsense 30 feet against creatures touching the same body of water",
     "mechanic": "Blindsense 30 feet against creatures touching the same body of water",
     "rules": "Basic Species Trait (1 CP).",
     "special_rules": "Basic Species Trait (1 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Water-Sense\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Species Trait\n**CP Cost**: 1\n\n## Description\nHydro-pressure lateral organs that detect movement and vibrations through liquid mediums.\n\n## Mechanics & Benefit\nBlindsense 30 feet against creatures touching the same body of water",
+    "body": "# Water-Sense\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nLateral-line pressure receptors grant Blindsense out to 30 ft / 10 m against any creature or moving object in contact with the same continuous body of water.\n\n## Mechanics & Benefit\nLateral-line pressure receptors grant Blindsense out to 30 ft / 10 m against any creature or moving object in contact with the same continuous body of water.",
     "notes": "[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Rule] Basic Species Trait (1 CP)."
@@ -1794,6 +1880,77 @@ export const SPECIES_TRAITS_ADVANCED = [
     ]
   },
   {
+    "id": "trait-adapted-advanced",
+    "name": "Adapted (Multi-Biome)",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Comprehensive environmental acclimation across multiple hostile atmospheres and extreme biomes.",
+    "description": "Comprehensive environmental acclimation across multiple hostile atmospheres and extreme biomes.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Adapted (Multi-Biome)\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nComprehensive environmental acclimation across multiple hostile atmospheres and extreme biomes.\n\n## Mechanics & Benefit\nComprehensive environmental acclimation across multiple hostile atmospheres and extreme biomes.",
+    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
+    "id": "trait-adaptive-aspects",
+    "name": "Adaptive Aspects",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Meta",
+    "type": "Meta",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Modular aspect switching (4 chosen features/traits/skills, 1 active at a time via Light Rest).",
+    "description": "Modular aspect switching (4 chosen features/traits/skills, 1 active at a time via Light Rest).",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Adaptive Aspects\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nModular aspect switching (4 chosen features/traits/skills, 1 active at a time via Light Rest).\n\n## Mechanics & Benefit\nModular aspect switching (4 chosen features/traits/skills, 1 active at a time via Light Rest).",
+    "modifier_options": {
+      "enabled": true,
+      "mode": "group_pool",
+      "group_keys": [
+        "mental_knowledges",
+        "mental_vocations",
+        "physical"
+      ],
+      "group_label": "Knowledge, Engineering & Piloting Skills",
+      "max_skills": 1,
+      "value": 2
+    },
+    "notes": "[Skill Group Choice] Pick up to 1 skills (+2)\n[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Skill Group Choice] Pick up to 1 skills (+2)",
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
     "id": "trait-adaptive-features",
     "name": "Adaptive Features",
     "category": "traits",
@@ -1808,15 +1965,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Metamorphic physiology capable of reconfiguring active biological traits during rest.",
-    "description": "Metamorphic physiology capable of reconfiguring active biological traits during rest.",
+    "desc": "Epigenetic or modular neural plasticity allows swapping between designated species-compatible Features during a 1-hour Light Rest (Ranked — 1 swappable Feature slot per rank).",
+    "description": "Epigenetic or modular neural plasticity allows swapping between designated species-compatible Features during a 1-hour Light Rest (Ranked — 1 swappable Feature slot per rank).",
     "mechanics": "May swap between specific designated features during a Light Rest (Ranked)",
     "mechanic": "May swap between specific designated features during a Light Rest (Ranked)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Adaptive Features\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nMetamorphic physiology capable of reconfiguring active biological traits during rest.\n\n## Mechanics & Benefit\nMay swap between specific designated features during a Light Rest (Ranked)",
+    "body": "# Adaptive Features\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nEpigenetic or modular neural plasticity allows swapping between designated species-compatible Features during a 1-hour Light Rest (Ranked — 1 swappable Feature slot per rank).\n\n## Mechanics & Benefit\nEpigenetic or modular neural plasticity allows swapping between designated species-compatible Features during a 1-hour Light Rest (Ranked — 1 swappable Feature slot per rank).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -1828,8 +1985,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Trained",
+    "type": "Trained",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -1837,15 +1994,23 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Modular cognitive pathways that reallocate skill proficiencies as needed.",
-    "description": "Modular cognitive pathways that reallocate skill proficiencies as needed.",
+    "desc": "Grants a floating pool of 4 Skill Ranks that may be reassigned across eligible skills during a 1-hour Light Rest (Ranked — +4 floating Skill Ranks per rank, respecting the Rank 11 Creation Cap / Rank 20 Base Cap per LAW-43).",
+    "description": "Grants a floating pool of 4 Skill Ranks that may be reassigned across eligible skills during a 1-hour Light Rest (Ranked — +4 floating Skill Ranks per rank, respecting the Rank 11 Creation Cap / Rank 20 Base Cap per LAW-43).",
     "mechanics": "4-point skill bonus pool that can be reassigned (Ranked)",
     "mechanic": "4-point skill bonus pool that can be reassigned (Ranked)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "Floating",
+        "type": "skill",
+        "value": 4,
+        "mode": "inherent",
+        "description": "+4 to Floating"
+      }
+    ],
     "package_traits": [],
-    "body": "# Adaptive Skill Set\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nModular cognitive pathways that reallocate skill proficiencies as needed.\n\n## Mechanics & Benefit\n4-point skill bonus pool that can be reassigned (Ranked)",
+    "body": "# Adaptive Skill Set\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nGrants a floating pool of 4 Skill Ranks that may be reassigned across eligible skills during a 1-hour Light Rest (Ranked — +4 floating Skill Ranks per rank, respecting the Rank 11 Creation Cap / Rank 20 Base Cap per LAW-43).\n\n## Mechanics & Benefit\nGrants a floating pool of 4 Skill Ranks that may be reassigned across eligible skills during a 1-hour Light Rest (Ranked — +4 floating Skill Ranks per rank, respecting the Rank 11 Creation Cap / Rank 20 Base Cap per LAW-43).",
     "modifier_options": {
       "enabled": true,
       "mode": "group_pool",
@@ -1871,8 +2036,9 @@ export const SPECIES_TRAITS_ADVANCED = [
       "max_skills": 2,
       "value": 2
     },
-    "notes": "[Skill Group Choice] Pick up to 2 skills (+2)\n[Rule] Advanced Species Trait (2 CP).",
+    "notes": "[Modifier] +4 to Floating\n[Skill Group Choice] Pick up to 2 skills (+2)\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
+      "[Modifier] +4 to Floating",
       "[Skill Group Choice] Pick up to 2 skills (+2)",
       "[Rule] Advanced Species Trait (2 CP)."
     ]
@@ -1892,15 +2058,44 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Secondary pair of functional limbs such as arms, tentacles, or manipulators.",
-    "description": "Secondary pair of functional limbs such as arms, tentacles, or manipulators.",
+    "desc": "Possesses an extra pair of functional prehensile limbs (secondary arms, manipulator tendrils, or grasping appendages) capable of holding items and assisting climbs and grapples.",
+    "description": "Possesses an extra pair of functional prehensile limbs (secondary arms, manipulator tendrils, or grasping appendages) capable of holding items and assisting climbs and grapples.",
     "mechanics": "Grants an additional pair of prehensile limbs (arms, tentacles, or other)",
     "mechanic": "Grants an additional pair of prehensile limbs (arms, tentacles, or other)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Additional Limbs\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nSecondary pair of functional limbs such as arms, tentacles, or manipulators.\n\n## Mechanics & Benefit\nGrants an additional pair of prehensile limbs (arms, tentacles, or other)",
+    "body": "# Additional Limbs\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nPossesses an extra pair of functional prehensile limbs (secondary arms, manipulator tendrils, or grasping appendages) capable of holding items and assisting climbs and grapples.\n\n## Mechanics & Benefit\nPossesses an extra pair of functional prehensile limbs (secondary arms, manipulator tendrils, or grasping appendages) capable of holding items and assisting climbs and grapples.",
+    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
+    "id": "trait-advanced-sense",
+    "name": "Advanced Sense",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Sensory",
+    "type": "Sensory",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Enhanced analytical sensory specialization per LAW-28.",
+    "description": "Enhanced analytical sensory specialization per LAW-28.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Advanced Sense\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nEnhanced analytical sensory specialization per LAW-28.\n\n## Mechanics & Benefit\nEnhanced analytical sensory specialization per LAW-28.",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -1992,15 +2187,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Arrested cellular senescence that prevents physical deterioration over time.",
-    "description": "Arrested cellular senescence that prevents physical deterioration over time.",
+    "desc": "Telomeric or metaphysical stasis: suffers zero physical aging penalties to STR, AGI, or STA and displays no outward signs of senescence (still mortal to trauma, disease, and natural lifespan ceiling unless paired with Immortal).",
+    "description": "Telomeric or metaphysical stasis: suffers zero physical aging penalties to STR, AGI, or STA and displays no outward signs of senescence (still mortal to trauma, disease, and natural lifespan ceiling unless paired with Immortal).",
     "mechanics": "Suffers no aging penalties and shows no physical signs of aging",
     "mechanic": "Suffers no aging penalties and shows no physical signs of aging",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Ageless\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nArrested cellular senescence that prevents physical deterioration over time.\n\n## Mechanics & Benefit\nSuffers no aging penalties and shows no physical signs of aging",
+    "body": "# Ageless\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nTelomeric or metaphysical stasis: suffers zero physical aging penalties to STR, AGI, or STA and displays no outward signs of senescence (still mortal to trauma, disease, and natural lifespan ceiling unless paired with Immortal).\n\n## Mechanics & Benefit\nTelomeric or metaphysical stasis: suffers zero physical aging penalties to STR, AGI, or STA and displays no outward signs of senescence (still mortal to trauma, disease, and natural lifespan ceiling unless paired with Immortal).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -2012,8 +2207,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Sensory",
+    "type": "Sensory",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -2021,8 +2216,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Compound or multi-directional ocular organs providing a 360-degree field of view.",
-    "description": "Compound or multi-directional ocular organs providing a 360-degree field of view.",
+    "desc": "Multi-faceted compound eyes or 360-degree ocular arrays grant a +4 species bonus on visual Alertness checks and complete immunity to Flanking.",
+    "description": "Multi-faceted compound eyes or 360-degree ocular arrays grant a +4 species bonus on visual Alertness checks and complete immunity to Flanking.",
     "mechanics": "+4 racial bonus on Perception checks and immunity to flanking",
     "mechanic": "+4 racial bonus on Perception checks and immunity to flanking",
     "rules": "Advanced Species Trait (2 CP).",
@@ -2037,7 +2232,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# All-Around Vision\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nCompound or multi-directional ocular organs providing a 360-degree field of view.\n\n## Mechanics & Benefit\n+4 racial bonus on Perception checks and immunity to flanking",
+    "body": "# All-Around Vision\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nMulti-faceted compound eyes or 360-degree ocular arrays grant a +4 species bonus on visual Alertness checks and complete immunity to Flanking.\n\n## Mechanics & Benefit\nMulti-faceted compound eyes or 360-degree ocular arrays grant a +4 species bonus on visual Alertness checks and complete immunity to Flanking.",
     "notes": "[Modifier] +4 to Alertness\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +4 to Alertness",
@@ -2059,8 +2254,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Advanced cellular plasticity allowing changes to appearance, gender, and minor physical traits.",
-    "description": "Advanced cellular plasticity allowing changes to appearance, gender, and minor physical traits.",
+    "desc": "Controlled morphic plasticity alters facial and body appearance (+5 Disguise), biological sex or gender presentation, vocal pitch, and minor cosmetic species markers at will.",
+    "description": "Controlled morphic plasticity alters facial and body appearance (+5 Disguise), biological sex or gender presentation, vocal pitch, and minor cosmetic species markers at will.",
     "mechanics": "Change appearance (+5 Disguise), gender, and adjust minor traits within base category",
     "mechanic": "Change appearance (+5 Disguise), gender, and adjust minor traits within base category",
     "rules": "Advanced Species Trait (2 CP).",
@@ -2075,10 +2270,48 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Alter Form (Adv)\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nAdvanced cellular plasticity allowing changes to appearance, gender, and minor physical traits.\n\n## Mechanics & Benefit\nChange appearance (+5 Disguise), gender, and adjust minor traits within base category",
+    "body": "# Alter Form (Adv)\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nControlled morphic plasticity alters facial and body appearance (+5 Disguise), biological sex or gender presentation, vocal pitch, and minor cosmetic species markers at will.\n\n## Mechanics & Benefit\nControlled morphic plasticity alters facial and body appearance (+5 Disguise), biological sex or gender presentation, vocal pitch, and minor cosmetic species markers at will.",
     "notes": "[Modifier] +5 to Disguise\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +5 to Disguise",
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
+    "id": "trait-alter-form-minor",
+    "name": "Alter Form (Minor)",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "At-will cosmetic humanoid morphing granting +5 species bonus to Disguise checks without requiring Awakened.",
+    "description": "At-will cosmetic humanoid morphing granting +5 species bonus to Disguise checks without requiring Awakened.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [
+      {
+        "target": "Species bonus to Disguise",
+        "type": "skill",
+        "value": 5,
+        "mode": "inherent",
+        "description": "+5 to Species bonus to Disguise"
+      }
+    ],
+    "package_traits": [],
+    "body": "# Alter Form (Minor)\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nAt-will cosmetic humanoid morphing granting +5 species bonus to Disguise checks without requiring Awakened.\n\n## Mechanics & Benefit\nAt-will cosmetic humanoid morphing granting +5 species bonus to Disguise checks without requiring Awakened.",
+    "notes": "[Modifier] +5 to Species bonus to Disguise\n[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Modifier] +5 to Species bonus to Disguise",
       "[Rule] Advanced Species Trait (2 CP)."
     ]
   },
@@ -2097,17 +2330,55 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Dimorphic or metamorphic biology possessing a second natural physical form.",
-    "description": "Dimorphic or metamorphic biology possessing a second natural physical form.",
+    "desc": "Possesses a second natural biological form (such as a beast, hybrid, or humanoid Biform); because both states are true native forms, the character does not involuntarily revert if shapechange effects are suppressed.",
+    "description": "Possesses a second natural biological form (such as a beast, hybrid, or humanoid Biform); because both states are true native forms, the character does not involuntarily revert if shapechange effects are suppressed.",
     "mechanics": "Can shift into an additional natural form",
     "mechanic": "Can shift into an additional natural form",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Alternate Form\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nDimorphic or metamorphic biology possessing a second natural physical form.\n\n## Mechanics & Benefit\nCan shift into an additional natural form",
+    "body": "# Alternate Form\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nPossesses a second natural biological form (such as a beast, hybrid, or humanoid Biform); because both states are true native forms, the character does not involuntarily revert if shapechange effects are suppressed.\n\n## Mechanics & Benefit\nPossesses a second natural biological form (such as a beast, hybrid, or humanoid Biform); because both states are true native forms, the character does not involuntarily revert if shapechange effects are suppressed.",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
+    "id": "trait-animal-affinity",
+    "name": "Animal Affinity",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Social",
+    "type": "Social",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Deep instinctual rapport with wild fauna, granting Advantage on calm animal interaction and handling.",
+    "description": "Deep instinctual rapport with wild fauna, granting Advantage on calm animal interaction and handling.",
+    "mechanics": "Gain a **+2 Bonus** to **Knowledge (Survival)** (1.07.Mental.Knowledge.N_T) and **Vocation (Handler)** (1.07.Mental.Vocation.H_W) checks regarding handling, riding, calming, or taming animals, and you can alter and shift an animal's attitude **one step faster** than normal along the NPC Attitude Ladder.\n  * **Companion & Mount Integration:** Applies fully when training, calming, or directing working mounts, wild planetary fauna, or a **40-CP Modular Beast Companion** (99.Companion.FormPackages).",
+    "mechanic": "Gain a **+2 Bonus** to **Knowledge (Survival)** (1.07.Mental.Knowledge.N_T) and **Vocation (Handler)** (1.07.Mental.Vocation.H_W) checks regarding handling, riding, calming, or taming animals, and you can alter and shift an animal's attitude **one step faster** than normal along the NPC Attitude Ladder.\n  * **Companion & Mount Integration:** Applies fully when training, calming, or directing working mounts, wild planetary fauna, or a **40-CP Modular Beast Companion** (99.Companion.FormPackages).",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [
+      {
+        "target": "Survival",
+        "type": "skill",
+        "value": 2,
+        "mode": "inherent",
+        "description": "+2 to Survival"
+      }
+    ],
+    "package_traits": [],
+    "body": "# Animal Affinity\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nDeep instinctual rapport with wild fauna, granting Advantage on calm animal interaction and handling.\n\n## Mechanics & Benefit\nDeep instinctual rapport with wild fauna, granting Advantage on calm animal interaction and handling.",
+    "notes": "[Modifier] +2 to Survival\n[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Modifier] +2 to Survival",
       "[Rule] Advanced Species Trait (2 CP)."
     ]
   },
@@ -2164,8 +2435,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Hydrodynamic musculature that generates immense leverage when submerged.",
-    "description": "Hydrodynamic musculature that generates immense leverage when submerged.",
+    "desc": "Submerged leverage treats the creature as 1 Size Category larger for Combat Modifiers, Strength checks, carrying mass, and combat maneuvers while fully in water.",
+    "description": "Submerged leverage treats the creature as 1 Size Category larger for Combat Modifiers, Strength checks, carrying mass, and combat maneuvers while fully in water.",
     "mechanics": "+1 effective size category for Combat, Strength, and physical checks while in water",
     "mechanic": "+1 effective size category for Combat, Strength, and physical checks while in water",
     "rules": "Advanced Species Trait (2 CP).",
@@ -2181,7 +2452,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Aquatic Strength\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nHydrodynamic musculature that generates immense leverage when submerged.\n\n## Mechanics & Benefit\n+1 effective size category for Combat, Strength, and physical checks while in water",
+    "body": "# Aquatic Strength\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nSubmerged leverage treats the creature as 1 Size Category larger for Combat Modifiers, Strength checks, carrying mass, and combat maneuvers while fully in water.\n\n## Mechanics & Benefit\nSubmerged leverage treats the creature as 1 Size Category larger for Combat Modifiers, Strength checks, carrying mass, and combat maneuvers while fully in water.",
     "notes": "[Modifier] +1 Size Category for Strength/Combat checks in water\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +1 Size Category for Strength/Combat checks in water",
@@ -2194,8 +2465,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Movement",
+    "type": "Movement",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -2203,8 +2474,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Streamlined aquatic anatomy adapted for effortless underwater propulsion.",
-    "description": "Streamlined aquatic anatomy adapted for effortless underwater propulsion.",
+    "desc": "Hydrodynamic mastery grants a +4 species bonus on Athletics (Swimming) checks and permits Taking 10 on Swimming checks even when distracted or endangered.",
+    "description": "Hydrodynamic mastery grants a +4 species bonus on Athletics (Swimming) checks and permits Taking 10 on Swimming checks even when distracted or endangered.",
     "mechanics": "+4 racial bonus on Swim checks and may always Take 10 on Swim checks",
     "mechanic": "+4 racial bonus on Swim checks and may always Take 10 on Swim checks",
     "rules": "Advanced Species Trait (2 CP).",
@@ -2226,7 +2497,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Aquatic\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nStreamlined aquatic anatomy adapted for effortless underwater propulsion.\n\n## Mechanics & Benefit\n+4 racial bonus on Swim checks and may always Take 10 on Swim checks",
+    "body": "# Aquatic\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nHydrodynamic mastery grants a +4 species bonus on Athletics (Swimming) checks and permits Taking 10 on Swimming checks even when distracted or endangered.\n\n## Mechanics & Benefit\nHydrodynamic mastery grants a +4 species bonus on Athletics (Swimming) checks and permits Taking 10 on Swimming checks even when distracted or endangered.",
     "notes": "[Modifier] May take 10 on Athletics Checks\n[Modifier] +4 to Athletics\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] May take 10 on Athletics Checks",
@@ -2249,15 +2520,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Self-sustaining metabolic synthesis that bypasses the need for conventional food and water.",
-    "description": "Self-sustaining metabolic synthesis that bypasses the need for conventional food and water.",
+    "desc": "Sustains life entirely off ambient light, background radiation, or chemosynthesis without requiring solid food or potable water; retains digestive capability to consume bio-elixirs and medical compounds for full benefit.",
+    "description": "Sustains life entirely off ambient light, background radiation, or chemosynthesis without requiring solid food or potable water; retains digestive capability to consume bio-elixirs and medical compounds for full benefit.",
     "mechanics": "Does not require food or drink; may still consume elixirs for their effects",
     "mechanic": "Does not require food or drink; may still consume elixirs for their effects",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Autotroph\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nSelf-sustaining metabolic synthesis that bypasses the need for conventional food and water.\n\n## Mechanics & Benefit\nDoes not require food or drink; may still consume elixirs for their effects",
+    "body": "# Autotroph\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nSustains life entirely off ambient light, background radiation, or chemosynthesis without requiring solid food or potable water; retains digestive capability to consume bio-elixirs and medical compounds for full benefit.\n\n## Mechanics & Benefit\nSustains life entirely off ambient light, background radiation, or chemosynthesis without requiring solid food or potable water; retains digestive capability to consume bio-elixirs and medical compounds for full benefit.",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -2374,6 +2645,64 @@ export const SPECIES_TRAITS_ADVANCED = [
     "modifiers": [],
     "package_traits": [],
     "body": "# Awakened (Energy/Illusion)\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nInnate power over electromagnetic photons, prismatic light refractions, and sensory phantasms.\n\n## Mechanics & Benefit\nGrants innate access to the Attune skill and Illusion/Energy manipulation, creating photorealistic sensory holographic illusions and manipulating light wavelengths",
+    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
+    "id": "trait-awakened-energy",
+    "name": "Awakened (Energy)",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Meta",
+    "type": "Meta",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Innate Resonance awakening to the Energy (Force) Metaphysical Discipline.",
+    "description": "Innate Resonance awakening to the Energy (Force) Metaphysical Discipline.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Awakened (Energy)\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nInnate Resonance awakening to the Energy (Force) Metaphysical Discipline.\n\n## Mechanics & Benefit\nInnate Resonance awakening to the Energy (Force) Metaphysical Discipline.",
+    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
+    "id": "trait-awakened-illusion",
+    "name": "Awakened (Illusion)",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Meta",
+    "type": "Meta",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Innate Resonance awakening to the Illusion (Shadow) Metaphysical Discipline.",
+    "description": "Innate Resonance awakening to the Illusion (Shadow) Metaphysical Discipline.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Awakened (Illusion)\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nInnate Resonance awakening to the Illusion (Shadow) Metaphysical Discipline.\n\n## Mechanics & Benefit\nInnate Resonance awakening to the Illusion (Shadow) Metaphysical Discipline.",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -2604,8 +2933,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Sensory",
+    "type": "Sensory",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -2613,15 +2942,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Non-visual sensory organs that detect nearby creatures and objects through air or vibration.",
-    "description": "Non-visual sensory organs that detect nearby creatures and objects through air or vibration.",
+    "desc": "Echolocation, electroreception, or micro-vibrational organs detect the square/location of unseen creatures and objects within a 30 ft / 10 m Radius or 60 ft / 20 m Cone (targets retain partial concealment compared against pinpointed Blindsight; pairs with Advanced Sense [2 CP] per LAW-28).",
+    "description": "Echolocation, electroreception, or micro-vibrational organs detect the square/location of unseen creatures and objects within a 30 ft / 10 m Radius or 60 ft / 20 m Cone (targets retain partial concealment compared against pinpointed Blindsight; pairs with Advanced Sense [2 CP] per LAW-28).",
     "mechanics": "Sense unseen objects in a 30 ft radius or 60 ft cone",
     "mechanic": "Sense unseen objects in a 30 ft radius or 60 ft cone",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Blind Sense\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nNon-visual sensory organs that detect nearby creatures and objects through air or vibration.\n\n## Mechanics & Benefit\nSense unseen objects in a 30 ft radius or 60 ft cone",
+    "body": "# Blind Sense\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nEcholocation, electroreception, or micro-vibrational organs detect the square/location of unseen creatures and objects within a 30 ft / 10 m Radius or 60 ft / 20 m Cone (targets retain partial concealment compared against pinpointed Blindsight; pairs with Advanced Sense [2 CP] per LAW-28).\n\n## Mechanics & Benefit\nEcholocation, electroreception, or micro-vibrational organs detect the square/location of unseen creatures and objects within a 30 ft / 10 m Radius or 60 ft / 20 m Cone (targets retain partial concealment compared against pinpointed Blindsight; pairs with Advanced Sense [2 CP] per LAW-28).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -2671,15 +3000,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Reactive morphic physiology that reconfigures to survive hostile environments.",
-    "description": "Reactive morphic physiology that reconfigures to survive hostile environments.",
+    "desc": "Reactive physiological shift reconfigures lungs, pores, and thermal regulation to become compatible with a newly entered planetary environment (1-minute transition).",
+    "description": "Reactive physiological shift reconfigures lungs, pores, and thermal regulation to become compatible with a newly entered planetary environment (1-minute transition).",
     "mechanics": "Shift physiology to become compatible with a new environment",
     "mechanic": "Shift physiology to become compatible with a new environment",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Bodyform Adaptation\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nReactive morphic physiology that reconfigures to survive hostile environments.\n\n## Mechanics & Benefit\nShift physiology to become compatible with a new environment",
+    "body": "# Bodyform Adaptation\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nReactive physiological shift reconfigures lungs, pores, and thermal regulation to become compatible with a newly entered planetary environment (1-minute transition).\n\n## Mechanics & Benefit\nReactive physiological shift reconfigures lungs, pores, and thermal regulation to become compatible with a newly entered planetary environment (1-minute transition).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -2700,15 +3029,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Controlled morphic growth of supplemental limbs or propulsion organs.",
-    "description": "Controlled morphic growth of supplemental limbs or propulsion organs.",
+    "desc": "Morphic cellular shift grows or retracts functional additional appendages on demand (2 arms, legs, tentacles, gliding wings, or aquatic fins).",
+    "description": "Morphic cellular shift grows or retracts functional additional appendages on demand (2 arms, legs, tentacles, gliding wings, or aquatic fins).",
     "mechanics": "Shapechange to gain 2 additional limbs (arms, legs, tentacles, wings, or fins)",
     "mechanic": "Shapechange to gain 2 additional limbs (arms, legs, tentacles, wings, or fins)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Bodyform Appendages\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nControlled morphic growth of supplemental limbs or propulsion organs.\n\n## Mechanics & Benefit\nShapechange to gain 2 additional limbs (arms, legs, tentacles, wings, or fins)",
+    "body": "# Bodyform Appendages\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nMorphic cellular shift grows or retracts functional additional appendages on demand (2 arms, legs, tentacles, gliding wings, or aquatic fins).\n\n## Mechanics & Benefit\nMorphic cellular shift grows or retracts functional additional appendages on demand (2 arms, legs, tentacles, gliding wings, or aquatic fins).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -2729,8 +3058,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Enhanced morphic carapace capable of manifesting specialized defensive adaptations.",
-    "description": "Enhanced morphic carapace capable of manifesting specialized defensive adaptations.",
+    "desc": "Upgraded Bodyform Armor lattice granting +1 modular armor upgrade option slot when shifted (Ranked; Req: Bodyform Armor).",
+    "description": "Upgraded Bodyform Armor lattice granting +1 modular armor upgrade option slot when shifted (Ranked; Req: Bodyform Armor).",
     "mechanics": "Upgrades Bodyform Armor with +1 option slot (Ranked)",
     "mechanic": "Upgrades Bodyform Armor with +1 option slot (Ranked)",
     "rules": "Advanced Species Trait (2 CP).",
@@ -2745,7 +3074,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Bodyform Armor Opts\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nEnhanced morphic carapace capable of manifesting specialized defensive adaptations.\n\n## Mechanics & Benefit\nUpgrades Bodyform Armor with +1 option slot (Ranked)",
+    "body": "# Bodyform Armor Opts\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nUpgraded Bodyform Armor lattice granting +1 modular armor upgrade option slot when shifted (Ranked; Req: Bodyform Armor).\n\n## Mechanics & Benefit\nUpgraded Bodyform Armor lattice granting +1 modular armor upgrade option slot when shifted (Ranked; Req: Bodyform Armor).",
     "notes": "[Modifier] +1 to Option slot\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +1 to Option slot",
@@ -2767,17 +3096,26 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Morphic dermal hardening that forms a protective outer shell on command.",
-    "description": "Morphic dermal hardening that forms a protective outer shell on command.",
+    "desc": "Morphic shift hardens the outer dermis into a protective carapace or chitinous plate layer granting Biological Domain DR 4 (stacking across Cybernetic, Metaphysical, and Wearable domains via Diminishing Returns per LAW-03 & LAW-53).",
+    "description": "Morphic shift hardens the outer dermis into a protective carapace or chitinous plate layer granting Biological Domain DR 4 (stacking across Cybernetic, Metaphysical, and Wearable domains via Diminishing Returns per LAW-03 & LAW-53).",
     "mechanics": "Shapechange to gain a natural protective armor layer",
     "mechanic": "Shapechange to gain a natural protective armor layer",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "armor-dr",
+        "type": "combat",
+        "value": 4,
+        "mode": "inherent",
+        "description": "+4 DR"
+      }
+    ],
     "package_traits": [],
-    "body": "# Bodyform Armor\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nMorphic dermal hardening that forms a protective outer shell on command.\n\n## Mechanics & Benefit\nShapechange to gain a natural protective armor layer",
-    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "body": "# Bodyform Armor\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nMorphic shift hardens the outer dermis into a protective carapace or chitinous plate layer granting Biological Domain DR 4 (stacking across Cybernetic, Metaphysical, and Wearable domains via Diminishing Returns per LAW-03 & LAW-53).\n\n## Mechanics & Benefit\nMorphic shift hardens the outer dermis into a protective carapace or chitinous plate layer granting Biological Domain DR 4 (stacking across Cybernetic, Metaphysical, and Wearable domains via Diminishing Returns per LAW-03 & LAW-53).",
+    "notes": "[Modifier] +4 DR\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
+      "[Modifier] +4 DR",
       "[Rule] Advanced Species Trait (2 CP)."
     ]
   },
@@ -2796,17 +3134,26 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Directed genetic plasticity allowing temporary manifestation of racial traits.",
-    "description": "Directed genetic plasticity allowing temporary manifestation of racial traits.",
+    "desc": "Controlled somatic metamorphosis temporarily manifests any 1 Basic or Advanced Species Trait whose prerequisites the character satisfies (Ranked — +1 active morphed trait per rank).",
+    "description": "Controlled somatic metamorphosis temporarily manifests any 1 Basic or Advanced Species Trait whose prerequisites the character satisfies (Ranked — +1 active morphed trait per rank).",
     "mechanics": "Shift to gain any Racial Trait for which prerequisites are met (Ranked)",
     "mechanic": "Shift to gain any Racial Trait for which prerequisites are met (Ranked)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "Active morphed trait per rank",
+        "type": "skill",
+        "value": 1,
+        "mode": "inherent",
+        "description": "+1 to Active morphed trait per rank"
+      }
+    ],
     "package_traits": [],
-    "body": "# Bodyform Mutation\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nDirected genetic plasticity allowing temporary manifestation of racial traits.\n\n## Mechanics & Benefit\nShift to gain any Racial Trait for which prerequisites are met (Ranked)",
-    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "body": "# Bodyform Mutation\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nControlled somatic metamorphosis temporarily manifests any 1 Basic or Advanced Species Trait whose prerequisites the character satisfies (Ranked — +1 active morphed trait per rank).\n\n## Mechanics & Benefit\nControlled somatic metamorphosis temporarily manifests any 1 Basic or Advanced Species Trait whose prerequisites the character satisfies (Ranked — +1 active morphed trait per rank).",
+    "notes": "[Modifier] +1 to Active morphed trait per rank\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
+      "[Modifier] +1 to Active morphed trait per rank",
       "[Rule] Advanced Species Trait (2 CP)."
     ]
   },
@@ -2825,15 +3172,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Mass-shifting cellular structure capable of expanding or compressing physical stature.",
-    "description": "Mass-shifting cellular structure capable of expanding or compressing physical stature.",
+    "desc": "Mass-shifting cellular expansion or compression alters the character's Size Category by 1 step up or 1 step down (applying standard 1.10 SCALING modifiers).",
+    "description": "Mass-shifting cellular expansion or compression alters the character's Size Category by 1 step up or 1 step down (applying standard 1.10 SCALING modifiers).",
     "mechanics": "Shapechange to alter size category 1 step up or down",
     "mechanic": "Shapechange to alter size category 1 step up or down",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Bodyform Sizing\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nMass-shifting cellular structure capable of expanding or compressing physical stature.\n\n## Mechanics & Benefit\nShapechange to alter size category 1 step up or down",
+    "body": "# Bodyform Sizing\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nMass-shifting cellular expansion or compression alters the character's Size Category by 1 step up or 1 step down (applying standard 1.10 SCALING modifiers).\n\n## Mechanics & Benefit\nMass-shifting cellular expansion or compression alters the character's Size Category by 1 step up or 1 step down (applying standard 1.10 SCALING modifiers).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -2854,15 +3201,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Internal biomechanical reconfiguration that redistributes physical attributes.",
-    "description": "Internal biomechanical reconfiguration that redistributes physical attributes.",
+    "desc": "Reallocates points among Physical Attribute scores (STR, AGI, STA) in equal 1-for-1 trade (+1/-1 per rank) once per day, lasting for the entire 24-hour cycle (Ranked).",
+    "description": "Reallocates points among Physical Attribute scores (STR, AGI, STA) in equal 1-for-1 trade (+1/-1 per rank) once per day, lasting for the entire 24-hour cycle (Ranked).",
     "mechanics": "Once per day, reallocate Physical Ability scores in equal trade for the entire day (Ranked)",
     "mechanic": "Once per day, reallocate Physical Ability scores in equal trade for the entire day (Ranked)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Bodyform Structure\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nInternal biomechanical reconfiguration that redistributes physical attributes.\n\n## Mechanics & Benefit\nOnce per day, reallocate Physical Ability scores in equal trade for the entire day (Ranked)",
+    "body": "# Bodyform Structure\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nReallocates points among Physical Attribute scores (STR, AGI, STA) in equal 1-for-1 trade (+1/-1 per rank) once per day, lasting for the entire 24-hour cycle (Ranked).\n\n## Mechanics & Benefit\nReallocates points among Physical Attribute scores (STR, AGI, STA) in equal 1-for-1 trade (+1/-1 per rank) once per day, lasting for the entire 24-hour cycle (Ranked).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -2883,8 +3230,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Specialized morphic evolutions that enhance natural weaponry.",
-    "description": "Specialized morphic evolutions that enhance natural weaponry.",
+    "desc": "Upgraded Bodyform Weapons biomatrix granting +1 modular natural weapon trait or upgrade option slot (Ranked; Req: Bodyform Weapons).",
+    "description": "Upgraded Bodyform Weapons biomatrix granting +1 modular natural weapon trait or upgrade option slot (Ranked; Req: Bodyform Weapons).",
     "mechanics": "Upgrades Bodyform Weapons with +1 option slot (Ranked)",
     "mechanic": "Upgrades Bodyform Weapons with +1 option slot (Ranked)",
     "rules": "Advanced Species Trait (2 CP).",
@@ -2899,7 +3246,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Bodyform Weapon Opts\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nSpecialized morphic evolutions that enhance natural weaponry.\n\n## Mechanics & Benefit\nUpgrades Bodyform Weapons with +1 option slot (Ranked)",
+    "body": "# Bodyform Weapon Opts\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nUpgraded Bodyform Weapons biomatrix granting +1 modular natural weapon trait or upgrade option slot (Ranked; Req: Bodyform Weapons).\n\n## Mechanics & Benefit\nUpgraded Bodyform Weapons biomatrix granting +1 modular natural weapon trait or upgrade option slot (Ranked; Req: Bodyform Weapons).",
     "notes": "[Modifier] +1 to Option slot\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +1 to Option slot",
@@ -2921,15 +3268,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Morphic bone spurs, claws, or blades grown directly from the limbs.",
-    "description": "Morphic bone spurs, claws, or blades grown directly from the limbs.",
+    "desc": "Morphic shift extrudes hardened bone blades, claws, fangs, or calcified hammers granting Lethal Natural Weaponry scaled to current Size (1d6 Medium base; pairs with Martial Arts [2 CP] per LAW-30).",
+    "description": "Morphic shift extrudes hardened bone blades, claws, fangs, or calcified hammers granting Lethal Natural Weaponry scaled to current Size (1d6 Medium base; pairs with Martial Arts [2 CP] per LAW-30).",
     "mechanics": "Shapechange to gain Natural Weaponry scaled to current Size",
     "mechanic": "Shapechange to gain Natural Weaponry scaled to current Size",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Bodyform Weapons\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nMorphic bone spurs, claws, or blades grown directly from the limbs.\n\n## Mechanics & Benefit\nShapechange to gain Natural Weaponry scaled to current Size",
+    "body": "# Bodyform Weapons\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nMorphic shift extrudes hardened bone blades, claws, fangs, or calcified hammers granting Lethal Natural Weaponry scaled to current Size (1d6 Medium base; pairs with Martial Arts [2 CP] per LAW-30).\n\n## Mechanics & Benefit\nMorphic shift extrudes hardened bone blades, claws, fangs, or calcified hammers granting Lethal Natural Weaponry scaled to current Size (1d6 Medium base; pairs with Martial Arts [2 CP] per LAW-30).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -2950,15 +3297,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Calcified bone spurs and serrated growths that turn natural strikes into lethal trauma.",
-    "description": "Calcified bone spurs and serrated growths that turn natural strikes into lethal trauma.",
+    "desc": "Calcified bone spurs, serrated talons, or reinforced jaws double the character's Strength damage bonus (2 x STR) on all natural weapon attacks and deal Lethal Slashing, Piercing, or Blunt damage.",
+    "description": "Calcified bone spurs, serrated talons, or reinforced jaws double the character's Strength damage bonus (2 x STR) on all natural weapon attacks and deal Lethal Slashing, Piercing, or Blunt damage.",
     "mechanics": "Doubles Strength damage bonus on natural weapon attacks and deals Lethal damage",
     "mechanic": "Doubles Strength damage bonus on natural weapon attacks and deals Lethal damage",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Brutal\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nCalcified bone spurs and serrated growths that turn natural strikes into lethal trauma.\n\n## Mechanics & Benefit\nDoubles Strength damage bonus on natural weapon attacks and deals Lethal damage",
+    "body": "# Brutal\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nCalcified bone spurs, serrated talons, or reinforced jaws double the character's Strength damage bonus (2 x STR) on all natural weapon attacks and deal Lethal Slashing, Piercing, or Blunt damage.\n\n## Mechanics & Benefit\nCalcified bone spurs, serrated talons, or reinforced jaws double the character's Strength damage bonus (2 x STR) on all natural weapon attacks and deal Lethal Slashing, Piercing, or Blunt damage.",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -2979,8 +3326,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Chromatophore skin cells that actively shift color and pattern to match surroundings.",
-    "description": "Chromatophore skin cells that actively shift color and pattern to match surroundings.",
+    "desc": "Active dermal chromatophores grant a +5 species bonus on Stealth checks and allow Taking 10 on Stealth checks even while observed from cover or under stress.",
+    "description": "Active dermal chromatophores grant a +5 species bonus on Stealth checks and allow Taking 10 on Stealth checks even while observed from cover or under stress.",
     "mechanics": "+5 bonus to Stealth checks and may Take 10 on Stealth checks",
     "mechanic": "+5 bonus to Stealth checks and may Take 10 on Stealth checks",
     "rules": "Advanced Species Trait (2 CP).",
@@ -2995,7 +3342,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Chameleon\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nChromatophore skin cells that actively shift color and pattern to match surroundings.\n\n## Mechanics & Benefit\n+5 bonus to Stealth checks and may Take 10 on Stealth checks",
+    "body": "# Chameleon\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nActive dermal chromatophores grant a +5 species bonus on Stealth checks and allow Taking 10 on Stealth checks even while observed from cover or under stress.\n\n## Mechanics & Benefit\nActive dermal chromatophores grant a +5 species bonus on Stealth checks and allow Taking 10 on Stealth checks even while observed from cover or under stress.",
     "notes": "[Modifier] May take 10 on Stealth Checks\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] May take 10 on Stealth Checks",
@@ -3055,17 +3402,34 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Photosynthetic dermal cells that convert solar radiation directly into cellular energy.",
-    "description": "Photosynthetic dermal cells that convert solar radiation directly into cellular energy.",
+    "desc": "Photosynthetic cells provide daytime caloric sustenance and double natural Vitality and Health rest recovery (2 x [10 + STA] Light Rest Vitality; 2 x [5 + STA] Full Rest Health per LAW-23) while exposed to natural stellar sunlight or full-spectrum daylight lamps.",
+    "description": "Photosynthetic cells provide daytime caloric sustenance and double natural Vitality and Health rest recovery (2 x [10 + STA] Light Rest Vitality; 2 x [5 + STA] Full Rest Health per LAW-23) while exposed to natural stellar sunlight or full-spectrum daylight lamps.",
     "mechanics": "Gain sustenance and double natural healing rate while in daylight-equivalent light",
     "mechanic": "Gain sustenance and double natural healing rate while in daylight-equivalent light",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "While exposed to natural stellar sunlight",
+        "type": "skill",
+        "value": -23,
+        "mode": "penalty",
+        "description": "-23 to While exposed to natural stellar sunlight"
+      },
+      {
+        "target": "Full-spectrum daylight lamps",
+        "type": "skill",
+        "value": -23,
+        "mode": "penalty",
+        "description": "-23 to Full-spectrum daylight lamps"
+      }
+    ],
     "package_traits": [],
-    "body": "# Chloroplast\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nPhotosynthetic dermal cells that convert solar radiation directly into cellular energy.\n\n## Mechanics & Benefit\nGain sustenance and double natural healing rate while in daylight-equivalent light",
-    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "body": "# Chloroplast\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nPhotosynthetic cells provide daytime caloric sustenance and double natural Vitality and Health rest recovery (2 x [10 + STA] Light Rest Vitality; 2 x [5 + STA] Full Rest Health per LAW-23) while exposed to natural stellar sunlight or full-spectrum daylight lamps.\n\n## Mechanics & Benefit\nPhotosynthetic cells provide daytime caloric sustenance and double natural Vitality and Health rest recovery (2 x [10 + STA] Light Rest Vitality; 2 x [5 + STA] Full Rest Health per LAW-23) while exposed to natural stellar sunlight or full-spectrum daylight lamps.",
+    "notes": "[Penalty] -23 to While exposed to natural stellar sunlight\n[Penalty] -23 to Full-spectrum daylight lamps\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
+      "[Penalty] -23 to While exposed to natural stellar sunlight",
+      "[Penalty] -23 to Full-spectrum daylight lamps",
       "[Rule] Advanced Species Trait (2 CP)."
     ]
   },
@@ -3109,6 +3473,35 @@ export const SPECIES_TRAITS_ADVANCED = [
     ]
   },
   {
+    "id": "trait-communications",
+    "name": "Communications & Remote Links",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Encrypted 1 mile / 1.6 km transceiver suite supporting vessel telemetry and Free-Action drone Linked Commands.",
+    "description": "Encrypted 1 mile / 1.6 km transceiver suite supporting vessel telemetry and Free-Action drone Linked Commands.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Communications & Remote Links\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nEncrypted 1 mile / 1.6 km transceiver suite supporting vessel telemetry and Free-Action drone Linked Commands.\n\n## Mechanics & Benefit\nEncrypted 1 mile / 1.6 km transceiver suite supporting vessel telemetry and Free-Action drone Linked Commands.",
+    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
     "id": "trait-constriction",
     "name": "Constriction",
     "category": "traits",
@@ -3123,15 +3516,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Powerful coiling musculature capable of crushing grappled prey.",
-    "description": "Powerful coiling musculature capable of crushing grappled prey.",
+    "desc": "Serpentine or tentacular coils grant the benefits of Improved / Greater Grapple; each successful grapple maintenance check inflicts crushing Blunt damage equal to 2x Unarmed damage.",
+    "description": "Serpentine or tentacular coils grant the benefits of Improved / Greater Grapple; each successful grapple maintenance check inflicts crushing Blunt damage equal to 2x Unarmed damage.",
     "mechanics": "Grants Improved and Greater Grapple; crushing damage equals 2x Unarmed damage",
     "mechanic": "Grants Improved and Greater Grapple; crushing damage equals 2x Unarmed damage",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Constriction\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nPowerful coiling musculature capable of crushing grappled prey.\n\n## Mechanics & Benefit\nGrants Improved and Greater Grapple; crushing damage equals 2x Unarmed damage",
+    "body": "# Constriction\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nSerpentine or tentacular coils grant the benefits of Improved / Greater Grapple; each successful grapple maintenance check inflicts crushing Blunt damage equal to 2x Unarmed damage.\n\n## Mechanics & Benefit\nSerpentine or tentacular coils grant the benefits of Improved / Greater Grapple; each successful grapple maintenance check inflicts crushing Blunt damage equal to 2x Unarmed damage.",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -3152,8 +3545,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Innate inquisitiveness and investigative drive toward gathering knowledge and information.",
-    "description": "Innate inquisitiveness and investigative drive toward gathering knowledge and information.",
+    "desc": "Investigative drive grants a +4 species bonus on Diplomacy (Gather Information) checks and +4 on general Knowledge discovery checks.",
+    "description": "Investigative drive grants a +4 species bonus on Diplomacy (Gather Information) checks and +4 on general Knowledge discovery checks.",
     "mechanics": "+4 bonus on Diplomacy checks to gather information, and Knowledge checks.",
     "mechanic": "+4 bonus on Diplomacy checks to gather information, and Knowledge checks.",
     "rules": "Advanced Species Trait (2 CP).",
@@ -3175,7 +3568,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Curiosity\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**Classification**: Trained\n**CP Cost**: 2\n\n## Description\nInnate inquisitiveness and investigative drive toward gathering knowledge and information.\n\n## Mechanics & Benefit\n+4 bonus on Diplomacy checks to gather information, and Knowledge checks.",
+    "body": "# Curiosity\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nInvestigative drive grants a +4 species bonus on Diplomacy (Gather Information) checks and +4 on general Knowledge discovery checks.\n\n## Mechanics & Benefit\nInvestigative drive grants a +4 species bonus on Diplomacy (Gather Information) checks and +4 on general Knowledge discovery checks.",
     "notes": "[Modifier] +4 to Diplomacy (Gather Information)\n[Modifier] +4 to Knowledge Checks\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +4 to Diplomacy (Gather Information)",
@@ -3189,8 +3582,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Sensory",
+    "type": "Sensory",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -3198,18 +3591,47 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Full-spectrum ultraviolet and bioluminescent ocular sensitivity in total darkness.",
-    "description": "Full-spectrum ultraviolet and bioluminescent ocular sensitivity in total darkness.",
+    "desc": "Crystal-clear monochromatic or full-spectrum vision in any level of illumination or total darkness out to standard sight range (including Ultraviolet wavelengths and faint bioluminescence; pairs with Advanced Sense [2 CP] per LAW-28).",
+    "description": "Crystal-clear monochromatic or full-spectrum vision in any level of illumination or total darkness out to standard sight range (including Ultraviolet wavelengths and faint bioluminescence; pairs with Advanced Sense [2 CP] per LAW-28).",
     "mechanics": "Clear vision in all levels of light or darkness (including UV and luminescence)",
     "mechanic": "Clear vision in all levels of light or darkness (including UV and luminescence)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Dark Sight\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nFull-spectrum ultraviolet and bioluminescent ocular sensitivity in total darkness.\n\n## Mechanics & Benefit\nClear vision in all levels of light or darkness (including UV and luminescence)",
+    "body": "# Dark Sight\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nCrystal-clear monochromatic or full-spectrum vision in any level of illumination or total darkness out to standard sight range (including Ultraviolet wavelengths and faint bioluminescence; pairs with Advanced Sense [2 CP] per LAW-28).\n\n## Mechanics & Benefit\nCrystal-clear monochromatic or full-spectrum vision in any level of illumination or total darkness out to standard sight range (including Ultraviolet wavelengths and faint bioluminescence; pairs with Advanced Sense [2 CP] per LAW-28).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
+    "id": "trait-decanting-augmentation",
+    "name": "Decanting Augmentation Allocation",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 3,
+    "bp": 3,
+    "costs": {
+      "cp": 3,
+      "bp": 3
+    },
+    "is_ranked": false,
+    "desc": "3 CP straight congenital neural-interface and military clone decanting augmentations per LAW-13.",
+    "description": "3 CP straight congenital neural-interface and military clone decanting augmentations per LAW-13.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (3 CP).",
+    "special_rules": "Advanced Species Trait (3 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Decanting Augmentation Allocation\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 3\n\n## Description\n3 CP straight congenital neural-interface and military clone decanting augmentations per LAW-13.\n\n## Mechanics & Benefit\n3 CP straight congenital neural-interface and military clone decanting augmentations per LAW-13.",
+    "notes": "[Rule] Advanced Species Trait (3 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (3 CP)."
     ]
   },
   {
@@ -3218,8 +3640,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Defensive",
+    "type": "Defensive",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -3227,8 +3649,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Conditioned evasive footwork and spatial defense against incoming attacks.",
-    "description": "Conditioned evasive footwork and spatial defense against incoming attacks.",
+    "desc": "Ancestral phalanx or evasive conditioning grants a permanent +2 Dodge bonus to active Defense.",
+    "description": "Ancestral phalanx or evasive conditioning grants a permanent +2 Dodge bonus to active Defense.",
     "mechanics": "+2 dodge bonus to Defense",
     "mechanic": "+2 dodge bonus to Defense",
     "rules": "Advanced Species Trait (2 CP).",
@@ -3250,7 +3672,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Defensive Training\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nConditioned evasive footwork and spatial defense against incoming attacks.\n\n## Mechanics & Benefit\n+2 dodge bonus to Defense",
+    "body": "# Defensive Training\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nAncestral phalanx or evasive conditioning grants a permanent +2 Dodge bonus to active Defense.\n\n## Mechanics & Benefit\nAncestral phalanx or evasive conditioning grants a permanent +2 Dodge bonus to active Defense.",
     "notes": "[Modifier] +2 Defense\n[Modifier] +2 to Defense\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +2 Defense",
@@ -3264,8 +3686,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Sensory",
+    "type": "Sensory",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -3273,15 +3695,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Draconic ocular evolution piercing darkness, thermal gradients, or ethereal auras.",
-    "description": "Draconic ocular evolution piercing darkness, thermal gradients, or ethereal auras.",
+    "desc": "Select one sensory mode from the Low-Light Vision progression (Darksight, Ethersight, or Thermal Sight). Multiple (may be taken once per sensory mode).",
+    "description": "Select one sensory mode from the Low-Light Vision progression (Darksight, Ethersight, or Thermal Sight). Multiple (may be taken once per sensory mode).",
     "mechanics": "Choose one vision mode from the Low-Light Vision line (Dark, Ether, or Thermal); may take multiple times",
     "mechanic": "Choose one vision mode from the Low-Light Vision line (Dark, Ether, or Thermal); may take multiple times",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Dragon Eyes\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nDraconic ocular evolution piercing darkness, thermal gradients, or ethereal auras.\n\n## Mechanics & Benefit\nChoose one vision mode from the Low-Light Vision line (Dark, Ether, or Thermal); may take multiple times",
+    "body": "# Dragon Eyes\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nSelect one sensory mode from the Low-Light Vision progression (Darksight, Ethersight, or Thermal Sight). Multiple (may be taken once per sensory mode).\n\n## Mechanics & Benefit\nSelect one sensory mode from the Low-Light Vision progression (Darksight, Ethersight, or Thermal Sight). Multiple (may be taken once per sensory mode).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -3293,8 +3715,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -3302,17 +3724,26 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Full draconic metamorphosis into a Large winged dragon chassis.",
-    "description": "Full draconic metamorphosis into a Large winged dragon chassis.",
+    "desc": "Assumes the true Alternate Form of a Large-sized Dragon (+2 STR, -2 AGI, -2 Combat Mod, -4 Stealth Mod, x2 Damage Dice, x2 Speed, +4 Knockback Stability; Req: Dragon Breath, Dragon Might, Dragon Senses, Dragon Wings, Exoskeleton [Light]; see 04.03.01.DragonsCodex).",
+    "description": "Assumes the true Alternate Form of a Large-sized Dragon (+2 STR, -2 AGI, -2 Combat Mod, -4 Stealth Mod, x2 Damage Dice, x2 Speed, +4 Knockback Stability; Req: Dragon Breath, Dragon Might, Dragon Senses, Dragon Wings, Exoskeleton [Light]; see 04.03.01.DragonsCodex).",
     "mechanics": "Assume the Alternate Form of a Large-sized Dragon",
     "mechanic": "Assume the Alternate Form of a Large-sized Dragon",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "move-walk",
+        "type": "combat",
+        "value": 2,
+        "mode": "inherent",
+        "description": "+2 Speed"
+      }
+    ],
     "package_traits": [],
-    "body": "# Dragon Form\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nFull draconic metamorphosis into a Large winged dragon chassis.\n\n## Mechanics & Benefit\nAssume the Alternate Form of a Large-sized Dragon",
-    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "body": "# Dragon Form\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nAssumes the true Alternate Form of a Large-sized Dragon (+2 STR, -2 AGI, -2 Combat Mod, -4 Stealth Mod, x2 Damage Dice, x2 Speed, +4 Knockback Stability; Req: Dragon Breath, Dragon Might, Dragon Senses, Dragon Wings, Exoskeleton [Light]; see 04.03.01.DragonsCodex).\n\n## Mechanics & Benefit\nAssumes the true Alternate Form of a Large-sized Dragon (+2 STR, -2 AGI, -2 Combat Mod, -4 Stealth Mod, x2 Damage Dice, x2 Speed, +4 Knockback Stability; Req: Dragon Breath, Dragon Might, Dragon Senses, Dragon Wings, Exoskeleton [Light]; see 04.03.01.DragonsCodex).",
+    "notes": "[Modifier] +2 Speed\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
+      "[Modifier] +2 Speed",
       "[Rule] Advanced Species Trait (2 CP)."
     ]
   },
@@ -3331,15 +3762,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Immense draconic sinew and leverage surpassing normal size limitations.",
-    "description": "Immense draconic sinew and leverage surpassing normal size limitations.",
+    "desc": "Dense draconic sinew lifts, carries, drags, and Grapples as 1 Size Category larger (doubling carrying weight and adding +4 Knockback / Maneuver Stability; Req: Dragonkin, STR 4+).",
+    "description": "Dense draconic sinew lifts, carries, drags, and Grapples as 1 Size Category larger (doubling carrying weight and adding +4 Knockback / Maneuver Stability; Req: Dragonkin, STR 4+).",
     "mechanics": "Lift objects and grapple as if 1 size category larger (Requires: Dragonkin, Str 4)",
     "mechanic": "Lift objects and grapple as if 1 size category larger (Requires: Dragonkin, Str 4)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Dragon Might\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nImmense draconic sinew and leverage surpassing normal size limitations.\n\n## Mechanics & Benefit\nLift objects and grapple as if 1 size category larger (Requires: Dragonkin, Str 4)",
+    "body": "# Dragon Might\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nDense draconic sinew lifts, carries, drags, and Grapples as 1 Size Category larger (doubling carrying weight and adding +4 Knockback / Maneuver Stability; Req: Dragonkin, STR 4+).\n\n## Mechanics & Benefit\nDense draconic sinew lifts, carries, drags, and Grapples as 1 Size Category larger (doubling carrying weight and adding +4 Knockback / Maneuver Stability; Req: Dragonkin, STR 4+).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -3351,8 +3782,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta / Physical",
+    "type": "Meta / Physical",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -3360,8 +3791,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Ancient draconic mental fortress impervious to psychic coercion.",
-    "description": "Ancient draconic mental fortress impervious to psychic coercion.",
+    "desc": "Imperious draconic psyche rolls all Mental Resistance / Willpower Saves (2d10 + 2 + [2 x WIS]) with Advantage (Req: Dragonkin, WIS 2+).",
+    "description": "Imperious draconic psyche rolls all Mental Resistance / Willpower Saves (2d10 + 2 + [2 x WIS]) with Advantage (Req: Dragonkin, WIS 2+).",
     "mechanics": "Make all Mental Resistance checks at Advantage (Requires: Dragonkin, Wis 2)",
     "mechanic": "Make all Mental Resistance checks at Advantage (Requires: Dragonkin, Wis 2)",
     "rules": "Advanced Species Trait (2 CP).",
@@ -3376,7 +3807,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Dragon Mind\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nAncient draconic mental fortress impervious to psychic coercion.\n\n## Mechanics & Benefit\nMake all Mental Resistance checks at Advantage (Requires: Dragonkin, Wis 2)",
+    "body": "# Dragon Mind\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nImperious draconic psyche rolls all Mental Resistance / Willpower Saves (2d10 + 2 + [2 x WIS]) with Advantage (Req: Dragonkin, WIS 2+).\n\n## Mechanics & Benefit\nImperious draconic psyche rolls all Mental Resistance / Willpower Saves (2d10 + 2 + [2 x WIS]) with Advantage (Req: Dragonkin, WIS 2+).",
     "notes": "[Modifier] Advantage on Ny Mental Resistance Checks\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] Advantage on Ny Mental Resistance Checks",
@@ -3389,8 +3820,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Sensory",
+    "type": "Sensory",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -3398,8 +3829,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Apex draconic sensory acuity that misses no detail within its territory.",
-    "description": "Apex draconic sensory acuity that misses no detail within its territory.",
+    "desc": "Apex sensory acuity rolls all Alertness checks with Advantage (Req: Dragonkin, Alertness Rank 11+ or any Acute / Advanced Sense).",
+    "description": "Apex sensory acuity rolls all Alertness checks with Advantage (Req: Dragonkin, Alertness Rank 11+ or any Acute / Advanced Sense).",
     "mechanics": "Make all Awareness checks at Advantage (Requires: Dragonkin, Awareness 11)",
     "mechanic": "Make all Awareness checks at Advantage (Requires: Dragonkin, Awareness 11)",
     "rules": "Advanced Species Trait (2 CP).",
@@ -3414,7 +3845,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Dragon Senses\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nApex draconic sensory acuity that misses no detail within its territory.\n\n## Mechanics & Benefit\nMake all Awareness checks at Advantage (Requires: Dragonkin, Awareness 11)",
+    "body": "# Dragon Senses\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nApex sensory acuity rolls all Alertness checks with Advantage (Req: Dragonkin, Alertness Rank 11+ or any Acute / Advanced Sense).\n\n## Mechanics & Benefit\nApex sensory acuity rolls all Alertness checks with Advantage (Req: Dragonkin, Alertness Rank 11+ or any Acute / Advanced Sense).",
     "notes": "[Modifier] Advantage on Wareness Checks\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] Advantage on Wareness Checks",
@@ -3460,6 +3891,35 @@ export const SPECIES_TRAITS_ADVANCED = [
     ]
   },
   {
+    "id": "trait-echolocation",
+    "name": "Echolocation (Blindsense)",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Sensory",
+    "type": "Sensory",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Acoustic or sonar blindsense detecting unseen creatures and obstacles within 30 ft / 10 m (60 ft submerged).",
+    "description": "Acoustic or sonar blindsense detecting unseen creatures and obstacles within 30 ft / 10 m (60 ft submerged).",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Echolocation (Blindsense)\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nAcoustic or sonar blindsense detecting unseen creatures and obstacles within 30 ft / 10 m (60 ft submerged).\n\n## Mechanics & Benefit\nAcoustic or sonar blindsense detecting unseen creatures and obstacles within 30 ft / 10 m (60 ft submerged).",
+    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
     "id": "trait-energy-resist",
     "name": "Energy Resist",
     "category": "traits",
@@ -3474,8 +3934,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Dermal insulation or cellular grounding against a specific elemental energy.",
-    "description": "Dermal insulation or cellular grounding against a specific elemental energy.",
+    "desc": "Grants DR 10 against one chosen Energy Damage domain (Pyro, Cryo, Sonic, Voltic, or Corrosive in 3.00.DamageTypes). Multiple (different energy types) and Ranked (2 ranks = DR 20 in one type, satisfying the Energy Immunity prerequisite).",
+    "description": "Grants DR 10 against one chosen Energy Damage domain (Pyro, Cryo, Sonic, Voltic, or Corrosive in 3.00.DamageTypes). Multiple (different energy types) and Ranked (2 ranks = DR 20 in one type, satisfying the Energy Immunity prerequisite).",
     "mechanics": "DR 10 vs one chosen energy type (Pyro, Cryo, Sonic, Voltic, or Corrosive); Multiple/Ranked",
     "mechanic": "DR 10 vs one chosen energy type (Pyro, Cryo, Sonic, Voltic, or Corrosive); Multiple/Ranked",
     "rules": "Advanced Species Trait (2 CP).",
@@ -3490,7 +3950,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Energy Resist\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nDermal insulation or cellular grounding against a specific elemental energy.\n\n## Mechanics & Benefit\nDR 10 vs one chosen energy type (Pyro, Cryo, Sonic, Voltic, or Corrosive); Multiple/Ranked",
+    "body": "# Energy Resist\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nGrants DR 10 against one chosen Energy Damage domain (Pyro, Cryo, Sonic, Voltic, or Corrosive in 3.00.DamageTypes). Multiple (different energy types) and Ranked (2 ranks = DR 20 in one type, satisfying the Energy Immunity prerequisite).\n\n## Mechanics & Benefit\nGrants DR 10 against one chosen Energy Damage domain (Pyro, Cryo, Sonic, Voltic, or Corrosive in 3.00.DamageTypes). Multiple (different energy types) and Ranked (2 ranks = DR 20 in one type, satisfying the Energy Immunity prerequisite).",
     "notes": "[Modifier] +10 DR\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +10 DR",
@@ -3579,8 +4039,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Noticeable heavy scales or chitinous plating covering the body.",
-    "description": "Noticeable heavy scales or chitinous plating covering the body.",
+    "desc": "Noticeable heavy scales or articulated chitin plates granting Biological Domain DR = Strength Score x 2 (Req: STR 2+, Exoskeleton [Partial]; or [Strength + 2] x 3 at Req: STR 3+ on Heavy Carapace xenofauna; stacks across domains via Diminishing Returns per LAW-03 & LAW-53; requires tailored garments per LAW-32).",
+    "description": "Noticeable heavy scales or articulated chitin plates granting Biological Domain DR = Strength Score x 2 (Req: STR 2+, Exoskeleton [Partial]; or [Strength + 2] x 3 at Req: STR 3+ on Heavy Carapace xenofauna; stacks across domains via Diminishing Returns per LAW-03 & LAW-53; requires tailored garments per LAW-32).",
     "mechanics": "DR (Strength + 2) x 3 [Min Str 3, Noticeable, requires special clothing]",
     "mechanic": "DR (Strength + 2) x 3 [Min Str 3, Noticeable, requires special clothing]",
     "rules": "Advanced Species Trait (2 CP).",
@@ -3595,7 +4055,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Exoskeleton (Light)\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nNoticeable heavy scales or chitinous plating covering the body.\n\n## Mechanics & Benefit\nDR (Strength + 2) x 3 [Min Str 3, Noticeable, requires special clothing]",
+    "body": "# Exoskeleton (Light)\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nNoticeable heavy scales or articulated chitin plates granting Biological Domain DR = Strength Score x 2 (Req: STR 2+, Exoskeleton [Partial]; or [Strength + 2] x 3 at Req: STR 3+ on Heavy Carapace xenofauna; stacks across domains via Diminishing Returns per LAW-03 & LAW-53; requires tailored garments per LAW-32).\n\n## Mechanics & Benefit\nNoticeable heavy scales or articulated chitin plates granting Biological Domain DR = Strength Score x 2 (Req: STR 2+, Exoskeleton [Partial]; or [Strength + 2] x 3 at Req: STR 3+ on Heavy Carapace xenofauna; stacks across domains via Diminishing Returns per LAW-03 & LAW-53; requires tailored garments per LAW-32).",
     "notes": "[Modifier] +6 Natural DR (Light Exoskeleton)\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +6 Natural DR (Light Exoskeleton)",
@@ -3617,19 +4077,19 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Accelerated cellular mitosis that rapidly knits wounds during brief rest periods.",
-    "description": "Accelerated cellular mitosis that rapidly knits wounds during brief rest periods.",
-    "mechanics": "Recover Health and Vitality daily during a Light Rest (Repeatable)",
-    "mechanic": "Recover Health and Vitality daily during a Light Rest (Repeatable)",
+    "desc": "Accelerated cellular repair recovers 10 + STA Vitality (min 5) plus 5 + STA Health (min 1) during a single 1-hour Light Rest, repeatable across multiple Light Rests per day (biological frames only per LAW-12 & LAW-23).",
+    "description": "Accelerated cellular repair recovers 10 + STA Vitality (min 5) plus 5 + STA Health (min 1) during a single 1-hour Light Rest, repeatable across multiple Light Rests per day (biological frames only per LAW-12 & LAW-23).",
+    "mechanics": "Your natural biological healing rate during Light Rest and Full Rest is **doubled (2x)**—recovering twice the normal **Vitality and Health** per rest period (1.01.RestAndDying Q-013; stacks cleanly with supervised *Knowledge [Medicine]* CR 15 Long-Term Care).",
+    "mechanic": "Your natural biological healing rate during Light Rest and Full Rest is **doubled (2x)**—recovering twice the normal **Vitality and Health** per rest period (1.01.RestAndDying Q-013; stacks cleanly with supervised *Knowledge [Medicine]* CR 15 Long-Term Care).",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Fast Heal\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nAccelerated cellular mitosis that rapidly knits wounds during brief rest periods.\n\n## Mechanics & Benefit\nRecover Health and Vitality daily during a Light Rest (Repeatable)",
-    "notes": "[Rule] Advanced Species Trait (2 CP).\n[Prerequisite] Stamina 2",
+    "body": "# Fast Heal\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nAccelerated cellular repair recovers 10 + STA Vitality (min 5) plus 5 + STA Health (min 1) during a single 1-hour Light Rest, repeatable across multiple Light Rests per day (biological frames only per LAW-12 & LAW-23).\n\n## Mechanics & Benefit\nAccelerated cellular repair recovers 10 + STA Vitality (min 5) plus 5 + STA Health (min 1) during a single 1-hour Light Rest, repeatable across multiple Light Rests per day (biological frames only per LAW-12 & LAW-23).",
+    "notes": "[Rule] Advanced Species Trait (2 CP).\n[Prerequisite] Permanent Stamina 2",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP).",
-      "[Prerequisite] Stamina 2"
+      "[Prerequisite] Permanent Stamina 2"
     ]
   },
   {
@@ -3676,8 +4136,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -3685,15 +4145,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Innate sylvan resonance that calms wild fauna and inspires instinctive trust.",
-    "description": "Innate sylvan resonance that calms wild fauna and inspires instinctive trust.",
+    "desc": "Harmonious biosphere resonance causes wild beasts and non-hostile xenofauna to treat the character's initial attitude as Trusting, Neutral, and Friendly.",
+    "description": "Harmonious biosphere resonance causes wild beasts and non-hostile xenofauna to treat the character's initial attitude as Trusting, Neutral, and Friendly.",
     "mechanics": "Animals treat the character as Trusting, Neutral, or Friendly by default",
     "mechanic": "Animals treat the character as Trusting, Neutral, or Friendly by default",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Fey Affinity\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nInnate sylvan resonance that calms wild fauna and inspires instinctive trust.\n\n## Mechanics & Benefit\nAnimals treat the character as Trusting, Neutral, or Friendly by default",
+    "body": "# Fey Affinity\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nHarmonious biosphere resonance causes wild beasts and non-hostile xenofauna to treat the character's initial attitude as Trusting, Neutral, and Friendly.\n\n## Mechanics & Benefit\nHarmonious biosphere resonance causes wild beasts and non-hostile xenofauna to treat the character's initial attitude as Trusting, Neutral, and Friendly.",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -3705,8 +4165,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -3714,15 +4174,44 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Apex predatory aura that causes natural beasts to recoil in wariness.",
-    "description": "Apex predatory aura that causes natural beasts to recoil in wariness.",
+    "desc": "Apex predator resonance causes wild animals to instinctively recognize the character as Predatory, Dangerous, and Wary (granting situational leverage to Intimidate beasts while penalizing calm Vocation [Handler] approaches).",
+    "description": "Apex predator resonance causes wild animals to instinctively recognize the character as Predatory, Dangerous, and Wary (granting situational leverage to Intimidate beasts while penalizing calm Vocation [Handler] approaches).",
     "mechanics": "Animals treat the character as a dangerous predator and remain wary",
     "mechanic": "Animals treat the character as a dangerous predator and remain wary",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Fiend Affinity\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nApex predatory aura that causes natural beasts to recoil in wariness.\n\n## Mechanics & Benefit\nAnimals treat the character as a dangerous predator and remain wary",
+    "body": "# Fiend Affinity\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nApex predator resonance causes wild animals to instinctively recognize the character as Predatory, Dangerous, and Wary (granting situational leverage to Intimidate beasts while penalizing calm Vocation [Handler] approaches).\n\n## Mechanics & Benefit\nApex predator resonance causes wild animals to instinctively recognize the character as Predatory, Dangerous, and Wary (granting situational leverage to Intimidate beasts while penalizing calm Vocation [Handler] approaches).",
+    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
+    "id": "trait-flight-tk",
+    "name": "Flight (TK)",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Movement",
+    "type": "Movement",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Innate telekinetic flight/levitation at 60 ft / 20 m with Good hover maneuverability.",
+    "description": "Innate telekinetic flight/levitation at 60 ft / 20 m with Good hover maneuverability.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Flight (TK)\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nInnate telekinetic flight/levitation at 60 ft / 20 m with Good hover maneuverability.\n\n## Mechanics & Benefit\nInnate telekinetic flight/levitation at 60 ft / 20 m with Good hover maneuverability.",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -3800,8 +4289,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Trained",
+    "type": "Trained",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -3809,8 +4298,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Neurological aptitude for decoding grammar, phonetics, and alien syntax.",
-    "description": "Neurological aptitude for decoding grammar, phonetics, and alien syntax.",
+    "desc": "Polyglot neural centers grant a +4 species bonus on all Knowledge (Language) translation, decipherment, and dialect checks across LAW-46's 10 Lineage Language Groups and 14 Independent Xeno Languages (1.07 SKILLS).",
+    "description": "Polyglot neural centers grant a +4 species bonus on all Knowledge (Language) translation, decipherment, and dialect checks across LAW-46's 10 Lineage Language Groups and 14 Independent Xeno Languages (1.07 SKILLS).",
     "mechanics": "+4 racial bonus on Language checks",
     "mechanic": "+4 racial bonus on Language checks",
     "rules": "Advanced Species Trait (2 CP).",
@@ -3825,7 +4314,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Gifted Linguist\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nNeurological aptitude for decoding grammar, phonetics, and alien syntax.\n\n## Mechanics & Benefit\n+4 racial bonus on Language checks",
+    "body": "# Gifted Linguist\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nPolyglot neural centers grant a +4 species bonus on all Knowledge (Language) translation, decipherment, and dialect checks across LAW-46's 10 Lineage Language Groups and 14 Independent Xeno Languages (1.07 SKILLS).\n\n## Mechanics & Benefit\nPolyglot neural centers grant a +4 species bonus on all Knowledge (Language) translation, decipherment, and dialect checks across LAW-46's 10 Lineage Language Groups and 14 Independent Xeno Languages (1.07 SKILLS).",
     "notes": "[Modifier] +4 to Language\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +4 to Language",
@@ -3838,8 +4327,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -3847,15 +4336,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Shared telepathic sub-routines linking members of a collective consciousness.",
-    "description": "Shared telepathic sub-routines linking members of a collective consciousness.",
+    "desc": "Pheromonal-psionic node links members of the same brood or collective (such as 1.03.Kitin), allowing instantaneous sharing of sensory feeds, surface alerts, and tactical positioning across Hive range.",
+    "description": "Pheromonal-psionic node links members of the same brood or collective (such as 1.03.Kitin), allowing instantaneous sharing of sensory feeds, surface alerts, and tactical positioning across Hive range.",
     "mechanics": "Mentally share information and sensory data across hive members",
     "mechanic": "Mentally share information and sensory data across hive members",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Hive Connection\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nShared telepathic sub-routines linking members of a collective consciousness.\n\n## Mechanics & Benefit\nMentally share information and sensory data across hive members",
+    "body": "# Hive Connection\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nPheromonal-psionic node links members of the same brood or collective (such as 1.03.Kitin), allowing instantaneous sharing of sensory feeds, surface alerts, and tactical positioning across Hive range.\n\n## Mechanics & Benefit\nPheromonal-psionic node links members of the same brood or collective (such as 1.03.Kitin), allowing instantaneous sharing of sensory feeds, surface alerts, and tactical positioning across Hive range.",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -4054,6 +4543,74 @@ export const SPECIES_TRAITS_ADVANCED = [
     ]
   },
   {
+    "id": "trait-indomitable-will",
+    "name": "Indomitable Will",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Mental",
+    "type": "Mental",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Steadfast mental discipline and resistance to mind-affecting domination and planar displacement.",
+    "description": "Steadfast mental discipline and resistance to mind-affecting domination and planar displacement.",
+    "mechanics": "You may roll all Active **Willpower Checks and Saving Throws** with **Advantage**.\n  * *Usage:* Roll 2d10 with Advantage (+1d10 per net stack of Advantage, keeping the highest 2 dice; cancels Disadvantage stacks 1-for-1) when making an Active Willpower check or save.",
+    "mechanic": "You may roll all Active **Willpower Checks and Saving Throws** with **Advantage**.\n  * *Usage:* Roll 2d10 with Advantage (+1d10 per net stack of Advantage, keeping the highest 2 dice; cancels Disadvantage stacks 1-for-1) when making an Active Willpower check or save.",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [
+      {
+        "target": "Will",
+        "type": "save_advantage",
+        "value": 1,
+        "mode": "inherent",
+        "description": "Advantage on Will Checks"
+      }
+    ],
+    "package_traits": [],
+    "body": "# Indomitable Will\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nSteadfast mental discipline and resistance to mind-affecting domination and planar displacement.\n\n## Mechanics & Benefit\nSteadfast mental discipline and resistance to mind-affecting domination and planar displacement.",
+    "notes": "[Modifier] Advantage on Will Checks\n[Rule] Advanced Species Trait (2 CP).\n[Prerequisite] Iron Will, Wisdom 2",
+    "notesList": [
+      "[Modifier] Advantage on Will Checks",
+      "[Rule] Advanced Species Trait (2 CP).",
+      "[Prerequisite] Iron Will, Wisdom 2"
+    ]
+  },
+  {
+    "id": "trait-large-serpentauric-lower-body",
+    "name": "Large Serpentauric Lower Body",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "12 to 18 ft coiled serpentine lower body granting +4 Coiled Stability and 2x carrying capacity.",
+    "description": "12 to 18 ft coiled serpentine lower body granting +4 Coiled Stability and 2x carrying capacity.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Large Serpentauric Lower Body\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\n12 to 18 ft coiled serpentine lower body granting +4 Coiled Stability and 2x carrying capacity.\n\n## Mechanics & Benefit\n12 to 18 ft coiled serpentine lower body granting +4 Coiled Stability and 2x carrying capacity.",
+    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
     "id": "trait-leaper",
     "name": "Leaper",
     "category": "traits",
@@ -4123,6 +4680,35 @@ export const SPECIES_TRAITS_ADVANCED = [
     ]
   },
   {
+    "id": "trait-long-prehensile-tail",
+    "name": "Long Prehensile Tail",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Elongated muscular tail usable as a counterweight, off-hand manipulator, and natural strike.",
+    "description": "Elongated muscular tail usable as a counterweight, off-hand manipulator, and natural strike.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Long Prehensile Tail\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nElongated muscular tail usable as a counterweight, off-hand manipulator, and natural strike.\n\n## Mechanics & Benefit\nElongated muscular tail usable as a counterweight, off-hand manipulator, and natural strike.",
+    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
     "id": "trait-longevity",
     "name": "Longevity",
     "category": "traits",
@@ -4137,15 +4723,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Slowed telomere attrition that doubles the natural lifespan across all maturity stages.",
-    "description": "Slowed telomere attrition that doubles the natural lifespan across all maturity stages.",
+    "desc": "Slowed cellular telomere attrition doubles all biological age category thresholds and maximum natural lifespan.",
+    "description": "Slowed cellular telomere attrition doubles all biological age category thresholds and maximum natural lifespan.",
     "mechanics": "Effectively doubles all age categories",
     "mechanic": "Effectively doubles all age categories",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Longevity\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nSlowed telomere attrition that doubles the natural lifespan across all maturity stages.\n\n## Mechanics & Benefit\nEffectively doubles all age categories",
+    "body": "# Longevity\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nSlowed cellular telomere attrition doubles all biological age category thresholds and maximum natural lifespan.\n\n## Mechanics & Benefit\nSlowed cellular telomere attrition doubles all biological age category thresholds and maximum natural lifespan.",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -4157,8 +4743,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -4166,8 +4752,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Profound synchronistic fortune that turns lethal hazards into narrow escapes.",
-    "description": "Profound synchronistic fortune that turns lethal hazards into narrow escapes.",
+    "desc": "Deep probability-wave synchronicity grants a +2 species bonus on all six Saving Throws.",
+    "description": "Deep probability-wave synchronicity grants a +2 species bonus on all six Saving Throws.",
     "mechanics": "+2 racial bonus on all saving throws",
     "mechanic": "+2 racial bonus on all saving throws",
     "rules": "Advanced Species Trait (2 CP).",
@@ -4196,7 +4782,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Lucky, Greater\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nProfound synchronistic fortune that turns lethal hazards into narrow escapes.\n\n## Mechanics & Benefit\n+2 racial bonus on all saving throws",
+    "body": "# Lucky, Greater\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nDeep probability-wave synchronicity grants a +2 species bonus on all six Saving Throws.\n\n## Mechanics & Benefit\nDeep probability-wave synchronicity grants a +2 species bonus on all six Saving Throws.",
     "notes": "[Modifier] +2 on all saving throws\n[Modifier] +2 on all saving throws\n[Modifier] +2 on all saving throws\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +2 on all saving throws",
@@ -4249,8 +4835,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Trained",
+    "type": "Trained",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -4258,8 +4844,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Instinctive mechanical intuition for complex mechanisms, locks, and circuitry.",
-    "description": "Instinctive mechanical intuition for complex mechanisms, locks, and circuitry.",
+    "desc": "Innate mechanical intuition grants a +2 species bonus on Knowledge (Technology — Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).",
+    "description": "Innate mechanical intuition grants a +2 species bonus on Knowledge (Technology — Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).",
     "mechanics": "+2 bonus on Mechanic and Engineering checks",
     "mechanic": "+2 bonus on Mechanic and Engineering checks",
     "rules": "Advanced Species Trait (2 CP).",
@@ -4281,7 +4867,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Master Tinker\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nInstinctive mechanical intuition for complex mechanisms, locks, and circuitry.\n\n## Mechanics & Benefit\n+2 bonus on Mechanic and Engineering checks",
+    "body": "# Master Tinker\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nInnate mechanical intuition grants a +2 species bonus on Knowledge (Technology — Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).\n\n## Mechanics & Benefit\nInnate mechanical intuition grants a +2 species bonus on Knowledge (Technology — Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).",
     "notes": "[Modifier] +2 to Mechanic\n[Modifier] +2 to Engineering\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +2 to Mechanic",
@@ -4389,8 +4975,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -4398,15 +4984,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Directed psionic projection allowing silent mind-to-mind dialogue.",
-    "description": "Directed psionic projection allowing silent mind-to-mind dialogue.",
+    "desc": "Silent two-way telepathic communication with one sapient subject at a time within 500 ft / 150 m (Ranked — additional ranks and WIS modifier expand simultaneous recipients and range; subject to Alien Mind Factor CR modifiers across species per LAW-26).",
+    "description": "Silent two-way telepathic communication with one sapient subject at a time within 500 ft / 150 m (Ranked — additional ranks and WIS modifier expand simultaneous recipients and range; subject to Alien Mind Factor CR modifiers across species per LAW-26).",
     "mechanics": "Telepathic communication with one subject within 500 ft (Ranked)",
     "mechanic": "Telepathic communication with one subject within 500 ft (Ranked)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Mind Speech\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nDirected psionic projection allowing silent mind-to-mind dialogue.\n\n## Mechanics & Benefit\nTelepathic communication with one subject within 500 ft (Ranked)",
+    "body": "# Mind Speech\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nSilent two-way telepathic communication with one sapient subject at a time within 500 ft / 150 m (Ranked — additional ranks and WIS modifier expand simultaneous recipients and range; subject to Alien Mind Factor CR modifiers across species per LAW-26).\n\n## Mechanics & Benefit\nSilent two-way telepathic communication with one sapient subject at a time within 500 ft / 150 m (Ranked — additional ranks and WIS modifier expand simultaneous recipients and range; subject to Alien Mind Factor CR modifiers across species per LAW-26).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -4442,13 +5028,42 @@ export const SPECIES_TRAITS_ADVANCED = [
     ]
   },
   {
-    "id": "trait-natural-weapons",
-    "name": "Natural Weapons",
+    "id": "trait-mutation",
+    "name": "Mutation",
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
     "classification": "Physical",
     "type": "Physical",
+    "cp": 3,
+    "bp": 3,
+    "costs": {
+      "cp": 3,
+      "bp": 3
+    },
+    "is_ranked": false,
+    "desc": "Somatic/genetic mutation package granting 1 Advanced (2 CP) trait plus 1 Basic (1 CP) anatomical marker.",
+    "description": "Somatic/genetic mutation package granting 1 Advanced (2 CP) trait plus 1 Basic (1 CP) anatomical marker.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (3 CP).",
+    "special_rules": "Advanced Species Trait (3 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Mutation\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 3\n\n## Description\nSomatic/genetic mutation package granting 1 Advanced (2 CP) trait plus 1 Basic (1 CP) anatomical marker.\n\n## Mechanics & Benefit\nSomatic/genetic mutation package granting 1 Advanced (2 CP) trait plus 1 Basic (1 CP) anatomical marker.",
+    "notes": "[Rule] Advanced Species Trait (3 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (3 CP)."
+    ]
+  },
+  {
+    "id": "trait-natural-weapons",
+    "name": "Natural Weapons",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Combat",
+    "type": "Combat",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -4456,15 +5071,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Anatomical combat weapons such as retractable claws, fangs, horns, or talons.",
-    "description": "Anatomical combat weapons such as retractable claws, fangs, horns, or talons.",
-    "mechanics": "Grants a natural Claw, Fang, Horn, or similar melee attack form (1d6 base damage)",
-    "mechanic": "Grants a natural Claw, Fang, Horn, or similar melee attack form (1d6 base damage)",
+    "desc": "Permanent claws, fangs, gore horns, mandibles, or tail blades dealing 1d6 Lethal natural damage (1d8 primary bite/gore on dedicated predators), scaled by Size Category and compatible with Martial Arts (2 CP per LAW-30).",
+    "description": "Permanent claws, fangs, gore horns, mandibles, or tail blades dealing 1d6 Lethal natural damage (1d8 primary bite/gore on dedicated predators), scaled by Size Category and compatible with Martial Arts (2 CP per LAW-30).",
+    "mechanics": "You are considered **always armed** (threatening adjacent squares and never suffering unarmed attack penalties), and your **Unarmed** strikes (1.07.Combat) deal direct **Lethal Health damage** (Piercing, Slashing, or Blunt per anatomy) with an upgraded base damage die:\n  * **Small / Medium:** **1d4** or **1d6** Lethal damage (per anatomical weapon profile).\n  * **Large:** **1d8** Lethal damage.",
+    "mechanic": "You are considered **always armed** (threatening adjacent squares and never suffering unarmed attack penalties), and your **Unarmed** strikes (1.07.Combat) deal direct **Lethal Health damage** (Piercing, Slashing, or Blunt per anatomy) with an upgraded base damage die:\n  * **Small / Medium:** **1d4** or **1d6** Lethal damage (per anatomical weapon profile).\n  * **Large:** **1d8** Lethal damage.",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Natural Weapons\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nAnatomical combat weapons such as retractable claws, fangs, horns, or talons.\n\n## Mechanics & Benefit\nGrants a natural Claw, Fang, Horn, or similar melee attack form (1d6 base damage)",
+    "body": "# Natural Weapons\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nPermanent claws, fangs, gore horns, mandibles, or tail blades dealing 1d6 Lethal natural damage (1d8 primary bite/gore on dedicated predators), scaled by Size Category and compatible with Martial Arts (2 CP per LAW-30).\n\n## Mechanics & Benefit\nPermanent claws, fangs, gore horns, mandibles, or tail blades dealing 1d6 Lethal natural damage (1d8 primary bite/gore on dedicated predators), scaled by Size Category and compatible with Martial Arts (2 CP per LAW-30).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -4564,6 +5179,45 @@ export const SPECIES_TRAITS_ADVANCED = [
     ]
   },
   {
+    "id": "trait-photographic-memory",
+    "name": "Photographic Memory",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Mental",
+    "type": "Mental",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Flawless eidetic recall of read texts, diagrams, and observed details.",
+    "description": "Flawless eidetic recall of read texts, diagrams, and observed details.",
+    "mechanics": "You recall viewed images, star charts, blueprints, and written texts with complete accuracy. Furthermore, under **LAW-24 Downtime Learning** (1.07.Mechanics.Learning Q-191), your required **Study Period time** for learning new Skills or Specializations is permanently **reduced by 50%** (requiring **3.5 days per AP** with an instructor instead of 1 week per AP, or **1 week per AP** when self-taught instead of 2 weeks per AP; standard 1 AP = 1 CP point cost and CR 10 study check still apply).",
+    "mechanic": "You recall viewed images, star charts, blueprints, and written texts with complete accuracy. Furthermore, under **LAW-24 Downtime Learning** (1.07.Mechanics.Learning Q-191), your required **Study Period time** for learning new Skills or Specializations is permanently **reduced by 50%** (requiring **3.5 days per AP** with an instructor instead of 1 week per AP, or **1 week per AP** when self-taught instead of 2 weeks per AP; standard 1 AP = 1 CP point cost and CR 10 study check still apply).",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [
+      {
+        "target": "Your required Study Period time for learning new",
+        "type": "skill",
+        "value": -191,
+        "mode": "penalty",
+        "description": "-191 to Your required Study Period time for learning new"
+      }
+    ],
+    "package_traits": [],
+    "body": "# Photographic Memory\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nFlawless eidetic recall of read texts, diagrams, and observed details.\n\n## Mechanics & Benefit\nFlawless eidetic recall of read texts, diagrams, and observed details.",
+    "notes": "[Penalty] -191 to Your required Study Period time for learning new\n[Rule] Advanced Species Trait (2 CP).\n[Prerequisite] Eidetic Memory, Intellect 4",
+    "notesList": [
+      "[Penalty] -191 to Your required Study Period time for learning new",
+      "[Rule] Advanced Species Trait (2 CP).",
+      "[Prerequisite] Eidetic Memory, Intellect 4"
+    ]
+  },
+  {
     "id": "trait-poison-immunity",
     "name": "Poison Immunity",
     "category": "traits",
@@ -4598,6 +5252,64 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
+    "classification": "Combat",
+    "type": "Combat",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Lowered horns, tusks, or armored crest inflict 2x base weapon or natural damage dice plus 1.5 x Strength bonus when completing a Charge attack.",
+    "description": "Lowered horns, tusks, or armored crest inflict 2x base weapon or natural damage dice plus 1.5 x Strength bonus when completing a Charge attack.",
+    "mechanics": "Charge attacks deal double weapon/natural damage dice plus 1.5x Strength bonus",
+    "mechanic": "Charge attacks deal double weapon/natural damage dice plus 1.5x Strength bonus",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Powerful Charge\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nLowered horns, tusks, or armored crest inflict 2x base weapon or natural damage dice plus 1.5 x Strength bonus when completing a Charge attack.\n\n## Mechanics & Benefit\nLowered horns, tusks, or armored crest inflict 2x base weapon or natural damage dice plus 1.5 x Strength bonus when completing a Charge attack.",
+    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
+    "id": "trait-prehensile-feet-and-tail",
+    "name": "Prehensile Feet & Tail",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 3,
+    "bp": 3,
+    "costs": {
+      "cp": 3,
+      "bp": 3
+    },
+    "is_ranked": false,
+    "desc": "Opposable prehensile feet and muscular grasping tail capable of holding gear and assisting climbs.",
+    "description": "Opposable prehensile feet and muscular grasping tail capable of holding gear and assisting climbs.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (3 CP).",
+    "special_rules": "Advanced Species Trait (3 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Prehensile Feet & Tail\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 3\n\n## Description\nOpposable prehensile feet and muscular grasping tail capable of holding gear and assisting climbs.\n\n## Mechanics & Benefit\nOpposable prehensile feet and muscular grasping tail capable of holding gear and assisting climbs.",
+    "notes": "[Rule] Advanced Species Trait (3 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (3 CP)."
+    ]
+  },
+  {
+    "id": "trait-prehensile-feet",
+    "name": "Prehensile Feet",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
     "classification": "Physical",
     "type": "Physical",
     "cp": 2,
@@ -4607,15 +5319,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Devastating kinetic impact when hurtling full-speed into an opponent.",
-    "description": "Devastating kinetic impact when hurtling full-speed into an opponent.",
-    "mechanics": "Charge attacks deal double weapon/natural damage dice plus 1.5x Strength bonus",
-    "mechanic": "Charge attacks deal double weapon/natural damage dice plus 1.5x Strength bonus",
+    "desc": "Dexterous grasping talons/feet usable for tool manipulation and perching without hands.",
+    "description": "Dexterous grasping talons/feet usable for tool manipulation and perching without hands.",
+    "mechanics": "",
+    "mechanic": "",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Powerful Charge\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nDevastating kinetic impact when hurtling full-speed into an opponent.\n\n## Mechanics & Benefit\nCharge attacks deal double weapon/natural damage dice plus 1.5x Strength bonus",
+    "body": "# Prehensile Feet\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nDexterous grasping talons/feet usable for tool manipulation and perching without hands.\n\n## Mechanics & Benefit\nDexterous grasping talons/feet usable for tool manipulation and perching without hands.",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -4636,8 +5348,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Flexible tentacles or secondary manipulators capable of independent fine motor control.",
-    "description": "Flexible tentacles or secondary manipulators capable of independent fine motor control.",
+    "desc": "Multi-jointed tentacles or hyper-flexible secondary limbs grant Advantage on fine manipulation, disarm resistance, and grapple control checks involving those appendages.",
+    "description": "Multi-jointed tentacles or hyper-flexible secondary limbs grant Advantage on fine manipulation, disarm resistance, and grapple control checks involving those appendages.",
     "mechanics": "Fully prehensile off-hands/tentacles; grants Advantage on applicable manipulation and grapple checks",
     "mechanic": "Fully prehensile off-hands/tentacles; grants Advantage on applicable manipulation and grapple checks",
     "rules": "Advanced Species Trait (2 CP).",
@@ -4652,7 +5364,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Prehensile Limbs\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nFlexible tentacles or secondary manipulators capable of independent fine motor control.\n\n## Mechanics & Benefit\nFully prehensile off-hands/tentacles; grants Advantage on applicable manipulation and grapple checks",
+    "body": "# Prehensile Limbs\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nMulti-jointed tentacles or hyper-flexible secondary limbs grant Advantage on fine manipulation, disarm resistance, and grapple control checks involving those appendages.\n\n## Mechanics & Benefit\nMulti-jointed tentacles or hyper-flexible secondary limbs grant Advantage on fine manipulation, disarm resistance, and grapple control checks involving those appendages.",
     "notes": "[Modifier] Advantage on Certain Checks\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] Advantage on Certain Checks",
@@ -4674,8 +5386,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Dexterous grasping tail capable of holding tools and anchoring balance.",
-    "description": "Dexterous grasping tail capable of holding tools and anchoring balance.",
+    "desc": "Muscular grasping tail grants +2 to Athletics (Climbing) and Acrobatics (Balance) checks and functions as an off-hand manipulator for holding light items or pressing controls (requires tailored legwear per LAW-32).",
+    "description": "Muscular grasping tail grants +2 to Athletics (Climbing) and Acrobatics (Balance) checks and functions as an off-hand manipulator for holding light items or pressing controls (requires tailored legwear per LAW-32).",
     "mechanics": "+2 to Climbing and Balance checks; usable as an off-hand (requires special pants)",
     "mechanic": "+2 to Climbing and Balance checks; usable as an off-hand (requires special pants)",
     "rules": "Advanced Species Trait (2 CP).",
@@ -4697,11 +5409,40 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Prehensile Tail\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nDexterous grasping tail capable of holding tools and anchoring balance.\n\n## Mechanics & Benefit\n+2 to Climbing and Balance checks; usable as an off-hand (requires special pants)",
+    "body": "# Prehensile Tail\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nMuscular grasping tail grants +2 to Athletics (Climbing) and Acrobatics (Balance) checks and functions as an off-hand manipulator for holding light items or pressing controls (requires tailored legwear per LAW-32).\n\n## Mechanics & Benefit\nMuscular grasping tail grants +2 to Athletics (Climbing) and Acrobatics (Balance) checks and functions as an off-hand manipulator for holding light items or pressing controls (requires tailored legwear per LAW-32).",
     "notes": "[Modifier] +2 to Climbing\n[Modifier] +2 to Balance\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +2 to Climbing",
       "[Modifier] +2 to Balance",
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
+    "id": "trait-prehensile-tentacles",
+    "name": "Prehensile Tentacles (6 Limbs)",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Six muscular prehensile lower tentacles granting multi-limb grip, climb, and underwater propulsion.",
+    "description": "Six muscular prehensile lower tentacles granting multi-limb grip, climb, and underwater propulsion.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Prehensile Tentacles (6 Limbs)\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nSix muscular prehensile lower tentacles granting multi-limb grip, climb, and underwater propulsion.\n\n## Mechanics & Benefit\nSix muscular prehensile lower tentacles granting multi-limb grip, climb, and underwater propulsion.",
+    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
     ]
   },
@@ -4773,6 +5514,52 @@ export const SPECIES_TRAITS_ADVANCED = [
     ]
   },
   {
+    "id": "trait-psionic-static",
+    "name": "Psionic Interference (The Static)",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Meta",
+    "type": "Meta",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "60 ft / 20 m disruptive psychic static aura imposing -2 WIS/Psi to Manelli and jamming Chorus links.",
+    "description": "60 ft / 20 m disruptive psychic static aura imposing -2 WIS/Psi to Manelli and jamming Chorus links.",
+    "mechanics": "Manelli within range suffer -2 on Psionic/Wisdom checks; Kitin Chorus communications within 30 ft rolled at Disadvantage",
+    "mechanic": "Manelli within range suffer -2 on Psionic/Wisdom checks; Kitin Chorus communications within 30 ft rolled at Disadvantage",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [
+      {
+        "target": "Manelli Psionic",
+        "type": "skill",
+        "value": -2,
+        "mode": "penalty",
+        "description": "-2 to Manelli Psionic"
+      },
+      {
+        "target": "Wisdom",
+        "type": "skill",
+        "value": -2,
+        "mode": "penalty",
+        "description": "-2 to Wisdom"
+      }
+    ],
+    "package_traits": [],
+    "body": "# Psionic Interference (The Static)\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\n60 ft / 20 m disruptive psychic static aura imposing -2 WIS/Psi to Manelli and jamming Chorus links.\n\n## Mechanics & Benefit\n60 ft / 20 m disruptive psychic static aura imposing -2 WIS/Psi to Manelli and jamming Chorus links.",
+    "notes": "[Penalty] -2 to Manelli Psionic\n[Penalty] -2 to Wisdom\n[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Penalty] -2 to Manelli Psionic",
+      "[Penalty] -2 to Wisdom",
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
     "id": "trait-quadruped-leaping",
     "name": "Quadruped (Leaping)",
     "category": "traits",
@@ -4816,8 +5603,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Movement",
+    "type": "Movement",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -4825,8 +5612,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Four-legged stance providing superior ground speed and resistance to knockdown.",
-    "description": "Four-legged stance providing superior ground speed and resistance to knockdown.",
+    "desc": "Four-legged tauric or beast chassis grants +4 Knockback / Maneuver Stability and +10 ft / +3 m Base Ground Movement Speed (requires custom quadrupedal armor barding and vehicle seating accommodations per LAW-32).",
+    "description": "Four-legged tauric or beast chassis grants +4 Knockback / Maneuver Stability and +10 ft / +3 m Base Ground Movement Speed (requires custom quadrupedal armor barding and vehicle seating accommodations per LAW-32).",
     "mechanics": "+4 Stability and +10 ft Movement Speed; requires special accommodations",
     "mechanic": "+4 Stability and +10 ft Movement Speed; requires special accommodations",
     "rules": "Advanced Species Trait (2 CP).",
@@ -4848,7 +5635,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Quadruped\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nFour-legged stance providing superior ground speed and resistance to knockdown.\n\n## Mechanics & Benefit\n+4 Stability and +10 ft Movement Speed; requires special accommodations",
+    "body": "# Quadruped\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nFour-legged tauric or beast chassis grants +4 Knockback / Maneuver Stability and +10 ft / +3 m Base Ground Movement Speed (requires custom quadrupedal armor barding and vehicle seating accommodations per LAW-32).\n\n## Mechanics & Benefit\nFour-legged tauric or beast chassis grants +4 Knockback / Maneuver Stability and +10 ft / +3 m Base Ground Movement Speed (requires custom quadrupedal armor barding and vehicle seating accommodations per LAW-32).",
     "notes": "[Modifier] +4 Stability\n[Modifier] +10 movement\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +4 Stability",
@@ -4871,8 +5658,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Hyper-myelinated reflex arcs that react to threats before conscious thought.",
-    "description": "Hyper-myelinated reflex arcs that react to threats before conscious thought.",
+    "desc": "Hyper-myelinated reflex arcs apply double the character's Agility score (2 x AGI) when calculating base Initiative (Req: Species Agility +1 or higher).",
+    "description": "Hyper-myelinated reflex arcs apply double the character's Agility score (2 x AGI) when calculating base Initiative (Req: Species Agility +1 or higher).",
     "mechanics": "Double Agility score when calculating base Initiative (Requires: Racial Agility +1)",
     "mechanic": "Double Agility score when calculating base Initiative (Requires: Racial Agility +1)",
     "rules": "Advanced Species Trait (2 CP).",
@@ -4887,7 +5674,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Quick Reactions\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nHyper-myelinated reflex arcs that react to threats before conscious thought.\n\n## Mechanics & Benefit\nDouble Agility score when calculating base Initiative (Requires: Racial Agility +1)",
+    "body": "# Quick Reactions\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nHyper-myelinated reflex arcs apply double the character's Agility score (2 x AGI) when calculating base Initiative (Req: Species Agility +1 or higher).\n\n## Mechanics & Benefit\nHyper-myelinated reflex arcs apply double the character's Agility score (2 x AGI) when calculating base Initiative (Req: Species Agility +1 or higher).",
     "notes": "[Modifier] Double Agility bonus added to base Initiative\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] Double Agility bonus added to base Initiative",
@@ -5014,8 +5801,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Defensive",
+    "type": "Defensive",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -5023,8 +5810,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Hardened neural and metabolic defenses against toxins and mental intrusion.",
-    "description": "Hardened neural and metabolic defenses against toxins and mental intrusion.",
+    "desc": "Hardened neurochemistry grants a +2 species bonus on saving throws against mind-affecting effects and poison.",
+    "description": "Hardened neurochemistry grants a +2 species bonus on saving throws against mind-affecting effects and poison.",
     "mechanics": "+2 racial bonus on saving throws against mind-affecting effects and poison",
     "mechanic": "+2 racial bonus on saving throws against mind-affecting effects and poison",
     "rules": "Advanced Species Trait (2 CP).",
@@ -5039,7 +5826,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Resistant\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nHardened neural and metabolic defenses against toxins and mental intrusion.\n\n## Mechanics & Benefit\n+2 racial bonus on saving throws against mind-affecting effects and poison",
+    "body": "# Resistant\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nHardened neurochemistry grants a +2 species bonus on saving throws against mind-affecting effects and poison.\n\n## Mechanics & Benefit\nHardened neurochemistry grants a +2 species bonus on saving throws against mind-affecting effects and poison.",
     "notes": "[Modifier] +2 to Poison\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +2 to Poison",
@@ -5052,8 +5839,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Combat",
+    "type": "Combat",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -5061,15 +5848,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Massive upper-body leverage tuned for hurling boulders and heavy debris.",
-    "description": "Massive upper-body leverage tuned for hurling boulders and heavy debris.",
+    "desc": "Massive shoulder leverage hurls boulders or heavy debris with a 60 ft / 20 m range increment dealing 2d6 + (1.5 x STR) Blunt damage (Req: Large Size or larger).",
+    "description": "Massive shoulder leverage hurls boulders or heavy debris with a 60 ft / 20 m range increment dealing 2d6 + (1.5 x STR) Blunt damage (Req: Large Size or larger).",
     "mechanics": "Thrown rocks have a 60 ft range increment and deal 2d6 + 1.5x Str damage (Requires: Large)",
     "mechanic": "Thrown rocks have a 60 ft range increment and deal 2d6 + 1.5x Str damage (Requires: Large)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Rock Throwing\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nMassive upper-body leverage tuned for hurling boulders and heavy debris.\n\n## Mechanics & Benefit\nThrown rocks have a 60 ft range increment and deal 2d6 + 1.5x Str damage (Requires: Large)",
+    "body": "# Rock Throwing\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nMassive shoulder leverage hurls boulders or heavy debris with a 60 ft / 20 m range increment dealing 2d6 + (1.5 x STR) Blunt damage (Req: Large Size or larger).\n\n## Mechanics & Benefit\nMassive shoulder leverage hurls boulders or heavy debris with a 60 ft / 20 m range increment dealing 2d6 + (1.5 x STR) Blunt damage (Req: Large Size or larger).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -5186,19 +5973,19 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Continuous neural cycle that eliminates the biological need for unconscious sleep.",
-    "description": "Continuous neural cycle that eliminates the biological need for unconscious sleep.",
-    "mechanics": "Does not require sleep; may rest consciously to regain metaphysical energy",
-    "mechanic": "Does not require sleep; may rest consciously to regain metaphysical energy",
+    "desc": "Never requires unconscious biological sleep and is immune to sleep-deprivation fatigue; enters a 4-hour lucid trance or diagnostic cycle to claim once-per-24-hour Full Rest and 100 percent Essence recovery equivalence (LAW-23).",
+    "description": "Never requires unconscious biological sleep and is immune to sleep-deprivation fatigue; enters a 4-hour lucid trance or diagnostic cycle to claim once-per-24-hour Full Rest and 100 percent Essence recovery equivalence (LAW-23).",
+    "mechanics": "You are **Immune** to metaphysical (magical/psionic) and alchemical sleep effects. You do not require unconscious sleep and remain fully conscious and aware of your surroundings during rest periods (rolling **Alertness** without sleep penalties).\n\n**Mechanics (LAW-23 Rest Equivalence — 1/24-Hour Cap):** Under LAW-23 (1.01.RestAndDying), a *Sleepless* persona achieves **Full Rest** recovery (100% Maximum Vitality, 5 + STA biological Health [or Vocation (Engineer) repair access for Synthetics], and 100% Maximum Essence) via a **1–3 hour Light Rest** or **4-hour meditative Trance** (or up to 8 hours of calm, non-strenuous activity when coordinating camp watches with sleeping squadmates), strictly **at most once per 24-hour day**. Subsequent short rests within the same 24-hour cycle resolve strictly as standard **Light Rests** (up to 4/day).",
+    "mechanic": "You are **Immune** to metaphysical (magical/psionic) and alchemical sleep effects. You do not require unconscious sleep and remain fully conscious and aware of your surroundings during rest periods (rolling **Alertness** without sleep penalties).\n\n**Mechanics (LAW-23 Rest Equivalence — 1/24-Hour Cap):** Under LAW-23 (1.01.RestAndDying), a *Sleepless* persona achieves **Full Rest** recovery (100% Maximum Vitality, 5 + STA biological Health [or Vocation (Engineer) repair access for Synthetics], and 100% Maximum Essence) via a **1–3 hour Light Rest** or **4-hour meditative Trance** (or up to 8 hours of calm, non-strenuous activity when coordinating camp watches with sleeping squadmates), strictly **at most once per 24-hour day**. Subsequent short rests within the same 24-hour cycle resolve strictly as standard **Light Rests** (up to 4/day).",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Sleepless\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nContinuous neural cycle that eliminates the biological need for unconscious sleep.\n\n## Mechanics & Benefit\nDoes not require sleep; may rest consciously to regain metaphysical energy",
-    "notes": "[Rule] Advanced Species Trait (2 CP).\n[Prerequisite] Synthetic, Elf, or Special",
+    "body": "# Sleepless\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nNever requires unconscious biological sleep and is immune to sleep-deprivation fatigue; enters a 4-hour lucid trance or diagnostic cycle to claim once-per-24-hour Full Rest and 100 percent Essence recovery equivalence (LAW-23).\n\n## Mechanics & Benefit\nNever requires unconscious biological sleep and is immune to sleep-deprivation fatigue; enters a 4-hour lucid trance or diagnostic cycle to claim once-per-24-hour Full Rest and 100 percent Essence recovery equivalence (LAW-23).",
+    "notes": "[Rule] Advanced Species Trait (2 CP).\n[Prerequisite] Synthetic, Alterian / Aeld, Fey, or Special physiology (LAW-36)",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP).",
-      "[Prerequisite] Synthetic, Elf, or Special"
+      "[Prerequisite] Synthetic, Alterian / Aeld, Fey, or Special physiology (LAW-36)"
     ]
   },
   {
@@ -5207,8 +5994,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Combat",
+    "type": "Combat",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -5216,17 +6003,55 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Coordinated pack movement allowing two allies to fight seamlessly in the same space.",
-    "description": "Coordinated pack movement allowing two allies to fight seamlessly in the same space.",
+    "desc": "Cooperative pack geometry allows two Small or Tiny members of the species to occupy the same 5 ft / 1.5 m tactical square without penalty; if both attack the same adjacent foe, both automatically gain Flanking.",
+    "description": "Cooperative pack geometry allows two Small or Tiny members of the species to occupy the same 5 ft / 1.5 m tactical square without penalty; if both attack the same adjacent foe, both automatically gain Flanking.",
     "mechanics": "Two members may share the same square; if attacking the same foe, both count as flanking",
     "mechanic": "Two members may share the same square; if attacking the same foe, both count as flanking",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Swarming\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nCoordinated pack movement allowing two allies to fight seamlessly in the same space.\n\n## Mechanics & Benefit\nTwo members may share the same square; if attacking the same foe, both count as flanking",
+    "body": "# Swarming\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nCooperative pack geometry allows two Small or Tiny members of the species to occupy the same 5 ft / 1.5 m tactical square without penalty; if both attack the same adjacent foe, both automatically gain Flanking.\n\n## Mechanics & Benefit\nCooperative pack geometry allows two Small or Tiny members of the species to occupy the same 5 ft / 1.5 m tactical square without penalty; if both attack the same adjacent foe, both automatically gain Flanking.",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
+    "id": "trait-swimmer-species",
+    "name": "Swimmer (Species)",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Movement",
+    "type": "Movement",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Natural aquatic propulsion granting 30 ft / 10 m Swimspeed (60 ft Glide, 90 ft Stroke) and +4 Swimming checks.",
+    "description": "Natural aquatic propulsion granting 30 ft / 10 m Swimspeed (60 ft Glide, 90 ft Stroke) and +4 Swimming checks.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [
+      {
+        "target": "Athletics",
+        "type": "skill",
+        "value": 4,
+        "mode": "inherent",
+        "description": "+4 to Athletics"
+      }
+    ],
+    "package_traits": [],
+    "body": "# Swimmer (Species)\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nNatural aquatic propulsion granting 30 ft / 10 m Swimspeed (60 ft Glide, 90 ft Stroke) and +4 Swimming checks.\n\n## Mechanics & Benefit\nNatural aquatic propulsion granting 30 ft / 10 m Swimspeed (60 ft Glide, 90 ft Stroke) and +4 Swimming checks.",
+    "notes": "[Modifier] +4 to Athletics\n[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Modifier] +4 to Athletics",
       "[Rule] Advanced Species Trait (2 CP)."
     ]
   },
@@ -5274,15 +6099,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Modular chassis hardpoints designed to integrate armor plating directly into the frame.",
-    "description": "Modular chassis hardpoints designed to integrate armor plating directly into the frame.",
+    "desc": "Engineered chassis hardpoints allow standard Armor frames and Armor Upgrades (2.00.Armor) to be installed directly as internal Augmentations (Req: Synthetic chassis, TL 2+).",
+    "description": "Engineered chassis hardpoints allow standard Armor frames and Armor Upgrades (2.00.Armor) to be installed directly as internal Augmentations (Req: Synthetic chassis, TL 2+).",
     "mechanics": "Armor and Armor Upgrades may be installed as internal Augmentations (Requires: Synthetic, TL2)",
     "mechanic": "Armor and Armor Upgrades may be installed as internal Augmentations (Requires: Synthetic, TL2)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Synthetic Armor Opts\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nModular chassis hardpoints designed to integrate armor plating directly into the frame.\n\n## Mechanics & Benefit\nArmor and Armor Upgrades may be installed as internal Augmentations (Requires: Synthetic, TL2)",
+    "body": "# Synthetic Armor Opts\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nEngineered chassis hardpoints allow standard Armor frames and Armor Upgrades (2.00.Armor) to be installed directly as internal Augmentations (Req: Synthetic chassis, TL 2+).\n\n## Mechanics & Benefit\nEngineered chassis hardpoints allow standard Armor frames and Armor Upgrades (2.00.Armor) to be installed directly as internal Augmentations (Req: Synthetic chassis, TL 2+).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -5303,15 +6128,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Integrated weapon mounts and power feeds built into a synthetic frame.",
-    "description": "Integrated weapon mounts and power feeds built into a synthetic frame.",
+    "desc": "Integrated weapon bays allow standard Weapons and Weapon Upgrades to be mounted directly as internal Augmentations (2.00.Augmentations; Req: Synthetic chassis, TL 2+).",
+    "description": "Integrated weapon bays allow standard Weapons and Weapon Upgrades to be mounted directly as internal Augmentations (2.00.Augmentations; Req: Synthetic chassis, TL 2+).",
     "mechanics": "Weapons and Weapon Upgrades may be installed as internal Augmentations (Requires: Synthetic, TL2)",
     "mechanic": "Weapons and Weapon Upgrades may be installed as internal Augmentations (Requires: Synthetic, TL2)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Synthetic Weapon Opts\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nIntegrated weapon mounts and power feeds built into a synthetic frame.\n\n## Mechanics & Benefit\nWeapons and Weapon Upgrades may be installed as internal Augmentations (Requires: Synthetic, TL2)",
+    "body": "# Synthetic Weapon Opts\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nIntegrated weapon bays allow standard Weapons and Weapon Upgrades to be mounted directly as internal Augmentations (2.00.Augmentations; Req: Synthetic chassis, TL 2+).\n\n## Mechanics & Benefit\nIntegrated weapon bays allow standard Weapons and Weapon Upgrades to be mounted directly as internal Augmentations (2.00.Augmentations; Req: Synthetic chassis, TL 2+).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -5376,13 +6201,13 @@ export const SPECIES_TRAITS_ADVANCED = [
     ]
   },
   {
-    "id": "trait-thermal-sight",
-    "name": "Thermal Sight",
+    "id": "trait-teleportal",
+    "name": "Teleportal (Species Ability)",
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -5390,15 +6215,44 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Infrared thermoreceptors that visualize heat signatures and residual warmth in darkness.",
-    "description": "Infrared thermoreceptors that visualize heat signatures and residual warmth in darkness.",
+    "desc": "Innate spatial rift generation allowing short-range and nexus-anchored teleportation portals.",
+    "description": "Innate spatial rift generation allowing short-range and nexus-anchored teleportation portals.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Advanced Species Trait (2 CP).",
+    "special_rules": "Advanced Species Trait (2 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Teleportal (Species Ability)\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nInnate spatial rift generation allowing short-range and nexus-anchored teleportation portals.\n\n## Mechanics & Benefit\nInnate spatial rift generation allowing short-range and nexus-anchored teleportation portals.",
+    "notes": "[Rule] Advanced Species Trait (2 CP).",
+    "notesList": [
+      "[Rule] Advanced Species Trait (2 CP)."
+    ]
+  },
+  {
+    "id": "trait-thermal-sight",
+    "name": "Thermal Sight",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Advanced",
+    "classification": "Sensory",
+    "type": "Sensory",
+    "cp": 2,
+    "bp": 2,
+    "costs": {
+      "cp": 2,
+      "bp": 2
+    },
+    "is_ranked": false,
+    "desc": "Pit-organ or cyber-bolometer array perceives Infrared (IR) thermal gradients in total darkness and tracks residual heat footprints left by warm-blooded or powered targets over recent minutes (pairs with Advanced Sense [2 CP] per LAW-28).",
+    "description": "Pit-organ or cyber-bolometer array perceives Infrared (IR) thermal gradients in total darkness and tracks residual heat footprints left by warm-blooded or powered targets over recent minutes (pairs with Advanced Sense [2 CP] per LAW-28).",
     "mechanics": "See infrared heat patterns and track warm targets without ambient light",
     "mechanic": "See infrared heat patterns and track warm targets without ambient light",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Thermal Sight\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nInfrared thermoreceptors that visualize heat signatures and residual warmth in darkness.\n\n## Mechanics & Benefit\nSee infrared heat patterns and track warm targets without ambient light",
+    "body": "# Thermal Sight\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nPit-organ or cyber-bolometer array perceives Infrared (IR) thermal gradients in total darkness and tracks residual heat footprints left by warm-blooded or powered targets over recent minutes (pairs with Advanced Sense [2 CP] per LAW-28).\n\n## Mechanics & Benefit\nPit-organ or cyber-bolometer array perceives Infrared (IR) thermal gradients in total darkness and tracks residual heat footprints left by warm-blooded or powered targets over recent minutes (pairs with Advanced Sense [2 CP] per LAW-28).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -5448,15 +6302,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Copper-based hemocyanin blood contains defensive xenotoxins (Ingested DC 11 + 2xSta, Pain Incapacitation 1hr).",
-    "description": "Copper-based hemocyanin blood contains defensive xenotoxins (Ingested DC 11 + 2xSta, Pain Incapacitation 1hr).",
-    "mechanics": "Ingested toxin: DC 11 + 2xSta Fortitude save or suffer Pain Incapacitation for 1 hour (Severe Nausea on save)",
-    "mechanic": "Ingested toxin: DC 11 + 2xSta Fortitude save or suffer Pain Incapacitation for 1 hour (Severe Nausea on save)",
+    "desc": "Copper-based hemocyanin blood contains defensive xenotoxins (Ingested CR 11 + 2xSta, Pain Incapacitation 1hr).",
+    "description": "Copper-based hemocyanin blood contains defensive xenotoxins (Ingested CR 11 + 2xSta, Pain Incapacitation 1hr).",
+    "mechanics": "Ingested toxin: CR 11 + 2xSta Fortitude save or suffer Pain Incapacitation for 1 hour (Severe Nausea on save)",
+    "mechanic": "Ingested toxin: CR 11 + 2xSta Fortitude save or suffer Pain Incapacitation for 1 hour (Severe Nausea on save)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Toxic Blood\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nCopper-based hemocyanin blood contains defensive xenotoxins (Ingested DC 11 + 2xSta, Pain Incapacitation 1hr).\n\n## Mechanics & Benefit\nIngested toxin: DC 11 + 2xSta Fortitude save or suffer Pain Incapacitation for 1 hour (Severe Nausea on save)",
+    "body": "# Toxic Blood\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nCopper-based hemocyanin blood contains defensive xenotoxins (Ingested CR 11 + 2xSta, Pain Incapacitation 1hr).\n\n## Mechanics & Benefit\nIngested toxin: CR 11 + 2xSta Fortitude save or suffer Pain Incapacitation for 1 hour (Severe Nausea on save)",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -5468,8 +6322,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Advanced",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 2,
     "bp": 2,
     "costs": {
@@ -5477,15 +6331,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Bio-empathic resonance with botanical lifeforms and root networks.",
-    "description": "Bio-empathic resonance with botanical lifeforms and root networks.",
+    "desc": "Biochemical and Resonance empathy enables direct two-way conceptual communication with living flora and arboreal networks.",
+    "description": "Biochemical and Resonance empathy enables direct two-way conceptual communication with living flora and arboreal networks.",
     "mechanics": "Ability to commune and converse with plants and flora",
     "mechanic": "Ability to commune and converse with plants and flora",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Treespeech\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nBio-empathic resonance with botanical lifeforms and root networks.\n\n## Mechanics & Benefit\nAbility to commune and converse with plants and flora",
+    "body": "# Treespeech\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nBiochemical and Resonance empathy enables direct two-way conceptual communication with living flora and arboreal networks.\n\n## Mechanics & Benefit\nBiochemical and Resonance empathy enables direct two-way conceptual communication with living flora and arboreal networks.",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -5535,10 +6389,10 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Contact ranged spit attack that blinds targets with ocular neurotoxin (Contact DC 11 + 2xSta, Blind for 10+ minutes).",
-    "description": "Contact ranged spit attack that blinds targets with ocular neurotoxin (Contact DC 11 + 2xSta, Blind for 10+ minutes).",
-    "mechanics": "Contact ranged spit: DC 11 + 2xSta save or suffer Blindness for 10+ minutes",
-    "mechanic": "Contact ranged spit: DC 11 + 2xSta save or suffer Blindness for 10+ minutes",
+    "desc": "Contact ranged spit attack that blinds targets with ocular neurotoxin (Contact CR 11 + 2xSta, Blind for 10+ minutes).",
+    "description": "Contact ranged spit attack that blinds targets with ocular neurotoxin (Contact CR 11 + 2xSta, Blind for 10+ minutes).",
+    "mechanics": "Contact ranged spit: CR 11 + 2xSta save or suffer Blindness for 10+ minutes",
+    "mechanic": "Contact ranged spit: CR 11 + 2xSta save or suffer Blindness for 10+ minutes",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [
@@ -5551,7 +6405,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Venom Spit\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nContact ranged spit attack that blinds targets with ocular neurotoxin (Contact DC 11 + 2xSta, Blind for 10+ minutes).\n\n## Mechanics & Benefit\nContact ranged spit: DC 11 + 2xSta save or suffer Blindness for 10+ minutes",
+    "body": "# Venom Spit\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nContact ranged spit attack that blinds targets with ocular neurotoxin (Contact CR 11 + 2xSta, Blind for 10+ minutes).\n\n## Mechanics & Benefit\nContact ranged spit: CR 11 + 2xSta save or suffer Blindness for 10+ minutes",
     "notes": "[Penalty] -1 to Attack\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Penalty] -1 to Attack",
@@ -5573,15 +6427,15 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Specialized venom glands delivering hemotoxic, neurotoxic, or cytotoxic payloads.",
-    "description": "Specialized venom glands delivering hemotoxic, neurotoxic, or cytotoxic payloads.",
+    "desc": "Envenomed fangs, spines, or stinger deliver one chosen biological toxin on a natural attack hit (Fortitude Save CR = 12 + [2 x STA] + Mastery Stage per Rule 7): Hemotoxic (STR/STA impairment and Bleed), Neurotoxic (AGI/sensory impairment and paralysis), or Cytotoxic (localized Corrosive tissue necrosis).",
+    "description": "Envenomed fangs, spines, or stinger deliver one chosen biological toxin on a natural attack hit (Fortitude Save CR = 12 + [2 x STA] + Mastery Stage per Rule 7): Hemotoxic (STR/STA impairment and Bleed), Neurotoxic (AGI/sensory impairment and paralysis), or Cytotoxic (localized Corrosive tissue necrosis).",
     "mechanics": "Natural attack delivers chosen venom type: Hemotoxic (Str/Sta), Neurotoxic (Agi/Sensory), or Cytotoxic (Corrosive)",
     "mechanic": "Natural attack delivers chosen venom type: Hemotoxic (Str/Sta), Neurotoxic (Agi/Sensory), or Cytotoxic (Corrosive)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Venom\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nSpecialized venom glands delivering hemotoxic, neurotoxic, or cytotoxic payloads.\n\n## Mechanics & Benefit\nNatural attack delivers chosen venom type: Hemotoxic (Str/Sta), Neurotoxic (Agi/Sensory), or Cytotoxic (Corrosive)",
+    "body": "# Venom\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nEnvenomed fangs, spines, or stinger deliver one chosen biological toxin on a natural attack hit (Fortitude Save CR = 12 + [2 x STA] + Mastery Stage per Rule 7): Hemotoxic (STR/STA impairment and Bleed), Neurotoxic (AGI/sensory impairment and paralysis), or Cytotoxic (localized Corrosive tissue necrosis).\n\n## Mechanics & Benefit\nEnvenomed fangs, spines, or stinger deliver one chosen biological toxin on a natural attack hit (Fortitude Save CR = 12 + [2 x STA] + Mastery Stage per Rule 7): Hemotoxic (STR/STA impairment and Bleed), Neurotoxic (AGI/sensory impairment and paralysis), or Cytotoxic (localized Corrosive tissue necrosis).",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -5602,10 +6456,10 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Needle-like teeth deliver injected paralytic neurotoxin on bite (Injected DC 11 + 2xSta, Paralytic 1hr).",
-    "description": "Needle-like teeth deliver injected paralytic neurotoxin on bite (Injected DC 11 + 2xSta, Paralytic 1hr).",
-    "mechanics": "Injected bite venom: DC 11 + 2xSta Fortitude save or suffer Paralytic condition for 1 hour (Drugged on save)",
-    "mechanic": "Injected bite venom: DC 11 + 2xSta Fortitude save or suffer Paralytic condition for 1 hour (Drugged on save)",
+    "desc": "Needle-like teeth deliver injected paralytic neurotoxin on bite (Injected CR 11 + 2xSta, Paralytic 1hr).",
+    "description": "Needle-like teeth deliver injected paralytic neurotoxin on bite (Injected CR 11 + 2xSta, Paralytic 1hr).",
+    "mechanics": "Injected bite venom: CR 11 + 2xSta Fortitude save or suffer Paralytic condition for 1 hour (Drugged on save)",
+    "mechanic": "Injected bite venom: CR 11 + 2xSta Fortitude save or suffer Paralytic condition for 1 hour (Drugged on save)",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [
@@ -5625,7 +6479,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Venomous Saliva\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nNeedle-like teeth deliver injected paralytic neurotoxin on bite (Injected DC 11 + 2xSta, Paralytic 1hr).\n\n## Mechanics & Benefit\nInjected bite venom: DC 11 + 2xSta Fortitude save or suffer Paralytic condition for 1 hour (Drugged on save)",
+    "body": "# Venomous Saliva\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nNeedle-like teeth deliver injected paralytic neurotoxin on bite (Injected CR 11 + 2xSta, Paralytic 1hr).\n\n## Mechanics & Benefit\nInjected bite venom: CR 11 + 2xSta Fortitude save or suffer Paralytic condition for 1 hour (Drugged on save)",
     "notes": "[Penalty] -2 to Agility\n[Penalty] -2 to Sensory\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Penalty] -2 to Agility",
@@ -5650,13 +6504,13 @@ export const SPECIES_TRAITS_ADVANCED = [
     "is_ranked": false,
     "desc": "Spinnerets produce and manipulate high-tensile natural webbing made from specialized Hive-Resin.",
     "description": "Spinnerets produce and manipulate high-tensile natural webbing made from specialized Hive-Resin.",
-    "mechanics": "Ranged web snare out to 40 ft (entangles target; DC 15 + Sta to break); weave 200 ft rappels and safety nets",
-    "mechanic": "Ranged web snare out to 40 ft (entangles target; DC 15 + Sta to break); weave 200 ft rappels and safety nets",
+    "mechanics": "Ranged web snare out to 40 ft (entangles target; CR 15 + Sta to break); weave 200 ft rappels and safety nets",
+    "mechanic": "Ranged web snare out to 40 ft (entangles target; CR 15 + Sta to break); weave 200 ft rappels and safety nets",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Weaver\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nSpinnerets produce and manipulate high-tensile natural webbing made from specialized Hive-Resin.\n\n## Mechanics & Benefit\nRanged web snare out to 40 ft (entangles target; DC 15 + Sta to break); weave 200 ft rappels and safety nets",
+    "body": "# Weaver\n\n**Category**: TRAITS\n**Tier**: Advanced\n**Type**: Species Trait\n**CP Cost**: 2\n\n## Description\nSpinnerets produce and manipulate high-tensile natural webbing made from specialized Hive-Resin.\n\n## Mechanics & Benefit\nRanged web snare out to 40 ft (entangles target; CR 15 + Sta to break); weave 200 ft rappels and safety nets",
     "notes": "[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Rule] Advanced Species Trait (2 CP)."
@@ -5680,8 +6534,8 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Chitin shifts texture and hue dynamically, including light-absorbing vanta-black and near-transparency.",
-    "description": "Chitin shifts texture and hue dynamically, including light-absorbing vanta-black and near-transparency.",
+    "desc": "Chitin shifts texture and hue dynamically, including light-absorbing void black and near-transparency.",
+    "description": "Chitin shifts texture and hue dynamically, including light-absorbing void black and near-transparency.",
     "mechanics": "+8 bonus to Stealth motionless, +4 moving; thermal and standard optical sensors suffer Disadvantage",
     "mechanic": "+8 bonus to Stealth motionless, +4 moving; thermal and standard optical sensors suffer Disadvantage",
     "rules": "Elite Species Trait (4 CP).",
@@ -5696,7 +6550,7 @@ export const SPECIES_TRAITS_ELITE = [
       }
     ],
     "package_traits": [],
-    "body": "# Camouflage (Active)\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nChitin shifts texture and hue dynamically, including light-absorbing vanta-black and near-transparency.\n\n## Mechanics & Benefit\n+8 bonus to Stealth motionless, +4 moving; thermal and standard optical sensors suffer Disadvantage",
+    "body": "# Camouflage (Active)\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nChitin shifts texture and hue dynamically, including light-absorbing void black and near-transparency.\n\n## Mechanics & Benefit\n+8 bonus to Stealth motionless, +4 moving; thermal and standard optical sensors suffer Disadvantage",
     "notes": "[Modifier] +8 to Stealth\n[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Modifier] +8 to Stealth",
@@ -5718,8 +6572,8 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Master-level cellular metamorphosis capable of complete biometric and structural mimicry.",
-    "description": "Master-level cellular metamorphosis capable of complete biometric and structural mimicry.",
+    "desc": "Complete cellular morphic plasticity within base Size category: +10 species bonus on Disguise, full biological sex/voice/biometric reconfiguration, and minor trait adjustments at will.",
+    "description": "Complete cellular morphic plasticity within base Size category: +10 species bonus on Disguise, full biological sex/voice/biometric reconfiguration, and minor trait adjustments at will.",
     "mechanics": "Change appearance (+10 Disguise), gender, and adjust minor traits within base category",
     "mechanic": "Change appearance (+10 Disguise), gender, and adjust minor traits within base category",
     "rules": "Elite Species Trait (4 CP).",
@@ -5734,7 +6588,7 @@ export const SPECIES_TRAITS_ELITE = [
       }
     ],
     "package_traits": [],
-    "body": "# Alter Form (Elite)\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nMaster-level cellular metamorphosis capable of complete biometric and structural mimicry.\n\n## Mechanics & Benefit\nChange appearance (+10 Disguise), gender, and adjust minor traits within base category",
+    "body": "# Alter Form (Elite)\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nComplete cellular morphic plasticity within base Size category: +10 species bonus on Disguise, full biological sex/voice/biometric reconfiguration, and minor trait adjustments at will.\n\n## Mechanics & Benefit\nComplete cellular morphic plasticity within base Size category: +10 species bonus on Disguise, full biological sex/voice/biometric reconfiguration, and minor trait adjustments at will.",
     "notes": "[Modifier] +10 to Disguise\n[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Modifier] +10 to Disguise",
@@ -5921,8 +6775,8 @@ export const SPECIES_TRAITS_ELITE = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Sensory",
+    "type": "Sensory",
     "cp": 4,
     "bp": 4,
     "costs": {
@@ -5930,15 +6784,15 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "High-resolution non-visual spatial mapping via echolocation, electromagnetic, or gravitic sense.",
-    "description": "High-resolution non-visual spatial mapping via echolocation, electromagnetic, or gravitic sense.",
+    "desc": "High-resolution sonar, radar, gravitic pulse, or spatial Resonance accurately pinpoints and targets unseen or invisible creatures and objects within a 30 ft / 10 m Radius or 60 ft / 20 m Cone, negating concealment miss chances.",
+    "description": "High-resolution sonar, radar, gravitic pulse, or spatial Resonance accurately pinpoints and targets unseen or invisible creatures and objects within a 30 ft / 10 m Radius or 60 ft / 20 m Cone, negating concealment miss chances.",
     "mechanics": "Accurately target unseen objects within a 30 ft radius or 60 ft cone without sight",
     "mechanic": "Accurately target unseen objects within a 30 ft radius or 60 ft cone without sight",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Blind Sight\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nHigh-resolution non-visual spatial mapping via echolocation, electromagnetic, or gravitic sense.\n\n## Mechanics & Benefit\nAccurately target unseen objects within a 30 ft radius or 60 ft cone without sight",
+    "body": "# Blind Sight\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nHigh-resolution sonar, radar, gravitic pulse, or spatial Resonance accurately pinpoints and targets unseen or invisible creatures and objects within a 30 ft / 10 m Radius or 60 ft / 20 m Cone, negating concealment miss chances.\n\n## Mechanics & Benefit\nHigh-resolution sonar, radar, gravitic pulse, or spatial Resonance accurately pinpoints and targets unseen or invisible creatures and objects within a 30 ft / 10 m Radius or 60 ft / 20 m Cone, negating concealment miss chances.",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -5959,8 +6813,8 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Dense siege-grade carapace grown over the body during morphic transformation.",
-    "description": "Dense siege-grade carapace grown over the body during morphic transformation.",
+    "desc": "Apex morphic ossification extrudes siege-grade dermal plating that doubles the Bodyform Armor bonus to Biological Domain DR 8 (stacking across external domains via Diminishing Returns per LAW-03 & LAW-53; Req: Bodyform Armor).",
+    "description": "Apex morphic ossification extrudes siege-grade dermal plating that doubles the Bodyform Armor bonus to Biological Domain DR 8 (stacking across external domains via Diminishing Returns per LAW-03 & LAW-53; Req: Bodyform Armor).",
     "mechanics": "Shapechange to gain heavy protective plating (doubles Bodyform Armor bonus to DR)",
     "mechanic": "Shapechange to gain heavy protective plating (doubles Bodyform Armor bonus to DR)",
     "rules": "Elite Species Trait (4 CP).",
@@ -5976,10 +6830,97 @@ export const SPECIES_TRAITS_ELITE = [
       }
     ],
     "package_traits": [],
-    "body": "# Bodyform Heavy Armor\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nDense siege-grade carapace grown over the body during morphic transformation.\n\n## Mechanics & Benefit\nShapechange to gain heavy protective plating (doubles Bodyform Armor bonus to DR)",
+    "body": "# Bodyform Heavy Armor\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nApex morphic ossification extrudes siege-grade dermal plating that doubles the Bodyform Armor bonus to Biological Domain DR 8 (stacking across external domains via Diminishing Returns per LAW-03 & LAW-53; Req: Bodyform Armor).\n\n## Mechanics & Benefit\nApex morphic ossification extrudes siege-grade dermal plating that doubles the Bodyform Armor bonus to Biological Domain DR 8 (stacking across external domains via Diminishing Returns per LAW-03 & LAW-53; Req: Bodyform Armor).",
     "notes": "[Modifier] Doubles Bodyform Armor DR (+8 DR)\n[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Modifier] Doubles Bodyform Armor DR (+8 DR)",
+      "[Rule] Elite Species Trait (4 CP)."
+    ]
+  },
+  {
+    "id": "trait-congenital-picotech",
+    "name": "Congenital Picotech Augmentation Suite",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 6,
+    "bp": 6,
+    "costs": {
+      "cp": 6,
+      "bp": 6
+    },
+    "is_ranked": false,
+    "desc": "Innate 6 CP Straight Augmentation Suite: Body Computer [2], PicoSurgeons Fast Heal [2], and Smart Link [2].",
+    "description": "Innate 6 CP Straight Augmentation Suite: Body Computer [2], PicoSurgeons Fast Heal [2], and Smart Link [2].",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (6 CP).",
+    "special_rules": "Elite Species Trait (6 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Congenital Picotech Augmentation Suite\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 6\n\n## Description\nInnate 6 CP Straight Augmentation Suite: Body Computer [2], PicoSurgeons Fast Heal [2], and Smart Link [2].\n\n## Mechanics & Benefit\nInnate 6 CP Straight Augmentation Suite: Body Computer [2], PicoSurgeons Fast Heal [2], and Smart Link [2].",
+    "notes": "[Rule] Elite Species Trait (6 CP).",
+    "notesList": [
+      "[Rule] Elite Species Trait (6 CP)."
+    ]
+  },
+  {
+    "id": "trait-corporeal-form-at-will",
+    "name": "Corporeal Form at Will",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Meta",
+    "type": "Meta",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "is_ranked": false,
+    "desc": "Materializes or dismisses a solid Large luminous avatar body at will while retaining Entity core immunities.",
+    "description": "Materializes or dismisses a solid Large luminous avatar body at will while retaining Entity core immunities.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (4 CP).",
+    "special_rules": "Elite Species Trait (4 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Corporeal Form at Will\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nMaterializes or dismisses a solid Large luminous avatar body at will while retaining Entity core immunities.\n\n## Mechanics & Benefit\nMaterializes or dismisses a solid Large luminous avatar body at will while retaining Entity core immunities.",
+    "notes": "[Rule] Elite Species Trait (4 CP).",
+    "notesList": [
+      "[Rule] Elite Species Trait (4 CP)."
+    ]
+  },
+  {
+    "id": "trait-double-adaptive-aspects",
+    "name": "Double Adaptive Aspects",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Meta",
+    "type": "Meta",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "is_ranked": false,
+    "desc": "Doubles Adaptive Aspects capacity to 8 chosen traits/features with 2 active simultaneously.",
+    "description": "Doubles Adaptive Aspects capacity to 8 chosen traits/features with 2 active simultaneously.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (4 CP).",
+    "special_rules": "Elite Species Trait (4 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Double Adaptive Aspects\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nDoubles Adaptive Aspects capacity to 8 chosen traits/features with 2 active simultaneously.\n\n## Mechanics & Benefit\nDoubles Adaptive Aspects capacity to 8 chosen traits/features with 2 active simultaneously.",
+    "notes": "[Rule] Elite Species Trait (4 CP).",
+    "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
     ]
   },
@@ -5989,8 +6930,8 @@ export const SPECIES_TRAITS_ELITE = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 4,
     "bp": 4,
     "costs": {
@@ -5998,15 +6939,15 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Culmination of draconic ascension unlocking true wyrm capabilities.",
-    "description": "Culmination of draconic ascension unlocking true wyrm capabilities.",
+    "desc": "Awakens the pinnacle Lineage-Specific Apotheosis Mastery (Aurum, Argent, Cuprum, Obsidian, Verdant, or Lapis) and unlocks access to Ancient Wyrm abilities (Req: Dragon Form; see 04.03.01.DragonsCodex).",
+    "description": "Awakens the pinnacle Lineage-Specific Apotheosis Mastery (Aurum, Argent, Cuprum, Obsidian, Verdant, or Lapis) and unlocks access to Ancient Wyrm abilities (Req: Dragon Form; see 04.03.01.DragonsCodex).",
     "mechanics": "Gain Type-Specific Dragon Ability and access to Advanced Dragon Abilities (Requires: Dragon Form)",
     "mechanic": "Gain Type-Specific Dragon Ability and access to Advanced Dragon Abilities (Requires: Dragon Form)",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Dragon Apotheosis\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nCulmination of draconic ascension unlocking true wyrm capabilities.\n\n## Mechanics & Benefit\nGain Type-Specific Dragon Ability and access to Advanced Dragon Abilities (Requires: Dragon Form)",
+    "body": "# Dragon Apotheosis\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nAwakens the pinnacle Lineage-Specific Apotheosis Mastery (Aurum, Argent, Cuprum, Obsidian, Verdant, or Lapis) and unlocks access to Ancient Wyrm abilities (Req: Dragon Form; see 04.03.01.DragonsCodex).\n\n## Mechanics & Benefit\nAwakens the pinnacle Lineage-Specific Apotheosis Mastery (Aurum, Argent, Cuprum, Obsidian, Verdant, or Lapis) and unlocks access to Ancient Wyrm abilities (Req: Dragon Form; see 04.03.01.DragonsCodex).",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -6018,8 +6959,8 @@ export const SPECIES_TRAITS_ELITE = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 4,
     "bp": 4,
     "costs": {
@@ -6027,15 +6968,15 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Internal elemental organ capable of expelling a devastating torrent of draconic energy.",
-    "description": "Internal elemental organ capable of expelling a devastating torrent of draconic energy.",
+    "desc": "Projects a Breath Weapon in a 30 ft / 10 m Cone (10 ft / 3 m wide at terminus) or 50 to 60 ft / 17 to 20 m Line of lineage energy dealing (Strength Score)d8 damage (Reflex Save CR = 12 + [2 x STA] + Mastery Stage for half damage per Rule 7; Req: Dragonkin, Energy Immunity).",
+    "description": "Projects a Breath Weapon in a 30 ft / 10 m Cone (10 ft / 3 m wide at terminus) or 50 to 60 ft / 17 to 20 m Line of lineage energy dealing (Strength Score)d8 damage (Reflex Save CR = 12 + [2 x STA] + Mastery Stage for half damage per Rule 7; Req: Dragonkin, Energy Immunity).",
     "mechanics": "Breath Weapon: 30 ft Cone or 60 ft Line of Energy dealing [Str x d8] damage",
     "mechanic": "Breath Weapon: 30 ft Cone or 60 ft Line of Energy dealing [Str x d8] damage",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Dragon Breath\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nInternal elemental organ capable of expelling a devastating torrent of draconic energy.\n\n## Mechanics & Benefit\nBreath Weapon: 30 ft Cone or 60 ft Line of Energy dealing [Str x d8] damage",
+    "body": "# Dragon Breath\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nProjects a Breath Weapon in a 30 ft / 10 m Cone (10 ft / 3 m wide at terminus) or 50 to 60 ft / 17 to 20 m Line of lineage energy dealing (Strength Score)d8 damage (Reflex Save CR = 12 + [2 x STA] + Mastery Stage for half damage per Rule 7; Req: Dragonkin, Energy Immunity).\n\n## Mechanics & Benefit\nProjects a Breath Weapon in a 30 ft / 10 m Cone (10 ft / 3 m wide at terminus) or 50 to 60 ft / 17 to 20 m Line of lineage energy dealing (Strength Score)d8 damage (Reflex Save CR = 12 + [2 x STA] + Mastery Stage for half damage per Rule 7; Req: Dragonkin, Energy Immunity).",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -6047,8 +6988,8 @@ export const SPECIES_TRAITS_ELITE = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Movement",
+    "type": "Movement",
     "cp": 4,
     "bp": 4,
     "costs": {
@@ -6056,15 +6997,15 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Powerful leathery draconic wings capable of high-speed aerial flight.",
-    "description": "Powerful leathery draconic wings capable of high-speed aerial flight.",
+    "desc": "Manifests dense, reinforced leathery wings granting a Fly Speed equal to 3x Base Ground Speed (such as 90 ft / 30 m on a 30 ft / 10 m frame; Req: Dragonkin / Draconic, Exoskeleton [Any]).",
+    "description": "Manifests dense, reinforced leathery wings granting a Fly Speed equal to 3x Base Ground Speed (such as 90 ft / 30 m on a 30 ft / 10 m frame; Req: Dragonkin / Draconic, Exoskeleton [Any]).",
     "mechanics": "Fly Speed equal to 3x Ground Speed (Requires: Dragonkin, Exoskeleton)",
     "mechanic": "Fly Speed equal to 3x Ground Speed (Requires: Dragonkin, Exoskeleton)",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Dragon Wings\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nPowerful leathery draconic wings capable of high-speed aerial flight.\n\n## Mechanics & Benefit\nFly Speed equal to 3x Ground Speed (Requires: Dragonkin, Exoskeleton)",
+    "body": "# Dragon Wings\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nManifests dense, reinforced leathery wings granting a Fly Speed equal to 3x Base Ground Speed (such as 90 ft / 30 m on a 30 ft / 10 m frame; Req: Dragonkin / Draconic, Exoskeleton [Any]).\n\n## Mechanics & Benefit\nManifests dense, reinforced leathery wings granting a Fly Speed equal to 3x Base Ground Speed (such as 90 ft / 30 m on a 30 ft / 10 m frame; Req: Dragonkin / Draconic, Exoskeleton [Any]).",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -6155,8 +7096,8 @@ export const SPECIES_TRAITS_ELITE = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 4,
     "bp": 4,
     "costs": {
@@ -6164,15 +7105,15 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Metaphysical overcharge that infuses draconic breath with raw arcane force.",
-    "description": "Metaphysical overcharge that infuses draconic breath with raw arcane force.",
+    "desc": "Channels raw Resonance into Dragon Breath (4.00.Energy): roll breath weapon damage dice at Advantage, and half (50 percent) of total damage dealt is pure metaphysical energy that bypasses mundane elemental DR (0 KP Essence-governed per LAW-20 & LAW-52; Req: Dragon Breath, Energy Discipline).",
+    "description": "Channels raw Resonance into Dragon Breath (4.00.Energy): roll breath weapon damage dice at Advantage, and half (50 percent) of total damage dealt is pure metaphysical energy that bypasses mundane elemental DR (0 KP Essence-governed per LAW-20 & LAW-52; Req: Dragon Breath, Energy Discipline).",
     "mechanics": "Roll Breath Weapon damage at Advantage; half of the damage is treated as magical/metaphysical",
     "mechanic": "Roll Breath Weapon damage at Advantage; half of the damage is treated as magical/metaphysical",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Energized Breath\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nMetaphysical overcharge that infuses draconic breath with raw arcane force.\n\n## Mechanics & Benefit\nRoll Breath Weapon damage at Advantage; half of the damage is treated as magical/metaphysical",
+    "body": "# Energized Breath\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nChannels raw Resonance into Dragon Breath (4.00.Energy): roll breath weapon damage dice at Advantage, and half (50 percent) of total damage dealt is pure metaphysical energy that bypasses mundane elemental DR (0 KP Essence-governed per LAW-20 & LAW-52; Req: Dragon Breath, Energy Discipline).\n\n## Mechanics & Benefit\nChannels raw Resonance into Dragon Breath (4.00.Energy): roll breath weapon damage dice at Advantage, and half (50 percent) of total damage dealt is pure metaphysical energy that bypasses mundane elemental DR (0 KP Essence-governed per LAW-20 & LAW-52; Req: Dragon Breath, Energy Discipline).",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -6184,8 +7125,8 @@ export const SPECIES_TRAITS_ELITE = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 4,
     "bp": 4,
     "costs": {
@@ -6193,15 +7134,15 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Metabolic conversion matrix that channels resisted energy directly into cellular repair.",
-    "description": "Metabolic conversion matrix that channels resisted energy directly into cellular repair.",
+    "desc": "Metaphysical conversion lattice heals the character (Vitality first, then Health; or SP on Synthetics) for 20 percent of all raw energy damage ignored via Energy Immunity (Ranked — +20 percent per rank up to 100 percent cap; Req: Energy Immunity).",
+    "description": "Metaphysical conversion lattice heals the character (Vitality first, then Health; or SP on Synthetics) for 20 percent of all raw energy damage ignored via Energy Immunity (Ranked — +20 percent per rank up to 100 percent cap; Req: Energy Immunity).",
     "mechanics": "Heals 20% of ignored energy damage (Ranked; Requires: Energy Immunity)",
     "mechanic": "Heals 20% of ignored energy damage (Ranked; Requires: Energy Immunity)",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Energy Absorption\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nMetabolic conversion matrix that channels resisted energy directly into cellular repair.\n\n## Mechanics & Benefit\nHeals 20% of ignored energy damage (Ranked; Requires: Energy Immunity)",
+    "body": "# Energy Absorption\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nMetaphysical conversion lattice heals the character (Vitality first, then Health; or SP on Synthetics) for 20 percent of all raw energy damage ignored via Energy Immunity (Ranked — +20 percent per rank up to 100 percent cap; Req: Energy Immunity).\n\n## Mechanics & Benefit\nMetaphysical conversion lattice heals the character (Vitality first, then Health; or SP on Synthetics) for 20 percent of all raw energy damage ignored via Energy Immunity (Ranked — +20 percent per rank up to 100 percent cap; Req: Energy Immunity).",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -6222,8 +7163,8 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Complete molecular invulnerability to a specific elemental or energy spectrum.",
-    "description": "Complete molecular invulnerability to a specific elemental or energy spectrum.",
+    "desc": "Complete Immunity to one chosen Energy Damage type (Pyro, Cryo, Sonic, Voltic, or Corrosive; Req: Stamina 2+ and DR 20 against that specific Energy via Energy Resist x2).",
+    "description": "Complete Immunity to one chosen Energy Damage type (Pyro, Cryo, Sonic, Voltic, or Corrosive; Req: Stamina 2+ and DR 20 against that specific Energy via Energy Resist x2).",
     "mechanics": "Completely immune to one specific Energy Damage type (Requires: Sta 2, DR 20 vs that Energy)",
     "mechanic": "Completely immune to one specific Energy Damage type (Requires: Sta 2, DR 20 vs that Energy)",
     "rules": "Elite Species Trait (4 CP).",
@@ -6238,7 +7179,7 @@ export const SPECIES_TRAITS_ELITE = [
       }
     ],
     "package_traits": [],
-    "body": "# Energy Immunity\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nComplete molecular invulnerability to a specific elemental or energy spectrum.\n\n## Mechanics & Benefit\nCompletely immune to one specific Energy Damage type (Requires: Sta 2, DR 20 vs that Energy)",
+    "body": "# Energy Immunity\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nComplete Immunity to one chosen Energy Damage type (Pyro, Cryo, Sonic, Voltic, or Corrosive; Req: Stamina 2+ and DR 20 against that specific Energy via Energy Resist x2).\n\n## Mechanics & Benefit\nComplete Immunity to one chosen Energy Damage type (Pyro, Cryo, Sonic, Voltic, or Corrosive; Req: Stamina 2+ and DR 20 against that specific Energy via Energy Resist x2).",
     "notes": "[Modifier] +20 DR\n[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Modifier] +20 DR",
@@ -6251,8 +7192,8 @@ export const SPECIES_TRAITS_ELITE = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 4,
     "bp": 4,
     "costs": {
@@ -6260,15 +7201,15 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Trans-dimensional ocular perception tuned to invisible, phased, and astral phenomena.",
-    "description": "Trans-dimensional ocular perception tuned to invisible, phased, and astral phenomena.",
+    "desc": "Perceives Invisible creatures, Phased / Dimensional entities across adjacent ethereal strata, and biological or metaphysical Bioluminescent Resonance Auras even without ambient light (LAW-37).",
+    "description": "Perceives Invisible creatures, Phased / Dimensional entities across adjacent ethereal strata, and biological or metaphysical Bioluminescent Resonance Auras even without ambient light (LAW-37).",
     "mechanics": "See invisible targets, phased/dimensional entities, and bioluminescent/metaphysical auras",
     "mechanic": "See invisible targets, phased/dimensional entities, and bioluminescent/metaphysical auras",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Ether Sight\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nTrans-dimensional ocular perception tuned to invisible, phased, and astral phenomena.\n\n## Mechanics & Benefit\nSee invisible targets, phased/dimensional entities, and bioluminescent/metaphysical auras",
+    "body": "# Ether Sight\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nPerceives Invisible creatures, Phased / Dimensional entities across adjacent ethereal strata, and biological or metaphysical Bioluminescent Resonance Auras even without ambient light (LAW-37).\n\n## Mechanics & Benefit\nPerceives Invisible creatures, Phased / Dimensional entities across adjacent ethereal strata, and biological or metaphysical Bioluminescent Resonance Auras even without ambient light (LAW-37).",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -6289,8 +7230,8 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Obvious, tank-like chitinous shell or heavy armor plating encasing the body.",
-    "description": "Obvious, tank-like chitinous shell or heavy armor plating encasing the body.",
+    "desc": "Obvious siege-thick carapace or draconic dread-scales granting Biological Domain DR = Strength Score x 3 (Req: STR 4+, Exoskeleton [Light]; or [Strength + 2] x 4 on Heavy Carapace shells; stacks across domains via Diminishing Returns per LAW-03 & LAW-53; requires custom external harness/accommodations per LAW-32).",
+    "description": "Obvious siege-thick carapace or draconic dread-scales granting Biological Domain DR = Strength Score x 3 (Req: STR 4+, Exoskeleton [Light]; or [Strength + 2] x 4 on Heavy Carapace shells; stacks across domains via Diminishing Returns per LAW-03 & LAW-53; requires custom external harness/accommodations per LAW-32).",
     "mechanics": "DR (Strength + 2) x 4 [Min Str 4, Obvious, requires special clothing]",
     "mechanic": "DR (Strength + 2) x 4 [Min Str 4, Obvious, requires special clothing]",
     "rules": "Elite Species Trait (4 CP).",
@@ -6305,7 +7246,7 @@ export const SPECIES_TRAITS_ELITE = [
       }
     ],
     "package_traits": [],
-    "body": "# Exoskeleton (Heavy)\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nObvious, tank-like chitinous shell or heavy armor plating encasing the body.\n\n## Mechanics & Benefit\nDR (Strength + 2) x 4 [Min Str 4, Obvious, requires special clothing]",
+    "body": "# Exoskeleton (Heavy)\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nObvious siege-thick carapace or draconic dread-scales granting Biological Domain DR = Strength Score x 3 (Req: STR 4+, Exoskeleton [Light]; or [Strength + 2] x 4 on Heavy Carapace shells; stacks across domains via Diminishing Returns per LAW-03 & LAW-53; requires custom external harness/accommodations per LAW-32).\n\n## Mechanics & Benefit\nObvious siege-thick carapace or draconic dread-scales granting Biological Domain DR = Strength Score x 3 (Req: STR 4+, Exoskeleton [Light]; or [Strength + 2] x 4 on Heavy Carapace shells; stacks across domains via Diminishing Returns per LAW-03 & LAW-53; requires custom external harness/accommodations per LAW-32).",
     "notes": "[Modifier] +8 Natural DR (Heavy Exoskeleton)\n[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Modifier] +8 Natural DR (Heavy Exoskeleton)",
@@ -6313,8 +7254,8 @@ export const SPECIES_TRAITS_ELITE = [
     ]
   },
   {
-    "id": "trait-flight",
-    "name": "Flight",
+    "id": "trait-fast-heal-regeneration",
+    "name": "Fast Heal & Regeneration",
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
@@ -6327,15 +7268,140 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "True aerodynamic or anti-gravitic flight capability.",
-    "description": "True aerodynamic or anti-gravitic flight capability.",
+    "desc": "Rapid swarm/cellular replenishment combining Fast Heal and Regeneration limb/mass regrowth.",
+    "description": "Rapid swarm/cellular replenishment combining Fast Heal and Regeneration limb/mass regrowth.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (4 CP).",
+    "special_rules": "Elite Species Trait (4 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Fast Heal & Regeneration\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nRapid swarm/cellular replenishment combining Fast Heal and Regeneration limb/mass regrowth.\n\n## Mechanics & Benefit\nRapid swarm/cellular replenishment combining Fast Heal and Regeneration limb/mass regrowth.",
+    "notes": "[Rule] Elite Species Trait (4 CP).",
+    "notesList": [
+      "[Rule] Elite Species Trait (4 CP)."
+    ]
+  },
+  {
+    "id": "trait-fine-component-colony",
+    "name": "Fine Component Colony",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 6,
+    "bp": 6,
+    "costs": {
+      "cp": 6,
+      "bp": 6
+    },
+    "is_ranked": false,
+    "desc": "Distributed trillions-of-nodes nanomachine colony cohesion (bundles -8 STR dispersed individual-mote limitation).",
+    "description": "Distributed trillions-of-nodes nanomachine colony cohesion (bundles -8 STR dispersed individual-mote limitation).",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (6 CP).",
+    "special_rules": "Elite Species Trait (6 CP).",
+    "modifiers": [
+      {
+        "target": "STR dispersed individual-mote limitation",
+        "type": "skill",
+        "value": -8,
+        "mode": "penalty",
+        "description": "-8 to STR dispersed individual-mote limitation"
+      }
+    ],
+    "package_traits": [],
+    "body": "# Fine Component Colony\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 6\n\n## Description\nDistributed trillions-of-nodes nanomachine colony cohesion (bundles -8 STR dispersed individual-mote limitation).\n\n## Mechanics & Benefit\nDistributed trillions-of-nodes nanomachine colony cohesion (bundles -8 STR dispersed individual-mote limitation).",
+    "notes": "[Penalty] -8 to STR dispersed individual-mote limitation\n[Rule] Elite Species Trait (6 CP).",
+    "notesList": [
+      "[Penalty] -8 to STR dispersed individual-mote limitation",
+      "[Rule] Elite Species Trait (6 CP)."
+    ]
+  },
+  {
+    "id": "trait-flicker-tk-flight-suite",
+    "name": "Flicker & TK Flight Suite",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Movement",
+    "type": "Movement",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "is_ranked": false,
+    "desc": "60 ft / 20 m Groundspeed and 60 ft / 20 m Telekinetic Flightspeed with Good/Perfect hover maneuverability.",
+    "description": "60 ft / 20 m Groundspeed and 60 ft / 20 m Telekinetic Flightspeed with Good/Perfect hover maneuverability.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (4 CP).",
+    "special_rules": "Elite Species Trait (4 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Flicker & TK Flight Suite\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\n60 ft / 20 m Groundspeed and 60 ft / 20 m Telekinetic Flightspeed with Good/Perfect hover maneuverability.\n\n## Mechanics & Benefit\n60 ft / 20 m Groundspeed and 60 ft / 20 m Telekinetic Flightspeed with Good/Perfect hover maneuverability.",
+    "notes": "[Rule] Elite Species Trait (4 CP).",
+    "notesList": [
+      "[Rule] Elite Species Trait (4 CP)."
+    ]
+  },
+  {
+    "id": "trait-flight",
+    "name": "Flight",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Movement",
+    "type": "Movement",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "is_ranked": false,
+    "desc": "True biological, gravitic, or energetic flight at 2x Base Ground Speed (such as 60 ft / 20 m on a 30 ft / 10 m frame) with Average Maneuverability, governed by the Acrobatics skill.",
+    "description": "True biological, gravitic, or energetic flight at 2x Base Ground Speed (such as 60 ft / 20 m on a 30 ft / 10 m frame) with Average Maneuverability, governed by the Acrobatics skill.",
     "mechanics": "Flight Speed of 2x Ground Speed with Average Maneuverability (uses Acrobatics skill)",
     "mechanic": "Flight Speed of 2x Ground Speed with Average Maneuverability (uses Acrobatics skill)",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Flight\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nTrue aerodynamic or anti-gravitic flight capability.\n\n## Mechanics & Benefit\nFlight Speed of 2x Ground Speed with Average Maneuverability (uses Acrobatics skill)",
+    "body": "# Flight\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nTrue biological, gravitic, or energetic flight at 2x Base Ground Speed (such as 60 ft / 20 m on a 30 ft / 10 m frame) with Average Maneuverability, governed by the Acrobatics skill.\n\n## Mechanics & Benefit\nTrue biological, gravitic, or energetic flight at 2x Base Ground Speed (such as 60 ft / 20 m on a 30 ft / 10 m frame) with Average Maneuverability, governed by the Acrobatics skill.",
+    "notes": "[Rule] Elite Species Trait (4 CP).",
+    "notesList": [
+      "[Rule] Elite Species Trait (4 CP)."
+    ]
+  },
+  {
+    "id": "trait-heavy-augmentation-salvage",
+    "name": "Heavy Augmentation Salvage Allocation",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "is_ranked": false,
+    "desc": "4 CP congenital heavy salvaged augmentation hardware integrated into the Scraps frame.",
+    "description": "4 CP congenital heavy salvaged augmentation hardware integrated into the Scraps frame.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (4 CP).",
+    "special_rules": "Elite Species Trait (4 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Heavy Augmentation Salvage Allocation\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\n4 CP congenital heavy salvaged augmentation hardware integrated into the Scraps frame.\n\n## Mechanics & Benefit\n4 CP congenital heavy salvaged augmentation hardware integrated into the Scraps frame.",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -6347,8 +7413,8 @@ export const SPECIES_TRAITS_ELITE = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Movement",
+    "type": "Movement",
     "cp": 4,
     "bp": 4,
     "costs": {
@@ -6356,8 +7422,8 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Six-limbed lower body providing extraordinary stability and rapid ground traversal.",
-    "description": "Six-limbed lower body providing extraordinary stability and rapid ground traversal.",
+    "desc": "Six-legged insectoid, centauroid, or basilisk chassis granting +8 Knockback / Maneuver Stability and +20 ft / +6 m Base Ground Movement Speed (requires custom six-limb barding and habitat accommodations per LAW-32).",
+    "description": "Six-legged insectoid, centauroid, or basilisk chassis granting +8 Knockback / Maneuver Stability and +20 ft / +6 m Base Ground Movement Speed (requires custom six-limb barding and habitat accommodations per LAW-32).",
     "mechanics": "+8 Stability and +20 ft Movement Speed; requires special accommodations",
     "mechanic": "+8 Stability and +20 ft Movement Speed; requires special accommodations",
     "rules": "Elite Species Trait (4 CP).",
@@ -6379,7 +7445,7 @@ export const SPECIES_TRAITS_ELITE = [
       }
     ],
     "package_traits": [],
-    "body": "# Hexapedal\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nSix-limbed lower body providing extraordinary stability and rapid ground traversal.\n\n## Mechanics & Benefit\n+8 Stability and +20 ft Movement Speed; requires special accommodations",
+    "body": "# Hexapedal\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nSix-legged insectoid, centauroid, or basilisk chassis granting +8 Knockback / Maneuver Stability and +20 ft / +6 m Base Ground Movement Speed (requires custom six-limb barding and habitat accommodations per LAW-32).\n\n## Mechanics & Benefit\nSix-legged insectoid, centauroid, or basilisk chassis granting +8 Knockback / Maneuver Stability and +20 ft / +6 m Base Ground Movement Speed (requires custom six-limb barding and habitat accommodations per LAW-32).",
     "notes": "[Modifier] +8 Stability\n[Modifier] +20 movement\n[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Modifier] +8 Stability",
@@ -6393,8 +7459,8 @@ export const SPECIES_TRAITS_ELITE = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 4,
     "bp": 4,
     "costs": {
@@ -6402,15 +7468,15 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Transcendent biological permanence immune to natural death, toxins, and contagion.",
-    "description": "Transcendent biological permanence immune to natural death, toxins, and contagion.",
+    "desc": "Biologically cannot die of natural old age and suffers zero damage or affliction from mundane poisons and conventional diseases (Req: Ageless).",
+    "description": "Biologically cannot die of natural old age and suffers zero damage or affliction from mundane poisons and conventional diseases (Req: Ageless).",
     "mechanics": "Cannot die of natural causes and immune to all poisons and diseases (Requires: Ageless)",
     "mechanic": "Cannot die of natural causes and immune to all poisons and diseases (Requires: Ageless)",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Immortal\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nTranscendent biological permanence immune to natural death, toxins, and contagion.\n\n## Mechanics & Benefit\nCannot die of natural causes and immune to all poisons and diseases (Requires: Ageless)",
+    "body": "# Immortal\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nBiologically cannot die of natural old age and suffers zero damage or affliction from mundane poisons and conventional diseases (Req: Ageless).\n\n## Mechanics & Benefit\nBiologically cannot die of natural old age and suffers zero damage or affliction from mundane poisons and conventional diseases (Req: Ageless).",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -6496,6 +7562,64 @@ export const SPECIES_TRAITS_ELITE = [
     ]
   },
   {
+    "id": "trait-living-machine-suite",
+    "name": "Mekan Living-Machine, Mech Link & Repair Trance Suite",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Meta",
+    "type": "Meta",
+    "cp": 6,
+    "bp": 6,
+    "costs": {
+      "cp": 6,
+      "bp": 6
+    },
+    "is_ranked": false,
+    "desc": "Grants Living Machine full-rest SP recovery, Mech Link (200 ft / 60 m), Repair Trance (2 SP/rd), and Discorporated Shell Assembly.",
+    "description": "Grants Living Machine full-rest SP recovery, Mech Link (200 ft / 60 m), Repair Trance (2 SP/rd), and Discorporated Shell Assembly.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (6 CP).",
+    "special_rules": "Elite Species Trait (6 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Mekan Living-Machine, Mech Link & Repair Trance Suite\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 6\n\n## Description\nGrants Living Machine full-rest SP recovery, Mech Link (200 ft / 60 m), Repair Trance (2 SP/rd), and Discorporated Shell Assembly.\n\n## Mechanics & Benefit\nGrants Living Machine full-rest SP recovery, Mech Link (200 ft / 60 m), Repair Trance (2 SP/rd), and Discorporated Shell Assembly.",
+    "notes": "[Rule] Elite Species Trait (6 CP).",
+    "notesList": [
+      "[Rule] Elite Species Trait (6 CP)."
+    ]
+  },
+  {
+    "id": "trait-mekan-warframe-traits",
+    "name": "Tech Assimilation & Mekan Warframe Traits",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "is_ranked": false,
+    "desc": "Assimilates external gear up to 10 + (10 * STA) Gear Score alongside Polymatter self-repair subroutines.",
+    "description": "Assimilates external gear up to 10 + (10 * STA) Gear Score alongside Polymatter self-repair subroutines.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (4 CP).",
+    "special_rules": "Elite Species Trait (4 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Tech Assimilation & Mekan Warframe Traits\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nAssimilates external gear up to 10 + (10 * STA) Gear Score alongside Polymatter self-repair subroutines.\n\n## Mechanics & Benefit\nAssimilates external gear up to 10 + (10 * STA) Gear Score alongside Polymatter self-repair subroutines.",
+    "notes": "[Rule] Elite Species Trait (4 CP).",
+    "notesList": [
+      "[Rule] Elite Species Trait (4 CP)."
+    ]
+  },
+  {
     "id": "trait-multidextrous-4-arms",
     "name": "Multidextrous (4 Arms)",
     "category": "traits",
@@ -6539,15 +7663,15 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Full ambidextrous neural coordination across all secondary limbs and tails.",
-    "description": "Full ambidextrous neural coordination across all secondary limbs and tails.",
+    "desc": "Secondary arms, tentacles, or prehensile tail operate with full primary main-hand coordination and zero off-hand attack or manipulation penalties (Req: Additional Limbs or Prehensile Tail).",
+    "description": "Secondary arms, tentacles, or prehensile tail operate with full primary main-hand coordination and zero off-hand attack or manipulation penalties (Req: Additional Limbs or Prehensile Tail).",
     "mechanics": "Additional limbs/tail are usable as main hands with zero off-hand penalties (Requires: Additional Limbs/Tail)",
     "mechanic": "Additional limbs/tail are usable as main hands with zero off-hand penalties (Requires: Additional Limbs/Tail)",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Nimble Appendages\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nFull ambidextrous neural coordination across all secondary limbs and tails.\n\n## Mechanics & Benefit\nAdditional limbs/tail are usable as main hands with zero off-hand penalties (Requires: Additional Limbs/Tail)",
+    "body": "# Nimble Appendages\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nSecondary arms, tentacles, or prehensile tail operate with full primary main-hand coordination and zero off-hand attack or manipulation penalties (Req: Additional Limbs or Prehensile Tail).\n\n## Mechanics & Benefit\nSecondary arms, tentacles, or prehensile tail operate with full primary main-hand coordination and zero off-hand attack or manipulation penalties (Req: Additional Limbs or Prehensile Tail).",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -6559,8 +7683,8 @@ export const SPECIES_TRAITS_ELITE = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 4,
     "bp": 4,
     "costs": {
@@ -6568,18 +7692,85 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Animated construct, elemental, or undead state devoid of standard organic biology.",
-    "description": "Animated construct, elemental, or undead state devoid of standard organic biology.",
+    "desc": "Classifies hybrid or transitional beings (Half-Undead, Bound Elementals, Living Constructs) as non-living for biological targeting, life-detection sensors, and pathogen/toxin immunity interactions.",
+    "description": "Classifies hybrid or transitional beings (Half-Undead, Bound Elementals, Living Constructs) as non-living for biological targeting, life-detection sensors, and pathogen/toxin immunity interactions.",
     "mechanics": "Not classified as Living; immune to biological effects, bleed, sleep, poison, and disease",
     "mechanic": "Not classified as Living; immune to biological effects, bleed, sleep, poison, and disease",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Non-Living\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nAnimated construct, elemental, or undead state devoid of standard organic biology.\n\n## Mechanics & Benefit\nNot classified as Living; immune to biological effects, bleed, sleep, poison, and disease",
+    "body": "# Non-Living\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nClassifies hybrid or transitional beings (Half-Undead, Bound Elementals, Living Constructs) as non-living for biological targeting, life-detection sensors, and pathogen/toxin immunity interactions.\n\n## Mechanics & Benefit\nClassifies hybrid or transitional beings (Half-Undead, Bound Elementals, Living Constructs) as non-living for biological targeting, life-detection sensors, and pathogen/toxin immunity interactions.",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
+    ]
+  },
+  {
+    "id": "trait-precursor-aetheric-builder-suite",
+    "name": "Precursor Aetheric Builder Construct Suite",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Meta",
+    "type": "Meta",
+    "cp": 20,
+    "bp": 20,
+    "costs": {
+      "cp": 20,
+      "bp": 20
+    },
+    "is_ranked": false,
+    "desc": "Awakened Arcane/Cosmic [2], Ageless [2], Immortal Core Continuity [4], Telekinesis [2], Telepathic/Cuneiform Link [2], Aetheric Self-Mending Lattice 1 SP/hr [4], Aetheric Bulwark DR 5 & Integrated Builder Artifice [4].",
+    "description": "Awakened Arcane/Cosmic [2], Ageless [2], Immortal Core Continuity [4], Telekinesis [2], Telepathic/Cuneiform Link [2], Aetheric Self-Mending Lattice 1 SP/hr [4], Aetheric Bulwark DR 5 & Integrated Builder Artifice [4].",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (20 CP).",
+    "special_rules": "Elite Species Trait (20 CP).",
+    "modifiers": [
+      {
+        "target": "armor-dr",
+        "type": "combat",
+        "value": 5,
+        "mode": "inherent",
+        "description": "+5 DR"
+      }
+    ],
+    "package_traits": [],
+    "body": "# Precursor Aetheric Builder Construct Suite\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 20\n\n## Description\nAwakened Arcane/Cosmic [2], Ageless [2], Immortal Core Continuity [4], Telekinesis [2], Telepathic/Cuneiform Link [2], Aetheric Self-Mending Lattice 1 SP/hr [4], Aetheric Bulwark DR 5 & Integrated Builder Artifice [4].\n\n## Mechanics & Benefit\nAwakened Arcane/Cosmic [2], Ageless [2], Immortal Core Continuity [4], Telekinesis [2], Telepathic/Cuneiform Link [2], Aetheric Self-Mending Lattice 1 SP/hr [4], Aetheric Bulwark DR 5 & Integrated Builder Artifice [4].",
+    "notes": "[Modifier] +5 DR\n[Rule] Elite Species Trait (20 CP).",
+    "notesList": [
+      "[Modifier] +5 DR",
+      "[Rule] Elite Species Trait (20 CP)."
+    ]
+  },
+  {
+    "id": "trait-precursor-polymatter-specialist-suite",
+    "name": "Precursor Polymatter & Holophotonic Specialist Suite",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Meta",
+    "type": "Meta",
+    "cp": 20,
+    "bp": 20,
+    "costs": {
+      "cp": 20,
+      "bp": 20
+    },
+    "is_ranked": false,
+    "desc": "Awakened Cosmic/Energy/Dimension [2], Ageless [2], Immortal Crystal-Matrix Continuity [4], Optical Consensus Mesh [2], Holophotonic Refraction [2], Ambient Radiant Self-Mending 1 SP/hr [4], Polymatter Adaptive Aspects & Photonic Survey Array [4].",
+    "description": "Awakened Cosmic/Energy/Dimension [2], Ageless [2], Immortal Crystal-Matrix Continuity [4], Optical Consensus Mesh [2], Holophotonic Refraction [2], Ambient Radiant Self-Mending 1 SP/hr [4], Polymatter Adaptive Aspects & Photonic Survey Array [4].",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (20 CP).",
+    "special_rules": "Elite Species Trait (20 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Precursor Polymatter & Holophotonic Specialist Suite\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 20\n\n## Description\nAwakened Cosmic/Energy/Dimension [2], Ageless [2], Immortal Crystal-Matrix Continuity [4], Optical Consensus Mesh [2], Holophotonic Refraction [2], Ambient Radiant Self-Mending 1 SP/hr [4], Polymatter Adaptive Aspects & Photonic Survey Array [4].\n\n## Mechanics & Benefit\nAwakened Cosmic/Energy/Dimension [2], Ageless [2], Immortal Crystal-Matrix Continuity [4], Optical Consensus Mesh [2], Holophotonic Refraction [2], Ambient Radiant Self-Mending 1 SP/hr [4], Polymatter Adaptive Aspects & Photonic Survey Array [4].",
+    "notes": "[Rule] Elite Species Trait (20 CP).",
+    "notesList": [
+      "[Rule] Elite Species Trait (20 CP)."
     ]
   },
   {
@@ -6694,6 +7885,122 @@ export const SPECIES_TRAITS_ELITE = [
     ]
   },
   {
+    "id": "trait-quick-and-quadruped",
+    "name": "Quick + Quadruped",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Movement",
+    "type": "Movement",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "is_ranked": false,
+    "desc": "Combines Quadruped (+10 ft, +4 Stability) [2 CP] and Quick (+10 ft, +1 Initiative) [2 CP] for 50 ft / 17 m speed.",
+    "description": "Combines Quadruped (+10 ft, +4 Stability) [2 CP] and Quick (+10 ft, +1 Initiative) [2 CP] for 50 ft / 17 m speed.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (4 CP).",
+    "special_rules": "Elite Species Trait (4 CP).",
+    "modifiers": [
+      {
+        "target": "Stability",
+        "type": "combat",
+        "value": 4,
+        "mode": "inherent",
+        "description": "+4 Stability"
+      },
+      {
+        "target": "initiative-mod",
+        "type": "combat",
+        "value": 1,
+        "mode": "inherent",
+        "description": "+1 Initiative"
+      }
+    ],
+    "package_traits": [],
+    "body": "# Quick + Quadruped\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nCombines Quadruped (+10 ft, +4 Stability) [2 CP] and Quick (+10 ft, +1 Initiative) [2 CP] for 50 ft / 17 m speed.\n\n## Mechanics & Benefit\nCombines Quadruped (+10 ft, +4 Stability) [2 CP] and Quick (+10 ft, +1 Initiative) [2 CP] for 50 ft / 17 m speed.",
+    "notes": "[Modifier] +4 Stability\n[Modifier] +1 Initiative\n[Rule] Elite Species Trait (4 CP).",
+    "notesList": [
+      "[Modifier] +4 Stability",
+      "[Modifier] +1 Initiative",
+      "[Rule] Elite Species Trait (4 CP)."
+    ]
+  },
+  {
+    "id": "trait-rakne-chitin-stealth",
+    "name": "Rakne Chitin & Shadow Camouflage",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "is_ranked": false,
+    "desc": "Combines Dual Skeletal Structure (+5 DR), Slick Obsidian Chitin (DR 10, Combined Biological DR 15), and Obsidian Shadow Camouflage (+2 Stealth in darkness/spires) under the 42 CP Rakne Infiltration Expression.",
+    "description": "Combines Dual Skeletal Structure (+5 DR), Slick Obsidian Chitin (DR 10, Combined Biological DR 15), and Obsidian Shadow Camouflage (+2 Stealth in darkness/spires) under the 42 CP Rakne Infiltration Expression.",
+    "mechanics": "Grants Combined Biological Armor DR 15 and +2 Stealth in shadows, subterranean caverns, and Spire interiors under Straight-CP LAW-33 bundling.",
+    "mechanic": "Grants Combined Biological Armor DR 15 and +2 Stealth in shadows, subterranean caverns, and Spire interiors under Straight-CP LAW-33 bundling.",
+    "rules": "Elite Species Trait (4 CP).",
+    "special_rules": "Elite Species Trait (4 CP).",
+    "modifiers": [
+      {
+        "target": "armor-dr",
+        "type": "combat",
+        "value": 5,
+        "mode": "inherent",
+        "description": "+5 DR"
+      },
+      {
+        "target": "armor-dr",
+        "type": "combat",
+        "value": 15,
+        "mode": "inherent",
+        "description": "+15 DR"
+      },
+      {
+        "target": "armor-dr",
+        "type": "combat",
+        "value": 10,
+        "mode": "inherent",
+        "description": "+10 DR"
+      },
+      {
+        "target": "Bundling",
+        "type": "skill",
+        "value": -33,
+        "mode": "penalty",
+        "description": "-33 to Bundling"
+      },
+      {
+        "target": "Stealth in darkness/spires",
+        "type": "skill",
+        "value": 2,
+        "mode": "inherent",
+        "description": "+2 to Stealth in darkness/spires"
+      }
+    ],
+    "package_traits": [],
+    "body": "# Rakne Chitin & Shadow Camouflage\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nCombines Dual Skeletal Structure (+5 DR), Slick Obsidian Chitin (DR 10, Combined Biological DR 15), and Obsidian Shadow Camouflage (+2 Stealth in darkness/spires) under the 42 CP Rakne Infiltration Expression.\n\n## Mechanics & Benefit\nGrants Combined Biological Armor DR 15 and +2 Stealth in shadows, subterranean caverns, and Spire interiors under Straight-CP LAW-33 bundling.",
+    "notes": "[Modifier] +5 DR\n[Modifier] +15 DR\n[Modifier] +10 DR\n[Penalty] -33 to Bundling\n[Modifier] +2 to Stealth in darkness/spires\n[Rule] Elite Species Trait (4 CP).",
+    "notesList": [
+      "[Modifier] +5 DR",
+      "[Modifier] +15 DR",
+      "[Modifier] +10 DR",
+      "[Penalty] -33 to Bundling",
+      "[Modifier] +2 to Stealth in darkness/spires",
+      "[Rule] Elite Species Trait (4 CP)."
+    ]
+  },
+  {
     "id": "trait-regeneration",
     "name": "Regeneration",
     "category": "traits",
@@ -6708,24 +8015,24 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Potent stem-cell regeneration capable of regrowing severed limbs and vital organs.",
-    "description": "Potent stem-cell regeneration capable of regrowing severed limbs and vital organs.",
-    "mechanics": "Regrows lost limbs and organs as Health is recovered",
-    "mechanic": "Regrows lost limbs and organs as Health is recovered",
+    "desc": "Stem-cell or morphic regrowth regenerates severed limbs, ruined sensory organs, and internal tissue automatically as Health is restored (Req: Fast Heal).",
+    "description": "Stem-cell or morphic regrowth regenerates severed limbs, ruined sensory organs, and internal tissue automatically as Health is restored (Req: Fast Heal).",
+    "mechanics": "You automatically recover **1 biological Health point per hour** even without resting (provided you have not suffered clinical death), and you completely **regrow severed limbs or destroyed biological organs over 1d4 weeks** without requiring clinical surgery or *Entropy (Order)* Metaphysics.",
+    "mechanic": "You automatically recover **1 biological Health point per hour** even without resting (provided you have not suffered clinical death), and you completely **regrow severed limbs or destroyed biological organs over 1d4 weeks** without requiring clinical surgery or *Entropy (Order)* Metaphysics.",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Regeneration\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nPotent stem-cell regeneration capable of regrowing severed limbs and vital organs.\n\n## Mechanics & Benefit\nRegrows lost limbs and organs as Health is recovered",
-    "notes": "[Rule] Elite Species Trait (4 CP).\n[Prerequisite] Fast Heal, Stamina 4",
+    "body": "# Regeneration\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nStem-cell or morphic regrowth regenerates severed limbs, ruined sensory organs, and internal tissue automatically as Health is restored (Req: Fast Heal).\n\n## Mechanics & Benefit\nStem-cell or morphic regrowth regenerates severed limbs, ruined sensory organs, and internal tissue automatically as Health is restored (Req: Fast Heal).",
+    "notes": "[Rule] Elite Species Trait (4 CP).\n[Prerequisite] Fast Heal, Permanent Stamina 4",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP).",
-      "[Prerequisite] Fast Heal, Stamina 4"
+      "[Prerequisite] Fast Heal, Permanent Stamina 4"
     ]
   },
   {
-    "id": "trait-self-revivifying",
-    "name": "Self Revivifying",
+    "id": "trait-resin-and-weaver",
+    "name": "Resin & Weaver",
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
@@ -6738,8 +8045,37 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Phoenix-like cellular or metaphysical resurrection protocol triggered upon death.",
-    "description": "Phoenix-like cellular or metaphysical resurrection protocol triggered upon death.",
+    "desc": "Combines Hive-Resin glandular secretion [2 CP] and high-tensile natural webbing [2 CP].",
+    "description": "Combines Hive-Resin glandular secretion [2 CP] and high-tensile natural webbing [2 CP].",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (4 CP).",
+    "special_rules": "Elite Species Trait (4 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Resin & Weaver\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nCombines Hive-Resin glandular secretion [2 CP] and high-tensile natural webbing [2 CP].\n\n## Mechanics & Benefit\nCombines Hive-Resin glandular secretion [2 CP] and high-tensile natural webbing [2 CP].",
+    "notes": "[Rule] Elite Species Trait (4 CP).",
+    "notesList": [
+      "[Rule] Elite Species Trait (4 CP)."
+    ]
+  },
+  {
+    "id": "trait-self-revivifying",
+    "name": "Self Revivifying",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Meta",
+    "type": "Meta",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "is_ranked": false,
+    "desc": "Once per day upon clinical death, may attempt autonomous self-resurrection by spending 1 Karma Point and passing a Fortitude Save against CR 20, returning at 1 Health (Req: Immortal).",
+    "description": "Once per day upon clinical death, may attempt autonomous self-resurrection by spending 1 Karma Point and passing a Fortitude Save against CR 20, returning at 1 Health (Req: Immortal).",
     "mechanics": "1/day attempt to self-resurrect (Cost: 1 Karma, Stamina Check CR 20; Requires: Immortal)",
     "mechanic": "1/day attempt to self-resurrect (Cost: 1 Karma, Stamina Check CR 20; Requires: Immortal)",
     "rules": "Elite Species Trait (4 CP).",
@@ -6754,7 +8090,7 @@ export const SPECIES_TRAITS_ELITE = [
       }
     ],
     "package_traits": [],
-    "body": "# Self Revivifying\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nPhoenix-like cellular or metaphysical resurrection protocol triggered upon death.\n\n## Mechanics & Benefit\n1/day attempt to self-resurrect (Cost: 1 Karma, Stamina Check CR 20; Requires: Immortal)",
+    "body": "# Self Revivifying\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nOnce per day upon clinical death, may attempt autonomous self-resurrection by spending 1 Karma Point and passing a Fortitude Save against CR 20, returning at 1 Health (Req: Immortal).\n\n## Mechanics & Benefit\nOnce per day upon clinical death, may attempt autonomous self-resurrection by spending 1 Karma Point and passing a Fortitude Save against CR 20, returning at 1 Health (Req: Immortal).",
     "notes": "[Modifier] +1 to Karma Pool\n[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Modifier] +1 to Karma Pool",
@@ -6767,8 +8103,8 @@ export const SPECIES_TRAITS_ELITE = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Meta",
+    "type": "Meta",
     "cp": 4,
     "bp": 4,
     "costs": {
@@ -6776,8 +8112,8 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Partially phased matter state capable of passing through solid walls and shrugging off kinetic force.",
-    "description": "Partially phased matter state capable of passing through solid walls and shrugging off kinetic force.",
+    "desc": "Quantum or umbral phase-state grants DR 30 against mundane physical attacks and allows Phasing through solid matter as a Move action and solidifying at will.",
+    "description": "Quantum or umbral phase-state grants DR 30 against mundane physical attacks and allows Phasing through solid matter as a Move action and solidifying at will.",
     "mechanics": "DR 30 vs physical damage; can phase through solid matter and solidify at will",
     "mechanic": "DR 30 vs physical damage; can phase through solid matter and solidify at will",
     "rules": "Elite Species Trait (4 CP).",
@@ -6792,7 +8128,7 @@ export const SPECIES_TRAITS_ELITE = [
       }
     ],
     "package_traits": [],
-    "body": "# Semi-Corporeal\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nPartially phased matter state capable of passing through solid walls and shrugging off kinetic force.\n\n## Mechanics & Benefit\nDR 30 vs physical damage; can phase through solid matter and solidify at will",
+    "body": "# Semi-Corporeal\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nQuantum or umbral phase-state grants DR 30 against mundane physical attacks and allows Phasing through solid matter as a Move action and solidifying at will.\n\n## Mechanics & Benefit\nQuantum or umbral phase-state grants DR 30 against mundane physical attacks and allows Phasing through solid matter as a Move action and solidifying at will.",
     "notes": "[Modifier] +30 DR\n[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Modifier] +30 DR",
@@ -6829,6 +8165,35 @@ export const SPECIES_TRAITS_ELITE = [
     ]
   },
   {
+    "id": "trait-swarm-body-hive-mind",
+    "name": "Swarm Body & Hive Mind",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Meta",
+    "type": "Meta",
+    "cp": 9,
+    "bp": 9,
+    "costs": {
+      "cp": 9,
+      "bp": 9
+    },
+    "is_ranked": false,
+    "desc": "Distributed insectoid swarm body and gestalt hive mind immune to single-target anatomy disruption.",
+    "description": "Distributed insectoid swarm body and gestalt hive mind immune to single-target anatomy disruption.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (9 CP).",
+    "special_rules": "Elite Species Trait (9 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Swarm Body & Hive Mind\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 9\n\n## Description\nDistributed insectoid swarm body and gestalt hive mind immune to single-target anatomy disruption.\n\n## Mechanics & Benefit\nDistributed insectoid swarm body and gestalt hive mind immune to single-target anatomy disruption.",
+    "notes": "[Rule] Elite Species Trait (9 CP).",
+    "notesList": [
+      "[Rule] Elite Species Trait (9 CP)."
+    ]
+  },
+  {
     "id": "trait-synthetic-aux-core",
     "name": "Synthetic Aux Core",
     "category": "traits",
@@ -6843,15 +8208,15 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Redundant backup consciousness core that restores a destroyed synthetic unit without trauma.",
-    "description": "Redundant backup consciousness core that restores a destroyed synthetic unit without trauma.",
+    "desc": "Redundant black-box quantum consciousness core enables full revivification into a repaired or replacement chassis without loss of Karma Points or -5 Award Points (AP) Debt, eliminating revivification trauma (Req: Synthetic chassis, TL 4+).",
+    "description": "Redundant black-box quantum consciousness core enables full revivification into a repaired or replacement chassis without loss of Karma Points or -5 Award Points (AP) Debt, eliminating revivification trauma (Req: Synthetic chassis, TL 4+).",
     "mechanics": "Revivification without loss of Karma or Experience and no trauma penalty (Requires: Synthetic, TL4)",
     "mechanic": "Revivification without loss of Karma or Experience and no trauma penalty (Requires: Synthetic, TL4)",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Synthetic Aux Core\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nRedundant backup consciousness core that restores a destroyed synthetic unit without trauma.\n\n## Mechanics & Benefit\nRevivification without loss of Karma or Experience and no trauma penalty (Requires: Synthetic, TL4)",
+    "body": "# Synthetic Aux Core\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nRedundant black-box quantum consciousness core enables full revivification into a repaired or replacement chassis without loss of Karma Points or -5 Award Points (AP) Debt, eliminating revivification trauma (Req: Synthetic chassis, TL 4+).\n\n## Mechanics & Benefit\nRedundant black-box quantum consciousness core enables full revivification into a repaired or replacement chassis without loss of Karma Points or -5 Award Points (AP) Debt, eliminating revivification trauma (Req: Synthetic chassis, TL 4+).",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -6983,15 +8348,15 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Bespoke cyber-engineering that replicates organic racial traits via technological hardware.",
-    "description": "Bespoke cyber-engineering that replicates organic racial traits via technological hardware.",
+    "desc": "Custom-engineered cybernetic or picotech hardware equivalent of any 1 biological Species Trait or Special Feature (Multiple; Req: Synthetic chassis).",
+    "description": "Custom-engineered cybernetic or picotech hardware equivalent of any 1 biological Species Trait or Special Feature (Multiple; Req: Synthetic chassis).",
     "mechanics": "Gain a synthetic version of any Racial Trait or Special Feature (Requires: Synthetic, Multiple)",
     "mechanic": "Gain a synthetic version of any Racial Trait or Special Feature (Requires: Synthetic, Multiple)",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Synthetic Exotic Opt\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nBespoke cyber-engineering that replicates organic racial traits via technological hardware.\n\n## Mechanics & Benefit\nGain a synthetic version of any Racial Trait or Special Feature (Requires: Synthetic, Multiple)",
+    "body": "# Synthetic Exotic Opt\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nCustom-engineered cybernetic or picotech hardware equivalent of any 1 biological Species Trait or Special Feature (Multiple; Req: Synthetic chassis).\n\n## Mechanics & Benefit\nCustom-engineered cybernetic or picotech hardware equivalent of any 1 biological Species Trait or Special Feature (Multiple; Req: Synthetic chassis).",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -7012,15 +8377,15 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Nanite and hardline interface arrays that absorb and power external technological devices.",
-    "description": "Nanite and hardline interface arrays that absorb and power external technological devices.",
+    "desc": "Nano-picotech tendrils physically absorb, power, and directly interface with external technological devices up to 10 + (10 x STA) Tier 1 Personal Sockets (1 Socket = up to 1 kg / 2.2 lbs per 10:1 UDU hierarchy; Req: Synthetic chassis, TL 5).",
+    "description": "Nano-picotech tendrils physically absorb, power, and directly interface with external technological devices up to 10 + (10 x STA) Tier 1 Personal Sockets (1 Socket = up to 1 kg / 2.2 lbs per 10:1 UDU hierarchy; Req: Synthetic chassis, TL 5).",
     "mechanics": "Absorb, power, and directly operate technological devices internally (Requires: Synthetic, TL5)",
     "mechanic": "Absorb, power, and directly operate technological devices internally (Requires: Synthetic, TL5)",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Synthetic Tech Assim\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nNanite and hardline interface arrays that absorb and power external technological devices.\n\n## Mechanics & Benefit\nAbsorb, power, and directly operate technological devices internally (Requires: Synthetic, TL5)",
+    "body": "# Synthetic Tech Assim\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nNano-picotech tendrils physically absorb, power, and directly interface with external technological devices up to 10 + (10 x STA) Tier 1 Personal Sockets (1 Socket = up to 1 kg / 2.2 lbs per 10:1 UDU hierarchy; Req: Synthetic chassis, TL 5).\n\n## Mechanics & Benefit\nNano-picotech tendrils physically absorb, power, and directly interface with external technological devices up to 10 + (10 x STA) Tier 1 Personal Sockets (1 Socket = up to 1 kg / 2.2 lbs per 10:1 UDU hierarchy; Req: Synthetic chassis, TL 5).",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -7143,13 +8508,13 @@ export const SPECIES_TRAITS_ELITE = [
     ]
   },
   {
-    "id": "trait-vampiric-power",
-    "name": "Vampiric Power",
+    "id": "trait-uncanny-sense-vision",
+    "name": "Uncanny Sense (Vision)",
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Sensory",
+    "type": "Sensory",
     "cp": 4,
     "bp": 4,
     "costs": {
@@ -7157,15 +8522,91 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Predatory life-drain metabolism that converts stolen vitality into raw physical power.",
-    "description": "Predatory life-drain metabolism that converts stolen vitality into raw physical power.",
+    "desc": "Hyper-acute multi-spectral optical acuity granting piercing long-range visual resolution and Advantage on visual perception.",
+    "description": "Hyper-acute multi-spectral optical acuity granting piercing long-range visual resolution and Advantage on visual perception.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (4 CP).",
+    "special_rules": "Elite Species Trait (4 CP).",
+    "modifiers": [
+      {
+        "target": "Visual perception",
+        "type": "check_advantage",
+        "value": 1,
+        "mode": "inherent",
+        "description": "Advantage on Visual perception Checks"
+      }
+    ],
+    "package_traits": [],
+    "body": "# Uncanny Sense (Vision)\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nHyper-acute multi-spectral optical acuity granting piercing long-range visual resolution and Advantage on visual perception.\n\n## Mechanics & Benefit\nHyper-acute multi-spectral optical acuity granting piercing long-range visual resolution and Advantage on visual perception.",
+    "notes": "[Modifier] Advantage on Visual perception Checks\n[Rule] Elite Species Trait (4 CP).",
+    "notesList": [
+      "[Modifier] Advantage on Visual perception Checks",
+      "[Rule] Elite Species Trait (4 CP)."
+    ]
+  },
+  {
+    "id": "trait-uncanny-senses-hearing-sight",
+    "name": "Uncanny Senses (Hearing & Sight)",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Sensory",
+    "type": "Sensory",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "is_ranked": false,
+    "desc": "Paired hyper-acute auditory and visual sensory arrays granting broad detection and Advantage on perception checks.",
+    "description": "Paired hyper-acute auditory and visual sensory arrays granting broad detection and Advantage on perception checks.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (4 CP).",
+    "special_rules": "Elite Species Trait (4 CP).",
+    "modifiers": [
+      {
+        "target": "Alertness",
+        "type": "check_advantage",
+        "value": 1,
+        "mode": "inherent",
+        "description": "Advantage on Alertness Checks"
+      }
+    ],
+    "package_traits": [],
+    "body": "# Uncanny Senses (Hearing & Sight)\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nPaired hyper-acute auditory and visual sensory arrays granting broad detection and Advantage on perception checks.\n\n## Mechanics & Benefit\nPaired hyper-acute auditory and visual sensory arrays granting broad detection and Advantage on perception checks.",
+    "notes": "[Modifier] Advantage on Alertness Checks\n[Rule] Elite Species Trait (4 CP).",
+    "notesList": [
+      "[Modifier] Advantage on Alertness Checks",
+      "[Rule] Elite Species Trait (4 CP)."
+    ]
+  },
+  {
+    "id": "trait-vampiric-power",
+    "name": "Vampiric Power",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Meta",
+    "type": "Meta",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "is_ranked": false,
+    "desc": "Siphoning living essence grants +1 temporary Physical Attribute point (STR, AGI, or STA) per 2 points of Stamina or Vitality drained from a living victim (draining 3 + target's STA points in a single feeding proves lethal to the host).",
+    "description": "Siphoning living essence grants +1 temporary Physical Attribute point (STR, AGI, or STA) per 2 points of Stamina or Vitality drained from a living victim (draining 3 + target's STA points in a single feeding proves lethal to the host).",
     "mechanics": "Gain +1 to a Physical Ability per 2 points of Stamina drained (Lethal at 3 + Sta)",
     "mechanic": "Gain +1 to a Physical Ability per 2 points of Stamina drained (Lethal at 3 + Sta)",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Vampiric Power\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nPredatory life-drain metabolism that converts stolen vitality into raw physical power.\n\n## Mechanics & Benefit\nGain +1 to a Physical Ability per 2 points of Stamina drained (Lethal at 3 + Sta)",
+    "body": "# Vampiric Power\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nSiphoning living essence grants +1 temporary Physical Attribute point (STR, AGI, or STA) per 2 points of Stamina or Vitality drained from a living victim (draining 3 + target's STA points in a single feeding proves lethal to the host).\n\n## Mechanics & Benefit\nSiphoning living essence grants +1 temporary Physical Attribute point (STR, AGI, or STA) per 2 points of Stamina or Vitality drained from a living victim (draining 3 + target's STA points in a single feeding proves lethal to the host).",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -7177,8 +8618,8 @@ export const SPECIES_TRAITS_ELITE = [
     "category": "traits",
     "trait_type": "Species Trait",
     "trait_tier": "Elite",
-    "classification": "Physical",
-    "type": "Physical",
+    "classification": "Sensory",
+    "type": "Sensory",
     "cp": 4,
     "bp": 4,
     "costs": {
@@ -7186,15 +8627,15 @@ export const SPECIES_TRAITS_ELITE = [
       "bp": 4
     },
     "is_ranked": false,
-    "desc": "Supreme draconic sensory omnipotence across all perceptual spectrums.",
-    "description": "Supreme draconic sensory omnipotence across all perceptual spectrums.",
+    "desc": "Apex draconic perception unlocks eligibility to purchase Features from any Acute / Advanced Sense progression line (1.08 FEATURES) regardless of normal species restrictions (Multiple; Req: Dragon Apotheosis, Dragon Senses, and Dragon Eyes [Darksight, Ethersight, Thermal Sight]).",
+    "description": "Apex draconic perception unlocks eligibility to purchase Features from any Acute / Advanced Sense progression line (1.08 FEATURES) regardless of normal species restrictions (Multiple; Req: Dragon Apotheosis, Dragon Senses, and Dragon Eyes [Darksight, Ethersight, Thermal Sight]).",
     "mechanics": "May take Features from any Acute Sense line (Requires: Dragon Apotheosis)",
     "mechanic": "May take Features from any Acute Sense line (Requires: Dragon Apotheosis)",
     "rules": "Elite Species Trait (4 CP).",
     "special_rules": "Elite Species Trait (4 CP).",
     "modifiers": [],
     "package_traits": [],
-    "body": "# Wyrm Senses\n\n**Category**: TRAITS\n**Tier**: Elite\n**Type**: Species Trait\n**CP Cost**: 4\n\n## Description\nSupreme draconic sensory omnipotence across all perceptual spectrums.\n\n## Mechanics & Benefit\nMay take Features from any Acute Sense line (Requires: Dragon Apotheosis)",
+    "body": "# Wyrm Senses\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nApex draconic perception unlocks eligibility to purchase Features from any Acute / Advanced Sense progression line (1.08 FEATURES) regardless of normal species restrictions (Multiple; Req: Dragon Apotheosis, Dragon Senses, and Dragon Eyes [Darksight, Ethersight, Thermal Sight]).\n\n## Mechanics & Benefit\nApex draconic perception unlocks eligibility to purchase Features from any Acute / Advanced Sense progression line (1.08 FEATURES) regardless of normal species restrictions (Multiple; Req: Dragon Apotheosis, Dragon Senses, and Dragon Eyes [Darksight, Ethersight, Thermal Sight]).",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."
@@ -10248,11 +11689,11 @@ export const OCCUPATIONAL_TRAITS = [
     "modifiers": [],
     "package_traits": [],
     "body": "# Special Ability\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Occupational Trait\n**CP Cost**: 1\n\n## Description\nAdepts may have access to unique powers or techniques that set them apart from other characters. These could include energy manipulation, telekinesis, elemental control, or advanced hacking abilities.   May be taken multiple times for a different Special Ability.\n\n## Mechanics & Benefit\nSpecial Ability at level 1 (which are afterwards improved as a skill)",
-    "notes": "[Rule] Multiple: May be purchased separately for different categories/types\n[Rule] Basic Occupational Trait (1 CP).\n[Prerequisite] None (though usually tied to Species or Origin).",
+    "notes": "[Rule] Multiple: May be purchased separately for different categories/types\n[Rule] Basic Occupational Trait (1 CP).\n[Prerequisite] Special (typically tied to Species, Origin, Superhuman heritage, or Architect-approved background)",
     "notesList": [
       "[Rule] Multiple: May be purchased separately for different categories/types",
       "[Rule] Basic Occupational Trait (1 CP).",
-      "[Prerequisite] None (though usually tied to Species or Origin)."
+      "[Prerequisite] Special (typically tied to Species, Origin, Superhuman heritage, or Architect-approved background)"
     ]
   },
   {
@@ -13838,11 +15279,11 @@ export const ARCHETYPE_TRAITS = [
     ],
     "package_traits": [],
     "body": "# Ace Pilot\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Archetype Trait\n**CP Cost**: 1\n\n## Description\nSignature trait of The Navigator (Savant). Specialized expertise and intuition in maneuvering the ship at high speeds, performing evasive maneuvers, or navigating through hazardous conditions.\n\n## Mechanics & Benefit\n+2 bonus to Pilot checks and +2 bonus on any checks related to maneuvering the ship at high speeds, performing evasive maneuvers, or navigating through hazardous conditions",
-    "notes": "[Modifier] +2 to Pilot\n[Rule] Signature Trait (1 CP) — The Navigator (Savant).\n[Prerequisite] Crack Pilot, Pilot 16",
+    "notes": "[Modifier] +2 to Pilot\n[Rule] Signature Trait (1 CP) — The Navigator (Savant).\n[Prerequisite] Crack Pilot, Piloting 16 (Master)",
     "notesList": [
       "[Modifier] +2 to Pilot",
       "[Rule] Signature Trait (1 CP) — The Navigator (Savant).",
-      "[Prerequisite] Crack Pilot, Pilot 16"
+      "[Prerequisite] Crack Pilot, Piloting 16 (Master)"
     ]
   },
   {
@@ -13994,52 +15435,6 @@ export const ARCHETYPE_TRAITS = [
       "[Modifier] +2 to Investigation",
       "[Modifier] +2 to Insight",
       "[Rule] Signature Trait (1 CP) — The Cryptographer (Savant)."
-    ]
-  },
-  {
-    "id": "trait-animal-affinity",
-    "name": "Animal Affinity",
-    "category": "traits",
-    "trait_type": "Archetype Trait",
-    "trait_tier": "Basic",
-    "classification": "Social",
-    "type": "Social",
-    "cp": 1,
-    "bp": 1,
-    "costs": {
-      "cp": 1,
-      "bp": 1
-    },
-    "is_ranked": false,
-    "desc": "Instinctive empathic rapport with beasts, mounts, and xeno-fauna.",
-    "description": "Instinctive empathic rapport with beasts, mounts, and xeno-fauna.",
-    "mechanics": "+2 bonus to Animal Handling and Survival checks when calming, training, or directing beasts and xeno-fauna",
-    "mechanic": "+2 bonus to Animal Handling and Survival checks when calming, training, or directing beasts and xeno-fauna",
-    "rules": "Signature Trait (1 CP) — The Beast-handler (Sentinel).",
-    "special_rules": "Signature Trait (1 CP) — The Beast-handler (Sentinel).",
-    "modifiers": [
-      {
-        "target": "Animal Handling",
-        "type": "skill",
-        "value": 2,
-        "mode": "inherent",
-        "description": "+2 to Animal Handling"
-      },
-      {
-        "target": "Survival",
-        "type": "skill",
-        "value": 2,
-        "mode": "inherent",
-        "description": "+2 to Survival"
-      }
-    ],
-    "package_traits": [],
-    "body": "# Animal Affinity\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Archetype Trait\n**CP Cost**: 1\n\n## Description\nInstinctive empathic rapport with beasts, mounts, and xeno-fauna.\n\n## Mechanics & Benefit\n+2 bonus to Animal Handling and Survival checks when calming, training, or directing beasts and xeno-fauna",
-    "notes": "[Modifier] +2 to Animal Handling\n[Modifier] +2 to Survival\n[Rule] Signature Trait (1 CP) — The Beast-handler (Sentinel).",
-    "notesList": [
-      "[Modifier] +2 to Animal Handling",
-      "[Modifier] +2 to Survival",
-      "[Rule] Signature Trait (1 CP) — The Beast-handler (Sentinel)."
     ]
   },
   {
@@ -14411,12 +15806,12 @@ export const ARCHETYPE_TRAITS = [
       "max_skills": 1,
       "value": 2
     },
-    "notes": "[Modifier] +2 to Technology\n[Skill Group Choice] Pick up to 1 skills (+2)\n[Rule] Signature Trait (1 CP) — The Geneticist (Savant).\n[Prerequisite] Biology, Botany, or Medicine Rank 11",
+    "notes": "[Modifier] +2 to Technology\n[Skill Group Choice] Pick up to 1 skills (+2)\n[Rule] Signature Trait (1 CP) — The Geneticist (Savant).\n[Prerequisite] Knowledge (Science) (Biology specialty), Knowledge (Nature) (Botany specialty), or Knowledge (Medicine) at Rank 11.",
     "notesList": [
       "[Modifier] +2 to Technology",
       "[Skill Group Choice] Pick up to 1 skills (+2)",
       "[Rule] Signature Trait (1 CP) — The Geneticist (Savant).",
-      "[Prerequisite] Biology, Botany, or Medicine Rank 11"
+      "[Prerequisite] Knowledge (Science) (Biology specialty), Knowledge (Nature) (Botany specialty), or Knowledge (Medicine) at Rank 11."
     ]
   },
   {
@@ -15866,11 +17261,11 @@ export const ARCHETYPE_TRAITS = [
     ],
     "package_traits": [],
     "body": "# Fearless\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Archetype Trait\n**CP Cost**: 1\n\n## Description\nSignature trait of The Daredevil (Operative). You have a remarkable ability to remain calm under pressure.\n\n## Mechanics & Benefit\n+2 bonus on any checks to resist fear",
-    "notes": "[Modifier] +2 to Any\n[Rule] Signature Trait (1 CP) — The Daredevil (Operative).\n[Prerequisite] Will 3+",
+    "notes": "[Modifier] +2 to Any\n[Rule] Signature Trait (1 CP) — The Daredevil (Operative).\n[Prerequisite] Permanent Willpower Save Base +3 or higher (met at Wisdom 1+, or Wisdom 0 with Iron Will)",
     "notesList": [
       "[Modifier] +2 to Any",
       "[Rule] Signature Trait (1 CP) — The Daredevil (Operative).",
-      "[Prerequisite] Will 3+"
+      "[Prerequisite] Permanent Willpower Save Base +3 or higher (met at Wisdom 1+, or Wisdom 0 with Iron Will)"
     ]
   },
   {
@@ -18348,9 +19743,10 @@ export const ARCHETYPE_TRAITS = [
     ],
     "package_traits": [],
     "body": "# Seize Initiative\n\n**Category**: TRAITS\n**Tier**: Basic\n**Type**: Archetype Trait\n**CP Cost**: 1\n\n## Description\nHair-trigger combat reflexes and lightning draw speed on the opening beat of an engagement.\n\n## Mechanics & Benefit\n+2 bonus to Initiative checks and may draw or ready a weapon as a free action at the start of combat",
-    "notes": "[Modifier] +2 to initiative-mod\n[Rule] Signature Trait (1 CP) — The Quick-draw (Operative).",
+    "notes": "[Modifier] +2 to initiative-mod\n[Rule] Multiple: May be purchased separately for different categories/types\n[Rule] Signature Trait (1 CP) — The Quick-draw (Operative).",
     "notesList": [
       "[Modifier] +2 to initiative-mod",
+      "[Rule] Multiple: May be purchased separately for different categories/types",
       "[Rule] Signature Trait (1 CP) — The Quick-draw (Operative)."
     ]
   },

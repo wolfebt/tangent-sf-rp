@@ -8,19 +8,21 @@ costs:
   cp: 2
   bp: 2
 description: >-
-  Shapechange to gain additional limbs (2 arms, legs, tentacles, wings, or
-  fins).
+  Morphic cellular shift grows or retracts functional additional appendages on
+  demand (2 arms, legs, tentacles, gliding wings, or aquatic fins).
 modifiers: []
+ssot_name: Bodyform Appendages
+classification: Physical
 ---
 # Bodyform Appendages
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Controlled morphic growth of supplemental limbs or propulsion organs.
+Morphic cellular shift grows or retracts functional additional appendages on demand (2 arms, legs, tentacles, gliding wings, or aquatic fins).
 
 ## Mechanics & Benefit
-Shapechange to gain 2 additional limbs (arms, legs, tentacles, wings, or fins)
+Morphic cellular shift grows or retracts functional additional appendages on demand (2 arms, legs, tentacles, gliding wings, or aquatic fins).

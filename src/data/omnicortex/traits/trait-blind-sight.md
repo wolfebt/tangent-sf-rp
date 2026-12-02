@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 4
   bp: 4
-description: Accurately target unseen objects in a 30 ft Radius or 60 ft Cone.
+description: >-
+  High-resolution sonar, radar, gravitic pulse, or spatial Resonance accurately
+  pinpoints and targets unseen or invisible creatures and objects within a 30 ft
+  / 10 m Radius or 60 ft / 20 m Cone, negating concealment miss chances.
 modifiers: []
+ssot_name: Blindsight
+classification: Sensory
 ---
 # Blind Sight
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-High-resolution non-visual spatial mapping via echolocation, electromagnetic, or gravitic sense.
+High-resolution sonar, radar, gravitic pulse, or spatial Resonance accurately pinpoints and targets unseen or invisible creatures and objects within a 30 ft / 10 m Radius or 60 ft / 20 m Cone, negating concealment miss chances.
 
 ## Mechanics & Benefit
-Accurately target unseen objects within a 30 ft radius or 60 ft cone without sight
+High-resolution sonar, radar, gravitic pulse, or spatial Resonance accurately pinpoints and targets unseen or invisible creatures and objects within a 30 ft / 10 m Radius or 60 ft / 20 m Cone, negating concealment miss chances.

@@ -9,7 +9,7 @@ costs:
   bp: 4
 description: >-
   Chitin can shift texture and hue to blend into environment, including
-  light-absorbing vanta-black and visual transparency.
+  light-absorbing void black and visual transparency.
 modifiers: []
 ---
 # Camouflage (Active)
@@ -20,7 +20,7 @@ modifiers: []
 **CP Cost**: 4
 
 ## Description
-Chitin shifts texture and hue dynamically, including light-absorbing vanta-black and near-transparency.
+Chitin shifts texture and hue dynamically, including light-absorbing void black and near-transparency.
 
 ## Mechanics & Benefit
 +8 bonus to Stealth motionless, +4 moving; thermal and standard optical sensors suffer Disadvantage

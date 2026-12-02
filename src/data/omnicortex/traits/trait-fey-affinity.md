@@ -7,18 +7,22 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Animals treat character as Trusting & Neutral, Friendly.'
+description: >-
+  Harmonious biosphere resonance causes wild beasts and non-hostile xenofauna to
+  treat the character's initial attitude as Trusting, Neutral, and Friendly.
 modifiers: []
+ssot_name: Fey Affinity
+classification: Meta
 ---
 # Fey Affinity
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Innate sylvan resonance that calms wild fauna and inspires instinctive trust.
+Harmonious biosphere resonance causes wild beasts and non-hostile xenofauna to treat the character's initial attitude as Trusting, Neutral, and Friendly.
 
 ## Mechanics & Benefit
-Animals treat the character as Trusting, Neutral, or Friendly by default
+Harmonious biosphere resonance causes wild beasts and non-hostile xenofauna to treat the character's initial attitude as Trusting, Neutral, and Friendly.

@@ -7,23 +7,28 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: +2 natural armor bonus.
+description: >-
+  Thick hide, dense bone plates, or fibrous bark grants +2 Biological Domain DR
+  (stacking with external Wearable, Cybernetic, and Metaphysical armor via
+  Cross-Domain Diminishing Returns per LAW-03 & LAW-53).
 modifiers:
   - target: armor-dr
     type: combat
     value: 2
     mode: inherent
     description: +2 armor
+ssot_name: Natural Armor
+classification: Defensive
 ---
 # Natural Armor
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Thickened hide, dense bone, or dermal scales that deflect incoming blows.
+Thick hide, dense bone plates, or fibrous bark grants +2 Biological Domain DR (stacking with external Wearable, Cybernetic, and Metaphysical armor via Cross-Domain Diminishing Returns per LAW-03 & LAW-53).
 
 ## Mechanics & Benefit
-+2 natural armor bonus
+Thick hide, dense bone plates, or fibrous bark grants +2 Biological Domain DR (stacking with external Wearable, Cybernetic, and Metaphysical armor via Cross-Domain Diminishing Returns per LAW-03 & LAW-53).

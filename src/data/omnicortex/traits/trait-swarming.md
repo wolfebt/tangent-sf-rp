@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Two members can share same square. If attacking same foe, considered flanking.'
+description: >-
+  Cooperative pack geometry allows two Small or Tiny members of the species to
+  occupy the same 5 ft / 1.5 m tactical square without penalty; if both attack
+  the same adjacent foe, both automatically gain Flanking.
 modifiers: []
+ssot_name: Swarming
+classification: Combat
 ---
 # Swarming
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Coordinated pack movement allowing two allies to fight seamlessly in the same space.
+Cooperative pack geometry allows two Small or Tiny members of the species to occupy the same 5 ft / 1.5 m tactical square without penalty; if both attack the same adjacent foe, both automatically gain Flanking.
 
 ## Mechanics & Benefit
-Two members may share the same square; if attacking the same foe, both count as flanking
+Cooperative pack geometry allows two Small or Tiny members of the species to occupy the same 5 ft / 1.5 m tactical square without penalty; if both attack the same adjacent foe, both automatically gain Flanking.

@@ -1,12 +1,59 @@
 ---
 id: invocation-shadow-assault
-name: SHADOW ASSAULT
+v6_id: inv_illusion_shadow_assault
+name: Shadow Assault
+aliases:
+  - SHADOW ASSAULT
 category: invocations
+invocation_type: Canonical Invocation
 discipline: Illusion
-description: SHADOW ASSAULT invocation for Illusion reality manipulation.
+focus: Shadow
+metafocus: Shadow
+meta_skill: 'Illusion: Shadow'
+discipline_ids:
+  - metafocus-illusion
+requisite_disciplines:
+  - metafocus-illusion
+classification: 'Illusion (Shadow) \| Attack \| [Evocation] [Cold] [Direct or Area]'
+role: Attack \
+tags:
+  - Evocation
+  - Cold
+  - Direct or Area
+level: 2
+cr: 15
+base_difficulty_text: CR 15 (1–2 Essence baseline)
+manifestation_dc: 15
+baseDC: 15
+design_dc: 15
+essence_cost: 1
+focus_cost: 1
+karma_cost: 0
+overchannel_burn_per_essence: 2
+casting_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+cast_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+range: range-close
+range_text: 'Close (25 ft [7.5 m] + 5 ft [1.5 m] per 2 Ranks)'
+area: area-single-target
+area_text: >-
+  Single Target (Direct) or Burst (Small Area up to 15 ft / 4.5 m radius; Larger
+  Area at 20 ft / 6 m radius)
+duration: Instantaneous (umbral entanglement persists 1 Round per Stage)
+saving_throw: >-
+  Reflex Save (2d10 + 2 + 2 x AGI, Half Damage) & Willpower Save (2d10 + 2 + 2 x
+  WIS, Disbelief reduces to 20% x Stage floor)
+resistance: >-
+  Reflex Save (2d10 + 2 + 2 x AGI, Half Damage) & Willpower Save (2d10 + 2 + 2 x
+  WIS, Disbelief reduces to 20% x Stage floor)
 costs:
-  cp: 0
-  bp: 0
+  cp: 1
+  bp: 1
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 1
+  focus: 1
+  ap: 2
 modifiers: []
 recommended_species:
   - Tenen (Sha’nor Spectral)
@@ -33,31 +80,60 @@ keywords: >-
   shadow assault, umbral shadow, shadow weapon, absolute darkness, quasi-real
   matter, cold chill, shadow step, nether shroud, void strike, shadow conjuring
 negative_keywords: 'solar radiance, high noon flare, sterile laboratory, holy temple, open honesty'
-discipline_ids:
-  - metafocus-illusion
-area: area-medium-burst
-range: range-close
+description: >-
+  Evokes a lashing torrent of freezing Void Black shadow matter that slams with
+  kinetic-cryo force and clings like tar.
+mechanic: >-
+  Evokes a lashing torrent of freezing *Void Black* shadow matter that slams
+  with kinetic-cryo force and clings like tar.
+
+
+  * **Potential Damage:** Rolls **1 + Base Illusion Stage (1–4) + learned Shadow
+  Assault Invocation Rank** dice of Shadow (Cold/Cryo & Umbral/Negative) damage
+  (3.00.DamageTypes Q-239)—using **d8 Direct** (2d8–5d8 + 1d8/Rank) against a
+  Single Target, **d6 Small Area** (2d6–5d6 + 1d6/Rank) across a 10–15 ft (3–4.5
+  m) radius burst, or **d4 Larger Area** (2d4–5d4 + 1d4/Rank) across a 20 ft (6
+  m) radius burst (voluntarily down-powerable per LAW-52; targets succeeding on
+  Willpower Disbelief take 20% x Stage [+5%/Rank, max 100%] prior to Reflex
+  half-damage mitigation).
+
+  * **Umbral Entanglement Rider (LAW-51):** Unshielded targets taking net damage
+  become **Entangled** (clinging umbral tendrils: -2 Attack & Agility/Reflex
+  rolls, 50% movement speed per 3.00.StatusEffects Q-240) for **1 Round per
+  Stage**; per **LAW-51**, an active outer **Force Field with 1+ MP** disperses
+  the clinging tendrils harmlessly while the screen holds.
+scaling: >-
+  * **Potential Damage:** Rolls **1 + Base Illusion Stage (1–4) + learned Shadow
+  Assault Invocation Rank** dice of Shadow (Cold/Cryo & Umbral/Negative) damage
+  (3.00.DamageTypes Q-239)—using **d8 Direct** (2d8–5d8 + 1d8/Rank) against a
+  Single Target, **d6 Small Area** (2d6–5d6 + 1d6/Rank) across a 10–15 ft (3–4.5
+  m) radius burst, or **d4 Larger Area** (2d4–5d4 + 1d4/Rank) across a 20 ft (6
+  m) radius burst (voluntarily down-powerable per LAW-52; targets succeeding on
+  Willpower Disbelief take 20% x Stage [+5%/Rank, max 100%] prior to Reflex
+  half-damage mitigation).
+
+  * **Umbral Entanglement Rider (LAW-51):** Unshielded targets taking net damage
+  become **Entangled** (clinging umbral tendrils: -2 Attack & Agility/Reflex
+  rolls, 50% movement speed per 3.00.StatusEffects Q-240) for **1 Round per
+  Stage**; per **LAW-51**, an active outer **Force Field with 1+ MP** disperses
+  the clinging tendrils harmlessly while the screen holds.
+source_doc: operator/metaphysics/4.00.Illusion
+schema_version: v6.309
 ---
-# SHADOW ASSAULT Invocation
+# Shadow Assault
 
-## Description & Ritual Details
+**Discipline**: Illusion (Shadow)  
+**Classification**: Illusion (Shadow) \| Attack \| [Evocation] [Cold] [Direct or Area]  
+**Base Difficulty**: CR 15 (1–2 Essence baseline)  
+**Time**: 1st/2nd+ Action on the LAW-45 Successive Action Track  
+**Range**: Close (25 ft [7.5 m] + 5 ft [1.5 m] per 2 Ranks)  
+**Area**: Single Target (Direct) or Burst (Small Area up to 15 ft / 4.5 m radius; Larger Area at 20 ft / 6 m radius)  
+**Duration**: Instantaneous (umbral entanglement persists 1 Round per Stage)  
+**Resistance**: Reflex Save (2d10 + 2 + 2 x AGI, Half Damage) & Willpower Save (2d10 + 2 + 2 x WIS, Disbelief reduces to 20% x Stage floor)
 
-Classification: Illusion (Shadow) | Attack | [Evocation] [Cold]
+## Effect Description
+Evokes a lashing torrent of freezing *Void Black* shadow matter that slams with kinetic-cryo force and clings like tar.
 
-Parameters:
-
-  - **Base Difficulty:** 15
-  - **Time:** Standard Action
-  - **Range:** Close
-  - **Area:** Single Target or Burst
-  - **Duration:** Instantaneous
-  - **Resistance:** Reflex (Half) & Will (Disbelief)
-
-Effect Description:
-
-Evokes a blast of roiling shadow energy that mimics a physical attack.
-
-**Scaling Function:**
-
-  - **Damage:** 1d6 Shadow Damage per Stage.
-  - **Debuff:** Targets taking damage are Entangled (Shadows cling) for 1 round per Stage.
+## Scaling & Tactical Mechanics
+* **Potential Damage:** Rolls **1 + Base Illusion Stage (1–4) + learned Shadow Assault Invocation Rank** dice of Shadow (Cold/Cryo & Umbral/Negative) damage (3.00.DamageTypes Q-239)—using **d8 Direct** (2d8–5d8 + 1d8/Rank) against a Single Target, **d6 Small Area** (2d6–5d6 + 1d6/Rank) across a 10–15 ft (3–4.5 m) radius burst, or **d4 Larger Area** (2d4–5d4 + 1d4/Rank) across a 20 ft (6 m) radius burst (voluntarily down-powerable per LAW-52; targets succeeding on Willpower Disbelief take 20% x Stage [+5%/Rank, max 100%] prior to Reflex half-damage mitigation).
+* **Umbral Entanglement Rider (LAW-51):** Unshielded targets taking net damage become **Entangled** (clinging umbral tendrils: -2 Attack & Agility/Reflex rolls, 50% movement speed per 3.00.StatusEffects Q-240) for **1 Round per Stage**; per **LAW-51**, an active outer **Force Field with 1+ MP** disperses the clinging tendrils harmlessly while the screen holds.

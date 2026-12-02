@@ -1,8 +1,38 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { enrichItemWithModifiers } from '../src/engines/tangentModifierEngine.js';
+import {
+  extractAllCanonicalFeaturesFromDocs,
+  normalizeFeatureLookupKey,
+  sanitizeFeatureModifiers,
+} from './lib/parseFeatureV6Doc.mjs';
+
+function loadHeadModifiersById() {
+  const byId = new Map();
+  try {
+    const headSrc = execSync('git show HEAD:src/data/featuresData.js', {
+      cwd: projectRoot,
+      encoding: 'utf8',
+      maxBuffer: 20 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+    const match = headSrc.match(/export const DEFAULT_FEATURES = (\[[\s\S]*?\n\]);/);
+    if (!match) return byId;
+    const headFeatures = JSON.parse(match[1]);
+    for (const f of headFeatures) {
+      if (f?.id && Array.isArray(f.modifiers) && f.modifiers.length > 0) {
+        const cleaned = sanitizeFeatureModifiers(f.modifiers);
+        if (cleaned.length > 0) byId.set(String(f.id).toLowerCase(), cleaned);
+      }
+    }
+  } catch {
+    // HEAD fallback unavailable outside git or clean repo
+  }
+  return byId;
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,10 +50,154 @@ export const FEATURE_CATEGORIES = [
   'Special'
 ];
 
+const V6_TO_LOCAL_ID_OVERRIDES = {
+  'improved weapon specialization': ['combat-imp-weapon-specialization'],
+  'greater weapon specialization': ['combat-grtr-weapon-specialization'],
+  'born leader (natural leader)': ['general-born-leader', 'general-natural-leader'],
+  'tech interface': ['combat-tech-interface'],
+  'sense, uncontrolled': ['special-sense-uncontrolled'],
+};
+
+function readExistingFeatureFiles() {
+  if (!fs.existsSync(featuresDir)) return [];
+  const files = fs.readdirSync(featuresDir).filter((f) => f.endsWith('.md')).sort();
+  return files.map((file) => {
+    const fullPath = path.join(featuresDir, file);
+    const parsed = matter(fs.readFileSync(fullPath, 'utf8'));
+    const data = parsed.data || {};
+    return {
+      file,
+      fullPath,
+      data,
+      body: (parsed.content || '').trim(),
+      record: {
+        ...data,
+        id: data.id || file.replace(/\.md$/, ''),
+        name: data.name || data.title || data.id || file.replace(/\.md$/, ''),
+        category: data.feature_category || data.category || 'General',
+      },
+    };
+  });
+}
+
+function hydrateLocalMarkdownFromV6() {
+  const existingEntries = readExistingFeatureFiles();
+  const headModifiersById = loadHeadModifiersById();
+  const mergedEntries = existingEntries.map((e) => {
+    const headMods = headModifiersById.get(String(e.record.id).toLowerCase()) || [];
+    const cleanExistingMods = sanitizeFeatureModifiers(e.data?.modifiers || []);
+    const fallbackMods = headMods.length > 0 ? headMods : cleanExistingMods;
+    return {
+      ...e,
+      data: { ...e.data, modifiers: fallbackMods },
+      record: { ...e.record, modifiers: fallbackMods },
+    };
+  });
+  const existingById = new Map(mergedEntries.map((e) => [String(e.record.id).toLowerCase(), e]));
+  const existingByNorm = new Map();
+  for (const e of mergedEntries) {
+    const k = normalizeFeatureLookupKey(e.record.name);
+    if (k && !existingByNorm.has(k)) existingByNorm.set(k, e);
+  }
+
+  const canonicalFeatures = extractAllCanonicalFeaturesFromDocs(
+    null,
+    mergedEntries.map((e) => e.record)
+  );
+
+  let updatedCount = 0;
+  let createdCount = 0;
+
+  for (const feat of canonicalFeatures) {
+    const nameLower = String(feat.name || '').trim().toLowerCase();
+    const overrideIds = V6_TO_LOCAL_ID_OVERRIDES[nameLower];
+    let targetEntries = [];
+
+    if (overrideIds) {
+      targetEntries = overrideIds
+        .map((oid) => existingById.get(oid.toLowerCase()))
+        .filter(Boolean);
+    } else {
+      const matched = existingByNorm.get(normalizeFeatureLookupKey(feat.name));
+      if (matched) targetEntries = [matched];
+    }
+
+    if (targetEntries.length === 0) {
+      const newSlugId = `${feat.category.toLowerCase()}-${feat.name.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+      const fullPath = path.join(featuresDir, `${newSlugId}.md`);
+      targetEntries = [{
+        file: `${newSlugId}.md`,
+        fullPath,
+        data: { id: newSlugId },
+        record: { id: newSlugId },
+        isNew: true,
+      }];
+    }
+
+    for (const target of targetEntries) {
+      const localId = target.record.id;
+      const isBornOrNatural = localId === 'general-born-leader' || localId === 'general-natural-leader';
+      const localName = isBornOrNatural ? target.record.name : feat.name;
+      const body = isBornOrNatural
+        ? feat.body.replace(/^# .+$/m, `# ${localName}`)
+        : feat.body;
+
+      const frontmatter = {
+        id: localId,
+        v6_id: feat.id,
+        name: localName,
+        category: 'features',
+        feature_category: feat.category,
+        cp: feat.cp,
+        bp: feat.cp,
+        cost_bp: feat.cp,
+        cost_cp: feat.cp,
+        recommended_cp: feat.recommended_cp,
+        is_ranked: Boolean(feat.is_ranked),
+        staged: Boolean(feat.staged),
+        ...(feat.max_rank !== undefined ? { max_rank: feat.max_rank } : {}),
+        is_multiple: Boolean(feat.is_multiple),
+        multi: Boolean(feat.multi),
+        repeatable: Boolean(feat.repeatable),
+        acquisition_type: feat.acquisition_type,
+        feature_mode: feat.feature_mode,
+        prerequisites: feat.prerequisites || 'None',
+        description: feat.description || '',
+        benefit: feat.benefit || '',
+        effect: feat.effect || '',
+        costs: feat.costs || { cp: feat.cp, bp: feat.cp },
+        modifiers: Array.isArray(target.data?.modifiers) && target.data.modifiers.length > 0
+          ? target.data.modifiers
+          : (Array.isArray(feat.modifiers) ? feat.modifiers : []),
+        ...(target.data?.modifier_options || feat.modifier_options ? { modifier_options: target.data?.modifier_options || feat.modifier_options } : {}),
+        ...(target.data?.recommended_tl ?? feat.recommended_tl !== undefined ? { recommended_tl: target.data?.recommended_tl ?? feat.recommended_tl } : {}),
+        ...(target.data?.recommended_ml ?? feat.recommended_ml !== undefined ? { recommended_ml: target.data?.recommended_ml ?? feat.recommended_ml } : {}),
+        keywords: target.data?.keywords || feat.keywords || '',
+        negative_keywords: target.data?.negative_keywords || feat.negative_keywords || '',
+        mechanic: feat.mechanic || '',
+        ...(feat.rules ? { rules: feat.rules } : {}),
+        ...(feat.source_doc ? { source_doc: feat.source_doc } : {}),
+        schema_version: 'v6.309',
+      };
+
+      const fileContent = matter.stringify(`${body}\n`, frontmatter);
+      fs.writeFileSync(target.fullPath, fileContent, 'utf8');
+      if (target.isNew) createdCount++;
+      else updatedCount++;
+    }
+  }
+
+  console.log(`Hydrated ${updatedCount} existing and created ${createdCount} new feature markdown files from SSOT v6.309.`);
+}
+
 function syncFeatures() {
   if (!fs.existsSync(featuresDir)) {
     console.error(`Features directory not found at: ${featuresDir}`);
     process.exit(1);
+  }
+
+  if (process.argv.includes('--from-v6')) {
+    hydrateLocalMarkdownFromV6();
   }
 
   const files = fs.readdirSync(featuresDir).filter(f => f.endsWith('.md')).sort();
@@ -72,33 +246,57 @@ function syncFeatures() {
       ? data.negative_keywords.trim()
       : (Array.isArray(data.negative_keywords) ? data.negative_keywords.join(', ') : '');
 
+    const isRanked = Boolean(data.is_ranked || data.staged);
+    const isMultiple = Boolean(data.is_multiple || data.multi);
+    const acquisitionType = data.acquisition_type || data.feature_mode || (
+      isMultiple && isRanked ? 'Multi/Staged' : isRanked ? 'Staged' : isMultiple ? 'Multiple' : 'Basic'
+    );
+
     const rawFeatureObj = {
       id,
+      ...(data.v6_id ? { v6_id: data.v6_id } : {}),
       name,
       category,
       type,
       cp,
       bp: cp,
+      recommended_cp: data.recommended_cp ?? (cp >= 6 ? 5 : 2),
       costs: { cp, bp: cp, credits: 0, nodes: 0, sockets: 0, strain: 0, focus: 0, ap: 0, ...(data.costs || {}) },
-      is_ranked: Boolean(data.is_ranked),
-      max_rank: data.max_rank || (data.is_ranked ? 4 : undefined),
-      is_multiple: Boolean(data.is_multiple),
+      is_ranked: isRanked,
+      staged: isRanked,
+      max_rank: data.max_rank || (isRanked ? 4 : undefined),
+      is_multiple: isMultiple,
+      multi: isMultiple,
+      repeatable: Boolean(data.repeatable ?? (isMultiple || isRanked)),
+      acquisition_type: acquisitionType,
+      feature_mode: acquisitionType,
       prerequisites: data.prerequisites || data.prerequisite || 'None',
+      prerequisite: data.prerequisites || data.prerequisite || 'None',
       prerequisite_text: data.prerequisites || data.prerequisite || 'None',
       modifiers: Array.isArray(data.modifiers) ? data.modifiers : [],
+      ...(data.modifier_options ? { modifier_options: data.modifier_options } : {}),
       recommended_tl: data.recommended_tl ?? undefined,
       recommended_ml: data.recommended_ml ?? undefined,
       keywords,
       negative_keywords: negativeKeywords,
       description: data.description || '',
+      benefit: data.benefit || data.effect || mechanic,
+      effect: data.effect || data.benefit || mechanic,
       mechanic: mechanic,
+      mechanics: mechanic,
       rules: rules,
       special_rules: rules,
       body: body,
-      full_text: body
+      full_text: body,
+      ...(data.source_doc ? { source_doc: data.source_doc } : {}),
+      ...(data.schema_version ? { schema_version: data.schema_version } : {}),
     };
 
-    const featureObj = enrichItemWithModifiers(rawFeatureObj, {});
+    const enriched = enrichItemWithModifiers(rawFeatureObj, {});
+    const featureObj = {
+      ...enriched,
+      modifiers: sanitizeFeatureModifiers(enriched?.modifiers || []),
+    };
     featuresList.push(featureObj);
   }
 
@@ -305,7 +503,7 @@ export const buildNormalizedFeaturesCatalog = (dbFeatures = [], { includeFeature
     }
   }
 
-  // 1. Seed all 241 authoritative canonical features first
+  // 1. Seed all authoritative canonical features first
   for (const canon of DEFAULT_FEATURES) {
     const key = String(canon.name || '').trim().toLowerCase();
     if (!key || seenNames.has(key)) continue;

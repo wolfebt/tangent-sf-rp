@@ -8,19 +8,21 @@ costs:
   cp: 4
   bp: 4
 description: >-
-  Cannot die of Natural Causes, nor suffer damage from Poisons/Diseases. Req:
-  Ageless.
+  Biologically cannot die of natural old age and suffers zero damage or
+  affliction from mundane poisons and conventional diseases (Req: Ageless).
 modifiers: []
+ssot_name: Immortal
+classification: Meta
 ---
 # Immortal
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-Transcendent biological permanence immune to natural death, toxins, and contagion.
+Biologically cannot die of natural old age and suffers zero damage or affliction from mundane poisons and conventional diseases (Req: Ageless).
 
 ## Mechanics & Benefit
-Cannot die of natural causes and immune to all poisons and diseases (Requires: Ageless)
+Biologically cannot die of natural old age and suffers zero damage or affliction from mundane poisons and conventional diseases (Req: Ageless).

@@ -7,18 +7,22 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: Access to purchase various Dragon Traits
+description: >-
+  Dormant or active draconic bloodline marker; unlocks eligibility to purchase
+  Dragonkin traits and features (see 04.03.01.DragonsCodex).
 modifiers: []
+ssot_name: Draconic
+classification: Physical
 ---
 # Draconic
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Dormant draconic bloodline and genetic markers inherited from ancient dragon lineages.
+Dormant or active draconic bloodline marker; unlocks eligibility to purchase Dragonkin traits and features (see 04.03.01.DragonsCodex).
 
 ## Mechanics & Benefit
-Grants access to purchase Dragon lineage traits
+Dormant or active draconic bloodline marker; unlocks eligibility to purchase Dragonkin traits and features (see 04.03.01.DragonsCodex).

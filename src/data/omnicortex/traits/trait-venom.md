@@ -8,19 +8,23 @@ costs:
   cp: 2
   bp: 2
 description: >-
-  Hemotoxic (Str/Sta) / Neurotoxic (Agility/Sensory) / Cytotoxic (Tissue
-  Corrosive)
+  Envenomed fangs, spines, or stinger deliver one chosen biological toxin on a
+  natural attack hit (Fortitude Save CR = 12 + [2 x STA] + Mastery Stage per
+  Rule 7): Hemotoxic (STR/STA impairment and Bleed), Neurotoxic (AGI/sensory
+  impairment and paralysis), or Cytotoxic (localized Corrosive tissue necrosis).
 modifiers: []
+ssot_name: Venom
+classification: Physical
 ---
 # Venom
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Specialized venom glands delivering hemotoxic, neurotoxic, or cytotoxic payloads.
+Envenomed fangs, spines, or stinger deliver one chosen biological toxin on a natural attack hit (Fortitude Save CR = 12 + [2 x STA] + Mastery Stage per Rule 7): Hemotoxic (STR/STA impairment and Bleed), Neurotoxic (AGI/sensory impairment and paralysis), or Cytotoxic (localized Corrosive tissue necrosis).
 
 ## Mechanics & Benefit
-Natural attack delivers chosen venom type: Hemotoxic (Str/Sta), Neurotoxic (Agi/Sensory), or Cytotoxic (Corrosive)
+Envenomed fangs, spines, or stinger deliver one chosen biological toxin on a natural attack hit (Fortitude Save CR = 12 + [2 x STA] + Mastery Stage per Rule 7): Hemotoxic (STR/STA impairment and Bleed), Neurotoxic (AGI/sensory impairment and paralysis), or Cytotoxic (localized Corrosive tissue necrosis).

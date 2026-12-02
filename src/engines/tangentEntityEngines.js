@@ -502,9 +502,12 @@ export function calculateSpeciesBP(params = {}) {
     const cleanTypeName = String(typeof tItem === 'object' ? (tItem?.name || tItem?.id) : tItem)
       .replace(/^species_type-/, '')
       .toLowerCase();
+    const cleanTypeNorm = cleanTypeName.replace(/[-_]/g, ' ').trim();
     const typeDef = Object.values(SPECIES_TYPES).find(t => 
       t.id.toLowerCase() === cleanTypeName || 
-      t.name.toLowerCase() === cleanTypeName
+      t.id.toLowerCase() === cleanTypeNorm ||
+      t.name.toLowerCase() === cleanTypeName ||
+      t.name.toLowerCase() === cleanTypeNorm
     ) || SPECIES_TYPES.Humanoid;
 
     const bpVal = Number(typeDef.bp || 0);
@@ -702,10 +705,33 @@ export function calculateSpeciesBP(params = {}) {
       count: bonusFeatureCount,
       bp: featurePoolBP,
       cp: featurePoolBP,
-      isPool: true
+      isPool: true,
+      cpPerUnit: 3
     });
   }
-  const featuresBP = grantedFeaturesBP + featurePoolBP;
+
+  let rawBonusRecFeatures = params.bonus_recommended_features ?? params.recommended_feature_pool;
+  if (rawBonusRecFeatures === undefined || rawBonusRecFeatures === null) {
+    const modRecPools = modsArray.filter(m => m && m.type === 'feature' && m.mode === 'bonus_recommended_pool');
+    if (modRecPools.length > 0) {
+      rawBonusRecFeatures = modRecPools.reduce((sum, m) => sum + Number(m.value || m.bonus || 0), 0);
+    }
+  }
+  const bonusRecFeatureCount = Math.max(0, Number(rawBonusRecFeatures || 0));
+  const recFeaturePoolBP = bonusRecFeatureCount * 2;
+  if (bonusRecFeatureCount > 0) {
+    itemizedFeatures.push({
+      id: 'recommended_feature_pool',
+      name: `Recommended Feature Pool (+${bonusRecFeatureCount} Feature${bonusRecFeatureCount > 1 ? 's' : ''})`,
+      count: bonusRecFeatureCount,
+      bp: recFeaturePoolBP,
+      cp: recFeaturePoolBP,
+      isPool: true,
+      cpPerUnit: 2
+    });
+  }
+  const totalFeaturePoolBP = featurePoolBP + recFeaturePoolBP;
+  const featuresBP = grantedFeaturesBP + totalFeaturePoolBP;
 
   // 7. Disadvantages / Hindrances / Flaws (Reduce BP)
   let disadvantagesRefund = 0;
@@ -767,7 +793,7 @@ export function calculateSpeciesBP(params = {}) {
   let stigmaRefund = 0;
   const rawStigmaStr = String(params.social_stigma || params.stigma || '').trim();
   if (rawStigmaStr && rawStigmaStr !== 'None' && !rawStigmaStr.toLowerCase().startsWith('none')) {
-    const penaltyMatches = [...rawStigmaStr.matchAll(/\(-\s*(\d+)\)/g)];
+    const penaltyMatches = [...rawStigmaStr.matchAll(/\(-\s*(\d+)(?:\s*CP)?\)/gi)];
     if (penaltyMatches.length > 0) {
       stigmaRefund = penaltyMatches.reduce((acc, m) => acc + parseInt(m[1], 10), 0);
     } else {
@@ -830,8 +856,8 @@ export function calculateSpeciesBP(params = {}) {
       featuresBP,
       grantedFeaturesCP: grantedFeaturesBP,
       grantedFeaturesBP,
-      featurePoolCP: featurePoolBP,
-      featurePoolBP,
+      featurePoolCP: totalFeaturePoolBP,
+      featurePoolBP: totalFeaturePoolBP,
       disadvantagesRefund,
       stigmaRefund
     },

@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: 'See twice as well in low light, Improved Spectrum Vision (lower IR and UV).'
+description: >-
+  Sees twice as far in dim illumination (doubling effective light source radii)
+  with Improved Spectrum Vision extending into lower Infrared (IR) and
+  Ultraviolet (UV) bands (upgradeable via Advanced Sense [2 CP] per LAW-28).
 modifiers: []
+ssot_name: Low-Light Vision
+classification: Sensory
 ---
 # Low Light Vision
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Enhanced retinal photoreceptors sensitive to dim illumination and extended light wavelengths.
+Sees twice as far in dim illumination (doubling effective light source radii) with Improved Spectrum Vision extending into lower Infrared (IR) and Ultraviolet (UV) bands (upgradeable via Advanced Sense [2 CP] per LAW-28).
 
 ## Mechanics & Benefit
-See twice as far in low light; improved spectrum vision into lower IR and UV
+Sees twice as far in dim illumination (doubling effective light source radii) with Improved Spectrum Vision extending into lower Infrared (IR) and Ultraviolet (UV) bands (upgradeable via Advanced Sense [2 CP] per LAW-28).

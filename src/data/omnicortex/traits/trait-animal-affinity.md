@@ -1,29 +1,25 @@
 ---
 id: trait-animal-affinity
 name: "Animal Affinity"
-trait_tier: Basic
-trait_type: Archetype Trait
-classification: Social
+trait_tier: Advanced
+trait_type: Species Trait
 category: traits
-cp: 1
-bp: 1
+classification: Social
+type: Social
 costs:
-  cp: 1
-  bp: 1
-description: "Instinctive empathic rapport with beasts, mounts, and xeno-fauna."
-mechanic: "+2 bonus to Animal Handling and Survival checks when calming, training, or directing beasts and xeno-fauna"
-rules: "Signature Trait (1 CP) — The Beast-handler (Sentinel)."
-modifiers: [{"target":"Animal Handling","type":"skill","value":2,"mode":"inherent","description":"+2 to Animal Handling"},{"target":"Survival","type":"skill","value":2,"mode":"inherent","description":"+2 to Survival"}]
+  cp: 2
+  bp: 2
+description: "Deep instinctual rapport with wild fauna, granting Advantage on calm animal interaction and handling."
 ---
 # Animal Affinity
 
 **Category**: TRAITS
-**Tier**: Basic
-**Type**: Archetype Trait
-**CP Cost**: 1
+**Tier**: Advanced
+**Type**: Species Trait
+**CP Cost**: 2
 
 ## Description
-Instinctive empathic rapport with beasts, mounts, and xeno-fauna.
+Deep instinctual rapport with wild fauna, granting Advantage on calm animal interaction and handling.
 
 ## Mechanics & Benefit
-+2 bonus to Animal Handling and Survival checks when calming, training, or directing beasts and xeno-fauna
+Deep instinctual rapport with wild fauna, granting Advantage on calm animal interaction and handling.

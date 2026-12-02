@@ -1,7 +1,7 @@
 /**
  * Canonical Species Types Catalog for Tangent Science Fantasy Roleplaying Game (SFF RPG)
  * Auto-generated from src/data/omnicortex/species_type/
- * Total Species Types: 14
+ * Total Species Types: 16
  */
 
 export const DEFAULT_SPECIES_TYPES = [
@@ -167,6 +167,29 @@ export const DEFAULT_SPECIES_TYPES = [
     "body": "# Humanoid\n\n**Category**: Species Types (The Chassis)  \n**Character Point Cost**: 0 CP  \n\n## Description\nHumanoid chassis with innate biological and metaphysical adaptations.\n\n## Senses\n* Standard visual and auditory range.\n\n## Immunities & Defenses\n* None\n\n## Physiology\n* Humanoids breathe, eat, and sleep."
   },
   {
+    "id": "species_type-humanoid-ooze",
+    "name": "Humanoid-Cohesion Ooze",
+    "category": "species_type",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "description": "Cohesive humanoid-scale protoplasmic ooze chassis (4 CP) used by Plasm explorers.",
+    "senses": "Blindsight 30ft",
+    "immunities": "Physical conditions and non-standard cellular deformation",
+    "fortification": "",
+    "incorporeal": "",
+    "traits": "",
+    "planar": "",
+    "physiology": "Cohesive translucent protoplasmic ooze maintaining a humanoid silhouette.",
+    "modifiers": [],
+    "mechanic": "",
+    "note": "",
+    "body": "# Humanoid-Cohesion Ooze\n\n**Category**: Species Types (The Chassis)  \n**Character Point Cost**: 4 CP  \n\n## Description\nCohesive humanoid-scale protoplasmic ooze chassis (4 CP) used by Plasm explorers.\n\n## Senses\n* Blindsight 30ft\n\n## Immunities & Defenses\n* Physical conditions and non-standard cellular deformation\n\n## Physiology\n* Cohesive translucent protoplasmic ooze maintaining a humanoid silhouette."
+  },
+  {
     "id": "species_type-mythical",
     "name": "Mythical",
     "category": "species_type",
@@ -280,6 +303,29 @@ export const DEFAULT_SPECIES_TYPES = [
     "mechanic": "",
     "note": "",
     "body": "# Synthetic\n\n**Category**: Species Types (The Chassis)  \n**Character Point Cost**: 15 CP  \n\n## Description\nSynthetic chassis with innate biological and metaphysical adaptations.\n\n## Senses\n* Low-light vision [1] and Darkvision 60 feet [1].\n\n## Immunities & Defenses\n* Asphyxiation, bleeding, critical hits, poison, biological disease, starvation, sleep [9]\n\n## Physiology\n* Requires repair, structure points, digitized mind."
+  },
+  {
+    "id": "species_type-synthetic-ooze",
+    "name": "Synthetic Ooze",
+    "category": "species_type",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "description": "Morphic nanomachine hyper-colony ooze chassis (4 CP).",
+    "senses": "Blindsight 30ft / Optical Colony Sensors",
+    "immunities": "Physical conditions, biological toxins, sleep, and disease.",
+    "fortification": "",
+    "incorporeal": "",
+    "traits": "",
+    "planar": "",
+    "physiology": "Aggregate nanomachine hyper-colony; Base 60 SP (must be repaired).",
+    "modifiers": [],
+    "mechanic": "",
+    "note": "",
+    "body": "# Synthetic Ooze\n\n**Category**: Species Types (The Chassis)  \n**Character Point Cost**: 4 CP  \n\n## Description\nMorphic nanomachine hyper-colony ooze chassis (4 CP) used by Swarm synthetic colonies.\n\n## Senses\n* Blindsight 30ft / Optical Colony Sensors\n\n## Immunities & Defenses\n* Physical conditions, biological toxins, sleep, and disease.\n\n## Physiology\n* Aggregate nanomachine hyper-colony; Base 60 SP (must be repaired)."
   },
   {
     "id": "species_type-undead",

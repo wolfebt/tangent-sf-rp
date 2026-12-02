@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: Growths/Spurs doubling Str damage bonus to natural damage (Lethal).
+description: >-
+  Calcified bone spurs, serrated talons, or reinforced jaws double the
+  character's Strength damage bonus (2 x STR) on all natural weapon attacks and
+  deal Lethal Slashing, Piercing, or Blunt damage.
 modifiers: []
+ssot_name: Brutal
+classification: Physical
 ---
 # Brutal
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Calcified bone spurs and serrated growths that turn natural strikes into lethal trauma.
+Calcified bone spurs, serrated talons, or reinforced jaws double the character's Strength damage bonus (2 x STR) on all natural weapon attacks and deal Lethal Slashing, Piercing, or Blunt damage.
 
 ## Mechanics & Benefit
-Doubles Strength damage bonus on natural weapon attacks and deals Lethal damage
+Calcified bone spurs, serrated talons, or reinforced jaws double the character's Strength damage bonus (2 x STR) on all natural weapon attacks and deal Lethal Slashing, Piercing, or Blunt damage.

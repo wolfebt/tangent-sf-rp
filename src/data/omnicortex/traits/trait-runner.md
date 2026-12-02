@@ -7,7 +7,10 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: +4 racial bonus on saves to avoid fatigue/exhaustion/ill effects from running
+description: >-
+  Tireless aerobic stride grants a +4 species bonus on Fortitude Saves to avoid
+  fatigue, exhaustion, or ill effects from extended running, pairing directly
+  with the Runner Feature ([1.08 FEATURES] per LAW-22).
 modifiers:
   - target: Saves to avoid fatigue
     type: skill
@@ -24,16 +27,18 @@ modifiers:
     value: 4
     mode: inherent
     description: +4 to Ill effects from running
+ssot_name: Runner
+classification: Movement
 ---
 # Runner
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-High-endurance respiratory and muscular conditioning built for sustained overland sprinting.
+Tireless aerobic stride grants a +4 species bonus on Fortitude Saves to avoid fatigue, exhaustion, or ill effects from extended running, pairing directly with the Runner Feature ([1.08 FEATURES] per LAW-22).
 
 ## Mechanics & Benefit
-+4 racial bonus on saves to avoid fatigue, exhaustion, or ill effects from running
+Tireless aerobic stride grants a +4 species bonus on Fortitude Saves to avoid fatigue, exhaustion, or ill effects from extended running, pairing directly with the Runner Feature ([1.08 FEATURES] per LAW-22).

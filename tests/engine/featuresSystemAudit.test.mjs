@@ -78,14 +78,14 @@ test('Features System: Canonical Occupation Category Discounts', () => {
 test('Features System: Faction Feature Recommendations & Templates', () => {
   const syndicate = DEFAULT_FACTIONS.find(f => f.id === 'faction-the-syndicate' || f.name.includes('Syndicate'));
   assert(syndicate, 'Syndicate faction exists');
-  assert(syndicate.recommended_features.includes('Underworld Connections'), 'Syndicate recommends Underworld Connections');
+  assert(syndicate.recommended_features.includes('Connected'), 'Syndicate recommends Connected');
 
   const charData = { 'char-faction': syndicate.name };
   const pillarSets = extractPillarFeatureSets(charData);
 
-  const underworldFeature = DEFAULT_FEATURES.find(f => f.id === 'general-underworld-connections');
-  const matchesSyndicate = checkItemMatchesPillar(pillarSets.faction, underworldFeature);
-  assert(matchesSyndicate, 'Underworld Connections matches Syndicate faction');
+  const connectedFeature = DEFAULT_FEATURES.find(f => f.id === 'general-connected');
+  const matchesSyndicate = checkItemMatchesPillar(pillarSets.faction, connectedFeature);
+  assert(matchesSyndicate, 'Connected matches Syndicate faction');
 });
 
 test('Features System: Ranked Features Progression & Scaling Metadata', () => {
@@ -171,7 +171,7 @@ test('Features System: 15 New Feature Additions Dataset Parity & Integrity', () 
     {
       id: 'general-absolute-pitch',
       name: 'Absolute Pitch',
-      prereq: 'Awareness 1, Perform 1',
+      prereq: 'Alertness 1, Any Expression Rank 1',
       expectedModTargets: ['Auditory matching', 'Impersonation vocal', 'Acoustic security bypass']
     },
     {
@@ -183,17 +183,17 @@ test('Features System: 15 New Feature Additions Dataset Parity & Integrity', () 
     {
       id: 'general-dual-hemispheric-processing',
       name: 'Dual-Hemispheric Processing',
-      prereq: 'Intellect 3, Special (Congenital Trait)'
+      prereq: 'Intellect 3, Special (Congenital biological/neurological trait)'
     },
     {
       id: 'general-echolocation',
       name: 'Echolocation',
-      prereq: 'Awareness 3, Must possess the Blindness flaw (or be visually deprived)'
+      prereq: 'Alertness 3, Must possess the Lost Sense (Sight) / Blindness Hindrance'
     },
     {
       id: 'general-eidetic-constructor',
       name: 'Eidetic Constructor',
-      prereq: 'Eidetic Memory, Awareness 2',
+      prereq: 'Eidetic Memory, Alertness 2',
       expectedModTargets: ['Navigation', 'Architecture', 'Tactical']
     },
     {
@@ -242,7 +242,7 @@ test('Features System: 15 New Feature Additions Dataset Parity & Integrity', () 
     {
       id: 'general-tetrachromacy',
       name: 'Tetrachromacy',
-      prereq: 'Awareness 2, Special (Genetically Female, or engineered variant)',
+      prereq: 'Alertness 2, Special (Congenital genetic trait or bio-engineered ocular variant)',
       expectedModTargets: ['Perception', 'Investigation', 'Tracking']
     },
     {

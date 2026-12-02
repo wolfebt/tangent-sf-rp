@@ -7,23 +7,27 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: +4 racial Stability bonus while standing on the ground.
+description: >-
+  Broad plantar stance or magnetic/suction grip grants a +4 species Knockback /
+  Maneuver Stability bonus while standing on solid ground.
 modifiers:
   - target: Stability
     type: combat
     value: 4
     mode: inherent
     description: +4 Stability
+ssot_name: Stable Footed
+classification: Defensive
 ---
 # Stable Footed
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Low center of gravity and sure-footed stance that resists knockdowns and trips.
+Broad plantar stance or magnetic/suction grip grants a +4 species Knockback / Maneuver Stability bonus while standing on solid ground.
 
 ## Mechanics & Benefit
-+4 racial Stability bonus while standing on the ground
+Broad plantar stance or magnetic/suction grip grants a +4 species Knockback / Maneuver Stability bonus while standing on solid ground.

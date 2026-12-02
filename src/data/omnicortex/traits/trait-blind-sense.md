@@ -7,18 +7,24 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: Sense unseen objects in a 30 ft Radius or Cone of 60 ft.
+description: >-
+  Echolocation, electroreception, or micro-vibrational organs detect the
+  square/location of unseen creatures and objects within a 30 ft / 10 m Radius
+  or 60 ft / 20 m Cone (targets retain partial concealment compared against
+  pinpointed Blindsight; pairs with Advanced Sense [2 CP] per LAW-28).
 modifiers: []
+ssot_name: Blindsense
+classification: Sensory
 ---
 # Blind Sense
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Non-visual sensory organs that detect nearby creatures and objects through air or vibration.
+Echolocation, electroreception, or micro-vibrational organs detect the square/location of unseen creatures and objects within a 30 ft / 10 m Radius or 60 ft / 20 m Cone (targets retain partial concealment compared against pinpointed Blindsight; pairs with Advanced Sense [2 CP] per LAW-28).
 
 ## Mechanics & Benefit
-Sense unseen objects in a 30 ft radius or 60 ft cone
+Echolocation, electroreception, or micro-vibrational organs detect the square/location of unseen creatures and objects within a 30 ft / 10 m Radius or 60 ft / 20 m Cone (targets retain partial concealment compared against pinpointed Blindsight; pairs with Advanced Sense [2 CP] per LAW-28).

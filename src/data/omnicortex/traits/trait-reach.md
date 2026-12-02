@@ -7,18 +7,22 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: Reach of 10 feet.
+description: >-
+  Elongated limbs, serpentine neck, or telescopic appendages extend natural
+  melee reach to 10 ft / 3 m even on a Medium chassis.
 modifiers: []
+ssot_name: Reach
+classification: Physical
 ---
 # Reach
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Elongated limbs and extended physical frame allowing strikes at greater distance.
+Elongated limbs, serpentine neck, or telescopic appendages extend natural melee reach to 10 ft / 3 m even on a Medium chassis.
 
 ## Mechanics & Benefit
-Natural melee reach of 10 feet
+Elongated limbs, serpentine neck, or telescopic appendages extend natural melee reach to 10 ft / 3 m even on a Medium chassis.

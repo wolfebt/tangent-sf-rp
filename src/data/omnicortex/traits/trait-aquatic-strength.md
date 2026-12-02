@@ -7,7 +7,10 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: '+1 size category for Combat, Strength or other checks while in water.'
+description: >-
+  Submerged leverage treats the creature as 1 Size Category larger for Combat
+  Modifiers, Strength checks, carrying mass, and combat maneuvers while fully in
+  water.
 modifiers:
   - target: attr-strength
     value: 2
@@ -15,16 +18,18 @@ modifiers:
     mode: situational
     condition: In Water
     description: +1 Size Category for Strength/Combat checks in water
+ssot_name: Aquatic Strength
+classification: Physical
 ---
 # Aquatic Strength
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Hydrodynamic musculature that generates immense leverage when submerged.
+Submerged leverage treats the creature as 1 Size Category larger for Combat Modifiers, Strength checks, carrying mass, and combat maneuvers while fully in water.
 
 ## Mechanics & Benefit
-+1 effective size category for Combat, Strength, and physical checks while in water
+Submerged leverage treats the creature as 1 Size Category larger for Combat Modifiers, Strength checks, carrying mass, and combat maneuvers while fully in water.

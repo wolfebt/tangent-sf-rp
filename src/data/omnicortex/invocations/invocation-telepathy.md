@@ -1,12 +1,61 @@
 ---
 id: invocation-telepathy
-name: TELEPATHY
+v6_id: inv_mental_telepathy
+name: Telepathy
+aliases:
+  - TELEPATHY
 category: invocations
+invocation_type: Canonical Invocation
 discipline: Mental
-description: TELEPATHY invocation for Mental reality manipulation.
+focus: Projection
+metafocus: Projection
+meta_skill: 'Mental: Projection'
+discipline_ids:
+  - metafocus-mental
+requisite_disciplines:
+  - metafocus-mental
+classification: 'Mental (Projection) \| Communication \| [Minor] [Rote] [Message]'
+role: Communication \
+tags:
+  - Minor
+  - Rote
+  - Message
+level: 1
+cr: 10
+base_difficulty_text: CR 10 (0 Essence in calm conditions; At Will)
+manifestation_dc: 10
+baseDC: 10
+design_dc: 10
+essence_cost: 0
+focus_cost: 0
+karma_cost: 0
+overchannel_burn_per_essence: 2
+casting_time: >-
+  1st/2nd+ Track Action to establish link; 0-Action Free Utterance for brief
+  messages across an active link
+cast_time: >-
+  1st/2nd+ Track Action to establish link; 0-Action Free Utterance for brief
+  messages across an active link
+range: range-line-of-sight
+range_text: Extended (see Extended Range Progression above)
+area: area-single-target
+area_text: Single Willing Mind (or Sentient Synthetic via Technopathic Machine Link)
+duration: Instantaneous message (or Concentration for continuous two-way link)
+saving_throw: >-
+  None (Voluntary — unwilling subjects may block conversational telepathy
+  without a roll)
+resistance: >-
+  None (Voluntary — unwilling subjects may block conversational telepathy
+  without a roll)
 costs:
-  cp: 0
-  bp: 0
+  cp: 1
+  bp: 1
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 1
+  focus: 0
+  ap: 2
 modifiers: []
 recommended_species:
   - Alterian
@@ -36,26 +85,35 @@ keywords: >-
 negative_keywords: >-
   physical brawler, crude mechanic, uneducated drifter, null magic field, brute
   force
-discipline_ids:
-  - metafocus-mental
-area: area-single-target
-range: range-planar
+description: >-
+  Sends a short mental message or sensory image to a willing sapient subject
+  within Extended range, allowing seamless silent two-way communication
+  regardless of shared spoken language if the recipient is also telepathic or
+  while the caster maintains the link. Per RIP-095, bridging to a sentient
+  Synthetic via Technopathic Machine Link (4.00 METAPHYSICS Q-242 Section 6)
+  functions strictly as two-way Telepathy and confers zero motor or executive
+  control.
+mechanic: >-
+  Sends a short mental message or sensory image to a willing sapient subject
+  within Extended range, allowing seamless silent two-way communication
+  regardless of shared spoken language if the recipient is also telepathic or
+  while the caster maintains the link. Per **RIP-095**, bridging to a **sentient
+  Synthetic** via *Technopathic Machine Link* (4.00 METAPHYSICS Q-242 Section 6)
+  functions strictly as two-way **Telepathy** and confers zero motor or
+  executive control.
+source_doc: operator/metaphysics/4.00.Mental
+schema_version: v6.309
 ---
-# TELEPATHY Invocation
+# Telepathy
 
-## Description & Ritual Details
+**Discipline**: Mental (Projection)  
+**Classification**: Mental (Projection) \| Communication \| [Minor] [Rote] [Message]  
+**Base Difficulty**: CR 10 (0 Essence in calm conditions; At Will)  
+**Time**: 1st/2nd+ Track Action to establish link; 0-Action Free Utterance for brief messages across an active link  
+**Range**: Extended (see Extended Range Progression above)  
+**Area**: Single Willing Mind (or Sentient Synthetic via Technopathic Machine Link)  
+**Duration**: Instantaneous message (or Concentration for continuous two-way link)  
+**Resistance**: None (Voluntary — unwilling subjects may block conversational telepathy without a roll)
 
-Classification: Mental (Projection) | Communication | [Minor] [Message]
-
-Parameters:
-
-  - **Base Difficulty:** 10
-  - **Time:** Free Action (At Will)
-  - **Range:** Extended (See Projection Range)
-  - **Area:** Single Mind
-  - **Duration:** Instantaneous
-  - **Resistance:** None (Voluntary)
-
-Effect Description:
-
-Sends a short mental message or image to a willing subject within range. Allows for two-way communication if the subject is also telepathic or the caster maintains the link.
+## Effect Description
+Sends a short mental message or sensory image to a willing sapient subject within Extended range, allowing seamless silent two-way communication regardless of shared spoken language if the recipient is also telepathic or while the caster maintains the link. Per **RIP-095**, bridging to a **sentient Synthetic** via *Technopathic Machine Link* (4.00 METAPHYSICS Q-242 Section 6) functions strictly as two-way **Telepathy** and confers zero motor or executive control.

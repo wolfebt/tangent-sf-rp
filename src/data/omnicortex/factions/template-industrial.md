@@ -4,17 +4,13 @@ name: Industrial Faction Template
 category: factions
 faction_type: Generic Template
 archetype: Heavy Manufacturing & Resource Guilds
-driving_mandate: >-
-  Extract raw matter, sustain industrial throughput, and control orbital
-  foundries
+driving_mandate: 'Extract raw matter, sustain industrial throughput, and control orbital foundries'
 symbol_sigil: The Forged Gear / Twin Smokestacks / Anvil Crest
 capital_world: Variable (Foundry & Mining Worlds)
 tech_level: '3'
 meta_level: '0'
 wealth_modifier: '1'
-prominent_species: >-
-  Risakin (Giant Folk), Human (Base), Koda (Auluran Worker), Scrap (Junkframe
-  Synthetic)
+prominent_species: 'Risakin (Giant Folk), Human (Base), Koda (Auluran Worker), Scrap (Junkframe Synthetic)'
 typical_archetypes:
   - The Foreman
   - The Maker
@@ -49,12 +45,12 @@ features:
   - Tough
   - Quick
 bonus_features:
-  - Master Craftsman
+  - Foundry-Floor Solidarity
+  - Quota-Driven Pragmatism
 description: >-
-  Factions anchored in heavy manufacturing, deep-core mining, orbital shipyards,
-  and mass logistics. Driven by production quotas, union solidarity or guild
-  monopolies, they supply the hulls, alloys, and infrastructure that keep
-  interstellar polities running.
+  Factions anchored in heavy manufacturing, deep-core mining, orbital shipyards, and mass logistics.
+  Driven by production quotas, union solidarity or guild monopolies, they supply the hulls, alloys,
+  and infrastructure that keep interstellar polities running.
 costs:
   cp: 0
   bp: 0
@@ -76,11 +72,19 @@ recommended_occupations:
   - Merchant
   - Citizen
 keywords: >-
-  heavy-industry, orbital-foundry, manufacturing-guild, deep-core-mining,
-  logistics-union, fabrication, rugged-labor
-negative_keywords: >-
-  leisure-aristocracy, esoteric-mysticism, primitive-nomad, anti-technology,
-  ascetic-isolation
+  heavy-industry, orbital-foundry, manufacturing-guild, deep-core-mining, logistics-union,
+  fabrication, rugged-labor
+negative_keywords: 'leisure-aristocracy, esoteric-mysticism, primitive-nomad, anti-technology, ascetic-isolation'
+traits:
+  - Foundry-Floor Solidarity
+  - Quota-Driven Pragmatism
+faction_traits:
+  - Foundry-Floor Solidarity
+  - Quota-Driven Pragmatism
+ws_modifier: 1
+free_skill_ranks: 20
+free_background_traits: 2
+recommended_feature_discount_cp: 1
 ---
 # 1.04. ARCHETYPAL FACTION TEMPLATE: INDUSTRIAL GUILD & FOUNDRY (+1 WS)
 

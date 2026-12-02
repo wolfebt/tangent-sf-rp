@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: Reduce Stealth penalty for moving by 5 / Stealth checks while running at –20
+description: >-
+  Padded soles or sound-dampening plumage reduce the Stealth penalty for moving
+  at full speed by 5, and allow rolling Stealth while running or sprinting at a
+  -20 penalty instead of automatic detection.
 modifiers: []
+ssot_name: Silent Hunter
+classification: Movement
 ---
 # Silent Hunter
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Padded footfalls and predatory grace allowing rapid movement without sound.
+Padded soles or sound-dampening plumage reduce the Stealth penalty for moving at full speed by 5, and allow rolling Stealth while running or sprinting at a -20 penalty instead of automatic detection.
 
 ## Mechanics & Benefit
-Reduce Stealth penalty for moving by 5; Stealth checks while running take -20
+Padded soles or sound-dampening plumage reduce the Stealth penalty for moving at full speed by 5, and allow rolling Stealth while running or sprinting at a -20 penalty instead of automatic detection.

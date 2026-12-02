@@ -60,10 +60,10 @@ function assert(condition, testName, details = '') {
 console.log('[1/5] Checking Runtime Data Bundle Counts...');
 assert(DEFAULT_SPECIES.length === 84, 'Species count parity', `Expected 84, got ${DEFAULT_SPECIES.length}`);
 assert(DEFAULT_ARCHETYPES.length === 100, 'Archetypes count parity', `Expected 100, got ${DEFAULT_ARCHETYPES.length}`);
-assert(DEFAULT_FEATURES.length === 241, 'Features count parity', `Expected 241, got ${DEFAULT_FEATURES.length}`);
+assert(DEFAULT_FEATURES.length === 242, 'Features count parity', `Expected 242, got ${DEFAULT_FEATURES.length}`);
 assert(DEFAULT_SPECIES_TRAITS.length >= 190, 'Species Traits count parity', `Expected >= 190, got ${DEFAULT_SPECIES_TRAITS.length}`);
 assert(ALL_CANONICAL_TRAITS.length >= 286, 'Canonical Traits count parity', `Expected >= 286, got ${ALL_CANONICAL_TRAITS.length}`);
-assert(DEFAULT_SPECIES_DISADVANTAGES.length === 45, 'Disadvantages count parity', `Expected 45, got ${DEFAULT_SPECIES_DISADVANTAGES.length}`);
+assert(DEFAULT_SPECIES_DISADVANTAGES.length === 49, 'Disadvantages count parity', `Expected 49, got ${DEFAULT_SPECIES_DISADVANTAGES.length}`);
 assert(DEFAULT_FACTIONS.length === 43, 'Factions count parity', `Expected 43, got ${DEFAULT_FACTIONS.length}`);
 const skillsMdCount = fs.readdirSync(path.join(projectRoot, 'src', 'data', 'omnicortex', 'skills')).filter(f => f.endsWith('.md')).length;
 assert(ALL_CANONICAL_SKILLS.length === 94 && skillsMdCount === 94, `Skills parity: ${ALL_CANONICAL_SKILLS.length} JS / ${skillsMdCount} .md`);
@@ -72,9 +72,9 @@ assert(DEFAULT_DAMAGE_TYPES.length === 24 && damageNamesSet.size === 24, `Damage
 const factionsWithPkg = DEFAULT_FACTIONS.filter(f => Array.isArray(f.skill_package) && f.skill_package.length > 0).length;
 assert(factionsWithPkg === 43, `Factions skill_package coverage: ${factionsWithPkg}/43`);
 const featuresWithKws = DEFAULT_FEATURES.filter(f => String(f.keywords || '').trim() && String(f.negative_keywords || '').trim()).length;
-assert(featuresWithKws === 241, `Features keywords & negative_keywords coverage: ${featuresWithKws}/241`);
+assert(featuresWithKws === 242, `Features keywords & negative_keywords coverage: ${featuresWithKws}/242`);
 const disadvWithKws = DEFAULT_SPECIES_DISADVANTAGES.filter(d => String(d.keywords || '').trim() && String(d.negative_keywords || '').trim()).length;
-assert(disadvWithKws === 45, `Disadvantages keywords & negative_keywords coverage: ${disadvWithKws}/45`);
+assert(disadvWithKws === 49, `Disadvantages keywords & negative_keywords coverage: ${disadvWithKws}/49`);
 const otherWithNegKws = DEFAULT_OTHER_PROPERTY.filter(o => String(o.negative_keywords || '').trim()).length;
 assert(otherWithNegKws === 16, `Other Property negative_keywords coverage: ${otherWithNegKws}/16`);
 assert(DEFAULT_SPECIES_SIZES.length === 14, 'Species Sizes count parity', `Expected 14, got ${DEFAULT_SPECIES_SIZES.length}`);
@@ -86,7 +86,7 @@ assert(DEFAULT_MECHA.length === 90, 'Mecha count parity', `Expected 90, got ${DE
 assert(DEFAULT_ARCHITECTURE.length === 19, 'Architecture count parity', `Expected 19, got ${DEFAULT_ARCHITECTURE.length}`);
 assert(DEFAULT_OTHER_PROPERTY.length === 16, 'Other Property count parity', `Expected 16, got ${DEFAULT_OTHER_PROPERTY.length}`);
 assert(DEFAULT_AUGMENTATIONS.length === 208, 'Augmentations count parity', `Expected 208, got ${DEFAULT_AUGMENTATIONS.length}`);
-assert(DEFAULT_INVOCATIONS.length === 137, 'Invocations count parity', `Expected 137, got ${DEFAULT_INVOCATIONS.length}`);
+assert(DEFAULT_INVOCATIONS.length === 141, 'Invocations count parity', `Expected 141, got ${DEFAULT_INVOCATIONS.length}`);
 assert(compendiumSeedData.length >= 30, 'Compendium articles count', `Expected >= 30, got ${compendiumSeedData.length}`);
 
 // 2. Relational Cross-Reference Resolution
@@ -350,24 +350,39 @@ const SKILL_ALIASES = {
 };
 
 const knownSkills = new Set(ALL_CANONICAL_SKILLS.map(sk => (sk.name || '').toLowerCase()));
+const matchesArchetypeSkillToken = (skRaw) => {
+  const tokens = String(skRaw)
+    .replace(/\bVocation\s*\(([^)]+?)\s+or\s+([^)]+?)\)/gi, '$1 or $2')
+    .replace(/\(\s*or\s+([^)]+)\)/gi, ' or $1')
+    .replace(/\s*\(Expression\)/gi, '')
+    .split(/\s+\bor\b\s+|\s*\/\s*/i)
+    .map(t => t.trim().toLowerCase())
+    .filter(Boolean);
+
+  return tokens.length > 0 && tokens.every(raw => {
+    const innerMatch = raw.match(/\((.*?)\)/);
+    const candidateInner = innerMatch ? innerMatch[1].replace(/\s*[—–-].*$/, '').trim() : null;
+    const candidatePrefix = raw.replace(/\s*\(.*\)/, '').trim();
+    const alias = SKILL_ALIASES[raw]
+      || (candidateInner ? SKILL_ALIASES[candidateInner] : null)
+      || SKILL_ALIASES[candidatePrefix];
+
+    return (
+      (alias && knownSkills.has(alias.toLowerCase())) ||
+      (candidateInner && knownSkills.has(candidateInner)) ||
+      knownSkills.has(raw) ||
+      knownSkills.has(candidatePrefix) ||
+      raw.includes('science') ||
+      raw.includes('discipline')
+    );
+  });
+};
+
 let skTotal = 0, skMatched = 0;
 DEFAULT_ARCHETYPES.forEach(a => {
   (a.essential_skills || []).forEach(skRaw => {
     skTotal++;
-    const raw = String(skRaw).trim().toLowerCase();
-    const innerMatch = raw.match(/\((.*?)\)/);
-    const candidateInner = innerMatch ? innerMatch[1].trim() : null;
-    const candidatePrefix = raw.replace(/\s*\(.*\)/, '').trim();
-    const alias = SKILL_ALIASES[raw] || (candidateInner ? SKILL_ALIASES[candidateInner.toLowerCase()] : null) || SKILL_ALIASES[candidatePrefix.toLowerCase()];
-
-    if (
-      (alias && knownSkills.has(alias.toLowerCase())) ||
-      (candidateInner && knownSkills.has(candidateInner.toLowerCase())) ||
-      knownSkills.has(raw) ||
-      knownSkills.has(candidatePrefix.toLowerCase()) ||
-      raw.includes('science') ||
-      raw.includes('discipline')
-    ) {
+    if (matchesArchetypeSkillToken(skRaw)) {
       skMatched++;
     }
   });

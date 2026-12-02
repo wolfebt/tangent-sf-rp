@@ -8,88 +8,25 @@ import {
   DEFAULT_ARCHETYPES,
   CANONICAL_SPHERES
 } from '../src/data/archetypesData.js';
-import { ALL_CANONICAL_SKILLS, resolveCanonicalSkillAlias } from '../src/data/skillsData.js';
-
-const CANONICAL_SKILL_LOOKUP = new Map(
-  ALL_CANONICAL_SKILLS.map(s => [s.name.toLowerCase().trim(), s.name])
-);
-
-const ARCHETYPE_SKILL_FALLBACKS = {
-  'intimidation': ['Intimidate'],
-  'pilot': ['Piloting'],
-  'linguistics': ['Language'],
-  'languages': ['Language'],
-  'animal handling': ['Handler'],
-  'endurance': ['Athletics'],
-  'etiquette': ['Diplomacy'],
-  'social': ['Diplomacy'],
-  'combat': ['Melee', 'Ranged'],
-  'combat (any)': ['Melee', 'Ranged'],
-  'combat (melee)': ['Melee'],
-  'combat (ranged)': ['Ranged'],
-  'combat (pistol)': ['Ranged'],
-  'combat (pistols)': ['Ranged'],
-  'combat (rifle)': ['Ranged'],
-  'combat (rifle/pistol)': ['Ranged'],
-  'combat (melee/pistol)': ['Melee', 'Ranged'],
-  'combat (melee/ranged)': ['Melee', 'Ranged'],
-  'combat (melee/heavy)': ['Melee', 'Heavy Weapons'],
-  'combat (heavy)': ['Heavy Weapons'],
-  'combat (gunnery)': ['Heavy Weapons'],
-  'combat (sniper or blades)': ['Ranged', 'Melee'],
-  'expression (any)': ['Acting'],
-  'dimension)': ['Metaphysics'],
-  'discipline (divination)': ['Metaphysics'],
-  'knowledge (law)': ['Academics'],
-  'knowledge (law/streetwise)': ['Academics', 'Streetwise'],
-  'vocation (administration)': ['Administrator'],
-  'vocation (management)': ['Administrator'],
-  'vocation (farming/laborer)': ['Farmer', 'Laborer'],
-  'vocation (general)': ['Laborer']
-};
-
-function normalizeArchetypeRecommendedSkills(rawList = []) {
-  const out = [];
-  const seen = new Set();
-  for (const raw of rawList) {
-    if (!raw || typeof raw !== 'string') continue;
-    const cleaned = raw.replace(/\s*\([+-]\d+\)\s*$/, '').trim();
-    const low = cleaned.toLowerCase();
-    let mapped = null;
-    if (CANONICAL_SKILL_LOOKUP.has(low)) {
-      mapped = [CANONICAL_SKILL_LOOKUP.get(low)];
-    } else if (ARCHETYPE_SKILL_FALLBACKS[low]) {
-      mapped = ARCHETYPE_SKILL_FALLBACKS[low];
-    } else {
-      const inner = low.match(/\(([^)]+)\)/);
-      const innerKey = inner ? inner[1].trim() : '';
-      const prefixKey = low.replace(/\s*\([^)]*\)/g, '').trim();
-      if (innerKey && CANONICAL_SKILL_LOOKUP.has(innerKey)) {
-        mapped = [CANONICAL_SKILL_LOOKUP.get(innerKey)];
-      } else if (innerKey && ARCHETYPE_SKILL_FALLBACKS[innerKey]) {
-        mapped = ARCHETYPE_SKILL_FALLBACKS[innerKey];
-      } else if (CANONICAL_SKILL_LOOKUP.has(prefixKey)) {
-        mapped = [CANONICAL_SKILL_LOOKUP.get(prefixKey)];
-      } else {
-        const viaAlias = resolveCanonicalSkillAlias(low) || (innerKey && resolveCanonicalSkillAlias(innerKey)) || resolveCanonicalSkillAlias(prefixKey);
-        if (viaAlias?.name) mapped = [viaAlias.name];
-      }
-    }
-    for (const sName of mapped || []) {
-      if (sName && !seen.has(sName)) {
-        seen.add(sName);
-        out.push(sName);
-      }
-    }
-  }
-  return out;
-}
+import {
+  extractCanonicalArchetypesFromDivision,
+  normalizeArchetypeRecommendedSkills,
+  parseSignatureFeaturesCatalog
+} from './lib/parseArchetypeV6Doc.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 const archetypesDir = path.join(projectRoot, 'src', 'data', 'omnicortex', 'archetypes');
+const gameRulesArchetypesDir = path.join(projectRoot, 'docs', 'game_rules', 'operator', 'archetypes');
 const targetFile = path.join(projectRoot, 'src', 'data', 'archetypesData.js');
+
+const DIVISION_RULE_DOCS = [
+  { path: 'operator/archetypes/1.02.Sentinels', file: '1.02.Sentinels.md', queue_id: 'Q-016' },
+  { path: 'operator/archetypes/1.02.Operatives', file: '1.02.Operatives.md', queue_id: 'Q-017' },
+  { path: 'operator/archetypes/1.02.Visionaries', file: '1.02.Visionaries.md', queue_id: 'Q-018' },
+  { path: 'operator/archetypes/1.02.Savants', file: '1.02.Savants.md', queue_id: 'Q-019' }
+];
 
 function extractFlavorAndQuoteFromBody(body) {
   let flavor = '';
@@ -110,23 +47,125 @@ function extractFlavorAndQuoteFromBody(body) {
   return { flavor, quote };
 }
 
+function hydrateMarkdownFilesFromV6(existingByName) {
+  const sfPath = path.join(gameRulesArchetypesDir, '1.02.SignatureFeatures.md');
+  const sfText = fs.existsSync(sfPath) ? fs.readFileSync(sfPath, 'utf8') : '';
+  const sigFeatureMap = parseSignatureFeaturesCatalog(sfText);
+
+  const v6ByLegacyId = new Map();
+  for (const docSpec of DIVISION_RULE_DOCS) {
+    const fullDocPath = path.join(gameRulesArchetypesDir, docSpec.file);
+    if (!fs.existsSync(fullDocPath)) {
+      throw new Error(`Missing canonical archetype doc: ${fullDocPath}`);
+    }
+    const entry = {
+      meta: { canonical_path: docSpec.path, queue_id: docSpec.queue_id, gdoc_id: '' },
+      text: fs.readFileSync(fullDocPath, 'utf8')
+    };
+    const recs = extractCanonicalArchetypesFromDivision(entry, {
+      legacyByName: existingByName,
+      sigFeatureMap
+    });
+    for (const rec of recs) {
+      const legacyId = rec.v5_id;
+      if (legacyId) {
+        v6ByLegacyId.set(legacyId, { ...rec, queue_id: docSpec.queue_id });
+      }
+    }
+  }
+
+  const files = fs.readdirSync(archetypesDir).filter((f) => f.endsWith('.md')).sort();
+  let updatedCount = 0;
+
+  for (const file of files) {
+    const fullPath = path.join(archetypesDir, file);
+    const parsed = matter(fs.readFileSync(fullPath, 'utf8'));
+    const data = parsed.data || {};
+    const id = data.id || file.replace(/\.md$/, '');
+    const v6 = v6ByLegacyId.get(id);
+    if (!v6) {
+      console.warn(`[--from-v6] No v6 match for local file ${file} (id=${id})`);
+      continue;
+    }
+
+    const v6IdSlug = `archetype_${v6.name.toLowerCase().replace(/['’"]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}`;
+    const frontmatter = {
+      id,
+      v6_id: v6IdSlug,
+      archetype_number: v6.archetype_number,
+      queue_id: v6.queue_id,
+      name: v6.name,
+      division: v6.division,
+      sphere: v6.sphere,
+      category: 'archetypes',
+      is_optional_guidance: true,
+      cp: 80,
+      cp_chassis: 80,
+      bp_chassis: 80,
+      core_concept: v6.core_concept,
+      primary_attribute: v6.primary_attribute,
+      secondary_attribute: v6.secondary_attribute,
+      key_attributes: v6.key_attributes,
+      recommended_occupations: v6.recommended_occupations,
+      recommended_origins: v6.recommended_origins,
+      recommended_factions: v6.recommended_factions,
+      recommended_species: v6.recommended_species,
+      ...(Array.isArray(v6.faction_subdivisions) && v6.faction_subdivisions.length > 0
+        ? { faction_subdivisions: v6.faction_subdivisions }
+        : {}),
+      essential_skills: v6.essential_skills,
+      supporting_skills: v6.supporting_skills,
+      recommended_skills: v6.recommended_skills,
+      signature_features: v6.signature_features,
+      signature_traits: v6.signature_traits,
+      traits: v6.traits,
+      signature_features_detail: v6.signature_features_detail,
+      recommended_features: v6.recommended_features,
+      tactical_role: v6.tactical_role,
+      summary: v6.summary,
+      flavor: v6.flavor,
+      quote: v6.quote,
+      description: v6.description,
+      costs: { cp: 80, bp: 80 },
+      modifiers: Array.isArray(data.modifiers) ? data.modifiers : [],
+      keywords: data.keywords || v6.keywords || '',
+      negative_keywords: data.negative_keywords || v6.negative_keywords || ''
+    };
+
+    const nextContent = matter.stringify(`${v6.body}\n`, frontmatter);
+    fs.writeFileSync(fullPath, nextContent, 'utf8');
+    updatedCount++;
+  }
+
+  console.log(`Hydrated ${updatedCount} archetype markdown files from v6.309 SSOT.`);
+}
+
 function syncArchetypes() {
   if (!fs.existsSync(archetypesDir)) {
     console.error(`Archetypes directory not found at: ${archetypesDir}`);
     process.exit(1);
   }
 
-  const files = fs.readdirSync(archetypesDir).filter(f => f.endsWith('.md')).sort();
-  console.log(`Found ${files.length} archetype markdown files in ${archetypesDir}`);
-
+  const fromV6 = process.argv.includes('--from-v6');
   const existingOrder = new Map();
   const existingMap = new Map();
+  const existingByName = new Map();
   (DEFAULT_ARCHETYPES || []).forEach((arch, idx) => {
     if (arch && arch.id) {
       existingMap.set(arch.id, arch);
       existingOrder.set(arch.id, idx);
     }
+    if (arch && arch.name) {
+      existingByName.set(String(arch.name).toLowerCase().trim(), arch);
+    }
   });
+
+  if (fromV6) {
+    hydrateMarkdownFilesFromV6(existingByName);
+  }
+
+  const files = fs.readdirSync(archetypesDir).filter((f) => f.endsWith('.md')).sort();
+  console.log(`Found ${files.length} archetype markdown files in ${archetypesDir}`);
 
   const updatedArchetypes = [];
 
@@ -143,9 +182,15 @@ function syncArchetypes() {
 
     const primaryAttr = data.primary_attribute || existing.primary_attribute || 'Strength';
     const secondaryAttr = data.secondary_attribute || existing.secondary_attribute || 'Agility';
-    const summary = data.summary || data.description || existing.summary || '';
+    const summary = data.summary || existing.summary || '';
     const flavor = data.flavor || extracted.flavor || existing.flavor || '';
     const quote = data.quote || extracted.quote || existing.quote || '';
+    const essentialSkills = Array.isArray(data.essential_skills)
+      ? data.essential_skills
+      : (existing.essential_skills || []);
+    const supportingSkills = Array.isArray(data.supporting_skills)
+      ? data.supporting_skills
+      : (existing.supporting_skills || []);
     const sigFeatures = Array.isArray(data.signature_features)
       ? data.signature_features
       : (Array.isArray(data.signature_traits) ? data.signature_traits : (existing.signature_features || []));
@@ -159,19 +204,25 @@ function syncArchetypes() {
       ? data.negative_keywords.trim()
       : (Array.isArray(data.negative_keywords) ? data.negative_keywords.join(', ') : (existing.negative_keywords || ''));
 
-    // Build rich description while preserving existing composite summary/flavor/quote convention
-    let resolvedDesc = existing.description || data.description || summary;
-    if (data.description && flavor && !data.description.includes(flavor)) {
-      const parts = [data.description];
+    let resolvedDesc = data.description || existing.description || summary;
+    if (resolvedDesc && flavor && !resolvedDesc.includes(flavor)) {
+      const parts = [resolvedDesc];
       if (flavor) parts.push(`*${flavor}*`);
       if (quote) parts.push(`_${quote}_`);
       resolvedDesc = parts.join('\n\n');
     }
 
+    const v6IdSlug = data.v6_id
+      || existing.v6_id
+      || `archetype_${(data.name || existing.name || id).toLowerCase().replace(/['’"]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}`;
+
     const archObj = {
       ...existing,
       ...data,
       id,
+      v6_id: v6IdSlug,
+      archetype_number: data.archetype_number ?? existing.archetype_number ?? 0,
+      division: data.division || existing.division || '',
       name: data.name || existing.name || id,
       sphere: data.sphere || existing.sphere || 'Sentinels (The Stabilizers)',
       summary,
@@ -186,18 +237,24 @@ function syncArchetypes() {
       primary_attribute: primaryAttr,
       secondary_attribute: secondaryAttr,
       key_attributes: data.key_attributes || existing.key_attributes || `${primaryAttr} (Primary), ${secondaryAttr} (Secondary).`,
-      essential_skills: Array.isArray(data.essential_skills) ? data.essential_skills : (existing.essential_skills || []),
+      essential_skills: essentialSkills,
+      supporting_skills: supportingSkills,
       recommended_skills: normalizeArchetypeRecommendedSkills(
         Array.isArray(data.recommended_skills) && data.recommended_skills.length > 0
           ? data.recommended_skills
-          : (Array.isArray(data.essential_skills) ? data.essential_skills : (existing.essential_skills || []))
+          : essentialSkills
       ),
       signature_features: sigFeatures,
-      recommended_features: Array.isArray(data.recommended_features) ? data.recommended_features : (existing.recommended_features || []),
       signature_traits: sigTraits,
       traits,
+      signature_features_detail: Array.isArray(data.signature_features_detail)
+        ? data.signature_features_detail
+        : (existing.signature_features_detail || []),
+      recommended_features: Array.isArray(data.recommended_features) ? data.recommended_features : (existing.recommended_features || []),
       tactical_role: data.tactical_role || existing.tactical_role || '',
       category: 'archetypes',
+      is_optional_guidance: data.is_optional_guidance ?? true,
+      cp: data.cp ?? data.cp_chassis ?? 80,
       bp_chassis: data.bp_chassis ?? data.cp_chassis ?? existing.bp_chassis ?? 80,
       cp_chassis: data.cp_chassis ?? data.bp_chassis ?? existing.cp_chassis ?? 80,
       description: resolvedDesc,
@@ -212,7 +269,6 @@ function syncArchetypes() {
     updatedArchetypes.push(archObj);
   }
 
-  // Preserve canonical sphere ordering from existing DEFAULT_ARCHETYPES when available
   updatedArchetypes.sort((a, b) => {
     const idxA = existingOrder.has(a.id) ? existingOrder.get(a.id) : 9999;
     const idxB = existingOrder.has(b.id) ? existingOrder.get(b.id) : 9999;

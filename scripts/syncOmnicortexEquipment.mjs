@@ -11,6 +11,11 @@ import { DEFAULT_MECHA } from '../src/data/mechaData.js';
 import { DEFAULT_ARCHITECTURE } from '../src/data/architectureData.js';
 import { DEFAULT_OTHER_PROPERTY } from '../src/data/otherPropertyData.js';
 import { DEFAULT_SYNTHESIS } from '../src/data/synthesisData.js';
+import {
+  INVOCATION_CANONICAL_TO_LEGACY_ALIASES,
+  extractAllCanonicalInvocationsFromDocs,
+  normalizeInvocationLookupKey,
+} from './lib/parseInvocationV6Doc.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -310,9 +315,205 @@ export const getEnrichedAugmentationData = (item) => {
   console.log(`Successfully synced ${items.length} augmentations to augmentationsData.js`);
 }
 
+const V6_TO_LOCAL_INVOCATION_ID_OVERRIDES = {
+  'entropy::dispel meta (dispel magic)': 'invocation-dispel-magic',
+  'entropy::protection': 'invocation-protection-entropy',
+  'matter::molecular seal (arcane lock)': 'invocation-arcane-lock',
+  'matter::protection': 'invocation-protection-matter',
+  'mental::stun (mind blast)': 'invocation-stun',
+};
+
+function hydrateLocalInvocationsFromV6() {
+  const dir = path.join(omniRoot, 'invocations');
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort();
+  const existingEntries = files.map((file) => {
+    const fullPath = path.join(dir, file);
+    const parsed = matter(fs.readFileSync(fullPath, 'utf8'));
+    const data = parsed.data || {};
+    return {
+      file,
+      fullPath,
+      data,
+      body: (parsed.content || '').trim(),
+      record: {
+        ...data,
+        id: data.id || file.replace(/\.md$/, ''),
+        name: data.name || data.title || data.id || file.replace(/\.md$/, ''),
+        discipline: data.discipline || 'Metaphysics',
+      },
+    };
+  });
+
+  const byId = new Map(existingEntries.map((e) => [String(e.record.id).toLowerCase(), e]));
+  const byDiscAndNorm = new Map();
+  const byNorm = new Map();
+  for (const e of existingEntries) {
+    const k = normalizeInvocationLookupKey(e.record.name);
+    const d = String(e.record.discipline || '').trim().toLowerCase();
+    if (d && k) byDiscAndNorm.set(`${d}::${k}`, e);
+    if (k && !byNorm.has(k)) byNorm.set(k, e);
+  }
+
+  const canonical = extractAllCanonicalInvocationsFromDocs(
+    null,
+    existingEntries.map((e) => e.record)
+  );
+
+  let updated = 0;
+  let created = 0;
+  let compositesHydrated = 0;
+
+  for (const inv of canonical) {
+    const discLower = String(inv.discipline || '').trim().toLowerCase();
+    const nameLower = String(inv.name || '').trim().toLowerCase();
+    const exactOverrideKey = `${discLower}::${nameLower}`;
+    const overrideId = V6_TO_LOCAL_INVOCATION_ID_OVERRIDES[exactOverrideKey];
+    const discNormKey = `${discLower}::${normalizeInvocationLookupKey(inv.name)}`;
+    let target = overrideId
+      ? byId.get(overrideId)
+      : (byDiscAndNorm.get(discNormKey) || null);
+
+    if (!target) {
+      const aliasList = INVOCATION_CANONICAL_TO_LEGACY_ALIASES[discNormKey] || [];
+      for (const a of aliasList) {
+        if (byId.has(a)) {
+          target = byId.get(a);
+          break;
+        }
+        const ak = `${discLower}::${normalizeInvocationLookupKey(a)}`;
+        if (byDiscAndNorm.has(ak)) {
+          target = byDiscAndNorm.get(ak);
+          break;
+        }
+      }
+    }
+
+    let isNew = false;
+    if (!target) {
+      const slug = `invocation-${inv.name.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+      target = {
+        file: `${slug}.md`,
+        fullPath: path.join(dir, `${slug}.md`),
+        data: { id: slug },
+        record: { id: slug },
+      };
+      isNew = true;
+    }
+
+    const legacyName = target.record.name;
+    const aliases = new Set([...(Array.isArray(target.data?.aliases) ? target.data.aliases : [])]);
+    if (legacyName && legacyName.toLowerCase() !== inv.name.toLowerCase()) aliases.add(legacyName);
+    if (legacyName && legacyName.toUpperCase() === legacyName && legacyName.toLowerCase() === inv.name.toLowerCase()) {
+      aliases.add(legacyName);
+    }
+
+    const frontmatter = {
+      id: target.record.id,
+      v6_id: inv.id,
+      name: inv.name,
+      ...(aliases.size > 0 ? { aliases: [...aliases] } : {}),
+      category: 'invocations',
+      invocation_type: inv.invocation_type,
+      discipline: inv.discipline,
+      focus: inv.focus,
+      metafocus: inv.focus,
+      meta_skill: inv.meta_skill,
+      discipline_ids: [...inv.discipline_ids],
+      requisite_disciplines: [...inv.requisite_disciplines],
+      classification: inv.classification,
+      role: inv.role,
+      tags: [...inv.tags],
+      level: inv.level,
+      cr: inv.cr,
+      base_difficulty_text: inv.base_difficulty_text,
+      manifestation_dc: inv.manifestation_dc,
+      baseDC: inv.baseDC,
+      design_dc: inv.design_dc,
+      essence_cost: inv.essence_cost,
+      focus_cost: inv.focus_cost,
+      karma_cost: 0,
+      overchannel_burn_per_essence: 2,
+      casting_time: inv.casting_time,
+      cast_time: inv.cast_time,
+      range: inv.range,
+      range_text: inv.range_text,
+      area: inv.area,
+      area_text: inv.area_text,
+      duration: inv.duration,
+      saving_throw: inv.saving_throw,
+      resistance: inv.resistance,
+      costs: inv.costs,
+      modifiers: Array.isArray(target.data?.modifiers) ? [...target.data.modifiers] : [],
+      recommended_species: [...inv.recommended_species],
+      recommended_factions: [...inv.recommended_factions],
+      recommended_origins: [...inv.recommended_origins],
+      recommended_occupations: [...inv.recommended_occupations],
+      keywords: inv.keywords,
+      negative_keywords: inv.negative_keywords,
+      description: inv.description,
+      mechanic: inv.mechanic,
+      ...(inv.scaling ? { scaling: inv.scaling } : {}),
+      source_doc: inv.source_doc,
+      schema_version: 'v6.309',
+    };
+
+    fs.writeFileSync(target.fullPath, matter.stringify(`${inv.body}\n`, frontmatter), 'utf8');
+    if (isNew) created++;
+    else updated++;
+  }
+
+  for (const e of existingEntries) {
+    if (!e.file.includes('composite')) continue;
+    const discIds = Array.isArray(e.data?.discipline_ids) ? [...e.data.discipline_ids] : (Array.isArray(e.data?.requisite_disciplines) ? [...e.data.requisite_disciplines] : []);
+    const reqDiscs = Array.isArray(e.data?.requisite_disciplines) ? [...e.data.requisite_disciplines] : [...discIds];
+    const cr = Number(e.data?.cr ?? e.data?.manifestation_dc ?? 20);
+    const essCost = Math.max(0, Math.ceil((cr - 10) / 5));
+    const mechMatch = e.body.match(/## Mechanics[^\n]*\n([\s\S]*?)(?=(?:\n##\s)|$)/i);
+    const mechanic = (e.data?.mechanic || mechMatch?.[1] || e.data?.description || '').trim();
+    const fm = {
+      ...e.data,
+      discipline_ids: discIds,
+      requisite_disciplines: reqDiscs,
+      focus: e.data?.focus || 'Composite',
+      metafocus: e.data?.metafocus || 'Composite',
+      meta_skill: e.data?.meta_skill || `${e.record.discipline} (Composite)`,
+      cr,
+      manifestation_dc: cr,
+      baseDC: cr,
+      design_dc: cr,
+      essence_cost: essCost,
+      focus_cost: essCost,
+      karma_cost: 0,
+      overchannel_burn_per_essence: 2,
+      casting_time: e.data?.casting_time || 'Full-Round Commitment (Dual-Discipline Convergence)',
+      cast_time: e.data?.cast_time || 'Full-Round Commitment (Dual-Discipline Convergence)',
+      duration: e.data?.duration || 'Instantaneous',
+      mechanic,
+      costs: {
+        cp: 1,
+        bp: e.data?.costs?.bp ?? 4,
+        credits: 0,
+        nodes: 0,
+        sockets: 0,
+        strain: Math.max(1, Number(e.data?.costs?.strain ?? essCost)),
+        focus: essCost,
+        ap: e.data?.costs?.ap ?? 2,
+      },
+      schema_version: 'v6.309',
+    };
+    fs.writeFileSync(e.fullPath, matter.stringify(`${e.body}\n`, fm), 'utf8');
+    compositesHydrated++;
+  }
+
+  console.log(`Hydrated ${updated} canonical, ${compositesHydrated} composite, and created ${created} new invocation markdown files from SSOT v6.309.`);
+}
+
 // 4. Invocations Sync & Cost Backfill
 function syncInvocations() {
   const dir = path.join(omniRoot, 'invocations');
+  if (process.argv.includes('--from-v6')) {
+    hydrateLocalInvocationsFromV6();
+  }
   const existingMap = buildLookupMap(DEFAULT_INVOCATIONS);
   const files = fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort();
   const items = [];
@@ -328,34 +529,62 @@ function syncInvocations() {
     const existing = existingMap.get(id) || {};
     const name = data.name || data.title || existing.name || id;
     const level = parseInt(data.level || data.tier || existing.level || 1, 10) || 1;
-    const strain = data.costs?.strain || existing.costs?.strain || (level * 2);
-    const focus = data.costs?.focus || existing.costs?.focus || level;
+    const cr = Number(data.cr ?? data.manifestation_dc ?? data.design_dc ?? 15);
+    const essenceCost = data.essence_cost !== undefined ? Number(data.essence_cost) : Math.max(0, Math.ceil((cr - 10) / 5));
+    const strain = data.costs?.strain || existing.costs?.strain || Math.max(1, essenceCost || (level * 2));
+    const focusCost = data.focus_cost !== undefined ? Number(data.focus_cost) : essenceCost;
     const bp = data.costs?.bp || existing.costs?.bp || (level * 2);
+
+    let mechanic = data.mechanic || data.mechanics || '';
+    if (!mechanic && body) {
+      const mechMatch = body.match(/(?:^|\n)## (?:Effect Description|Mechanics)[^\n]*\n([\s\S]*)/i);
+      if (mechMatch) mechanic = mechMatch[1].trim();
+    }
+    if (!mechanic) mechanic = data.description || existing.description || '';
 
     const itemObj = {
       ...existing,
       ...data,
       id,
+      ...(data.v6_id ? { v6_id: data.v6_id } : {}),
+      ...(Array.isArray(data.aliases) ? { aliases: data.aliases } : {}),
       name,
       category: 'invocations',
       discipline: data.discipline || existing.discipline || 'Metaphysics',
+      focus: data.focus || data.metafocus || 'General',
+      metafocus: data.metafocus || data.focus || 'General',
+      meta_skill: data.meta_skill || `${data.discipline || existing.discipline || 'Metaphysics'}: ${data.focus || 'General'}`,
       discipline_ids: Array.isArray(data.discipline_ids) ? data.discipline_ids : (Array.isArray(existing.discipline_ids) ? existing.discipline_ids : []),
       requisite_disciplines: Array.isArray(data.requisite_disciplines)
         ? data.requisite_disciplines
         : (Array.isArray(data.discipline_ids) ? data.discipline_ids : []),
       level,
+      cr,
+      manifestation_dc: cr,
+      baseDC: cr,
+      design_dc: cr,
+      essence_cost: essenceCost,
+      focus_cost: focusCost,
+      karma_cost: data.karma_cost ?? 0,
+      overchannel_burn_per_essence: data.overchannel_burn_per_essence ?? 2,
+      casting_time: data.casting_time || data.cast_time || '1st/2nd+ Action on the LAW-45 Successive Action Track',
+      cast_time: data.cast_time || data.casting_time || '1st/2nd+ Action on the LAW-45 Successive Action Track',
       range: data.range || existing.range || 'range-close',
+      ...(data.range_text ? { range_text: data.range_text } : {}),
       duration: data.duration || existing.duration || 'Instantaneous',
       area: data.area || existing.area || 'area-single-target',
+      ...(data.area_text ? { area_text: data.area_text } : {}),
+      saving_throw: data.saving_throw || data.resistance || 'None',
       costs: {
         ...(existing.costs || {}),
         ...(data.costs || {}),
+        cp: data.costs?.cp ?? 1,
         bp,
         credits: 0,
         nodes: 0,
         sockets: 0,
         strain,
-        focus,
+        focus: focusCost,
         ap: data.costs?.ap ?? existing.costs?.ap ?? 2
       },
       modifiers: Array.isArray(data.modifiers) ? data.modifiers : (existing.modifiers || []),
@@ -370,7 +599,11 @@ function syncInvocations() {
         ? data.negative_keywords.trim()
         : (Array.isArray(data.negative_keywords) ? data.negative_keywords.join(', ') : (existing.negative_keywords || '')),
       description: data.description || existing.description || '',
-      body
+      mechanic,
+      mechanics: mechanic,
+      ...(data.scaling ? { scaling: data.scaling } : {}),
+      body,
+      full_text: body,
     };
 
     items.push(itemObj);
@@ -393,19 +626,25 @@ export const getInvocationById = (id) => DEFAULT_INVOCATIONS.find(i => i.id === 
  * costs, keywords, negative_keywords, recommendations, modifiers)
  * for Codex Matrix editing, Folio sheet rendering, or Omnicortex DBM inspection.
  */
-export const getEnrichedInvocationData = (invocation) => {
-  if (!invocation) return null;
+export const getEnrichedInvocationData = (invocationInput) => {
+  if (!invocationInput) return null;
+  const invocation = typeof invocationInput === 'object' ? invocationInput : { name: String(invocationInput) };
   const rawId = (invocation.id || '').toString().trim();
   const cleanId = rawId.replace(/^(invocation|inv)-/i, '').toLowerCase();
   const rawName = (invocation.name || invocation.title || '').toString().trim().toLowerCase();
 
+  const rawDisc = (invocation.discipline || '').toString().trim().toLowerCase();
   const canonical = DEFAULT_INVOCATIONS.find(i => {
     const iId = (i.id || '').toString().trim().toLowerCase();
+    const iV6Id = (i.v6_id || '').toString().trim().toLowerCase();
     const iCleanId = iId.replace(/^(invocation|inv)-/i, '');
     const iName = (i.name || i.title || '').toString().trim().toLowerCase();
-    return (rawId && iId === rawId.toLowerCase()) ||
+    const iDisc = (i.discipline || '').toString().trim().toLowerCase();
+    const discMatches = !rawDisc || !iDisc || iDisc === rawDisc || iDisc.includes(rawDisc);
+    return (rawId && (iId === rawId.toLowerCase() || iV6Id === rawId.toLowerCase())) ||
            (cleanId && iCleanId === cleanId) ||
-           (rawName && iName === rawName);
+           (rawName && discMatches && (iName === rawName || (Array.isArray(i.aliases) && i.aliases.some(a => String(a).toLowerCase() === rawName)))) ||
+           (rawName && !rawDisc && (iName === rawName || (Array.isArray(i.aliases) && i.aliases.some(a => String(a).toLowerCase() === rawName))));
   });
 
   const name = invocation.name || invocation.title || canonical?.name || canonical?.title || 'Invocation';
@@ -844,12 +1083,16 @@ export const DEFAULT_SYNTHESIS = ${JSON.stringify(items, null, 2)};
   console.log(`Successfully synced ${items.length} synthesis profiles to synthesisData.js`);
 }
 
-syncWeaponry();
-syncArmoring();
-syncAugmentations();
-syncInvocations();
-syncGear();
-syncMecha();
-syncArchitecture();
-syncOtherProperty();
-syncSynthesis();
+if (process.argv.includes('--invocations-only')) {
+  syncInvocations();
+} else {
+  syncWeaponry();
+  syncArmoring();
+  syncAugmentations();
+  syncInvocations();
+  syncGear();
+  syncMecha();
+  syncArchitecture();
+  syncOtherProperty();
+  syncSynthesis();
+}

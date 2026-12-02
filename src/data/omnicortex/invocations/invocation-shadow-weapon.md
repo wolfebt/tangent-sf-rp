@@ -1,12 +1,63 @@
 ---
 id: invocation-shadow-weapon
-name: SHADOW WEAPON
+v6_id: inv_illusion_shadow_weapon
+name: Shadow Weapon
+aliases:
+  - SHADOW WEAPON
 category: invocations
+invocation_type: Canonical Invocation
 discipline: Illusion
-description: SHADOW WEAPON invocation for Illusion reality manipulation.
+focus: Shadow
+metafocus: Shadow
+meta_skill: 'Illusion: Shadow'
+discipline_ids:
+  - metafocus-illusion
+requisite_disciplines:
+  - metafocus-illusion
+classification: 'Illusion (Shadow) \| Attack \| [Creation] [Semi-Real] [Direct]'
+role: Attack \
+tags:
+  - Creation
+  - Semi-Real
+  - Direct
+level: 2
+cr: 12
+base_difficulty_text: CR 12 (0–1 Essence baseline)
+manifestation_dc: 12
+baseDC: 12
+design_dc: 12
+essence_cost: 1
+focus_cost: 1
+karma_cost: 0
+overchannel_burn_per_essence: 2
+casting_time: >-
+  1st/2nd+ Action on the LAW-45 Successive Action Track (Swift melee draw; may
+  strike as Action 2 at -5 in the same round)
+cast_time: >-
+  1st/2nd+ Action on the LAW-45 Successive Action Track (Swift melee draw; may
+  strike as Action 2 at -5 in the same round)
+range: range-self-touch
+range_text: Personal
+area: area-single-target
+area_text: One Wielded Melee Weapon
+duration: >-
+  1 Round per Stage (or 1 Minute per Stage by spending +1 Essence upfront per
+  LAW-20; 0 KP)
+saving_throw: >-
+  Willpower Save (2d10 + 2 + 2 x WIS against caster's Attune Save CR + Reality
+  bonus — Disbelief reduces psychosomatic portion to the quasi-real floor)
+resistance: >-
+  Willpower Save (2d10 + 2 + 2 x WIS against caster's Attune Save CR + Reality
+  bonus — Disbelief reduces psychosomatic portion to the quasi-real floor)
 costs:
-  cp: 0
-  bp: 0
+  cp: 1
+  bp: 1
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 1
+  focus: 1
+  ap: 2
 modifiers: []
 recommended_species:
   - Tenen (Sha’nor Spectral)
@@ -33,31 +84,59 @@ keywords: >-
   shadow weapon, umbral shadow, absolute darkness, quasi-real matter, cold
   chill, shadow step, nether shroud, void strike, shadow conjuring
 negative_keywords: 'solar radiance, high noon flare, sterile laboratory, holy temple, open honesty'
-discipline_ids:
-  - metafocus-illusion
-area: area-single-target
-range: range-self-touch
+description: >-
+  Condenses Void Black umbral ether into a balanced melee weapon in the
+  practitioner's grasp, wielded using Melee / Unarmed (1.07.Combat Q-205) or
+  Attune against Target Active Defense (Defender wins ties per LAW-06). It
+  inflicts genuine cryo-umbral and neural shock trauma (3.00.DamageTypes Q-239
+  Cold/Cryo or Psychic, striking Health or Vitality as chosen on formation).
+mechanic: >-
+  Condenses *Void Black* umbral ether into a balanced melee weapon in the
+  practitioner's grasp, wielded using **Melee** / **Unarmed** (1.07.Combat
+  Q-205) or **Attune** against Target Active Defense (Defender wins ties per
+  LAW-06). It inflicts genuine cryo-umbral and neural shock trauma
+  (3.00.DamageTypes Q-239 Cold/Cryo or Psychic, striking Health or Vitality as
+  chosen on formation).
+
+
+  * **Potential Damage:** **1d8 + 1d8 per Base Illusion Stage up to Rank 20 (2d8
+  Novice, 3d8 Trained, 4d8 Expert, 5d8 Master) + 1d8 per learned Shadow Weapon
+  Invocation Rank** Cold/Cryo or Psychic damage (voluntarily down-powerable per
+  LAW-52).
+
+  * **Disbelief Reality Floor & Save CR:** Willpower Save CR to disbelieve
+  increases by **+1 per Stage**. Even against a target who succeeds on Disbelief
+  (or a mindless construct immune to Psychic shock), the blade retains **20% x
+  Stage** (+5% per Invocation Rank, max 100%) real physical Cold/Cryo damage
+  (minimum 1 point before DR).
+scaling: >-
+  * **Potential Damage:** **1d8 + 1d8 per Base Illusion Stage up to Rank 20 (2d8
+  Novice, 3d8 Trained, 4d8 Expert, 5d8 Master) + 1d8 per learned Shadow Weapon
+  Invocation Rank** Cold/Cryo or Psychic damage (voluntarily down-powerable per
+  LAW-52).
+
+  * **Disbelief Reality Floor & Save CR:** Willpower Save CR to disbelieve
+  increases by **+1 per Stage**. Even against a target who succeeds on Disbelief
+  (or a mindless construct immune to Psychic shock), the blade retains **20% x
+  Stage** (+5% per Invocation Rank, max 100%) real physical Cold/Cryo damage
+  (minimum 1 point before DR).
+source_doc: operator/metaphysics/4.00.Illusion
+schema_version: v6.309
 ---
-# SHADOW WEAPON Invocation
+# Shadow Weapon
 
-## Description & Ritual Details
+**Discipline**: Illusion (Shadow)  
+**Classification**: Illusion (Shadow) \| Attack \| [Creation] [Semi-Real] [Direct]  
+**Base Difficulty**: CR 12 (0–1 Essence baseline)  
+**Time**: 1st/2nd+ Action on the LAW-45 Successive Action Track (Swift melee draw; may strike as Action 2 at -5 in the same round)  
+**Range**: Personal  
+**Area**: One Wielded Melee Weapon  
+**Duration**: 1 Round per Stage (or 1 Minute per Stage by spending +1 Essence upfront per LAW-20; 0 KP)  
+**Resistance**: Willpower Save (2d10 + 2 + 2 x WIS against caster's Attune Save CR + Reality bonus — Disbelief reduces psychosomatic portion to the quasi-real floor)
 
-Classification: Illusion (Shadow) | Attack | [Creation] [Semi-Real]
+## Effect Description
+Condenses *Void Black* umbral ether into a balanced melee weapon in the practitioner's grasp, wielded using **Melee** / **Unarmed** (1.07.Combat Q-205) or **Attune** against Target Active Defense (Defender wins ties per LAW-06). It inflicts genuine cryo-umbral and neural shock trauma (3.00.DamageTypes Q-239 Cold/Cryo or Psychic, striking Health or Vitality as chosen on formation).
 
-Parameters:
-
-  - **Base Difficulty:** 12
-  - **Time:** Swift Action
-  - **Range:** Personal
-  - **Area:** Weapon Item
-  - **Duration:** 1 Round per Stage (or 1 Min/Stage with KP)
-  - **Resistance:** Will (Disbelief for reduced damage)
-
-Effect Description:
-
-Solidifies shadows into a melee weapon. It deals real damage, though part of the trauma is psychosomatic.
-
-**Scaling Function:**
-
-  - **Damage:** 1d6 Cold/Psychic Damage per Stage.
-  - **Reality:** Will Save CR to disbelieve increases by +1 per Stage.
+## Scaling & Tactical Mechanics
+* **Potential Damage:** **1d8 + 1d8 per Base Illusion Stage up to Rank 20 (2d8 Novice, 3d8 Trained, 4d8 Expert, 5d8 Master) + 1d8 per learned Shadow Weapon Invocation Rank** Cold/Cryo or Psychic damage (voluntarily down-powerable per LAW-52).
+* **Disbelief Reality Floor & Save CR:** Willpower Save CR to disbelieve increases by **+1 per Stage**. Even against a target who succeeds on Disbelief (or a mindless construct immune to Psychic shock), the blade retains **20% x Stage** (+5% per Invocation Rank, max 100%) real physical Cold/Cryo damage (minimum 1 point before DR).

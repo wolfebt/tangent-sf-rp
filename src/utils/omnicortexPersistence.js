@@ -293,6 +293,13 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
     RETIRED_SPECIES_IDS.forEach(retId => removeOmnicortexCustomEntry(catKey, retId));
   }
 
+  const deprecatedV5Ids = new Set();
+  for (const item of docsList || []) {
+    if (item && item.status === 'deprecated_v5' && item.id) {
+      deprecatedV5Ids.add(String(item.id).toLowerCase().trim());
+    }
+  }
+
   let items = (docsList || []).filter(i => {
     if (!i || i.status === 'deprecated_v5') return false;
     if (isOmnicortexDeleted(i, currentTombstones)) return false;
@@ -317,6 +324,30 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
     return true;
   });
 
+  const supersededV5Ids = new Set();
+  for (const item of items) {
+    if (item?._compendium?.source === 'official_compendium' && item.v5_id) {
+      supersededV5Ids.add(String(item.v5_id).toLowerCase().trim());
+    }
+  }
+
+  const isSupersededLegacyCacheEntry = (entry) => {
+    const entryId = (entry?.id || '').toString().toLowerCase().trim();
+    const isExplicitHomebrew = Boolean(
+      entry?.isCustom || entry?.is_custom || entry?.homebrew || entryId.startsWith('entry_')
+    );
+    return !isExplicitHomebrew && Boolean(
+      entry?.status === 'deprecated_v5' ||
+      (entryId && (deprecatedV5Ids.has(entryId) || supersededV5Ids.has(entryId)))
+    );
+  };
+
+  const parseTimeMs = (ts) => {
+    if (!ts) return 0;
+    const ms = new Date(ts).getTime();
+    return Number.isFinite(ms) ? ms : 0;
+  };
+
   // Retrieve locally saved custom entries / modifications for this category
   const customEntries = catKey ? (getOmnicortexCustomEntries()[catKey] || {}) : {};
   const customEntryMap = new Map();
@@ -324,6 +355,12 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
     if (entry && !isOmnicortexDeleted(entry, currentTombstones)) {
       const entryId = entry.id ? entry.id.toString().toLowerCase().trim() : '';
       if ((catKey === 'species' || catKey === 'char-species') && RETIRED_SPECIES_IDS.has(entryId)) {
+        return;
+      }
+      if (isSupersededLegacyCacheEntry(entry)) {
+        if (catKey && entryId) {
+          removeOmnicortexCustomEntry(catKey, entryId);
+        }
         return;
       }
       if (entryId) {
@@ -340,19 +377,15 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
     if (!doc || typeof doc !== 'object') return doc;
     let resolvedDoc = doc;
     const docId = (doc.id || '').toString().toLowerCase().trim();
-    if (docId && customEntryMap.has(docId)) {
-      const customDoc = customEntryMap.get(docId);
-      const docTime = doc.updatedAt ? new Date(doc.updatedAt).getTime() : 0;
-      const customTime = customDoc.updatedAt ? new Date(customDoc.updatedAt).getTime() : 0;
+    const docName = (doc.name || '').toString().toLowerCase().trim();
+    const customDoc =
+      (docId && customEntryMap.get(docId)) ||
+      (docName && customEntryMap.get(docName)) ||
+      null;
+    if (customDoc) {
+      const docTime = Math.max(parseTimeMs(doc.updatedAt), parseTimeMs(doc._compendium?.synced_at));
+      const customTime = parseTimeMs(customDoc.updatedAt);
       resolvedDoc = (customTime >= docTime) ? customDoc : doc;
-    } else {
-      const docName = (doc.name || '').toString().toLowerCase().trim();
-      if (docName && customEntryMap.has(docName)) {
-        const customDoc = customEntryMap.get(docName);
-        const docTime = doc.updatedAt ? new Date(doc.updatedAt).getTime() : 0;
-        const customTime = customDoc.updatedAt ? new Date(customDoc.updatedAt).getTime() : 0;
-        resolvedDoc = (customTime >= docTime) ? customDoc : doc;
-      }
     }
     if (catKey === 'traits' && resolvedDoc.trait_type === 'Signature Trait') {
       resolvedDoc = { ...resolvedDoc, trait_type: 'Archetype Trait' };
@@ -375,12 +408,26 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
         const sId = seed.id.toString().toLowerCase().trim();
         seedMap.set(sId, seed);
       }
+      if (seed.v6_id) {
+        const sv6Id = seed.v6_id.toString().toLowerCase().trim();
+        if (sv6Id) seedMap.set(sv6Id, seed);
+      }
       if (seed.name) {
         const sName = seed.name.toString().toLowerCase().trim();
         seedMap.set(sName, seed);
         const shortName = normalizeShortName(sName);
         if (shortName && !seedMap.has(shortName)) {
           seedMap.set(shortName, seed);
+        }
+      }
+      if (seed.v6_name) {
+        const sv6Name = seed.v6_name.toString().toLowerCase().trim();
+        if (sv6Name) {
+          seedMap.set(sv6Name, seed);
+          const shortV6Name = normalizeShortName(sv6Name);
+          if (shortV6Name && !seedMap.has(shortV6Name)) {
+            seedMap.set(shortV6Name, seed);
+          }
         }
       }
       if (seed.title) {
@@ -431,8 +478,10 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
         return doc;
       }
 
+      const docV5Id = (doc.v5_id || '').toString().toLowerCase().trim();
       const shortDocName = normalizeShortName(docName || docTitle);
       const matchingSeed = seedMap.get(docId) ||
+        (docV5Id ? seedMap.get(docV5Id) : null) ||
         (docName ? seedMap.get(docName) : null) ||
         (docTitle ? seedMap.get(docTitle) : null) ||
         (shortDocName ? seedMap.get(shortDocName) : null);
@@ -487,6 +536,8 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
         'typical_archetypes',
         'traits_detail',
         'traits',
+        'faction_traits',
+        'bonus_features',
         'species_traits',
         'movement_modes',
         'movement',
@@ -623,63 +674,186 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
       }
 
       if (catKey === 'skills' && matchingSeed) {
-        enriched.description = matchingSeed.description || enriched.description;
-        enriched.governing_attribute = matchingSeed.governing_attribute || enriched.governing_attribute;
-        enriched.mechanic = matchingSeed.mechanic || enriched.mechanic;
-        enriched.specialties = matchingSeed.specialties || enriched.specialties;
-        enriched.specialty_details = matchingSeed.specialty_details || enriched.specialty_details;
-        enriched.full_text = matchingSeed.full_text || enriched.full_text;
-        enriched.type = matchingSeed.type || enriched.type;
-        enriched.subtype = matchingSeed.subtype || matchingSeed.subcategory || enriched.subtype;
-        enriched.subcategory = matchingSeed.subcategory || enriched.subcategory;
+        enriched.v5_id = enriched.v5_id || matchingSeed.id || enriched.v5_id;
+        enriched.v6_id = enriched.v6_id || matchingSeed.v6_id || enriched.v6_id;
+        enriched.description = enriched.description || matchingSeed.description;
+        enriched.governing_attribute = enriched.governing_attribute || matchingSeed.governing_attribute;
+        enriched.governing_attribute_detail = enriched.governing_attribute_detail || matchingSeed.governing_attribute_detail;
+        enriched.baseAttr = enriched.baseAttr || matchingSeed.baseAttr;
+        if (!Array.isArray(enriched.allowed_attributes) && Array.isArray(matchingSeed.allowed_attributes)) {
+          enriched.allowed_attributes = matchingSeed.allowed_attributes;
+        }
+        if (!Array.isArray(enriched.governing_attribute_options) && Array.isArray(matchingSeed.governing_attribute_options)) {
+          enriched.governing_attribute_options = matchingSeed.governing_attribute_options;
+        }
+        if (!Array.isArray(enriched.alternate_attributes) && Array.isArray(matchingSeed.alternate_attributes)) {
+          enriched.alternate_attributes = matchingSeed.alternate_attributes;
+        }
+        enriched.mechanic = enriched.mechanic || matchingSeed.mechanic;
+        enriched.cr_benchmarks = (enriched.cr_benchmarks && Object.keys(enriched.cr_benchmarks).length > 0)
+          ? enriched.cr_benchmarks
+          : (matchingSeed.cr_benchmarks || enriched.cr_benchmarks);
+        enriched.specialties = (Array.isArray(enriched.specialties) && enriched.specialties.length > 0)
+          ? enriched.specialties
+          : matchingSeed.specialties;
+        enriched.specializations = (Array.isArray(enriched.specializations) && enriched.specializations.length > 0)
+          ? enriched.specializations
+          : (enriched.specialties || matchingSeed.specializations || matchingSeed.specialties);
+        enriched.specialty_details = (Array.isArray(enriched.specialty_details) && enriched.specialty_details.length > 0)
+          ? enriched.specialty_details
+          : matchingSeed.specialty_details;
+        enriched.body = enriched.body || matchingSeed.body || enriched.full_text || matchingSeed.full_text;
+        enriched.full_text = enriched.full_text || matchingSeed.full_text || enriched.body;
+        enriched.type = enriched.type || matchingSeed.type;
+        enriched.group = enriched.group || matchingSeed.group || matchingSeed.type;
+        enriched.subtype = enriched.subtype || matchingSeed.subtype || matchingSeed.subcategory;
+        enriched.subcategory = enriched.subcategory || matchingSeed.subcategory || enriched.subtype;
         enriched.categoryLabel = matchingSeed.categoryLabel || enriched.categoryLabel;
       }
 
       if (catKey === 'features' && matchingSeed) {
-        enriched.description = matchingSeed.description || enriched.description;
-        enriched.mechanic = matchingSeed.mechanic || enriched.mechanic;
-        enriched.mechanics = matchingSeed.mechanics || matchingSeed.mechanic || enriched.mechanics;
-        enriched.rules = matchingSeed.rules !== undefined ? matchingSeed.rules : enriched.rules;
-        enriched.special_rules = matchingSeed.special_rules !== undefined ? matchingSeed.special_rules : enriched.special_rules;
-        enriched.prerequisites = matchingSeed.prerequisites || enriched.prerequisites;
-        enriched.prerequisite_text = matchingSeed.prerequisite_text || matchingSeed.prerequisites || enriched.prerequisite_text;
-        enriched.body = matchingSeed.body || enriched.body;
-        enriched.full_text = matchingSeed.full_text || matchingSeed.body || enriched.full_text;
-        enriched.category = matchingSeed.category || enriched.category;
-        enriched.type = matchingSeed.type || enriched.type;
-        enriched.cp = matchingSeed.cp ?? enriched.cp ?? 3;
-        enriched.bp = matchingSeed.bp ?? enriched.bp ?? 3;
-        enriched.is_ranked = matchingSeed.is_ranked ?? enriched.is_ranked;
-        enriched.is_multiple = matchingSeed.is_multiple ?? enriched.is_multiple;
-        enriched.modifiers = (Array.isArray(matchingSeed.modifiers) && matchingSeed.modifiers.length > 0)
-          ? matchingSeed.modifiers
-          : enriched.modifiers;
-        enriched.modifier_options = matchingSeed.modifier_options || enriched.modifier_options;
-        enriched.notes = matchingSeed.notes !== undefined ? matchingSeed.notes : enriched.notes;
-        enriched.notesList = matchingSeed.notesList || enriched.notesList;
+        enriched.description = enriched.description || matchingSeed.description;
+        enriched.benefit = enriched.benefit || matchingSeed.benefit || enriched.effect || matchingSeed.effect;
+        enriched.effect = enriched.effect || matchingSeed.effect || enriched.benefit || matchingSeed.benefit;
+        enriched.mechanic = enriched.mechanic || enriched.benefit || matchingSeed.mechanic || matchingSeed.benefit;
+        enriched.mechanics = enriched.mechanics || enriched.mechanic || matchingSeed.mechanics || matchingSeed.mechanic;
+        enriched.rules = enriched.rules !== undefined ? enriched.rules : (enriched.special_rules ?? matchingSeed.rules);
+        enriched.special_rules = enriched.special_rules !== undefined ? enriched.special_rules : (enriched.rules ?? matchingSeed.special_rules);
+        enriched.prerequisites = enriched.prerequisites || enriched.prerequisite || matchingSeed.prerequisites;
+        enriched.prerequisite = enriched.prerequisite || enriched.prerequisites || matchingSeed.prerequisite;
+        enriched.prerequisite_text = enriched.prerequisite_text || enriched.prerequisites || matchingSeed.prerequisite_text || matchingSeed.prerequisites;
+        enriched.body = enriched.body || matchingSeed.body || enriched.full_text || matchingSeed.full_text;
+        enriched.full_text = enriched.full_text || enriched.body || matchingSeed.full_text || matchingSeed.body;
+        enriched.category = enriched.category || matchingSeed.category;
+        enriched.type = enriched.type || matchingSeed.type || String(enriched.category || 'general').toLowerCase();
+        enriched.cp = enriched.cp ?? matchingSeed.cp ?? 3;
+        enriched.bp = enriched.bp ?? matchingSeed.bp ?? enriched.cp ?? 3;
+        enriched.recommended_cp = enriched.recommended_cp ?? matchingSeed.recommended_cp ?? (Number(enriched.cp) >= 6 ? 5 : 2);
+        enriched.is_ranked = enriched.is_ranked ?? matchingSeed.is_ranked ?? false;
+        enriched.staged = enriched.staged ?? matchingSeed.staged ?? enriched.is_ranked;
+        enriched.is_multiple = enriched.is_multiple ?? matchingSeed.is_multiple ?? false;
+        enriched.multi = enriched.multi ?? matchingSeed.multi ?? enriched.is_multiple;
+        enriched.repeatable = enriched.repeatable ?? matchingSeed.repeatable ?? Boolean(enriched.is_ranked || enriched.is_multiple);
+        enriched.acquisition_type = enriched.acquisition_type || matchingSeed.acquisition_type || (
+          enriched.is_multiple && enriched.is_ranked ? 'Multi/Staged' : enriched.is_ranked ? 'Staged' : enriched.is_multiple ? 'Multiple' : 'Basic'
+        );
+        enriched.feature_mode = enriched.feature_mode || matchingSeed.feature_mode || enriched.acquisition_type;
+        enriched.modifiers = (Array.isArray(enriched.modifiers) && enriched.modifiers.length > 0)
+          ? enriched.modifiers
+          : (Array.isArray(matchingSeed.modifiers) ? matchingSeed.modifiers : []);
+        enriched.modifier_options = enriched.modifier_options || matchingSeed.modifier_options;
+        enriched.keywords = enriched.keywords || matchingSeed.keywords;
+        enriched.negative_keywords = enriched.negative_keywords || matchingSeed.negative_keywords;
+        enriched.notes = enriched.notes !== undefined ? enriched.notes : matchingSeed.notes;
+        enriched.notesList = (Array.isArray(enriched.notesList) && enriched.notesList.length > 0)
+          ? enriched.notesList
+          : (matchingSeed.notesList || enriched.notesList);
+      }
+
+      if (catKey === 'disadvantages' && matchingSeed) {
+        enriched.disadvantage_type = enriched.disadvantage_type || matchingSeed.disadvantage_type;
+        enriched.domain = enriched.domain || matchingSeed.domain || enriched.classification || matchingSeed.classification;
+        enriched.sub_category = enriched.sub_category || matchingSeed.sub_category;
+        enriched.classification = enriched.classification || enriched.domain || matchingSeed.classification;
+        enriched.type = enriched.type || enriched.domain || matchingSeed.type;
+        enriched.severity = enriched.severity || matchingSeed.severity;
+        enriched.cp_label = enriched.cp_label || matchingSeed.cp_label;
+        enriched.cp_granted_label = enriched.cp_granted_label || enriched.cp_label || matchingSeed.cp_granted_label;
+        enriched.cap_exempt = enriched.cap_exempt !== undefined ? Boolean(enriched.cap_exempt) : Boolean(matchingSeed.cap_exempt);
+        enriched.severity_tiers = (Array.isArray(enriched.severity_tiers) && enriched.severity_tiers.length > 0)
+          ? enriched.severity_tiers
+          : (matchingSeed.severity_tiers || []);
+        enriched.tier_costs = (Array.isArray(enriched.tier_costs) && enriched.tier_costs.length > 0)
+          ? enriched.tier_costs
+          : matchingSeed.tier_costs;
+        enriched.description = enriched.description || matchingSeed.description || matchingSeed.desc;
+        enriched.desc = enriched.desc || enriched.description;
+        enriched.mechanic = enriched.mechanic || enriched.mechanics || matchingSeed.mechanic || matchingSeed.mechanics;
+        enriched.mechanics = enriched.mechanics || enriched.mechanic || matchingSeed.mechanics;
+        enriched.mitigation = enriched.mitigation || matchingSeed.mitigation;
+        enriched.buyoff_rule = enriched.buyoff_rule || matchingSeed.buyoff_rule;
+        enriched.rules = enriched.rules !== undefined ? enriched.rules : (enriched.special_rules ?? matchingSeed.rules);
+        enriched.special_rules = enriched.special_rules !== undefined ? enriched.special_rules : (enriched.rules ?? matchingSeed.special_rules);
+        enriched.cp_refund = enriched.cp_refund ?? enriched.refundCP ?? matchingSeed.cp_refund ?? matchingSeed.refundCP;
+        enriched.refundCP = enriched.refundCP ?? enriched.cp_refund;
+        enriched.cp = enriched.cp ?? matchingSeed.cp;
+        enriched.bp = enriched.bp ?? enriched.cp ?? matchingSeed.bp;
+        enriched.body = enriched.body || matchingSeed.body || enriched.full_text || matchingSeed.full_text;
+        enriched.full_text = enriched.full_text || enriched.body || matchingSeed.full_text || matchingSeed.body;
+        enriched.modifiers = (Array.isArray(enriched.modifiers) && enriched.modifiers.length > 0)
+          ? enriched.modifiers
+          : (Array.isArray(matchingSeed.modifiers) ? matchingSeed.modifiers : []);
+        enriched.keywords = enriched.keywords || matchingSeed.keywords;
+        enriched.negative_keywords = enriched.negative_keywords || matchingSeed.negative_keywords;
+        enriched.notes = enriched.notes !== undefined ? enriched.notes : matchingSeed.notes;
+        enriched.notesList = (Array.isArray(enriched.notesList) && enriched.notesList.length > 0)
+          ? enriched.notesList
+          : (matchingSeed.notesList || enriched.notesList);
+      }
+
+      if (catKey === 'invocations' && matchingSeed) {
+        enriched.discipline = enriched.discipline || matchingSeed.discipline;
+        enriched.focus = enriched.focus || enriched.metafocus || matchingSeed.focus || matchingSeed.metafocus;
+        enriched.metafocus = enriched.metafocus || enriched.focus || matchingSeed.metafocus;
+        enriched.meta_skill = enriched.meta_skill || matchingSeed.meta_skill;
+        enriched.discipline_ids = (Array.isArray(enriched.discipline_ids) && enriched.discipline_ids.length > 0)
+          ? enriched.discipline_ids
+          : (matchingSeed.discipline_ids || []);
+        enriched.requisite_disciplines = (Array.isArray(enriched.requisite_disciplines) && enriched.requisite_disciplines.length > 0)
+          ? enriched.requisite_disciplines
+          : (enriched.discipline_ids || matchingSeed.requisite_disciplines || []);
+        enriched.classification = enriched.classification || matchingSeed.classification;
+        enriched.tags = (Array.isArray(enriched.tags) && enriched.tags.length > 0)
+          ? enriched.tags
+          : (matchingSeed.tags || []);
+        enriched.cr = enriched.cr ?? enriched.manifestation_dc ?? enriched.design_dc ?? matchingSeed.cr ?? 15;
+        enriched.manifestation_dc = enriched.manifestation_dc ?? enriched.cr;
+        enriched.baseDC = enriched.baseDC ?? enriched.cr;
+        enriched.design_dc = enriched.design_dc ?? enriched.cr;
+        enriched.essence_cost = enriched.essence_cost ?? enriched.focus_cost ?? matchingSeed.essence_cost ?? Math.max(0, Math.ceil((Number(enriched.cr) - 10) / 5));
+        enriched.focus_cost = enriched.focus_cost ?? enriched.essence_cost;
+        enriched.casting_time = enriched.casting_time || enriched.cast_time || matchingSeed.casting_time;
+        enriched.cast_time = enriched.cast_time || enriched.casting_time;
+        enriched.range = enriched.range || matchingSeed.range;
+        enriched.range_text = enriched.range_text || matchingSeed.range_text;
+        enriched.area = enriched.area || matchingSeed.area;
+        enriched.area_text = enriched.area_text || matchingSeed.area_text;
+        enriched.duration = enriched.duration || matchingSeed.duration;
+        enriched.saving_throw = enriched.saving_throw || enriched.resistance || matchingSeed.saving_throw;
+        enriched.description = enriched.description || matchingSeed.description || matchingSeed.desc;
+        enriched.desc = enriched.desc || enriched.description;
+        enriched.mechanic = enriched.mechanic || enriched.mechanics || matchingSeed.mechanic || matchingSeed.mechanics;
+        enriched.mechanics = enriched.mechanics || enriched.mechanic || matchingSeed.mechanics;
+        enriched.scaling = enriched.scaling || matchingSeed.scaling;
+        enriched.body = enriched.body || matchingSeed.body || enriched.full_text || matchingSeed.full_text;
+        enriched.full_text = enriched.full_text || enriched.body || matchingSeed.full_text || matchingSeed.body;
+        enriched.keywords = enriched.keywords || matchingSeed.keywords;
+        enriched.negative_keywords = enriched.negative_keywords || matchingSeed.negative_keywords;
       }
 
       if (['trait', 'traits', 'species_traits'].includes(catKey) && matchingSeed) {
-        enriched.description = matchingSeed.description || matchingSeed.desc || enriched.description;
-        enriched.desc = matchingSeed.desc || matchingSeed.description || enriched.desc;
-        enriched.mechanic = matchingSeed.mechanic || matchingSeed.mechanics || enriched.mechanic;
-        enriched.mechanics = matchingSeed.mechanics || matchingSeed.mechanic || enriched.mechanics;
-        enriched.rules = matchingSeed.rules !== undefined ? matchingSeed.rules : enriched.rules;
-        enriched.special_rules = matchingSeed.special_rules !== undefined ? matchingSeed.special_rules : enriched.special_rules;
-        enriched.body = matchingSeed.body || enriched.body;
-        enriched.full_text = matchingSeed.full_text || matchingSeed.body || enriched.full_text;
-        enriched.trait_type = matchingSeed.trait_type || enriched.trait_type;
-        enriched.trait_tier = matchingSeed.trait_tier || enriched.trait_tier;
-        enriched.classification = matchingSeed.classification || enriched.classification;
-        enriched.type = matchingSeed.type || enriched.type;
-        enriched.cp = matchingSeed.cp ?? enriched.cp ?? 1;
-        enriched.bp = matchingSeed.bp ?? enriched.bp ?? 1;
-        enriched.modifiers = (Array.isArray(matchingSeed.modifiers) && matchingSeed.modifiers.length > 0)
-          ? matchingSeed.modifiers
-          : enriched.modifiers;
-        enriched.modifier_options = matchingSeed.modifier_options || enriched.modifier_options;
-        enriched.notes = matchingSeed.notes !== undefined ? matchingSeed.notes : enriched.notes;
-        enriched.notesList = matchingSeed.notesList || enriched.notesList;
+        enriched.description = enriched.description || enriched.desc || matchingSeed.description || matchingSeed.desc;
+        enriched.desc = enriched.desc || enriched.description || matchingSeed.desc || matchingSeed.description;
+        enriched.mechanic = enriched.mechanic || enriched.mechanics || matchingSeed.mechanic || matchingSeed.mechanics;
+        enriched.mechanics = enriched.mechanics || enriched.mechanic || matchingSeed.mechanics || matchingSeed.mechanic;
+        enriched.rules = enriched.rules !== undefined ? enriched.rules : matchingSeed.rules;
+        enriched.special_rules = enriched.special_rules !== undefined ? enriched.special_rules : matchingSeed.special_rules;
+        enriched.body = enriched.body || matchingSeed.body || enriched.full_text || matchingSeed.full_text;
+        enriched.full_text = enriched.full_text || enriched.body || matchingSeed.full_text || matchingSeed.body;
+        enriched.trait_type = enriched.trait_type || matchingSeed.trait_type;
+        enriched.trait_tier = enriched.trait_tier || matchingSeed.trait_tier;
+        enriched.classification = enriched.classification || matchingSeed.classification;
+        enriched.type = enriched.type || matchingSeed.type;
+        enriched.cp = enriched.cp ?? matchingSeed.cp ?? 1;
+        enriched.bp = enriched.bp ?? matchingSeed.bp ?? enriched.cp;
+        enriched.modifiers = (Array.isArray(enriched.modifiers) && enriched.modifiers.length > 0)
+          ? enriched.modifiers
+          : (Array.isArray(matchingSeed.modifiers) ? matchingSeed.modifiers : []);
+        enriched.modifier_options = enriched.modifier_options || matchingSeed.modifier_options;
+        enriched.notes = enriched.notes !== undefined ? enriched.notes : matchingSeed.notes;
+        enriched.notesList = (Array.isArray(enriched.notesList) && enriched.notesList.length > 0)
+          ? enriched.notesList
+          : (matchingSeed.notesList || enriched.notesList);
       }
 
       if (['occupations', 'origins'].includes(catKey) && matchingSeed) {
@@ -689,19 +863,20 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
       }
 
       if ((catKey === 'factions' || catKey === 'char-faction') && Array.isArray(DEFAULT_SYNTHESIS)) {
-        const fidCandidates = new Set([docId]);
-        if (docId === 'faction-auluran-clans') fidCandidates.add('faction-auluran');
-        if (docId === 'faction-dracon-dynasty' || docId === 'faction-draconian-order') {
+        const v5Id = (doc.v5_id || '').toString().toLowerCase().trim();
+        const fidCandidates = new Set([docId, ...(v5Id ? [v5Id] : [])]);
+        if (fidCandidates.has('faction-auluran-clans')) fidCandidates.add('faction-auluran');
+        if (fidCandidates.has('faction-dracon-dynasty') || fidCandidates.has('faction-draconian-order')) {
           fidCandidates.add('faction-dracon-dynasty');
           fidCandidates.add('faction-dynasty');
         }
-        if (docId === 'faction-radiant-impyrium' || docId === 'faction-impyrium') {
+        if (fidCandidates.has('faction-radiant-impyrium') || fidCandidates.has('faction-impyrium')) {
           fidCandidates.add('faction-impyrium');
         }
-        if (docId === 'faction-silvermoon-vanguard') {
+        if (fidCandidates.has('faction-silvermoon-vanguard')) {
           fidCandidates.add('faction-alterian-enclave');
         }
-        if (docId === 'faction-aeld-providence') {
+        if (fidCandidates.has('faction-aeld-providence')) {
           fidCandidates.add('faction-alterian-enclave');
           fidCandidates.add('faction-kovian-tribunal');
           fidCandidates.add('faction-vajar');
@@ -842,6 +1017,12 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
     if (!entry || isOmnicortexDeleted(entry, currentTombstones)) return;
     const entryId = (entry.id || '').toString().toLowerCase().trim();
     if ((catKey === 'species' || catKey === 'char-species') && RETIRED_SPECIES_IDS.has(entryId)) return;
+    if (isSupersededLegacyCacheEntry(entry)) {
+      if (catKey && entryId) {
+        removeOmnicortexCustomEntry(catKey, entryId);
+      }
+      return;
+    }
     if (entryId && !allCurrentIds.has(entryId)) {
       items.push(entry);
       allCurrentIds.add(entryId);

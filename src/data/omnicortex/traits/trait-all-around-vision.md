@@ -7,23 +7,27 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: +4 racial bonus on Perception checks and immune to flanking.
+description: >-
+  Multi-faceted compound eyes or 360-degree ocular arrays grant a +4 species
+  bonus on visual Alertness checks and complete immunity to Flanking.
 modifiers:
   - target: Alertness
     type: skill
     value: 4
     mode: inherent
     description: +4 to Alertness
+ssot_name: All-Around Vision
+classification: Sensory
 ---
 # All-Around Vision
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Compound or multi-directional ocular organs providing a 360-degree field of view.
+Multi-faceted compound eyes or 360-degree ocular arrays grant a +4 species bonus on visual Alertness checks and complete immunity to Flanking.
 
 ## Mechanics & Benefit
-+4 racial bonus on Perception checks and immunity to flanking
+Multi-faceted compound eyes or 360-degree ocular arrays grant a +4 species bonus on visual Alertness checks and complete immunity to Flanking.

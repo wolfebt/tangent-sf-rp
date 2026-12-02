@@ -7,18 +7,22 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: Eat and drink half typical.
+description: >-
+  Efficient arid or void-adapted metabolism requires half the standard daily
+  ration of food and potable water.
 modifiers: []
+ssot_name: Reduced Sustenance
+classification: Physical
 ---
 # Reduced Sustenance
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Highly efficient metabolic conservation requiring minimal food and water intake.
+Efficient arid or void-adapted metabolism requires half the standard daily ration of food and potable water.
 
 ## Mechanics & Benefit
-Requires only half the typical food and drink
+Efficient arid or void-adapted metabolism requires half the standard daily ration of food and potable water.

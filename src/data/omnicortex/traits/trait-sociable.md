@@ -8,19 +8,22 @@ costs:
   cp: 1
   bp: 1
 description: >-
-  Diplomacy check to change attitude fails by 5 or more, try again within 24
-  hours.
+  Winning recovery: whenever a Diplomacy check to improve an NPC's attitude
+  fails by 5 or more, the character may retry the check within 24 hours without
+  social lock-out.
 modifiers: []
+ssot_name: Sociable
+classification: Social
 ---
 # Sociable
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Warm, approachable demeanor that quickly repairs strained social interactions.
+Winning recovery: whenever a Diplomacy check to improve an NPC's attitude fails by 5 or more, the character may retry the check within 24 hours without social lock-out.
 
 ## Mechanics & Benefit
-If a Diplomacy check to change attitude fails by 5 or more, may retry within 24 hours
+Winning recovery: whenever a Diplomacy check to improve an NPC's attitude fails by 5 or more, the character may retry the check within 24 hours without social lock-out.

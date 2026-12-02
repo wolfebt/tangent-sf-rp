@@ -12,6 +12,7 @@ import { DEFAULT_OCCUPATIONS } from '../../../data/occupationsData';
 import { DEFAULT_ORIGINS } from '../../../data/originsData';
 import { DEFAULT_FACTIONS } from '../../../data/factionsData';
 import { resolveMetaSkillForInvocation, isSpecialAbility } from '../../../utils/metaphysicsUtils';
+import { META_KEY_ABILITY_OPTIONS, resolveAttuneKeyAttribute } from '../../../utils/metaKeyAbility';
 import FolioTooltip from '../shared/FolioTooltip';
 import { checkPrerequisite } from '../../../utils/prerequisiteEvaluator';
 import { expandSkillGroupPatterns } from '../shared/IdentityPoolPulldown';
@@ -929,6 +930,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
   }, [characterData?.features, characterData?.awakened]);
 
   const hasAnyAwakened = unlockedDisciplines.size > 0;
+  const attuneKeyInfo = useMemo(() => resolveAttuneKeyAttribute(characterData), [characterData]);
 
   // Helper to determine the parent discipline for a metaphysical skill
   const getDisciplineForSkill = (skill) => {
@@ -975,8 +977,26 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
     const enrichedSkill = getEnrichedSkillData(skill);
     const rank = breakdown?.rank ?? getSkillRank(skill);
     const mod = breakdown?.totalModifier ?? getSkillMod(skill);
-    const baseAttr = characterData?.[`skill-${skill.id}-base`] || characterData?.[`skill-${cleanId}-base`] || skill.baseAttr || '';
+    const isMetaKeySkill = isAttune || isDisciplineSkill;
+    const baseAttr = characterData?.[`skill-${skill.id}-base`]
+      || characterData?.[`skill-${cleanId}-base`]
+      || (isMetaKeySkill ? attuneKeyInfo.attrKey : '')
+      || skill.baseAttr
+      || '';
     const baseAttrLabel = breakdown?.baseAttrLabel || ATTRIBUTE_OPTIONS.find((opt) => opt.value === baseAttr)?.label || '--';
+    const attrOptionsForRow = isMetaKeySkill
+      ? META_KEY_ABILITY_OPTIONS.map((opt) => ({
+          value: opt.value,
+          label: `${opt.short}${attuneKeyInfo?.recommended?.attrKey === opt.value ? ' ★' : ''}`,
+          title: `${opt.label} — ${opt.tradition}`,
+        }))
+      : ATTRIBUTE_OPTIONS;
+    const handleBaseAttrChange = (nextAttr) => {
+      if (isDisciplineLocked || isStatsLocked) return;
+      updateField(`skill-${skill.id}-base`, nextAttr);
+      if (cleanId !== skill.id) updateField(`skill-${cleanId}-base`, nextAttr);
+      if (isAttune) updateField('meta_key_ability', nextAttr);
+    };
     const baseSkillTotal = breakdown?.score ?? getSkillTotal(skill);
     const linkedSpecs = specializationsByBaseSkill[skill.id] || specializationsByBaseSkill[cleanId] || [];
     const pillarRecs = getPillarRecommendations(skill);
@@ -1127,7 +1147,9 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
                 title={
                   isSheetLocked || isDisciplineLocked || isStatsLocked
                     ? baseAttrLabel
-                    : `Governing Attribute: ${baseAttrLabel || 'None'} — Click to change`
+                    : isMetaKeySkill
+                      ? `Key Ability: ${baseAttrLabel || 'WIS'} (Default: WIS; INT / CHA selectable — ${attuneKeyInfo.recommended.reason}) — Click to change`
+                      : `Governing Attribute: ${baseAttrLabel || 'None'} — Click to change`
                 }
                 className={`px-2 py-0.5 rounded text-[10.5px] font-mono font-bold border transition-colors ${
                   isDisciplineLocked || isStatsLocked
@@ -1147,16 +1169,14 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
               disabled={isDisciplineLocked || isStatsLocked}
               onBlur={() => setEditingSkillAttrId(null)}
               onChange={(e) => {
-                if (isDisciplineLocked || isStatsLocked) return;
-                updateField(`skill-${skill.id}-base`, e.target.value);
-                if (cleanId !== skill.id) updateField(`skill-${cleanId}-base`, e.target.value);
+                handleBaseAttrChange(e.target.value);
                 setEditingSkillAttrId(null);
               }}
               className="col-span-3 bg-slate-950 border border-cyan-400 text-slate-200 rounded py-0.5 text-center outline-none text-xs"
             >
               <option value="">--</option>
-              {ATTRIBUTE_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
+              {attrOptionsForRow.map((opt) => (
+                <option key={opt.value} value={opt.value} title={opt.title}>
                   {opt.label}
                 </option>
               ))}
@@ -1357,11 +1377,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
                 <select
                   value={baseAttr}
                   disabled={isDisciplineLocked || isStatsLocked}
-                  onChange={(e) => {
-                    if (isDisciplineLocked || isStatsLocked) return;
-                    updateField(`skill-${skill.id}-base`, e.target.value);
-                    if (cleanId !== skill.id) updateField(`skill-${cleanId}-base`, e.target.value);
-                  }}
+                  onChange={(e) => handleBaseAttrChange(e.target.value)}
                   className={`flex-1 bg-slate-950 border ${
                     isDisciplineLocked || isStatsLocked 
                       ? 'border-slate-800 text-slate-600 cursor-not-allowed opacity-75' 
@@ -1369,8 +1385,8 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
                   } rounded py-0.5 text-center outline-none`}
                 >
                   <option value="">--</option>
-                  {ATTRIBUTE_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
+                  {attrOptionsForRow.map((opt) => (
+                    <option key={opt.value} value={opt.value} title={opt.title}>
                       {opt.label}
                     </option>
                   ))}

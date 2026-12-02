@@ -7,7 +7,9 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: +2 racial bonus on saving throws against mind-affecting effects and poison.
+description: >-
+  Hardened neurochemistry grants a +2 species bonus on saving throws against
+  mind-affecting effects and poison.
 modifiers:
   - target: Saving throws against mind-affecting effects
     type: skill
@@ -19,16 +21,18 @@ modifiers:
     value: 2
     mode: inherent
     description: +2 to Poison
+ssot_name: Resistant
+classification: Defensive
 ---
 # Resistant
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Hardened neural and metabolic defenses against toxins and mental intrusion.
+Hardened neurochemistry grants a +2 species bonus on saving throws against mind-affecting effects and poison.
 
 ## Mechanics & Benefit
-+2 racial bonus on saving throws against mind-affecting effects and poison
+Hardened neurochemistry grants a +2 species bonus on saving throws against mind-affecting effects and poison.

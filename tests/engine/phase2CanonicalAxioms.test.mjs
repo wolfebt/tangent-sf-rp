@@ -98,15 +98,15 @@ describe('Phase 2 Canonical Axioms & 99.Schema.BastionLinterAndValidator Regress
     // Personal Hindrances (blind 5 + debt 3 + wanted_criminal 3 = 11) cap at +10 CP, while Social Stigmas (+2 CP) are exempt -> 162 max CP
     const validDraft = builder.validate({
       name: 'Canonical Operative',
-      speciesId: 'human', // 13 CP species package
+      speciesId: 'human', // 14 CP species package
       attributes: { str: 4, agi: 4, sta: 4, int: 4, wis: 4, cha: 4 }, // 24 * 5 = 120 CP
       hindrances: ['blind', 'debt', 'wanted_criminal'], // 11 raw -> capped at +10 CP
       stigmas: ['stigma_xeno'],                         // +2 CP exempt
       features: [],
       backgroundSkills: { Athletics: 6, Stealth: 6, Firearms: 6 }, // 18 free SP <= 60
       skills: { Athletics: 11, Stealth: 11, Firearms: 11 },        // 15 purchased SP (all <= 11 cap)
-      purchasedVitality: 35, // 7 CP (+35 pts at 1 CP = +5)
-      purchasedHealth: 35    // 7 CP (+35 pts at 1 CP = +5) -> total 13 + 120 + 15 + 7 + 7 = 162 CP
+      purchasedVitality: 30, // 6 CP (+30 pts at 1 CP = +5)
+      purchasedHealth: 35    // 7 CP (+35 pts at 1 CP = +5) -> total 14 + 120 + 15 + 6 + 7 = 162 CP
     });
     assert.equal(validDraft.isValid, true, validDraft.errors.join('; '));
     assert.equal(validDraft.personalHindranceRefund, 10);

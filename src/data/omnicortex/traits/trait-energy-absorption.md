@@ -7,18 +7,24 @@ category: traits
 costs:
   cp: 4
   bp: 4
-description: 'Heals 20% of damage ignored. Ranked. Req: Energy Immunity.'
+description: >-
+  Metaphysical conversion lattice heals the character (Vitality first, then
+  Health; or SP on Synthetics) for 20 percent of all raw energy damage ignored
+  via Energy Immunity (Ranked — +20 percent per rank up to 100 percent cap; Req:
+  Energy Immunity).
 modifiers: []
+ssot_name: Energy Absorption
+classification: Meta
 ---
 # Energy Absorption
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-Metabolic conversion matrix that channels resisted energy directly into cellular repair.
+Metaphysical conversion lattice heals the character (Vitality first, then Health; or SP on Synthetics) for 20 percent of all raw energy damage ignored via Energy Immunity (Ranked — +20 percent per rank up to 100 percent cap; Req: Energy Immunity).
 
 ## Mechanics & Benefit
-Heals 20% of ignored energy damage (Ranked; Requires: Energy Immunity)
+Metaphysical conversion lattice heals the character (Vitality first, then Health; or SP on Synthetics) for 20 percent of all raw energy damage ignored via Energy Immunity (Ranked — +20 percent per rank up to 100 percent cap; Req: Energy Immunity).

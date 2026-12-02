@@ -7,18 +7,24 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: No penalties or Damage from one set environment type. Multiple.
+description: >-
+  Suffers zero environmental penalties or ambient climate damage from one chosen
+  planetary biome or atmosphere band (such as Arctic Tundra, Scorching Desert,
+  Crushing Deep-Sea Pressure, or Thin High-Altitude Air). Multiple (may be taken
+  once per biome).
 modifiers: []
+ssot_name: Adapted
+classification: Physical
 ---
 # Adapted
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Physiological adaptation to a specific harsh planetary or environmental biome.
+Suffers zero environmental penalties or ambient climate damage from one chosen planetary biome or atmosphere band (such as Arctic Tundra, Scorching Desert, Crushing Deep-Sea Pressure, or Thin High-Altitude Air). Multiple (may be taken once per biome).
 
 ## Mechanics & Benefit
-No penalties or damage from one chosen environment type (may be taken multiple times)
+Suffers zero environmental penalties or ambient climate damage from one chosen planetary biome or atmosphere band (such as Arctic Tundra, Scorching Desert, Crushing Deep-Sea Pressure, or Thin High-Altitude Air). Multiple (may be taken once per biome).

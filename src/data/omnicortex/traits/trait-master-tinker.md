@@ -7,7 +7,10 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: +2 bonus on Mechanic and Engineering.
+description: >-
+  Innate mechanical intuition grants a +2 species bonus on Knowledge (Technology
+  — Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks
+  (1.07 SKILLS).
 modifiers:
   - target: Mechanic
     type: skill
@@ -19,16 +22,18 @@ modifiers:
     value: 2
     mode: inherent
     description: +2 to Engineering
+ssot_name: Master Tinker
+classification: Trained
 ---
 # Master Tinker
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Instinctive mechanical intuition for complex mechanisms, locks, and circuitry.
+Innate mechanical intuition grants a +2 species bonus on Knowledge (Technology — Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).
 
 ## Mechanics & Benefit
-+2 bonus on Mechanic and Engineering checks
+Innate mechanical intuition grants a +2 species bonus on Knowledge (Technology — Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).

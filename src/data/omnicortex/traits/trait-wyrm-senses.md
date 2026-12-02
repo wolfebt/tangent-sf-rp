@@ -7,18 +7,24 @@ category: traits
 costs:
   cp: 4
   bp: 4
-description: 'Take Features from any Acute Sense Line. Req: Dragon Apotheosis.'
+description: >-
+  Apex draconic perception unlocks eligibility to purchase Features from any
+  Acute / Advanced Sense progression line (1.08 FEATURES) regardless of normal
+  species restrictions (Multiple; Req: Dragon Apotheosis, Dragon Senses, and
+  Dragon Eyes [Darksight, Ethersight, Thermal Sight]).
 modifiers: []
+ssot_name: Wyrm Senses
+classification: Sensory
 ---
 # Wyrm Senses
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-Supreme draconic sensory omnipotence across all perceptual spectrums.
+Apex draconic perception unlocks eligibility to purchase Features from any Acute / Advanced Sense progression line (1.08 FEATURES) regardless of normal species restrictions (Multiple; Req: Dragon Apotheosis, Dragon Senses, and Dragon Eyes [Darksight, Ethersight, Thermal Sight]).
 
 ## Mechanics & Benefit
-May take Features from any Acute Sense line (Requires: Dragon Apotheosis)
+Apex draconic perception unlocks eligibility to purchase Features from any Acute / Advanced Sense progression line (1.08 FEATURES) regardless of normal species restrictions (Multiple; Req: Dragon Apotheosis, Dragon Senses, and Dragon Eyes [Darksight, Ethersight, Thermal Sight]).

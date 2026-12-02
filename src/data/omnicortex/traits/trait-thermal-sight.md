@@ -7,18 +7,24 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'See Infra-Red/heat patterns, track passage of a warm target without light.'
+description: >-
+  Pit-organ or cyber-bolometer array perceives Infrared (IR) thermal gradients
+  in total darkness and tracks residual heat footprints left by warm-blooded or
+  powered targets over recent minutes (pairs with Advanced Sense [2 CP] per
+  LAW-28).
 modifiers: []
+ssot_name: Thermal Sight
+classification: Sensory
 ---
 # Thermal Sight
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Infrared thermoreceptors that visualize heat signatures and residual warmth in darkness.
+Pit-organ or cyber-bolometer array perceives Infrared (IR) thermal gradients in total darkness and tracks residual heat footprints left by warm-blooded or powered targets over recent minutes (pairs with Advanced Sense [2 CP] per LAW-28).
 
 ## Mechanics & Benefit
-See infrared heat patterns and track warm targets without ambient light
+Pit-organ or cyber-bolometer array perceives Infrared (IR) thermal gradients in total darkness and tracks residual heat footprints left by warm-blooded or powered targets over recent minutes (pairs with Advanced Sense [2 CP] per LAW-28).

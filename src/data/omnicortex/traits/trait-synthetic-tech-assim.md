@@ -7,18 +7,24 @@ category: traits
 costs:
   cp: 4
   bp: 4
-description: 'Able to absorb, power and use technological devices. Req: Synthetic, TL5.'
+description: >-
+  Nano-picotech tendrils physically absorb, power, and directly interface with
+  external technological devices up to 10 + (10 x STA) Tier 1 Personal Sockets
+  (1 Socket = up to 1 kg / 2.2 lbs per 10:1 UDU hierarchy; Req: Synthetic
+  chassis, TL 5).
 modifiers: []
+ssot_name: Synthetic Tech Assimilation
+classification: Physical
 ---
 # Synthetic Tech Assim
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-Nanite and hardline interface arrays that absorb and power external technological devices.
+Nano-picotech tendrils physically absorb, power, and directly interface with external technological devices up to 10 + (10 x STA) Tier 1 Personal Sockets (1 Socket = up to 1 kg / 2.2 lbs per 10:1 UDU hierarchy; Req: Synthetic chassis, TL 5).
 
 ## Mechanics & Benefit
-Absorb, power, and directly operate technological devices internally (Requires: Synthetic, TL5)
+Nano-picotech tendrils physically absorb, power, and directly interface with external technological devices up to 10 + (10 x STA) Tier 1 Personal Sockets (1 Socket = up to 1 kg / 2.2 lbs per 10:1 UDU hierarchy; Req: Synthetic chassis, TL 5).

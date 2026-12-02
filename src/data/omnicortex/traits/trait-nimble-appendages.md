@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 4
   bp: 4
-description: 'Usable as ‘main-hand’ with no penalties. Req: Additional Limbs/Tail.'
+description: >-
+  Secondary arms, tentacles, or prehensile tail operate with full primary
+  main-hand coordination and zero off-hand attack or manipulation penalties
+  (Req: Additional Limbs or Prehensile Tail).
 modifiers: []
+ssot_name: Nimble Appendages
+classification: Physical
 ---
 # Nimble Appendages
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-Full ambidextrous neural coordination across all secondary limbs and tails.
+Secondary arms, tentacles, or prehensile tail operate with full primary main-hand coordination and zero off-hand attack or manipulation penalties (Req: Additional Limbs or Prehensile Tail).
 
 ## Mechanics & Benefit
-Additional limbs/tail are usable as main hands with zero off-hand penalties (Requires: Additional Limbs/Tail)
+Secondary arms, tentacles, or prehensile tail operate with full primary main-hand coordination and zero off-hand attack or manipulation penalties (Req: Additional Limbs or Prehensile Tail).

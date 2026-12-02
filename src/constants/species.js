@@ -99,6 +99,18 @@ export const SPECIES_TYPES = {
     fortification: 'Not subject to critical hits or flanking. [3]',
     physiology: 'Semi-solid amorphous form'
   },
+  'Humanoid-Cohesion Ooze': {
+    id: 'humanoid-ooze',
+    name: 'Humanoid-Cohesion Ooze',
+    bp: 4,
+    cp: 4,
+    description: 'Cohesive humanoid-scale protoplasmic ooze chassis (Plasm) combining amorphous fluidity with communicative cellular cohesion (4 CP).',
+    senses: 'Blindsight 30ft',
+    traits: 'Amorphous Cohesion: Squeezes through narrow apertures while maintaining cohesive humanoid posture.',
+    immunities: 'Physical conditions',
+    fortification: 'Reduced vulnerability to localized anatomical trauma.',
+    physiology: 'Translucent protoplasmic humanoid-cohesion cellular matrix.'
+  },
   Verdant: {
     id: 'Verdant',
     name: 'Verdant (Plant)',
@@ -153,6 +165,18 @@ export const SPECIES_TYPES = {
     immunities: 'All mind-affecting effects [3]; bleed damage, death effects, disease, paralysis, poison, sleep effects, and stunning [3]; nonlethal damage, ability drain, or energy drain; damage to physical ability scores (Sta, Agi, Str); exhaustion and fatigue effects [3]',
     fortification: 'Not subject to critical hits or flanking. [3]',
     physiology: 'Entities do not eat, sleep, or breathe. [3]'
+  },
+  'Synthetic Ooze': {
+    id: 'Synthetic Ooze',
+    name: 'Synthetic Ooze',
+    bp: 4,
+    cp: 4,
+    description: 'Morphic nanomachine hyper-colony ooze chassis (4 CP) combining micro-swarm amorphous cohesion with synthetic construct immunities.',
+    senses: 'Blindsight 30ft / Optical Colony Sensors',
+    traits: 'Amorphous swarm cohesion and distributed micro-drone colony chassis.',
+    immunities: 'Physical conditions, biological toxins, sleep, and disease.',
+    fortification: 'Not subject to critical hits or flanking.',
+    physiology: 'Aggregate nanomachine colony; must be repaired via Engineer Rank 6+ or self-replication.'
   }
 };
 

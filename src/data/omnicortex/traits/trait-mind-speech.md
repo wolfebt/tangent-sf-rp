@@ -7,18 +7,24 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: Telepathic Communication to one subject within 500 ft. Ranked.
+description: >-
+  Silent two-way telepathic communication with one sapient subject at a time
+  within 500 ft / 150 m (Ranked — additional ranks and WIS modifier expand
+  simultaneous recipients and range; subject to Alien Mind Factor CR modifiers
+  across species per LAW-26).
 modifiers: []
+ssot_name: Mind Speech
+classification: Meta
 ---
 # Mind Speech
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Directed psionic projection allowing silent mind-to-mind dialogue.
+Silent two-way telepathic communication with one sapient subject at a time within 500 ft / 150 m (Ranked — additional ranks and WIS modifier expand simultaneous recipients and range; subject to Alien Mind Factor CR modifiers across species per LAW-26).
 
 ## Mechanics & Benefit
-Telepathic communication with one subject within 500 ft (Ranked)
+Silent two-way telepathic communication with one sapient subject at a time within 500 ft / 150 m (Ranked — additional ranks and WIS modifier expand simultaneous recipients and range; subject to Alien Mind Factor CR modifiers across species per LAW-26).

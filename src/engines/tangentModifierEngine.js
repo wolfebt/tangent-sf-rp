@@ -17,6 +17,7 @@ import { DEFAULT_AUGMENTATIONS } from '../data/augmentationsData.js';
 import { ALL_CANONICAL_SKILLS } from '../data/skillsData.js';
 import { DEFAULT_SPECIES } from '../data/speciesData.js';
 import { DEFAULT_ARCHETYPES } from '../data/archetypesData.js';
+import { resolveAttuneKeyAttribute } from '../utils/metaKeyAbility.js';
 
 // Mapping of common check / save names to canonical keys
 export const SAVE_TARGETS = {
@@ -1258,12 +1259,22 @@ export function getSkillCheckBreakdown(skill, characterData = {}, dbData = {}, e
   const cleanId = sId.replace(/^[a-z]+-/, '');
   const sName = typeof skill === 'object' ? (skill.name || cleanId.replace(/-/g, ' ')) : cleanId.replace(/-/g, ' ');
   const canonSkill = ALL_CANONICAL_SKILLS.find(s => s.id === sId || s.id.replace(/^[a-z]+-/, '') === cleanId || s.name.toLowerCase() === sName.toLowerCase());
+  const skillGroup = canonSkill?.group || (typeof skill === 'object' ? skill.group : '') || '';
+  const isMetaSkill = sId === 'meta-attune' || cleanId === 'attune' || skillGroup === 'meta' || sId.startsWith('meta-');
+  const resolvedBaseAttr =
+    characterData[`skill-${sId}-base`] ||
+    characterData[`skill-${cleanId}-base`] ||
+    (isMetaSkill ? resolveAttuneKeyAttribute(characterData, dbData?.species).attrKey : '') ||
+    canonSkill?.baseAttr ||
+    (typeof skill === 'object' ? skill.baseAttr : '') ||
+    'attr-agility';
+
   const skillObj = {
     id: sId,
     name: canonSkill?.name || sName,
-    group: canonSkill?.group || (typeof skill === 'object' ? skill.group : '') || '',
+    group: skillGroup,
     subcategory: canonSkill?.subcategory || (typeof skill === 'object' ? skill.subcategory : '') || '',
-    baseAttr: characterData[`skill-${sId}-base`] || characterData[`skill-${cleanId}-base`] || canonSkill?.baseAttr || (typeof skill === 'object' ? skill.baseAttr : '') || 'attr-agility'
+    baseAttr: resolvedBaseAttr
   };
 
   // 1. Skill Rank (max 20)

@@ -8,24 +8,27 @@ costs:
   cp: 2
   bp: 2
 description: >-
-  Fully Prehensile tentacles/off-hands/limbs, make certain checks with
-  Advantage.
+  Multi-jointed tentacles or hyper-flexible secondary limbs grant Advantage on
+  fine manipulation, disarm resistance, and grapple control checks involving
+  those appendages.
 modifiers:
   - target: Certain
     type: check_advantage
     value: 1
     mode: inherent
     description: Advantage on Certain Checks
+ssot_name: Prehensile Limbs
+classification: Physical
 ---
 # Prehensile Limbs
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Flexible tentacles or secondary manipulators capable of independent fine motor control.
+Multi-jointed tentacles or hyper-flexible secondary limbs grant Advantage on fine manipulation, disarm resistance, and grapple control checks involving those appendages.
 
 ## Mechanics & Benefit
-Fully prehensile off-hands/tentacles; grants Advantage on applicable manipulation and grapple checks
+Multi-jointed tentacles or hyper-flexible secondary limbs grant Advantage on fine manipulation, disarm resistance, and grapple control checks involving those appendages.

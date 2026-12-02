@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Animals treat character as a Predator & Dangerous, Wary.'
+description: >-
+  Apex predator resonance causes wild animals to instinctively recognize the
+  character as Predatory, Dangerous, and Wary (granting situational leverage to
+  Intimidate beasts while penalizing calm Vocation [Handler] approaches).
 modifiers: []
+ssot_name: Fiend Affinity
+classification: Meta
 ---
 # Fiend Affinity
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Apex predatory aura that causes natural beasts to recoil in wariness.
+Apex predator resonance causes wild animals to instinctively recognize the character as Predatory, Dangerous, and Wary (granting situational leverage to Intimidate beasts while penalizing calm Vocation [Handler] approaches).
 
 ## Mechanics & Benefit
-Animals treat the character as a dangerous predator and remain wary
+Apex predator resonance causes wild animals to instinctively recognize the character as Predatory, Dangerous, and Wary (granting situational leverage to Intimidate beasts while penalizing calm Vocation [Handler] approaches).

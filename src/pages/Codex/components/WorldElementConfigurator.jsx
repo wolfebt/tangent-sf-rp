@@ -200,7 +200,7 @@ export const WorldElementConfigurator = ({
                   <textarea
                     rows={3}
                     disabled={!isEditMode}
-                    value={formData.coreDogmaTenets || ''}
+                    value={formData.coreDogmaTenets || formData.core_tenet || ''}
                     onChange={(e) => onChange('coreDogmaTenets', e.target.value)}
                     placeholder="Foundational truths, ethical imperatives, and taboos..."
                     className="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-slate-200"
@@ -211,7 +211,7 @@ export const WorldElementConfigurator = ({
                   <textarea
                     rows={3}
                     disabled={!isEditMode}
-                    value={formData.practices || ''}
+                    value={formData.practices || formData.ritualsPractices || ''}
                     onChange={(e) => onChange('practices', e.target.value)}
                     placeholder="Harmonic meditation, neural communion, pilgrimage rites..."
                     className="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-slate-200"

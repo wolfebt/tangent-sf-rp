@@ -51,17 +51,29 @@ function syncOccupations() {
       : (Array.isArray(data.negative_keywords) ? data.negative_keywords.join(', ') : (existing.negative_keywords || ''));
 
     const resolvedName = data.name || existing.name || id;
+    const baseWsNum =
+      data.base_ws !== undefined && data.base_ws !== ''
+        ? Number(data.base_ws)
+        : (existing.base_ws !== undefined ? Number(existing.base_ws) : (OCCUPATION_WEALTH_BASE[resolvedName] || 2));
+
     const occObj = {
       ...existing,
       ...data,
       id,
+      v6_id: data.v6_id || existing.v6_id || `occupation_${id.replace(/^occupation-/, '').replace(/-/g, '_')}`,
+      queue_id: data.queue_id || existing.queue_id,
       name: resolvedName,
       category: 'occupations',
-      base_ws: data.base_ws !== undefined
-        ? data.base_ws
-        : (existing.base_ws !== undefined ? existing.base_ws : (OCCUPATION_WEALTH_BASE[resolvedName] || 2)),
+      base_ws: baseWsNum,
+      starting_wealth: data.starting_wealth !== undefined ? Number(data.starting_wealth) : baseWsNum,
+      wealth_modifier: data.wealth_modifier || existing.wealth_modifier || `Base WS ${baseWsNum}`,
       economic_context: data.economic_context || existing.economic_context || '',
-      skill_points: data.skill_points !== undefined ? data.skill_points : (existing.skill_points !== undefined ? existing.skill_points : 20),
+      overview: data.overview || existing.overview || '',
+      recommended_feature_category: data.recommended_feature_category || existing.recommended_feature_category || '',
+      skill_points: data.skill_points !== undefined ? Number(data.skill_points) : (existing.skill_points ?? 20),
+      free_skill_ranks: data.free_skill_ranks !== undefined ? Number(data.free_skill_ranks) : (existing.free_skill_ranks ?? 20),
+      free_background_traits: data.free_background_traits !== undefined ? Number(data.free_background_traits) : (existing.free_background_traits ?? 2),
+      recommended_feature_discount_cp: data.recommended_feature_discount_cp !== undefined ? Number(data.recommended_feature_discount_cp) : (existing.recommended_feature_discount_cp ?? 1),
       professional_skills: Array.isArray(data.professional_skills) ? data.professional_skills : (existing.professional_skills || []),
       archetypes: Array.isArray(data.archetypes) ? data.archetypes : (existing.archetypes || []),
       traits: Array.isArray(data.traits) ? data.traits : (existing.traits || []),

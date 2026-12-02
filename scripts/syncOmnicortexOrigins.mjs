@@ -45,16 +45,28 @@ function syncOrigins() {
       ? data.negative_keywords.trim()
       : (Array.isArray(data.negative_keywords) ? data.negative_keywords.join(', ') : (existing.negative_keywords || ''));
 
+    const wsMod =
+      data.ws_modifier !== undefined && data.ws_modifier !== ''
+        ? Number(data.ws_modifier)
+        : (existing.ws_modifier ?? 0);
+
     const originObj = {
       ...existing,
       ...data,
       id,
+      v6_id: data.v6_id || existing.v6_id || `origin_${id.replace(/^origin-/, '').replace(/-/g, '_')}`,
+      queue_id: data.queue_id || existing.queue_id,
       name: data.name || existing.name || id,
       category: 'origins',
       habitat: data.habitat || existing.habitat || 'Planetary Biome',
-      ws_modifier: data.ws_modifier !== undefined ? data.ws_modifier : (existing.ws_modifier ?? 0),
+      ws_modifier: wsMod,
+      wealth_modifier: data.wealth_modifier || existing.wealth_modifier || `+${wsMod} WS`,
       economic_context: data.economic_context || existing.economic_context || '',
-      skill_points: data.skill_points !== undefined ? data.skill_points : (existing.skill_points ?? 20),
+      overview: data.overview || existing.overview || '',
+      skill_points: data.skill_points !== undefined ? Number(data.skill_points) : (existing.skill_points ?? 20),
+      free_skill_ranks: data.free_skill_ranks !== undefined ? Number(data.free_skill_ranks) : (existing.free_skill_ranks ?? 20),
+      free_background_traits: data.free_background_traits !== undefined ? Number(data.free_background_traits) : (existing.free_background_traits ?? 2),
+      recommended_feature_discount_cp: data.recommended_feature_discount_cp !== undefined ? Number(data.recommended_feature_discount_cp) : (existing.recommended_feature_discount_cp ?? 1),
       society_skills: Array.isArray(data.society_skills) ? data.society_skills : (existing.society_skills || []),
       archetypes: Array.isArray(data.archetypes) ? data.archetypes : (existing.archetypes || []),
       traits: Array.isArray(data.traits) ? data.traits : (existing.traits || []),

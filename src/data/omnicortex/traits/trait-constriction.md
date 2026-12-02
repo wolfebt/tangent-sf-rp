@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Grants Improved and Greater Grapple, Crushing damage is 2x Unarmed.'
+description: >-
+  Serpentine or tentacular coils grant the benefits of Improved / Greater
+  Grapple; each successful grapple maintenance check inflicts crushing Blunt
+  damage equal to 2x Unarmed damage.
 modifiers: []
+ssot_name: Constriction
+classification: Physical
 ---
 # Constriction
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Powerful coiling musculature capable of crushing grappled prey.
+Serpentine or tentacular coils grant the benefits of Improved / Greater Grapple; each successful grapple maintenance check inflicts crushing Blunt damage equal to 2x Unarmed damage.
 
 ## Mechanics & Benefit
-Grants Improved and Greater Grapple; crushing damage equals 2x Unarmed damage
+Serpentine or tentacular coils grant the benefits of Improved / Greater Grapple; each successful grapple maintenance check inflicts crushing Blunt damage equal to 2x Unarmed damage.

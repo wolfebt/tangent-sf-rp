@@ -38,6 +38,7 @@ import { showToast } from '../../../context/ToastContext';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 import { DEFAULT_INVOCATIONS } from '../../../data/invocationsData';
 import { resolveMetaSkillForInvocation, isSpecialAbility, resolvePowerFoundation } from '../../../utils/metaphysicsUtils';
+import { META_KEY_ABILITY_OPTIONS, resolveAttuneKeyAttribute } from '../../../utils/metaKeyAbility';
 import { SPECIAL_ABILITY_FOUNDATION_ATTRIBUTES } from '../../../engines/tangentConstants';
 import FolioTooltip from '../shared/FolioTooltip';
 import { checkPrerequisite } from '../../../utils/prerequisiteEvaluator';
@@ -285,8 +286,17 @@ export const MetaphysicsModal = ({ isOpen, onClose }) => {
   const [omnicortexTypeFilter, setOmnicortexTypeFilter] = useState('invocations'); // 'invocations' | 'special_abilities' | 'all'
   const [omnicortexDisciplineFilter, setOmnicortexDisciplineFilter] = useState('all');
 
-  // Tradition / Governing Attribute
-  const [governingAttr, setGoverningAttr] = useState('attr-intellect');
+  // Tradition / Governing Attribute (persisted to characterData with species-guided default)
+  const attuneKeyInfo = useMemo(
+    () => resolveAttuneKeyAttribute(characterData),
+    [characterData]
+  );
+  const governingAttr = attuneKeyInfo.attrKey || 'attr-wisdom';
+  const handleSelectGoverningAttr = (nextAttr) => {
+    updateField('meta_key_ability', nextAttr);
+    updateField('skill-meta-attune-base', nextAttr);
+    updateField('skill-attune-base', nextAttr);
+  };
   const [latestRoll, setLatestRoll] = useState(null);
 
   // Custom Build & Edit Form State
@@ -971,30 +981,38 @@ export const MetaphysicsModal = ({ isOpen, onClose }) => {
 
         {/* Tradition / Governing Mental Attribute Configurator */}
         <div className="bg-slate-950/80 border border-purple-900/50 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold text-purple-300 uppercase tracking-wider flex items-center gap-1.5">
-              <span>🧠</span> Tradition Governing Attribute:
+              <span>🧠</span> Attune / Key Ability:
             </span>
-            <div className="flex items-center gap-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
-              {[
-                { id: 'attr-intellect', label: 'Intellect (Arcane)', total: getAttrTotal('attr-intellect') },
-                { id: 'attr-wisdom', label: 'Wisdom (Faith/Psionics)', total: getAttrTotal('attr-wisdom') },
-                { id: 'attr-charisma', label: 'Charisma (Inherent)', total: getAttrTotal('attr-charisma') }
-              ].map(attr => (
-                <button
-                  key={attr.id}
-                  type="button"
-                  onClick={() => setGoverningAttr(attr.id)}
-                  className={`px-2 py-0.5 rounded text-xs font-mono font-bold transition-all cursor-pointer ${
-                    governingAttr === attr.id
-                      ? 'bg-purple-950 text-purple-200 border border-purple-500/60 shadow-sm'
-                      : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  {attr.label} <span className="text-amber-300">+{attr.total}</span>
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
+              {META_KEY_ABILITY_OPTIONS.map((opt) => {
+                const isRecommended = attuneKeyInfo?.recommended?.attrKey === opt.value;
+                const total = getAttrTotal(opt.value);
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    title={`${opt.tradition}${isRecommended ? ` • ★ ${attuneKeyInfo.recommended.reason}` : ''}`}
+                    onClick={() => handleSelectGoverningAttr(opt.value)}
+                    className={`px-2 py-0.5 rounded text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1 ${
+                      governingAttr === opt.value
+                        ? 'bg-purple-950 text-purple-200 border border-purple-500/60 shadow-sm'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <span>{opt.label.replace(/\s*\([^)]*\)/, '')}</span>
+                    <span className="text-amber-300">+{total}</span>
+                    {isRecommended && <span className="text-cyan-400 text-[10px]" title={attuneKeyInfo.recommended.reason}>★</span>}
+                  </button>
+                );
+              })}
             </div>
+            {attuneKeyInfo?.recommended?.reason && (
+              <span className="text-[10px] font-sans text-cyan-300/80">
+                ★ {attuneKeyInfo.recommended.reason}
+              </span>
+            )}
           </div>
 
           <div className="flex items-center gap-2 text-xs font-mono">

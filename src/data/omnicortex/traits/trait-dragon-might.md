@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Lift Objects and Grapple as if 1 size category larger. Req: Dragonkin, Str 4.'
+description: >-
+  Dense draconic sinew lifts, carries, drags, and Grapples as 1 Size Category
+  larger (doubling carrying weight and adding +4 Knockback / Maneuver Stability;
+  Req: Dragonkin, STR 4+).
 modifiers: []
+ssot_name: Dragon Might
+classification: Physical
 ---
 # Dragon Might
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Immense draconic sinew and leverage surpassing normal size limitations.
+Dense draconic sinew lifts, carries, drags, and Grapples as 1 Size Category larger (doubling carrying weight and adding +4 Knockback / Maneuver Stability; Req: Dragonkin, STR 4+).
 
 ## Mechanics & Benefit
-Lift objects and grapple as if 1 size category larger (Requires: Dragonkin, Str 4)
+Dense draconic sinew lifts, carries, drags, and Grapples as 1 Size Category larger (doubling carrying weight and adding +4 Knockback / Maneuver Stability; Req: Dragonkin, STR 4+).

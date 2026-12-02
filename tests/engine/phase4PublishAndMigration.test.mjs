@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   buildCompendiumSeedV6,
+  loadStagedPlaneBDatasets,
   syncPlaneBToFirestore,
   publishSeedAndFirestore,
   isProtectedHomebrewDoc,
@@ -265,8 +266,12 @@ test('Phase 4 — Plane B Idempotent 500-Doc Batch Sync, Homebrew Protection & D
     nowIso: '2026-11-30T18:00:00.000Z',
   });
 
+  const stagedDatasets = await loadStagedPlaneBDatasets(STAGING_DIR);
+  const expectedTotal = Object.values(stagedDatasets).reduce((sum, arr) => sum + arr.length, 0);
+  assert.ok(expectedTotal >= 1408, `Expected >= 1408 staged entities, got ${expectedTotal}`);
+
   assert.equal(receipt1.ssot_version, '6.309');
-  assert.equal(receipt1.entityCount, 827);
+  assert.equal(receipt1.entityCount, expectedTotal);
   assert.equal(receipt1.protectedHomebrewSkipped, 2);
   assert.equal(receipt1.softArchivedCount, 1);
   assert.ok(receipt1.batchesCommitted >= 2, `Expected >=2 500-doc batches, got ${receipt1.batchesCommitted}`);

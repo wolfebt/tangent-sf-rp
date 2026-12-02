@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'A Claw, Fang, Horn or other attack form.'
+description: >-
+  Permanent claws, fangs, gore horns, mandibles, or tail blades dealing 1d6
+  Lethal natural damage (1d8 primary bite/gore on dedicated predators), scaled
+  by Size Category and compatible with Martial Arts (2 CP per LAW-30).
 modifiers: []
+ssot_name: Natural Weapons
+classification: Combat
 ---
 # Natural Weapons
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Anatomical combat weapons such as retractable claws, fangs, horns, or talons.
+Permanent claws, fangs, gore horns, mandibles, or tail blades dealing 1d6 Lethal natural damage (1d8 primary bite/gore on dedicated predators), scaled by Size Category and compatible with Martial Arts (2 CP per LAW-30).
 
 ## Mechanics & Benefit
-Grants a natural Claw, Fang, Horn, or similar melee attack form (1d6 base damage)
+Permanent claws, fangs, gore horns, mandibles, or tail blades dealing 1d6 Lethal natural damage (1d8 primary bite/gore on dedicated predators), scaled by Size Category and compatible with Martial Arts (2 CP per LAW-30).

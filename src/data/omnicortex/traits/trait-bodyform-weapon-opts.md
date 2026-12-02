@@ -7,23 +7,27 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Upgraded Bodyform Weapons, +1 option slot. Ranked.'
+description: >-
+  Upgraded Bodyform Weapons biomatrix granting +1 modular natural weapon trait
+  or upgrade option slot (Ranked; Req: Bodyform Weapons).
 modifiers:
   - target: Option slot
     type: skill
     value: 1
     mode: inherent
     description: +1 to Option slot
+ssot_name: Bodyform Weapon Opts
+classification: Physical
 ---
 # Bodyform Weapon Opts
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Specialized morphic evolutions that enhance natural weaponry.
+Upgraded Bodyform Weapons biomatrix granting +1 modular natural weapon trait or upgrade option slot (Ranked; Req: Bodyform Weapons).
 
 ## Mechanics & Benefit
-Upgrades Bodyform Weapons with +1 option slot (Ranked)
+Upgraded Bodyform Weapons biomatrix granting +1 modular natural weapon trait or upgrade option slot (Ranked; Req: Bodyform Weapons).

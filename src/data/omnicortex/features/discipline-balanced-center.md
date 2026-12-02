@@ -1,18 +1,43 @@
 ---
 id: discipline-balanced-center
+v6_id: feat_balanced_center
 name: Balanced Center
 category: features
 feature_category: Discipline
+cp: 3
+bp: 3
 cost_bp: 3
+cost_cp: 3
+recommended_cp: 2
 is_ranked: false
+staged: false
 is_multiple: false
-prerequisites: 'Centering Expert, Discipline Expertise (in all currently used Disciplines)'
+multi: false
+repeatable: false
+acquisition_type: Basic
+feature_mode: Basic
+prerequisites: >-
+  Centering Expert, and Discipline Expertise in all awakened Discipline Focus
+  Skills in which the character holds Rank 1 or higher.
 description: >-
-  The character has achieved a perfect equilibrium between the channeling of
-  power (Attune) and the shaping of it (Discipline).
+  The character achieves seamless equilibrium between opening the conduit
+  (Attune) and shaping reality (Discipline Focus).
+benefit: >-
+  You may Take 10 on Discipline Focus Skill Checks even when threatened,
+  distracted, or in combat (Result = 10 + Focus Rank + Key Ability Modifier +
+  4).
+effect: >-
+  May Take 10 on Discipline Focus Checks even in combat when all trained (Rank
+  1+) Focus Skills hold Discipline Expertise
 costs:
   cp: 3
   bp: 3
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 0
+  focus: 0
+  ap: 0
 modifiers:
   - target: Discipline
     type: take_10
@@ -25,23 +50,28 @@ keywords: >-
   balanced center, discipline, special-feature, focused-training, mastery,
   balanced
 negative_keywords: 'incompetent, untrained, vulnerable'
-cost_cp: 3
 mechanic: >-
-  You may **Take 10** on **Discipline Skill Checks** even when threatened,
-  distracted, or in combat.  
-
-  * **Purpose:** Guarantees consistent Damage or Effect results. You no longer
-  roll for power; you simply apply a reliable standard of devastation.
+  You may **Take 10 on Discipline Focus Skill Checks** even when threatened,
+  distracted, or in combat (Result = 10 + Focus Rank + Key Ability Modifier +
+  4).
+rules: >-
+  **Purpose:** Guarantees reliable Severity, damage, range, and potency under
+  fire without variance failure (subject to the same Rank 1+ holistic
+  equilibrium rule as *Focused Center*).
+source_doc: operator/features/1.08.DisciplineFeatures
+schema_version: v6.309
 ---
 # Balanced Center
 
 **Category**: Discipline Features  
 **Cost**: 3 CP (2 CP if Suggested Feature, minimum 1 CP)  
-**Prerequisite**: Centering Expert, Discipline Expertise (in all currently used Disciplines)
+**Prerequisite**: Centering Expert, and Discipline Expertise in all awakened Discipline Focus Skills in which the character holds Rank 1 or higher.
 
 ## Description
-The character has achieved a perfect equilibrium between the channeling of power (Attune) and the shaping of it (Discipline).
+The character achieves seamless equilibrium between opening the conduit (Attune) and shaping reality (Discipline Focus).
 
 ## Mechanics & Benefit
-You may **Take 10** on **Discipline Skill Checks** even when threatened, distracted, or in combat.  
-* **Purpose:** Guarantees consistent Damage or Effect results. You no longer roll for power; you simply apply a reliable standard of devastation.
+You may **Take 10 on Discipline Focus Skill Checks** even when threatened, distracted, or in combat (Result = 10 + Focus Rank + Key Ability Modifier + 4).
+
+## Special Rules
+**Purpose:** Guarantees reliable Severity, damage, range, and potency under fire without variance failure (subject to the same Rank 1+ holistic equilibrium rule as *Focused Center*).

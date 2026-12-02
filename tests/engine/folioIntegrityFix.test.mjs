@@ -57,10 +57,11 @@ test('Economy Engine: Feature CP discounts recommended features by 1 CP (min 1 C
   const charWithFeatures = {
     'starting-cp': 150,
     'char-species': 'Celestine', // bonus features include "Acute Senses", "Agile Maneuvers", "Combat Expertise"
-    'char-occu': 'Adept',        // occupation recommendations include "Discipline Features" and "Acute Sense"
+    'char-origin': 'Aquatic',    // origin recommended features include "Acute Sense"
+    'char-occu': 'Adept',        // occupation recommendations include "Discipline Features" and "Centering"
     features: [
-      { name: 'Acute Senses', category: 'General' }, // recommended by species & occupation -> stacked down to 1 CP
-      { name: 'Centering', category: 'Discipline' }, // recommended by Adept "Discipline Features" category -> 2 CP
+      { name: 'Acute Senses', category: 'General' }, // recommended by species & origin -> stacked down to 1 CP
+      { name: 'Centering', category: 'Discipline' }, // recommended by Adept -> 2 CP
       { name: 'Unrelated Feat', category: 'Social' }  // standard -> 3 CP
     ]
   };

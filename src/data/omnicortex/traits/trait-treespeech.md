@@ -7,18 +7,22 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: Ability to converse with plants.
+description: >-
+  Biochemical and Resonance empathy enables direct two-way conceptual
+  communication with living flora and arboreal networks.
 modifiers: []
+ssot_name: Treespeech
+classification: Meta
 ---
 # Treespeech
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Bio-empathic resonance with botanical lifeforms and root networks.
+Biochemical and Resonance empathy enables direct two-way conceptual communication with living flora and arboreal networks.
 
 ## Mechanics & Benefit
-Ability to commune and converse with plants and flora
+Biochemical and Resonance empathy enables direct two-way conceptual communication with living flora and arboreal networks.

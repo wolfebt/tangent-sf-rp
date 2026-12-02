@@ -1,25 +1,57 @@
 ---
 id: combat-improved-disarm
+v6_id: feat_improved_disarm
 name: Improved Disarm
 category: features
 feature_category: Combat
+cp: 3
+bp: 3
 cost_bp: 3
+cost_cp: 3
+recommended_cp: 2
 is_ranked: false
+staged: false
 is_multiple: false
+multi: false
+repeatable: false
+acquisition_type: Basic
+feature_mode: Basic
 prerequisites: Combat Expertise
-description: The character knows how to twist a weapon out of an opponent's grip safely.
+description: >-
+  The character knows how to bind and twist a weapon cleanly out of an
+  opponent's grip without exposing an opening.
+benefit: >-
+  You gain a +2 bonus on all Disarm attempts (2d10 + Melee or Unarmed Rank + STR
+  [or AGI w/ Agile finesse weapon] + 2 vs. target Defense; Defender Wins Ties
+  per LAW-06). Attempting to Disarm an opponent does not provoke a Reactive
+  Strike.
+effect: +2 bonus on Disarm attempts; does not provoke a Reactive Strike
 costs:
   cp: 3
   bp: 3
-modifiers: []
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 0
+  focus: 0
+  ap: 0
+modifiers:
+  - target: Disarm attempts
+    type: skill
+    value: 2
+    mode: inherent
+    description: +2 to Disarm attempts
 keywords: >-
   improved disarm, combat, special-feature, combat-maneuver, tactical-edge,
   improved
 negative_keywords: 'pacifist, feeble, untrained-civilian'
-cost_cp: 3
 mechanic: >-
-  You gain a **\+2 bonus** on Disarm attempts. Attempting to Disarm an opponent
-  does not provoke an Attack of Opportunity.
+  You gain a **+2 bonus** on all **Disarm** attempts (2d10 + Melee or Unarmed
+  Rank + STR [or AGI w/ Agile finesse weapon] + 2 vs. target Defense; Defender
+  Wins Ties per LAW-06). Attempting to Disarm an opponent does not provoke a
+  Reactive Strike.
+source_doc: operator/features/1.08.CombatFeatures
+schema_version: v6.309
 ---
 # Improved Disarm
 
@@ -28,7 +60,7 @@ mechanic: >-
 **Prerequisite**: Combat Expertise
 
 ## Description
-The character knows how to twist a weapon out of an opponent's grip safely.
+The character knows how to bind and twist a weapon cleanly out of an opponent's grip without exposing an opening.
 
 ## Mechanics & Benefit
-You gain a **\+2 bonus** on Disarm attempts. Attempting to Disarm an opponent does not provoke an Attack of Opportunity.
+You gain a **+2 bonus** on all **Disarm** attempts (2d10 + Melee or Unarmed Rank + STR [or AGI w/ Agile finesse weapon] + 2 vs. target Defense; Defender Wins Ties per LAW-06). Attempting to Disarm an opponent does not provoke a Reactive Strike.

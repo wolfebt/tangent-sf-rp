@@ -8,8 +8,9 @@ costs:
   cp: 1
   bp: 1
 description: >-
-  +2 racial bonus on saving throws against poison, invocations, and metaphysical
-  abilities.
+  Resilient physiology grants a +2 species bonus on saving throws against
+  poison, metaphysical invocations, and innate Resonance or psycho-physical
+  manifestations (LAW-37).
 modifiers:
   - target: Saving throws against poison
     type: skill
@@ -26,16 +27,18 @@ modifiers:
     value: 2
     mode: inherent
     description: +2 to Metaphysical abilities
+ssot_name: Hardy
+classification: Defensive
 ---
 # Hardy
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Robust metabolism and innate cellular resilience against toxins and hostile energies.
+Resilient physiology grants a +2 species bonus on saving throws against poison, metaphysical invocations, and innate Resonance or psycho-physical manifestations (LAW-37).
 
 ## Mechanics & Benefit
-+2 racial bonus on saving throws against poison, invocations, and metaphysical abilities
+Resilient physiology grants a +2 species bonus on saving throws against poison, metaphysical invocations, and innate Resonance or psycho-physical manifestations (LAW-37).

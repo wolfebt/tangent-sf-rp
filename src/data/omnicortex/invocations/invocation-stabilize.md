@@ -1,12 +1,53 @@
 ---
 id: invocation-stabilize
-name: STABILIZE
+v6_id: inv_entropy_stabilize
+name: Stabilize
+aliases:
+  - STABILIZE
 category: invocations
+invocation_type: Canonical Invocation
 discipline: Entropy
-description: STABILIZE invocation for Entropy reality manipulation.
+focus: Order
+metafocus: Order
+meta_skill: 'Entropy: Order'
+discipline_ids:
+  - metafocus-entropy
+requisite_disciplines:
+  - metafocus-entropy
+classification: 'Entropy (Order) \| Healing \| [Minor] [Rote] [Emergency]'
+role: Healing \
+tags:
+  - Minor
+  - Rote
+  - Emergency
+level: 1
+cr: 10
+base_difficulty_text: CR 10 (0 Essence in calm triage; 1 Essence in live CR 15 combat)
+manifestation_dc: 10
+baseDC: 10
+design_dc: 10
+essence_cost: 0
+focus_cost: 0
+karma_cost: 0
+overchannel_burn_per_essence: 2
+casting_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+cast_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+range: range-self-touch
+range_text: Touch (5 ft / 1.5 m; expands to Close Range at Stage 3 and higher)
+area: area-single-target
+area_text: Single Dying or Wounded Subject
+duration: Instantaneous
+saving_throw: None
+resistance: None
 costs:
-  cp: 0
-  bp: 0
+  cp: 1
+  bp: 1
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 1
+  focus: 0
+  ap: 2
 modifiers: []
 recommended_species:
   - Alterian
@@ -32,30 +73,39 @@ keywords: >-
   stabilize, trauma triage, hemorrhage halt, mortality halt, emergency
   stabilization, vital stasis, combat medic surge
 negative_keywords: 'fatal bleed, blood loss, decapitation, fatal shock, lethal poison'
-discipline_ids:
-  - metafocus-entropy
-area: area-single-target
-range: range-self-touch
+description: >-
+  Restores 1 point of Health (or 1 SP on a destabilized Synthetic with Engineer
+  attunement), seals minor Bleeding, and immediately halts Stability Point (STA
+  + 5, -1/turn) mortality loss on a dying subject at 0 Health (1.01.RestAndDying
+  Q-013 & LAW-09).
+mechanic: >-
+  Restores **1 point of Health (or 1 SP on a destabilized Synthetic with
+  Engineer attunement)**, seals minor **Bleeding**, and **immediately halts
+  Stability Point (STA + 5, -1/turn) mortality loss** on a dying subject at 0
+  Health (1.01.RestAndDying Q-013 & LAW-09).
+
+
+  * **Ranged Triage:** At **Stage 3 and higher**, *Stabilize* projects across
+  **Close Range (25 ft / 7.5 m+)** without requiring physical touch.
+scaling: >-
+  * **Ranged Triage:** At **Stage 3 and higher**, *Stabilize* projects across
+  **Close Range (25 ft / 7.5 m+)** without requiring physical touch.
+source_doc: operator/metaphysics/4.00.Entropy
+schema_version: v6.309
 ---
-# STABILIZE Invocation
+# Stabilize
 
-## Description & Ritual Details
+**Discipline**: Entropy (Order)  
+**Classification**: Entropy (Order) \| Healing \| [Minor] [Rote] [Emergency]  
+**Base Difficulty**: CR 10 (0 Essence in calm triage; 1 Essence in live CR 15 combat)  
+**Time**: 1st/2nd+ Action on the LAW-45 Successive Action Track  
+**Range**: Touch (5 ft / 1.5 m; expands to Close Range at Stage 3 and higher)  
+**Area**: Single Dying or Wounded Subject  
+**Duration**: Instantaneous  
+**Resistance**: None
 
-Classification: Entropy (Order) | Healing | [Minor] [Emergency]
+## Effect Description
+Restores **1 point of Health (or 1 SP on a destabilized Synthetic with Engineer attunement)**, seals minor **Bleeding**, and **immediately halts Stability Point (STA + 5, -1/turn) mortality loss** on a dying subject at 0 Health (1.01.RestAndDying Q-013 & LAW-09).
 
-Parameters:
-
-  - **Base Difficulty:** 10
-  - **Time:** Standard Action (At Will)
-  - **Range:** Touch
-  - **Area:** Single Creature
-  - **Duration:** Instantaneous
-  - **Resistance:** None
-
-Effect Description:
-
-Touch heals 1 point of damage and stabilizes a wounded patient immediately.
-
-**Scaling Function:**
-
-  - **Range:** At Stage 3+, can be used at Short Range.
+## Scaling & Tactical Mechanics
+* **Ranged Triage:** At **Stage 3 and higher**, *Stabilize* projects across **Close Range (25 ft / 7.5 m+)** without requiring physical touch.

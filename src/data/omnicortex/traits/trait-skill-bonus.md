@@ -7,23 +7,27 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: Gain +2 racial bonus to divide amongst noted skills.
+description: >-
+  Focused hereditary aptitude grants a +2 species bonus divided among noted
+  species-signature skills (+2 to one skill or +1 each to two skills).
 modifiers:
   - target: Divide amongst noted
     type: skill
     value: 2
     mode: inherent
     description: +2 to Divide amongst noted
+ssot_name: Skill Bonus
+classification: Trained
 ---
 # Skill Bonus
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Innate cultural or biological aptitude in specialized fields.
+Focused hereditary aptitude grants a +2 species bonus divided among noted species-signature skills (+2 to one skill or +1 each to two skills).
 
 ## Mechanics & Benefit
-+2 racial bonus to divide among noted skills
+Focused hereditary aptitude grants a +2 species bonus divided among noted species-signature skills (+2 to one skill or +1 each to two skills).

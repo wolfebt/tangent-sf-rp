@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: Does not suffer penalties nor show any signs of aging.
+description: >-
+  Telomeric or metaphysical stasis: suffers zero physical aging penalties to
+  STR, AGI, or STA and displays no outward signs of senescence (still mortal to
+  trauma, disease, and natural lifespan ceiling unless paired with Immortal).
 modifiers: []
+ssot_name: Ageless
+classification: Physical
 ---
 # Ageless
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Arrested cellular senescence that prevents physical deterioration over time.
+Telomeric or metaphysical stasis: suffers zero physical aging penalties to STR, AGI, or STA and displays no outward signs of senescence (still mortal to trauma, disease, and natural lifespan ceiling unless paired with Immortal).
 
 ## Mechanics & Benefit
-Suffers no aging penalties and shows no physical signs of aging
+Telomeric or metaphysical stasis: suffers zero physical aging penalties to STR, AGI, or STA and displays no outward signs of senescence (still mortal to trauma, disease, and natural lifespan ceiling unless paired with Immortal).

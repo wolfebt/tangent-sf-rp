@@ -42,6 +42,20 @@ export const SkillConfigurator = ({
       ? formData.cr_benchmarks
       : {};
 
+  const specialtiesList = Array.isArray(formData.specialties) && formData.specialties.length > 0
+    ? formData.specialties
+    : (Array.isArray(formData.specializations) ? formData.specializations : []);
+  const specialtyDetails = Array.isArray(formData.specialty_details) ? formData.specialty_details : [];
+
+  const currentAttrValue = formData.governing_attribute || formData.attribute || GOVERNING_ATTRIBUTES[3];
+  const matchedAttrOption = GOVERNING_ATTRIBUTES.find(
+    (attr) =>
+      attr.toLowerCase() === String(currentAttrValue).toLowerCase() ||
+      String(currentAttrValue).toLowerCase().startsWith(attr.split(' ')[0].toLowerCase())
+  ) || currentAttrValue;
+
+  const currentCatValue = formData.skill_category || formData.category || formData.type || SKILL_CATEGORIES[1];
+
   return (
     <div className="space-y-4 font-mono">
       {showClassification && (
@@ -61,29 +75,52 @@ export const SkillConfigurator = ({
               <label className="text-[10.5px] font-bold text-slate-300 uppercase">Governing Attribute</label>
               <select
                 disabled={!isEditMode}
-                value={formData.governing_attribute || formData.attribute || GOVERNING_ATTRIBUTES[3]}
+                value={matchedAttrOption}
                 onChange={(e) => {
                   onChange('governing_attribute', e.target.value);
                   onChange('attribute', e.target.value);
                 }}
                 className="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-blue-200"
               >
+                {!GOVERNING_ATTRIBUTES.includes(matchedAttrOption) && (
+                  <option value={matchedAttrOption}>{matchedAttrOption}</option>
+                )}
                 {GOVERNING_ATTRIBUTES.map((attr) => (
                   <option key={attr} value={attr}>
                     {attr}
                   </option>
                 ))}
               </select>
+              {Array.isArray(formData.governing_attribute_options) && formData.governing_attribute_options.length > 1 && (
+                <div className="flex flex-wrap items-center gap-1 pt-1">
+                  <span className="text-[9.5px] text-purple-300 font-bold">Selectable Key Abilities:</span>
+                  {formData.governing_attribute_options.map((opt, idx) => (
+                    <span
+                      key={opt}
+                      className={`px-1.5 py-0.5 rounded text-[9.5px] border ${
+                        idx === 0
+                          ? 'bg-purple-950/60 border-purple-500/40 text-purple-200'
+                          : 'bg-slate-900 border-slate-700 text-cyan-300'
+                      }`}
+                    >
+                      {opt}{idx === 0 ? ' (Default)' : ''}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="space-y-1">
               <label className="text-[10.5px] font-bold text-slate-300 uppercase">Skill Category</label>
               <select
                 disabled={!isEditMode}
-                value={formData.category || SKILL_CATEGORIES[1]}
+                value={currentCatValue}
                 onChange={(e) => onChange('category', e.target.value)}
                 className="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-slate-200"
               >
+                {!SKILL_CATEGORIES.includes(currentCatValue) && (
+                  <option value={currentCatValue}>{currentCatValue}</option>
+                )}
                 {SKILL_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
                     {cat}
@@ -116,7 +153,7 @@ export const SkillConfigurator = ({
               <span>2d10 Challenge Rating (CR) Benchmarks & Specializations</span>
             </div>
             <span className="text-[10px] text-slate-400">
-              Rank 6 = 2nd Action (-5) • Rank 11 = 3rd Action (-10)
+              LAW-45: 2nd Action (-5) Ungated • 3rd (-10) @ Rank 10+ • Max 7th (-30) @ Rank 30
             </span>
           </div>
 
@@ -170,18 +207,38 @@ export const SkillConfigurator = ({
               <input
                 type="text"
                 disabled={!isEditMode}
-                value={Array.isArray(formData.specializations) ? formData.specializations.join(', ') : (formData.specializations || '')}
-                onChange={(e) =>
-                  onChange(
-                    'specializations',
-                    e.target.value.split(',').map((s) => s.trim()).filter(Boolean)
-                  )
-                }
+                value={specialtiesList.join(', ')}
+                onChange={(e) => {
+                  const next = e.target.value.split(',').map((s) => s.trim()).filter(Boolean);
+                  onChange('specializations', next);
+                  onChange('specialties', next);
+                }}
                 placeholder="E.g., Cyber-Forensics, Starship Reactors, Zero-G Maneuvers..."
                 className="w-full p-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-slate-200"
               />
             </div>
           </div>
+
+          {specialtyDetails.length > 0 && (
+            <div className="space-y-2 pt-1">
+              <div className="text-[10.5px] font-bold text-amber-300 uppercase">
+                Canonical Specialties ({specialtyDetails.length})
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                {specialtyDetails.map((spec) => (
+                  <div
+                    key={spec.name}
+                    className="p-2.5 bg-slate-900/70 border border-slate-800 rounded-xl text-[11px] space-y-0.5"
+                  >
+                    <div className="font-bold text-amber-200">{spec.name}</div>
+                    {spec.description && (
+                      <div className="text-slate-300 font-sans leading-snug">{spec.description}</div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="space-y-1">
             <label className="text-[10.5px] font-bold text-slate-300 uppercase">

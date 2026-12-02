@@ -670,8 +670,9 @@ export const applySpeciesTransition = (characterData, newSpeciesInput, dbData = 
       });
     }
 
-    if (newFeaturesToAdd.length === 0 && Number(newSpeciesObj.bonus_features) > 0) {
-      addInherentFeat(`Adaptability (+${newSpeciesObj.bonus_features} Bonus Feature)`, 'Grants bonus feature choice from species.');
+    const grantedFeatCount = Number(newSpeciesObj.bonus_features || 0) + Number(newSpeciesObj.bonus_recommended_features || 0);
+    if (newFeaturesToAdd.length === 0 && grantedFeatCount > 0) {
+      addInherentFeat(`Adaptability (+${grantedFeatCount} Granted Feature${grantedFeatCount === 1 ? '' : 's'})`, 'Grants species feature choice.');
     }
 
     updated.features = [...filteredFeatures, ...newFeaturesToAdd];

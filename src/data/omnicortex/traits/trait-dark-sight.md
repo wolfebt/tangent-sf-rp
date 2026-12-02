@@ -7,18 +7,24 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Clear vision in all levels of Light or Darkness (UV, seeing luminescence).'
+description: >-
+  Crystal-clear monochromatic or full-spectrum vision in any level of
+  illumination or total darkness out to standard sight range (including
+  Ultraviolet wavelengths and faint bioluminescence; pairs with Advanced Sense
+  [2 CP] per LAW-28).
 modifiers: []
+ssot_name: Darksight
+classification: Sensory
 ---
 # Dark Sight
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Full-spectrum ultraviolet and bioluminescent ocular sensitivity in total darkness.
+Crystal-clear monochromatic or full-spectrum vision in any level of illumination or total darkness out to standard sight range (including Ultraviolet wavelengths and faint bioluminescence; pairs with Advanced Sense [2 CP] per LAW-28).
 
 ## Mechanics & Benefit
-Clear vision in all levels of light or darkness (including UV and luminescence)
+Crystal-clear monochromatic or full-spectrum vision in any level of illumination or total darkness out to standard sight range (including Ultraviolet wavelengths and faint bioluminescence; pairs with Advanced Sense [2 CP] per LAW-28).

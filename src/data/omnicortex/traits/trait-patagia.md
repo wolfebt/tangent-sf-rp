@@ -7,18 +7,24 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: 'Gliding speed of 2x Ground speed, uses Acrobatics skill. Special Top Clothing.'
+description: >-
+  Underarm gliding membranes grant a controlled Gliding Speed equal to 2x Base
+  Ground Speed (such as 60 ft / 20 m on a 30 ft / 10 m frame), adjudicated via
+  Acrobatics checks and pairing with Soar ([1.08 FEATURES] per LAW-22; requires
+  modified upper-body garments).
 modifiers: []
+ssot_name: Patagia
+classification: Physical
 ---
 # Patagia
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Membranous wing-flaps stretching between limbs that catch air currents for controlled gliding.
+Underarm gliding membranes grant a controlled Gliding Speed equal to 2x Base Ground Speed (such as 60 ft / 20 m on a 30 ft / 10 m frame), adjudicated via Acrobatics checks and pairing with Soar ([1.08 FEATURES] per LAW-22; requires modified upper-body garments).
 
 ## Mechanics & Benefit
-Gliding speed of 2x Ground Speed using Acrobatics; requires special top clothing
+Underarm gliding membranes grant a controlled Gliding Speed equal to 2x Base Ground Speed (such as 60 ft / 20 m on a 30 ft / 10 m frame), adjudicated via Acrobatics checks and pairing with Soar ([1.08 FEATURES] per LAW-22; requires modified upper-body garments).

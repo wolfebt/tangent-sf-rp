@@ -270,6 +270,7 @@ const LEGACY_PRE_V6_SEED_PREFIXES = [
   'world-',
   'mech-',
   'skill-',
+  'trait-',
 ];
 
 export function isOfficialCompendiumDoc(existingData) {
@@ -395,7 +396,8 @@ export async function syncPlaneBToFirestore(stagingDir, db, options = {}) {
       entityCount++;
 
       const existingData = existingDocs.get(docId);
-      if (existingData && isProtectedHomebrewDoc(existingData)) {
+      const canUpgradeLegacy = options.archiveLegacyV5 === true && isLegacyPreV6OfficialDoc(docId, existingData);
+      if (existingData && isProtectedHomebrewDoc(existingData) && !canUpgradeLegacy) {
         protectedHomebrewSkipped++;
         colProtectedSkipped++;
         continue;
@@ -486,7 +488,18 @@ export async function publishSeedAndFirestore(stagingDir, options = {}) {
       }
     : await buildCompendiumSeedV6(stagingDir, options);
 
-  const datasets = await loadStagedPlaneBDatasets(stagingDir);
+  const allDatasets = await loadStagedPlaneBDatasets(stagingDir);
+  let datasets = allDatasets;
+  if (Array.isArray(options.datasetKeys) && options.datasetKeys.length > 0) {
+    const filtered = {};
+    for (const key of options.datasetKeys) {
+      if (!Object.prototype.hasOwnProperty.call(allDatasets, key)) {
+        throw new Error(`[STAGE 4 ERROR] Requested dataset '${key}' not found in staged datasets (${Object.keys(allDatasets).join(', ')})`);
+      }
+      filtered[key] = allDatasets[key];
+    }
+    datasets = filtered;
+  }
   const stagedEntityCount = Object.values(datasets).reduce((acc, arr) => acc + arr.length, 0);
 
   let firestoreResult = {
@@ -537,6 +550,9 @@ export async function publishSeedAndFirestore(stagingDir, options = {}) {
     ssot_version: SSOT_VERSION,
     published_at: new Date().toISOString(),
     target,
+    ...(Array.isArray(options.datasetKeys) && options.datasetKeys.length > 0
+      ? { filteredDatasets: options.datasetKeys }
+      : {}),
     seedOutputPath: path.relative(PROJECT_ROOT, seedResult.outputPath).replace(/\\/g, '/'),
     seedFileBytes: seedResult.seedFileBytes,
     ruleChunkCount: seedResult.ruleChunkCount,

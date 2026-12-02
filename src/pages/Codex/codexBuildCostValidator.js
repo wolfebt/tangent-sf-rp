@@ -78,11 +78,15 @@ export const calculateInvocationFocus = (dcOrData) => {
   const dc = typeof dcOrData === 'number'
     ? dcOrData
     : Number(
-        typeof calculateInvocationDC === 'function'
+        dcOrData?.cr ??
+        dcOrData?.manifestation_dc ??
+        dcOrData?.baseDC ??
+        dcOrData?.design_dc ??
+        (typeof calculateInvocationDC === 'function'
           ? (calculateInvocationDC(dcOrData)?.totalDC ?? calculateInvocationDC(dcOrData))
-          : 15
+          : 15)
       ) || 15;
-  return Math.max(1, Math.ceil(dc / 5));
+  return Math.max(0, Math.ceil((dc - 10) / 5));
 };
 
 const toCleanString = (val, fallback = '') => {
@@ -272,10 +276,14 @@ export function extractSpeciesBuildCostItems(data = {}, precomputedBpData = null
       .replace(/^species_type-/, '')
       .trim()
       .toLowerCase();
+    const cleanPrimaryTypeNorm = cleanPrimaryType.replace(/[-_]/g, ' ');
     const matchedPrimaryType = allSpeciesTypes.find(
-      t =>
-        String(t.id || '').replace(/^species_type-/, '').toLowerCase() === cleanPrimaryType ||
-        String(t.name || '').toLowerCase() === cleanPrimaryType
+      t => {
+        const tId = String(t.id || '').replace(/^species_type-/, '').toLowerCase();
+        const tName = String(t.name || '').toLowerCase();
+        return tId === cleanPrimaryType || tId.replace(/[-_]/g, ' ') === cleanPrimaryTypeNorm ||
+          tName === cleanPrimaryType || tName.replace(/[-_]/g, ' ') === cleanPrimaryTypeNorm;
+      }
     );
 
     if (!matchedPrimaryType && cleanPrimaryType) {
@@ -324,10 +332,14 @@ export function extractSpeciesBuildCostItems(data = {}, precomputedBpData = null
         .replace(/^species_type-/, '')
         .trim()
         .toLowerCase();
+      const cleanExtraNorm = cleanExtra.replace(/[-_]/g, ' ');
       const matchedExtra = allSpeciesTypes.find(
-        t =>
-          String(t.id || '').replace(/^species_type-/, '').toLowerCase() === cleanExtra ||
-          String(t.name || '').toLowerCase() === cleanExtra
+        t => {
+          const tId = String(t.id || '').replace(/^species_type-/, '').toLowerCase();
+          const tName = String(t.name || '').toLowerCase();
+          return tId === cleanExtra || tId.replace(/[-_]/g, ' ') === cleanExtraNorm ||
+            tName === cleanExtra || tName.replace(/[-_]/g, ' ') === cleanExtraNorm;
+        }
       );
       const extraCost = Number(matchedExtra?.bp ?? matchedExtra?.cp ?? 0);
       const extraName = matchedExtra?.name || cleanExtra.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
@@ -727,7 +739,7 @@ export function extractSpeciesBuildCostItems(data = {}, precomputedBpData = null
           formattedCost: formatSignedCP(fCost),
           unaccounted: false,
           status: 'valid',
-          note: '3 CP per flexible feature'
+          note: f.cpPerUnit === 2 ? '2 CP per bundled recommended feature' : '3 CP per flexible feature'
         });
       }
       return;
@@ -823,10 +835,14 @@ export function extractSpeciesBuildCostItems(data = {}, precomputedBpData = null
   ];
   rawDisList.forEach(rd => {
     const rdId = typeof rd === 'object' ? (rd.id || rd.name || '') : String(rd || '');
-    const cleanRd = rdId.toLowerCase().trim().replace(/^disadvantage-species-/, '').replace(/^disadvantage-/, '').replace(/^hindrance-/, '').replace(/-/g, '_');
+    const rdLower = rdId.toLowerCase().trim();
+    const cleanRd = rdLower.replace(/^disadvantage-species-/, '').replace(/^disadvantage-/, '').replace(/^hindrance-/, '').replace(/-/g, '_');
     if (!cleanRd) return;
     const isMatched = itemizedDisads.some(
-      d => String(d.id || '').toLowerCase() === cleanRd || String(d.name || '').toLowerCase() === rdId.toLowerCase().trim()
+      d => {
+        const dId = String(d.id || '').toLowerCase();
+        return dId === rdLower || dId === cleanRd || String(d.name || '').toLowerCase() === rdLower;
+      }
     );
     if (!isMatched) {
       unaccountedItems.push({
@@ -2062,7 +2078,8 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
     const canonicalSeed = Array.isArray(DEFAULT_SPECIES)
       ? DEFAULT_SPECIES.find(
           s =>
-            (data.id && String(s.id).toLowerCase() === String(data.id).toLowerCase()) ||
+            (data.id && (String(s.id).toLowerCase() === String(data.id).toLowerCase() || (s.v6_id && String(s.v6_id).toLowerCase() === String(data.id).toLowerCase()))) ||
+            (data.queue_id && s.queue_id && String(s.queue_id).toLowerCase() === String(data.queue_id).toLowerCase()) ||
             (data.name && String(s.name).toLowerCase() === String(data.name).toLowerCase())
         )
       : null;
@@ -2110,6 +2127,7 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
               bonus_skill_choices: canonicalSeed.bonus_skill_choices || [],
               inherent_features: canonicalSeed.inherent_features || [],
               bonus_features: canonicalSeed.bonus_features ?? 0,
+              bonus_recommended_features: canonicalSeed.bonus_recommended_features ?? 0,
               bonus_feature_points: canonicalSeed.bonus_features ?? 0,
               feature_pool: canonicalSeed.bonus_features ?? 0,
               bonus_feature_choices: canonicalSeed.bonus_feature_choices || [],
@@ -2167,13 +2185,15 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
     const hasDistinctAttrs = Boolean(priAttr && secAttr && priAttr !== secAttr);
 
     const skills = parseList(data.essential_skills);
+    const supportingSkills = parseList(data.supporting_skills);
     const traits = parseList(data.signature_traits || data.traits);
+    const sigFeats = parseList(data.signature_features);
     const recFeats = parseList(data.recommended_features || data.signature_features);
     const recOccs = parseList(data.recommended_occupations);
     const recOrigins = parseList(data.recommended_origins);
 
-    const skillsValid = skills.length >= 3;
-    const traitsValid = traits.length >= 2 || recFeats.length >= 3;
+    const skillsValid = skills.length >= 4;
+    const traitsValid = traits.length >= 2 || sigFeats.length >= 2 || recFeats.length >= 3;
     const chassisCP = Number(data.cp_chassis || data.bp_chassis || 80);
     const isComplete = hasDistinctAttrs && skillsValid && traitsValid;
 
@@ -2183,7 +2203,7 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
       unit: 'CP',
       primaryCostLabel: `${chassisCP} CP Chassis`,
       primaryValue: `${chassisCP} CP Chassis`,
-      secondaryLabel: `${priAttr} +3 / ${secAttr} +2 • ${skills.length} Skills`,
+      secondaryLabel: `${priAttr} +3 / ${secAttr} +2 • ${skills.length} Essential${supportingSkills.length > 0 ? ` + ${supportingSkills.length} Supporting` : ''}`,
       expectedValue: 80,
       actualValue: chassisCP,
       status: isComplete && chassisCP === 80 ? 'valid' : 'warning',
@@ -2207,14 +2227,14 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
         },
         {
           label: 'Essential & Supporting Skills (42 CP)',
-          value: `${skills.length} Skills (42 CP)`,
+          value: `${skills.length} Essential${supportingSkills.length > 0 ? ` + ${supportingSkills.length} Supporting` : ''} (42 CP)`,
           target: '24 CP Essential + 18 CP Supporting',
           status: skillsValid ? 'valid' : 'warning',
           note: '4 Essential Trained @ Rank 6 (24 CP) + 6 Supporting Novice @ Rank 3 (18 CP) = 42 CP'
         },
         {
           label: 'Signature Traits & Recommended Core Features (13 CP)',
-          value: `${traits.length} Traits • ${recFeats.length} Features (13 CP)`,
+          value: `${Math.max(traits.length, sigFeats.length)} Traits • ${recFeats.length} Features (13 CP)`,
           target: '2 CP Traits + 9 CP Features + 2 CP Rounding',
           status: traitsValid ? 'valid' : 'warning',
           note: '2 Signature Traits (2 CP) + 3 Core Features (9 CP) + 2 CP Chassis Rounding = 13 CP'
@@ -2240,15 +2260,69 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
   // ─────────────────────────────────────────────────────────────────────────
   if (key === 'origins' || key === 'origin' || key === 'occupations' || key === 'occupation') {
     const isOrigin = key.startsWith('origin');
-    const spPool = Number(data.skill_points ?? 20);
+    const spPool = Number(data.skill_points ?? data.free_skill_ranks ?? 20);
     const skills = parseList(isOrigin ? data.society_skills : data.professional_skills);
     const traits = parseList(data.traits);
     const recFeats = parseList(data.recommended_features || data.features);
 
+    const rawWsStr = isOrigin
+      ? String(data.ws_modifier ?? data.wealth_modifier ?? 0)
+      : String(data.base_ws ?? data.starting_wealth ?? 1);
+    const wsMatch = rawWsStr.match(/[+-]?\d+/);
+    const wsMod = wsMatch ? Number(wsMatch[0]) : (isOrigin ? 0 : 1);
+    const isWsValid = isOrigin ? (wsMod >= 0 && wsMod <= 3) : (wsMod >= 1 && wsMod <= 6);
+
     const isPoolValid = spPool === 20;
     const hasEnoughSkills = skills.length >= 1;
     const hasEnoughTraits = traits.length >= 2;
-    const allValid = isPoolValid && hasEnoughSkills && hasEnoughTraits;
+    const hasEnoughRecFeats = recFeats.length >= 1;
+    const allValid = isPoolValid && hasEnoughSkills && hasEnoughTraits && hasEnoughRecFeats && isWsValid;
+
+    const breakdown = [
+      {
+        label: `${isOrigin ? 'Society' : 'Professional'} Skill Pool`,
+        value: `${spPool} SP`,
+        target: '20 SP',
+        status: isPoolValid ? 'valid' : 'warning',
+        note: 'Canonical 20 SP allocation in Persona Folio'
+      },
+      {
+        label: `Eligible ${isOrigin ? 'Society' : 'Career'} Skills`,
+        value: `${skills.length} Skills`,
+        target: '6–12 Skills',
+        status: hasEnoughSkills ? 'valid' : 'warning',
+        note: skills.slice(0, 4).join(', ') || 'No skills listed'
+      },
+      {
+        label: `Selectable ${isOrigin ? 'Homeworld' : 'Occupational'} Traits`,
+        value: `${traits.length} Traits`,
+        target: 'Min 2 Free',
+        status: hasEnoughTraits ? 'valid' : 'warning',
+        note: traits.slice(0, 4).join(', ') || 'First 2 selected are 0 CP; extras cost 1 CP'
+      },
+      {
+        label: 'Recommended Features (-1 CP)',
+        value: `${recFeats.length} Features`,
+        target: '-1 CP Discount',
+        status: hasEnoughRecFeats ? 'valid' : 'warning',
+        note: recFeats.slice(0, 4).join(', ') || 'Reduces feature cost from 3 CP to 2 CP'
+      },
+      isOrigin
+        ? {
+            label: 'EUFT Origin Wealth Modifier',
+            value: `${wsMod >= 0 ? `+${wsMod}` : wsMod} WS`,
+            target: '+0 to +3 WS',
+            status: isWsValid ? 'valid' : 'warning',
+            note: toCleanString(data.habitat, 'Planetary Biome')
+          }
+        : {
+            label: 'EUFT Occupation Base Wealth',
+            value: `Base WS ${wsMod}`,
+            target: 'Base WS 1–6',
+            status: isWsValid ? 'valid' : 'warning',
+            note: toCleanString(data.field, 'Career')
+          }
+    ];
 
     return {
       title: `${isOrigin ? 'Origin' : 'Occupation'} 20 SP Pillar`,
@@ -2256,43 +2330,16 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
       unit: 'SP',
       primaryCostLabel: `${spPool} SP Pool`,
       primaryValue: `${spPool} SP Pool`,
-      secondaryLabel: `${skills.length} Skills • ${traits.length} Traits`,
+      secondaryLabel: isOrigin
+        ? `${skills.length} Skills • ${traits.length} Traits • WS +${wsMod}`
+        : `${skills.length} Skills • ${traits.length} Traits • Base WS ${wsMod}`,
       expectedValue: 20,
       actualValue: spPool,
       status: allValid ? 'valid' : 'warning',
       statusLabel: allValid ? '✓ 20 SP PILLAR VERIFIED' : '⚠ CHECK POOL / TRAITS',
       summary: allValid ? '✓ 20 SP PILLAR VERIFIED' : '⚠ CHECK POOL / TRAITS',
       formulaSummary: `${isOrigin ? 'Society' : 'Professional'} Skills = 20 SP Pool | 2 Free Traits (+1 CP extra) | Recommended Features = -1 CP Discount`,
-      breakdown: [
-        {
-          label: `${isOrigin ? 'Society' : 'Professional'} Skill Pool`,
-          value: `${spPool} SP`,
-          target: '20 SP',
-          status: isPoolValid ? 'valid' : 'warning',
-          note: 'Canonical 20 SP allocation in Persona Folio'
-        },
-        {
-          label: `Eligible ${isOrigin ? 'Society' : 'Career'} Skills`,
-          value: `${skills.length} Skills`,
-          target: '6–12 Skills',
-          status: hasEnoughSkills ? 'valid' : 'warning',
-          note: skills.slice(0, 4).join(', ') || 'No skills listed'
-        },
-        {
-          label: `Selectable ${isOrigin ? 'Homeworld' : 'Occupational'} Traits`,
-          value: `${traits.length} Traits`,
-          target: 'Min 2 Free',
-          status: hasEnoughTraits ? 'valid' : 'warning',
-          note: 'First 2 selected are 0 CP; extras cost 1 CP'
-        },
-        {
-          label: 'Recommended Features (-1 CP)',
-          value: `${recFeats.length} Features`,
-          target: '-1 CP Discount',
-          status: 'valid',
-          note: 'Reduces feature cost from 3 CP to 2 CP'
-        }
-      ],
+      breakdown,
       syncPatch: !isPoolValid ? {
         field: 'skill_points',
         value: 20,
@@ -2302,14 +2349,23 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
   }
 
   // ─────────────────────────────────────────────────────────────────────────
-  // 5. FEATURES CATALOG (3 CP Standard Talent Cost — BASTION 1.04)
+  // 5. FEATURES CATALOG (3 CP Standard Talent Cost — BASTION 1.08)
   // ─────────────────────────────────────────────────────────────────────────
   if (key === 'features' || key === 'feature') {
     const cpCost = Number(data.cp ?? data.costs?.cp ?? 3);
     const discountedCP = Math.max(1, cpCost - 1);
-    const acqType = toCleanString(data.type, 'Basic');
+    const categoryLabel = toCleanString(data.category || data.feature_category || data.type, 'General');
+    const isRanked = Boolean(data.is_ranked || data.staged);
+    const isMultiple = Boolean(data.is_multiple || data.multi);
+    const acqType = toCleanString(
+      data.acquisition_type ||
+        data.feature_mode ||
+        (isMultiple && isRanked ? 'Multi/Staged' : isRanked ? 'Staged' : isMultiple ? 'Multiple' : 'Basic'),
+      'Basic'
+    );
     const modsCount = Array.isArray(data.modifiers) ? data.modifiers.length : 0;
-    const hasBenefit = Boolean(toCleanString(data.benefit || data.description || data.mechanic, ''));
+    const hasBenefit = Boolean(toCleanString(data.benefit || data.mechanic || data.mechanics || data.effect || data.description, ''));
+    const hasDescription = Boolean(toCleanString(data.description, ''));
     const isStandardCP = cpCost >= 1 && cpCost <= 10;
 
     const featStatusLabel = cpCost === 3 && hasBenefit
@@ -2324,34 +2380,36 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
       unit: 'CP',
       primaryCostLabel: `${cpCost} CP`,
       primaryValue: `${cpCost} CP`,
-      secondaryLabel: `${acqType} • ${discountedCP} CP Pillar Discount`,
+      secondaryLabel: `${categoryLabel} • ${acqType} • ${discountedCP} CP Pillar Discount`,
       expectedValue: 3,
       actualValue: cpCost,
       status: isStandardCP && hasBenefit ? 'valid' : 'warning',
       statusLabel: featStatusLabel,
       summary: featStatusLabel,
-      formulaSummary: 'Standard Feature = 3 CP (2 CP Pillar Recommended Discount) | Acquisition: Basic, Multiple, Staged, Multi/Staged',
+      formulaSummary: 'Standard Feature = 3 CP (2 CP Pillar Recommended Discount, 1 CP double-pillar floor) | Acquisition: Basic, Multiple, Staged, Multi/Staged',
       breakdown: [
         {
           label: 'Feature CP Cost',
           value: `${cpCost} CP (${discountedCP} CP Discounted)`,
           target: '3 CP Standard (2 CP Pillar Discount)',
           status: isStandardCP ? 'valid' : 'warning',
-          note: '3 CP Standard; discounted by -1 CP (to 2 CP) when recommended by Character Pillar'
+          note: '3 CP Standard; discounted by -1 CP (to 2 CP) when recommended by Character Pillar (1 CP floor)'
         },
         {
-          label: 'Acquisition Progression',
-          value: acqType,
-          target: 'Model',
+          label: 'Category & Acquisition',
+          value: `${categoryLabel} (${acqType})`,
+          target: 'Canonical 1.08 Model',
           status: 'valid',
-          note: 'Basic (Once), Multiple, Staged, or Multi/Staged'
+          note: '7 Domains (Ability, Combat, Discipline, General, Karma, Skill, Special) | Basic, Multiple, Staged, or Multi/Staged'
         },
         {
-          label: 'Structured Modifiers',
+          label: 'Rules & Modifiers',
           value: `${modsCount} Active`,
           target: 'Folio Engine',
-          status: 'valid',
-          note: hasBenefit ? 'Benefit rules text defined' : 'Missing benefit rules text'
+          status: hasBenefit ? 'valid' : 'warning',
+          note: hasBenefit
+            ? (hasDescription ? 'Description & benefit rules text defined' : 'Benefit rules text defined')
+            : 'Missing benefit rules text'
         }
       ],
       syncPatch: !isStandardCP ? {
@@ -2369,10 +2427,10 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
     case 'trait':
     case 'species_traits': {
       const canonicalTrait = Array.isArray(DEFAULT_SPECIES_TRAITS)
-        ? DEFAULT_SPECIES_TRAITS.find(
-            t =>
-              (data.id && String(t.id).toLowerCase() === String(data.id).toLowerCase()) ||
-              (data.name && String(t.name).toLowerCase() === String(data.name).toLowerCase())
+        ? (
+            (data.id && DEFAULT_SPECIES_TRAITS.find(t => String(t.id).toLowerCase() === String(data.id).toLowerCase())) ||
+            (data.name && DEFAULT_SPECIES_TRAITS.find(t => String(t.name).toLowerCase() === String(data.name).toLowerCase())) ||
+            null
           )
         : null;
       const rawTier = toCleanString(data.trait_tier || data.tier || data.type || data.category, 'Basic (1 CP)');
@@ -2470,7 +2528,7 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
   }
 
   // ─────────────────────────────────────────────────────────────────────────
-  // 7. DISADVANTAGES CATALOG (Species Disadvantage vs. Multi-Tier Personal Hindrances 1–10 CP Cap)
+  // 7. DISADVANTAGES CATALOG (Species Disadvantage vs. Choice-Bank vs. 1–10 CP Personal Hindrances)
   // ─────────────────────────────────────────────────────────────────────────
   if (key === 'disadvantages' || key === 'disadvantage' || key === 'species_disadvantages') {
     const disadvType = toCleanString(
@@ -2478,40 +2536,74 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
       'Personal Hindrance'
     );
     const isSpeciesDisadv = /species\s*disadvantage|species\s*flaw|biological\s*flaw/i.test(disadvType) || key === 'species_disadvantages';
-    const severityClass = toCleanString(data.classification || data.severity, isSpeciesDisadv ? 'Species Disadvantage' : 'Minor');
-    const rawRebate = Number(data.cp_granted ?? data.cp ?? data.refundCP ?? (isSpeciesDisadv ? 2 : 2));
+    const isCapExempt =
+      Boolean(data.cap_exempt) ||
+      isSpeciesDisadv ||
+      /cap[-\s]?exempt|choice[-\s]?bank|low\s*tech|low\s*meta/i.test(`${disadvType} ${data.name || ''} ${data.severity || ''}`);
+    const domainLabel = toCleanString(data.domain || data.classification || data.type, isSpeciesDisadv ? 'Species Disadvantage' : 'General');
+    const severityLabel = toCleanString(data.severity || data.cp_label || data.classification, isSpeciesDisadv ? 'Species Disadvantage' : 'Minor');
+    const rawRebate = Number(data.cp_refund ?? data.refundCP ?? data.cp_granted ?? data.cp ?? (isSpeciesDisadv ? 2 : 2));
     const absRebate = Math.abs(rawRebate) || 2;
-    const withinCap = isSpeciesDisadv ? (absRebate >= 1 && absRebate <= 6) : (absRebate >= 1 && absRebate <= 10);
+    const withinCap = isSpeciesDisadv
+      ? (absRebate >= 1 && absRebate <= 25)
+      : isCapExempt
+        ? (absRebate >= 1 && absRebate <= 30)
+        : (absRebate >= 1 && absRebate <= 10);
+    const hasMechanic = Boolean(toCleanString(data.mechanic || data.mechanics || data.description || data.desc, ''));
+    const targetLabel = isSpeciesDisadv
+      ? 'Species Flaw (1–25 CP Exempt)'
+      : isCapExempt
+        ? 'Choice-Bank (10–30 CP Cap-Exempt)'
+        : '1–10 CP Personal Cap';
+
+    const statusLabel = !hasMechanic
+      ? '⚠ MISSING HINDRANCE MECHANIC'
+      : withinCap
+        ? `✓ -${absRebate} CP ${isCapExempt ? 'CAP-EXEMPT ' : ''}REBATE VERIFIED`
+        : '⚠ EXCEEDS 1–10 CP HINDRANCE CAP';
 
     return {
-      title: isSpeciesDisadv ? 'Species Disadvantage Rebate' : 'Personal Hindrance CP Rebate',
+      title: isSpeciesDisadv
+        ? 'Species Disadvantage Rebate'
+        : isCapExempt
+          ? 'Choice-Bank Hindrance Rebate (LAW-34)'
+          : 'Personal Hindrance CP Rebate',
       isProperty: false,
       unit: 'CP',
       primaryCostLabel: `-${absRebate} CP Rebate`,
       primaryValue: `-${absRebate} CP Rebate`,
-      secondaryLabel: `${disadvType} • ${severityClass}`,
+      secondaryLabel: `${domainLabel} • ${severityLabel}`,
       expectedValue: -absRebate,
       actualValue: rawRebate,
-      status: withinCap ? 'valid' : 'warning',
-      statusLabel: withinCap ? `✓ -${absRebate} CP REBATE VERIFIED` : `⚠ EXCEEDS 1–10 CP HINDRANCE CAP`,
-      summary: withinCap ? `✓ -${absRebate} CP REBATE VERIFIED` : `⚠ EXCEEDS 1–10 CP HINDRANCE CAP`,
-      formulaSummary: 'Species Disadvantage = -2 CP Rebate | Personal Hindrance = Multi-Tier (Minor / Major / Severe, 1–10 CP Max Cap) | Quirk = 1 CP',
+      status: withinCap && hasMechanic ? 'valid' : 'warning',
+      statusLabel,
+      summary: statusLabel,
+      formulaSummary: 'Personal Hindrance = +1 to +10 CP Creation Cap | Species Disadvantage & LAW-34 Choice-Bank (Low Tech / Low Meta) = 100% Cap-Exempt',
       breakdown: [
         {
-          label: 'Disadvantage Type (data.disadvantage_type)',
-          value: disadvType,
-          target: isSpeciesDisadv ? 'Species Disadvantage' : 'Personal Hindrance (1–10 CP Cap)',
+          label: 'Domain & Classification',
+          value: `${domainLabel} • ${disadvType}`,
+          target: targetLabel,
           status: 'valid',
-          note: `Severity Classification: ${severityClass}`
+          note: `Severity / Tiers: ${severityLabel}`
         },
         {
           label: 'CP Rebate / Refund Value',
-          value: `-${absRebate} CP`,
-          target: isSpeciesDisadv ? '-2 CP Standard' : '1–10 CP Cap',
+          value: `-${absRebate} CP (+${absRebate} CP Rebate)`,
+          target: targetLabel,
           status: withinCap ? 'valid' : 'warning',
           note: isSpeciesDisadv
-            ? 'Reduces Species Package CP cost'
-            : 'Personal Hindrances grant 1–10 CP total rebate across Minor, Major, and Severe tiers'
+            ? 'Reduces Species Package CP cost (100% cap-exempt per LAW-26)'
+            : isCapExempt
+              ? '100% Exempt from +10 CP Personal Hindrance Cap per LAW-34'
+              : 'Personal Hindrances grant +1 to +10 CP total rebate at creation'
+        },
+        {
+          label: 'Mechanical Rules',
+          value: hasMechanic ? 'Defined' : 'Missing',
+          target: 'Unabridged Mechanics',
+          status: hasMechanic ? 'valid' : 'warning',
+          note: hasMechanic ? 'Hindrance trigger, penalty, and buy-off rules documented' : 'Add trigger stimulus and penalty mechanics'
         }
       ],
       syncPatch: null
@@ -2519,62 +2611,81 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
   }
 
   // ─────────────────────────────────────────────────────────────────────────
-  // 8. INVOCATIONS & SPECIAL ABILITIES (5-Step Invocation Matrix & Essence = ceil(CR / 5))
+  // 8. INVOCATIONS & SPECIAL ABILITIES (5-Step Invocation Matrix & LAW-20/52 Essence = max(0, ceil((CR - 10) / 5)))
   // ─────────────────────────────────────────────────────────────────────────
   if (key === 'invocations' || key === 'invocation' || key === 'disciplines' || key === 'special_abilities') {
     const isDisc = key === 'disciplines' || /discipline/i.test(toCleanString(data.category, ''));
     const ml = Number(data.ml ?? data.meta_level ?? 1);
     const calcResult = calculateInvocationDC(data);
     const resolvedCalcDC = typeof calcResult === 'number' ? calcResult : calcResult?.totalDC;
-    const expectedDC = Number(computedValues?.manifestation_dc ?? resolvedCalcDC ?? (10 + ml * 5));
+    const expectedDC = Number(
+      computedValues?.manifestation_dc ??
+      data.cr ??
+      data.manifestation_dc ??
+      data.baseDC ??
+      data.design_dc ??
+      resolvedCalcDC ??
+      (10 + ml * 5)
+    );
     const expectedFocus = Number(computedValues?.focus_cost ?? calculateInvocationFocus(expectedDC));
-    const actualFocus = Number(data.focus_cost ?? data.essence_cost ?? expectedFocus);
-    const cpUnlock = isDisc ? 3 : Number(data.cp ?? 1);
+    const actualFocus = Number(data.essence_cost ?? data.focus_cost ?? expectedFocus);
+    const cpUnlock = isDisc ? 3 : Number(data.cp ?? data.costs?.cp ?? 1);
     const discName = toCleanString(data.discipline || data.school, 'Mental');
-    const focusName = toCleanString(data.focus, 'Telepathy');
+    const focusName = toCleanString(data.focus || data.metafocus, isDisc ? 'Discipline' : '');
+    const hasEffect = Boolean(toCleanString(data.description || data.mechanic || data.mechanics, ''));
+    const hasDisc = Boolean(toCleanString(data.discipline || data.school, ''));
+    const essMatch = actualFocus === expectedFocus;
+    const isValid = isDisc ? true : (hasEffect && hasDisc && essMatch);
 
     const invCostLabel = isDisc ? `${cpUnlock} CP School` : `CR ${expectedDC} • ${actualFocus} Essence`;
-    const invStatusLabel = isDisc ? '✓ 3 CP DISCIPLINE VERIFIED' : `✓ CR ${expectedDC} (${actualFocus} ESSENCE) VALID`;
+    const invStatusLabel = isDisc
+      ? '✓ 3 CP DISCIPLINE VERIFIED'
+      : !hasEffect || !hasDisc
+        ? '⚠ CHECK DISCIPLINE / EFFECT'
+        : !essMatch
+          ? `⚠ ESSENCE EXPECTED ${expectedFocus} (GOT ${actualFocus})`
+          : `✓ CR ${expectedDC} (${actualFocus} ESSENCE) VALID`;
+
     return {
       title: isDisc ? 'Discipline Unlock Cost' : '5-Step Invocation Matrix Check',
       isProperty: false,
       unit: 'CP',
       primaryCostLabel: invCostLabel,
       primaryValue: invCostLabel,
-      secondaryLabel: `${discName} (${focusName}) • ML ${ml}`,
+      secondaryLabel: focusName ? `${discName} (${focusName}) • ML ${ml}` : `${discName} • ML ${ml}`,
       expectedValue: cpUnlock,
       actualValue: cpUnlock,
-      status: 'valid',
+      status: isValid ? 'valid' : 'warning',
       statusLabel: invStatusLabel,
       summary: invStatusLabel,
-      formulaSummary: '5-Step Invocation Matrix CR = Base (10) + Effect + Target + Area + Range + Duration | Essence = ceil(CR / 5)',
+      formulaSummary: '5-Step Invocation Matrix CR = Base + Modifiers | LAW-20/LAW-52 Essence = max(0, ceil((CR - 10) / 5)) (0 Karma Points)',
       breakdown: [
         {
           label: 'Canonical Discipline & Focus',
-          value: `${discName} • ${focusName} (${cpUnlock} CP)`,
+          value: focusName ? `${discName} • ${focusName} (${cpUnlock} CP)` : `${discName} (${cpUnlock} CP)`,
           target: isDisc ? '3 CP School' : '1 CP Invocation',
-          status: 'valid',
+          status: hasDisc ? 'valid' : 'warning',
           note: '6 Canonical Disciplines (Dimension, Energy, Entropy, Illusion, Matter, Mental) & 12 Foci'
         },
         {
           label: '5-Step Invocation Matrix CR',
           value: `CR ${expectedDC}`,
-          target: '2d10 + Meta Skill + Wisdom',
-          status: 'valid',
-          note: `Range: ${toCleanString(data.range, 'Short')} | Area: ${toCleanString(data.area, 'Single')} | Target: ${toCleanString(data.target, 'Individual')}`
+          target: '2d10 + Attune + WIS/INT/CHA',
+          status: hasEffect ? 'valid' : 'warning',
+          note: `Time: ${toCleanString(data.casting_time || data.cast_time, 'Track Action')} | Range: ${toCleanString(data.range_text || data.range, 'Close')} | Area: ${toCleanString(data.area_text || data.area, 'Single')} | Resist: ${toCleanString(data.saving_throw || data.resistance, 'None')}`
         },
         {
-          label: 'Essence / Focus Expenditure (ceil(CR / 5))',
+          label: 'Essence / Focus Expenditure (max(0, ceil((CR - 10)/5)))',
           value: `${actualFocus} Essence`,
-          target: `${expectedFocus} Essence (ceil(${expectedDC}/5))`,
-          status: actualFocus === expectedFocus ? 'valid' : 'warning',
+          target: `${expectedFocus} Essence (CR ${expectedDC})`,
+          status: essMatch ? 'valid' : 'warning',
           note: `Duration: ${toCleanString(data.duration, 'Instantaneous')}`
         }
       ],
-      syncPatch: (!isDisc && data.focus_cost !== undefined && actualFocus !== expectedFocus) ? {
-        field: 'focus_cost',
+      syncPatch: (!isDisc && (data.essence_cost !== undefined || data.focus_cost !== undefined) && !essMatch) ? {
+        field: 'essence_cost',
         value: expectedFocus,
-        label: `Sync Essence/Focus to ${expectedFocus} (ceil(CR / 5))`
+        label: `Sync Essence to ${expectedFocus} (LAW-20/52)`
       } : null
     };
   }
@@ -2583,10 +2694,13 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
   // 9. SKILLS CATALOG (Base Rank 0–20 at 1 SP/Rank + Specialization Sub-Skill 0–10 = 21–30 Effective)
   // ─────────────────────────────────────────────────────────────────────────
   if (key === 'skills' || key === 'skill') {
-    const attr = toCleanString(
+    const rawAttr = toCleanString(
       data.governing_attribute || data.baseAttr || data.attribute,
-      'Intellect'
-    ).replace(/^attr-/, '').toUpperCase();
+      ''
+    );
+    const attrOptions = Array.isArray(data.governing_attribute_options) ? data.governing_attribute_options : [];
+    const hasAttr = Boolean(rawAttr);
+    const attr = (rawAttr || 'Intellect').replace(/^attr-/, '').toUpperCase();
     const rawGroup = toCleanString(
       data.group || data.type || (data.category && String(data.category).toLowerCase() !== 'skills' ? data.category : ''),
       'General'
@@ -2596,8 +2710,15 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
     const group = rawSubtype && rawSubtype.toLowerCase() !== rawGroup.toLowerCase()
       ? `${formatCap(rawGroup)} (${formatCap(rawSubtype)})`
       : formatCap(rawGroup);
+    const desc = toCleanString(data.description, '');
+    const hasDesc = desc.length >= 10;
     const specs = parseList(data.specialties || data.specializations);
     const specNames = specs.map((s) => String(s).split(':')[0].trim()).filter(Boolean);
+    const hasSpecs = specNames.length >= 2;
+    const isValid = hasAttr && hasDesc && hasSpecs;
+    const attrNote = attrOptions.length > 1
+      ? `Skill Group: ${group} • Selectable Key Abilities: ${attrOptions.join(', ')}`
+      : `Skill Group: ${group}`;
 
     return {
       title: 'Skill & Specialization Economy',
@@ -2608,30 +2729,30 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
       secondaryLabel: `${attr} • ${group}`,
       expectedValue: 1,
       actualValue: 1,
-      status: 'valid',
-      statusLabel: '✓ BASE 0–20 + SPEC 0–10 (MAX 30) VERIFIED',
-      summary: '✓ BASE 0–20 + SPEC 0–10 (MAX 30) VERIFIED',
+      status: isValid ? 'valid' : 'warning',
+      statusLabel: isValid ? '✓ BASE 0–20 + SPEC 0–10 (MAX 30) VERIFIED' : '⚠ SKILL DATA INCOMPLETE',
+      summary: isValid ? '✓ BASE 0–20 + SPEC 0–10 (MAX 30) VERIFIED' : '⚠ SKILL DATA INCOMPLETE',
       formulaSummary: '2d10 + Governing Attribute + Base Skill (0–20) + Specialization (0–10, max 1 viable) vs. CR | 1 SP/CP per Rank | 21–30 Requires Skill + Spec',
       breakdown: [
         {
           label: 'Governing Attribute',
-          value: attr,
+          value: hasAttr ? (attrOptions.length > 1 ? `${attr} (or INT / CHA)` : attr) : 'Missing',
           target: '2d10 + Attr + Skill (+ Spec)',
-          status: 'valid',
-          note: `Skill Group: ${group}`
+          status: hasAttr ? 'valid' : 'warning',
+          note: attrNote
         },
         {
           label: 'Base Skill Ranks (0–20)',
-          value: '1 SP / Rank (Max 20)',
+          value: hasDesc ? '1 SP / Rank (Max 20)' : 'Missing Description',
           target: 'Creation Cap: Rank 11',
-          status: 'valid',
+          status: hasDesc ? 'valid' : 'warning',
           note: 'Untrained 0, Novice 1–5, Trained 6–10, Expert 11–15 (Cap 11), Master 16–20'
         },
         {
           label: 'Specialization Sub-Skill',
-          value: 'Rank 0–10 (1 SP/Rank)',
+          value: `Rank 0–10 (${specNames.length} Specialties)`,
           target: 'Max 1 Viable • Unlocks 21–30',
-          status: 'valid',
+          status: hasSpecs ? 'valid' : 'warning',
           note: `Built-up sub-skill adding to Base Skill (max 1 viable) for Grandmaster 21–25 & Pinnacle 26–30${specNames.length ? ` • ${specNames.length} Specialties: ${specNames.slice(0, 4).join(', ')}` : ''}`
         }
       ],
@@ -2645,14 +2766,16 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
   if (key === 'factions' || key === 'faction' || key === 'societies') {
     const tl = data.tl ?? data.tech_level ?? 3;
     const ml = data.ml ?? data.meta_level ?? 1;
-    const rawWealthStr = String(data.wealth_modifier ?? 0);
+    const rawWealthStr = String(data.wealth_modifier ?? data.ws_modifier ?? 0);
     const wmMatch = rawWealthStr.match(/[+-]?\d+/);
     const wealthMod = wmMatch ? Number(wmMatch[0]) : 0;
     const isWealthValid = wealthMod >= -4 && wealthMod <= 8;
     const factionTraits = parseList(data.traits || data.faction_traits);
+    const hasTraits = factionTraits.length >= 2;
     const recFeats = parseList(data.recommended_features);
     const skillPkgText = toCleanString(data.skill_package || data.skills, '');
     const hasSkillPkg = Boolean(skillPkgText);
+    const isFullyValid = isWealthValid && hasSkillPkg && hasTraits;
 
     return {
       title: 'Faction Package Check',
@@ -2663,9 +2786,9 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
       secondaryLabel: `TL ${tl} • ML ${ml} • WS ${wealthMod >= 0 ? `+${wealthMod}` : wealthMod}`,
       expectedValue: 20,
       actualValue: 20,
-      status: isWealthValid ? 'valid' : 'warning',
-      statusLabel: hasSkillPkg && isWealthValid ? '✓ FACTION PACKAGE VERIFIED' : '✓ TL/ML PROFILE READY',
-      summary: hasSkillPkg && isWealthValid ? '✓ FACTION PACKAGE VERIFIED' : '✓ TL/ML PROFILE READY',
+      status: isFullyValid ? 'valid' : 'warning',
+      statusLabel: isFullyValid ? '✓ FACTION PACKAGE VERIFIED' : '⚠ FACTION PACKAGE INCOMPLETE',
+      summary: isFullyValid ? '✓ FACTION PACKAGE VERIFIED' : '⚠ FACTION PACKAGE INCOMPLETE',
       formulaSummary: 'Faction Package = 20 SP Skill Package + 2 Faction Traits + 10 Recommended Features (-1 CP) + Wealth Modifier (-4 to +8 WS)',
       breakdown: [
         {
@@ -2677,17 +2800,17 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
         },
         {
           label: 'Operator Skill Package (20 SP)',
-          value: hasSkillPkg ? 'Configured (20 SP)' : 'Default 20 SP',
+          value: hasSkillPkg ? 'Configured (20 SP)' : 'Missing Skill Package',
           target: '20 SP Pool',
-          status: 'valid',
+          status: hasSkillPkg ? 'valid' : 'warning',
           note: skillPkgText || '20 SP distributed across faction skills'
         },
         {
           label: 'Faction Traits (2 Traits)',
           value: `${factionTraits.length} Faction Traits`,
           target: '2 Faction Traits',
-          status: factionTraits.length >= 2 ? 'valid' : 'warning',
-          note: factionTraits.slice(0, 4).join(', ') || '2 Faction Traits (1 CP value each)'
+          status: hasTraits ? 'valid' : 'warning',
+          note: factionTraits.slice(0, 4).join(', ') || '2 Faction Traits (0 CP free background traits)'
         },
         {
           label: 'Recommended Features (-1 CP)',
@@ -2786,32 +2909,123 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
   }
 
   // ─────────────────────────────────────────────────────────────────────────
-  // 12. PLANETARY DESIGN & SPECIES SUB-COMPONENTS (Fallback Non-Property)
+  // 12. PLANETARY DESIGN, PHILOSOPHY & SPECIES SUB-COMPONENTS (Non-Property)
   // ─────────────────────────────────────────────────────────────────────────
   if (key === 'planets' || key === 'planetary-design' || key === 'planetary_design' || key === 'world') {
-    const tl = data.tl ?? data.tech_level ?? 3;
-    const starport = toCleanString(data.starport || data.starport_class, 'Class C');
+    const rawTwp = toCleanString(data.twp || data.uwp || data.uwp_string, '');
+    const twpParts = rawTwp.includes(':') ? rawTwp.split(':').map((p) => p.trim()) : [];
+    const tl = Number(data.tl ?? data.tech_level ?? data.techLevel ?? (twpParts[7] !== undefined ? twpParts[7] : 3));
+    const ml = Number(data.ml ?? data.meta_level ?? data.metaLevel ?? (twpParts[8] !== undefined ? twpParts[8] : 1));
+    const lawVal = Number(data.law_level ?? data.lawLevel ?? (twpParts[6] !== undefined ? twpParts[6] : 4));
+    const rawStarport = toCleanString(data.starport || data.starport_class || twpParts[0], 'C');
+    const starportCode = rawStarport.replace(/^Class\s+/i, '').trim().charAt(0).toUpperCase() || 'C';
+    const starport = toCleanString(data.starport_label, `Class ${starportCode}`);
     const worldType = toCleanString(data.world_type || data.classification, 'Terrestrial');
+    const expectedMarketCap = Number.isFinite(tl) ? tl * 5 + 10 : 25;
+    const marketCapCr = Number(data.market_cap_cr ?? expectedMarketCap);
+    const hasValidTelemetry =
+      Number.isFinite(tl) && tl >= 0 && tl <= 5 && Number.isFinite(ml) && ml >= 0 && ml <= 6 && /^[A-EX]$/.test(starportCode);
+
     return {
       title: 'Universal World Profile Check',
       isProperty: false,
       unit: 'TL',
-      primaryCostLabel: `TL ${tl} • ${starport}`,
-      primaryValue: `TL ${tl} • ${starport}`,
-      secondaryLabel: worldType,
+      primaryCostLabel: `TL ${tl} / ML ${ml} • ${starport}`,
+      primaryValue: `TL ${tl} / ML ${ml} • ${starport}`,
+      secondaryLabel: `${worldType} • Native Cap CR ${marketCapCr}`,
       expectedValue: tl,
       actualValue: tl,
-      status: 'valid',
-      statusLabel: '✓ UWP WORLD PROFILE VALID',
-      summary: '✓ UWP WORLD PROFILE VALID',
-      formulaSummary: 'Universal World Profile (UWP) = Starport + Gravity + Atmosphere + BioZone + TL/Law Level',
+      status: hasValidTelemetry ? 'valid' : 'warning',
+      statusLabel: hasValidTelemetry ? '✓ TWP WORLD PROFILE VALID' : '⚠ TWP TELEMETRY INCOMPLETE',
+      summary: hasValidTelemetry ? '✓ TWP WORLD PROFILE VALID' : '⚠ TWP TELEMETRY INCOMPLETE',
+      formulaSummary: '9-Digit TWP = Starport:Size:Atmos:Hydro:Pop:Gov:Law:TL:ML • Native Market Cap (LAW-56) = (TL × 5) + 10 CR',
       breakdown: [
         {
           label: 'Biome & Starport Class',
           value: `${worldType} (${starport})`,
-          target: 'UWP Standard',
+          target: rawTwp || 'TWP Standard',
+          status: hasValidTelemetry ? 'valid' : 'warning',
+          note: `Gravity: ${toCleanString(data.gravity, '1.0G')} | Atmosphere: ${toCleanString(
+            data.atmosphere_label || data.atmosphere_summary || data.atmosphere,
+            'Breathable'
+          )}`
+        },
+        {
+          label: 'Tech, Metafocus & Law Thresholds',
+          value: `TL ${tl} / ML ${ml} • Law ${lawVal} • Cap CR ${marketCapCr}`,
+          target: `Cap CR ${expectedMarketCap} (LAW-56)`,
           status: 'valid',
-          note: `Gravity: ${toCleanString(data.gravity, '1.0G')} | Atmosphere: ${toCleanString(data.atmosphere, 'Breathable')}`
+          note: toCleanString(data.controlling_polity || data.dominant_faction, 'Independent World')
+        }
+      ],
+      syncPatch: null
+    };
+  }
+
+  if (key === 'philosophy' || key === 'philosophies') {
+    const coreTenet = toCleanString(data.core_tenet || data.coreDogmaTenets, '');
+    const description = toCleanString(data.description || data.cosmologyWorldview, '');
+    const adherents = toCleanString(data.adherents || data.origin, '');
+    const orientation = toCleanString(data.resonance_orientation || data.practices || data.ritualsPractices, '');
+    const isComplete = Boolean(coreTenet && description);
+
+    return {
+      title: 'Philosophy & Resonance Doctrine Check',
+      isProperty: false,
+      unit: 'Doctrine',
+      primaryCostLabel: '0 CP • Lore Doctrine',
+      primaryValue: '0 CP',
+      secondaryLabel: toCleanString(data.classification, 'Resonance Doctrine'),
+      expectedValue: 0,
+      actualValue: 0,
+      status: isComplete ? 'valid' : 'warning',
+      statusLabel: isComplete ? '✓ CANONICAL DOCTRINE VALID' : '⚠ DOCTRINE FIELDS INCOMPLETE',
+      summary: isComplete ? '✓ CANONICAL DOCTRINE VALID' : '⚠ DOCTRINE FIELDS INCOMPLETE',
+      formulaSummary: 'Philosophical & Resonance Doctrines anchor worldviews, adoptions, and LAW-37 secular/theological distinction at 0 CP.',
+      breakdown: [
+        {
+          label: 'Core Tenet',
+          value: coreTenet || 'Missing Core Tenet',
+          target: 'Defined Tenet',
+          status: coreTenet ? 'valid' : 'warning',
+          note: orientation || 'Resonance orientation'
+        },
+        {
+          label: 'Adherents & Origin',
+          value: adherents || 'Unspecified',
+          target: 'Linked Polity / Species',
+          status: adherents ? 'valid' : 'warning',
+          note: toCleanString(data.institutionalStructure, 'Doctrine adherents')
+        }
+      ],
+      syncPatch: null
+    };
+  }
+
+  if (key === 'mechanics' || key === 'rules') {
+    const formula = toCleanString(data.formula || data.mechanic_formula, '');
+    const desc = toCleanString(data.description || data.rules_text || data.summary, '');
+    const hasCore = Boolean(formula && desc);
+    return {
+      title: 'BASTION Core Mechanic / Law Check',
+      isProperty: false,
+      unit: 'Rule',
+      primaryCostLabel: data.rule_number ? `Rule ${data.rule_number} • Core Law` : 'Core Law',
+      primaryValue: formula || 'Defined',
+      secondaryLabel: toCleanString(data.governance_scope || data.citation, 'BASTION Core Formula'),
+      expectedValue: 0,
+      actualValue: 0,
+      status: hasCore ? 'valid' : 'warning',
+      statusLabel: hasCore ? '✓ CORE MECHANIC VALID' : '⚠ MECHANIC FORMULA INCOMPLETE',
+      summary: hasCore ? '✓ CORE MECHANIC VALID' : '⚠ MECHANIC FORMULA INCOMPLETE',
+      formulaSummary: formula || 'Canonical BASTION Axiom / Equation',
+      breakdown: [
+        {
+          label: 'Canonical Formula / Equation',
+          value: formula || 'Missing formula',
+          target: 'Defined Rule',
+          status: formula ? 'valid' : 'warning',
+          note: toCleanString(data.governance_scope, 'Core system resolution law')
         }
       ],
       syncPatch: null

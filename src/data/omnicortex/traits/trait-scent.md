@@ -8,8 +8,11 @@ costs:
   cp: 1
   bp: 1
 description: >-
-  Identify by smell, +4 to Track and Medical Diagnosis (as Analytical Sense of
-  Smell).
+  Olfactory epithelium identifies individuals and substances by odor within 30
+  ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via
+  Knowledge (Survival) and +4 to Knowledge (Medicine) olfactory diagnosis
+  (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP]
+  per LAW-28).
 modifiers:
   - target: Track
     type: skill
@@ -21,16 +24,18 @@ modifiers:
     value: 4
     mode: inherent
     description: +4 to Medical Diagnosis as Analytical Sense of Smell
+ssot_name: Scent
+classification: Sensory / Physical
 ---
 # Scent
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Heightened olfactory receptors capable of identifying individuals, trails, and biochemical states by smell.
+Olfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Knowledge (Medicine) olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).
 
 ## Mechanics & Benefit
-Identify by smell; +4 to Track and Medical Diagnosis checks
+Olfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Knowledge (Medicine) olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).

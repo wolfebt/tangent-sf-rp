@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 4
   bp: 4
-description: 'Undead, Elementals and others not classified as Living by normal standards.'
+description: >-
+  Classifies hybrid or transitional beings (Half-Undead, Bound Elementals,
+  Living Constructs) as non-living for biological targeting, life-detection
+  sensors, and pathogen/toxin immunity interactions.
 modifiers: []
+ssot_name: Non-Living
+classification: Meta
 ---
 # Non-Living
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-Animated construct, elemental, or undead state devoid of standard organic biology.
+Classifies hybrid or transitional beings (Half-Undead, Bound Elementals, Living Constructs) as non-living for biological targeting, life-detection sensors, and pathogen/toxin immunity interactions.
 
 ## Mechanics & Benefit
-Not classified as Living; immune to biological effects, bleed, sleep, poison, and disease
+Classifies hybrid or transitional beings (Half-Undead, Bound Elementals, Living Constructs) as non-living for biological targeting, life-detection sensors, and pathogen/toxin immunity interactions.

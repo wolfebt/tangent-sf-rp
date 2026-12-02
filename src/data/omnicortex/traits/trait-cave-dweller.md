@@ -7,23 +7,27 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: +4 bonus on Survival checks made underground.
+description: >-
+  Subterranean orientation grants a +4 species bonus on Knowledge (Survival)
+  checks made underground or inside cavern networks.
 modifiers:
   - target: Survival
     type: skill
     value: 4
     mode: inherent
     description: +4 to Survival
+ssot_name: Cave Dweller
+classification: Trained
 ---
 # Cave Dweller
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Subterranean evolutionary heritage attuned to caverns, tunnels, and deep-crust environments.
+Subterranean orientation grants a +4 species bonus on Knowledge (Survival) checks made underground or inside cavern networks.
 
 ## Mechanics & Benefit
-+4 bonus on Survival checks made underground
+Subterranean orientation grants a +4 species bonus on Knowledge (Survival) checks made underground or inside cavern networks.

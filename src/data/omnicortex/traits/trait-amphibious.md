@@ -7,7 +7,9 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: 'Breathe Air and Water equally well, +10 to Swim Speed.'
+description: >-
+  Possesses dual gill/lung or cutaneous respiration to breathe air and water
+  equally well indefinitely, and gains +10 ft / +3 m to Swim Speed.
 modifiers:
   - target: move-swim
     type: combat
@@ -19,16 +21,18 @@ modifiers:
     value: 10
     mode: inherent
     description: +10 to Swim Speed
+ssot_name: Amphibious
+classification: Physical
 ---
 # Amphibious
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Dual respiratory organs and aquatic physiology suited to both terrestrial and submerged habitats.
+Possesses dual gill/lung or cutaneous respiration to breathe air and water equally well indefinitely, and gains +10 ft / +3 m to Swim Speed.
 
 ## Mechanics & Benefit
-Breathe air and water equally well, +10 ft to Swim Speed
+Possesses dual gill/lung or cutaneous respiration to breathe air and water equally well indefinitely, and gains +10 ft / +3 m to Swim Speed.

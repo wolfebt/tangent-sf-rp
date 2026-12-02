@@ -7,7 +7,11 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: '1/day, whenever taking damage, fly into frenzy for 1 min (+2 Sta/Str, –2 Defense).'
+description: >-
+  Once per day, immediately upon taking Vitality or Health damage, may enter an
+  adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2
+  Layer 5 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save;
+  zero Vitality/Health inflation), and -2 Defense.
 modifiers:
   - target: attr-strength
     value: 2
@@ -27,16 +31,18 @@ modifiers:
     mode: situational
     condition: During Frenzy
     description: '-2 Defense during Frenzy'
+ssot_name: Frenzy
+classification: Physical
 ---
 # Frenzy
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Adrenaline-fueled berserker response triggered by physical trauma in combat.
+Once per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 5 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.
 
 ## Mechanics & Benefit
-1/day when taking damage, enter frenzy for 1 minute (+2 Sta/Str, -2 Defense)
+Once per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 5 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.

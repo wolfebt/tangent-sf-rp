@@ -7,7 +7,9 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: '+1 bonus on Bluff, Disguise, and Knowledge (Culture) checks.'
+description: >-
+  Cosmopolitan adaptability grants a +1 species bonus on Bluff, Disguise, and
+  Knowledge (Culture) checks.
 modifiers:
   - target: Bluff
     type: skill
@@ -24,16 +26,18 @@ modifiers:
     value: 1
     mode: inherent
     description: +1 to Knowledge local
+ssot_name: Integrated
+classification: Social
 ---
 # Integrated
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Seamless cultural assimilation into cosmopolitan hubs and local social networks.
+Cosmopolitan adaptability grants a +1 species bonus on Bluff, Disguise, and Knowledge (Culture) checks.
 
 ## Mechanics & Benefit
-+1 bonus on Bluff, Disguise, and Knowledge (Culture) checks
+Cosmopolitan adaptability grants a +1 species bonus on Bluff, Disguise, and Knowledge (Culture) checks.

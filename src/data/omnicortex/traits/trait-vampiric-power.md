@@ -7,18 +7,24 @@ category: traits
 costs:
   cp: 4
   bp: 4
-description: Gain point in Physical Ability per 2 points of Sta drained (Lethal at 3+Sta).
+description: >-
+  Siphoning living essence grants +1 temporary Physical Attribute point (STR,
+  AGI, or STA) per 2 points of Stamina or Vitality drained from a living victim
+  (draining 3 + target's STA points in a single feeding proves lethal to the
+  host).
 modifiers: []
+ssot_name: Vampiric Power
+classification: Meta
 ---
 # Vampiric Power
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-Predatory life-drain metabolism that converts stolen vitality into raw physical power.
+Siphoning living essence grants +1 temporary Physical Attribute point (STR, AGI, or STA) per 2 points of Stamina or Vitality drained from a living victim (draining 3 + target's STA points in a single feeding proves lethal to the host).
 
 ## Mechanics & Benefit
-Gain +1 to a Physical Ability per 2 points of Stamina drained (Lethal at 3 + Sta)
+Siphoning living essence grants +1 temporary Physical Attribute point (STR, AGI, or STA) per 2 points of Stamina or Vitality drained from a living victim (draining 3 + target's STA points in a single feeding proves lethal to the host).

@@ -15,6 +15,7 @@ import {
   getEffectiveSkillBonus
 } from '../../../utils/combatUtils';
 import { resolveMetaSkillForInvocation } from '../../../utils/metaphysicsUtils';
+import { resolveAttuneKeyAttribute } from '../../../utils/metaKeyAbility';
 import { enrichItemWithModifiers } from '../../../engines/tangentModifierEngine';
 import FolioTooltip from '../shared/FolioTooltip';
 import { getSpeciesRestProfile } from '../../../engines/tangentRestEngine';
@@ -550,8 +551,15 @@ export const TacticalPlayView = ({
   }, [characterData]);
   const isMinimalRestSpecies = Boolean(speciesRestProfile.lightRestCountsAsFull || isSynthetic);
 
-  // Key Ability Modifier for Essence Recovery (Wisdom / Intellect)
-  const keyAbilityMod = Math.max(1, Math.max(attrWis, attrInt));
+  // Key Ability Modifier for Essence Recovery (Wisdom default, or Intellect / Charisma per tradition)
+  const resolvedMetaAttr = resolveAttuneKeyAttribute(characterData).attrKey;
+  const activeKeyAttrScore =
+    resolvedMetaAttr === 'attr-intellect'
+      ? attrInt
+      : resolvedMetaAttr === 'attr-charisma'
+        ? attrCha
+        : attrWis;
+  const keyAbilityMod = Math.max(1, activeKeyAttrScore);
 
   // Light Rests Tracking (max 4/day)
   const lightRestsToday = parseInt(characterData.light_rests_today || 0, 10);

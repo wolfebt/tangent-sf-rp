@@ -65,10 +65,11 @@ export const normalizeFeatureLookup = (raw) => {
   const str = typeof raw === 'object' ? (raw.name || raw.title || raw.id || '') : String(raw);
   const trimmed = str.trim();
   if (/^cat_/i.test(trimmed)) {
-    return trimmed.replace(/[-_]/g, ' ').trim().toLowerCase();
+    return trimmed.replace(/['’]/g, '').replace(/[-_]/g, ' ').trim().toLowerCase();
   }
   return trimmed
     .replace(/^(feature|trait|hindrance|disadvantage|general|special|ability|combat|discipline|karma|skill|exotic|social|mental)-/i, '')
+    .replace(/['’]/g, '')
     .replace(/[-_]/g, ' ')
     .trim()
     .toLowerCase();
@@ -600,7 +601,7 @@ export const getPillarFeatureRecommendations = (itemOrGroup, pillarSets, charact
         dotClass: theme.dotClass,
         badgeClass: theme.badgeClass,
         textClass: theme.textClass,
-        discountCount: matchResult.count || 1,
+        discountCount: pKey === 'occupation' ? 1 : (matchResult.count || 1),
         hasIndividualMatch: matchResult.hasIndividualMatch,
         hasCategoryMatch: matchResult.hasCategoryMatch,
         tooltip: `Recommended by ${theme.label}: ${detailLabel}`

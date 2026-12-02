@@ -7,7 +7,7 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Injected (Bite), DC 11 + 2xSta, Paralytic 1hr (Drugged on Success).'
+description: 'Injected (Bite), CR 11 + 2xSta, Paralytic 1hr (Drugged on Success).'
 modifiers: []
 ---
 # Venomous Saliva
@@ -18,7 +18,7 @@ modifiers: []
 **CP Cost**: 2
 
 ## Description
-Needle-like teeth deliver injected paralytic neurotoxin on bite (Injected DC 11 + 2xSta, Paralytic 1hr).
+Needle-like teeth deliver injected paralytic neurotoxin on bite (Injected CR 11 + 2xSta, Paralytic 1hr).
 
 ## Mechanics & Benefit
-Injected bite venom: DC 11 + 2xSta Fortitude save or suffer Paralytic condition for 1 hour (Drugged on save)
+Injected bite venom: CR 11 + 2xSta Fortitude save or suffer Paralytic condition for 1 hour (Drugged on save)

@@ -7,18 +7,24 @@ category: traits
 costs:
   cp: 2
   bp: 2
-description: 'Does not require sleep, may rest to regain metaphysical energy.'
+description: >-
+  Never requires unconscious biological sleep and is immune to sleep-deprivation
+  fatigue; enters a 4-hour lucid trance or diagnostic cycle to claim
+  once-per-24-hour Full Rest and 100 percent Essence recovery equivalence
+  (LAW-23).
 modifiers: []
+ssot_name: Sleepless
+classification: Physical
 ---
 # Sleepless
 
-**Category**: TRAITS
-**Tier**: Advanced
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Advanced  
+**Type**: Species Trait  
 **CP Cost**: 2
 
 ## Description
-Continuous neural cycle that eliminates the biological need for unconscious sleep.
+Never requires unconscious biological sleep and is immune to sleep-deprivation fatigue; enters a 4-hour lucid trance or diagnostic cycle to claim once-per-24-hour Full Rest and 100 percent Essence recovery equivalence (LAW-23).
 
 ## Mechanics & Benefit
-Does not require sleep; may rest consciously to regain metaphysical energy
+Never requires unconscious biological sleep and is immune to sleep-deprivation fatigue; enters a 4-hour lucid trance or diagnostic cycle to claim once-per-24-hour Full Rest and 100 percent Essence recovery equivalence (LAW-23).

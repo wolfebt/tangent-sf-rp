@@ -7,7 +7,9 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: Gain +2 bonus to Perception and Stealth checks versus one target.
+description: >-
+  Predatory focus grants a +2 species bonus on Alertness and Stealth checks
+  directed against one designated quarry at a time.
 modifiers:
   - target: Alertness
     type: skill
@@ -19,16 +21,18 @@ modifiers:
     value: 2
     mode: inherent
     description: +2 to Stealth
+ssot_name: Stalker
+classification: Trained
 ---
 # Stalker
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Focused predatory lock on a designated quarry.
+Predatory focus grants a +2 species bonus on Alertness and Stealth checks directed against one designated quarry at a time.
 
 ## Mechanics & Benefit
-+2 bonus to Perception and Stealth checks versus one designated target
+Predatory focus grants a +2 species bonus on Alertness and Stealth checks directed against one designated quarry at a time.

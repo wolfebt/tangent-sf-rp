@@ -1,12 +1,54 @@
 ---
 id: invocation-obscure
-name: OBSCURE
+v6_id: inv_illusion_obscure
+name: Obscure
+aliases:
+  - OBSCURE
 category: invocations
+invocation_type: Canonical Invocation
 discipline: Illusion
-description: OBSCURE invocation for Illusion reality manipulation.
+focus: Phantasm
+metafocus: Phantasm
+meta_skill: 'Illusion: Phantasm'
+discipline_ids:
+  - metafocus-illusion
+requisite_disciplines:
+  - metafocus-illusion
+classification: 'Illusion (Phantasm) \| Debuff \| [Sensory] [Deprivation]'
+role: Debuff \
+tags:
+  - Sensory
+  - Deprivation
+level: 2
+cr: 15
+base_difficulty_text: CR 15 (1 Essence baseline)
+manifestation_dc: 15
+baseDC: 15
+design_dc: 15
+essence_cost: 1
+focus_cost: 1
+karma_cost: 0
+overchannel_burn_per_essence: 2
+casting_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+cast_time: 1st/2nd+ Action on the LAW-45 Successive Action Track
+range: range-medium
+range_text: 'Medium (100 ft [30 m] + 10 ft [3 m] per Rank)'
+area: area-single-target
+area_text: >-
+  Single Creature (or 10 ft [3 m] + 5 ft [1.5 m]/Rank acoustic Silence sphere
+  when anchored onto space at Stage 2+ per 1.07.Metaphysics Q-206)
+duration: 1 Minute per Stage
+saving_throw: 'Willpower Save (2d10 + 2 + 2 x WIS against caster''s Attune Save CR, Negates)'
+resistance: 'Willpower Save (2d10 + 2 + 2 x WIS against caster''s Attune Save CR, Negates)'
 costs:
-  cp: 0
-  bp: 0
+  cp: 1
+  bp: 1
+  credits: 0
+  nodes: 0
+  sockets: 0
+  strain: 1
+  focus: 1
+  ap: 2
 modifiers: []
 recommended_species:
   - Whisper
@@ -35,31 +77,45 @@ keywords: >-
 negative_keywords: >-
   heavy bludgeoning, loud demolition, blunt honesty, stationary turret, brute
   assault
-discipline_ids:
-  - metafocus-illusion
-area: area-single-target
-range: range-medium
+description: >-
+  Psychically dampens or completely severs specific sensory input channels
+  (Sight inflicting Blinded, Hearing inflicting Deafened or localized acoustic
+  Silence, Smell/Olfactory) of a target (3.00.StatusEffects Q-240).
+mechanic: >-
+  Psychically dampens or completely severs specific sensory input channels
+  (**Sight** inflicting **Blinded**, **Hearing** inflicting **Deafened** or
+  localized acoustic *Silence*, **Smell/Olfactory**) of a target
+  (3.00.StatusEffects Q-240).
+
+
+  * **Sensory Channel Count:** Blocks **1 distinct sense per Stage**.
+
+  * **Exotic & Sensor Suppression:** At **Stage 3 and higher**, can suppress
+  exotic biological or technological senses (**Radar, Sonar, Thermographic /
+  Infrared, Echolocation, or Tremorsense**).
+scaling: >-
+  * **Sensory Channel Count:** Blocks **1 distinct sense per Stage**.
+
+  * **Exotic & Sensor Suppression:** At **Stage 3 and higher**, can suppress
+  exotic biological or technological senses (**Radar, Sonar, Thermographic /
+  Infrared, Echolocation, or Tremorsense**).
+source_doc: operator/metaphysics/4.00.Illusion
+schema_version: v6.309
 ---
-# OBSCURE Invocation
+# Obscure
 
-## Description & Ritual Details
+**Discipline**: Illusion (Phantasm)  
+**Classification**: Illusion (Phantasm) \| Debuff \| [Sensory] [Deprivation]  
+**Base Difficulty**: CR 15 (1 Essence baseline)  
+**Time**: 1st/2nd+ Action on the LAW-45 Successive Action Track  
+**Range**: Medium (100 ft [30 m] + 10 ft [3 m] per Rank)  
+**Area**: Single Creature (or 10 ft [3 m] + 5 ft [1.5 m]/Rank acoustic Silence sphere when anchored onto space at Stage 2+ per 1.07.Metaphysics Q-206)  
+**Duration**: 1 Minute per Stage  
+**Resistance**: Willpower Save (2d10 + 2 + 2 x WIS against caster's Attune Save CR, Negates)
 
-Classification: Illusion (Phantasm) | Debuff | [Sensory] [Deprivation]
+## Effect Description
+Psychically dampens or completely severs specific sensory input channels (**Sight** inflicting **Blinded**, **Hearing** inflicting **Deafened** or localized acoustic *Silence*, **Smell/Olfactory**) of a target (3.00.StatusEffects Q-240).
 
-Parameters:
-
-  - **Base Difficulty:** 15
-  - **Time:** Standard Action
-  - **Range:** Medium
-  - **Area:** Single Creature
-  - **Duration:** 1 Minute per Stage
-  - **Resistance:** Will Save (Negates)
-
-Effect Description:
-
-Dulls or completely blocks a specific sense (Sight, Hearing, Smell) of a target.
-
-**Scaling Function:**
-
-  - **Severity:** Number of Senses blocked = 1 per Stage.
-  - **Power:** At Stage 3+, can blind special senses (Radar/Thermo).
+## Scaling & Tactical Mechanics
+* **Sensory Channel Count:** Blocks **1 distinct sense per Stage**.
+* **Exotic & Sensor Suppression:** At **Stage 3 and higher**, can suppress exotic biological or technological senses (**Radar, Sonar, Thermographic / Infrared, Echolocation, or Tremorsense**).

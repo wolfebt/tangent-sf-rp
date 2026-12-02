@@ -7,7 +7,9 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: +1 racial bonus on all saving throws.
+description: >-
+  Subtle probability resonance grants a +1 species bonus on all six Saving
+  Throws (Might, Reflex, Fortitude, Reason, Willpower, Etiquette).
 modifiers:
   - target: Fortitude
     type: save
@@ -24,16 +26,18 @@ modifiers:
     value: 1
     mode: inherent
     description: +1 on all saving throws
+ssot_name: 'Lucky, Lesser'
+classification: Defensive
 ---
 # Lucky, Lesser
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Subtle probabilistic favor and instinct for avoiding catastrophe.
+Subtle probability resonance grants a +1 species bonus on all six Saving Throws (Might, Reflex, Fortitude, Reason, Willpower, Etiquette).
 
 ## Mechanics & Benefit
-+1 racial bonus on all saving throws
+Subtle probability resonance grants a +1 species bonus on all six Saving Throws (Might, Reflex, Fortitude, Reason, Willpower, Etiquette).

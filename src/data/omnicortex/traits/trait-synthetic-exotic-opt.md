@@ -8,19 +8,22 @@ costs:
   cp: 4
   bp: 4
 description: >-
-  Synthetic version of a Racial Trait or Special Feature. Req: Synthetic,
-  Multiple.
+  Custom-engineered cybernetic or picotech hardware equivalent of any 1
+  biological Species Trait or Special Feature (Multiple; Req: Synthetic
+  chassis).
 modifiers: []
+ssot_name: Synthetic Exotic Opt
+classification: Physical
 ---
 # Synthetic Exotic Opt
 
-**Category**: TRAITS
-**Tier**: Elite
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Elite  
+**Type**: Species Trait  
 **CP Cost**: 4
 
 ## Description
-Bespoke cyber-engineering that replicates organic racial traits via technological hardware.
+Custom-engineered cybernetic or picotech hardware equivalent of any 1 biological Species Trait or Special Feature (Multiple; Req: Synthetic chassis).
 
 ## Mechanics & Benefit
-Gain a synthetic version of any Racial Trait or Special Feature (Requires: Synthetic, Multiple)
+Custom-engineered cybernetic or picotech hardware equivalent of any 1 biological Species Trait or Special Feature (Multiple; Req: Synthetic chassis).

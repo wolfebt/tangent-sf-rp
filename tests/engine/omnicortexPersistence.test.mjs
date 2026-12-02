@@ -189,3 +189,96 @@ test('Omnicortex Persistence: Tombstones prevent deleted seeds from resurrecting
   const restoredAlterian = restored.find(s => s.id === 'species-aeld-alterian');
   assert.ok(restoredAlterian, 'Cleared tombstone allows canonical seed to reappear');
 });
+
+test('Omnicortex Persistence: Legacy v5 cached factions are purged when superseded by deprecated_v5 or v6 v5_id while homebrew stays intact', () => {
+  mockStorage.clear();
+
+  saveOmnicortexCustomEntry('factions', {
+    id: 'faction-auluran-clans',
+    name: 'Auluran Clans',
+    skill_package: ['Nature (+5)'],
+    updatedAt: '2026-06-01T00:00:00.000Z'
+  });
+  saveOmnicortexCustomEntry('factions', {
+    id: 'faction-radiant-impyrium',
+    name: 'Radiant Impyrium',
+    updatedAt: '2026-06-01T00:00:00.000Z'
+  });
+  saveOmnicortexCustomEntry('factions', {
+    id: 'entry_custom_faction_1',
+    name: 'Homebrew Rim Syndicate',
+    is_custom: true,
+    traits: ['Trait A', 'Trait B'],
+    updatedAt: '2026-06-01T00:00:00.000Z'
+  });
+
+  const docsFromFirestore = [
+    {
+      id: 'faction-auluran-clans',
+      name: 'Auluran Clans',
+      status: 'deprecated_v5',
+      _compendium: { source: 'official_compendium' }
+    },
+    {
+      id: 'faction_1_04_auluranclans',
+      v5_id: 'faction-auluran-clans',
+      name: 'The Auluran Clans / The Auluran Collective',
+      status: 'canonical',
+      traits: ['Pseudo-Symbiotic Graft Port & Olfactory Bio-Link', 'Immune-System Vigilance & Canopy Communion'],
+      _compendium: { source: 'official_compendium', ssot_version: '6.309', synced_at: '2026-12-02T10:00:00.000Z' }
+    },
+    {
+      id: 'faction_1_04_impyrium_radiant',
+      v5_id: 'faction-radiant-impyrium',
+      name: 'The Radiant Impyrium & Returned Grand Fleet',
+      status: 'canonical',
+      traits: ['Calculated Stoicism', 'Synchronized Halo Etiquette'],
+      _compendium: { source: 'official_compendium', ssot_version: '6.309', synced_at: '2026-12-02T10:00:00.000Z' }
+    }
+  ];
+
+  const merged = mergeSeedsWithDocs(docsFromFirestore, 'factions');
+  const ids = merged.map(f => f.id);
+
+  assert.ok(!ids.includes('faction-auluran-clans'), 'Legacy v5 Auluran cache entry must not resurrect alongside deprecated_v5/v6 docs');
+  assert.ok(!ids.includes('faction-radiant-impyrium'), 'Legacy v5 Radiant cache entry must not resurrect when superseded by v5_id');
+  assert.ok(ids.includes('faction_1_04_auluranclans'), 'Canonical v6 Auluran doc must remain present');
+  assert.ok(ids.includes('faction_1_04_impyrium_radiant'), 'Canonical v6 Radiant doc must remain present');
+  assert.ok(ids.includes('entry_custom_faction_1'), 'Explicit homebrew faction entry must remain preserved');
+
+  const storedAfterPurge = getOmnicortexCustomEntries().factions || {};
+  assert.equal(storedAfterPurge['faction-auluran-clans'], undefined, 'Superseded legacy Auluran cache entry should be purged from storage');
+  assert.equal(storedAfterPurge['faction-radiant-impyrium'], undefined, 'Superseded legacy Radiant cache entry should be purged from storage');
+  assert.ok(storedAfterPurge['entry_custom_faction_1'], 'Homebrew cache entry must remain in storage');
+});
+
+test('Omnicortex Persistence: Official v6 docs with newer _compendium.synced_at supersede older local cache without updatedAt', () => {
+  mockStorage.clear();
+
+  saveOmnicortexCustomEntry('factions', {
+    id: 'faction_1_04_auluranclans',
+    name: 'Stale Cached Auluran',
+    traits: [],
+    updatedAt: '2026-12-01T00:00:00.000Z'
+  });
+
+  const merged = mergeSeedsWithDocs([
+    {
+      id: 'faction_1_04_auluranclans',
+      v5_id: 'faction-auluran-clans',
+      name: 'The Auluran Clans / The Auluran Collective',
+      status: 'canonical',
+      traits: ['Pseudo-Symbiotic Graft Port & Olfactory Bio-Link', 'Immune-System Vigilance & Canopy Communion'],
+      _compendium: {
+        source: 'official_compendium',
+        ssot_version: '6.309',
+        synced_at: '2026-12-02T10:28:00.000Z'
+      }
+    }
+  ], 'factions');
+
+  const auluran = merged.find(f => f.id === 'faction_1_04_auluranclans');
+  assert.ok(auluran);
+  assert.equal(auluran.name, 'The Auluran Clans / The Auluran Collective');
+  assert.equal(auluran.traits.length, 2);
+});

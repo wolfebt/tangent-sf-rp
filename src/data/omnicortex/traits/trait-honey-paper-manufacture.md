@@ -23,4 +23,4 @@ modifiers: []
 Excretes biological adhesives, pulp, and amber ooze for nest building and restraint.
 
 ## Mechanics & Benefit
-Construct reinforced nests/barricades (DR 5, 30 SP); coat 10 ft areas in sticky amber ooze (DC 14 save)
+Construct reinforced nests/barricades (DR 5, 30 SP); coat 10 ft areas in sticky amber ooze (CR 14 save)

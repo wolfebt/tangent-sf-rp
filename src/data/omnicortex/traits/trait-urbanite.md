@@ -7,7 +7,9 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: +2 racial bonus on Diplomacy and Insight checks.
+description: >-
+  High-density civic conditioning grants a +2 species bonus on Diplomacy and
+  Insight checks.
 modifiers:
   - target: Diplomacy
     type: skill
@@ -19,16 +21,18 @@ modifiers:
     value: 2
     mode: inherent
     description: +2 to Insight
+ssot_name: Urbanite
+classification: Social
 ---
 # Urbanite
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Cosmopolitan intuition tuned to dense cityscapes, civic crowds, and social reading.
+High-density civic conditioning grants a +2 species bonus on Diplomacy and Insight checks.
 
 ## Mechanics & Benefit
-+2 racial bonus on Diplomacy and Insight checks
+High-density civic conditioning grants a +2 species bonus on Diplomacy and Insight checks.

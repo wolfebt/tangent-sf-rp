@@ -7,18 +7,23 @@ category: traits
 costs:
   cp: 1
   bp: 1
-description: Blindsense 30 feet against creatures touching the same body of water.
+description: >-
+  Lateral-line pressure receptors grant Blindsense out to 30 ft / 10 m against
+  any creature or moving object in contact with the same continuous body of
+  water.
 modifiers: []
+ssot_name: Water-Sense
+classification: Sensory
 ---
 # Water-Sense
 
-**Category**: TRAITS
-**Tier**: Basic
-**Type**: Species Trait
+**Category**: TRAITS  
+**Tier**: Basic  
+**Type**: Species Trait  
 **CP Cost**: 1
 
 ## Description
-Hydro-pressure lateral organs that detect movement and vibrations through liquid mediums.
+Lateral-line pressure receptors grant Blindsense out to 30 ft / 10 m against any creature or moving object in contact with the same continuous body of water.
 
 ## Mechanics & Benefit
-Blindsense 30 feet against creatures touching the same body of water
+Lateral-line pressure receptors grant Blindsense out to 30 ft / 10 m against any creature or moving object in contact with the same continuous body of water.
