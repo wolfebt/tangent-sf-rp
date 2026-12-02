@@ -431,7 +431,7 @@ test('BASTION AI Pipelines — End-to-End Remediation & Verification Suite', asy
     assert.equal(parsed.id, 'test_1');
   });
 
-  await t.test('Gemini Tool Schema Contract: Every array parameter in DBMFunctionRegistry declares items.type', () => {
+  await t.test('Gemini Tool Schema Contract: Every array declares items.type and every object declares non-empty properties', () => {
     const validateSchemaNode = (node, path) => {
       if (!node || typeof node !== 'object') return;
       if (node.type === 'array') {
@@ -441,7 +441,11 @@ test('BASTION AI Pipelines — End-to-End Remediation & Verification Suite', asy
         );
         validateSchemaNode(node.items, `${path}.items`);
       }
-      if (node.properties && typeof node.properties === 'object') {
+      if (node.type === 'object') {
+        assert.ok(
+          node.properties && typeof node.properties === 'object' && Object.keys(node.properties).length > 0,
+          `Object schema at ${path} must declare non-empty properties for Gemini functionDeclarations`
+        );
         for (const [propKey, propVal] of Object.entries(node.properties)) {
           validateSchemaNode(propVal, `${path}.properties.${propKey}`);
         }
@@ -455,5 +459,32 @@ test('BASTION AI Pipelines — End-to-End Remediation & Verification Suite', asy
         validateSchemaNode(decl.parameters, `${role}:${decl.name}.parameters`);
       }
     }
+  });
+
+  await t.test('audit_operator_cp_ledger accepts both array-form and legacy map-form skills', async () => {
+    const arraySkillsRes = await DBMFunctionRegistry.executeToolCall({
+      name: 'audit_operator_cp_ledger',
+      args: {
+        attributes: { strength: 2, agility: 3 },
+        skills: [
+          { name: 'Ballistic', rank: 8 },
+          { name: 'Stealth', rank: 6 },
+        ],
+        specializations: [{ name: 'Precision Rifle', parentSkill: 'Ballistic', rank: 2 }],
+        freeBackgroundSpUsed: 10,
+      },
+    });
+    const mapSkillsRes = await DBMFunctionRegistry.executeToolCall({
+      name: 'audit_operator_cp_ledger',
+      args: {
+        attributes: { strength: 2, agility: 3 },
+        skills: { Ballistic: 8, Stealth: 6 },
+        specializations: [{ name: 'Precision Rifle', parentSkill: 'Ballistic', rank: 2 }],
+        freeBackgroundSpUsed: 10,
+      },
+    });
+    assert.deepEqual(arraySkillsRes.breakdown, mapSkillsRes.breakdown);
+    assert.equal(arraySkillsRes.totalCpSpent, mapSkillsRes.totalCpSpent);
+    assert.deepEqual(arraySkillsRes.warnings, []);
   });
 });

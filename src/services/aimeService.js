@@ -388,9 +388,13 @@ export async function generateContent({
   const activeKey = apiKey || getGeminiApiKey();
   const hasProxyToken = hasInMemoryFirebaseIdToken(auth);
   const resolvedRole = resolveAimeRole(role, context);
-  const preferredPlatform = (typeof localStorage !== 'undefined' && localStorage.getItem('aiPlatform')) || 'gemini';
+  const rawPlatform = (typeof localStorage !== 'undefined' && localStorage.getItem('aiPlatform')) || '';
   const configuredEndpoint = localEndpoint || (typeof localStorage !== 'undefined' ? localStorage.getItem('customEndpoint') : null);
-  const isLocalActive = preferredPlatform === 'custom' || Boolean(configuredEndpoint);
+  const isLocalActive =
+    rawPlatform === 'custom' ||
+    rawPlatform === 'local' ||
+    Boolean(localEndpoint) ||
+    (!rawPlatform && Boolean(configuredEndpoint));
   const tierConfig = isLocalActive
     ? resolveIntelligenceTier({ actionText: prompt, userOverride: tierKey })
     : { key: 'cloud' };
@@ -565,9 +569,13 @@ export async function streamContent({
 }) {
   const activeKey = apiKey || getGeminiApiKey();
   const resolvedRole = resolveAimeRole(role, context);
-  const preferredPlatform = (typeof localStorage !== 'undefined' && localStorage.getItem('aiPlatform')) || 'gemini';
+  const rawPlatform = (typeof localStorage !== 'undefined' && localStorage.getItem('aiPlatform')) || '';
   const configuredEndpoint = localEndpoint || (typeof localStorage !== 'undefined' ? localStorage.getItem('customEndpoint') : null);
-  const isLocalActive = preferredPlatform === 'custom' || Boolean(configuredEndpoint);
+  const isLocalActive =
+    rawPlatform === 'custom' ||
+    rawPlatform === 'local' ||
+    Boolean(localEndpoint) ||
+    (!rawPlatform && Boolean(configuredEndpoint));
   const tierConfig = isLocalActive
     ? resolveIntelligenceTier({ actionText: prompt, userOverride: tierKey })
     : { key: 'cloud' };
@@ -679,9 +687,13 @@ export async function streamChatContent({
   const activeKey = apiKey || getGeminiApiKey();
   const resolvedRole = resolveAimeRole(role, context);
   const lastUserMsg = messages && messages.length > 0 ? messages[messages.length - 1]?.content : '';
-  const preferredPlatform = (typeof localStorage !== 'undefined' && localStorage.getItem('aiPlatform')) || 'gemini';
+  const rawPlatform = (typeof localStorage !== 'undefined' && localStorage.getItem('aiPlatform')) || '';
   const configuredEndpoint = localEndpoint || (typeof localStorage !== 'undefined' ? localStorage.getItem('customEndpoint') : null);
-  const isLocalActive = preferredPlatform === 'custom' || Boolean(configuredEndpoint);
+  const isLocalActive =
+    rawPlatform === 'custom' ||
+    rawPlatform === 'local' ||
+    Boolean(localEndpoint) ||
+    (!rawPlatform && Boolean(configuredEndpoint));
   const tierConfig = isLocalActive
     ? resolveIntelligenceTier({ actionText: lastUserMsg, userOverride: tierKey })
     : { key: 'cloud' };

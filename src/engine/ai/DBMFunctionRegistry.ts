@@ -180,8 +180,16 @@ export class DBMFunctionRegistryService {
               }
             },
             skills: {
-              type: 'object',
-              description: 'Map of Base Skill Name -> Rank (0-20)'
+              type: 'array',
+              description: 'List of Base Skill entries ({ name, rank }) with Rank 0-20',
+              items: {
+                type: 'object',
+                properties: {
+                  name: { type: 'string', description: 'Canonical Base Skill name (e.g. Ballistic, Athletics)' },
+                  rank: { type: 'integer', description: 'Base Skill rank (0-20)' }
+                },
+                required: ['name', 'rank']
+              }
             },
             specializations: {
               type: 'array',
@@ -688,9 +696,22 @@ export class DBMFunctionRegistryService {
           }
         }
 
+        const skillsMap: Record<string, number> = {};
+        if (Array.isArray(skills)) {
+          for (const entry of skills) {
+            if (!entry || typeof entry !== 'object') continue;
+            const skName = String(entry.name || entry.skill || '').trim();
+            if (!skName) continue;
+            skillsMap[skName] = Math.max(0, Number(entry.rank) || 0);
+          }
+        } else if (skills && typeof skills === 'object') {
+          for (const [skName, rawRank] of Object.entries(skills)) {
+            skillsMap[skName] = Math.max(0, Number(rawRank) || 0);
+          }
+        }
+
         let totalBaseSkillRanks = 0;
-        for (const [skName, rawRank] of Object.entries(skills || {})) {
-          const rank = Math.max(0, Number(rawRank) || 0);
+        for (const [skName, rank] of Object.entries(skillsMap)) {
           totalBaseSkillRanks += rank;
           if (rank > 20) {
             warnings.push(`Base Skill "${skName}" (${rank}) exceeds maximum Base Skill ceiling (Rank 20). Ranks 21-30 require a Specialization (1-10).`);
@@ -705,7 +726,7 @@ export class DBMFunctionRegistryService {
             if (!spec) continue;
             const sRank = Math.max(0, Number(spec.rank) || 0);
             totalSpecRanks += sRank;
-            const parentRank = Number(skills?.[spec.parentSkill] ?? 0);
+            const parentRank = Number(skillsMap[spec.parentSkill] ?? 0);
             if (parentRank < 6) {
               warnings.push(`Specialization "${spec.name}" requires parent Base Skill "${spec.parentSkill}" at Rank 6+ (currently ${parentRank}).`);
             }

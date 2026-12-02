@@ -1,5 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { Shield, Dna, Globe, Briefcase, Activity, FileText, Pin } from 'lucide-react';
 import DraggablePanel from '../../pages/Foundry/MapMaker/map/DraggablePanel';
 import { useFolio } from '../../context/FolioContext';
@@ -15,6 +17,7 @@ import {
   generateSelectiveFields,
   parseAndEnrichBastionTurnPayload,
   summarizeUniverseForBastion,
+  getActiveAiTransportInfo,
 } from '../../services/bastionService';
 import {
   synthesizeCharacterWithBastion,
@@ -205,6 +208,9 @@ const BastionDrawer = ({ isOpen, onClose }) => {
   const [isMinimized, setIsMinimized] = useState(false);
   const [openToolProofs, setOpenToolProofs] = useState({});
   const messagesEndRef = useRef(null);
+  const chatInputRef = useRef(null);
+  const requestSeqRef = useRef(0);
+  const [transportInfo, setTransportInfo] = useState(() => getActiveAiTransportInfo());
 
   const isFoundryRoute = Boolean(location?.pathname?.startsWith('/foundry'));
   const isDbmOrCompendiumRoute = Boolean(
@@ -249,12 +255,17 @@ const BastionDrawer = ({ isOpen, onClose }) => {
   );
 
   const storedThreadMessages = getThreadMessages ? getThreadMessages(activeThreadKey) : null;
-  const messages =
-    storedThreadMessages && storedThreadMessages.length > 0
-      ? storedThreadMessages
-      : getThreadMessages
-      ? defaultGreeting
-      : fallbackMessages;
+  const hasStoredMessages = Array.isArray(storedThreadMessages) && storedThreadMessages.length > 0;
+  const messages = hasStoredMessages
+    ? storedThreadMessages
+    : getThreadMessages
+    ? defaultGreeting
+    : fallbackMessages;
+  const isCleanDefaultGreeting =
+    !hasStoredMessages &&
+    messages.length === 1 &&
+    Boolean(messages[0]?.isGreeting);
+  const activeMsgCount = isCleanDefaultGreeting ? 0 : messages.length;
 
   const setMessages = useCallback(
     (updater) => {
@@ -274,6 +285,26 @@ const BastionDrawer = ({ isOpen, onClose }) => {
   const [isChatLoading, setIsChatLoading] = useState(false);
   const [copiedConversation, setCopiedConversation] = useState(false);
   const [copiedBlockIdx, setCopiedBlockIdx] = useState(null);
+  const canClearThread = isChatLoading || !isCleanDefaultGreeting;
+
+  // Refresh live AI transport indicator when drawer opens or Settings updates
+  useEffect(() => {
+    const syncTransport = () => setTransportInfo(getActiveAiTransportInfo());
+    syncTransport();
+    window.addEventListener('storage', syncTransport);
+    window.addEventListener('tangent-ai-config-updated', syncTransport);
+    return () => {
+      window.removeEventListener('storage', syncTransport);
+      window.removeEventListener('tangent-ai-config-updated', syncTransport);
+    };
+  }, [isOpen]);
+
+  // Cancel in-flight request updates when switching threads (Architect <-> Operator Preview / Group Lens)
+  useEffect(() => {
+    requestSeqRef.current += 1;
+    setIsChatLoading(false);
+    setOpenToolProofs({});
+  }, [activeThreadKey]);
 
   // Auto-scroll to newest message when open on chat tab
   useEffect(() => {
@@ -282,16 +313,8 @@ const BastionDrawer = ({ isOpen, onClose }) => {
     }
   }, [messages, isChatLoading, isOpen, activeTab]);
 
-  // Consume queued prompts from BastionContext or legacy window custom events
   useEffect(() => {
-    if (queuedPrompt?.text) {
-      setActiveTab('chat');
-      setInputVal(queuedPrompt.text);
-      consumeQueuedPrompt?.();
-    }
-  }, [queuedPrompt, consumeQueuedPrompt, setActiveTab]);
-
-  useEffect(() => {
+    if (consumeQueuedPrompt) return undefined;
     const handlePrefillPrompt = (e) => {
       const prefill = e?.detail?.prompt;
       if (prefill && typeof prefill === 'string' && prefill.trim()) {
@@ -307,9 +330,11 @@ const BastionDrawer = ({ isOpen, onClose }) => {
       window.removeEventListener('toggle-bastion-drawer', handlePrefillPrompt);
       window.removeEventListener('open-bastion-drawer', handlePrefillPrompt);
     };
-  }, [setActiveTab]);
+  }, [consumeQueuedPrompt, setActiveTab]);
 
   const handleClearChat = useCallback(() => {
+    requestSeqRef.current += 1;
+    setIsChatLoading(false);
     if (clearThreadMessages) {
       clearThreadMessages(activeThreadKey);
     } else {
@@ -628,6 +653,8 @@ const BastionDrawer = ({ isOpen, onClose }) => {
   };
 
   const runBastionQuery = async (userText, baseHistory, replaceAtIdx = null) => {
+    const reqSeq = ++requestSeqRef.current;
+
     // Check for /roll command
     if (userText.startsWith('/roll')) {
       const rollResult = parseRollCommand(userText);
@@ -750,6 +777,7 @@ const BastionDrawer = ({ isOpen, onClose }) => {
       customDirectives,
       safetyBoundaries,
       onStreamChunk: (_delta, fullSoFar) => {
+        if (requestSeqRef.current !== reqSeq) return;
         setMessages(prev =>
           prev.map((m, i) => {
             if (replaceAtIdx !== null && i === replaceAtIdx) {
@@ -776,6 +804,7 @@ const BastionDrawer = ({ isOpen, onClose }) => {
         pathname: location?.pathname || '/'
       }
     });
+    if (requestSeqRef.current !== reqSeq) return;
     setIsChatLoading(false);
 
     const replyMsg = {
@@ -807,23 +836,48 @@ const BastionDrawer = ({ isOpen, onClose }) => {
     });
   };
 
+  const submitPromptText = async (rawPrompt) => {
+    const cleanPrompt = String(rawPrompt || '').trim();
+    if (!cleanPrompt || isChatLoading) return;
+    if (cleanPrompt.toLowerCase() === '/clear' || cleanPrompt.toLowerCase() === '/reset') {
+      handleClearChat();
+      return;
+    }
+    const historySnapshot = [...messages];
+    setMessages([...messages, { sender: 'user', text: cleanPrompt }]);
+    await runBastionQuery(cleanPrompt, historySnapshot, null);
+  };
+
+  // Consume queued prompts from BastionContext (auto-sending when requested)
+  useEffect(() => {
+    if (!queuedPrompt?.text) return;
+    const text = String(queuedPrompt.text).trim();
+    const shouldAutoSend = queuedPrompt.autoSend !== false;
+    setActiveTab('chat');
+    consumeQueuedPrompt?.();
+    if (!text) return;
+    if (shouldAutoSend && !isChatLoading) {
+      submitPromptText(text);
+    } else {
+      setInputVal(text);
+      setTimeout(() => chatInputRef.current?.focus?.(), 0);
+    }
+  }, [queuedPrompt, consumeQueuedPrompt, setActiveTab]);
+
   const handleSendChat = async (e) => {
     if (e?.preventDefault) e.preventDefault();
     if (!inputVal.trim() || isChatLoading) return;
 
     const userText = inputVal.trim();
-    if (userText.toLowerCase() === '/clear' || userText.toLowerCase() === '/reset') {
-      setInputVal('');
-      handleClearChat();
-      return;
-    }
-
-    const historySnapshot = [...messages];
-    const newMessages = [...messages, { sender: 'user', text: userText }];
-    setMessages(newMessages);
     setInputVal('');
+    await submitPromptText(userText);
+  };
 
-    await runBastionQuery(userText, historySnapshot, null);
+  const handleChatInputKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSendChat();
+    }
   };
 
   const handleRetryBlock = async (blockIdx) => {
@@ -859,11 +913,7 @@ const BastionDrawer = ({ isOpen, onClose }) => {
   };
 
   const handleSelectPromptFromGem = async (promptText) => {
-    const cleanPrompt = String(promptText || '').trim();
-    if (isChatLoading || !cleanPrompt) return;
-    const historySnapshot = [...messages];
-    setMessages(prev => [...prev, { sender: 'user', text: cleanPrompt }]);
-    await runBastionQuery(cleanPrompt, historySnapshot, null);
+    await submitPromptText(promptText);
   };
 
   const handleExpandPoint = async (pointTitle) => {
@@ -1072,16 +1122,36 @@ const BastionDrawer = ({ isOpen, onClose }) => {
           {/* Tab 1: Chatbot */}
           {activeTab === 'chat' && (
             <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#0d1117]/80">
-              {/* Session Status, Copy Conversation & Clear Chat Bar */}
-              <div className="px-3.5 py-1.5 bg-slate-950/90 border-b border-slate-800/80 flex items-center justify-between text-[10px] font-mono shrink-0">
-                <span className="text-slate-400 flex items-center gap-1.5 truncate">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+              {/* Session Status, Transport Pill, Copy Conversation & Clear Chat Bar */}
+              <div className="px-3.5 py-1.5 bg-slate-950/90 border-b border-slate-800/80 flex items-center justify-between gap-2 text-[10px] font-mono shrink-0">
+                <span className="text-slate-400 flex items-center gap-1.5 min-w-0">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                      transportInfo.mode === 'offline'
+                        ? 'bg-amber-400'
+                        : transportInfo.mode === 'local_llm'
+                        ? 'bg-cyan-400'
+                        : 'bg-emerald-400'
+                    }`}
+                  />
                   <span className="truncate">
                     {sessionState?.isArchitect
-                      ? `Architect Thread (${messages.length})`
+                      ? `Architect Thread (${activeMsgCount})`
                       : sessionState?.isOperatorPreview
-                      ? `Preview Thread • ${sessionState.focusedGroup?.name || 'Solo'} (${messages.length})`
-                      : `Your Session (${messages.length})`}
+                      ? `Preview Thread • ${sessionState.focusedGroup?.name || 'Solo'} (${activeMsgCount})`
+                      : `Your Session (${activeMsgCount})`}
+                  </span>
+                  <span
+                    className={`px-1.5 py-0.2 rounded border text-[9px] font-bold uppercase tracking-tight shrink-0 ${
+                      transportInfo.mode === 'offline'
+                        ? 'bg-amber-950/60 border-amber-500/40 text-amber-300'
+                        : transportInfo.mode === 'local_llm'
+                        ? 'bg-cyan-950/60 border-cyan-500/40 text-cyan-300'
+                        : 'bg-emerald-950/60 border-emerald-500/40 text-emerald-300'
+                    }`}
+                    title={transportInfo.detail}
+                  >
+                    {transportInfo.label}
                   </span>
                 </span>
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -1100,9 +1170,9 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                   <button
                     type="button"
                     onClick={handleClearChat}
-                    disabled={messages.length <= 1}
+                    disabled={!canClearThread}
                     className={`px-2 py-0.5 rounded border text-[10px] font-mono font-bold uppercase tracking-wider transition-colors flex items-center gap-1 ${
-                      messages.length <= 1
+                      !canClearThread
                         ? 'bg-slate-900/50 border-slate-800 text-slate-600 cursor-not-allowed'
                         : 'bg-rose-950/50 hover:bg-rose-900/70 border-rose-500/40 text-rose-300 cursor-pointer'
                     }`}
@@ -1136,6 +1206,9 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                   const resolvedGems = hasStoredTurnMeta
                     ? msg.gems || []
                     : derivedPayload?.gems || [];
+                  const displayText = derivedPayload
+                    ? derivedPayload.cleanText
+                    : msg.text || (msg.isStreaming ? '…' : '');
 
                   const senderLabel = isUser
                     ? sessionState?.isArchitect
@@ -1154,11 +1227,11 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                         {senderLabel}
                       </span>
                       <div
-                        className={`p-3 rounded-lg max-w-[90%] leading-relaxed whitespace-pre-wrap ${
+                        className={`p-3 rounded-lg max-w-[90%] leading-relaxed ${
                           isUser
-                            ? 'bg-cyan-950 text-cyan-200 border border-cyan-500/40 rounded-br-none font-sans'
+                            ? 'whitespace-pre-wrap bg-cyan-950 text-cyan-200 border border-cyan-500/40 rounded-br-none font-sans'
                             : msg.isRoll
-                            ? 'bg-amber-950/60 text-amber-200 border border-amber-500/60 font-mono shadow-[0_0_10px_rgba(245,158,11,0.2)]'
+                            ? 'whitespace-pre-wrap bg-amber-950/60 text-amber-200 border border-amber-500/60 font-mono shadow-[0_0_10px_rgba(245,158,11,0.2)]'
                             : msg.isHalted
                             ? 'bg-slate-900 text-slate-200 border border-amber-500/60 rounded-bl-none font-sans'
                             : 'bg-slate-900 text-slate-200 border border-slate-800 rounded-bl-none font-sans'
@@ -1178,9 +1251,15 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                             )}
                           </div>
                         )}
-                        <div>
-                          {derivedPayload ? derivedPayload.cleanText : (msg.text || (msg.isStreaming ? '…' : ''))}
-                        </div>
+                        {isUser || msg.isRoll ? (
+                          <div>{displayText}</div>
+                        ) : (
+                          <div className="space-y-1.5 text-slate-200 break-words [&_strong]:text-cyan-200 [&_em]:text-slate-300 [&_code]:bg-slate-950 [&_code]:px-1 [&_code]:py-0.5 [&_code]:rounded [&_code]:font-mono [&_code]:text-[11px] [&_pre]:bg-slate-950 [&_pre]:p-2.5 [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-slate-800 [&_pre]:overflow-x-auto [&_ul]:list-disc [&_ul]:pl-4 [&_ul]:space-y-1 [&_ol]:list-decimal [&_ol]:pl-4 [&_ol]:space-y-1 [&_blockquote]:border-l-2 [&_blockquote]:border-cyan-500/50 [&_blockquote]:pl-2.5 [&_blockquote]:text-slate-300 [&_blockquote]:italic [&_h1]:text-sm [&_h1]:font-bold [&_h1]:text-cyan-300 [&_h2]:text-xs [&_h2]:font-bold [&_h2]:text-cyan-300 [&_h3]:text-xs [&_h3]:font-semibold [&_h3]:text-cyan-200 [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-slate-700 [&_th]:px-2 [&_th]:py-1 [&_th]:bg-slate-950 [&_td]:border [&_td]:border-slate-800 [&_td]:px-2 [&_td]:py-1">
+                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                              {displayText}
+                            </ReactMarkdown>
+                          </div>
+                        )}
 
                         {/* Deterministic Engine Math Proof Pill & Collapsible Drawer */}
                         {!isUser && toolCalls.length > 0 && (
@@ -1254,15 +1333,17 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                             >
                               <span>{copiedBlockIdx === idx ? '✓ Copied' : '📋 Copy'}</span>
                             </button>
-                            <button
-                              type="button"
-                              disabled={isChatLoading}
-                              onClick={() => handleRetryBlock(idx)}
-                              className="px-2 py-0.5 rounded bg-slate-950/80 hover:bg-cyan-950/80 border border-slate-700/70 hover:border-cyan-500/50 text-slate-300 hover:text-cyan-300 transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50"
-                              title="Retry / regenerate this response"
-                            >
-                              <span>🔄 Retry</span>
-                            </button>
+                            {!msg.isGreeting && (
+                              <button
+                                type="button"
+                                disabled={isChatLoading}
+                                onClick={() => handleRetryBlock(idx)}
+                                className="px-2 py-0.5 rounded bg-slate-950/80 hover:bg-cyan-950/80 border border-slate-700/70 hover:border-cyan-500/50 text-slate-300 hover:text-cyan-300 transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                                title="Retry / regenerate this response"
+                              >
+                                <span>🔄 Retry</span>
+                              </button>
+                            )}
                           </div>
                         )}
                       </div>
@@ -1279,21 +1360,24 @@ const BastionDrawer = ({ isOpen, onClose }) => {
               </div>
 
               {/* Input Box */}
-              <form onSubmit={handleSendChat} className="p-3 bg-slate-950 border-t border-slate-800 flex gap-2 shrink-0">
-                <input
-                  type="text"
+              <form onSubmit={handleSendChat} className="p-3 bg-slate-950 border-t border-slate-800 flex items-end gap-2 shrink-0">
+                <textarea
+                  ref={chatInputRef}
+                  rows={1}
                   value={inputVal}
                   onChange={(e) => setInputVal(e.target.value)}
+                  onKeyDown={handleChatInputKeyDown}
                   placeholder={
                     sessionState?.isArchitect
-                      ? 'Ask a rule, price gear, /roll 2d10+6 vs 15, or [X]...'
-                      : 'Ask a rule, check your build, /roll 2d10+4 vs 15, or [X]...'
+                      ? 'Ask a rule, price gear, /roll 2d10+6 vs 15, or [X]... (Shift+Enter for newline)'
+                      : 'Ask a rule, check your build, /roll 2d10+4 vs 15, or [X]... (Shift+Enter for newline)'
                   }
-                  className="flex-1 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded px-3 py-2 text-xs text-slate-100 outline-none font-mono"
+                  className="flex-1 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded px-3 py-2 text-xs text-slate-100 outline-none font-mono resize-none max-h-24"
                 />
                 <button
                   type="submit"
-                  className="px-3.5 py-2 bg-cyan-950 hover:bg-cyan-900 border border-cyan-500/60 text-cyan-300 rounded text-xs font-bold uppercase tracking-wider cursor-pointer"
+                  disabled={isChatLoading || !inputVal.trim()}
+                  className="px-3.5 py-2 bg-cyan-950 hover:bg-cyan-900 disabled:bg-slate-900 disabled:border-slate-800 disabled:text-slate-600 disabled:cursor-not-allowed border border-cyan-500/60 text-cyan-300 rounded text-xs font-bold uppercase tracking-wider cursor-pointer shrink-0"
                 >
                   Send
                 </button>
@@ -2694,7 +2778,7 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                   <div>• <strong>Voice Register:</strong> Modern Minimalist — concise, direct, analytical prose with zero filler or artificial terminal roleplay.</div>
                   <div className="text-amber-300">• <strong>Strict Missing-Data Halt:</strong> Always halts and informs {sessionState?.isArchitect ? 'us' : 'you'} when requested lore, items, or parameters are absent from the archive. Extrapolates via Modular Matrices <strong>only when explicitly requested</strong>.</div>
                   <div>• <strong>Turn Cadence:</strong> Pre-generates collapsible <strong>Follow up</strong> appends (hidden until clicked) plus clickable <strong>◆ Continuation Gems</strong> per point.</div>
-                  <div>• <strong>CRISP Visual Engine:</strong> Generates 3-block Hi-Fi Ink prompts (Presets A–F + 10 Canonical Faction Skins) on visual art requests.</div>
+                  <div>• <strong>CRISP Visual Engine:</strong> Generates 4k HI-FI CHROMA visual prompts (6 Form Templates + 13 Polity Styles: 12 Secular Polities + Indigenous Thorn) on visual art requests.</div>
                 </div>
               </div>
 
@@ -2795,7 +2879,7 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                 </span>
                 <div className="space-y-0.5 text-[10px] font-mono text-slate-300">
                   <div>• <strong>Core Roll:</strong> 2d10 + Attribute + Skill Rank vs. Target CR (Standard CR 15); Defender wins ties.</div>
-                  <div>• <strong>Crit / Fumble:</strong> Natural 20 (or Crit Range) grants <strong>+10</strong>, <strong>2&times; base weapon dice</strong>, bypasses Vitality → Health, and +1 Karma. Natural 2 imposes <strong>flat -10</strong>.</div>
+                  <div>• <strong>Crit / Fumble:</strong> Natural 20 (or Crit Range) grants <strong>+10</strong>, <strong>2&times; base weapon dice</strong>, +1 Karma, and does NOT auto-bypass Vitality or Shield MP per LAW-06; lethal strikes target Health directly, non-lethal hits Vitality first. Natural 2 imposes <strong>flat -10</strong>.</div>
                   <div>• <strong>Degrees:</strong> Every &plusmn;5 above/below Target CR = &plusmn;1 Degree of Success/Failure.</div>
                   <div>• <strong>Action Economy (No AP):</strong> Skill Rank determines attacks/actions per round — Rank 0: Full Round; 1–5: 1 action; 6–10: 2nd at -5; 11–15: 3rd at -10; 16–20: 4th at -15; 21–25: 5th at -20; 26–30: 6th at -25.</div>
                 </div>

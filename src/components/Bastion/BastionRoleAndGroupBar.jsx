@@ -275,7 +275,7 @@ export const BastionRoleAndGroupBar = ({ compact = false, onRoleChange }) => {
             </span>
             <select
               aria-label="Background Trait Policy"
-              value={traitPolicy?.id || 'origin_2_occupation_2'}
+              value={traitPolicy?.id || 'faction_2_origin_2_occupation_2'}
               onChange={(e) => setTraitPolicy(e.target.value)}
               className="flex-1 min-w-0 bg-slate-900 border border-slate-700 hover:border-purple-500/50 rounded px-2 py-0.5 text-[10px] text-purple-200 outline-none cursor-pointer"
             >

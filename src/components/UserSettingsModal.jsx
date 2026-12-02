@@ -43,6 +43,7 @@ import {
 import { AiConfigDrawer } from './UI/AiConfigDrawer';
 import { BannerMessageDisplay } from './Hub/BannerMessageDisplay';
 import { AudioService } from '../services/audioService';
+import { resetGeminiModelCache } from '../services/bastionService';
 import { TelemetryService } from '../services/telemetryService';
 import { generateTempHandle, getEffectiveUserHandle } from '../utils/personaValidationUtils';
 import { useConfirm } from '../context/ConfirmContext';
@@ -349,6 +350,10 @@ export const UserSettingsModal = ({ isOpen, onClose, onSaveSuccess, initialTab =
     localStorage.setItem('otherAiApiKey', trimmedOtherKey);
     localStorage.setItem('customEndpoint', trimmedEndpoint);
     localStorage.setItem('tangent_text_scale', textScale);
+    resetGeminiModelCache();
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('tangent-ai-config-updated'));
+    }
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('data-text-scale', textScale);
     }

@@ -6,8 +6,14 @@
 
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
+
+const mockBastionState = {
+  getThreadMessages: () => null,
+  setThreadMessages: vi.fn(),
+  clearThreadMessages: vi.fn(),
+};
 
 vi.mock('react-router-dom', () => ({
   useLocation: () => ({ pathname: '/folio', search: '' }),
@@ -25,9 +31,9 @@ vi.mock('../../../context/BastionContext', () => ({
   useBastion: () => ({
     sessionState: { isArchitect: true, effectiveRole: 'architect', sessionGroups: [] },
     activeThreadKey: 'default',
-    getThreadMessages: () => null,
-    setThreadMessages: vi.fn(),
-    clearThreadMessages: vi.fn(),
+    getThreadMessages: (...args) => mockBastionState.getThreadMessages(...args),
+    setThreadMessages: (...args) => mockBastionState.setThreadMessages(...args),
+    clearThreadMessages: (...args) => mockBastionState.clearThreadMessages(...args),
     activeDrawerTab: 'chat',
     setActiveDrawerTab: vi.fn(),
   }),
@@ -130,5 +136,74 @@ describe('BastionDrawer — Floating Modal Viewport & Z-Index Layering', () => {
     const persisted = JSON.parse(localStorage.getItem('draggable_panel_bastion-folio-floating-frame'));
     expect(persisted.y).toBeGreaterThanOrEqual(76);
     expect(floatingPanel.style.transform).toContain(`${persisted.y}px`);
+  });
+});
+
+describe('BastionDrawer — Repeated Clear, Greeting Retry Guard & Markdown Rendering', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    Element.prototype.scrollIntoView = vi.fn();
+  });
+
+  afterEach(() => {
+    cleanup();
+    localStorage.clear();
+    mockBastionState.getThreadMessages = () => null;
+    mockBastionState.setThreadMessages = vi.fn();
+    mockBastionState.clearThreadMessages = vi.fn();
+  });
+
+  it('keeps Clear usable across repeated send -> clear -> send -> clear cycles, hides Retry on greeting, and renders Markdown', () => {
+    let threadStore = [];
+    mockBastionState.getThreadMessages = () => threadStore;
+    mockBastionState.setThreadMessages = (updater) => {
+      threadStore = typeof updater === 'function' ? updater(threadStore) : updater;
+    };
+    mockBastionState.clearThreadMessages = () => {
+      threadStore = [];
+    };
+
+    const { rerender } = render(<BastionDrawer isOpen={true} onClose={vi.fn()} />);
+
+    // Untouched default greeting: Clear disabled, Retry hidden
+    const clearBtn = screen.getByRole('button', { name: /Clear/i });
+    expect(clearBtn).toBeDisabled();
+    expect(screen.queryByRole('button', { name: /Retry/i })).not.toBeInTheDocument();
+
+    // Send a /roll command (cycle 1)
+    const input = screen.getByPlaceholderText(/Ask a rule/i);
+    fireEvent.change(input, { target: { value: '/roll 2d10+4 vs 15' } });
+    fireEvent.submit(input.closest('form'));
+    rerender(<BastionDrawer isOpen={true} onClose={vi.fn()} />);
+
+    expect(screen.getByRole('button', { name: /Clear/i })).not.toBeDisabled();
+    expect(screen.getByRole('button', { name: /Retry/i })).toBeInTheDocument();
+
+    // Clear cycle 1
+    fireEvent.click(screen.getByRole('button', { name: /Clear/i }));
+    rerender(<BastionDrawer isOpen={true} onClose={vi.fn()} />);
+    expect(threadStore.length).toBe(0);
+    expect(screen.getByRole('button', { name: /Clear/i })).toBeDisabled();
+
+    // Single stored assistant Markdown message (cycle 2): Clear MUST still be enabled even when length === 1!
+    threadStore = [
+      {
+        sender: 'bastion',
+        text: '**Karma Rules**\n\n- Spend **1 Karma** for Advantage\n\n> **Notice:** Proxy online',
+      },
+    ];
+    rerender(<BastionDrawer isOpen={true} onClose={vi.fn()} />);
+
+    expect(screen.getByRole('button', { name: /Clear/i })).not.toBeDisabled();
+    const strongEl = screen.getByText('Karma Rules');
+    expect(strongEl.tagName.toLowerCase()).toBe('strong');
+    expect(screen.getByText(/Spend/i).closest('li')).toBeTruthy();
+    expect(screen.getByText(/Proxy online/i).closest('blockquote')).toBeTruthy();
+
+    // Clear cycle 2
+    fireEvent.click(screen.getByRole('button', { name: /Clear/i }));
+    rerender(<BastionDrawer isOpen={true} onClose={vi.fn()} />);
+    expect(threadStore.length).toBe(0);
+    expect(screen.getByRole('button', { name: /Clear/i })).toBeDisabled();
   });
 });

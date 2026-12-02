@@ -13,13 +13,14 @@ import {
   Globe
 } from 'lucide-react';
 import { AudioService } from '../../services/audioService';
+import { redactGeminiSecret } from '../../services/bastionService';
 import { auth } from '../../firebase';
 import { getFreshFirebaseIdToken } from '../../utils/firebaseTokenStore';
 
 const AI_PLATFORMS = [
   {
     id: 'gemini',
-    name: 'Google Gemini 2.5 / Flash',
+    name: 'Google Gemini 3.8 / Flash',
     badge: 'System Native',
     description: 'Ultra-fast multimodal reasoning tuned for Tangent lore, rules and mechanics.'
   },
@@ -117,11 +118,19 @@ export const AiConfigDrawer = ({
 
       const trimmedGeminiKey = (geminiApiKey || '').trim();
       if (trimmedGeminiKey) {
-        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash', {
+        let res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash', {
           method: 'GET',
           headers: { 'x-goog-api-key': trimmedGeminiKey },
           signal: controller.signal
         });
+
+        if (res.status === 404) {
+          res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest', {
+            method: 'GET',
+            headers: { 'x-goog-api-key': trimmedGeminiKey },
+            signal: controller.signal
+          });
+        }
 
         if (res.ok) {
           setTestResult({
@@ -130,9 +139,14 @@ export const AiConfigDrawer = ({
           });
           AudioService.playCriticalChime(true);
         } else {
+          let errBody = null;
+          try {
+            errBody = await res.json();
+          } catch {}
+          const detail = redactGeminiSecret(errBody?.error?.message || '', trimmedGeminiKey);
           setTestResult({
             success: false,
-            message: `Gemini API key probe failed (HTTP ${res.status}). Verify key validity and quota.`
+            message: `Gemini API key probe failed (HTTP ${res.status})${detail ? `: ${detail}` : '. Verify key validity and quota.'}`
           });
           AudioService.playTerminalBeep(420, 0.08);
         }
@@ -171,9 +185,17 @@ export const AiConfigDrawer = ({
         });
         AudioService.playCriticalChime(true);
       } else {
+        let proxyErrBody = null;
+        try {
+          proxyErrBody = await proxyRes.json();
+        } catch {}
+        const proxyDetail = redactGeminiSecret(
+          proxyErrBody?.error?.message || (typeof proxyErrBody?.error === 'string' ? proxyErrBody.error : ''),
+          trimmedGeminiKey
+        );
         setTestResult({
           success: false,
-          message: `Gemini proxy probe failed (HTTP ${proxyRes.status}).`
+          message: `Gemini proxy probe failed (HTTP ${proxyRes.status})${proxyDetail ? `: ${proxyDetail}` : '.'}`
         });
         AudioService.playTerminalBeep(420, 0.08);
       }

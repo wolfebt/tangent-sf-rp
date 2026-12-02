@@ -96,7 +96,12 @@ export const hasAvailableAiTransport = (explicitApiKey = '') => {
       const preferredPlatform = localStorage.getItem('aiPlatform') || '';
       const customEndpoint = localStorage.getItem('customEndpoint') || localStorage.getItem('tangent_local_llm_endpoint') || '';
       const localEnabled = localStorage.getItem('tangent_local_llm_enabled') === 'true';
-      if (preferredPlatform === 'custom' || preferredPlatform === 'local' || localEnabled || Boolean(customEndpoint.trim())) {
+      if (
+        preferredPlatform === 'custom' ||
+        preferredPlatform === 'local' ||
+        localEnabled ||
+        (preferredPlatform !== 'gemini' && Boolean(customEndpoint.trim()))
+      ) {
         return true;
       }
       const rawLlmSettings = localStorage.getItem('tangent_llm_settings');
@@ -106,7 +111,7 @@ export const hasAvailableAiTransport = (explicitApiKey = '') => {
           if (
             parsedSettings?.provider === 'local' ||
             parsedSettings?.provider === 'custom' ||
-            Boolean(parsedSettings?.localEndpoint?.trim?.())
+            (preferredPlatform !== 'gemini' && Boolean(parsedSettings?.localEndpoint?.trim?.()))
           ) {
             return true;
           }
@@ -123,6 +128,71 @@ export const hasAvailableAiTransport = (explicitApiKey = '') => {
   }
 
   return false;
+};
+
+export const getActiveAiTransportInfo = (explicitApiKey = '') => {
+  const key = explicitApiKey || getGeminiApiKey();
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const rawPlatform = localStorage.getItem('aiPlatform') || '';
+      const configuredEndpoint =
+        localStorage.getItem('customEndpoint') ||
+        localStorage.getItem('tangent_local_llm_endpoint') ||
+        '';
+      const localExplicit = localStorage.getItem('tangent_local_llm_enabled') === 'true';
+      let settingsLocal = false;
+      let settingsEndpoint = '';
+      const rawLlmSettings = localStorage.getItem('tangent_llm_settings');
+      if (rawLlmSettings) {
+        try {
+          const parsedSettings = JSON.parse(rawLlmSettings);
+          if (parsedSettings?.provider === 'local' || parsedSettings?.provider === 'custom') {
+            settingsLocal = true;
+          }
+          if (parsedSettings?.localEndpoint?.trim?.()) {
+            settingsEndpoint = parsedSettings.localEndpoint.trim();
+          }
+        } catch {}
+      }
+
+      const isLocalActive =
+        rawPlatform === 'custom' ||
+        rawPlatform === 'local' ||
+        localExplicit ||
+        settingsLocal ||
+        (!key && rawPlatform !== 'gemini' && Boolean(configuredEndpoint.trim() || settingsEndpoint));
+
+      if (isLocalActive) {
+        return {
+          mode: 'local_llm',
+          label: 'Local LLM',
+          detail: configuredEndpoint.trim() || settingsEndpoint || 'Local llama.cpp / Ollama',
+        };
+      }
+    }
+  } catch {}
+
+  if (key) {
+    return {
+      mode: 'personal_key',
+      label: 'Personal Key',
+      detail: 'Direct Gemini API (browser/env key)',
+    };
+  }
+
+  if (hasInMemoryFirebaseIdToken(auth)) {
+    return {
+      mode: 'system_proxy',
+      label: 'System Proxy',
+      detail: 'Authenticated Tangent /geminiProxy',
+    };
+  }
+
+  return {
+    mode: 'offline',
+    label: 'Offline Rules',
+    detail: 'Local Omnicortex rules & deterministic math (sign in or add key in Settings)',
+  };
 };
 
 /**
@@ -323,6 +393,15 @@ const COMMON_PROMPT_CAPITALIZED_IGNORELIST = new Set([
   'impyrium', 'radiant', 'dominion', 'syndicate', 'ascendancy', 'coalition', 'dracon', 'alterian', 'aeld', 'auluran', 'dar', 'mekan', 'entari', 'outworlds', 'kitin', 'riezen', 'thorn', 'orll', 'kannid',
   'athletics', 'alertness', 'discipline', 'insight', 'ballistic', 'energy', 'medicine', 'stealth', 'computers', 'vocation', 'knowledge', 'attune',
   'cr', 'cp', 'ap', 'sp', 'vp', 'hp', 'kp', 'dr', 'mp', 'ws', 'tl', 'ml', 'pp', 'twp', 'npc', 'gm', 'vtt', 'rpg', 'sff', 'chroma',
+  'shield', 'shields', 'force', 'field', 'fields', 'aura', 'barrier', 'corpus', 'kinetic', 'voltic', 'disruptor', 'concussive',
+  'psyche', 'dimensional', 'bleed', 'laser', 'plasma', 'rifle', 'pistol', 'blade', 'sword', 'armors', 'damage', 'attack', 'attacks',
+  'action', 'actions', 'flanking', 'stance', 'guard', 'dodge', 'parry', 'block', 'movement', 'speed', 'initiative', 'reaction',
+  'trauma', 'wound', 'wounds', 'healing', 'cybernetics', 'bionics', 'cyborg', 'slicing', 'pilot', 'starship', 'starships', 'ship',
+  'vehicle', 'vehicles', 'drone', 'drones', 'magic', 'psionics', 'mutant', 'hero', 'heroes', 'boss', 'enemy', 'enemies',
+  'campaign', 'session', 'scene', 'encounter', 'encounters', 'dice', 'check', 'checks', 'tier', 'tiers', 'rank', 'ranks',
+  'stage', 'stages', 'levels', 'budget', 'rule', 'rules', 'law', 'laws', 'cost', 'price', 'gear', 'item', 'items', 'equipment',
+  'loadout', 'build', 'sheet', 'token', 'tokens', 'map', 'maps', 'sector', 'system', 'world', 'planet', 'summary', 'guide',
+  'table', 'modifiers', 'modifier', 'bonus', 'penalty',
 ]);
 
 const CORE_MECHANICS_COVERAGE_REGEX =
@@ -460,6 +539,8 @@ export function evaluateArchiveCoverageAndExtrapolation({
       candidateEntities.filter((term) => {
         const tLower = term.toLowerCase();
         if (combinedArchiveText.includes(tLower)) return false;
+        const stem = tLower.endsWith('s') && tLower.length > 4 ? tLower.slice(0, -1) : tLower;
+        if (stem !== tLower && combinedArchiveText.includes(stem)) return false;
         // Check individual parts if hyphenated
         return true;
       })
@@ -1087,6 +1168,10 @@ const GEMINI_FLASH_MODELS = [
 
 let cachedWorkingGeminiModel = null;
 
+export const resetGeminiModelCache = () => {
+  cachedWorkingGeminiModel = null;
+};
+
 /**
  * Attempts to fetch content from Local LLM Router, Cloud Function geminiProxy, or Google Generative AI API
  * with session-cached Flash model selection and optional SSE streaming (`options.onStreamChunk`).
@@ -1101,7 +1186,7 @@ export const fetchGeminiContent = async (apiKey, requestBody, options = {}) => {
       : null);
 
   // 1. Check for Local Inference (llama.cpp -> Ollama automated cascade) if configured in UserSettings and not skipped
-  const preferredPlatform = (typeof localStorage !== 'undefined' && localStorage.getItem('aiPlatform')) || 'gemini';
+  const rawPlatform = (typeof localStorage !== 'undefined' && localStorage.getItem('aiPlatform')) || '';
   const configuredEndpoint = typeof localStorage !== 'undefined'
     ? (localStorage.getItem('customEndpoint') || localStorage.getItem('tangent_local_llm_endpoint'))
     : null;
@@ -1109,7 +1194,7 @@ export const fetchGeminiContent = async (apiKey, requestBody, options = {}) => {
 
   if (
     !skipLocalInference &&
-    (preferredPlatform === 'custom' || preferredPlatform === 'local' || localExplicit || (!apiKey && configuredEndpoint))
+    (rawPlatform === 'custom' || rawPlatform === 'local' || localExplicit || (!apiKey && !rawPlatform && Boolean(configuredEndpoint)))
   ) {
     try {
       const { resolveIntelligenceTier, callAutomatedInferencePipeline } = await import('./aimeTierRouter.ts');
@@ -1340,7 +1425,9 @@ export const fetchGeminiContent = async (apiKey, requestBody, options = {}) => {
         lowerErr.includes('unregistered');
 
       if (isKeyOrBillingError) {
-        throw new Error(`Gemini API Key Error (${response.status}): ${errorMsg}`);
+        throw new Error(
+          `Personal Gemini API Key Error (${response.status}): ${errorMsg} (Update or clear your key in Settings > AI Core to use the System Proxy.)`
+        );
       }
 
       // Stop immediately on malformed/bad request errors without mislabeling as API key errors
@@ -1444,6 +1531,14 @@ function summarizeExcerpt(rawText = '', maxLen = 260) {
   return `${cut.trimEnd()}…`;
 }
 
+function formatBastionAlertNote(alertMessage = '') {
+  const cleanAlert = String(alertMessage || '')
+    .replace(/\r?\n\s*\*?\s*/g, ' — ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return cleanAlert ? `\n> **Notice:** ${cleanAlert}\n` : '';
+}
+
 /**
  * Formats a helpful, concise, role-accurate offline/fallback BASTION response honoring:
  *  - Operator ("you" / "your")
@@ -1475,7 +1570,7 @@ function buildRoleAwareFallbackReply({
       reason: archiveCoverage.reason,
     });
     if (alertMessage) {
-      haltBody += `\n\n> *Note: ${alertMessage}*`;
+      haltBody += `\n${formatBastionAlertNote(alertMessage).trimEnd()}`;
     }
     return haltBody;
   }
@@ -1499,7 +1594,7 @@ function buildRoleAwareFallbackReply({
       }:\n`;
 
   if (alertMessage) {
-    text += `\n> *Note: ${alertMessage}*\n`;
+    text += formatBastionAlertNote(alertMessage);
   }
 
   if (toolCalls.length > 0) {
@@ -1698,15 +1793,36 @@ export const sendBastionChatMessage = async (options = {}) => {
   }
 
   try {
-    const formattedHistory = (Array.isArray(history) ? history : [])
-      .filter((m) => m && typeof m.text === 'string' && m.text.trim())
+    const rawFormattedHistory = (Array.isArray(history) ? history : [])
+      .filter((m) => m && !m.isGreeting && typeof m.text === 'string' && m.text.trim())
       .map((m) => ({
         role: m.sender === 'user' || m.role === 'user' ? 'user' : 'model',
-        parts: [{ text: m.text }]
+        text: m.text.trim(),
       }));
 
+    // Gemini API requires conversation history to start with a 'user' turn and alternate roles.
+    while (rawFormattedHistory.length > 0 && rawFormattedHistory[0].role !== 'user') {
+      rawFormattedHistory.shift();
+    }
+
+    const alternatedHistory = [];
+    for (const turn of rawFormattedHistory) {
+      const prevTurn = alternatedHistory[alternatedHistory.length - 1];
+      if (prevTurn && prevTurn.role === turn.role) {
+        prevTurn.parts[0].text = `${prevTurn.parts[0].text}\n\n${turn.text}`;
+      } else {
+        alternatedHistory.push({
+          role: turn.role,
+          parts: [{ text: turn.text }],
+        });
+      }
+    }
+
     const MAX_HISTORY = 20;
-    const truncatedHistory = formattedHistory.slice(-MAX_HISTORY);
+    const truncatedHistory = alternatedHistory.slice(-MAX_HISTORY);
+    while (truncatedHistory.length > 0 && truncatedHistory[0].role !== 'user') {
+      truncatedHistory.shift();
+    }
 
     const systemPromptContent = composeBastionSystemPrompt({
       role: effectiveRole,
@@ -1719,13 +1835,18 @@ export const sendBastionChatMessage = async (options = {}) => {
       safetyBoundaries: safetyBoundaries || resolvedSession?.safetyBoundaries || null,
     });
 
-    const contents = [
-      ...truncatedHistory,
-      {
+    const contents = [...truncatedHistory];
+    const lastHistTurn = contents[contents.length - 1];
+    if (lastHistTurn && lastHistTurn.role === 'user') {
+      if (lastHistTurn.parts?.[0]?.text !== String(prompt || '').trim()) {
+        lastHistTurn.parts[0].text = `${lastHistTurn.parts[0].text}\n\n${prompt}`;
+      }
+    } else {
+      contents.push({
         role: 'user',
         parts: [{ text: prompt }]
-      }
-    ];
+      });
+    }
 
     let toolsPayload = undefined;
     let registryInstance = null;

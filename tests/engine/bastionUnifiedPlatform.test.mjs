@@ -15,6 +15,7 @@ import {
 } from '../../src/services/omnicortexVectorRag.ts';
 import {
   hasAvailableAiTransport,
+  getActiveAiTransportInfo,
   parseRollCommand,
   composeBastionSystemPrompt,
   sendBastionChatMessage,
@@ -481,4 +482,77 @@ test('Phase 2 Canonical Rulings: Cross-Domain Armor Diminishing Returns, 0 Stami
     expandedFactionSynth.character.traits.filter((t) => t.source === 'faction').length,
     1
   );
+});
+
+test('BASTION sanitizes history turns, respects aiPlatform=gemini over stale customEndpoint, and reports transport mode', async () => {
+  const prevStorage = globalThis.localStorage;
+  const prevFetch = globalThis.fetch;
+  const store = new Map();
+  globalThis.localStorage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v)),
+    removeItem: (k) => store.delete(k),
+  };
+
+  let capturedUrl = '';
+  let capturedBody = null;
+  globalThis.fetch = async (url, init) => {
+    capturedUrl = String(url);
+    capturedBody = JSON.parse(init.body);
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        candidates: [{ content: { parts: [{ text: '2d10 combat check uses CR.' }] } }],
+      }),
+    };
+  };
+
+  try {
+    setInMemoryFirebaseIdToken('');
+    assert.equal(getActiveAiTransportInfo('').mode, 'offline');
+
+    store.set('aiPlatform', 'gemini');
+    store.set('customEndpoint', 'http://localhost:11434/v1');
+    assert.equal(hasAvailableAiTransport(''), false);
+    assert.equal(getActiveAiTransportInfo('').mode, 'offline');
+    assert.equal(getActiveAiTransportInfo('AIza-personal-key').mode, 'personal_key');
+
+    setInMemoryFirebaseIdToken('eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.mock');
+    assert.equal(getActiveAiTransportInfo('').mode, 'system_proxy');
+
+    store.set('aiPlatform', 'custom');
+    assert.equal(getActiveAiTransportInfo('').mode, 'local_llm');
+
+    store.set('aiPlatform', 'gemini');
+    const res = await sendBastionChatMessage({
+      prompt: 'How does 2d10 combat work?',
+      role: 'operator',
+      apiKey: 'AIza-personal-key',
+      history: [
+        { sender: 'bastion', isGreeting: true, text: 'Welcome greeting' },
+        { sender: 'bastion', text: 'Orphan model turn' },
+        { sender: 'user', text: 'First question' },
+        { sender: 'user', text: 'Consecutive user question' },
+        { sender: 'bastion', text: 'Prior answer' },
+      ],
+    });
+
+    assert.equal(res.isSimulated, false);
+    assert.ok(capturedUrl.includes('generativelanguage.googleapis.com'));
+    assert.equal(capturedBody.contents[0].role, 'user');
+    assert.ok(!JSON.stringify(capturedBody.contents).includes('Welcome greeting'));
+    assert.ok(!JSON.stringify(capturedBody.contents).includes('Orphan model turn'));
+    for (let i = 1; i < capturedBody.contents.length; i++) {
+      assert.notEqual(
+        capturedBody.contents[i].role,
+        capturedBody.contents[i - 1].role,
+        'Gemini contents must alternate user/model roles'
+      );
+    }
+  } finally {
+    setInMemoryFirebaseIdToken('');
+    globalThis.localStorage = prevStorage;
+    globalThis.fetch = prevFetch;
+  }
 });
