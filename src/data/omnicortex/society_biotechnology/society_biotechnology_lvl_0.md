@@ -1,13 +1,21 @@
 ---
 id: society_biotechnology_lvl_0
 category: society_biotechnology
-name: 'Biotechnology & Genetics (Level 0: Herbalism)'
-level: 0
 sphere_key: society_biotechnology
+domain_label: Biotechnology
+name: 'Biotechnology (Level 0: Herbalism & Selective Husbandry)'
+level: 0
+tech_level: 0
+max_domain_cr: 10
+max_domain_credits: 160
 description: >-
-  Level 0 (Herbalism) in Biotechnology & Genetics: Use of simple medicine, wild
-  herbs, and natural remedies.
+  Level 0 (Herbalism & Selective Husbandry) in Biotechnology: Poultices, natural
+  botanical remedies, and intuitive animal and crop breeding.
+mechanic: >-
+  TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10
+  Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +35,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Biotechnology & Genetics (Level 0: Herbalism)
+# Biotechnology (Level 0: Herbalism & Selective Husbandry)
 
-**Category**: SOCIETY BIOTECHNOLOGY
+**Category:** SOCIETY BIOTECHNOLOGY
+**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 
-## Description
-Level 0 (Herbalism) in Biotechnology & Genetics: Use of simple medicine, wild herbs, and natural remedies.
+## Progression Details
+Level 0 (Herbalism & Selective Husbandry) in Biotechnology: Poultices, natural botanical remedies, and intuitive animal and crop breeding.

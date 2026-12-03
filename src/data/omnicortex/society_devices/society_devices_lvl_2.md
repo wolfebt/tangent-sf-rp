@@ -1,13 +1,22 @@
 ---
 id: society_devices_lvl_2
 category: society_devices
-name: 'Devices & Apparatus (Level 2: Integrated Circuits)'
-level: 2
 sphere_key: society_devices
+domain_label: Devices & Electronics
+name: 'Devices & Electronics (Level 2: Solid-State Integrated Circuits)'
+level: 2
+tech_level: 2
+max_domain_cr: 20
+max_domain_credits: 2560
 description: >-
-  Level 2 (Integrated Circuits) in Devices & Apparatus: Personal computers,
-  smartphones, passive sensors, and modern silicon electronics.
+  Level 2 (Solid-State Integrated Circuits) in Devices & Electronics: Silicon
+  microprocessors, personal computers, handheld smart-comms, digital cameras,
+  and portable battery electronics.
+mechanic: >-
+  TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert
+  (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Devices & Apparatus (Level 2: Integrated Circuits)
+# Devices & Electronics (Level 2: Solid-State Integrated Circuits)
 
-**Category**: SOCIETY DEVICES
+**Category:** SOCIETY DEVICES
+**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)
 
-## Description
-Level 2 (Integrated Circuits) in Devices & Apparatus: Personal computers, smartphones, passive sensors, and modern silicon electronics.
+## Progression Details
+Level 2 (Solid-State Integrated Circuits) in Devices & Electronics: Silicon microprocessors, personal computers, handheld smart-comms, digital cameras, and portable battery electronics.

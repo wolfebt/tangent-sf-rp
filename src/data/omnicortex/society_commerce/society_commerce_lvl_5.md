@@ -1,14 +1,24 @@
 ---
 id: society_commerce_lvl_5
 category: society_commerce
-name: 'Commerce & Economy (Level 5: Post-Scarcity)'
-level: 5
 sphere_key: society_commerce
+domain_label: Commerce & Exchange
+name: 'Commerce & Exchange (Level 5: Post-Scarcity Allocation)'
+level: 5
+tech_level: 5
+max_domain_cr: 35
+max_domain_credits: 163840
 description: >-
-  Level 5 (Post-Scarcity) in Commerce & Economy: Base Substance Interchange
-  renders traditional currency obsolete; economy is based on energy allocation
-  and prestige.
+  Level 5 (Post-Scarcity Allocation) in Commerce & Exchange: Base Substance
+  Interchange renders material scarcity and conventional currency obsolete
+  within TL 5 collectives; internal exchange revolves around zero-point energy
+  quotas, computational priority, exotic relics, and consensus prestige.
+mechanic: >-
+  TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+
+  Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP;
+  100-worker pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -28,10 +38,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Commerce & Economy (Level 5: Post-Scarcity)
+# Commerce & Exchange (Level 5: Post-Scarcity Allocation)
 
-**Category**: SOCIETY COMMERCE
+**Category:** SOCIETY COMMERCE
+**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)
 
-## Description
-Level 5 (Post-Scarcity) in Commerce & Economy: Base Substance Interchange renders traditional currency obsolete; economy is based on energy allocation and prestige.
+## Progression Details
+Level 5 (Post-Scarcity Allocation) in Commerce & Exchange: Base Substance Interchange renders material scarcity and conventional currency obsolete within TL 5 collectives; internal exchange revolves around zero-point energy quotas, computational priority, exotic relics, and consensus prestige.

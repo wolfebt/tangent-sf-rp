@@ -1,13 +1,26 @@
 ---
 id: society_education_lvl_3
 category: society_education
-name: 'Education & Archives (Level 3: Advanced Stellar Education)'
-level: 3
 sphere_key: society_education
+domain_label: Education
+name: >-
+  Education (Level 3: Interstellar Holo-Academies & Sim-Rigs (+30 SP
+  Civilizational Baseline))
+level: 3
+tech_level: 3
+max_domain_cr: 25
+max_domain_credits: 10240
 description: >-
-  Level 3 (Advanced Stellar Education) in Education & Archives: Immersive AR/VR
-  training academies and system-wide knowledge archives (+30 Skill Points).
+  Level 3 (Interstellar Holo-Academies & Sim-Rigs (+30 SP Civilizational
+  Baseline)) in Education: Immersive AR/VR flight and technical simulators,
+  cross-species linguistic databases, and zero baseline skill-category
+  restrictions.
+mechanic: >-
+  TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master
+  (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker
+  pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +40,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Education & Archives (Level 3: Advanced Stellar Education)
+# Education (Level 3: Interstellar Holo-Academies & Sim-Rigs (+30 SP Civilizational Baseline))
 
-**Category**: SOCIETY EDUCATION
+**Category:** SOCIETY EDUCATION
+**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)
 
-## Description
-Level 3 (Advanced Stellar Education) in Education & Archives: Immersive AR/VR training academies and system-wide knowledge archives (+30 Skill Points).
+## Progression Details
+Level 3 (Interstellar Holo-Academies & Sim-Rigs (+30 SP Civilizational Baseline)) in Education: Immersive AR/VR flight and technical simulators, cross-species linguistic databases, and zero baseline skill-category restrictions.

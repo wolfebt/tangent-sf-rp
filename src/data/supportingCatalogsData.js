@@ -18,7 +18,7 @@ export const DEFAULT_AUGMENTATION_TYPES = [
     "tl": 3,
     "bp": 0,
     "nodes": 0,
-    "description": "Baseline low-invasive options, cosmetic fashionware, personal convenience implants, and standard unenhanced prosthetics requiring 0 BP, 0 Nodes, and no augmentation feature.",
+    "description": "Baseline low-invasive options, cosmetic fashionware, personal convenience implants, and standard unenhanced prosthetics requiring 0 CP, 0 Nodes, and no augmentation feature.",
     "category": "augmentation_type",
     "costs": {
       "bp": 0,
@@ -43,7 +43,8 @@ export const DEFAULT_AUGMENTATION_TYPES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Negligible (Fashionware & Utilities)\n\n**Category**: AUGMENTATION TYPE\n\n## Description\nBaseline low-invasive options, cosmetic fashionware, personal convenience implants, and standard unenhanced prosthetics requiring 0 BP, 0 Nodes, and no augmentation feature."
+    "body": "# Negligible (Fashionware & Utilities)\n\n**Category**: AUGMENTATION TYPE\n\n## Description\nBaseline low-invasive options, cosmetic fashionware, personal convenience implants, and standard unenhanced prosthetics requiring 0 CP, 0 Nodes, and no augmentation feature.",
+    "cp": 0
   },
   {
     "id": "aug_type-sensory",
@@ -6654,11 +6655,11 @@ export const DEFAULT_MODIFIERS = [
   },
   {
     "id": "mod-ap-minus-1",
-    "name": "-1 Action Point (AP) Cost",
-    "target": "Action Cost",
-    "value": -1,
+    "name": "Multi-Action Penalty Reduction (+5)",
+    "target": "Multi-Action Line",
+    "value": 5,
     "type": "action",
-    "description": "Reduces action point cost of specialized actions by 1.",
+    "description": "Reduces iterative LAW-45 multi-action penalty by 5 on one specialized follow-up action per round.",
     "category": "modifier",
     "costs": {
       "bp": 0,
@@ -6683,7 +6684,7 @@ export const DEFAULT_MODIFIERS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# -1 Action Point (AP) Cost\n\n**Category**: MODIFIER\n\n## Description\nReduces action point cost of specialized actions by 1."
+    "body": "# Multi-Action Penalty Reduction (+5)\n\n**Category**: MODIFIER\n\n## Description\nReduces iterative LAW-45 multi-action penalty by 5 on one specialized follow-up action per round."
   }
 ];
 
@@ -6694,8 +6695,9 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
     "name": "Agriculture & Biosphere (Level 0: Hunting and Gathering)",
     "level": 0,
     "sphere_key": "society_agriculture",
-    "description": "Level 0 (Hunting and Gathering) in Agriculture & Biosphere: Early societies rely on hunting animals and gathering wild plants for sustenance.",
+    "description": "Level 0 (Hunting and Gathering) in Agriculture & Biosphere: Early societies rely on tracking wild fauna and foraging wild flora for daily sustenance.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -6718,16 +6720,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Agriculture & Biosphere (Level 0: Hunting and Gathering)\n\n**Category**: SOCIETY AGRICULTURE\n\n## Description\nLevel 0 (Hunting and Gathering) in Agriculture & Biosphere: Early societies rely on hunting animals and gathering wild plants for sustenance."
+    "body": "# Agriculture & Biosphere (Level 0: Hunting and Gathering)\n\n**Category:** SOCIETY AGRICULTURE\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Hunting and Gathering) in Agriculture & Biosphere: Early societies rely on tracking wild fauna and foraging wild flora for daily sustenance.",
+    "domain_label": "Agriculture & Biosphere",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_agriculture_lvl_1",
     "category": "society_agriculture",
-    "name": "Agriculture & Biosphere (Level 1: Farming)",
+    "name": "Agriculture & Biosphere (Level 1: Settled Farming)",
     "level": 1,
     "sphere_key": "society_agriculture",
-    "description": "Level 1 (Farming) in Agriculture & Biosphere: Domestication of plants and animals, leading to settled agriculture.",
+    "description": "Level 1 (Settled Farming) in Agriculture & Biosphere: Domestication of staple crops and livestock, selective breeding, crop rotation, and canal or well irrigation supporting permanent cities.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -6750,16 +6759,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Agriculture & Biosphere (Level 1: Farming)\n\n**Category**: SOCIETY AGRICULTURE\n\n## Description\nLevel 1 (Farming) in Agriculture & Biosphere: Domestication of plants and animals, leading to settled agriculture."
+    "body": "# Agriculture & Biosphere (Level 1: Settled Farming)\n\n**Category:** SOCIETY AGRICULTURE\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Settled Farming) in Agriculture & Biosphere: Domestication of staple crops and livestock, selective breeding, crop rotation, and canal or well irrigation supporting permanent cities.",
+    "domain_label": "Agriculture & Biosphere",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_agriculture_lvl_2",
     "category": "society_agriculture",
-    "name": "Agriculture & Biosphere (Level 2: Advanced Farming)",
+    "name": "Agriculture & Biosphere (Level 2: Advanced Mechanized Farming)",
     "level": 2,
     "sphere_key": "society_agriculture",
-    "description": "Level 2 (Advanced Farming) in Agriculture & Biosphere: Modern farming techniques, including mechanization, irrigation, and fertilization.",
+    "description": "Level 2 (Advanced Mechanized Farming) in Agriculture & Biosphere: Industrial tractors, mechanized harvesters, pressurized irrigation, synthetic fertilizers, and pest-resistant cultivars.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -6782,16 +6798,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Agriculture & Biosphere (Level 2: Advanced Farming)\n\n**Category**: SOCIETY AGRICULTURE\n\n## Description\nLevel 2 (Advanced Farming) in Agriculture & Biosphere: Modern farming techniques, including mechanization, irrigation, and fertilization."
+    "body": "# Agriculture & Biosphere (Level 2: Advanced Mechanized Farming)\n\n**Category:** SOCIETY AGRICULTURE\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Advanced Mechanized Farming) in Agriculture & Biosphere: Industrial tractors, mechanized harvesters, pressurized irrigation, synthetic fertilizers, and pest-resistant cultivars.",
+    "domain_label": "Agriculture & Biosphere",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_agriculture_lvl_3",
     "category": "society_agriculture",
-    "name": "Agriculture & Biosphere (Level 3: Terraforming)",
+    "name": "Agriculture & Biosphere (Level 3: Terraforming & Closed-Loop Hydroponics)",
     "level": 3,
     "sphere_key": "society_agriculture",
-    "description": "Level 3 (Terraforming) in Agriculture & Biosphere: Manipulation of planetary environments to create suitable conditions for agriculture.",
+    "description": "Level 3 (Terraforming & Closed-Loop Hydroponics) in Agriculture & Biosphere: Manipulation of planetary micro-climates alongside sealed orbital and colonial hydroponic and aeroponic domes capable of feeding populations in hostile biomes.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -6814,16 +6837,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Agriculture & Biosphere (Level 3: Terraforming)\n\n**Category**: SOCIETY AGRICULTURE\n\n## Description\nLevel 3 (Terraforming) in Agriculture & Biosphere: Manipulation of planetary environments to create suitable conditions for agriculture."
+    "body": "# Agriculture & Biosphere (Level 3: Terraforming & Closed-Loop Hydroponics)\n\n**Category:** SOCIETY AGRICULTURE\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Terraforming & Closed-Loop Hydroponics) in Agriculture & Biosphere: Manipulation of planetary micro-climates alongside sealed orbital and colonial hydroponic and aeroponic domes capable of feeding populations in hostile biomes.",
+    "domain_label": "Agriculture & Biosphere",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_agriculture_lvl_4",
     "category": "society_agriculture",
-    "name": "Agriculture & Biosphere (Level 4: Planetary Engineering)",
+    "name": "Agriculture & Biosphere (Level 4: Planetary Biosphere Engineering)",
     "level": 4,
     "sphere_key": "society_agriculture",
-    "description": "Level 4 (Planetary Engineering) in Agriculture & Biosphere: Large-scale manipulation of entire planetary biospheres for agricultural output.",
+    "description": "Level 4 (Planetary Biosphere Engineering) in Agriculture & Biosphere: Continent-scale atmospheric, oceanic, and soil engineering converting entire planetary ecosystems into optimized agricultural breadbaskets.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -6846,16 +6876,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Agriculture & Biosphere (Level 4: Planetary Engineering)\n\n**Category**: SOCIETY AGRICULTURE\n\n## Description\nLevel 4 (Planetary Engineering) in Agriculture & Biosphere: Large-scale manipulation of entire planetary biospheres for agricultural output."
+    "body": "# Agriculture & Biosphere (Level 4: Planetary Biosphere Engineering)\n\n**Category:** SOCIETY AGRICULTURE\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Planetary Biosphere Engineering) in Agriculture & Biosphere: Continent-scale atmospheric, oceanic, and soil engineering converting entire planetary ecosystems into optimized agricultural breadbaskets.",
+    "domain_label": "Agriculture & Biosphere",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_agriculture_lvl_5",
     "category": "society_agriculture",
-    "name": "Agriculture & Biosphere (Level 5: Matter Synthesis)",
+    "name": "Agriculture & Biosphere (Level 5: Direct Matter Synthesis)",
     "level": 5,
     "sphere_key": "society_agriculture",
-    "description": "Level 5 (Matter Synthesis) in Agriculture & Biosphere: Direct conversion of energy into food and organic matter (Post-Scarcity Replicators).",
+    "description": "Level 5 (Direct Matter Synthesis) in Agriculture & Biosphere: Base Substance Interchange converts raw energy directly into tailored organic cuisine and nutrient matrices (Post-Scarcity Replicators).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -6878,16 +6915,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Agriculture & Biosphere (Level 5: Matter Synthesis)\n\n**Category**: SOCIETY AGRICULTURE\n\n## Description\nLevel 5 (Matter Synthesis) in Agriculture & Biosphere: Direct conversion of energy into food and organic matter (Post-Scarcity Replicators)."
+    "body": "# Agriculture & Biosphere (Level 5: Direct Matter Synthesis)\n\n**Category:** SOCIETY AGRICULTURE\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Direct Matter Synthesis) in Agriculture & Biosphere: Base Substance Interchange converts raw energy directly into tailored organic cuisine and nutrient matrices (Post-Scarcity Replicators).",
+    "domain_label": "Agriculture & Biosphere",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_architecture_lvl_0",
     "category": "society_architecture",
-    "name": "Architecture & Habitats (Level 0: Simple Structures)",
+    "name": "Architecture (Level 0: Simple Structures)",
     "level": 0,
     "sphere_key": "society_architecture",
-    "description": "Level 0 (Simple Structures) in Architecture & Habitats: Huts, tents, and basic masonry structures.",
+    "description": "Level 0 (Simple Structures) in Architecture: Tents, timber lodges, huts, and basic load-bearing masonry structures (culminating in TL 0+ stone domes and aqueducts).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -6910,16 +6954,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Architecture & Habitats (Level 0: Simple Structures)\n\n**Category**: SOCIETY ARCHITECTURE\n\n## Description\nLevel 0 (Simple Structures) in Architecture & Habitats: Huts, tents, and basic masonry structures."
+    "body": "# Architecture (Level 0: Simple Structures)\n\n**Category:** SOCIETY ARCHITECTURE\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Simple Structures) in Architecture: Tents, timber lodges, huts, and basic load-bearing masonry structures (culminating in TL 0+ stone domes and aqueducts).",
+    "domain_label": "Architecture",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_architecture_lvl_1",
     "category": "society_architecture",
-    "name": "Architecture & Habitats (Level 1: Advanced Masonry)",
+    "name": "Architecture (Level 1: Advanced Masonry & Early Iron Framing)",
     "level": 1,
     "sphere_key": "society_architecture",
-    "description": "Level 1 (Advanced Masonry) in Architecture & Habitats: Early steel structures, foundries, and basic urban planning.",
+    "description": "Level 1 (Advanced Masonry & Early Iron Framing) in Architecture: Structural cast-iron and steel girders, brick industrial foundries, rail bridges, and planned municipal grids.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -6942,16 +6993,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Architecture & Habitats (Level 1: Advanced Masonry)\n\n**Category**: SOCIETY ARCHITECTURE\n\n## Description\nLevel 1 (Advanced Masonry) in Architecture & Habitats: Early steel structures, foundries, and basic urban planning."
+    "body": "# Architecture (Level 1: Advanced Masonry & Early Iron Framing)\n\n**Category:** SOCIETY ARCHITECTURE\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Advanced Masonry & Early Iron Framing) in Architecture: Structural cast-iron and steel girders, brick industrial foundries, rail bridges, and planned municipal grids.",
+    "domain_label": "Architecture",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_architecture_lvl_2",
     "category": "society_architecture",
-    "name": "Architecture & Habitats (Level 2: Skyscrapers)",
+    "name": "Architecture (Level 2: Skyscrapers & Planetary Urban Grids)",
     "level": 2,
     "sphere_key": "society_architecture",
-    "description": "Level 2 (Skyscrapers) in Architecture & Habitats: Advanced urban planning, reinforced high-rises, and sustainable architecture.",
+    "description": "Level 2 (Skyscrapers & Planetary Urban Grids) in Architecture: Reinforced concrete and structural steel high-rises (up to 40+ stories / \\~400 ft / 120 m), seismic dampening, and sustainable urban infrastructure.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -6974,16 +7032,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Architecture & Habitats (Level 2: Skyscrapers)\n\n**Category**: SOCIETY ARCHITECTURE\n\n## Description\nLevel 2 (Skyscrapers) in Architecture & Habitats: Advanced urban planning, reinforced high-rises, and sustainable architecture."
+    "body": "# Architecture (Level 2: Skyscrapers & Planetary Urban Grids)\n\n**Category:** SOCIETY ARCHITECTURE\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Skyscrapers & Planetary Urban Grids) in Architecture: Reinforced concrete and structural steel high-rises (up to 40+ stories / \\~400 ft / 120 m), seismic dampening, and sustainable urban infrastructure.",
+    "domain_label": "Architecture",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_architecture_lvl_3",
     "category": "society_architecture",
-    "name": "Architecture & Habitats (Level 3: Smart Cities)",
+    "name": "Architecture (Level 3: Smart Cities, Arcologies & Orbital Habitats)",
     "level": 3,
     "sphere_key": "society_architecture",
-    "description": "Level 3 (Smart Cities) in Architecture & Habitats: Advanced building materials, arcologies, and energy-efficient pressurized designs.",
+    "description": "Level 3 (Smart Cities, Arcologies & Orbital Habitats) in Architecture: Plasteel pressure domes, rotating orbital stations, smart energy-efficient city grids, and modular prefabricated outposts.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7006,16 +7071,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Architecture & Habitats (Level 3: Smart Cities)\n\n**Category**: SOCIETY ARCHITECTURE\n\n## Description\nLevel 3 (Smart Cities) in Architecture & Habitats: Advanced building materials, arcologies, and energy-efficient pressurized designs."
+    "body": "# Architecture (Level 3: Smart Cities, Arcologies & Orbital Habitats)\n\n**Category:** SOCIETY ARCHITECTURE\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Smart Cities, Arcologies & Orbital Habitats) in Architecture: Plasteel pressure domes, rotating orbital stations, smart energy-efficient city grids, and modular prefabricated outposts.",
+    "domain_label": "Architecture",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_architecture_lvl_4",
     "category": "society_architecture",
-    "name": "Architecture & Habitats (Level 4: Advanced Space Habitats)",
+    "name": "Architecture (Level 4: Superstructures & Self-Assembling Habitats)",
     "level": 4,
     "sphere_key": "society_architecture",
-    "description": "Level 4 (Advanced Space Habitats) in Architecture & Habitats: Self-assembling orbital structures, grav-plated stations, and terraforming domes.",
+    "description": "Level 4 (Superstructures & Self-Assembling Habitats) in Architecture: Nanocarbon 500+ story Mega-Cities (\\~5,000+ ft / 1,500+ m), planetoid-scaled orbital super-stations, self-repairing hulls (1 SP/hr), and deep terraforming arcologies.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7038,16 +7110,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Architecture & Habitats (Level 4: Advanced Space Habitats)\n\n**Category**: SOCIETY ARCHITECTURE\n\n## Description\nLevel 4 (Advanced Space Habitats) in Architecture & Habitats: Self-assembling orbital structures, grav-plated stations, and terraforming domes."
+    "body": "# Architecture (Level 4: Superstructures & Self-Assembling Habitats)\n\n**Category:** SOCIETY ARCHITECTURE\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Superstructures & Self-Assembling Habitats) in Architecture: Nanocarbon 500+ story Mega-Cities (\\~5,000+ ft / 1,500+ m), planetoid-scaled orbital super-stations, self-repairing hulls (1 SP/hr), and deep terraforming arcologies.",
+    "domain_label": "Architecture",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_architecture_lvl_5",
     "category": "society_architecture",
-    "name": "Architecture & Habitats (Level 5: Megastructures)",
+    "name": "Architecture (Level 5: Stellar Megastructures)",
     "level": 5,
     "sphere_key": "society_architecture",
-    "description": "Level 5 (Megastructures) in Architecture & Habitats: Dyson Spheres, Ring Worlds (such as Mekan Prime), and Stellar Engineering.",
+    "description": "Level 5 (Stellar Megastructures) in Architecture: Completed Dyson Spheres, Dyson Stellar Rings (Mekan Prime), Ring Worlds, dimensional compression vaults, and stellar-scale engineering.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7070,16 +7149,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Architecture & Habitats (Level 5: Megastructures)\n\n**Category**: SOCIETY ARCHITECTURE\n\n## Description\nLevel 5 (Megastructures) in Architecture & Habitats: Dyson Spheres, Ring Worlds (such as Mekan Prime), and Stellar Engineering."
+    "body": "# Architecture (Level 5: Stellar Megastructures)\n\n**Category:** SOCIETY ARCHITECTURE\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Stellar Megastructures) in Architecture: Completed Dyson Spheres, Dyson Stellar Rings (Mekan Prime), Ring Worlds, dimensional compression vaults, and stellar-scale engineering.",
+    "domain_label": "Architecture",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_biotechnology_lvl_0",
     "category": "society_biotechnology",
-    "name": "Biotechnology & Genetics (Level 0: Herbalism)",
+    "name": "Biotechnology (Level 0: Herbalism & Selective Husbandry)",
     "level": 0,
     "sphere_key": "society_biotechnology",
-    "description": "Level 0 (Herbalism) in Biotechnology & Genetics: Use of simple medicine, wild herbs, and natural remedies.",
+    "description": "Level 0 (Herbalism & Selective Husbandry) in Biotechnology: Poultices, natural botanical remedies, and intuitive animal and crop breeding.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7102,16 +7188,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Biotechnology & Genetics (Level 0: Herbalism)\n\n**Category**: SOCIETY BIOTECHNOLOGY\n\n## Description\nLevel 0 (Herbalism) in Biotechnology & Genetics: Use of simple medicine, wild herbs, and natural remedies."
+    "body": "# Biotechnology (Level 0: Herbalism & Selective Husbandry)\n\n**Category:** SOCIETY BIOTECHNOLOGY\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Herbalism & Selective Husbandry) in Biotechnology: Poultices, natural botanical remedies, and intuitive animal and crop breeding.",
+    "domain_label": "Biotechnology",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_biotechnology_lvl_1",
     "category": "society_biotechnology",
-    "name": "Biotechnology & Genetics (Level 1: Pharmacology)",
+    "name": "Biotechnology (Level 1: Early Pharmacology)",
     "level": 1,
     "sphere_key": "society_biotechnology",
-    "description": "Level 1 (Pharmacology) in Biotechnology & Genetics: Improvements in medical knowledge, effective chemical treatments, and early pharmacology.",
+    "description": "Level 1 (Early Pharmacology) in Biotechnology: Anatomical codification, antiseptic chemistry, early vaccines, extracted alkaloids, and hereditary trait-breeding (including early directed lineage selection).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7134,16 +7227,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Biotechnology & Genetics (Level 1: Pharmacology)\n\n**Category**: SOCIETY BIOTECHNOLOGY\n\n## Description\nLevel 1 (Pharmacology) in Biotechnology & Genetics: Improvements in medical knowledge, effective chemical treatments, and early pharmacology."
+    "body": "# Biotechnology (Level 1: Early Pharmacology)\n\n**Category:** SOCIETY BIOTECHNOLOGY\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Early Pharmacology) in Biotechnology: Anatomical codification, antiseptic chemistry, early vaccines, extracted alkaloids, and hereditary trait-breeding (including early directed lineage selection).",
+    "domain_label": "Biotechnology",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_biotechnology_lvl_2",
     "category": "society_biotechnology",
-    "name": "Biotechnology & Genetics (Level 2: Early Biotech)",
+    "name": "Biotechnology (Level 2: Early Biotech & Genomic Sequencing)",
     "level": 2,
     "sphere_key": "society_biotechnology",
-    "description": "Level 2 (Early Biotech) in Biotechnology & Genetics: 3D printable biological materials, genetic sequencing, and early nanotechnology.",
+    "description": "Level 2 (Early Biotech & Genomic Sequencing) in Biotechnology: 3D-printed biological tissue scaffolds, DNA sequencing, focused molecular medicine, and early nanomedicine vectors.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7166,16 +7266,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Biotechnology & Genetics (Level 2: Early Biotech)\n\n**Category**: SOCIETY BIOTECHNOLOGY\n\n## Description\nLevel 2 (Early Biotech) in Biotechnology & Genetics: 3D printable biological materials, genetic sequencing, and early nanotechnology."
+    "body": "# Biotechnology (Level 2: Early Biotech & Genomic Sequencing)\n\n**Category:** SOCIETY BIOTECHNOLOGY\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Early Biotech & Genomic Sequencing) in Biotechnology: 3D-printed biological tissue scaffolds, DNA sequencing, focused molecular medicine, and early nanomedicine vectors.",
+    "domain_label": "Biotechnology",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_biotechnology_lvl_3",
     "category": "society_biotechnology",
-    "name": "Biotechnology & Genetics (Level 3: Genetic Engineering)",
+    "name": "Biotechnology (Level 3: Genetic Engineering & Adaptive Bio-Tech)",
     "level": 3,
     "sphere_key": "society_biotechnology",
-    "description": "Level 3 (Genetic Engineering) in Biotechnology & Genetics: Living machinery, self-healing grafts, cloning, and morphic functionality.",
+    "description": "Level 3 (Genetic Engineering & Adaptive Bio-Tech) in Biotechnology: Vat-cloned replacement organs, century-plus longevity treatments, symbiotic grafts, and basic self-healing living machinery.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7198,16 +7305,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Biotechnology & Genetics (Level 3: Genetic Engineering)\n\n**Category**: SOCIETY BIOTECHNOLOGY\n\n## Description\nLevel 3 (Genetic Engineering) in Biotechnology & Genetics: Living machinery, self-healing grafts, cloning, and morphic functionality."
+    "body": "# Biotechnology (Level 3: Genetic Engineering & Adaptive Bio-Tech)\n\n**Category:** SOCIETY BIOTECHNOLOGY\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Genetic Engineering & Adaptive Bio-Tech) in Biotechnology: Vat-cloned replacement organs, century-plus longevity treatments, symbiotic grafts, and basic self-healing living machinery.",
+    "domain_label": "Biotechnology",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_biotechnology_lvl_4",
     "category": "society_biotechnology",
-    "name": "Biotechnology & Genetics (Level 4: Gene Editing)",
+    "name": "Biotechnology (Level 4: Gene Editing & Living Machinery)",
     "level": 4,
     "sphere_key": "society_biotechnology",
-    "description": "Level 4 (Gene Editing) in Biotechnology & Genetics: Programmable biological materials, advanced living machinery, and seamless bio-integration.",
+    "description": "Level 4 (Gene Editing & Living Machinery) in Biotechnology: Programmable bioware (Biological Augmentations), amniotic vat-grown vehicles and structures (Kitin Collective, Auluran Clans, and Davae bio-craft), enhanced genetic tailoring, and seamless bio-integration.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7230,16 +7344,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Biotechnology & Genetics (Level 4: Gene Editing)\n\n**Category**: SOCIETY BIOTECHNOLOGY\n\n## Description\nLevel 4 (Gene Editing) in Biotechnology & Genetics: Programmable biological materials, advanced living machinery, and seamless bio-integration."
+    "body": "# Biotechnology (Level 4: Gene Editing & Living Machinery)\n\n**Category:** SOCIETY BIOTECHNOLOGY\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Gene Editing & Living Machinery) in Biotechnology: Programmable bioware (Biological Augmentations), amniotic vat-grown vehicles and structures (Kitin Collective, Auluran Clans, and Davae bio-craft), enhanced genetic tailoring, and seamless bio-integration.",
+    "domain_label": "Biotechnology",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_biotechnology_lvl_5",
     "category": "society_biotechnology",
-    "name": "Biotechnology & Genetics (Level 5: Advanced Nanobiotechnology)",
+    "name": "Biotechnology (Level 5: Advanced Nanobiotechnology & Retro-Genetics)",
     "level": 5,
     "sphere_key": "society_biotechnology",
-    "description": "Level 5 (Advanced Nanobiotechnology) in Biotechnology & Genetics: Advanced morphic equipment, enhanced genetic tailoring, digital consciousness, and retro-genetic reengineering.",
+    "description": "Level 5 (Advanced Nanobiotechnology & Retro-Genetics) in Biotechnology: Thought-responsive morphic bio-equipment, clinical immortality via trans-organic digital consciousness transfer, and instantaneous retro-genetic reengineering rewriting living DNA in minutes.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7262,16 +7383,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Biotechnology & Genetics (Level 5: Advanced Nanobiotechnology)\n\n**Category**: SOCIETY BIOTECHNOLOGY\n\n## Description\nLevel 5 (Advanced Nanobiotechnology) in Biotechnology & Genetics: Advanced morphic equipment, enhanced genetic tailoring, digital consciousness, and retro-genetic reengineering."
+    "body": "# Biotechnology (Level 5: Advanced Nanobiotechnology & Retro-Genetics)\n\n**Category:** SOCIETY BIOTECHNOLOGY\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Advanced Nanobiotechnology & Retro-Genetics) in Biotechnology: Thought-responsive morphic bio-equipment, clinical immortality via trans-organic digital consciousness transfer, and instantaneous retro-genetic reengineering rewriting living DNA in minutes.",
+    "domain_label": "Biotechnology",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_commerce_lvl_0",
     "category": "society_commerce",
-    "name": "Commerce & Economy (Level 0: Barter Systems)",
+    "name": "Commerce & Exchange (Level 0: Barter Systems)",
     "level": 0,
     "sphere_key": "society_commerce",
-    "description": "Level 0 (Barter Systems) in Commerce & Economy: Simple trade networks and direct commodity barter.",
+    "description": "Level 0 (Barter Systems) in Commerce & Exchange: Direct exchange of food, hides, livestock, and worked stone or metal across local kinship and tribal trade networks.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7294,16 +7422,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Commerce & Economy (Level 0: Barter Systems)\n\n**Category**: SOCIETY COMMERCE\n\n## Description\nLevel 0 (Barter Systems) in Commerce & Economy: Simple trade networks and direct commodity barter."
+    "body": "# Commerce & Exchange (Level 0: Barter Systems)\n\n**Category:** SOCIETY COMMERCE\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Barter Systems) in Commerce & Exchange: Direct exchange of food, hides, livestock, and worked stone or metal across local kinship and tribal trade networks.",
+    "domain_label": "Commerce & Exchange",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_commerce_lvl_1",
     "category": "society_commerce",
-    "name": "Commerce & Economy (Level 1: Currency Systems)",
+    "name": "Commerce & Exchange (Level 1: Precious-Metal Currency & Banking)",
     "level": 1,
     "sphere_key": "society_commerce",
-    "description": "Level 1 (Currency Systems) in Commerce & Economy: Precious metal coinage, early financial institutions, and basic market economies.",
+    "description": "Level 1 (Precious-Metal Currency & Banking) in Commerce & Exchange: Standardized gold and silver coinage, double-entry bookkeeping, merchant guilds, joint-stock fleets, and early central banks.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7326,16 +7461,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Commerce & Economy (Level 1: Currency Systems)\n\n**Category**: SOCIETY COMMERCE\n\n## Description\nLevel 1 (Currency Systems) in Commerce & Economy: Precious metal coinage, early financial institutions, and basic market economies."
+    "body": "# Commerce & Exchange (Level 1: Precious-Metal Currency & Banking)\n\n**Category:** SOCIETY COMMERCE\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Precious-Metal Currency & Banking) in Commerce & Exchange: Standardized gold and silver coinage, double-entry bookkeeping, merchant guilds, joint-stock fleets, and early central banks.",
+    "domain_label": "Commerce & Exchange",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_commerce_lvl_2",
     "category": "society_commerce",
-    "name": "Commerce & Economy (Level 2: Modern Financial Systems)",
+    "name": "Commerce & Exchange (Level 2: Planetary Digital Financial Systems)",
     "level": 2,
     "sphere_key": "society_commerce",
-    "description": "Level 2 (Modern Financial Systems) in Commerce & Economy: Global trade networks, fiat banking, and advanced planetary market economies.",
+    "description": "Level 2 (Planetary Digital Financial Systems) in Commerce & Exchange: Fiat currencies, instantaneous planetary electronic banking, stock and commodity exchanges, and globalized supply chains.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7358,16 +7500,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Commerce & Economy (Level 2: Modern Financial Systems)\n\n**Category**: SOCIETY COMMERCE\n\n## Description\nLevel 2 (Modern Financial Systems) in Commerce & Economy: Global trade networks, fiat banking, and advanced planetary market economies."
+    "body": "# Commerce & Exchange (Level 2: Planetary Digital Financial Systems)\n\n**Category:** SOCIETY COMMERCE\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Planetary Digital Financial Systems) in Commerce & Exchange: Fiat currencies, instantaneous planetary electronic banking, stock and commodity exchanges, and globalized supply chains.",
+    "domain_label": "Commerce & Exchange",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_commerce_lvl_3",
     "category": "society_commerce",
-    "name": "Commerce & Economy (Level 3: Digital Currencies)",
+    "name": "Commerce & Exchange (Level 3: Interstellar Digital Credit Clearinghouses)",
     "level": 3,
     "sphere_key": "society_commerce",
-    "description": "Level 3 (Digital Currencies) in Commerce & Economy: Interstellar credit networks, Cold Credit bearer chits, and system-wide economic integration.",
+    "description": "Level 3 (Interstellar Digital Credit Clearinghouses) in Commerce & Exchange: System-wide cryptographic ledgers and Jump-Gate FTL clearinghouses standardizing trade in Galactic Credits (Cr).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7390,16 +7539,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Commerce & Economy (Level 3: Digital Currencies)\n\n**Category**: SOCIETY COMMERCE\n\n## Description\nLevel 3 (Digital Currencies) in Commerce & Economy: Interstellar credit networks, Cold Credit bearer chits, and system-wide economic integration."
+    "body": "# Commerce & Exchange (Level 3: Interstellar Digital Credit Clearinghouses)\n\n**Category:** SOCIETY COMMERCE\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Interstellar Digital Credit Clearinghouses) in Commerce & Exchange: System-wide cryptographic ledgers and Jump-Gate FTL clearinghouses standardizing trade in Galactic Credits (Cr).",
+    "domain_label": "Commerce & Exchange",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_commerce_lvl_4",
     "category": "society_commerce",
-    "name": "Commerce & Economy (Level 4: Advanced Economies)",
+    "name": "Commerce & Exchange (Level 4: Advanced Interstellar Mesh Economies)",
     "level": 4,
     "sphere_key": "society_commerce",
-    "description": "Level 4 (Advanced Economies) in Commerce & Economy: Decentralized Mesh financial systems, Wealth Score leverage, and high-liquidity stellar markets.",
+    "description": "Level 4 (Advanced Interstellar Mesh Economies) in Commerce & Exchange: Real-time tachyon and mnemonic subscription-reality ledgers, decentralized sector-wide financial meshes, and Aetherite-backed reserve clearing.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7422,16 +7578,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Commerce & Economy (Level 4: Advanced Economies)\n\n**Category**: SOCIETY COMMERCE\n\n## Description\nLevel 4 (Advanced Economies) in Commerce & Economy: Decentralized Mesh financial systems, Wealth Score leverage, and high-liquidity stellar markets."
+    "body": "# Commerce & Exchange (Level 4: Advanced Interstellar Mesh Economies)\n\n**Category:** SOCIETY COMMERCE\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Advanced Interstellar Mesh Economies) in Commerce & Exchange: Real-time tachyon and mnemonic subscription-reality ledgers, decentralized sector-wide financial meshes, and Aetherite-backed reserve clearing.",
+    "domain_label": "Commerce & Exchange",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_commerce_lvl_5",
     "category": "society_commerce",
-    "name": "Commerce & Economy (Level 5: Post-Scarcity)",
+    "name": "Commerce & Exchange (Level 5: Post-Scarcity Allocation)",
     "level": 5,
     "sphere_key": "society_commerce",
-    "description": "Level 5 (Post-Scarcity) in Commerce & Economy: Base Substance Interchange renders traditional currency obsolete; economy is based on energy allocation and prestige.",
+    "description": "Level 5 (Post-Scarcity Allocation) in Commerce & Exchange: Base Substance Interchange renders material scarcity and conventional currency obsolete within TL 5 collectives; internal exchange revolves around zero-point energy quotas, computational priority, exotic relics, and consensus prestige.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7454,16 +7617,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Commerce & Economy (Level 5: Post-Scarcity)\n\n**Category**: SOCIETY COMMERCE\n\n## Description\nLevel 5 (Post-Scarcity) in Commerce & Economy: Base Substance Interchange renders traditional currency obsolete; economy is based on energy allocation and prestige."
+    "body": "# Commerce & Exchange (Level 5: Post-Scarcity Allocation)\n\n**Category:** SOCIETY COMMERCE\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Post-Scarcity Allocation) in Commerce & Exchange: Base Substance Interchange renders material scarcity and conventional currency obsolete within TL 5 collectives; internal exchange revolves around zero-point energy quotas, computational priority, exotic relics, and consensus prestige.",
+    "domain_label": "Commerce & Exchange",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_communication_lvl_0",
     "category": "society_communication",
-    "name": "Communication & Data (Level 0: Verbal & Pictograms)",
+    "name": "Communication (Level 0: Verbal Speech & Pictograms)",
     "level": 0,
     "sphere_key": "society_communication",
-    "description": "Level 0 (Verbal & Pictograms) in Communication & Data: Spoken language and simple pictographic drawings.",
+    "description": "Level 0 (Verbal Speech & Pictograms) in Communication: Spoken dialects, drum and smoke relays, knotted cords, and painted or carved pictograms.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7486,16 +7656,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Communication & Data (Level 0: Verbal & Pictograms)\n\n**Category**: SOCIETY COMMUNICATION\n\n## Description\nLevel 0 (Verbal & Pictograms) in Communication & Data: Spoken language and simple pictographic drawings."
+    "body": "# Communication (Level 0: Verbal Speech & Pictograms)\n\n**Category:** SOCIETY COMMUNICATION\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Verbal Speech & Pictograms) in Communication: Spoken dialects, drum and smoke relays, knotted cords, and painted or carved pictograms.",
+    "domain_label": "Communication",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_communication_lvl_1",
     "category": "society_communication",
-    "name": "Communication & Data (Level 1: Published Text & Signaling)",
+    "name": "Communication (Level 1: Published Print & Electromechanical Signaling)",
     "level": 1,
     "sphere_key": "society_communication",
-    "description": "Level 1 (Published Text & Signaling) in Communication & Data: Written language, printing presses, and optical/telegraphic signaling.",
+    "description": "Level 1 (Published Print & Electromechanical Signaling) in Communication: Written alphabets, movable-type printing presses, optical semaphore towers, wired telegraphs, and early analog telephones.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7518,16 +7695,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Communication & Data (Level 1: Published Text & Signaling)\n\n**Category**: SOCIETY COMMUNICATION\n\n## Description\nLevel 1 (Published Text & Signaling) in Communication & Data: Written language, printing presses, and optical/telegraphic signaling."
+    "body": "# Communication (Level 1: Published Print & Electromechanical Signaling)\n\n**Category:** SOCIETY COMMUNICATION\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Published Print & Electromechanical Signaling) in Communication: Written alphabets, movable-type printing presses, optical semaphore towers, wired telegraphs, and early analog telephones.",
+    "domain_label": "Communication",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_communication_lvl_2",
     "category": "society_communication",
-    "name": "Communication & Data (Level 2: Digital Networks)",
+    "name": "Communication (Level 2: Planetary Digital Networks)",
     "level": 2,
     "sphere_key": "society_communication",
-    "description": "Level 2 (Digital Networks) in Communication & Data: Audio/video broadcast, radio, flatvid television, and planetary internet.",
+    "description": "Level 2 (Planetary Digital Networks) in Communication: Audio/video radio broadcast, flatvid television, cellular networks, fiber-optic planetary internet, and geostationary communication satellites.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7550,16 +7734,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Communication & Data (Level 2: Digital Networks)\n\n**Category**: SOCIETY COMMUNICATION\n\n## Description\nLevel 2 (Digital Networks) in Communication & Data: Audio/video broadcast, radio, flatvid television, and planetary internet."
+    "body": "# Communication (Level 2: Planetary Digital Networks)\n\n**Category:** SOCIETY COMMUNICATION\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Planetary Digital Networks) in Communication: Audio/video radio broadcast, flatvid television, cellular networks, fiber-optic planetary internet, and geostationary communication satellites.",
+    "domain_label": "Communication",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_communication_lvl_3",
     "category": "society_communication",
-    "name": "Communication & Data (Level 3: Holographic & FTL)",
+    "name": "Communication (Level 3: Holographic & FTL Gate Relays)",
     "level": 3,
     "sphere_key": "society_communication",
-    "description": "Level 3 (Holographic & FTL) in Communication & Data: Volumetric holographic transceivers and faster-than-light relay communication.",
+    "description": "Level 3 (Holographic & FTL Gate Relays) in Communication: Full-color 3D Holographic Transceivers, system-wide laser and quantum comm-meshes, and FTL Jump-Gate data couriers and relays.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7582,16 +7773,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Communication & Data (Level 3: Holographic & FTL)\n\n**Category**: SOCIETY COMMUNICATION\n\n## Description\nLevel 3 (Holographic & FTL) in Communication & Data: Volumetric holographic transceivers and faster-than-light relay communication."
+    "body": "# Communication (Level 3: Holographic & FTL Gate Relays)\n\n**Category:** SOCIETY COMMUNICATION\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Holographic & FTL Gate Relays) in Communication: Full-color 3D Holographic Transceivers, system-wide laser and quantum comm-meshes, and FTL Jump-Gate data couriers and relays.",
+    "domain_label": "Communication",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_communication_lvl_4",
     "category": "society_communication",
-    "name": "Communication & Data (Level 4: Mnemonic Transceivers)",
+    "name": "Communication (Level 4: Mnemonic & Hyper-FTL Transceivers)",
     "level": 4,
     "sphere_key": "society_communication",
-    "description": "Level 4 (Mnemonic Transceivers) in Communication & Data: Direct thought-based trans-neural communication across stellar networks.",
+    "description": "Level 4 (Mnemonic & Hyper-FTL Transceivers) in Communication: Direct thought-to-thought technological communication via Mnemonic Transceivers and sector-spanning tachyon-pulse and micro-wormhole FTL arrays.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7614,16 +7812,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Communication & Data (Level 4: Mnemonic Transceivers)\n\n**Category**: SOCIETY COMMUNICATION\n\n## Description\nLevel 4 (Mnemonic Transceivers) in Communication & Data: Direct thought-based trans-neural communication across stellar networks."
+    "body": "# Communication (Level 4: Mnemonic & Hyper-FTL Transceivers)\n\n**Category:** SOCIETY COMMUNICATION\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Mnemonic & Hyper-FTL Transceivers) in Communication: Direct thought-to-thought technological communication via Mnemonic Transceivers and sector-spanning tachyon-pulse and micro-wormhole FTL arrays.",
+    "domain_label": "Communication",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_communication_lvl_5",
     "category": "society_communication",
-    "name": "Communication & Data (Level 5: Quantum Signaler)",
+    "name": "Communication (Level 5: Quantum Signaller)",
     "level": 5,
     "sphere_key": "society_communication",
-    "description": "Level 5 (Quantum Signaler) in Communication & Data: Real-time instantaneous FTL communication using quantum entanglement with zero latency.",
+    "description": "Level 5 (Quantum Signaller) in Communication: Instantaneous, unjammable real-time galactic communication via paired quantum entanglement (Zero Latency across any distance).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7646,16 +7851,257 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Communication & Data (Level 5: Quantum Signaler)\n\n**Category**: SOCIETY COMMUNICATION\n\n## Description\nLevel 5 (Quantum Signaler) in Communication & Data: Real-time instantaneous FTL communication using quantum entanglement with zero latency."
+    "body": "# Communication (Level 5: Quantum Signaller)\n\n**Category:** SOCIETY COMMUNICATION\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Quantum Signaller) in Communication: Instantaneous, unjammable real-time galactic communication via paired quantum entanglement (Zero Latency across any distance).",
+    "domain_label": "Communication",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
+  },
+  {
+    "id": "society_computation_lvl_0",
+    "category": "society_computation",
+    "sphere_key": "society_computation",
+    "domain_label": "Computation & Processing",
+    "name": "Computation & Processing (Level 0: Abacus, Counting Rods & Mechanical Tables)",
+    "level": 0,
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "description": "Level 0 (Abacus, Counting Rods & Mechanical Tables) in Computation & Processing: Manual counting tokens, tide tables, astronomical calendars, and deterministic clockwork cam calculators with zero electronic processing.",
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Computation & Processing (Level 0: Abacus, Counting Rods & Mechanical Tables)\n\n**Category:** SOCIETY COMPUTATION\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Abacus, Counting Rods & Mechanical Tables) in Computation & Processing: Manual counting tokens, tide tables, astronomical calendars, and deterministic clockwork cam calculators with zero electronic processing."
+  },
+  {
+    "id": "society_computation_lvl_1",
+    "category": "society_computation",
+    "sphere_key": "society_computation",
+    "domain_label": "Computation & Processing",
+    "name": "Computation & Processing (Level 1: Electro-Mechanical Tabulators & Relay Logic)",
+    "level": 1,
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "description": "Level 1 (Electro-Mechanical Tabulators & Relay Logic) in Computation & Processing: Punched-card electromechanical sorters, vacuum-tube analog differential analyzers, and fixed wired-relay industrial controllers.",
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Computation & Processing (Level 1: Electro-Mechanical Tabulators & Relay Logic)\n\n**Category:** SOCIETY COMPUTATION\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Electro-Mechanical Tabulators & Relay Logic) in Computation & Processing: Punched-card electromechanical sorters, vacuum-tube analog differential analyzers, and fixed wired-relay industrial controllers."
+  },
+  {
+    "id": "society_computation_lvl_2",
+    "category": "society_computation",
+    "sphere_key": "society_computation",
+    "domain_label": "Computation & Processing",
+    "name": "Computation & Processing (Level 2: Solid-State Microprocessors & Digital Grids)",
+    "level": 2,
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "description": "Level 2 (Solid-State Microprocessors & Digital Grids) in Computation & Processing: Silicon integrated circuits, PR 0 Automata microcontrollers, personal terminals, fiber networks, and early neural pattern models.",
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Computation & Processing (Level 2: Solid-State Microprocessors & Digital Grids)\n\n**Category:** SOCIETY COMPUTATION\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Solid-State Microprocessors & Digital Grids) in Computation & Processing: Silicon integrated circuits, PR 0 Automata microcontrollers, personal terminals, fiber networks, and early neural pattern models."
+  },
+  {
+    "id": "society_computation_lvl_3",
+    "category": "society_computation",
+    "sphere_key": "society_computation",
+    "domain_label": "Computation & Processing",
+    "name": "Computation & Processing (Level 3: Quantum Co-Processors & Algorithmic Cores)",
+    "level": 3,
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "description": "Level 3 (Quantum Co-Processors & Algorithmic Cores) in Computation & Processing: PR 1 Algorithmic Automata processors, compact holographic cyberdecks, encrypted FTL Gate routers, and tactical targeting consoles (INT Transposed base).",
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Computation & Processing (Level 3: Quantum Co-Processors & Algorithmic Cores)\n\n**Category:** SOCIETY COMPUTATION\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Quantum Co-Processors & Algorithmic Cores) in Computation & Processing: PR 1 Algorithmic Automata processors, compact holographic cyberdecks, encrypted FTL Gate routers, and tactical targeting consoles (INT Transposed base)."
+  },
+  {
+    "id": "society_computation_lvl_4",
+    "category": "society_computation",
+    "sphere_key": "society_computation",
+    "domain_label": "Computation & Processing",
+    "name": "Computation & Processing (Level 4: Neural-Linked Photonic & Mnemonic Matrices)",
+    "level": 4,
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "description": "Level 4 (Neural-Linked Photonic & Mnemonic Matrices) in Computation & Processing: PR 2 Heuristic Automata and wireless neural BCI decks powering cortical backups, Aetherite logic gates, and multi-domain planetary meshes.",
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Computation & Processing (Level 4: Neural-Linked Photonic & Mnemonic Matrices)\n\n**Category:** SOCIETY COMPUTATION\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Neural-Linked Photonic & Mnemonic Matrices) in Computation & Processing: PR 2 Heuristic Automata and wireless neural BCI decks powering cortical backups, Aetherite logic gates, and multi-domain planetary meshes."
+  },
+  {
+    "id": "society_computation_lvl_5",
+    "category": "society_computation",
+    "sphere_key": "society_computation",
+    "domain_label": "Computation & Processing",
+    "name": "Computation & Processing (Level 5: Zero-Latency Quantum & Matrioshka Substrates)",
+    "level": 5,
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "description": "Level 5 (Zero-Latency Quantum & Matrioshka Substrates) in Computation & Processing: PR 4 Sovereign Persona cores and Polymatter quantum computation lattices running interstellar consensus networks at near-zero latency.",
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Computation & Processing (Level 5: Zero-Latency Quantum & Matrioshka Substrates)\n\n**Category:** SOCIETY COMPUTATION\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Zero-Latency Quantum & Matrioshka Substrates) in Computation & Processing: PR 4 Sovereign Persona cores and Polymatter quantum computation lattices running interstellar consensus networks at near-zero latency."
   },
   {
     "id": "society_devices_lvl_0",
     "category": "society_devices",
-    "name": "Devices & Apparatus (Level 0: Simple Mechanical)",
+    "name": "Devices & Electronics (Level 0: Simple Mechanical Implements)",
     "level": 0,
     "sphere_key": "society_devices",
-    "description": "Level 0 (Simple Mechanical) in Devices & Apparatus: Levers, pulleys, wedges, and wheels.",
+    "description": "Level 0 (Simple Mechanical Implements) in Devices & Electronics: Levers, wedges, inclined planes, pulleys, hand-looms, and wheels (TL 0+ intricate gear-driven clockwork).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7678,16 +8124,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Devices & Apparatus (Level 0: Simple Mechanical)\n\n**Category**: SOCIETY DEVICES\n\n## Description\nLevel 0 (Simple Mechanical) in Devices & Apparatus: Levers, pulleys, wedges, and wheels."
+    "body": "# Devices & Electronics (Level 0: Simple Mechanical Implements)\n\n**Category:** SOCIETY DEVICES\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Simple Mechanical Implements) in Devices & Electronics: Levers, wedges, inclined planes, pulleys, hand-looms, and wheels (TL 0+ intricate gear-driven clockwork).",
+    "domain_label": "Devices & Electronics",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_devices_lvl_1",
     "category": "society_devices",
-    "name": "Devices & Apparatus (Level 1: Steam & Electric)",
+    "name": "Devices & Electronics (Level 1: Steam & Early Electromechanical Devices)",
     "level": 1,
     "sphere_key": "society_devices",
-    "description": "Level 1 (Steam & Electric) in Devices & Apparatus: Steam-powered machines, early DC electrical devices, and clockwork mechanisms.",
+    "description": "Level 1 (Steam & Early Electromechanical Devices) in Devices & Electronics: Pressurized steam actuators, mechanical calculators, direct-current and alternating-current electric motors, and vacuum-tube instruments.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7710,16 +8163,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Devices & Apparatus (Level 1: Steam & Electric)\n\n**Category**: SOCIETY DEVICES\n\n## Description\nLevel 1 (Steam & Electric) in Devices & Apparatus: Steam-powered machines, early DC electrical devices, and clockwork mechanisms."
+    "body": "# Devices & Electronics (Level 1: Steam & Early Electromechanical Devices)\n\n**Category:** SOCIETY DEVICES\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Steam & Early Electromechanical Devices) in Devices & Electronics: Pressurized steam actuators, mechanical calculators, direct-current and alternating-current electric motors, and vacuum-tube instruments.",
+    "domain_label": "Devices & Electronics",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_devices_lvl_2",
     "category": "society_devices",
-    "name": "Devices & Apparatus (Level 2: Integrated Circuits)",
+    "name": "Devices & Electronics (Level 2: Solid-State Integrated Circuits)",
     "level": 2,
     "sphere_key": "society_devices",
-    "description": "Level 2 (Integrated Circuits) in Devices & Apparatus: Personal computers, smartphones, passive sensors, and modern silicon electronics.",
+    "description": "Level 2 (Solid-State Integrated Circuits) in Devices & Electronics: Silicon microprocessors, personal computers, handheld smart-comms, digital cameras, and portable battery electronics.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7742,16 +8202,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Devices & Apparatus (Level 2: Integrated Circuits)\n\n**Category**: SOCIETY DEVICES\n\n## Description\nLevel 2 (Integrated Circuits) in Devices & Apparatus: Personal computers, smartphones, passive sensors, and modern silicon electronics."
+    "body": "# Devices & Electronics (Level 2: Solid-State Integrated Circuits)\n\n**Category:** SOCIETY DEVICES\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Solid-State Integrated Circuits) in Devices & Electronics: Silicon microprocessors, personal computers, handheld smart-comms, digital cameras, and portable battery electronics.",
+    "domain_label": "Devices & Electronics",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_devices_lvl_3",
     "category": "society_devices",
-    "name": "Devices & Apparatus (Level 3: Robotics & AI)",
+    "name": "Devices & Electronics (Level 3: Modular Robotics & Quantum Devices)",
     "level": 3,
     "sphere_key": "society_devices",
-    "description": "Level 3 (Robotics & AI) in Devices & Apparatus: Modular digital devices, advanced robotics, self-aware automata, and quantum computing.",
+    "description": "Level 3 (Modular Robotics & Quantum Devices) in Devices & Electronics: Multi-socket Modular personal gear, autonomous utility drones, holographic wrist-comps, and portable quantum processors.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7774,16 +8241,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Devices & Apparatus (Level 3: Robotics & AI)\n\n**Category**: SOCIETY DEVICES\n\n## Description\nLevel 3 (Robotics & AI) in Devices & Apparatus: Modular digital devices, advanced robotics, self-aware automata, and quantum computing."
+    "body": "# Devices & Electronics (Level 3: Modular Robotics & Quantum Devices)\n\n**Category:** SOCIETY DEVICES\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Modular Robotics & Quantum Devices) in Devices & Electronics: Multi-socket Modular personal gear, autonomous utility drones, holographic wrist-comps, and portable quantum processors.",
+    "domain_label": "Devices & Electronics",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_devices_lvl_4",
     "category": "society_devices",
-    "name": "Devices & Apparatus (Level 4: Brain-Computer Interfaces)",
+    "name": "Devices & Electronics (Level 4: Brain-Computer Interfaces & Picotech Canisters)",
     "level": 4,
     "sphere_key": "society_devices",
-    "description": "Level 4 (Brain-Computer Interfaces) in Devices & Apparatus: Trans-neural interfaces, nanocarbon smart-devices, and molecular machines.",
+    "description": "Level 4 (Brain-Computer Interfaces & Picotech Canisters) in Devices & Electronics: Wireless neural-linked tools, programmable matter morphic canisters (3+ Blueprints), and molecular micro-machines.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7806,16 +8280,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Devices & Apparatus (Level 4: Brain-Computer Interfaces)\n\n**Category**: SOCIETY DEVICES\n\n## Description\nLevel 4 (Brain-Computer Interfaces) in Devices & Apparatus: Trans-neural interfaces, nanocarbon smart-devices, and molecular machines."
+    "body": "# Devices & Electronics (Level 4: Brain-Computer Interfaces & Picotech Canisters)\n\n**Category:** SOCIETY DEVICES\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Brain-Computer Interfaces & Picotech Canisters) in Devices & Electronics: Wireless neural-linked tools, programmable matter morphic canisters (3+ Blueprints), and molecular micro-machines.",
+    "domain_label": "Devices & Electronics",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_devices_lvl_5",
     "category": "society_devices",
-    "name": "Devices & Apparatus (Level 5: Holophotonic Projected)",
+    "name": "Devices & Electronics (Level 5: Holophotonic Projected Multi-Tools)",
     "level": 5,
     "sphere_key": "society_devices",
-    "description": "Level 5 (Holophotonic Projected) in Devices & Apparatus: Weightless solid-light devices projected on demand from a Fine-sized emitter library.",
+    "description": "Level 5 (Holophotonic Projected Multi-Tools) in Devices & Electronics: Weightless Fine emitters (0 Sockets when inactive) projecting solid-light tools, instruments, and shelters on demand from an unlimited internal library.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7838,16 +8319,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Devices & Apparatus (Level 5: Holophotonic Projected)\n\n**Category**: SOCIETY DEVICES\n\n## Description\nLevel 5 (Holophotonic Projected) in Devices & Apparatus: Weightless solid-light devices projected on demand from a Fine-sized emitter library."
+    "body": "# Devices & Electronics (Level 5: Holophotonic Projected Multi-Tools)\n\n**Category:** SOCIETY DEVICES\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Holophotonic Projected Multi-Tools) in Devices & Electronics: Weightless Fine emitters (0 Sockets when inactive) projecting solid-light tools, instruments, and shelters on demand from an unlimited internal library.",
+    "domain_label": "Devices & Electronics",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_education_lvl_0",
     "category": "society_education",
-    "name": "Education & Archives (Level 0: Oral Tradition)",
+    "name": "Education (Level 0: Oral Tradition & Kinship Apprenticeship (+10 SP Civilizational Baseline))",
     "level": 0,
     "sphere_key": "society_education",
-    "description": "Level 0 (Oral Tradition) in Education & Archives: Apprenticeships, elders, and oral transmission of survival and tribal lore (+2 Alertness, +2 Survival, 1 Skill +2).",
+    "description": "Level 0 (Oral Tradition & Kinship Apprenticeship (+10 SP Civilizational Baseline)) in Education: Hands-on survival mentoring, elders' oral lore, and rite-of-passage trials.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7870,16 +8358,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Education & Archives (Level 0: Oral Tradition)\n\n**Category**: SOCIETY EDUCATION\n\n## Description\nLevel 0 (Oral Tradition) in Education & Archives: Apprenticeships, elders, and oral transmission of survival and tribal lore (+2 Alertness, +2 Survival, 1 Skill +2)."
+    "body": "# Education (Level 0: Oral Tradition & Kinship Apprenticeship (+10 SP Civilizational Baseline))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Oral Tradition & Kinship Apprenticeship (+10 SP Civilizational Baseline)) in Education: Hands-on survival mentoring, elders' oral lore, and rite-of-passage trials.",
+    "domain_label": "Education",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_education_lvl_1",
     "category": "society_education",
-    "name": "Education & Archives (Level 1: Guilds & Print)",
+    "name": "Education (Level 1: Guild Apprenticeships, Civic Academies & Print Universities (+12 SP Civilizational Baseline))",
     "level": 1,
     "sphere_key": "society_education",
-    "description": "Level 1 (Guilds & Print) in Education & Archives: Written archives, universities, and vocational guild apprenticeships (2 Vocation skills +2, 4 Skills +2).",
+    "description": "Level 1 (Guild Apprenticeships, Civic Academies & Print Universities (+12 SP Civilizational Baseline)) in Education: Craft guilds, secular civic academies alongside classical and monastic universities (LAW-37), printed textbooks, and public literacy campaigns.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7902,16 +8397,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Education & Archives (Level 1: Guilds & Print)\n\n**Category**: SOCIETY EDUCATION\n\n## Description\nLevel 1 (Guilds & Print) in Education & Archives: Written archives, universities, and vocational guild apprenticeships (2 Vocation skills +2, 4 Skills +2)."
+    "body": "# Education (Level 1: Guild Apprenticeships, Civic Academies & Print Universities (+12 SP Civilizational Baseline))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Guild Apprenticeships, Civic Academies & Print Universities (+12 SP Civilizational Baseline)) in Education: Craft guilds, secular civic academies alongside classical and monastic universities (LAW-37), printed textbooks, and public literacy campaigns.",
+    "domain_label": "Education",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_education_lvl_2",
     "category": "society_education",
-    "name": "Education & Archives (Level 2: Modern Education)",
+    "name": "Education (Level 2: Universal Public Schooling & Digital Universities (+20 SP Civilizational Baseline))",
     "level": 2,
     "sphere_key": "society_education",
-    "description": "Level 2 (Modern Education) in Education & Archives: Standardized public and higher education supported by digital databases (+20 Skill Points).",
+    "description": "Level 2 (Universal Public Schooling & Digital Universities (+20 SP Civilizational Baseline)) in Education: Standardized primary and secondary curricula, research universities, and planetary digital e-learning.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7934,16 +8436,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Education & Archives (Level 2: Modern Education)\n\n**Category**: SOCIETY EDUCATION\n\n## Description\nLevel 2 (Modern Education) in Education & Archives: Standardized public and higher education supported by digital databases (+20 Skill Points)."
+    "body": "# Education (Level 2: Universal Public Schooling & Digital Universities (+20 SP Civilizational Baseline))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Universal Public Schooling & Digital Universities (+20 SP Civilizational Baseline)) in Education: Standardized primary and secondary curricula, research universities, and planetary digital e-learning.",
+    "domain_label": "Education",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_education_lvl_3",
     "category": "society_education",
-    "name": "Education & Archives (Level 3: Advanced Stellar Education)",
+    "name": "Education (Level 3: Interstellar Holo-Academies & Sim-Rigs (+30 SP Civilizational Baseline))",
     "level": 3,
     "sphere_key": "society_education",
-    "description": "Level 3 (Advanced Stellar Education) in Education & Archives: Immersive AR/VR training academies and system-wide knowledge archives (+30 Skill Points).",
+    "description": "Level 3 (Interstellar Holo-Academies & Sim-Rigs (+30 SP Civilizational Baseline)) in Education: Immersive AR/VR flight and technical simulators, cross-species linguistic databases, and zero baseline skill-category restrictions.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7966,16 +8475,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Education & Archives (Level 3: Advanced Stellar Education)\n\n**Category**: SOCIETY EDUCATION\n\n## Description\nLevel 3 (Advanced Stellar Education) in Education & Archives: Immersive AR/VR training academies and system-wide knowledge archives (+30 Skill Points)."
+    "body": "# Education (Level 3: Interstellar Holo-Academies & Sim-Rigs (+30 SP Civilizational Baseline))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Interstellar Holo-Academies & Sim-Rigs (+30 SP Civilizational Baseline)) in Education: Immersive AR/VR flight and technical simulators, cross-species linguistic databases, and zero baseline skill-category restrictions.",
+    "domain_label": "Education",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_education_lvl_4",
     "category": "society_education",
-    "name": "Education & Archives (Level 4: Trans-Neural Education)",
+    "name": "Education (Level 4: AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SP Civilizational Baseline))",
     "level": 4,
     "sphere_key": "society_education",
-    "description": "Level 4 (Trans-Neural Education) in Education & Archives: Direct neural skill-circuitry conditioning and AI-guided instruction (+40 Skill Points).",
+    "description": "Level 4 (AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SP Civilizational Baseline)) in Education: Personalized non-sapient PR 2 Heuristic AI tutors (and PR 3 AGI academic savants per RIP-095), holophotonic training chambers, and mnemonic neural-pathway conditioning.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -7998,16 +8514,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Education & Archives (Level 4: Trans-Neural Education)\n\n**Category**: SOCIETY EDUCATION\n\n## Description\nLevel 4 (Trans-Neural Education) in Education & Archives: Direct neural skill-circuitry conditioning and AI-guided instruction (+40 Skill Points)."
+    "body": "# Education (Level 4: AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SP Civilizational Baseline))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SP Civilizational Baseline)) in Education: Personalized non-sapient PR 2 Heuristic AI tutors (and PR 3 AGI academic savants per RIP-095), holophotonic training chambers, and mnemonic neural-pathway conditioning.",
+    "domain_label": "Education",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_education_lvl_5",
     "category": "society_education",
-    "name": "Education & Archives (Level 5: Cutting-Edge Bastion Archives)",
+    "name": "Education (Level 5: Direct Cognitive Matrix Synthesis (+50 SP Civilizational Baseline))",
     "level": 5,
     "sphere_key": "society_education",
-    "description": "Level 5 (Cutting-Edge Bastion Archives) in Education & Archives: Instantaneous cognitive synthesis and gestational super-intellect complexes (+50 Skill Points).",
+    "description": "Level 5 (Direct Cognitive Matrix Synthesis (+50 SP Civilizational Baseline)) in Education: Instantaneous skill-schema comprehension and shared collective archives (BASTION and Mekan Collective consensus lattices).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8030,16 +8553,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Education & Archives (Level 5: Cutting-Edge Bastion Archives)\n\n**Category**: SOCIETY EDUCATION\n\n## Description\nLevel 5 (Cutting-Edge Bastion Archives) in Education & Archives: Instantaneous cognitive synthesis and gestational super-intellect complexes (+50 Skill Points)."
+    "body": "# Education (Level 5: Direct Cognitive Matrix Synthesis (+50 SP Civilizational Baseline))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Direct Cognitive Matrix Synthesis (+50 SP Civilizational Baseline)) in Education: Instantaneous skill-schema comprehension and shared collective archives (BASTION and Mekan Collective consensus lattices).",
+    "domain_label": "Education",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_energy_lvl_0",
     "category": "society_energy",
-    "name": "Energy & Power Generation (Level 0: Biomass)",
+    "name": "Energy (Level 0: Biomass & Ambient Elements)",
     "level": 0,
     "sphere_key": "society_energy",
-    "description": "Level 0 (Biomass) in Energy & Power Generation: Muscle power, fire, wind, water wheels, and organic fuels.",
+    "description": "Level 0 (Biomass & Ambient Elements) in Energy: Sapient and animal muscle, wood and peat fires, wind sails, and river waterwheels.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8062,16 +8592,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Energy & Power Generation (Level 0: Biomass)\n\n**Category**: SOCIETY ENERGY\n\n## Description\nLevel 0 (Biomass) in Energy & Power Generation: Muscle power, fire, wind, water wheels, and organic fuels."
+    "body": "# Energy (Level 0: Biomass & Ambient Elements)\n\n**Category:** SOCIETY ENERGY\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Biomass & Ambient Elements) in Energy: Sapient and animal muscle, wood and peat fires, wind sails, and river waterwheels.",
+    "domain_label": "Energy",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_energy_lvl_1",
     "category": "society_energy",
-    "name": "Energy & Power Generation (Level 1: Fossil Fuels)",
+    "name": "Energy (Level 1: Fossil Fuels & Steam)",
     "level": 1,
     "sphere_key": "society_energy",
-    "description": "Level 1 (Fossil Fuels) in Energy & Power Generation: Coal, steam boilers, oil, and early internal combustion.",
+    "description": "Level 1 (Fossil Fuels & Steam) in Energy: Mined coal, pressurized steam boilers, rendered oils and kerosene, natural gas, and early petroleum combustion.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8094,16 +8631,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Energy & Power Generation (Level 1: Fossil Fuels)\n\n**Category**: SOCIETY ENERGY\n\n## Description\nLevel 1 (Fossil Fuels) in Energy & Power Generation: Coal, steam boilers, oil, and early internal combustion."
+    "body": "# Energy (Level 1: Fossil Fuels & Steam)\n\n**Category:** SOCIETY ENERGY\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Fossil Fuels & Steam) in Energy: Mined coal, pressurized steam boilers, rendered oils and kerosene, natural gas, and early petroleum combustion.",
+    "domain_label": "Energy",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_energy_lvl_2",
     "category": "society_energy",
-    "name": "Energy & Power Generation (Level 2: Nuclear & Renewables)",
+    "name": "Energy (Level 2: Nuclear Fission & Renewables)",
     "level": 2,
     "sphere_key": "society_energy",
-    "description": "Level 2 (Nuclear & Renewables) in Energy & Power Generation: Advanced hydrocarbons, atomic fission reactors, solar arrays, and wind turbines.",
+    "description": "Level 2 (Nuclear Fission & Renewables) in Energy: Uranium and plutonium fission plants, refined hydrocarbons, hydroelectric dams, and utility-scale solar and wind arrays.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8126,16 +8670,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Energy & Power Generation (Level 2: Nuclear & Renewables)\n\n**Category**: SOCIETY ENERGY\n\n## Description\nLevel 2 (Nuclear & Renewables) in Energy & Power Generation: Advanced hydrocarbons, atomic fission reactors, solar arrays, and wind turbines."
+    "body": "# Energy (Level 2: Nuclear Fission & Renewables)\n\n**Category:** SOCIETY ENERGY\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Nuclear Fission & Renewables) in Energy: Uranium and plutonium fission plants, refined hydrocarbons, hydroelectric dams, and utility-scale solar and wind arrays.",
+    "domain_label": "Energy",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_energy_lvl_3",
     "category": "society_energy",
-    "name": "Energy & Power Generation (Level 3: Fusion Power)",
+    "name": "Energy (Level 3: Micro-Fusion & High-Density Fuel Cells)",
     "level": 3,
     "sphere_key": "society_energy",
-    "description": "Level 3 (Fusion Power) in Energy & Power Generation: Compact thorium reactors, hydrogen fuel cells, and helium-3 fusion cores.",
+    "description": "Level 3 (Micro-Fusion & High-Density Fuel Cells) in Energy: Compact Helium-3 and Thorium fusion cores, superconducting energy rings, and portable high-yield hydrogen cells.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8158,16 +8709,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Energy & Power Generation (Level 3: Fusion Power)\n\n**Category**: SOCIETY ENERGY\n\n## Description\nLevel 3 (Fusion Power) in Energy & Power Generation: Compact thorium reactors, hydrogen fuel cells, and helium-3 fusion cores."
+    "body": "# Energy (Level 3: Micro-Fusion & High-Density Fuel Cells)\n\n**Category:** SOCIETY ENERGY\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Micro-Fusion & High-Density Fuel Cells) in Energy: Compact Helium-3 and Thorium fusion cores, superconducting energy rings, and portable high-yield hydrogen cells.",
+    "domain_label": "Energy",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_energy_lvl_4",
     "category": "society_energy",
-    "name": "Energy & Power Generation (Level 4: Antimatter)",
+    "name": "Energy (Level 4: Antimatter, Kinetic Force & Aetherite)",
     "level": 4,
     "sphere_key": "society_energy",
-    "description": "Level 4 (Antimatter) in Energy & Power Generation: Antimatter containment pods, cold fusion, kinetic reactors, and Aetherium integration.",
+    "description": "Level 4 (Antimatter, Kinetic Force & Aetherite) in Energy: Magnetic-bottle antimatter reactors, muon-catalyzed cold fusion, kinetic force-wave harvesters, and refined Aetherite crystal cores (\\~1.8 x 10^17 J/kg; Aetherium & Aetherite).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8190,16 +8748,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Energy & Power Generation (Level 4: Antimatter)\n\n**Category**: SOCIETY ENERGY\n\n## Description\nLevel 4 (Antimatter) in Energy & Power Generation: Antimatter containment pods, cold fusion, kinetic reactors, and Aetherium integration."
+    "body": "# Energy (Level 4: Antimatter, Kinetic Force & Aetherite)\n\n**Category:** SOCIETY ENERGY\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Antimatter, Kinetic Force & Aetherite) in Energy: Magnetic-bottle antimatter reactors, muon-catalyzed cold fusion, kinetic force-wave harvesters, and refined Aetherite crystal cores (\\~1.8 x 10^17 J/kg; Aetherium & Aetherite).",
+    "domain_label": "Energy",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_energy_lvl_5",
     "category": "society_energy",
-    "name": "Energy & Power Generation (Level 5: Zero-Point & Quantum)",
+    "name": "Energy (Level 5: Zero-Point Vacuum & Dimensional Siphons)",
     "level": 5,
     "sphere_key": "society_energy",
-    "description": "Level 5 (Zero-Point & Quantum) in Energy & Power Generation: Dimensional siphons, dark energy conduits, and matter-energy conversion harvesting reality itself.",
+    "description": "Level 5 (Zero-Point Vacuum & Dimensional Siphons) in Energy: Harvesting the quantum vacuum potential energy of spacetime itself, dark-energy grids, and stellar Dyson harvesters.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8222,16 +8787,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Energy & Power Generation (Level 5: Zero-Point & Quantum)\n\n**Category**: SOCIETY ENERGY\n\n## Description\nLevel 5 (Zero-Point & Quantum) in Energy & Power Generation: Dimensional siphons, dark energy conduits, and matter-energy conversion harvesting reality itself."
+    "body": "# Energy (Level 5: Zero-Point Vacuum & Dimensional Siphons)\n\n**Category:** SOCIETY ENERGY\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Zero-Point Vacuum & Dimensional Siphons) in Energy: Harvesting the quantum vacuum potential energy of spacetime itself, dark-energy grids, and stellar Dyson harvesters.",
+    "domain_label": "Energy",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_manufacturing_lvl_0",
     "category": "society_manufacturing",
-    "name": "Manufacturing & Industry (Level 0: Handmade (Tier 0: x1))",
+    "name": "Manufacturing (Level 0: Handmade Artisanal Craft (Tier 0 Tools — x1 PP Multiplier))",
     "level": 0,
     "sphere_key": "society_manufacturing",
-    "description": "Level 0 (Handmade (Tier 0: x1)) in Manufacturing & Industry: Basic goods produced by hand using stone, bone, or wood tools.",
+    "description": "Level 0 (Handmade Artisanal Craft (Tier 0 Tools — x1 PP Multiplier)) in Manufacturing: Individual smithing, carving, weaving, and pottery shaped entirely by hand.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8254,16 +8826,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Manufacturing & Industry (Level 0: Handmade (Tier 0: x1))\n\n**Category**: SOCIETY MANUFACTURING\n\n## Description\nLevel 0 (Handmade (Tier 0: x1)) in Manufacturing & Industry: Basic goods produced by hand using stone, bone, or wood tools."
+    "body": "# Manufacturing (Level 0: Handmade Artisanal Craft (Tier 0 Tools — x1 PP Multiplier))\n\n**Category:** SOCIETY MANUFACTURING\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Handmade Artisanal Craft (Tier 0 Tools — x1 PP Multiplier)) in Manufacturing: Individual smithing, carving, weaving, and pottery shaped entirely by hand.",
+    "domain_label": "Manufacturing",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_manufacturing_lvl_1",
     "category": "society_manufacturing",
-    "name": "Manufacturing & Industry (Level 1: Crafted & Foundry (Tier 1: x10))",
+    "name": "Manufacturing (Level 1: Foundry & Machine-Lathe Production (Tier 1 Tools — x10 PP Multiplier))",
     "level": 1,
     "sphere_key": "society_manufacturing",
-    "description": "Level 1 (Crafted & Foundry (Tier 1: x10)) in Manufacturing & Industry: Fire harnessed for metalworking, foundries, and early mechanized assembly.",
+    "description": "Level 1 (Foundry & Machine-Lathe Production (Tier 1 Tools — x10 PP Multiplier)) in Manufacturing: Blast furnaces, drop hammers, interchangeable jigs, and early moving assembly lines.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8286,16 +8865,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Manufacturing & Industry (Level 1: Crafted & Foundry (Tier 1: x10))\n\n**Category**: SOCIETY MANUFACTURING\n\n## Description\nLevel 1 (Crafted & Foundry (Tier 1: x10)) in Manufacturing & Industry: Fire harnessed for metalworking, foundries, and early mechanized assembly."
+    "body": "# Manufacturing (Level 1: Foundry & Machine-Lathe Production (Tier 1 Tools — x10 PP Multiplier))\n\n**Category:** SOCIETY MANUFACTURING\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Foundry & Machine-Lathe Production (Tier 1 Tools — x10 PP Multiplier)) in Manufacturing: Blast furnaces, drop hammers, interchangeable jigs, and early moving assembly lines.",
+    "domain_label": "Manufacturing",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_manufacturing_lvl_2",
     "category": "society_manufacturing",
-    "name": "Manufacturing & Industry (Level 2: Mass Industrialization (Tier 2: x50))",
+    "name": "Manufacturing (Level 2: Mass Industrialization & 3D Printing (Tier 2 Tools — x50 PP Multiplier))",
     "level": 2,
     "sphere_key": "society_manufacturing",
-    "description": "Level 2 (Mass Industrialization (Tier 2: x50)) in Manufacturing & Industry: Large-scale factory lines, precision machining, and additive 3D printing.",
+    "description": "Level 2 (Mass Industrialization & 3D Printing (Tier 2 Tools — x50 PP Multiplier)) in Manufacturing: Computer-numerical-control machining, robotic weld-lines, and polymer or sintered-metal additive printing.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8318,16 +8904,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Manufacturing & Industry (Level 2: Mass Industrialization (Tier 2: x50))\n\n**Category**: SOCIETY MANUFACTURING\n\n## Description\nLevel 2 (Mass Industrialization (Tier 2: x50)) in Manufacturing & Industry: Large-scale factory lines, precision machining, and additive 3D printing."
+    "body": "# Manufacturing (Level 2: Mass Industrialization & 3D Printing (Tier 2 Tools — x50 PP Multiplier))\n\n**Category:** SOCIETY MANUFACTURING\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Mass Industrialization & 3D Printing (Tier 2 Tools — x50 PP Multiplier)) in Manufacturing: Computer-numerical-control machining, robotic weld-lines, and polymer or sintered-metal additive printing.",
+    "domain_label": "Manufacturing",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_manufacturing_lvl_3",
     "category": "society_manufacturing",
-    "name": "Manufacturing & Industry (Level 3: Memory Materials (Tier 3: x200))",
+    "name": "Manufacturing (Level 3: Automated Factories & Constructor Swarms (Tier 3 Tools — x200 PP Multiplier; Minimum 10-Worker Pool))",
     "level": 3,
     "sphere_key": "society_manufacturing",
-    "description": "Level 3 (Memory Materials (Tier 3: x200)) in Manufacturing & Industry: Automated orbital yards, molecular nanotechnology, and shape-memory fabrication.",
+    "description": "Level 3 (Automated Factories & Constructor Swarms (Tier 3 Tools — x200 PP Multiplier; Minimum 10-Worker Pool)) in Manufacturing: Shape-memory fabrication, orbital micro-gravity foundries, constructor drones, and compact shipboard fabricators (solitary crafters operating without a 10-worker pool cap at Vocation Skill Rank x 100 PP/day).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8350,16 +8943,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Manufacturing & Industry (Level 3: Memory Materials (Tier 3: x200))\n\n**Category**: SOCIETY MANUFACTURING\n\n## Description\nLevel 3 (Memory Materials (Tier 3: x200)) in Manufacturing & Industry: Automated orbital yards, molecular nanotechnology, and shape-memory fabrication."
+    "body": "# Manufacturing (Level 3: Automated Factories & Constructor Swarms (Tier 3 Tools — x200 PP Multiplier; Minimum 10-Worker Pool))\n\n**Category:** SOCIETY MANUFACTURING\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Automated Factories & Constructor Swarms (Tier 3 Tools — x200 PP Multiplier; Minimum 10-Worker Pool)) in Manufacturing: Shape-memory fabrication, orbital micro-gravity foundries, constructor drones, and compact shipboard fabricators (solitary crafters operating without a 10-worker pool cap at Vocation Skill Rank x 100 PP/day).",
+    "domain_label": "Manufacturing",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_manufacturing_lvl_4",
     "category": "society_manufacturing",
-    "name": "Manufacturing & Industry (Level 4: Nanoforge & Bio-Vats (Tier 4: x1,000))",
+    "name": "Manufacturing (Level 4: Nanoforges & Amniotic Bio-Cultivation (Tier 4 Tools — x1,000 PP Multiplier))",
     "level": 4,
     "sphere_key": "society_manufacturing",
-    "description": "Level 4 (Nanoforge & Bio-Vats (Tier 4: x1,000)) in Manufacturing & Industry: Molecular assembly swarms and Auluran/Kitin hyper-growth cultivation vats.",
+    "description": "Level 4 (Nanoforges & Amniotic Bio-Cultivation (Tier 4 Tools — x1,000 PP Multiplier)) in Manufacturing: Atomic-precision picotech and nanotech molecular nanoforges alongside rapid-growth biological cultivation vats.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8382,16 +8982,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Manufacturing & Industry (Level 4: Nanoforge & Bio-Vats (Tier 4: x1,000))\n\n**Category**: SOCIETY MANUFACTURING\n\n## Description\nLevel 4 (Nanoforge & Bio-Vats (Tier 4: x1,000)) in Manufacturing & Industry: Molecular assembly swarms and Auluran/Kitin hyper-growth cultivation vats."
+    "body": "# Manufacturing (Level 4: Nanoforges & Amniotic Bio-Cultivation (Tier 4 Tools — x1,000 PP Multiplier))\n\n**Category:** SOCIETY MANUFACTURING\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Nanoforges & Amniotic Bio-Cultivation (Tier 4 Tools — x1,000 PP Multiplier)) in Manufacturing: Atomic-precision picotech and nanotech molecular nanoforges alongside rapid-growth biological cultivation vats.",
+    "domain_label": "Manufacturing",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_manufacturing_lvl_5",
     "category": "society_manufacturing",
-    "name": "Manufacturing & Industry (Level 5: Polymatter Genesis (Tier 5: x5,000))",
+    "name": "Manufacturing (Level 5: Genesis Looms & Matter Replicators (Tier 5 Tools — x5,000 PP Multiplier; Minimum 100-Worker Pool))",
     "level": 5,
     "sphere_key": "society_manufacturing",
-    "description": "Level 5 (Polymatter Genesis (Tier 5: x5,000)) in Manufacturing & Industry: Thought-responsive Polymatter looms and Base Substance Interchange replicators.",
+    "description": "Level 5 (Genesis Looms & Matter Replicators (Tier 5 Tools — x5,000 PP Multiplier; Minimum 100-Worker Pool)) in Manufacturing: Thought-commanded Polymatter Genesis Looms and direct energy-to-matter replication bays (solitary crafters operating without a 100-worker pool cap at Vocation Skill Rank x 100 PP/day).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8414,16 +9021,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Manufacturing & Industry (Level 5: Polymatter Genesis (Tier 5: x5,000))\n\n**Category**: SOCIETY MANUFACTURING\n\n## Description\nLevel 5 (Polymatter Genesis (Tier 5: x5,000)) in Manufacturing & Industry: Thought-responsive Polymatter looms and Base Substance Interchange replicators."
+    "body": "# Manufacturing (Level 5: Genesis Looms & Matter Replicators (Tier 5 Tools — x5,000 PP Multiplier; Minimum 100-Worker Pool))\n\n**Category:** SOCIETY MANUFACTURING\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Genesis Looms & Matter Replicators (Tier 5 Tools — x5,000 PP Multiplier; Minimum 100-Worker Pool)) in Manufacturing: Thought-commanded Polymatter Genesis Looms and direct energy-to-matter replication bays (solitary crafters operating without a 100-worker pool cap at Vocation Skill Rank x 100 PP/day).",
+    "domain_label": "Manufacturing",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_materials_lvl_0",
     "category": "society_materials",
-    "name": "Materials & Metallurgy (Level 0: Natural Materials)",
+    "name": "Materials Science (Level 0: Natural & Early Worked Materials)",
     "level": 0,
     "sphere_key": "society_materials",
-    "description": "Level 0 (Natural Materials) in Materials & Metallurgy: Unworked stone, bone, wood, animal hides, and early bronze/iron (25% DR, x0.25 SP).",
+    "description": "Level 0 (Natural & Early Worked Materials) in Materials Science: Wood, bone, cured hide, stone, copper, bronze, and bloomery iron (Degrading weapon/armor trait against higher-TL gear).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8446,16 +9060,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Materials & Metallurgy (Level 0: Natural Materials)\n\n**Category**: SOCIETY MATERIALS\n\n## Description\nLevel 0 (Natural Materials) in Materials & Metallurgy: Unworked stone, bone, wood, animal hides, and early bronze/iron (25% DR, x0.25 SP)."
+    "body": "# Materials Science (Level 0: Natural & Early Worked Materials)\n\n**Category:** SOCIETY MATERIALS\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Natural & Early Worked Materials) in Materials Science: Wood, bone, cured hide, stone, copper, bronze, and bloomery iron (Degrading weapon/armor trait against higher-TL gear).",
+    "domain_label": "Materials Science",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_materials_lvl_1",
     "category": "society_materials",
-    "name": "Materials & Metallurgy (Level 1: Synthetic & Steel Alloys)",
+    "name": "Materials Science (Level 1: Industrial Alloys & Early Synthetics)",
     "level": 1,
     "sphere_key": "society_materials",
-    "description": "Level 1 (Synthetic & Steel Alloys) in Materials & Metallurgy: High-carbon steel, wrought iron, and early industrial plastics (50% DR, x0.5 SP).",
+    "description": "Level 1 (Industrial Alloys & Early Synthetics) in Materials Science: Blast-converter and crucible steel, brass, cast iron, cured elastomer rubber, and early cellulose plastics (Heavy trait).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8478,16 +9099,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Materials & Metallurgy (Level 1: Synthetic & Steel Alloys)\n\n**Category**: SOCIETY MATERIALS\n\n## Description\nLevel 1 (Synthetic & Steel Alloys) in Materials & Metallurgy: High-carbon steel, wrought iron, and early industrial plastics (50% DR, x0.5 SP)."
+    "body": "# Materials Science (Level 1: Industrial Alloys & Early Synthetics)\n\n**Category:** SOCIETY MATERIALS\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Industrial Alloys & Early Synthetics) in Materials Science: Blast-converter and crucible steel, brass, cast iron, cured elastomer rubber, and early cellulose plastics (Heavy trait).",
+    "domain_label": "Materials Science",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_materials_lvl_2",
     "category": "society_materials",
-    "name": "Materials & Metallurgy (Level 2: Advanced Composites)",
+    "name": "Materials Science (Level 2: Advanced Composites & Smart Polymers)",
     "level": 2,
     "sphere_key": "society_materials",
-    "description": "Level 2 (Advanced Composites) in Materials & Metallurgy: Ballistic kevlar weaves, strike-face ceramics, and titanium alloys (75% DR, x1.0 SP).",
+    "description": "Level 2 (Advanced Composites & Smart Polymers) in Materials Science: High-tensile aramid weaves, titanium-ceramic strike plates, carbon fiber, and early nanomaterials (Ballistic Weave trait).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8510,16 +9138,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Materials & Metallurgy (Level 2: Advanced Composites)\n\n**Category**: SOCIETY MATERIALS\n\n## Description\nLevel 2 (Advanced Composites) in Materials & Metallurgy: Ballistic kevlar weaves, strike-face ceramics, and titanium alloys (75% DR, x1.0 SP)."
+    "body": "# Materials Science (Level 2: Advanced Composites & Smart Polymers)\n\n**Category:** SOCIETY MATERIALS\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Advanced Composites & Smart Polymers) in Materials Science: High-tensile aramid weaves, titanium-ceramic strike plates, carbon fiber, and early nanomaterials (Ballistic Weave trait).",
+    "domain_label": "Materials Science",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_materials_lvl_3",
     "category": "society_materials",
-    "name": "Materials & Metallurgy (Level 3: Metamaterials & Plasteel)",
+    "name": "Materials Science (Level 3: Spacefaring Metamaterials)",
     "level": 3,
     "sphere_key": "society_materials",
-    "description": "Level 3 (Metamaterials & Plasteel) in Materials & Metallurgy: Space-age plasteel, impact gel, Kitin hive-resin, and biomaterials (100% DR, x1.5 SP).",
+    "description": "Level 3 (Spacefaring Metamaterials) in Materials Science: Plasteel, duranium, transparent aluminum, advanced biomaterials, and shape-memory alloys (Modular trait).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8542,16 +9177,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Materials & Metallurgy (Level 3: Metamaterials & Plasteel)\n\n**Category**: SOCIETY MATERIALS\n\n## Description\nLevel 3 (Metamaterials & Plasteel) in Materials & Metallurgy: Space-age plasteel, impact gel, Kitin hive-resin, and biomaterials (100% DR, x1.5 SP)."
+    "body": "# Materials Science (Level 3: Spacefaring Metamaterials)\n\n**Category:** SOCIETY MATERIALS\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Spacefaring Metamaterials) in Materials Science: Plasteel, duranium, transparent aluminum, advanced biomaterials, and shape-memory alloys (Modular trait).",
+    "domain_label": "Materials Science",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_materials_lvl_4",
     "category": "society_materials",
-    "name": "Materials & Metallurgy (Level 4: Nanotechnology)",
+    "name": "Materials Science (Level 4: Nanocarbon, Picotech & Psycholith)",
     "level": 4,
     "sphere_key": "society_materials",
-    "description": "Level 4 (Nanotechnology) in Materials & Metallurgy: Self-repairing nanocarbon, phase-shift alloys, and Alterian sunglass laminates (125% DR, x2.0 SP).",
+    "description": "Level 4 (Nanocarbon, Picotech & Psycholith) in Materials Science: Self-assembling carbon lattices, Superatomic Crystals (SACs; Polymatter & Picotech), psycho-reactive Psycholith, and vat-grown heavy chitin (Self-Repairing 1 SP/hr & Massive Damage Immunity).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8574,16 +9216,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Materials & Metallurgy (Level 4: Nanotechnology)\n\n**Category**: SOCIETY MATERIALS\n\n## Description\nLevel 4 (Nanotechnology) in Materials & Metallurgy: Self-repairing nanocarbon, phase-shift alloys, and Alterian sunglass laminates (125% DR, x2.0 SP)."
+    "body": "# Materials Science (Level 4: Nanocarbon, Picotech & Psycholith)\n\n**Category:** SOCIETY MATERIALS\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Nanocarbon, Picotech & Psycholith) in Materials Science: Self-assembling carbon lattices, Superatomic Crystals (SACs; Polymatter & Picotech), psycho-reactive Psycholith, and vat-grown heavy chitin (Self-Repairing 1 SP/hr & Massive Damage Immunity).",
+    "domain_label": "Materials Science",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_materials_lvl_5",
     "category": "society_materials",
-    "name": "Materials & Metallurgy (Level 5: Polymatter & Hard-Light)",
+    "name": "Materials Science (Level 5: Polymatter & Holophotonic Lattices)",
     "level": 5,
     "sphere_key": "society_materials",
-    "description": "Level 5 (Polymatter & Hard-Light) in Materials & Metallurgy: Morphic liquid-metal Polymatter and weightless Holophotonic lattices (150% DR, x2.5 SP).",
+    "description": "Level 5 (Polymatter & Holophotonic Lattices) in Materials Science: Quantum Wellstone liquid-metal programmable matter and solid hard-light constructs (Morphic / Weightless trait; halves augmentation CP costs and negates 1 Critical Hit per encounter/day).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8606,16 +9255,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Materials & Metallurgy (Level 5: Polymatter & Hard-Light)\n\n**Category**: SOCIETY MATERIALS\n\n## Description\nLevel 5 (Polymatter & Hard-Light) in Materials & Metallurgy: Morphic liquid-metal Polymatter and weightless Holophotonic lattices (150% DR, x2.5 SP)."
+    "body": "# Materials Science (Level 5: Polymatter & Holophotonic Lattices)\n\n**Category:** SOCIETY MATERIALS\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Polymatter & Holophotonic Lattices) in Materials Science: Quantum Wellstone liquid-metal programmable matter and solid hard-light constructs (Morphic / Weightless trait; halves augmentation CP costs and negates 1 Critical Hit per encounter/day).",
+    "domain_label": "Materials Science",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_medicine_lvl_0",
     "category": "society_medicine",
-    "name": "Medicine & Healthcare (Level 0: Simple Medicine)",
+    "name": "Medicine (Level 0: Simple Folk Medicine)",
     "level": 0,
     "sphere_key": "society_medicine",
-    "description": "Level 0 (Simple Medicine) in Medicine & Healthcare: Natural remedies, poultices, and herbalism; high mortality for surgery.",
+    "description": "Level 0 (Simple Folk Medicine) in Medicine: Herbalism, splints, cauterization, and traditional midwifery.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8638,16 +9294,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Medicine & Healthcare (Level 0: Simple Medicine)\n\n**Category**: SOCIETY MEDICINE\n\n## Description\nLevel 0 (Simple Medicine) in Medicine & Healthcare: Natural remedies, poultices, and herbalism; high mortality for surgery."
+    "body": "# Medicine (Level 0: Simple Folk Medicine)\n\n**Category:** SOCIETY MEDICINE\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Simple Folk Medicine) in Medicine: Herbalism, splints, cauterization, and traditional midwifery.",
+    "domain_label": "Medicine",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_medicine_lvl_1",
     "category": "society_medicine",
-    "name": "Medicine & Healthcare (Level 1: Basic Medicine)",
+    "name": "Medicine (Level 1: Foundational Clinical Medicine)",
     "level": 1,
     "sphere_key": "society_medicine",
-    "description": "Level 1 (Basic Medicine) in Medicine & Healthcare: Germ theory, vaccines, early pharmacology, and X-ray diagnostics.",
+    "description": "Level 1 (Foundational Clinical Medicine) in Medicine: Germ theory, anesthesia, sterile surgery, radiography (TL 1+), vaccines, and early synthetic pharmaceuticals.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8670,16 +9333,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Medicine & Healthcare (Level 1: Basic Medicine)\n\n**Category**: SOCIETY MEDICINE\n\n## Description\nLevel 1 (Basic Medicine) in Medicine & Healthcare: Germ theory, vaccines, early pharmacology, and X-ray diagnostics."
+    "body": "# Medicine (Level 1: Foundational Clinical Medicine)\n\n**Category:** SOCIETY MEDICINE\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Foundational Clinical Medicine) in Medicine: Germ theory, anesthesia, sterile surgery, radiography (TL 1+), vaccines, and early synthetic pharmaceuticals.",
+    "domain_label": "Medicine",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_medicine_lvl_2",
     "category": "society_medicine",
-    "name": "Medicine & Healthcare (Level 2: Focused Medical Sciences)",
+    "name": "Medicine (Level 2: Focused Medical Sciences)",
     "level": 2,
     "sphere_key": "society_medicine",
-    "description": "Level 2 (Focused Medical Sciences) in Medicine & Healthcare: Antibiotics, MRI imaging, precision surgery, and early genetic diagnostics.",
+    "description": "Level 2 (Focused Medical Sciences) in Medicine: Broad-spectrum antibiotics, antivirals, MRI and PET imaging, microsurgery, pacemakers, and donor organ transplants.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8702,16 +9372,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Medicine & Healthcare (Level 2: Focused Medical Sciences)\n\n**Category**: SOCIETY MEDICINE\n\n## Description\nLevel 2 (Focused Medical Sciences) in Medicine & Healthcare: Antibiotics, MRI imaging, precision surgery, and early genetic diagnostics."
+    "body": "# Medicine (Level 2: Focused Medical Sciences)\n\n**Category:** SOCIETY MEDICINE\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Focused Medical Sciences) in Medicine: Broad-spectrum antibiotics, antivirals, MRI and PET imaging, microsurgery, pacemakers, and donor organ transplants.",
+    "domain_label": "Medicine",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_medicine_lvl_3",
     "category": "society_medicine",
-    "name": "Medicine & Healthcare (Level 3: Augmentations & Cloning)",
+    "name": "Medicine (Level 3: Regenerative Trauma & Cloning)",
     "level": 3,
     "sphere_key": "society_medicine",
-    "description": "Level 3 (Augmentations & Cloning) in Medicine & Healthcare: Cybernetic prosthetics, cloned replacement organs, med-gel, and century-plus longevity.",
+    "description": "Level 3 (Regenerative Trauma & Cloning) in Medicine: Trauma nanites, vat-cloned autologous replacement organs, full-limb cybernetic prosthetics, and century-plus anti-senescence regimens.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8734,16 +9411,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Medicine & Healthcare (Level 3: Augmentations & Cloning)\n\n**Category**: SOCIETY MEDICINE\n\n## Description\nLevel 3 (Augmentations & Cloning) in Medicine & Healthcare: Cybernetic prosthetics, cloned replacement organs, med-gel, and century-plus longevity."
+    "body": "# Medicine (Level 3: Regenerative Trauma & Cloning)\n\n**Category:** SOCIETY MEDICINE\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Regenerative Trauma & Cloning) in Medicine: Trauma nanites, vat-cloned autologous replacement organs, full-limb cybernetic prosthetics, and century-plus anti-senescence regimens.",
+    "domain_label": "Medicine",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_medicine_lvl_4",
     "category": "society_medicine",
-    "name": "Medicine & Healthcare (Level 4: Clinical Immortality)",
+    "name": "Medicine (Level 4: Clinical Immortality)",
     "level": 4,
     "sphere_key": "society_medicine",
-    "description": "Level 4 (Clinical Immortality) in Medicine & Healthcare: Cellular reversal, regen-tanks, bioware grafts, and cortical stack re-sleeving.",
+    "description": "Level 4 (Clinical Immortality) in Medicine: Autonomous PicoSurgeons, cortical-stack consciousness backup and full-body Re-Sleeving, and preventative genetic tailoring eliminating hereditary disease.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8766,16 +9450,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Medicine & Healthcare (Level 4: Clinical Immortality)\n\n**Category**: SOCIETY MEDICINE\n\n## Description\nLevel 4 (Clinical Immortality) in Medicine & Healthcare: Cellular reversal, regen-tanks, bioware grafts, and cortical stack re-sleeving."
+    "body": "# Medicine (Level 4: Clinical Immortality)\n\n**Category:** SOCIETY MEDICINE\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Clinical Immortality) in Medicine: Autonomous PicoSurgeons, cortical-stack consciousness backup and full-body Re-Sleeving, and preventative genetic tailoring eliminating hereditary disease.",
+    "domain_label": "Medicine",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_medicine_lvl_5",
     "category": "society_medicine",
-    "name": "Medicine & Healthcare (Level 5: Retro-Genetic Engineering)",
+    "name": "Medicine (Level 5: Retro-Genetic & Quantum Reconstruction)",
     "level": 5,
     "sphere_key": "society_medicine",
-    "description": "Level 5 (Retro-Genetic Engineering) in Medicine & Healthcare: Instantaneous genetic rewriting, Matter Reconstruction Forges, and full digital immortality.",
+    "description": "Level 5 (Retro-Genetic & Quantum Reconstruction) in Medicine: Rebuilding a complete living body from a single surviving cell or restoring a continuously backed-up quantum consciousness engram (negating the standard revivification Karma drain to 0 and -5 Award Points [AP] Debt when restored through an active continuous-backup matrix per LAW-02 & Rule 8).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8798,16 +9489,491 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Medicine & Healthcare (Level 5: Retro-Genetic Engineering)\n\n**Category**: SOCIETY MEDICINE\n\n## Description\nLevel 5 (Retro-Genetic Engineering) in Medicine & Healthcare: Instantaneous genetic rewriting, Matter Reconstruction Forges, and full digital immortality."
+    "body": "# Medicine (Level 5: Retro-Genetic & Quantum Reconstruction)\n\n**Category:** SOCIETY MEDICINE\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Retro-Genetic & Quantum Reconstruction) in Medicine: Rebuilding a complete living body from a single surviving cell or restoring a continuously backed-up quantum consciousness engram (negating the standard revivification Karma drain to 0 and -5 Award Points [AP] Debt when restored through an active continuous-backup matrix per LAW-02 & Rule 8).",
+    "domain_label": "Medicine",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
+  },
+  {
+    "id": "society_meta_sciences_lvl_0",
+    "category": "society_meta_sciences",
+    "sphere_key": "society_meta_sciences",
+    "domain_label": "Meta Sciences & Resonance",
+    "name": "Meta Sciences & Resonance (Level 0: Folklore, Oral Naturalism & Shamanic Animism)",
+    "level": 0,
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "description": "Level 0 (Folklore, Oral Naturalism & Shamanic Animism) in Meta Sciences & Resonance: Oral taboos, contemplative psycho-physical traditions alongside spirit-totem rites (LAW-37), and instinctive uncatalogued wild talents.",
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Meta Sciences & Resonance (Level 0: Folklore, Oral Naturalism & Shamanic Animism)\n\n**Category:** SOCIETY META SCIENCES\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Folklore, Oral Naturalism & Shamanic Animism) in Meta Sciences & Resonance: Oral taboos, contemplative psycho-physical traditions alongside spirit-totem rites (LAW-37), and instinctive uncatalogued wild talents."
+  },
+  {
+    "id": "society_meta_sciences_lvl_1",
+    "category": "society_meta_sciences",
+    "sphere_key": "society_meta_sciences",
+    "domain_label": "Meta Sciences & Resonance",
+    "name": "Meta Sciences & Resonance (Level 1: Philosophical Orders, Esoteric Lodges & Early Parapsychology)",
+    "level": 1,
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "description": "Level 1 (Philosophical Orders, Esoteric Lodges & Early Parapsychology) in Meta Sciences & Resonance: Codified treatises and grimoires, contemplative philosophical orders alongside esoteric guilds (LAW-37), and early observational parapsychology.",
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Meta Sciences & Resonance (Level 1: Philosophical Orders, Esoteric Lodges & Early Parapsychology)\n\n**Category:** SOCIETY META SCIENCES\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Philosophical Orders, Esoteric Lodges & Early Parapsychology) in Meta Sciences & Resonance: Codified treatises and grimoires, contemplative philosophical orders alongside esoteric guilds (LAW-37), and early observational parapsychology."
+  },
+  {
+    "id": "society_meta_sciences_lvl_2",
+    "category": "society_meta_sciences",
+    "sphere_key": "society_meta_sciences",
+    "domain_label": "Meta Sciences & Resonance",
+    "name": "Meta Sciences & Resonance (Level 2: Laboratory Parapsychology)",
+    "level": 2,
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "description": "Level 2 (Laboratory Parapsychology) in Meta Sciences & Resonance: Controlled statistical testing, neural/bio-resonance instrumentation, and systematic Resonance categorization.",
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Meta Sciences & Resonance (Level 2: Laboratory Parapsychology)\n\n**Category:** SOCIETY META SCIENCES\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Laboratory Parapsychology) in Meta Sciences & Resonance: Controlled statistical testing, neural/bio-resonance instrumentation, and systematic Resonance categorization."
+  },
+  {
+    "id": "society_meta_sciences_lvl_3",
+    "category": "society_meta_sciences",
+    "sphere_key": "society_meta_sciences",
+    "domain_label": "Meta Sciences & Resonance",
+    "name": "Meta Sciences & Resonance (Level 3: Meta-Technology Foundations)",
+    "level": 3,
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "description": "Level 3 (Meta-Technology Foundations) in Meta Sciences & Resonance: Shielded Aetherium containment cells and early Magi-Tech and Psi-Tech hybrid prototypes.",
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Meta Sciences & Resonance (Level 3: Meta-Technology Foundations)\n\n**Category:** SOCIETY META SCIENCES\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Meta-Technology Foundations) in Meta Sciences & Resonance: Shielded Aetherium containment cells and early Magi-Tech and Psi-Tech hybrid prototypes."
+  },
+  {
+    "id": "society_meta_sciences_lvl_4",
+    "category": "society_meta_sciences",
+    "sphere_key": "society_meta_sciences",
+    "domain_label": "Meta Sciences & Resonance",
+    "name": "Meta Sciences & Resonance (Level 4: Industrial Meta-Engineering)",
+    "level": 4,
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "description": "Level 4 (Industrial Meta-Engineering) in Meta Sciences & Resonance: Standardized Aetherite zone-refining (CR 25 Master \\= 10,240 Cr), Psycholith resonant architecture, and Mount/Module-scaled Metaphysical Amplifiers (x2 to x80).",
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Meta Sciences & Resonance (Level 4: Industrial Meta-Engineering)\n\n**Category:** SOCIETY META SCIENCES\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Industrial Meta-Engineering) in Meta Sciences & Resonance: Standardized Aetherite zone-refining (CR 25 Master \\= 10,240 Cr), Psycholith resonant architecture, and Mount/Module-scaled Metaphysical Amplifiers (x2 to x80)."
+  },
+  {
+    "id": "society_meta_sciences_lvl_5",
+    "category": "society_meta_sciences",
+    "sphere_key": "society_meta_sciences",
+    "domain_label": "Meta Sciences & Resonance",
+    "name": "Meta Sciences & Resonance (Level 5: Unified Resonance Engineering)",
+    "level": 5,
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "description": "Level 5 (Unified Resonance Engineering) in Meta Sciences & Resonance: Complete mathematical and engineering unification of quantum field physics with The Resonance Field (commonplace reality-interface engineering).",
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Meta Sciences & Resonance (Level 5: Unified Resonance Engineering)\n\n**Category:** SOCIETY META SCIENCES\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Unified Resonance Engineering) in Meta Sciences & Resonance: Complete mathematical and engineering unification of quantum field physics with The Resonance Field (commonplace reality-interface engineering)."
+  },
+  {
+    "id": "society_science_lvl_0",
+    "category": "society_science",
+    "sphere_key": "society_science",
+    "domain_label": "Science",
+    "name": "Science (Level 0: Empirical Observation)",
+    "level": 0,
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "description": "Level 0 (Empirical Observation) in Science: Seasonal solar and lunar calendars, practical land geometry, and natural taxonomy.",
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Science (Level 0: Empirical Observation)\n\n**Category:** SOCIETY SCIENCE\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Empirical Observation) in Science: Seasonal solar and lunar calendars, practical land geometry, and natural taxonomy."
+  },
+  {
+    "id": "society_science_lvl_1",
+    "category": "society_science",
+    "sphere_key": "society_science",
+    "domain_label": "Science",
+    "name": "Science (Level 1: Classical Systematic Science)",
+    "level": 1,
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "description": "Level 1 (Classical Systematic Science) in Science: Classical inertial mechanics, thermodynamics, electromagnetism, optics, and periodic chemistry.",
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Science (Level 1: Classical Systematic Science)\n\n**Category:** SOCIETY SCIENCE\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Classical Systematic Science) in Science: Classical inertial mechanics, thermodynamics, electromagnetism, optics, and periodic chemistry."
+  },
+  {
+    "id": "society_science_lvl_2",
+    "category": "society_science",
+    "sphere_key": "society_science",
+    "domain_label": "Science",
+    "name": "Science (Level 2: Relativistic & Quantum Disciplines)",
+    "level": 2,
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "description": "Level 2 (Relativistic & Quantum Disciplines) in Science: Special and general relativity, quantum electrodynamics, nuclear physics, plate tectonics, and molecular biology.",
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Science (Level 2: Relativistic & Quantum Disciplines)\n\n**Category:** SOCIETY SCIENCE\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Relativistic & Quantum Disciplines) in Science: Special and general relativity, quantum electrodynamics, nuclear physics, plate tectonics, and molecular biology."
+  },
+  {
+    "id": "society_science_lvl_3",
+    "category": "society_science",
+    "sphere_key": "society_science",
+    "domain_label": "Science",
+    "name": "Science (Level 3: Interstellar & Tangent-Metric Science)",
+    "level": 3,
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "description": "Level 3 (Interstellar & Tangent-Metric Science) in Science: Higher-dimensional Tangent Space astrogation physics, comparative xenobiology, and fusion plasma magnetohydrodynamics.",
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Science (Level 3: Interstellar & Tangent-Metric Science)\n\n**Category:** SOCIETY SCIENCE\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Interstellar & Tangent-Metric Science) in Science: Higher-dimensional Tangent Space astrogation physics, comparative xenobiology, and fusion plasma magnetohydrodynamics."
+  },
+  {
+    "id": "society_science_lvl_4",
+    "category": "society_science",
+    "sphere_key": "society_science",
+    "domain_label": "Science",
+    "name": "Science (Level 4: Unified Force Theories)",
+    "level": 4,
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "description": "Level 4 (Unified Force Theories) in Science: Applied gravitonics, picometer orbital and superatom engineering, and Unified Resonance Dynamics.",
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Science (Level 4: Unified Force Theories)\n\n**Category:** SOCIETY SCIENCE\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Unified Force Theories) in Science: Applied gravitonics, picometer orbital and superatom engineering, and Unified Resonance Dynamics."
+  },
+  {
+    "id": "society_science_lvl_5",
+    "category": "society_science",
+    "sphere_key": "society_science",
+    "domain_label": "Science",
+    "name": "Science (Level 5: Transcendent Dimensional Physics)",
+    "level": 5,
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "description": "Level 5 (Transcendent Dimensional Physics) in Science: Multi-brane cosmology, pocket-manifold metric stabilization, and causal/temporal boundary mechanics.",
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Science (Level 5: Transcendent Dimensional Physics)\n\n**Category:** SOCIETY SCIENCE\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Transcendent Dimensional Physics) in Science: Multi-brane cosmology, pocket-manifold metric stabilization, and causal/temporal boundary mechanics."
   },
   {
     "id": "society_society_lvl_0",
     "category": "society_society",
-    "name": "Structure & Governance (Level 0: Tribal)",
+    "name": "Society & Governance (Level 0: Kinship Bands & Tribes)",
     "level": 0,
     "sphere_key": "society_society",
-    "description": "Level 0 (Tribal) in Structure & Governance: Small nomadic families, clans, and animistic social structures.",
+    "description": "Level 0 (Kinship Bands & Tribes) in Society & Governance: Egalitarian hunter-gatherer bands, clan councils, and oral customary law.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8830,16 +9996,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Structure & Governance (Level 0: Tribal)\n\n**Category**: SOCIETY SOCIETY\n\n## Description\nLevel 0 (Tribal) in Structure & Governance: Small nomadic families, clans, and animistic social structures."
+    "body": "# Society & Governance (Level 0: Kinship Bands & Tribes)\n\n**Category:** SOCIETY SOCIETY\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Kinship Bands & Tribes) in Society & Governance: Egalitarian hunter-gatherer bands, clan councils, and oral customary law.",
+    "domain_label": "Society & Governance",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_society_lvl_1",
     "category": "society_society",
-    "name": "Structure & Governance (Level 1: Early Civilizations)",
+    "name": "Society & Governance (Level 1: Nation-States & Industrial Empires)",
     "level": 1,
     "sphere_key": "society_society",
-    "description": "Level 1 (Early Civilizations) in Structure & Governance: Urbanized nation-states, feudal dynasties, and codified legal hierarchies.",
+    "description": "Level 1 (Nation-States & Industrial Empires) in Society & Governance: Feudal monarchies transitioning into constitutional republics, maritime empires, and codified civil and criminal statutes.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8862,16 +10035,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Structure & Governance (Level 1: Early Civilizations)\n\n**Category**: SOCIETY SOCIETY\n\n## Description\nLevel 1 (Early Civilizations) in Structure & Governance: Urbanized nation-states, feudal dynasties, and codified legal hierarchies."
+    "body": "# Society & Governance (Level 1: Nation-States & Industrial Empires)\n\n**Category:** SOCIETY SOCIETY\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Nation-States & Industrial Empires) in Society & Governance: Feudal monarchies transitioning into constitutional republics, maritime empires, and codified civil and criminal statutes.",
+    "domain_label": "Society & Governance",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_society_lvl_2",
     "category": "society_society",
-    "name": "Structure & Governance (Level 2: Modern Societies)",
+    "name": "Society & Governance (Level 2: Interconnected Planetary Civilizations)",
     "level": 2,
     "sphere_key": "society_society",
-    "description": "Level 2 (Modern Societies) in Structure & Governance: Globalized planetary governments, international treaties, and connected media.",
+    "description": "Level 2 (Interconnected Planetary Civilizations) in Society & Governance: Global treaty organizations, multinational corporations, planetary media culture, and international trade law.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8894,16 +10074,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Structure & Governance (Level 2: Modern Societies)\n\n**Category**: SOCIETY SOCIETY\n\n## Description\nLevel 2 (Modern Societies) in Structure & Governance: Globalized planetary governments, international treaties, and connected media."
+    "body": "# Society & Governance (Level 2: Interconnected Planetary Civilizations)\n\n**Category:** SOCIETY SOCIETY\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Interconnected Planetary Civilizations) in Society & Governance: Global treaty organizations, multinational corporations, planetary media culture, and international trade law.",
+    "domain_label": "Society & Governance",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_society_lvl_3",
     "category": "society_society",
-    "name": "Structure & Governance (Level 3: Advanced Societies)",
+    "name": "Society & Governance (Level 3: System-Wide & Gate Confederations)",
     "level": 3,
     "sphere_key": "society_society",
-    "description": "Level 3 (Advanced Societies) in Structure & Governance: System-wide governance, corporate syndicates, and interstellar jump-gate coalitions.",
+    "description": "Level 3 (System-Wide & Gate Confederations) in Society & Governance: Multi-world colonial charters, interstellar feudal dynasties (Dracon Dynasty), and federal marshalate jurisdictions (Coalition).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8926,16 +10113,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Structure & Governance (Level 3: Advanced Societies)\n\n**Category**: SOCIETY SOCIETY\n\n## Description\nLevel 3 (Advanced Societies) in Structure & Governance: System-wide governance, corporate syndicates, and interstellar jump-gate coalitions."
+    "body": "# Society & Governance (Level 3: System-Wide & Gate Confederations)\n\n**Category:** SOCIETY SOCIETY\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (System-Wide & Gate Confederations) in Society & Governance: Multi-world colonial charters, interstellar feudal dynasties (Dracon Dynasty), and federal marshalate jurisdictions (Coalition).",
+    "domain_label": "Society & Governance",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_society_lvl_4",
     "category": "society_society",
-    "name": "Structure & Governance (Level 4: Highly Interconnected)",
+    "name": "Society & Governance (Level 4: Sector-Spanning Mesh Polities)",
     "level": 4,
     "sphere_key": "society_society",
-    "description": "Level 4 (Highly Interconnected) in Structure & Governance: Multi-sector empires, Mesh-integrated meritocracies, and cosmopolitan trade combines.",
+    "description": "Level 4 (Sector-Spanning Mesh Polities) in Society & Governance: Hyper-connected megacorporate directorates (Corporate Syndicate), psionic meritocracies (Impyrium Ascendancy), custodial relic empires (Impyrium Dominion & Radiant Impyrium), and research technocracies (Entari Combine).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8958,16 +10152,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Structure & Governance (Level 4: Highly Interconnected)\n\n**Category**: SOCIETY SOCIETY\n\n## Description\nLevel 4 (Highly Interconnected) in Structure & Governance: Multi-sector empires, Mesh-integrated meritocracies, and cosmopolitan trade combines."
+    "body": "# Society & Governance (Level 4: Sector-Spanning Mesh Polities)\n\n**Category:** SOCIETY SOCIETY\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Sector-Spanning Mesh Polities) in Society & Governance: Hyper-connected megacorporate directorates (Corporate Syndicate), psionic meritocracies (Impyrium Ascendancy), custodial relic empires (Impyrium Dominion & Radiant Impyrium), and research technocracies (Entari Combine).",
+    "domain_label": "Society & Governance",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_society_lvl_5",
     "category": "society_society",
-    "name": "Structure & Governance (Level 5: Post-Scarcity)",
+    "name": "Society & Governance (Level 5: Post-Scarcity Consensus Collectives)",
     "level": 5,
     "sphere_key": "society_society",
-    "description": "Level 5 (Post-Scarcity) in Structure & Governance: Gestalted super-intellect governance and post-scarcity societal harmony without resource need.",
+    "description": "Level 5 (Post-Scarcity Consensus Collectives) in Society & Governance: Dyson-scale gestalt democracies and synthetic or trans-organic collectives freed from material competition (Mekan Collective).",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -8990,16 +10191,257 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Structure & Governance (Level 5: Post-Scarcity)\n\n**Category**: SOCIETY SOCIETY\n\n## Description\nLevel 5 (Post-Scarcity) in Structure & Governance: Gestalted super-intellect governance and post-scarcity societal harmony without resource need."
+    "body": "# Society & Governance (Level 5: Post-Scarcity Consensus Collectives)\n\n**Category:** SOCIETY SOCIETY\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Post-Scarcity Consensus Collectives) in Society & Governance: Dyson-scale gestalt democracies and synthetic or trans-organic collectives freed from material competition (Mekan Collective).",
+    "domain_label": "Society & Governance",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
+  },
+  {
+    "id": "society_synthetic_intelligence_lvl_0",
+    "category": "society_synthetic_intelligence",
+    "sphere_key": "society_synthetic_intelligence",
+    "domain_label": "Synthetic Intelligence",
+    "name": "Synthetic Intelligence (Level 0: Pre-Electronic Precursors (No Processor Rating) (Pre-Electronic Baseline))",
+    "level": 0,
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "description": "Level 0 (Pre-Electronic Precursors (No Processor Rating) (Pre-Electronic Baseline)) in Synthetic Intelligence: TL 0 baseline with zero mechanical computing architecture; deterministic linkages have not yet emerged. (Mechanical water-clocks, perforated-card looms, and mechanical analytical gearworks; purely deterministic linkages with zero cognition.)",
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Synthetic Intelligence (Level 0: Pre-Electronic Precursors (No Processor Rating) (Pre-Electronic Baseline))\n\n**Category:** SOCIETY SYNTHETIC INTELLIGENCE\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Pre-Electronic Precursors (No Processor Rating) (Pre-Electronic Baseline)) in Synthetic Intelligence: TL 0 baseline with zero mechanical computing architecture; deterministic linkages have not yet emerged. (Mechanical water-clocks, perforated-card looms, and mechanical analytical gearworks; purely deterministic linkages with zero cognition.)"
+  },
+  {
+    "id": "society_synthetic_intelligence_lvl_1",
+    "category": "society_synthetic_intelligence",
+    "sphere_key": "society_synthetic_intelligence",
+    "domain_label": "Synthetic Intelligence",
+    "name": "Synthetic Intelligence (Level 1: Pre-Electronic Precursors (No Processor Rating))",
+    "level": 1,
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "description": "Level 1 (Pre-Electronic Precursors (No Processor Rating)) in Synthetic Intelligence: Mechanical water-clocks, perforated-card looms, and mechanical analytical gearworks; purely deterministic linkages with zero cognition.",
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Synthetic Intelligence (Level 1: Pre-Electronic Precursors (No Processor Rating))\n\n**Category:** SOCIETY SYNTHETIC INTELLIGENCE\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Pre-Electronic Precursors (No Processor Rating)) in Synthetic Intelligence: Mechanical water-clocks, perforated-card looms, and mechanical analytical gearworks; purely deterministic linkages with zero cognition."
+  },
+  {
+    "id": "society_synthetic_intelligence_lvl_2",
+    "category": "society_synthetic_intelligence",
+    "sphere_key": "society_synthetic_intelligence",
+    "domain_label": "Synthetic Intelligence",
+    "name": "Synthetic Intelligence (Level 2: Reactive & Limited-Memory Automata (PR 0))",
+    "level": 2,
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "description": "Level 2 (Reactive & Limited-Memory Automata (PR 0)) in Synthetic Intelligence: Early TL 2 — Reactive Machines (PR 0 Automata): Pre-programmed reflexive logic without persistent memory or learning (industrial robotic arms, smart appliances, basic expert systems). Late TL 2 — Limited-Memory Systems (PR 0 Automata): Statistical and neural models utilizing recent data windows for decision support (autonomous groundcars, virtual assistants, generative language networks, simple combat drones).",
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Synthetic Intelligence (Level 2: Reactive & Limited-Memory Automata (PR 0))\n\n**Category:** SOCIETY SYNTHETIC INTELLIGENCE\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Reactive & Limited-Memory Automata (PR 0)) in Synthetic Intelligence: Early TL 2 — Reactive Machines (PR 0 Automata): Pre-programmed reflexive logic without persistent memory or learning (industrial robotic arms, smart appliances, basic expert systems). Late TL 2 — Limited-Memory Systems (PR 0 Automata): Statistical and neural models utilizing recent data windows for decision support (autonomous groundcars, virtual assistants, generative language networks, simple combat drones)."
+  },
+  {
+    "id": "society_synthetic_intelligence_lvl_3",
+    "category": "society_synthetic_intelligence",
+    "sphere_key": "society_synthetic_intelligence",
+    "domain_label": "Synthetic Intelligence",
+    "name": "Synthetic Intelligence (Level 3: Self-Aware Algorithmic Automata (PR 1 Automata — Theory of Mind))",
+    "level": 3,
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "description": "Level 3 (Self-Aware Algorithmic Automata (PR 1 Automata — Theory of Mind)) in Synthetic Intelligence: Non-sapient equipment (Automata & Gear Reference) possessing tactical autonomy, behavioral modeling, and rare emergent awakenings (Standard Automata and shipboard PR 1 comp-cores).",
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Synthetic Intelligence (Level 3: Self-Aware Algorithmic Automata (PR 1 Automata — Theory of Mind))\n\n**Category:** SOCIETY SYNTHETIC INTELLIGENCE\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Self-Aware Algorithmic Automata (PR 1 Automata — Theory of Mind)) in Synthetic Intelligence: Non-sapient equipment (Automata & Gear Reference) possessing tactical autonomy, behavioral modeling, and rare emergent awakenings (Standard Automata and shipboard PR 1 comp-cores)."
+  },
+  {
+    "id": "society_synthetic_intelligence_lvl_4",
+    "category": "society_synthetic_intelligence",
+    "sphere_key": "society_synthetic_intelligence",
+    "domain_label": "Synthetic Intelligence",
+    "name": "Synthetic Intelligence (Level 4: Heuristic Automata (PR 2) & Artificial General Intelligence (PR 3 — True AGI Synthetics))",
+    "level": 4,
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "description": "Level 4 (Heuristic Automata (PR 2) & Artificial General Intelligence (PR 3 — True AGI Synthetics)) in Synthetic Intelligence: Non-sapient PR 2 Heuristic AI combat/industrial automata operate alongside sapient PR 3 True AGI beings indistinguishable from organic cognition across creative and technical domains (Androids, Sentient Machines, and Intellect Constructs in Synthetics, granting Mental Save Advantage + Machine Link per RIP-095).",
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Synthetic Intelligence (Level 4: Heuristic Automata (PR 2) & Artificial General Intelligence (PR 3 — True AGI Synthetics))\n\n**Category:** SOCIETY SYNTHETIC INTELLIGENCE\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Heuristic Automata (PR 2) & Artificial General Intelligence (PR 3 — True AGI Synthetics)) in Synthetic Intelligence: Non-sapient PR 2 Heuristic AI combat/industrial automata operate alongside sapient PR 3 True AGI beings indistinguishable from organic cognition across creative and technical domains (Androids, Sentient Machines, and Intellect Constructs in Synthetics, granting Mental Save Advantage + Machine Link per RIP-095)."
+  },
+  {
+    "id": "society_synthetic_intelligence_lvl_5",
+    "category": "society_synthetic_intelligence",
+    "sphere_key": "society_synthetic_intelligence",
+    "domain_label": "Synthetic Intelligence",
+    "name": "Synthetic Intelligence (Level 5: Persona AI Cores (PR 4) & Sovereign Hyper-Intellects (PR 4+ — ASI))",
+    "level": 5,
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "description": "Level 5 (Persona AI Cores (PR 4) & Sovereign Hyper-Intellects (PR 4+ — ASI)) in Synthetic Intelligence: Unmanned PR 4 Persona AI overlays alongside transcendent sapient gestalt minds surpassing organic wisdom, speed, and multi-domain synthesis by orders of magnitude (Mekan Prime and BASTION).",
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Synthetic Intelligence (Level 5: Persona AI Cores (PR 4) & Sovereign Hyper-Intellects (PR 4+ — ASI))\n\n**Category:** SOCIETY SYNTHETIC INTELLIGENCE\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Persona AI Cores (PR 4) & Sovereign Hyper-Intellects (PR 4+ — ASI)) in Synthetic Intelligence: Unmanned PR 4 Persona AI overlays alongside transcendent sapient gestalt minds surpassing organic wisdom, speed, and multi-domain synthesis by orders of magnitude (Mekan Prime and BASTION)."
   },
   {
     "id": "society_synthetics_lvl_0",
     "category": "society_synthetics",
-    "name": "Synthetics & AI Rights (Level 0: Non-Existent)",
+    "name": "Synthetics & Automata (Level 0: Wind-Up Automatons & Unpowered Golems)",
     "level": 0,
     "sphere_key": "society_synthetics",
-    "description": "Level 0 (Non-Existent) in Synthetics & AI Rights: No mechanical computation or artificial intelligence.",
+    "description": "Level 0 (Wind-Up Automatons & Unpowered Golems) in Synthetics & Automata: Artisanal articulated wooden or bronze figures and simple counterweight toys without autonomous cognition or industrial actuators.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -9022,16 +10464,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Synthetics & AI Rights (Level 0: Non-Existent)\n\n**Category**: SOCIETY SYNTHETICS\n\n## Description\nLevel 0 (Non-Existent) in Synthetics & AI Rights: No mechanical computation or artificial intelligence."
+    "body": "# Synthetics & Automata (Level 0: Wind-Up Automatons & Unpowered Golems)\n\n**Category:** SOCIETY SYNTHETICS\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Wind-Up Automatons & Unpowered Golems) in Synthetics & Automata: Artisanal articulated wooden or bronze figures and simple counterweight toys without autonomous cognition or industrial actuators.",
+    "domain_label": "Synthetics & Automata",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_synthetics_lvl_1",
     "category": "society_synthetics",
-    "name": "Synthetics & AI Rights (Level 1: Clockwork Automata)",
+    "name": "Synthetics & Automata (Level 1: Steam & Clockwork Analytical Chassis)",
     "level": 1,
     "sphere_key": "society_synthetics",
-    "description": "Level 1 (Clockwork Automata) in Synthetics & AI Rights: Purely mechanical gear-driven automata and punch-card looms without cognition.",
+    "description": "Level 1 (Steam & Clockwork Analytical Chassis) in Synthetics & Automata: Perforated-card loom automatons and steam-actuated factory armatures performing deterministic, strictly pre-scripted mechanical motion.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -9054,16 +10503,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Synthetics & AI Rights (Level 1: Clockwork Automata)\n\n**Category**: SOCIETY SYNTHETICS\n\n## Description\nLevel 1 (Clockwork Automata) in Synthetics & AI Rights: Purely mechanical gear-driven automata and punch-card looms without cognition."
+    "body": "# Synthetics & Automata (Level 1: Steam & Clockwork Analytical Chassis)\n\n**Category:** SOCIETY SYNTHETICS\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Steam & Clockwork Analytical Chassis) in Synthetics & Automata: Perforated-card loom automatons and steam-actuated factory armatures performing deterministic, strictly pre-scripted mechanical motion.",
+    "domain_label": "Synthetics & Automata",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_synthetics_lvl_2",
     "category": "society_synthetics",
-    "name": "Synthetics & AI Rights (Level 2: Reactive & Limited Memory)",
+    "name": "Synthetics & Automata (Level 2: Reactive Robotics & PR 0 Drone Frames)",
     "level": 2,
     "sphere_key": "society_synthetics",
-    "description": "Level 2 (Reactive & Limited Memory) in Synthetics & AI Rights: Smart devices, virtual assistants, and simple programmed industrial robots.",
+    "description": "Level 2 (Reactive Robotics & PR 0 Drone Frames) in Synthetics & Automata: Industrial assembly arms, autonomous ground rovers, and PR 0 Automata remote drones operating on sensor-response software with zero self-awareness.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -9086,16 +10542,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Synthetics & AI Rights (Level 2: Reactive & Limited Memory)\n\n**Category**: SOCIETY SYNTHETICS\n\n## Description\nLevel 2 (Reactive & Limited Memory) in Synthetics & AI Rights: Smart devices, virtual assistants, and simple programmed industrial robots."
+    "body": "# Synthetics & Automata (Level 2: Reactive Robotics & PR 0 Drone Frames)\n\n**Category:** SOCIETY SYNTHETICS\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Reactive Robotics & PR 0 Drone Frames) in Synthetics & Automata: Industrial assembly arms, autonomous ground rovers, and PR 0 Automata remote drones operating on sensor-response software with zero self-awareness.",
+    "domain_label": "Synthetics & Automata",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_synthetics_lvl_3",
     "category": "society_synthetics",
-    "name": "Synthetics & AI Rights (Level 3: Self-Aware Algorithm (Theory of Mind))",
+    "name": "Synthetics & Automata (Level 3: Algorithmic Automata (PR 1) & Prosthetic Cyborgs)",
     "level": 3,
     "sphere_key": "society_synthetics",
-    "description": "Level 3 (Self-Aware Algorithm (Theory of Mind)) in Synthetics & AI Rights: Conscious self-aware AI and advanced automata capable of understanding emotions.",
+    "description": "Level 3 (Algorithmic Automata (PR 1) & Prosthetic Cyborgs) in Synthetics & Automata: PR 1 Automata drones with tactical autonomy alongside cybernetic limb-replacement medicine; self-aware AI emergence remains nascent or legally restricted.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -9118,16 +10581,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Synthetics & AI Rights (Level 3: Self-Aware Algorithm (Theory of Mind))\n\n**Category**: SOCIETY SYNTHETICS\n\n## Description\nLevel 3 (Self-Aware Algorithm (Theory of Mind)) in Synthetics & AI Rights: Conscious self-aware AI and advanced automata capable of understanding emotions."
+    "body": "# Synthetics & Automata (Level 3: Algorithmic Automata (PR 1) & Prosthetic Cyborgs)\n\n**Category:** SOCIETY SYNTHETICS\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Algorithmic Automata (PR 1) & Prosthetic Cyborgs) in Synthetics & Automata: PR 1 Automata drones with tactical autonomy alongside cybernetic limb-replacement medicine; self-aware AI emergence remains nascent or legally restricted.",
+    "domain_label": "Synthetics & Automata",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_synthetics_lvl_4",
     "category": "society_synthetics",
-    "name": "Synthetics & AI Rights (Level 4: Artificial General Intelligence (AGI))",
+    "name": "Synthetics & Automata (Level 4: Heuristic Combat Units (PR 2) & Sentient AGI Synthetics (PR 3))",
     "level": 4,
     "sphere_key": "society_synthetics",
-    "description": "Level 4 (Artificial General Intelligence (AGI)) in Synthetics & AI Rights: Androids, Sentient Machines, and Intellect Constructs indistinguishable from organic sapience.",
+    "description": "Level 4 (Heuristic Combat Units (PR 2) & Sentient AGI Synthetics (PR 3)) in Synthetics & Automata: Non-sapient PR 2 Heuristic Automata labor/combat platforms coexist with fully sapient 150-CP PR 3 AGI Synthetics (Androids, Sentient Machines, Intellect Constructs) recognized in galactic law.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -9150,16 +10620,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Synthetics & AI Rights (Level 4: Artificial General Intelligence (AGI))\n\n**Category**: SOCIETY SYNTHETICS\n\n## Description\nLevel 4 (Artificial General Intelligence (AGI)) in Synthetics & AI Rights: Androids, Sentient Machines, and Intellect Constructs indistinguishable from organic sapience."
+    "body": "# Synthetics & Automata (Level 4: Heuristic Combat Units (PR 2) & Sentient AGI Synthetics (PR 3))\n\n**Category:** SOCIETY SYNTHETICS\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Heuristic Combat Units (PR 2) & Sentient AGI Synthetics (PR 3)) in Synthetics & Automata: Non-sapient PR 2 Heuristic Automata labor/combat platforms coexist with fully sapient 150-CP PR 3 AGI Synthetics (Androids, Sentient Machines, Intellect Constructs) recognized in galactic law.",
+    "domain_label": "Synthetics & Automata",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_synthetics_lvl_5",
     "category": "society_synthetics",
-    "name": "Synthetics & AI Rights (Level 5: Hyper Intellect (ASI))",
+    "name": "Synthetics & Automata (Level 5: Polymatter Synthetic Ascension & Post-Scarcity Parity)",
     "level": 5,
     "sphere_key": "society_synthetics",
-    "description": "Level 5 (Hyper Intellect (ASI)) in Synthetics & AI Rights: Gestalted superintelligences surpassing organic wisdom (such as Mekan Prime and Bastion).",
+    "description": "Level 5 (Polymatter Synthetic Ascension & Post-Scarcity Parity) in Synthetics & Automata: Full morphic Polymatter synthetic chassis, PR 4 Persona companions, and equal civic parity between biological, trans-organic Re-Sleeved, and synthetic citizens.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -9182,16 +10659,257 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Synthetics & AI Rights (Level 5: Hyper Intellect (ASI))\n\n**Category**: SOCIETY SYNTHETICS\n\n## Description\nLevel 5 (Hyper Intellect (ASI)) in Synthetics & AI Rights: Gestalted superintelligences surpassing organic wisdom (such as Mekan Prime and Bastion)."
+    "body": "# Synthetics & Automata (Level 5: Polymatter Synthetic Ascension & Post-Scarcity Parity)\n\n**Category:** SOCIETY SYNTHETICS\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Polymatter Synthetic Ascension & Post-Scarcity Parity) in Synthetics & Automata: Full morphic Polymatter synthetic chassis, PR 4 Persona companions, and equal civic parity between biological, trans-organic Re-Sleeved, and synthetic citizens.",
+    "domain_label": "Synthetics & Automata",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
+  },
+  {
+    "id": "society_transportation_lvl_0",
+    "category": "society_transportation",
+    "sphere_key": "society_transportation",
+    "domain_label": "Transportation",
+    "name": "Transportation (Level 0: Muscle, Oar & Simple Sail)",
+    "level": 0,
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "description": "Level 0 (Muscle, Oar & Simple Sail) in Transportation: Foot marches, pack and draft beasts, wheeled wagons, dugout canoes, and coastal rafts.",
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Transportation (Level 0: Muscle, Oar & Simple Sail)\n\n**Category:** SOCIETY TRANSPORTATION\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Muscle, Oar & Simple Sail) in Transportation: Foot marches, pack and draft beasts, wheeled wagons, dugout canoes, and coastal rafts."
+  },
+  {
+    "id": "society_transportation_lvl_1",
+    "category": "society_transportation",
+    "sphere_key": "society_transportation",
+    "domain_label": "Transportation",
+    "name": "Transportation (Level 1: Wind Clippers, Rail & Steam)",
+    "level": 1,
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "description": "Level 1 (Wind Clippers, Rail & Steam) in Transportation: Square-rigged flotillas, coal-fired rail locomotives, ironclad steamers, dirigibles, and TL 1+ biplanes.",
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Transportation (Level 1: Wind Clippers, Rail & Steam)\n\n**Category:** SOCIETY TRANSPORTATION\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Wind Clippers, Rail & Steam) in Transportation: Square-rigged flotillas, coal-fired rail locomotives, ironclad steamers, dirigibles, and TL 1+ biplanes."
+  },
+  {
+    "id": "society_transportation_lvl_2",
+    "category": "society_transportation",
+    "sphere_key": "society_transportation",
+    "domain_label": "Transportation",
+    "name": "Transportation (Level 2: Rollers, Supersonic Jets & Chemical Rockets)",
+    "level": 2,
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "description": "Level 2 (Rollers, Supersonic Jets & Chemical Rockets) in Transportation: Wheeled internal-combustion and electric groundcars, commercial airliners, submarines, and multi-stage orbital rockets.",
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Transportation (Level 2: Rollers, Supersonic Jets & Chemical Rockets)\n\n**Category:** SOCIETY TRANSPORTATION\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Rollers, Supersonic Jets & Chemical Rockets) in Transportation: Wheeled internal-combustion and electric groundcars, commercial airliners, submarines, and multi-stage orbital rockets."
+  },
+  {
+    "id": "society_transportation_lvl_3",
+    "category": "society_transportation",
+    "sphere_key": "society_transportation",
+    "domain_label": "Transportation",
+    "name": "Transportation (Level 3: GEVs, Aerodynes, Torchships & Translux Gates)",
+    "level": 3,
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "description": "Level 3 (GEVs, Aerodynes, Torchships & Translux Gates) in Transportation: Hovercraft, VTOL aerodynes, spin/thrust fusion torchships, and stationary Jump-Gate / Phase-Cancellation FTL.",
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Transportation (Level 3: GEVs, Aerodynes, Torchships & Translux Gates)\n\n**Category:** SOCIETY TRANSPORTATION\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (GEVs, Aerodynes, Torchships & Translux Gates) in Transportation: Hovercraft, VTOL aerodynes, spin/thrust fusion torchships, and stationary Jump-Gate / Phase-Cancellation FTL."
+  },
+  {
+    "id": "society_transportation_lvl_4",
+    "category": "society_transportation",
+    "sphere_key": "society_transportation",
+    "domain_label": "Transportation",
+    "name": "Transportation (Level 4: Force-Wave Repulsors & Independent Tangent Drives)",
+    "level": 4,
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "description": "Level 4 (Force-Wave Repulsors & Independent Tangent Drives) in Transportation: Anti-gravity skimmers, inertial-dampened starships, Transphasic off-grid warp drives, and Hyperlux artificial wormhole gates.",
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Transportation (Level 4: Force-Wave Repulsors & Independent Tangent Drives)\n\n**Category:** SOCIETY TRANSPORTATION\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Force-Wave Repulsors & Independent Tangent Drives) in Transportation: Anti-gravity skimmers, inertial-dampened starships, Transphasic off-grid warp drives, and Hyperlux artificial wormhole gates."
+  },
+  {
+    "id": "society_transportation_lvl_5",
+    "category": "society_transportation",
+    "sphere_key": "society_transportation",
+    "domain_label": "Transportation",
+    "name": "Transportation (Level 5: Contra-Grav, Jump Ships & Matter Transmitters)",
+    "level": 5,
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "description": "Level 5 (Contra-Grav, Jump Ships & Matter Transmitters) in Transportation: Reactionless gravitonic flight (personal belts to megastructures), Phase-Shift (TEPS) / Spatial Displacement Jump Ships, and personal teleportation units.",
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "costs": {
+      "cp": 0,
+      "bp": 0,
+      "credits": 0,
+      "nodes": 0,
+      "sockets": 0,
+      "strain": 0,
+      "focus": 0,
+      "ap": 0
+    },
+    "modifiers": [],
+    "modifications": [],
+    "critical_details": {
+      "score": "",
+      "effect": [],
+      "success_effect": [],
+      "failure_effect": []
+    },
+    "sockets": {
+      "max": 0,
+      "used": 0,
+      "tier": "Socket",
+      "allocated": []
+    },
+    "visibility": "public",
+    "body": "# Transportation (Level 5: Contra-Grav, Jump Ships & Matter Transmitters)\n\n**Category:** SOCIETY TRANSPORTATION\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Contra-Grav, Jump Ships & Matter Transmitters) in Transportation: Reactionless gravitonic flight (personal belts to megastructures), Phase-Shift (TEPS) / Spatial Displacement Jump Ships, and personal teleportation units."
   },
   {
     "id": "society_weaponry_lvl_0",
     "category": "society_weaponry",
-    "name": "Weaponry & Defense Grids (Level 0: Melee & Archaic)",
+    "name": "Weaponry (Level 0: Archaic Melee & Muscle-Powered Ranged)",
     "level": 0,
     "sphere_key": "society_weaponry",
-    "description": "Level 0 (Melee & Archaic) in Weaponry & Defense Grids: Unarmed strikes, stone/metal blades, bows, crossbows, and slings.",
+    "description": "Level 0 (Archaic Melee & Muscle-Powered Ranged) in Weaponry: Clubs, spears, slings, self and composite bows, crossbows (TL 0+), and bronze or iron blades.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -9214,16 +10932,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Weaponry & Defense Grids (Level 0: Melee & Archaic)\n\n**Category**: SOCIETY WEAPONRY\n\n## Description\nLevel 0 (Melee & Archaic) in Weaponry & Defense Grids: Unarmed strikes, stone/metal blades, bows, crossbows, and slings."
+    "body": "# Weaponry (Level 0: Archaic Melee & Muscle-Powered Ranged)\n\n**Category:** SOCIETY WEAPONRY\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Archaic Melee & Muscle-Powered Ranged) in Weaponry: Clubs, spears, slings, self and composite bows, crossbows (TL 0+), and bronze or iron blades.",
+    "domain_label": "Weaponry",
+    "tech_level": 0,
+    "max_domain_cr": 10,
+    "max_domain_credits": 160,
+    "mechanic": "TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_weaponry_lvl_1",
     "category": "society_weaponry",
-    "name": "Weaponry & Defense Grids (Level 1: Gunpowder & Industrial)",
+    "name": "Weaponry (Level 1: Blackpowder & Early Rifled Ordnance)",
     "level": 1,
     "sphere_key": "society_weaponry",
-    "description": "Level 1 (Gunpowder & Industrial) in Weaponry & Defense Grids: Black-powder muskets, rifled firearms, steam cannons, and early chemical explosives.",
+    "description": "Level 1 (Blackpowder & Early Rifled Ordnance) in Weaponry: Matchlocks, flintlocks, percussion rifles, hand-cranked rotary guns, field cannons, and nitroglycerin/dynamite explosives.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -9246,16 +10971,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Weaponry & Defense Grids (Level 1: Gunpowder & Industrial)\n\n**Category**: SOCIETY WEAPONRY\n\n## Description\nLevel 1 (Gunpowder & Industrial) in Weaponry & Defense Grids: Black-powder muskets, rifled firearms, steam cannons, and early chemical explosives."
+    "body": "# Weaponry (Level 1: Blackpowder & Early Rifled Ordnance)\n\n**Category:** SOCIETY WEAPONRY\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Blackpowder & Early Rifled Ordnance) in Weaponry: Matchlocks, flintlocks, percussion rifles, hand-cranked rotary guns, field cannons, and nitroglycerin/dynamite explosives.",
+    "domain_label": "Weaponry",
+    "tech_level": 1,
+    "max_domain_cr": 15,
+    "max_domain_credits": 640,
+    "mechanic": "TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_weaponry_lvl_2",
     "category": "society_weaponry",
-    "name": "Weaponry & Defense Grids (Level 2: Modern Firearms)",
+    "name": "Weaponry (Level 2: Modern Cased Firearms & Guided Munitions)",
     "level": 2,
     "sphere_key": "society_weaponry",
-    "description": "Level 2 (Modern Firearms) in Weaponry & Defense Grids: Caseless automatic ballistics, guided missiles, anti-materiel rifles, and early railgun prototypes.",
+    "description": "Level 2 (Modern Cased Firearms & Guided Munitions) in Weaponry: Automatic assault rifles, anti-materiel sniper rifles, reactive vehicle armor, cruise missiles, and precision-guided munitions.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -9278,16 +11010,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Weaponry & Defense Grids (Level 2: Modern Firearms)\n\n**Category**: SOCIETY WEAPONRY\n\n## Description\nLevel 2 (Modern Firearms) in Weaponry & Defense Grids: Caseless automatic ballistics, guided missiles, anti-materiel rifles, and early railgun prototypes."
+    "body": "# Weaponry (Level 2: Modern Cased Firearms & Guided Munitions)\n\n**Category:** SOCIETY WEAPONRY\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Modern Cased Firearms & Guided Munitions) in Weaponry: Automatic assault rifles, anti-materiel sniper rifles, reactive vehicle armor, cruise missiles, and precision-guided munitions.",
+    "domain_label": "Weaponry",
+    "tech_level": 2,
+    "max_domain_cr": 20,
+    "max_domain_credits": 2560,
+    "mechanic": "TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_weaponry_lvl_3",
     "category": "society_weaponry",
-    "name": "Weaponry & Defense Grids (Level 3: Directed-Energy & Mag-Rail)",
+    "name": "Weaponry (Level 3: Mag-Rail, Directed Energy & Vibro-Weapons)",
     "level": 3,
     "sphere_key": "society_weaponry",
-    "description": "Level 3 (Directed-Energy & Mag-Rail) in Weaponry & Defense Grids: Laser, ion, plasma, and magnetic coilgun weaponry alongside high-drain energy shields.",
+    "description": "Level 3 (Mag-Rail, Directed Energy & Vibro-Weapons) in Weaponry: Ferrous coilguns and railguns, laser and maser rifles, early plasma projectors, autonomous turret drones, and ultrasonic vibro-blades.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -9310,16 +11049,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Weaponry & Defense Grids (Level 3: Directed-Energy & Mag-Rail)\n\n**Category**: SOCIETY WEAPONRY\n\n## Description\nLevel 3 (Directed-Energy & Mag-Rail) in Weaponry & Defense Grids: Laser, ion, plasma, and magnetic coilgun weaponry alongside high-drain energy shields."
+    "body": "# Weaponry (Level 3: Mag-Rail, Directed Energy & Vibro-Weapons)\n\n**Category:** SOCIETY WEAPONRY\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Mag-Rail, Directed Energy & Vibro-Weapons) in Weaponry: Ferrous coilguns and railguns, laser and maser rifles, early plasma projectors, autonomous turret drones, and ultrasonic vibro-blades.",
+    "domain_label": "Weaponry",
+    "tech_level": 3,
+    "max_domain_cr": 25,
+    "max_domain_credits": 10240,
+    "mechanic": "TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)",
+    "visibility": "public"
   },
   {
     "id": "society_weaponry_lvl_4",
     "category": "society_weaponry",
-    "name": "Weaponry & Defense Grids (Level 4: Nanotech & Force Weaponry)",
+    "name": "Weaponry (Level 4: Particle Beams, Force Disruptors & Monofilament)",
     "level": 4,
     "sphere_key": "society_weaponry",
-    "description": "Level 4 (Nanotech & Force Weaponry) in Weaponry & Defense Grids: Particle projection cannons, phase-weapons, personal force fields, and tactical singularity warheads.",
+    "description": "Level 4 (Particle Beams, Force Disruptors & Monofilament) in Weaponry: Particle Projection Cannons, heavy plasma lances, force-field disruptors, nano-assembler swarms, and mono-molecular blades.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -9342,16 +11088,23 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Weaponry & Defense Grids (Level 4: Nanotech & Force Weaponry)\n\n**Category**: SOCIETY WEAPONRY\n\n## Description\nLevel 4 (Nanotech & Force Weaponry) in Weaponry & Defense Grids: Particle projection cannons, phase-weapons, personal force fields, and tactical singularity warheads."
+    "body": "# Weaponry (Level 4: Particle Beams, Force Disruptors & Monofilament)\n\n**Category:** SOCIETY WEAPONRY\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (Particle Beams, Force Disruptors & Monofilament) in Weaponry: Particle Projection Cannons, heavy plasma lances, force-field disruptors, nano-assembler swarms, and mono-molecular blades.",
+    "domain_label": "Weaponry",
+    "tech_level": 4,
+    "max_domain_cr": 30,
+    "max_domain_credits": 40960,
+    "mechanic": "TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)",
+    "visibility": "public"
   },
   {
     "id": "society_weaponry_lvl_5",
     "category": "society_weaponry",
-    "name": "Weaponry & Defense Grids (Level 5: Gravitonic & Disintegration)",
+    "name": "Weaponry (Level 5: Gravitonic, Disintegrator & Holophotonic Arsenal)",
     "level": 5,
     "sphere_key": "society_weaponry",
-    "description": "Level 5 (Gravitonic & Disintegration) in Weaponry & Defense Grids: Weaponized gravity, disintegration beams, Polymatter morph-weapons, and planetary shield grids.",
+    "description": "Level 5 (Gravitonic, Disintegrator & Holophotonic Arsenal) in Weaponry: Weaponized gravity-shear emitters, molecular-bond disintegrator pulses, and instant-forming solid-light weaponry.",
     "costs": {
+      "cp": 0,
       "bp": 0,
       "credits": 0,
       "nodes": 0,
@@ -9374,7 +11127,13 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Weaponry & Defense Grids (Level 5: Gravitonic & Disintegration)\n\n**Category**: SOCIETY WEAPONRY\n\n## Description\nLevel 5 (Gravitonic & Disintegration) in Weaponry & Defense Grids: Weaponized gravity, disintegration beams, Polymatter morph-weapons, and planetary shield grids."
+    "body": "# Weaponry (Level 5: Gravitonic, Disintegrator & Holophotonic Arsenal)\n\n**Category:** SOCIETY WEAPONRY\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Gravitonic, Disintegrator & Holophotonic Arsenal) in Weaponry: Weaponized gravity-shear emitters, molecular-bond disintegrator pulses, and instant-forming solid-light weaponry.",
+    "domain_label": "Weaponry",
+    "tech_level": 5,
+    "max_domain_cr": 35,
+    "max_domain_credits": 163840,
+    "mechanic": "TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)",
+    "visibility": "public"
   }
 ];
 

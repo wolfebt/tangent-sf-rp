@@ -10,7 +10,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# The Mortality State (0 Health) **Category**: Core Combat Rules & Tables When a character's Health reaches `0` (Tangent never uses HP), they immediately enter the **Mortality State**:
+# The Mortality State (0 Health) **Category**: Core Combat Rules & Tables When a character's Health reaches `0` (Health and Stability track mortality rather than hit pools), they immediately enter the **Mortality State**:
 1. **Unconscious and Incapacitated**: The character immediately falls Prone and is Incapacitated, dropping held items.
 2. **Bleeding Out**: At the beginning of the character's turn, they suffer **1 point of Stability Damage**.
 3. **Stability Threshold**: A character has Stability Points equal to their **Stamina Score + 5** (minimum `1`).

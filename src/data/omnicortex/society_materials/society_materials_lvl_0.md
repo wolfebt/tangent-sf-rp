@@ -1,13 +1,22 @@
 ---
 id: society_materials_lvl_0
 category: society_materials
-name: 'Materials & Metallurgy (Level 0: Natural Materials)'
-level: 0
 sphere_key: society_materials
+domain_label: Materials Science
+name: 'Materials Science (Level 0: Natural & Early Worked Materials)'
+level: 0
+tech_level: 0
+max_domain_cr: 10
+max_domain_credits: 160
 description: >-
-  Level 0 (Natural Materials) in Materials & Metallurgy: Unworked stone, bone,
-  wood, animal hides, and early bronze/iron (25% DR, x0.25 SP).
+  Level 0 (Natural & Early Worked Materials) in Materials Science: Wood, bone,
+  cured hide, stone, copper, bronze, and bloomery iron (Degrading weapon/armor
+  trait against higher-TL gear).
+mechanic: >-
+  TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10
+  Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Materials & Metallurgy (Level 0: Natural Materials)
+# Materials Science (Level 0: Natural & Early Worked Materials)
 
-**Category**: SOCIETY MATERIALS
+**Category:** SOCIETY MATERIALS
+**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 
-## Description
-Level 0 (Natural Materials) in Materials & Metallurgy: Unworked stone, bone, wood, animal hides, and early bronze/iron (25% DR, x0.25 SP).
+## Progression Details
+Level 0 (Natural & Early Worked Materials) in Materials Science: Wood, bone, cured hide, stone, copper, bronze, and bloomery iron (Degrading weapon/armor trait against higher-TL gear).

@@ -1,13 +1,22 @@
 ---
 id: society_weaponry_lvl_1
 category: society_weaponry
-name: 'Weaponry & Defense Grids (Level 1: Gunpowder & Industrial)'
-level: 1
 sphere_key: society_weaponry
+domain_label: Weaponry
+name: 'Weaponry (Level 1: Blackpowder & Early Rifled Ordnance)'
+level: 1
+tech_level: 1
+max_domain_cr: 15
+max_domain_credits: 640
 description: >-
-  Level 1 (Gunpowder & Industrial) in Weaponry & Defense Grids: Black-powder
-  muskets, rifled firearms, steam cannons, and early chemical explosives.
+  Level 1 (Blackpowder & Early Rifled Ordnance) in Weaponry: Matchlocks,
+  flintlocks, percussion rifles, hand-cranked rotary guns, field cannons, and
+  nitroglycerin/dynamite explosives.
+mechanic: >-
+  TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15
+  Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Weaponry & Defense Grids (Level 1: Gunpowder & Industrial)
+# Weaponry (Level 1: Blackpowder & Early Rifled Ordnance)
 
-**Category**: SOCIETY WEAPONRY
+**Category:** SOCIETY WEAPONRY
+**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)
 
-## Description
-Level 1 (Gunpowder & Industrial) in Weaponry & Defense Grids: Black-powder muskets, rifled firearms, steam cannons, and early chemical explosives.
+## Progression Details
+Level 1 (Blackpowder & Early Rifled Ordnance) in Weaponry: Matchlocks, flintlocks, percussion rifles, hand-cranked rotary guns, field cannons, and nitroglycerin/dynamite explosives.

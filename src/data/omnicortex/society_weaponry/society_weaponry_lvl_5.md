@@ -1,14 +1,23 @@
 ---
 id: society_weaponry_lvl_5
 category: society_weaponry
-name: 'Weaponry & Defense Grids (Level 5: Gravitonic & Disintegration)'
-level: 5
 sphere_key: society_weaponry
+domain_label: Weaponry
+name: 'Weaponry (Level 5: Gravitonic, Disintegrator & Holophotonic Arsenal)'
+level: 5
+tech_level: 5
+max_domain_cr: 35
+max_domain_credits: 163840
 description: >-
-  Level 5 (Gravitonic & Disintegration) in Weaponry & Defense Grids: Weaponized
-  gravity, disintegration beams, Polymatter morph-weapons, and planetary shield
-  grids.
+  Level 5 (Gravitonic, Disintegrator & Holophotonic Arsenal) in Weaponry:
+  Weaponized gravity-shear emitters, molecular-bond disintegrator pulses, and
+  instant-forming solid-light weaponry.
+mechanic: >-
+  TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+
+  Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP;
+  100-worker pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -28,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Weaponry & Defense Grids (Level 5: Gravitonic & Disintegration)
+# Weaponry (Level 5: Gravitonic, Disintegrator & Holophotonic Arsenal)
 
-**Category**: SOCIETY WEAPONRY
+**Category:** SOCIETY WEAPONRY
+**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)
 
-## Description
-Level 5 (Gravitonic & Disintegration) in Weaponry & Defense Grids: Weaponized gravity, disintegration beams, Polymatter morph-weapons, and planetary shield grids.
+## Progression Details
+Level 5 (Gravitonic, Disintegrator & Holophotonic Arsenal) in Weaponry: Weaponized gravity-shear emitters, molecular-bond disintegrator pulses, and instant-forming solid-light weaponry.

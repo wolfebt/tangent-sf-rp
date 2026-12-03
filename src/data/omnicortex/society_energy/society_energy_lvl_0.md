@@ -1,13 +1,21 @@
 ---
 id: society_energy_lvl_0
 category: society_energy
-name: 'Energy & Power Generation (Level 0: Biomass)'
-level: 0
 sphere_key: society_energy
+domain_label: Energy
+name: 'Energy (Level 0: Biomass & Ambient Elements)'
+level: 0
+tech_level: 0
+max_domain_cr: 10
+max_domain_credits: 160
 description: >-
-  Level 0 (Biomass) in Energy & Power Generation: Muscle power, fire, wind,
-  water wheels, and organic fuels.
+  Level 0 (Biomass & Ambient Elements) in Energy: Sapient and animal muscle,
+  wood and peat fires, wind sails, and river waterwheels.
+mechanic: >-
+  TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10
+  Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +35,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Energy & Power Generation (Level 0: Biomass)
+# Energy (Level 0: Biomass & Ambient Elements)
 
-**Category**: SOCIETY ENERGY
+**Category:** SOCIETY ENERGY
+**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 
-## Description
-Level 0 (Biomass) in Energy & Power Generation: Muscle power, fire, wind, water wheels, and organic fuels.
+## Progression Details
+Level 0 (Biomass & Ambient Elements) in Energy: Sapient and animal muscle, wood and peat fires, wind sails, and river waterwheels.

@@ -1,14 +1,26 @@
 ---
 id: society_synthetics_lvl_5
 category: society_synthetics
-name: 'Synthetics & AI Rights (Level 5: Hyper Intellect (ASI))'
-level: 5
 sphere_key: society_synthetics
+domain_label: Synthetics & Automata
+name: >-
+  Synthetics & Automata (Level 5: Polymatter Synthetic Ascension & Post-Scarcity
+  Parity)
+level: 5
+tech_level: 5
+max_domain_cr: 35
+max_domain_credits: 163840
 description: >-
-  Level 5 (Hyper Intellect (ASI)) in Synthetics & AI Rights: Gestalted
-  superintelligences surpassing organic wisdom (such as Mekan Prime and
-  Bastion).
+  Level 5 (Polymatter Synthetic Ascension & Post-Scarcity Parity) in Synthetics
+  & Automata: Full morphic Polymatter synthetic chassis, PR 4 Persona
+  companions, and equal civic parity between biological, trans-organic
+  Re-Sleeved, and synthetic citizens.
+mechanic: >-
+  TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+
+  Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP;
+  100-worker pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -28,10 +40,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Synthetics & AI Rights (Level 5: Hyper Intellect (ASI))
+# Synthetics & Automata (Level 5: Polymatter Synthetic Ascension & Post-Scarcity Parity)
 
-**Category**: SOCIETY SYNTHETICS
+**Category:** SOCIETY SYNTHETICS
+**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)
 
-## Description
-Level 5 (Hyper Intellect (ASI)) in Synthetics & AI Rights: Gestalted superintelligences surpassing organic wisdom (such as Mekan Prime and Bastion).
+## Progression Details
+Level 5 (Polymatter Synthetic Ascension & Post-Scarcity Parity) in Synthetics & Automata: Full morphic Polymatter synthetic chassis, PR 4 Persona companions, and equal civic parity between biological, trans-organic Re-Sleeved, and synthetic citizens.

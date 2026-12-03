@@ -9,12 +9,33 @@ import { DEFAULT_DISCIPLINES } from '../src/data/disciplinesData.js';
 import { DEFAULT_MANEUVERS } from '../src/data/maneuversData.js';
 import { DEFAULT_RULES } from '../src/data/rulesData.js';
 import { DEFAULT_MASTER_SOCIETIES } from '../src/data/societiesMasterData.js';
+import { extractAllCanonicalSocietySpheresFromDoc } from './lib/parseCivilizationDomainsV6Doc.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 const omniRoot = path.join(projectRoot, 'src', 'data', 'omnicortex');
 const staticDataRoot = path.join(projectRoot, 'src', 'data');
+
+function hydrateSocietySpheresFromV6() {
+  const spheres = extractAllCanonicalSocietySpheresFromDoc();
+  let totalFiles = 0;
+  for (const [sphereKey, entries] of Object.entries(spheres)) {
+    const dir = path.join(omniRoot, sphereKey);
+    fs.mkdirSync(dir, { recursive: true });
+    for (const entry of entries) {
+      const { body, ...frontmatter } = entry;
+      const mdContent = matter.stringify(`${body}\n`, frontmatter);
+      fs.writeFileSync(path.join(dir, `${entry.id}.md`), mdContent, 'utf8');
+      totalFiles++;
+    }
+  }
+  console.log(`Hydrated ${Object.keys(spheres).length} society_* folders (${totalFiles} canonical TL 0-5 entries) from 99.Tech.CivilizationDomains.md.`);
+}
+
+if (process.argv.includes('--from-v6')) {
+  hydrateSocietySpheresFromV6();
+}
 
 function readMarkdownCollection(folderName, existingList = []) {
   const dir = path.join(omniRoot, folderName);

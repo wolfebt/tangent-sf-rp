@@ -1,13 +1,22 @@
 ---
 id: society_synthetics_lvl_1
 category: society_synthetics
-name: 'Synthetics & AI Rights (Level 1: Clockwork Automata)'
-level: 1
 sphere_key: society_synthetics
+domain_label: Synthetics & Automata
+name: 'Synthetics & Automata (Level 1: Steam & Clockwork Analytical Chassis)'
+level: 1
+tech_level: 1
+max_domain_cr: 15
+max_domain_credits: 640
 description: >-
-  Level 1 (Clockwork Automata) in Synthetics & AI Rights: Purely mechanical
-  gear-driven automata and punch-card looms without cognition.
+  Level 1 (Steam & Clockwork Analytical Chassis) in Synthetics & Automata:
+  Perforated-card loom automatons and steam-actuated factory armatures
+  performing deterministic, strictly pre-scripted mechanical motion.
+mechanic: >-
+  TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15
+  Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Synthetics & AI Rights (Level 1: Clockwork Automata)
+# Synthetics & Automata (Level 1: Steam & Clockwork Analytical Chassis)
 
-**Category**: SOCIETY SYNTHETICS
+**Category:** SOCIETY SYNTHETICS
+**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)
 
-## Description
-Level 1 (Clockwork Automata) in Synthetics & AI Rights: Purely mechanical gear-driven automata and punch-card looms without cognition.
+## Progression Details
+Level 1 (Steam & Clockwork Analytical Chassis) in Synthetics & Automata: Perforated-card loom automatons and steam-actuated factory armatures performing deterministic, strictly pre-scripted mechanical motion.

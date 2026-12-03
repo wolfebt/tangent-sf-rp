@@ -1,13 +1,22 @@
 ---
 id: society_medicine_lvl_2
 category: society_medicine
-name: 'Medicine & Healthcare (Level 2: Focused Medical Sciences)'
-level: 2
 sphere_key: society_medicine
+domain_label: Medicine
+name: 'Medicine (Level 2: Focused Medical Sciences)'
+level: 2
+tech_level: 2
+max_domain_cr: 20
+max_domain_credits: 2560
 description: >-
-  Level 2 (Focused Medical Sciences) in Medicine & Healthcare: Antibiotics, MRI
-  imaging, precision surgery, and early genetic diagnostics.
+  Level 2 (Focused Medical Sciences) in Medicine: Broad-spectrum antibiotics,
+  antivirals, MRI and PET imaging, microsurgery, pacemakers, and donor organ
+  transplants.
+mechanic: >-
+  TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert
+  (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Medicine & Healthcare (Level 2: Focused Medical Sciences)
+# Medicine (Level 2: Focused Medical Sciences)
 
-**Category**: SOCIETY MEDICINE
+**Category:** SOCIETY MEDICINE
+**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)
 
-## Description
-Level 2 (Focused Medical Sciences) in Medicine & Healthcare: Antibiotics, MRI imaging, precision surgery, and early genetic diagnostics.
+## Progression Details
+Level 2 (Focused Medical Sciences) in Medicine: Broad-spectrum antibiotics, antivirals, MRI and PET imaging, microsurgery, pacemakers, and donor organ transplants.

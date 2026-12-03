@@ -1,13 +1,23 @@
 ---
 id: society_architecture_lvl_3
 category: society_architecture
-name: 'Architecture & Habitats (Level 3: Smart Cities)'
-level: 3
 sphere_key: society_architecture
+domain_label: Architecture
+name: 'Architecture (Level 3: Smart Cities, Arcologies & Orbital Habitats)'
+level: 3
+tech_level: 3
+max_domain_cr: 25
+max_domain_credits: 10240
 description: >-
-  Level 3 (Smart Cities) in Architecture & Habitats: Advanced building
-  materials, arcologies, and energy-efficient pressurized designs.
+  Level 3 (Smart Cities, Arcologies & Orbital Habitats) in Architecture:
+  Plasteel pressure domes, rotating orbital stations, smart energy-efficient
+  city grids, and modular prefabricated outposts.
+mechanic: >-
+  TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master
+  (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker
+  pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Architecture & Habitats (Level 3: Smart Cities)
+# Architecture (Level 3: Smart Cities, Arcologies & Orbital Habitats)
 
-**Category**: SOCIETY ARCHITECTURE
+**Category:** SOCIETY ARCHITECTURE
+**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)
 
-## Description
-Level 3 (Smart Cities) in Architecture & Habitats: Advanced building materials, arcologies, and energy-efficient pressurized designs.
+## Progression Details
+Level 3 (Smart Cities, Arcologies & Orbital Habitats) in Architecture: Plasteel pressure domes, rotating orbital stations, smart energy-efficient city grids, and modular prefabricated outposts.

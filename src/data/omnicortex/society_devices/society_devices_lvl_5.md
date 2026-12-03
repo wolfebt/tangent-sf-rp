@@ -1,13 +1,23 @@
 ---
 id: society_devices_lvl_5
 category: society_devices
-name: 'Devices & Apparatus (Level 5: Holophotonic Projected)'
-level: 5
 sphere_key: society_devices
+domain_label: Devices & Electronics
+name: 'Devices & Electronics (Level 5: Holophotonic Projected Multi-Tools)'
+level: 5
+tech_level: 5
+max_domain_cr: 35
+max_domain_credits: 163840
 description: >-
-  Level 5 (Holophotonic Projected) in Devices & Apparatus: Weightless
-  solid-light devices projected on demand from a Fine-sized emitter library.
+  Level 5 (Holophotonic Projected Multi-Tools) in Devices & Electronics:
+  Weightless Fine emitters (0 Sockets when inactive) projecting solid-light
+  tools, instruments, and shelters on demand from an unlimited internal library.
+mechanic: >-
+  TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+
+  Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP;
+  100-worker pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Devices & Apparatus (Level 5: Holophotonic Projected)
+# Devices & Electronics (Level 5: Holophotonic Projected Multi-Tools)
 
-**Category**: SOCIETY DEVICES
+**Category:** SOCIETY DEVICES
+**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)
 
-## Description
-Level 5 (Holophotonic Projected) in Devices & Apparatus: Weightless solid-light devices projected on demand from a Fine-sized emitter library.
+## Progression Details
+Level 5 (Holophotonic Projected Multi-Tools) in Devices & Electronics: Weightless Fine emitters (0 Sockets when inactive) projecting solid-light tools, instruments, and shelters on demand from an unlimited internal library.

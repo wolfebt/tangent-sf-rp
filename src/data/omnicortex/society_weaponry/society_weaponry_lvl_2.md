@@ -1,14 +1,22 @@
 ---
 id: society_weaponry_lvl_2
 category: society_weaponry
-name: 'Weaponry & Defense Grids (Level 2: Modern Firearms)'
-level: 2
 sphere_key: society_weaponry
+domain_label: Weaponry
+name: 'Weaponry (Level 2: Modern Cased Firearms & Guided Munitions)'
+level: 2
+tech_level: 2
+max_domain_cr: 20
+max_domain_credits: 2560
 description: >-
-  Level 2 (Modern Firearms) in Weaponry & Defense Grids: Caseless automatic
-  ballistics, guided missiles, anti-materiel rifles, and early railgun
-  prototypes.
+  Level 2 (Modern Cased Firearms & Guided Munitions) in Weaponry: Automatic
+  assault rifles, anti-materiel sniper rifles, reactive vehicle armor, cruise
+  missiles, and precision-guided munitions.
+mechanic: >-
+  TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert
+  (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -28,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Weaponry & Defense Grids (Level 2: Modern Firearms)
+# Weaponry (Level 2: Modern Cased Firearms & Guided Munitions)
 
-**Category**: SOCIETY WEAPONRY
+**Category:** SOCIETY WEAPONRY
+**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)
 
-## Description
-Level 2 (Modern Firearms) in Weaponry & Defense Grids: Caseless automatic ballistics, guided missiles, anti-materiel rifles, and early railgun prototypes.
+## Progression Details
+Level 2 (Modern Cased Firearms & Guided Munitions) in Weaponry: Automatic assault rifles, anti-materiel sniper rifles, reactive vehicle armor, cruise missiles, and precision-guided munitions.

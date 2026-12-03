@@ -269,6 +269,7 @@ export const categoryConfig = {
             manufacturing: { type: 'select', source: 'society_manufacturing', label: 'Manufacturing Sphere', manageable: true },
             materials: { type: 'select', source: 'society_materials', label: 'Materials Sphere', manageable: true },
             medicine: { type: 'select', source: 'society_medicine', label: 'Medicine Sphere', manageable: true },
+            meta_sciences: { type: 'select', source: 'society_meta_sciences', label: 'Meta Sciences Sphere', manageable: true },
             science: { type: 'select', source: 'society_science', label: 'Science Sphere', manageable: true },
             transportation: { type: 'select', source: 'society_transportation', label: 'Transportation Sphere', manageable: true },
             weaponry_sphere: { type: 'select', source: 'society_weaponry', label: 'Weaponry Sphere', manageable: true },
@@ -1737,6 +1738,20 @@ export const categoryConfig = {
             note: { type: 'textarea' }
         }
     },
+    society_meta_sciences: {
+        label: 'SOCIETY: META SCIENCES',
+        hideFromMenu: true,
+        directory_columns: ['name', 'level', 'description'],
+        fields: {
+            name: { type: 'text', required: true },
+            level: { type: 'select', label: 'Level', options: [0, 1, 2, 3, 4, 5] },
+            description: { type: 'textarea' },
+            prerequisite: { type: 'multiselect', source: 'prerequisite', manageable: true },
+            modifier: { type: 'multiselect', source: 'modifier', manageable: true },
+            mechanic: { type: 'textarea' },
+            note: { type: 'textarea' }
+        }
+    },
     society_science: {
         label: 'SOCIETY: SCIENCE',
         hideFromMenu: true,
@@ -1859,7 +1874,7 @@ export const categoryConfig = {
             name: { type: 'text', required: true, label: 'Condition Name' },
             category: { type: 'text', label: 'Condition Category', default: 'conditions' },
             description: { type: 'textarea', aiEnabled: true, label: 'Mechanical Effect & Duration' },
-            cure: { type: 'textarea', label: 'Cure / Removal Check (DC & Skill)' },
+            cure: { type: 'textarea', label: 'Cure / Removal Check (CR & Skill)' },
             mechanic: { type: 'textarea', label: 'Game Mechanics' },
             modifiers: { type: 'modifiers_list', label: 'Condition Modifiers' },
             note: { type: 'textarea', label: 'Architect Notes' }
@@ -1940,15 +1955,15 @@ export const DEVELOPMENT_FIELDS_GROUPS = [
     id: 'societies_spheres',
     label: 'Societies & Spheres of Development',
     icon: '🏛️',
-    description: 'Civilization structures and the 16 technological/cultural spheres of societal progression.'
+    description: 'Civilization structures and the 17 canonical technological/cultural spheres of societal progression (plus Synthetics & Computation companion matrices).'
   }
 ];
 
 export const DEVELOPMENT_FIELDS_REGISTRY = [
   // System & Core Rules
-  { key: 'prerequisite', group: 'system', label: 'Prerequisites', icon: '📋', desc: 'Prerequisite condition gates (attributes, skills, DC thresholds) required for features and items.' },
+  { key: 'prerequisite', group: 'system', label: 'Prerequisites', icon: '📋', desc: 'Prerequisite condition gates (attributes, skills, CR thresholds) required for features and items.' },
   { key: 'modifier', group: 'system', label: 'Modifiers', icon: '⚙️', desc: 'Constant, situational, and bonus modifiers altering character statistics and capabilities.' },
-  { key: 'technology', group: 'system', label: 'Technology Profiles', icon: '⚡', desc: 'Tech Level (TL 0-5) baseline profiles, technological milestones, and era complexity DCs.' },
+  { key: 'technology', group: 'system', label: 'Technology Profiles', icon: '⚡', desc: 'Tech Level (TL 0-5) baseline profiles, technological milestones, and era complexity CRs.' },
   { key: 'economatrix', group: 'system', label: 'Economatrix Commodities', icon: '💎', desc: 'Commodities, trade routes, lifestyles, resource units, and economic valuation formulas.' },
   { key: 'rules', group: 'system', label: 'Core Game Rules & Mechanics', icon: '📜', desc: 'Authoritative rules compendium, situational rulings, and core mechanical subsystems.' },
   { key: 'synthesis', group: 'system', label: 'HI-FI CHROMA Visual Synthesis', icon: '🎨', desc: '266 canonical 4k HI-FI CHROMA visual rendering keyframes across species, factions, origins, occupations, and archetypes.' },
@@ -1970,9 +1985,9 @@ export const DEVELOPMENT_FIELDS_REGISTRY = [
   { key: 'critical_effect', group: 'metaphysics_combat', label: 'Critical Effects', icon: '💥', desc: 'Weapon critical strike outcome tables and lingering conditions.' },
   { key: 'critical_success_effect', group: 'metaphysics_combat', label: 'Critical Success Effects', icon: '🌟', desc: 'Bonus outcomes on natural/critical successes in invocations and weapons.' },
   { key: 'critical_failure_effect', group: 'metaphysics_combat', label: 'Critical Failure Effects', icon: '⚠️', desc: 'Mishap, backlash, and fumble outcome tables on critical failures.' },
-  { key: 'conditions', group: 'metaphysics_combat', label: 'Tactical Conditions & Status Effects', icon: '🩺', desc: 'Tactical status conditions (Bleeding, Blinded, Burning, Stunned, etc.) and removal DCs.' },
+  { key: 'conditions', group: 'metaphysics_combat', label: 'Tactical Conditions & Status Effects', icon: '🩺', desc: 'Tactical status conditions (Bleeding, Blinded, Burning, Stunned, etc.) and removal CRs.' },
   { key: 'damage_types', group: 'metaphysics_combat', label: 'Damage Types & Energy Profiles', icon: '⚡', desc: 'Kinetic, energy, environmental, and exotic damage type profiles and immunities.' },
-  { key: 'maneuvers', group: 'metaphysics_combat', label: 'Combat Maneuvers & Tactical Actions', icon: '🤺', desc: 'Tactical combat actions, offensive maneuvers, defensive reactions, and action costs.' },
+  { key: 'maneuvers', group: 'metaphysics_combat', label: 'Combat Maneuvers & Tactical Actions', icon: '🤺', desc: 'Tactical combat actions, offensive maneuvers, defensive reactions, and timing rules.' },
 
   // Equipment, Crafting & Manufacturing
   { key: 'gear_category', group: 'equipment_crafting', label: 'Gear Categories', icon: '🎒', desc: 'Categorical grouping for general adventuring supplies, tools, and electronics.' },
@@ -1986,7 +2001,7 @@ export const DEVELOPMENT_FIELDS_REGISTRY = [
   { key: 'mode', group: 'equipment_crafting', label: 'Weapon & Armor Modes', icon: '🔄', desc: 'Operational firing modes (Single, Burst, Full-Auto, Charge, Defensive Brace).' },
   { key: 'special', group: 'equipment_crafting', label: 'Weapon Specials', icon: '⭐', desc: 'Unique weapon mechanics, specialized properties, and handling quirks.' },
 
-  // Societies & Spheres of Development (16 Canonical Civilization Domains)
+  // Societies & Spheres of Development (17 Canonical Civilization Domains + Companion Matrices)
   { key: 'societies', group: 'societies_spheres', label: 'Societies Master', icon: '🏛️', desc: 'Complete societal profiles defining culture, tech/meta milestones, and spheres.' },
   { key: 'society_agriculture', group: 'societies_spheres', label: 'Society: Agriculture', icon: '🌾', desc: 'Food production, farming technologies, hydroponics, and ecosystem synthesis.' },
   { key: 'society_architecture', group: 'societies_spheres', label: 'Society: Architecture', icon: '🏙️', desc: 'Urban engineering, habitat construction, dome architecture, and megastructures.' },
@@ -2000,6 +2015,7 @@ export const DEVELOPMENT_FIELDS_REGISTRY = [
   { key: 'society_manufacturing', group: 'societies_spheres', label: 'Society: Manufacturing', icon: '🏗️', desc: 'Industrial automated fabrication, nano-forges, mass production, and orbital yards.' },
   { key: 'society_materials', group: 'societies_spheres', label: 'Society: Materials', icon: '🔬', desc: 'Material science, meta-materials, molecular metallurgy, and high-density plating.' },
   { key: 'society_medicine', group: 'societies_spheres', label: 'Society: Medicine', icon: '💉', desc: 'Healthcare infrastructure, cellular regeneration, trauma care, and panaceas.' },
+  { key: 'society_meta_sciences', group: 'societies_spheres', label: 'Society: Meta Sciences', icon: '✨', desc: 'Parapsychology, Aetherium containment, Magi/Psi-Tech integration, and Unified Resonance engineering.' },
   { key: 'society_science', group: 'societies_spheres', label: 'Society: Science', icon: '🔭', desc: 'Empirical and unified scientific disciplines, research laboratories, and theoretical physics.' },
   { key: 'society_society', group: 'societies_spheres', label: 'Society & Governance', icon: '⚖️', desc: 'Government models, legal systems, social stratification, and civic governance frameworks.' },
   { key: 'society_synthetic_intelligence', group: 'societies_spheres', label: 'Synthetic Intelligence', icon: '🤖', desc: 'Reflexive automation, self-aware AI, Artificial General Intelligence (AGI), and Hyper Intellect (ASI).' },

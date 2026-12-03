@@ -1,14 +1,23 @@
 ---
 id: society_energy_lvl_5
 category: society_energy
-name: 'Energy & Power Generation (Level 5: Zero-Point & Quantum)'
-level: 5
 sphere_key: society_energy
+domain_label: Energy
+name: 'Energy (Level 5: Zero-Point Vacuum & Dimensional Siphons)'
+level: 5
+tech_level: 5
+max_domain_cr: 35
+max_domain_credits: 163840
 description: >-
-  Level 5 (Zero-Point & Quantum) in Energy & Power Generation: Dimensional
-  siphons, dark energy conduits, and matter-energy conversion harvesting reality
-  itself.
+  Level 5 (Zero-Point Vacuum & Dimensional Siphons) in Energy: Harvesting the
+  quantum vacuum potential energy of spacetime itself, dark-energy grids, and
+  stellar Dyson harvesters.
+mechanic: >-
+  TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+
+  Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP;
+  100-worker pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -28,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Energy & Power Generation (Level 5: Zero-Point & Quantum)
+# Energy (Level 5: Zero-Point Vacuum & Dimensional Siphons)
 
-**Category**: SOCIETY ENERGY
+**Category:** SOCIETY ENERGY
+**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)
 
-## Description
-Level 5 (Zero-Point & Quantum) in Energy & Power Generation: Dimensional siphons, dark energy conduits, and matter-energy conversion harvesting reality itself.
+## Progression Details
+Level 5 (Zero-Point Vacuum & Dimensional Siphons) in Energy: Harvesting the quantum vacuum potential energy of spacetime itself, dark-energy grids, and stellar Dyson harvesters.

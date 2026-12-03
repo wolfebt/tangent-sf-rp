@@ -1,13 +1,21 @@
 ---
 id: society_society_lvl_0
 category: society_society
-name: 'Structure & Governance (Level 0: Tribal)'
-level: 0
 sphere_key: society_society
+domain_label: Society & Governance
+name: 'Society & Governance (Level 0: Kinship Bands & Tribes)'
+level: 0
+tech_level: 0
+max_domain_cr: 10
+max_domain_credits: 160
 description: >-
-  Level 0 (Tribal) in Structure & Governance: Small nomadic families, clans, and
-  animistic social structures.
+  Level 0 (Kinship Bands & Tribes) in Society & Governance: Egalitarian
+  hunter-gatherer bands, clan councils, and oral customary law.
+mechanic: >-
+  TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10
+  Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +35,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Structure & Governance (Level 0: Tribal)
+# Society & Governance (Level 0: Kinship Bands & Tribes)
 
-**Category**: SOCIETY SOCIETY
+**Category:** SOCIETY SOCIETY
+**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 
-## Description
-Level 0 (Tribal) in Structure & Governance: Small nomadic families, clans, and animistic social structures.
+## Progression Details
+Level 0 (Kinship Bands & Tribes) in Society & Governance: Egalitarian hunter-gatherer bands, clan councils, and oral customary law.

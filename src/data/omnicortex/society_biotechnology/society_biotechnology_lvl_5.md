@@ -1,14 +1,24 @@
 ---
 id: society_biotechnology_lvl_5
 category: society_biotechnology
-name: 'Biotechnology & Genetics (Level 5: Advanced Nanobiotechnology)'
-level: 5
 sphere_key: society_biotechnology
+domain_label: Biotechnology
+name: 'Biotechnology (Level 5: Advanced Nanobiotechnology & Retro-Genetics)'
+level: 5
+tech_level: 5
+max_domain_cr: 35
+max_domain_credits: 163840
 description: >-
-  Level 5 (Advanced Nanobiotechnology) in Biotechnology & Genetics: Advanced
-  morphic equipment, enhanced genetic tailoring, digital consciousness, and
-  retro-genetic reengineering.
+  Level 5 (Advanced Nanobiotechnology & Retro-Genetics) in Biotechnology:
+  Thought-responsive morphic bio-equipment, clinical immortality via
+  trans-organic digital consciousness transfer, and instantaneous retro-genetic
+  reengineering rewriting living DNA in minutes.
+mechanic: >-
+  TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+
+  Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP;
+  100-worker pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -28,10 +38,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Biotechnology & Genetics (Level 5: Advanced Nanobiotechnology)
+# Biotechnology (Level 5: Advanced Nanobiotechnology & Retro-Genetics)
 
-**Category**: SOCIETY BIOTECHNOLOGY
+**Category:** SOCIETY BIOTECHNOLOGY
+**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)
 
-## Description
-Level 5 (Advanced Nanobiotechnology) in Biotechnology & Genetics: Advanced morphic equipment, enhanced genetic tailoring, digital consciousness, and retro-genetic reengineering.
+## Progression Details
+Level 5 (Advanced Nanobiotechnology & Retro-Genetics) in Biotechnology: Thought-responsive morphic bio-equipment, clinical immortality via trans-organic digital consciousness transfer, and instantaneous retro-genetic reengineering rewriting living DNA in minutes.

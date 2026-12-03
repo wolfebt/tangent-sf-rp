@@ -15,7 +15,7 @@ modifiers: []
 ```
 Check Result = 2d10 + Skill Rank + Governing Ability Score Modifier + Situational Modifiers
 ```
-If the Check Result meets or exceeds the target Challenge Rating (CR) or Difficulty Class (DC), the action succeeds. ## Challenge Rating (CR / DC) Ladder
+If the Check Result meets or exceeds the target Challenge Rating (CR), the action succeeds. ## Challenge Rating (CR) Ladder
 - **Simple (CR 0)**: Routine actions (walking, breathing). Automatic success.
 - **Very Easy (CR 5)**: Minimal failure chance (climbing a ladder).
 - **Easy (CR 10)**: Standard competency (driving in light traffic).

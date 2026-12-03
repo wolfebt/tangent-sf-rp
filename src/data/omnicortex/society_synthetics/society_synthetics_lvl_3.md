@@ -1,14 +1,26 @@
 ---
 id: society_synthetics_lvl_3
 category: society_synthetics
-name: 'Synthetics & AI Rights (Level 3: Self-Aware Algorithm (Theory of Mind))'
-level: 3
 sphere_key: society_synthetics
+domain_label: Synthetics & Automata
+name: >-
+  Synthetics & Automata (Level 3: Algorithmic Automata (PR 1) & Prosthetic
+  Cyborgs)
+level: 3
+tech_level: 3
+max_domain_cr: 25
+max_domain_credits: 10240
 description: >-
-  Level 3 (Self-Aware Algorithm (Theory of Mind)) in Synthetics & AI Rights:
-  Conscious self-aware AI and advanced automata capable of understanding
-  emotions.
+  Level 3 (Algorithmic Automata (PR 1) & Prosthetic Cyborgs) in Synthetics &
+  Automata: PR 1 Automata drones with tactical autonomy alongside cybernetic
+  limb-replacement medicine; self-aware AI emergence remains nascent or legally
+  restricted.
+mechanic: >-
+  TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master
+  (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker
+  pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -28,10 +40,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Synthetics & AI Rights (Level 3: Self-Aware Algorithm (Theory of Mind))
+# Synthetics & Automata (Level 3: Algorithmic Automata (PR 1) & Prosthetic Cyborgs)
 
-**Category**: SOCIETY SYNTHETICS
+**Category:** SOCIETY SYNTHETICS
+**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)
 
-## Description
-Level 3 (Self-Aware Algorithm (Theory of Mind)) in Synthetics & AI Rights: Conscious self-aware AI and advanced automata capable of understanding emotions.
+## Progression Details
+Level 3 (Algorithmic Automata (PR 1) & Prosthetic Cyborgs) in Synthetics & Automata: PR 1 Automata drones with tactical autonomy alongside cybernetic limb-replacement medicine; self-aware AI emergence remains nascent or legally restricted.

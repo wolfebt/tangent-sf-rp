@@ -286,14 +286,14 @@ export const MOVEMENT_MODIFIERS = [
     "is_disadvantage": true,
     "bp": -2,
     "refundBP": 2,
-    "description": "Reduces base Ground locomotion speed by -10 feet (Additive). Grants +2 BP refund. Mutually exclusive with other ground speed adjusters.",
+    "description": "Reduces base Ground locomotion speed by -10 feet (Additive). Grants +2 CP refund. Mutually exclusive with other ground speed adjusters.",
     "cp": -2,
     "costs": {
       "cp": -2,
       "bp": -2
     },
     "modifiers": [],
-    "body": "# Slow (-10 ft Ground)\n\n**Category**: Species Movement (MODIFIER)  \n**Classification**: modifier  \n**Target Mode**: Ground  \n**Cost**: -2 CP  \n**Speed Modifier**: -10 ft (Additive)  \n\n## Description\nReduces base Ground locomotion speed by -10 feet (Additive). Grants +2 BP refund. Mutually exclusive with other ground speed adjusters."
+    "body": "# Slow (-10 ft Ground)\n\n**Category**: Species Movement (MODIFIER)  \n**Classification**: modifier  \n**Target Mode**: Ground  \n**Cost**: -2 CP  \n**Speed Modifier**: -10 ft (Additive)  \n\n## Description\nReduces base Ground locomotion speed by -10 feet (Additive). Grants +2 CP refund. Mutually exclusive with other ground speed adjusters."
   },
   {
     "id": "movement-ponderous",
@@ -308,14 +308,14 @@ export const MOVEMENT_MODIFIERS = [
     "is_disadvantage": true,
     "bp": -4,
     "refundBP": 4,
-    "description": "Reduces base Ground locomotion speed by -20 feet (Additive). Grants +4 BP refund. Mutually exclusive with other ground speed adjusters.",
+    "description": "Reduces base Ground locomotion speed by -20 feet (Additive). Grants +4 CP refund. Mutually exclusive with other ground speed adjusters.",
     "cp": -4,
     "costs": {
       "cp": -4,
       "bp": -4
     },
     "modifiers": [],
-    "body": "# Ponderous (-20 ft Ground)\n\n**Category**: Species Movement (MODIFIER)  \n**Classification**: modifier  \n**Target Mode**: Ground  \n**Cost**: -4 CP  \n**Speed Modifier**: -20 ft (Additive)  \n\n## Description\nReduces base Ground locomotion speed by -20 feet (Additive). Grants +4 BP refund. Mutually exclusive with other ground speed adjusters."
+    "body": "# Ponderous (-20 ft Ground)\n\n**Category**: Species Movement (MODIFIER)  \n**Classification**: modifier  \n**Target Mode**: Ground  \n**Cost**: -4 CP  \n**Speed Modifier**: -20 ft (Additive)  \n\n## Description\nReduces base Ground locomotion speed by -20 feet (Additive). Grants +4 CP refund. Mutually exclusive with other ground speed adjusters."
   },
   {
     "id": "movement-sprinter",
@@ -1701,14 +1701,14 @@ export const DEFAULT_SPECIES_MOVEMENT = [
     "is_disadvantage": true,
     "bp": -2,
     "refundBP": 2,
-    "description": "Reduces base Ground locomotion speed by -10 feet (Additive). Grants +2 BP refund. Mutually exclusive with other ground speed adjusters.",
+    "description": "Reduces base Ground locomotion speed by -10 feet (Additive). Grants +2 CP refund. Mutually exclusive with other ground speed adjusters.",
     "cp": -2,
     "costs": {
       "cp": -2,
       "bp": -2
     },
     "modifiers": [],
-    "body": "# Slow (-10 ft Ground)\n\n**Category**: Species Movement (MODIFIER)  \n**Classification**: modifier  \n**Target Mode**: Ground  \n**Cost**: -2 CP  \n**Speed Modifier**: -10 ft (Additive)  \n\n## Description\nReduces base Ground locomotion speed by -10 feet (Additive). Grants +2 BP refund. Mutually exclusive with other ground speed adjusters."
+    "body": "# Slow (-10 ft Ground)\n\n**Category**: Species Movement (MODIFIER)  \n**Classification**: modifier  \n**Target Mode**: Ground  \n**Cost**: -2 CP  \n**Speed Modifier**: -10 ft (Additive)  \n\n## Description\nReduces base Ground locomotion speed by -10 feet (Additive). Grants +2 CP refund. Mutually exclusive with other ground speed adjusters."
   },
   {
     "id": "movement-ponderous",
@@ -1723,14 +1723,14 @@ export const DEFAULT_SPECIES_MOVEMENT = [
     "is_disadvantage": true,
     "bp": -4,
     "refundBP": 4,
-    "description": "Reduces base Ground locomotion speed by -20 feet (Additive). Grants +4 BP refund. Mutually exclusive with other ground speed adjusters.",
+    "description": "Reduces base Ground locomotion speed by -20 feet (Additive). Grants +4 CP refund. Mutually exclusive with other ground speed adjusters.",
     "cp": -4,
     "costs": {
       "cp": -4,
       "bp": -4
     },
     "modifiers": [],
-    "body": "# Ponderous (-20 ft Ground)\n\n**Category**: Species Movement (MODIFIER)  \n**Classification**: modifier  \n**Target Mode**: Ground  \n**Cost**: -4 CP  \n**Speed Modifier**: -20 ft (Additive)  \n\n## Description\nReduces base Ground locomotion speed by -20 feet (Additive). Grants +4 BP refund. Mutually exclusive with other ground speed adjusters."
+    "body": "# Ponderous (-20 ft Ground)\n\n**Category**: Species Movement (MODIFIER)  \n**Classification**: modifier  \n**Target Mode**: Ground  \n**Cost**: -4 CP  \n**Speed Modifier**: -20 ft (Additive)  \n\n## Description\nReduces base Ground locomotion speed by -20 feet (Additive). Grants +4 CP refund. Mutually exclusive with other ground speed adjusters."
   },
   {
     "id": "movement-sprinter",

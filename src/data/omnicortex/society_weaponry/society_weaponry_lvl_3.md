@@ -1,13 +1,23 @@
 ---
 id: society_weaponry_lvl_3
 category: society_weaponry
-name: 'Weaponry & Defense Grids (Level 3: Directed-Energy & Mag-Rail)'
-level: 3
 sphere_key: society_weaponry
+domain_label: Weaponry
+name: 'Weaponry (Level 3: Mag-Rail, Directed Energy & Vibro-Weapons)'
+level: 3
+tech_level: 3
+max_domain_cr: 25
+max_domain_credits: 10240
 description: >-
-  Level 3 (Directed-Energy & Mag-Rail) in Weaponry & Defense Grids: Laser, ion,
-  plasma, and magnetic coilgun weaponry alongside high-drain energy shields.
+  Level 3 (Mag-Rail, Directed Energy & Vibro-Weapons) in Weaponry: Ferrous
+  coilguns and railguns, laser and maser rifles, early plasma projectors,
+  autonomous turret drones, and ultrasonic vibro-blades.
+mechanic: >-
+  TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master
+  (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker
+  pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Weaponry & Defense Grids (Level 3: Directed-Energy & Mag-Rail)
+# Weaponry (Level 3: Mag-Rail, Directed Energy & Vibro-Weapons)
 
-**Category**: SOCIETY WEAPONRY
+**Category:** SOCIETY WEAPONRY
+**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)
 
-## Description
-Level 3 (Directed-Energy & Mag-Rail) in Weaponry & Defense Grids: Laser, ion, plasma, and magnetic coilgun weaponry alongside high-drain energy shields.
+## Progression Details
+Level 3 (Mag-Rail, Directed Energy & Vibro-Weapons) in Weaponry: Ferrous coilguns and railguns, laser and maser rifles, early plasma projectors, autonomous turret drones, and ultrasonic vibro-blades.

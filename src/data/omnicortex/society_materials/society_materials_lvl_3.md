@@ -1,13 +1,23 @@
 ---
 id: society_materials_lvl_3
 category: society_materials
-name: 'Materials & Metallurgy (Level 3: Metamaterials & Plasteel)'
-level: 3
 sphere_key: society_materials
+domain_label: Materials Science
+name: 'Materials Science (Level 3: Spacefaring Metamaterials)'
+level: 3
+tech_level: 3
+max_domain_cr: 25
+max_domain_credits: 10240
 description: >-
-  Level 3 (Metamaterials & Plasteel) in Materials & Metallurgy: Space-age
-  plasteel, impact gel, Kitin hive-resin, and biomaterials (100% DR, x1.5 SP).
+  Level 3 (Spacefaring Metamaterials) in Materials Science: Plasteel, duranium,
+  transparent aluminum, advanced biomaterials, and shape-memory alloys (Modular
+  trait).
+mechanic: >-
+  TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master
+  (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker
+  pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Materials & Metallurgy (Level 3: Metamaterials & Plasteel)
+# Materials Science (Level 3: Spacefaring Metamaterials)
 
-**Category**: SOCIETY MATERIALS
+**Category:** SOCIETY MATERIALS
+**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)
 
-## Description
-Level 3 (Metamaterials & Plasteel) in Materials & Metallurgy: Space-age plasteel, impact gel, Kitin hive-resin, and biomaterials (100% DR, x1.5 SP).
+## Progression Details
+Level 3 (Spacefaring Metamaterials) in Materials Science: Plasteel, duranium, transparent aluminum, advanced biomaterials, and shape-memory alloys (Modular trait).

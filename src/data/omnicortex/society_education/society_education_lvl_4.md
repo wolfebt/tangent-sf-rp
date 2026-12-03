@@ -1,13 +1,25 @@
 ---
 id: society_education_lvl_4
 category: society_education
-name: 'Education & Archives (Level 4: Trans-Neural Education)'
-level: 4
 sphere_key: society_education
+domain_label: Education
+name: >-
+  Education (Level 4: AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SP
+  Civilizational Baseline))
+level: 4
+tech_level: 4
+max_domain_cr: 30
+max_domain_credits: 40960
 description: >-
-  Level 4 (Trans-Neural Education) in Education & Archives: Direct neural
-  skill-circuitry conditioning and AI-guided instruction (+40 Skill Points).
+  Level 4 (AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SP Civilizational
+  Baseline)) in Education: Personalized non-sapient PR 2 Heuristic AI tutors
+  (and PR 3 AGI academic savants per RIP-095), holophotonic training chambers,
+  and mnemonic neural-pathway conditioning.
+mechanic: >-
+  TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand
+  Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +39,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Education & Archives (Level 4: Trans-Neural Education)
+# Education (Level 4: AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SP Civilizational Baseline))
 
-**Category**: SOCIETY EDUCATION
+**Category:** SOCIETY EDUCATION
+**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)
 
-## Description
-Level 4 (Trans-Neural Education) in Education & Archives: Direct neural skill-circuitry conditioning and AI-guided instruction (+40 Skill Points).
+## Progression Details
+Level 4 (AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SP Civilizational Baseline)) in Education: Personalized non-sapient PR 2 Heuristic AI tutors (and PR 3 AGI academic savants per RIP-095), holophotonic training chambers, and mnemonic neural-pathway conditioning.

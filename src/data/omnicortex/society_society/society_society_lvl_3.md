@@ -1,13 +1,23 @@
 ---
 id: society_society_lvl_3
 category: society_society
-name: 'Structure & Governance (Level 3: Advanced Societies)'
-level: 3
 sphere_key: society_society
+domain_label: Society & Governance
+name: 'Society & Governance (Level 3: System-Wide & Gate Confederations)'
+level: 3
+tech_level: 3
+max_domain_cr: 25
+max_domain_credits: 10240
 description: >-
-  Level 3 (Advanced Societies) in Structure & Governance: System-wide
-  governance, corporate syndicates, and interstellar jump-gate coalitions.
+  Level 3 (System-Wide & Gate Confederations) in Society & Governance:
+  Multi-world colonial charters, interstellar feudal dynasties (Dracon Dynasty),
+  and federal marshalate jurisdictions (Coalition).
+mechanic: >-
+  TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master
+  (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker
+  pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Structure & Governance (Level 3: Advanced Societies)
+# Society & Governance (Level 3: System-Wide & Gate Confederations)
 
-**Category**: SOCIETY SOCIETY
+**Category:** SOCIETY SOCIETY
+**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)
 
-## Description
-Level 3 (Advanced Societies) in Structure & Governance: System-wide governance, corporate syndicates, and interstellar jump-gate coalitions.
+## Progression Details
+Level 3 (System-Wide & Gate Confederations) in Society & Governance: Multi-world colonial charters, interstellar feudal dynasties (Dracon Dynasty), and federal marshalate jurisdictions (Coalition).

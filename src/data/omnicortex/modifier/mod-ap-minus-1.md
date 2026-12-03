@@ -1,10 +1,10 @@
 ---
 id: mod-ap-minus-1
-name: '-1 Action Point (AP) Cost'
-target: Action Cost
-value: -1
+name: 'Multi-Action Penalty Reduction (+5)'
+target: Multi-Action Line
+value: 5
 type: action
-description: Reduces action point cost of specialized actions by 1.
+description: Reduces iterative LAW-45 multi-action penalty by 5 on one specialized follow-up action per round.
 category: modifier
 costs:
   bp: 0
@@ -27,9 +27,9 @@ sockets:
   tier: Socket
   allocated: []
 ---
-# -1 Action Point (AP) Cost
+# Multi-Action Penalty Reduction (+5)
 
 **Category**: MODIFIER
 
 ## Description
-Reduces action point cost of specialized actions by 1.
+Reduces iterative LAW-45 multi-action penalty by 5 on one specialized follow-up action per round.

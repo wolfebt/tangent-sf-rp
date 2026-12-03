@@ -1,13 +1,22 @@
 ---
 id: society_commerce_lvl_4
 category: society_commerce
-name: 'Commerce & Economy (Level 4: Advanced Economies)'
-level: 4
 sphere_key: society_commerce
+domain_label: Commerce & Exchange
+name: 'Commerce & Exchange (Level 4: Advanced Interstellar Mesh Economies)'
+level: 4
+tech_level: 4
+max_domain_cr: 30
+max_domain_credits: 40960
 description: >-
-  Level 4 (Advanced Economies) in Commerce & Economy: Decentralized Mesh
-  financial systems, Wealth Score leverage, and high-liquidity stellar markets.
+  Level 4 (Advanced Interstellar Mesh Economies) in Commerce & Exchange:
+  Real-time tachyon and mnemonic subscription-reality ledgers, decentralized
+  sector-wide financial meshes, and Aetherite-backed reserve clearing.
+mechanic: >-
+  TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand
+  Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Commerce & Economy (Level 4: Advanced Economies)
+# Commerce & Exchange (Level 4: Advanced Interstellar Mesh Economies)
 
-**Category**: SOCIETY COMMERCE
+**Category:** SOCIETY COMMERCE
+**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)
 
-## Description
-Level 4 (Advanced Economies) in Commerce & Economy: Decentralized Mesh financial systems, Wealth Score leverage, and high-liquidity stellar markets.
+## Progression Details
+Level 4 (Advanced Interstellar Mesh Economies) in Commerce & Exchange: Real-time tachyon and mnemonic subscription-reality ledgers, decentralized sector-wide financial meshes, and Aetherite-backed reserve clearing.

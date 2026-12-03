@@ -1,13 +1,22 @@
 ---
 id: society_biotechnology_lvl_1
 category: society_biotechnology
-name: 'Biotechnology & Genetics (Level 1: Pharmacology)'
-level: 1
 sphere_key: society_biotechnology
+domain_label: Biotechnology
+name: 'Biotechnology (Level 1: Early Pharmacology)'
+level: 1
+tech_level: 1
+max_domain_cr: 15
+max_domain_credits: 640
 description: >-
-  Level 1 (Pharmacology) in Biotechnology & Genetics: Improvements in medical
-  knowledge, effective chemical treatments, and early pharmacology.
+  Level 1 (Early Pharmacology) in Biotechnology: Anatomical codification,
+  antiseptic chemistry, early vaccines, extracted alkaloids, and hereditary
+  trait-breeding (including early directed lineage selection).
+mechanic: >-
+  TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15
+  Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Biotechnology & Genetics (Level 1: Pharmacology)
+# Biotechnology (Level 1: Early Pharmacology)
 
-**Category**: SOCIETY BIOTECHNOLOGY
+**Category:** SOCIETY BIOTECHNOLOGY
+**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)
 
-## Description
-Level 1 (Pharmacology) in Biotechnology & Genetics: Improvements in medical knowledge, effective chemical treatments, and early pharmacology.
+## Progression Details
+Level 1 (Early Pharmacology) in Biotechnology: Anatomical codification, antiseptic chemistry, early vaccines, extracted alkaloids, and hereditary trait-breeding (including early directed lineage selection).

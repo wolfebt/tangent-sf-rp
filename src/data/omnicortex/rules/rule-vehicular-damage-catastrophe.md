@@ -10,7 +10,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Vehicular Damage, System Failures & Catastrophe **Category**: Core Combat Rules & Tables Vehicles do not simply lose hit points; they degrade, catch fire, suffer critical system outages, and catastrophically explode. --- ## 1. Damage Thresholds
+# Vehicular Damage, System Failures & Catastrophe **Category**: Core Combat Rules & Tables Vehicles do not simply lose raw vitality; they degrade, catch fire, suffer critical system outages, and catastrophically explode. --- ## 1. Damage Thresholds
 - **Glancing Blow**: Damage <= Armor DR. No effect (shots ricochet).
 - **Penetrating Hit**: Damage > Armor DR. Subtract Armor DR from incoming damage, and apply the remaining damage to **Structure Points (SP)**.
 - **Critical Hit**: Triggered on a **Natural 20** or when an attack roll exceeds target Defense by **10+**. Roll immediately on the **System Failure Table**. --- ## 2. System Failure Table (d6)

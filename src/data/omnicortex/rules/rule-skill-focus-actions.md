@@ -10,7 +10,7 @@ costs:
   bp: 0
 modifiers: []
 ---
-# Skill Focus & LAW-45 7-Action Economy Progression **Category**: Core Combat Rules & Tables Combat and skill actions follow the universal **LAW-45 7-Action Successive Line** (NO Action Points / AP): | Effective Rank | Unlocked Actions | Benchmark / Title | Focus Bonus |
+# Skill Focus & LAW-45 7-Action Economy Progression **Category**: Core Combat Rules & Tables Combat and skill actions follow the universal **LAW-45 7-Action Successive Line** (unified iterative multi-action economy): | Effective Rank | Unlocked Actions | Benchmark / Title | Focus Bonus |
 | :--- | :--- | :--- | :---: |
 | **Rank 0+** | **Action 1 (+0)** & **ungated Action 2 (-5)** | Untrained Baseline (-2 unskilled combat) | **+0** |
 | **Rank 1 – 5** | Action 1 (+0) & Action 2 (-5) | Novice / Studied | **+2** |

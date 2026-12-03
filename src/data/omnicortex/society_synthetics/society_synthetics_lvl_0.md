@@ -1,13 +1,22 @@
 ---
 id: society_synthetics_lvl_0
 category: society_synthetics
-name: 'Synthetics & AI Rights (Level 0: Non-Existent)'
-level: 0
 sphere_key: society_synthetics
+domain_label: Synthetics & Automata
+name: 'Synthetics & Automata (Level 0: Wind-Up Automatons & Unpowered Golems)'
+level: 0
+tech_level: 0
+max_domain_cr: 10
+max_domain_credits: 160
 description: >-
-  Level 0 (Non-Existent) in Synthetics & AI Rights: No mechanical computation or
-  artificial intelligence.
+  Level 0 (Wind-Up Automatons & Unpowered Golems) in Synthetics & Automata:
+  Artisanal articulated wooden or bronze figures and simple counterweight toys
+  without autonomous cognition or industrial actuators.
+mechanic: >-
+  TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10
+  Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Synthetics & AI Rights (Level 0: Non-Existent)
+# Synthetics & Automata (Level 0: Wind-Up Automatons & Unpowered Golems)
 
-**Category**: SOCIETY SYNTHETICS
+**Category:** SOCIETY SYNTHETICS
+**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 
-## Description
-Level 0 (Non-Existent) in Synthetics & AI Rights: No mechanical computation or artificial intelligence.
+## Progression Details
+Level 0 (Wind-Up Automatons & Unpowered Golems) in Synthetics & Automata: Artisanal articulated wooden or bronze figures and simple counterweight toys without autonomous cognition or industrial actuators.

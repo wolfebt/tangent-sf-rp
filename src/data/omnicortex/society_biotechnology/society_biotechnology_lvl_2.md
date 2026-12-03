@@ -1,13 +1,22 @@
 ---
 id: society_biotechnology_lvl_2
 category: society_biotechnology
-name: 'Biotechnology & Genetics (Level 2: Early Biotech)'
-level: 2
 sphere_key: society_biotechnology
+domain_label: Biotechnology
+name: 'Biotechnology (Level 2: Early Biotech & Genomic Sequencing)'
+level: 2
+tech_level: 2
+max_domain_cr: 20
+max_domain_credits: 2560
 description: >-
-  Level 2 (Early Biotech) in Biotechnology & Genetics: 3D printable biological
-  materials, genetic sequencing, and early nanotechnology.
+  Level 2 (Early Biotech & Genomic Sequencing) in Biotechnology: 3D-printed
+  biological tissue scaffolds, DNA sequencing, focused molecular medicine, and
+  early nanomedicine vectors.
+mechanic: >-
+  TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert
+  (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Biotechnology & Genetics (Level 2: Early Biotech)
+# Biotechnology (Level 2: Early Biotech & Genomic Sequencing)
 
-**Category**: SOCIETY BIOTECHNOLOGY
+**Category:** SOCIETY BIOTECHNOLOGY
+**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)
 
-## Description
-Level 2 (Early Biotech) in Biotechnology & Genetics: 3D printable biological materials, genetic sequencing, and early nanotechnology.
+## Progression Details
+Level 2 (Early Biotech & Genomic Sequencing) in Biotechnology: 3D-printed biological tissue scaffolds, DNA sequencing, focused molecular medicine, and early nanomedicine vectors.

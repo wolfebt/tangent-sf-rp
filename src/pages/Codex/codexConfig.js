@@ -2561,6 +2561,7 @@ export const CODEX_MATRICES = [
     { id: 'society_manufacturing', label: 'Society: Manufacturing' },
     { id: 'society_materials', label: 'Society: Materials' },
     { id: 'society_medicine', label: 'Society: Medicine' },
+    { id: 'society_meta_sciences', label: 'Society: Meta Sciences' },
     { id: 'society_science', label: 'Society: Science' },
     { id: 'society_society', label: 'Society & Governance' },
     { id: 'society_synthetic_intelligence', label: 'Synthetic Intelligence' },

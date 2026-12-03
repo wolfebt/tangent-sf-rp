@@ -1,13 +1,23 @@
 ---
 id: society_materials_lvl_4
 category: society_materials
-name: 'Materials & Metallurgy (Level 4: Nanotechnology)'
-level: 4
 sphere_key: society_materials
+domain_label: Materials Science
+name: 'Materials Science (Level 4: Nanocarbon, Picotech & Psycholith)'
+level: 4
+tech_level: 4
+max_domain_cr: 30
+max_domain_credits: 40960
 description: >-
-  Level 4 (Nanotechnology) in Materials & Metallurgy: Self-repairing nanocarbon,
-  phase-shift alloys, and Alterian sunglass laminates (125% DR, x2.0 SP).
+  Level 4 (Nanocarbon, Picotech & Psycholith) in Materials Science:
+  Self-assembling carbon lattices, Superatomic Crystals (SACs; Polymatter &
+  Picotech), psycho-reactive Psycholith, and vat-grown heavy chitin
+  (Self-Repairing 1 SP/hr & Massive Damage Immunity).
+mechanic: >-
+  TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand
+  Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Materials & Metallurgy (Level 4: Nanotechnology)
+# Materials Science (Level 4: Nanocarbon, Picotech & Psycholith)
 
-**Category**: SOCIETY MATERIALS
+**Category:** SOCIETY MATERIALS
+**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)
 
-## Description
-Level 4 (Nanotechnology) in Materials & Metallurgy: Self-repairing nanocarbon, phase-shift alloys, and Alterian sunglass laminates (125% DR, x2.0 SP).
+## Progression Details
+Level 4 (Nanocarbon, Picotech & Psycholith) in Materials Science: Self-assembling carbon lattices, Superatomic Crystals (SACs; Polymatter & Picotech), psycho-reactive Psycholith, and vat-grown heavy chitin (Self-Repairing 1 SP/hr & Massive Damage Immunity).

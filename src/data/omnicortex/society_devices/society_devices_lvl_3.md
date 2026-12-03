@@ -1,13 +1,23 @@
 ---
 id: society_devices_lvl_3
 category: society_devices
-name: 'Devices & Apparatus (Level 3: Robotics & AI)'
-level: 3
 sphere_key: society_devices
+domain_label: Devices & Electronics
+name: 'Devices & Electronics (Level 3: Modular Robotics & Quantum Devices)'
+level: 3
+tech_level: 3
+max_domain_cr: 25
+max_domain_credits: 10240
 description: >-
-  Level 3 (Robotics & AI) in Devices & Apparatus: Modular digital devices,
-  advanced robotics, self-aware automata, and quantum computing.
+  Level 3 (Modular Robotics & Quantum Devices) in Devices & Electronics:
+  Multi-socket Modular personal gear, autonomous utility drones, holographic
+  wrist-comps, and portable quantum processors.
+mechanic: >-
+  TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master
+  (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker
+  pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Devices & Apparatus (Level 3: Robotics & AI)
+# Devices & Electronics (Level 3: Modular Robotics & Quantum Devices)
 
-**Category**: SOCIETY DEVICES
+**Category:** SOCIETY DEVICES
+**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)
 
-## Description
-Level 3 (Robotics & AI) in Devices & Apparatus: Modular digital devices, advanced robotics, self-aware automata, and quantum computing.
+## Progression Details
+Level 3 (Modular Robotics & Quantum Devices) in Devices & Electronics: Multi-socket Modular personal gear, autonomous utility drones, holographic wrist-comps, and portable quantum processors.

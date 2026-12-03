@@ -1,13 +1,22 @@
 ---
 id: society_communication_lvl_4
 category: society_communication
-name: 'Communication & Data (Level 4: Mnemonic Transceivers)'
-level: 4
 sphere_key: society_communication
+domain_label: Communication
+name: 'Communication (Level 4: Mnemonic & Hyper-FTL Transceivers)'
+level: 4
+tech_level: 4
+max_domain_cr: 30
+max_domain_credits: 40960
 description: >-
-  Level 4 (Mnemonic Transceivers) in Communication & Data: Direct thought-based
-  trans-neural communication across stellar networks.
+  Level 4 (Mnemonic & Hyper-FTL Transceivers) in Communication: Direct
+  thought-to-thought technological communication via Mnemonic Transceivers and
+  sector-spanning tachyon-pulse and micro-wormhole FTL arrays.
+mechanic: >-
+  TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand
+  Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Communication & Data (Level 4: Mnemonic Transceivers)
+# Communication (Level 4: Mnemonic & Hyper-FTL Transceivers)
 
-**Category**: SOCIETY COMMUNICATION
+**Category:** SOCIETY COMMUNICATION
+**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)
 
-## Description
-Level 4 (Mnemonic Transceivers) in Communication & Data: Direct thought-based trans-neural communication across stellar networks.
+## Progression Details
+Level 4 (Mnemonic & Hyper-FTL Transceivers) in Communication: Direct thought-to-thought technological communication via Mnemonic Transceivers and sector-spanning tachyon-pulse and micro-wormhole FTL arrays.

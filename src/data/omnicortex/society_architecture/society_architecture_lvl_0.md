@@ -1,13 +1,22 @@
 ---
 id: society_architecture_lvl_0
 category: society_architecture
-name: 'Architecture & Habitats (Level 0: Simple Structures)'
-level: 0
 sphere_key: society_architecture
+domain_label: Architecture
+name: 'Architecture (Level 0: Simple Structures)'
+level: 0
+tech_level: 0
+max_domain_cr: 10
+max_domain_credits: 160
 description: >-
-  Level 0 (Simple Structures) in Architecture & Habitats: Huts, tents, and basic
-  masonry structures.
+  Level 0 (Simple Structures) in Architecture: Tents, timber lodges, huts, and
+  basic load-bearing masonry structures (culminating in TL 0+ stone domes and
+  aqueducts).
+mechanic: >-
+  TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10
+  Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Architecture & Habitats (Level 0: Simple Structures)
+# Architecture (Level 0: Simple Structures)
 
-**Category**: SOCIETY ARCHITECTURE
+**Category:** SOCIETY ARCHITECTURE
+**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 
-## Description
-Level 0 (Simple Structures) in Architecture & Habitats: Huts, tents, and basic masonry structures.
+## Progression Details
+Level 0 (Simple Structures) in Architecture: Tents, timber lodges, huts, and basic load-bearing masonry structures (culminating in TL 0+ stone domes and aqueducts).

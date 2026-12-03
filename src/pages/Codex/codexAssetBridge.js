@@ -208,6 +208,7 @@ export const ASSET_COLLECTION_TO_MATRIX_MAP = {
   society_manufacturing: 'society_manufacturing',
   society_materials: 'society_materials',
   society_medicine: 'society_medicine',
+  society_meta_sciences: 'society_meta_sciences',
   society_science: 'society_science',
   society_society: 'society_society',
   society_synthetic_intelligence: 'society_synthetic_intelligence',

@@ -1,14 +1,27 @@
 ---
 id: society_manufacturing_lvl_5
 category: society_manufacturing
-name: 'Manufacturing & Industry (Level 5: Polymatter Genesis (Tier 5: x5,000))'
-level: 5
 sphere_key: society_manufacturing
+domain_label: Manufacturing
+name: >-
+  Manufacturing (Level 5: Genesis Looms & Matter Replicators (Tier 5 Tools —
+  x5,000 PP Multiplier; Minimum 100-Worker Pool))
+level: 5
+tech_level: 5
+max_domain_cr: 35
+max_domain_credits: 163840
 description: >-
-  Level 5 (Polymatter Genesis (Tier 5: x5,000)) in Manufacturing & Industry:
-  Thought-responsive Polymatter looms and Base Substance Interchange
-  replicators.
+  Level 5 (Genesis Looms & Matter Replicators (Tier 5 Tools — x5,000 PP
+  Multiplier; Minimum 100-Worker Pool)) in Manufacturing: Thought-commanded
+  Polymatter Genesis Looms and direct energy-to-matter replication bays
+  (solitary crafters operating without a 100-worker pool cap at Vocation Skill
+  Rank x 100 PP/day).
+mechanic: >-
+  TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+
+  Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP;
+  100-worker pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -28,10 +41,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Manufacturing & Industry (Level 5: Polymatter Genesis (Tier 5: x5,000))
+# Manufacturing (Level 5: Genesis Looms & Matter Replicators (Tier 5 Tools — x5,000 PP Multiplier; Minimum 100-Worker Pool))
 
-**Category**: SOCIETY MANUFACTURING
+**Category:** SOCIETY MANUFACTURING
+**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)
 
-## Description
-Level 5 (Polymatter Genesis (Tier 5: x5,000)) in Manufacturing & Industry: Thought-responsive Polymatter looms and Base Substance Interchange replicators.
+## Progression Details
+Level 5 (Genesis Looms & Matter Replicators (Tier 5 Tools — x5,000 PP Multiplier; Minimum 100-Worker Pool)) in Manufacturing: Thought-commanded Polymatter Genesis Looms and direct energy-to-matter replication bays (solitary crafters operating without a 100-worker pool cap at Vocation Skill Rank x 100 PP/day).

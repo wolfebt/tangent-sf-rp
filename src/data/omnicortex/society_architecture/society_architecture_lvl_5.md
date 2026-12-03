@@ -1,13 +1,23 @@
 ---
 id: society_architecture_lvl_5
 category: society_architecture
-name: 'Architecture & Habitats (Level 5: Megastructures)'
-level: 5
 sphere_key: society_architecture
+domain_label: Architecture
+name: 'Architecture (Level 5: Stellar Megastructures)'
+level: 5
+tech_level: 5
+max_domain_cr: 35
+max_domain_credits: 163840
 description: >-
-  Level 5 (Megastructures) in Architecture & Habitats: Dyson Spheres, Ring
-  Worlds (such as Mekan Prime), and Stellar Engineering.
+  Level 5 (Stellar Megastructures) in Architecture: Completed Dyson Spheres,
+  Dyson Stellar Rings (Mekan Prime), Ring Worlds, dimensional compression
+  vaults, and stellar-scale engineering.
+mechanic: >-
+  TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+
+  Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP;
+  100-worker pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Architecture & Habitats (Level 5: Megastructures)
+# Architecture (Level 5: Stellar Megastructures)
 
-**Category**: SOCIETY ARCHITECTURE
+**Category:** SOCIETY ARCHITECTURE
+**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)
 
-## Description
-Level 5 (Megastructures) in Architecture & Habitats: Dyson Spheres, Ring Worlds (such as Mekan Prime), and Stellar Engineering.
+## Progression Details
+Level 5 (Stellar Megastructures) in Architecture: Completed Dyson Spheres, Dyson Stellar Rings (Mekan Prime), Ring Worlds, dimensional compression vaults, and stellar-scale engineering.

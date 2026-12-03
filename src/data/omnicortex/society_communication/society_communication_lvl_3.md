@@ -1,13 +1,23 @@
 ---
 id: society_communication_lvl_3
 category: society_communication
-name: 'Communication & Data (Level 3: Holographic & FTL)'
-level: 3
 sphere_key: society_communication
+domain_label: Communication
+name: 'Communication (Level 3: Holographic & FTL Gate Relays)'
+level: 3
+tech_level: 3
+max_domain_cr: 25
+max_domain_credits: 10240
 description: >-
-  Level 3 (Holographic & FTL) in Communication & Data: Volumetric holographic
-  transceivers and faster-than-light relay communication.
+  Level 3 (Holographic & FTL Gate Relays) in Communication: Full-color 3D
+  Holographic Transceivers, system-wide laser and quantum comm-meshes, and FTL
+  Jump-Gate data couriers and relays.
+mechanic: >-
+  TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master
+  (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker
+  pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Communication & Data (Level 3: Holographic & FTL)
+# Communication (Level 3: Holographic & FTL Gate Relays)
 
-**Category**: SOCIETY COMMUNICATION
+**Category:** SOCIETY COMMUNICATION
+**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)
 
-## Description
-Level 3 (Holographic & FTL) in Communication & Data: Volumetric holographic transceivers and faster-than-light relay communication.
+## Progression Details
+Level 3 (Holographic & FTL Gate Relays) in Communication: Full-color 3D Holographic Transceivers, system-wide laser and quantum comm-meshes, and FTL Jump-Gate data couriers and relays.

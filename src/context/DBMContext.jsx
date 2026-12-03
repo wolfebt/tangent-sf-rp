@@ -476,6 +476,7 @@ export const DBMProvider = ({ children }) => {
       'society_manufacturing',
       'society_materials',
       'society_medicine',
+      'society_meta_sciences',
       'society_science',
       'society_society',
       'society_synthetic_intelligence',

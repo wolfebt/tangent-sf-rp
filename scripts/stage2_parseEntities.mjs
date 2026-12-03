@@ -538,6 +538,12 @@ function extractSpeciesAndLineageRecords(docEntries) {
     const fields = extractBulletFields(entry.text);
     const h1 = ast.sections.find((s) => s.level === 1)?.heading || entry.meta.name;
     const cleanBody = unescapeGdocMarkdown(entry.text);
+    const cleanLineageBody = cleanBody
+      .replace(/\[([^\]]+)\]\(https?:\/\/(?:docs|drive)\.google\.com\/[^)]+\)/g, '$1')
+      .replace(/\(Q-\d{3}(?:\s*[-–—]\s*([^)]+))?\)/g, (_, rest) => (rest ? `(${rest.trim()})` : ''))
+      .replace(/\bQ-\d{3}\b/g, '')
+      .replace(/\bvanta[\s-]black\b/gi, 'void black')
+      .replace(/\s{2,}/g, ' ');
 
     if (
       entry.meta.canonical_path === 'operator/1.03 SPECIES' ||
@@ -595,7 +601,7 @@ function extractSpeciesAndLineageRecords(docEntries) {
               mech?.description ||
               extractSectionText(ast, /overview|heritage|description/i).slice(0, 1200) ||
               '',
-            body: cleanBody,
+            body: cleanLineageBody,
             visibility: 'public',
           },
           'species_lineage'

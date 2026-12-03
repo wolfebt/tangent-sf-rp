@@ -1,13 +1,22 @@
 ---
 id: society_commerce_lvl_0
 category: society_commerce
-name: 'Commerce & Economy (Level 0: Barter Systems)'
-level: 0
 sphere_key: society_commerce
+domain_label: Commerce & Exchange
+name: 'Commerce & Exchange (Level 0: Barter Systems)'
+level: 0
+tech_level: 0
+max_domain_cr: 10
+max_domain_credits: 160
 description: >-
-  Level 0 (Barter Systems) in Commerce & Economy: Simple trade networks and
-  direct commodity barter.
+  Level 0 (Barter Systems) in Commerce & Exchange: Direct exchange of food,
+  hides, livestock, and worked stone or metal across local kinship and tribal
+  trade networks.
+mechanic: >-
+  TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10
+  Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Commerce & Economy (Level 0: Barter Systems)
+# Commerce & Exchange (Level 0: Barter Systems)
 
-**Category**: SOCIETY COMMERCE
+**Category:** SOCIETY COMMERCE
+**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 
-## Description
-Level 0 (Barter Systems) in Commerce & Economy: Simple trade networks and direct commodity barter.
+## Progression Details
+Level 0 (Barter Systems) in Commerce & Exchange: Direct exchange of food, hides, livestock, and worked stone or metal across local kinship and tribal trade networks.

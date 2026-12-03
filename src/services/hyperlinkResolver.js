@@ -727,6 +727,7 @@ export function matchCodexEntry(term, dbData = {}) {
     'society_architecture',
     'society_energy',
     'society_medicine',
+    'society_meta_sciences',
     'society_materials',
     'society_synthetics'
   ];

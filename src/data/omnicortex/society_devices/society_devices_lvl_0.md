@@ -1,13 +1,22 @@
 ---
 id: society_devices_lvl_0
 category: society_devices
-name: 'Devices & Apparatus (Level 0: Simple Mechanical)'
-level: 0
 sphere_key: society_devices
+domain_label: Devices & Electronics
+name: 'Devices & Electronics (Level 0: Simple Mechanical Implements)'
+level: 0
+tech_level: 0
+max_domain_cr: 10
+max_domain_credits: 160
 description: >-
-  Level 0 (Simple Mechanical) in Devices & Apparatus: Levers, pulleys, wedges,
-  and wheels.
+  Level 0 (Simple Mechanical Implements) in Devices & Electronics: Levers,
+  wedges, inclined planes, pulleys, hand-looms, and wheels (TL 0+ intricate
+  gear-driven clockwork).
+mechanic: >-
+  TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10
+  Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Devices & Apparatus (Level 0: Simple Mechanical)
+# Devices & Electronics (Level 0: Simple Mechanical Implements)
 
-**Category**: SOCIETY DEVICES
+**Category:** SOCIETY DEVICES
+**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 
-## Description
-Level 0 (Simple Mechanical) in Devices & Apparatus: Levers, pulleys, wedges, and wheels.
+## Progression Details
+Level 0 (Simple Mechanical Implements) in Devices & Electronics: Levers, wedges, inclined planes, pulleys, hand-looms, and wheels (TL 0+ intricate gear-driven clockwork).

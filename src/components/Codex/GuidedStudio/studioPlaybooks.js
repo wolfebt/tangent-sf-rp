@@ -19,6 +19,7 @@ export const SOCIETY_SPHERE_KEYS = new Set([
   'society_manufacturing',
   'society_materials',
   'society_medicine',
+  'society_meta_sciences',
   'society_science',
   'society_society',
   'society_synthetic_intelligence',

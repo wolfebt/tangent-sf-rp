@@ -1,13 +1,23 @@
 ---
 id: society_energy_lvl_4
 category: society_energy
-name: 'Energy & Power Generation (Level 4: Antimatter)'
-level: 4
 sphere_key: society_energy
+domain_label: Energy
+name: 'Energy (Level 4: Antimatter, Kinetic Force & Aetherite)'
+level: 4
+tech_level: 4
+max_domain_cr: 30
+max_domain_credits: 40960
 description: >-
-  Level 4 (Antimatter) in Energy & Power Generation: Antimatter containment
-  pods, cold fusion, kinetic reactors, and Aetherium integration.
+  Level 4 (Antimatter, Kinetic Force & Aetherite) in Energy: Magnetic-bottle
+  antimatter reactors, muon-catalyzed cold fusion, kinetic force-wave
+  harvesters, and refined Aetherite crystal cores (\~1.8 x 10^17 J/kg; Aetherium
+  & Aetherite).
+mechanic: >-
+  TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand
+  Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Energy & Power Generation (Level 4: Antimatter)
+# Energy (Level 4: Antimatter, Kinetic Force & Aetherite)
 
-**Category**: SOCIETY ENERGY
+**Category:** SOCIETY ENERGY
+**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)
 
-## Description
-Level 4 (Antimatter) in Energy & Power Generation: Antimatter containment pods, cold fusion, kinetic reactors, and Aetherium integration.
+## Progression Details
+Level 4 (Antimatter, Kinetic Force & Aetherite) in Energy: Magnetic-bottle antimatter reactors, muon-catalyzed cold fusion, kinetic force-wave harvesters, and refined Aetherite crystal cores (\~1.8 x 10^17 J/kg; Aetherium & Aetherite).

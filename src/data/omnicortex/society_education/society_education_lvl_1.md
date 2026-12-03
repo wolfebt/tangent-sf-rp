@@ -1,14 +1,25 @@
 ---
 id: society_education_lvl_1
 category: society_education
-name: 'Education & Archives (Level 1: Guilds & Print)'
-level: 1
 sphere_key: society_education
+domain_label: Education
+name: >-
+  Education (Level 1: Guild Apprenticeships, Civic Academies & Print
+  Universities (+12 SP Civilizational Baseline))
+level: 1
+tech_level: 1
+max_domain_cr: 15
+max_domain_credits: 640
 description: >-
-  Level 1 (Guilds & Print) in Education & Archives: Written archives,
-  universities, and vocational guild apprenticeships (2 Vocation skills +2, 4
-  Skills +2).
+  Level 1 (Guild Apprenticeships, Civic Academies & Print Universities (+12 SP
+  Civilizational Baseline)) in Education: Craft guilds, secular civic academies
+  alongside classical and monastic universities (LAW-37), printed textbooks, and
+  public literacy campaigns.
+mechanic: >-
+  TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15
+  Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -28,10 +39,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Education & Archives (Level 1: Guilds & Print)
+# Education (Level 1: Guild Apprenticeships, Civic Academies & Print Universities (+12 SP Civilizational Baseline))
 
-**Category**: SOCIETY EDUCATION
+**Category:** SOCIETY EDUCATION
+**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)
 
-## Description
-Level 1 (Guilds & Print) in Education & Archives: Written archives, universities, and vocational guild apprenticeships (2 Vocation skills +2, 4 Skills +2).
+## Progression Details
+Level 1 (Guild Apprenticeships, Civic Academies & Print Universities (+12 SP Civilizational Baseline)) in Education: Craft guilds, secular civic academies alongside classical and monastic universities (LAW-37), printed textbooks, and public literacy campaigns.

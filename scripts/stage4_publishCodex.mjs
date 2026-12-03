@@ -72,6 +72,53 @@ const DATASET_COLLECTION_MAP = {
   philosophy: 'philosophy',
   scene: 'scene',
   societies: 'societies',
+  prerequisite: 'prerequisite',
+  modifier: 'modifier',
+  technology: 'technology',
+  economatrix: 'economatrix',
+  rules: 'rules',
+  synthesis: 'synthesis',
+  augmentation_type: 'augmentation_type',
+  body_location: 'body_location',
+  area: 'area',
+  effect: 'effect',
+  range: 'range',
+  target: 'target',
+  critical_effect: 'critical_effect',
+  critical_success_effect: 'critical_success_effect',
+  critical_failure_effect: 'critical_failure_effect',
+  conditions: 'conditions',
+  damage_types: 'damage_types',
+  maneuvers: 'maneuvers',
+  gear_category: 'gear_category',
+  availability: 'availability',
+  creator: 'creator',
+  design: 'design',
+  component: 'component',
+  classification: 'classification',
+  material: 'material',
+  resistance: 'resistance',
+  mode: 'mode',
+  special: 'special',
+  society_agriculture: 'society_agriculture',
+  society_architecture: 'society_architecture',
+  society_biotechnology: 'society_biotechnology',
+  society_commerce: 'society_commerce',
+  society_communication: 'society_communication',
+  society_computation: 'society_computation',
+  society_devices: 'society_devices',
+  society_education: 'society_education',
+  society_energy: 'society_energy',
+  society_manufacturing: 'society_manufacturing',
+  society_materials: 'society_materials',
+  society_medicine: 'society_medicine',
+  society_meta_sciences: 'society_meta_sciences',
+  society_science: 'society_science',
+  society_society: 'society_society',
+  society_synthetic_intelligence: 'society_synthetic_intelligence',
+  society_synthetics: 'society_synthetics',
+  society_transportation: 'society_transportation',
+  society_weaponry: 'society_weaponry',
 };
 
 export function resolveTargetCollection(datasetKey) {
@@ -271,6 +318,48 @@ const LEGACY_PRE_V6_SEED_PREFIXES = [
   'mech-',
   'skill-',
   'trait-',
+  'advantage-',
+  'area-',
+  'aug_type-',
+  'avail-',
+  'class-',
+  'commodity_',
+  'comp-',
+  'condition-',
+  'creator-',
+  'crisp-',
+  'crit-',
+  'crit_',
+  'damage-',
+  'design-',
+  'effect-',
+  'focused-',
+  'gear_cat-',
+  'gear_category-',
+  'learning-',
+  'loc-',
+  'maneuver-',
+  'mat-',
+  'metafocus-',
+  'metaphysics-',
+  'mod-',
+  'mode-',
+  'movement-',
+  'pace-',
+  'prereq-',
+  'range-',
+  'res-',
+  'rule-',
+  'soc-',
+  'society-',
+  'society_',
+  'spec-',
+  'species_',
+  'synthesis-',
+  'target-',
+  'technology_',
+  'time-',
+  'transposed-',
 ];
 
 export function isOfficialCompendiumDoc(existingData) {
@@ -283,12 +372,12 @@ export function isOfficialCompendiumDoc(existingData) {
 
 /**
  * Strictly opt-in legacy pre-v6 official seed detector (for `--archive-legacy-v5` cutover).
- * Protects all user/custom entries (`entry_*`, uid-stamped, `is_custom`, or explicit non-official source).
+ * Protects all user/custom entries (`entry_*`, timestamped `*_17...`, uid-stamped, `is_custom`, or explicit non-official source).
  */
 export function isLegacyPreV6OfficialDoc(docId, existingData) {
   if (!docId || !existingData || typeof existingData !== 'object') return false;
   const idStr = String(docId).trim();
-  if (!idStr || idStr.startsWith('entry_')) return false;
+  if (!idStr || idStr.startsWith('entry_') || /_\d{10,}/.test(idStr)) return false;
   if (
     existingData.is_custom === true ||
     existingData.isCustom === true ||

@@ -1,13 +1,22 @@
 ---
 id: society_medicine_lvl_4
 category: society_medicine
-name: 'Medicine & Healthcare (Level 4: Clinical Immortality)'
-level: 4
 sphere_key: society_medicine
+domain_label: Medicine
+name: 'Medicine (Level 4: Clinical Immortality)'
+level: 4
+tech_level: 4
+max_domain_cr: 30
+max_domain_credits: 40960
 description: >-
-  Level 4 (Clinical Immortality) in Medicine & Healthcare: Cellular reversal,
-  regen-tanks, bioware grafts, and cortical stack re-sleeving.
+  Level 4 (Clinical Immortality) in Medicine: Autonomous PicoSurgeons,
+  cortical-stack consciousness backup and full-body Re-Sleeving, and
+  preventative genetic tailoring eliminating hereditary disease.
+mechanic: >-
+  TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand
+  Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Medicine & Healthcare (Level 4: Clinical Immortality)
+# Medicine (Level 4: Clinical Immortality)
 
-**Category**: SOCIETY MEDICINE
+**Category:** SOCIETY MEDICINE
+**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)
 
-## Description
-Level 4 (Clinical Immortality) in Medicine & Healthcare: Cellular reversal, regen-tanks, bioware grafts, and cortical stack re-sleeving.
+## Progression Details
+Level 4 (Clinical Immortality) in Medicine: Autonomous PicoSurgeons, cortical-stack consciousness backup and full-body Re-Sleeving, and preventative genetic tailoring eliminating hereditary disease.

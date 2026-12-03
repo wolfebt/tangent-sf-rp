@@ -1,13 +1,23 @@
 ---
 id: society_society_lvl_5
 category: society_society
-name: 'Structure & Governance (Level 5: Post-Scarcity)'
-level: 5
 sphere_key: society_society
+domain_label: Society & Governance
+name: 'Society & Governance (Level 5: Post-Scarcity Consensus Collectives)'
+level: 5
+tech_level: 5
+max_domain_cr: 35
+max_domain_credits: 163840
 description: >-
-  Level 5 (Post-Scarcity) in Structure & Governance: Gestalted super-intellect
-  governance and post-scarcity societal harmony without resource need.
+  Level 5 (Post-Scarcity Consensus Collectives) in Society & Governance:
+  Dyson-scale gestalt democracies and synthetic or trans-organic collectives
+  freed from material competition (Mekan Collective).
+mechanic: >-
+  TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+
+  Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP;
+  100-worker pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Structure & Governance (Level 5: Post-Scarcity)
+# Society & Governance (Level 5: Post-Scarcity Consensus Collectives)
 
-**Category**: SOCIETY SOCIETY
+**Category:** SOCIETY SOCIETY
+**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)
 
-## Description
-Level 5 (Post-Scarcity) in Structure & Governance: Gestalted super-intellect governance and post-scarcity societal harmony without resource need.
+## Progression Details
+Level 5 (Post-Scarcity Consensus Collectives) in Society & Governance: Dyson-scale gestalt democracies and synthetic or trans-organic collectives freed from material competition (Mekan Collective).

@@ -12,7 +12,7 @@ is_disadvantage: true
 bp: -4
 refundBP: 4
 description: >-
-  Reduces base Ground locomotion speed by -20 feet (Additive). Grants +4 BP
+  Reduces base Ground locomotion speed by -20 feet (Additive). Grants +4 CP
   refund. Mutually exclusive with other ground speed adjusters.
 cp: -4
 costs:
@@ -29,4 +29,4 @@ modifiers: []
 **Speed Modifier**: -20 ft (Additive)  
 
 ## Description
-Reduces base Ground locomotion speed by -20 feet (Additive). Grants +4 BP refund. Mutually exclusive with other ground speed adjusters.
+Reduces base Ground locomotion speed by -20 feet (Additive). Grants +4 CP refund. Mutually exclusive with other ground speed adjusters.

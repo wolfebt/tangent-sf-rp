@@ -1,13 +1,23 @@
 ---
 id: society_communication_lvl_5
 category: society_communication
-name: 'Communication & Data (Level 5: Quantum Signaler)'
-level: 5
 sphere_key: society_communication
+domain_label: Communication
+name: 'Communication (Level 5: Quantum Signaller)'
+level: 5
+tech_level: 5
+max_domain_cr: 35
+max_domain_credits: 163840
 description: >-
-  Level 5 (Quantum Signaler) in Communication & Data: Real-time instantaneous
-  FTL communication using quantum entanglement with zero latency.
+  Level 5 (Quantum Signaller) in Communication: Instantaneous, unjammable
+  real-time galactic communication via paired quantum entanglement (Zero Latency
+  across any distance).
+mechanic: >-
+  TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+
+  Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP;
+  100-worker pool)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +37,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Communication & Data (Level 5: Quantum Signaler)
+# Communication (Level 5: Quantum Signaller)
 
-**Category**: SOCIETY COMMUNICATION
+**Category:** SOCIETY COMMUNICATION
+**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)
 
-## Description
-Level 5 (Quantum Signaler) in Communication & Data: Real-time instantaneous FTL communication using quantum entanglement with zero latency.
+## Progression Details
+Level 5 (Quantum Signaller) in Communication: Instantaneous, unjammable real-time galactic communication via paired quantum entanglement (Zero Latency across any distance).

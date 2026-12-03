@@ -1,13 +1,22 @@
 ---
 id: society_materials_lvl_2
 category: society_materials
-name: 'Materials & Metallurgy (Level 2: Advanced Composites)'
-level: 2
 sphere_key: society_materials
+domain_label: Materials Science
+name: 'Materials Science (Level 2: Advanced Composites & Smart Polymers)'
+level: 2
+tech_level: 2
+max_domain_cr: 20
+max_domain_credits: 2560
 description: >-
-  Level 2 (Advanced Composites) in Materials & Metallurgy: Ballistic kevlar
-  weaves, strike-face ceramics, and titanium alloys (75% DR, x1.0 SP).
+  Level 2 (Advanced Composites & Smart Polymers) in Materials Science:
+  High-tensile aramid weaves, titanium-ceramic strike plates, carbon fiber, and
+  early nanomaterials (Ballistic Weave trait).
+mechanic: >-
+  TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert
+  (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Materials & Metallurgy (Level 2: Advanced Composites)
+# Materials Science (Level 2: Advanced Composites & Smart Polymers)
 
-**Category**: SOCIETY MATERIALS
+**Category:** SOCIETY MATERIALS
+**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)
 
-## Description
-Level 2 (Advanced Composites) in Materials & Metallurgy: Ballistic kevlar weaves, strike-face ceramics, and titanium alloys (75% DR, x1.0 SP).
+## Progression Details
+Level 2 (Advanced Composites & Smart Polymers) in Materials Science: High-tensile aramid weaves, titanium-ceramic strike plates, carbon fiber, and early nanomaterials (Ballistic Weave trait).

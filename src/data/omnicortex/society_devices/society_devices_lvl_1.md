@@ -1,13 +1,22 @@
 ---
 id: society_devices_lvl_1
 category: society_devices
-name: 'Devices & Apparatus (Level 1: Steam & Electric)'
-level: 1
 sphere_key: society_devices
+domain_label: Devices & Electronics
+name: 'Devices & Electronics (Level 1: Steam & Early Electromechanical Devices)'
+level: 1
+tech_level: 1
+max_domain_cr: 15
+max_domain_credits: 640
 description: >-
-  Level 1 (Steam & Electric) in Devices & Apparatus: Steam-powered machines,
-  early DC electrical devices, and clockwork mechanisms.
+  Level 1 (Steam & Early Electromechanical Devices) in Devices & Electronics:
+  Pressurized steam actuators, mechanical calculators, direct-current and
+  alternating-current electric motors, and vacuum-tube instruments.
+mechanic: >-
+  TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15
+  Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -27,10 +36,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Devices & Apparatus (Level 1: Steam & Electric)
+# Devices & Electronics (Level 1: Steam & Early Electromechanical Devices)
 
-**Category**: SOCIETY DEVICES
+**Category:** SOCIETY DEVICES
+**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)
 
-## Description
-Level 1 (Steam & Electric) in Devices & Apparatus: Steam-powered machines, early DC electrical devices, and clockwork mechanisms.
+## Progression Details
+Level 1 (Steam & Early Electromechanical Devices) in Devices & Electronics: Pressurized steam actuators, mechanical calculators, direct-current and alternating-current electric motors, and vacuum-tube instruments.

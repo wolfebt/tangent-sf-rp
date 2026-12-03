@@ -1,14 +1,24 @@
 ---
 id: society_education_lvl_0
 category: society_education
-name: 'Education & Archives (Level 0: Oral Tradition)'
-level: 0
 sphere_key: society_education
+domain_label: Education
+name: >-
+  Education (Level 0: Oral Tradition & Kinship Apprenticeship (+10 SP
+  Civilizational Baseline))
+level: 0
+tech_level: 0
+max_domain_cr: 10
+max_domain_credits: 160
 description: >-
-  Level 0 (Oral Tradition) in Education & Archives: Apprenticeships, elders, and
-  oral transmission of survival and tribal lore (+2 Alertness, +2 Survival, 1
-  Skill +2).
+  Level 0 (Oral Tradition & Kinship Apprenticeship (+10 SP Civilizational
+  Baseline)) in Education: Hands-on survival mentoring, elders' oral lore, and
+  rite-of-passage trials.
+mechanic: >-
+  TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10
+  Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 costs:
+  cp: 0
   bp: 0
   credits: 0
   nodes: 0
@@ -28,10 +38,12 @@ sockets:
   used: 0
   tier: Socket
   allocated: []
+visibility: public
 ---
-# Education & Archives (Level 0: Oral Tradition)
+# Education (Level 0: Oral Tradition & Kinship Apprenticeship (+10 SP Civilizational Baseline))
 
-**Category**: SOCIETY EDUCATION
+**Category:** SOCIETY EDUCATION
+**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)
 
-## Description
-Level 0 (Oral Tradition) in Education & Archives: Apprenticeships, elders, and oral transmission of survival and tribal lore (+2 Alertness, +2 Survival, 1 Skill +2).
+## Progression Details
+Level 0 (Oral Tradition & Kinship Apprenticeship (+10 SP Civilizational Baseline)) in Education: Hands-on survival mentoring, elders' oral lore, and rite-of-passage trials.
