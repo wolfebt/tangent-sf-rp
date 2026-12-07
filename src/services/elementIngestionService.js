@@ -6,6 +6,7 @@
  */
 
 import { ELEMENT_SCHEMAS, ELEMENT_TYPES, normalizeElementType } from '../pages/Foundry/ElementForge/elementSchemas.js';
+import { normalizeLorebookFields } from '../utils/lorebookNormalization.js';
 
 // Canonical type mappings: check explicit "<Type> Development Fields" headers first, then field-signature heuristics
 const HEADER_TYPE_DETECTION_PATTERNS = [
@@ -287,6 +288,18 @@ export function parseElementMarkdown(markdownContent, fileName = '') {
   const resolvedMetaphysicsSubcategory = metadata.metaphysicsSubcategory || extractedFields.metaphysicsSubcategory;
   const resolvedPersonaSubcategory = metadata.personaSubcategory || extractedFields.personaSubcategory;
 
+  if (resolvedPropertySubcategory && !extractedFields.propertySubcategory) {
+    extractedFields.propertySubcategory = resolvedPropertySubcategory;
+  }
+  if (resolvedMetaphysicsSubcategory && !extractedFields.metaphysicsSubcategory) {
+    extractedFields.metaphysicsSubcategory = resolvedMetaphysicsSubcategory;
+  }
+  if (resolvedPersonaSubcategory && !extractedFields.personaSubcategory) {
+    extractedFields.personaSubcategory = resolvedPersonaSubcategory;
+  }
+
+  const normalizedFields = normalizeLorebookFields(extractedFields);
+
   const element = {
     id: metadata.id || `elem_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
     name: extractedName || `Untitled ${canonicalType}`,
@@ -298,7 +311,7 @@ export function parseElementMarkdown(markdownContent, fileName = '') {
     ...(resolvedPersonaSubcategory ? { personaSubcategory: resolvedPersonaSubcategory } : {}),
     description: resolvedDescription,
     content: extractedContent || resolvedDescription || '',
-    fields: extractedFields,
+    fields: normalizedFields,
     ...(Object.keys(guidance || {}).length > 0 ? { guidance } : {}),
     ...(Array.isArray(assetHub) && assetHub.length > 0 ? { assetHub } : {}),
     ...(Array.isArray(customFields) && customFields.length > 0 ? { customFields } : {}),

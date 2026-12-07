@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { v4 as uuidv4 } from 'uuid';
+import { LayoutGrid, List } from 'lucide-react';
 import { MAP_TYPES, PENCIL_COLORS } from './MapConstants';
 import { getTerrainsForScale, getObjectsForScale, getCategoriesForScale } from './MapAssetCatalog';
 import { TERRAIN_TEXTURE_PATTERNS, PRESET_OBJECT_SPRITES } from './MapTextures';
@@ -43,6 +44,19 @@ export default function MapAssetManagerModal({
   const [filterScale, setFilterScale] = useState('All');
   const [filterCategory, setFilterCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [viewMode, setViewMode] = useState(() => {
+    try {
+      return localStorage.getItem('tangent_ade_map_asset_modal_view_mode') || 'card';
+    } catch {
+      return 'card';
+    }
+  });
+  const handleSetViewMode = (mode) => {
+    setViewMode(mode);
+    try {
+      localStorage.setItem('tangent_ade_map_asset_modal_view_mode', mode);
+    } catch {}
+  };
 
   const bulkFileInputRef = useRef(null);
   const singleFileInputRef = useRef(null);
@@ -516,31 +530,103 @@ export default function MapAssetManagerModal({
           
           {/* Left Panel: Catalog List */}
           <div className="w-[36%] border-r border-[#0D5C63]/40 flex flex-col bg-[#0d1117]/60 p-3.5 gap-3 overflow-hidden">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-xs uppercase font-bold text-[#22d3ee] tracking-wider">
                 {activeTab === 'terrains' ? `Terrains (${filteredTerrains.length})` : `Objects (${filteredObjects.length})`}
               </span>
-              <button
-                onClick={() => {
-                  resetToNewForm(activeTab);
-                  setEditorSubTab('attributes');
-                }}
-                className="px-2.5 py-1 bg-cyan-600 hover:bg-cyan-500 text-white rounded text-xs font-bold uppercase tracking-wider flex items-center gap-1 shadow-md transition-all"
-              >
-                <span>➕</span> New Asset
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex items-center gap-0.5 bg-[#161b22] p-0.5 rounded-lg border border-[#0D5C63]/40">
+                  <button
+                    type="button"
+                    onClick={() => handleSetViewMode('card')}
+                    aria-pressed={viewMode === 'card'}
+                    aria-label="Card View"
+                    title="Card View"
+                    className={`p-1 rounded transition-colors cursor-pointer ${
+                      viewMode === 'card'
+                        ? 'bg-cyan-950 text-[#22d3ee] border border-cyan-500/40'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <LayoutGrid size={12} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSetViewMode('list')}
+                    aria-pressed={viewMode === 'list'}
+                    aria-label="List View"
+                    title="List View"
+                    className={`p-1 rounded transition-colors cursor-pointer ${
+                      viewMode === 'list'
+                        ? 'bg-cyan-950 text-[#22d3ee] border border-cyan-500/40'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <List size={12} aria-hidden="true" />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetToNewForm(activeTab);
+                    setEditorSubTab('attributes');
+                  }}
+                  className="px-2.5 py-1 bg-cyan-600 hover:bg-cyan-500 text-white rounded text-xs font-bold uppercase tracking-wider flex items-center gap-1 shadow-md transition-all cursor-pointer"
+                >
+                  <span>➕</span> New Asset
+                </button>
+              </div>
             </div>
 
             <div className="flex-1 overflow-y-auto pr-1 flex flex-col gap-2">
               {activeTab === 'terrains' ? (
                 filteredTerrains.length === 0 ? (
                   <div className="text-center text-slate-500 text-xs py-8 italic">No terrain textures match criteria</div>
+                ) : viewMode === 'list' ? (
+                  <div className="divide-y divide-[#0D5C63]/30 rounded-lg border border-[#0D5C63]/40 bg-[#0d1117] overflow-hidden">
+                    {filteredTerrains.map(t => (
+                      <div
+                        key={t.id}
+                        onClick={() => handleSelectAssetForEdit(t, 'terrains')}
+                        className={`px-2.5 py-2 cursor-pointer transition-colors flex items-center justify-between gap-2 ${
+                          editingAsset?.id === t.id
+                            ? 'bg-cyan-950/80 text-white'
+                            : 'hover:bg-[#161b22]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 min-w-0 flex-1">
+                          {t.textureUrl ? (
+                            <div className="w-6 h-6 rounded border border-cyan-500/60 overflow-hidden shrink-0 bg-[#0d1117]">
+                              <img src={t.textureUrl} alt={t.label} className="w-full h-full object-cover" />
+                            </div>
+                          ) : (
+                            <span
+                              className="w-4 h-4 rounded-full border border-white/40 shadow shrink-0"
+                              style={{ backgroundColor: t.color || '#333' }}
+                            />
+                          )}
+                          <span className="text-xs font-bold text-white break-words leading-snug">{t.label}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {t.isCustom && (
+                            <span className="text-[9px] bg-cyan-950 text-cyan-300 border border-cyan-800 px-1 py-0.2 rounded font-mono uppercase">
+                              Custom
+                            </span>
+                          )}
+                          <span className="text-[10px] text-slate-500 font-mono">
+                            {t.scale || 'Planetary'}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 ) : (
                   filteredTerrains.map(t => (
                     <div
                       key={t.id}
                       onClick={() => handleSelectAssetForEdit(t, 'terrains')}
-                      className={`p-2.5 rounded-lg border cursor-pointer transition-all flex items-center justify-between ${
+                      className={`p-2.5 rounded-lg border cursor-pointer transition-all space-y-1.5 ${
                         editingAsset?.id === t.id
                           ? 'border-[#22d3ee] bg-cyan-950/80 shadow-[0_0_12px_rgba(34,211,238,0.25)]'
                           : t.isCustom
@@ -548,20 +634,25 @@ export default function MapAssetManagerModal({
                           : 'border-[#0D5C63]/30 bg-[#0d1117] hover:border-slate-500'
                       }`}
                     >
-                      <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="flex items-start gap-2.5 min-w-0">
                         {t.textureUrl ? (
-                          <div className="w-9 h-9 rounded border border-cyan-500/60 overflow-hidden shrink-0 bg-[#0d1117]">
+                          <div className="w-9 h-9 rounded border border-cyan-500/60 overflow-hidden shrink-0 bg-[#0d1117] mt-0.5">
                             <img src={t.textureUrl} alt={t.label} className="w-full h-full object-cover" />
                           </div>
                         ) : (
                           <span
-                            className="w-6 h-6 rounded-full border border-white/40 shadow shrink-0"
+                            className="w-6 h-6 rounded-full border border-white/40 shadow shrink-0 mt-0.5"
                             style={{ backgroundColor: t.color || '#333' }}
                           />
                         )}
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-white truncate">{t.label}</span>
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="text-xs font-bold text-white break-words leading-snug">
+                            {t.label}
+                          </div>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-[9px] text-slate-400 font-mono bg-slate-900/80 border border-slate-800 px-1.5 py-0.2 rounded">
+                              {t.scale || 'Planetary'}
+                            </span>
                             {t.isCustom && (
                               <span className="text-[9px] bg-cyan-950 text-cyan-300 border border-cyan-800 px-1 py-0.2 rounded font-mono uppercase">
                                 Custom
@@ -569,25 +660,63 @@ export default function MapAssetManagerModal({
                             )}
                           </div>
                           {t.desc && (
-                            <p className="text-[10px] text-slate-400 truncate mt-0.5">{t.desc}</p>
+                            <p className="text-[10px] text-slate-400 line-clamp-2">{t.desc}</p>
                           )}
                         </div>
                       </div>
-                      <span className="text-[10px] text-slate-500 font-mono shrink-0 ml-2">
-                        {t.scale || 'Planetary'}
-                      </span>
                     </div>
                   ))
                 )
               ) : (
                 filteredObjects.length === 0 ? (
                   <div className="text-center text-slate-500 text-xs py-8 italic">No objects match criteria</div>
+                ) : viewMode === 'list' ? (
+                  <div className="divide-y divide-[#0D5C63]/30 rounded-lg border border-[#0D5C63]/40 bg-[#0d1117] overflow-hidden">
+                    {filteredObjects.map(o => (
+                      <div
+                        key={o.id}
+                        onClick={() => handleSelectAssetForEdit(o, 'objects')}
+                        className={`px-2.5 py-2 cursor-pointer transition-colors flex items-center justify-between gap-2 ${
+                          editingAsset?.id === o.id
+                            ? 'bg-cyan-950/80 text-white'
+                            : 'hover:bg-[#161b22]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 min-w-0 flex-1">
+                          {o.imageUrl ? (
+                            <div className="w-6 h-6 rounded border border-cyan-500/60 overflow-hidden shrink-0 bg-[#0d1117] p-0.5">
+                              <img src={o.imageUrl} alt={o.label} className="w-full h-full object-contain" />
+                            </div>
+                          ) : (
+                            <span
+                              className="w-4 h-4 rounded border border-white/40 shadow shrink-0"
+                              style={{ backgroundColor: o.color || '#38bdf8' }}
+                            />
+                          )}
+                          <span className="text-xs font-bold text-white break-words leading-snug">{o.label}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {o.category && (
+                            <span className="text-[9px] text-amber-300 font-mono">[{o.category}]</span>
+                          )}
+                          {o.isCustom && (
+                            <span className="text-[9px] bg-cyan-950 text-cyan-300 border border-cyan-800 px-1 py-0.2 rounded font-mono uppercase">
+                              Custom
+                            </span>
+                          )}
+                          <span className="text-[10px] text-slate-500 font-mono">
+                            {o.scale || 'Planetary'}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 ) : (
                   filteredObjects.map(o => (
                     <div
                       key={o.id}
                       onClick={() => handleSelectAssetForEdit(o, 'objects')}
-                      className={`p-2.5 rounded-lg border cursor-pointer transition-all flex items-center justify-between ${
+                      className={`p-2.5 rounded-lg border cursor-pointer transition-all space-y-1.5 ${
                         editingAsset?.id === o.id
                           ? 'border-[#22d3ee] bg-cyan-950/80 shadow-[0_0_12px_rgba(34,211,238,0.25)]'
                           : o.isCustom
@@ -595,27 +724,30 @@ export default function MapAssetManagerModal({
                           : 'border-[#0D5C63]/30 bg-[#0d1117] hover:border-slate-500'
                       }`}
                     >
-                      <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="flex items-start gap-2.5 min-w-0">
                         {o.imageUrl ? (
-                          <div className="w-9 h-9 rounded border border-cyan-500/60 overflow-hidden shrink-0 bg-[#0d1117] p-0.5">
+                          <div className="w-9 h-9 rounded border border-cyan-500/60 overflow-hidden shrink-0 bg-[#0d1117] p-0.5 mt-0.5">
                             <img src={o.imageUrl} alt={o.label} className="w-full h-full object-contain" />
                           </div>
                         ) : (
                           <span
-                            className="w-6 h-6 rounded border border-white/40 shadow shrink-0"
+                            className="w-6 h-6 rounded border border-white/40 shadow shrink-0 mt-0.5"
                             style={{ backgroundColor: o.color || '#38bdf8' }}
                           />
                         )}
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-white truncate">{o.label}</span>
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="text-xs font-bold text-white break-words leading-snug">
+                            {o.label}
+                          </div>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-[9px] text-slate-400 font-mono bg-slate-900/80 border border-slate-800 px-1.5 py-0.2 rounded">
+                              {o.scale || 'Planetary'}
+                            </span>
                             {o.isCustom && (
                               <span className="text-[9px] bg-cyan-950 text-cyan-300 border border-cyan-800 px-1 py-0.2 rounded font-mono uppercase">
                                 Custom
                               </span>
                             )}
-                          </div>
-                          <div className="flex items-center gap-2 mt-0.5">
                             {o.category && (
                               <span className="text-[9px] text-amber-300 font-mono">[{o.category}]</span>
                             )}
@@ -625,9 +757,6 @@ export default function MapAssetManagerModal({
                           </div>
                         </div>
                       </div>
-                      <span className="text-[10px] text-slate-500 font-mono shrink-0 ml-2">
-                        {o.scale || 'Planetary'}
-                      </span>
                     </div>
                   ))
                 )

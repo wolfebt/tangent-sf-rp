@@ -537,12 +537,13 @@ export function discoverSmartLoreSuggestions({ catalogAssets = [], confirmedConn
 export function filterVisibleGraph({
   catalogAssets = [],
   confirmedConnections = [],
-  scopeMode = 'connected', // 'connected' | 'focus'
+  scopeMode = 'connected', // 'selected' | 'connected' | 'focus'
   focusNodeId = null,
   hopDepth = 2,
   selectedCategory = 'All',
   searchQuery = '',
-  pinnedNodeIds = []
+  pinnedNodeIds = [],
+  selectedNodeIds = []
 }) {
   const byId = new Map(catalogAssets.map((a) => [a.id, a]));
 
@@ -562,7 +563,11 @@ export function filterVisibleGraph({
 
   const candidateNodeIds = new Set();
 
-  if (scopeMode === 'focus' && focusNodeId && byId.has(focusNodeId)) {
+  if (scopeMode === 'selected') {
+    for (const selId of selectedNodeIds || []) {
+      if (byId.has(selId)) candidateNodeIds.add(selId);
+    }
+  } else if (scopeMode === 'focus' && focusNodeId && byId.has(focusNodeId)) {
     // Ego-network BFS up to hopDepth around focusNodeId
     candidateNodeIds.add(focusNodeId);
     const queue = [{ id: focusNodeId, depth: 0 }];
@@ -586,9 +591,11 @@ export function filterVisibleGraph({
     }
   }
 
-  // Always include any node the user explicitly pinned onto the board to wire up
-  for (const pinId of pinnedNodeIds || []) {
-    if (byId.has(pinId)) candidateNodeIds.add(pinId);
+  // Include pinned board nodes in connected/focus modes (never in strict multiselect mode)
+  if (scopeMode !== 'selected') {
+    for (const pinId of pinnedNodeIds || []) {
+      if (byId.has(pinId)) candidateNodeIds.add(pinId);
+    }
   }
 
   // Filter by category / search while preserving 1-hop connected partners for context

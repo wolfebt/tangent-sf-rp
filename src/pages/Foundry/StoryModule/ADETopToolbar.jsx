@@ -148,6 +148,7 @@ export default function ADETopToolbar({
       {/* ── ZONE 3: QUICK ACTIONS & COCKPIT DOCK CONTROLS (Right) ── */}
       <ToolbarQuickActions
         activeView={activeView}
+        scenarioWorkspaceTab={scenarioWorkspaceTab}
         moduleHealth={moduleHealth}
         onToggleCompiler={onToggleCompiler}
         isCompilerOpen={isCompilerOpen}

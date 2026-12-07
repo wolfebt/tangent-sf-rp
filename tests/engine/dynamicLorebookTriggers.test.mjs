@@ -14,6 +14,7 @@ import {
   evaluateSelectiveBooleanLogic,
   normalizeTriggers 
 } from '../../src/services/lorebookScanner.ts';
+import { parseElementMarkdown } from '../../src/services/elementIngestionService.js';
 
 test('Dynamic Lorebook: Selective Boolean Logic Evaluation', () => {
   // 1. AND_ANY: requires at least one primary AND at least one secondary
@@ -163,4 +164,36 @@ test('Dynamic Lorebook: scanDynamicLorebook with selective boolean triggers and 
   assert.equal(result2.injectedEntries.some(e => e.id === 'elem_black_site_alpha'), true);
   assert.ok(result2.passesExecuted >= 2);
   assert.ok(result2.passesExecuted <= 3); // Strictly capped
+});
+
+test('Dynamic Lorebook: Python (?i) inline regex flags and alias enums normalize in runtime and Markdown', () => {
+  const rx = compileTriggerRegex('(?i)\\b(sm[-_ ]?a01)\\b');
+  assert.ok(rx instanceof RegExp);
+  assert.equal(rx.test('Running mission SM-A01 now'), true);
+  assert.equal(rx.test('unrelated'), false);
+
+  const md = `---
+id: "elem_adv_sm_a01_trench_run"
+name: "SM-A01: The Trench Run"
+type: "Adventure"
+---
+# **Adventure Development Fields**
+
+### **Lorebook & Triggers**
+* **Primary Trigger Keys:** Trench Run, SM-A01
+* **Trigger Regex Pattern:** (?i)\\b(sm[-_ ]?a01)\\b
+* **Selective Trigger Logic:** ANY_PRIMARY_OR_REGEX
+* **Speaker Context Filter:** ANY
+`;
+  const parsed = parseElementMarkdown(md, 'elem_adv_sm_a01_trench_run.md');
+  assert.equal(parsed.fields.triggerRegex, '/\\b(sm[-_ ]?a01)\\b/i');
+  assert.equal(parsed.fields.triggerLogic, 'OR');
+  assert.equal(parsed.fields.speakerFilter, 'any');
+
+  const scanRes = scanDynamicLorebook({
+    input: 'Proceeding with sm-a01 trench run.',
+    catalog: [parsed]
+  });
+  assert.equal(scanRes.injectedEntries.length, 1);
+  assert.equal(scanRes.injectedEntries[0].id, 'elem_adv_sm_a01_trench_run');
 });

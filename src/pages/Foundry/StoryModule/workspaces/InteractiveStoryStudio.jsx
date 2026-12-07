@@ -1,85 +1,60 @@
 /**
  * @file InteractiveStoryStudio.jsx
- * @description Master Interactive Play Studio for ADE (Adventure Development Environment).
- * COMPLETELY DRIVEN BY DATABASE CONTENT — ZERO MOCK PRESETS OR HARDCODED CHARACTERS:
- *   1. Operatives pulled directly from Folio Database Roster, Story Foundry Elements, and Omnicortex DB.
- *   2. Solo by default with dynamic Squad expansion.
- *   3. Real-time Folio & VTT dynamic modifiers ledger and vitals synchronization.
- *   4. Flexible presentation modes: Fullscreen Interactive, Fullscreen VTT Stage, and Side-by-Side Split View.
- *   5. Dual-mode decision matrix: Pre-authored Visual Story Graph branches + AIME dynamic overseer.
- *   6. Canonical Tangent SFF RPG 2d10 dice check evaluation with criticals, fumbles, and margin of success tiers.
- *   7. Sensory soundscapes (ambient drone, hit audio) and Web Speech API TTS Sensory Read-Aloud.
- *   8. GM Director Mode vs. Solo Operative Mode with direct VTT chat broadcasting.
- *   9. Session management (auto-save, checkpoint fork, session drawer, markdown export).
+ * @description Clean Text-Based Interactive Story Engine for ADE (Adventure Development Environment).
+ * Driven by database content (Folio Roster, Story Foundry Elements, Omnicortex DB):
+ *   1. Focused single-column narrative flow with Story and Book reading modes (no map/VTT clutter).
+ *   2. Collapsible on-demand Operator Vitals & Active Modifiers drawer.
+ *   3. Dual-mode decision matrix: Pre-authored Story Graph branches + AIME dynamic overseer.
+ *   4. Canonical Tangent SF RP 2d10 dice check evaluation & neuro-symbolic mandate arbitration.
+ *   5. Epistemic interrogation console, Dynamic Lorebook dossier linking, TTS, and session management.
  */
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import Split from 'react-split';
-import { useCampaign, useStory } from '../../../../context/CampaignContext';
+import { useCampaign } from '../../../../context/CampaignContext';
 import { useAuth } from '../../../../context/AuthContext';
 import { useFolio } from '../../../../context/FolioContext';
 import { useDBM } from '../../../../context/DBMContext';
 import { showConfirm } from '../../../../context/ConfirmContext';
 import { AudioService } from '../../../../services/audioService';
 import ChatParser from '../../../../components/UI/ChatParser';
-import { 
-  streamContent, 
-  generateContent, 
-  LOD_TIERS, 
-  resolveIntelligenceTier, 
-  calculateVramTelemetry 
+import {
+  streamContent,
+  generateContent,
+  calculateVramTelemetry
 } from '../../../../services/aimeService.js';
-import { VttEventBus } from '../../../../utils/vttEventBus';
-import { 
-  adjudicateActionCheck, 
-  formatMandateForPrompt 
-} from '../../../../services/ade/adeEngineBridge.ts';
+import { adjudicateActionCheck } from '../../../../services/ade/adeEngineBridge.ts';
 import { useAdeStore, evaluateConditionExpression } from '../../store/adeStore.ts';
-import { 
-  Sparkles, 
-  Play, 
-  RotateCcw, 
-  BookOpen, 
+import {
+  Sparkles,
+  Play,
+  RotateCcw,
+  BookOpen,
   Bookmark,
-  Send, 
-  Dices, 
-  User, 
-  Users, 
-  MapPin, 
-  Shield, 
-  FileText, 
-  ChevronRight, 
-  ArrowRight, 
+  Send,
+  User,
+  Users,
+  FileText,
+  ChevronRight,
+  ArrowRight,
   Loader2,
   Compass,
-  Zap,
-  Globe,
   Volume2,
   VolumeX,
-  Columns,
-  Maximize2,
   Radio,
-  FolderOpen,
   Plus,
   GitBranch,
-  ShieldAlert,
-  Swords,
   Database,
   Cpu,
   Brain,
   MessageSquare,
-  HelpCircle,
-  CheckCircle2,
-  AlertTriangle,
-  XCircle,
   ChevronDown,
   Download,
   Trash2,
   History,
-  Copy
+  Copy,
+  SlidersHorizontal
 } from 'lucide-react';
 
-import TacticalStageViewport from '../panels/TacticalStageViewport';
 import ActiveModifiersPillBar from '../panels/ActiveModifiersPillBar';
 import FireteamVitalsBar from '../panels/FireteamVitalsBar';
 import {
@@ -97,27 +72,32 @@ import EditElementModal from '../../ElementForge/EditElementModal';
 import { persistAdeElement } from '../../../../utils/adeElementPersistence';
 import { scanDynamicLorebook } from '../../../../services/lorebookScanner.ts';
 import { getTypePillStyle } from '../../ElementForge/elementSchemas';
+import { stripGmSecretHtmlBlocks } from '../../../../utils/gmSecretSanitizer';
 
-export const InteractiveStoryStudio = ({ 
-  activeNode: propActiveNode, 
+const formatOpeningProse = (scenario, operatorSafe) => {
+  const raw = scenario?.fields?.readAloud || scenario?.content || '';
+  if (!raw) return '';
+  const sanitized = operatorSafe ? stripGmSecretHtmlBlocks(raw) : raw;
+  return sanitized
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(?:p|div|li|h[1-6]|blockquote)>/gi, '\n\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+};
+
+export const InteractiveStoryStudio = ({
+  activeNode: propActiveNode,
   onSelectScenario,
-  linkedMap: propLinkedMap,
-  allAvailableMaps: propAllAvailableMaps,
-  modePulldown = null,
-  stageHandoff = null
+  modePulldown = null
 }) => {
-  // Campaign & Story Context
   const campaign = useCampaign() || {};
-  const { 
-    universeState, 
-    elementsCatalog = [], 
-    updateStory, 
+  const {
+    universeState,
+    elementsCatalog = [],
+    updateStory,
     setActiveScenarioId,
-    activeMapId,
-    setActiveMapId,
-    mapsCatalog = [],
-    addMap,
-    handleCreateNewMapForElement,
     getActiveGemsText,
     updateSavedElement,
     deleteSavedElement,
@@ -125,12 +105,11 @@ export const InteractiveStoryStudio = ({
   } = campaign;
   const { isAdmin = false } = useAuth() || {};
 
-  // Folio Context
   const folio = useFolio() || {};
-  const { 
-    roster = [], 
-    characterData, 
-    applyVTTStatusConditions, 
+  const {
+    roster = [],
+    characterData,
+    applyVTTStatusConditions,
     recordTrackedModification,
     updateCharacterHealth,
     updateCharacterVitality,
@@ -138,7 +117,6 @@ export const InteractiveStoryStudio = ({
     saveCurrentToRoster
   } = folio;
 
-  // DBM Database Context
   const dbm = useDBM() || {};
   const dbData = dbm.dbData || {};
   const saveEntry = dbm.saveEntry;
@@ -182,11 +160,10 @@ export const InteractiveStoryStudio = ({
     return allFoundryScenarios.find(s => s.id === selectedScenarioId) || propActiveNode || allFoundryScenarios[0] || null;
   }, [allFoundryScenarios, selectedScenarioId, propActiveNode]);
 
-  // ── PRE-AUTHORED STORY GRAPH BRANCHES (DIRECTLY FROM SCENARIO DATABASE) ──
+  // ── PRE-AUTHORED STORY GRAPH BRANCHES ──
   const preAuthoredBranches = useMemo(() => {
     if (!activeScenario) return [];
     const branches = [];
-    // 1. Direct children in scenario hierarchy
     if (Array.isArray(activeScenario.children) && activeScenario.children.length > 0) {
       for (const child of activeScenario.children) {
         branches.push({
@@ -198,7 +175,6 @@ export const InteractiveStoryStudio = ({
         });
       }
     }
-    // 2. Outgoing branch connections in Visual Story Graph
     const graphConnections = [
       ...(Array.isArray(activeScenario.branchConnections) ? activeScenario.branchConnections : []),
       ...(Array.isArray(activeScenario.fields?.connections) ? activeScenario.fields.connections : []),
@@ -211,7 +187,7 @@ export const InteractiveStoryStudio = ({
       const conditionMet = !condition || evaluateConditionExpression(condition, storyFlags);
       if (!conditionMet && effectiveDirectorMode !== 'director') continue;
       const target = allFoundryScenarios.find(s => s.id === targetId);
-      if (target && ( !isOperatorSafe || (!target.isHidden && !target.isGmOnly) ) && !branches.some(b => b.targetScenarioId === target.id)) {
+      if (target && (!isOperatorSafe || (!target.isHidden && !target.isGmOnly)) && !branches.some(b => b.targetScenarioId === target.id)) {
         const edgeLabel = conn.label || conn.text;
         branches.push({
           id: `conn_${target.id}`,
@@ -227,9 +203,9 @@ export const InteractiveStoryStudio = ({
       }
     }
     return branches;
-  }, [activeScenario, allFoundryScenarios, storyFlags, directorMode]);
+  }, [activeScenario, allFoundryScenarios, storyFlags, effectiveDirectorMode, isOperatorSafe]);
 
-  // ── DATABASE OPERATIVES AGGREGATION (ZERO MOCK / ZERO HARDCODED) ──
+  // ── DATABASE OPERATIVES & MODIFIERS AGGREGATION ──
   const allDatabasePersonas = useMemo(() => {
     return loadDatabasePersonas({
       roster,
@@ -241,7 +217,6 @@ export const InteractiveStoryStudio = ({
     });
   }, [roster, characterData, elementsCatalog, activeScenario, dbData.archetypes, isOperatorSafe]);
 
-  // ── DATABASE MODIFIERS AGGREGATION (ZERO HARDCODED PRESETS) ──
   const availableDatabaseModifiers = useMemo(() => {
     return loadDatabaseModifiers({
       dbModifiers: dbData.modifiers || [],
@@ -250,13 +225,11 @@ export const InteractiveStoryStudio = ({
     });
   }, [dbData.modifiers, universeState?.galleryModifiers, characterData]);
 
-  // ── PRESENTATION MODES: FULLSCREEN PLAY, SPLIT VIEW, FULLSCREEN STAGE, BOOK MODE ──
-  const [layoutMode, setLayoutMode] = useState('split');
-  const [splitRatio, setSplitRatio] = useState('50_50');
+  // ── TEXT PRESENTATION MODE: STORY vs BOOK ──
+  const [readingMode, setReadingMode] = useState('story'); // 'story' | 'book'
   const [selectedLoreEntry, setSelectedLoreEntry] = useState(null);
   const [editingElement, setEditingElement] = useState(null);
 
-  // ── IN-SITU LOREBOOK & ELEMENT FORGE LINKING ──
   const handleOpenLorebookDossier = useCallback((entry) => {
     if (!entry) return;
     if (entry.rawElement || (entry.fields && entry.id)) {
@@ -310,26 +283,21 @@ export const InteractiveStoryStudio = ({
     }
   }, [elementsCatalog]);
 
-  const splitSizes = useMemo(() => {
-    if (splitRatio === 'story_bias') return [65, 35];
-    if (splitRatio === 'stage_bias') return [35, 65];
-    return [50, 50];
-  }, [splitRatio]);
+  const handleChatWikiLinkClick = useCallback((resolved) => {
+    if ((resolved.targetType === 'catalog' || resolved.targetType === 'codex') && resolved.rawEntity) {
+      handleOpenLorebookDossier({
+        ...resolved.rawEntity,
+        title: resolved.title,
+        name: resolved.title,
+        type: resolved.rawEntity.type || (resolved.targetType === 'codex' ? 'Codex' : 'Element'),
+        rawElement: resolved.rawEntity,
+        triggerMatched: `[[${resolved.title}]] Wiki Link`
+      });
+    }
+  }, [handleOpenLorebookDossier]);
 
-  // ── DIRECTOR MODE VS SOLO OPERATIVE MODE ──
-  // (state declared before preAuthoredBranches memo above)
-
-  // ── PARTY CONFIGURATION: SOLO (DEFAULT) VS GROUP ──
+  // ── PARTY & OPERATIVE STATE ──
   const [partyMode, setPartyMode] = useState('solo');
-  const [selectedPersonaSourceFilter, setSelectedPersonaSourceFilter] = useState('all'); // 'all' | 'folio' | 'foundry' | 'omnicortex'
-
-  // Filtered personas list by database source
-  const filteredPersonas = useMemo(() => {
-    if (selectedPersonaSourceFilter === 'all') return allDatabasePersonas;
-    return allDatabasePersonas.filter(p => p.sourceType === selectedPersonaSourceFilter);
-  }, [allDatabasePersonas, selectedPersonaSourceFilter]);
-
-  // Selected Solo Operative ID
   const [selectedOperativeId, setSelectedOperativeId] = useState(() => {
     return characterData?.['character-doc-id'] || characterData?.id || allDatabasePersonas[0]?.id || '';
   });
@@ -340,13 +308,11 @@ export const InteractiveStoryStudio = ({
     }
   }, [allDatabasePersonas, selectedOperativeId]);
 
-  // Active Operatives in Fireteam
   const [operatives, setOperatives] = useState(() => {
     const match = allDatabasePersonas.find(p => p.id === selectedOperativeId);
     return match ? [match] : (allDatabasePersonas.slice(0, 1) || []);
   });
 
-  // Re-sync operative when selection changes
   useEffect(() => {
     const match = allDatabasePersonas.find(p => p.id === selectedOperativeId);
     if (match) {
@@ -363,7 +329,6 @@ export const InteractiveStoryStudio = ({
           return [match];
         });
       } else {
-        // In group mode, ensure selected is in operatives array
         setOperatives(prev => {
           if (prev.some(p => p.id === match.id)) return prev;
           return [match, ...prev];
@@ -384,13 +349,12 @@ export const InteractiveStoryStudio = ({
     return operatives.find(o => o.id === activeOperativeId) || operatives[0] || null;
   }, [operatives, activeOperativeId]);
 
-  // ── DYNAMIC MODIFIERS LEDGER ──
+  // ── DYNAMIC MODIFIERS LEDGER & VITALS SYNC ──
   const [activeModifiers, setActiveModifiers] = useState([]);
 
   const handleAddModifier = useCallback((modifier) => {
     setActiveModifiers(prev => {
       const next = [...prev, modifier];
-      // Sync to Folio if active operative is from Folio
       if (typeof recordTrackedModification === 'function' && activeOperative?.sourceType === 'folio') {
         recordTrackedModification({
           field: 'active_modifiers',
@@ -407,14 +371,12 @@ export const InteractiveStoryStudio = ({
     setActiveModifiers(prev => prev.filter(m => (m.instanceId || m.id) !== instanceId));
   }, []);
 
-  // Update operative vitals with Folio & VTT sync
   const handleUpdateOperativeVitals = useCallback((opId, nextVitals) => {
     setOperatives(prev => prev.map(op => {
       if (op.id !== opId) return op;
       return { ...op, vitals: nextVitals };
     }));
 
-    // If folio hero, sync health/vitality/structure back safely
     if (activeOperative?.sourceType === 'folio' && opId === activeOperative?.id) {
       if (
         typeof updateCharacterHealth === 'function' &&
@@ -440,12 +402,6 @@ export const InteractiveStoryStudio = ({
         updateCharacterStructure(opId, nextVitals.structure);
       }
     }
-
-    // Emit damage/heal event to VTT Stage
-    VttEventBus.emit('vtt-token-vitals-updated', {
-      tokenId: opId,
-      vitals: nextVitals
-    });
   }, [activeOperative, updateCharacterHealth, updateCharacterVitality, updateCharacterStructure]);
 
   // ── SESSION MANAGEMENT & PERSISTENCE ──
@@ -471,6 +427,37 @@ export const InteractiveStoryStudio = ({
     persistAllSessions(next);
     setSavedSessions(activeStoryScopeId ? next.filter(s => !s.storyId || s.storyId === activeStoryScopeId) : next);
   }, [activeStoryScopeId]);
+
+  const [beats, setBeats] = useState([]);
+  const [customActionInput, setCustomActionInput] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [activeStreamingText, setActiveStreamingText] = useState('');
+  const [skillCheckRoll, setSkillCheckRoll] = useState(null);
+  const [toastMessage, setToastMessage] = useState(null);
+  const endOfBeatsRef = useRef(null);
+
+  const [selectedLodTier, setSelectedLodTier] = useState('auto');
+
+  // ── EPISTEMIC INTERROGATION & DEDUCTION CONSOLE ──
+  const [isEpistemicConsoleOpen, setIsEpistemicConsoleOpen] = useState(false);
+  const [epistemicTargetType, setEpistemicTargetType] = useState('npc');
+  const [epistemicTargetName, setEpistemicTargetName] = useState('');
+  const [epistemicQuery, setEpistemicQuery] = useState('');
+  const [isEpistemicSubmitting, setIsEpistemicSubmitting] = useState(false);
+  const [epistemicFeed, setEpistemicFeed] = useState([]);
+
+  // ── AUDIO & TTS ──
+  const [isAmbientDroneActive, setIsAmbientDroneActive] = useState(false);
+  const [isSpeakingBeatId, setIsSpeakingBeatId] = useState(null);
+
+  useEffect(() => {
+    endOfBeatsRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [beats, activeStreamingText, isGenerating]);
+
+  const showToast = (msg) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3200);
+  };
 
   const handleCreateNewSession = () => {
     const fresh = createInteractiveSession({
@@ -564,40 +551,6 @@ export const InteractiveStoryStudio = ({
     showToast('✓ Deleted saved session');
   };
 
-  // ── STORY BEATS TIMELINE FEED ──
-  const [beats, setBeats] = useState([]);
-  const [customActionInput, setCustomActionInput] = useState('');
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [activeStreamingText, setActiveStreamingText] = useState('');
-  const [generatingActionText, setGeneratingActionText] = useState('');
-  const [skillCheckRoll, setSkillCheckRoll] = useState(null);
-  const [toastMessage, setToastMessage] = useState(null);
-  const endOfBeatsRef = useRef(null);
-
-  // ── PHASE 3: HARDWARE MITIGATION & LOD INTELLIGENCE TIERING ──
-  const [selectedLodTier, setSelectedLodTier] = useState('auto');
-
-  // ── PHASE 4: EPISTEMIC INTERROGATION & DEDUCTION CONSOLE ──
-  const [isEpistemicConsoleOpen, setIsEpistemicConsoleOpen] = useState(false);
-  const [epistemicTargetType, setEpistemicTargetType] = useState('npc');
-  const [epistemicTargetName, setEpistemicTargetName] = useState('');
-  const [epistemicQuery, setEpistemicQuery] = useState('');
-  const [isEpistemicSubmitting, setIsEpistemicSubmitting] = useState(false);
-  const [epistemicFeed, setEpistemicFeed] = useState([]);
-
-  // Audio Atmosphere & Speech Synthesis (TTS)
-  const [isAmbientDroneActive, setIsAmbientDroneActive] = useState(false);
-  const [isSpeakingBeatId, setIsSpeakingBeatId] = useState(null);
-
-  useEffect(() => {
-    endOfBeatsRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [beats, activeStreamingText, isGenerating]);
-
-  const showToast = (msg) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3200);
-  };
-
   const handleToggleAmbientAudio = () => {
     if (isAmbientDroneActive) {
       AudioService.stopAmbientDrone();
@@ -681,24 +634,15 @@ export const InteractiveStoryStudio = ({
 
     AudioService.playTerminalBeep(980, 0.08);
     setIsGenerating(true);
-    setGeneratingActionText(chosenAction);
     setActiveStreamingText('');
 
-    // Pre-authored graph branch transition
     if (targetScenarioId && targetScenarioId !== activeScenario?.id) {
       setSelectedScenarioId(targetScenarioId);
       if (typeof onSelectScenario === 'function') onSelectScenario(targetScenarioId);
       if (typeof setActiveScenarioId === 'function') setActiveScenarioId(targetScenarioId);
-      
-      const targetScenarioNode = allFoundryScenarios.find(s => s.id === targetScenarioId);
-      if (targetScenarioNode?.mapId && typeof setActiveMapId === 'function') {
-        setActiveMapId(targetScenarioNode.mapId);
-      }
     }
 
-    // 1. NEURO-SYMBOLIC ISOLATION: Deterministic Game Engine Master
-    // Adjudicate check and establish immutable structural mandate BEFORE AI generation
-    const storyFlags = useAdeStore.getState().storyFlags || {};
+    const flagsSnapshot = useAdeStore.getState().storyFlags || {};
     const mandate = adjudicateActionCheck({
       actionText: chosenAction,
       operative: activeOperative,
@@ -707,13 +651,12 @@ export const InteractiveStoryStudio = ({
       skillName: skillCheckRoll ? skillCheckRoll.skillName : '',
       subAttrKey: skillCheckRoll ? skillCheckRoll.subAttrKey : '',
       activeModifiers,
-      storyFlags,
+      storyFlags: flagsSnapshot,
       diceOverride: skillCheckRoll && Number.isFinite(skillCheckRoll.d1) && Number.isFinite(skillCheckRoll.d2)
         ? [skillCheckRoll.d1, skillCheckRoll.d2]
         : null
     });
 
-    // Audio cue based on immutable systemic intent
     if (mandate.systemIntent === 'CRITICAL_TRIUMPH' || mandate.systemIntent === 'EXECUTE_SUCCESS') {
       AudioService.playCriticalChime(mandate.systemIntent === 'CRITICAL_TRIUMPH');
     } else if (mandate.systemIntent === 'CRITICAL_FUMBLE' || mandate.systemIntent === 'REFUSE_ACTION') {
@@ -722,7 +665,6 @@ export const InteractiveStoryStudio = ({
       AudioService.playCombatHit(false);
     }
 
-    // Apply mechanical outcomes immediately to operative vitals and VTT
     if (activeOperative && (mandate.mechanicalOutcomes?.shieldsDelta || mandate.mechanicalOutcomes?.hpDelta)) {
       const currentVitals = activeOperative.vitals || { shields: 10, maxShields: 10, health: 10, maxHealth: 10, strain: 0 };
       const nextShields = Math.max(0, Math.min(currentVitals.maxShields || 10, (currentVitals.shields || 0) + (mandate.mechanicalOutcomes.shieldsDelta || 0)));
@@ -758,7 +700,6 @@ export const InteractiveStoryStudio = ({
       });
     }
 
-    // Mark previous beat with chosen decision & mandate summary
     let updatedBeats = [...beats];
     if (beats.length > 0) {
       const lastIndex = beats.length - 1;
@@ -781,9 +722,9 @@ export const InteractiveStoryStudio = ({
       : 'Perspective: Open Narrative Script / Omniscient Director Directive.';
 
     const scenarioContext = `
-Foundry Scenario: "${activeScenario?.title || 'Tactical Encounter'}"
+Foundry Scenario: "${activeScenario?.title || 'Interactive Encounter'}"
 Location Type: ${activeScenario?.type || 'Encounter Area'}
-Read-Aloud Briefing: ${activeScenario?.fields?.readAloud || activeScenario?.content || 'Immediate tactical engagement'}
+Read-Aloud Briefing: ${activeScenario?.fields?.readAloud || activeScenario?.content || 'Immediate narrative scene'}
 Tactical Clues & Obstacles: ${(activeScenario?.fields?.bulletPoints || []).join('; ')}
 Threats: ${(activeScenario?.fields?.threats || []).map(t => `${t.name} (${t.tier})`).join(', ')}
 Guidance: ${typeof getActiveGemsText === 'function' ? getActiveGemsText() : 'Sci-Fi Action'}
@@ -791,7 +732,6 @@ Guidance: ${typeof getActiveGemsText === 'function' ? getActiveGemsText() : 'Sci
 
     const recentBeatsText = updatedBeats.slice(-3).map(b => `[Beat #${b.beatIndex} - ${b.protagonistName}]: ${b.text}`).join('\n\n');
 
-    // 1.5 DYNAMIC LOREBOOK SCANNER: Match scene context, action & narrative against Elements & Custom Codices
     let injectedLoreEntries = [];
     let lorebookPromptContext = '';
     try {
@@ -814,7 +754,7 @@ Guidance: ${typeof getActiveGemsText === 'function' ? getActiveGemsText() : 'Sci
       console.warn('Lorebook scanning error:', loreErr);
     }
 
-    const prompt = `Run this interactive Tangent SF RP tactical encounter beat:
+    const prompt = `Run this interactive Tangent SF RP narrative story beat:
 ${scenarioContext}
 ${protagonistContext}
 ${lorebookPromptContext}
@@ -823,7 +763,7 @@ ${recentBeatsText || 'Scene commencement.'}
 
 INSTRUCTIONS:
 1. Write exactly ONE OR TWO atmospheric paragraphs (120-180 words) depicting direct sensory consequences. Honor Tangent SF RP rules (Tech Levels 0-5, Shield MP, physical armor soak, called shots, and trauma thresholds).
-2. Conclude with a Decision Gate containing exactly 3 distinct tactical branching options for the next action.
+2. Conclude with a Decision Gate containing exactly 3 distinct branching options for the next action.
 FORMAT YOUR OUTPUT AS VALID JSON:
 {
   "narrative": "Paragraph text here...",
@@ -864,15 +804,15 @@ FORMAT YOUR OUTPUT AS VALID JSON:
       try {
         const cleaned = accumulated.replace(/```json/g, '').replace(/```/g, '').trim();
         parsed = JSON.parse(cleaned);
-      } catch (parseErr) {
+      } catch {
         parsed = {
           narrative: accumulated.trim(),
           gate: {
-            prompt: "What is your next tactical move?",
+            prompt: 'What is your next move?',
             options: [
-              { id: "1", text: "Press offensive from cover", skillCheck: "Ballistic CR 12" },
-              { id: "2", text: "Slice terminal to cycle blast doors", skillCheck: "Slicing CR 13" },
-              { id: "3", text: "Reposition and assess perimeter", skillCheck: "Agility / Athletics CR 11" }
+              { id: '1', text: 'Press offensive from cover', skillCheck: 'Ballistic CR 12' },
+              { id: '2', text: 'Slice terminal to cycle blast doors', skillCheck: 'Slicing CR 13' },
+              { id: '3', text: 'Reposition and assess perimeter', skillCheck: 'Agility / Athletics CR 11' }
             ]
           }
         };
@@ -886,7 +826,7 @@ FORMAT YOUR OUTPUT AS VALID JSON:
         protagonistName: activeOperative?.name || 'Operator',
         text: parsed.narrative || accumulated,
         gate: parsed.gate || null,
-        mandate: mandate,
+        mandate,
         injectedLore: injectedLoreEntries,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
@@ -898,7 +838,6 @@ FORMAT YOUR OUTPUT AS VALID JSON:
       setSkillCheckRoll(null);
       AudioService.playTerminalBeep(1200, 0.05);
 
-      // Auto-save to session storage
       syncSessionToStorage({
         id: currentSessionId,
         storyId: universeState?.id || 'default_story',
@@ -912,25 +851,15 @@ FORMAT YOUR OUTPUT AS VALID JSON:
         beats: finalBeats,
         updatedAt: new Date().toISOString()
       });
-
-      if (directorMode === 'director') {
-        VttEventBus.emit('chat-message', {
-          sender: `DIRECTOR • ${activeScenario?.title || 'Story'}`,
-          text: newBeat.text,
-          type: 'narration',
-          timestamp: newBeat.timestamp
-        });
-      }
     } catch (err) {
       console.error('Interactive beat error:', err);
       showToast('Error synthesizing story beat');
     } finally {
       setIsGenerating(false);
-      setGeneratingActionText('');
     }
   };
 
-  // ── PHASE 4: EPISTEMIC INTERROGATION & DEDUCTION HANDLER ──
+  // ── EPISTEMIC INTERROGATION & DEDUCTION HANDLER ──
   const handleExecuteEpistemicInterrogation = async () => {
     if (!epistemicQuery.trim() || isEpistemicSubmitting) return;
     if (isStoryReadOnly) {
@@ -962,7 +891,7 @@ Check Result: ${check.systemIntent} (${check.diceSummary?.formula || 'Adjudicate
 
 Instructions:
 Ground your response strictly in the scenario lore, active story flags, and facts from the database.
-If the check succeeded (${check.systemIntent === 'EXECUTE_SUCCESS' || check.systemIntent === 'CRITICAL_TRIUMPH'}), reveal genuine verifiable clues, tactical frequencies, motives, or logical deductions without halluncinating invalid stats.
+If the check succeeded (${check.systemIntent === 'EXECUTE_SUCCESS' || check.systemIntent === 'CRITICAL_TRIUMPH'}), reveal genuine verifiable clues, tactical frequencies, motives, or logical deductions without hallucinating invalid stats.
 If the check failed or was refused, have the target stonewall, deflect with disinformation, or emit a security rejection bark.
 Respond in 2-3 concise in-character sentences.`;
 
@@ -1066,20 +995,24 @@ Respond in 2-3 concise in-character sentences.`;
   };
 
   const activeBeat = beats.length > 0 ? beats[beats.length - 1] : null;
+  const openingProse = useMemo(
+    () => formatOpeningProse(activeScenario, isOperatorSafe),
+    [activeScenario, isOperatorSafe]
+  );
 
-  // Popover state for streamlined single-row toolbar menus
+  // Popover state for streamlined single-row header menus
   const [isOperativeMenuOpen, setIsOperativeMenuOpen] = useState(false);
-  const [isEngineMenuOpen, setIsEngineMenuOpen] = useState(false);
+  const [isOptionsMenuOpen, setIsOptionsMenuOpen] = useState(false);
   const operativeMenuRef = useRef(null);
-  const engineMenuRef = useRef(null);
+  const optionsMenuRef = useRef(null);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (operativeMenuRef.current && !operativeMenuRef.current.contains(e.target)) {
         setIsOperativeMenuOpen(false);
       }
-      if (engineMenuRef.current && !engineMenuRef.current.contains(e.target)) {
-        setIsEngineMenuOpen(false);
+      if (optionsMenuRef.current && !optionsMenuRef.current.contains(e.target)) {
+        setIsOptionsMenuOpen(false);
       }
     };
     window.addEventListener('pointerdown', handleClickOutside, true);
@@ -1088,108 +1021,50 @@ Respond in 2-3 concise in-character sentences.`;
 
   const vramTelemetry = calculateVramTelemetry(selectedLodTier);
 
+  const activeVitals = activeOperative?.vitals || {};
+  const poolLabel = activeOperative?.isSynthetic ? 'STR' : 'VIT';
+  const poolVal = activeOperative?.isSynthetic
+    ? (activeVitals.structure ?? 0)
+    : (activeVitals.vitality ?? activeVitals.health ?? 0);
+  const poolMax = activeOperative?.isSynthetic
+    ? (activeVitals.maxStructure ?? 60)
+    : (activeVitals.maxVitality ?? activeVitals.maxHealth ?? 30);
+
   return (
     <div className="flex-1 flex flex-col h-full w-full overflow-hidden bg-[#080c14] font-mono select-none">
-      {/* ── UNIFIED SINGLE-ROW GLASS-COCKPIT INTERACTIVE PLAY TOOLBAR ── */}
-      <div className="px-3 py-1.5 border-b border-slate-800 bg-slate-950/95 flex items-center justify-between gap-2 shrink-0 flex-wrap text-xs z-30 relative">
-        {/* Left Cluster: Mode Pulldown + Layout Switcher + Operative Pulldown + Epistemic + Engine/Session Pulldown */}
-        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap min-w-0">
-          {/* 1. Weaver Mode Pulldown (when embedded in WeaverWorkspace) */}
+      {/* ── STREAMLINED SINGLE-ROW STORY ENGINE HEADER ── */}
+      <div className="px-4 py-2 border-b border-slate-800/90 bg-slate-950/90 flex items-center justify-between gap-2 shrink-0 flex-wrap text-xs z-30 relative">
+        {/* Left Cluster: Mode Pulldown + Scenario Select + Operator & Party */}
+        <div className="flex items-center gap-2 flex-wrap min-w-0">
           {modePulldown}
 
-          {/* 2. Presentation Mode Switcher: Book / Play / Split / Stage */}
-          <div className="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-0.5 text-xs">
-            <button
-              type="button"
-              onClick={() => setLayoutMode('book_mode')}
-              className={`px-2 py-0.5 rounded-lg font-bold flex items-center gap-1 transition-all cursor-pointer ${
-                layoutMode === 'book_mode'
-                  ? 'bg-amber-950 text-amber-300 border border-amber-500/60 shadow-xs'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-              title="Interactive Book Mode (Granular narrative with Lorebook margin dossiers)"
+          {allFoundryScenarios.length > 0 && (
+            <select
+              aria-label="Active Scenario"
+              value={activeScenario?.id || ''}
+              onChange={(e) => {
+                const val = e.target.value;
+                setSelectedScenarioId(val);
+                if (typeof onSelectScenario === 'function') onSelectScenario(val);
+                if (typeof setActiveScenarioId === 'function') setActiveScenarioId(val);
+              }}
+              className="max-w-[200px] sm:max-w-[240px] bg-slate-900 border border-slate-700/80 hover:border-cyan-500/50 text-cyan-200 font-bold text-xs rounded-xl px-2.5 py-1 outline-none cursor-pointer truncate"
             >
-              <BookOpen size={11} />
-              <span className="hidden sm:inline">Book</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setLayoutMode('fullscreen_play')}
-              className={`px-2 py-0.5 rounded-lg font-bold flex items-center gap-1 transition-all cursor-pointer ${
-                layoutMode === 'fullscreen_play'
-                  ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/60 shadow-xs'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-              title="Fullscreen Interactive Play"
-            >
-              <Maximize2 size={11} />
-              <span className="hidden sm:inline">Play</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setLayoutMode('split')}
-              className={`px-2 py-0.5 rounded-lg font-bold flex items-center gap-1 transition-all cursor-pointer ${
-                layoutMode === 'split'
-                  ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/60 shadow-xs'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-              title="Side-by-Side Dual-Pane Split View"
-            >
-              <Columns size={11} />
-              <span className="hidden sm:inline">Split</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setLayoutMode('fullscreen_stage')}
-              className={`px-2 py-0.5 rounded-lg font-bold flex items-center gap-1 transition-all cursor-pointer ${
-                layoutMode === 'fullscreen_stage'
-                  ? 'bg-purple-950 text-purple-300 border border-purple-500/60 shadow-xs'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-              title="Fullscreen Tactical Stage (VTT)"
-            >
-              <Swords size={11} />
-              <span className="hidden sm:inline">Stage</span>
-            </button>
+              {allFoundryScenarios.map(s => (
+                <option key={s.id} value={s.id} className="bg-slate-950 text-slate-100">
+                  {s.title || 'Untitled Scenario'}
+                </option>
+              ))}
+            </select>
+          )}
 
-            {/* Inline Split Ratio Presets when Split View is active */}
-            {layoutMode === 'split' && (
-              <div className="hidden xl:flex items-center gap-0.5 bg-slate-950 px-1 py-0.5 ml-1 rounded-lg border border-emerald-500/30 text-[9px] font-bold">
-                <button
-                  type="button"
-                  onClick={() => setSplitRatio('story_bias')}
-                  className={`px-1 py-0.2 rounded cursor-pointer ${splitRatio === 'story_bias' ? 'bg-emerald-500/30 text-emerald-300 font-extrabold' : 'text-slate-400 hover:text-white'}`}
-                  title="75% Story / 25% Stage"
-                >
-                  75/25
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSplitRatio('50_50')}
-                  className={`px-1 py-0.2 rounded cursor-pointer ${splitRatio === '50_50' ? 'bg-emerald-500/30 text-emerald-300 font-extrabold' : 'text-slate-400 hover:text-white'}`}
-                  title="50% Story / 50% Stage"
-                >
-                  50/50
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSplitRatio('stage_bias')}
-                  className={`px-1 py-0.2 rounded cursor-pointer ${splitRatio === 'stage_bias' ? 'bg-emerald-500/30 text-emerald-300 font-extrabold' : 'text-slate-400 hover:text-white'}`}
-                  title="25% Story / 75% Stage"
-                >
-                  25/75
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* 3. Consolidated Operative, Party & Role Dropdown */}
+          {/* Operator, Party & Authority Popover */}
           <div className="relative" ref={operativeMenuRef}>
             <button
               type="button"
               onClick={() => {
                 AudioService.playTerminalBeep(1000, 0.02);
-                setIsEngineMenuOpen(false);
+                setIsOptionsMenuOpen(false);
                 setIsOperativeMenuOpen(prev => !prev);
               }}
               className="px-2.5 py-1 bg-slate-900 hover:bg-slate-850 text-slate-200 border border-slate-700/80 hover:border-cyan-500/50 rounded-xl text-xs font-mono font-bold tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
@@ -1216,7 +1091,6 @@ Respond in 2-3 concise in-character sentences.`;
 
             {isOperativeMenuOpen && (
               <div className="absolute left-0 mt-1.5 w-72 bg-[#0b101b] border border-cyan-500/40 rounded-2xl shadow-[0_16px_48px_rgba(0,0,0,0.95)] p-3 z-[130] text-xs font-mono space-y-3 animate-in fade-in slide-in-from-top-2 duration-150">
-                {/* Database Persona Select */}
                 <div className="space-y-1">
                   <label className="text-[10px] uppercase font-bold text-cyan-400 tracking-wider flex items-center gap-1.5">
                     <Database size={11} />
@@ -1235,7 +1109,6 @@ Respond in 2-3 concise in-character sentences.`;
                   </select>
                 </div>
 
-                {/* Party Mode: Solo vs Squad */}
                 <div className="space-y-1 pt-2 border-t border-slate-800/80">
                   <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
                     Party Formation
@@ -1273,7 +1146,6 @@ Respond in 2-3 concise in-character sentences.`;
                   </div>
                 </div>
 
-                {/* Session Role: Solo Play vs GM Director */}
                 <div className="space-y-1 pt-2 border-t border-slate-800/80">
                   <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
                     Session Authority Mode
@@ -1314,69 +1186,100 @@ Respond in 2-3 concise in-character sentences.`;
               </div>
             )}
           </div>
+        </div>
 
-          {/* 4. Epistemic Investigation Toggle */}
-          <button
-            type="button"
-            onClick={() => setIsEpistemicConsoleOpen(prev => !prev)}
-            className={`px-2.5 py-1 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${
-              isEpistemicConsoleOpen
-                ? 'bg-amber-500/20 text-amber-300 border-amber-500/60 shadow-[0_0_8px_rgba(245,158,11,0.25)]'
-                : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
-            }`}
-            title="Toggle Epistemic Interrogation & Deduction Console"
-          >
-            <Brain size={12} className={isEpistemicConsoleOpen ? 'text-amber-400 animate-pulse' : 'text-amber-400/80'} />
-            <span className="hidden md:inline">Epistemic</span>
-          </button>
-
-          {/* 5. Consolidated Scenario, LOD Engine & Session Actions Dropdown */}
-          <div className="relative" ref={engineMenuRef}>
+        {/* Right Cluster: Reading Mode (Story | Book) + Sessions + Options */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {/* 2-Button Text Reading Mode Switcher */}
+          <div className="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-0.5 text-xs">
             <button
               type="button"
+              onClick={() => setReadingMode('story')}
+              className={`px-2.5 py-0.5 rounded-lg font-bold flex items-center gap-1 transition-all cursor-pointer ${
+                readingMode === 'story'
+                  ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/60 shadow-xs'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+              title="Interactive Story Feed"
+            >
+              <Play size={11} />
+              <span>Story</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setReadingMode('book')}
+              className={`px-2.5 py-0.5 rounded-lg font-bold flex items-center gap-1 transition-all cursor-pointer ${
+                readingMode === 'book'
+                  ? 'bg-amber-950 text-amber-300 border border-amber-500/60 shadow-xs'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+              title="Interactive Book Mode (Typographical reader with Lorebook margin dossiers)"
+            >
+              <BookOpen size={11} />
+              <span>Book</span>
+            </button>
+          </div>
+
+          {/* Saved Interactive Sessions Drawer Trigger */}
+          <button
+            type="button"
+            onClick={() => {
+              setIsOperativeMenuOpen(false);
+              setIsOptionsMenuOpen(false);
+              setIsSessionsDrawerOpen(prev => !prev);
+            }}
+            className={`px-2.5 py-1 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${
+              isSessionsDrawerOpen
+                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/60'
+                : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
+            }`}
+            title="Manage Saved Interactive Play Sessions (Resume, Fork Checkpoint, Delete)"
+          >
+            <History size={12} className="text-emerald-400" />
+            <span>Sessions ({savedSessions.length})</span>
+          </button>
+
+          {/* Compact Secondary Options Popover */}
+          <div className="relative" ref={optionsMenuRef}>
+            <button
+              type="button"
+              aria-label="Story & Session Options"
+              title="Story & Session Options"
               onClick={() => {
                 AudioService.playTerminalBeep(1000, 0.02);
                 setIsOperativeMenuOpen(false);
-                setIsEngineMenuOpen(prev => !prev);
+                setIsOptionsMenuOpen(prev => !prev);
               }}
-              className="px-2.5 py-1 bg-slate-900 hover:bg-slate-850 text-slate-200 border border-slate-700/80 hover:border-cyan-500/50 rounded-xl text-xs font-mono font-bold tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
-              title="Scenario Target, Inference LOD Tiering & Session Actions"
+              className={`px-2.5 py-1 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${
+                isOptionsMenuOpen
+                  ? 'bg-cyan-950/80 text-cyan-200 border-cyan-500/60'
+                  : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
+              }`}
             >
-              <Cpu size={12} className="text-cyan-400 shrink-0" />
-              <span className="hidden sm:inline text-slate-200">Session &amp; LOD</span>
-              <span className="text-[9px] px-1.5 py-0.2 rounded bg-cyan-950/80 border border-cyan-800/60 text-cyan-300 font-mono">
-                {vramTelemetry.badge.split(' ')[0]}
-              </span>
-              <ChevronDown size={11} className={`text-slate-400 transition-transform duration-150 ${isEngineMenuOpen ? 'rotate-180 text-cyan-400' : ''}`} />
+              <SlidersHorizontal size={12} className="text-cyan-400" />
+              <span className="hidden sm:inline">Options</span>
             </button>
 
-            {isEngineMenuOpen && (
-              <div className="absolute left-0 mt-1.5 w-80 bg-[#0b101b] border border-cyan-500/40 rounded-2xl shadow-[0_16px_48px_rgba(0,0,0,0.95)] p-3 z-[130] text-xs font-mono space-y-3 animate-in fade-in slide-in-from-top-2 duration-150">
-                {/* Active Scenario Selector */}
-                <div className="space-y-1">
-                  <label className="text-[10px] uppercase font-bold text-amber-400 tracking-wider flex items-center gap-1.5">
-                    <BookOpen size={11} />
-                    <span>Active Scenario Node</span>
-                  </label>
-                  <select
-                    value={activeScenario?.id || ''}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setSelectedScenarioId(val);
-                      if (onSelectScenario) onSelectScenario(val);
-                      if (setActiveScenarioId) setActiveScenarioId(val);
-                    }}
-                    className="w-full bg-slate-950 border border-slate-700 hover:border-amber-500/50 text-cyan-300 font-bold text-xs rounded-lg px-2 py-1.5 outline-none cursor-pointer"
-                  >
-                    {allFoundryScenarios.map(s => (
-                      <option key={s.id} value={s.id} className="bg-slate-950 text-slate-100">
-                        {s.title || 'Untitled Scenario'} ({s.type || 'Scene'})
-                      </option>
-                    ))}
-                  </select>
-                </div>
+            {isOptionsMenuOpen && (
+              <div className="absolute right-0 mt-1.5 w-80 bg-[#0b101b] border border-cyan-500/40 rounded-2xl shadow-[0_16px_48px_rgba(0,0,0,0.95)] p-3 z-[130] text-xs font-mono space-y-3 animate-in fade-in slide-in-from-top-2 duration-150">
+                {/* Ambient Audio */}
+                <button
+                  type="button"
+                  onClick={handleToggleAmbientAudio}
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-200 cursor-pointer transition-colors"
+                >
+                  <span className="flex items-center gap-2 font-bold">
+                    {isAmbientDroneActive ? <Volume2 size={13} className="text-cyan-400" /> : <VolumeX size={13} className="text-slate-400" />}
+                    <span>Ambient Audio</span>
+                  </span>
+                  <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${
+                    isAmbientDroneActive ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40' : 'bg-slate-950 text-slate-400'
+                  }`}>
+                    {isAmbientDroneActive ? 'On' : 'Off'}
+                  </span>
+                </button>
 
-                {/* Hardware Mitigation & LOD Tiering */}
+                {/* Inference LOD Tiering */}
                 <div className="space-y-1.5 pt-2 border-t border-slate-800/80">
                   <label className="text-[10px] uppercase font-bold text-cyan-400 tracking-wider flex items-center gap-1.5">
                     <Cpu size={11} />
@@ -1407,7 +1310,7 @@ Respond in 2-3 concise in-character sentences.`;
                     type="button"
                     disabled={beats.length === 0 || isStoryReadOnly}
                     onClick={() => {
-                      setIsEngineMenuOpen(false);
+                      setIsOptionsMenuOpen(false);
                       handleCommitToStoryWeaver();
                     }}
                     className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-cyan-950/60 text-cyan-300 disabled:opacity-40 flex items-center gap-2 transition-colors cursor-pointer"
@@ -1419,7 +1322,7 @@ Respond in 2-3 concise in-character sentences.`;
                     type="button"
                     disabled={beats.length === 0}
                     onClick={() => {
-                      setIsEngineMenuOpen(false);
+                      setIsOptionsMenuOpen(false);
                       handleExportMarkdown();
                     }}
                     className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-800 text-slate-200 disabled:opacity-40 flex items-center gap-2 transition-colors cursor-pointer"
@@ -1430,7 +1333,7 @@ Respond in 2-3 concise in-character sentences.`;
                   <button
                     type="button"
                     onClick={() => {
-                      setIsEngineMenuOpen(false);
+                      setIsOptionsMenuOpen(false);
                       handleResetSession();
                     }}
                     className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-red-950/60 text-red-400 flex items-center gap-2 transition-colors cursor-pointer"
@@ -1442,820 +1345,67 @@ Respond in 2-3 concise in-character sentences.`;
               </div>
             )}
           </div>
-
-          {/* 6. Saved Interactive Sessions Drawer Trigger */}
-          <button
-            type="button"
-            onClick={() => {
-              setIsOperativeMenuOpen(false);
-              setIsEngineMenuOpen(false);
-              setIsSessionsDrawerOpen(prev => !prev);
-            }}
-            className={`px-2.5 py-1 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${
-              isSessionsDrawerOpen
-                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/60'
-                : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
-            }`}
-            title="Manage Saved Interactive Play Sessions (Resume, Fork Checkpoint, Delete)"
-          >
-            <History size={12} className="text-emerald-400" />
-            <span>Sessions ({savedSessions.length})</span>
-          </button>
-        </div>
-
-        {/* Right Cluster: Ambient Audio, Reset & Stage Handoff */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          {/* Ambient Audio Toggle */}
-          <button
-            type="button"
-            onClick={handleToggleAmbientAudio}
-            className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
-              isAmbientDroneActive
-                ? 'bg-cyan-950 text-cyan-300 border-cyan-500/60 shadow-xs'
-                : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white'
-            }`}
-            title={isAmbientDroneActive ? "Mute Ambient Sci-Fi Drone" : "Start Ambient Sci-Fi Drone"}
-          >
-            {isAmbientDroneActive ? <Volume2 size={13} /> : <VolumeX size={13} />}
-          </button>
-
-          {/* Quick Reset Timeline Beats */}
-          <button
-            type="button"
-            onClick={handleResetSession}
-            className="p-1.5 bg-slate-900 hover:bg-red-950/50 border border-slate-800 hover:border-red-500/40 text-slate-400 hover:text-red-300 rounded-lg transition-colors cursor-pointer"
-            title="Reset Timeline Beats"
-          >
-            <RotateCcw size={13} />
-          </button>
-
-          {/* Stage Handoff (When passed from WeaverWorkspace) */}
-          {stageHandoff}
         </div>
       </div>
 
-      {/* ── TOP SUB-BARS: FIRETEAM VITALS & DYNAMIC DATABASE MODIFIERS ── */}
-      <FireteamVitalsBar
-        partyMode={partyMode}
-        operatives={operatives}
-        activeOperativeId={activeOperativeId}
-        onSelectActiveOperative={setActiveOperativeId}
-        onUpdateOperativeVitals={handleUpdateOperativeVitals}
-        isFolioLinked={activeOperative?.sourceType === 'folio'}
-      />
+      {/* ── ON-DEMAND COLLAPSIBLE OPERATOR STATUS & MODIFIERS STRIP ── */}
+      <details className="group border-b border-slate-800/90 bg-[#0b101c] shrink-0 text-xs font-mono">
+        <summary className="px-4 py-1.5 flex items-center justify-between gap-3 cursor-pointer list-none hover:bg-slate-900/60 transition-colors">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap min-w-0">
+            {activeOperative ? (
+              <>
+                <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-rose-300 font-bold text-[10px]">
+                  HP {activeVitals.health ?? 0}/{activeVitals.maxHealth ?? 30}
+                </span>
+                <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-cyan-300 font-bold text-[10px]">
+                  SHD {activeVitals.shields ?? 0}/{activeVitals.maxShields ?? 15}
+                </span>
+                <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-amber-300 font-bold text-[10px]">
+                  {poolLabel} {poolVal}/{poolMax}
+                </span>
+              </>
+            ) : (
+              <span className="text-[10px] text-slate-400">No active operator</span>
+            )}
+            <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300 text-[10px]">
+              Modifiers ({activeModifiers.length})
+            </span>
+          </div>
+          <span className="flex items-center gap-1 text-[10px] font-bold text-slate-400 group-open:text-cyan-300 shrink-0">
+            <span>Vitals &amp; Modifiers</span>
+            <ChevronDown size={12} className="transition-transform duration-150 group-open:rotate-180" />
+          </span>
+        </summary>
 
-      <ActiveModifiersPillBar
-        activeModifiers={activeModifiers}
-        onAddModifier={handleAddModifier}
-        onRemoveModifier={handleRemoveModifier}
-        availableDatabaseModifiers={availableDatabaseModifiers}
-        folioCharacter={characterData}
-      />
+        <div className="border-t border-slate-800/80">
+          <FireteamVitalsBar
+            partyMode={partyMode}
+            operatives={operatives}
+            activeOperativeId={activeOperativeId}
+            onSelectActiveOperative={setActiveOperativeId}
+            onUpdateOperativeVitals={handleUpdateOperativeVitals}
+            isFolioLinked={activeOperative?.sourceType === 'folio'}
+          />
+          <ActiveModifiersPillBar
+            activeModifiers={activeModifiers}
+            onAddModifier={handleAddModifier}
+            onRemoveModifier={handleRemoveModifier}
+            availableDatabaseModifiers={availableDatabaseModifiers}
+            folioCharacter={characterData}
+          />
+        </div>
+      </details>
 
       {/* Toast Alert */}
       {toastMessage && (
-        <div className="absolute top-28 right-6 z-50 bg-slate-900 border border-cyan-500 text-cyan-200 text-xs px-3 py-1.5 rounded-xl shadow-2xl animate-in fade-in">
+        <div className="absolute top-24 right-6 z-50 bg-slate-900 border border-cyan-500 text-cyan-200 text-xs px-3 py-1.5 rounded-xl shadow-2xl animate-in fade-in">
           {toastMessage}
         </div>
       )}
 
-      {/* ── MAIN WORKSPACE PRESENTATION BRANCHES ── */}
+      {/* ── MAIN TEXT STORY ENGINE VIEWPORT ── */}
       <div className="flex-1 flex overflow-hidden min-h-0 w-full relative">
-        {/* PRESENTATION 1: FULLSCREEN TACTICAL STAGE */}
-        {layoutMode === 'fullscreen_stage' && (
-          <div className="h-full w-full flex flex-col overflow-hidden">
-            <TacticalStageViewport
-              activeNode={activeScenario}
-              linkedMap={propLinkedMap}
-              allAvailableMaps={propAllAvailableMaps || mapsCatalog}
-              universeState={universeState}
-              updateStory={updateStory}
-              setActiveMapId={setActiveMapId}
-              addMap={addMap}
-              handleCreateNewMapForElement={handleCreateNewMapForElement}
-              perspectiveMode={isOperatorSafe ? 'operator' : perspectiveMode}
-              isStoryReadOnly={isStoryReadOnly}
-            />
-          </div>
-        )}
-
-        {/* PRESENTATION 2: FULLSCREEN INTERACTIVE PLAY */}
-        {layoutMode === 'fullscreen_play' && (
-          <div className="h-full w-full flex flex-col overflow-hidden bg-[#090d16]">
-            {/* Scrollable Story Beats Stream */}
-            <div className="flex-1 overflow-y-auto p-4 md:p-8 space-y-5 scrollbar-thin">
-              {beats.length === 0 && !activeStreamingText && !isGenerating && (
-                <div className="max-w-xl mx-auto text-center py-16 text-slate-500 space-y-3 font-mono text-xs">
-                  <Compass size={40} className="mx-auto text-cyan-500/60 animate-pulse" />
-                  <p className="text-slate-300 font-bold uppercase tracking-wider text-sm">
-                    {activeScenario?.title || 'Interactive Tactical Scenario'}
-                  </p>
-                  <p className="text-slate-400 text-xs leading-relaxed max-w-md mx-auto">
-                    {activeScenario?.fields?.readAloud
-                      ? `"${activeScenario.fields.readAloud.slice(0, 160)}..."`
-                      : 'Select a tactical action or author-scripted branch in the Decision Gate below to commence.'}
-                  </p>
-                </div>
-              )}
-
-              {/* Existing Beats Feed */}
-              {beats.map((beat) => (
-                <div
-                  key={beat.id}
-                  className="max-w-3xl mx-auto bg-slate-900/85 border border-slate-800 rounded-2xl p-5 md:p-6 space-y-3 shadow-lg"
-                >
-                  <div className="flex items-center justify-between text-[10px] text-slate-400 border-b border-slate-850 pb-2">
-                    <span className="px-2 py-0.5 rounded bg-slate-800 text-cyan-400 font-bold uppercase tracking-wider">
-                      Beat #{beat.beatIndex} • {beat.protagonistName}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleSpeakBeat(beat.id, beat.text)}
-                        className={`hover:text-cyan-300 transition-colors p-0.5 rounded cursor-pointer ${
-                          isSpeakingBeatId === beat.id ? 'text-cyan-400 animate-pulse' : 'text-slate-500'
-                        }`}
-                        title="Narrate Beat Aloud (TTS)"
-                      >
-                        <Volume2 size={13} />
-                      </button>
-                      <span>{beat.timestamp}</span>
-                    </div>
-                  </div>
-
-                  <div className="text-slate-100 text-sm leading-relaxed font-sans select-text">
-                    <ChatParser text={beat.text} />
-                  </div>
-
-                  {/* Neuro-Symbolic Structural Mandate Badge */}
-                  {beat.mandate && (
-                    <div className="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-xs shadow-inner">
-                      <div className="flex items-center justify-between flex-wrap gap-1">
-                        <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold">
-                          <span className={`px-2 py-0.5 rounded uppercase tracking-wider ${
-                            beat.mandate.systemIntent === 'CRITICAL_TRIUMPH' ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/70 shadow-[0_0_8px_rgba(16,185,129,0.3)]' :
-                            beat.mandate.systemIntent === 'EXECUTE_SUCCESS' ? 'bg-cyan-950 text-cyan-300 border border-cyan-600/60' :
-                            beat.mandate.systemIntent === 'REFUSE_ACTION' ? 'bg-amber-950 text-amber-300 border border-amber-600/70' :
-                            beat.mandate.systemIntent === 'CRITICAL_FUMBLE' ? 'bg-red-950 text-red-300 border border-red-600/70 shadow-[0_0_8px_rgba(239,68,68,0.3)]' :
-                            'bg-rose-950 text-rose-300 border border-rose-800/60'
-                          }`}>
-                            ⚙️ {beat.mandate.systemIntent}
-                          </span>
-                          {beat.mandate.narrativeBounds?.refusalReason && (
-                            <span className="text-amber-300 text-[10px] bg-amber-950/60 px-1.5 py-0.2 rounded border border-amber-800/40">
-                              [{beat.mandate.narrativeBounds.refusalReason}]
-                            </span>
-                          )}
-                        </div>
-                        {beat.mandate.diceSummary && (
-                          <span className="text-[10px] font-mono text-slate-400">
-                            🎲 {beat.mandate.diceSummary.formula}
-                          </span>
-                        )}
-                      </div>
-
-                      {beat.mandate.narrativeBounds?.requiredSensoryCues?.length > 0 && (
-                        <div className="text-[10px] text-slate-400 flex items-center gap-1 flex-wrap">
-                          <span className="text-slate-500 font-semibold">Sensory Mandate:</span>
-                          <span className="italic text-slate-300">{beat.mandate.narrativeBounds.requiredSensoryCues.join('; ')}</span>
-                        </div>
-                      )}
-
-                      <div className="flex flex-wrap gap-1.5 text-[10px] text-slate-400 pt-0.5">
-                        {beat.mandate.mechanicalOutcomes?.shieldsDelta !== undefined && (
-                          <span className="px-1.5 py-0.2 rounded bg-slate-900 border border-slate-700 text-cyan-300 font-mono">
-                            Shields: {beat.mandate.mechanicalOutcomes.shieldsDelta > 0 ? '+' : ''}{beat.mandate.mechanicalOutcomes.shieldsDelta}
-                          </span>
-                        )}
-                        {beat.mandate.mechanicalOutcomes?.damageDealt !== undefined && (
-                          <span className="px-1.5 py-0.2 rounded bg-slate-900 border border-slate-700 text-rose-300 font-mono">
-                            Damage: {beat.mandate.mechanicalOutcomes.damageDealt}
-                          </span>
-                        )}
-                        {beat.mandate.mechanicalOutcomes?.conditionsApplied?.map(cond => (
-                          <span key={cond} className="px-1.5 py-0.2 rounded bg-red-950/80 border border-red-800 text-red-300">
-                            + {cond}
-                          </span>
-                        ))}
-                        {beat.mandate.mechanicalOutcomes?.bulkheadToggled && (
-                          <span className="px-1.5 py-0.2 rounded bg-emerald-950/80 border border-emerald-800 text-emerald-300">
-                            Bulkhead: {beat.mandate.mechanicalOutcomes.bulkheadToggled.state}
-                          </span>
-                        )}
-                        {beat.mandate.mechanicalOutcomes?.alarmRaised && (
-                          <span className="px-1.5 py-0.2 rounded bg-amber-950/80 border border-amber-800 text-amber-300 animate-pulse">
-                            Security Alert Raised
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Granular Injected Lorebook References */}
-                  {beat.injectedLore && beat.injectedLore.length > 0 && (
-                    <div className="p-2.5 rounded-xl bg-slate-950/80 border border-cyan-500/30 space-y-1.5 text-xs font-mono">
-                      <div className="flex items-center gap-1.5 text-[10px] uppercase font-bold text-cyan-400">
-                        <Bookmark size={11} className="text-cyan-400" />
-                        <span>Lorebook Elements Injected:</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        {beat.injectedLore.map(entry => (
-                          <button
-                            key={entry.id}
-                            type="button"
-                            onClick={() => handleOpenLorebookDossier(entry)}
-                            className={`px-2 py-0.5 rounded-lg border text-[10px] font-bold flex items-center gap-1 cursor-pointer hover:scale-105 transition-all shadow-xs ${getTypePillStyle(entry.type)}`}
-                            title={`Inspect ${entry.title} (${entry.triggerMatched || 'Matched Lore'})`}
-                          >
-                            <span>🏷️ {entry.title}</span>
-                            <span className="text-[8px] opacity-75">({entry.type})</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {beat.gate?.chosenOption && (
-                    <div className="p-2.5 rounded-xl bg-slate-950/80 border border-cyan-900/50 flex flex-col gap-1 text-xs">
-                      <div className="flex items-center gap-1.5 text-cyan-300 font-bold">
-                        <ArrowRight size={12} className="text-cyan-400 shrink-0" />
-                        <span>Action Taken: {beat.gate.chosenOption}</span>
-                      </div>
-                      {beat.gate.checkResult && (
-                        <span className="text-[10px] text-amber-300 font-mono pl-4">
-                          🎲 {beat.gate.checkResult}
-                        </span>
-                      )}
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              {/* Streaming Active Beat */}
-              {activeStreamingText && (
-                <div className="max-w-3xl mx-auto bg-slate-900/90 border border-cyan-500/60 rounded-2xl p-5 shadow-[0_0_20px_rgba(6,182,212,0.15)] animate-in fade-in">
-                  <div className="flex items-center justify-between text-[10px] text-cyan-400 mb-2 font-bold uppercase">
-                    <span>Synthesizing Beat #{beats.length + 1}...</span>
-                    <Loader2 size={12} className="animate-spin" />
-                  </div>
-                  <div className="text-slate-100 text-sm leading-relaxed font-sans select-text whitespace-pre-wrap">
-                    <ChatParser text={activeStreamingText} />
-                  </div>
-                </div>
-              )}
-
-              <div ref={endOfBeatsRef} />
-            </div>
-
-            {/* Bottom Decision Cockpit */}
-            <div className="border-t border-slate-800 bg-slate-950/95 p-3 md:p-4 shrink-0 shadow-2xl">
-              <div className="max-w-3xl mx-auto space-y-3">
-                {/* Pre-authored Graph Branches from Scenario Database */}
-                {preAuthoredBranches.length > 0 && (
-                  <div className="space-y-1.5 border-b border-slate-800/80 pb-2.5">
-                    <span className="text-[10px] text-purple-400 font-bold uppercase tracking-wider flex items-center gap-1">
-                      <GitBranch size={12} className="text-purple-400" />
-                      <span>Author-Scripted Story Branches:</span>
-                    </span>
-                    <div className="flex gap-2 flex-wrap">
-                      {preAuthoredBranches.map((branch) => {
-                        const isLocked = branch.conditionMet === false;
-                        return (
-                          <button
-                            key={branch.id}
-                            type="button"
-                            disabled={isGenerating || isLocked}
-                            title={isLocked ? `Locked by condition: ${branch.condition}` : branch.text}
-                            onClick={() => handleAdvanceBeat(branch.text, branch.targetScenarioId)}
-                            className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm disabled:opacity-50 ${
-                              isLocked
-                                ? 'bg-slate-900 border-slate-700 text-slate-400 cursor-not-allowed'
-                                : 'bg-purple-950/70 hover:bg-purple-900 border-purple-500/50 hover:border-purple-400 text-purple-200 cursor-pointer'
-                            }`}
-                          >
-                            <ChevronRight size={12} className="text-purple-400" />
-                            <span>{branch.text}</span>
-                            {isLocked && branch.condition && (
-                              <span className="px-1.5 py-0.5 rounded bg-amber-950/70 border border-amber-500/40 text-amber-300 text-[9px]">
-                                🔒 {branch.condition}
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* Decision Gate Header & Dice Check Results */}
-                <div className="flex items-center justify-between text-xs flex-wrap gap-2">
-                  <span className="font-bold text-amber-300 flex items-center gap-1 uppercase tracking-wider">
-                    <ChevronRight size={14} className="text-amber-400" />
-                    <span>Decision Gate: {activeBeat?.gate?.prompt || 'Declare Operator Action:'}</span>
-                  </span>
-
-                  {skillCheckRoll && (
-                    <span className={`text-[10px] px-2 py-0.5 rounded font-mono border ${
-                      skillCheckRoll.isSuccess 
-                        ? 'bg-emerald-950 text-emerald-300 border-emerald-500/50 shadow-sm' 
-                        : 'bg-rose-950 text-rose-300 border-rose-500/50'
-                    }`}>
-                      {skillCheckRoll.formula} ➔ {skillCheckRoll.tierLabel}
-                    </span>
-                  )}
-                </div>
-
-                {/* 3 AI Dynamic Branching Options */}
-                {activeBeat?.gate?.options && activeBeat.gate.options.length > 0 && (
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                    {activeBeat.gate.options.map((opt, i) => (
-                      <div
-                        key={opt.id || i}
-                        role="button"
-                        tabIndex={isGenerating ? -1 : 0}
-                        aria-disabled={isGenerating}
-                        onClick={() => {
-                          if (!isGenerating) handleAdvanceBeat(opt.text);
-                        }}
-                        onKeyDown={(e) => {
-                          if (!isGenerating && (e.key === 'Enter' || e.key === ' ')) {
-                            e.preventDefault();
-                            handleAdvanceBeat(opt.text);
-                          }
-                        }}
-                        className={`p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-850 hover:border-cyan-500/60 border border-slate-800 text-left transition-all cursor-pointer flex flex-col justify-between gap-1.5 shadow-sm ${
-                          isGenerating ? 'opacity-50 pointer-events-none' : ''
-                        }`}
-                      >
-                        <div className="flex items-start gap-1.5">
-                          <span className="text-[9px] font-bold text-cyan-400 bg-cyan-950 px-1 py-0.2 rounded border border-cyan-500/30 shrink-0">
-                            #{i + 1}
-                          </span>
-                          <span className="text-xs text-slate-200 hover:text-cyan-300 leading-snug">
-                            {opt.text}
-                          </span>
-                        </div>
-
-                        {(opt.skillCheck || opt.skill) && (() => {
-                          const optSkill = opt.skillCheck || opt.skill;
-                          const dcMatch = String(optSkill).match(/(?:CR|DC)\s*(\d+)/i);
-                          const parsedDc = dcMatch ? parseInt(dcMatch[1], 10) : 12;
-                          return (
-                            <div className="flex items-center justify-between text-[10px] text-amber-300/90 pt-1 border-t border-slate-800/80">
-                              <span className="truncate">{optSkill}</span>
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleRollCheck(optSkill, parsedDc);
-                                }}
-                                className="px-1.5 py-0.2 bg-amber-950/80 hover:bg-amber-900 border border-amber-500/40 text-amber-300 rounded text-[9px] font-bold uppercase transition-colors shrink-0 ml-1 cursor-pointer"
-                                title="Roll Canonical 2d10 with Operator Sub-Attributes & Active Modifiers"
-                              >
-                                🎲 Roll 2d10
-                              </button>
-                            </div>
-                          );
-                        })()}
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Epistemic Interrogation & Deduction Console */}
-                {isEpistemicConsoleOpen && (
-                  <div className="p-3 bg-slate-900/90 border border-amber-500/50 rounded-xl space-y-2.5 animate-in fade-in shadow-[0_0_15px_rgba(245,158,11,0.1)]">
-                    <div className="flex items-center justify-between text-xs flex-wrap gap-2">
-                      <span className="font-bold text-amber-300 flex items-center gap-1.5">
-                        <Brain size={13} className="text-amber-400" />
-                        <span>Epistemic Interrogation & Free-Form Deduction</span>
-                      </span>
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => setEpistemicTargetType('npc')}
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${epistemicTargetType === 'npc' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-white'}`}
-                        >
-                          Interrogate NPC
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEpistemicTargetType('terminal')}
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${epistemicTargetType === 'terminal' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-white'}`}
-                        >
-                          Slice Terminal
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEpistemicTargetType('artifact')}
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${epistemicTargetType === 'artifact' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-white'}`}
-                        >
-                          Deduce Clue
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        value={epistemicTargetName}
-                        onChange={e => setEpistemicTargetName(e.target.value)}
-                        placeholder={epistemicTargetType === 'npc' ? "Target Name (e.g. Syndicate Officer, Smuggler)..." : epistemicTargetType === 'terminal' ? "Terminal ID (e.g. Sub-deck Data Core)..." : "Clue Object (e.g. Ancient Cipher Disc)..."}
-                        className="w-1/3 bg-slate-950 border border-slate-700 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg outline-none focus:border-amber-400"
-                      />
-                      <input
-                        type="text"
-                        value={epistemicQuery}
-                        onChange={e => setEpistemicQuery(e.target.value)}
-                        onKeyDown={e => { if (e.key === 'Enter') handleExecuteEpistemicInterrogation(); }}
-                        placeholder="Ask free-form deduction or interrogation question..."
-                        className="flex-1 bg-slate-950 border border-slate-700 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg outline-none focus:border-amber-400"
-                      />
-                      <button
-                        type="button"
-                        disabled={isEpistemicSubmitting || !epistemicQuery.trim()}
-                        onClick={handleExecuteEpistemicInterrogation}
-                        className="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-bold rounded-lg uppercase tracking-wider flex items-center gap-1 cursor-pointer disabled:opacity-50"
-                      >
-                        {isEpistemicSubmitting ? <Loader2 size={12} className="animate-spin" /> : <MessageSquare size={12} />}
-                        <span>Inquire</span>
-                      </button>
-                    </div>
-
-                    {/* Interrogation Clue Feed */}
-                    {epistemicFeed.length > 0 && (
-                      <div className="max-h-40 overflow-y-auto space-y-1.5 pt-1.5 border-t border-slate-800 text-[11px] scrollbar-thin">
-                        {epistemicFeed.slice(0, 3).map(entry => (
-                          <div key={entry.id} className="p-2 rounded bg-slate-950/80 border border-slate-800 space-y-1">
-                            <div className="flex items-center justify-between text-[10px]">
-                              <span className="font-bold text-amber-300">Target: {entry.target}</span>
-                              <span className={`px-1 py-0.2 rounded font-mono ${entry.isSuccess ? 'bg-emerald-950 text-emerald-300' : 'bg-rose-950 text-rose-300'}`}>
-                                {entry.systemIntent}
-                              </span>
-                            </div>
-                            <div className="text-slate-400 italic">"{entry.query}"</div>
-                            <div className="text-slate-200">{entry.answer}</div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Custom Action Input Box */}
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={customActionInput}
-                    onChange={e => setCustomActionInput(e.target.value)}
-                    onKeyDown={e => { if (e.key === 'Enter') handleAdvanceBeat(); }}
-                    disabled={isGenerating}
-                    placeholder={activeOperative ? `Declare ${activeOperative.name}'s action or tactical response...` : 'Declare operator action...'}
-                    className="flex-1 bg-slate-900 border border-slate-700 text-slate-100 text-xs px-3 py-2 rounded-xl outline-none focus:border-cyan-400 placeholder-slate-500"
-                  />
-                  <button
-                    type="button"
-                    disabled={isGenerating || !customActionInput.trim()}
-                    onClick={() => handleAdvanceBeat()}
-                    className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold rounded-xl uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-                  >
-                    <Send size={12} />
-                    <span>Act</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* PRESENTATION 3: SIDE-BY-SIDE SPLIT VIEW */}
-        {layoutMode === 'split' && (
-          <Split
-            sizes={splitSizes}
-            minSize={[300, 300]}
-            gutterSize={6}
-            direction="horizontal"
-            className="flex h-full w-full overflow-hidden split-horizontal flex-1 min-h-0"
-          >
-            {/* Left Pane: Interactive Play Studio */}
-            <div className="h-full w-full overflow-hidden bg-[#090d16] flex flex-col min-w-0">
-              <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 scrollbar-thin">
-                {beats.length === 0 && !activeStreamingText && !isGenerating && (
-                  <div className="text-center py-12 text-slate-500 space-y-2 font-mono text-xs">
-                    <Compass size={32} className="mx-auto text-cyan-500/60 animate-pulse" />
-                    <p className="text-slate-300 font-bold uppercase">{activeScenario?.title || 'Tactical Scenario'}</p>
-                    <p className="text-slate-400 text-xs leading-relaxed max-w-sm mx-auto">
-                      Declare an operator move below to synthesize the initial scenario beat.
-                    </p>
-                  </div>
-                )}
-
-                {beats.map((beat) => (
-                  <div
-                    key={beat.id}
-                    className="bg-slate-900/85 border border-slate-800 rounded-xl p-4 space-y-2 shadow-sm"
-                  >
-                    <div className="flex items-center justify-between text-[10px] text-slate-400 border-b border-slate-850 pb-1.5">
-                      <span className="px-2 py-0.5 rounded bg-slate-800 text-cyan-400 font-bold uppercase">
-                        Beat #{beat.beatIndex} • {beat.protagonistName}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handleSpeakBeat(beat.id, beat.text)}
-                          className="hover:text-cyan-300 p-0.5 cursor-pointer"
-                          title="TTS Read-Aloud"
-                        >
-                          <Volume2 size={12} className={isSpeakingBeatId === beat.id ? 'text-cyan-400 animate-pulse' : 'text-slate-500'} />
-                        </button>
-                        <span>{beat.timestamp}</span>
-                      </div>
-                    </div>
-                    <div className="text-slate-100 text-xs leading-relaxed font-sans select-text">
-                      <ChatParser text={beat.text} />
-                    </div>
-
-                    {/* Neuro-Symbolic Structural Mandate Badge */}
-                    {beat.mandate && (
-                      <div className="p-2 rounded-lg bg-slate-950/90 border border-slate-800 space-y-1 text-[11px]">
-                        <div className="flex items-center justify-between flex-wrap gap-1">
-                          <span className={`px-1.5 py-0.2 rounded font-mono text-[9px] font-bold uppercase tracking-wider ${
-                            beat.mandate.systemIntent === 'CRITICAL_TRIUMPH' ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/70' :
-                            beat.mandate.systemIntent === 'EXECUTE_SUCCESS' ? 'bg-cyan-950 text-cyan-300 border border-cyan-600/60' :
-                            beat.mandate.systemIntent === 'REFUSE_ACTION' ? 'bg-amber-950 text-amber-300 border border-amber-600/70' :
-                            beat.mandate.systemIntent === 'CRITICAL_FUMBLE' ? 'bg-red-950 text-red-300 border border-red-600/70' :
-                            'bg-rose-950 text-rose-300 border border-rose-800/60'
-                          }`}>
-                            ⚙️ {beat.mandate.systemIntent}
-                          </span>
-                          {beat.mandate.diceSummary && (
-                            <span className="text-[9px] font-mono text-slate-400">
-                              🎲 {beat.mandate.diceSummary.formula}
-                            </span>
-                          )}
-                        </div>
-                        {beat.mandate.narrativeBounds?.requiredSensoryCues?.length > 0 && (
-                          <div className="text-[9px] text-slate-400 truncate">
-                            <span className="text-slate-500 font-semibold">Cues:</span> {beat.mandate.narrativeBounds.requiredSensoryCues.join(', ')}
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-                    {/* Injected Lorebook Pills in Split View */}
-                    {beat.injectedLore && beat.injectedLore.length > 0 && (
-                      <div className="flex items-center gap-1.5 flex-wrap pt-0.5 text-[10px]">
-                        <span className="text-cyan-400 font-bold flex items-center gap-1">
-                          <Bookmark size={9} />
-                          <span>Lore:</span>
-                        </span>
-                        {beat.injectedLore.map(entry => (
-                          <button
-                            key={entry.id}
-                            type="button"
-                            onClick={() => handleOpenLorebookDossier(entry)}
-                            className={`px-1.5 py-0.2 rounded border text-[9px] font-bold cursor-pointer hover:scale-105 transition-all shadow-xs ${getTypePillStyle(entry.type)}`}
-                          >
-                            🏷️ {entry.title}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-
-                    {beat.gate?.chosenOption && (
-                      <div className="p-2 rounded-lg bg-slate-950/80 border border-cyan-900/40 text-[11px] text-cyan-300 font-bold flex items-center gap-1.5">
-                        <ArrowRight size={11} className="text-cyan-400 shrink-0" />
-                        <span>Decision: {beat.gate.chosenOption}</span>
-                      </div>
-                    )}
-                  </div>
-                ))}
-
-                {activeStreamingText && (
-                  <div className="bg-slate-900/90 border border-cyan-500/60 rounded-xl p-4 animate-in fade-in">
-                    <div className="flex items-center justify-between text-[10px] text-cyan-400 mb-1.5 font-bold uppercase">
-                      <span>Synthesizing Beat #{beats.length + 1}...</span>
-                      <Loader2 size={11} className="animate-spin" />
-                    </div>
-                    <div className="text-slate-100 text-xs leading-relaxed font-sans whitespace-pre-wrap">
-                      <ChatParser text={activeStreamingText} />
-                    </div>
-                  </div>
-                )}
-                <div ref={endOfBeatsRef} />
-              </div>
-
-              {/* Bottom Decision Cockpit for Split Mode */}
-              <div className="border-t border-slate-800 bg-slate-950 p-3 shrink-0 space-y-2">
-                {preAuthoredBranches.length > 0 && (
-                  <div className="flex gap-1.5 flex-wrap pb-1 border-b border-slate-850">
-                    {preAuthoredBranches.map(branch => {
-                      const isLocked = branch.conditionMet === false;
-                      return (
-                        <button
-                          key={branch.id}
-                          type="button"
-                          disabled={isGenerating || isLocked}
-                          title={isLocked ? `Locked by condition: ${branch.condition}` : branch.text}
-                          onClick={() => handleAdvanceBeat(branch.text, branch.targetScenarioId)}
-                          className={`px-2 py-1 rounded-lg border text-[10px] font-bold flex items-center gap-1 disabled:opacity-50 ${
-                            isLocked
-                              ? 'bg-slate-900 border-slate-700 text-slate-400 cursor-not-allowed'
-                              : 'bg-purple-950/70 border-purple-500/50 text-purple-200 cursor-pointer'
-                          }`}
-                        >
-                          <ChevronRight size={10} />
-                          <span className="truncate max-w-[140px]">{branch.text}</span>
-                          {isLocked && branch.condition && (
-                            <span className="text-[9px] text-amber-300">🔒 {branch.condition}</span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {/* Roll Check Telemetry Pill in Split Mode */}
-                {skillCheckRoll && (
-                  <div className="flex items-center justify-between gap-2 pb-1">
-                    <span
-                      className={`text-[10px] px-2 py-0.5 rounded font-mono border flex items-center gap-1.5 ${
-                        skillCheckRoll.isSuccess
-                          ? 'bg-emerald-950 text-emerald-300 border-emerald-500/50 shadow-sm'
-                          : 'bg-rose-950 text-rose-300 border-rose-500/50'
-                      }`}
-                    >
-                      <span>{skillCheckRoll.formula} ➔ {skillCheckRoll.tierLabel}</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSkillCheckRoll(null)}
-                      aria-label="Clear roll result"
-                      className="text-[10px] text-slate-400 hover:text-white px-1 cursor-pointer"
-                    >
-                      ×
-                    </button>
-                  </div>
-                )}
-
-                {/* 3 AI Options in Split Mode */}
-                {activeBeat?.gate?.options && (
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-                    {activeBeat.gate.options.map((opt, i) => (
-                      <button
-                        key={opt.id || i}
-                        type="button"
-                        disabled={isGenerating}
-                        onClick={() => handleAdvanceBeat(opt.text)}
-                        className="p-2 rounded-lg bg-slate-900 hover:bg-slate-850 border border-slate-800 text-left text-[11px] text-slate-200 flex flex-col justify-between gap-1 cursor-pointer disabled:opacity-50"
-                      >
-                        <span className="leading-snug">{opt.text}</span>
-                        {(opt.skillCheck || opt.skill) && (() => {
-                          const optSkill = opt.skillCheck || opt.skill;
-                          const dcMatch = String(optSkill).match(/(?:CR|DC)\s*(\d+)/i);
-                          const parsedDc = dcMatch ? parseInt(dcMatch[1], 10) : 12;
-                          return (
-                            <div className="flex items-center justify-between text-[9px] text-amber-300 pt-1 border-t border-slate-800">
-                              <span className="truncate">{optSkill}</span>
-                              <span
-                                onClick={(e) => { e.stopPropagation(); handleRollCheck(optSkill, parsedDc); }}
-                                className="font-bold cursor-pointer hover:underline"
-                              >
-                                🎲 2d10
-                              </span>
-                            </div>
-                          );
-                        })()}
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                {/* Epistemic Interrogation Console in Split View */}
-                {isEpistemicConsoleOpen && (
-                  <div className="p-2.5 bg-slate-900/95 border border-amber-500/50 rounded-lg space-y-2 text-xs animate-in fade-in">
-                    <div className="flex items-center justify-between text-[11px] gap-1">
-                      <span className="font-bold text-amber-300 flex items-center gap-1">
-                        <Brain size={12} className="text-amber-400" />
-                        <span>Epistemic Deduction</span>
-                      </span>
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => setEpistemicTargetType('npc')}
-                          className={`px-1.5 py-0.2 rounded text-[9px] font-bold ${epistemicTargetType === 'npc' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400'}`}
-                        >
-                          NPC
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEpistemicTargetType('terminal')}
-                          className={`px-1.5 py-0.2 rounded text-[9px] font-bold ${epistemicTargetType === 'terminal' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400'}`}
-                        >
-                          Terminal
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEpistemicTargetType('artifact')}
-                          className={`px-1.5 py-0.2 rounded text-[9px] font-bold ${epistemicTargetType === 'artifact' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400'}`}
-                        >
-                          Artifact
-                        </button>
-                      </div>
-                    </div>
-                    <div className="flex gap-1.5">
-                      <input
-                        type="text"
-                        value={epistemicTargetName}
-                        onChange={e => setEpistemicTargetName(e.target.value)}
-                        placeholder={
-                          epistemicTargetType === 'npc'
-                            ? 'Target NPC...'
-                            : epistemicTargetType === 'terminal'
-                              ? 'Terminal ID...'
-                              : 'Clue Object...'
-                        }
-                        className="w-1/3 bg-slate-950 border border-slate-700 text-slate-200 text-[11px] px-2 py-1 rounded outline-none focus:border-amber-400"
-                      />
-                      <input
-                        type="text"
-                        value={epistemicQuery}
-                        onChange={e => setEpistemicQuery(e.target.value)}
-                        onKeyDown={e => { if (e.key === 'Enter') handleExecuteEpistemicInterrogation(); }}
-                        placeholder="Ask epistemic question..."
-                        className="flex-1 bg-slate-950 border border-slate-700 text-slate-200 text-[11px] px-2 py-1 rounded outline-none focus:border-amber-400"
-                      />
-                      <button
-                        type="button"
-                        disabled={isEpistemicSubmitting || !epistemicQuery.trim()}
-                        onClick={handleExecuteEpistemicInterrogation}
-                        className="px-2 py-1 bg-amber-600 hover:bg-amber-500 text-slate-950 text-[10px] font-bold rounded uppercase cursor-pointer disabled:opacity-50"
-                      >
-                        {isEpistemicSubmitting ? <Loader2 size={11} className="animate-spin" /> : 'Inquire'}
-                      </button>
-                    </div>
-                    {epistemicFeed.length > 0 && (
-                      <div className="max-h-32 overflow-y-auto space-y-1.5 pt-1.5 border-t border-slate-800 text-[10px] scrollbar-thin">
-                        {epistemicFeed.slice(0, 3).map(entry => (
-                          <div key={entry.id} className="p-2 rounded bg-slate-950/80 border border-slate-800 space-y-0.5">
-                            <div className="flex items-center justify-between text-[9.5px]">
-                              <span className="font-bold text-amber-300">Target: {entry.target}</span>
-                              <span className={`px-1 py-0.2 rounded font-mono ${entry.isSuccess ? 'bg-emerald-950 text-emerald-300' : 'bg-rose-950 text-rose-300'}`}>
-                                {entry.systemIntent}
-                              </span>
-                            </div>
-                            <div className="text-slate-400 italic">"{entry.query}"</div>
-                            <div className="text-slate-200">{entry.answer}</div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Input row */}
-                <div className="flex gap-1.5">
-                  <input
-                    type="text"
-                    value={customActionInput}
-                    onChange={e => setCustomActionInput(e.target.value)}
-                    onKeyDown={e => { if (e.key === 'Enter') handleAdvanceBeat(); }}
-                    disabled={isGenerating}
-                    placeholder="Declare operator action..."
-                    className="flex-1 bg-slate-900 border border-slate-700 text-slate-100 text-[11px] px-2.5 py-1.5 rounded-lg outline-none focus:border-cyan-400"
-                  />
-                  <button
-                    type="button"
-                    disabled={isGenerating || !customActionInput.trim()}
-                    onClick={() => handleAdvanceBeat()}
-                    className="px-3 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold rounded-lg uppercase cursor-pointer disabled:opacity-50"
-                  >
-                    Act
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Pane: Live Tactical Stage (VTT) */}
-            <div className="h-full w-full overflow-hidden bg-[#070b13] flex flex-col border-l border-slate-800 min-w-0 relative">
-              <TacticalStageViewport
-                activeNode={activeScenario}
-                linkedMap={propLinkedMap}
-                allAvailableMaps={propAllAvailableMaps || mapsCatalog}
-                universeState={universeState}
-                updateStory={updateStory}
-                setActiveMapId={setActiveMapId}
-                addMap={addMap}
-                handleCreateNewMapForElement={handleCreateNewMapForElement}
-                perspectiveMode={isOperatorSafe ? 'operator' : perspectiveMode}
-                isStoryReadOnly={isStoryReadOnly}
-              />
-            </div>
-          </Split>
-        )}
-
-        {/* PRESENTATION 4: INTERACTIVE BOOK MODE */}
-        {layoutMode === 'book_mode' && (
+        {readingMode === 'book' ? (
           <InteractiveBookView
             activeScenario={activeScenario}
             beats={beats}
@@ -2283,6 +1433,427 @@ Respond in 2-3 concise in-character sentences.`;
             isEpistemicSubmitting={isEpistemicSubmitting}
             handleExecuteEpistemicInterrogation={handleExecuteEpistemicInterrogation}
           />
+        ) : (
+          <div className="h-full w-full flex flex-col overflow-hidden bg-[#090d16]">
+            {/* Scrollable Centered Story Log */}
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-5 scrollbar-thin">
+              <div className="max-w-3xl mx-auto w-full space-y-5">
+                {/* Empty Timeline: Clean Opening Scene Briefing */}
+                {beats.length === 0 && !activeStreamingText && !isGenerating && (
+                  <div className="bg-slate-900/75 border border-slate-800/90 rounded-2xl p-6 sm:p-8 space-y-4 shadow-lg">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <div className="flex items-center gap-2 text-cyan-400 text-[11px] font-bold uppercase tracking-wider">
+                        <Compass size={15} />
+                        <span>Opening Scene Briefing</span>
+                      </div>
+                      {activeScenario?.type && (
+                        <span className="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-300 text-[10px] font-bold uppercase">
+                          {activeScenario.type}
+                        </span>
+                      )}
+                    </div>
+
+                    <h2 className="text-lg sm:text-xl font-bold text-slate-100 font-sans tracking-tight">
+                      {activeScenario?.title || 'Interactive Scenario'}
+                    </h2>
+
+                    <p className="text-[15px] leading-7 font-sans text-slate-300 whitespace-pre-line select-text">
+                      {openingProse || 'No read-aloud briefing authored yet. Begin the scene or declare an operator action below to start the story.'}
+                    </p>
+
+                    <div className="pt-2 flex items-center gap-3 flex-wrap">
+                      <button
+                        type="button"
+                        disabled={isStoryReadOnly || isGenerating}
+                        onClick={() =>
+                          handleAdvanceBeat(
+                            `Begin the scene: ${activeScenario?.title || 'Assess the situation and take stock of the surroundings.'}`
+                          )
+                        }
+                        className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      >
+                        <Play size={13} />
+                        <span>Begin Scene</span>
+                      </button>
+                      <span className="text-[11px] text-slate-500 font-sans">
+                        Or enter a custom action in the composer below.
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Story Beats Feed */}
+                {beats.map((beat) => (
+                  <article
+                    key={beat.id}
+                    className="bg-slate-900/70 border border-slate-800/90 rounded-2xl p-5 space-y-3 shadow-sm"
+                  >
+                    <div className="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800/70 pb-2">
+                      <span className="font-bold text-cyan-300 uppercase tracking-wider">
+                        Beat #{beat.beatIndex} · {beat.protagonistName}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleSpeakBeat(beat.id, beat.text)}
+                          className={`hover:text-cyan-300 transition-colors p-0.5 rounded cursor-pointer ${
+                            isSpeakingBeatId === beat.id ? 'text-cyan-400 animate-pulse' : 'text-slate-500'
+                          }`}
+                          title="Narrate Beat Aloud (TTS)"
+                        >
+                          <Volume2 size={13} />
+                        </button>
+                        <span>{beat.timestamp}</span>
+                      </div>
+                    </div>
+
+                    <div className="text-[15px] leading-7 font-sans text-slate-100 select-text">
+                      <ChatParser text={beat.text} onLinkClick={handleChatWikiLinkClick} />
+                    </div>
+
+                    {/* Compact Single-Row Mechanical Outcome Pill Bar */}
+                    {beat.mandate && (
+                      <div className="flex items-center flex-wrap gap-1.5 pt-1 text-[10px]">
+                        <span
+                          className={`px-2 py-0.5 rounded-md font-bold uppercase tracking-wider border ${
+                            beat.mandate.systemIntent === 'CRITICAL_TRIUMPH'
+                              ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500/60'
+                              : beat.mandate.systemIntent === 'EXECUTE_SUCCESS'
+                                ? 'bg-cyan-950/90 text-cyan-300 border-cyan-600/60'
+                                : beat.mandate.systemIntent === 'REFUSE_ACTION'
+                                  ? 'bg-amber-950/90 text-amber-300 border-amber-600/60'
+                                  : beat.mandate.systemIntent === 'CRITICAL_FUMBLE'
+                                    ? 'bg-red-950/90 text-red-300 border-red-600/60'
+                                    : 'bg-rose-950/90 text-rose-300 border-rose-800/60'
+                          }`}
+                        >
+                          ⚙️ {beat.mandate.systemIntent}
+                        </span>
+
+                        {beat.mandate.diceSummary?.formula && (
+                          <span className="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-slate-400">
+                            🎲 {beat.mandate.diceSummary.formula}
+                          </span>
+                        )}
+
+                        {beat.mandate.mechanicalOutcomes?.shieldsDelta !== undefined &&
+                          beat.mandate.mechanicalOutcomes.shieldsDelta !== 0 && (
+                            <span className="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-cyan-300">
+                              Shields {beat.mandate.mechanicalOutcomes.shieldsDelta > 0 ? '+' : ''}
+                              {beat.mandate.mechanicalOutcomes.shieldsDelta}
+                            </span>
+                          )}
+
+                        {beat.mandate.mechanicalOutcomes?.damageDealt !== undefined &&
+                          beat.mandate.mechanicalOutcomes.damageDealt !== 0 && (
+                            <span className="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-rose-300">
+                              Damage {beat.mandate.mechanicalOutcomes.damageDealt}
+                            </span>
+                          )}
+
+                        {beat.mandate.mechanicalOutcomes?.conditionsApplied?.map((cond) => (
+                          <span key={cond} className="px-2 py-0.5 rounded-md bg-red-950/80 border border-red-800 text-red-300">
+                            + {cond}
+                          </span>
+                        ))}
+
+                        {beat.mandate.mechanicalOutcomes?.bulkheadToggled && (
+                          <span className="px-2 py-0.5 rounded-md bg-emerald-950/80 border border-emerald-800 text-emerald-300">
+                            Bulkhead: {beat.mandate.mechanicalOutcomes.bulkheadToggled.state}
+                          </span>
+                        )}
+
+                        {beat.mandate.mechanicalOutcomes?.alarmRaised && (
+                          <span className="px-2 py-0.5 rounded-md bg-amber-950/80 border border-amber-800 text-amber-300">
+                            Security Alert Raised
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Clickable Lorebook Reference Chips */}
+                    {beat.injectedLore && beat.injectedLore.length > 0 && (
+                      <div className="flex items-center gap-1.5 flex-wrap pt-1 text-[10px]">
+                        <span className="text-cyan-400 font-bold flex items-center gap-1">
+                          <Bookmark size={10} />
+                          <span>Lore:</span>
+                        </span>
+                        {beat.injectedLore.map(entry => (
+                          <button
+                            key={entry.id}
+                            type="button"
+                            onClick={() => handleOpenLorebookDossier(entry)}
+                            className={`px-2 py-0.5 rounded-lg border text-[10px] font-bold flex items-center gap-1 cursor-pointer hover:scale-105 transition-all shadow-xs ${getTypePillStyle(entry.type)}`}
+                            title={`Inspect ${entry.title} (${entry.triggerMatched || 'Matched Lore'})`}
+                          >
+                            <span>🏷️ {entry.title}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Player Action Echo */}
+                    {beat.gate?.chosenOption && (
+                      <div className="pt-2 border-t border-slate-800/70 flex items-center justify-between flex-wrap gap-2 text-[11px] text-cyan-300">
+                        <span className="font-semibold flex items-center gap-1.5">
+                          <ArrowRight size={12} className="text-cyan-400 shrink-0" />
+                          <span>{beat.gate.chosenOption}</span>
+                        </span>
+                        {beat.gate.checkResult && (
+                          <span className="text-[10px] text-amber-300">🎲 {beat.gate.checkResult}</span>
+                        )}
+                      </div>
+                    )}
+                  </article>
+                ))}
+
+                {/* Streaming Active Beat */}
+                {activeStreamingText && (
+                  <div className="bg-slate-900/90 border border-cyan-500/60 rounded-2xl p-5 shadow-[0_0_20px_rgba(6,182,212,0.15)] animate-in fade-in">
+                    <div className="flex items-center justify-between text-[10px] text-cyan-400 mb-2 font-bold uppercase">
+                      <span>Synthesizing Beat #{beats.length + 1}...</span>
+                      <Loader2 size={12} className="animate-spin" />
+                    </div>
+                    <div className="text-slate-100 text-[15px] leading-7 font-sans select-text whitespace-pre-wrap">
+                      <ChatParser text={activeStreamingText} onLinkClick={handleChatWikiLinkClick} />
+                    </div>
+                  </div>
+                )}
+
+                <div ref={endOfBeatsRef} />
+              </div>
+            </div>
+
+            {/* Pinned Bottom Action Composer */}
+            <div className="border-t border-slate-800/90 bg-slate-950/95 px-4 sm:px-6 py-3 shrink-0 shadow-2xl">
+              <div className="max-w-3xl mx-auto space-y-2.5">
+                {/* Canonical Story Branches */}
+                {preAuthoredBranches.length > 0 && (
+                  <div className="flex items-center gap-1.5 flex-wrap pb-2 border-b border-slate-800/80">
+                    <span className="text-[10px] text-purple-400 font-bold uppercase tracking-wider flex items-center gap-1 mr-1">
+                      <GitBranch size={11} />
+                      <span>Branches:</span>
+                    </span>
+                    {preAuthoredBranches.map(branch => {
+                      const isLocked = branch.conditionMet === false;
+                      return (
+                        <button
+                          key={branch.id}
+                          type="button"
+                          disabled={isGenerating || isLocked}
+                          title={isLocked ? `Locked by condition: ${branch.condition}` : branch.text}
+                          onClick={() => handleAdvanceBeat(branch.text, branch.targetScenarioId)}
+                          className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1 transition-all disabled:opacity-50 ${
+                            isLocked
+                              ? 'bg-slate-900 border-slate-700 text-slate-400 cursor-not-allowed'
+                              : 'bg-purple-950/70 hover:bg-purple-900 border-purple-500/50 text-purple-200 cursor-pointer'
+                          }`}
+                        >
+                          <ChevronRight size={11} className="text-purple-400" />
+                          <span>{branch.text}</span>
+                          {isLocked && branch.condition && (
+                            <span className="text-[9px] text-amber-300 ml-1">🔒 {branch.condition}</span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Roll Telemetry Pill */}
+                {skillCheckRoll && (
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`text-[10px] px-2 py-0.5 rounded font-mono border flex items-center gap-1.5 ${
+                        skillCheckRoll.isSuccess
+                          ? 'bg-emerald-950 text-emerald-300 border-emerald-500/50 shadow-sm'
+                          : 'bg-rose-950 text-rose-300 border-rose-500/50'
+                      }`}
+                    >
+                      <span>{skillCheckRoll.formula} ➔ {skillCheckRoll.tierLabel}</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSkillCheckRoll(null)}
+                      aria-label="Clear roll result"
+                      className="text-[10px] text-slate-400 hover:text-white px-1 cursor-pointer"
+                    >
+                      ×
+                    </button>
+                  </div>
+                )}
+
+                {/* Decision Choices */}
+                {activeBeat?.gate?.options && activeBeat.gate.options.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {activeBeat.gate.options.map((opt, i) => (
+                      <div
+                        key={opt.id || i}
+                        role="group"
+                        className={`p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-850 hover:border-cyan-500/60 border border-slate-800 text-left transition-all flex flex-col justify-between gap-1.5 shadow-sm ${
+                          isGenerating ? 'opacity-50 pointer-events-none' : ''
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          disabled={isGenerating}
+                          onClick={() => handleAdvanceBeat(opt.text)}
+                          className="flex items-start gap-1.5 text-left w-full cursor-pointer"
+                        >
+                          <span className="text-[9px] font-bold text-cyan-400 bg-cyan-950 px-1 py-0.2 rounded border border-cyan-500/30 shrink-0">
+                            #{i + 1}
+                          </span>
+                          <span className="text-xs font-sans text-slate-200 hover:text-cyan-300 leading-snug">
+                            {opt.text}
+                          </span>
+                        </button>
+
+                        {(opt.skillCheck || opt.skill) && (() => {
+                          const optSkill = opt.skillCheck || opt.skill;
+                          const dcMatch = String(optSkill).match(/(?:CR|DC)\s*(\d+)/i);
+                          const parsedDc = dcMatch ? parseInt(dcMatch[1], 10) : 12;
+                          return (
+                            <div className="flex items-center justify-between text-[10px] text-amber-300/90 pt-1 border-t border-slate-800/80">
+                              <span className="truncate">{optSkill}</span>
+                              <button
+                                type="button"
+                                disabled={isGenerating}
+                                onClick={() => handleRollCheck(optSkill, parsedDc)}
+                                className="px-1.5 py-0.2 bg-amber-950/80 hover:bg-amber-900 border border-amber-500/40 text-amber-300 rounded text-[9px] font-bold uppercase transition-colors shrink-0 ml-1 cursor-pointer"
+                                title="Roll Canonical 2d10 with Operator Sub-Attributes & Active Modifiers"
+                              >
+                                🎲 2d10
+                              </button>
+                            </div>
+                          );
+                        })()}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* On-Demand Epistemic Interrogation & Deduction Console */}
+                {isEpistemicConsoleOpen && (
+                  <div className="p-3 bg-slate-900/95 border border-amber-500/50 rounded-xl space-y-2 text-xs animate-in fade-in">
+                    <div className="flex items-center justify-between text-xs flex-wrap gap-2">
+                      <span className="font-bold text-amber-300 flex items-center gap-1.5">
+                        <Brain size={13} className="text-amber-400" />
+                        <span>Epistemic Interrogation &amp; Deduction</span>
+                      </span>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => setEpistemicTargetType('npc')}
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${epistemicTargetType === 'npc' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-white'}`}
+                        >
+                          NPC
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEpistemicTargetType('terminal')}
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${epistemicTargetType === 'terminal' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-white'}`}
+                        >
+                          Terminal
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEpistemicTargetType('artifact')}
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${epistemicTargetType === 'artifact' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-white'}`}
+                        >
+                          Artifact
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={epistemicTargetName}
+                        onChange={e => setEpistemicTargetName(e.target.value)}
+                        placeholder={
+                          epistemicTargetType === 'npc'
+                            ? 'Target NPC...'
+                            : epistemicTargetType === 'terminal'
+                              ? 'Terminal ID...'
+                              : 'Clue Object...'
+                        }
+                        className="w-1/3 bg-slate-950 border border-slate-700 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg outline-none focus:border-amber-400"
+                      />
+                      <input
+                        type="text"
+                        value={epistemicQuery}
+                        onChange={e => setEpistemicQuery(e.target.value)}
+                        onKeyDown={e => { if (e.key === 'Enter') handleExecuteEpistemicInterrogation(); }}
+                        placeholder="Ask epistemic question..."
+                        className="flex-1 bg-slate-950 border border-slate-700 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg outline-none focus:border-amber-400"
+                      />
+                      <button
+                        type="button"
+                        disabled={isEpistemicSubmitting || !epistemicQuery.trim()}
+                        onClick={handleExecuteEpistemicInterrogation}
+                        className="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-bold rounded-lg uppercase tracking-wider flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                      >
+                        {isEpistemicSubmitting ? <Loader2 size={12} className="animate-spin" /> : <MessageSquare size={12} />}
+                        <span>Inquire</span>
+                      </button>
+                    </div>
+
+                    {epistemicFeed.length > 0 && (
+                      <div className="max-h-36 overflow-y-auto space-y-1.5 pt-1.5 border-t border-slate-800 text-[11px] scrollbar-thin">
+                        {epistemicFeed.slice(0, 3).map(entry => (
+                          <div key={entry.id} className="p-2 rounded bg-slate-950/80 border border-slate-800 space-y-0.5">
+                            <div className="flex items-center justify-between text-[10px]">
+                              <span className="font-bold text-amber-300">Target: {entry.target}</span>
+                              <span className={`px-1 py-0.2 rounded font-mono ${entry.isSuccess ? 'bg-emerald-950 text-emerald-300' : 'bg-rose-950 text-rose-300'}`}>
+                                {entry.systemIntent}
+                              </span>
+                            </div>
+                            <div className="text-slate-400 italic">"{entry.query}"</div>
+                            <div className="text-slate-200 font-sans">{entry.answer}</div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Primary Input Row */}
+                <div className="flex gap-2 items-center">
+                  <input
+                    type="text"
+                    value={customActionInput}
+                    onChange={e => setCustomActionInput(e.target.value)}
+                    onKeyDown={e => { if (e.key === 'Enter') handleAdvanceBeat(); }}
+                    disabled={isGenerating}
+                    placeholder="Declare operator action..."
+                    className="flex-1 bg-slate-900 border border-slate-700 text-slate-100 text-xs px-3 py-2 rounded-xl outline-none focus:border-cyan-400 placeholder-slate-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setIsEpistemicConsoleOpen(prev => !prev)}
+                    className={`px-2.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                      isEpistemicConsoleOpen
+                        ? 'bg-amber-500/20 text-amber-300 border-amber-500/60'
+                        : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
+                    }`}
+                    title="Toggle Epistemic Interrogation & Deduction Console"
+                  >
+                    <Brain size={13} className="text-amber-400" />
+                    <span className="hidden sm:inline">Interrogate</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isGenerating || !customActionInput.trim()}
+                    onClick={() => handleAdvanceBeat()}
+                    className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold rounded-xl uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0"
+                  >
+                    <Send size={12} />
+                    <span>Act</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         )}
       </div>
 

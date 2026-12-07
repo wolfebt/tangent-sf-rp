@@ -30,8 +30,7 @@ import { getTypePillStyle, ELEMENT_TYPES, normalizeElementType } from '../Elemen
 import { useStory } from '../../../context/CampaignContext';
 import { showToast } from '../../../context/ToastContext';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
-import { parseAimeAssetFile } from '../../../services/aimeAssetFileService';
-import { batchIngestElementFiles } from '../../../services/elementIngestionService';
+import { batchIngestAimeFiles } from '../../../services/aimeAssetFileService';
 import { AudioService } from '../../../services/audioService';
 import { getBreadcrumbPath } from '../../../utils/scenarioTreeEngine.js';
 
@@ -411,7 +410,7 @@ export const ScenarioOutlinerRail = ({
   isStoryReadOnly: propIsReadOnly,
   perspectiveMode = 'architect'
 }) => {
-  const { undoScenarioTree, redoScenarioTree, deleteSavedElement, updateSavedElement: contextUpdateSavedElement, addStory: contextAddStory, isStoryReadOnly: ctxReadOnly = false } = useStory();
+  const { undoScenarioTree, redoScenarioTree, deleteSavedElement, updateSavedElement: contextUpdateSavedElement, batchUpdateSavedElements, addStory: contextAddStory, isStoryReadOnly: ctxReadOnly = false } = useStory();
   const isStoryReadOnly = propIsReadOnly ?? ctxReadOnly;
   const updateSavedElement = propUpdateSavedElement || contextUpdateSavedElement;
   const addStory = propAddStory || contextAddStory;
@@ -470,7 +469,7 @@ export const ScenarioOutlinerRail = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [undoScenarioTree, redoScenarioTree]);
 
-  // File import processor for .aime, .json, .md files
+  // File import processor for .aime, .json, .zip, .md files
   const processImportFiles = async (files) => {
     if (isStoryReadOnly) {
       showToast?.({ type: 'warning', text: 'Story is read-only; imports are disabled.' });
@@ -480,35 +479,33 @@ export const ScenarioOutlinerRail = ({
     let elementCount = 0;
     let scenarioCount = 0;
 
-    for (const file of Array.from(files)) {
-      try {
-        const text = await file.text();
-        const parsed = parseAimeAssetFile(text, file.name);
-        if (parsed) {
-          if (parsed.type === 'Scenario' || parsed.type === 'Adventure') {
-            if (typeof addStory === 'function') {
-              addStory(parsed);
-              scenarioCount++;
-            }
-          } else {
-            if (typeof updateSavedElement === 'function') {
-              updateSavedElement(parsed.id, parsed);
-              elementCount++;
-            }
-          }
+    const results = await batchIngestAimeFiles(files);
+    const elementsToSave = [];
+
+    for (const res of results) {
+      if (!res.success || !res.element) {
+        console.warn('Direct file parse failed for', res.fileName, res.error);
+        continue;
+      }
+      const parsed = res.element;
+      if (!res.fromBundle && (parsed.type === 'Scenario' || parsed.type === 'Adventure')) {
+        if (typeof addStory === 'function') {
+          addStory(parsed);
+          scenarioCount++;
         }
-      } catch (err) {
-        console.warn('Direct file parse failed for', file.name, err);
-        try {
-          const batch = await batchIngestElementFiles([file]);
-          if (batch[0]?.success && batch[0]?.element) {
-            if (typeof updateSavedElement === 'function') {
-              updateSavedElement(batch[0].element.id, batch[0].element);
-              elementCount++;
-            }
-          }
-        } catch (e2) {
-          console.error('Batch ingest fallback failed:', e2);
+      } else {
+        elementsToSave.push(parsed);
+      }
+    }
+
+    if (elementsToSave.length > 0) {
+      if (elementsToSave.length > 1 && typeof batchUpdateSavedElements === 'function') {
+        const savedList = await batchUpdateSavedElements(elementsToSave);
+        elementCount = Array.isArray(savedList) ? savedList.length : elementsToSave.length;
+      } else if (typeof updateSavedElement === 'function') {
+        for (const el of elementsToSave) {
+          const saved = await updateSavedElement(el.id, el);
+          if (saved !== false && saved !== null) elementCount++;
         }
       }
     }
@@ -726,7 +723,7 @@ export const ScenarioOutlinerRail = ({
         type="file"
         ref={fileInputRef}
         multiple
-        accept=".aime,.json,.world,.persona,.setting,.species,.tech,.philosophy,.scene,.faction,.item,.lore,.md,.txt"
+        accept=".aime,.json,.zip,.world,.persona,.setting,.species,.tech,.philosophy,.scene,.faction,.item,.lore,.md,.txt"
         className="hidden"
         onChange={(e) => {
           if (e.target.files?.length) {
@@ -744,7 +741,7 @@ export const ScenarioOutlinerRail = ({
             Drop Files to Import
           </span>
           <span className="text-[10px] text-cyan-300 mt-1 font-mono">
-            .aime, .json, .md elements &amp; scenarios
+            .aime, .json, .zip, .md elements &amp; scenarios
           </span>
         </div>
       )}

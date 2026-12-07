@@ -19,7 +19,9 @@ import {
   CheckCircle2,
   CircleDashed,
   Layers,
-  ChevronRight
+  ChevronRight,
+  LayoutGrid,
+  List
 } from 'lucide-react';
 import { CATALOG_CATEGORIES } from '../utils/assetAggregator';
 import { AudioService } from '../../../../services/audioService';
@@ -35,6 +37,19 @@ export const AssetSelectionCatalogRail = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'scripted' | 'unassigned'
+  const [viewMode, setViewMode] = useState(() => {
+    try {
+      return localStorage.getItem('tangent_ade_scripts_rail_view_mode') || 'card';
+    } catch {
+      return 'card';
+    }
+  });
+  const handleSetViewMode = (mode) => {
+    setViewMode(mode);
+    try {
+      localStorage.setItem('tangent_ade_scripts_rail_view_mode', mode);
+    } catch {}
+  };
 
   // Category counts computation
   const categoryCounts = useMemo(() => {
@@ -198,7 +213,7 @@ export const AssetSelectionCatalogRail = ({
       <div className="flex-1 min-w-0 h-full flex flex-col bg-[#080d16]">
         {/* Header Bar */}
         <div className="p-3 border-b border-slate-800 bg-[#0c121e] space-y-2">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 min-w-0">
               <span className="text-xs font-mono font-bold text-slate-300 truncate uppercase">
                 {selectedCategoryObj?.label || 'All Assets'}
@@ -206,6 +221,37 @@ export const AssetSelectionCatalogRail = ({
               <span className="text-[10px] font-mono text-slate-500">
                 ({filteredAssets.length})
               </span>
+            </div>
+
+            <div className="flex items-center gap-0.5 bg-slate-950 p-0.5 rounded-lg border border-slate-800 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleSetViewMode('card')}
+                aria-pressed={viewMode === 'card'}
+                aria-label="Card View"
+                title="Card View"
+                className={`p-1 rounded transition-colors cursor-pointer ${
+                  viewMode === 'card'
+                    ? 'bg-purple-950 text-purple-300 border border-purple-500/40'
+                    : 'text-slate-500 hover:text-slate-300'
+                }`}
+              >
+                <LayoutGrid size={12} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSetViewMode('list')}
+                aria-pressed={viewMode === 'list'}
+                aria-label="List View"
+                title="List View"
+                className={`p-1 rounded transition-colors cursor-pointer ${
+                  viewMode === 'list'
+                    ? 'bg-purple-950 text-purple-300 border border-purple-500/40'
+                    : 'text-slate-500 hover:text-slate-300'
+                }`}
+              >
+                <List size={12} aria-hidden="true" />
+              </button>
             </div>
           </div>
 
@@ -278,6 +324,41 @@ export const AssetSelectionCatalogRail = ({
           ) : (
             filteredAssets.map(asset => {
               const isSelected = asset.id === selectedAssetId;
+              if (viewMode === 'list') {
+                return (
+                  <div
+                    key={asset.id}
+                    onClick={() => handleAssetClick(asset)}
+                    className={`px-2.5 py-2 rounded-lg border transition-all cursor-pointer flex items-center justify-between gap-2 group ${
+                      isSelected
+                        ? 'bg-purple-950/40 border-purple-500/70 ring-1 ring-purple-400/40'
+                        : 'bg-slate-900/40 border-slate-800/70 hover:border-slate-700 hover:bg-slate-900/80'
+                    }`}
+                  >
+                    <div className="flex items-start gap-1.5 min-w-0 flex-1">
+                      <span className="shrink-0 mt-0.5">{getCategoryIcon(asset.catalogCategory)}</span>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-bold text-xs text-white break-words leading-snug group-hover:text-purple-200 transition-colors">
+                          {asset.title}
+                        </div>
+                        <div className="text-[10px] font-mono text-slate-400 truncate mt-0.5">
+                          {asset.role ? `${asset.role}` : asset.type}
+                          {asset.tier ? ` · ${asset.tier}` : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <span className={`shrink-0 text-[9px] font-mono px-1.5 py-0.2 rounded-full border flex items-center gap-1 ${
+                      asset.isScripted
+                        ? 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40'
+                        : 'bg-slate-950 text-slate-500 border-slate-800'
+                    }`}>
+                      {asset.isScripted ? <CheckCircle2 size={9} className="text-emerald-400" /> : <CircleDashed size={9} className="text-slate-500" />}
+                      <span>{asset.isScripted ? 'Scripted' : 'Idle'}</span>
+                    </span>
+                  </div>
+                );
+              }
+
               return (
                 <div
                   key={asset.id}
@@ -288,12 +369,18 @@ export const AssetSelectionCatalogRail = ({
                       : 'bg-slate-900/50 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/90'
                   }`}
                 >
-                  {/* Header Row: Title & Script Status */}
-                  <div className="flex items-center justify-between gap-1.5">
+                  {/* Top Row: Asset Name Only */}
+                  <div className="font-bold text-xs text-white break-words leading-snug group-hover:text-purple-200 transition-colors">
+                    {asset.title}
+                  </div>
+
+                  {/* Badges & Status Row Under Name */}
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <div className="flex items-center gap-1.5 min-w-0">
                       <span className="shrink-0">{getCategoryIcon(asset.catalogCategory)}</span>
-                      <span className="font-bold text-xs text-white truncate group-hover:text-purple-200 transition-colors">
-                        {asset.title}
+                      <span className="text-[10px] font-mono text-slate-400">
+                        {asset.role ? `${asset.role}` : asset.type}
+                        {asset.tier ? ` · ${asset.tier}` : ''}
                       </span>
                     </div>
 
@@ -316,16 +403,12 @@ export const AssetSelectionCatalogRail = ({
                     </span>
                   </div>
 
-                  {/* Sub-label & Summary */}
-                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                    <span className="truncate max-w-[140px] text-slate-400">
-                      {asset.role ? `${asset.role}` : asset.type}
-                      {asset.tier ? ` · ${asset.tier}` : ''}
-                    </span>
-                    <span className="text-[9.5px] truncate max-w-[120px] text-cyan-400/90">
+                  {/* Script Summary Under Labels */}
+                  {asset.scriptSummary && (
+                    <div className="text-[9.5px] font-mono text-cyan-400/90 truncate">
                       {asset.scriptSummary}
-                    </span>
-                  </div>
+                    </div>
+                  )}
                 </div>
               );
             })

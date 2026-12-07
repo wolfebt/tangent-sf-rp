@@ -2850,6 +2850,134 @@ export const StoryProvider = ({ children }) => {
     return updatedElem;
   };
 
+  const batchUpdateSavedElements = async (elementsList, { onProgress } = {}) => {
+    if (isStoryReadOnlyRef.current || !Array.isArray(elementsList) || elementsList.length === 0) {
+      return [];
+    }
+
+    const existingById = new Map();
+    for (const item of allElementsCatalogRef.current || []) {
+      if (item?.id) existingById.set(item.id, item);
+    }
+
+    const userHandle = localStorage.getItem('userHandle');
+    const now = new Date().toISOString();
+    const preparedMap = new Map();
+
+    for (const rawElem of elementsList) {
+      if (!rawElem || typeof rawElem !== 'object') continue;
+      const rawId = rawElem.id || `elem_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const safeId = sanitizeElementDocId(rawId);
+      const existingElem = existingById.get(safeId) || existingById.get(rawId);
+
+      if (
+        existingElem &&
+        existingElem.authorUid &&
+        existingElem.authorUid !== 'local' &&
+        (!currentUser || (existingElem.authorUid !== currentUser.uid && existingElem.creatorId !== currentUser.uid))
+      ) {
+        continue;
+      }
+
+      const resolvedStoryId =
+        rawElem.storyId !== undefined
+          ? rawElem.storyId
+          : (existingElem?.storyId !== undefined ? existingElem.storyId : (universeStateRef.current?.id || null));
+      const resolvedIsPublic =
+        rawElem.isPublic !== undefined ? Boolean(rawElem.isPublic) : Boolean(existingElem?.isPublic);
+
+      const taggedUpdates = attachCreatorTag(rawElem, userHandle, currentUser);
+      const updatedElem = existingElem
+        ? attachCreatorTag({
+            ...existingElem,
+            ...taggedUpdates,
+            id: safeId,
+            storyId: resolvedStoryId,
+            isPublic: resolvedIsPublic,
+            updatedAt: now
+          }, userHandle, currentUser)
+        : attachCreatorTag({
+            ...taggedUpdates,
+            id: safeId,
+            storyId: resolvedStoryId,
+            isPublic: resolvedIsPublic,
+            updatedAt: now,
+            authorHandle: currentUser ? getEffectiveUserHandle(currentUser) : 'Local User',
+            authorUid: currentUser?.uid || 'local',
+            creatorId: taggedUpdates.creatorId || currentUser?.uid || 'local'
+          }, userHandle, currentUser);
+
+      preparedMap.set(safeId, updatedElem);
+      existingById.set(safeId, updatedElem);
+    }
+
+    const preparedElements = Array.from(preparedMap.values());
+    if (preparedElements.length === 0) return [];
+
+    // Single state & local storage update for all imported elements
+    setAllElementsCatalog(prev => {
+      const catalogMap = new Map(prev.map(e => [e.id, e]));
+      for (const elem of preparedElements) {
+        catalogMap.set(elem.id, elem);
+      }
+      const updated = Array.from(catalogMap.values());
+      StorageService.setItem('tangent_elements_catalog', updated);
+      return updated;
+    });
+
+    // Single pass scenario tree sync if any updated IDs exist in current story
+    if (!isStoryReadOnlyRef.current) {
+      const containsAnyId = (nodes) => {
+        for (const n of nodes || []) {
+          if (preparedMap.has(n.id)) return true;
+          if (n.children && containsAnyId(n.children)) return true;
+        }
+        return false;
+      };
+      if (containsAnyId(universeStateRef.current?.scenarios || [])) {
+        setUniverseState(prev => {
+          const updateTree = (nodes) =>
+            nodes.map(node => {
+              const matched = preparedMap.get(node.id);
+              const nextNode = matched ? { ...node, ...matched, id: node.id } : node;
+              if (nextNode.children && nextNode.children.length > 0) {
+                return { ...nextNode, children: updateTree(nextNode.children) };
+              }
+              return nextNode;
+            });
+          if (prev.scenarios && containsAnyId(prev.scenarios)) {
+            return { ...prev, scenarios: updateTree(prev.scenarios) };
+          }
+          return prev;
+        });
+        setIsDirty(true);
+      }
+    }
+
+    if (currentUser && db) {
+      try {
+        const offloadedElements = [];
+        for (let i = 0; i < preparedElements.length; i += 25) {
+          const slice = preparedElements.slice(i, i + 25);
+          const processed = await Promise.all(
+            slice.map(elem => offloadElementBinaryFields(elem, { userId: currentUser.uid }))
+          );
+          offloadedElements.push(...processed);
+        }
+        const operations = offloadedElements.map(elem => ({
+          ref: doc(db, 'story_elements', elem.id),
+          data: elem,
+          merge: true
+        }));
+        await commitChunkedBatches(operations, 450, onProgress);
+      } catch (e) {
+        console.warn('Batch element update to Firestore failed:', e);
+      }
+    }
+
+    return preparedElements;
+  };
+
   // Story Gallery Situational & Temporary Modifier Management
   const addGalleryModifier = (modifier) => {
     if (isStoryReadOnlyRef.current || !modifier || typeof modifier !== 'object') return;
@@ -2928,6 +3056,7 @@ export const StoryProvider = ({ children }) => {
     deleteStoryProject,
     deleteSavedElement,
     updateSavedElement,
+    batchUpdateSavedElements,
     enforceElementNames,
     saveAllElementsIndependently,
     saveAllMapsIndependently,
@@ -3025,6 +3154,7 @@ export const StoryProvider = ({ children }) => {
     deleteStoryProject: (...args) => actionsRef.current.deleteStoryProject(...args),
     deleteSavedElement: (...args) => actionsRef.current.deleteSavedElement(...args),
     updateSavedElement: (...args) => actionsRef.current.updateSavedElement(...args),
+    batchUpdateSavedElements: (...args) => actionsRef.current.batchUpdateSavedElements(...args),
     enforceElementNames: (...args) => actionsRef.current.enforceElementNames(...args),
     saveAllElementsIndependently: (...args) => actionsRef.current.saveAllElementsIndependently(...args),
     saveAllMapsIndependently: (...args) => actionsRef.current.saveAllMapsIndependently(...args),

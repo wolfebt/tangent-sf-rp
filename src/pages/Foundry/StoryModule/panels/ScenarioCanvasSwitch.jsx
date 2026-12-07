@@ -99,6 +99,7 @@ export default function ScenarioCanvasSwitch({
 
   const isOperatorPerspective = perspectiveMode === 'operator';
   const safeDeleteElement = isOperatorPerspective ? undefined : handleDeleteElement;
+  const isInteractivePlay = scenarioWorkspaceTab === 'play' || scenarioWorkspaceTab === 'interactive';
 
   const operatorPerspectiveBanner = isOperatorPerspective ? (
     <div
@@ -111,7 +112,7 @@ export default function ScenarioCanvasSwitch({
     </div>
   ) : null;
 
-  if (!activeNode && scenarioWorkspaceTab !== 'interactive') {
+  if (!activeNode && !isInteractivePlay) {
     return (
       <div className="flex-1 flex flex-col bg-[#090d16] font-mono select-none">
         {operatorPerspectiveBanner}
@@ -138,15 +139,13 @@ export default function ScenarioCanvasSwitch({
     );
   }
 
-  if (!activeNode && scenarioWorkspaceTab === 'interactive') {
+  if (!activeNode && isInteractivePlay) {
     return (
       <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#080c14] font-mono">
         <Suspense fallback={<div className="flex-1 flex items-center justify-center text-cyan-400 font-mono text-xs">Loading Interactive Story Studio...</div>}>
           <InteractiveStoryStudio
             activeNode={null}
             onSelectScenario={(id) => setActiveScenarioId(id)}
-            linkedMap={linkedMap}
-            allAvailableMaps={allAvailableMaps}
           />
         </Suspense>
       </div>
@@ -233,8 +232,8 @@ export default function ScenarioCanvasSwitch({
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden bg-[#090d16] relative min-w-0 font-mono">
       {operatorPerspectiveBanner}
-      {/* ── LIVE SESSION COCKPIT HUD (Shown only in studioMode === 'live_session' when not in full stage or operator mode) ── */}
-      {!isFullStage && studioMode === 'live_session' && !isOperatorPerspective && (
+      {/* ── LIVE SESSION COCKPIT HUD (Shown only in studioMode === 'live_session' when not in full stage, interactive play, or operator mode) ── */}
+      {!isFullStage && !isInteractivePlay && studioMode === 'live_session' && !isOperatorPerspective && (
         <div className="bg-gradient-to-r from-rose-950/40 via-slate-950 to-purple-950/40 border-b border-rose-500/40 p-2.5 px-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shrink-0 text-xs shadow-lg">
           {/* Left: Architect Read-Aloud Prompt */}
           <div className="flex-1 min-w-0 flex items-start gap-2.5">
@@ -296,7 +295,7 @@ export default function ScenarioCanvasSwitch({
       )}
 
       {/* SPLIT VIEW: SIDE-BY-SIDE MANUSCRIPT/TACTICAL + TACTICAL STAGE (including 100/0 & 0/100 focus) */}
-      {isSplitView ? (
+      {isSplitView && !isInteractivePlay ? (
         viewportSplit === 'story_full' ? (
           <div className="h-full w-full overflow-hidden bg-[#090d16] flex flex-col min-w-0 flex-1">
             {scenarioWorkspaceTab === 'tactical' ? (

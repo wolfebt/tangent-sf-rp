@@ -17,7 +17,10 @@ import {
   Sparkles, 
   ExternalLink,
   Tag,
-  CheckCircle2
+  CheckCircle2,
+  LayoutGrid,
+  List,
+  ChevronDown
 } from 'lucide-react';
 import { useStory } from '../../../../context/CampaignContext';
 import { useDBM } from '../../../../context/DBMContext';
@@ -41,6 +44,35 @@ export default function ElementsTab({ activeNode, onInsertElementMention }) {
 
   const [search, setSearch] = useState('');
   const [selectedType, setSelectedType] = useState('All');
+  const [viewMode, setViewMode] = useState(() => {
+    try {
+      return localStorage.getItem('tangent_ade_weaver_elements_view_mode') || 'card';
+    } catch {
+      return 'card';
+    }
+  });
+  const handleSetViewMode = (mode) => {
+    setViewMode(mode);
+    try {
+      localStorage.setItem('tangent_ade_weaver_elements_view_mode', mode);
+    } catch {}
+  };
+  const [isCategoryFilterOpen, setIsCategoryFilterOpen] = useState(() => {
+    try {
+      return localStorage.getItem('tangent_ade_weaver_cat_filter_open') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+  const toggleCategoryFilterOpen = () => {
+    setIsCategoryFilterOpen((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('tangent_ade_weaver_cat_filter_open', String(next));
+      } catch {}
+      return next;
+    });
+  };
 
   const unifiedCatalog = useMemo(() => {
     return buildUnifiedAdeCatalog({
@@ -124,7 +156,7 @@ export default function ElementsTab({ activeNode, onInsertElementMention }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Search box */}
           <div className="relative">
             <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
@@ -135,6 +167,37 @@ export default function ElementsTab({ activeNode, onInsertElementMention }) {
               placeholder="Search elements..."
               className="bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 w-44 sm:w-56"
             />
+          </div>
+
+          <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
+            <button
+              type="button"
+              onClick={() => handleSetViewMode('card')}
+              aria-pressed={viewMode === 'card'}
+              aria-label="Card View"
+              title="Card Grid View"
+              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                viewMode === 'card'
+                  ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
+                  : 'text-slate-500 hover:text-slate-300'
+              }`}
+            >
+              <LayoutGrid size={14} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSetViewMode('list')}
+              aria-pressed={viewMode === 'list'}
+              aria-label="List View"
+              title="List View"
+              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                viewMode === 'list'
+                  ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
+                  : 'text-slate-500 hover:text-slate-300'
+              }`}
+            >
+              <List size={14} aria-hidden="true" />
+            </button>
           </div>
 
           {/* Create Button */}
@@ -150,26 +213,58 @@ export default function ElementsTab({ activeNode, onInsertElementMention }) {
         </div>
       </div>
 
-      {/* Category Filter Pills */}
-      <div className="p-2 px-4 bg-[#070b13] border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
-        {categories.map((cat) => (
+      {/* Scrollable Catalog Area (Collapsible Filter Block + Elements Grid/List) */}
+      <div
+        className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4"
+        data-testid="weaver-elements-scroll"
+      >
+        {/* Collapsible Category Filter Block */}
+        <search aria-label="Element category filters" className="rounded-xl bg-[#070b13] border border-slate-800/90 font-mono text-xs">
           <button
-            key={cat}
             type="button"
-            onClick={() => setSelectedType(cat)}
-            className={`px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide transition-all cursor-pointer shrink-0 ${
-              selectedType === cat
-                ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/50 shadow-xs'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900 border border-transparent'
-            }`}
+            onClick={toggleCategoryFilterOpen}
+            aria-expanded={isCategoryFilterOpen}
+            aria-controls="weaver-elements-category-panel"
+            className="w-full flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-left cursor-pointer hover:bg-slate-900/50 rounded-xl transition-colors"
           >
-            {cat}
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
+              <ChevronDown
+                size={13}
+                aria-hidden="true"
+                className={`text-cyan-400 transition-transform duration-150 shrink-0 ${isCategoryFilterOpen ? '' : '-rotate-90'}`}
+              />
+              <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Category Filter:</span>
+              {!isCategoryFilterOpen && (
+                <span className="px-2 py-0.5 rounded-md bg-cyan-950 text-cyan-300 border border-cyan-500/40 uppercase font-bold text-[10px]">
+                  {selectedType}
+                </span>
+              )}
+            </div>
+            <span className="text-[10px] text-slate-400">
+              {filteredElements.length} element{filteredElements.length === 1 ? '' : 's'}
+            </span>
           </button>
-        ))}
-      </div>
 
-      {/* Elements Grid */}
-      <div className="flex-1 overflow-y-auto p-4 md:p-6">
+          {isCategoryFilterOpen && (
+            <div id="weaver-elements-category-panel" className="flex flex-wrap items-center gap-1.5 px-3.5 pb-2.5 pt-0.5">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedType(cat)}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide transition-all cursor-pointer shrink-0 ${
+                    selectedType === cat
+                      ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/50 shadow-xs'
+                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900 border border-slate-800/70'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          )}
+        </search>
+
         {filteredElements.length === 0 ? (
           <div className="p-8 text-center border border-dashed border-slate-800 rounded-2xl bg-slate-900/20 space-y-2">
             <Layers size={28} className="mx-auto text-slate-700" />
@@ -179,6 +274,137 @@ export default function ElementsTab({ activeNode, onInsertElementMention }) {
             <p className="text-[11px] text-slate-600 max-w-sm mx-auto">
               Change the search query or category filter, or forge a new element above.
             </p>
+          </div>
+        ) : viewMode === 'list' ? (
+          <div className="bg-[#121722]/90 border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left font-mono text-xs text-slate-300">
+                <thead className="bg-slate-950/80 border-b border-slate-800 text-[10px] uppercase text-slate-400 tracking-wider">
+                  <tr>
+                    <th className="py-3 px-4">Element Name</th>
+                    <th className="py-3 px-4">Type &amp; Source</th>
+                    <th className="py-3 px-4">Description</th>
+                    <th className="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60">
+                  {filteredElements.map((elem) => {
+                    const pill = getTypePillStyle(elem.type || 'Custom');
+                    const pillClasses = typeof pill === 'string' ? pill : `${pill?.bg || ''} ${pill?.border || ''} ${pill?.text || ''}`;
+                    const mentioned = isMentionedInStory(elem);
+
+                    return (
+                      <tr
+                        key={elem.id}
+                        draggable
+                        onDragStart={(e) => handleDragStart(e, elem)}
+                        className={`transition-colors cursor-grab active:cursor-grabbing ${
+                          mentioned ? 'bg-cyan-950/20 hover:bg-cyan-950/35' : 'hover:bg-slate-800/40'
+                        }`}
+                        title="Drag this element into the story canvas to insert a live wiki mention"
+                      >
+                        <td className="py-3 px-4 font-bold text-slate-100 min-w-[160px]">
+                          <div className="flex items-start gap-1.5">
+                            <Move size={11} className="text-slate-500 shrink-0 mt-0.5" />
+                            <span className="break-words whitespace-normal leading-snug">
+                              {elem.title || 'Untitled Element'}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="py-3 px-4 whitespace-nowrap">
+                          <div className="flex flex-wrap items-center gap-1">
+                            <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase border ${pillClasses}`}>
+                              {elem.type || 'Asset'}
+                            </span>
+                            {elem.sourceLabel && (
+                              <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-slate-950 border border-slate-700 text-cyan-300 font-bold uppercase">
+                                {elem.sourceLabel}
+                              </span>
+                            )}
+                            {mentioned && (
+                              <span className="text-[9px] text-cyan-400 font-bold inline-flex items-center gap-0.5" title="Mentioned in current story">
+                                <CheckCircle2 size={10} />
+                                <span>Linked</span>
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="py-3 px-4 text-[11px] text-slate-400 font-sans max-w-sm">
+                          <div className="line-clamp-1">{elem.fields?.description || elem.fields?.oneLinePitch || 'No description provided.'}</div>
+                        </td>
+                        <td className="py-3 px-4 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1.5">
+                            {typeof onInsertElementMention === 'function' && (
+                              <button
+                                type="button"
+                                disabled={isStoryReadOnly || !activeNode}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (isStoryReadOnly || !activeNode) return;
+                                  AudioService.playTerminalBeep(1080, 0.03);
+                                  onInsertElementMention(elem);
+                                }}
+                                className="px-2 py-0.5 rounded-lg bg-cyan-950/80 hover:bg-cyan-900 disabled:opacity-40 disabled:cursor-not-allowed border border-cyan-500/40 text-cyan-300 font-bold text-[9.5px] uppercase tracking-wide inline-flex items-center gap-1 cursor-pointer transition-colors"
+                              >
+                                <Plus size={10} />
+                                <span>Insert Mention</span>
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                useAdeStore.getState().setEditingElement(elem);
+                              }}
+                              className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
+                              title="Edit in Element Forge"
+                            >
+                              <Edit3 size={12} />
+                            </button>
+                            {elem.isPinnedToModule && (elem.isCortexAsset || elem.isFolioPersona) ? (
+                              <button
+                                type="button"
+                                disabled={isStoryReadOnly}
+                                onClick={async (e) => {
+                                  e.stopPropagation();
+                                  if (isStoryReadOnly || !deleteSavedElement) return;
+                                  await deleteSavedElement(elem.moduleElementId || elem.id);
+                                }}
+                                className="px-1.5 py-0.5 rounded bg-emerald-950/60 hover:bg-emerald-900/60 disabled:opacity-40 border border-emerald-500/40 text-[9px] text-emerald-300 font-bold uppercase transition-colors cursor-pointer"
+                              >
+                                Unpin
+                              </button>
+                            ) : !elem.isCortexAsset && !elem.isFolioPersona && !elem.fields?.dbmRef ? (
+                              <button
+                                type="button"
+                                disabled={isStoryReadOnly}
+                                onClick={async (e) => {
+                                  e.stopPropagation();
+                                  if (isStoryReadOnly || !deleteSavedElement) return;
+                                  const confirmed = await showConfirm({
+                                    title: 'Delete Element',
+                                    message: `Delete "${elem.title}"?`,
+                                    confirmText: 'Delete',
+                                    danger: true
+                                  });
+                                  if (confirmed) {
+                                    deleteSavedElement(elem.id);
+                                  }
+                                }}
+                                className="p-1 rounded hover:bg-red-950/40 disabled:opacity-40 text-slate-500 hover:text-red-400 transition-colors cursor-pointer"
+                                title="Delete Story Module Element"
+                              >
+                                <Trash2 size={12} />
+                              </button>
+                            ) : null}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -200,9 +426,13 @@ export default function ElementsTab({ activeNode, onInsertElementMention }) {
                   title="Drag this element into the story canvas to insert a live wiki mention"
                 >
                   <div className="space-y-1.5">
-                    {/* Header badge & title */}
-                    <div className="flex items-center justify-between gap-1.5">
-                      <div className="flex items-center gap-1">
+                    <h4 className="text-xs font-bold text-slate-100 break-words leading-snug group-hover:text-cyan-300 transition-colors">
+                      {elem.title || 'Untitled Element'}
+                    </h4>
+
+                    {/* Labels & status row beneath the name */}
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1">
                         <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase border ${pillClasses}`}>
                           {elem.type || 'Asset'}
                         </span>
@@ -212,7 +442,7 @@ export default function ElementsTab({ activeNode, onInsertElementMention }) {
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+                      <div className="flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity shrink-0">
                         {mentioned && (
                           <span className="text-[9px] text-cyan-400 font-bold flex items-center gap-0.5" title="Mentioned in current story">
                             <CheckCircle2 size={11} />
@@ -222,10 +452,6 @@ export default function ElementsTab({ activeNode, onInsertElementMention }) {
                         <Move size={11} className="text-slate-500" />
                       </div>
                     </div>
-
-                    <h4 className="text-xs font-bold text-slate-100 truncate group-hover:text-cyan-300 transition-colors">
-                      {elem.title || 'Untitled Element'}
-                    </h4>
 
                     <p className="text-[11px] text-slate-400 line-clamp-2 font-sans">
                       {elem.fields?.description || elem.fields?.oneLinePitch || 'No description provided.'}

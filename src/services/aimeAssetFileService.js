@@ -15,6 +15,9 @@
 
 import { getElementFileExtension, normalizeElementType, AIME_CORE_ELEMENT_TYPES } from '../pages/Foundry/ElementForge/elementSchemas.js';
 import { parseElementMarkdown } from './elementIngestionService.js';
+import { normalizeLorebookFields } from '../utils/lorebookNormalization.js';
+import { sanitizeElementDocId } from '../utils/adeElementPersistence.js';
+import { extractZipEntries, isZipFile } from '../utils/zipArchiveReader.js';
 
 export const AIME_SCHEMA_URL = 'https://tangent-rpg.com/schemas/aime-asset-v1.json';
 export const AIME_VERSION = '1.0';
@@ -137,7 +140,7 @@ export function serializeAimeAsset(element) {
 function sanitizeImportedElementDraft(rawElement, fallbackType = 'Persona') {
   const rawType = rawElement?.type || fallbackType;
   const resolvedType = rawType === 'Technology' ? 'Technology' : normalizeElementType(rawType);
-  const cleanFields = { ...(rawElement?.fields || {}) };
+  const cleanFields = normalizeLorebookFields(rawElement?.fields || {});
   delete cleanFields.dbmRef;
   delete cleanFields.dbmId;
   delete cleanFields.dbmCategory;
@@ -160,6 +163,161 @@ function sanitizeImportedElementDraft(rawElement, fallbackType = 'Persona') {
   return copy;
 }
 
+function isElementLikeObject(item) {
+  return Boolean(
+    item &&
+    typeof item === 'object' &&
+    !Array.isArray(item) &&
+    (item.assetType || item.type || item.traits || item.fields)
+  );
+}
+
+/**
+ * Extracts multi-element arrays from AIME bundles (.aime, v12 campaign suites, or JSON arrays).
+ * Excludes full Story Foundry module packages (which contain scenarios/maps/meta.format='tangent-module').
+ * @param {any} parsedData
+ * @returns {{ isBundle: boolean, items: Array<Object>, title: string }}
+ */
+export function extractBundleElements(parsedData) {
+  if (!parsedData || typeof parsedData !== 'object') {
+    return { isBundle: false, items: [], title: '' };
+  }
+
+  if (Array.isArray(parsedData)) {
+    if (parsedData.length > 0 && parsedData.every((item) => item && typeof item === 'object' && (item.assetType || item.type))) {
+      return { isBundle: true, items: parsedData, title: 'AIME Asset Array' };
+    }
+    return { isBundle: false, items: [], title: '' };
+  }
+
+  if (Array.isArray(parsedData.assets)) {
+    const looksLikeAimeBundle =
+      parsedData.bundleType === 'AimeAssetBundle' ||
+      Boolean(parsedData.$schema?.includes('aime-bundle')) ||
+      Boolean(parsedData.aimeVersion) ||
+      parsedData.assets.some(isElementLikeObject);
+    if (looksLikeAimeBundle) {
+      return {
+        isBundle: true,
+        items: parsedData.assets,
+        title: parsedData.bundleTitle || parsedData.campaignTitle || 'AIME Asset Bundle'
+      };
+    }
+  }
+
+  const isModulePackage =
+    parsedData?.meta?.format === 'tangent-module' ||
+    (Array.isArray(parsedData.scenarios) && Array.isArray(parsedData.maps));
+
+  if (!isModulePackage && Array.isArray(parsedData.elements)) {
+    const hasBundleMarkers =
+      Boolean(parsedData.$schema?.includes('aime-bundle')) ||
+      Boolean(parsedData.aimeVersion) ||
+      Boolean(parsedData.bundleVersion) ||
+      Boolean(parsedData.campaignTitle) ||
+      parsedData.elements.some(isElementLikeObject);
+    if (hasBundleMarkers) {
+      return {
+        isBundle: true,
+        items: parsedData.elements,
+        title: parsedData.campaignTitle || parsedData.bundleTitle || 'AIME Campaign Suite'
+      };
+    }
+  }
+
+  return { isBundle: false, items: [], title: '' };
+}
+
+/**
+ * Normalizes a parsed AIME JSON object into a standalone Tangent Element draft.
+ * @param {Object} data
+ * @param {string} [fileName='']
+ * @returns {Object}
+ */
+export function parseAimeAssetObject(data, fileName = '') {
+  if (!data || typeof data !== 'object') {
+    throw new Error('Parsed asset payload must be a JSON object.');
+  }
+  const lowerName = fileName.toLowerCase();
+
+  // Check if it's an AIME portable asset format
+  if (data.aimeVersion || data.$schema?.includes('aime-asset') || data.assetType || data.traits || data.assetHub) {
+    const rawAssetType = data.assetType || data.type || detectTypeFromExtension(lowerName) || 'Persona';
+    const assetType = rawAssetType === 'Technology' ? 'Technology' : normalizeElementType(rawAssetType);
+    const traits = data.traits || data.fields || {};
+    const rpgExt = data.rpgExtensions || {};
+    const assetHub = Array.isArray(data.assetHub)
+      ? data.assetHub
+      : Array.isArray(data.linkedElements)
+      ? data.linkedElements
+      : [];
+    const propertySubcategory =
+      data.propertySubcategory || traits.propertySubcategory || rpgExt.propertySubcategory || traits.itemCategory;
+    const metaphysicsSubcategory =
+      data.metaphysicsSubcategory || traits.metaphysicsSubcategory || rpgExt.metaphysicsSubcategory;
+    const personaSubcategory =
+      data.personaSubcategory || traits.personaSubcategory || rpgExt.personaSubcategory;
+
+    const mergedFields = {
+      ...traits,
+      ...rpgExt,
+      ...(propertySubcategory ? { propertySubcategory } : {}),
+      ...(metaphysicsSubcategory ? { metaphysicsSubcategory } : {}),
+      ...(personaSubcategory ? { personaSubcategory } : {})
+    };
+
+    const resolvedId = data.id
+      ? sanitizeElementDocId(data.id)
+      : `elem_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+
+    return sanitizeImportedElementDraft({
+      id: resolvedId,
+      title: data.title || data.name || traits.name || 'Untitled Element',
+      name: data.title || data.name || traits.name || 'Untitled Element',
+      type: assetType,
+      ...(propertySubcategory ? { propertySubcategory } : {}),
+      ...(metaphysicsSubcategory ? { metaphysicsSubcategory } : {}),
+      ...(personaSubcategory ? { personaSubcategory } : {}),
+      ...(data.imageUrl ? { imageUrl: data.imageUrl } : {}),
+      guidance: data.guidance || {},
+      fields: mergedFields,
+      customFields: data.customFields || traits.customFields || [],
+      assetHub,
+      linkedElements: assetHub.map(h => (typeof h === 'string' ? h : h.assetId)).filter(Boolean),
+      rpgExtensions: rpgExt,
+      content: data.content || '',
+      tags: data.tags || [],
+      createdAt: data.createdAt,
+      updatedAt: data.updatedAt
+    }, assetType);
+  }
+
+  // Check if standard Tangent JSON export
+  if (data.type === 'TangentStoryElement' && data.element) {
+    return sanitizeImportedElementDraft({
+      ...data.element,
+      id: data.element.id ? sanitizeElementDocId(data.element.id) : `elem_${Date.now()}`,
+      title: data.element.title || data.element.name || 'Imported Element',
+      name: data.element.title || data.element.name || 'Imported Element'
+    });
+  }
+
+  // Fallback generic JSON element
+  return sanitizeImportedElementDraft({
+    id: data.id ? sanitizeElementDocId(data.id) : `elem_${Date.now()}`,
+    title: data.title || data.name || 'Imported Asset',
+    name: data.title || data.name || 'Imported Asset',
+    type: data.type || detectTypeFromExtension(lowerName) || 'Persona',
+    ...(data.imageUrl ? { imageUrl: data.imageUrl } : {}),
+    fields: data.fields || data.traits || {},
+    guidance: data.guidance || {},
+    assetHub: Array.isArray(data.assetHub) ? data.assetHub : [],
+    customFields: Array.isArray(data.customFields) ? data.customFields : [],
+    content: data.content || '',
+    tags: data.tags || []
+  });
+}
+
 /**
  * Parses an imported file (portable JSON or Markdown) into a standard Tangent Element.
  * Imported assets are always sanitized as Campaign-local standalone drafts.
@@ -173,77 +331,17 @@ export function parseAimeAssetFile(fileContent, fileName = '') {
   }
 
   const trimmed = fileContent.trim();
-  const lowerName = fileName.toLowerCase();
 
   // 1. Try parsing as JSON (AIME portable asset or standard Tangent JSON)
   if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+    let data = null;
     try {
-      const data = JSON.parse(trimmed);
-
-      // Check if it's an AIME portable asset format
-      if (data.aimeVersion || data.$schema?.includes('aime-asset') || data.traits || data.assetHub) {
-        const rawAssetType = data.assetType || data.type || detectTypeFromExtension(lowerName) || 'Persona';
-        const assetType = rawAssetType === 'Technology' ? 'Technology' : normalizeElementType(rawAssetType);
-        const traits = data.traits || data.fields || {};
-        const assetHub = Array.isArray(data.assetHub)
-          ? data.assetHub
-          : Array.isArray(data.linkedElements)
-          ? data.linkedElements
-          : [];
-        const propertySubcategory = data.propertySubcategory || traits.propertySubcategory || traits.itemCategory;
-        const metaphysicsSubcategory = data.metaphysicsSubcategory || traits.metaphysicsSubcategory;
-        const personaSubcategory = data.personaSubcategory || traits.personaSubcategory;
-
-        return sanitizeImportedElementDraft({
-          id: data.id || `elem_${Date.now()}`,
-          title: data.title || data.name || traits.name || 'Untitled Element',
-          name: data.title || data.name || traits.name || 'Untitled Element',
-          type: assetType,
-          ...(propertySubcategory ? { propertySubcategory } : {}),
-          ...(metaphysicsSubcategory ? { metaphysicsSubcategory } : {}),
-          ...(personaSubcategory ? { personaSubcategory } : {}),
-          ...(data.imageUrl ? { imageUrl: data.imageUrl } : {}),
-          guidance: data.guidance || {},
-          fields: {
-            ...traits,
-            ...(data.rpgExtensions || {})
-          },
-          customFields: data.customFields || traits.customFields || [],
-          assetHub,
-          linkedElements: assetHub.map(h => (typeof h === 'string' ? h : h.assetId)).filter(Boolean),
-          rpgExtensions: data.rpgExtensions || {},
-          content: data.content || '',
-          tags: data.tags || [],
-          createdAt: data.createdAt,
-          updatedAt: data.updatedAt
-        }, assetType);
-      }
-
-      // Check if standard Tangent JSON export
-      if (data.type === 'TangentStoryElement' && data.element) {
-        return sanitizeImportedElementDraft({
-          ...data.element,
-          title: data.element.title || data.element.name || 'Imported Element',
-          name: data.element.title || data.element.name || 'Imported Element'
-        });
-      }
-
-      // Fallback generic JSON element
-      return sanitizeImportedElementDraft({
-        id: data.id || `elem_${Date.now()}`,
-        title: data.title || data.name || 'Imported Asset',
-        name: data.title || data.name || 'Imported Asset',
-        type: data.type || detectTypeFromExtension(lowerName) || 'Persona',
-        ...(data.imageUrl ? { imageUrl: data.imageUrl } : {}),
-        fields: data.fields || data.traits || {},
-        guidance: data.guidance || {},
-        assetHub: Array.isArray(data.assetHub) ? data.assetHub : [],
-        customFields: Array.isArray(data.customFields) ? data.customFields : [],
-        content: data.content || '',
-        tags: data.tags || []
-      });
-    } catch (e) {
-      // If JSON parsing fails, fall through to Markdown parsing
+      data = JSON.parse(trimmed);
+    } catch (_) {
+      data = null;
+    }
+    if (data && typeof data === 'object') {
+      return parseAimeAssetObject(data, fileName);
     }
   }
 
@@ -333,11 +431,48 @@ export function downloadAimeAssetBundle(elements, bundleTitle = 'project_lore_bu
   URL.revokeObjectURL(url);
 }
 
+function isNonElementZipDoc(entryPath) {
+  return /(?:^|\/)(?:readme|changelog|license|elements|.*master[_-]?index.*|00_.*index.*)\.(?:md|markdown|txt)$/i.test(entryPath);
+}
+
+function getZipEntryPriority(entryName) {
+  const lower = entryName.toLowerCase();
+  if (lower.endsWith('.aime')) return 0;
+  if (lower.endsWith('.json')) return 1;
+  if (detectTypeFromExtension(lower) || lower.endsWith('.element')) return 2;
+  if (lower.endsWith('.md') || lower.endsWith('.markdown')) return 3;
+  return -1;
+}
+
+function pushUniqueBundleItems(items, sourceLabel, results, seenIds) {
+  for (const rawItem of items) {
+    if (!rawItem || typeof rawItem !== 'object') continue;
+    try {
+      const extHint = rawItem.fileExtension || '.json';
+      const element = parseAimeAssetObject(rawItem, `${rawItem.title || 'asset'}${extHint}`);
+      if (seenIds && seenIds.has(element.id)) continue;
+      if (seenIds) seenIds.add(element.id);
+      results.push({
+        success: true,
+        fileName: `${sourceLabel} -> ${element.title}`,
+        element,
+        fromBundle: true
+      });
+    } catch (err) {
+      results.push({
+        success: false,
+        fileName: `${sourceLabel} -> ${rawItem.title || rawItem.id || 'asset'}`,
+        error: err.message
+      });
+    }
+  }
+}
+
 /**
  * Batch ingests multiple files (drag & drop or file picker).
- * Supports .persona, .setting, .world, .species, .tech, .philosophy, .scene, .aime, .json, .md.
+ * Supports .persona, .setting, .world, .species, .tech, .philosophy, .scene, .aime, .json, .zip, .md.
  * @param {Array<File>|FileList} fileList - List of files to process.
- * @returns {Promise<Array<{ success: boolean, fileName: string, element?: Object, error?: string }>>}
+ * @returns {Promise<Array<{ success: boolean, fileName: string, element?: Object, error?: string, fromBundle?: boolean }>>}
  */
 export async function batchIngestAimeFiles(fileList) {
   const results = [];
@@ -345,28 +480,68 @@ export async function batchIngestAimeFiles(fileList) {
 
   for (const file of files) {
     try {
-      const content = await file.text();
+      // Case A: ZIP archive ingestion pack (e.g. VOID_CRASH_ELEMENTS_INGESTION_PACK_v12.zip)
+      if (isZipFile(file)) {
+        const buffer = await file.arrayBuffer();
+        const entries = await extractZipEntries(buffer);
+        const candidates = entries
+          .filter(entry => !isNonElementZipDoc(entry.path))
+          .map(entry => ({ entry, priority: getZipEntryPriority(entry.name) }))
+          .filter(item => item.priority >= 0)
+          .sort((a, b) => a.priority - b.priority);
 
-      // Check if it's an AIME multi-asset bundle
-      if (file.name.endsWith('.aime') || (content.trim().startsWith('{') && content.includes('"bundleType": "AimeAssetBundle"'))) {
-        try {
-          const bundle = JSON.parse(content);
-          if (Array.isArray(bundle.assets)) {
-            for (const asset of bundle.assets) {
-              const element = parseAimeAssetFile(JSON.stringify(asset), `${asset.title || 'asset'}${asset.fileExtension || '.json'}`);
-              results.push({
-                success: true,
-                fileName: `${file.name} -> ${element.title}`,
-                element
-              });
+        const seenIds = new Set();
+        for (const { entry, priority } of candidates) {
+          try {
+            const text = entry.text();
+            const trimmed = text.trim();
+            if ((priority === 0 || priority === 1) && (trimmed.startsWith('{') || trimmed.startsWith('['))) {
+              const parsed = JSON.parse(trimmed);
+              const bundle = extractBundleElements(parsed);
+              if (bundle.isBundle) {
+                pushUniqueBundleItems(bundle.items, `${file.name}/${entry.path}`, results, seenIds);
+                continue;
+              }
             }
+            const element = parseAimeAssetFile(text, entry.name);
+            if (seenIds.has(element.id)) continue;
+            seenIds.add(element.id);
+            results.push({
+              success: true,
+              fileName: `${file.name}/${entry.path}`,
+              element,
+              fromBundle: true
+            });
+          } catch (entryErr) {
+            results.push({
+              success: false,
+              fileName: `${file.name}/${entry.path}`,
+              error: entryErr.message
+            });
+          }
+        }
+        continue;
+      }
+
+      const content = await file.text();
+      const trimmed = content.trim();
+
+      // Case B: Multi-element .aime or .json bundle (supports both bundle.assets and bundle.elements)
+      if ((trimmed.startsWith('{') && trimmed.endsWith('}')) || (trimmed.startsWith('[') && trimmed.endsWith(']'))) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          const bundle = extractBundleElements(parsed);
+          if (bundle.isBundle) {
+            const seenIds = new Set();
+            pushUniqueBundleItems(bundle.items, file.name, results, seenIds);
             continue;
           }
         } catch (_) {
-          // If bundle parsing fails, try standard parsing
+          // If JSON parsing fails, fall through to single-file / Markdown parsing
         }
       }
 
+      // Case C: Single portable file, single JSON asset, or Markdown dossier
       const element = parseAimeAssetFile(content, file.name);
       results.push({
         success: true,

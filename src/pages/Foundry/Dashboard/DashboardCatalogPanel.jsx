@@ -22,7 +22,9 @@ import {
   Database,
   ArrowUp,
   ArrowDown,
-  Trash2
+  Trash2,
+  LayoutGrid,
+  List
 } from 'lucide-react';
 import { useStory } from '../../../context/CampaignContext';
 import { useDBM } from '../../../context/DBMContext';
@@ -70,6 +72,35 @@ export const DashboardCatalogPanel = () => {
   const [sortBy, setSortBy] = useState('recent'); // 'custom' | 'recent' | 'name_asc' | 'name_desc'
   const [activeFolderId, setActiveFolderId] = useState('all'); // 'unfiled' | folderId | 'all'
   const [elementsLimit, setElementsLimit] = useState(80);
+  const [viewMode, setViewMode] = useState(() => {
+    try {
+      return localStorage.getItem('tangent_ade_dashboard_catalog_view_mode') || 'card';
+    } catch {
+      return 'card';
+    }
+  });
+  const handleSetViewMode = (mode) => {
+    setViewMode(mode);
+    try {
+      localStorage.setItem('tangent_ade_dashboard_catalog_view_mode', mode);
+    } catch {}
+  };
+  const [isFolderFilterOpen, setIsFolderFilterOpen] = useState(() => {
+    try {
+      return localStorage.getItem('tangent_ade_dashboard_folder_filter_open') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+  const toggleFolderFilterOpen = () => {
+    setIsFolderFilterOpen((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('tangent_ade_dashboard_folder_filter_open', String(next));
+      } catch {}
+      return next;
+    });
+  };
 
   useEffect(() => {
     setElementsLimit(80);
@@ -450,11 +481,11 @@ export const DashboardCatalogPanel = () => {
           </button>
         </div>
 
-        {/* Filter & Sort Bar (shown on Stories, Maps, Personas) */}
+        {/* Filter, Sort & View Mode Bar */}
         {activeTab !== 'activity' && (
           <div className="space-y-1.5 pt-1">
             <div className="flex items-center gap-1.5">
-              <div className="relative flex-1">
+              <div className="relative flex-1 min-w-0">
                 <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
                 <input
                   type="text"
@@ -469,7 +500,7 @@ export const DashboardCatalogPanel = () => {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-slate-950 border border-slate-800 text-[10px] font-mono text-cyan-300 rounded-lg px-2 py-1 focus:outline-none focus:border-cyan-400 cursor-pointer"
+                className="bg-slate-950 border border-slate-800 text-[10px] font-mono text-cyan-300 rounded-lg px-2 py-1 focus:outline-none focus:border-cyan-400 cursor-pointer shrink-0"
                 title="Sort Order"
               >
                 <option value="recent">⏱️ Newest</option>
@@ -477,14 +508,84 @@ export const DashboardCatalogPanel = () => {
                 <option value="name_asc">🔤 Name (A-Z)</option>
                 <option value="name_desc">🔤 Name (Z-A)</option>
               </select>
-            </div>
 
-            {/* Folder Filter Chips (for Stories and Personas) */}
-            {(activeTab === 'stories' || activeTab === 'personas') && (
-              <div className="flex items-center gap-1 overflow-x-auto scrollbar-none py-0.5 text-[10px] font-mono">
+              {/* Card / List View Toggle */}
+              <div className="flex items-center gap-0.5 bg-slate-950 p-0.5 rounded-lg border border-slate-800 shrink-0">
                 <button
+                  type="button"
+                  onClick={() => handleSetViewMode('card')}
+                  aria-pressed={viewMode === 'card'}
+                  aria-label="Card View"
+                  title="Card View"
+                  className={`p-1 rounded transition-colors cursor-pointer ${
+                    viewMode === 'card'
+                      ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
+                      : 'text-slate-500 hover:text-slate-300'
+                  }`}
+                >
+                  <LayoutGrid size={12} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSetViewMode('list')}
+                  aria-pressed={viewMode === 'list'}
+                  aria-label="List View"
+                  title="List View"
+                  className={`p-1 rounded transition-colors cursor-pointer ${
+                    viewMode === 'list'
+                      ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
+                      : 'text-slate-500 hover:text-slate-300'
+                  }`}
+                >
+                  <List size={12} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Panel Scrollable Body */}
+      <div
+        className="flex-1 overflow-y-auto p-3 space-y-2 scrollbar-thin"
+        data-testid="dashboard-catalog-scroll"
+      >
+        {/* Collapsible Folder Filter Chips inside scroll body (for Stories and Personas) */}
+        {(activeTab === 'stories' || activeTab === 'personas') && (
+          <search aria-label="Folder filters" className="rounded-xl bg-slate-900/50 border border-slate-800/80 font-mono text-[10px]">
+            <button
+              type="button"
+              onClick={toggleFolderFilterOpen}
+              aria-expanded={isFolderFilterOpen}
+              aria-controls="dashboard-folder-filter-panel"
+              className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 text-left cursor-pointer hover:bg-slate-800/40 rounded-xl transition-colors"
+            >
+              <div className="flex items-center gap-1.5 min-w-0">
+                <ChevronDown
+                  size={12}
+                  aria-hidden="true"
+                  className={`text-slate-400 transition-transform duration-150 shrink-0 ${isFolderFilterOpen ? '' : '-rotate-90'}`}
+                />
+                <span className="uppercase font-bold text-slate-400">Folders:</span>
+                {!isFolderFilterOpen && (
+                  <span className="px-1.5 py-0.2 rounded bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-bold truncate max-w-[120px]">
+                    {activeFolderId === 'all'
+                      ? 'All'
+                      : activeFolderId === 'unfiled'
+                      ? 'Unfiled'
+                      : (folders.find((f) => f.id === activeFolderId)?.name || 'Folder')}
+                  </span>
+                )}
+              </div>
+              <span className="text-[9px] text-slate-500">{folders.length + 2}</span>
+            </button>
+
+            {isFolderFilterOpen && (
+              <div id="dashboard-folder-filter-panel" className="flex flex-wrap items-center gap-1 px-2.5 pb-2 pt-0.5">
+                <button
+                  type="button"
                   onClick={() => setActiveFolderId('unfiled')}
-                  className={`px-2 py-0.5 rounded-full shrink-0 transition-colors ${
+                  className={`px-2 py-0.5 rounded-full shrink-0 transition-colors cursor-pointer ${
                     activeFolderId === 'unfiled'
                       ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold'
                       : 'bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800'
@@ -495,8 +596,9 @@ export const DashboardCatalogPanel = () => {
                 {folders.map(f => (
                   <button
                     key={f.id}
+                    type="button"
                     onClick={() => setActiveFolderId(f.id)}
-                    className={`px-2 py-0.5 rounded-full shrink-0 flex items-center gap-1 transition-colors ${
+                    className={`px-2 py-0.5 rounded-full shrink-0 flex items-center gap-1 transition-colors cursor-pointer ${
                       activeFolderId === f.id
                         ? 'font-bold border'
                         : 'bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800'
@@ -512,8 +614,9 @@ export const DashboardCatalogPanel = () => {
                   </button>
                 ))}
                 <button
+                  type="button"
                   onClick={() => setActiveFolderId('all')}
-                  className={`px-2 py-0.5 rounded-full shrink-0 transition-colors ${
+                  className={`px-2 py-0.5 rounded-full shrink-0 transition-colors cursor-pointer ${
                     activeFolderId === 'all'
                       ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold'
                       : 'bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800'
@@ -523,12 +626,8 @@ export const DashboardCatalogPanel = () => {
                 </button>
               </div>
             )}
-          </div>
+          </search>
         )}
-      </div>
-
-      {/* Panel Scrollable Body */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-2 scrollbar-thin">
         
         {/* ── TAB 1: STORIES CATALOG ── */}
         {activeTab === 'stories' && (
@@ -547,6 +646,56 @@ export const DashboardCatalogPanel = () => {
               <div className="p-8 text-center text-slate-500 text-xs border border-dashed border-slate-800 rounded-xl">
                 No story projects found.
               </div>
+            ) : viewMode === 'list' ? (
+              <div className="divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-slate-900/40 overflow-hidden">
+                {processedStories.map((story) => {
+                  const isActive = universeState?.id === story.id;
+                  return (
+                    <div
+                      key={story.id}
+                      onClick={() => handleOpenStory(story.id)}
+                      className={`px-3 py-2 flex items-center justify-between gap-2 cursor-pointer transition-colors ${
+                        isActive ? 'bg-cyan-950/30 hover:bg-cyan-950/50' : 'hover:bg-slate-900/80'
+                      }`}
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-bold text-slate-200 break-words leading-snug">
+                          {story.projectName || 'Untitled Story'}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10px] font-mono text-slate-500">
+                          {isActive && (
+                            <span className="px-1.5 py-0.2 rounded bg-cyan-400/20 border border-cyan-400/40 text-[9px] text-cyan-300 font-bold uppercase">
+                              Active
+                            </span>
+                          )}
+                          <span>{story.scenarios?.length || 0} scenarios</span>
+                          <span>•</span>
+                          <span>{story.maps?.length || 0} maps</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenStory(story.id)}
+                          className="px-2 py-1 bg-purple-950/70 hover:bg-purple-900 text-purple-300 border border-purple-500/40 rounded-lg text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-colors cursor-pointer"
+                          title="Open Story in ADE Editor"
+                        >
+                          <span>Open</span>
+                          <ExternalLink size={10} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => handleDeleteStory(e, story)}
+                          className="p-1 text-slate-500 hover:text-red-400 hover:bg-red-950/40 rounded border border-transparent hover:border-red-500/40 transition-colors cursor-pointer"
+                          title="Delete Story Module"
+                        >
+                          <Trash2 size={11} />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             ) : (
               processedStories.map((story, index) => {
                 const isActive = universeState?.id === story.id;
@@ -554,66 +703,61 @@ export const DashboardCatalogPanel = () => {
                 return (
                   <div
                     key={story.id}
-                    className={`group bg-slate-900/60 hover:bg-slate-900 border rounded-xl p-3 transition-all relative ${
+                    className={`group bg-slate-900/60 hover:bg-slate-900 border rounded-xl p-3 transition-all relative space-y-2 ${
                       isActive 
                         ? 'border-cyan-500/80 bg-gradient-to-r from-cyan-950/40 to-slate-900 shadow-[0_0_15px_rgba(34,211,238,0.15)]' 
                         : 'border-slate-800 hover:border-purple-500/50'
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div 
-                        onClick={() => handleOpenStory(story.id)}
-                        className="flex-1 min-w-0 cursor-pointer"
-                      >
-                        <div className="flex items-center gap-1.5 mb-1">
-                          {isActive && (
-                            <span className="px-1.5 py-0.2 rounded bg-cyan-400/20 border border-cyan-400/40 text-[9px] font-mono text-cyan-300 font-bold uppercase">
-                              Active
-                            </span>
-                          )}
-                          <h4 className="text-xs font-bold text-slate-200 group-hover:text-purple-300 transition-colors truncate">
-                            {story.projectName || 'Untitled Story'}
-                          </h4>
-                        </div>
-                        <p className="text-[11px] text-slate-400 line-clamp-1">
-                          {story.description || `${story.scenarios?.length || 0} scenarios • ${story.maps?.length || 0} maps`}
-                        </p>
-                        <div className="flex items-center gap-2 mt-1.5 text-[10px] text-slate-500 font-mono">
-                          <span>{story.scenarios?.length || 0} scenarios</span>
-                          <span>•</span>
-                          <span>{story.maps?.length || 0} maps</span>
-                          {story.updatedAt && (
-                            <>
-                              <span>•</span>
-                              <span>{new Date(story.updatedAt).toLocaleDateString()}</span>
-                            </>
-                          )}
-                        </div>
+                    <div 
+                      onClick={() => handleOpenStory(story.id)}
+                      className="cursor-pointer space-y-1.5"
+                    >
+                      <h4 className="text-xs font-bold text-slate-200 group-hover:text-purple-300 transition-colors break-words leading-snug">
+                        {story.projectName || 'Untitled Story'}
+                      </h4>
+
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-500 font-mono">
+                        {isActive && (
+                          <span className="px-1.5 py-0.2 rounded bg-cyan-400/20 border border-cyan-400/40 text-[9px] font-mono text-cyan-300 font-bold uppercase">
+                            Active
+                          </span>
+                        )}
+                        <span>{story.scenarios?.length || 0} scenarios</span>
+                        <span>•</span>
+                        <span>{story.maps?.length || 0} maps</span>
+                        {story.updatedAt && (
+                          <>
+                            <span>•</span>
+                            <span>{new Date(story.updatedAt).toLocaleDateString()}</span>
+                          </>
+                        )}
                       </div>
 
-                      {/* Right Action: Open Link + Folder Picker + Delete */}
-                      <div className="flex flex-col items-end gap-1.5 shrink-0">
-                        <div className="flex items-center gap-1">
-                          <button
-                            onClick={() => handleOpenStory(story.id)}
-                            className="px-2 py-1 bg-purple-950/70 hover:bg-purple-900 text-purple-300 border border-purple-500/40 rounded-lg text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-colors cursor-pointer"
-                            title="Open Story in ADE Editor"
-                          >
-                            <span>Open</span>
-                            <ExternalLink size={10} />
-                          </button>
-                          <button
-                            onClick={(e) => handleDeleteStory(e, story)}
-                            className="p-1 text-slate-500 hover:text-red-400 hover:bg-red-950/40 rounded border border-transparent hover:border-red-500/40 transition-colors cursor-pointer"
-                            title="Delete Story Module"
-                          >
-                            <Trash2 size={11} />
-                          </button>
-                        </div>
+                      <p className="text-[11px] text-slate-400 line-clamp-1">
+                        {story.description || `${story.scenarios?.length || 0} scenarios • ${story.maps?.length || 0} maps`}
+                      </p>
+                    </div>
 
-                        {/* Reorder Buttons (When Custom Sort selected) */}
+                    {/* Footer Action Strip */}
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-slate-800/70">
+                      <select
+                        value={assignments[story.id] || ''}
+                        onChange={(e) => handleFolderAssignment(story.id, e.target.value || null)}
+                        className="bg-slate-950 border border-slate-800 text-[9px] font-mono text-slate-400 hover:text-cyan-300 rounded px-1.5 py-0.5 focus:outline-none focus:border-cyan-400 max-w-[115px] truncate cursor-pointer"
+                        title="Change Folder"
+                      >
+                        <option value="">(Unfiled)</option>
+                        {folders.map(f => (
+                          <option key={f.id} value={f.id}>
+                            📁 {f.name}
+                          </option>
+                        ))}
+                      </select>
+
+                      <div className="flex items-center gap-1 shrink-0">
                         {sortBy === 'custom' && (
-                          <div className="flex items-center gap-1">
+                          <div className="flex items-center gap-0.5 mr-1">
                             <button
                               onClick={() => handleMoveOrder(story.id, 'up', processedStories)}
                               disabled={index === 0}
@@ -632,21 +776,21 @@ export const DashboardCatalogPanel = () => {
                             </button>
                           </div>
                         )}
-
-                        {/* Folder assignment chip / selector */}
-                        <select
-                          value={assignments[story.id] || ''}
-                          onChange={(e) => handleFolderAssignment(story.id, e.target.value || null)}
-                          className="bg-slate-950 border border-slate-800 text-[9px] font-mono text-slate-400 hover:text-cyan-300 rounded px-1.5 py-0.5 focus:outline-none focus:border-cyan-400 max-w-[105px] truncate cursor-pointer"
-                          title="Change Folder"
+                        <button
+                          onClick={() => handleOpenStory(story.id)}
+                          className="px-2 py-1 bg-purple-950/70 hover:bg-purple-900 text-purple-300 border border-purple-500/40 rounded-lg text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-colors cursor-pointer"
+                          title="Open Story in ADE Editor"
                         >
-                          <option value="">(Unfiled)</option>
-                          {folders.map(f => (
-                            <option key={f.id} value={f.id}>
-                              📁 {f.name}
-                            </option>
-                          ))}
-                        </select>
+                          <span>Open</span>
+                          <ExternalLink size={10} />
+                        </button>
+                        <button
+                          onClick={(e) => handleDeleteStory(e, story)}
+                          className="p-1 text-slate-500 hover:text-red-400 hover:bg-red-950/40 rounded border border-transparent hover:border-red-500/40 transition-colors cursor-pointer"
+                          title="Delete Story Module"
+                        >
+                          <Trash2 size={11} />
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -676,44 +820,86 @@ export const DashboardCatalogPanel = () => {
               </div>
             ) : (
               <>
-                {processedElements.slice(0, elementsLimit).map((el) => {
-                  const originLabel = el.isFolioPersona ? 'Folio' : el.isCortexAsset ? 'Cortex' : 'Module';
-                  return (
-                    <div
-                      key={el.id}
-                      onClick={() => navigate(`/foundry?view=elements&elementId=${encodeURIComponent(el.id)}`)}
-                      className="group bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/50 rounded-xl p-3 transition-all flex items-center justify-between gap-2 cursor-pointer"
-                    >
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                          <span className={`px-1.5 py-0.2 rounded border text-[9px] font-mono font-bold uppercase ${getTypePillStyle(el.type)}`}>
-                            {el.type || 'Custom'}
-                          </span>
-                          <span className="px-1.5 py-0.2 rounded bg-slate-950 border border-slate-800 text-[9px] font-mono text-slate-400 uppercase">
-                            {originLabel}
-                          </span>
-                          <h4 className="text-xs font-bold text-slate-200 group-hover:text-teal-300 transition-colors truncate">
+                {viewMode === 'list' ? (
+                  <div className="divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-slate-900/40 overflow-hidden">
+                    {processedElements.slice(0, elementsLimit).map((el) => {
+                      const originLabel = el.isFolioPersona ? 'Folio' : el.isCortexAsset ? 'Cortex' : 'Module';
+                      return (
+                        <div
+                          key={el.id}
+                          onClick={() => navigate(`/foundry?view=elements&elementId=${encodeURIComponent(el.id)}`)}
+                          className="px-3 py-2 flex items-center justify-between gap-2 hover:bg-slate-900/80 transition-colors cursor-pointer"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="text-xs font-bold text-slate-200 break-words leading-snug">
+                              {el.title || el.name || 'Untitled Element'}
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1 mt-0.5">
+                              <span className={`px-1.5 py-0.2 rounded border text-[9px] font-mono font-bold uppercase ${getTypePillStyle(el.type)}`}>
+                                {el.type || 'Custom'}
+                              </span>
+                              <span className="px-1.5 py-0.2 rounded bg-slate-950 border border-slate-800 text-[9px] font-mono text-slate-400 uppercase">
+                                {originLabel}
+                              </span>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              navigate(`/foundry?view=elements&elementId=${encodeURIComponent(el.id)}`);
+                            }}
+                            className="px-2 py-1 bg-teal-950/70 hover:bg-teal-900 text-teal-300 border border-teal-500/40 rounded-lg text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+                          >
+                            <span>Open</span>
+                            <ExternalLink size={10} />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  processedElements.slice(0, elementsLimit).map((el) => {
+                    const originLabel = el.isFolioPersona ? 'Folio' : el.isCortexAsset ? 'Cortex' : 'Module';
+                    return (
+                      <div
+                        key={el.id}
+                        onClick={() => navigate(`/foundry?view=elements&elementId=${encodeURIComponent(el.id)}`)}
+                        className="group bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/50 rounded-xl p-3 transition-all space-y-2 cursor-pointer"
+                      >
+                        <div className="space-y-1.5">
+                          <h4 className="text-xs font-bold text-slate-200 group-hover:text-teal-300 transition-colors break-words leading-snug">
                             {el.title || el.name || 'Untitled Element'}
                           </h4>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className={`px-1.5 py-0.2 rounded border text-[9px] font-mono font-bold uppercase ${getTypePillStyle(el.type)}`}>
+                              {el.type || 'Custom'}
+                            </span>
+                            <span className="px-1.5 py-0.2 rounded bg-slate-950 border border-slate-800 text-[9px] font-mono text-slate-400 uppercase">
+                              {originLabel}
+                            </span>
+                          </div>
+                          {el.fields?.summary && (
+                            <p className="text-[11px] text-slate-400 line-clamp-1">{el.fields.summary}</p>
+                          )}
                         </div>
-                        {el.fields?.summary && (
-                          <p className="text-[11px] text-slate-400 line-clamp-1">{el.fields.summary}</p>
-                        )}
+                        <div className="flex justify-end pt-1.5 border-t border-slate-800/70">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              navigate(`/foundry?view=elements&elementId=${encodeURIComponent(el.id)}`);
+                            }}
+                            className="px-2 py-1 bg-teal-950/70 hover:bg-teal-900 text-teal-300 border border-teal-500/40 rounded-lg text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+                          >
+                            <span>Open</span>
+                            <ExternalLink size={10} />
+                          </button>
+                        </div>
                       </div>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigate(`/foundry?view=elements&elementId=${encodeURIComponent(el.id)}`);
-                        }}
-                        className="px-2 py-1 bg-teal-950/70 hover:bg-teal-900 text-teal-300 border border-teal-500/40 rounded-lg text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-                      >
-                        <span>Open</span>
-                        <ExternalLink size={10} />
-                      </button>
-                    </div>
-                  );
-                })}
+                    );
+                  })
+                )}
                 {processedElements.length > elementsLimit && (
                   <button
                     type="button"
@@ -745,33 +931,24 @@ export const DashboardCatalogPanel = () => {
               <div className="p-8 text-center text-slate-500 text-xs border border-dashed border-slate-800 rounded-xl">
                 No maps found.
               </div>
-            ) : (
-              processedMaps.map((map) => (
-                <div
-                  key={map.id}
-                  className="group bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-sky-500/50 rounded-xl p-3 transition-all relative"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div 
-                      onClick={() => handleOpenMap(map.id)}
-                      className="flex-1 min-w-0 cursor-pointer"
-                    >
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <span className="w-2 h-2 rounded-full bg-sky-400" />
-                        <h4 className="text-xs font-bold text-slate-200 group-hover:text-sky-300 transition-colors truncate">
-                          {map.name || map.title || 'Untitled Map'}
-                        </h4>
+            ) : viewMode === 'list' ? (
+              <div className="divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-slate-900/40 overflow-hidden">
+                {processedMaps.map((map) => (
+                  <div
+                    key={map.id}
+                    onClick={() => handleOpenMap(map.id)}
+                    className="px-3 py-2 flex items-center justify-between gap-2 hover:bg-slate-900/80 transition-colors cursor-pointer"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold text-slate-200 break-words leading-snug">
+                        {map.name || map.title || 'Untitled Map'}
                       </div>
-                      <p className="text-[10px] text-slate-400 font-mono">
-                        Grid: {map.gridSize || 40}px • {map.width || 2000}x{map.height || 1500}
-                      </p>
-                      <div className="text-[10px] text-slate-500 font-mono mt-1">
-                        {map.updatedAt ? new Date(map.updatedAt).toLocaleDateString() : 'Ready'}
+                      <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10px] text-slate-400 font-mono">
+                        <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                        <span>Grid: {map.gridSize || 40}px • {map.width || 2000}x{map.height || 1500}</span>
                       </div>
                     </div>
-
-                    {/* Actions: Open in Map Maker & Launch Stage VTT & Delete */}
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
                       <button
                         onClick={() => handleOpenMap(map.id)}
                         className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-[10px] font-mono font-bold uppercase transition-colors cursor-pointer"
@@ -781,7 +958,7 @@ export const DashboardCatalogPanel = () => {
                       </button>
                       <button
                         onClick={() => handleLaunchVtt(map.id)}
-                        className="px-2.5 py-1 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all shadow-[0_0_10px_rgba(34,211,238,0.3)] cursor-pointer"
+                        className="px-2 py-1 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all cursor-pointer"
                         title="Launch in WebGPU Stage VTT"
                       >
                         <Play size={10} fill="currentColor" /> VTT
@@ -794,6 +971,53 @@ export const DashboardCatalogPanel = () => {
                         <Trash2 size={12} />
                       </button>
                     </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              processedMaps.map((map) => (
+                <div
+                  key={map.id}
+                  className="group bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-sky-500/50 rounded-xl p-3 transition-all relative space-y-2"
+                >
+                  <div 
+                    onClick={() => handleOpenMap(map.id)}
+                    className="cursor-pointer space-y-1.5"
+                  >
+                    <h4 className="text-xs font-bold text-slate-200 group-hover:text-sky-300 transition-colors break-words leading-snug">
+                      {map.name || map.title || 'Untitled Map'}
+                    </h4>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400 font-mono">
+                      <span className="w-2 h-2 rounded-full bg-sky-400" />
+                      <span>Grid: {map.gridSize || 40}px • {map.width || 2000}x{map.height || 1500}</span>
+                      <span>•</span>
+                      <span className="text-slate-500">{map.updatedAt ? new Date(map.updatedAt).toLocaleDateString() : 'Ready'}</span>
+                    </div>
+                  </div>
+
+                  {/* Actions Footer */}
+                  <div className="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-800/70">
+                    <button
+                      onClick={() => handleOpenMap(map.id)}
+                      className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-[10px] font-mono font-bold uppercase transition-colors cursor-pointer"
+                      title="Open in 2D Map Maker"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => handleLaunchVtt(map.id)}
+                      className="px-2.5 py-1 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all shadow-[0_0_10px_rgba(34,211,238,0.3)] cursor-pointer"
+                      title="Launch in WebGPU Stage VTT"
+                    >
+                      <Play size={10} fill="currentColor" /> VTT
+                    </button>
+                    <button
+                      onClick={(e) => handleDeleteMap(e, map)}
+                      className="p-1 text-slate-500 hover:text-red-400 hover:bg-red-950/40 rounded border border-transparent hover:border-red-500/40 transition-colors cursor-pointer"
+                      title="Delete Tactical Map"
+                    >
+                      <Trash2 size={12} />
+                    </button>
                   </div>
                 </div>
               ))
@@ -842,27 +1066,73 @@ export const DashboardCatalogPanel = () => {
               <div className="p-8 text-center text-slate-500 text-xs border border-dashed border-slate-800 rounded-xl">
                 No tactical map sessions configured yet.
               </div>
+            ) : viewMode === 'list' ? (
+              <div className="divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-slate-900/40 overflow-hidden">
+                {processedVttSessions.map((session) => (
+                  <div
+                    key={session.id}
+                    className="px-3 py-2 flex items-center justify-between gap-2 hover:bg-slate-900/80 transition-colors"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold text-slate-200 break-words leading-snug">
+                        {session.title}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10px] text-slate-500 font-mono">
+                        <span className={`w-1.5 h-1.5 rounded-full ${session.isStageManifest ? 'bg-purple-400' : 'bg-emerald-400'}`} />
+                        <span>
+                          {session.isStageManifest
+                            ? `Stage Manifest • ${session.anchorCount} anchors • ${session.triggerCount} triggers`
+                            : `Grid: ${session.gridType} (${session.gridSize}px) • ${session.dimensions}`}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        onClick={() =>
+                          session.isStageManifest
+                            ? navigate(`/foundry?view=stage&tab=setup&stageId=${encodeURIComponent(session.stageId)}`)
+                            : navigate(`/foundry/stage?mapId=${encodeURIComponent(session.mapId || session.id)}&options=true`)
+                        }
+                        className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-mono uppercase rounded-lg transition-colors cursor-pointer"
+                        title={session.isStageManifest ? 'Open Stage Manifest setup' : 'Setup tokens and tactical stage settings'}
+                      >
+                        Config
+                      </button>
+                      <button
+                        onClick={() =>
+                          session.isStageManifest
+                            ? navigate(`/foundry?view=stage&tab=run&stageId=${encodeURIComponent(session.stageId)}`)
+                            : handleLaunchVtt(session.mapId || session.id)
+                        }
+                        className="px-2.5 py-1 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all cursor-pointer"
+                      >
+                        <Play size={10} fill="currentColor" /> Play
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
             ) : (
               processedVttSessions.map((session) => (
                 <div
                   key={session.id}
-                  className="bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/40 rounded-xl p-3 flex items-center justify-between gap-2 transition-all"
+                  className="bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/40 rounded-xl p-3 space-y-2 transition-all"
                 >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 mb-0.5">
+                  <div className="space-y-1">
+                    <h4 className="text-xs font-bold text-slate-200 break-words leading-snug">
+                      {session.title}
+                    </h4>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-500 font-mono">
                       <span className={`w-2 h-2 rounded-full ${session.isStageManifest ? 'bg-purple-400' : 'bg-emerald-400'}`} />
-                      <h4 className="text-xs font-bold text-slate-200 truncate">
-                        {session.title}
-                      </h4>
-                    </div>
-                    <div className="text-[10px] text-slate-500 font-mono">
-                      {session.isStageManifest
-                        ? `Stage Manifest • ${session.anchorCount} anchors • ${session.triggerCount} triggers`
-                        : `Grid: ${session.gridType} (${session.gridSize}px) • ${session.dimensions}`}
+                      <span>
+                        {session.isStageManifest
+                          ? `Stage Manifest • ${session.anchorCount} anchors • ${session.triggerCount} triggers`
+                          : `Grid: ${session.gridType} (${session.gridSize}px) • ${session.dimensions}`}
+                      </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center justify-end gap-1.5 pt-1.5 border-t border-slate-800/70">
                     <button
                       onClick={() =>
                         session.isStageManifest
@@ -908,6 +1178,55 @@ export const DashboardCatalogPanel = () => {
               <div className="p-8 text-center text-slate-500 text-xs border border-dashed border-slate-800 rounded-xl">
                 No operator personas found in your roster.
               </div>
+            ) : viewMode === 'list' ? (
+              <div className="divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-slate-900/40 overflow-hidden">
+                {processedPersonas.map((persona) => {
+                  const docId = persona['character-doc-id'] || persona.id;
+                  return (
+                    <div
+                      key={docId}
+                      onClick={() => handleOpenPersona(docId)}
+                      className="px-3 py-2 flex items-center justify-between gap-2 hover:bg-slate-900/80 transition-colors cursor-pointer"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-bold text-slate-200 break-words leading-snug">
+                          {persona['char-name'] || 'Unnamed Operator'}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10px] text-slate-400 font-mono">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                          <span>{persona['char-species'] || 'Species'} • {persona['char-archetype'] || persona['char-occu'] || 'Operator'}</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          onClick={() => handleOpenPersona(docId)}
+                          className="px-2 py-1 bg-emerald-950/70 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 rounded-lg text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-colors cursor-pointer"
+                          title="Open in Persona Folio"
+                        >
+                          <span>Open</span>
+                          <ExternalLink size={10} />
+                        </button>
+                        <button
+                          onClick={async (e) => {
+                            e.stopPropagation();
+                            const charName = persona['char-name'] || 'Unnamed Operator';
+                            if (await confirmTypedDeletion(charName, 'operator persona')) {
+                              AudioService.playTerminalBeep(900, 0.03);
+                              if (folio.deleteRosterCharacter) {
+                                folio.deleteRosterCharacter(persona || docId);
+                              }
+                            }
+                          }}
+                          className="p-1 bg-slate-900 hover:bg-red-950/80 border border-slate-800 hover:border-red-500/50 text-slate-400 hover:text-red-400 rounded-lg transition-colors cursor-pointer"
+                          title="Delete Operator Persona"
+                        >
+                          <Trash2 size={11} />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             ) : (
               processedPersonas.map((persona, index) => {
                 const docId = persona['character-doc-id'] || persona.id;
@@ -915,60 +1234,45 @@ export const DashboardCatalogPanel = () => {
                 return (
                   <div
                     key={docId}
-                    className="group bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-3 transition-all relative"
+                    className="group bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-3 transition-all relative space-y-2"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div 
-                        onClick={() => handleOpenPersona(docId)}
-                        className="flex-1 min-w-0 cursor-pointer"
-                      >
-                        <div className="flex items-center gap-1.5 mb-1">
-                          <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                          <h4 className="text-xs font-bold text-slate-200 group-hover:text-emerald-300 transition-colors truncate">
-                            {persona['char-name'] || 'Unnamed Operator'}
-                          </h4>
-                        </div>
-                        <p className="text-[11px] text-slate-400 font-mono line-clamp-1">
-                          {persona['char-species'] || 'Species'} • {persona['char-archetype'] || persona['char-occu'] || 'Operator'}
-                        </p>
-                        <div className="text-[10px] text-slate-500 font-mono mt-1">
-                          {persona.updatedAt ? new Date(persona.updatedAt).toLocaleDateString() : 'Ready'}
-                        </div>
+                    <div 
+                      onClick={() => handleOpenPersona(docId)}
+                      className="cursor-pointer space-y-1.5"
+                    >
+                      <h4 className="text-xs font-bold text-slate-200 group-hover:text-emerald-300 transition-colors break-words leading-snug">
+                        {persona['char-name'] || 'Unnamed Operator'}
+                      </h4>
+
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 font-mono">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                        <span>{persona['char-species'] || 'Species'} • {persona['char-archetype'] || persona['char-occu'] || 'Operator'}</span>
                       </div>
 
-                      {/* Right Action: Open Link + Delete + Folder Assignment */}
-                      <div className="flex flex-col items-end gap-1.5 shrink-0">
-                        <div className="flex items-center gap-1">
-                          <button
-                            onClick={() => handleOpenPersona(docId)}
-                            className="px-2 py-1 bg-emerald-950/70 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 rounded-lg text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-colors cursor-pointer"
-                            title="Open in Persona Folio"
-                          >
-                            <span>Open</span>
-                            <ExternalLink size={10} />
-                          </button>
+                      <div className="text-[10px] text-slate-500 font-mono">
+                        {persona.updatedAt ? new Date(persona.updatedAt).toLocaleDateString() : 'Ready'}
+                      </div>
+                    </div>
 
-                          <button
-                            onClick={async (e) => {
-                              e.stopPropagation();
-                              const charName = persona['char-name'] || 'Unnamed Operator';
-                              if (await confirmTypedDeletion(charName, 'operator persona')) {
-                                AudioService.playTerminalBeep(900, 0.03);
-                                if (folio.deleteRosterCharacter) {
-                                  folio.deleteRosterCharacter(persona || docId);
-                                }
-                              }
-                            }}
-                            className="p-1 bg-slate-900 hover:bg-red-950/80 border border-slate-800 hover:border-red-500/50 text-slate-400 hover:text-red-400 rounded-lg transition-colors cursor-pointer"
-                            title="Delete Operator Persona"
-                          >
-                            <Trash2 size={11} />
-                          </button>
-                        </div>
+                    {/* Footer Action Strip */}
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-slate-800/70">
+                      <select
+                        value={assignments[docId] || ''}
+                        onChange={(e) => handleFolderAssignment(docId, e.target.value || null)}
+                        className="bg-slate-950 border border-slate-800 text-[9px] font-mono text-slate-400 hover:text-emerald-300 rounded px-1.5 py-0.5 focus:outline-none focus:border-emerald-400 max-w-[115px] truncate cursor-pointer"
+                        title="Assign Folder"
+                      >
+                        <option value="">(Unfiled)</option>
+                        {folders.map(f => (
+                          <option key={f.id} value={f.id}>
+                            📁 {f.name}
+                          </option>
+                        ))}
+                      </select>
 
-                        {/* Reorder Buttons (When Custom Sort selected) */}
+                      <div className="flex items-center gap-1 shrink-0">
                         {sortBy === 'custom' && (
-                          <div className="flex items-center gap-1">
+                          <div className="flex items-center gap-0.5 mr-1">
                             <button
                               onClick={() => handleMoveOrder(docId, 'up', processedPersonas)}
                               disabled={index === 0}
@@ -987,20 +1291,31 @@ export const DashboardCatalogPanel = () => {
                             </button>
                           </div>
                         )}
-
-                        <select
-                          value={assignments[docId] || ''}
-                          onChange={(e) => handleFolderAssignment(docId, e.target.value || null)}
-                          className="bg-slate-950 border border-slate-800 text-[9px] font-mono text-slate-400 hover:text-emerald-300 rounded px-1.5 py-0.5 focus:outline-none focus:border-emerald-400 max-w-[105px] truncate cursor-pointer"
-                          title="Assign Folder"
+                        <button
+                          onClick={() => handleOpenPersona(docId)}
+                          className="px-2 py-1 bg-emerald-950/70 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 rounded-lg text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-colors cursor-pointer"
+                          title="Open in Persona Folio"
                         >
-                          <option value="">(Unfiled)</option>
-                          {folders.map(f => (
-                            <option key={f.id} value={f.id}>
-                              📁 {f.name}
-                            </option>
-                          ))}
-                        </select>
+                          <span>Open</span>
+                          <ExternalLink size={10} />
+                        </button>
+
+                        <button
+                          onClick={async (e) => {
+                            e.stopPropagation();
+                            const charName = persona['char-name'] || 'Unnamed Operator';
+                            if (await confirmTypedDeletion(charName, 'operator persona')) {
+                              AudioService.playTerminalBeep(900, 0.03);
+                              if (folio.deleteRosterCharacter) {
+                                folio.deleteRosterCharacter(persona || docId);
+                              }
+                            }
+                          }}
+                          className="p-1 bg-slate-900 hover:bg-red-950/80 border border-slate-800 hover:border-red-500/50 text-slate-400 hover:text-red-400 rounded-lg transition-colors cursor-pointer"
+                          title="Delete Operator Persona"
+                        >
+                          <Trash2 size={11} />
+                        </button>
                       </div>
                     </div>
                   </div>

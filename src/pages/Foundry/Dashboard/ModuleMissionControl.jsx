@@ -68,6 +68,7 @@ import {
   hydrateModuleIntoCampaign 
 } from '../../../services/modulePackageService';
 import { batchIngestElementFiles, parseElementMarkdown } from '../../../services/elementIngestionService.js';
+import { batchIngestAimeFiles, extractBundleElements } from '../../../services/aimeAssetFileService.js';
 import { useModuleHealth } from '../StoryModule/toolbar/useModuleHealth';
 
 export default function ModuleMissionControl({ 
@@ -111,6 +112,7 @@ export default function ModuleMissionControl({
     addStory, 
     updateStory, 
     updateSavedElement,
+    batchUpdateSavedElements,
     setActiveMapId,
     setActiveScenarioId,
     setGalleryModifiers,
@@ -366,66 +368,141 @@ export default function ModuleMissionControl({
 
     try {
       const files = Array.from(fileList);
-      const mdFiles = files.filter(f => f.name.endsWith('.md') || f.name.endsWith('.markdown'));
-      const jsonFiles = files.filter(f => f.name.endsWith('.json'));
+      const AIME_PORTABLE_EXTS = [
+        '.aime', '.zip', '.persona', '.world', '.setting', '.species', '.property',
+        '.tech', '.philosophy', '.metaphysics', '.scene', '.faction', '.storyarc',
+        '.adventure', '.encounter', '.clue', '.handout', '.map', '.item', '.universe', '.custom'
+      ];
+      const mdFiles = files.filter(f => {
+        const lower = f.name.toLowerCase();
+        return lower.endsWith('.md') || lower.endsWith('.markdown');
+      });
+      const aimeOrZipFiles = files.filter(f => {
+        const lower = f.name.toLowerCase();
+        return AIME_PORTABLE_EXTS.some(ext => lower.endsWith(ext));
+      });
+      const jsonFiles = files.filter(f => f.name.toLowerCase().endsWith('.json'));
+
+      const persistBatchElements = async (elementsList) => {
+        if (elementsList.length === 0) return 0;
+        if (elementsList.length > 1 && typeof batchUpdateSavedElements === 'function') {
+          const savedList = await batchUpdateSavedElements(elementsList);
+          return Array.isArray(savedList) ? savedList.length : elementsList.length;
+        }
+        let savedCount = 0;
+        for (const el of elementsList) {
+          const saved = await updateSavedElement(el.id, el);
+          if (saved !== false && saved !== null) savedCount++;
+        }
+        return savedCount;
+      };
 
       // 1. Process Markdown Elements (adhering strictly to ELEMENTS.md)
       if (mdFiles.length > 0) {
         const batchResults = await batchIngestElementFiles(mdFiles);
-        let ingestedCount = 0;
+        const preparedMd = [];
         const types = new Set();
 
         for (const res of batchResults) {
           if (res.success && res.element) {
             const el = res.element;
             const elemId = el.id || `elem_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-            await updateSavedElement(elemId, {
+            preparedMd.push({
               ...el,
               id: elemId,
               title: el.name || el.title,
               content: el.content || el.description || ''
             });
-            ingestedCount++;
             types.add(el.type);
           }
         }
 
+        const ingestedCount = await persistBatchElements(preparedMd);
         if (ingestedCount > 0) {
           toast?.showSuccess?.(`Ingested ${ingestedCount} Element(s) [${Array.from(types).join(', ')}] adhering to ELEMENTS.md!`);
           AudioService.playCriticalChime(true);
         }
       }
 
-      // 2. Process JSON Module Packages
+      // 2. Process .aime, .zip, and typed portable AIME files
+      if (aimeOrZipFiles.length > 0) {
+        const aimeResults = await batchIngestAimeFiles(aimeOrZipFiles);
+        const preparedAime = aimeResults
+          .filter(r => r.success && r.element)
+          .map(r => ({
+            ...r.element,
+            id: r.element.id || `elem_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
+          }));
+
+        const ingestedCount = await persistBatchElements(preparedAime);
+        if (ingestedCount > 0) {
+          toast?.showSuccess?.(`Ingested ${ingestedCount} AIME portable asset(s)!`);
+          AudioService.playCriticalChime(true);
+        }
+      }
+
+      // 3. Process JSON files (Story Module packages first, with AIME bundle/asset fallback)
       for (const file of jsonFiles) {
         const text = await file.text();
         const validation = parseAndValidateModuleFile(text);
 
-        if (!validation.isValid) {
-          throw new Error(validation.error || 'Invalid module file.');
+        if (validation.isValid) {
+          const results = hydrateModuleIntoCampaign(validation.data, {
+            addMap,
+            updateMap,
+            addStory,
+            updateStory,
+            addSavedElement: (el) => {
+              const elemId = el?.id || `elem_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+              return updateSavedElement(elemId, { ...el, id: elemId });
+            },
+            setActiveMapId: setActiveMapId || (() => {}),
+            setActiveScenarioId: setActiveScenarioId || (() => {}),
+            setGalleryModifiers: setGalleryModifiers || (() => {}),
+            updateCreativeState,
+            updateCronicle,
+            existingMaps: universeState?.maps || [],
+            existingScenarios: universeState?.scenarios || [],
+            existingElements: elementsCatalog || []
+          });
+
+          toast?.showSuccess?.(`Module Hydrated: ${results.scenariosImported} scenarios, ${results.mapsImported} maps, ${results.elementsImported} assets.`);
+          AudioService.playCriticalChime(true);
+          continue;
         }
 
-        const results = hydrateModuleIntoCampaign(validation.data, {
-          addMap,
-          updateMap,
-          addStory,
-          updateStory,
-          addSavedElement: (el) => {
-            const elemId = el?.id || `elem_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-            return updateSavedElement(elemId, { ...el, id: elemId });
-          },
-          setActiveMapId: setActiveMapId || (() => {}),
-          setActiveScenarioId: setActiveScenarioId || (() => {}),
-          setGalleryModifiers: setGalleryModifiers || (() => {}),
-          updateCreativeState,
-          updateCronicle,
-          existingMaps: universeState?.maps || [],
-          existingScenarios: universeState?.scenarios || [],
-          existingElements: elementsCatalog || []
-        });
+        let parsedJson = null;
+        try {
+          parsedJson = JSON.parse(text);
+        } catch (_) {
+          parsedJson = null;
+        }
 
-        toast?.showSuccess?.(`Module Hydrated: ${results.scenariosImported} scenarios, ${results.mapsImported} maps, ${results.elementsImported} assets.`);
-        AudioService.playCriticalChime(true);
+        const isAimeJsonPayload = Boolean(
+          parsedJson &&
+          (extractBundleElements(parsedJson).isBundle ||
+            parsedJson.aimeVersion ||
+            parsedJson.$schema?.includes('aime-asset') ||
+            parsedJson.assetType)
+        );
+
+        if (isAimeJsonPayload) {
+          const aimeResults = await batchIngestAimeFiles([file]);
+          const preparedJsonAssets = aimeResults
+            .filter(r => r.success && r.element)
+            .map(r => ({
+              ...r.element,
+              id: r.element.id || `elem_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
+            }));
+          const ingestedCount = await persistBatchElements(preparedJsonAssets);
+          if (ingestedCount > 0) {
+            toast?.showSuccess?.(`Ingested ${ingestedCount} AIME portable asset(s)!`);
+            AudioService.playCriticalChime(true);
+            continue;
+          }
+        }
+
+        throw new Error(validation.error || 'Invalid module file.');
       }
     } catch (err) {
       console.error('[MissionControl] Import failed:', err);
@@ -1283,7 +1360,7 @@ export default function ModuleMissionControl({
                 handleProcessImportFiles(e.target.files);
               }
             }}
-            accept=".json,.md,.markdown"
+            accept=".json,.md,.markdown,.aime,.zip"
             className="hidden"
           />
 
@@ -1295,7 +1372,7 @@ export default function ModuleMissionControl({
             {isImporting ? 'Ingesting Package...' : 'Import Module Package or Standalone Elements'}
           </h3>
           <p className="text-xs text-slate-400 max-w-sm mb-3">
-            Drag and drop `.tangent-module.json` package bundles or standalone `ELEMENTS.md` files to ingest into this campaign.
+            Drag and drop `.tangent-module.json`, `.aime` / `.zip` packs, or standalone `ELEMENTS.md` files to ingest into this campaign.
           </p>
 
           <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-400 font-bold px-3 py-1 rounded-lg bg-cyan-950/60 border border-cyan-500/30">

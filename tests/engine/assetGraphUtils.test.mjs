@@ -201,3 +201,46 @@ test('assetGraphUtils: computeIntelligentAssetLayout produces zero overlapping c
     }
   }
 });
+
+test('assetGraphUtils: selected scopeMode renders strictly chosen elements and links between them', () => {
+  const { catalogAssets, scenariosFlat } = buildCatalogAssets({
+    scenariosTree: [
+      { id: 'sc-1', title: 'Orbital Breach', type: 'Scene', content: 'Infiltrate [[Kira Vale]]' }
+    ],
+    elementsCatalog: [
+      { id: 'per-kira', title: 'Kira Vale', type: 'Persona', fields: { linkedFaction: 'fac-iron' } },
+      { id: 'fac-iron', title: 'Iron Syndicate', type: 'Faction', fields: {} },
+      { id: 'loc-station', title: 'Station Hera', type: 'Location', fields: {} }
+    ],
+    rawLinks: [
+      { id: 'l-1', source: 'fac-iron', target: 'loc-station', type: 'custodian_of' }
+    ]
+  });
+
+  const confirmed = extractConfirmedConnections({ catalogAssets, rawLinks: [{ id: 'l-1', source: 'fac-iron', target: 'loc-station', type: 'custodian_of' }], scenariosFlat });
+
+  // Empty selection -> 0 nodes, 0 links even though 3 connections exist
+  const emptyResult = filterVisibleGraph({
+    catalogAssets,
+    confirmedConnections: confirmed,
+    scopeMode: 'selected',
+    selectedNodeIds: []
+  });
+  assert.equal(emptyResult.visibleNodes.length, 0);
+  assert.equal(emptyResult.visibleLinks.length, 0);
+
+  // Select sc-1 and per-kira -> only those 2 nodes and the prose link between them appear; fac-iron & loc-station stay hidden
+  const partialResult = filterVisibleGraph({
+    catalogAssets,
+    confirmedConnections: confirmed,
+    scopeMode: 'selected',
+    selectedNodeIds: ['sc-1', 'per-kira']
+  });
+  assert.deepEqual(
+    new Set(partialResult.visibleNodes.map((n) => n.id)),
+    new Set(['sc-1', 'per-kira'])
+  );
+  assert.equal(partialResult.visibleLinks.length, 1);
+  assert.equal(partialResult.visibleLinks[0].source, 'sc-1');
+  assert.equal(partialResult.visibleLinks[0].target, 'per-kira');
+});

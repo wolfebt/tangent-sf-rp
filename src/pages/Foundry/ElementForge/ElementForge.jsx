@@ -45,7 +45,7 @@ const PAGE_BATCH_SIZE = 48;
 
 export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSelectType, hideSidebar = false }) => {
   const navigate = useNavigate();
-  const { elementsCatalog, updateSavedElement, deleteSavedElement, toggleElementVisibility, loadPublicElements, universeState, activeScenarioId, isStoryReadOnly = false } = useCampaign();
+  const { elementsCatalog, updateSavedElement, batchUpdateSavedElements, deleteSavedElement, toggleElementVisibility, loadPublicElements, universeState, activeScenarioId, isStoryReadOnly = false } = useCampaign();
   const { isAdmin = false } = useAuth() || {};
   const storeActiveElementType = useAdeStore((state) => state.activeElementType);
   const setStoreActiveElementType = useAdeStore((state) => state.setActiveElementType);
@@ -89,6 +89,42 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
       // ignore storage errors
     }
   };
+  const [isSourceFilterOpen, setIsSourceFilterOpen] = useState(() => {
+    try {
+      return localStorage.getItem('tangent_ade_forge_source_filter_open') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+  const toggleSourceFilterOpen = () => {
+    setIsSourceFilterOpen((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('tangent_ade_forge_source_filter_open', String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+  const [isSubcategoryFilterOpen, setIsSubcategoryFilterOpen] = useState(() => {
+    try {
+      return localStorage.getItem('tangent_ade_forge_subcat_filter_open') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+  const toggleSubcategoryFilterOpen = () => {
+    setIsSubcategoryFilterOpen((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('tangent_ade_forge_subcat_filter_open', String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
   const [isAimeFlyoutOpen, setIsAimeFlyoutOpen] = useState(false);
   const [isIngestionGuideOpen, setIsIngestionGuideOpen] = useState(false);
   const [isDraggingOver, setIsDraggingOver] = useState(false);
@@ -112,7 +148,7 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
       return;
     }
     const results = await batchIngestAimeFiles(files);
-    let count = 0;
+    const normalizedElements = [];
     for (const res of results) {
       if (res.success && res.element) {
         const cleanFields = { ...(res.element.fields || {}) };
@@ -141,8 +177,19 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
         delete normalizedElem.dbmId;
         delete normalizedElem.dbmCategory;
         delete normalizedElem.dbmRef;
-        const saved = await updateSavedElement(normalizedElem.id, normalizedElem);
-        if (saved !== false && saved !== null) count++;
+        normalizedElements.push(normalizedElem);
+      }
+    }
+    let count = 0;
+    if (normalizedElements.length > 0) {
+      if (typeof batchUpdateSavedElements === 'function') {
+        const savedList = await batchUpdateSavedElements(normalizedElements);
+        count = Array.isArray(savedList) ? savedList.length : normalizedElements.length;
+      } else {
+        for (const normalizedElem of normalizedElements) {
+          const saved = await updateSavedElement(normalizedElem.id, normalizedElem);
+          if (saved !== false && saved !== null) count++;
+        }
       }
     }
     if (count > 0) {
@@ -687,7 +734,7 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
             Drop Portable AIME Assets Here
           </h3>
           <p className="text-xs text-amber-200/80 max-w-md">
-            Instantly ingest .persona, .property, .setting, .world, .species, .tech, .item, .philosophy, .scene, or .aime bundles into your project.
+            Instantly ingest .persona, .property, .setting, .world, .species, .tech, .item, .philosophy, .scene, .aime, .json, .zip, or .md packs into your project.
           </p>
         </div>
       )}
@@ -789,20 +836,22 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                 <button
                   type="button"
                   onClick={() => handleSetViewMode('card')}
+                  aria-pressed={viewMode === 'card'}
                   className={`p-1.5 rounded-lg transition-colors cursor-pointer ${viewMode === 'card' ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40' : 'text-slate-500 hover:text-slate-300'}`}
                   title="Card Grid View"
                   aria-label="Card Grid View"
                 >
-                  <LayoutGrid size={14} />
+                  <LayoutGrid size={14} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSetViewMode('table')}
+                  aria-pressed={viewMode === 'table'}
                   className={`p-1.5 rounded-lg transition-colors cursor-pointer ${viewMode === 'table' ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40' : 'text-slate-500 hover:text-slate-300'}`}
                   title="Table Directory View"
                   aria-label="Table Directory View"
                 >
-                  <List size={14} />
+                  <List size={14} aria-hidden="true" />
                 </button>
               </div>
 
@@ -920,7 +969,7 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                         <Upload size={13} className="text-cyan-400 group-hover:scale-110 transition-transform" />
                         <span className="font-bold text-slate-200 group-hover:text-cyan-300">Import Assets</span>
                       </div>
-                      <span className="text-[9px] text-slate-500 uppercase font-mono">.aime / .md</span>
+                      <span className="text-[9px] text-slate-500 uppercase font-mono">.aime / .zip / .md</span>
                     </button>
 
                     <button
@@ -1017,7 +1066,7 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
               ref={fileInputRef}
               type="file"
               multiple
-              accept=".persona,.property,.metaphysics,.item,.setting,.world,.species,.tech,.philosophy,.scene,.aime,.json,.md,.markdown"
+              accept=".persona,.property,.metaphysics,.item,.setting,.world,.species,.tech,.philosophy,.scene,.faction,.storyarc,.adventure,.encounter,.clue,.handout,.map,.universe,.custom,.aime,.json,.zip,.md,.markdown"
               className="hidden"
               onChange={async (e) => {
                 if (e.target.files && e.target.files.length > 0) {
@@ -1029,188 +1078,314 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
           </div>
         </div>
 
-        {/* Consolidated Source & Subcategory Filter Bars */}
-        <div className="mb-4 flex flex-col gap-2 shrink-0 relative z-20">
-          {/* Row 1: Source Scope Filter (Cortex / Folio / Story Module / Public) */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-slate-900/60 border border-slate-800/80 font-mono text-[11px]">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-slate-500 uppercase font-bold text-[10px] mr-1">Source:</span>
-              {[
-                { id: 'all', label: `All ${activeType}`, count: typeElements.length },
-                ...(CORTEX_BACKED_ADE_TYPES.has(activeType)
-                  ? [
-                      { id: 'cortex', label: activeType === 'Persona' ? 'OmniCortex & Folio' : 'OmniCortex / Codex', count: filterCounts.cortex },
-                      { id: 'module', label: 'Pinned in Story Module', count: filterCounts.modulePinned }
-                    ]
-                  : [
-                      { id: 'module', label: 'Story Module', count: filterCounts.moduleLocal }
-                    ]),
-                { id: 'public', label: 'Public / Shared', count: filterCounts.publicShared || 0 }
-              ].map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => {
-                    AudioService.playTerminalBeep(1080, 0.02);
-                    if (opt.id === 'public' && typeof loadPublicElements === 'function') {
-                      loadPublicElements();
-                    }
-                    setSourceFilter(opt.id);
-                  }}
-                  className={`px-2.5 py-1 rounded-lg uppercase tracking-wider font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${
-                    sourceFilter === opt.id
-                      ? 'bg-cyan-950/80 border-cyan-500/60 text-cyan-200 shadow-sm'
-                      : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  <span>{opt.label}</span>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded bg-black/40 text-slate-300">{opt.count}</span>
-                </button>
-              ))}
-            </div>
+        {/* Scrollable Catalog Area (Filters + Assets scroll together) */}
+        <div
+          className="flex-1 overflow-y-auto min-h-0 pr-2 relative z-0"
+          data-testid="forge-catalog-scroll"
+        >
+          {/* Consolidated Source & Subcategory Filter Bars (Collapsible & Scrollable with Catalog) */}
+          {(() => {
+            const sourceOptions = [
+              { id: 'all', label: `All ${activeType}`, count: typeElements.length },
+              ...(CORTEX_BACKED_ADE_TYPES.has(activeType)
+                ? [
+                    { id: 'cortex', label: activeType === 'Persona' ? 'OmniCortex & Folio' : 'OmniCortex / Codex', count: filterCounts.cortex },
+                    { id: 'module', label: 'Pinned in Story Module', count: filterCounts.modulePinned }
+                  ]
+                : [
+                    { id: 'module', label: 'Story Module', count: filterCounts.moduleLocal }
+                  ]),
+              { id: 'public', label: 'Public / Shared', count: filterCounts.publicShared || 0 }
+            ];
+            const activeSourceOption = sourceOptions.find((opt) => opt.id === sourceFilter) || sourceOptions[0];
 
-            <span className="text-[10px] text-slate-400 hidden lg:inline">
-              Showing <strong className="text-amber-300">{filteredElements.length}</strong> unified asset{filteredElements.length === 1 ? '' : 's'}
-            </span>
-          </div>
+            const activePropertySub = PROPERTY_SUBCATEGORIES.find((s) => s.id === activePropertySubcategory);
+            const activePersonaSub = PERSONA_SUBCATEGORIES.find((s) => s.id === activePersonaSource);
+            const activeMetaphysicsSub = METAPHYSICS_SUBCATEGORIES.find((s) => s.id === activeMetaphysicsSubcategory);
 
-          {/* Row 2A: Property Subcategory Filter Pills */}
-          {activeType === 'Property' && (
-            <div className="flex flex-wrap items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-950/20 border border-amber-500/25 font-mono text-[11px]">
-              <span className="text-amber-400/90 uppercase font-bold text-[10px] mr-1">Property Subcategory:</span>
-              <button
-                type="button"
-                onClick={() => {
-                  AudioService.playTerminalBeep(1100, 0.02);
-                  if (setActivePropertySubcategory) setActivePropertySubcategory('all');
-                }}
-                className={`px-2.5 py-1 rounded-lg uppercase font-bold border transition-all cursor-pointer ${
-                  activePropertySubcategory === 'all'
-                    ? 'bg-amber-950/90 border-amber-400 text-amber-200 shadow-sm'
-                    : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                All ({typeElements.length})
-              </button>
-              {PROPERTY_SUBCATEGORIES.map((sub) => {
-                const count = filterCounts.propertySub[sub.id] || 0;
-                const active = activePropertySubcategory === sub.id;
-                return (
+            return (
+              <search aria-label="Catalog source and subcategory filters" className="mb-4 flex flex-col gap-2">
+                {/* Row 1: Collapsible Source Scope Filter */}
+                <div className="rounded-xl bg-slate-900/60 border border-slate-800/80 font-mono text-[11px]">
                   <button
-                    key={sub.id}
                     type="button"
-                    onClick={() => {
-                      AudioService.playTerminalBeep(1100, 0.02);
-                      if (setActivePropertySubcategory) setActivePropertySubcategory(sub.id);
-                    }}
-                    className={`px-2.5 py-1 rounded-lg uppercase font-bold border transition-all cursor-pointer flex items-center gap-1 ${
-                      active
-                        ? 'bg-amber-950/90 border-amber-400 text-amber-200 shadow-sm'
-                        : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
-                    }`}
+                    onClick={toggleSourceFilterOpen}
+                    aria-expanded={isSourceFilterOpen}
+                    aria-controls="forge-source-filter-panel"
+                    className="w-full flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-left cursor-pointer hover:bg-slate-800/30 rounded-xl transition-colors"
                   >
-                    <span>{sub.icon}</span>
-                    <span>{sub.shortLabel}</span>
-                    <span className="text-[9px] text-slate-400">({count})</span>
+                    <div className="flex flex-wrap items-center gap-2 min-w-0">
+                      <ChevronDown
+                        size={13}
+                        aria-hidden="true"
+                        className={`text-slate-400 transition-transform duration-150 shrink-0 ${isSourceFilterOpen ? '' : '-rotate-90'}`}
+                      />
+                      <span className="text-slate-400 uppercase font-bold text-[10px]">Source:</span>
+                      {!isSourceFilterOpen && (
+                        <span className="px-2 py-0.5 rounded-md bg-cyan-950/80 border border-cyan-500/50 text-cyan-200 uppercase font-bold text-[10px]">
+                          {activeSourceOption.label} ({activeSourceOption.count})
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[10px] text-slate-400">
+                      Showing <strong className="text-amber-300">{filteredElements.length}</strong> unified asset{filteredElements.length === 1 ? '' : 's'}
+                    </span>
                   </button>
-                );
-              })}
-            </div>
-          )}
 
-          {/* Row 2B: Persona Source Track Filter Pills */}
-          {activeType === 'Persona' && (
-            <div className="flex flex-wrap items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-950/20 border border-purple-500/25 font-mono text-[11px]">
-              <span className="text-purple-300 uppercase font-bold text-[10px] mr-1">Persona Track:</span>
-              <button
-                type="button"
-                onClick={() => {
-                  AudioService.playTerminalBeep(1100, 0.02);
-                  if (setActivePersonaSource) setActivePersonaSource('all');
-                }}
-                className={`px-2.5 py-1 rounded-lg uppercase font-bold border transition-all cursor-pointer ${
-                  activePersonaSource === 'all'
-                    ? 'bg-purple-950/90 border-purple-400 text-purple-200 shadow-sm'
-                    : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                All ({typeElements.length})
-              </button>
-              {PERSONA_SUBCATEGORIES.map((sub) => {
-                const count = filterCounts.personaSub[sub.id] || 0;
-                const active = activePersonaSource === sub.id;
-                return (
-                  <button
-                    key={sub.id}
-                    type="button"
-                    onClick={() => {
-                      AudioService.playTerminalBeep(1100, 0.02);
-                      if (setActivePersonaSource) setActivePersonaSource(sub.id);
-                    }}
-                    className={`px-2.5 py-1 rounded-lg uppercase font-bold border transition-all cursor-pointer flex items-center gap-1 ${
-                      active
-                        ? 'bg-purple-950/90 border-purple-400 text-purple-200 shadow-sm'
-                        : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    <span>{sub.icon}</span>
-                    <span>{sub.label}</span>
-                    <span className="text-[9px] text-slate-400">({count})</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+                  {isSourceFilterOpen && (
+                    <div id="forge-source-filter-panel" className="flex flex-wrap items-center gap-1.5 px-3.5 pb-2.5 pt-0.5">
+                      {sourceOptions.map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => {
+                            AudioService.playTerminalBeep(1080, 0.02);
+                            if (opt.id === 'public' && typeof loadPublicElements === 'function') {
+                              loadPublicElements();
+                            }
+                            setSourceFilter(opt.id);
+                          }}
+                          className={`px-2.5 py-1 rounded-lg uppercase tracking-wider font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${
+                            sourceFilter === opt.id
+                              ? 'bg-cyan-950/80 border-cyan-500/60 text-cyan-200 shadow-sm'
+                              : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200'
+                          }`}
+                        >
+                          <span>{opt.label}</span>
+                          <span className="text-[9px] px-1.5 py-0.2 rounded bg-black/40 text-slate-300">{opt.count}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
 
-          {/* Row 2C: Metaphysics Subcategory Filter Pills */}
-          {activeType === 'Metaphysics' && (
-            <div className="flex flex-wrap items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-950/20 border border-violet-500/25 font-mono text-[11px]">
-              <span className="text-violet-300 uppercase font-bold text-[10px] mr-1">Metaphysics Subcategory:</span>
-              <button
-                type="button"
-                onClick={() => {
-                  AudioService.playTerminalBeep(1100, 0.02);
-                  if (setActiveMetaphysicsSubcategory) setActiveMetaphysicsSubcategory('all');
-                }}
-                className={`px-2.5 py-1 rounded-lg uppercase font-bold border transition-all cursor-pointer ${
-                  activeMetaphysicsSubcategory === 'all'
-                    ? 'bg-violet-950/90 border-violet-400 text-violet-200 shadow-sm'
-                    : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                All ({typeElements.length})
-              </button>
-              {METAPHYSICS_SUBCATEGORIES.map((sub) => {
-                const count = filterCounts.metaphysicsSub[sub.id] || 0;
-                const active = activeMetaphysicsSubcategory === sub.id;
-                return (
-                  <button
-                    key={sub.id}
-                    type="button"
-                    onClick={() => {
-                      AudioService.playTerminalBeep(1100, 0.02);
-                      if (setActiveMetaphysicsSubcategory) setActiveMetaphysicsSubcategory(sub.id);
-                    }}
-                    className={`px-2.5 py-1 rounded-lg uppercase font-bold border transition-all cursor-pointer flex items-center gap-1 ${
-                      active
-                        ? 'bg-violet-950/90 border-violet-400 text-violet-200 shadow-sm'
-                        : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    <span>{sub.icon}</span>
-                    <span>{sub.label}</span>
-                    <span className="text-[9px] text-slate-400">({count})</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
+                {/* Row 2A: Collapsible Property Subcategory Filter Pills */}
+                {activeType === 'Property' && (
+                  <div className="rounded-xl bg-amber-950/20 border border-amber-500/25 font-mono text-[11px]">
+                    <button
+                      type="button"
+                      onClick={toggleSubcategoryFilterOpen}
+                      aria-expanded={isSubcategoryFilterOpen}
+                      aria-controls="forge-subcategory-filter-panel"
+                      className="w-full flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-left cursor-pointer hover:bg-amber-950/30 rounded-xl transition-colors"
+                    >
+                      <div className="flex flex-wrap items-center gap-2 min-w-0">
+                        <ChevronDown
+                          size={13}
+                          aria-hidden="true"
+                          className={`text-amber-400/90 transition-transform duration-150 shrink-0 ${isSubcategoryFilterOpen ? '' : '-rotate-90'}`}
+                        />
+                        <span className="text-amber-400/90 uppercase font-bold text-[10px]">Property Subcategory:</span>
+                        {!isSubcategoryFilterOpen && (
+                          <span className="px-2 py-0.5 rounded-md bg-amber-950/90 border border-amber-400/60 text-amber-200 uppercase font-bold text-[10px]">
+                            {activePropertySub
+                              ? `${activePropertySub.icon} ${activePropertySub.shortLabel} (${filterCounts.propertySub[activePropertySub.id] || 0})`
+                              : `All (${typeElements.length})`}
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-[10px] text-amber-300/70">
+                        {isSubcategoryFilterOpen ? 'Hide' : 'Show'} ({PROPERTY_SUBCATEGORIES.length + 1})
+                      </span>
+                    </button>
 
-        {/* List View */}
-        <div className="flex-1 overflow-y-auto min-h-0 pr-2 relative z-0">
+                    {isSubcategoryFilterOpen && (
+                      <div id="forge-subcategory-filter-panel" className="flex flex-wrap items-center gap-1.5 px-3.5 pb-2.5 pt-0.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            AudioService.playTerminalBeep(1100, 0.02);
+                            if (setActivePropertySubcategory) setActivePropertySubcategory('all');
+                          }}
+                          className={`px-2.5 py-1 rounded-lg uppercase font-bold border transition-all cursor-pointer ${
+                            activePropertySubcategory === 'all'
+                              ? 'bg-amber-950/90 border-amber-400 text-amber-200 shadow-sm'
+                              : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
+                          }`}
+                        >
+                          All ({typeElements.length})
+                        </button>
+                        {PROPERTY_SUBCATEGORIES.map((sub) => {
+                          const count = filterCounts.propertySub[sub.id] || 0;
+                          const active = activePropertySubcategory === sub.id;
+                          return (
+                            <button
+                              key={sub.id}
+                              type="button"
+                              onClick={() => {
+                                AudioService.playTerminalBeep(1100, 0.02);
+                                if (setActivePropertySubcategory) setActivePropertySubcategory(sub.id);
+                              }}
+                              className={`px-2.5 py-1 rounded-lg uppercase font-bold border transition-all cursor-pointer flex items-center gap-1 ${
+                                active
+                                  ? 'bg-amber-950/90 border-amber-400 text-amber-200 shadow-sm'
+                                  : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
+                              }`}
+                            >
+                              <span>{sub.icon}</span>
+                              <span>{sub.shortLabel}</span>
+                              <span className="text-[9px] text-slate-400">({count})</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Row 2B: Collapsible Persona Source Track Filter Pills */}
+                {activeType === 'Persona' && (
+                  <div className="rounded-xl bg-purple-950/20 border border-purple-500/25 font-mono text-[11px]">
+                    <button
+                      type="button"
+                      onClick={toggleSubcategoryFilterOpen}
+                      aria-expanded={isSubcategoryFilterOpen}
+                      aria-controls="forge-subcategory-filter-panel"
+                      className="w-full flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-left cursor-pointer hover:bg-purple-950/30 rounded-xl transition-colors"
+                    >
+                      <div className="flex flex-wrap items-center gap-2 min-w-0">
+                        <ChevronDown
+                          size={13}
+                          aria-hidden="true"
+                          className={`text-purple-300 transition-transform duration-150 shrink-0 ${isSubcategoryFilterOpen ? '' : '-rotate-90'}`}
+                        />
+                        <span className="text-purple-300 uppercase font-bold text-[10px]">Persona Track:</span>
+                        {!isSubcategoryFilterOpen && (
+                          <span className="px-2 py-0.5 rounded-md bg-purple-950/90 border border-purple-400/60 text-purple-200 uppercase font-bold text-[10px]">
+                            {activePersonaSub
+                              ? `${activePersonaSub.icon} ${activePersonaSub.label} (${filterCounts.personaSub[activePersonaSub.id] || 0})`
+                              : `All (${typeElements.length})`}
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-[10px] text-purple-300/70">
+                        {isSubcategoryFilterOpen ? 'Hide' : 'Show'} ({PERSONA_SUBCATEGORIES.length + 1})
+                      </span>
+                    </button>
+
+                    {isSubcategoryFilterOpen && (
+                      <div id="forge-subcategory-filter-panel" className="flex flex-wrap items-center gap-1.5 px-3.5 pb-2.5 pt-0.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            AudioService.playTerminalBeep(1100, 0.02);
+                            if (setActivePersonaSource) setActivePersonaSource('all');
+                          }}
+                          className={`px-2.5 py-1 rounded-lg uppercase font-bold border transition-all cursor-pointer ${
+                            activePersonaSource === 'all'
+                              ? 'bg-purple-950/90 border-purple-400 text-purple-200 shadow-sm'
+                              : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
+                          }`}
+                        >
+                          All ({typeElements.length})
+                        </button>
+                        {PERSONA_SUBCATEGORIES.map((sub) => {
+                          const count = filterCounts.personaSub[sub.id] || 0;
+                          const active = activePersonaSource === sub.id;
+                          return (
+                            <button
+                              key={sub.id}
+                              type="button"
+                              onClick={() => {
+                                AudioService.playTerminalBeep(1100, 0.02);
+                                if (setActivePersonaSource) setActivePersonaSource(sub.id);
+                              }}
+                              className={`px-2.5 py-1 rounded-lg uppercase font-bold border transition-all cursor-pointer flex items-center gap-1 ${
+                                active
+                                  ? 'bg-purple-950/90 border-purple-400 text-purple-200 shadow-sm'
+                                  : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
+                              }`}
+                            >
+                              <span>{sub.icon}</span>
+                              <span>{sub.label}</span>
+                              <span className="text-[9px] text-slate-400">({count})</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Row 2C: Collapsible Metaphysics Subcategory Filter Pills */}
+                {activeType === 'Metaphysics' && (
+                  <div className="rounded-xl bg-violet-950/20 border border-violet-500/25 font-mono text-[11px]">
+                    <button
+                      type="button"
+                      onClick={toggleSubcategoryFilterOpen}
+                      aria-expanded={isSubcategoryFilterOpen}
+                      aria-controls="forge-subcategory-filter-panel"
+                      className="w-full flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-left cursor-pointer hover:bg-violet-950/30 rounded-xl transition-colors"
+                    >
+                      <div className="flex flex-wrap items-center gap-2 min-w-0">
+                        <ChevronDown
+                          size={13}
+                          aria-hidden="true"
+                          className={`text-violet-300 transition-transform duration-150 shrink-0 ${isSubcategoryFilterOpen ? '' : '-rotate-90'}`}
+                        />
+                        <span className="text-violet-300 uppercase font-bold text-[10px]">Metaphysics Subcategory:</span>
+                        {!isSubcategoryFilterOpen && (
+                          <span className="px-2 py-0.5 rounded-md bg-violet-950/90 border border-violet-400/60 text-violet-200 uppercase font-bold text-[10px]">
+                            {activeMetaphysicsSub
+                              ? `${activeMetaphysicsSub.icon} ${activeMetaphysicsSub.label} (${filterCounts.metaphysicsSub[activeMetaphysicsSub.id] || 0})`
+                              : `All (${typeElements.length})`}
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-[10px] text-violet-300/70">
+                        {isSubcategoryFilterOpen ? 'Hide' : 'Show'} ({METAPHYSICS_SUBCATEGORIES.length + 1})
+                      </span>
+                    </button>
+
+                    {isSubcategoryFilterOpen && (
+                      <div id="forge-subcategory-filter-panel" className="flex flex-wrap items-center gap-1.5 px-3.5 pb-2.5 pt-0.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            AudioService.playTerminalBeep(1100, 0.02);
+                            if (setActiveMetaphysicsSubcategory) setActiveMetaphysicsSubcategory('all');
+                          }}
+                          className={`px-2.5 py-1 rounded-lg uppercase font-bold border transition-all cursor-pointer ${
+                            activeMetaphysicsSubcategory === 'all'
+                              ? 'bg-violet-950/90 border-violet-400 text-violet-200 shadow-sm'
+                              : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
+                          }`}
+                        >
+                          All ({typeElements.length})
+                        </button>
+                        {METAPHYSICS_SUBCATEGORIES.map((sub) => {
+                          const count = filterCounts.metaphysicsSub[sub.id] || 0;
+                          const active = activeMetaphysicsSubcategory === sub.id;
+                          return (
+                            <button
+                              key={sub.id}
+                              type="button"
+                              onClick={() => {
+                                AudioService.playTerminalBeep(1100, 0.02);
+                                if (setActiveMetaphysicsSubcategory) setActiveMetaphysicsSubcategory(sub.id);
+                              }}
+                              className={`px-2.5 py-1 rounded-lg uppercase font-bold border transition-all cursor-pointer flex items-center gap-1 ${
+                                active
+                                  ? 'bg-violet-950/90 border-violet-400 text-violet-200 shadow-sm'
+                                  : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
+                              }`}
+                            >
+                              <span>{sub.icon}</span>
+                              <span>{sub.label}</span>
+                              <span className="text-[9px] text-slate-400">({count})</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </search>
+            );
+          })()}
+
           {filteredElements.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-slate-500">
+            <div className="flex flex-col items-center justify-center py-16 text-slate-500">
               <div className="text-4xl mb-4 opacity-50">📂</div>
               <p className="text-sm">No {activeType} elements found.</p>
               <div className="flex gap-3 mt-4">
@@ -1251,34 +1426,32 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                       onClick={() => handleEdit(el)}
                     >
                       <div>
-                        <div className="flex justify-between items-start mb-2 gap-2">
-                          <h3 className="text-base font-extrabold text-slate-200 group-hover:text-amber-400 transition-colors line-clamp-1 tracking-wide">
-                            {el.title || el.name || 'Untitled'}
-                          </h3>
-                          <div className="flex items-center gap-1 shrink-0">
-                            {subLabel && (
-                              <span className="text-[8px] font-mono px-1.5 py-0.5 rounded bg-slate-950/90 text-amber-300 border border-slate-700/80 uppercase font-bold">
-                                {subLabel}
-                              </span>
-                            )}
-                            <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full border shrink-0 ${
-                              el.isFolioPersona
-                                ? 'bg-purple-950/80 text-purple-200 border-purple-500/50 shadow-sm'
-                                : (el.isCortexAsset || el.fields?.dbmRef || el.dbmRef || el.dbmId || el.fields?.dbmId || el.dbmSyncStatus === 'synced')
-                                ? 'bg-cyan-950/80 text-cyan-300 border-cyan-500/50 shadow-sm' 
-                                : el.dbmSyncStatus === 'local_override'
-                                ? 'bg-amber-950/60 text-amber-300 border-amber-500/40'
-                                : 'bg-slate-900 text-slate-400 border-slate-700'
-                            }`}>
-                              {el.isFolioPersona
-                                ? '🪪 Folio'
-                                : (el.isCortexAsset || el.fields?.dbmRef || el.dbmRef || el.dbmId || el.fields?.dbmId || el.dbmSyncStatus === 'synced')
-                                ? '⚡ Cortex'
-                                : el.dbmSyncStatus === 'local_override'
-                                ? '▲ Override'
-                                : '○ Module'}
+                        <h3 className="text-base font-extrabold text-slate-100 group-hover:text-amber-400 transition-colors tracking-wide break-words leading-snug mb-1.5">
+                          {el.title || el.name || 'Untitled'}
+                        </h3>
+                        <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
+                          {subLabel && (
+                            <span className="text-[8.5px] font-mono px-1.5 py-0.5 rounded bg-slate-950/90 text-amber-300 border border-slate-700/80 uppercase font-bold">
+                              {subLabel}
                             </span>
-                          </div>
+                          )}
+                          <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full border shrink-0 ${
+                            el.isFolioPersona
+                              ? 'bg-purple-950/80 text-purple-200 border-purple-500/50 shadow-sm'
+                              : (el.isCortexAsset || el.fields?.dbmRef || el.dbmRef || el.dbmId || el.fields?.dbmId || el.dbmSyncStatus === 'synced')
+                              ? 'bg-cyan-950/80 text-cyan-300 border-cyan-500/50 shadow-sm' 
+                              : el.dbmSyncStatus === 'local_override'
+                              ? 'bg-amber-950/60 text-amber-300 border-amber-500/40'
+                              : 'bg-slate-900 text-slate-400 border-slate-700'
+                          }`}>
+                            {el.isFolioPersona
+                              ? '🪪 Folio'
+                              : (el.isCortexAsset || el.fields?.dbmRef || el.dbmRef || el.dbmId || el.fields?.dbmId || el.dbmSyncStatus === 'synced')
+                              ? '⚡ Cortex'
+                              : el.dbmSyncStatus === 'local_override'
+                              ? '▲ Override'
+                              : '○ Module'}
+                          </span>
                         </div>
                         
                         {previewPitch && (
@@ -1343,12 +1516,12 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                               onClick={() => handleEdit(el)}
                               className="hover:bg-slate-800/40 transition-colors cursor-pointer group"
                             >
-                              <td className="py-3 px-4 font-bold text-white uppercase group-hover:text-amber-300 transition-colors whitespace-nowrap">
-                                <div className="flex items-center gap-2">
+                              <td className="py-3 px-4 font-bold text-white uppercase group-hover:text-amber-300 transition-colors min-w-[180px]">
+                                <div className="flex items-start gap-2">
                                   {el.isPinnedToModule && (
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title="Pinned in Active Story Module" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 mt-1.5" title="Pinned in Active Story Module" />
                                   )}
-                                  <span className="truncate max-w-[240px]">{el.title || el.name || 'Untitled'}</span>
+                                  <span className="break-words whitespace-normal leading-snug">{el.title || el.name || 'Untitled'}</span>
                                 </div>
                               </td>
                               <td className="py-3 px-4 whitespace-nowrap">

@@ -59,6 +59,7 @@ const stateHolder = {
   addStory: vi.fn(),
   updateStory: vi.fn(),
   updateSavedElement: vi.fn(),
+  batchUpdateSavedElements: vi.fn(async (els) => els),
   setActiveMapId: vi.fn(),
   setActiveScenarioId: vi.fn(),
   setGalleryModifiers: vi.fn()
@@ -247,7 +248,7 @@ describe('ModuleMissionControl — ADE Cockpit & Lifecycle', () => {
 
   it('ingests dropped/selected .md elements and .json module packages and catches malformed JSON errors', async () => {
     const { container } = render(<ModuleMissionControl onSwitchView={vi.fn()} />);
-    const fileInput = container.querySelector('input[type="file"][accept=".json,.md,.markdown"]');
+    const fileInput = container.querySelector('input[type="file"][accept*=".markdown"]');
     expect(fileInput).toBeTruthy();
 
     // 1. Markdown ELEMENTS.md ingestion
@@ -288,6 +289,49 @@ describe('ModuleMissionControl — ADE Cockpit & Lifecycle', () => {
     fireEvent.change(fileInput, { target: { files: [badJsonFile] } });
     await waitFor(() => {
       expect(mockToast.showError).toHaveBeenCalledWith('Import Error: Corrupt manifest');
+    });
+
+    // 4. v12 AIME .json / .aime bundle ({ elements: [...] }) falls back to batch asset ingestion
+    const v12BundlePayload = JSON.stringify({
+      $schema: 'https://tangent-rpg.com/schemas/aime-bundle-v1.json',
+      bundleVersion: '12.0',
+      elements: [
+        {
+          id: 'elem_persona_chr01_damon_engel',
+          assetType: 'Persona',
+          title: 'Damon Engel',
+          rpgExtensions: { personaSubcategory: 'folio', mcmTier: '5' },
+          traits: { triggerRegex: '(?i)\\b(damon)\\b', triggerLogic: 'ANY_PRIMARY_OR_REGEX', speakerFilter: 'ANY' }
+        },
+        {
+          id: 'elem_world_01_infernus',
+          assetType: 'World',
+          title: 'World I: Infernus',
+          traits: { worldName: 'Infernus' }
+        }
+      ]
+    });
+    const v12JsonFile = new File([v12BundlePayload], 'VOID_CRASH_COMPLETE_SUITE_v12.json', { type: 'application/json' });
+    v12JsonFile.text = async () => v12BundlePayload;
+    mockParseAndValidateModuleFile.mockReturnValueOnce({ isValid: false, error: 'Not a tangent module' });
+
+    fireEvent.change(fileInput, { target: { files: [v12JsonFile] } });
+    await waitFor(() => {
+      expect(stateHolder.batchUpdateSavedElements).toHaveBeenCalledWith(
+        expect.arrayContaining([
+          expect.objectContaining({
+            id: 'elem_persona_chr01_damon_engel',
+            personaSubcategory: 'folio',
+            fields: expect.objectContaining({
+              triggerRegex: '/\\b(damon)\\b/i',
+              triggerLogic: 'OR',
+              speakerFilter: 'any'
+            })
+          }),
+          expect.objectContaining({ id: 'elem_world_01_infernus', type: 'World' })
+        ])
+      );
+      expect(mockToast.showSuccess).toHaveBeenCalledWith('Ingested 2 AIME portable asset(s)!');
     });
   });
 });

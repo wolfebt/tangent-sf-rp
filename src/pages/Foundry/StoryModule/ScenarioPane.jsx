@@ -148,6 +148,7 @@ export default function ScenarioPane({
   const scenarioWorkspaceTab = (rawWorkspaceTab === 'canvas' || rawWorkspaceTab === 'manuscript')
     ? 'weaver'
     : (rawWorkspaceTab === 'control-panel' ? 'tactical' : (rawWorkspaceTab === 'map' || rawWorkspaceTab === 'stage' ? 'stage' : rawWorkspaceTab));
+  const isInteractivePlay = scenarioWorkspaceTab === 'play' || scenarioWorkspaceTab === 'interactive';
   const setScenarioWorkspaceTab = (tab) => {
     setStoreWorkspaceTab(tab);
     if (propSetWorkspaceTab) propSetWorkspaceTab(tab);
@@ -427,7 +428,7 @@ export default function ScenarioPane({
       />
 
       {/* Mobile / Small-Tablet Drawer Backdrop */}
-      {scenarioWorkspaceTab !== 'stage' && (isTreeExpanded || isRightDockOpen) && (
+      {scenarioWorkspaceTab !== 'stage' && (isTreeExpanded || (!isInteractivePlay && isRightDockOpen)) && (
         <div
           className="lg:hidden absolute inset-0 bg-black/65 backdrop-blur-xs z-20 transition-opacity"
           onClick={() => {
@@ -500,7 +501,7 @@ export default function ScenarioPane({
       />
 
       {/* ── ZONE 3: MASTER COCKPIT DOCK (Right Column) ── */}
-      {scenarioWorkspaceTab !== 'stage' && (
+      {scenarioWorkspaceTab !== 'stage' && !isInteractivePlay && (
         <ScenarioCockpitDockPanel
           isRightDockOpen={isRightDockOpen}
           onToggleRightDock={onToggleRightDock}

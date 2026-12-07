@@ -11,6 +11,11 @@
 
 import { evaluateConditionExpression } from '../pages/Foundry/store/adeStore.ts';
 import type { LoreTriggerLogic } from '../types/ade.ts';
+import {
+  normalizeTriggerRegex,
+  normalizeTriggerLogic,
+  normalizeSpeakerFilter
+} from '../utils/lorebookNormalization.js';
 
 export interface InjectedLoreEntry {
   id: string;
@@ -99,6 +104,9 @@ export function compileTriggerRegex(
     trimmed = trimmed
       .replace(/\{\{user\}\}/gi, escapedUser)
       .replace(/\{\{char\}\}/gi, escapedChar);
+
+    trimmed = normalizeTriggerRegex(trimmed);
+    if (!trimmed) return null;
 
     if (trimmed.length > 240) {
       console.warn(`[LorebookScanner] Pattern exceeds max length (240 chars): "${trimmed.slice(0, 40)}..."`);
@@ -472,10 +480,10 @@ export function scanDynamicLorebook({
     const negativeTriggers = normalizeTriggers(lorebook.negativeKeywords || fields.negative_keywords || fields.negativeKeywords);
     const caseSensitive = Boolean(lorebook.caseSensitive ?? fields.loreCaseSensitive);
     const alwaysActive = Boolean(lorebook.alwaysActive ?? fields.loreAlwaysActive ?? fields.loreAutoInject);
-    const triggerLogic: LoreTriggerLogic = lorebook.triggerLogic || fields.triggerLogic || 'OR';
+    const triggerLogic: LoreTriggerLogic = (normalizeTriggerLogic(lorebook.triggerLogic || fields.triggerLogic) || 'OR') as LoreTriggerLogic;
     const regexPattern = lorebook.triggerRegex || fields.triggerRegex || '';
     const compiledRegex = compileTriggerRegex(regexPattern, userHandle, resolvedCharName);
-    const speakerFilter = lorebook.speakerFilter || fields.speakerFilter || 'any';
+    const speakerFilter = normalizeSpeakerFilter(lorebook.speakerFilter || fields.speakerFilter) || 'any';
     const rawPri = lorebook.priority ?? fields.loreScanPriority;
     const parsedPri = rawPri !== undefined && rawPri !== '' ? Number(rawPri) : NaN;
     const priority = Number.isFinite(parsedPri) ? parsedPri : 50;

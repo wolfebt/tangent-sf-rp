@@ -25,8 +25,11 @@ import {
   Eye, 
   ExternalLink,
   ChevronRight,
+  ChevronDown,
   Filter,
-  CheckCircle2
+  CheckCircle2,
+  LayoutGrid,
+  List
 } from 'lucide-react';
 import ElementForge from '../../ElementForge/ElementForge';
 import { normalizeElementType } from '../../ElementForge/elementSchemas';
@@ -69,6 +72,48 @@ export const StoryGallery = ({ onBackToStory, onOpenCompiler, activeElementType,
   }, [activeElementType]);
   const [modifierFilterCategory, setModifierFilterCategory] = useState('all');
   const [isNewModifierModalOpen, setIsNewModifierModalOpen] = useState(false);
+  const [mapsViewMode, setMapsViewMode] = useState(() => {
+    try {
+      return localStorage.getItem('tangent_ade_gallery_maps_view_mode') || 'card';
+    } catch {
+      return 'card';
+    }
+  });
+  const handleSetMapsViewMode = (mode) => {
+    setMapsViewMode(mode);
+    try {
+      localStorage.setItem('tangent_ade_gallery_maps_view_mode', mode);
+    } catch {}
+  };
+  const [modifiersViewMode, setModifiersViewMode] = useState(() => {
+    try {
+      return localStorage.getItem('tangent_ade_gallery_modifiers_view_mode') || 'card';
+    } catch {
+      return 'card';
+    }
+  });
+  const handleSetModifiersViewMode = (mode) => {
+    setModifiersViewMode(mode);
+    try {
+      localStorage.setItem('tangent_ade_gallery_modifiers_view_mode', mode);
+    } catch {}
+  };
+  const [isModFilterOpen, setIsModFilterOpen] = useState(() => {
+    try {
+      return localStorage.getItem('tangent_ade_gallery_mod_filter_open') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+  const toggleModFilterOpen = () => {
+    setIsModFilterOpen((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('tangent_ade_gallery_mod_filter_open', String(next));
+      } catch {}
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (!isNewModifierModalOpen) return undefined;
@@ -383,7 +428,7 @@ export const StoryGallery = ({ onBackToStory, onOpenCompiler, activeElementType,
         {/* TAB 2: TACTICAL MAPS */}
         {activeTab === 'maps' && (
           <div className="w-full h-full p-4 md:p-6 overflow-y-auto font-mono text-xs space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
               <div>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-cyan-300">
                   Gallery Maps & Encounter Sectors
@@ -394,6 +439,37 @@ export const StoryGallery = ({ onBackToStory, onOpenCompiler, activeElementType,
               </div>
 
               <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleSetMapsViewMode('card')}
+                    aria-pressed={mapsViewMode === 'card'}
+                    aria-label="Card View"
+                    title="Card Grid View"
+                    className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                      mapsViewMode === 'card'
+                        ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
+                        : 'text-slate-500 hover:text-slate-300'
+                    }`}
+                  >
+                    <LayoutGrid size={14} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSetMapsViewMode('list')}
+                    aria-pressed={mapsViewMode === 'list'}
+                    aria-label="List View"
+                    title="List View"
+                    className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                      mapsViewMode === 'list'
+                        ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
+                        : 'text-slate-500 hover:text-slate-300'
+                    }`}
+                  >
+                    <List size={14} aria-hidden="true" />
+                  </button>
+                </div>
+
                 <button
                   type="button"
                   onClick={() => navigate('/foundry/map')}
@@ -416,6 +492,81 @@ export const StoryGallery = ({ onBackToStory, onOpenCompiler, activeElementType,
                   Launch Map Maker
                 </button>
               </div>
+            ) : mapsViewMode === 'list' ? (
+              <div className="bg-[#121722]/90 border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left font-mono text-xs text-slate-300">
+                    <thead className="bg-slate-950/80 border-b border-slate-800 text-[10px] uppercase text-slate-400 tracking-wider">
+                      <tr>
+                        <th className="py-3 px-4">Map Name</th>
+                        <th className="py-3 px-4">Grid</th>
+                        <th className="py-3 px-4">Description</th>
+                        <th className="py-3 px-4">Metrics</th>
+                        <th className="py-3 px-4 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/60">
+                      {allMaps.map((map) => (
+                        <tr key={map.id} className="hover:bg-slate-800/40 transition-colors">
+                          <td className="py-3 px-4 font-bold text-cyan-200 min-w-[160px]">
+                            <span className="break-words whitespace-normal leading-snug">
+                              {map.title || map.name || 'Untitled Sector'}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 whitespace-nowrap">
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                              {map.gridType || 'Hex'}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 text-slate-400 font-sans max-w-sm">
+                            <div className="line-clamp-1">{map.description || 'Tactical combat sector ready for VTT deployment.'}</div>
+                          </td>
+                          <td className="py-3 px-4 whitespace-nowrap text-[10px] text-slate-400">
+                            {(map.tokens || []).length} tokens • {(map.walls || []).length} walls • {(map.objects || []).filter(o => o.isTrap || o.type === 'hazard').length} traps
+                          </td>
+                          <td className="py-3 px-4 text-right whitespace-nowrap">
+                            <div className="inline-flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  AudioService.playTerminalBeep(1200, 0.02);
+                                  setActiveMapId(map.id);
+                                  navigate(`/foundry/map-maker?mapId=${map.id}`);
+                                }}
+                                className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-cyan-300 hover:text-white rounded-lg transition-colors inline-flex items-center gap-1 cursor-pointer text-[11px]"
+                              >
+                                <ExternalLink size={11} />
+                                <span>Edit</span>
+                              </button>
+                              <button
+                                type="button"
+                                disabled={isStoryReadOnly}
+                                onClick={(e) => handleDeleteMap(e, map)}
+                                className="p-1 text-slate-500 hover:text-red-400 hover:bg-red-950/40 rounded border border-transparent hover:border-red-500/40 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                                title="Delete Tactical Map"
+                              >
+                                <Trash2 size={12} />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  AudioService.playTerminalBeep(1300, 0.03);
+                                  setActiveMapId(map.id);
+                                  navigate(`/stage?mapId=${map.id}`);
+                                }}
+                                className="px-2.5 py-1 bg-cyan-600/20 hover:bg-cyan-600/40 text-cyan-300 border border-cyan-500/40 rounded-lg transition-colors inline-flex items-center gap-1 cursor-pointer text-[11px]"
+                              >
+                                <Play size={11} />
+                                <span>Stage VTT</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {allMaps.map((map) => (
@@ -424,15 +575,15 @@ export const StoryGallery = ({ onBackToStory, onOpenCompiler, activeElementType,
                     className="p-4 bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 rounded-2xl transition-all space-y-3 flex flex-col justify-between group"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-sm text-cyan-200 group-hover:text-cyan-300 truncate">
-                          {map.title || map.name || 'Untitled Sector'}
-                        </span>
+                      <h4 className="font-bold text-sm text-cyan-200 group-hover:text-cyan-300 break-words leading-snug">
+                        {map.title || map.name || 'Untitled Sector'}
+                      </h4>
+                      <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
                         <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
                           {map.gridType || 'Hex'}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 font-sans mt-1 line-clamp-2">
+                      <p className="text-[11px] text-slate-400 font-sans mt-2 line-clamp-2">
                         {map.description || 'Tactical combat sector ready for VTT deployment.'}
                       </p>
                     </div>
@@ -499,7 +650,10 @@ export const StoryGallery = ({ onBackToStory, onOpenCompiler, activeElementType,
 
         {/* TAB 3: SITUATIONAL & TEMPORARY MODIFIERS */}
         {activeTab === 'modifiers' && (
-          <div className="w-full h-full p-4 md:p-6 overflow-y-auto font-mono text-xs space-y-4">
+          <div
+            className="w-full h-full p-4 md:p-6 overflow-y-auto font-mono text-xs space-y-4"
+            data-testid="gallery-modifiers-scroll"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
               <div>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-purple-300 flex items-center gap-2">
@@ -514,22 +668,35 @@ export const StoryGallery = ({ onBackToStory, onOpenCompiler, activeElementType,
               </div>
 
               <div className="flex items-center gap-2">
-                {/* Category Filter Pills */}
-                <div className="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
-                  {['all', 'metaphysic', 'tech', 'environmental', 'tactical'].map((cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setModifierFilterCategory(cat)}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] uppercase font-bold transition-all cursor-pointer ${
-                        modifierFilterCategory === cat
-                          ? 'bg-purple-600/30 text-purple-200 border border-purple-500/50'
-                          : 'text-slate-400 hover:text-slate-200'
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  ))}
+                <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleSetModifiersViewMode('card')}
+                    aria-pressed={modifiersViewMode === 'card'}
+                    aria-label="Card View"
+                    title="Card Grid View"
+                    className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                      modifiersViewMode === 'card'
+                        ? 'bg-purple-950 text-purple-300 border border-purple-500/40'
+                        : 'text-slate-500 hover:text-slate-300'
+                    }`}
+                  >
+                    <LayoutGrid size={14} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSetModifiersViewMode('list')}
+                    aria-pressed={modifiersViewMode === 'list'}
+                    aria-label="List View"
+                    title="List View"
+                    className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                      modifiersViewMode === 'list'
+                        ? 'bg-purple-950 text-purple-300 border border-purple-500/40'
+                        : 'text-slate-500 hover:text-slate-300'
+                    }`}
+                  >
+                    <List size={14} aria-hidden="true" />
+                  </button>
                 </div>
 
                 <button
@@ -548,6 +715,53 @@ export const StoryGallery = ({ onBackToStory, onOpenCompiler, activeElementType,
               </div>
             </div>
 
+            {/* Collapsible Modifier Category Filter Block inside scroll container */}
+            <search aria-label="Modifier category filters" className="rounded-xl bg-slate-900/60 border border-slate-800/80 font-mono text-[11px]">
+              <button
+                type="button"
+                onClick={toggleModFilterOpen}
+                aria-expanded={isModFilterOpen}
+                aria-controls="gallery-mod-filter-panel"
+                className="w-full flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-left cursor-pointer hover:bg-slate-800/30 rounded-xl transition-colors"
+              >
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <ChevronDown
+                    size={13}
+                    aria-hidden="true"
+                    className={`text-purple-300 transition-transform duration-150 shrink-0 ${isModFilterOpen ? '' : '-rotate-90'}`}
+                  />
+                  <span className="text-slate-400 uppercase font-bold text-[10px]">Category Filter:</span>
+                  {!isModFilterOpen && (
+                    <span className="px-2 py-0.5 rounded-md bg-purple-950/80 border border-purple-500/50 text-purple-200 uppercase font-bold text-[10px]">
+                      {modifierFilterCategory}
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] text-slate-400">
+                  {filteredModifiers.length} modifier{filteredModifiers.length === 1 ? '' : 's'}
+                </span>
+              </button>
+
+              {isModFilterOpen && (
+                <div id="gallery-mod-filter-panel" className="flex flex-wrap items-center gap-1.5 px-3.5 pb-2.5 pt-0.5">
+                  {['all', 'metaphysic', 'tech', 'environmental', 'tactical'].map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setModifierFilterCategory(cat)}
+                      className={`px-2.5 py-1 rounded-lg text-[10px] uppercase font-bold transition-all cursor-pointer border ${
+                        modifierFilterCategory === cat
+                          ? 'bg-purple-600/30 text-purple-200 border-purple-500/50'
+                          : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </search>
+
             {/* Modifiers List */}
             {filteredModifiers.length === 0 ? (
               <div className="p-8 text-center bg-slate-900/40 border border-slate-800 rounded-2xl text-slate-400 space-y-3">
@@ -565,6 +779,76 @@ export const StoryGallery = ({ onBackToStory, onOpenCompiler, activeElementType,
                   Create First Modifier
                 </button>
               </div>
+            ) : modifiersViewMode === 'list' ? (
+              <div className="bg-[#121722]/90 border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left font-mono text-xs text-slate-300">
+                    <thead className="bg-slate-950/80 border-b border-slate-800 text-[10px] uppercase text-slate-400 tracking-wider">
+                      <tr>
+                        <th className="py-3 px-4">Modifier Name</th>
+                        <th className="py-3 px-4">Category</th>
+                        <th className="py-3 px-4">Status</th>
+                        <th className="py-3 px-4">Effects</th>
+                        <th className="py-3 px-4">Scope</th>
+                        <th className="py-3 px-4 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/60">
+                      {filteredModifiers.map((mod) => (
+                        <tr key={mod.id} className="hover:bg-slate-800/40 transition-colors">
+                          <td className="py-3 px-4 font-bold text-slate-100 min-w-[160px]">
+                            <span className="break-words whitespace-normal leading-snug">{mod.name}</span>
+                          </td>
+                          <td className="py-3 px-4 whitespace-nowrap">
+                            <span className={`text-[10px] px-2 py-0.5 rounded-full uppercase font-bold border ${getCategoryBadge(mod.category)}`}>
+                              {mod.category}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 whitespace-nowrap">
+                            <button
+                              type="button"
+                              disabled={isStoryReadOnly}
+                              onClick={() => {
+                                if (isStoryReadOnly) return;
+                                AudioService.playTerminalBeep(1100, 0.02);
+                                toggleGalleryModifier(mod.id);
+                              }}
+                              className={`px-2 py-0.5 rounded text-[10px] uppercase font-bold cursor-pointer transition-colors ${
+                                mod.isActive
+                                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50'
+                                  : 'bg-slate-800 text-slate-500 border border-slate-700'
+                              }`}
+                            >
+                              {mod.isActive ? 'Active' : 'Muted'}
+                            </button>
+                          </td>
+                          <td className="py-3 px-4 text-[11px] text-slate-400 font-sans max-w-sm">
+                            <div className="line-clamp-1">{mod.description || mod.effects?.customRuleText || '—'}</div>
+                          </td>
+                          <td className="py-3 px-4 whitespace-nowrap text-[10px] text-slate-400 uppercase">
+                            {mod.targetScope?.toUpperCase?.() || 'ALL'}
+                          </td>
+                          <td className="py-3 px-4 text-right whitespace-nowrap">
+                            <button
+                              type="button"
+                              disabled={isStoryReadOnly}
+                              onClick={() => {
+                                if (isStoryReadOnly) return;
+                                AudioService.playTerminalBeep(900, 0.03);
+                                deleteGalleryModifier(mod.id);
+                              }}
+                              className="p-1 text-slate-500 hover:text-rose-400 transition-colors cursor-pointer disabled:opacity-40"
+                              title="Delete Modifier"
+                            >
+                              <Trash2 size={13} />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filteredModifiers.map((mod) => (
@@ -577,7 +861,11 @@ export const StoryGallery = ({ onBackToStory, onOpenCompiler, activeElementType,
                     }`}
                   >
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
+                      <h4 className="font-bold text-sm text-slate-100 break-words leading-snug">
+                        {mod.name}
+                      </h4>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className={`text-[10px] px-2 py-0.5 rounded-full uppercase font-bold border ${getCategoryBadge(mod.category)}`}>
                           {mod.category}
                         </span>
@@ -608,10 +896,6 @@ export const StoryGallery = ({ onBackToStory, onOpenCompiler, activeElementType,
                           </button>
                         </div>
                       </div>
-
-                      <h4 className="font-bold text-sm text-slate-100 flex items-center gap-1.5">
-                        <span>{mod.name}</span>
-                      </h4>
 
                       {mod.sourceName && (
                         <div className="text-[10px] text-slate-400">

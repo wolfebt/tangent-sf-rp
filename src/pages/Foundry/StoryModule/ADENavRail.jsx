@@ -209,7 +209,7 @@ export const ADENavRail = ({
     {
       id: 'play',
       label: 'Interactive Play',
-      description: 'Granular interactive story studio driven by Folio personas & dice checks',
+      description: 'Text-based interactive story engine driven by Folio personas, lorebook & 2d10 checks',
       icon: Play,
       color: 'text-purple-400',
       activeCls: 'bg-purple-950/70 text-purple-200 border-purple-500/50 shadow-[0_0_10px_rgba(168,85,247,0.15)]'

@@ -16,6 +16,7 @@ import { useAdeStore } from '../../store/adeStore';
 
 export default function ToolbarQuickActions({
   activeView,
+  scenarioWorkspaceTab = 'write',
   moduleHealth,
   onToggleCompiler,
   isCompilerOpen,
@@ -47,6 +48,7 @@ export default function ToolbarQuickActions({
   triggerStorySave
 }) {
   const navigate = useNavigate();
+  const isInteractivePlay = activeView === 'scenarios' && (scenarioWorkspaceTab === 'play' || scenarioWorkspaceTab === 'interactive');
   const isFloatingAimeOpen = useAdeStore((s) => Boolean(s.modals?.floatingAime));
   const [isMobileOverflowOpen, setIsMobileOverflowOpen] = useState(false);
   const mobileOverflowRef = useRef(null);
@@ -142,8 +144,8 @@ export default function ToolbarQuickActions({
           : 'LOCAL'}
       </span>
 
-      {/* Split Stage Toggle & Ratio Selector (When in Scenarios view) */}
-      {activeView === 'scenarios' && setIsSplitView && (
+      {/* Split Stage Toggle & Ratio Selector (When in Scenarios view, outside Interactive Play) */}
+      {activeView === 'scenarios' && !isInteractivePlay && setIsSplitView && (
         <div className="hidden md:flex items-center gap-1 bg-slate-900/90 border border-slate-800 rounded-xl p-0.5">
           <button
             type="button"
@@ -265,7 +267,7 @@ export default function ToolbarQuickActions({
         type="button"
         onClick={() => {
           AudioService.playTerminalBeep(1400, 0.03);
-          if (activeView === 'scenarios') {
+          if (activeView === 'scenarios' && !isInteractivePlay) {
             if (onSelectCockpitDeck) onSelectCockpitDeck('aime');
             if (onToggleRightDock) onToggleRightDock(true);
           } else {
@@ -277,7 +279,7 @@ export default function ToolbarQuickActions({
           }
         }}
         className={`px-2.5 sm:px-3 py-1 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1 sm:gap-1.5 cursor-pointer border ${
-          (activeView === 'scenarios' ? isRightDockOpen && activeCockpitDeck === 'aime' : isFloatingAimeOpen)
+          (activeView === 'scenarios' && !isInteractivePlay ? isRightDockOpen && activeCockpitDeck === 'aime' : isFloatingAimeOpen)
             ? 'bg-amber-950 text-amber-200 border-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.5)]'
             : 'bg-slate-900/90 text-amber-400 hover:text-amber-200 border-amber-500/50 hover:border-amber-400'
         }`}
@@ -419,8 +421,8 @@ export default function ToolbarQuickActions({
         </button>
       </div>
 
-      {/* Master Right Cockpit Dock Toggle (Scenario views only) */}
-      {activeView === 'scenarios' && onToggleRightDock && (
+      {/* Master Right Cockpit Dock Toggle (Scenario views outside Interactive Play) */}
+      {activeView === 'scenarios' && !isInteractivePlay && onToggleRightDock && (
         <button
           type="button"
           onClick={onToggleRightDock}

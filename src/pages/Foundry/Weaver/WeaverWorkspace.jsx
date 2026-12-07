@@ -125,7 +125,7 @@ export default function WeaverWorkspace({
           />
         )}
 
-        {/* TAB 6: INTERACTIVE PLAY (Fable / Character.ai style Interactive Story) */}
+        {/* TAB 6: INTERACTIVE PLAY (Text-based Interactive Story Engine) */}
         {currentTab === 'play' && (
           <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#080c14]">
             <Suspense fallback={<div className="flex-1 flex items-center justify-center text-cyan-400 font-mono text-xs">Loading Interactive Story Studio...</div>}>
@@ -134,9 +134,6 @@ export default function WeaverWorkspace({
                 onSelectScenario={(id) => {
                   if (typeof setActiveScenarioId === 'function') setActiveScenarioId(id);
                 }}
-                linkedMap={linkedMap}
-                allAvailableMaps={allAvailableMaps}
-                stageHandoff={renderStageHandoff()}
               />
             </Suspense>
           </div>

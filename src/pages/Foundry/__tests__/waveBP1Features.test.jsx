@@ -311,7 +311,7 @@ describe('Wave B (P1) React UI Integration Suite', () => {
     fireEvent.click(screen.getByRole('button', { name: /Fork Checkpoint/i }));
     expect(screen.getByRole('button', { name: /Sessions \(2\)/i })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Session & LOD/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Story & Session Options/i }));
     const commitBtn = screen.getByRole('button', { name: /Commit Beats to Story Weaver/i });
     expect(commitBtn).toBeDisabled();
   });

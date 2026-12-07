@@ -506,7 +506,11 @@ export const ElementSelectorModal = ({
                     }`}
                   >
                     <div>
-                      <div className="flex justify-between items-start mb-2">
+                      <h4 className="font-bold text-sm text-slate-100 group-hover:text-cyan-300 transition-colors break-words leading-snug mb-1.5">
+                        {item.title || 'Untitled'}
+                      </h4>
+
+                      <div className="flex flex-wrap items-center gap-1.5 mb-2">
                         <span className={`text-[10px] px-2 py-0.5 rounded font-mono font-bold ${getTypePillStyle ? getTypePillStyle(item.type) : 'bg-slate-900 text-cyan-300'}`}>
                           {item.type || 'Custom'}
                         </span>
@@ -516,10 +520,6 @@ export const ElementSelectorModal = ({
                           </span>
                         )}
                       </div>
-
-                      <h4 className="font-bold text-sm text-slate-100 group-hover:text-cyan-300 transition-colors line-clamp-1 mb-1.5">
-                        {item.title || 'Untitled'}
-                      </h4>
 
                       <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3">
                         {item.fields?.summary || item.content || 'No narrative overview available.'}

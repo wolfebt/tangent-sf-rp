@@ -22,11 +22,9 @@ import {
   Check,
   X,
   Layers,
-  Crosshair,
   ArrowRight,
   ArrowUpDown,
   LayoutGrid,
-  Pin,
   BookOpen
 } from 'lucide-react';
 import { useStory } from '../../../../context/CampaignContext';
@@ -185,17 +183,12 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
   // ── PRIMARY MODE: ASSET NETWORK vs SCENARIO FLOWCHART ──
   const [graphMode, setGraphMode] = useState('assets'); // 'assets' | 'flowchart'
 
-  // ── INTELLIGENT GRAPH SCOPE & FILTER STATE ──
-  const [scopeMode, setScopeMode] = useState('connected'); // 'connected' | 'focus'
-  const [focusNodeId, setFocusNodeId] = useState(null);
-  const [hopDepth, setHopDepth] = useState(2); // 1 | 2
-  const [search, setSearch] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [pinnedNodeIds, setPinnedNodeIds] = useState([]);
-
-  // ── SIDE DRAWERS: CATALOG TRAY & SMART SUGGESTIONS ──
-  const [isCatalogTrayOpen, setIsCatalogTrayOpen] = useState(false);
-  const [catalogSearch, setCatalogSearch] = useState('');
+  // ── MULTISELECT GRAPH SCOPE & ELEMENT PICKER STATE ──
+  const [selectedGraphIds, setSelectedGraphIds] = useState([]);
+  const [isPickerOpen, setIsPickerOpen] = useState(true);
+  const [pickerSearch, setPickerSearch] = useState('');
+  const [pickerCategory, setPickerCategory] = useState('All');
+  const [onlyLinkedInPicker, setOnlyLinkedInPicker] = useState(false);
   const [isSuggestionsOpen, setIsSuggestionsOpen] = useState(false);
 
   // ── VIEWPORT & NODE DRAG STATE ──
@@ -273,32 +266,81 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
     [catalogAssets, confirmedConnections]
   );
 
-  const effectiveFocusId = focusNodeId || activeNode?.id || catalogAssets[0]?.id || null;
+  const activeSelectedIds = useMemo(
+    () => selectedGraphIds.filter((id) => catalogById.has(id)),
+    [selectedGraphIds, catalogById]
+  );
 
-  // 4. Filter to strictly connection-first visible nodes & edges
+  const activeSelectedSet = useMemo(() => new Set(activeSelectedIds), [activeSelectedIds]);
+
+  const toggleGraphElement = useCallback((assetId) => {
+    if (!assetId) return;
+    setSelectedGraphIds((prev) => {
+      const exists = prev.includes(assetId);
+      if (exists) {
+        return prev.filter((id) => id !== assetId);
+      }
+      return [...prev, assetId];
+    });
+    setSelectedNodeId((prevSelected) => (prevSelected === assetId ? null : prevSelected));
+    AudioService.playTerminalBeep(1150, 0.02);
+  }, []);
+
+  const addGraphElements = useCallback(
+    (ids = []) => {
+      const valid = (ids || []).filter((id) => id && catalogById.has(id));
+      if (valid.length === 0) return;
+      setSelectedGraphIds((prev) => {
+        const nextSet = new Set(prev);
+        let changed = false;
+        for (const id of valid) {
+          if (!nextSet.has(id)) {
+            nextSet.add(id);
+            changed = true;
+          }
+        }
+        return changed ? Array.from(nextSet) : prev;
+      });
+    },
+    [catalogById]
+  );
+
+  const clearGraphSelection = useCallback(() => {
+    setSelectedGraphIds([]);
+    setSelectedNodeId(null);
+    setSelectedEdgeId(null);
+    AudioService.playTerminalBeep(850, 0.02);
+  }, []);
+
+  const getDirectNeighborIds = useCallback(
+    (nodeId) => {
+      if (!nodeId) return [];
+      const neighbors = new Set();
+      for (const conn of confirmedConnections) {
+        if (conn.source === nodeId) neighbors.add(conn.target);
+        else if (conn.target === nodeId) neighbors.add(conn.source);
+      }
+      return Array.from(neighbors);
+    },
+    [confirmedConnections]
+  );
+
+  // 4. Filter strictly to elements chosen in the multiselect list
   const { visibleNodes, visibleLinks, totalDegreeMap } = useMemo(
     () =>
       filterVisibleGraph({
         catalogAssets,
         confirmedConnections,
-        scopeMode,
-        focusNodeId: effectiveFocusId,
-        hopDepth,
-        selectedCategory,
-        searchQuery: search,
-        pinnedNodeIds
+        scopeMode: 'selected',
+        selectedNodeIds: activeSelectedIds
       }),
-    [
-      catalogAssets,
-      confirmedConnections,
-      scopeMode,
-      effectiveFocusId,
-      hopDepth,
-      selectedCategory,
-      search,
-      pinnedNodeIds
-    ]
+    [catalogAssets, confirmedConnections, activeSelectedIds]
   );
+
+  const layoutFocalNodeId = useMemo(() => {
+    if (activeNode?.id && activeSelectedSet.has(activeNode.id)) return activeNode.id;
+    return activeSelectedIds[0] || null;
+  }, [activeNode?.id, activeSelectedSet, activeSelectedIds]);
 
   // 5. Intelligent non-overlapping multi-island radial layout + manual drag overrides
   const computedPositions = useMemo(() => {
@@ -306,10 +348,10 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
     return computeIntelligentAssetLayout({
       nodes: visibleNodes,
       links: visibleLinks,
-      focalNodeId: scopeMode === 'focus' ? effectiveFocusId : activeNode?.id,
+      focalNodeId: layoutFocalNodeId,
       savedPositions: mergedSaved
     });
-  }, [visibleNodes, visibleLinks, scopeMode, effectiveFocusId, activeNode?.id, savedPositions, localDragPositions]);
+  }, [visibleNodes, visibleLinks, layoutFocalNodeId, savedPositions, localDragPositions]);
 
   // Fit viewport cleanly around visible connected nodes
   const handleFitToView = useCallback(
@@ -395,7 +437,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
     const freshLayout = computeIntelligentAssetLayout({
       nodes: visibleNodes,
       links: visibleLinks,
-      focalNodeId: scopeMode === 'focus' ? effectiveFocusId : activeNode?.id,
+      focalNodeId: layoutFocalNodeId,
       savedPositions: {}
     });
     requestAnimationFrame(() => handleFitToView(freshLayout));
@@ -439,6 +481,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
 
     const next = [...rawLinks, newLink];
     saveLinksToUniverse(next);
+    addGraphElements([newLinkSource, newLinkTarget]);
     setSelectedEdgeId(newLink.id);
     setSelectedNodeId(null);
     setIsCreateLinkOpen(false);
@@ -458,6 +501,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
       createdAt: Date.now()
     };
     saveLinksToUniverse([...rawLinks, newLink]);
+    addGraphElements([suggestion.source, suggestion.target]);
     setSelectedEdgeId(newLink.id);
     AudioService.playCriticalChime(true);
   };
@@ -472,7 +516,12 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
       note: s.reason,
       createdAt: Date.now()
     }));
+    const endpointIds = [];
+    for (const s of suggestedLinks) {
+      endpointIds.push(s.source, s.target);
+    }
     saveLinksToUniverse([...rawLinks, ...additions]);
+    addGraphElements(endpointIds);
     setIsSuggestionsOpen(false);
     AudioService.playCriticalChime(true);
   };
@@ -561,8 +610,6 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
         setIsCreateLinkOpen(false);
       } else if (isSuggestionsOpen) {
         setIsSuggestionsOpen(false);
-      } else if (isCatalogTrayOpen) {
-        setIsCatalogTrayOpen(false);
       } else if (selectedEdgeId || selectedNodeId) {
         setSelectedEdgeId(null);
         setSelectedNodeId(null);
@@ -570,7 +617,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isCreateLinkOpen, isSuggestionsOpen, isCatalogTrayOpen, selectedEdgeId, selectedNodeId]);
+  }, [isCreateLinkOpen, isSuggestionsOpen, selectedEdgeId, selectedNodeId]);
 
   const handleCanvasMouseDown = (e) => {
     if (e.target.closest('.asset-graph-card') || e.target.closest('.asset-edge-pill')) {
@@ -681,22 +728,11 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
     setConnectingCursor({ x: pos.x + CARD_WIDTH / 2 + 24, y: pos.y });
   };
 
-  const handleFocusNodeWeb = (nodeId) => {
-    setFocusNodeId(nodeId);
-    setScopeMode('focus');
-    setSelectedNodeId(nodeId);
-    AudioService.playTerminalBeep(1200, 0.02);
-  };
-
-  const handlePinCatalogAsset = (assetId) => {
-    setPinnedNodeIds((prev) => (prev.includes(assetId) ? prev : [...prev, assetId]));
-    setSelectedNodeId(assetId);
-    AudioService.playTerminalBeep(1150, 0.02);
-  };
-
-  const filteredCatalogTrayItems = useMemo(() => {
-    const q = catalogSearch.trim().toLowerCase();
+  const filteredPickerItems = useMemo(() => {
+    const q = pickerSearch.trim().toLowerCase();
     return catalogAssets.filter((item) => {
+      if (pickerCategory !== 'All' && item.category !== pickerCategory) return false;
+      if (onlyLinkedInPicker && (totalDegreeMap.get(item.id) || 0) === 0) return false;
       if (!q) return true;
       return (
         item.title.toLowerCase().includes(q) ||
@@ -704,7 +740,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
         item.category.toLowerCase().includes(q)
       );
     });
-  }, [catalogAssets, catalogSearch]);
+  }, [catalogAssets, pickerSearch, pickerCategory, onlyLinkedInPicker, totalDegreeMap]);
 
   const categories = ['All', 'Scenario', 'Persona', 'Faction', 'Location', 'Item', 'Lore'];
 
@@ -732,11 +768,11 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                     {visibleLinks.length} {visibleLinks.length === 1 ? 'Connection' : 'Connections'}
                   </span>
                   <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800">
-                    {visibleNodes.length} Active / {catalogAssets.length} Catalog
+                    {visibleNodes.length} Selected / {catalogAssets.length} Catalog
                   </span>
                 </h2>
                 <p className="text-[10px] text-slate-400 truncate">
-                  Connection-first narrative web — displaying linked assets, prose mentions, and secret notes
+                  Select elements from the multiselect list to display and connect only what you need
                 </p>
               </>
             ) : (
@@ -817,91 +853,38 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
       ) : (
         /* ── MODE 1: INTELLIGENT ASSET INTERCONNECTION NETWORK ── */
         <>
-          {/* Asset Network Cockpit Sub-Toolbar (matches GraphToolbar proportions & wrap safety) */}
+          {/* Asset Network Cockpit Sub-Toolbar */}
           <div className="min-h-11 py-1.5 px-3 bg-[#090d16] border-b border-slate-800 flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1.5 shrink-0 z-20 text-xs">
-            {/* Left Cluster: Scope Mode, Search & Category Filter */}
+            {/* Left Cluster: Multiselect Element List Toggle & Clear Selection */}
             <div className="flex items-center flex-wrap gap-1.5">
-              {/* Scope Selector: Connected Web vs Ego Focus */}
-              <div className="flex items-center h-7 bg-slate-950/90 border border-slate-700/80 rounded-lg p-0.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setScopeMode('connected')}
-                  className={`h-full px-2.5 rounded-md text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
-                    scopeMode === 'connected'
-                      ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40'
-                      : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                  title="Show all connected asset clusters (unconnected catalog items stay hidden)"
-                >
-                  <Link2 size={11} />
-                  <span>Connected Web</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!focusNodeId && activeNode?.id) setFocusNodeId(activeNode.id);
-                    setScopeMode('focus');
-                  }}
-                  className={`h-full px-2.5 rounded-md text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
-                    scopeMode === 'focus'
-                      ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
-                      : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                  title="Isolate 1-hop or 2-hop neighborhood around the focused Scenario or Asset"
-                >
-                  <Crosshair size={11} />
-                  <span>Focus Hub</span>
-                </button>
-              </div>
-
-              {scopeMode === 'focus' && (
-                <div className="flex items-center h-7 bg-slate-950/90 border border-cyan-800/60 rounded-lg p-0.5 text-[10px] shrink-0">
-                  {[1, 2].map((depth) => (
-                    <button
-                      key={depth}
-                      type="button"
-                      onClick={() => setHopDepth(depth)}
-                      className={`h-full px-2 rounded font-bold cursor-pointer ${
-                        hopDepth === depth
-                          ? 'bg-cyan-900/70 text-cyan-200'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                      title={`Show ${depth}-hop neighborhood around ${catalogById.get(effectiveFocusId)?.title || 'Focus Hub'}`}
-                    >
-                      {depth}-Hop
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {/* Search Connected Nodes */}
-              <div className="relative w-36 sm:w-44 shrink-0">
-                <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Filter web..."
-                  className="w-full h-7 pl-7 pr-2 bg-slate-950/90 border border-slate-700/80 focus:border-emerald-400 rounded-lg text-slate-200 placeholder-slate-500 text-[11px] outline-none"
-                />
-              </div>
-
-              {/* Category Filter */}
-              <select
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                aria-label="Filter asset category"
-                className="h-7 px-2 bg-slate-950/90 border border-slate-700/80 focus:border-emerald-400 rounded-lg text-slate-300 text-[11px] outline-none cursor-pointer shrink-0"
+              <button
+                type="button"
+                onClick={() => setIsPickerOpen((prev) => !prev)}
+                className={`h-7 px-2.5 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition-colors shrink-0 whitespace-nowrap ${
+                  isPickerOpen
+                    ? 'bg-emerald-950/90 border-emerald-500/60 text-emerald-200'
+                    : 'bg-slate-950/90 hover:bg-slate-900 border-slate-700/80 text-slate-300'
+                }`}
+                title="Toggle multiselect element list"
               >
-                {categories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat === 'All' ? 'All Categories' : cat}
-                  </option>
-                ))}
-              </select>
+                <Layers size={12} className="text-emerald-400" />
+                <span>Elements ({activeSelectedIds.length}/{catalogAssets.length})</span>
+              </button>
+
+              {activeSelectedIds.length > 0 && (
+                <button
+                  type="button"
+                  onClick={clearGraphSelection}
+                  className="h-7 px-2.5 rounded-lg bg-slate-950/90 hover:bg-rose-950/50 border border-slate-700/80 hover:border-rose-500/40 text-slate-300 hover:text-rose-200 text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap"
+                  title="Clear all selected elements from the graph"
+                >
+                  <X size={11} />
+                  <span>Clear Selection</span>
+                </button>
+              )}
             </div>
 
-            {/* Right Cluster: Connect, Discover, Tray, Layout & Viewport */}
+            {/* Right Cluster: Connect, Suggestions, Layout & Viewport */}
             <div className="flex items-center flex-wrap gap-1.5 ml-auto">
               <button
                 type="button"
@@ -928,20 +911,6 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                   <span>Suggestions ({suggestedLinks.length})</span>
                 </button>
               )}
-
-              <button
-                type="button"
-                onClick={() => setIsCatalogTrayOpen((prev) => !prev)}
-                className={`h-7 px-2.5 rounded-lg border text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap ${
-                  isCatalogTrayOpen
-                    ? 'bg-indigo-950 border-indigo-400 text-indigo-200'
-                    : 'bg-slate-950/90 hover:bg-slate-900 border-slate-700/80 text-slate-300'
-                }`}
-                title="Browse unlinked catalog assets to pin or connect without cluttering the graph"
-              >
-                <Layers size={12} />
-                <span>Catalog ({catalogAssets.length})</span>
-              </button>
 
               <div className="w-px h-4 bg-slate-800 mx-0.5 hidden sm:block shrink-0" />
 
@@ -989,97 +958,179 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
             </div>
           </div>
 
-          {/* ── MAIN GRAPH BODY: COLLAPSIBLE CATALOG TRAY + INTERACTIVE CANVAS + INSPECTOR ── */}
+          {/* ── MAIN GRAPH BODY: MULTISELECT ELEMENT LIST + INTERACTIVE CANVAS + INSPECTOR ── */}
           <div className="flex-1 flex overflow-hidden relative min-h-0">
-            {/* Optional Left Drawer: Clean Unlinked / All Catalog Asset Browser */}
-            {isCatalogTrayOpen && (
-              <aside className="w-72 bg-[#090e1a]/98 border-r border-slate-800 flex flex-col shrink-0 z-20">
-                <div className="p-3 border-b border-slate-800 flex items-center justify-between">
-                  <div>
-                    <div className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider flex items-center gap-1.5">
+            {/* Left Sidebar: Multiselect Element List */}
+            {isPickerOpen && (
+              <aside
+                aria-label="Asset Graph Element Selector"
+                className="w-72 sm:w-80 bg-[#090e1a]/98 border-r border-slate-800 flex flex-col shrink-0 z-20"
+              >
+                <div className="p-3 border-b border-slate-800 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
                       <Layers size={13} />
-                      <span>World &amp; Story Catalog</span>
+                      <span>Select Elements</span>
+                      <span className="px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40 text-[9px]">
+                        {activeSelectedIds.length} selected
+                      </span>
                     </div>
-                    <p className="text-[10px] text-slate-500 font-sans">
-                      Connect or pin individual assets onto the board
+                    <p className="text-[10px] text-slate-500 font-sans mt-0.5">
+                      Check elements below to display them on the graph
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsCatalogTrayOpen(false)}
-                    className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
-                  >
-                    <X size={14} />
-                  </button>
-                </div>
-
-                <div className="p-2.5 border-b border-slate-800/80">
-                  <div className="relative">
-                    <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
-                    <input
-                      type="text"
-                      value={catalogSearch}
-                      onChange={(e) => setCatalogSearch(e.target.value)}
-                      placeholder="Search Personas, Factions, Worlds..."
-                      className="w-full bg-slate-950 border border-slate-800 focus:border-indigo-400 rounded-lg pl-7 pr-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 outline-none"
-                    />
+                  <div className="flex items-center gap-1 shrink-0">
+                    {activeSelectedIds.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={clearGraphSelection}
+                        className="px-1.5 py-0.5 rounded bg-slate-900 hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/40 text-[10px] font-bold text-slate-300 hover:text-rose-200 cursor-pointer"
+                      >
+                        Clear
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setIsPickerOpen(false)}
+                      aria-label="Close element selector"
+                      className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
+                    >
+                      <X size={14} />
+                    </button>
                   </div>
                 </div>
 
-                <div className="flex-1 overflow-y-auto p-2 space-y-1">
-                  {filteredCatalogTrayItems.map((asset) => {
-                    const deg = totalDegreeMap.get(asset.id) || 0;
-                    const isPinned = pinnedNodeIds.includes(asset.id);
-                    return (
-                      <div
-                        key={asset.id}
-                        className="p-2 rounded-xl bg-slate-900/60 hover:bg-slate-900 border border-slate-800/90 hover:border-slate-700 flex items-center justify-between gap-2 transition-colors"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-1.5">
-                            <span
-                              className={`text-[8px] px-1.5 py-0.5 rounded border font-bold uppercase shrink-0 ${getTypePillStyle(
-                                asset.type
-                              )}`}
-                            >
-                              {asset.isScenario ? 'Scenario' : asset.type}
-                            </span>
-                            {deg > 0 && (
-                              <span className="text-[9px] text-emerald-400 font-bold">
-                                {deg}🔗
-                              </span>
-                            )}
-                          </div>
-                          <div className="text-xs font-bold text-slate-200 truncate mt-1" title={asset.title}>
-                            {asset.title}
-                          </div>
-                        </div>
+                {/* Search & Category Filters */}
+                <div className="p-2.5 border-b border-slate-800/80 space-y-2">
+                  <div className="relative">
+                    <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={pickerSearch}
+                      onChange={(e) => setPickerSearch(e.target.value)}
+                      placeholder="Search elements to show..."
+                      aria-label="Search elements to show"
+                      className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-400 rounded-lg pl-7 pr-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 outline-none"
+                    />
+                  </div>
 
-                        <div className="flex items-center gap-1 shrink-0">
+                  {/* Category Filter Chips */}
+                  <div className="flex flex-wrap gap-1">
+                    {categories.map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setPickerCategory(cat)}
+                        className={`px-2 py-0.5 rounded-md text-[9.5px] font-bold border cursor-pointer transition-colors ${
+                          pickerCategory === cat
+                            ? 'bg-emerald-950 text-emerald-300 border-emerald-500/50'
+                            : 'bg-slate-950/80 text-slate-400 border-slate-800 hover:text-slate-200'
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Linked Only Toggle + Active Scene Quick Add */}
+                  <div className="flex items-center justify-between gap-2 pt-0.5 text-[10px]">
+                    <label className="flex items-center gap-1.5 text-slate-400 hover:text-slate-200 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={onlyLinkedInPicker}
+                        onChange={(e) => setOnlyLinkedInPicker(e.target.checked)}
+                        className="accent-emerald-500 rounded cursor-pointer"
+                      />
+                      <span>Linked only</span>
+                    </label>
+                    {activeNode?.id && catalogById.has(activeNode.id) && !activeSelectedSet.has(activeNode.id) && (
+                      <button
+                        type="button"
+                        onClick={() => addGraphElements([activeNode.id])}
+                        className="px-2 py-0.5 rounded bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 font-bold cursor-pointer"
+                      >
+                        + Active Scene
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Selected Chips Summary */}
+                {activeSelectedIds.length > 0 && (
+                  <div className="p-2 border-b border-slate-800/80 bg-slate-950/60 flex flex-wrap gap-1 max-h-24 overflow-y-auto">
+                    {activeSelectedIds.map((id) => {
+                      const asset = catalogById.get(id);
+                      if (!asset) return null;
+                      return (
+                        <span
+                          key={id}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 text-[10px] font-bold max-w-full"
+                        >
+                          <span className="truncate max-w-[140px]">{asset.title}</span>
                           <button
                             type="button"
-                            onClick={() => handlePinCatalogAsset(asset.id)}
-                            className={`p-1.5 rounded-lg border cursor-pointer transition-colors ${
-                              isPinned
-                                ? 'bg-indigo-950 border-indigo-500/60 text-indigo-300'
-                                : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
-                            }`}
-                            title="Pin asset card to graph workspace"
+                            onClick={() => toggleGraphElement(id)}
+                            aria-label={`Remove ${asset.title}`}
+                            className="text-emerald-300/80 hover:text-white cursor-pointer shrink-0"
                           >
-                            <Pin size={11} />
+                            ×
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => openConnectModal(asset.id)}
-                            className="p-1.5 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 cursor-pointer transition-colors"
-                            title={`Establish connection from ${asset.title}`}
-                          >
-                            <Plus size={11} />
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Scrollable Multiselect Checkbox List */}
+                <div className="flex-1 overflow-y-auto p-2 space-y-1">
+                  {filteredPickerItems.length === 0 ? (
+                    <div className="p-4 text-center text-[11px] text-slate-500">
+                      No elements match your search or category filter.
+                    </div>
+                  ) : (
+                    filteredPickerItems.map((asset) => {
+                      const deg = totalDegreeMap.get(asset.id) || 0;
+                      const isChecked = activeSelectedSet.has(asset.id);
+                      return (
+                        <label
+                          key={asset.id}
+                          className={`p-2 rounded-xl border flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                            isChecked
+                              ? 'bg-emerald-950/40 border-emerald-500/40'
+                              : 'bg-slate-900/60 hover:bg-slate-900 border-slate-800/90 hover:border-slate-700'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2 min-w-0 flex-1">
+                            <input
+                              type="checkbox"
+                              checked={isChecked}
+                              onChange={() => toggleGraphElement(asset.id)}
+                              className="accent-emerald-500 rounded shrink-0 cursor-pointer"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <div className="text-xs font-bold text-slate-200 truncate" title={asset.title}>
+                                {asset.title}
+                              </div>
+                              <div className="flex items-center gap-1.5 mt-0.5">
+                                <span
+                                  className={`text-[8px] px-1.5 py-0.2 rounded border font-bold uppercase shrink-0 ${getTypePillStyle(
+                                    asset.type
+                                  )}`}
+                                >
+                                  {asset.isScenario ? 'Scenario' : asset.type}
+                                </span>
+                                {deg > 0 && (
+                                  <span className="text-[9px] text-emerald-400 font-bold">
+                                    {deg}🔗
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </label>
+                      );
+                    })
+                  )}
                 </div>
               </aside>
             )}
@@ -1171,7 +1222,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                 backgroundPosition: `${transform.x}px ${transform.y}px`
               }}
             >
-              {/* CLEAN GUIDED EMPTY STATE WHEN ZERO CONNECTIONS ARE ACTIVE */}
+              {/* EMPTY STATE WHEN NO ELEMENTS ARE SELECTED */}
               {visibleNodes.length === 0 ? (
                 <div className="absolute inset-0 flex items-center justify-center p-6 pointer-events-none">
                   <div className="w-full max-w-lg bg-[#0a101f]/95 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-4 pointer-events-auto text-center">
@@ -1181,44 +1232,61 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
 
                     <div className="space-y-1.5">
                       <h3 className="text-sm font-bold text-slate-100 uppercase tracking-wider">
-                        {search || selectedCategory !== 'All'
-                          ? 'No Matching Connected Assets'
-                          : 'Clean Connection-First Canvas'}
+                        Select Elements to Graph
                       </h3>
                       <p className="text-xs text-slate-400 font-sans leading-relaxed max-w-md mx-auto">
-                        {search || selectedCategory !== 'All' ? (
-                          'No active connections match your current search or category filter.'
-                        ) : (
-                          <>
-                            Unconnected library items ({catalogAssets.length} available in your catalog) are kept off the board so you only see meaningful narrative, faction, and location relationships.
-                          </>
-                        )}
+                        Only elements checked in the multiselect list ({catalogAssets.length} available in your catalog) are displayed on the canvas, keeping the graph clean and focused.
                       </p>
                     </div>
 
-                    {activeNode && !search && selectedCategory === 'All' && (
-                      <div className="p-3 rounded-xl bg-slate-950/90 border border-cyan-500/30 flex items-center justify-between gap-3 text-left">
-                        <div className="min-w-0">
-                          <div className="text-[9px] font-bold uppercase tracking-wider text-cyan-400">
-                            Active Story Anchor
+                    {activeNode?.id && catalogById.has(activeNode.id) && (() => {
+                      const activeSceneNeighbors = getDirectNeighborIds(activeNode.id);
+                      return (
+                        <div className="p-3 rounded-xl bg-slate-950/90 border border-cyan-500/30 flex flex-wrap items-center justify-between gap-2 text-left">
+                          <div className="min-w-0">
+                            <div className="text-[9px] font-bold uppercase tracking-wider text-cyan-400">
+                              Active Story Anchor
+                            </div>
+                            <div className="text-xs font-bold text-slate-100 truncate">
+                              {activeNode.title || 'Current Scenario'}
+                            </div>
                           </div>
-                          <div className="text-xs font-bold text-slate-100 truncate">
-                            {activeNode.title || 'Current Scenario'}
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <button
+                              type="button"
+                              onClick={() => addGraphElements([activeNode.id])}
+                              className="px-3 py-1.5 rounded-xl bg-cyan-950 hover:bg-cyan-900 border border-cyan-500/50 text-cyan-200 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer shrink-0"
+                            >
+                              <Plus size={12} />
+                              <span>Select Active Scene</span>
+                            </button>
+                            {activeSceneNeighbors.length > 0 && (
+                              <button
+                                type="button"
+                                onClick={() => addGraphElements([activeNode.id, ...activeSceneNeighbors])}
+                                className="px-3 py-1.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-500/50 text-emerald-200 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer shrink-0"
+                              >
+                                <Link2 size={12} />
+                                <span>Select Active Scene + Direct Links ({activeSceneNeighbors.length})</span>
+                              </button>
+                            )}
                           </div>
                         </div>
-                        <button
-                          type="button"
-                          disabled={isStoryReadOnly}
-                          onClick={() => openConnectModal(activeNode.id)}
-                          className="px-3 py-1.5 rounded-xl bg-cyan-950 hover:bg-cyan-900 disabled:opacity-40 disabled:cursor-not-allowed border border-cyan-500/50 text-cyan-200 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer shrink-0"
-                        >
-                          <Plus size={12} />
-                          <span>Link to Scenario</span>
-                        </button>
-                      </div>
-                    )}
+                      );
+                    })()}
 
                     <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                      {!isPickerOpen && (
+                        <button
+                          type="button"
+                          onClick={() => setIsPickerOpen(true)}
+                          className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors"
+                        >
+                          <Layers size={14} />
+                          <span>Open Element Selector</span>
+                        </button>
+                      )}
+
                       <button
                         type="button"
                         disabled={isStoryReadOnly}
@@ -1239,15 +1307,6 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                           <span>Review {suggestedLinks.length} Smart Lore Links</span>
                         </button>
                       )}
-
-                      <button
-                        type="button"
-                        onClick={() => setIsCatalogTrayOpen(true)}
-                        className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors"
-                      >
-                        <Layers size={14} />
-                        <span>Browse Catalog</span>
-                      </button>
                     </div>
                   </div>
                 </div>
@@ -1413,7 +1472,6 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                     if (!pos) return null;
 
                     const isSelected = selectedNodeId === node.id;
-                    const isFocused = scopeMode === 'focus' && effectiveFocusId === node.id;
                     const catMeta = CATEGORY_META[node.category] || CATEGORY_META.Lore;
 
                     return (
@@ -1431,8 +1489,6 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                         className={`asset-graph-card absolute top-0 left-0 pointer-events-auto rounded-xl bg-[#0c1322]/95 border p-2.5 flex flex-col justify-between shadow-lg transition-shadow cursor-grab active:cursor-grabbing group z-10 ${
                           isSelected
                             ? 'border-emerald-400 ring-2 ring-emerald-400/35 shadow-[0_0_22px_rgba(16,185,129,0.28)]'
-                            : isFocused
-                            ? 'border-cyan-400 ring-1 ring-cyan-400/30'
                             : 'border-slate-800 hover:border-slate-600'
                         } ${node.isDimmed ? 'opacity-45' : 'opacity-100'}`}
                       >
@@ -1453,14 +1509,16 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                             </span>
                             <button
                               type="button"
+                              onMouseDown={(e) => e.stopPropagation()}
                               onClick={(e) => {
                                 e.stopPropagation();
-                                handleFocusNodeWeb(node.id);
+                                toggleGraphElement(node.id);
                               }}
-                              className="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300 transition-opacity cursor-pointer"
-                              title="Focus 1-2 hop neighborhood around this asset"
+                              className="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-rose-300 transition-opacity cursor-pointer"
+                              title="Remove from graph"
+                              aria-label={`Remove ${node.title} from graph`}
                             >
-                              <Crosshair size={11} />
+                              <X size={11} />
                             </button>
                           </div>
                         </div>
@@ -1664,8 +1722,8 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                       const nodeLinks = confirmedConnections.filter(
                         (l) => l.source === selectedNode.id || l.target === selectedNode.id
                       );
-                      const isFocusedHere =
-                        scopeMode === 'focus' && effectiveFocusId === selectedNode.id;
+                      const directNeighborIds = getDirectNeighborIds(selectedNode.id);
+                      const unselectedNeighbors = directNeighborIds.filter((id) => !activeSelectedSet.has(id));
 
                       return (
                         <>
@@ -1721,21 +1779,22 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
 
                             <button
                               type="button"
-                              onClick={() => {
-                                if (isFocusedHere) {
-                                  setScopeMode('connected');
-                                } else {
-                                  handleFocusNodeWeb(selectedNode.id);
-                                }
-                              }}
-                              className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-bold uppercase flex items-center justify-center gap-1 cursor-pointer transition-colors ${
-                                isFocusedHere
-                                  ? 'bg-cyan-950 border-cyan-400 text-cyan-200'
-                                  : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300'
-                              }`}
+                              disabled={unselectedNeighbors.length === 0}
+                              onClick={() => addGraphElements(unselectedNeighbors)}
+                              className="px-2.5 py-1.5 rounded-xl border bg-slate-900 hover:bg-slate-800 border-cyan-500/40 text-cyan-200 disabled:opacity-40 disabled:cursor-not-allowed text-[11px] font-bold uppercase flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                              title="Add all directly connected neighbors of this asset into the graph"
                             >
-                              <Crosshair size={12} />
-                              <span>{isFocusedHere ? 'Exit Focus' : 'Focus Web'}</span>
+                              <Link2 size={12} />
+                              <span>Add Direct Links (+{unselectedNeighbors.length})</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => toggleGraphElement(selectedNode.id)}
+                              className="col-span-2 px-2.5 py-1.5 rounded-xl bg-rose-950/50 hover:bg-rose-900/60 border border-rose-500/40 text-rose-300 text-[11px] font-bold uppercase flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                            >
+                              <X size={12} />
+                              <span>Remove from Graph</span>
                             </button>
 
                             {selectedNode.isScenario ? (
@@ -1801,11 +1860,15 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                                     l.source === selectedNode.id ? l.target : l.source;
                                   const otherNode = catalogById.get(otherId);
                                   const meta = getRelationshipMeta(l.type);
+                                  const isOtherVisible = activeSelectedSet.has(otherId);
 
                                   return (
                                     <div
                                       key={l.id}
                                       onClick={() => {
+                                        if (!isOtherVisible) {
+                                          addGraphElements([otherId]);
+                                        }
                                         setSelectedEdgeId(l.id);
                                         setSelectedNodeId(null);
                                       }}
@@ -1815,15 +1878,22 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                                         <span className="font-bold text-slate-200 truncate">
                                           {otherNode?.title || otherId}
                                         </span>
-                                        <span
-                                          className="text-[9px] px-1.5 py-0.5 rounded uppercase font-bold shrink-0"
-                                          style={{
-                                            backgroundColor: `${meta.color}22`,
-                                            color: meta.color
-                                          }}
-                                        >
-                                          {meta.shortLabel}
-                                        </span>
+                                        <div className="flex items-center gap-1 shrink-0">
+                                          {!isOtherVisible && (
+                                            <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 font-bold">
+                                              + Show
+                                            </span>
+                                          )}
+                                          <span
+                                            className="text-[9px] px-1.5 py-0.5 rounded uppercase font-bold"
+                                            style={{
+                                              backgroundColor: `${meta.color}22`,
+                                              color: meta.color
+                                            }}
+                                          >
+                                            {meta.shortLabel}
+                                          </span>
+                                        </div>
                                       </div>
                                       {l.note && (
                                         <span className="text-[10px] text-amber-300/90 italic font-sans line-clamp-2">

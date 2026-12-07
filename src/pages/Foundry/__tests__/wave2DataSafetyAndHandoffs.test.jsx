@@ -697,7 +697,7 @@ describe('Wave 2 — Data Safety, Sync & Cross-Tool Handoffs', () => {
         onSwitchView={vi.fn()}
       />
     );
-    const fileInput = container.querySelector('input[type="file"][accept=".json,.md,.markdown"]');
+    const fileInput = container.querySelector('input[type="file"][accept*=".markdown"]');
     const modFile = new File(['{"meta":{}}'], 'wave2.tangent-module.json', { type: 'application/json' });
     modFile.text = async () => '{"meta":{}}';
 
