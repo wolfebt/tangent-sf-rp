@@ -4,7 +4,7 @@ import { collection, collectionGroup, doc, getDoc, getDocs, onSnapshot, query, s
 import { onAuthStateChanged } from 'firebase/auth';
 import { useDBM } from '../DBMContext';
 import { attachCreatorTag } from '../../utils/creatorUtils';
-import { sanitizeFirestoreData } from '../../utils/firestoreUtils';
+import { packPersonaForCloud, unpackPersonaFromCloud } from '../../utils/personaCloudPayload';
 import { StorageService } from '../../services/storageService';
 import { AudioService } from '../../services/audioService';
 import { 
@@ -135,7 +135,7 @@ export const DEFAULT_CHARACTER = {
 
 export const sanitizeCharacterSkills = (charData) => {
   if (!charData || typeof charData !== 'object') return charData;
-  const result = { ...charData };
+  const result = { ...unpackPersonaFromCloud(charData) };
 
   const PHANTOM_KEYS = [
     'skill-knowledge-rank', 'skill-knowledge-name', 'skill-knowledge-base', 'skill-knowledge-mod', 'skill-knowledge-group', 'skill-knowledge-subcategory',
@@ -453,10 +453,8 @@ export const FolioIdentitySliceProvider = ({ children }) => {
           _cloudSynced: true,
           updatedAt: new Date().toISOString()
         }, typeof window !== 'undefined' ? localStorage.getItem('userHandle') : '', user);
-        const cloudPayload = sanitizeFirestoreData(
-          Object.fromEntries(Object.entries(finalized).filter(([, v]) => v !== undefined))
-        );
-        await setDoc(ref, cloudPayload, { merge: true });
+        const cloudPayload = packPersonaForCloud(finalized, { docId, ownerUid: user.uid });
+        await setDoc(ref, cloudPayload);
         setCloudSaveStatus('saved');
         setLastSavedTime(new Date());
       } catch (err) {
@@ -550,7 +548,8 @@ export const FolioIdentitySliceProvider = ({ children }) => {
               }, typeof window !== 'undefined' ? localStorage.getItem('userHandle') : '', user);
 
               const uploadId = tagged['character-doc-id'];
-              setDoc(doc(db, 'users', user.uid, 'personas', uploadId), sanitizeFirestoreData(tagged), { merge: true }).catch(() => {});
+              const packed = packPersonaForCloud(tagged, { docId: uploadId, ownerUid: user.uid });
+              setDoc(doc(db, 'users', user.uid, 'personas', uploadId), packed).catch(() => {});
               mergedRoster.push(tagged);
             }
           });
@@ -945,10 +944,8 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       setCloudSaveStatus('saving');
       try {
         const ref = doc(db, 'users', user.uid, 'personas', docId);
-        const cloudPayload = sanitizeFirestoreData(
-          Object.fromEntries(Object.entries(finalized).filter(([, v]) => v !== undefined))
-        );
-        await setDoc(ref, cloudPayload, { merge: true });
+        const cloudPayload = packPersonaForCloud(finalized, { docId, ownerUid: user.uid });
+        await setDoc(ref, cloudPayload);
         setCloudSaveStatus('saved');
         setLastSavedTime(new Date());
       } catch (err) {
@@ -1120,7 +1117,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
             'character-doc-id': c['character-doc-id'] || c.id,
             name: c['char-name'] || c.name || 'Persona',
             species: c['char-species'] || c.species || 'Human',
-            role: c['char-concept'] || c.role || c['char-occu'] || 'Specialist',
+            role: c['char-concept'] || c.roleInStory || c.role || c['char-occu'] || 'Specialist',
             avatar: c.avatar || null
           }));
         }

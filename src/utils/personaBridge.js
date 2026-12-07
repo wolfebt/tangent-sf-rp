@@ -795,7 +795,7 @@ export const convertFolioToMcmRecord = (folioChar = {}, options = {}) => {
   const startingCp = parseNum(folioChar['starting-cp'], 150);
   const inferredTier = Math.max(0, Math.min(20, Math.round((startingCp - 50) / 25)));
   const tier = parseNum(folioChar.mcmTier ?? folioChar.threatTier ?? folioChar.threat_tier, inferredTier);
-  const roleKey = resolveCompetencyRoleKey(folioChar.mcmRole || folioChar.competencyRole || folioChar.competency_role || folioChar.role || 'Tank');
+  const roleKey = resolveCompetencyRoleKey(folioChar.mcmRole || folioChar.competencyRole || folioChar.competency_role || folioChar.roleInStory || folioChar.role || 'Tank');
   const bossTypeKey = resolveBossTypeKey(folioChar.mcmBossType || folioChar.bossType || folioChar.boss_type || 'Standard');
   const designationKey = resolveDesignationKey(folioChar.mcmDesignation || folioChar.designation || 'Ally');
   const sizeCategory = folioChar['char-size'] || folioChar.size_category || folioChar.size || 'Medium';
@@ -918,7 +918,7 @@ export const convertFolioToMcmRecord = (folioChar = {}, options = {}) => {
 
     // Narrative, Custom Fields, Scripting & AIME 3-Tier Architecture
     description: folioChar.summary || folioChar.backstory || `${combatBlock.narrativeRank} ${speciesName}`,
-    role: folioChar.role || '',
+    role: folioChar.roleInStory || folioChar.role || '',
     summary: folioChar.summary || '',
     primaryConflict: folioChar.primaryConflict || '',
     nicknames: folioChar.nicknames || '',
@@ -1304,7 +1304,7 @@ export const convertFolioToPersonaElement = (folioData, options = {}) => {
     'vttScript': folioData.vttScript || '',
 
     // Narrative: Overview
-    'role': folioData.role || '',
+    'role': folioData.roleInStory || folioData.role || '',
     'char-concept': folioData['char-concept'] || '',
     'summary': folioData.summary || '',
     'char-motive': folioData['char-motive'] || '',
@@ -1373,7 +1373,7 @@ export const convertFolioToPersonaElement = (folioData, options = {}) => {
     'backgroundHistory': folioData.backstory || '',
     'goalsMotivations': folioData['char-motive'] || folioData.goals || '',
     'strengthsFlaws': folioData.positiveTraits || '',
-    'roleInStory': folioData.role || '',
+    'roleInStory': folioData.roleInStory || folioData.role || '',
     'relationships': folioData.keyRelationships || '',
 
     // Scripting, Relations & Dynamic Lorebook

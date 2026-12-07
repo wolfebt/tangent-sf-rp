@@ -1483,7 +1483,7 @@ export const TraitMultiselectPulldown = ({
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState(() => {
-    return (recommendedFeatures && recommendedFeatures.length > 0) ? 'recommended' : 'all';
+    return (recommendedTraits && recommendedTraits.length > 0) ? 'recommended' : 'all';
   });
   const [activeGroupFilter, setActiveGroupFilter] = useState('All');
   const theme = THEME_STYLES[colorTheme] || THEME_STYLES.emerald;

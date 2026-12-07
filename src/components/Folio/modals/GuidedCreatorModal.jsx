@@ -846,7 +846,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
       'starting-cp': 150,
 
       // Narrative & StoryFoundry Fields
-      role: draft.role || '',
+      roleInStory: draft.role || draft.roleInStory || '',
       summary: draft.summary || draft['char-concept'] || '',
       appearance: draft['char-style'] || '',
       goals: draft['char-motive'] || '',
@@ -990,7 +990,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
           'char-weight': character['char-weight'] || '180 lbs',
           'char-style': character['char-style'] || '',
           'char-motive': character['char-motive'] || '',
-          role: character.role || '',
+          role: character.roleInStory || character.role || '',
           summary: character.summary || '',
           backstory: character.backstory || '',
           strength: rawAttributes?.['attr-strength'] ?? 0,
@@ -1055,7 +1055,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
       'char-weight': data['char-weight'] || '180 lbs',
       'char-style': data['char-style'] || '',
       'char-motive': data['char-motive'] || '',
-      role: data.role || '',
+      role: data.roleInStory || data.role || '',
       summary: data.summary || '',
       backstory: data.backstory || '',
       strength: data.strength ?? data.rawAttributes?.['attr-strength'] ?? data['attr-strength'] ?? 0,

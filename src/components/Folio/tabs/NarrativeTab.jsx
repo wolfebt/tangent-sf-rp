@@ -62,7 +62,6 @@ const AIME_TO_FOLIO_KEY_MAP = {
   backgroundHistory: 'backstory',
   goalsMotivations: 'char-motive',
   strengthsFlaws: 'positiveTraits',
-  roleInStory: 'role',
   relationships: 'keyRelationships'
 };
 
@@ -132,7 +131,7 @@ const NarrativeTab = ({ initialSubTab = null }) => {
       backgroundHistory: d.backstory || d.backgroundHistory || '',
       goalsMotivations: d['char-motive'] || d.goalsMotivations || d.goals || '',
       strengthsFlaws: d.positiveTraits || d.strengthsFlaws || '',
-      roleInStory: d.role || d.roleInStory || '',
+      roleInStory: d.roleInStory || d.role || '',
       relationships: d.keyRelationships || d.relationships || '',
       mcmRole: d.mcmRole || d.competencyRole || 'Tank',
       mcmTier: String(d.mcmTier ?? d.threatTier ?? 3),

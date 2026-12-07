@@ -7,6 +7,7 @@ import { enrichItemWithModifiers } from '../../engines/tangentModifierEngine';
 import { createAttackFromWeapon, createArmorFromItem } from '../../utils/combatUtils';
 import { attachCreatorTag } from '../../utils/creatorUtils';
 import { sanitizeFirestoreData } from '../../utils/firestoreUtils';
+import { unpackPersonaFromCloud } from '../../utils/personaCloudPayload';
 import { showToast } from '../ToastContext';
 
 export const DEFAULT_INVENTORY_FALLBACK = {
@@ -560,7 +561,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
       const q = query(collectionGroup(db, 'personas'), where('isPublic', '==', true));
       const snap = await getDocs(q);
       const items = snap.docs.map(d => {
-        const data = d.data() || {};
+        const data = unpackPersonaFromCloud(d.data() || {});
         const resolvedOwner = data.ownerUid || d.ref?.parent?.parent?.id || '';
         return {
           ...data,
@@ -606,7 +607,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
           try {
             const snap = await getDoc(doc(db, 'users', first, 'personas', second));
             if (snap.exists()) {
-              sourcePersona = { ...snap.data(), 'character-doc-id': snap.id, id: snap.id, ownerUid: first };
+              sourcePersona = { ...unpackPersonaFromCloud(snap.data()), 'character-doc-id': snap.id, id: snap.id, ownerUid: first };
             }
           } catch (err) {
             console.warn('[FolioInventory] Failed to fetch public persona for cloning:', err);

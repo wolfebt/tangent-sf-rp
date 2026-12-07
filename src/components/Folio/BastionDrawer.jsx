@@ -61,7 +61,7 @@ const CHARACTER_FIELDS = [
   { key: 'notes', label: 'Tactical Notes', category: 'Core Identity' },
 
   // Narrative 1: Profile & Identity (8 fields)
-  { key: 'role', label: 'Role in Story', category: 'Profile & Identity' },
+  { key: 'roleInStory', label: 'Role in Story', category: 'Profile & Identity' },
   { key: 'char-concept', label: 'Persona Archetype / Concept', category: 'Profile & Identity' },
   { key: 'summary', label: 'One-Sentence Summary', category: 'Profile & Identity' },
   { key: 'char-motive', label: 'Core Motivation', category: 'Profile & Identity' },
