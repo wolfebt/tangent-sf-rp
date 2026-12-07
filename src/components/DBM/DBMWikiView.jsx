@@ -374,6 +374,155 @@ const TreeArticleItem = ({
   );
 };
 
+const OP_PARENT = '1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)';
+const ARCH_PARENT = '5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)';
+const GAZ_PARENT = 'GAZETTEER (ATLAS & BESTIARY)';
+const GEAR_PARENT = 'GEAR CATALOG (PREMADE ASSETS)';
+
+const COMPENDIUM_TABS = ['operator', 'architect', 'gazetteer', 'gear'];
+
+const SECTION_THEMES = {
+  operator: {
+    key: 'operator',
+    railLabel: 'OPER',
+    drawerTitle: 'OPERATOR',
+    fullLabel: 'Operator',
+    ariaLabel: 'Operator Rules',
+    icon: '📘',
+    titleColorClass: 'text-slate-200 font-extrabold [text-shadow:0_0_8px_rgba(226,232,240,0.45)]',
+    railLabelActiveClass: 'text-slate-200 font-extrabold [text-shadow:0_0_8px_rgba(226,232,240,0.5)]',
+    railLabelIdleClass: 'text-slate-300/80 font-bold group-hover:text-slate-100',
+    railActiveClass: 'bg-slate-800/85 border-slate-300/80 text-slate-100 shadow-[0_0_14px_rgba(203,213,225,0.25)]',
+    railBarClass: 'bg-slate-300 shadow-[0_0_8px_rgba(226,232,240,0.8)]',
+    railIconActiveClass: 'bg-slate-400/20 border-slate-300 text-slate-100 shadow-[0_0_12px_rgba(203,213,225,0.35)]',
+    railIconIdleClass: 'bg-slate-500/10 border-slate-400/30 text-slate-300 group-hover:bg-slate-500/20 group-hover:border-slate-300',
+    badgeClass: 'bg-slate-800/90 text-slate-200 border-slate-400/50',
+    selectedItemClass: 'bg-slate-800/90 border-slate-300/75 text-slate-100 shadow-[0_0_12px_rgba(203,213,225,0.22)] font-bold',
+    treeBorderClass: 'border-slate-400/35',
+    pillThemeClass: 'bg-slate-800/85 text-slate-200 border-slate-400/45 shadow-[0_0_6px_rgba(203,213,225,0.18)]',
+    switchBtnClass: 'bg-slate-800/85 border border-slate-400/60 text-slate-200 hover:bg-slate-700/80',
+    footerClass: 'text-slate-200 font-extrabold',
+    crumbClass: 'text-slate-200 hover:text-white font-bold',
+    subsectionCardClass: 'bg-slate-900/50 border-slate-500/40',
+    subsectionHeaderClass: 'bg-slate-900/90 hover:bg-slate-800/90 border-slate-700/80',
+    subsectionTitleClass: 'text-slate-200 font-extrabold'
+  },
+  architect: {
+    key: 'architect',
+    railLabel: 'ARCH',
+    drawerTitle: 'ARCHITECT',
+    fullLabel: 'Architect',
+    ariaLabel: 'Architect Matrices',
+    icon: '🏛️',
+    titleColorClass: 'text-amber-300 font-extrabold [text-shadow:0_0_8px_rgba(251,191,36,0.65)]',
+    railLabelActiveClass: 'text-amber-300 font-extrabold [text-shadow:0_0_8px_rgba(251,191,36,0.7)]',
+    railLabelIdleClass: 'text-amber-400/80 font-bold group-hover:text-amber-200',
+    railActiveClass: 'bg-amber-950/75 border-amber-400/85 text-amber-200 shadow-[0_0_15px_rgba(245,158,11,0.28)]',
+    railBarClass: 'bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]',
+    railIconActiveClass: 'bg-amber-500/25 border-amber-400 text-amber-200 shadow-[0_0_12px_rgba(245,158,11,0.4)]',
+    railIconIdleClass: 'bg-amber-500/10 border-amber-500/30 text-amber-400 group-hover:bg-amber-500/20 group-hover:border-amber-400',
+    badgeClass: 'bg-amber-950/80 text-amber-300 border-amber-500/50',
+    selectedItemClass: 'bg-amber-950/85 border-amber-500/80 text-amber-200 shadow-[0_0_12px_rgba(245,158,11,0.3)] font-bold',
+    treeBorderClass: 'border-amber-500/30',
+    pillThemeClass: 'bg-amber-950/80 text-amber-300 border-amber-500/40 shadow-[0_0_6px_rgba(245,158,11,0.18)]',
+    switchBtnClass: 'bg-amber-950/80 border border-amber-500/60 text-amber-300 hover:bg-amber-900/80',
+    footerClass: 'text-amber-300 font-extrabold',
+    crumbClass: 'text-amber-300 hover:text-amber-200 font-bold',
+    subsectionCardClass: 'bg-amber-950/20 border-amber-500/35',
+    subsectionHeaderClass: 'bg-amber-950/60 hover:bg-amber-900/50 border-amber-500/35',
+    subsectionTitleClass: 'text-amber-300 font-extrabold'
+  },
+  gazetteer: {
+    key: 'gazetteer',
+    railLabel: 'GAZ',
+    drawerTitle: 'GAZETTEER',
+    fullLabel: 'Gazetteer',
+    ariaLabel: 'Gazetteer (Atlas & Bestiary)',
+    icon: '🗺️',
+    titleColorClass: 'text-blue-400 font-extrabold [text-shadow:0_0_8px_rgba(59,130,246,0.65)]',
+    railLabelActiveClass: 'text-blue-400 font-extrabold [text-shadow:0_0_8px_rgba(59,130,246,0.7)]',
+    railLabelIdleClass: 'text-blue-400/80 font-bold group-hover:text-blue-200',
+    railActiveClass: 'bg-blue-950/75 border-blue-400/85 text-blue-200 shadow-[0_0_15px_rgba(59,130,246,0.3)]',
+    railBarClass: 'bg-blue-400 shadow-[0_0_8px_rgba(59,130,246,0.85)]',
+    railIconActiveClass: 'bg-blue-500/25 border-blue-400 text-blue-200 shadow-[0_0_12px_rgba(59,130,246,0.4)]',
+    railIconIdleClass: 'bg-blue-500/10 border-blue-500/30 text-blue-400 group-hover:bg-blue-500/20 group-hover:border-blue-400',
+    badgeClass: 'bg-blue-950/80 text-blue-300 border-blue-500/50',
+    selectedItemClass: 'bg-blue-950/85 border-blue-500/80 text-blue-200 shadow-[0_0_12px_rgba(59,130,246,0.3)] font-bold',
+    treeBorderClass: 'border-blue-500/30',
+    pillThemeClass: 'bg-blue-950/80 text-blue-300 border-blue-500/40 shadow-[0_0_6px_rgba(59,130,246,0.18)]',
+    switchBtnClass: 'bg-blue-950/80 border border-blue-500/60 text-blue-300 hover:bg-blue-900/80',
+    footerClass: 'text-blue-400 font-extrabold',
+    crumbClass: 'text-blue-400 hover:text-blue-300 font-bold',
+    subsectionCardClass: 'bg-blue-950/20 border-blue-500/35',
+    subsectionHeaderClass: 'bg-blue-950/60 hover:bg-blue-900/50 border-blue-500/35',
+    subsectionTitleClass: 'text-blue-400 font-extrabold'
+  },
+  gear: {
+    key: 'gear',
+    railLabel: 'GEAR',
+    drawerTitle: 'GEAR',
+    fullLabel: 'Gear',
+    ariaLabel: 'Gear Catalogs',
+    icon: '🎒',
+    titleColorClass: 'text-emerald-400 font-extrabold [text-shadow:0_0_8px_rgba(16,185,129,0.65)]',
+    railLabelActiveClass: 'text-emerald-400 font-extrabold [text-shadow:0_0_8px_rgba(16,185,129,0.7)]',
+    railLabelIdleClass: 'text-emerald-400/80 font-bold group-hover:text-emerald-200',
+    railActiveClass: 'bg-emerald-950/75 border-emerald-400/85 text-emerald-200 shadow-[0_0_15px_rgba(16,185,129,0.28)]',
+    railBarClass: 'bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.8)]',
+    railIconActiveClass: 'bg-emerald-500/25 border-emerald-400 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.4)]',
+    railIconIdleClass: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400 group-hover:bg-emerald-500/20 group-hover:border-emerald-400',
+    badgeClass: 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50',
+    selectedItemClass: 'bg-emerald-950/85 border-emerald-500/80 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.3)] font-bold',
+    treeBorderClass: 'border-emerald-500/30',
+    pillThemeClass: 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40 shadow-[0_0_6px_rgba(16,185,129,0.18)]',
+    switchBtnClass: 'bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 hover:bg-emerald-900/80',
+    footerClass: 'text-emerald-400 font-extrabold',
+    crumbClass: 'text-emerald-400 hover:text-emerald-300 font-bold',
+    subsectionCardClass: 'bg-emerald-950/20 border-emerald-500/35',
+    subsectionHeaderClass: 'bg-emerald-950/60 hover:bg-emerald-900/50 border-emerald-500/35',
+    subsectionTitleClass: 'text-emerald-400 font-extrabold'
+  }
+};
+
+const GAZETTEER_SUBSECTIONS = [
+  { key: 'Atlas', title: 'Atlas', subtitle: 'Star Systems, Worlds & Notable Locations', icon: '🌌' },
+  { key: 'Bestiary', title: 'Bestiary', subtitle: 'Non-Player Species, Creatures & Entities', icon: '👾' }
+];
+
+const GEAR_SUBSECTIONS = [
+  { key: 'Augmentations', title: 'Augmentations', subtitle: 'Cybernetic, Biotech & Meta-Tech', icon: '🧬' },
+  { key: 'Equipment', title: 'Equipment', subtitle: 'Utility, Biotech, Computers & Medical', icon: '🧰' },
+  { key: 'Weapons', title: 'Weapons', subtitle: 'Archaic, Ballistic, Energy & Mods', icon: '⚔️' },
+  { key: 'Armor', title: 'Armor', subtitle: 'Personal Suits, Biotech/Meta & Shields', icon: '🛡️' },
+  { key: 'Mecha & Vehicles', title: 'Mecha & Vehicles', subtitle: 'Ground, Air, Space, Sea & Walkers', icon: '🚀' },
+  { key: 'Architecture', title: 'Architecture', subtitle: 'Fortifications, Facilities & Exemplars', icon: '🏗️' }
+];
+
+export function resolveArticleSection(item) {
+  if (!item) return 'operator';
+  const perspective = String(item.perspective || '').trim().toLowerCase();
+  const parent = String(item.parent || '').trim();
+  const category = String(item.category || '').trim().toLowerCase();
+  const id = String(item.id || '').trim().toLowerCase();
+
+  if (perspective === 'gazetteer' || parent === GAZ_PARENT || category === 'gazetteer_catalog') {
+    return 'gazetteer';
+  }
+  if (perspective === 'gear' || parent === GEAR_PARENT || category === 'gear_catalog') {
+    return 'gear';
+  }
+  if (perspective === 'architect' || parent === ARCH_PARENT || category === 'architect_matrix') {
+    return 'architect';
+  }
+  if (perspective === 'operator' || parent === OP_PARENT || category === 'operator_rule') {
+    return 'operator';
+  }
+  if (id.startsWith('doc-gazetteer-')) return 'gazetteer';
+  if (id.startsWith('doc-gear-')) return 'gear';
+  if (id.startsWith('doc-architect-')) return 'architect';
+  return 'operator';
+}
+
 const HierarchicalArticleNode = ({
   item,
   depth = 0,
@@ -395,8 +544,9 @@ const HierarchicalArticleNode = ({
   const totalDescendants = descendantCountMap[item.id] || children.length;
   const isExpanded = Boolean(expandedArticles[item.id]);
 
+  const activeTheme = SECTION_THEMES[activeTab] || SECTION_THEMES.operator;
   const prefix = depth === 0
-    ? (activeTab === 'operator' ? '📘 ' : '🏛️ ')
+    ? `${activeTheme.icon} `
     : children.length > 0
     ? '📂 '
     : '↳ ';
@@ -422,9 +572,7 @@ const HierarchicalArticleNode = ({
           depth === 0 ? 'text-xs font-semibold' : 'text-[11px] font-medium'
         } ${
           isSelected
-            ? activeTab === 'operator'
-              ? 'bg-emerald-950/85 border-emerald-500/80 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.3)] font-bold'
-              : 'bg-amber-950/85 border-amber-500/80 text-amber-200 shadow-[0_0_12px_rgba(245,158,11,0.3)] font-bold'
+            ? activeTheme.selectedItemClass
             : depth === 0
             ? 'text-slate-200 hover:text-white hover:bg-slate-800/60 border-transparent hover:border-slate-800/80'
             : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/40 border-transparent'
@@ -433,9 +581,7 @@ const HierarchicalArticleNode = ({
 
       {children.length > 0 && isExpanded && (
         <div
-          className={`pl-2.5 my-0.5 flex flex-col gap-0.5 border-l-2 ml-3 ${
-            activeTab === 'operator' ? 'border-emerald-500/30' : 'border-amber-500/30'
-          }`}
+          className={`pl-2.5 my-0.5 flex flex-col gap-0.5 border-l-2 ml-3 ${activeTheme.treeBorderClass}`}
         >
           {children.map(child => (
             <HierarchicalArticleNode
@@ -678,18 +824,19 @@ export const DBMWikiView = ({
     }
   });
 
-  const OP_PARENT = '1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)';
-  const ARCH_PARENT = '5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)';
-
   const [activeTab, setActiveTab] = useState(() => {
     if (typeof window === 'undefined') return 'operator';
     try {
       const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('guide') || urlParams.get('tab') === 'guide') {
+      const tabParam = urlParams.get('tab');
+      if (urlParams.get('guide') || tabParam === 'guide') {
         return 'guide';
       }
+      if (tabParam && COMPENDIUM_TABS.includes(tabParam)) {
+        return tabParam;
+      }
       const saved = localStorage.getItem('compendium_active_tab');
-      return (saved === 'architect' || saved === 'guide') ? saved : 'operator';
+      return (COMPENDIUM_TABS.includes(saved) || saved === 'guide') ? saved : 'operator';
     } catch {
       return 'operator';
     }
@@ -715,10 +862,27 @@ export const DBMWikiView = ({
 
   const [expandedSections, setExpandedSections] = useState({
     [OP_PARENT]: true,
-    [ARCH_PARENT]: true
+    [ARCH_PARENT]: true,
+    [GAZ_PARENT]: true,
+    [GEAR_PARENT]: true
+  });
+
+  const [expandedSubsections, setExpandedSubsections] = useState(() => {
+    const initial = { Catalogs: true };
+    GAZETTEER_SUBSECTIONS.forEach(s => { initial[`gazetteer:${s.key}`] = true; });
+    GEAR_SUBSECTIONS.forEach(s => { initial[`gear:${s.key}`] = true; });
+    return initial;
   });
 
   const [expandedArticles, setExpandedArticles] = useState({});
+
+  const toggleSubsection = useCallback((subKey) => {
+    AudioService?.playTerminalBeep?.(1080, 0.015);
+    setExpandedSubsections(prev => ({
+      ...prev,
+      [subKey]: !prev[subKey]
+    }));
+  }, []);
 
   const toggleDrawer = () => {
     AudioService?.playTerminalBeep?.(1050, 0.02);
@@ -760,11 +924,12 @@ export const DBMWikiView = ({
   } = useMemo(() => {
     const rawItems = currentItems || [];
 
-    // Strictly keep only canonical 1.00 Operator and 5.00 Architect articles (excluding legacy architect archetypes)
+    // Keep canonical Operator, Architect, Gazetteer, and Gear articles (excluding legacy architect archetypes)
     const sourceOfTruthItems = rawItems
       .filter(item => {
         const id = (item.id || '').toLowerCase();
         const sub = (item.subfolder || item.relPath || '').toLowerCase();
+        const persp = (item.perspective || '').toLowerCase();
         if (
           id.startsWith('doc-architect-99-archetypes') ||
           sub.startsWith('architect/archetypes') ||
@@ -772,12 +937,17 @@ export const DBMWikiView = ({
         ) {
           return false;
         }
-        return id.startsWith('doc-operator-') || id.startsWith('doc-architect-');
+        return (
+          id.startsWith('doc-operator-') ||
+          id.startsWith('doc-architect-') ||
+          id.startsWith('doc-gazetteer-') ||
+          id.startsWith('doc-gear-') ||
+          COMPENDIUM_TABS.includes(persp)
+        );
       })
       .map(item => {
-        const id = (item.id || '').toLowerCase();
-        const isArchItem = id.startsWith('doc-architect-') || item.perspective === 'architect' || item.category === 'architect_matrix';
-        if (isArchItem && item.name) {
+        const sectionKey = resolveArticleSection(item);
+        if (sectionKey === 'architect' && item.name) {
           const cleanName = item.name.replace(/^(?:02|99\.?|\d+(?:\.\d+)*\.?)\s*[-—:]?\s*/, '').trim();
           if (cleanName && cleanName !== item.name) {
             return { ...item, name: cleanName };
@@ -802,14 +972,17 @@ export const DBMWikiView = ({
     const children = {};
     const sectionMap = {
       [OP_PARENT]: [],
-      [ARCH_PARENT]: []
+      [ARCH_PARENT]: [],
+      [GAZ_PARENT]: [],
+      [GEAR_PARENT]: []
     };
+    const ROOT_PARENTS = new Set([OP_PARENT, ARCH_PARENT, GAZ_PARENT, GEAR_PARENT]);
 
     sourceOfTruthItems.forEach(item => {
       let p = (item.parent || '').trim();
 
       // Check if parent is an actual parent article in the compendium
-      const parentArticle = (p !== OP_PARENT && p !== ARCH_PARENT)
+      const parentArticle = !ROOT_PARENTS.has(p)
         ? (itemMap.get(p) || itemMap.get(p.toLowerCase()))
         : null;
 
@@ -819,12 +992,15 @@ export const DBMWikiView = ({
         return;
       }
 
-      if (p !== OP_PARENT && p !== ARCH_PARENT) {
-        if (item.id?.startsWith('doc-architect-') || item.category === 'architect_matrix' || item.perspective === 'architect') {
-          p = ARCH_PARENT;
-        } else {
-          p = OP_PARENT;
-        }
+      if (!ROOT_PARENTS.has(p)) {
+        const secKey = resolveArticleSection(item);
+        p = secKey === 'gazetteer'
+          ? GAZ_PARENT
+          : secKey === 'gear'
+          ? GEAR_PARENT
+          : secKey === 'architect'
+          ? ARCH_PARENT
+          : OP_PARENT;
       }
 
       if (!sectionMap[p]) sectionMap[p] = [];
@@ -850,7 +1026,6 @@ export const DBMWikiView = ({
       }
     });
 
-    // Exactly 2 canonical root sections
     const rootSections = [
       {
         id: OP_PARENT,
@@ -859,7 +1034,7 @@ export const DBMWikiView = ({
         items: sectionMap[OP_PARENT] || [],
         subsections: [],
         directCount: (sectionMap[OP_PARENT] || []).length,
-        totalCount: sourceOfTruthItems.filter(i => i.id?.startsWith('doc-operator-') || i.perspective === 'operator').length,
+        totalCount: sourceOfTruthItems.filter(i => resolveArticleSection(i) === 'operator').length,
         count: (sectionMap[OP_PARENT] || []).length
       },
       {
@@ -869,8 +1044,28 @@ export const DBMWikiView = ({
         items: sectionMap[ARCH_PARENT] || [],
         subsections: [],
         directCount: (sectionMap[ARCH_PARENT] || []).length,
-        totalCount: sourceOfTruthItems.filter(i => i.id?.startsWith('doc-architect-') || i.perspective === 'architect' || i.category === 'architect_matrix').length,
+        totalCount: sourceOfTruthItems.filter(i => resolveArticleSection(i) === 'architect').length,
         count: (sectionMap[ARCH_PARENT] || []).length
+      },
+      {
+        id: GAZ_PARENT,
+        name: GAZ_PARENT,
+        isSection: true,
+        items: sectionMap[GAZ_PARENT] || [],
+        subsections: [],
+        directCount: (sectionMap[GAZ_PARENT] || []).length,
+        totalCount: sourceOfTruthItems.filter(i => resolveArticleSection(i) === 'gazetteer').length,
+        count: (sectionMap[GAZ_PARENT] || []).length
+      },
+      {
+        id: GEAR_PARENT,
+        name: GEAR_PARENT,
+        isSection: true,
+        items: sectionMap[GEAR_PARENT] || [],
+        subsections: [],
+        directCount: (sectionMap[GEAR_PARENT] || []).length,
+        totalCount: sourceOfTruthItems.filter(i => resolveArticleSection(i) === 'gear').length,
+        count: (sectionMap[GEAR_PARENT] || []).length
       }
     ].filter(sec => sec.totalCount > 0);
 
@@ -905,40 +1100,44 @@ export const DBMWikiView = ({
     };
   }, [currentItems]);
 
-  // Separate all articles cleanly into Operator and Architect
-  const operatorArticles = useMemo(() => {
-    return (allArticlesFlat || []).filter(item => {
-      const p = (item.parent || '').trim();
-      const id = (item.id || '').toLowerCase();
-      return p === OP_PARENT || id.startsWith('doc-operator-') || item.perspective === 'operator';
+  // Partition all articles cleanly across Operator, Architect, Gazetteer, and Gear
+  const articlesByTab = useMemo(() => {
+    const buckets = { operator: [], architect: [], gazetteer: [], gear: [] };
+    (allArticlesFlat || []).forEach(item => {
+      const secKey = resolveArticleSection(item);
+      if (buckets[secKey]) {
+        buckets[secKey].push(item);
+      }
     });
+    return buckets;
   }, [allArticlesFlat]);
 
-  const architectArticles = useMemo(() => {
-    return (allArticlesFlat || []).filter(item => {
-      const p = (item.parent || '').trim();
-      const id = (item.id || '').toLowerCase();
-      return p === ARCH_PARENT || id.startsWith('doc-architect-') || item.category === 'architect_matrix' || item.perspective === 'architect';
+  const mastersByTab = useMemo(() => {
+    const rootSet = new Set([OP_PARENT, ARCH_PARENT, GAZ_PARENT, GEAR_PARENT]);
+    const out = {};
+    COMPENDIUM_TABS.forEach(tabKey => {
+      out[tabKey] = (articlesByTab[tabKey] || []).filter(item => {
+        const p = (item.parent || '').trim();
+        return rootSet.has(p) || item.isMasterDoc || !itemByIdMap.has(p);
+      });
     });
-  }, [allArticlesFlat]);
+    return out;
+  }, [articlesByTab, itemByIdMap]);
 
-  // Top-level root master articles for tree view
-  const operatorMasterArticles = useMemo(() => {
-    return operatorArticles.filter(item => {
-      const p = (item.parent || '').trim();
-      return p === OP_PARENT || item.isMasterDoc || !itemByIdMap.has(p);
-    });
-  }, [operatorArticles, itemByIdMap]);
+  const operatorArticles = articlesByTab.operator;
+  const architectArticles = articlesByTab.architect;
+  const gazetteerArticles = articlesByTab.gazetteer;
+  const gearArticles = articlesByTab.gear;
 
-  const architectMasterArticles = useMemo(() => {
-    return architectArticles.filter(item => {
-      const p = (item.parent || '').trim();
-      return p === ARCH_PARENT || item.isMasterDoc || !itemByIdMap.has(p);
-    });
-  }, [architectArticles, itemByIdMap]);
+  const operatorMasterArticles = mastersByTab.operator;
+  const architectMasterArticles = mastersByTab.architect;
+  const gazetteerMasterArticles = mastersByTab.gazetteer;
+  const gearMasterArticles = mastersByTab.gear;
 
   const opCount = operatorArticles.length;
   const archCount = architectArticles.length;
+  const gazCount = gazetteerArticles.length;
+  const gearCount = gearArticles.length;
 
   // Sorting helper: Canonical numerical order vs Alphabetical A-Z
   const sortArticles = useCallback((items, mode) => {
@@ -1005,10 +1204,11 @@ export const DBMWikiView = ({
     }
 
     // If currently selected article is not in the new tab, select the first master article of the new tab
-    const targetArticles = tabKey === 'operator' ? operatorArticles : architectArticles;
+    const targetArticles = articlesByTab[tabKey] || [];
+    const targetMasters = mastersByTab[tabKey] || targetArticles;
     const isCurrentInTab = targetArticles.some(a => a.id === activeArticle?.id);
     if (!isCurrentInTab && targetArticles.length > 0) {
-      const sorted = sortArticles(targetArticles, sortMode);
+      const sorted = sortArticles(targetMasters.length > 0 ? targetMasters : targetArticles, sortMode);
       if (sorted.length > 0) {
         setSelectedArticleId(sorted[0].id);
       }
@@ -1032,13 +1232,50 @@ export const DBMWikiView = ({
 
   // Active articles for the selected tab
   const currentTabRawArticles = useMemo(() => {
-    return activeTab === 'operator' ? operatorArticles : architectArticles;
-  }, [activeTab, operatorArticles, architectArticles]);
+    return articlesByTab[activeTab] || [];
+  }, [activeTab, articlesByTab]);
 
   const currentTabMasterArticles = useMemo(() => {
-    const rawMasters = activeTab === 'operator' ? operatorMasterArticles : architectMasterArticles;
+    const rawMasters = mastersByTab[activeTab] || [];
     return sortArticles(rawMasters, sortMode);
-  }, [activeTab, operatorMasterArticles, architectMasterArticles, sortMode, sortArticles]);
+  }, [activeTab, mastersByTab, sortMode, sortArticles]);
+
+  const subsectionGroups = useMemo(() => {
+    if (activeTab !== 'gazetteer' && activeTab !== 'gear') return [];
+    const defs = activeTab === 'gazetteer' ? GAZETTEER_SUBSECTIONS : GEAR_SUBSECTIONS;
+    const bySub = new Map();
+    defs.forEach(d => bySub.set(d.key.toLowerCase(), []));
+    const uncategorized = [];
+
+    currentTabMasterArticles.forEach(item => {
+      const subKey = String(item.subsection || '').trim().toLowerCase();
+      if (subKey && bySub.has(subKey)) {
+        bySub.get(subKey).push(item);
+      } else {
+        uncategorized.push(item);
+      }
+    });
+
+    const groups = defs
+      .map(d => ({
+        ...d,
+        stateKey: `${activeTab}:${d.key}`,
+        items: sortArticles(bySub.get(d.key.toLowerCase()) || [], sortMode)
+      }))
+      .filter(g => g.items.length > 0);
+
+    if (uncategorized.length > 0) {
+      groups.push({
+        key: 'Catalogs',
+        stateKey: `${activeTab}:Catalogs`,
+        title: 'Other Catalogs',
+        subtitle: 'Additional Entries',
+        icon: SECTION_THEMES[activeTab]?.icon || '📁',
+        items: sortArticles(uncategorized, sortMode)
+      });
+    }
+    return groups;
+  }, [activeTab, currentTabMasterArticles, sortArticles, sortMode]);
 
   const sortedCurrentTabArticles = useMemo(() => {
     return sortArticles(currentTabRawArticles, sortMode);
@@ -1050,29 +1287,37 @@ export const DBMWikiView = ({
     return sortedCurrentTabArticles.filter(item => {
       const nameMatch = (item.name || '').toLowerCase().includes(q);
       const fileMatch = (item.fileName || '').toLowerCase().includes(q);
+      const subMatch = (item.subsection || '').toLowerCase().includes(q);
       const descMatch = formatCompendiumArticleBody(item.description || item.body || '', item).toLowerCase().includes(q);
       const typeMatch = (item.entry_type || '').toLowerCase().includes(q);
       const noteMatch = (item.note || '').toLowerCase().includes(q);
       const tagMatch = Array.isArray(item.tags)
         ? item.tags.some(t => String(t).toLowerCase().includes(q))
         : typeof item.tags === 'string' && item.tags.toLowerCase().includes(q);
-      return nameMatch || fileMatch || descMatch || typeMatch || noteMatch || tagMatch;
+      return nameMatch || fileMatch || subMatch || descMatch || typeMatch || noteMatch || tagMatch;
     });
   }, [sortedCurrentTabArticles, searchQuery]);
 
-  // Check if search matches items in the other tab
+  // Check if search matches items in any other Compendium tab
   const otherTabMatches = useMemo(() => {
     if (!searchQuery.trim()) return [];
     const q = searchQuery.toLowerCase().trim();
-    const otherArticles = activeTab === 'operator' ? architectArticles : operatorArticles;
-    return otherArticles.filter(item => {
-      const nameMatch = (item.name || '').toLowerCase().includes(q);
-      const fileMatch = (item.fileName || '').toLowerCase().includes(q);
-      const descMatch = formatCompendiumArticleBody(item.description || item.body || '', item).toLowerCase().includes(q);
-      const typeMatch = (item.entry_type || '').toLowerCase().includes(q);
-      return nameMatch || fileMatch || descMatch || typeMatch;
-    });
-  }, [searchQuery, activeTab, operatorArticles, architectArticles]);
+    return COMPENDIUM_TABS
+      .filter(tabKey => tabKey !== activeTab)
+      .map(tabKey => {
+        const list = articlesByTab[tabKey] || [];
+        const matches = list.filter(item => {
+          const nameMatch = (item.name || '').toLowerCase().includes(q);
+          const fileMatch = (item.fileName || '').toLowerCase().includes(q);
+          const subMatch = (item.subsection || '').toLowerCase().includes(q);
+          const descMatch = formatCompendiumArticleBody(item.description || item.body || '', item).toLowerCase().includes(q);
+          const typeMatch = (item.entry_type || '').toLowerCase().includes(q);
+          return nameMatch || fileMatch || subMatch || descMatch || typeMatch;
+        });
+        return { tabKey, theme: SECTION_THEMES[tabKey], matches };
+      })
+      .filter(group => group.matches.length > 0);
+  }, [searchQuery, activeTab, articlesByTab]);
 
   // Handle article selection and auto-sync activeTab with the selected article
   const handleSelectArticle = (itemOrId) => {
@@ -1100,14 +1345,16 @@ export const DBMWikiView = ({
     }
 
     // Auto-sync activeTab with the selected article
-    const itemPerspective = (item.parent === ARCH_PARENT || item.id?.startsWith('doc-architect-') || item.category === 'architect_matrix' || item.perspective === 'architect')
-      ? 'architect'
-      : 'operator';
+    const itemSection = resolveArticleSection(item);
+    if (item.subsection) {
+      const subStateKey = `${itemSection}:${item.subsection}`;
+      setExpandedSubsections(prev => (prev[subStateKey] ? prev : { ...prev, [subStateKey]: true }));
+    }
 
-    if (activeTab !== itemPerspective) {
-      setActiveTab(itemPerspective);
+    if (activeTab !== itemSection) {
+      setActiveTab(itemSection);
       try {
-        localStorage.setItem('compendium_active_tab', itemPerspective);
+        localStorage.setItem('compendium_active_tab', itemSection);
       } catch {}
     }
 
@@ -1168,22 +1415,25 @@ export const DBMWikiView = ({
       if (found) return found;
     }
     // Default to first article of active tab
-    const tabArticles = activeTab === 'operator' ? operatorMasterArticles : architectMasterArticles;
+    const tabArticles = mastersByTab[activeTab] || articlesByTab[activeTab] || [];
     if (tabArticles && tabArticles.length > 0) {
       const sorted = sortArticles(tabArticles, sortMode);
       return sorted[0] || tabArticles[0];
     }
     return allArticlesFlat[0];
-  }, [allArticlesFlat, selectedArticleId, activeTab, operatorMasterArticles, architectMasterArticles, sortMode, sortArticles]);
+  }, [allArticlesFlat, selectedArticleId, activeTab, mastersByTab, articlesByTab, sortMode, sortArticles]);
 
   // Keep activeTab and ancestor expansion in sync when activeArticle changes
   useEffect(() => {
     if (activeArticle && activeTab !== 'guide') {
-      const itemPerspective = (activeArticle.parent === ARCH_PARENT || activeArticle.id?.startsWith('doc-architect-') || activeArticle.category === 'architect_matrix' || activeArticle.perspective === 'architect')
-        ? 'architect'
-        : 'operator';
-      if (activeTab !== itemPerspective) {
-        setActiveTab(itemPerspective);
+      const itemSection = resolveArticleSection(activeArticle);
+      if (activeTab !== itemSection) {
+        setActiveTab(itemSection);
+      }
+
+      if (activeArticle.subsection) {
+        const subStateKey = `${itemSection}:${activeArticle.subsection}`;
+        setExpandedSubsections(prev => (prev[subStateKey] ? prev : { ...prev, [subStateKey]: true }));
       }
 
       const ancestors = articleAncestorsMap[activeArticle.id] || [];
@@ -1199,7 +1449,7 @@ export const DBMWikiView = ({
         });
       }
     }
-  }, [activeArticle?.id, activeTab, articleAncestorsMap]);
+  }, [activeArticle?.id, activeArticle?.subsection, activeTab, articleAncestorsMap]);
 
   // Reset article reading pane to the top immediately whenever the article, tab, or guide section changes
   useLayoutEffect(() => {
@@ -1211,28 +1461,47 @@ export const DBMWikiView = ({
     return () => cancelAnimationFrame(rafId);
   }, [activeArticle?.id, activeTab, activeGuideSectionId, resetArticleScrollToTop]);
 
-  // Expand All / Collapse All handler for the active tab's parent articles
+  // Expand All / Collapse All handler for the active tab's parent articles & subsections
   const expandableTabParentIds = useMemo(() => {
     return (currentTabRawArticles || [])
       .filter(a => (childMap[a.id] || []).length > 0)
       .map(a => a.id);
   }, [currentTabRawArticles, childMap]);
 
+  const expandableSubsectionKeys = useMemo(() => {
+    return subsectionGroups.map(g => g.stateKey);
+  }, [subsectionGroups]);
+
+  const hasExpandableGroups = expandableTabParentIds.length > 0 || expandableSubsectionKeys.length > 0;
+
   const areAllTabParentsExpanded = useMemo(() => {
-    if (expandableTabParentIds.length === 0) return false;
-    return expandableTabParentIds.every(id => Boolean(expandedArticles[id]));
-  }, [expandableTabParentIds, expandedArticles]);
+    if (!hasExpandableGroups) return false;
+    const parentsExpanded = expandableTabParentIds.every(id => Boolean(expandedArticles[id]));
+    const subsectionsExpanded = expandableSubsectionKeys.every(k => Boolean(expandedSubsections[k]));
+    return parentsExpanded && subsectionsExpanded;
+  }, [hasExpandableGroups, expandableTabParentIds, expandableSubsectionKeys, expandedArticles, expandedSubsections]);
 
   const toggleExpandAllTabArticles = () => {
     AudioService?.playTerminalBeep?.(1080, 0.02);
     const shouldExpand = !areAllTabParentsExpanded;
-    setExpandedArticles(prev => {
-      const next = { ...prev };
-      expandableTabParentIds.forEach(id => {
-        next[id] = shouldExpand;
+    if (expandableTabParentIds.length > 0) {
+      setExpandedArticles(prev => {
+        const next = { ...prev };
+        expandableTabParentIds.forEach(id => {
+          next[id] = shouldExpand;
+        });
+        return next;
       });
-      return next;
-    });
+    }
+    if (expandableSubsectionKeys.length > 0) {
+      setExpandedSubsections(prev => {
+        const next = { ...prev };
+        expandableSubsectionKeys.forEach(k => {
+          next[k] = shouldExpand;
+        });
+        return next;
+      });
+    }
   };
 
   // Sequential reading order within the active tab
@@ -1244,27 +1513,35 @@ export const DBMWikiView = ({
   const prevArticle = currentIndex > 0 ? sortedCurrentTabArticles[currentIndex - 1] : null;
   const nextArticle = currentIndex >= 0 && currentIndex < sortedCurrentTabArticles.length - 1 ? sortedCurrentTabArticles[currentIndex + 1] : null;
 
-  // Cross-tab continuous reading bridging
+  // Cross-tab continuous reading bridging (Operator <-> Architect <-> Gazetteer <-> Gear <-> Guide)
   const crossTabPrev = useMemo(() => {
     if (activeTab === 'guide') {
       const gIndex = USER_GUIDE_SECTIONS.findIndex(s => s.id === activeGuideSectionId);
       if (gIndex > 0) {
         return USER_GUIDE_SECTIONS[gIndex - 1];
       }
-      // If at start of Guide (Intro), link back to last Architect article!
-      if (architectArticles.length > 0) {
-        const sortedArch = sortArticles(architectArticles, sortMode);
-        return sortedArch[sortedArch.length - 1] || null;
+      for (let i = COMPENDIUM_TABS.length - 1; i >= 0; i--) {
+        const list = articlesByTab[COMPENDIUM_TABS[i]] || [];
+        if (list.length > 0) {
+          const sorted = sortArticles(list, sortMode);
+          return sorted[sorted.length - 1] || null;
+        }
       }
       return null;
     }
     if (prevArticle) return prevArticle;
-    if (activeTab === 'architect' && operatorArticles.length > 0 && !searchQuery.trim()) {
-      const sortedOp = sortArticles(operatorArticles, sortMode);
-      return sortedOp[sortedOp.length - 1] || null;
+    if (!searchQuery.trim()) {
+      const curTabIdx = COMPENDIUM_TABS.indexOf(activeTab);
+      for (let i = curTabIdx - 1; i >= 0; i--) {
+        const list = articlesByTab[COMPENDIUM_TABS[i]] || [];
+        if (list.length > 0) {
+          const sorted = sortArticles(list, sortMode);
+          return sorted[sorted.length - 1] || null;
+        }
+      }
     }
     return null;
-  }, [prevArticle, activeTab, operatorArticles, architectArticles, activeGuideSectionId, sortMode, sortArticles, searchQuery]);
+  }, [prevArticle, activeTab, articlesByTab, activeGuideSectionId, sortMode, sortArticles, searchQuery]);
 
   const crossTabNext = useMemo(() => {
     if (activeTab === 'guide') {
@@ -1275,16 +1552,19 @@ export const DBMWikiView = ({
       return null;
     }
     if (nextArticle) return nextArticle;
-    if (activeTab === 'operator' && architectArticles.length > 0 && !searchQuery.trim()) {
-      const sortedArch = sortArticles(architectArticles, sortMode);
-      return sortedArch[0] || null;
-    }
-    // If at end of Architect tab, transition seamlessly to User Guide Intro!
-    if (activeTab === 'architect' && !searchQuery.trim()) {
-      return USER_GUIDE_SECTIONS[0]; // Transition to User Guide Intro!
+    if (!searchQuery.trim()) {
+      const curTabIdx = COMPENDIUM_TABS.indexOf(activeTab);
+      for (let i = curTabIdx + 1; i < COMPENDIUM_TABS.length; i++) {
+        const list = articlesByTab[COMPENDIUM_TABS[i]] || [];
+        if (list.length > 0) {
+          const sorted = sortArticles(list, sortMode);
+          return sorted[0] || null;
+        }
+      }
+      return USER_GUIDE_SECTIONS[0]; // Transition seamlessly to User Guide Intro!
     }
     return null;
-  }, [nextArticle, activeTab, architectArticles, sortMode, sortArticles, searchQuery, activeGuideSectionId]);
+  }, [nextArticle, activeTab, articlesByTab, sortMode, sortArticles, searchQuery, activeGuideSectionId]);
 
   const currentPrevArticle = activeTab === 'guide' ? crossTabPrev : (prevArticle || crossTabPrev);
   const currentNextArticle = activeTab === 'guide' ? crossTabNext : (nextArticle || crossTabNext);
@@ -1331,7 +1611,12 @@ export const DBMWikiView = ({
     if (activeArticle.isMasterDoc !== undefined) {
       return Boolean(activeArticle.isMasterDoc);
     }
-    return activeArticle.parent === OP_PARENT || activeArticle.parent === ARCH_PARENT;
+    return (
+      activeArticle.parent === OP_PARENT ||
+      activeArticle.parent === ARCH_PARENT ||
+      activeArticle.parent === GAZ_PARENT ||
+      activeArticle.parent === GEAR_PARENT
+    );
   }, [activeArticle]);
 
   const activeAncestorDocs = useMemo(() => {
@@ -1584,15 +1869,12 @@ export const DBMWikiView = ({
         );
       }
 
-      const itemPerspective = (activeArticle?.perspective === 'operator' || activeArticle?.perspective === 'architect')
-        ? activeArticle.perspective
-        : activeTab;
+      const itemPerspective = activeArticle
+        ? resolveArticleSection(activeArticle)
+        : (COMPENDIUM_TABS.includes(activeTab) ? activeTab : 'guide');
 
-      const pillThemeClasses = itemPerspective === 'operator'
-        ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40 shadow-[0_0_6px_rgba(16,185,129,0.18)]'
-        : itemPerspective === 'architect'
-        ? 'bg-amber-950/80 text-amber-300 border-amber-500/40 shadow-[0_0_6px_rgba(245,158,11,0.18)]'
-        : 'bg-cyan-950/80 text-cyan-300 border-cyan-500/40 shadow-[0_0_6px_rgba(34,211,238,0.18)]';
+      const pillThemeClasses = SECTION_THEMES[itemPerspective]?.pillThemeClass ||
+        'bg-cyan-950/80 text-cyan-300 border-cyan-500/40 shadow-[0_0_6px_rgba(34,211,238,0.18)]';
 
       return (
         <code
@@ -1619,6 +1901,33 @@ export const DBMWikiView = ({
       }
     });
   }, []);
+
+  const activeTabTheme = SECTION_THEMES[activeTab] || null;
+  const activeArticleSection = resolveArticleSection(activeArticle);
+  const activeArticleTheme = SECTION_THEMES[activeArticleSection] || SECTION_THEMES.operator;
+
+  const railTabButtons = [
+    {
+      key: 'operator',
+      theme: SECTION_THEMES.operator,
+      tooltip: `Operator Core Rules (${operatorMasterArticles.length} chapters, ${opCount} total articles)`
+    },
+    {
+      key: 'architect',
+      theme: SECTION_THEMES.architect,
+      tooltip: `Architect & Modular Matrices (${architectMasterArticles.length} matrices, ${archCount} total articles)`
+    },
+    {
+      key: 'gazetteer',
+      theme: SECTION_THEMES.gazetteer,
+      tooltip: `Gazetteer: Atlas & Bestiary (${gazCount} catalog${gazCount === 1 ? '' : 's'})`
+    },
+    {
+      key: 'gear',
+      theme: SECTION_THEMES.gear,
+      tooltip: `Gear: Premade Equipment & Tech (${gearCount} catalog${gearCount === 1 ? '' : 's'})`
+    }
+  ];
 
   return (
     <div className="flex-1 flex bg-slate-900 border border-slate-800 rounded-xl overflow-hidden h-full relative shadow-xl">
@@ -1880,77 +2189,40 @@ export const DBMWikiView = ({
 
         <div className="w-8 h-[1px] bg-slate-800 my-0.5" />
 
-        {/* 1.00 Operator Rail Tab Button (Emerald Theme) */}
-        <button
-          type="button"
-          onClick={() => handleTabClick('operator')}
-          className={`group relative w-11 sm:w-12 py-2 px-1 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer select-none border min-h-[52px] ${
-            activeTab === 'operator'
-              ? 'bg-emerald-950/70 border-emerald-400/80 text-emerald-200 shadow-[0_0_15px_rgba(16,185,129,0.25)]'
-              : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/70 border-transparent hover:border-slate-800/80'
-          }`}
-          title={`1.00 Operator Core Rules (${operatorMasterArticles.length} chapters, ${opCount} total articles)`}
-          aria-label="1.00 Operator Core Rules"
-        >
-          {/* Active Left Indicator Bar */}
-          {activeTab === 'operator' && (
-            <span className="absolute -left-1 top-2 bottom-2 w-1 rounded-r-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-          )}
+        {/* 4 Canonical Compendium Rail Tabs: Operator (Silver), Architect (Gold), Gazetteer (Blue), Gear (Green) */}
+        {railTabButtons.map(({ key, theme, tooltip }) => {
+          const isActive = activeTab === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => handleTabClick(key)}
+              className={`group relative w-11 sm:w-12 py-2 px-1 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer select-none border min-h-[52px] ${
+                isActive
+                  ? theme.railActiveClass
+                  : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/70 border-transparent hover:border-slate-800/80'
+              }`}
+              title={tooltip}
+              aria-label={theme.ariaLabel}
+            >
+              {isActive && (
+                <span className={`absolute -left-1 top-2 bottom-2 w-1 rounded-r-full ${theme.railBarClass}`} />
+              )}
 
-          {/* Icon Box */}
-          <div className={`relative w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-lg flex items-center justify-center border transition-all ${
-            activeTab === 'operator'
-              ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.4)]'
-              : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400 group-hover:bg-emerald-500/20 group-hover:border-emerald-400'
-          }`}>
-            <span className="text-sm leading-none">📘</span>
-          </div>
+              <div className={`relative w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-lg flex items-center justify-center border transition-all ${
+                isActive ? theme.railIconActiveClass : theme.railIconIdleClass
+              }`}>
+                <span className="text-sm leading-none">{theme.icon}</span>
+              </div>
 
-          {/* Label */}
-          <span className={`font-mono text-[9px] uppercase tracking-wider text-center mt-1 leading-tight select-none transition-colors ${
-            activeTab === 'operator'
-              ? 'text-emerald-300 font-extrabold [text-shadow:0_0_8px_rgba(16,185,129,0.7)]'
-              : 'text-emerald-400/70 group-hover:text-emerald-200'
-          }`}>
-            OPER
-          </span>
-        </button>
-
-        {/* 5.00 Architect Rail Tab Button (Amber Theme) */}
-        <button
-          type="button"
-          onClick={() => handleTabClick('architect')}
-          className={`group relative w-11 sm:w-12 py-2 px-1 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer select-none border min-h-[52px] ${
-            activeTab === 'architect'
-              ? 'bg-amber-950/70 border-amber-400/80 text-amber-200 shadow-[0_0_15px_rgba(245,158,11,0.25)]'
-              : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/70 border-transparent hover:border-slate-800/80'
-          }`}
-          title={`5.00 Architect & Modular Matrices (${architectMasterArticles.length} matrices, ${archCount} total articles)`}
-          aria-label="5.00 Architect & Modular Matrices"
-        >
-          {/* Active Left Indicator Bar */}
-          {activeTab === 'architect' && (
-            <span className="absolute -left-1 top-2 bottom-2 w-1 rounded-r-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]" />
-          )}
-
-          {/* Icon Box */}
-          <div className={`relative w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-lg flex items-center justify-center border transition-all ${
-            activeTab === 'architect'
-              ? 'bg-amber-500/25 border-amber-400 text-amber-200 shadow-[0_0_12px_rgba(245,158,11,0.4)]'
-              : 'bg-amber-500/10 border-amber-500/30 text-amber-400 group-hover:bg-amber-500/20 group-hover:border-amber-400'
-          }`}>
-            <span className="text-sm leading-none">🏛️</span>
-          </div>
-
-          {/* Label */}
-          <span className={`font-mono text-[9px] uppercase tracking-wider text-center mt-1 leading-tight select-none transition-colors ${
-            activeTab === 'architect'
-              ? 'text-amber-300 font-extrabold [text-shadow:0_0_8px_rgba(245,158,11,0.7)]'
-              : 'text-amber-400/70 group-hover:text-amber-200'
-          }`}>
-            ARCH
-          </span>
-        </button>
+              <span className={`font-mono text-[9px] uppercase tracking-wider text-center mt-1 leading-tight select-none transition-colors ${
+                isActive ? theme.railLabelActiveClass : theme.railLabelIdleClass
+              }`}>
+                {theme.railLabel}
+              </span>
+            </button>
+          );
+        })}
 
         <div className="flex-1" />
 
@@ -2005,21 +2277,17 @@ export const DBMWikiView = ({
             <div className="flex justify-between items-center">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="text-base leading-none shrink-0">
-                  {activeTab === 'operator' ? '📘' : activeTab === 'architect' ? '🏛️' : <RingedPlanetLogo size={18} />}
+                  {activeTabTheme ? activeTabTheme.icon : <RingedPlanetLogo size={18} />}
                 </span>
                 <div className="flex flex-col min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className={`text-xs font-bold uppercase tracking-wider font-mono truncate ${
-                      activeTab === 'operator' ? 'text-emerald-300' : activeTab === 'architect' ? 'text-amber-300' : 'text-cyan-300'
+                    <span className={`text-xs uppercase tracking-wider font-mono truncate ${
+                      activeTabTheme ? activeTabTheme.titleColorClass : 'text-cyan-300 font-bold'
                     }`}>
-                      {activeTab === 'operator' ? 'OPERATOR RULES' : activeTab === 'architect' ? 'ARCHITECT MATRICES' : 'USER GUIDE'}
+                      {activeTabTheme ? activeTabTheme.drawerTitle : 'USER GUIDE'}
                     </span>
                     <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full font-bold border shrink-0 ${
-                      activeTab === 'operator'
-                        ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50'
-                        : activeTab === 'architect'
-                        ? 'bg-amber-950/80 text-amber-300 border-amber-500/50'
-                        : 'bg-cyan-950/80 text-cyan-300 border-cyan-500/50'
+                      activeTabTheme ? activeTabTheme.badgeClass : 'bg-cyan-950/80 text-cyan-300 border-cyan-500/50'
                     }`}>
                       {activeTab === 'guide' ? filteredGuideSections.length : currentTabRawArticles.length}
                     </span>
@@ -2029,13 +2297,17 @@ export const DBMWikiView = ({
                       ? `1.00 Operator Core (${operatorMasterArticles.length} Chapters)`
                       : activeTab === 'architect'
                       ? `5.00 World & Modular (${architectMasterArticles.length} Matrices)`
+                      : activeTab === 'gazetteer'
+                      ? 'Atlas & Bestiary Catalogs'
+                      : activeTab === 'gear'
+                      ? 'Premade Equipment & Tech'
                       : 'Platform & System Manual'}
                   </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-1 shrink-0">
-                {activeTab !== 'guide' && expandableTabParentIds.length > 0 && !searchQuery.trim() && (
+                {activeTab !== 'guide' && hasExpandableGroups && !searchQuery.trim() && (
                   <button
                     type="button"
                     onClick={toggleExpandAllTabArticles}
@@ -2075,7 +2347,7 @@ export const DBMWikiView = ({
                   placeholder={
                     activeTab === 'guide'
                       ? `Search ${USER_GUIDE_SECTIONS.length} User Guide sections...`
-                      : `Search ${currentTabRawArticles.length} ${activeTab === 'operator' ? 'Operator' : 'Architect'} articles...`
+                      : `Search ${currentTabRawArticles.length} ${activeTabTheme?.fullLabel || 'Compendium'} articles...`
                   }
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
@@ -2142,28 +2414,27 @@ export const DBMWikiView = ({
               )
             ) : (!currentTabRawArticles || currentTabRawArticles.length === 0) ? (
               <div className="p-8 text-center text-slate-500 italic text-xs">
-                No articles found in {activeTab === 'operator' ? 'Operator Core Rules' : 'Architect Matrices'}.
+                No articles found in {activeTabTheme?.drawerTitle || 'Compendium'}.
               </div>
             ) : filteredTabArticles.length === 0 ? (
               <div className="p-6 text-center space-y-3">
                 <div className="text-slate-500 italic text-xs">
-                  No {activeTab === 'operator' ? 'Operator' : 'Architect'} articles match "{searchQuery}".
+                  No {activeTabTheme?.fullLabel || 'Compendium'} articles match "{searchQuery}".
                 </div>
                 {otherTabMatches.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      handleTabClick(activeTab === 'operator' ? 'architect' : 'operator');
-                    }}
-                    className={`px-3 py-2 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-2 mx-auto cursor-pointer shadow-md transition-all ${
-                      activeTab === 'operator'
-                        ? 'bg-amber-950/80 border border-amber-500/60 text-amber-300 hover:bg-amber-900/80'
-                        : 'bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 hover:bg-emerald-900/80'
-                    }`}
-                  >
-                    <span>Switch to {activeTab === 'operator' ? 'Architect' : 'Operator'} ({otherTabMatches.length} match{otherTabMatches.length === 1 ? '' : 'es'})</span>
-                    <ArrowRight size={13} />
-                  </button>
+                  <div className="flex flex-col gap-2">
+                    {otherTabMatches.map(({ tabKey, theme, matches }) => (
+                      <button
+                        key={tabKey}
+                        type="button"
+                        onClick={() => handleTabClick(tabKey)}
+                        className={`px-3 py-2 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-2 mx-auto cursor-pointer shadow-md transition-all ${theme.switchBtnClass}`}
+                      >
+                        <span>Switch to {theme.fullLabel} ({matches.length} match{matches.length === 1 ? '' : 'es'})</span>
+                        <ArrowRight size={13} />
+                      </button>
+                    ))}
+                  </div>
                 )}
               </div>
             ) : searchQuery.trim() ? (
@@ -2172,7 +2443,9 @@ export const DBMWikiView = ({
                 const ancestors = (articleAncestorsMap[item.id] || [])
                   .map(ancId => itemByIdMap.get(ancId)?.name)
                   .filter(Boolean);
-                const breadcrumbLabel = ancestors.length > 0 ? ancestors.join(' › ') : null;
+                const breadcrumbLabel = ancestors.length > 0
+                  ? ancestors.join(' › ')
+                  : item.subsection || null;
 
                 return (
                   <TreeArticleItem
@@ -2180,20 +2453,82 @@ export const DBMWikiView = ({
                     item={item}
                     isSelected={isSelected}
                     childrenCount={descendantCountMap[item.id] || 0}
-                    prefix={item.isMasterDoc ? (activeTab === 'operator' ? '📘 ' : '🏛️ ') : '📄 '}
+                    prefix={item.isMasterDoc ? `${activeTabTheme?.icon || '📘'} ` : '📄 '}
                     subtitle={breadcrumbLabel}
                     onSelect={() => handleSelectArticle(item)}
                     onOpenEdit={() => isAdmin && handleOpenItem(item, true)}
                     className={`w-full text-left px-2.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-between cursor-pointer border ${
                       isSelected
-                        ? activeTab === 'operator'
-                          ? 'bg-emerald-950/85 border-emerald-500/80 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.3)] font-bold'
-                          : 'bg-amber-950/85 border-amber-500/80 text-amber-200 shadow-[0_0_12px_rgba(245,158,11,0.3)] font-bold'
+                        ? (activeTabTheme?.selectedItemClass || SECTION_THEMES.operator.selectedItemClass)
                         : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border-transparent hover:border-slate-800/80'
                     }`}
                   />
                 );
               })
+            ) : (activeTab === 'gazetteer' || activeTab === 'gear') && subsectionGroups.length > 0 ? (
+              <div className="space-y-2">
+                {subsectionGroups.map(group => {
+                  const isSubExpanded = expandedSubsections[group.stateKey] !== false;
+                  return (
+                    <div
+                      key={group.stateKey}
+                      className={`rounded-lg border overflow-hidden ${activeTabTheme?.subsectionCardClass || 'bg-slate-900/50 border-slate-800'}`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggleSubsection(group.stateKey)}
+                        className={`w-full text-left px-2.5 py-1.5 border-b flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                          activeTabTheme?.subsectionHeaderClass || 'bg-slate-900 hover:bg-slate-800 border-slate-800'
+                        }`}
+                        aria-expanded={isSubExpanded}
+                      >
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span className="text-slate-400 shrink-0">
+                            {isSubExpanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+                          </span>
+                          <span className="text-xs shrink-0">{group.icon}</span>
+                          <div className="flex flex-col min-w-0">
+                            <span className={`text-xs uppercase tracking-wider font-mono truncate ${activeTabTheme?.subsectionTitleClass || 'text-white font-bold'}`}>
+                              {group.title}
+                            </span>
+                            {group.subtitle && (
+                              <span className="text-[9px] font-mono text-slate-400 truncate">
+                                {group.subtitle}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full font-bold border shrink-0 ${activeTabTheme?.badgeClass || ''}`}>
+                          {group.items.length}
+                        </span>
+                      </button>
+
+                      {isSubExpanded && (
+                        <div className="p-1 space-y-0.5">
+                          {group.items.map(masterItem => (
+                            <HierarchicalArticleNode
+                              key={masterItem.id || masterItem.name}
+                              item={masterItem}
+                              depth={0}
+                              activeTab={activeTab}
+                              activeArticle={activeArticle}
+                              childMap={childMap}
+                              descendantCountMap={descendantCountMap}
+                              expandedArticles={expandedArticles}
+                              onToggleExpand={toggleArticleExpand}
+                              onSelectArticle={handleSelectArticle}
+                              onOpenEdit={(target) => handleOpenItem(target, true)}
+                              isAdmin={isAdmin}
+                              sortArticles={sortArticles}
+                              sortMode={sortMode}
+                            />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             ) : (
               currentTabMasterArticles.map((masterItem) => (
                 <HierarchicalArticleNode
@@ -2218,8 +2553,8 @@ export const DBMWikiView = ({
 
           {/* Sidebar Footer */}
           <div className="p-2 border-t border-slate-800/80 bg-slate-950 text-[10px] font-mono flex items-center justify-between shrink-0">
-            <span className={activeTab === 'operator' ? 'text-emerald-400/90 font-bold' : activeTab === 'architect' ? 'text-amber-400/90 font-bold' : 'text-cyan-400/90 font-bold'}>
-              {activeTab === 'operator' ? 'OPERATOR RULES' : activeTab === 'architect' ? 'ARCHITECT MATRICES' : 'USER GUIDE'}
+            <span className={activeTabTheme ? activeTabTheme.footerClass : 'text-cyan-400/90 font-bold'}>
+              {activeTabTheme ? activeTabTheme.drawerTitle : 'USER GUIDE'}
             </span>
             <span className="text-slate-400">
               {activeTab === 'guide' ? 'TOPICS (0-10)' : sortMode === 'order' ? 'CANONICAL (1-9)' : 'ALPHABETICAL (A-Z)'}
@@ -2283,17 +2618,37 @@ export const DBMWikiView = ({
                       <button
                         type="button"
                         onClick={() => {
-                          const targetTab = activeArticle.perspective === 'architect' ? 'architect' : 'operator';
+                          const targetTab = activeArticleSection;
                           handleTabClick(targetTab);
-                          const masterList = targetTab === 'architect' ? architectMasterArticles : operatorMasterArticles;
+                          const masterList = mastersByTab[targetTab] || articlesByTab[targetTab] || [];
                           const firstMaster = sortArticles(masterList, sortMode)[0];
                           if (firstMaster) handleNavigateArticle(firstMaster);
                         }}
-                        className="text-cyan-400 hover:text-cyan-200 hover:underline cursor-pointer transition-colors"
-                        title={`View ${activeArticle.perspective === 'architect' ? 'Architect' : 'Operator'} Root`}
+                        className={`${activeArticleTheme.crumbClass} hover:underline cursor-pointer transition-colors`}
+                        title={`View ${activeArticleTheme.fullLabel} Root`}
                       >
-                        {activeArticle.perspective === 'architect' ? 'architect' : 'operator'}
+                        {activeArticleTheme.fullLabel.toLowerCase()}
                       </button>
+                      {activeArticle.subsection && (
+                        <>
+                          <span className="text-slate-600">/</span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const subStateKey = `${activeArticleSection}:${activeArticle.subsection}`;
+                              setExpandedSubsections(prev => ({ ...prev, [subStateKey]: true }));
+                              const matchSub = (articlesByTab[activeArticleSection] || []).find(
+                                a => (a.subsection || '').toLowerCase() === activeArticle.subsection.toLowerCase()
+                              );
+                              if (matchSub) handleNavigateArticle(matchSub);
+                            }}
+                            className={`${activeArticleTheme.crumbClass} hover:underline cursor-pointer transition-colors`}
+                            title={`Jump to ${activeArticle.subsection}`}
+                          >
+                            {activeArticle.subsection.toLowerCase()}
+                          </button>
+                        </>
+                      )}
                       {activeAncestorDocs.map((anc, idx) => (
                         <React.Fragment key={anc.id}>
                           <span className="text-slate-600">/</span>
@@ -2699,7 +3054,7 @@ export const DBMWikiView = ({
                 {activeTab === 'guide'
                   ? `Guide ${Math.max(1, USER_GUIDE_SECTIONS.findIndex(s => s.id === activeGuideSectionId) + 1)} of ${USER_GUIDE_SECTIONS.length}`
                   : currentIndex >= 0
-                  ? `Article ${currentIndex + 1} of ${currentTabRawArticles.length} (${activeTab === 'operator' ? 'Operator' : 'Architect'})`
+                  ? `Article ${currentIndex + 1} of ${currentTabRawArticles.length} (${activeTabTheme?.fullLabel || 'Compendium'})`
                   : ''}
               </span>
 

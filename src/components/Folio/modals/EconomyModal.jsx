@@ -14,6 +14,7 @@ import { DEFAULT_SPECIES } from '../../../data/speciesData';
 import { DEFAULT_FACTIONS } from '../../../data/factionsData';
 import { COMMON_OCCUPATIONAL_TRAITS } from '../../../data/occupationsData';
 import { resolveCatalogItem } from '../../../engines/tangentIdentityEngine';
+import { getInherentSpeciesTraits, formatSpeciesTrait } from '../../../utils/speciesDisplayUtils';
 import { BookOpen, Shield, Dna, Layers, Sparkles } from 'lucide-react';
 
 const extractNameList = (raw) => {
@@ -947,14 +948,19 @@ const EconomyModal = ({ isOpen, onClose, characterData, updateField, economyBrea
                   speciesObj.bonus_attribute_choices ||
                   (speciesObj.modifiers || []).filter(m => (m.type === 'attribute' || m.aspect === 'attribute') && (m.mode === 'bonus_pool' || m.mode === 'choice_pool' || (m.target || '').toLowerCase().includes('any'))).reduce((acc, m) => acc + (parseInt(m.value || 1, 10)), 0) || 0
                 ) : 0;
-                const specFeats = extractNameList(speciesObj?.bonus_feature_choices || speciesObj?.recommended_features);
-                const specTraits = extractNameList(speciesObj?.bonus_trait_choices || speciesObj?.recommended_traits || speciesObj?.traits);
+                const rawSpecFeatPool = (Array.isArray(speciesObj?.bonus_feature_choices) && speciesObj.bonus_feature_choices.length > 0)
+                  ? speciesObj.bonus_feature_choices
+                  : speciesObj?.recommended_features;
+                const specFeats = extractNameList(rawSpecFeatPool);
+                const specTraits = extractNameList(speciesObj?.bonus_trait_choices);
                 const specSkills = extractNameList(speciesObj?.bonus_skill_choices);
                 const specMaxSkills = parseInt(speciesObj?.bonus_skills || speciesObj?.bonus_skill_points || 0, 10);
-                const specMaxFeats = parseInt(speciesObj?.bonus_features || speciesObj?.bonus_feature_points || 0, 10);
-                const specMaxTraits = parseInt(speciesObj?.bonus_traits || (specTraits.length > 0 ? 1 : 0), 10);
+                const specMaxFeats = parseInt(speciesObj?.bonus_features || speciesObj?.bonus_feature_points || 0, 10) + parseInt(speciesObj?.bonus_recommended_features || 0, 10);
+                const specMaxTraits = parseInt(speciesObj?.bonus_traits || 0, 10);
                 const activeMods = identityPools.species?.activeModifiers || [];
-                const inherentTraits = extractNameList(speciesObj?.inherent_features);
+                const inherentTraits = speciesObj
+                  ? getInherentSpeciesTraits(speciesObj).map(t => formatSpeciesTrait(t, speciesObj).name || (typeof t === 'object' ? (t.name || t.id) : String(t)))
+                  : [];
 
                 return (
                   <div className="bg-slate-950/90 border border-cyan-500/40 rounded-xl p-4 space-y-3.5 flex flex-col justify-between shadow-[0_0_12px_rgba(34,211,238,0.08)]">
@@ -1011,7 +1017,7 @@ const EconomyModal = ({ isOpen, onClose, characterData, updateField, economyBrea
                           )}
 
                           {/* Species Feature Choices Pulldown */}
-                          {(specFeats.length > 0 && specMaxFeats > 0) && (
+                          {specMaxFeats > 0 && (
                             <div className="pt-2 border-t border-cyan-900/30">
                               <FeatureMultiselectPulldown
                                 title="Species Feature Choices"
@@ -1028,7 +1034,7 @@ const EconomyModal = ({ isOpen, onClose, characterData, updateField, economyBrea
                           )}
 
                           {/* Species Skill Pool Pulldown */}
-                          {(specSkills.length > 0 && specMaxSkills > 0) && (
+                          {specMaxSkills > 0 && (
                             <div className="pt-2 border-t border-cyan-900/30">
                               <SkillPoolRankPulldown
                                 title="Species Skill Pool"

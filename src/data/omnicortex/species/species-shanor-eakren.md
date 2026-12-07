@@ -33,8 +33,8 @@ recommended_features:
 disadvantages: []
 stigma: Severe Monstrous / Beast (-4 CP)
 cp_note: >-
-  1 CP Base + Selected Origin & Corrupted Traits (-3 CP Pre-Trait + 4 CP Corrupted Core = 1 CP
-  Base).
+  1 CP Base + Selected Origin & Corrupted Traits (-3 CP Pre-Trait + 4 CP
+  Corrupted Core = 1 CP Base).
 tech_level: '1'
 meta_level: '1'
 homeworld: Corrupted Frontier Sectors & Void Shrines
@@ -53,6 +53,51 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-regeneration'
+  - target: trait-ageless
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-ageless'
+  - target: trait-alter-form-basic
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alter-form-basic'
+  - target: trait-alter-form-adv
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alter-form-adv'
+  - target: trait-bodyform-appendages
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-appendages'
+  - target: trait-bodyform-armor
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-armor'
+  - target: trait-bodyform-weapons
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-weapons'
+  - target: trait-fast-heal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-fast-heal'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
+  - target: trait-regeneration
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-regeneration'
 traits:
   - trait-bodyform-adaptation
   - trait-bodyform-mutation
@@ -70,11 +115,24 @@ recommended_occupations:
   - Drifter
   - Soldier
   - Scout
-keywords: 'void-mutant, warp-touched, chaotic-physiology, resilient-aberration, fringe-dweller'
+keywords: >-
+  void-mutant, warp-touched, chaotic-physiology, resilient-aberration,
+  fringe-dweller
 negative_keywords: 'pureblood-society, stable-form, pristine'
 description: >-
-  Modular aberration template for humanoid, faunal, or plant hosts infused with Sha'Nor dark-matter
-  resonance.
+  Modular aberration template for humanoid, faunal, or plant hosts infused with
+  Sha'Nor dark-matter resonance.
+recommended_traits:
+  - trait-ageless
+  - trait-alter-form-basic
+  - trait-alter-form-adv
+  - trait-bodyform-appendages
+  - trait-bodyform-armor
+  - trait-bodyform-weapons
+  - trait-fast-heal
+  - trait-immortal
+  - trait-regeneration
+recommended_skills: []
 ---
 # **1.03.ShaNor.Eakren — EAKREN ("THE CORRUPTED" — SHA'NOR-MUTATED LINEAGES) (** ****)**
 

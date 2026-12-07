@@ -562,10 +562,10 @@ export const FeaturesTab = ({
   const totalStandardFeaturesCP = useMemo(() => {
     return standardFeatures.reduce((acc, feat) => {
       const isSpeciesInherent = typeof feat === 'object' && (
-        feat.source === 'species' || 
-        feat.category === 'Species Inherent' || 
-        feat.category === 'Species' ||
-        feat.cp === 0
+        feat.isInherent === true ||
+        feat.category === 'Species Inherent' ||
+        feat.isGranted === true ||
+        Number(feat.cp) === 0
       );
       if (isSpeciesInherent) return acc;
       const cost = typeof feat === 'object' && feat.cp !== undefined ? parseInt(feat.cp, 10) : 3;
@@ -1004,10 +1004,9 @@ export const FeaturesTab = ({
         }
 
         const isInherent = typeof item === 'object' && (
-          item.source === 'species' || 
-          item.category === 'Species Inherent' || 
-          item.category === 'Species Trait' ||
-          item.cp === 0
+          item.isInherent === true ||
+          item.category === 'Species Inherent' ||
+          (item.source === 'species' && item.isInherent !== false && item.category !== 'Species Recommended Trait' && Number(item.cp ?? 0) === 0)
         );
 
         const canonicalCost = getCanonicalTraitCost(item);
@@ -3889,6 +3888,15 @@ export const FeaturesTab = ({
                             </div>
 
                             <div className="flex items-center gap-2 shrink-0">
+                              {trait.isInherent ? (
+                                <span className="text-[9px] px-1.5 py-0.5 rounded bg-cyan-950/90 border border-cyan-500/40 text-cyan-300 font-mono font-bold uppercase shrink-0">
+                                  Inherent
+                                </span>
+                              ) : (
+                                <span className="text-[9px] px-1.5 py-0.5 rounded bg-purple-950/90 border border-purple-500/40 text-purple-300 font-mono font-bold uppercase shrink-0">
+                                  Recommended
+                                </span>
+                              )}
                               <span className="px-1.5 py-0.5 rounded text-[9.5px] font-mono bg-cyan-950 text-cyan-300 border border-cyan-800 font-bold shrink-0">
                                 {costDisplay}
                               </span>
@@ -3922,12 +3930,13 @@ export const FeaturesTab = ({
                                     onClick={() => handleAddItem('traits', {
                                       id: trait.id || `trait_${Date.now()}`,
                                       name: trait.name,
-                                      category: 'traits',
+                                      category: trait.isInherent ? 'Species Inherent' : 'Species Recommended Trait',
                                       trait_type: trait.trait_type || 'Species Trait',
                                       trait_tier: trait.trait_tier || 'Basic',
                                       source: 'species',
                                       columnSource: 'Species',
-                                      sourceDetail: trait.sourceDetail || 'Species Trait',
+                                      sourceDetail: trait.sourceDetail || (trait.isInherent ? 'Inherent Species Trait' : 'Recommended Species Trait'),
+                                      isInherent: Boolean(trait.isInherent),
                                       cp: trait.isInherent ? 0 : traitCp,
                                       description: trait.description,
                                       mechanic: trait.mechanic,

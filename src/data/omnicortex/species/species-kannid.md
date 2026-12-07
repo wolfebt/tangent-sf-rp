@@ -35,16 +35,24 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - special-acute-sense
+  - special-analytical-sense
+  - general-coordinated-assist
   - special-danger-sense
+  - general-endurance
+  - special-low-light-vision
+  - general-quicker
+  - general-quickest
   - general-runner
   - special-scent
   - skill-self-sufficient
+  - skill-stout
+  - general-tough
   - general-tracker
-  - special-low-light-vision
-  - general-endurance
 disadvantages: []
 stigma: Typical Xeno (-2 CP)
-movement_notes: '50 ft (17 m) Groundspeed (+10 ft Digitigrade Legs + +10 ft Quick; +4 Stability, +1 Initiative).'
+movement_notes: >-
+  50 ft (17 m) Groundspeed (+10 ft Digitigrade Legs + +10 ft Quick; +4
+  Stability, +1 Initiative).
 tech_level: '3'
 meta_level: '2'
 homeworld: Kannid Pack Hub Worlds
@@ -68,11 +76,41 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-acute-sense'
+  - target: special-analytical-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-analytical-sense'
+  - target: general-coordinated-assist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-coordinated-assist'
   - target: special-danger-sense
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-danger-sense'
+  - target: general-endurance
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-endurance'
+  - target: special-low-light-vision
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-low-light-vision'
+  - target: general-quicker
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quicker'
+  - target: general-quickest
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quickest'
   - target: general-runner
     type: feature
     value: 1
@@ -88,21 +126,36 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-self-sufficient'
+  - target: skill-stout
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-stout'
+  - target: general-tough
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-tough'
   - target: general-tracker
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-tracker'
-  - target: special-low-light-vision
-    type: feature
+  - target: trait-acute-senses
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-low-light-vision'
-  - target: general-endurance
-    type: feature
+    description: 'Recommended Species Trait: trait-acute-senses'
+  - target: trait-low-light-vision
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-endurance'
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-scent
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-scent'
 traits:
   - trait-digitigrade-ungulated
   - trait-quick
@@ -130,11 +183,18 @@ recommended_occupations:
   - Agent
   - Citizen
   - Merchant
-keywords: 'canine-humanoid, tracker, loyal-bodyguard, scent-master, pack-tactics, guardian'
+keywords: >-
+  canine-humanoid, tracker, loyal-bodyguard, scent-master, pack-tactics,
+  guardian
 negative_keywords: 'treason, lone-wolf, stealth-disguise'
 description: >-
-  Pack-bonded lupine humanoids renowned for fashion-forward urban culture, 50-ft digitigrade
-  velocity, and dual Uncanny Senses.
+  Pack-bonded lupine humanoids renowned for fashion-forward urban culture, 50-ft
+  digitigrade velocity, and dual Uncanny Senses.
+recommended_traits:
+  - trait-acute-senses
+  - trait-low-light-vision
+  - trait-scent
+recommended_skills: []
 ---
 # **1.03.Kannid.Lupan — LUPAN (LUPINE PACK FOLK)**
 

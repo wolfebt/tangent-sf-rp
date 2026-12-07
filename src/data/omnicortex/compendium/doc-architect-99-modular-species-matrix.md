@@ -8,7 +8,7 @@ isMasterDoc: true
 masterDocId: "doc-architect-99-modular-species-matrix"
 category: "architect_matrix"
 parent: "5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)"
-order: 18
+order: 16
 perspective: "architect"
 entry_type: "Architect Matrix"
 tl: 3

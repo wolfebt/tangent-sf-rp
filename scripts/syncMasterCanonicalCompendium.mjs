@@ -9,6 +9,218 @@ const projectRoot = path.resolve(__dirname, '..');
 
 const OP_PARENT = '1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)';
 const ARCH_PARENT = '5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)';
+const GAZ_PARENT = 'GAZETTEER (ATLAS & BESTIARY)';
+const GEAR_PARENT = 'GEAR CATALOG (PREMADE ASSETS)';
+
+const CATALOG_SECTION_OVERRIDES = {
+  // Gazetteer — Atlas
+  'architect/planetary/04.00.staratlasandgazetteer.md': {
+    parent: GAZ_PARENT,
+    perspective: 'gazetteer',
+    category: 'gazetteer_catalog',
+    subsection: 'Atlas',
+    subsectionOrder: 1,
+    itemOrder: 1,
+    name: 'Star Atlas & Gazetteer',
+    entry_type: 'Star Atlas',
+    domainTag: 'atlas'
+  },
+  // Gazetteer — Bestiary
+  'architect/characters/04.03.bestiaryandxenofauna.md': {
+    parent: GAZ_PARENT,
+    perspective: 'gazetteer',
+    category: 'gazetteer_catalog',
+    subsection: 'Bestiary',
+    subsectionOrder: 2,
+    itemOrder: 1,
+    name: 'Bestiary & Xenofauna',
+    entry_type: 'Bestiary Catalog',
+    domainTag: 'bestiary'
+  },
+  'architect/species/04.03.01.dragonscodex.md': {
+    parent: GAZ_PARENT,
+    perspective: 'gazetteer',
+    category: 'gazetteer_catalog',
+    subsection: 'Bestiary',
+    subsectionOrder: 2,
+    itemOrder: 2,
+    name: 'Dragons Codex',
+    entry_type: 'Apex Xenology',
+    domainTag: 'bestiary'
+  },
+  'architect/05.00.cosmicentities.md': {
+    parent: GAZ_PARENT,
+    perspective: 'gazetteer',
+    category: 'gazetteer_catalog',
+    subsection: 'Bestiary',
+    subsectionOrder: 2,
+    itemOrder: 3,
+    name: 'Cosmic Entities',
+    entry_type: 'Cosmic Entity Catalog',
+    domainTag: 'bestiary'
+  },
+
+  // Gear — Augmentations
+  'operator/economatrix/2.00.augmentations.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Augmentations',
+    subsectionOrder: 1,
+    itemOrder: 1,
+    name: 'Augmentations & Cybernetics (Part I)',
+    entry_type: 'Augmentation Catalog',
+    domainTag: 'augmentations'
+  },
+  'operator/economatrix/2.00.augmentations.advancedandfbc.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Augmentations',
+    subsectionOrder: 1,
+    itemOrder: 2,
+    name: 'Augmentations & Cybernetics (Part II: Sensory, Neural, TL 4–5 & FBC)',
+    entry_type: 'Augmentation Catalog',
+    domainTag: 'augmentations'
+  },
+  'architect/technology/augmentations/99.tech.augmentations.cybernetic.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Augmentations',
+    subsectionOrder: 1,
+    itemOrder: 3,
+    name: 'Augmentations: Cybernetic Matrix Catalog',
+    entry_type: 'Cybernetic Catalog',
+    domainTag: 'augmentations'
+  },
+  'architect/technology/augmentations/99.tech.augmentations.biological.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Augmentations',
+    subsectionOrder: 1,
+    itemOrder: 4,
+    name: 'Augmentations: Biological (Biotech)',
+    entry_type: 'Biotech Catalog',
+    domainTag: 'augmentations'
+  },
+  'architect/technology/augmentations/99.tech.augmentations.metaphysical.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Augmentations',
+    subsectionOrder: 1,
+    itemOrder: 5,
+    name: 'Augmentations: Metaphysical (Meta-Tech)',
+    entry_type: 'Meta-Tech Catalog',
+    domainTag: 'augmentations'
+  },
+  // Gear — Equipment
+  'operator/economatrix/2.00.equipment.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Equipment',
+    subsectionOrder: 2,
+    itemOrder: 1,
+    name: 'General Equipment, Biotech, Computers & Medical',
+    entry_type: 'Equipment Catalog',
+    domainTag: 'equipment'
+  },
+  // Gear — Weapons
+  'architect/technology/weaponry/99.tech.weaponry.catalog.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Weapons',
+    subsectionOrder: 3,
+    itemOrder: 1,
+    name: 'Master Weapons & Ammunition Catalog',
+    entry_type: 'Weapons Catalog',
+    domainTag: 'weapons'
+  },
+  'operator/economatrix/2.00.weaponmodifications.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Weapons',
+    subsectionOrder: 3,
+    itemOrder: 2,
+    name: 'Weapon Modifications, Capacity Feeds & Flaws',
+    entry_type: 'Weapon Upgrades Catalog',
+    domainTag: 'weapons'
+  },
+  // Gear — Armor
+  'operator/economatrix/2.00.armor.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Armor',
+    subsectionOrder: 4,
+    itemOrder: 1,
+    name: 'Personal Armor, Field Generators & Shields',
+    entry_type: 'Armor Catalog',
+    domainTag: 'armor'
+  },
+  // Gear — Mecha & Vehicles
+  'operator/economatrix/2.00.mecha.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Mecha & Vehicles',
+    subsectionOrder: 5,
+    itemOrder: 1,
+    name: 'Mecha & Vehicles I: Personal Mobility, Civilian & Utility',
+    entry_type: 'Mecha & Vehicles Catalog',
+    domainTag: 'mecha'
+  },
+  'operator/economatrix/2.00.mecha.militaryandaerospace.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Mecha & Vehicles',
+    subsectionOrder: 5,
+    itemOrder: 2,
+    name: 'Mecha & Vehicles II: Military Ground, Aircraft & Spacecraft',
+    entry_type: 'Mecha & Vehicles Catalog',
+    domainTag: 'mecha'
+  },
+  'operator/economatrix/2.00.mecha.nauticalandwalkers.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Mecha & Vehicles',
+    subsectionOrder: 5,
+    itemOrder: 3,
+    name: 'Mecha & Vehicles III: Watercraft, Power Armor & Walkers',
+    entry_type: 'Mecha & Vehicles Catalog',
+    domainTag: 'mecha'
+  },
+  // Gear — Architecture
+  'operator/economatrix/2.00.architecture.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Architecture',
+    subsectionOrder: 6,
+    itemOrder: 1,
+    name: 'Architecture, Fortifications & Facilities',
+    entry_type: 'Architecture Catalog',
+    domainTag: 'architecture'
+  },
+  'architect/technology/architecture/99.tech.architecture.examplesandskins.md': {
+    parent: GEAR_PARENT,
+    perspective: 'gear',
+    category: 'gear_catalog',
+    subsection: 'Architecture',
+    subsectionOrder: 6,
+    itemOrder: 2,
+    name: 'Architecture: Building Exemplars & Cultural Skins',
+    entry_type: 'Architecture Catalog',
+    domainTag: 'architecture'
+  }
+};
 
 const PREFERRED_OP_MASTER_ORDER = [
   '1.00 INTRODUCTION.md',
@@ -552,6 +764,10 @@ const SCHEMA_DISPLAY_TITLES = {
  * Formats a clean, canonical human-readable title for any rule file.
  */
 function formatArticleDisplayName(fileObj) {
+  const relKey = String(fileObj.relPath || '').replace(/\\/g, '/').toLowerCase();
+  if (CATALOG_SECTION_OVERRIDES[relKey]?.name) {
+    return CATALOG_SECTION_OVERRIDES[relKey].name;
+  }
   if (fileObj.customName) return fileObj.customName;
   const cleanFileName = fileObj.fileName.replace(/\.md$/i, '').trim();
   if (fileObj.relBranch === '') {
@@ -697,6 +913,24 @@ function scanRuleFiles(rulesDir) {
  * Determines hierarchical parent, masterDocId, category, perspective, and entry_type.
  */
 function resolveHierarchyMetadata(fileObj, articleId) {
+  const relKey = String(fileObj.relPath || '').replace(/\\/g, '/').toLowerCase();
+  const catalogOverride = CATALOG_SECTION_OVERRIDES[relKey];
+  if (catalogOverride) {
+    return {
+      parent: catalogOverride.parent,
+      masterDocId: articleId,
+      isMasterDoc: true,
+      category: catalogOverride.category,
+      perspective: catalogOverride.perspective,
+      entry_type: catalogOverride.entry_type,
+      subfolderKey: catalogOverride.perspective,
+      domainTag: catalogOverride.domainTag,
+      subsection: catalogOverride.subsection,
+      subsectionOrder: catalogOverride.subsectionOrder,
+      itemOrder: catalogOverride.itemOrder
+    };
+  }
+
   const relBranch = (fileObj.relBranch || '').toLowerCase();
   const fileName = fileObj.fileName;
   const cleanFileName = fileName.replace(/\.md$/i, '').trim();
@@ -1058,6 +1292,14 @@ export function syncCanonicalCompendium({ silent = false } = {}) {
         if (idxB !== -1) return 1;
         return compareSiblingFiles(a.fileObj, b.fileObj);
       });
+    } else if (parentKey === GAZ_PARENT || parentKey === GEAR_PARENT) {
+      list.sort((a, b) => {
+        const subDiff = (a.hierarchy.subsectionOrder || 0) - (b.hierarchy.subsectionOrder || 0);
+        if (subDiff !== 0) return subDiff;
+        const itemDiff = (a.hierarchy.itemOrder || 0) - (b.hierarchy.itemOrder || 0);
+        if (itemDiff !== 0) return itemDiff;
+        return compareSiblingFiles(a.fileObj, b.fileObj);
+      });
     } else {
       list.sort((a, b) => compareSiblingFiles(a.fileObj, b.fileObj));
     }
@@ -1079,6 +1321,8 @@ export function syncCanonicalCompendium({ silent = false } = {}) {
 
   walkTree(OP_PARENT);
   walkTree(ARCH_PARENT);
+  walkTree(GAZ_PARENT);
+  walkTree(GEAR_PARENT);
 
   // Include any remaining unvisited nodes as fallback
   for (const node of candidateNodes) {
@@ -1089,7 +1333,7 @@ export function syncCanonicalCompendium({ silent = false } = {}) {
   }
 
   const finalArticles = [];
-  const branchOrderCounters = { operator: 0, architect: 0, core: 0 };
+  const branchOrderCounters = { operator: 0, architect: 0, gazetteer: 0, gear: 0, core: 0 };
 
   for (const { fileObj, articleId, hierarchy } of orderedNodes) {
     const content = fs.readFileSync(fileObj.fullPath, 'utf8');
@@ -1114,6 +1358,7 @@ export function syncCanonicalCompendium({ silent = false } = {}) {
       masterDocId: hierarchy.masterDocId,
       category: hierarchy.category,
       parent: hierarchy.parent,
+      ...(hierarchy.subsection ? { subsection: hierarchy.subsection } : {}),
       order: orderNum,
       perspective: hierarchy.perspective,
       entry_type: hierarchy.entry_type,
@@ -1170,7 +1415,7 @@ isMasterDoc: ${Boolean(art.isMasterDoc)}
 masterDocId: "${(art.masterDocId || '').replace(/"/g, '\\"')}"
 category: "${art.category || 'compendium'}"
 parent: "${(art.parent || '').replace(/"/g, '\\"')}"
-order: ${art.order || 0}
+${art.subsection ? `subsection: "${art.subsection.replace(/"/g, '\\"')}"\n` : ''}order: ${art.order || 0}
 perspective: "${art.perspective || 'both'}"
 entry_type: "${art.entry_type || 'Core Rule'}"
 tl: ${art.tl ?? 3}

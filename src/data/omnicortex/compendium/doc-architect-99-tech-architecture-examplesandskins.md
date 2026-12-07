@@ -1,20 +1,21 @@
 ---
 id: "doc-architect-99-tech-architecture-examplesandskins"
-name: "Tech (Architecture): Examples, Cultural Skins & Economics"
+name: "Architecture: Building Exemplars & Cultural Skins"
 fileName: "99.Tech.Architecture.ExamplesAndSkins.md"
 relPath: "architect/technology/architecture/99.Tech.Architecture.ExamplesAndSkins.md"
 driveDocId: "1-5DApf0swrHZ-MHAyBZvWpQuUtoGwEeWJvb6Vrz71jo"
-isMasterDoc: false
-masterDocId: "doc-architect-99-technology"
-category: "architect_matrix"
-parent: "doc-architect-99-technology"
-order: 51
-perspective: "architect"
-entry_type: "Tech Matrix (architecture)"
+isMasterDoc: true
+masterDocId: "doc-architect-99-tech-architecture-examplesandskins"
+category: "gear_catalog"
+parent: "GEAR CATALOG (PREMADE ASSETS)"
+subsection: "Architecture"
+order: 14
+perspective: "gear"
+entry_type: "Architecture Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["architect","core-rules","modular-rule","technology","99.tech.architecture.examplesandskins","matrix"]
+tags: ["gear","core-rules","source-of-truth","architecture","99.tech.architecture.examplesandskins","mechanics"]
 updatedAt: "2026-12-01T21:51:54.687Z"
 costs:
   bp: 0

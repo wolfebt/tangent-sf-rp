@@ -8,7 +8,7 @@ isMasterDoc: true
 masterDocId: "doc-operator-3-00-combat"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 236
+order: 227
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

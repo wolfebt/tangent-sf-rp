@@ -35,9 +35,18 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - special-acute-sense
+  - discipline-awakened
+  - special-biotechnology
+  - special-darksight
+  - general-echolocation
+  - special-energy-resistance
+  - skill-stealthy
+  - general-swimmer
 disadvantages: []
 stigma: Severe Xeno (-4 CP)
-movement_notes: 30 ft (10 m) Groundspeed & Natural Swim Speed (30 ft Humanoid / 60 ft Manta Ray Form).
+movement_notes: >-
+  30 ft (10 m) Groundspeed & Natural Swim Speed (30 ft Humanoid / 60 ft Manta
+  Ray Form).
 tech_level: '2'
 meta_level: '3'
 homeworld: Oceanic Pelagic Worlds
@@ -61,6 +70,86 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-acute-sense'
+  - target: discipline-awakened
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-awakened'
+  - target: special-biotechnology
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-biotechnology'
+  - target: special-darksight
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-darksight'
+  - target: general-echolocation
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-echolocation'
+  - target: special-energy-resistance
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-energy-resistance'
+  - target: skill-stealthy
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-stealthy'
+  - target: general-swimmer
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-swimmer'
+  - target: trait-aquatic
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-aquatic'
+  - target: trait-aquatic-strength
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-aquatic-strength'
+  - target: trait-blind-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-blind-sight'
+  - target: trait-bonded-terrain
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bonded-terrain'
+  - target: trait-camouflage
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-camouflage'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-energy-resist
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-energy-resist'
+  - target: trait-silent-hunter
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-silent-hunter'
+  - target: trait-swimmer-species
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-swimmer-species'
 traits:
   - trait-adapted
   - trait-amphibious
@@ -84,11 +173,24 @@ recommended_occupations:
   - Scout
   - Drifter
   - Specialist
-keywords: 'manta-biform, aerial-glide, sonar-echolocation, pelagic-dive, winged, gas-giant'
+keywords: >-
+  manta-biform, aerial-glide, sonar-echolocation, pelagic-dive, winged,
+  gas-giant
 negative_keywords: 'confined-corridors, arid-desert, subterranean'
 description: >-
-  Biform oceanic manta-shifters alternating between amphibious humanoid divers and nine-foot
-  wingspan pelagic rays.
+  Biform oceanic manta-shifters alternating between amphibious humanoid divers
+  and nine-foot wingspan pelagic rays.
+recommended_traits:
+  - trait-aquatic
+  - trait-aquatic-strength
+  - trait-blind-sight
+  - trait-bonded-terrain
+  - trait-camouflage
+  - trait-dark-sight
+  - trait-energy-resist
+  - trait-silent-hunter
+  - trait-swimmer-species
+recommended_skills: []
 ---
 # **1.03.Mobula — MOBULA (PELAGIC MANTA-SHIFTERS)**
 

@@ -37,9 +37,9 @@ bonus_feature_choices: []
 recommended_features:
   - discipline-aptitude
   - skill-attractive
+  - discipline-awakened
   - cat_discipline_features
   - skill-educated
-  - discipline-awakened
   - special-low-light-vision
 disadvantages: []
 stigma: None
@@ -76,6 +76,11 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-attractive'
+  - target: discipline-awakened
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-awakened'
   - target: cat_discipline_features
     type: feature
     value: 1
@@ -86,16 +91,26 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-educated'
-  - target: discipline-awakened
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: discipline-awakened'
   - target: special-low-light-vision
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-low-light-vision'
+  - target: trait-flicker-tk-flight-suite
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-flicker-tk-flight-suite'
+  - target: trait-longevity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-longevity'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
 traits:
   - trait-awakened-dimension
   - trait-indomitable-will
@@ -118,11 +133,22 @@ recommended_occupations:
   - Adept
   - Specialist
   - Merchant
-keywords: 'stargate-navigator, spatial-slipstream, awakened-teleport, gate-kin, cosmic-recall'
+keywords: >-
+  stargate-navigator, spatial-slipstream, awakened-teleport, gate-kin,
+  cosmic-recall
 negative_keywords: 'ground-bound, claustrophobic, tech-phobic'
 description: >-
-  Rare Dimension-awakened humans revered across the galaxy as living astral conduits and masters of
-  psychoportation.
+  Rare Dimension-awakened humans revered across the galaxy as living astral
+  conduits and masters of psychoportation.
+recommended_traits:
+  - trait-flicker-tk-flight-suite
+  - trait-longevity
+  - trait-low-light-vision
+recommended_skills:
+  - Attune
+  - Metaphysics
+  - Navigation
+  - Transporter
 ---
 # **1.03.Humans.Varen — VAREN (THE GATEKEEPERS) (*)**
 

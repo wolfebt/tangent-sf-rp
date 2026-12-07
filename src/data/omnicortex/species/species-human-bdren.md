@@ -31,15 +31,20 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - special-acute-sense
+  - general-camouflage
   - general-climber
+  - special-darksight
   - general-endurance
-  - special-low-light-vision
   - general-fast-heal
+  - skill-naturalist
+  - general-quicker
+  - general-quickest
   - general-runner
   - special-scent
   - skill-self-sufficient
   - general-swimmer
-  - ability-environmental-adaptation
+  - special-uncanny-sense
 disadvantages: []
 stigma: Typical Xeno / Off-Reach (-2 CP)
 movement_notes: 40 ft (13 m) Groundspeed and +1 Initiative via Quick.
@@ -61,26 +66,51 @@ modifiers:
     value: 1
     mode: bonus_pool
     description: +1 Attribute Choice(s)
+  - target: special-acute-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-acute-sense'
+  - target: general-camouflage
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-camouflage'
   - target: general-climber
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-climber'
+  - target: special-darksight
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-darksight'
   - target: general-endurance
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-endurance'
-  - target: special-low-light-vision
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-low-light-vision'
   - target: general-fast-heal
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-fast-heal'
+  - target: skill-naturalist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-naturalist'
+  - target: general-quicker
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quicker'
+  - target: general-quickest
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quickest'
   - target: general-runner
     type: feature
     value: 1
@@ -101,11 +131,36 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-swimmer'
-  - target: ability-environmental-adaptation
+  - target: special-uncanny-sense
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-environmental-adaptation'
+    description: 'Recommended Feature: special-uncanny-sense'
+  - target: trait-bonded-terrain
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bonded-terrain'
+  - target: trait-camouflage
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-camouflage'
+  - target: trait-longevity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-longevity'
+  - target: trait-scent
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-scent'
+  - target: trait-thermal-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-thermal-sight'
 traits:
   - trait-low-light-vision
   - trait-quick
@@ -127,8 +182,15 @@ recommended_occupations:
 keywords: 'nocturnal, twilight-world, tapetum-eyes, low-light-reflex, dark-adapted'
 negative_keywords: 'blinding-sunlight, open-plains, desert-heat'
 description: >-
-  Tall, lean, coiled-muscle humans from a twilight ringworld beyond the Reach, combining rapid burst
-  speed with sharp crepuscular vision.
+  Tall, lean, coiled-muscle humans from a twilight ringworld beyond the Reach,
+  combining rapid burst speed with sharp crepuscular vision.
+recommended_traits:
+  - trait-bonded-terrain
+  - trait-camouflage
+  - trait-longevity
+  - trait-scent
+  - trait-thermal-sight
+recommended_skills: []
 ---
 # **1.03.Humans.BDren — B'DREN (TWILIGHT RINGWORLD OFFSHOOT) (**)**
 

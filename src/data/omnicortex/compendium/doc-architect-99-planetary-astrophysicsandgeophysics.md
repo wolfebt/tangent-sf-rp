@@ -8,7 +8,7 @@ isMasterDoc: false
 masterDocId: "doc-architect-99-modular-planetary-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-planetary-matrix"
-order: 27
+order: 24
 perspective: "architect"
 entry_type: "Planetary Matrix Module"
 tl: 3

@@ -1,20 +1,21 @@
 ---
 id: "doc-operator-2-00-mecha-nauticalandwalkers"
-name: "2.00 Mecha: Watercraft, Power Armor & Walkers"
+name: "Mecha & Vehicles III: Watercraft, Power Armor & Walkers"
 fileName: "2.00.Mecha.NauticalAndWalkers.md"
 relPath: "operator/economatrix/2.00.Mecha.NauticalAndWalkers.md"
 driveDocId: "1kz9VmwOS-vnAjwM7Ah4Lj4D50BWpVz4Ypwa39S-v2Gc"
-isMasterDoc: false
-masterDocId: "doc-operator-2-00-economatrix"
-category: "operator_rule"
-parent: "doc-operator-2-00-mecha"
-order: 234
-perspective: "operator"
-entry_type: "Economatrix Catalog"
+isMasterDoc: true
+masterDocId: "doc-operator-2-00-mecha-nauticalandwalkers"
+category: "gear_catalog"
+parent: "GEAR CATALOG (PREMADE ASSETS)"
+subsection: "Mecha & Vehicles"
+order: 12
+perspective: "gear"
+entry_type: "Mecha & Vehicles Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["operator","core-rules","modular-rule","economatrix","2.00.mecha.nauticalandwalkers","mechanics"]
+tags: ["gear","core-rules","source-of-truth","mecha","2.00.mecha.nauticalandwalkers","mechanics"]
 updatedAt: "2026-12-01T21:51:54.527Z"
 costs:
   bp: 0

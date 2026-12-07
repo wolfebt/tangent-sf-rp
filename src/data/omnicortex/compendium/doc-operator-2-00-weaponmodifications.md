@@ -1,20 +1,21 @@
 ---
 id: "doc-operator-2-00-weaponmodifications"
-name: "2.00 Weapon Modifications"
+name: "Weapon Modifications, Capacity Feeds & Flaws"
 fileName: "2.00.WeaponModifications.md"
 relPath: "operator/economatrix/2.00.WeaponModifications.md"
 driveDocId: "1nKM_0GmJTmTvax8fqHlNyViCTyAKKMI_zH56f-kzafI"
-isMasterDoc: false
-masterDocId: "doc-operator-2-00-economatrix"
-category: "operator_rule"
-parent: "doc-operator-2-00-economatrix"
-order: 235
-perspective: "operator"
-entry_type: "Economatrix Catalog"
+isMasterDoc: true
+masterDocId: "doc-operator-2-00-weaponmodifications"
+category: "gear_catalog"
+parent: "GEAR CATALOG (PREMADE ASSETS)"
+subsection: "Weapons"
+order: 8
+perspective: "gear"
+entry_type: "Weapon Upgrades Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["operator","core-rules","modular-rule","economatrix","2.00.weaponmodifications","mechanics"]
+tags: ["gear","core-rules","source-of-truth","weapons","2.00.weaponmodifications","mechanics"]
 updatedAt: "2026-12-01T21:51:54.510Z"
 costs:
   bp: 0

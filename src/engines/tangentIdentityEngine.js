@@ -46,6 +46,217 @@ export const normalizeTraitString = (trait) => {
   return cleaned.replace(/\b\w/g, c => c.toUpperCase());
 };
 
+const addSingleNameToSet = (targetSet, rawItem, speciesObj = null) => {
+  if (!rawItem) return;
+  if (Array.isArray(rawItem)) {
+    rawItem.forEach(entry => addSingleNameToSet(targetSet, entry, speciesObj));
+    return;
+  }
+  const candidates = [];
+  if (typeof rawItem === 'object') {
+    if (rawItem.name) candidates.push(rawItem.name);
+    if (rawItem.title) candidates.push(rawItem.title);
+    if (rawItem.id) candidates.push(rawItem.id);
+    if (rawItem.target) candidates.push(rawItem.target);
+    if (rawItem.skill) candidates.push(rawItem.skill);
+  } else {
+    candidates.push(String(rawItem));
+  }
+
+  candidates.forEach(raw => {
+    const str = String(raw || '').trim();
+    if (!str) return;
+    targetSet.add(str.toLowerCase());
+    const norm = normalizeTraitString(str);
+    if (norm) targetSet.add(norm.toLowerCase());
+
+    const enriched = getEnrichedTraitData(str) || (norm ? getEnrichedTraitData(norm) : null);
+    if (enriched?.name) {
+      targetSet.add(String(enriched.name).trim().toLowerCase());
+      targetSet.add(normalizeTraitString(enriched.name).toLowerCase());
+    }
+    if (enriched?.id) {
+      targetSet.add(String(enriched.id).trim().toLowerCase());
+      targetSet.add(normalizeTraitString(enriched.id).toLowerCase());
+    }
+
+    if (speciesObj) {
+      const formatted = formatSpeciesTrait(rawItem, speciesObj);
+      if (formatted?.name) {
+        targetSet.add(String(formatted.name).trim().toLowerCase());
+        targetSet.add(normalizeTraitString(formatted.name).toLowerCase());
+      }
+      if (formatted?.id) {
+        targetSet.add(String(formatted.id).trim().toLowerCase());
+        targetSet.add(normalizeTraitString(formatted.id).toLowerCase());
+      }
+    }
+  });
+};
+
+const addNamesToSet = (targetSet, items, { speciesObj = null } = {}) => {
+  if (!items) return;
+  addSingleNameToSet(targetSet, items, speciesObj);
+};
+
+const KNOWN_PILLAR_TAGS = ['species', 'archetype', 'occupation', 'origin', 'faction', 'general'];
+
+const isItemOwnedByPillar = (
+  item,
+  pillarTag,
+  oldNameSet,
+  { matchCategoryPrefixes = [], matchColumnSources = [], allowGeneralFallback = false } = {}
+) => {
+  if (!item) return false;
+  const tagLower = String(pillarTag || '').toLowerCase();
+
+  if (typeof item !== 'object') {
+    const rawStr = String(item).trim().toLowerCase();
+    const normStr = normalizeTraitString(item).toLowerCase();
+    return oldNameSet.has(rawStr) || (normStr && oldNameSet.has(normStr));
+  }
+
+  const itemSource = String(item.source || '').trim().toLowerCase();
+  const itemCol = String(item.columnSource || '').trim().toLowerCase();
+  const itemCat = String(item.category || '').trim().toLowerCase();
+  const itemType = String(item.trait_type || '').trim().toLowerCase();
+
+  if (itemSource === tagLower) return true;
+  if (matchColumnSources.some(col => itemCol === String(col).toLowerCase())) return true;
+  if (matchCategoryPrefixes.some(pref => {
+    const p = String(pref).toLowerCase();
+    return itemCat.startsWith(p) || itemType.startsWith(p);
+  })) {
+    return true;
+  }
+
+  // Respect explicit ownership by a different pillar or by General unless legacy fallback is allowed
+  const hasForeignSource = Boolean(
+    itemSource &&
+    itemSource !== tagLower &&
+    KNOWN_PILLAR_TAGS.includes(itemSource) &&
+    !(allowGeneralFallback && itemSource === 'general')
+  );
+  const hasForeignColumn = Boolean(
+    itemCol &&
+    !matchColumnSources.some(col => itemCol === String(col).toLowerCase()) &&
+    !(allowGeneralFallback && itemCol === 'general')
+  );
+  if (hasForeignSource || hasForeignColumn) {
+    return false;
+  }
+
+  const itemName = String(item.name || item.title || item.id || '').trim();
+  const rawName = itemName.toLowerCase();
+  const normName = normalizeTraitString(itemName).toLowerCase();
+  const itemId = String(item.id || '').trim().toLowerCase();
+  return (rawName && oldNameSet.has(rawName)) ||
+         (normName && oldNameSet.has(normName)) ||
+         (itemId && oldNameSet.has(itemId));
+};
+
+const resolveSkillMatchInfo = (skillNameOrId, canonicalSkillsList = ALL_CANONICAL_SKILLS) => {
+  const rawStr = String(skillNameOrId || '').trim();
+  const sNameLower = rawStr.toLowerCase();
+
+  let innerName = rawStr;
+  const parenMatch = rawStr.match(/^([^(]+)\(([^)]+)\)$/);
+  if (parenMatch) {
+    innerName = parenMatch[2].trim();
+  } else {
+    innerName = rawStr.replace(/^(knowledge|vocation|discipline|metafocus)\s*[-:]?\s*/i, '').trim();
+  }
+  const cleanId = rawStr.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const innerCleanId = innerName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const innerNameLower = innerName.toLowerCase();
+  const aliasResolvedObj = resolveCanonicalSkillAlias(cleanId) || resolveCanonicalSkillAlias(innerCleanId);
+  const aliasResolvedId = aliasResolvedObj?.id || null;
+
+  const canonSkill = canonicalSkillsList.find(s => {
+    const n = (s.name || '').toLowerCase();
+    const idWithoutPrefix = (s.id || '').replace(/^[a-z]+-/, '');
+    return (aliasResolvedId && s.id === aliasResolvedId) ||
+           n === sNameLower || s.id === cleanId || idWithoutPrefix === cleanId ||
+           n === innerNameLower || s.id === innerCleanId || idWithoutPrefix === innerCleanId;
+  });
+
+  const canonicalId = (canonSkill?.id || innerCleanId || cleanId).replace(/^skill-/, '');
+  const shortId = canonicalId.replace(/^[a-z]+-/, '');
+  const legacyId = cleanId.replace(/^skill-/, '');
+  const cleanShortId = legacyId.replace(/^[a-z]+-/, '');
+  const subSlug = canonSkill?.subcategory
+    ? String(canonSkill.subcategory).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+    : '';
+  const subSingularSlug = subSlug ? subSlug.replace(/s$/, '') : '';
+  const subPrefixedId = (subSlug && shortId && subSlug !== shortId) ? `${subSlug}-${shortId}` : '';
+  const subSingularPrefixedId = (subSingularSlug && shortId && subSingularSlug !== shortId) ? `${subSingularSlug}-${shortId}` : '';
+
+  const idCandidates = new Set([
+    canonicalId,
+    shortId,
+    legacyId,
+    cleanShortId,
+    innerCleanId,
+    subPrefixedId,
+    subSingularPrefixedId
+  ].filter(Boolean));
+
+  return {
+    rawStr,
+    sNameLower,
+    innerNameLower,
+    canonSkill,
+    canonicalId,
+    legacyId,
+    idCandidates
+  };
+};
+
+const doesSkillEntryMatch = (entry, matchInfo) => {
+  if (!entry) return false;
+  if (typeof entry === 'string') {
+    const strLower = entry.trim().toLowerCase();
+    const strClean = strLower.replace(/^skill-/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    return strLower === matchInfo.sNameLower ||
+           strLower === matchInfo.innerNameLower ||
+           matchInfo.idCandidates.has(strClean) ||
+           (matchInfo.canonSkill?.name && strLower === matchInfo.canonSkill.name.toLowerCase());
+  }
+  const eName = String(entry.name || entry.title || '').trim().toLowerCase();
+  const eId = String(entry.id || '').trim().toLowerCase().replace(/^skill-/, '');
+  const eShortId = eId.replace(/^[a-z]+-/, '');
+  return (eName && (
+    eName === matchInfo.sNameLower ||
+    eName === matchInfo.innerNameLower ||
+    (matchInfo.canonSkill?.name && eName === matchInfo.canonSkill.name.toLowerCase())
+  )) ||
+  (eId && matchInfo.idCandidates.has(eId)) ||
+  (eShortId && matchInfo.idCandidates.has(eShortId));
+};
+
+const upsertSkillsArrayRank = (characterData, matchInfo, finalSkillName, newRank, meta = {}) => {
+  if (!Array.isArray(characterData.skills)) return;
+  const idx = characterData.skills.findIndex(entry => doesSkillEntryMatch(entry, matchInfo));
+  const nextEntry = {
+    id: matchInfo.canonSkill?.id || `skill-${matchInfo.canonicalId}`,
+    name: finalSkillName,
+    rank: newRank,
+    base: meta.baseAttr || matchInfo.canonSkill?.baseAttr || 'attr-strength',
+    group: meta.group || matchInfo.canonSkill?.group || 'physical',
+    subcategory: meta.subcategory || matchInfo.canonSkill?.subcategory || 'General'
+  };
+  if (idx !== -1) {
+    const existing = characterData.skills[idx];
+    characterData.skills = characterData.skills.map((item, i) => (
+      i === idx
+        ? (typeof item === 'object' ? { ...item, ...nextEntry, rank: newRank } : nextEntry)
+        : item
+    ));
+  } else {
+    characterData.skills = [...characterData.skills, nextEntry];
+  }
+};
+
 export const mapToAttrKey = (name) => {
   if (!name) return null;
   const lower = String(name).toLowerCase().trim();
@@ -82,42 +293,9 @@ export const parseSettingLevel = (val, defaultVal = null) => {
 export const removeOrDecrementSkill = (characterData, skillNameOrId, rankToDeduct, canonicalSkillsList = ALL_CANONICAL_SKILLS) => {
   const deduct = parseInt(rankToDeduct, 10) || 0;
   if (!skillNameOrId || deduct <= 0) return characterData;
-  const rawStr = String(skillNameOrId).trim();
-  const sNameLower = rawStr.toLowerCase();
 
-  let innerName = rawStr;
-  const parenMatch = rawStr.match(/^([^(]+)\(([^)]+)\)$/);
-  if (parenMatch) {
-    innerName = parenMatch[2].trim();
-  } else {
-    innerName = rawStr.replace(/^(knowledge|vocation|discipline|metafocus)\s*[-:]?\s*/i, '').trim();
-  }
-  const cleanId = rawStr.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-  const innerCleanId = innerName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-  const innerNameLower = innerName.toLowerCase();
-  const aliasResolvedObj = resolveCanonicalSkillAlias(cleanId) || resolveCanonicalSkillAlias(innerCleanId);
-  const aliasResolvedId = aliasResolvedObj?.id || null;
-
-  const canonSkill = canonicalSkillsList.find(s => {
-    const n = (s.name || '').toLowerCase();
-    const idWithoutPrefix = (s.id || '').replace(/^[a-z]+-/, '');
-    return (aliasResolvedId && s.id === aliasResolvedId) ||
-           n === sNameLower || s.id === cleanId || idWithoutPrefix === cleanId ||
-           n === innerNameLower || s.id === innerCleanId || idWithoutPrefix === innerCleanId;
-  });
-
-  const canonicalId = (canonSkill?.id || innerCleanId || cleanId).replace(/^skill-/, '');
-  const shortId = canonicalId.replace(/^[a-z]+-/, '');
-  const legacyId = cleanId.replace(/^skill-/, '');
-  const cleanShortId = legacyId.replace(/^[a-z]+-/, '');
-
-  const idCandidates = new Set([
-    canonicalId,
-    shortId,
-    legacyId,
-    cleanShortId,
-    innerCleanId
-  ].filter(Boolean));
+  const matchInfo = resolveSkillMatchInfo(skillNameOrId, canonicalSkillsList);
+  const { canonicalId, legacyId, idCandidates } = matchInfo;
 
   const updated = { ...characterData };
   let currentRank = 0;
@@ -127,6 +305,17 @@ export const removeOrDecrementSkill = (characterData, skillNameOrId, rankToDeduc
       const val = parseInt(updated[rKey], 10);
       if (!isNaN(val) && val > currentRank) {
         currentRank = val;
+      }
+    }
+  }
+
+  // Fallback to updated.skills entry rank if flat keys weren't present
+  if (currentRank === 0 && Array.isArray(updated.skills)) {
+    const matchedEntry = updated.skills.find(entry => doesSkillEntryMatch(entry, matchInfo));
+    if (matchedEntry && typeof matchedEntry === 'object') {
+      const entryRank = parseInt(matchedEntry.rank || 0, 10);
+      if (!isNaN(entryRank) && entryRank > 0) {
+        currentRank = entryRank;
       }
     }
   }
@@ -153,6 +342,27 @@ export const removeOrDecrementSkill = (characterData, skillNameOrId, rankToDeduc
       keysToDelete.forEach(k => delete updated[k]);
     }
   }
+
+  if (Array.isArray(updated.skills)) {
+    const nextSkills = [];
+    updated.skills.forEach(entry => {
+      if (!doesSkillEntryMatch(entry, matchInfo)) {
+        nextSkills.push(entry);
+        return;
+      }
+      if (typeof entry !== 'object') {
+        if (newRank > 0) nextSkills.push(entry);
+        return;
+      }
+      const entryRank = parseInt(entry.rank || 0, 10);
+      const effectiveNextRank = currentRank > 0 ? newRank : Math.max(0, entryRank - deduct);
+      if (effectiveNextRank > 0) {
+        nextSkills.push({ ...entry, rank: effectiveNextRank });
+      }
+    });
+    updated.skills = nextSkills;
+  }
+
   return updated;
 };
 
@@ -429,138 +639,57 @@ export const applySpeciesTransition = (characterData, newSpeciesInput, dbData = 
 
   // 3. Collect names/identifiers of old species traits to clean up
   const oldSpeciesTraitNames = new Set();
-  if (characterData.speciesAllocations?.traits && Array.isArray(characterData.speciesAllocations.traits)) {
-    characterData.speciesAllocations.traits.forEach(t => {
-      oldSpeciesTraitNames.add(normalizeTraitString(t).toLowerCase());
-      oldSpeciesTraitNames.add(String(t).toLowerCase());
-    });
-  }
-  if (characterData.speciesAllocations?.features && Array.isArray(characterData.speciesAllocations.features)) {
-    characterData.speciesAllocations.features.forEach(f => {
-      oldSpeciesTraitNames.add(normalizeTraitString(f).toLowerCase());
-      oldSpeciesTraitNames.add(String(f).toLowerCase());
-    });
-  }
+  addNamesToSet(oldSpeciesTraitNames, characterData.speciesAllocations?.traits, { speciesObj: prevSpeciesObj });
+  addNamesToSet(oldSpeciesTraitNames, characterData.speciesAllocations?.features, { speciesObj: prevSpeciesObj });
+  addNamesToSet(oldSpeciesTraitNames, characterData['char-species-traits'], { speciesObj: prevSpeciesObj });
+  addNamesToSet(oldSpeciesTraitNames, characterData.species_traits, { speciesObj: prevSpeciesObj });
+
   if (prevSpeciesObj) {
-    if (Array.isArray(prevSpeciesObj.inherent_features)) {
-      prevSpeciesObj.inherent_features.forEach(f => {
-        const name = typeof f === 'object' ? (f.name || f.title || f.id) : String(f);
-        if (name) {
-          oldSpeciesTraitNames.add(normalizeTraitString(name).toLowerCase());
-          oldSpeciesTraitNames.add(name.toLowerCase());
-        }
-      });
-    }
-    if (Array.isArray(prevSpeciesObj.traits) || Array.isArray(prevSpeciesObj.trait)) {
-      const tList = prevSpeciesObj.traits || prevSpeciesObj.trait;
-      tList.forEach(t => {
-        const name = typeof t === 'object' ? (t.name || t.title || t.id) : String(t);
-        if (name) {
-          oldSpeciesTraitNames.add(normalizeTraitString(name).toLowerCase());
-          oldSpeciesTraitNames.add(name.toLowerCase());
-        }
-      });
-    }
-    if (Array.isArray(prevSpeciesObj.disadvantages)) {
-      prevSpeciesObj.disadvantages.forEach(d => {
-        const name = typeof d === 'object' ? (d.name || d.title || d.id) : String(d);
-        if (name) {
-          oldSpeciesTraitNames.add(normalizeTraitString(name).toLowerCase());
-          oldSpeciesTraitNames.add(name.toLowerCase());
-        }
-      });
-    }
-    if (Array.isArray(prevSpeciesObj.hindrances)) {
-      prevSpeciesObj.hindrances.forEach(h => {
-        const name = typeof h === 'object' ? (h.name || h.title || h.id) : String(h);
-        if (name) {
-          oldSpeciesTraitNames.add(normalizeTraitString(name).toLowerCase());
-          oldSpeciesTraitNames.add(name.toLowerCase());
-        }
-      });
-    }
+    addNamesToSet(oldSpeciesTraitNames, prevSpeciesObj.inherent_features, { speciesObj: prevSpeciesObj });
+    addNamesToSet(oldSpeciesTraitNames, prevSpeciesObj.inherent_traits, { speciesObj: prevSpeciesObj });
+    addNamesToSet(oldSpeciesTraitNames, prevSpeciesObj.species_traits, { speciesObj: prevSpeciesObj });
+    addNamesToSet(oldSpeciesTraitNames, prevSpeciesObj.traits || prevSpeciesObj.trait, { speciesObj: prevSpeciesObj });
+    addNamesToSet(oldSpeciesTraitNames, prevSpeciesObj.features, { speciesObj: prevSpeciesObj });
+    addNamesToSet(oldSpeciesTraitNames, prevSpeciesObj.disadvantages, { speciesObj: prevSpeciesObj });
+    addNamesToSet(oldSpeciesTraitNames, prevSpeciesObj.hindrances, { speciesObj: prevSpeciesObj });
+    addNamesToSet(oldSpeciesTraitNames, prevSpeciesObj.stigma, { speciesObj: prevSpeciesObj });
     if (Array.isArray(prevSpeciesObj.modifiers)) {
       prevSpeciesObj.modifiers.forEach(m => {
-        if (m.type === 'feature' && m.target) {
-          oldSpeciesTraitNames.add(normalizeTraitString(m.target).toLowerCase());
-          oldSpeciesTraitNames.add(m.target.toLowerCase());
+        if (m && m.target && (!m.type || ['feature', 'trait', 'disadvantage', 'hindrance'].includes(String(m.type).toLowerCase()))) {
+          addNamesToSet(oldSpeciesTraitNames, m.target, { speciesObj: prevSpeciesObj });
         }
       });
     }
   }
 
-  // 4. Clean features array
+  const speciesFilterOpts = {
+    matchColumnSources: ['species'],
+    matchCategoryPrefixes: ['species']
+  };
+
+  // 4. Clean features, traits, disadvantages, and hindrances arrays
   const currentFeatures = Array.isArray(updated.features) ? updated.features : [];
-  const filteredFeatures = currentFeatures.filter(f => {
-    if (!f) return false;
-    const fCat = typeof f === 'object' ? (f.category || f.source || '') : '';
-    const fSource = typeof f === 'object' ? (f.source || '') : '';
-    const fName = typeof f === 'object' ? (f.name || f.title || f.id || '') : String(f);
-    const normName = normalizeTraitString(fName).toLowerCase();
-    const rawName = fName.toLowerCase();
+  const filteredFeatures = currentFeatures.filter(
+    f => f && !isItemOwnedByPillar(f, 'species', oldSpeciesTraitNames, speciesFilterOpts)
+  );
 
-    if (fSource === 'species' || fCat === 'Species Inherent' || fCat === 'Species' || fCat === 'Species Trait' || fCat === 'Species Feature') {
-      return false;
-    }
-    if (oldSpeciesTraitNames.has(normName) || oldSpeciesTraitNames.has(rawName)) {
-      return false;
-    }
-    return true;
-  });
-
-  // 5. Clean traits array
   const currentTraits = Array.isArray(updated.traits) ? updated.traits : [];
-  const filteredTraits = currentTraits.filter(t => {
-    if (!t) return false;
-    const tCat = typeof t === 'object' ? (t.category || t.source || '') : '';
-    const tSource = typeof t === 'object' ? (t.source || '') : '';
-    const tName = typeof t === 'object' ? (t.name || t.title || t.id || '') : String(t);
-    const normName = normalizeTraitString(tName).toLowerCase();
-    const rawName = tName.toLowerCase();
+  const filteredTraits = currentTraits.filter(
+    t => t && !isItemOwnedByPillar(t, 'species', oldSpeciesTraitNames, speciesFilterOpts)
+  );
 
-    if (tSource === 'species' || tCat === 'Species Inherent' || tCat === 'Species' || tCat === 'Species Trait' || tCat === 'Species Feature') {
-      return false;
-    }
-    if (oldSpeciesTraitNames.has(normName) || oldSpeciesTraitNames.has(rawName)) {
-      return false;
-    }
-    return true;
-  });
-
-  // 6. Clean disadvantages and hindrances
   const currentDisadvantages = Array.isArray(updated.disadvantages) ? updated.disadvantages : [];
-  const filteredDisadvantages = currentDisadvantages.filter(d => {
-    if (!d) return false;
-    const dCat = typeof d === 'object' ? (d.category || d.source || '') : '';
-    const dSource = typeof d === 'object' ? (d.source || '') : '';
-    const dName = typeof d === 'object' ? (d.name || d.title || d.id || '') : String(d);
-    const normName = normalizeTraitString(dName).toLowerCase();
-    const rawName = dName.toLowerCase();
-    if (dSource === 'species' || dCat === 'Species Disadvantage' || dCat === 'Species') {
-      return false;
-    }
-    if (oldSpeciesTraitNames.has(normName) || oldSpeciesTraitNames.has(rawName)) {
-      return false;
-    }
-    return true;
-  });
+  const filteredDisadvantages = currentDisadvantages.filter(
+    d => d && !isItemOwnedByPillar(d, 'species', oldSpeciesTraitNames, speciesFilterOpts)
+  );
 
   const currentHindrances = Array.isArray(updated.hindrances) ? updated.hindrances : [];
-  const filteredHindrances = currentHindrances.filter(h => {
-    if (!h) return false;
-    const hCat = typeof h === 'object' ? (h.category || h.source || '') : '';
-    const hSource = typeof h === 'object' ? (h.source || '') : '';
-    const hName = typeof h === 'object' ? (h.name || h.title || h.id || '') : String(h);
-    const normName = normalizeTraitString(hName).toLowerCase();
-    const rawName = hName.toLowerCase();
-    if (hSource === 'species' || hCat === 'Species Disadvantage' || hCat === 'Species') {
-      return false;
-    }
-    if (oldSpeciesTraitNames.has(normName) || oldSpeciesTraitNames.has(rawName)) {
-      return false;
-    }
-    return true;
-  });
+  const filteredHindrances = currentHindrances.filter(
+    h => h && !isItemOwnedByPillar(h, 'species', oldSpeciesTraitNames, speciesFilterOpts)
+  );
+
+  if ('char-species-traits' in updated) updated['char-species-traits'] = [];
+  if ('species_traits' in updated) updated.species_traits = [];
 
   // 7. Revert old species skill bonuses
   if (prevSpeciesObj && Array.isArray(prevSpeciesObj.specific_skill_bonuses)) {
@@ -640,7 +769,9 @@ export const applySpeciesTransition = (characterData, newSpeciesInput, dbData = 
           name: cleanTitle,
           category: 'Species Inherent',
           source: 'species',
+          columnSource: 'Species',
           sourceName: newSpeciesName,
+          isInherent: true,
           cp: 0,
           standaloneCp: standalone,
           description: resolvedDesc,
@@ -781,73 +912,93 @@ export const applyArchetypeTransition = (characterData, newArchetypeInput, dbDat
 
   // 3. Identify old archetype signature trait / feature names
   const oldSigNames = new Set();
-  const prevAllocItems = [
-    ...(Array.isArray(prevArchAlloc?.traits) ? prevArchAlloc.traits : []),
-    ...(Array.isArray(prevArchAlloc?.features) ? prevArchAlloc.features : [])
-  ];
-  prevAllocItems.forEach(f => {
-    const name = typeof f === 'object' ? (f.name || f.title || f.id) : String(f);
-    if (name) {
-      oldSigNames.add(normalizeTraitString(name).toLowerCase());
-      oldSigNames.add(name.toLowerCase());
-    }
-  });
+  addNamesToSet(oldSigNames, prevArchAlloc?.traits);
+  addNamesToSet(oldSigNames, prevArchAlloc?.features);
   if (prevArchetypeObj) {
-    const prevSigList = [
-      ...(Array.isArray(prevArchetypeObj.signature_traits) ? prevArchetypeObj.signature_traits : []),
-      ...(Array.isArray(prevArchetypeObj.traits) ? prevArchetypeObj.traits : []),
-      ...(Array.isArray(prevArchetypeObj.signature_features) ? prevArchetypeObj.signature_features : [])
-    ];
-    prevSigList.forEach(f => {
-      const name = typeof f === 'object' ? (f.name || f.title || f.id) : String(f);
-      if (name) {
-        oldSigNames.add(normalizeTraitString(name).toLowerCase());
-        oldSigNames.add(name.toLowerCase());
-      }
-    });
+    addNamesToSet(oldSigNames, prevArchetypeObj.signature_traits);
+    addNamesToSet(oldSigNames, prevArchetypeObj.traits);
+    addNamesToSet(oldSigNames, prevArchetypeObj.signature_features);
   }
 
-  // 4. Clean features and traits
-  const currentFeatures = Array.isArray(updated.features) ? updated.features : [];
-  const filteredFeatures = currentFeatures.filter(f => {
-    if (!f) return false;
-    const fCat = typeof f === 'object' ? (f.category || f.source || '') : '';
-    const fSource = typeof f === 'object' ? (f.source || '') : '';
-    const fType = typeof f === 'object' ? (f.trait_type || '') : '';
-    const fName = typeof f === 'object' ? (f.name || f.title || f.id || '') : String(f);
-    const normName = normalizeTraitString(fName).toLowerCase();
-    const rawName = fName.toLowerCase();
+  const archFilterOpts = {
+    matchColumnSources: ['archetype'],
+    matchCategoryPrefixes: ['archetype', 'signature trait', 'archetype signature'],
+    allowGeneralFallback: true
+  };
 
-    if (fSource === 'archetype' || fCat === 'Archetype Signature' || fCat === 'Signature Trait' || fCat === 'Archetype' || fCat === 'Archetype Feature' || fType === 'Signature Trait' || fType === 'Archetype Trait') {
-      return false;
-    }
-    if (oldSigNames.has(normName) || oldSigNames.has(rawName)) {
-      return false;
-    }
-    return true;
-  });
+  // 4. Clean features, traits, disadvantages, hindrances
+  const currentFeatures = Array.isArray(updated.features) ? updated.features : [];
+  const filteredFeatures = currentFeatures.filter(
+    f => f && !isItemOwnedByPillar(f, 'archetype', oldSigNames, archFilterOpts)
+  );
 
   const currentTraits = Array.isArray(updated.traits) ? updated.traits : [];
-  const filteredTraits = currentTraits.filter(t => {
-    if (!t) return false;
-    const tCat = typeof t === 'object' ? (t.category || t.source || '') : '';
-    const tSource = typeof t === 'object' ? (t.source || '') : '';
-    const tType = typeof t === 'object' ? (t.trait_type || '') : '';
-    const tName = typeof t === 'object' ? (t.name || t.title || t.id || '') : String(t);
-    const normName = normalizeTraitString(tName).toLowerCase();
-    const rawName = tName.toLowerCase();
+  const filteredTraits = currentTraits.filter(
+    t => t && !isItemOwnedByPillar(t, 'archetype', oldSigNames, archFilterOpts)
+  );
 
-    if (tSource === 'archetype' || tCat === 'Archetype Signature' || tCat === 'Signature Trait' || tCat === 'Archetype' || tCat === 'Archetype Feature' || tType === 'Signature Trait' || tType === 'Archetype Trait') {
-      return false;
+  const currentDisadvantages = Array.isArray(updated.disadvantages) ? updated.disadvantages : [];
+  const filteredDisadvantages = currentDisadvantages.filter(
+    d => d && !isItemOwnedByPillar(d, 'archetype', oldSigNames, { matchColumnSources: ['archetype'], matchCategoryPrefixes: ['archetype'] })
+  );
+
+  const currentHindrances = Array.isArray(updated.hindrances) ? updated.hindrances : [];
+  const filteredHindrances = currentHindrances.filter(
+    h => h && !isItemOwnedByPillar(h, 'archetype', oldSigNames, { matchColumnSources: ['archetype'], matchCategoryPrefixes: ['archetype'] })
+  );
+
+  // Clean up archetype-owned entries from legacy generalAllocations if present
+  if (updated.generalAllocations && typeof updated.generalAllocations === 'object') {
+    const nextGenSkills = { ...(updated.generalAllocations.skills || {}) };
+    if (prevArchAlloc?.skills) {
+      Object.entries(prevArchAlloc.skills).forEach(([skName, rank]) => {
+        const deduct = parseInt(rank, 10) || 0;
+        if (!deduct) return;
+        const matchKey = Object.keys(nextGenSkills).find(k => k.toLowerCase() === skName.toLowerCase());
+        if (matchKey) {
+          const nextRank = (parseInt(nextGenSkills[matchKey], 10) || 0) - deduct;
+          if (nextRank > 0) nextGenSkills[matchKey] = nextRank;
+          else delete nextGenSkills[matchKey];
+        }
+      });
     }
-    if (oldSigNames.has(normName) || oldSigNames.has(rawName)) {
-      return false;
+    const nextGenTraits = (updated.generalAllocations.traits || []).filter(t => {
+      const tStr = typeof t === 'object' ? (t.name || t.title || t.id || '') : String(t);
+      return !oldSigNames.has(tStr.toLowerCase()) && !oldSigNames.has(normalizeTraitString(tStr).toLowerCase());
+    });
+    const nextGenFeatures = (updated.generalAllocations.features || []).filter(f => {
+      const fStr = typeof f === 'object' ? (f.name || f.title || f.id || '') : String(f);
+      return !oldSigNames.has(fStr.toLowerCase()) && !oldSigNames.has(normalizeTraitString(fStr).toLowerCase());
+    });
+    updated.generalAllocations = {
+      ...updated.generalAllocations,
+      skills: nextGenSkills,
+      traits: nextGenTraits,
+      features: nextGenFeatures
+    };
+  }
+
+  // Clear auto-filled concept & motive if they still match the previous archetype's defaults
+  if (prevArchetypeObj) {
+    const curConcept = String(updated['char-concept'] || '').trim().toLowerCase();
+    const prevConceptCandidates = [prevArchetypeObj.core_concept, prevArchetypeObj.name, prevArchetypeObj.title]
+      .filter(Boolean)
+      .map(s => String(s).trim().toLowerCase());
+    if (curConcept && prevConceptCandidates.includes(curConcept)) {
+      updated['char-concept'] = '';
     }
-    return true;
-  });
+
+    const curMotive = String(updated['char-motive'] || '').trim().toLowerCase();
+    const prevMotive = prevArchetypeObj.tactical_role ? String(prevArchetypeObj.tactical_role).trim().toLowerCase() : '';
+    if (curMotive && prevMotive && curMotive === prevMotive) {
+      updated['char-motive'] = '';
+    }
+  }
 
   updated.features = filteredFeatures;
   updated.traits = filteredTraits;
+  updated.disadvantages = filteredDisadvantages;
+  updated.hindrances = filteredHindrances;
   updated.archetypeAllocations = { skills: {}, attributes: {}, traits: [], features: [] };
 
   // 5. If new archetype selected, apply signature traits (1 CP) and optional pre-build chassis
@@ -916,9 +1067,17 @@ export const applyArchetypeTransition = (characterData, newArchetypeInput, dbDat
         const rank = idx < 4 ? 6 : 3;
         const baseAttr = skObj?.baseAttr || primKey;
 
+        const matchInfo = resolveSkillMatchInfo(finalSkillName, allSkillsList);
         const canonRankKey = `skill-${cleanId}-rank`;
-        const currentRank = parseInt(updated[canonRankKey] || 0, 10);
+        let currentRank = parseInt(updated[canonRankKey] || 0, 10);
+        if (currentRank === 0 && Array.isArray(updated.skills)) {
+          const existingArrEntry = updated.skills.find(entry => doesSkillEntryMatch(entry, matchInfo));
+          if (existingArrEntry && typeof existingArrEntry === 'object') {
+            currentRank = parseInt(existingArrEntry.rank || 0, 10) || 0;
+          }
+        }
         const nextRank = Math.min(11, Math.max(rank, currentRank + rank)); // Creation Skill Rank Cap 11 per 1.00 CHARACTER CREATION.md
+        const addedRank = Math.max(0, nextRank - currentRank);
 
         updated[`skill-${cleanId}-rank`] = nextRank;
         updated[`skill-${cleanId}-base`] = baseAttr;
@@ -926,7 +1085,15 @@ export const applyArchetypeTransition = (characterData, newArchetypeInput, dbDat
         if (skObj?.group) updated[`skill-${cleanId}-group`] = skObj.group;
         if (skObj?.subcategory) updated[`skill-${cleanId}-subcategory`] = skObj.subcategory;
 
-        newArchAlloc.skills[finalSkillName] = rank;
+        upsertSkillsArrayRank(updated, matchInfo, finalSkillName, nextRank, {
+          baseAttr,
+          group: skObj?.group,
+          subcategory: skObj?.subcategory
+        });
+
+        if (addedRank > 0) {
+          newArchAlloc.skills[finalSkillName] = addedRank;
+        }
       });
     }
 
@@ -974,6 +1141,202 @@ export const applyArchetypeTransition = (characterData, newArchetypeInput, dbDat
   return updated;
 };
 
+const collectPillarAssetNames = (pillarObj, extraFields = []) => {
+  const names = new Set();
+  if (!pillarObj) return names;
+  const fields = [
+    'traits',
+    'trait',
+    'features',
+    'bonus_features',
+    'bonusFeatures',
+    'disadvantages',
+    'hindrances',
+    ...extraFields
+  ];
+  fields.forEach(f => addNamesToSet(names, pillarObj[f]));
+  return names;
+};
+
+const collectPillarSkillIds = (pillarObj, canonicalSkillsList = ALL_CANONICAL_SKILLS) => {
+  const ids = new Set();
+  if (!pillarObj) return ids;
+  const rawLists = [
+    pillarObj.professional_skills,
+    pillarObj.society_skills,
+    pillarObj.skills,
+    pillarObj.skill_packages,
+    pillarObj.skill_package,
+    pillarObj.recommended_skills,
+    pillarObj.core_skills
+  ];
+  rawLists.forEach(list => {
+    if (!Array.isArray(list)) return;
+    list.forEach(entry => {
+      const rawName = typeof entry === 'object' ? (entry.skill || entry.name || entry.title || entry.id || '') : String(entry || '');
+      const cleaned = rawName.replace(/\(\s*\+?\d+[^)]*\)/g, '').replace(/\s*\+\d+$/g, '').trim();
+      if (!cleaned) return;
+      ids.add(cleaned.toLowerCase());
+      const info = resolveSkillMatchInfo(cleaned, canonicalSkillsList);
+      if (info.canonicalId) ids.add(info.canonicalId);
+      info.idCandidates.forEach(cid => ids.add(cid));
+      if (info.canonSkill?.name) ids.add(info.canonSkill.name.toLowerCase());
+    });
+  });
+  return ids;
+};
+
+const doesKeyMatchSkillSet = (skillKey, skillIdSet, canonicalSkillsList = ALL_CANONICAL_SKILLS) => {
+  if (!skillKey || !skillIdSet || skillIdSet.size === 0) return false;
+  const rawLower = String(skillKey).trim().toLowerCase();
+  if (skillIdSet.has(rawLower)) return true;
+  const info = resolveSkillMatchInfo(skillKey, canonicalSkillsList);
+  if (info.canonicalId && skillIdSet.has(info.canonicalId)) return true;
+  if (info.canonSkill?.name && skillIdSet.has(info.canonSkill.name.toLowerCase())) return true;
+  for (const cid of info.idCandidates) {
+    if (skillIdSet.has(cid)) return true;
+  }
+  return false;
+};
+
+const isItemMatchingNameSetForPillar = (item, pillarTag, nameSet) => {
+  if (!item || !nameSet || nameSet.size === 0) return false;
+  if (typeof item !== 'object') {
+    const rawStr = String(item).trim().toLowerCase();
+    const normStr = normalizeTraitString(item).toLowerCase();
+    return nameSet.has(rawStr) || (normStr && nameSet.has(normStr));
+  }
+  const tagLower = String(pillarTag || '').toLowerCase();
+  const itemSource = String(item.source || '').trim().toLowerCase();
+  if (itemSource && itemSource !== tagLower && KNOWN_PILLAR_TAGS.includes(itemSource)) {
+    return false;
+  }
+  const itemName = String(item.name || item.title || item.id || '').trim();
+  const rawName = itemName.toLowerCase();
+  const normName = normalizeTraitString(itemName).toLowerCase();
+  const itemId = String(item.id || '').trim().toLowerCase();
+  return (rawName && nameSet.has(rawName)) ||
+         (normName && nameSet.has(normName)) ||
+         (itemId && nameSet.has(itemId));
+};
+
+const stripNamesFromList = (list, pillarTag, oldNameSet) => {
+  if (!Array.isArray(list) || oldNameSet.size === 0) return list;
+  return list.filter(item => item && !isItemMatchingNameSetForPillar(item, pillarTag, oldNameSet));
+};
+
+const applySecondaryPillarTransition = (
+  characterData,
+  {
+    catalogKey,
+    primaryField,
+    secondaryField,
+    aliasFields = [],
+    allocKey,
+    legacyTraitKeys = [],
+    traitExtraFields = [],
+    pillarTag,
+    newValue,
+    dbData = {}
+  }
+) => {
+  const prevSecName =
+    characterData[secondaryField] ||
+    aliasFields.map(k => characterData[k]).find(Boolean) ||
+    '';
+  const nextSecStr = newValue ? String(newValue).trim() : '';
+
+  const updated = {
+    ...characterData,
+    [secondaryField]: nextSecStr
+  };
+  aliasFields.forEach(k => {
+    if (k in characterData) {
+      updated[k] = nextSecStr;
+    }
+  });
+
+  if (!prevSecName || prevSecName.trim().toLowerCase() === nextSecStr.toLowerCase()) {
+    return syncIdentitySettingLevels(updated, dbData);
+  }
+
+  const allSkillsList = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+  const primaryName = updated[primaryField] || '';
+  const primaryObj = primaryName ? resolveCatalogItem(catalogKey, primaryName, dbData) : null;
+  const prevSecObj = resolveCatalogItem(catalogKey, prevSecName, dbData);
+  const newSecObj = nextSecStr ? resolveCatalogItem(catalogKey, nextSecStr, dbData) : null;
+
+  const keepTraitNames = new Set([
+    ...collectPillarAssetNames(primaryObj, traitExtraFields),
+    ...collectPillarAssetNames(newSecObj, traitExtraFields)
+  ]);
+  const prevSecTraitNames = collectPillarAssetNames(prevSecObj, traitExtraFields);
+  const oldSecOnlyTraitNames = new Set(
+    [...prevSecTraitNames].filter(n => !keepTraitNames.has(n))
+  );
+
+  let nextUpdated = updated;
+  if (oldSecOnlyTraitNames.size > 0) {
+    if (Array.isArray(nextUpdated.features)) {
+      nextUpdated.features = stripNamesFromList(nextUpdated.features, pillarTag, oldSecOnlyTraitNames);
+    }
+    if (Array.isArray(nextUpdated.traits)) {
+      nextUpdated.traits = stripNamesFromList(nextUpdated.traits, pillarTag, oldSecOnlyTraitNames);
+    }
+    if (Array.isArray(nextUpdated.disadvantages)) {
+      nextUpdated.disadvantages = stripNamesFromList(nextUpdated.disadvantages, pillarTag, oldSecOnlyTraitNames);
+    }
+    if (Array.isArray(nextUpdated.hindrances)) {
+      nextUpdated.hindrances = stripNamesFromList(nextUpdated.hindrances, pillarTag, oldSecOnlyTraitNames);
+    }
+    if (nextUpdated[allocKey]) {
+      const alloc = nextUpdated[allocKey];
+      nextUpdated[allocKey] = {
+        ...alloc,
+        traits: Array.isArray(alloc.traits)
+          ? alloc.traits.filter(t => !isItemMatchingNameSetForPillar(t, pillarTag, oldSecOnlyTraitNames))
+          : [],
+        features: Array.isArray(alloc.features)
+          ? alloc.features.filter(f => !isItemMatchingNameSetForPillar(f, pillarTag, oldSecOnlyTraitNames))
+          : []
+      };
+    }
+    legacyTraitKeys.forEach(lk => {
+      if (Array.isArray(nextUpdated[lk])) {
+        nextUpdated[lk] = nextUpdated[lk].filter(item => !isItemMatchingNameSetForPillar(item, pillarTag, oldSecOnlyTraitNames));
+      }
+    });
+  }
+
+  // Clean up allocated skills belonging exclusively to the previous secondary pillar
+  if (nextUpdated[allocKey]?.skills && typeof nextUpdated[allocKey].skills === 'object') {
+    const keepSkillIds = new Set([
+      ...collectPillarSkillIds(primaryObj, allSkillsList),
+      ...collectPillarSkillIds(newSecObj, allSkillsList)
+    ]);
+    const prevSecSkillIds = collectPillarSkillIds(prevSecObj, allSkillsList);
+    const oldSecOnlySkillIds = new Set(
+      [...prevSecSkillIds].filter(id => !keepSkillIds.has(id))
+    );
+
+    if (oldSecOnlySkillIds.size > 0) {
+      const nextPoolSkills = { ...nextUpdated[allocKey].skills };
+      Object.entries(nextUpdated[allocKey].skills).forEach(([skName, rank]) => {
+        if (doesKeyMatchSkillSet(skName, oldSecOnlySkillIds, allSkillsList)) {
+          nextUpdated = removeOrDecrementSkill(nextUpdated, skName, rank, allSkillsList);
+          delete nextPoolSkills[skName];
+        }
+      });
+      nextUpdated[allocKey] = {
+        ...(nextUpdated[allocKey] || {}),
+        skills: nextPoolSkills
+      };
+    }
+  }
+
+  return syncIdentitySettingLevels(nextUpdated, dbData);
+};
+
 /**
  * Applies an Occupation transition to character data.
  * Cleans up old occupation traits, resets occupation allocations, and updates career data.
@@ -990,6 +1353,7 @@ export const applyOccupationTransition = (characterData, newOccupationInput, dbD
 
   let updated = { ...characterData, 'char-occu': newOccuName };
   const allSkillsList = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+  const prevSecOccuName = characterData['char-secondary-occu'] || characterData['char-background-occu'] || characterData['char-occu-secondary'] || '';
 
   // If primary occupation is removed, automatically remove any secondary occupation choices
   if (!newOccupationInput) {
@@ -1002,7 +1366,12 @@ export const applyOccupationTransition = (characterData, newOccupationInput, dbD
     if ('char-occu-secondary' in updated) updated['char-occu-secondary'] = '';
   }
 
-  // 1. Revert previous occupation allocated skills
+  // 1. Revert previous occupation allocated attributes & skills
+  if (characterData.occuAllocations?.attributes) {
+    Object.entries(characterData.occuAllocations.attributes).forEach(([attrKey, pts]) => {
+      updated = removeOrDecrementAttribute(updated, attrKey, pts);
+    });
+  }
   if (characterData.occuAllocations?.skills) {
     Object.entries(characterData.occuAllocations.skills).forEach(([skName, rank]) => {
       updated = removeOrDecrementSkill(updated, skName, rank, allSkillsList);
@@ -1011,81 +1380,39 @@ export const applyOccupationTransition = (characterData, newOccupationInput, dbD
 
   // 2. Old Occupation Trait names
   const oldOccuTraitNames = new Set();
-  if (characterData.occuAllocations?.traits && Array.isArray(characterData.occuAllocations.traits)) {
-    characterData.occuAllocations.traits.forEach(t => {
-      oldOccuTraitNames.add(normalizeTraitString(t).toLowerCase());
-      oldOccuTraitNames.add(String(t).toLowerCase());
-    });
-  }
-  if (characterData.occuAllocations?.features && Array.isArray(characterData.occuAllocations.features)) {
-    characterData.occuAllocations.features.forEach(f => {
-      oldOccuTraitNames.add(normalizeTraitString(f).toLowerCase());
-      oldOccuTraitNames.add(String(f).toLowerCase());
-    });
-  }
+  addNamesToSet(oldOccuTraitNames, characterData.occuAllocations?.traits);
+  addNamesToSet(oldOccuTraitNames, characterData.occuAllocations?.features);
+  addNamesToSet(oldOccuTraitNames, characterData['char-occu-traits']);
+  addNamesToSet(oldOccuTraitNames, characterData.occu_traits);
+
   if (prevOccuObj) {
-    const rawTraits = prevOccuObj.traits || prevOccuObj.trait || [];
-    rawTraits.forEach(t => {
-      const name = typeof t === 'object' ? (t.name || t.title || t.id) : String(t);
-      if (name) {
-        oldOccuTraitNames.add(normalizeTraitString(name).toLowerCase());
-        oldOccuTraitNames.add(name.toLowerCase());
-      }
-    });
+    collectPillarAssetNames(prevOccuObj, ['occu_traits', 'occupation_traits']).forEach(n => oldOccuTraitNames.add(n));
   }
-  if (!newOccupationInput) {
-    const prevSecOccuName = characterData['char-secondary-occu'] || characterData['char-background-occu'] || characterData['char-occu-secondary'] || '';
-    if (prevSecOccuName) {
-      const prevSecOccuObj = resolveCatalogItem('occupations', prevSecOccuName, dbData);
-      if (prevSecOccuObj) {
-        const rawSecTraits = prevSecOccuObj.traits || prevSecOccuObj.trait || [];
-        rawSecTraits.forEach(t => {
-          const name = typeof t === 'object' ? (t.name || t.title || t.id) : String(t);
-          if (name) {
-            oldOccuTraitNames.add(normalizeTraitString(name).toLowerCase());
-            oldOccuTraitNames.add(name.toLowerCase());
-          }
-        });
-      }
+  if ((!newOccupationInput || (newOccuName && prevSecOccuName && prevSecOccuName.trim().toLowerCase() === newOccuName.trim().toLowerCase())) && prevSecOccuName) {
+    const prevSecOccuObj = resolveCatalogItem('occupations', prevSecOccuName, dbData);
+    if (prevSecOccuObj) {
+      collectPillarAssetNames(prevSecOccuObj, ['occu_traits', 'occupation_traits']).forEach(n => oldOccuTraitNames.add(n));
     }
   }
 
-  // 3. Clean features and traits arrays
-  const currentFeatures = Array.isArray(updated.features) ? updated.features : [];
-  updated.features = currentFeatures.filter(f => {
-    if (!f) return false;
-    const fCat = typeof f === 'object' ? (f.category || f.source || '') : '';
-    const fSource = typeof f === 'object' ? (f.source || '') : '';
-    const fName = typeof f === 'object' ? (f.name || f.title || f.id || '') : String(f);
-    const normName = normalizeTraitString(fName).toLowerCase();
-    const rawName = fName.toLowerCase();
+  const occuFilterOpts = {
+    matchColumnSources: ['occupation'],
+    matchCategoryPrefixes: ['occupation', 'occupational']
+  };
 
-    if (fSource === 'occupation' || fCat === 'Occupation Trait' || fCat === 'Occupational Trait' || fCat === 'Occupation Feature' || fCat === 'Occupation') {
-      return false;
-    }
-    if (oldOccuTraitNames.has(normName) || oldOccuTraitNames.has(rawName)) {
-      return false;
-    }
-    return true;
-  });
-
-  const currentTraits = Array.isArray(updated.traits) ? updated.traits : [];
-  updated.traits = currentTraits.filter(t => {
-    if (!t) return false;
-    const tCat = typeof t === 'object' ? (t.category || t.source || '') : '';
-    const tSource = typeof t === 'object' ? (t.source || '') : '';
-    const tName = typeof t === 'object' ? (t.name || t.title || t.id || '') : String(t);
-    const normName = normalizeTraitString(tName).toLowerCase();
-    const rawName = tName.toLowerCase();
-
-    if (tSource === 'occupation' || tCat === 'Occupation Trait' || tCat === 'Occupational Trait' || tCat === 'Occupation Feature' || tCat === 'Occupation') {
-      return false;
-    }
-    if (oldOccuTraitNames.has(normName) || oldOccuTraitNames.has(rawName)) {
-      return false;
-    }
-    return true;
-  });
+  // 3. Clean features, traits, disadvantages, and hindrances arrays
+  updated.features = (Array.isArray(updated.features) ? updated.features : []).filter(
+    f => f && !isItemOwnedByPillar(f, 'occupation', oldOccuTraitNames, occuFilterOpts)
+  );
+  updated.traits = (Array.isArray(updated.traits) ? updated.traits : []).filter(
+    t => t && !isItemOwnedByPillar(t, 'occupation', oldOccuTraitNames, occuFilterOpts)
+  );
+  updated.disadvantages = (Array.isArray(updated.disadvantages) ? updated.disadvantages : []).filter(
+    d => d && !isItemOwnedByPillar(d, 'occupation', oldOccuTraitNames, occuFilterOpts)
+  );
+  updated.hindrances = (Array.isArray(updated.hindrances) ? updated.hindrances : []).filter(
+    h => h && !isItemOwnedByPillar(h, 'occupation', oldOccuTraitNames, occuFilterOpts)
+  );
 
   updated['char-occu-traits'] = [];
   updated.occu_traits = [];
@@ -1112,6 +1439,7 @@ export const applyOriginTransition = (characterData, newOriginInput, dbData = {}
 
   let updated = { ...characterData, 'char-origin': newOriginName };
   const allSkillsList = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+  const prevSecOriginName = characterData['char-secondary-origin'] || characterData['char-origin-secondary'] || '';
 
   // If primary origin is removed, automatically remove any secondary origin choices
   if (!newOriginInput) {
@@ -1122,7 +1450,12 @@ export const applyOriginTransition = (characterData, newOriginInput, dbData = {}
     if ('char-origin-secondary' in updated) updated['char-origin-secondary'] = '';
   }
 
-  // 1. Revert previous origin allocated skills
+  // 1. Revert previous origin allocated attributes & skills
+  if (characterData.originAllocations?.attributes) {
+    Object.entries(characterData.originAllocations.attributes).forEach(([attrKey, pts]) => {
+      updated = removeOrDecrementAttribute(updated, attrKey, pts);
+    });
+  }
   if (characterData.originAllocations?.skills) {
     Object.entries(characterData.originAllocations.skills).forEach(([skName, rank]) => {
       updated = removeOrDecrementSkill(updated, skName, rank, allSkillsList);
@@ -1131,89 +1464,39 @@ export const applyOriginTransition = (characterData, newOriginInput, dbData = {}
 
   // 2. Old Origin Trait names
   const oldOriginTraitNames = new Set();
-  if (characterData.originAllocations?.traits && Array.isArray(characterData.originAllocations.traits)) {
-    characterData.originAllocations.traits.forEach(t => {
-      oldOriginTraitNames.add(normalizeTraitString(t).toLowerCase());
-      oldOriginTraitNames.add(String(t).toLowerCase());
-    });
-  }
-  if (characterData.originAllocations?.features && Array.isArray(characterData.originAllocations.features)) {
-    characterData.originAllocations.features.forEach(f => {
-      oldOriginTraitNames.add(normalizeTraitString(f).toLowerCase());
-      oldOriginTraitNames.add(String(f).toLowerCase());
-    });
-  }
+  addNamesToSet(oldOriginTraitNames, characterData.originAllocations?.traits);
+  addNamesToSet(oldOriginTraitNames, characterData.originAllocations?.features);
+  addNamesToSet(oldOriginTraitNames, characterData['char-origin-traits']);
+  addNamesToSet(oldOriginTraitNames, characterData.origin_traits);
+
   if (prevOriginObj) {
-    const rawTraits = prevOriginObj.traits || prevOriginObj.trait || [];
-    rawTraits.forEach(t => {
-      const name = typeof t === 'object' ? (t.name || t.title || t.id) : String(t);
-      if (name) {
-        oldOriginTraitNames.add(normalizeTraitString(name).toLowerCase());
-        oldOriginTraitNames.add(name.toLowerCase());
-      }
-    });
+    collectPillarAssetNames(prevOriginObj, ['origin_traits']).forEach(n => oldOriginTraitNames.add(n));
   }
-  if (!newOriginInput) {
-    const prevSecOriginName = characterData['char-secondary-origin'] || characterData['char-origin-secondary'] || '';
-    if (prevSecOriginName) {
-      const prevSecOriginObj = resolveCatalogItem('origins', prevSecOriginName, dbData);
-      if (prevSecOriginObj) {
-        const rawSecTraits = prevSecOriginObj.traits || prevSecOriginObj.trait || [];
-        rawSecTraits.forEach(t => {
-          const name = typeof t === 'object' ? (t.name || t.title || t.id) : String(t);
-          if (name) {
-            oldOriginTraitNames.add(normalizeTraitString(name).toLowerCase());
-            oldOriginTraitNames.add(name.toLowerCase());
-          }
-        });
-        const rawSecFeats = prevSecOriginObj.features || prevSecOriginObj.bonus_features || [];
-        rawSecFeats.forEach(f => {
-          const name = typeof f === 'object' ? (f.name || f.title || f.id) : String(f);
-          if (name) {
-            oldOriginTraitNames.add(normalizeTraitString(name).toLowerCase());
-            oldOriginTraitNames.add(name.toLowerCase());
-          }
-        });
-      }
+  if ((!newOriginInput || (newOriginName && prevSecOriginName && prevSecOriginName.trim().toLowerCase() === newOriginName.trim().toLowerCase())) && prevSecOriginName) {
+    const prevSecOriginObj = resolveCatalogItem('origins', prevSecOriginName, dbData);
+    if (prevSecOriginObj) {
+      collectPillarAssetNames(prevSecOriginObj, ['origin_traits']).forEach(n => oldOriginTraitNames.add(n));
     }
   }
 
-  // 3. Clean features and traits arrays
-  const currentFeatures = Array.isArray(updated.features) ? updated.features : [];
-  updated.features = currentFeatures.filter(f => {
-    if (!f) return false;
-    const fCat = typeof f === 'object' ? (f.category || f.source || '') : '';
-    const fSource = typeof f === 'object' ? (f.source || '') : '';
-    const fName = typeof f === 'object' ? (f.name || f.title || f.id || '') : String(f);
-    const normName = normalizeTraitString(fName).toLowerCase();
-    const rawName = fName.toLowerCase();
+  const originFilterOpts = {
+    matchColumnSources: ['origin'],
+    matchCategoryPrefixes: ['origin']
+  };
 
-    if (fSource === 'origin' || fCat === 'Origin Trait' || fCat === 'Origin Feature' || fCat === 'Origin') {
-      return false;
-    }
-    if (oldOriginTraitNames.has(normName) || oldOriginTraitNames.has(rawName)) {
-      return false;
-    }
-    return true;
-  });
-
-  const currentTraits = Array.isArray(updated.traits) ? updated.traits : [];
-  updated.traits = currentTraits.filter(t => {
-    if (!t) return false;
-    const tCat = typeof t === 'object' ? (t.category || t.source || '') : '';
-    const tSource = typeof t === 'object' ? (t.source || '') : '';
-    const tName = typeof t === 'object' ? (t.name || t.title || t.id || '') : String(t);
-    const normName = normalizeTraitString(tName).toLowerCase();
-    const rawName = tName.toLowerCase();
-
-    if (tSource === 'origin' || tCat === 'Origin Trait' || tCat === 'Origin Feature' || tCat === 'Origin') {
-      return false;
-    }
-    if (oldOriginTraitNames.has(normName) || oldOriginTraitNames.has(rawName)) {
-      return false;
-    }
-    return true;
-  });
+  // 3. Clean features, traits, disadvantages, and hindrances arrays
+  updated.features = (Array.isArray(updated.features) ? updated.features : []).filter(
+    f => f && !isItemOwnedByPillar(f, 'origin', oldOriginTraitNames, originFilterOpts)
+  );
+  updated.traits = (Array.isArray(updated.traits) ? updated.traits : []).filter(
+    t => t && !isItemOwnedByPillar(t, 'origin', oldOriginTraitNames, originFilterOpts)
+  );
+  updated.disadvantages = (Array.isArray(updated.disadvantages) ? updated.disadvantages : []).filter(
+    d => d && !isItemOwnedByPillar(d, 'origin', oldOriginTraitNames, originFilterOpts)
+  );
+  updated.hindrances = (Array.isArray(updated.hindrances) ? updated.hindrances : []).filter(
+    h => h && !isItemOwnedByPillar(h, 'origin', oldOriginTraitNames, originFilterOpts)
+  );
 
   updated['char-origin-traits'] = [];
   updated.origin_traits = [];
@@ -1242,126 +1525,60 @@ export const applyFactionTransition = (characterData, newFactionInput, dbData = 
   let updated = { ...characterData, 'char-faction': newFactionName };
   const allSkillsList = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
 
-  // 1. Revert previous faction allocated skills
+  // 1. Revert previous faction allocated attributes & skills
+  if (characterData.factionAllocations?.attributes) {
+    Object.entries(characterData.factionAllocations.attributes).forEach(([attrKey, pts]) => {
+      updated = removeOrDecrementAttribute(updated, attrKey, pts);
+    });
+  }
   if (characterData.factionAllocations?.skills) {
     Object.entries(characterData.factionAllocations.skills).forEach(([skName, rank]) => {
       updated = removeOrDecrementSkill(updated, skName, rank, allSkillsList);
     });
   }
 
-  // 2. Old Faction Benefit & Hindrance names
+  // 2. Old Faction Benefit, Trait & Hindrance names
   const oldFactionBenefits = new Set();
   const oldFactionHindrances = new Set();
 
-  if (characterData.factionAllocations?.traits && Array.isArray(characterData.factionAllocations.traits)) {
-    characterData.factionAllocations.traits.forEach(t => {
-      oldFactionBenefits.add(normalizeTraitString(t).toLowerCase());
-      oldFactionBenefits.add(String(t).toLowerCase());
-    });
-  }
-  if (characterData.factionAllocations?.features && Array.isArray(characterData.factionAllocations.features)) {
-    characterData.factionAllocations.features.forEach(f => {
-      oldFactionBenefits.add(normalizeTraitString(f).toLowerCase());
-      oldFactionBenefits.add(String(f).toLowerCase());
-    });
-  }
+  addNamesToSet(oldFactionBenefits, characterData.factionAllocations?.traits);
+  addNamesToSet(oldFactionBenefits, characterData.factionAllocations?.features);
+  addNamesToSet(oldFactionBenefits, characterData['char-faction-traits']);
+  addNamesToSet(oldFactionBenefits, characterData.faction_traits);
 
   if (prevFactionObj) {
-    const rawBonus = prevFactionObj.bonus_features || prevFactionObj.bonusFeatures || prevFactionObj.benefits;
-    if (Array.isArray(rawBonus)) {
-      rawBonus.forEach(b => {
-        const n = typeof b === 'object' ? (b.name || b.id) : String(b);
-        oldFactionBenefits.add(n.toLowerCase());
-        oldFactionBenefits.add(normalizeTraitString(n).toLowerCase());
-      });
-    }
-    if (prevFactionObj.social_strengths) {
-      oldFactionBenefits.add(String(prevFactionObj.social_strengths).toLowerCase());
-    }
+    addNamesToSet(oldFactionBenefits, prevFactionObj.bonus_features || prevFactionObj.bonusFeatures || prevFactionObj.benefits);
+    addNamesToSet(oldFactionBenefits, prevFactionObj.faction_traits);
+    addNamesToSet(oldFactionBenefits, prevFactionObj.traits || prevFactionObj.trait);
+    addNamesToSet(oldFactionBenefits, prevFactionObj.features);
+    addNamesToSet(oldFactionBenefits, prevFactionObj.social_strengths);
 
-    const rawHind = prevFactionObj.hindrances || prevFactionObj.disadvantages || prevFactionObj.social_weaknesses;
-    if (Array.isArray(rawHind)) {
-      rawHind.forEach(h => {
-        const n = typeof h === 'object' ? (h.name || h.id) : String(h);
-        oldFactionHindrances.add(n.toLowerCase());
-        oldFactionHindrances.add(normalizeTraitString(n).toLowerCase());
-      });
-    }
+    addNamesToSet(oldFactionHindrances, prevFactionObj.hindrances || prevFactionObj.disadvantages || prevFactionObj.social_weaknesses);
   }
 
+  const factionFilterOpts = {
+    matchColumnSources: ['faction'],
+    matchCategoryPrefixes: ['faction']
+  };
+
   // 3. Clean features and traits
-  const currentFeatures = Array.isArray(updated.features) ? updated.features : [];
-  updated.features = currentFeatures.filter(f => {
-    if (!f) return false;
-    const fCat = typeof f === 'object' ? (f.category || f.source || '') : '';
-    const fSource = typeof f === 'object' ? (f.source || '') : '';
-    const fName = typeof f === 'object' ? (f.name || f.title || f.id || '') : String(f);
-    const normName = normalizeTraitString(fName).toLowerCase();
-    const rawName = fName.toLowerCase();
-
-    if (fSource === 'faction' || fCat === 'Faction Feature' || fCat === 'Faction Benefit' || fCat === 'Faction Trait' || fCat === 'Faction') {
-      return false;
-    }
-    if (oldFactionBenefits.has(normName) || oldFactionBenefits.has(rawName)) {
-      return false;
-    }
-    return true;
-  });
-
-  const currentTraits = Array.isArray(updated.traits) ? updated.traits : [];
-  updated.traits = currentTraits.filter(t => {
-    if (!t) return false;
-    const tCat = typeof t === 'object' ? (t.category || t.source || '') : '';
-    const tSource = typeof t === 'object' ? (t.source || '') : '';
-    const tName = typeof t === 'object' ? (t.name || t.title || t.id || '') : String(t);
-    const normName = normalizeTraitString(tName).toLowerCase();
-    const rawName = tName.toLowerCase();
-
-    if (tSource === 'faction' || tCat === 'Faction Feature' || tCat === 'Faction Benefit' || tCat === 'Faction Trait' || tCat === 'Faction') {
-      return false;
-    }
-    if (oldFactionBenefits.has(normName) || oldFactionBenefits.has(rawName)) {
-      return false;
-    }
-    return true;
-  });
+  updated.features = (Array.isArray(updated.features) ? updated.features : []).filter(
+    f => f && !isItemOwnedByPillar(f, 'faction', oldFactionBenefits, factionFilterOpts)
+  );
+  updated.traits = (Array.isArray(updated.traits) ? updated.traits : []).filter(
+    t => t && !isItemOwnedByPillar(t, 'faction', oldFactionBenefits, factionFilterOpts)
+  );
 
   // 4. Clean disadvantages and hindrances
-  const currentDisadvantages = Array.isArray(updated.disadvantages) ? updated.disadvantages : [];
-  updated.disadvantages = currentDisadvantages.filter(d => {
-    if (!d) return false;
-    const dCat = typeof d === 'object' ? (d.category || d.source || '') : '';
-    const dSource = typeof d === 'object' ? (d.source || '') : '';
-    const dName = typeof d === 'object' ? (d.name || d.title || d.id || '') : String(d);
-    const normName = normalizeTraitString(dName).toLowerCase();
-    const rawName = dName.toLowerCase();
+  updated.disadvantages = (Array.isArray(updated.disadvantages) ? updated.disadvantages : []).filter(
+    d => d && !isItemOwnedByPillar(d, 'faction', oldFactionHindrances, factionFilterOpts)
+  );
+  updated.hindrances = (Array.isArray(updated.hindrances) ? updated.hindrances : []).filter(
+    h => h && !isItemOwnedByPillar(h, 'faction', oldFactionHindrances, factionFilterOpts)
+  );
 
-    if (dSource === 'faction' || dCat === 'Faction Hindrance' || dCat === 'Faction Disadvantage' || dCat === 'Faction') {
-      return false;
-    }
-    if (oldFactionHindrances.has(normName) || oldFactionHindrances.has(rawName)) {
-      return false;
-    }
-    return true;
-  });
-
-  const currentHindrances = Array.isArray(updated.hindrances) ? updated.hindrances : [];
-  updated.hindrances = currentHindrances.filter(h => {
-    if (!h) return false;
-    const hCat = typeof h === 'object' ? (h.category || h.source || '') : '';
-    const hSource = typeof h === 'object' ? (h.source || '') : '';
-    const hName = typeof h === 'object' ? (h.name || h.title || h.id || '') : String(h);
-    const normName = normalizeTraitString(hName).toLowerCase();
-    const rawName = hName.toLowerCase();
-
-    if (hSource === 'faction' || hCat === 'Faction Hindrance' || hCat === 'Faction Disadvantage' || hCat === 'Faction') {
-      return false;
-    }
-    if (oldFactionHindrances.has(normName) || oldFactionHindrances.has(rawName)) {
-      return false;
-    }
-    return true;
-  });
+  if ('char-faction-traits' in updated) updated['char-faction-traits'] = [];
+  if ('faction_traits' in updated) updated.faction_traits = [];
 
   // 5. Attach new Faction Benefits and Hindrances (if any)
   const newFeaturesToAdd = [];
@@ -1378,6 +1595,7 @@ export const applyFactionTransition = (characterData, newFactionInput, dbData = 
             name: normalizeTraitString(bName),
             category: 'Faction Feature',
             source: 'faction',
+            columnSource: 'Faction',
             sourceName: newFactionName,
             cp: 0,
             description: typeof b === 'object' ? (b.description || `Granted by ${newFactionName}.`) : `Granted by ${newFactionName}.`
@@ -1398,6 +1616,7 @@ export const applyFactionTransition = (characterData, newFactionInput, dbData = 
             name: normalizeTraitString(hName),
             category: 'Faction Hindrance',
             source: 'faction',
+            columnSource: 'Faction',
             sourceName: newFactionName,
             bp: refundVal,
             cp: refundVal,
@@ -1431,91 +1650,352 @@ export const applyIdentityFieldTransition = (characterData, fieldKey, newValue, 
       return applyArchetypeTransition(characterData, newValue, dbData, options);
     case 'char-occu':
       return applyOccupationTransition(characterData, newValue, dbData);
-    case 'char-secondary-occu': {
-      const prevSecName = characterData['char-secondary-occu'] || characterData['char-background-occu'] || characterData['char-occu-secondary'] || '';
-      let updated = { 
-        ...characterData, 
-        'char-secondary-occu': newValue ? String(newValue) : ''
-      };
-      if (!newValue) {
-        if ('char-background-occu' in characterData) updated['char-background-occu'] = '';
-        if ('char-occu-secondary' in characterData) updated['char-occu-secondary'] = '';
-        if (prevSecName) {
-          const prevSecOccuObj = resolveCatalogItem('occupations', prevSecName, dbData);
-          if (prevSecOccuObj) {
-            const rawSecTraits = prevSecOccuObj.traits || prevSecOccuObj.trait || [];
-            const secTraitNames = new Set();
-            rawSecTraits.forEach(t => {
-              const name = typeof t === 'object' ? (t.name || t.title || t.id) : String(t);
-              if (name) {
-                secTraitNames.add(normalizeTraitString(name).toLowerCase());
-                secTraitNames.add(name.toLowerCase());
-              }
-            });
-            if (secTraitNames.size > 0) {
-              if (Array.isArray(updated.features)) {
-                updated.features = updated.features.filter(f => {
-                  const fName = typeof f === 'object' ? (f.name || f.title || f.id || '') : String(f);
-                  return !secTraitNames.has(normalizeTraitString(fName).toLowerCase()) && !secTraitNames.has(fName.toLowerCase());
-                });
-              }
-              if (Array.isArray(updated.traits)) {
-                updated.traits = updated.traits.filter(t => {
-                  const tName = typeof t === 'object' ? (t.name || t.title || t.id || '') : String(t);
-                  return !secTraitNames.has(normalizeTraitString(tName).toLowerCase()) && !secTraitNames.has(tName.toLowerCase());
-                });
-              }
-            }
-          }
-        }
-      }
-      return syncIdentitySettingLevels(updated, dbData);
-    }
+    case 'char-secondary-occu':
+      return applySecondaryPillarTransition(characterData, {
+        catalogKey: 'occupations',
+        primaryField: 'char-occu',
+        secondaryField: 'char-secondary-occu',
+        aliasFields: ['char-background-occu', 'char-occu-secondary'],
+        allocKey: 'occuAllocations',
+        legacyTraitKeys: ['char-occu-traits', 'occu_traits'],
+        traitExtraFields: ['occu_traits', 'occupation_traits'],
+        pillarTag: 'occupation',
+        newValue,
+        dbData
+      });
     case 'char-origin':
       return applyOriginTransition(characterData, newValue, dbData);
-    case 'char-secondary-origin': {
-      const prevSecName = characterData['char-secondary-origin'] || characterData['char-origin-secondary'] || '';
-      let updated = { 
-        ...characterData, 
-        'char-secondary-origin': newValue ? String(newValue) : ''
-      };
-      if (!newValue) {
-        if ('char-origin-secondary' in characterData) updated['char-origin-secondary'] = '';
-        if (prevSecName) {
-          const prevSecOriginObj = resolveCatalogItem('origins', prevSecName, dbData);
-          if (prevSecOriginObj) {
-            const rawSecTraits = prevSecOriginObj.traits || prevSecOriginObj.trait || [];
-            const rawSecFeats = prevSecOriginObj.features || prevSecOriginObj.bonus_features || [];
-            const secTraitNames = new Set();
-            [...rawSecTraits, ...rawSecFeats].forEach(item => {
-              const name = typeof item === 'object' ? (item.name || item.title || item.id) : String(item);
-              if (name) {
-                secTraitNames.add(normalizeTraitString(name).toLowerCase());
-                secTraitNames.add(name.toLowerCase());
-              }
-            });
-            if (secTraitNames.size > 0) {
-              if (Array.isArray(updated.features)) {
-                updated.features = updated.features.filter(f => {
-                  const fName = typeof f === 'object' ? (f.name || f.title || f.id || '') : String(f);
-                  return !secTraitNames.has(normalizeTraitString(fName).toLowerCase()) && !secTraitNames.has(fName.toLowerCase());
-                });
-              }
-              if (Array.isArray(updated.traits)) {
-                updated.traits = updated.traits.filter(t => {
-                  const tName = typeof t === 'object' ? (t.name || t.title || t.id || '') : String(t);
-                  return !secTraitNames.has(normalizeTraitString(tName).toLowerCase()) && !secTraitNames.has(tName.toLowerCase());
-                });
-              }
-            }
-          }
-        }
-      }
-      return syncIdentitySettingLevels(updated, dbData);
-    }
+    case 'char-secondary-origin':
+      return applySecondaryPillarTransition(characterData, {
+        catalogKey: 'origins',
+        primaryField: 'char-origin',
+        secondaryField: 'char-secondary-origin',
+        aliasFields: ['char-origin-secondary'],
+        allocKey: 'originAllocations',
+        legacyTraitKeys: ['char-origin-traits', 'origin_traits'],
+        traitExtraFields: ['origin_traits'],
+        pillarTag: 'origin',
+        newValue,
+        dbData
+      });
     case 'char-faction':
       return applyFactionTransition(characterData, newValue, dbData);
     default:
       return syncIdentitySettingLevels({ ...characterData, [fieldKey]: newValue }, dbData);
+  }
+};
+
+// --- Guided Character Creator Draft Helpers ---
+
+const mapAttrKeyToDraftField = (attrKey) => {
+  const mapped = mapToAttrKey(attrKey);
+  if (!mapped) return null;
+  return mapped.replace(/^attr-/, '');
+};
+
+/**
+ * Reverts previously applied Archetype allocations (attributes, essential skills, signature traits,
+ * and auto-filled concept/motive) from a Guided Creator draft while preserving user-added general content.
+ */
+export const revertGuidedArchetypeFromDraft = (prevDraft, dbData = {}) => {
+  const prevArchAlloc = prevDraft?.archetypeAllocations || {};
+  const prevArchName = prevDraft?.['char-archetype'] || '';
+  const prevArchObj = prevArchName ? resolveCatalogItem('archetypes', prevArchName, dbData) : null;
+
+  const next = { ...prevDraft };
+
+  // 1. Revert allocated attributes recorded by archetype chassis
+  if (prevArchAlloc.attributes && typeof prevArchAlloc.attributes === 'object') {
+    Object.entries(prevArchAlloc.attributes).forEach(([attrKey, pts]) => {
+      const draftField = mapAttrKeyToDraftField(attrKey);
+      const deduct = parseInt(pts, 10) || 0;
+      if (draftField && deduct > 0) {
+        next[draftField] = Math.max(0, (parseInt(next[draftField] || 0, 10) || 0) - deduct);
+      }
+    });
+  }
+
+  // 2. Revert archetype-owned skills, traits, and features from generalAllocations
+  const nextGenSkills = { ...(prevDraft?.generalAllocations?.skills || {}) };
+  if (prevArchAlloc.skills && typeof prevArchAlloc.skills === 'object') {
+    Object.entries(prevArchAlloc.skills).forEach(([skName, rank]) => {
+      const deduct = parseInt(rank, 10) || 0;
+      if (!deduct) return;
+      const matchKey = Object.keys(nextGenSkills).find(k => k.toLowerCase() === skName.toLowerCase());
+      if (matchKey) {
+        const updatedRank = (parseInt(nextGenSkills[matchKey], 10) || 0) - deduct;
+        if (updatedRank > 0) nextGenSkills[matchKey] = updatedRank;
+        else delete nextGenSkills[matchKey];
+      }
+    });
+  }
+
+  const archOwnedTraitNames = new Set();
+  addNamesToSet(archOwnedTraitNames, prevArchAlloc.traits);
+  addNamesToSet(archOwnedTraitNames, prevArchAlloc.features);
+
+  const nextGenTraits = (prevDraft?.generalAllocations?.traits || []).filter(t => {
+    if (archOwnedTraitNames.size === 0) return true;
+    const tStr = typeof t === 'object' ? (t.name || t.title || t.id || '') : String(t);
+    return !archOwnedTraitNames.has(tStr.toLowerCase()) && !archOwnedTraitNames.has(normalizeTraitString(tStr).toLowerCase());
+  });
+
+  const nextGenFeatures = (prevDraft?.generalAllocations?.features || []).filter(f => {
+    if (archOwnedTraitNames.size === 0) return true;
+    const fStr = typeof f === 'object' ? (f.name || f.title || f.id || '') : String(f);
+    return !archOwnedTraitNames.has(fStr.toLowerCase()) && !archOwnedTraitNames.has(normalizeTraitString(fStr).toLowerCase());
+  });
+
+  next.generalAllocations = {
+    ...(prevDraft?.generalAllocations || {}),
+    skills: nextGenSkills,
+    traits: nextGenTraits,
+    features: nextGenFeatures
+  };
+
+  // 3. Clear auto-filled concept & motive only if they still match previous archetype defaults
+  if (prevArchObj) {
+    const curConcept = String(next['char-concept'] || '').trim().toLowerCase();
+    const defaultConcepts = [prevArchObj.core_concept, prevArchObj.name, prevArchObj.title]
+      .filter(Boolean)
+      .map(s => String(s).trim().toLowerCase());
+    if (curConcept && defaultConcepts.includes(curConcept)) {
+      next['char-concept'] = '';
+    }
+
+    const curMotive = String(next['char-motive'] || '').trim().toLowerCase();
+    const defaultMotive = prevArchObj.tactical_role ? String(prevArchObj.tactical_role).trim().toLowerCase() : '';
+    if (curMotive && defaultMotive && curMotive === defaultMotive) {
+      next['char-motive'] = '';
+    }
+  }
+
+  next.archetypeAllocations = { attributes: {}, skills: {}, traits: [], features: [] };
+  return next;
+};
+
+/**
+ * Applies an Archetype 80 CP chassis cleanly onto a Guided Creator draft,
+ * reverting any prior archetype chassis first so skills/traits never accumulate.
+ */
+export const applyGuidedArchetypeChassis = (prevDraft, arch, dbData = {}) => {
+  if (!arch) return prevDraft;
+  const reverted = revertGuidedArchetypeFromDraft(prevDraft, dbData);
+  const primField = mapAttrKeyToDraftField(arch.primary_attribute);
+  const secField = mapAttrKeyToDraftField(arch.secondary_attribute);
+
+  const next = {
+    ...reverted,
+    strength: 0,
+    agility: 0,
+    stamina: 0,
+    intellect: 0,
+    wisdom: 0,
+    charisma: 0,
+    'char-archetype': arch.name
+  };
+
+  const newArchAttrs = {};
+  if (primField) {
+    next[primField] = 3;
+    newArchAttrs[`attr-${primField}`] = 3;
+  }
+  if (secField) {
+    next[secField] = 2;
+    newArchAttrs[`attr-${secField}`] = 2;
+  }
+
+  if (!next['char-concept'] || next['char-concept'] === 'Unnamed Persona') {
+    next['char-concept'] = arch.core_concept || arch.name;
+  }
+  if (!next['char-motive']) {
+    next['char-motive'] = arch.tactical_role || '';
+  }
+
+  // Merge essential skills cleanly onto remaining generalAllocations.skills and track exact delta
+  const currentSkills = { ...(next.generalAllocations?.skills || {}) };
+  const newArchSkills = {};
+  (arch.essential_skills || []).forEach((skName, idx) => {
+    const clean = String(skName).replace(/\s*\(.*\)/, '').trim();
+    if (!clean) return;
+    const targetRank = idx < 4 ? 6 : 3;
+    const prevRank = parseInt(currentSkills[clean] || 0, 10) || 0;
+    const nextRank = Math.min(11, Math.max(targetRank, prevRank + targetRank));
+    const addedRank = Math.max(0, nextRank - prevRank);
+    currentSkills[clean] = nextRank;
+    if (addedRank > 0) {
+      newArchSkills[clean] = addedRank;
+    }
+  });
+
+  // Add signature traits not already present in generalAllocations.traits and track them
+  const currentTraits = [...(next.generalAllocations?.traits || [])];
+  const sigTraits = arch.signature_traits || arch.traits || arch.signature_features || [];
+  const newArchTraits = [];
+  sigTraits.forEach(tName => {
+    const tStr = typeof tName === 'object' ? (tName.name || tName.title || tName.id || '') : String(tName);
+    if (!tStr) return;
+    const alreadyPresent = currentTraits.some(ct => String(ct).trim().toLowerCase() === tStr.trim().toLowerCase());
+    if (!alreadyPresent) {
+      currentTraits.push(tStr);
+    }
+    if (!newArchTraits.some(at => String(at).trim().toLowerCase() === tStr.trim().toLowerCase())) {
+      newArchTraits.push(tStr);
+    }
+  });
+
+  next.generalAllocations = {
+    ...(next.generalAllocations || {}),
+    skills: currentSkills,
+    traits: currentTraits
+  };
+  next.archetypeAllocations = {
+    attributes: newArchAttrs,
+    skills: newArchSkills,
+    traits: newArchTraits,
+    features: []
+  };
+
+  return next;
+};
+
+/**
+ * Updates a Guided Creator draft field and cleans all residual pool allocations / attributes /
+ * skills / traits whenever an identity pillar changes.
+ */
+export const applyGuidedDraftPillarChange = (prevDraft, key, value, dbData = {}) => {
+  const prevVal = prevDraft?.[key];
+  if (prevVal === value) return prevDraft;
+
+  const allSkillsList = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+  const nextValStr = value ? String(value) : '';
+
+  switch (key) {
+    case 'char-species':
+      return {
+        ...prevDraft,
+        'char-species': nextValStr,
+        speciesAllocations: { skills: {}, traits: [], features: [], attributes: {} }
+      };
+
+    case 'char-origin': {
+      const nextSec = (!nextValStr || prevDraft['char-secondary-origin'] === nextValStr)
+        ? ''
+        : (prevDraft['char-secondary-origin'] || '');
+      return {
+        ...prevDraft,
+        'char-origin': nextValStr,
+        'char-secondary-origin': nextSec,
+        originAllocations: { skills: {}, traits: [], features: [] }
+      };
+    }
+
+    case 'char-secondary-origin': {
+      const prevSecName = prevDraft?.['char-secondary-origin'] || '';
+      const next = { ...prevDraft, 'char-secondary-origin': nextValStr };
+      if (prevSecName && prevSecName.trim().toLowerCase() !== nextValStr.trim().toLowerCase()) {
+        const primaryObj = prevDraft['char-origin'] ? resolveCatalogItem('origins', prevDraft['char-origin'], dbData) : null;
+        const prevSecObj = resolveCatalogItem('origins', prevSecName, dbData);
+        const newSecObj = nextValStr ? resolveCatalogItem('origins', nextValStr, dbData) : null;
+
+        const keepTraits = new Set([
+          ...collectPillarAssetNames(primaryObj, ['origin_traits']),
+          ...collectPillarAssetNames(newSecObj, ['origin_traits'])
+        ]);
+        const oldOnlyTraits = new Set(
+          [...collectPillarAssetNames(prevSecObj, ['origin_traits'])].filter(n => !keepTraits.has(n))
+        );
+
+        const keepSkills = new Set([
+          ...collectPillarSkillIds(primaryObj, allSkillsList),
+          ...collectPillarSkillIds(newSecObj, allSkillsList)
+        ]);
+        const oldOnlySkills = new Set(
+          [...collectPillarSkillIds(prevSecObj, allSkillsList)].filter(id => !keepSkills.has(id))
+        );
+
+        const prevAlloc = prevDraft.originAllocations || { skills: {}, traits: [], features: [] };
+        const nextSkills = { ...(prevAlloc.skills || {}) };
+        Object.keys(nextSkills).forEach(sk => {
+          if (doesKeyMatchSkillSet(sk, oldOnlySkills, allSkillsList)) delete nextSkills[sk];
+        });
+
+        next.originAllocations = {
+          skills: nextSkills,
+          traits: (prevAlloc.traits || []).filter(t => !oldOnlyTraits.has(String(t).trim().toLowerCase()) && !oldOnlyTraits.has(normalizeTraitString(t).toLowerCase())),
+          features: (prevAlloc.features || []).filter(f => !oldOnlyTraits.has(String(f).trim().toLowerCase()) && !oldOnlyTraits.has(normalizeTraitString(f).toLowerCase()))
+        };
+      }
+      return next;
+    }
+
+    case 'char-faction':
+      return {
+        ...prevDraft,
+        'char-faction': nextValStr,
+        factionAllocations: { skills: {}, traits: [], features: [] }
+      };
+
+    case 'char-occu': {
+      const nextSec = (!nextValStr || prevDraft['char-secondary-occu'] === nextValStr)
+        ? ''
+        : (prevDraft['char-secondary-occu'] || '');
+      return {
+        ...prevDraft,
+        'char-occu': nextValStr,
+        'char-secondary-occu': nextSec,
+        occuAllocations: { skills: {}, traits: [], features: [] }
+      };
+    }
+
+    case 'char-secondary-occu': {
+      const prevSecName = prevDraft?.['char-secondary-occu'] || '';
+      const next = { ...prevDraft, 'char-secondary-occu': nextValStr };
+      if (prevSecName && prevSecName.trim().toLowerCase() !== nextValStr.trim().toLowerCase()) {
+        const primaryObj = prevDraft['char-occu'] ? resolveCatalogItem('occupations', prevDraft['char-occu'], dbData) : null;
+        const prevSecObj = resolveCatalogItem('occupations', prevSecName, dbData);
+        const newSecObj = nextValStr ? resolveCatalogItem('occupations', nextValStr, dbData) : null;
+
+        const keepTraits = new Set([
+          ...collectPillarAssetNames(primaryObj, ['occu_traits', 'occupation_traits']),
+          ...collectPillarAssetNames(newSecObj, ['occu_traits', 'occupation_traits'])
+        ]);
+        const oldOnlyTraits = new Set(
+          [...collectPillarAssetNames(prevSecObj, ['occu_traits', 'occupation_traits'])].filter(n => !keepTraits.has(n))
+        );
+
+        const keepSkills = new Set([
+          ...collectPillarSkillIds(primaryObj, allSkillsList),
+          ...collectPillarSkillIds(newSecObj, allSkillsList)
+        ]);
+        const oldOnlySkills = new Set(
+          [...collectPillarSkillIds(prevSecObj, allSkillsList)].filter(id => !keepSkills.has(id))
+        );
+
+        const prevAlloc = prevDraft.occuAllocations || { skills: {}, traits: [], features: [] };
+        const nextSkills = { ...(prevAlloc.skills || {}) };
+        Object.keys(nextSkills).forEach(sk => {
+          if (doesKeyMatchSkillSet(sk, oldOnlySkills, allSkillsList)) delete nextSkills[sk];
+        });
+
+        next.occuAllocations = {
+          skills: nextSkills,
+          traits: (prevAlloc.traits || []).filter(t => !oldOnlyTraits.has(String(t).trim().toLowerCase()) && !oldOnlyTraits.has(normalizeTraitString(t).toLowerCase())),
+          features: (prevAlloc.features || []).filter(f => !oldOnlyTraits.has(String(f).trim().toLowerCase()) && !oldOnlyTraits.has(normalizeTraitString(f).toLowerCase()))
+        };
+      }
+      return next;
+    }
+
+    case 'char-archetype': {
+      const reverted = revertGuidedArchetypeFromDraft(prevDraft, dbData);
+      return {
+        ...reverted,
+        'char-archetype': nextValStr
+      };
+    }
+
+    default:
+      return { ...prevDraft, [key]: value };
   }
 };

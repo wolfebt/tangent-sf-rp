@@ -1,20 +1,21 @@
 ---
 id: "doc-operator-2-00-augmentations-advancedandfbc"
-name: "2.00 Augmentations: Sensory, Neural, TL4–TL5 & FBC"
+name: "Augmentations & Cybernetics (Part II: Sensory, Neural, TL 4–5 & FBC)"
 fileName: "2.00.Augmentations.AdvancedAndFBC.md"
 relPath: "operator/economatrix/2.00.Augmentations.AdvancedAndFBC.md"
 driveDocId: "1kxyU_WkbUjv6UDZNVXTBNN9U1J2KwqYE-7FEpieaFnk"
-isMasterDoc: false
-masterDocId: "doc-operator-2-00-economatrix"
-category: "operator_rule"
-parent: "doc-operator-2-00-augmentations"
-order: 230
-perspective: "operator"
-entry_type: "Economatrix Catalog"
+isMasterDoc: true
+masterDocId: "doc-operator-2-00-augmentations-advancedandfbc"
+category: "gear_catalog"
+parent: "GEAR CATALOG (PREMADE ASSETS)"
+subsection: "Augmentations"
+order: 2
+perspective: "gear"
+entry_type: "Augmentation Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["operator","core-rules","modular-rule","economatrix","2.00.augmentations.advancedandfbc","mechanics"]
+tags: ["gear","core-rules","source-of-truth","augmentations","2.00.augmentations.advancedandfbc","mechanics"]
 updatedAt: "2026-12-01T21:51:54.519Z"
 costs:
   bp: 0

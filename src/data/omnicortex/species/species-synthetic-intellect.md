@@ -39,6 +39,16 @@ bonus_skill_choices:
   - Piloting
   - Technology
   - Academics
+  - Engineer
+  - Mechanic
+  - Alertness
+  - Science
+  - Physics
+  - Tactics
+  - Logistics
+  - Investigation
+  - Researcher
+  - Appraisal
 species_skills_raw: +40 Operational & Knowledge Skills (40 CP)
 inherent_features:
   - special-companion
@@ -46,7 +56,17 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - skill-ace-pilot
+  - special-augmented
+  - skill-coding-master
+  - special-companion
+  - skill-computer-specialist
+  - skill-crack-pilot
   - skill-digital-expert
+  - skill-educated
+  - general-eidetic-memory
+  - skill-gifted-pilot
+  - general-multiplexing
 disadvantages: []
 stigma: Severe Synthetic (-4 CP)
 size_notes: Small Core (2 CP); Physical Non-Attributes (No Physical STR/AGI/STA = -75 CP).
@@ -84,16 +104,101 @@ modifiers:
     value: 8
     mode: bonus_pool
     description: +8 Attribute Choice(s)
-  - target: Any
+  - target: Operational & Knowledge
     type: skill
     value: 40
     mode: bonus_pool
-    description: +40 Skill Points
+    description: +40 Operational & Knowledge Skill Points
+  - target: skill-ace-pilot
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-ace-pilot'
+  - target: special-augmented
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-augmented'
+  - target: skill-coding-master
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-coding-master'
+  - target: special-companion
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-companion'
+  - target: skill-computer-specialist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-computer-specialist'
+  - target: skill-crack-pilot
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-crack-pilot'
   - target: skill-digital-expert
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-digital-expert'
+  - target: skill-educated
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-educated'
+  - target: general-eidetic-memory
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-eidetic-memory'
+  - target: skill-gifted-pilot
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-gifted-pilot'
+  - target: general-multiplexing
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-multiplexing'
+  - target: trait-advanced-sense
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-advanced-sense'
+  - target: trait-all-around-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-all-around-vision'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
+  - target: trait-thermal-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-thermal-sight'
 traits:
   - trait-synthetic-base-traits
   - trait-communications
@@ -113,11 +218,27 @@ recommended_occupations:
   - Scholar
   - Specialist
   - Agent
-keywords: 'disembodied-mind, floating-core, drone-commander, digital-psionics, computing-singularity'
+keywords: >-
+  disembodied-mind, floating-core, drone-commander, digital-psionics,
+  computing-singularity
 negative_keywords: 'physical-endurance, melee-brawler, heavy-armor'
 description: >-
-  Self-aware disembodied AI cores trading physical attributes (-75 CP) for +10 mental headroom, +40
-  skills, remote links, and drone companions.
+  Self-aware disembodied AI cores trading physical attributes (-75 CP) for +10
+  mental headroom, +40 skills, remote links, and drone companions.
+recommended_traits:
+  - trait-advanced-sense
+  - trait-all-around-vision
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-weapon-opts
+  - trait-thermal-sight
+recommended_skills:
+  - Computers
+  - Navigation
+  - Piloting
+  - Technology
+  - Academics
 ---
 # **1.03.Synthetics.IntellectConstruct — INTELLECT CONSTRUCT (MAINFRAME / VESSEL AI) (* ***)**
 

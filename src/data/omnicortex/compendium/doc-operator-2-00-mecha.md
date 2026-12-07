@@ -1,20 +1,21 @@
 ---
 id: "doc-operator-2-00-mecha"
-name: "2.00 Mecha"
+name: "Mecha & Vehicles I: Personal Mobility, Civilian & Utility"
 fileName: "2.00.Mecha.md"
 relPath: "operator/economatrix/2.00.Mecha.md"
 driveDocId: "1nAG779rGcOpiszGQaJgPqsGPrO3uiCZ0sH4OXks0Dd0"
-isMasterDoc: false
-masterDocId: "doc-operator-2-00-economatrix"
-category: "operator_rule"
-parent: "doc-operator-2-00-economatrix"
-order: 232
-perspective: "operator"
-entry_type: "Economatrix Catalog"
+isMasterDoc: true
+masterDocId: "doc-operator-2-00-mecha"
+category: "gear_catalog"
+parent: "GEAR CATALOG (PREMADE ASSETS)"
+subsection: "Mecha & Vehicles"
+order: 10
+perspective: "gear"
+entry_type: "Mecha & Vehicles Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["operator","core-rules","modular-rule","economatrix","2.00.mecha","mechanics"]
+tags: ["gear","core-rules","source-of-truth","mecha","2.00.mecha","mechanics"]
 updatedAt: "2026-12-01T21:51:54.521Z"
 costs:
   bp: 0

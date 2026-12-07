@@ -33,9 +33,9 @@ recommended_features:
   - discipline-awakened
   - special-danger-sense
   - general-fast-heal
-  - general-regeneration
-  - general-quick
   - skill-perceptive
+  - general-quick
+  - general-regeneration
   - general-runner
 disadvantages: []
 stigma: 'Animal (-2 CP), Xeno (-2 CP)'
@@ -78,26 +78,46 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-fast-heal'
-  - target: general-regeneration
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-regeneration'
-  - target: general-quick
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-quick'
   - target: skill-perceptive
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-perceptive'
+  - target: general-quick
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quick'
+  - target: general-regeneration
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-regeneration'
   - target: general-runner
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-runner'
+  - target: trait-alternate-form
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alternate-form'
+  - target: trait-alter-form-adv
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alter-form-adv'
+  - target: trait-animal-affinity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-animal-affinity'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
 traits:
   - trait-asi-base-traits
   - trait-climber
@@ -122,8 +142,14 @@ recommended_occupations:
 keywords: 'shifter, camouflage, burrower, adaptable, nimble, wilderness, nature-communion'
 negative_keywords: 'conspicuous, rigid, metallic-cybernetics, heavy-weapons'
 description: >-
-  Calm, observant fey diplomats whose small true form adopts a bespoke Medium humanoid Guise to
-  trade and negotiate across the galaxy.
+  Calm, observant fey diplomats whose small true form adopts a bespoke Medium
+  humanoid Guise to trade and negotiate across the galaxy.
+recommended_traits:
+  - trait-alternate-form
+  - trait-alter-form-adv
+  - trait-animal-affinity
+  - trait-immortal
+recommended_skills: []
 ---
 # **1.03.Asi.Koban — KOBAN (SHIFTER ASI / GUISE DIPLOMATS)**
 

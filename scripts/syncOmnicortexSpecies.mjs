@@ -13,13 +13,24 @@ const targetFile = path.join(rootDir, 'src', 'data', 'speciesData.js');
 
 const validFeatureIds = new Set(DEFAULT_FEATURES.map(f => f.id.toLowerCase()));
 const validFeatureNames = new Set(DEFAULT_FEATURES.map(f => f.name.toLowerCase()));
+const CANONICAL_CATEGORY_WILDCARDS = new Set([
+  'cat_ability_features',
+  'cat_combat_features',
+  'cat_discipline_features',
+  'cat_general_features',
+  'cat_karma_features',
+  'cat_skill_features',
+  'cat_special_features',
+  'cat_all_features'
+]);
 
 const isValidFeature = (f) => {
   if (!f) return false;
   const s = (typeof f === 'object' ? (f.id || f.name || '') : String(f)).trim().toLowerCase();
-  return validFeatureIds.has(s) || 
-         validFeatureNames.has(s) || 
-         validFeatureIds.has(s.replace(/^feature-/, '')) || 
+  return CANONICAL_CATEGORY_WILDCARDS.has(s) ||
+         validFeatureIds.has(s) ||
+         validFeatureNames.has(s) ||
+         validFeatureIds.has(s.replace(/^feature-/, '')) ||
          validFeatureIds.has('ability-' + s.replace(/^feature-/, ''));
 };
 
@@ -188,6 +199,44 @@ export const resolveSpeciesLineageName = (rawInput, lineagesList = SPECIES_LINEA
   return String(rawInput || '');
 };
 
+async function syncMarkdownFromV6() {
+  const { SPECIES_V6_MECHANICS } = await import('./data/canonicalSpeciesV6Mechanics.mjs');
+  const v6ByV5Id = new Map(Object.values(SPECIES_V6_MECHANICS).map(v => [v.v5_id, v]));
+  const files = fs.readdirSync(speciesDir).filter(f => f.endsWith('.md')).sort();
+  let updatedCount = 0;
+
+  for (const file of files) {
+    if (file === 'species-gene-base.md') continue;
+    const fullPath = path.join(speciesDir, file);
+    const raw = fs.readFileSync(fullPath, 'utf8');
+    const parsed = matter(raw);
+    const data = { ...(parsed.data || {}) };
+    const v6 = (data.queue_id && SPECIES_V6_MECHANICS[data.queue_id]) || v6ByV5Id.get(data.id);
+    if (!v6) continue;
+
+    data.traits = [...(v6.traits || [])];
+    data.species_traits = [...(v6.species_traits || v6.traits || [])];
+    data.inherent_features = [...(v6.inherent_features || [])];
+    data.bonus_features = typeof v6.bonus_features === 'number' ? v6.bonus_features : 0;
+    data.bonus_recommended_features = typeof v6.bonus_recommended_features === 'number' ? v6.bonus_recommended_features : 0;
+    data.bonus_feature_choices = [...(v6.bonus_feature_choices || [])];
+    data.recommended_features = [...(v6.recommended_features || [])];
+    data.recommended_traits = [...(v6.recommended_traits || [])];
+    data.bonus_skills = typeof v6.bonus_skills === 'number' ? v6.bonus_skills : 0;
+    data.bonus_skill_choices = [...(v6.bonus_skill_choices || [])];
+    data.recommended_skills = [...(v6.recommended_skills || [])];
+    data.species_skills_raw = v6.species_skills_raw || (data.bonus_skills > 0 ? `+${data.bonus_skills} Any Skill Ranks` : '0 Fixed Ranks');
+    data.modifiers = Array.isArray(v6.modifiers) ? v6.modifiers : [];
+
+    const nextMd = matter.stringify(parsed.content || '', data);
+    if (nextMd !== raw) {
+      fs.writeFileSync(fullPath, nextMd, 'utf8');
+      updatedCount++;
+    }
+  }
+  console.log(`Synced V6 mechanics to ${updatedCount} species markdown files.`);
+}
+
 function syncSpecies() {
   if (!fs.existsSync(speciesDir)) {
     console.error(`Species directory not found at: ${speciesDir}`);
@@ -261,6 +310,7 @@ function syncSpecies() {
       if (!item) return false;
       const str = typeof item === 'object' ? (item.id || item.name || '') : String(item);
       const clean = str.toLowerCase().trim();
+      if (CANONICAL_CATEGORY_WILDCARDS.has(clean) || validFeatureIds.has(clean)) return false;
       return clean.startsWith('trait-') || clean.includes('traits-') || clean.startsWith('trait_') || clean.includes('trait');
     };
 
@@ -281,7 +331,7 @@ function syncSpecies() {
     recommended_features.forEach(f => {
       if (isTrait(f)) {
         if (!cleaned_recommended_traits.includes(f)) cleaned_recommended_traits.push(f);
-      } else if (!cleaned_recommended_features.includes(f)) {
+      } else if (isValidFeature(f) && !cleaned_recommended_features.includes(f)) {
         cleaned_recommended_features.push(f);
       }
     });
@@ -312,6 +362,7 @@ function syncSpecies() {
       specific_skill_bonuses: specific_skill_bonuses,
       bonus_skills: typeof data.bonus_skills === 'number' ? data.bonus_skills : 0,
       bonus_skill_choices: Array.isArray(data.bonus_skill_choices) ? data.bonus_skill_choices : [],
+      species_skills_raw: data.species_skills_raw || (typeof data.bonus_skills === 'number' && data.bonus_skills > 0 ? `+${data.bonus_skills} Any Skill Ranks` : '0 Fixed Ranks'),
       inherent_features: cleaned_inherent_features,
       bonus_features: typeof data.bonus_features === 'number' ? data.bonus_features : 0,
       bonus_recommended_features: typeof data.bonus_recommended_features === 'number' ? data.bonus_recommended_features : 0,
@@ -402,4 +453,11 @@ export const getSpeciesBpCost = (speciesObj) => {
   console.log(`Successfully synced ${speciesList.length} canonical species to: ${targetFile}`);
 }
 
-syncSpecies();
+async function main() {
+  if (process.argv.includes('--sync-from-v6')) {
+    await syncMarkdownFromV6();
+  }
+  syncSpecies();
+}
+
+main();

@@ -4,17 +4,18 @@ name: "Bestiary & Xenofauna"
 fileName: "04.03.BestiaryAndXenofauna.md"
 relPath: "architect/characters/04.03.BestiaryAndXenofauna.md"
 driveDocId: "1JeadAxZBzCHeB81wEb4KemmsWJUICtQSEYG27cFmXjE"
-isMasterDoc: false
-masterDocId: "doc-architect-99-modular-character-matrix"
-category: "architect_matrix"
-parent: "doc-architect-99-modular-character-matrix"
-order: 17
-perspective: "architect"
-entry_type: "Character Matrix Module"
+isMasterDoc: true
+masterDocId: "doc-architect-04-03-bestiaryandxenofauna"
+category: "gazetteer_catalog"
+parent: "GAZETTEER (ATLAS & BESTIARY)"
+subsection: "Bestiary"
+order: 2
+perspective: "gazetteer"
+entry_type: "Bestiary Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["architect","core-rules","modular-rule","characters","04.03.bestiaryandxenofauna","matrix"]
+tags: ["gazetteer","core-rules","source-of-truth","bestiary","04.03.bestiaryandxenofauna","mechanics"]
 updatedAt: "2026-12-01T21:51:54.621Z"
 costs:
   bp: 0

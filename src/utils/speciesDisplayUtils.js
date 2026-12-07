@@ -48,6 +48,12 @@ export const KNOWN_SPECIES_TRAIT_DESCRIPTIONS = {
   },
 
   // Asi
+  'trait-asi-base-traits': {
+    name: 'Asi Base Traits',
+    category: 'Trait',
+    description: 'Innate ancestral fey traits of the Asi lineages: Ageless [2], Obfuscate [2], Sleepless [2], and Asi Planar-Tether Core [2].',
+    rules: 'Ageless biological matrix, innate Obfuscate concealment, sleep immunity, and planar-tether resonance.'
+  },
   'trait-asi-base-traits-ageless-obfuscate-sleepless': {
     name: 'Asi Base',
     category: 'Trait',
@@ -56,11 +62,43 @@ export const KNOWN_SPECIES_TRAIT_DESCRIPTIONS = {
   },
 
   // Auluran
+  'trait-auluran-base-traits': {
+    name: 'Auluran Base Traits',
+    category: 'Trait',
+    description: 'Biotechnological feline predator traits: Biotechnology [2], Low-Light Vision [1], Prehensile Feet & Tail [3], Scent [1], and Natural Weapons [2].',
+    rules: 'Enhanced sensory perception, natural claws/fangs, prehensile limbs/tail, and innate biotechnology synergy.'
+  },
   'trait-auluran-traits-biotechnology-low-light-prehensile-scent': {
     name: 'Auluran Base',
     category: 'Trait',
     description: 'Biotechnological feline predator traits: Biotechnology [2], Low-Light Vision [1], Prehensile Feet/Tail [3], Scent [1], Natural Weapons [2].',
     rules: 'Enhanced sensory perception, natural claws, prehensile limbs, and innate biotechnology synergy.'
+  },
+
+  // Progenitor & Synthetic & Anatomy
+  'trait-progenitor-heritage-base': {
+    name: 'Progenitor Heritage Base',
+    category: 'Trait',
+    description: 'Ancient precursor heritage (26 CP): Awakened x6 (All Disciplines, INT) [12], Telepathy [2], Telekinesis [2], Fast Heal [2], Regeneration [2], Ageless [2], Immortal [4].',
+    rules: 'Omni-discipline awakening, telepathy, telekinesis, fast healing, regeneration, agelessness, and immortality.'
+  },
+  'trait-synthetic-base-traits': {
+    name: 'Synthetic Base Traits',
+    category: 'Trait',
+    description: 'Inorganic synthetic chassis heritage (14 CP): Biological Immunities [9], Base 60 SP — Must Be Repaired [-3], Digitized Mind [2], Robotic Strength [2], Resilient Design DR 5 [2], Low-Light Vision [2].',
+    rules: 'Unified 60 SP pool (repaired via Vocation [Engineer] Rank 6+), Mental Save Advantage, +1 Size lift/carry, and DR 5 Cybernetic/Construct armor.'
+  },
+  'trait-non-typical-anatomy': {
+    name: 'Non-Typical Anatomy',
+    category: 'Trait',
+    description: 'Non-humanoid, spectral, or verdant internal anatomy conferring partial protection from biological critical multipliers while retaining Base 30 Vitality and Base 30 Health.',
+    rules: 'Non-typical internal physiology; preserves biological Vitality and Health pools.'
+  },
+  'trait-atmosphere-variant': {
+    name: 'Atmosphere Variant (CO2)',
+    category: 'Trait',
+    description: 'Specialized photosynthetic respiration adapted to carbon-dioxide-rich atmospheres with zero environmental penalties.',
+    rules: 'Breathes CO2-rich and oxygenated atmospheres without penalty.'
   },
 
   // Kitin
@@ -115,20 +153,20 @@ export const KNOWN_SPECIES_TRAIT_DESCRIPTIONS = {
   'trait-toxic-blood': {
     name: 'Toxic Blood',
     category: 'Trait',
-    description: 'Copper-based hemocyanin blood contains defensive xenotoxins (Ingested DC 11 + 2xSta, Pain Incapacitation 1hr).',
-    rules: 'Ingested toxin: DC 11 + 2xSta Fortitude save or suffer Pain Incapacitation for 1 hour (Severe Nausea on save).'
+    description: 'Copper-based hemocyanin blood contains defensive xenotoxins (Ingested CR 11 + (2 * STA), Pain Incapacitation 1hr).',
+    rules: 'Ingested toxin: CR 11 + (2 * STA) Fortitude save or suffer Pain Incapacitation for 1 hour (Severe Nausea on save).'
   },
   'trait-venomous-saliva': {
     name: 'Venomous Saliva',
     category: 'Trait',
-    description: 'Needle-like teeth deliver injected paralytic neurotoxin on bite (Injected DC 11 + 2xSta, Paralytic 1hr).',
-    rules: 'Injected bite venom: DC 11 + 2xSta Fortitude save or suffer Paralytic condition for 1 hour (Drugged on save).'
+    description: 'Needle-like teeth deliver injected paralytic neurotoxin on bite (Injected CR 11 + (2 * STA), Paralytic 1hr).',
+    rules: 'Injected bite venom: CR 11 + (2 * STA) Fortitude save or suffer Paralytic condition for 1 hour (Drugged on save).'
   },
   'trait-venom-spit': {
     name: 'Venom Spit',
     category: 'Trait',
-    description: 'Contact ranged spit attack that blinds targets with ocular neurotoxin (Contact DC 11 + 2xSta, Blind for 10+ minutes).',
-    rules: 'Contact ranged spit: DC 11 + 2xSta save or suffer Blindness for 10+ minutes.'
+    description: 'Contact ranged spit attack that blinds targets with ocular neurotoxin (Contact CR 11 + (2 * STA), Blind for 10+ minutes).',
+    rules: 'Contact ranged spit: CR 11 + (2 * STA) save or suffer Blindness for 10+ minutes.'
   },
   'trait-poison-immunity': {
     name: 'Poison Immunity',
@@ -176,7 +214,7 @@ export const KNOWN_SPECIES_TRAIT_DESCRIPTIONS = {
     name: 'Weaver',
     category: 'Trait',
     description: 'Spinnerets produce and manipulate high-tensile natural webbing made from specialized Hive-Resin.',
-    rules: 'Ranged web snare out to 40 ft (entangles target; DC 15 + Sta to break); weave 200 ft rappels and safety nets.'
+    rules: 'Ranged web snare out to 40 ft (entangles target; CR 15 + STA to break); weave 200 ft rappels and safety nets.'
   },
   'trait-uncanny-senses-vibration': {
     name: 'Uncanny Senses (Vibration)',
@@ -254,7 +292,7 @@ export const KNOWN_SPECIES_TRAIT_DESCRIPTIONS = {
     name: 'Honey & Paper Manufacture',
     category: 'Trait',
     description: 'Excretes biological adhesives, pulp, and amber ooze for nest building and restraint.',
-    rules: 'Construct reinforced nests/barricades (DR 5, 30 SP); coat 10 ft areas in sticky amber ooze (DC 14 save).'
+    rules: 'Construct reinforced nests/barricades (DR 5, 30 SP); coat 10 ft areas in sticky amber ooze (CR 14 save).'
   },
   'trait-blind-sight-swarm': {
     name: 'Blind Sight (Swarm)',
@@ -350,15 +388,7 @@ export const KNOWN_SPECIES_TRAIT_DESCRIPTIONS = {
     name: 'Psionic Static Susceptibility',
     category: 'Disadvantage',
     description: 'Acute neuro-sensory disruption and pain caused by Riezen frequency static or unaligned psychic turbulence.',
-    rules: 'Disadvantage on Concentration and Metaphysics within Riezen broadcast range; DC 12 check or lose Minor Action.'
-  },
-
-  // Synthetic
-  'trait-synthetic-base-traits': {
-    name: 'Synthetic Chassis',
-    category: 'Trait',
-    description: 'Inorganic chassis properties: Digitized Mind, Robotic Strength, Resilient Design, Immune to biological poison and disease.',
-    rules: 'Immune to biological toxins, disease, and asphyxiation; vulnerable to electromagnetic damage.'
+    rules: 'Disadvantage on Concentration and Metaphysics within Riezen broadcast range; CR 12 check or lose Minor Action.'
   },
 
   // Draconian & Dragonkin

@@ -35,13 +35,19 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - special-acute-sense
+  - skill-animal-affinity
+  - special-danger-sense
   - cat_discipline_features
-  - general-fast-heal
-  - ability-lightning-reflexes
+  - skill-magical-aptitude
+  - skill-perceptive
+  - general-runner
   - skill-stealthy
+  - general-tracker
 disadvantages: []
 stigma: 'Xeno (-2 CP), Seclusionist (-1 CP)'
-movement_notes: '50 ft (17 m) Groundspeed (+10 ft Quadruped + +10 ft Quick; +4 Stability, +1 Initiative).'
+movement_notes: >-
+  50 ft (17 m) Groundspeed (+10 ft Quadruped + +10 ft Quick; +4 Stability, +1
+  Initiative).
 tech_level: '1'
 meta_level: '5'
 homeworld: Secluded Primeval Forest Worlds
@@ -65,26 +71,66 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-acute-sense'
+  - target: skill-animal-affinity
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-animal-affinity'
+  - target: special-danger-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-danger-sense'
   - target: cat_discipline_features
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: cat_discipline_features'
-  - target: general-fast-heal
+  - target: skill-magical-aptitude
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-fast-heal'
-  - target: ability-lightning-reflexes
+    description: 'Recommended Feature: skill-magical-aptitude'
+  - target: skill-perceptive
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-lightning-reflexes'
+    description: 'Recommended Feature: skill-perceptive'
+  - target: general-runner
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-runner'
   - target: skill-stealthy
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-stealthy'
+  - target: general-tracker
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-tracker'
+  - target: trait-advanced-sense
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-advanced-sense'
+  - target: trait-animal-affinity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-animal-affinity'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
+  - target: trait-leaper
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-leaper'
 traits:
   - trait-asi-base-traits
   - trait-awakened-nature
@@ -107,8 +153,14 @@ recommended_occupations:
 keywords: 'centauroid, fleet-footed, astronomy, archery, open-steppes, proud, nomadic'
 negative_keywords: 'indoor-confined, starship-ductwork, urbanite, cramped-cockpits'
 description: >-
-  Graceful cervine-centaurid fey uniting a sylvan humanoid upper torso with a swift four-legged
-  gazelle lower frame and primeval Nature attunement.
+  Graceful cervine-centaurid fey uniting a sylvan humanoid upper torso with a
+  swift four-legged gazelle lower frame and primeval Nature attunement.
+recommended_traits:
+  - trait-advanced-sense
+  - trait-animal-affinity
+  - trait-immortal
+  - trait-leaper
+recommended_skills: []
 ---
 # **1.03.Asi.Tozen — TOZEN (CERVINE CENTAURID ASI / QUADRUPED ASI)**
 

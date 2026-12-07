@@ -52,14 +52,15 @@ bonus_feature_choices: []
 recommended_features:
   - general-climber
   - general-endurance
+  - general-fast-heal
+  - ability-great-fortitude
+  - ability-incredible-fortitude
   - special-low-light-vision
+  - general-quick
   - general-regeneration
   - general-runner
   - special-scent
   - general-swimmer
-  - general-quick
-  - general-fast-heal
-  - ability-great-fortitude
 disadvantages: []
 stigma: 'Typical Xeno (-2 CP), Severe Savage (-4 CP)'
 tech_level: '4'
@@ -95,11 +96,11 @@ modifiers:
     value: -1
     mode: inherent
     description: '-1 Charisma'
-  - target: Any
+  - target: 'Combat (Defense, Archaic & Energy)'
     type: skill
     value: 20
     mode: bonus_pool
-    description: +20 Skill Points
+    description: '+20 Combat (Defense, Archaic & Energy) Skill Points'
   - target: general-climber
     type: feature
     value: 1
@@ -110,11 +111,31 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-endurance'
+  - target: general-fast-heal
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-fast-heal'
+  - target: ability-great-fortitude
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-great-fortitude'
+  - target: ability-incredible-fortitude
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-incredible-fortitude'
   - target: special-low-light-vision
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-low-light-vision'
+  - target: general-quick
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quick'
   - target: general-regeneration
     type: feature
     value: 1
@@ -135,21 +156,56 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-swimmer'
-  - target: general-quick
-    type: feature
+  - target: trait-bodyform-adaptation
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-quick'
-  - target: general-fast-heal
-    type: feature
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-exoskeleton-light
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-fast-heal'
-  - target: ability-great-fortitude
-    type: feature
+    description: 'Recommended Species Trait: trait-exoskeleton-light'
+  - target: trait-exoskeleton-heavy
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-great-fortitude'
+    description: 'Recommended Species Trait: trait-exoskeleton-heavy'
+  - target: trait-fast-heal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-fast-heal'
+  - target: trait-improved-great-fortitude
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-improved-great-fortitude'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-quick
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-quick'
+  - target: trait-regeneration
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-regeneration'
+  - target: trait-runner
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-runner'
+  - target: trait-scent
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-scent'
 traits:
   - trait-brutal
   - trait-exoskeleton-partial
@@ -169,11 +225,31 @@ recommended_occupations:
   - Soldier
   - Builder
   - Specialist
-keywords: 'shock-trooper, reinforced-skeleton, heavy-infantry, high-pain-threshold, boarding-party'
+keywords: >-
+  shock-trooper, reinforced-skeleton, heavy-infantry, high-pain-threshold,
+  boarding-party
 negative_keywords: 'subtle-espionage, delicate-craft, diplomacy, psionics, agile-flight'
 description: >-
-  Seven-foot Impyrium bio-engineered B'Dren/Nian fusion shock troops combining partial calcified
-  armor, adrenal Rage, and 20 combat skill ranks.
+  Seven-foot Impyrium bio-engineered B'Dren/Nian fusion shock troops combining
+  partial calcified armor, adrenal Rage, and 20 combat skill ranks.
+recommended_traits:
+  - trait-bodyform-adaptation
+  - trait-exoskeleton-light
+  - trait-exoskeleton-heavy
+  - trait-fast-heal
+  - trait-improved-great-fortitude
+  - trait-low-light-vision
+  - trait-quick
+  - trait-regeneration
+  - trait-runner
+  - trait-scent
+recommended_skills:
+  - Defense
+  - Melee
+  - Ranged
+  - Unarmed
+  - Energy
+  - Heavy Energy
 ---
 # **1.03.Humans.Digon — DIGON (IMPYRIUM SHOCK CLONES) ((I) (*) (**))**
 

@@ -39,15 +39,16 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - general-acrobatic-steps
   - special-danger-sense
   - special-darksight
+  - skill-gearhead
+  - general-nimble-moves
+  - general-quick
   - special-sneak-attack
   - skill-stealthy
-  - general-quick
-  - special-uncanny-sense
-  - general-acrobatic-steps
   - skill-stout
-  - general-nimble-moves
+  - special-uncanny-sense
 disadvantages: []
 stigma: Typical Xeno (-2 CP)
 movement_notes: 40 ft (13 m) Groundspeed via Digitigrade Legs (+4 Stability).
@@ -74,6 +75,11 @@ modifiers:
     value: 5
     mode: bonus_pool
     description: +5 Skill Points
+  - target: general-acrobatic-steps
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-acrobatic-steps'
   - target: special-danger-sense
     type: feature
     value: 1
@@ -84,6 +90,21 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-darksight'
+  - target: skill-gearhead
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-gearhead'
+  - target: general-nimble-moves
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-nimble-moves'
+  - target: general-quick
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quick'
   - target: special-sneak-attack
     type: feature
     value: 1
@@ -94,31 +115,41 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-stealthy'
-  - target: general-quick
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-quick'
-  - target: special-uncanny-sense
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-uncanny-sense'
-  - target: general-acrobatic-steps
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-acrobatic-steps'
   - target: skill-stout
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-stout'
-  - target: general-nimble-moves
+  - target: special-uncanny-sense
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-nimble-moves'
+    description: 'Recommended Feature: special-uncanny-sense'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-obfuscate
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-obfuscate'
+  - target: trait-quick
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-quick'
+  - target: trait-uncanny-sense-hearing
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-uncanny-sense-hearing'
+  - target: trait-uncanny-sense-scent
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-uncanny-sense-scent'
 traits:
   - trait-digitigrade-ungulated
   - trait-low-light-vision
@@ -148,8 +179,20 @@ recommended_occupations:
 keywords: 'feline-intellect, forensic-investigator, stealth, deductive, agile, curious'
 negative_keywords: 'brute-force, heavy-armor, reckless'
 description: >-
-  Sharp-minded, endlessly curious vulpine branch of the Kannid lineage pairing digitigrade speed
-  with puzzle-solving and mechanical craft.
+  Sharp-minded, endlessly curious vulpine branch of the Kannid lineage pairing
+  digitigrade speed with puzzle-solving and mechanical craft.
+recommended_traits:
+  - trait-dark-sight
+  - trait-obfuscate
+  - trait-quick
+  - trait-uncanny-sense-hearing
+  - trait-uncanny-sense-scent
+recommended_skills:
+  - Engineer
+  - Sabotage
+  - Stealth
+  - Investigation
+  - Technology
 ---
 # **1.03.Kannid.Kizen — KIZEN (VULPINE TINKERER FOLK)**
 

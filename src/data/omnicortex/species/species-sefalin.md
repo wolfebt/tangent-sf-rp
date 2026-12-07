@@ -33,9 +33,9 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - special-energy-resistance
   - combat-multidextrous
   - general-quicker
-  - special-energy-resistance
 disadvantages: []
 stigma: Typical Xeno (-2 CP)
 movement_notes: 40 ft (13 m) Swimspeed & 40 ft (13 m) Groundspeed (+1 Initiative via Quick).
@@ -52,6 +52,11 @@ modifiers:
     value: 5
     mode: bonus_pool
     description: +5 Skill Points
+  - target: special-energy-resistance
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-energy-resistance'
   - target: combat-multidextrous
     type: feature
     value: 1
@@ -62,11 +67,46 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-quicker'
-  - target: special-energy-resistance
-    type: feature
+  - target: trait-ageless
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-energy-resistance'
+    description: 'Recommended Species Trait: trait-ageless'
+  - target: trait-blind-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-blind-sight'
+  - target: trait-constriction
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-constriction'
+  - target: trait-energy-immunity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-energy-immunity'
+  - target: trait-energy-resist
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-energy-resist'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
+  - target: trait-nimble-appendages
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-nimble-appendages'
+  - target: trait-water-sense
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-water-sense'
 traits:
   - trait-adapted
   - trait-awakened-psychic
@@ -99,11 +139,28 @@ recommended_occupations:
   - Scholar
   - Specialist
   - Builder
-keywords: 'cephalopod-humanoid, chromatophore-skin, multi-tentacle, trench-genius, bio-tech'
+keywords: >-
+  cephalopod-humanoid, chromatophore-skin, multi-tentacle, trench-genius,
+  bio-tech
 negative_keywords: 'arid-desert, rigid, clumsy'
 description: >-
-  Deep-sea cephalotauric aberrations with six lower prehensile tentacles, chromatophore camouflage,
-  Psychic awakening, and Regeneration.
+  Deep-sea cephalotauric aberrations with six lower prehensile tentacles,
+  chromatophore camouflage, Psychic awakening, and Regeneration.
+recommended_traits:
+  - trait-ageless
+  - trait-blind-sight
+  - trait-constriction
+  - trait-energy-immunity
+  - trait-energy-resist
+  - trait-immortal
+  - trait-nimble-appendages
+  - trait-water-sense
+recommended_skills:
+  - Attune
+  - Science
+  - Stealth
+  - Engineer
+  - Metaphysics
 ---
 # **1.03.Sefalin — SEFALIN (CEPHALOTAURIC DEEP-SEA PSIONIC ABERRATIONS)**
 

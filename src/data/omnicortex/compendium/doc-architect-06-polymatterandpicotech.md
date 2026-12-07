@@ -8,7 +8,7 @@ isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 35
+order: 31
 perspective: "architect"
 entry_type: "Tech Matrix (core)"
 tl: 3

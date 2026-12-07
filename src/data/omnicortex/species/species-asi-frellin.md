@@ -39,14 +39,16 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - discipline-awakened
+  - cat_discipline_features
   - general-fast-heal
   - cat_karma_features
   - general-regeneration
-  - cat_discipline_features
 disadvantages:
   - disadvantage-species-armless
 stigma: 'Xeno (-2 CP), Animal (-2 CP)'
-size_notes: 'Tiny (1 to 2 ft / 0.30 to 0.61 m true avian; +4 AGI, -4 STR bundled in Tiny; Armless [-4 CP]).'
+size_notes: >-
+  Tiny (1 to 2 ft / 0.30 to 0.61 m true avian; +4 AGI, -4 STR bundled in Tiny;
+  Armless [-4 CP]).
 movement_notes: 30 ft (10 m) Flightspeed (Good Hover) & 10 ft (3 m) Groundspeed.
 tech_level: '1'
 meta_level: '5'
@@ -81,6 +83,11 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: discipline-awakened'
+  - target: cat_discipline_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_discipline_features'
   - target: general-fast-heal
     type: feature
     value: 1
@@ -96,11 +103,16 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-regeneration'
-  - target: cat_discipline_features
-    type: feature
+  - target: trait-ether-sight
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: cat_discipline_features'
+    description: 'Recommended Species Trait: trait-ether-sight'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
 traits:
   - trait-asi-base-traits
   - trait-awakened-arcane
@@ -133,8 +145,16 @@ recommended_occupations:
 keywords: 'avian, feathered, telepathic, flight, messenger, wind-currents, sensory, tiny'
 negative_keywords: 'subterranean, heavy-armor, claustrophile, brute-force, slow'
 description: >-
-  Tiny true avian Asi shimmering with arcane light, pairing razor intellect and telepathy with
-  prehensile talons and hover flight.
+  Tiny true avian Asi shimmering with arcane light, pairing razor intellect and
+  telepathy with prehensile talons and hover flight.
+recommended_traits:
+  - trait-ether-sight
+  - trait-immortal
+recommended_skills:
+  - Attune
+  - Alertness
+  - Acrobatics
+  - Academics
 ---
 # **1.03.Asi.Frellin — FRELLIN (TRUE AVIAN ASI)**
 

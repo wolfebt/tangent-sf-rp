@@ -40,7 +40,9 @@ recommended_features:
   - special-low-light-vision
 disadvantages: []
 stigma: 'Severe Xeno (-4 CP), Parasitic Husk-Horror (-2 CP)'
-size_notes: Fine individual insects / Large (10x10 ft) swarm / Medium condensed cloud (0 CP).
+size_notes: >-
+  Fine individual insects / Large (10x10 ft) swarm / Medium condensed cloud (0
+  CP).
 movement_notes: 30 ft (10 m) Winged Swarm Flightspeed (Good Hover).
 tech_level: '3'
 meta_level: '3'
@@ -80,6 +82,56 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-low-light-vision'
+  - target: trait-adaptive-aspects
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adaptive-aspects'
+  - target: trait-adaptive-skill-set
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adaptive-skill-set'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-mutation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-mutation'
+  - target: trait-poison-immunity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-poison-immunity'
+  - target: trait-reduced-sustenance
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-reduced-sustenance'
+  - target: trait-toxic-blood
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-toxic-blood'
+  - target: trait-venom-spit
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-venom-spit'
+  - target: trait-venomous-saliva
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-venomous-saliva'
 traits:
   - trait-swarm-body-hive-mind
   - trait-telepathic
@@ -118,12 +170,25 @@ recommended_occupations:
   - Adept
   - Agent
 keywords: >-
-  divergent-swarm, insect-ooze, psionic-static, counter-chorus, host-zombification,
-  honey-paper-manufacture, blindsight, fast-heal-regeneration, nbc-survivor, toxic-cloud
+  divergent-swarm, insect-ooze, psionic-static, counter-chorus,
+  host-zombification, honey-paper-manufacture, blindsight,
+  fast-heal-regeneration, nbc-survivor, toxic-cloud
 negative_keywords: 'orderly-chorus, solitary-humanoid, rigid-endoskeleton'
 description: >-
-  Quarantined outcast insectoid swarm excluded from the Star-Hive Chorus, capable of Host
-  Zombification and generating psionic Static.
+  Quarantined outcast insectoid swarm excluded from the Star-Hive Chorus,
+  capable of Host Zombification and generating psionic Static.
+recommended_traits:
+  - trait-adaptive-aspects
+  - trait-adaptive-skill-set
+  - trait-bodyform-adaptation
+  - trait-low-light-vision
+  - trait-mutation
+  - trait-poison-immunity
+  - trait-reduced-sustenance
+  - trait-toxic-blood
+  - trait-venom-spit
+  - trait-venomous-saliva
+recommended_skills: []
 ---
 # **1.03.Kitin.Riezen — RIEZEN (THE DIVERGENT SWARM — "THE STATIC") (*)**
 

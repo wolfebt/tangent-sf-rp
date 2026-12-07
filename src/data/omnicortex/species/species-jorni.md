@@ -34,20 +34,28 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - general-camouflage
   - special-darksight
-  - special-low-light-vision
+  - general-endurance
+  - special-energy-resistance
+  - ability-environmental-adaptation
   - skill-headstrong
+  - special-low-light-vision
+  - skill-naturalist
+  - skill-perceptive
+  - general-quick
+  - general-quicker
+  - general-quickest
   - general-runner
   - skill-self-sufficient
-  - general-quick
-  - ability-environmental-adaptation
-  - skill-perceptive
-  - special-energy-resistance
+  - skill-stout
+  - general-tough
   - skill-veiled-threat
-  - general-endurance
 disadvantages: []
 stigma: Xeno (-2 CP)
-movement_notes: '40 ft (13 m) Groundspeed (Digitigrade), 40 ft (13 m) Swimspeed, & 40 ft (13 m) Climbspeed.'
+movement_notes: >-
+  40 ft (13 m) Groundspeed (Digitigrade), 40 ft (13 m) Swimspeed, & 40 ft (13 m)
+  Climbspeed.
 tech_level: '1'
 meta_level: '2'
 homeworld: Swamp & Humid Jungle Worlds
@@ -66,21 +74,66 @@ modifiers:
     value: 1
     mode: inherent
     description: +1 Stamina
+  - target: general-camouflage
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-camouflage'
   - target: special-darksight
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-darksight'
-  - target: special-low-light-vision
+  - target: general-endurance
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-low-light-vision'
+    description: 'Recommended Feature: general-endurance'
+  - target: special-energy-resistance
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-energy-resistance'
+  - target: ability-environmental-adaptation
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-environmental-adaptation'
   - target: skill-headstrong
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-headstrong'
+  - target: special-low-light-vision
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-low-light-vision'
+  - target: skill-naturalist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-naturalist'
+  - target: skill-perceptive
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-perceptive'
+  - target: general-quick
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quick'
+  - target: general-quicker
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quicker'
+  - target: general-quickest
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quickest'
   - target: general-runner
     type: feature
     value: 1
@@ -91,36 +144,101 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-self-sufficient'
-  - target: general-quick
+  - target: skill-stout
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-quick'
-  - target: ability-environmental-adaptation
+    description: 'Recommended Feature: skill-stout'
+  - target: general-tough
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-environmental-adaptation'
-  - target: skill-perceptive
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: skill-perceptive'
-  - target: special-energy-resistance
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-energy-resistance'
+    description: 'Recommended Feature: general-tough'
   - target: skill-veiled-threat
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-veiled-threat'
-  - target: general-endurance
-    type: feature
+  - target: trait-adapted
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-endurance'
+    description: 'Recommended Species Trait: trait-adapted'
+  - target: trait-amphibious
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-amphibious'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-bonded-terrain
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bonded-terrain'
+  - target: trait-camouflage
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-camouflage'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-draconic
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-draconic'
+  - target: trait-energy-resist
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-energy-resist'
+  - target: trait-exoskeleton-partial
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-partial'
+  - target: trait-exoskeleton-light
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-light'
+  - target: trait-exoskeleton-heavy
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-heavy'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-quick
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-quick'
+  - target: trait-reduced-sustenance
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-reduced-sustenance'
+  - target: trait-thermal-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-thermal-sight'
+  - target: trait-venom
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-venom'
 traits:
   - trait-climber
   - trait-digitigrade-ungulated
@@ -151,8 +269,26 @@ recommended_occupations:
 keywords: 'reptilian, rapid-regeneration, swamp-hunter, severed-limb-regrowth, hardy'
 negative_keywords: 'arid-desert, delicate, fragile'
 description: >-
-  Seven-foot semi-aquatic reptilian humanoids commanding tri-modal 40-ft speed on land, water, and
-  vertical surfaces alongside Regeneration.
+  Seven-foot semi-aquatic reptilian humanoids commanding tri-modal 40-ft speed
+  on land, water, and vertical surfaces alongside Regeneration.
+recommended_traits:
+  - trait-adapted
+  - trait-amphibious
+  - trait-bodyform-adaptation
+  - trait-bonded-terrain
+  - trait-camouflage
+  - trait-dark-sight
+  - trait-draconic
+  - trait-energy-resist
+  - trait-exoskeleton-partial
+  - trait-exoskeleton-light
+  - trait-exoskeleton-heavy
+  - trait-low-light-vision
+  - trait-quick
+  - trait-reduced-sustenance
+  - trait-thermal-sight
+  - trait-venom
+recommended_skills: []
 ---
 # **1.03.Jorni — Jorni (Semi-Aquatic Reptilian Humanoids) (*)**
 

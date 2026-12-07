@@ -31,11 +31,15 @@ bonus_feature_choices:
   - 1 Feature of Choice
 recommended_features:
   - discipline-awakened
+  - general-benefit-status
+  - special-energy-resistance
   - skill-headstrong
   - special-natural-weapons
-  - special-energy-resistance
+  - skill-persuasive
+  - special-resistance
+  - skill-stout
+  - general-tough
   - skill-veiled-threat
-  - ability-tolerance
 disadvantages: []
 stigma: Draconic (-2 CP)
 tech_level: '3'
@@ -56,6 +60,16 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: discipline-awakened'
+  - target: general-benefit-status
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-benefit-status'
+  - target: special-energy-resistance
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-energy-resistance'
   - target: skill-headstrong
     type: feature
     value: 1
@@ -66,21 +80,86 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-natural-weapons'
-  - target: special-energy-resistance
+  - target: skill-persuasive
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-energy-resistance'
+    description: 'Recommended Feature: skill-persuasive'
+  - target: special-resistance
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-resistance'
+  - target: skill-stout
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-stout'
+  - target: general-tough
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-tough'
   - target: skill-veiled-threat
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-veiled-threat'
-  - target: ability-tolerance
-    type: feature
+  - target: trait-brutal
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-tolerance'
+    description: 'Recommended Species Trait: trait-brutal'
+  - target: trait-dragon-eyes
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dragon-eyes'
+  - target: trait-dragon-mind
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dragon-mind'
+  - target: trait-dragon-senses
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dragon-senses'
+  - target: trait-energy-resist
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-energy-resist'
+  - target: trait-exoskeleton-partial
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-partial'
+  - target: trait-exoskeleton-light
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-light'
+  - target: trait-exoskeleton-heavy
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-heavy'
+  - target: trait-hardy
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-hardy'
+  - target: trait-natural-weapons
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-natural-weapons'
+  - target: trait-tail
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-tail'
 traits:
   - trait-dragonkin-traits
 species_traits:
@@ -100,8 +179,21 @@ recommended_occupations:
 keywords: 'dragon-blood, feudal-knight, iridescent-scales, heat-hardened, commanding'
 negative_keywords: 'cowardly, dishonorable, treacherous'
 description: >-
-  Revered Dragon-Blooded nobles of the Dracon Dynasty carrying Draconic sharp senses, claws and
-  scales, and hereditary Status.
+  Revered Dragon-Blooded nobles of the Dracon Dynasty carrying Draconic sharp
+  senses, claws and scales, and hereditary Status.
+recommended_traits:
+  - trait-brutal
+  - trait-dragon-eyes
+  - trait-dragon-mind
+  - trait-dragon-senses
+  - trait-energy-resist
+  - trait-exoskeleton-partial
+  - trait-exoskeleton-light
+  - trait-exoskeleton-heavy
+  - trait-hardy
+  - trait-natural-weapons
+  - trait-tail
+recommended_skills: []
 ---
 # **1.03.Humans.Draconic — DRACONIC (DRAGON-BLOODED HUMANS) (D)**
 

@@ -36,8 +36,11 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - special-acute-sense
-  - special-uncanny-sense
   - special-augmented
+  - special-biotechnology
+  - general-fast-heal
+  - general-regeneration
+  - special-uncanny-sense
 disadvantages: []
 stigma: 'Typical Xeno (-2 CP), Typical Synthetic (-2 CP)'
 tech_level: '4'
@@ -68,16 +71,66 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-acute-sense'
-  - target: special-uncanny-sense
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-uncanny-sense'
   - target: special-augmented
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-augmented'
+  - target: special-biotechnology
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-biotechnology'
+  - target: general-fast-heal
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-fast-heal'
+  - target: general-regeneration
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-regeneration'
+  - target: special-uncanny-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-uncanny-sense'
+  - target: trait-fast-heal-regeneration
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-fast-heal-regeneration'
+  - target: trait-mutation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-mutation'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-tech-assim
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-tech-assim'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
 traits:
   - trait-synthetic-base-traits
   - trait-adaptive-aspects
@@ -94,11 +147,26 @@ recommended_occupations:
   - Specialist
   - Soldier
   - Builder
-keywords: 'cyber-organic, vat-muscle, titanium-endoskeleton, hybrid-vitality, organ-sleeve'
+keywords: >-
+  cyber-organic, vat-muscle, titanium-endoskeleton, hybrid-vitality,
+  organ-sleeve
 negative_keywords: 'pure-organic, purist-tech, anti-cyborg'
 description: >-
-  Vat-grown synthetic constructs engineered from advanced biotechnology to simulate diverse species
-  with 20 skills and Adaptive Aspects.
+  Vat-grown synthetic constructs engineered from advanced biotechnology to
+  simulate diverse species with 20 skills and Adaptive Aspects.
+recommended_traits:
+  - trait-fast-heal-regeneration
+  - trait-mutation
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-tech-assim
+  - trait-synthetic-weapon-opts
+recommended_skills:
+  - Medicine
+  - Science
+  - Technology
+  - Engineer
 ---
 # **1.03.Synthetics.Biomechanical — BIOMECHANICAL (BIO-PRINTED SYNTHETIC) (*)**
 

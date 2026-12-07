@@ -28,22 +28,50 @@ bonus_attribute_points: 0
 specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
-  - Engineer
+  - Administrator
+  - Alchemist
+  - Ambassador
+  - Architect
+  - Archivist
   - Armorer
-  - Weaponsmith
+  - Artist
+  - Artificer
+  - Broker
+  - Celebrity
+  - Constable
+  - Courtesan
+  - Culinarian
+  - Demolitionist
+  - Electrician
+  - Engineer
+  - Farmer
+  - Groundskeeper
+  - Handler
+  - Laborer
   - Mechanic
+  - Researcher
+  - Salvager
+  - Soldier
+  - Tailor
+  - Transporter
+  - Weaponsmith
 species_skills_raw: +10 Vocation Skills (10 CP)
 inherent_features: []
 bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - special-darksight
+  - general-endurance
   - skill-gearhead
   - skill-headstrong
-  - special-low-light-vision
-  - skill-skill-focus
   - skill-meticulous
-  - general-endurance
+  - ability-potent-might
+  - skill-skill-focus
+  - skill-skill-mastery
+  - skill-skill-specialization
+  - skill-stout
+  - general-tough
 disadvantages: []
 stigma: Minor Xeno (-1 CP)
 tech_level: '2'
@@ -64,11 +92,21 @@ modifiers:
     value: 1
     mode: inherent
     description: +1 Stamina
-  - target: Any
+  - target: Vocation
     type: skill
     value: 10
     mode: bonus_pool
-    description: +10 Skill Points
+    description: +10 Vocation Skill Points
+  - target: special-darksight
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-darksight'
+  - target: general-endurance
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-endurance'
   - target: skill-gearhead
     type: feature
     value: 1
@@ -79,26 +117,81 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-headstrong'
-  - target: special-low-light-vision
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-low-light-vision'
-  - target: skill-skill-focus
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: skill-skill-focus'
   - target: skill-meticulous
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-meticulous'
-  - target: general-endurance
+  - target: ability-potent-might
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-endurance'
+    description: 'Recommended Feature: ability-potent-might'
+  - target: skill-skill-focus
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-skill-focus'
+  - target: skill-skill-mastery
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-skill-mastery'
+  - target: skill-skill-specialization
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-skill-specialization'
+  - target: skill-stout
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-stout'
+  - target: general-tough
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-tough'
+  - target: trait-adapted
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adapted'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-camouflage
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-camouflage'
+  - target: trait-chameleon
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-chameleon'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-exoskeleton-partial
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-partial'
+  - target: trait-exoskeleton-light
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-light'
+  - target: trait-thermal-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-thermal-sight'
 traits:
   - trait-mighty-surge
   - trait-low-light-vision
@@ -128,8 +221,22 @@ recommended_occupations:
 keywords: 'asteroid-miner, forge-craft, dense-bone, foundry-armor, tenacious, blacksmith'
 negative_keywords: 'graceful-aerial, swimming, frail'
 description: >-
-  Dense, five-foot subterranean forge-humans boasting heavy-gravity strength, +4 solid-ground
-  stability, and ten vocational skill ranks.
+  Dense, five-foot subterranean forge-humans boasting heavy-gravity strength, +4
+  solid-ground stability, and ten vocational skill ranks.
+recommended_traits:
+  - trait-adapted
+  - trait-bodyform-adaptation
+  - trait-camouflage
+  - trait-chameleon
+  - trait-dark-sight
+  - trait-exoskeleton-partial
+  - trait-exoskeleton-light
+  - trait-thermal-sight
+recommended_skills:
+  - Engineer
+  - Armorer
+  - Weaponsmith
+  - Mechanic
 ---
 # **1.03.Humans.Dwerg — DWERG (HIGH-GRAVITY SUBTERRANEAN HUMANS) (*)**
 

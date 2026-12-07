@@ -28,7 +28,9 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - general-camouflage
   - ability-environmental-adaptation
+  - special-natural-weapons
   - general-swimmer
 disadvantages: []
 stigma: Severe Xeno (-4 CP)
@@ -45,38 +47,98 @@ modifiers:
     value: 2
     mode: bonus_pool
     description: +2 Attribute Choice(s)
+  - target: general-camouflage
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-camouflage'
   - target: ability-environmental-adaptation
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: ability-environmental-adaptation'
+  - target: special-natural-weapons
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-natural-weapons'
   - target: general-swimmer
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-swimmer'
+  - target: trait-adapted
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adapted'
+  - target: trait-aquatic
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-aquatic'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-brutal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-brutal'
+  - target: trait-chameleon
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-chameleon'
+  - target: trait-constriction
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-constriction'
+  - target: trait-exoskeleton-light
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-light'
+  - target: trait-natural-weapons
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-natural-weapons'
+  - target: trait-reach
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-reach'
+  - target: trait-treespeech
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-treespeech'
 traits:
   - trait-adaptive-aspects
   - trait-ageless
   - trait-alter-form-basic
-  - trait-adapted
+  - trait-atmosphere-variant
   - trait-awakened-psychic
   - trait-chloroplast
   - trait-fast-heal
   - trait-immortal
-  - trait-non-living
+  - trait-non-typical-anatomy
   - trait-regeneration
   - trait-verdant-overlay
 species_traits:
   - trait-adaptive-aspects
   - trait-ageless
   - trait-alter-form-basic
-  - trait-adapted
+  - trait-atmosphere-variant
   - trait-awakened-psychic
   - trait-chloroplast
   - trait-fast-heal
   - trait-immortal
-  - trait-non-living
+  - trait-non-typical-anatomy
   - trait-regeneration
   - trait-verdant-overlay
 recommended_factions:
@@ -99,8 +161,20 @@ recommended_occupations:
 keywords: 'plant-humanoid, briar-armor, photosynthetic-sap, root-communion, verdant'
 negative_keywords: 'fire, industrial-pollution, herbicide'
 description: >-
-  Planetary-gestalt Verdant defenders of living ironwood and sap, combining Psychic Entropy mastery
-  with Immortality and Regeneration.
+  Planetary-gestalt Verdant defenders of living ironwood and sap, combining
+  Psychic Entropy mastery with Immortality and Regeneration.
+recommended_traits:
+  - trait-adapted
+  - trait-aquatic
+  - trait-bodyform-adaptation
+  - trait-brutal
+  - trait-chameleon
+  - trait-constriction
+  - trait-exoskeleton-light
+  - trait-natural-weapons
+  - trait-reach
+  - trait-treespeech
+recommended_skills: []
 ---
 # **1.03.Thorn — THORN (AWAKENED VERDANT BIOSPHERE GUARDIANS & ENTROPIC CONDUITS)**
 

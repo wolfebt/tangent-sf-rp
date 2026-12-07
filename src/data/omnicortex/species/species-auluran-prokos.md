@@ -12,7 +12,9 @@ size:
   - species_size-medium
 movement:
   - species_movement-bipedal
-speeds: '50 ft (17 m) Bipedal / 60 ft (20 m) Quadruped Groundspeed, 30 ft (10 m) Climbspeed'
+speeds: >-
+  50 ft (17 m) Bipedal / 60 ft (20 m) Quadruped Groundspeed, 30 ft (10 m)
+  Climbspeed
 reach: 5 ft (1.5 m)
 senses: Standard human-spectrum baseline sight and hearing.
 immunities: None
@@ -32,24 +34,25 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - special-acute-sense
-  - general-climber
+  - general-acrobatic-steps
   - special-danger-sense
   - special-darksight
   - general-endurance
-  - special-low-light-vision
+  - skill-graceful
+  - ability-great-fortitude
   - general-nimble-moves
-  - general-runner
-  - special-scent
-  - general-tracker
-  - general-quick
-  - general-acrobatic-steps
   - skill-perceptive
-  - skill-stout
+  - general-quicker
+  - general-quickest
+  - general-runner
+  - skill-steady
+  - general-tracker
+  - special-uncanny-sense
 disadvantages: []
 stigma: Xeno (-2 CP)
 movement_notes: >-
-  50 ft (17 m) Bipedal / 60 ft (20 m) Quadruped Groundspeed (+1 Initiative) & 30 ft (10 m)
-  Climbspeed.
+  50 ft (17 m) Bipedal / 60 ft (20 m) Quadruped Groundspeed (+1 Initiative) & 30
+  ft (10 m) Climbspeed.
 tech_level: '2'
 meta_level: '3'
 homeworld: Arctic Tundra Worlds Beyond the Reach
@@ -68,11 +71,11 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-acute-sense'
-  - target: general-climber
+  - target: general-acrobatic-steps
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-climber'
+    description: 'Recommended Feature: general-acrobatic-steps'
   - target: special-danger-sense
     type: feature
     value: 1
@@ -88,51 +91,86 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-endurance'
-  - target: special-low-light-vision
+  - target: skill-graceful
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-low-light-vision'
+    description: 'Recommended Feature: skill-graceful'
+  - target: ability-great-fortitude
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-great-fortitude'
   - target: general-nimble-moves
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-nimble-moves'
-  - target: general-runner
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-runner'
-  - target: special-scent
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-scent'
-  - target: general-tracker
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-tracker'
-  - target: general-quick
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-quick'
-  - target: general-acrobatic-steps
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-acrobatic-steps'
   - target: skill-perceptive
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-perceptive'
-  - target: skill-stout
+  - target: general-quicker
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-stout'
+    description: 'Recommended Feature: general-quicker'
+  - target: general-quickest
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quickest'
+  - target: general-runner
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-runner'
+  - target: skill-steady
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-steady'
+  - target: general-tracker
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-tracker'
+  - target: special-uncanny-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-uncanny-sense'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-nimble-appendages
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-nimble-appendages'
+  - target: trait-thermal-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-thermal-sight'
+  - target: trait-uncanny-sense-hearing
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-uncanny-sense-hearing'
+  - target: trait-uncanny-sense-scent
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-uncanny-sense-scent'
+  - target: trait-uncanny-sense-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-uncanny-sense-vision'
 traits:
   - trait-auluran-base-traits
   - trait-digitigrade-ungulated
@@ -165,8 +203,16 @@ recommended_occupations:
 keywords: 'cryo-adapted, biform-shifter, tundra-hunter, dual-form, thermal-fur, resilient'
 negative_keywords: 'heat-intolerant, desert-dweller, static-form, fragile'
 description: >-
-  Cold-adapted biform Aulurans separated beyond the Reach, shifting between digitigrade bipedal
-  artisans and swift quadrupedal tundra stalkers.
+  Cold-adapted biform Aulurans separated beyond the Reach, shifting between
+  digitigrade bipedal artisans and swift quadrupedal tundra stalkers.
+recommended_traits:
+  - trait-dark-sight
+  - trait-nimble-appendages
+  - trait-thermal-sight
+  - trait-uncanny-sense-hearing
+  - trait-uncanny-sense-scent
+  - trait-uncanny-sense-vision
+recommended_skills: []
 ---
 # **1.03.Aulurans.Prokos — PROKOS (ARCTIC BIFORM AULURAN)**
 

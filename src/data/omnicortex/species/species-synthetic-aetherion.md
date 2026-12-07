@@ -28,10 +28,12 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - special-darksight
+  - special-augmented
   - cat_discipline_features
-  - skill-educated
-  - general-lightning-calculator
+  - skill-gearhead
+  - special-heavy-augmentations
+  - skill-skill-focus
+  - discipline-special-ability
 disadvantages: []
 stigma: 'Typical Synthetic (-2 CP), Extreme Xeno (-6 CP)'
 tech_level: '5'
@@ -42,26 +44,61 @@ costs:
   bp: 41
 cp: 41
 modifiers:
-  - target: special-darksight
+  - target: special-augmented
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-darksight'
+    description: 'Recommended Feature: special-augmented'
   - target: cat_discipline_features
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: cat_discipline_features'
-  - target: skill-educated
+  - target: skill-gearhead
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-educated'
-  - target: general-lightning-calculator
+    description: 'Recommended Feature: skill-gearhead'
+  - target: special-heavy-augmentations
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-lightning-calculator'
+    description: 'Recommended Feature: special-heavy-augmentations'
+  - target: skill-skill-focus
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-skill-focus'
+  - target: discipline-special-ability
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-special-ability'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-tech-assim
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-tech-assim'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
 traits:
   - trait-synthetic-base-traits
   - trait-precursor-aetheric-builder-suite
@@ -79,11 +116,20 @@ recommended_occupations:
   - Scholar
   - Adept
   - Specialist
-keywords: 'aether-powered, progenitor-golem, builder-construct, high-metaphysics, synthetic-humanoid'
+keywords: >-
+  aether-powered, progenitor-golem, builder-construct, high-metaphysics,
+  synthetic-humanoid
 negative_keywords: 'rust, primitive-clockwork, organic-flesh'
 description: >-
-  Aether-stone and bronze-aurum TL 5 / ML 5 precursor constructs forged by ancient U'Nonn
-  megastructure builders.
+  Aether-stone and bronze-aurum TL 5 / ML 5 precursor constructs forged by
+  ancient U'Nonn megastructure builders.
+recommended_traits:
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-tech-assim
+  - trait-synthetic-weapon-opts
+recommended_skills: []
 ---
 # **1.03.Synthetics.Aetherion — AETHERION (PRECURSOR AETHER-CONSTRUCT BUILDERS) (* ***)**
 

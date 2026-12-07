@@ -36,10 +36,16 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - skill-attractive
+  - special-augmented
+  - special-biotechnology
   - general-camouflage
   - skill-deceitful
+  - general-fast-heal
+  - general-regeneration
+  - skill-silver-tongue
+  - skill-skill-focus
   - skill-stealthy
-  - general-jack-of-all-trades
 disadvantages: []
 stigma: Secret Infiltrator (-6 CP)
 tech_level: '4'
@@ -60,6 +66,21 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
+  - target: skill-attractive
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-attractive'
+  - target: special-augmented
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-augmented'
+  - target: special-biotechnology
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-biotechnology'
   - target: general-camouflage
     type: feature
     value: 1
@@ -70,16 +91,76 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-deceitful'
+  - target: general-fast-heal
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-fast-heal'
+  - target: general-regeneration
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-regeneration'
+  - target: skill-silver-tongue
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-silver-tongue'
+  - target: skill-skill-focus
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-skill-focus'
   - target: skill-stealthy
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-stealthy'
-  - target: general-jack-of-all-trades
-    type: feature
+  - target: trait-chameleon
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-jack-of-all-trades'
+    description: 'Recommended Species Trait: trait-chameleon'
+  - target: trait-fast-heal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-fast-heal'
+  - target: trait-regeneration
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-regeneration'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
+  - target: trait-thermal-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-thermal-sight'
+  - target: trait-toxic-blood
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-toxic-blood'
 traits:
   - trait-synthetic-base-traits
   - trait-alter-form-minor
@@ -101,11 +182,29 @@ recommended_occupations:
   - Entertainer
   - Criminal
   - Specialist
-keywords: 'synthetic-flesh, emotional-emulator, infiltrator-android, social-mimic, sleeper-unit'
+keywords: >-
+  synthetic-flesh, emotional-emulator, infiltrator-android, social-mimic,
+  sleeper-unit
 negative_keywords: 'clunky-metal, obvious-robot, conspicuous'
 description: >-
-  Covert bio-mimetic androids sheathed in blood-simulating nanotech flesh, sporting +10 Disguise
-  Alter Form and Adaptive Aspects.
+  Covert bio-mimetic androids sheathed in blood-simulating nanotech flesh,
+  sporting +10 Disguise Alter Form and Adaptive Aspects.
+recommended_traits:
+  - trait-chameleon
+  - trait-fast-heal
+  - trait-regeneration
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-weapon-opts
+  - trait-thermal-sight
+  - trait-toxic-blood
+recommended_skills:
+  - Disguise
+  - Bluff
+  - Stealth
+  - Insight
+  - Alertness
 ---
 # **1.03.Synthetics.Skins — Skins (Bio-Mimetic Infiltrator Androids)**
 

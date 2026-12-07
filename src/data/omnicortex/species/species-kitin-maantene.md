@@ -42,16 +42,18 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - cat_ability_features
   - discipline-awakened
   - general-camouflage
-  - skill-headstrong
-  - skill-social
-  - cat_ability_features
-  - skill-perceptive
   - general-climber
+  - skill-headstrong
+  - skill-perceptive
+  - skill-social
 disadvantages: []
 stigma: 'Severe Xeno (-4 CP), Pronounced Quadruped-Mantid Carnivore (-3 CP)'
-movement_notes: 40 ft (13 m) Groundspeed (+4 Stability via Quadruped; running leaps via Leaper).
+movement_notes: >-
+  40 ft (13 m) Groundspeed (+4 Stability via Quadruped; running leaps via
+  Leaper).
 tech_level: '3'
 meta_level: '3'
 homeworld: Star Hive Worlds & Arid Frontier Outposts
@@ -80,6 +82,11 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
+  - target: cat_ability_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_ability_features'
   - target: discipline-awakened
     type: feature
     value: 1
@@ -90,31 +97,71 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-camouflage'
-  - target: skill-headstrong
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: skill-headstrong'
-  - target: skill-social
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: skill-social'
-  - target: cat_ability_features
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: cat_ability_features'
-  - target: skill-perceptive
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: skill-perceptive'
   - target: general-climber
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-climber'
+  - target: skill-headstrong
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-headstrong'
+  - target: skill-perceptive
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-perceptive'
+  - target: skill-social
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-social'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-climber
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-climber'
+  - target: trait-limited-flight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-limited-flight'
+  - target: trait-mutation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-mutation'
+  - target: trait-poison-immunity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-poison-immunity'
+  - target: trait-radiation-advantage
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-radiation-advantage'
+  - target: trait-toxic-blood
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-toxic-blood'
+  - target: trait-venom-spit
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-venom-spit'
+  - target: trait-venomous-saliva
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-venomous-saliva'
 traits:
   - trait-kitin-base-traits
   - trait-leaper
@@ -151,12 +198,29 @@ recommended_occupations:
   - Specialist
   - Agent
 keywords: >-
-  insectoid-aberration, recon-expression, mantis-leaper, active-camouflage, four-arms,
-  dual-skeletal, torpor, vibration-sense, vanta-black, arid-predator, collective-recon
+  insectoid-aberration, recon-expression, mantis-leaper, active-camouflage,
+  four-arms, dual-skeletal, torpor, vibration-sense, vanta-black, arid-predator,
+  collective-recon
 negative_keywords: 'individualism, diplomatic-court, fragile, sleep-vulnerable'
 description: >-
-  Four-armed quadrupedal mantid Kitin scouts equipped with Dual-Skeletal obsidian chitin, active
-  vanta-camouflage, and vibration blindsense.
+  Four-armed quadrupedal mantid Kitin scouts equipped with Dual-Skeletal
+  obsidian chitin, active vanta-camouflage, and vibration blindsense.
+recommended_traits:
+  - trait-bodyform-adaptation
+  - trait-climber
+  - trait-limited-flight
+  - trait-mutation
+  - trait-poison-immunity
+  - trait-radiation-advantage
+  - trait-toxic-blood
+  - trait-venom-spit
+  - trait-venomous-saliva
+recommended_skills:
+  - Stealth
+  - Alertness
+  - Ballistic
+  - Defense
+  - Survival
 ---
 # **1.03.Kitin.Maantene — MAANTENE (RECONNAISSANCE & ARID-STRIKE EXPRESSION) (*) (**)**
 

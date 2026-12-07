@@ -34,20 +34,24 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - special-acute-sense
+  - ability-environmental-adaptation
   - general-camouflage
   - combat-combat-reflexes
   - special-companion
   - special-danger-sense
   - special-natural-weapons
+  - skill-naturalist
+  - general-nimble-moves
   - general-regeneration
+  - skill-self-sufficient
   - general-tracker
   - special-wild-speech
-  - ability-environmental-adaptation
-  - skill-naturalist
 disadvantages: []
 stigma: 'Feral (-4 CP), Xeno (-2 CP)'
 tl_note: Narrative Origin TL 1 (Operator default TL 3 at 0 CP).
-ml_note: Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade Suggestion).
+ml_note: >-
+  Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade
+  Suggestion).
 tech_level: '1'
 meta_level: '4'
 homeworld: Vea'Sura & Frontier Wilds Beyond the Reach
@@ -71,6 +75,11 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-acute-sense'
+  - target: ability-environmental-adaptation
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-environmental-adaptation'
   - target: general-camouflage
     type: feature
     value: 1
@@ -96,11 +105,26 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-natural-weapons'
+  - target: skill-naturalist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-naturalist'
+  - target: general-nimble-moves
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-nimble-moves'
   - target: general-regeneration
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-regeneration'
+  - target: skill-self-sufficient
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-self-sufficient'
   - target: general-tracker
     type: feature
     value: 1
@@ -111,16 +135,31 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-wild-speech'
-  - target: ability-environmental-adaptation
-    type: feature
+  - target: trait-adapted
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-environmental-adaptation'
-  - target: skill-naturalist
-    type: feature
+    description: 'Recommended Species Trait: trait-adapted'
+  - target: trait-acute-senses
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-naturalist'
+    description: 'Recommended Species Trait: trait-acute-senses'
+  - target: trait-animal-affinity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-animal-affinity'
+  - target: trait-camouflage
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-camouflage'
+  - target: trait-natural-weapons
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-natural-weapons'
 traits:
   - trait-awakened-nature
   - trait-ageless
@@ -151,8 +190,20 @@ recommended_occupations:
 keywords: 'feral, primal, tracker, wilderness, survivalist, predator, agile, tribal'
 negative_keywords: 'high-tech, urbanite, heavy-armor, bureaucratic, academic'
 description: >-
-  Ancient untamed Vajar Aeld evolved beyond the Reach, replacing settled Base Heritage with Ageless
-  immortality, animal shapeshifting, and feral mutations.
+  Ancient untamed Vajar Aeld evolved beyond the Reach, replacing settled Base
+  Heritage with Ageless immortality, animal shapeshifting, and feral mutations.
+recommended_traits:
+  - trait-adapted
+  - trait-acute-senses
+  - trait-animal-affinity
+  - trait-camouflage
+  - trait-natural-weapons
+recommended_skills:
+  - Survival
+  - Nature
+  - Stealth
+  - Alertness
+  - Melee
 ---
 # **1.03.Aeld.Vajar — VAJAR (WILDER AELD)**
 

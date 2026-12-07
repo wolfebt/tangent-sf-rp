@@ -38,15 +38,16 @@ recommended_features:
   - skill-attractive
   - discipline-awakened
   - special-danger-sense
+  - ability-environmental-adaptation
   - general-fast-heal
+  - skill-naturalist
   - general-regeneration
   - special-wild-speech
-  - ability-environmental-adaptation
 disadvantages: []
 stigma: 'Fey (-2 CP), Xeno (-2 CP)'
 movement_notes: >-
-  50 ft (17 m) Groundspeed & 50 ft (17 m) Climbspeed (+10 ft Quick + +10 ft Fast Move; +1 Initiative
-  via Quick).
+  50 ft (17 m) Groundspeed & 50 ft (17 m) Climbspeed (+10 ft Quick + +10 ft Fast
+  Move; +1 Initiative via Quick).
 tech_level: '3'
 meta_level: '4'
 homeworld: Old-Growth Canopy Worlds & Sylvan Rift Sanctuaries
@@ -80,11 +81,21 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-danger-sense'
+  - target: ability-environmental-adaptation
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-environmental-adaptation'
   - target: general-fast-heal
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-fast-heal'
+  - target: skill-naturalist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-naturalist'
   - target: general-regeneration
     type: feature
     value: 1
@@ -95,11 +106,21 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-wild-speech'
-  - target: ability-environmental-adaptation
-    type: feature
+  - target: trait-bonded-terrain
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-environmental-adaptation'
+    description: 'Recommended Species Trait: trait-bonded-terrain'
+  - target: trait-camouflage
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-camouflage'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
 traits:
   - trait-asi-base-traits
   - trait-tail
@@ -130,8 +151,17 @@ recommended_occupations:
 keywords: 'arboreal, nimble, climber, canopy, playful, tail-agility, wilderness, nature'
 negative_keywords: 'heavy-armor, industrial, cybernetics, polluter, sedentary'
 description: >-
-  Arboreal sciurine Asi with a dynamic prehensile split tail, rapid canopy climbing speed, and
-  parallel spatial awareness.
+  Arboreal sciurine Asi with a dynamic prehensile split tail, rapid canopy
+  climbing speed, and parallel spatial awareness.
+recommended_traits:
+  - trait-bonded-terrain
+  - trait-camouflage
+  - trait-immortal
+recommended_skills:
+  - Acrobatics
+  - Stealth
+  - Alertness
+  - Athletics
 ---
 # **1.03.Asi.Ferren — FERREN (ARBOREAL SCIURINE ASI)**
 

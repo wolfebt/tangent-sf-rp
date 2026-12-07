@@ -47,7 +47,14 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - special-augmented
+  - discipline-awakened
+  - cat_discipline_features
+  - special-dwarfism
+  - special-giant
   - discipline-special-ability
+  - skill-stout
+  - general-tough
 disadvantages: []
 stigma: Severe Synthetic (-4 CP)
 tech_level: '1'
@@ -88,11 +95,86 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
+  - target: special-augmented
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-augmented'
+  - target: discipline-awakened
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-awakened'
+  - target: cat_discipline_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_discipline_features'
+  - target: special-dwarfism
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-dwarfism'
+  - target: special-giant
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-giant'
   - target: discipline-special-ability
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: discipline-special-ability'
+  - target: skill-stout
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-stout'
+  - target: general-tough
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-tough'
+  - target: trait-awakened-arcane
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-awakened-arcane'
+  - target: trait-sense-magic
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-sense-magic'
+  - target: trait-stable-footed
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-stable-footed'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
+  - target: trait-telekinesis
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-telekinesis'
 traits:
   - trait-synthetic-base-traits
 species_traits:
@@ -108,11 +190,27 @@ recommended_occupations:
   - Soldier
   - Builder
   - Adept
-keywords: 'runic-stone, arcane-matrix, obsidian-sentinel, heavy-fortification, unstoppable'
+keywords: >-
+  runic-stone, arcane-matrix, obsidian-sentinel, heavy-fortification,
+  unstoppable
 negative_keywords: 'agile-acrobatics, hacking, subtle-espionage'
 description: >-
-  Hand-carved stone, bronze, or heartwood constructs animated by ML 4 arcane runes (+6 Physical
-  divided within +4 creation soft cap).
+  Hand-carved stone, bronze, or heartwood constructs animated by ML 4 arcane
+  runes (+6 Physical divided within +4 creation soft cap).
+recommended_traits:
+  - trait-awakened-arcane
+  - trait-sense-magic
+  - trait-stable-footed
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-weapon-opts
+  - trait-telekinesis
+recommended_skills:
+  - Melee
+  - Defense
+  - Athletics
+  - Intimidate
 ---
 # **1.03.Synthetics.Golem — GOLEM (ARCANE METAPHYSICAL CONSTRUCT) (*)**
 

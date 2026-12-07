@@ -42,8 +42,9 @@ recommended_features:
   - general-fast-heal
   - general-regeneration
   - skill-self-sufficient
+  - skill-stout
   - general-swimmer
-  - ability-environmental-adaptation
+  - general-tough
 disadvantages: []
 stigma: None
 tech_level: '1'
@@ -94,16 +95,46 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-self-sufficient'
+  - target: skill-stout
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-stout'
   - target: general-swimmer
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-swimmer'
-  - target: ability-environmental-adaptation
+  - target: general-tough
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-environmental-adaptation'
+    description: 'Recommended Feature: general-tough'
+  - target: trait-adapted
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adapted'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-bodyform-weapons
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-weapons'
+  - target: trait-exoskeleton-light
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-light'
+  - target: trait-stable-footed
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-stable-footed'
 traits:
   - trait-brutal
   - trait-exoskeleton-partial
@@ -127,8 +158,15 @@ recommended_occupations:
 keywords: 'calcified-armor, abrasive-badlands, rugged-survivor, heavy-slugthrower, tough'
 negative_keywords: 'aristocratic, delicate, indoor-sedentary'
 description: >-
-  Seven-foot Denisovan-built frontier humans sporting natural calcified bone armor plates
-  (Biological DR = STR + 2) and brutal melee lethality.
+  Seven-foot Denisovan-built frontier humans sporting natural calcified bone
+  armor plates (Biological DR = STR + 2) and brutal melee lethality.
+recommended_traits:
+  - trait-adapted
+  - trait-bodyform-adaptation
+  - trait-bodyform-weapons
+  - trait-exoskeleton-light
+  - trait-stable-footed
+recommended_skills: []
 ---
 # **1.03.Humans.Nian — NIAN (CALCIFIED DERMAL HUMANS)**
 

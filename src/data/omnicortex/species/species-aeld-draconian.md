@@ -36,13 +36,21 @@ bonus_recommended_features: 0
 bonus_feature_choices:
   - Dragonkin Bloodline or Martial Feature
 recommended_features:
+  - discipline-awakened
+  - cat_discipline_features
   - special-energy-resistance
   - general-fearless
-  - general-tough
   - ability-great-fortitude
+  - skill-headstrong
+  - special-natural-weapons
+  - skill-persuasive
+  - general-tough
+  - skill-veiled-threat
 disadvantages: []
 stigma: 'Dragonkin (-4 CP), Xeno (-2 CP)'
-ml_note: Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade Suggestion).
+ml_note: >-
+  Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade
+  Suggestion).
 tech_level: '3'
 meta_level: '4'
 homeworld: Deep-Crust Citadel Worlds & Draconis Enclaves
@@ -66,6 +74,16 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
+  - target: discipline-awakened
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-awakened'
+  - target: cat_discipline_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_discipline_features'
   - target: special-energy-resistance
     type: feature
     value: 1
@@ -76,16 +94,91 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-fearless'
-  - target: general-tough
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-tough'
   - target: ability-great-fortitude
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: ability-great-fortitude'
+  - target: skill-headstrong
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-headstrong'
+  - target: special-natural-weapons
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-natural-weapons'
+  - target: skill-persuasive
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-persuasive'
+  - target: general-tough
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-tough'
+  - target: skill-veiled-threat
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-veiled-threat'
+  - target: trait-draconic
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-draconic'
+  - target: trait-dragon-breath
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dragon-breath'
+  - target: trait-dragon-eyes
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dragon-eyes'
+  - target: trait-dragon-mind
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dragon-mind'
+  - target: trait-dragon-senses
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dragon-senses'
+  - target: trait-dragon-wings
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dragon-wings'
+  - target: trait-energy-resist
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-energy-resist'
+  - target: trait-exoskeleton-partial
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-partial'
+  - target: trait-exoskeleton-light
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-light'
+  - target: trait-exoskeleton-heavy
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-heavy'
+  - target: trait-natural-weapons
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-natural-weapons'
 traits:
   - trait-aeld-lineage-traits
   - trait-dragonkin-traits
@@ -107,11 +200,30 @@ recommended_occupations:
   - Adept
   - Representative
   - Specialist
-keywords: 'draconic, noble, armored-scales, martial-discipline, honor-bound, breath-weapon, feudal'
+keywords: >-
+  draconic, noble, armored-scales, martial-discipline, honor-bound,
+  breath-weapon, feudal
 negative_keywords: 'subterfuge, frail, cowardly, dishonorable, primitive'
 description: >-
-  Scaled Draconian Aeld unite elven longevity and arcane intellect with innate dragonkin scales,
-  sharp senses, and 1d6+STR natural weapons.
+  Scaled Draconian Aeld unite elven longevity and arcane intellect with innate
+  dragonkin scales, sharp senses, and 1d6+STR natural weapons.
+recommended_traits:
+  - trait-draconic
+  - trait-dragon-breath
+  - trait-dragon-eyes
+  - trait-dragon-mind
+  - trait-dragon-senses
+  - trait-dragon-wings
+  - trait-energy-resist
+  - trait-exoskeleton-partial
+  - trait-exoskeleton-light
+  - trait-exoskeleton-heavy
+  - trait-natural-weapons
+recommended_skills:
+  - Melee
+  - Intimidate
+  - Attune
+  - Alertness
 ---
 # **1.03.Aeld.Draconian — DRACONIAN (SCALED AELD)**
 

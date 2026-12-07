@@ -119,6 +119,7 @@ const FolioContainer = () => {
     loadPublicPersonas,
     publicCatalog,
     applyArchetypeChassis,
+    applyIdentitySelection,
     applySpeciesAdjustments,
     isInActiveGame,
     activeGameSession,
@@ -785,6 +786,8 @@ const FolioContainer = () => {
           });
           if (autoApply && applyArchetypeChassis) {
             applyArchetypeChassis(value);
+          } else if (applyIdentitySelection) {
+            applyIdentitySelection(key, name, { applyPreBuild: false });
           } else {
             updateField(key, name);
           }
@@ -852,7 +855,7 @@ const FolioContainer = () => {
       const itemObj = attachCreatorTag(rawObj, userHandle, currentUser);
       handleAddItem(key, itemObj);
     }
-  }, [updateField, handleAddItem, handleAddSkill, userHandle, currentUser, applyArchetypeChassis, applySpeciesAdjustments, confirm]);
+  }, [updateField, handleAddItem, handleAddSkill, userHandle, currentUser, applyArchetypeChassis, applyIdentitySelection, applySpeciesAdjustments, confirm]);
 
   const onFileChange = (e) => {
     const file = e.target.files?.[0];

@@ -12,7 +12,9 @@ size:
   - species_size-medium
 movement:
   - species_movement-bipedal
-speeds: '50 ft (17 m) Groundspeed, 50 ft (17 m) Climbspeed (+1 Initiative, +4 Stability)'
+speeds: >-
+  50 ft (17 m) Groundspeed, 50 ft (17 m) Climbspeed (+1 Initiative, +4
+  Stability)
 reach: 5 ft (1.5 m)
 senses: 30 ft (10 m) Web/Substrate Vibration Sense (+4 Alertness).
 immunities: Immune to sleep effects (4-hr Torpor); DR 15 Bio Chitin.
@@ -45,17 +47,19 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - general-camouflage
   - general-double-jointed
   - general-fearless
+  - skill-perceptive
+  - general-quicker
+  - general-quickest
   - general-runner
   - skill-self-sufficient
-  - general-quicker
-  - skill-perceptive
 disadvantages: []
 stigma: 'Monstrous Arachno-Tauric (-6 CP), Typical Xeno (-2 CP)'
 movement_notes: >-
-  50 ft (17 m) Groundspeed & 50 ft (17 m) Climbspeed (+10 ft Quick + +10 ft Quadruped; +1
-  Initiative, +4 Stability).
+  50 ft (17 m) Groundspeed & 50 ft (17 m) Climbspeed (+10 ft Quick + +10 ft
+  Quadruped; +1 Initiative, +4 Stability).
 tech_level: '3'
 meta_level: '3'
 homeworld: Star Hive Worlds & Deep Spire Chasms
@@ -89,6 +93,11 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
+  - target: general-camouflage
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-camouflage'
   - target: general-double-jointed
     type: feature
     value: 1
@@ -99,6 +108,21 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-fearless'
+  - target: skill-perceptive
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-perceptive'
+  - target: general-quicker
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quicker'
+  - target: general-quickest
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quickest'
   - target: general-runner
     type: feature
     value: 1
@@ -109,16 +133,31 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-self-sufficient'
-  - target: general-quicker
-    type: feature
+  - target: trait-bodyform-adaptation
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-quicker'
-  - target: skill-perceptive
-    type: feature
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-exoskeleton-light
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-perceptive'
+    description: 'Recommended Species Trait: trait-exoskeleton-light'
+  - target: trait-exoskeleton-heavy
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-heavy'
+  - target: trait-mutation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-mutation'
+  - target: trait-weaver
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-weaver'
 traits:
   - trait-kitin-base-traits
   - trait-multidextrous-4-arms
@@ -152,12 +191,25 @@ recommended_occupations:
   - Soldier
   - Specialist
 keywords: >-
-  arachnid-kitin, infiltration-expression, arachno-tauric, four-arms, dual-skeletal, resin-weaver,
-  climber, tremorsense, high-tensile-webbing, obsidian-chitin, collective-hands
+  arachnid-kitin, infiltration-expression, arachno-tauric, four-arms,
+  dual-skeletal, resin-weaver, climber, tremorsense, high-tensile-webbing,
+  obsidian-chitin, collective-hands
 negative_keywords: 'diplomatic-court, baseline-humanoid, fragile, open-plains'
 description: >-
-  Arachno-tauric four-armed infiltrators and web-architects combining 50-ft climbing mobility,
-  tensile Hive-Resin webbing, and DR 15 chitin.
+  Arachno-tauric four-armed infiltrators and web-architects combining 50-ft
+  climbing mobility, tensile Hive-Resin webbing, and DR 15 chitin.
+recommended_traits:
+  - trait-bodyform-adaptation
+  - trait-exoskeleton-light
+  - trait-exoskeleton-heavy
+  - trait-mutation
+  - trait-weaver
+recommended_skills:
+  - Stealth
+  - Defense
+  - Engineer
+  - Acrobatics
+  - Athletics
 ---
 # **1.03.Kitin.Rakne — RAKNE (INFILTRATION & WEB-ARCHITECT EXPRESSION) (*) (**)**
 

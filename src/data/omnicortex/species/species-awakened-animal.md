@@ -29,10 +29,16 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - special-acute-sense
-  - special-danger-sense
-  - special-natural-weapons
+  - special-augmented
+  - discipline-awakened
+  - general-endurance
+  - general-fast-heal
+  - skill-linguist
+  - ability-mighty-surge
   - general-runner
+  - special-telepathy
   - general-tough
+  - special-uncanny-sense
   - special-wild-speech
 disadvantages: []
 stigma: Severe Beast (-4 CP)
@@ -50,31 +56,96 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-acute-sense'
-  - target: special-danger-sense
+  - target: special-augmented
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-danger-sense'
-  - target: special-natural-weapons
+    description: 'Recommended Feature: special-augmented'
+  - target: discipline-awakened
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-natural-weapons'
+    description: 'Recommended Feature: discipline-awakened'
+  - target: general-endurance
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-endurance'
+  - target: general-fast-heal
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-fast-heal'
+  - target: skill-linguist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-linguist'
+  - target: ability-mighty-surge
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-mighty-surge'
   - target: general-runner
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-runner'
+  - target: special-telepathy
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-telepathy'
   - target: general-tough
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-tough'
+  - target: special-uncanny-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-uncanny-sense'
   - target: special-wild-speech
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-wild-speech'
+  - target: trait-chameleon
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-chameleon'
+  - target: trait-gifted-linguist
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-gifted-linguist'
+  - target: trait-martial-arts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-martial-arts'
+  - target: trait-mind-speech
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-mind-speech'
+  - target: trait-silent-hunter
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-silent-hunter'
+  - target: trait-telekinesis
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-telekinesis'
+  - target: trait-telepathic
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-telepathic'
 traits: []
 species_traits: []
 recommended_factions:
@@ -90,11 +161,22 @@ recommended_occupations:
   - Scout
   - Drifter
   - Citizen
-keywords: 'uplifted-beast, quadruped-speed, acute-senses, pack-instinct, companion-fighter'
+keywords: >-
+  uplifted-beast, quadruped-speed, acute-senses, pack-instinct,
+  companion-fighter
 negative_keywords: 'fine-tools, speech-inhibited, corporate-executive'
 description: >-
-  Sapient uplifted fauna built from the modular -3 CP Beast-minus-Stigma baseline plus host species
-  size, locomotion, and animal body traits.
+  Sapient uplifted fauna built from the modular -3 CP Beast-minus-Stigma
+  baseline plus host species size, locomotion, and animal body traits.
+recommended_traits:
+  - trait-chameleon
+  - trait-gifted-linguist
+  - trait-martial-arts
+  - trait-mind-speech
+  - trait-silent-hunter
+  - trait-telekinesis
+  - trait-telepathic
+recommended_skills: []
 ---
 # **1.03.AwakenedAnimal — Awakened Animal (Sapient Uplifted Fauna) (***)**
 

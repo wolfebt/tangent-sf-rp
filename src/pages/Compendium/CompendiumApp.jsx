@@ -52,7 +52,7 @@ export const CompendiumApp = () => {
       guide: { type: 'textarea', label: 'Gameplay Instructions' },
       note: { type: 'textarea', label: 'Designer / Architect Notes' },
       parent: { type: 'text', label: 'Parent Article / Section Folder' },
-      perspective: { type: 'select', label: 'Perspective', options: ['both', 'operator', 'architect'], default: 'both' },
+      perspective: { type: 'select', label: 'Perspective', options: ['both', 'operator', 'architect', 'gazetteer', 'gear'], default: 'both' },
       order: { type: 'number', label: 'Display Order', default: 0 }
     }
   };
@@ -355,7 +355,7 @@ export const CompendiumApp = () => {
               </h1>
             </div>
             <p className="text-[10px] text-slate-400 font-mono hidden sm:block">
-              Canonical rules wiki (1.00 Operator & 5.00 Architect) & Platform User Guide.
+              Canonical rules wiki (Operator, Architect, Gazetteer & Gear) & Platform User Guide.
             </p>
           </div>
         </div>

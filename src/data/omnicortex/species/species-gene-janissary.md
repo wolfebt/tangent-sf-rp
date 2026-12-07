@@ -25,11 +25,22 @@ bonus_attribute_points: 2
 specific_skill_bonuses: []
 bonus_skills: 20
 bonus_skill_choices:
-  - Energy
   - Defense
+  - Melee
+  - Ranged
+  - Unarmed
   - Ballistic
+  - Heavy Weapons
+  - Energy
+  - Heavy Energy
   - Tactics
   - Alertness
+  - Athletics
+  - Piloting
+  - Stealth
+  - Survival
+  - Soldier
+  - Technology
 species_skills_raw: +20 Combat & Tactical Skills (20 CP)
 inherent_features: []
 bonus_features: 0
@@ -38,13 +49,13 @@ bonus_feature_choices:
   - Granted Combat Feature
 recommended_features:
   - cat_ability_features
+  - combat-ambidextrous
   - special-danger-sense
+  - ability-environmental-adaptation
+  - general-fast-heal
   - general-fearless
   - special-low-light-vision
   - special-scent
-  - ability-environmental-adaptation
-  - combat-ambidextrous
-  - general-fast-heal
   - ability-toxic-resistance
 disadvantages: []
 stigma: Typical Xeno — Social Disconnection (-2 CP)
@@ -66,21 +77,36 @@ modifiers:
     value: 2
     mode: bonus_pool
     description: +2 Attribute Choice(s)
-  - target: Any
+  - target: Combat & Military Operational
     type: skill
     value: 20
     mode: bonus_pool
-    description: +20 Skill Points
+    description: +20 Combat & Military Operational Skill Points
   - target: cat_ability_features
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: cat_ability_features'
+  - target: combat-ambidextrous
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-ambidextrous'
   - target: special-danger-sense
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-danger-sense'
+  - target: ability-environmental-adaptation
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-environmental-adaptation'
+  - target: general-fast-heal
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-fast-heal'
   - target: general-fearless
     type: feature
     value: 1
@@ -96,26 +122,36 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-scent'
-  - target: ability-environmental-adaptation
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: ability-environmental-adaptation'
-  - target: combat-ambidextrous
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: combat-ambidextrous'
-  - target: general-fast-heal
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-fast-heal'
   - target: ability-toxic-resistance
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: ability-toxic-resistance'
+  - target: trait-adapted
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adapted'
+  - target: trait-exoskeleton-partial
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-partial'
+  - target: trait-fast-heal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-fast-heal'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-scent
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-scent'
 traits:
   - trait-decanting-augmentation
 species_traits:
@@ -137,11 +173,25 @@ recommended_occupations:
   - Soldier
   - Agent
   - Specialist
-keywords: 'cloned-enforcer, vat-grown, adrenal-boost, targeter-implant, tactical-discipline, obedience'
+keywords: >-
+  cloned-enforcer, vat-grown, adrenal-boost, targeter-implant,
+  tactical-discipline, obedience
 negative_keywords: 'creative-freethinking, rebellious, pacifist, emotional-expression'
 description: >-
-  Vat-grown Syndicate clone soldiers decanted with neural skill programming, partial dermal plating,
-  indomitable will, and 3 CP of starting implants.
+  Vat-grown Syndicate clone soldiers decanted with neural skill programming,
+  partial dermal plating, indomitable will, and 3 CP of starting implants.
+recommended_traits:
+  - trait-adapted
+  - trait-exoskeleton-partial
+  - trait-fast-heal
+  - trait-low-light-vision
+  - trait-scent
+recommended_skills:
+  - Energy
+  - Defense
+  - Ballistic
+  - Tactics
+  - Alertness
 ---
 # **1.03.Humans.Janissary — Janissary (Syndicate Clone Soldiers)**
 

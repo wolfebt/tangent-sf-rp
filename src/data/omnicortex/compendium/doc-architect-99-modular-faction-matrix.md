@@ -8,7 +8,7 @@ isMasterDoc: true
 masterDocId: "doc-architect-99-modular-faction-matrix"
 category: "architect_matrix"
 parent: "5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)"
-order: 22
+order: 19
 perspective: "architect"
 entry_type: "Architect Matrix"
 tl: 3

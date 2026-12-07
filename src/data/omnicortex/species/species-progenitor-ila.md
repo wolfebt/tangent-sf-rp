@@ -36,14 +36,21 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - cat_all_features
+  - special-companion
   - cat_discipline_features
   - skill-educated
-  - ability-iron-will
-  - general-lightning-calculator
-  - skill-master-craftsman
+  - general-eidetic-memory
+  - ability-indomitable-will
+  - karma-karmic-blessing
+  - special-sense
+  - general-soar
+  - general-benefit-wealth
 disadvantages: []
 stigma: 'Deific (-6 CP), Xeno: Entity (-2 CP)'
-size_notes: 'Large (8–12 ft / 2.44–3.66 m precursor scale; +2 STR, -2 AGI bypassed while semi-corporeal).'
+size_notes: >-
+  Large (8–12 ft / 2.44–3.66 m precursor scale; +2 STR, -2 AGI bypassed while
+  semi-corporeal).
 movement_notes: 60 ft (20 m) Ground & Flightspeed via Flicker & Telekinetic Flight Suite.
 tech_level: '5'
 meta_level: '5'
@@ -63,6 +70,16 @@ modifiers:
     value: 40
     mode: bonus_pool
     description: +40 Skill Points
+  - target: cat_all_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_all_features'
+  - target: special-companion
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-companion'
   - target: cat_discipline_features
     type: feature
     value: 1
@@ -73,21 +90,46 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-educated'
-  - target: ability-iron-will
+  - target: general-eidetic-memory
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-iron-will'
-  - target: general-lightning-calculator
+    description: 'Recommended Feature: general-eidetic-memory'
+  - target: ability-indomitable-will
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-lightning-calculator'
-  - target: skill-master-craftsman
+    description: 'Recommended Feature: ability-indomitable-will'
+  - target: karma-karmic-blessing
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-master-craftsman'
+    description: 'Recommended Feature: karma-karmic-blessing'
+  - target: special-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-sense'
+  - target: general-soar
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-soar'
+  - target: general-benefit-wealth
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-benefit-wealth'
+  - target: trait-ether-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-ether-sight'
+  - target: trait-indomitable-will
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-indomitable-will'
 traits:
   - trait-progenitor-heritage-base
   - trait-corporeal-form-at-will
@@ -110,11 +152,22 @@ recommended_occupations:
   - Scholar
   - Adept
   - Representative
-keywords: 'precursor-archon, megastructure-builder, deific-intellect, luminous-singularity, ancient'
+keywords: >-
+  precursor-archon, megastructure-builder, deific-intellect,
+  luminous-singularity, ancient
 negative_keywords: 'primitive, mundane-labor, disposable, short-lived'
 description: >-
-  Luminous semi-corporeal Entity precursors possessing pan-disciplinary intellect, Corporeal Form at
-  Will, and cosmic architectural mastery.
+  Luminous semi-corporeal Entity precursors possessing pan-disciplinary
+  intellect, Corporeal Form at Will, and cosmic architectural mastery.
+recommended_traits:
+  - trait-ether-sight
+  - trait-indomitable-will
+recommended_skills:
+  - Attune
+  - Metaphysics
+  - Academics
+  - Science
+  - Engineer
 ---
 # **1.03.Progenitors.Ila — ILA [PRONOUNCED "E LAA"] (LUMINOUS ARCHITECT PROGENITORS) (* ***)**
 

@@ -1,20 +1,21 @@
 ---
 id: "doc-operator-2-00-mecha-militaryandaerospace"
-name: "2.00 Mecha: Military Ground, Aircraft & Spacecraft"
+name: "Mecha & Vehicles II: Military Ground, Aircraft & Spacecraft"
 fileName: "2.00.Mecha.MilitaryAndAerospace.md"
 relPath: "operator/economatrix/2.00.Mecha.MilitaryAndAerospace.md"
 driveDocId: "1Hx4yQljPNxXI9hN9Yi21dXF07Lhi0eWCYlc_vU4nTbs"
-isMasterDoc: false
-masterDocId: "doc-operator-2-00-economatrix"
-category: "operator_rule"
-parent: "doc-operator-2-00-mecha"
-order: 233
-perspective: "operator"
-entry_type: "Economatrix Catalog"
+isMasterDoc: true
+masterDocId: "doc-operator-2-00-mecha-militaryandaerospace"
+category: "gear_catalog"
+parent: "GEAR CATALOG (PREMADE ASSETS)"
+subsection: "Mecha & Vehicles"
+order: 11
+perspective: "gear"
+entry_type: "Mecha & Vehicles Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["operator","core-rules","modular-rule","economatrix","2.00.mecha.militaryandaerospace","mechanics"]
+tags: ["gear","core-rules","source-of-truth","mecha","2.00.mecha.militaryandaerospace","mechanics"]
 updatedAt: "2026-12-01T21:51:54.524Z"
 costs:
   bp: 0

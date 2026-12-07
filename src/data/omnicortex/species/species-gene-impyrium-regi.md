@@ -26,7 +26,18 @@ specific_skill_bonuses: []
 bonus_skills: 20
 bonus_skill_choices:
   - Attune
-  - Metaphysics
+  - Summoning
+  - Teleport
+  - Elemental
+  - Force
+  - Chaos
+  - Order
+  - Phantasm
+  - Shadow
+  - Enhancement
+  - Transmutation
+  - Projection
+  - Sense
   - Leadership
   - Nobility
   - Tactics
@@ -37,11 +48,12 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - discipline-aptitude
   - discipline-awakened
   - cat_discipline_features
+  - ability-environmental-adaptation
   - general-fast-heal
   - general-regeneration
-  - ability-environmental-adaptation
 disadvantages: []
 stigma: None
 tech_level: '4'
@@ -62,6 +74,11 @@ modifiers:
     value: 20
     mode: bonus_pool
     description: +20 Skill Points
+  - target: discipline-aptitude
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-aptitude'
   - target: discipline-awakened
     type: feature
     value: 1
@@ -72,6 +89,11 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: cat_discipline_features'
+  - target: ability-environmental-adaptation
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-environmental-adaptation'
   - target: general-fast-heal
     type: feature
     value: 1
@@ -82,11 +104,41 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-regeneration'
-  - target: ability-environmental-adaptation
-    type: feature
+  - target: trait-adapted
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-environmental-adaptation'
+    description: 'Recommended Species Trait: trait-adapted'
+  - target: trait-alter-form-minor
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alter-form-minor'
+  - target: trait-fast-heal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-fast-heal'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
+  - target: trait-longevity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-longevity'
+  - target: trait-reduced-sustenance
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-reduced-sustenance'
+  - target: trait-regeneration
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-regeneration'
 traits:
   - trait-adaptive-aspects
   - trait-awakened-psychic
@@ -106,11 +158,28 @@ recommended_occupations:
   - Scholar
   - Citizen
   - Soldier
-keywords: 'high-blood, aristocracy, imperial-regalia, command-aura, intellect, gene-perfection'
+keywords: >-
+  high-blood, aristocracy, imperial-regalia, command-aura, intellect,
+  gene-perfection
 negative_keywords: 'manual-labor, dirty-wastelands, subservient, scavenger'
 description: >-
-  Mondi-engineered founding nobility of the Radiant Impyrium combining peak intellect, Adaptive
-  Aspects, Psychic Awakening, and sovereign authority.
+  Mondi-engineered founding nobility of the Radiant Impyrium combining peak
+  intellect, Adaptive Aspects, Psychic Awakening, and sovereign authority.
+recommended_traits:
+  - trait-adapted
+  - trait-alter-form-minor
+  - trait-fast-heal
+  - trait-immortal
+  - trait-longevity
+  - trait-reduced-sustenance
+  - trait-regeneration
+recommended_skills:
+  - Attune
+  - Projection
+  - Sense
+  - Leadership
+  - Nobility
+  - Tactics
 ---
 # **1.03.Humans.ImpyriumRegi — Impyrium Regi (Founding High Nobility)**
 

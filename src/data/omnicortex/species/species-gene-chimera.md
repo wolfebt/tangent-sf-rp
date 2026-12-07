@@ -34,12 +34,12 @@ bonus_feature_choices:
   - 2 Biological Species or Special Features
 recommended_features:
   - cat_ability_features
+  - combat-ambidextrous
   - skill-attractive
   - general-fast-heal
   - special-low-light-vision
   - general-regeneration
   - special-scent
-  - combat-ambidextrous
   - ability-toxic-resistance
 disadvantages: []
 stigma: 'Genetic (-2 CP), Bestial / Xeno (-2 CP)'
@@ -66,6 +66,11 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: cat_ability_features'
+  - target: combat-ambidextrous
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-ambidextrous'
   - target: skill-attractive
     type: feature
     value: 1
@@ -91,16 +96,41 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-scent'
-  - target: combat-ambidextrous
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: combat-ambidextrous'
   - target: ability-toxic-resistance
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: ability-toxic-resistance'
+  - target: trait-bodyform-mutation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-mutation'
+  - target: trait-chameleon
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-chameleon'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-longevity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-longevity'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-scent
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-scent'
 traits:
   - trait-mutation
 species_traits:
@@ -120,11 +150,25 @@ recommended_occupations:
   - Soldier
   - Scout
   - Drifter
-keywords: 'gene-spliced, animalistic-traits, thermal-vision, natural-weapons, hardy, predator-reflex'
+keywords: >-
+  gene-spliced, animalistic-traits, thermal-vision, natural-weapons, hardy,
+  predator-reflex
 negative_keywords: 'high-society-diplomat, pureblood-supremacy, delicate'
 description: >-
-  Non-hybridically spliced Gen-E cohorts integrating xeno or faunal genes, Mutation traits, and two
-  adaptable biological features.
+  Non-hybridically spliced Gen-E cohorts integrating xeno or faunal genes,
+  Mutation traits, and two adaptable biological features.
+recommended_traits:
+  - trait-bodyform-mutation
+  - trait-chameleon
+  - trait-dark-sight
+  - trait-longevity
+  - trait-low-light-vision
+  - trait-scent
+recommended_skills:
+  - Alertness
+  - Acrobatics
+  - Survival
+  - Athletics
 ---
 # **1.03.Humans.Chimera — Chimera (Xeno- & Fauna-Spliced Gen-E)**
 

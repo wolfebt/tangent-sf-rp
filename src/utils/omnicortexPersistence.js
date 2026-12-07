@@ -620,6 +620,15 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
           enriched.bonus_feature_points = matchingSeed.bonus_features;
           enriched.feature_pool = matchingSeed.bonus_features;
         }
+        if (matchingSeed.bonus_recommended_features !== undefined) {
+          enriched.bonus_recommended_features = matchingSeed.bonus_recommended_features;
+        }
+        if (matchingSeed.species_skills_raw !== undefined) {
+          enriched.species_skills_raw = matchingSeed.species_skills_raw;
+        }
+        if (matchingSeed.recommended_skills !== undefined) {
+          enriched.recommended_skills = matchingSeed.recommended_skills;
+        }
         enriched.bonus_traits = 0;
         if (matchingSeed.bonus_feature_choices !== undefined) {
           enriched.bonus_feature_choices = matchingSeed.bonus_feature_choices;

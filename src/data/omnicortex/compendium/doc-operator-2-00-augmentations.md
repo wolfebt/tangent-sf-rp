@@ -1,20 +1,21 @@
 ---
 id: "doc-operator-2-00-augmentations"
-name: "2.00 Augmentations"
+name: "Augmentations & Cybernetics (Part I)"
 fileName: "2.00.Augmentations.md"
 relPath: "operator/economatrix/2.00.Augmentations.md"
 driveDocId: "1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A"
-isMasterDoc: false
-masterDocId: "doc-operator-2-00-economatrix"
-category: "operator_rule"
-parent: "doc-operator-2-00-economatrix"
-order: 229
-perspective: "operator"
-entry_type: "Economatrix Catalog"
+isMasterDoc: true
+masterDocId: "doc-operator-2-00-augmentations"
+category: "gear_catalog"
+parent: "GEAR CATALOG (PREMADE ASSETS)"
+subsection: "Augmentations"
+order: 1
+perspective: "gear"
+entry_type: "Augmentation Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["operator","core-rules","modular-rule","economatrix","2.00.augmentations","mechanics"]
+tags: ["gear","core-rules","source-of-truth","augmentations","2.00.augmentations","mechanics"]
 updatedAt: "2026-12-01T21:51:54.516Z"
 costs:
   bp: 0

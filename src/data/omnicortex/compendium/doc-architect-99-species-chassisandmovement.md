@@ -8,7 +8,7 @@ isMasterDoc: false
 masterDocId: "doc-architect-99-modular-species-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-species-matrix"
-order: 19
+order: 17
 perspective: "architect"
 entry_type: "Species Design Matrix"
 tl: 3

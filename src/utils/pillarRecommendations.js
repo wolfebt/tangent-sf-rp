@@ -170,6 +170,7 @@ export const extractCategoryKeywords = (rawStr) => {
   const matched = new Set();
 
   const CATEGORY_MAP = [
+    { key: 'all', patterns: ['cat all features', 'all features', 'any feature', 'any features'] },
     { key: 'combat', patterns: ['combat feature', 'combat features', 'combat'] },
     { key: 'ability', patterns: ['ability feature', 'ability features', 'physical feature', 'physical features', 'ability', 'physical'] },
     { key: 'social', patterns: ['social feature', 'social features', 'social'] },
@@ -307,6 +308,9 @@ export const extractPillarFeatureSets = (characterData) => {
       }
       if (Array.isArray(spec.recommended_features)) {
         spec.recommended_features.forEach(f => addEntryToPillarSet(specFeatures, specCategories, f));
+      }
+      if (Array.isArray(spec.recommended_traits)) {
+        spec.recommended_traits.forEach(t => addEntryToPillarSet(specFeatures, specCategories, t));
       }
       if (Array.isArray(spec.bonus_feature_choices)) {
         spec.bonus_feature_choices.forEach(f => addEntryToPillarSet(specFeatures, specCategories, f));
@@ -535,17 +539,22 @@ export const checkItemMatchesPillar = (pillarData, itemOrGroup, returnDetails = 
       }
     }
   } else if (itemCategory) {
-    const cleanCat = itemCategory.replace(/features|feature/gi, '').trim().toLowerCase();
-    if (categories.has(cleanCat)) {
+    if (categories.has('all')) {
       hasCategoryMatch = true;
-      reasons.push(`category_${cleanCat}`);
+      reasons.push('category_all');
     } else {
-      const cats = extractCategoryKeywords(itemCategory);
-      for (const c of cats) {
-        if (categories.has(c)) {
-          hasCategoryMatch = true;
-          reasons.push(`category_${c}`);
-          break;
+      const cleanCat = itemCategory.replace(/features|feature/gi, '').trim().toLowerCase();
+      if (categories.has(cleanCat)) {
+        hasCategoryMatch = true;
+        reasons.push(`category_${cleanCat}`);
+      } else {
+        const cats = extractCategoryKeywords(itemCategory);
+        for (const c of cats) {
+          if (categories.has(c)) {
+            hasCategoryMatch = true;
+            reasons.push(`category_${c}`);
+            break;
+          }
         }
       }
     }

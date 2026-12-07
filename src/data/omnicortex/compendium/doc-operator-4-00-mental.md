@@ -8,7 +8,7 @@ isMasterDoc: false
 masterDocId: "doc-operator-4-00-metaphysics"
 category: "operator_rule"
 parent: "doc-operator-4-00-metaphysics"
-order: 249
+order: 240
 perspective: "operator"
 entry_type: "Metaphysics Discipline"
 tl: 3

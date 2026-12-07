@@ -36,7 +36,11 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - special-augmented
+  - special-dwarfism
   - ability-environmental-adaptation
+  - special-giant
+  - combat-tech-interface
 disadvantages:
   - disadvantage-species-anti-organic
 stigma: Severe Synthetic (-4 CP)
@@ -69,11 +73,106 @@ modifiers:
     value: 1
     mode: inherent
     description: 'Species Disadvantage: disadvantage-species-anti-organic'
+  - target: special-augmented
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-augmented'
+  - target: special-dwarfism
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-dwarfism'
   - target: ability-environmental-adaptation
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: ability-environmental-adaptation'
+  - target: special-giant
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-giant'
+  - target: combat-tech-interface
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-tech-interface'
+  - target: trait-adapted
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adapted'
+  - target: trait-alter-form-adv
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alter-form-adv'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-climber
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-climber'
+  - target: trait-digitigrade-ungulated
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-digitigrade-ungulated'
+  - target: trait-exoskeleton-heavy
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-heavy'
+  - target: trait-flight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-flight'
+  - target: trait-multidextrous-many-limbed
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-multidextrous-many-limbed'
+  - target: trait-prehensile-tail
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-prehensile-tail'
+  - target: trait-quadruped
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-quadruped'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-tech-assim
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-tech-assim'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
 traits:
   - trait-synthetic-base-traits
   - trait-adaptive-aspects
@@ -98,11 +197,35 @@ recommended_occupations:
   - Citizen
   - Representative
   - Builder
-keywords: 'directive-processing, medical-protocol, administrative-bot, precision-servant, etiquette'
+keywords: >-
+  directive-processing, medical-protocol, administrative-bot, precision-servant,
+  etiquette
 negative_keywords: 'rogue-anarchy, combat-frenzy, wilderness'
 description: >-
-  Independent robotic war-constructs built for Mekan defense that gained self-awareness, combining
-  Tech Assimilation with Adaptive Aspects.
+  Independent robotic war-constructs built for Mekan defense that gained
+  self-awareness, combining Tech Assimilation with Adaptive Aspects.
+recommended_traits:
+  - trait-adapted
+  - trait-alter-form-adv
+  - trait-bodyform-adaptation
+  - trait-climber
+  - trait-digitigrade-ungulated
+  - trait-exoskeleton-heavy
+  - trait-flight
+  - trait-multidextrous-many-limbed
+  - trait-prehensile-tail
+  - trait-quadruped
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-tech-assim
+  - trait-synthetic-weapon-opts
+recommended_skills:
+  - Heavy Energy
+  - Defense
+  - Tactics
+  - Engineer
+  - Intimidate
 ---
 # **1.03.Synthetics.Protocol — PROTOCOL (AWAKENED MEKAN WAR MACHINES) (*)**
 

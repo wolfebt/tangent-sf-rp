@@ -1,20 +1,21 @@
 ---
 id: "doc-architect-99-tech-augmentations-metaphysical"
-name: "Tech (Augmentations): Metaphysical"
+name: "Augmentations: Metaphysical (Meta-Tech)"
 fileName: "99.Tech.Augmentations.Metaphysical.md"
 relPath: "architect/technology/augmentations/99.Tech.Augmentations.Metaphysical.md"
 driveDocId: "1HlV-2rgWMpuE1koLFTNXCOSBgN6bo9NdCaHSLmlJngg"
-isMasterDoc: false
-masterDocId: "doc-architect-99-technology"
-category: "architect_matrix"
-parent: "doc-architect-99-technology"
-order: 44
-perspective: "architect"
-entry_type: "Tech Matrix (augmentations)"
+isMasterDoc: true
+masterDocId: "doc-architect-99-tech-augmentations-metaphysical"
+category: "gear_catalog"
+parent: "GEAR CATALOG (PREMADE ASSETS)"
+subsection: "Augmentations"
+order: 5
+perspective: "gear"
+entry_type: "Meta-Tech Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["architect","core-rules","modular-rule","technology","99.tech.augmentations.metaphysical","matrix"]
+tags: ["gear","core-rules","source-of-truth","augmentations","99.tech.augmentations.metaphysical","mechanics"]
 updatedAt: "2026-12-01T21:51:54.704Z"
 costs:
   bp: 0

@@ -8,7 +8,7 @@ isMasterDoc: true
 masterDocId: "doc-operator-4-00-metaphysics"
 category: "operator_rule"
 parent: "1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)"
-order: 242
+order: 233
 perspective: "operator"
 entry_type: "Core Rulebook"
 tl: 3

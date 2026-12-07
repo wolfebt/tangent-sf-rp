@@ -245,6 +245,7 @@ export const isSpeciesTraitIdentifier = (item) => {
 const CANONICAL_FEATURE_IDS = new Set([
   ...DEFAULT_FEATURES.map(f => f.id.toLowerCase()),
   'cat_ability_features',
+  'cat_all_features',
   'cat_combat_features',
   'cat_discipline_features',
   'cat_general_features',
@@ -255,6 +256,7 @@ const CANONICAL_FEATURE_IDS = new Set([
 const CANONICAL_FEATURE_NAMES = new Set([
   ...DEFAULT_FEATURES.map(f => f.name.toLowerCase()),
   'ability features',
+  'all features',
   'combat features',
   'discipline features',
   'general features',

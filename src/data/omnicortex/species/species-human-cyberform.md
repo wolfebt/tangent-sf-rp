@@ -36,13 +36,15 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - special-extreme-augmentations
+  - special-heavy-augmentations
   - general-regeneration
   - special-technologist
-  - special-heavy-augmentations
-  - special-extreme-augmentations
 disadvantages: []
 stigma: 'Xeno (-2 CP), Augmented (-4 CP)'
-tl_note: Narrative Origin TL 4 (Operator default TL 3; High Tech +10 CP Upgrade Suggestion).
+tl_note: >-
+  Narrative Origin TL 4 (Operator default TL 3; High Tech +10 CP Upgrade
+  Suggestion).
 tech_level: '4'
 meta_level: '3'
 homeworld: Secluded Outworld Solar System
@@ -61,6 +63,16 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
+  - target: special-extreme-augmentations
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-extreme-augmentations'
+  - target: special-heavy-augmentations
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-heavy-augmentations'
   - target: general-regeneration
     type: feature
     value: 1
@@ -71,16 +83,51 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-technologist'
-  - target: special-heavy-augmentations
-    type: feature
+  - target: trait-adaptive-features
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-heavy-augmentations'
-  - target: special-extreme-augmentations
-    type: feature
+    description: 'Recommended Species Trait: trait-adaptive-features'
+  - target: trait-adaptive-skill-set
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-extreme-augmentations'
+    description: 'Recommended Species Trait: trait-adaptive-skill-set'
+  - target: trait-ageless
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-ageless'
+  - target: trait-bodyform-mutation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-mutation'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
 traits:
   - trait-congenital-picotech
   - trait-bodyform-adaptation
@@ -104,11 +151,28 @@ recommended_occupations:
   - Soldier
   - Agent
   - Criminal
-keywords: 'cyborg, neural-socket, optic-hub, titanium-replacement, high-tech, nanite-repair'
+keywords: >-
+  cyborg, neural-socket, optic-hub, titanium-replacement, high-tech,
+  nanite-repair
 negative_keywords: 'nature-magic, emp-vulnerable, biological-purist, low-tech'
 description: >-
-  Transhuman enclaves born with congenital TL 4 picotech (Body Computer, PicoSurgeons, Smart Link)
-  and a lifelong 40-CP bonded personal AI.
+  Transhuman enclaves born with congenital TL 4 picotech (Body Computer,
+  PicoSurgeons, Smart Link) and a lifelong 40-CP bonded personal AI.
+recommended_traits:
+  - trait-adaptive-features
+  - trait-adaptive-skill-set
+  - trait-ageless
+  - trait-bodyform-mutation
+  - trait-immortal
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-weapon-opts
+recommended_skills:
+  - Computers
+  - Technology
+  - Medicine
+  - Engineer
 ---
 # **1.03.Humans.Cyberform — CYBERFORM (PICOTECH & AI-INTEGRATED HUMANS)**
 

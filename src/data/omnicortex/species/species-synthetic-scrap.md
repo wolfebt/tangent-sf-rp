@@ -36,7 +36,11 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - special-augmented
   - special-extreme-augmentations
+  - skill-gearhead
+  - special-heavy-augmentations
+  - skill-skill-focus
 disadvantages: []
 stigma: Typical Synthetic (-2 CP)
 tech_level: '4'
@@ -62,11 +66,56 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
+  - target: special-augmented
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-augmented'
   - target: special-extreme-augmentations
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-extreme-augmentations'
+  - target: skill-gearhead
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-gearhead'
+  - target: special-heavy-augmentations
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-heavy-augmentations'
+  - target: skill-skill-focus
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-skill-focus'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-tech-assim
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-tech-assim'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
 traits:
   - trait-synthetic-base-traits
   - trait-heavy-augmentation-salvage
@@ -93,8 +142,20 @@ recommended_occupations:
 keywords: 'kit-bashed, junkframe, welded-chassis, scrapper-survivor, improvised-parts'
 negative_keywords: 'luxury-sleek, factory-standard, pureblood'
 description: >-
-  Emancipated Androids rebuilt with mismatched aftermarket limbs and 4 CP of congenital Heavy
-  Augmentation salvage hardware at 0 Credits.
+  Emancipated Androids rebuilt with mismatched aftermarket limbs and 4 CP of
+  congenital Heavy Augmentation salvage hardware at 0 Credits.
+recommended_traits:
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-tech-assim
+  - trait-synthetic-weapon-opts
+recommended_skills:
+  - Salvager
+  - Engineer
+  - Defense
+  - Melee
+  - Stealth
 ---
 # **1.03.Synthetics.Scraps — Scraps (Repurposed & Salvaged Androids) (*)**
 

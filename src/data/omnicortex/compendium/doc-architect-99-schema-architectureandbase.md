@@ -8,7 +8,7 @@ isMasterDoc: false
 masterDocId: "doc-architect-99-schema-bastionlinterandvalidator"
 category: "architect_matrix"
 parent: "doc-architect-99-schema-bastionlinterandvalidator"
-order: 60
+order: 51
 perspective: "architect"
 entry_type: "JSON Schema Spec"
 tl: 3

@@ -46,11 +46,14 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - special-augmented
-  - general-lightning-calculator
-  - general-photographic-memory
+  - special-dwarfism
+  - special-giant
+  - ability-mighty-surge
+  - ability-potent-might
+  - skill-skill-focus
   - combat-tech-interface
-  - ability-indomitable-will
-  - general-quick
+  - combat-weapon-focus
+  - combat-weapon-specialization
 disadvantages: []
 stigma: Severe Synthetic (-4 CP)
 tech_level: '4'
@@ -91,31 +94,76 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-augmented'
-  - target: general-lightning-calculator
+  - target: special-dwarfism
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-lightning-calculator'
-  - target: general-photographic-memory
+    description: 'Recommended Feature: special-dwarfism'
+  - target: special-giant
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-photographic-memory'
+    description: 'Recommended Feature: special-giant'
+  - target: ability-mighty-surge
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-mighty-surge'
+  - target: ability-potent-might
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-potent-might'
+  - target: skill-skill-focus
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-skill-focus'
   - target: combat-tech-interface
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: combat-tech-interface'
-  - target: ability-indomitable-will
+  - target: combat-weapon-focus
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-indomitable-will'
-  - target: general-quick
+    description: 'Recommended Feature: combat-weapon-focus'
+  - target: combat-weapon-specialization
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-quick'
+    description: 'Recommended Feature: combat-weapon-specialization'
+  - target: trait-mighty-surge
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-mighty-surge'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-tech-assim
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-tech-assim'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
 traits:
   - trait-synthetic-base-traits
 species_traits:
@@ -141,8 +189,21 @@ recommended_occupations:
 keywords: 'awakened-industrial, free-droid, labor-rebel, heavy-mechanic, emancipated'
 negative_keywords: 'subservient-protocol, corporate-loyalty, factory-slave'
 description: >-
-  Sapient AGI industrial and military robots occupying rugged Medium portal frames with +4 Physical
-  attribute bonuses and utilitarian grit.
+  Sapient AGI industrial and military robots occupying rugged Medium portal
+  frames with +4 Physical attribute bonuses and utilitarian grit.
+recommended_traits:
+  - trait-mighty-surge
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-tech-assim
+  - trait-synthetic-weapon-opts
+recommended_skills:
+  - Engineer
+  - Defense
+  - Heavy Weapons
+  - Energy
+  - Laborer
 ---
 # **1.03.Synthetics.SentientMachine — Sentient Machine (Awakened Industrial & Military Robot) (*)**
 

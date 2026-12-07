@@ -36,14 +36,19 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - skill-stealthy
-  - skill-deceitful
   - special-acute-sense
+  - discipline-awakened
+  - skill-deceitful
   - cat_discipline_features
   - general-fast-heal
+  - skill-perceptive
+  - general-soar
+  - skill-stealthy
 disadvantages: []
 stigma: Fey (-2 CP)
-size_notes: Medium (Adolescent Elven guise 5.0–5.8 ft) / Fine (Luminous Wisp mote 1–6 in) = 0 CP net.
+size_notes: >-
+  Medium (Adolescent Elven guise 5.0–5.8 ft) / Fine (Luminous Wisp mote 1–6 in)
+  = 0 CP net.
 movement_notes: 30 ft (10 m) Groundspeed (Elven form) & 30 ft (10 m) Flightspeed (Good Hover).
 tech_level: '1'
 meta_level: '4'
@@ -63,21 +68,21 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
-  - target: skill-stealthy
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: skill-stealthy'
-  - target: skill-deceitful
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: skill-deceitful'
   - target: special-acute-sense
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-acute-sense'
+  - target: discipline-awakened
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-awakened'
+  - target: skill-deceitful
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-deceitful'
   - target: cat_discipline_features
     type: feature
     value: 1
@@ -88,6 +93,51 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-fast-heal'
+  - target: skill-perceptive
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-perceptive'
+  - target: general-soar
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-soar'
+  - target: skill-stealthy
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-stealthy'
+  - target: trait-advanced-sense
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-advanced-sense'
+  - target: trait-alter-form-elite
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alter-form-elite'
+  - target: trait-awakened-illusion
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-awakened-illusion'
+  - target: trait-awakened-mental
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-awakened-mental'
+  - target: trait-ether-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-ether-sight'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
 traits:
   - trait-asi-base-traits
   - trait-alter-form-adv
@@ -117,8 +167,21 @@ recommended_occupations:
 keywords: 'ethereal, intangible, light-form, phantasmal, stealth, infiltration, soundless'
 negative_keywords: 'loud, heavy-infantry, conspicuous, physical-labor'
 description: >-
-  Enigmatic twilight fey shifting seamlessly between a Fine mote of luminous ethereal light and a
-  silent adolescent Elven guise.
+  Enigmatic twilight fey shifting seamlessly between a Fine mote of luminous
+  ethereal light and a silent adolescent Elven guise.
+recommended_traits:
+  - trait-advanced-sense
+  - trait-alter-form-elite
+  - trait-awakened-illusion
+  - trait-awakened-mental
+  - trait-ether-sight
+  - trait-immortal
+recommended_skills:
+  - Stealth
+  - Bluff
+  - Disguise
+  - Attune
+  - Acting
 ---
 # **1.03.Asi.Whisper — WHISPER (LUMINOUS WISP SHIFTER ASI)**
 

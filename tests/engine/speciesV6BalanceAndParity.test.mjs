@@ -11,6 +11,7 @@ import { DEFAULT_SPECIES_TRAITS } from '../../src/data/speciesTraitsData.js';
 import { DEFAULT_SPECIES_DISADVANTAGES } from '../../src/data/speciesDisadvantagesData.js';
 import { DEFAULT_SPECIES_TYPES } from '../../src/data/speciesTypesData.js';
 import { DEFAULT_FEATURES } from '../../src/data/featuresData.js';
+import { ALL_CANONICAL_SKILLS } from '../../src/data/skillsData.js';
 import { SPECIES_TYPES } from '../../src/constants/species.js';
 import { categoryConfig } from '../../src/components/DBM/categoryConfig.js';
 
@@ -132,6 +133,127 @@ test('SSOT v6.309 Species & Lineage Straight-CP Balance and Parity', async (t) =
           `${label}: local CP (${sp.cp}) disagrees with staged v6 CP (${stagedCounterpart.cp})`
         );
       }
+    }
+  });
+
+  await t.test('4. Recommended features/traits, skills, and inherent trait parity', () => {
+    const validFeatureIds = new Set([
+      'cat_ability_features',
+      'cat_combat_features',
+      'cat_discipline_features',
+      'cat_general_features',
+      'cat_karma_features',
+      'cat_skill_features',
+      'cat_special_features',
+      'cat_all_features',
+      ...DEFAULT_FEATURES.map((f) => f.id)
+    ]);
+    const validTraitIds = new Set(DEFAULT_SPECIES_TRAITS.map((tr) => tr.id));
+    const canonicalSkillNames = new Set(ALL_CANONICAL_SKILLS.map((sk) => sk.name || sk.id));
+
+    const stagedSpecies = JSON.parse(
+      fs.readFileSync(path.join(stagingDatasetsDir, 'species.json'), 'utf8')
+    );
+
+    for (const sp of stagedSpecies) {
+      const inhTraits = new Set(Array.isArray(sp.traits) ? sp.traits : []);
+      const recTraits = Array.isArray(sp.recommended_traits) ? sp.recommended_traits : [];
+      const overlap = recTraits.filter((tr) => inhTraits.has(tr));
+      assert.deepEqual(overlap, [], `staged ${sp.queue_id} (${sp.name}): inherent traits overlap recommended_traits`);
+    }
+
+    for (const sp of DEFAULT_SPECIES) {
+      const label = `local ${sp.id} (${sp.name})`;
+      const inhTraits = new Set(Array.isArray(sp.traits) ? sp.traits : []);
+      const recTraits = Array.isArray(sp.recommended_traits) ? sp.recommended_traits : [];
+      const recFeatures = Array.isArray(sp.recommended_features) ? sp.recommended_features : [];
+
+      const overlap = recTraits.filter((tr) => inhTraits.has(tr));
+      assert.deepEqual(overlap, [], `${label}: inherent traits overlap recommended_traits`);
+
+      for (const rf of recFeatures) {
+        assert.ok(validFeatureIds.has(rf), `${label}: invalid recommended_features ID "${rf}"`);
+      }
+      for (const rt of recTraits) {
+        assert.ok(validTraitIds.has(rt), `${label}: invalid recommended_traits ID "${rt}"`);
+      }
+      for (const sk of sp.bonus_skill_choices || []) {
+        assert.ok(canonicalSkillNames.has(sk), `${label}: non-canonical bonus_skill_choices entry "${sk}"`);
+      }
+      for (const sk of sp.recommended_skills || []) {
+        assert.ok(canonicalSkillNames.has(sk), `${label}: non-canonical recommended_skills entry "${sk}"`);
+      }
+    }
+
+    const byQid = new Map(DEFAULT_SPECIES.map((s) => [s.queue_id, s]));
+    const byId = new Map(DEFAULT_SPECIES.map((s) => [s.id, s]));
+
+    const metafocusFoci = new Set([
+      'Summoning', 'Teleport', 'Elemental', 'Force', 'Chaos', 'Order',
+      'Phantasm', 'Shadow', 'Enhancement', 'Transmutation', 'Projection', 'Sense'
+    ]);
+    const metafocusAll = new Set(['Attune', ...metafocusFoci]);
+    const vocationSkills = new Set(
+      ALL_CANONICAL_SKILLS.filter((s) => s.subtype === 'vocation').map((s) => s.name || s.id)
+    );
+    const digonCombatSkills = new Set(['Defense', 'Melee', 'Ranged', 'Unarmed', 'Energy', 'Heavy Energy']);
+
+    for (const qid of ['Q-027', 'Q-034', 'Q-108']) {
+      const sp = byQid.get(qid);
+      assert.ok(sp && sp.bonus_skill_choices.length === 13, `${qid}: expected 13 Metafocus skills`);
+      for (const sk of sp.bonus_skill_choices) {
+        assert.ok(metafocusAll.has(sk), `${qid}: unexpected non-metaphysics skill "${sk}"`);
+      }
+    }
+
+    const davae = byQid.get('Q-064');
+    assert.ok(davae && davae.bonus_skill_choices.length === 12, 'Q-064 Davae: expected 12 Metafocus Focus skills');
+    for (const sk of davae.bonus_skill_choices) {
+      assert.ok(metafocusFoci.has(sk), `Q-064 Davae: unexpected non-focus skill "${sk}"`);
+    }
+
+    const dwerg = byQid.get('Q-053');
+    assert.ok(dwerg && dwerg.bonus_skill_choices.length === 27, 'Q-053 Dwerg: expected all 27 Vocation skills');
+    for (const sk of dwerg.bonus_skill_choices) {
+      assert.ok(vocationSkills.has(sk), `Q-053 Dwerg: unexpected non-Vocation skill "${sk}"`);
+    }
+
+    const digon = byQid.get('Q-065');
+    assert.ok(digon && digon.bonus_skill_choices.length === 6, 'Q-065 Digon: expected 6 Combat skills');
+    for (const sk of digon.bonus_skill_choices) {
+      assert.ok(digonCombatSkills.has(sk), `Q-065 Digon: unexpected skill "${sk}"`);
+    }
+
+    // Spot checks
+    const praeti = byQid.get('Q-110');
+    assert.ok(!praeti.recommended_features.includes('general-swimmer'), 'Praeti must not recommend general-swimmer');
+
+    const mobula = byQid.get('Q-107');
+    assert.ok(mobula.recommended_features.includes('general-swimmer'), 'Mobula must recommend general-swimmer');
+    assert.ok(mobula.recommended_traits.includes('trait-aquatic'), 'Mobula must recommend trait-aquatic');
+
+    const alterian = byQid.get('Q-024');
+    assert.ok(alterian.recommended_features.includes('general-eidetic-memory'), 'Alterian must recommend general-eidetic-memory');
+    assert.ok(!alterian.recommended_features.includes('general-lightning-calculator'), 'Alterian must not recommend general-lightning-calculator');
+
+    for (const qid of ['Q-083', 'Q-084', 'Q-113']) {
+      const sp = byQid.get(qid);
+      assert.ok(sp.traits.includes('trait-non-typical-anatomy'), `${qid} must use trait-non-typical-anatomy`);
+      assert.ok(!sp.traits.includes('trait-non-living'), `${qid} must not use trait-non-living`);
+    }
+    assert.ok(byQid.get('Q-113').traits.includes('trait-atmosphere-variant'), 'Q-113 Thorn must use trait-atmosphere-variant');
+
+    const humansBase = byQid.get('Q-044');
+    assert.equal(humansBase.bonus_recommended_features, 2, 'Q-044 Humans (Base) must have bonus_recommended_features === 2');
+    assert.equal(humansBase.bonus_skills, 10, 'Q-044 Humans (Base) must have bonus_skills === 10');
+
+    const geneBase = byId.get('species-gene-base');
+    assert.ok(geneBase, 'species-gene-base must exist in DEFAULT_SPECIES');
+    for (const expectedRf of ['cat_ability_features', 'combat-ambidextrous', 'skill-attractive', 'general-fast-heal', 'special-low-light-vision', 'special-scent', 'special-resistance', 'ability-toxic-resistance']) {
+      assert.ok(geneBase.recommended_features.includes(expectedRf), `species-gene-base missing recommended feature ${expectedRf}`);
+    }
+    for (const expectedRt of ['trait-adapted', 'trait-fast-heal', 'trait-low-light-vision', 'trait-longevity', 'trait-scent', 'trait-healthy', 'trait-hardy']) {
+      assert.ok(geneBase.recommended_traits.includes(expectedRt), `species-gene-base missing recommended trait ${expectedRt}`);
     }
   });
 });

@@ -40,14 +40,17 @@ recommended_features:
   - special-darksight
   - skill-deceitful
   - general-fast-heal
+  - general-jack-of-all-trades
+  - skill-persuasive
   - general-regeneration
   - skill-silver-tongue
   - skill-stealthy
   - skill-trustworthy
-  - general-jack-of-all-trades
 disadvantages: []
 stigma: 'Shifter (-2 CP), Xeno (-2 CP)'
-ml_note: Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade Suggestion).
+ml_note: >-
+  Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade
+  Suggestion).
 tech_level: '3'
 meta_level: '4'
 homeworld: Altheria / Displaced Enclave Sectors
@@ -86,6 +89,16 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-fast-heal'
+  - target: general-jack-of-all-trades
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-jack-of-all-trades'
+  - target: skill-persuasive
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-persuasive'
   - target: general-regeneration
     type: feature
     value: 1
@@ -106,11 +119,41 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-trustworthy'
-  - target: general-jack-of-all-trades
-    type: feature
+  - target: trait-adaptive-aspects
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-jack-of-all-trades'
+    description: 'Recommended Species Trait: trait-adaptive-aspects'
+  - target: trait-adaptive-skill-set
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adaptive-skill-set'
+  - target: trait-ageless
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-ageless'
+  - target: trait-alter-form-adv
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alter-form-adv'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
+  - target: trait-obfuscate
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-obfuscate'
 traits:
   - trait-aeld-lineage-traits
   - trait-alter-form-basic
@@ -135,11 +178,27 @@ recommended_occupations:
   - Criminal
   - Scout
   - Entertainer
-keywords: 'shapechanger, mimicry, espionage, stealth, deceptive, adaptive, infiltrator, elusive'
+keywords: >-
+  shapechanger, mimicry, espionage, stealth, deceptive, adaptive, infiltrator,
+  elusive
 negative_keywords: 'inflexible, heavy-armor, conspicuous, loud, static-form'
 description: >-
-  Originating from Clan Silvermoon on Altheria, Doppelgangers are arcane-forged shapeshifting Aeld
-  combining Alter Form stealth with innate Sense Evil.
+  Originating from Clan Silvermoon on Altheria, Doppelgangers are arcane-forged
+  shapeshifting Aeld combining Alter Form stealth with innate Sense Evil.
+recommended_traits:
+  - trait-adaptive-aspects
+  - trait-adaptive-skill-set
+  - trait-ageless
+  - trait-alter-form-adv
+  - trait-bodyform-adaptation
+  - trait-immortal
+  - trait-obfuscate
+recommended_skills:
+  - Disguise
+  - Bluff
+  - Stealth
+  - Diplomacy
+  - Insight
 ---
 # **1.03.Aeld.Doppelganger — DOPPELGANGER (SILVERMOON SHIFTERS)**
 

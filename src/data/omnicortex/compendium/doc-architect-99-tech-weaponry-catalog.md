@@ -1,20 +1,21 @@
 ---
 id: "doc-architect-99-tech-weaponry-catalog"
-name: "Tech (Weaponry): Catalog"
+name: "Master Weapons & Ammunition Catalog"
 fileName: "99.Tech.Weaponry.Catalog.md"
 relPath: "architect/technology/weaponry/99.Tech.Weaponry.Catalog.md"
 driveDocId: "1bMO6g8-Jyk7hR2rxWc1OzUP6Q8XSAp7f4QN5w0P535g"
-isMasterDoc: false
-masterDocId: "doc-architect-99-technology"
-category: "architect_matrix"
-parent: "doc-architect-99-technology"
-order: 37
-perspective: "architect"
-entry_type: "Tech Matrix (weaponry)"
+isMasterDoc: true
+masterDocId: "doc-architect-99-tech-weaponry-catalog"
+category: "gear_catalog"
+parent: "GEAR CATALOG (PREMADE ASSETS)"
+subsection: "Weapons"
+order: 7
+perspective: "gear"
+entry_type: "Weapons Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["architect","core-rules","modular-rule","technology","99.tech.weaponry.catalog","matrix"]
+tags: ["gear","core-rules","source-of-truth","weapons","99.tech.weaponry.catalog","mechanics"]
 updatedAt: "2026-12-01T21:51:54.724Z"
 costs:
   bp: 0

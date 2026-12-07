@@ -42,7 +42,10 @@ recommended_features:
   - discipline-awakened
   - skill-educated
   - general-endurance
+  - ability-great-fortitude
   - skill-self-sufficient
+  - skill-stout
+  - general-tough
 disadvantages: []
 stigma: Minor Appearance — Blue Skin (-1 CP)
 tech_level: '3'
@@ -88,11 +91,36 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-endurance'
+  - target: ability-great-fortitude
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-great-fortitude'
   - target: skill-self-sufficient
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-self-sufficient'
+  - target: skill-stout
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-stout'
+  - target: general-tough
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-tough'
+  - target: trait-longevity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-longevity'
+  - target: trait-reduced-sustenance
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-reduced-sustenance'
 traits:
   - trait-improved-great-fortitude
 species_traits:
@@ -117,8 +145,16 @@ recommended_occupations:
 keywords: 'radiation-immune, colloidal-silver, heavy-worlder, resilient, miner'
 negative_keywords: 'fragile, luxury, delicate, light-gravity'
 description: >-
-  Recognizable by cerulean-to-slate dermal tones from systemic aether-infused silver, Argynts boast
-  remarkable fortitude and resonance aptitude.
+  Recognizable by cerulean-to-slate dermal tones from systemic aether-infused
+  silver, Argynts boast remarkable fortitude and resonance aptitude.
+recommended_traits:
+  - trait-longevity
+  - trait-reduced-sustenance
+recommended_skills:
+  - Attune
+  - Technology
+  - Science
+  - Academics
 ---
 # **1.03.Humans.Argynt — ARGYNT (AETHER-TOUCHED HUMANS) (E)**
 

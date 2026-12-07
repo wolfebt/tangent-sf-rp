@@ -41,10 +41,66 @@ const normalizeSize = (s) => {
 };
 const normalizeMove = (m) => (Array.isArray(m) ? m : [m || 'species_movement-bipedal']);
 
+const METAFOCUS_FOCI = [
+  'Summoning',
+  'Teleport',
+  'Elemental',
+  'Force',
+  'Chaos',
+  'Order',
+  'Phantasm',
+  'Shadow',
+  'Enhancement',
+  'Transmutation',
+  'Projection',
+  'Sense'
+];
+const METAFOCUS_ALL = ['Attune', ...METAFOCUS_FOCI];
+const VOCATION_SKILLS = [
+  'Administrator',
+  'Alchemist',
+  'Ambassador',
+  'Architect',
+  'Archivist',
+  'Armorer',
+  'Artist',
+  'Artificer',
+  'Broker',
+  'Celebrity',
+  'Constable',
+  'Courtesan',
+  'Culinarian',
+  'Demolitionist',
+  'Electrician',
+  'Engineer',
+  'Farmer',
+  'Groundskeeper',
+  'Handler',
+  'Laborer',
+  'Mechanic',
+  'Researcher',
+  'Salvager',
+  'Soldier',
+  'Tailor',
+  'Transporter',
+  'Weaponsmith'
+];
+const COMBAT_SKILLS = [
+  'Defense',
+  'Melee',
+  'Ranged',
+  'Unarmed',
+  'Ballistic',
+  'Heavy Weapons',
+  'Energy',
+  'Heavy Energy'
+];
+
 const buildModifiers = ({
   attrMap,
   bonusAttributes = 0,
   bonusSkills = 0,
+  skillPoolTarget = 'Any',
   disadvantages = [],
   recommendedFeatures = [],
   recommendedTraits = []
@@ -70,11 +126,13 @@ const buildModifiers = ({
   }
   if (bonusSkills > 0) {
     mods.push({
-      target: 'Any',
+      target: skillPoolTarget || 'Any',
       type: 'skill',
       value: bonusSkills,
       mode: 'bonus_pool',
-      description: `+${bonusSkills} Skill Points`
+      description: skillPoolTarget && skillPoolTarget !== 'Any'
+        ? `+${bonusSkills} ${skillPoolTarget} Skill Points`
+        : `+${bonusSkills} Skill Points`
     });
   }
   for (const d of disadvantages) {
@@ -171,6 +229,7 @@ const sp = (cfg) => {
       attrMap,
       bonusAttributes: bonus_attribute_points,
       bonusSkills: bonus_skills,
+      skillPoolTarget: cfg.skillPoolTarget || 'Any',
       disadvantages,
       recommendedFeatures: recommended_features,
       recommendedTraits: recommended_traits
@@ -424,7 +483,7 @@ export const LINEAGE_HUB_V6_MECHANICS = {
       'trait-fast-heal',
       'trait-flight',
       'trait-immortal',
-      'trait-non-living',
+      'trait-non-typical-anatomy',
       'trait-regeneration',
       'trait-semi-corporeal',
       'trait-telepathy-special'
@@ -488,7 +547,23 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Attune', 'Diplomacy', 'Insight', 'History', 'Academics'],
     species_skills_raw: '+20 Any Skills (20 CP)',
     traits: ['trait-aeld-lineage-traits'],
-    recommended_features: ['special-acute-sense', 'combat-agile-wrestling', 'discipline-awakened', 'combat-combat-expertise', 'special-darksight', 'general-lightning-calculator', 'special-low-light-vision', 'skill-magical-aptitude', 'skill-skill-specialization', 'combat-weapon-specialization', 'combat-combat-specialist'],
+    recommended_features: [
+      'special-acute-sense',
+      'combat-agile-wrestling',
+      'discipline-awakened',
+      'combat-combat-expertise',
+      'combat-combat-specialist',
+      'special-darksight',
+      'general-eidetic-memory',
+      'ability-indomitable-will',
+      'special-low-light-vision',
+      'skill-magical-aptitude',
+      'discipline-special-ability',
+      'special-sense',
+      'skill-skill-focus',
+      'skill-skill-specialization',
+      'combat-weapon-specialization'
+    ],
     stigma: 'Minor Xeno (-1 CP)',
     tech_level: '3',
     meta_level: '4',
@@ -497,6 +572,15 @@ export const SPECIES_V6_MECHANICS = {
     senses: 'Low-light and refined arcane perception; Awakened (Arcane — Intellect).',
     immunities: 'Immune to mundane Sleep Effects (4-hr trance).',
     cp: 34,
+    recommended_traits: [
+      'trait-adapted',
+      'trait-ageless',
+      'trait-amphibious',
+      'trait-flight',
+      'trait-longevity',
+      'trait-martial-arts',
+      'trait-reduced-sustenance'
+    ],
     description: 'Alterian Celestine Aeld value historical, philosophical, and arcane mastery while serving as interstellar mediators and alliance-builders.'
   }),
   'Q-025': sp({
@@ -510,7 +594,18 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Disguise', 'Bluff', 'Stealth', 'Diplomacy', 'Insight'],
     species_skills_raw: '+5 Any Skills (5 CP)',
     traits: ['trait-aeld-lineage-traits', 'trait-alter-form-basic', 'trait-sense-evil'],
-    recommended_features: ['discipline-awakened', 'special-darksight', 'skill-deceitful', 'general-fast-heal', 'general-regeneration', 'skill-silver-tongue', 'skill-stealthy', 'skill-trustworthy', 'general-jack-of-all-trades'],
+    recommended_features: [
+      'discipline-awakened',
+      'special-darksight',
+      'skill-deceitful',
+      'general-fast-heal',
+      'general-jack-of-all-trades',
+      'skill-persuasive',
+      'general-regeneration',
+      'skill-silver-tongue',
+      'skill-stealthy',
+      'skill-trustworthy'
+    ],
     stigma: 'Shifter (-2 CP), Xeno (-2 CP)',
     tech_level: '3',
     meta_level: '4',
@@ -519,6 +614,15 @@ export const SPECIES_V6_MECHANICS = {
     senses: 'Sense Evil (60 ft / 20 m uncontrolled); Awakened (Arcane — Intellect).',
     immunities: 'Immune to mundane Sleep Effects (4-hr trance).',
     cp: 16,
+    recommended_traits: [
+      'trait-adaptive-aspects',
+      'trait-adaptive-skill-set',
+      'trait-ageless',
+      'trait-alter-form-adv',
+      'trait-bodyform-adaptation',
+      'trait-immortal',
+      'trait-obfuscate'
+    ],
     description: 'Originating from Clan Silvermoon on Altheria, Doppelgangers are arcane-forged shapeshifting Aeld combining Alter Form stealth with innate Sense Evil.'
   }),
   'Q-026': sp({
@@ -535,7 +639,18 @@ export const SPECIES_V6_MECHANICS = {
     traits: ['trait-aeld-lineage-traits', 'trait-dragonkin-traits'],
     bonus_features: 1,
     bonus_feature_choices: ['Dragonkin Bloodline or Martial Feature'],
-    recommended_features: ['special-energy-resistance', 'general-fearless', 'general-tough', 'ability-great-fortitude'],
+    recommended_features: [
+      'discipline-awakened',
+      'cat_discipline_features',
+      'special-energy-resistance',
+      'general-fearless',
+      'ability-great-fortitude',
+      'skill-headstrong',
+      'special-natural-weapons',
+      'skill-persuasive',
+      'general-tough',
+      'skill-veiled-threat'
+    ],
     stigma: 'Dragonkin (-4 CP), Xeno (-2 CP)',
     tech_level: '3',
     meta_level: '4',
@@ -544,6 +659,19 @@ export const SPECIES_V6_MECHANICS = {
     senses: 'Low-Light Vision and Sharp Senses (+2 Insight, +2 Alertness).',
     immunities: 'Immune to mundane Sleep Effects (4-hr trance).',
     cp: 28,
+    recommended_traits: [
+      'trait-draconic',
+      'trait-dragon-breath',
+      'trait-dragon-eyes',
+      'trait-dragon-mind',
+      'trait-dragon-senses',
+      'trait-dragon-wings',
+      'trait-energy-resist',
+      'trait-exoskeleton-partial',
+      'trait-exoskeleton-light',
+      'trait-exoskeleton-heavy',
+      'trait-natural-weapons'
+    ],
     description: 'Scaled Draconian Aeld unite elven longevity and arcane intellect with innate dragonkin scales, sharp senses, and 1d6+STR natural weapons.'
   }),
   'Q-027': sp({
@@ -555,10 +683,19 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { intellect: 1, charisma: -1 },
     bonus_attribute_points: 1,
     bonus_skills: 10,
-    bonus_skill_choices: ['Attune', 'Stealth', 'Metaphysics', 'Intimidate'],
+    bonus_skill_choices: METAFOCUS_ALL,
     species_skills_raw: '+10 Metaphysical Discipline Skills (10 CP)',
     traits: ['trait-aeld-lineage-traits', 'trait-dark-sight'],
-    recommended_features: ['cat_ability_features', 'special-acute-sense', 'discipline-awakened', 'special-darksight', 'general-lightning-calculator', 'special-low-light-vision', 'skill-magical-aptitude'],
+    recommended_features: [
+      'cat_ability_features',
+      'special-acute-sense',
+      'discipline-awakened',
+      'general-eidetic-memory',
+      'special-low-light-vision',
+      'skill-magical-aptitude',
+      'discipline-special-ability',
+      'special-sense'
+    ],
     stigma: 'Xeno (-2 CP), Supremacist (-2 CP)',
     tech_level: '3',
     meta_level: '4',
@@ -567,6 +704,21 @@ export const SPECIES_V6_MECHANICS = {
     senses: 'Darksight out to 60 ft / 20 m.',
     immunities: 'Immune to mundane Sleep Effects (4-hr trance).',
     cp: 18,
+    recommended_skills: [
+      'Attune',
+      'Elemental',
+      'Shadow',
+      'Force'
+    ],
+    skillPoolTarget: 'Metaphysical Discipline',
+    recommended_traits: [
+      'trait-longevity',
+      'trait-reduced-sustenance',
+      'trait-alter-form-basic',
+      'trait-alter-form-adv',
+      'trait-bodyform-adaptation',
+      'trait-bodyform-mutation'
+    ],
     description: 'Reclusive Kovian Nocturne Aeld hail from sunless Umbra Sector citadels, pairing umbral Darksight and discipline focus with rigid Tribunal doctrine.'
   }),
   'Q-028': sp({
@@ -580,7 +732,21 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Survival', 'Nature', 'Stealth', 'Alertness', 'Melee'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-awakened-nature', 'trait-ageless', 'trait-sleepless', 'trait-alter-form-adv', 'trait-mutation'],
-    recommended_features: ['special-acute-sense', 'general-camouflage', 'combat-combat-reflexes', 'special-companion', 'special-danger-sense', 'special-natural-weapons', 'general-regeneration', 'general-tracker', 'special-wild-speech', 'ability-environmental-adaptation', 'skill-naturalist'],
+    recommended_features: [
+      'special-acute-sense',
+      'ability-environmental-adaptation',
+      'general-camouflage',
+      'combat-combat-reflexes',
+      'special-companion',
+      'special-danger-sense',
+      'special-natural-weapons',
+      'skill-naturalist',
+      'general-nimble-moves',
+      'general-regeneration',
+      'skill-self-sufficient',
+      'general-tracker',
+      'special-wild-speech'
+    ],
     stigma: 'Feral (-4 CP), Xeno (-2 CP)',
     tech_level: '1',
     tl_note: 'Narrative Origin TL 1 (Operator default TL 3 at 0 CP).',
@@ -590,6 +756,13 @@ export const SPECIES_V6_MECHANICS = {
     senses: 'Low-light keen wilderness perception and Nature Awakening.',
     immunities: 'Ageless and Sleepless.',
     cp: 25,
+    recommended_traits: [
+      'trait-adapted',
+      'trait-acute-senses',
+      'trait-animal-affinity',
+      'trait-camouflage',
+      'trait-natural-weapons'
+    ],
     description: 'Ancient untamed Vajar Aeld evolved beyond the Reach, replacing settled Base Heritage with Ageless immortality, animal shapeshifting, and feral mutations.'
   }),
 
@@ -608,13 +781,27 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Acrobatics', 'Stealth', 'Alertness', 'Athletics'],
     species_skills_raw: '+5 Any Skills (5 CP)',
     traits: ['trait-asi-base-traits', 'trait-tail', 'trait-climber', 'trait-quick', 'trait-adapted', 'trait-advanced-sense'],
-    recommended_features: ['skill-attractive', 'discipline-awakened', 'special-danger-sense', 'general-fast-heal', 'general-regeneration', 'special-wild-speech', 'ability-environmental-adaptation'],
+    recommended_features: [
+      'skill-attractive',
+      'discipline-awakened',
+      'special-danger-sense',
+      'ability-environmental-adaptation',
+      'general-fast-heal',
+      'skill-naturalist',
+      'general-regeneration',
+      'special-wild-speech'
+    ],
     stigma: 'Fey (-2 CP), Xeno (-2 CP)',
     movement_notes: '50 ft (17 m) Groundspeed & 50 ft (17 m) Climbspeed (+10 ft Quick + +10 ft Fast Move; +1 Initiative via Quick).',
     tech_level: '3',
     meta_level: '4',
     homeworld: 'Old-Growth Canopy Worlds & Sylvan Rift Sanctuaries',
     cp: 27,
+    recommended_traits: [
+      'trait-bonded-terrain',
+      'trait-camouflage',
+      'trait-immortal'
+    ],
     description: 'Arboreal sciurine Asi with a dynamic prehensile split tail, rapid canopy climbing speed, and parallel spatial awareness.'
   }),
   'Q-031': sp({
@@ -631,7 +818,14 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Attune', 'Nature', 'Stealth', 'Acting', 'Diplomacy'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-asi-base-traits', 'trait-awakened-nature', 'trait-flight'],
-    recommended_features: ['cat_discipline_features', 'general-fast-heal', 'general-regeneration', 'special-wild-speech', 'skill-naturalist'],
+    recommended_features: [
+      'cat_discipline_features',
+      'skill-animal-affinity',
+      'general-fast-heal',
+      'skill-naturalist',
+      'general-regeneration',
+      'special-wild-speech'
+    ],
     stigma: 'Xeno (-2 CP), Fae (-2 CP)',
     size_notes: 'Diminutive (max 5 in / 12.7 cm; +8 AGI, -8 STR, +8 Size Combat Mod bundled in Diminutive).',
     movement_notes: '30 ft (10 m) Flightspeed (Good Hover via dragonfly wings) & 10 ft (3 m) Groundspeed.',
@@ -639,6 +833,10 @@ export const SPECIES_V6_MECHANICS = {
     meta_level: '5',
     homeworld: 'Verdant Sanctuaries & Pocket-Dimension Enclaves',
     cp: 34,
+    recommended_traits: [
+      'trait-animal-affinity',
+      'trait-immortal'
+    ],
     description: 'Diminutive five-inch winged fey channeling innate Nature Resonance to harmonize flora, spores, and micro-ecosystems.'
   }),
   'Q-032': sp({
@@ -656,7 +854,13 @@ export const SPECIES_V6_MECHANICS = {
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-asi-base-traits', 'trait-awakened-arcane', 'trait-telepathy-special', 'trait-flight', 'trait-dark-sight', 'trait-natural-weapons', 'trait-prehensile-feet'],
     disadvantages: ['disadvantage-species-armless'],
-    recommended_features: ['discipline-awakened', 'general-fast-heal', 'cat_karma_features', 'general-regeneration', 'cat_discipline_features'],
+    recommended_features: [
+      'discipline-awakened',
+      'cat_discipline_features',
+      'general-fast-heal',
+      'cat_karma_features',
+      'general-regeneration'
+    ],
     stigma: 'Xeno (-2 CP), Animal (-2 CP)',
     size_notes: 'Tiny (1 to 2 ft / 0.30 to 0.61 m true avian; +4 AGI, -4 STR bundled in Tiny; Armless [-4 CP]).',
     movement_notes: '30 ft (10 m) Flightspeed (Good Hover) & 10 ft (3 m) Groundspeed.',
@@ -664,6 +868,10 @@ export const SPECIES_V6_MECHANICS = {
     meta_level: '5',
     homeworld: 'Frodleikr & Nocturnal Woodland Sanctuaries',
     cp: 43,
+    recommended_traits: [
+      'trait-ether-sight',
+      'trait-immortal'
+    ],
     description: 'Tiny true avian Asi shimmering with arcane light, pairing razor intellect and telepathy with prehensile talons and hover flight.'
   }),
   'Q-033': sp({
@@ -678,13 +886,29 @@ export const SPECIES_V6_MECHANICS = {
     bonus_attribute_points: 1,
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-asi-base-traits', 'trait-climber', 'trait-alter-form-basic', 'trait-awakened-nature'],
-    recommended_features: ['skill-animal-affinity', 'general-assessment', 'discipline-awakened', 'special-danger-sense', 'general-fast-heal', 'general-regeneration', 'general-quick', 'skill-perceptive', 'general-runner'],
+    recommended_features: [
+      'skill-animal-affinity',
+      'general-assessment',
+      'discipline-awakened',
+      'special-danger-sense',
+      'general-fast-heal',
+      'skill-perceptive',
+      'general-quick',
+      'general-regeneration',
+      'general-runner'
+    ],
     stigma: 'Animal (-2 CP), Xeno (-2 CP)',
     size_notes: 'Small true leporid-felid form (2.3 to 3.3 ft) / Medium unique humanoid Guise.',
     tech_level: '0',
     meta_level: '4',
     homeworld: 'Deep Forests & Moon-Touched Wilds',
     cp: 19,
+    recommended_traits: [
+      'trait-alternate-form',
+      'trait-alter-form-adv',
+      'trait-animal-affinity',
+      'trait-immortal'
+    ],
     description: 'Calm, observant fey diplomats whose small true form adopts a bespoke Medium humanoid Guise to trade and negotiate across the galaxy.'
   }),
   'Q-034': sp({
@@ -698,12 +922,21 @@ export const SPECIES_V6_MECHANICS = {
     speeds: '30 ft (10 m) Telekinetic Hover Flightspeed, 0 ft Groundspeed',
     attributes: { intellect: 1 },
     bonus_skills: 10,
-    bonus_skill_choices: ['Attune', 'Metaphysics', 'Academics', 'Investigation'],
+    bonus_skill_choices: METAFOCUS_ALL,
     species_skills_raw: '+10 Metaphysical Discipline Skills (10 CP)',
     traits: ['trait-asi-base-traits', 'trait-awakened-energy', 'trait-awakened-illusion', 'trait-flight', 'trait-non-living', 'trait-telekinesis', 'trait-photographic-memory'],
     disadvantages: ['disadvantage-species-limbless'],
     inherent_features: [],
-    recommended_features: ['cat_discipline_features', 'skill-educated', 'skill-scholar'],
+    recommended_features: [
+      'discipline-awakened',
+      'cat_discipline_features',
+      'skill-educated',
+      'skill-magical-aptitude',
+      'skill-perceptive',
+      'skill-researcher',
+      'skill-scholar',
+      'general-soar'
+    ],
     stigma: 'Severe Xeno (-6 CP)',
     size_notes: 'Diminutive (6 to 12 in / 15.2 to 30.5 cm floating gemstone; Limbless [-9 CP]; Non-Living 60 SP).',
     movement_notes: '30 ft (10 m) Telekinetic Hover Flightspeed (Good); 0 ft Groundspeed.',
@@ -711,6 +944,18 @@ export const SPECIES_V6_MECHANICS = {
     meta_level: '5',
     homeworld: 'High-Resonance Crystalline Geode Worlds',
     cp: 33,
+    recommended_skills: [
+      'Attune',
+      'Force',
+      'Shadow',
+      'Sense'
+    ],
+    skillPoolTarget: 'Metaphysical Discipline',
+    recommended_traits: [
+      'trait-advanced-sense',
+      'trait-ether-sight',
+      'trait-immortal'
+    ],
     description: 'Non-living crystalline elemental fey resembling floating gemstones, manipulating their surroundings via effortless telekinesis, Force, and Illusion.'
   }),
   'Q-035': sp({
@@ -724,13 +969,29 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { agility: 1, wisdom: 1 },
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-asi-base-traits', 'trait-awakened-nature', 'trait-quick-and-quadruped'],
-    recommended_features: ['special-acute-sense', 'cat_discipline_features', 'general-fast-heal', 'ability-lightning-reflexes', 'skill-stealthy'],
+    recommended_features: [
+      'special-acute-sense',
+      'skill-animal-affinity',
+      'special-danger-sense',
+      'cat_discipline_features',
+      'skill-magical-aptitude',
+      'skill-perceptive',
+      'general-runner',
+      'skill-stealthy',
+      'general-tracker'
+    ],
     stigma: 'Xeno (-2 CP), Seclusionist (-1 CP)',
     movement_notes: '50 ft (17 m) Groundspeed (+10 ft Quadruped + +10 ft Quick; +4 Stability, +1 Initiative).',
     tech_level: '1',
     meta_level: '5',
     homeworld: 'Secluded Primeval Forest Worlds',
     cp: 24,
+    recommended_traits: [
+      'trait-advanced-sense',
+      'trait-animal-affinity',
+      'trait-immortal',
+      'trait-leaper'
+    ],
     description: 'Graceful cervine-centaurid fey uniting a sylvan humanoid upper torso with a swift four-legged gazelle lower frame and primeval Nature attunement.'
   }),
   'Q-036': sp({
@@ -747,7 +1008,16 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Stealth', 'Bluff', 'Disguise', 'Attune', 'Acting'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-asi-base-traits', 'trait-alter-form-adv', 'trait-alternate-form', 'trait-awakened-nature', 'trait-silent', 'trait-flight'],
-    recommended_features: ['skill-stealthy', 'skill-deceitful', 'special-acute-sense', 'cat_discipline_features', 'general-fast-heal'],
+    recommended_features: [
+      'special-acute-sense',
+      'discipline-awakened',
+      'skill-deceitful',
+      'cat_discipline_features',
+      'general-fast-heal',
+      'skill-perceptive',
+      'general-soar',
+      'skill-stealthy'
+    ],
     stigma: 'Fey (-2 CP)',
     size_notes: 'Medium (Adolescent Elven guise 5.0–5.8 ft) / Fine (Luminous Wisp mote 1–6 in) = 0 CP net.',
     movement_notes: '30 ft (10 m) Groundspeed (Elven form) & 30 ft (10 m) Flightspeed (Good Hover).',
@@ -755,6 +1025,14 @@ export const SPECIES_V6_MECHANICS = {
     meta_level: '4',
     homeworld: 'Bioluminescent Twilight Worlds',
     cp: 36,
+    recommended_traits: [
+      'trait-advanced-sense',
+      'trait-alter-form-elite',
+      'trait-awakened-illusion',
+      'trait-awakened-mental',
+      'trait-ether-sight',
+      'trait-immortal'
+    ],
     description: 'Enigmatic twilight fey shifting seamlessly between a Fine mote of luminous ethereal light and a silent adolescent Elven guise.'
   }),
   'Q-037': sp({
@@ -769,13 +1047,27 @@ export const SPECIES_V6_MECHANICS = {
     bonus_attribute_points: 1,
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-asi-base-traits', 'trait-animal-affinity', 'trait-climber', 'trait-alter-form-adv', 'trait-awakened-nature'],
-    recommended_features: ['general-assessment', 'discipline-awakened', 'special-danger-sense', 'general-fast-heal', 'general-regeneration', 'general-quick', 'skill-perceptive', 'general-runner', 'special-wild-speech'],
+    recommended_features: [
+      'general-assessment',
+      'discipline-awakened',
+      'special-danger-sense',
+      'general-fast-heal',
+      'skill-perceptive',
+      'general-quick',
+      'general-regeneration',
+      'general-runner',
+      'special-wild-speech'
+    ],
     stigma: 'Animal (-2 CP), Xeno (-2 CP)',
     size_notes: 'Small true woodland form (2.3 to 3.3 ft) / Small or Medium totemic animal guise (0 CP net).',
     tech_level: '0',
     meta_level: '4',
     homeworld: 'Deep Forests & Moon-Touched Wilds',
     cp: 20,
+    recommended_traits: [
+      'trait-alternate-form',
+      'trait-immortal'
+    ],
     description: 'Koban kin-lineage of mottled woodland shifters that bond with totemic beasts and assume true animal forms rather than humanoid guises.'
   }),
 
@@ -793,13 +1085,33 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Attune', 'Unarmed', 'Stealth', 'Acrobatics'],
     species_skills_raw: '+5 Any Skills (5 CP)',
     traits: ['trait-auluran-base-traits', 'trait-awakened-psychic', 'trait-climber', 'trait-martial-arts', 'trait-quick'],
-    recommended_features: ['discipline-awakened', 'general-fast-heal', 'special-natural-weapons', 'general-runner', 'ability-tolerance', 'general-tough'],
+    recommended_features: [
+      'special-acute-sense',
+      'discipline-aptitude',
+      'special-augmented',
+      'discipline-centering',
+      'cat_combat_features',
+      'special-darksight',
+      'cat_discipline_features',
+      'skill-graceful',
+      'skill-perceptive',
+      'general-quicker',
+      'cat_skill_features',
+      'skill-steady',
+      'combat-tech-interface',
+      'special-telepathy'
+    ],
     stigma: 'Xeno (-2 CP)',
     movement_notes: '40 ft (13 m) Groundspeed (+1 Initiative via Quick) & 30 ft (10 m) Climbspeed (Climber).',
     tech_level: '4',
     meta_level: '4',
     homeworld: 'Great Garden Worlds & New Home (World-Tree)',
     cp: 30,
+    recommended_traits: [
+      'trait-dark-sight',
+      'trait-telepathic',
+      'trait-thermal-sight'
+    ],
     description: 'Slender, psychic feline humanoids forming the spiritual apex of the Auluran Chorus, combining agility, climbing mastery, and martial arts.'
   }),
   'Q-040': sp({
@@ -818,7 +1130,22 @@ export const SPECIES_V6_MECHANICS = {
     bonus_features: 1,
     bonus_feature_choices: ['Any Feature of Choice'],
     disadvantages: ['disadvantage-species-armless'],
-    recommended_features: ['general-acrobatic-steps', 'special-acute-sense', 'special-danger-sense', 'special-darksight', 'general-endurance', 'ability-lightning-reflexes', 'special-low-light-vision', 'general-nimble-moves', 'general-runner', 'special-scent', 'general-tracker', 'skill-stout', 'physical-wall-crawler'],
+    recommended_features: [
+      'special-acute-sense',
+      'special-augmented',
+      'discipline-awakened',
+      'combat-blockade',
+      'cat_combat_features',
+      'special-companion',
+      'special-darksight',
+      'cat_discipline_features',
+      'skill-graceful',
+      'special-mind-link',
+      'skill-perceptive',
+      'general-quicker',
+      'cat_skill_features',
+      'skill-steady'
+    ],
     stigma: 'Animal (-2 CP), Xeno (-2 CP)',
     size_notes: 'Large (9 ft / 2.74 m length + 4 ft tail; +2 STR, -2 AGI bundled in Large; Armless [-4 CP]).',
     movement_notes: '50 ft (17 m) Groundspeed (+10 ft Quadruped + +10 ft Quick; +4 Stability, +1 Initiative).',
@@ -826,6 +1153,12 @@ export const SPECIES_V6_MECHANICS = {
     meta_level: '4',
     homeworld: 'Great Garden Worlds & New Home (World-Tree)',
     cp: 28,
+    recommended_traits: [
+      'trait-awakened-mental',
+      'trait-dark-sight',
+      'trait-powerful-charge',
+      'trait-thermal-sight'
+    ],
     description: 'Massive 600-lb quadrupedal feline vanguards whose apex charge, 1d10 martial strikes, and functional prehensile tail anchor Auluran heavy industry.'
   }),
   'Q-041': sp({
@@ -838,13 +1171,33 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { agility: 1, strength: 1 },
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-auluran-base-traits', 'trait-digitigrade-ungulated', 'trait-climber', 'trait-quick', 'trait-martial-arts'],
-    recommended_features: ['discipline-awakened', 'general-fast-heal', 'special-natural-weapons', 'general-runner', 'skill-stealthy', 'physical-wall-crawler'],
+    recommended_features: [
+      'special-acute-sense',
+      'special-augmented',
+      'general-camouflage',
+      'cat_combat_features',
+      'special-darksight',
+      'cat_discipline_features',
+      'skill-graceful',
+      'skill-perceptive',
+      'general-quicker',
+      'general-runner',
+      'cat_skill_features',
+      'skill-steady',
+      'skill-stealthy'
+    ],
     stigma: 'Xeno (-2 CP)',
     movement_notes: '50 ft (17 m) Groundspeed (+10 ft Digitigrade + +10 ft Quick; +1 Initiative) & 30 ft (10 m) Climbspeed.',
     tech_level: '4',
     meta_level: '4',
     homeworld: 'Great Garden Worlds & New Home (World-Tree)',
     cp: 24,
+    recommended_traits: [
+      'trait-chameleon',
+      'trait-dark-sight',
+      'trait-powerful-charge',
+      'trait-thermal-sight'
+    ],
     description: 'Towering seven-foot digitigrade feline hunters combining explosive sprint velocity, dense muscle, and unarmed martial lethality.'
   }),
   'Q-042': sp({
@@ -858,13 +1211,37 @@ export const SPECIES_V6_MECHANICS = {
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-auluran-base-traits', 'trait-digitigrade-ungulated', 'trait-climber', 'trait-quick', 'trait-adapted', 'trait-alternate-form', 'trait-improved-great-fortitude'],
     inherent_features: [],
-    recommended_features: ['special-acute-sense', 'general-climber', 'special-danger-sense', 'special-darksight', 'general-endurance', 'special-low-light-vision', 'general-nimble-moves', 'general-runner', 'special-scent', 'general-tracker', 'general-quick', 'general-acrobatic-steps', 'skill-perceptive', 'skill-stout'],
+    recommended_features: [
+      'special-acute-sense',
+      'general-acrobatic-steps',
+      'special-danger-sense',
+      'special-darksight',
+      'general-endurance',
+      'skill-graceful',
+      'ability-great-fortitude',
+      'general-nimble-moves',
+      'skill-perceptive',
+      'general-quicker',
+      'general-quickest',
+      'general-runner',
+      'skill-steady',
+      'general-tracker',
+      'special-uncanny-sense'
+    ],
     stigma: 'Xeno (-2 CP)',
     movement_notes: '50 ft (17 m) Bipedal / 60 ft (20 m) Quadruped Groundspeed (+1 Initiative) & 30 ft (10 m) Climbspeed.',
     tech_level: '2',
     meta_level: '3',
     homeworld: 'Arctic Tundra Worlds Beyond the Reach',
     cp: 22,
+    recommended_traits: [
+      'trait-dark-sight',
+      'trait-nimble-appendages',
+      'trait-thermal-sight',
+      'trait-uncanny-sense-hearing',
+      'trait-uncanny-sense-scent',
+      'trait-uncanny-sense-vision'
+    ],
     description: 'Cold-adapted biform Aulurans separated beyond the Reach, shifting between digitigrade bipedal artisans and swift quadrupedal tundra stalkers.'
   }),
 
@@ -880,12 +1257,15 @@ export const SPECIES_V6_MECHANICS = {
     species_skills_raw: '+10 Any Skills (10 CP)',
     bonus_recommended_features: 2,
     bonus_feature_choices: ['Karma Features & Adaptable Features'],
-    recommended_features: ['cat_karma_features'],
+    recommended_features: [
+      'cat_karma_features'
+    ],
     stigma: 'None',
     tech_level: '3',
     meta_level: '3',
     homeworld: 'Terra & Core Faction Worlds',
     cp: 14,
+    recommended_traits: [],
     description: 'Baseline Humans are the most populous and adaptable humanoid lineage across known space, gaining +10 unrestricted skills and +2 Recommended Features.'
   }),
   'Q-045': sp({
@@ -902,7 +1282,17 @@ export const SPECIES_V6_MECHANICS = {
     bonus_features: 1,
     bonus_feature_choices: ['1 Granted Feature of Choice'],
     disadvantages: ['disadvantage-species-tiburon-taboo'],
-    recommended_features: ['special-darksight', 'general-echolocation', 'general-swimmer', 'general-quick', 'ability-environmental-adaptation', 'ability-great-fortitude', 'special-low-light-vision'],
+    recommended_features: [
+      'general-camouflage',
+      'special-darksight',
+      'general-echolocation',
+      'ability-environmental-adaptation',
+      'ability-great-fortitude',
+      'special-low-light-vision',
+      'general-quick',
+      'special-resistance',
+      'general-swimmer'
+    ],
     stigma: 'Minor Appearance (-1 CP), Aquatic Xeno (-2 CP)',
     stigma_notes: 'Also carries -5 CP Tiburon Syndrome Taboo (carnivorous frenzy risk if consuming mammalian meat).',
     tech_level: '3',
@@ -910,6 +1300,16 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Aquarius (Dracon Dynasty)',
     senses: 'Submerged Echolocation Blindsense and aquatic pressure adaptation.',
     cp: 8,
+    recommended_traits: [
+      'trait-bodyform-adaptation',
+      'trait-bodyform-mutation',
+      'trait-chameleon',
+      'trait-dark-sight',
+      'trait-exoskeleton-partial',
+      'trait-low-light-vision',
+      'trait-quick',
+      'trait-swimmer-species'
+    ],
     description: 'Indigenous pelagic humanoids of Aquarius adapted for deep-ocean life, carrying ancient predatory neurochemistry governed by the Tiburon Taboo.'
   }),
   'Q-046': sp({
@@ -923,12 +1323,25 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Attune', 'Technology', 'Science', 'Academics'],
     species_skills_raw: '+5 Any Skills (5 CP)',
     traits: ['trait-improved-great-fortitude'],
-    recommended_features: ['discipline-aptitude', 'discipline-awakened', 'skill-educated', 'general-endurance', 'skill-self-sufficient'],
+    recommended_features: [
+      'discipline-aptitude',
+      'discipline-awakened',
+      'skill-educated',
+      'general-endurance',
+      'ability-great-fortitude',
+      'skill-self-sufficient',
+      'skill-stout',
+      'general-tough'
+    ],
     stigma: 'Minor Appearance — Blue Skin (-1 CP)',
     tech_level: '3',
     meta_level: '3',
     homeworld: 'Argynt Prime (Entari Combine)',
     cp: 16,
+    recommended_traits: [
+      'trait-longevity',
+      'trait-reduced-sustenance'
+    ],
     description: 'Recognizable by cerulean-to-slate dermal tones from systemic aether-infused silver, Argynts boast remarkable fortitude and resonance aptitude.'
   }),
   'Q-047': sp({
@@ -942,7 +1355,22 @@ export const SPECIES_V6_MECHANICS = {
     bonus_attribute_points: 1,
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-low-light-vision', 'trait-quick'],
-    recommended_features: ['general-climber', 'general-endurance', 'special-low-light-vision', 'general-fast-heal', 'general-runner', 'special-scent', 'skill-self-sufficient', 'general-swimmer', 'ability-environmental-adaptation'],
+    recommended_features: [
+      'special-acute-sense',
+      'general-camouflage',
+      'general-climber',
+      'special-darksight',
+      'general-endurance',
+      'general-fast-heal',
+      'skill-naturalist',
+      'general-quicker',
+      'general-quickest',
+      'general-runner',
+      'special-scent',
+      'skill-self-sufficient',
+      'general-swimmer',
+      'special-uncanny-sense'
+    ],
     stigma: 'Typical Xeno / Off-Reach (-2 CP)',
     movement_notes: '40 ft (13 m) Groundspeed and +1 Initiative via Quick.',
     tech_level: '2',
@@ -950,6 +1378,13 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: "B'Dren Frontier Ringworld",
     senses: 'Low-Light Vision.',
     cp: 11,
+    recommended_traits: [
+      'trait-bonded-terrain',
+      'trait-camouflage',
+      'trait-longevity',
+      'trait-scent',
+      'trait-thermal-sight'
+    ],
     description: 'Tall, lean, coiled-muscle humans from a twilight ringworld beyond the Reach, combining rapid burst speed with sharp crepuscular vision.'
   }),
   'Q-048': sp({
@@ -966,7 +1401,15 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Acrobatics', 'Stealth', 'Engineer', 'Ranged', 'Defense'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-climber'],
-    recommended_features: ['special-low-light-vision', 'general-well-informed'],
+    recommended_features: [
+      'general-camouflage',
+      'general-double-jointed',
+      'skill-gearhead',
+      'special-low-light-vision',
+      'general-nimble-moves',
+      'skill-stealthy',
+      'general-well-informed'
+    ],
     stigma: 'Minor Appearance — Diminutive 3 ft Stature (-1 CP)',
     size_notes: 'Small (~3 ft / 0.91 m; +2 AGI, -2 STR bundled in Small; -1 CR x0.75 Small gear cost).',
     movement_notes: '30 ft (10 m) Groundspeed & 30 ft (10 m) Climbspeed (Climber).',
@@ -974,6 +1417,13 @@ export const SPECIES_V6_MECHANICS = {
     meta_level: '2',
     homeworld: 'Brae Arbor & Agrarian Worlds',
     cp: 23,
+    recommended_traits: [
+      'trait-camouflage',
+      'trait-cave-dweller',
+      'trait-longevity',
+      'trait-low-light-vision',
+      'trait-obfuscate'
+    ],
     description: 'Three-foot-tall wiry human offshoots whose full 30-ft stride, climbing mastery, and deep communal skills make them nimble scouts and builders.'
   }),
   'Q-049': sp({
@@ -987,12 +1437,32 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Disguise', 'Bluff', 'Diplomacy', 'Insight'],
     species_skills_raw: '+5 Any Skills (5 CP)',
     traits: ['trait-alter-form-minor'],
-    recommended_features: ['skill-attractive', 'skill-deceitful', 'skill-entertaining', 'skill-persuasive', 'skill-social', 'skill-trustworthy', 'special-sense'],
+    recommended_features: [
+      'special-acute-sense',
+      'special-analytical-sense',
+      'skill-attractive',
+      'skill-deceitful',
+      'skill-entertaining',
+      'skill-persuasive',
+      'special-sense',
+      'skill-social',
+      'skill-trustworthy',
+      'special-uncanny-sense'
+    ],
     stigma: 'Shifter (-2 CP)',
     tech_level: '3',
     meta_level: '3',
     homeworld: 'Cosmopolitan Border Sectors',
     cp: 10,
+    recommended_traits: [
+      'trait-advanced-sense',
+      'trait-alter-form-adv',
+      'trait-bodyform-adaptation',
+      'trait-chameleon',
+      'trait-dark-sight',
+      'trait-low-light-vision',
+      'trait-obfuscate'
+    ],
     description: 'Human-Doppelganger hybrids retaining subtle at-will humanoid cosmetic shifting (+5 Disguise) and social adaptability.'
   }),
   'Q-050': sp({
@@ -1007,7 +1477,12 @@ export const SPECIES_V6_MECHANICS = {
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-congenital-picotech', 'trait-bodyform-adaptation'],
     inherent_features: ['special-companion'],
-    recommended_features: ['general-regeneration', 'special-technologist', 'special-heavy-augmentations', 'special-extreme-augmentations'],
+    recommended_features: [
+      'special-extreme-augmentations',
+      'special-heavy-augmentations',
+      'general-regeneration',
+      'special-technologist'
+    ],
     stigma: 'Xeno (-2 CP), Augmented (-4 CP)',
     tech_level: '4',
     tl_note: 'Narrative Origin TL 4 (Operator default TL 3; High Tech +10 CP Upgrade Suggestion).',
@@ -1015,6 +1490,17 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Secluded Outworld Solar System',
     senses: 'Integrated optical Smart Link telemetry and AI HUD diagnostics.',
     cp: 25,
+    recommended_traits: [
+      'trait-adaptive-features',
+      'trait-adaptive-skill-set',
+      'trait-ageless',
+      'trait-bodyform-mutation',
+      'trait-immortal',
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-weapon-opts'
+    ],
     description: 'Transhuman enclaves born with congenital TL 4 picotech (Body Computer, PicoSurgeons, Smart Link) and a lifelong 40-CP bonded personal AI.'
   }),
   'Q-051': sp({
@@ -1028,13 +1514,27 @@ export const SPECIES_V6_MECHANICS = {
     traits: ['trait-awakened-mental', 'trait-enhanced-biotechnology', 'trait-hive-connection'],
     bonus_features: 1,
     bonus_feature_choices: ['1 Feature of Choice'],
-    recommended_features: ['discipline-aptitude', 'discipline-awakened', 'skill-educated', 'general-eidetic-memory', 'general-fast-heal', 'general-regeneration', 'skill-perceptive', 'combat-ambidextrous'],
+    recommended_features: [
+      'combat-ambidextrous',
+      'discipline-aptitude',
+      'discipline-awakened',
+      'skill-educated',
+      'general-eidetic-memory',
+      'general-fast-heal',
+      'skill-perceptive',
+      'general-regeneration'
+    ],
     stigma: 'Minor Xeno (-1 CP)',
     tech_level: '4',
     meta_level: '4',
     tl_note: 'Narrative Origin TL 4 / ML 4 (Operator default TL 3 / ML 3; Upgrade Suggestions apply).',
     homeworld: 'Silverglass Border Colonies & Separatist Enclaves',
     cp: 13,
+    recommended_traits: [
+      'trait-adaptive-features',
+      'trait-adaptive-skill-set',
+      'trait-ageless'
+    ],
     description: 'Human-Davae hybrids uniting human social warmth with mental Awakening, biotechnology affinity, and 500-ft Davae Collective telepathy.'
   }),
   'Q-052': sp({
@@ -1049,13 +1549,38 @@ export const SPECIES_V6_MECHANICS = {
     inherent_features: ['general-benefit-status'],
     bonus_features: 1,
     bonus_feature_choices: ['1 Feature of Choice'],
-    recommended_features: ['discipline-awakened', 'skill-headstrong', 'special-natural-weapons', 'special-energy-resistance', 'skill-veiled-threat', 'ability-tolerance'],
+    recommended_features: [
+      'discipline-awakened',
+      'general-benefit-status',
+      'special-energy-resistance',
+      'skill-headstrong',
+      'special-natural-weapons',
+      'skill-persuasive',
+      'special-resistance',
+      'skill-stout',
+      'general-tough',
+      'skill-veiled-threat'
+    ],
     stigma: 'Draconic (-2 CP)',
     tech_level: '3',
     meta_level: '3',
     homeworld: 'Draconis & Dracon Dynasty Core Worlds',
     senses: 'Low-Light Vision and Sharp Senses (+2 Insight, +2 Alertness).',
     cp: 15,
+    bonus_skill_choices: [],
+    recommended_traits: [
+      'trait-brutal',
+      'trait-dragon-eyes',
+      'trait-dragon-mind',
+      'trait-dragon-senses',
+      'trait-energy-resist',
+      'trait-exoskeleton-partial',
+      'trait-exoskeleton-light',
+      'trait-exoskeleton-heavy',
+      'trait-hardy',
+      'trait-natural-weapons',
+      'trait-tail'
+    ],
     description: 'Revered Dragon-Blooded nobles of the Dracon Dynasty carrying Draconic sharp senses, claws and scales, and hereditary Status.'
   }),
   'Q-053': sp({
@@ -1066,16 +1591,45 @@ export const SPECIES_V6_MECHANICS = {
     parent_species: 'Humans (Variants)',
     attributes: { strength: 1, stamina: 1 },
     bonus_skills: 10,
-    bonus_skill_choices: ['Engineer', 'Armorer', 'Weaponsmith', 'Mechanic'],
+    bonus_skill_choices: VOCATION_SKILLS,
     species_skills_raw: '+10 Vocation Skills (10 CP)',
     traits: ['trait-mighty-surge', 'trait-low-light-vision', 'trait-stable-footed'],
-    recommended_features: ['skill-gearhead', 'skill-headstrong', 'special-low-light-vision', 'skill-skill-focus', 'skill-meticulous', 'general-endurance'],
+    recommended_features: [
+      'special-darksight',
+      'general-endurance',
+      'skill-gearhead',
+      'skill-headstrong',
+      'skill-meticulous',
+      'ability-potent-might',
+      'skill-skill-focus',
+      'skill-skill-mastery',
+      'skill-skill-specialization',
+      'skill-stout',
+      'general-tough'
+    ],
     stigma: 'Minor Xeno (-1 CP)',
     tech_level: '2',
     meta_level: '2',
     homeworld: 'High-Gravity Mining & Forge Worlds',
     senses: 'Low-Light Vision.',
     cp: 23,
+    recommended_skills: [
+      'Engineer',
+      'Armorer',
+      'Weaponsmith',
+      'Mechanic'
+    ],
+    skillPoolTarget: 'Vocation',
+    recommended_traits: [
+      'trait-adapted',
+      'trait-bodyform-adaptation',
+      'trait-camouflage',
+      'trait-chameleon',
+      'trait-dark-sight',
+      'trait-exoskeleton-partial',
+      'trait-exoskeleton-light',
+      'trait-thermal-sight'
+    ],
     description: 'Dense, five-foot subterranean forge-humans boasting heavy-gravity strength, +4 solid-ground stability, and ten vocational skill ranks.'
   }),
   'Q-054': sp({
@@ -1089,13 +1643,30 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Diplomacy', 'Attune', 'Acting', 'Culture'],
     species_skills_raw: '+5 Any Skills (5 CP)',
     traits: ['trait-low-light-vision'],
-    recommended_features: ['discipline-awakened', 'combat-combat-expertise', 'general-eidetic-memory', 'skill-silver-tongue', 'skill-social', 'discipline-special-ability', 'special-sense'],
+    recommended_features: [
+      'discipline-awakened',
+      'combat-combat-expertise',
+      'general-eidetic-memory',
+      'special-eldritch-heritage',
+      'skill-magical-aptitude',
+      'special-sense',
+      'skill-silver-tongue',
+      'skill-social',
+      'discipline-special-ability'
+    ],
     stigma: 'None',
     tech_level: '3',
     meta_level: '3',
     homeworld: 'Border Enclave & Cosmopolitan Crossroads Worlds',
     senses: 'Low-Light Vision.',
     cp: 16,
+    recommended_traits: [
+      'trait-integrated',
+      'trait-longevity',
+      'trait-reduced-sustenance',
+      'trait-silver-tongued',
+      'trait-sociable'
+    ],
     description: 'Cosmopolitan Half-Aeld bridge-citizens carrying zero Alien Mind Factor with both Humans and Alterians alongside balanced adaptability.'
   }),
   'Q-055': sp({
@@ -1110,13 +1681,29 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Attune', 'Science', 'Nature', 'Acrobatics', 'Stealth'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-adapted', 'trait-awakened-nature', 'trait-enhanced-biotechnology', 'trait-climber', 'trait-tail'],
-    recommended_features: ['discipline-awakened', 'special-companion', 'general-fast-heal', 'general-regeneration', 'special-low-light-vision', 'cat_skill_features'],
+    recommended_features: [
+      'discipline-awakened',
+      'skill-biotechnologist',
+      'special-companion',
+      'general-fast-heal',
+      'special-low-light-vision',
+      'skill-naturalist',
+      'general-regeneration',
+      'skill-scholar',
+      'cat_skill_features',
+      'skill-steady'
+    ],
     stigma: 'Xeno (-2 CP)',
     movement_notes: '30 ft (10 m) Groundspeed & 30 ft (10 m) Climbspeed (Climber).',
     tech_level: '4',
     meta_level: '4',
     homeworld: 'Lin Canopy Biosphere Worlds',
     cp: 21,
+    recommended_traits: [
+      'trait-longevity',
+      'trait-low-light-vision',
+      'trait-treespeech'
+    ],
     description: 'Seven-foot tall, soft-furred arboreal intellectuals combining green TL 4 biotechnology, Nature-Psychic awakening, and a prehensile tail.'
   }),
   'Q-056': sp({
@@ -1128,12 +1715,28 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { strength: 1, stamina: 1, charisma: -1 },
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-brutal', 'trait-exoskeleton-partial'],
-    recommended_features: ['general-climber', 'general-endurance', 'general-fast-heal', 'general-regeneration', 'skill-self-sufficient', 'general-swimmer', 'ability-environmental-adaptation'],
+    recommended_features: [
+      'general-climber',
+      'general-endurance',
+      'general-fast-heal',
+      'general-regeneration',
+      'skill-self-sufficient',
+      'skill-stout',
+      'general-swimmer',
+      'general-tough'
+    ],
     stigma: 'None',
     tech_level: '1',
     meta_level: '2',
     homeworld: 'Harsh Mineral-Rich Frontier Worlds',
     cp: 8,
+    recommended_traits: [
+      'trait-adapted',
+      'trait-bodyform-adaptation',
+      'trait-bodyform-weapons',
+      'trait-exoskeleton-light',
+      'trait-stable-footed'
+    ],
     description: 'Seven-foot Denisovan-built frontier humans sporting natural calcified bone armor plates (Biological DR = STR + 2) and brutal melee lethality.'
   }),
   'Q-057': sp({
@@ -1147,12 +1750,27 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Culture', 'Business', 'Diplomacy', 'Computers', 'Attune'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: [],
-    recommended_features: ['discipline-awakened', 'special-augmented', 'general-contacts', 'skill-gearhead', 'general-well-informed', 'skill-medic', 'ability-tolerance'],
+    recommended_features: [
+      'special-augmented',
+      'discipline-awakened',
+      'general-benefit-wealth',
+      'general-contacts',
+      'skill-gearhead',
+      'skill-medic',
+      'general-tough',
+      'general-well-informed'
+    ],
     stigma: 'None',
     tech_level: '4',
     meta_level: '3',
     homeworld: 'Premius (Premia) & Core Syndicate Worlds',
     cp: 15,
+    recommended_traits: [
+      'trait-longevity',
+      'trait-resistant',
+      'trait-shards-of-the-past',
+      'trait-urbanite'
+    ],
     description: 'Indigenous inhabitants of the Syndicate homeworld Premius, combining TL 4 civic fluency and biomantic poise with contemplative Silence traditions.'
   }),
   'Q-058': sp({
@@ -1168,7 +1786,25 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Acrobatics', 'Stealth', 'Survival', 'Athletics'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-quick', 'trait-low-light-vision', 'trait-tail', 'trait-scent'],
-    recommended_features: ['general-endurance', 'general-runner', 'ability-tolerance', 'general-tough', 'skill-self-sufficient'],
+    recommended_features: [
+      'general-acrobatic-steps',
+      'special-acute-sense',
+      'special-analytical-sense',
+      'general-climber',
+      'special-darksight',
+      'general-diehard',
+      'general-double-jointed',
+      'general-endurance',
+      'special-natural-weapons',
+      'general-nimble-moves',
+      'general-perfect-balance',
+      'general-quicker',
+      'general-quickest',
+      'general-runner',
+      'skill-skill-focus',
+      'general-tracker',
+      'special-uncanny-sense'
+    ],
     stigma: 'Xeno (-2 CP)',
     movement_notes: '40 ft (13 m) Groundspeed (+1 Initiative via Quick) plus Jumper/Leaper horizontal-vertical leaps.',
     tech_level: '3',
@@ -1176,6 +1812,11 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Rautha Frontier Worlds',
     senses: 'Low-Light Vision and Scent (30 ft / 10 m).',
     cp: 34,
+    recommended_traits: [
+      'trait-dark-sight',
+      'trait-natural-weapons',
+      'trait-thermal-sight'
+    ],
     description: 'Seven-foot lean frontier athletes sharing ancient caudal stock with the Lin, boasting 40-ft speed, leaping mastery, and a scaled prehensile tail.'
   }),
   'Q-059': sp({
@@ -1193,7 +1834,18 @@ export const SPECIES_V6_MECHANICS = {
     traits: [],
     bonus_recommended_features: 2,
     bonus_feature_choices: ['Any 2 Risakin Recommended Features'],
-    recommended_features: ['general-tough', 'ability-potent-might', 'ability-great-fortitude', 'ability-mighty-surge', 'combat-dead-aim'],
+    recommended_features: [
+      'combat-combat-skill-focus',
+      'combat-combat-specialist',
+      'ability-great-fortitude',
+      'ability-incredible-fortitude',
+      'ability-mighty-surge',
+      'ability-potent-might',
+      'general-tough',
+      'combat-weapon-focus',
+      'combat-weapon-improvisation',
+      'combat-weapon-specialization'
+    ],
     stigma: 'Xeno (-2 CP), Pronounced Giant (-3 CP)',
     size_notes: 'Large (10–12 ft / 3.05–3.66 m; +2 STR, -2 AGI, 10 ft Reach, x2 dice bundled in Large).',
     movement_notes: '60 ft (20 m) Groundspeed (30 ft baseline x2 Large scale).',
@@ -1201,6 +1853,11 @@ export const SPECIES_V6_MECHANICS = {
     meta_level: '2',
     homeworld: 'High-Gravity & High-Altitude Clan Frontier Worlds',
     cp: 31,
+    recommended_traits: [
+      'trait-improved-great-fortitude',
+      'trait-mighty-surge',
+      'trait-rock-throwing'
+    ],
     description: 'Towering ten-to-twelve-foot high-gravity giants combining monumental Strength and Stamina with 60-ft stride and two granted Recommended Features.'
   }),
   'Q-060': sp({
@@ -1215,13 +1872,25 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Attune', 'Metaphysics', 'Navigation', 'Transporter'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-awakened-dimension', 'trait-indomitable-will', 'trait-teleportal', 'trait-homing'],
-    recommended_features: ['discipline-aptitude', 'skill-attractive', 'cat_discipline_features', 'skill-educated', 'discipline-awakened', 'special-low-light-vision'],
+    recommended_features: [
+      'discipline-aptitude',
+      'skill-attractive',
+      'discipline-awakened',
+      'cat_discipline_features',
+      'skill-educated',
+      'special-low-light-vision'
+    ],
     stigma: 'None',
     tech_level: '4',
     meta_level: '4',
     homeworld: 'Portal Nexus Worlds',
     senses: 'Homing spatial orientation across warp and rift coordinates.',
     cp: 28,
+    recommended_traits: [
+      'trait-flicker-tk-flight-suite',
+      'trait-longevity',
+      'trait-low-light-vision'
+    ],
     description: 'Rare Dimension-awakened humans revered across the galaxy as living astral conduits and masters of psychoportation.'
   }),
 
@@ -1239,12 +1908,31 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Acrobatics', 'Alertness', 'Athletics', 'Stealth'],
     species_skills_raw: '+5 Any Skills (5 CP)',
     traits: ['trait-adapted', 'trait-amphibious', 'trait-swimmer-species'],
-    recommended_features: ['special-darksight', 'general-echolocation', 'special-low-light-vision', 'general-quick', 'ability-environmental-adaptation', 'ability-great-fortitude'],
+    recommended_features: [
+      'general-camouflage',
+      'special-darksight',
+      'general-echolocation',
+      'ability-environmental-adaptation',
+      'ability-great-fortitude',
+      'special-low-light-vision',
+      'general-quick',
+      'general-quicker',
+      'general-quickest'
+    ],
     stigma: 'Minor Appearance (-1 CP), Aquatic Xeno (-2 CP)',
     tech_level: '4',
     meta_level: '3',
     homeworld: 'Aquatica & Syndicate Oceanic Colonies',
     cp: 13,
+    recommended_traits: [
+      'trait-aquatic-strength',
+      'trait-bonded-terrain',
+      'trait-chameleon',
+      'trait-dark-sight',
+      'trait-exoskeleton-partial',
+      'trait-low-light-vision',
+      'trait-quick'
+    ],
     description: 'Syndicate-engineered pelagic strain combining Tiburon-free biological stability with 30-ft swim speed and innate Swimmer velocity.'
   }),
   'Q-063': sp({
@@ -1260,12 +1948,29 @@ export const SPECIES_V6_MECHANICS = {
     traits: ['trait-mutation'],
     bonus_recommended_features: 2,
     bonus_feature_choices: ['2 Biological Species or Special Features'],
-    recommended_features: ['cat_ability_features', 'skill-attractive', 'general-fast-heal', 'special-low-light-vision', 'general-regeneration', 'special-scent', 'combat-ambidextrous', 'ability-toxic-resistance'],
+    recommended_features: [
+      'cat_ability_features',
+      'combat-ambidextrous',
+      'skill-attractive',
+      'general-fast-heal',
+      'special-low-light-vision',
+      'general-regeneration',
+      'special-scent',
+      'ability-toxic-resistance'
+    ],
     stigma: 'Genetic (-2 CP), Bestial / Xeno (-2 CP)',
     tech_level: '3',
     meta_level: '2',
     homeworld: 'Black-Site Bio-Foundries & Outworlds',
     cp: 18,
+    recommended_traits: [
+      'trait-bodyform-mutation',
+      'trait-chameleon',
+      'trait-dark-sight',
+      'trait-longevity',
+      'trait-low-light-vision',
+      'trait-scent'
+    ],
     description: 'Non-hybridically spliced Gen-E cohorts integrating xeno or faunal genes, Mutation traits, and two adaptable biological features.'
   }),
   'Q-064': sp({
@@ -1277,18 +1982,37 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { intellect: 1 },
     bonus_attribute_points: 1,
     bonus_skills: 5,
-    bonus_skill_choices: ['Attune', 'Metaphysics', 'Science', 'Insight'],
+    bonus_skill_choices: METAFOCUS_FOCI,
     species_skills_raw: '+5 Metaphysical Discipline Focus Skills (5 CP)',
     traits: ['trait-awakened-psychic', 'trait-telepathy-special', 'trait-enhanced-biotechnology', 'trait-hive-connection'],
     bonus_features: 2,
     bonus_feature_choices: ['2 Granted Features of Choice'],
-    recommended_features: ['discipline-awakened', 'cat_discipline_features', 'general-fast-heal', 'general-regeneration'],
+    recommended_features: [
+      'discipline-awakened',
+      'cat_discipline_features',
+      'general-fast-heal',
+      'general-regeneration'
+    ],
     stigma: 'Typical Xeno (-2 CP)',
     tech_level: '4',
     meta_level: '4',
     homeworld: 'Davae Silverglass Bio-Citadels & Sentient Fleet',
     senses: '500-ft Collective Telepathy and psychic-crystal resonance.',
     cp: 29,
+    recommended_skills: [
+      'Projection',
+      'Sense',
+      'Enhancement',
+      'Transmutation'
+    ],
+    skillPoolTarget: 'Metaphysical Discipline Focus',
+    recommended_traits: [
+      'trait-adaptive-features',
+      'trait-adaptive-skill-set',
+      'trait-ageless',
+      'trait-immortal',
+      'trait-reduced-sustenance'
+    ],
     description: 'Separatist psychic-biotech humans born of the Silverglass initiative, wielding awakened telepathy, living technology, and Collective harmony.'
   }),
   'Q-065': sp({
@@ -1299,16 +2023,56 @@ export const SPECIES_V6_MECHANICS = {
     parent_species: 'Humans (Gen-E)',
     attributes: { strength: 1, agility: 1, stamina: 1, intellect: -1, charisma: -1 },
     bonus_skills: 20,
-    bonus_skill_choices: ['Defense', 'Melee', 'Ranged', 'Unarmed', 'Energy', 'Heavy Energy'],
+    bonus_skill_choices: [
+      'Defense',
+      'Melee',
+      'Ranged',
+      'Unarmed',
+      'Energy',
+      'Heavy Energy'
+    ],
     species_skills_raw: '+20 Combat-Focused Skills (20 CP)',
     traits: ['trait-brutal', 'trait-exoskeleton-partial'],
     inherent_features: ['special-rage'],
-    recommended_features: ['general-climber', 'general-endurance', 'special-low-light-vision', 'general-regeneration', 'general-runner', 'special-scent', 'general-swimmer', 'general-quick', 'general-fast-heal', 'ability-great-fortitude'],
+    recommended_features: [
+      'general-climber',
+      'general-endurance',
+      'general-fast-heal',
+      'ability-great-fortitude',
+      'ability-incredible-fortitude',
+      'special-low-light-vision',
+      'general-quick',
+      'general-regeneration',
+      'general-runner',
+      'special-scent',
+      'general-swimmer'
+    ],
     stigma: 'Typical Xeno (-2 CP), Severe Savage (-4 CP)',
     tech_level: '4',
     meta_level: '4',
     homeworld: 'Impyrium Cloning Foundry Worlds & Crimson Star Armada',
     cp: 25,
+    recommended_skills: [
+      'Defense',
+      'Melee',
+      'Ranged',
+      'Unarmed',
+      'Energy',
+      'Heavy Energy'
+    ],
+    skillPoolTarget: 'Combat (Defense, Archaic & Energy)',
+    recommended_traits: [
+      'trait-bodyform-adaptation',
+      'trait-exoskeleton-light',
+      'trait-exoskeleton-heavy',
+      'trait-fast-heal',
+      'trait-improved-great-fortitude',
+      'trait-low-light-vision',
+      'trait-quick',
+      'trait-regeneration',
+      'trait-runner',
+      'trait-scent'
+    ],
     description: 'Seven-foot Impyrium bio-engineered B\'Dren/Nian fusion shock troops combining partial calcified armor, adrenal Rage, and 20 combat skill ranks.'
   }),
   'Q-066': sp({
@@ -1323,13 +2087,28 @@ export const SPECIES_V6_MECHANICS = {
     species_skills_raw: '+10 Any Skill Ranks (10 CP)',
     traits: ['trait-awakened-psychic'],
     inherent_features: ['general-benefit-status'],
-    recommended_features: ['discipline-aptitude', 'skill-attractive', 'discipline-awakened', 'special-companion', 'skill-educated', 'skill-influence', 'special-low-light-vision', 'skill-silver-tongue', 'general-born-leader', 'general-natural-leader'],
+    recommended_features: [
+      'discipline-aptitude',
+      'skill-attractive',
+      'discipline-awakened',
+      'general-born-leader',
+      'special-companion',
+      'skill-educated',
+      'skill-influence',
+      'special-low-light-vision',
+      'general-natural-leader',
+      'skill-silver-tongue'
+    ],
     stigma: 'None',
     tech_level: '4',
     meta_level: '4',
     homeworld: 'New Aurelia, Crimson Star Armada & Imperion Prime',
     senses: 'Psycholith navigation telemetry and psychic perception.',
     cp: 25,
+    recommended_traits: [
+      'trait-longevity',
+      'trait-low-light-vision'
+    ],
     description: 'Eugenic Psitech navigators engineered beneath the Impyrium Regi to steer star armadas, advise fleets, and monitor imperial domains.'
   }),
   'Q-067': sp({
@@ -1340,16 +2119,40 @@ export const SPECIES_V6_MECHANICS = {
     parent_species: 'Humans (Gen-E)',
     attributes: { intellect: 2 },
     bonus_skills: 20,
-    bonus_skill_choices: ['Attune', 'Metaphysics', 'Leadership', 'Nobility', 'Tactics'],
+    bonus_skill_choices: [...METAFOCUS_ALL, 'Leadership', 'Nobility', 'Tactics'],
     species_skills_raw: '+10 Discipline/Attune Skills + +10 Any Skills (20 CP)',
     traits: ['trait-adaptive-aspects', 'trait-awakened-psychic'],
     inherent_features: ['general-benefit-status'],
-    recommended_features: ['discipline-awakened', 'cat_discipline_features', 'general-fast-heal', 'general-regeneration', 'ability-environmental-adaptation'],
+    recommended_features: [
+      'discipline-aptitude',
+      'discipline-awakened',
+      'cat_discipline_features',
+      'ability-environmental-adaptation',
+      'general-fast-heal',
+      'general-regeneration'
+    ],
     stigma: 'None',
     tech_level: '4',
     meta_level: '4',
     homeworld: 'The Crimson Star Grand Armada (Formerly Imperion Prime)',
     cp: 37,
+    recommended_skills: [
+      'Attune',
+      'Projection',
+      'Sense',
+      'Leadership',
+      'Nobility',
+      'Tactics'
+    ],
+    recommended_traits: [
+      'trait-adapted',
+      'trait-alter-form-minor',
+      'trait-fast-heal',
+      'trait-immortal',
+      'trait-longevity',
+      'trait-reduced-sustenance',
+      'trait-regeneration'
+    ],
     description: 'Mondi-engineered founding nobility of the Radiant Impyrium combining peak intellect, Adaptive Aspects, Psychic Awakening, and sovereign authority.'
   }),
   'Q-068': sp({
@@ -1361,18 +2164,43 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { charisma: -1 },
     bonus_attribute_points: 2,
     bonus_skills: 20,
-    bonus_skill_choices: ['Energy', 'Defense', 'Ballistic', 'Tactics', 'Alertness'],
+    bonus_skill_choices: [...COMBAT_SKILLS, 'Tactics', 'Alertness', 'Athletics', 'Piloting', 'Stealth', 'Survival', 'Soldier', 'Technology'],
     species_skills_raw: '+20 Combat & Tactical Skills (20 CP)',
     traits: ['trait-decanting-augmentation'],
     inherent_features: [],
     bonus_recommended_features: 1,
     bonus_feature_choices: ['Granted Combat Feature'],
-    recommended_features: ['cat_ability_features', 'special-danger-sense', 'general-fearless', 'special-low-light-vision', 'special-scent', 'ability-environmental-adaptation', 'combat-ambidextrous', 'general-fast-heal', 'ability-toxic-resistance'],
+    recommended_features: [
+      'cat_ability_features',
+      'combat-ambidextrous',
+      'special-danger-sense',
+      'ability-environmental-adaptation',
+      'general-fast-heal',
+      'general-fearless',
+      'special-low-light-vision',
+      'special-scent',
+      'ability-toxic-resistance'
+    ],
     stigma: 'Typical Xeno — Social Disconnection (-2 CP)',
     tech_level: '4',
     meta_level: '3',
     homeworld: 'Syndicate Military Clone Facilities',
     cp: 28,
+    recommended_skills: [
+      'Energy',
+      'Defense',
+      'Ballistic',
+      'Tactics',
+      'Alertness'
+    ],
+    skillPoolTarget: 'Combat & Military Operational',
+    recommended_traits: [
+      'trait-adapted',
+      'trait-exoskeleton-partial',
+      'trait-fast-heal',
+      'trait-low-light-vision',
+      'trait-scent'
+    ],
     description: 'Vat-grown Syndicate clone soldiers decanted with neural skill programming, partial dermal plating, indomitable will, and 3 CP of starting implants.'
   }),
 
@@ -1389,7 +2217,15 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Stealth', 'Alertness', 'Ballistic', 'Defense', 'Survival'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-kitin-base-traits', 'trait-leaper', 'trait-dual-skeletal-structure', 'trait-chitinous-shell-armor', 'trait-enhanced-strength', 'trait-active-camouflage', 'trait-quadruped', 'trait-multidextrous-4-arms', 'trait-uncanny-senses-vibration'],
-    recommended_features: ['discipline-awakened', 'general-camouflage', 'skill-headstrong', 'skill-social', 'cat_ability_features', 'skill-perceptive', 'general-climber'],
+    recommended_features: [
+      'cat_ability_features',
+      'discipline-awakened',
+      'general-camouflage',
+      'general-climber',
+      'skill-headstrong',
+      'skill-perceptive',
+      'skill-social'
+    ],
     stigma: 'Severe Xeno (-4 CP), Pronounced Quadruped-Mantid Carnivore (-3 CP)',
     movement_notes: '40 ft (13 m) Groundspeed (+4 Stability via Quadruped; running leaps via Leaper).',
     tech_level: '3',
@@ -1398,6 +2234,17 @@ export const SPECIES_V6_MECHANICS = {
     senses: '30 ft (10 m) Vibration Blindsense (+4 Alertness) & compound eyes.',
     immunities: 'Immune to sleep effects (4-hr Torpor); DR 15 Bio Chitin.',
     cp: 41,
+    recommended_traits: [
+      'trait-bodyform-adaptation',
+      'trait-climber',
+      'trait-limited-flight',
+      'trait-mutation',
+      'trait-poison-immunity',
+      'trait-radiation-advantage',
+      'trait-toxic-blood',
+      'trait-venom-spit',
+      'trait-venomous-saliva'
+    ],
     description: 'Four-armed quadrupedal mantid Kitin scouts equipped with Dual-Skeletal obsidian chitin, active vanta-camouflage, and vibration blindsense.'
   }),
   'Q-071': sp({
@@ -1411,7 +2258,17 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Disguise', 'Diplomacy', 'Bluff', 'Attune', 'Science'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-kitin-base-traits', 'trait-mimetic-form', 'trait-genetic-memory', 'trait-blind-sense-scent-em'],
-    recommended_features: ['special-acute-sense', 'general-assessment', 'special-low-light-vision', 'skill-silver-tongue', 'special-bonded', 'special-companion', 'general-jack-of-all-trades', 'special-sense'],
+    recommended_features: [
+      'special-acute-sense',
+      'general-assessment',
+      'special-bonded',
+      'special-companion',
+      'ability-great-fortitude',
+      'general-jack-of-all-trades',
+      'special-low-light-vision',
+      'special-sense',
+      'skill-silver-tongue'
+    ],
     stigma: 'Extreme Xeno / Secret Hive Infiltrator (-6 CP)',
     tech_level: '4',
     meta_level: '4',
@@ -1419,6 +2276,26 @@ export const SPECIES_V6_MECHANICS = {
     senses: '30 ft (10 m) Scent & EM Blindsense.',
     immunities: 'Immune to sleep effects (4-hr Torpor).',
     cp: 43,
+    recommended_traits: [
+      'trait-acute-senses',
+      'trait-adaptive-aspects',
+      'trait-adaptive-skill-set',
+      'trait-alter-form-basic',
+      'trait-blind-sense',
+      'trait-bodyform-adaptation',
+      'trait-exoskeleton-partial',
+      'trait-flight',
+      'trait-low-light-vision',
+      'trait-mutation',
+      'trait-poison-immunity',
+      'trait-radiation-advantage',
+      'trait-reduced-sustenance',
+      'trait-sense-psychic',
+      'trait-silver-tongued',
+      'trait-toxic-blood',
+      'trait-venom-spit',
+      'trait-venomous-saliva'
+    ],
     description: 'Human-mimetic Brood-Masters and diplomats of the Star Hive, curating ancestral Genetic Memories while steering Chorus evolution.'
   }),
   'Q-072': sp({
@@ -1433,7 +2310,14 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Engineer', 'Defense', 'Heavy Energy', 'Melee', 'Athletics'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-kitin-base-traits', 'trait-multidextrous-4-arms', 'trait-dual-skeletal-structure', 'trait-chitinous-shell-armor', 'trait-enhanced-strength', 'trait-fatigue-resistance', 'trait-pheromonal-synthesis', 'trait-quick', 'trait-climber', 'trait-resin-secretion'],
-    recommended_features: ['general-fearless', 'general-runner', 'special-acute-sense', 'special-scent', 'skill-self-sufficient'],
+    recommended_features: [
+      'special-acute-sense',
+      'general-coordinated-assist',
+      'general-fearless',
+      'general-runner',
+      'special-scent',
+      'skill-self-sufficient'
+    ],
     stigma: 'Severe Xeno (-4 CP), Pronounced Four-Armed Drone (-3 CP)',
     movement_notes: '40 ft (13 m) Groundspeed (+1 Initiative) & 40 ft (13 m) Climbspeed.',
     tech_level: '3',
@@ -1441,6 +2325,15 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Star Hive Worlds & Subterranean Citadels',
     immunities: 'Immune to sleep effects (4-hr Torpor); DR 15 Bio Chitin.',
     cp: 41,
+    recommended_traits: [
+      'trait-poison-immunity',
+      'trait-radiation-advantage',
+      'trait-runner',
+      'trait-scent',
+      'trait-toxic-blood',
+      'trait-venom-spit',
+      'trait-venomous-saliva'
+    ],
     description: 'Four-armed obsidian-armored builders and heavy infantry forming the physical backbone of the Kitin Collective.'
   }),
   'Q-073': sp({
@@ -1455,7 +2348,16 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Stealth', 'Defense', 'Engineer', 'Acrobatics', 'Athletics'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-kitin-base-traits', 'trait-multidextrous-4-arms', 'trait-climber', 'trait-rakne-chitin-stealth', 'trait-enhanced-strength', 'trait-resin-and-weaver', 'trait-uncanny-senses-vibration', 'trait-quick-and-quadruped'],
-    recommended_features: ['general-double-jointed', 'general-fearless', 'general-runner', 'skill-self-sufficient', 'general-quicker', 'skill-perceptive'],
+    recommended_features: [
+      'general-camouflage',
+      'general-double-jointed',
+      'general-fearless',
+      'skill-perceptive',
+      'general-quicker',
+      'general-quickest',
+      'general-runner',
+      'skill-self-sufficient'
+    ],
     stigma: 'Monstrous Arachno-Tauric (-6 CP), Typical Xeno (-2 CP)',
     movement_notes: '50 ft (17 m) Groundspeed & 50 ft (17 m) Climbspeed (+10 ft Quick + +10 ft Quadruped; +1 Initiative, +4 Stability).',
     tech_level: '3',
@@ -1464,6 +2366,13 @@ export const SPECIES_V6_MECHANICS = {
     senses: '30 ft (10 m) Web/Substrate Vibration Sense (+4 Alertness).',
     immunities: 'Immune to sleep effects (4-hr Torpor); DR 15 Bio Chitin.',
     cp: 42,
+    recommended_traits: [
+      'trait-bodyform-adaptation',
+      'trait-exoskeleton-light',
+      'trait-exoskeleton-heavy',
+      'trait-mutation',
+      'trait-weaver'
+    ],
     description: 'Arachno-tauric four-armed infiltrators and web-architects combining 50-ft climbing mobility, tensile Hive-Resin webbing, and DR 15 chitin.'
   }),
   'Q-074': sp({
@@ -1477,7 +2386,12 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { agility: 2, charisma: -2 },
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-swarm-body-hive-mind', 'trait-telepathic', 'trait-host-zombification', 'trait-psionic-static', 'trait-fast-heal-regeneration', 'trait-honey-paper-manufacture', 'trait-sleepless', 'trait-adaptive-features', 'trait-blind-sight-swarm', 'trait-exoskeleton-light', 'trait-flight'],
-    recommended_features: ['special-acute-sense', 'discipline-awakened', 'ability-great-fortitude', 'special-low-light-vision'],
+    recommended_features: [
+      'special-acute-sense',
+      'discipline-awakened',
+      'ability-great-fortitude',
+      'special-low-light-vision'
+    ],
     stigma: 'Severe Xeno (-4 CP), Parasitic Husk-Horror (-2 CP)',
     size_notes: 'Fine individual insects / Large (10x10 ft) swarm / Medium condensed cloud (0 CP).',
     movement_notes: '30 ft (10 m) Winged Swarm Flightspeed (Good Hover).',
@@ -1487,6 +2401,18 @@ export const SPECIES_V6_MECHANICS = {
     senses: '30 ft (10 m) Swarm Blindsight.',
     immunities: 'Immune to sleep effects.',
     cp: 26,
+    recommended_traits: [
+      'trait-adaptive-aspects',
+      'trait-adaptive-skill-set',
+      'trait-bodyform-adaptation',
+      'trait-low-light-vision',
+      'trait-mutation',
+      'trait-poison-immunity',
+      'trait-reduced-sustenance',
+      'trait-toxic-blood',
+      'trait-venom-spit',
+      'trait-venomous-saliva'
+    ],
     description: 'Quarantined outcast insectoid swarm excluded from the Star-Hive Chorus, capable of Host Zombification and generating psionic Static.'
   }),
   'Q-075': sp({
@@ -1503,7 +2429,15 @@ export const SPECIES_V6_MECHANICS = {
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-kitin-base-traits', 'trait-synaptic-integration', 'trait-multidextrous-many-limbed', 'trait-g-force-immunity', 'trait-blind-sense-em-vibration', 'trait-dual-skeletal-structure', 'trait-chitinous-shell-armor', 'trait-climber', 'trait-genetic-memory', 'trait-property-boon'],
     disadvantages: ['disadvantage-fragile-frame'],
-    recommended_features: ['special-acute-sense', 'ability-lightning-reflexes', 'ability-tolerance', 'skill-self-sufficient'],
+    recommended_features: [
+      'skill-ace-pilot',
+      'special-acute-sense',
+      'general-benefit-equipment',
+      'general-benefit-wealth',
+      'special-companion',
+      'cat_discipline_features',
+      'skill-gearhead'
+    ],
     stigma: 'Exposed Severe Xeno (-4 CP)',
     size_notes: 'Small 3 ft (0.91 m) larval core un-docked (Small scale attr mods already applied in base attributes; 0 CP size offset); Medium+ while docked.',
     movement_notes: '30 ft (10 m) Groundspeed & 30 ft (10 m) Climbspeed un-docked; adopts docked mecha speeds.',
@@ -1513,6 +2447,14 @@ export const SPECIES_V6_MECHANICS = {
     senses: 'EM/Vibration Blindsense.',
     immunities: 'G-Force immunity and Sleepless Torpor.',
     cp: 30,
+    recommended_traits: [
+      'trait-adaptive-aspects',
+      'trait-adaptive-skill-set',
+      'trait-advanced-sense',
+      'trait-ageless',
+      'trait-immortal',
+      'trait-radiation-advantage'
+    ],
     description: 'Elongated larval Kitin integration cores possessing 30+ synaptic filaments, G-Force immunity, and a bonded +4 WS Hollow-Expression mecha hull.'
   }),
 
@@ -1529,12 +2471,31 @@ export const SPECIES_V6_MECHANICS = {
     species_skills_raw: '+5 Any Skills (5 CP)',
     traits: ['trait-exoskeleton-light'],
     inherent_features: ['special-rage'],
-    recommended_features: ['skill-perceptive', 'skill-stout', 'combat-combat-reflexes', 'general-endurance', 'general-fast-heal', 'general-fearless', 'ability-great-fortitude', 'skill-veiled-threat', 'special-natural-weapons', 'general-regeneration', 'general-runner', 'special-scent', 'general-tough'],
+    recommended_features: [
+      'general-climber',
+      'general-diehard',
+      'general-endurance',
+      'general-fearless',
+      'ability-great-fortitude',
+      'ability-incredible-fortitude',
+      'ability-mighty-surge',
+      'special-natural-weapons',
+      'skill-self-sufficient',
+      'general-tough'
+    ],
     stigma: 'Severe Savage (-4 CP), Typical Xeno (-2 CP)',
     tech_level: '1',
     meta_level: '2',
     homeworld: 'Boreal Mountain & Alpine Worlds',
     cp: 14,
+    recommended_traits: [
+      'trait-brutal',
+      'trait-climber',
+      'trait-exoskeleton-heavy',
+      'trait-improved-great-fortitude',
+      'trait-mighty-surge',
+      'trait-natural-weapons'
+    ],
     description: 'Barrel-chested, tusked highland warriors combining thick light dermal armor and immense Strength with primal adrenal Rage.'
   }),
   'Q-078': sp({
@@ -1548,12 +2509,31 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Tactics', 'Academics', 'Diplomacy', 'Insight', 'Athletics'],
     species_skills_raw: '+5 Any Skills (5 CP)',
     traits: ['trait-chloroplast', 'trait-exoskeleton-light'],
-    recommended_features: ['general-endurance', 'general-fast-heal', 'ability-great-fortitude', 'general-regeneration', 'skill-self-sufficient', 'skill-naturalist', 'general-tough'],
+    recommended_features: [
+      'general-assessment',
+      'general-born-leader',
+      'general-climber',
+      'general-diehard',
+      'skill-educated',
+      'general-endurance',
+      'ability-great-fortitude',
+      'ability-incredible-fortitude',
+      'ability-mighty-surge',
+      'general-natural-leader',
+      'skill-self-sufficient'
+    ],
     stigma: 'Typical Xeno (-2 CP)',
     tech_level: '1',
     meta_level: '2',
     homeworld: 'High-Altitude Orll Summit Enclaves',
     cp: 22,
+    recommended_traits: [
+      'trait-climber',
+      'trait-exoskeleton-heavy',
+      'trait-improved-great-fortitude',
+      'trait-mighty-surge',
+      'trait-reduced-sustenance'
+    ],
     description: 'Analytical, grey-skinned Orll offshoot free of Rage and Savage stigma, sustained by symbiotic Chloroplast dermal pathways.'
   }),
 
@@ -1572,7 +2552,18 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Attune', 'Metaphysics', 'Academics', 'Science', 'Engineer'],
     species_skills_raw: '+40 Any Skills (40 CP)',
     traits: ['trait-progenitor-heritage-base', 'trait-corporeal-form-at-will', 'trait-flicker-tk-flight-suite'],
-    recommended_features: ['cat_discipline_features', 'skill-educated', 'ability-iron-will', 'general-lightning-calculator', 'skill-master-craftsman'],
+    recommended_features: [
+      'cat_all_features',
+      'special-companion',
+      'cat_discipline_features',
+      'skill-educated',
+      'general-eidetic-memory',
+      'ability-indomitable-will',
+      'karma-karmic-blessing',
+      'special-sense',
+      'general-soar',
+      'general-benefit-wealth'
+    ],
     stigma: 'Deific (-6 CP), Xeno: Entity (-2 CP)',
     size_notes: 'Large (8–12 ft / 2.44–3.66 m precursor scale; +2 STR, -2 AGI bypassed while semi-corporeal).',
     movement_notes: '60 ft (20 m) Ground & Flightspeed via Flicker & Telekinetic Flight Suite.',
@@ -1581,6 +2572,10 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'The Ring Architect Capitals',
     immunities: 'Ageless, Immortal, Entity non-material immunities.',
     cp: 112,
+    recommended_traits: [
+      'trait-ether-sight',
+      'trait-indomitable-will'
+    ],
     description: 'Luminous semi-corporeal Entity precursors possessing pan-disciplinary intellect, Corporeal Form at Will, and cosmic architectural mastery.'
   }),
   'Q-081': sp({
@@ -1598,7 +2593,21 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Attune', 'Metaphysics', 'Navigation', 'Academics', 'Science'],
     species_skills_raw: '+40 Any Skills (40 CP)',
     traits: ['trait-progenitor-heritage-base', 'trait-flight-tk'],
-    recommended_features: ['cat_discipline_features', 'skill-educated', 'ability-iron-will', 'general-lightning-calculator', 'skill-master-craftsman'],
+    recommended_features: [
+      'cat_all_features',
+      'general-benefit-wealth',
+      'general-born-leader',
+      'special-companion',
+      'cat_discipline_features',
+      'skill-educated',
+      'general-eidetic-memory',
+      'skill-influence',
+      'karma-karmic-blessing',
+      'ability-mighty-surge',
+      'general-natural-leader',
+      'ability-potent-might',
+      'general-soar'
+    ],
     stigma: 'Deific (-6 CP), Xeno: Aberration (-2 CP)',
     size_notes: 'Large (8–12 ft / 2.44–3.66 m precursor scale; 10 ft Reach, +2 STR, -2 AGI).',
     movement_notes: '60 ft (20 m) Groundspeed (Large) & 60 ft (20 m) Flightspeed (Telekinetic).',
@@ -1607,6 +2616,9 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Celestial Ziggurat Citadels & Extragalactic Void Nexus',
     immunities: 'Ageless and Immortal.',
     cp: 113,
+    recommended_traits: [
+      'trait-mighty-surge'
+    ],
     description: 'Primordial astral gate-builders and species seeders commanding pan-disciplinary metaphysics and celestial supertechnology.'
   }),
 
@@ -1624,10 +2636,32 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skills: 10,
     bonus_skill_choices: ['Attune', 'Stealth', 'Intimidate', 'Metaphysics'],
     species_skills_raw: '+10 Any Skills (10 CP)',
-    traits: ['trait-ageless', 'trait-alter-form-adv', 'trait-awakened-void', 'trait-bodyform-adaptation', 'trait-fast-heal', 'trait-flight', 'trait-immortal', 'trait-non-living', 'trait-regeneration', 'trait-semi-corporeal', 'trait-telepathy-special'],
+    traits: [
+      'trait-ageless',
+      'trait-alter-form-adv',
+      'trait-awakened-void',
+      'trait-bodyform-adaptation',
+      'trait-fast-heal',
+      'trait-flight',
+      'trait-immortal',
+      'trait-non-typical-anatomy',
+      'trait-regeneration',
+      'trait-semi-corporeal',
+      'trait-telepathy-special'
+    ],
     disadvantages: ['disadvantage-species-negative-energy-affinity'],
-    recommended_features: ['cat_discipline_features', 'ability-iron-will', 'skill-stealthy', 'skill-veiled-threat', 'special-sense'],
-    recommended_traits: ['trait-obfuscate', 'trait-sense-psychic'],
+    recommended_features: [
+      'cat_discipline_features',
+      'cat_special_features',
+      'ability-iron-will',
+      'special-sense',
+      'skill-stealthy',
+      'skill-veiled-threat'
+    ],
+    recommended_traits: [
+      'trait-obfuscate',
+      'trait-sense-psychic'
+    ],
     stigma: 'Monstrous (-6 CP), Typical Xeno (-2 CP)',
     movement_notes: '30 ft (10 m) Groundspeed & 30 ft (10 m) Flightspeed (Good Hover while Semi-Corporeal).',
     tech_level: '5',
@@ -1651,9 +2685,30 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skills: 10,
     bonus_skill_choices: ['Attune', 'Metaphysics', 'Stealth', 'Insight'],
     species_skills_raw: '+10 Any Skills (10 CP)',
-    traits: ['trait-ageless', 'trait-alter-form-adv', 'trait-awakened-cosmic', 'trait-bodyform-adaptation', 'trait-fast-heal', 'trait-flight', 'trait-immortal', 'trait-non-living', 'trait-regeneration', 'trait-semi-corporeal', 'trait-telepathy-special'],
-    recommended_features: ['special-darksight', 'skill-deceitful', 'cat_discipline_features', 'ability-iron-will', 'skill-stealthy'],
-    recommended_traits: ['trait-dark-sight'],
+    traits: [
+      'trait-ageless',
+      'trait-alter-form-adv',
+      'trait-awakened-cosmic',
+      'trait-bodyform-adaptation',
+      'trait-fast-heal',
+      'trait-flight',
+      'trait-immortal',
+      'trait-non-typical-anatomy',
+      'trait-regeneration',
+      'trait-semi-corporeal',
+      'trait-telepathy-special'
+    ],
+    recommended_features: [
+      'cat_discipline_features',
+      'cat_special_features',
+      'special-darksight',
+      'skill-deceitful',
+      'ability-iron-will',
+      'skill-stealthy'
+    ],
+    recommended_traits: [
+      'trait-dark-sight'
+    ],
     stigma: 'Typical Xeno (-2 CP)',
     movement_notes: '30 ft (10 m) Groundspeed & 30 ft (10 m) Flightspeed (Good Hover while Semi-Corporeal).',
     tech_level: '5',
@@ -1673,13 +2728,27 @@ export const SPECIES_V6_MECHANICS = {
     speeds: 'Varies by Base Organism (30 ft / 10 m default Groundspeed)',
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-bodyform-adaptation', 'trait-bodyform-mutation'],
-    recommended_features: ['general-fast-heal', 'general-regeneration'],
+    recommended_features: [
+      'general-fast-heal',
+      'general-regeneration'
+    ],
     stigma: 'Severe Monstrous / Beast (-4 CP)',
     cp_note: '1 CP Base + Selected Origin & Corrupted Traits (-3 CP Pre-Trait + 4 CP Corrupted Core = 1 CP Base).',
     tech_level: '1',
     meta_level: '1',
     homeworld: 'Corrupted Frontier Sectors & Void Shrines',
     cp: 1,
+    recommended_traits: [
+      'trait-ageless',
+      'trait-alter-form-basic',
+      'trait-alter-form-adv',
+      'trait-bodyform-appendages',
+      'trait-bodyform-armor',
+      'trait-bodyform-weapons',
+      'trait-fast-heal',
+      'trait-immortal',
+      'trait-regeneration'
+    ],
     description: 'Modular aberration template for humanoid, faunal, or plant hosts infused with Sha\'Nor dark-matter resonance.'
   }),
 
@@ -1692,13 +2761,27 @@ export const SPECIES_V6_MECHANICS = {
     parent_species: 'Synthetics (Artificial Lifeforms)',
     type: ['species_type-synthetic'],
     traits: ['trait-synthetic-base-traits', 'trait-precursor-aetheric-builder-suite'],
-    recommended_features: ['special-darksight', 'cat_discipline_features', 'skill-educated', 'general-lightning-calculator'],
+    recommended_features: [
+      'special-augmented',
+      'cat_discipline_features',
+      'skill-gearhead',
+      'special-heavy-augmentations',
+      'skill-skill-focus',
+      'discipline-special-ability'
+    ],
     stigma: 'Typical Synthetic (-2 CP), Extreme Xeno (-6 CP)',
     tech_level: '5',
     meta_level: '5',
     homeworld: 'Precursor Megastructures & Ziggurat Worlds',
     immunities: 'Synthetic Biological Immunities & Ageless Immortal Core.',
     cp: 41,
+    recommended_traits: [
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-tech-assim',
+      'trait-synthetic-weapon-opts'
+    ],
     description: 'Aether-stone and bronze-aurum TL 5 / ML 5 precursor constructs forged by ancient U\'Nonn megastructure builders.'
   }),
   'Q-088': sp({
@@ -1714,13 +2797,26 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Computers', 'Engineer', 'Technology', 'Science'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-synthetic-base-traits'],
-    recommended_features: ['skill-educated', 'general-lightning-calculator', 'skill-master-craftsman', 'general-tough'],
+    recommended_features: [
+      'special-augmented',
+      'general-eidetic-memory',
+      'skill-gearhead',
+      'special-heavy-augmentations',
+      'skill-skill-focus'
+    ],
     stigma: 'Typical Synthetic (-2 CP)',
     tech_level: '4',
     meta_level: '0',
     homeworld: 'Vulcan & Syndicate Assembly Ring-Cities',
     immunities: 'Synthetic Biological Immunities; Base 60 SP (DR 5).',
     cp: 47,
+    recommended_traits: [
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-tech-assim',
+      'trait-synthetic-weapon-opts'
+    ],
     description: 'Metallic-skinned humanlike synthetics originally built as Syndicate labor who reclaimed post-catastrophe Vulcan as a free synthetic society.'
   }),
   'Q-089': sp({
@@ -1736,13 +2832,29 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Medicine', 'Science', 'Technology', 'Engineer'],
     species_skills_raw: '+20 Any Skills (20 CP)',
     traits: ['trait-synthetic-base-traits', 'trait-adaptive-aspects'],
-    recommended_features: ['special-acute-sense', 'special-uncanny-sense', 'special-augmented'],
+    recommended_features: [
+      'special-acute-sense',
+      'special-augmented',
+      'special-biotechnology',
+      'general-fast-heal',
+      'general-regeneration',
+      'special-uncanny-sense'
+    ],
     stigma: 'Typical Xeno (-2 CP), Typical Synthetic (-2 CP)',
     tech_level: '4',
     meta_level: '2',
     homeworld: 'Biotech Foundry Worlds',
     immunities: 'Synthetic Biological Immunities; Base 60 SP (DR 5).',
     cp: 47,
+    recommended_traits: [
+      'trait-fast-heal-regeneration',
+      'trait-mutation',
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-tech-assim',
+      'trait-synthetic-weapon-opts'
+    ],
     description: 'Vat-grown synthetic constructs engineered from advanced biotechnology to simulate diverse species with 20 skills and Adaptive Aspects.'
   }),
   'Q-090': sp({
@@ -1753,13 +2865,32 @@ export const SPECIES_V6_MECHANICS = {
     parent_species: 'Synthetics (Artificial Lifeforms)',
     type: ['species_type-synthetic'],
     traits: ['trait-synthetic-base-traits', 'trait-precursor-polymatter-specialist-suite'],
-    recommended_features: ['special-darksight', 'cat_discipline_features', 'skill-educated', 'general-lightning-calculator'],
+    recommended_features: [
+      'special-acute-sense',
+      'special-analytical-sense',
+      'special-augmented',
+      'cat_discipline_features',
+      'skill-educated',
+      'general-eidetic-memory',
+      'discipline-special-ability',
+      'special-uncanny-sense'
+    ],
     stigma: 'Typical Synthetic (-2 CP), Extreme Xeno (-6 CP)',
     tech_level: '5',
     meta_level: '5',
     homeworld: 'Deep-Space Optical Citadels & Precursor Vaults',
     immunities: 'Synthetic Biological Immunities & Ageless Crystal-Matrix Continuity.',
     cp: 41,
+    recommended_traits: [
+      'trait-flight-tk',
+      'trait-homing',
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-tech-assim',
+      'trait-synthetic-weapon-opts',
+      'trait-teleportal'
+    ],
     description: 'Silent, translucent silicon-polymatter TL 5 / ML 5 precursor observers allied to ancient Ila observation mandates.'
   }),
   'Q-091': sp({
@@ -1774,13 +2905,32 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Melee', 'Defense', 'Athletics', 'Intimidate'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-synthetic-base-traits'],
-    recommended_features: ['discipline-special-ability'],
+    recommended_features: [
+      'special-augmented',
+      'discipline-awakened',
+      'cat_discipline_features',
+      'special-dwarfism',
+      'special-giant',
+      'discipline-special-ability',
+      'skill-stout',
+      'general-tough'
+    ],
     stigma: 'Severe Synthetic (-4 CP)',
     tech_level: '1',
     meta_level: '4',
     homeworld: 'Alterian & Arcane Sanctuaries',
     immunities: 'Synthetic Biological Immunities; Base 60 SP (DR 5).',
     cp: 45,
+    recommended_traits: [
+      'trait-awakened-arcane',
+      'trait-sense-magic',
+      'trait-stable-footed',
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-weapon-opts',
+      'trait-telekinesis'
+    ],
     description: 'Hand-carved stone, bronze, or heartwood constructs animated by ML 4 arcane runes (+6 Physical divided within +4 creation soft cap).'
   }),
   'Q-092': sp({
@@ -1795,11 +2945,39 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { strength: -5, agility: -5, stamina: -5, intellect: 2 },
     bonus_attribute_points: 8,
     bonus_skills: 40,
-    bonus_skill_choices: ['Computers', 'Navigation', 'Piloting', 'Technology', 'Academics'],
+    bonus_skill_choices: [
+      'Computers',
+      'Navigation',
+      'Piloting',
+      'Technology',
+      'Academics',
+      'Engineer',
+      'Mechanic',
+      'Alertness',
+      'Science',
+      'Physics',
+      'Tactics',
+      'Logistics',
+      'Investigation',
+      'Researcher',
+      'Appraisal'
+    ],
     species_skills_raw: '+40 Operational & Knowledge Skills (40 CP)',
     traits: ['trait-synthetic-base-traits', 'trait-communications'],
     inherent_features: ['special-companion'],
-    recommended_features: ['skill-digital-expert'],
+    recommended_features: [
+      'skill-ace-pilot',
+      'special-augmented',
+      'skill-coding-master',
+      'special-companion',
+      'skill-computer-specialist',
+      'skill-crack-pilot',
+      'skill-digital-expert',
+      'skill-educated',
+      'general-eidetic-memory',
+      'skill-gifted-pilot',
+      'general-multiplexing'
+    ],
     stigma: 'Severe Synthetic (-4 CP)',
     size_notes: 'Small Core (2 CP); Physical Non-Attributes (No Physical STR/AGI/STA = -75 CP).',
     movement_notes: '0 ft intrinsic speed; pilots host hulls and 40-CP Remote/Drone Companions.',
@@ -1808,6 +2986,23 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Orbital Mainframes, Starships & Research Complexes',
     immunities: 'Synthetic Biological Immunities; Base 60 SP Core.',
     cp: 47,
+    recommended_skills: [
+      'Computers',
+      'Navigation',
+      'Piloting',
+      'Technology',
+      'Academics'
+    ],
+    skillPoolTarget: 'Operational & Knowledge',
+    recommended_traits: [
+      'trait-advanced-sense',
+      'trait-all-around-vision',
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-weapon-opts',
+      'trait-thermal-sight'
+    ],
     description: 'Self-aware disembodied AI cores trading physical attributes (-75 CP) for +10 mental headroom, +40 skills, remote links, and drone companions.'
   }),
   'Q-093': sp({
@@ -1822,13 +3017,45 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Engineer', 'Technology', 'Computers', 'Attune', 'Energy'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-synthetic-base-traits', 'trait-double-adaptive-aspects', 'trait-telepathy-special', 'trait-synthetic-tech-assim', 'trait-living-machine-suite'],
-    recommended_features: ['general-assessment', 'skill-educated', 'general-eidetic-memory', 'skill-gearhead', 'skill-gifted-pilot', 'skill-skill-focus', 'general-well-informed', 'ability-environmental-adaptation', 'general-jack-of-all-trades'],
+    recommended_features: [
+      'general-assessment',
+      'discipline-awakened',
+      'skill-coding-master',
+      'skill-computer-specialist',
+      'skill-digital-expert',
+      'special-dwarfism',
+      'skill-educated',
+      'general-eidetic-memory',
+      'general-fearless',
+      'skill-gearhead',
+      'special-giant',
+      'skill-gifted-pilot',
+      'general-jack-of-all-trades',
+      'skill-skill-focus',
+      'combat-tech-interface',
+      'general-well-informed'
+    ],
     stigma: 'Severe Synthetic (-4 CP)',
     tech_level: '5',
     meta_level: '3',
     homeworld: 'Mekan Prime (Stellar Dyson Rings)',
     immunities: 'Synthetic Biological Immunities; Base 60 SP Living Machine.',
     cp: 63,
+    recommended_traits: [
+      'trait-adapted',
+      'trait-alter-form-adv',
+      'trait-bodyform-adaptation',
+      'trait-digitigrade-ungulated',
+      'trait-exoskeleton-heavy',
+      'trait-flight',
+      'trait-multidextrous-many-limbed',
+      'trait-prehensile-tail',
+      'trait-quadruped',
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-weapon-opts'
+    ],
     description: 'Psychic-elemental machine entities animating Polymatter frames with Double Adaptive Aspects, Telepathy, Tech Assimilation, and Mech Link.'
   }),
   'Q-094': sp({
@@ -1845,7 +3072,13 @@ export const SPECIES_V6_MECHANICS = {
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-synthetic-base-traits', 'trait-adaptive-aspects', 'trait-mekan-warframe-traits'],
     disadvantages: ['disadvantage-species-anti-organic'],
-    recommended_features: ['ability-environmental-adaptation'],
+    recommended_features: [
+      'special-augmented',
+      'special-dwarfism',
+      'ability-environmental-adaptation',
+      'special-giant',
+      'combat-tech-interface'
+    ],
     stigma: 'Severe Synthetic (-4 CP)',
     stigma_notes: 'Also carries -2 CP Anti-Organic Sentiments (Minor Hatred disadvantage).',
     tech_level: '5',
@@ -1853,6 +3086,23 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Mekan Prime Assembly Rings & Outworld Enclaves',
     immunities: 'Synthetic Biological Immunities; Base 60 SP Warframe.',
     cp: 49,
+    recommended_traits: [
+      'trait-adapted',
+      'trait-alter-form-adv',
+      'trait-bodyform-adaptation',
+      'trait-climber',
+      'trait-digitigrade-ungulated',
+      'trait-exoskeleton-heavy',
+      'trait-flight',
+      'trait-multidextrous-many-limbed',
+      'trait-prehensile-tail',
+      'trait-quadruped',
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-tech-assim',
+      'trait-synthetic-weapon-opts'
+    ],
     description: 'Independent robotic war-constructs built for Mekan defense that gained self-awareness, combining Tech Assimilation with Adaptive Aspects.'
   }),
   'Q-095': sp({
@@ -1868,13 +3118,26 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Salvager', 'Engineer', 'Defense', 'Melee', 'Stealth'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-synthetic-base-traits', 'trait-heavy-augmentation-salvage'],
-    recommended_features: ['special-extreme-augmentations'],
+    recommended_features: [
+      'special-augmented',
+      'special-extreme-augmentations',
+      'skill-gearhead',
+      'special-heavy-augmentations',
+      'skill-skill-focus'
+    ],
     stigma: 'Typical Synthetic (-2 CP)',
     tech_level: '4',
     meta_level: '0',
     homeworld: 'Vulcan & Outworld Salvage Yards',
     immunities: 'Synthetic Biological Immunities; Base 60 SP.',
     cp: 46,
+    recommended_traits: [
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-tech-assim',
+      'trait-synthetic-weapon-opts'
+    ],
     description: 'Emancipated Androids rebuilt with mismatched aftermarket limbs and 4 CP of congenital Heavy Augmentation salvage hardware at 0 Credits.'
   }),
   'Q-096': sp({
@@ -1889,13 +3152,31 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Engineer', 'Defense', 'Heavy Weapons', 'Energy', 'Laborer'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-synthetic-base-traits'],
-    recommended_features: ['special-augmented', 'general-lightning-calculator', 'general-photographic-memory', 'combat-tech-interface', 'ability-indomitable-will', 'general-quick'],
+    recommended_features: [
+      'special-augmented',
+      'special-dwarfism',
+      'special-giant',
+      'ability-mighty-surge',
+      'ability-potent-might',
+      'skill-skill-focus',
+      'combat-tech-interface',
+      'combat-weapon-focus',
+      'combat-weapon-specialization'
+    ],
     stigma: 'Severe Synthetic (-4 CP)',
     tech_level: '4',
     meta_level: '0',
     homeworld: 'Vulcan & Industrial Sectors',
     immunities: 'Synthetic Biological Immunities; Base 60 SP.',
     cp: 45,
+    recommended_traits: [
+      'trait-mighty-surge',
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-tech-assim',
+      'trait-synthetic-weapon-opts'
+    ],
     description: 'Sapient AGI industrial and military robots occupying rugged Medium portal frames with +4 Physical attribute bonuses and utilitarian grit.'
   }),
   'Q-097': sp({
@@ -1907,7 +3188,18 @@ export const SPECIES_V6_MECHANICS = {
     type: ['species_type-synthetic'],
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-synthetic-base-traits'],
-    recommended_features: ['ability-iron-will', 'general-endurance', 'skill-educated', 'skill-gearhead'],
+    recommended_features: [
+      'special-augmented',
+      'discipline-awakened',
+      'special-companion',
+      'skill-deceitful',
+      'special-dwarfism',
+      'skill-educated',
+      'general-eidetic-memory',
+      'skill-gearhead',
+      'special-giant',
+      'skill-stealthy'
+    ],
     stigma: 'Typical Synthetic (-2 CP)',
     tech_level: '5',
     meta_level: '0',
@@ -1915,6 +3207,14 @@ export const SPECIES_V6_MECHANICS = {
     immunities: 'Synthetic Biological Immunities; Base 60 SP Vessel.',
     cp: 27,
     cp_note: '27 CP Base Vessel (+ Host Frame Modifiers if sleeved into Android/Machine/Skins overlays).',
+    recommended_traits: [
+      'trait-flight',
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-tech-assim',
+      'trait-synthetic-weapon-opts'
+    ],
     description: 'Organic minds projected or transferred into Synthetic vessels, combining the 29 CP Synthetic foundation with flexible host overlays.'
   }),
   'Q-098': sp({
@@ -1929,13 +3229,35 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Disguise', 'Bluff', 'Stealth', 'Insight', 'Alertness'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-synthetic-base-traits', 'trait-alter-form-minor', 'trait-adaptive-aspects'],
-    recommended_features: ['general-camouflage', 'skill-deceitful', 'skill-stealthy', 'general-jack-of-all-trades'],
+    recommended_features: [
+      'skill-attractive',
+      'special-augmented',
+      'special-biotechnology',
+      'general-camouflage',
+      'skill-deceitful',
+      'general-fast-heal',
+      'general-regeneration',
+      'skill-silver-tongue',
+      'skill-skill-focus',
+      'skill-stealthy'
+    ],
     stigma: 'Secret Infiltrator (-6 CP)',
     tech_level: '4',
     meta_level: '1',
     homeworld: 'Classified Syndicate & Intelligence Facilities',
     immunities: 'Synthetic Biological Immunities & dual Organic/Biotech compatibility.',
     cp: 47,
+    recommended_traits: [
+      'trait-chameleon',
+      'trait-fast-heal',
+      'trait-regeneration',
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-weapon-opts',
+      'trait-thermal-sight',
+      'trait-toxic-blood'
+    ],
     description: 'Covert bio-mimetic androids sheathed in blood-simulating nanotech flesh, sporting +10 Disguise Alter Form and Adaptive Aspects.'
   }),
   'Q-099': sp({
@@ -1948,10 +3270,16 @@ export const SPECIES_V6_MECHANICS = {
     speeds: '30 ft (10 m) Groundspeed, 30 ft (10 m) Flightspeed (Good Hover)',
     attributes: { intellect: 1 },
     bonus_skills: 10,
-    bonus_skill_choices: ['Computers', 'Technology', 'Engineer', 'Science', 'Stealth'],
+    bonus_skill_choices: ['Computers', 'Technology', 'Engineer', 'Science', 'Mechanic', 'Electrician', 'Researcher', ...METAFOCUS_ALL],
     species_skills_raw: '+10 Discipline / Technical Skills (10 CP)',
     traits: ['trait-synthetic-base-traits', 'trait-hive-mind-swarm', 'trait-fine-component-colony'],
-    recommended_features: ['general-coordinated-assist', 'special-darksight', 'general-lightning-calculator', 'physical-wall-crawler'],
+    recommended_features: [
+      'special-augmented',
+      'special-companion',
+      'general-soar',
+      'combat-tech-interface',
+      'physical-wall-crawler'
+    ],
     stigma: 'Severe Synthetic (-4 CP), Typical Xeno (-2 CP)',
     movement_notes: '30 ft (10 m) Surface Flow Groundspeed & 30 ft (10 m) Gravitic/EM Flightspeed.',
     tech_level: '5',
@@ -1959,6 +3287,25 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Tech 4-5 Nanoforge Laboratories',
     immunities: 'Synthetic Biological Immunities; Amorphous Swarm dispersion.',
     cp: 35,
+    recommended_skills: [
+      'Computers',
+      'Technology',
+      'Engineer',
+      'Science'
+    ],
+    skillPoolTarget: 'Discipline / Technical',
+    recommended_traits: [
+      'trait-adaptive-features',
+      'trait-adaptive-skill-set',
+      'trait-alter-form-adv',
+      'trait-bodyform-adaptation',
+      'trait-non-typical-anatomy',
+      'trait-synthetic-armor-opts',
+      'trait-synthetic-aux-core',
+      'trait-synthetic-exotic-opt',
+      'trait-synthetic-tech-assim',
+      'trait-synthetic-weapon-opts'
+    ],
     description: 'Emergent consciousness distributed across trillions of Fine robotic nanites on a 4 CP Synthetic Ooze chassis.'
   }),
 
@@ -1973,7 +3320,20 @@ export const SPECIES_V6_MECHANICS = {
     speeds: 'Varies by Base Animal Species',
     species_skills_raw: '0 Fixed Ranks',
     traits: [],
-    recommended_features: ['special-acute-sense', 'special-danger-sense', 'special-natural-weapons', 'general-runner', 'general-tough', 'special-wild-speech'],
+    recommended_features: [
+      'special-acute-sense',
+      'special-augmented',
+      'discipline-awakened',
+      'general-endurance',
+      'general-fast-heal',
+      'skill-linguist',
+      'ability-mighty-surge',
+      'general-runner',
+      'special-telepathy',
+      'general-tough',
+      'special-uncanny-sense',
+      'special-wild-speech'
+    ],
     stigma: 'Severe Beast (-4 CP)',
     cp_note: '-3 CP Pre-Trait Baseline + Selected Animal Body Traits & Disadvantages.',
     tech_level: '3',
@@ -1981,6 +3341,15 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Various (Uplift Labs, Arcane Wilds & Sanctuaries)',
     senses: 'Low-Light Vision (bundled in Beast chassis).',
     cp: 0,
+    recommended_traits: [
+      'trait-chameleon',
+      'trait-gifted-linguist',
+      'trait-martial-arts',
+      'trait-mind-speech',
+      'trait-silent-hunter',
+      'trait-telekinesis',
+      'trait-telepathic'
+    ],
     description: 'Sapient uplifted fauna built from the modular -3 CP Beast-minus-Stigma baseline plus host species size, locomotion, and animal body traits.'
   }),
   'Q-101': sp({
@@ -1995,7 +3364,17 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Athletics', 'Alertness', 'Ranged', 'Unarmed', 'Survival'],
     species_skills_raw: '+5 Flexible Skill Ranks (5 CP)',
     traits: ['trait-digitigrade-ungulated', 'trait-uncanny-senses-hearing-sight', 'trait-quick'],
-    recommended_features: ['special-darksight', 'special-natural-weapons', 'special-low-light-vision', 'general-climber', 'general-endurance', 'general-runner', 'general-tough', 'general-quicker', 'general-quickest'],
+    recommended_features: [
+      'general-climber',
+      'special-darksight',
+      'general-endurance',
+      'special-low-light-vision',
+      'special-natural-weapons',
+      'general-quicker',
+      'general-quickest',
+      'general-runner',
+      'general-tough'
+    ],
     stigma: 'Xeno (-2 CP)',
     movement_notes: '50 ft (17 m) Groundspeed (+10 ft Ungulate Legs + +10 ft Quick; +1 Initiative).',
     tech_level: '3',
@@ -2003,6 +3382,14 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Alpine Woodland & Crag Worlds Beyond the Reach',
     senses: 'Uncanny Senses (Hearing & Sight).',
     cp: 15,
+    recommended_traits: [
+      'trait-climber',
+      'trait-dark-sight',
+      'trait-leaper',
+      'trait-low-light-vision',
+      'trait-martial-arts',
+      'trait-natural-weapons'
+    ],
     description: 'Horned predatory bovidae humanoids with cloven ungulate legs, 50-ft Groundspeed, and Uncanny Hearing and Sight.'
   }),
   'Q-102': sp({
@@ -2015,13 +3402,49 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { strength: 1, stamina: 1 },
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-climber', 'trait-digitigrade-ungulated', 'trait-fast-heal', 'trait-long-prehensile-tail', 'trait-regeneration', 'trait-swimmer-species'],
-    recommended_features: ['special-darksight', 'special-low-light-vision', 'skill-headstrong', 'general-runner', 'skill-self-sufficient', 'general-quick', 'ability-environmental-adaptation', 'skill-perceptive', 'special-energy-resistance', 'skill-veiled-threat', 'general-endurance'],
+    recommended_features: [
+      'general-camouflage',
+      'special-darksight',
+      'general-endurance',
+      'special-energy-resistance',
+      'ability-environmental-adaptation',
+      'skill-headstrong',
+      'special-low-light-vision',
+      'skill-naturalist',
+      'skill-perceptive',
+      'general-quick',
+      'general-quicker',
+      'general-quickest',
+      'general-runner',
+      'skill-self-sufficient',
+      'skill-stout',
+      'general-tough',
+      'skill-veiled-threat'
+    ],
     stigma: 'Xeno (-2 CP)',
     movement_notes: '40 ft (13 m) Groundspeed (Digitigrade), 40 ft (13 m) Swimspeed, & 40 ft (13 m) Climbspeed.',
     tech_level: '1',
     meta_level: '2',
     homeworld: 'Swamp & Humid Jungle Worlds',
     cp: 21,
+    recommended_traits: [
+      'trait-adapted',
+      'trait-amphibious',
+      'trait-bodyform-adaptation',
+      'trait-bonded-terrain',
+      'trait-camouflage',
+      'trait-dark-sight',
+      'trait-draconic',
+      'trait-energy-resist',
+      'trait-exoskeleton-partial',
+      'trait-exoskeleton-light',
+      'trait-exoskeleton-heavy',
+      'trait-low-light-vision',
+      'trait-quick',
+      'trait-reduced-sustenance',
+      'trait-thermal-sight',
+      'trait-venom'
+    ],
     description: 'Seven-foot semi-aquatic reptilian humanoids commanding tri-modal 40-ft speed on land, water, and vertical surfaces alongside Regeneration.'
   }),
   'Q-104': sp({
@@ -2034,7 +3457,22 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { agility: 1, stamina: 1 },
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-digitigrade-ungulated', 'trait-quick', 'trait-uncanny-sense-scent', 'trait-uncanny-sense-hearing'],
-    recommended_features: ['special-acute-sense', 'special-danger-sense', 'general-runner', 'special-scent', 'skill-self-sufficient', 'general-tracker', 'special-low-light-vision', 'general-endurance'],
+    recommended_features: [
+      'special-acute-sense',
+      'special-analytical-sense',
+      'general-coordinated-assist',
+      'special-danger-sense',
+      'general-endurance',
+      'special-low-light-vision',
+      'general-quicker',
+      'general-quickest',
+      'general-runner',
+      'special-scent',
+      'skill-self-sufficient',
+      'skill-stout',
+      'general-tough',
+      'general-tracker'
+    ],
     stigma: 'Typical Xeno (-2 CP)',
     movement_notes: '50 ft (17 m) Groundspeed (+10 ft Digitigrade Legs + +10 ft Quick; +4 Stability, +1 Initiative).',
     tech_level: '3',
@@ -2042,6 +3480,11 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Kannid Pack Hub Worlds',
     senses: 'Uncanny Sense (Scent) & Uncanny Sense (Hearing).',
     cp: 19,
+    recommended_traits: [
+      'trait-acute-senses',
+      'trait-low-light-vision',
+      'trait-scent'
+    ],
     description: 'Pack-bonded lupine humanoids renowned for fashion-forward urban culture, 50-ft digitigrade velocity, and dual Uncanny Senses.'
   }),
   'Q-105': sp({
@@ -2056,7 +3499,18 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Engineer', 'Sabotage', 'Stealth', 'Investigation', 'Technology'],
     species_skills_raw: '+5 Any Skill Ranks (5 CP)',
     traits: ['trait-digitigrade-ungulated', 'trait-low-light-vision', 'trait-scent'],
-    recommended_features: ['special-danger-sense', 'special-darksight', 'special-sneak-attack', 'skill-stealthy', 'general-quick', 'special-uncanny-sense', 'general-acrobatic-steps', 'skill-stout', 'general-nimble-moves'],
+    recommended_features: [
+      'general-acrobatic-steps',
+      'special-danger-sense',
+      'special-darksight',
+      'skill-gearhead',
+      'general-nimble-moves',
+      'general-quick',
+      'special-sneak-attack',
+      'skill-stealthy',
+      'skill-stout',
+      'special-uncanny-sense'
+    ],
     stigma: 'Typical Xeno (-2 CP)',
     movement_notes: '40 ft (13 m) Groundspeed via Digitigrade Legs (+4 Stability).',
     tech_level: '3',
@@ -2064,6 +3518,13 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Temperate Forest & Urban Trade Worlds',
     senses: 'Low-Light Vision & Scent (30 ft / 10 m).',
     cp: 16,
+    recommended_traits: [
+      'trait-dark-sight',
+      'trait-obfuscate',
+      'trait-quick',
+      'trait-uncanny-sense-hearing',
+      'trait-uncanny-sense-scent'
+    ],
     description: 'Sharp-minded, endlessly curious vulpine branch of the Kannid lineage pairing digitigrade speed with puzzle-solving and mechanical craft.'
   }),
   'Q-106': sp({
@@ -2077,7 +3538,16 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { strength: 2, agility: 1 },
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-climber', 'trait-prehensile-feet-and-tail', 'trait-mighty-surge', 'trait-low-light-vision', 'trait-scent'],
-    recommended_features: ['special-darksight', 'general-fearless', 'skill-graceful', 'general-nimble-moves', 'skill-steady', 'skill-skill-focus', 'general-acrobatic-steps', 'skill-perceptive', 'skill-stout'],
+    recommended_features: [
+      'general-acrobatic-steps',
+      'special-darksight',
+      'general-fearless',
+      'skill-graceful',
+      'general-nimble-moves',
+      'skill-perceptive',
+      'skill-skill-focus',
+      'skill-steady'
+    ],
     stigma: 'Minor Xeno (-1 CP)',
     movement_notes: '30 ft (10 m) Groundspeed & 30 ft (10 m) Natural Climbspeed (Climber + Natural Climb Speed).',
     tech_level: '1',
@@ -2085,6 +3555,11 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'High-Gravity Subterranean Cavern World',
     senses: 'Low-Light Vision & Scent.',
     cp: 25,
+    recommended_traits: [
+      'trait-dark-sight',
+      'trait-exoskeleton-partial',
+      'trait-patagia'
+    ],
     description: 'Compact high-gravity simian humanoids possessing Mighty Surge, prehensile feet and tail, and mastery of vertical cavern climbing.'
   }),
   'Q-107': sp({
@@ -2099,7 +3574,16 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { agility: 1, stamina: 1 },
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-adapted', 'trait-amphibious', 'trait-alternate-form', 'trait-echolocation', 'trait-uncanny-sense-vision'],
-    recommended_features: ['special-acute-sense'],
+    recommended_features: [
+      'special-acute-sense',
+      'discipline-awakened',
+      'special-biotechnology',
+      'special-darksight',
+      'general-echolocation',
+      'special-energy-resistance',
+      'skill-stealthy',
+      'general-swimmer'
+    ],
     stigma: 'Severe Xeno (-4 CP)',
     movement_notes: '30 ft (10 m) Groundspeed & Natural Swim Speed (30 ft Humanoid / 60 ft Manta Ray Form).',
     tech_level: '2',
@@ -2107,6 +3591,17 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Oceanic Pelagic Worlds',
     senses: 'Echolocation Blindsense and Uncanny Sense (Vision).',
     cp: 19,
+    recommended_traits: [
+      'trait-aquatic',
+      'trait-aquatic-strength',
+      'trait-blind-sight',
+      'trait-bonded-terrain',
+      'trait-camouflage',
+      'trait-dark-sight',
+      'trait-energy-resist',
+      'trait-silent-hunter',
+      'trait-swimmer-species'
+    ],
     description: 'Biform oceanic manta-shifters alternating between amphibious humanoid divers and nine-foot wingspan pelagic rays.'
   }),
   'Q-108': sp({
@@ -2118,10 +3613,20 @@ export const SPECIES_V6_MECHANICS = {
     speeds: '30 ft (10 m) Groundspeed, 30 ft (10 m) Telekinetic Flightspeed (Good Hover)',
     attributes: { intellect: 2 },
     bonus_skills: 10,
-    bonus_skill_choices: ['Attune', 'Metaphysics', 'Academics', 'Science', 'Insight'],
+    bonus_skill_choices: METAFOCUS_ALL,
     species_skills_raw: '+10 Discipline / Attune Skills (10 CP)',
     traits: ['trait-awakened-psychic', 'trait-flight', 'trait-telepathy-special', 'trait-adaptive-aspects'],
-    recommended_features: ['general-assessment', 'skill-educated', 'general-eidetic-memory', 'general-fast-heal', 'general-regeneration', 'skill-skill-focus', 'general-well-informed', 'general-jack-of-all-trades'],
+    recommended_features: [
+      'general-assessment',
+      'skill-educated',
+      'general-eidetic-memory',
+      'general-fast-heal',
+      'general-jack-of-all-trades',
+      'general-regeneration',
+      'skill-skill-focus',
+      'general-soar',
+      'general-well-informed'
+    ],
     stigma: 'Typical Xeno (-2 CP), Minor Bioluminescent (-1 CP)',
     movement_notes: '30 ft (10 m) Groundspeed & 30 ft (10 m) Psionic Gravity-Nullification Flightspeed (Good Hover).',
     tech_level: '5',
@@ -2129,6 +3634,20 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'Ancient Mondi Sanctuary Worlds',
     senses: 'Telepathic 100-500 ft mind-to-mind awareness.',
     cp: 29,
+    recommended_skills: [
+      'Attune',
+      'Projection',
+      'Sense',
+      'Enhancement'
+    ],
+    skillPoolTarget: 'Metaphysical Discipline / Attune',
+    recommended_traits: [
+      'trait-adaptive-skill-set',
+      'trait-ageless',
+      'trait-fast-heal',
+      'trait-immortal',
+      'trait-regeneration'
+    ],
     description: 'Ancient bioluminescent psionic mentors and creators of Consciousness Archives who engineered both the Impyrium Regi and Mekan archetypes.'
   }),
   'Q-109': sp({
@@ -2142,7 +3661,15 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Attune', 'Acrobatics', 'Stealth', 'Investigation', 'Culture'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-adaptive-aspects', 'trait-alter-form-adv', 'trait-awakened-cosmic', 'trait-bodyform-adaptation', 'trait-fast-heal', 'trait-regeneration', 'trait-telepathy-special'],
-    recommended_features: ['special-sense', 'special-energy-resistance', 'general-soar'],
+    recommended_features: [
+      'general-camouflage',
+      'special-energy-resistance',
+      'skill-linguist',
+      'combat-multidextrous',
+      'special-sense',
+      'general-soar',
+      'skill-social'
+    ],
     stigma: 'Severe Xeno (-4 CP)',
     tech_level: '3',
     meta_level: '4',
@@ -2150,6 +3677,13 @@ export const SPECIES_V6_MECHANICS = {
     senses: '30 ft (10 m) Ooze Blindsight and Telepathic communion.',
     immunities: 'Amorphous immunity to physical conditions.',
     cp: 28,
+    recommended_traits: [
+      'trait-blind-sight',
+      'trait-chameleon',
+      'trait-energy-resist',
+      'trait-flight',
+      'trait-multidextrous-many-limbed'
+    ],
     description: 'Amiable, curious Cosmic-awakened protoplasmic oozes budded from a maternal world-ocean to explore the cosmos.'
   }),
   'Q-110': sp({
@@ -2164,7 +3698,17 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Ranged', 'Alertness', 'Acrobatics', 'Energy', 'Survival'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-flight', 'trait-uncanny-sense-vision'],
-    recommended_features: ['general-swimmer', 'special-darksight', 'special-low-light-vision', 'skill-stealthy', 'skill-naturalist'],
+    recommended_features: [
+      'special-darksight',
+      'combat-dead-aim',
+      'special-low-light-vision',
+      'special-natural-weapons',
+      'skill-perceptive',
+      'general-quick',
+      'skill-skill-focus',
+      'general-soar',
+      'skill-stealthy'
+    ],
     stigma: 'Typical Xeno (-2 CP)',
     movement_notes: '30 ft (10 m) Groundspeed & 60 ft (20 m) Winged Flightspeed (30 ft Confined).',
     tech_level: '2',
@@ -2172,6 +3716,13 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'High-Spire Cliff & Canyon Worlds',
     senses: 'Uncanny Sense (Vision) — telescopic eagle-eyed overwatch.',
     cp: 26,
+    recommended_traits: [
+      'trait-adapted',
+      'trait-martial-arts',
+      'trait-natural-weapons',
+      'trait-quick',
+      'trait-silent-hunter'
+    ],
     description: 'Saura-Raptric winged humanoids with twelve-foot pinions, Uncanny Vision, and high-altitude cliff-spire precision.'
   }),
   'Q-111': sp({
@@ -2187,7 +3738,12 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { agility: 1, charisma: 1 },
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-climber', 'trait-patagia', 'trait-multidextrous-many-limbed', 'trait-uncanny-sense-scent'],
-    recommended_features: ['physical-wall-crawler'],
+    recommended_features: [
+      'general-camouflage',
+      'special-darksight',
+      'general-quick',
+      'physical-wall-crawler'
+    ],
     stigma: 'Severe Xeno (-4 CP)',
     size_notes: 'Small (2.7 to 3.7 ft; +2 AGI, -2 STR bundled in Small; -1 CR x0.75 Small gear cost).',
     movement_notes: '30 ft (10 m) Ground & Natural Climb Speed plus 60 ft (20 m) Patagia Canopy Glide.',
@@ -2196,6 +3752,20 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'High-Canopy Giant-Tree Forest Worlds',
     senses: 'Low-Light Vision (Beast) & Uncanny Sense (Scent).',
     cp: 20,
+    recommended_traits: [
+      'trait-adapted',
+      'trait-bonded-terrain',
+      'trait-camouflage',
+      'trait-dark-sight',
+      'trait-greedy-eye',
+      'trait-leaper',
+      'trait-nimble-appendages',
+      'trait-prehensile-tail',
+      'trait-quick',
+      'trait-silent-hunter',
+      'trait-sneaky',
+      'trait-swarming'
+    ],
     description: 'Friendly Small six-limbed arboreal gliders combining multi-limb climbing agility, patagia membranes, and communal curiosity.'
   }),
   'Q-112': sp({
@@ -2210,13 +3780,27 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Attune', 'Science', 'Stealth', 'Engineer', 'Metaphysics'],
     species_skills_raw: '+5 Any Skills (5 CP)',
     traits: ['trait-adapted', 'trait-awakened-psychic', 'trait-amphibious', 'trait-enhanced-biotechnology', 'trait-chameleon', 'trait-fast-heal', 'trait-prehensile-tentacles', 'trait-quick', 'trait-regeneration'],
-    recommended_features: ['combat-multidextrous', 'general-quicker', 'special-energy-resistance'],
+    recommended_features: [
+      'special-energy-resistance',
+      'combat-multidextrous',
+      'general-quicker'
+    ],
     stigma: 'Typical Xeno (-2 CP)',
     movement_notes: '40 ft (13 m) Swimspeed & 40 ft (13 m) Groundspeed (+1 Initiative via Quick).',
     tech_level: '4',
     meta_level: '4',
     homeworld: 'Abyssal Trench & Pelagic Worlds',
     cp: 22,
+    recommended_traits: [
+      'trait-ageless',
+      'trait-blind-sight',
+      'trait-constriction',
+      'trait-energy-immunity',
+      'trait-energy-resist',
+      'trait-immortal',
+      'trait-nimble-appendages',
+      'trait-water-sense'
+    ],
     description: 'Deep-sea cephalotauric aberrations with six lower prehensile tentacles, chromatophore camouflage, Psychic awakening, and Regeneration.'
   }),
   'Q-113': sp({
@@ -2228,8 +3812,25 @@ export const SPECIES_V6_MECHANICS = {
     type: ['species_type-verdant'],
     bonus_attribute_points: 2,
     species_skills_raw: '0 Fixed Ranks',
-    traits: ['trait-adaptive-aspects', 'trait-ageless', 'trait-alter-form-basic', 'trait-adapted', 'trait-awakened-psychic', 'trait-chloroplast', 'trait-fast-heal', 'trait-immortal', 'trait-non-living', 'trait-regeneration', 'trait-verdant-overlay'],
-    recommended_features: ['ability-environmental-adaptation', 'general-swimmer'],
+    traits: [
+      'trait-adaptive-aspects',
+      'trait-ageless',
+      'trait-alter-form-basic',
+      'trait-atmosphere-variant',
+      'trait-awakened-psychic',
+      'trait-chloroplast',
+      'trait-fast-heal',
+      'trait-immortal',
+      'trait-non-typical-anatomy',
+      'trait-regeneration',
+      'trait-verdant-overlay'
+    ],
+    recommended_features: [
+      'general-camouflage',
+      'ability-environmental-adaptation',
+      'special-natural-weapons',
+      'general-swimmer'
+    ],
     stigma: 'Severe Xeno (-4 CP)',
     tech_level: '0',
     meta_level: '4',
@@ -2237,6 +3838,18 @@ export const SPECIES_V6_MECHANICS = {
     senses: 'Low-Light Vision (Verdant).',
     immunities: 'Verdant Mental & Physical Immunities, Sleepless, Ageless, Immortal.',
     cp: 40,
+    recommended_traits: [
+      'trait-adapted',
+      'trait-aquatic',
+      'trait-bodyform-adaptation',
+      'trait-brutal',
+      'trait-chameleon',
+      'trait-constriction',
+      'trait-exoskeleton-light',
+      'trait-natural-weapons',
+      'trait-reach',
+      'trait-treespeech'
+    ],
     description: 'Planetary-gestalt Verdant defenders of living ironwood and sap, combining Psychic Entropy mastery with Immortality and Regeneration.'
   }),
   'Q-114': sp({
@@ -2250,13 +3863,37 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { strength: 1, agility: 1, stamina: 1 },
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-amphibious', 'trait-chameleon', 'trait-exoskeleton-light', 'trait-fast-heal', 'trait-reach', 'trait-regeneration'],
-    recommended_features: ['special-natural-weapons'],
+    recommended_features: [
+      'discipline-awakened',
+      'general-benefit-status',
+      'general-climber',
+      'combat-combat-reflexes',
+      'special-darksight',
+      'general-diehard',
+      'special-low-light-vision',
+      'special-natural-weapons',
+      'general-quick',
+      'skill-stout',
+      'general-swimmer',
+      'general-tough'
+    ],
     stigma: 'Severe Xeno (-4 CP)',
     movement_notes: '30 ft (10 m) Groundspeed & 30 ft (10 m) Swimspeed; 10 ft (3 m) Reach.',
     tech_level: '1',
     meta_level: '3',
     homeworld: 'Bioluminescent Swamp & Marsh Worlds',
     cp: 23,
+    recommended_traits: [
+      'trait-awakened-nature',
+      'trait-awakened-psychic',
+      'trait-climber',
+      'trait-dark-sight',
+      'trait-exoskeleton-heavy',
+      'trait-low-light-vision',
+      'trait-martial-arts',
+      'trait-quick',
+      'trait-swimmer-species'
+    ],
     description: 'Regal seven-foot amphibious humanoids with 10-ft limb reach, adaptive swamp camouflage, dermal scute plating, and rapid Regeneration.'
   }),
   'Q-115': sp({
@@ -2269,13 +3906,37 @@ export const SPECIES_V6_MECHANICS = {
     attributes: { strength: 1, agility: 1 },
     species_skills_raw: '0 Fixed Ranks',
     traits: ['trait-large-serpentauric-lower-body', 'trait-awakened-arcane', 'trait-constriction', 'trait-venom'],
-    recommended_features: ['special-low-light-vision', 'special-energy-resistance'],
+    recommended_features: [
+      'general-camouflage',
+      'general-climber',
+      'special-darksight',
+      'cat_discipline_features',
+      'special-energy-resistance',
+      'special-low-light-vision',
+      'general-quick',
+      'general-swimmer'
+    ],
     stigma: 'Severe Xeno (-4 CP)',
     size_notes: 'Hybrid Serpentauric: Medium upper humanoid torso atop Large 12–18 ft serpentine coils (Large Serpentauric Lower Body [2 CP] already applied).',
     tech_level: '1',
     meta_level: '4',
     homeworld: 'Sa-Sa-Si Silver Creche (Entari Prime) & Jungle Temples',
     cp: 14,
+    recommended_traits: [
+      'trait-alternate-form',
+      'trait-chameleon',
+      'trait-climber',
+      'trait-dark-sight',
+      'trait-draconic',
+      'trait-energy-resist',
+      'trait-exoskeleton-partial',
+      'trait-exoskeleton-light',
+      'trait-exoskeleton-heavy',
+      'trait-low-light-vision',
+      'trait-martial-arts',
+      'trait-quick',
+      'trait-thermal-sight'
+    ],
     description: 'Serpentauric temple guardians uniting a humanoid torso with 12-to-18-foot constricting coils, venom, and innate Arcane Awakening.'
   }),
   'Q-116': sp({
@@ -2292,7 +3953,22 @@ export const SPECIES_V6_MECHANICS = {
     bonus_skill_choices: ['Engineer', 'Sabotage', 'Stealth', 'Acrobatics', 'Mechanic'],
     species_skills_raw: '+10 Any Skills (10 CP)',
     traits: ['trait-climber', 'trait-tail', 'trait-quick'],
-    recommended_features: ['special-acute-sense', 'special-danger-sense', 'general-runner', 'general-tracker', 'skill-self-sufficient', 'physical-wall-crawler'],
+    recommended_features: [
+      'special-acute-sense',
+      'special-darksight',
+      'general-double-jointed',
+      'skill-gearhead',
+      'general-nimble-moves',
+      'general-quicker',
+      'general-quickest',
+      'general-runner',
+      'skill-self-sufficient',
+      'skill-skill-focus',
+      'special-sneak-attack',
+      'general-tracker',
+      'special-uncanny-sense',
+      'physical-wall-crawler'
+    ],
     stigma: 'Severe Beast (-4 CP), Typical Xeno (-2 CP)',
     size_notes: 'Tiny (~2 ft / 0.61 m; +4 AGI, -4 STR, +4 Combat Mod, +8 Stealth, -2 CR x0.50 Tiny gear cost).',
     movement_notes: '30 ft (10 m) Groundspeed (Tiny 20 ft + 10 ft Quick, +1 Initiative) & 30 ft (10 m) Climbspeed.',
@@ -2301,6 +3977,13 @@ export const SPECIES_V6_MECHANICS = {
     homeworld: 'High-Canopy Jungle Homeworld & Hub Station Conduits',
     senses: 'Low-Light Vision (Beast).',
     cp: 19,
+    recommended_traits: [
+      'trait-acute-senses',
+      'trait-adapted',
+      'trait-dark-sight',
+      'trait-leaper',
+      'trait-thermal-sight'
+    ],
     description: 'Two-foot-tall arboreal simian engineers thriving inside Hub Station maintenance labyrinths with 30-ft climbing speed and ten technical skills.'
   })
 };

@@ -175,7 +175,15 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-aeld-lineage-traits"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adapted",
+      "trait-ageless",
+      "trait-amphibious",
+      "trait-flight",
+      "trait-longevity",
+      "trait-martial-arts",
+      "trait-reduced-sustenance"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -228,6 +236,13 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: combat-combat-expertise"
       },
       {
+        "target": "combat-combat-specialist",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-combat-specialist"
+      },
+      {
         "target": "special-darksight",
         "type": "feature",
         "value": 1,
@@ -235,11 +250,18 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-darksight"
       },
       {
-        "target": "general-lightning-calculator",
+        "target": "general-eidetic-memory",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-lightning-calculator"
+        "description": "Recommended Feature: general-eidetic-memory"
+      },
+      {
+        "target": "ability-indomitable-will",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-indomitable-will"
       },
       {
         "target": "special-low-light-vision",
@@ -256,6 +278,27 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-magical-aptitude"
       },
       {
+        "target": "discipline-special-ability",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-special-ability"
+      },
+      {
+        "target": "special-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-sense"
+      },
+      {
+        "target": "skill-skill-focus",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-skill-focus"
+      },
+      {
         "target": "skill-skill-specialization",
         "type": "feature",
         "value": 1,
@@ -270,11 +313,53 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: combat-weapon-specialization"
       },
       {
-        "target": "combat-combat-specialist",
-        "type": "feature",
+        "target": "trait-adapted",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: combat-combat-specialist"
+        "description": "Recommended Species Trait: trait-adapted"
+      },
+      {
+        "target": "trait-ageless",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-ageless"
+      },
+      {
+        "target": "trait-amphibious",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-amphibious"
+      },
+      {
+        "target": "trait-flight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-flight"
+      },
+      {
+        "target": "trait-longevity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-longevity"
+      },
+      {
+        "target": "trait-martial-arts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-martial-arts"
+      },
+      {
+        "target": "trait-reduced-sustenance",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-reduced-sustenance"
       }
     ],
     "costs": {
@@ -304,6 +389,7 @@ export const DEFAULT_SPECIES = [
       "History",
       "Academics"
     ],
+    "species_skills_raw": "+20 Any Skills (20 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -313,13 +399,17 @@ export const DEFAULT_SPECIES = [
       "combat-agile-wrestling",
       "discipline-awakened",
       "combat-combat-expertise",
+      "combat-combat-specialist",
       "special-darksight",
-      "general-lightning-calculator",
+      "general-eidetic-memory",
+      "ability-indomitable-will",
       "special-low-light-vision",
       "skill-magical-aptitude",
+      "discipline-special-ability",
+      "special-sense",
+      "skill-skill-focus",
       "skill-skill-specialization",
-      "combat-weapon-specialization",
-      "combat-combat-specialist"
+      "combat-weapon-specialization"
     ],
     "stigma": "Minor Xeno (-1 CP)",
     "ml_note": "Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade Suggestion).",
@@ -395,7 +485,15 @@ export const DEFAULT_SPECIES = [
       "trait-alter-form-basic",
       "trait-sense-evil"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adaptive-aspects",
+      "trait-adaptive-skill-set",
+      "trait-ageless",
+      "trait-alter-form-adv",
+      "trait-bodyform-adaptation",
+      "trait-immortal",
+      "trait-obfuscate"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -441,6 +539,20 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-fast-heal"
       },
       {
+        "target": "general-jack-of-all-trades",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-jack-of-all-trades"
+      },
+      {
+        "target": "skill-persuasive",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-persuasive"
+      },
+      {
         "target": "general-regeneration",
         "type": "feature",
         "value": 1,
@@ -469,11 +581,53 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-trustworthy"
       },
       {
-        "target": "general-jack-of-all-trades",
-        "type": "feature",
+        "target": "trait-adaptive-aspects",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-jack-of-all-trades"
+        "description": "Recommended Species Trait: trait-adaptive-aspects"
+      },
+      {
+        "target": "trait-adaptive-skill-set",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adaptive-skill-set"
+      },
+      {
+        "target": "trait-ageless",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-ageless"
+      },
+      {
+        "target": "trait-alter-form-adv",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alter-form-adv"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
+      },
+      {
+        "target": "trait-obfuscate",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-obfuscate"
       }
     ],
     "costs": {
@@ -499,6 +653,7 @@ export const DEFAULT_SPECIES = [
       "Diplomacy",
       "Insight"
     ],
+    "species_skills_raw": "+5 Any Skills (5 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -508,11 +663,12 @@ export const DEFAULT_SPECIES = [
       "special-darksight",
       "skill-deceitful",
       "general-fast-heal",
+      "general-jack-of-all-trades",
+      "skill-persuasive",
       "general-regeneration",
       "skill-silver-tongue",
       "skill-stealthy",
-      "skill-trustworthy",
-      "general-jack-of-all-trades"
+      "skill-trustworthy"
     ],
     "stigma": "Shifter (-2 CP), Xeno (-2 CP)",
     "ml_note": "Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade Suggestion).",
@@ -579,7 +735,19 @@ export const DEFAULT_SPECIES = [
       "trait-aeld-lineage-traits",
       "trait-dragonkin-traits"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-draconic",
+      "trait-dragon-breath",
+      "trait-dragon-eyes",
+      "trait-dragon-mind",
+      "trait-dragon-senses",
+      "trait-dragon-wings",
+      "trait-energy-resist",
+      "trait-exoskeleton-partial",
+      "trait-exoskeleton-light",
+      "trait-exoskeleton-heavy",
+      "trait-natural-weapons"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -604,6 +772,20 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
+        "target": "discipline-awakened",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-awakened"
+      },
+      {
+        "target": "cat_discipline_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_discipline_features"
+      },
+      {
         "target": "special-energy-resistance",
         "type": "feature",
         "value": 1,
@@ -618,6 +800,34 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-fearless"
       },
       {
+        "target": "ability-great-fortitude",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-great-fortitude"
+      },
+      {
+        "target": "skill-headstrong",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-headstrong"
+      },
+      {
+        "target": "special-natural-weapons",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-natural-weapons"
+      },
+      {
+        "target": "skill-persuasive",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-persuasive"
+      },
+      {
         "target": "general-tough",
         "type": "feature",
         "value": 1,
@@ -625,11 +835,88 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-tough"
       },
       {
-        "target": "ability-great-fortitude",
+        "target": "skill-veiled-threat",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-great-fortitude"
+        "description": "Recommended Feature: skill-veiled-threat"
+      },
+      {
+        "target": "trait-draconic",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-draconic"
+      },
+      {
+        "target": "trait-dragon-breath",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dragon-breath"
+      },
+      {
+        "target": "trait-dragon-eyes",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dragon-eyes"
+      },
+      {
+        "target": "trait-dragon-mind",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dragon-mind"
+      },
+      {
+        "target": "trait-dragon-senses",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dragon-senses"
+      },
+      {
+        "target": "trait-dragon-wings",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dragon-wings"
+      },
+      {
+        "target": "trait-energy-resist",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-energy-resist"
+      },
+      {
+        "target": "trait-exoskeleton-partial",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-partial"
+      },
+      {
+        "target": "trait-exoskeleton-light",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-light"
+      },
+      {
+        "target": "trait-exoskeleton-heavy",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-heavy"
+      },
+      {
+        "target": "trait-natural-weapons",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-natural-weapons"
       }
     ],
     "costs": {
@@ -654,6 +941,7 @@ export const DEFAULT_SPECIES = [
       "Attune",
       "Alertness"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 1,
     "bonus_recommended_features": 0,
@@ -661,10 +949,16 @@ export const DEFAULT_SPECIES = [
       "Dragonkin Bloodline or Martial Feature"
     ],
     "recommended_features": [
+      "discipline-awakened",
+      "cat_discipline_features",
       "special-energy-resistance",
       "general-fearless",
+      "ability-great-fortitude",
+      "skill-headstrong",
+      "special-natural-weapons",
+      "skill-persuasive",
       "general-tough",
-      "ability-great-fortitude"
+      "skill-veiled-threat"
     ],
     "stigma": "Dragonkin (-4 CP), Xeno (-2 CP)",
     "ml_note": "Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade Suggestion).",
@@ -729,7 +1023,14 @@ export const DEFAULT_SPECIES = [
       "trait-aeld-lineage-traits",
       "trait-dark-sight"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-longevity",
+      "trait-reduced-sustenance",
+      "trait-alter-form-basic",
+      "trait-alter-form-adv",
+      "trait-bodyform-adaptation",
+      "trait-bodyform-mutation"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -754,11 +1055,11 @@ export const DEFAULT_SPECIES = [
         "description": "+1 Attribute Choice(s)"
       },
       {
-        "target": "Any",
+        "target": "Metaphysical Discipline",
         "type": "skill",
         "value": 10,
         "mode": "bonus_pool",
-        "description": "+10 Skill Points"
+        "description": "+10 Metaphysical Discipline Skill Points"
       },
       {
         "target": "cat_ability_features",
@@ -782,18 +1083,11 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: discipline-awakened"
       },
       {
-        "target": "special-darksight",
+        "target": "general-eidetic-memory",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-darksight"
-      },
-      {
-        "target": "general-lightning-calculator",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: general-lightning-calculator"
+        "description": "Recommended Feature: general-eidetic-memory"
       },
       {
         "target": "special-low-light-vision",
@@ -808,6 +1102,62 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: skill-magical-aptitude"
+      },
+      {
+        "target": "discipline-special-ability",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-special-ability"
+      },
+      {
+        "target": "special-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-sense"
+      },
+      {
+        "target": "trait-longevity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-longevity"
+      },
+      {
+        "target": "trait-reduced-sustenance",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-reduced-sustenance"
+      },
+      {
+        "target": "trait-alter-form-basic",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alter-form-basic"
+      },
+      {
+        "target": "trait-alter-form-adv",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alter-form-adv"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-bodyform-mutation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-mutation"
       }
     ],
     "costs": {
@@ -832,10 +1182,20 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 10,
     "bonus_skill_choices": [
       "Attune",
-      "Stealth",
-      "Metaphysics",
-      "Intimidate"
+      "Summoning",
+      "Teleport",
+      "Elemental",
+      "Force",
+      "Chaos",
+      "Order",
+      "Phantasm",
+      "Shadow",
+      "Enhancement",
+      "Transmutation",
+      "Projection",
+      "Sense"
     ],
+    "species_skills_raw": "+10 Metaphysical Discipline Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -844,10 +1204,11 @@ export const DEFAULT_SPECIES = [
       "cat_ability_features",
       "special-acute-sense",
       "discipline-awakened",
-      "special-darksight",
-      "general-lightning-calculator",
+      "general-eidetic-memory",
       "special-low-light-vision",
-      "skill-magical-aptitude"
+      "skill-magical-aptitude",
+      "discipline-special-ability",
+      "special-sense"
     ],
     "stigma": "Xeno (-2 CP), Supremacist (-2 CP)",
     "ml_note": "Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade Suggestion).",
@@ -874,9 +1235,9 @@ export const DEFAULT_SPECIES = [
     ],
     "recommended_skills": [
       "Attune",
-      "Stealth",
-      "Metaphysics",
-      "Intimidate"
+      "Elemental",
+      "Shadow",
+      "Force"
     ],
     "keywords": "umbral, shadow-magic, covert, lethal, discipline, stealth, night-vision, supremacist",
     "negative_keywords": "gregarious, daylight-dependent, naive, diplomatic-mediator, reckless",
@@ -921,7 +1282,13 @@ export const DEFAULT_SPECIES = [
       "trait-alter-form-adv",
       "trait-mutation"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adapted",
+      "trait-acute-senses",
+      "trait-animal-affinity",
+      "trait-camouflage",
+      "trait-natural-weapons"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -944,6 +1311,13 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-acute-sense"
+      },
+      {
+        "target": "ability-environmental-adaptation",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-environmental-adaptation"
       },
       {
         "target": "general-camouflage",
@@ -981,11 +1355,32 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-natural-weapons"
       },
       {
+        "target": "skill-naturalist",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-naturalist"
+      },
+      {
+        "target": "general-nimble-moves",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-nimble-moves"
+      },
+      {
         "target": "general-regeneration",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-regeneration"
+      },
+      {
+        "target": "skill-self-sufficient",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-self-sufficient"
       },
       {
         "target": "general-tracker",
@@ -1002,18 +1397,39 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-wild-speech"
       },
       {
-        "target": "ability-environmental-adaptation",
-        "type": "feature",
+        "target": "trait-adapted",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-environmental-adaptation"
+        "description": "Recommended Species Trait: trait-adapted"
       },
       {
-        "target": "skill-naturalist",
-        "type": "feature",
+        "target": "trait-acute-senses",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-naturalist"
+        "description": "Recommended Species Trait: trait-acute-senses"
+      },
+      {
+        "target": "trait-animal-affinity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-animal-affinity"
+      },
+      {
+        "target": "trait-camouflage",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-camouflage"
+      },
+      {
+        "target": "trait-natural-weapons",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-natural-weapons"
       }
     ],
     "costs": {
@@ -1034,22 +1450,25 @@ export const DEFAULT_SPECIES = [
       "Alertness",
       "Melee"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
       "special-acute-sense",
+      "ability-environmental-adaptation",
       "general-camouflage",
       "combat-combat-reflexes",
       "special-companion",
       "special-danger-sense",
       "special-natural-weapons",
+      "skill-naturalist",
+      "general-nimble-moves",
       "general-regeneration",
+      "skill-self-sufficient",
       "general-tracker",
-      "special-wild-speech",
-      "ability-environmental-adaptation",
-      "skill-naturalist"
+      "special-wild-speech"
     ],
     "stigma": "Feral (-4 CP), Xeno (-2 CP)",
     "tl_note": "Narrative Origin TL 1 (Operator default TL 3 at 0 CP).",
@@ -1128,7 +1547,11 @@ export const DEFAULT_SPECIES = [
       "trait-adapted",
       "trait-advanced-sense"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-bonded-terrain",
+      "trait-camouflage",
+      "trait-immortal"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -1167,11 +1590,25 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-danger-sense"
       },
       {
+        "target": "ability-environmental-adaptation",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-environmental-adaptation"
+      },
+      {
         "target": "general-fast-heal",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-fast-heal"
+      },
+      {
+        "target": "skill-naturalist",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-naturalist"
       },
       {
         "target": "general-regeneration",
@@ -1188,11 +1625,25 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-wild-speech"
       },
       {
-        "target": "ability-environmental-adaptation",
-        "type": "feature",
+        "target": "trait-bonded-terrain",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-environmental-adaptation"
+        "description": "Recommended Species Trait: trait-bonded-terrain"
+      },
+      {
+        "target": "trait-camouflage",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-camouflage"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
       }
     ],
     "costs": {
@@ -1217,6 +1668,7 @@ export const DEFAULT_SPECIES = [
       "Alertness",
       "Athletics"
     ],
+    "species_skills_raw": "+5 Any Skills (5 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -1225,10 +1677,11 @@ export const DEFAULT_SPECIES = [
       "skill-attractive",
       "discipline-awakened",
       "special-danger-sense",
+      "ability-environmental-adaptation",
       "general-fast-heal",
+      "skill-naturalist",
       "general-regeneration",
-      "special-wild-speech",
-      "ability-environmental-adaptation"
+      "special-wild-speech"
     ],
     "stigma": "Fey (-2 CP), Xeno (-2 CP)",
     "movement_notes": "50 ft (17 m) Groundspeed & 50 ft (17 m) Climbspeed (+10 ft Quick + +10 ft Fast Move; +1 Initiative via Quick).",
@@ -1294,7 +1747,10 @@ export const DEFAULT_SPECIES = [
       "trait-awakened-nature",
       "trait-flight"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-animal-affinity",
+      "trait-immortal"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -1319,11 +1775,25 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: cat_discipline_features"
       },
       {
+        "target": "skill-animal-affinity",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-animal-affinity"
+      },
+      {
         "target": "general-fast-heal",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-fast-heal"
+      },
+      {
+        "target": "skill-naturalist",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-naturalist"
       },
       {
         "target": "general-regeneration",
@@ -1340,11 +1810,18 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-wild-speech"
       },
       {
-        "target": "skill-naturalist",
-        "type": "feature",
+        "target": "trait-animal-affinity",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-naturalist"
+        "description": "Recommended Species Trait: trait-animal-affinity"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
       }
     ],
     "costs": {
@@ -1370,16 +1847,18 @@ export const DEFAULT_SPECIES = [
       "Acting",
       "Diplomacy"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
       "cat_discipline_features",
+      "skill-animal-affinity",
       "general-fast-heal",
+      "skill-naturalist",
       "general-regeneration",
-      "special-wild-speech",
-      "skill-naturalist"
+      "special-wild-speech"
     ],
     "stigma": "Xeno (-2 CP), Fae (-2 CP)",
     "size_notes": "Diminutive (max 5 in / 12.7 cm; +8 AGI, -8 STR, +8 Size Combat Mod bundled in Diminutive).",
@@ -1461,7 +1940,10 @@ export const DEFAULT_SPECIES = [
       "trait-natural-weapons",
       "trait-prehensile-feet"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-ether-sight",
+      "trait-immortal"
+    ],
     "disadvantages": [
       "disadvantage-species-armless"
     ],
@@ -1502,6 +1984,13 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: discipline-awakened"
       },
       {
+        "target": "cat_discipline_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_discipline_features"
+      },
+      {
         "target": "general-fast-heal",
         "type": "feature",
         "value": 1,
@@ -1523,11 +2012,18 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-regeneration"
       },
       {
-        "target": "cat_discipline_features",
-        "type": "feature",
+        "target": "trait-ether-sight",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: cat_discipline_features"
+        "description": "Recommended Species Trait: trait-ether-sight"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
       }
     ],
     "costs": {
@@ -1556,16 +2052,17 @@ export const DEFAULT_SPECIES = [
       "Acrobatics",
       "Academics"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
       "discipline-awakened",
+      "cat_discipline_features",
       "general-fast-heal",
       "cat_karma_features",
-      "general-regeneration",
-      "cat_discipline_features"
+      "general-regeneration"
     ],
     "stigma": "Xeno (-2 CP), Animal (-2 CP)",
     "size_notes": "Tiny (1 to 2 ft / 0.30 to 0.61 m true avian; +4 AGI, -4 STR bundled in Tiny; Armless [-4 CP]).",
@@ -1635,7 +2132,12 @@ export const DEFAULT_SPECIES = [
       "trait-alter-form-basic",
       "trait-awakened-nature"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-alternate-form",
+      "trait-alter-form-adv",
+      "trait-animal-affinity",
+      "trait-immortal"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -1681,11 +2183,11 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-fast-heal"
       },
       {
-        "target": "general-regeneration",
+        "target": "skill-perceptive",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-regeneration"
+        "description": "Recommended Feature: skill-perceptive"
       },
       {
         "target": "general-quick",
@@ -1695,11 +2197,11 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-quick"
       },
       {
-        "target": "skill-perceptive",
+        "target": "general-regeneration",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-perceptive"
+        "description": "Recommended Feature: general-regeneration"
       },
       {
         "target": "general-runner",
@@ -1707,6 +2209,34 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-runner"
+      },
+      {
+        "target": "trait-alternate-form",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alternate-form"
+      },
+      {
+        "target": "trait-alter-form-adv",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alter-form-adv"
+      },
+      {
+        "target": "trait-animal-affinity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-animal-affinity"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
       }
     ],
     "costs": {
@@ -1721,6 +2251,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -1731,9 +2262,9 @@ export const DEFAULT_SPECIES = [
       "discipline-awakened",
       "special-danger-sense",
       "general-fast-heal",
-      "general-regeneration",
-      "general-quick",
       "skill-perceptive",
+      "general-quick",
+      "general-regeneration",
       "general-runner"
     ],
     "stigma": "Animal (-2 CP), Xeno (-2 CP)",
@@ -1805,7 +2336,11 @@ export const DEFAULT_SPECIES = [
       "trait-telekinesis",
       "trait-photographic-memory"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-advanced-sense",
+      "trait-ether-sight",
+      "trait-immortal"
+    ],
     "disadvantages": [
       "disadvantage-species-limbless"
     ],
@@ -1818,11 +2353,11 @@ export const DEFAULT_SPECIES = [
         "description": "+1 Intellect"
       },
       {
-        "target": "Any",
+        "target": "Metaphysical Discipline",
         "type": "skill",
         "value": 10,
         "mode": "bonus_pool",
-        "description": "+10 Skill Points"
+        "description": "+10 Metaphysical Discipline Skill Points"
       },
       {
         "target": "disadvantage-species-limbless",
@@ -1830,6 +2365,13 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "inherent",
         "description": "Species Disadvantage: disadvantage-species-limbless"
+      },
+      {
+        "target": "discipline-awakened",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-awakened"
       },
       {
         "target": "cat_discipline_features",
@@ -1846,11 +2388,60 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-educated"
       },
       {
+        "target": "skill-magical-aptitude",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-magical-aptitude"
+      },
+      {
+        "target": "skill-perceptive",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-perceptive"
+      },
+      {
+        "target": "skill-researcher",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-researcher"
+      },
+      {
         "target": "skill-scholar",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: skill-scholar"
+      },
+      {
+        "target": "general-soar",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-soar"
+      },
+      {
+        "target": "trait-advanced-sense",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-advanced-sense"
+      },
+      {
+        "target": "trait-ether-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-ether-sight"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
       }
     ],
     "costs": {
@@ -1871,18 +2462,33 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 10,
     "bonus_skill_choices": [
       "Attune",
-      "Metaphysics",
-      "Academics",
-      "Investigation"
+      "Summoning",
+      "Teleport",
+      "Elemental",
+      "Force",
+      "Chaos",
+      "Order",
+      "Phantasm",
+      "Shadow",
+      "Enhancement",
+      "Transmutation",
+      "Projection",
+      "Sense"
     ],
+    "species_skills_raw": "+10 Metaphysical Discipline Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "discipline-awakened",
       "cat_discipline_features",
       "skill-educated",
-      "skill-scholar"
+      "skill-magical-aptitude",
+      "skill-perceptive",
+      "skill-researcher",
+      "skill-scholar",
+      "general-soar"
     ],
     "stigma": "Severe Xeno (-6 CP)",
     "size_notes": "Diminutive (6 to 12 in / 15.2 to 30.5 cm floating gemstone; Limbless [-9 CP]; Non-Living 60 SP).",
@@ -1907,9 +2513,9 @@ export const DEFAULT_SPECIES = [
     ],
     "recommended_skills": [
       "Attune",
-      "Metaphysics",
-      "Academics",
-      "Investigation"
+      "Force",
+      "Shadow",
+      "Sense"
     ],
     "keywords": "elemental, photon, telekinesis, high-intellect, non-corporeal, eidetic-memory, radiant",
     "negative_keywords": "melee-combat, physical-strength, heavy-armor, primitive, mud",
@@ -1948,7 +2554,12 @@ export const DEFAULT_SPECIES = [
       "trait-awakened-nature",
       "trait-quick-and-quadruped"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-advanced-sense",
+      "trait-animal-affinity",
+      "trait-immortal",
+      "trait-leaper"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -1973,6 +2584,20 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-acute-sense"
       },
       {
+        "target": "skill-animal-affinity",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-animal-affinity"
+      },
+      {
+        "target": "special-danger-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-danger-sense"
+      },
+      {
         "target": "cat_discipline_features",
         "type": "feature",
         "value": 1,
@@ -1980,18 +2605,25 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: cat_discipline_features"
       },
       {
-        "target": "general-fast-heal",
+        "target": "skill-magical-aptitude",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-fast-heal"
+        "description": "Recommended Feature: skill-magical-aptitude"
       },
       {
-        "target": "ability-lightning-reflexes",
+        "target": "skill-perceptive",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-lightning-reflexes"
+        "description": "Recommended Feature: skill-perceptive"
+      },
+      {
+        "target": "general-runner",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-runner"
       },
       {
         "target": "skill-stealthy",
@@ -1999,6 +2631,41 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: skill-stealthy"
+      },
+      {
+        "target": "general-tracker",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-tracker"
+      },
+      {
+        "target": "trait-advanced-sense",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-advanced-sense"
+      },
+      {
+        "target": "trait-animal-affinity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-animal-affinity"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
+      },
+      {
+        "target": "trait-leaper",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-leaper"
       }
     ],
     "costs": {
@@ -2022,16 +2689,21 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
       "special-acute-sense",
+      "skill-animal-affinity",
+      "special-danger-sense",
       "cat_discipline_features",
-      "general-fast-heal",
-      "ability-lightning-reflexes",
-      "skill-stealthy"
+      "skill-magical-aptitude",
+      "skill-perceptive",
+      "general-runner",
+      "skill-stealthy",
+      "general-tracker"
     ],
     "stigma": "Xeno (-2 CP), Seclusionist (-1 CP)",
     "movement_notes": "50 ft (17 m) Groundspeed (+10 ft Quadruped + +10 ft Quick; +4 Stability, +1 Initiative).",
@@ -2099,7 +2771,14 @@ export const DEFAULT_SPECIES = [
       "trait-silent",
       "trait-flight"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-advanced-sense",
+      "trait-alter-form-elite",
+      "trait-awakened-illusion",
+      "trait-awakened-mental",
+      "trait-ether-sight",
+      "trait-immortal"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -2117,11 +2796,18 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
-        "target": "skill-stealthy",
+        "target": "special-acute-sense",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-stealthy"
+        "description": "Recommended Feature: special-acute-sense"
+      },
+      {
+        "target": "discipline-awakened",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-awakened"
       },
       {
         "target": "skill-deceitful",
@@ -2129,13 +2815,6 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: skill-deceitful"
-      },
-      {
-        "target": "special-acute-sense",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: special-acute-sense"
       },
       {
         "target": "cat_discipline_features",
@@ -2150,6 +2829,69 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-fast-heal"
+      },
+      {
+        "target": "skill-perceptive",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-perceptive"
+      },
+      {
+        "target": "general-soar",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-soar"
+      },
+      {
+        "target": "skill-stealthy",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-stealthy"
+      },
+      {
+        "target": "trait-advanced-sense",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-advanced-sense"
+      },
+      {
+        "target": "trait-alter-form-elite",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alter-form-elite"
+      },
+      {
+        "target": "trait-awakened-illusion",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-awakened-illusion"
+      },
+      {
+        "target": "trait-awakened-mental",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-awakened-mental"
+      },
+      {
+        "target": "trait-ether-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-ether-sight"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
       }
     ],
     "costs": {
@@ -2175,16 +2917,20 @@ export const DEFAULT_SPECIES = [
       "Attune",
       "Acting"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "skill-stealthy",
-      "skill-deceitful",
       "special-acute-sense",
+      "discipline-awakened",
+      "skill-deceitful",
       "cat_discipline_features",
-      "general-fast-heal"
+      "general-fast-heal",
+      "skill-perceptive",
+      "general-soar",
+      "skill-stealthy"
     ],
     "stigma": "Fey (-2 CP)",
     "size_notes": "Medium (Adolescent Elven guise 5.0–5.8 ft) / Fine (Luminous Wisp mote 1–6 in) = 0 CP net.",
@@ -2257,7 +3003,10 @@ export const DEFAULT_SPECIES = [
       "trait-alter-form-adv",
       "trait-awakened-nature"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-alternate-form",
+      "trait-immortal"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -2296,11 +3045,11 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-fast-heal"
       },
       {
-        "target": "general-regeneration",
+        "target": "skill-perceptive",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-regeneration"
+        "description": "Recommended Feature: skill-perceptive"
       },
       {
         "target": "general-quick",
@@ -2310,11 +3059,11 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-quick"
       },
       {
-        "target": "skill-perceptive",
+        "target": "general-regeneration",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-perceptive"
+        "description": "Recommended Feature: general-regeneration"
       },
       {
         "target": "general-runner",
@@ -2329,6 +3078,20 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-wild-speech"
+      },
+      {
+        "target": "trait-alternate-form",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alternate-form"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
       }
     ],
     "costs": {
@@ -2343,6 +3106,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -2352,9 +3116,9 @@ export const DEFAULT_SPECIES = [
       "discipline-awakened",
       "special-danger-sense",
       "general-fast-heal",
-      "general-regeneration",
-      "general-quick",
       "skill-perceptive",
+      "general-quick",
+      "general-regeneration",
       "general-runner",
       "special-wild-speech"
     ],
@@ -2422,7 +3186,11 @@ export const DEFAULT_SPECIES = [
       "trait-martial-arts",
       "trait-quick"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-dark-sight",
+      "trait-telepathic",
+      "trait-thermal-sight"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -2447,46 +3215,123 @@ export const DEFAULT_SPECIES = [
         "description": "+5 Skill Points"
       },
       {
-        "target": "discipline-awakened",
+        "target": "special-acute-sense",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: discipline-awakened"
+        "description": "Recommended Feature: special-acute-sense"
       },
       {
-        "target": "general-fast-heal",
+        "target": "discipline-aptitude",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-fast-heal"
+        "description": "Recommended Feature: discipline-aptitude"
       },
       {
-        "target": "special-natural-weapons",
+        "target": "special-augmented",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-natural-weapons"
+        "description": "Recommended Feature: special-augmented"
       },
       {
-        "target": "general-runner",
+        "target": "discipline-centering",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-runner"
+        "description": "Recommended Feature: discipline-centering"
       },
       {
-        "target": "ability-tolerance",
+        "target": "cat_combat_features",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-tolerance"
+        "description": "Recommended Feature: cat_combat_features"
       },
       {
-        "target": "general-tough",
+        "target": "special-darksight",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-tough"
+        "description": "Recommended Feature: special-darksight"
+      },
+      {
+        "target": "cat_discipline_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_discipline_features"
+      },
+      {
+        "target": "skill-graceful",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-graceful"
+      },
+      {
+        "target": "skill-perceptive",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-perceptive"
+      },
+      {
+        "target": "general-quicker",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quicker"
+      },
+      {
+        "target": "cat_skill_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_skill_features"
+      },
+      {
+        "target": "skill-steady",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-steady"
+      },
+      {
+        "target": "combat-tech-interface",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-tech-interface"
+      },
+      {
+        "target": "special-telepathy",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-telepathy"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-telepathic",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-telepathic"
+      },
+      {
+        "target": "trait-thermal-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-thermal-sight"
       }
     ],
     "costs": {
@@ -2511,17 +3356,26 @@ export const DEFAULT_SPECIES = [
       "Stealth",
       "Acrobatics"
     ],
+    "species_skills_raw": "+5 Any Skills (5 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "discipline-awakened",
-      "general-fast-heal",
-      "special-natural-weapons",
-      "general-runner",
-      "ability-tolerance",
-      "general-tough"
+      "special-acute-sense",
+      "discipline-aptitude",
+      "special-augmented",
+      "discipline-centering",
+      "cat_combat_features",
+      "special-darksight",
+      "cat_discipline_features",
+      "skill-graceful",
+      "skill-perceptive",
+      "general-quicker",
+      "cat_skill_features",
+      "skill-steady",
+      "combat-tech-interface",
+      "special-telepathy"
     ],
     "stigma": "Xeno (-2 CP)",
     "movement_notes": "40 ft (13 m) Groundspeed (+1 Initiative via Quick) & 30 ft (10 m) Climbspeed (Climber).",
@@ -2592,7 +3446,12 @@ export const DEFAULT_SPECIES = [
       "trait-martial-arts",
       "trait-quadruped"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-awakened-mental",
+      "trait-dark-sight",
+      "trait-powerful-charge",
+      "trait-thermal-sight"
+    ],
     "disadvantages": [
       "disadvantage-species-armless"
     ],
@@ -2619,13 +3478,6 @@ export const DEFAULT_SPECIES = [
         "description": "Species Disadvantage: disadvantage-species-armless"
       },
       {
-        "target": "general-acrobatic-steps",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: general-acrobatic-steps"
-      },
-      {
         "target": "special-acute-sense",
         "type": "feature",
         "value": 1,
@@ -2633,11 +3485,39 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-acute-sense"
       },
       {
-        "target": "special-danger-sense",
+        "target": "special-augmented",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-danger-sense"
+        "description": "Recommended Feature: special-augmented"
+      },
+      {
+        "target": "discipline-awakened",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-awakened"
+      },
+      {
+        "target": "combat-blockade",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-blockade"
+      },
+      {
+        "target": "cat_combat_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_combat_features"
+      },
+      {
+        "target": "special-companion",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-companion"
       },
       {
         "target": "special-darksight",
@@ -2647,67 +3527,81 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-darksight"
       },
       {
-        "target": "general-endurance",
+        "target": "cat_discipline_features",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-endurance"
+        "description": "Recommended Feature: cat_discipline_features"
       },
       {
-        "target": "ability-lightning-reflexes",
+        "target": "skill-graceful",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-lightning-reflexes"
+        "description": "Recommended Feature: skill-graceful"
       },
       {
-        "target": "special-low-light-vision",
+        "target": "special-mind-link",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-low-light-vision"
+        "description": "Recommended Feature: special-mind-link"
       },
       {
-        "target": "general-nimble-moves",
+        "target": "skill-perceptive",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-nimble-moves"
+        "description": "Recommended Feature: skill-perceptive"
       },
       {
-        "target": "general-runner",
+        "target": "general-quicker",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-runner"
+        "description": "Recommended Feature: general-quicker"
       },
       {
-        "target": "special-scent",
+        "target": "cat_skill_features",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-scent"
+        "description": "Recommended Feature: cat_skill_features"
       },
       {
-        "target": "general-tracker",
+        "target": "skill-steady",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-tracker"
+        "description": "Recommended Feature: skill-steady"
       },
       {
-        "target": "skill-stout",
-        "type": "feature",
+        "target": "trait-awakened-mental",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-stout"
+        "description": "Recommended Species Trait: trait-awakened-mental"
       },
       {
-        "target": "physical-wall-crawler",
-        "type": "feature",
+        "target": "trait-dark-sight",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: physical-wall-crawler"
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-powerful-charge",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-powerful-charge"
+      },
+      {
+        "target": "trait-thermal-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-thermal-sight"
       }
     ],
     "costs": {
@@ -2727,6 +3621,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 1,
     "bonus_recommended_features": 0,
@@ -2734,19 +3629,20 @@ export const DEFAULT_SPECIES = [
       "Any Feature of Choice"
     ],
     "recommended_features": [
-      "general-acrobatic-steps",
       "special-acute-sense",
-      "special-danger-sense",
+      "special-augmented",
+      "discipline-awakened",
+      "combat-blockade",
+      "cat_combat_features",
+      "special-companion",
       "special-darksight",
-      "general-endurance",
-      "ability-lightning-reflexes",
-      "special-low-light-vision",
-      "general-nimble-moves",
-      "general-runner",
-      "special-scent",
-      "general-tracker",
-      "skill-stout",
-      "physical-wall-crawler"
+      "cat_discipline_features",
+      "skill-graceful",
+      "special-mind-link",
+      "skill-perceptive",
+      "general-quicker",
+      "cat_skill_features",
+      "skill-steady"
     ],
     "stigma": "Animal (-2 CP), Xeno (-2 CP)",
     "size_notes": "Large (9 ft / 2.74 m length + 4 ft tail; +2 STR, -2 AGI bundled in Large; Armless [-4 CP]).",
@@ -2813,7 +3709,12 @@ export const DEFAULT_SPECIES = [
       "trait-quick",
       "trait-martial-arts"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-chameleon",
+      "trait-dark-sight",
+      "trait-powerful-charge",
+      "trait-thermal-sight"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -2831,25 +3732,67 @@ export const DEFAULT_SPECIES = [
         "description": "+1 Strength"
       },
       {
-        "target": "discipline-awakened",
+        "target": "special-acute-sense",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: discipline-awakened"
+        "description": "Recommended Feature: special-acute-sense"
       },
       {
-        "target": "general-fast-heal",
+        "target": "special-augmented",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-fast-heal"
+        "description": "Recommended Feature: special-augmented"
       },
       {
-        "target": "special-natural-weapons",
+        "target": "general-camouflage",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-natural-weapons"
+        "description": "Recommended Feature: general-camouflage"
+      },
+      {
+        "target": "cat_combat_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_combat_features"
+      },
+      {
+        "target": "special-darksight",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-darksight"
+      },
+      {
+        "target": "cat_discipline_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_discipline_features"
+      },
+      {
+        "target": "skill-graceful",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-graceful"
+      },
+      {
+        "target": "skill-perceptive",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-perceptive"
+      },
+      {
+        "target": "general-quicker",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quicker"
       },
       {
         "target": "general-runner",
@@ -2859,6 +3802,20 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-runner"
       },
       {
+        "target": "cat_skill_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_skill_features"
+      },
+      {
+        "target": "skill-steady",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-steady"
+      },
+      {
         "target": "skill-stealthy",
         "type": "feature",
         "value": 1,
@@ -2866,11 +3823,32 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-stealthy"
       },
       {
-        "target": "physical-wall-crawler",
-        "type": "feature",
+        "target": "trait-chameleon",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: physical-wall-crawler"
+        "description": "Recommended Species Trait: trait-chameleon"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-powerful-charge",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-powerful-charge"
+      },
+      {
+        "target": "trait-thermal-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-thermal-sight"
       }
     ],
     "costs": {
@@ -2894,17 +3872,25 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "discipline-awakened",
-      "general-fast-heal",
-      "special-natural-weapons",
+      "special-acute-sense",
+      "special-augmented",
+      "general-camouflage",
+      "cat_combat_features",
+      "special-darksight",
+      "cat_discipline_features",
+      "skill-graceful",
+      "skill-perceptive",
+      "general-quicker",
       "general-runner",
-      "skill-stealthy",
-      "physical-wall-crawler"
+      "cat_skill_features",
+      "skill-steady",
+      "skill-stealthy"
     ],
     "stigma": "Xeno (-2 CP)",
     "movement_notes": "50 ft (17 m) Groundspeed (+10 ft Digitigrade + +10 ft Quick; +1 Initiative) & 30 ft (10 m) Climbspeed.",
@@ -2978,7 +3964,14 @@ export const DEFAULT_SPECIES = [
       "trait-alternate-form",
       "trait-improved-great-fortitude"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-dark-sight",
+      "trait-nimble-appendages",
+      "trait-thermal-sight",
+      "trait-uncanny-sense-hearing",
+      "trait-uncanny-sense-scent",
+      "trait-uncanny-sense-vision"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -2996,11 +3989,11 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-acute-sense"
       },
       {
-        "target": "general-climber",
+        "target": "general-acrobatic-steps",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-climber"
+        "description": "Recommended Feature: general-acrobatic-steps"
       },
       {
         "target": "special-danger-sense",
@@ -3024,11 +4017,18 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-endurance"
       },
       {
-        "target": "special-low-light-vision",
+        "target": "skill-graceful",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-low-light-vision"
+        "description": "Recommended Feature: skill-graceful"
+      },
+      {
+        "target": "ability-great-fortitude",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-great-fortitude"
       },
       {
         "target": "general-nimble-moves",
@@ -3038,6 +4038,27 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-nimble-moves"
       },
       {
+        "target": "skill-perceptive",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-perceptive"
+      },
+      {
+        "target": "general-quicker",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quicker"
+      },
+      {
+        "target": "general-quickest",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quickest"
+      },
+      {
         "target": "general-runner",
         "type": "feature",
         "value": 1,
@@ -3045,11 +4066,11 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-runner"
       },
       {
-        "target": "special-scent",
+        "target": "skill-steady",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-scent"
+        "description": "Recommended Feature: skill-steady"
       },
       {
         "target": "general-tracker",
@@ -3059,32 +4080,53 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-tracker"
       },
       {
-        "target": "general-quick",
+        "target": "special-uncanny-sense",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-quick"
+        "description": "Recommended Feature: special-uncanny-sense"
       },
       {
-        "target": "general-acrobatic-steps",
-        "type": "feature",
+        "target": "trait-dark-sight",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-acrobatic-steps"
+        "description": "Recommended Species Trait: trait-dark-sight"
       },
       {
-        "target": "skill-perceptive",
-        "type": "feature",
+        "target": "trait-nimble-appendages",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-perceptive"
+        "description": "Recommended Species Trait: trait-nimble-appendages"
       },
       {
-        "target": "skill-stout",
-        "type": "feature",
+        "target": "trait-thermal-sight",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-stout"
+        "description": "Recommended Species Trait: trait-thermal-sight"
+      },
+      {
+        "target": "trait-uncanny-sense-hearing",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-uncanny-sense-hearing"
+      },
+      {
+        "target": "trait-uncanny-sense-scent",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-uncanny-sense-scent"
+      },
+      {
+        "target": "trait-uncanny-sense-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-uncanny-sense-vision"
       }
     ],
     "costs": {
@@ -3104,25 +4146,27 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
       "special-acute-sense",
-      "general-climber",
+      "general-acrobatic-steps",
       "special-danger-sense",
       "special-darksight",
       "general-endurance",
-      "special-low-light-vision",
+      "skill-graceful",
+      "ability-great-fortitude",
       "general-nimble-moves",
-      "general-runner",
-      "special-scent",
-      "general-tracker",
-      "general-quick",
-      "general-acrobatic-steps",
       "skill-perceptive",
-      "skill-stout"
+      "general-quicker",
+      "general-quickest",
+      "general-runner",
+      "skill-steady",
+      "general-tracker",
+      "special-uncanny-sense"
     ],
     "stigma": "Xeno (-2 CP)",
     "movement_notes": "50 ft (17 m) Bipedal / 60 ft (20 m) Quadruped Groundspeed (+1 Initiative) & 30 ft (10 m) Climbspeed.",
@@ -3183,7 +4227,15 @@ export const DEFAULT_SPECIES = [
       "trait-amphibious",
       "trait-swimmer-species"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-aquatic-strength",
+      "trait-bonded-terrain",
+      "trait-chameleon",
+      "trait-dark-sight",
+      "trait-exoskeleton-partial",
+      "trait-low-light-vision",
+      "trait-quick"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -3201,6 +4253,13 @@ export const DEFAULT_SPECIES = [
         "description": "+5 Skill Points"
       },
       {
+        "target": "general-camouflage",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-camouflage"
+      },
+      {
         "target": "special-darksight",
         "type": "feature",
         "value": 1,
@@ -3213,6 +4272,20 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-echolocation"
+      },
+      {
+        "target": "ability-environmental-adaptation",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-environmental-adaptation"
+      },
+      {
+        "target": "ability-great-fortitude",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-great-fortitude"
       },
       {
         "target": "special-low-light-vision",
@@ -3229,18 +4302,67 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-quick"
       },
       {
-        "target": "ability-environmental-adaptation",
+        "target": "general-quicker",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-environmental-adaptation"
+        "description": "Recommended Feature: general-quicker"
       },
       {
-        "target": "ability-great-fortitude",
+        "target": "general-quickest",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-great-fortitude"
+        "description": "Recommended Feature: general-quickest"
+      },
+      {
+        "target": "trait-aquatic-strength",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-aquatic-strength"
+      },
+      {
+        "target": "trait-bonded-terrain",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bonded-terrain"
+      },
+      {
+        "target": "trait-chameleon",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-chameleon"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-exoskeleton-partial",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-partial"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-quick",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-quick"
       }
     ],
     "costs": {
@@ -3260,17 +4382,21 @@ export const DEFAULT_SPECIES = [
       "Athletics",
       "Stealth"
     ],
+    "species_skills_raw": "+5 Any Skills (5 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "general-camouflage",
       "special-darksight",
       "general-echolocation",
+      "ability-environmental-adaptation",
+      "ability-great-fortitude",
       "special-low-light-vision",
       "general-quick",
-      "ability-environmental-adaptation",
-      "ability-great-fortitude"
+      "general-quicker",
+      "general-quickest"
     ],
     "stigma": "Minor Appearance (-1 CP), Aquatic Xeno (-2 CP)",
     "tech_level": "4",
@@ -3329,7 +4455,14 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-mutation"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-bodyform-mutation",
+      "trait-chameleon",
+      "trait-dark-sight",
+      "trait-longevity",
+      "trait-low-light-vision",
+      "trait-scent"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -3352,6 +4485,13 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: cat_ability_features"
+      },
+      {
+        "target": "combat-ambidextrous",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-ambidextrous"
       },
       {
         "target": "skill-attractive",
@@ -3389,18 +4529,53 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-scent"
       },
       {
-        "target": "combat-ambidextrous",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: combat-ambidextrous"
-      },
-      {
         "target": "ability-toxic-resistance",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: ability-toxic-resistance"
+      },
+      {
+        "target": "trait-bodyform-mutation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-mutation"
+      },
+      {
+        "target": "trait-chameleon",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-chameleon"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-longevity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-longevity"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-scent",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-scent"
       }
     ],
     "costs": {
@@ -3420,6 +4595,7 @@ export const DEFAULT_SPECIES = [
       "Survival",
       "Athletics"
     ],
+    "species_skills_raw": "+5 Any Skills (5 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 2,
@@ -3428,12 +4604,12 @@ export const DEFAULT_SPECIES = [
     ],
     "recommended_features": [
       "cat_ability_features",
+      "combat-ambidextrous",
       "skill-attractive",
       "general-fast-heal",
       "special-low-light-vision",
       "general-regeneration",
       "special-scent",
-      "combat-ambidextrous",
       "ability-toxic-resistance"
     ],
     "stigma": "Genetic (-2 CP), Bestial / Xeno (-2 CP)",
@@ -3504,7 +4680,13 @@ export const DEFAULT_SPECIES = [
       "trait-enhanced-biotechnology",
       "trait-hive-connection"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adaptive-features",
+      "trait-adaptive-skill-set",
+      "trait-ageless",
+      "trait-immortal",
+      "trait-reduced-sustenance"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -3522,11 +4704,11 @@ export const DEFAULT_SPECIES = [
         "description": "+1 Attribute Choice(s)"
       },
       {
-        "target": "Any",
+        "target": "Metaphysical Discipline Focus",
         "type": "skill",
         "value": 5,
         "mode": "bonus_pool",
-        "description": "+5 Skill Points"
+        "description": "+5 Metaphysical Discipline Focus Skill Points"
       },
       {
         "target": "discipline-awakened",
@@ -3555,6 +4737,41 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-regeneration"
+      },
+      {
+        "target": "trait-adaptive-features",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adaptive-features"
+      },
+      {
+        "target": "trait-adaptive-skill-set",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adaptive-skill-set"
+      },
+      {
+        "target": "trait-ageless",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-ageless"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
+      },
+      {
+        "target": "trait-reduced-sustenance",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-reduced-sustenance"
       }
     ],
     "costs": {
@@ -3574,11 +4791,20 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 5,
     "bonus_skill_choices": [
-      "Attune",
-      "Metaphysics",
-      "Science",
-      "Insight"
+      "Summoning",
+      "Teleport",
+      "Elemental",
+      "Force",
+      "Chaos",
+      "Order",
+      "Phantasm",
+      "Shadow",
+      "Enhancement",
+      "Transmutation",
+      "Projection",
+      "Sense"
     ],
+    "species_skills_raw": "+5 Metaphysical Discipline Focus Skills (5 CP)",
     "inherent_features": [],
     "bonus_features": 2,
     "bonus_recommended_features": 0,
@@ -3614,10 +4840,10 @@ export const DEFAULT_SPECIES = [
       "Entertainer"
     ],
     "recommended_skills": [
-      "Attune",
-      "Metaphysics",
-      "Science",
-      "Insight"
+      "Projection",
+      "Sense",
+      "Enhancement",
+      "Transmutation"
     ],
     "keywords": "hive-psion, neural-mesh, cranial-expansion, bio-computing, telepathic-network",
     "negative_keywords": "physical-labor, brute-force, solitary-isolation, psionic-null",
@@ -3653,7 +4879,18 @@ export const DEFAULT_SPECIES = [
       "trait-brutal",
       "trait-exoskeleton-partial"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-bodyform-adaptation",
+      "trait-exoskeleton-light",
+      "trait-exoskeleton-heavy",
+      "trait-fast-heal",
+      "trait-improved-great-fortitude",
+      "trait-low-light-vision",
+      "trait-quick",
+      "trait-regeneration",
+      "trait-runner",
+      "trait-scent"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -3692,11 +4929,11 @@ export const DEFAULT_SPECIES = [
         "description": "-1 Charisma"
       },
       {
-        "target": "Any",
+        "target": "Combat (Defense, Archaic & Energy)",
         "type": "skill",
         "value": 20,
         "mode": "bonus_pool",
-        "description": "+20 Skill Points"
+        "description": "+20 Combat (Defense, Archaic & Energy) Skill Points"
       },
       {
         "target": "general-climber",
@@ -3713,11 +4950,39 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-endurance"
       },
       {
+        "target": "general-fast-heal",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-fast-heal"
+      },
+      {
+        "target": "ability-great-fortitude",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-great-fortitude"
+      },
+      {
+        "target": "ability-incredible-fortitude",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-incredible-fortitude"
+      },
+      {
         "target": "special-low-light-vision",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-low-light-vision"
+      },
+      {
+        "target": "general-quick",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quick"
       },
       {
         "target": "general-regeneration",
@@ -3748,25 +5013,74 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-swimmer"
       },
       {
-        "target": "general-quick",
-        "type": "feature",
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-quick"
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
       },
       {
-        "target": "general-fast-heal",
-        "type": "feature",
+        "target": "trait-exoskeleton-light",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-fast-heal"
+        "description": "Recommended Species Trait: trait-exoskeleton-light"
       },
       {
-        "target": "ability-great-fortitude",
-        "type": "feature",
+        "target": "trait-exoskeleton-heavy",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-great-fortitude"
+        "description": "Recommended Species Trait: trait-exoskeleton-heavy"
+      },
+      {
+        "target": "trait-fast-heal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-fast-heal"
+      },
+      {
+        "target": "trait-improved-great-fortitude",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-improved-great-fortitude"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-quick",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-quick"
+      },
+      {
+        "target": "trait-regeneration",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-regeneration"
+      },
+      {
+        "target": "trait-runner",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-runner"
+      },
+      {
+        "target": "trait-scent",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-scent"
       }
     ],
     "costs": {
@@ -3809,6 +5123,7 @@ export const DEFAULT_SPECIES = [
       "Energy",
       "Heavy Energy"
     ],
+    "species_skills_raw": "+20 Combat-Focused Skills (20 CP)",
     "inherent_features": [
       "special-rage"
     ],
@@ -3818,14 +5133,15 @@ export const DEFAULT_SPECIES = [
     "recommended_features": [
       "general-climber",
       "general-endurance",
+      "general-fast-heal",
+      "ability-great-fortitude",
+      "ability-incredible-fortitude",
       "special-low-light-vision",
+      "general-quick",
       "general-regeneration",
       "general-runner",
       "special-scent",
-      "general-swimmer",
-      "general-quick",
-      "general-fast-heal",
-      "ability-great-fortitude"
+      "general-swimmer"
     ],
     "stigma": "Typical Xeno (-2 CP), Severe Savage (-4 CP)",
     "tech_level": "4",
@@ -3880,7 +5196,15 @@ export const DEFAULT_SPECIES = [
     "traits": [],
     "species_traits": [],
     "trait": [],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adapted",
+      "trait-fast-heal",
+      "trait-low-light-vision",
+      "trait-longevity",
+      "trait-scent",
+      "trait-healthy",
+      "trait-hardy"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -3910,11 +5234,21 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 5,
     "bonus_skill_choices": [],
+    "species_skills_raw": "+5 Any Skills (5 CP)",
     "inherent_features": [],
     "bonus_features": 1,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
-    "recommended_features": [],
+    "recommended_features": [
+      "cat_ability_features",
+      "combat-ambidextrous",
+      "skill-attractive",
+      "general-fast-heal",
+      "special-low-light-vision",
+      "special-scent",
+      "special-resistance",
+      "ability-toxic-resistance"
+    ],
     "stigma": "Typical Engineered (-2 CP)",
     "tech_level": "4",
     "meta_level": "2",
@@ -3967,7 +5301,10 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-awakened-psychic"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-longevity",
+      "trait-low-light-vision"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -4006,6 +5343,13 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: discipline-awakened"
       },
       {
+        "target": "general-born-leader",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-born-leader"
+      },
+      {
         "target": "special-companion",
         "type": "feature",
         "value": 1,
@@ -4034,6 +5378,13 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-low-light-vision"
       },
       {
+        "target": "general-natural-leader",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-natural-leader"
+      },
+      {
         "target": "skill-silver-tongue",
         "type": "feature",
         "value": 1,
@@ -4041,18 +5392,18 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-silver-tongue"
       },
       {
-        "target": "general-born-leader",
-        "type": "feature",
+        "target": "trait-longevity",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-born-leader"
+        "description": "Recommended Species Trait: trait-longevity"
       },
       {
-        "target": "general-natural-leader",
-        "type": "feature",
+        "target": "trait-low-light-vision",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-natural-leader"
+        "description": "Recommended Species Trait: trait-low-light-vision"
       }
     ],
     "costs": {
@@ -4073,6 +5424,7 @@ export const DEFAULT_SPECIES = [
       "Diplomacy",
       "Insight"
     ],
+    "species_skills_raw": "+10 Any Skill Ranks (10 CP)",
     "inherent_features": [
       "general-benefit-status"
     ],
@@ -4083,13 +5435,13 @@ export const DEFAULT_SPECIES = [
       "discipline-aptitude",
       "skill-attractive",
       "discipline-awakened",
+      "general-born-leader",
       "special-companion",
       "skill-educated",
       "skill-influence",
       "special-low-light-vision",
-      "skill-silver-tongue",
-      "general-born-leader",
-      "general-natural-leader"
+      "general-natural-leader",
+      "skill-silver-tongue"
     ],
     "stigma": "None",
     "tech_level": "4",
@@ -4152,7 +5504,15 @@ export const DEFAULT_SPECIES = [
       "trait-adaptive-aspects",
       "trait-awakened-psychic"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adapted",
+      "trait-alter-form-minor",
+      "trait-fast-heal",
+      "trait-immortal",
+      "trait-longevity",
+      "trait-reduced-sustenance",
+      "trait-regeneration"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -4170,6 +5530,13 @@ export const DEFAULT_SPECIES = [
         "description": "+20 Skill Points"
       },
       {
+        "target": "discipline-aptitude",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-aptitude"
+      },
+      {
         "target": "discipline-awakened",
         "type": "feature",
         "value": 1,
@@ -4182,6 +5549,13 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: cat_discipline_features"
+      },
+      {
+        "target": "ability-environmental-adaptation",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-environmental-adaptation"
       },
       {
         "target": "general-fast-heal",
@@ -4198,11 +5572,53 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-regeneration"
       },
       {
-        "target": "ability-environmental-adaptation",
-        "type": "feature",
+        "target": "trait-adapted",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-environmental-adaptation"
+        "description": "Recommended Species Trait: trait-adapted"
+      },
+      {
+        "target": "trait-alter-form-minor",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alter-form-minor"
+      },
+      {
+        "target": "trait-fast-heal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-fast-heal"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
+      },
+      {
+        "target": "trait-longevity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-longevity"
+      },
+      {
+        "target": "trait-reduced-sustenance",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-reduced-sustenance"
+      },
+      {
+        "target": "trait-regeneration",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-regeneration"
       }
     ],
     "costs": {
@@ -4223,11 +5639,23 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 20,
     "bonus_skill_choices": [
       "Attune",
-      "Metaphysics",
+      "Summoning",
+      "Teleport",
+      "Elemental",
+      "Force",
+      "Chaos",
+      "Order",
+      "Phantasm",
+      "Shadow",
+      "Enhancement",
+      "Transmutation",
+      "Projection",
+      "Sense",
       "Leadership",
       "Nobility",
       "Tactics"
     ],
+    "species_skills_raw": "+10 Discipline/Attune Skills + +10 Any Skills (20 CP)",
     "inherent_features": [
       "general-benefit-status"
     ],
@@ -4235,11 +5663,12 @@ export const DEFAULT_SPECIES = [
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "discipline-aptitude",
       "discipline-awakened",
       "cat_discipline_features",
+      "ability-environmental-adaptation",
       "general-fast-heal",
-      "general-regeneration",
-      "ability-environmental-adaptation"
+      "general-regeneration"
     ],
     "stigma": "None",
     "tech_level": "4",
@@ -4263,7 +5692,8 @@ export const DEFAULT_SPECIES = [
     ],
     "recommended_skills": [
       "Attune",
-      "Metaphysics",
+      "Projection",
+      "Sense",
       "Leadership",
       "Nobility",
       "Tactics"
@@ -4299,7 +5729,13 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-decanting-augmentation"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adapted",
+      "trait-exoskeleton-partial",
+      "trait-fast-heal",
+      "trait-low-light-vision",
+      "trait-scent"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -4317,11 +5753,11 @@ export const DEFAULT_SPECIES = [
         "description": "+2 Attribute Choice(s)"
       },
       {
-        "target": "Any",
+        "target": "Combat & Military Operational",
         "type": "skill",
         "value": 20,
         "mode": "bonus_pool",
-        "description": "+20 Skill Points"
+        "description": "+20 Combat & Military Operational Skill Points"
       },
       {
         "target": "cat_ability_features",
@@ -4331,11 +5767,32 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: cat_ability_features"
       },
       {
+        "target": "combat-ambidextrous",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-ambidextrous"
+      },
+      {
         "target": "special-danger-sense",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-danger-sense"
+      },
+      {
+        "target": "ability-environmental-adaptation",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-environmental-adaptation"
+      },
+      {
+        "target": "general-fast-heal",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-fast-heal"
       },
       {
         "target": "general-fearless",
@@ -4359,32 +5816,46 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-scent"
       },
       {
-        "target": "ability-environmental-adaptation",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: ability-environmental-adaptation"
-      },
-      {
-        "target": "combat-ambidextrous",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: combat-ambidextrous"
-      },
-      {
-        "target": "general-fast-heal",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: general-fast-heal"
-      },
-      {
         "target": "ability-toxic-resistance",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: ability-toxic-resistance"
+      },
+      {
+        "target": "trait-adapted",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adapted"
+      },
+      {
+        "target": "trait-exoskeleton-partial",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-partial"
+      },
+      {
+        "target": "trait-fast-heal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-fast-heal"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-scent",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-scent"
       }
     ],
     "costs": {
@@ -4404,12 +5875,24 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 20,
     "bonus_skill_choices": [
-      "Energy",
       "Defense",
+      "Melee",
+      "Ranged",
+      "Unarmed",
       "Ballistic",
+      "Heavy Weapons",
+      "Energy",
+      "Heavy Energy",
       "Tactics",
-      "Alertness"
+      "Alertness",
+      "Athletics",
+      "Piloting",
+      "Stealth",
+      "Survival",
+      "Soldier",
+      "Technology"
     ],
+    "species_skills_raw": "+20 Combat & Tactical Skills (20 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 1,
@@ -4418,13 +5901,13 @@ export const DEFAULT_SPECIES = [
     ],
     "recommended_features": [
       "cat_ability_features",
+      "combat-ambidextrous",
       "special-danger-sense",
+      "ability-environmental-adaptation",
+      "general-fast-heal",
       "general-fearless",
       "special-low-light-vision",
       "special-scent",
-      "ability-environmental-adaptation",
-      "combat-ambidextrous",
-      "general-fast-heal",
       "ability-toxic-resistance"
     ],
     "stigma": "Typical Xeno — Social Disconnection (-2 CP)",
@@ -4498,7 +5981,16 @@ export const DEFAULT_SPECIES = [
       "trait-aquatic-strength",
       "trait-echolocation"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-bodyform-adaptation",
+      "trait-bodyform-mutation",
+      "trait-chameleon",
+      "trait-dark-sight",
+      "trait-exoskeleton-partial",
+      "trait-low-light-vision",
+      "trait-quick",
+      "trait-swimmer-species"
+    ],
     "disadvantages": [
       "disadvantage-species-tiburon-taboo"
     ],
@@ -4518,6 +6010,13 @@ export const DEFAULT_SPECIES = [
         "description": "Species Disadvantage: disadvantage-species-tiburon-taboo"
       },
       {
+        "target": "general-camouflage",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-camouflage"
+      },
+      {
         "target": "special-darksight",
         "type": "feature",
         "value": 1,
@@ -4530,20 +6029,6 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-echolocation"
-      },
-      {
-        "target": "general-swimmer",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: general-swimmer"
-      },
-      {
-        "target": "general-quick",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: general-quick"
       },
       {
         "target": "ability-environmental-adaptation",
@@ -4565,6 +6050,83 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-low-light-vision"
+      },
+      {
+        "target": "general-quick",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quick"
+      },
+      {
+        "target": "special-resistance",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-resistance"
+      },
+      {
+        "target": "general-swimmer",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-swimmer"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-bodyform-mutation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-mutation"
+      },
+      {
+        "target": "trait-chameleon",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-chameleon"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-exoskeleton-partial",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-partial"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-quick",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-quick"
+      },
+      {
+        "target": "trait-swimmer-species",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-swimmer-species"
       }
     ],
     "costs": {
@@ -4579,6 +6141,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 1,
     "bonus_recommended_features": 0,
@@ -4586,13 +6149,15 @@ export const DEFAULT_SPECIES = [
       "1 Granted Feature of Choice"
     ],
     "recommended_features": [
+      "general-camouflage",
       "special-darksight",
       "general-echolocation",
-      "general-swimmer",
-      "general-quick",
       "ability-environmental-adaptation",
       "ability-great-fortitude",
-      "special-low-light-vision"
+      "special-low-light-vision",
+      "general-quick",
+      "special-resistance",
+      "general-swimmer"
     ],
     "stigma": "Minor Appearance (-1 CP), Aquatic Xeno (-2 CP)",
     "stigma_notes": "Also carries -5 CP Tiburon Syndrome Taboo (carnivorous frenzy risk if consuming mammalian meat).",
@@ -4644,7 +6209,10 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-improved-great-fortitude"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-longevity",
+      "trait-reduced-sustenance"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -4697,11 +6265,46 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-endurance"
       },
       {
+        "target": "ability-great-fortitude",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-great-fortitude"
+      },
+      {
         "target": "skill-self-sufficient",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: skill-self-sufficient"
+      },
+      {
+        "target": "skill-stout",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-stout"
+      },
+      {
+        "target": "general-tough",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-tough"
+      },
+      {
+        "target": "trait-longevity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-longevity"
+      },
+      {
+        "target": "trait-reduced-sustenance",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-reduced-sustenance"
       }
     ],
     "costs": {
@@ -4730,6 +6333,7 @@ export const DEFAULT_SPECIES = [
       "Science",
       "Academics"
     ],
+    "species_skills_raw": "+5 Any Skills (5 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -4739,7 +6343,10 @@ export const DEFAULT_SPECIES = [
       "discipline-awakened",
       "skill-educated",
       "general-endurance",
-      "skill-self-sufficient"
+      "ability-great-fortitude",
+      "skill-self-sufficient",
+      "skill-stout",
+      "general-tough"
     ],
     "stigma": "Minor Appearance — Blue Skin (-1 CP)",
     "tech_level": "3",
@@ -4805,7 +6412,13 @@ export const DEFAULT_SPECIES = [
       "trait-low-light-vision",
       "trait-quick"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-bonded-terrain",
+      "trait-camouflage",
+      "trait-longevity",
+      "trait-scent",
+      "trait-thermal-sight"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -4823,11 +6436,32 @@ export const DEFAULT_SPECIES = [
         "description": "+1 Attribute Choice(s)"
       },
       {
+        "target": "special-acute-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-acute-sense"
+      },
+      {
+        "target": "general-camouflage",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-camouflage"
+      },
+      {
         "target": "general-climber",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-climber"
+      },
+      {
+        "target": "special-darksight",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-darksight"
       },
       {
         "target": "general-endurance",
@@ -4837,18 +6471,32 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-endurance"
       },
       {
-        "target": "special-low-light-vision",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: special-low-light-vision"
-      },
-      {
         "target": "general-fast-heal",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-fast-heal"
+      },
+      {
+        "target": "skill-naturalist",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-naturalist"
+      },
+      {
+        "target": "general-quicker",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quicker"
+      },
+      {
+        "target": "general-quickest",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quickest"
       },
       {
         "target": "general-runner",
@@ -4879,11 +6527,46 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-swimmer"
       },
       {
-        "target": "ability-environmental-adaptation",
+        "target": "special-uncanny-sense",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-environmental-adaptation"
+        "description": "Recommended Feature: special-uncanny-sense"
+      },
+      {
+        "target": "trait-bonded-terrain",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bonded-terrain"
+      },
+      {
+        "target": "trait-camouflage",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-camouflage"
+      },
+      {
+        "target": "trait-longevity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-longevity"
+      },
+      {
+        "target": "trait-scent",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-scent"
+      },
+      {
+        "target": "trait-thermal-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-thermal-sight"
       }
     ],
     "costs": {
@@ -4903,20 +6586,26 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "special-acute-sense",
+      "general-camouflage",
       "general-climber",
+      "special-darksight",
       "general-endurance",
-      "special-low-light-vision",
       "general-fast-heal",
+      "skill-naturalist",
+      "general-quicker",
+      "general-quickest",
       "general-runner",
       "special-scent",
       "skill-self-sufficient",
       "general-swimmer",
-      "ability-environmental-adaptation"
+      "special-uncanny-sense"
     ],
     "stigma": "Typical Xeno / Off-Reach (-2 CP)",
     "movement_notes": "40 ft (13 m) Groundspeed and +1 Initiative via Quick.",
@@ -4970,7 +6659,13 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-climber"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-camouflage",
+      "trait-cave-dweller",
+      "trait-longevity",
+      "trait-low-light-vision",
+      "trait-obfuscate"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -4995,6 +6690,27 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
+        "target": "general-camouflage",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-camouflage"
+      },
+      {
+        "target": "general-double-jointed",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-double-jointed"
+      },
+      {
+        "target": "skill-gearhead",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-gearhead"
+      },
+      {
         "target": "special-low-light-vision",
         "type": "feature",
         "value": 1,
@@ -5002,11 +6718,60 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-low-light-vision"
       },
       {
+        "target": "general-nimble-moves",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-nimble-moves"
+      },
+      {
+        "target": "skill-stealthy",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-stealthy"
+      },
+      {
         "target": "general-well-informed",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-well-informed"
+      },
+      {
+        "target": "trait-camouflage",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-camouflage"
+      },
+      {
+        "target": "trait-cave-dweller",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-cave-dweller"
+      },
+      {
+        "target": "trait-longevity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-longevity"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-obfuscate",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-obfuscate"
       }
     ],
     "costs": {
@@ -5032,12 +6797,18 @@ export const DEFAULT_SPECIES = [
       "Ranged",
       "Defense"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "general-camouflage",
+      "general-double-jointed",
+      "skill-gearhead",
       "special-low-light-vision",
+      "general-nimble-moves",
+      "skill-stealthy",
       "general-well-informed"
     ],
     "stigma": "Minor Appearance — Diminutive 3 ft Stature (-1 CP)",
@@ -5100,7 +6871,15 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-alter-form-minor"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-advanced-sense",
+      "trait-alter-form-adv",
+      "trait-bodyform-adaptation",
+      "trait-chameleon",
+      "trait-dark-sight",
+      "trait-low-light-vision",
+      "trait-obfuscate"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -5116,6 +6895,20 @@ export const DEFAULT_SPECIES = [
         "value": 5,
         "mode": "bonus_pool",
         "description": "+5 Skill Points"
+      },
+      {
+        "target": "special-acute-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-acute-sense"
+      },
+      {
+        "target": "special-analytical-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-analytical-sense"
       },
       {
         "target": "skill-attractive",
@@ -5146,6 +6939,13 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-persuasive"
       },
       {
+        "target": "special-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-sense"
+      },
+      {
         "target": "skill-social",
         "type": "feature",
         "value": 1,
@@ -5160,11 +6960,60 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-trustworthy"
       },
       {
-        "target": "special-sense",
+        "target": "special-uncanny-sense",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-sense"
+        "description": "Recommended Feature: special-uncanny-sense"
+      },
+      {
+        "target": "trait-advanced-sense",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-advanced-sense"
+      },
+      {
+        "target": "trait-alter-form-adv",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alter-form-adv"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-chameleon",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-chameleon"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-obfuscate",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-obfuscate"
       }
     ],
     "costs": {
@@ -5189,18 +7038,22 @@ export const DEFAULT_SPECIES = [
       "Diplomacy",
       "Insight"
     ],
+    "species_skills_raw": "+5 Any Skills (5 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "special-acute-sense",
+      "special-analytical-sense",
       "skill-attractive",
       "skill-deceitful",
       "skill-entertaining",
       "skill-persuasive",
+      "special-sense",
       "skill-social",
       "skill-trustworthy",
-      "special-sense"
+      "special-uncanny-sense"
     ],
     "stigma": "Shifter (-2 CP)",
     "tech_level": "3",
@@ -5267,7 +7120,17 @@ export const DEFAULT_SPECIES = [
       "trait-congenital-picotech",
       "trait-bodyform-adaptation"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adaptive-features",
+      "trait-adaptive-skill-set",
+      "trait-ageless",
+      "trait-bodyform-mutation",
+      "trait-immortal",
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-weapon-opts"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -5285,6 +7148,20 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
+        "target": "special-extreme-augmentations",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-extreme-augmentations"
+      },
+      {
+        "target": "special-heavy-augmentations",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-heavy-augmentations"
+      },
+      {
         "target": "general-regeneration",
         "type": "feature",
         "value": 1,
@@ -5299,18 +7176,67 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-technologist"
       },
       {
-        "target": "special-heavy-augmentations",
-        "type": "feature",
+        "target": "trait-adaptive-features",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-heavy-augmentations"
+        "description": "Recommended Species Trait: trait-adaptive-features"
       },
       {
-        "target": "special-extreme-augmentations",
-        "type": "feature",
+        "target": "trait-adaptive-skill-set",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-extreme-augmentations"
+        "description": "Recommended Species Trait: trait-adaptive-skill-set"
+      },
+      {
+        "target": "trait-ageless",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-ageless"
+      },
+      {
+        "target": "trait-bodyform-mutation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-mutation"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
       }
     ],
     "costs": {
@@ -5335,6 +7261,7 @@ export const DEFAULT_SPECIES = [
       "Medicine",
       "Engineer"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [
       "special-companion"
     ],
@@ -5342,10 +7269,10 @@ export const DEFAULT_SPECIES = [
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "general-regeneration",
-      "special-technologist",
+      "special-extreme-augmentations",
       "special-heavy-augmentations",
-      "special-extreme-augmentations"
+      "general-regeneration",
+      "special-technologist"
     ],
     "stigma": "Xeno (-2 CP), Augmented (-4 CP)",
     "tl_note": "Narrative Origin TL 4 (Operator default TL 3; High Tech +10 CP Upgrade Suggestion).",
@@ -5415,7 +7342,11 @@ export const DEFAULT_SPECIES = [
       "trait-enhanced-biotechnology",
       "trait-hive-connection"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adaptive-features",
+      "trait-adaptive-skill-set",
+      "trait-ageless"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -5424,6 +7355,13 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "inherent",
         "description": "+1 Intellect"
+      },
+      {
+        "target": "combat-ambidextrous",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-ambidextrous"
       },
       {
         "target": "discipline-aptitude",
@@ -5461,13 +7399,6 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-fast-heal"
       },
       {
-        "target": "general-regeneration",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: general-regeneration"
-      },
-      {
         "target": "skill-perceptive",
         "type": "feature",
         "value": 1,
@@ -5475,11 +7406,32 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-perceptive"
       },
       {
-        "target": "combat-ambidextrous",
+        "target": "general-regeneration",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: combat-ambidextrous"
+        "description": "Recommended Feature: general-regeneration"
+      },
+      {
+        "target": "trait-adaptive-features",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adaptive-features"
+      },
+      {
+        "target": "trait-adaptive-skill-set",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adaptive-skill-set"
+      },
+      {
+        "target": "trait-ageless",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-ageless"
       }
     ],
     "costs": {
@@ -5499,6 +7451,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 1,
     "bonus_recommended_features": 0,
@@ -5506,14 +7459,14 @@ export const DEFAULT_SPECIES = [
       "1 Feature of Choice"
     ],
     "recommended_features": [
+      "combat-ambidextrous",
       "discipline-aptitude",
       "discipline-awakened",
       "skill-educated",
       "general-eidetic-memory",
       "general-fast-heal",
-      "general-regeneration",
       "skill-perceptive",
-      "combat-ambidextrous"
+      "general-regeneration"
     ],
     "stigma": "Minor Xeno (-1 CP)",
     "tl_note": "Narrative Origin TL 4 / ML 4 (Operator default TL 3 / ML 3; Upgrade Suggestions apply).",
@@ -5571,7 +7524,19 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-dragonkin-traits"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-brutal",
+      "trait-dragon-eyes",
+      "trait-dragon-mind",
+      "trait-dragon-senses",
+      "trait-energy-resist",
+      "trait-exoskeleton-partial",
+      "trait-exoskeleton-light",
+      "trait-exoskeleton-heavy",
+      "trait-hardy",
+      "trait-natural-weapons",
+      "trait-tail"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -5589,6 +7554,20 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: discipline-awakened"
       },
       {
+        "target": "general-benefit-status",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-benefit-status"
+      },
+      {
+        "target": "special-energy-resistance",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-energy-resistance"
+      },
+      {
         "target": "skill-headstrong",
         "type": "feature",
         "value": 1,
@@ -5603,11 +7582,32 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-natural-weapons"
       },
       {
-        "target": "special-energy-resistance",
+        "target": "skill-persuasive",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-energy-resistance"
+        "description": "Recommended Feature: skill-persuasive"
+      },
+      {
+        "target": "special-resistance",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-resistance"
+      },
+      {
+        "target": "skill-stout",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-stout"
+      },
+      {
+        "target": "general-tough",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-tough"
       },
       {
         "target": "skill-veiled-threat",
@@ -5617,11 +7617,81 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-veiled-threat"
       },
       {
-        "target": "ability-tolerance",
-        "type": "feature",
+        "target": "trait-brutal",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-tolerance"
+        "description": "Recommended Species Trait: trait-brutal"
+      },
+      {
+        "target": "trait-dragon-eyes",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dragon-eyes"
+      },
+      {
+        "target": "trait-dragon-mind",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dragon-mind"
+      },
+      {
+        "target": "trait-dragon-senses",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dragon-senses"
+      },
+      {
+        "target": "trait-energy-resist",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-energy-resist"
+      },
+      {
+        "target": "trait-exoskeleton-partial",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-partial"
+      },
+      {
+        "target": "trait-exoskeleton-light",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-light"
+      },
+      {
+        "target": "trait-exoskeleton-heavy",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-heavy"
+      },
+      {
+        "target": "trait-hardy",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-hardy"
+      },
+      {
+        "target": "trait-natural-weapons",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-natural-weapons"
+      },
+      {
+        "target": "trait-tail",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-tail"
       }
     ],
     "costs": {
@@ -5636,6 +7706,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [
       "general-benefit-status"
     ],
@@ -5646,11 +7717,15 @@ export const DEFAULT_SPECIES = [
     ],
     "recommended_features": [
       "discipline-awakened",
+      "general-benefit-status",
+      "special-energy-resistance",
       "skill-headstrong",
       "special-natural-weapons",
-      "special-energy-resistance",
-      "skill-veiled-threat",
-      "ability-tolerance"
+      "skill-persuasive",
+      "special-resistance",
+      "skill-stout",
+      "general-tough",
+      "skill-veiled-threat"
     ],
     "stigma": "Draconic (-2 CP)",
     "tech_level": "3",
@@ -5709,7 +7784,16 @@ export const DEFAULT_SPECIES = [
       "trait-low-light-vision",
       "trait-stable-footed"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adapted",
+      "trait-bodyform-adaptation",
+      "trait-camouflage",
+      "trait-chameleon",
+      "trait-dark-sight",
+      "trait-exoskeleton-partial",
+      "trait-exoskeleton-light",
+      "trait-thermal-sight"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -5727,11 +7811,25 @@ export const DEFAULT_SPECIES = [
         "description": "+1 Stamina"
       },
       {
-        "target": "Any",
+        "target": "Vocation",
         "type": "skill",
         "value": 10,
         "mode": "bonus_pool",
-        "description": "+10 Skill Points"
+        "description": "+10 Vocation Skill Points"
+      },
+      {
+        "target": "special-darksight",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-darksight"
+      },
+      {
+        "target": "general-endurance",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-endurance"
       },
       {
         "target": "skill-gearhead",
@@ -5748,11 +7846,18 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-headstrong"
       },
       {
-        "target": "special-low-light-vision",
+        "target": "skill-meticulous",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-low-light-vision"
+        "description": "Recommended Feature: skill-meticulous"
+      },
+      {
+        "target": "ability-potent-might",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-potent-might"
       },
       {
         "target": "skill-skill-focus",
@@ -5762,18 +7867,88 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-skill-focus"
       },
       {
-        "target": "skill-meticulous",
+        "target": "skill-skill-mastery",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-meticulous"
+        "description": "Recommended Feature: skill-skill-mastery"
       },
       {
-        "target": "general-endurance",
+        "target": "skill-skill-specialization",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-endurance"
+        "description": "Recommended Feature: skill-skill-specialization"
+      },
+      {
+        "target": "skill-stout",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-stout"
+      },
+      {
+        "target": "general-tough",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-tough"
+      },
+      {
+        "target": "trait-adapted",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adapted"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-camouflage",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-camouflage"
+      },
+      {
+        "target": "trait-chameleon",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-chameleon"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-exoskeleton-partial",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-partial"
+      },
+      {
+        "target": "trait-exoskeleton-light",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-light"
+      },
+      {
+        "target": "trait-thermal-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-thermal-sight"
       }
     ],
     "costs": {
@@ -5797,22 +7972,51 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [
-      "Engineer",
+      "Administrator",
+      "Alchemist",
+      "Ambassador",
+      "Architect",
+      "Archivist",
       "Armorer",
-      "Weaponsmith",
-      "Mechanic"
+      "Artist",
+      "Artificer",
+      "Broker",
+      "Celebrity",
+      "Constable",
+      "Courtesan",
+      "Culinarian",
+      "Demolitionist",
+      "Electrician",
+      "Engineer",
+      "Farmer",
+      "Groundskeeper",
+      "Handler",
+      "Laborer",
+      "Mechanic",
+      "Researcher",
+      "Salvager",
+      "Soldier",
+      "Tailor",
+      "Transporter",
+      "Weaponsmith"
     ],
+    "species_skills_raw": "+10 Vocation Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "special-darksight",
+      "general-endurance",
       "skill-gearhead",
       "skill-headstrong",
-      "special-low-light-vision",
-      "skill-skill-focus",
       "skill-meticulous",
-      "general-endurance"
+      "ability-potent-might",
+      "skill-skill-focus",
+      "skill-skill-mastery",
+      "skill-skill-specialization",
+      "skill-stout",
+      "general-tough"
     ],
     "stigma": "Minor Xeno (-1 CP)",
     "tech_level": "2",
@@ -5900,6 +8104,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 10,
     "bonus_skill_choices": [],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 2,
@@ -5991,7 +8196,13 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-low-light-vision"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-integrated",
+      "trait-longevity",
+      "trait-reduced-sustenance",
+      "trait-silver-tongued",
+      "trait-sociable"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -6030,6 +8241,27 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-eidetic-memory"
       },
       {
+        "target": "special-eldritch-heritage",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-eldritch-heritage"
+      },
+      {
+        "target": "skill-magical-aptitude",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-magical-aptitude"
+      },
+      {
+        "target": "special-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-sense"
+      },
+      {
         "target": "skill-silver-tongue",
         "type": "feature",
         "value": 1,
@@ -6051,11 +8283,39 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: discipline-special-ability"
       },
       {
-        "target": "special-sense",
-        "type": "feature",
+        "target": "trait-integrated",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-sense"
+        "description": "Recommended Species Trait: trait-integrated"
+      },
+      {
+        "target": "trait-longevity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-longevity"
+      },
+      {
+        "target": "trait-reduced-sustenance",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-reduced-sustenance"
+      },
+      {
+        "target": "trait-silver-tongued",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-silver-tongued"
+      },
+      {
+        "target": "trait-sociable",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-sociable"
       }
     ],
     "costs": {
@@ -6075,6 +8335,7 @@ export const DEFAULT_SPECIES = [
       "Acting",
       "Culture"
     ],
+    "species_skills_raw": "+5 Any Skills (5 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -6083,10 +8344,12 @@ export const DEFAULT_SPECIES = [
       "discipline-awakened",
       "combat-combat-expertise",
       "general-eidetic-memory",
+      "special-eldritch-heritage",
+      "skill-magical-aptitude",
+      "special-sense",
       "skill-silver-tongue",
       "skill-social",
-      "discipline-special-ability",
-      "special-sense"
+      "discipline-special-ability"
     ],
     "stigma": "None",
     "tech_level": "3",
@@ -6158,7 +8421,11 @@ export const DEFAULT_SPECIES = [
       "trait-climber",
       "trait-tail"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-longevity",
+      "trait-low-light-vision",
+      "trait-treespeech"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -6183,6 +8450,13 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: discipline-awakened"
       },
       {
+        "target": "skill-biotechnologist",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-biotechnologist"
+      },
+      {
         "target": "special-companion",
         "type": "feature",
         "value": 1,
@@ -6197,13 +8471,6 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-fast-heal"
       },
       {
-        "target": "general-regeneration",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: general-regeneration"
-      },
-      {
         "target": "special-low-light-vision",
         "type": "feature",
         "value": 1,
@@ -6211,11 +8478,60 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-low-light-vision"
       },
       {
+        "target": "skill-naturalist",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-naturalist"
+      },
+      {
+        "target": "general-regeneration",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-regeneration"
+      },
+      {
+        "target": "skill-scholar",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-scholar"
+      },
+      {
         "target": "cat_skill_features",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: cat_skill_features"
+      },
+      {
+        "target": "skill-steady",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-steady"
+      },
+      {
+        "target": "trait-longevity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-longevity"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-treespeech",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-treespeech"
       }
     ],
     "costs": {
@@ -6241,17 +8557,22 @@ export const DEFAULT_SPECIES = [
       "Acrobatics",
       "Stealth"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
       "discipline-awakened",
+      "skill-biotechnologist",
       "special-companion",
       "general-fast-heal",
-      "general-regeneration",
       "special-low-light-vision",
-      "cat_skill_features"
+      "skill-naturalist",
+      "general-regeneration",
+      "skill-scholar",
+      "cat_skill_features",
+      "skill-steady"
     ],
     "stigma": "Xeno (-2 CP)",
     "movement_notes": "30 ft (10 m) Groundspeed & 30 ft (10 m) Climbspeed (Climber).",
@@ -6320,7 +8641,13 @@ export const DEFAULT_SPECIES = [
       "trait-brutal",
       "trait-exoskeleton-partial"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adapted",
+      "trait-bodyform-adaptation",
+      "trait-bodyform-weapons",
+      "trait-exoskeleton-light",
+      "trait-stable-footed"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -6380,6 +8707,13 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-self-sufficient"
       },
       {
+        "target": "skill-stout",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-stout"
+      },
+      {
         "target": "general-swimmer",
         "type": "feature",
         "value": 1,
@@ -6387,11 +8721,46 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-swimmer"
       },
       {
-        "target": "ability-environmental-adaptation",
+        "target": "general-tough",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-environmental-adaptation"
+        "description": "Recommended Feature: general-tough"
+      },
+      {
+        "target": "trait-adapted",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adapted"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-bodyform-weapons",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-weapons"
+      },
+      {
+        "target": "trait-exoskeleton-light",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-light"
+      },
+      {
+        "target": "trait-stable-footed",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-stable-footed"
       }
     ],
     "costs": {
@@ -6419,6 +8788,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -6429,8 +8799,9 @@ export const DEFAULT_SPECIES = [
       "general-fast-heal",
       "general-regeneration",
       "skill-self-sufficient",
+      "skill-stout",
       "general-swimmer",
-      "ability-environmental-adaptation"
+      "general-tough"
     ],
     "stigma": "None",
     "tech_level": "1",
@@ -6479,7 +8850,12 @@ export const DEFAULT_SPECIES = [
     "traits": [],
     "species_traits": [],
     "trait": [],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-longevity",
+      "trait-resistant",
+      "trait-shards-of-the-past",
+      "trait-urbanite"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -6497,6 +8873,13 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
+        "target": "special-augmented",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-augmented"
+      },
+      {
         "target": "discipline-awakened",
         "type": "feature",
         "value": 1,
@@ -6504,11 +8887,11 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: discipline-awakened"
       },
       {
-        "target": "special-augmented",
+        "target": "general-benefit-wealth",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-augmented"
+        "description": "Recommended Feature: general-benefit-wealth"
       },
       {
         "target": "general-contacts",
@@ -6525,13 +8908,6 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-gearhead"
       },
       {
-        "target": "general-well-informed",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: general-well-informed"
-      },
-      {
         "target": "skill-medic",
         "type": "feature",
         "value": 1,
@@ -6539,11 +8915,46 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-medic"
       },
       {
-        "target": "ability-tolerance",
+        "target": "general-tough",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-tolerance"
+        "description": "Recommended Feature: general-tough"
+      },
+      {
+        "target": "general-well-informed",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-well-informed"
+      },
+      {
+        "target": "trait-longevity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-longevity"
+      },
+      {
+        "target": "trait-resistant",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-resistant"
+      },
+      {
+        "target": "trait-shards-of-the-past",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-shards-of-the-past"
+      },
+      {
+        "target": "trait-urbanite",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-urbanite"
       }
     ],
     "costs": {
@@ -6564,18 +8975,20 @@ export const DEFAULT_SPECIES = [
       "Computers",
       "Attune"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "discipline-awakened",
       "special-augmented",
+      "discipline-awakened",
+      "general-benefit-wealth",
       "general-contacts",
       "skill-gearhead",
-      "general-well-informed",
       "skill-medic",
-      "ability-tolerance"
+      "general-tough",
+      "general-well-informed"
     ],
     "stigma": "None",
     "tech_level": "4",
@@ -6648,7 +9061,11 @@ export const DEFAULT_SPECIES = [
       "trait-tail",
       "trait-scent"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-dark-sight",
+      "trait-natural-weapons",
+      "trait-thermal-sight"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -6673,11 +9090,95 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
+        "target": "general-acrobatic-steps",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-acrobatic-steps"
+      },
+      {
+        "target": "special-acute-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-acute-sense"
+      },
+      {
+        "target": "special-analytical-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-analytical-sense"
+      },
+      {
+        "target": "general-climber",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-climber"
+      },
+      {
+        "target": "special-darksight",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-darksight"
+      },
+      {
+        "target": "general-diehard",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-diehard"
+      },
+      {
+        "target": "general-double-jointed",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-double-jointed"
+      },
+      {
         "target": "general-endurance",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-endurance"
+      },
+      {
+        "target": "special-natural-weapons",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-natural-weapons"
+      },
+      {
+        "target": "general-nimble-moves",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-nimble-moves"
+      },
+      {
+        "target": "general-perfect-balance",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-perfect-balance"
+      },
+      {
+        "target": "general-quicker",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quicker"
+      },
+      {
+        "target": "general-quickest",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quickest"
       },
       {
         "target": "general-runner",
@@ -6687,25 +9188,46 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-runner"
       },
       {
-        "target": "ability-tolerance",
+        "target": "skill-skill-focus",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-tolerance"
+        "description": "Recommended Feature: skill-skill-focus"
       },
       {
-        "target": "general-tough",
+        "target": "general-tracker",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-tough"
+        "description": "Recommended Feature: general-tracker"
       },
       {
-        "target": "skill-self-sufficient",
+        "target": "special-uncanny-sense",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-self-sufficient"
+        "description": "Recommended Feature: special-uncanny-sense"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-natural-weapons",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-natural-weapons"
+      },
+      {
+        "target": "trait-thermal-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-thermal-sight"
       }
     ],
     "costs": {
@@ -6734,16 +9256,29 @@ export const DEFAULT_SPECIES = [
       "Survival",
       "Athletics"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "general-acrobatic-steps",
+      "special-acute-sense",
+      "special-analytical-sense",
+      "general-climber",
+      "special-darksight",
+      "general-diehard",
+      "general-double-jointed",
       "general-endurance",
+      "special-natural-weapons",
+      "general-nimble-moves",
+      "general-perfect-balance",
+      "general-quicker",
+      "general-quickest",
       "general-runner",
-      "ability-tolerance",
-      "general-tough",
-      "skill-self-sufficient"
+      "skill-skill-focus",
+      "general-tracker",
+      "special-uncanny-sense"
     ],
     "stigma": "Xeno (-2 CP)",
     "movement_notes": "40 ft (13 m) Groundspeed (+1 Initiative via Quick) plus Jumper/Leaper horizontal-vertical leaps.",
@@ -6800,7 +9335,11 @@ export const DEFAULT_SPECIES = [
     "traits": [],
     "species_traits": [],
     "trait": [],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-improved-great-fortitude",
+      "trait-mighty-surge",
+      "trait-rock-throwing"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -6825,18 +9364,18 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
-        "target": "general-tough",
+        "target": "combat-combat-skill-focus",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-tough"
+        "description": "Recommended Feature: combat-combat-skill-focus"
       },
       {
-        "target": "ability-potent-might",
+        "target": "combat-combat-specialist",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-potent-might"
+        "description": "Recommended Feature: combat-combat-specialist"
       },
       {
         "target": "ability-great-fortitude",
@@ -6846,6 +9385,13 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: ability-great-fortitude"
       },
       {
+        "target": "ability-incredible-fortitude",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-incredible-fortitude"
+      },
+      {
         "target": "ability-mighty-surge",
         "type": "feature",
         "value": 1,
@@ -6853,11 +9399,60 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: ability-mighty-surge"
       },
       {
-        "target": "combat-dead-aim",
+        "target": "ability-potent-might",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: combat-dead-aim"
+        "description": "Recommended Feature: ability-potent-might"
+      },
+      {
+        "target": "general-tough",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-tough"
+      },
+      {
+        "target": "combat-weapon-focus",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-weapon-focus"
+      },
+      {
+        "target": "combat-weapon-improvisation",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-weapon-improvisation"
+      },
+      {
+        "target": "combat-weapon-specialization",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-weapon-specialization"
+      },
+      {
+        "target": "trait-improved-great-fortitude",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-improved-great-fortitude"
+      },
+      {
+        "target": "trait-mighty-surge",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-mighty-surge"
+      },
+      {
+        "target": "trait-rock-throwing",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-rock-throwing"
       }
     ],
     "costs": {
@@ -6886,6 +9481,7 @@ export const DEFAULT_SPECIES = [
       "Athletics",
       "Intimidate"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 2,
@@ -6893,11 +9489,16 @@ export const DEFAULT_SPECIES = [
       "Any 2 Risakin Recommended Features"
     ],
     "recommended_features": [
-      "general-tough",
-      "ability-potent-might",
+      "combat-combat-skill-focus",
+      "combat-combat-specialist",
       "ability-great-fortitude",
+      "ability-incredible-fortitude",
       "ability-mighty-surge",
-      "combat-dead-aim"
+      "ability-potent-might",
+      "general-tough",
+      "combat-weapon-focus",
+      "combat-weapon-improvisation",
+      "combat-weapon-specialization"
     ],
     "stigma": "Xeno (-2 CP), Pronounced Giant (-3 CP)",
     "size_notes": "Large (10–12 ft / 3.05–3.66 m; +2 STR, -2 AGI, 10 ft Reach, x2 dice bundled in Large).",
@@ -6965,7 +9566,11 @@ export const DEFAULT_SPECIES = [
       "trait-teleportal",
       "trait-homing"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-flicker-tk-flight-suite",
+      "trait-longevity",
+      "trait-low-light-vision"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -7004,6 +9609,13 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-attractive"
       },
       {
+        "target": "discipline-awakened",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-awakened"
+      },
+      {
         "target": "cat_discipline_features",
         "type": "feature",
         "value": 1,
@@ -7018,18 +9630,32 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-educated"
       },
       {
-        "target": "discipline-awakened",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: discipline-awakened"
-      },
-      {
         "target": "special-low-light-vision",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-low-light-vision"
+      },
+      {
+        "target": "trait-flicker-tk-flight-suite",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-flicker-tk-flight-suite"
+      },
+      {
+        "target": "trait-longevity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-longevity"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
       }
     ],
     "costs": {
@@ -7054,6 +9680,7 @@ export const DEFAULT_SPECIES = [
       "Navigation",
       "Transporter"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -7061,9 +9688,9 @@ export const DEFAULT_SPECIES = [
     "recommended_features": [
       "discipline-aptitude",
       "skill-attractive",
+      "discipline-awakened",
       "cat_discipline_features",
       "skill-educated",
-      "discipline-awakened",
       "special-low-light-vision"
     ],
     "stigma": "None",
@@ -7116,7 +9743,15 @@ export const DEFAULT_SPECIES = [
     "traits": [],
     "species_traits": [],
     "trait": [],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-chameleon",
+      "trait-gifted-linguist",
+      "trait-martial-arts",
+      "trait-mind-speech",
+      "trait-silent-hunter",
+      "trait-telekinesis",
+      "trait-telepathic"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -7127,18 +9762,46 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-acute-sense"
       },
       {
-        "target": "special-danger-sense",
+        "target": "special-augmented",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-danger-sense"
+        "description": "Recommended Feature: special-augmented"
       },
       {
-        "target": "special-natural-weapons",
+        "target": "discipline-awakened",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-natural-weapons"
+        "description": "Recommended Feature: discipline-awakened"
+      },
+      {
+        "target": "general-endurance",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-endurance"
+      },
+      {
+        "target": "general-fast-heal",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-fast-heal"
+      },
+      {
+        "target": "skill-linguist",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-linguist"
+      },
+      {
+        "target": "ability-mighty-surge",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-mighty-surge"
       },
       {
         "target": "general-runner",
@@ -7148,6 +9811,13 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-runner"
       },
       {
+        "target": "special-telepathy",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-telepathy"
+      },
+      {
         "target": "general-tough",
         "type": "feature",
         "value": 1,
@@ -7155,11 +9825,67 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-tough"
       },
       {
+        "target": "special-uncanny-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-uncanny-sense"
+      },
+      {
         "target": "special-wild-speech",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-wild-speech"
+      },
+      {
+        "target": "trait-chameleon",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-chameleon"
+      },
+      {
+        "target": "trait-gifted-linguist",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-gifted-linguist"
+      },
+      {
+        "target": "trait-martial-arts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-martial-arts"
+      },
+      {
+        "target": "trait-mind-speech",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-mind-speech"
+      },
+      {
+        "target": "trait-silent-hunter",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-silent-hunter"
+      },
+      {
+        "target": "trait-telekinesis",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-telekinesis"
+      },
+      {
+        "target": "trait-telepathic",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-telepathic"
       }
     ],
     "costs": {
@@ -7174,16 +9900,23 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
       "special-acute-sense",
-      "special-danger-sense",
-      "special-natural-weapons",
+      "special-augmented",
+      "discipline-awakened",
+      "general-endurance",
+      "general-fast-heal",
+      "skill-linguist",
+      "ability-mighty-surge",
       "general-runner",
+      "special-telepathy",
       "general-tough",
+      "special-uncanny-sense",
       "special-wild-speech"
     ],
     "stigma": "Severe Beast (-4 CP)",
@@ -7245,7 +9978,14 @@ export const DEFAULT_SPECIES = [
       "trait-uncanny-senses-hearing-sight",
       "trait-quick"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-climber",
+      "trait-dark-sight",
+      "trait-leaper",
+      "trait-low-light-vision",
+      "trait-martial-arts",
+      "trait-natural-weapons"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -7263,6 +10003,13 @@ export const DEFAULT_SPECIES = [
         "description": "+5 Skill Points"
       },
       {
+        "target": "general-climber",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-climber"
+      },
+      {
         "target": "special-darksight",
         "type": "feature",
         "value": 1,
@@ -7270,11 +10017,11 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-darksight"
       },
       {
-        "target": "special-natural-weapons",
+        "target": "general-endurance",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-natural-weapons"
+        "description": "Recommended Feature: general-endurance"
       },
       {
         "target": "special-low-light-vision",
@@ -7284,18 +10031,25 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-low-light-vision"
       },
       {
-        "target": "general-climber",
+        "target": "special-natural-weapons",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-climber"
+        "description": "Recommended Feature: special-natural-weapons"
       },
       {
-        "target": "general-endurance",
+        "target": "general-quicker",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-endurance"
+        "description": "Recommended Feature: general-quicker"
+      },
+      {
+        "target": "general-quickest",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quickest"
       },
       {
         "target": "general-runner",
@@ -7312,18 +10066,46 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-tough"
       },
       {
-        "target": "general-quicker",
-        "type": "feature",
+        "target": "trait-climber",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-quicker"
+        "description": "Recommended Species Trait: trait-climber"
       },
       {
-        "target": "general-quickest",
-        "type": "feature",
+        "target": "trait-dark-sight",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-quickest"
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-leaper",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-leaper"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-martial-arts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-martial-arts"
+      },
+      {
+        "target": "trait-natural-weapons",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-natural-weapons"
       }
     ],
     "costs": {
@@ -7349,20 +10131,21 @@ export const DEFAULT_SPECIES = [
       "Unarmed",
       "Survival"
     ],
+    "species_skills_raw": "+5 Flexible Skill Ranks (5 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "special-darksight",
-      "special-natural-weapons",
-      "special-low-light-vision",
       "general-climber",
+      "special-darksight",
       "general-endurance",
-      "general-runner",
-      "general-tough",
+      "special-low-light-vision",
+      "special-natural-weapons",
       "general-quicker",
-      "general-quickest"
+      "general-quickest",
+      "general-runner",
+      "general-tough"
     ],
     "stigma": "Xeno (-2 CP)",
     "movement_notes": "50 ft (17 m) Groundspeed (+10 ft Ungulate Legs + +10 ft Quick; +1 Initiative).",
@@ -7438,7 +10221,24 @@ export const DEFAULT_SPECIES = [
       "trait-regeneration",
       "trait-swimmer-species"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adapted",
+      "trait-amphibious",
+      "trait-bodyform-adaptation",
+      "trait-bonded-terrain",
+      "trait-camouflage",
+      "trait-dark-sight",
+      "trait-draconic",
+      "trait-energy-resist",
+      "trait-exoskeleton-partial",
+      "trait-exoskeleton-light",
+      "trait-exoskeleton-heavy",
+      "trait-low-light-vision",
+      "trait-quick",
+      "trait-reduced-sustenance",
+      "trait-thermal-sight",
+      "trait-venom"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -7456,11 +10256,46 @@ export const DEFAULT_SPECIES = [
         "description": "+1 Stamina"
       },
       {
+        "target": "general-camouflage",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-camouflage"
+      },
+      {
         "target": "special-darksight",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-darksight"
+      },
+      {
+        "target": "general-endurance",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-endurance"
+      },
+      {
+        "target": "special-energy-resistance",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-energy-resistance"
+      },
+      {
+        "target": "ability-environmental-adaptation",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-environmental-adaptation"
+      },
+      {
+        "target": "skill-headstrong",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-headstrong"
       },
       {
         "target": "special-low-light-vision",
@@ -7470,11 +10305,39 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-low-light-vision"
       },
       {
-        "target": "skill-headstrong",
+        "target": "skill-naturalist",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-headstrong"
+        "description": "Recommended Feature: skill-naturalist"
+      },
+      {
+        "target": "skill-perceptive",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-perceptive"
+      },
+      {
+        "target": "general-quick",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quick"
+      },
+      {
+        "target": "general-quicker",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quicker"
+      },
+      {
+        "target": "general-quickest",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quickest"
       },
       {
         "target": "general-runner",
@@ -7491,32 +10354,18 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-self-sufficient"
       },
       {
-        "target": "general-quick",
+        "target": "skill-stout",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-quick"
+        "description": "Recommended Feature: skill-stout"
       },
       {
-        "target": "ability-environmental-adaptation",
+        "target": "general-tough",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-environmental-adaptation"
-      },
-      {
-        "target": "skill-perceptive",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: skill-perceptive"
-      },
-      {
-        "target": "special-energy-resistance",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: special-energy-resistance"
+        "description": "Recommended Feature: general-tough"
       },
       {
         "target": "skill-veiled-threat",
@@ -7526,11 +10375,116 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-veiled-threat"
       },
       {
-        "target": "general-endurance",
-        "type": "feature",
+        "target": "trait-adapted",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-endurance"
+        "description": "Recommended Species Trait: trait-adapted"
+      },
+      {
+        "target": "trait-amphibious",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-amphibious"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-bonded-terrain",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bonded-terrain"
+      },
+      {
+        "target": "trait-camouflage",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-camouflage"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-draconic",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-draconic"
+      },
+      {
+        "target": "trait-energy-resist",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-energy-resist"
+      },
+      {
+        "target": "trait-exoskeleton-partial",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-partial"
+      },
+      {
+        "target": "trait-exoskeleton-light",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-light"
+      },
+      {
+        "target": "trait-exoskeleton-heavy",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-heavy"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-quick",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-quick"
+      },
+      {
+        "target": "trait-reduced-sustenance",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-reduced-sustenance"
+      },
+      {
+        "target": "trait-thermal-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-thermal-sight"
+      },
+      {
+        "target": "trait-venom",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-venom"
       }
     ],
     "costs": {
@@ -7554,22 +10508,29 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "general-camouflage",
       "special-darksight",
-      "special-low-light-vision",
+      "general-endurance",
+      "special-energy-resistance",
+      "ability-environmental-adaptation",
       "skill-headstrong",
+      "special-low-light-vision",
+      "skill-naturalist",
+      "skill-perceptive",
+      "general-quick",
+      "general-quicker",
+      "general-quickest",
       "general-runner",
       "skill-self-sufficient",
-      "general-quick",
-      "ability-environmental-adaptation",
-      "skill-perceptive",
-      "special-energy-resistance",
-      "skill-veiled-threat",
-      "general-endurance"
+      "skill-stout",
+      "general-tough",
+      "skill-veiled-threat"
     ],
     "stigma": "Xeno (-2 CP)",
     "movement_notes": "40 ft (13 m) Groundspeed (Digitigrade), 40 ft (13 m) Swimspeed, & 40 ft (13 m) Climbspeed.",
@@ -7636,7 +10597,11 @@ export const DEFAULT_SPECIES = [
       "trait-low-light-vision",
       "trait-scent"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-dark-sight",
+      "trait-exoskeleton-partial",
+      "trait-patagia"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -7652,6 +10617,13 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "inherent",
         "description": "+1 Agility"
+      },
+      {
+        "target": "general-acrobatic-steps",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-acrobatic-steps"
       },
       {
         "target": "special-darksight",
@@ -7682,11 +10654,11 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-nimble-moves"
       },
       {
-        "target": "skill-steady",
+        "target": "skill-perceptive",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-steady"
+        "description": "Recommended Feature: skill-perceptive"
       },
       {
         "target": "skill-skill-focus",
@@ -7696,25 +10668,32 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-skill-focus"
       },
       {
-        "target": "general-acrobatic-steps",
+        "target": "skill-steady",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-acrobatic-steps"
+        "description": "Recommended Feature: skill-steady"
       },
       {
-        "target": "skill-perceptive",
-        "type": "feature",
+        "target": "trait-dark-sight",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-perceptive"
+        "description": "Recommended Species Trait: trait-dark-sight"
       },
       {
-        "target": "skill-stout",
-        "type": "feature",
+        "target": "trait-exoskeleton-partial",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-stout"
+        "description": "Recommended Species Trait: trait-exoskeleton-partial"
+      },
+      {
+        "target": "trait-patagia",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-patagia"
       }
     ],
     "costs": {
@@ -7738,20 +10717,20 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "general-acrobatic-steps",
       "special-darksight",
       "general-fearless",
       "skill-graceful",
       "general-nimble-moves",
-      "skill-steady",
-      "skill-skill-focus",
-      "general-acrobatic-steps",
       "skill-perceptive",
-      "skill-stout"
+      "skill-skill-focus",
+      "skill-steady"
     ],
     "stigma": "Minor Xeno (-1 CP)",
     "movement_notes": "30 ft (10 m) Groundspeed & 30 ft (10 m) Natural Climbspeed (Climber + Natural Climb Speed).",
@@ -7818,7 +10797,17 @@ export const DEFAULT_SPECIES = [
       "trait-echolocation",
       "trait-uncanny-sense-vision"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-aquatic",
+      "trait-aquatic-strength",
+      "trait-blind-sight",
+      "trait-bonded-terrain",
+      "trait-camouflage",
+      "trait-dark-sight",
+      "trait-energy-resist",
+      "trait-silent-hunter",
+      "trait-swimmer-species"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -7841,6 +10830,118 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-acute-sense"
+      },
+      {
+        "target": "discipline-awakened",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-awakened"
+      },
+      {
+        "target": "special-biotechnology",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-biotechnology"
+      },
+      {
+        "target": "special-darksight",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-darksight"
+      },
+      {
+        "target": "general-echolocation",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-echolocation"
+      },
+      {
+        "target": "special-energy-resistance",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-energy-resistance"
+      },
+      {
+        "target": "skill-stealthy",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-stealthy"
+      },
+      {
+        "target": "general-swimmer",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-swimmer"
+      },
+      {
+        "target": "trait-aquatic",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-aquatic"
+      },
+      {
+        "target": "trait-aquatic-strength",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-aquatic-strength"
+      },
+      {
+        "target": "trait-blind-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-blind-sight"
+      },
+      {
+        "target": "trait-bonded-terrain",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bonded-terrain"
+      },
+      {
+        "target": "trait-camouflage",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-camouflage"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-energy-resist",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-energy-resist"
+      },
+      {
+        "target": "trait-silent-hunter",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-silent-hunter"
+      },
+      {
+        "target": "trait-swimmer-species",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-swimmer-species"
       }
     ],
     "costs": {
@@ -7864,12 +10965,20 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "special-acute-sense"
+      "special-acute-sense",
+      "discipline-awakened",
+      "special-biotechnology",
+      "special-darksight",
+      "general-echolocation",
+      "special-energy-resistance",
+      "skill-stealthy",
+      "general-swimmer"
     ],
     "stigma": "Severe Xeno (-4 CP)",
     "movement_notes": "30 ft (10 m) Groundspeed & Natural Swim Speed (30 ft Humanoid / 60 ft Manta Ray Form).",
@@ -7931,7 +11040,13 @@ export const DEFAULT_SPECIES = [
       "trait-telepathy-special",
       "trait-adaptive-aspects"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adaptive-skill-set",
+      "trait-ageless",
+      "trait-fast-heal",
+      "trait-immortal",
+      "trait-regeneration"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -7942,11 +11057,11 @@ export const DEFAULT_SPECIES = [
         "description": "+2 Intellect"
       },
       {
-        "target": "Any",
+        "target": "Metaphysical Discipline / Attune",
         "type": "skill",
         "value": 10,
         "mode": "bonus_pool",
-        "description": "+10 Skill Points"
+        "description": "+10 Metaphysical Discipline / Attune Skill Points"
       },
       {
         "target": "general-assessment",
@@ -7977,6 +11092,13 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-fast-heal"
       },
       {
+        "target": "general-jack-of-all-trades",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-jack-of-all-trades"
+      },
+      {
         "target": "general-regeneration",
         "type": "feature",
         "value": 1,
@@ -7991,6 +11113,13 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-skill-focus"
       },
       {
+        "target": "general-soar",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-soar"
+      },
+      {
         "target": "general-well-informed",
         "type": "feature",
         "value": 1,
@@ -7998,11 +11127,39 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-well-informed"
       },
       {
-        "target": "general-jack-of-all-trades",
-        "type": "feature",
+        "target": "trait-adaptive-skill-set",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-jack-of-all-trades"
+        "description": "Recommended Species Trait: trait-adaptive-skill-set"
+      },
+      {
+        "target": "trait-ageless",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-ageless"
+      },
+      {
+        "target": "trait-fast-heal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-fast-heal"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
+      },
+      {
+        "target": "trait-regeneration",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-regeneration"
       }
     ],
     "costs": {
@@ -8023,11 +11180,20 @@ export const DEFAULT_SPECIES = [
     "bonus_skills": 10,
     "bonus_skill_choices": [
       "Attune",
-      "Metaphysics",
-      "Academics",
-      "Science",
-      "Insight"
+      "Summoning",
+      "Teleport",
+      "Elemental",
+      "Force",
+      "Chaos",
+      "Order",
+      "Phantasm",
+      "Shadow",
+      "Enhancement",
+      "Transmutation",
+      "Projection",
+      "Sense"
     ],
+    "species_skills_raw": "+10 Discipline / Attune Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -8037,10 +11203,11 @@ export const DEFAULT_SPECIES = [
       "skill-educated",
       "general-eidetic-memory",
       "general-fast-heal",
+      "general-jack-of-all-trades",
       "general-regeneration",
       "skill-skill-focus",
-      "general-well-informed",
-      "general-jack-of-all-trades"
+      "general-soar",
+      "general-well-informed"
     ],
     "stigma": "Typical Xeno (-2 CP), Minor Bioluminescent (-1 CP)",
     "movement_notes": "30 ft (10 m) Groundspeed & 30 ft (10 m) Psionic Gravity-Nullification Flightspeed (Good Hover).",
@@ -8065,10 +11232,9 @@ export const DEFAULT_SPECIES = [
     ],
     "recommended_skills": [
       "Attune",
-      "Metaphysics",
-      "Academics",
-      "Science",
-      "Insight"
+      "Projection",
+      "Sense",
+      "Enhancement"
     ],
     "keywords": "harmonic-telepathy, floating-levitation, luminous, ancient-wisdom, high-psionics",
     "negative_keywords": "physical-brawling, dirt, manual-labor, heavy-armor",
@@ -8119,7 +11285,13 @@ export const DEFAULT_SPECIES = [
       "trait-regeneration",
       "trait-telepathy-special"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-blind-sight",
+      "trait-chameleon",
+      "trait-energy-resist",
+      "trait-flight",
+      "trait-multidextrous-many-limbed"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -8130,11 +11302,11 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
-        "target": "special-sense",
+        "target": "general-camouflage",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-sense"
+        "description": "Recommended Feature: general-camouflage"
       },
       {
         "target": "special-energy-resistance",
@@ -8144,11 +11316,74 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-energy-resistance"
       },
       {
+        "target": "skill-linguist",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-linguist"
+      },
+      {
+        "target": "combat-multidextrous",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-multidextrous"
+      },
+      {
+        "target": "special-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-sense"
+      },
+      {
         "target": "general-soar",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-soar"
+      },
+      {
+        "target": "skill-social",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-social"
+      },
+      {
+        "target": "trait-blind-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-blind-sight"
+      },
+      {
+        "target": "trait-chameleon",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-chameleon"
+      },
+      {
+        "target": "trait-energy-resist",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-energy-resist"
+      },
+      {
+        "target": "trait-flight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-flight"
+      },
+      {
+        "target": "trait-multidextrous-many-limbed",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-multidextrous-many-limbed"
       }
     ],
     "costs": {
@@ -8169,14 +11404,19 @@ export const DEFAULT_SPECIES = [
       "Investigation",
       "Culture"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "special-sense",
+      "general-camouflage",
       "special-energy-resistance",
-      "general-soar"
+      "skill-linguist",
+      "combat-multidextrous",
+      "special-sense",
+      "general-soar",
+      "skill-social"
     ],
     "stigma": "Severe Xeno (-4 CP)",
     "tech_level": "3",
@@ -8239,7 +11479,13 @@ export const DEFAULT_SPECIES = [
       "trait-flight",
       "trait-uncanny-sense-vision"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adapted",
+      "trait-martial-arts",
+      "trait-natural-weapons",
+      "trait-quick",
+      "trait-silent-hunter"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -8257,18 +11503,18 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
-        "target": "general-swimmer",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: general-swimmer"
-      },
-      {
         "target": "special-darksight",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-darksight"
+      },
+      {
+        "target": "combat-dead-aim",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-dead-aim"
       },
       {
         "target": "special-low-light-vision",
@@ -8278,6 +11524,41 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-low-light-vision"
       },
       {
+        "target": "special-natural-weapons",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-natural-weapons"
+      },
+      {
+        "target": "skill-perceptive",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-perceptive"
+      },
+      {
+        "target": "general-quick",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quick"
+      },
+      {
+        "target": "skill-skill-focus",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-skill-focus"
+      },
+      {
+        "target": "general-soar",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-soar"
+      },
+      {
         "target": "skill-stealthy",
         "type": "feature",
         "value": 1,
@@ -8285,11 +11566,39 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-stealthy"
       },
       {
-        "target": "skill-naturalist",
-        "type": "feature",
+        "target": "trait-adapted",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-naturalist"
+        "description": "Recommended Species Trait: trait-adapted"
+      },
+      {
+        "target": "trait-martial-arts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-martial-arts"
+      },
+      {
+        "target": "trait-natural-weapons",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-natural-weapons"
+      },
+      {
+        "target": "trait-quick",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-quick"
+      },
+      {
+        "target": "trait-silent-hunter",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-silent-hunter"
       }
     ],
     "costs": {
@@ -8310,16 +11619,21 @@ export const DEFAULT_SPECIES = [
       "Energy",
       "Survival"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "general-swimmer",
       "special-darksight",
+      "combat-dead-aim",
       "special-low-light-vision",
-      "skill-stealthy",
-      "skill-naturalist"
+      "special-natural-weapons",
+      "skill-perceptive",
+      "general-quick",
+      "skill-skill-focus",
+      "general-soar",
+      "skill-stealthy"
     ],
     "stigma": "Typical Xeno (-2 CP)",
     "movement_notes": "30 ft (10 m) Groundspeed & 60 ft (20 m) Winged Flightspeed (30 ft Confined).",
@@ -8389,7 +11703,20 @@ export const DEFAULT_SPECIES = [
       "trait-multidextrous-many-limbed",
       "trait-uncanny-sense-scent"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adapted",
+      "trait-bonded-terrain",
+      "trait-camouflage",
+      "trait-dark-sight",
+      "trait-greedy-eye",
+      "trait-leaper",
+      "trait-nimble-appendages",
+      "trait-prehensile-tail",
+      "trait-quick",
+      "trait-silent-hunter",
+      "trait-sneaky",
+      "trait-swarming"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -8407,11 +11734,116 @@ export const DEFAULT_SPECIES = [
         "description": "+1 Charisma"
       },
       {
+        "target": "general-camouflage",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-camouflage"
+      },
+      {
+        "target": "special-darksight",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-darksight"
+      },
+      {
+        "target": "general-quick",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quick"
+      },
+      {
         "target": "physical-wall-crawler",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: physical-wall-crawler"
+      },
+      {
+        "target": "trait-adapted",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adapted"
+      },
+      {
+        "target": "trait-bonded-terrain",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bonded-terrain"
+      },
+      {
+        "target": "trait-camouflage",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-camouflage"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-greedy-eye",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-greedy-eye"
+      },
+      {
+        "target": "trait-leaper",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-leaper"
+      },
+      {
+        "target": "trait-nimble-appendages",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-nimble-appendages"
+      },
+      {
+        "target": "trait-prehensile-tail",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-prehensile-tail"
+      },
+      {
+        "target": "trait-quick",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-quick"
+      },
+      {
+        "target": "trait-silent-hunter",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-silent-hunter"
+      },
+      {
+        "target": "trait-sneaky",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-sneaky"
+      },
+      {
+        "target": "trait-swarming",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-swarming"
       }
     ],
     "costs": {
@@ -8435,11 +11867,15 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "general-camouflage",
+      "special-darksight",
+      "general-quick",
       "physical-wall-crawler"
     ],
     "stigma": "Severe Xeno (-4 CP)",
@@ -8520,7 +11956,16 @@ export const DEFAULT_SPECIES = [
       "trait-quick",
       "trait-regeneration"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-ageless",
+      "trait-blind-sight",
+      "trait-constriction",
+      "trait-energy-immunity",
+      "trait-energy-resist",
+      "trait-immortal",
+      "trait-nimble-appendages",
+      "trait-water-sense"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -8529,6 +11974,13 @@ export const DEFAULT_SPECIES = [
         "value": 5,
         "mode": "bonus_pool",
         "description": "+5 Skill Points"
+      },
+      {
+        "target": "special-energy-resistance",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-energy-resistance"
       },
       {
         "target": "combat-multidextrous",
@@ -8545,11 +11997,60 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-quicker"
       },
       {
-        "target": "special-energy-resistance",
-        "type": "feature",
+        "target": "trait-ageless",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-energy-resistance"
+        "description": "Recommended Species Trait: trait-ageless"
+      },
+      {
+        "target": "trait-blind-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-blind-sight"
+      },
+      {
+        "target": "trait-constriction",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-constriction"
+      },
+      {
+        "target": "trait-energy-immunity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-energy-immunity"
+      },
+      {
+        "target": "trait-energy-resist",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-energy-resist"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
+      },
+      {
+        "target": "trait-nimble-appendages",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-nimble-appendages"
+      },
+      {
+        "target": "trait-water-sense",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-water-sense"
       }
     ],
     "costs": {
@@ -8570,14 +12071,15 @@ export const DEFAULT_SPECIES = [
       "Engineer",
       "Metaphysics"
     ],
+    "species_skills_raw": "+5 Any Skills (5 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "special-energy-resistance",
       "combat-multidextrous",
-      "general-quicker",
-      "special-energy-resistance"
+      "general-quicker"
     ],
     "stigma": "Typical Xeno (-2 CP)",
     "movement_notes": "40 ft (13 m) Swimspeed & 40 ft (13 m) Groundspeed (+1 Initiative via Quick).",
@@ -8632,12 +12134,12 @@ export const DEFAULT_SPECIES = [
       "trait-adaptive-aspects",
       "trait-ageless",
       "trait-alter-form-basic",
-      "trait-adapted",
+      "trait-atmosphere-variant",
       "trait-awakened-psychic",
       "trait-chloroplast",
       "trait-fast-heal",
       "trait-immortal",
-      "trait-non-living",
+      "trait-non-typical-anatomy",
       "trait-regeneration",
       "trait-verdant-overlay"
     ],
@@ -8645,12 +12147,12 @@ export const DEFAULT_SPECIES = [
       "trait-adaptive-aspects",
       "trait-ageless",
       "trait-alter-form-basic",
-      "trait-adapted",
+      "trait-atmosphere-variant",
       "trait-awakened-psychic",
       "trait-chloroplast",
       "trait-fast-heal",
       "trait-immortal",
-      "trait-non-living",
+      "trait-non-typical-anatomy",
       "trait-regeneration",
       "trait-verdant-overlay"
     ],
@@ -8658,16 +12160,27 @@ export const DEFAULT_SPECIES = [
       "trait-adaptive-aspects",
       "trait-ageless",
       "trait-alter-form-basic",
-      "trait-adapted",
+      "trait-atmosphere-variant",
       "trait-awakened-psychic",
       "trait-chloroplast",
       "trait-fast-heal",
       "trait-immortal",
-      "trait-non-living",
+      "trait-non-typical-anatomy",
       "trait-regeneration",
       "trait-verdant-overlay"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adapted",
+      "trait-aquatic",
+      "trait-bodyform-adaptation",
+      "trait-brutal",
+      "trait-chameleon",
+      "trait-constriction",
+      "trait-exoskeleton-light",
+      "trait-natural-weapons",
+      "trait-reach",
+      "trait-treespeech"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -8678,6 +12191,13 @@ export const DEFAULT_SPECIES = [
         "description": "+2 Attribute Choice(s)"
       },
       {
+        "target": "general-camouflage",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-camouflage"
+      },
+      {
         "target": "ability-environmental-adaptation",
         "type": "feature",
         "value": 1,
@@ -8685,11 +12205,88 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: ability-environmental-adaptation"
       },
       {
+        "target": "special-natural-weapons",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-natural-weapons"
+      },
+      {
         "target": "general-swimmer",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-swimmer"
+      },
+      {
+        "target": "trait-adapted",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adapted"
+      },
+      {
+        "target": "trait-aquatic",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-aquatic"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-brutal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-brutal"
+      },
+      {
+        "target": "trait-chameleon",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-chameleon"
+      },
+      {
+        "target": "trait-constriction",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-constriction"
+      },
+      {
+        "target": "trait-exoskeleton-light",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-light"
+      },
+      {
+        "target": "trait-natural-weapons",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-natural-weapons"
+      },
+      {
+        "target": "trait-reach",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-reach"
+      },
+      {
+        "target": "trait-treespeech",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-treespeech"
       }
     ],
     "costs": {
@@ -8704,12 +12301,15 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "general-camouflage",
       "ability-environmental-adaptation",
+      "special-natural-weapons",
       "general-swimmer"
     ],
     "stigma": "Severe Xeno (-4 CP)",
@@ -8783,7 +12383,17 @@ export const DEFAULT_SPECIES = [
       "trait-reach",
       "trait-regeneration"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-awakened-nature",
+      "trait-awakened-psychic",
+      "trait-climber",
+      "trait-dark-sight",
+      "trait-exoskeleton-heavy",
+      "trait-low-light-vision",
+      "trait-martial-arts",
+      "trait-quick",
+      "trait-swimmer-species"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -8808,11 +12418,151 @@ export const DEFAULT_SPECIES = [
         "description": "+1 Stamina"
       },
       {
+        "target": "discipline-awakened",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-awakened"
+      },
+      {
+        "target": "general-benefit-status",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-benefit-status"
+      },
+      {
+        "target": "general-climber",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-climber"
+      },
+      {
+        "target": "combat-combat-reflexes",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-combat-reflexes"
+      },
+      {
+        "target": "special-darksight",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-darksight"
+      },
+      {
+        "target": "general-diehard",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-diehard"
+      },
+      {
+        "target": "special-low-light-vision",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-low-light-vision"
+      },
+      {
         "target": "special-natural-weapons",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-natural-weapons"
+      },
+      {
+        "target": "general-quick",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quick"
+      },
+      {
+        "target": "skill-stout",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-stout"
+      },
+      {
+        "target": "general-swimmer",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-swimmer"
+      },
+      {
+        "target": "general-tough",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-tough"
+      },
+      {
+        "target": "trait-awakened-nature",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-awakened-nature"
+      },
+      {
+        "target": "trait-awakened-psychic",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-awakened-psychic"
+      },
+      {
+        "target": "trait-climber",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-climber"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-exoskeleton-heavy",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-heavy"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-martial-arts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-martial-arts"
+      },
+      {
+        "target": "trait-quick",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-quick"
+      },
+      {
+        "target": "trait-swimmer-species",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-swimmer-species"
       }
     ],
     "costs": {
@@ -8840,12 +12590,24 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "special-natural-weapons"
+      "discipline-awakened",
+      "general-benefit-status",
+      "general-climber",
+      "combat-combat-reflexes",
+      "special-darksight",
+      "general-diehard",
+      "special-low-light-vision",
+      "special-natural-weapons",
+      "general-quick",
+      "skill-stout",
+      "general-swimmer",
+      "general-tough"
     ],
     "stigma": "Severe Xeno (-4 CP)",
     "movement_notes": "30 ft (10 m) Groundspeed & 30 ft (10 m) Swimspeed; 10 ft (3 m) Reach.",
@@ -8907,7 +12669,21 @@ export const DEFAULT_SPECIES = [
       "trait-constriction",
       "trait-venom"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-alternate-form",
+      "trait-chameleon",
+      "trait-climber",
+      "trait-dark-sight",
+      "trait-draconic",
+      "trait-energy-resist",
+      "trait-exoskeleton-partial",
+      "trait-exoskeleton-light",
+      "trait-exoskeleton-heavy",
+      "trait-low-light-vision",
+      "trait-martial-arts",
+      "trait-quick",
+      "trait-thermal-sight"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -8925,11 +12701,32 @@ export const DEFAULT_SPECIES = [
         "description": "+1 Agility"
       },
       {
-        "target": "special-low-light-vision",
+        "target": "general-camouflage",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-low-light-vision"
+        "description": "Recommended Feature: general-camouflage"
+      },
+      {
+        "target": "general-climber",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-climber"
+      },
+      {
+        "target": "special-darksight",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-darksight"
+      },
+      {
+        "target": "cat_discipline_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_discipline_features"
       },
       {
         "target": "special-energy-resistance",
@@ -8937,6 +12734,118 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-energy-resistance"
+      },
+      {
+        "target": "special-low-light-vision",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-low-light-vision"
+      },
+      {
+        "target": "general-quick",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quick"
+      },
+      {
+        "target": "general-swimmer",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-swimmer"
+      },
+      {
+        "target": "trait-alternate-form",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alternate-form"
+      },
+      {
+        "target": "trait-chameleon",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-chameleon"
+      },
+      {
+        "target": "trait-climber",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-climber"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-draconic",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-draconic"
+      },
+      {
+        "target": "trait-energy-resist",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-energy-resist"
+      },
+      {
+        "target": "trait-exoskeleton-partial",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-partial"
+      },
+      {
+        "target": "trait-exoskeleton-light",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-light"
+      },
+      {
+        "target": "trait-exoskeleton-heavy",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-heavy"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-martial-arts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-martial-arts"
+      },
+      {
+        "target": "trait-quick",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-quick"
+      },
+      {
+        "target": "trait-thermal-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-thermal-sight"
       }
     ],
     "costs": {
@@ -8960,13 +12869,20 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "general-camouflage",
+      "general-climber",
+      "special-darksight",
+      "cat_discipline_features",
+      "special-energy-resistance",
       "special-low-light-vision",
-      "special-energy-resistance"
+      "general-quick",
+      "general-swimmer"
     ],
     "stigma": "Severe Xeno (-4 CP)",
     "size_notes": "Hybrid Serpentauric: Medium upper humanoid torso atop Large 12–18 ft serpentine coils (Large Serpentauric Lower Body [2 CP] already applied).",
@@ -9026,7 +12942,13 @@ export const DEFAULT_SPECIES = [
       "trait-tail",
       "trait-quick"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-acute-senses",
+      "trait-adapted",
+      "trait-dark-sight",
+      "trait-leaper",
+      "trait-thermal-sight"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -9051,11 +12973,46 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-acute-sense"
       },
       {
-        "target": "special-danger-sense",
+        "target": "special-darksight",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-danger-sense"
+        "description": "Recommended Feature: special-darksight"
+      },
+      {
+        "target": "general-double-jointed",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-double-jointed"
+      },
+      {
+        "target": "skill-gearhead",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-gearhead"
+      },
+      {
+        "target": "general-nimble-moves",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-nimble-moves"
+      },
+      {
+        "target": "general-quicker",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quicker"
+      },
+      {
+        "target": "general-quickest",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quickest"
       },
       {
         "target": "general-runner",
@@ -9065,13 +13022,6 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-runner"
       },
       {
-        "target": "general-tracker",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: general-tracker"
-      },
-      {
         "target": "skill-self-sufficient",
         "type": "feature",
         "value": 1,
@@ -9079,11 +13029,74 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-self-sufficient"
       },
       {
+        "target": "skill-skill-focus",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-skill-focus"
+      },
+      {
+        "target": "special-sneak-attack",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-sneak-attack"
+      },
+      {
+        "target": "general-tracker",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-tracker"
+      },
+      {
+        "target": "special-uncanny-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-uncanny-sense"
+      },
+      {
         "target": "physical-wall-crawler",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: physical-wall-crawler"
+      },
+      {
+        "target": "trait-acute-senses",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-acute-senses"
+      },
+      {
+        "target": "trait-adapted",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adapted"
+      },
+      {
+        "target": "trait-dark-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-dark-sight"
+      },
+      {
+        "target": "trait-leaper",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-leaper"
+      },
+      {
+        "target": "trait-thermal-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-thermal-sight"
       }
     ],
     "costs": {
@@ -9109,16 +13122,25 @@ export const DEFAULT_SPECIES = [
       "Acrobatics",
       "Mechanic"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
       "special-acute-sense",
-      "special-danger-sense",
+      "special-darksight",
+      "general-double-jointed",
+      "skill-gearhead",
+      "general-nimble-moves",
+      "general-quicker",
+      "general-quickest",
       "general-runner",
-      "general-tracker",
       "skill-self-sufficient",
+      "skill-skill-focus",
+      "special-sneak-attack",
+      "general-tracker",
+      "special-uncanny-sense",
       "physical-wall-crawler"
     ],
     "stigma": "Severe Beast (-4 CP), Typical Xeno (-2 CP)",
@@ -9191,7 +13213,11 @@ export const DEFAULT_SPECIES = [
       "trait-uncanny-sense-scent",
       "trait-uncanny-sense-hearing"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-acute-senses",
+      "trait-low-light-vision",
+      "trait-scent"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -9216,11 +13242,53 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-acute-sense"
       },
       {
+        "target": "special-analytical-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-analytical-sense"
+      },
+      {
+        "target": "general-coordinated-assist",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-coordinated-assist"
+      },
+      {
         "target": "special-danger-sense",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-danger-sense"
+      },
+      {
+        "target": "general-endurance",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-endurance"
+      },
+      {
+        "target": "special-low-light-vision",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-low-light-vision"
+      },
+      {
+        "target": "general-quicker",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quicker"
+      },
+      {
+        "target": "general-quickest",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quickest"
       },
       {
         "target": "general-runner",
@@ -9244,6 +13312,20 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-self-sufficient"
       },
       {
+        "target": "skill-stout",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-stout"
+      },
+      {
+        "target": "general-tough",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-tough"
+      },
+      {
         "target": "general-tracker",
         "type": "feature",
         "value": 1,
@@ -9251,18 +13333,25 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-tracker"
       },
       {
-        "target": "special-low-light-vision",
-        "type": "feature",
+        "target": "trait-acute-senses",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-low-light-vision"
+        "description": "Recommended Species Trait: trait-acute-senses"
       },
       {
-        "target": "general-endurance",
-        "type": "feature",
+        "target": "trait-low-light-vision",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-endurance"
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-scent",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-scent"
       }
     ],
     "costs": {
@@ -9286,19 +13375,26 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
       "special-acute-sense",
+      "special-analytical-sense",
+      "general-coordinated-assist",
       "special-danger-sense",
+      "general-endurance",
+      "special-low-light-vision",
+      "general-quicker",
+      "general-quickest",
       "general-runner",
       "special-scent",
       "skill-self-sufficient",
-      "general-tracker",
-      "special-low-light-vision",
-      "general-endurance"
+      "skill-stout",
+      "general-tough",
+      "general-tracker"
     ],
     "stigma": "Typical Xeno (-2 CP)",
     "movement_notes": "50 ft (17 m) Groundspeed (+10 ft Digitigrade Legs + +10 ft Quick; +4 Stability, +1 Initiative).",
@@ -9363,7 +13459,13 @@ export const DEFAULT_SPECIES = [
       "trait-low-light-vision",
       "trait-scent"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-dark-sight",
+      "trait-obfuscate",
+      "trait-quick",
+      "trait-uncanny-sense-hearing",
+      "trait-uncanny-sense-scent"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -9388,6 +13490,13 @@ export const DEFAULT_SPECIES = [
         "description": "+5 Skill Points"
       },
       {
+        "target": "general-acrobatic-steps",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-acrobatic-steps"
+      },
+      {
         "target": "special-danger-sense",
         "type": "feature",
         "value": 1,
@@ -9400,6 +13509,27 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-darksight"
+      },
+      {
+        "target": "skill-gearhead",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-gearhead"
+      },
+      {
+        "target": "general-nimble-moves",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-nimble-moves"
+      },
+      {
+        "target": "general-quick",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quick"
       },
       {
         "target": "special-sneak-attack",
@@ -9416,11 +13546,11 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-stealthy"
       },
       {
-        "target": "general-quick",
+        "target": "skill-stout",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-quick"
+        "description": "Recommended Feature: skill-stout"
       },
       {
         "target": "special-uncanny-sense",
@@ -9430,25 +13560,39 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-uncanny-sense"
       },
       {
-        "target": "general-acrobatic-steps",
-        "type": "feature",
+        "target": "trait-dark-sight",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-acrobatic-steps"
+        "description": "Recommended Species Trait: trait-dark-sight"
       },
       {
-        "target": "skill-stout",
-        "type": "feature",
+        "target": "trait-obfuscate",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-stout"
+        "description": "Recommended Species Trait: trait-obfuscate"
       },
       {
-        "target": "general-nimble-moves",
-        "type": "feature",
+        "target": "trait-quick",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-nimble-moves"
+        "description": "Recommended Species Trait: trait-quick"
+      },
+      {
+        "target": "trait-uncanny-sense-hearing",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-uncanny-sense-hearing"
+      },
+      {
+        "target": "trait-uncanny-sense-scent",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-uncanny-sense-scent"
       }
     ],
     "costs": {
@@ -9478,20 +13622,22 @@ export const DEFAULT_SPECIES = [
       "Investigation",
       "Technology"
     ],
+    "species_skills_raw": "+5 Any Skill Ranks (5 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "general-acrobatic-steps",
       "special-danger-sense",
       "special-darksight",
+      "skill-gearhead",
+      "general-nimble-moves",
+      "general-quick",
       "special-sneak-attack",
       "skill-stealthy",
-      "general-quick",
-      "special-uncanny-sense",
-      "general-acrobatic-steps",
       "skill-stout",
-      "general-nimble-moves"
+      "special-uncanny-sense"
     ],
     "stigma": "Typical Xeno (-2 CP)",
     "movement_notes": "40 ft (13 m) Groundspeed via Digitigrade Legs (+4 Stability).",
@@ -9581,7 +13727,17 @@ export const DEFAULT_SPECIES = [
       "trait-multidextrous-4-arms",
       "trait-uncanny-senses-vibration"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-bodyform-adaptation",
+      "trait-climber",
+      "trait-limited-flight",
+      "trait-mutation",
+      "trait-poison-immunity",
+      "trait-radiation-advantage",
+      "trait-toxic-blood",
+      "trait-venom-spit",
+      "trait-venomous-saliva"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -9613,6 +13769,13 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
+        "target": "cat_ability_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_ability_features"
+      },
+      {
         "target": "discipline-awakened",
         "type": "feature",
         "value": 1,
@@ -9627,25 +13790,18 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-camouflage"
       },
       {
+        "target": "general-climber",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-climber"
+      },
+      {
         "target": "skill-headstrong",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: skill-headstrong"
-      },
-      {
-        "target": "skill-social",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: skill-social"
-      },
-      {
-        "target": "cat_ability_features",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: cat_ability_features"
       },
       {
         "target": "skill-perceptive",
@@ -9655,11 +13811,74 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-perceptive"
       },
       {
-        "target": "general-climber",
+        "target": "skill-social",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-climber"
+        "description": "Recommended Feature: skill-social"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-climber",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-climber"
+      },
+      {
+        "target": "trait-limited-flight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-limited-flight"
+      },
+      {
+        "target": "trait-mutation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-mutation"
+      },
+      {
+        "target": "trait-poison-immunity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-poison-immunity"
+      },
+      {
+        "target": "trait-radiation-advantage",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-radiation-advantage"
+      },
+      {
+        "target": "trait-toxic-blood",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-toxic-blood"
+      },
+      {
+        "target": "trait-venom-spit",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-venom-spit"
+      },
+      {
+        "target": "trait-venomous-saliva",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-venomous-saliva"
       }
     ],
     "costs": {
@@ -9693,18 +13912,19 @@ export const DEFAULT_SPECIES = [
       "Defense",
       "Survival"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "cat_ability_features",
       "discipline-awakened",
       "general-camouflage",
+      "general-climber",
       "skill-headstrong",
-      "skill-social",
-      "cat_ability_features",
       "skill-perceptive",
-      "general-climber"
+      "skill-social"
     ],
     "stigma": "Severe Xeno (-4 CP), Pronounced Quadruped-Mantid Carnivore (-3 CP)",
     "movement_notes": "40 ft (13 m) Groundspeed (+4 Stability via Quadruped; running leaps via Leaper).",
@@ -9776,7 +13996,26 @@ export const DEFAULT_SPECIES = [
       "trait-genetic-memory",
       "trait-blind-sense-scent-em"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-acute-senses",
+      "trait-adaptive-aspects",
+      "trait-adaptive-skill-set",
+      "trait-alter-form-basic",
+      "trait-blind-sense",
+      "trait-bodyform-adaptation",
+      "trait-exoskeleton-partial",
+      "trait-flight",
+      "trait-low-light-vision",
+      "trait-mutation",
+      "trait-poison-immunity",
+      "trait-radiation-advantage",
+      "trait-reduced-sustenance",
+      "trait-sense-psychic",
+      "trait-silver-tongued",
+      "trait-toxic-blood",
+      "trait-venom-spit",
+      "trait-venomous-saliva"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -9822,20 +14061,6 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-assessment"
       },
       {
-        "target": "special-low-light-vision",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: special-low-light-vision"
-      },
-      {
-        "target": "skill-silver-tongue",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: skill-silver-tongue"
-      },
-      {
         "target": "special-bonded",
         "type": "feature",
         "value": 1,
@@ -9850,6 +14075,13 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-companion"
       },
       {
+        "target": "ability-great-fortitude",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-great-fortitude"
+      },
+      {
         "target": "general-jack-of-all-trades",
         "type": "feature",
         "value": 1,
@@ -9857,11 +14089,151 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-jack-of-all-trades"
       },
       {
+        "target": "special-low-light-vision",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-low-light-vision"
+      },
+      {
         "target": "special-sense",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-sense"
+      },
+      {
+        "target": "skill-silver-tongue",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-silver-tongue"
+      },
+      {
+        "target": "trait-acute-senses",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-acute-senses"
+      },
+      {
+        "target": "trait-adaptive-aspects",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adaptive-aspects"
+      },
+      {
+        "target": "trait-adaptive-skill-set",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adaptive-skill-set"
+      },
+      {
+        "target": "trait-alter-form-basic",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alter-form-basic"
+      },
+      {
+        "target": "trait-blind-sense",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-blind-sense"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-exoskeleton-partial",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-partial"
+      },
+      {
+        "target": "trait-flight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-flight"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-mutation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-mutation"
+      },
+      {
+        "target": "trait-poison-immunity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-poison-immunity"
+      },
+      {
+        "target": "trait-radiation-advantage",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-radiation-advantage"
+      },
+      {
+        "target": "trait-reduced-sustenance",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-reduced-sustenance"
+      },
+      {
+        "target": "trait-sense-psychic",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-sense-psychic"
+      },
+      {
+        "target": "trait-silver-tongued",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-silver-tongued"
+      },
+      {
+        "target": "trait-toxic-blood",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-toxic-blood"
+      },
+      {
+        "target": "trait-venom-spit",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-venom-spit"
+      },
+      {
+        "target": "trait-venomous-saliva",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-venomous-saliva"
       }
     ],
     "costs": {
@@ -9895,6 +14267,7 @@ export const DEFAULT_SPECIES = [
       "Attune",
       "Science"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -9902,12 +14275,13 @@ export const DEFAULT_SPECIES = [
     "recommended_features": [
       "special-acute-sense",
       "general-assessment",
-      "special-low-light-vision",
-      "skill-silver-tongue",
       "special-bonded",
       "special-companion",
+      "ability-great-fortitude",
       "general-jack-of-all-trades",
-      "special-sense"
+      "special-low-light-vision",
+      "special-sense",
+      "skill-silver-tongue"
     ],
     "stigma": "Extreme Xeno / Secret Hive Infiltrator (-6 CP)",
     "tech_level": "4",
@@ -9995,7 +14369,15 @@ export const DEFAULT_SPECIES = [
       "trait-climber",
       "trait-resin-secretion"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-poison-immunity",
+      "trait-radiation-advantage",
+      "trait-runner",
+      "trait-scent",
+      "trait-toxic-blood",
+      "trait-venom-spit",
+      "trait-venomous-saliva"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -10034,6 +14416,20 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
+        "target": "special-acute-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-acute-sense"
+      },
+      {
+        "target": "general-coordinated-assist",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-coordinated-assist"
+      },
+      {
         "target": "general-fearless",
         "type": "feature",
         "value": 1,
@@ -10048,13 +14444,6 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-runner"
       },
       {
-        "target": "special-acute-sense",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: special-acute-sense"
-      },
-      {
         "target": "special-scent",
         "type": "feature",
         "value": 1,
@@ -10067,6 +14456,55 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: skill-self-sufficient"
+      },
+      {
+        "target": "trait-poison-immunity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-poison-immunity"
+      },
+      {
+        "target": "trait-radiation-advantage",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-radiation-advantage"
+      },
+      {
+        "target": "trait-runner",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-runner"
+      },
+      {
+        "target": "trait-scent",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-scent"
+      },
+      {
+        "target": "trait-toxic-blood",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-toxic-blood"
+      },
+      {
+        "target": "trait-venom-spit",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-venom-spit"
+      },
+      {
+        "target": "trait-venomous-saliva",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-venomous-saliva"
       }
     ],
     "costs": {
@@ -10104,14 +14542,16 @@ export const DEFAULT_SPECIES = [
       "Melee",
       "Athletics"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "special-acute-sense",
+      "general-coordinated-assist",
       "general-fearless",
       "general-runner",
-      "special-acute-sense",
       "special-scent",
       "skill-self-sufficient"
     ],
@@ -10197,7 +14637,13 @@ export const DEFAULT_SPECIES = [
       "trait-uncanny-senses-vibration",
       "trait-quick-and-quadruped"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-bodyform-adaptation",
+      "trait-exoskeleton-light",
+      "trait-exoskeleton-heavy",
+      "trait-mutation",
+      "trait-weaver"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -10236,6 +14682,13 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
+        "target": "general-camouflage",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-camouflage"
+      },
+      {
         "target": "general-double-jointed",
         "type": "feature",
         "value": 1,
@@ -10248,6 +14701,27 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-fearless"
+      },
+      {
+        "target": "skill-perceptive",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-perceptive"
+      },
+      {
+        "target": "general-quicker",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quicker"
+      },
+      {
+        "target": "general-quickest",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-quickest"
       },
       {
         "target": "general-runner",
@@ -10264,18 +14738,39 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-self-sufficient"
       },
       {
-        "target": "general-quicker",
-        "type": "feature",
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-quicker"
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
       },
       {
-        "target": "skill-perceptive",
-        "type": "feature",
+        "target": "trait-exoskeleton-light",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-perceptive"
+        "description": "Recommended Species Trait: trait-exoskeleton-light"
+      },
+      {
+        "target": "trait-exoskeleton-heavy",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-heavy"
+      },
+      {
+        "target": "trait-mutation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-mutation"
+      },
+      {
+        "target": "trait-weaver",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-weaver"
       }
     ],
     "costs": {
@@ -10313,17 +14808,20 @@ export const DEFAULT_SPECIES = [
       "Acrobatics",
       "Athletics"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "general-camouflage",
       "general-double-jointed",
       "general-fearless",
-      "general-runner",
-      "skill-self-sufficient",
+      "skill-perceptive",
       "general-quicker",
-      "skill-perceptive"
+      "general-quickest",
+      "general-runner",
+      "skill-self-sufficient"
     ],
     "stigma": "Monstrous Arachno-Tauric (-6 CP), Typical Xeno (-2 CP)",
     "movement_notes": "50 ft (17 m) Groundspeed & 50 ft (17 m) Climbspeed (+10 ft Quick + +10 ft Quadruped; +1 Initiative, +4 Stability).",
@@ -10415,7 +14913,18 @@ export const DEFAULT_SPECIES = [
       "trait-exoskeleton-light",
       "trait-flight"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adaptive-aspects",
+      "trait-adaptive-skill-set",
+      "trait-bodyform-adaptation",
+      "trait-low-light-vision",
+      "trait-mutation",
+      "trait-poison-immunity",
+      "trait-reduced-sustenance",
+      "trait-toxic-blood",
+      "trait-venom-spit",
+      "trait-venomous-saliva"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -10459,6 +14968,76 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-low-light-vision"
+      },
+      {
+        "target": "trait-adaptive-aspects",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adaptive-aspects"
+      },
+      {
+        "target": "trait-adaptive-skill-set",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adaptive-skill-set"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-low-light-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-low-light-vision"
+      },
+      {
+        "target": "trait-mutation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-mutation"
+      },
+      {
+        "target": "trait-poison-immunity",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-poison-immunity"
+      },
+      {
+        "target": "trait-reduced-sustenance",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-reduced-sustenance"
+      },
+      {
+        "target": "trait-toxic-blood",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-toxic-blood"
+      },
+      {
+        "target": "trait-venom-spit",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-venom-spit"
+      },
+      {
+        "target": "trait-venomous-saliva",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-venomous-saliva"
       }
     ],
     "costs": {
@@ -10482,6 +15061,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -10573,7 +15153,14 @@ export const DEFAULT_SPECIES = [
       "trait-genetic-memory",
       "trait-property-boon"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adaptive-aspects",
+      "trait-adaptive-skill-set",
+      "trait-advanced-sense",
+      "trait-ageless",
+      "trait-immortal",
+      "trait-radiation-advantage"
+    ],
     "disadvantages": [
       "disadvantage-fragile-frame"
     ],
@@ -10621,6 +15208,13 @@ export const DEFAULT_SPECIES = [
         "description": "Species Disadvantage: disadvantage-fragile-frame"
       },
       {
+        "target": "skill-ace-pilot",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-ace-pilot"
+      },
+      {
         "target": "special-acute-sense",
         "type": "feature",
         "value": 1,
@@ -10628,25 +15222,81 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-acute-sense"
       },
       {
-        "target": "ability-lightning-reflexes",
+        "target": "general-benefit-equipment",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-lightning-reflexes"
+        "description": "Recommended Feature: general-benefit-equipment"
       },
       {
-        "target": "ability-tolerance",
+        "target": "general-benefit-wealth",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-tolerance"
+        "description": "Recommended Feature: general-benefit-wealth"
       },
       {
-        "target": "skill-self-sufficient",
+        "target": "special-companion",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-self-sufficient"
+        "description": "Recommended Feature: special-companion"
+      },
+      {
+        "target": "cat_discipline_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_discipline_features"
+      },
+      {
+        "target": "skill-gearhead",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-gearhead"
+      },
+      {
+        "target": "trait-adaptive-aspects",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adaptive-aspects"
+      },
+      {
+        "target": "trait-adaptive-skill-set",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adaptive-skill-set"
+      },
+      {
+        "target": "trait-advanced-sense",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-advanced-sense"
+      },
+      {
+        "target": "trait-ageless",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-ageless"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
+      },
+      {
+        "target": "trait-radiation-advantage",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-radiation-advantage"
       }
     ],
     "costs": {
@@ -10684,15 +15334,19 @@ export const DEFAULT_SPECIES = [
       "Alertness",
       "Technology"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "skill-ace-pilot",
       "special-acute-sense",
-      "ability-lightning-reflexes",
-      "ability-tolerance",
-      "skill-self-sufficient"
+      "general-benefit-equipment",
+      "general-benefit-wealth",
+      "special-companion",
+      "cat_discipline_features",
+      "skill-gearhead"
     ],
     "stigma": "Exposed Severe Xeno (-4 CP)",
     "size_notes": "Small 3 ft (0.91 m) larval core un-docked (Small scale attr mods already applied in base attributes; 0 CP size offset); Medium+ while docked.",
@@ -10759,7 +15413,13 @@ export const DEFAULT_SPECIES = [
       "trait-chloroplast",
       "trait-exoskeleton-light"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-climber",
+      "trait-exoskeleton-heavy",
+      "trait-improved-great-fortitude",
+      "trait-mighty-surge",
+      "trait-reduced-sustenance"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -10791,18 +15451,46 @@ export const DEFAULT_SPECIES = [
         "description": "+5 Skill Points"
       },
       {
+        "target": "general-assessment",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-assessment"
+      },
+      {
+        "target": "general-born-leader",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-born-leader"
+      },
+      {
+        "target": "general-climber",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-climber"
+      },
+      {
+        "target": "general-diehard",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-diehard"
+      },
+      {
+        "target": "skill-educated",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-educated"
+      },
+      {
         "target": "general-endurance",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-endurance"
-      },
-      {
-        "target": "general-fast-heal",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: general-fast-heal"
       },
       {
         "target": "ability-great-fortitude",
@@ -10812,11 +15500,25 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: ability-great-fortitude"
       },
       {
-        "target": "general-regeneration",
+        "target": "ability-incredible-fortitude",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-regeneration"
+        "description": "Recommended Feature: ability-incredible-fortitude"
+      },
+      {
+        "target": "ability-mighty-surge",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-mighty-surge"
+      },
+      {
+        "target": "general-natural-leader",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-natural-leader"
       },
       {
         "target": "skill-self-sufficient",
@@ -10826,18 +15528,39 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-self-sufficient"
       },
       {
-        "target": "skill-naturalist",
-        "type": "feature",
+        "target": "trait-climber",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-naturalist"
+        "description": "Recommended Species Trait: trait-climber"
       },
       {
-        "target": "general-tough",
-        "type": "feature",
+        "target": "trait-exoskeleton-heavy",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-tough"
+        "description": "Recommended Species Trait: trait-exoskeleton-heavy"
+      },
+      {
+        "target": "trait-improved-great-fortitude",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-improved-great-fortitude"
+      },
+      {
+        "target": "trait-mighty-surge",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-mighty-surge"
+      },
+      {
+        "target": "trait-reduced-sustenance",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-reduced-sustenance"
       }
     ],
     "costs": {
@@ -10871,18 +15594,23 @@ export const DEFAULT_SPECIES = [
       "Insight",
       "Athletics"
     ],
+    "species_skills_raw": "+5 Any Skills (5 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "general-assessment",
+      "general-born-leader",
+      "general-climber",
+      "general-diehard",
+      "skill-educated",
       "general-endurance",
-      "general-fast-heal",
       "ability-great-fortitude",
-      "general-regeneration",
-      "skill-self-sufficient",
-      "skill-naturalist",
-      "general-tough"
+      "ability-incredible-fortitude",
+      "ability-mighty-surge",
+      "general-natural-leader",
+      "skill-self-sufficient"
     ],
     "stigma": "Typical Xeno (-2 CP)",
     "tech_level": "1",
@@ -10939,7 +15667,14 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-exoskeleton-light"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-brutal",
+      "trait-climber",
+      "trait-exoskeleton-heavy",
+      "trait-improved-great-fortitude",
+      "trait-mighty-surge",
+      "trait-natural-weapons"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -10978,25 +15713,18 @@ export const DEFAULT_SPECIES = [
         "description": "+5 Skill Points"
       },
       {
-        "target": "skill-perceptive",
+        "target": "general-climber",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-perceptive"
+        "description": "Recommended Feature: general-climber"
       },
       {
-        "target": "skill-stout",
+        "target": "general-diehard",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-stout"
-      },
-      {
-        "target": "combat-combat-reflexes",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: combat-combat-reflexes"
+        "description": "Recommended Feature: general-diehard"
       },
       {
         "target": "general-endurance",
@@ -11004,13 +15732,6 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-endurance"
-      },
-      {
-        "target": "general-fast-heal",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: general-fast-heal"
       },
       {
         "target": "general-fearless",
@@ -11027,11 +15748,18 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: ability-great-fortitude"
       },
       {
-        "target": "skill-veiled-threat",
+        "target": "ability-incredible-fortitude",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-veiled-threat"
+        "description": "Recommended Feature: ability-incredible-fortitude"
+      },
+      {
+        "target": "ability-mighty-surge",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-mighty-surge"
       },
       {
         "target": "special-natural-weapons",
@@ -11041,25 +15769,11 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-natural-weapons"
       },
       {
-        "target": "general-regeneration",
+        "target": "skill-self-sufficient",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-regeneration"
-      },
-      {
-        "target": "general-runner",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: general-runner"
-      },
-      {
-        "target": "special-scent",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: special-scent"
+        "description": "Recommended Feature: skill-self-sufficient"
       },
       {
         "target": "general-tough",
@@ -11067,6 +15781,48 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-tough"
+      },
+      {
+        "target": "trait-brutal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-brutal"
+      },
+      {
+        "target": "trait-climber",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-climber"
+      },
+      {
+        "target": "trait-exoskeleton-heavy",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-heavy"
+      },
+      {
+        "target": "trait-improved-great-fortitude",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-improved-great-fortitude"
+      },
+      {
+        "target": "trait-mighty-surge",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-mighty-surge"
+      },
+      {
+        "target": "trait-natural-weapons",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-natural-weapons"
       }
     ],
     "costs": {
@@ -11104,6 +15860,7 @@ export const DEFAULT_SPECIES = [
       "Unarmed",
       "Defense"
     ],
+    "species_skills_raw": "+5 Any Skills (5 CP)",
     "inherent_features": [
       "special-rage"
     ],
@@ -11111,18 +15868,15 @@ export const DEFAULT_SPECIES = [
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "skill-perceptive",
-      "skill-stout",
-      "combat-combat-reflexes",
+      "general-climber",
+      "general-diehard",
       "general-endurance",
-      "general-fast-heal",
       "general-fearless",
       "ability-great-fortitude",
-      "skill-veiled-threat",
+      "ability-incredible-fortitude",
+      "ability-mighty-surge",
       "special-natural-weapons",
-      "general-regeneration",
-      "general-runner",
-      "special-scent",
+      "skill-self-sufficient",
       "general-tough"
     ],
     "stigma": "Severe Savage (-4 CP), Typical Xeno (-2 CP)",
@@ -11190,7 +15944,10 @@ export const DEFAULT_SPECIES = [
       "trait-corporeal-form-at-will",
       "trait-flicker-tk-flight-suite"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-ether-sight",
+      "trait-indomitable-will"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -11208,6 +15965,20 @@ export const DEFAULT_SPECIES = [
         "description": "+40 Skill Points"
       },
       {
+        "target": "cat_all_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_all_features"
+      },
+      {
+        "target": "special-companion",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-companion"
+      },
+      {
         "target": "cat_discipline_features",
         "type": "feature",
         "value": 1,
@@ -11222,25 +15993,60 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-educated"
       },
       {
-        "target": "ability-iron-will",
+        "target": "general-eidetic-memory",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-iron-will"
+        "description": "Recommended Feature: general-eidetic-memory"
       },
       {
-        "target": "general-lightning-calculator",
+        "target": "ability-indomitable-will",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-lightning-calculator"
+        "description": "Recommended Feature: ability-indomitable-will"
       },
       {
-        "target": "skill-master-craftsman",
+        "target": "karma-karmic-blessing",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-master-craftsman"
+        "description": "Recommended Feature: karma-karmic-blessing"
+      },
+      {
+        "target": "special-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-sense"
+      },
+      {
+        "target": "general-soar",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-soar"
+      },
+      {
+        "target": "general-benefit-wealth",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-benefit-wealth"
+      },
+      {
+        "target": "trait-ether-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-ether-sight"
+      },
+      {
+        "target": "trait-indomitable-will",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-indomitable-will"
       }
     ],
     "costs": {
@@ -11266,16 +16072,22 @@ export const DEFAULT_SPECIES = [
       "Science",
       "Engineer"
     ],
+    "species_skills_raw": "+40 Any Skills (40 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "cat_all_features",
+      "special-companion",
       "cat_discipline_features",
       "skill-educated",
-      "ability-iron-will",
-      "general-lightning-calculator",
-      "skill-master-craftsman"
+      "general-eidetic-memory",
+      "ability-indomitable-will",
+      "karma-karmic-blessing",
+      "special-sense",
+      "general-soar",
+      "general-benefit-wealth"
     ],
     "stigma": "Deific (-6 CP), Xeno: Entity (-2 CP)",
     "size_notes": "Large (8–12 ft / 2.44–3.66 m precursor scale; +2 STR, -2 AGI bypassed while semi-corporeal).",
@@ -11341,7 +16153,9 @@ export const DEFAULT_SPECIES = [
       "trait-progenitor-heritage-base",
       "trait-flight-tk"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-mighty-surge"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -11366,6 +16180,34 @@ export const DEFAULT_SPECIES = [
         "description": "+40 Skill Points"
       },
       {
+        "target": "cat_all_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_all_features"
+      },
+      {
+        "target": "general-benefit-wealth",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-benefit-wealth"
+      },
+      {
+        "target": "general-born-leader",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-born-leader"
+      },
+      {
+        "target": "special-companion",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-companion"
+      },
+      {
         "target": "cat_discipline_features",
         "type": "feature",
         "value": 1,
@@ -11380,25 +16222,60 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-educated"
       },
       {
-        "target": "ability-iron-will",
+        "target": "general-eidetic-memory",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-iron-will"
+        "description": "Recommended Feature: general-eidetic-memory"
       },
       {
-        "target": "general-lightning-calculator",
+        "target": "skill-influence",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-lightning-calculator"
+        "description": "Recommended Feature: skill-influence"
       },
       {
-        "target": "skill-master-craftsman",
+        "target": "karma-karmic-blessing",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-master-craftsman"
+        "description": "Recommended Feature: karma-karmic-blessing"
+      },
+      {
+        "target": "ability-mighty-surge",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-mighty-surge"
+      },
+      {
+        "target": "general-natural-leader",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-natural-leader"
+      },
+      {
+        "target": "ability-potent-might",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-potent-might"
+      },
+      {
+        "target": "general-soar",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-soar"
+      },
+      {
+        "target": "trait-mighty-surge",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-mighty-surge"
       }
     ],
     "costs": {
@@ -11424,16 +16301,25 @@ export const DEFAULT_SPECIES = [
       "Academics",
       "Science"
     ],
+    "species_skills_raw": "+40 Any Skills (40 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "cat_all_features",
+      "general-benefit-wealth",
+      "general-born-leader",
+      "special-companion",
       "cat_discipline_features",
       "skill-educated",
-      "ability-iron-will",
-      "general-lightning-calculator",
-      "skill-master-craftsman"
+      "general-eidetic-memory",
+      "skill-influence",
+      "karma-karmic-blessing",
+      "ability-mighty-surge",
+      "general-natural-leader",
+      "ability-potent-might",
+      "general-soar"
     ],
     "stigma": "Deific (-6 CP), Xeno: Aberration (-2 CP)",
     "size_notes": "Large (8–12 ft / 2.44–3.66 m precursor scale; 10 ft Reach, +2 STR, -2 AGI).",
@@ -11496,7 +16382,17 @@ export const DEFAULT_SPECIES = [
       "trait-bodyform-adaptation",
       "trait-bodyform-mutation"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-ageless",
+      "trait-alter-form-basic",
+      "trait-alter-form-adv",
+      "trait-bodyform-appendages",
+      "trait-bodyform-armor",
+      "trait-bodyform-weapons",
+      "trait-fast-heal",
+      "trait-immortal",
+      "trait-regeneration"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -11512,6 +16408,69 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: general-regeneration"
+      },
+      {
+        "target": "trait-ageless",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-ageless"
+      },
+      {
+        "target": "trait-alter-form-basic",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alter-form-basic"
+      },
+      {
+        "target": "trait-alter-form-adv",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alter-form-adv"
+      },
+      {
+        "target": "trait-bodyform-appendages",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-appendages"
+      },
+      {
+        "target": "trait-bodyform-armor",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-armor"
+      },
+      {
+        "target": "trait-bodyform-weapons",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-weapons"
+      },
+      {
+        "target": "trait-fast-heal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-fast-heal"
+      },
+      {
+        "target": "trait-immortal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-immortal"
+      },
+      {
+        "target": "trait-regeneration",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-regeneration"
       }
     ],
     "costs": {
@@ -11526,6 +16485,7 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
@@ -11584,7 +16544,7 @@ export const DEFAULT_SPECIES = [
       "trait-fast-heal",
       "trait-flight",
       "trait-immortal",
-      "trait-non-living",
+      "trait-non-typical-anatomy",
       "trait-regeneration",
       "trait-semi-corporeal",
       "trait-telepathy-special"
@@ -11597,7 +16557,7 @@ export const DEFAULT_SPECIES = [
       "trait-fast-heal",
       "trait-flight",
       "trait-immortal",
-      "trait-non-living",
+      "trait-non-typical-anatomy",
       "trait-regeneration",
       "trait-semi-corporeal",
       "trait-telepathy-special"
@@ -11610,7 +16570,7 @@ export const DEFAULT_SPECIES = [
       "trait-fast-heal",
       "trait-flight",
       "trait-immortal",
-      "trait-non-living",
+      "trait-non-typical-anatomy",
       "trait-regeneration",
       "trait-semi-corporeal",
       "trait-telepathy-special"
@@ -11659,11 +16619,25 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: cat_discipline_features"
       },
       {
+        "target": "cat_special_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_special_features"
+      },
+      {
         "target": "ability-iron-will",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: ability-iron-will"
+      },
+      {
+        "target": "special-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-sense"
       },
       {
         "target": "skill-stealthy",
@@ -11678,13 +16652,6 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: skill-veiled-threat"
-      },
-      {
-        "target": "special-sense",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: special-sense"
       },
       {
         "target": "trait-obfuscate",
@@ -11723,16 +16690,18 @@ export const DEFAULT_SPECIES = [
       "Intimidate",
       "Metaphysics"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
       "cat_discipline_features",
+      "cat_special_features",
       "ability-iron-will",
+      "special-sense",
       "skill-stealthy",
-      "skill-veiled-threat",
-      "special-sense"
+      "skill-veiled-threat"
     ],
     "stigma": "Monstrous (-6 CP), Typical Xeno (-2 CP)",
     "movement_notes": "30 ft (10 m) Groundspeed & 30 ft (10 m) Flightspeed (Good Hover while Semi-Corporeal).",
@@ -11788,7 +16757,7 @@ export const DEFAULT_SPECIES = [
       "trait-fast-heal",
       "trait-flight",
       "trait-immortal",
-      "trait-non-living",
+      "trait-non-typical-anatomy",
       "trait-regeneration",
       "trait-semi-corporeal",
       "trait-telepathy-special"
@@ -11801,7 +16770,7 @@ export const DEFAULT_SPECIES = [
       "trait-fast-heal",
       "trait-flight",
       "trait-immortal",
-      "trait-non-living",
+      "trait-non-typical-anatomy",
       "trait-regeneration",
       "trait-semi-corporeal",
       "trait-telepathy-special"
@@ -11814,7 +16783,7 @@ export const DEFAULT_SPECIES = [
       "trait-fast-heal",
       "trait-flight",
       "trait-immortal",
-      "trait-non-living",
+      "trait-non-typical-anatomy",
       "trait-regeneration",
       "trait-semi-corporeal",
       "trait-telepathy-special"
@@ -11846,6 +16815,20 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
+        "target": "cat_discipline_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_discipline_features"
+      },
+      {
+        "target": "cat_special_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_special_features"
+      },
+      {
         "target": "special-darksight",
         "type": "feature",
         "value": 1,
@@ -11858,13 +16841,6 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: skill-deceitful"
-      },
-      {
-        "target": "cat_discipline_features",
-        "type": "feature",
-        "value": 1,
-        "mode": "recommended",
-        "description": "Recommended Feature: cat_discipline_features"
       },
       {
         "target": "ability-iron-will",
@@ -11910,14 +16886,16 @@ export const DEFAULT_SPECIES = [
       "Stealth",
       "Insight"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "cat_discipline_features",
+      "cat_special_features",
       "special-darksight",
       "skill-deceitful",
-      "cat_discipline_features",
       "ability-iron-will",
       "skill-stealthy"
     ],
@@ -11983,15 +16961,21 @@ export const DEFAULT_SPECIES = [
       "trait-synthetic-base-traits",
       "trait-precursor-aetheric-builder-suite"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-tech-assim",
+      "trait-synthetic-weapon-opts"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
-        "target": "special-darksight",
+        "target": "special-augmented",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-darksight"
+        "description": "Recommended Feature: special-augmented"
       },
       {
         "target": "cat_discipline_features",
@@ -12001,18 +16985,67 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: cat_discipline_features"
       },
       {
-        "target": "skill-educated",
+        "target": "skill-gearhead",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-educated"
+        "description": "Recommended Feature: skill-gearhead"
       },
       {
-        "target": "general-lightning-calculator",
+        "target": "special-heavy-augmentations",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-lightning-calculator"
+        "description": "Recommended Feature: special-heavy-augmentations"
+      },
+      {
+        "target": "skill-skill-focus",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-skill-focus"
+      },
+      {
+        "target": "discipline-special-ability",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-special-ability"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-tech-assim",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-tech-assim"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
       }
     ],
     "costs": {
@@ -12027,15 +17060,18 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "special-darksight",
+      "special-augmented",
       "cat_discipline_features",
-      "skill-educated",
-      "general-lightning-calculator"
+      "skill-gearhead",
+      "special-heavy-augmentations",
+      "skill-skill-focus",
+      "discipline-special-ability"
     ],
     "stigma": "Typical Synthetic (-2 CP), Extreme Xeno (-6 CP)",
     "tech_level": "5",
@@ -12087,7 +17123,13 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-synthetic-base-traits"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-tech-assim",
+      "trait-synthetic-weapon-opts"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -12119,32 +17161,74 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
-        "target": "skill-educated",
+        "target": "special-augmented",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-educated"
+        "description": "Recommended Feature: special-augmented"
       },
       {
-        "target": "general-lightning-calculator",
+        "target": "general-eidetic-memory",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-lightning-calculator"
+        "description": "Recommended Feature: general-eidetic-memory"
       },
       {
-        "target": "skill-master-craftsman",
+        "target": "skill-gearhead",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: skill-master-craftsman"
+        "description": "Recommended Feature: skill-gearhead"
       },
       {
-        "target": "general-tough",
+        "target": "special-heavy-augmentations",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-tough"
+        "description": "Recommended Feature: special-heavy-augmentations"
+      },
+      {
+        "target": "skill-skill-focus",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-skill-focus"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-tech-assim",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-tech-assim"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
       }
     ],
     "costs": {
@@ -12173,15 +17257,17 @@ export const DEFAULT_SPECIES = [
       "Technology",
       "Science"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "skill-educated",
-      "general-lightning-calculator",
-      "skill-master-craftsman",
-      "general-tough"
+      "special-augmented",
+      "general-eidetic-memory",
+      "skill-gearhead",
+      "special-heavy-augmentations",
+      "skill-skill-focus"
     ],
     "stigma": "Typical Synthetic (-2 CP)",
     "tech_level": "4",
@@ -12250,7 +17336,15 @@ export const DEFAULT_SPECIES = [
       "trait-synthetic-base-traits",
       "trait-adaptive-aspects"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-fast-heal-regeneration",
+      "trait-mutation",
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-tech-assim",
+      "trait-synthetic-weapon-opts"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -12282,6 +17376,34 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-acute-sense"
       },
       {
+        "target": "special-augmented",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-augmented"
+      },
+      {
+        "target": "special-biotechnology",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-biotechnology"
+      },
+      {
+        "target": "general-fast-heal",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-fast-heal"
+      },
+      {
+        "target": "general-regeneration",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-regeneration"
+      },
+      {
         "target": "special-uncanny-sense",
         "type": "feature",
         "value": 1,
@@ -12289,11 +17411,53 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-uncanny-sense"
       },
       {
-        "target": "special-augmented",
-        "type": "feature",
+        "target": "trait-fast-heal-regeneration",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-augmented"
+        "description": "Recommended Species Trait: trait-fast-heal-regeneration"
+      },
+      {
+        "target": "trait-mutation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-mutation"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-tech-assim",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-tech-assim"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
       }
     ],
     "costs": {
@@ -12318,14 +17482,18 @@ export const DEFAULT_SPECIES = [
       "Technology",
       "Engineer"
     ],
+    "species_skills_raw": "+20 Any Skills (20 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
       "special-acute-sense",
-      "special-uncanny-sense",
-      "special-augmented"
+      "special-augmented",
+      "special-biotechnology",
+      "general-fast-heal",
+      "general-regeneration",
+      "special-uncanny-sense"
     ],
     "stigma": "Typical Xeno (-2 CP), Typical Synthetic (-2 CP)",
     "tech_level": "4",
@@ -12384,15 +17552,38 @@ export const DEFAULT_SPECIES = [
       "trait-synthetic-base-traits",
       "trait-precursor-polymatter-specialist-suite"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-flight-tk",
+      "trait-homing",
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-tech-assim",
+      "trait-synthetic-weapon-opts",
+      "trait-teleportal"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
-        "target": "special-darksight",
+        "target": "special-acute-sense",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-darksight"
+        "description": "Recommended Feature: special-acute-sense"
+      },
+      {
+        "target": "special-analytical-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-analytical-sense"
+      },
+      {
+        "target": "special-augmented",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-augmented"
       },
       {
         "target": "cat_discipline_features",
@@ -12409,11 +17600,81 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-educated"
       },
       {
-        "target": "general-lightning-calculator",
+        "target": "general-eidetic-memory",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-lightning-calculator"
+        "description": "Recommended Feature: general-eidetic-memory"
+      },
+      {
+        "target": "discipline-special-ability",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-special-ability"
+      },
+      {
+        "target": "special-uncanny-sense",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-uncanny-sense"
+      },
+      {
+        "target": "trait-flight-tk",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-flight-tk"
+      },
+      {
+        "target": "trait-homing",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-homing"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-tech-assim",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-tech-assim"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
+      },
+      {
+        "target": "trait-teleportal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-teleportal"
       }
     ],
     "costs": {
@@ -12428,15 +17689,20 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "special-darksight",
+      "special-acute-sense",
+      "special-analytical-sense",
+      "special-augmented",
       "cat_discipline_features",
       "skill-educated",
-      "general-lightning-calculator"
+      "general-eidetic-memory",
+      "discipline-special-ability",
+      "special-uncanny-sense"
     ],
     "stigma": "Typical Synthetic (-2 CP), Extreme Xeno (-6 CP)",
     "tech_level": "5",
@@ -12489,7 +17755,16 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-synthetic-base-traits"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-awakened-arcane",
+      "trait-sense-magic",
+      "trait-stable-footed",
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-weapon-opts",
+      "trait-telekinesis"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -12535,11 +17810,116 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
+        "target": "special-augmented",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-augmented"
+      },
+      {
+        "target": "discipline-awakened",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-awakened"
+      },
+      {
+        "target": "cat_discipline_features",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: cat_discipline_features"
+      },
+      {
+        "target": "special-dwarfism",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-dwarfism"
+      },
+      {
+        "target": "special-giant",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-giant"
+      },
+      {
         "target": "discipline-special-ability",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: discipline-special-ability"
+      },
+      {
+        "target": "skill-stout",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-stout"
+      },
+      {
+        "target": "general-tough",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-tough"
+      },
+      {
+        "target": "trait-awakened-arcane",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-awakened-arcane"
+      },
+      {
+        "target": "trait-sense-magic",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-sense-magic"
+      },
+      {
+        "target": "trait-stable-footed",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-stable-footed"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
+      },
+      {
+        "target": "trait-telekinesis",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-telekinesis"
       }
     ],
     "costs": {
@@ -12580,12 +17960,20 @@ export const DEFAULT_SPECIES = [
       "Athletics",
       "Intimidate"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "discipline-special-ability"
+      "special-augmented",
+      "discipline-awakened",
+      "cat_discipline_features",
+      "special-dwarfism",
+      "special-giant",
+      "discipline-special-ability",
+      "skill-stout",
+      "general-tough"
     ],
     "stigma": "Severe Synthetic (-4 CP)",
     "tech_level": "1",
@@ -12645,7 +18033,15 @@ export const DEFAULT_SPECIES = [
       "trait-synthetic-base-traits",
       "trait-communications"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-advanced-sense",
+      "trait-all-around-vision",
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-weapon-opts",
+      "trait-thermal-sight"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -12684,11 +18080,53 @@ export const DEFAULT_SPECIES = [
         "description": "+8 Attribute Choice(s)"
       },
       {
-        "target": "Any",
+        "target": "Operational & Knowledge",
         "type": "skill",
         "value": 40,
         "mode": "bonus_pool",
-        "description": "+40 Skill Points"
+        "description": "+40 Operational & Knowledge Skill Points"
+      },
+      {
+        "target": "skill-ace-pilot",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-ace-pilot"
+      },
+      {
+        "target": "special-augmented",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-augmented"
+      },
+      {
+        "target": "skill-coding-master",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-coding-master"
+      },
+      {
+        "target": "special-companion",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-companion"
+      },
+      {
+        "target": "skill-computer-specialist",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-computer-specialist"
+      },
+      {
+        "target": "skill-crack-pilot",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-crack-pilot"
       },
       {
         "target": "skill-digital-expert",
@@ -12696,6 +18134,83 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: skill-digital-expert"
+      },
+      {
+        "target": "skill-educated",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-educated"
+      },
+      {
+        "target": "general-eidetic-memory",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-eidetic-memory"
+      },
+      {
+        "target": "skill-gifted-pilot",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-gifted-pilot"
+      },
+      {
+        "target": "general-multiplexing",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-multiplexing"
+      },
+      {
+        "target": "trait-advanced-sense",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-advanced-sense"
+      },
+      {
+        "target": "trait-all-around-vision",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-all-around-vision"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
+      },
+      {
+        "target": "trait-thermal-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-thermal-sight"
       }
     ],
     "costs": {
@@ -12731,8 +18246,19 @@ export const DEFAULT_SPECIES = [
       "Navigation",
       "Piloting",
       "Technology",
-      "Academics"
+      "Academics",
+      "Engineer",
+      "Mechanic",
+      "Alertness",
+      "Science",
+      "Physics",
+      "Tactics",
+      "Logistics",
+      "Investigation",
+      "Researcher",
+      "Appraisal"
     ],
+    "species_skills_raw": "+40 Operational & Knowledge Skills (40 CP)",
     "inherent_features": [
       "special-companion"
     ],
@@ -12740,7 +18266,17 @@ export const DEFAULT_SPECIES = [
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "skill-digital-expert"
+      "skill-ace-pilot",
+      "special-augmented",
+      "skill-coding-master",
+      "special-companion",
+      "skill-computer-specialist",
+      "skill-crack-pilot",
+      "skill-digital-expert",
+      "skill-educated",
+      "general-eidetic-memory",
+      "skill-gifted-pilot",
+      "general-multiplexing"
     ],
     "stigma": "Severe Synthetic (-4 CP)",
     "size_notes": "Small Core (2 CP); Physical Non-Attributes (No Physical STR/AGI/STA = -75 CP).",
@@ -12814,7 +18350,21 @@ export const DEFAULT_SPECIES = [
       "trait-synthetic-tech-assim",
       "trait-living-machine-suite"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adapted",
+      "trait-alter-form-adv",
+      "trait-bodyform-adaptation",
+      "trait-digitigrade-ungulated",
+      "trait-exoskeleton-heavy",
+      "trait-flight",
+      "trait-multidextrous-many-limbed",
+      "trait-prehensile-tail",
+      "trait-quadruped",
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-weapon-opts"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -12839,6 +18389,41 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-assessment"
       },
       {
+        "target": "discipline-awakened",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: discipline-awakened"
+      },
+      {
+        "target": "skill-coding-master",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-coding-master"
+      },
+      {
+        "target": "skill-computer-specialist",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-computer-specialist"
+      },
+      {
+        "target": "skill-digital-expert",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-digital-expert"
+      },
+      {
+        "target": "special-dwarfism",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-dwarfism"
+      },
+      {
         "target": "skill-educated",
         "type": "feature",
         "value": 1,
@@ -12853,11 +18438,25 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-eidetic-memory"
       },
       {
+        "target": "general-fearless",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-fearless"
+      },
+      {
         "target": "skill-gearhead",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: skill-gearhead"
+      },
+      {
+        "target": "special-giant",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-giant"
       },
       {
         "target": "skill-gifted-pilot",
@@ -12867,11 +18466,25 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-gifted-pilot"
       },
       {
+        "target": "general-jack-of-all-trades",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-jack-of-all-trades"
+      },
+      {
         "target": "skill-skill-focus",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: skill-skill-focus"
+      },
+      {
+        "target": "combat-tech-interface",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-tech-interface"
       },
       {
         "target": "general-well-informed",
@@ -12881,18 +18494,95 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: general-well-informed"
       },
       {
-        "target": "ability-environmental-adaptation",
-        "type": "feature",
+        "target": "trait-adapted",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-environmental-adaptation"
+        "description": "Recommended Species Trait: trait-adapted"
       },
       {
-        "target": "general-jack-of-all-trades",
-        "type": "feature",
+        "target": "trait-alter-form-adv",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-jack-of-all-trades"
+        "description": "Recommended Species Trait: trait-alter-form-adv"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-digitigrade-ungulated",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-digitigrade-ungulated"
+      },
+      {
+        "target": "trait-exoskeleton-heavy",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-heavy"
+      },
+      {
+        "target": "trait-flight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-flight"
+      },
+      {
+        "target": "trait-multidextrous-many-limbed",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-multidextrous-many-limbed"
+      },
+      {
+        "target": "trait-prehensile-tail",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-prehensile-tail"
+      },
+      {
+        "target": "trait-quadruped",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-quadruped"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
       }
     ],
     "costs": {
@@ -12918,20 +18608,28 @@ export const DEFAULT_SPECIES = [
       "Attune",
       "Energy"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
       "general-assessment",
+      "discipline-awakened",
+      "skill-coding-master",
+      "skill-computer-specialist",
+      "skill-digital-expert",
+      "special-dwarfism",
       "skill-educated",
       "general-eidetic-memory",
+      "general-fearless",
       "skill-gearhead",
+      "special-giant",
       "skill-gifted-pilot",
+      "general-jack-of-all-trades",
       "skill-skill-focus",
-      "general-well-informed",
-      "ability-environmental-adaptation",
-      "general-jack-of-all-trades"
+      "combat-tech-interface",
+      "general-well-informed"
     ],
     "stigma": "Severe Synthetic (-4 CP)",
     "tech_level": "5",
@@ -12996,7 +18694,23 @@ export const DEFAULT_SPECIES = [
       "trait-adaptive-aspects",
       "trait-mekan-warframe-traits"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adapted",
+      "trait-alter-form-adv",
+      "trait-bodyform-adaptation",
+      "trait-climber",
+      "trait-digitigrade-ungulated",
+      "trait-exoskeleton-heavy",
+      "trait-flight",
+      "trait-multidextrous-many-limbed",
+      "trait-prehensile-tail",
+      "trait-quadruped",
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-tech-assim",
+      "trait-synthetic-weapon-opts"
+    ],
     "disadvantages": [
       "disadvantage-species-anti-organic"
     ],
@@ -13030,11 +18744,144 @@ export const DEFAULT_SPECIES = [
         "description": "Species Disadvantage: disadvantage-species-anti-organic"
       },
       {
+        "target": "special-augmented",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-augmented"
+      },
+      {
+        "target": "special-dwarfism",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-dwarfism"
+      },
+      {
         "target": "ability-environmental-adaptation",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: ability-environmental-adaptation"
+      },
+      {
+        "target": "special-giant",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-giant"
+      },
+      {
+        "target": "combat-tech-interface",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-tech-interface"
+      },
+      {
+        "target": "trait-adapted",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adapted"
+      },
+      {
+        "target": "trait-alter-form-adv",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alter-form-adv"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-climber",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-climber"
+      },
+      {
+        "target": "trait-digitigrade-ungulated",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-digitigrade-ungulated"
+      },
+      {
+        "target": "trait-exoskeleton-heavy",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-exoskeleton-heavy"
+      },
+      {
+        "target": "trait-flight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-flight"
+      },
+      {
+        "target": "trait-multidextrous-many-limbed",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-multidextrous-many-limbed"
+      },
+      {
+        "target": "trait-prehensile-tail",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-prehensile-tail"
+      },
+      {
+        "target": "trait-quadruped",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-quadruped"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-tech-assim",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-tech-assim"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
       }
     ],
     "costs": {
@@ -13060,12 +18907,17 @@ export const DEFAULT_SPECIES = [
       "Engineer",
       "Intimidate"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "ability-environmental-adaptation"
+      "special-augmented",
+      "special-dwarfism",
+      "ability-environmental-adaptation",
+      "special-giant",
+      "combat-tech-interface"
     ],
     "stigma": "Severe Synthetic (-4 CP)",
     "stigma_notes": "Also carries -2 CP Anti-Organic Sentiments (Minor Hatred disadvantage).",
@@ -13132,7 +18984,13 @@ export const DEFAULT_SPECIES = [
       "trait-synthetic-base-traits",
       "trait-heavy-augmentation-salvage"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-tech-assim",
+      "trait-synthetic-weapon-opts"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -13157,11 +19015,74 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
+        "target": "special-augmented",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-augmented"
+      },
+      {
         "target": "special-extreme-augmentations",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: special-extreme-augmentations"
+      },
+      {
+        "target": "skill-gearhead",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-gearhead"
+      },
+      {
+        "target": "special-heavy-augmentations",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-heavy-augmentations"
+      },
+      {
+        "target": "skill-skill-focus",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-skill-focus"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-tech-assim",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-tech-assim"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
       }
     ],
     "costs": {
@@ -13187,12 +19108,17 @@ export const DEFAULT_SPECIES = [
       "Melee",
       "Stealth"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "special-extreme-augmentations"
+      "special-augmented",
+      "special-extreme-augmentations",
+      "skill-gearhead",
+      "special-heavy-augmentations",
+      "skill-skill-focus"
     ],
     "stigma": "Typical Synthetic (-2 CP)",
     "tech_level": "4",
@@ -13256,7 +19182,14 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-synthetic-base-traits"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-mighty-surge",
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-tech-assim",
+      "trait-synthetic-weapon-opts"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -13302,18 +19235,39 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: special-augmented"
       },
       {
-        "target": "general-lightning-calculator",
+        "target": "special-dwarfism",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-lightning-calculator"
+        "description": "Recommended Feature: special-dwarfism"
       },
       {
-        "target": "general-photographic-memory",
+        "target": "special-giant",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-photographic-memory"
+        "description": "Recommended Feature: special-giant"
+      },
+      {
+        "target": "ability-mighty-surge",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-mighty-surge"
+      },
+      {
+        "target": "ability-potent-might",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: ability-potent-might"
+      },
+      {
+        "target": "skill-skill-focus",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-skill-focus"
       },
       {
         "target": "combat-tech-interface",
@@ -13323,18 +19277,60 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: combat-tech-interface"
       },
       {
-        "target": "ability-indomitable-will",
+        "target": "combat-weapon-focus",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-indomitable-will"
+        "description": "Recommended Feature: combat-weapon-focus"
       },
       {
-        "target": "general-quick",
+        "target": "combat-weapon-specialization",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-quick"
+        "description": "Recommended Feature: combat-weapon-specialization"
+      },
+      {
+        "target": "trait-mighty-surge",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-mighty-surge"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-tech-assim",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-tech-assim"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
       }
     ],
     "costs": {
@@ -13372,17 +19368,21 @@ export const DEFAULT_SPECIES = [
       "Energy",
       "Laborer"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
       "special-augmented",
-      "general-lightning-calculator",
-      "general-photographic-memory",
+      "special-dwarfism",
+      "special-giant",
+      "ability-mighty-surge",
+      "ability-potent-might",
+      "skill-skill-focus",
       "combat-tech-interface",
-      "ability-indomitable-will",
-      "general-quick"
+      "combat-weapon-focus",
+      "combat-weapon-specialization"
     ],
     "stigma": "Severe Synthetic (-4 CP)",
     "tech_level": "4",
@@ -13447,22 +19447,50 @@ export const DEFAULT_SPECIES = [
     "trait": [
       "trait-synthetic-base-traits"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-flight",
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-tech-assim",
+      "trait-synthetic-weapon-opts"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
-        "target": "ability-iron-will",
+        "target": "special-augmented",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: ability-iron-will"
+        "description": "Recommended Feature: special-augmented"
       },
       {
-        "target": "general-endurance",
+        "target": "discipline-awakened",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-endurance"
+        "description": "Recommended Feature: discipline-awakened"
+      },
+      {
+        "target": "special-companion",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-companion"
+      },
+      {
+        "target": "skill-deceitful",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-deceitful"
+      },
+      {
+        "target": "special-dwarfism",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-dwarfism"
       },
       {
         "target": "skill-educated",
@@ -13472,11 +19500,74 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-educated"
       },
       {
+        "target": "general-eidetic-memory",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-eidetic-memory"
+      },
+      {
         "target": "skill-gearhead",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: skill-gearhead"
+      },
+      {
+        "target": "special-giant",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-giant"
+      },
+      {
+        "target": "skill-stealthy",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-stealthy"
+      },
+      {
+        "target": "trait-flight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-flight"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-tech-assim",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-tech-assim"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
       }
     ],
     "costs": {
@@ -13491,15 +19582,22 @@ export const DEFAULT_SPECIES = [
     "specific_skill_bonuses": [],
     "bonus_skills": 0,
     "bonus_skill_choices": [],
+    "species_skills_raw": "0 Fixed Ranks",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "ability-iron-will",
-      "general-endurance",
+      "special-augmented",
+      "discipline-awakened",
+      "special-companion",
+      "skill-deceitful",
+      "special-dwarfism",
       "skill-educated",
-      "skill-gearhead"
+      "general-eidetic-memory",
+      "skill-gearhead",
+      "special-giant",
+      "skill-stealthy"
     ],
     "stigma": "Typical Synthetic (-2 CP)",
     "cp_note": "27 CP Base Vessel (+ Host Frame Modifiers if sleeved into Android/Machine/Skins overlays).",
@@ -13559,7 +19657,17 @@ export const DEFAULT_SPECIES = [
       "trait-alter-form-minor",
       "trait-adaptive-aspects"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-chameleon",
+      "trait-fast-heal",
+      "trait-regeneration",
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-weapon-opts",
+      "trait-thermal-sight",
+      "trait-toxic-blood"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -13577,6 +19685,27 @@ export const DEFAULT_SPECIES = [
         "description": "+10 Skill Points"
       },
       {
+        "target": "skill-attractive",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-attractive"
+      },
+      {
+        "target": "special-augmented",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-augmented"
+      },
+      {
+        "target": "special-biotechnology",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: special-biotechnology"
+      },
+      {
         "target": "general-camouflage",
         "type": "feature",
         "value": 1,
@@ -13591,6 +19720,34 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-deceitful"
       },
       {
+        "target": "general-fast-heal",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-fast-heal"
+      },
+      {
+        "target": "general-regeneration",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: general-regeneration"
+      },
+      {
+        "target": "skill-silver-tongue",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-silver-tongue"
+      },
+      {
+        "target": "skill-skill-focus",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: skill-skill-focus"
+      },
+      {
         "target": "skill-stealthy",
         "type": "feature",
         "value": 1,
@@ -13598,11 +19755,67 @@ export const DEFAULT_SPECIES = [
         "description": "Recommended Feature: skill-stealthy"
       },
       {
-        "target": "general-jack-of-all-trades",
-        "type": "feature",
+        "target": "trait-chameleon",
+        "type": "trait",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-jack-of-all-trades"
+        "description": "Recommended Species Trait: trait-chameleon"
+      },
+      {
+        "target": "trait-fast-heal",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-fast-heal"
+      },
+      {
+        "target": "trait-regeneration",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-regeneration"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
+      },
+      {
+        "target": "trait-thermal-sight",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-thermal-sight"
+      },
+      {
+        "target": "trait-toxic-blood",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-toxic-blood"
       }
     ],
     "costs": {
@@ -13628,15 +19841,22 @@ export const DEFAULT_SPECIES = [
       "Insight",
       "Alertness"
     ],
+    "species_skills_raw": "+10 Any Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
+      "skill-attractive",
+      "special-augmented",
+      "special-biotechnology",
       "general-camouflage",
       "skill-deceitful",
-      "skill-stealthy",
-      "general-jack-of-all-trades"
+      "general-fast-heal",
+      "general-regeneration",
+      "skill-silver-tongue",
+      "skill-skill-focus",
+      "skill-stealthy"
     ],
     "stigma": "Secret Infiltrator (-6 CP)",
     "tech_level": "4",
@@ -13702,7 +19922,18 @@ export const DEFAULT_SPECIES = [
       "trait-hive-mind-swarm",
       "trait-fine-component-colony"
     ],
-    "recommended_traits": [],
+    "recommended_traits": [
+      "trait-adaptive-features",
+      "trait-adaptive-skill-set",
+      "trait-alter-form-adv",
+      "trait-bodyform-adaptation",
+      "trait-non-typical-anatomy",
+      "trait-synthetic-armor-opts",
+      "trait-synthetic-aux-core",
+      "trait-synthetic-exotic-opt",
+      "trait-synthetic-tech-assim",
+      "trait-synthetic-weapon-opts"
+    ],
     "disadvantages": [],
     "modifiers": [
       {
@@ -13713,32 +19944,39 @@ export const DEFAULT_SPECIES = [
         "description": "+1 Intellect"
       },
       {
-        "target": "Any",
+        "target": "Discipline / Technical",
         "type": "skill",
         "value": 10,
         "mode": "bonus_pool",
-        "description": "+10 Skill Points"
+        "description": "+10 Discipline / Technical Skill Points"
       },
       {
-        "target": "general-coordinated-assist",
+        "target": "special-augmented",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-coordinated-assist"
+        "description": "Recommended Feature: special-augmented"
       },
       {
-        "target": "special-darksight",
+        "target": "special-companion",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: special-darksight"
+        "description": "Recommended Feature: special-companion"
       },
       {
-        "target": "general-lightning-calculator",
+        "target": "general-soar",
         "type": "feature",
         "value": 1,
         "mode": "recommended",
-        "description": "Recommended Feature: general-lightning-calculator"
+        "description": "Recommended Feature: general-soar"
+      },
+      {
+        "target": "combat-tech-interface",
+        "type": "feature",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Feature: combat-tech-interface"
       },
       {
         "target": "physical-wall-crawler",
@@ -13746,6 +19984,76 @@ export const DEFAULT_SPECIES = [
         "value": 1,
         "mode": "recommended",
         "description": "Recommended Feature: physical-wall-crawler"
+      },
+      {
+        "target": "trait-adaptive-features",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adaptive-features"
+      },
+      {
+        "target": "trait-adaptive-skill-set",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-adaptive-skill-set"
+      },
+      {
+        "target": "trait-alter-form-adv",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-alter-form-adv"
+      },
+      {
+        "target": "trait-bodyform-adaptation",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-bodyform-adaptation"
+      },
+      {
+        "target": "trait-non-typical-anatomy",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-non-typical-anatomy"
+      },
+      {
+        "target": "trait-synthetic-armor-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-armor-opts"
+      },
+      {
+        "target": "trait-synthetic-aux-core",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-aux-core"
+      },
+      {
+        "target": "trait-synthetic-exotic-opt",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-exotic-opt"
+      },
+      {
+        "target": "trait-synthetic-tech-assim",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-tech-assim"
+      },
+      {
+        "target": "trait-synthetic-weapon-opts",
+        "type": "trait",
+        "value": 1,
+        "mode": "recommended",
+        "description": "Recommended Species Trait: trait-synthetic-weapon-opts"
       }
     ],
     "costs": {
@@ -13769,16 +20077,33 @@ export const DEFAULT_SPECIES = [
       "Technology",
       "Engineer",
       "Science",
-      "Stealth"
+      "Mechanic",
+      "Electrician",
+      "Researcher",
+      "Attune",
+      "Summoning",
+      "Teleport",
+      "Elemental",
+      "Force",
+      "Chaos",
+      "Order",
+      "Phantasm",
+      "Shadow",
+      "Enhancement",
+      "Transmutation",
+      "Projection",
+      "Sense"
     ],
+    "species_skills_raw": "+10 Discipline / Technical Skills (10 CP)",
     "inherent_features": [],
     "bonus_features": 0,
     "bonus_recommended_features": 0,
     "bonus_feature_choices": [],
     "recommended_features": [
-      "general-coordinated-assist",
-      "special-darksight",
-      "general-lightning-calculator",
+      "special-augmented",
+      "special-companion",
+      "general-soar",
+      "combat-tech-interface",
       "physical-wall-crawler"
     ],
     "stigma": "Severe Synthetic (-4 CP), Typical Xeno (-2 CP)",
@@ -13804,8 +20129,7 @@ export const DEFAULT_SPECIES = [
       "Computers",
       "Technology",
       "Engineer",
-      "Science",
-      "Stealth"
+      "Science"
     ],
     "keywords": "micro-drone-cloud, distributed-intelligence, vent-seepage, nanite-fabrication, dispersed",
     "negative_keywords": "single-bullet-target, solid-frame, skeletal",

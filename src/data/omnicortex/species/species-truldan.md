@@ -37,7 +37,18 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - discipline-awakened
+  - general-benefit-status
+  - general-climber
+  - combat-combat-reflexes
+  - special-darksight
+  - general-diehard
+  - special-low-light-vision
   - special-natural-weapons
+  - general-quick
+  - skill-stout
+  - general-swimmer
+  - general-tough
 disadvantages: []
 stigma: Severe Xeno (-4 CP)
 movement_notes: 30 ft (10 m) Groundspeed & 30 ft (10 m) Swimspeed; 10 ft (3 m) Reach.
@@ -64,11 +75,111 @@ modifiers:
     value: 1
     mode: inherent
     description: +1 Stamina
+  - target: discipline-awakened
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-awakened'
+  - target: general-benefit-status
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-benefit-status'
+  - target: general-climber
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-climber'
+  - target: combat-combat-reflexes
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-combat-reflexes'
+  - target: special-darksight
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-darksight'
+  - target: general-diehard
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-diehard'
+  - target: special-low-light-vision
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-low-light-vision'
   - target: special-natural-weapons
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-natural-weapons'
+  - target: general-quick
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quick'
+  - target: skill-stout
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-stout'
+  - target: general-swimmer
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-swimmer'
+  - target: general-tough
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-tough'
+  - target: trait-awakened-nature
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-awakened-nature'
+  - target: trait-awakened-psychic
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-awakened-psychic'
+  - target: trait-climber
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-climber'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-exoskeleton-heavy
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-heavy'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-martial-arts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-martial-arts'
+  - target: trait-quick
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-quick'
+  - target: trait-swimmer-species
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-swimmer-species'
 traits:
   - trait-amphibious
   - trait-chameleon
@@ -94,11 +205,24 @@ recommended_occupations:
   - Scout
   - Drifter
   - Agent
-keywords: 'amphibious, chameleon-camouflage, prehensile-tongue, mangrove-stalker, regeneration'
+keywords: >-
+  amphibious, chameleon-camouflage, prehensile-tongue, mangrove-stalker,
+  regeneration
 negative_keywords: 'dry-desert, heavy-metal, fire'
 description: >-
-  Regal seven-foot amphibious humanoids with 10-ft limb reach, adaptive swamp camouflage, dermal
-  scute plating, and rapid Regeneration.
+  Regal seven-foot amphibious humanoids with 10-ft limb reach, adaptive swamp
+  camouflage, dermal scute plating, and rapid Regeneration.
+recommended_traits:
+  - trait-awakened-nature
+  - trait-awakened-psychic
+  - trait-climber
+  - trait-dark-sight
+  - trait-exoskeleton-heavy
+  - trait-low-light-vision
+  - trait-martial-arts
+  - trait-quick
+  - trait-swimmer-species
+recommended_skills: []
 ---
 # **1.03.Truldan — TRULDAN (AMPHIBIOUS REGENERATING TROLLS & NEO-PRIMAL SWAMP ARISTOCRATS)**
 

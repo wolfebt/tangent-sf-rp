@@ -36,11 +36,19 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - cat_all_features
+  - general-benefit-wealth
+  - general-born-leader
+  - special-companion
   - cat_discipline_features
   - skill-educated
-  - ability-iron-will
-  - general-lightning-calculator
-  - skill-master-craftsman
+  - general-eidetic-memory
+  - skill-influence
+  - karma-karmic-blessing
+  - ability-mighty-surge
+  - general-natural-leader
+  - ability-potent-might
+  - general-soar
 disadvantages: []
 stigma: 'Deific (-6 CP), Xeno: Aberration (-2 CP)'
 size_notes: 'Large (8–12 ft / 2.44–3.66 m precursor scale; 10 ft Reach, +2 STR, -2 AGI).'
@@ -68,6 +76,26 @@ modifiers:
     value: 40
     mode: bonus_pool
     description: +40 Skill Points
+  - target: cat_all_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_all_features'
+  - target: general-benefit-wealth
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-benefit-wealth'
+  - target: general-born-leader
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-born-leader'
+  - target: special-companion
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-companion'
   - target: cat_discipline_features
     type: feature
     value: 1
@@ -78,21 +106,46 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-educated'
-  - target: ability-iron-will
+  - target: general-eidetic-memory
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-iron-will'
-  - target: general-lightning-calculator
+    description: 'Recommended Feature: general-eidetic-memory'
+  - target: skill-influence
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-lightning-calculator'
-  - target: skill-master-craftsman
+    description: 'Recommended Feature: skill-influence'
+  - target: karma-karmic-blessing
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-master-craftsman'
+    description: 'Recommended Feature: karma-karmic-blessing'
+  - target: ability-mighty-surge
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-mighty-surge'
+  - target: general-natural-leader
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-natural-leader'
+  - target: ability-potent-might
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-potent-might'
+  - target: general-soar
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-soar'
+  - target: trait-mighty-surge
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-mighty-surge'
 traits:
   - trait-progenitor-heritage-base
   - trait-flight-tk
@@ -110,11 +163,21 @@ recommended_occupations:
   - Scholar
   - Specialist
   - Representative
-keywords: 'primordial-sovereign, reality-warping, pure-thought, deific-metaphysics, void-command'
+keywords: >-
+  primordial-sovereign, reality-warping, pure-thought, deific-metaphysics,
+  void-command
 negative_keywords: 'subservient, mortal-fragility, physical-tool'
 description: >-
-  Primordial astral gate-builders and species seeders commanding pan-disciplinary metaphysics and
-  celestial supertechnology.
+  Primordial astral gate-builders and species seeders commanding
+  pan-disciplinary metaphysics and celestial supertechnology.
+recommended_traits:
+  - trait-mighty-surge
+recommended_skills:
+  - Attune
+  - Metaphysics
+  - Navigation
+  - Academics
+  - Science
 ---
 # **1.03.Progenitors.UNonn — U'NONN (ASTRAL GATE-BUILDER PROGENITORS) (* ***)**
 

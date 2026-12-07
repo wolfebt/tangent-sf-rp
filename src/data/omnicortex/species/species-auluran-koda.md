@@ -34,17 +34,24 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - discipline-awakened
-  - general-fast-heal
-  - special-natural-weapons
+  - special-acute-sense
+  - special-augmented
+  - general-camouflage
+  - cat_combat_features
+  - special-darksight
+  - cat_discipline_features
+  - skill-graceful
+  - skill-perceptive
+  - general-quicker
   - general-runner
+  - cat_skill_features
+  - skill-steady
   - skill-stealthy
-  - physical-wall-crawler
 disadvantages: []
 stigma: Xeno (-2 CP)
 movement_notes: >-
-  50 ft (17 m) Groundspeed (+10 ft Digitigrade + +10 ft Quick; +1 Initiative) & 30 ft (10 m)
-  Climbspeed.
+  50 ft (17 m) Groundspeed (+10 ft Digitigrade + +10 ft Quick; +1 Initiative) &
+  30 ft (10 m) Climbspeed.
 tech_level: '4'
 meta_level: '4'
 homeworld: Great Garden Worlds & New Home (World-Tree)
@@ -63,36 +70,91 @@ modifiers:
     value: 1
     mode: inherent
     description: +1 Strength
-  - target: discipline-awakened
+  - target: special-acute-sense
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: discipline-awakened'
-  - target: general-fast-heal
+    description: 'Recommended Feature: special-acute-sense'
+  - target: special-augmented
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-fast-heal'
-  - target: special-natural-weapons
+    description: 'Recommended Feature: special-augmented'
+  - target: general-camouflage
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-natural-weapons'
+    description: 'Recommended Feature: general-camouflage'
+  - target: cat_combat_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_combat_features'
+  - target: special-darksight
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-darksight'
+  - target: cat_discipline_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_discipline_features'
+  - target: skill-graceful
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-graceful'
+  - target: skill-perceptive
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-perceptive'
+  - target: general-quicker
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quicker'
   - target: general-runner
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-runner'
+  - target: cat_skill_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_skill_features'
+  - target: skill-steady
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-steady'
   - target: skill-stealthy
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-stealthy'
-  - target: physical-wall-crawler
-    type: feature
+  - target: trait-chameleon
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: physical-wall-crawler'
+    description: 'Recommended Species Trait: trait-chameleon'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-powerful-charge
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-powerful-charge'
+  - target: trait-thermal-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-thermal-sight'
 traits:
   - trait-auluran-base-traits
   - trait-digitigrade-ungulated
@@ -119,11 +181,19 @@ recommended_occupations:
   - Builder
   - Soldier
   - Specialist
-keywords: 'feline-artisan, bio-architect, chitin-breeder, digitigrade, dense-muscle, athletic'
+keywords: >-
+  feline-artisan, bio-architect, chitin-breeder, digitigrade, dense-muscle,
+  athletic
 negative_keywords: 'sedentary, fragile, metallic-machinery, technophobia'
 description: >-
-  Towering seven-foot digitigrade feline hunters combining explosive sprint velocity, dense muscle,
-  and unarmed martial lethality.
+  Towering seven-foot digitigrade feline hunters combining explosive sprint
+  velocity, dense muscle, and unarmed martial lethality.
+recommended_traits:
+  - trait-chameleon
+  - trait-dark-sight
+  - trait-powerful-charge
+  - trait-thermal-sight
+recommended_skills: []
 ---
 # **1.03.Aulurans.Koda — KODA (AULURAN TACTICAL HUNTER / DIGITIGRADE SUBSPECIES)**
 

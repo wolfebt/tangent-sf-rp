@@ -34,13 +34,19 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - special-low-light-vision
+  - general-camouflage
+  - general-climber
+  - special-darksight
+  - cat_discipline_features
   - special-energy-resistance
+  - special-low-light-vision
+  - general-quick
+  - general-swimmer
 disadvantages: []
 stigma: Severe Xeno (-4 CP)
 size_notes: >-
-  Hybrid Serpentauric: Medium upper humanoid torso atop Large 12–18 ft serpentine coils (Large
-  Serpentauric Lower Body [2 CP] already applied).
+  Hybrid Serpentauric: Medium upper humanoid torso atop Large 12–18 ft
+  serpentine coils (Large Serpentauric Lower Body [2 CP] already applied).
 tech_level: '1'
 meta_level: '4'
 homeworld: Sa-Sa-Si Silver Creche (Entari Prime) & Jungle Temples
@@ -59,16 +65,111 @@ modifiers:
     value: 1
     mode: inherent
     description: +1 Agility
-  - target: special-low-light-vision
+  - target: general-camouflage
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-low-light-vision'
+    description: 'Recommended Feature: general-camouflage'
+  - target: general-climber
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-climber'
+  - target: special-darksight
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-darksight'
+  - target: cat_discipline_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_discipline_features'
   - target: special-energy-resistance
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-energy-resistance'
+  - target: special-low-light-vision
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-low-light-vision'
+  - target: general-quick
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quick'
+  - target: general-swimmer
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-swimmer'
+  - target: trait-alternate-form
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alternate-form'
+  - target: trait-chameleon
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-chameleon'
+  - target: trait-climber
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-climber'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-draconic
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-draconic'
+  - target: trait-energy-resist
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-energy-resist'
+  - target: trait-exoskeleton-partial
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-partial'
+  - target: trait-exoskeleton-light
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-light'
+  - target: trait-exoskeleton-heavy
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-heavy'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-martial-arts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-martial-arts'
+  - target: trait-quick
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-quick'
+  - target: trait-thermal-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-thermal-sight'
 traits:
   - trait-large-serpentauric-lower-body
   - trait-awakened-arcane
@@ -94,8 +195,23 @@ recommended_occupations:
 keywords: 'serpentine-colossus, crushing-constriction, heat-sensing-pits, venom, massive'
 negative_keywords: 'stealth-in-crowds, pilot-small-cockpit, tiny'
 description: >-
-  Serpentauric temple guardians uniting a humanoid torso with 12-to-18-foot constricting coils,
-  venom, and innate Arcane Awakening.
+  Serpentauric temple guardians uniting a humanoid torso with 12-to-18-foot
+  constricting coils, venom, and innate Arcane Awakening.
+recommended_traits:
+  - trait-alternate-form
+  - trait-chameleon
+  - trait-climber
+  - trait-dark-sight
+  - trait-draconic
+  - trait-energy-resist
+  - trait-exoskeleton-partial
+  - trait-exoskeleton-light
+  - trait-exoskeleton-heavy
+  - trait-low-light-vision
+  - trait-martial-arts
+  - trait-quick
+  - trait-thermal-sight
+recommended_skills: []
 ---
 # **1.03.Vassoth — VASSOTH (SERPENTAURIC ARCANE GUARDIANS & SA-SA-SI DRAGON-KIN)**
 

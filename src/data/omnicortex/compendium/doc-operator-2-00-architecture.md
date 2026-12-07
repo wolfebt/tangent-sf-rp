@@ -1,20 +1,21 @@
 ---
 id: "doc-operator-2-00-architecture"
-name: "2.00 Architecture"
+name: "Architecture, Fortifications & Facilities"
 fileName: "2.00.Architecture.md"
 relPath: "operator/economatrix/2.00.Architecture.md"
 driveDocId: "1XfAnQVNyGR1icDV6l-1esY40pOmPcav1YEoAOV3s4Qg"
-isMasterDoc: false
-masterDocId: "doc-operator-2-00-economatrix"
-category: "operator_rule"
-parent: "doc-operator-2-00-economatrix"
-order: 227
-perspective: "operator"
-entry_type: "Economatrix Catalog"
+isMasterDoc: true
+masterDocId: "doc-operator-2-00-architecture"
+category: "gear_catalog"
+parent: "GEAR CATALOG (PREMADE ASSETS)"
+subsection: "Architecture"
+order: 13
+perspective: "gear"
+entry_type: "Architecture Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["operator","core-rules","modular-rule","economatrix","2.00.architecture","mechanics"]
+tags: ["gear","core-rules","source-of-truth","architecture","2.00.architecture","mechanics"]
 updatedAt: "2026-12-01T21:51:54.530Z"
 costs:
   bp: 0

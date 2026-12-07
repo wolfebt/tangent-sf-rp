@@ -28,10 +28,14 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - special-darksight
+  - special-acute-sense
+  - special-analytical-sense
+  - special-augmented
   - cat_discipline_features
   - skill-educated
-  - general-lightning-calculator
+  - general-eidetic-memory
+  - discipline-special-ability
+  - special-uncanny-sense
 disadvantages: []
 stigma: 'Typical Synthetic (-2 CP), Extreme Xeno (-6 CP)'
 tech_level: '5'
@@ -42,11 +46,21 @@ costs:
   bp: 41
 cp: 41
 modifiers:
-  - target: special-darksight
+  - target: special-acute-sense
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-darksight'
+    description: 'Recommended Feature: special-acute-sense'
+  - target: special-analytical-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-analytical-sense'
+  - target: special-augmented
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-augmented'
   - target: cat_discipline_features
     type: feature
     value: 1
@@ -57,11 +71,61 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-educated'
-  - target: general-lightning-calculator
+  - target: general-eidetic-memory
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-lightning-calculator'
+    description: 'Recommended Feature: general-eidetic-memory'
+  - target: discipline-special-ability
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-special-ability'
+  - target: special-uncanny-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-uncanny-sense'
+  - target: trait-flight-tk
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-flight-tk'
+  - target: trait-homing
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-homing'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-tech-assim
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-tech-assim'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
+  - target: trait-teleportal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-teleportal'
 traits:
   - trait-synthetic-base-traits
   - trait-precursor-polymatter-specialist-suite
@@ -80,11 +144,23 @@ recommended_occupations:
   - Scholar
   - Adept
   - Specialist
-keywords: 'silicon-crystalline, photonic-pathways, consensus-hive, zero-point-energy, chrono-shaper'
+keywords: >-
+  silicon-crystalline, photonic-pathways, consensus-hive, zero-point-energy,
+  chrono-shaper
 negative_keywords: 'dirty-oil, primitive-slugthrower, rust'
 description: >-
-  Silent, translucent silicon-polymatter TL 5 / ML 5 precursor observers allied to ancient Ila
-  observation mandates.
+  Silent, translucent silicon-polymatter TL 5 / ML 5 precursor observers allied
+  to ancient Ila observation mandates.
+recommended_traits:
+  - trait-flight-tk
+  - trait-homing
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-tech-assim
+  - trait-synthetic-weapon-opts
+  - trait-teleportal
+recommended_skills: []
 ---
 # **1.03.Synthetics.Eidolon — EIDOLON (HOLOPHOTONIC SILICON SPECIALISTS) (* ***)**
 

@@ -35,10 +35,12 @@ recommended_features:
   - discipline-awakened
   - combat-combat-expertise
   - general-eidetic-memory
+  - special-eldritch-heritage
+  - skill-magical-aptitude
+  - special-sense
   - skill-silver-tongue
   - skill-social
   - discipline-special-ability
-  - special-sense
 disadvantages: []
 stigma: None
 tech_level: '3'
@@ -74,6 +76,21 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-eidetic-memory'
+  - target: special-eldritch-heritage
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-eldritch-heritage'
+  - target: skill-magical-aptitude
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-magical-aptitude'
+  - target: special-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-sense'
   - target: skill-silver-tongue
     type: feature
     value: 1
@@ -89,11 +106,31 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: discipline-special-ability'
-  - target: special-sense
-    type: feature
+  - target: trait-integrated
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-sense'
+    description: 'Recommended Species Trait: trait-integrated'
+  - target: trait-longevity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-longevity'
+  - target: trait-reduced-sustenance
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-reduced-sustenance'
+  - target: trait-silver-tongued
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-silver-tongued'
+  - target: trait-sociable
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-sociable'
 traits:
   - trait-low-light-vision
 species_traits:
@@ -115,8 +152,19 @@ recommended_occupations:
 keywords: 'half-aeld, cultural-bridge, diplomatic-emissary, refined, longevity, harmony'
 negative_keywords: 'feral, brute-force, primitive-tribal'
 description: >-
-  Cosmopolitan Half-Aeld bridge-citizens carrying zero Alien Mind Factor with both Humans and
-  Alterians alongside balanced adaptability.
+  Cosmopolitan Half-Aeld bridge-citizens carrying zero Alien Mind Factor with
+  both Humans and Alterians alongside balanced adaptability.
+recommended_traits:
+  - trait-integrated
+  - trait-longevity
+  - trait-reduced-sustenance
+  - trait-silver-tongued
+  - trait-sociable
+recommended_skills:
+  - Diplomacy
+  - Attune
+  - Acting
+  - Culture
 ---
 # **1.03.Humans.Kheen — KHEEN (AELD-HUMAN HYBRID / HALF-AELD)**
 

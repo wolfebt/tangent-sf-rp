@@ -118,6 +118,35 @@ export const SPECIES_TRAITS_BASIC = [
     ]
   },
   {
+    "id": "trait-atmosphere-variant",
+    "name": "Atmosphere Variant (CO2)",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Basic",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 1,
+    "bp": 1,
+    "costs": {
+      "cp": 1,
+      "bp": 1
+    },
+    "is_ranked": false,
+    "desc": "Specialized photosynthetic respiration adapted to carbon-dioxide-rich atmospheres, suffering zero environmental penalties or asphyxiation risk in CO2-dense atmospheres while remaining viable in oxygenated biosphere habitats.",
+    "description": "Specialized photosynthetic respiration adapted to carbon-dioxide-rich atmospheres, suffering zero environmental penalties or asphyxiation risk in CO2-dense atmospheres while remaining viable in oxygenated biosphere habitats.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Basic Species Trait (1 CP).",
+    "special_rules": "Basic Species Trait (1 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Atmosphere Variant (CO2)\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nSpecialized photosynthetic respiration adapted to carbon-dioxide-rich atmospheres, suffering zero environmental penalties or asphyxiation risk in CO2-dense atmospheres while remaining viable in oxygenated biosphere habitats.\n\n## Mechanics & Benefit\nSpecialized photosynthetic respiration adapted to carbon-dioxide-rich atmospheres, suffering zero environmental penalties or asphyxiation risk in CO2-dense atmospheres while remaining viable in oxygenated biosphere habitats.",
+    "notes": "[Rule] Basic Species Trait (1 CP).",
+    "notesList": [
+      "[Rule] Basic Species Trait (1 CP)."
+    ]
+  },
+  {
     "id": "trait-bonded-terrain",
     "name": "Bonded Terrain",
     "category": "traits",
@@ -3410,13 +3439,6 @@ export const SPECIES_TRAITS_ADVANCED = [
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [
       {
-        "target": "While exposed to natural stellar sunlight",
-        "type": "skill",
-        "value": -23,
-        "mode": "penalty",
-        "description": "-23 to While exposed to natural stellar sunlight"
-      },
-      {
         "target": "Full-spectrum daylight lamps",
         "type": "skill",
         "value": -23,
@@ -3426,9 +3448,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     ],
     "package_traits": [],
     "body": "# Chloroplast\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nPhotosynthetic cells provide daytime caloric sustenance and double natural Vitality and Health rest recovery (2 x [10 + STA] Light Rest Vitality; 2 x [5 + STA] Full Rest Health per LAW-23) while exposed to natural stellar sunlight or full-spectrum daylight lamps.\n\n## Mechanics & Benefit\nPhotosynthetic cells provide daytime caloric sustenance and double natural Vitality and Health rest recovery (2 x [10 + STA] Light Rest Vitality; 2 x [5 + STA] Full Rest Health per LAW-23) while exposed to natural stellar sunlight or full-spectrum daylight lamps.",
-    "notes": "[Penalty] -23 to While exposed to natural stellar sunlight\n[Penalty] -23 to Full-spectrum daylight lamps\n[Rule] Advanced Species Trait (2 CP).",
+    "notes": "[Penalty] -23 to Full-spectrum daylight lamps\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
-      "[Penalty] -23 to While exposed to natural stellar sunlight",
       "[Penalty] -23 to Full-spectrum daylight lamps",
       "[Rule] Advanced Species Trait (2 CP)."
     ]
@@ -7701,6 +7722,35 @@ export const SPECIES_TRAITS_ELITE = [
     "modifiers": [],
     "package_traits": [],
     "body": "# Non-Living\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nClassifies hybrid or transitional beings (Half-Undead, Bound Elementals, Living Constructs) as non-living for biological targeting, life-detection sensors, and pathogen/toxin immunity interactions.\n\n## Mechanics & Benefit\nClassifies hybrid or transitional beings (Half-Undead, Bound Elementals, Living Constructs) as non-living for biological targeting, life-detection sensors, and pathogen/toxin immunity interactions.",
+    "notes": "[Rule] Elite Species Trait (4 CP).",
+    "notesList": [
+      "[Rule] Elite Species Trait (4 CP)."
+    ]
+  },
+  {
+    "id": "trait-non-typical-anatomy",
+    "name": "Non-Typical Anatomy",
+    "category": "traits",
+    "trait_type": "Species Trait",
+    "trait_tier": "Elite",
+    "classification": "Physical",
+    "type": "Physical",
+    "cp": 4,
+    "bp": 4,
+    "costs": {
+      "cp": 4,
+      "bp": 4
+    },
+    "is_ranked": false,
+    "desc": "Non-humanoid, spectral, or verdant internal anatomy confers partial immunity to anatomical precision trauma, biological critical multipliers, and standard physiological targeting while preserving biological Base 30 Vitality and Base 30 Health pools.",
+    "description": "Non-humanoid, spectral, or verdant internal anatomy confers partial immunity to anatomical precision trauma, biological critical multipliers, and standard physiological targeting while preserving biological Base 30 Vitality and Base 30 Health pools.",
+    "mechanics": "",
+    "mechanic": "",
+    "rules": "Elite Species Trait (4 CP).",
+    "special_rules": "Elite Species Trait (4 CP).",
+    "modifiers": [],
+    "package_traits": [],
+    "body": "# Non-Typical Anatomy\n\n**Category**: TRAITS  \n**Tier**: Elite  \n**Type**: Species Trait  \n**CP Cost**: 4\n\n## Description\nNon-humanoid, spectral, or verdant internal anatomy confers partial immunity to anatomical precision trauma, biological critical multipliers, and standard physiological targeting while preserving biological Base 30 Vitality and Base 30 Health pools.\n\n## Mechanics & Benefit\nNon-humanoid, spectral, or verdant internal anatomy confers partial immunity to anatomical precision trauma, biological critical multipliers, and standard physiological targeting while preserving biological Base 30 Vitality and Base 30 Health pools.",
     "notes": "[Rule] Elite Species Trait (4 CP).",
     "notesList": [
       "[Rule] Elite Species Trait (4 CP)."

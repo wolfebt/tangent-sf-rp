@@ -36,11 +36,18 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - general-camouflage
+  - general-double-jointed
+  - skill-gearhead
   - special-low-light-vision
+  - general-nimble-moves
+  - skill-stealthy
   - general-well-informed
 disadvantages: []
 stigma: Minor Appearance — Diminutive 3 ft Stature (-1 CP)
-size_notes: 'Small (~3 ft / 0.91 m; +2 AGI, -2 STR bundled in Small; -1 CR x0.75 Small gear cost).'
+size_notes: >-
+  Small (~3 ft / 0.91 m; +2 AGI, -2 STR bundled in Small; -1 CR x0.75 Small gear
+  cost).
 movement_notes: 30 ft (10 m) Groundspeed & 30 ft (10 m) Climbspeed (Climber).
 tech_level: '1'
 meta_level: '2'
@@ -65,16 +72,66 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
+  - target: general-camouflage
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-camouflage'
+  - target: general-double-jointed
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-double-jointed'
+  - target: skill-gearhead
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-gearhead'
   - target: special-low-light-vision
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-low-light-vision'
+  - target: general-nimble-moves
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-nimble-moves'
+  - target: skill-stealthy
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-stealthy'
   - target: general-well-informed
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-well-informed'
+  - target: trait-camouflage
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-camouflage'
+  - target: trait-cave-dweller
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-cave-dweller'
+  - target: trait-longevity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-longevity'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-obfuscate
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-obfuscate'
 traits:
   - trait-climber
 species_traits:
@@ -95,8 +152,20 @@ recommended_occupations:
 keywords: 'diminutive, generational-ship, conduit-crawler, compact-tinkerer, nimble'
 negative_keywords: 'heavy-combat, towering, brute-force'
 description: >-
-  Three-foot-tall wiry human offshoots whose full 30-ft stride, climbing mastery, and deep communal
-  skills make them nimble scouts and builders.
+  Three-foot-tall wiry human offshoots whose full 30-ft stride, climbing
+  mastery, and deep communal skills make them nimble scouts and builders.
+recommended_traits:
+  - trait-camouflage
+  - trait-cave-dweller
+  - trait-longevity
+  - trait-low-light-vision
+  - trait-obfuscate
+recommended_skills:
+  - Acrobatics
+  - Stealth
+  - Engineer
+  - Ranged
+  - Defense
 ---
 # **1.03.Humans.Brae — BRAE — THE HALF-FOLK (*)**
 

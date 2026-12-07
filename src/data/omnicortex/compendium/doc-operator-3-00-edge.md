@@ -8,7 +8,7 @@ isMasterDoc: false
 masterDocId: "doc-operator-3-00-combat"
 category: "operator_rule"
 parent: "doc-operator-3-00-combat"
-order: 237
+order: 228
 perspective: "operator"
 entry_type: "Combat Module"
 tl: 3

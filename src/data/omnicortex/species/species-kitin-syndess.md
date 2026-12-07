@@ -12,7 +12,9 @@ size:
   - species_size-medium
 movement:
   - species_movement-bipedal
-speeds: '30 ft (10 m) Crawling Groundspeed, 30 ft (10 m) Climbspeed (Host-Hull when docked)'
+speeds: >-
+  30 ft (10 m) Crawling Groundspeed, 30 ft (10 m) Climbspeed (Host-Hull when
+  docked)
 reach: 5 ft (1.5 m)
 senses: EM/Vibration Blindsense.
 immunities: G-Force immunity and Sleepless Torpor.
@@ -45,17 +47,22 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - skill-ace-pilot
   - special-acute-sense
-  - ability-lightning-reflexes
-  - ability-tolerance
-  - skill-self-sufficient
+  - general-benefit-equipment
+  - general-benefit-wealth
+  - special-companion
+  - cat_discipline_features
+  - skill-gearhead
 disadvantages:
   - disadvantage-fragile-frame
 stigma: Exposed Severe Xeno (-4 CP)
 size_notes: >-
-  Small 3 ft (0.91 m) larval core un-docked (Small scale attr mods already applied in base
-  attributes; 0 CP size offset); Medium+ while docked.
-movement_notes: 30 ft (10 m) Groundspeed & 30 ft (10 m) Climbspeed un-docked; adopts docked mecha speeds.
+  Small 3 ft (0.91 m) larval core un-docked (Small scale attr mods already
+  applied in base attributes; 0 CP size offset); Medium+ while docked.
+movement_notes: >-
+  30 ft (10 m) Groundspeed & 30 ft (10 m) Climbspeed un-docked; adopts docked
+  mecha speeds.
 tech_level: '4'
 meta_level: '4'
 homeworld: Star Hive Bio-Shipyards & Hatchery-Foundries
@@ -94,26 +101,71 @@ modifiers:
     value: 1
     mode: inherent
     description: 'Species Disadvantage: disadvantage-fragile-frame'
+  - target: skill-ace-pilot
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-ace-pilot'
   - target: special-acute-sense
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-acute-sense'
-  - target: ability-lightning-reflexes
+  - target: general-benefit-equipment
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-lightning-reflexes'
-  - target: ability-tolerance
+    description: 'Recommended Feature: general-benefit-equipment'
+  - target: general-benefit-wealth
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-tolerance'
-  - target: skill-self-sufficient
+    description: 'Recommended Feature: general-benefit-wealth'
+  - target: special-companion
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-self-sufficient'
+    description: 'Recommended Feature: special-companion'
+  - target: cat_discipline_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_discipline_features'
+  - target: skill-gearhead
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-gearhead'
+  - target: trait-adaptive-aspects
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adaptive-aspects'
+  - target: trait-adaptive-skill-set
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adaptive-skill-set'
+  - target: trait-advanced-sense
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-advanced-sense'
+  - target: trait-ageless
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-ageless'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
+  - target: trait-radiation-advantage
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-radiation-advantage'
 traits:
   - trait-kitin-base-traits
   - trait-synaptic-integration
@@ -152,12 +204,26 @@ recommended_occupations:
   - Agent
   - Scholar
 keywords: >-
-  syndess, pilot-expression, integration-strain, biomorphic-mecha, synaptic-integration,
-  ghost-in-the-machine, chorus-synchronization, multidextrous-many-limbed, g-force-immunity
+  syndess, pilot-expression, integration-strain, biomorphic-mecha,
+  synaptic-integration, ghost-in-the-machine, chorus-synchronization,
+  multidextrous-many-limbed, g-force-immunity
 negative_keywords: 'mechanical-cockpit, manual-controls, solitary-pilot'
 description: >-
-  Elongated larval Kitin integration cores possessing 30+ synaptic filaments, G-Force immunity, and
-  a bonded +4 WS Hollow-Expression mecha hull.
+  Elongated larval Kitin integration cores possessing 30+ synaptic filaments,
+  G-Force immunity, and a bonded +4 WS Hollow-Expression mecha hull.
+recommended_traits:
+  - trait-adaptive-aspects
+  - trait-adaptive-skill-set
+  - trait-advanced-sense
+  - trait-ageless
+  - trait-immortal
+  - trait-radiation-advantage
+recommended_skills:
+  - Piloting
+  - Engineer
+  - Attune
+  - Alertness
+  - Technology
 ---
 # **1.03.Kitin.Syndess — SYNDESS (THE INTEGRATION / PILOT CORE EXPRESSION) (*) (**)**
 

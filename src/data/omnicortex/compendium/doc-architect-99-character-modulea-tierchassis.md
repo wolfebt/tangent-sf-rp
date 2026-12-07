@@ -8,7 +8,7 @@ isMasterDoc: false
 masterDocId: "doc-architect-99-modular-character-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-character-matrix"
-order: 12
+order: 11
 perspective: "architect"
 entry_type: "Character Matrix Module"
 tl: 3

@@ -4,17 +4,18 @@ name: "Star Atlas & Gazetteer"
 fileName: "04.00.StarAtlasAndGazetteer.md"
 relPath: "architect/planetary/04.00.StarAtlasAndGazetteer.md"
 driveDocId: "12T5J3j13FDJra7NRkGy0Uvv83KQMxPSph1W6qiiNOe4"
-isMasterDoc: false
-masterDocId: "doc-architect-99-modular-planetary-matrix"
-category: "architect_matrix"
-parent: "doc-architect-99-modular-planetary-matrix"
-order: 30
-perspective: "architect"
-entry_type: "Planetary Matrix Module"
+isMasterDoc: true
+masterDocId: "doc-architect-04-00-staratlasandgazetteer"
+category: "gazetteer_catalog"
+parent: "GAZETTEER (ATLAS & BESTIARY)"
+subsection: "Atlas"
+order: 1
+perspective: "gazetteer"
+entry_type: "Star Atlas"
 tl: 3
 ml: 0
 cost: 0
-tags: ["architect","core-rules","modular-rule","planetary","04.00.staratlasandgazetteer","matrix"]
+tags: ["gazetteer","core-rules","source-of-truth","atlas","04.00.staratlasandgazetteer","mechanics"]
 updatedAt: "2026-12-01T21:51:54.651Z"
 costs:
   bp: 0

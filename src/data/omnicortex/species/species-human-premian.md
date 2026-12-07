@@ -33,13 +33,14 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - discipline-awakened
   - special-augmented
+  - discipline-awakened
+  - general-benefit-wealth
   - general-contacts
   - skill-gearhead
-  - general-well-informed
   - skill-medic
-  - ability-tolerance
+  - general-tough
+  - general-well-informed
 disadvantages: []
 stigma: None
 tech_level: '4'
@@ -60,16 +61,21 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
-  - target: discipline-awakened
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: discipline-awakened'
   - target: special-augmented
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-augmented'
+  - target: discipline-awakened
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-awakened'
+  - target: general-benefit-wealth
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-benefit-wealth'
   - target: general-contacts
     type: feature
     value: 1
@@ -80,21 +86,41 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-gearhead'
-  - target: general-well-informed
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-well-informed'
   - target: skill-medic
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-medic'
-  - target: ability-tolerance
+  - target: general-tough
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-tolerance'
+    description: 'Recommended Feature: general-tough'
+  - target: general-well-informed
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-well-informed'
+  - target: trait-longevity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-longevity'
+  - target: trait-resistant
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-resistant'
+  - target: trait-shards-of-the-past
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-shards-of-the-past'
+  - target: trait-urbanite
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-urbanite'
 traits: []
 species_traits: []
 recommended_factions:
@@ -117,8 +143,19 @@ recommended_occupations:
 keywords: 'high-finance, silver-tongue, corporate-mogul, patron-patronage, boardroom'
 negative_keywords: 'wilderness-scavenger, destitute, hermit'
 description: >-
-  Indigenous inhabitants of the Syndicate homeworld Premius, combining TL 4 civic fluency and
-  biomantic poise with contemplative Silence traditions.
+  Indigenous inhabitants of the Syndicate homeworld Premius, combining TL 4
+  civic fluency and biomantic poise with contemplative Silence traditions.
+recommended_traits:
+  - trait-longevity
+  - trait-resistant
+  - trait-shards-of-the-past
+  - trait-urbanite
+recommended_skills:
+  - Culture
+  - Business
+  - Diplomacy
+  - Computers
+  - Attune
 ---
 # **1.03.Humans.Premian — PREMIAN (SYNDICATE HOMEWORLD HUMANS) (S)**
 

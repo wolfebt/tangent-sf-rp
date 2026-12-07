@@ -7,6 +7,9 @@ import {
   applyOriginTransition,
   applyFactionTransition,
   applyIdentityFieldTransition,
+  applyGuidedDraftPillarChange,
+  applyGuidedArchetypeChassis,
+  removeOrDecrementSkill,
   resolveCatalogItem,
   parseSettingLevel,
   resolveIdentityPillarsSettingLevels,
@@ -777,6 +780,442 @@ describe('Tangent SF RP — Identity Transition & Trait Synchronization Engine',
       assert.strictEqual(enriched.name, 'Non-Combat Focus');
       assert.strictEqual(enriched.id, 'trait-non-combat-focus');
       assert.ok(!enriched.description.includes('1792223406019'));
+    });
+  });
+
+  describe('Pillar Change Residual Content Prevention (Species, Origin, Occupation, Faction, Archetype & Guided Creator)', () => {
+    it('removes species formatted traits, columnSource items, species_traits, and skills array entries while preserving General Tough', () => {
+      const customDb = {
+        species: [
+          {
+            id: 'species-chitinoid',
+            name: 'Chitinoid',
+            species_traits: ['trait-exoskeleton-light'],
+            stigma: ['Insectoid Visage'],
+            recommended_features: ['Tough']
+          },
+          {
+            id: 'species-human',
+            name: 'Human (Base)',
+            inherent_traits: []
+          }
+        ]
+      };
+
+      const char = {
+        ...sampleBaseCharacter,
+        'char-species': 'Chitinoid',
+        skills: [
+          { id: 'skill-mental-academics', name: 'Academics', rank: 4 },
+          { id: 'skill-physical-stealth', name: 'Stealth', rank: 5 }
+        ],
+        'skill-mental-academics-rank': 4,
+        'skill-physical-stealth-rank': 5,
+        'char-species-traits': ['Exoskeleton (Light)'],
+        species_traits: ['Exoskeleton (Light)'],
+        speciesAllocations: {
+          attributes: {},
+          skills: { Academics: 4 },
+          traits: ['Exoskeleton (Light)'],
+          features: []
+        },
+        traits: [
+          { id: 't-exo', name: 'Exoskeleton (Light)', category: 'Species Inherent' },
+          { id: 't-col', name: 'Chitin Claws', columnSource: 'Species', category: 'Species Recommended Trait' },
+          { id: 't-gen', name: 'Acute Hearing', source: 'general', category: 'General Trait' }
+        ],
+        features: [
+          { id: 'f-sp', name: 'Compound Eyes', columnSource: 'Species', category: 'Species Feature' },
+          { id: 'f-tough', name: 'Tough', source: 'general', category: 'General' }
+        ],
+        disadvantages: [
+          { id: 'd-stigma', name: 'Insectoid Visage', category: 'Species Stigma' },
+          { id: 'custom-dis-1', name: 'Phobia (Spiders)', category: 'General', bp: 3 }
+        ]
+      };
+
+      const switched = applySpeciesTransition(char, 'Human (Base)', customDb);
+      assert.strictEqual(switched['char-species'], 'Human (Base)');
+      assert.strictEqual(switched['skill-mental-academics-rank'], undefined, 'Species allocated skill flat key must be deleted');
+      assert.strictEqual(switched.skills.some(s => s.name === 'Academics'), false, 'Species skill must also be removed from skills array');
+      assert.strictEqual(switched.skills.some(s => s.name === 'Stealth' && s.rank === 5), true, 'Unrelated Stealth skill preserved in skills array');
+      assert.strictEqual(switched.traits.some(t => t.name === 'Exoskeleton (Light)'), false, 'Formatted Exoskeleton (Light) must be removed');
+      assert.strictEqual(switched.traits.some(t => t.name === 'Chitin Claws'), false, 'columnSource Species trait must be removed');
+      assert.strictEqual(switched.traits.some(t => t.name === 'Acute Hearing'), true, 'General trait must be preserved');
+      assert.strictEqual(switched.features.some(f => f.name === 'Compound Eyes'), false, 'Species feature must be removed');
+      assert.strictEqual(switched.features.some(f => f.name === 'Tough'), true, 'User General Tough must NOT be deleted even though recommended by species');
+      assert.strictEqual(switched.disadvantages.some(d => d.name === 'Insectoid Visage'), false, 'Species stigma disadvantage must be removed');
+      assert.strictEqual(switched.disadvantages.some(d => d.name === 'Phobia (Spiders)'), true, 'General disadvantage preserved');
+      assert.deepStrictEqual(switched['char-species-traits'], []);
+      assert.deepStrictEqual(switched.species_traits, []);
+    });
+
+    it('synchronizes skills array and auto-filled concept/motive on Archetype switch while preserving custom user text', () => {
+      const start = {
+        ...sampleBaseCharacter,
+        skills: [{ id: 'skill-physical-stealth', name: 'Stealth', rank: 4 }],
+        'skill-physical-stealth-rank': 4
+      };
+
+      // Switch 1: Apply The Armorer chassis (auto-fills concept & motive)
+      const withArmorer = applyArchetypeTransition(start, 'The Armorer', {}, { applyPreBuild: true });
+      assert.ok(withArmorer['char-concept'], 'Armorer should populate char-concept when empty');
+      assert.ok(withArmorer.skills.some(s => s.name !== 'Stealth'), 'skills array should receive Armorer essential skills');
+
+      // Switch 2: Switch to The Ace chassis — Armorer skills & auto concept/motive must be replaced cleanly
+      const withAce = applyArchetypeTransition(withArmorer, 'The Ace', {}, { applyPreBuild: true });
+      assert.strictEqual(withAce['char-archetype'], 'The Ace');
+      const aceObj = resolveCatalogItem('archetypes', 'The Ace');
+      assert.strictEqual(withAce['char-concept'], aceObj.core_concept || 'The Ace', 'Auto-filled concept should update to new archetype');
+      assert.strictEqual(withAce.skills.some(s => s.name === 'Vocation (Armorer)' || s.name === 'Armorer'), false, 'Old Armorer skill must be gone from skills array');
+      assert.strictEqual(withAce.skills.find(s => s.name === 'Stealth')?.rank, 4, 'User Stealth skill preserved');
+
+      // Custom concept/motive preservation check
+      const withCustomConcept = {
+        ...withAce,
+        'char-concept': 'Rogue Starfighter Smuggler',
+        'char-motive': 'Pay off Syndicate debt'
+      };
+      const clearedCustom = applyArchetypeTransition(withCustomConcept, '', {}, {});
+      assert.strictEqual(clearedCustom['char-concept'], 'Rogue Starfighter Smuggler', 'Custom user concept must be preserved on clear');
+      assert.strictEqual(clearedCustom['char-motive'], 'Pay off Syndicate debt', 'Custom user motive must be preserved on clear');
+      assert.deepStrictEqual(clearedCustom.skills, [{ id: 'skill-physical-stealth', name: 'Stealth', rank: 4 }]);
+    });
+
+    it('cleans secondary-only traits, features, and skills when changing OR clearing Secondary Occupation while keeping Primary Occupation', () => {
+      const customDb = {
+        occupations: [
+          {
+            id: 'occ-primary',
+            name: 'Agent',
+            professional_skills: ['Stealth', 'Investigation'],
+            traits: ['Cover Identity', 'Resourcefulness']
+          },
+          {
+            id: 'occ-sec-a',
+            name: 'Medic',
+            professional_skills: ['Medicine', 'Stealth'],
+            traits: ['Field Surgeon', 'Resourcefulness']
+          },
+          {
+            id: 'occ-sec-b',
+            name: 'Pilot',
+            professional_skills: ['Piloting'],
+            traits: ['Ace Flyer']
+          }
+        ]
+      };
+
+      const char = {
+        ...sampleBaseCharacter,
+        'char-occu': 'Agent',
+        'char-secondary-occu': 'Medic',
+        'char-occu-secondary': 'Medic',
+        'char-occu-traits': ['Cover Identity', 'Resourcefulness', 'Field Surgeon'],
+        occu_traits: ['Cover Identity', 'Resourcefulness', 'Field Surgeon'],
+        'skill-physical-stealth-rank': 4,
+        'skill-mental-investigation-rank': 3,
+        'skill-mental-medicine-rank': 5,
+        skills: [
+          { id: 'skill-physical-stealth', name: 'Stealth', rank: 4 },
+          { id: 'skill-mental-investigation', name: 'Investigation', rank: 3 },
+          { id: 'skill-mental-medicine', name: 'Medicine', rank: 5 }
+        ],
+        occuAllocations: {
+          skills: { Stealth: 4, Investigation: 3, Medicine: 5 },
+          traits: ['Cover Identity', 'Resourcefulness', 'Field Surgeon'],
+          features: ['Field Surgeon']
+        },
+        traits: [
+          { id: 't-1', name: 'Cover Identity', source: 'occupation', category: 'Occupation Trait' },
+          { id: 't-2', name: 'Resourcefulness', source: 'occupation', category: 'Occupation Trait' },
+          { id: 't-3', name: 'Field Surgeon', source: 'occupation', category: 'Occupation Trait' },
+          { id: 't-gen', name: 'Lucky', source: 'general', category: 'General Trait' }
+        ],
+        features: [
+          { id: 'f-sec', name: 'Field Surgeon', source: 'occupation', category: 'Occupation Feature' },
+          { id: 'custom-feat-1', name: 'Custom Luck', category: 'General', cp: 3 }
+        ]
+      };
+
+      // Switch secondary occupation Medic -> Pilot (non-empty -> non-empty)
+      const switched = applyIdentityFieldTransition(char, 'char-secondary-occu', 'Pilot', customDb);
+      assert.strictEqual(switched['char-secondary-occu'], 'Pilot');
+      assert.strictEqual(switched['char-occu-secondary'], 'Pilot');
+      assert.strictEqual(switched['skill-mental-medicine-rank'], undefined, 'Medic-only skill Medicine must be removed');
+      assert.strictEqual(switched.skills.some(s => s.name === 'Medicine'), false, 'Medicine must be removed from skills array');
+      assert.strictEqual(switched['skill-physical-stealth-rank'], 4, 'Shared Stealth skill from primary Agent preserved');
+      assert.strictEqual(switched['skill-mental-investigation-rank'], 3, 'Primary Agent Investigation preserved');
+      assert.strictEqual(switched.traits.some(t => t.name === 'Field Surgeon'), false, 'Medic-only trait Field Surgeon removed');
+      assert.strictEqual(switched.features.some(f => f.name === 'Field Surgeon'), false, 'Medic-only feature Field Surgeon removed');
+      assert.strictEqual(switched.traits.some(t => t.name === 'Cover Identity'), true, 'Primary Agent Cover Identity preserved');
+      assert.strictEqual(switched.traits.some(t => t.name === 'Resourcefulness'), true, 'Shared Resourcefulness preserved');
+      assert.strictEqual(switched.traits.some(t => t.name === 'Lucky'), true, 'General trait preserved');
+      assert.strictEqual(switched.occuAllocations.traits.includes('Field Surgeon'), false);
+      assert.strictEqual(switched['char-occu-traits'].includes('Field Surgeon'), false);
+    });
+
+    it('cleans secondary-only traits, features, and skills when changing OR clearing Secondary Origin while keeping Primary Origin', () => {
+      const customDb = {
+        origins: [
+          {
+            id: 'orig-urban',
+            name: 'Urban',
+            society_skills: ['Streetwise', 'Diplomacy'],
+            traits: ['Street Savvy']
+          },
+          {
+            id: 'orig-agri',
+            name: 'Agricultural',
+            society_skills: ['Nature', 'Piloting'],
+            traits: ['Green Thumb'],
+            features: ['Harvest Resilience']
+          },
+          {
+            id: 'orig-void',
+            name: 'Voidborn',
+            society_skills: ['Astrogation'],
+            traits: ['Zero-G Grace']
+          }
+        ]
+      };
+
+      const char = {
+        ...sampleBaseCharacter,
+        'char-origin': 'Urban',
+        'char-secondary-origin': 'Agricultural',
+        'char-origin-secondary': 'Agricultural',
+        'char-origin-traits': ['Street Savvy', 'Green Thumb'],
+        origin_traits: ['Street Savvy', 'Green Thumb'],
+        'skill-social-streetwise-rank': 4,
+        'skill-knowledge-nature-rank': 5,
+        skills: [
+          { id: 'skill-social-streetwise', name: 'Streetwise', rank: 4 },
+          { id: 'skill-knowledge-nature', name: 'Nature', rank: 5 }
+        ],
+        originAllocations: {
+          skills: { Streetwise: 4, Nature: 5 },
+          traits: ['Street Savvy', 'Green Thumb'],
+          features: ['Harvest Resilience']
+        },
+        traits: [
+          { id: 'o-1', name: 'Street Savvy', source: 'origin', category: 'Origin Trait' },
+          { id: 'o-2', name: 'Green Thumb', source: 'origin', category: 'Origin Trait' }
+        ],
+        features: [
+          { id: 'of-2', name: 'Harvest Resilience', source: 'origin', category: 'Origin Feature' },
+          { id: 'custom-feat-1', name: 'Custom Luck', category: 'General', cp: 3 }
+        ]
+      };
+
+      const switched = applyIdentityFieldTransition(char, 'char-secondary-origin', 'Voidborn', customDb);
+      assert.strictEqual(switched['char-secondary-origin'], 'Voidborn');
+      assert.strictEqual(switched['char-origin-secondary'], 'Voidborn');
+      assert.strictEqual(switched['skill-knowledge-nature-rank'], undefined, 'Agricultural-only Nature skill must be deleted');
+      assert.strictEqual(switched.skills.some(s => s.name === 'Nature'), false, 'Nature removed from skills array');
+      assert.strictEqual(switched['skill-social-streetwise-rank'], 4, 'Primary Urban Streetwise preserved');
+      assert.strictEqual(switched.traits.some(t => t.name === 'Green Thumb'), false, 'Agricultural Green Thumb removed');
+      assert.strictEqual(switched.features.some(f => f.name === 'Harvest Resilience'), false, 'Agricultural Harvest Resilience removed');
+      assert.strictEqual(switched.traits.some(t => t.name === 'Street Savvy'), true, 'Primary Urban Street Savvy preserved');
+      assert.strictEqual(switched.features.some(f => f.name === 'Custom Luck'), true, 'Custom feature preserved');
+    });
+
+    it('cleans faction_traits, columnSource Faction items, char-faction-traits, and faction hindrances on Faction switch/clear', () => {
+      const customDb = {
+        factions: [
+          {
+            id: 'fac-aeld',
+            name: 'Aeld Providence',
+            faction_traits: ['Long-View Heritage', 'Schism-Forged Sovereign Identity'],
+            bonus_features: ['Diplomatic Immunity'],
+            hindrances: ['Ancient Vow']
+          },
+          {
+            id: 'fac-corp',
+            name: 'Corporate Subsidiary',
+            faction_traits: ['Corporate Stipend'],
+            bonus_features: ['Expense Account'],
+            hindrances: ['NDA Obligation']
+          }
+        ]
+      };
+
+      const char = {
+        ...sampleBaseCharacter,
+        'char-faction': 'Aeld Providence',
+        'char-faction-traits': ['Long-View Heritage'],
+        faction_traits: ['Long-View Heritage'],
+        'skill-mental-academics-rank': 4,
+        skills: [{ id: 'skill-mental-academics', name: 'Academics', rank: 4 }],
+        factionAllocations: {
+          skills: { Academics: 4 },
+          traits: ['Long-View Heritage'],
+          features: ['Diplomatic Immunity']
+        },
+        traits: [
+          { id: 'ft-1', name: 'Long-View Heritage', category: 'Faction Trait' },
+          { id: 'ft-2', name: 'Schism-Forged Sovereign Identity', columnSource: 'Faction' },
+          { id: 'gen-t', name: 'Eidetic Memory', source: 'general' }
+        ],
+        features: [
+          { id: 'ff-1', name: 'Diplomatic Immunity', columnSource: 'Faction' },
+          { id: 'custom-feat-1', name: 'Custom Luck', category: 'General', cp: 3 }
+        ],
+        disadvantages: [
+          { id: 'fd-1', name: 'Ancient Vow', category: 'Faction Hindrance' }
+        ],
+        hindrances: [
+          { id: 'fh-1', name: 'Ancient Vow', columnSource: 'Faction' }
+        ]
+      };
+
+      const switched = applyFactionTransition(char, 'Corporate Subsidiary', customDb);
+      assert.strictEqual(switched['char-faction'], 'Corporate Subsidiary');
+      assert.strictEqual(switched['skill-mental-academics-rank'], undefined, 'Faction skill reverted');
+      assert.strictEqual(switched.skills.length, 0, 'Faction skill removed from skills array');
+      assert.strictEqual(switched.traits.some(t => t.name === 'Long-View Heritage'), false, 'faction_traits must be removed');
+      assert.strictEqual(switched.traits.some(t => t.name === 'Schism-Forged Sovereign Identity'), false, 'columnSource Faction trait removed');
+      assert.strictEqual(switched.traits.some(t => t.name === 'Eidetic Memory'), true, 'General trait preserved');
+      assert.strictEqual(switched.hindrances.some(h => h.name === 'Ancient Vow'), false, 'Faction hindrance removed');
+      assert.deepStrictEqual(switched['char-faction-traits'], []);
+      assert.deepStrictEqual(switched.faction_traits, []);
+    });
+
+    it('cleans Guided Creator draft allocations across all pillars and avoids Archetype skill/trait accumulation', () => {
+      const customDb = {
+        archetypes: [
+          {
+            id: 'arch-a',
+            name: 'The Armorer',
+            primary_attribute: 'Intellect',
+            secondary_attribute: 'Strength',
+            core_concept: 'Master Forgewright',
+            tactical_role: 'Frontline Support',
+            essential_skills: ['Technology', 'Engineering', 'Craft', 'Mechanics', 'Perception'],
+            signature_traits: ['Jury-Rig']
+          },
+          {
+            id: 'arch-b',
+            name: 'The Ace',
+            primary_attribute: 'Agility',
+            secondary_attribute: 'Intellect',
+            core_concept: 'Hotshot Starfighter Pilot',
+            tactical_role: 'Vehicle Strike',
+            essential_skills: ['Piloting', 'Gunnery', 'Astrogation', 'Awareness', 'Reactions'],
+            signature_traits: ['Born in the Cockpit']
+          }
+        ],
+        origins: [
+          { id: 'o-a', name: 'Urban', society_skills: ['Streetwise'], traits: ['Street Savvy'] },
+          { id: 'o-b', name: 'Agricultural', society_skills: ['Nature'], traits: ['Green Thumb'] }
+        ],
+        occupations: [
+          { id: 'oc-a', name: 'Agent', professional_skills: ['Stealth'], traits: ['Cover Identity'] },
+          { id: 'oc-b', name: 'Medic', professional_skills: ['Medicine'], traits: ['Field Surgeon'] }
+        ]
+      };
+
+      let draft = {
+        'char-name': 'Pilot Test',
+        'char-concept': '',
+        'char-motive': '',
+        'char-archetype': '',
+        'char-species': 'Alterian',
+        'char-origin': 'Urban',
+        'char-secondary-origin': 'Agricultural',
+        'char-faction': 'Alien Enclave',
+        'char-occu': 'Agent',
+        'char-secondary-occu': 'Medic',
+        strength: 0,
+        agility: 0,
+        stamina: 0,
+        intellect: 0,
+        wisdom: 0,
+        charisma: 0,
+        archetypeAllocations: { attributes: {}, skills: {}, traits: [], features: [] },
+        speciesAllocations: { attributes: { 'attr-wisdom': 1 }, skills: { Attune: 3 }, traits: ['Arcane Affinity'], features: ['Mana Well'] },
+        originAllocations: { skills: { Streetwise: 4, Nature: 3 }, traits: ['Street Savvy', 'Green Thumb'], features: [] },
+        factionAllocations: { skills: { Diplomacy: 4 }, traits: ['Enclave Sanctuary'], features: ['Xenotech Access'] },
+        occuAllocations: { skills: { Stealth: 5, Medicine: 4 }, traits: ['Cover Identity', 'Field Surgeon'], features: [] },
+        generalAllocations: { skills: { Athletics: 2 }, traits: ['Tough As Nails'], features: ['Custom Feature'] }
+      };
+
+      // 1. Apply Armorer chassis, then switch to Ace chassis (no accumulation!)
+      draft = applyGuidedArchetypeChassis(draft, customDb.archetypes[0], customDb);
+      assert.strictEqual(draft.intellect, 3);
+      assert.strictEqual(draft.strength, 2);
+      assert.strictEqual(draft.generalAllocations.skills.Technology, 6);
+      assert.strictEqual(draft.generalAllocations.skills.Athletics, 2, 'User general skill preserved');
+      assert.ok(draft.generalAllocations.traits.includes('Jury-Rig'));
+      assert.ok(draft.generalAllocations.traits.includes('Tough As Nails'));
+
+      draft = applyGuidedArchetypeChassis(draft, customDb.archetypes[1], customDb);
+      assert.strictEqual(draft['char-archetype'], 'The Ace');
+      assert.strictEqual(draft.agility, 3);
+      assert.strictEqual(draft.intellect, 2);
+      assert.strictEqual(draft.strength, 0, 'Armorer strength reverted');
+      assert.strictEqual(draft.generalAllocations.skills.Technology, undefined, 'Armorer Technology removed when switching to Ace');
+      assert.strictEqual(draft.generalAllocations.skills.Piloting, 6, 'Ace Piloting applied');
+      assert.strictEqual(draft.generalAllocations.skills.Athletics, 2, 'User general skill still preserved');
+      assert.strictEqual(draft.generalAllocations.traits.includes('Jury-Rig'), false, 'Armorer Jury-Rig removed');
+      assert.strictEqual(draft.generalAllocations.traits.includes('Born in the Cockpit'), true, 'Ace Born in the Cockpit applied');
+      assert.strictEqual(draft.generalAllocations.traits.includes('Tough As Nails'), true, 'User general trait preserved');
+      assert.strictEqual(draft['char-concept'], 'Hotshot Starfighter Pilot');
+
+      // 2. Clear Archetype via updateDraft
+      draft = applyGuidedDraftPillarChange(draft, 'char-archetype', '', customDb);
+      assert.strictEqual(draft['char-archetype'], '');
+      assert.strictEqual(draft.agility, 0);
+      assert.strictEqual(draft.intellect, 0);
+      assert.strictEqual(draft.generalAllocations.skills.Piloting, undefined);
+      assert.strictEqual(draft.generalAllocations.skills.Athletics, 2);
+      assert.strictEqual(draft.generalAllocations.traits.includes('Born in the Cockpit'), false);
+      assert.strictEqual(draft.generalAllocations.traits.includes('Tough As Nails'), true);
+      assert.strictEqual(draft['char-concept'], '', 'Auto-filled concept cleared when archetype cleared');
+
+      // 3. Switch Species, Secondary Origin, Origin, Faction, Secondary Occupation, Occupation
+      draft = applyGuidedDraftPillarChange(draft, 'char-species', 'Human (Base)', customDb);
+      assert.deepStrictEqual(draft.speciesAllocations, { skills: {}, traits: [], features: [], attributes: {} });
+
+      draft = applyGuidedDraftPillarChange(draft, 'char-secondary-origin', '', customDb);
+      assert.strictEqual(draft.originAllocations.skills.Nature, undefined, 'Secondary origin skill Nature removed');
+      assert.strictEqual(draft.originAllocations.skills.Streetwise, 4, 'Primary origin Streetwise preserved');
+      assert.strictEqual(draft.originAllocations.traits.includes('Green Thumb'), false, 'Secondary origin Green Thumb removed');
+      assert.strictEqual(draft.originAllocations.traits.includes('Street Savvy'), true, 'Primary origin Street Savvy preserved');
+
+      draft = applyGuidedDraftPillarChange(draft, 'char-origin', 'Agricultural', customDb);
+      assert.deepStrictEqual(draft.originAllocations, { skills: {}, traits: [], features: [] });
+
+      draft = applyGuidedDraftPillarChange(draft, 'char-faction', 'Corporate Subsidiary', customDb);
+      assert.deepStrictEqual(draft.factionAllocations, { skills: {}, traits: [], features: [] });
+
+      draft = applyGuidedDraftPillarChange(draft, 'char-secondary-occu', '', customDb);
+      assert.strictEqual(draft.occuAllocations.skills.Medicine, undefined, 'Secondary occupation Medicine removed');
+      assert.strictEqual(draft.occuAllocations.skills.Stealth, 5, 'Primary occupation Stealth preserved');
+      assert.strictEqual(draft.occuAllocations.traits.includes('Field Surgeon'), false);
+      assert.strictEqual(draft.occuAllocations.traits.includes('Cover Identity'), true);
+
+      draft = applyGuidedDraftPillarChange(draft, 'char-occu', 'Medic', customDb);
+      assert.deepStrictEqual(draft.occuAllocations, { skills: {}, traits: [], features: [] });
+    });
+
+    it('removeOrDecrementSkill decrements and removes entries from character.skills array alongside flat keys', () => {
+      const char = {
+        'skill-physical-stealth-rank': 5,
+        'skill-physical-stealth-name': 'Stealth',
+        skills: [
+          { id: 'skill-physical-stealth', name: 'Stealth', rank: 5 },
+          { id: 'skill-mental-academics', name: 'Academics', rank: 3 }
+        ]
+      };
+      const partial = removeOrDecrementSkill(char, 'Stealth', 2);
+      assert.strictEqual(partial['skill-physical-stealth-rank'], 3);
+      assert.strictEqual(partial.skills.find(s => s.name === 'Stealth')?.rank, 3);
+
+      const full = removeOrDecrementSkill(partial, 'Stealth', 3);
+      assert.strictEqual(full['skill-physical-stealth-rank'], undefined);
+      assert.strictEqual(full.skills.some(s => s.name === 'Stealth'), false);
+      assert.strictEqual(full.skills.length, 1);
     });
   });
 });

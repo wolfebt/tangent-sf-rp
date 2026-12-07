@@ -26,22 +26,38 @@ specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
   - Attune
-  - Metaphysics
-  - Academics
-  - Investigation
+  - Summoning
+  - Teleport
+  - Elemental
+  - Force
+  - Chaos
+  - Order
+  - Phantasm
+  - Shadow
+  - Enhancement
+  - Transmutation
+  - Projection
+  - Sense
 species_skills_raw: +10 Metaphysical Discipline Skills (10 CP)
 inherent_features: []
 bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - discipline-awakened
   - cat_discipline_features
   - skill-educated
+  - skill-magical-aptitude
+  - skill-perceptive
+  - skill-researcher
   - skill-scholar
+  - general-soar
 disadvantages:
   - disadvantage-species-limbless
 stigma: Severe Xeno (-6 CP)
-size_notes: 'Diminutive (6 to 12 in / 15.2 to 30.5 cm floating gemstone; Limbless [-9 CP]; Non-Living 60 SP).'
+size_notes: >-
+  Diminutive (6 to 12 in / 15.2 to 30.5 cm floating gemstone; Limbless [-9 CP];
+  Non-Living 60 SP).
 movement_notes: 30 ft (10 m) Telekinetic Hover Flightspeed (Good); 0 ft Groundspeed.
 tech_level: '0'
 meta_level: '5'
@@ -56,16 +72,21 @@ modifiers:
     value: 1
     mode: inherent
     description: +1 Intellect
-  - target: Any
+  - target: Metaphysical Discipline
     type: skill
     value: 10
     mode: bonus_pool
-    description: +10 Skill Points
+    description: +10 Metaphysical Discipline Skill Points
   - target: disadvantage-species-limbless
     type: disadvantage
     value: 1
     mode: inherent
     description: 'Species Disadvantage: disadvantage-species-limbless'
+  - target: discipline-awakened
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-awakened'
   - target: cat_discipline_features
     type: feature
     value: 1
@@ -76,11 +97,46 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-educated'
+  - target: skill-magical-aptitude
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-magical-aptitude'
+  - target: skill-perceptive
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-perceptive'
+  - target: skill-researcher
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-researcher'
   - target: skill-scholar
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-scholar'
+  - target: general-soar
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-soar'
+  - target: trait-advanced-sense
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-advanced-sense'
+  - target: trait-ether-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-ether-sight'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
 traits:
   - trait-asi-base-traits
   - trait-awakened-energy
@@ -109,11 +165,23 @@ recommended_occupations:
   - Scholar
   - Adept
   - Specialist
-keywords: 'elemental, photon, telekinesis, high-intellect, non-corporeal, eidetic-memory, radiant'
+keywords: >-
+  elemental, photon, telekinesis, high-intellect, non-corporeal, eidetic-memory,
+  radiant
 negative_keywords: 'melee-combat, physical-strength, heavy-armor, primitive, mud'
 description: >-
-  Non-living crystalline elemental fey resembling floating gemstones, manipulating their
-  surroundings via effortless telekinesis, Force, and Illusion.
+  Non-living crystalline elemental fey resembling floating gemstones,
+  manipulating their surroundings via effortless telekinesis, Force, and
+  Illusion.
+recommended_traits:
+  - trait-advanced-sense
+  - trait-ether-sight
+  - trait-immortal
+recommended_skills:
+  - Attune
+  - Force
+  - Shadow
+  - Sense
 ---
 # **1.03.Asi.Sigal — SIGAL (CRYSTAL FAE / CRYSTALLINE ELEMENTAL ASI)**
 

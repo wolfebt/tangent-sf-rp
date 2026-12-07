@@ -38,10 +38,11 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - skill-educated
-  - general-lightning-calculator
-  - skill-master-craftsman
-  - general-tough
+  - special-augmented
+  - general-eidetic-memory
+  - skill-gearhead
+  - special-heavy-augmentations
+  - skill-skill-focus
 disadvantages: []
 stigma: Typical Synthetic (-2 CP)
 tech_level: '4'
@@ -72,26 +73,56 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
-  - target: skill-educated
+  - target: special-augmented
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-educated'
-  - target: general-lightning-calculator
+    description: 'Recommended Feature: special-augmented'
+  - target: general-eidetic-memory
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-lightning-calculator'
-  - target: skill-master-craftsman
+    description: 'Recommended Feature: general-eidetic-memory'
+  - target: skill-gearhead
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-master-craftsman'
-  - target: general-tough
+    description: 'Recommended Feature: skill-gearhead'
+  - target: special-heavy-augmentations
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-tough'
+    description: 'Recommended Feature: special-heavy-augmentations'
+  - target: skill-skill-focus
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-skill-focus'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-tech-assim
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-tech-assim'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
 traits:
   - trait-synthetic-base-traits
 species_traits:
@@ -119,8 +150,19 @@ recommended_occupations:
 keywords: 'optronic-chassis, myomer-muscle, modular-hardware, tireless, emotion-neutral'
 negative_keywords: 'biological-disease, starvation, nature-magic'
 description: >-
-  Metallic-skinned humanlike synthetics originally built as Syndicate labor who reclaimed
-  post-catastrophe Vulcan as a free synthetic society.
+  Metallic-skinned humanlike synthetics originally built as Syndicate labor who
+  reclaimed post-catastrophe Vulcan as a free synthetic society.
+recommended_traits:
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-tech-assim
+  - trait-synthetic-weapon-opts
+recommended_skills:
+  - Computers
+  - Engineer
+  - Technology
+  - Science
 ---
 # **1.03.Synthetics.Android — ANDROID (STANDARD SYNDICATE & VULCAN SYNTHETIC) (S) (*)**
 

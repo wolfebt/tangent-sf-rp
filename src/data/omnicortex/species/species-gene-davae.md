@@ -25,10 +25,18 @@ bonus_attribute_points: 1
 specific_skill_bonuses: []
 bonus_skills: 5
 bonus_skill_choices:
-  - Attune
-  - Metaphysics
-  - Science
-  - Insight
+  - Summoning
+  - Teleport
+  - Elemental
+  - Force
+  - Chaos
+  - Order
+  - Phantasm
+  - Shadow
+  - Enhancement
+  - Transmutation
+  - Projection
+  - Sense
 species_skills_raw: +5 Metaphysical Discipline Focus Skills (5 CP)
 inherent_features: []
 bonus_features: 2
@@ -60,11 +68,11 @@ modifiers:
     value: 1
     mode: bonus_pool
     description: +1 Attribute Choice(s)
-  - target: Any
+  - target: Metaphysical Discipline Focus
     type: skill
     value: 5
     mode: bonus_pool
-    description: +5 Skill Points
+    description: +5 Metaphysical Discipline Focus Skill Points
   - target: discipline-awakened
     type: feature
     value: 1
@@ -85,6 +93,31 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-regeneration'
+  - target: trait-adaptive-features
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adaptive-features'
+  - target: trait-adaptive-skill-set
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adaptive-skill-set'
+  - target: trait-ageless
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-ageless'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
+  - target: trait-reduced-sustenance
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-reduced-sustenance'
 traits:
   - trait-awakened-psychic
   - trait-telepathy-special
@@ -113,8 +146,19 @@ recommended_occupations:
 keywords: 'hive-psion, neural-mesh, cranial-expansion, bio-computing, telepathic-network'
 negative_keywords: 'physical-labor, brute-force, solitary-isolation, psionic-null'
 description: >-
-  Separatist psychic-biotech humans born of the Silverglass initiative, wielding awakened telepathy,
-  living technology, and Collective harmony.
+  Separatist psychic-biotech humans born of the Silverglass initiative, wielding
+  awakened telepathy, living technology, and Collective harmony.
+recommended_traits:
+  - trait-adaptive-features
+  - trait-adaptive-skill-set
+  - trait-ageless
+  - trait-immortal
+  - trait-reduced-sustenance
+recommended_skills:
+  - Projection
+  - Sense
+  - Enhancement
+  - Transmutation
 ---
 # **1.03.Humans.Davae — DAVAE (SILVERGLASS PSYCHIC-BIOTECH COLLECTIVE) (*)**
 

@@ -1,20 +1,21 @@
 ---
 id: "doc-operator-2-00-equipment"
-name: "2.00 Equipment"
+name: "General Equipment, Biotech, Computers & Medical"
 fileName: "2.00.Equipment.md"
 relPath: "operator/economatrix/2.00.Equipment.md"
 driveDocId: "1r3SmGb_ADZ_c09b58dLp6W1IzCv449scQwUHsBHVVms"
-isMasterDoc: false
-masterDocId: "doc-operator-2-00-economatrix"
-category: "operator_rule"
-parent: "doc-operator-2-00-economatrix"
-order: 231
-perspective: "operator"
-entry_type: "Economatrix Catalog"
+isMasterDoc: true
+masterDocId: "doc-operator-2-00-equipment"
+category: "gear_catalog"
+parent: "GEAR CATALOG (PREMADE ASSETS)"
+subsection: "Equipment"
+order: 6
+perspective: "gear"
+entry_type: "Equipment Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["operator","core-rules","modular-rule","economatrix","2.00.equipment","mechanics"]
+tags: ["gear","core-rules","source-of-truth","equipment","2.00.equipment","mechanics"]
 updatedAt: "2026-12-01T21:51:54.508Z"
 costs:
   bp: 0

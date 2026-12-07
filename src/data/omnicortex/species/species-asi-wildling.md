@@ -32,14 +32,16 @@ recommended_features:
   - discipline-awakened
   - special-danger-sense
   - general-fast-heal
-  - general-regeneration
-  - general-quick
   - skill-perceptive
+  - general-quick
+  - general-regeneration
   - general-runner
   - special-wild-speech
 disadvantages: []
 stigma: 'Animal (-2 CP), Xeno (-2 CP)'
-size_notes: Small true woodland form (2.3 to 3.3 ft) / Small or Medium totemic animal guise (0 CP net).
+size_notes: >-
+  Small true woodland form (2.3 to 3.3 ft) / Small or Medium totemic animal
+  guise (0 CP net).
 tech_level: '0'
 meta_level: '4'
 homeworld: Deep Forests & Moon-Touched Wilds
@@ -73,21 +75,21 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-fast-heal'
-  - target: general-regeneration
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-regeneration'
-  - target: general-quick
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-quick'
   - target: skill-perceptive
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-perceptive'
+  - target: general-quick
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quick'
+  - target: general-regeneration
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-regeneration'
   - target: general-runner
     type: feature
     value: 1
@@ -98,6 +100,16 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-wild-speech'
+  - target: trait-alternate-form
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alternate-form'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
 traits:
   - trait-asi-base-traits
   - trait-animal-affinity
@@ -125,8 +137,12 @@ recommended_occupations:
 keywords: 'totem-shifter, apex-predator, feral, pack-bond, wilderness, primal-instinct'
 negative_keywords: 'urban-court, high-technology, starship-bridge, academic-formal'
 description: >-
-  Koban kin-lineage of mottled woodland shifters that bond with totemic beasts and assume true
-  animal forms rather than humanoid guises.
+  Koban kin-lineage of mottled woodland shifters that bond with totemic beasts
+  and assume true animal forms rather than humanoid guises.
+recommended_traits:
+  - trait-alternate-form
+  - trait-immortal
+recommended_skills: []
 ---
 # **1.03.Asi.Wildling — WILDLING (KOBAN ANIMIST LINEAGE / SHIFTER ASI)**
 

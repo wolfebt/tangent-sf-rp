@@ -4,17 +4,18 @@ name: "Dragons Codex"
 fileName: "04.03.01.DragonsCodex.md"
 relPath: "architect/species/04.03.01.DragonsCodex.md"
 driveDocId: "14PfCv4BTVc-qdduuV6f5mYv2qKTtL2mXlqyqmLuMaBg"
-isMasterDoc: false
-masterDocId: "doc-architect-99-modular-species-matrix"
-category: "architect_matrix"
-parent: "doc-architect-99-modular-species-matrix"
-order: 21
-perspective: "architect"
-entry_type: "Species Design Matrix"
+isMasterDoc: true
+masterDocId: "doc-architect-04-03-01-dragonscodex"
+category: "gazetteer_catalog"
+parent: "GAZETTEER (ATLAS & BESTIARY)"
+subsection: "Bestiary"
+order: 3
+perspective: "gazetteer"
+entry_type: "Apex Xenology"
 tl: 3
 ml: 0
 cost: 0
-tags: ["architect","core-rules","modular-rule","species","04.03.01.dragonscodex","matrix"]
+tags: ["gazetteer","core-rules","source-of-truth","bestiary","04.03.01.dragonscodex","mechanics"]
 updatedAt: "2026-12-01T21:51:54.664Z"
 costs:
   bp: 0

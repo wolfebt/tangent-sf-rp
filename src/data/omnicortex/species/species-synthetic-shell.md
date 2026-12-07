@@ -28,13 +28,21 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - ability-iron-will
-  - general-endurance
+  - special-augmented
+  - discipline-awakened
+  - special-companion
+  - skill-deceitful
+  - special-dwarfism
   - skill-educated
+  - general-eidetic-memory
   - skill-gearhead
+  - special-giant
+  - skill-stealthy
 disadvantages: []
 stigma: Typical Synthetic (-2 CP)
-cp_note: 27 CP Base Vessel (+ Host Frame Modifiers if sleeved into Android/Machine/Skins overlays).
+cp_note: >-
+  27 CP Base Vessel (+ Host Frame Modifiers if sleeved into
+  Android/Machine/Skins overlays).
 tech_level: '5'
 meta_level: '0'
 homeworld: Core Medical & Consciousness-Transfer Facilities
@@ -43,26 +51,86 @@ costs:
   bp: 27
 cp: 27
 modifiers:
-  - target: ability-iron-will
+  - target: special-augmented
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-iron-will'
-  - target: general-endurance
+    description: 'Recommended Feature: special-augmented'
+  - target: discipline-awakened
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-endurance'
+    description: 'Recommended Feature: discipline-awakened'
+  - target: special-companion
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-companion'
+  - target: skill-deceitful
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-deceitful'
+  - target: special-dwarfism
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-dwarfism'
   - target: skill-educated
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-educated'
+  - target: general-eidetic-memory
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-eidetic-memory'
   - target: skill-gearhead
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-gearhead'
+  - target: special-giant
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-giant'
+  - target: skill-stealthy
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-stealthy'
+  - target: trait-flight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-flight'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-tech-assim
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-tech-assim'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
 traits:
   - trait-synthetic-base-traits
 species_traits:
@@ -79,11 +147,21 @@ recommended_occupations:
   - Specialist
   - Agent
   - Citizen
-keywords: 'cortical-stack, resleeve, transhuman-mind, digitized-consciousness, sleeve-swap'
+keywords: >-
+  cortical-stack, resleeve, transhuman-mind, digitized-consciousness,
+  sleeve-swap
 negative_keywords: 'permanent-death-fear, natural-aging, bio-purist'
 description: >-
-  Organic minds projected or transferred into Synthetic vessels, combining the 29 CP Synthetic
-  foundation with flexible host overlays.
+  Organic minds projected or transferred into Synthetic vessels, combining the
+  29 CP Synthetic foundation with flexible host overlays.
+recommended_traits:
+  - trait-flight
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-tech-assim
+  - trait-synthetic-weapon-opts
+recommended_skills: []
 ---
 `[BASTION // ACCESSING ARCHIVE: TANGENT_RP_CONSOLIDATED_COMPENDIUM/operator/species/synthetic/1.03.Synthetics.Shell]`
 

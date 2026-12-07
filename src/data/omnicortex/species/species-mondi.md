@@ -26,10 +26,18 @@ specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
   - Attune
-  - Metaphysics
-  - Academics
-  - Science
-  - Insight
+  - Summoning
+  - Teleport
+  - Elemental
+  - Force
+  - Chaos
+  - Order
+  - Phantasm
+  - Shadow
+  - Enhancement
+  - Transmutation
+  - Projection
+  - Sense
 species_skills_raw: +10 Discipline / Attune Skills (10 CP)
 inherent_features: []
 bonus_features: 0
@@ -40,13 +48,16 @@ recommended_features:
   - skill-educated
   - general-eidetic-memory
   - general-fast-heal
+  - general-jack-of-all-trades
   - general-regeneration
   - skill-skill-focus
+  - general-soar
   - general-well-informed
-  - general-jack-of-all-trades
 disadvantages: []
 stigma: 'Typical Xeno (-2 CP), Minor Bioluminescent (-1 CP)'
-movement_notes: 30 ft (10 m) Groundspeed & 30 ft (10 m) Psionic Gravity-Nullification Flightspeed (Good Hover).
+movement_notes: >-
+  30 ft (10 m) Groundspeed & 30 ft (10 m) Psionic Gravity-Nullification
+  Flightspeed (Good Hover).
 tech_level: '5'
 meta_level: '5'
 homeworld: Ancient Mondi Sanctuary Worlds
@@ -60,11 +71,11 @@ modifiers:
     value: 2
     mode: inherent
     description: +2 Intellect
-  - target: Any
+  - target: Metaphysical Discipline / Attune
     type: skill
     value: 10
     mode: bonus_pool
-    description: +10 Skill Points
+    description: +10 Metaphysical Discipline / Attune Skill Points
   - target: general-assessment
     type: feature
     value: 1
@@ -85,6 +96,11 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-fast-heal'
+  - target: general-jack-of-all-trades
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-jack-of-all-trades'
   - target: general-regeneration
     type: feature
     value: 1
@@ -95,16 +111,41 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-skill-focus'
+  - target: general-soar
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-soar'
   - target: general-well-informed
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-well-informed'
-  - target: general-jack-of-all-trades
-    type: feature
+  - target: trait-adaptive-skill-set
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-jack-of-all-trades'
+    description: 'Recommended Species Trait: trait-adaptive-skill-set'
+  - target: trait-ageless
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-ageless'
+  - target: trait-fast-heal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-fast-heal'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
+  - target: trait-regeneration
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-regeneration'
 traits:
   - trait-awakened-psychic
   - trait-flight
@@ -128,11 +169,24 @@ recommended_occupations:
   - Scholar
   - Adept
   - Representative
-keywords: 'harmonic-telepathy, floating-levitation, luminous, ancient-wisdom, high-psionics'
+keywords: >-
+  harmonic-telepathy, floating-levitation, luminous, ancient-wisdom,
+  high-psionics
 negative_keywords: 'physical-brawling, dirt, manual-labor, heavy-armor'
 description: >-
-  Ancient bioluminescent psionic mentors and creators of Consciousness Archives who engineered both
-  the Impyrium Regi and Mekan archetypes.
+  Ancient bioluminescent psionic mentors and creators of Consciousness Archives
+  who engineered both the Impyrium Regi and Mekan archetypes.
+recommended_traits:
+  - trait-adaptive-skill-set
+  - trait-ageless
+  - trait-fast-heal
+  - trait-immortal
+  - trait-regeneration
+recommended_skills:
+  - Attune
+  - Projection
+  - Sense
+  - Enhancement
 ---
 # **1.03.Mondi — MONDI (LUMINOUS PSIONIC MENTORS & ASPIRING PROGENITORS)**
 

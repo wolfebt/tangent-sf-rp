@@ -32,17 +32,19 @@ bonus_recommended_features: 0
 bonus_feature_choices:
   - 1 Feature of Choice
 recommended_features:
+  - combat-ambidextrous
   - discipline-aptitude
   - discipline-awakened
   - skill-educated
   - general-eidetic-memory
   - general-fast-heal
-  - general-regeneration
   - skill-perceptive
-  - combat-ambidextrous
+  - general-regeneration
 disadvantages: []
 stigma: Minor Xeno (-1 CP)
-tl_note: Narrative Origin TL 4 / ML 4 (Operator default TL 3 / ML 3; Upgrade Suggestions apply).
+tl_note: >-
+  Narrative Origin TL 4 / ML 4 (Operator default TL 3 / ML 3; Upgrade
+  Suggestions apply).
 tech_level: '4'
 meta_level: '4'
 homeworld: Silverglass Border Colonies & Separatist Enclaves
@@ -56,6 +58,11 @@ modifiers:
     value: 1
     mode: inherent
     description: +1 Intellect
+  - target: combat-ambidextrous
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-ambidextrous'
   - target: discipline-aptitude
     type: feature
     value: 1
@@ -81,21 +88,31 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-fast-heal'
-  - target: general-regeneration
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-regeneration'
   - target: skill-perceptive
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-perceptive'
-  - target: combat-ambidextrous
+  - target: general-regeneration
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: combat-ambidextrous'
+    description: 'Recommended Feature: general-regeneration'
+  - target: trait-adaptive-features
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adaptive-features'
+  - target: trait-adaptive-skill-set
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adaptive-skill-set'
+  - target: trait-ageless
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-ageless'
 traits:
   - trait-awakened-mental
   - trait-enhanced-biotechnology
@@ -123,8 +140,13 @@ recommended_occupations:
 keywords: 'empathic-diplomat, bio-resonance, gentle-glow, mediator, hybrid-psion'
 negative_keywords: 'brutality, isolation, violent-outburst'
 description: >-
-  Human-Davae hybrids uniting human social warmth with mental Awakening, biotechnology affinity, and
-  500-ft Davae Collective telepathy.
+  Human-Davae hybrids uniting human social warmth with mental Awakening,
+  biotechnology affinity, and 500-ft Davae Collective telepathy.
+recommended_traits:
+  - trait-adaptive-features
+  - trait-adaptive-skill-set
+  - trait-ageless
+recommended_skills: []
 ---
 # **1.03.Humans.Danai — DANAI (DAVAE HYBRID)**
 

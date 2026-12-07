@@ -33,9 +33,13 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - special-sense
+  - general-camouflage
   - special-energy-resistance
+  - skill-linguist
+  - combat-multidextrous
+  - special-sense
   - general-soar
+  - skill-social
 disadvantages: []
 stigma: Severe Xeno (-4 CP)
 tech_level: '3'
@@ -51,21 +55,66 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
-  - target: special-sense
+  - target: general-camouflage
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-sense'
+    description: 'Recommended Feature: general-camouflage'
   - target: special-energy-resistance
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-energy-resistance'
+  - target: skill-linguist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-linguist'
+  - target: combat-multidextrous
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-multidextrous'
+  - target: special-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-sense'
   - target: general-soar
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-soar'
+  - target: skill-social
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-social'
+  - target: trait-blind-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-blind-sight'
+  - target: trait-chameleon
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-chameleon'
+  - target: trait-energy-resist
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-energy-resist'
+  - target: trait-flight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-flight'
+  - target: trait-multidextrous-many-limbed
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-multidextrous-many-limbed'
 traits:
   - trait-adaptive-aspects
   - trait-alter-form-adv
@@ -98,8 +147,20 @@ recommended_occupations:
 keywords: 'amorphous-ooze, vent-flow, shape-molding, fluid-regeneration, acid-immunity'
 negative_keywords: 'rigid-armor, fixed-clothing, skeletal'
 description: >-
-  Amiable, curious Cosmic-awakened protoplasmic oozes budded from a maternal world-ocean to explore
-  the cosmos.
+  Amiable, curious Cosmic-awakened protoplasmic oozes budded from a maternal
+  world-ocean to explore the cosmos.
+recommended_traits:
+  - trait-blind-sight
+  - trait-chameleon
+  - trait-energy-resist
+  - trait-flight
+  - trait-multidextrous-many-limbed
+recommended_skills:
+  - Attune
+  - Acrobatics
+  - Stealth
+  - Investigation
+  - Culture
 ---
 # **1.03.Plasm — PLASM (MUTABLE AMORPHOUS OOZE & COSMIC PSIONIC EXPLORERS)**
 

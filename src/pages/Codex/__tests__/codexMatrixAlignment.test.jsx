@@ -20,7 +20,11 @@ import { FactionConfigurator } from '../components/FactionConfigurator.jsx';
 import { TraitChoiceModal } from '../../../components/Codex/TraitChoiceModal.jsx';
 import { UnifiedRelationalSelectorModal } from '../../../components/DBM/UnifiedRelationalSelectorModal.jsx';
 import { synthesizeMatrixWithBastion } from '../../../services/bastionService.js';
-import { buildNormalizedSkillsCatalog } from '../../../data/skillsData.js';
+import {
+  buildNormalizedSkillsCatalog,
+  extractSkillAttributeCodes,
+  resolvePrimarySkillAttrBadge
+} from '../../../data/skillsData.js';
 
 const mockDbState = vi.hoisted(() => ({
   dbData: {}
@@ -429,8 +433,13 @@ describe('Skill & Feature Catalog Filter Completeness (Firestore Compound Types 
     expect(wind?.primaryAttrBadge).toBe('CHA');
 
     const heavyWeapons = normalized.find((s) => s.name === 'Heavy Weapons');
-    expect(heavyWeapons?.attrCodes).toEqual(['AGI', 'INT']);
-    expect(heavyWeapons?.primaryAttrBadge).toBe('AGI/INT');
+    expect(heavyWeapons?.attrCodes).toEqual(['AGI']);
+    expect(heavyWeapons?.primaryAttrBadge).toBe('AGI');
+    expect(String(heavyWeapons?.governing_attribute_detail || '')).toContain('Intellect (INT)');
+
+    const dualAttrSkill = { name: 'Custom Artillery', governing_attribute: 'Agility / Intellect' };
+    expect(extractSkillAttributeCodes(dualAttrSkill)).toEqual(['AGI', 'INT']);
+    expect(resolvePrimarySkillAttrBadge(dualAttrSkill)).toBe('AGI/INT');
   });
 
   it('populates Combat, Social, Mental, Physical, Metafocus, Skill Groups, Subcategory, and Ability filters in CodexAiSynthesizerModal & Configurators even with Firestore compound types', () => {

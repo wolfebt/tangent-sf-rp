@@ -79,10 +79,12 @@ test('Omnicortex Compendium: 1-to-1 Parity between Markdown Files and compendium
     assert(entry && entry.description.length > 500, `Doc ${docId} should contain rule text`);
   });
 
-  // Verify zero orphaned parents across all 267 articles
+  // Verify zero orphaned parents across all 310 articles
   const validCategories = new Set([
     '1.00 OPERATOR CORE RULES (SOURCE OF TRUTH)',
-    '5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)'
+    '5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)',
+    'GAZETTEER (ATLAS & BESTIARY)',
+    'GEAR CATALOG (PREMADE ASSETS)'
   ]);
   seed.forEach(entry => {
     assert(
@@ -288,5 +290,95 @@ test('Omnicortex Compendium: Includes 5 Root SSOT Docs, 6 Architect Schema Docs,
 
   const driveIdCount = seed.filter((a) => Boolean(a.driveDocId)).length;
   assert(driveIdCount >= 309, `Expected >= 309 articles with driveDocId, got ${driveIdCount}`);
+});
+
+test('Omnicortex Compendium: Gazetteer (Atlas & Bestiary) and Gear Catalogs Separation', () => {
+  const seed = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
+  const byId = new Map(seed.map((a) => [a.id, a]));
+
+  const gazetteerArticles = seed.filter((a) => a.perspective === 'gazetteer');
+  const atlasArticles = gazetteerArticles.filter((a) => a.subsection === 'Atlas');
+  const bestiaryArticles = gazetteerArticles.filter((a) => a.subsection === 'Bestiary');
+
+  assert.deepEqual(
+    atlasArticles.map((a) => a.id),
+    ['doc-architect-04-00-staratlasandgazetteer'],
+    'Gazetteer Atlas subsection must contain Star Atlas & Gazetteer'
+  );
+  assert.deepEqual(
+    bestiaryArticles.map((a) => a.id),
+    [
+      'doc-architect-04-03-bestiaryandxenofauna',
+      'doc-architect-04-03-01-dragonscodex',
+      'doc-architect-05-00-cosmicentities'
+    ],
+    'Gazetteer Bestiary subsection must contain Bestiary & Xenofauna, Dragons Codex, and Cosmic Entities'
+  );
+  assert.equal(gazetteerArticles.length, 4);
+
+  const gearArticles = seed.filter((a) => a.perspective === 'gear');
+  assert.equal(gearArticles.length, 14, `Expected 14 premade Gear catalog articles, got ${gearArticles.length}`);
+
+  const expectedGearBySubsection = {
+    Augmentations: [
+      'doc-operator-2-00-augmentations',
+      'doc-operator-2-00-augmentations-advancedandfbc',
+      'doc-architect-99-tech-augmentations-cybernetic',
+      'doc-architect-99-tech-augmentations-biological',
+      'doc-architect-99-tech-augmentations-metaphysical'
+    ],
+    Equipment: ['doc-operator-2-00-equipment'],
+    Weapons: [
+      'doc-architect-99-tech-weaponry-catalog',
+      'doc-operator-2-00-weaponmodifications'
+    ],
+    Armor: ['doc-operator-2-00-armor'],
+    'Mecha & Vehicles': [
+      'doc-operator-2-00-mecha',
+      'doc-operator-2-00-mecha-militaryandaerospace',
+      'doc-operator-2-00-mecha-nauticalandwalkers'
+    ],
+    Architecture: [
+      'doc-operator-2-00-architecture',
+      'doc-architect-99-tech-architecture-examplesandskins'
+    ]
+  };
+
+  for (const [subName, expectedIds] of Object.entries(expectedGearBySubsection)) {
+    const actualIds = gearArticles.filter((a) => a.subsection === subName).map((a) => a.id);
+    assert.deepEqual(actualIds, expectedIds, `Gear subsection ${subName} mismatch`);
+  }
+
+  // Operator 2.00 ECONOMATRIX retains ONLY its 3 economic rules sub-articles
+  const economatrixKids = seed
+    .filter((a) => a.parent === 'doc-operator-2-00-economatrix')
+    .map((a) => a.id);
+  assert.deepEqual(
+    economatrixKids,
+    [
+      'doc-operator-2-00-wealthandliquidity',
+      'doc-operator-2-00-craftingandvaluation',
+      'doc-operator-2-00-interstellartrade'
+    ],
+    '2.00 ECONOMATRIX must retain only its 3 rule sub-articles'
+  );
+
+  // Architect retains all design/forge protocol rules & matrices
+  const architectRuleIds = [
+    'doc-architect-99-modular-planetary-matrix',
+    'doc-architect-99-modular-character-matrix',
+    'doc-architect-99-modular-species-matrix',
+    'doc-architect-99-tech-weaponry-forgeprotocol',
+    'doc-architect-99-tech-armor-designandcatalog',
+    'doc-architect-99-tech-equipment-framework',
+    'doc-architect-99-tech-mecha-forgeprotocol',
+    'doc-architect-99-tech-architecture-forgeprotocol',
+    'doc-architect-99-metaphysics-metatechmatrix'
+  ];
+  for (const id of architectRuleIds) {
+    const entry = byId.get(id);
+    assert(entry, `Missing Architect design rule ${id}`);
+    assert.equal(entry.perspective, 'architect', `Design rule ${id} must remain in Architect`);
+  }
 });
 

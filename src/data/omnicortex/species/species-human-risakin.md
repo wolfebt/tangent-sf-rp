@@ -39,14 +39,21 @@ bonus_recommended_features: 2
 bonus_feature_choices:
   - Any 2 Risakin Recommended Features
 recommended_features:
-  - general-tough
-  - ability-potent-might
+  - combat-combat-skill-focus
+  - combat-combat-specialist
   - ability-great-fortitude
+  - ability-incredible-fortitude
   - ability-mighty-surge
-  - combat-dead-aim
+  - ability-potent-might
+  - general-tough
+  - combat-weapon-focus
+  - combat-weapon-improvisation
+  - combat-weapon-specialization
 disadvantages: []
 stigma: 'Xeno (-2 CP), Pronounced Giant (-3 CP)'
-size_notes: 'Large (10–12 ft / 3.05–3.66 m; +2 STR, -2 AGI, 10 ft Reach, x2 dice bundled in Large).'
+size_notes: >-
+  Large (10–12 ft / 3.05–3.66 m; +2 STR, -2 AGI, 10 ft Reach, x2 dice bundled in
+  Large).
 movement_notes: 60 ft (20 m) Groundspeed (30 ft baseline x2 Large scale).
 tech_level: '1'
 meta_level: '2'
@@ -71,31 +78,71 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
-  - target: general-tough
+  - target: combat-combat-skill-focus
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-tough'
-  - target: ability-potent-might
+    description: 'Recommended Feature: combat-combat-skill-focus'
+  - target: combat-combat-specialist
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-potent-might'
+    description: 'Recommended Feature: combat-combat-specialist'
   - target: ability-great-fortitude
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: ability-great-fortitude'
+  - target: ability-incredible-fortitude
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-incredible-fortitude'
   - target: ability-mighty-surge
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: ability-mighty-surge'
-  - target: combat-dead-aim
+  - target: ability-potent-might
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: combat-dead-aim'
+    description: 'Recommended Feature: ability-potent-might'
+  - target: general-tough
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-tough'
+  - target: combat-weapon-focus
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-weapon-focus'
+  - target: combat-weapon-improvisation
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-weapon-improvisation'
+  - target: combat-weapon-specialization
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-weapon-specialization'
+  - target: trait-improved-great-fortitude
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-improved-great-fortitude'
+  - target: trait-mighty-surge
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-mighty-surge'
+  - target: trait-rock-throwing
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-rock-throwing'
 traits: []
 species_traits: []
 recommended_factions:
@@ -112,8 +159,17 @@ recommended_occupations:
 keywords: 'heavy-gravity, giant-human, hydraulic-power, massive-reach, crusher'
 negative_keywords: 'tight-ducts, stealth, tiny, agile-aerial'
 description: >-
-  Towering ten-to-twelve-foot high-gravity giants combining monumental Strength and Stamina with
-  60-ft stride and two granted Recommended Features.
+  Towering ten-to-twelve-foot high-gravity giants combining monumental Strength
+  and Stamina with 60-ft stride and two granted Recommended Features.
+recommended_traits:
+  - trait-improved-great-fortitude
+  - trait-mighty-surge
+  - trait-rock-throwing
+recommended_skills:
+  - Unarmed
+  - Heavy Weapons
+  - Athletics
+  - Intimidate
 ---
 # **1.03.Humans.Risakin — RISAKIN (GIANT FOLK) (*)**
 

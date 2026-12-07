@@ -8,7 +8,7 @@ isMasterDoc: true
 masterDocId: "doc-architect-99-schema-bastionlinterandvalidator"
 category: "architect_matrix"
 parent: "5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)"
-order: 56
+order: 47
 perspective: "architect"
 entry_type: "Schema & Validator"
 tl: 3

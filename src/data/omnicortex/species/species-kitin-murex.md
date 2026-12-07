@@ -45,9 +45,10 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - special-acute-sense
+  - general-coordinated-assist
   - general-fearless
   - general-runner
-  - special-acute-sense
   - special-scent
   - skill-self-sufficient
 disadvantages: []
@@ -86,6 +87,16 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
+  - target: special-acute-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-acute-sense'
+  - target: general-coordinated-assist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-coordinated-assist'
   - target: general-fearless
     type: feature
     value: 1
@@ -96,11 +107,6 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-runner'
-  - target: special-acute-sense
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-acute-sense'
   - target: special-scent
     type: feature
     value: 1
@@ -111,6 +117,41 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-self-sufficient'
+  - target: trait-poison-immunity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-poison-immunity'
+  - target: trait-radiation-advantage
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-radiation-advantage'
+  - target: trait-runner
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-runner'
+  - target: trait-scent
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-scent'
+  - target: trait-toxic-blood
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-toxic-blood'
+  - target: trait-venom-spit
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-venom-spit'
+  - target: trait-venomous-saliva
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-venomous-saliva'
 traits:
   - trait-kitin-base-traits
   - trait-multidextrous-4-arms
@@ -149,12 +190,27 @@ recommended_occupations:
   - Scout
   - Drifter
 keywords: >-
-  murex, foundation-expression, general-purpose, builder, infantry, hive-infrastructure, four-arms,
-  dual-skeletal, fatigue-resistance, pheromonal-synthesis, matte-obsidian
+  murex, foundation-expression, general-purpose, builder, infantry,
+  hive-infrastructure, four-arms, dual-skeletal, fatigue-resistance,
+  pheromonal-synthesis, matte-obsidian
 negative_keywords: 'individualist, diplomatic-ambassador, frail'
 description: >-
-  Four-armed obsidian-armored builders and heavy infantry forming the physical backbone of the Kitin
-  Collective.
+  Four-armed obsidian-armored builders and heavy infantry forming the physical
+  backbone of the Kitin Collective.
+recommended_traits:
+  - trait-poison-immunity
+  - trait-radiation-advantage
+  - trait-runner
+  - trait-scent
+  - trait-toxic-blood
+  - trait-venom-spit
+  - trait-venomous-saliva
+recommended_skills:
+  - Engineer
+  - Defense
+  - Heavy Energy
+  - Melee
+  - Athletics
 ---
 # **1.03.Kitin.Murex — MUREX (FOUNDATION & ENGINEERING EXPRESSION) (*) (**)**
 

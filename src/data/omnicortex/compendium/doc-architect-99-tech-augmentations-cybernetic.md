@@ -1,20 +1,21 @@
 ---
 id: "doc-architect-99-tech-augmentations-cybernetic"
-name: "Tech (Augmentations): Cybernetic"
+name: "Augmentations: Cybernetic Matrix Catalog"
 fileName: "99.Tech.Augmentations.Cybernetic.md"
 relPath: "architect/technology/augmentations/99.Tech.Augmentations.Cybernetic.md"
 driveDocId: "1sRDlk7fjx2mFv1H34Y6VrRAw7IIx2uG_JDP3Kwok0Po"
-isMasterDoc: false
-masterDocId: "doc-architect-99-technology"
-category: "architect_matrix"
-parent: "doc-architect-99-technology"
-order: 42
-perspective: "architect"
-entry_type: "Tech Matrix (augmentations)"
+isMasterDoc: true
+masterDocId: "doc-architect-99-tech-augmentations-cybernetic"
+category: "gear_catalog"
+parent: "GEAR CATALOG (PREMADE ASSETS)"
+subsection: "Augmentations"
+order: 3
+perspective: "gear"
+entry_type: "Cybernetic Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["architect","core-rules","modular-rule","technology","99.tech.augmentations.cybernetic","matrix"]
+tags: ["gear","core-rules","source-of-truth","augmentations","99.tech.augmentations.cybernetic","mechanics"]
 updatedAt: "2026-12-01T21:51:54.697Z"
 costs:
   bp: 0

@@ -8,7 +8,7 @@ isMasterDoc: false
 masterDocId: "doc-architect-99-metaphysics"
 category: "architect_matrix"
 parent: "doc-architect-99-metaphysics"
-order: 54
+order: 45
 perspective: "architect"
 entry_type: "Metaphysics Matrix"
 tl: 3

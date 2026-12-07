@@ -38,14 +38,28 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - general-acrobatic-steps
+  - special-acute-sense
+  - special-analytical-sense
+  - general-climber
+  - special-darksight
+  - general-diehard
+  - general-double-jointed
   - general-endurance
+  - special-natural-weapons
+  - general-nimble-moves
+  - general-perfect-balance
+  - general-quicker
+  - general-quickest
   - general-runner
-  - ability-tolerance
-  - general-tough
-  - skill-self-sufficient
+  - skill-skill-focus
+  - general-tracker
+  - special-uncanny-sense
 disadvantages: []
 stigma: Xeno (-2 CP)
-movement_notes: 40 ft (13 m) Groundspeed (+1 Initiative via Quick) plus Jumper/Leaper horizontal-vertical leaps.
+movement_notes: >-
+  40 ft (13 m) Groundspeed (+1 Initiative via Quick) plus Jumper/Leaper
+  horizontal-vertical leaps.
 tech_level: '3'
 meta_level: '2'
 homeworld: Rautha Frontier Worlds
@@ -69,31 +83,106 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
+  - target: general-acrobatic-steps
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-acrobatic-steps'
+  - target: special-acute-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-acute-sense'
+  - target: special-analytical-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-analytical-sense'
+  - target: general-climber
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-climber'
+  - target: special-darksight
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-darksight'
+  - target: general-diehard
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-diehard'
+  - target: general-double-jointed
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-double-jointed'
   - target: general-endurance
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-endurance'
+  - target: special-natural-weapons
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-natural-weapons'
+  - target: general-nimble-moves
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-nimble-moves'
+  - target: general-perfect-balance
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-perfect-balance'
+  - target: general-quicker
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quicker'
+  - target: general-quickest
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quickest'
   - target: general-runner
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-runner'
-  - target: ability-tolerance
+  - target: skill-skill-focus
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-tolerance'
-  - target: general-tough
+    description: 'Recommended Feature: skill-skill-focus'
+  - target: general-tracker
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-tough'
-  - target: skill-self-sufficient
+    description: 'Recommended Feature: general-tracker'
+  - target: special-uncanny-sense
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-self-sufficient'
+    description: 'Recommended Feature: special-uncanny-sense'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-natural-weapons
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-natural-weapons'
+  - target: trait-thermal-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-thermal-sight'
 traits:
   - trait-quick
   - trait-low-light-vision
@@ -123,8 +212,17 @@ recommended_occupations:
 keywords: 'feline-reflexes, parkour, urban-predator, stealth-recon, desert-hunter'
 negative_keywords: 'slow, clumsy, heavy-armor, aquatic'
 description: >-
-  Seven-foot lean frontier athletes sharing ancient caudal stock with the Lin, boasting 40-ft speed,
-  leaping mastery, and a scaled prehensile tail.
+  Seven-foot lean frontier athletes sharing ancient caudal stock with the Lin,
+  boasting 40-ft speed, leaping mastery, and a scaled prehensile tail.
+recommended_traits:
+  - trait-dark-sight
+  - trait-natural-weapons
+  - trait-thermal-sight
+recommended_skills:
+  - Acrobatics
+  - Stealth
+  - Survival
+  - Athletics
 ---
 # **1.03.Humans.Rautha — RAUTHA (CAUDAL RODENTIA-DIVERGENT HUMANS) (*)**
 

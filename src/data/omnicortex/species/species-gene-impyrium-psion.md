@@ -37,13 +37,13 @@ recommended_features:
   - discipline-aptitude
   - skill-attractive
   - discipline-awakened
+  - general-born-leader
   - special-companion
   - skill-educated
   - skill-influence
   - special-low-light-vision
-  - skill-silver-tongue
-  - general-born-leader
   - general-natural-leader
+  - skill-silver-tongue
 disadvantages: []
 stigma: None
 tech_level: '4'
@@ -79,6 +79,11 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: discipline-awakened'
+  - target: general-born-leader
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-born-leader'
   - target: special-companion
     type: feature
     value: 1
@@ -99,21 +104,26 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-low-light-vision'
-  - target: skill-silver-tongue
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: skill-silver-tongue'
-  - target: general-born-leader
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-born-leader'
   - target: general-natural-leader
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-natural-leader'
+  - target: skill-silver-tongue
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-silver-tongue'
+  - target: trait-longevity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-longevity'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
 traits:
   - trait-awakened-psychic
 species_traits:
@@ -131,11 +141,22 @@ recommended_occupations:
   - Adept
   - Agent
   - Representative
-keywords: 'inquisitor, telepathy, precognition, imperial-authority, mental-domination, battle-psion'
+keywords: >-
+  inquisitor, telepathy, precognition, imperial-authority, mental-domination,
+  battle-psion
 negative_keywords: 'physical-labor, anti-authoritarian, tech-hack, primitive'
 description: >-
-  Eugenic Psitech navigators engineered beneath the Impyrium Regi to steer star armadas, advise
-  fleets, and monitor imperial domains.
+  Eugenic Psitech navigators engineered beneath the Impyrium Regi to steer star
+  armadas, advise fleets, and monitor imperial domains.
+recommended_traits:
+  - trait-longevity
+  - trait-low-light-vision
+recommended_skills:
+  - Attune
+  - Navigation
+  - Piloting
+  - Diplomacy
+  - Insight
 ---
 # **1.03.Humans.ImpyriumPsion — Impyrium Psion (Eugenic Psitech Navigators)**
 

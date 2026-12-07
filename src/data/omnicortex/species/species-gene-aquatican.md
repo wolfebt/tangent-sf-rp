@@ -32,12 +32,15 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - general-camouflage
   - special-darksight
   - general-echolocation
-  - special-low-light-vision
-  - general-quick
   - ability-environmental-adaptation
   - ability-great-fortitude
+  - special-low-light-vision
+  - general-quick
+  - general-quicker
+  - general-quickest
 disadvantages: []
 stigma: 'Minor Appearance (-1 CP), Aquatic Xeno (-2 CP)'
 tech_level: '4'
@@ -58,6 +61,11 @@ modifiers:
     value: 5
     mode: bonus_pool
     description: +5 Skill Points
+  - target: general-camouflage
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-camouflage'
   - target: special-darksight
     type: feature
     value: 1
@@ -68,16 +76,6 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-echolocation'
-  - target: special-low-light-vision
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-low-light-vision'
-  - target: general-quick
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-quick'
   - target: ability-environmental-adaptation
     type: feature
     value: 1
@@ -88,6 +86,61 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: ability-great-fortitude'
+  - target: special-low-light-vision
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-low-light-vision'
+  - target: general-quick
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quick'
+  - target: general-quicker
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quicker'
+  - target: general-quickest
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quickest'
+  - target: trait-aquatic-strength
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-aquatic-strength'
+  - target: trait-bonded-terrain
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bonded-terrain'
+  - target: trait-chameleon
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-chameleon'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-exoskeleton-partial
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-partial'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-quick
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-quick'
 traits:
   - trait-adapted
   - trait-amphibious
@@ -109,11 +162,26 @@ recommended_occupations:
   - Specialist
   - Agent
   - Scout
-keywords: 'pelagic, gilled, deep-trench, aquatic-combat, pressure-hardened, underwater-sabotage'
+keywords: >-
+  pelagic, gilled, deep-trench, aquatic-combat, pressure-hardened,
+  underwater-sabotage
 negative_keywords: 'dehydration, desert-wasteland, fire, clumsy-on-land'
 description: >-
-  Syndicate-engineered pelagic strain combining Tiburon-free biological stability with 30-ft swim
-  speed and innate Swimmer velocity.
+  Syndicate-engineered pelagic strain combining Tiburon-free biological
+  stability with 30-ft swim speed and innate Swimmer velocity.
+recommended_traits:
+  - trait-aquatic-strength
+  - trait-bonded-terrain
+  - trait-chameleon
+  - trait-dark-sight
+  - trait-exoskeleton-partial
+  - trait-low-light-vision
+  - trait-quick
+recommended_skills:
+  - Acrobatics
+  - Alertness
+  - Athletics
+  - Stealth
 ---
 # **1.03.Humans.Aquatican — Aquatican (Syndicate Engineered Pelagic Humans)**
 

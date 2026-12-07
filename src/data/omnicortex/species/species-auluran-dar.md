@@ -35,15 +35,25 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - discipline-awakened
-  - general-fast-heal
-  - special-natural-weapons
-  - general-runner
-  - ability-tolerance
-  - general-tough
+  - special-acute-sense
+  - discipline-aptitude
+  - special-augmented
+  - discipline-centering
+  - cat_combat_features
+  - special-darksight
+  - cat_discipline_features
+  - skill-graceful
+  - skill-perceptive
+  - general-quicker
+  - cat_skill_features
+  - skill-steady
+  - combat-tech-interface
+  - special-telepathy
 disadvantages: []
 stigma: Xeno (-2 CP)
-movement_notes: 40 ft (13 m) Groundspeed (+1 Initiative via Quick) & 30 ft (10 m) Climbspeed (Climber).
+movement_notes: >-
+  40 ft (13 m) Groundspeed (+1 Initiative via Quick) & 30 ft (10 m) Climbspeed
+  (Climber).
 tech_level: '4'
 meta_level: '4'
 homeworld: Great Garden Worlds & New Home (World-Tree)
@@ -67,36 +77,91 @@ modifiers:
     value: 5
     mode: bonus_pool
     description: +5 Skill Points
-  - target: discipline-awakened
+  - target: special-acute-sense
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: discipline-awakened'
-  - target: general-fast-heal
+    description: 'Recommended Feature: special-acute-sense'
+  - target: discipline-aptitude
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-fast-heal'
-  - target: special-natural-weapons
+    description: 'Recommended Feature: discipline-aptitude'
+  - target: special-augmented
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-natural-weapons'
-  - target: general-runner
+    description: 'Recommended Feature: special-augmented'
+  - target: discipline-centering
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-runner'
-  - target: ability-tolerance
+    description: 'Recommended Feature: discipline-centering'
+  - target: cat_combat_features
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-tolerance'
-  - target: general-tough
+    description: 'Recommended Feature: cat_combat_features'
+  - target: special-darksight
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-tough'
+    description: 'Recommended Feature: special-darksight'
+  - target: cat_discipline_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_discipline_features'
+  - target: skill-graceful
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-graceful'
+  - target: skill-perceptive
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-perceptive'
+  - target: general-quicker
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quicker'
+  - target: cat_skill_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_skill_features'
+  - target: skill-steady
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-steady'
+  - target: combat-tech-interface
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-tech-interface'
+  - target: special-telepathy
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-telepathy'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-telepathic
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-telepathic'
+  - target: trait-thermal-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-thermal-sight'
 traits:
   - trait-auluran-base-traits
   - trait-awakened-psychic
@@ -124,11 +189,22 @@ recommended_occupations:
   - Soldier
   - Adept
   - Specialist
-keywords: 'feline, hunter, arboreal, living-symbiotes, biotechnology, prehensile, agile, psychic'
+keywords: >-
+  feline, hunter, arboreal, living-symbiotes, biotechnology, prehensile, agile,
+  psychic
 negative_keywords: 'clumsy, heavy-armor, aquatic, cybernetic-dependent, pacifist'
 description: >-
-  Slender, psychic feline humanoids forming the spiritual apex of the Auluran Chorus, combining
-  agility, climbing mastery, and martial arts.
+  Slender, psychic feline humanoids forming the spiritual apex of the Auluran
+  Chorus, combining agility, climbing mastery, and martial arts.
+recommended_traits:
+  - trait-dark-sight
+  - trait-telepathic
+  - trait-thermal-sight
+recommended_skills:
+  - Attune
+  - Unarmed
+  - Stealth
+  - Acrobatics
 ---
 # **1.03.Aulurans.Dar — DAR (AULURAN SPIRITUAL APEX / MYSTIC SUBSPECIES)**
 

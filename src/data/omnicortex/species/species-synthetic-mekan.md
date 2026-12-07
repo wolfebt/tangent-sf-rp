@@ -37,14 +37,21 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - general-assessment
+  - discipline-awakened
+  - skill-coding-master
+  - skill-computer-specialist
+  - skill-digital-expert
+  - special-dwarfism
   - skill-educated
   - general-eidetic-memory
+  - general-fearless
   - skill-gearhead
+  - special-giant
   - skill-gifted-pilot
-  - skill-skill-focus
-  - general-well-informed
-  - ability-environmental-adaptation
   - general-jack-of-all-trades
+  - skill-skill-focus
+  - combat-tech-interface
+  - general-well-informed
 disadvantages: []
 stigma: Severe Synthetic (-4 CP)
 tech_level: '5'
@@ -70,6 +77,31 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-assessment'
+  - target: discipline-awakened
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-awakened'
+  - target: skill-coding-master
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-coding-master'
+  - target: skill-computer-specialist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-computer-specialist'
+  - target: skill-digital-expert
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-digital-expert'
+  - target: special-dwarfism
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-dwarfism'
   - target: skill-educated
     type: feature
     value: 1
@@ -80,36 +112,111 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-eidetic-memory'
+  - target: general-fearless
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-fearless'
   - target: skill-gearhead
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-gearhead'
+  - target: special-giant
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-giant'
   - target: skill-gifted-pilot
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-gifted-pilot'
-  - target: skill-skill-focus
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: skill-skill-focus'
-  - target: general-well-informed
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-well-informed'
-  - target: ability-environmental-adaptation
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: ability-environmental-adaptation'
   - target: general-jack-of-all-trades
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-jack-of-all-trades'
+  - target: skill-skill-focus
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-skill-focus'
+  - target: combat-tech-interface
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-tech-interface'
+  - target: general-well-informed
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-well-informed'
+  - target: trait-adapted
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adapted'
+  - target: trait-alter-form-adv
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alter-form-adv'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-digitigrade-ungulated
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-digitigrade-ungulated'
+  - target: trait-exoskeleton-heavy
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-heavy'
+  - target: trait-flight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-flight'
+  - target: trait-multidextrous-many-limbed
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-multidextrous-many-limbed'
+  - target: trait-prehensile-tail
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-prehensile-tail'
+  - target: trait-quadruped
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-quadruped'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
 traits:
   - trait-synthetic-base-traits
   - trait-double-adaptive-aspects
@@ -134,11 +241,33 @@ recommended_occupations:
   - Specialist
   - Adept
   - Merchant
-keywords: 'nanite-assimilation, technopathy, modular-adaptation, machine-will, hyper-structure'
+keywords: >-
+  nanite-assimilation, technopathy, modular-adaptation, machine-will,
+  hyper-structure
 negative_keywords: 'organic-healing, nature-communion, biological-purism'
 description: >-
-  Psychic-elemental machine entities animating Polymatter frames with Double Adaptive Aspects,
-  Telepathy, Tech Assimilation, and Mech Link.
+  Psychic-elemental machine entities animating Polymatter frames with Double
+  Adaptive Aspects, Telepathy, Tech Assimilation, and Mech Link.
+recommended_traits:
+  - trait-adapted
+  - trait-alter-form-adv
+  - trait-bodyform-adaptation
+  - trait-digitigrade-ungulated
+  - trait-exoskeleton-heavy
+  - trait-flight
+  - trait-multidextrous-many-limbed
+  - trait-prehensile-tail
+  - trait-quadruped
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-weapon-opts
+recommended_skills:
+  - Engineer
+  - Technology
+  - Computers
+  - Attune
+  - Energy
 ---
 # **1.03.Synthetics.Mekan — MEKAN (PSYCHIC-ELEMENTAL MACHINE CONSENSUS) (*)**
 

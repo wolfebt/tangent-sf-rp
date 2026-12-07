@@ -25,7 +25,23 @@ inherent_features: []
 bonus_features: 1
 bonus_recommended_features: 0
 bonus_feature_choices: []
-recommended_features: []
+recommended_features:
+  - cat_ability_features
+  - combat-ambidextrous
+  - skill-attractive
+  - general-fast-heal
+  - special-low-light-vision
+  - special-scent
+  - special-resistance
+  - ability-toxic-resistance
+recommended_traits:
+  - trait-adapted
+  - trait-fast-heal
+  - trait-low-light-vision
+  - trait-longevity
+  - trait-scent
+  - trait-healthy
+  - trait-hardy
 disadvantages: []
 stigma: Typical Engineered (-2 CP)
 tech_level: '4'

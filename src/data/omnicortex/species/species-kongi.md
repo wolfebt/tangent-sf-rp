@@ -34,18 +34,19 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - general-acrobatic-steps
   - special-darksight
   - general-fearless
   - skill-graceful
   - general-nimble-moves
-  - skill-steady
-  - skill-skill-focus
-  - general-acrobatic-steps
   - skill-perceptive
-  - skill-stout
+  - skill-skill-focus
+  - skill-steady
 disadvantages: []
 stigma: Minor Xeno (-1 CP)
-movement_notes: 30 ft (10 m) Groundspeed & 30 ft (10 m) Natural Climbspeed (Climber + Natural Climb Speed).
+movement_notes: >-
+  30 ft (10 m) Groundspeed & 30 ft (10 m) Natural Climbspeed (Climber + Natural
+  Climb Speed).
 tech_level: '1'
 meta_level: '2'
 homeworld: High-Gravity Subterranean Cavern World
@@ -64,6 +65,11 @@ modifiers:
     value: 1
     mode: inherent
     description: +1 Agility
+  - target: general-acrobatic-steps
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-acrobatic-steps'
   - target: special-darksight
     type: feature
     value: 1
@@ -84,31 +90,36 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-nimble-moves'
-  - target: skill-steady
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: skill-steady'
-  - target: skill-skill-focus
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: skill-skill-focus'
-  - target: general-acrobatic-steps
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-acrobatic-steps'
   - target: skill-perceptive
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-perceptive'
-  - target: skill-stout
+  - target: skill-skill-focus
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-stout'
+    description: 'Recommended Feature: skill-skill-focus'
+  - target: skill-steady
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-steady'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-exoskeleton-partial
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-partial'
+  - target: trait-patagia
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-patagia'
 traits:
   - trait-climber
   - trait-prehensile-feet-and-tail
@@ -134,11 +145,18 @@ recommended_occupations:
   - Soldier
   - Scout
   - Entertainer
-keywords: 'simian-colossus, canopy-climber, prehensile-limbs, crushing-biceps, mega-jungle'
+keywords: >-
+  simian-colossus, canopy-climber, prehensile-limbs, crushing-biceps,
+  mega-jungle
 negative_keywords: 'tiny-spaces, aerial-glide, frail'
 description: >-
-  Compact high-gravity simian humanoids possessing Mighty Surge, prehensile feet and tail, and
-  mastery of vertical cavern climbing.
+  Compact high-gravity simian humanoids possessing Mighty Surge, prehensile feet
+  and tail, and mastery of vertical cavern climbing.
+recommended_traits:
+  - trait-dark-sight
+  - trait-exoskeleton-partial
+  - trait-patagia
+recommended_skills: []
 ---
 # **1.03.Kongi — KONGI (HIGH-GRAVITY SIMIAN HUMANOIDS)**
 

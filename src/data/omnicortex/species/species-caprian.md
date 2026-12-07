@@ -36,15 +36,15 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - special-darksight
-  - special-natural-weapons
-  - special-low-light-vision
   - general-climber
+  - special-darksight
   - general-endurance
-  - general-runner
-  - general-tough
+  - special-low-light-vision
+  - special-natural-weapons
   - general-quicker
   - general-quickest
+  - general-runner
+  - general-tough
 disadvantages: []
 stigma: Xeno (-2 CP)
 movement_notes: 50 ft (17 m) Groundspeed (+10 ft Ungulate Legs + +10 ft Quick; +1 Initiative).
@@ -66,41 +66,31 @@ modifiers:
     value: 5
     mode: bonus_pool
     description: +5 Skill Points
-  - target: special-darksight
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-darksight'
-  - target: special-natural-weapons
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-natural-weapons'
-  - target: special-low-light-vision
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-low-light-vision'
   - target: general-climber
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-climber'
+  - target: special-darksight
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-darksight'
   - target: general-endurance
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-endurance'
-  - target: general-runner
+  - target: special-low-light-vision
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-runner'
-  - target: general-tough
+    description: 'Recommended Feature: special-low-light-vision'
+  - target: special-natural-weapons
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-tough'
+    description: 'Recommended Feature: special-natural-weapons'
   - target: general-quicker
     type: feature
     value: 1
@@ -111,6 +101,46 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-quickest'
+  - target: general-runner
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-runner'
+  - target: general-tough
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-tough'
+  - target: trait-climber
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-climber'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-leaper
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-leaper'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-martial-arts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-martial-arts'
+  - target: trait-natural-weapons
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-natural-weapons'
 traits:
   - trait-digitigrade-ungulated
   - trait-uncanny-senses-hearing-sight
@@ -135,8 +165,21 @@ recommended_occupations:
 keywords: 'caprine, mountaineer, ungulate-legs, high-gravity, perimeter-warden, horns'
 negative_keywords: 'flat-plains, oceanic, slow, uncoordinated'
 description: >-
-  Horned predatory bovidae humanoids with cloven ungulate legs, 50-ft Groundspeed, and Uncanny
-  Hearing and Sight.
+  Horned predatory bovidae humanoids with cloven ungulate legs, 50-ft
+  Groundspeed, and Uncanny Hearing and Sight.
+recommended_traits:
+  - trait-climber
+  - trait-dark-sight
+  - trait-leaper
+  - trait-low-light-vision
+  - trait-martial-arts
+  - trait-natural-weapons
+recommended_skills:
+  - Athletics
+  - Alertness
+  - Ranged
+  - Unarmed
+  - Survival
 ---
 # **1.03.Caprian — Caprian (Predatory Bovidae Horned Humanoids) (**)**
 

@@ -29,16 +29,32 @@ bonus_skill_choices:
   - Technology
   - Engineer
   - Science
-  - Stealth
+  - Mechanic
+  - Electrician
+  - Researcher
+  - Attune
+  - Summoning
+  - Teleport
+  - Elemental
+  - Force
+  - Chaos
+  - Order
+  - Phantasm
+  - Shadow
+  - Enhancement
+  - Transmutation
+  - Projection
+  - Sense
 species_skills_raw: +10 Discipline / Technical Skills (10 CP)
 inherent_features: []
 bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - general-coordinated-assist
-  - special-darksight
-  - general-lightning-calculator
+  - special-augmented
+  - special-companion
+  - general-soar
+  - combat-tech-interface
   - physical-wall-crawler
 disadvantages: []
 stigma: 'Severe Synthetic (-4 CP), Typical Xeno (-2 CP)'
@@ -56,31 +72,86 @@ modifiers:
     value: 1
     mode: inherent
     description: +1 Intellect
-  - target: Any
+  - target: Discipline / Technical
     type: skill
     value: 10
     mode: bonus_pool
-    description: +10 Skill Points
-  - target: general-coordinated-assist
+    description: +10 Discipline / Technical Skill Points
+  - target: special-augmented
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-coordinated-assist'
-  - target: special-darksight
+    description: 'Recommended Feature: special-augmented'
+  - target: special-companion
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-darksight'
-  - target: general-lightning-calculator
+    description: 'Recommended Feature: special-companion'
+  - target: general-soar
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-lightning-calculator'
+    description: 'Recommended Feature: general-soar'
+  - target: combat-tech-interface
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-tech-interface'
   - target: physical-wall-crawler
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: physical-wall-crawler'
+  - target: trait-adaptive-features
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adaptive-features'
+  - target: trait-adaptive-skill-set
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adaptive-skill-set'
+  - target: trait-alter-form-adv
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alter-form-adv'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-non-typical-anatomy
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-non-typical-anatomy'
+  - target: trait-synthetic-armor-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-armor-opts'
+  - target: trait-synthetic-aux-core
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-aux-core'
+  - target: trait-synthetic-exotic-opt
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-exotic-opt'
+  - target: trait-synthetic-tech-assim
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-tech-assim'
+  - target: trait-synthetic-weapon-opts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-synthetic-weapon-opts'
 traits:
   - trait-synthetic-base-traits
   - trait-hive-mind-swarm
@@ -100,11 +171,29 @@ recommended_occupations:
   - Specialist
   - Agent
   - Builder
-keywords: 'micro-drone-cloud, distributed-intelligence, vent-seepage, nanite-fabrication, dispersed'
+keywords: >-
+  micro-drone-cloud, distributed-intelligence, vent-seepage, nanite-fabrication,
+  dispersed
 negative_keywords: 'single-bullet-target, solid-frame, skeletal'
 description: >-
-  Emergent consciousness distributed across trillions of Fine robotic nanites on a 4 CP Synthetic
-  Ooze chassis.
+  Emergent consciousness distributed across trillions of Fine robotic nanites on
+  a 4 CP Synthetic Ooze chassis.
+recommended_traits:
+  - trait-adaptive-features
+  - trait-adaptive-skill-set
+  - trait-alter-form-adv
+  - trait-bodyform-adaptation
+  - trait-non-typical-anatomy
+  - trait-synthetic-armor-opts
+  - trait-synthetic-aux-core
+  - trait-synthetic-exotic-opt
+  - trait-synthetic-tech-assim
+  - trait-synthetic-weapon-opts
+recommended_skills:
+  - Computers
+  - Technology
+  - Engineer
+  - Science
 ---
 # **1.03.Synthetics.Swarm — Swarm (Nanomachine Hyper-Colony Ooze)**
 

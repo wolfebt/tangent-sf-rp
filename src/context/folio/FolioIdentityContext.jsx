@@ -821,8 +821,29 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     if (isReadOnlyRef.current) return;
     if (!updates || typeof updates !== 'object') return;
     setCharacterData(prev => {
-      const next = { ...prev };
+      const PILLAR_ORDER = [
+        'char-species',
+        'char-archetype',
+        'char-faction',
+        'char-origin',
+        'char-secondary-origin',
+        'char-occu',
+        'char-secondary-occu'
+      ];
+      let next = { ...prev };
+
+      // 1. Apply any identity pillar transitions in deterministic primary-before-secondary order
+      PILLAR_ORDER.forEach(pKey => {
+        if (Object.prototype.hasOwnProperty.call(updates, pKey)) {
+          const val = updates[pKey];
+          const opts = pKey === 'char-archetype' && val ? { applyPreBuild: true } : {};
+          next = applyIdentityFieldTransition(next, pKey, val, dbData, opts);
+        }
+      });
+
+      // 2. Apply all remaining non-pillar fields
       Object.entries(updates).forEach(([k, v]) => {
+        if (PILLAR_ORDER.includes(k)) return;
         if (k === 'attr-wisdom') {
           next['attr-wisdom'] = v;
         } else if (k === 'magic-level' || k === 'meta-level') {
@@ -846,7 +867,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       triggerSave(sanitized);
       return sanitized;
     });
-  }, [triggerSave]);
+  }, [dbData, triggerSave]);
 
   const activeCharacter = useMemo(() => ({
     name: characterData['char-name'] || 'Operator',

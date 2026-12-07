@@ -34,11 +34,18 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - general-camouflage
+  - special-darksight
+  - general-quick
   - physical-wall-crawler
 disadvantages: []
 stigma: Severe Xeno (-4 CP)
-size_notes: 'Small (2.7 to 3.7 ft; +2 AGI, -2 STR bundled in Small; -1 CR x0.75 Small gear cost).'
-movement_notes: 30 ft (10 m) Ground & Natural Climb Speed plus 60 ft (20 m) Patagia Canopy Glide.
+size_notes: >-
+  Small (2.7 to 3.7 ft; +2 AGI, -2 STR bundled in Small; -1 CR x0.75 Small gear
+  cost).
+movement_notes: >-
+  30 ft (10 m) Ground & Natural Climb Speed plus 60 ft (20 m) Patagia Canopy
+  Glide.
 tech_level: '1'
 meta_level: '2'
 homeworld: High-Canopy Giant-Tree Forest Worlds
@@ -57,11 +64,86 @@ modifiers:
     value: 1
     mode: inherent
     description: +1 Charisma
+  - target: general-camouflage
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-camouflage'
+  - target: special-darksight
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-darksight'
+  - target: general-quick
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quick'
   - target: physical-wall-crawler
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: physical-wall-crawler'
+  - target: trait-adapted
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adapted'
+  - target: trait-bonded-terrain
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bonded-terrain'
+  - target: trait-camouflage
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-camouflage'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-greedy-eye
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-greedy-eye'
+  - target: trait-leaper
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-leaper'
+  - target: trait-nimble-appendages
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-nimble-appendages'
+  - target: trait-prehensile-tail
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-prehensile-tail'
+  - target: trait-quick
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-quick'
+  - target: trait-silent-hunter
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-silent-hunter'
+  - target: trait-sneaky
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-sneaky'
+  - target: trait-swarming
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-swarming'
 traits:
   - trait-climber
   - trait-patagia
@@ -85,11 +167,27 @@ recommended_occupations:
   - Merchant
   - Scout
   - Soldier
-keywords: 'patagial-glider, tiny-charmer, canopy-scamper, charismatic, acrobatic, friendly'
+keywords: >-
+  patagial-glider, tiny-charmer, canopy-scamper, charismatic, acrobatic,
+  friendly
 negative_keywords: 'heavy-infantry, slugthrower, terrifying'
 description: >-
-  Friendly Small six-limbed arboreal gliders combining multi-limb climbing agility, patagia
-  membranes, and communal curiosity.
+  Friendly Small six-limbed arboreal gliders combining multi-limb climbing
+  agility, patagia membranes, and communal curiosity.
+recommended_traits:
+  - trait-adapted
+  - trait-bonded-terrain
+  - trait-camouflage
+  - trait-dark-sight
+  - trait-greedy-eye
+  - trait-leaper
+  - trait-nimble-appendages
+  - trait-prehensile-tail
+  - trait-quick
+  - trait-silent-hunter
+  - trait-sneaky
+  - trait-swarming
+recommended_skills: []
 ---
 # **1.03.Qeric — QERIC (SIX-LIMBED ARBOREAL CANOPY GLIDERS & COMMUNAL SCAVENGERS)**
 

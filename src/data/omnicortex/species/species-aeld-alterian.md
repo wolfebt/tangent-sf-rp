@@ -43,16 +43,22 @@ recommended_features:
   - combat-agile-wrestling
   - discipline-awakened
   - combat-combat-expertise
+  - combat-combat-specialist
   - special-darksight
-  - general-lightning-calculator
+  - general-eidetic-memory
+  - ability-indomitable-will
   - special-low-light-vision
   - skill-magical-aptitude
+  - discipline-special-ability
+  - special-sense
+  - skill-skill-focus
   - skill-skill-specialization
   - combat-weapon-specialization
-  - combat-combat-specialist
 disadvantages: []
 stigma: Minor Xeno (-1 CP)
-ml_note: Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade Suggestion).
+ml_note: >-
+  Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade
+  Suggestion).
 tech_level: '3'
 meta_level: '4'
 homeworld: Altheria (The Gilded World)
@@ -96,16 +102,26 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: combat-combat-expertise'
+  - target: combat-combat-specialist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-combat-specialist'
   - target: special-darksight
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-darksight'
-  - target: general-lightning-calculator
+  - target: general-eidetic-memory
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-lightning-calculator'
+    description: 'Recommended Feature: general-eidetic-memory'
+  - target: ability-indomitable-will
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-indomitable-will'
   - target: special-low-light-vision
     type: feature
     value: 1
@@ -116,6 +132,21 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-magical-aptitude'
+  - target: discipline-special-ability
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-special-ability'
+  - target: special-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-sense'
+  - target: skill-skill-focus
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-skill-focus'
   - target: skill-skill-specialization
     type: feature
     value: 1
@@ -126,11 +157,41 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: combat-weapon-specialization'
-  - target: combat-combat-specialist
-    type: feature
+  - target: trait-adapted
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: combat-combat-specialist'
+    description: 'Recommended Species Trait: trait-adapted'
+  - target: trait-ageless
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-ageless'
+  - target: trait-amphibious
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-amphibious'
+  - target: trait-flight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-flight'
+  - target: trait-longevity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-longevity'
+  - target: trait-martial-arts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-martial-arts'
+  - target: trait-reduced-sustenance
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-reduced-sustenance'
 traits:
   - trait-aeld-lineage-traits
 species_traits:
@@ -157,11 +218,27 @@ recommended_occupations:
   - Adept
   - Specialist
   - Entertainer
-keywords: 'arcane-affinity, magi-tech, diplomacy, long-view, high-refinement, scholarly, mediation, graceful'
+keywords: >-
+  arcane-affinity, magi-tech, diplomacy, long-view, high-refinement, scholarly,
+  mediation, graceful
 negative_keywords: 'brute-force, heavy-armor, reckless, technophile-cybernetics, short-sighted'
 description: >-
-  Alterian Celestine Aeld value historical, philosophical, and arcane mastery while serving as
-  interstellar mediators and alliance-builders.
+  Alterian Celestine Aeld value historical, philosophical, and arcane mastery
+  while serving as interstellar mediators and alliance-builders.
+recommended_traits:
+  - trait-adapted
+  - trait-ageless
+  - trait-amphibious
+  - trait-flight
+  - trait-longevity
+  - trait-martial-arts
+  - trait-reduced-sustenance
+recommended_skills:
+  - Attune
+  - Diplomacy
+  - Insight
+  - History
+  - Academics
 ---
 # **1.03.Aeld.Alterian — CELESTINE (ALTERIAN AELD)**
 

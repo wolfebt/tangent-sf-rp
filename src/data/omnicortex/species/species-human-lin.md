@@ -37,11 +37,15 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - discipline-awakened
+  - skill-biotechnologist
   - special-companion
   - general-fast-heal
-  - general-regeneration
   - special-low-light-vision
+  - skill-naturalist
+  - general-regeneration
+  - skill-scholar
   - cat_skill_features
+  - skill-steady
 disadvantages: []
 stigma: Xeno (-2 CP)
 movement_notes: 30 ft (10 m) Groundspeed & 30 ft (10 m) Climbspeed (Climber).
@@ -68,6 +72,11 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: discipline-awakened'
+  - target: skill-biotechnologist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-biotechnologist'
   - target: special-companion
     type: feature
     value: 1
@@ -78,21 +87,51 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-fast-heal'
-  - target: general-regeneration
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-regeneration'
   - target: special-low-light-vision
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-low-light-vision'
+  - target: skill-naturalist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-naturalist'
+  - target: general-regeneration
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-regeneration'
+  - target: skill-scholar
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-scholar'
   - target: cat_skill_features
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: cat_skill_features'
+  - target: skill-steady
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-steady'
+  - target: trait-longevity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-longevity'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-treespeech
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-treespeech'
 traits:
   - trait-adapted
   - trait-awakened-nature
@@ -126,8 +165,18 @@ recommended_occupations:
 keywords: 'canopy-dweller, symbiotic-flora, arboreal-tail, green-worlder, athletic'
 negative_keywords: 'sterile-metal, deep-space, high-gravity'
 description: >-
-  Seven-foot tall, soft-furred arboreal intellectuals combining green TL 4 biotechnology,
-  Nature-Psychic awakening, and a prehensile tail.
+  Seven-foot tall, soft-furred arboreal intellectuals combining green TL 4
+  biotechnology, Nature-Psychic awakening, and a prehensile tail.
+recommended_traits:
+  - trait-longevity
+  - trait-low-light-vision
+  - trait-treespeech
+recommended_skills:
+  - Attune
+  - Science
+  - Nature
+  - Acrobatics
+  - Stealth
 ---
 # **1.03.Humans.Lin — LIN (ARBOREAL BIO-TECH HUMANS) (*)**
 

@@ -29,9 +29,18 @@ specific_skill_bonuses: []
 bonus_skills: 10
 bonus_skill_choices:
   - Attune
-  - Stealth
-  - Metaphysics
-  - Intimidate
+  - Summoning
+  - Teleport
+  - Elemental
+  - Force
+  - Chaos
+  - Order
+  - Phantasm
+  - Shadow
+  - Enhancement
+  - Transmutation
+  - Projection
+  - Sense
 species_skills_raw: +10 Metaphysical Discipline Skills (10 CP)
 inherent_features: []
 bonus_features: 0
@@ -41,13 +50,16 @@ recommended_features:
   - cat_ability_features
   - special-acute-sense
   - discipline-awakened
-  - special-darksight
-  - general-lightning-calculator
+  - general-eidetic-memory
   - special-low-light-vision
   - skill-magical-aptitude
+  - discipline-special-ability
+  - special-sense
 disadvantages: []
 stigma: 'Xeno (-2 CP), Supremacist (-2 CP)'
-ml_note: Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade Suggestion).
+ml_note: >-
+  Narrative Origin ML 4 (Operator default ML 3; High Meta +10 CP Upgrade
+  Suggestion).
 tech_level: '3'
 meta_level: '4'
 homeworld: Kovia & Umbra Sector Rogue Citadels
@@ -71,11 +83,11 @@ modifiers:
     value: 1
     mode: bonus_pool
     description: +1 Attribute Choice(s)
-  - target: Any
+  - target: Metaphysical Discipline
     type: skill
     value: 10
     mode: bonus_pool
-    description: +10 Skill Points
+    description: +10 Metaphysical Discipline Skill Points
   - target: cat_ability_features
     type: feature
     value: 1
@@ -91,16 +103,11 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: discipline-awakened'
-  - target: special-darksight
+  - target: general-eidetic-memory
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-darksight'
-  - target: general-lightning-calculator
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-lightning-calculator'
+    description: 'Recommended Feature: general-eidetic-memory'
   - target: special-low-light-vision
     type: feature
     value: 1
@@ -111,6 +118,46 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-magical-aptitude'
+  - target: discipline-special-ability
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-special-ability'
+  - target: special-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-sense'
+  - target: trait-longevity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-longevity'
+  - target: trait-reduced-sustenance
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-reduced-sustenance'
+  - target: trait-alter-form-basic
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alter-form-basic'
+  - target: trait-alter-form-adv
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alter-form-adv'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-bodyform-mutation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-mutation'
 traits:
   - trait-aeld-lineage-traits
   - trait-dark-sight
@@ -132,11 +179,25 @@ recommended_occupations:
   - Adept
   - Specialist
   - Criminal
-keywords: 'umbral, shadow-magic, covert, lethal, discipline, stealth, night-vision, supremacist'
+keywords: >-
+  umbral, shadow-magic, covert, lethal, discipline, stealth, night-vision,
+  supremacist
 negative_keywords: 'gregarious, daylight-dependent, naive, diplomatic-mediator, reckless'
 description: >-
-  Reclusive Kovian Nocturne Aeld hail from sunless Umbra Sector citadels, pairing umbral Darksight
-  and discipline focus with rigid Tribunal doctrine.
+  Reclusive Kovian Nocturne Aeld hail from sunless Umbra Sector citadels,
+  pairing umbral Darksight and discipline focus with rigid Tribunal doctrine.
+recommended_traits:
+  - trait-longevity
+  - trait-reduced-sustenance
+  - trait-alter-form-basic
+  - trait-alter-form-adv
+  - trait-bodyform-adaptation
+  - trait-bodyform-mutation
+recommended_skills:
+  - Attune
+  - Elemental
+  - Shadow
+  - Force
 ---
 # **1.03.Aeld.Kovian — NOCTURNE (KOVIAN AELD)**
 

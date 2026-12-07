@@ -8,7 +8,7 @@ isMasterDoc: false
 masterDocId: "doc-architect-99-modular-companion-matrix"
 category: "architect_matrix"
 parent: "doc-architect-99-modular-companion-matrix"
-order: 24
+order: 21
 perspective: "architect"
 entry_type: "Companion Matrix Module"
 tl: 3

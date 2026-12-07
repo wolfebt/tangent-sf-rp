@@ -42,13 +42,17 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - general-assessment
+  - general-born-leader
+  - general-climber
+  - general-diehard
+  - skill-educated
   - general-endurance
-  - general-fast-heal
   - ability-great-fortitude
-  - general-regeneration
+  - ability-incredible-fortitude
+  - ability-mighty-surge
+  - general-natural-leader
   - skill-self-sufficient
-  - skill-naturalist
-  - general-tough
 disadvantages: []
 stigma: Typical Xeno (-2 CP)
 tech_level: '1'
@@ -79,41 +83,86 @@ modifiers:
     value: 5
     mode: bonus_pool
     description: +5 Skill Points
+  - target: general-assessment
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-assessment'
+  - target: general-born-leader
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-born-leader'
+  - target: general-climber
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-climber'
+  - target: general-diehard
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-diehard'
+  - target: skill-educated
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-educated'
   - target: general-endurance
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-endurance'
-  - target: general-fast-heal
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-fast-heal'
   - target: ability-great-fortitude
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: ability-great-fortitude'
-  - target: general-regeneration
+  - target: ability-incredible-fortitude
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-regeneration'
+    description: 'Recommended Feature: ability-incredible-fortitude'
+  - target: ability-mighty-surge
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-mighty-surge'
+  - target: general-natural-leader
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-natural-leader'
   - target: skill-self-sufficient
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-self-sufficient'
-  - target: skill-naturalist
-    type: feature
+  - target: trait-climber
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-naturalist'
-  - target: general-tough
-    type: feature
+    description: 'Recommended Species Trait: trait-climber'
+  - target: trait-exoskeleton-heavy
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-tough'
+    description: 'Recommended Species Trait: trait-exoskeleton-heavy'
+  - target: trait-improved-great-fortitude
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-improved-great-fortitude'
+  - target: trait-mighty-surge
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-mighty-surge'
+  - target: trait-reduced-sustenance
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-reduced-sustenance'
 traits:
   - trait-chloroplast
   - trait-exoskeleton-light
@@ -130,11 +179,25 @@ recommended_occupations:
   - Scout
   - Soldier
   - Adept
-keywords: 'photosynthetic-orll, sun-healer, green-chitin, solar-canopy, natural-resilience'
+keywords: >-
+  photosynthetic-orll, sun-healer, green-chitin, solar-canopy,
+  natural-resilience
 negative_keywords: 'subterranean, dark-space, void'
 description: >-
-  Analytical, grey-skinned Orll offshoot free of Rage and Savage stigma, sustained by symbiotic
-  Chloroplast dermal pathways.
+  Analytical, grey-skinned Orll offshoot free of Rage and Savage stigma,
+  sustained by symbiotic Chloroplast dermal pathways.
+recommended_traits:
+  - trait-climber
+  - trait-exoskeleton-heavy
+  - trait-improved-great-fortitude
+  - trait-mighty-surge
+  - trait-reduced-sustenance
+recommended_skills:
+  - Tactics
+  - Academics
+  - Diplomacy
+  - Insight
+  - Athletics
 ---
 # **1.03.Orll.GraOr — GRA'OR (GREY-SKINNED ORLL VARIANCE) (*)**
 

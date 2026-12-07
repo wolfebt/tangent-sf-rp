@@ -1,20 +1,21 @@
 ---
 id: "doc-architect-05-00-cosmicentities"
-name: "COSMIC ENTITIES"
+name: "Cosmic Entities"
 fileName: "05.00.CosmicEntities.md"
 relPath: "architect/05.00.CosmicEntities.md"
 driveDocId: "1Ij1mqu7qXJ0r6JeIfso3pYq8IUclfe_hLjf2SDL4_N0"
 isMasterDoc: true
 masterDocId: "doc-architect-05-00-cosmicentities"
-category: "architect_matrix"
-parent: "5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)"
-order: 10
-perspective: "architect"
-entry_type: "Architect Matrix"
+category: "gazetteer_catalog"
+parent: "GAZETTEER (ATLAS & BESTIARY)"
+subsection: "Bestiary"
+order: 4
+perspective: "gazetteer"
+entry_type: "Cosmic Entity Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["architect","core-rules","source-of-truth","05.00.cosmicentities","matrix"]
+tags: ["gazetteer","core-rules","source-of-truth","bestiary","05.00.cosmicentities","mechanics"]
 updatedAt: "2026-12-01T21:51:54.582Z"
 costs:
   bp: 0

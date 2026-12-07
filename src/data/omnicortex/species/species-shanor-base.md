@@ -15,7 +15,9 @@ movement:
 speeds: '30 ft (10 m) Groundspeed, 30 ft (10 m) Semi-Corporeal Flightspeed'
 reach: 5 ft (1.5 m)
 senses: Dark-matter spectral perception and Telepathic communion.
-immunities: 'Ageless, Immortal, half damage from non-metaphysical kinetics while Semi-Corporeal.'
+immunities: >-
+  Ageless, Immortal, half damage from non-metaphysical kinetics while
+  Semi-Corporeal.
 attributes:
   wisdom: 1
 inherent_attribute_modifiers:
@@ -36,14 +38,17 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - cat_discipline_features
+  - cat_special_features
   - ability-iron-will
+  - special-sense
   - skill-stealthy
   - skill-veiled-threat
-  - special-sense
 disadvantages:
   - disadvantage-species-negative-energy-affinity
 stigma: 'Monstrous (-6 CP), Typical Xeno (-2 CP)'
-movement_notes: 30 ft (10 m) Groundspeed & 30 ft (10 m) Flightspeed (Good Hover while Semi-Corporeal).
+movement_notes: >-
+  30 ft (10 m) Groundspeed & 30 ft (10 m) Flightspeed (Good Hover while
+  Semi-Corporeal).
 tech_level: '5'
 meta_level: '5'
 homeworld: Extradimensional Dark-Matter Void
@@ -77,11 +82,21 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: cat_discipline_features'
+  - target: cat_special_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_special_features'
   - target: ability-iron-will
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: ability-iron-will'
+  - target: special-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-sense'
   - target: skill-stealthy
     type: feature
     value: 1
@@ -92,11 +107,6 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-veiled-threat'
-  - target: special-sense
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-sense'
   - target: trait-obfuscate
     type: trait
     value: 1
@@ -115,7 +125,7 @@ traits:
   - trait-fast-heal
   - trait-flight
   - trait-immortal
-  - trait-non-living
+  - trait-non-typical-anatomy
   - trait-regeneration
   - trait-semi-corporeal
   - trait-telepathy-special
@@ -127,7 +137,7 @@ species_traits:
   - trait-fast-heal
   - trait-flight
   - trait-immortal
-  - trait-non-living
+  - trait-non-typical-anatomy
   - trait-regeneration
   - trait-semi-corporeal
   - trait-telepathy-special
@@ -144,8 +154,16 @@ recommended_occupations:
 keywords: 'void-aberration, dark-matter, semi-corporeal, entropy-harbinger, phase-shift'
 negative_keywords: 'solar-radiance, biological-healing, clumsy'
 description: >-
-  Ancient extradimensional specters of organic tissue and dark matter wielding TL 5 Void Magi-Tech
-  while managing monthly Vampiric feeding.
+  Ancient extradimensional specters of organic tissue and dark matter wielding
+  TL 5 Void Magi-Tech while managing monthly Vampiric feeding.
+recommended_traits:
+  - trait-obfuscate
+  - trait-sense-psychic
+recommended_skills:
+  - Attune
+  - Stealth
+  - Intimidate
+  - Metaphysics
 ---
 # **1.03.ShaNor.Base — SHA'NOR (HARBINGERS OF ENTROPY / DARK HUNGERS) (* ***)**
 

@@ -35,14 +35,17 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - cat_discipline_features
+  - cat_special_features
   - special-darksight
   - skill-deceitful
-  - cat_discipline_features
   - ability-iron-will
   - skill-stealthy
 disadvantages: []
 stigma: Typical Xeno (-2 CP)
-movement_notes: 30 ft (10 m) Groundspeed & 30 ft (10 m) Flightspeed (Good Hover while Semi-Corporeal).
+movement_notes: >-
+  30 ft (10 m) Groundspeed & 30 ft (10 m) Flightspeed (Good Hover while
+  Semi-Corporeal).
 tech_level: '5'
 meta_level: '5'
 homeworld: Demi-Dimensional Order Sanctuaries
@@ -66,6 +69,16 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
+  - target: cat_discipline_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_discipline_features'
+  - target: cat_special_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_special_features'
   - target: special-darksight
     type: feature
     value: 1
@@ -76,11 +89,6 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-deceitful'
-  - target: cat_discipline_features
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: cat_discipline_features'
   - target: ability-iron-will
     type: feature
     value: 1
@@ -104,7 +112,7 @@ traits:
   - trait-fast-heal
   - trait-flight
   - trait-immortal
-  - trait-non-living
+  - trait-non-typical-anatomy
   - trait-regeneration
   - trait-semi-corporeal
   - trait-telepathy-special
@@ -116,7 +124,7 @@ species_traits:
   - trait-fast-heal
   - trait-flight
   - trait-immortal
-  - trait-non-living
+  - trait-non-typical-anatomy
   - trait-regeneration
   - trait-semi-corporeal
   - trait-telepathy-special
@@ -137,8 +145,15 @@ recommended_occupations:
 keywords: 'benign-spectral, chronicler, twilight-rift, spatial-observer, intangible-glide'
 negative_keywords: 'predatory-vampire, physical-brawler, loud'
 description: >-
-  Rare demi-dimensional Sha'Nor offshoot that transcended vampiric entropy in favor of Cosmic
-  Dimension and Order resonance.
+  Rare demi-dimensional Sha'Nor offshoot that transcended vampiric entropy in
+  favor of Cosmic Dimension and Order resonance.
+recommended_traits:
+  - trait-dark-sight
+recommended_skills:
+  - Attune
+  - Metaphysics
+  - Stealth
+  - Insight
 ---
 # **1.03.ShaNor.Tenen — TENEN (DEMI-DIMENSIONAL ORDER-ATTUNED SHA'NOR OFFSHOOT) (* ***)**
 

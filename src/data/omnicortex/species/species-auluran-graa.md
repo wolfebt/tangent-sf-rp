@@ -32,24 +32,29 @@ bonus_recommended_features: 0
 bonus_feature_choices:
   - Any Feature of Choice
 recommended_features:
-  - general-acrobatic-steps
   - special-acute-sense
-  - special-danger-sense
+  - special-augmented
+  - discipline-awakened
+  - combat-blockade
+  - cat_combat_features
+  - special-companion
   - special-darksight
-  - general-endurance
-  - ability-lightning-reflexes
-  - special-low-light-vision
-  - general-nimble-moves
-  - general-runner
-  - special-scent
-  - general-tracker
-  - skill-stout
-  - physical-wall-crawler
+  - cat_discipline_features
+  - skill-graceful
+  - special-mind-link
+  - skill-perceptive
+  - general-quicker
+  - cat_skill_features
+  - skill-steady
 disadvantages:
   - disadvantage-species-armless
 stigma: 'Animal (-2 CP), Xeno (-2 CP)'
-size_notes: 'Large (9 ft / 2.74 m length + 4 ft tail; +2 STR, -2 AGI bundled in Large; Armless [-4 CP]).'
-movement_notes: '50 ft (17 m) Groundspeed (+10 ft Quadruped + +10 ft Quick; +4 Stability, +1 Initiative).'
+size_notes: >-
+  Large (9 ft / 2.74 m length + 4 ft tail; +2 STR, -2 AGI bundled in Large;
+  Armless [-4 CP]).
+movement_notes: >-
+  50 ft (17 m) Groundspeed (+10 ft Quadruped + +10 ft Quick; +4 Stability, +1
+  Initiative).
 tech_level: '4'
 meta_level: '4'
 homeworld: Great Garden Worlds & New Home (World-Tree)
@@ -73,71 +78,96 @@ modifiers:
     value: 1
     mode: inherent
     description: 'Species Disadvantage: disadvantage-species-armless'
-  - target: general-acrobatic-steps
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-acrobatic-steps'
   - target: special-acute-sense
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-acute-sense'
-  - target: special-danger-sense
+  - target: special-augmented
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-danger-sense'
+    description: 'Recommended Feature: special-augmented'
+  - target: discipline-awakened
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: discipline-awakened'
+  - target: combat-blockade
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-blockade'
+  - target: cat_combat_features
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: cat_combat_features'
+  - target: special-companion
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-companion'
   - target: special-darksight
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-darksight'
-  - target: general-endurance
+  - target: cat_discipline_features
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-endurance'
-  - target: ability-lightning-reflexes
+    description: 'Recommended Feature: cat_discipline_features'
+  - target: skill-graceful
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: ability-lightning-reflexes'
-  - target: special-low-light-vision
+    description: 'Recommended Feature: skill-graceful'
+  - target: special-mind-link
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-low-light-vision'
-  - target: general-nimble-moves
+    description: 'Recommended Feature: special-mind-link'
+  - target: skill-perceptive
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-nimble-moves'
-  - target: general-runner
+    description: 'Recommended Feature: skill-perceptive'
+  - target: general-quicker
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-runner'
-  - target: special-scent
+    description: 'Recommended Feature: general-quicker'
+  - target: cat_skill_features
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-scent'
-  - target: general-tracker
+    description: 'Recommended Feature: cat_skill_features'
+  - target: skill-steady
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-tracker'
-  - target: skill-stout
-    type: feature
+    description: 'Recommended Feature: skill-steady'
+  - target: trait-awakened-mental
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-stout'
-  - target: physical-wall-crawler
-    type: feature
+    description: 'Recommended Species Trait: trait-awakened-mental'
+  - target: trait-dark-sight
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: physical-wall-crawler'
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-powerful-charge
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-powerful-charge'
+  - target: trait-thermal-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-thermal-sight'
 traits:
   - trait-auluran-base-traits
   - trait-quick
@@ -160,11 +190,19 @@ recommended_occupations:
   - Soldier
   - Scout
   - Drifter
-keywords: 'quadruped, beast-juggernaut, crushing-power, apex-carnivore, charge, natural-armor'
+keywords: >-
+  quadruped, beast-juggernaut, crushing-power, apex-carnivore, charge,
+  natural-armor
 negative_keywords: 'fine-manipulation, marksmanship, tool-crafting, academic, urban-formal'
 description: >-
-  Massive 600-lb quadrupedal feline vanguards whose apex charge, 1d10 martial strikes, and
-  functional prehensile tail anchor Auluran heavy industry.
+  Massive 600-lb quadrupedal feline vanguards whose apex charge, 1d10 martial
+  strikes, and functional prehensile tail anchor Auluran heavy industry.
+recommended_traits:
+  - trait-awakened-mental
+  - trait-dark-sight
+  - trait-powerful-charge
+  - trait-thermal-sight
+recommended_skills: []
 ---
 # **1.03.Aulurans.Graa — GRAA (AULURAN INDUSTRIAL VANGUARD / APEX QUADRUPED)**
 

@@ -8,7 +8,7 @@ isMasterDoc: true
 masterDocId: "doc-architect-99-modular-character-matrix"
 category: "architect_matrix"
 parent: "5.00 ARCHITECT & MODULAR MATRICES (SOURCE OF TRUTH)"
-order: 11
+order: 10
 perspective: "architect"
 entry_type: "Architect Matrix"
 tl: 3

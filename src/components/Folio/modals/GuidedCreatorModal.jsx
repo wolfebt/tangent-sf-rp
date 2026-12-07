@@ -35,7 +35,9 @@ import {
 import {
   resolveIdentityPillarsSettingLevels,
   syncIdentitySettingLevels,
-  parseSettingLevel
+  parseSettingLevel,
+  applyGuidedDraftPillarChange,
+  applyGuidedArchetypeChassis
 } from '../../../engines/tangentIdentityEngine';
 import {
   AttributePoolPulldown,
@@ -213,6 +215,7 @@ const INITIAL_DRAFT = {
   architecture: [],
   other: [],
   notes: [],
+  archetypeAllocations: { attributes: {}, skills: {}, traits: [], features: [] },
   speciesAllocations: { skills: {}, traits: [], features: [], attributes: {} },
   originAllocations: { skills: {}, traits: [], features: [] },
   factionAllocations: { skills: {}, traits: [], features: [] },
@@ -657,8 +660,18 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
       if (normI && !traitDetailMap.has(normI)) traitDetailMap.set(normI, t);
     });
 
+    const COLUMN_SOURCE_LABELS = {
+      species: 'Species',
+      origin: 'Origin',
+      faction: 'Faction',
+      occupation: 'Occupation',
+      archetype: 'Archetype',
+      general: 'General'
+    };
+
     const addTraitsFromPool = (pool, categoryLabel, isGranted = true, source = 'general') => {
       const pillarCtx = source === 'origin' ? selectedOriginObj : source === 'occupation' ? selectedOccupationObj : source === 'species' ? selectedSpeciesObj : null;
+      const sourceNameVal = source === 'archetype' ? (draft['char-archetype'] || '') : undefined;
       (pool?.traits || []).forEach((tName, idx) => {
         const rawKey = typeof tName === 'object' ? (tName.name || tName.id) : String(tName);
         const normKey = normalizeTraitLookupKey(rawKey) || rawKey.toLowerCase().trim();
@@ -676,14 +689,20 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
           );
           const isOrigin = source === 'origin';
           const traitIsFree = isOrigin ? idx < 2 : isGranted;
+          const resolvedCategory = source === 'species'
+            ? (traitIsFree ? 'Species Trait Choice' : 'Species Recommended Trait')
+            : (source === 'archetype' ? 'Archetype Trait' : (detail.category || detail.trait_type || categoryLabel));
           combinedTraitsMap.set(normKey, {
             id: (!isGeneratedTraitId(detail.id) && detail.id) || (!isGeneratedTraitId(formatted?.id) && formatted?.id) || `trait-${normKey.replace(/\s+/g, '-')}`,
             name: resolvedName,
-            category: detail.category || detail.trait_type || categoryLabel,
-            trait_type: detail.trait_type || categoryLabel,
+            category: resolvedCategory,
+            trait_type: source === 'archetype' ? 'Archetype Trait' : (detail.trait_type || categoryLabel),
             trait_tier: detail.trait_tier || detail.tier || 'Basic',
             classification: detail.classification || 'Physical',
             source,
+            columnSource: COLUMN_SOURCE_LABELS[source] || 'General',
+            ...(sourceNameVal ? { sourceName: sourceNameVal } : {}),
+            isInherent: false,
             description: resolvedDesc,
             mechanic: resolvedMechanic,
             bp: traitIsFree ? 0 : (detail.bp !== undefined ? detail.bp : 1),
@@ -701,6 +720,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
     addTraitsFromPool(draft.originAllocations, 'Origin Trait', true, 'origin');
     addTraitsFromPool(draft.factionAllocations, 'Faction Trait', true, 'faction');
     addTraitsFromPool(draft.occuAllocations, 'Occupation Trait', true, 'occupation');
+    addTraitsFromPool(draft.archetypeAllocations, 'Archetype Trait', false, 'archetype');
     addTraitsFromPool(draft.generalAllocations, 'General Trait', false, 'general');
 
     // Add Inherent Species Traits if present
@@ -718,6 +738,8 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
             trait_tier: 'Basic',
             classification: 'Physical',
             source: 'species',
+            columnSource: 'Species',
+            isInherent: true,
             description: formatted?.description || '',
             mechanic: formatted?.mechanic || '',
             bp: 0,
@@ -743,6 +765,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
     });
 
     const addFeatsFromPool = (pool, categoryLabel, isGranted = true, source = 'general') => {
+      const sourceNameVal = source === 'archetype' ? (draft['char-archetype'] || '') : undefined;
       (pool?.features || []).forEach(fName => {
         const rawKey = typeof fName === 'object' ? (fName.name || fName.id) : String(fName);
         const normKey = normalizeTraitLookupKey(rawKey) || rawKey.toLowerCase().trim();
@@ -759,6 +782,8 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
             name: resolvedName,
             category: detail.category || categoryLabel,
             source,
+            columnSource: COLUMN_SOURCE_LABELS[source] || 'General',
+            ...(sourceNameVal ? { sourceName: sourceNameVal } : {}),
             description: resolvedDesc,
             mechanic: resolvedMech,
             cp: isGranted ? 0 : (detail.cp !== undefined ? detail.cp : 3),
@@ -773,6 +798,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
     addFeatsFromPool(draft.originAllocations, 'Origin Feature', true, 'origin');
     addFeatsFromPool(draft.factionAllocations, 'Faction Feature', true, 'faction');
     addFeatsFromPool(draft.occuAllocations, 'Occupation Feature', true, 'occupation');
+    addFeatsFromPool(draft.archetypeAllocations, 'Archetype Feature', false, 'archetype');
     addFeatsFromPool(draft.generalAllocations, 'General Feature', false, 'general');
 
     const finalFeaturesList = Array.from(combinedFeaturesMap.values());
@@ -843,19 +869,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
       'attr-etiquette': etiqScore,
 
       // Allocations metadata
-      archetypeAllocations: (() => {
-        if (!selectedArchetypeObj) return { skills: {}, attributes: {}, features: [] };
-        const pKey = mapAttrToDraftKey(selectedArchetypeObj.primary_attribute);
-        const sKey = mapAttrToDraftKey(selectedArchetypeObj.secondary_attribute);
-        const archAttrs = {};
-        if (pKey) archAttrs[`attr-${pKey}`] = 3;
-        if (sKey) archAttrs[`attr-${sKey}`] = 2;
-        return {
-          attributes: archAttrs,
-          skills: {},
-          features: [...(selectedArchetypeObj.signature_features || [])]
-        };
-      })(),
+      archetypeAllocations: draft.archetypeAllocations || { attributes: {}, skills: {}, traits: [], features: [] },
       speciesAllocations: draft.speciesAllocations || { skills: {}, traits: [], features: [], attributes: {} },
       originAllocations: draft.originAllocations || { skills: {}, traits: [], features: [] },
       factionAllocations: draft.factionAllocations || { skills: {}, traits: [], features: [] },
@@ -935,56 +949,12 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
   };
 
   const updateDraft = (key, value) => {
-    setDraft(prev => ({ ...prev, [key]: value }));
+    setDraft(prev => applyGuidedDraftPillarChange(prev, key, value, dbData));
   };
 
   const applyArchetypeChassis = (arch) => {
     if (!arch) return;
-    const primKey = mapAttrToDraftKey(arch.primary_attribute);
-    const secKey = mapAttrToDraftKey(arch.secondary_attribute);
-
-    setDraft(prev => {
-      const next = {
-        ...prev,
-        strength: 0,
-        agility: 0,
-        stamina: 0,
-        intellect: 0,
-        wisdom: 0,
-        charisma: 0
-      };
-      next['char-archetype'] = arch.name;
-      if (primKey) next[primKey] = 3;
-      if (secKey) next[secKey] = 2;
-      if (!next['char-concept'] || next['char-concept'] === 'Unnamed Persona') {
-        next['char-concept'] = arch.core_concept || arch.name;
-      }
-      if (!next['char-motive']) {
-        next['char-motive'] = arch.tactical_role || '';
-      }
-
-      // Pre-allocate Essential Skills into general allocations
-      const currentSkills = { ...next.generalAllocations?.skills };
-      (arch.essential_skills || []).forEach((skName, idx) => {
-        const clean = skName.replace(/\s*\(.*\)/, '').trim();
-        currentSkills[clean] = idx < 4 ? 6 : 3;
-      });
-
-      // Pre-allocate Signature Traits (1 CP) into general allocations traits
-      const currentTraits = [...(next.generalAllocations?.traits || [])];
-      const sigTraits = arch.signature_traits || arch.traits || arch.signature_features || [];
-      sigTraits.forEach(tName => {
-        if (!currentTraits.includes(tName)) currentTraits.push(tName);
-      });
-
-      next.generalAllocations = {
-        ...next.generalAllocations,
-        skills: currentSkills,
-        traits: currentTraits
-      };
-
-      return next;
-    });
+    setDraft(prev => applyGuidedArchetypeChassis(prev, arch, dbData));
     setSelectedArchetypeObj(arch);
     setChassisApplied(true);
   };
@@ -1033,6 +1003,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
           metaLevel: character['magic-level'] ?? character['meta-level'] ?? 3,
           baseTechLevel: character['base-tech-level'] || 3,
           baseMetaLevel: character['base-meta-level'] || 3,
+          archetypeAllocations: character.archetypeAllocations || { attributes: {}, skills: {}, traits: [], features: [] },
           speciesAllocations: character.speciesAllocations || { skills: {}, traits: [], features: [], attributes: {} },
           originAllocations: character.originAllocations || { skills: {}, traits: [], features: [] },
           factionAllocations: character.factionAllocations || { skills: {}, traits: [], features: [] },
@@ -1097,6 +1068,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
       metaLevel: data.metaLevel ?? data['magic-level'] ?? data['meta-level'] ?? 3,
       baseTechLevel: data.baseTechLevel ?? data['base-tech-level'] ?? 3,
       baseMetaLevel: data.baseMetaLevel ?? data['base-meta-level'] ?? 3,
+      archetypeAllocations: data.archetypeAllocations || { attributes: {}, skills: {}, traits: [], features: [] },
       speciesAllocations: data.speciesAllocations || { skills: {}, traits: [], features: [], attributes: {} },
       originAllocations: data.originAllocations || { skills: {}, traits: [], features: [] },
       factionAllocations: data.factionAllocations || { skills: {}, traits: [], features: [] },
@@ -3435,10 +3407,14 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
     const occMaxTraits = parseInt(selectedOccupationObj?.bonus_traits || selectedOccupationObj?.bonus_features || 2, 10);
 
     const specAttrs = selectedSpeciesObj?.bonus_attribute_points || selectedSpeciesObj?.bonus_attribute_choices || 0;
-    const specFeats = selectedSpeciesObj ? extractNameList(selectedSpeciesObj.bonus_feature_choices || selectedSpeciesObj.recommended_features) : [];
-    const specTraits = selectedSpeciesObj ? extractNameList(selectedSpeciesObj.bonus_trait_choices || selectedSpeciesObj.recommended_traits || selectedSpeciesObj.traits) : [];
-    const specMaxTraits = parseInt(selectedSpeciesObj?.bonus_traits || (specTraits.length > 0 ? 1 : 0), 10);
-    const specMaxFeats = parseInt(selectedSpeciesObj?.bonus_features || (specFeats.length > 0 ? 1 : 0), 10);
+    const rawSpecFeatPool = (Array.isArray(selectedSpeciesObj?.bonus_feature_choices) && selectedSpeciesObj.bonus_feature_choices.length > 0)
+      ? selectedSpeciesObj.bonus_feature_choices
+      : selectedSpeciesObj?.recommended_features;
+    const specFeats = selectedSpeciesObj ? extractNameList(rawSpecFeatPool) : [];
+    const specTraits = selectedSpeciesObj ? extractNameList(selectedSpeciesObj.bonus_trait_choices) : [];
+    const recommendedSpeciesTraits = selectedSpeciesObj ? extractNameList(selectedSpeciesObj.recommended_traits) : [];
+    const specMaxTraits = parseInt(selectedSpeciesObj?.bonus_traits || 0, 10);
+    const specMaxFeats = parseInt(selectedSpeciesObj?.bonus_features || 0, 10) + parseInt(selectedSpeciesObj?.bonus_recommended_features || 0, 10);
 
     const inherentSpeciesTraits = getInherentSpeciesTraits(selectedSpeciesObj);
 
@@ -3521,21 +3497,21 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
               />
             )}
 
-            {(specTraits.length > 0 || specMaxTraits > 0) && (
+            {(specTraits.length > 0 && specMaxTraits > 0) && (
               <TraitMultiselectPulldown
                 title="Species Trait Choices"
                 categoryLabel="Species Trait"
-                maxSelectable={specMaxTraits || 1}
+                maxSelectable={specMaxTraits}
                 selectedTraits={draft.speciesAllocations?.traits || []}
                 recommendedTraits={specTraits}
                 allTraits={dbData.traits}
-                onToggleTrait={(tName, tObj) => togglePoolTrait('speciesAllocations', tName, tObj, specMaxTraits || 1)}
+                onToggleTrait={(tName, tObj) => togglePoolTrait('speciesAllocations', tName, tObj, specMaxTraits)}
                 onRemoveTrait={(tName) => removePoolTrait('speciesAllocations', tName)}
                 colorTheme="cyan"
               />
             )}
 
-            {(specFeats.length > 0 && specMaxFeats > 0) && (
+            {specMaxFeats > 0 && (
               <FeatureMultiselectPulldown
                 title="Species Feature Choices"
                 categoryLabel="Species Feature"
@@ -3547,6 +3523,45 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 onRemoveFeature={(fName) => removePoolFeature('speciesAllocations', fName)}
                 colorTheme="cyan"
               />
+            )}
+
+            {recommendedSpeciesTraits.length > 0 && (
+              <div className="p-2.5 rounded-lg bg-slate-950/60 border border-purple-500/30 space-y-1.5">
+                <div className="text-[11px] font-bold text-purple-300 flex items-center justify-between gap-2">
+                  <span>✨ Recommended Species Traits (Optional — Paid CP):</span>
+                  <span className="text-[10px] font-mono text-slate-400">Available in Traits &amp; Features tab</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {recommendedSpeciesTraits.map((rt, idx) => {
+                    const info = formatSpeciesTrait(rt, selectedSpeciesObj);
+                    return (
+                      <span key={idx} className="px-2 py-0.5 rounded bg-purple-950/60 border border-purple-500/40 text-purple-200 text-[11px] font-mono">
+                        {info.name || rt}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {specMaxFeats === 0 && specFeats.length > 0 && (
+              <div className="p-2.5 rounded-lg bg-slate-950/60 border border-cyan-500/20 space-y-1.5">
+                <div className="text-[11px] font-bold text-cyan-300/90 flex items-center justify-between gap-2">
+                  <span>★ Recommended Features (-1 CP Species Discount):</span>
+                  <span className="text-[10px] font-mono text-slate-400">2 CP (1 CP floor w/ cross-pillar overlap)</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {specFeats.map((rf, idx) => {
+                    const matchedFeat = (dbData.features || []).find(f => f.id === rf || f.name?.toLowerCase() === String(rf).toLowerCase());
+                    const displayLabel = matchedFeat?.name || (String(rf).startsWith('cat_') ? String(rf).replace(/^cat_/, '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : rf);
+                    return (
+                      <span key={idx} className="px-2 py-0.5 rounded bg-slate-900 border border-cyan-700/40 text-cyan-200/90 text-[11px] font-mono">
+                        {displayLabel}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
             )}
           </div>
 
@@ -3792,13 +3807,20 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
           </div>
 
           {/* Species Skill Pool if present */}
-          {specSkills.length > 0 && specSP > 0 && (
+          {specSP > 0 && (
             <div className="p-4 rounded-xl border border-cyan-500/40 bg-slate-900/60 space-y-3">
-              <div className="flex items-center gap-2 border-b border-cyan-900/40 pb-2">
-                <Dna size={18} className="text-cyan-400" />
-                <h4 className="font-bold text-sm uppercase tracking-wider text-cyan-300">
-                  Species Skill Pool: {draft['char-species'] || 'Selected Species'}
-                </h4>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-900/40 pb-2">
+                <div className="flex items-center gap-2">
+                  <Dna size={18} className="text-cyan-400" />
+                  <h4 className="font-bold text-sm uppercase tracking-wider text-cyan-300">
+                    Species Skill Pool: {draft['char-species'] || 'Selected Species'} ({specSP} SP)
+                  </h4>
+                </div>
+                {selectedSpeciesObj?.species_skills_raw && (
+                  <span className="text-[10px] font-mono text-cyan-300 bg-cyan-950 px-2 py-0.5 rounded border border-cyan-800">
+                    {selectedSpeciesObj.species_skills_raw}
+                  </span>
+                )}
               </div>
               <SkillPoolRankPulldown
                 title="Species Skill Pool"

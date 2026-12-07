@@ -33,11 +33,15 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - general-swimmer
   - special-darksight
+  - combat-dead-aim
   - special-low-light-vision
+  - special-natural-weapons
+  - skill-perceptive
+  - general-quick
+  - skill-skill-focus
+  - general-soar
   - skill-stealthy
-  - skill-naturalist
 disadvantages: []
 stigma: Typical Xeno (-2 CP)
 movement_notes: 30 ft (10 m) Groundspeed & 60 ft (20 m) Winged Flightspeed (30 ft Confined).
@@ -59,31 +63,76 @@ modifiers:
     value: 10
     mode: bonus_pool
     description: +10 Skill Points
-  - target: general-swimmer
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-swimmer'
   - target: special-darksight
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-darksight'
+  - target: combat-dead-aim
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: combat-dead-aim'
   - target: special-low-light-vision
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-low-light-vision'
+  - target: special-natural-weapons
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-natural-weapons'
+  - target: skill-perceptive
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-perceptive'
+  - target: general-quick
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quick'
+  - target: skill-skill-focus
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-skill-focus'
+  - target: general-soar
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-soar'
   - target: skill-stealthy
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-stealthy'
-  - target: skill-naturalist
-    type: feature
+  - target: trait-adapted
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-naturalist'
+    description: 'Recommended Species Trait: trait-adapted'
+  - target: trait-martial-arts
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-martial-arts'
+  - target: trait-natural-weapons
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-natural-weapons'
+  - target: trait-quick
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-quick'
+  - target: trait-silent-hunter
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-silent-hunter'
 traits:
   - trait-flight
   - trait-uncanny-sense-vision
@@ -106,8 +155,20 @@ recommended_occupations:
 keywords: 'avian-winged, eagle-eyes, marksman-sniper, aerial-supremacy, plumage, vantage'
 negative_keywords: 'subterranean, water-logging, cramped'
 description: >-
-  Saura-Raptric winged humanoids with twelve-foot pinions, Uncanny Vision, and high-altitude
-  cliff-spire precision.
+  Saura-Raptric winged humanoids with twelve-foot pinions, Uncanny Vision, and
+  high-altitude cliff-spire precision.
+recommended_traits:
+  - trait-adapted
+  - trait-martial-arts
+  - trait-natural-weapons
+  - trait-quick
+  - trait-silent-hunter
+recommended_skills:
+  - Ranged
+  - Alertness
+  - Acrobatics
+  - Energy
+  - Survival
 ---
 # **1.03.Praeti — PRAETI (SAURA-RAPTRIC WINGED AERIAL HUMANOIDS)**
 

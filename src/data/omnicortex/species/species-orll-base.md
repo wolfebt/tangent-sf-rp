@@ -46,18 +46,15 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
-  - skill-perceptive
-  - skill-stout
-  - combat-combat-reflexes
+  - general-climber
+  - general-diehard
   - general-endurance
-  - general-fast-heal
   - general-fearless
   - ability-great-fortitude
-  - skill-veiled-threat
+  - ability-incredible-fortitude
+  - ability-mighty-surge
   - special-natural-weapons
-  - general-regeneration
-  - general-runner
-  - special-scent
+  - skill-self-sufficient
   - general-tough
 disadvantages: []
 stigma: 'Severe Savage (-4 CP), Typical Xeno (-2 CP)'
@@ -94,31 +91,21 @@ modifiers:
     value: 5
     mode: bonus_pool
     description: +5 Skill Points
-  - target: skill-perceptive
+  - target: general-climber
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-perceptive'
-  - target: skill-stout
+    description: 'Recommended Feature: general-climber'
+  - target: general-diehard
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-stout'
-  - target: combat-combat-reflexes
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: combat-combat-reflexes'
+    description: 'Recommended Feature: general-diehard'
   - target: general-endurance
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-endurance'
-  - target: general-fast-heal
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-fast-heal'
   - target: general-fearless
     type: feature
     value: 1
@@ -129,36 +116,61 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: ability-great-fortitude'
-  - target: skill-veiled-threat
+  - target: ability-incredible-fortitude
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-veiled-threat'
+    description: 'Recommended Feature: ability-incredible-fortitude'
+  - target: ability-mighty-surge
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-mighty-surge'
   - target: special-natural-weapons
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-natural-weapons'
-  - target: general-regeneration
+  - target: skill-self-sufficient
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: general-regeneration'
-  - target: general-runner
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-runner'
-  - target: special-scent
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-scent'
+    description: 'Recommended Feature: skill-self-sufficient'
   - target: general-tough
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-tough'
+  - target: trait-brutal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-brutal'
+  - target: trait-climber
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-climber'
+  - target: trait-exoskeleton-heavy
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-heavy'
+  - target: trait-improved-great-fortitude
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-improved-great-fortitude'
+  - target: trait-mighty-surge
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-mighty-surge'
+  - target: trait-natural-weapons
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-natural-weapons'
 traits:
   - trait-exoskeleton-light
 species_traits:
@@ -180,8 +192,21 @@ recommended_occupations:
 keywords: 'insectoid-berserker, brutal-strength, chitin-hide, combat-rage, scrap-weapons'
 negative_keywords: 'diplomacy, delicate-tech, scholar, peaceful'
 description: >-
-  Barrel-chested, tusked highland warriors combining thick light dermal armor and immense Strength
-  with primal adrenal Rage.
+  Barrel-chested, tusked highland warriors combining thick light dermal armor
+  and immense Strength with primal adrenal Rage.
+recommended_traits:
+  - trait-brutal
+  - trait-climber
+  - trait-exoskeleton-heavy
+  - trait-improved-great-fortitude
+  - trait-mighty-surge
+  - trait-natural-weapons
+recommended_skills:
+  - Athletics
+  - Survival
+  - Intimidate
+  - Unarmed
+  - Defense
 ---
 # **1.03.Orll.Base — ORLL (HIGHLAND MOUNTAIN LINEAGE)**
 

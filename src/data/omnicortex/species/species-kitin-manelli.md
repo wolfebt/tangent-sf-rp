@@ -44,12 +44,13 @@ bonus_feature_choices: []
 recommended_features:
   - special-acute-sense
   - general-assessment
-  - special-low-light-vision
-  - skill-silver-tongue
   - special-bonded
   - special-companion
+  - ability-great-fortitude
   - general-jack-of-all-trades
+  - special-low-light-vision
   - special-sense
+  - skill-silver-tongue
 disadvantages: []
 stigma: Extreme Xeno / Secret Hive Infiltrator (-6 CP)
 tech_level: '4'
@@ -90,16 +91,6 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-assessment'
-  - target: special-low-light-vision
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: special-low-light-vision'
-  - target: skill-silver-tongue
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: skill-silver-tongue'
   - target: special-bonded
     type: feature
     value: 1
@@ -110,16 +101,121 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-companion'
+  - target: ability-great-fortitude
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: ability-great-fortitude'
   - target: general-jack-of-all-trades
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-jack-of-all-trades'
+  - target: special-low-light-vision
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-low-light-vision'
   - target: special-sense
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-sense'
+  - target: skill-silver-tongue
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-silver-tongue'
+  - target: trait-acute-senses
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-acute-senses'
+  - target: trait-adaptive-aspects
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adaptive-aspects'
+  - target: trait-adaptive-skill-set
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adaptive-skill-set'
+  - target: trait-alter-form-basic
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alter-form-basic'
+  - target: trait-blind-sense
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-blind-sense'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-exoskeleton-partial
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-partial'
+  - target: trait-flight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-flight'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-mutation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-mutation'
+  - target: trait-poison-immunity
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-poison-immunity'
+  - target: trait-radiation-advantage
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-radiation-advantage'
+  - target: trait-reduced-sustenance
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-reduced-sustenance'
+  - target: trait-sense-psychic
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-sense-psychic'
+  - target: trait-silver-tongued
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-silver-tongued'
+  - target: trait-toxic-blood
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-toxic-blood'
+  - target: trait-venom-spit
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-venom-spit'
+  - target: trait-venomous-saliva
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-venomous-saliva'
 traits:
   - trait-kitin-base-traits
   - trait-mimetic-form
@@ -145,12 +241,38 @@ recommended_occupations:
   - Specialist
   - Scholar
 keywords: >-
-  humanoid-kitin, cerebral-expression, brood-master, mimetic-humanoid, hive-chorus, genetic-memory,
-  telepathic-link, torpor, green-blooded, insectivore-omnivore
+  humanoid-kitin, cerebral-expression, brood-master, mimetic-humanoid,
+  hive-chorus, genetic-memory, telepathic-link, torpor, green-blooded,
+  insectivore-omnivore
 negative_keywords: 'berserker-rage, isolation, xenophobic, individualist'
 description: >-
-  Human-mimetic Brood-Masters and diplomats of the Star Hive, curating ancestral Genetic Memories
-  while steering Chorus evolution.
+  Human-mimetic Brood-Masters and diplomats of the Star Hive, curating ancestral
+  Genetic Memories while steering Chorus evolution.
+recommended_traits:
+  - trait-acute-senses
+  - trait-adaptive-aspects
+  - trait-adaptive-skill-set
+  - trait-alter-form-basic
+  - trait-blind-sense
+  - trait-bodyform-adaptation
+  - trait-exoskeleton-partial
+  - trait-flight
+  - trait-low-light-vision
+  - trait-mutation
+  - trait-poison-immunity
+  - trait-radiation-advantage
+  - trait-reduced-sustenance
+  - trait-sense-psychic
+  - trait-silver-tongued
+  - trait-toxic-blood
+  - trait-venom-spit
+  - trait-venomous-saliva
+recommended_skills:
+  - Disguise
+  - Diplomacy
+  - Bluff
+  - Attune
+  - Science
 ---
 # **1.03.Kitin.Manelli — MANELLI (CEREBRAL & DIPLOMATIC EXPRESSION) (*) (**)**
 

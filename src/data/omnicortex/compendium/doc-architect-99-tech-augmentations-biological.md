@@ -1,20 +1,21 @@
 ---
 id: "doc-architect-99-tech-augmentations-biological"
-name: "Tech (Augmentations): Biological"
+name: "Augmentations: Biological (Biotech)"
 fileName: "99.Tech.Augmentations.Biological.md"
 relPath: "architect/technology/augmentations/99.Tech.Augmentations.Biological.md"
 driveDocId: "1eOpwKaZNWKHOf204fBc9fU3bxlQq_73HZdLiUZm9DcQ"
-isMasterDoc: false
-masterDocId: "doc-architect-99-technology"
-category: "architect_matrix"
-parent: "doc-architect-99-technology"
-order: 43
-perspective: "architect"
-entry_type: "Tech Matrix (augmentations)"
+isMasterDoc: true
+masterDocId: "doc-architect-99-tech-augmentations-biological"
+category: "gear_catalog"
+parent: "GEAR CATALOG (PREMADE ASSETS)"
+subsection: "Augmentations"
+order: 4
+perspective: "gear"
+entry_type: "Biotech Catalog"
 tl: 3
 ml: 0
 cost: 0
-tags: ["architect","core-rules","modular-rule","technology","99.tech.augmentations.biological","matrix"]
+tags: ["gear","core-rules","source-of-truth","augmentations","99.tech.augmentations.biological","mechanics"]
 updatedAt: "2026-12-01T21:51:54.701Z"
 costs:
   bp: 0

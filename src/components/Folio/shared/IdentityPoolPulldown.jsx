@@ -616,6 +616,7 @@ export const expandFeatureGroupPatterns = (recommendedFeatures = [], allFeatures
     if (!cleanStr) return;
 
     const lower = cleanStr.toLowerCase();
+    const spaceLower = lower.replace(/[_-]+/g, ' ');
 
     // 1. Direct Feature Match
     let directFeat = nameToFeatMap.get(lower) || nameToFeatMap.get(normalizeTraitName(cleanStr).toLowerCase());
@@ -636,8 +637,27 @@ export const expandFeatureGroupPatterns = (recommendedFeatures = [], allFeatures
     // 2. Group / Wildcard / Line Expressions
     let matchedGroup = false;
 
+    // All / Any Feature Wildcard
+    if (spaceLower === 'cat all features' || spaceLower === 'all features' || spaceLower === 'any feature' || spaceLower === 'any features') {
+      matchedGroup = true;
+      packageNotes.push(cleanStr);
+      catalog.forEach(f => {
+        const fName = f.name || f.title;
+        const fCat = f.category || 'General';
+        groupFiltersFound.add(fCat);
+        if (!expandedItemsMap.has(fName.toLowerCase())) {
+          expandedItemsMap.set(fName.toLowerCase(), {
+            ...f,
+            name: fName,
+            groupLabel: fCat,
+            sourceTag: fCat
+          });
+        }
+      });
+    }
+
     // Acute Sense Line
-    if (lower.includes('acute') || lower.includes('senses line') || lower.includes('sense line')) {
+    if (spaceLower.includes('acute') || spaceLower.includes('senses line') || spaceLower.includes('sense line')) {
       matchedGroup = true;
       packageNotes.push(cleanStr);
       groupFiltersFound.add('Acute Senses');
@@ -661,7 +681,7 @@ export const expandFeatureGroupPatterns = (recommendedFeatures = [], allFeatures
     // Category matches
     FEATURE_CATEGORIES.forEach(cat => {
       const catLower = cat.toLowerCase();
-      if (lower === catLower || lower.includes(`${catLower} feature`) || lower.includes(`${catLower} features`)) {
+      if (spaceLower === catLower || spaceLower.includes(`${catLower} feature`) || spaceLower.includes(`${catLower} features`)) {
         matchedGroup = true;
         packageNotes.push(cleanStr);
         groupFiltersFound.add(cat);
@@ -1066,7 +1086,9 @@ export const FeatureMultiselectPulldown = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [viewMode, setViewMode] = useState('recommended'); // 'recommended' | 'all'
+  const [viewMode, setViewMode] = useState(() => {
+    return (recommendedFeatures && recommendedFeatures.length > 0) ? 'recommended' : 'all';
+  });
   const [activeGroupFilter, setActiveGroupFilter] = useState('All');
   const theme = THEME_STYLES[colorTheme] || THEME_STYLES.amber;
   const dropdownRef = useRef(null);
@@ -1460,7 +1482,9 @@ export const TraitMultiselectPulldown = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [viewMode, setViewMode] = useState('recommended'); // 'recommended' | 'all'
+  const [viewMode, setViewMode] = useState(() => {
+    return (recommendedFeatures && recommendedFeatures.length > 0) ? 'recommended' : 'all';
+  });
   const [activeGroupFilter, setActiveGroupFilter] = useState('All');
   const theme = THEME_STYLES[colorTheme] || THEME_STYLES.emerald;
   const dropdownRef = useRef(null);

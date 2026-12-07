@@ -37,14 +37,19 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - cat_discipline_features
+  - skill-animal-affinity
   - general-fast-heal
+  - skill-naturalist
   - general-regeneration
   - special-wild-speech
-  - skill-naturalist
 disadvantages: []
 stigma: 'Xeno (-2 CP), Fae (-2 CP)'
-size_notes: 'Diminutive (max 5 in / 12.7 cm; +8 AGI, -8 STR, +8 Size Combat Mod bundled in Diminutive).'
-movement_notes: 30 ft (10 m) Flightspeed (Good Hover via dragonfly wings) & 10 ft (3 m) Groundspeed.
+size_notes: >-
+  Diminutive (max 5 in / 12.7 cm; +8 AGI, -8 STR, +8 Size Combat Mod bundled in
+  Diminutive).
+movement_notes: >-
+  30 ft (10 m) Flightspeed (Good Hover via dragonfly wings) & 10 ft (3 m)
+  Groundspeed.
 tech_level: '1'
 meta_level: '5'
 homeworld: Verdant Sanctuaries & Pocket-Dimension Enclaves
@@ -68,11 +73,21 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: cat_discipline_features'
+  - target: skill-animal-affinity
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-animal-affinity'
   - target: general-fast-heal
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-fast-heal'
+  - target: skill-naturalist
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-naturalist'
   - target: general-regeneration
     type: feature
     value: 1
@@ -83,11 +98,16 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-wild-speech'
-  - target: skill-naturalist
-    type: feature
+  - target: trait-animal-affinity
+    type: trait
     value: 1
     mode: recommended
-    description: 'Recommended Feature: skill-naturalist'
+    description: 'Recommended Species Trait: trait-animal-affinity'
+  - target: trait-immortal
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-immortal'
 traits:
   - trait-asi-base-traits
   - trait-awakened-nature
@@ -114,8 +134,17 @@ recommended_occupations:
 keywords: 'fey, immortal, glamour, illusions, flight, radiance, nature-magic, trickster'
 negative_keywords: 'cold-iron, heavy-machinery, industrial, blunt, scientific-rigor'
 description: >-
-  Diminutive five-inch winged fey channeling innate Nature Resonance to harmonize flora, spores, and
-  micro-ecosystems.
+  Diminutive five-inch winged fey channeling innate Nature Resonance to
+  harmonize flora, spores, and micro-ecosystems.
+recommended_traits:
+  - trait-animal-affinity
+  - trait-immortal
+recommended_skills:
+  - Attune
+  - Nature
+  - Stealth
+  - Acting
+  - Diplomacy
 ---
 # **1.03.Asi.Fey — FEY (DIMINUTIVE ANTHROPOMORPHIC ASI)**
 

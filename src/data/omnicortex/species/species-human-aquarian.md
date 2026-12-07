@@ -29,17 +29,21 @@ bonus_recommended_features: 0
 bonus_feature_choices:
   - 1 Granted Feature of Choice
 recommended_features:
+  - general-camouflage
   - special-darksight
   - general-echolocation
-  - general-swimmer
-  - general-quick
   - ability-environmental-adaptation
   - ability-great-fortitude
   - special-low-light-vision
+  - general-quick
+  - special-resistance
+  - general-swimmer
 disadvantages:
   - disadvantage-species-tiburon-taboo
 stigma: 'Minor Appearance (-1 CP), Aquatic Xeno (-2 CP)'
-stigma_notes: Also carries -5 CP Tiburon Syndrome Taboo (carnivorous frenzy risk if consuming mammalian meat).
+stigma_notes: >-
+  Also carries -5 CP Tiburon Syndrome Taboo (carnivorous frenzy risk if
+  consuming mammalian meat).
 tech_level: '3'
 meta_level: '3'
 homeworld: Aquarius (Dracon Dynasty)
@@ -58,6 +62,11 @@ modifiers:
     value: 1
     mode: inherent
     description: 'Species Disadvantage: disadvantage-species-tiburon-taboo'
+  - target: general-camouflage
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-camouflage'
   - target: special-darksight
     type: feature
     value: 1
@@ -68,16 +77,6 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-echolocation'
-  - target: general-swimmer
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-swimmer'
-  - target: general-quick
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-quick'
   - target: ability-environmental-adaptation
     type: feature
     value: 1
@@ -93,6 +92,61 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-low-light-vision'
+  - target: general-quick
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quick'
+  - target: special-resistance
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-resistance'
+  - target: general-swimmer
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-swimmer'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-bodyform-mutation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-mutation'
+  - target: trait-chameleon
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-chameleon'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-exoskeleton-partial
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-exoskeleton-partial'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-quick
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-quick'
+  - target: trait-swimmer-species
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-swimmer-species'
 traits:
   - trait-adapted
   - trait-amphibious
@@ -116,8 +170,18 @@ recommended_occupations:
 keywords: 'aquatic, hydro-thrusters, diving, coastal-settler, pelagic-life'
 negative_keywords: 'arid-desert, heavy-foundry, claustrophobia'
 description: >-
-  Indigenous pelagic humanoids of Aquarius adapted for deep-ocean life, carrying ancient predatory
-  neurochemistry governed by the Tiburon Taboo.
+  Indigenous pelagic humanoids of Aquarius adapted for deep-ocean life, carrying
+  ancient predatory neurochemistry governed by the Tiburon Taboo.
+recommended_traits:
+  - trait-bodyform-adaptation
+  - trait-bodyform-mutation
+  - trait-chameleon
+  - trait-dark-sight
+  - trait-exoskeleton-partial
+  - trait-low-light-vision
+  - trait-quick
+  - trait-swimmer-species
+recommended_skills: []
 ---
 # **1.03.Humans.Aquarian — AQUARIAN (AQUARIUS NATIVE) (D)**
 

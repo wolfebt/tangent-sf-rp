@@ -35,13 +35,16 @@ bonus_features: 0
 bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
+  - special-acute-sense
+  - special-analytical-sense
   - skill-attractive
   - skill-deceitful
   - skill-entertaining
   - skill-persuasive
+  - special-sense
   - skill-social
   - skill-trustworthy
-  - special-sense
+  - special-uncanny-sense
 disadvantages: []
 stigma: Shifter (-2 CP)
 tech_level: '3'
@@ -62,6 +65,16 @@ modifiers:
     value: 5
     mode: bonus_pool
     description: +5 Skill Points
+  - target: special-acute-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-acute-sense'
+  - target: special-analytical-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-analytical-sense'
   - target: skill-attractive
     type: feature
     value: 1
@@ -82,6 +95,11 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-persuasive'
+  - target: special-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-sense'
   - target: skill-social
     type: feature
     value: 1
@@ -92,11 +110,46 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-trustworthy'
-  - target: special-sense
+  - target: special-uncanny-sense
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-sense'
+    description: 'Recommended Feature: special-uncanny-sense'
+  - target: trait-advanced-sense
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-advanced-sense'
+  - target: trait-alter-form-adv
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-alter-form-adv'
+  - target: trait-bodyform-adaptation
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-bodyform-adaptation'
+  - target: trait-chameleon
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-chameleon'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-low-light-vision
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-low-light-vision'
+  - target: trait-obfuscate
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-obfuscate'
 traits:
   - trait-alter-form-minor
 species_traits:
@@ -122,8 +175,21 @@ recommended_occupations:
 keywords: 'hybrid-shifter, persona-mimic, social-chameleon, subtle, disguise'
 negative_keywords: 'obvious, honest, rigid, static-features'
 description: >-
-  Human-Doppelganger hybrids retaining subtle at-will humanoid cosmetic shifting (+5 Disguise) and
-  social adaptability.
+  Human-Doppelganger hybrids retaining subtle at-will humanoid cosmetic shifting
+  (+5 Disguise) and social adaptability.
+recommended_traits:
+  - trait-advanced-sense
+  - trait-alter-form-adv
+  - trait-bodyform-adaptation
+  - trait-chameleon
+  - trait-dark-sight
+  - trait-low-light-vision
+  - trait-obfuscate
+recommended_skills:
+  - Disguise
+  - Bluff
+  - Diplomacy
+  - Insight
 ---
 # **1.03.Humans.Changeling — CHANGELING (DOPPELGANGER HYBRID)**
 

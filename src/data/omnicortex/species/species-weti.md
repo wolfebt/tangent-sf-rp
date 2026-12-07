@@ -37,15 +37,27 @@ bonus_recommended_features: 0
 bonus_feature_choices: []
 recommended_features:
   - special-acute-sense
-  - special-danger-sense
+  - special-darksight
+  - general-double-jointed
+  - skill-gearhead
+  - general-nimble-moves
+  - general-quicker
+  - general-quickest
   - general-runner
-  - general-tracker
   - skill-self-sufficient
+  - skill-skill-focus
+  - special-sneak-attack
+  - general-tracker
+  - special-uncanny-sense
   - physical-wall-crawler
 disadvantages: []
 stigma: 'Severe Beast (-4 CP), Typical Xeno (-2 CP)'
-size_notes: 'Tiny (~2 ft / 0.61 m; +4 AGI, -4 STR, +4 Combat Mod, +8 Stealth, -2 CR x0.50 Tiny gear cost).'
-movement_notes: '30 ft (10 m) Groundspeed (Tiny 20 ft + 10 ft Quick, +1 Initiative) & 30 ft (10 m) Climbspeed.'
+size_notes: >-
+  Tiny (~2 ft / 0.61 m; +4 AGI, -4 STR, +4 Combat Mod, +8 Stealth, -2 CR x0.50
+  Tiny gear cost).
+movement_notes: >-
+  30 ft (10 m) Groundspeed (Tiny 20 ft + 10 ft Quick, +1 Initiative) & 30 ft (10
+  m) Climbspeed.
 tech_level: '3'
 meta_level: '3'
 homeworld: High-Canopy Jungle Homeworld & Hub Station Conduits
@@ -69,31 +81,96 @@ modifiers:
     value: 1
     mode: recommended
     description: 'Recommended Feature: special-acute-sense'
-  - target: special-danger-sense
+  - target: special-darksight
     type: feature
     value: 1
     mode: recommended
-    description: 'Recommended Feature: special-danger-sense'
+    description: 'Recommended Feature: special-darksight'
+  - target: general-double-jointed
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-double-jointed'
+  - target: skill-gearhead
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-gearhead'
+  - target: general-nimble-moves
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-nimble-moves'
+  - target: general-quicker
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quicker'
+  - target: general-quickest
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-quickest'
   - target: general-runner
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: general-runner'
-  - target: general-tracker
-    type: feature
-    value: 1
-    mode: recommended
-    description: 'Recommended Feature: general-tracker'
   - target: skill-self-sufficient
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: skill-self-sufficient'
+  - target: skill-skill-focus
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: skill-skill-focus'
+  - target: special-sneak-attack
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-sneak-attack'
+  - target: general-tracker
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: general-tracker'
+  - target: special-uncanny-sense
+    type: feature
+    value: 1
+    mode: recommended
+    description: 'Recommended Feature: special-uncanny-sense'
   - target: physical-wall-crawler
     type: feature
     value: 1
     mode: recommended
     description: 'Recommended Feature: physical-wall-crawler'
+  - target: trait-acute-senses
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-acute-senses'
+  - target: trait-adapted
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-adapted'
+  - target: trait-dark-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-dark-sight'
+  - target: trait-leaper
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-leaper'
+  - target: trait-thermal-sight
+    type: trait
+    value: 1
+    mode: recommended
+    description: 'Recommended Species Trait: trait-thermal-sight'
 traits:
   - trait-climber
   - trait-tail
@@ -119,8 +196,20 @@ recommended_occupations:
 keywords: '18-inch-simian, duct-repair, gremlin-mechanic, tiny-infiltrator, hyper-agile'
 negative_keywords: 'heavy-combat, high-strength, lumbering'
 description: >-
-  Two-foot-tall arboreal simian engineers thriving inside Hub Station maintenance labyrinths with
-  30-ft climbing speed and ten technical skills.
+  Two-foot-tall arboreal simian engineers thriving inside Hub Station
+  maintenance labyrinths with 30-ft climbing speed and ten technical skills.
+recommended_traits:
+  - trait-acute-senses
+  - trait-adapted
+  - trait-dark-sight
+  - trait-leaper
+  - trait-thermal-sight
+recommended_skills:
+  - Engineer
+  - Sabotage
+  - Stealth
+  - Acrobatics
+  - Mechanic
 ---
 # **1.03.Weti — WETI (TINY ARBOREAL SIMIAN ENGINEERS & HUB STATION LABYRINTH DWELLERS)**
 
