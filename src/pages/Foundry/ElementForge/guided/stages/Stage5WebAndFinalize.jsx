@@ -131,12 +131,12 @@ export default function Stage5WebAndFinalize({
                 key={sug.assetId}
                 className="p-3 rounded-xl bg-slate-950/85 border border-slate-800 flex items-center justify-between gap-2"
               >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-mono font-bold text-white truncate">
-                      {sug.assetTitle}
-                    </span>
-                    <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-slate-900 border border-slate-700 text-cyan-300 uppercase shrink-0">
+                <div className="min-w-0 flex-1 space-y-1">
+                  <span className="text-xs font-mono font-bold text-white break-words whitespace-normal leading-snug block">
+                    {sug.assetTitle}
+                  </span>
+                  <div>
+                    <span className="inline-block text-[9px] font-mono px-1.5 py-0.2 rounded bg-slate-900 border border-slate-700 text-cyan-300 uppercase">
                       {sug.assetType}
                     </span>
                   </div>

@@ -281,19 +281,21 @@ export const StoryElementsDrawer = ({
                 className="group p-2.5 bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/50 rounded-xl transition-all shadow-sm flex flex-col gap-1.5 cursor-grab active:cursor-grabbing relative"
               >
                 {/* Header row */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-slate-400 group-hover:text-cyan-400 transition-colors">
+                <div className="space-y-1">
+                  <div className="flex items-start gap-2 min-w-0">
+                    <span className="text-slate-400 group-hover:text-cyan-400 transition-colors shrink-0 mt-0.5">
                       <Move size={12} />
                     </span>
-                    <span className="font-bold text-xs text-slate-200 group-hover:text-cyan-300 truncate font-mono">
+                    <span className="font-bold text-xs text-slate-200 group-hover:text-cyan-300 font-mono break-words whitespace-normal leading-snug flex-1 min-w-0">
                       {item.name || item.title || 'Untitled Element'}
                     </span>
                   </div>
 
-                  <span className={`text-[10px] px-2 py-0.5 rounded-full border font-mono font-bold uppercase tracking-wider shrink-0 ${pillStyle}`}>
-                    {item.type || 'Element'}
-                  </span>
+                  <div className="pl-5">
+                    <span className={`inline-block text-[10px] px-2 py-0.5 rounded-full border font-mono font-bold uppercase tracking-wider ${pillStyle}`}>
+                      {item.type || 'Element'}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Summary / Description preview */}

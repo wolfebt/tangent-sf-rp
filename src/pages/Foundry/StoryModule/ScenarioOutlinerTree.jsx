@@ -158,7 +158,7 @@ export const TreeNode = ({
           <div className="absolute bottom-0 left-0 right-0 h-1 bg-cyan-400 shadow-[0_0_8px_#22d3ee] z-10" />
         )}
 
-        <div className="flex items-center gap-1.5 min-w-0 pr-2">
+        <div className="flex items-start gap-1.5 min-w-0 flex-1 pr-2">
           <span 
             className={`w-3.5 text-center text-[11px] text-slate-400 shrink-0 ${hasChildren ? 'hover:text-cyan-300' : 'opacity-0'}`}
             onClick={(e) => { e.stopPropagation(); setIsExpanded(!isExpanded); }}
@@ -168,11 +168,11 @@ export const TreeNode = ({
           <span className="text-slate-600 hover:text-cyan-400 text-[10px] cursor-grab active:cursor-grabbing shrink-0" title="Drag to reorder">
             ⣿
           </span>
-          <div className="flex flex-col min-w-0 items-start">
+          <div className="flex flex-col min-w-0 flex-1 items-start">
             <span className={`inline-block px-1.5 py-0.2 text-[8px] font-extrabold uppercase tracking-wider rounded border leading-tight mb-0.5 shadow-sm ${getTypePillStyle(node.type)}`}>
               {node.type || 'Element'}
             </span>
-            <span className="text-xs font-medium whitespace-nowrap truncate max-w-[170px] text-slate-200">
+            <span className="text-xs font-medium break-words whitespace-normal leading-snug text-slate-200">
               {node.title || 'Untitled'}
             </span>
           </div>
@@ -596,25 +596,28 @@ export const ScenarioOutlinerRail = ({
             : 'bg-slate-950/70 border-slate-800 hover:border-slate-700 hover:bg-slate-900/60'
         }`}
       >
-        <div className="flex items-center justify-between gap-1">
-          <div className="flex items-center gap-1.5 min-w-0 flex-1">
-            <span className="text-slate-600 hover:text-cyan-400 cursor-grab active:cursor-grabbing text-xs shrink-0" title="Drag onto Story Canvas to link">
-              <GripVertical size={13} />
-            </span>
-            <span className={`text-[8px] font-extrabold uppercase tracking-wider px-1.5 py-0.2 rounded border shrink-0 ${getTypePillStyle(elem.type)}`}>
-              {elem.type || 'Custom'}
-            </span>
-            <span 
-              className="text-xs font-bold text-slate-200 truncate cursor-pointer hover:text-cyan-300 flex-1"
-              title="Click to edit element details in-situ"
-              onClick={() => {
-                setEditingModalElement(elem);
-                setIsEditElementModalOpen(true);
-              }}
-            >
-              {elem.title || 'Untitled'}
-            </span>
-          </div>
+        {/* Row 1: Drag handle + full wrapping element name */}
+        <div className="flex items-start gap-1.5 min-w-0">
+          <span className="text-slate-600 hover:text-cyan-400 cursor-grab active:cursor-grabbing text-xs shrink-0 mt-0.5" title="Drag onto Story Canvas to link">
+            <GripVertical size={13} />
+          </span>
+          <span
+            className="text-xs font-bold text-slate-200 break-words whitespace-normal leading-snug cursor-pointer hover:text-cyan-300 flex-1 min-w-0"
+            title="Click to edit element details in-situ"
+            onClick={() => {
+              setEditingModalElement(elem);
+              setIsEditElementModalOpen(true);
+            }}
+          >
+            {elem.title || 'Untitled'}
+          </span>
+        </div>
+
+        {/* Row 2: Type badge + action icons directly beneath title */}
+        <div className="flex items-center justify-between gap-1.5 pl-4">
+          <span className={`text-[8px] font-extrabold uppercase tracking-wider px-1.5 py-0.2 rounded border shrink-0 ${getTypePillStyle(elem.type)}`}>
+            {elem.type || 'Custom'}
+          </span>
 
           <div className="flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity shrink-0">
             <button

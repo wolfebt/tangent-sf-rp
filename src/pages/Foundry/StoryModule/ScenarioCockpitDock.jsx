@@ -914,13 +914,15 @@ export const ScenarioCockpitDockPanel = ({
                           : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-1">
-                        <span className={`text-[8px] font-extrabold uppercase tracking-wider px-1.5 py-0.2 rounded border ${getTypePillStyle(elem.type)}`}>
-                          {elem.type || 'Custom'}
-                        </span>
-                        <span className="text-xs font-bold text-slate-200 truncate flex-1 ml-1.5">
+                      <div className="space-y-1">
+                        <div className="text-xs font-bold text-slate-200 break-words whitespace-normal leading-snug">
                           {elem.title || 'Untitled'}
-                        </span>
+                        </div>
+                        <div>
+                          <span className={`inline-block text-[8px] font-extrabold uppercase tracking-wider px-1.5 py-0.2 rounded border ${getTypePillStyle(elem.type)}`}>
+                            {elem.type || 'Custom'}
+                          </span>
+                        </div>
                       </div>
 
                       {elem.content && (

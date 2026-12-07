@@ -285,21 +285,23 @@ export default function AssetHubDeck({
                           key={elem.id}
                           className="p-2 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-indigo-500/60 flex items-center justify-between gap-2 transition-colors"
                         >
-                          <div className="flex items-center gap-2 min-w-0 flex-1">
-                            <span className={`text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded border ${getTypePillStyle(elem.type)}`}>
-                              {elem.type}
-                            </span>
-                            <span className="text-[8px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
-                              {originLabel}
-                            </span>
-                            <span className="text-xs font-bold text-slate-200 truncate">
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <div className="text-xs font-bold text-slate-200 break-words whitespace-normal leading-snug">
                               {elem.title || elem.name || 'Untitled'}
-                            </span>
-                            {elem.fields?.archetype && (
-                              <span className="text-[10px] text-slate-400 truncate hidden sm:inline">
-                                • {elem.fields.archetype}
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className={`text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded border ${getTypePillStyle(elem.type)}`}>
+                                {elem.type}
                               </span>
-                            )}
+                              <span className="text-[8px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                                {originLabel}
+                              </span>
+                              {elem.fields?.archetype && (
+                                <span className="text-[10px] text-slate-400 break-words whitespace-normal">
+                                  • {elem.fields.archetype}
+                                </span>
+                              )}
+                            </div>
                           </div>
                           <button
                             type="button"
@@ -355,19 +357,21 @@ export default function AssetHubDeck({
                     className="p-3 rounded-xl border border-slate-800 bg-slate-950/80 hover:border-slate-700 transition-all space-y-2.5"
                   >
                     {/* Top Row: Asset Identity & Importance Buttons */}
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <div className="flex items-center gap-2 min-w-0 flex-1">
-                        <span className={`text-[8px] font-black uppercase px-2 py-0.5 rounded-md border ${getTypePillStyle(asset.assetType)}`}>
-                          {asset.assetType}
-                        </span>
-                        <span className="text-xs font-bold text-white truncate">
+                    <div className="flex items-start justify-between gap-2 flex-wrap">
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="text-xs font-bold text-white break-words whitespace-normal leading-snug">
                           {asset.assetTitle}
-                        </span>
-                        {foundCatalogItem?.fields?.oneLinePitch && (
-                          <span className="text-[10px] text-slate-400 italic truncate max-w-xs hidden md:inline">
-                            — "{foundCatalogItem.fields.oneLinePitch}"
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className={`text-[8px] font-black uppercase px-2 py-0.5 rounded-md border ${getTypePillStyle(asset.assetType)}`}>
+                            {asset.assetType}
                           </span>
-                        )}
+                          {foundCatalogItem?.fields?.oneLinePitch && (
+                            <span className="text-[10px] text-slate-400 italic truncate max-w-xs hidden md:inline">
+                              — "{foundCatalogItem.fields.oneLinePitch}"
+                            </span>
+                          )}
+                        </div>
                       </div>
 
                       {/* Importance Tier Pills */}

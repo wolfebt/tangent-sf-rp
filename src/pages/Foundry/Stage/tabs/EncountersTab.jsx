@@ -232,7 +232,7 @@ export default function EncountersTab() {
                   }`}
                 >
                   <div className="min-w-0">
-                    <div className="text-xs font-bold text-slate-200 truncate flex items-center gap-1.5">
+                    <div className="text-xs font-bold text-slate-200 break-words whitespace-normal leading-snug flex flex-wrap items-center gap-1.5">
                       <span>{enc.label || enc.name}</span>
                       <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">
                         {(enc.tokenElementIds || []).length} units

@@ -87,12 +87,12 @@ export const GraphNodeCard = ({
       {/* ── CARD HEADER (DRAG HANDLE) ── */}
       <div
         onMouseDown={(e) => onMouseDown && onMouseDown(e, node)}
-        className="p-2.5 px-3 border-b border-slate-800/80 bg-slate-950/70 rounded-t-2xl flex items-center justify-between cursor-move"
+        className="p-2.5 px-3 border-b border-slate-800/80 bg-slate-950/70 rounded-t-2xl space-y-1.5 cursor-move"
       >
-        <div className="flex items-center gap-2 min-w-0 flex-1">
+        <div className="flex items-start gap-2 min-w-0">
           {/* Status Dot / Playhead Pulse */}
           <span
-            className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+            className={`w-2.5 h-2.5 rounded-full shrink-0 mt-1 ${
               isPlayheadCurrent
                 ? 'bg-emerald-400 animate-ping'
                 : isSelected
@@ -103,18 +103,20 @@ export const GraphNodeCard = ({
           />
 
           {/* Title */}
-          <span className="text-[11.5px] font-mono font-bold text-slate-100 truncate uppercase tracking-wide">
+          <span className="text-[11.5px] font-mono font-bold text-slate-100 break-words whitespace-normal leading-snug uppercase tracking-wide flex-1 min-w-0">
             {node.title || 'Untitled Scenario'}
           </span>
         </div>
 
-        {/* Type Badge */}
-        <span
-          className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-md border shrink-0 uppercase tracking-wider flex items-center gap-1 ${typeConfig.badgeClass}`}
-        >
-          <span>{typeConfig.icon}</span>
-          <span>{node.type || 'Scene'}</span>
-        </span>
+        {/* Type Badge beneath title */}
+        <div className="pl-4">
+          <span
+            className={`inline-flex text-[9px] font-mono font-bold px-2 py-0.5 rounded-md border uppercase tracking-wider items-center gap-1 ${typeConfig.badgeClass}`}
+          >
+            <span>{typeConfig.icon}</span>
+            <span>{node.type || 'Scene'}</span>
+          </span>
+        </div>
       </div>
 
       {/* ── CARD BODY (DETAILED VS COMPACT) ── */}

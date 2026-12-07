@@ -334,7 +334,7 @@ export const TrapsAndHazardsWorkbench = ({
                     }`}
                   >
                     <div>
-                      <div className="font-bold text-xs text-white line-clamp-1">
+                      <div className="font-bold text-xs text-white break-words whitespace-normal leading-snug">
                         {obj.label || obj.name || 'Hazard Node'}
                       </div>
                       <div className="text-[10px] text-slate-400 font-mono mt-0.5">

@@ -1066,7 +1066,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                           key={id}
                           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 text-[10px] font-bold max-w-full"
                         >
-                          <span className="truncate max-w-[140px]">{asset.title}</span>
+                          <span className="break-words whitespace-normal leading-snug">{asset.title}</span>
                           <button
                             type="button"
                             onClick={() => toggleGraphElement(id)}
@@ -1108,7 +1108,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                               className="accent-emerald-500 rounded shrink-0 cursor-pointer"
                             />
                             <div className="min-w-0 flex-1">
-                              <div className="text-xs font-bold text-slate-200 truncate" title={asset.title}>
+                              <div className="text-xs font-bold text-slate-200 break-words whitespace-normal leading-snug" title={asset.title}>
                                 {asset.title}
                               </div>
                               <div className="flex items-center gap-1.5 mt-0.5">
@@ -1176,10 +1176,10 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                         className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/40 flex items-center justify-between gap-2"
                       >
                         <div className="min-w-0 flex-1 space-y-0.5">
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-100">
-                            <span className="truncate max-w-[115px]">{s.sourceAsset.title}</span>
+                          <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-100">
+                            <span className="break-words whitespace-normal leading-snug">{s.sourceAsset.title}</span>
                             <ArrowRight size={11} style={{ color: relMeta.color }} className="shrink-0" />
-                            <span className="truncate max-w-[115px]">{s.targetAsset.title}</span>
+                            <span className="break-words whitespace-normal leading-snug">{s.targetAsset.title}</span>
                           </div>
                           <div className="text-[10px] text-slate-400 font-sans truncate">
                             <span
@@ -1481,7 +1481,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                         onMouseUp={(e) => handleCardMouseUp(e, node)}
                         style={{
                           width: `${CARD_WIDTH}px`,
-                          height: `${CARD_HEIGHT}px`,
+                          minHeight: `${CARD_HEIGHT}px`,
                           transform: `translate(${pos.x - CARD_WIDTH / 2}px, ${pos.y - CARD_HEIGHT / 2}px)`,
                           borderLeftColor: catMeta.accent,
                           borderLeftWidth: '3px'
@@ -1526,7 +1526,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                         {/* Asset Title & 1-Line Pitch */}
                         <div className="min-w-0">
                           <div
-                            className="text-xs font-bold text-slate-100 truncate leading-tight"
+                            className="text-xs font-bold text-slate-100 break-words whitespace-normal leading-snug"
                             title={node.title}
                           >
                             {node.title}

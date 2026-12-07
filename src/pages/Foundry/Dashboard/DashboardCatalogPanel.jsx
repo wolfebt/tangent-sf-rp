@@ -1413,7 +1413,7 @@ const ActivityBlock = ({ title, icon, color, items = [], onItemClick }) => {
             {icon}
           </div>
           <div className="min-w-0">
-            <span className="text-xs font-semibold text-slate-200 truncate block">
+            <span className="text-xs font-semibold text-slate-200 break-words whitespace-normal leading-snug block">
               {title}: <span style={{ color }}>"{latestItem.title}"</span>
             </span>
             <span className="text-[10px] text-slate-500 font-mono">
@@ -1435,7 +1435,7 @@ const ActivityBlock = ({ title, icon, color, items = [], onItemClick }) => {
               onClick={() => onItemClick && onItemClick(item)}
               className="text-xs text-slate-400 hover:text-cyan-300 flex items-center justify-between cursor-pointer py-1 group transition-colors"
             >
-              <span className="truncate pr-2 group-hover:underline">{item.title}</span>
+              <span className="break-words whitespace-normal leading-snug pr-2 group-hover:underline">{item.title}</span>
               <span className="text-[10px] text-slate-500 font-mono shrink-0">
                 {item.date ? new Date(item.date).toLocaleDateString() : ''}
               </span>

@@ -127,8 +127,8 @@ export function DbmBulkPinModal({
                     {isSelected ? <CheckSquare size={16} /> : <Square size={16} />}
                   </div>
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold truncate text-sm">{item.title || item.name}</span>
+                    <span className="font-bold text-sm break-words whitespace-normal leading-snug block">{item.title || item.name}</span>
+                    <div className="flex flex-wrap items-center gap-1.5 mt-1">
                       <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-slate-400 uppercase font-mono">
                         {item.dbmCategory || activeType}
                       </span>
