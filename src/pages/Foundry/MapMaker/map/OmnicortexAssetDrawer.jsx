@@ -195,11 +195,11 @@ export const OmnicortexAssetDrawer = ({
                   className="p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-850 border border-slate-800 hover:border-cyan-500/60 transition-all flex items-center justify-between gap-2.5 cursor-grab active:cursor-grabbing group shadow-sm"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 mb-0.5">
-                      <span className="text-xs font-mono font-bold text-slate-100 uppercase truncate">
+                    <div className="mb-1">
+                      <span className="text-xs font-mono font-bold text-slate-100 uppercase whitespace-normal break-words leading-snug block">
                         {name}
                       </span>
-                      <span className="px-1.5 py-0.2 rounded bg-cyan-950 border border-cyan-500/30 text-[8px] font-mono text-cyan-300 font-bold uppercase">
+                      <span className="mt-0.5 inline-block px-1.5 py-0.2 rounded bg-cyan-950 border border-cyan-500/30 text-[8px] font-mono text-cyan-300 font-bold uppercase">
                         {cat}
                       </span>
                     </div>

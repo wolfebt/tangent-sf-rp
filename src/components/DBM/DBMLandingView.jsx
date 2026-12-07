@@ -191,7 +191,7 @@ export const DBMLandingView = ({ parentKey, onNavigateToSubItem, dbData = {} }) 
       </div>
 
       {/* Compact Responsive Sub-Category Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(250px,100%),1fr))] gap-2.5 sm:gap-3">
         {subItems.map(subKey => {
           const subConfig = categoryConfig[subKey];
           if (!subConfig) return null;
@@ -206,30 +206,34 @@ export const DBMLandingView = ({ parentKey, onNavigateToSubItem, dbData = {} }) 
               className="bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/70 p-3 sm:p-3.5 rounded-xl cursor-pointer transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(34,211,238,0.15)] flex flex-col justify-between group text-left shadow-sm select-none"
             >
               <div>
-                {/* Card Top Row: Icon + Title + Count Badge */}
-                <div className="flex items-start justify-between gap-2 min-w-0">
-                  <div className="flex items-center gap-2 min-w-0 flex-1">
-                    <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-base shrink-0 group-hover:scale-105 group-hover:border-cyan-500/50 transition-all shadow-inner">
-                      {meta.icon || DEFAULT_ICONS[subKey] || '📂'}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-cyan-300 transition-colors uppercase tracking-wide truncate">
-                        {subConfig.label}
-                      </h3>
-                      {meta.pill && (
-                        <span className="text-[9px] font-mono text-slate-500 uppercase tracking-tight block">
-                          {meta.pill}
-                        </span>
-                      )}
-                    </div>
+                {/* Card Top Row: Icon + Full Wrapping Title */}
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-base shrink-0 group-hover:scale-105 group-hover:border-cyan-500/50 transition-all shadow-inner">
+                    {meta.icon || DEFAULT_ICONS[subKey] || '📂'}
                   </div>
-
-                  {count !== null && (
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded font-bold bg-slate-900 text-slate-300 border border-slate-700/80 shrink-0 group-hover:border-cyan-500/40 group-hover:text-cyan-300 transition-colors">
-                      {count} {count === 1 ? 'entry' : 'entries'}
-                    </span>
-                  )}
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-cyan-300 transition-colors uppercase tracking-wide whitespace-normal break-words leading-snug">
+                      {subConfig.label}
+                    </h3>
+                  </div>
                 </div>
+
+                {/* Metadata Pill + Count Badge Row */}
+                {(meta.pill || count !== null) && (
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 mt-1.5">
+                    {meta.pill ? (
+                      <span className="text-[9px] font-mono text-slate-500 uppercase tracking-tight">
+                        {meta.pill}
+                      </span>
+                    ) : <span />}
+
+                    {count !== null && (
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded font-bold bg-slate-900 text-slate-300 border border-slate-700/80 shrink-0 group-hover:border-cyan-500/40 group-hover:text-cyan-300 transition-colors">
+                        {count} {count === 1 ? 'entry' : 'entries'}
+                      </span>
+                    )}
+                  </div>
+                )}
 
                 {/* Description Excerpt */}
                 <p className="text-[11px] text-slate-400 leading-snug line-clamp-2 mt-2 font-sans">

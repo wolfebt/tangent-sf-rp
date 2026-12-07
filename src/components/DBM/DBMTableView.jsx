@@ -212,7 +212,7 @@ const WIDE_TEXT_COLS = new Set([
 ]);
 
 const getCatalogColumnMinWidth = (colKey, fieldDef) => {
-  if (colKey === 'name') return 260;
+  if (colKey === 'name') return 300;
   if (colKey === 'build_cost') return 170;
   const label = fieldDef?.label || colKey.replace(/_/g, ' ');
   const labelNeed = Math.min(240, Math.ceil(label.length * 7.6) + 34);
@@ -260,28 +260,32 @@ const CatalogVirtualRow = ({
         gridTemplateColumns,
         minWidth: `${totalMinWidth}px`
       }}
-      className="hover:bg-slate-800/60 cursor-pointer transition-colors border-b border-slate-800/60 items-center text-xs text-slate-300 h-[44px] box-border select-none group"
+      className="hover:bg-slate-800/60 cursor-pointer transition-colors border-b border-slate-800/60 items-center text-xs text-slate-300 min-h-[44px] box-border select-none group"
       title={isAdmin ? "Click to open in Rules Codex Studio (Dev Mode)" : "Click to inspect entry"}
     >
       <div
-        className={`p-3 h-full font-bold text-white truncate flex items-center gap-1.5 sticky left-0 z-10 bg-slate-950 group-hover:bg-slate-800 transition-colors ${
+        className={`self-stretch py-2.5 px-3 font-bold text-white flex flex-col justify-center sticky left-0 z-10 bg-slate-950 group-hover:bg-slate-800 transition-colors ${
           isHorizontallyScrolled ? 'border-r border-cyan-500/30 shadow-[4px_0_12px_rgba(0,0,0,0.65)]' : ''
         }`}
       >
-        <span className="truncate">{item.name || 'Unnamed'}</span>
-        {creatorTag && (
-          <span className="px-1.5 py-0.5 bg-cyan-950/90 text-cyan-300 border border-cyan-500/40 rounded text-[9px] font-mono shrink-0">
-            {creatorTag}
-          </span>
-        )}
-        {!hasBuildCol && buildCheck && (
-          <span className="shrink-0 ml-auto">{renderBuildCostCell(buildCheck)}</span>
+        <span className="whitespace-normal break-words leading-snug">{item.name || 'Unnamed'}</span>
+        {(creatorTag || (!hasBuildCol && buildCheck)) && (
+          <div className="flex flex-wrap items-center gap-1.5 mt-1">
+            {creatorTag && (
+              <span className="px-1.5 py-0.5 bg-cyan-950/90 text-cyan-300 border border-cyan-500/40 rounded text-[9px] font-mono shrink-0">
+                {creatorTag}
+              </span>
+            )}
+            {!hasBuildCol && buildCheck && (
+              <span className="shrink-0">{renderBuildCostCell(buildCheck)}</span>
+            )}
+          </div>
         )}
       </div>
       {otherCols.map(col => {
         if (col === 'build_cost') {
           return (
-            <div key={col} className="p-3 h-full truncate text-xs flex items-center">
+            <div key={col} className="p-3 self-stretch truncate text-xs flex items-center">
               {renderBuildCostCell(buildCheck)}
             </div>
           );
@@ -292,7 +296,7 @@ const CatalogVirtualRow = ({
         return (
           <div
             key={col}
-            className="p-3 h-full text-slate-400 truncate text-xs flex items-center"
+            className="p-3 self-stretch text-slate-400 truncate text-xs flex items-center"
             title={typeof cellVal === 'string' ? cellVal : undefined}
           >
             <span className="truncate">{formatCellValue(cellVal)}</span>
@@ -331,23 +335,27 @@ const CatalogTableRow = ({
     <tr
       key={item.id || item.name}
       {...interactions}
-      className="hover:bg-slate-800/60 cursor-pointer transition-colors h-[44px] select-none group"
+      className="hover:bg-slate-800/60 cursor-pointer transition-colors min-h-[44px] select-none group"
       title={isAdmin ? "Click to open in Rules Codex Studio (Dev Mode)" : "Click to inspect entry"}
     >
       <td
-        className={`p-3 font-bold text-white truncate border-b border-slate-800/60 sticky left-0 z-10 bg-slate-950 group-hover:bg-slate-800 transition-colors ${
+        className={`py-2.5 px-3 font-bold text-white align-middle border-b border-slate-800/60 sticky left-0 z-10 bg-slate-950 group-hover:bg-slate-800 transition-colors ${
           isHorizontallyScrolled ? 'border-r border-cyan-500/30 shadow-[4px_0_12px_rgba(0,0,0,0.65)]' : ''
         }`}
       >
-        <div className="flex items-center gap-1.5 truncate">
-          <span className="truncate">{item.name || 'Unnamed'}</span>
-          {creatorTag && (
-            <span className="px-1.5 py-0.5 bg-cyan-950/90 text-cyan-300 border border-cyan-500/40 rounded text-[9px] font-mono shrink-0">
-              {creatorTag}
-            </span>
-          )}
-          {!hasBuildCol && buildCheck && (
-            <span className="shrink-0 ml-auto">{renderBuildCostCell(buildCheck)}</span>
+        <div className="flex flex-col justify-center">
+          <span className="whitespace-normal break-words leading-snug">{item.name || 'Unnamed'}</span>
+          {(creatorTag || (!hasBuildCol && buildCheck)) && (
+            <div className="flex flex-wrap items-center gap-1.5 mt-1">
+              {creatorTag && (
+                <span className="px-1.5 py-0.5 bg-cyan-950/90 text-cyan-300 border border-cyan-500/40 rounded text-[9px] font-mono shrink-0">
+                  {creatorTag}
+                </span>
+              )}
+              {!hasBuildCol && buildCheck && (
+                <span className="shrink-0">{renderBuildCostCell(buildCheck)}</span>
+              )}
+            </div>
           )}
         </div>
       </td>
@@ -2472,7 +2480,8 @@ export const DBMTableView = ({
         ) : displayedItems.length > 50 ? (
           <VirtualizedList
             items={displayedItems}
-            itemHeight={44}
+            itemHeight={48}
+            variableHeight={true}
             scrollContainerRef={tableScrollRef}
             onContainerScroll={handleTableScroll}
             contentMinWidth={`${totalTableMinWidth}px`}

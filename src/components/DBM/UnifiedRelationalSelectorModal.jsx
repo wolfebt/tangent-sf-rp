@@ -992,7 +992,7 @@ export const UnifiedRelationalSelectorModal = ({
                                 className="accent-cyan-500 w-3.5 h-3.5 cursor-pointer"
                               />
                             </td>
-                            <td className="py-2.5 px-3 font-bold text-slate-200">
+                            <td className="py-2.5 px-3 font-bold text-slate-200 whitespace-normal break-words leading-snug">
                               {item.name || item.id}
                             </td>
                             <td className="py-2.5 px-3 whitespace-nowrap">
@@ -1026,6 +1026,7 @@ export const UnifiedRelationalSelectorModal = ({
               <VirtualizedList
                 items={filteredItems}
                 itemHeight={84}
+                variableHeight={true}
                 resetScrollDeps={[searchTerm, categoryFilter, subcategoryFilter, attrFilter, sourceCollection, items.length]}
                 getKey={(item, index) => item.id || item.name || index}
                 containerClassName="flex-1 overflow-y-auto p-4 bg-slate-950/40"
@@ -1040,7 +1041,7 @@ export const UnifiedRelationalSelectorModal = ({
                       <div
                         key={itemKey}
                         onClick={() => toggleItem(val)}
-                        className={`p-2.5 rounded-lg border cursor-pointer transition-all flex items-start gap-3 h-[76px] box-border ${
+                        className={`p-2.5 rounded-lg border cursor-pointer transition-all flex items-start gap-3 min-h-[76px] box-border ${
                           isChecked
                             ? 'bg-cyan-950/80 border-cyan-400 text-white shadow-[0_0_12px_rgba(34,211,238,0.25)]'
                             : isCategoryGroup
@@ -1052,15 +1053,15 @@ export const UnifiedRelationalSelectorModal = ({
                           type={isMulti ? 'checkbox' : 'radio'}
                           checked={isChecked}
                           onChange={() => {}}
-                          className="mt-0.5 accent-cyan-500 w-4 h-4 cursor-pointer"
+                          className="mt-0.5 accent-cyan-500 w-4 h-4 cursor-pointer shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <div className="text-xs font-bold text-slate-100 flex items-center justify-between">
-                            <span className={`truncate pr-2 flex items-center gap-1.5 ${isCategoryGroup ? 'text-amber-300 font-semibold' : ''}`}>
-                              {isCategoryGroup && <span>📂</span>}
-                              {item.name || item.id}
-                            </span>
-                            <div className="flex items-center gap-1 shrink-0">
+                          <div className={`text-xs font-bold text-slate-100 whitespace-normal break-words leading-snug flex items-start gap-1.5 ${isCategoryGroup ? 'text-amber-300 font-semibold' : ''}`}>
+                            {isCategoryGroup && <span className="shrink-0">📂</span>}
+                            <span>{item.name || item.id}</span>
+                          </div>
+                          {(item.primaryAttrBadge || item.categoryLabel || item.type) && (
+                            <div className="flex flex-wrap items-center gap-1 mt-1">
                               {item.primaryAttrBadge && (
                                 <span className="text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-800/90 text-slate-200 border border-slate-700 shrink-0">
                                   {item.primaryAttrBadge}
@@ -1086,7 +1087,7 @@ export const UnifiedRelationalSelectorModal = ({
                                 </span>
                               )}
                             </div>
-                          </div>
+                          )}
                           {item.description && (
                             <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">{item.description}</p>
                           )}

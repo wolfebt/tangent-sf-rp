@@ -508,10 +508,10 @@ export const CortexSmartPicker = ({
                       e.preventDefault();
                       handleAdd(cand.name);
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-lg hover:bg-slate-800/90 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                    className="w-full px-2.5 py-1.5 rounded-lg hover:bg-slate-800/90 text-left flex items-start justify-between gap-2 transition-colors cursor-pointer"
                   >
-                    <div className="min-w-0 flex items-center gap-2">
-                      <span className="text-xs font-mono font-semibold text-slate-200 truncate">
+                    <div className="min-w-0 flex-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <span className="text-xs font-mono font-semibold text-slate-200 whitespace-normal break-words leading-snug">
                         {cand.name}
                       </span>
                       {cand.synergy >= 3 && (
@@ -710,13 +710,13 @@ export const CortexSmartPicker = ({
                     }`}
                   >
                     <div className="flex items-start justify-between gap-1.5">
-                      <span className="text-[11px] font-mono font-bold leading-tight flex items-center gap-1">
+                      <span className="text-[11px] font-mono font-bold leading-tight flex items-start gap-1 min-w-0 flex-1">
                         {isSelected ? (
-                          <Check size={11} className="text-emerald-400 shrink-0" />
+                          <Check size={11} className="text-emerald-400 shrink-0 mt-0.5" />
                         ) : (
-                          <Plus size={11} className="text-slate-400 shrink-0" />
+                          <Plus size={11} className="text-slate-400 shrink-0 mt-0.5" />
                         )}
-                        <span className="truncate">{cand.name}</span>
+                        <span className="whitespace-normal break-words leading-snug">{cand.name}</span>
                       </span>
                       {showDiscountTag && cand.cp !== null ? (
                         <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-950 border border-emerald-500/40 text-emerald-300 shrink-0">

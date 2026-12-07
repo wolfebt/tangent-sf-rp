@@ -466,30 +466,25 @@ export const CodexDatasetDashboard = ({
                 className="bg-slate-900/70 hover:bg-slate-900 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-4 transition-all duration-200 group flex flex-col justify-between cursor-pointer shadow-md relative"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <span className="text-[9px] font-mono px-1.5 py-0.2 rounded font-bold uppercase bg-slate-950 text-amber-400 border border-slate-800">
-                          TL {tl}
+                  <div className="flex items-start justify-between gap-2 mb-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded font-bold uppercase bg-slate-950 text-amber-400 border border-slate-800">
+                        TL {tl}
+                      </span>
+                      {item.faction_skin && (
+                        <span className="text-[9px] font-mono px-1.5 py-0.2 rounded text-slate-400 bg-slate-950 truncate max-w-[100px]">
+                          {item.faction_skin}
                         </span>
-                        {item.faction_skin && (
-                          <span className="text-[9px] font-mono px-1.5 py-0.2 rounded text-slate-400 bg-slate-950 truncate max-w-[100px]">
-                            {item.faction_skin}
-                          </span>
-                        )}
-                        {item.cp !== undefined && (
-                          <span className="text-[9px] font-mono px-1.5 py-0.2 rounded font-bold uppercase bg-blue-950 text-blue-300 border border-blue-500/30">
-                            {item.cp} CP
-                          </span>
-                        )}
-                      </div>
-                      <h3 className="font-bold text-sm text-slate-100 group-hover:text-amber-300 transition-colors truncate font-mono">
-                        {item.name || item.title || 'Untitled Blueprint'}
-                      </h3>
+                      )}
+                      {item.cp !== undefined && (
+                        <span className="text-[9px] font-mono px-1.5 py-0.2 rounded font-bold uppercase bg-blue-950 text-blue-300 border border-blue-500/30">
+                          {item.cp} CP
+                        </span>
+                      )}
                     </div>
 
                     {/* Card Actions */}
-                    <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
                       <button
                         type="button"
                         onClick={(e) => handleCopyBracketLink(e, item)}
@@ -522,6 +517,10 @@ export const CodexDatasetDashboard = ({
                       </button>
                     </div>
                   </div>
+
+                  <h3 className="font-bold text-sm text-slate-100 group-hover:text-amber-300 transition-colors font-mono whitespace-normal break-words leading-snug">
+                    {item.name || item.title || 'Untitled Blueprint'}
+                  </h3>
 
                   <p className="text-[11px] text-slate-400 mt-2 line-clamp-2 leading-relaxed">
                     {item.description || item.mechanic || item.body || 'No description logged in Omnicortex.'}
@@ -567,7 +566,7 @@ export const CodexDatasetDashboard = ({
                   onClick={() => onEditItem(item)}
                   className="hover:bg-slate-800/40 cursor-pointer transition-colors"
                 >
-                  <td className="p-3 font-bold text-slate-200 hover:text-amber-300">
+                  <td className="p-3 font-bold text-slate-200 hover:text-amber-300 whitespace-normal break-words leading-snug">
                     {item.name || item.title || 'Untitled'}
                   </td>
                   <td className="p-3 text-amber-400">

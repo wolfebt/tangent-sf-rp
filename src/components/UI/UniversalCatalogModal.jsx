@@ -1870,8 +1870,8 @@ export const UniversalCatalogModal = ({
                             <div className="flex items-center gap-2">
                               <span className={`w-2 h-2 rounded-full ${isSelected ? 'bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,1)]' : isPropertyGap ? 'bg-amber-400 shadow-[0_0_6px_rgba(245,158,11,0.8)]' : isPrereqUnmet ? 'bg-rose-500' : 'bg-slate-600'} shrink-0`} />
                               <div>
-                                <div className={`font-bold flex items-center gap-1.5 transition-colors ${isPropertyGap ? 'text-amber-200 group-hover:text-amber-100' : isPrereqUnmet ? 'text-slate-400 group-hover:text-slate-200' : 'text-slate-100 group-hover:text-cyan-300'}`}>
-                                  <span>{item.name || item.title || item.id}</span>
+                                <div className={`font-bold flex flex-wrap items-center gap-1.5 transition-colors ${isPropertyGap ? 'text-amber-200 group-hover:text-amber-100' : isPrereqUnmet ? 'text-slate-400 group-hover:text-slate-200' : 'text-slate-100 group-hover:text-cyan-300'}`}>
+                                  <span className="whitespace-normal break-words leading-snug">{item.name || item.title || item.id}</span>
                                   <PillarMarkerDots recommendations={itemPillars} />
                                   {!isPropertyItem && isPrereqUnmet ? (
                                     <span 
@@ -2108,7 +2108,7 @@ export const UniversalCatalogModal = ({
                         } : null}
                       >
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <h4 className={`font-bold text-sm line-clamp-1 transition-colors ${isPropertyGap ? 'text-amber-200 group-hover:text-amber-100' : isPrereqUnmet ? 'text-slate-400 group-hover:text-slate-100' : 'text-slate-100 group-hover:text-cyan-300'}`}>
+                          <h4 className={`font-bold text-sm whitespace-normal break-words leading-snug transition-colors ${isPropertyGap ? 'text-amber-200 group-hover:text-amber-100' : isPrereqUnmet ? 'text-slate-400 group-hover:text-slate-100' : 'text-slate-100 group-hover:text-cyan-300'}`}>
                             {item.name || item.title || item.id}
                           </h4>
                           <PillarMarkerDots recommendations={itemPillars} />
