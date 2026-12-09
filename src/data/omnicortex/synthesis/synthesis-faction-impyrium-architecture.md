@@ -16,7 +16,7 @@ modifiers: []
 - **Architectural Motifs**: Monumental Imperial Dominion / Solar Hegemony
 - **Key Environments**: Capital World (Imperial Sanctum) and sovereign sector infrastructure.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Faction: The Radiant Impyrium + Archetype: Monumental Imperial Dominion / Solar Hegemony + Sigil: The Solar Aquila
 ```

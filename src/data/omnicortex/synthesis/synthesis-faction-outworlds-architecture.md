@@ -16,7 +16,7 @@ modifiers: []
 - **Architectural Motifs**: Scavenger Frontier / Space Western
 - **Key Environments**: Capital World (Dustfall) and sovereign sector infrastructure.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Faction: The Outworlds Alliance + Archetype: Scavenger Frontier / Space Western + Sigil: The Lone Star Skull
 ```

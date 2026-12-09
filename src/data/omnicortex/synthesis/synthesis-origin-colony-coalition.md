@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Corrugated Silver, Mud Brown, Neon Pink, Rust.
 - **Tokens**: Bars, casinos, mud, rain, weapons, poverty.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Hastily erected corrugated steel shacks. Bars and gambling dens are the biggest buildings. Neon signs buzzing over mud. Armed guards. + Style: Mining Boomtown, Wild West Neon. + Palette: Corrugated Silver, Mud Brown, Neon Pink, Rust. + Tokens: Bars, casinos, mud, rain, weapons, poverty.
 ```

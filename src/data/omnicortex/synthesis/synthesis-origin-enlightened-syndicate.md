@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Lab White, Hologram Cyan, Data Blue, Chrome.
 - **Tokens**: Server racks, cables, holograms, glass, sterility.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Sterile white rooms where psychics are plugged into servers. "Magic" is quantified as data. Holographic pentagrams, neural-jacks, containment fields. + Style: Psionic Data-Center, Lab Magic. + Palette: Lab White, Hologram Cyan, Data Blue, Chrome. + Tokens: Server racks, cables, holograms, glass, sterility.
 ```

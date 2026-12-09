@@ -1,36 +1,36 @@
 /**
  * @file artistHubFramework.js
- * @description Canonical Image Prompt Framework for ADE Artist Hub (00.03 HI-FI CHROMA SSOT v6.309).
- * Aligns exclusively with HI-FI CHROMA (4k raw imagery, lowercase void black, <4,000 chars)
+ * @description Canonical Image Prompt Framework for ADE Artist Hub (00.03 HI-FI INK SSOT v6.309).
+ * Aligns exclusively with HI-FI INK (lineless graphic novel digital ink, lowercase void black, <4,000 chars)
  * and the 6 verified 00.03 Shot FORM Templates: MASTER, CLOSE-UP, CHARACTER CONCEPT SHEET,
  * ARCHITECTURAL ESTABLISHING SHOT, VEHICLE / MECH DESIGN, INTERIOR SPACE.
  */
 
 import {
-  HIFI_CHROMA_BASE_RENDERING,
-  HIFI_CHROMA_BASE_NEGATIVE,
-  HIFI_CHROMA_FORMS,
-  HIFI_CHROMA_MAX_PROMPT_CHARS,
-  sanitizeHiFiChromaText
+  HIFI_INK_BASE_RENDERING,
+  HIFI_INK_BASE_NEGATIVE,
+  HIFI_INK_FORMS,
+  HIFI_INK_MAX_PROMPT_CHARS,
+  sanitizeHiFiInkText
 } from './hifiChromaCompiler.ts';
 
 export const ARTIST_STYLE_OPTIONS = [
   {
-    id: 'hifi_chroma',
-    name: 'HI-FI CHROMA',
-    subtitle: '4k Photorealistic Lineless Rendering (00.03 SSOT)',
-    desc: 'Exclusive Tangent SF RP visual engine: 4k raw imagery ceiling, pure lineless rendering, volumetric form, painterly realism, chiaroscuro lighting, and lowercase void black contrast.',
+    id: 'hifi_ink',
+    name: 'HI-FI INK',
+    subtitle: 'Lineless Graphic Novel Digital Ink (00.03 SSOT)',
+    desc: 'Exclusive Tangent SF RP visual engine: high-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, stark chiaroscuro, deep color blocking, and lowercase void black contrast.',
     aiStyleGuidance:
-      'Emphasize tactile surface materials, chiaroscuro volumetric contrast, lowercase void black shadows, 4k raw imagery fidelity, and zero Earth/brand touchstones.',
-    renderingTokens: HIFI_CHROMA_BASE_RENDERING,
-    negativeTokens: HIFI_CHROMA_BASE_NEGATIVE,
+      'Emphasize tactile surface materials, stark chiaroscuro graphic contrast, pure black merged shadows, lowercase void black recesses, vivid ink colors, sharp planar forms, and zero Earth/brand touchstones or photography terms.',
+    renderingTokens: HIFI_INK_BASE_RENDERING,
+    negativeTokens: HIFI_INK_BASE_NEGATIVE,
     formModifiers: {
       master: '',
-      closeup: HIFI_CHROMA_FORMS.CLOSE_UP.formTokens,
-      character_concept: HIFI_CHROMA_FORMS.CHARACTER_CONCEPT_SHEET.formTokens,
-      architectural: HIFI_CHROMA_FORMS.ARCHITECTURAL_ESTABLISHING_SHOT.formTokens,
-      vehicle: HIFI_CHROMA_FORMS.VEHICLE_MECH_DESIGN.formTokens,
-      interior: HIFI_CHROMA_FORMS.INTERIOR_SPACE.formTokens
+      closeup: HIFI_INK_FORMS.CLOSE_UP.formTokens,
+      character_concept: HIFI_INK_FORMS.CHARACTER_CONCEPT_SHEET.formTokens,
+      architectural: HIFI_INK_FORMS.ARCHITECTURAL_ESTABLISHING_SHOT.formTokens,
+      vehicle: HIFI_INK_FORMS.VEHICLE_MECH_DESIGN.formTokens,
+      interior: HIFI_INK_FORMS.INTERIOR_SPACE.formTokens
     }
   }
 ];
@@ -40,61 +40,61 @@ export const ARTIST_TEMPLATE_OPTIONS = [
     id: 'master',
     label: 'Master',
     fullTitle: 'MASTER',
-    desc: 'Standard character-in-environment scenes and narrative keyframes.',
+    desc: 'Best for standard character-in-environment scenes and narrative keyframes.',
     defaultAspectRatio: 'native',
     recommendedRatioHint: '16:9',
     aiFramingDirective:
-      'Frame a standard character-in-environment scene or narrative keyframe with clear focal subject, grounded action, and cohesive environmental staging.'
+      'Frame a standard character-in-environment graphic novel scene or narrative keyframe with clear focal subject, grounded action, and cohesive environmental staging.'
   },
   {
     id: 'closeup',
     label: 'Close-Up',
     fullTitle: 'CLOSE-UP',
-    desc: 'Macro portrait or detail shot emphasizing facial structure, eyes, and material micro-textures.',
+    desc: 'Optimized for highlighting micro-textures, complex facial expressions, and advanced material shaders.',
     defaultAspectRatio: 'native',
     recommendedRatioHint: '1:1',
     aiFramingDirective:
-      'Frame a tight macro close-up or portrait focusing on facial planes, eyes/optics, expression, collar/armor details, and tactile surface micro-textures.'
+      'Frame an extreme close-up comic panel focusing on sharp planar facial structure, stark shadows, eyes/optics, expression, collar/armor details, and graphic surface micro-textures.'
   },
   {
     id: 'character_concept',
     label: 'Character Concept',
     fullTitle: 'CHARACTER CONCEPT SHEET',
-    desc: 'Multi-view full-body character turnaround sheet on a clean minimal background.',
+    desc: 'Designed for asset creation, production pipelines, and character design turnarounds.',
     defaultAspectRatio: 'native',
     recommendedRatioHint: '3:4',
     aiFramingDirective:
-      'Describe full-body character proportions, silhouette, layered attire, gear/weapon loadouts, and distinctive facial traits for a multi-view turnaround sheet on a clean minimal background.'
+      'Describe full-body character proportions, silhouette, layered attire, gear/weapon loadouts, and distinctive facial traits for a five-view graphic novel turnaround sheet on a minimal flat or graphic gradient background.'
   },
   {
     id: 'architectural',
     label: 'Architectural',
     fullTitle: 'ARCHITECTURAL ESTABLISHING SHOT',
-    desc: 'Wide multi-point perspective establishing vista for settlements, citadels, and megastructures.',
+    desc: 'Ideal for vast environments, cityscapes, interiors, and scale-heavy world-building.',
     defaultAspectRatio: 'native',
     recommendedRatioHint: '16:9',
     aiFramingDirective:
-      'Focus on monumental exterior architecture, structural geometry, facade materials, scale indicators, and deep atmospheric perspective.'
+      'Focus on monumental exterior architecture, stark architectural geometry, facade materials, scale indicators, graphic silhouette framing, and extreme 3-point perspective.'
   },
   {
     id: 'vehicle',
     label: 'Vehicle',
     fullTitle: 'VEHICLE / MECH DESIGN',
-    desc: 'Dynamic industrial design showcase for starships, mechs, rovers, and heavy hardware.',
+    desc: 'Engineered to render hard-surface models, industrial designs, and mechanical assets.',
     defaultAspectRatio: 'native',
     recommendedRatioHint: '16:9',
     aiFramingDirective:
-      'Focus on industrial hull geometry, structural panels, propulsion thrusters, weapon hardpoints, functional markings, and operational wear.'
+      'Focus on hard-surface industrial hull geometry, structural panels, propulsion thrusters, weapon hardpoints, graphic grime/oil stains, and heavy solid black mechanical shadows.'
   },
   {
     id: 'interior',
     label: 'Interior',
     fullTitle: 'INTERIOR SPACE',
-    desc: 'Dramatic enclosed setting with complex spatial framing, light shafts, and lived-in clutter.',
+    desc: 'Excellent for showcasing small rooms, environmental clutter, and localized environmental storytelling.',
     defaultAspectRatio: 'native',
     recommendedRatioHint: '16:9',
     aiFramingDirective:
-      'Focus on interior spatial layout, architectural ribs/bulkheads, diegetic lighting and shadow occlusion, and rich narrative environmental clutter.'
+      'Focus on interior spatial layout, architectural ribs/bulkheads, stark light shafts, complex planar occlusion, deep ink recesses in corners, and high-contrast narrative clutter.'
   }
 ];
 
@@ -109,12 +109,12 @@ export const ASPECT_RATIOS = [
 ];
 
 /**
- * Resolves a style configuration by ID or name, defaulting to HIFI CHROMA.
+ * Resolves a style configuration by ID or name, defaulting to HI-FI INK.
  */
 export function getArtistStyleById(styleIdOrName) {
   if (!styleIdOrName) return ARTIST_STYLE_OPTIONS[0];
   const normalized = String(styleIdOrName).trim().toLowerCase().replace(/[-\s]+/g, '_');
-  if (normalized === 'hifi_sketch' || normalized === 'hifi_ink') {
+  if (normalized === 'hifi_sketch' || normalized === 'hifi_chroma' || normalized === 'hifi_ink') {
     return ARTIST_STYLE_OPTIONS[0];
   }
   return (
@@ -258,7 +258,7 @@ function stripHtml(text = '') {
  */
 export function buildDeterministicModularSections({
   seedPrompt = '',
-  styleId = 'hifi_chroma',
+  styleId = 'hifi_ink',
   templateId = 'master',
   element = null
 } = {}) {
@@ -292,7 +292,7 @@ export function buildDeterministicModularSections({
     subject = `${cleanSeed}. Physical details: ${stripHtml(physical)}`;
   }
   if (!subject) {
-    subject = 'Focal Tangent Science Fantasy subject rendered with crisp material and structural fidelity.';
+    subject = 'Focal Tangent Science Fantasy subject rendered with graphic material and structural fidelity.';
   }
 
   // 2. NARRATIVE
@@ -335,7 +335,7 @@ export function buildDeterministicModularSections({
   // 4. CONTEXT
   let context = '';
   if (template.id === 'character_concept') {
-    context = 'Deep neutral gray studio backdrop with soft spotlighting isolating each turnaround view with crisp silhouette separation.';
+    context = 'Minimal flat or graphic gradient backdrop isolating each turnaround view with sharp silhouette separation.';
   } else if (fields.geographyArchitecture && template.id !== 'architectural') {
     context = stripHtml(fields.geographyArchitecture);
   } else if (template.id === 'architectural') {
@@ -353,18 +353,18 @@ export function buildDeterministicModularSections({
     .filter(Boolean)
     .join(', ');
   const atmosphere = moodHint
-    ? `${moodHint}; dramatic low-key chiaroscuro, intense rim lighting, rich void black shadow recesses, and volumetric fog.`
-    : 'Dramatic chiaroscuro lighting, crisp colored rim edges, deep void black shadow recesses, and vibrant atmospheric color blocking.';
+    ? `${moodHint}; stark low-key chiaroscuro, intense rim lighting, pure void black merged shadows, and volumetric fog.`
+    : 'Stark chiaroscuro lighting, sharp colored rim edges, pure void black merged shadow recesses, and vivid graphic color blocking.';
 
   const extraNegative = stripHtml(fields.negative_keywords || '');
 
   return {
-    subject: sanitizeHiFiChromaText(subject),
-    narrative: sanitizeHiFiChromaText(narrative),
-    settingStyle: sanitizeHiFiChromaText(settingStyle),
-    context: sanitizeHiFiChromaText(context),
-    atmosphere: sanitizeHiFiChromaText(atmosphere),
-    extraNegative: sanitizeHiFiChromaText(extraNegative)
+    subject: sanitizeHiFiInkText(subject),
+    narrative: sanitizeHiFiInkText(narrative),
+    settingStyle: sanitizeHiFiInkText(settingStyle),
+    context: sanitizeHiFiInkText(context),
+    atmosphere: sanitizeHiFiInkText(atmosphere),
+    extraNegative: sanitizeHiFiInkText(extraNegative)
   };
 }
 
@@ -374,7 +374,7 @@ export function buildDeterministicModularSections({
  */
 export function buildArtistHubAimeMetaPrompt({
   seedPrompt,
-  styleId = 'hifi_chroma',
+  styleId = 'hifi_ink',
   templateId = 'master',
   aspectRatio = 'native',
   element = null
@@ -498,25 +498,25 @@ export function parseAimeModularResponse(rawResponse = '', fallbackParams = {}) 
 }
 
 /**
- * Compiles the final production-ready modular prompt strictly adhering to 00.03 HI-FI CHROMA (4k max, <4,000 chars).
+ * Compiles the final production-ready modular prompt strictly adhering to 00.03 HI-FI INK (<4,000 chars).
  */
 export function compileModularArtistPrompt({
-  styleId = 'hifi_chroma',
+  styleId = 'hifi_ink',
   templateId = 'master',
   aspectRatio = 'native',
   sections = {},
-  maxChars = HIFI_CHROMA_MAX_PROMPT_CHARS
+  maxChars = HIFI_INK_MAX_PROMPT_CHARS
 } = {}) {
   const style = getArtistStyleById(styleId);
   const template = getArtistTemplateById(templateId);
   const ratioObj = ASPECT_RATIOS.find((r) => r.id === aspectRatio) || ASPECT_RATIOS[0];
 
-  let subject = sanitizeHiFiChromaText(String(sections.subject || '').trim()) || '[Insert main subject]';
-  let narrative = sanitizeHiFiChromaText(String(sections.narrative || '').trim()) || '[Insert action or story elements]';
-  let settingStyle = sanitizeHiFiChromaText(String(sections.settingStyle || '').trim()) || '[Insert overall style]';
-  let context = sanitizeHiFiChromaText(String(sections.context || '').trim()) || '[Insert environmental context]';
-  let atmosphere = sanitizeHiFiChromaText(String(sections.atmosphere || '').trim()) || '[Insert mood and lighting conditions]';
-  const extraNegative = sanitizeHiFiChromaText(String(sections.extraNegative || '').trim());
+  let subject = sanitizeHiFiInkText(String(sections.subject || '').trim()) || '[Insert main subject]';
+  let narrative = sanitizeHiFiInkText(String(sections.narrative || '').trim()) || '[Insert action or story elements]';
+  let settingStyle = sanitizeHiFiInkText(String(sections.settingStyle || '').trim()) || '[Insert overall style]';
+  let context = sanitizeHiFiInkText(String(sections.context || '').trim()) || '[Insert environmental context]';
+  let atmosphere = sanitizeHiFiInkText(String(sections.atmosphere || '').trim()) || '[Insert mood and lighting conditions]';
+  const extraNegative = sanitizeHiFiInkText(String(sections.extraNegative || '').trim());
 
   const templateFormTokens = style.formModifiers?.[template.id] || '';
   const formParts = [

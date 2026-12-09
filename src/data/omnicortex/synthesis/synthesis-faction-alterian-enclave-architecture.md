@@ -16,7 +16,7 @@ modifiers: []
 - **Architectural Motifs**: High Arcane Technomancy / Elven Spires
 - **Key Environments**: Capital World (Alteria Arcana) and sovereign sector infrastructure.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Faction: The Alterian Enclave + Archetype: High Arcane Technomancy / Elven Spires + Sigil: The Crystalline Star
 ```

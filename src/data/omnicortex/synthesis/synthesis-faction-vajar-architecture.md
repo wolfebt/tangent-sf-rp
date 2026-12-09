@@ -16,7 +16,7 @@ modifiers: []
 - **Architectural Motifs**: Warrior-Clans / Honor Fleet
 - **Key Environments**: Capital World (Vajar Kor) and sovereign sector infrastructure.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Faction: The Vajar Dominion + Archetype: Warrior-Clans / Honor Fleet + Sigil: The Crossed Blades
 ```

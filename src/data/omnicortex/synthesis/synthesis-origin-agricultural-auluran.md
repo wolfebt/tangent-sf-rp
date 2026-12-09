@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Deep Forest Green, Bioluminescent Cyan/Amber, Earth Brown.
 - **Tokens**: Living tree-homes, vine-bridges, giant flowers, dappled sunlight.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: A symbiotic food-forest where trees are the habitation. Giant bioluminescent fruits hang from canopy webs. The "machinery" is grown, moving plant matter. + Style: Biomorphic Solarpunk, Organic Symbiosis. + Palette: Deep Forest Green, Bioluminescent Cyan/Amber, Earth Brown. + Tokens: Living tree-homes, vine-bridges, giant flowers, dappled sunlight.
 ```

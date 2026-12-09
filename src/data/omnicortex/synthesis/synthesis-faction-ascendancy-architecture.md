@@ -16,7 +16,7 @@ modifiers: []
 - **Architectural Motifs**: Zen Futurism / Solarpunk Republic
 - **Key Environments**: Capital World (Aethelgard) and sovereign sector infrastructure.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Faction: The Solar Ascendancy + Archetype: Zen Futurism / Solarpunk Republic + Sigil: The Rising Sun in Spiral
 ```

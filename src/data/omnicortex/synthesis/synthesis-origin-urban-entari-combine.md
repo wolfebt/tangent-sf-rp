@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Diverse colors, Gold, Glass, Warm Light.
 - **Tokens**: Diversity, restaurants, flags, architecture blend.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Architecture from every culture blended together. Diplomatic quarters. High-end restaurants. A melting pot of style. + Style: Cosmopolitan Hub, Galactic Senate. + Palette: Diverse colors, Gold, Glass, Warm Light. + Tokens: Diversity, restaurants, flags, architecture blend.
 ```

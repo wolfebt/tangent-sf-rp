@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.humans.argynt","mechanics"]
-updatedAt: "2026-12-01T21:51:54.008Z"
+updatedAt: "2026-12-09T06:47:28.845Z"
 costs:
   bp: 0
   credits: 0
@@ -114,7 +114,7 @@ Within the [Entari Combine](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp
 4. **3\. 3-Pillar Sociological Background (0 CP, LAW-04):** **Faction:** [Entari Combine](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc/edit) (20 SP \+ 2 Free Traits \+ \+3 WS) \| **Origin:** Core/Sanctuary World — *Argynt* (20 SP \+ 2 Free Traits) \| **Occupation:** Scientist / Arcanist (20 SP \+ 2 Free Traits) \= 60 Background SP \+ 6 Free Background Traits.  
 5. **4\. Customization Allocation (54 CP):** \+1 Stamina \[5 CP\] (STA \+2), \+1 Agility \[5 CP\] (AGI \+1), *Awakened (Arcane Magic — Intellect)* \[1 CP Cross-Pillar Floor via Species \+ Occupation overlap\], *Fortitude Resistance* \[2 CP Species-Recommended\], *Stout* \[2 CP Species-Recommended\], *Longevity* \[2 CP Species Trait\], \+20 Vitality (50 Vit) \[4 CP\], \+20 Health (50 Hea) \[4 CP\], and 29 CP across Discipline Focus Skills (up to **Rank 6** at **ML 3**: *Arcane: Force 6*, *Arcane: Matter 6*, *Mental: Telekinesis 6*), *Attune \+2* (**Rank 11** Creation Cap), *Defense*, and *Energy* \= **54 CP** (**150 / 150 CP Verified**; **Fortitude Save \= 2d10 \+ 9 with Advantage** \[2 \+ 4 STA \+ 2 Fortitude Resistance \+ 1 Stout\]; **Essence Pool \= 20** (0 STR \+ 1 AGI \+ 2 STA \+ 4 INT \+ 2 WIS \+ 0 CHA \+ 11 Attune \= 20)).
 
-## **IV. Common Operator Personas, Appearance Profile Unit (APU) & CRISP Visual Synthesis**
+## **IV. Common Operator Personas, Appearance Profile Unit (APU) & HI-FI INK Visual Synthesis**
 
 ### **1\. Common Argynt Operator Personas**
 
@@ -130,7 +130,7 @@ Within the [Entari Combine](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp
 * Sensory/Facial Features: Standard human facial layout with rounded ears flush against the sides of the skull. Circular pupils and dark irises that exhibit a subtle, ambient violet shimmer under focus, a neurological by-product of integrated Aetherium particulate matter within the brain. Eyes convey a calm, highly educated, and analytical intelligence.  
 * Materiality & Gear: Tech Level 3 refined arcane-utility attire. Form-fitting smart-fabric bodysuits woven with microscopic silver circuitry filaments. High-collared insulating coats, durable composite utility harnesses, and minimalist aetheric focus rings or circlets worn as tech-magical capacitors. All gear is meticulously maintained, free of rust or soot.
 
-### **3\. Production Image Synthesis Prompt (HI-FI CHROMA 5-Panel Reference Array)**
+### **3\. Production Image Synthesis Prompt (HI-FI INK 5-Panel Reference Array)**
 
 #### ***CONTENT PROMPT***
 
@@ -142,7 +142,7 @@ SETTING STYLE: Arcane-Futurism meets Post-Industrial Mysticism. The Mineral Arca
 
 #### ***RENDERING PROMPT***
 
-RENDERING (HI-FI CHROMA): Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. FORM: Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. NEGATIVE PROMPT: outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, normal pink skin tones, normal brown skin, alien ears, pointed ears, horns, animal fur, scales, claws, predatory fangs, tails, digitigrade legs, hooves, rust, dirt, industrial smoke, exposed clunky wiring, primitive stone tools.
+RENDERING (HI-FI INK): High-definition digital ink, lineless graphic novel aesthetic, HI-FI INK graphic novel art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, cinematic composition, rule of thirds, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. FORM: Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. NEGATIVE PROMPT: outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, normal pink skin tones, normal brown skin, alien ears, pointed ears, horns, animal fur, scales, claws, predatory fangs, tails, digitigrade legs, hooves, rust, dirt, industrial smoke, exposed clunky wiring, primitive stone tools.
 
 ### **BASTION Socratic Co-Design Prompts (1.03.Humans.Argynt)**
 

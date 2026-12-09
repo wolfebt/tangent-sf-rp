@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Clinical White, Stainless Steel, Hazard Orange.
 - **Tokens**: Glass, operating tables, prototypes, sterility.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Sterile, windowless labs. Human testing subjects. Top secret prototypes. Cold, unethical, advanced. + Style: R\&D Black Site, Unethical Lab. + Palette: Clinical White, Stainless Steel, Hazard Orange. + Tokens: Glass, operating tables, prototypes, sterility.
 ```

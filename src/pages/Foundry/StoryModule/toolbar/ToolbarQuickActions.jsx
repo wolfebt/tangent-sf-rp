@@ -400,7 +400,7 @@ export default function ToolbarQuickActions({
                 ? 'bg-purple-950 text-purple-200 border border-purple-500/60 shadow-[0_0_8px_rgba(168,85,247,0.3)]'
                 : 'text-purple-400 hover:text-purple-200 hover:bg-slate-800/80 border border-transparent'
             }`}
-            title="Artist Hub — HIFI CHROMA & HI-FI SKETCH Modular Prompt Studio"
+            title="Artist Hub — HI-FI INK Modular Prompt Studio"
           >
             <Palette size={12} />
           </button>

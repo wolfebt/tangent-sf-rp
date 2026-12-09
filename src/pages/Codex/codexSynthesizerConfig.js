@@ -470,7 +470,7 @@ export const CODEX_SYNTHESIZER_PROFILES = {
   // ─────────────────────────────────────────────────────────────────────────────
   factions: {
     id: 'factions',
-    synthesizerSubtitle: 'Synthesize polity lore, 20-pt skills & HIFI CHROMA',
+    synthesizerSubtitle: 'Synthesize polity lore, 20-pt skills & HI-FI INK',
     conceptSectionLabel: '1. Sociopolitical & Faction Paradigm',
     nameField: {
       label: 'Faction / Polity Designation',
@@ -587,11 +587,11 @@ export const CODEX_SYNTHESIZER_PROFILES = {
         suggestedTraits: ['trait-shadowmeld', 'trait-scavenger-instinct', 'trait-independent-grit', 'trait-bio-crafting-intuition']
       }
     ],
-    directivesLabel: '3. Sociological, Military & HIFI CHROMA Directives (Optional)',
-    directivesPlaceholder: 'E.g., Include a complete 20-point Faction Skill Package, 1 CP discount recommended features, naval fleet doctrine, and HIFI CHROMA visual synthesis prompts...',
+    directivesLabel: '3. Sociological, Military & HI-FI INK Directives (Optional)',
+    directivesPlaceholder: 'E.g., Include a complete 20-point Faction Skill Package, 1 CP discount recommended features, naval fleet doctrine, and HI-FI INK visual synthesis prompts...',
     quickDirectives: [
       '20-Pt Faction Skill Package',
-      'HIFI CHROMA Visual Prompts',
+      'HI-FI INK Visual Prompts',
       'Naval Armada & Key Units',
       '1 CP Discount Feature List',
       'Internal Political Friction'

@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Police Blue, White, Scanner Red, Metal.
 - **Tokens**: Gates, scanners, barriers, uniforms, order.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: High-tech security checkpoints. Scanners, customs officers in crisp uniforms. Defense purely for profit protection. + Style: Trade Guard Station, Customs. + Palette: Police Blue, White, Scanner Red, Metal. + Tokens: Gates, scanners, barriers, uniforms, order.
 ```

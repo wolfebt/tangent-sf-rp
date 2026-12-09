@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Arctic White, Clear Aqua, Chrome, Deep Sea Black.
 - **Tokens**: Glass tunnels, bubbles, clean lines, minimalist furniture.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Sleek, floating white spheres connected by transparent tubes. Underwater luxury suites with panoramic glass. Deep-sea mining drills hidden beneath the surface. + Style: Luxury Resort & Extraction, Corporate Clean. + Palette: Arctic White, Clear Aqua, Chrome, Deep Sea Black. + Tokens: Glass tunnels, bubbles, clean lines, minimalist furniture.
 ```

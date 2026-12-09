@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Emerald Green, Slate Grey (Stone), Mist White, Torch Orange.
 - **Tokens**: Stone walls, banners, dragons in the sky, smoke from hearths, verticality.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Terraced rice-paddy style fields climbing steep, misty mountains, protected by stone keeps with anti-air turrets. Farmers use bio-engineered beasts of burden. + Style: Draconic Feudalism, Highland Agrarian. + Palette: Emerald Green, Slate Grey (Stone), Mist White, Torch Orange. + Tokens: Stone walls, banners, dragons in the sky, smoke from hearths, verticality.
 ```

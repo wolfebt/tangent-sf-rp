@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Parchment Yellow, Dust Brown, Candle Light, Monitor Green.
 - **Tokens**: Scrolls, artifacts, digging, priests, magnifying glass.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Digging up ancient tech. Dusty libraries of scrolls. Scientists who are also priests. Candlelight mixed with monitors. + Style: Archeotech Excavation, Gothic Science. + Palette: Parchment Yellow, Dust Brown, Candle Light, Monitor Green. + Tokens: Scrolls, artifacts, digging, priests, magnifying glass.
 ```

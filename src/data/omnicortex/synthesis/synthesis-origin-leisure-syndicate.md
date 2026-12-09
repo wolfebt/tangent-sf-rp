@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Minimalist White, Nebula Purple, Sunset Pink, Blue.
 - **Tokens**: Infinity pool, glass, holograms, cocktails, lounge.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Minimalist infinity pools overlooking a nebula. White lounge chairs, holographic attendants, perfect cocktails, silence. + Style: Executive Retreat, Space Ibiza. + Palette: Minimalist White, Nebula Purple, Sunset Pink, Blue. + Tokens: Infinity pool, glass, holograms, cocktails, lounge.
 ```

@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: White Stone, Magic Blue, Sky, Silver.
 - **Tokens**: Towers, bows, magic fields, vigilance.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Tall, lonely towers watching the borders. Archers with energy bows. Magical wards glowing in the air. + Style: Sentinel Spire, Elven Watchtower. + Palette: White Stone, Magic Blue, Sky, Silver. + Tokens: Towers, bows, magic fields, vigilance.
 ```

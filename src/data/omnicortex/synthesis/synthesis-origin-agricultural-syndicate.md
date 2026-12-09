@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Clinical White, Hydroponic Purple, Synthetic Green, Chrome.
 - **Tokens**: Hexagonal towers, glass walkways, aeroponics, artificial sunlight, silence.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Towering, windowless white monoliths in a grid pattern. Inside, sterile purple-lit hydroponic racks are tended by drone swarms. Outside, the grounds are manicured, geometric orchards. + Style: Corporate Utopia, High-Tech Sanctum, Sterile Efficiency. + Palette: Clinical White, Hydroponic Purple, Synthetic Green, Chrome. + Tokens: Hexagonal towers, glass walkways, aeroponics, artificial sunlight, silence.
 ```

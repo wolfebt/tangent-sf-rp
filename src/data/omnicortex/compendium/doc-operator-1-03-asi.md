@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.asi (asi base heritage)","mechanics"]
-updatedAt: "2026-12-01T21:51:53.970Z"
+updatedAt: "2026-12-09T06:47:28.809Z"
 costs:
   bp: 0
   credits: 0
@@ -52,7 +52,7 @@ sockets:
 * **Ancestral & Ecological Homeworlds:** Planar Rift Sectors & Old-Growth Biosphere Worlds (including *Frodleikr* for the [Frellin](https://docs.google.com/document/d/1qXAw1m1Trn-qK9IdpfYji3frwZ1-RM6QEVRaN-Ht450/edit)).  
 * **Civilizational Tech & Meta Envelope:** Playable Asi lineages span **TL 0 to TL 3** and **ML 4 to ML 5** (High Planar / Environmental Synthesis Integration; starting Metaphysical Discipline Focus Skills capped at 2 x Personal ML — Rank 8 at ML 4, Rank 10 at ML 5 — while Attune may reach the Rank 11 Creation Cap per [1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit)).  
 * **Biological vs. Non-Living Integrity, Straight-CP Pricing & Stigma Governance:** Biological Asi begin with **Base 30 Vitality** and **Base 30 Health** (+5 points per 1 CP spent, zero Stamina pool scaling; Stamina Modifier \= **Base Toughness** after Armor DR; Mortality **Stability Points \= STA \+ 5**), whereas inorganic **Non-Living** Elemental Asi ([1.03.Asi.Sigal](https://docs.google.com/document/d/1whn65cMQc7jIi902twlOUxn0H8QDTgN-6jBmu6EkJ60/edit), Q-034) combine both pools into **Base 60 Structure Points (SP)** (+5 SP per 1 CP, 100% of Concussive damage applied to SP, and physical repair governed by Vocation \[Engineer\] Rank 6+ vs. CR \= 15 \+ Area Structure Damage per [1.01.VitalityHealthStructure](https://docs.google.com/document/d/1Lc0Ss-SZLnwu29d23cx89NXtzux5YLjzxdU0ONnRS5Q/edit)). Lineage packages follow **Universal Straight CP Pricing** (+5 CP per \+1 Attribute, \-5 CP per \-1 Attribute penalty, 1 CP per 1 Skill Rank). Innate Stigmas and structural flaws (*Seclusionist* \[-1 CP\], *Fey / Fae / Animal / Xeno* \[-2 CP\], and *Severe Xeno* \[-6 CP\] under the Unified 5-Step Stigma Ladder in [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)) govern social reactions and **Alien Mind Factor** and are **100% exempt from the Operator's \+10 CP personal Hindrance cap**.  
-* **Visual Semiotics Routing:** Lineage-specific **HI-FI CHROMA** CRISP aesthetic profiles, material motifs, and rendering token blocks are housed directly inside each playable Asi species leaf module (Q-030 through Q-037).
+* **Visual Semiotics Routing:** Lineage-specific **HI-FI INK** HI-FI INK aesthetic profiles, material motifs, and rendering token blocks are housed directly inside each playable Asi species leaf module (Q-030 through Q-037).
 
 # **II. Asi Lineage Straight-CP Alignment Matrix**
 

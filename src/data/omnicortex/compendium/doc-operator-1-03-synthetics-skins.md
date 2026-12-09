@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.synthetics.skins","mechanics"]
-updatedAt: "2026-12-01T21:51:54.144Z"
+updatedAt: "2026-12-09T06:47:28.979Z"
 costs:
   bp: 0
   credits: 0
@@ -210,7 +210,7 @@ Under **LAW-04** and **LAW-26**, a Skin Operator receives a **\-1 CP discount** 
 * **Subtle Visual Storytelling Cues (Viewer-Only Espionage Framing):** Only in controlled dramatic close-ups or split-lighting inspection cues does the truth whisper through: a faint, microscopic silver-cyan nanite shimmer sealing a shallow cheek laceration beneath a single droplet of simulated crimson blood, paired with the reflection of a security Biomed scanner grid across calm, hyper-observant human eyes.  
 * **Attire & Gear:** Tailored charcoal-slate Syndicate executive trench coat over dark ballistic-silk attire, concealed subdermal data-link at the wrist crease, compact holdout plasma pistol holstered beneath the coat hem, no bulky external cyberlimbs or capes.
 
-## **2\. Five-Panel Turnaround & Rendering Prompts (Universal CRISP)**
+## **2\. Five-Panel Turnaround & Rendering Prompts (Universal HI-FI INK)**
 
 * **\[CONTENT PROMPT — 5-PANEL CHARACTER TURNAROUND\]:**  
   * **LAYOUT:** Five-panel full-body character turnaround sheet on a clean dark-slate espionage dossier backdrop: `(full body front view:1.5)`, `(full body front three-quarter view:1.5)`, `(full body right side profile view:1.5)`, `(full body back view:1.5)`, and `(full body left side view:1.5)` of **Sera Halcyon**, a **5 ft 9 in (1.75 m)** Medium **Skin** bio-mimetic infiltrator.  
@@ -222,9 +222,9 @@ Under **LAW-04** and **LAW-26**, a Skin Operator receives a **\-1 CP discount** 
   * **ATMOSPHERE & LIGHTING:** Moody rain-slicked transit-hub chiaroscuro, cool cyan security-scanner rim light contrasting against warm amber interior tungsten key light, subtle volumetric mist, natural human subsurface scattering across skin and ears.  
   * **PALETTE:** Charcoal slate, espresso black, warm natural human flesh tones with realistic subsurface crimson warmth, subtle brushed-gunmetal hardware, and a single pinpoint accent of silver-cyan nanite repair light.  
 * **\[RENDERING PROTOCOLS\]:**  
-  * **HI-FI CHROMA:** Photorealistic Cinematic Art, 8k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic skin pore texture, natural human subsurface scattering, realistic hair physics, heavy tailored fabric physics, chiaroscuro, low key lighting, colored rim lighting, backlighting, kicker light, film grain, anamorphic depth, rule of thirds. **NEGATIVE PROMPT TOKENS:** outlines, black lines, ink strokes, cartoon, sketch, anime, cel shaded, watermark, text, capes, banners, excess cables, exposed mechanical joints, chrome skin, glowing facial circuit lines, robotic eyes, plastic doll skin, waxy airbrushed texture, distorted hands.  
-  * **HIFI INK:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, dramatic low key lighting, colored scanner rim light, realistic human anatomy, heavy tailored coat physics, sharp planar forms. **NEGATIVE PROMPT TOKENS:** photorealism, raw photo, film grain, 3d render, outlines, contour lines, anime, flat cel shading, capes, banners, exposed robotic limbs, plastic skin, watermark, text.  
-  * **HIFI SKETCH:** Hyper-detailed ink sketch, fine micron pen line art, masterwork espionage character sheet, precise contour lines, intricate volumetric cross-hatching, stipple shading, mostly monochrome black ink on clean archival paper with a single selective crimson-and-cyan accent on the nanite-sealing cheek scratch, architectural precision. **NEGATIVE PROMPT TOKENS:** photorealism, 3d render, oil painting, watercolor, lineless, airbrushed, blurred, smudged, messy lines, capes, exposed robot joints, text, watermark, anime.
+ * **HI-FI INK:** High-definition digital ink, lineless graphic novel aesthetic, HI-FI INK graphic novel art, lineless rendering, volumetric form, painterly realism, hyper-realistic skin pore texture, natural human realistic hair physics, heavy tailored fabric physics, chiaroscuro, low key lighting, colored rim lighting, backlighting, kicker light, anamorphic depth, rule of thirds. **NEGATIVE PROMPT TOKENS:** outlines, black lines, ink strokes, cartoon, sketch, anime, cel shaded, watermark, text, capes, banners, excess cables, exposed mechanical joints, chrome skin, glowing facial circuit lines, robotic eyes, plastic doll skin, waxy airbrushed texture, distorted hands. 
+ * **HI-FI INK:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, dramatic low key lighting, colored scanner rim light, realistic human anatomy, heavy tailored coat physics, sharp planar forms. **NEGATIVE PROMPT TOKENS:** photorealism, raw photo, 3d render, outlines, contour lines, anime, flat cel shading, capes, banners, exposed robotic limbs, plastic skin, watermark, text. 
+  * **HI-FI INK:** Hyper-detailed ink sketch, fine micron pen line art, masterwork espionage character sheet, precise contour lines, intricate volumetric cross-hatching, stipple shading, mostly monochrome black ink on clean archival paper with a single selective crimson-and-cyan accent on the nanite-sealing cheek scratch, architectural precision. **NEGATIVE PROMPT TOKENS:** photorealism, 3d render, oil painting, watercolor, lineless, airbrushed, blurred, smudged, messy lines, capes, exposed robot joints, text, watermark, anime.
 
 # **BASTION Socratic Co-Design Prompts (1.03.Synthetics.Skins)**
 

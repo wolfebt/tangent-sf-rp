@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Laser Red, Concrete Grey, Gunmetal.
 - **Tokens**: Turrets, sensors, lasers, walls, no humans.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Automated turret fields. No cover. Mathematical firing lines. Drones on patrol loops. + Style: Kill-Box, Turret Defense. + Palette: Laser Red, Concrete Grey, Gunmetal. + Tokens: Turrets, sensors, lasers, walls, no humans.
 ```

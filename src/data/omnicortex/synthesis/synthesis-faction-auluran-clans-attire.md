@@ -15,7 +15,7 @@ modifiers: []
 - **Faction**: The Auluran Clans
 - **Attire Aesthetics**: Signature uniforms, formal livery, and ceremonial robes for The Auluran Clans.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE C: CHARACTER CONCEPT SHEET] + Faction: The Auluran Clans Uniforms + Style: Biomorphic Solarpunk / Organic Ecology
 ```

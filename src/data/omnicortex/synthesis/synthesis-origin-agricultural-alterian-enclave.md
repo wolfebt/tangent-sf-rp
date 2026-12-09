@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Lavender, Gold, Crystal Blue, Starlight White.
 - **Tokens**: Floating islands, magic-infused plants, elegant glass curves, sparkling lights.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Floating crystalline trellises holding void-grapes. Elegant, Art Nouveau glasshouses with solar-sail collectors. Automated golems tend to delicate herbs. + Style: Arcane Vinery, High-Fantasy Agriculture. + Palette: Lavender, Gold, Crystal Blue, Starlight White. + Tokens: Floating islands, magic-infused plants, elegant glass curves, sparkling lights.
 ```

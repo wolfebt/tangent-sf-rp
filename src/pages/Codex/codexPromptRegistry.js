@@ -38,7 +38,7 @@ export const CODEX_INGESTION_SYSTEM_PREAMBLE = `${TANGENT_AXIOMS_FULL}
 [CODEX INGESTION & DUAL-KEY COMPATIBILITY RULES (SSOT v${SSOT_VERSION})]:
 - Output strictly valid raw JSON with zero conversational wrappers, zero LaTeX ($...$), and zero ASCII-36 currency symbols (write Credits, Cr, MCr, BCr).
 - Emit canonical v6.309 field names alongside dual-key read aliases where requested: cp + costs.bp, craft_cr + craft_dc, penetration + ap, max_agi + max_dex, armor_domain + field_dr + shield_mp, and 9-digit twp + uwp.
-- Visual prompts must adhere exclusively to 00.03 4k HI-FI CHROMA (<4,000 chars, lowercase void black, zero 8k/16k outside negative_keywords).`;
+- Visual prompts must adhere exclusively to 00.03 HI-FI INK (<4,000 chars, lowercase void black, zero 8k/16k/photorealism outside negative_keywords).`;
 
 /**
  * Strips LaTeX math notation ($...$ or $$...$$) and replaces with plain text.
@@ -448,7 +448,7 @@ export const OMNICORTEX_DATASETS = [
     targetCollection: 'factions',
     icon: Building,
     color: '#10b981',
-    description: 'Parse raw faction documentation into comprehensive JSON documents covering the 7 canonical sections: Overview & Themes, Core Identity, Sociological Profile & Governance, Strategic Assets & Military Doctrine, Game Mechanics (20pt Skill Package, Archetypes, 1 CP Discount Features), Visual Synthesis Protocols (HIFI CHROMA), and Expansion Modules.',
+    description: 'Parse raw faction documentation into comprehensive JSON documents covering the 7 canonical sections: Overview & Themes, Core Identity, Sociological Profile & Governance, Strategic Assets & Military Doctrine, Game Mechanics (20pt Skill Package, Archetypes, 1 CP Discount Features), Visual Synthesis Protocols (HI-FI INK), and Expansion Modules.',
     promptText: `# SYSTEM INSTRUCTIONS: OMNICORTEX FACTION PARSER
 
 **ROLE:** You are an expert worldbuilding archivist and data engineer for Tangent SFF RPG. Your task is to parse raw faction documentation (from Major Factions, Minor Factions, Polities, or Custom Lore) into strict, comprehensive JSON documents for the OMNICORTEX database.
@@ -461,7 +461,7 @@ export const OMNICORTEX_DATASETS = [
 - **Section III. Sociological Profile:** Ideology & Culture (Core Beliefs, Social Structure, View on Outsiders, Law & Order) and Governance (Government Type, Leadership, Succession).
 - **Section IV. Strategic Assets:** Economy & Tech (Tech Level 0-5, Meta Level 0-5, Wealth Modifier, Primary Exports, Economic Model) and Military Profile (Combat Doctrine, Key Formations, Naval Assets, Unique Tech/Materials).
 - **Section V. Mechanics (Game Data):** Prominent Species, Classification / Faction Type, Faction Skill Package (20 Points Allocation), Typical Archetypes, Recommended Features (1 CP Discount), Bonus Features / Origin & Profession Traits.
-- **Section VI. Visual Synthesis Protocols (HIFI CHROMA):** Setting Style (SETTING STYLE), Context & Color Palette (CONTEXT), Lighting & Atmospheric Mood (ATMOSPHERE), HIFI CHROMA AI Image Generation Prompt.
+- **Section VI. Visual Synthesis Protocols (HI-FI INK):** Setting Style (SETTING STYLE), Context & Color Palette (CONTEXT), Lighting & Atmospheric Mood (ATMOSPHERE), HI-FI INK AI Image Generation Prompt.
 - **Section VII. Expansion Modules (Optional):** Scene Vignettes, Sub-Factions, Key Locations, Vehicular Assets, Architect Campaign Hooks & Secrets.
 
 **JSON SCHEMA:**
@@ -527,10 +527,10 @@ export const OMNICORTEX_DATASETS = [
     "origin_profession_traits": [
       "String (Origin, career, or rank traits with game rules, e.g. 'Penal Recruit (Ranger): Advantage on Willpower saves vs Fear; Disadvantage on Social checks against Coalition Authority')"
     ],
-    "setting_style": "String (00.03 HI-FI CHROMA SETTING STYLE visual genre, e.g. 'Used-Future Frontier Industrial, Modular Utility, Blocky and Functional')",
-    "context_palette": "String (00.03 HI-FI CHROMA CONTEXT architectural silhouettes, environmental context, and color palette, e.g. 'Heavy refineries, hazard stripes; Palette: Dust Brown, Slate, Olive Drab, lowercase void black contrast')",
-    "lighting_mood": "String (00.03 HI-FI CHROMA ATMOSPHERE visual atmosphere, interior lighting, and tone, e.g. 'Volumetric dust shafts, moody low-key industrial lighting, warm amber vapor')",
-    "image_prompt": "String (Comprehensive 4k HI-FI CHROMA modular AI image prompt under 4,000 chars, lowercase void black, zero 8k/16k)",
+    "setting_style": "String (00.03 HI-FI INK SETTING STYLE visual genre, e.g. 'Used-Future Frontier Industrial, Modular Utility, Blocky and Functional')",
+    "context_palette": "String (00.03 HI-FI INK CONTEXT architectural silhouettes, environmental context, and color palette, e.g. 'Heavy refineries, hazard stripes; Palette: Dust Brown, Slate, Olive Drab, lowercase void black contrast')",
+    "lighting_mood": "String (00.03 HI-FI INK ATMOSPHERE visual atmosphere, interior lighting, and tone, e.g. 'Volumetric dust shafts, moody low-key industrial lighting, warm amber vapor')",
+    "image_prompt": "String (Comprehensive 00.03 HI-FI INK modular AI image prompt under 4,000 chars, lowercase void black, zero 8k/16k/photorealism)",
     "attitude": "String (Default demeanor in diplomacy and negotiations)",
     "goals": "String (Short-term and long-term strategic plans)",
     "social_strengths": "String (Institutional advantages, industrial scale, intelligence networks)",
@@ -560,7 +560,7 @@ export const OMNICORTEX_DATASETS = [
 1. **Snake Case Keys:** Use snake_case for all multi-word keys (e.g. driving_mandate, social_structure, symbol_sigil, tech_level, prominent_species).
 2. **LAW-04 Background Package:** Preserve 20 Free Skill Ranks in \`skill_package\`, 2 Free Faction Traits in \`faction_traits\` (mirrored to \`bonus_features\`), and ALL Recommended Features at -1 CP discount (2 CP, min 1 CP) in \`recommended_features\`.
 3. **Recommended Features Discount:** Extract recommended features into \`recommended_features\` (ALL Pillar Recommended Features receive -1 CP discount per LAW-04).
-4. **4k HI-FI CHROMA Protocols (LAW-42 & LAW-55):** Accurately extract the 00.03 HI-FI CHROMA visual synthesis protocols into \`setting_style\`, \`context_palette\`, \`lighting_mood\`, and \`image_prompt\` (4k raw imagery max, <4,000 chars, lowercase void black, zero Earth/brand terms).
+4. **HI-FI INK Protocols (LAW-42 & LAW-55):** Accurately extract the 00.03 HI-FI INK visual synthesis protocols into \`setting_style\`, \`context_palette\`, \`lighting_mood\`, and \`image_prompt\` (lineless graphic novel digital ink, <4,000 chars, lowercase void black, zero Earth/brand terms, zero 8k/16k/photorealism).
 5. **Clean Numeric Levels:** Ensure \`tech_level\` and \`meta_level\` are integer numbers (0-5).
 6. **Output Requirement:** Output ONLY the valid JSON array of objects. Do NOT wrap in conversational prose.
 
@@ -665,7 +665,7 @@ export const OMNICORTEX_DATASETS = [
       setting_style: "Used-Future Frontier Industrial, Modular Utility, Blocky and Functional",
       context_palette: "Ferrocrete prefabs, heavy refineries, hazard stripes, hydraulic cables, heavy treads, rust, rotary cannons, ballistic cloth dusters. Palette: Dust Brown, Faded Cloth, Olive Drab (Frontier); Slate Grey, Amber Hazard (Urban), void black shadows.",
       lighting_mood: "Industrial haze, low-key volumetric lighting, harsh solar glare, or perpetual rain with cold cyan reflections and warm amber vapor.",
-      image_prompt: "Industrial frontier outpost in a dust-choked alien canyon, massive tracked land-trains, weathered colonial marshals in ballistic trenchcoats with heavy kinetic rifles, hazard yellow markings, warm amber vapor lighting, Photorealistic Cinematic Art, 4k raw imagery, void black shadow depth.",
+      image_prompt: "Industrial frontier outpost in a dust-choked alien canyon, massive tracked land-trains, weathered colonial marshals in ballistic trenchcoats with heavy kinetic rifles, hazard yellow markings, warm amber vapor lighting, High-definition digital ink, lineless graphic novel aesthetic, void black shadow depth.",
       attitude: "Fiercely protective, skeptical of core authorities, pragmatic",
       goals: "Preserve frontier sovereignty, expand Copian agrarian trade, resist Core World hegemony",
       social_strengths: "Extreme resilience, industrial manufacturing scale, self-reliant population",

@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Vat Green, Flesh Pink, Amber Liquid, Organic Brown.
 - **Tokens**: Vats, tubes, growth, organic shapes, humidity.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Vats of bubbling green nutrient paste. Growing biological components (ship skins, armor) in giant pods. Wet, humid, smelling of yeast/earth. + Style: Bio-Synthesis Plant, Cloning Vat. + Palette: Vat Green, Flesh Pink, Amber Liquid, Organic Brown. + Tokens: Vats, tubes, growth, organic shapes, humidity.
 ```

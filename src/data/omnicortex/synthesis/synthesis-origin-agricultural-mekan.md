@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Algae Green, Neon Blue (Grid), Matte Grey, Steel.
 - **Tokens**: Geometry, silence, efficiency, protein vats, drones.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Infinite hexagonal pools of nutrient paste. No plants, just algae vats and protein synthesizers. Liquid metal harvesters move on magnetic rails. + Style: Fractal Nutrient Grid, Mathematical Farming. + Palette: Algae Green, Neon Blue (Grid), Matte Grey, Steel. + Tokens: Geometry, silence, efficiency, protein vats, drones.
 ```

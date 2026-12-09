@@ -16,7 +16,7 @@ modifiers: []
 - **Architectural Motifs**: Cyber-Corporate / High-Tech Cyberocracy
 - **Key Environments**: Capital World (Premius) and sovereign sector infrastructure.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Faction: Incorporated Planetary Syndication + Archetype: Cyber-Corporate / High-Tech Cyberocracy + Sigil: The Hexagon (The Mesh)
 ```

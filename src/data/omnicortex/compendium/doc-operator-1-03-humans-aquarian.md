@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.humans.aquarian","mechanics"]
-updatedAt: "2026-12-01T21:51:54.006Z"
+updatedAt: "2026-12-09T06:47:28.841Z"
 costs:
   bp: 0
   credits: 0
@@ -142,7 +142,7 @@ All ten canonical Aquarian Recommended Features cost 2 CP (instead of 3 CP, or 1
 * Quick (2 CP Recommended in 1.08.GeneralFeatures.N\_Z, Req: AGI 1, LAW-29): Adds \+10 ft to Base Movement Speed (raising Swim/Ground speed to 40 ft / 13 m) and \+1 to Initiative (unlocking Quicker \-\> Quickest).  
 * **Bodyform Species Traits & Pelagic / Benthic Mutations (Tiburon Aquarian Variant Only)** (2 CP Advanced \#12–\#20 & 4 CP Elite \#3 Bodyform Suite—including **Bodyform Mutation** \#16 for out-of-species Basic/Advanced traits—plus 1–4 CP Pelagic/Benthic traits across [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit), [1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit), and [1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)): Unlocked somatic morphing and evolutionary promotions for expressed **Tiburon Aquarians**.
 
-## **III. Common Operator Personas, Appearance Profile Unit (APU) & CRISP Visual Synthesis**
+## **III. Common Operator Personas, Appearance Profile Unit (APU) & HI-FI INK Visual Synthesis**
 
 ### **1\. Common Aquarian Operator Personas**
 
@@ -158,7 +158,7 @@ All ten canonical Aquarian Recommended Features cost 2 CP (instead of 3 CP, or 1
 * Sensory/Facial Features: Striking, unusually large pupils designed to maximize ambient light capture in dark, abyssal aquatic zones. Features standard human ears and standard facial layouts, completely devoid of external fish-like gills or monstrous mutations under standard conditions. Lore Guardrail (Tiburon Syndrome & Tiburon Aquarian Variant): Exposure to mammalian or red-meat consumption triggers R-Brain hypertrophy and a rogue feral shift—growing out predatory finger and toe claws, sharpening facial aggression, and, in permanent Tiburon Aquarian mutants, expressing overt Pelagic (dorsal crests, hydro-fins, tearing fangs) or Benthic (calcified dermal carapace plates, abyssal lures) somatic mutations.  
 * Materiality & Gear: Tech Level 3 localized aquatic configuration. Uses pressure-sealed, biomorphic flexible dive suits constructed from non-reflective sea-laminates and lightweight composites. Outfitted with custom-molded, open-webbing tactical gloves and boots designed to seamlessly accommodate their unique physical webbing (or open-claw gauntlets on Tiburon Aquarians). Gear mounts feature integrated electro-receptive tracking arrays and subaquatic haptic sensors free of external cables.
 
-### **3\. Production Image Synthesis Prompt (HI-FI CHROMA 5-Panel Reference Array)**
+### **3\. Production Image Synthesis Prompt (HI-FI INK 5-Panel Reference Array)**
 
 #### **CONTENT PROMPT**
 
@@ -170,7 +170,7 @@ SETTING STYLE: Hydro-Futurism / Deep Fluid Noir meets Sleek Naturalism. The Suba
 
 #### **RENDERING PROMPT**
 
-RENDERING (HI-FI CHROMA): Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. FORM: Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. NEGATIVE PROMPT: outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, monstrous fish heads, shark mutations, external raw neck gills, scales covering face, primitive bone tools, industrial smoke, rust, corrosion, blocky concrete, dry land setting, claws (omit shark mutations and claws from Negative Prompt when rendering an expressed Tiburon Aquarian Pelagic or Benthic mutant).
+RENDERING (HI-FI INK): High-definition digital ink, lineless graphic novel aesthetic, HI-FI INK graphic novel art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, cinematic composition, rule of thirds, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. FORM: Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. NEGATIVE PROMPT: outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, monstrous fish heads, shark mutations, external raw neck gills, scales covering face, primitive bone tools, industrial smoke, rust, corrosion, blocky concrete, dry land setting, claws (omit shark mutations and claws from Negative Prompt when rendering an expressed Tiburon Aquarian Pelagic or Benthic mutant).
 
 # **BASTION Socratic Co-Design Prompts (1.03.Humans.Aquarian)**
 

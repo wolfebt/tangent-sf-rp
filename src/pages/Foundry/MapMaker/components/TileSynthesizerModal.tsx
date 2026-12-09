@@ -1,6 +1,6 @@
 /**
  * @file TileSynthesizerModal.tsx
- * @description Shared HIFI CHROMA Micro-Tile Unit Synthesizer modal used across
+ * @description Shared HI-FI INK Micro-Tile Unit Synthesizer modal used across
  * Asset Studio and MapMaker components.
  */
 
@@ -83,7 +83,7 @@ export const TileSynthesizerModal: React.FC<TileSynthesizerModalProps> = ({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="HIFI CHROMA Micro-Tile Unit Synthesizer"
+        aria-label="HI-FI INK Micro-Tile Unit Synthesizer"
         onClick={(e) => e.stopPropagation()}
         className="bg-slate-900 border border-purple-700 rounded-xl shadow-2xl w-full max-w-3xl flex flex-col max-h-[90vh] overflow-hidden"
       >
@@ -91,7 +91,7 @@ export const TileSynthesizerModal: React.FC<TileSynthesizerModalProps> = ({
           <div className="flex items-center space-x-2">
             <Sparkles className="w-4 h-4 text-purple-400" />
             <h2 className="text-sm font-mono font-semibold text-slate-100 uppercase tracking-wider">
-              HIFI CHROMA Micro-Tile Unit Synthesizer
+              HI-FI INK Micro-Tile Unit Synthesizer
             </h2>
             {tileAiSource && (
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-700">
@@ -151,7 +151,7 @@ export const TileSynthesizerModal: React.FC<TileSynthesizerModalProps> = ({
 
               <div>
                 <label className="block text-[10px] uppercase text-slate-400 mb-1">
-                  Canonical HIFI CHROMA Presets ({HIFI_CHROMA_TILE_PRESETS.length})
+                  Canonical HI-FI INK Presets ({HIFI_CHROMA_TILE_PRESETS.length})
                 </label>
                 <div className="grid grid-cols-2 gap-1.5 max-h-40 overflow-y-auto pr-1 custom-scrollbar">
                   {HIFI_CHROMA_TILE_PRESETS.map((preset) => (

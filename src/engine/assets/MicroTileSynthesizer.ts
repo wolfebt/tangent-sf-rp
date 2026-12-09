@@ -1,6 +1,6 @@
 /**
  * @file MicroTileSynthesizer.ts
- * @description HIFI CHROMA / Ligne Claire Client-Side Micro-Tile Synthesizer.
+ * @description HIFI INK / Ligne Claire Client-Side Micro-Tile Synthesizer.
  * Generates seamless toroidal repeating tiles, 16-variant 4-bit Marching Squares
  * auto-tile sets, 5-state environmental textures, and alpha-transparent tactical
  * decals/props with auto-populated Tangent 2d10 VTT mechanics.
@@ -154,7 +154,7 @@ export const TILE_FAMILY_METADATA: Record<
 };
 
 /**
- * 24 Canonical HIFI CHROMA Tile Presets aligned with AI_IMAGE_GEN_ASSET_CATALOG_AND_PROMPTS.md
+ * 24 Canonical HI-FI INK Tile Presets aligned with AI_IMAGE_GEN_ASSET_CATALOG_AND_PROMPTS.md
  */
 export const HIFI_CHROMA_TILE_PRESETS: TileSynthesisRecipe[] = [
   // --- INDUSTRIAL / STARSHIP (T-001 .. T-015) ---
@@ -1320,7 +1320,7 @@ function evaluateAutoTileMask4Bit(
 }
 
 /**
- * Generates a deterministic, crisp HIFI CHROMA / Ligne Claire SVG Data URL
+ * Generates a deterministic, crisp HI-FI INK / Ligne Claire SVG Data URL
  * for the given recipe and optional 4-bit Marching Squares bitmask.
  * Used both as a lightweight vector representation and as a universal fallback
  * in headless/Node environments without HTMLCanvasElement.
@@ -1509,7 +1509,7 @@ export function synthesizeTileSvgDataUrl(
 }
 
 /**
- * Synthesizes a high-detail HIFI CHROMA / Ligne Claire tile image Data URL.
+ * Synthesizes a high-detail HI-FI INK / Ligne Claire tile image Data URL.
  * In browser environments with HTMLCanvasElement 2D context, renders pixel-exact
  * toroidal seamless FBM/Worley cellular fields, zenithal bevel shading, Ligne Claire
  * ink outlines, cross-hatching shadows, and emissive glow (`image/png`).
@@ -1955,13 +1955,13 @@ export function compileRecipeToAssetUnit(
       recipe.vtt.material,
       recipe.outputMode,
       ...(recipe.catalogCode ? [recipe.catalogCode] : []),
-      'hifi_chroma_synth'
+      'hi_fi_ink_synth'
     ],
     dimensions: [1, 1],
     anchorPoint: [0.5, 0.5],
     provenance: {
       source: 'custom_upload',
-      author: 'HIFI CHROMA Micro-Tile Synthesizer',
+      author: 'HI-FI INK Micro-Tile Synthesizer',
       license: 'CC-BY-4.0',
       dateAdded: new Date().toISOString()
     },

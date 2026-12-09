@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Warm Wood, Brass, Workshop Lighting, Polished Metal.
 - **Tokens**: Tools, workbenches, craft, detail, quality.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: High-end manufacturing. Individual workshops connected by trade floors. Quality over quantity. Display cases of finished goods. + Style: Artisan Guildhall, High-End Workshop. + Palette: Warm Wood, Brass, Workshop Lighting, Polished Metal. + Tokens: Tools, workbenches, craft, detail, quality.
 ```

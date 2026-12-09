@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Worn Metal, Warning Light Red, Grease, Personal items.
 - **Tokens**: Cockpit, clutter, stickers, coffee cup, wear.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Cramped, dirty spaceship interior. Stickers on the console. Fuzzy dice. Hull groaning under stress. Patch jobs. + Style: Belter Skiff, Millennium Falcon. + Palette: Worn Metal, Warning Light Red, Grease, Personal items. + Tokens: Cockpit, clutter, stickers, coffee cup, wear.
 ```

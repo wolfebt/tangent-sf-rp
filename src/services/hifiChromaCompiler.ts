@@ -1,19 +1,20 @@
 /**
  * @file hifiChromaCompiler.ts
- * @description Centralized 00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE (SSOT v6.309).
+ * @description Centralized 00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE (SSOT v6.309).
  * Implements LAW-36 (in-universe purity & lowercase 'void black'), LAW-37 (12 secular polities + Thorn),
- * LAW-42 (exclusive HI-FI CHROMA replacing CRISP/HI-FI SKETCH/HI-FI INK), and LAW-55 (4k raw imagery max, <4,000 chars).
+ * LAW-42 (exclusive HI-FI INK replacing CRISP/HI-FI CHROMA/HI-FI SKETCH), and LAW-55 (zero 8k/16k/photorealism, <4,000 chars).
+ * Keeps backwards-compatible HI-FI CHROMA export aliases pointing to the canonical HI-FI INK definitions.
  */
 
-export const HIFI_CHROMA_BASE_RENDERING =
-  'Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.';
+export const HIFI_INK_BASE_RENDERING =
+  'High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.';
 
-export const HIFI_CHROMA_BASE_NEGATIVE =
-  'outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, 8k, 16k.';
+export const HIFI_INK_BASE_NEGATIVE =
+  'photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.';
 
-export const HIFI_CHROMA_MAX_PROMPT_CHARS = 3950;
+export const HIFI_INK_MAX_PROMPT_CHARS = 3950;
 
-export interface HiFiChromaFormSpec {
+export interface HiFiInkFormSpec {
   id: 'MASTER' | 'CLOSE_UP' | 'CHARACTER_CONCEPT_SHEET' | 'ARCHITECTURAL_ESTABLISHING_SHOT' | 'VEHICLE_MECH_DESIGN' | 'INTERIOR_SPACE';
   legacyPresetKey: 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
   label: string;
@@ -21,54 +22,55 @@ export interface HiFiChromaFormSpec {
   formTokens: string;
 }
 
-export const HIFI_CHROMA_FORMS: Record<HiFiChromaFormSpec['id'], HiFiChromaFormSpec> = Object.freeze({
+export type HiFiChromaFormSpec = HiFiInkFormSpec;
+
+export const HIFI_INK_FORMS: Record<HiFiInkFormSpec['id'], HiFiInkFormSpec> = Object.freeze({
   MASTER: {
     id: 'MASTER',
     legacyPresetKey: 'A',
     label: 'MASTER',
-    description: 'Characters in environment, squad scenes, full gear loadouts in action, narrative keyframes.',
-    formTokens:
-      'Standard 50mm lens, eye-level camera angle, balanced cinematic framing, mid-shot composition, seamless environmental integration, natural depth of field, focused subject presence, grounded staging.',
+    description: 'Best for standard character-in-environment scenes and narrative keyframes.',
+    formTokens: '',
   },
   CLOSE_UP: {
     id: 'CLOSE_UP',
     legacyPresetKey: 'B',
     label: 'CLOSE-UP',
-    description: 'Portraits, cyberware/bioware detail, handheld weapons, sidearms, tools, relics, armor material macro.',
+    description: 'Optimized for highlighting micro-textures, complex facial expressions, and advanced material shaders.',
     formTokens:
-      'Macro photography, 85mm lens, extreme shallow depth of field, micro-detail skin pores, magnified material definition, heavy wool texture, herringbone weave, rigid denim stacking, leather patina, frayed edges, tactile realism, soft box chiaroscuro, Rembrandt lighting, vivid eye catchlight, precise focal point.',
+      'Extreme close-up comic panel, stark facial shadows, intense chiaroscuro, pure black recessed areas, detailed iris color blocking, sharp planar facial structure, heavy fabric folds, graphic texture rendering, deep ink washes, striking eye catchlight, dramatic graphic rim light.',
   },
   CHARACTER_CONCEPT_SHEET: {
     id: 'CHARACTER_CONCEPT_SHEET',
     legacyPresetKey: 'C',
     label: 'CHARACTER CONCEPT SHEET',
-    description: 'Playable Species turnarounds, Archetype & Persona reference sheets, full-suit Armor turnarounds.',
+    description: 'Designed for asset creation, production pipelines, and character design turnarounds.',
     formTokens:
-      'Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles.',
+      'Graphic novel character turnaround sheet showing five distinct views: (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8). The five images should be presented as a clean, highly detailed array on a single sheet, with a minimal flat or graphic gradient background for clarity.',
   },
   ARCHITECTURAL_ESTABLISHING_SHOT: {
     id: 'ARCHITECTURAL_ESTABLISHING_SHOT',
     legacyPresetKey: 'D',
     label: 'ARCHITECTURAL ESTABLISHING SHOT',
-    description: 'Bases, starports, arcologies, citadels, orbital stations, planetary skylines & TWP landmarks.',
+    description: 'Ideal for vast environments, cityscapes, interiors, and scale-heavy world-building.',
     formTokens:
-      'Wide-angle landscape photography, 24mm tilt-shift lens, sweeping 3-point perspective, immense atmospheric depth, natural ambient light occlusion, realistic water reflections, wet pavement sheen, extreme scale comparison, monumental imposition, intricate structural facade details, brutalist geometry or organic curvature, photorealistic environmental integration.',
+      'Dynamic wide establishing panel, extreme 3-point perspective, atmospheric color blocking, deep shadow recesses, graphic silhouette framing, stark architectural geometry, monumental scale, intricate graphic facade details, painted texture mapping, hyper-detailed environment illustration.',
   },
   VEHICLE_MECH_DESIGN: {
     id: 'VEHICLE_MECH_DESIGN',
     legacyPresetKey: 'E',
     label: 'VEHICLE / MECH DESIGN',
-    description: 'Ground vehicles, APCs, walkers, bipedal mecha, shuttles, Solar Sailers, capital starships, & heavy ordnance.',
+    description: 'Engineered to render hard-surface models, industrial designs, and mechanical assets.',
     formTokens:
-      'High-end industrial photography, low-angle static display or rolling action shot, 35mm lens, anisotropic metallic reflections, micro-detailed carbon fiber weave, brushed steel grain, wet oil stains, heat-discolored exhaust pipes, viscous hydraulic fluids, distressed rubber texture, scratched metal patina, heavy mechanical realism.',
+      'Dynamic action panel or static concept angle (select one), extreme foreshortening, stylized speed/motion effects (if moving), hard-edged metallic reflections, high-contrast surface rendering, graphic grime and oil stains, heavy solid black shadows in mechanical recesses, functional design realism, striking comic book angle.',
   },
   INTERIOR_SPACE: {
     id: 'INTERIOR_SPACE',
     legacyPresetKey: 'F',
     label: 'INTERIOR SPACE',
-    description: 'Ship bridges, engineering bays, laboratories, clinics, sanctums, hive chambers, & UDU room modules.',
+    description: 'Excellent for showcasing small rooms, environmental clutter, and localized environmental storytelling.',
     formTokens:
-      'Architectural interior photography, 50mm lens, progressive depth of field, suspended dust particles in sharp light shafts, light refracting through glass and dense plastics, authentic diegetic lighting, practical ambient light sources, complex shadow casting, hyper-realistic narrative clutter, lived-in environmental storytelling.',
+      'Dramatic interior panel setting, stark light shafts, graphic dust motes, heavy cast shadows sweeping across room, complex planar occlusion, ambient color blocking, narrative clutter rendered in high contrast, deep ink recesses in corners, claustrophobic or expansive framing (select one).',
   },
 });
 
@@ -92,7 +94,7 @@ export const CANONICAL_POLITY_STYLES: Record<string, PolityStyleSpec> = Object.f
     settingStyle: 'Executive arcology precision, matte obsidian carbon, cold cyan telemetry, secular civic elegance',
     palette: 'Matte obsidian carbon, cold cyan telemetry, gunmetal titanium, rain-slicked amber sodium reflections',
     archTech: 'TL 3-4 monolithic glass-and-ferrocrete arcologies, holographic ticker arrays, precision cyber-augmentation',
-    atmosphere: 'Nocturnal rain mist, sharp cyan rim lighting, anamorphic arcology signage bokeh, void black contrast',
+    atmosphere: 'Nocturnal rain mist, sharp cyan rim lighting, luminous arcology signage color blocking, void black contrast',
     negativeTokens: 'crude scrap metal, organic chitin, exposed hydraulic hoses',
   },
   ascendancy: {
@@ -101,7 +103,7 @@ export const CANONICAL_POLITY_STYLES: Record<string, PolityStyleSpec> = Object.f
     settingStyle: 'Post-scarcity polyhedral hard-light minimalism, iridescent pearl white and quantum alloy',
     palette: 'Iridescent pearl white, vacuum silver, prismatic sapphire hard-light, void black contrast',
     archTech: 'TL 5 floating polyhedral spires, seamless programmable surfaces, photonic mandala interfaces',
-    atmosphere: 'Clean orbital starlight, crisp specular highlights, zero-dust clarity, deep void black shadow',
+    atmosphere: 'Clean orbital starlight, sharp specular highlights, zero-dust clarity, deep void black shadow',
     negativeTokens: 'oil grime, exposed wiring, scavenged rust, weathered soot',
   },
   coalition: {
@@ -110,7 +112,7 @@ export const CANONICAL_POLITY_STYLES: Record<string, PolityStyleSpec> = Object.f
     settingStyle: 'Standardized interstellar federal alloy engineering and modular orbital security doctrine',
     palette: 'Standardized titanium slate, federal sapphire blue optics, brushed aluminum, signal white',
     archTech: 'TL 3-4 modular ceramic-titanium plating, clean orbital hangar bays, standardized tactical HUD telemetry',
-    atmosphere: 'Crisp orbital bay lighting, balanced key and fill illumination, clean utilitarian staging',
+    atmosphere: 'Stark orbital bay lighting, balanced key and fill illumination, clean utilitarian staging',
     negativeTokens: 'ornate gilded carvings, organic carapace, chaotic salvage welds',
   },
   dracon: {
@@ -137,7 +139,7 @@ export const CANONICAL_POLITY_STYLES: Record<string, PolityStyleSpec> = Object.f
     settingStyle: 'Arboreal bio-tactical predator craft, living symbiote chitin-weave, high-agility canopy gear',
     palette: 'Forest emerald, warm amber ochre, matte shadow-slate, cyan bio-luminescent veins',
     archTech: 'TL 3 bio-integrated composite carbines, braided carbon-vine rigging, agile scout harnesses',
-    atmosphere: 'Dappled canopy sunbeams, humid spore mist, crisp kinetic tension',
+    atmosphere: 'Dappled canopy sunbeams, humid spore mist, stark kinetic tension',
     negativeTokens: 'sterile cubic corridors, clunky boxy mecha, heavy industrial smog',
   },
   kitin: {
@@ -146,7 +148,7 @@ export const CANONICAL_POLITY_STYLES: Record<string, PolityStyleSpec> = Object.f
     settingStyle: 'Genomatrix bio-engineered carapace, resinous neural conduits, and hive-resonant living architecture',
     palette: 'Iridescent scarab chitin, bone ivory, bio-acid chartreuse, void black',
     archTech: 'TL 3-4 grown bio-polymer armor, resinous neural conduits, cellular symbiote weaponry',
-    atmosphere: 'Subsurface scattering through translucent resin, humid bio-luminescent cavern glow',
+    atmosphere: 'Translucent glowing resin color blocking, humid bio-luminescent cavern glow',
     negativeTokens: 'stamped sheet metal, rectilinear glass towers, chrome rivets',
   },
   mekan: {
@@ -155,7 +157,7 @@ export const CANONICAL_POLITY_STYLES: Record<string, PolityStyleSpec> = Object.f
     settingStyle: 'Modular synthetic megastructure industrialism, exposed precision servo-frames and cobalt logic cores',
     palette: 'Brushed tungsten, hazard ochre, optical cobalt, anodized graphite',
     archTech: 'TL 4 modular synthetic chassis, fractal heat-sink arrays, orbital foundry gantries',
-    atmosphere: 'Cool arc-welder flashes, crisp industrial shadows, ionized coolant vapor, void black voids',
+    atmosphere: 'Cool arc-welder flashes, stark industrial shadows, ionized coolant vapor, void black voids',
     negativeTokens: 'organic flesh, flowing silk robes, botanical overgrowth',
   },
   outworlds: {
@@ -164,7 +166,7 @@ export const CANONICAL_POLITY_STYLES: Record<string, PolityStyleSpec> = Object.f
     settingStyle: 'Rugged frontier salvage-tech pragmatism, field-repaired ceramic drop-rigs and dusty realism',
     palette: 'Weathered olive drab, desert oxide, faded hazard yellow, scratched gunmetal',
     archTech: 'TL 2-3 field-modified ballistic rifles, patched ceramic plating, modular drop-rigs',
-    atmosphere: 'Harsh binary-star dust glare, gritty film grain, lived-in tactical wear',
+    atmosphere: 'Harsh binary-star dust glare, stark halftone grit, lived-in tactical wear',
     negativeTokens: 'pristine luxury gold, untouched showroom polish, ornate court attire',
   },
   alterian: {
@@ -173,7 +175,7 @@ export const CANONICAL_POLITY_STYLES: Record<string, PolityStyleSpec> = Object.f
     settingStyle: 'Astral bio-crystalline high science fantasy, grown resonant crystal spires and silver-leaf filigree',
     palette: 'Twilight indigo, luminous viridian aether, silver-leaf alloy, opalescent starlight',
     archTech: 'TL 4 / ML 4 harmonic crystal spires, living metallic filigree, zero-seam Resonance conduits',
-    atmosphere: 'Bioluminescent mist, soft aurora refraction, ethereal volumetric beams',
+    atmosphere: 'Bioluminescent mist, soft aurora color blocking, ethereal volumetric beams',
     negativeTokens: 'brutalist concrete, crude hydraulic hoses, industrial coal soot',
   },
   impyrium_dominion: {
@@ -191,7 +193,7 @@ export const CANONICAL_POLITY_STYLES: Record<string, PolityStyleSpec> = Object.f
     settingStyle: 'Boltless white and burnished gold Psycholith mineral codex architecture, radiant Resonance geometry',
     palette: 'Boltless alabaster Psycholith white, burnished gold, contemplative amber Resonance glow, deep crimson trim',
     archTech: 'TL 4-5 seamless Psycholith mineral monoliths, boltless gilded armor-plate, harmonic Resonance conduits',
-    atmosphere: 'Radiant golden light shafts, pristine particulate clarity, solemn monumental chiaroscuro',
+    atmosphere: 'Radiant golden light shafts, pristine graphic clarity, solemn monumental chiaroscuro',
     negativeTokens: 'visible bolts, scavenged rust, exposed cables, welding seams',
   },
   thorn: {
@@ -206,21 +208,25 @@ export const CANONICAL_POLITY_STYLES: Record<string, PolityStyleSpec> = Object.f
 });
 
 /**
- * Enforces LAW-36 & LAW-55 hygiene across arbitrary input text before compiling.
+ * Enforces LAW-36, LAW-42 & LAW-55 hygiene across arbitrary input text before compiling.
  */
-export function sanitizeHiFiChromaText(input: string): string {
+export function sanitizeHiFiInkText(input: string): string {
   return String(input || '')
     .replace(/\bvanta\s*black\b/gi, 'void black')
     .replace(/\bvoid\s+black\b/gi, 'void black')
-    .replace(/\b(?:8k|16k|32k)\b/gi, '4k')
-    .replace(/\bcrisp\b/gi, 'HI-FI CHROMA')
+    .replace(/\b(?:4k|8k|16k|32k)\s+raw\s+imagery\b/gi, 'HI-FI INK graphic novel art')
+    .replace(/\b(?:8k|16k|32k)\b/gi, '')
+    .replace(/\bphotorealistic\s+cinematic\s+art\b/gi, 'lineless graphic novel digital ink')
+    .replace(/\braw\s+photography\b/gi, 'lineless graphic novel art')
+    .replace(/\bunreal\s+engine\s*5?\b/gi, '')
+    .replace(/\b(?:hi-?fi\s+chroma|hi-?fi\s+sketch|crisp)\b/gi, 'HI-FI INK')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-export function resolveHiFiChromaForm(formOrPresetKey?: string, contextText = ''): HiFiChromaFormSpec {
+export function resolveHiFiInkForm(formOrPresetKey?: string, contextText = ''): HiFiInkFormSpec {
   const raw = String(formOrPresetKey || '').trim().toUpperCase();
-  const byId: Record<string, HiFiChromaFormSpec['id']> = {
+  const byId: Record<string, HiFiInkFormSpec['id']> = {
     MASTER: 'MASTER',
     A: 'MASTER',
     CLOSE_UP: 'CLOSE_UP',
@@ -246,30 +252,30 @@ export function resolveHiFiChromaForm(formOrPresetKey?: string, contextText = ''
   };
 
   if (byId[raw]) {
-    return HIFI_CHROMA_FORMS[byId[raw]];
+    return HIFI_INK_FORMS[byId[raw]];
   }
 
   const lower = `${String(formOrPresetKey || '')} ${String(contextText || '')}`.toLowerCase();
   const explicitPreset = lower.match(/\bpreset\s*([a-f])\b/i);
   if (explicitPreset) {
-    return HIFI_CHROMA_FORMS[byId[explicitPreset[1].toUpperCase()] || 'MASTER'];
+    return HIFI_INK_FORMS[byId[explicitPreset[1].toUpperCase()] || 'MASTER'];
   }
   if (/\b(concept sheet|turnaround|5-view|five view|orthographic|five-paneled)\b/.test(lower)) {
-    return HIFI_CHROMA_FORMS.CHARACTER_CONCEPT_SHEET;
+    return HIFI_INK_FORMS.CHARACTER_CONCEPT_SHEET;
   }
   if (/\b(portrait|headshot|close-up|closeup|face|macro|sidearm|pistol|relic)\b/.test(lower)) {
-    return HIFI_CHROMA_FORMS.CLOSE_UP;
+    return HIFI_INK_FORMS.CLOSE_UP;
   }
   if (/\b(mecha|vehicle|starship|walker|bike|chassis|fighter|apc|shuttle)\b/.test(lower)) {
-    return HIFI_CHROMA_FORMS.VEHICLE_MECH_DESIGN;
+    return HIFI_INK_FORMS.VEHICLE_MECH_DESIGN;
   }
   if (/\b(interior|cockpit|room|corridor|cabin|bridge|lab|sanctum|chamber)\b/.test(lower)) {
-    return HIFI_CHROMA_FORMS.INTERIOR_SPACE;
+    return HIFI_INK_FORMS.INTERIOR_SPACE;
   }
   if (/\b(landscape|scenery|establishing|cityscape|planet|vista|exterior|arcology|starport|skyline)\b/.test(lower)) {
-    return HIFI_CHROMA_FORMS.ARCHITECTURAL_ESTABLISHING_SHOT;
+    return HIFI_INK_FORMS.ARCHITECTURAL_ESTABLISHING_SHOT;
   }
-  return HIFI_CHROMA_FORMS.MASTER;
+  return HIFI_INK_FORMS.MASTER;
 }
 
 export function resolvePolityStyle(polityKeyOrText = '', fallbackText = ''): PolityStyleSpec {
@@ -299,7 +305,7 @@ export function resolvePolityStyle(polityKeyOrText = '', fallbackText = ''): Pol
   return CANONICAL_POLITY_STYLES.syndicate;
 }
 
-export interface CompileHiFiChromaInput {
+export interface CompileHiFiInkInput {
   subject: string;
   narrative?: string;
   settingStyle?: string;
@@ -314,10 +320,12 @@ export interface CompileHiFiChromaInput {
   maxChars?: number;
 }
 
-export interface CompileHiFiChromaResult {
+export type CompileHiFiChromaInput = CompileHiFiInkInput;
+
+export interface CompileHiFiInkResult {
   prompt: string;
-  form: HiFiChromaFormSpec;
-  formKey: HiFiChromaFormSpec['id'];
+  form: HiFiInkFormSpec;
+  formKey: HiFiInkFormSpec['id'];
   formLabel: string;
   polity: PolityStyleSpec;
   polityKey: string;
@@ -326,39 +334,38 @@ export interface CompileHiFiChromaResult {
   withinProxyLimit: boolean;
 }
 
+export type CompileHiFiChromaResult = CompileHiFiInkResult;
+
 /**
- * Deterministically compiles a canonical 00.03 HI-FI CHROMA visual prompt capped safely below 4,000 characters.
+ * Deterministically compiles a canonical 00.03 HI-FI INK visual prompt capped safely below 4,000 characters.
  */
-export function compileHiFiChromaPrompt(input: CompileHiFiChromaInput): CompileHiFiChromaResult {
-  const maxChars = Math.max(800, Math.min(HIFI_CHROMA_MAX_PROMPT_CHARS, Number(input.maxChars) || HIFI_CHROMA_MAX_PROMPT_CHARS));
-  const form = resolveHiFiChromaForm(input.formKey, `${input.subject || ''} ${input.narrative || ''}`);
+export function compileHiFiInkPrompt(input: CompileHiFiInkInput): CompileHiFiInkResult {
+  const maxChars = Math.max(800, Math.min(HIFI_INK_MAX_PROMPT_CHARS, Number(input.maxChars) || HIFI_INK_MAX_PROMPT_CHARS));
+  const form = resolveHiFiInkForm(input.formKey, `${input.subject || ''} ${input.narrative || ''}`);
   const polity = resolvePolityStyle(input.polityKey, `${input.settingStyle || ''} ${input.subject || ''}`);
 
   const neg = [
-    sanitizeHiFiChromaText(input.polityNegativeTokens || polity.negativeTokens || ''),
-    HIFI_CHROMA_BASE_NEGATIVE,
+    sanitizeHiFiInkText(input.polityNegativeTokens || polity.negativeTokens || ''),
+    HIFI_INK_BASE_NEGATIVE,
   ]
     .filter(Boolean)
     .join(', ');
 
-  const formLine =
-    input.omitMasterFormLine && form.id === 'MASTER'
-      ? ''
-      : `\nFORM: ${form.formTokens}`;
+  const formLine = !form.formTokens ? '' : `\nFORM: ${form.formTokens}`;
 
   const renderingBlock = `[RENDERING PROMPT]
-RENDERING: ${HIFI_CHROMA_BASE_RENDERING}${formLine}
+RENDERING: ${HIFI_INK_BASE_RENDERING}${formLine}
 NEGATIVE PROMPT: ${neg}`;
 
-  let subject = sanitizeHiFiChromaText(input.subject || `${polity.name} tactical asset`);
-  let narrative = sanitizeHiFiChromaText(
+  let subject = sanitizeHiFiInkText(input.subject || `${polity.name} tactical asset`);
+  let narrative = sanitizeHiFiInkText(
     input.narrative || 'Grounded operational posture with authentic material wear and diegetic environmental interaction.'
   );
-  let settingStyle = sanitizeHiFiChromaText(input.settingStyle || `${polity.settingStyle} (${polity.name})`);
-  let context = sanitizeHiFiChromaText(input.context || 'Canonical Tangent SF RP operational framing');
-  let atmosphere = sanitizeHiFiChromaText(input.atmosphere || polity.atmosphere);
-  const paletteLine = input.palette ? `\nPALETTE: ${sanitizeHiFiChromaText(input.palette)}` : '';
-  const archTechLine = input.archTech ? `\nARCH/TECH: ${sanitizeHiFiChromaText(input.archTech)}` : '';
+  let settingStyle = sanitizeHiFiInkText(input.settingStyle || `${polity.settingStyle} (${polity.name})`);
+  let context = sanitizeHiFiInkText(input.context || 'Canonical Tangent SF RP operational framing');
+  let atmosphere = sanitizeHiFiInkText(input.atmosphere || polity.atmosphere);
+  const paletteLine = input.palette ? `\nPALETTE: ${sanitizeHiFiInkText(input.palette)}` : '';
+  const archTechLine = input.archTech ? `\nARCH/TECH: ${sanitizeHiFiInkText(input.archTech)}` : '';
 
   const buildFull = () => `[CONTENT PROMPT]
 SUBJECT: ${subject}
@@ -418,3 +425,12 @@ ${renderingBlock}`;
     withinProxyLimit: compiled.length < 4000,
   };
 }
+
+// Backwards-compatible aliases pointing directly to canonical HI-FI INK exports
+export const HIFI_CHROMA_BASE_RENDERING = HIFI_INK_BASE_RENDERING;
+export const HIFI_CHROMA_BASE_NEGATIVE = HIFI_INK_BASE_NEGATIVE;
+export const HIFI_CHROMA_MAX_PROMPT_CHARS = HIFI_INK_MAX_PROMPT_CHARS;
+export const HIFI_CHROMA_FORMS = HIFI_INK_FORMS;
+export const sanitizeHiFiChromaText = sanitizeHiFiInkText;
+export const resolveHiFiChromaForm = resolveHiFiInkForm;
+export const compileHiFiChromaPrompt = compileHiFiInkPrompt;

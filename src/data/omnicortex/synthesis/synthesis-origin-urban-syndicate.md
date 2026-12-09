@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Neon Pink/Cyan, Glass White, Asphalt Black.
 - **Tokens**: Holograms, skyscrapers, layers, flying cars, ads.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Layers of city. Upper levels are pristine white and glass. Lower levels are bathed in neon ads. Holographic sky. + Style: Cyber-Corporate Arcology, Cyberpunk Core. + Palette: Neon Pink/Cyan, Glass White, Asphalt Black. + Tokens: Holograms, skyscrapers, layers, flying cars, ads.
 ```

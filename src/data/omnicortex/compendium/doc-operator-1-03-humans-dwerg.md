@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.humans.dwerg","mechanics"]
-updatedAt: "2026-12-01T21:51:54.023Z"
+updatedAt: "2026-12-09T06:47:28.862Z"
 costs:
   bp: 0
   credits: 0
@@ -133,7 +133,7 @@ The most noticeable result of this evolution is their dense, compact physique an
   * **Combat Mastery & Integrity Pools (8 CP):** *Precision Strike* (3 CP, [1.08.CombatFeatures](https://docs.google.com/document/d/1EVVITcnpyDTn-zFQ3ZSxIRLyBvWfu7vHrIxf6dMtrMw/edit), Req: *Melee* 6+ \-\> 2x base weapon damage dice on a single heavy alloy wrench/hammer strike) \+ *Heavy Weapons* \+3 \-\> 11 (3 CP) \+ \+5 Vitality (1 CP \-\> 35 Vitality) \+ \+5 Health (1 CP \-\> 35 Health).  
   * **Verified Grand Total:** **80 CP (Chassis) \+ 23 CP (Dwerg Species) \+ 20 CP (Attributes) \+ 19 CP (Features & High-G Traits) \+ 8 CP (Combat Feature, Skills & Pools) \= 150 CP exact** (Effective Stacked DR with DR 12 heavy composite rig over DR 5 *Exoskeleton \[Partial\]* \= `12 + ceil(5 / 5) = 13` \+ 3 STA Base Toughness \= **16 total mitigation** per LAW-03).
 
-# **IV. Visual Synthesis & HI-FI CHROMA Protocol (HUMANS: DWERG ARCHETYPE)**
+# **IV. Visual Synthesis & HI-FI INK Protocol (HUMANS: DWERG ARCHETYPE)**
 
 ## **1\. Appearance Profile Unit (APU) Extract**
 
@@ -142,7 +142,7 @@ The most noticeable result of this evolution is their dense, compact physique an
 * **Sensory/Facial Features:** Broad, heavy jawline and pronounced cranial bone architecture engineered to withstand mechanical impact and high-stress environments. Deep-set, intensely alert circular eyes that convey a highly methodical, stubborn, and deeply focused technical intelligence. Standard human rounded ears sit flush against the skull.  
 * **Materiality & Gear:** Tech Level 2 robust vocational and heavy engineering outfitting *(compatible with standard TL 3 Operator field hardware per LAW-32)*. Layered, heavy-duty fabric canvas, thick vulcanized leather tool-vests, and dense composite protective plating contoured to their broad frames. Wears massive, reinforced steel-toed industrial tracking boots engineered for maximum floor-grip. Carries heavy forged alloy structural tools, pneumatic wrenches, or geometric mechanical implements completely free of clunky hanging cables or messy exposed wiring.
 
-## **2\. Production Image Synthesis Prompt (HI-FI CHROMA Protocol — Template C)**
+## **2\. Production Image Synthesis Prompt (HI-FI INK Protocol — Template C)**
 
 ### **CONTENT PROMPT**
 
@@ -154,7 +154,7 @@ The most noticeable result of this evolution is their dense, compact physique an
 
 ### **RENDERING PROMPT**
 
-**RENDERING:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. **NEGATIVE PROMPT:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, tall human height, slender elven frame, lean posture, alien eyes, pointed ears, horns, animal fur patches, scales, claws, predatory fangs, tails, digitigrade legs, cloven hooves, pristine modern plastics, high-tech holoscreens, floating neon lasers, exposed messy hanging wires.
+**RENDERING:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
 
 # **V. BASTION Socratic Co-Design Prompts (1.03.Humans.Dwerg)**
 

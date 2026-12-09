@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Plant Green, Pollen Yellow, DNA Hologram Blue.
 - **Tokens**: Plants, grafting, DNA, sunlight, growth.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Cross-breeding plants. Grafting tables. DNA sequencing visualized as growing vines. Gentle, patient science. + Style: Genetic Garden, Mendel's Greenhouse. + Palette: Plant Green, Pollen Yellow, DNA Hologram Blue. + Tokens: Plants, grafting, DNA, sunlight, growth.
 ```

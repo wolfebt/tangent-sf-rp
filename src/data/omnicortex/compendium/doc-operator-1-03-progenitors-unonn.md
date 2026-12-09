@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.progenitors.unonn","mechanics"]
-updatedAt: "2026-12-01T21:51:54.101Z"
+updatedAt: "2026-12-09T06:48:15.207Z"
 costs:
   bp: 0
   credits: 0
@@ -160,7 +160,7 @@ Because the `113 CP` U'Nonn package exceeds the `70 CP` customization remainder 
 13. **3\. The Winged Guardian-Aspect Arbiter (*Humanoid-Beast Hybrid Phenotype*):** Bears a sacred eagle-visaged *Apkulla* or leonine guardian morphology crowned in horned neural-amplifier aurum, descending on feathered bronze flight wings to enforce ancient treaties between warring polities.  
 14. **4\. The Golem-Master Monolith Engineer:** Commands a consecrated `Base 60 SP` Aether-powered [Golem](https://docs.google.com/document/d/1FYBYf_g2vU-AE7NHQhn4CAxJz68Gz_HlYnOK_BflEM0/edit) (`Q-091`) while reactivating dormant lapis-and-basalt planetary stabilization ziggurats along the edge of the Reach.
 
-## **Section IX — CRISP Visual Synthesis Framework (`Celestial Neo-Sumerian Supertechnology`), Leaf APU & 5-Panel Turnaround**
+## **Section IX — HI-FI INK Visual Synthesis Framework (`Celestial Neo-Sumerian Supertechnology`), Leaf APU & 5-Panel Turnaround**
 
 ### **1\. Canonical *Celestial Neo-Sumerian Supertechnology* Guidance Framework (`05.02.Progenitor.U'Nonn`)**
 
@@ -180,7 +180,7 @@ Because the `113 CP` U'Nonn package exceeds the `70 CP` customization remainder 
 | **Setting Style** | Divine Neo-Sumerian Futurism, Celestial Monumentalism, God-like Authority, High-Tech Antiquity, Astral Engineering, Primordial Power, Occult Sci-Fi |
 | **Architecture/Tech** | Levitating Ziggurats, Basalt Citadel, Polished Lapis Lazuli, Cuneiform Holograms, Stepped Pyramid, Anti-Gravity Suspension, Winged Flight Pack, Supertechnology as Mysticism, Golden Circuitry Filigree, Colossal Scale |
 | **Species & Gear** | U'NONN, Celestial Humanoid, Winged Armor, Stylized Beards, Horned Headwear, Ceremonial Robes, Aurum Plating, Imposing Physique, Ageless, Immortal, Psionic Amplifiers, Symmetrical Features |
-| **Rendering** | Hyper-detailed Texture, Ray-Traced Reflections (Lapis and Gold), Subsurface Scattering (on skin/crystals), Cinematic Chiaroscuro, Photo-realistic, Ultra Fine Resolution, Sculpted Stone Look |
+| **Rendering** | High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms. |
 | **Palette** | Polished Lapis Blue, Obsidian Black, Burnished Bronze, Aurum Gold, Cold Violet (Psionic energy), High-Contrast White (Simulated Sunlight) |
 
 #### ***2\. Canonical Atmosphere & Negative Tokens Table (`05.02.Progenitor.U'Nonn` Tab 2\)***
@@ -200,11 +200,11 @@ Because the `113 CP` U'Nonn package exceeds the `70 CP` customization remainder 
   * **Sacred Guardian Hybrid Aspect (*Apkulla / Lamassu* Aberration):** Towering humanoid torso and arms paired with an aquiline eagle visage, maned leonine countenance, or horned taurine brow integrated seamlessly with gold-and-lapis neural circuitry.  
 * **Regalia, Wings & Interface:** Heavy, structured, high-collared white-and-aurum ceremonial force-field robes inlaid with polished Babylonian lapis lazuli plates and golden circuitry filigree; dorsal flight pack sculpted as immense, articulated feathered wings of burnished bronze and high-carat gold; floating cold-violet cuneiform holographic astrometry tablets.
 
-### **3\. Five-Panel `HI-FI CHROMA` Character Turnaround Prompt (`1.03.Progenitors.UNonn`)**
+### **3\. Five-Panel `HI-FI INK` Character Turnaround Prompt (`1.03.Progenitors.UNonn`)**
 
 * **\[CONTENT PROMPT\]:** Character turnaround sheet of a single awakened **U'Nonn Progenitor** standing at **10 ft 6 in (3.20 m)** Large scale, shown across **five consistent full-body orthographic panels** on a dark obsidian-slate studio backdrop: **(1) full body front view**, **(2) full body three-quarter right view**, **(3) full body right side profile view**, **(4) full body back view**, and **(5) full body left side view**. Imposing, ageless celestial Mesopotamian astral engineer with symmetrical sculpted features, intricate geometrically braided dark beard clasped in gold rings, glowing cold-violet eyes, and a regal horned crown of high-carat Aurum Gold and polished Babylonian Lapis Lazuli housing psionic neural amplifiers. Wearing heavy, tailored, high-collared white-and-aurum ceremonial force-field robes over sculpted burnished-bronze and lapis-lazuli pectoral/bracer plating etched with golden circuitry filigree, sturdy ceremonial greaves, and a dorsal personal flight pack stylized as immense, folded feathered metallic wings of burnished bronze and aurum gold. Faint cold-violet cuneiform holographic glyphs hover above the open right palm in the front view.  
 * **\[GUIDANCE PROMPT\]:** Celestial Neo-Sumerian Supertechnology, Divine Neo-Sumerian Futurism, monumental high-tech antiquity, supertechnology disguised as sacred ritual, Polished Lapis Blue, Obsidian Black, Burnished Bronze, Aurum Gold, High-Contrast White, Cold Violet psionic cuneiform glow.  
-* **\[RENDERING PROMPT — HI-FI CHROMA\]:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-detailed texture, ray-traced reflections on lapis lazuli and aurum gold, subsurface scattering on sculpted skin, heavy fabric physics on layered ceremonial robes, cinematic chiaroscuro, warm gold rim lighting against deep indigo shadows, consistent proportions across all five turnaround panels.  
+* **\[RENDERING PROMPT — HI-FI INK\]:** High-definition digital ink, lineless graphic novel aesthetic, HI-FI INK graphic novel art, lineless rendering, volumetric form, painterly realism, hyper-detailed texture, ray-traced reflections on lapis lazuli and aurum gold, on sculpted skin, heavy fabric physics on layered ceremonial robes, cinematic chiaroscuro, warm gold rim lighting against deep indigo shadows, consistent proportions across all five turnaround panels. 
 * **\[NEGATIVE PROMPT\]:** Rust, grime, exposed wires, dirt, scrap-tech, neon signs, wood, plastic, flimsy fabric, industrial smoke, outlines, black lines, ink strokes, cartoon, sketch, anime, cel shaded, watermark, text, flowing cloth capes, banners, distorted hands, plastic skin.
 
 ## **BASTION Socratic Co-Design Prompts (`1.03.Progenitors.UNonn`)**

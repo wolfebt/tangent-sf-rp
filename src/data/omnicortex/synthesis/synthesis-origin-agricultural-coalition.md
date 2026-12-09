@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Mud Brown, Diesel Smoke Black, Neon Bar Signs (distant), Grey Rain.
 - **Tokens**: Mud, rain, heavy machinery, chain-link fences, floodlights.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Industrial sharecropping in a muddy, rainy basin. Heavy, pollution-belching harvesters churn the earth. Pre-fab worker shantytowns are guarded by mercenary watchtowers. + Style: Industrial Noir, Gritty Realism. + Palette: Mud Brown, Diesel Smoke Black, Neon Bar Signs (distant), Grey Rain. + Tokens: Mud, rain, heavy machinery, chain-link fences, floodlights.
 ```

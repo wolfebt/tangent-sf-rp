@@ -98,7 +98,7 @@ test('Phase 3 SSOT v6.309 Cross-Link Hydration & Strict Q-305 Staging Audit Suit
     assert.equal(refList[0].codex_route, '/codex/features/feat_precision_strike');
   });
 
-  await t.test('2. sanitizeStagedProse enforces 4k HI-FI CHROMA and preserves negative prompt exclusions', () => {
+  await t.test('2. sanitizeStagedProse enforces HI-FI INK and preserves negative prompt exclusions', () => {
     const raw = [
       'Visual Matrix: CRISP Token Matrix — Photorealistic Cinematic Art, 8k raw imagery, chiaroscuro, +$2 Equipment Bonus.',
       'RENDERING: 8k resolution, volumetric form. NEGATIVE PROMPT: cartoon, waxy texture, doll-like, 8k, 16k.',
@@ -106,9 +106,10 @@ test('Phase 3 SSOT v6.309 Cross-Link Hydration & Strict Q-305 Staging Audit Suit
 
     const { text, normalizations } = sanitizeStagedProse(raw);
     assert.ok(normalizations >= 3);
-    assert.ok(text.includes('HI-FI CHROMA Token Matrix'));
-    assert.ok(text.includes('4k raw imagery'));
-    assert.ok(text.includes('4k resolution'));
+    assert.ok(text.includes('HI-FI INK Token Matrix'));
+    assert.ok(text.includes('High-definition digital ink, lineless graphic novel aesthetic'));
+    assert.ok(text.includes('HI-FI INK graphic novel art'));
+    assert.ok(text.includes('high-definition digital ink'));
     assert.ok(text.includes('+2 Equipment Bonus'));
     assert.ok(!text.includes('CRISP'));
     assert.ok(text.includes('doll-like, 8k, 16k.'), 'Negative prompt exclusions must stay preserved');

@@ -15,7 +15,7 @@ modifiers: []
 - **Faction**: The Solar Ascendancy
 - **Attire Aesthetics**: Signature uniforms, formal livery, and ceremonial robes for The Solar Ascendancy.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE C: CHARACTER CONCEPT SHEET] + Faction: The Solar Ascendancy Uniforms + Style: Zen Futurism / Solarpunk Republic
 ```

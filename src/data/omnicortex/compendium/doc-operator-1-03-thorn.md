@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.thorn","mechanics"]
-updatedAt: "2026-12-01T21:51:54.179Z"
+updatedAt: "2026-12-09T06:48:15.272Z"
 costs:
   bp: 0
   credits: 0
@@ -44,7 +44,7 @@ sockets:
 * **Catalog & Restriction Notations:(\* \*\*\*)** Powerful Species (\>20 CP) & Special Circumstance (**40 CP** Fixed Straight-CP Package under **LAW-26** & **LAW-33**)  
 * **Compendium Path:**[TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [operator/species/xeno/](https://drive.google.com/drive/folders/11OYS59A6GSkTGeGSDTGmI2rPN6vGDwvw) / 1.03.Thorn  
 * **Chapter & Formula Authorities (--ssot):**[1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022), [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit) (Q-275), [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit) (Q-276), [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
-* **Consolidated Codex Authority & Related Cross-References:**[01.02. Thorn \*](https://docs.google.com/document/d/17ZrMtE6_dtVpBZocJRzkVzBH1rXj29RK4ZpqNVB1t4c/edit) (Tab 1 Verdant Counter-Invasion Profile & Tab 2 Entropic Biomorphism CRISP Matrix), [1.03.Orll.GraOr](https://docs.google.com/document/d/1ulpXCRxDPm94URTXPjC9X2bqJKf8irLLHB4tOFAQvBM/edit) (Q-078 — Chloroplast Humanoid Contrast), [1.03.Aeld.Vajar](https://docs.google.com/document/d/1EFcb12He3gXAawGZdGhFeKMjuWASNuoN2lRhDOpoak0/edit) (Q-028 — Primal Sylvan Aeld Contrast), [1.03.Plasm](https://docs.google.com/document/d/13yIpq1YVr5AlkaSra7gFtXq8z3vxqluji9_rcBWQWMU/edit) (Q-109 — Protoplasmic Adaptive Ooze Contrast), and [1.03.ShaNor.Eakren](https://docs.google.com/document/d/1l8ZQvXLN1P3wFLqubSJUWf1hX6Nalih_fajXI9_rK6k/edit) (Q-085 — Corrupted Umbral Verdant Contrast)
+* **Consolidated Codex Authority & Related Cross-References:**[01.02. Thorn \*](https://docs.google.com/document/d/17ZrMtE6_dtVpBZocJRzkVzBH1rXj29RK4ZpqNVB1t4c/edit) (Tab 1 Verdant Counter-Invasion Profile & Tab 2 Entropic Biomorphism HI-FI INK Matrix), [1.03.Orll.GraOr](https://docs.google.com/document/d/1ulpXCRxDPm94URTXPjC9X2bqJKf8irLLHB4tOFAQvBM/edit) (Q-078 — Chloroplast Humanoid Contrast), [1.03.Aeld.Vajar](https://docs.google.com/document/d/1EFcb12He3gXAawGZdGhFeKMjuWASNuoN2lRhDOpoak0/edit) (Q-028 — Primal Sylvan Aeld Contrast), [1.03.Plasm](https://docs.google.com/document/d/13yIpq1YVr5AlkaSra7gFtXq8z3vxqluji9_rcBWQWMU/edit) (Q-109 — Protoplasmic Adaptive Ooze Contrast), and [1.03.ShaNor.Eakren](https://docs.google.com/document/d/1l8ZQvXLN1P3wFLqubSJUWf1hX6Nalih_fajXI9_rK6k/edit) (Q-085 — Corrupted Umbral Verdant Contrast)
 
 # **I. Straight-CP Package Breakdown Matrix (LAW-05 & LAW-33)**
 
@@ -146,45 +146,45 @@ Thorn Operators apply a **\-1 CP Species Affinity Discount** (reducing 3-CP Core
 * **30-CP Customization Allocation:** **\+1 Strength (5 CP \-\> STR \+2)** \+ **\+1 Agility (5 CP \-\> AGI \+1)** \+ **\+1 Intellect (5 CP \-\> INT \+1)** \= **15 CP**; **\+30 Vitality (6 CP \-\> 60 Vitality)** \+ **\+30 Health (6 CP \-\> 60 Health)** \= **12 CP** (**LAW-18** Standard Creation Cap); *Natural Weapons — Ironwood Thorns* (**1 CP** w/ Thorn \-1 CP Affinity Discount \-\> **1d6 \+ 2 Lethal P/S**), *Reach — Extending Vine-Limbs* (**1 CP** Basic \#25 \-\> **10 ft / 3 m** reach), and *Treespeech* (**1 CP** w/ Thorn \-1 CP Affinity Discount) \= **3 CP**. **Grand Total: 80 \+ 40 \+ 15 \+ 12 \+ 3 \= 150 / 150 CP Exact.**  
 * **Derived Combat, Perception, Essence & Armor Benchmarks:** **Final Attributes:** STR \+2, AGI \+1, STA \+2, INT \+1, WIS \+4, CHA 0 \| **Perception Base (INT \+ WIS):** **\+5** (*Alertness* \+11 / Passive 21; *Insight* \+11; *Attune* \+17 w/ *Skill Focus* per **LAW-17**) \| **Pools:** **60 Vitality / 60 Health** (zero STA scaling; **Mortality Stability \= STA \+ 5 \= 7** per **LAW-09**; **Essence Pool \= 2 \+ 1 \+ 2 \+ 1 \+ 4 \+ 0 \+ 9 \[Attune\] \= 19 Essence** per **LAW-09**, 0 KP on Metaphysics per **LAW-20**) \| **Cross-Domain Armor DR (LAW-03):** Worn *Auluran Living-Resin Scout Harness* (**DR 6** *Wearable*, auto-bought within **WS 14** per **LAW-13**) \+ active *Exoskeleton (Light)* (**DR 4** *Biological* \= STR 2 \* 2\) \-\> **Effective Stacked DR \= 6 \+ ceil(4 / 5\) \= DR 7**, plus **\+2 Stamina Base Toughness** (0 damage floor).
 
-# **VII. Aesthetic Profile, Unabridged Tab 2 CRISP Visual Codex & HI-FI Rendering Suite**
+# **VII. Aesthetic Profile, Unabridged Tab 2 HI-FI INK Visual Codex & HI-FI Rendering Suite**
 
 ## **1\. Thorn Aesthetic Profile Unit (APU)**
 
 Standing **5 ft 0 in / 1.52 m** on average (**4 ft 8 in to 5 ft 8 in / 1.42 to 1.73 m**), a Thorn combines recognizable bipedal humanoid proportions with unmistakable living flora anatomy: matte black-and-humus-brown hardened bark plates across the shoulders, chest, and forearms; dense emerald-and-bark fibrous sinew in place of mammalian muscle; faintly pulsing cyan and lime-green chloroplast nodes tracing collarbones and ribs; flowing deep-forest-green foliar appendages framing the skull; and cold spectral-violet to deep-magenta eyes burning with innate *Entropic Psychic Nature* resonance.
 
-## **2\. Canonical Tab 2 CRISP Visual Codex (01.02. Thorn \* — 100% Unabridged per LAW-27)**
+## **2\. Canonical Tab 2 HI-FI INK Visual Codex (01.02. Thorn \* — 100% Unabridged per LAW-27)**
 
 **Core Design Philosophy:**
 
 * **The Structure:** Bipedal Plant-Humanoid (5ft average), retaining a discernible Plant-like structure (bark for skin, flowing leaves for appendages) while maintaining a predominantly Humanoid form.  
 * **The Motif:** Entropic Biomorphism / Planetary Defense System / Conduit for the Cycle of Existence (Life, Death, and Decay).
 
-**SETTING STYLE DESCRIPTION (CRISP):**
+**SETTING STYLE DESCRIPTION (HI-FI INK):**
 
 * **CONTEXT:** A Thorn warrior, its bark-plated armor naturally hardened on its body, stands in a bio-luminescent chamber of a massive, root-like spire, its eyes glowing with cold, spectral violet Entropic Psychic Energy.  
-* **RESOLUTION:** 8k, High Fidelity, Raw Photography  
+* **RESOLUTION:** High-definition digital ink, lineless graphic novel aesthetic (HI-FI INK — 00.03 SSOT)
 * **INTENT:** Cinematic Character Portrait, Realistic World-Building Visualization  
-* **STYLE:** Photorealistic Cinematic Art, painterly realism, lifelike imagery, Living Bark, Fibrous Sinew, Iridescent Spores, organic, menacing, ancient, ethereal, powerful.  
+* **STYLE:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, deep color blocking, stark chiaroscuro, Living Bark, Fibrous Sinew, Iridescent Spores, organic, menacing, ancient, ethereal, powerful.  
 * **PALETTE:** Deep Forest Green, Matte Black/Brown (Bark), Humus Earth Tones, Deep Indigo, Pale Violet, Sickly Yellow-Green, Deep Magenta (Entropic Energy), Cyan/Lime Green (Chloroplast), deep color blocking, rich blacks, deep indigo shadows.
 
 **GUIDANCE TOKENS:**
 
 * **Atmosphere:** Humid, Silent, Ancient, Ethereal, Muted, Psionic Haze, Decay and Growth, Stillness, Weight of Ages, volumetric fog, visible light beams.  
-* **Rendering:** 8k raw imagery, lineless rendering, volumetric form, hyper-realistic texture, realistic anatomy, detailed musculature, heavy fabric physics, intricate material definition, film grain, subsurface scattering.  
+* **Rendering:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
 * **Architecture/Tech:** Bark-plated armor (natural hardening), glowing chlorophyll nodes, plant-anatomy integrated with humanoid form, root-like structure, vine-conduits, carved/grown stone, seamless living plant structures.
 
 **ATMOSPHERE TOKENS:**
 
-* **Lighting:** Chiaroscuro, low key lighting, colored rim lighting, backlighting, kicker light, soft shadow transitions, visible light beams, volumetric fog, deep color blocking, rich blacks, deep indigo shadows, anamorphic bokeh.  
-* **Composition:** Cinematic composition, rule of thirds, anamorphic bokeh, Low-angle (to emphasize height/dominance), focus on texture and intricate organic detail, depth of field highlighting the Entropic glow, 16:9 widescreen aspect ratio.  
-* **NEGATIVE PROMPT TOKENS:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, Exposed wires, clean white sci-fi, industrial smoke/grime (unless organic decay/mold), blocky architecture, standard human features/skin, metal/steel (unless completely integrated and looking organic).
+* **Lighting:** Chiaroscuro, low key lighting, colored rim lighting, backlighting, kicker light, soft shadow transitions, visible light beams, volumetric fog, deep color blocking, rich blacks, deep indigo shadows, . 
+* **Composition:** Cinematic composition, rule of thirds, Low-angle (to emphasize height/dominance), focus on texture and intricate organic detail, depth of field highlighting the Entropic glow, 16:9 widescreen aspect ratio. 
+* **NEGATIVE PROMPT TOKENS:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 ## **3\. Standardized 5-Panel Orthographic Turnaround & Three Canonical HI-FI Rendering Protocols (LAW-26)**
 
 * **5-Panel Character Reference Turnaround Sheet (16:9 Widescreen):** Five synchronized full-body orthographic views left-to-right on a neutral dark humus-and-indigo reference backdrop — **(1) Full-Body Front View**, **(2) Full-Body Front Three-Quarter View**, **(3) Full-Body Right Profile View**, **(4) Full-Body Rear View** (displaying spinal bark ridge, foliar appendages, and glowing cyan/lime chloroplast nodes), and **(5) Full-Body Left Profile View** — depicting a **5 ft 0 in / 1.52 m** bipedal plant-humanoid **Thorn** with naturally hardened matte black-brown bark plating, fibrous sinew, iridescent spores, and spectral-violet Entropic eyes.  
-* **Protocol 1 — HI-FI CHROMA (Photorealistic Cinematic Color):** `8k high-fidelity raw photography, painterly realism, lineless volumetric form, subsurface scattering through cyan-green chloroplast nodes and flowing deep-forest leaves, hyper-detailed matte black-brown living bark plates, cold spectral-violet and deep-magenta Entropic eye glow, chiaroscuro rim lighting through humid bioluminescent root-spire fog, film grain, 16:9 widescreen aspect ratio.`  
-* **Protocol 2 — HIFI INK (High-Contrast Graphic Novel Ink & Spot-Tone):** `Masterwork sci-fi fantasy ink plate, bold variable-weight brush ink contours, deep solid-black bark shadow masses, intricate cross-hatched woodgrain and fibrous vine sinew on archival off-white board, selective dual spot-color washes in cyan-lime chloroplast green and spectral violet-magenta Entropic energy, crisp 5-panel orthographic sheet, 16:9 widescreen aspect ratio.`  
-* **Protocol 3 — HIFI SKETCH (Xenobotanical Field Study Graphite & Charcoal):** `Observational xenobotanical field-journal study on toned vellum, layered 2H-to-6B graphite and dark charcoal shading, anatomical callout studies of hardened bark-plate articulation, CO2 foliar stomata, and chloroplast node vascularity, subtle white-chalk highlights on glowing eyes and spore mist, 16:9 widescreen aspect ratio.`
+* **Protocol 1 — HI-FI INK (Lineless Graphic Novel Digital Ink):** `High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.`
+* **Protocol 2 — HI-FI INK (High-Contrast Graphic Novel Ink & Spot-Tone):** `Masterwork sci-fi fantasy ink plate, bold variable-weight brush ink contours, deep solid-black bark shadow masses, intricate cross-hatched woodgrain and fibrous vine sinew on archival off-white board, selective dual spot-color washes in cyan-lime chloroplast green and spectral violet-magenta Entropic energy, crisp 5-panel orthographic sheet, 16:9 widescreen aspect ratio.`  
+* **Protocol 3 — HI-FI INK (Xenobotanical Field Study Graphite & Charcoal):** `Observational xenobotanical field-journal study on toned vellum, layered 2H-to-6B graphite and dark charcoal shading, anatomical callout studies of hardened bark-plate articulation, CO2 foliar stomata, and chloroplast node vascularity, subtle white-chalk highlights on glowing eyes and spore mist, 16:9 widescreen aspect ratio.`
 
 # **VIII. Architect & Player Co-Design Prompts**
 

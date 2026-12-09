@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.humans.draconic","mechanics"]
-updatedAt: "2026-12-01T21:51:54.021Z"
+updatedAt: "2026-12-09T06:47:28.862Z"
 costs:
   bp: 0
   credits: 0
@@ -151,7 +151,7 @@ While every Draconic Operator freely chooses **\+1 to Any Attribute** (\[5 CP\])
   * **Skills, Discipline Mastery & Integrity Pools (11 CP):** *Discipline Focus (Elemental Focus)* (3 CP, \[[1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)\]) \+ *Empowered Strike* (3 CP, \[[1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)\] \-\> channels draconic flame through rune-staff or 1d6 claws for \+2 Strike/Damage) \+ *Melee* \+3 \-\> 11 (3 CP) \+ \+5 Vitality (1 CP \-\> 35 Vitality) \+ \+5 Health (1 CP \-\> 35 Health).  
   * **Verified Grand Total:** **80 CP (Chassis) \+ 15 CP (Draconic Species) \+ 25 CP (Attributes) \+ 19 CP (Features & Dragonkin Traits) \+ 11 CP (Skills, Discipline Features & Pools) \= 150 CP exact** (Effective Stacked DR with DR 10 Dynasty bio-ceramic breastplate over DR 4 *Exoskeleton \[Light\]* scales \= *\`10 \+ ceil(4 / 5\) \= 11\`* \+ 1 STA Base Toughness \= **12 total mitigation** per LAW-03).
 
-# **IV. Visual Synthesis & HI-FI CHROMA Protocol (HUMANS: DRACONIC ARCHETYPE)**
+# **IV. Visual Synthesis & HI-FI INK Protocol (HUMANS: DRACONIC ARCHETYPE)**
 
 ## **1\. Appearance Profile Unit (APU) Extract**
 
@@ -160,7 +160,7 @@ While every Draconic Operator freely chooses **\+1 to Any Attribute** (\[5 CP\])
 * **Sensory/Facial Features:** Facial contours project an absolute, unyielding authority and a high dynastic status. Eyes are wide, sharp, and hyper-perceptive, featuring circular pupils optimized with low-light capability and a deep, simmering amber or gold inner warmth. Standard human rounded ears are gracefully framed by the sweep of their cranial horns.  
 * **Materiality & Gear:** Tech Level 3 refined Dynasty nobility and royal vanguard outfitting. Layered, heavy fabric robes of woven smart-silks heavily embroidered with intricate gold or platinum filigree patterns. Sleek, polished bio-ceramic armor plates contouring the chest and shoulders, engineered with flowing, parabolic curves that mimic draconic anatomy. Carries elegant crystal catalysts or black iron focus staves completely free of clunky mechanical parts, exposed wiring, or industrial clutter.
 
-## **2\. Production Image Synthesis Prompt (HI-FI CHROMA Protocol — Template C)**
+## **2\. Production Image Synthesis Prompt (HI-FI INK Protocol — Template C)**
 
 ### **CONTENT PROMPT**
 
@@ -172,7 +172,7 @@ While every Draconic Operator freely chooses **\+1 to Any Attribute** (\[5 CP\])
 
 ### **RENDERING PROMPT**
 
-**RENDERING:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. **NEGATIVE PROMPT:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, standard flat human eyes, non-scaled human skin, alien ears, pointed elven ears, literal wings, literal lizard tails, animal fur patches, clunky industrial machinery, exposed wires, dangling power cords, rust, dirt, industrial smoke, soot, blocky concrete architecture, primitive stone tools.
+**RENDERING:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
 
 # **V. BASTION Socratic Co-Design Prompts (1.03.Humans.Draconic)**
 

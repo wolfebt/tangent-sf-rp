@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Sterile White, Robot Arm Orange, LED Blue, Chrome.
 - **Tokens**: Robots, conveyor belts, sparks, clean rooms, speed.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Endless clean white rooms with robot arms moving in perfect synchronization. No humans, just humming servers and pristine assembly lines. + Style: Automated Assembly, High-Tech Fab. + Palette: Sterile White, Robot Arm Orange, LED Blue, Chrome. + Tokens: Robots, conveyor belts, sparks, clean rooms, speed.
 ```

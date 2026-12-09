@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Distortion Purple, Sickly Green, Rust, Grey.
 - **Tokens**: Floating rocks, lightning, anomalies, junk, danger.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: A place where reality is broken. Floating islands, purple lightning storms, scavengers hunting for artifacts in the distortion zones. + Style: Wild Magic Zone, Stalker Zone. + Palette: Distortion Purple, Sickly Green, Rust, Grey. + Tokens: Floating rocks, lightning, anomalies, junk, danger.
 ```

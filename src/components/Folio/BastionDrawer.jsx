@@ -136,9 +136,9 @@ export function buildDefaultBastionGreeting(sessionState) {
             prompt: 'Give a quick summary of EUFT Base-5 CR credit pricing and micro-modifiers for our table.',
           },
           {
-            label: 'HI-FI CHROMA Scene',
+            label: 'HI-FI INK Scene',
             point: 'Visual Prompts',
-            prompt: 'Generate a 4k HI-FI CHROMA visual prompt (Preset D Establishing Shot) for our current sector.',
+            prompt: 'Generate a HI-FI INK visual prompt (Preset D Establishing Shot) for our current sector.',
           },
         ],
       },
@@ -168,9 +168,9 @@ export function buildDefaultBastionGreeting(sessionState) {
           prompt: 'Briefly explain how your 150-CP budget, 60 free Background SP, 6 free Background Traits, and Award Points (AP) work.',
         },
         {
-          label: 'HI-FI CHROMA Portrait',
+          label: 'HI-FI INK Portrait',
           point: 'Character Art',
-          prompt: 'Create a 4k HI-FI CHROMA Preset B close-up portrait prompt for your active persona.',
+          prompt: 'Create a HI-FI INK Preset B close-up portrait prompt for your active persona.',
         },
       ],
     },
@@ -2769,16 +2769,16 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                 </p>
               </div>
 
-              {/* 0. Operational Persona, Strict Halt & CRISP Protocol */}
+              {/* 0. Operational Persona, Strict Halt & HI-FI INK Protocol */}
               <div className="p-3 bg-slate-950/90 border border-slate-700/80 rounded-lg space-y-1.5">
                 <span className="text-[10px] text-slate-200 uppercase font-bold tracking-wider block">
-                  Operational Persona, Archive Halt &amp; CRISP Engine
+                  Operational Persona, Archive Halt &amp; HI-FI INK Engine
                 </span>
                 <div className="space-y-1 text-[10px] font-mono text-slate-300">
                   <div>• <strong>Voice Register:</strong> Modern Minimalist — concise, direct, analytical prose with zero filler or artificial terminal roleplay.</div>
                   <div className="text-amber-300">• <strong>Strict Missing-Data Halt:</strong> Always halts and informs {sessionState?.isArchitect ? 'us' : 'you'} when requested lore, items, or parameters are absent from the archive. Extrapolates via Modular Matrices <strong>only when explicitly requested</strong>.</div>
                   <div>• <strong>Turn Cadence:</strong> Pre-generates collapsible <strong>Follow up</strong> appends (hidden until clicked) plus clickable <strong>◆ Continuation Gems</strong> per point.</div>
-                  <div>• <strong>CRISP Visual Engine:</strong> Generates 4k HI-FI CHROMA visual prompts (6 Form Templates + 13 Polity Styles: 12 Secular Polities + Indigenous Thorn) on visual art requests.</div>
+                  <div>• <strong>HI-FI INK Visual Engine:</strong> Generates lineless graphic novel HI-FI INK visual prompts (6 Form Templates + 13 Polity Styles: 12 Secular Polities + Indigenous Thorn) on visual art requests.</div>
                 </div>
               </div>
 

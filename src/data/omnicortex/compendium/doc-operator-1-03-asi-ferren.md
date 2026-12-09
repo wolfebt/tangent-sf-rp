@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.asi.ferren","mechanics"]
-updatedAt: "2026-12-01T21:51:53.972Z"
+updatedAt: "2026-12-09T06:48:15.122Z"
 costs:
   bp: 0
   credits: 0
@@ -104,7 +104,7 @@ Their seemingly short attention span is a common misconception among those unfam
 * **Recommended Features (-1 CP Species Discount \-\> 2 CP instead of 3 CP, stacking with Faction, Origin, and Occupation discounts down to a 1 CP minimum floor;** [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)**):**  
   * Ageless *(innately included via Asi Base Heritage \[8 CP\]; discount applies to higher-tier Immortal progression in* [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)*)*, Attractive ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Awakened (Nature Magic, Wisdom or Charisma) ([1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)), Danger Sense ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Fast Heal ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Favored Environment ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Immortal ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), Obfuscate *(innately included via Asi Base Heritage \[8 CP\]; discount applies to advanced concealment upgrades in* [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)*)*, Regeneration ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Wild Speech ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)).
 
-# **V. Aesthetic Profile: Canopy Kinematics & High-Canopy Sensory Flow (CRISP & HI-FI CHROMA)**
+# **V. Aesthetic Profile: Canopy Kinematics & High-Canopy Sensory Flow (HI-FI INK & HI-FI INK)**
 
 ## **1\. Morphological & Materiality Breakdown**
 
@@ -125,13 +125,13 @@ Their seemingly short attention span is a common misconception among those unfam
 * **ARCHITECTURE/GEAR:** Lightweight Tech Level 3 sylvan climbing harnesses, high-velocity flexible garments, flexible composite fasteners, woven branch pathways, and streamlined organic equipment designed with clean, flowing lines.  
 * **ATMOSPHERE:** Kinetic, hyper-alert, and vibrant; dappled golden sunlight slicing dynamically through a colossal primeval jungle canopy, with suspended dust particles caught in sharp light shafts and soft shadow transitions casting deep indigo tones below.
 
-## **4\. Rendering & Visual Direction (\[RENDERING PROMPT\] — HI-FI CHROMA Protocol)**
+## **4\. Rendering & Visual Direction (\[RENDERING PROMPT\] — HI-FI INK Protocol)**
 
-*(This block governs the photorealistic HI-FI CHROMA visual style for Ferren Asi concepts; for companion HIFI INK and HIFI SKETCH turnaround suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section IV. Do not add conflicting rendering tokens in sub-prompts.)*
+*(This block governs the photorealistic HI-FI INK visual style for Ferren Asi concepts; for companion HI-FI INK and HI-FI INK turnaround suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section IV. Do not add conflicting rendering tokens in sub-prompts.)*
 
-* **RENDERING:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.  
-* **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles.  
-* **NEGATIVE PROMPT:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, standard human ears, single non-split tail, clumsy, slow, robotic stiffness, steam, gears, riveted metal, blocky concrete architecture, industrial smoke, primitive loincloths.
+* **RENDERING:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
+* **FORM:** Graphic novel character turnaround sheet showing five distinct views: (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8). The five images should be presented as a clean, highly detailed array on a single sheet, with a minimal flat or graphic gradient background for clarity.
+* **NEGATIVE PROMPT:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 # **VI. Common Personas**
 

@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Jungle Green, Blood Red, Iron Grey, Flame Orange.
 - **Tokens**: Trophies, heavy weapons, giant plants, rain, mud.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: A fortified hunting lodge in a jungle of carnivorous plants. Trophies on the walls, heavy blast-shutters, flamethrower turrets. + Style: Wyrm-Hunt Camp, Death World Safari. + Palette: Jungle Green, Blood Red, Iron Grey, Flame Orange. + Tokens: Trophies, heavy weapons, giant plants, rain, mud.
 ```

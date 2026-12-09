@@ -66,7 +66,7 @@ describe('BastionDrawer — Helpful & Concise Introductions', () => {
     expect(greeting.text.length).toBeLessThan(220);
     expect(greeting.text).not.toContain('**');
     expect(greeting.text).toMatch(/\byour\b/i);
-    expect(greeting.gems.some((g) => /HI-FI CHROMA/i.test(g.label))).toBe(true);
+    expect(greeting.gems.some((g) => /HI-FI INK/i.test(g.label))).toBe(true);
     expect(greeting.gems.some((g) => /6 free Background Traits/i.test(g.prompt))).toBe(true);
   });
 
@@ -82,7 +82,7 @@ describe('BastionDrawer — Helpful & Concise Introductions', () => {
     expect(greeting.text).not.toContain('**');
     expect(greeting.text).toMatch(/\bwe\b/i);
     expect(greeting.text).toContain('2 active groups');
-    expect(greeting.gems.some((g) => /HI-FI CHROMA/i.test(g.label))).toBe(true);
+    expect(greeting.gems.some((g) => /HI-FI INK/i.test(g.label))).toBe(true);
   });
 });
 

@@ -1966,7 +1966,7 @@ export const DEVELOPMENT_FIELDS_REGISTRY = [
   { key: 'technology', group: 'system', label: 'Technology Profiles', icon: '⚡', desc: 'Tech Level (TL 0-5) baseline profiles, technological milestones, and era complexity CRs.' },
   { key: 'economatrix', group: 'system', label: 'Economatrix Commodities', icon: '💎', desc: 'Commodities, trade routes, lifestyles, resource units, and economic valuation formulas.' },
   { key: 'rules', group: 'system', label: 'Core Game Rules & Mechanics', icon: '📜', desc: 'Authoritative rules compendium, situational rulings, and core mechanical subsystems.' },
-  { key: 'synthesis', group: 'system', label: 'HI-FI CHROMA Visual Synthesis', icon: '🎨', desc: '266 canonical 4k HI-FI CHROMA visual rendering keyframes across species, factions, origins, occupations, and archetypes.' },
+  { key: 'synthesis', group: 'system', label: 'HI-FI INK Visual Synthesis', icon: '🎨', desc: '266 canonical HI-FI INK visual rendering keyframes across species, factions, origins, occupations, and archetypes.' },
 
   // Species, Anatomy & Locomotion
   { key: 'species_lineage', group: 'species_anatomy', label: 'Species Lineages', icon: '👑', desc: 'Ancestral species bloodlines, base heritage CP packages, subspecies castes, and taxonomic families (Aeld, Asi, Aulurans, Humans, Gen-E, Kitin, Orll, Progenitors, Sha\'Nor, Synthetics, Independent Xenotypes).' },

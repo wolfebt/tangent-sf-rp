@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.asi.frellin","mechanics"]
-updatedAt: "2026-12-01T21:51:53.976Z"
+updatedAt: "2026-12-09T06:48:15.125Z"
 costs:
   bp: 0
   credits: 0
@@ -108,7 +108,7 @@ The Frellin are a remarkable and distinct species classified as tiny, yet highly
 * **Recommended Features (-1 CP Species Discount \-\> 2 CP instead of 3 CP, stacking with Faction, Origin, and Occupation discounts down to a 1 CP minimum floor;** [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)**):**  
   * Ageless *(innately included via Asi Base Heritage \[8 CP\]; discount applies to higher-tier Immortal progression in* [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)*)*, Awakened (Arcane, any Discipline) ([1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)), Discipline Features (all Features and Invocations) ([1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)), Fast Heal ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Immortal ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), Karma Features ([1.08.KarmaFeatures](https://docs.google.com/document/d/12_sILRWMfyyu4z_Om2C8CNAYMdFJtnPKSO2ujZLpji0/edit)), Obfuscate *(innately included via Asi Base Heritage \[8 CP\]; discount applies to advanced concealment upgrades in* [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)*)*, Regeneration ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)).
 
-# **V. Aesthetic Profile: Refracted Cosmic Air & Scripted Fate (CRISP & HI-FI CHROMA)**
+# **V. Aesthetic Profile: Refracted Cosmic Air & Scripted Fate (HI-FI INK & HI-FI INK)**
 
 ## **1\. Morphological & Materiality Breakdown**
 
@@ -129,13 +129,13 @@ The Frellin are a remarkable and distinct species classified as tiny, yet highly
 * **ARCHITECTURE/GEAR:** Floating geometric matrices, shimmering light scripts, delicate talon-held crystal catalysts and avian perches, completely free of blocky or hard industrial edges.  
 * **ATMOSPHERE:** Prophetic, quiet, and celestial; set within the magic-soaked folds of Frodleikr, with a soft ambient glow radiating from the subject's plumage, casting delicate chiaroscuro transitions and deep indigo shadows.
 
-## **4\. Rendering & Visual Direction (\[RENDERING PROMPT\] — HI-FI CHROMA Protocol)**
+## **4\. Rendering & Visual Direction (\[RENDERING PROMPT\] — HI-FI INK Protocol)**
 
-*(This block governs the photorealistic HI-FI CHROMA visual style for Frellin Asi concepts; for companion HIFI INK and HIFI SKETCH turnaround suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section IV. Do not add conflicting rendering tokens in sub-prompts.)*
+*(This block governs the photorealistic HI-FI INK visual style for Frellin Asi concepts; for companion HI-FI INK and HI-FI INK turnaround suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section IV. Do not add conflicting rendering tokens in sub-prompts.)*
 
-* **RENDERING:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.  
-* **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles.  
-* **NEGATIVE PROMPT:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, humanoid arms, humanoid hands, anthropomorphic humanoid torso, avian-humanoid hybrid, human-scale proportions, large stature, mechanical gears, blocky concrete architecture, industrial smoke, steam, exposed wiring, primitive loincloths.
+* **RENDERING:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
+* **FORM:** Graphic novel character turnaround sheet showing five distinct views: (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8). The five images should be presented as a clean, highly detailed array on a single sheet, with a minimal flat or graphic gradient background for clarity.
+* **NEGATIVE PROMPT:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 # **VI. Common Personas**
 

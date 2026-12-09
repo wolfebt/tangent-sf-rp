@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Magma Red, Basalt Black, Lightning Blue, Ash.
 - **Tokens**: Fire, stone, altars, dragon statues, storms.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Volcanic vents or high peaks. Ancient stone altars dedicated to elemental dragons. Magma flows, lightning rods, shamans in scale armor. + Style: Dragon Shrine, Elemental Temple. + Palette: Magma Red, Basalt Black, Lightning Blue, Ash. + Tokens: Fire, stone, altars, dragon statues, storms.
 ```

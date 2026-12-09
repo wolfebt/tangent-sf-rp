@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Wood Brown, Fireplace Orange, Fur White, Trophy Gold.
 - **Tokens**: Fireplace, furs, antlers, wood, cozy.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Luxurious lodges with fur rugs and fireplaces. Trophies. Banqueting halls. Falconry with robotic birds. + Style: Royal Hunting Grounds, Ski Lodge. + Palette: Wood Brown, Fireplace Orange, Fur White, Trophy Gold. + Tokens: Fireplace, furs, antlers, wood, cozy.
 ```

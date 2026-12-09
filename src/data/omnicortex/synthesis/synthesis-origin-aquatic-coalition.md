@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Murky Green, Warning Yellow, Industrial Grey, Darkness.
 - **Tokens**: Rivets, condensation, pressure gauges, dark water, heavy blast doors.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: High-pressure underwater mining domes, leaking hydraulic fluid. Claustrophobic corridors, flickering yellow warning lights, murky water outside thick glass. + Style: Deep-Sea Industrial, Abyss Mining. + Palette: Murky Green, Warning Yellow, Industrial Grey, Darkness. + Tokens: Rivets, condensation, pressure gauges, dark water, heavy blast doors.
 ```

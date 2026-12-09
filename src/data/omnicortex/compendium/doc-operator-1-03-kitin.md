@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.kitin (kitin base heritage)","mechanics"]
-updatedAt: "2026-12-01T21:51:54.070Z"
+updatedAt: "2026-12-09T06:47:28.897Z"
 costs:
   bp: 0
   credits: 0
@@ -148,14 +148,14 @@ Whenever a Kitin ([Manelli](https://docs.google.com/document/d/1HiCjPprZmtlP1D2e
 
 # **V. Kitin Strain & Divergent Sub-Document Index (Q-070 through Q-075)**
 
-1. [**1.03.Kitin.Maantene**](https://docs.google.com/document/d/12ZcLjWjiWvUszmAUfzv1MWe4Yc4rzvBPjo3Qu5BYmy0/edit) **(Q-070,** `[SPECIES ENTRY 42 OF 83]`**):** *The Recon Expression* — Quadrupedal four-armed mantid desert and frontier scouts (`40 ft / 13 m` Ground/Leaping) with digitigrade leaping legs, compound optics, and vanta-black active chitin camouflage.  
+1. [**1.03.Kitin.Maantene**](https://docs.google.com/document/d/12ZcLjWjiWvUszmAUfzv1MWe4Yc4rzvBPjo3Qu5BYmy0/edit) **(Q-070,** `[SPECIES ENTRY 42 OF 83]`**):** *The Recon Expression* — Quadrupedal four-armed mantid desert and frontier scouts (`40 ft / 13 m` Ground/Leaping) with digitigrade leaping legs, compound optics, and void black active chitin camouflage. 
 2. [**1.03.Kitin.Manelli**](https://docs.google.com/document/d/1HiCjPprZmtlP1D2eCzyLqG9vO8YfpuiAdgEmest5uu8/edit) **(Q-071,** `[SPECIES ENTRY 43 OF 83]`**):** *The Cerebral Expression* — Human-mimetic Brood-Masters, envoys, and Chorus conductors (`30 ft / 10 m`) carrying cumulative *Genetic Memory*, needle-sharp teeth, and bio-energetic cranial antennae (`30 ft / 10 m` EM/Scent Blindsense).  
 3. [**1.03.Kitin.Murex**](https://docs.google.com/document/d/1eJebBVlpreOCYCcCn6mEwvpakz0Oys-lCfM9OojOIHU/edit) **(Q-072,** `[SPECIES ENTRY 44 OF 83]`**):** *The Foundation Expression* — Four-armed obsidian-armored builders, crust miners, Hive-Resin shapers, and synchronized mass infantry (`40 ft / 13 m` Ground & Climb, `+1 Initiative` via *Quick*).  
 4. [**1.03.Kitin.Rakne**](https://docs.google.com/document/d/1wh3JPGwd64IaVLFbwml2xgR177OVaMgRwIQHxsGXhBE/edit) **(Q-073,** `[SPECIES ENTRY 45 OF 83]`**):** *The Infiltration Expression* — Arachno-tauric four-armed vertical stalkers, tactical assassins, and high-tensile Hive-Resin weavers (`50 ft / 17 m` Ground & Climb, `+1 Initiative` via *Quadruped \+ Quick*).  
 5. [**1.03.Kitin.Riezen**](https://docs.google.com/document/d/1TKRlTm6inQnD7y2MhDWyHdw6cDN20NxFcAEMDkhcMnc/edit) **(Q-074,** `[SPECIES ENTRY 46 OF 83]`**):** *The Divergent Swarm* — Non-Collective post-NBC ecocatastrophe fine-insect swarm intelligence (`30 ft / 10 m` Flight) wielding *Host Zombification* and Chorus-jamming *Psionic Static*.  
 6. [**1.03.Kitin.Syndess**](https://docs.google.com/document/d/1R91TiFduNutCAoQQlbuqc3NlKM_MQxM0bnCW5MmX_QQ/edit) **(Q-075,** `[SPECIES ENTRY 47 OF 83]`**):** *The Integration / Pilot Core Expression* — Small (`3 ft / 0.91 m`) multi-segmented synaptic larvae (`30+` micro-filaments, `30 ft / 10 m` Crawl & Climb, *Property Boon* `+4 WS`) serving as the living consciousness inside Hollow-Expression Kitin mecha and starships.
 
-# **VI. Pan-Expression Visual Semiotics & CRISP / HI-FI CHROMA Synthesis Guide**
+# **VI. Pan-Expression Visual Semiotics & HI-FI INK / HI-FI INK Synthesis Guide**
 
 ## **1\. Star-Hive Aesthetic Semiotics ("Glistening Obsidian Hive") vs. Divergent Riezen ("Infestation Noir")**
 
@@ -163,18 +163,18 @@ Whenever a Kitin ([Manelli](https://docs.google.com/document/d/1HiCjPprZmtlP1D2e
 * **Star-Hive Color Palette:** **Slick Glossy Obsidian Black** (calcified exoskeletal shells reflecting light like wet volcanic glass), **Glistening Emerald Green** (copper-hemocyanin blood, Proto-Flux, and circulatory Green Vein-Piping), **Pulsating Cyan** (pheromone pores and active Chorus psionic bioluminescence), **Hive-Amber** (structural resin), and **Uncanny Smooth Damp Humanoid Dermis** (*Manelli* with faint emerald undertones and delicate cranial antennae).  
 * **Visual Motifs & Divergent Contrast:** Curved predatory organic geometries, wet/oily chitinous sheen, integrated circulatory vein-piping, and multi-aperture electromagnetic sensory pit arrays—standing in stark visual opposition to the chaotic **Toxic Greens, Sickly Yellows, Deep Violets (*Psionic Static*), Amber Oozes, and Bone-White Zombified Husks** (*Infestation Noir*) of divergent [Riezen](https://docs.google.com/document/d/1TKRlTm6inQnD7y2MhDWyHdw6cDN20NxFcAEMDkhcMnc/edit) swarms.
 
-## **2\. Showcase Lineage Hub Keyframe Prompt (HI-FI CHROMA — Star-Hive Genomatrix Spire Concourse)**
+## **2\. Showcase Lineage Hub Keyframe Prompt (HI-FI INK — Star-Hive Genomatrix Spire Concourse)**
 
-* **CONTENT PROMPT:** Wide cinematic keyframe inside a cavernous alien bio-architectural spire chamber made entirely of seamless, wet-gloss jet-black obsidian chitin and curving pale bone-resin ribs, devoid of metal, rivets, or mechanical seams. In the foreground, a serene humanoid alien envoy with smooth damp pale skin bearing a subtle emerald-green undertone and two delicate twitching insectoid antennae crowning their brow stands in a grown high-collared matte-black bio-suit studded with glowing cyan nodes, conducting an unseen telepathic network. Flanking the envoy in synchronized formation are a heavy four-armed, faceless matte-obsidian insectoid builder-soldier with emerald-green veins glowing between seamless armor plates, and a sleek quadrupedal centaur-mantis scout whose lower chitin ripples from desert ochre into light-drinking vanta-black shadow. Below them, a sunken hexagonal basin of translucent, glowing emerald-green fluid radiates soft cyan bioluminescent mist.  
+* **CONTENT PROMPT:** Wide cinematic keyframe inside a cavernous alien bio-architectural spire chamber made entirely of seamless, wet-gloss jet-black obsidian chitin and curving pale bone-resin ribs, devoid of metal, rivets, or mechanical seams. In the foreground, a serene humanoid alien envoy with smooth damp pale skin bearing a subtle emerald-green undertone and two delicate twitching insectoid antennae crowning their brow stands in a grown high-collared matte-black bio-suit studded with glowing cyan nodes, conducting an unseen telepathic network. Flanking the envoy in synchronized formation are a heavy four-armed, faceless matte-obsidian insectoid builder-soldier with emerald-green veins glowing between seamless armor plates, and a sleek quadrupedal centaur-mantis scout whose lower chitin ripples from desert ochre into light-drinking void black shadow. Below them, a sunken hexagonal basin of translucent, glowing emerald-green fluid radiates soft cyan bioluminescent mist. 
 * **GUIDANCE PROMPT:**  
   * **SETTING STYLE:** Glistening Obsidian Hive / Neo-Biomorphic Psionic Sci-Fi.  
   * **CONTEXT:** Monogenetic Star-Hive Concourse, Steered Biomorphic Evolution, Tangent SF RP Volume I Lineage Hub Showcase (`1.03.Kitin`).  
   * **ARCHITECTURE/GEAR:** Grown seamless obsidian Hive-Resin arches, pulsing emerald circulatory Green Vein-Piping conduits, electromagnetic sensory pit arrays, zero cables, zero welds, zero stitched cloth.  
   * **ATMOSPHERE:** Humid, eerie telepathic stillness, volumetric cyan psionic haze, low-key chiaroscuro bioluminescence, deep indigo shadows.  
   * **PALETTE:** Wet-gloss obsidian black, glistening emerald green, pulsating cyan bioluminescence, warm amber bio-resin, pale emerald-undertone mimetic skin.  
-* **RENDERING PROMPT:**  
-  * **HI-FI CHROMA RENDERING TOKENS:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art.  
-  * **NEGATIVE PROMPT TOKENS (—FORM—):** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, clothing seams, excess cables, mechanical joints, rivets, plastic, airbrushed, doll-like.
+* **RENDERING PROMPT:**  High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
+  * **HI-FI INK RENDERING TOKENS:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
+  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 # **VII. BASTION Socratic Co-Design Prompts (1.03.Kitin)**
 

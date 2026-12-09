@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","technology","99.tech.levels","matrix"]
-updatedAt: "2026-12-01T21:51:54.669Z"
+updatedAt: "2026-12-09T06:47:28.362Z"
 costs:
   bp: 0
   credits: 0
@@ -42,7 +42,7 @@ sockets:
 
 * **Compendium Classification:** Queue Item Q-280 (\[CORE TECHNOLOGY SUB-MODULE 01 OF 04 — CLEAN EDITION\]) — Volume II: The Architect's Matrix, Core Technology & Exotic Materials Suite  
 * **Compendium Root & Volume II Folders:** [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) \| [architect/](https://drive.google.com/drive/folders/1hlVYEu4vN7swtb37fw4ozpDu1d4ZoyAM) \| [technology/](https://drive.google.com/drive/folders/1zIwJJzqe8zVUaiypjD_R-4RgOmxp_KUH) \| [core/](https://drive.google.com/drive/folders/1EJp0BB3zo_Kjj1Jw9s3duRgb1zzJZ_5k) (Parent Hub: Q-279 [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) \| Forward Sibling Handoff: Q-281 [99.Tech.CivilizationDomains](https://docs.google.com/document/d/1YOfs5RA8VevT6Da2szhQWOOjYoxZQ14hHVjKGP4-Ptc/edit))  
-* **SSOT Mechanical & Governance Pointer (LAW-26):** \[SSOT POINTER\] Inherits all 2d10 against Challenge Rating (CR) resolution (Defender wins all opposed combat ties; Critical Hit \= Rolled Dice \+ 10 \+ 2x Base Weapon Damage Dice \+ Critical Effect with zero automatic Vitality-to-Health bypass; Fumble \= flat \-10 \+ Complication per LAW-01 & LAW-06), 150 CP Operator creation (80-CP Archetype Chassis \+ 70-CP Customization; symmetric 60-SP Sociological Background \+ 6 Free Background Traits at 0 CP \+ multi-pillar \-1 CP Recommended Feature discounts stacking down to a 1 CP floor per LAW-04, contrasted with planetary and NPC Civilizational Education Skill Bonuses of \+10 SP through \+50 SP), 0-CP narrative Species and Faction Tech Level baselines contrasted against 100 percent cap-exempt voluntary \+/-10 CP Personal Tech Level Choice-Bank shifts (TL 0 \= \-30 CP through TL 5 \= \+20 CP; TL 6 and TL X Progenitor tiers strictly non-player per LAW-11, LAW-32, & LAW-34; [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit)), Base\_5\_CR \= floor(CR / 5\) x 5 \+ Linear Micro-Modifiers (+1 x1.30, \+2 x1.75, \+3 x2.30, \+4 x3.00, \-1 Flaw x0.75) aligned to LAW-56 (RIP-098) Skill-Stage EUFT Complexity Tiers (Max Native Item CR \= \[Planetary TL x 5\] \+ 10: TL 0 CR 10 Novice 160 Cr through TL 5 CR 35+ Pinnacle 163,840+ Cr; [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) & [99.Planetary.CivilizationAndEconomy](https://docs.google.com/document/d/1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc/edit)), Productivity Engine Tool Multipliers (x1 Handmade, x10 Foundry, x50 Robotic/3D Print, x200 Automated Factory \[minimum 10-worker pool\], x1,000 Nanoforge/Bio-Vat, x5,000 Genesis Loom \[minimum 100-worker pool\]; solitary crafter solo cap \= Vocation Skill Rank x 100 PP/day), Intra-Era Sub-Strata (Nascent TL-, Standard TL, Advanced TL+), RIP-095 PR 0 through PR 2 Automata contrasted with PR 3+ sentient Synthetics, and 4k maximum HI-FI CHROMA visual routing (LAW-42 & LAW-55) directly from [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03), and parent hub [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) (Q-279).  
+* **SSOT Mechanical & Governance Pointer (LAW-26):** \[SSOT POINTER\] Inherits all 2d10 against Challenge Rating (CR) resolution (Defender wins all opposed combat ties; Critical Hit \= Rolled Dice \+ 10 \+ 2x Base Weapon Damage Dice \+ Critical Effect with zero automatic Vitality-to-Health bypass; Fumble \= flat \-10 \+ Complication per LAW-01 & LAW-06), 150 CP Operator creation (80-CP Archetype Chassis \+ 70-CP Customization; symmetric 60-SP Sociological Background \+ 6 Free Background Traits at 0 CP \+ multi-pillar \-1 CP Recommended Feature discounts stacking down to a 1 CP floor per LAW-04, contrasted with planetary and NPC Civilizational Education Skill Bonuses of \+10 SP through \+50 SP), 0-CP narrative Species and Faction Tech Level baselines contrasted against 100 percent cap-exempt voluntary \+/-10 CP Personal Tech Level Choice-Bank shifts (TL 0 \= \-30 CP through TL 5 \= \+20 CP; TL 6 and TL X Progenitor tiers strictly non-player per LAW-11, LAW-32, & LAW-34; [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit)), Base\_5\_CR \= floor(CR / 5\) x 5 \+ Linear Micro-Modifiers (+1 x1.30, \+2 x1.75, \+3 x2.30, \+4 x3.00, \-1 Flaw x0.75) aligned to LAW-56 (RIP-098) Skill-Stage EUFT Complexity Tiers (Max Native Item CR \= \[Planetary TL x 5\] \+ 10: TL 0 CR 10 Novice 160 Cr through TL 5 CR 35+ Pinnacle 163,840+ Cr; [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) & [99.Planetary.CivilizationAndEconomy](https://docs.google.com/document/d/1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc/edit)), Productivity Engine Tool Multipliers (x1 Handmade, x10 Foundry, x50 Robotic/3D Print, x200 Automated Factory \[minimum 10-worker pool\], x1,000 Nanoforge/Bio-Vat, x5,000 Genesis Loom \[minimum 100-worker pool\]; solitary crafter solo cap \= Vocation Skill Rank x 100 PP/day), Intra-Era Sub-Strata (Nascent TL-, Standard TL, Advanced TL+), RIP-095 PR 0 through PR 2 Automata contrasted with PR 3+ sentient Synthetics, and HI-FI INK visual routing (LAW-42 & LAW-55) directly from [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03), and parent hub [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) (Q-279).  
 * **Governing Cross-References:** [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) \| [1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit) \| [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) \| [1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit) \| [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit) \| [99\. MODULAR PLANETARY MATRIX](https://docs.google.com/document/d/18_eBLONch6EmCbSWxevCpsYt7QqNVR2LRFyIABk2D1Y/edit) (Q-270)  
 * **Primary Consolidated Sources:** Source A ([architect/technology/core/99.Tech.Levels.md](https://drive.google.com/file/d/14H7up3UeiXvWz65gCULtW1HHy5frJHid/view?usp=drivesdk) & [rules\_archive/architect/technology/core/99.Tech.Levels.md](https://drive.google.com/file/d/1NA-fEO_mJ7-6bSgkB0HEyOoHKM_X2W4c/view?usp=drivesdk)) and Source B ([99\. TECHNOLOGY](https://docs.google.com/document/d/1o_Ms3H9b_Um-p6aUVrh-MoPGdF0YYDw0mvgtebqIM_c/edit) — Tech Levels 0 through X)
 
@@ -52,7 +52,7 @@ sockets:
 * **Primary Power Sources:** Muscle, Fire, Wind, and Flowing Water.  
 * **Narrative Origin Baseline & Personal CP Choice-Bank / WS Modifier:** 0-CP Species/Faction Origin Baseline; Personal TL 0 Choice-Bank Shift \= **\-30 CP** (100% Cap-Exempt per LAW-34) / **\-4 WS**.  
 * **Planetary Native Item Ceiling & Factory Tier (LAW-56):** Max Native **CR 10 Novice** (160 Cr) \| Tier 0 Handmade Tools (**x1 PP**) \| Material Trait: **Degrading**  
-* **Layer-2 HI-FI CHROMA Era Substrate Cue (4k Max via 00.03):** Hand-knapped obsidian and flint, carved bone and antler, cured hide, woven plant fiber, fire-hardened timber, and ochre pigment patinas.
+* **Layer-2 HI-FI INK Era Substrate Cue (4k Max via 00.03):** Hand-knapped obsidian and flint, carved bone and antler, cured hide, woven plant fiber, fire-hardened timber, and ochre pigment patinas.
 
 ## **1\. Overview & Culture**
 
@@ -85,7 +85,7 @@ Tech Level 0 describes cultures characterized by a near-total absence of complex
 * **Primary Power Sources:** Charcoal, Coal, Pressurized Steam, and Early Liquid Fossil Fuels.  
 * **Narrative Origin Baseline & Personal CP Choice-Bank / WS Modifier:** 0-CP Species/Faction Origin Baseline; Personal TL 1 Choice-Bank Shift \= **\-20 CP** (100% Cap-Exempt per LAW-34) / **\-2 WS**.  
 * **Planetary Native Item Ceiling & Factory Tier (LAW-56):** Max Native **CR 15 Trained** (640 Cr) \| Tier 1 Foundry & Lathe Tools (**x10 PP**) \| Material Trait: **Heavy**  
-* **Layer-2 HI-FI CHROMA Era Substrate Cue (4k Max via 00.03):** Cast foundry iron, crucible steel, riveted brass, oiled hardwood, coal-soot patina, and pressurized steam-gauge manifolds.
+* **Layer-2 HI-FI INK Era Substrate Cue (4k Max via 00.03):** Cast foundry iron, crucible steel, riveted brass, oiled hardwood, coal-soot patina, and pressurized steam-gauge manifolds.
 
 ## **1\. Overview & Culture**
 
@@ -123,7 +123,7 @@ Tech Level 1 marks the decisive transition from artisanal ironworking to the Ind
 * **Primary Power Sources:** Refined Hydrocarbons, Nuclear Fission, Early Experimental Fusion, and Solar/Wind Renewables.  
 * **Narrative Origin Baseline & Personal CP Choice-Bank / WS Modifier:** 0-CP Species/Faction Origin Baseline; Personal TL 2 Choice-Bank Shift \= **\-10 CP** (100% Cap-Exempt per LAW-34) / **\+0 WS**.  
 * **Planetary Native Item Ceiling & Factory Tier (LAW-56):** Max Native **CR 20 Expert** (2,560 Cr) \| Tier 2 Robotic & Additive Manufacturing (**x50 PP**) \| Material Trait: **Ballistic Weave**  
-* **Layer-2 HI-FI CHROMA Era Substrate Cue (4k Max via 00.03):** Matte aramid-ballistic weave, stamped aluminum and titanium-ceramic strike plates, injection-molded polymers, silicon circuit boards, and status LED indicators.
+* **Layer-2 HI-FI INK Era Substrate Cue (4k Max via 00.03):** Matte aramid-ballistic weave, stamped aluminum and titanium-ceramic strike plates, injection-molded polymers, silicon circuit boards, and status LED indicators.
 
 ## **1\. Overview & Culture**
 
@@ -158,7 +158,7 @@ Tech Level 2 encompasses a globalized planetary digital civilization spanning fr
 * **Critical Era Physics Constraint:** Shipboard gravity is generated strictly via **Centrifugal Spin or Linear Thrust** — **ZERO Artificial Grav-Plating** exists at TL 3\.  
 * **Narrative Origin Baseline & Personal CP Choice-Bank / WS Modifier:** **0 CP** (Galactic Persona Baseline) / **\+2 WS**.  
 * **Planetary Native Item Ceiling & Factory Tier (LAW-56):** Max Native **CR 25 Master** (10,240 Cr) \| Tier 3 Automated Factories & Constructor Drones (**x200 PP**, minimum 10-worker pool; solitary cap \= Vocation Rank x 100 PP/day) \| Material Trait: **Modular**  
-* **Layer-2 HI-FI CHROMA Era Substrate Cue (4k Max via 00.03):** Ruggedized plasteel and duranium, carbon-titanium weave, exposed thermal radiator manifolds, hard-wired neural jacks, and amber/cyan holographic transceivers.
+* **Layer-2 HI-FI INK Era Substrate Cue (4k Max via 00.03):** Ruggedized plasteel and duranium, carbon-titanium weave, exposed thermal radiator manifolds, hard-wired neural jacks, and amber/cyan holographic transceivers.
 
 ## **1\. Overview & Consolidated Technology Profile**
 
@@ -197,7 +197,7 @@ Tech Level 3 represents the standard interstellar baseline of the Tangent galaxy
 * **Primary Power Sources:** Contained Antimatter, Cold/Muon-Catalyzed Fusion, Kinetic Force Reactors, and Refined Aetherite Cores.  
 * **Narrative Origin Baseline & Personal CP Choice-Bank / WS Modifier:** 0-CP Species/Faction Origin Baseline; Personal TL 4 Choice-Bank Shift \= **\+10 CP** / **\+4 WS**.  
 * **Planetary Native Item Ceiling & Factory Tier (LAW-56):** Max Native **CR 30 Grand Master** (40,960 Cr) \| Tier 4 Nanoforges & Amniotic Bio-Vats (**x1,000 PP**) \| Material Traits: **Self-Repairing (1 SP/hr)** & **Massive Damage Immunity**  
-* **Layer-2 HI-FI CHROMA Era Substrate Cue (4k Max via 00.03):** Seamless self-mending picotech alloy, hyper-tensile nanocarbon, sintered white or amber Psycholith conduits, living chitinous bio-resin, and coherent force-field shimmer.
+* **Layer-2 HI-FI INK Era Substrate Cue (4k Max via 00.03):** Seamless self-mending picotech alloy, hyper-tensile nanocarbon, sintered white or amber Psycholith conduits, living chitinous bio-resin, and coherent force-field shimmer.
 
 ## **1\. Overview & Culture**
 
@@ -237,7 +237,7 @@ Tech Level 4 achieves practical engineering mastery over **Matter and Fundamenta
 * **Primary Power Sources:** Dimensional Siphons, Zero-Point Vacuum Energy, Dark Energy Harvesters, and Direct Matter-Energy Conversion.  
 * **Narrative Origin Baseline & Personal CP Choice-Bank / WS Modifier:** 0-CP Species/Faction Origin Baseline; Personal TL 5 Choice-Bank Shift \= **\+20 CP** / **\+8 WS**.  
 * **Planetary Native Item Ceiling & Factory Tier (LAW-56):** Max Native **CR 35+ Pinnacle** (163,840+ Cr) \| Tier 5 Genesis Looms (**x5,000 PP**, minimum 100-worker pool; solitary cap \= Vocation Rank x 100 PP/day) \| Material Traits: **Morphic / Weightless** (1/2 CP Augmentations; 1/encounter or 1/day Critical Hit Negation)  
-* **Layer-2 HI-FI CHROMA Era Substrate Cue (4k Max via 00.03):** Mirror-smooth Quantum Wellstone polymatter, **void black** gravitonic reactionless hulls (lowercase "void black" per LAW-36), seamless femtotech geometry, and prismatic solid-light holophotonic projections.
+* **Layer-2 HI-FI INK Era Substrate Cue (4k Max via 00.03):** Mirror-smooth Quantum Wellstone polymatter, **void black** gravitonic reactionless hulls (lowercase "void black" per LAW-36), seamless femtotech geometry, and prismatic solid-light holophotonic projections.
 
 ## **1\. Overview & Culture**
 

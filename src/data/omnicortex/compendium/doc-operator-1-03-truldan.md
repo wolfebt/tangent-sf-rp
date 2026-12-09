@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.truldan","mechanics"]
-updatedAt: "2026-12-01T21:51:54.181Z"
+updatedAt: "2026-12-09T06:48:15.272Z"
 costs:
   bp: 0
   credits: 0
@@ -44,7 +44,7 @@ sockets:
 * **Catalog & Restriction Notations:** **(\* \*\*)** Powerful Species (\>20 CP) & Originating Beyond the Reach (**23 CP** Fixed Straight-CP Package under **LAW-26** & **LAW-33**)  
 * **Compendium Path:** [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [operator/species/xeno/](https://drive.google.com/drive/folders/11OYS59A6GSkTGeGSDTGmI2rPN6vGDwvw) / 1.03.Truldan  
 * **Chapter & Formula Authorities (--ssot):** [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022), [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit) (Q-275), [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit) (Q-276), [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
-* **Consolidated Codex Authority & Related Cross-References:** [01.02. Truldan \* \*\*](https://docs.google.com/document/d/1BVyvru9XEKiEixoiQ-G5CIe55yiG9pF0VuMNTCVSsqY/edit) (Tab 1 Neo-Primal Swamp Aristocrat Profile & Tab 2 CRISP Matrix), [1.03.Jorni](https://docs.google.com/document/d/15xwBRmefsmNz4pJvdEDJl_fA88hvRWUWe7How9jNUtA/edit) (Q-102 — Reptile Regenerator Contrast), [1.03.Sefalin](https://docs.google.com/document/d/1OaHofTEpffZNvLBcomym-YtYN7oqg0vjrmh2oB6c5-0/edit) (Q-112 — Amphibious Chameleon/Regenerator Contrast), [1.03.Humans.Nian](https://docs.google.com/document/d/1XB35DAZ5QAROEkI3S8N67vT2EfzbYaXti1d2Gi8Hm_E/edit) (Q-056 — Tall Calcified Humanoid Contrast), and [1.03.Orll.Base](https://docs.google.com/document/d/1ho83dr_EmwvbX6H_0XuMsawOdNmgzmopI2b3M2WdEo4/edit) (Q-077 — Light Exoskeleton Highlander Contrast)
+* **Consolidated Codex Authority & Related Cross-References:** [01.02. Truldan \* \*\*](https://docs.google.com/document/d/1BVyvru9XEKiEixoiQ-G5CIe55yiG9pF0VuMNTCVSsqY/edit) (Tab 1 Neo-Primal Swamp Aristocrat Profile & Tab 2 HI-FI INK Matrix), [1.03.Jorni](https://docs.google.com/document/d/15xwBRmefsmNz4pJvdEDJl_fA88hvRWUWe7How9jNUtA/edit) (Q-102 — Reptile Regenerator Contrast), [1.03.Sefalin](https://docs.google.com/document/d/1OaHofTEpffZNvLBcomym-YtYN7oqg0vjrmh2oB6c5-0/edit) (Q-112 — Amphibious Chameleon/Regenerator Contrast), [1.03.Humans.Nian](https://docs.google.com/document/d/1XB35DAZ5QAROEkI3S8N67vT2EfzbYaXti1d2Gi8Hm_E/edit) (Q-056 — Tall Calcified Humanoid Contrast), and [1.03.Orll.Base](https://docs.google.com/document/d/1ho83dr_EmwvbX6H_0XuMsawOdNmgzmopI2b3M2WdEo4/edit) (Q-077 — Light Exoskeleton Highlander Contrast)
 
 # **I. Straight-CP Package Breakdown Matrix (LAW-05 & LAW-33)**
 
@@ -150,45 +150,45 @@ Truldan Operators apply a **\-1 CP Species Affinity Discount** (reducing 3-CP Co
 * **47-CP Customization Allocation:** **\+2 Strength (10 CP \-\> STR \+3)** \+ **\+1 Agility (5 CP \-\> AGI \+2)** \+ **\+1 Intellect (5 CP \-\> INT \+1)** \+ **\+1 Charisma (5 CP \-\> CHA \+1)** \= **25 CP**; **\+30 Vitality (6 CP \-\> 60 Vitality)** \+ **\+30 Health (6 CP \-\> 60 Health)** \= **12 CP** (**LAW-18** Standard Creation Cap); and **5 Truldan Recommended Features at 2 CP each (-1 CP Affinity Discount) \= 10 CP:** *Benefit: Status (Truldan High-Clan Aristocracy)* (2 CP), *Climber* (2 CP), *Combat Reflexes* (2 CP), *Martial Arts* (2 CP, **LAW-30**), and *Quick* (2 CP \-\> **40 ft / 13 m** Ground & Swim \+ **\+1 Initiative** per **LAW-29**). **Grand Total: 80 \+ 23 \+ 25 \+ 12 \+ 10 \= 150 / 150 CP Exact.**  
 * **Derived Combat, Stealth, Regeneration & Armor Benchmarks:** **Final Attributes:** STR \+3, AGI \+2, STA \+4, INT \+1, WIS \+2, CHA \+1 \| **Perception Base (INT \+ WIS):** **\+3** (*Alertness* \+9 / Passive 19; *Insight* \+10 per **LAW-17**) \| **Pools & Healing:** **60 Vitality / 60 Health** (zero STA scaling; **Mortality Stability \= STA \+ 5 \= 9** per **LAW-09**; *Fast Heal* restores **9 Health per Light Rest** \+ **1 Health/hr** *Regeneration*; concealed *Stealth* \= \+15 / **Take 10 \= 25**) \| **Cross-Domain Armor DR (LAW-03):** Worn *Scute-Contoured Aristocratic Utility Cuirass & Cloak* (**DR 8** *Wearable*, auto-bought within **WS 14** alongside CR 5 *Regenerative Ration Packs* per **LAW-13**) \+ innate *Exoskeleton (Light)* (**DR 6** *Biological* \= STR 3 \* 2\) \-\> **Effective Stacked DR \= 8 \+ ceil(6 / 5\) \= DR 10**, plus **\+4 Stamina Base Toughness** (0 damage floor).
 
-# **VII. Aesthetic Profile, Unabridged Tab 2 CRISP Visual Codex & HI-FI Rendering Suite**
+# **VII. Aesthetic Profile, Unabridged Tab 2 HI-FI INK Visual Codex & HI-FI Rendering Suite**
 
 ## **1\. Truldan Aesthetic Profile Unit (APU)**
 
 Standing **7 ft 0 in to 7 ft 6 in / 2.13 to 2.29 m** fully upright (**7 ft 3 in / 2.21 m** typical) with regal, aristocratic composure, a Truldan presents a wiry, zero-fat acrobatic frame of dense corded muscle and disproportionately long limbs: grey, teal, and slate-blue hardened scale-like scutes armoring the shoulders, forearms, and shins; four-fingered hands (`3` fingers \+ `1` thumb); barefoot three-toed gripping feet anchored by a curved rear heel-spur claw; short pointed nose and long backward-swept ears adorned with polished bone-and-metal clan piercings; glowing red, purple, blue, or green luminescent eyes; and a tailored high-collared cloak draped over water-worn bone and polished natural-metal utility gear.
 
-## **2\. Canonical Tab 2 CRISP Visual Codex (01.02. Truldan \* \*\* — 100% Unabridged per LAW-27)**
+## **2\. Canonical Tab 2 HI-FI INK Visual Codex (01.02. Truldan \* \*\* — 100% Unabridged per LAW-27)**
 
 **Core Design Philosophy:**
 
 * **The Structure:** Tall (7-7.5ft), regal, aristocratic silhouette. Wiry, acrobatic build with disproportionately long limbs, dense corded muscle, minimal body fat. Four fingers/three toes, spur-like heel claw for climbing/balance. Long, pointed ears.  
 * **The Motif:** Neo-Primal Aristocracy / Biologically Resilient Swamp Aristocrat
 
-**SETTING STYLE DESCRIPTION (CRISP):**
+**SETTING STYLE DESCRIPTION (HI-FI INK):**
 
 * **CONTEXT:** A long-lived, biologically resilient Truldan with a regal, aristocratic bearing stands fully upright in a low-light, humid, misty swamp on waterlogged terrain. Their luminescent eyes glow, and utility-focused gear crafted from bone and polished metal is visible beneath their cloak and high collar.  
-* **RESOLUTION:** 8k, High Fidelity, Raw Photography  
+* **RESOLUTION:** High-definition digital ink, lineless graphic novel aesthetic (HI-FI INK — 00.03 SSOT)
 * **INTENT:** Cinematic Character Portrait, Realistic World-Building Visualization  
-* **STYLE:** Photorealistic Cinematic Art, painterly realism, lifelike imagery, hardened scale-like scutes texture, dense corded muscle texture, water-worn curves, smooth scale-like surfaces, Neo-Primal Aristocracy.  
+* **STYLE:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, deep color blocking, stark chiaroscuro, hardened scale-like scutes texture, dense corded muscle texture, water-worn curves, smooth scale-like surfaces, Neo-Primal Aristocracy.  
 * **PALETTE:** Grey, teal, slate-blue, red/purple/blue/green (luminescent eyes), deep color blocking, rich blacks, deep indigo shadows.
 
 **GUIDANCE TOKENS:**
 
 * **Atmosphere:** Swamp setting, humid, misty, low-light, perpetual twilight, moss-covered stone, waterlogged terrain, volumetric fog, visible light beams.  
-* **Rendering:** Lineless rendering, volumetric form, hyper-realistic texture, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, film grain, subsurface scattering.  
+* **Rendering:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
 * **Architecture/Tech:** Utility-focused gear, tribal piercings, bone, polished natural metals, swamp-hardened stone or petrified wood architecture, verticality, regal lines, tribal architecture, amphibious gear, high collar, cloak.
 
 **ATMOSPHERE TOKENS:**
 
 * **Lighting:** Chiaroscuro, low key lighting, colored rim lighting, backlighting, kicker light, soft shadow transitions.  
-* **Composition:** Cinematic composition, rule of thirds, anamorphic bokeh, 16:9 widescreen aspect ratio.  
-* **NEGATIVE PROMPT TOKENS:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, human hands/feet, industrial smoke, rust, exposed wiring, blocky architecture, medieval armor, mud.
+* **Composition:** Cinematic composition, rule of thirds, 16:9 widescreen aspect ratio. 
+* **NEGATIVE PROMPT TOKENS:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 ## **3\. Standardized 5-Panel Orthographic Turnaround & Three Canonical HI-FI Rendering Protocols (LAW-26)**
 
 * **5-Panel Character Reference Turnaround Sheet (16:9 Widescreen):** Five synchronized full-body orthographic views left-to-right on a neutral twilight-slate reference backdrop — **(1) Full-Body Front View**, **(2) Full-Body Front Three-Quarter View**, **(3) Full-Body Right Profile View**, **(4) Full-Body Rear View** (showing high-collared cloak parting over shoulder/calf scutes and rear heel-spur claws), and **(5) Full-Body Left Profile View** — depicting a **7 ft 3 in / 2.21 m** upright **Truldan** with disproportionately long corded limbs, grey/teal/slate-blue dermal scutes, four-fingered hands, barefoot three gripping toes with rear heel-spurs, tribal-pierced backward ears, glowing luminescent eyes, and carved bone and polished natural-metal utility gear.  
-* **Protocol 1 — HI-FI CHROMA (Photorealistic Cinematic Color):** 8k high-fidelity raw photography, painterly realism, lineless volumetric form, subsurface scattering across slate-blue and teal skin and hardened shoulder/limb scutes, glowing violet-emerald luminescent eyes, heavy tailored cloak fabric physics over water-worn bone and polished metal gear, chiaroscuro rim lighting through perpetual-twilight marsh mist, film grain, 16:9 widescreen aspect ratio.  
-* **Protocol 2 — HIFI INK (High-Contrast Graphic Novel Ink & Spot-Tone):** Masterwork sci-fi fantasy ink plate, bold variable-weight brush ink contours, deep indigo-black shadow blocking, crisp cross-hatched scute plates and corded muscle anatomy on off-white archival board, selective spot-color accents in teal-slate scute sheen and glowing luminescent eye color, clean 5-panel barefoot turnaround, 16:9 widescreen aspect ratio.  
-* **Protocol 3 — HIFI SKETCH (Comparative Xenobiology Graphite & Charcoal Study):** Observational xenobiological field-journal plate on toned vellum, layered 2H-to-6B graphite and charcoal shading, detailed anatomical callouts of four-fingered hand grip, barefoot three-toed foot with rear climbing heel-spur, backward-swept pierced ear cartilage, and shoulder scute imbrication, subtle white-chalk highlights on luminescent eyes, 16:9 widescreen aspect ratio.
+* **Protocol 1 — HI-FI INK (Lineless Graphic Novel Digital Ink):** `High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.`
+* **Protocol 2 — HI-FI INK (High-Contrast Graphic Novel Ink & Spot-Tone):** Masterwork sci-fi fantasy ink plate, bold variable-weight brush ink contours, deep indigo-black shadow blocking, crisp cross-hatched scute plates and corded muscle anatomy on off-white archival board, selective spot-color accents in teal-slate scute sheen and glowing luminescent eye color, clean 5-panel barefoot turnaround, 16:9 widescreen aspect ratio.  
+* **Protocol 3 — HI-FI INK (Comparative Xenobiology Graphite & Charcoal Study):** Observational xenobiological field-journal plate on toned vellum, layered 2H-to-6B graphite and charcoal shading, detailed anatomical callouts of four-fingered hand grip, barefoot three-toed foot with rear climbing heel-spur, backward-swept pierced ear cartilage, and shoulder scute imbrication, subtle white-chalk highlights on luminescent eyes, 16:9 widescreen aspect ratio.
 
 # **VIII. Architect & Player Co-Design Prompts**
 

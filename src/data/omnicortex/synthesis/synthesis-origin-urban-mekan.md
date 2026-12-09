@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Circuitry Black, Neon Line Blue/Orange.
 - **Tokens**: Lines, light, traffic, geometry, speed.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: A city that looks like a circuit board. Traffic moves in perfect unison. Buildings are server stacks. No sidewalks. + Style: The Grid, Tron City. + Palette: Circuitry Black, Neon Line Blue/Orange. + Tokens: Lines, light, traffic, geometry, speed.
 ```

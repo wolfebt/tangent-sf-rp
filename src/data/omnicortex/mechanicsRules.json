@@ -26,7 +26,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.150Z"
+    "updatedAt": "2026-12-09T06:50:10.564Z"
   },
   {
     "id": "mech-combat-actions-by-skill-tier",
@@ -60,7 +60,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-combat-initiative",
@@ -84,7 +84,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-combat-edge-system",
@@ -117,7 +117,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-combat-damage-calculation",
@@ -149,7 +149,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-combat-called-shots-locations",
@@ -182,7 +182,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-combat-disabled-destroyed-thresholds",
@@ -210,7 +210,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-combat-mortality-state",
@@ -238,7 +238,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-scaling-14-tiers",
@@ -265,7 +265,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-economatrix-standard-curve",
@@ -291,7 +291,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-metaphysics-triad-casting",
@@ -323,7 +323,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-character-150cp-creation",
@@ -353,7 +353,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-companion-40cp-formula",
@@ -383,7 +383,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-vitals-30-30-60",
@@ -414,7 +414,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-karma-spending-actions",
@@ -445,7 +445,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-augmentations-body-alteration-tiers",
@@ -475,7 +475,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-mecha-vehicles-all-sorts",
@@ -507,7 +507,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-euft-micro-modifiers-productivity",
@@ -536,7 +536,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-udu-hierarchy-compression-garaging",
@@ -565,7 +565,7 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   },
   {
     "id": "mech-archetype-80cp-chassis-and-cosmic-entities",
@@ -595,6 +595,6 @@
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-01T19:46:38.151Z"
+    "updatedAt": "2026-12-09T06:50:10.565Z"
   }
 ]

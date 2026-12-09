@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.humans.nian","mechanics"]
-updatedAt: "2026-12-01T21:51:54.036Z"
+updatedAt: "2026-12-09T06:47:28.877Z"
 costs:
   bp: 0
   credits: 0
@@ -144,7 +144,7 @@ Features listed below cost **2 CP instead of 3 CP** (stacking with Faction, Orig
   * **Skill Caps & Saving Throw Customization (9 CP):** Melee \+1 (1 CP \-\> **Rank 11** Cap), Athletics \+1 (1 CP \-\> **Rank 11** Cap), Unarmed \+1 (1 CP \-\> **Rank 11** Cap), Defense \+1 (1 CP \-\> **Rank 11** Cap), Alertness \+1 (1 CP \-\> **Rank 11** Cap), Vocation (Soldier) \+1 (1 CP \-\> **Rank 11** Expert Stage \= **\+3 WS** per LAW-15), and \+3 Willpower Save (3 CP \-\> Active Willpower 2d10 \+ 7 / Passive CR 17; Active Fortitude 2d10 \+ 12 / Passive CR 22 w/ *Stout* & *Self Sufficient*).  
   * **LAW-03 Cross-Domain Armor Proof:** Wearing a custom-tailored Medium Composite Assault Suit (**DR 14***Wearable/Exosuit* domain) over *Exoskeleton (Light)* (**DR 8***Biological/Natural* domain) grants Effective Stacked DR \= 14 \+ ceil(8 / 5\) \= 16, plus **STA \+4 Base Toughness** (mitigating **20 points** of zero-Penetration weapon trauma down to a 0 floor).
 
-## **VI. Appearance Profile Unit (APU) & HI-FI CHROMA Visual Synthesis**
+## **VI. Appearance Profile Unit (APU) & HI-FI INK Visual Synthesis**
 
 ### **1\. Appearance Profile Unit (APU) Extract (HUMANS: NIAN ARCHETYPE — ARMORED WARRIOR SUB-SPECIES)**
 
@@ -154,7 +154,7 @@ Features listed below cost **2 CP instead of 3 CP** (stacking with Faction, Orig
 * Sensory/Facial Features: Rugged, heavy facial architecture with a pronounced brow ridge and a broad jawline built for high-impact trauma. Standard human rounded ears sit flush against the sides of the skull. Eyes feature standard circular pupils with a fiercely focused, brutal, and stoic expression. Oral layout lacks pronounced predatory fangs.  
 * Materiality & Gear: Tech Level 1 rugged and primitive combat outfitting. Minimalist wraps of thick, cured leathers, simple canvas bindings, and animal hides stitched tightly around joints to supplement their natural calcified armor plates. Carries heavy, unadorned bludgeoning implements or heavy spears hand-crafted from dense stone or raw metal scraps. Entirely free of advanced circuitry, synthetic plastics, power cables, or modern firearms.
 
-### **2\. Production Image Synthesis Prompt (HI-FI CHROMA — Template C Five-Paneled Turnaround)**
+### **2\. Production Image Synthesis Prompt (HI-FI INK — Template C Five-Paneled Turnaround)**
 
 #### ***\[CONTENT PROMPT\]***
 
@@ -166,7 +166,7 @@ SETTING STYLE: Primal Futurism meets High Fantasy Tribal / Raw Naturalism. The T
 
 #### ***\[RENDERING PROMPT\]***
 
-RENDERING: Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. FORM: Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. NEGATIVE PROMPT: outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, slender frames, smooth unarmored skin, missing bone plates, elven ears, pointed ears, alien eyes, cat pupils, horns, animal fur patches, reptilian scales, claws, predatory fangs, wings, tails, digitigrade legs, cloven hooves, modern plastics, synthetic armor, high-tech holoscreens, laser blasters, exposed electrical wiring, hanging cables, rust, clean laboratory settings.
+RENDERING: High-definition digital ink, lineless graphic novel aesthetic, HI-FI INK graphic novel art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, cinematic composition, rule of thirds, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. FORM: Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. NEGATIVE PROMPT: outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, slender frames, smooth unarmored skin, missing bone plates, elven ears, pointed ears, alien eyes, cat pupils, horns, animal fur patches, reptilian scales, claws, predatory fangs, wings, tails, digitigrade legs, cloven hooves, modern plastics, synthetic armor, high-tech holoscreens, laser blasters, exposed electrical wiring, hanging cables, rust, clean laboratory settings.
 
 ## **BASTION Socratic Co-Design Prompts (1.03.Humans.Nian)**
 

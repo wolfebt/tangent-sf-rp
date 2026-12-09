@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Magma Red, Iron Black, Spark Yellow, Heat Haze.
 - **Tokens**: Anvils, lava, chains, hammers, heat.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Blacksmithing on a massive scale. Magma used to forge starship hulls. Sparks flying, sound of hammers, heat haze. + Style: Armory of the Dragon, Dwarven Forge. + Palette: Magma Red, Iron Black, Spark Yellow, Heat Haze. + Tokens: Anvils, lava, chains, hammers, heat.
 ```

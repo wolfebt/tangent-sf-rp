@@ -624,7 +624,7 @@ describe('Wave 2 — Data Safety, Sync & Cross-Tool Handoffs', () => {
 
     const patch = buildArtistConceptPatch(
       { content: 'Existing body', fields: { summary: 'Existing summary', custom: 'keep' } },
-      { url: 'https://example.com/art.png', prompt: 'Concept prompt text', style: 'HIFI CHROMA', template: 'Master' },
+      { url: 'https://example.com/art.png', prompt: 'Concept prompt text', style: 'HI-FI INK', template: 'Master' },
       { fillContent: true }
     );
     expect(patch.imageUrl).toBe('https://example.com/art.png');

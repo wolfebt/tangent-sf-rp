@@ -131,7 +131,7 @@ export default function AssetDrawingStudio({
   const historyStep = historyState.step;
   const [previewDataUrl, setPreviewDataUrl] = useState('');
 
-  // Active procedural generator modal/panel (HIFI CHROMA Micro-Tile Synthesizer)
+  // Active procedural generator modal/panel (HI-FI INK Micro-Tile Synthesizer)
   const [showGeneratorModal, setShowGeneratorModal] = useState(false);
   const [synthRecipe, setSynthRecipe] = useState(() =>
     assetType === 'object'
@@ -834,7 +834,7 @@ export default function AssetDrawingStudio({
     emitCanvasChange(canvas);
   };
 
-  // HIFI CHROMA Micro-Tile Synthesizer Handlers
+  // HI-FI INK Micro-Tile Synthesizer Handlers
   const handleAiSynthPrompt = async () => {
     if (!synthPrompt.trim()) return;
     setIsAiSynthLoading(true);
@@ -933,12 +933,12 @@ export default function AssetDrawingStudio({
             <span>↪️</span> Redo
           </button>
 
-          {/* HIFI CHROMA Micro-Tile Synthesizer Button */}
+          {/* HI-FI INK Micro-Tile Synthesizer Button */}
           <button
             type="button"
             onClick={() => setShowGeneratorModal(true)}
             className="px-2.5 py-1 bg-purple-950 hover:bg-purple-900 text-purple-300 border border-purple-700 rounded text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-1 shadow-md"
-            title="HIFI CHROMA Micro-Tile Synthesizer (Seamless Tiles, 4-Bit Auto-Tiles, Hazards & Decals)"
+            title="HI-FI INK Micro-Tile Synthesizer (Seamless Tiles, 4-Bit Auto-Tiles, Hazards & Decals)"
           >
             <span>✨</span> Tile Synth...
           </button>
@@ -1478,14 +1478,14 @@ export default function AssetDrawingStudio({
 
       </div>
 
-      {/* HIFI CHROMA Micro-Tile Synthesizer Modal */}
+      {/* HI-FI INK Micro-Tile Synthesizer Modal */}
       {showGeneratorModal && (
         <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6 overflow-y-auto select-none font-sans">
           <div className="bg-[#161b22] border border-[#0D5C63] rounded-xl w-full max-w-3xl p-5 shadow-2xl text-slate-100 flex flex-col gap-3 max-h-[90vh] overflow-hidden">
             <div className="shrink-0 flex items-center justify-between border-b border-[#0D5C63]/40 pb-2.5">
               <div>
                 <h3 className="text-sm font-bold uppercase text-[#22d3ee] tracking-wider flex items-center gap-2">
-                  <span>✨</span> HIFI CHROMA Micro-Tile Synthesizer
+                  <span>✨</span> HI-FI INK Micro-Tile Synthesizer
                 </h3>
                 <p className="text-[10px] text-slate-400">
                   Ligne Claire / Bande Dessinée Toroidal Seamless Tiles, 4-Bit Auto-Tiles & Tactical Decals
@@ -1545,7 +1545,7 @@ export default function AssetDrawingStudio({
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
                     <label className="font-bold text-slate-300 uppercase text-[10px]">
-                      Canonical HIFI CHROMA Presets ({HIFI_CHROMA_TILE_PRESETS.length})
+                      Canonical HI-FI INK Presets ({HIFI_CHROMA_TILE_PRESETS.length})
                     </label>
                     <select
                       value={synthFamilyFilter}
@@ -1653,11 +1653,11 @@ export default function AssetDrawingStudio({
                   </div>
                 </div>
 
-                {/* HIFI CHROMA Palette Pickers */}
+                {/* HI-FI INK Palette Pickers */}
                 <div className="flex flex-col gap-1.5 bg-[#0d1117] border border-slate-800 rounded-lg p-2.5">
                   <div className="flex items-center justify-between">
                     <label className="font-bold text-slate-300 uppercase text-[10px]">
-                      HIFI CHROMA Palette & Ink
+                      HI-FI INK Palette & Ink
                     </label>
                     <button
                       type="button"

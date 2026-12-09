@@ -15,7 +15,7 @@ modifiers: []
 - **Faction**: Incorporated Planetary Syndication
 - **Attire Aesthetics**: Signature uniforms, formal livery, and ceremonial robes for Incorporated Planetary Syndication.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE C: CHARACTER CONCEPT SHEET] + Faction: Incorporated Planetary Syndication Uniforms + Style: Cyber-Corporate / High-Tech Cyberocracy
 ```

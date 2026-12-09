@@ -149,15 +149,15 @@ export function lintCanonContent(input: CanonLintInput): CanonLintDiagnostic[] {
     });
   }
 
-  // 2g. Legacy Visual Tokens -> 00.03 4k HI-FI CHROMA
-  const visualMatch = plainText.match(/\b(?:CRISP|hyper-realistic|photorealistic|8k|16k)\b/i);
+  // 2g. Legacy Visual Tokens -> 00.03 HI-FI INK
+  const visualMatch = plainText.match(/\b(?:CRISP|HI-?FI\s+CHROMA|HI-?FI\s+SKETCH|photorealistic|hyper-realistic|8k|16k)\b/i);
   if (visualMatch) {
     diagnostics.push({
       id: `lint_visual_${diagnostics.length}`,
       ruleCode: 'NO_LEGACY_VISUAL_TERMS',
       severity: 'warning',
-      message: `Detected legacy visual directive "${visualMatch[0]}". Use 00.03 4k HI-FI CHROMA standards.`,
-      suggestion: 'Replace legacy visual labels with 4k HI-FI CHROMA and lowercase void black.',
+      message: `Detected legacy visual directive "${visualMatch[0]}". Use 00.03 HI-FI INK standards.`,
+      suggestion: 'Replace legacy visual labels with HI-FI INK (lineless graphic novel digital ink) and lowercase void black.',
       matchText: visualMatch[0]
     });
   }

@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Deep Royal Blue, Bioluminescent Silver, Crystal Clear, Magic Violet.
 - **Tokens**: Light shafts, delicate bridges, magic bubbles, elegance.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Tall, delicate spires of transparent aluminum and crystal rising from the sea floor. Magical force fields hold back the water. Glowing pearls light the streets. + Style: Crystal Spires of the Deep, Atlantis Reborn. + Palette: Deep Royal Blue, Bioluminescent Silver, Crystal Clear, Magic Violet. + Tokens: Light shafts, delicate bridges, magic bubbles, elegance.
 ```

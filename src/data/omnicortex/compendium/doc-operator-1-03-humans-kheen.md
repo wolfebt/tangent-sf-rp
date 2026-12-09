@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.humans.kheen","mechanics"]
-updatedAt: "2026-12-01T21:51:54.027Z"
+updatedAt: "2026-12-09T06:47:28.872Z"
 costs:
   bp: 0
   credits: 0
@@ -130,7 +130,7 @@ As a bridge species, Kheen often thrive in societies where Human and Alterian cu
   * **Metaphysical & Martial Finishing (11 CP):** *Discipline Focus: Force* (3 CP Standard, Req: Force 6 \-\> \+2 *Force* checks), *Empowered Strike* (3 CP Standard, Req: *Attune* 6 \-\> \+1 Strike/Damage & Enhanced penetration on focus wand/blade), *Energy* \+3 \-\> 11 (3 CP), \+5 Vitality (1 CP \-\> 35 Vitality), and \+5 Health (1 CP \-\> 35 Health).  
   * **Verified Grand Total:** **80 CP (Chassis) \+ 16 CP (Kheen Species) \+ 25 CP (Attributes) \+ 18 CP (Recommended Features & Traits) \+ 11 CP (Metaphysical/Martial Finishing & Pools) \= 150 CP exact**.
 
-# **IV. Visual Synthesis & HI-FI CHROMA Protocol (HUMANS: KHEEN ARCHETYPE)**
+# **IV. Visual Synthesis & HI-FI INK Protocol (HUMANS: KHEEN ARCHETYPE)**
 
 ## **1\. Appearance Profile Unit (APU) Extract**
 
@@ -139,7 +139,7 @@ As a bridge species, Kheen often thrive in societies where Human and Alterian cu
 * **Sensory/Facial Features:** Facial architecture blends human facial variance with a refined elven aesthetic. Features ears that can be slightly elongated or subtly pointed at the tips compared to baseline humans, yet less rigid than full-blooded Aeld. Eyes display wide, circular pupils with calm, intensely sharp expressions. Possesses the low-light vision common to elven variants, though lacking natural internal luminescence or predatory fangs.  
 * **Materiality & Gear:** Tech Level 3 sophisticated, dual-culture outfitting. Form-fitting smart-fabric bodysuits layered under elegant, flowing tailored coats that bridge human pragmatism and elven artisan design. Wears lightweight composite armor plates embellished with subtle, clean geometric lines. Carries meticulously crafted martial sidearms or minimalist magi-tech catalysts completely free of clunky industrial scrap, hanging cables, or exposed mechanical wiring.
 
-## **2\. Production Image Synthesis Prompt (HI-FI CHROMA Protocol — Template C)**
+## **2\. Production Image Synthesis Prompt (HI-FI INK Protocol — Template C)**
 
 ### **CONTENT PROMPT**
 
@@ -151,7 +151,7 @@ As a bridge species, Kheen often thrive in societies where Human and Alterian cu
 
 ### **RENDERING PROMPT**
 
-**RENDERING:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. **NEGATIVE PROMPT:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, bright neon lasers, animal fur patches, scales, claws, predatory fangs, heavy bone armor plating, literal wings, animal tails, digitigrade legs, cloven hooves, clunky mechanical gears, exposed industrial wiring, hanging cables, rust, dirt, industrial smoke, blocky concrete architecture, primitive stone tools.
+**RENDERING:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
 
 # **V. BASTION Socratic Co-Design Prompts (1.03.Humans.Kheen)**
 

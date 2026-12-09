@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Ivory, Gold, Royal Blue, Magic Sparkles.
 - **Tokens**: Floating books, crystals, towers, stars, elegance.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Floating towers of ivory and gold. Books flying on their own. Impossible geometry, spiraling staircases into the sky. The peak of magical civilization. + Style: High Arcane Academy, Magic Spire. + Palette: Ivory, Gold, Royal Blue, Magic Sparkles. + Tokens: Floating books, crystals, towers, stars, elegance.
 ```

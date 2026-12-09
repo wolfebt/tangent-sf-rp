@@ -16,7 +16,7 @@ modifiers: []
 - **Architectural Motifs**: Cosmopolitan Mercantile Federation
 - **Key Environments**: Capital World (Entaria Prime) and sovereign sector infrastructure.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Faction: The Entari Combine + Archetype: Cosmopolitan Mercantile Federation + Sigil: The Golden Scales
 ```

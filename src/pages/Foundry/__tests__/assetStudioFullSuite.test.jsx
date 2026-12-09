@@ -216,6 +216,6 @@ describe('Map Asset Studio Deep Suite', () => {
 
     // Tile Synthesizer Modal opens cleanly
     fireEvent.click(screen.getByRole('button', { name: /Synthesize Tile Unit/i }));
-    expect(screen.getByText(/HIFI CHROMA Micro-Tile Unit Synthesizer/i)).toBeTruthy();
+    expect(screen.getByText(/HI-FI INK Micro-Tile Unit Synthesizer/i)).toBeTruthy();
   });
 });

@@ -15,7 +15,7 @@ modifiers: []
 - **Faction**: The Radiant Impyrium
 - **Attire Aesthetics**: Signature uniforms, formal livery, and ceremonial robes for The Radiant Impyrium.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE C: CHARACTER CONCEPT SHEET] + Faction: The Radiant Impyrium Uniforms + Style: Monumental Imperial Dominion / Solar Hegemony
 ```

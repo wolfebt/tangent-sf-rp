@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Flesh Pink, Bone White, Vein Blue, Amber Glow.
 - **Tokens**: Ribs, organic texture, warmth, pulsing, soft light.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: The ship is alive. Rib-cage corridors. Veins pumping coolant. The walls are warm to the touch. Soft, organic lighting. + Style: Bioship, Living Vessel. + Palette: Flesh Pink, Bone White, Vein Blue, Amber Glow. + Tokens: Ribs, organic texture, warmth, pulsing, soft light.
 ```

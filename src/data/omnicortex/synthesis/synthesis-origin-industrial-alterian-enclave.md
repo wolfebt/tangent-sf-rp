@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Thread of Light Gold, Crystal Blue, Loom Wood.
 - **Tokens**: Light threads, floating crystals, weaving, elegance.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Looms of light weaving hard-light constructs. Delicate, precise, magical manufacturing. Floating crystals focusing energy beams. + Style: Aether-Weaving, Magic Loom. + Palette: Thread of Light Gold, Crystal Blue, Loom Wood. + Tokens: Light threads, floating crystals, weaving, elegance.
 ```

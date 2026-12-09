@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Cloud White, Starlight Silver, Wine Red, Gold.
 - **Tokens**: Telescopes, glass floor, clouds, stars, music.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Floating platforms in the upper atmosphere. Classical music, fine wine, telescopes, elegant ballrooms made of glass. + Style: Star-Gazing Pavilion, Cloud City Opera. + Palette: Cloud White, Starlight Silver, Wine Red, Gold. + Tokens: Telescopes, glass floor, clouds, stars, music.
 ```

@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Steam White, Shadow Black, Warning Orange, Industrial Grey.
 - **Tokens**: Crates, steam, shadows, docking clamps, grime.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: A shady space station docking ring. Steam venting, crates being loaded, shadows to hide in. Flickering gravity plates. + Style: Smuggler's Dock, Omega Station. + Palette: Steam White, Shadow Black, Warning Orange, Industrial Grey. + Tokens: Crates, steam, shadows, docking clamps, grime.
 ```

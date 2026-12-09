@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","source-of-truth","1.00 introduction","mechanics"]
-updatedAt: "2026-12-01T21:51:53.897Z"
+updatedAt: "2026-12-09T06:47:28.386Z"
 costs:
   bp: 0
   credits: 0
@@ -75,7 +75,7 @@ Every rule and subsystem introduced in **Volume I: The Operator's Manual** ([ope
 | **1.01 Welcome & Engine** | [1.00 INTRODUCTION](https://docs.google.com/document/d/1xlMcxhyrf1KL8R5ruEvQA2V6roc72k73GakMYqYluuM/edit) | 2d10 \+ Skill \+ Attribute \+ Mods vs. CR; Opposed Ties \= Defender Wins | Establishes the collaborative Operator/Architect framework and 2d10 bell curve. |
 | **1.02 Species Heritage** | [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (83 Species) | \+5 CP per \+1 Attr, \-5 CP per \-1, 1 CP per Skill/Spec/+1 Mod | Defines biological or synthetic physiology, innate traits, and Species Disadvantages. |
 | **1.03 Origins & Upbringing** | [1.05 ORIGINS](https://docs.google.com/document/d/1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY/edit) | 20 SP \+ 2 Free Traits \+ Recommended Features (-1 CP) (0 CP) | Reflects planetary or habitat childhood, starting Tech Level (TL), Metafocus (ML), and \+0 to \+3 WS. |
-| **1.04 Factions & Polities** | [1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit) | 20 SP \+ 2 Free Traits \+ Recommended Features (-1 CP) (0 CP) | Grants cultural training, factional CRISP skins, networks, political allegiance, and \+0 to \+6 WS. |
+| **1.04 Factions & Polities** | [1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit) | 20 SP \+ 2 Free Traits \+ Recommended Features (-1 CP) (0 CP) | Grants cultural training, factional HI-FI INK skins, networks, political allegiance, and \+0 to \+6 WS. |
 | **1.05 Occupations & Careers** | [1.06 OCCUPATIONS](https://docs.google.com/document/d/1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4/edit) | 20 SP \+ 2 Free Traits \+ Recommended Features (-1 CP) (0 CP) | Provides vocational mastery, starting EUFT Base WS (1 to 6), and career identity. |
 | **1.06 Archetypes & Custom** | [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit) & [1.02 ARCHETYPES](https://docs.google.com/document/d/1iBQfvuKzAmL7JBWbYlK6MgLV8a41R9nJnTornzRSvAI/edit) | 80 CP Archetype Chassis \+ 70 CP Customization \= 150 CP | Bridges 100 rapid templates with deep point-buy customization and personality bonds. |
 | **1.07 Moral Agency & Play** | [1.01.Karma](https://docs.google.com/document/d/17L3kQWg1uSY7PW81_1PbQHsH2Kq2DFm8ftDwdarUMnc/edit) & [1.01.Experience](https://docs.google.com/document/d/1PbEsE6e45XxDinb2L7x-W3DK4cD9JBuklv2BM2sg-uU/edit) | Base 3 Karma (KP); Award Points (1 AP \= 1 CP); Tier 1 (150 CP) to Tier 4 (450+ CP) | Drives narrative choices, heroism vs. ambition, Karma expenditure, and campaign growth. |
@@ -135,7 +135,7 @@ Beyond species selection, Tangent delves into the rich tapestry of your characte
 
 * **Faction Mechanical Allocation (0 CP Baseline):**  
   * **Background Skill Points:** Grants **20 Skill Points (20 SP)** in culturally favored skills.  
-  * **Faction Traits & Recommended Features:** Grants **2 Free Faction Traits** at 0 CP (1 CP per extra trait), access to **Faction Recommended Features** (-1 CP discount: 2 CP instead of 3 CP, minimum 1 CP, covering several curated features or a feature group), EUFT Wealth Score modifiers (+0 to \+6 WS), and factional CRISP visual skins and equipment lists.
+  * **Faction Traits & Recommended Features:** Grants **2 Free Faction Traits** at 0 CP (1 CP per extra trait), access to **Faction Recommended Features** (-1 CP discount: 2 CP instead of 3 CP, minimum 1 CP, covering several curated features or a feature group), EUFT Wealth Score modifiers (+0 to \+6 WS), and factional HI-FI INK visual skins and equipment lists.
 
 ### **1.05. Occupations & Careers ([1.06 OCCUPATIONS](https://docs.google.com/document/d/1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4/edit))**
 

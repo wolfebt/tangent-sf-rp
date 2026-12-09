@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.humans.base","mechanics"]
-updatedAt: "2026-12-01T21:51:54.004Z"
+updatedAt: "2026-12-09T06:47:28.847Z"
 costs:
   bp: 0
   credits: 0
@@ -87,7 +87,7 @@ Among most non-human civilizations encountered across the Reach and core sectors
 * **Recommended Features (Baseline Human):**  
   * **All 10 Karma Features** ([1.08.KarmaFeatures](https://docs.google.com/document/d/12_sILRWMfyyu4z_Om2C8CNAYMdFJtnPKSO2ujZLpji0/edit) — **`2 CP`** each when purchased beyond the 2 bundled features, or **`1 CP`** minimum floor when stacked with a Faction, Origin, or Occupation recommendation): *Beginner's Luck, Believer, Charmed, Devout, Inspiration, Karmic Blessing* (+2 Max KP per LAW-19), *Seize Initiative, Surge, True Faith*, and *Ultimate Effort*.
 
-# **III. Common Operator Personas, Appearance Profile Unit (APU) & CRISP Visual Synthesis**
+# **III. Common Operator Personas, Appearance Profile Unit (APU) & HI-FI INK Visual Synthesis**
 
 ## **1\. Common Baseline Human Operator Personas**
 
@@ -105,7 +105,7 @@ Among most non-human civilizations encountered across the Reach and core sectors
 * **Sensory/Facial Features:** Standard rounded ears flush against the sides of the skull. Circular pupils displaying a wide spectrum of natural iris pigmentations (brown, hazel, blue, green), completely lacking internal luminescence, iridescence, or specialized tapetum lucidum. Flat, uniform dental layout lacking pronounced predatory fangs.  
 * **Materiality & Gear:** Tech Level 3 standard utilitarian frontier configuration. Layered, scuffed ballistic-weave fabrics, rugged carbon-polymer load-bearing utility vests, modular storage pouches, and thick leather or synthetic planetary tracking boots. Carrying mechanical or kinetic weapon implements heavily marked by scuffs, scratches, and friction wear.
 
-## **3\. Production Image Synthesis Prompt (HI-FI CHROMA 5-Panel Reference Array)**
+## **3\. Production Image Synthesis Prompt (HI-FI INK 5-Panel Reference Array)**
 
 ### **\[CONTENT PROMPT\]**
 
@@ -117,7 +117,7 @@ Among most non-human civilizations encountered across the Reach and core sectors
 
 ### **\[RENDERING PROMPT\]**
 
-**RENDERING (HI-FI CHROMA):** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. **NEGATIVE PROMPT:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, alien eyes, glowing skin patterns, feline ears, pointed ears, horns, fur, scales, fangs, tails, digitigrade legs, hooves, biomorphic organic armor, pristine high-fantasy crystal spires, holophotonic hard-light arrays.
+**RENDERING (HI-FI INK):** High-definition digital ink, lineless graphic novel aesthetic, HI-FI INK graphic novel art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, cinematic composition, rule of thirds, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. **NEGATIVE PROMPT:** photorealism, photography, raw photo, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 ## **BASTION Socratic Co-Design Prompts (1.03.Humans.Base)**
 

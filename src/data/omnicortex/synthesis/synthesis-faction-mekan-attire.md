@@ -15,7 +15,7 @@ modifiers: []
 - **Faction**: The Mekan Collective
 - **Attire Aesthetics**: Signature uniforms, formal livery, and ceremonial robes for The Mekan Collective.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE C: CHARACTER CONCEPT SHEET] + Faction: The Mekan Collective Uniforms + Style: Mathematical Hive / Sentient Automata
 ```

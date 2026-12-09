@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.synthetics.eidolon","mechanics"]
-updatedAt: "2026-12-01T21:51:54.125Z"
+updatedAt: "2026-12-09T06:48:15.227Z"
 costs:
   bp: 0
   credits: 0
@@ -192,25 +192,25 @@ Every great species profile carries a tragic flaw or a grand obsession. For sili
 * **3\. The Quantum Dimensional Chronomancer:** Channels *Dimension* and *Energy* invocations through internal piezoelectric prisms to stabilize collapsing Jump-Gates and test localized spacetime curvature under live combat stress.  
 * **4\. The Herald-Watch Envoy (Echo of Iridion):** Dispatched after harmonic ripples signaled the stirring of dormant [Ila](https://docs.google.com/document/d/1X4sZLikpVSB34Gt3AtESVHTp7LSvEhny_P5hrX5Le4w/edit) sanctuaries, delivering measured warnings and assisting mortal factions before precursor conflicts engulf populated star systems.
 
-# **Section IX — CRISP Visual Synthesis Framework, Leaf APU & 5-Panel Turnaround**
+# **Section IX — HI-FI INK Visual Synthesis Framework, Leaf APU & 5-Panel Turnaround**
 
-## **1\. Holophotonic Crystalline & Polymatter Precursor Futurism CRISP Matrix**
+## **1\. Holophotonic Crystalline & Polymatter Precursor Futurism HI-FI INK Matrix**
 
 * **Core Design Philosophy:**  
   * **The Structure:** Medium-stature (6 ft 1 in / 1.85 m) silicon-crystalline humanoid construct composed of faceted, semi-translucent smoke-quartz and diamond-lattice silicon plates seamlessly bridged by liquid-silver *Polymatter* joints. Zero exposed wires, metal bolts, or hydraulic Pistons; beneath the crystalline shell course luminous **photonic fluids** and fine geometric **piezoelectric pathways** that pulse silently with optical data transfer.  
   * **The Motif:** Holophotonic Silicon Precursor Specialist, Crystalline Polymatter Futurism, Silent Optical Consensus, Enigmatic Cosmic Observer.  
-* **SETTING STYLE DESCRIPTION (CRISP):**  
+* **SETTING STYLE DESCRIPTION (HI-FI INK):**  
   * **CONTEXT:** A detached **Eidolon** Specialist standing inside an utterly silent, monumental geometric observatory chamber aboard a deep-space octahedral dreadnought, inspecting a worn, ordinary mortal pocket-watch suspended inside a delicate holophotonic prism beam.  
-  * **RESOLUTION:** 8k, High Fidelity, Raw Cinematic Visualization, hyper-detailed internal crystal refraction, subsurface-scattered silicon quartz, and liquid-mirror Polymatter textures, sharp focus on circulating photonic fluid veins and refracted spectral caustics.  
+  * **RESOLUTION:** High-definition digital ink, lineless graphic novel aesthetic (HI-FI INK — 00.03 SSOT)
   * **INTENT:** Realistic Science-Fantasy Character & World-Building Visualization portraying a Narrative Origin Tech Level 5 / Meta Level 5 silicon-polymatter precursor observer—eerie, luminous, non-organic, and unmistakably distinct from both basalt-and-aurum [Aetherions](https://docs.google.com/document/d/11rMpJkK3xgsKL5o-zkiVAOrcu8EW9xHdDzos7QGeQJs/edit) (Q-087) and humanform Vulcan [Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) (Q-088).  
-  * **STYLE:** Photorealistic Cinematic Art, painterly realism, Holophotonic Crystalline Neo-Futurism, sleek sacred-geometric facets fused with seamless liquid Polymatter.  
+  * **STYLE:** High-definition digital ink, lineless graphic novel aesthetic, painterly realism, Holophotonic Crystalline Neo-Futurism, sleek sacred-geometric facets fused with seamless liquid Polymatter.  
   * **PALETTE:** Semi-Translucent Smoke-Quartz, Clear Diamond-Silicon, and Liquid Platinum-Silver Polymatter, illuminated from within by Iridescent Prismatic Cyan, Spectral Violet, and Pure White photonic fluid pathways against deep cosmic obsidian and indigo shadows.
 
 | Category | Guidance & Atmosphere Tokens |
 | :---- | :---- |
 | **Architecture & Construct Tech** | Faceted Translucent Silicon-Crystal Chassis, Internal Circulating Photonic Fluid Channels, Geometric Piezoelectric Pathways, Seamless Liquid-Silver Polymatter Articulations, Featureless Prismatic Optical Visage, Floating Holophotonic Star-Chart Projections, Octahedral Geometric Dreadnought Interior |
 | **Atmosphere & Lighting** | Absolute Eerie Silence, Prismatic Caustic Light Refraction, Chiaroscuro, Low-Key Lighting, Internal Biophotonic Cyan-Violet Glow, Subtle Light-Bleed Subsurface Scattering, Volumetric Starlight Beams, High Dynamic Range (HDR) |
-| **Rendering** | 8k Raw Imagery, Lineless Rendering, Volumetric Form, Ray-Traced Crystal Refraction & Internal Reflections, Anisotropic Polymatter Sheen, Sharp Focus, Anamorphic Bokeh |
+| **Rendering** | High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms. |
 | **Lineage Negative Tokens** | Metal-and-wire robot, exposed copper cables, rubber hoses, diesel hydraulics, rust, blood, organic flesh, pastel plastic skin, worker jumpsuit, heavy stone basalt plates, cartoon, anime, cel shaded, outlines, ink strokes, watermark, text, capes, banners, distorted hands |
 
 ## **2\. Standardized Eidolon Aesthetic Profile Unit (APU)**
@@ -219,24 +219,18 @@ Every great species profile carries a tragic flaw or a grand obsession. For sili
 * **Head & Visage:** Sleek, symmetrical faceted smoke-quartz and clear crystal cranial form without mouth or nasal apertures; internal multi-layered prismatic optical nodes glow softly behind the translucent faceplate, shifting hue silently during optical mesh communion.  
 * **Chassis, Photonic Pathways & Vestments:** Slender yet dense crystalline torso and limbs revealing branching cyan-and-violet **photonic fluid conduits** and fine silver **piezoelectric traces** deep inside the silicon matrix, joined by seamless liquid-metallic *Polymatter* at neck, shoulders, elbows, wrists, and knees; draped in minimalist, tailored *Holophotonic Prism-Weave* scholar vestments (*DR 10 Wearable*) in matte slate-white and deep indigo, with a small preserved mortal carbon relic secured in a clear containment locket at the belt.
 
-## **3\. Five-Panel HI-FI CHROMA Character Turnaround Prompt (1.03.Synthetics.Eidolon)**
+## **3\. Five-Panel HI-FI INK Character Turnaround Prompt (1.03.Synthetics.Eidolon)**
 
 * **\[CONTENT PROMPT\]:** Character turnaround sheet of a single **Eidolon (Holophotonic Silicon Specialist)** Operator standing **6 ft 1 in (1.85 m)** Medium scale, presented across **five consistent full-body orthographic panels** on a clean dark cosmic-indigo studio backdrop: **(1) full body front view**, **(2) full body three-quarter right view**, **(3) full body right side profile view**, **(4) full body back view**, and **(5) full body left side view**. Faceted, semi-translucent smoke-quartz and clear crystalline silicon humanoid construct with seamless liquid-silver Polymatter joints and zero exposed wires or metal bolts. Smooth, featureless angular crystal visage with luminous internal cyan-violet prismatic optical nodes; branching internal photonic fluid pathways and fine geometric piezoelectric conduits glowing softly beneath the translucent silicon chest, forearms, and calves. Wearing a minimalist, tailored high-collar matte slate-white and deep-indigo Holophotonic prism-weave scholar tunic and structured waist-sash (no cape), with a small antique brass mortal pocket-watch preserved inside a clear belt containment cell and a delicate cyan holophotonic star-polyhedron floating above the right palm in the front view.  
 * **\[GUIDANCE PROMPT\]:** Holophotonic Crystalline & Polymatter Precursor Futurism, Narrative Origin TL 5 / ML 5 silicon-based cosmic observer, semi-translucent smoke-quartz crystal anatomy, circulating cyan and violet photonic fluids, liquid-silver Polymatter articulations, silent eerie majesty against rich blacks and deep indigo shadows.  
-* **\[RENDERING PROMPT — HI-FI CHROMA\]:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, ray-traced internal crystal refraction, subsurface scattering through translucent silicon, realistic prism-weave fabric physics, dramatic chiaroscuro, cool cyan-violet internal photonic glow and crisp white rim lighting, exact anatomical and vestment consistency across all five turnaround views.  
+* **\[RENDERING PROMPT — HI-FI INK\]:** High-definition digital ink, lineless graphic novel aesthetic, HI-FI INK graphic novel art, lineless rendering, volumetric form, painterly realism, ray-traced internal crystal refraction, through translucent silicon, realistic prism-weave fabric physics, dramatic chiaroscuro, cool cyan-violet internal photonic glow and crisp white rim lighting, exact anatomical and vestment consistency across all five turnaround views. 
 * **\[NEGATIVE PROMPT\]:** Exposed wires, metal gears, rubber hoses, rust, grime, organic skin, blood, plastic pastel skin, worker jumpsuit, heavy stone basalt armor, outlines, black lines, borders, ink strokes, cartoon, sketch, 3d render, anime, cel shaded, watermark, text, capes, banners, extra fabric, distorted hands.
 
 ## **4\. Standard Compendium Rendering Protocols**
 
-* **HI-FI CHROMA:**  
-  * **RENDERING TOKENS:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.  
-  * **NEGATIVE PROMPT TOKENS (—FORM—):** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.  
-* **HIFI INK:**  
-  * **RENDERING TOKENS:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.  
-  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.  
-* **HIFI SKETCH:**  
-  * **RENDERING TOKENS:** Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, precise contour lines, intricate cross-hatching, stipple shading, dynamic line weight, mostly monochrome, black ink on clean paper, subtle selective color accents, architectural precision, traditional media aesthetic, highly detailed draftsmanship, volumetric cross-hatching, expressive ink strokes, clean negative space, technical illustration qualities, crisp line execution.  
-  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, 3d render, CGI, oil painting, watercolor, lineless, soft shading, airbrushed, blurred, depth of field, out of focus, gradient mesh, flat colors, heavy block shading, smudged, messy lines, scratchy, poorly drawn contours, text, watermark, anime, comic book coloring, cinematic lighting.
+* **HI-FI INK:**  
+  * **RENDERING TOKENS:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
+  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 # **BASTION Socratic Co-Design Prompts (1.03.Synthetics.Eidolon)**
 

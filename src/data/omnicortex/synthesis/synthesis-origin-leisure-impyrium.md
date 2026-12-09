@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Marble White, Gold, Steam White, Water Blue.
 - **Tokens**: Pillars, baths, grapes, mosaics, steam.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Roman bathhouse aesthetic on a massive scale. Marble pillars, steam, slaves fanning guests, grapes, gold mosaics, thermal springs. + Style: The Emperor's Baths, Roman Decadence. + Palette: Marble White, Gold, Steam White, Water Blue. + Tokens: Pillars, baths, grapes, mosaics, steam.
 ```

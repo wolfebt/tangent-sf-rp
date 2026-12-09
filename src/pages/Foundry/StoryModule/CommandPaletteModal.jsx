@@ -73,7 +73,7 @@ export default function CommandPaletteModal({
         id: 'act_artist_hub',
         category: 'Action',
         title: 'Open Artist Hub & Token Framer',
-        subtitle: 'HIFI CHROMA Prompts, AI Generation & WebP Tokens',
+        subtitle: 'HI-FI INK Prompts, AI Generation & WebP Tokens',
         icon: Palette,
         run: () => onOpenModal?.('artistHub')
       },

@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Solar Gold, Wood Brown, Starlight White, Void Black.
 - **Tokens**: Sails, deck, wood, stars, wind (solar).
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Open decks protected by force fields. Golden sails catching starlight. Elegant wood and brass controls. + Style: Solar Sailer, Treasure Planet. + Palette: Solar Gold, Wood Brown, Starlight White, Void Black. + Tokens: Sails, deck, wood, stars, wind (solar).
 ```

@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.humans.varen","mechanics"]
-updatedAt: "2026-12-01T21:51:54.050Z"
+updatedAt: "2026-12-09T06:47:28.887Z"
 costs:
   bp: 0
   credits: 0
@@ -145,7 +145,7 @@ All **8** raw Varen Recommended Features from [1.03.Humans.Varen.md](https://dri
   * **Varen & Cross-Pillar Recommended Features (10 CP):***Aptitude (Dimension: Teleport & Summoning)* (2 CP Varen Rec \-\> \+2 both Focus skills), *Discipline Focus (Dimension: Summoning)* (1 CP stacked Varen \-1 CP \+ Adept \-1 CP discount floor \-\> \+2 *Dimension: Summoning*, completing *Focused Center* across all used Disciplines), *Special Movement (Flicker)* (2 CP Varen Rec \-\> 30 ft / 10 m phase-step Walk & 60 ft / 20 m *Flicker Rush*), *Educated* (1 CP stacked Varen \-1 CP \+ Entari \-1 CP discount floor \-\> \+2 Academics & \+1 all Knowledge skills), *Tech Interface (Starships)* (2 CP Varen Rec \-\> pilot starships using INT \+4 \-\> Active *Piloting (Space)* 2d10 \+ 17), and *Longevity* (2 CP Varen Rec \#40 \-\> 2x natural lifespan).  
   * **EUFT Wealth & Portal Conduit Kit Proof:** Combining Adept (Base WS 4), Entari Combine (+3 WS), Spacer (+1 WS), and Trained *Vocation (Transporter) Rank 6* (+2 WS per LAW-15) yields **WS 10** (effective **CR 12** metaphysical requisition with *Special Equipment* \+2), auto-buying a silk-lined Entari nanocarbon transit coat, a wrist-mounted TL 3/4 Aether-resonance astrolabe neural link, and precision zero-G void kit at 0 liquid Credits under LAW-08 & LAW-13.
 
-# **VI. Visual Dossier & Production CRISP Turnaround Prompt**
+# **VI. Visual Dossier & Production HI-FI INK Turnaround Prompt**
 
 ## **1\. Appearance Profile Unit (APU) Extract (HUMANS: VAREN ARCHETYPE — PORTAL NEXUS GATEKEEPER CONDUIT)**
 
@@ -155,7 +155,7 @@ All **8** raw Varen Recommended Features from [1.03.Humans.Varen.md](https://dri
 * Sensory/Facial Features: Calm, angular human features with profound, zen-like composure; deep slate-indigo irises that catch starlight with a subtle void-black gravitational pinhole refraction ring whenever perceiving astral currents or shaping a *Gate*.  
 * Materiality & Gear: Tech Level 4 Portal Nexus Sanctuary Attire. Tailored deep-indigo and pearl-slate ballistic silk navigator longcoat with subtle warm-gold Entari sanctuary piping and high collar (strictly fitted with no billowing cape), layered over a sleek zero-G dark charcoal flight undersuit; an intricate concentric-ring brass-and-sapphire dimensional astrolabe bracer (*Tech Interface* focus) worn on the left forearm, subtle spatial light-bending distortion shimmering around the open right palm, and mag-sole deck boots.
 
-## **2\. Production Image Synthesis Prompt (HI-FI CHROMA — Template C Five-Paneled Turnaround)**
+## **2\. Production Image Synthesis Prompt (HI-FI INK — Template C Five-Paneled Turnaround)**
 
 #### ***\[CONTENT PROMPT\]***
 
@@ -167,7 +167,7 @@ SETTING STYLE: Astral Sanctuary Minimalism meets High-Tech Deep-Space Navigation
 
 #### ***\[RENDERING PROMPT\]***
 
-RENDERING: Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. FORM: Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. NEGATIVE PROMPT: outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, pointed elf ears, horns, tail, glowing cartoon fireballs, bulky power armor.
+RENDERING: High-definition digital ink, lineless graphic novel aesthetic, HI-FI INK graphic novel art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, cinematic composition, rule of thirds, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. FORM: Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. NEGATIVE PROMPT: outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, pointed elf ears, horns, tail, glowing cartoon fireballs, bulky power armor.
 
 # **BASTION Socratic Co-Design Prompts (1.03.Humans.Varen)**
 

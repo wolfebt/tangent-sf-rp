@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Crystal White, Gold, Sky Blue, Light Bridge Cyan.
 - **Tokens**: Spires, light bridges, floating, elegance, height.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Impossible tall, thin towers connected by bridges of light. Floating platforms. The city sings with wind through the spires. + Style: Crystal Spires, Asgard. + Palette: Crystal White, Gold, Sky Blue, Light Bridge Cyan. + Tokens: Spires, light bridges, floating, elegance, height.
 ```

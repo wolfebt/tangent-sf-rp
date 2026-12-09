@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Camo Green/Brown, Sandbags, Rust, Dust.
 - **Tokens**: Trucks, guns, sandbags, caves, grit.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Sandbag walls, technicals (trucks with guns), guerrilla fighters cleaning weapons. Hidden in caves or canyons. + Style: Militia Compound, Rebel Base. + Palette: Camo Green/Brown, Sandbags, Rust, Dust. + Tokens: Trucks, guns, sandbags, caves, grit.
 ```

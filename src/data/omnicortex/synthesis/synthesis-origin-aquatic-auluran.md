@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Coral Pink, Cyan Glow, Seaweed Green, Pearlescent White.
 - **Tokens**: Shells, organic curves, fish swimming through structures, soft light.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Structures grown from massive, spiral corals and giant shells. Bio-luminescent membranes act as windows. The city breathes and filters the water. + Style: Coral Cities, Organic Hydro-Hab. + Palette: Coral Pink, Cyan Glow, Seaweed Green, Pearlescent White. + Tokens: Shells, organic curves, fish swimming through structures, soft light.
 ```

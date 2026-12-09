@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.humans.lin","mechanics"]
-updatedAt: "2026-12-01T21:51:54.032Z"
+updatedAt: "2026-12-09T06:47:28.877Z"
 costs:
   bp: 0
   credits: 0
@@ -134,7 +134,7 @@ Societally, this group is highly advanced, but their technology is anchored in p
   * **Metaphysical & Integrity Finishing (10 CP):***Discipline Focus: Entropy (Order)* (3 CP Standard, Req: Order 6 \-\> \+2 *Order* checks), *Tech Interface (Living Bio-Tech Systems)* (3 CP Standard \-\> operate living bio-tech consoles/vessels using INT \+4), *Energy* 2 (2 CP), \+5 Vitality (1 CP \-\> 35 Vitality), and \+5 Health (1 CP \-\> 35 Health).  
   * **Verified Grand Total:80 CP (Chassis) \+ 21 CP (Lin Species) \+ 20 CP (Attributes) \+ 19 CP (Recommended Features & Traits) \+ 10 CP (Metaphysical Finishing, Skills & Pools) \= 150 CP exact**.
 
-# **IV. Visual Synthesis & HI-FI CHROMA Protocol (HUMANS: LIN ARCHETYPE)**
+# **IV. Visual Synthesis & HI-FI INK Protocol (HUMANS: LIN ARCHETYPE)**
 
 ## **1\. Appearance Profile Unit (APU) Extract**
 
@@ -143,7 +143,7 @@ Societally, this group is highly advanced, but their technology is anchored in p
 * **Sensory/Facial Features:** Lean facial architecture conveying an advanced, deeply contemplative sylvan intellect. Characterized by solid, completely unpigmented black eyes that provide a striking, alien appearance. Standard rounded human ears sit flush against the sides of the skull.  
 * **Materiality & Gear:** Tech Level 4 advanced nature-based technology outfitting *(compatible with standard TL 3 Operator campaigns per LAW-32)*. Wearing minimalist, flexible garments woven from living plant fibers and spore-grown textiles tailored tightly with custom caudal tail-ports to prevent snagging. Utilizes organically grown bio-tech instruments and haptic interfaces that sync directly with nature-psychic inputs. Entirely devoid of blocky metals, industrial boilers, or exposed mechanical wiring.
 
-## **2\. Production Image Synthesis Prompt (HI-FI CHROMA Protocol — Template C)**
+## **2\. Production Image Synthesis Prompt (HI-FI INK Protocol — Template C)**
 
 ### **CONTENT PROMPT**
 
@@ -155,7 +155,7 @@ Societally, this group is highly advanced, but their technology is anchored in p
 
 ### **RENDERING PROMPT**
 
-**RENDERING:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. **NEGATIVE PROMPT:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, white eye sclera, visible human pupils, pointed elven ears, cranial horns, body scales, claws, predatory fangs, hairless segmented tail, traditional manufactured footwear, blocky concrete buildings, exposed industrial wiring, hanging power cables, mechanical gears, rust, industrial smoke, soot.
+**RENDERING:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
 
 # **V. BASTION Socratic Co-Design Prompts (1.03.Humans.Lin)**
 

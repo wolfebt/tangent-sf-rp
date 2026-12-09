@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Metal Grey, Strip-Mine Brown, Laser Red, Acid Green.
 - **Tokens**: Excavators, pits, smoke, lasers, indifference.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Machines stripping a hostile world to its core. They ignore the acid rain/heat. Rust-proof alloys, relentless automated strip-mining. + Style: Termination Zone, Planetary Strip-Mine. + Palette: Metal Grey, Strip-Mine Brown, Laser Red, Acid Green. + Tokens: Excavators, pits, smoke, lasers, indifference.
 ```

@@ -142,7 +142,7 @@ describe('Phase 3 Locked BASTION Persona, Halt Invariant, Follow-Up/Gems & CRISP
     assert.ok(!/Archive Halt — Information Unavailable/i.test(extrapReply.text));
   });
 
-  it('4. Supports 00.03 4k HI-FI CHROMA Visual Synthesis across Presets A-F and all 13 Polity Styles', async () => {
+  it('4. Supports 00.03 HI-FI INK Visual Synthesis across Presets A-F and all 13 Polity Styles', async () => {
     assert.deepEqual(Object.keys(CRISP_FORM_PRESETS), ['A', 'B', 'C', 'D', 'E', 'F']);
     assert.equal(Object.keys(CANONICAL_FACTION_SKINS).length, 13);
 
@@ -156,8 +156,10 @@ describe('Phase 3 Locked BASTION Persona, Halt Invariant, Follow-Up/Gems & CRISP
     assert.match(built.formattedPrompt, /\[CONTENT PROMPT\]/);
     assert.match(built.formattedPrompt, /\[GUIDANCE PROMPT\]/);
     assert.match(built.formattedPrompt, /\[RENDERING PROMPT\]/);
-    assert.match(built.formattedPrompt, /4k raw imagery/);
+    assert.match(built.formattedPrompt, /High-definition digital ink/);
     assert.match(built.formattedPrompt, /full body front view:1\.5/);
+    assert.match(built.formattedPrompt, /full body right side view:1\.5/);
+    assert.match(built.formattedPrompt, /full body left side view:1\.5/);
     assert.match(built.formattedPrompt, /Alterian Enclave/);
     assert.ok(built.charCount < 4000);
 

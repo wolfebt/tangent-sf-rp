@@ -16,7 +16,7 @@ modifiers: []
 - **Architectural Motifs**: Feudal Technocracy / Space Monarchy
 - **Key Environments**: Capital World (Draconis) and sovereign sector infrastructure.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Faction: Dracon Dynasty + Archetype: Feudal Technocracy / Space Monarchy + Sigil: The Dragon Rampant
 ```

@@ -15,7 +15,7 @@ modifiers: []
 - **Faction**: The Alterian Enclave
 - **Attire Aesthetics**: Signature uniforms, formal livery, and ceremonial robes for The Alterian Enclave.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE C: CHARACTER CONCEPT SHEET] + Faction: The Alterian Enclave Uniforms + Style: High Arcane Technomancy / Elven Spires
 ```

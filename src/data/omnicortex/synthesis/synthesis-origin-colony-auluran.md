@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Pod Green, Vine Brown, Flower colors, Earth.
 - **Tokens**: Round shapes, growth, vines, nature integration.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Fast-growing bio-domes that look like giant seed pods. Vines are guided to form walls. The colony looks like it is sprouting from the ground. + Style: Seedling Grove, Grown Colony. + Palette: Pod Green, Vine Brown, Flower colors, Earth. + Tokens: Round shapes, growth, vines, nature integration.
 ```

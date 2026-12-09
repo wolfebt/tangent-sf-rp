@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Tactical Black, Screen Blue, Gunmetal, White.
 - **Tokens**: Screens, drones, weapons, maps, cool.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: High-tech situation rooms with holographic globes. Drone hangars. Elite operatives prepping gear. Clean, expensive, lethal. + Style: PMC Command Hub, Spec Ops. + Palette: Tactical Black, Screen Blue, Gunmetal, White. + Tokens: Screens, drones, weapons, maps, cool.
 ```

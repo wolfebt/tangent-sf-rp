@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Cinematic character grading
 - **Tokens**: Character costume, tools of the trade, and signature equipment.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE C: CHARACTER CONCEPT SHEET] + Context:  + Style:  + Palette:  + Tokens: 
 ```

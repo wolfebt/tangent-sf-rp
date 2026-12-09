@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Cargo Container colors, Gunmetal, Cigarette Smoke Grey.
 - **Tokens**: Dropships, crates, guns, scars, money.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Bars full of soldiers for hire. Weapons markets. Dropships loading up. Gritty, scarred veterans. + Style: Mercenary Port, Blackwater Base. + Palette: Cargo Container colors, Gunmetal, Cigarette Smoke Grey. + Tokens: Dropships, crates, guns, scars, money.
 ```

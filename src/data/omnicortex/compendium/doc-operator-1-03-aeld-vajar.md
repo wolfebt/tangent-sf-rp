@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.aeld.vajar (wilder)","mechanics"]
-updatedAt: "2026-12-01T21:51:53.967Z"
+updatedAt: "2026-12-09T06:47:28.808Z"
 costs:
   bp: 0
   credits: 0
@@ -95,14 +95,14 @@ Even in their humanoid form, the Wild Aeld are never entirely free from their be
 * **Recommended Features (-1 CP Species Discount \-\> 2 CP instead of 3 CP, stacking with Faction, Origin, and Occupation discounts down to a 1 CP minimum floor; [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)):**  
   * Acute Sense (*Acute Senses*; [1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Adapted (Arboreal) ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), Companion (*Animal Companion*; [1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Camouflage ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), Combat Reflexes ([1.08.CombatFeatures](https://docs.google.com/document/d/1EVVITcnpyDTn-zFQ3ZSxIRLyBvWfu7vHrIxf6dMtrMw/edit)), Danger Sense ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Natural Weapons (Claws/Bite) ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Regeneration ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Wild Speech (*Speak with Animals*; [1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Naturalist / Self Sufficient (*Survival Expertise*; [1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit)), Tracker (*Track*; [1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit)), Nimble Moves (*Wilderness Stride*; [1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit)).
 
-## **V. Aesthetic Profile: The Primitive Shifters (CRISP & HI-FI CHROMA)**
+## **V. Aesthetic Profile: The Primitive Shifters (HI-FI INK & HI-FI INK)**
 
 ### **1\. Core Design Philosophy**
 
 * **The Structure:** Graceful yet rugged, 6+ ft / 1.83+ m tall. Enhanced musculature, slight fur patches, or slit pupils.  
 * **The Motif:** True Primal Existence. Tech Level 1\. A deep, instinctual bond with nature that rejects civilization and technology entirely.
 
-### **2\. Setting Style Description (CRISP — \[CONTENT PROMPT\])**
+### **2\. Setting Style Description (HI-FI INK — \[CONTENT PROMPT\])**
 
 * **Context:** Dense Primeval Forests, Tribal Encampments, Ancient Groves. A Vajar hunter stalking through undergrowth.  
 * **Intent:** To portray a genuinely primitive species with powerful magical shapeshifting; no hidden tech.  
@@ -117,12 +117,12 @@ Even in their humanoid form, the Wild Aeld are never entirely free from their be
 * **Architecture / Tech:** Primitive Tech Level 1\. Weapons are hand-crafted from ironwood, bone, obsidian, and flint. Simple leather bindings. Shelters are natural caves or woven living branches. Deep-canopy packs eschew metalworking in favor of living wood and volcanic glass, while Vea'Sura Iron-Circle hearths shape geothermal rune-iron without industrial furnaces.  
 * **Fashion:** Real furs, cured leathers, woven plant fibers. Ornaments of bone, feathers, and carved wood. War paint using natural pigments.
 
-### **4\. Rendering & Visual Direction (\[RENDERING PROMPT\] — HI-FI CHROMA Protocol)**
+### **4\. Rendering & Visual Direction (\[RENDERING PROMPT\] — HI-FI INK Protocol)**
 
-*(This block governs the photorealistic HI-FI CHROMA visual style for Wilder Aeld concepts; for companion HIFI INK and HIFI SKETCH turnaround suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section IV and* [1.04.AeldProvidence.VajarTribes](https://docs.google.com/document/d/1ni1TpHBSQOkqOe7jhb9PUjn1Qh18Obm4l17TaEFIakI/edit) *Section VIII. Do not add conflicting rendering tokens in sub-prompts.)*
+*(This block governs the photorealistic HI-FI INK visual style for Wilder Aeld concepts; for companion HI-FI INK and HI-FI INK turnaround suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section IV and* [1.04.AeldProvidence.VajarTribes](https://docs.google.com/document/d/1ni1TpHBSQOkqOe7jhb9PUjn1Qh18Obm4l17TaEFIakI/edit) *Section VIII. Do not add conflicting rendering tokens in sub-prompts.)*
 
-* **Rendering:** Photorealistic Cinematic Art, 8k raw imagery, high-fidelity physically based rendering, lineless rendering, volumetric dappled canopy sunlight, bioluminescent flora glow, organic fur, cured leather, and living-wood micro-textures, realistic anatomy, detailed musculature, chiaroscuro, low-key lighting, rich **void black** shadows, soft shadow transitions, deep indigo and emerald rim lighting, subsurface scattering, cinematic composition, rule of thirds.  
-* **Negative Prompt:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.  
+* **Rendering:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
+* **Negative Prompt:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 * **Subject-Specific Negative Tokens (Bioluminescent Primal Lore Guardrails):** blasters, plasma rifles, cybernetic implants, holoscreens, synthetic polymers, mechanized industrial armor, concrete urban skylines, exposed wires, low resolution, pixelated.
 
 ## **VI. Common Personas**

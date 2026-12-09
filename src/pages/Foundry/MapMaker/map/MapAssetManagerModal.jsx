@@ -288,7 +288,7 @@ export default function MapAssetManagerModal({
     }
   };
 
-  // Apply a HIFI CHROMA TileSynthesisRecipe to the active Terrain or Object form
+  // Apply a HI-FI INK TileSynthesisRecipe to the active Terrain or Object form
   const handleApplySynthesizedRecipe = (recipe, dataUrl) => {
     const texUrl = dataUrl || synthesizeTileDataUrl(recipe);
     const famLabel = TILE_FAMILY_METADATA[recipe.family]?.label || 'Synthesized';
@@ -305,7 +305,7 @@ export default function MapAssetManagerModal({
         color: recipe.palette.secondary || prev.color,
         desc: prev.desc.trim()
           ? prev.desc
-          : `${famLabel}${recipe.catalogCode ? ` [${recipe.catalogCode}]` : ''} — HIFI CHROMA Ligne Claire seamless tile.`,
+          : `${famLabel}${recipe.catalogCode ? ` [${recipe.catalogCode}]` : ''} — HI-FI INK Ligne Claire seamless tile.`,
         engineProps: engineSummary,
         textureUrl: texUrl
       }));
@@ -887,11 +887,11 @@ export default function MapAssetManagerModal({
                   </div>
                 </div>
 
-                {/* HIFI CHROMA Quick Tile Synthesizer Bar */}
+                {/* HI-FI INK Quick Tile Synthesizer Bar */}
                 <div className="bg-[#0d1117] border border-purple-800/60 rounded-xl p-3 flex flex-col gap-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
-                      <span>✨</span> HIFI CHROMA Instant Tile & Mechanics Synthesizer
+                      <span>✨</span> HI-FI INK Instant Tile & Mechanics Synthesizer
                     </span>
                     <select
                       defaultValue=""
@@ -905,7 +905,7 @@ export default function MapAssetManagerModal({
                       className="bg-[#161b22] border border-purple-700/60 rounded px-2 py-0.5 text-[10px] text-cyan-300"
                     >
                       <option value="" disabled>
-                        ⚡ Load HIFI CHROMA Preset ({HIFI_CHROMA_TILE_PRESETS.length})...
+                        ⚡ Load HI-FI INK Preset ({HIFI_CHROMA_TILE_PRESETS.length})...
                       </option>
                       {HIFI_CHROMA_TILE_PRESETS.map((preset) => (
                         <option key={preset.id} value={preset.id}>

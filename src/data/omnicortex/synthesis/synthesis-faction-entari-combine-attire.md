@@ -15,7 +15,7 @@ modifiers: []
 - **Faction**: The Entari Combine
 - **Attire Aesthetics**: Signature uniforms, formal livery, and ceremonial robes for The Entari Combine.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE C: CHARACTER CONCEPT SHEET] + Faction: The Entari Combine Uniforms + Style: Cosmopolitan Mercantile Federation
 ```

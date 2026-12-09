@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Construction Yellow, Grey, Laser Red.
 - **Tokens**: Hexagons, printers, drones, lasers, no humans.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Self-replicating hexagonal tiles consuming the landscape. Drones printing structures layer by layer. No residential comfort, just function. + Style: Expansion Node, Fractal Construction. + Palette: Construction Yellow, Grey, Laser Red. + Tokens: Hexagons, printers, drones, lasers, no humans.
 ```

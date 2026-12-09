@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","source-of-truth","schemas","99.schema.bastionlinterandvalidator","matrix"]
-updatedAt: "2026-12-01T21:51:54.739Z"
+updatedAt: "2026-12-09T06:48:37.839Z"
 costs:
   bp: 0
   credits: 0
@@ -41,7 +41,7 @@ sockets:
 # **99.Schema.BastionLinterAndValidator — Automated BASTION Archival Regression, 5-Schema Dispatcher & EUFT Math Suite**
 
 * **Consolidation Queue ID & Sub-Module Role:** Q-305 (\[CLEAN-EDITION SUB-MODULE 06 OF 06 IN SCHEMAS — CLOSES BASTION JSON SCHEMAS SUITE & VOLUME II ARCHITECT'S MATRIX\])  
-* **SSOT Pointer & Compendium Path:** \[SSOT POINTER — LAW-26\] Sub-Module 06 of 06 inside [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [architect/](https://drive.google.com/drive/folders/1hlVYEu4vN7swtb37fw4ozpDu1d4ZoyAM) / [schemas/](https://drive.google.com/drive/folders/1yXXxaQXTrySFM_9aoUvNY7Q-kNEPshvm), governed by [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit), [00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit), and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit).  
+* **SSOT Pointer & Compendium Path:** \[SSOT POINTER — LAW-26\] Sub-Module 06 of 06 inside [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [architect/](https://drive.google.com/drive/folders/1hlVYEu4vN7swtb37fw4ozpDu1d4ZoyAM) / [schemas/](https://drive.google.com/drive/folders/1yXXxaQXTrySFM_9aoUvNY7Q-kNEPshvm), governed by [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit), [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit), and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit).  
 * **Companion Schema Suite & Forward Root Handoff:** [99.Schema.OperatorCharacter](https://docs.google.com/document/d/1S4sXTSi-EYWoXTRovItgRvItq571dhki7UadWGjHxso/edit) (Q-300), [99.Schema.EquipmentAndWeaponry](https://docs.google.com/document/d/1ln97GscJSJ_pNtCTpKzA3_hevt7pBj2aDWhPKD2FwHs/edit) (Q-301), [99.Schema.MechaAndAutomata](https://docs.google.com/document/d/1LPrz5MOqKywjtJye7WanB-BOlDWvMYOh9NBxu7vcsrw/edit) (Q-302), [99.Schema.ArchitectureAndBase](https://docs.google.com/document/d/1c5TiBbawkffBqZMLdcUpw-lZhKEtay4WRd3undXuAeA/edit) (Q-303), [99.Schema.PlanetarySystem](https://docs.google.com/document/d/1flTJxjblcq3l4Fn6nzDJ-TYVsuR-yQse-3SD_P1QaZU/edit) (Q-304), [00.00 MASTER CODEX INDEX](https://docs.google.com/document/d/1uFzab8NA5Lsvr1PgyLC77YZIBjF8mjMbLWe0kVwYIkw/edit) (Q-306), and [00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit).  
 * **Canonical Authorities Reconciled:** [Source A (99.Schema.BastionLinterAndValidator.md)](https://drive.google.com/file/d/1kGTElk1T5yM55cKVpKd2xYb-CbmWBLeb/view?usp=drivesdk), [99.Schema.OperatorCharacter](https://docs.google.com/document/d/1S4sXTSi-EYWoXTRovItgRvItq571dhki7UadWGjHxso/edit) through [99.Schema.PlanetarySystem](https://docs.google.com/document/d/1flTJxjblcq3l4Fn6nzDJ-TYVsuR-yQse-3SD_P1QaZU/edit), and [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit).
 
@@ -71,7 +71,7 @@ This module houses the standalone zero-dependency Python 3 regression, JSON sche
 | **Rule 9** | Non-stacking single-domain armor cap keys | LAW-51/53 Layer 2 Shield MP (5 x Field DR) \+ Layer 4 Cross-Domain Diminishing Returns (Highest \+ sum\[ceil(Other / 5)\]) | 00.02 LAW-51/53 & Q-301 |
 | **Rule 10** | \+15 Hindrance cap or capped Species/Choice-Bank flaws | \+10 CP Personal Hindrance Cap (Species Disadvantages, Stigmas & LAW-34 TL/ML Choice-Bank Exempt) | 00.02 Rule 10 & LAW-34 |
 | **Rule 11** | Legacy perception, social, animal, or unspaced first-aid skill IDs | 88 Canonical 1.07 Skills (Alertness, Insight, Knowledge \[Language\], Vocation \[Handler\], Medicine, Energy, Unarmed) | 1.07 SKILLS & Q-300 |
-| **Rule 12** | Fractional exponents, double SP mult, or retired visual tags | Base\_5\_CR Linear Micro-Mods (LAW-56), LAW-57 Tier 2 Mounts, Two-Tier Mobile Tax (Q-286), 19 Trade Tags, 4k HI-FI CHROMA (00.03) | 00.02, 00.03 & Q-302-Q-304 |
+| **Rule 12** | Fractional exponents, double SP mult, or retired visual tags | Base\_5\_CR Linear Micro-Mods (LAW-56), LAW-57 Tier 2 Mounts, Two-Tier Mobile Tax (Q-286), 19 Trade Tags, HI-FI INK (00.03) | 00.02, 00.03 & Q-302-Q-304 |
 
 # **II. Executable Python Verification Suite (bastion\_validator.py)**
 
@@ -122,7 +122,7 @@ PROHIBITED\_PATTERNS: List\[Tuple\[str, re.Pattern\]\] \= \[
     ("Rule 6/LAW-04 (Bonus Features \-\> use Recommended Features)", re.compile(r"\\bBonus Features\\b", re.I)),  
     ("Directory Topology (book\_and\_page \-\> use operator/)", re.compile(r"book\_and\_page", re.I)),  
     ("LAW-36 (Trademarked Vanta Black / Vulcan / Earth Touchstones)", re.compile(r"\\b(?:Vanta\\s\*Black\|Vulcan\\s+(?:Cannon\|Autocannon\|Point-Defense\|Minigun)\|Sol-Analogue\|Venusian)\\b", re.I)),  
-    ("LAW-42/55 (Retired CRISP / HI-FI INK / 8k-16k Visual Tags)", re.compile(r"\\b(?:CRISP\|HI-FI\\s+INK\|HI-FI\\s+SKETCH\|8k\\s+raw\|16k\\s+raw)\\b")),  
+    ("LAW-42/55 (Retired CRISP / HI-FI CHROMA / HI-FI SKETCH / 8k-16k Visual Tags)", re.compile(r"\\b(?:CRISP\|HI-FI\\s+CHROMA\|HI-FI\\s+SKETCH\|8k\\s+raw\|16k\\s+raw)\\b")),  
     ("Plain-Text Truncation (\[REDACTED\]/TBD/Ellipsis)", re.compile(r"\\\[REDACTED\\\]\|\\bTBD\\b\|\\.{3}")),  
 \]
 

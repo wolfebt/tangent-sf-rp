@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.aeld.doppelganger (silvermoon)","mechanics"]
-updatedAt: "2026-12-01T21:51:53.961Z"
+updatedAt: "2026-12-09T06:47:28.802Z"
 costs:
   bp: 0
   credits: 0
@@ -90,14 +90,14 @@ This profound magical alteration was performed with a singular and critical purp
 * **Recommended Features (-1 CP Species Discount \-\> 2 CP instead of 3 CP, stacking with Faction, Origin, and Occupation discounts down to a 1 CP minimum floor;** [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)**):**  
   * Adaptive Aspect ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Adaptive Skill Set, Ageless, Alter Form (Advanced), Awakened *(for additional metaphysical sources beyond base Arcane;* [1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)*)*, Bodyform Features ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), Darksight, Deceitful ([1.08.SkillFeatures](https://docs.google.com/document/d/10z8d-5oDhSyhKaf8zKKaCTtbjuVczBt9ibAGr0u-FdM/edit)), Fast Heal ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Immortality, Obfuscate, Persuasive ([1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit)), Regeneration ([1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit)), Trustworthy.
 
-## **V. Aesthetic Profile: Modernized Aeld Espionage Noir (CRISP & HI-FI CHROMA — LAW-36 & RIP-075)**
+## **V. Aesthetic Profile: Modernized Aeld Espionage Noir (HI-FI INK & HI-FI INK — LAW-36 & RIP-075)**
 
 ### **1\. Core Design Philosophy**
 
 * **The Structure:** Composed, slender, athletic humanoid Aeld silhouette (\~6.0 ft / 1.83 m unshifted) with subtle pointed Aeld ears and strictly non-metallic, smooth flat chalk-white or pale-grey matte true skin (zero metallic, chrome, or silver skin sheen).  
 * **The Motif:** **The Mirror and the Mask — Covert Infiltration Discipline.** Because Doppelgangers are peerless infiltration specialists, they **never publicly showcase or flaunt mid-transformation morphing**; transitions occur strictly off-camera behind sealed doors between complete, settled identities.
 
-### **2\. Setting Style Description (CRISP)**
+### **2\. Setting Style Description (HI-FI INK)**
 
 * **Context:** Covert Operations, Psionic Espionage, Bloodless Regime Decapitation. A composed Silvermoon Doppelganger in sleek modernized Aeld espionage tailoring or settled diplomatic cover attire.  
 * **Intent:** To portray a consummate infiltrator—indistinguishable in public cover, carrying refined modernized Aeld poise in private sanctuary.  
@@ -111,12 +111,12 @@ This profound magical alteration was performed with a singular and critical purp
 * **Architecture / Tech:** Compact covert obfuscation tech, dark-slate *Chamber of Mirrors* panels with hidden seams, and **Psionic Amplifiers** worn as understated matte rings or circlets.  
 * **Fashion:** **Vanguard Matte "Liquid" Adaptive Weave**—silent non-reflective fluid-polymer smart-cloth that re-tailors off-camera between ordinary civilian garments and sleek high-collar modernized Aeld tactical coats, paired during black-bag strikes with smooth featureless matte-silver or pale-grey cipher-masks.
 
-### **4\. Rendering & Visual Direction (HI-FI CHROMA Protocol)**
+### **4\. Rendering & Visual Direction (HI-FI INK Protocol)**
 
-*(This block governs the photorealistic 8k HI-FI CHROMA visual style for Silvermoon Doppelganger concepts; for companion HI-FI INK and HI-FI SKETCH suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section V.3 and* [1.04.AeldProvidence.SilvermoonVanguard](https://docs.google.com/document/d/1tHE9W-exdRo_QRcb-ehiIsWLg8L91SNX8qpBVqdQic4/edit) *Section VIII.)*
+*(This block governs the photorealistic HI-FI INK visual style for Silvermoon Doppelganger concepts; for companion HI-FI INK and HI-FI INK suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section V.3 and* [1.04.AeldProvidence.SilvermoonVanguard](https://docs.google.com/document/d/1tHE9W-exdRo_QRcb-ehiIsWLg8L91SNX8qpBVqdQic4/edit) *Section VIII.)*
 
-* **Rendering:** Photorealistic Cinematic Art, 8k raw imagery, high-fidelity physically based rendering, lineless rendering, volumetric form, painterly realism, hyper-realistic matte textile texture, lifelike anatomy, detailed musculature, heavy fabric physics, sharply tailored modernized Aeld clothing, chiaroscuro, low-key lighting, visible light beams, subtle atmospheric haze, deep color blocking, rich **void black** shadows, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, subtle film grain, natural matte subsurface scattering, cinematic composition, rule of thirds.  
-* **Negative Prompt:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, metallic skin, silver skin, chrome skin, shiny skin, mirror skin, mid-transformation warping, melting face, stretched limbs, body horror.  
+* **Rendering:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
+* **Negative Prompt:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 * **Subject-Specific Negative Tokens (Covert Espionage Guardrails):** bulky clunky armor, exposed wires, rust, dirt, grime, industrial smoke, archaic medieval wizard robes, primitive furs, disheveled wear, low resolution, pixelated.
 
 ## **VI. Common Personas**

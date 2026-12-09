@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Bone White, Rust Red, Radiation Green, Dust.
 - **Tokens**: Giant bones, scrap, sandstorms, survival gear.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: A shelter made inside the ribs of a giant dead beast or crashed ship. Radiation storms outside. Makeshift air-scrubbers rattling. + Style: Wasteland Scavenger, Post-Apoc. + Palette: Bone White, Rust Red, Radiation Green, Dust. + Tokens: Giant bones, scrap, sandstorms, survival gear.
 ```

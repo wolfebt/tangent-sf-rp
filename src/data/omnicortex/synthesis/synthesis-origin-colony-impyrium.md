@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Concrete Grey, Imperial Red, Dust Brown, Searchlight White.
 - **Tokens**: Uniformity, walls, flags, statues, military order.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Rigid rows of identical grey barracks. A central statue of the Emperor erected before housing is finished. Concrete walls, searchlights, red banners. + Style: Forward Command Post, Roman Camp. + Palette: Concrete Grey, Imperial Red, Dust Brown, Searchlight White. + Tokens: Uniformity, walls, flags, statues, military order.
 ```

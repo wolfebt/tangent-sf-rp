@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Star Black, Galaxy Purple, Hologram Gold.
 - **Tokens**: Holograms, stars, maps, magic, silence.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Giant holographic maps of the galaxy. Studying the movement of stars. Magic used to calculate physics. + Style: Planetary Orrery, Stellar Cartography. + Palette: Star Black, Galaxy Purple, Hologram Gold. + Tokens: Holograms, stars, maps, magic, silence.
 ```

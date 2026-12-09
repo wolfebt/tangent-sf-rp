@@ -98,7 +98,7 @@ test('Phase 1 SSOT v6.309 Synchronization & Regression Suite', async (t) => {
     assert.ok(TANGENT_AXIOMS_FULL.includes('DEFENDER WINS ALL TIES'));
     assert.ok(TANGENT_AXIOMS_FULL.includes('lethal attacks & lethal crits strike Health directly'));
     assert.ok(TANGENT_AXIOMS_FULL.includes('6 Free Background Traits'));
-    assert.ok(TANGENT_AXIOMS_FULL.includes('4k max HI-FI CHROMA'));
+    assert.ok(TANGENT_AXIOMS_FULL.includes('exclusive lineless graphic novel HI-FI INK'));
     assert.ok(TANGENT_AXIOMS_COMPACT.length < 3000);
     assert.equal(TANGENT_LEXICON_MAP.secularPolities.length, 13);
     assert.equal(TANGENT_LEXICON_MAP.damageTypes23.length, 23);
@@ -133,7 +133,7 @@ test('Phase 1 SSOT v6.309 Synchronization & Regression Suite', async (t) => {
     assert.ok(!assembled.includes('BASTION CANONICAL STATIC RULES PREFIX'), 'Duplicate static rules prefix should be omitted when cached in systemInstruction');
   });
 
-  await t.test('3. 00.03 4k HI-FI CHROMA visual compiler: 6 Forms, 13 Polities, void black lowercase, <3950 chars, zero positive 8k', () => {
+  await t.test('3. 00.03 HI-FI INK visual compiler: 6 Forms, 13 Polities, void black lowercase, <3950 chars, zero positive 8k or photorealism', () => {
     assert.deepEqual(Object.keys(HIFI_CHROMA_FORMS), [
       'MASTER',
       'CLOSE_UP',
@@ -155,10 +155,11 @@ test('Phase 1 SSOT v6.309 Synchronization & Regression Suite', async (t) => {
 
     assert.ok(compiled.withinProxyLimit && compiled.charCount <= 3950, `Char count ${compiled.charCount} must be <= 3950`);
     const positiveSection = compiled.prompt.split('NEGATIVE PROMPT:')[0];
-    assert.ok(positiveSection.includes('4k raw imagery'));
+    assert.ok(positiveSection.includes('High-definition digital ink'));
+    assert.ok(positiveSection.includes('lineless graphic novel aesthetic'));
     assert.ok(positiveSection.includes('void black'), 'Vanta Black must normalize to lowercase void black');
-    assert.ok(!/\b(8k|16k|vanta\s*black)\b/i.test(positiveSection), 'Positive sections must contain zero 8k/16k/Vanta Black');
-    assert.ok(compiled.prompt.includes('8k, 16k'), 'NEGATIVE PROMPT keeps 8k, 16k exclusion');
+    assert.ok(!/\b(8k|16k|vanta\s*black|photorealism)\b/i.test(positiveSection), 'Positive sections must contain zero 8k/16k/Vanta Black/photorealism');
+    assert.ok(compiled.prompt.includes('photorealism, photography'), 'NEGATIVE PROMPT keeps photorealism exclusion');
   });
 
   await t.test('4. compendiumAdapter attachDualKeyAliases mirrors v6 keys <-> legacy Folio aliases non-destructively', () => {

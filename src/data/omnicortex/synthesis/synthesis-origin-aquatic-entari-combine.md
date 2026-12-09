@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Turquoise Water, Warm Wood, Sail White, Market Colors.
 - **Tokens**: Canals, boats, bridges, trade goods, reflections.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: A Venice-like city of platforms and canals. Solar-sail junks, floating markets with colorful awnings, intricate water-filtration gardens. + Style: Canal Trade Hub, Cosmo-Port. + Palette: Turquoise Water, Warm Wood, Sail White, Market Colors. + Tokens: Canals, boats, bridges, trade goods, reflections.
 ```

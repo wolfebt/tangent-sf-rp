@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Thorn Brown, Poison Green, Chitin Black.
 - **Tokens**: Thorns, acid, camouflage, jungle, defense.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Living walls of razor-sharp vines. Bio-acid turrets. Soldiers in chitin armor blending with the foliage. + Style: Thorn-Wall, Bio-Fortress. + Palette: Thorn Brown, Poison Green, Chitin Black. + Tokens: Thorns, acid, camouflage, jungle, defense.
 ```

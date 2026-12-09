@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","source-of-truth","1.01 character creation","mechanics"]
-updatedAt: "2026-12-01T21:51:53.901Z"
+updatedAt: "2026-12-09T06:47:28.389Z"
 costs:
   bp: 0
   credits: 0
@@ -157,7 +157,7 @@ Detailed rules and reference tables for Attributes, Saving Throws, Perception, V
   * **Height:** Stature (`ft/in` or `cm`)  
   * **Weight:** Mass (`lbs` or `kg`)  
   * **Personality / Motive:** Core temperament, drives, and bonds  
-  * **Description / Style:** Physical appearance, clothing, and factional CRISP aesthetic  
+  * **Description / Style:** Physical appearance, clothing, and factional HI-FI INK aesthetic  
 * **Attributes & Derived Saving Throws Block:**  
   * *Sheet Rule Note: Base human score is 0\. Cost is **5 CP** per \+1 (-5 CP refund per \-1). Secondary attributes (**Active Saves \= 2d10 \+ Base**; **Passive Save CR \= 10 \+ Base**) derive from their parent Attribute as **Base \= 2 \+ (Attribute \* 2\)** and may be increased independently at **1 CP** per \+1 point:*  
     * **Strength (`STR`)** \-\> **Might (Save)**  

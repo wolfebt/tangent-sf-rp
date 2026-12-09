@@ -16,7 +16,7 @@ modifiers: []
 - **Architectural Motifs**: Frontier Democracy / Industrial Free-States
 - **Key Environments**: Capital World (Liberty Station) and sovereign sector infrastructure.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Faction: The Coalition of Independent Worlds + Archetype: Frontier Democracy / Industrial Free-States + Sigil: The Broken Chain
 ```

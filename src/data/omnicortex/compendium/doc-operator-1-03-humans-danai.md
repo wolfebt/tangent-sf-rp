@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.humans.danai","mechanics"]
-updatedAt: "2026-12-01T21:51:54.019Z"
+updatedAt: "2026-12-09T06:47:28.857Z"
 costs:
   bp: 0
   credits: 0
@@ -152,7 +152,7 @@ Across Silverglass border worlds, [Independent Outworld](https://docs.google.com
   * **Skills, Specialization & Pools (19 CP):** *Diplomacy* Rank 6 (6 CP) \+ *Stealth* Rank 5 (5 CP) \= 11 CP; *Skill Specialization: Knowledge (Technology — Living Biotech)* (3 CP Standard) \+ 2 Specialization Ranks (2 CP \-\> effective Rank 13 \+ INT/WIS \+6 \+ Educated \+1 \+ Biotech Synergy \+2 \= **\+22**) \= 5 CP; \+10 Vitality (2 CP \-\> **40 Vitality**) \+ \+5 Health (1 CP \-\> **35 Health**, 2x rest recovery via *Fast Heal*) \= 3 CP.  
   * **Verified Total:** `80 + 13 + 20 + 18 + 19 = 150 CP` exact (psychoreactive smart-silk & bio-ceramic suit \[Wearable DR 10, CR 15 \= 640 Cr\] and left-hand symbiotic pulse sidearm \[CR 15 \= 640 Cr\] auto-acquired via Scientist Base WS \+ \+3 Vocation WS under LAW-13 and LAW-15).
 
-# **IV. Visual Synthesis & HI-FI CHROMA Protocol (HUMANS: DANAI ARCHETYPE)**
+# **IV. Visual Synthesis & HI-FI INK Protocol (HUMANS: DANAI ARCHETYPE)**
 
 *(Merged 100% unabridged from* [next is DANAI](https://docs.google.com/document/d/1LhD_xYdvnLRV2W9fG3-pI7vgjoIXcA60WxOHeh0fJWc/edit) *under LAW-27.)*
 
@@ -163,7 +163,7 @@ Across Silverglass border worlds, [Independent Outworld](https://docs.google.com
 * **Sensory/Facial Features:** Facial contours retain a highly recognizable human appearance, yet are characterized by a profound, calculating mental focus. Features striking, highly distinctive iridescent eyes that shimmer with shifting spectrums of latent psychic energy under focus. Standard rounded ears flush against the skull.  
 * **Materiality & Gear:** Tech Level 4 advanced organic biotechnology outfitting. Form-fitting bodysuits woven from psychoreactive smart-silks that interface directly with biological neural nets. Wears minimalist, grown bio-ceramic armor accents that pulse with a low ambient glow, mirroring data from their active Hive Connection to the Davae Collective consciousness. Entirely free of blocky metals, mechanical joints, or external cables.
 
-## **2\. Production Image Synthesis Prompt (HI-FI CHROMA Protocol — Template C)**
+## **2\. Production Image Synthesis Prompt (HI-FI INK Protocol — Template C)**
 
 ### **CONTENT PROMPT**
 
@@ -175,7 +175,7 @@ Across Silverglass border worlds, [Independent Outworld](https://docs.google.com
 
 ### **RENDERING PROMPT**
 
-**RENDERING:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. **NEGATIVE PROMPT:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, standard flat human eyes, non-iridescent eyes, right-handed focus posture, alien ears, pointed elven ears, horns, animal fur patches, scales, claws, predatory fangs, tails, digitigrade legs, cloven hooves, clunky mechanical machinery, exposed industrial wiring, rust, blocky concrete architecture.
+**RENDERING:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
 
 # **V. BASTION Socratic Co-Design Prompts (1.03.Humans.Danai)**
 

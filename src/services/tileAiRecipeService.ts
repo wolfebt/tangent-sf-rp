@@ -1,6 +1,6 @@
 /**
  * @file tileAiRecipeService.ts
- * @description Natural-Language Prompt-to-Recipe Engine for the HIFI CHROMA
+ * @description Natural-Language Prompt-to-Recipe Engine for the HI-FI INK
  * Micro-Tile Synthesizer. Combines an instant (<2ms) deterministic semantic
  * parser with optional Gemini Flash structured JSON refinement via bastionService.
  */
@@ -231,7 +231,7 @@ export function parsePromptToTileRecipeSync(
   return recipe;
 }
 
-const TILE_RECIPE_SYSTEM_PROMPT = `You are the HIFI CHROMA Cartographic Shader Architect for the Tangent Science Fantasy Roleplaying Game (2d10 system).
+const TILE_RECIPE_SYSTEM_PROMPT = `You are the HI-FI INK Cartographic Shader Architect for the Tangent Science Fantasy Roleplaying Game (2d10 system).
 Convert the user's natural language map tile description into a JSON object matching the TileSynthesisRecipe overrides.
 Return ONLY valid JSON with these fields:
 {
@@ -318,7 +318,7 @@ export async function synthesizeTileRecipeFromPrompt(
           role: 'user',
           parts: [
             {
-              text: `Generate a HIFI CHROMA Ligne Claire map tile recipe for: "${prompt.trim()}"`
+              text: `Generate a HI-FI INK Ligne Claire map tile recipe for: "${prompt.trim()}"`
             }
           ]
         }

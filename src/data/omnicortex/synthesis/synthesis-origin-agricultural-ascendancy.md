@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Bright White, Sky Blue, lush Green, Solar-Panel Black.
 - **Tokens**: Clean lines, wind turbines, community parks, bright optimism.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Sleek, curve-linear communal hubs nestled in rolling green hills. Solar-glass domes, friendly robotic assistants, and clean water features integrated with crops. + Style: Utopian Eco-Community, Solarpunk. + Palette: Bright White, Sky Blue, lush Green, Solar-Panel Black. + Tokens: Clean lines, wind turbines, community parks, bright optimism.
 ```

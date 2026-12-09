@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.vassoth","mechanics"]
-updatedAt: "2026-12-01T21:51:54.183Z"
+updatedAt: "2026-12-09T06:48:15.277Z"
 costs:
   bp: 0
   credits: 0
@@ -44,7 +44,7 @@ sockets:
 * **Catalog & Restriction Notations:** **(\*\*)** Originating Beyond the Reach & Protected Entari Sanctuary (**14 CP** Fixed Straight-CP Package under **LAW-26** & **LAW-33**, retiring the obsolete \>20 CP single \* alongside the retired 32 CP variant)  
 * **Compendium Path:** [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [operator/species/xeno/](https://drive.google.com/drive/folders/11OYS59A6GSkTGeGSDTGmI2rPN6vGDwvw) / 1.03.Vassoth  
 * **Chapter & Formula Authorities (--ssot):** [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022), [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit) (Q-275), [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit) (Q-276), [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
-* **Consolidated Codex Authority & Related Cross-References:** [01.02. Vassoth \* \*\*](https://docs.google.com/document/d/1rhKYUVHW921GUrue5e_Is38CqfMy8920pXWjJDTNyNI/edit) (Tab 1 Serpentauric Guardian Profile & Tab 2 Primal Arcane Antiquity CRISP Matrix), [04.03.01.DragonsCodex](https://docs.google.com/document/d/14PfCv4BTVc-qdduuV6f5mYv2qKTtL2mXlqyqmLuMaBg/edit) (Sec. VI.3 *Sa-Sa-Si* "Defenders of the Garden — Silver Creche of Entari"), [1.04.Major.EntariCombine](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc/edit) (Q-120 — Protected *Sa-Sa-Si* Sanctuary), [1.03.Mondi](https://docs.google.com/document/d/1d5Bx0RjDUQ9Xj2ZFfgnuc9hxYy3X3SU-aG8_tBkqAjo/edit) (Q-108), and [1.03.Progenitors](https://docs.google.com/document/d/1OkZOxnc2wpgiaXpEAjP551ALIyX10DguVHxZcQkzOms/edit) (Q-079 — Ancient Precursor History per **RIP-051**)
+* **Consolidated Codex Authority & Related Cross-References:** [01.02. Vassoth \* \*\*](https://docs.google.com/document/d/1rhKYUVHW921GUrue5e_Is38CqfMy8920pXWjJDTNyNI/edit) (Tab 1 Serpentauric Guardian Profile & Tab 2 Primal Arcane Antiquity HI-FI INK Matrix), [04.03.01.DragonsCodex](https://docs.google.com/document/d/14PfCv4BTVc-qdduuV6f5mYv2qKTtL2mXlqyqmLuMaBg/edit) (Sec. VI.3 *Sa-Sa-Si* "Defenders of the Garden — Silver Creche of Entari"), [1.04.Major.EntariCombine](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc/edit) (Q-120 — Protected *Sa-Sa-Si* Sanctuary), [1.03.Mondi](https://docs.google.com/document/d/1d5Bx0RjDUQ9Xj2ZFfgnuc9hxYy3X3SU-aG8_tBkqAjo/edit) (Q-108), and [1.03.Progenitors](https://docs.google.com/document/d/1OkZOxnc2wpgiaXpEAjP551ALIyX10DguVHxZcQkzOms/edit) (Q-079 — Ancient Precursor History per **RIP-051**)
 
 # **I. Straight-CP Package Breakdown Matrix (LAW-05 & LAW-33)**
 
@@ -146,45 +146,45 @@ Vassoth Operators apply a **\-1 CP Species Affinity Discount** (reducing 3-CP Co
 * **56-CP Customization Allocation:** *High Meta* (**\+10 CP \-\> Personal ML 4** per **LAW-32**); **\+1 Strength (5 CP \-\> STR \+4 Creation Soft Cap)** \+ **\+1 Agility (5 CP \-\> AGI \+2)** \+ **\+2 Stamina (10 CP \-\> STA \+2)** \+ **\+1 Intellect (5 CP \-\> INT \+1)** \= **25 CP**; **\+30 Vitality (6 CP \-\> 60 Vitality)** \+ **\+30 Health (6 CP \-\> 60 Health)** \= **12 CP** (**LAW-18** Standard Creation Cap); and **9 CP in Vassoth Recommended Features (-1 CP Affinity Discount):** *Alternate Form — Simple Humanoid* (1 CP), *Chameleon* (1 CP \-\> \+5 *Stealth* & Take 10), *Dragonkin — Sa-Sa-Si \[Aurum\]* (1 CP), *Energy Resistance — Pyro* (1 CP \-\> **DR 10 Pyro**), *Exoskeleton — Partial \+ Light* (2 CP \-\> **Biological DR \= STR \* 2 \= DR 8**), *Low-Light Vision* (1 CP), and *Martial Arts* (2 CP \-\> 1d6 \+ 2d4 Unarmed / **2d6 \+ 4d4** *Constriction* crush per **LAW-30**). **Grand Total: 80 \+ 14 \+ 10 \+ 25 \+ 12 \+ 9 \= 150 / 150 CP Exact.**  
 * **Derived Combat, Essence, Venom & Armor Benchmarks:** **Final Attributes:** STR \+4, AGI \+2, STA \+2, INT \+1, WIS \+3, CHA 0 \| **Perception Base (INT \+ WIS):** **\+4** (*Alertness* \+12 / Passive 22; *Insight* \+12; *Attune* \+15 per **LAW-17**) \| **Pools, Essence & Venom:** **60 Vitality / 60 Health** (zero STA scaling; **Mortality Stability \= STA \+ 5 \= 7**, **Coiled Stability \= STA \+ 9 \= 11**; **Essence Pool \= 4 \+ 2 \+ 2 \+ 1 \+ 3 \+ 0 \+ 11 \[Attune\] \= 23 Essence** per **LAW-09**; **Venom Fortitude Save CR \= 11 \+ \[2 \* 2\] \= CR 15**) \| **Cross-Domain Armor DR (LAW-03):** Worn *Bronze- & Jade-Plated Sa-Sa-Si Serpentauric Barding* (**DR 10** *Wearable*, \+0 Cr Entari *Silver Creche* armory within **WS 15** per **LAW-13**) \+ *Exoskeleton (Light)* (**DR 8** *Biological* \= STR 4 \* 2\) \-\> **Effective Stacked DR \= 10 \+ ceil(8 / 5\) \= DR 12**, plus **\+2 Stamina Base Toughness** (0 damage floor) and **DR 10 vs. Pyro**.
 
-# **VII. Aesthetic Profile, Unabridged Tab 2 CRISP Visual Codex & HI-FI Rendering Suite**
+# **VII. Aesthetic Profile, Unabridged Tab 2 HI-FI INK Visual Codex & HI-FI Rendering Suite**
 
 ## **1\. Vassoth Aesthetic Profile Unit (APU)**
 
 Measuring **12 ft 0 in to 18 ft 0 in / 3.66 to 5.49 m** from blended human-serpent crown to coiled tail-tip (**15 ft 0 in / 4.57 m** typical), a Vassoth combines a Medium-proportioned muscular humanoid upper torso and arms with a massive, sinuous serpentine lower body clad in fine iridescent and matte deep-green and basalt-black scales: sharp slitted amber-or-violet eyes, grooved retractable fangs, living *Exoskeleton* scale plates inlaid with polished obsidian, dark jade, and bronze guardian barding, and cyan or deep-purple arcane energy illuminating their coils.
 
-## **2\. Canonical Tab 2 CRISP Visual Codex (01.02. Vassoth \* \*\* — 100% Unabridged per LAW-27)**
+## **2\. Canonical Tab 2 HI-FI INK Visual Codex (01.02. Vassoth \* \*\* — 100% Unabridged per LAW-27)**
 
 **Core Design Philosophy:**
 
 * **The Structure:** Serpentauric form, 12-18ft powerful scaled serpentine lower body and tail, medium-sized humanoid torso and arms, head blends human and serpent features, sharp keen eyes, fine scales, Exoskeleton.  
 * **The Motif:** Ancient Serpent Guardian / Primal Arcane Warrior
 
-**SETTING STYLE DESCRIPTION (CRISP):**
+**SETTING STYLE DESCRIPTION (HI-FI INK):**
 
 * **CONTEXT:** A Vassoth guardian, powerful and ancient, coiled defensively within a subterranean temple ruin of massive carved stone, with a deep purple arcane glow illuminating its bronze-plated Exoskeleton armor.  
-* **RESOLUTION:** 8k, High Fidelity, Raw Photography  
+* **RESOLUTION:** High-definition digital ink, lineless graphic novel aesthetic (HI-FI INK — 00.03 SSOT)
 * **INTENT:** Cinematic Character Portrait, Realistic World-Building Visualization  
-* **STYLE:** Photorealistic Cinematic Art, painterly realism, lifelike imagery, Primal Arcane Antiquity, regal, predatory lethality, immense, non-human age, fine scales, iridescent/matte scales.  
+* **STYLE:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, deep color blocking, stark chiaroscuro, Primal Arcane Antiquity, regal, predatory lethality, immense, non-human age, fine scales, iridescent/matte scales.  
 * **PALETTE:** Deep Green, Basalt Black, Bronze, Jade, Gold accents, Cyan or Deep Purple arcane energy, deep color blocking, rich blacks, deep indigo shadows.
 
 **GUIDANCE TOKENS:**
 
 * **Atmosphere:** Guarded, Silent, Ominous, Humid, Primal, Deep Shadow, subterranean or jungle-integrated structures, low-key lighting, glowing brazier fire, bioluminescent moss, magic crystals (cyan/purple), volumetric fog, visible light beams.  
-* **Rendering:** Lineless rendering, volumetric form, hyper-realistic texture, realistic anatomy, detailed musculature, heavy fabric physics, intricate material definition, film grain, subsurface scattering, Ray-Traced Photorealistic Scale Reflections (reconciling archival Octane Render / Ray Tracing subsurface light physics while excluding synthetic 3D CGI meshes), Detailed Scales (iridescent/matte), Subsurface Scattering on skin/scales, Heavy Chiaroscuro.  
+* **Rendering:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
 * **Architecture/Tech:** Massive carved stone, basalt, temple ruins, monumental scale, serpentine curves, scale-like tiling, Polished obsidian, dark jade, bronze-plated armor, living scales, ancient stone, Exoskeleton armor.
 
 **ATMOSPHERE TOKENS:**
 
 * **Lighting:** Chiaroscuro, low key lighting, colored rim lighting, backlighting, kicker light, soft shadow transitions, visible light beams, deep color blocking, rich blacks, deep indigo shadows.  
-* **Composition:** Low Angle (to emphasize size and power), Symmetrical, Focus on the powerful tail/coil, Intimidating Gaze, Cinematic composition, rule of thirds, anamorphic bokeh, 16:9 widescreen aspect ratio.  
-* **NEGATIVE PROMPT TOKENS:** Rust, grime, industrial smoke, wires, smooth skin, human face, short tail, flying, chaotic, modern tech (CRT or neon), flimsy, peaceful, clumsy, outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.
+* **Composition:** Low Angle (to emphasize size and power), Symmetrical, Focus on the powerful tail/coil, Intimidating Gaze, Cinematic composition, rule of thirds, 16:9 widescreen aspect ratio. 
+* **NEGATIVE PROMPT TOKENS:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 ## **3\. Standardized 5-Panel Orthographic Turnaround & Three Canonical HI-FI Rendering Protocols (LAW-26)**
 
 * **5-Panel Character Reference Turnaround Sheet (16:9 Widescreen):** Five synchronized full-body orthographic views left-to-right on a neutral dark-basalt reference backdrop — **(1) Full-Body Front Coiled View**, **(2) Full-Body Front Three-Quarter Coiled View**, **(3) Full-Body Right Profile View** (showing full 15 ft / 4.57 m serpentine lower-body S-curve and bronze-plated tail-barding), **(4) Full-Body Rear Coiled View**, and **(5) Full-Body Left Profile View** — depicting a serpentauric **Vassoth** with a Medium humanoid torso and arms, blended human-serpent scaled head, deep-green and basalt-black iridescent scales, polished obsidian, dark jade, and bronze-plated *Exoskeleton* barding, and subtle deep-purple/cyan arcane resonance.  
-* **Protocol 1 — HI-FI CHROMA (Photorealistic Cinematic Color):** 8k high-fidelity raw photography, painterly realism, lineless volumetric form, ray-traced subsurface scattering across iridescent deep-green and basalt-black serpent scales, patinated bronze, dark jade, and polished obsidian guardian barding, glowing cyan and deep-purple arcane energy, heavy chiaroscuro rim lighting through humid temple mist, film grain, 16:9 widescreen aspect ratio.  
-* **Protocol 2 — HIFI INK (High-Contrast Graphic Novel Ink & Spot-Tone):** Masterwork sci-fi fantasy ink plate, bold variable-weight brush ink contours, deep basalt-black merged shadow masses, intricate cross-hatched serpentine belly scutes, dorsal scale imbrication, and bronze armor filigree on archival off-white board, selective dual spot-color washes in emerald-jade and deep arcane purple, crisp 5-panel coiled turnaround, 16:9 widescreen aspect ratio.  
-* **Protocol 3 — HIFI SKETCH (Comparative Xenobiology & Antiquities Graphite Study):** Observational xenobiological and archaeological field-journal plate on toned vellum, layered 2H-to-6B graphite and charcoal shading, detailed anatomical callout studies of Medium torso-to-serpentine-coil musculature transition, blended human-serpent skull and grooved venom fangs, and bronze/jade tail-barding articulation, subtle white-chalk highlights on scale sheen and arcane runes, 16:9 widescreen aspect ratio.
+* **Protocol 1 — HI-FI INK (Lineless Graphic Novel Digital Ink):** `High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.`
+* **Protocol 2 — HI-FI INK (High-Contrast Graphic Novel Ink & Spot-Tone):** Masterwork sci-fi fantasy ink plate, bold variable-weight brush ink contours, deep basalt-black merged shadow masses, intricate cross-hatched serpentine belly scutes, dorsal scale imbrication, and bronze armor filigree on archival off-white board, selective dual spot-color washes in emerald-jade and deep arcane purple, crisp 5-panel coiled turnaround, 16:9 widescreen aspect ratio.  
+* **Protocol 3 — HI-FI INK (Comparative Xenobiology & Antiquities Graphite Study):** Observational xenobiological and archaeological field-journal plate on toned vellum, layered 2H-to-6B graphite and charcoal shading, detailed anatomical callout studies of Medium torso-to-serpentine-coil musculature transition, blended human-serpent skull and grooved venom fangs, and bronze/jade tail-barding articulation, subtle white-chalk highlights on scale sheen and arcane runes, 16:9 widescreen aspect ratio.
 
 # **VIII. Architect & Player Co-Design Prompts**
 

@@ -27,7 +27,7 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
     cleanup();
   });
 
-  it('renders exclusive 00.03 HI-FI CHROMA style and all 6 canonical Templates, updating the compiled prompt live on selection', () => {
+  it('renders exclusive 00.03 HI-FI INK style and all 6 canonical Templates, updating the compiled prompt live on selection', () => {
     render(
       <ArtistHubModal
         isOpen={true}
@@ -37,9 +37,9 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
       />
     );
 
-    // Style option present (exclusive 00.03 HI-FI CHROMA)
-    const chromaRadio = screen.getByRole('radio', { name: /HI-FI CHROMA/i });
-    expect(chromaRadio.getAttribute('aria-checked')).toBe('true');
+    // Style option present (exclusive 00.03 HI-FI INK)
+    const inkRadio = screen.getByRole('radio', { name: /HI-FI INK/i });
+    expect(inkRadio.getAttribute('aria-checked')).toBe('true');
 
     // All 6 template options present; Persona context auto-selects Character Concept
     const masterBtn = screen.getByRole('radio', { name: /Master/i });
@@ -47,7 +47,7 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
     const conceptBtn = screen.getByRole('radio', { name: /Character Concept/i });
     const archBtn = screen.getByRole('radio', { name: /Architectural/i });
     const vehicleBtn = screen.getByRole('radio', { name: /Vehicle/i });
-    const interiorBtn = screen.getByRole('radio', { name: /Interior/i });
+    const interiorBtn = screen.getByRole('radio', { name: /^Interior/i });
 
     expect(conceptBtn.getAttribute('aria-checked')).toBe('true');
     expect(masterBtn).toBeTruthy();
@@ -56,14 +56,14 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
     expect(vehicleBtn).toBeTruthy();
     expect(interiorBtn).toBeTruthy();
 
-    // Verify initial 00.03 HI-FI CHROMA + CHARACTER CONCEPT SHEET tokens appear
-    expect(document.body.textContent).toContain('Multi-angle character reference');
-    expect(document.body.textContent).toContain('4k raw imagery');
+    // Verify initial 00.03 HI-FI INK + CHARACTER CONCEPT SHEET tokens appear
+    expect(document.body.textContent).toContain('Graphic novel character turnaround sheet');
+    expect(document.body.textContent).toContain('High-definition digital ink');
 
-    // Switch template to Vehicle -> live updates form tokens to 00.03 industrial photography
+    // Switch template to Vehicle -> live updates form tokens to 00.03 HI-FI INK vehicle angle
     fireEvent.click(vehicleBtn);
     expect(vehicleBtn.getAttribute('aria-checked')).toBe('true');
-    expect(document.body.textContent).toContain('High-end industrial photography');
+    expect(document.body.textContent).toContain('Dynamic action panel or static concept angle');
 
     // Switch template to Master -> omits FORM block
     fireEvent.click(masterBtn);
@@ -71,7 +71,7 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
     expect(document.body.textContent).not.toContain('FORM:\n');
   });
 
-  it('normalizes legacy hifi_sketch prop safely to canonical hifi_chroma and passes compiled prompt to onApplyAsset', () => {
+  it('normalizes legacy hifi_sketch and hifi_chroma props safely to canonical hifi_ink and passes compiled prompt to onApplyAsset', () => {
     const onApplyAsset = vi.fn();
     const onClose = vi.fn();
 
@@ -91,14 +91,14 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
 
     expect(onApplyAsset).toHaveBeenCalledTimes(1);
     const payload = onApplyAsset.mock.calls[0][0];
-    expect(payload.styleId).toBe('hifi_chroma');
-    expect(payload.style).toBe('HI-FI CHROMA');
+    expect(payload.styleId).toBe('hifi_ink');
+    expect(payload.style).toBe('HI-FI INK');
     expect(payload.templateId).toBe('vehicle');
     expect(payload.template).toBe('VEHICLE / MECH DESIGN');
     expect(payload.prompt).toContain('[CONTENT PROMPT]');
     expect(payload.prompt).toContain('[GUIDANCE PROMPT]');
     expect(payload.prompt).toContain('[RENDERING PROMPT]');
-    expect(payload.prompt).toContain('4k raw imagery');
+    expect(payload.prompt).toContain('High-definition digital ink');
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

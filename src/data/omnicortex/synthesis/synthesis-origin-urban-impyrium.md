@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Stone White, Red Banners, Grey Concrete.
 - **Tokens**: Statues, broad streets, columns, order, scale.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Massive avenues for parades. Statues taller than buildings. Brutalist government ministries. Citizens walking in orderly lines. + Style: Monumental Capital, Totalitarian Architecture. + Palette: Stone White, Red Banners, Grey Concrete. + Tokens: Statues, broad streets, columns, order, scale.
 ```

@@ -15,7 +15,7 @@ modifiers: []
 - **Faction**: The Outworlds Alliance
 - **Attire Aesthetics**: Signature uniforms, formal livery, and ceremonial robes for The Outworlds Alliance.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE C: CHARACTER CONCEPT SHEET] + Faction: The Outworlds Alliance Uniforms + Style: Scavenger Frontier / Space Western
 ```

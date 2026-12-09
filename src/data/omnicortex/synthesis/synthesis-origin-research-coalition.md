@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Chemical Green, sickly Yellow, Shadow, Neon.
 - **Tokens**: Beakers, fumes, fans, dirty, wires.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Basement meth-lab vibe but for high-tech drugs/weapons. Bubbling beakers, flickering lights, ventilator fans. + Style: Illegal Chem-Lab, Underground Tech. + Palette: Chemical Green, sickly Yellow, Shadow, Neon. + Tokens: Beakers, fumes, fans, dirty, wires.
 ```

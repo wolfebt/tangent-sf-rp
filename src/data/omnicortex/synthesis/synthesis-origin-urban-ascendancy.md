@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: White, Plant Green, Glass Blue, Sunlight.
 - **Tokens**: Monorails, parks, glass, pedestrians, clean.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Clean public transit. Green roofs on every building. Pedestrian friendly. Efficient, bright, safe. + Style: Smart City, Solar-Utopia. + Palette: White, Plant Green, Glass Blue, Sunlight. + Tokens: Monorails, parks, glass, pedestrians, clean.
 ```

@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.synthetics.aetherion","mechanics"]
-updatedAt: "2026-12-01T21:51:54.118Z"
+updatedAt: "2026-12-09T06:48:15.217Z"
 costs:
   bp: 0
   credits: 0
@@ -160,25 +160,25 @@ Three foundational currents shape Aetherion provenance and awakening in the cont
 * **3\. The Relic-Containment Vault-Warden:** Accompanies archaeological expeditions into hazardous precursor ruins—cooperative with ethical researchers, immovable against black-market looters who risk unleashing unstable TL 6 artifacts.  
 * **4\. The Order-Resonance Artificer Mystic:** Channels *Entropy (Order)* and *Matter* invocations through glowing cuneiform forearm seals, mending allied construct frames and shaping instant stone-and-force fortifications mid-firefight.
 
-# **Section IX — CRISP Visual Synthesis Framework, Leaf APU & 5-Panel Turnaround**
+# **Section IX — HI-FI INK Visual Synthesis Framework, Leaf APU & 5-Panel Turnaround**
 
-## **1\. Aetheric Neo-Sumerian Construct Artifice Design Philosophy & CRISP Token Matrix**
+## **1\. Aetheric Neo-Sumerian Construct Artifice Design Philosophy & HI-FI INK Token Matrix**
 
 * **Core Design Philosophy:**  
   * **The Structure:** Medium-stature (6 ft 4 in / 1.93 m) humanoid construct sculpted from matte obsidian-basalt and burnished bronze-aurum plates inlaid with polished Babylonian lapis lazuli and recessed cerulean-gold cuneiform Aether conduits. Joint articulations float fractions of an inch apart on luminous Aetheric tension fields—monumental, seamless, and ancient rather than wired, hydraulic, or plastic.  
   * **The Motif:** Precursor Aether-Golem Builder, Celestial Neo-Sumerian Construct Artifice, Supertechnology Fused with High Metaphysics, Eternal Stone and Aurum Permanence.  
-* **SETTING STYLE DESCRIPTION (CRISP):**  
+* **SETTING STYLE DESCRIPTION (HI-FI INK):**  
   * **CONTEXT:** An awakened **Aetherion** Precursor Builder Construct standing inside a partially excavated basalt-and-lapis ziggurat chamber whose cuneiform wall conduits ignite in sympathetic cerulean-gold resonance.  
-  * **RESOLUTION:** 8k, High Fidelity, Raw Cinematic Visualization, hyper-detailed stone, burnished bronze, and polished lapis lazuli material definition, sharp focus on recessed glowing cuneiform Aether channels and magnetically suspended construct joints.  
+  * **RESOLUTION:** High-definition digital ink, lineless graphic novel aesthetic (HI-FI INK — 00.03 SSOT)
   * **INTENT:** Realistic Science-Fantasy World-Building & Character Visualization portraying a Narrative Origin Tech Level 5 / Meta Level 5 precursor builder golem—timeless, load-bearing, sapient, and unmistakably distinct from both sleek Vulcan labor androids and translucent crystalline silicon Eidolons.  
-  * **STYLE:** Photorealistic Cinematic Art, painterly realism, Divine Neo-Sumerian Construct Futurism, monumental geometric precision, sculpted stone and noble metal permanence.  
+  * **STYLE:** High-definition digital ink, lineless graphic novel aesthetic, painterly realism, Divine Neo-Sumerian Construct Futurism, monumental geometric precision, sculpted stone and noble metal permanence.  
   * **PALETTE:** Matte Obsidian-Basalt Black, Polished Babylonian Lapis Blue, Burnished Bronze, High-Carat Aurum Gold filigree, and luminous Cerulean-Cyan / Warm Amber-Gold Aether emissions against deep indigo shadows.
 
 | Category | Guidance & Atmosphere Tokens |
 | :---- | :---- |
 | **Architecture & Construct Tech** | Sculpted Basalt Chassis Plates, Polished Lapis Lazuli Inlays, Burnished Bronze-Aurum Pauldrons, Recessed Cuneiform Aether Conduits, Magnetically Suspended Golemic Joints, Sternum Cuneiform Core Seal, Forearm Laser-Plumb & Mason Caliper Array, Stepped Ziggurat Geometry |
 | **Atmosphere & Lighting** | Reverent Ancient Silence, Hum of Contained Aether, Chiaroscuro, Low-Key Lighting, Cerulean and Gold Emissive Conduit Glow, Cool Starlight Rim Lighting, Volumetric Dust Motes, High Dynamic Range (HDR) |
-| **Rendering** | 8k Raw Imagery, Lineless Rendering, Volumetric Form, Ray-Traced Reflections on Lapis and Bronze, Intricate Mineral-Alloy Texture, Sharp Focus, Anamorphic Bokeh |
+| **Rendering** | High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms. |
 | **Lineage Negative Tokens** | Exposed rubber hoses, messy wires, diesel hydraulics, rust, scrap-metal patchwork, plastic pastel skin, translucent glass body, worker jumpsuit, cartoon, anime, cel shaded, outlines, ink strokes, watermark, text, capes, banners, distorted hands |
 
 ## **2\. Standardized Aetherion Aesthetic Profile Unit (APU)**
@@ -187,24 +187,18 @@ Three foundational currents shape Aetherion provenance and awakening in the cont
 * **Head & Visage:** Symmetrical, angular sculpted basalt-and-bronze faceplate with calm, noble Meso-celestial proportions, recessed cerulean Aether-optical photoreceptor eyes, and fine aurum-gold cuneiform geometric inlays along the brow and jawline (no mouth seam; harmonic voice resonates from the collar lattice).  
 * **Chassis, Core & Builder Array:** Broad-shouldered articulated torso of interlocking matte black basalt and polished lapis-lazuli armor segments; a hexagonal crystal-and-aurum **Cuneiform Core Seal** recessed in the sternum; magnetically seated elbow, wrist, and knee joints; heavy mason-gauntlets housing retractable harmonic calipers and telekinetic shaping nodes; optional belted architect's kilted tabard of white-and-aurum ballistic micro-weave.
 
-## **3\. Five-Panel HI-FI CHROMA Character Turnaround Prompt (1.03.Synthetics.Aetherion)**
+## **3\. Five-Panel HI-FI INK Character Turnaround Prompt (1.03.Synthetics.Aetherion)**
 
 * **\[CONTENT PROMPT\]:** Character turnaround sheet of a single awakened **Aetherion** Precursor Aether-Construct Builder standing **6 ft 4 in (1.93 m)** Medium scale, presented across **five consistent full-body orthographic panels** on a neutral dark slate-indigo studio backdrop: **(1) full body front view**, **(2) full body three-quarter right view**, **(3) full body right side profile view**, **(4) full body back view**, and **(5) full body left side view**. Sculpted humanoid golem chassis forged from matte obsidian-basalt and burnished bronze-aurum plates inlaid with polished Babylonian lapis lazuli and fine glowing cerulean-cyan cuneiform Aether conduits. Angular noble basalt-and-bronze visage with luminous cerulean optical sensors; glowing hexagonal cuneiform Aether-crystal core recessed in the sternum; magnetically suspended shoulder, elbow, and knee articulations; heavy precision forearm mason-gauntlets with integrated gold survey filigree; structured waist-sash of heavy white-and-aurum micro-weave (no cape). Subtle cerulean cuneiform hologram floats above the right palm in the front view.  
 * **\[GUIDANCE PROMPT\]:** Aetheric Neo-Sumerian Construct Artifice, Precursor TL 5 / ML 5 Aether-powered golem builder, Obsidian-Basalt Black, Polished Lapis Blue, Burnished Bronze, Aurum Gold filigree, glowing Cerulean-Cyan Aether runes, timeless sculpted permanence.  
-* **\[RENDERING PROMPT — HI-FI CHROMA\]:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-detailed mineral and brushed-bronze texture, ray-traced reflections on lapis lazuli and aurum gold, dramatic chiaroscuro, cool cerulean emissive glow and warm gold rim lighting against deep indigo shadows, exact anatomical consistency across all five turnaround views.  
+* **\[RENDERING PROMPT — HI-FI INK\]:** High-definition digital ink, lineless graphic novel aesthetic, HI-FI INK graphic novel art, lineless rendering, volumetric form, painterly realism, hyper-detailed mineral and brushed-bronze texture, ray-traced reflections on lapis lazuli and aurum gold, dramatic chiaroscuro, cool cerulean emissive glow and warm gold rim lighting against deep indigo shadows, exact anatomical consistency across all five turnaround views. 
 * **\[NEGATIVE PROMPT\]:** Exposed wires, rubber cables, rust, grime, scrap-tech, plastic skin, translucent crystal body, worker jumpsuit, outlines, black lines, borders, ink strokes, cartoon, sketch, 3d render, anime, cel shaded, watermark, text, capes, banners, extra fabric, distorted hands.
 
 ## **4\. Standard Compendium Rendering Protocols**
 
-* **HI-FI CHROMA:**  
-  * **RENDERING TOKENS:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.  
-  * **NEGATIVE PROMPT TOKENS (—FORM—):** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.  
-* **HIFI INK:**  
-  * **RENDERING TOKENS:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.  
-  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.  
-* **HIFI SKETCH:**  
-  * **RENDERING TOKENS:** Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, precise contour lines, intricate cross-hatching, stipple shading, dynamic line weight, mostly monochrome, black ink on clean paper, subtle selective color accents, architectural precision, traditional media aesthetic, highly detailed draftsmanship, volumetric cross-hatching, expressive ink strokes, clean negative space, technical illustration qualities, crisp line execution.  
-  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, 3d render, CGI, oil painting, watercolor, lineless, soft shading, airbrushed, blurred, depth of field, out of focus, gradient mesh, flat colors, heavy block shading, smudged, messy lines, scratchy, poorly drawn contours, text, watermark, anime, comic book coloring, cinematic lighting.
+* **HI-FI INK:**  
+  * **RENDERING TOKENS:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
+  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 # **BASTION Socratic Co-Design Prompts (1.03.Synthetics.Aetherion)**
 

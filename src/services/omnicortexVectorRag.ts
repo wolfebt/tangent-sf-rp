@@ -240,13 +240,13 @@ Base Value (Credits) = 10 * 4^(floor(CR / 5)) * Micro-Modifier (+0 CR = x1.00, +
     title: 'SSOT v6.309 Cold-Start Canonical Math Laws (LAW-01 through LAW-58)',
     citation: '00.02 BASTION CORE FORMULAS & ERRATA ENGINE (SSOT v6.309)',
     formula: 'Check = 2d10 + Skill + Attribute vs CR (Defender Wins Ties); Mitigation = Aura -> Fields -> Barrier -> Armor (Max + sum(ceil(Other/5))) -> Corpus -> STA; Value = 10 * 4^(floor(CR / 5)) * MicroMod',
-    tags: ['v6.309', 'law-01', 'law-04', 'law-45', 'law-52', 'law-53', 'law-54', 'law-56', 'law-57', 'law-58', '2d10', '7-action line', '6-layer mitigation', 'euft', '150 cp', '4k', 'hi-fi chroma'],
+    tags: ['v6.309', 'law-01', 'law-04', 'law-45', 'law-52', 'law-53', 'law-54', 'law-56', 'law-57', 'law-58', '2d10', '7-action line', '6-layer mitigation', 'euft', '150 cp', 'hi-fi ink'],
     text: `SSOT v6.309 Canonical Laws for cold-start adjudication:
 - Resolution & Action Economy: 2d10 + Skill Rank + Attribute Mod vs CR or Active Defense (Opposed Combat Ties ALWAYS go to the Defender). LAW-45 7-Action Successive Line (1st +0 & 2nd -5 at Rank 0+, 3rd -10 at 10+, up to 7th -30 at 30), Blitz Attack (LAW-47), off-line Reactive Strikes (LAW-48 +0), and WIS Perception Track (LAW-44).
 - 6-Layer Damage Mitigation & Lethal Routing (LAW-53 / LAW-06 / LAW-10): Aura -> Fields (1 Tech + 1 Meta) -> Barrier -> Armor Layers (Max + sum(ceil(Other/5)) - Pen) -> Corpus -> Stamina (0 floor). Lethal strikes & lethal crits hit Health directly; non-lethal, Overchannel Burn (2 Vitality/Essence LAW-54), & 50% Concussive hit Vitality first.
 - Metaphysics (LAW-20 / LAW-52): Universal 1d8 scaling (d6 Small AoE, d4 Large AoE), Essence pool (Sum of 6 Attrs + Perm Attune), 0 Karma Points.
 - Economic Unified Field Theory (EUFT / LAW-56): Base Value = 10 * 4^(floor(CR / 5)) * MicroMod (+0=x1.00, +1=x1.30, +2=x1.75, +3=x2.30, +4=x3.00).
-- Economy & Creation: 150 CP Free-Build or optional 80 CP Archetype + 70 CP Customization (LAW-58), 6 Free Background Traits (LAW-04), Award Points (AP) = 1 CP, 4k HI-FI CHROMA visual pipeline with lowercase void black.`
+- Economy & Creation: 150 CP Free-Build or optional 80 CP Archetype + 70 CP Customization (LAW-58), 6 Free Background Traits (LAW-04), Award Points (AP) = 1 CP, HI-FI INK visual pipeline with lowercase void black.`
   }
 ];
 

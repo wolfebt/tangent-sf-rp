@@ -167,6 +167,7 @@ export function buildCrossLinkIndex(manifestDocs = [], planeBDatasets = {}) {
     ['1.04.KitinCollective', '1.04.KitinCollective'],
     ['1.04.AuluranClans', '1.04.AuluranClans'],
     ['00.03', '00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE'],
+    ['00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE', '00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE'],
   ];
 
   for (const [alias, canonicalDocName] of shorthandAliases) {
@@ -203,29 +204,39 @@ export function sanitizeStagedProse(text = '') {
     }
   }
 
-  // 2. Replace legacy visual style tokens (CRISP -> HI-FI CHROMA)
+  // 2. Replace legacy visual style tokens (CRISP / HI-FI CHROMA / HI-FI SKETCH -> HI-FI INK)
   const crispPhraseRe = /\b(?:Three-Mode\s+)?CRISP\s+(Matrix|visuals?|skins?|aesthetics?|prompts?|Semiotics|Token\s+Matrix|rendering|Visual\s+Synthesis)\b/gi;
   if (crispPhraseRe.test(out)) {
     out = out.replace(crispPhraseRe, (_, tail) => {
       normalizations++;
-      return `HI-FI CHROMA ${tail}`;
+      return `HI-FI INK ${tail}`;
     });
   }
   const crispStandaloneRe = /\bCRISP\b/g;
   if (crispStandaloneRe.test(out)) {
     out = out.replace(crispStandaloneRe, () => {
       normalizations++;
-      return 'HI-FI CHROMA';
+      return 'HI-FI INK';
+    });
+  }
+  const legacyChromaSketchRe = /\b(?:HI-?FI\s+CHROMA|HI-?FI\s+SKETCH)\b/gi;
+  if (legacyChromaSketchRe.test(out)) {
+    out = out.replace(legacyChromaSketchRe, () => {
+      normalizations++;
+      return 'HI-FI INK';
     });
   }
 
-  // 3. Upgrade positive `8k` / `16k` image resolution references to `4k` outside negative-prompt / zero-8k clauses
+  // 3. Upgrade positive `8k` / `16k` and Photorealistic Cinematic Art tokens outside negative-prompt / zero-8k clauses
   const lines = out.split('\n');
   let modifiedLine = false;
   const replacePositive8k = (segment) =>
     segment
-      .replace(/\b16k\b/gi, '4k')
-      .replace(/\b8k\b/gi, '4k');
+      .replace(/\bPhotorealistic\s+Cinematic\s+Art\b/gi, 'High-definition digital ink, lineless graphic novel aesthetic')
+      .replace(/\b(?:4k|8k|16k)\s+raw\s+imagery\b/gi, 'HI-FI INK graphic novel art')
+      .replace(/\b(?:8k|16k)\s+resolution\b/gi, 'high-definition digital ink')
+      .replace(/\b16k\b/gi, 'HI-FI INK')
+      .replace(/\b8k\b/gi, 'HI-FI INK');
 
   const cleanedLines = lines.map((line) => {
     const lower = line.toLowerCase();

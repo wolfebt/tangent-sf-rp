@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Stone Grey, Spire Silver, Lantern Orange.
 - **Tokens**: Walls, spires, narrow streets, layers, history.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Walled city with concentric rings. Stone lower levels, high-tech spires on top. Narrow, winding streets. + Style: Citadel City, Minas Tirith Sci-Fi. + Palette: Stone Grey, Spire Silver, Lantern Orange. + Tokens: Walls, spires, narrow streets, layers, history.
 ```

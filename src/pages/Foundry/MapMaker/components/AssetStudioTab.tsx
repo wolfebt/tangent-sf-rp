@@ -444,7 +444,7 @@ export const AssetStudioTab: React.FC<AssetStudioTabProps> = ({
             type="button"
             onClick={() => setIsTileSynthModalOpen(true)}
             className="flex items-center space-x-1.5 px-3 py-1.5 rounded bg-purple-700 hover:bg-purple-600 text-white font-mono text-xs font-semibold transition-all shadow-md shadow-purple-950/60"
-            title="HIFI CHROMA Micro-Tile Synthesizer — Generate Seamless Tiles, 4-Bit Auto-Tiles & VTT Hazards"
+            title="HI-FI INK Micro-Tile Synthesizer — Generate Seamless Tiles, 4-Bit Auto-Tiles & VTT Hazards"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Synthesize Tile Unit</span>
@@ -936,7 +936,7 @@ export const AssetStudioTab: React.FC<AssetStudioTabProps> = ({
         </div>
       )}
 
-      {/* MODAL 1B: Shared HIFI CHROMA Tile Unit Synthesizer Modal */}
+      {/* MODAL 1B: Shared HI-FI INK Tile Unit Synthesizer Modal */}
       <TileSynthesizerModal
         isOpen={isTileSynthModalOpen}
         onClose={() => setIsTileSynthModalOpen(false)}

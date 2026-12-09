@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Solar White, Orange (Martian soil), Sky Blue.
 - **Tokens**: Domes, solar panels, rovers, 3D printers, clean.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: High-tech, deployable yurts with solar skins. Community centers, open spaces, advanced 3D printers building homes. + Style: Mod-Hab Village, Mars Base. + Palette: Solar White, Orange (Martian soil), Sky Blue. + Tokens: Domes, solar panels, rovers, 3D printers, clean.
 ```

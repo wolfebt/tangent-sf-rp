@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Stone Grey, Iron, Shield Heraldry Colors, Sky.
 - **Tokens**: Towers, cannons, knights, shields, sparring.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: A castle designed for aerial defense. Anti-air flak cannons on medieval towers. Knights sparring with energy lances. + Style: Dragon's Keep, Sci-Fi Castle. + Palette: Stone Grey, Iron, Shield Heraldry Colors, Sky. + Tokens: Towers, cannons, knights, shields, sparring.
 ```

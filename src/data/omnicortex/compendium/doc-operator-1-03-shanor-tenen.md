@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.shanor.tenen","mechanics"]
-updatedAt: "2026-12-01T21:51:54.108Z"
+updatedAt: "2026-12-09T06:47:28.940Z"
 costs:
   bp: 0
   credits: 0
@@ -141,7 +141,7 @@ Tenen Operators receive the **\-1 CP Species Recommended Feature discount** (2 C
   * **Recommended Species & General Features (9 CP):** *Telekinesis (TK)* (2 CP Rec — completes solo Spiritual Cosmic Magi-Tech link alongside innate *Telepathic*), *Special Ability: Teleportal* (2 CP Rec), *Special Ability: Homing* (2 CP Rec), and *Gearhead* (3 CP in [1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit) — negates conventional shipboard/galactic tech unfamiliarity on chosen standard equipment). **Final Permanent Attributes:** STR \+0, AGI \+0, STA \+2, INT \+1, WIS \+4, CHA \+0.  
 * **Deterministic Resolution, Mitigation & EUFT Wealth Proof:** Perception Base (**LAW-17**): INT (+1) \+ WIS (+4) \= \+5 (*Alertness* 2d10 \+ 16 / Passive 26; *Insight* 2d10 \+ 15 / Passive 25; *Attune* 2d10 \+ 16 / Passive 26). Saving Throws: Might 2d10 \+ 2 (CR 12), Reflex 2d10 \+ 2 (CR 12), Fortitude 2d10 \+ 6 (CR 16), Reason 2d10 \+ 4 (CR 14), Willpower 2d10 \+ 10 at Advantage via *Indomitable Will* (CR 20), Etiquette 2d10 \+ 2 (CR 12). **Dual-State Mortality Stability (LAW-09):** **9 Stability** (WIS \+4 \+ 5\) while Semi-Corporeal; **7 Stability** (STA \+2 \+ 5, Base Toughness \+2) while condensed Corporeal. Starting Wealth Score (**LAW-08** & **LAW-15**): Base WS 1 \+ 2 (*Vocation: Archivist* Rank 6\) \+ 1 (*Cloister Endowment*) \= **WS 4** (30 Credits general auto-buy).
 
-# **VII. Aesthetic Profile Unit (APU), Preserved Codex CRISP Suite & 5-Panel Turnaround Prompt**
+# **VII. Aesthetic Profile Unit (APU), Preserved Codex HI-FI INK Suite & 5-Panel Turnaround Prompt**
 
 ## **1\. Tenen Aesthetic Profile Unit (APU)**
 
@@ -154,20 +154,20 @@ Tenen Operators receive the **\-1 CP Species Recommended Feature discount** (2 C
 * **Core Design Philosophy:**  
   * **The Structure:** Humanoid specter of solid black smoke, medium size, composed of shifting organic material and dark matter simultaneously, possessing flight.  
   * **The Motif:** Demi-Dimensional Order Ascendant, Constructive Cosmic Equilibrium, Spectral Aberration, Other-Dimensional Ancient Offshoot.  
-* **SETTING STYLE DESCRIPTION (CRISP):**  
+* **SETTING STYLE DESCRIPTION (HI-FI INK):**  
   * **CONTEXT:** Other-Dimensional Ancient Offshoot, Advanced Spiritual based Magi-Tech utilizing Cosmic Order Magic, Semi-Corporeal "humanoid specter of solid black smoke" form, in a serene demi-dimensional sanctuary voidscape.  
-  * **RESOLUTION:** 8k, High Fidelity, Raw Photography.  
+  * **RESOLUTION:** High-definition digital ink, lineless graphic novel aesthetic (HI-FI INK — 00.03 SSOT)
   * **INTENT:** Cinematic Character Portrait, Realistic World-Building Visualization.  
-  * **STYLE:** Spectral Futurism, Fluid Geometry, Dark Ethereal, Photorealistic Cinematic Art, painterly realism, lifelike imagery, shifting organic texture, dark matter texture, smoke/spectral texture, ordered sacred-geometric starlight harmonics.  
+  * **STYLE:** Spectral Futurism, Fluid Geometry, Dark Ethereal, High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, deep color blocking, stark chiaroscuro, shifting organic texture, dark matter texture, smoke/spectral texture, ordered sacred-geometric starlight harmonics.  
   * **PALETTE:** Monochrome dominance (Deep Blacks, Charcoal, Smoke-Greys), accented by serene emissive Cosmic energy (Pale Violet, Void Blue, Deep Indigo, Silver-Violet), deep color blocking, rich blacks, deep indigo shadows.  
 * **GUIDANCE & ATMOSPHERE TOKENS:** Ancient, Serene, Other-Dimensional, Ethereal, High-Contrast, Constructive Equilibrium, Pseudo-Solid Haze, volumetric fog, visible light beams, subsurface scattering (on dark matter/smoke), Advanced Spiritual based Magi-Tech, Cosmic Order Sigils, Extremely Alien Geometry, Pseudo-Solid Structures, Shifting Surfaces, Fluid Geometry, Non-Euclidean forms, Dark Matter Flow, Anti-gravity suspension, Chiaroscuro, Cold Rim-Lighting (Pale Violet/Void Blue), Faint Internal Harmonic Glow, Rule of Thirds.  
-* **NEGATIVE PROMPT TOKENS:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, predatory blood-gore, jagged chaotic spikes.
+* **NEGATIVE PROMPT TOKENS:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
-## **3\. Production 5-Panel Turnaround Prompt (HI-FI CHROMA)**
+## **3\. Production 5-Panel Turnaround Prompt (HI-FI INK)**
 
 * **CONTENT PROMPT:** Character concept turnaround sheet of a Tenen Demi-Dimensional Order-Attuned Spectral Mystic in native Semi-Corporeal state (Medium 6 ft 0 in / 1.83 m humanoid specter of solid charcoal-black smoke and shifting organic dark matter, subtle poised spectral musculature, serene obsidian visage illuminated from within by ordered Pale Violet, Void Blue, and Silver-Indigo geometric starlight harmonics, hovering six inches above the floor in calm anti-gravity suspension). Clad in tailored pseudo-solid smoke-grey and deep-indigo Cosmic-silk vestments with heavy fabric physics and floating non-Euclidean Spiritual Cosmic Magi-Tech astrolabe rings orbiting the wrists. Five-panel orthographic character turnaround layout on a clean deep slate-indigo studio backdrop: (full body front view:1.5), (full body front three-quarter view:1.4), (full body right side profile view:1.5), (full body back view:1.5), and (full body left side profile view:1.5), consistent proportions, smoke-density, and Cosmic-Order vestments across all five panels.  
 * **GUIDANCE PROMPT:** SETTING STYLE: Spectral Futurism, Fluid Geometry, Dark Ethereal, Demi-Dimensional Equilibrium. CONTEXT: Tenen Order-Attuned Sha'Nor Offshoot, Constructive Cosmic Mystic, Tangent SF RP Volume I Species Turnaround. ARCHITECTURE/GEAR: Pseudo-solid Cosmic-silk vestments, floating non-Euclidean astrolabe sigils, anti-gravity hover suspension, zero exposed cables, zero capes or banners. ATMOSPHERE: High-contrast chiaroscuro, serene silver-violet and void-blue rim lighting, subsurface scattering through composed dark-matter smoke. PALETTE: Monochrome Deep Blacks, Charcoal, and Smoke-Greys accented by Pale Violet, Void Blue, Deep Indigo, and Silver-Violet harmonic luminescence.  
-* **RENDERING PROMPT:** RENDERING (HI-FI CHROMA): Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. NEGATIVE PROMPT: outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.
+* **RENDERING PROMPT:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
 
 # **VIII. BASTION Socratic Co-Design Prompts (1.03.ShaNor.Tenen)**
 

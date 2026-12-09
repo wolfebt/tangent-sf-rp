@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Blood Red, Biological Pink, Iron Black, Formaldehyde.
 - **Tokens**: Cages, monsters, charts, chains, organs.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Studying monsters and dragons. Cages, dissection tables, heavy chains. Biological research for war. + Style: Royal Bestiary, Frankenstein's Lab. + Palette: Blood Red, Biological Pink, Iron Black, Formaldehyde. + Tokens: Cages, monsters, charts, chains, organs.
 ```

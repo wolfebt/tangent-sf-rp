@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.asi.sigal","mechanics"]
-updatedAt: "2026-12-01T21:51:53.981Z"
+updatedAt: "2026-12-09T06:48:15.129Z"
 costs:
   bp: 0
   credits: 0
@@ -110,7 +110,7 @@ By their very nature, Sigals make great docents. They are often sought after to 
 * **Recommended Features (-1 CP Species Discount \-\> 2 CP instead of 3 CP, stacking with Faction, Origin, and Occupation discounts down to a 1 CP minimum floor;** [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)**):**  
   * Educated ([1.08.SkillFeatures](https://docs.google.com/document/d/10z8d-5oDhSyhKaf8zKKaCTtbjuVczBt9ibAGr0u-FdM/edit)), Scholar ([1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit)), Researcher ([1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit)), Awakened (Any Additional Discipline) ([1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)), Magical Aptitude ([1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)), Ethersight ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Perceptive ([1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit)), Advanced Sense ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Soar ([1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit)), Immortal ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)).
 
-# **V. Aesthetic Profile: Crystalline Geometry & Inorganic Surrealism (CRISP & HI-FI CHROMA)**
+# **V. Aesthetic Profile: Crystalline Geometry & Inorganic Surrealism (HI-FI INK & HI-FI INK)**
 
 ## **1\. Morphological & Materiality Breakdown**
 
@@ -131,13 +131,13 @@ By their very nature, Sigals make great docents. They are often sought after to 
 * **ARCHITECTURE/GEAR:** Vast, sacred historical sites, pristine geometric stone arches, complex crystal-cut columns, ancient library archives, and invisible kinetic force barriers, completely free of metallic industrial components.  
 * **ATMOSPHERE:** Hushed, scholarly, and profoundly ancient; a silent arcane academy vault where sharp shafts of volumetric light cut through the darkness to illuminate suspended dust motes, casting complex shadow refractions through the gemstone facets into deep indigo shadows.
 
-## **4\. Rendering & Visual Direction (\[RENDERING PROMPT\] — HI-FI CHROMA Protocol)**
+## **4\. Rendering & Visual Direction (\[RENDERING PROMPT\] — HI-FI INK Protocol)**
 
-*(This block governs the photorealistic HI-FI CHROMA visual style for Sigal Asi concepts; for companion HIFI INK and HIFI SKETCH turnaround suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section IV. Do not add conflicting rendering tokens in sub-prompts.)*
+*(This block governs the photorealistic HI-FI INK visual style for Sigal Asi concepts; for companion HI-FI INK and HI-FI INK turnaround suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section IV. Do not add conflicting rendering tokens in sub-prompts.)*
 
-* **RENDERING:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, internal crystal refraction, diamond-cut facet geometry, refractive mineral physics, flawless lithic surfaces, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.  
-* **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (primary facet close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles.  
-* **NEGATIVE PROMPT:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, human face, biological skin, flesh, arms, legs, hands, feet, wings, eyes, mouth, clothes, cloth textiles, mechanical gears, blocky concrete architecture, industrial smoke, steam, wires.
+* **RENDERING:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
+* **FORM:** Graphic novel character turnaround sheet showing five distinct views: (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8). The five images should be presented as a clean, highly detailed array on a single sheet, with a minimal flat or graphic gradient background for clarity.
+* **NEGATIVE PROMPT:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 # **VI. Common Personas**
 

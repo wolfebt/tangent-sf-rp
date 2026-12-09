@@ -15,7 +15,7 @@ modifiers: []
 - **Faction**: Dracon Dynasty
 - **Attire Aesthetics**: Signature uniforms, formal livery, and ceremonial robes for Dracon Dynasty.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE C: CHARACTER CONCEPT SHEET] + Faction: Dracon Dynasty Uniforms + Style: Feudal Technocracy / Space Monarchy
 ```

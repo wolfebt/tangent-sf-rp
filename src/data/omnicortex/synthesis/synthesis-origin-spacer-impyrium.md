@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Stone Grey, Stained Glass Colors, Candlelight, Void Black.
 - **Tokens**: Arches, stone, stained glass, vastness, incense.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: A starship interior that looks like a gothic cathedral. Stained glass force-fields. Stone floors in space. Vaulted ceilings. + Style: Cathedral Ship, Warhammer 40k Navy. + Palette: Stone Grey, Stained Glass Colors, Candlelight, Void Black. + Tokens: Arches, stone, stained glass, vastness, incense.
 ```

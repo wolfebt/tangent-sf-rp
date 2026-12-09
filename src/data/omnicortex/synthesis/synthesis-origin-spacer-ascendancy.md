@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Sky Blue (Artificial), Grass Green, Cloud White.
 - **Tokens**: Curve, parks, clouds inside, artificial sun.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Massive, rotating habitat drum. Parklands curving up the walls. A self-contained world traveling through the void. + Style: Generation Ship, O'Neill Cylinder. + Palette: Sky Blue (Artificial), Grass Green, Cloud White. + Tokens: Curve, parks, clouds inside, artificial sun.
 ```

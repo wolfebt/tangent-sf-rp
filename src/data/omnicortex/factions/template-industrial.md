@@ -94,7 +94,7 @@ recommended_feature_discount_cp: 1
 * **EUFT Starting Wealth Score Modifier:** **+1 WS**
 * **Canonical 20-Point Faction Skill Package (0 CP):** Mechanics (+5), Technology (+4), Athletics (+4), Vocation: Manufacturing (+4), Finance (+3)
 * **Canonical Recommended Features (-1 CP Discount):** Master Craftsman, Tech Interface, Gearhead, Strong Back, Endurance, Benefit (Equipment), Tough, Quick
-* **CRISP Visual Semiotics Key:** Arc-welding gantries, reinforced exo-frames, alloy ingots, hazard-striped bulkheads, heavy cargo haulers.
+* **HI-FI INK Visual Semiotics Key:** Arc-welding gantries, reinforced exo-frames, alloy ingots, hazard-striped bulkheads, heavy cargo haulers.
 
 ## Overview
 Industrial factions encompass orbital shipyards, planetary strip-mining conglomerates, labor syndicates, and heavy-fabrication guilds. Whether organized as worker cooperatives or ruthless foundry baronies, their leverage lies in controlling raw materials, refined metals, and industrial manufacturing capacity.

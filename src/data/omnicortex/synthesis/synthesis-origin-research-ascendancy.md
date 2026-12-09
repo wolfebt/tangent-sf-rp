@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Whiteboard White, Marker Colors, Coffee Brown, Glass.
 - **Tokens**: Computers, collaboration, coffee, light, ideas.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Open-plan offices, glass walls, collaborative spaces. Robots and humans working together. Coffee shops and whiteboards. + Style: Innovation Hub, Silicon Valley. + Palette: Whiteboard White, Marker Colors, Coffee Brown, Glass. + Tokens: Computers, collaboration, coffee, light, ideas.
 ```

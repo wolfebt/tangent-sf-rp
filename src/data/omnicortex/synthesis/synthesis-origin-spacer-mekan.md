@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Solar Panel Black/Blue, Sun White, Metal.
 - **Tokens**: Solar panels, infinite horizon, sun, grid.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Living on the surface of a Dyson sphere. Infinite horizon of solar panels. No up or down, just the grid. + Style: Dyson Node, Solar Grid. + Palette: Solar Panel Black/Blue, Sun White, Metal. + Tokens: Solar panels, infinite horizon, sun, grid.
 ```

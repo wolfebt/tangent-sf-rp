@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Crystal White, sky Blue, Silver, Soft Light.
 - **Tokens**: Crystals, meditation, floating pads, clean geometry.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Crystalline skyscrapers that resonate with mental energy. Meditation gardens, levitation pads, clean lines, focus on mental clarity. + Style: Psionic Spire, Jedi Temple. + Palette: Crystal White, sky Blue, Silver, Soft Light. + Tokens: Crystals, meditation, floating pads, clean geometry.
 ```

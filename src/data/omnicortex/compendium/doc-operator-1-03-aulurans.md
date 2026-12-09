@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.aulurans (auluran base heritage)","mechanics"]
-updatedAt: "2026-12-01T21:51:53.989Z"
+updatedAt: "2026-12-09T06:48:15.136Z"
 costs:
   bp: 0
   credits: 0
@@ -231,7 +231,7 @@ The Aulurans are a "high-concept" faction that subverts the "primitive cat-perso
 
 #### **IV. AI Prompt Framework**
 
-*Use this structure to generate assets. Combine a \[CONTENT\] block with the \[GUIDANCE\] and \[HI-FI CHROMA\] blocks.*
+*Use this structure to generate assets. Combine a \[CONTENT\] block with the \[GUIDANCE\] and \[HI-FI INK\] blocks.*
 
 ##### **`[CONTENT PROMPT]`**
 
@@ -252,12 +252,12 @@ The Aulurans are a "high-concept" faction that subverts the "primitive cat-perso
 * **ATMOSPHERE:** Humid, Vibrant, Kinetic, Alert, predatory tension, dappled sunlight through high-tech canopies, pheromone haze (visualized as faint colored mist). "Hunter's Moon" lighting (silvers and blues), sudden flares of weapon discharge, soft ambient glow from bio-tech.  
 * **PALETTE:** Natural Camouflage (Dark Greens, Browns, Ochers) accented with Warning Colors (Electric Blue, Toxic Green).
 
-##### **`[HI-FI CHROMA — Global Photorealistic Rendering Style (Codex Header: [HI FI INK])]`**
+##### **`[HI-FI INK — Global Photorealistic Rendering Style (Codex Header: [HI FI INK])]`**
 
-*Copy/Paste this block for the Global Photorealistic Rendering Style (for companion inked HIFI INK and HIFI SKETCH suites, see [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) Section IV).*
+*Copy/Paste this block for the Global Photorealistic Rendering Style (for companion inked HI-FI INK and HI-FI INK suites, see [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) Section IV).*
 
-* **RENDERING:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition. chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh.  
-* **NEGATIVE PROMPT:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, Human face, flat face, round ears, clumsy, slow, robotic stiffness, steam, gears, riveted metal, blocky architecture, concrete, primitive loincloths (unless specifically requested), primitive stone weapons.
+* **RENDERING:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
+* **NEGATIVE PROMPT:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 #### **V. Example Prompt Application (Koda Scout)**
 

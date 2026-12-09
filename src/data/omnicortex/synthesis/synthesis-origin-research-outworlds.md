@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Tent Orange, Mud Brown, Alien Flora colors.
 - **Tokens**: Tents, laptops, samples, mud, boots.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: A tent on an alien world. Muddy boots, sample cases, rugged laptops. Studying the unknown with duct-taped gear. + Style: Field Outpost, Xeno-Survey. + Palette: Tent Orange, Mud Brown, Alien Flora colors. + Tokens: Tents, laptops, samples, mud, boots.
 ```

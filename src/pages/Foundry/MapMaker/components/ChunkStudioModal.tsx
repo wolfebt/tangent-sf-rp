@@ -1282,7 +1282,7 @@ export const ChunkStudioModal: React.FC<ChunkStudioModalProps> = ({
                     type="button"
                     onClick={() => setIsChunkTileSynthOpen((v) => !v)}
                     className="flex items-center space-x-1 px-2 py-1 rounded bg-purple-900/80 hover:bg-purple-800 border border-purple-600 text-[11px] text-purple-200 font-semibold cursor-pointer"
-                    title="Synthesize a custom HIFI CHROMA seamless tile brush for this chunk"
+                    title="Synthesize a custom HI-FI INK seamless tile brush for this chunk"
                   >
                     <Sparkles className="w-3 h-3 text-purple-300" />
                     <span>+ Synth Tile</span>
@@ -1391,7 +1391,7 @@ export const ChunkStudioModal: React.FC<ChunkStudioModalProps> = ({
             </div>
           </div>
 
-          {/* Inline HIFI CHROMA Chunk Tile Synthesizer Bar */}
+          {/* Inline HI-FI INK Chunk Tile Synthesizer Bar */}
           {isChunkTileSynthOpen && (
             <div className="px-3 py-2.5 bg-slate-950 border-b border-purple-800/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
               <div className="flex items-center gap-2 flex-1 min-w-[260px]">
@@ -1439,7 +1439,7 @@ export const ChunkStudioModal: React.FC<ChunkStudioModalProps> = ({
                   className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[11px] text-cyan-300"
                 >
                   <option value="" disabled>
-                    Or Pick HIFI CHROMA Preset...
+                    Or Pick HI-FI INK Preset...
                   </option>
                   {HIFI_CHROMA_TILE_PRESETS.map((preset) => (
                     <option key={preset.id} value={preset.id}>

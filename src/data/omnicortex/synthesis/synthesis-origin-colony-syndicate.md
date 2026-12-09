@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Plastic White, Brand Colors (Cyan/Magenta), Asphalt Grey.
 - **Tokens**: Logos, clean streets, identical houses, surveillance cameras.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Identical, white-plastic modular pods stamped with QR codes. Branding everywhere. Clean, but sterile and soulless. Vending machines on every corner. + Style: Corporate Company Town, Prefab Suburbia. + Palette: Plastic White, Brand Colors (Cyan/Magenta), Asphalt Grey. + Tokens: Logos, clean streets, identical houses, surveillance cameras.
 ```

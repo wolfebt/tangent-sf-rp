@@ -16,7 +16,7 @@ modifiers: []
 - **Architectural Motifs**: Mathematical Hive / Sentient Automata
 - **Key Environments**: Capital World (The Prime Node) and sovereign sector infrastructure.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Faction: The Mekan Collective + Archetype: Mathematical Hive / Sentient Automata + Sigil: The Binary Fractal
 ```

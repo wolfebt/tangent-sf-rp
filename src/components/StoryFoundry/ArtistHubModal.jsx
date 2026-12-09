@@ -65,7 +65,7 @@ export const ArtistHubModal = ({
   onClose,
   onApplyAsset,
   initialPrompt = '',
-  initialStyle = 'hifi_chroma',
+  initialStyle = 'hifi_ink',
   initialTemplate = '',
   elementContext = null
 }) => {
@@ -305,8 +305,7 @@ export const ArtistHubModal = ({
                 Artist Hub — Modular Prompt Studio
               </h2>
               <p className="text-[11px] text-slate-400">
-                Canonical <span className="text-purple-300 font-semibold">HIFI CHROMA</span> &amp;{' '}
-                <span className="text-cyan-300 font-semibold">HI-FI SKETCH</span> Image Prompt Framework
+                Canonical <span className="text-purple-300 font-semibold">HI-FI INK</span> Image Prompt Framework
               </p>
             </div>
           </div>

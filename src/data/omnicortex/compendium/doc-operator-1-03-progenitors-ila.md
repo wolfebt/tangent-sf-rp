@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.progenitors.ila","mechanics"]
-updatedAt: "2026-12-01T21:51:54.099Z"
+updatedAt: "2026-12-09T06:48:15.207Z"
 costs:
   bp: 0
   credits: 0
@@ -164,7 +164,7 @@ Because the `112 CP` Ila package exceeds the `70 CP` customization remainder of 
 * `3.` **The Shar'Knor Anomaly Seeker:** Drawn out of millennia-long stasis by escalating [Sha'Nor](https://docs.google.com/document/d/1SenPogxSnJXJurBuZsi1k3tM40xVNDFCxotTgbMdZkc/edit) void-incursions and [Tenen](https://docs.google.com/document/d/1cmeI7ACbLnog00ilc6HV7WtraIPFb7PCsXmAIy5NemQ/edit) sightings, piecing together sealed sanctuary records that explain why the Harbingers of Entropy share an ancient resonance with the Ila.  
 * `4.` **The Anti-Automata Sanctuary Arbiter:** Dispatched after [Mekan](https://docs.google.com/document/d/1hzglf011Ae2mHxUPKQjCOBBSac5V1Vy5H3CSzEZmfBU/edit) (`Q-093`) probes or corporate rogue AIs encroached upon an ancient precursor sector, enforcing the Ila prohibition against unguided synthetic replication while testing whether awakened [Aetherion](https://docs.google.com/document/d/11rMpJkK3xgsKL5o-zkiVAOrcu8EW9xHdDzos7QGeQJs/edit) (`Q-087`) possess accountable souls.
 
-# **Section IX — CRISP Visual Synthesis Framework (Imperial Psionic-Theurgy), Leaf APU & 5-Panel Turnaround**
+# **Section IX — HI-FI INK Visual Synthesis Framework (Imperial Psionic-Theurgy), Leaf APU & 5-Panel Turnaround**
 
 ## **1\. Canonical Imperial Psionic-Theurgy Guidance Framework (05.02.Progenitor.Ila)**
 
@@ -178,7 +178,7 @@ Because the `112 CP` Ila package exceeds the `70 CP` customization remainder of 
 | Category | Canonical Guidance & Negative Prompt Tokens (`05.02.Progenitor.Ila`) |
 | :---- | :---- |
 | **Atmosphere** | Celestial, Divine, Awe-inspiring, Sacred, Silent, Psionic Haze, Timeless, Veiled Power, Arcane Majesty, Cosmic Scale, Alabaster Glow, Lapis Hues. |
-| **Rendering** | 8k, Hyper-detailed, Ray Tracing, Sub-surface scattering (on stone and crystal), Photorealistic, Chiaroscuro, Volumetric Fog, Cinematic Composition, Ultra Fine Resolution, Divine Light. |
+| **Rendering** | High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms. |
 | **Architecture/Tech** | Levitation, Ziggurat Architecture, Flying Temple, Monumental, Engraved Runes, Sacred Geometry, Polymatter Surfaces, Gold Filigree, Levitation Platforms, High Altar, Star-Gate. |
 | **Subject Visuals** | Floating, Winged Form (Energy/Hardlight), Featureless Mask/Helm, Gilded Armor, Ancient Robes (with technology woven in), Inscrutable, Inhuman Proportion, Radiant Aura. |
 | **Negative Prompt Tokens** | Rust, dirt, grime, exposed wires, crude, industrial smoke, wires, gears, cyberpunk neon, steam, messy, organic decay, flimsy structure, wood, brick, modern typography, human-scale, primitive. |
@@ -190,11 +190,11 @@ Because the `112 CP` Ila package exceeds the `70 CP` customization remainder of 
 * **Visage & Wing Array:** Inscrutable, featureless oval helm-mask of smooth alabaster ceramic and burnished aurum gold inlaid with a six-pointed sacred-geometry hexagram crest; flanked by six detached, levitating hardlight wing-vanes of glowing psionic violet and cerulean cyan energy.  
 * **Material & Lighting Signature:** Subsurface-scattered white ceramic, polished lapis lazuli, burnished gold filigree, and zero-seam thought-reactive Polymatter under dramatic sanctuary chiaroscuro.
 
-## **3\. Five-Panel HI-FI CHROMA Character Turnaround Prompt (1.03.Progenitors.Ila)**
+## **3\. Five-Panel HI-FI INK Character Turnaround Prompt (1.03.Progenitors.Ila)**
 
 * **\[CONTENT PROMPT\]:** Character turnaround sheet of a single awakened **Ila Progenitor** standing/hovering at **10 ft 0 in (3.05 m)** Large scale, shown across **five consistent full-body orthographic panels** on a dark sanctuary slate backdrop: **(1) full body front view**, **(2) full body three-quarter right view**, **(3) full body right side profile view**, **(4) full body back view**, and **(5) full body left side view**. Tall, inhumanly graceful semi-corporeal celestial architect hovering slightly off the ground, wearing a featureless smooth alabaster-white ceramic and burnished-gold oval helm-mask with subtle sacred-geometry hexagram inlay, tailored layered vestments of deep Lapis Lazuli Blue woven with fine golden psionic circuitry, sculpted zero-seam alabaster Polymatter pauldrons and bracers, luminous cerulean-white semi-corporeal hands, and six symmetrical levitating hardlight energy wing-blades glowing in Psionic Violet and Cerulean Cyan. Beside the front view hovers a compact, morphic white-and-gold Polymatter **Ila Probe** messenger sphere-and-wing construct for scale.  
 * **\[GUIDANCE PROMPT\]:** Imperial Psionic-Theurgy, Canaanite-inspired celestial cosmic precursor majesty, sacred geometry (hexagons, spirals, stars) fused with smooth impossible sci-fi Polymatter curves, worshipful silent sanctuary atmosphere, Alabaster White, Lapis Lazuli Blue, Burnished Gold, Psionic Violet and Cerulean Cyan accents.  
-* **\[RENDERING PROMPT — HI-FI CHROMA\]:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, subsurface scattering on alabaster stone and crystal, heavy fabric physics on lapis vestments, chiaroscuro, low key lighting, volumetric fog, deep color blocking, rich blacks, deep indigo shadows, colored rim lighting, consistent proportions across all five turnaround panels.  
+* **\[RENDERING PROMPT — HI-FI INK\]:** High-definition digital ink, lineless graphic novel aesthetic, HI-FI INK graphic novel art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, on alabaster stone and crystal, heavy fabric physics on lapis vestments, chiaroscuro, low key lighting, volumetric fog, deep color blocking, rich blacks, deep indigo shadows, colored rim lighting, consistent proportions across all five turnaround panels. 
 * **\[NEGATIVE PROMPT\]:** Rust, dirt, grime, exposed wires, gears, cyberpunk neon, steam, organic decay, wood, brick, modern typography, human-scale clutter, outlines, black lines, ink strokes, cartoon, sketch, anime, cel shaded, watermark, text, capes, banners, distorted hands, plastic texture.
 
 # **BASTION Socratic Co-Design Prompts (1.03.Progenitors.Ila)**

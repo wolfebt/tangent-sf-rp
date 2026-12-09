@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: White, Gold, Silk colors, Forcefield Blue.
 - **Tokens**: Spires, magic fields, elegance, nature preservation.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: A single, beautiful white tower placed in the wilderness, with energy fields expanding outward to tame the land. Elegant tents of silk and force-fields. + Style: Expeditionary Spire, Elven Camp. + Palette: White, Gold, Silk colors, Forcefield Blue. + Tokens: Spires, magic fields, elegance, nature preservation.
 ```

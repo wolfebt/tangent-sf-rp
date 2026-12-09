@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Mismatched Paint, Cable Black, Rust, Laundry colors.
 - **Tokens**: Wires, stacking, density, chaos, life.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Unplanned urban density. Houses stacked on houses. Cables everywhere. Street markets. Colorful, dangerous, alive. + Style: Favela Sprawl, Kowloon Walled City. + Palette: Mismatched Paint, Cable Black, Rust, Laundry colors. + Tokens: Wires, stacking, density, chaos, life.
 ```

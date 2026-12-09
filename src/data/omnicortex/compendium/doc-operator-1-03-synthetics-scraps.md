@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.synthetics.scraps","mechanics"]
-updatedAt: "2026-12-01T21:51:54.137Z"
+updatedAt: "2026-12-09T06:48:15.237Z"
 costs:
   bp: 0
   credits: 0
@@ -212,26 +212,20 @@ Every Scrap begins life on the **Medium 200-Node (20-Socket) Humanoid Synthetic 
 * **ARCHITECTURE & GEAR TOKENS:** Mismatched cybernetic limbs, bolted ceramite dermal armor plates, exposed titanium hydraulic rams, stripped pastel synthetic skin patches with interrupted cyan filigree traces, wrist-mounted *Quick-Change* bayonet collars, articulated *Tool Hand* micro-drivers, weathered industrial canvas work-harness.  
 * **PALETTE:** Contrasted weathered matte gunmetal, oxidized hazard-amber steel, raw brushed titanium, and surviving patches of scuffed pastel-porcelain synthetic dermis, lit by spliced Electric Cyan, Amber-Orange arc-welder sparks, and cool industrial white rim lights against deep oil-black and indigo shadows.
 
-## **2\. Canonical 5-Panel Character Turnaround Showcase Prompt (HI-FI CHROMA)**
+## **2\. Canonical 5-Panel Character Turnaround Showcase Prompt (HI-FI INK)**
 
 * **\[CONTENT PROMPT\]:**  
   * **SUBJECT:** Orthographic 5-panel character reference sheet of **\&quot;Rivet-Nine (Patchwork Korr)\&quot;**, a Medium (**6 ft 0 in / 1.83 m**, **265 lb / 120 kg**) **1.03.Synthetics.Scraps** Salvaged Android Armorer.  
   * **5-PANEL LAYOUT:** **(1) Full-Body Front View**, **(2) Three-Quarter Left Tactical View**, **(3) Strict Left Profile View**, **(4) Full-Body Rear View**, and **(5) High-Detail Cranial & Torso Callout Inset**.  
   * **VISUALS:** Half of Rivet-Nine\&apos;s face retains scuffed pale-cobalt Vulcan synthetic skin with faint glowing cyan filigree, while the left jaw and cranium reveal riveted dark-titanium skull plating and a multi-spectrum optical sensor lens; an oversized hazard-yellow industrial loader right arm with exposed hydraulic pistons terminates in an articulated *Tool Hand*, balanced against a sleek matte-black salvaged military left arm, bolted *Medium Dermal Armor* chest plates, and a rugged leather-and-kevlar armorer\&apos;s blast apron over mismatched servo-legs.  
   * **BACKGROUND:** Clean dark-slate orthographic studio turnaround grid with subtle industrial measurement ticks, volumetric workshop haze, and crisp directional rim lighting.  
-* **\[GUIDANCE PROMPT\]:** Industrial Salvage Cyberpunk, Patchwork Cyber-Utilitarianism, Tech 4 salvaged synthetic humanoid anatomy, hyper-realistic mixed-material contrast between scuffed pastel synth-dermis, raw weld beads, brushed steel, and glowing cyan/amber diagnostic LEDs, sharp focus, 8k raw material fidelity.
+* **\[GUIDANCE PROMPT\]:** Industrial Salvage Cyberpunk, Patchwork Cyber-Utilitarianism, Tech 4 salvaged synthetic humanoid anatomy, hyper-realistic mixed-material contrast between scuffed pastel synth-dermis, raw weld beads, brushed steel, and glowing cyan/amber diagnostic LEDs, sharp focus, HI-FI INK raw material fidelity.
 
 ## **3\. Standard Compendium Rendering Protocols**
 
-* **HI-FI CHROMA:**  
-  * **RENDERING TOKENS:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.  
-  * **NEGATIVE PROMPT TOKENS (—FORM—):** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.  
-* **HIFI INK:**  
-  * **RENDERING TOKENS:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.  
-  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.  
-* **HIFI SKETCH:**  
-  * **RENDERING TOKENS:** Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, precise contour lines, intricate cross-hatching, stipple shading, dynamic line weight, mostly monochrome, black ink on clean paper, subtle selective color accents, architectural precision, traditional media aesthetic, highly detailed draftsmanship, volumetric cross-hatching, expressive ink strokes, clean negative space, technical illustration qualities, crisp line execution.  
-  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, 3d render, CGI, oil painting, watercolor, lineless, soft shading, airbrushed, blurred, depth of field, out of focus, gradient mesh, flat colors, heavy block shading, smudged, messy lines, scratchy, poorly drawn contours, text, watermark, anime, comic book coloring, cinematic lighting.
+* **HI-FI INK:**  
+  * **RENDERING TOKENS:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
+  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 # **BASTION Socratic Co-Design Prompts (1.03.Synthetics.Scraps)**
 

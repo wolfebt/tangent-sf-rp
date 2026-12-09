@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Traffic Light Red/Green, Ad Neon, Metal, Space Black.
 - **Tokens**: Ships, ads, traffic, docking, busy.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Massive ring-station. Ships queuing to dock. Customs drones. Billboards advertising goods. Busy traffic control. + Style: Trade Gate, Spaceport. + Palette: Traffic Light Red/Green, Ad Neon, Metal, Space Black. + Tokens: Ships, ads, traffic, docking, busy.
 ```

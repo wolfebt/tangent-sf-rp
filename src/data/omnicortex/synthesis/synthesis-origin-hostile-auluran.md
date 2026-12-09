@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Toxic Green, Violet Spores, Rot Brown, Vibrant Flowers.
 - **Tokens**: Giant plants, thorns, spores, ruins, aggressive growth.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Aggressive terraforming plants fighting back against a toxic waste dump. Giant mutated venus flytraps acting as guards. Spores in the air. + Style: Reclamation Zone, Weaponized Nature. + Palette: Toxic Green, Violet Spores, Rot Brown, Vibrant Flowers. + Tokens: Giant plants, thorns, spores, ruins, aggressive growth.
 ```

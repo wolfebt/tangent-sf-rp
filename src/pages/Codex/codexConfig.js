@@ -2071,11 +2071,11 @@ export const CODEX_MATRICES = [
       { name: 'negative_keywords', label: 'Negative Keywords & Railguards', type: 'text', placeholder: 'E.g., pacifist, primitive, psionic-taboo' },
       { name: 'mechanic', label: 'Faction-Specific Rules & Mechanical Perks', type: 'textarea', placeholder: 'Special rule effects, reputation tracks, or faction-specific bonuses...' },
 
-      // 7. Visual Synthesis Protocols (HIFI CHROMA)
-      { name: 'setting_style', label: 'HIFI CHROMA Setting Style (SETTING STYLE)', type: 'text', placeholder: 'E.g., Dieselpunk, Used Future, Frontier Industrialists, Blocky and Functional' },
-      { name: 'context_palette', label: 'HIFI CHROMA Context & Color Palette (CONTEXT)', type: 'textarea', placeholder: 'E.g., Brutalist prefabs, heavy refineries, hazard stripes. Palette: Dust Brown, Faded Denim, Olive Drab' },
-      { name: 'lighting_mood', label: 'HIFI CHROMA Atmosphere & Lighting (ATMOSPHERE)', type: 'textarea', placeholder: 'E.g., Industrial decay, smog-choked, oppressive low-key industrial lighting, sodium vapor' },
-      { name: 'image_prompt', label: 'HIFI CHROMA Modular Image Prompt', type: 'textarea', placeholder: '[CONTENT PROMPT] SUBJECT: ... NARRATIVE: ... [GUIDANCE PROMPT] SETTING STYLE: ... CONTEXT: ... ATMOSPHERE: ... [RENDERING PROMPT] ...' },
+      // 7. Visual Synthesis Protocols (HI-FI INK)
+      { name: 'setting_style', label: 'HI-FI INK Setting Style (SETTING STYLE)', type: 'text', placeholder: 'E.g., Used Future, Frontier Industrialists, Blocky and Functional' },
+      { name: 'context_palette', label: 'HI-FI INK Context & Color Palette (CONTEXT)', type: 'textarea', placeholder: 'E.g., Brutalist prefabs, heavy refineries, hazard stripes. Palette: Dust Brown, Faded Denim, Olive Drab, void black' },
+      { name: 'lighting_mood', label: 'HI-FI INK Atmosphere & Lighting (ATMOSPHERE)', type: 'textarea', placeholder: 'E.g., Industrial decay, smog-choked, oppressive low-key industrial lighting, sodium vapor' },
+      { name: 'image_prompt', label: 'HI-FI INK Modular Image Prompt', type: 'textarea', placeholder: '[CONTENT PROMPT] SUBJECT: ... NARRATIVE: ... [GUIDANCE PROMPT] SETTING STYLE: ... CONTEXT: ... ATMOSPHERE: ... [RENDERING PROMPT] ...' },
 
       // 8. Expansion Modules & Architect Notes
       { name: 'scene_vignettes', label: 'Signature Scene Vignettes', type: 'textarea', placeholder: 'E.g., The Marshal Garrison, The Refinery Floor, The Hab-Block Stacks...' },

@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Dark Grey, Status Light Green/Red, Cable Black.
 - **Tokens**: Pods, cables, silence, darkness, mind-upload.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Rows of pods where minds upload to virtual paradises. The physical room is silent and dark, but the "leisure" is infinite digital data. + Style: Simulation Chamber, The Matrix. + Palette: Dark Grey, Status Light Green/Red, Cable Black. + Tokens: Pods, cables, silence, darkness, mind-upload.
 ```

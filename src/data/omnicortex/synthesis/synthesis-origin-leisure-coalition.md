@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Hot Pink, Electric Blue, Shadow Black, Rain.
 - **Tokens**: Neon, rain, holograms, smoke, nightlife.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Cyberpunk nightclubs, rain-slicked streets reflecting pink neon, hologram dancers, black velvet, smoke. + Style: Vice City, Cyberpunk Club. + Palette: Hot Pink, Electric Blue, Shadow Black, Rain. + Tokens: Neon, rain, holograms, smoke, nightlife.
 ```

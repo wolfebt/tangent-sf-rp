@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Storm Grey, Marble White, Gold, Ocean Blue.
 - **Tokens**: Crashing waves, brutalist pillars, wet stone, chains.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Colossal white stone oil-rig fortresses rising from turbulent waves. Gold statues weathering the salt spray. Submerged dungeons with thick glass viewports. + Style: Marble-at-Sea, Monumental Hydro. + Palette: Storm Grey, Marble White, Gold, Ocean Blue. + Tokens: Crashing waves, brutalist pillars, wet stone, chains.
 ```

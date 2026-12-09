@@ -298,8 +298,8 @@ export const ADENavRail = ({
     {
       id: 'artist_hub',
       label: 'ARTIST HUB',
-      sublabel: 'HIFI Chroma & Sketch',
-      description: 'Modular Image Prompt Studio (HIFI CHROMA & HI-FI SKETCH Frameworks)',
+      sublabel: 'HI-FI INK Studio',
+      description: 'Modular Image Prompt Studio (Canonical HI-FI INK Framework)',
       icon: Palette,
       colorTheme: 'purple',
       onClick: onOpenArtistHub

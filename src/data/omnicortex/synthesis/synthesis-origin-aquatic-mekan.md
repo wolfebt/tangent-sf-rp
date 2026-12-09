@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Electric Blue, Chrome, Coolant Green, Mirror Black.
 - **Tokens**: Server racks, cooling pipes, geometric islands, still water.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: The ocean is used as a heat sink for massive submerged server farms. Hexagonal islands of chrome. The water is perfectly still, possibly artificial coolant fluid. + Style: Liquid Cooling Ocean, Digital Sea. + Palette: Electric Blue, Chrome, Coolant Green, Mirror Black. + Tokens: Server racks, cooling pipes, geometric islands, still water.
 ```

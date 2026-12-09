@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Luxury Gold, Lava Red, Shield Blue, Safety Glass.
 - **Tokens**: Viewing deck, champagne, monsters, shields, safety.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Armored viewing platforms for rich tourists to watch dangerous beasts. Force-fields, luxury interiors overlooking lava flows. + Style: Xeno-Safari, Danger Tourism. + Palette: Luxury Gold, Lava Red, Shield Blue, Safety Glass. + Tokens: Viewing deck, champagne, monsters, shields, safety.
 ```

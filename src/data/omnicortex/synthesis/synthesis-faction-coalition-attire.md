@@ -15,7 +15,7 @@ modifiers: []
 - **Faction**: The Coalition of Independent Worlds
 - **Attire Aesthetics**: Signature uniforms, formal livery, and ceremonial robes for The Coalition of Independent Worlds.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE C: CHARACTER CONCEPT SHEET] + Faction: The Coalition of Independent Worlds Uniforms + Style: Frontier Democracy / Industrial Free-States
 ```

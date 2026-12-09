@@ -1,7 +1,7 @@
 /**
  * @file artistHubFramework.test.mjs
  * @description Unit tests for ADE Artist Hub Modular Image Prompt Framework
- * (HIFI CHROMA & HI-FI SKETCH styles + 6 canonical templates).
+ * (HI-FI INK exclusive style + 6 canonical templates).
  */
 
 import test from 'node:test';
@@ -18,11 +18,11 @@ import {
 } from '../../src/services/artistHubFramework.js';
 import { useADEStore } from '../../src/pages/Foundry/store/adeStore.ts';
 
-test('artistHubFramework: Exposes exclusive 00.03 HI-FI CHROMA style and 6 canonical templates', () => {
+test('artistHubFramework: Exposes exclusive 00.03 HI-FI INK style and 6 canonical templates', () => {
   assert.equal(ARTIST_STYLE_OPTIONS.length, 1);
   assert.deepEqual(
     ARTIST_STYLE_OPTIONS.map((s) => s.id),
-    ['hifi_chroma']
+    ['hifi_ink']
   );
 
   assert.equal(ARTIST_TEMPLATE_OPTIONS.length, 6);
@@ -32,11 +32,12 @@ test('artistHubFramework: Exposes exclusive 00.03 HI-FI CHROMA style and 6 canon
   );
 });
 
-test('artistHubFramework: Resolves style aliases (incl. retired hifi_sketch fallback) and template variants', () => {
-  assert.equal(getArtistStyleById('HIFI CHROMA').id, 'hifi_chroma');
-  assert.equal(getArtistStyleById('HI-FI CHROMA').id, 'hifi_chroma');
-  assert.equal(getArtistStyleById('HI-FI SKETCH').id, 'hifi_chroma');
-  assert.equal(getArtistStyleById('unknown_style').id, 'hifi_chroma');
+test('artistHubFramework: Resolves style aliases (incl. retired hifi_chroma and hifi_sketch fallbacks) and template variants', () => {
+  assert.equal(getArtistStyleById('HIFI INK').id, 'hifi_ink');
+  assert.equal(getArtistStyleById('HI-FI INK').id, 'hifi_ink');
+  assert.equal(getArtistStyleById('HI-FI CHROMA').id, 'hifi_ink');
+  assert.equal(getArtistStyleById('HI-FI SKETCH').id, 'hifi_ink');
+  assert.equal(getArtistStyleById('unknown_style').id, 'hifi_ink');
 
   assert.equal(getArtistTemplateById('archtectural').id, 'architectural');
   assert.equal(getArtistTemplateById('Close-Up').id, 'closeup');
@@ -45,7 +46,7 @@ test('artistHubFramework: Resolves style aliases (incl. retired hifi_sketch fall
   assert.equal(getArtistTemplateById('Interior Space').id, 'interior');
 });
 
-test('artistHubFramework: Master omits empty FORM block, Character Concept includes 00.03 5-view FORM, and 4k cap is enforced', () => {
+test('artistHubFramework: Master omits empty FORM block, Character Concept includes 00.03 5-view FORM, and <4000 char cap is enforced', () => {
   const sections = {
     subject: 'Auluran scout perched on a girder',
     narrative: 'Scanning the lower dockyard for syndicate patrols',
@@ -54,29 +55,31 @@ test('artistHubFramework: Master omits empty FORM block, Character Concept inclu
     atmosphere: 'Low-key sodium and cyan contrast'
   };
 
-  const masterChroma = compileModularArtistPrompt({
-    styleId: 'hifi_chroma',
+  const masterInk = compileModularArtistPrompt({
+    styleId: 'hifi_ink',
     templateId: 'master',
     aspectRatio: 'native',
     sections
   });
 
-  assert.ok(masterChroma.fullPrompt.includes('[CONTENT PROMPT]'));
-  assert.ok(masterChroma.fullPrompt.includes('[GUIDANCE PROMPT]'));
-  assert.ok(masterChroma.fullPrompt.includes('[RENDERING PROMPT]'));
-  assert.ok(masterChroma.fullPrompt.includes('4k raw imagery'));
-  assert.ok(masterChroma.fullPrompt.includes('lineless rendering'));
-  assert.ok(!masterChroma.fullPrompt.includes('FORM:\n'), 'Master native should omit empty FORM block');
-  assert.ok(masterChroma.fullPrompt.length < 4000);
+  assert.ok(masterInk.fullPrompt.includes('[CONTENT PROMPT]'));
+  assert.ok(masterInk.fullPrompt.includes('[GUIDANCE PROMPT]'));
+  assert.ok(masterInk.fullPrompt.includes('[RENDERING PROMPT]'));
+  assert.ok(masterInk.fullPrompt.includes('High-definition digital ink'));
+  assert.ok(masterInk.fullPrompt.includes('lineless graphic novel aesthetic'));
+  assert.ok(!masterInk.fullPrompt.includes('FORM:\n'), 'Master native should omit empty FORM block');
+  assert.ok(masterInk.fullPrompt.length < 4000);
 
-  const conceptChroma = compileModularArtistPrompt({
-    styleId: 'hifi_chroma',
+  const conceptInk = compileModularArtistPrompt({
+    styleId: 'hifi_ink',
     templateId: 'character_concept',
     aspectRatio: 'native',
     sections
   });
-  assert.ok(conceptChroma.fullPrompt.includes('FORM:\nMulti-angle character reference'));
-  assert.ok(conceptChroma.fullPrompt.includes('(face close-up profile:1.8)'));
+  assert.ok(conceptInk.fullPrompt.includes('FORM:\nGraphic novel character turnaround sheet'));
+  assert.ok(conceptInk.fullPrompt.includes('(full body right side view:1.5)'));
+  assert.ok(conceptInk.fullPrompt.includes('(full body left side view:1.5)'));
+  assert.ok(conceptInk.fullPrompt.includes('(face close-up profile:1.8)'));
 
   const legacyAlias = compileModularArtistPrompt({
     styleId: 'hifi_sketch',
@@ -84,9 +87,9 @@ test('artistHubFramework: Master omits empty FORM block, Character Concept inclu
     aspectRatio: 'native',
     sections
   });
-  assert.equal(legacyAlias.style.id, 'hifi_chroma');
-  assert.ok(legacyAlias.fullPrompt.includes('High-end industrial photography'));
-  assert.ok(legacyAlias.fullPrompt.includes('NEGATIVE PROMPT TOKENS:\n'));
+  assert.equal(legacyAlias.style.id, 'hifi_ink');
+  assert.ok(legacyAlias.fullPrompt.includes('Dynamic action panel or static concept angle'));
+  assert.ok(legacyAlias.fullPrompt.includes('NEGATIVE PROMPT TOKENS:\nphotorealism, photography'));
 });
 
 test('artistHubFramework: Infers appropriate default templates from ADE Element context', () => {

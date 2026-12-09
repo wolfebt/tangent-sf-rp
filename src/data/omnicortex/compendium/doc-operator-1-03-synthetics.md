@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.synthetics (synthetic base heritage)","mechanics"]
-updatedAt: "2026-12-01T21:51:54.114Z"
+updatedAt: "2026-12-09T06:47:28.944Z"
 costs:
   bp: 0
   credits: 0
@@ -204,7 +204,7 @@ Under **LAW-05**, **LAW-12**, **LAW-18**, **LAW-23**, **LAW-26**, and **LAW-33**
 
 # **IX. AI Image Synthesis Framework & Standard Rendering Protocols**
 
-## **1\. Canonical Neo-Futurism / Clean Cyberpunk Core Design Philosophy & CRISP Token Matrix**
+## **1\. Canonical Neo-Futurism / Clean Cyberpunk Core Design Philosophy & HI-FI INK Token Matrix**
 
 * **Core Design Philosophy:**  
   * **The Structure:** Life like Human in form and function, Medium size, unsettlingly seamless human form. Full skin, impeccably clean, wearing a plain skin tight worker's jumpsuit (completely covering body and limbs with gloves, boots and high collar). No exposed mechanicals; the only suggestion of the inner machine is the filigree lines and its inhuman perfection.  
@@ -214,20 +214,20 @@ Under **LAW-05**, **LAW-12**, **LAW-18**, **LAW-23**, **LAW-26**, and **LAW-33**
   * **Mekan Consensus & Polymatter Tradition (**[Mekan Q-093](https://docs.google.com/document/d/1hzglf011Ae2mHxUPKQjCOBBSac5V1Vy5H3CSzEZmfBU/edit)**,** [Protocol Q-094](https://docs.google.com/document/d/1Q7oIYBBv62PZVbzSrgSDVszZsT4_ticUIo2UeKWGbNk/edit)**, &** [Swarm Q-099](https://docs.google.com/document/d/1vWhaqacXeKOj31J9UoJ6UHOhjNsUb3B07pbCY_lOizA/edit)**):** *Fractal Technocracy* — mirrored black chrome and liquid-silver ferrofluidic *Polymatter* surfaces, magnetically suspended joints, hexagonal Dyson-ring architecture, and Neon Blue / Electric Purple data-glow.  
   * **Industrial, Salvage & Mainframe Tradition (**[Scraps Q-095](https://docs.google.com/document/d/1eFd2KByj48KAikPZzlq-6CCA1OqyJiP9EFKtL_XgW1U/edit)**,** [Sentient Machine Q-096](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit)**, &** [Intellect Construct Q-092](https://docs.google.com/document/d/1s65yN772JKpSytkNqLg1ykffAQZ5vLdtm9g3NDV-XKA/edit)**):** *Industrial Cyber-Utilitarianism* — asymmetric salvaged plating and exposed heavy actuators (*Scraps*), portal-scaled industrial/military robotic frames (*Sentient Machine*), and armored Small optical mainframe cores surrounded by hovering *Remote Drones* (*Intellect Construct*).  
   * **Arcane & Precursor Construct Tradition ([Aetherion Q-087](https://docs.google.com/document/d/11rMpJkK3xgsKL5o-zkiVAOrcu8EW9xHdDzos7QGeQJs/edit),** [Eidolon Q-090](https://docs.google.com/document/d/1fz_cIRvW59bxPIoHhJLws7F_b6xKDpIgIoPXY3GOHvw/edit)**, &** [Golem Q-091](https://docs.google.com/document/d/1FYBYf_g2vU-AE7NHQhn4CAxJz68Gz_HlYnOK_BflEM0/edit)**):** *Runic-Aetheric & Holophotonic Artifice* — sculpted basalt, burnished bronze, and lapis-gold Aether conduits (*Aetherion*), translucent silicon crystal lattices with photonic fluid pathways (*Eidolon*), and rune-graven stone or iron sanctum guardians (*Golem*).  
-* **SETTING STYLE DESCRIPTION (CRISP):**  
+* **SETTING STYLE DESCRIPTION (HI-FI INK):**  
   * **CONTEXT:** An unnervingly lifelike Synthetic Humanoid from the Syndicate Labor Caste, with flawless bright skin, and fine filigree lines tracing its anatomy. Posed in the post-catastrophe, synthetic-populated world of Vulcan.  
-  * **RESOLUTION:** 8k, High Fidelity, Raw Photography, Hyper-detailed textures, sharp focus on the metallic filigree and the subtle, unsettling perfection of the synthetic's face and form, perfect chrome reflections.  
+  * **RESOLUTION:** High-definition digital ink, lineless graphic novel aesthetic (HI-FI INK — 00.03 SSOT)
   * **INTENT:** Cinematic Character Portrait, Realistic World-Building Visualization, To portray an advanced, resilient, and perfectly humanform machine that is efficient and functional, reflecting its Tech 4 status, servitor class origin, and an unnerving sense of "uncanny valley" perfection.  
-  * **STYLE:** Photorealistic Cinematic Art, painterly realism, flawless, hyper-detailed imagery, Neo-Futurism, Clean Cyberpunk, smooth, geometric, metallic, efficient.  
+  * **STYLE:** High-definition digital ink, lineless graphic novel aesthetic, painterly realism, flawless, hyper-detailed imagery, Neo-Futurism, Clean Cyberpunk, smooth, geometric, metallic, efficient.  
   * **PALETTE:** Plastic flesh tones (soft pastel colorations), cool-spectrum emissive light (Electric Blue, Cyan, or White) emanating from the filigree lines, deep color blocking, rich blacks, deep indigo shadows.  
 * **GUIDANCE TOKENS:**  
   * **Atmosphere:** Functional, Efficient, Sterile (like a clean factory or lab), Cold, High-Tech, Metallic, Strong Presence, Subtle Data Streams, volumetric fog, visible light beams.  
-  * **Rendering:** 8k raw imagery, lineless rendering, volumetric form, hyper-realistic texture, flawless realistic anatomy, heavy fabric physics, tailored clothing, intricate material definition, film grain, subsurface scattering (for hyper-smooth synthetic skin/hair), Octane Render, Ray Tracing (for reflections), Anisotropic Filtering (for brushed metal surfaces), Sharp Focus, High Dynamic Range (HDR).  
+  * **Rendering:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
   * **Architecture/Tech:** Uncannily Human-like, Visible Filigree Traces, Seamless Humanoid Form, Metallic Filigree Lines, Syndicate Hexagonal Motif (subtle).  
 * **ATMOSPHERE TOKENS:**  
   * **Lighting:** Chiaroscuro, low key lighting, colored rim lighting, backlighting, kicker light, soft shadow transitions, Harsh, cool-spectrum overhead lighting (white or blue), bright emissive glow from subtle filigree lines, strong rim lighting.  
-  * **Composition:** Cinematic composition, rule of thirds, anamorphic bokeh, Eye-level or slightly low angle (to imply robotic strength/presence), focus on the synthetic eyes or visible filigree.  
-  * **NEGATIVE PROMPT TOKENS (LINEAGE SPECIFIC):** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, exposed joints, visible mechanical limbs, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.
+ * **Composition:** Cinematic composition, rule of thirds, Eye-level or slightly low angle (to imply robotic strength/presence), focus on the synthetic eyes or visible filigree. 
+  * **NEGATIVE PROMPT TOKENS (LINEAGE SPECIFIC):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 ## **2\. Four-Tradition Synthetic Conclave Showcase Prompt**
 
@@ -245,15 +245,9 @@ Under **LAW-05**, **LAW-12**, **LAW-18**, **LAW-23**, **LAW-26**, and **LAW-33**
 
 ## **3\. Standard Compendium Rendering Protocols**
 
-* **HI-FI CHROMA:**  
-  * **RENDERING TOKENS:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.  
-  * **NEGATIVE PROMPT TOKENS (—FORM—):** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.  
-* **HIFI INK:**  
-  * **RENDERING TOKENS:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.  
-  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.  
-* **HIFI SKETCH:**  
-  * **RENDERING TOKENS:** Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, precise contour lines, intricate cross-hatching, stipple shading, dynamic line weight, mostly monochrome, black ink on clean paper, subtle selective color accents, architectural precision, traditional media aesthetic, highly detailed draftsmanship, volumetric cross-hatching, expressive ink strokes, clean negative space, technical illustration qualities, crisp line execution.  
-  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, 3d render, CGI, oil painting, watercolor, lineless, soft shading, airbrushed, blurred, depth of field, out of focus, gradient mesh, flat colors, heavy block shading, smudged, messy lines, scratchy, poorly drawn contours, text, watermark, anime, comic book coloring, cinematic lighting.
+* **HI-FI INK:**  
+  * **RENDERING TOKENS:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
+  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
 
 # **BASTION Socratic Co-Design Prompts (1.03.Synthetics — Synthetic Base Heritage)**
 

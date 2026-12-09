@@ -15,7 +15,7 @@ modifiers: []
 - **Faction**: The Kovian Tribunal
 - **Attire Aesthetics**: Signature uniforms, formal livery, and ceremonial robes for The Kovian Tribunal.
 
-## CRISP Rendering Prompt
+## HI-FI INK Rendering Prompt
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE C: CHARACTER CONCEPT SHEET] + Faction: The Kovian Tribunal Uniforms + Style: Militant Judicial Autocracy
 ```

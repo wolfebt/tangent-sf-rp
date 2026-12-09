@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Ghostly White, Pale Blue, Forest Green, Bioluminescence.
 - **Tokens**: Giant trees, spirits, pollen, glowing bark, peace.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Massive spirit-trees with glowing white bark. Whispering winds, floating pollen that acts as psychic dust. Ancestral spirits manifest as animals. + Style: Grove of Souls, Spirit Forest. + Palette: Ghostly White, Pale Blue, Forest Green, Bioluminescence. + Tokens: Giant trees, spirits, pollen, glowing bark, peace.
 ```

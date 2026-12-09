@@ -20,7 +20,7 @@ modifiers: []
 - **Palette**: Uniform Blue, Clean White, Grass Green, Training Orange.
 - **Tokens**: Obstacle course, simulators, uniforms, flags.
 
-## CRISP Prompt Construction
+## HI-FI INK Prompt Construction
 ```text
 [GLOBAL RENDERING TOKENS] + [TEMPLATE D: ARCHITECTURAL ESTABLISHING SHOT] + Context: Clean training grounds. Simulators. Non-lethal weapon drills. Bright, heroic atmosphere. + Style: Peacekeeper Academy, Starfleet Ops. + Palette: Uniform Blue, Clean White, Grass Green, Training Orange. + Tokens: Obstacle course, simulators, uniforms, flags.
 ```

@@ -5,12 +5,12 @@ import { adaptSparkItemToFirestore } from '../utils/codexIngestionAdapters.js';
 import { queryOmnicortexRAG, formatRagContextForBastion, loadCompendiumSeedDataset } from './omnicortexVectorRag.ts';
 import { TANGENT_AXIOMS_FULL, SSOT_VERSION } from '../constants/tangentCanonicalAxioms.ts';
 import {
-  HIFI_CHROMA_BASE_RENDERING,
-  HIFI_CHROMA_BASE_NEGATIVE,
-  HIFI_CHROMA_FORMS,
+  HIFI_INK_BASE_RENDERING,
+  HIFI_INK_BASE_NEGATIVE,
+  HIFI_INK_FORMS,
   CANONICAL_POLITY_STYLES,
-  compileHiFiChromaPrompt,
-  resolveHiFiChromaForm,
+  compileHiFiInkPrompt,
+  resolveHiFiInkForm,
   resolvePolityStyle
 } from './hifiChromaCompiler.ts';
 import {
@@ -222,44 +222,44 @@ export const BASTION_ROLE_DIRECTIVES = Object.freeze({
 });
 
 /**
- * Canonical 00.03 HI-FI CHROMA Shot Form Presets (A-F legacy keys mapped to the 6 verified 00.03 FORM templates).
+ * Canonical 00.03 HI-FI INK Shot Form Presets (A-F legacy keys mapped to the 6 verified 00.03 FORM templates).
  */
 export const CRISP_FORM_PRESETS = Object.freeze({
   A: {
     key: 'A',
     formKey: 'MASTER',
     name: 'MASTER',
-    formText: HIFI_CHROMA_FORMS.MASTER.formTokens,
+    formText: HIFI_INK_FORMS.MASTER.formTokens,
   },
   B: {
     key: 'B',
     formKey: 'CLOSE_UP',
     name: 'CLOSE-UP',
-    formText: HIFI_CHROMA_FORMS.CLOSE_UP.formTokens,
+    formText: HIFI_INK_FORMS.CLOSE_UP.formTokens,
   },
   C: {
     key: 'C',
     formKey: 'CHARACTER_CONCEPT_SHEET',
     name: 'CHARACTER CONCEPT SHEET',
-    formText: HIFI_CHROMA_FORMS.CHARACTER_CONCEPT_SHEET.formTokens,
+    formText: HIFI_INK_FORMS.CHARACTER_CONCEPT_SHEET.formTokens,
   },
   D: {
     key: 'D',
     formKey: 'ARCHITECTURAL_ESTABLISHING_SHOT',
     name: 'ARCHITECTURAL ESTABLISHING SHOT',
-    formText: HIFI_CHROMA_FORMS.ARCHITECTURAL_ESTABLISHING_SHOT.formTokens,
+    formText: HIFI_INK_FORMS.ARCHITECTURAL_ESTABLISHING_SHOT.formTokens,
   },
   E: {
     key: 'E',
     formKey: 'VEHICLE_MECH_DESIGN',
     name: 'VEHICLE / MECH DESIGN',
-    formText: HIFI_CHROMA_FORMS.VEHICLE_MECH_DESIGN.formTokens,
+    formText: HIFI_INK_FORMS.VEHICLE_MECH_DESIGN.formTokens,
   },
   F: {
     key: 'F',
     formKey: 'INTERIOR_SPACE',
     name: 'INTERIOR SPACE',
-    formText: HIFI_CHROMA_FORMS.INTERIOR_SPACE.formTokens,
+    formText: HIFI_INK_FORMS.INTERIOR_SPACE.formTokens,
   },
 });
 
@@ -269,10 +269,10 @@ export const CRISP_FORM_PRESETS = Object.freeze({
 export const CANONICAL_FACTION_SKINS = CANONICAL_POLITY_STYLES;
 
 /**
- * Deterministically builds a canonical 00.03 4k HI-FI CHROMA visual prompt via hifiChromaCompiler.ts.
+ * Deterministically builds a canonical 00.03 HI-FI INK visual prompt via hifiChromaCompiler.ts.
  */
 export function buildCrispVisualPrompt({ prompt = '', presetKey = '', factionKey = '', formKey = '' } = {}) {
-  const form = resolveHiFiChromaForm(formKey || presetKey, prompt);
+  const form = resolveHiFiInkForm(formKey || presetKey, prompt);
   const resolvedPresetKey = form.legacyPresetKey || 'A';
   const preset = CRISP_FORM_PRESETS[resolvedPresetKey] || CRISP_FORM_PRESETS.A;
   const skin = resolvePolityStyle(factionKey, prompt);
@@ -282,7 +282,7 @@ export function buildCrispVisualPrompt({ prompt = '', presetKey = '', factionKey
     .replace(/\s+/g, ' ')
     .trim() || `${skin.name} tactical operative in tailored field gear`;
 
-  const compiled = compileHiFiChromaPrompt({
+  const compiled = compileHiFiInkPrompt({
     subject: cleanSubject,
     narrative: 'Grounded operational posture with authentic material wear, functional tactical harness, and diegetic environmental interaction.',
     settingStyle: `${skin.settingStyle} (${skin.name})`,
@@ -351,7 +351,7 @@ const INTENT_OUTPUT_PROFILES = Object.freeze({
   MATH_AUDIT_PROOF: `[OUTPUT PROFILE — DETERMINISTIC MATH & LEDGER PROOF]: State the final answer first, then show a compact line-by-line calculation (CP/AP, EUFT, or mitigation) without repeating explanations (~100-240 words).`,
   SYNTHESIS_BLUEPRINT: `[OUTPUT PROFILE — STRUCTURED BLUEPRINT / STATBLOCK]: Output a clean, play-ready statblock or Modular Matrix blueprint with canonical 5-Pillar fields and verified CP/CR totals, skipping verbose flavor paragraphs unless asked (~180-420 words).`,
   MULTI_GROUP_ORCHESTRATION: `[OUTPUT PROFILE — MULTI-GROUP CAMPAIGN ORCHESTRATION]: Give a compact per-group summary (CR target, pacing beat, shared clock) focused on actionable table next steps (~140-280 words).`,
-  VISUAL_CRISP_SYNTHESIS: `[OUTPUT PROFILE — 00.03 4K HI-FI CHROMA VISUAL PROMPT]: Output a copy-paste ready 4-block HI-FI CHROMA prompt ([CONTENT PROMPT], [GUIDANCE PROMPT], [RENDERING PROMPT] with RENDERING, FORM, NEGATIVE PROMPT) strictly capped at 4k raw imagery and under 4,000 chars, matched to one of the 6 verified 00.03 Form Templates (MASTER, CLOSE-UP, CHARACTER CONCEPT SHEET, ARCHITECTURAL ESTABLISHING SHOT, VEHICLE / MECH DESIGN, INTERIOR SPACE) and 13 canonical polity aesthetics (12 secular polities + Indigenous Thorn), lowercase void black, zero Earth/brand terms.`,
+  VISUAL_CRISP_SYNTHESIS: `[OUTPUT PROFILE — 00.03 HI-FI INK VISUAL PROMPT]: Output a copy-paste ready 4-block HI-FI INK prompt ([CONTENT PROMPT], [GUIDANCE PROMPT], [RENDERING PROMPT] with RENDERING, optional FORM, NEGATIVE PROMPT) using lineless graphic novel digital ink and under 4,000 chars, matched to one of the 6 verified 00.03 Form Templates (MASTER, CLOSE-UP, CHARACTER CONCEPT SHEET, ARCHITECTURAL ESTABLISHING SHOT, VEHICLE / MECH DESIGN, INTERIOR SPACE) and 13 canonical polity aesthetics (12 secular polities + Indigenous Thorn), lowercase void black, zero Earth/brand terms and zero photorealism/8k tokens.`,
 });
 
 /**
@@ -651,19 +651,19 @@ function deriveGemsFromContentPoints(cleanText = '', { prompt = '', isOperator =
       {
         label: 'Preset C (5-View Concept Sheet)',
         point: 'Character Turnaround',
-        prompt: `Regenerate this 00.03 HI-FI CHROMA visual prompt using Preset C (5-view Character Concept Sheet): ${prompt}`,
+        prompt: `Regenerate this 00.03 HI-FI INK visual prompt using Preset C (5-view Character Concept Sheet): ${prompt}`,
       },
       {
         label: 'Preset B (Close-Up Portrait)',
         point: 'Portrait Framing',
-        prompt: `Regenerate this 00.03 HI-FI CHROMA visual prompt using Preset B (85mm Close-Up Portrait): ${prompt}`,
+        prompt: `Regenerate this 00.03 HI-FI INK visual prompt using Preset B (Close-Up Comic Panel Portrait): ${prompt}`,
       },
       {
         label: 'Switch Polity Style',
         point: 'Polity Palette',
         prompt: isOperator
-          ? `Show how this 00.03 HI-FI CHROMA visual prompt shifts across 3 contrasting canonical Polity Styles for your concept.`
-          : `Compare 3 contrasting canonical Polity Styles we can apply to this 00.03 HI-FI CHROMA visual prompt.`,
+          ? `Show how this 00.03 HI-FI INK visual prompt shifts across 3 contrasting canonical Polity Styles for your concept.`
+          : `Compare 3 contrasting canonical Polity Styles we can apply to this 00.03 HI-FI INK visual prompt.`,
       },
     ];
   }
@@ -915,7 +915,7 @@ export const composeBastionSystemPrompt = ({
       .map((s) => `- ${s.name}: Style=${s.settingStyle} | Palette=${s.palette} | Arch/Tech=${s.archTech} | Negative=${s.negativeTokens}`)
       .join('\n');
     layers.push(
-      `[00.03 HI-FI CHROMA 4K VISUAL MATRIX REFERENCE (SSOT v${SSOT_VERSION})]:\n6 Canonical Shot FORM Templates:\n${presetGuide}\n\nCanonical 12 Secular Polities + Indigenous Thorn:\n${skinGuide}\n\nBase Rendering Tokens (4k max): ${HIFI_CHROMA_BASE_RENDERING}\nBase Negative Tokens: ${HIFI_CHROMA_BASE_NEGATIVE}`
+      `[00.03 HI-FI INK VISUAL MATRIX REFERENCE (SSOT v${SSOT_VERSION})]:\n6 Canonical Shot FORM Templates:\n${presetGuide}\n\nCanonical 12 Secular Polities + Indigenous Thorn:\n${skinGuide}\n\nBase Rendering Tokens: ${HIFI_INK_BASE_RENDERING}\nBase Negative Tokens: ${HIFI_INK_BASE_NEGATIVE}`
     );
   }
 
@@ -1578,8 +1578,8 @@ function buildRoleAwareFallbackReply({
   if (intent === 'VISUAL_CRISP_SYNTHESIS') {
     const crisp = buildCrispVisualPrompt({ prompt });
     const lead = isOperator
-      ? `**HI-FI CHROMA 4k Prompt (${crisp.preset.name} • ${crisp.skin.name})** for **your** concept:\n\n`
-      : `**HI-FI CHROMA 4k Prompt (${crisp.preset.name} • ${crisp.skin.name})** for **our** scene:\n\n`;
+      ? `**HI-FI INK Prompt (${crisp.preset.name} • ${crisp.skin.name})** for **your** concept:\n\n`
+      : `**HI-FI INK Prompt (${crisp.preset.name} • ${crisp.skin.name})** for **our** scene:\n\n`;
     return `${lead}\`\`\`text\n${crisp.formattedPrompt}\n\`\`\``;
   }
 
@@ -2367,7 +2367,7 @@ export const synthesizeMatrixWithBastion = async ({
 - Populate cp, classification, speed_ft, maneuverability, description, mechanic, and note.`,
     factions: `CANONICAL FACTION RULES (LAW-04 & LAW-37):
 - Factions are NON-PROPERTY sociological polities, syndicates, houses, or orders (NO craft_dc/craft_cr, NO sockets, NO creature biology stats). Keep secular parity and zero Earth/religious terms (LAW-36/37).
-- Populate all 7 Faction Framework sections: faction_type, archetype, prominent_species, capital_world, government_type, leadership, succession, description, key_themes, relationship_to_others, symbol_sigil, driving_mandate, motto, colloquialisms, wealth_modifier, primary_exports, economic_model, core_beliefs, social_structure, outsider_view, law_order, military_doctrine, key_units, naval_assets, unique_tech_materials, skill_package (20 Free Skill Ranks), traits (2 Free Background Traits at 0 CP), faction_traits, typical_archetypes, recommended_species, recommended_origins, recommended_occupations, recommended_skills, recommended_features (ALL receive -1 CP discount = 2 CP, min 1 CP), setting_style, context_palette, lighting_mood, image_prompt (00.03 4k HI-FI CHROMA, lowercase void black, <4000 chars), scene_vignettes, mechanic, and note.`,
+- Populate all 7 Faction Framework sections: faction_type, archetype, prominent_species, capital_world, government_type, leadership, succession, description, key_themes, relationship_to_others, symbol_sigil, driving_mandate, motto, colloquialisms, wealth_modifier, primary_exports, economic_model, core_beliefs, social_structure, outsider_view, law_order, military_doctrine, key_units, naval_assets, unique_tech_materials, skill_package (20 Free Skill Ranks), traits (2 Free Background Traits at 0 CP), faction_traits, typical_archetypes, recommended_species, recommended_origins, recommended_occupations, recommended_skills, recommended_features (ALL receive -1 CP discount = 2 CP, min 1 CP), setting_style, context_palette, lighting_mood, image_prompt (00.03 HI-FI INK, lowercase void black, <4000 chars), scene_vignettes, mechanic, and note.`,
     archetypes: `CANONICAL ARCHETYPE RULES (OPTIONAL 80-CP GUIDANCE — LAW-58):
 - Archetypes provide Optional Suggested 80-CP Guidance across 4 Spheres: Sentinels, Operatives, Visionaries, Savants (players may customize with 70 CP or Free-Build with 150 CP; NO creature biology stats or hardware sockets).
 - Populate sphere, core_concept, quote, primary_attribute (+3 / 15 CP), secondary_attribute (+2 / 10 CP), essential_skills (array of 10 canonical 88 skills: 4 Trained + 6 Novice = 44 CP), signature_traits (array of 2 Archetype Traits), traits, archetype_guidance_cp (80), is_optional_guidance (true), mbti_type, tactical_role, recommended_occupations, recommended_origins, recommended_factions, description, and note.`,

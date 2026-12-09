@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.humans.bdren","mechanics"]
-updatedAt: "2026-12-01T21:51:54.010Z"
+updatedAt: "2026-12-09T06:47:28.848Z"
 costs:
   bp: 0
   credits: 0
@@ -122,7 +122,7 @@ Originating **beyond the Reach (\*\*)**, B'Dren tracking clans developed on a po
 4. **3\. 3-Pillar Sociological Background (0 CP, LAW-04):Faction:**[Independent Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) — Reach Expeditionary Charter (20 SP \+ 2 Free Traits, acclimating Operator to TL 3 frontier kit) \| **Origin:** Frontier / Twilight Ringworld (20 SP \+ 2 Free Traits) \| **Occupation:** Scout / Bounty Tracker (20 SP \+ 2 Free Traits) \= 60 Background SP \+ 6 Free Background Traits.  
 5. **4\. Customization Allocation (59 CP):** \+2 Strength \[10 CP\] (STR \+2 for composite longbow draw & climbing), \+1 Stamina \[5 CP\] (STA \+2), *\*Quicker\** \[2 CP Species-Recommended \-\> **50 ft / 17 m Groundspeed & \+2 Initiative**\], *\*Darksight\** \[2 CP Species-Recommended \-\> 60 ft / 20 m\], *\*Camouflage (Twilight Plateaus/Woodlands)\** \[1 CP Species Trait \-\> \+4 Stealth\], *\*Bonded Terrain (Twilight Plateaus)\** \[1 CP Species Trait \-\> \+2 Dodge Defense\], *\*Climber\** \[2 CP Species-Recommended \-\> 25 ft / 8 m Climb Speed\], *\*Runner\** \[1 CP Cross-Pillar Floor via Species \+ Occupation overlap\], *\*Scent\** \[2 CP Species-Recommended\], \+20 Vitality (50 Vit) \[4 CP\], \+20 Health (50 Hea) \[4 CP\], and 25 CP across *\*Ranged \+5\** (**Rank 11** Creation Cap \-\> *\*Improved Precision Strike\** eligible on next AP tier), *\*Stealth \+5\** (**Rank 11**), *\*Alertness \+5\** (**Rank 11**), *\*Defense \+5\** (Rank 8), and *\*Athletics \+5\** (Rank 8\) \= **59 CP** (**150 / 150 CP Verified**; **Groundspeed \= 50 ft / 17 m**, **Initiative \= \+6** \[+4 AGI \+ 2 Quicker\], **Perception Base \= \+2** \[0 INT \+ 2 WIS\]).
 
-# **IV. Common Operator Personas, Appearance Profile Unit (APU) & CRISP Visual Synthesis**
+# **IV. Common Operator Personas, Appearance Profile Unit (APU) & HI-FI INK Visual Synthesis**
 
 ## **1\. Common B'Dren Operator Personas (Built on TL 3 / ML 3 Operator Baseline per LAW-32)**
 
@@ -138,7 +138,7 @@ Originating **beyond the Reach (\*\*)**, B'Dren tracking clans developed on a po
 * Sensory/Facial Features: Standard human facial architecture with rounded ears flush against the skull. Large, hyper-perceptive eyes adapted with advanced low-light vision, projecting a patient, deeply observant, and quiet intelligence. Dental layout lacks pronounced predatory fangs.  
 * Materiality & Gear: Tech Level 2 streamlined tracking and survival outfitting. Minimalist wraps of cured leathers, hardened animal hides, and lightweight dark polymer mesh that contours the shoulders and torso without hindering agility. Quiet, custom-tailored wilderness tracking boots designed for high-velocity ground movement across rocky plains. Weapons consist of elegant, unornamented composite longbows or low-tech alloy hunting spears featuring clean geometric lines.
 
-## **3\. Production Image Synthesis Prompt (HI-FI CHROMA 5-Panel Reference Array)**
+## **3\. Production Image Synthesis Prompt (HI-FI INK 5-Panel Reference Array)**
 
 ### **CONTENT PROMPT**
 
@@ -150,7 +150,7 @@ SETTING STYLE: Liquid Sci-Fi meets Espionage Noir / High Fantasy Tribal. The Twi
 
 ### **RENDERING PROMPT**
 
-RENDERING (HI-FI CHROMA): Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. FORM: Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. NEGATIVE PROMPT: outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, bright pink skin, blue skin, alien eyes, pointed ears, horns, animal fur, scales, claws, predatory fangs, tails, digitigrade legs, hooves, clunky heavy industrial boots, blocky industrial buildings, concrete, modern plastics, high-tech holoscreens, neon lasers, exposed wires.
+RENDERING (HI-FI INK): High-definition digital ink, lineless graphic novel aesthetic, HI-FI INK graphic novel art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, cinematic composition, rule of thirds, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. FORM: Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. NEGATIVE PROMPT: outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, bright pink skin, blue skin, alien eyes, pointed ears, horns, animal fur, scales, claws, predatory fangs, tails, digitigrade legs, hooves, clunky heavy industrial boots, blocky industrial buildings, concrete, modern plastics, high-tech holoscreens, neon lasers, exposed wires.
 
 ## **BASTION Socratic Co-Design Prompts (1.03.Humans.BDren)**
 

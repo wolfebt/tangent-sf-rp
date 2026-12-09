@@ -313,7 +313,7 @@ Significant differences in physical traits exist among the major clans:
 * **Recommended Features (-1 CP Species Discount -> 2 CP instead of 3 CP, stacking with Faction, Origin, and Occupation discounts down to a 1 CP minimum floor;** [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)**):**  
   * Acute Senses ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Adapted (Aquatic, Arboreal, possibly Aerial), Ageless, Agile Maneuvers ([1.08.CombatFeatures](https://docs.google.com/document/d/1EVVITcnpyDTn-zFQ3ZSxIRLyBvWfu7vHrIxf6dMtrMw/edit)), Amphibious, Awakened (Arcane) ([1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)), Charm Immunity, Combat Expertise, Combat Specialization *(requires Base Skill Rank 6+)*, Darksight, Eidetic Memory ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Flight (Winged): Aerial Adapted *(very rare)*, Longevity, Low Light Vision, Martial Arts, Mystical Ability, Reduced Sustenance, Sense Magic (30 ft / 10 m Radius), Skill Expertise ([1.08.SkillFeatures.M_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit)), Skill Specialization *(requires Base Skill Rank 6+)*.
 
-## **V. Visual Semiotics (Aesthetics) & CRISP Setting Profile**
+## **V. Visual Semiotics (Aesthetics) & HI-FI INK Setting Profile**
 
 ### **1. Core Design Philosophy: Arcane-Futurism**
 
@@ -324,7 +324,7 @@ The Alterian aesthetic is defined by the seamless synthesis of advanced metallur
 **The Structure:** Tall, elegant, graceful humanoid (6+ ft / 1.83+ m). The dominant aesthetic of the space-faring aristocracy (Lanaran and Silvermoon clans).  
 **The Motif:** Celestial Architects. *"Grace, Immense Age, Lethal Precision."*
 
-### **2. Setting Style Description (CRISP)**
+### **2. Setting Style Description (HI-FI INK)**
 
 **Context:** Interstellar High-Fantasy, Galactic Aristocracy. An Alterian High-Aeldon, a starship bridge or crystalline spire.  
 **Intent:** To portray a species that has transcended the divide between technology and magic.  
@@ -338,10 +338,10 @@ The Alterian aesthetic is defined by the seamless synthesis of advanced metallur
 **Architecture / Tech:** Holophotonic Interfaces (floating hard-light glyphs, no physical buttons). Weapons are elegant energy projectors (abstract art firing plasma). Starships are solar-sail hybrids with Aether-Drives (prismatic ionization trails). Spires & Arches (gravity-defying parabolic arches), Filigree (circuitry disguised as gold patterns), Floating Rings.  
 **Fashion / Gear:** High-collared bodysuits of smart-fabric woven with micro-circuitry, draped with ceremonial robes (energy shields). Sleek, fully enclosing helmets with sensor fins mimicking ear shape. "Sunglass Laminates" (capacitors acting as crystalline solar rechargers). Everything is curved, ergonomic, and elegant.
 
-### **4. Rendering & Visual Direction (HI-FI CHROMA Protocol)**
+### **4. Rendering & Visual Direction (HI-FI INK Protocol)**
 
-*(This block governs the photorealistic HI-FI CHROMA visual style for Alterian concepts; for companion HIFI INK and HIFI SKETCH turnaround suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section V.3 and* [1.04.AeldProvidence.AlterianEnclave](https://docs.google.com/document/d/17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I/edit) *Part III. Do not add conflicting rendering tokens in sub-prompts.)*  
-**Rendering:** Photorealistic Cinematic Art, 4k raw imagery, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition. chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh.  
+*(This block governs the photorealistic HI-FI INK visual style for Alterian concepts; for companion HI-FI INK and HI-FI INK turnaround suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section V.3 and* [1.04.AeldProvidence.AlterianEnclave](https://docs.google.com/document/d/17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I/edit) *Part III. Do not add conflicting rendering tokens in sub-prompts.)*  
+**Rendering:** High-definition digital ink, lineless graphic novel aesthetic, HI-FI INK digital art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition. chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh.  
 **Negative Prompt:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.  
 **Subject-Specific Negative Tokens (Alterian Lore Guardrails):** Rust, dirt, grime, industrial smoke, steampunk gears, clunky machinery, exposed wires, gothic horror, primitive furs, zombie-like, disheveled, low resolution, pixelated.
 
