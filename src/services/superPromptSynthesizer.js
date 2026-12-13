@@ -12,6 +12,7 @@ import { extractAndResolveBracketContext, formatBracketContextForAI } from './hy
 import { formatCronicleContextForAIME } from './cronicleService.js';
 import { stripGmSecretHtmlBlocks } from '../utils/gmSecretSanitizer.js';
 import { SSOT_VERSION } from '../constants/tangentCanonicalAxioms.ts';
+import { formatLayerStackSummaryForPrompt } from '../utils/narrativeLayerGraph.js';
 
 /**
  * Builds the canonical rules & campaign persona baseline prefix (SSOT v6.309).
@@ -122,7 +123,8 @@ export function synthesizeSuperPrompt({
   operatorSafe = false,
   excludeGmSecrets = false,
   perspective = 'architect',
-  perspectiveMode = 'architect'
+  perspectiveMode = 'architect',
+  layerStack = null
 } = {}) {
   const resolvedActiveNode = activeNode || activeScenario || null;
   const isOperatorSafe = Boolean(
@@ -141,6 +143,14 @@ export function synthesizeSuperPrompt({
 
   if (campaignName) {
     sections.push(`Universe / Campaign: "${campaignName}"`);
+  }
+
+  if (layerStack) {
+    const layerSummary = formatLayerStackSummaryForPrompt(layerStack);
+    if (layerSummary) {
+      sections.push('\n[NARRATIVE SCALE & LAYER STACK]');
+      sections.push(layerSummary);
+    }
   }
 
   // ── LAYER 1: GUIDANCE (THE 'HOW') ──

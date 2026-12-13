@@ -27,6 +27,12 @@ const TRIGGER_MODE_STYLES = {
   sticky: 'bg-fuchsia-950/70 text-fuchsia-300 border-fuchsia-500/40'
 };
 
+const LAYER_BADGE_STYLES = {
+  up: 'bg-sky-950/70 text-sky-300 border-sky-500/40',
+  side: 'bg-fuchsia-950/70 text-fuchsia-300 border-fuchsia-500/40',
+  down: 'bg-amber-950/70 text-amber-300 border-amber-500/40'
+};
+
 export default function WorkingContextDrawer({
   isOpen = true,
   onToggle,
@@ -37,7 +43,10 @@ export default function WorkingContextDrawer({
   onUpdateSceneMeter,
   onAddSceneMeter,
   onRemoveSceneMeter,
-  onImportMetersJson
+  onImportMetersJson,
+  layerStack = null,
+  layerFilters = { up: true, side: true, down: true },
+  onToggleLayerFilter
 }) {
   const [expandedElementId, setExpandedElementId] = useState(null);
   const [showAllCatalog, setShowAllCatalog] = useState(false);
@@ -180,6 +189,48 @@ export default function WorkingContextDrawer({
           </p>
         </section>
 
+        {/* Mounted Narrative Layers Summary & Quick Filters */}
+        {(layerStack?.up?.length > 0 || layerStack?.side?.length > 0 || layerStack?.down?.length > 0) && (
+          <section className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
+                Mounted Layers
+              </span>
+              {onToggleLayerFilter && (
+                <div className="flex items-center gap-1">
+                  {[
+                    { dir: 'up', label: `UP (${layerStack?.up?.length || 0})` },
+                    { dir: 'side', label: `SIDE (${(layerStack?.side || []).filter((s) => s.active).length})` },
+                    { dir: 'down', label: `DOWN (${layerStack?.down?.length || 0})` }
+                  ].map((item) => {
+                    const enabled = layerFilters?.[item.dir] !== false;
+                    return (
+                      <button
+                        key={item.dir}
+                        type="button"
+                        onClick={() => onToggleLayerFilter(item.dir)}
+                        className={`px-1.5 py-0.5 rounded text-[9px] font-bold border cursor-pointer transition-colors ${
+                          enabled
+                            ? LAYER_BADGE_STYLES[item.dir]
+                            : 'bg-slate-900 text-slate-500 border-slate-800 opacity-60'
+                        }`}
+                        title={`Toggle ${item.dir.toUpperCase()} layer elements`}
+                      >
+                        {item.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+            {layerStack?.breadcrumbChain?.length > 1 && (
+              <p className="text-[9px] text-slate-400 truncate" title={layerStack.breadcrumbChain.map((n) => n.title).join(' > ')}>
+                {layerStack.breadcrumbChain.map((n) => n.title).join(' > ')}
+              </p>
+            )}
+          </section>
+        )}
+
         {/* Active Elements & Sticky Countdowns */}
         <section className="space-y-2">
           <div className="flex items-center justify-between">
@@ -251,6 +302,27 @@ export default function WorkingContextDrawer({
                           >
                             {scope}
                           </span>
+                          {(workingCopy.layerDirection || entry.layerDirection) &&
+                            (workingCopy.layerDirection || entry.layerDirection) !== 'self' && (
+                              <span
+                                className={`text-[9px] px-1.5 py-0.2 rounded border uppercase ${
+                                  LAYER_BADGE_STYLES[workingCopy.layerDirection || entry.layerDirection] ||
+                                  'bg-slate-900 text-slate-300 border-slate-700'
+                                }`}
+                                title={`Inherited from ${workingCopy.sourceLayerTitle || entry.sourceLayerTitle || 'mounted layer'}`}
+                              >
+                                {workingCopy.layerDirection || entry.layerDirection}
+                                {(workingCopy.sourceLayerRealm || entry.sourceLayerRealm) &&
+                                (workingCopy.sourceLayerRealm || entry.sourceLayerRealm) !== 'prime'
+                                  ? ` · ${workingCopy.sourceLayerRealm || entry.sourceLayerRealm}`
+                                  : ''}
+                              </span>
+                            )}
+                          {workingCopy.layerSyncStatus === 'local_override' && (
+                            <span className="text-[9px] px-1.5 py-0.2 rounded border bg-emerald-950/70 border-emerald-500/40 text-emerald-300 uppercase">
+                              OVERRIDE
+                            </span>
+                          )}
                           {triggerMode && (
                             <span
                               className={`text-[9px] px-1.5 py-0.2 rounded border uppercase ${

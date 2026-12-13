@@ -48,6 +48,10 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
   const { 
     openStory, 
     universeState, 
+    layerStack,
+    storyCatalog,
+    publicStoryCatalog,
+    allElementsCatalog,
     elementsCatalog, 
     getActiveGemsText, 
     updateSavedElement, 
@@ -66,6 +70,14 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
     saveStageManifest,
     updateCreativeState,
     updateCronicle,
+    updateStoryLayers,
+    setParentStory,
+    mountParallelLayer,
+    unmountParallelLayer,
+    toggleParallelLayerActive,
+    mountChildLayer,
+    unmountChildLayer,
+    createChildStory,
     acceptPendingDelta,
     acceptAllPendingDeltas,
     rejectPendingDelta,
@@ -734,6 +746,10 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
         activeNode={activeNode}
         activeMap={activeMap}
         universeState={universeState}
+        layerStack={layerStack}
+        storyCatalog={storyCatalog}
+        publicStoryCatalog={publicStoryCatalog}
+        allElementsCatalog={allElementsCatalog}
         elementsCatalog={elementsCatalog}
         dbData={dbData}
         folioRoster={folioRoster?.length ? folioRoster : personaRoster}
@@ -757,6 +773,15 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
         saveStageManifest={saveStageManifest}
         updateCreativeState={updateCreativeState}
         updateCronicle={updateCronicle}
+        updateStoryLayers={updateStoryLayers}
+        setParentStory={setParentStory}
+        mountParallelLayer={mountParallelLayer}
+        unmountParallelLayer={unmountParallelLayer}
+        toggleParallelLayerActive={toggleParallelLayerActive}
+        mountChildLayer={mountChildLayer}
+        unmountChildLayer={unmountChildLayer}
+        createChildStory={createChildStory}
+        openStory={openStory}
         acceptPendingDelta={acceptPendingDelta}
         acceptAllPendingDeltas={acceptAllPendingDeltas}
         rejectPendingDelta={rejectPendingDelta}

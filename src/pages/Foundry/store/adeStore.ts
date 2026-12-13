@@ -67,7 +67,8 @@ export type AdeModalKey =
   | 'floatingAime'
   | 'moduleExport'
   | 'moduleImport'
-  | 'commandPalette';
+  | 'commandPalette'
+  | 'layers';
 
 export type PreflightTelemetry = AdePreflightTelemetry;
 
@@ -84,6 +85,15 @@ export interface LorebookConfig {
   maxRecursionPasses: number;    // Capped at 1 to 3 passes (default 3)
   enableRecursiveScanning: boolean;
   enablePrefixCaching: boolean;
+  includeUpLayers?: boolean;
+  includeSideLayers?: boolean;
+  includeDownLayers?: boolean;
+  layerPriorityModifiers?: {
+    self: number;
+    down: number;
+    side: number;
+    up: number;
+  };
 }
 
 export interface ADEStoreState {
@@ -289,7 +299,8 @@ export const useADEStore = create<ADEStoreState>()(
           floatingAime: false,
           moduleExport: false,
           moduleImport: false,
-          commandPalette: false
+          commandPalette: false,
+          layers: false
         },
         pendingAimePrefillPrompt: null,
         activeStoryScopeId: 'default',
@@ -299,7 +310,16 @@ export const useADEStore = create<ADEStoreState>()(
           maxTokens: 1200,
           maxRecursionPasses: 3,
           enableRecursiveScanning: true,
-          enablePrefixCaching: true
+          enablePrefixCaching: true,
+          includeUpLayers: true,
+          includeSideLayers: true,
+          includeDownLayers: true,
+          layerPriorityModifiers: {
+            self: 0,
+            down: -4,
+            side: -6,
+            up: -10
+          }
         },
 
         // Studio mode: when transitioning to live_session, collapse outliner tree to maximize tactical canvas/stage area

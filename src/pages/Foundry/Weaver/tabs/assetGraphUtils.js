@@ -249,6 +249,10 @@ export function buildCatalogAssets({
       isMap: lowerType === 'map',
       description: pitch,
       fields: elem.fields || {},
+      ...(elem.layerDirection ? { layerDirection: elem.layerDirection } : {}),
+      ...(elem.sourceLayerTitle ? { sourceLayerTitle: elem.sourceLayerTitle } : {}),
+      ...(elem.sourceLayerScale ? { sourceLayerScale: elem.sourceLayerScale } : {}),
+      ...(elem.sourceLayerRealm ? { sourceLayerRealm: elem.sourceLayerRealm } : {}),
       raw: elem
     });
   }

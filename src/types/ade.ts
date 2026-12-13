@@ -42,6 +42,88 @@ export interface AimeGuidanceSettings {
 export type LoreTriggerLogic = 'OR' | 'AND_ANY' | 'AND_ALL' | 'NOT_ANY' | 'NOT_ALL';
 export type ElementContextScope = 'global' | 'scene' | 'entity';
 
+export type NarrativeScaleTier =
+  | 'universe'
+  | 'sector'
+  | 'star_system'
+  | 'world'
+  | 'continent'
+  | 'region'
+  | 'city'
+  | 'building'
+  | 'site'
+  | 'dimension'
+  | 'custom';
+
+export type NarrativeRealmType =
+  | 'prime'
+  | 'dream'
+  | 'pocket'
+  | 'alternate'
+  | 'subspace'
+  | 'astral'
+  | 'virtual'
+  | 'custom';
+
+export type LayerMountDirection = 'self' | 'up' | 'side' | 'down';
+
+export interface ParallelLayerMount {
+  storyId: string;
+  label?: string;
+  relation?: 'sibling' | 'dimension' | 'faction_arc' | 'timeline';
+  realmType?: NarrativeRealmType;
+  active?: boolean;
+  activationCondition?: string;
+  includeElements?: boolean;
+  includeMaps?: boolean;
+  priorityOffset?: number;
+}
+
+export interface ChildLayerMount {
+  storyId: string;
+  label?: string;
+  includeElements?: boolean;
+  includeMaps?: boolean;
+}
+
+export interface StoryNarrativeLayersConfig {
+  scaleTier: NarrativeScaleTier;
+  realmType: NarrativeRealmType;
+  realmLabel?: string;
+  parentStoryId: string | null;
+  parallelLayers: ParallelLayerMount[];
+  childLayers: ChildLayerMount[];
+  inheritAncestors: boolean;
+  maxAncestorDepth?: number;
+  layerAxioms?: string;
+}
+
+export interface ResolvedLayerNode {
+  storyId: string;
+  title: string;
+  direction: LayerMountDirection;
+  distance: number;
+  scaleTier: NarrativeScaleTier;
+  realmType: NarrativeRealmType;
+  realmLabel?: string;
+  relation?: string;
+  active: boolean;
+  activationCondition?: string;
+  includeElements: boolean;
+  includeMaps: boolean;
+  priorityOffset: number;
+  layerAxioms?: string;
+}
+
+export interface ResolvedNarrativeLayerStack {
+  self: ResolvedLayerNode;
+  up: ResolvedLayerNode[];
+  side: ResolvedLayerNode[];
+  down: ResolvedLayerNode[];
+  breadcrumbChain: ResolvedLayerNode[];
+  allMountedStoryIds: string[];
+}
+
 export interface LorebookTriggerConfig {
   primaryTriggers: string[] | string;
   secondaryTriggers?: string[] | string;
@@ -85,6 +167,16 @@ export interface AdeElementRecord {
   authorId?: string;
   tags?: string[];
   imageUrl?: string | null;
+  overridesElementId?: string | null;
+  inheritedFromStoryId?: string | null;
+  layerSyncStatus?: 'local_override' | 'promoted' | null;
+  layerDirection?: LayerMountDirection;
+  sourceLayerId?: string | null;
+  sourceLayerTitle?: string | null;
+  sourceLayerScale?: NarrativeScaleTier | string;
+  sourceLayerRealm?: NarrativeRealmType | string;
+  layerDistance?: number;
+  isInheritedReadOnly?: boolean;
   [key: string]: any;
 }
 

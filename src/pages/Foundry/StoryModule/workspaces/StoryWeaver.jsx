@@ -337,7 +337,8 @@ export default function StoryWeaver({
       showToast: (payload) => showToast(typeof payload === 'string' ? payload : (payload?.text || `✓ Saved "${saved?.title || 'element'}"`)),
       isStoryReadOnly: Boolean(isStoryReadOnly),
       fromEditModal: true,
-      isAdmin: Boolean(isAdmin)
+      isAdmin: Boolean(isAdmin),
+      activeStoryId: universeState?.id || null
     });
     if (!res) return null;
     if (options?.closeAfter !== false) {

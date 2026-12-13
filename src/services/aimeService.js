@@ -205,6 +205,7 @@ export function assembleAimeContext(
         excludeGmSecrets: isOperatorSafe,
         perspective: context.perspective,
         perspectiveMode: context.perspectiveMode,
+        layerStack: context.layerStack || null,
         includeStaticRulesPrefix
       });
       if (superPrompt) sections.push(superPrompt);

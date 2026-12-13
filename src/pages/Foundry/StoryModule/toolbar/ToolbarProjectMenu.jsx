@@ -540,6 +540,7 @@ export default function ToolbarProjectMenu({
         isOpen={isNewStoryModalOpen}
         onClose={() => setIsNewStoryModalOpen(false)}
         onCreateStory={createNewStory}
+        storyCatalog={storyCatalog}
       />
     </div>
   );

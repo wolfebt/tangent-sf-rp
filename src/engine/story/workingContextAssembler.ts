@@ -16,7 +16,8 @@ import {
   normalizeTriggers,
   testKeywordList
 } from '../../services/lorebookScanner.ts';
-import type { AdeElementRecord, ElementContextScope } from '../../types/ade.ts';
+import { formatLayerStackSummaryForPrompt } from '../../utils/narrativeLayerGraph.js';
+import type { AdeElementRecord, ElementContextScope, LayerMountDirection } from '../../types/ade.ts';
 
 export type DynamicPlayMode =
   | 'dialogue'
@@ -60,6 +61,11 @@ export interface ActiveContextElement {
   tokensUsed: number;
   snippet: string;
   matchedTrigger: string;
+  layerDirection?: LayerMountDirection;
+  sourceLayerId?: string;
+  sourceLayerTitle?: string;
+  sourceLayerScale?: string;
+  sourceLayerRealm?: string;
 }
 
 export interface SceneMeter {
@@ -98,6 +104,7 @@ export interface WorkingContextPayload {
   sceneMeters: SceneMeter[];
   narrationFormat: NarrationFormatConfig;
   tokenBudget: TokenBudgetTelemetry;
+  layerSummary?: string;
 }
 
 export interface ElementStickyEntry {
@@ -132,6 +139,12 @@ export interface AssembleWorkingContextParams {
   excludeGmSecrets?: boolean;
   userHandle?: string;
   targetCharName?: string;
+  layerStack?: any;
+  layerFilters?: {
+    up?: boolean;
+    side?: boolean;
+    down?: boolean;
+  };
 }
 
 export interface AssembleWorkingContextResult {
@@ -259,6 +272,18 @@ const TRIGGER_MODE_WEIGHT: Record<ElementTriggerMode, number> = {
   sticky: 1
 };
 
+const LAYER_DIRECTION_WEIGHT: Record<LayerMountDirection, number> = {
+  self: 4,
+  down: 3,
+  side: 2,
+  up: 1
+};
+
+function resolveLayerWeight(dir?: LayerMountDirection): number {
+  if (!dir) return LAYER_DIRECTION_WEIGHT.self;
+  return LAYER_DIRECTION_WEIGHT[dir] ?? LAYER_DIRECTION_WEIGHT.self;
+}
+
 /**
  * Deterministically compiles the pre-turn Working Context payload with sticky elements,
  * cooldown tracking, and a hard 25 percent lore token budget cap.
@@ -283,7 +308,9 @@ export function assembleWorkingContext(
     activeContextBudgetTokens = DEFAULT_ACTIVE_CONTEXT_BUDGET_TOKENS,
     excludeGmSecrets = false,
     userHandle = 'Operator',
-    targetCharName = 'NPC'
+    targetCharName = 'NPC',
+    layerStack = null,
+    layerFilters = {}
   } = params;
 
   const safeBudgetTokens =
@@ -323,6 +350,9 @@ export function assembleWorkingContext(
     ) {
       continue;
     }
+    if (elem.layerDirection === 'up' && layerFilters?.up === false) continue;
+    if (elem.layerDirection === 'side' && layerFilters?.side === false) continue;
+    if (elem.layerDirection === 'down' && layerFilters?.down === false) continue;
 
     const scope = resolveElementScope(elem);
     const stickyConfig = resolveStickyTurns(elem);
@@ -426,9 +456,15 @@ export function assembleWorkingContext(
     });
   }
 
-  // Sort by priority descending, then trigger specificity, then stickyTurnsRemaining
+  // Sort by effective priority descending, then layer proximity (self > down > side > up), then trigger specificity
   candidateEntries.sort((a, b) => {
-    if (b.priority !== a.priority) return b.priority - a.priority;
+    const aOff = Number.isFinite(Number(a.elem.layerPriorityOffset)) ? Number(a.elem.layerPriorityOffset) : 0;
+    const bOff = Number.isFinite(Number(b.elem.layerPriorityOffset)) ? Number(b.elem.layerPriorityOffset) : 0;
+    const bEff = b.priority + bOff;
+    const aEff = a.priority + aOff;
+    if (bEff !== aEff) return bEff - aEff;
+    const lDiff = resolveLayerWeight(b.elem.layerDirection) - resolveLayerWeight(a.elem.layerDirection);
+    if (lDiff !== 0) return lDiff;
     const wDiff = TRIGGER_MODE_WEIGHT[b.triggerMode] - TRIGGER_MODE_WEIGHT[a.triggerMode];
     if (wDiff !== 0) return wDiff;
     return b.stickyTurnsRemaining - a.stickyTurnsRemaining;
@@ -467,7 +503,12 @@ export function assembleWorkingContext(
       priority: cand.priority,
       tokensUsed: used,
       snippet: finalSnippet,
-      matchedTrigger: cand.matchedTrigger
+      matchedTrigger: cand.matchedTrigger,
+      ...(cand.elem.layerDirection ? { layerDirection: cand.elem.layerDirection } : {}),
+      ...(cand.elem.sourceLayerId ? { sourceLayerId: String(cand.elem.sourceLayerId) } : {}),
+      ...(cand.elem.sourceLayerTitle ? { sourceLayerTitle: String(cand.elem.sourceLayerTitle) } : {}),
+      ...(cand.elem.sourceLayerScale ? { sourceLayerScale: String(cand.elem.sourceLayerScale) } : {}),
+      ...(cand.elem.sourceLayerRealm ? { sourceLayerRealm: String(cand.elem.sourceLayerRealm) } : {})
     });
   }
 
@@ -527,7 +568,8 @@ export function assembleWorkingContext(
       maxLoreTokens,
       loreTokensUsed,
       loreBudgetPercent
-    }
+    },
+    ...(layerStack ? { layerSummary: formatLayerStackSummaryForPrompt(layerStack) } : {})
   };
 
   return { payload, nextStickyState };
@@ -593,8 +635,13 @@ export function buildPartitionedStoryPrompt(
     payload.activeElements.length > 0
       ? payload.activeElements
           .map(
-            (el) =>
-              `- [${el.assetType} | ${el.assetId} | scope=${el.scope} | mode=${el.triggerMode} | sticky=${el.stickyTurnsRemaining} | pri=${el.priority}] ${el.title}: ${el.snippet}`
+            (el) => {
+              const layerMeta =
+                el.layerDirection && el.layerDirection !== 'self'
+                  ? ` | layer=${el.layerDirection}${el.sourceLayerTitle ? ` (${el.sourceLayerTitle})` : ''}`
+                  : '';
+              return `- [${el.assetType} | ${el.assetId} | scope=${el.scope} | mode=${el.triggerMode} | sticky=${el.stickyTurnsRemaining} | pri=${el.priority}${layerMeta}] ${el.title}: ${el.snippet}`;
+            }
           )
           .join('\n')
       : '- No active campaign-local elements triggered this turn.';
@@ -626,8 +673,13 @@ export function buildPartitionedStoryPrompt(
 
   const hifiBlock = hifiAnchorLine ? `\n=== HI-FI VISUAL ANCHOR ===\n${hifiAnchorLine}` : '';
 
+  const layerSummaryBlock = payload.layerSummary
+    ? `=== NARRATIVE LAYER STACK & ACTIVE REALMS ===\n${payload.layerSummary}`
+    : '';
+
   const userPrompt = [
     `=== SCENE: ${sceneTitle} (Turn ${payload.turnIndex}, Mode: ${payload.playMode}) ===`,
+    layerSummaryBlock,
     `=== LAYER 2: FACTUAL ELEMENT TRAITS (${payload.tokenBudget.loreTokensUsed}/${payload.tokenBudget.maxLoreTokens} tokens, <=25% cap) ===`,
     layer2TraitsBlock,
     '=== LIVE SCENE METERS ===',

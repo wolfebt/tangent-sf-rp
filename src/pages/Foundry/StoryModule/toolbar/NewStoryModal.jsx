@@ -1,15 +1,31 @@
 import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { useDirtyModalClose } from '../../../../hooks/useDirtyModalClose';
+import {
+  NARRATIVE_SCALE_TIERS,
+  NARRATIVE_REALM_TYPES
+} from '../../../../utils/narrativeLayerGraph.js';
 
-export default function NewStoryModal({ isOpen, onClose, onCreateStory }) {
+export default function NewStoryModal({
+  isOpen,
+  onClose,
+  onCreateStory,
+  storyCatalog = [],
+  defaultParentStoryId = ''
+}) {
   const [newStoryTitle, setNewStoryTitle] = useState('New Story Module');
+  const [scaleTier, setScaleTier] = useState('world');
+  const [realmType, setRealmType] = useState('prime');
+  const [parentStoryId, setParentStoryId] = useState(defaultParentStoryId || '');
 
   useEffect(() => {
     if (isOpen) {
       setNewStoryTitle('New Story Module');
+      setScaleTier('world');
+      setRealmType('prime');
+      setParentStoryId(defaultParentStoryId || '');
     }
-  }, [isOpen]);
+  }, [isOpen, defaultParentStoryId]);
 
   const isDirty = Boolean(newStoryTitle.trim() && newStoryTitle.trim() !== 'New Story Module');
 
@@ -25,7 +41,17 @@ export default function NewStoryModal({ isOpen, onClose, onCreateStory }) {
 
   const handleSubmit = () => {
     if (newStoryTitle.trim()) {
-      onCreateStory(newStoryTitle.trim());
+      const hasCustomLayers =
+        scaleTier !== 'world' || realmType !== 'prime' || Boolean(parentStoryId);
+      if (hasCustomLayers) {
+        onCreateStory(newStoryTitle.trim(), '', {
+          scaleTier,
+          realmType,
+          parentStoryId: parentStoryId || null
+        });
+      } else {
+        onCreateStory(newStoryTitle.trim());
+      }
       onClose();
     }
   };
@@ -69,6 +95,62 @@ export default function NewStoryModal({ isOpen, onClose, onCreateStory }) {
             placeholder="e.g. Operation Voidfall"
           />
         </div>
+        <div className="grid grid-cols-2 gap-2 text-xs">
+          <label className="flex flex-col gap-1">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              Scale Tier
+            </span>
+            <select
+              aria-label="New Story Scale Tier"
+              value={scaleTier}
+              onChange={(e) => setScaleTier(e.target.value)}
+              className="bg-slate-950 border border-slate-700 text-slate-100 px-2 py-1.5 rounded-lg text-xs outline-none"
+            >
+              {NARRATIVE_SCALE_TIERS.map((tier) => (
+                <option key={tier.id} value={tier.id}>
+                  {tier.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              Realm Type
+            </span>
+            <select
+              aria-label="New Story Realm Type"
+              value={realmType}
+              onChange={(e) => setRealmType(e.target.value)}
+              className="bg-slate-950 border border-slate-700 text-slate-100 px-2 py-1.5 rounded-lg text-xs outline-none"
+            >
+              {NARRATIVE_REALM_TYPES.map((realm) => (
+                <option key={realm.id} value={realm.id}>
+                  {realm.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {Array.isArray(storyCatalog) && storyCatalog.length > 0 && (
+          <label className="flex flex-col gap-1 text-xs">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              Nest Under Parent Collection (Optional)
+            </span>
+            <select
+              aria-label="Nest Under Parent Collection"
+              value={parentStoryId}
+              onChange={(e) => setParentStoryId(e.target.value)}
+              className="bg-slate-950 border border-slate-700 text-slate-100 px-2.5 py-1.5 rounded-lg text-xs outline-none"
+            >
+              <option value="">None (Standalone Root Collection)</option>
+              {storyCatalog.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.projectName || s.title || s.id}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <div className="flex justify-end gap-2 pt-2">
           <button
             type="button"

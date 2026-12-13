@@ -187,7 +187,16 @@ export function cloneToWorkingCopy(element, storyName = 'story') {
     ...(element.guidance ? { guidance: deepCloneSafe(element.guidance) } : {}),
     ...(element.assetHub ? { assetHub: deepCloneSafe(element.assetHub) } : {}),
     ...(element.tags ? { tags: deepCloneSafe(element.tags) } : {}),
-    ...(element.customFields ? { customFields: deepCloneSafe(element.customFields) } : {})
+    ...(element.customFields ? { customFields: deepCloneSafe(element.customFields) } : {}),
+    ...(element.layerDirection ? { layerDirection: element.layerDirection } : {}),
+    ...(element.sourceLayerId ? { sourceLayerId: element.sourceLayerId } : {}),
+    ...(element.sourceLayerTitle ? { sourceLayerTitle: element.sourceLayerTitle } : {}),
+    ...(element.sourceLayerScale ? { sourceLayerScale: element.sourceLayerScale } : {}),
+    ...(element.sourceLayerRealm ? { sourceLayerRealm: element.sourceLayerRealm } : {}),
+    ...(element.layerDistance !== undefined ? { layerDistance: element.layerDistance } : {}),
+    ...(element.layerPriorityOffset !== undefined ? { layerPriorityOffset: element.layerPriorityOffset } : {}),
+    ...(element.layerSyncStatus ? { layerSyncStatus: element.layerSyncStatus } : {}),
+    ...(element.overridesElementId ? { overridesElementId: element.overridesElementId } : {})
   };
 
   if (baseType.includes('persona') || baseType.includes('character') || baseType.includes('npc')) {

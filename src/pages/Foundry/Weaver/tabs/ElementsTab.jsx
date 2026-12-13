@@ -89,10 +89,13 @@ export function stripElementMentionFromContent(content, elem) {
 export default function ElementsTab({ activeNode, onToggleElementLink }) {
   const { 
     elementsCatalog, 
+    layerStack = null,
     updateSavedElement,
     deleteSavedElement,
+    promoteElementToLayer,
     isStoryReadOnly = false
   } = useStory();
+  const parentLayerTarget = layerStack?.up?.[0] || null;
   const { dbData } = useDBM() || { dbData: {} };
   const { personaRoster = [], publicCatalog = [] } = useFolio() || {};
 
@@ -1032,6 +1035,25 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
                                 {elem.sourceLabel}
                               </span>
                             )}
+                            {elem.layerDirection && elem.layerDirection !== 'self' && (
+                              <span
+                                className={`text-[8.5px] px-1.5 py-0.5 rounded-full border font-bold uppercase ${
+                                  elem.layerDirection === 'up'
+                                    ? 'bg-sky-950/70 border-sky-500/40 text-sky-300'
+                                    : elem.layerDirection === 'side'
+                                    ? 'bg-fuchsia-950/70 border-fuchsia-500/40 text-fuchsia-300'
+                                    : 'bg-amber-950/70 border-amber-500/40 text-amber-300'
+                                }`}
+                                title={`Inherited from ${elem.sourceLayerTitle || 'mounted layer'}`}
+                              >
+                                {elem.layerDirection.toUpperCase()} · {elem.sourceLayerTitle || elem.sourceLayerScale || 'Layer'}
+                              </span>
+                            )}
+                            {elem.layerSyncStatus === 'local_override' && (
+                              <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold uppercase">
+                                OVERRIDE
+                              </span>
+                            )}
                             {linked && (
                               <span className="text-[9px] text-cyan-400 font-bold inline-flex items-center gap-0.5" title="Linked to active scenario">
                                 <CheckCircle2 size={10} />
@@ -1053,10 +1075,24 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
                                 useAdeStore.getState().setEditingElement(elem);
                               }}
                               className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
-                              title="Edit in Element Forge"
+                              title={elem.isInheritedReadOnly ? 'Edit as Local Layer Override' : 'Edit in Element Forge'}
                             >
                               <Edit3 size={12} />
                             </button>
+                            {parentLayerTarget && !elem.isInheritedReadOnly && !elem.isCortexAsset && !elem.isFolioPersona && typeof promoteElementToLayer === 'function' && (
+                              <button
+                                type="button"
+                                disabled={isStoryReadOnly}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  promoteElementToLayer(elem.id, parentLayerTarget.storyId);
+                                }}
+                                className="px-1.5 py-0.5 rounded bg-sky-950/60 hover:bg-sky-900/70 disabled:opacity-40 border border-sky-500/40 text-[9px] text-sky-300 font-bold uppercase transition-colors cursor-pointer"
+                                title={`Promote "${elem.title}" to parent layer "${parentLayerTarget.title}"`}
+                              >
+                                Promote
+                              </button>
+                            )}
                             {elem.isPinnedToModule && (elem.isCortexAsset || elem.isFolioPersona) ? (
                               <button
                                 type="button"
@@ -1070,7 +1106,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
                               >
                                 Unpin
                               </button>
-                            ) : !elem.isCortexAsset && !elem.isFolioPersona && !elem.fields?.dbmRef ? (
+                            ) : !elem.isInheritedReadOnly && !elem.isCortexAsset && !elem.isFolioPersona && !elem.fields?.dbmRef ? (
                               <button
                                 type="button"
                                 disabled={isStoryReadOnly}
@@ -1137,6 +1173,25 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
                             {elem.sourceLabel}
                           </span>
                         )}
+                        {elem.layerDirection && elem.layerDirection !== 'self' && (
+                          <span
+                            className={`text-[8.5px] px-1.5 py-0.5 rounded-full border font-bold uppercase ${
+                              elem.layerDirection === 'up'
+                                ? 'bg-sky-950/70 border-sky-500/40 text-sky-300'
+                                : elem.layerDirection === 'side'
+                                ? 'bg-fuchsia-950/70 border-fuchsia-500/40 text-fuchsia-300'
+                                : 'bg-amber-950/70 border-amber-500/40 text-amber-300'
+                            }`}
+                            title={`Inherited from ${elem.sourceLayerTitle || 'mounted layer'}`}
+                          >
+                            {elem.layerDirection.toUpperCase()} · {elem.sourceLayerTitle || elem.sourceLayerScale || 'Layer'}
+                          </span>
+                        )}
+                        {elem.layerSyncStatus === 'local_override' && (
+                          <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold uppercase">
+                            OVERRIDE
+                          </span>
+                        )}
                       </div>
                       <div className="flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity shrink-0">
                         {linked && (
@@ -1166,10 +1221,24 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
                           useAdeStore.getState().setEditingElement(elem);
                         }}
                         className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
-                        title="Edit in Element Forge"
+                        title={elem.isInheritedReadOnly ? 'Edit as Local Layer Override' : 'Edit in Element Forge'}
                       >
                         <Edit3 size={12} />
                       </button>
+                      {parentLayerTarget && !elem.isInheritedReadOnly && !elem.isCortexAsset && !elem.isFolioPersona && typeof promoteElementToLayer === 'function' && (
+                        <button
+                          type="button"
+                          disabled={isStoryReadOnly}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            promoteElementToLayer(elem.id, parentLayerTarget.storyId);
+                          }}
+                          className="px-1.5 py-0.5 rounded bg-sky-950/60 hover:bg-sky-900/70 disabled:opacity-40 border border-sky-500/40 text-[9px] text-sky-300 font-bold uppercase transition-colors cursor-pointer"
+                          title={`Promote "${elem.title}" to parent layer "${parentLayerTarget.title}"`}
+                        >
+                          Promote
+                        </button>
+                      )}
                       {elem.isPinnedToModule && (elem.isCortexAsset || elem.isFolioPersona) ? (
                         <button
                           type="button"
@@ -1184,7 +1253,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
                         >
                           Unpin
                         </button>
-                      ) : !elem.isCortexAsset && !elem.isFolioPersona && !elem.fields?.dbmRef ? (
+                      ) : !elem.isInheritedReadOnly && !elem.isCortexAsset && !elem.isFolioPersona && !elem.fields?.dbmRef ? (
                         <button
                           type="button"
                           disabled={isStoryReadOnly}

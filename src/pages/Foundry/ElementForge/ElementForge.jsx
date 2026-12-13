@@ -630,7 +630,8 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
       showToast,
       isStoryReadOnly: Boolean(isStoryReadOnly),
       fromEditModal: true,
-      isAdmin: Boolean(isAdmin)
+      isAdmin: Boolean(isAdmin),
+      activeStoryId: universeState?.id || null
     });
     if (!res) return null;
     if (options?.closeAfter !== false) {
@@ -1440,7 +1441,7 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                               ? 'bg-purple-950/80 text-purple-200 border-purple-500/50 shadow-sm'
                               : (el.isCortexAsset || el.fields?.dbmRef || el.dbmRef || el.dbmId || el.fields?.dbmId || el.dbmSyncStatus === 'synced')
                               ? 'bg-cyan-950/80 text-cyan-300 border-cyan-500/50 shadow-sm' 
-                              : el.dbmSyncStatus === 'local_override'
+                              : (el.dbmSyncStatus === 'local_override' || el.layerSyncStatus === 'local_override')
                               ? 'bg-amber-950/60 text-amber-300 border-amber-500/40'
                               : 'bg-slate-900 text-slate-400 border-slate-700'
                           }`}>
@@ -1448,10 +1449,24 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                               ? '🪪 Folio'
                               : (el.isCortexAsset || el.fields?.dbmRef || el.dbmRef || el.dbmId || el.fields?.dbmId || el.dbmSyncStatus === 'synced')
                               ? '⚡ Cortex'
-                              : el.dbmSyncStatus === 'local_override'
+                              : (el.dbmSyncStatus === 'local_override' || el.layerSyncStatus === 'local_override')
                               ? '▲ Override'
                               : '○ Module'}
                           </span>
+                          {el.layerDirection && el.layerDirection !== 'self' && (
+                            <span
+                              className={`text-[8.5px] font-mono px-1.5 py-0.5 rounded-full border uppercase font-bold ${
+                                el.layerDirection === 'up'
+                                  ? 'bg-sky-950/70 text-sky-300 border-sky-500/40'
+                                  : el.layerDirection === 'side'
+                                  ? 'bg-fuchsia-950/70 text-fuchsia-300 border-fuchsia-500/40'
+                                  : 'bg-amber-950/70 text-amber-300 border-amber-500/40'
+                              }`}
+                              title={`Inherited from ${el.sourceLayerTitle || 'mounted layer'}`}
+                            >
+                              {el.layerDirection.toUpperCase()} · {el.sourceLayerTitle || el.sourceLayerScale || 'Layer'}
+                            </span>
+                          )}
                         </div>
                         
                         {previewPitch && (
@@ -1463,7 +1478,7 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
 
                       <div className="flex justify-between items-center pt-3 border-t border-slate-700/50 mt-3 shrink-0">
                         <span className="text-[10px] text-slate-500 uppercase tracking-widest font-semibold font-mono truncate max-w-[115px]">
-                          {el.isPinnedToModule ? '📌 In Module' : el.isFolioPersona ? 'Folio Roster' : el.isCortexAsset ? 'OmniCortex' : 'Module Draft'}
+                          {el.isPinnedToModule ? '📌 In Module' : el.isFolioPersona ? 'Folio Roster' : el.isCortexAsset ? 'OmniCortex' : el.isInheritedReadOnly ? (el.sourceLayerTitle || 'Layer Asset') : 'Module Draft'}
                         </span>
                         <ElementCardActions
                           el={el}
@@ -1540,7 +1555,7 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                                     ? 'bg-purple-950/80 text-purple-200 border-purple-500/50 shadow-sm'
                                     : (el.isCortexAsset || el.fields?.dbmRef || el.dbmRef || el.dbmId || el.fields?.dbmId || el.dbmSyncStatus === 'synced')
                                     ? 'bg-cyan-950/80 text-cyan-300 border-cyan-500/50 shadow-sm' 
-                                    : el.dbmSyncStatus === 'local_override'
+                                    : (el.dbmSyncStatus === 'local_override' || el.layerSyncStatus === 'local_override')
                                     ? 'bg-amber-950/60 text-amber-300 border-amber-500/40'
                                     : 'bg-slate-900 text-slate-400 border-slate-700'
                                 }`}>
@@ -1548,13 +1563,27 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                                     ? '🪪 Folio'
                                     : (el.isCortexAsset || el.fields?.dbmRef || el.dbmRef || el.dbmId || el.fields?.dbmId || el.dbmSyncStatus === 'synced')
                                     ? '⚡ Cortex'
-                                    : el.dbmSyncStatus === 'local_override'
+                                    : (el.dbmSyncStatus === 'local_override' || el.layerSyncStatus === 'local_override')
                                     ? '▲ Override'
                                     : '○ Module'}
                                 </span>
+                                {el.layerDirection && el.layerDirection !== 'self' && (
+                                  <span
+                                    className={`ml-1 text-[8.5px] font-mono px-1.5 py-0.5 rounded-full border uppercase font-bold ${
+                                      el.layerDirection === 'up'
+                                        ? 'bg-sky-950/70 text-sky-300 border-sky-500/40'
+                                        : el.layerDirection === 'side'
+                                        ? 'bg-fuchsia-950/70 text-fuchsia-300 border-fuchsia-500/40'
+                                        : 'bg-amber-950/70 text-amber-300 border-amber-500/40'
+                                    }`}
+                                    title={`Inherited from ${el.sourceLayerTitle || 'mounted layer'}`}
+                                  >
+                                    {el.layerDirection.toUpperCase()}
+                                  </span>
+                                )}
                               </td>
                               <td className="py-3 px-4 whitespace-nowrap text-[10px] text-slate-400 uppercase tracking-wider">
-                                {el.isPinnedToModule ? '📌 In Module' : el.isFolioPersona ? 'Folio Roster' : el.isCortexAsset ? 'OmniCortex' : 'Module Draft'}
+                                {el.isPinnedToModule ? '📌 In Module' : el.isFolioPersona ? 'Folio Roster' : el.isCortexAsset ? 'OmniCortex' : el.isInheritedReadOnly ? (el.sourceLayerTitle || 'Layer Asset') : 'Module Draft'}
                               </td>
                               <td className="py-3 px-4 text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                                 <ElementCardActions
@@ -1651,7 +1680,8 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
               showToast,
               isStoryReadOnly: Boolean(isStoryReadOnly),
               fromEditModal: false,
-              isAdmin: Boolean(isAdmin)
+              isAdmin: Boolean(isAdmin),
+              activeStoryId: universeState?.id || null
             });
             if (persisted) {
               showToast?.({

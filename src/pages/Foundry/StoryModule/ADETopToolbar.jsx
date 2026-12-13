@@ -7,6 +7,7 @@
  */
 
 import React, { useEffect } from 'react';
+import { Layers } from 'lucide-react';
 import { useStory } from '../../../context/CampaignContext';
 import { useAdeStore } from '../store/adeStore';
 import { useShallow } from 'zustand/react/shallow';
@@ -42,7 +43,18 @@ export default function ADETopToolbar({
   onExportMarkdown,
   onExportPDF
 }) {
-  const { universeState, elementsCatalog, cronicle, activeMapId, isDirty, cloudSyncStatus, confirmIfDirty, triggerStorySave } = useStory();
+  const {
+    universeState,
+    layerStack,
+    openStory,
+    elementsCatalog,
+    cronicle,
+    activeMapId,
+    isDirty,
+    cloudSyncStatus,
+    confirmIfDirty,
+    triggerStorySave
+  } = useStory();
   const {
     studioMode,
     setStudioMode,
@@ -54,7 +66,8 @@ export default function ADETopToolbar({
     setViewportSplit,
     isTreeExpanded,
     setIsTreeExpanded,
-    setPreflightTelemetry
+    setPreflightTelemetry,
+    setModal
   } = useAdeStore(
     useShallow((s) => ({
       studioMode: s.studioMode,
@@ -67,9 +80,15 @@ export default function ADETopToolbar({
       setViewportSplit: s.setViewportSplit,
       isTreeExpanded: s.isTreeExpanded,
       setIsTreeExpanded: s.setIsTreeExpanded,
-      setPreflightTelemetry: s.setPreflightTelemetry
+      setPreflightTelemetry: s.setPreflightTelemetry,
+      setModal: s.setModal
     }))
   );
+
+  const mountedLayerCount =
+    (layerStack?.up?.length || 0) +
+    (layerStack?.side?.filter((s) => s.active)?.length || 0) +
+    (layerStack?.down?.length || 0);
 
   const moduleHealth = useModuleHealth(universeState, elementsCatalog);
 
@@ -125,6 +144,21 @@ export default function ADETopToolbar({
             Settings
           </button>
         )}
+        {setModal && (
+          <button
+            type="button"
+            onClick={() => setModal('layers', true)}
+            className={`px-2 py-1 rounded-lg border text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer ${
+              mountedLayerCount > 0
+                ? 'bg-cyan-950/70 hover:bg-cyan-900/80 border-cyan-500/40 text-cyan-200'
+                : 'bg-slate-900/90 hover:bg-slate-800 border-slate-800 text-slate-300 hover:text-cyan-300'
+            }`}
+            title="Manage Up / Side / Down Narrative Layers & Parallel Realms"
+          >
+            <Layers size={11} className="text-cyan-400" />
+            <span>Layers{mountedLayerCount > 0 ? ` (${mountedLayerCount})` : ''}</span>
+          </button>
+        )}
       </div>
 
       {/* ── ZONE 2: INTERACTIVE BREADCRUMB & HIERARCHY NAVIGATION (Center) ── */}
@@ -137,6 +171,9 @@ export default function ADETopToolbar({
           activeElement={activeElement}
           storyTitle={storyTitle}
           scenarios={universeState?.scenarios}
+          layerStack={layerStack}
+          onOpenStory={openStory}
+          onOpenLayersModal={() => setModal?.('layers', true)}
           onSwitchView={onSwitchView}
           onSelectScenarioWorkspaceTab={onSelectScenarioWorkspaceTab}
           onSelectScenario={onSelectScenario}

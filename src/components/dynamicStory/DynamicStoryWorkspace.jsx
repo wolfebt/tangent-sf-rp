@@ -120,6 +120,7 @@ export default function DynamicStoryWorkspace({
   const campaign = useCampaign() || {};
   const {
     universeState = {},
+    layerStack = null,
     elementsCatalog = [],
     activeScenarioId,
     setActiveScenarioId,
@@ -195,6 +196,7 @@ export default function DynamicStoryWorkspace({
     return createDefaultSceneMeters(activeScene);
   });
   const [stickyState, setStickyState] = useState({});
+  const [layerFilters, setLayerFilters] = useState({ up: true, side: true, down: true });
   const [guidanceGems, setGuidanceGems] = useState(initialGuidanceGems);
 
   // Sync any newly added catalog items into standalone workingCopies without overwriting local edits
@@ -210,7 +212,29 @@ export default function DynamicStoryWorkspace({
         const key = copy.sourceElementId || copy.id;
         const existing = existingBySource.get(key);
         if (existing) {
-          merged.push(existing);
+          if (
+            existing.layerDirection !== copy.layerDirection ||
+            existing.sourceLayerId !== copy.sourceLayerId ||
+            existing.sourceLayerTitle !== copy.sourceLayerTitle ||
+            existing.sourceLayerScale !== copy.sourceLayerScale ||
+            existing.sourceLayerRealm !== copy.sourceLayerRealm ||
+            existing.layerDistance !== copy.layerDistance ||
+            existing.layerPriorityOffset !== copy.layerPriorityOffset
+          ) {
+            changed = true;
+            merged.push({
+              ...existing,
+              layerDirection: copy.layerDirection,
+              sourceLayerId: copy.sourceLayerId,
+              sourceLayerTitle: copy.sourceLayerTitle,
+              sourceLayerScale: copy.sourceLayerScale,
+              sourceLayerRealm: copy.sourceLayerRealm,
+              layerDistance: copy.layerDistance,
+              layerPriorityOffset: copy.layerPriorityOffset
+            });
+          } else {
+            merged.push(existing);
+          }
         } else {
           changed = true;
           merged.push(copy);
@@ -291,7 +315,9 @@ export default function DynamicStoryWorkspace({
       stickyState,
       guidanceGems,
       sceneMeters,
-      excludeGmSecrets
+      excludeGmSecrets,
+      layerStack,
+      layerFilters
     });
     return res.payload;
   }, [
@@ -306,7 +332,9 @@ export default function DynamicStoryWorkspace({
     stickyState,
     guidanceGems,
     sceneMeters,
-    excludeGmSecrets
+    excludeGmSecrets,
+    layerStack,
+    layerFilters
   ]);
 
   const hifiAnchor = useMemo(
@@ -458,7 +486,9 @@ export default function DynamicStoryWorkspace({
         guidanceGems,
         bastionResolvedOutcome: bastionOutcome,
         sceneMeters,
-        excludeGmSecrets
+        excludeGmSecrets,
+        layerStack,
+        layerFilters
       });
 
       // 3. Build 3-Role Partitioned Prompt (AIME-Narrator, Gem-NPC, Gem-Director)
@@ -1138,6 +1168,11 @@ export default function DynamicStoryWorkspace({
         onAddSceneMeter={handleAddSceneMeter}
         onRemoveSceneMeter={handleRemoveSceneMeter}
         onImportMetersJson={handleImportMetersJson}
+        layerStack={layerStack}
+        layerFilters={layerFilters}
+        onToggleLayerFilter={(dir) =>
+          setLayerFilters((prev) => ({ ...prev, [dir]: !(prev?.[dir] !== false) }))
+        }
       />
     </div>
   );

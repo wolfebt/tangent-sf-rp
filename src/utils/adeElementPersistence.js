@@ -17,6 +17,7 @@ import {
   consolidateAdeElementToCortexPayload,
   convertPersonaElementToFolio
 } from './cortexAdeAssetBridge.js';
+import { stripTransientLayerFields } from './narrativeLayerGraph.js';
 
 /**
  * Sanitizes an ADE element document ID so untrusted imported IDs cannot inject
@@ -47,7 +48,9 @@ export async function persistAdeElement({
   isStoryReadOnly = false,
   fromEditModal,
   isAdmin,
-  allowOmnicortexMutation
+  allowOmnicortexMutation,
+  activeStoryId = null,
+  editInSourceLayer = false
 } = {}) {
   if (!element || typeof element !== 'object') return null;
 
@@ -60,11 +63,22 @@ export async function persistAdeElement({
   }
 
   const resolvedId = sanitizeElementDocId(element.id);
+  const cleanBase = stripTransientLayerFields(element);
   const normalized = {
-    ...element,
+    ...cleanBase,
     id: resolvedId,
-    type: normalizeElementType(element.type)
+    type: normalizeElementType(cleanBase.type)
   };
+  const isInheritedFromOtherLayer = Boolean(
+    !editInSourceLayer &&
+    (element.isInheritedReadOnly ||
+      (activeStoryId &&
+        cleanBase.storyId &&
+        cleanBase.storyId !== activeStoryId &&
+        !cleanBase.isPublic))
+  );
+  const inheritedSourceStoryId =
+    cleanBase.inheritedFromStoryId || element.sourceLayerId || cleanBase.storyId || null;
 
   const findExistingModuleElement = () =>
     (elementsCatalog || []).find(
@@ -157,6 +171,36 @@ export async function persistAdeElement({
       isFolioPersona: true,
       ...(savedFolioDocId ? { folioDocId: savedFolioDocId } : {})
     };
+  }
+
+  // 1b. Non-Destructive Layer Override Fork for Inherited Story Layer Elements (Up / Side / Down)
+  if (isInheritedFromOtherLayer && activeStoryId) {
+    const sourceId = normalized.overridesElementId || normalized.id;
+    const overrideId = sanitizeElementDocId(`elem_override_${activeStoryId}_${sourceId}`);
+    const overrideRecord = stripTransientLayerFields({
+      ...normalized,
+      id: overrideId,
+      storyId: activeStoryId,
+      overridesElementId: sourceId,
+      inheritedFromStoryId: inheritedSourceStoryId,
+      layerSyncStatus: 'local_override',
+      isPublic: false
+    });
+    if (typeof updateSavedElement === 'function') {
+      const modSaved = await updateSavedElement(overrideId, overrideRecord);
+      if (modSaved === false || modSaved === null) {
+        showToast?.({
+          type: 'error',
+          text: `Failed to save local layer override for "${overrideRecord.title || 'Element'}".`
+        });
+        return null;
+      }
+    }
+    showToast?.({
+      type: 'info',
+      text: `Saved "${overrideRecord.title || 'Element'}" as a local layer override (source layer unchanged).`
+    });
+    return overrideRecord;
   }
 
   // 2. OmniCortex / Codex Consolidated Asset Persistence

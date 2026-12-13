@@ -27,6 +27,10 @@ export interface InjectedLoreEntry {
   allocatedTokens: number;
   snippet: string;
   rawElement: any;
+  layerDirection?: string;
+  sourceLayerTitle?: string;
+  sourceLayerScale?: string;
+  sourceLayerRealm?: string;
 }
 
 export interface LorebookScanOptions {
@@ -42,6 +46,15 @@ export interface LorebookScanOptions {
     maxRecursionPasses?: number;
     enableRecursiveScanning?: boolean;
     enablePrefixCaching?: boolean;
+    includeUpLayers?: boolean;
+    includeSideLayers?: boolean;
+    includeDownLayers?: boolean;
+    layerPriorityModifiers?: {
+      self?: number;
+      down?: number;
+      side?: number;
+      up?: number;
+    };
   };
 }
 
@@ -426,6 +439,15 @@ export function scanDynamicLorebook({
   const rawPasses = typeof config.maxRecursionPasses === 'number' ? config.maxRecursionPasses : 3;
   const maxRecursionPasses = Math.max(1, Math.min(3, rawPasses)); // Strictly capped at 1 to 3 passes
   const enableRecursiveScanning = config.enableRecursiveScanning !== false;
+  const includeUpLayers = config.includeUpLayers !== false;
+  const includeSideLayers = config.includeSideLayers !== false;
+  const includeDownLayers = config.includeDownLayers !== false;
+  const layerPriorityMods = {
+    self: config.layerPriorityModifiers?.self ?? 0,
+    down: config.layerPriorityModifiers?.down ?? -4,
+    side: config.layerPriorityModifiers?.side ?? -6,
+    up: config.layerPriorityModifiers?.up ?? -10
+  };
 
   const validCatalog = Array.isArray(catalog) ? catalog : [];
   let candidateCount = 0;
@@ -452,6 +474,19 @@ export function scanDynamicLorebook({
   for (const elem of validCatalog) {
     if (!elem || !elem.id) continue;
     if (excludeGmSecrets && (elem.isHidden || elem.isGmOnly || elem.fields?.playerVisible === false)) {
+      suppressedCount++;
+      continue;
+    }
+    const layerDir = elem.layerDirection;
+    if (layerDir === 'up' && !includeUpLayers) {
+      suppressedCount++;
+      continue;
+    }
+    if (layerDir === 'side' && !includeSideLayers) {
+      suppressedCount++;
+      continue;
+    }
+    if (layerDir === 'down' && !includeDownLayers) {
       suppressedCount++;
       continue;
     }
@@ -486,7 +521,15 @@ export function scanDynamicLorebook({
     const speakerFilter = normalizeSpeakerFilter(lorebook.speakerFilter || fields.speakerFilter) || 'any';
     const rawPri = lorebook.priority ?? fields.loreScanPriority;
     const parsedPri = rawPri !== undefined && rawPri !== '' ? Number(rawPri) : NaN;
-    const priority = Number.isFinite(parsedPri) ? parsedPri : 50;
+    const basePriority = Number.isFinite(parsedPri) ? parsedPri : 50;
+    const layerKey: 'self' | 'down' | 'side' | 'up' =
+      layerDir === 'up' || layerDir === 'side' || layerDir === 'down' ? layerDir : 'self';
+    const layerDistancePenalty =
+      layerKey === 'up' ? Math.max(0, (Number(elem.layerDistance) || 1) - 1) * 2 : 0;
+    const customLayerOffset = Number.isFinite(Number(elem.layerPriorityOffset))
+      ? Number(elem.layerPriorityOffset)
+      : layerPriorityMods[layerKey];
+    const priority = basePriority + (layerDir && layerDir !== 'self' ? customLayerOffset - layerDistancePenalty : 0);
     const budgetTokens = Number(lorebook.budgetTokens ?? fields.loreBudgetTokens) || 250;
 
     eligibleElements.push({
@@ -540,7 +583,11 @@ export function scanDynamicLorebook({
         priority: candidate.priority,
         allocatedTokens: tokens,
         snippet,
-        rawElement: candidate.elem
+        rawElement: candidate.elem,
+        ...(candidate.elem.layerDirection ? { layerDirection: candidate.elem.layerDirection } : {}),
+        ...(candidate.elem.sourceLayerTitle ? { sourceLayerTitle: candidate.elem.sourceLayerTitle } : {}),
+        ...(candidate.elem.sourceLayerScale ? { sourceLayerScale: candidate.elem.sourceLayerScale } : {}),
+        ...(candidate.elem.sourceLayerRealm ? { sourceLayerRealm: candidate.elem.sourceLayerRealm } : {})
       });
     } else {
       remainingCandidates.push(candidate);
@@ -572,7 +619,11 @@ export function scanDynamicLorebook({
           priority: candidate.priority,
           allocatedTokens: tokens,
           snippet,
-          rawElement: candidate.elem
+          rawElement: candidate.elem,
+          ...(candidate.elem.layerDirection ? { layerDirection: candidate.elem.layerDirection } : {}),
+          ...(candidate.elem.sourceLayerTitle ? { sourceLayerTitle: candidate.elem.sourceLayerTitle } : {}),
+          ...(candidate.elem.sourceLayerScale ? { sourceLayerScale: candidate.elem.sourceLayerScale } : {}),
+          ...(candidate.elem.sourceLayerRealm ? { sourceLayerRealm: candidate.elem.sourceLayerRealm } : {})
         });
       } else {
         candidatesForPass3.push(candidate);
@@ -603,7 +654,11 @@ export function scanDynamicLorebook({
               priority: candidate.priority,
               allocatedTokens: tokens,
               snippet,
-              rawElement: candidate.elem
+              rawElement: candidate.elem,
+              ...(candidate.elem.layerDirection ? { layerDirection: candidate.elem.layerDirection } : {}),
+              ...(candidate.elem.sourceLayerTitle ? { sourceLayerTitle: candidate.elem.sourceLayerTitle } : {}),
+              ...(candidate.elem.sourceLayerScale ? { sourceLayerScale: candidate.elem.sourceLayerScale } : {}),
+              ...(candidate.elem.sourceLayerRealm ? { sourceLayerRealm: candidate.elem.sourceLayerRealm } : {})
             });
           }
         }
@@ -649,7 +704,11 @@ export function scanDynamicLorebook({
     ];
 
     for (const item of injectedEntries) {
-      lines.push(`• [${item.type}] "${item.title}" (Matched via ${item.triggerMatched}, Pass ${item.passMatched}, Pri ${item.priority}):`);
+      const layerTag =
+        item.layerDirection && item.layerDirection !== 'self'
+          ? ` [${String(item.layerDirection).toUpperCase()} · ${item.sourceLayerRealm && item.sourceLayerRealm !== 'prime' ? item.sourceLayerRealm : (item.sourceLayerScale || 'layer')}: ${item.sourceLayerTitle || 'Layer'}]`
+          : '';
+      lines.push(`• [${item.type}] "${item.title}"${layerTag} (Matched via ${item.triggerMatched}, Pass ${item.passMatched}, Pri ${item.priority}):`);
       lines.push(`  ${item.snippet}`);
     }
 

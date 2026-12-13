@@ -501,12 +501,24 @@ export function normalizeStoryModuleElement(el, options = {}) {
   }
   const rawType = el.type || 'Custom';
   const canonicalType = normalizeElementType(rawType);
+  const isInheritedLayer = Boolean(el.isInheritedReadOnly || (el.layerDirection && el.layerDirection !== 'self'));
   const next = {
     ...el,
     originalType: el.originalType || rawType,
     type: canonicalType,
-    sourceOrigin: el.sourceOrigin || 'module',
-    isPinnedToModule: true
+    sourceOrigin: el.sourceOrigin || (isInheritedLayer && el.layerDirection ? `layer_${el.layerDirection}` : 'module'),
+    isPinnedToModule: isInheritedLayer ? false : true,
+    ...(el.layerDirection !== undefined ? { layerDirection: el.layerDirection } : {}),
+    ...(el.sourceLayerId !== undefined ? { sourceLayerId: el.sourceLayerId } : {}),
+    ...(el.sourceLayerTitle !== undefined ? { sourceLayerTitle: el.sourceLayerTitle } : {}),
+    ...(el.sourceLayerScale !== undefined ? { sourceLayerScale: el.sourceLayerScale } : {}),
+    ...(el.sourceLayerRealm !== undefined ? { sourceLayerRealm: el.sourceLayerRealm } : {}),
+    ...(el.layerDistance !== undefined ? { layerDistance: el.layerDistance } : {}),
+    ...(el.layerPriorityOffset !== undefined ? { layerPriorityOffset: el.layerPriorityOffset } : {}),
+    ...(el.isInheritedReadOnly !== undefined ? { isInheritedReadOnly: el.isInheritedReadOnly } : {}),
+    ...(el.overridesElementId !== undefined ? { overridesElementId: el.overridesElementId } : {}),
+    ...(el.inheritedFromStoryId !== undefined ? { inheritedFromStoryId: el.inheritedFromStoryId } : {}),
+    ...(el.layerSyncStatus !== undefined ? { layerSyncStatus: el.layerSyncStatus } : {})
   };
 
   if (canonicalType === 'Property') {

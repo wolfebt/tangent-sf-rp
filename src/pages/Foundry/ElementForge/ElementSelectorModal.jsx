@@ -247,7 +247,8 @@ export const ElementSelectorModal = ({
       showToast,
       isStoryReadOnly: Boolean(storyContext?.isStoryReadOnly),
       fromEditModal: true,
-      isAdmin: Boolean(isAdmin)
+      isAdmin: Boolean(isAdmin),
+      activeStoryId: storyContext?.universeState?.id || null
     });
     if (!res) return null;
     if (onSelect) {

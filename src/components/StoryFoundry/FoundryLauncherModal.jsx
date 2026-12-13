@@ -131,7 +131,8 @@ const FoundryLauncherModal = ({ isOpen, onClose, initialTab = 'stories' }) => {
       showToast: (payload) => toast(typeof payload === 'string' ? { type: 'info', text: payload } : payload),
       isStoryReadOnly: Boolean(isStoryReadOnly),
       fromEditModal: true,
-      isAdmin: Boolean(isAdmin)
+      isAdmin: Boolean(isAdmin),
+      activeStoryId: universeState?.id || null
     });
     if (!res) return null;
     if (options?.closeAfter !== false) {

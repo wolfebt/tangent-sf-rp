@@ -122,7 +122,7 @@ export function useElementAssets() {
  */
 export function useStoryAssets() {
   const navigate = useNavigate();
-  const { universeState, activeScenarioId, setActiveScenarioId } = useStory();
+  const { universeState, layerStack = null, activeScenarioId, setActiveScenarioId } = useStory();
 
   const flatScenarios = useMemo(() => {
     return flattenScenariosTree(universeState?.scenarios || []);
@@ -147,6 +147,7 @@ export function useStoryAssets() {
 
   return {
     story: universeState,
+    layerStack,
     list,
     activeScenarioId,
     getById,

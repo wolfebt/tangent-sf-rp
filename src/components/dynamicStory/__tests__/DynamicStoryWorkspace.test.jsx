@@ -141,6 +141,8 @@ vi.mock('../../../pages/Foundry/store/adeStore', () => ({
 
 import ADENavRail from '../../../pages/Foundry/StoryModule/ADENavRail';
 import DynamicStoryWorkspace from '../DynamicStoryWorkspace';
+import { assembleWorkingContext, buildPartitionedStoryPrompt } from '../../../engine/story/workingContextAssembler.ts';
+import { resolveNarrativeLayerStack } from '../../../utils/narrativeLayerGraph.js';
 
 describe('ADE Dynamic Story — Navigation & Bicameral Workspace', () => {
   beforeEach(() => {
@@ -248,5 +250,103 @@ describe('ADE Dynamic Story — Navigation & Bicameral Workspace', () => {
     expect(hoisted.applyVTTStatusConditionsMock).not.toHaveBeenCalled();
     expect(hoisted.updateSavedElementMock).not.toHaveBeenCalled();
     expect(hoisted.deleteSavedElementMock).not.toHaveBeenCalled();
+  });
+
+  it('3. assembleWorkingContext weights self > down > side > up within 25% budget and injects layer stack summary into prompt', () => {
+    const univ = {
+      id: 'story_univ',
+      projectName: 'Tangent Universe',
+      narrativeLayers: { scaleTier: 'universe', realmType: 'prime', layerAxioms: 'Void jump requires beacon lock.' }
+    };
+    const dream = {
+      id: 'story_dream',
+      projectName: 'Dream Veil',
+      narrativeLayers: { scaleTier: 'dimension', realmType: 'dream', layerAxioms: 'Thoughts reshape corridors.' }
+    };
+    const city = {
+      id: 'story_city',
+      projectName: 'Spire City',
+      narrativeLayers: {
+        scaleTier: 'city',
+        realmType: 'prime',
+        parentStoryId: 'story_univ',
+        parallelLayers: [{ storyId: 'story_dream', relation: 'dimension', realmType: 'dream', active: true }]
+      }
+    };
+    const layerStack = resolveNarrativeLayerStack(city, [univ, dream, city]);
+
+    const workingCopies = [
+      {
+        id: 'wc_up',
+        sourceElementId: 'el_up',
+        title: 'Beacon Axiom',
+        type: 'Custom',
+        scope: 'entity',
+        triggers: ['corridor'],
+        priority: 50,
+        layerDirection: 'up',
+        sourceLayerTitle: 'Tangent Universe',
+        sourceLayerScale: 'universe',
+        layerPriorityOffset: -10,
+        fields: { description: 'Global beacon rule.' }
+      },
+      {
+        id: 'wc_side',
+        sourceElementId: 'el_side',
+        title: 'Dream Echo',
+        type: 'Custom',
+        scope: 'entity',
+        triggers: ['corridor'],
+        priority: 50,
+        layerDirection: 'side',
+        sourceLayerTitle: 'Dream Veil',
+        sourceLayerRealm: 'dream',
+        layerPriorityOffset: -6,
+        fields: { description: 'Dream echo shimmer.' }
+      },
+      {
+        id: 'wc_self',
+        sourceElementId: 'el_self',
+        title: 'Corridor Guard',
+        type: 'Persona',
+        scope: 'entity',
+        triggers: ['corridor'],
+        priority: 50,
+        layerDirection: 'self',
+        sourceLayerTitle: 'Spire City',
+        layerPriorityOffset: 0,
+        fields: { description: 'Local Spire sentinel.' }
+      }
+    ];
+
+    const { payload } = assembleWorkingContext({
+      campaignId: 'story_city',
+      playerInput: 'I step into the corridor.',
+      workingCopies,
+      layerStack,
+      activeContextBudgetTokens: 2000
+    });
+
+    expect(payload.tokenBudget.maxLoreTokens).toBe(500);
+    expect(payload.tokenBudget.loreTokensUsed).toBeLessThanOrEqual(500);
+    expect(payload.activeElements.map((e) => e.assetId)).toEqual(['el_self', 'el_side', 'el_up']);
+
+    const promptSpec = buildPartitionedStoryPrompt(payload, {
+      playerInput: 'I step into the corridor.',
+      sceneTitle: 'Spire Corridor'
+    });
+    expect(promptSpec.userPrompt).toContain('NARRATIVE LAYER STACK & ACTIVE REALMS');
+    expect(promptSpec.userPrompt).toContain('Void jump requires beacon lock.');
+    expect(promptSpec.userPrompt).toContain('layer=side (Dream Veil)');
+
+    const filtered = assembleWorkingContext({
+      campaignId: 'story_city',
+      playerInput: 'I step into the corridor.',
+      workingCopies,
+      layerStack,
+      layerFilters: { up: false, side: true, down: true }
+    });
+    expect(filtered.payload.activeElements.some((e) => e.assetId === 'el_up')).toBe(false);
+    expect(filtered.payload.activeElements.some((e) => e.assetId === 'el_side')).toBe(true);
   });
 });

@@ -13,6 +13,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { AudioService } from './audioService.js';
 import { sanitizeMapForSpectator } from '../utils/spectatorSanitizer.js';
 import { stripGmSecretHtmlBlocks, sanitizeScenarioForOperator } from '../utils/gmSecretSanitizer.js';
+import { stripTransientLayerFields } from '../utils/narrativeLayerGraph.js';
 
 export { stripGmSecretHtmlBlocks };
 
@@ -41,7 +42,15 @@ const TRANSIENT_EXTERNAL_KEYS = [
   'isOmnicortex',
   'isFolioExternal',
   'isMcmPersona',
-  'isReadOnlyExternal'
+  'isReadOnlyExternal',
+  'layerDirection',
+  'sourceLayerId',
+  'sourceLayerTitle',
+  'sourceLayerScale',
+  'sourceLayerRealm',
+  'layerDistance',
+  'isInheritedReadOnly',
+  'layerPriorityOffset'
 ];
 
 function stripOperatorSecretsFromElement(elem) {
@@ -233,9 +242,10 @@ export function buildModulePackagePayload(universeState = {}, elementsCatalog = 
     },
     scenarios,
     creativeState,
+    ...(universeState?.narrativeLayers ? { narrativeLayers: universeState.narrativeLayers } : {}),
     maps,
     stages: Array.isArray(universeState?.stages) ? universeState.stages : [],
-    elements: elementsCatalog,
+    elements: (elementsCatalog || []).map((el) => stripTransientLayerFields(el)),
     ...(referencedSnapshots.length > 0 ? { referencedSnapshots } : {}),
     galleryModifiers: modifiers,
     cronicle
@@ -425,6 +435,7 @@ export function hydrateModuleIntoCampaign(parsedData, handlers = {}) {
     saveStageManifest,
     updateCreativeState,
     updateCronicle,
+    updateStoryLayers,
     existingMaps = [],
     existingScenarios = [],
     existingElements = [],
@@ -618,6 +629,15 @@ export function hydrateModuleIntoCampaign(parsedData, handlers = {}) {
       });
       results.stagesImported++;
     });
+  }
+
+  // 6c. Restore narrativeLayers config if included
+  if (
+    parsedData.narrativeLayers &&
+    typeof parsedData.narrativeLayers === 'object' &&
+    typeof updateStoryLayers === 'function'
+  ) {
+    updateStoryLayers(parsedData.narrativeLayers);
   }
 
   AudioService.playCriticalChime(true);

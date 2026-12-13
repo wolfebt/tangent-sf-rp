@@ -21,6 +21,7 @@ import VttCompilerModal from '../../../components/StoryFoundry/VttCompilerModal'
 import ModulePackageModal from '../../../components/StoryFoundry/ModulePackageModal';
 import { ArtistHubModal } from '../../../components/StoryFoundry/ArtistHubModal';
 import CommandPaletteModal from './CommandPaletteModal';
+import NarrativeLayersModal from './NarrativeLayersModal';
 import { generateScratchbookMarkdown } from './scratchbookService';
 import { persistAdeElement } from '../../../utils/adeElementPersistence';
 import { useAuth } from '../../../context/AuthContext';
@@ -42,6 +43,10 @@ export default function FoundryModalHost({
   activeNode,
   activeMap,
   universeState,
+  layerStack = null,
+  storyCatalog = [],
+  publicStoryCatalog = [],
+  allElementsCatalog = [],
   elementsCatalog = [],
   dbData = {},
   folioRoster = [],
@@ -65,6 +70,15 @@ export default function FoundryModalHost({
   saveStageManifest,
   updateCreativeState,
   updateCronicle,
+  updateStoryLayers,
+  setParentStory,
+  mountParallelLayer,
+  unmountParallelLayer,
+  toggleParallelLayerActive,
+  mountChildLayer,
+  unmountChildLayer,
+  createChildStory,
+  openStory,
   acceptPendingDelta,
   acceptAllPendingDeltas,
   rejectPendingDelta,
@@ -89,6 +103,7 @@ export default function FoundryModalHost({
   const isModuleExportOpen = Boolean(modals.moduleExport);
   const isModuleImportOpen = Boolean(modals.moduleImport);
   const isCommandPaletteOpen = Boolean(modals.commandPalette);
+  const isLayersModalOpen = Boolean(modals.layers);
 
   const unifiedCatalogForExport = React.useMemo(() => {
     if (!isModuleExportOpen && !isModuleImportOpen) return elementsCatalog;
@@ -227,7 +242,8 @@ export default function FoundryModalHost({
               showToast,
               isStoryReadOnly: Boolean(isStoryReadOnly),
               fromEditModal: true,
-              isAdmin
+              isAdmin,
+              activeStoryId: universeState?.id || null
             });
             if (!res) return null;
             if (options?.closeAfter !== false) {
@@ -380,6 +396,7 @@ export default function FoundryModalHost({
                 updateStory,
                 updateCreativeState,
                 updateCronicle,
+                updateStoryLayers,
                 existingMaps: universeState?.maps || [],
                 existingScenarios: universeState?.scenarios || [],
                 existingElements: elementsCatalog || [],
@@ -411,6 +428,28 @@ export default function FoundryModalHost({
           onSwitchView={onSwitchView}
           onToggleSplitView={onToggleSplitView}
           onOpenModal={(key) => setModal(key, true)}
+        />
+      )}
+
+      {isLayersModalOpen && (
+        <NarrativeLayersModal
+          isOpen={isLayersModalOpen}
+          onClose={() => setModal('layers', false)}
+          universeState={universeState}
+          layerStack={layerStack}
+          storyCatalog={storyCatalog}
+          publicStoryCatalog={publicStoryCatalog}
+          allElementsCatalog={allElementsCatalog}
+          isStoryReadOnly={Boolean(isStoryReadOnly)}
+          onUpdateStoryLayers={updateStoryLayers}
+          onSetParentStory={setParentStory}
+          onMountParallelLayer={mountParallelLayer}
+          onUnmountParallelLayer={unmountParallelLayer}
+          onToggleParallelLayerActive={toggleParallelLayerActive}
+          onMountChildLayer={mountChildLayer}
+          onUnmountChildLayer={unmountChildLayer}
+          onCreateChildStory={createChildStory}
+          onOpenStory={openStory}
         />
       )}
 

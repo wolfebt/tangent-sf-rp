@@ -31,6 +31,9 @@ export default function ToolbarBreadcrumb({
   activeElement = null,
   storyTitle = null,
   scenarios = null,
+  layerStack = null,
+  onOpenStory,
+  onOpenLayersModal,
   onSwitchView,
   onSelectScenarioWorkspaceTab,
   onSelectScenario,
@@ -174,7 +177,25 @@ export default function ToolbarBreadcrumb({
         <span className="font-bold uppercase tracking-wider hidden sm:inline">Foundry</span>
       </button>
 
-      {/* Crumb 2: Story Project Title (if present) */}
+      {/* Crumb 2: Ancestor Layer Chain + Active Story Project Title */}
+      {layerStack?.up?.length > 0 &&
+        [...layerStack.up].reverse().map((anc) => (
+          <React.Fragment key={anc.storyId}>
+            <ChevronRight size={10} className="text-slate-600 shrink-0" />
+            <button
+              type="button"
+              onClick={() => {
+                AudioService.playTerminalBeep(1080, 0.02);
+                onOpenStory?.(anc.storyId);
+              }}
+              className="text-sky-300/90 hover:text-sky-200 transition-colors cursor-pointer font-semibold truncate max-w-[110px]"
+              title={`Parent Layer [${anc.scaleTier}]: ${anc.title}`}
+            >
+              {anc.title}
+            </button>
+          </React.Fragment>
+        ))}
+
       {storyTitle && (
         <>
           <ChevronRight size={10} className="text-slate-600 shrink-0" />
@@ -191,6 +212,18 @@ export default function ToolbarBreadcrumb({
           </button>
         </>
       )}
+
+      {layerStack?.side?.filter((s) => s.active).map((sideLayer) => (
+        <button
+          key={sideLayer.storyId}
+          type="button"
+          onClick={() => onOpenLayersModal?.()}
+          className="px-1.5 py-0.2 rounded bg-fuchsia-950/70 hover:bg-fuchsia-900/70 border border-fuchsia-500/40 text-fuchsia-200 text-[9px] font-bold uppercase tracking-wider shrink-0 cursor-pointer"
+          title={`Active Parallel Layer: ${sideLayer.title} (${sideLayer.realmType})`}
+        >
+          {sideLayer.realmType || sideLayer.title}
+        </button>
+      ))}
 
       {/* Crumb 3: Active Workspace View */}
       {activeView !== 'mission_control' && (

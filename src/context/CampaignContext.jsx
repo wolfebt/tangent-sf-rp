@@ -20,8 +20,18 @@ import { initCronicleVttBridge } from '../services/cronicleVttBridge.js';
 import { showToast } from './ToastContext';
 import { showConfirm } from './ConfirmContext';
 import { sanitizeElementDocId } from '../utils/adeElementPersistence';
-import { useAdeStore } from '../pages/Foundry/store/adeStore';
+import { useAdeStore, evaluateConditionExpression } from '../pages/Foundry/store/adeStore';
 import { useStageStore } from '../pages/Foundry/Stage/stageStore';
+import {
+  DEFAULT_NARRATIVE_LAYERS,
+  normalizeStoryLayers,
+  getNextChildScaleTier,
+  stripTransientLayerFields,
+  canSetParentStory,
+  resolveNarrativeLayerStack,
+  resolveLayeredElementsCatalog,
+  resolveLayeredMapsCatalog
+} from '../utils/narrativeLayerGraph.js';
 import {
   moveNodeInTree,
   reorderNodeSiblings,
@@ -93,6 +103,7 @@ const DEFAULT_UNIVERSE_STATE = {
   cronicle: createDefaultCronicleState('Tangent Universe'),
   galleryModifiers: [],
   customTemplates: [],
+  narrativeLayers: { ...DEFAULT_NARRATIVE_LAYERS },
   updatedAt: new Date().toISOString()
 };
 
@@ -185,21 +196,6 @@ export const StoryProvider = ({ children }) => {
   const allElementsCatalogRef = useRef(allElementsCatalog);
   allElementsCatalogRef.current = allElementsCatalog;
   const activeStoryScopeId = universeState?.id || null;
-  const elementsCatalog = useMemo(() => {
-    const merged = new Map();
-    for (const el of allElementsCatalog || []) {
-      if (!el || !el.id) continue;
-      if (!el.storyId || el.storyId === activeStoryScopeId || el.isPublic === true) {
-        merged.set(el.id, el);
-      }
-    }
-    for (const pub of publicElementsCatalog || []) {
-      if (pub && pub.id && pub.isPublic === true && !merged.has(pub.id)) {
-        merged.set(pub.id, pub);
-      }
-    }
-    return Array.from(merged.values());
-  }, [allElementsCatalog, publicElementsCatalog, activeStoryScopeId]);
 
   // Asynchronous StorageService hydration on initial mount
   useEffect(() => {
@@ -273,6 +269,43 @@ export const StoryProvider = ({ children }) => {
   const [isDirty, setIsDirty] = useState(false);
   const [isStoryReadOnly, setIsStoryReadOnly] = useState(false);
   const [publicStoryCatalog, setPublicStoryCatalog] = useState([]);
+  const storyFlags = useAdeStore((s) => s.storyFlags);
+
+  const availableStoriesPool = useMemo(() => {
+    const byId = new Map();
+    for (const s of storyCatalog || []) {
+      if (s?.id) byId.set(s.id, s);
+    }
+    for (const s of publicStoryCatalog || []) {
+      if (s?.id && !byId.has(s.id)) byId.set(s.id, s);
+    }
+    if (universeState?.id) {
+      byId.set(universeState.id, universeState);
+    }
+    return Array.from(byId.values());
+  }, [storyCatalog, publicStoryCatalog, universeState]);
+
+  const layerStack = useMemo(() => {
+    return resolveNarrativeLayerStack(
+      universeState,
+      availableStoriesPool,
+      storyFlags,
+      evaluateConditionExpression
+    );
+  }, [universeState, availableStoriesPool, storyFlags]);
+
+  const elementsCatalog = useMemo(() => {
+    return resolveLayeredElementsCatalog({
+      activeStory: universeState,
+      layerStack,
+      allElementsCatalog,
+      publicElementsCatalog
+    });
+  }, [universeState, layerStack, allElementsCatalog, publicElementsCatalog]);
+
+  const selfElementsCatalog = useMemo(() => {
+    return (elementsCatalog || []).filter((el) => el && el.layerDirection === 'self');
+  }, [elementsCatalog]);
 
   // Helper to confirm action when active workspace has unsaved / dirty changes
   const confirmIfDirty = useCallback(async (actionCallback, customMsg) => {
@@ -1360,12 +1393,13 @@ export const StoryProvider = ({ children }) => {
     try {
       setCloudSyncStatus('syncing');
       const safeId = sanitizeElementDocId(elementNode.id);
+      const cleanElement = stripTransientLayerFields(elementNode);
       const taggedNode = attachCreatorTag(
         {
-          ...elementNode,
+          ...cleanElement,
           id: safeId,
-          storyId: elementNode.storyId !== undefined ? elementNode.storyId : (universeStateRef.current?.id || null),
-          isPublic: Boolean(elementNode.isPublic)
+          storyId: cleanElement.storyId !== undefined ? cleanElement.storyId : (universeStateRef.current?.id || null),
+          isPublic: Boolean(cleanElement.isPublic)
         },
         localStorage.getItem('userHandle'),
         currentUser
@@ -2325,8 +2359,9 @@ export const StoryProvider = ({ children }) => {
   };
 
   // Story Project Catalog Lifecycle Helpers
-  const createNewStory = (name, description = '') => {
+  const createNewStory = (name, description = '', layerOptions = {}) => {
     const newId = `proj_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const openImmediately = layerOptions?.openImmediately !== false;
     unmarkStoryIdDeleted(newId);
     const overviewElem = attachCreatorTag({
       id: `elem_${Date.now()}_1`,
@@ -2337,6 +2372,13 @@ export const StoryProvider = ({ children }) => {
       assetHub: [],
       children: []
     }, localStorage.getItem('userHandle'), currentUser);
+
+    const normalizedLayers = normalizeStoryLayers({
+      narrativeLayers: {
+        ...DEFAULT_NARRATIVE_LAYERS,
+        ...(layerOptions && typeof layerOptions === 'object' ? layerOptions : {})
+      }
+    });
 
     const rawStory = {
       id: newId,
@@ -2357,10 +2399,27 @@ export const StoryProvider = ({ children }) => {
       galleryModifiers: [],
       scripts: [],
       customTemplates: [],
+      narrativeLayers: normalizedLayers,
       isPublic: false,
       updatedAt: new Date().toISOString()
     };
     const newStory = attachCreatorTag(rawStory, localStorage.getItem('userHandle'), currentUser);
+
+    setStoryCatalog(prev => {
+      const updated = [newStory, ...prev.filter(s => s.id !== newId)];
+      storyCatalogRef.current = updated;
+      StorageService.setItem('tangent_story_catalog', updated);
+      return updated;
+    });
+
+    if (currentUser) {
+      const payloadWithOwner = { ...newStory, ownerId: currentUser.uid };
+      setDoc(doc(db, 'user_stories', newId), sanitizeFirestoreData(payloadWithOwner)).catch(e => console.warn(e));
+    }
+
+    if (!openImmediately) {
+      return newStory;
+    }
 
     debouncedSaveRef.current?.cancel();
     treeHistoryRef.current?.reset([overviewElem]);
@@ -2381,18 +2440,6 @@ export const StoryProvider = ({ children }) => {
       store?.setEditingElement?.(null);
       store?.setStoryScope?.(newId);
     } catch {}
-
-    setStoryCatalog(prev => {
-      const updated = [newStory, ...prev.filter(s => s.id !== newId)];
-      storyCatalogRef.current = updated;
-      StorageService.setItem('tangent_story_catalog', updated);
-      return updated;
-    });
-
-    if (currentUser) {
-      const payloadWithOwner = { ...newStory, ownerId: currentUser.uid };
-      setDoc(doc(db, 'user_stories', newId), sanitizeFirestoreData(payloadWithOwner)).catch(e => console.warn(e));
-    }
     return newStory;
   };
 
@@ -2473,7 +2520,36 @@ export const StoryProvider = ({ children }) => {
       return next;
     });
 
-    const remaining = currentCatalog.filter(s => s.id !== storyId);
+    const pruneDeletedLayerRefs = (list) =>
+      (list || []).map((s) => {
+        if (!s?.narrativeLayers) return s;
+        const nl = s.narrativeLayers;
+        const nextParent = nl.parentStoryId === storyId ? null : nl.parentStoryId;
+        const nextParallel = Array.isArray(nl.parallelLayers)
+          ? nl.parallelLayers.filter((m) => m?.storyId !== storyId)
+          : [];
+        const nextChild = Array.isArray(nl.childLayers)
+          ? nl.childLayers.filter((m) => m?.storyId !== storyId)
+          : [];
+        if (
+          nextParent === nl.parentStoryId &&
+          nextParallel.length === (nl.parallelLayers || []).length &&
+          nextChild.length === (nl.childLayers || []).length
+        ) {
+          return s;
+        }
+        return {
+          ...s,
+          narrativeLayers: {
+            ...nl,
+            parentStoryId: nextParent,
+            parallelLayers: nextParallel,
+            childLayers: nextChild
+          }
+        };
+      });
+
+    const remaining = pruneDeletedLayerRefs(currentCatalog.filter(s => s.id !== storyId));
 
     if (isDeletingActive) {
       useAdeStore.getState().closeAllModals?.();
@@ -2541,6 +2617,13 @@ export const StoryProvider = ({ children }) => {
       storyCatalogRef.current = remaining;
       setStoryCatalog(remaining);
       StorageService.setItem('tangent_story_catalog', remaining);
+      const activeId = universeStateRef.current?.id;
+      const prunedActive = activeId ? remaining.find((s) => s?.id === activeId) : null;
+      if (prunedActive && prunedActive !== universeStateRef.current) {
+        universeStateRef.current = prunedActive;
+        setUniverseState(prunedActive);
+        StorageService.setItem('tangent_universe_state', prunedActive);
+      }
     }
 
     // 4. Delete from Firestore user_stories collection
@@ -2770,24 +2853,25 @@ export const StoryProvider = ({ children }) => {
     ) {
       return null;
     }
+    const cleanUpdates = stripTransientLayerFields(updates);
     const resolvedStoryId =
-      updates.storyId !== undefined
-        ? updates.storyId
+      cleanUpdates.storyId !== undefined
+        ? cleanUpdates.storyId
         : (existingElem?.storyId !== undefined ? existingElem.storyId : (universeStateRef.current?.id || null));
     const resolvedIsPublic =
-      updates.isPublic !== undefined ? Boolean(updates.isPublic) : Boolean(existingElem?.isPublic);
+      cleanUpdates.isPublic !== undefined ? Boolean(cleanUpdates.isPublic) : Boolean(existingElem?.isPublic);
 
-    const taggedUpdates = attachCreatorTag(updates, localStorage.getItem('userHandle'), currentUser);
+    const taggedUpdates = attachCreatorTag(cleanUpdates, localStorage.getItem('userHandle'), currentUser);
     const updatedElem = existingElem
-      ? attachCreatorTag({
+      ? attachCreatorTag(stripTransientLayerFields({
           ...existingElem,
           ...taggedUpdates,
           id: safeId,
           storyId: resolvedStoryId,
           isPublic: resolvedIsPublic,
           updatedAt: new Date().toISOString()
-        }, localStorage.getItem('userHandle'), currentUser)
-      : attachCreatorTag({
+        }), localStorage.getItem('userHandle'), currentUser)
+      : attachCreatorTag(stripTransientLayerFields({
           ...taggedUpdates,
           id: safeId,
           storyId: resolvedStoryId,
@@ -2796,7 +2880,7 @@ export const StoryProvider = ({ children }) => {
           authorHandle: currentUser ? getEffectiveUserHandle(currentUser) : 'Local User',
           authorUid: currentUser?.uid || 'local',
           creatorId: taggedUpdates.creatorId || currentUser?.uid || 'local'
-        }, localStorage.getItem('userHandle'), currentUser);
+        }), localStorage.getItem('userHandle'), currentUser);
 
     setAllElementsCatalog(prev => {
       const exists = prev.some(e => e.id === safeId || e.id === elementId);
@@ -3040,6 +3124,190 @@ export const StoryProvider = ({ children }) => {
     setUniverseState(updater);
   }, []);
 
+  // ── MULTI-LAYER NARRATIVE COLLECTIONS (UP / SIDE / DOWN) ACTIONS ──
+  const updateStoryLayers = useCallback((patch) => {
+    if (isStoryReadOnlyRef.current) {
+      showToast?.({ type: 'warning', text: 'Read-only story: clone or unlock project to modify narrative layers.' });
+      return false;
+    }
+    if (!patch || typeof patch !== 'object') return false;
+    let nextStorySnapshot = null;
+    setUniverseState((prev) => {
+      const currentLayers = normalizeStoryLayers(prev);
+      const mergedLayers = normalizeStoryLayers({
+        narrativeLayers: {
+          ...currentLayers,
+          ...patch
+        }
+      });
+      nextStorySnapshot = {
+        ...prev,
+        narrativeLayers: mergedLayers,
+        updatedAt: new Date().toISOString()
+      };
+      return nextStorySnapshot;
+    });
+    if (nextStorySnapshot) {
+      setStoryCatalog((prev) => {
+        const updated = (prev || []).map((s) => (s?.id === nextStorySnapshot.id ? nextStorySnapshot : s));
+        storyCatalogRef.current = updated;
+        StorageService.setItem('tangent_story_catalog', updated);
+        return updated;
+      });
+      StorageService.setItem('tangent_universe_state', nextStorySnapshot);
+    }
+    setIsDirty(true);
+    return true;
+  }, []);
+
+  const setParentStory = useCallback((parentStoryId) => {
+    const activeId = universeStateRef.current?.id;
+    if (!activeId) return false;
+    const candidateId = parentStoryId ? String(parentStoryId).trim() : null;
+    if (!canSetParentStory(availableStoriesPool, activeId, candidateId)) {
+      showToast?.({
+        type: 'warning',
+        text: 'Cannot link parent layer: selecting this story would create a circular ancestor loop.'
+      });
+      return false;
+    }
+    return updateStoryLayers({ parentStoryId: candidateId });
+  }, [availableStoriesPool, updateStoryLayers]);
+
+  const mountParallelLayer = useCallback((storyId, options = {}) => {
+    const activeId = universeStateRef.current?.id;
+    const targetId = typeof storyId === 'string' ? storyId.trim() : '';
+    if (!targetId || targetId === activeId) {
+      showToast?.({ type: 'warning', text: 'Select a different story collection to mount in parallel.' });
+      return false;
+    }
+    const currentLayers = normalizeStoryLayers(universeStateRef.current);
+    const existing = Array.isArray(currentLayers.parallelLayers) ? currentLayers.parallelLayers : [];
+    const nextMount = {
+      storyId: targetId,
+      ...(options.label ? { label: String(options.label).trim() } : {}),
+      relation: options.relation || 'dimension',
+      realmType: options.realmType || 'dream',
+      active: options.active !== false,
+      activationCondition: typeof options.activationCondition === 'string' ? options.activationCondition.trim() : '',
+      includeElements: options.includeElements !== false,
+      includeMaps: options.includeMaps !== false,
+      priorityOffset: Number.isFinite(Number(options.priorityOffset)) ? Number(options.priorityOffset) : -6
+    };
+    const nextParallel = existing.some((m) => m.storyId === targetId)
+      ? existing.map((m) => (m.storyId === targetId ? { ...m, ...nextMount } : m))
+      : [...existing, nextMount];
+    return updateStoryLayers({ parallelLayers: nextParallel });
+  }, [updateStoryLayers]);
+
+  const unmountParallelLayer = useCallback((storyId) => {
+    const currentLayers = normalizeStoryLayers(universeStateRef.current);
+    const nextParallel = (currentLayers.parallelLayers || []).filter((m) => m.storyId !== storyId);
+    return updateStoryLayers({ parallelLayers: nextParallel });
+  }, [updateStoryLayers]);
+
+  const toggleParallelLayerActive = useCallback((storyId, active) => {
+    const currentLayers = normalizeStoryLayers(universeStateRef.current);
+    const nextParallel = (currentLayers.parallelLayers || []).map((m) =>
+      m.storyId === storyId ? { ...m, active: active !== undefined ? Boolean(active) : !(m.active !== false) } : m
+    );
+    return updateStoryLayers({ parallelLayers: nextParallel });
+  }, [updateStoryLayers]);
+
+  const mountChildLayer = useCallback((storyId, options = {}) => {
+    const activeId = universeStateRef.current?.id;
+    const targetId = typeof storyId === 'string' ? storyId.trim() : '';
+    if (!targetId || targetId === activeId) {
+      showToast?.({ type: 'warning', text: 'Cannot mount a story inside itself.' });
+      return false;
+    }
+    const isAncestor = (layerStack?.up || []).some((u) => u.storyId === targetId);
+    if (isAncestor) {
+      showToast?.({ type: 'warning', text: 'Cannot mount an ancestor story as a child layer (cycle).' });
+      return false;
+    }
+    const currentLayers = normalizeStoryLayers(universeStateRef.current);
+    const existing = Array.isArray(currentLayers.childLayers) ? currentLayers.childLayers : [];
+    const nextChildMount = {
+      storyId: targetId,
+      ...(options.label ? { label: String(options.label).trim() } : {}),
+      includeElements: options.includeElements !== false,
+      includeMaps: options.includeMaps !== false
+    };
+    const nextChildren = existing.some((m) => m.storyId === targetId)
+      ? existing.map((m) => (m.storyId === targetId ? { ...m, ...nextChildMount } : m))
+      : [...existing, nextChildMount];
+    return updateStoryLayers({ childLayers: nextChildren });
+  }, [layerStack?.up, updateStoryLayers]);
+
+  const unmountChildLayer = useCallback((storyId) => {
+    const currentLayers = normalizeStoryLayers(universeStateRef.current);
+    const nextChildren = (currentLayers.childLayers || []).filter((m) => m.storyId !== storyId);
+    return updateStoryLayers({ childLayers: nextChildren });
+  }, [updateStoryLayers]);
+
+  const createChildStory = useCallback((name, options = {}) => {
+    if (isStoryReadOnlyRef.current) {
+      showToast?.({ type: 'warning', text: 'Read-only story: unlock or clone project before creating sub-stories.' });
+      return null;
+    }
+    const parentStory = universeStateRef.current;
+    const parentCfg = normalizeStoryLayers(parentStory);
+    const childScale = options.scaleTier || getNextChildScaleTier(parentCfg.scaleTier);
+    const childRealm = options.realmType || parentCfg.realmType || 'prime';
+    const created = createNewStory(name || 'New Sub-Story', options.description || '', {
+      scaleTier: childScale,
+      realmType: childRealm,
+      realmLabel: options.realmLabel || '',
+      parentStoryId: parentStory?.id || null,
+      openImmediately: options.openImmediately !== undefined ? Boolean(options.openImmediately) : true
+    });
+    if (created?.id && options.openImmediately === false) {
+      mountChildLayer(created.id, { label: created.projectName });
+    }
+    return created;
+  }, [mountChildLayer]);
+
+  const promoteElementToLayer = useCallback(async (elementId, targetStoryId) => {
+    if (isStoryReadOnlyRef.current || !elementId || !targetStoryId) return null;
+    const sourceElem =
+      (allElementsCatalogRef.current || []).find((e) => e && e.id === elementId) ||
+      (elementsCatalog || []).find((e) => e && e.id === elementId);
+    if (!sourceElem) return null;
+    const targetStory = availableStoriesPool.find((s) => s?.id === targetStoryId);
+    if (!targetStory) return null;
+    const targetIsOwned =
+      !targetStory.ownerId ||
+      targetStory.ownerId === 'local' ||
+      (currentUser && (targetStory.ownerId === currentUser.uid || targetStory.creatorId === currentUser.uid));
+    if (!targetIsOwned) {
+      showToast?.({ type: 'warning', text: 'Cannot promote element into a read-only story you do not own.' });
+      return null;
+    }
+    const newId = sanitizeElementDocId(`elem_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`);
+    const promoted = attachCreatorTag(
+      stripTransientLayerFields({
+        ...sourceElem,
+        id: newId,
+        storyId: targetStoryId,
+        overridesElementId: null,
+        inheritedFromStoryId: null,
+        layerSyncStatus: 'promoted',
+        updatedAt: new Date().toISOString()
+      }),
+      localStorage.getItem('userHandle'),
+      currentUser
+    );
+    const saved = await updateSavedElement(newId, promoted);
+    if (saved) {
+      showToast?.({
+        type: 'success',
+        text: `Promoted "${promoted.title || 'Element'}" to layer "${targetStory.projectName || targetStory.title || targetStoryId}".`
+      });
+    }
+    return saved;
+  }, [availableStoriesPool, currentUser, elementsCatalog]);
+
   const actionsRef = useRef({});
   actionsRef.current = {
     setUniverseState: guardedSetUniverseState,
@@ -3136,7 +3404,16 @@ export const StoryProvider = ({ children }) => {
     setSaveStatus,
     triggerSave,
     forceSaveNow,
-    publishSpectatorMap
+    publishSpectatorMap,
+    updateStoryLayers,
+    setParentStory,
+    mountParallelLayer,
+    unmountParallelLayer,
+    toggleParallelLayerActive,
+    mountChildLayer,
+    unmountChildLayer,
+    createChildStory,
+    promoteElementToLayer
   };
 
   const stableActions = useMemo(() => ({
@@ -3234,7 +3511,16 @@ export const StoryProvider = ({ children }) => {
     setSaveStatus: (...args) => actionsRef.current.setSaveStatus(...args),
     triggerSave: (...args) => actionsRef.current.triggerSave(...args),
     forceSaveNow: (...args) => actionsRef.current.forceSaveNow(...args),
-    publishSpectatorMap: (...args) => actionsRef.current.publishSpectatorMap(...args)
+    publishSpectatorMap: (...args) => actionsRef.current.publishSpectatorMap(...args),
+    updateStoryLayers: (...args) => actionsRef.current.updateStoryLayers(...args),
+    setParentStory: (...args) => actionsRef.current.setParentStory(...args),
+    mountParallelLayer: (...args) => actionsRef.current.mountParallelLayer(...args),
+    unmountParallelLayer: (...args) => actionsRef.current.unmountParallelLayer(...args),
+    toggleParallelLayerActive: (...args) => actionsRef.current.toggleParallelLayerActive(...args),
+    mountChildLayer: (...args) => actionsRef.current.mountChildLayer(...args),
+    unmountChildLayer: (...args) => actionsRef.current.unmountChildLayer(...args),
+    createChildStory: (...args) => actionsRef.current.createChildStory(...args),
+    promoteElementToLayer: (...args) => actionsRef.current.promoteElementToLayer(...args)
   }), []);
 
   const canUndoScenarioTree = treeHistoryRef.current.canUndo;
@@ -3242,22 +3528,22 @@ export const StoryProvider = ({ children }) => {
   const galleryModifiers = universeState?.galleryModifiers || [];
 
   const allMaps = useMemo(() => {
-    const byId = new Map();
-    (universeState?.maps || []).forEach(m => {
-      if (m?.id) byId.set(m.id, m);
+    return resolveLayeredMapsCatalog({
+      activeStory: universeState,
+      layerStack,
+      mapsCatalog,
+      allStories: availableStoriesPool
     });
-    (mapsCatalog || []).forEach(m => {
-      if (m?.id && !byId.has(m.id)) byId.set(m.id, m);
-    });
-    return Array.from(byId.values());
-  }, [universeState?.maps, mapsCatalog]);
+  }, [universeState, layerStack, mapsCatalog, availableStoriesPool]);
 
   const value = useMemo(() => ({
     ...stableActions,
     universeState,
+    layerStack,
     galleryModifiers,
     storyCatalog,
     elementsCatalog,
+    selfElementsCatalog,
     allElementsCatalog,
     publicElementsCatalog,
     mapsCatalog,
@@ -3280,9 +3566,11 @@ export const StoryProvider = ({ children }) => {
   }), [
     stableActions,
     universeState,
+    layerStack,
     galleryModifiers,
     storyCatalog,
     elementsCatalog,
+    selfElementsCatalog,
     allElementsCatalog,
     publicElementsCatalog,
     mapsCatalog,

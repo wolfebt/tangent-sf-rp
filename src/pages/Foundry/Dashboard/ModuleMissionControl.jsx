@@ -92,6 +92,7 @@ export default function ModuleMissionControl({
   // Context state
   const { 
     universeState, 
+    layerStack = null,
     storyCatalog = [], 
     openStory, 
     createNewStory, 
@@ -987,6 +988,24 @@ export default function ModuleMissionControl({
               {scriptedNpcsCount}s
             </span>
           </div>
+
+          {/* 5. Narrative Layers Pill */}
+          <button
+            type="button"
+            onClick={() => setModal?.('layers', true)}
+            className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-950/90 hover:bg-cyan-950/60 border border-slate-800 hover:border-cyan-500/40 transition-colors cursor-pointer"
+            title="Manage Up / Side / Down Narrative Layers & Parallel Realms"
+          >
+            <Layers size={11} className="text-cyan-400 shrink-0" />
+            <span className="text-[10px] text-cyan-200 font-bold uppercase">
+              {layerStack?.self?.scaleTier || 'world'}
+            </span>
+            {((layerStack?.up?.length || 0) + (layerStack?.side?.filter((s) => s.active)?.length || 0) + (layerStack?.down?.length || 0)) > 0 && (
+              <span className="text-[9px] text-cyan-300 bg-cyan-950/80 px-1 py-0.2 rounded border border-cyan-500/30">
+                +{(layerStack?.up?.length || 0) + (layerStack?.side?.filter((s) => s.active)?.length || 0) + (layerStack?.down?.length || 0)}
+              </span>
+            )}
+          </button>
         </div>
 
         {/* Right Deck: Consolidated Stage, Diagnostics & Tactical Tools Pulldown */}

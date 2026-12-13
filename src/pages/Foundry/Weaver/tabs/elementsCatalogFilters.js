@@ -17,7 +17,10 @@ export const SOURCE_LABELS = {
   module: 'Story Module',
   cortex: 'OmniCortex / Codex',
   folio: 'Persona Folio',
-  public: 'Public / Shared'
+  public: 'Public / Shared',
+  layer_up: 'Parent / Ancestor Layer',
+  layer_side: 'Parallel / Dimensional',
+  layer_down: 'Sub-Story Layer'
 };
 
 function cleanRelationalPrefix(raw) {
@@ -57,8 +60,17 @@ export function getElementSources(elem) {
   const isCortex = Boolean(elem.isCortexAsset || elem.sourceOrigin === 'omnicortex');
   const isFolio = Boolean(elem.isFolioPersona || elem.sourceOrigin === 'folio');
   const isPublic = Boolean(elem.isPublicShared);
+  const layerDir = elem.layerDirection;
+  const isInheritedLayer = Boolean(
+    elem.isInheritedReadOnly ||
+    layerDir === 'up' ||
+    layerDir === 'side' ||
+    layerDir === 'down'
+  );
 
-  if (elem.isPinnedToModule || (!isCortex && !isFolio && !isPublic)) {
+  if (isInheritedLayer && (layerDir === 'up' || layerDir === 'side' || layerDir === 'down')) {
+    sources.push(`layer_${layerDir}`);
+  } else if (elem.isPinnedToModule || (!isCortex && !isFolio && !isPublic)) {
     sources.push('module');
   }
   if (isCortex) {
