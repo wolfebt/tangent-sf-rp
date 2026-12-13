@@ -18,6 +18,7 @@ import FoundryModalHost from './FoundryModalHost';
 import { MobileTacticalBlocker } from '../../../components/StoryFoundry/MobileTacticalBlocker';
 import { useIsMobile } from '../../../hooks/useIsMobile';
 const MapMaker = React.lazy(() => import('../MapMaker/MapMaker'));
+const DynamicStoryWorkspace = React.lazy(() => import('../../../components/dynamicStory/DynamicStoryWorkspace'));
 import { useStory } from '../../../context/CampaignContext';
 import { useAuth } from '../../../context/AuthContext';
 import { useDBM } from '../../../context/DBMContext';
@@ -304,9 +305,8 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
         resolvedView = 'stage';
         setStageWorkspaceTab('encounters');
       }
-      else if (v === 'interactive') {
-        resolvedView = 'scenarios';
-        setScenarioWorkspaceTab('play');
+      else if (v === 'dynamicStory' || v === 'dynamic-story' || v === 'dynamic_story' || v === 'dynamicstory' || v === 'interactive') {
+        resolvedView = 'dynamicStory';
       }
       else if (v === 'gems') {
         resolvedView = 'scenarios';
@@ -331,7 +331,7 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
   useEffect(() => {
     const v = viewParam?.toLowerCase();
     const t = tabParam?.toLowerCase();
-    const isNonScenarioView = v && ['stage', 'live', 'vtt', 'map', 'elements', 'gallery', 'mission_control', 'dashboard', 'aime', 'presets', 'scripts', 'encounters'].includes(v);
+    const isNonScenarioView = v && ['stage', 'live', 'vtt', 'map', 'elements', 'gallery', 'mission_control', 'dashboard', 'aime', 'presets', 'scripts', 'encounters', 'dynamicstory', 'dynamic-story', 'dynamic_story'].includes(v);
     const isStageOnlyTab = t && ['run', 'setup', 'encounters', 'loot', 'audio', 'assets', 'scripts', 'presets'].includes(t);
     if (tabParam && !isNonScenarioView && !isStageOnlyTab) {
       const resolvedTab = (tabParam === 'canvas' || tabParam === 'manuscript' || tabParam === 'weaver') ? 'write' : tabParam;
@@ -393,9 +393,8 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
     } else if (newView === 'control-panel' || newView === 'tactical') {
       resolvedView = 'stage';
       resolvedTargetTab = 'encounters';
-    } else if (newView === 'interactive') {
-      resolvedView = 'scenarios';
-      resolvedTargetTab = 'play';
+    } else if (newView === 'dynamicStory' || newView === 'dynamic-story' || newView === 'dynamic_story' || newView === 'interactive') {
+      resolvedView = 'dynamicStory';
     } else if (newView === 'gems' || newView === 'brainstorm') {
       resolvedView = 'scenarios';
       resolvedTargetTab = 'brainstorm';
@@ -609,6 +608,8 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
                   handleSwitchView('scripts');
                 } else if (pillar === 'assets') {
                   handleSwitchView('elements');
+                } else if (pillar === 'dynamic_story') {
+                  handleSwitchView('dynamicStory');
                 } else if (pillar === 'stage' || pillar === 'live_director') {
                   handleSwitchView('stage', pillar === 'live_director' ? 'run' : 'setup');
                 }
@@ -684,6 +685,23 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
               activeElementType={activeElementType}
               onSelectElementType={setActiveElementType}
             />
+          </div>
+        )}
+
+        {/* VIEW 5: DYNAMIC STORY (Bicameral BASTION/AIME Engine) */}
+        {activeView === 'dynamicStory' && (
+          <div className="flex-1 min-w-0 h-full overflow-hidden">
+            <React.Suspense fallback={
+              <div className="flex items-center justify-center h-full bg-[#080c14] text-purple-300 font-mono text-xs">
+                <span>Loading Dynamic Story Workspace...</span>
+              </div>
+            }>
+              <DynamicStoryWorkspace
+                activeNode={activeNode}
+                onSelectScenario={handleSelectScenario}
+                onSwitchView={handleSwitchView}
+              />
+            </React.Suspense>
           </div>
         )}
 

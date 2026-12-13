@@ -216,6 +216,7 @@ export function App() {
                                 <Route path="/vtt" element={<StageView defaultRole="operative" />} />
                                 <Route path="/spectator/:mapId" element={<PlayerSpectatorView />} />
                                 <Route path="/foundry/*" element={<FoundryApp />} />
+                                <Route path="/ade/dynamic-story" element={<SearchPreservingRedirect to="/foundry?view=dynamicStory" />} />
                                 <Route path="/ade/*" element={<SearchPreservingRedirect to="/foundry" />} />
                                 <Route path="/ade" element={<SearchPreservingRedirect to="/foundry" />} />
                                 <Route path="/ade-studio/*" element={<SearchPreservingRedirect to="/foundry" />} />

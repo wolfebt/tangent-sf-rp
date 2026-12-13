@@ -779,3 +779,140 @@ export function validateAndCommitActionRequest({
   };
 }
 
+export interface BastionResolvedOutcome {
+  checkType: string;
+  rollResult: number;
+  d1: number;
+  d2: number;
+  attributeScore: number;
+  skillRank: number;
+  targetCR: number;
+  margin: number;
+  outcome: 'Critical Triumph' | 'Success' | 'Failure' | 'Critical Fumble' | 'Refused';
+  stateDeltas: string[];
+  mandate: AdeStructuralMandate;
+  locked: true;
+}
+
+export interface DynamicStoryGateParams extends ActionCheckParams {
+  targetSlug?: string;
+}
+
+/**
+ * Resolves a Dynamic Story action deterministically via BASTION 2d10 rules and
+ * zero-centered attribute math (average 0, positive higher, negative lower)
+ * BEFORE AIME receives any narrative prompt.
+ */
+export function resolveDynamicStoryBastionGate(
+  params: DynamicStoryGateParams = {}
+): BastionResolvedOutcome {
+  const zeroCenteredAttr =
+    params.attributeScore !== undefined && Number.isFinite(Number(params.attributeScore))
+      ? Number(params.attributeScore)
+      : 0;
+  const resolvedSkillRank =
+    params.skillRank !== undefined && Number.isFinite(Number(params.skillRank))
+      ? Number(params.skillRank)
+      : params.operative?.skills
+        ? resolveSkillRank(params.operative.skills, params.skillName || '') ?? 0
+        : 0;
+  const resolvedCR = Number(
+    params.targetCR ?? params.difficultyCr ?? params.targetDC ?? 14
+  );
+
+  const mandate = adjudicateActionCheck({
+    ...params,
+    attributeScore: zeroCenteredAttr,
+    skillRank: resolvedSkillRank,
+    targetCR: resolvedCR
+  });
+
+  const dice = mandate.diceSummary;
+  const skillLabel = dice?.skillName || params.skillName || 'General';
+  const totalMod = (dice?.attrMod ?? zeroCenteredAttr) + (dice?.skillRank ?? resolvedSkillRank) + (dice?.miscMod ?? 0);
+  const signedMod = totalMod >= 0 ? `+${totalMod}` : `${totalMod}`;
+  const checkType = `2d10 + ${skillLabel} (${signedMod}) vs CR ${dice?.targetDC ?? resolvedCR}`;
+  const rollResult = dice?.totalCheck ?? 0;
+
+  let outcome: BastionResolvedOutcome['outcome'] = 'Success';
+  if (mandate.systemIntent === 'REFUSE_ACTION') outcome = 'Refused';
+  else if (mandate.systemIntent === 'CRITICAL_TRIUMPH') outcome = 'Critical Triumph';
+  else if (mandate.systemIntent === 'CRITICAL_FUMBLE') outcome = 'Critical Fumble';
+  else if (mandate.systemIntent === 'EXECUTE_FAILURE') outcome = 'Failure';
+
+  const stateDeltas: string[] = [];
+  const rawSlug = (
+    params.targetSlug ||
+    (typeof params.targetEntity === 'string' ? params.targetEntity : params.targetEntity?.title || params.targetEntity?.name) ||
+    ''
+  )
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+
+  const isSocial = /persua|diplom|etiquette|negotiat|intimidat|bribe|deceiv|charisma/i.test(
+    `${skillLabel} ${params.actionText || params.actionDescription || ''}`
+  );
+  if (isSocial && rawSlug) {
+    if (outcome === 'Critical Triumph') stateDeltas.push(`npc_disposition_${rawSlug}:+2`);
+    else if (outcome === 'Success') stateDeltas.push(`npc_disposition_${rawSlug}:+1`);
+    else if (outcome === 'Failure') stateDeltas.push(`npc_disposition_${rawSlug}:-1`);
+    else if (outcome === 'Critical Fumble') stateDeltas.push(`npc_disposition_${rawSlug}:-2`);
+  }
+
+  if (mandate.mechanicalOutcomes.damageDealt) {
+    stateDeltas.push(`damage:${mandate.mechanicalOutcomes.damageDealt}`);
+  }
+  if (mandate.mechanicalOutcomes.shieldsDelta) {
+    stateDeltas.push(`shields:${mandate.mechanicalOutcomes.shieldsDelta}`);
+  }
+  if (mandate.mechanicalOutcomes.hpDelta) {
+    stateDeltas.push(`hp:${mandate.mechanicalOutcomes.hpDelta}`);
+  }
+  if (mandate.mechanicalOutcomes.alarmRaised) {
+    stateDeltas.push('meter_threat_clock:+1');
+  }
+  if (Array.isArray(mandate.mechanicalOutcomes.conditionsApplied)) {
+    for (const cond of mandate.mechanicalOutcomes.conditionsApplied) {
+      stateDeltas.push(`condition:${cond}`);
+    }
+  }
+  if (mandate.mechanicalOutcomes.flagUpdates) {
+    for (const [fk, fv] of Object.entries(mandate.mechanicalOutcomes.flagUpdates)) {
+      stateDeltas.push(`flag:${fk}=${String(fv)}`);
+    }
+  }
+
+  return Object.freeze({
+    checkType,
+    rollResult,
+    d1: dice?.dice1 ?? 0,
+    d2: dice?.dice2 ?? 0,
+    attributeScore: zeroCenteredAttr,
+    skillRank: resolvedSkillRank,
+    targetCR: dice?.targetDC ?? resolvedCR,
+    margin: dice?.margin ?? 0,
+    outcome,
+    stateDeltas: Object.freeze([...stateDeltas]) as unknown as string[],
+    mandate,
+    locked: true as const
+  });
+}
+
+/**
+ * Hard Bicameral Gate: resolves BASTION mechanics first and returns both the locked
+ * outcome object and the imperative mandate prompt block for AIME.
+ */
+export function gateAimeGenerationWithBastion(params: DynamicStoryGateParams = {}): {
+  bastionResolvedOutcome: BastionResolvedOutcome;
+  mandateDirective: string;
+} {
+  const bastionResolvedOutcome = resolveDynamicStoryBastionGate(params);
+  const mandateDirective = formatMandateForPrompt(bastionResolvedOutcome.mandate);
+  return {
+    bastionResolvedOutcome,
+    mandateDirective
+  };
+}
+
+

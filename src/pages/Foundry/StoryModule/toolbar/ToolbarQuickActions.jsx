@@ -48,7 +48,7 @@ export default function ToolbarQuickActions({
   triggerStorySave
 }) {
   const navigate = useNavigate();
-  const isInteractivePlay = activeView === 'scenarios' && (scenarioWorkspaceTab === 'play' || scenarioWorkspaceTab === 'interactive');
+  const isInteractivePlay = activeView === 'dynamicStory' || (activeView === 'scenarios' && (scenarioWorkspaceTab === 'play' || scenarioWorkspaceTab === 'interactive'));
   const isFloatingAimeOpen = useAdeStore((s) => Boolean(s.modals?.floatingAime));
   const [isMobileOverflowOpen, setIsMobileOverflowOpen] = useState(false);
   const mobileOverflowRef = useRef(null);

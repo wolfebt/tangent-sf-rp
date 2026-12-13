@@ -94,6 +94,14 @@ export default function CommandPaletteModal({
         run: () => onToggleSplitView?.()
       },
       {
+        id: 'act_dynamic_story',
+        category: 'Action',
+        title: 'Switch to Dynamic Story',
+        subtitle: 'Open Bicameral BASTION/AIME Dynamic Story Workspace',
+        icon: Sparkles,
+        run: () => onSwitchView?.('dynamicStory')
+      },
+      {
         id: 'act_stage',
         category: 'Action',
         title: 'Switch to Live Tactical Stage',

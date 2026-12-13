@@ -1198,7 +1198,7 @@ export default function ModuleMissionControl({
           Module Component Workspaces
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {/* Pillar: Narrative Foundry */}
           <div 
             onClick={() => {
@@ -1253,6 +1253,28 @@ export default function ModuleMissionControl({
                 <Compass size={11} />
                 <span>+ Guided</span>
               </button>
+            </div>
+          </div>
+
+          {/* Pillar: Dynamic Story */}
+          <div 
+            onClick={() => {
+              if (onSwitchView) onSwitchView('dynamicStory');
+              else handleLaunchPillar('dynamic_story', '/foundry/dynamic-story');
+            }}
+            className="p-4 rounded-2xl bg-[#0c121e]/90 hover:bg-[#131b2c] border border-purple-500/30 hover:border-purple-400 transition-all cursor-pointer group flex flex-col justify-between shadow-md"
+          >
+            <div>
+              <div className="w-10 h-10 rounded-xl bg-purple-950/60 border border-purple-500/40 text-purple-300 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                <Play size={20} />
+              </div>
+              <h3 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">Dynamic Story</h3>
+              <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                Bicameral BASTION/AIME narrative engine with Sticky Elements, Scene Meters &amp; Turn Branching.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-purple-500/20 flex items-center justify-between text-[11px] font-mono text-purple-400 font-bold">
+              <span>Enter Dynamic Story ↗</span>
             </div>
           </div>
 

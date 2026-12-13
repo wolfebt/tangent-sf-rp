@@ -15,7 +15,9 @@ export const ROUTES = {
   FOUNDRY_LIVE: '/foundry/live',
   FOUNDRY_LIVE_STUDIO: '/foundry/live-studio',
   FOUNDRY_MAP: '/foundry/map',
+  FOUNDRY_DYNAMIC_STORY: '/foundry/dynamic-story',
   FOUNDRY_ADE: '/foundry/ade',
+  ADE_DYNAMIC_STORY: '/ade/dynamic-story',
   STAGE: '/stage',
   COMMS: '/comms',
   TEAMS: '/teams'

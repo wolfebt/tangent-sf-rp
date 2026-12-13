@@ -56,8 +56,11 @@ export default function ToolbarBreadcrumb({
       case 'scenarios':
       case 'weaver':
         return { label: 'Story Weaver', icon: FolderTree, color: 'text-cyan-400' };
+      case 'dynamicStory':
+      case 'dynamic-story':
+      case 'dynamic_story':
       case 'interactive':
-        return { label: 'Interactive Play', icon: Zap, color: 'text-purple-400' };
+        return { label: 'Dynamic Story', icon: Zap, color: 'text-purple-400' };
       case 'graph':
         return { label: 'Story Graph', icon: GitBranch, color: 'text-purple-400' };
       case 'control-panel':

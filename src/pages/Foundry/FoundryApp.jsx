@@ -102,7 +102,8 @@ const FoundryAppInner = () => {
               <Route path="scenarios" element={<FoundryRouteRedirect view="scenarios" tab="write" />} />
               <Route path="ade" element={<StoryModule />} />
               <Route path="story" element={<StoryModule />} />
-              <Route path="interactive" element={<FoundryRouteRedirect view="scenarios" tab="play" />} />
+              <Route path="dynamic-story" element={<FoundryRouteRedirect view="dynamicStory" />} />
+              <Route path="interactive" element={<FoundryRouteRedirect view="dynamicStory" />} />
               <Route path="gems" element={<FoundryRouteRedirect view="scenarios" tab="gems" />} />
               <Route path="narrative" element={<FoundryRouteRedirect view="scenarios" tab="write" />} />
               <Route path="scripts" element={<FoundryRouteRedirect view="stage" tab="scripts" />} />

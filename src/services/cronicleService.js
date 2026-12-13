@@ -57,9 +57,74 @@ export function createDefaultCronicleState(projectName = 'Tangent Story') {
 }
 
 /**
+ * Deep-clones plain JSON-compatible objects/arrays safely without mutating sources.
+ */
+function deepCloneSafe(val) {
+  if (val === null || typeof val !== 'object') return val;
+  if (Array.isArray(val)) return val.map((item) => deepCloneSafe(item));
+  const out = {};
+  for (const [k, v] of Object.entries(val)) {
+    out[k] = deepCloneSafe(v);
+  }
+  return out;
+}
+
+function normalizeElementScope(element, baseType) {
+  const explicit = element.scope || element.lorebook?.scope || element.fields?.scope;
+  if (explicit === 'global' || explicit === 'scene' || explicit === 'entity') {
+    return explicit;
+  }
+  if (
+    baseType.includes('scene') ||
+    baseType.includes('setting') ||
+    baseType.includes('location') ||
+    baseType.includes('world')
+  ) {
+    return 'scene';
+  }
+  return 'entity';
+}
+
+function normalizeTriggerList(element) {
+  const fields = element.fields || {};
+  const lorebook = element.lorebook || {};
+  const rawSources = [
+    element.triggers,
+    lorebook.triggers,
+    lorebook.primaryTriggers,
+    fields.triggers,
+    fields.primaryTriggers,
+    fields.keywords,
+    element.keywords
+  ];
+  const merged = [];
+  const seen = new Set();
+  const pushToken = (tok) => {
+    const clean = String(tok || '').trim();
+    if (!clean) return;
+    const key = clean.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      merged.push(clean);
+    }
+  };
+  for (const src of rawSources) {
+    if (!src) continue;
+    if (Array.isArray(src)) {
+      src.forEach(pushToken);
+    } else if (typeof src === 'string') {
+      src.split(',').forEach(pushToken);
+    }
+  }
+  if (element.title) pushToken(element.title);
+  if (element.name && element.name !== element.title) pushToken(element.name);
+  return merged;
+}
+
+/**
  * Working Copy Protocol: Clones a source element into a story-prefixed Working Copy.
  * Preserves the original source element in the compendium/catalog while binding the
- * mutable copy to the active narrative.
+ * mutable copy to the active narrative (`dbmSyncStatus: "standalone"`).
  */
 export function cloneToWorkingCopy(element, storyName = 'story') {
   if (!element || !element.id) return null;
@@ -67,50 +132,114 @@ export function cloneToWorkingCopy(element, storyName = 'story') {
   const cleanSourceId = element.id.replace(/^(elem_|persona_|loc_|item_)/, '');
   const workingCopyId = `${prefix}_${cleanSourceId}`;
 
-  const fields = element.fields || {};
-  const baseType = (element.type || 'Custom').toLowerCase();
+  const rawFields = deepCloneSafe(element.fields || {});
+  delete rawFields.dbmRef;
+  delete rawFields.dbmId;
+  delete rawFields.dbmCategory;
 
+  const baseType = (element.type || 'Custom').toLowerCase();
+  const scope = normalizeElementScope(element, baseType);
+  const triggers = normalizeTriggerList(element);
+  const triggerRegex = String(
+    element.triggerRegex ?? element.lorebook?.triggerRegex ?? rawFields.triggerRegex ?? ''
+  ).trim();
+  const rawSticky = element.stickyTurns ?? element.lorebook?.stickyTurns ?? rawFields.stickyTurns;
+  const stickyTurns = Number.isFinite(Number(rawSticky)) && Number(rawSticky) >= 0
+    ? Math.floor(Number(rawSticky))
+    : 4;
+  const rawCooldown = element.cooldown ?? element.lorebook?.cooldown ?? element.lorebook?.cooldownTurns ?? rawFields.cooldown;
+  const cooldown = Number.isFinite(Number(rawCooldown)) && Number(rawCooldown) >= 0
+    ? Math.floor(Number(rawCooldown))
+    : 0;
+  const rawPriority = element.priority ?? element.lorebook?.priority ?? rawFields.loreScanPriority;
+  const priority = Number.isFinite(Number(rawPriority)) ? Number(rawPriority) : 50;
+
+  const clonedLorebook = deepCloneSafe(element.lorebook || {});
   const workingCopy = {
     id: workingCopyId,
     sourceElementId: element.id,
     storyPrefix: prefix,
+    dbmSyncStatus: 'standalone',
     clonedAt: new Date().toISOString(),
     title: element.title || element.name || 'Untitled Working Copy',
     type: element.type || 'Persona',
-    fields: { ...fields }
+    content: element.content || '',
+    description: element.description || rawFields.description || '',
+    scope,
+    triggers,
+    triggerRegex,
+    stickyTurns,
+    cooldown,
+    priority,
+    fields: rawFields,
+    lorebook: {
+      ...clonedLorebook,
+      scope,
+      triggers,
+      primaryTriggers: Array.isArray(clonedLorebook.primaryTriggers)
+        ? clonedLorebook.primaryTriggers
+        : triggers,
+      triggerRegex,
+      stickyTurns,
+      cooldown,
+      priority
+    },
+    ...(element.guidance ? { guidance: deepCloneSafe(element.guidance) } : {}),
+    ...(element.assetHub ? { assetHub: deepCloneSafe(element.assetHub) } : {}),
+    ...(element.tags ? { tags: deepCloneSafe(element.tags) } : {}),
+    ...(element.customFields ? { customFields: deepCloneSafe(element.customFields) } : {})
   };
 
   if (baseType.includes('persona') || baseType.includes('character') || baseType.includes('npc')) {
     workingCopy.personaState = {
       id: workingCopyId,
       name: element.title || element.name || 'Unknown Entity',
-      role: fields.role || fields['char-archetype'] || 'Operator',
+      role: rawFields.role || rawFields['char-archetype'] || 'Operator',
       current_status: 'active',
       base_physical_stats: {
-        str: Number(fields.Strength || fields.STR || 2),
-        dex: Number(fields.Agility || fields.DEX || 2),
-        int: Number(fields.Intellect || fields.INT || 2),
-        hp: Number(fields.hp || 30),
-        maxHp: Number(fields.maxHp || 30)
+        str: Number(rawFields.Strength || rawFields.STR || 2),
+        dex: Number(rawFields.Agility || rawFields.DEX || 2),
+        int: Number(rawFields.Intellect || rawFields.INT || 2),
+        hp: Number(rawFields.hp || 30),
+        maxHp: Number(rawFields.maxHp || 30)
       },
-      active_inventory: Array.isArray(fields.inventory) ? [...fields.inventory] : (fields.equipment ? [fields.equipment] : []),
-      relationship_matrix: { ...(fields.relationships || {}) },
-      dynamic_psychological_traits: Array.isArray(fields.psychological_traits) ? [...fields.psychological_traits] : [],
-      acquired_physical_traits: Array.isArray(fields.physical_traits) ? [...fields.physical_traits] : []
+      active_inventory: Array.isArray(rawFields.inventory) ? [...rawFields.inventory] : (rawFields.equipment ? [rawFields.equipment] : []),
+      relationship_matrix: { ...(rawFields.relationships || {}) },
+      dynamic_psychological_traits: Array.isArray(rawFields.psychological_traits) ? [...rawFields.psychological_traits] : [],
+      acquired_physical_traits: Array.isArray(rawFields.physical_traits) ? [...rawFields.physical_traits] : []
     };
   } else if (baseType.includes('location') || baseType.includes('world') || baseType.includes('scene')) {
     workingCopy.locationState = {
       id: workingCopyId,
       name: element.title || element.name || 'Unknown Sector',
-      current_geospatial_state: fields.geospatial_state || 'thriving',
-      economic_modifiers: Array.isArray(fields.economic_modifiers) ? [...fields.economic_modifiers] : [],
-      environmental_hazards: Array.isArray(fields.environmental_hazards) ? [...fields.environmental_hazards] : (fields.hazards ? [fields.hazards] : []),
-      occupant_lists: Array.isArray(fields.occupants) ? [...fields.occupants] : [],
-      faction_control: fields.faction_control || fields.faction || 'Neutral / Unclaimed'
+      current_geospatial_state: rawFields.geospatial_state || 'thriving',
+      economic_modifiers: Array.isArray(rawFields.economic_modifiers) ? [...rawFields.economic_modifiers] : [],
+      environmental_hazards: Array.isArray(rawFields.environmental_hazards) ? [...rawFields.environmental_hazards] : (rawFields.hazards ? [rawFields.hazards] : []),
+      occupant_lists: Array.isArray(rawFields.occupants) ? [...rawFields.occupants] : [],
+      faction_control: rawFields.faction_control || rawFields.faction || 'Neutral / Unclaimed'
     };
   }
 
   return workingCopy;
+}
+
+/**
+ * Clones an entire elements catalog into standalone campaign-local working copies.
+ * Never mutates the source catalog or any source records.
+ */
+export function cloneCampaignWorkingCopies(elementsCatalog = [], storyName = 'story') {
+  if (!Array.isArray(elementsCatalog)) return [];
+  const seen = new Set();
+  const copies = [];
+  for (const elem of elementsCatalog) {
+    if (!elem || !elem.id) continue;
+    const copy = cloneToWorkingCopy(elem, storyName);
+    if (copy && !seen.has(copy.id)) {
+      seen.add(copy.id);
+      copies.push(copy);
+    }
+  }
+  return copies;
 }
 
 /**

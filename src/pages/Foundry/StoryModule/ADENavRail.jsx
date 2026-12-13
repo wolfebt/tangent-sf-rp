@@ -3,7 +3,7 @@
  * @description Dedicated vertical navigation rail for ADE Studio (Adventure Development Environment).
  * Replaces the overcrowded horizontal top slider with a sleek, persistent vertical rail.
  * Houses:
- * - Primary Studio Workspaces: Story Weaver, Interactive Play, Tactical Spread, Element Forge
+ * - Primary Studio Workspaces: Story Weaver, Element Forge, Dynamic Story, Map Architect, Stage VTT
  * - Fast-Access Utilities: Guidance Gems, Cronicle Living Memory, Scratchbook, Print / PDF
  * - Viewport Drawer Controls: Scenario Outliner Tree Toggle ([)
  */
@@ -205,14 +205,6 @@ export const ADENavRail = ({
       icon: Network,
       color: 'text-emerald-400',
       activeCls: 'bg-emerald-950/70 text-emerald-200 border-emerald-500/50 shadow-[0_0_10px_rgba(16,185,129,0.15)]'
-    },
-    {
-      id: 'play',
-      label: 'Interactive Play',
-      description: 'Text-based interactive story engine driven by Folio personas, lorebook & 2d10 checks',
-      icon: Play,
-      color: 'text-purple-400',
-      activeCls: 'bg-purple-950/70 text-purple-200 border-purple-500/50 shadow-[0_0_10px_rgba(168,85,247,0.15)]'
     }
   ];
 
@@ -265,6 +257,18 @@ export const ADENavRail = ({
       colorTheme: 'emerald',
       onClick: () => {
         if (onSwitchView) onSwitchView('elements');
+      }
+    },
+    {
+      id: 'dynamicStory',
+      aliasIds: ['dynamic-story', 'dynamic_story', 'interactive', 'play'],
+      label: 'DYNAMIC STORY',
+      sublabel: 'Dynamic Story',
+      description: 'Bicameral BASTION/AIME narrative engine with Sticky Elements, Scene Meters & Turn Branching',
+      icon: Play,
+      colorTheme: 'purple',
+      onClick: () => {
+        if (onSwitchView) onSwitchView('dynamicStory');
       }
     },
     {

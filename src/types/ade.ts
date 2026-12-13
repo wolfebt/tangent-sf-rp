@@ -40,6 +40,7 @@ export interface AimeGuidanceSettings {
 }
 
 export type LoreTriggerLogic = 'OR' | 'AND_ANY' | 'AND_ALL' | 'NOT_ANY' | 'NOT_ALL';
+export type ElementContextScope = 'global' | 'scene' | 'entity';
 
 export interface LorebookTriggerConfig {
   primaryTriggers: string[] | string;
@@ -51,6 +52,12 @@ export interface LorebookTriggerConfig {
   budgetTokens?: number;
   requireCondition?: string;
   suppressCondition?: string;
+  scope?: ElementContextScope;
+  sceneId?: string;
+  triggers?: string[] | string;
+  stickyTurns?: number;
+  cooldown?: number;
+  cooldownTurns?: number;
 }
 
 export interface AdeElementRecord {
@@ -66,6 +73,13 @@ export interface AdeElementRecord {
   assetHub?: LinkedAssetRef[];
   linkedElements?: (string | LinkedAssetRef)[];
   lorebook?: LorebookTriggerConfig;
+  dbmSyncStatus?: 'standalone' | 'synced' | 'modified' | null;
+  scope?: ElementContextScope;
+  sceneId?: string;
+  triggers?: string[] | string;
+  stickyTurns?: number;
+  cooldown?: number;
+  priority?: number;
   createdAt?: string | number;
   updatedAt?: string | number;
   authorId?: string;
