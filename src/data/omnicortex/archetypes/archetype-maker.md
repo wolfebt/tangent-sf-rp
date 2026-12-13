@@ -36,7 +36,7 @@ faction_subdivisions:
   - Mekan (Constructors)
   - Syndicate (Engineers)
 essential_skills:
-  - Knowledge (Technology)
+  - Technology
   - Vocation (Engineer)
   - Vocation (Mechanic)
   - Vocation (Electrician)
@@ -65,7 +65,7 @@ signature_features_detail:
       standard speed; deploy a stowed utility or recon drone as 1 Minor Action.
     notes: Skill
   - name: Technical Aptitude
-    prerequisite: Knowledge (Technology) 1
+    prerequisite: Technology 1
     benefit: >-
       +4 on Vocation (Engineer) and Vocation (Mechanic) checks to repair hull
       breaches, bulkheads, and shipboard grids.
@@ -113,7 +113,7 @@ A brilliant inventor and technician who develops and maintains advanced technolo
 
 - **Core Concept:** Utility / Support / Repair
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Agility (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Technology), Vocation (Engineer), Vocation (Mechanic), Vocation (Electrician)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Technology, Vocation (Engineer), Vocation (Mechanic), Vocation (Electrician)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Computers), Vocation (Artificer), Legerdemain, Vocation (Armorer), Vocation (Weaponsmith), Knowledge (Physics)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Master Builder, Technical Aptitude
 - **Recommended Occupations:** Builder, Specialist
@@ -129,6 +129,6 @@ A brilliant inventor and technician who develops and maintains advanced technolo
 - **Benefit / Effect:** Complete field fabrication, jury-rigging, and mechanical repairs at 3x standard speed; deploy a stowed utility or recon drone as 1 Minor Action.
 
 ### Technical Aptitude (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 1
+- **Prerequisite:** Technology 1
 - **Classification:** Skill
 - **Benefit / Effect:** +4 on Vocation (Engineer) and Vocation (Mechanic) checks to repair hull breaches, bulkheads, and shipboard grids.

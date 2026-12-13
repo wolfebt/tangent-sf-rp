@@ -36,7 +36,7 @@ faction_subdivisions:
   - Mekan (Maintenance Hubs)
   - Syndicate (Grid Techs)
 essential_skills:
-  - Knowledge (Technology)
+  - Technology
   - Vocation (Engineer)
   - Alertness
   - Vocation (Administrator)
@@ -65,7 +65,7 @@ signature_features_detail:
       maintenance, logistics, or administrative tasks.
     notes: General
   - name: Technical Aptitude
-    prerequisite: Knowledge (Technology) 1
+    prerequisite: Technology 1
     benefit: >-
       +4 on Vocation (Engineer) and Vocation (Mechanic) checks to repair hull
       breaches, bulkheads, and shipboard grids.
@@ -114,7 +114,7 @@ The veteran technician who keeps massive infrastructure systems online under imp
 
 - **Core Concept:** Support / Repair / Logistics
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Agility (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Technology), Vocation (Engineer), Alertness, Vocation (Administrator)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Technology, Vocation (Engineer), Alertness, Vocation (Administrator)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Computers), Vocation (Mechanic), Vocation (Electrician), Athletics, Knowledge (Physics), Vocation (Salvager)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Efficient Manager, Technical Aptitude
 - **Recommended Occupations:** Builder, Drifter
@@ -130,6 +130,6 @@ The veteran technician who keeps massive infrastructure systems online under imp
 - **Benefit / Effect:** Halve the downtime hours or days required for coordinated party maintenance, logistics, or administrative tasks.
 
 ### Technical Aptitude (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 1
+- **Prerequisite:** Technology 1
 - **Classification:** Skill
 - **Benefit / Effect:** +4 on Vocation (Engineer) and Vocation (Mechanic) checks to repair hull breaches, bulkheads, and shipboard grids.

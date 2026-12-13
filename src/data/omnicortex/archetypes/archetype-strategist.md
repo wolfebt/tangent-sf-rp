@@ -39,7 +39,7 @@ faction_subdivisions:
 essential_skills:
   - Knowledge (Investigation)
   - Insight
-  - Knowledge (Technology)
+  - Technology
   - Alertness
 supporting_skills:
   - Knowledge (Tactics)
@@ -114,7 +114,7 @@ A proficient analytical thinker adept at processing data and solving problems. T
 
 - **Core Concept:** Utility / Investigation / Puzzle Solver
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Investigation), Insight, Knowledge (Technology), Alertness
+- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Investigation), Insight, Technology, Alertness
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Tactics), Knowledge (Computers), Knowledge (Culture), Academics, Knowledge (Logistics), Diplomacy
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Enhanced Processing, Logical Deduction
 - **Recommended Occupations:** Scholar, Specialist, Agent

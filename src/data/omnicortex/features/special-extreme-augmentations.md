@@ -33,7 +33,7 @@ benefit: >-
   of bipedal legs).
 effect: >-
   Physiological conditioning for Full Body Conversion (FBC: 200-Node housing /
-  Base 60 SP; straight 10 CP [5 CP at TL 5] + mandatory EUFT Cr/WS per LAW-13)
+  Base 60 SP; straight 10 CP [5 CP at TL 5] + mandatory EUFT Ꞓ/WS per LAW-13)
 costs:
   cp: 3
   bp: 3
@@ -60,9 +60,9 @@ mechanic: >-
 rules: >-
   **Special (LAW-13 Straight-CP & Mandatory EUFT Hardware Cost):** Purchasing
   the Full Body Conversion housing itself costs a straight **10 CP** (**5 CP**
-  at personal **TL 5**) plus its mandatory **EUFT Credit (Cr) / Wealth Score
+  at personal **TL 5**) plus its mandatory **EUFT Credits (Ꞓ) / Wealth Score
   (WS)** chassis fabrication cost, and all additional installed FBC subsystems
-  pay their full **Straight CP Build Cost** + **EUFT Cr / WS** hardware cost
+  pay their full **Straight CP Build Cost** + **EUFT Ꞓ / WS** hardware cost
   (zero free CP allotments).
 source_doc: operator/features/1.08.SpecialFeatures
 schema_version: v6.309
@@ -80,4 +80,4 @@ The character is more machine (or engineered bio-construct) than original flesh.
 You meet the physiological prerequisite to undergo **Full Body Conversion (FBC)** in 2.00.Augmentations, housing your living brain or neural core inside a **200-Node (20-Socket / 2-Mount)** synthetic or bio-mechanical chassis operating on unified **Base 60 Structure Points (SP)** (repaired via **Vocation [Engineer]** Rank 6+ rather than biological sleep). You may install chassis locomotion and frame systems that alter your Size Category or fundamental physiology (such as articulated quadruped legs, hover-thrusters, or armored tank treads in place of bipedal legs).
 
 ## Special Rules
-**Special (LAW-13 Straight-CP & Mandatory EUFT Hardware Cost):** Purchasing the Full Body Conversion housing itself costs a straight **10 CP** (**5 CP** at personal **TL 5**) plus its mandatory **EUFT Credit (Cr) / Wealth Score (WS)** chassis fabrication cost, and all additional installed FBC subsystems pay their full **Straight CP Build Cost** + **EUFT Cr / WS** hardware cost (zero free CP allotments).
+**Special (LAW-13 Straight-CP & Mandatory EUFT Hardware Cost):** Purchasing the Full Body Conversion housing itself costs a straight **10 CP** (**5 CP** at personal **TL 5**) plus its mandatory **EUFT Credits (Ꞓ) / Wealth Score (WS)** chassis fabrication cost, and all additional installed FBC subsystems pay their full **Straight CP Build Cost** + **EUFT Ꞓ / WS** hardware cost (zero free CP allotments).

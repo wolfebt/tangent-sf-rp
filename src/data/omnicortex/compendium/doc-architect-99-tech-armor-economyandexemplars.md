@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","technology","99.tech.armor.economyandexemplars","matrix"]
-updatedAt: "2026-12-09T06:47:28.342Z"
+updatedAt: "2026-12-13T11:10:31.283Z"
 costs:
   bp: 0
   credits: 0
@@ -38,15 +38,19 @@ sockets:
   allocated: []
 ---
 
-# **99.Tech.Armor.EconomyAndExemplars — Personal Armor Economy, Maintenance & Iconic Exemplars**
+
+
+# ***99.TECH.ARMOR.ECONOMYANDEXEMPLARS***
+
+## ***PERSONAL ARMOR ECONOMY, MAINTENANCE & ICONIC EXEMPLARS***
 
 * **Document Classification:** Queue Item Q-289 (\[PERSONAL ARMOR MATRIX SUB-MODULE 02 OF 02 — CLEAN EDITION — CLOSES PERSONAL ARMOR SUITE 100%\]) — Volume II: The Architect's Matrix (architect/technology/armor/99.Tech.Armor.EconomyAndExemplars in [armor/](https://drive.google.com/drive/folders/1ftEuFG8tuQaXFStXgbA3NQ6VFjn3Zg-8))  
-* **Canonical Cross-References:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) \| [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03) \| [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) (Q-279) \| [02 ECONOMY AND WEALTH](https://docs.google.com/document/d/1QJZfIGuVFVzw2VQ5wwwhynybbONCgKce6jNQRUpXSmQ/edit) (Q-251) \| [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) (Q-252) \| [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit) (Q-223) \| [2.00.Armor](https://docs.google.com/document/d/1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y/edit) (Q-229) \| [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit) (Q-222) \| [99.Tech.Armor.DesignAndCatalog](https://docs.google.com/document/d/1pl6WfYBhRiKRhsdSiHmSMjkyGo4Vx0WMj8v3h1MFJbk/edit) (Q-288) \| [99.Schema.EquipmentAndWeaponry](https://docs.google.com/document/d/1ln97GscJSJ_pNtCTpKzA3_hevt7pBj2aDWhPKD2FwHs/edit) (Q-301) \| [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
-* **Mechanical & Aesthetic Governance (LAW-26):** \[SSOT POINTER\] Governed by [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03), [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) (Q-252), and parent hub [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) (Q-279), completing the 2-module Personal Armor Matrix Suite paired with [99.Tech.Armor.DesignAndCatalog](https://docs.google.com/document/d/1pl6WfYBhRiKRhsdSiHmSMjkyGo4Vx0WMj8v3h1MFJbk/edit) (Q-288) and Volume I reference [2.00.Armor](https://docs.google.com/document/d/1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y/edit) (Q-229), and handing forward to the 3-module Augmentations Matrix Suite opening at [99.Tech.Augmentations.Cybernetic](https://docs.google.com/document/d/1sRDlk7fjx2mFv1H34Y6VrRAw7IIx2uG_JDP3Kwok0Po/edit) (Q-290): all personal armor assets obey the 10:1 UDU hierarchy (10 Nodes \= 1 Socket, 10 Sockets \= 1 Mount, 10 Mounts \= 1 Module; 1 Mount \= 1x Scale Multiplier garaging), Base\_5\_CR \= floor(CR / 5\) x 5 EUFT valuation \+ Linear Micro-Modifiers (LAW-08) and Skill-Stage Complexity Tiers through CR 60 Sovereign Playable Ceiling (LAW-56), Tier 3 (10-worker) and Tier 5 (100-worker) Minimum Labor Pools alongside the Solitary Crafter Cap, Trained Vocation (Armorer / Engineer) Rank 6+ permanent SP restoration (LAW-12), Layer 2 Force Field Matrix Points (MP) \+ Layer 4 Cross-Domain Diminishing Returns Armor Stacking \+ Layer 5 Stamina Base Toughness to a 0 floor (LAW-02, LAW-03, LAW-51, & LAW-53), and HI-FI INK rendering delegation (LAW-42 & LAW-55).
+* **Canonical Cross-References:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) \| [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03) \| [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) (Q-279) \| [02 ECONOMY AND WEALTH](https://docs.google.com/document/d/1QJZfIGuVFVzw2VQ5wwwhynybbONCgKce6jNQRUpXSmQ/edit) (Q-251) \| [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) (Q-252) \| [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit) (Q-223) \| [2.00.Armor](https://docs.google.com/document/d/1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y/edit) (Q-229) \| [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit) (Q-222) \| [99.Tech.Armor.DesignAndCatalog](https://docs.google.com/document/d/1pl6WfYBhRiKRhsdSiHmSMjkyGo4Vx0WMj8v3h1MFJbk/edit) (Q-288) \| [99.Schema.EquipmentAndWeaponry](https://docs.google.com/document/d/1ln97GscJSJ_pNtCTpKzA3_hevt7pBj2aDWhPKD2FwHs/edit) (Q-301) \| [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
+* **Mechanical & Aesthetic Governance (LAW-26):** \[SSOT POINTER\] Governed by [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03), [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) (Q-252), and parent hub [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) (Q-279), completing the 2-module Personal Armor Matrix Suite paired with [99.Tech.Armor.DesignAndCatalog](https://docs.google.com/document/d/1pl6WfYBhRiKRhsdSiHmSMjkyGo4Vx0WMj8v3h1MFJbk/edit) (Q-288) and Volume I reference [2.00.Armor](https://docs.google.com/document/d/1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y/edit) (Q-229), and handing forward to the 3-module Augmentations Matrix Suite opening at [99.Tech.Augmentations.Cybernetic](https://docs.google.com/document/d/1sRDlk7fjx2mFv1H34Y6VrRAw7IIx2uG_JDP3Kwok0Po/edit) (Q-290): all personal armor assets obey the 10:1 UDU hierarchy (10 Nodes \= 1 Socket, 10 Sockets \= 1 Mount, 10 Mounts \= 1 Module; 1 Mount \= 1x Scale Multiplier garaging), Base\_5\_CR \= floor(CR / 5\) x 5 EUFT valuation \+ Linear Micro-Modifiers (LAW-08) and Skill-Stage Complexity Tiers through CR 60 Sovereign Playable Ceiling (LAW-56), Tier 3 (10-worker) and Tier 5 (100-worker) Minimum Labor Pools alongside the Solitary Crafter Cap, Trained Vocation (Armorer / Engineer) Rank 6+ permanent SP restoration (LAW-12), Layer 2 Force Field Matrix Points (MP) \+ Layer 4 Cross-Domain Diminishing Returns Armor Stacking \+ Layer 6 Stamina Base Toughness to a 0 floor (LAW-02, LAW-03, LAW-51, & LAW-53), and Tri-Modal HI-FI rendering delegation (LAW-42 Rev. 2: HI-FI INK default, optional HI-FI SKETCH and HI-FI CHROMA; LAW-55 retired — zero resolution tokens).
 
-# **I. Unified Economy, UDU Tier 1 Protocol & Cross-Scale Exchange**
+# ***I. UNIFIED ECONOMY, UDU TIER 1 PROTOCOL & CROSS-SCALE EXCHANGE***
 
-## **1\. The Universal Displacement Unit (UDU) & Tier 1 Socket Foundation**
+## ***1\. THE UNIVERSAL DISPLACEMENT UNIT (UDU) & TIER 1 SOCKET FOUNDATION***
 
 To guarantee mathematical consistency across implanted cybernetics, personal inventory, Mecha walkers, and planetary architecture, the Tangent system anchors all physical displacement on the Universal Displacement Unit (UDU) hierarchy—dictating capacity limits from the microscopic to the orbital:
 
@@ -56,7 +60,9 @@ To guarantee mathematical consistency across implanted cybernetics, personal inv
   2. **Minor Option (0 Sockets):** Any discrete armor piece may also incorporate a single negligible-bulk Minor Option (such as a shoulder strobe light, heraldic holo-badge, laser designator, or concealed keycard seam) consuming 0 Sockets.  
 * **Universal 10:1 Integration Bottleneck (Scale Ratio \= 10:1):** While preserving physical displacement ceilings of 10 g (0.35 oz), 1 kg (2.2 lb), 100 kg (220 lb), and 10 Metric Tons (11 Short Tons), power-routing, structural bracing, and ergonomic access impose a strict 10:1 active integration ratio across every tier—just as biological protocols allow only 10 active Nodes per 1 Socket, a Mount supports exactly 10 Usable Sockets, and a Module supports exactly 10 Usable Mounts:
 
-#### **Table 1.1 — Universal Displacement Unit (UDU) 10:1 Hierarchy**
+#### ***TABLE 1.1 — UNIVERSAL DISPLACEMENT UNIT (UDU) 10:1 HIERARCHY***
+
+* 
 
 | UDU Scale Category | Volumetric & Mass Ceiling (Metric & Imperial) | Canonical Integration Bottleneck |
 | :---- | :---- | :---- |
@@ -73,7 +79,7 @@ To guarantee mathematical consistency across implanted cybernetics, personal inv
   7. **Gargantuan (x10 — Siege Walker / Dropship):** 10.0 Mounts (1.00 Full Module)  
   8. **Colossal (x20 — Titan Walker):** 20.0 Mounts (2.00 Full Modules)
 
-## **2\. The Tangent Standard Economics — Complexity Determines Value**
+## ***2\. THE TANGENT STANDARD ECONOMICS — COMPLEXITY DETERMINES VALUE***
 
 The foundational advancement of the Equipment and Armor Matrix is the eradication of economic dissonance—the fracture between narrative wealth and the mechanical reality of crafting and acquiring gear. In legacy tabletop systems, crafting prices are reverse-engineered from arbitrary retail lists pegged to perceived combat utility rather than manufacturing complexity. That approach produces linear pricing tables that collapse in science-fantasy settings: a starship or powered exoskeleton is not merely a very large rifle, but an order-of-magnitude leap in industrial sophistication.  
 Tangent Standard Economics ([02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) Q-252) establishes one deterministic axiom: **Complexity Determines Value**. The market price of any protective asset reflects the aggregate societal skill (Crafting CR) and industrial time required to fabricate it:
@@ -81,10 +87,10 @@ Tangent Standard Economics ([02.Economy.UnifiedFieldTheory](https://docs.google.
 * **Tangent Standard Curve (Base-5 CR Intervals — LAW-08):** Because the engineering leap from a frontier survival vest to a planetary shield dome is logarithmic, cost quadruples across every 5-CR tier above CR 0 (10 Cr raw ore): **Base\_5\_CR \= floor(CR / 5\) x 5**, and **Base\_5\_Value (Credits) \= 10 x 4^(Base\_5\_CR / 5\)**.  
 * **Linear Micro-Modifiers (+1 to \+4 CR & \-1 CR Flaw — LAW-08):** Non-multiple-of-5 Crafting CRs apply exact linear multipliers to Base\_5\_Value rather than fractional exponents: **\+0 CR \= x1.00** \| **\+1 CR \= x1.30** (+30%) \| **\+2 CR \= x1.75** (+75%) \| **\+3 CR \= x2.30** (+130%) \| **\+4 CR \= x3.00** (+200%) \| **\-1 CR (Flaw) \= x0.75** (-25%).
 
-#### **Table 1.2 — Master EUFT Valuation & Skill-Stage Complexity Table (CR 0 – CR 60, LAW-56)**
+#### ***TABLE 1.2 — MASTER EUFT VALUATION & SKILL-STAGE COMPLEXITY TABLE (CR 0 – CR 60, LAW-56)***
 
 | Base\_5 Craft CR | LAW-56 Skill-Stage Complexity Tier | Exact Value (Credits) | Representative Protective & Cross-Domain Sci-Fantasy Benchmarks (LAW-36 Clean) |
-| :---: | :---- | :---- | :---- |
+| :---- | :---- | :---- | :---- |
 | **CR 0** | **Scrap** | 10 Cr | Raw ore, ration bar, Nutrient Solution dose, reinforced salvage club, impromptu hatch shield |
 | **CR 5** | **Untrained** (Nominal 9 \+ 0\) | 40 Cr | Standard clothing, utility harness, small shield, survival blade, trauma bandage kit |
 | **CR 10** | **Novice** (Nominal 9 \+ 1\) | 160 Cr | Reinforced clothing, standard helmet, Armored Vest, Riot Shield, Enviro-Screen, commlink |
@@ -99,31 +105,31 @@ Tangent Standard Economics ([02.Economy.UnifiedFieldTheory](https://docs.google.
 | **CR 55** | **Apex Sovereign** | 41,943,040 Cr | Orbital ring arcology segment (\~41.94 MCr), system defense array |
 | **CR 60** | **Sovereign (Playable Ceiling)** | 167,772,160 Cr | Playable Sovereign Sector / Arcology District (\~167.77 MCr; assets above CR 60 are Plot-Scale GM infrastructure) |
 
-## **3\. The Productivity Engine, Armor Repair & Salvage Economics**
+## ***3\. THE PRODUCTIVITY ENGINE, ARMOR REPAIR & SALVAGE ECONOMICS***
 
-### **A. Armor Fabrication, Tool Tiers & Macro-Economic Labor Pools**
+### ***A. ARMOR FABRICATION, TOOL TIERS & MACRO-ECONOMIC LABOR POOLS***
 
 Because the Tangent Standard Curve scales exponentially, linear hand-crafting would require centuries to assemble high-tier battlesuits. The **Productivity Engine** ([2.00.CraftingAndValuation](https://docs.google.com/document/d/17dcfU-XlDvwObMmSB5K3NIOFsqFt5Q7M4BFGyIhUDKk/edit) Q-225 & [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) Q-252) resolves the time-versus-cost paradox by converting skilled labor and industrial tooling into **Productivity Points (PP)**:
 
 * **Target Productivity Points (PP):** Target PP \= Exact Item Credit Value  
-* **Daily Progress Formula:** Daily PP \= (Craft Check Result \- 10\) x Tool Tier Multiplier x Active Crew Size (executed via Vocation \[Armorer\], Vocation \[Engineer\], or Knowledge \[Technology\] from [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit)). Solitary artisans working alone are bounded by the **Solitary Crafter Cap (Vocation Skill Rank x 100 PP/day)** on personal projects, whereas staffed industrial lines unlock full multipliers once Minimum Labor Pool thresholds are met:  
+* **Daily Progress Formula:** Daily PP \= (Craft Check Result \- 10\) x Tool Tier Multiplier x Active Crew Size (executed via Vocation \[Armorer\], Vocation \[Engineer\], or Technology from [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit)). Solitary artisans working alone are bounded by the **Solitary Crafter Cap (Vocation Skill Rank x 100 PP/day)** on personal projects, whereas staffed industrial lines unlock full multipliers once Minimum Labor Pool thresholds are met:  
   9. **Tier 0 (Improvised — x1):** Bare hands, frontier field cobbling, stone anvils (1+ worker).  
   10. **Tier 1 (Basic — x10):** Portable armorer's kit, handheld power tools, garage welder (1+ worker).  
   11. **Tier 2 (Advanced — x50):** Dedicated guild smithy or precision multi-axis machine shop (1+ worker).  
   12. **Tier 3 (Industrial — x200):** Automated military assembly line (**Minimum Labor Pool: 10 skilled workers**).  
   13. **Tier 4 (Nanoforge — x1,000):** Molecular assembly swarm (1+ certified engineer supervising swarm bay).  
-  14. **Bio (Cultivation — x1,000):** Accelerated amniotic/chitin nutrient vats used by [1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) and [1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit) bio-shapers; requires standalone Medicine, Vocation (Doctor), or Knowledge (Science — Xenobiology) paired with Vocation (Engineer).  
+  14. **Bio (Cultivation — x1,000):** Accelerated amniotic/chitin nutrient vats used by [1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) and [1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit) bio-shapers; requires Medicine or Knowledge (Xenobiology) paired with Vocation (Engineer).  
   15. **Tier 5 (Genesis — x5,000):** Polymatter loom, holophotonic printer, or metaphysical forge (**Minimum Labor Pool: 100 skilled specialists**).  
 * **Armorer Contrasted with Nanoforge & Shipyard Benchmarks:** Forging a Mastercraft Titan Mech / Exoskeleton Suit (CR 30 Grand Master, Target PP \= 40,960) takes a lone armorer with Basic Tools (x10) rolling 20 (100 PP/day) 409.6 days, whereas an engineer operating a Tier 4 Nanoforge bay (x1,000) with check result 31 or higher (21,000+ PP/day) materializes the identical suit in under 2 days. At capital scale (CR 50 Transcendent Dreadnought \= 10,485,760 PP), a shipyard employing a collective Labor Pool of 1,000 engineers on Tier 3 Industrial (x200) lines averaging check result 15 (Daily PP Total \= Sum of individual Daily PP \= 1,000,000 PP/day) completes hull assembly in 10.49 days.
 
-### **B. Personal Armor Field Patching, Bench Repair (LAW-12) & Salvage Ratios**
+### ***B. PERSONAL ARMOR FIELD PATCHING, BENCH REPAIR (LAW-12) & SALVAGE RATIOS***
 
-* **Trained Permanent Repair Requirement (LAW-12):** Permanent structural SP restoration on technological armor requires **Trained Vocation (Armorer / Engineer) (Rank 6+)** (Vocation \[Mechanic\] performs routine preventative upkeep or CR 20 temporary field shoring lasting one scene; grown biotech suits use standalone Medicine, Vocation \[Doctor\], or Knowledge \[Science — Xenobiology\]).  
+* **Trained Permanent Repair Requirement (LAW-12):** Permanent structural SP restoration on technological armor requires **Trained Vocation (Armorer / Engineer) (Rank 6+)** (Vocation \[Mechanic\] performs routine preventative upkeep or CR 20 temporary field shoring lasting one scene; grown biotech suits use Medicine or Knowledge (Xenobiology)).  
 * **Field Patch (1 Hour, CR 15 Trained):** Restores 25% of Armor Max SP (minimum 5 SP) on damaged, unbreached armor (SP above 0\) using an armorer's kit and spare plates/polymers costing 10% of Suit Credit Value per full 100% restoration (2.5% Credit Value per quarter-SP patch).  
 * **Breached Armor Bench Overhaul (SP \= 0):** A suit reduced to 0 SP loses Wearable DR and hermetic sealing until bench-overhauled (4 hours workshop labor, Trained Vocation \[Armorer / Engineer\] check against CR \= Suit Craft CR \- 5, consuming 25% of Suit Credit Value in pristine materials or 1.25x Suit Credit Value in 10%-yield scavenged scrap).  
 * **Liquidity Drag (Fence & Salvage Rates):** Legal intact armor resells at **50%** of Total Market Value (matching the 50% Pristine Material threshold to prevent infinite crafting-arbitrage loops); black-market or stolen military plate fences at **20% to 25%**; shattered battle-salvage scraps at **10%** of Total Market Value (requiring **5x** the target suit's Credit Value in unrefined scrap mass to supply 50% pristine crafting feedstock).
 
-## **4\. Wealth Score (WS), Purchasing Power & The Liquidity Gap**
+## ***4\. WEALTH SCORE (WS), PURCHASING POWER & THE LIQUIDITY GAP***
 
 Character economic leverage is quantified by **Wealth Score (WS)** ([2.00.WealthAndLiquidity](https://docs.google.com/document/d/1IrGPES5a8AQMVb2n0O4ilMCxHkqrjBrUo47kPmV0CG8/edit) Q-224 & [02 ECONOMY AND WEALTH](https://docs.google.com/document/d/1QJZfIGuVFVzw2VQ5wwwhynybbONCgKce6jNQRUpXSmQ/edit) Q-251)—a static rating of credit standing, active investments, stipend, and institutional backing:
 
@@ -131,7 +137,7 @@ Character economic leverage is quantified by **Wealth Score (WS)** ([2.00.Wealth
 * **The Liquidity Constraint (The Gap Rule):** Whenever an item's Final Craft CR exceeds the buyer's Wealth Score, passive credit lines cannot absorb the acquisition; the buyer bridges the exact difference in liquid Credits: **Cost (Liquid Credits) \= Value(Item CR) \- Value(Wealth Score)**.  
 * **WS 60 Playable Ceiling:** Personal and faction-chartered Operator progression caps at **WS 60 (167,772,160 Cr Sovereign Ceiling)**; tiers from WS 60–80+ represent macro-polity NPC and sovereign plot-scale military budgets:
 
-#### **Table 1.3 — Expanded Financial Status, Lifestyle & Personal Defense Loadout Hierarchy**
+#### ***TABLE 1.3 — EXPANDED FINANCIAL STATUS, LIFESTYLE & PERSONAL DEFENSE LOADOUT HIERARCHY***
 
 | Wealth Score (WS) | Socio-Economic Tier | Passive Auto-Buy Ceiling | Canonical Lifestyle Baseline & Representative Personal Defense Loadout |
 | :---- | :---- | :---- | :---- |
@@ -148,18 +154,20 @@ Character economic leverage is quantified by **Wealth Score (WS)** ([2.00.Wealth
 | **WS 70 – 79** | **Sector Ruler** | 2.68B – 32.21B Cr | Plot-scale sovereign ruler of a star cluster; flagship super-dreadnought and Titan walker legions. |
 | **WS 80+** | **Faction Ruler** | 42.95B+ Cr | Galactic Hegemon / Polity Sovereign; post-scarcity sovereign relic panoplies. |
 
-# **II. Special Suits & Iconic Faction Battlesuit Exemplars**
+# ***II. SPECIAL SUITS & ICONIC FACTION BATTLESUIT EXEMPLARS***
 
 All factory-spec and dynastic exemplars below include complete itemized EUFT Blueprint Audits synchronized 100% with [99.Tech.Armor.DesignAndCatalog](https://docs.google.com/document/d/1pl6WfYBhRiKRhsdSiHmSMjkyGo4Vx0WMj8v3h1MFJbk/edit) (Q-288), Volume I [2.00.Armor](https://docs.google.com/document/d/1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y/edit) (Q-229), Layer 2 Force Field Matrix Points (**LAW-02 & LAW-51**), and Layer 4 **Cross-Domain Diminishing Returns Armor Stacking** (**LAW-03 & LAW-53**).
 
-## **1\. Dragoon Armor — Draconic Knights of the Dracon Dynasty ([1.04.DraconDynasty](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit) Q-121)**
+## ***1\. DRAGOON ARMOR — DRACONIC KNIGHTS OF THE DRACON DYNASTY ([1.04.DRACON DYNASTY](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit) Q-121)***
 
 Forged in orbital magma-kilns by burn-scarred Tavros and Draconis Scale-Smiths exclusively for the hereditary Catafractarii champions and knight-commanders of the [1.04.DraconDynasty](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit), each panoply of Dragoon Armor features overlapping triangular heat-treated scales of plasteel-aether alloy (TL 3/4), crested dragon-snout visors, and personalized Progenitor House heraldry:
 
 * **Chassis Base:** Full Body Armor (Standard Sealed, Heavyweight tailored chassis, All Locations: Head, Torso, Arms, Legs, Max AGI \+3 master-balanced).  
 * **Baseline Defensive Profile & Dynastic Forging Options:** DR 15 (All Locations), 40 SP (45 SP with standard \+5 SP Aegis-Scale cultural forging from Q-288 Table 2.5, or **DR 16 / 48 SP** when forged in royal Catafractarii kilns with house **Dynasty Bulwark \[+20% SP & \+1 DR\]** per Q-121 and Q-229), 0 Mobility / 0 ft (0 m) Movement Penalty, and hermetic TL 3 vacuum/toxin gaskets:
 
-#### **Table 2.1 — Dragoon Armor Rank-Stratified Mastercraft Socket Tiers & Dynastic Variants**
+#### ***TABLE 2.1 — DRAGOON ARMOR RANK-STRATIFIED MASTERCRAFT SOCKET TIERS & DYNASTIC VARIANTS***
+
+* 
 
 | Dynastic Rank Configuration | DR & SP (Dynasty Bulwark Spec) | Encumbrance Penalty | Open Custom Sockets | Blueprint Craft CR & LAW-56 Tier | Exact EUFT Market Value (Pristine Feedstock) |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -169,14 +177,14 @@ Forged in orbital magma-kilns by burn-scarred Tavros and Draconis Scale-Smiths e
 | **Shadow-Walker Stealth Bodysuit Variant** | DR 10 / 30 SP | None (+5 Stealth bonus; Red-Lapis Low-Light/Thermal visor) | 3 / 4 / 5 Sockets (-1 Socket relative to rank tier) | Rank CR \+ 2: CR 22 / CR 27 / CR 32 | 4,480 / 17,920 / 71,680 Cr |
 | **Heavy Assault Panoply Variant** | DR 20 / 60 SP (DR 21 / 72 SP) | None (counter-balanced Flexible Weave negates \-1 Mob and \-5 ft / \-1.5 m Move) | 3 / 4 / 5 Sockets (-1 Socket consumed by integral Flexible Weave) | Rank CR \+ 5: CR 25 / CR 30 / CR 35 | 10,240 / 40,960 / 163,840 Cr |
 
-* **Worked LAW-03 & LAW-53 Cross-Domain Diminishing Returns Proof (Dynastic Battle-Mage):** A Draconic Knight-Sergeant (STA \+2) wearing Dragoon Heavy Assault Panoply (**DR 20 Wearable Domain**) over innate Draconic Scales (**DR 4 Biological Domain**, contributing ceil\[4 / 5\] \= **\+1 DR**) while maintaining an Elemental Aegis (**DR 10 Metaphysical Domain**, contributing ceil\[10 / 5\] \= **\+2 DR**) behind an active Red-Lapis Light Force Field (**Field DR 10 / 20 MP**, recharging 5 MP/round at TL 4\) resolves incoming hits deterministically: first, the outer field's DR 10 and 20 MP absorb pre-armor impact; any overflow strikes **Effective Stacked DR \= 20 \+ 1 \+ 2 \= DR 23** (minus Weapon Penetration), followed at Layer 5 by **STA \+2 Base Toughness** down to a **0 net damage floor**.
+* **Worked LAW-03 & LAW-53 Cross-Domain Diminishing Returns Proof (Dynastic Battle-Mage):** A Draconic Knight-Sergeant (STA \+2) wearing Dragoon Heavy Assault Panoply (**DR 20 Wearable Domain**) over innate Draconic Scales (**DR 4 Biological Domain**, contributing ceil\[4 / 5\] \= **\+1 DR**) while maintaining an Elemental Aegis (**DR 10 Metaphysical Domain**, contributing ceil\[10 / 5\] \= **\+2 DR**) behind an active Red-Lapis Light Force Field (**Field DR 10 / 20 MP**, recharging 5 MP/round at TL 4\) resolves incoming hits deterministically: first, the outer field's DR 10 and 20 MP absorb pre-armor impact; any overflow strikes **Effective Stacked DR \= 20 \+ 1 \+ 2 \= DR 23** (minus Weapon Penetration), followed at Layer 6 by **STA \+2 Base Toughness** down to a **0 net damage floor**.
 
-## **2\. Syndicate Drop Marine Battlesuit — Orbital Kinetic Shock-Infantry Rig ([1.04.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) Q-126)**
+## ***2\. SYNDICATE DROP MARINE BATTLESUIT — ORBITAL KINETIC SHOCK-INFANTRY RIG ([1.04.SYNDICATE](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) Q-126)***
 
 Engineered exclusively by secular [1.04.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) Corporate Security directorates (LAW-37) for shock-assault infantry platoons fired directly from low orbit inside unpowered ablative kinetic drop-pods—turning every Drop Marine into a precision-guided gravity munition upon planetfall:
 
 * **Chassis Base:** Battle Suit (Heavy Assault / Bulwark Hybrid Coverage, TL 3/4, All Locations: Head, Torso, Arms, Legs, Base 6 Sockets).  
-* **Defensive Profile:DR 25** (All Locations; **DR 50** against planetfall, crash, and falling impacts; preserves full **DR 25** against direct Concussive AoE explosives), **80 SP**, Max AGI \+2.  
+* **Defensive Profile: DR 25** (All Locations; **DR 50** against planetfall, crash, and falling impacts; preserves full **DR 25** against direct Concussive AoE explosives), **80 SP**, Max AGI \+2.  
 * **Net Encumbrance Penalties (0 Mobility Penalty / 0 ft \[0 m\] Movement Penalty — Exact Mechanical Proof):** The base Heavy Assault / Bulwark Battle Suit frame imposes \-2 Mobility and \-10 ft (-3 m) Movement. Installing **Flexible Weave (TL 2\)** directly negates \-1 Mobility and \-5 ft (-1.5 m) Movement on this factory frame (leaving \-1 Mobility and \-5 ft \[-1.5 m\] Movement), while **Exo Servos (+2 Strength)** raise even a STR 0 trooper to effective **STR \+2**—satisfying both Strength Counters in [99.Tech.Armor.DesignAndCatalog](https://docs.google.com/document/d/1pl6WfYBhRiKRhsdSiHmSMjkyGo4Vx0WMj8v3h1MFJbk/edit) Section I.3 (STR \+2 is at least 2 x \|-1 Mobility\| and negates \-5 ft \[-1.5 m\] Move), reducing net operational penalties to **0 / 0**.  
 * **Pre-Installed Factory Loadout (All 6 of 6 Base Sockets Occupied — 0 Open Sockets Remaining):**  
   16. **Enviro-Seal (Indefinite Closed-Cycle, TL 3/4):** 2 Sockets (+10 CR) — Indefinite vacuum and toxic-atmosphere life support with emergency Ablative Foam micro-breach sealants.  
@@ -189,9 +197,9 @@ Engineered exclusively by secular [1.04.Syndicate](https://docs.google.com/docum
   22. **Consolidated Military Spec Blueprint (CR 35 Pinnacle \= 163,840 Cr; Pristine Materials 81,920 Cr):** Base Battle Suit CR 25 \+ integrated \+10 CR military assembly block for external defense-contractor procurement; bespoke one-off bench fabrication without corporate line tooling \= **CR 40 Legendary (655,360 Cr)**. Installing any additional module beyond the 6 occupied Sockets requires a complete Mastercraft Redesign (+5 CR per Bonus Socket).  
 * **Worked LAW-03 & LAW-53 Cross-Domain Stacking Proof (Shock-Marine):** When worn by a Syndicate Drop Marine implanted with Subdermal Armor Tier 1 (**DR 10 Cybernetic Domain**, [99.Tech.Augmentations.Cybernetic](https://docs.google.com/document/d/1sRDlk7fjx2mFv1H34Y6VrRAw7IIx2uG_JDP3Kwok0Po/edit) Q-290), the Battlesuit's **DR 25 (Wearable)** combines with Cybernetic DR 10 (ceil\[10 / 5\] \= **\+2 DR**) for **Effective Stacked DR 27** before Stamina Base Toughness.
 
-## **3\. Cross-Faction Benchmark Reference Suits**
+## ***3\. CROSS-FACTION BENCHMARK REFERENCE SUITS***
 
-#### **Table 2.2 — Cross-Faction Benchmark Reference Suits (Itemized EUFT & LAW-51/53 Profiles)**
+#### ***TABLE 2.2 — CROSS-FACTION BENCHMARK REFERENCE SUITS (ITEMIZED EUFT & LAW-51/53 PROFILES)***
 
 | Benchmark Suit | Faction & Era | Base Chassis | DR & SP | Installed Signature Systems & Cultural Traits | Final CR, LAW-56 Tier & Exact EUFT Value |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -199,10 +207,10 @@ Engineered exclusively by secular [1.04.Syndicate](https://docs.google.com/docum
 | **Auluran "Thorn-Husk" Carapace** | [Auluran Clans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) (TL 4 Bio) | Heavy Living Symbiont (8 Sockets) | DR 20 (+5 DR against last Pyro/Cryo/Voltic hit) / 60 SP | Symbiosis (24-hr bond, 1 SP/hr host regen, weekly 10 Cr Nutrient Solution), Chromatophore Reactive Camouflage (+10/+20 Stealth at full speed, 1 Socket), 0-Health Auto-Injector (1 Socket), 6 open Bio-Sockets. | CR 28 (Master \+3 \= 23,552 Cr) |
 | **Outworlds "Scrap-Iron" Duster** | [Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) (TL 3\) | Heavy Armored Long Coat (4 Sockets) | DR 15 / 40 SP | The Scavenger (-5 CR Cheap, 2d10 Natural 2 \[1,1\] Defense Fumble disables 1 Socket until CR 15 repair), Flexible Weave (0 net Mobility penalty, 1 Socket), Ablative Foam (10 SP patch, 1 Socket), 2 open Sockets. | CR 15 Trained (640 Cr) |
 
-# **III. HI-FI INK Exemplar & Armory Visual Semiotics (LAW-36, LAW-42 & LAW-55)**
+# ***III. TRI-MODAL HI-FI EXEMPLAR & ARMORY VISUAL SEMIOTICS (LAW-36 & LAW-42 REV. 2\)***
 
-All visual prompts for armory bays, UDU hardpoint racks, and iconic faction battlesuits separate strictly into three composable layers governed by [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit):
+All visual prompts for armory bays, UDU hardpoint racks, and iconic faction battlesuits separate strictly into three composable layers governed by [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit):
 
 * **Layer 1 (\[CONTENT PROMPT\] — Physical Suit & Armory Geometry):** Depict concrete structural anatomy—triangular plasteel-aether scale lames and crested dragon-snout visors on Dragoon panoply, ablative planetfall gorgets and hydraulic shock-greaves on Syndicate Drop Marine battlesuits, translucent Sunglass crystal plates on Alterian Sun-Warden armor, bioluminescent chitin plates on Auluran Thorn-Husk carapaces, and modular 10-Socket armory Mount racks.  
 * **Layer 2 (\[GUIDANCE PROMPT\] & \[ATMOSPHERE\] — Cultural Finish & Lighting):** Apply endogenous polity finishes (LAW-36 & LAW-37)—void black corporate carbon-chrome, kiln-blued dynastic bronze-steel with Red-Lapis visor slits, iridescent living bio-resin, solar-gold crystalline laminates, and frontier weld-seams.  
-* **Layer 3 (\[RENDERING PROMPT\], FORM Presets A–F & NEGATIVE PROMPT — Delegated Exclusively to 00.03):** Never embed rendering, camera, or negative-prompt boilerplate inline; invoke [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) capped strictly at **4k maximum resolution** (LAW-42 & LAW-55).
+* **Layer 3 (\[RENDERING PROMPT\], FORM Presets A–F & NEGATIVE PROMPT — Delegated Exclusively to 00.03):** Never embed rendering, camera, or negative-prompt boilerplate inline; invoke [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (HI-FI INK default, optional HI-FI SKETCH or HI-FI CHROMA; LAW-42 Rev. 2 — zero resolution tokens).

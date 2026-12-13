@@ -19,7 +19,9 @@ import {
 } from '../../src/constants/tangentCanonicalAxioms.ts';
 import {
   HIFI_CHROMA_FORMS,
+  HIFI_ENGINE_MODES,
   CANONICAL_POLITY_STYLES,
+  compileHiFiInkPrompt,
   compileHiFiChromaPrompt
 } from '../../src/services/hifiChromaCompiler.ts';
 import { attachDualKeyAliases } from '../../src/utils/compendiumAdapter.js';
@@ -98,7 +100,8 @@ test('Phase 1 SSOT v6.309 Synchronization & Regression Suite', async (t) => {
     assert.ok(TANGENT_AXIOMS_FULL.includes('DEFENDER WINS ALL TIES'));
     assert.ok(TANGENT_AXIOMS_FULL.includes('lethal attacks & lethal crits strike Health directly'));
     assert.ok(TANGENT_AXIOMS_FULL.includes('6 Free Background Traits'));
-    assert.ok(TANGENT_AXIOMS_FULL.includes('exclusive lineless graphic novel HI-FI INK'));
+    assert.ok(TANGENT_AXIOMS_FULL.includes('centralized Tri-Modal HI-FI visuals'));
+    assert.ok(TANGENT_AXIOMS_FULL.includes('HI-FI INK default graphic novel art, HI-FI SKETCH technical line art, HI-FI CHROMA painted realism cover art'));
     assert.ok(TANGENT_AXIOMS_COMPACT.length < 3000);
     assert.equal(TANGENT_LEXICON_MAP.secularPolities.length, 13);
     assert.equal(TANGENT_LEXICON_MAP.damageTypes23.length, 23);
@@ -133,7 +136,8 @@ test('Phase 1 SSOT v6.309 Synchronization & Regression Suite', async (t) => {
     assert.ok(!assembled.includes('BASTION CANONICAL STATIC RULES PREFIX'), 'Duplicate static rules prefix should be omitted when cached in systemInstruction');
   });
 
-  await t.test('3. 00.03 HI-FI INK visual compiler: 6 Forms, 13 Polities, void black lowercase, <3950 chars, zero positive 8k or photorealism', () => {
+  await t.test('3. 00.03 Tri-Modal HI-FI visual compiler: 3 Engines, 6 Forms, 13 Polities, void black lowercase, <3950 chars, zero positive 8k or photorealism', () => {
+    assert.deepEqual(Object.keys(HIFI_ENGINE_MODES), ['HI_FI_INK', 'HI_FI_SKETCH', 'HI_FI_CHROMA']);
     assert.deepEqual(Object.keys(HIFI_CHROMA_FORMS), [
       'MASTER',
       'CLOSE_UP',
@@ -160,6 +164,26 @@ test('Phase 1 SSOT v6.309 Synchronization & Regression Suite', async (t) => {
     assert.ok(positiveSection.includes('void black'), 'Vanta Black must normalize to lowercase void black');
     assert.ok(!/\b(8k|16k|vanta\s*black|photorealism)\b/i.test(positiveSection), 'Positive sections must contain zero 8k/16k/Vanta Black/photorealism');
     assert.ok(compiled.prompt.includes('photorealism, photography'), 'NEGATIVE PROMPT keeps photorealism exclusion');
+
+    const sketchCompiled = compileHiFiInkPrompt({
+      engineMode: 'HI_FI_SKETCH',
+      subject: 'Coalition Recon Frame',
+      narrative: 'Drafting exploded schematic layers',
+      formKey: 'VEHICLE_MECH_DESIGN',
+      polityKey: 'coalition'
+    });
+    assert.ok(sketchCompiled.withinProxyLimit && sketchCompiled.charCount <= 3950);
+    assert.ok(sketchCompiled.prompt.includes('Hyper-detailed ink sketch'));
+
+    const chromaCompiled = compileHiFiInkPrompt({
+      engineMode: 'HI_FI_CHROMA',
+      subject: 'Dracon Citadel Vanguard',
+      narrative: 'Holding the orbital breach under amber searchlights',
+      formKey: 'MASTER',
+      polityKey: 'dracon_dynasty'
+    });
+    assert.ok(chromaCompiled.withinProxyLimit && chromaCompiled.charCount <= 3950);
+    assert.ok(chromaCompiled.prompt.includes('Hyper-detailed painted ink'));
   });
 
   await t.test('4. compendiumAdapter attachDualKeyAliases mirrors v6 keys <-> legacy Folio aliases non-destructively', () => {

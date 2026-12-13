@@ -66,8 +66,8 @@ signature_features_detail:
   - name: Hidden Compartments
     prerequisite: Agility 1
     benefit: >-
-      +4 to Legerdemain and Knowledge (Technology) smuggling concealment checks
-      on your person, gear, or vessel.
+      +4 to Legerdemain and Technology smuggling concealment checks on your
+      person, gear, or vessel.
     notes: Skill
 recommended_features:
   - skill-stealthy
@@ -128,4 +128,4 @@ Specializes in transporting illegal goods across borders.
 ### Hidden Compartments (2 CP Recommended / 3 CP Standard)
 - **Prerequisite:** Agility 1
 - **Classification:** Skill
-- **Benefit / Effect:** +4 to Legerdemain and Knowledge (Technology) smuggling concealment checks on your person, gear, or vessel.
+- **Benefit / Effect:** +4 to Legerdemain and Technology smuggling concealment checks on your person, gear, or vessel.

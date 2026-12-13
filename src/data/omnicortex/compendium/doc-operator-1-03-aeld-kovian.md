@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.aeld.kovian (nocturne)","mechanics"]
-updatedAt: "2026-12-09T06:47:28.805Z"
+updatedAt: "2026-12-13T11:10:30.678Z"
 costs:
   bp: 0
   credits: 0
@@ -38,26 +38,30 @@ sockets:
   allocated: []
 ---
 
-# **1.03.Aeld.Kovian — NOCTURNE (KOVIAN AELD)**
+
+
+# ***1.03.AELD.KOVIAN***
+
+## ***NOCTURNE (KOVIAN AELD)***
 
 * **Consolidation Queue ID:** Q-027 (`[SPECIES ENTRY 04 OF 83 — CLEAN EDITION]` \| Catalog Tag: Standard)  
-* **Compendium Path:** [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM/operator/species/aeld/](https://drive.google.com/drive/folders/1odAGS6mnqkjfM0hww6ZNqw8EUV8hhhTU) \-\> 1.03.Aeld.Kovian (Nocturne)  
+* **Compendium Path:** [Tangent SFRP v1.0/operator/species/aeld/](https://drive.google.com/drive/folders/1odAGS6mnqkjfM0hww6ZNqw8EUV8hhhTU) \-\> 1.03.Aeld.Kovian (Nocturne)  
 * **Parent Lineage Hub & Canonical Authorities:** [1.03.Aeld (Aeld Base Heritage)](https://docs.google.com/document/d/18xvlW8VnXFsJgk7fO7u2LjTscgL7zpDvg9JVF9OEUMc/edit) (Q-023), [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022), [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
 * **Sovereign Polity & Splinter Cross-References:** [1.04.AeldProvidence.KovianTribunal](https://docs.google.com/document/d/18b5CFifd_C68EcLBAUXFd0mvaXM8NA-XjVB6UzLR7Xs/edit) (Q-128, \+3 WS, [1.04.AeldProvidence](https://docs.google.com/document/d/1MilKb-HWRGnlS1HgiCz9ymmCnsqPYXAQU6v5-y7RuYw/edit)) and [1.03.ShaNor.Eakren](https://docs.google.com/document/d/1l8ZQvXLN1P3wFLqubSJUWf1hX6Nalih_fajXI9_rK6k/edit) (Q-085, \[54 of 83\] *Darkwalker* Sha'Nor pact traits)
 
-## **I. Nocturne Aeld Straight-CP Package Breakdown Matrix**
+# ***I. NOCTURNE AELD STRAIGHT-CP PACKAGE BREAKDOWN MATRIX***
 
 | Species / Subspecies Build | Chassis (Cost) | Attribute Modifiers (+/-5 CP per \+/-1) | Species Skills (1 CP / Rank) | Lineage Features & Traits | Stigma / Flaws | Net CP Cost |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | **Kovian — Nocturne Aeld** (Q-027, \[04 of 83\]) | Humanoid (0 CP) | \+1 INT \[5 CP\], \+1 Any Attribute \[5 CP\], \-1 CHA \[-5 CP\] | \+10 Metaphysical Discipline Skills \[10 CP\] *(Focus Cap Rank 8 at ML 4; Attune up to Rank 11\)* | [Aeld Base Heritage](https://docs.google.com/document/d/18xvlW8VnXFsJgk7fO7u2LjTscgL7zpDvg9JVF9OEUMc/edit) \[5 CP\], *Darksight* \[2 CP\] | Xeno (-2 CP), Supremacist (-2 CP) | **18 CP** |
 
-## **II. Narrative Overview**
+# ***II. NARRATIVE OVERVIEW***
 
 Nocturne are a reclusive and highly selective faction, bound by their rigid adherence to the [Kovian Tribunal](https://docs.google.com/document/d/18b5CFifd_C68EcLBAUXFd0mvaXM8NA-XjVB6UzLR7Xs/edit)'s ancient doctrines. This Tribunal, the central authority for the Nocturne, holds a profoundly judgmental and often disdainful view of the "Lesser Species"—a term they apply to almost all non-Elven life forms. Their core philosophy is rooted in a belief in the inherent and irrefutable superiority of their race.  
 The Tribunal's negative assessment of other species is meticulously cataloged and frequently cited. They perceive the shorter lifespans typical of most non-Elven as a fundamental sign of biological and spiritual frailty, a limitation that breeds recklessness and short-sightedness. This "erratic nature" is seen as antithetical to the Elven ideals of measured contemplation and eternal patience. Furthermore, behaviors deemed "self-destructive," ranging from excessive emotionality to unnecessary conflict and unsustainable societal practices, are viewed not merely as flaws but as definitive testaments to the "inferiority" of these non-Kovians. To the Nocturne, the chaotic and transient existence of other species serves as constant, living proof of why the Nocturne must maintain their separation and vigilance.  
 Consequently, the Elven who are drawn to the Nocturne ideology are often those of a deeply anti-social variety. Their isolationism is rarely a simple preference; it is a doctrine. They cultivate a profound and often militant detachment, especially with respect to any non-Elven. This deliberate segregation is enforced by the Tribunal's teachings, which warn that contact with the Lesser Species leads to corruption, dilution of Elven purity, and a dangerous sympathy for the inferior. Their communities are structured to minimize or eliminate all forms of interaction, ensuring that the ancient, unforgiving judgments of the Kovian Tribunal remain absolute and uncompromised by the messy realities of the outside world.
 
-## **III. Core Identity, Four-Tier Caste Sociology & Tribunal Naming**
+# ***III. CORE IDENTITY, FOUR-TIER CASTE SOCIOLOGY & TRIBUNAL NAMING***
 
 * **Official Designation & Colloquialisms:** [The Kovian Tribunal](https://docs.google.com/document/d/18b5CFifd_C68EcLBAUXFd0mvaXM8NA-XjVB6UzLR7Xs/edit) (*The Nocturne / Shadow-Kin / The Silenced / The Dagger in the Dark*)  
 * **Archetype:** Militant Isolationists, Aeld Supremacists, & Totalitarian Magocratic Oligarchy  
@@ -67,7 +71,7 @@ Consequently, the Elven who are drawn to the Nocturne ideology are often those o
 * **Four-Tier Caste Sociology & Totalitarian Law (*The Dark Mirror*):** Governed as a Magocratic Oligarchy presided over by a **Grand Arbiter** and the **13** supreme Entropy/Shadow Arcanists of **The Tribunal**, above **The Silencers** (military, sentinel, and assassin caste), **The Unseen** (Nocturne citizenry, shadow-artisans, and Doctrine Scholars), and **The Thralls** (captured non-Kovian chattel labor). Under **Law Level 8**, dissent or unauthorized fraternization is punished by **"Hollowing"** (ritualized psychic lobotomy).  
 * **Tribunal Naming & Designation Discipline:** Within isolation citadels and *The Night Host*, public individuality is subordinated to judicial, doctrinal, and caste designations (*Grand Arbiter*, *Tribunal Justiciar*, *Silencer*, *Doctrine Scholar*, *Perimeter Sentinel*, *Darkwalker Initiate*), deliberately stripping personal identity behind featureless visors and Tribunal rank.
 
-## **IV. 13-Field Compact Species Stat Block & Mechanics**
+# ***IV. 13-FIELD COMPACT SPECIES STAT BLOCK & MECHANICS***
 
 * **CP Cost:18 CP**  
 * **Description:** Reclusive, militant isolationist Aeld of the [Kovian Tribunal](https://docs.google.com/document/d/18b5CFifd_C68EcLBAUXFd0mvaXM8NA-XjVB6UzLR7Xs/edit) inhabiting sunless rogue-planet citadels, combining innate Arcane/Shadow discipline mastery and dark-adapted vision with austere supremacist doctrine.  
@@ -94,14 +98,14 @@ Consequently, the Elven who are drawn to the Nocturne ideology are often those o
   * Ability Check Feature ([1.08.AbilityFeatures](https://docs.google.com/document/d/1A_Bnm1ysgoS7iDRv2WN9QmZKe-SZORuzn57ENEYg-QY/edit)), Acute Senses ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Awakened (Arcane) ([1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)), **Darkwalker\*** (\[2 CP Feature \+ \-2 CP Stigma: Monstrous \= 0 CP net\]), Eidetic Memory ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Longevity (to 1,200+ year lifespan), Low-Light Vision, Mystical Ability, Reduced Sustenance, Sense Magic (30 ft / 10 m Radius).  
   * **\* Darkwalker (\[2 CP\] Feature \+ \[-2 CP\] Stigma \[Monstrous\] Hindrance \= 0 CP Net — Sha'Nor Influenced):** Driven by a desire for knowledge and power, certain extremists have aligned themselves with the Sha'Nor, a pursuit that has inevitably led to madness. This association has granted some of them the traits of the [Eakren](https://docs.google.com/document/d/1l8ZQvXLN1P3wFLqubSJUWf1hX6Nalih_fajXI9_rK6k/edit) (Q-085), including abilities like *Alter Self* and *Bodyform*, along with the possibility of other mutations. Mechanically, selecting the **Darkwalker** Feature costs **2 CP** and simultaneously imposes a **\-2 CP Stigma (Monstrous)** Hindrance (**0 CP net cost**, stacking additively with innate Kovian *Xeno* \[-2 CP\] and *Supremacist* \[-2 CP\] to **\-6 CP** total Stigma / **6 Alien Mind Factor** on the LAW-26 Ladder, cap-exempt); taking **Darkwalker** unlocks the **Alter Self / Alter Form** line and **Bodyform** Species Trait lines (including **Bodyform Mutation** and related somatic [Mutations](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit) in [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)) as Kovian Recommended Traits and Features to obtain via CP or AP.
 
-## **V. Aesthetic Profile: The Militant Isolationists (HI-FI INK & HI-FI INK)**
+# ***V. AESTHETIC PROFILE: THE MILITANT ISOLATIONISTS (CRISP & TRI-MODAL HI-FI)***
 
-### **1\. Core Design Philosophy**
+## ***1\. CORE DESIGN PHILOSOPHY***
 
 * **The Structure:** Graceful, slender, 6+ ft / 1.83+ m tall. Rigid, cold silhouette, hinting at subtle physical mutations.  
 * **The Motif:** Elven Supremacist, Ancient Doctrine, Militant Isolationism.
 
-### **2\. Setting Style Description (HI-FI INK)**
+## ***2\. SETTING STYLE DESCRIPTION (CRISP)***
 
 * **Context:** Stark Citadels, Isolation Complexes. A Nocturne elf — standing vigil.  
 * **Intent:** To portray a supreme, isolated, and judgmental species; cold detachment.  
@@ -109,21 +113,21 @@ Consequently, the Elven who are drawn to the Nocturne ideology are often those o
 * **Palette:** Deep blacks, Matte Black Composite, cool grays, stark white, minimal contrast colors (deep reds or purples), Violet Energy (masked).  
 * **Philosophy:** "Magic is a weapon." Emphasizes stealth, control, and supremacy.
 
-### **3\. Guidance & Atmosphere Tokens**
+## ***3\. GUIDANCE & ATMOSPHERE TOKENS***
 
 * **Atmosphere:** Imposing, Sterile, Shadow-drenched, Profound Isolation, Ancient Power, Subtle Bioluminescence (unnatural).  
 * **Lighting:** Stark white/red rim lighting, Hard-edged light beams, High contrast.  
 * **Architecture / Tech:** Ancient, imposing megalithic architecture, rigid armor plating, arcane ritualistic devices.
 
-### **4\. Rendering & Visual Direction (HI-FI INK Protocol)**
+## ***4\. RENDERING & VISUAL DIRECTION (HI-FI CHROMA — OPTIONAL PAINTED REALISM / COVER ART; DEFAULT: HI-FI INK)***
 
-*(This block governs the photorealistic HI-FI INK visual style for Nocturne Aeld concepts; for companion HI-FI INK and HI-FI INK turnaround suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section V.3 and* [1.04.AeldProvidence.KovianTribunal](https://docs.google.com/document/d/18b5CFifd_C68EcLBAUXFd0mvaXM8NA-XjVB6UzLR7Xs/edit) *Part III. Do not add conflicting rendering tokens in sub-prompts.)*
+*(This block governs the optional HI-FI CHROMA (Painted Realism / Cover Art) visual style (default visual mode is HI-FI INK per 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE) for Nocturne Aeld concepts; for companion HI-FI INK (Default) and HI-FI SKETCH (Optional) turnaround suites, see [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) Section V.3 and [1.04.AeldProvidence.KovianTribunal](https://docs.google.com/document/d/18b5CFifd_C68EcLBAUXFd0mvaXM8NA-XjVB6UzLR7Xs/edit) Part III. Do not add conflicting rendering tokens in sub-prompts.)*
 
-* **Rendering:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
-* **Negative Prompt:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
+* **Rendering:** Photorealistic Cinematic Art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.  
+* **Negative Prompt:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.  
 * **Subject-Specific Negative Tokens (Obsidian Futurism Lore Guardrails):** warm golden sunlight, lush pastoral greenery, gentle ornate Art Nouveau curves, rust, dirt, grime, exposed industrial wires, primitive furs, low resolution, pixelated.
 
-## **VI. Common Personas**
+# ***VI. COMMON PERSONAS***
 
 * **The Tribunal Justiciar:** A ruthless enforcer of Kovian doctrine. Clad in rigid, matte black composite armor with a stark white, featureless visor designed to strip away personal identity and project cold authority.  
 * **The Perimeter Sentinel:** A sniper guarding the isolationist borders from "lesser species." Utilizes an arcane-accelerator rifle with colored rim-lighting sights, blending perfectly into the deep shadows of their citadels.  

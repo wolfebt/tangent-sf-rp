@@ -16,7 +16,8 @@ primary_attribute: Agility
 secondary_attribute: Wisdom
 key_attributes: >-
   Agility (+3 Primary — 15 CP), Wisdom or Intellect (+2 Secondary — 10 CP,
-  raising Perception Base)
+  bolstering the WIS Perception Track (Alertness, Insight, and Technology per
+  LAW-44))
 recommended_occupations:
   - Drifter
   - Soldier
@@ -120,7 +121,7 @@ The gunslinger of the future, whose survival depends on being the first to fire 
 ## 80-CP Archetype Chassis (Operatives — Operatives (The Artisans))
 
 - **Core Concept:** Burst DPS / Initiative / Reflex
-- **Key Attributes (25 CP):** Agility (+3 Primary — 15 CP), Wisdom or Intellect (+2 Secondary — 10 CP, raising Perception Base)
+- **Key Attributes (25 CP):** Agility (+3 Primary — 15 CP), Wisdom or Intellect (+2 Secondary — 10 CP, bolstering the WIS Perception Track (Alertness, Insight, and Technology per LAW-44))
 - **Essential Skills (4 at Rank 6 — 24 CP):** Ballistic or Energy, Alertness, Acrobatics, Stealth
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Legerdemain, Intimidate, Insight, Defense, Athletics, Knowledge (Survival)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Quick Reflexes, Seize Initiative

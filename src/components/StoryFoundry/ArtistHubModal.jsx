@@ -305,7 +305,7 @@ export const ArtistHubModal = ({
                 Artist Hub — Modular Prompt Studio
               </h2>
               <p className="text-[11px] text-slate-400">
-                Canonical <span className="text-purple-300 font-semibold">HI-FI INK</span> Image Prompt Framework
+                Canonical <span className="text-purple-300 font-semibold">00.03 Tri-Modal HI-FI</span> Image Prompt Framework
               </p>
             </div>
           </div>
@@ -332,9 +332,9 @@ export const ArtistHubModal = ({
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-3" role="radiogroup" aria-label="Style Option">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Style Option">
               {ARTIST_STYLE_OPTIONS.map((s) => {
-                const isSelected = styleId === s.id || style.id === s.id;
+                const isSelected = styleId === s.id;
                 const StyleIcon = Palette;
 
                 return (

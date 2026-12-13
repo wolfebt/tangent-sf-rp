@@ -495,7 +495,7 @@ describe('Tangent SF RP — Phase 4 Entity Calculation Engines', () => {
       assert.strictEqual(diminutive.combatMod, 8);
       assert.strictEqual(diminutive.defMod, 8);
       assert.strictEqual(diminutive.stealthMod, 12);
-      assert.strictEqual(diminutive.stabilityMod, -16);
+      assert.strictEqual(diminutive.stabilityMod, -12);
       assert.strictEqual(diminutive.dmgDieStep, -3);
       assert.strictEqual(diminutive.speedMod, -10);
 
@@ -653,16 +653,17 @@ describe('Tangent SF RP — Phase 4 Entity Calculation Engines', () => {
       assert.strictEqual(bp.isOverBudget, false);
     });
 
-    it('expands budget by +10 BP for each additional companion rank', () => {
+    it('expands budget by 40 CP per Stage (LAW-59 / RIP-101 Companion Capacity)', () => {
       const bpRank3 = calculateCompanionBP({
-        form: 'combat_gun_drone', // 15 BP
-        functions: ['guardian_attack', 'scout_recon'], // 10 + 10 = 20 BP
-        companionRank: 3 // 40 + 20 = 60 BP
+        form: 'combat_gun_drone', // 15 CP
+        functions: ['guardian_attack', 'scout_recon'], // 10 + 10 = 20 CP
+        companionRank: 3 // Stage 3: 40 * 3 = 120 CP
       });
 
       assert.strictEqual(bpRank3.totalBPUsed, 35);
-      assert.strictEqual(bpRank3.maxBudget, 60);
-      assert.strictEqual(bpRank3.bpRemaining, 25);
+      assert.strictEqual(bpRank3.maxBudget, 120);
+      assert.strictEqual(bpRank3.bpRemaining, 85);
+      assert.strictEqual(bpRank3.stagedMaxSize, 'Huge');
     });
 
     it('scales companion stats with owner threat tier', () => {

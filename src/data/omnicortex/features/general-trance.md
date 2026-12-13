@@ -24,12 +24,12 @@ benefit: >-
   You can voluntarily slow your heartbeat, respiration, and cellular
   metabolism—consuming only 1/10th normal oxygen and food rations while in
   trance—and appear clinically dead to casual or sensor-sweep examination,
-  requiring a Knowledge (Medicine) check against CR 20 to detect faint vital
-  signs. Also satisfies the meditative prerequisite for Mental Alacrity
+  requiring a Medicine check against CR 20 to detect faint vital signs. Also
+  satisfies the meditative prerequisite for Mental Alacrity
   (1.08.GeneralFeatures Q-212).
 effect: >-
-  Slow metabolism (1/10th oxygen/food) and feign clinical death (Knowledge
-  [Medicine] CR 20 to detect)
+  Slow metabolism (1/10th oxygen/food) and feign clinical death (Medicine CR 20
+  to detect)
 costs:
   cp: 3
   bp: 3
@@ -46,8 +46,8 @@ mechanic: >-
   You can voluntarily slow your heartbeat, respiration, and cellular
   metabolism—consuming only **1/10th normal oxygen and food rations** while in
   trance—and appear **clinically dead** to casual or sensor-sweep examination,
-  requiring a **Knowledge (Medicine) check against CR 20** to detect faint vital
-  signs. Also satisfies the meditative prerequisite for *Mental Alacrity*
+  requiring a **Medicine check against CR 20** to detect faint vital signs. Also
+  satisfies the meditative prerequisite for *Mental Alacrity*
   (1.08.GeneralFeatures Q-212).
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
 schema_version: v6.309
@@ -62,4 +62,4 @@ schema_version: v6.309
 The character can enter a deep, controlled meditative state to conserve metabolic resources, slow internal toxins, or feign clinical death.
 
 ## Mechanics & Benefit
-You can voluntarily slow your heartbeat, respiration, and cellular metabolism—consuming only **1/10th normal oxygen and food rations** while in trance—and appear **clinically dead** to casual or sensor-sweep examination, requiring a **Knowledge (Medicine) check against CR 20** to detect faint vital signs. Also satisfies the meditative prerequisite for *Mental Alacrity* (1.08.GeneralFeatures Q-212).
+You can voluntarily slow your heartbeat, respiration, and cellular metabolism—consuming only **1/10th normal oxygen and food rations** while in trance—and appear **clinically dead** to casual or sensor-sweep examination, requiring a **Medicine check against CR 20** to detect faint vital signs. Also satisfies the meditative prerequisite for *Mental Alacrity* (1.08.GeneralFeatures Q-212).

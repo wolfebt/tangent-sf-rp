@@ -21,10 +21,10 @@ description: >-
   The character has received extensive, rigorous formal university schooling or
   possesses a lifelong, voracious appetite for reading and scholarly literature.
 benefit: >-
-  Gain a +2 Bonus to Academics and a +1 Bonus to ALL 21 Knowledge Skills
+  Gain a +2 Bonus to Academics and a +1 Bonus to ALL 19 Knowledge Skills
   (1.07.Mental.Knowledge A–M and 1.07.Mental.Knowledge.N_T N–T, including
   Knowledge [Sabotage] per LAW-46).
-effect: +2 bonus to Academics and +1 to all 21 Knowledge Skills (LAW-46)
+effect: +2 bonus to Academics and +1 to all 19 Knowledge Skills (LAW-46)
 costs:
   cp: 3
   bp: 3
@@ -48,7 +48,7 @@ modifiers:
 keywords: 'educated, skill, special-feature, received, extensive, formal'
 negative_keywords: 'incompetent, untrained, vulnerable'
 mechanic: >-
-  Gain a **+2 Bonus** to **Academics** and a **+1 Bonus** to **ALL 21 Knowledge
+  Gain a **+2 Bonus** to **Academics** and a **+1 Bonus** to **ALL 19 Knowledge
   Skills** (1.07.Mental.Knowledge A–M and 1.07.Mental.Knowledge.N_T N–T,
   including *Knowledge [Sabotage]* per **LAW-46**).
 source_doc: operator/features/1.08.SkillFeatures
@@ -64,4 +64,4 @@ schema_version: v6.309
 The character has received extensive, rigorous formal university schooling or possesses a lifelong, voracious appetite for reading and scholarly literature.
 
 ## Mechanics & Benefit
-Gain a **+2 Bonus** to **Academics** and a **+1 Bonus** to **ALL 21 Knowledge Skills** (1.07.Mental.Knowledge A–M and 1.07.Mental.Knowledge.N_T N–T, including *Knowledge [Sabotage]* per **LAW-46**).
+Gain a **+2 Bonus** to **Academics** and a **+1 Bonus** to **ALL 19 Knowledge Skills** (1.07.Mental.Knowledge A–M and 1.07.Mental.Knowledge.N_T N–T, including *Knowledge [Sabotage]* per **LAW-46**).

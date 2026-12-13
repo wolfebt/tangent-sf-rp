@@ -41,7 +41,7 @@ essential_skills:
   - Knowledge (Computers)
   - Acrobatics
 supporting_skills:
-  - Knowledge (Technology)
+  - Technology
   - Legerdemain
   - Alertness
   - Bluff
@@ -119,7 +119,7 @@ A master of optical camouflage and tactical misdirection who treats reality as a
 - **Core Concept:** Stealth / Infiltration / Sabotage
 - **Key Attributes (25 CP):** Agility (+3 Primary — 15 CP), Intellect (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Stealth, Disguise, Knowledge (Computers), Acrobatics
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Technology), Legerdemain, Alertness, Bluff, Athletics, Melee or Ballistic
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Technology, Legerdemain, Alertness, Bluff, Athletics, Melee or Ballistic
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Master of Disguise, Digital Ghost
 - **Recommended Occupations:** Agent, Criminal
 - **Recommended Origins:** Urban, Research, Industrial

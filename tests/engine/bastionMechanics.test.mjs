@@ -90,7 +90,7 @@ test('BASTION Mechanics: Character 150 CP Creation Budget', () => {
 test('BASTION Mechanics: Modular Companions 40 CP Architecture & Feature Unlock', () => {
   const companionRule = BASTION_MECHANICS_DATASET.find(r => r.id === 'mech-companion-40cp-formula');
   assert(companionRule, 'Companion modular formula must exist');
-  assert(companionRule.mechanic_formula.includes('15 CP') && companionRule.mechanic_formula.includes('25 CP'), 'Formula must specify 15 CP Form + 25 CP Function');
+  assert(companionRule.mechanic_formula.includes('40 CP x Stage') && companionRule.rules_text.includes('LAW-59'), 'Formula must specify LAW-59 40 CP x Stage Capacity');
   assert(companionRule.rules_text.includes('Companion feature') || companionRule.rules_text.includes('COMPANION feature'), 'Must detail Companion feature requirement');
   assert(companionRule.rules_text.includes('Biological') && companionRule.rules_text.includes('Synthetic'), 'Must detail chassis typologies');
 });

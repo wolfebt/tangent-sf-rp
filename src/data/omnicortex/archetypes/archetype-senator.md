@@ -66,8 +66,8 @@ signature_features_detail:
   - name: Influence Network
     prerequisite: Charisma 2
     benefit: >-
-      Draw upon an emergency 10,000 Credits institutional credit line per
-      mission from your aligned Faction (2.00 ECONOMATRIX).
+      Draw upon an emergency 10,000 Ꞓ institutional credit line per mission from
+      your aligned Faction (2.00 ECONOMATRIX).
     notes: General
 recommended_features:
   - skill-silver-tongue
@@ -130,4 +130,4 @@ Charismatic figure who navigates the political landscape, builds alliances, and 
 ### Influence Network (2 CP Recommended / 3 CP Standard)
 - **Prerequisite:** Charisma 2
 - **Classification:** General
-- **Benefit / Effect:** Draw upon an emergency 10,000 Credits institutional credit line per mission from your aligned Faction (2.00 ECONOMATRIX).
+- **Benefit / Effect:** Draw upon an emergency 10,000 Ꞓ institutional credit line per mission from your aligned Faction (2.00 ECONOMATRIX).

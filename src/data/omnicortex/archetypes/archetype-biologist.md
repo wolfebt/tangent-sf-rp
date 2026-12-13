@@ -36,7 +36,7 @@ faction_subdivisions:
   - Auluran (Life-Shapers)
   - Entari Combine (Botanists)
 essential_skills:
-  - Knowledge (Medicine)
+  - Medicine
   - Knowledge (Science — Biology Specialty)
   - Knowledge (Nature)
   - Knowledge (Investigation)
@@ -114,7 +114,7 @@ The expert on living systems who studies the interaction between species and the
 
 - **Core Concept:** Science / Utility / Support
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Medicine), Knowledge (Science — Biology Specialty), Knowledge (Nature), Knowledge (Investigation)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Medicine, Knowledge (Science — Biology Specialty), Knowledge (Nature), Knowledge (Investigation)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Survival), Vocation (Handler), Vocation (Researcher), Vocation (Alchemist), Knowledge (Computers), Alertness
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Scientific Method, Ecological Expertise
 - **Recommended Occupations:** Scholar, Specialist

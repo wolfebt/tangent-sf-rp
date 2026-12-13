@@ -64,7 +64,7 @@ mechanic: >-
   **0.5 Mounts / 5 Sockets** hangar/garaging displacement), **-10 ft (-3 m)**
   base ground movement speed (typically 20 ft / 6 m base Walk), and the **LAW-32
   -1 CR Offset (x0.75, -25% Credit Value)** on personal armor, garments, and
-  Small-scaled gear for EUFT Credit (Cr) and Wealth Score (WS) cost
+  Small-scaled gear for EUFT Credits (Ꞓ) and Wealth Score (WS) cost
   determination.
 source_doc: operator/features/1.08.SpecialFeatures
 schema_version: v6.309
@@ -81,4 +81,4 @@ The character is significantly smaller in stature and mass than the baseline ave
 ## Mechanics & Benefit
 Your **Size Category** decreases by **one step** (most commonly from **Medium** down to **Small** on the 14-tier scale table in 1.10 SCALING).
 
-**Mechanics (1.10 SCALING & LAW-32):** Stepping down from Medium to Small applies the canonical Small scale modifiers: **+2 Size Combat Modifier** to **Defense** and **Strike**, **+4 Size Bonus** to **Stealth**, **-2 Strength / +2 Agility** scale adjustment (where not already baked into a fixed Species Package), **-1 weapon damage die step (-1ds)** on Small-scaled personal weaponry, reduced lifting/carrying capacity (**x2/3** Small carry multiplier; **0.5 Mounts / 5 Sockets** hangar/garaging displacement), **-10 ft (-3 m)** base ground movement speed (typically 20 ft / 6 m base Walk), and the **LAW-32 -1 CR Offset (x0.75, -25% Credit Value)** on personal armor, garments, and Small-scaled gear for EUFT Credit (Cr) and Wealth Score (WS) cost determination.
+**Mechanics (1.10 SCALING & LAW-32):** Stepping down from Medium to Small applies the canonical Small scale modifiers: **+2 Size Combat Modifier** to **Defense** and **Strike**, **+4 Size Bonus** to **Stealth**, **-2 Strength / +2 Agility** scale adjustment (where not already baked into a fixed Species Package), **-1 weapon damage die step (-1ds)** on Small-scaled personal weaponry, reduced lifting/carrying capacity (**x2/3** Small carry multiplier; **0.5 Mounts / 5 Sockets** hangar/garaging displacement), **-10 ft (-3 m)** base ground movement speed (typically 20 ft / 6 m base Walk), and the **LAW-32 -1 CR Offset (x0.75, -25% Credit Value)** on personal armor, garments, and Small-scaled gear for EUFT Credits (Ꞓ) and Wealth Score (WS) cost determination.

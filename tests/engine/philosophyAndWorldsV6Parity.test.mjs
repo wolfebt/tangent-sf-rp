@@ -207,7 +207,7 @@ test('SSOT v6.309 Worlds (43) have decoded 9-digit TWP telemetry, Section III/IV
 
   const omin = worlds.find((x) => x.id === 'world_omin_ii');
   assert.equal(omin.quarantine_status, true);
-  assert.deepEqual(omin.trade_tags, ['Ba', 'Va']);
+  assert.deepEqual(omin.trade_tags, ['Ba']);
 
   const veasura = worlds.find((x) => x.id === 'world_veasura');
   assert.equal(veasura.name, "Vea'Sura");

@@ -51,11 +51,6 @@ modifiers:
     value: 0
     mode: inherent
     description: +0 to Retain
-  - target: Drop it at your feet
-    type: skill
-    value: 0
-    mode: inherent
-    description: +0 to Drop it at your feet
 keywords: 'snatch arrows, combat, special-feature, combat-maneuver, tactical-edge, snatch'
 negative_keywords: 'pacifist, feeble, untrained-civilian'
 mechanic: >-

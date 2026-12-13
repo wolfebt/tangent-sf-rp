@@ -158,8 +158,8 @@ describe('Phase 3 Locked BASTION Persona, Halt Invariant, Follow-Up/Gems & CRISP
     assert.match(built.formattedPrompt, /\[RENDERING PROMPT\]/);
     assert.match(built.formattedPrompt, /High-definition digital ink/);
     assert.match(built.formattedPrompt, /full body front view:1\.5/);
-    assert.match(built.formattedPrompt, /full body right side view:1\.5/);
-    assert.match(built.formattedPrompt, /full body left side view:1\.5/);
+    assert.match(built.formattedPrompt, /full body back view:1\.5/);
+    assert.match(built.formattedPrompt, /full body profile side view:1\.5/);
     assert.match(built.formattedPrompt, /Alterian Enclave/);
     assert.ok(built.charCount < 4000);
 

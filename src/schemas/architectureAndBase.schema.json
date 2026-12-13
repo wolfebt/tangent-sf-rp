@@ -1,13 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://tangent-rpg.bastion/schemas/architecture_base.schema.json",
-  "title": "Tangent Tier 3 Architectural Structure Stat Block",
+  "title": "Tangent Tier 3 Architectural Structure, Mobile Base & VFT Stat Block Schema (Clean Edition)",
   "type": "object",
   "required": [
     "model_name",
     "footprint_size",
     "height_class",
+    "stories",
     "tech_level",
+    "meta_level",
     "frame_type",
     "faction_style",
     "statistics",
@@ -19,10 +21,43 @@
       "type": "string"
     },
     "footprint_size": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "Miniscule",
+        "Fine",
+        "Diminutive",
+        "Tiny",
+        "Small",
+        "Medium",
+        "Large",
+        "Huge",
+        "Gargantuan",
+        "Colossal",
+        "Enormous",
+        "Titanic",
+        "Super Gargantuan",
+        "Mega Colossal"
+      ]
+    },
+    "footprint_dimensions_dual": {
+      "type": "string",
+      "description": "LAW-25 dual imperial and metric ground dimensions and area (for example, 80 x 80 ft / 24 x 24 m [6,400 sq ft / 595 sq m])"
+    },
+    "scale_multiplier": {
+      "type": "number",
+      "minimum": 0.08,
+      "description": "Chassis Scale Multiplier (Small 0.5, Medium 1, Large 2, Huge 5, Gargantuan 10, Colossal 20, Enormous 40, Titanic 80, Super Gargantuan 160, Mega Colossal 320)"
     },
     "height_class": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "Single",
+        "Duplex",
+        "Multi-Story",
+        "Mid-Rise",
+        "High-Rise",
+        "Skyscraper"
+      ]
     },
     "stories": {
       "type": "integer",
@@ -31,12 +66,14 @@
     "tech_level": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 5
+      "maximum": 6,
+      "description": "Playable Operator structures cap strictly at TL 5 per LAW-11 (clean TL 2 industrial builds apply -2 CR with zero flaw per LAW-35); TL 6 is Non-Player Precursor/Sovereign only"
     },
     "meta_level": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 6
+      "maximum": 6,
+      "description": "Playable structural Meta-Tech caps at ML 5 per LAW-11 (50% Refined Aetherite substrate, 0 KP reactor/Essence channeling per LAW-20); ML 6 is Non-Player Cosmic/Precursor only"
     },
     "frame_type": {
       "type": "string",
@@ -52,24 +89,58 @@
       ]
     },
     "faction_style": {
-      "type": "string"
+      "type": "string",
+      "description": "12-Polity secular or cultural architectural skin from Q-287 (Corporate Syndicate, Impyrium Dominion, Impyrium Ascendancy, Radiant Impyrium, Dracon Dynasty, Coalition, Outworlds, Alterian Enclave, Auluran Clans, Mekan Collective, Kitin Collective, and Vajar Tribes / Entari Combine, with Vespera noted as an origin/sub-style; LAW-36, LAW-37 & LAW-40)"
     },
     "statistics": {
       "type": "object",
       "required": [
         "structure_points_sp",
         "damage_resistance_dr",
+        "shield_dr",
+        "shield_mp",
         "total_modules_capacity",
-        "is_mobile_structure"
+        "is_mobile_structure",
+        "mobile_chassis_tax_modules"
       ],
       "properties": {
         "structure_points_sp": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "Pre-calculated Base Footprint SP x Stories x Frame SP Mod x TL SP Multiplier (+20% Base SP if Bulwark); mechanical siege repair requires Rank 6+ Vocation [Engineer / Architect] vs CR = 15 + Area Structure Damage (LAW-12), or Medicine or Knowledge (Xenobiology) on grown biotech hulls"
+        },
+        "wall_breach_sp_10pct_base": {
+          "type": "number",
+          "minimum": 0.1,
+          "description": "10% of Base SP to breach one 10 x 10 ft / 3 x 3 m wall panel (Q-286 Section III.B)"
+        },
+        "disabled_ruin_sp": {
+          "type": "integer",
+          "const": 0
+        },
+        "catastrophic_collapse_neg_50pct_sp": {
+          "type": "number",
+          "maximum": 0,
+          "description": "-50% of Maximum SP triggers complete load-bearing structural collapse"
         },
         "damage_resistance_dr": {
           "type": "integer",
           "minimum": 0
+        },
+        "shield_dr": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Exterior Layer 2 Force Field DR (LAW-51 & LAW-53)"
+        },
+        "shield_mp": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "LAW-51 & LAW-53 Structural Force Field Matrix Points (5 x shield_dr x scale_multiplier = 50 to 100 x Scale MP when shielded; 0 when unshielded)"
+        },
+        "static_or_active_defense_cr": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Static Defense CR 5 on stationary structures; active Piloting + Handling Defense on mobile platforms (Defender Wins Ties per LAW-06)"
         },
         "total_modules_capacity": {
           "type": "number",
@@ -78,44 +149,100 @@
         "is_mobile_structure": {
           "type": "boolean"
         },
+        "mobile_tax_mode": {
+          "type": "string",
+          "enum": [
+            "Static Foundation (0 Tax)",
+            "Sub-Module 20% Mount Tax (max[0.5 Mounts, 0.20 x Total Mounts] below 1.0 Module)",
+            "Multi-Module 20% Chassis Tax (ceil[0.20 x Modules], min 1.0 Module)",
+            "Civil Undercarriage Retrofit (+20% Credit Surcharge, 0 Interior UDU Lost)"
+          ]
+        },
         "mobile_chassis_tax_modules": {
           "type": "number",
           "minimum": 0
+        },
+        "mobile_chassis_tax_mounts": {
+          "type": "number",
+          "minimum": 0
+        },
+        "propulsion_system": {
+          "type": "string"
+        },
+        "tactical_speed_ft": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tactical_speed_m": {
+          "type": "number",
+          "minimum": 0,
+          "description": "LAW-25 metric tactical speed parity"
         }
       }
     },
     "economics": {
       "type": "object",
       "required": [
+        "pricing_mode",
         "final_crafting_cr",
+        "complexity_tier",
         "credit_value",
         "pristine_material_cost_50pct",
         "scrap_mass_value_required_5x",
         "annual_upkeep_2pct"
       ],
       "properties": {
+        "pricing_mode": {
+          "type": "string",
+          "enum": [
+            "Highest Complexity Initial Build",
+            "Disconnected Module Valuation (Shell + Additive Modules)",
+            "VFT Differential Costing (100% Most Expensive Form + 80% Additional Forms)"
+          ]
+        },
         "final_crafting_cr": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 85
         },
         "shell_crafting_cr": {
           "type": "integer",
           "minimum": 0,
-          "description": "Optional Structural Shell CR when pricing via the Architectural Disconnected Module Rule"
+          "description": "Optional Structural Shell CR when pricing via Disconnected Module Valuation"
         },
         "disconnected_modules_credit_value": {
           "type": "number",
           "minimum": 0,
-          "description": "Sum of specialized internal module Credit Values added separately to Shell Value"
+          "description": "Additive Credit sum of post-construction mundane or standalone retrofit modules"
         },
         "mobile_chassis_tax_20pct_credits": {
           "type": "number",
           "minimum": 0,
-          "description": "+20% Mobile Structure Chassis Tax when is_mobile_structure is true"
+          "description": "0 Cr on initial 5-Step Forge builds paying the 20% UDU Module/Mount tax; +20% of shell value when retrofitting a static civil building onto an external mobile undercarriage"
+        },
+        "complexity_tier": {
+          "type": "string",
+          "enum": [
+            "Scrap / Trivial (CR 0-4)",
+            "Untrained / Simple (CR 5-9)",
+            "Novice (CR 10-14)",
+            "Trained (CR 15-19)",
+            "Expert (CR 20-24)",
+            "Master (CR 25-29)",
+            "Grand Master (CR 30-34)",
+            "Pinnacle (CR 35-39)",
+            "Legendary (CR 40-44)",
+            "Mythic (CR 45-49)",
+            "Transcendent (CR 50-54)",
+            "Apex Sovereign (CR 55-59)",
+            "Sovereign Sector Playable Ceiling (CR 60)",
+            "Multi-Sector Plot Megastructure (CR 61-85)"
+          ]
         },
         "credit_value": {
           "type": "integer",
-          "minimum": 8
+          "minimum": 8,
+          "description": "8 Cr floor accommodates CR 0 with -1 CR Flaw (10 x 0.75 = 8 Cr rounded)"
         },
         "pristine_material_cost_50pct": {
           "type": "number",
@@ -126,6 +253,57 @@
           "minimum": 40
         },
         "annual_upkeep_2pct": {
+          "type": "number",
+          "minimum": 0
+        },
+        "civil_labor_pool_min": {
+          "type": "string",
+          "description": "Q-284 Step 5 Civil Labor Pool: Solitary capped at Skill Rank x 100 PP/day; Min 10-worker pool at Tier 3 Industrial Auto-Factory (x200 PP); Min 100-worker pool at Tier 5 Genesis Loom (x5,000 PP)"
+        }
+      }
+    },
+    "vft_architecture_profile": {
+      "type": "object",
+      "description": "Optional Q-286 Section II Variable Form Technology (VFT) profile (LAW-45 & LAW-48)",
+      "required": [
+        "extra_forms_count",
+        "capacity_loss_modules_10pct_each",
+        "shift_action_economy",
+        "active_form_classifications"
+      ],
+      "properties": {
+        "extra_forms_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "capacity_loss_modules_10pct_each": {
+          "type": "number",
+          "minimum": 0.005
+        },
+        "shift_action_economy": {
+          "type": "string",
+          "enum": [
+            "TL 3 Mechanical Hard Shift (Full-Round Action, -4 Defense CR & No Non-PD Fire)",
+            "TL 4 Programmable Matter Fluid Shift (Move Action, 0 Penalty)",
+            "TL 5 Polymatter & Holophotonic State Shift (Free Action 1/Round)"
+          ]
+        },
+        "active_form_classifications": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Form Type A: Structural Integration (Bastion Mode: +100% Hull DR, 0 Speed)",
+              "Form Type B: Biomimetic Configuration (Mecha / Beast Mode: -50% Hull DR, Scaled Stride & Melee)",
+              "Form Type C: Vehicular Configuration (Interceptor Mode: x1.0 Hull DR, +50% Base Speed)"
+            ]
+          }
+        },
+        "foundational_primary_form_value_cr": {
+          "type": "number",
+          "minimum": 8
+        },
+        "discounted_secondary_forms_80pct_cr": {
           "type": "number",
           "minimum": 0
         }
@@ -160,9 +338,54 @@
             "type": "integer",
             "minimum": 0
           },
+          "garaged_units": {
+            "type": "string",
+            "description": "Optional vehicle/drone berth manifest obeying 0M locker (Miniscule-Tiny), 0.5M (Small), and 1M = 1x Scale (Medium+)"
+          },
           "role": {
             "type": "string"
           }
+        }
+      }
+    },
+    "hi_fi_visuals": {
+      "type": "object",
+      "description": "LAW-42 Rev. 2 Layer-1 and Layer-2 architectural visual descriptors routed to 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE (Tri-Modal: HI-FI INK default Graphic Novel General Art, optional HI-FI SKETCH Technical Line Art, optional HI-FI CHROMA Painted Realism Cover Art; ARCHITECTURAL ESTABLISHING SHOT or INTERIOR SPACE; LAW-55 retired — zero resolution tokens)",
+      "required": [
+        "content_prompt",
+        "guidance_prompt",
+        "atmosphere"
+      ],
+      "properties": {
+        "content_prompt": {
+          "type": "string"
+        },
+        "guidance_prompt": {
+          "type": "string"
+        },
+        "atmosphere": {
+          "type": "string"
+        },
+        "visual_mode": {
+          "type": "string",
+          "enum": [
+            "HI-FI INK",
+            "HI-FI SKETCH",
+            "HI-FI CHROMA"
+          ],
+          "default": "HI-FI INK"
+        },
+        "form_template": {
+          "type": "string",
+          "enum": [
+            "MASTER",
+            "CLOSE-UP",
+            "CHARACTER CONCEPT SHEET",
+            "ARCHITECTURAL ESTABLISHING SHOT",
+            "VEHICLE / MECH DESIGN",
+            "INTERIOR SPACE"
+          ],
+          "default": "ARCHITECTURAL ESTABLISHING SHOT"
         }
       }
     }

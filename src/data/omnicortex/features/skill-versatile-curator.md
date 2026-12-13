@@ -24,7 +24,7 @@ benefit: >-
   You gain "Virtual Skills" in the Knowledge category (1.07.Mental.Knowledge and
   1.07.Mental.Knowledge.N_T). For every +1 point of permanent Intellect Score
   you possess (granting 2 Virtual Skills at Intellect 2, 3 at Intellect 3, 4 at
-  Intellect 4), designate 1 Knowledge skill (out of the 21 Knowledge Skills) you
+  Intellect 4), designate 1 Knowledge skill (out of the 19 Knowledge Skills) you
   do not formally possess at Virtual Rank 1, allowing you to make Trained
   Knowledge checks in those fields without untrained restrictions.
    Sheet & Ledger Governance (LAW-50): All chosen Virtual Knowledge skills are recorded strictly under the Versatile Curator Feature entry (for example, Versatile Curator [Knowledge: History, Knowledge: Physics]) and never alter, add ranks to, or appear as purchased ranks in your actual 1.07 SKILLS listings* (conferring 0 Starting Wealth bonuses and never satisfying permanent Base Skill Rank prerequisites for Features or Specializations).
@@ -54,7 +54,7 @@ mechanic: >-
   You gain **"Virtual Skills"** in the Knowledge category (1.07.Mental.Knowledge
   and 1.07.Mental.Knowledge.N_T). For every **+1 point of permanent Intellect
   Score** you possess (granting 2 Virtual Skills at Intellect 2, 3 at Intellect
-  3, 4 at Intellect 4), designate **1 Knowledge skill** (out of the 21 Knowledge
+  3, 4 at Intellect 4), designate **1 Knowledge skill** (out of the 19 Knowledge
   Skills) you do not formally possess at **Virtual Rank 1**, allowing you to
   make **Trained** Knowledge checks in those fields without untrained
   restrictions.
@@ -72,5 +72,5 @@ schema_version: v6.309
 The character is a walking font and repository of cross-disciplinary trivia, historical records, and scientific data.
 
 ## Mechanics & Benefit
-You gain **"Virtual Skills"** in the Knowledge category (1.07.Mental.Knowledge and 1.07.Mental.Knowledge.N_T). For every **+1 point of permanent Intellect Score** you possess (granting 2 Virtual Skills at Intellect 2, 3 at Intellect 3, 4 at Intellect 4), designate **1 Knowledge skill** (out of the 21 Knowledge Skills) you do not formally possess at **Virtual Rank 1**, allowing you to make **Trained** Knowledge checks in those fields without untrained restrictions.
+You gain **"Virtual Skills"** in the Knowledge category (1.07.Mental.Knowledge and 1.07.Mental.Knowledge.N_T). For every **+1 point of permanent Intellect Score** you possess (granting 2 Virtual Skills at Intellect 2, 3 at Intellect 3, 4 at Intellect 4), designate **1 Knowledge skill** (out of the 19 Knowledge Skills) you do not formally possess at **Virtual Rank 1**, allowing you to make **Trained** Knowledge checks in those fields without untrained restrictions.
   * **Sheet & Ledger Governance (LAW-50):** All chosen Virtual Knowledge skills are recorded **strictly under the *Versatile Curator* Feature entry** (for example, Versatile Curator [Knowledge: History, Knowledge: Physics]) and **never alter, add ranks to, or appear as purchased ranks in your actual** 1.07 SKILLS **listings** (conferring 0 Starting Wealth bonuses and never satisfying permanent Base Skill Rank prerequisites for Features or Specializations).

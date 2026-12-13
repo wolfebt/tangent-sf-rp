@@ -1,9 +1,10 @@
 /**
  * @file companionModularMatrix.js
- * @description Canonical Tangent Modular Companion Matrix
- * Strictly grounded in: docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md
- * Formula: Form Package (15 CP) + Function Package (25 CP) = 40 CP Companion
- * Ranked Feature: Rank 1 = 40 CP, Rank 2+ = +10 CP per rank (or 2nd 40 CP unit)
+ * @description Canonical Tangent Modular Companion Matrix (LAW-59 / RIP-101 Unified Species-Engine)
+ * Strictly grounded in: docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md (Q-266),
+ * 99.Companion.FormPackages.md (Q-267) & 99.Companion.FunctionAndExamples.md (Q-268)
+ * Formula: Base Creature Build CP (16-24 CP Q-267 or Bestiary Q-265) + Union Surplus CP = Companion Capacity (40 CP x Stage + Bond Sub-Feature Capacity)
+ * Staged Size Gate: Stage 1-2 up to Large; Stage 3 Huge; Stage 4 Gargantuan; Stage 5+ +1 tier/Stage
  */
 
 export const CHASSIS_TYPES = {
@@ -40,30 +41,34 @@ export const COMPANION_SUB_FEATURES = [
   {
     id: 'familiar',
     name: 'Familiar',
-    prereq: 'Companion Feature',
+    prereq: 'Bonded, Companion, Awakened',
     cost: 3,
-    benefit: 'Empathic Link. You know the companion direction, distance, and general emotional state/status at all times (Planetary Range).'
+    capacityBonus: 20,
+    benefit: 'Empathic Link (+20 CP added to Companion Capacity). You intuitively know the exact compass direction and distance to your familiar on the same plane.'
   },
   {
     id: 'mind_link',
     name: 'Mind Link',
-    prereq: 'Companion Feature',
+    prereq: 'Familiar or Bonded',
     cost: 3,
-    benefit: 'Telepathic Link. You can communicate silently with the companion. You may share Knowledge skills (using the better rank of the two).'
+    capacityBonus: 10,
+    benefit: 'Telepathic Link (+10 CP added to Companion Capacity). You may freely share all 19 Knowledge skills and known Knowledge (Language) tongues instantaneously.'
   },
   {
     id: 'shared_senses',
     name: 'Shared Senses',
-    prereq: 'Companion Feature',
+    prereq: 'Familiar or Bonded',
     cost: 3,
-    benefit: 'Sensory Share. You can see/hear through the companion senses as a Standard Action (concentration). While doing so, your own body is Blind/Deaf.'
+    capacityBonus: 10,
+    benefit: 'Sensory Share (+10 CP added to Companion Capacity). Single-Action concentration (LAW-48): perceive through companion senses while your own body is Blinded and Deafened.'
   },
   {
     id: 'loyal_protector',
     name: 'Loyal Protector',
     prereq: 'Companion Feature',
-    cost: 3,
-    benefit: 'Interception. If the companion is adjacent to you, it can take a hit meant for you (Reaction).'
+    cost: 2,
+    capacityBonus: 0,
+    benefit: 'Interception (LAW-48 Reactive Interception). Adjacent companion (5 ft / 1.5 m) steps into an incoming attack targeting the Operator and applies its own LAW-53 6-Layer mitigation.'
   }
 ];
 
@@ -72,27 +77,27 @@ export const FORM_PACKAGES = [
     id: 'predator',
     name: 'The Predator (Beast)',
     category: 'biological',
-    archetypeDesc: 'Wolf, Great Cat, Ground Raptor',
-    bpCost: 15,
+    archetypeDesc: 'Frontier Timber-Wolf, Great Cat, Ground Raptor',
+    cpCost: 16,
+    bpCost: 16,
     size: 'Medium',
-    speed: 14,
-    armorDr: 1,
-    baseHealth: 25,
-    baseVitality: 25,
+    speed: 40,
+    armorDr: 0,
+    baseHealth: 30,
+    baseVitality: 30,
     baseStructure: 0,
-    attributes: { strength: 0, agility: 1, stamina: 0, intellect: -1, wisdom: 0, charisma: -1 },
+    attributes: { strength: 0, agility: 1, stamina: 0, intellect: 0, wisdom: 0, charisma: 0 },
     features: [
-      { name: 'Natural Weapons (Bite/Claw 1d6)', bp: 2 },
-      { name: 'Scent', bp: 2 },
-      { name: 'Speed (Runner +4m)', bp: 2 },
-      { name: 'Low-Light Vision', bp: 2 },
-      { name: 'Trip / Pounce (Tactical Advantage)', bp: 2 }
+      { name: 'Beast Chassis (LAW-59)', cp: 1, bp: 1 },
+      { name: 'Natural Weapons (Bite / Claws 1d6)', cp: 2, bp: 2 },
+      { name: 'Scent (30 ft / 10 m pinpoint)', cp: 2, bp: 2 },
+      { name: 'Runner / Speed (+10 ft / +3 m -> 40 ft)', cp: 2, bp: 2 },
+      { name: 'Low-Light Vision', cp: 2, bp: 2 },
+      { name: 'Trip / Pounce (Free Trip or LAW-45 Charge routine)', cp: 2, bp: 2 }
     ],
-    skills: [
-      { name: 'Survival (Instinct)', rank: 1, bp: 1 }
-    ],
+    skills: [],
     attacks: [
-      { name: 'Vicious Bite / Claw', damage: '2d10+2', range: 'Melee', notes: 'Trip / Pounce on Advantage' }
+      { name: 'Jaws & Pounce (1d6 Piercing/Slashing)', damage: '1d6+STR', range: 'Melee (5 ft / 1.5 m)', notes: 'Free Trip or LAW-45 Charge routine; Instinct cue: Knowledge (Survival) 1' }
     ],
     protocols: ['Scent Tracking', 'Perimeter Overwatch', 'Flank & Pounce']
   },
@@ -100,27 +105,27 @@ export const FORM_PACKAGES = [
     id: 'heavy_beast',
     name: 'The Heavy Beast (Beast)',
     category: 'biological',
-    archetypeDesc: 'Bear, Boar, Alien Herd Beast',
-    bpCost: 15,
-    size: 'Large',
-    speed: 10,
+    archetypeDesc: 'Ursine Ridge-Bear, Tusker Boar, Cavalry Herd-Beast',
+    cpCost: 16,
+    bpCost: 16,
+    size: 'Medium',
+    speed: 30,
     armorDr: 2,
-    baseHealth: 35,
+    baseHealth: 30,
     baseVitality: 30,
     baseStructure: 0,
-    attributes: { strength: 1, agility: 0, stamina: 1, intellect: -2, wisdom: 0, charisma: -1 },
+    attributes: { strength: 1, agility: 0, stamina: 0, intellect: 0, wisdom: 0, charisma: 0 },
     features: [
-      { name: 'Natural Weapons (Gore/Slam 1d8)', bp: 2 },
-      { name: 'Tough Hide (Natural Armor 2 DR)', bp: 2 },
-      { name: 'Endurance (Fatigue Advantage)', bp: 2 },
-      { name: 'Scent', bp: 2 },
-      { name: 'Stability (Resist Trip/Bull Rush)', bp: 2 }
+      { name: 'Beast Chassis (LAW-59)', cp: 1, bp: 1 },
+      { name: 'Natural Weapons (Gore / Slam 1d8)', cp: 2, bp: 2 },
+      { name: 'Tough Hide (Natural Biological Armor DR 2)', cp: 2, bp: 2 },
+      { name: 'Endurance (Advantage vs fatigue/thirst)', cp: 2, bp: 2 },
+      { name: 'Scent (30 ft / 10 m)', cp: 2, bp: 2 },
+      { name: 'Quadruped / Heavy Stability (+4 Trip/Shove)', cp: 2, bp: 2 }
     ],
-    skills: [
-      { name: 'Intimidate (Instinct)', rank: 1, bp: 1 }
-    ],
+    skills: [],
     attacks: [
-      { name: 'Heavy Gore / Crushing Slam', damage: '2d10+4', range: 'Melee', notes: 'Resist Trip / Bull Rush' }
+      { name: 'Heavy Gore / Crushing Slam (1d8)', damage: '1d8+STR', range: 'Melee (5 ft / 1.5 m)', notes: '+2 CP upgrades to Large (60/60 Vit/Hea, 10 ft reach) for Cavalry Mount' }
     ],
     protocols: ['Bulwark Defense', 'Charge Interception', 'Scent Sweep']
   },
@@ -128,55 +133,57 @@ export const FORM_PACKAGES = [
     id: 'avian',
     name: 'The Avian (Beast / Xeno)',
     category: 'biological',
-    archetypeDesc: 'Hawk, Pterosaur, Bat-Creature',
-    bpCost: 15,
+    archetypeDesc: 'Hunting Falcon, Pterosaur, Draconic Glider',
+    cpCost: 16,
+    bpCost: 16,
     size: 'Small',
-    speed: 16,
+    speed: 60,
     armorDr: 0,
-    baseHealth: 15,
+    baseHealth: 20,
     baseVitality: 20,
     baseStructure: 0,
-    attributes: { strength: -1, agility: 1, stamina: 0, intellect: -1, wisdom: 1, charisma: -1 },
+    attributes: { strength: -2, agility: 3, stamina: 0, intellect: 0, wisdom: 0, charisma: 0 },
     features: [
-      { name: 'Flight (Winged Aerial Maneuver)', bp: 4 },
-      { name: 'Acute Sense (Eagle Vision)', bp: 2 },
-      { name: 'Natural Weapons (Talons 1d6)', bp: 2 },
-      { name: 'Small Size (+Defense / Stealth)', bp: 2 }
+      { name: 'Beast Chassis (LAW-59)', cp: 1, bp: 1 },
+      { name: 'Small Size (-2 STR/+2 AGI Scale, +2 Atk/Def, +4 Stealth)', cp: 2, bp: 2 },
+      { name: 'Winged Flight (60 ft / 20 m)', cp: 4, bp: 4 },
+      { name: 'Acute Sense — Vision (+4 Alertness)', cp: 2, bp: 2 },
+      { name: 'Natural Weapons (Diving Talons 1d4 Slashing)', cp: 2, bp: 2 }
     ],
-    skills: [
-      { name: 'Acrobatics (Flight)', rank: 1, bp: 1 }
-    ],
+    skills: [],
     attacks: [
-      { name: 'High-Dive Talons', damage: '2d10+1', range: 'Melee', notes: 'Small Size (+Defense)' }
+      { name: 'Diving Talons (1d4 Slashing)', damage: '1d4+AGI/STR', range: 'Melee (3 ft / 1 m)', notes: 'Small Size (+2 Defense, +4 Stealth); Fly 60 ft / 20 m' }
     ],
     protocols: ['Aerial Spotting', 'Harass From Above', 'LoS Reconnaissance']
   },
   {
     id: 'swarm',
-    name: 'The Swarm (Vermin / Nanite Cloud)',
+    name: 'The Swarm (Vermin / Micro-Synth)',
     category: 'biological',
-    archetypeDesc: 'Rat Swarm, Nano-Cloud, Insect Colony',
-    bpCost: 15,
-    size: 'Tiny (Swarm)',
-    speed: 8,
+    archetypeDesc: 'Bilge-Rat Pack, PR 0-2 Nano-Cloud, Scarab Colony',
+    cpCost: 16,
+    bpCost: 16,
+    size: 'Medium',
+    speed: 30,
     armorDr: 0,
-    baseHealth: 20,
-    baseVitality: 20,
-    baseStructure: 30,
-    attributes: { strength: -2, agility: 0, stamina: 1, intellect: -2, wisdom: 0, charisma: -2 },
+    baseHealth: 0,
+    baseVitality: 0,
+    baseStructure: 60,
+    attributes: { strength: 0, agility: 0, stamina: 1, intellect: 0, wisdom: 0, charisma: 0 },
     features: [
-      { name: 'Amorphous (Squeeze any gap)', bp: 2 },
-      { name: 'Swarm Traits (1/2 Damage Slashing/Piercing)', bp: 4 },
-      { name: 'Distraction (Enemies in square Disadvantage)', bp: 2 },
-      { name: 'Wall-Crawler', bp: 2 },
-      { name: 'All-Around Vision', bp: 2 }
+      { name: 'Beast (1 CP) or Light Construct PR 0-2 (6 CP, total 21 CP)', cp: 1, bp: 1 },
+      { name: 'Amorphous Envelope (1 in / 2.5 cm gaps)', cp: 2, bp: 2 },
+      { name: 'Swarm Traits (50% single-target slashing/piercing/ballistic)', cp: 4, bp: 4 },
+      { name: 'Distraction (Disadvantage in 5 ft space)', cp: 2, bp: 2 },
+      { name: 'Wall-Crawler (30 ft / 10 m Climb)', cp: 2, bp: 2 },
+      { name: 'All-Around Vision (Immune to Flanking)', cp: 2, bp: 2 }
     ],
     disadvantages: [
-      { name: 'Vulnerable to Area of Effect (Blast) damage', bp: -1 }
+      { name: 'Area Vulnerability (1.5x-2x AoE Damage)', cp: -2, bp: -2 }
     ],
     skills: [],
     attacks: [
-      { name: 'Swarm Engulfment', damage: '2d10 (Continuous)', range: 'In-Square', notes: 'Distraction (Disadvantage to foe)' }
+      { name: 'Swarm Engulfment (Distraction)', damage: '2d10+Effect', range: 'In-Square (0 ft Reach)', notes: 'Unified 60 SP Swarm; PR 0-2 Synth variant = 21 CP Base (19 CP Stage 1 Surplus)' }
     ],
     protocols: ['Area Infiltration', 'Ablative Swarm Screen', 'Vermin Infiltration']
   },
@@ -184,27 +191,27 @@ export const FORM_PACKAGES = [
     id: 'crawler',
     name: 'The Crawler (Insectoid / Arachnid)',
     category: 'biological',
-    archetypeDesc: 'Giant Spider, Scorpion, Bio-Beetle',
-    bpCost: 15,
+    archetypeDesc: 'Hunting Spider, Armored Sand-Scorpion, Chitin Carapace-Beetle',
+    cpCost: 16,
+    bpCost: 16,
     size: 'Medium',
-    speed: 10,
+    speed: 30,
     armorDr: 2,
-    baseHealth: 25,
-    baseVitality: 25,
+    baseHealth: 30,
+    baseVitality: 30,
     baseStructure: 0,
-    attributes: { strength: 0, agility: 1, stamina: 0, intellect: -2, wisdom: 0, charisma: -2 },
+    attributes: { strength: 0, agility: 1, stamina: 0, intellect: 0, wisdom: 0, charisma: 0 },
     features: [
-      { name: 'Wall-Crawler (Full Climb Speed)', bp: 2 },
-      { name: 'Natural Armor (Chitin DR 2)', bp: 2 },
-      { name: 'Tremorsense (15m)', bp: 2 },
-      { name: 'Extra Limbs (Grapple & Stability Bonus)', bp: 2 },
-      { name: 'Webbing / Neuro-Poison Sting', bp: 2 }
+      { name: 'Beast Chassis (LAW-59)', cp: 1, bp: 1 },
+      { name: 'Wall-Crawler (30 ft / 10 m Climb)', cp: 2, bp: 2 },
+      { name: 'Natural Armor — Chitin (Biological DR 2)', cp: 2, bp: 2 },
+      { name: 'Tremorsense (30 ft / 10 m)', cp: 2, bp: 2 },
+      { name: 'Extra Limbs (+4 Stability & Grapple)', cp: 2, bp: 2 },
+      { name: 'Webbing (30 ft Restrain) or Venom (Passive Fortitude CR 12 + 2xSTA)', cp: 2, bp: 2 }
     ],
-    skills: [
-      { name: 'Stealth (Ambush)', rank: 1, bp: 1 }
-    ],
+    skills: [],
     attacks: [
-      { name: 'Mandible Strike / Neuro-Sting', damage: '2d10+2', range: 'Melee', notes: 'Restrain / Poison on Tie or Hit' }
+      { name: 'Mandible Strike / Neuro-Sting', damage: '1d6+AGI', range: 'Melee (5 ft / 1.5 m)', notes: 'Webbing snare (30 ft) or Venom; Chitin DR 2' }
     ],
     protocols: ['Wall Ambush', 'Web Snare', 'Tremor Surveillance']
   },
@@ -212,27 +219,27 @@ export const FORM_PACKAGES = [
     id: 'aquatic',
     name: 'The Aquatic (Beast / Xeno)',
     category: 'biological',
-    archetypeDesc: 'Bio-Shark, Cyber-Dolphin, Giant Squid',
-    bpCost: 15,
+    archetypeDesc: 'Bio-Shark, Sonar Leviathan-Pup, Deep Squid',
+    cpCost: 16,
+    bpCost: 16,
     size: 'Medium',
-    speed: 14,
-    armorDr: 1,
+    speed: 50,
+    armorDr: 0,
     baseHealth: 30,
-    baseVitality: 25,
+    baseVitality: 30,
     baseStructure: 0,
-    attributes: { strength: 1, agility: 0, stamina: 0, intellect: -1, wisdom: 0, charisma: -1 },
+    attributes: { strength: 1, agility: 0, stamina: 0, intellect: 0, wisdom: 0, charisma: 0 },
     features: [
-      { name: 'Aquatic (Swim Speed / Water Breathing)', bp: 2 },
-      { name: 'Blindsense (Active Sonar)', bp: 2 },
-      { name: 'Natural Weapons (Jaws / Tentacles)', bp: 2 },
-      { name: 'Fast Swimmer (+4m in water)', bp: 2 },
-      { name: 'Grappler (Tentacle Latch On)', bp: 2 }
+      { name: 'Beast Chassis (LAW-59)', cp: 1, bp: 1 },
+      { name: 'Aquatic (Swim Speed / Water Breathing)', cp: 2, bp: 2 },
+      { name: 'Sonar Blindsense', cp: 2, bp: 2 },
+      { name: 'Natural Weapons (Bite / Tentacles 1d6)', cp: 2, bp: 2 },
+      { name: 'Fast Swimmer (50 ft / 17 m)', cp: 2, bp: 2 },
+      { name: 'Grappler (Tentacle Latch-On)', cp: 2, bp: 2 }
     ],
-    skills: [
-      { name: 'Athletics (Swim)', rank: 1, bp: 1 }
-    ],
+    skills: [],
     attacks: [
-      { name: 'Apex Aquatic Jaws / Tentacles', damage: '2d10+3', range: 'Melee (Aquatic)', notes: 'Sonar Blindsense' }
+      { name: 'Aquatic Jaws / Tentacles (1d6)', damage: '1d6+STR', range: 'Melee (5 ft / 1.5 m)', notes: 'Sonar Blindsense; +2 CP for Amphibious' }
     ],
     protocols: ['Submerged Escort', 'Sonar Sonification', 'Aquatic Grapple']
   },
@@ -240,164 +247,169 @@ export const FORM_PACKAGES = [
     id: 'ooze',
     name: 'The Ooze (Aberration / Bio-Experiment)',
     category: 'biological',
-    archetypeDesc: 'Living Slime, Gelatinous Biopolymer, Shifter',
-    bpCost: 15,
+    archetypeDesc: 'Living Slime, Gelatinous Biopolymer, Vent-Shifter',
+    cpCost: 17,
+    bpCost: 17,
     size: 'Medium',
-    speed: 6,
+    speed: 20,
     armorDr: 0,
-    baseHealth: 35,
-    baseVitality: 25,
-    baseStructure: 0,
-    attributes: { strength: 0, agility: -1, stamina: 1, intellect: -3, wisdom: 0, charisma: -3 },
+    baseHealth: 0,
+    baseVitality: 0,
+    baseStructure: 60,
+    attributes: { strength: 0, agility: 0, stamina: 1, intellect: 0, wisdom: 0, charisma: 0 },
     features: [
-      { name: 'Amorphous (Immune to Crits, Squeeze Micro-Gaps)', bp: 4 },
-      { name: 'Acid Touch (Natural Weapon + 1d4 Acid Damage)', bp: 4 },
-      { name: 'Adhesive (Wall-Climb / Unbreakable Grapple)', bp: 2 },
-      { name: 'Blind (Immune to Gaze & Flash Attacks)', bp: 2 }
+      { name: 'Ooze Chassis (Amorphous / No-Crit, 60 SP)', cp: 6, bp: 6 },
+      { name: 'Corrosive Touch (+1d4 Corrosive)', cp: 4, bp: 4 },
+      { name: 'Adhesive (Wall-Climb / Grapple)', cp: 2, bp: 2 },
+      { name: 'Blindsight', cp: 2, bp: 2 }
     ],
     disadvantages: [
-      { name: 'Slow Movement (-10ft speed)', bp: -1 }
+      { name: 'Slow Movement (-10 ft / -3 m)', cp: -2, bp: -2 }
     ],
     skills: [],
     attacks: [
-      { name: 'Acidic Pseudopod Pseudopod', damage: '2d10 + 1d4 Acid', range: 'Melee', notes: 'Continuous Acid Dissolution' }
+      { name: 'Corrosive Pseudopod (+1d4 Acid)', damage: '1d6+1d4 Corrosive', range: 'Melee (5 ft / 1.5 m)', notes: 'Immune to Crits; Blindsight' }
     ],
     protocols: ['Vent Creep', 'Armor Dissolution', 'Bio-Barrier Shielding']
   },
   {
     id: 'plant',
-    name: 'The Plant (Flora / Fungi)',
+    name: 'The Plant (Verdant Bio)',
     category: 'biological',
     archetypeDesc: 'Walking Thorn-Vine, Spore Mound, Treant Sapling',
-    bpCost: 15,
+    cpCost: 20,
+    bpCost: 20,
     size: 'Medium',
-    speed: 8,
+    speed: 30,
     armorDr: 2,
-    baseHealth: 35,
-    baseVitality: 25,
+    baseHealth: 30,
+    baseVitality: 30,
     baseStructure: 0,
-    attributes: { strength: 0, agility: -1, stamina: 1, intellect: -3, wisdom: 0, charisma: -2 },
+    attributes: { strength: 0, agility: 0, stamina: 1, intellect: 0, wisdom: 0, charisma: 0 },
     features: [
-      { name: 'Plant Traits (Immune: Mind / Paralysis / Poison)', bp: 4 },
-      { name: 'Camouflage (Vegetation / Static Cover)', bp: 2 },
-      { name: 'Natural Armor (Hardwood Bark DR 2)', bp: 2 },
-      { name: 'Reach (Extendable Constricting Vines)', bp: 2 }
+      { name: 'Verdant Chassis (Verdant Immunities)', cp: 9, bp: 9 },
+      { name: 'Foliage Camouflage', cp: 2, bp: 2 },
+      { name: 'Natural Armor (Bark Biological DR 2)', cp: 2, bp: 2 },
+      { name: 'Extended Vine Reach (10 ft / 3 m)', cp: 2, bp: 2 }
     ],
-    skills: [
-      { name: 'Stealth (Stationary Flora)', rank: 1, bp: 1 }
-    ],
+    skills: [],
     attacks: [
-      { name: 'Thorned Vine Whip', damage: '2d10+2', range: '3m (Reach)', notes: 'Mind & Paralysis Immune' }
+      { name: 'Thorned Vine Whip (10 ft / 3 m Reach)', damage: '1d6+STR', range: 'Reach 10 ft / 3 m', notes: 'Verdant Immunities; Bark DR 2' }
     ],
     protocols: ['Spore Haze', 'Root Anchor', 'Camouflaged Ambush']
   },
   {
     id: 'elemental',
-    name: 'The Elemental (Construct / Meta)',
+    name: 'The Elemental (Metaphysical Construct)',
     category: 'metaphysical',
-    archetypeDesc: 'Rock Golem, Magma Hound, Resonant Crystal Shard',
-    bpCost: 15,
+    archetypeDesc: 'Basalt Ward, Plasma-Mote, Resonant Crystal Shard',
+    cpCost: 24,
+    bpCost: 24,
     size: 'Medium',
-    speed: 8,
+    speed: 30,
     armorDr: 4,
-    baseHealth: 30,
+    baseHealth: 0,
     baseVitality: 0,
-    baseStructure: 45,
-    attributes: { strength: 1, agility: -1, stamina: 1, intellect: -2, wisdom: 0, charisma: -2 },
+    baseStructure: 60,
+    attributes: { strength: 1, agility: 0, stamina: 0, intellect: 0, wisdom: 0, charisma: 0 },
     features: [
-      { name: 'Elemental Traits (No Crits, Bleed, Disease)', bp: 4 },
-      { name: 'Natural Armor (Solid Granite / Crystal DR 2)', bp: 2 },
-      { name: 'Energy Strike (Fire / Cold / Plasma on hit)', bp: 2 },
-      { name: 'Hardness (DR 2/- all damage)', bp: 4 }
+      { name: 'Elemental Chassis (Elemental Immunities, 60 SP)', cp: 13, bp: 13 },
+      { name: 'Outer Shell DR 2', cp: 2, bp: 2 },
+      { name: 'Energy Strike (Elemental on hit)', cp: 2, bp: 2 },
+      { name: 'Substrate Hardness (+2 Innate DR)', cp: 4, bp: 4 }
     ],
     disadvantages: [
-      { name: 'Heavy & Loud (Disadvantage on Stealth checks)', bp: -1 }
+      { name: 'Heavy & Loud (Stealth Disadvantage)', cp: -2, bp: -2 }
     ],
     skills: [],
     attacks: [
-      { name: 'Resonant Elemental Strike', damage: '2d10+3 (Elemental)', range: 'Melee', notes: 'DR 4 Combined Hardness' }
+      { name: 'Resonant Elemental Strike', damage: '1d8+STR (Elemental)', range: 'Melee (5 ft / 1.5 m)', notes: 'Base 60 SP + DR 4 Combined Shell/Substrate Hardness' }
     ],
     protocols: ['Elemental Bulwark', 'Kinetic Hardening', 'Heat / Shock Aura']
   },
   {
     id: 'rotor_drone',
-    name: 'The Rotor-Drone (Synthetic)',
+    name: 'The Rotor-Drone (Synthetic PR 0-2)',
     category: 'synthetic',
-    archetypeDesc: 'Tactical Quad-Copter, Anti-Grav Micro-Sphere',
-    bpCost: 15,
+    archetypeDesc: 'Tactical Quad-Rotor, Anti-Grav Micro-Sentinel',
+    cpCost: 17,
+    bpCost: 17,
     size: 'Tiny',
-    speed: 18,
-    armorDr: 1,
+    speed: 40,
+    armorDr: 0,
     baseHealth: 0,
     baseVitality: 0,
-    baseStructure: 25,
-    attributes: { strength: -2, agility: 1, stamina: 0, intellect: 0, wisdom: 0, charisma: -3 },
+    baseStructure: 24,
+    attributes: { strength: -4, agility: 5, stamina: 0, intellect: 0, wisdom: 0, charisma: 0 },
     features: [
-      { name: 'Flight (Mag-Lev Hover Thrusters)', bp: 2 },
-      { name: 'Synthetic Traits (Immune: Poison, Pain, Fatigue, Mind)', bp: 6 },
-      { name: 'Tiny Size (+Stealth & High Defense)', bp: 2 },
-      { name: 'Tactical Recorder & Telemetry Stream', bp: 2 }
+      { name: 'Light Construct / Drone Chassis (PR 0-2, 0 innate Structural DR)', cp: 6, bp: 6 },
+      { name: 'Tiny Size (-4 STR/+4 AGI Scale, +4 Atk/Def, +8 Stealth, 5 Nodes garaging)', cp: 4, bp: 4 },
+      { name: 'Hover Flight (40 ft / 13 m)', cp: 2, bp: 2 },
+      { name: 'Encrypted Sensory Recorder', cp: 2, bp: 2 }
     ],
     disadvantages: [
-      { name: 'Fragile (-20% Structure Pool)', bp: -1 }
+      { name: 'Fragile Micro-Frame (-20% SP -> 24 SP)', cp: -2, bp: -2 }
     ],
     skills: [],
     attacks: [
-      { name: 'Micro Pulse Dart / Laser', damage: '2d10+1', range: '25m', notes: 'Mag-Lev Hover (Tiny Frame)' }
+      { name: 'Micro Telemetry / Utility Mount', damage: 'Owner-Granted Hardware', range: 'Hover 40 ft / 13 m', notes: 'Tiny x0.50 scale -> 30 SP * 0.8 = 24 SP; 100-Node limit' }
     ],
     protocols: ['Telemetry Relay', 'Aerial Overwatch', 'Target Painting']
   },
   {
     id: 'servo_walker',
-    name: 'The Servo-Walker (Synthetic)',
+    name: 'The Servo-Walker (Synthetic PR 0-2)',
     category: 'synthetic',
-    archetypeDesc: 'Boston Dynamics Quadruped, Tactical Spider-Bot',
-    bpCost: 15,
+    archetypeDesc: 'Quadruped Reconnaissance Frame, Articulated Utility Spider-Bot',
+    cpCost: 17,
+    bpCost: 17,
     size: 'Small',
-    speed: 12,
-    armorDr: 3,
+    speed: 30,
+    armorDr: 0,
     baseHealth: 0,
     baseVitality: 0,
-    baseStructure: 35,
-    attributes: { strength: 0, agility: 0, stamina: 1, intellect: 0, wisdom: 0, charisma: -3 },
+    baseStructure: 40,
+    attributes: { strength: -2, agility: 2, stamina: 1, intellect: 0, wisdom: 0, charisma: 0 },
     features: [
-      { name: 'All-Terrain (Magnetic Climber & Rough Ground Walker)', bp: 2 },
-      { name: 'Synthetic Traits (Immune: Poison, Pain, Fatigue, Mind)', bp: 6 },
-      { name: 'Small Size (+Stealth / Defense)', bp: 2 },
-      { name: 'Secure Cargo / Tool Storage Compartment (10kg)', bp: 1 }
+      { name: 'Light Construct / Drone Chassis (PR 0-2, 0 innate Structural DR)', cp: 6, bp: 6 },
+      { name: 'Small Size (-2 STR/+2 AGI Scale, 0.5 Mount garaging, x0.66 SP = 40 SP)', cp: 2, bp: 2 },
+      { name: 'All-Terrain Climber (30 ft / 10 m)', cp: 2, bp: 2 },
+      { name: 'Integrated Cargo Bay', cp: 2, bp: 2 }
     ],
     skills: [],
     attacks: [
-      { name: 'Pneumatic Ram / Stun Prong', damage: '2d10+2', range: 'Melee', notes: 'All-Terrain Magnetic Walker' }
+      { name: 'Pneumatic Ram / Mounted Hardware', damage: '1d4+STR / Hardware', range: 'Melee (3 ft / 1 m)', notes: 'Small x0.66 = 40 SP; 0 innate DR until fitted via Operator EUFT' }
     ],
     protocols: ['Field Supply Carrier', 'Perimeter Scan', 'Hostile Pin-Down']
   },
   {
     id: 'wisp',
-    name: 'The Wisp (Metaphysical / Spirit)',
+    name: 'The Wisp (Planar Spirit)',
     category: 'metaphysical',
     archetypeDesc: 'Ghostly Familiar, Void Wisp, Spirit Guide',
-    bpCost: 15,
-    size: 'Tiny',
-    speed: 15,
+    cpCost: 21,
+    bpCost: 21,
+    size: 'Small',
+    speed: 30,
     armorDr: 0,
-    baseHealth: 20,
-    baseVitality: 0,
+    baseHealth: 30,
+    baseVitality: 30,
     baseStructure: 0,
-    attributes: { strength: -3, agility: 0, stamina: 0, intellect: 0, wisdom: 1, charisma: 0 },
+    attributes: { strength: -2, agility: 2, stamina: 0, intellect: 0, wisdom: 1, charisma: 0 },
     features: [
-      { name: 'Flight (Ethereal Hover)', bp: 2 },
-      { name: 'Incorporeal (Phasing: 50% DR vs non-magical weapons)', bp: 6 },
-      { name: 'Glow / Spectral Illumination (10m radius)', bp: 1 },
-      { name: 'Telepathy (Bonded Master Voice)', bp: 2 },
-      { name: 'Invisibility (At Will)', bp: 2 }
+      { name: 'Planar Chassis (Spirit Stability = WIS + 5)', cp: 4, bp: 4 },
+      { name: 'Small / Tiny Size (+2 CP Small; +4 CP Tiny)', cp: 2, bp: 2 },
+      { name: 'Weightless Hover (30 ft / 10 m)', cp: 2, bp: 2 },
+      { name: 'Incorporeal', cp: 6, bp: 6 },
+      { name: 'Telepathy', cp: 2, bp: 2 },
+      { name: 'Invisibility', cp: 2, bp: 2 }
     ],
     disadvantages: [
-      { name: 'Cannot manipulate physical objects', bp: -2 }
+      { name: 'Zero Telekinetic Mass (Cannot manipulate physical objects)', cp: -2, bp: -2 }
     ],
     skills: [],
     attacks: [
-      { name: 'Spectral Chill / Mind Touch', damage: '2d10 (Energy)', range: '10m', notes: 'Ignores physical armor DR' }
+      { name: 'Spectral Chill / Mind Touch', damage: 'Metaphysical / Bypass DR', range: 'Melee / 30 ft hover', notes: 'Planar Spirit; WIS + 5 Stability' }
     ],
     protocols: ['Ethereal Scouting', 'Invisible Guiding', 'Spectral Distraction']
   }
@@ -406,87 +418,87 @@ export const FORM_PACKAGES = [
 export const FUNCTION_PACKAGES = [
   {
     id: 'striker',
-    name: 'The Striker (Combat Focus)',
-    desc: 'Designed to hunt, aggressively engage, and inflict maximum damage.',
+    name: 'The Striker (Union Aspect Reference Kit — 25 CP)',
+    desc: 'Close distance, harry priority targets, and neutralize threats on the Operator LAW-45 track (trim 1-9 CP when pairing with a 16-24 CP Stage-1 Base Form).',
+    cpCost: 25,
     bpCost: 25,
     attributesBonus: { strength: 2, agility: 0, stamina: 1, intellect: 0, wisdom: 0, charisma: 0 },
-    attributeBp: 12,
+    attributeCp: 15,
     skills: [
-      { name: 'Combat (Unarmed / Natural Weapons)', rank: 5, bp: 4 },
-      { name: 'Athletics (Chase / Climb)', rank: 5, bp: 4 },
-      { name: 'Intimidate', rank: 5, bp: 4 },
-      { name: 'Survival', rank: 1, bp: 1 }
+      { name: 'Unarmed', rank: 5, cp: 5, bp: 5 },
+      { name: 'Athletics (Chase / Climb)', rank: 3, cp: 3, bp: 3 },
+      { name: 'Intimidate', rank: 2, cp: 2, bp: 2 }
     ],
     features: [],
-    primaryDirective: 'Engage priority hostiles on sight; lock down evasion vectors.'
+    primaryDirective: 'Engage priority hostiles on sight; lock down evasion vectors (cue: Knowledge [Survival] 1).'
   },
   {
     id: 'guardian',
-    name: 'The Guardian (Defense Focus)',
-    desc: 'Engineered to interpose, absorb impacts, and protect the operator at all costs.',
+    name: 'The Guardian (Union Aspect Reference Kit — 25 CP)',
+    desc: 'Anchor frontlines, grapple intruders, and intercept incoming attacks aimed at the Operator (trim 1-9 CP to match Stage-1 Union Surplus CP).',
+    cpCost: 25,
     bpCost: 25,
     attributesBonus: { strength: 1, agility: 0, stamina: 2, intellect: 0, wisdom: 0, charisma: 0 },
-    attributeBp: 12,
+    attributeCp: 15,
     skills: [
-      { name: 'Combat (Grapple / Restrain)', rank: 5, bp: 4 },
-      { name: 'Alertness (Spot Danger)', rank: 5, bp: 4 },
-      { name: 'Intimidate', rank: 1, bp: 1 }
+      { name: 'Unarmed (Grapple / Restrain)', rank: 3, cp: 3, bp: 3 },
+      { name: 'Alertness (Spot Danger)', rank: 3, cp: 3, bp: 3 }
     ],
     features: [
-      { name: 'Loyal Protector (Take hit for adjacent master as Reaction)', bp: 2 },
-      { name: 'Armor Proficiency (Can equip tactical barding / armor plates)', bp: 2 }
+      { name: 'Loyal Protector (LAW-48 Reactive Interception)', cp: 2, bp: 2 },
+      { name: 'Armor Proficiency (Fitted barding / LAW-03 stacking)', cp: 2, bp: 2 }
     ],
-    primaryDirective: 'Shield operator from direct ballistic and melee strikes; body-block foes.'
+    primaryDirective: 'Shield Operator from direct strikes; apply fitted barding + LAW-03 Cross-Domain DR (cue: Intimidate 1).'
   },
   {
     id: 'scout',
-    name: 'The Scout (Recon Focus)',
-    desc: 'Engineered for stealth, acute sensory telemetry, and unseen forward scouting.',
+    name: 'The Scout (Union Aspect Reference Kit — 25 CP)',
+    desc: 'Observe, track, and infiltrate hostile perimeters undetected (trim 1-9 CP to match Stage-1 Union Surplus CP).',
+    cpCost: 25,
     bpCost: 25,
     attributesBonus: { strength: 0, agility: 2, stamina: 0, intellect: 0, wisdom: 1, charisma: 0 },
-    attributeBp: 12,
+    attributeCp: 15,
     skills: [
-      { name: 'Stealth', rank: 5, bp: 4 },
-      { name: 'Alertness', rank: 5, bp: 4 },
-      { name: 'Survival (Tracking)', rank: 5, bp: 4 },
-      { name: 'Search', rank: 1, bp: 1 }
+      { name: 'Stealth', rank: 5, cp: 5, bp: 5 },
+      { name: 'Alertness', rank: 3, cp: 3, bp: 3 },
+      { name: 'Knowledge (Survival — Tracking)', rank: 2, cp: 2, bp: 2 }
     ],
     features: [],
-    primaryDirective: 'Maintain forward reconnaissance; report enemy movement via telepathic / data tether.'
+    primaryDirective: 'Maintain forward reconnaissance and sensor relay (cue: Knowledge [Investigation] 1).'
   },
   {
     id: 'interface',
-    name: 'The Interface (Tech / Utility Focus)',
-    desc: 'Equipped with electronic datalinks, automated slicer code, and tool armatures.',
+    name: 'The Interface (Union Aspect Reference Kit — 25 CP)',
+    desc: 'Slice security networks, maintain hardware, and conduct forensic sweeps (trim 1-9 CP to match Stage-1 Union Surplus CP).',
+    cpCost: 25,
     bpCost: 25,
     attributesBonus: { strength: 0, agility: 1, stamina: 0, intellect: 2, wisdom: 0, charisma: 0 },
-    attributeBp: 12,
+    attributeCp: 15,
     skills: [
-      { name: 'Technology (Computers / Security Slicing)', rank: 5, bp: 4 },
-      { name: 'Mechanics (Field Repair & Rigging)', rank: 5, bp: 4 },
-      { name: 'Search', rank: 5, bp: 4 },
-      { name: 'Pilot', rank: 1, bp: 1 }
+      { name: 'Knowledge (Computers)', rank: 4, cp: 4, bp: 4 },
+      { name: 'Vocation (Engineer / Mechanic)', rank: 4, cp: 4, bp: 4 },
+      { name: 'Knowledge (Investigation)', rank: 2, cp: 2, bp: 2 }
     ],
     features: [],
-    primaryDirective: 'Hack terminals, breach automated blast doors, and maintain field repairs.'
+    primaryDirective: 'Slice terminals and repair field frames (unlocks full LAW-12 SP repair at Vocation [Engineer] Rank 6+).'
   },
   {
     id: 'mount',
-    name: 'The Mount (Transport Focus)',
-    desc: 'Bred or fabricated to carry the operator swiftly across all terrain types.',
+    name: 'The Mount (Union Aspect Reference Kit — 25 CP)',
+    desc: 'Carry a rider and heavy kit across hazardous terrain (requires Large +2 CP for Medium rider; trim 1-9 CP to match Union Surplus CP).',
+    cpCost: 25,
     bpCost: 25,
     attributesBonus: { strength: 2, agility: 0, stamina: 1, intellect: 0, wisdom: 0, charisma: 0 },
-    attributeBp: 12,
+    attributeCp: 15,
     skills: [
-      { name: 'Athletics (Sprint & Leap)', rank: 5, bp: 4 },
-      { name: 'Acrobatics (Balance & Stability)', rank: 5, bp: 4 },
-      { name: 'Survival', rank: 1, bp: 1 }
+      { name: 'Athletics (Run / Jump)', rank: 4, cp: 4, bp: 4 },
+      { name: 'Acrobatics (Balance)', rank: 2, cp: 2, bp: 2 }
     ],
     features: [
-      { name: 'Sure-Footed (Ignore difficult terrain penalties)', bp: 2 },
-      { name: 'Endurance (Advantage on forced march and fatigue saves)', bp: 2 }
+      { name: 'Sure-Footed (Ignore difficult terrain)', cp: 2, bp: 2 },
+      { name: 'Endurance (Advantage on forced march/fatigue saves)', cp: 2, bp: 2 }
     ],
-    primaryDirective: 'Transport operator across hazards; maintain rapid ingress and egress vectors.'
+    primaryDirective: 'Carry rider cleanly through hazardous terrain (cue: Knowledge [Survival] 1).'
   }
 ];
 

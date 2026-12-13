@@ -39,7 +39,7 @@ essential_skills:
   - Academics (Mathematics & Logic Specialties)
   - Knowledge (Physics)
   - Knowledge (Science)
-  - Knowledge (Technology)
+  - Technology
 supporting_skills:
   - Knowledge (Computers)
   - Knowledge (Metaphysics)
@@ -81,18 +81,18 @@ summary: >-
   The visionary scientist who pushes the boundaries of standard physics to
   unlock the secrets of the multiverse.
 flavor: >-
-  You explore the "why" behind the "how." While others use Knowledge
-  (Technology), you define the laws that make it possible. You see the universe
-  as a series of equations waiting to be balanced.
+  You explore the "why" behind the "how." While others use technology, you
+  define the laws that make it possible. You see the universe as a series of
+  equations waiting to be balanced.
 quote: '"The math doesn''t lie. It just tells truths we aren''t ready to hear."'
 description: >-
   The visionary scientist who pushes the boundaries of standard physics to
   unlock the secrets of the multiverse.
 
 
-  *You explore the "why" behind the "how." While others use Knowledge
-  (Technology), you define the laws that make it possible. You see the universe
-  as a series of equations waiting to be balanced.*
+  *You explore the "why" behind the "how." While others use technology, you
+  define the laws that make it possible. You see the universe as a series of
+  equations waiting to be balanced.*
 
 
   _"The math doesn't lie. It just tells truths we aren't ready to hear."_
@@ -107,7 +107,7 @@ negative_keywords: 'mindless-brute, reckless, illiterate'
 
 The visionary scientist who pushes the boundaries of standard physics to unlock the secrets of the multiverse.
 
-*You explore the "why" behind the "how." While others use Knowledge (Technology), you define the laws that make it possible. You see the universe as a series of equations waiting to be balanced.*
+*You explore the "why" behind the "how." While others use technology, you define the laws that make it possible. You see the universe as a series of equations waiting to be balanced.*
 
 > *"The math doesn't lie. It just tells truths we aren't ready to hear."*
 
@@ -115,7 +115,7 @@ The visionary scientist who pushes the boundaries of standard physics to unlock 
 
 - **Core Concept:** Research / Utility / Lore
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Academics (Mathematics & Logic Specialties), Knowledge (Physics), Knowledge (Science), Knowledge (Technology)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Academics (Mathematics & Logic Specialties), Knowledge (Physics), Knowledge (Science), Technology
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Computers), Knowledge (Metaphysics), Vocation (Researcher), Knowledge (Culture), Knowledge (Investigation), Alertness
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Logical Deduction, Innovative Thinking
 - **Recommended Occupations:** Scholar, Specialist

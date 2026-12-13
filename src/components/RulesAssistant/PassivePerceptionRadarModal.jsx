@@ -42,17 +42,19 @@ export default function PassivePerceptionRadarModal({
       const name = char['char-name'] || char.label || `Operator ${idx + 1}`;
       const species = char.species || 'Human';
 
-      // Attributes & Skills (fallback sensible defaults)
-      const perAttr = parseInt(char['attr-per-total'] || char.perception || 2, 10);
-      const wilAttr = parseInt(char['attr-wil-total'] || char.willpower || 2, 10);
-      const intAttr = parseInt(char['attr-int-total'] || char.intellect || 2, 10);
-      const chaAttr = parseInt(char['attr-cha-total'] || char.charisma || 2, 10);
+      // Canonical LAW-44 Attributes & Skill Ranks
+      const wisAttr = parseInt(char['attr-wisdom-total'] ?? char['attr-wisdom'] ?? char.wisdom ?? 0, 10) || 0;
+      const intAttr = parseInt(char['attr-intellect-total'] ?? char['attr-intellect'] ?? char.intellect ?? 0, 10) || 0;
+      const alertRank = parseInt(char['skill-mental-alertness-rank'] ?? char.alertnessRank ?? 0, 10) || 0;
+      const attuneRank = parseInt(char['skill-meta-attune-rank'] ?? char.metaSenseRank ?? 0, 10) || 0;
+      const techRank = parseInt(char['skill-mental-technology-rank'] ?? char.techRank ?? 0, 10) || 0;
+      const insightRank = parseInt(char['skill-social-insight-rank'] ?? char.empathyRank ?? 0, 10) || 0;
 
-      // Passive Ratings (10 + Attribute + Estimated Skill)
-      const physicalAlertness = 10 + perAttr + (char.alertnessRank || 2);
-      const metaSense = 10 + wilAttr + (char.metaSenseRank || 1);
-      const techScan = 10 + intAttr + (char.techRank || 2);
-      const socialInsight = 10 + chaAttr + (char.empathyRank || 1);
+      // Passive Ratings (LAW-44: 10 + WIS + Skill + INT; Meta: 10 + WIS + Attune)
+      const physicalAlertness = 10 + wisAttr + intAttr + alertRank;
+      const metaSense = 10 + wisAttr + attuneRank;
+      const techScan = 10 + wisAttr + intAttr + techRank;
+      const socialInsight = 10 + wisAttr + intAttr + insightRank;
 
       return {
         id: char.id || `char_${idx}`,
@@ -88,7 +90,7 @@ export default function PassivePerceptionRadarModal({
 
   const handleBroadcastSecret = (hero) => {
     if (onBroadcastToChat) {
-      const msg = `👁️ **[SECRET RADAR PASSIVE DETECTION]** **${hero.name}** passively detects the concealed ${hazardType.replace('_', ' ')} (Score ${hero.heroScore} vs. Secret DC ${testDC}, Margin +${hero.margin}).`;
+      const msg = `👁️ **[SECRET RADAR PASSIVE DETECTION]** **${hero.name}** passively detects the concealed ${hazardType.replace('_', ' ')} (Score ${hero.heroScore} vs. Secret CR ${testDC}, Margin +${hero.margin}).`;
       onBroadcastToChat(msg);
       AudioService.playTerminalBeep(980, 0.08);
     }
@@ -144,7 +146,7 @@ export default function PassivePerceptionRadarModal({
           </div>
 
           <div className="flex items-center gap-3 font-mono text-xs">
-            <span className="text-slate-400 font-bold">Secret DC:</span>
+            <span className="text-slate-400 font-bold">Secret CR:</span>
             <input
               type="range"
               min="8"
@@ -154,7 +156,7 @@ export default function PassivePerceptionRadarModal({
               className="w-32 accent-cyan-400 cursor-pointer"
             />
             <span className="text-cyan-300 font-black text-sm px-2 py-0.5 rounded bg-slate-900 border border-slate-700">
-              DC {testDC}
+              CR {testDC}
             </span>
           </div>
         </div>

@@ -15,8 +15,9 @@ core_concept: Perception / Defense / Area Denial
 primary_attribute: Wisdom
 secondary_attribute: Intellect
 key_attributes: >-
-  Wisdom (+3 Primary — 15 CP), Intellect (+2 Secondary — 10 CP, yielding
-  Perception Base = +5)
+  Wisdom (+3 Primary — 15 CP), Intellect (+2 Secondary — 10 CP, bolstering the
+  WIS Perception Track (+5 combined WIS + INT bonus on Alertness, Insight, and
+  Technology per LAW-44))
 recommended_occupations:
   - Soldier
   - Agent
@@ -111,7 +112,7 @@ A vigilant and disciplined individual who ensures the safety and security of the
 ## 80-CP Archetype Chassis (Sentinels — Sentinels (The Stabilizers))
 
 - **Core Concept:** Perception / Defense / Area Denial
-- **Key Attributes (25 CP):** Wisdom (+3 Primary — 15 CP), Intellect (+2 Secondary — 10 CP, yielding Perception Base = +5)
+- **Key Attributes (25 CP):** Wisdom (+3 Primary — 15 CP), Intellect (+2 Secondary — 10 CP, bolstering the WIS Perception Track (+5 combined WIS + INT bonus on Alertness, Insight, and Technology per LAW-44))
 - **Essential Skills (4 at Rank 6 — 24 CP):** Alertness, Insight, Intimidate, Ballistic or Energy
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Investigation), Streetwise, Athletics, Defense, Knowledge (Computers), Vocation (Constable)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Keen Eye, Guardian

@@ -126,13 +126,13 @@ test('Phase 4 — Plane A compendium_seed_v6.json & OmnicortexVectorRAG Epistemi
   const bundle = await loadCompendiumSeedV6();
   assert.ok(bundle, 'loadCompendiumSeedV6() should load the v6 seed bundle');
   assert.equal(bundle.ssot_version, '6.309');
-  assert.equal(bundle.totalChunks, 5675);
-  assert.equal(bundle.publicChunks, 5448);
-  assert.equal(bundle.architectChunks, 227);
+  assert.equal(bundle.totalChunks, 5716);
+  assert.equal(bundle.publicChunks, 5485);
+  assert.equal(bundle.architectChunks, 231);
   assert.ok(bundle.vocabulary.length > 1000 && bundle.vocabulary.length <= 6000);
 
   ingestCompendiumSeedV6(bundle);
-  assert.equal(V6_RULES_COMPENDIUM.length, 5675);
+  assert.equal(V6_RULES_COMPENDIUM.length, 5716);
 
   // 1. Adversarial Operator queries MUST return 0 architect-restricted chunks
   const adversarialQueries = [

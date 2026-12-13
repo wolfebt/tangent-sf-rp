@@ -57,9 +57,9 @@ mechanic: >-
     * **Mechanics:** This temporarily treats and elevates an Untrained (Rank 0) Operator as a peak Novice (effective Rank 5, clearing Untrained penalties), or boosts a Novice (Base Ranks 1–5) into Trained professional competence (effective Ranks 6–10) for the entire scene. While active, effective Ranks 6–10 unlock **Trained-Only** skill execution, Stage 2 (**+3**) Focus ceilings, and—if Base Rank 5 reaches effective **Rank 10**—eligibility for a **3rd coupled action at -10** on the **LAW-45** 7-action successive line; however, temporary ranks from *Beginner's Luck* never satisfy permanent Character Point (CP) or Award Point (AP) Feature or 1.07.Mechanics.Specialization prerequisites.
 rules: >-
   **Purpose:** Allows an Operator to fill a mission-critical role or gap—such as
-  emergency shuttle Piloting, Computers door-slicing, or trauma Knowledge
-  (Medicine)—in an emergency when the squad's dedicated specialist is absent or
-  incapacitated, even if they lack the formal background for it.
+  emergency shuttle Piloting, Computers door-slicing, or trauma Medicine—in an
+  emergency when the squad's dedicated specialist is absent or incapacitated,
+  even if they lack the formal background for it.
 source_doc: operator/features/1.08.KarmaFeatures
 schema_version: v6.309
 ---
@@ -77,4 +77,4 @@ You may spend **1 Karma Point (1 KP)** to gain **+5 Temporary Skill Ranks** in o
   * **Mechanics:** This temporarily treats and elevates an Untrained (Rank 0) Operator as a peak Novice (effective Rank 5, clearing Untrained penalties), or boosts a Novice (Base Ranks 1–5) into Trained professional competence (effective Ranks 6–10) for the entire scene. While active, effective Ranks 6–10 unlock **Trained-Only** skill execution, Stage 2 (**+3**) Focus ceilings, and—if Base Rank 5 reaches effective **Rank 10**—eligibility for a **3rd coupled action at -10** on the **LAW-45** 7-action successive line; however, temporary ranks from *Beginner's Luck* never satisfy permanent Character Point (CP) or Award Point (AP) Feature or 1.07.Mechanics.Specialization prerequisites.
 
 ## Special Rules
-**Purpose:** Allows an Operator to fill a mission-critical role or gap—such as emergency shuttle Piloting, Computers door-slicing, or trauma Knowledge (Medicine)—in an emergency when the squad's dedicated specialist is absent or incapacitated, even if they lack the formal background for it.
+**Purpose:** Allows an Operator to fill a mission-critical role or gap—such as emergency shuttle Piloting, Computers door-slicing, or trauma Medicine—in an emergency when the squad's dedicated specialist is absent or incapacitated, even if they lack the formal background for it.

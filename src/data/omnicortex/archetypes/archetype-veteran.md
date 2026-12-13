@@ -43,7 +43,7 @@ essential_skills:
 supporting_skills:
   - Knowledge (Tactics)
   - Knowledge (Survival)
-  - Knowledge (Medicine)
+  - Medicine
   - Intimidate
   - Defense
   - Vocation (Soldier)
@@ -115,7 +115,7 @@ Brave and disciplined, skilled in combat and tactics. The backbone of any fighti
 - **Core Concept:** DPS / Tank / Reliable
 - **Key Attributes (25 CP):** Strength or Agility (+3 Primary — 15 CP), Stamina (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Acrobatics, Alertness, Athletics, Ballistic or Energy
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Tactics), Knowledge (Survival), Knowledge (Medicine), Intimidate, Defense, Vocation (Soldier)
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Tactics), Knowledge (Survival), Medicine, Intimidate, Defense, Vocation (Soldier)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Combat Expertise, Unflinching
 - **Recommended Occupations:** Soldier
 - **Recommended Origins:** Militaristic, Hostile, Colony

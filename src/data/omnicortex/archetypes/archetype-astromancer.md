@@ -32,7 +32,7 @@ recommended_species:
   - Sigal
 essential_skills:
   - Academics
-  - Knowledge (Technology)
+  - Technology
   - Knowledge (Science — Astrophysics Specialty)
   - Alertness
 supporting_skills:
@@ -110,7 +110,7 @@ Specializes in the study of celestial objects and phenomena. They provide naviga
 
 - **Core Concept:** Expert / Navigator / Science Support
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Academics, Knowledge (Technology), Knowledge (Science — Astrophysics Specialty), Alertness
+- **Essential Skills (4 at Rank 6 — 24 CP):** Academics, Technology, Knowledge (Science — Astrophysics Specialty), Alertness
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Navigation), Knowledge (Computers), Knowledge (Physics), Insight, Piloting, Vocation (Researcher)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Celestial Savant, Observational Skills
 - **Recommended Occupations:** Scholar, Drifter

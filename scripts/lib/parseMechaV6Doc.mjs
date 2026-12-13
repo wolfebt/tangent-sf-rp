@@ -119,7 +119,7 @@ const MODULE_DISPLAY_REPLACEMENTS = [
   [/\b1\.01\.Movement\b/g, 'Movement Modes'],
   [/\b3\.00\.DamageTypes\b/g, 'Damage Types'],
   [/\b00\.02 BASTION CORE FORMULAS & ERRATA ENGINE\b/g, 'BASTION Core Formulas'],
-  [/\b00\.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE\b/g, 'HI-FI CHROMA Visual Engine'],
+  [/\b00\.03 AESTHETICS — HI-FI(?:\s+(?:INK|CHROMA|SKETCH))?\s+IMAGE PROMPT ENGINE\b/g, 'HI-FI Visual Engine'],
 ];
 
 export function normalizeMechaLookupKey(raw = '') {

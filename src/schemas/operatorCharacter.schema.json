@@ -1,23 +1,34 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://tangent-rpg.bastion/schemas/operator_character.schema.json",
-  "title": "Tangent Operator Character Sheet (v6 Canonical)",
+  "title": "Tangent Operator & Modular NPC Character Sheet Schema (Clean Edition)",
   "type": "object",
   "required": [
     "name",
+    "persona_mode",
     "power_tier",
     "cp_budget",
     "identity",
     "attributes",
     "saves",
     "pools",
+    "mitigation_profile",
     "skills",
     "features",
+    "traits",
     "equipment_udu"
   ],
   "properties": {
     "name": {
       "type": "string"
+    },
+    "persona_mode": {
+      "type": "string",
+      "enum": [
+        "Operator",
+        "Modular_NPC"
+      ],
+      "description": "Operator enforces 150+ CP starting floor, TL/ML 0-5 cap, and WS 0-60 cap; Modular_NPC unlocks Volume II MCM Tiers 0-20 (0-525+ CP), TL/ML 0-6, and WS 0-80+"
     },
     "power_tier": {
       "type": "string",
@@ -25,43 +36,78 @@
         "Tier 1: Operative (150-199 CP)",
         "Tier 2: Tactical (200-299 CP)",
         "Tier 3: Strategic (300-449 CP)",
-        "Tier 4: Mythic (450+ CP)"
+        "Tier 4: Mythic (450+ CP)",
+        "MCM Tier 0: Civilian / Minion (Under 50 CP)",
+        "MCM Tier 1: Adept (50 CP)",
+        "MCM Tier 2: Militia (75 CP)",
+        "MCM Tier 3: Trooper (100 CP)",
+        "MCM Tier 4: Standard (125 CP)",
+        "MCM Tier 5: Professional (150 CP — Operator Baseline)",
+        "MCM Tier 6: Veteran (175 CP)",
+        "MCM Tier 7: Specialist (200 CP)",
+        "MCM Tier 8: Elite (225 CP)",
+        "MCM Tier 9: Operative (250 CP)",
+        "MCM Tier 10: Champion (275 CP)",
+        "MCM Tier 11: Warlord (300 CP)",
+        "MCM Tier 12: Commander (325 CP)",
+        "MCM Tier 13: General (350 CP)",
+        "MCM Tier 14: Paragon (375 CP)",
+        "MCM Tier 15: High Lord (400 CP)",
+        "MCM Tier 16: Heroic (425 CP)",
+        "MCM Tier 17: Legend (450 CP)",
+        "MCM Tier 18: Ascendant (475 CP)",
+        "MCM Tier 19: Demigod (500 CP)",
+        "MCM Tier 20: Cosmic / Mythic (525+ CP)"
       ]
     },
     "cp_budget": {
       "type": "object",
       "required": [
         "total_cp_budget",
-        "archetype_chassis_cp",
+        "species_package_cp",
+        "archetype_guidance_cp",
         "customization_cp_spent",
         "personal_hindrance_cp_gained",
+        "choice_bank_cp_exempt",
+        "free_background_traits_count",
         "net_cp_balanced"
       ],
       "properties": {
         "total_cp_budget": {
           "type": "integer",
-          "minimum": 150,
-          "description": "Base creation budget (150 CP for starting Tier 1 Operators)"
+          "minimum": 0,
+          "description": "150 CP baseline for starting Tier 1 / MCM Tier 5 Operators; 0-525+ CP across Volume II MCM Tiers 0-20"
         },
-        "archetype_chassis_cp": {
+        "species_package_cp": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 80,
-          "description": "Optional Suggested Archetype Guidance CP (0 to 80 CP at straight 1-for-1 CP rates per LAW-58, or 0 for 150-CP Free-Build)"
+          "description": "Straight-CP Species package cost (for example, 0 CP Human, 29 CP Playable Synthetic Foundation per LAW-33, 34 CP Standard Alterian)"
+        },
+        "archetype_guidance_cp": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "LAW-58 Optional Suggested Archetype Guidance spend: 0 CP for Concept-Driven Free-Build, 80 CP when adopting a full 1.02 Archetype package, or any partial straight-CP subset"
         },
         "customization_cp_spent": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "All remaining CP spent across Attributes, Saves, Pools, TL/ML upgrades, Skills, Features, and Extra Traits"
         },
         "personal_hindrance_cp_gained": {
           "type": "integer",
           "minimum": 0,
           "maximum": 10,
-          "description": "Capped at +10 CP; Species disadvantages and Stigmas are exempt"
+          "description": "Personal character Hindrance refund capped strictly at +10 CP during creation"
+        },
+        "choice_bank_cp_exempt": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "LAW-11 & LAW-34 Cap-Exempt Personal TL/ML downgrade refunds (+10 CP per -1 step below TL 3 / ML 3)"
         },
         "species_disadvantage_cp_refund": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Cap-exempt Species Disadvantages and Augmentation Stigmas when tracked outside species_package_cp"
         },
         "award_points_earned": {
           "type": "integer",
@@ -73,41 +119,42 @@
           "maximum": 0,
           "description": "Revivification Award Points Debt (-5 AP Debt per clinical death revivification)"
         },
-        "background_trait_policy": {
-          "type": "string",
+        "free_background_traits_count": {
+          "type": "integer",
           "enum": [
-            "faction_2_origin_2_occupation_2",
-            "origin_2_occupation_2",
-            "origin_1_faction_1_occupation_2",
-            "origin_2_occupation_2_faction_1"
+            0,
+            6
           ],
-          "description": "Canonical LAW-04 default faction_2_origin_2_occupation_2 grants 2 Faction + 2 Origin + 2 Occupation = 6 Free Traits (0 CP)"
+          "description": "LAW-04 Symmetrical 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation = 6 at 0 CP for Operators; 0 for non-sociological NPCs)"
         },
         "net_cp_balanced": {
           "type": "boolean",
           "const": true
-        },
-        "tl_ml_choice_bank_cp": {
-          "type": "integer",
-          "description": "+/-10 CP per step from Baseline TL 3 / ML 3 up to Playable TL 5 / ML 5 (100% exempt from +10 CP personal hindrance cap per LAW-34)"
         }
       }
     },
     "identity": {
       "type": "object",
       "required": [
+        "concept",
         "species",
-        "archetype",
         "faction",
         "origin",
         "occupation"
       ],
       "properties": {
+        "concept": {
+          "type": "string"
+        },
         "species": {
           "type": "string"
         },
         "archetype": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional suggested character-building guidance template from 1.02 ARCHETYPES (LAW-58); null or omitted for Concept-Driven Free-Build personas"
         },
         "faction": {
           "type": "string"
@@ -115,11 +162,58 @@
         "origin": {
           "type": "string"
         },
+        "secondary_origin": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "occupation": {
           "type": "string"
         },
+        "tech_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6,
+          "description": "0-5 playable Operator cap (LAW-11); 6 non-player artifact/cosmic only"
+        },
+        "meta_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6,
+          "description": "0-5 playable Operator cap (LAW-11); 6 non-player cosmic only"
+        },
         "mbti_profile": {
           "type": "string"
+        },
+        "biometrics": {
+          "type": "object",
+          "properties": {
+            "age": {
+              "type": "string"
+            },
+            "gender": {
+              "type": "string"
+            },
+            "height_dual": {
+              "type": "string",
+              "description": "Dual imperial/metric height (for example, 5 ft 10 in / 1.78 m per LAW-25)"
+            },
+            "weight_dual": {
+              "type": "string",
+              "description": "Dual imperial/metric weight (for example, 145 lb / 66 kg per LAW-25)"
+            },
+            "movement_walk_dual": {
+              "type": "string",
+              "description": "Dual movement rate (for example, 30 ft / 9 m per round per LAW-25)"
+            },
+            "personality_motive": {
+              "type": "string"
+            },
+            "description_style": {
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -136,33 +230,33 @@
       "properties": {
         "STR": {
           "type": "integer",
-          "description": "Strength (Might)"
+          "description": "Strength (Might Save)"
         },
         "AGI": {
           "type": "integer",
-          "description": "Agility (Reflex)"
+          "description": "Agility (Reflex Save)"
         },
         "STA": {
           "type": "integer",
-          "description": "Stamina (Fortitude & Base Toughness; never scales Vitality/Health)"
+          "description": "Stamina (Fortitude Save & Layer 6 Base Toughness; never scales Vitality or Health)"
         },
         "INT": {
           "type": "integer",
-          "description": "Intellect (Reason)"
+          "description": "Intellect (Reason Save)"
         },
         "WIS": {
           "type": "integer",
-          "description": "Wisdom (Willpower)"
+          "description": "Wisdom (Willpower Save, Perception Base per LAW-44, & Non-Corporeal Layer 6 Metaphysical Toughness)"
         },
         "CHA": {
           "type": "integer",
-          "description": "Charisma (Etiquette)"
+          "description": "Charisma (Etiquette Save & Karmic Debt Limit CHA + 1)"
         }
       }
     },
     "saves": {
       "type": "object",
-      "description": "Active = 2d10 + 2 + (2 * Attr) + Feature; Passive CR = 12 + (2 * Attr) + Feature",
+      "description": "Active = 2d10 + 2 + (2 x Attr) + Purchased + Feature; Passive CR = 12 + (2 x Attr) + Purchased + Feature; Sentient Synthetics gain Mental Save Advantage per RIP-095",
       "required": [
         "might",
         "reflex",
@@ -189,6 +283,9 @@
         },
         "etiquette": {
           "$ref": "#/$defs/save_pair"
+        },
+        "synthetic_mental_save_advantage": {
+          "type": "boolean"
         }
       }
     },
@@ -200,45 +297,98 @@
         "health_max",
         "structure_max",
         "cp_spent_on_pools",
-        "base_toughness_from_sta",
         "stability_points_max",
-        "karma_max"
+        "karma_max",
+        "essence_max"
       ],
       "properties": {
         "chassis_biology": {
           "type": "string",
           "enum": [
             "Biological",
-            "Synthetic/Construct"
+            "Synthetic/Construct",
+            "Full-Body Conversion (FBC)",
+            "Non-Corporeal"
           ]
+        },
+        "synthetic_foundation_29cp": {
+          "type": "boolean",
+          "description": "LAW-33 & RIP-095: True for PR 3+ Playable Synthetics (14 CP Intellect/Sentient + 15 CP Synthetic Chassis = 29 CP Combined Foundation, Base 60 SP)"
         },
         "vitality_max": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Base 30 Biological (+5 per 1 CP); absorbs non-lethal trauma, channeling strain, and LAW-54 Vitality Overchannel Burn (2 Vitality per 1 Essence)"
         },
         "health_max": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Base 30 Biological (+5 per 1 CP); absorbs direct lethal trauma and 0-Vitality overflow"
         },
         "structure_max": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Base 60 SP for Synthetics/Constructs/Entities (+5 SP per 1 CP; 320 SP Base 60 + 260 for FBC; repaired via Rank 6+ Vocation [Engineer] per LAW-12)"
         },
         "cp_spent_on_pools": {
           "type": "integer",
           "minimum": 0
         },
-        "base_toughness_from_sta": {
+        "stability_points_max": {
           "type": "integer",
-          "description": "Equals STA score; subtracts point-for-point after Armor DR down to a 0 damage floor"
+          "description": "STA + 5 for corporeal beings; WIS + 5 for Non-Corporeal Entities"
         },
-        "effective_stacked_armor_dr": {
+        "karma_max": {
           "type": "integer",
           "minimum": 0,
-          "description": "Diminishing Returns Cross-Domain Armor DR: Highest Domain DR + sum(ceil(Additional Domain DR / 5))"
+          "description": "Base 3 KP; 0 KP may ever be spent on Metaphysics per LAW-20"
+        },
+        "essence_max": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "STR + AGI + STA + INT + WIS + CHA + Permanent Attune Skill Rank (+5 Essence per 1 CP direct upgrade)"
+        }
+      }
+    },
+    "mitigation_profile": {
+      "type": "object",
+      "description": "LAW-02, LAW-03, LAW-51 & LAW-53 6-Layer Post-Hit Damage Mitigation Cascade",
+      "required": [
+        "force_field_dr",
+        "force_field_mp",
+        "armor_domains",
+        "effective_stacked_armor_dr",
+        "base_toughness_from_sta"
+      ],
+      "properties": {
+        "aura_resistance_dr": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Layer 1: Elemental/Energy Resistance (5 x Stage)"
+        },
+        "force_field_dr": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Layer 2: Pre-Matrix Force Field DR (max 1 Tech + 1 Meta stacked via Diminishing Returns; ignores standard Weapon Penetration)"
+        },
+        "force_field_mp": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Layer 2: Matrix Points (MP = 5 x Field DR per LAW-51)"
+        },
+        "barrier_protection_dr": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Layer 3: Metaphysical Protection / Mind Barrier (5 x Stage)"
         },
         "armor_domains": {
           "type": "object",
+          "required": [
+            "biological_dr",
+            "cybernetic_dr",
+            "metaphysical_dr",
+            "wearable_dr"
+          ],
           "properties": {
             "biological_dr": {
               "type": "integer",
@@ -258,34 +408,50 @@
             }
           }
         },
-        "stability_points_max": {
-          "type": "integer",
-          "description": "STA + 5"
-        },
-        "karma_max": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "essence_max": {
+        "effective_stacked_armor_dr": {
           "type": "integer",
           "minimum": 0,
-          "description": "STR + AGI + STA + INT + WIS + CHA + Attune Rank"
+          "description": "Layer 4 (LAW-03 & LAW-53): Highest_Domain_DR + sum(ceil(Additional_Domain_DR / 5)), reduced by Weapon Penetration"
+        },
+        "corpus_dr": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Layer 5: Innate/Metaphysical Corpus (Stoneskin, Tough, Elasticity)"
+        },
+        "base_toughness_from_sta": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Layer 6: Current actual STA Attribute Score (min 0) to a 0 minimum damage floor"
+        },
+        "metaphysical_toughness_from_wis": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Layer 6 (Non-Corporeal Entities): Current actual WIS Attribute Score (min 0) against metaphysical/resonant trauma"
         }
       }
     },
     "skills": {
       "type": "object",
       "required": [
-        "background_sp_allocated",
-        "customization_sp_allocated",
+        "background_sr_allocated",
+        "species_sr_allocated",
+        "customization_sr_allocated",
         "entries"
       ],
       "properties": {
-        "background_sp_allocated": {
+        "background_sr_allocated": {
           "type": "integer",
-          "const": 60
+          "enum": [
+            0,
+            60
+          ],
+          "description": "60 SR (20 Faction + 20 Origin + 20 Occupation) at 0 CP for Operators"
         },
-        "customization_sp_allocated": {
+        "species_sr_allocated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "customization_sr_allocated": {
           "type": "integer",
           "minimum": 0
         },
@@ -301,13 +467,14 @@
             ],
             "properties": {
               "skill_name": {
-                "type": "string"
+                "type": "string",
+                "description": "Canonical 88-Skill / 94-Track identifier from 1.07 SKILLS"
               },
               "rank": {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 20,
-                "description": "Base Skill Rank (0-20; Character Creation cap = Rank 11)"
+                "description": "Base Skill Rank (0-20; Operator Creation Cap = Rank 11, Metafocus Focus Cap = 2 x Personal ML per LAW-15)"
               },
               "governing_attribute": {
                 "type": "string",
@@ -322,7 +489,7 @@
               },
               "specializations": {
                 "type": "array",
-                "description": "Built-up Specialization sub-skills (Rank 1-10 at 1 SP/CP each; requires Base Skill Rank >= 6; unlocks effective Ranks 21-30)",
+                "description": "Built-up Specialization or Codified Invocation ranks (1-10 at 1 CP/rank; Base Skill Rank 6+ required for secular Specializations, unlocking Effective Ranks 21-30)",
                 "items": {
                   "type": "object",
                   "required": [
@@ -384,11 +551,17 @@
         "wealth_score": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 60
+          "maximum": 80,
+          "description": "Playable Operators cap strictly at WS 60 per LAW-13; NPC/Sovereign profiles span WS 0-80"
         },
         "liquid_credits": {
           "type": "integer",
           "minimum": 0
+        },
+        "augmentations_nodes_used": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
         },
         "sockets_used": {
           "type": "number",
@@ -397,6 +570,47 @@
         "sockets_max": {
           "type": "number",
           "minimum": 0
+        }
+      }
+    },
+    "hi_fi_visuals": {
+      "type": "object",
+      "description": "LAW-42 Rev. 2 Layer-1 and Layer-2 visual descriptors routed to 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE (Tri-Modal: HI-FI INK default Graphic Novel General Art, optional HI-FI SKETCH Technical Line Art, optional HI-FI CHROMA Painted Realism Cover Art; Layer-3 rendering centralized in 00.03; LAW-55 retired — zero resolution tokens)",
+      "required": [
+        "content_prompt",
+        "guidance_prompt",
+        "atmosphere"
+      ],
+      "properties": {
+        "content_prompt": {
+          "type": "string"
+        },
+        "guidance_prompt": {
+          "type": "string"
+        },
+        "atmosphere": {
+          "type": "string"
+        },
+        "visual_mode": {
+          "type": "string",
+          "enum": [
+            "HI-FI INK",
+            "HI-FI SKETCH",
+            "HI-FI CHROMA"
+          ],
+          "default": "HI-FI INK"
+        },
+        "form_template": {
+          "type": "string",
+          "enum": [
+            "MASTER",
+            "CLOSE-UP",
+            "CHARACTER CONCEPT SHEET",
+            "ARCHITECTURAL ESTABLISHING SHOT",
+            "VEHICLE / MECH DESIGN",
+            "INTERIOR SPACE"
+          ],
+          "default": "MASTER"
         }
       }
     }

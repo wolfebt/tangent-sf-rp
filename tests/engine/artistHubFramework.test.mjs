@@ -18,11 +18,11 @@ import {
 } from '../../src/services/artistHubFramework.js';
 import { useADEStore } from '../../src/pages/Foundry/store/adeStore.ts';
 
-test('artistHubFramework: Exposes exclusive 00.03 HI-FI INK style and 6 canonical templates', () => {
-  assert.equal(ARTIST_STYLE_OPTIONS.length, 1);
+test('artistHubFramework: Exposes Tri-Modal 00.03 HI-FI styles (INK, SKETCH, CHROMA) and 6 canonical templates', () => {
+  assert.equal(ARTIST_STYLE_OPTIONS.length, 3);
   assert.deepEqual(
     ARTIST_STYLE_OPTIONS.map((s) => s.id),
-    ['hifi_ink']
+    ['hifi_ink', 'hifi_sketch', 'hifi_chroma']
   );
 
   assert.equal(ARTIST_TEMPLATE_OPTIONS.length, 6);
@@ -32,11 +32,12 @@ test('artistHubFramework: Exposes exclusive 00.03 HI-FI INK style and 6 canonica
   );
 });
 
-test('artistHubFramework: Resolves style aliases (incl. retired hifi_chroma and hifi_sketch fallbacks) and template variants', () => {
+test('artistHubFramework: Resolves Tri-Modal style IDs, legacy CRISP fallback to hifi_ink, and template variants', () => {
   assert.equal(getArtistStyleById('HIFI INK').id, 'hifi_ink');
   assert.equal(getArtistStyleById('HI-FI INK').id, 'hifi_ink');
-  assert.equal(getArtistStyleById('HI-FI CHROMA').id, 'hifi_ink');
-  assert.equal(getArtistStyleById('HI-FI SKETCH').id, 'hifi_ink');
+  assert.equal(getArtistStyleById('HI-FI SKETCH').id, 'hifi_sketch');
+  assert.equal(getArtistStyleById('HI-FI CHROMA').id, 'hifi_chroma');
+  assert.equal(getArtistStyleById('CRISP').id, 'hifi_ink');
   assert.equal(getArtistStyleById('unknown_style').id, 'hifi_ink');
 
   assert.equal(getArtistTemplateById('archtectural').id, 'architectural');
@@ -77,19 +78,20 @@ test('artistHubFramework: Master omits empty FORM block, Character Concept inclu
     sections
   });
   assert.ok(conceptInk.fullPrompt.includes('FORM:\nGraphic novel character turnaround sheet'));
-  assert.ok(conceptInk.fullPrompt.includes('(full body right side view:1.5)'));
-  assert.ok(conceptInk.fullPrompt.includes('(full body left side view:1.5)'));
+  assert.ok(conceptInk.fullPrompt.includes('(full body front view:1.5)'));
+  assert.ok(conceptInk.fullPrompt.includes('(full body profile side view:1.5)'));
   assert.ok(conceptInk.fullPrompt.includes('(face close-up profile:1.8)'));
 
-  const legacyAlias = compileModularArtistPrompt({
+  const sketchStyle = compileModularArtistPrompt({
     styleId: 'hifi_sketch',
     templateId: 'vehicle',
     aspectRatio: 'native',
     sections
   });
-  assert.equal(legacyAlias.style.id, 'hifi_ink');
-  assert.ok(legacyAlias.fullPrompt.includes('Dynamic action panel or static concept angle'));
-  assert.ok(legacyAlias.fullPrompt.includes('NEGATIVE PROMPT TOKENS:\nphotorealism, photography'));
+  assert.equal(sketchStyle.style.id, 'hifi_sketch');
+  assert.ok(sketchStyle.fullPrompt.includes('Hyper-detailed ink sketch'));
+  assert.ok(sketchStyle.fullPrompt.includes('Industrial design sketch, technical pen illustration'));
+  assert.ok(sketchStyle.fullPrompt.includes('NEGATIVE PROMPT TOKENS:\nphotorealism, photography'));
 });
 
 test('artistHubFramework: Infers appropriate default templates from ADE Element context', () => {

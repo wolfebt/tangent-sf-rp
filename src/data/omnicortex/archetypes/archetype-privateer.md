@@ -41,7 +41,7 @@ essential_skills:
   - Acrobatics
   - Ballistic or Energy
 supporting_skills:
-  - Knowledge (Technology)
+  - Technology
   - Knowledge (Navigation)
   - Intimidate
   - Bluff
@@ -112,7 +112,7 @@ A skilled starship captain who operates independently on behalf of a faction.
 - **Core Concept:** Combat Pilot / Skirmisher / Face
 - **Key Attributes (25 CP):** Agility (+3 Primary — 15 CP), Charisma (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Piloting, Knowledge (Tactics), Acrobatics, Ballistic or Energy
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Technology), Knowledge (Navigation), Intimidate, Bluff, Athletics, Heavy Weapons or Heavy Energy
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Technology, Knowledge (Navigation), Intimidate, Bluff, Athletics, Heavy Weapons or Heavy Energy
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Practiced Pilot, Evasive Maneuvers
 - **Recommended Occupations:** Drifter, Soldier
 - **Recommended Origins:** Spacer, Colony, Militaristic

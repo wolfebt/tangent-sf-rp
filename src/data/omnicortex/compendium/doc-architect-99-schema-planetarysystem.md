@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","schemas","99.schema.planetarysystem","matrix"]
-updatedAt: "2026-12-09T06:47:28.317Z"
+updatedAt: "2026-12-13T11:10:31.308Z"
 costs:
   bp: 0
   credits: 0
@@ -38,14 +38,18 @@ sockets:
   allocated: []
 ---
 
-# **99.Schema.PlanetarySystem — Star System, 9-Digit TWP, 19-Tag Trade Engine & EPR Hazard JSON Schema**
+
+
+# ***99.SCHEMA.PLANETARYSYSTEM***
+
+## ***STAR SYSTEM, 9-DIGIT TWP, 19-TAG TRADE ENGINE & EPR HAZARD JSON SCHEMA***
 
 * **Consolidation Queue ID & Sub-Module Role:** Q-304 (\[CLEAN-EDITION SUB-MODULE 05 OF 06 IN SCHEMAS\])  
-* **SSOT Pointer & Compendium Path:** \[SSOT POINTER — LAW-26\] Sub-Module 05 of 06 inside [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [architect/](https://drive.google.com/drive/folders/1hlVYEu4vN7swtb37fw4ozpDu1d4ZoyAM) / [schemas/](https://drive.google.com/drive/folders/1yXXxaQXTrySFM_9aoUvNY7Q-kNEPshvm), governed by [99\. MODULAR PLANETARY MATRIX](https://docs.google.com/document/d/18_eBLONch6EmCbSWxevCpsYt7QqNVR2LRFyIABk2D1Y/edit), [99.Planetary.AstrophysicsAndGeophysics](https://docs.google.com/document/d/1e57uAWRVFcpyyJa0h8BUpPG-0bt0mQoVSLSAkDa_2BI/edit), [99.Planetary.CivilizationAndEconomy](https://docs.google.com/document/d/1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc/edit), [99.Planetary.HazardsAndEncounters](https://docs.google.com/document/d/1S9EDZS3CyhDwgS9Ugdwq0nSyzaKznRh25qFZTJagKlo/edit), [04.00.StarAtlasAndGazetteer](https://docs.google.com/document/d/12T5J3j13FDJra7NRkGy0Uvv83KQMxPSph1W6qiiNOe4/edit), and [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit).  
-* **Related Compendium Modules:** [99\. MODULAR PLANETARY MATRIX](https://docs.google.com/document/d/18_eBLONch6EmCbSWxevCpsYt7QqNVR2LRFyIABk2D1Y/edit) (Q-270), [99.Planetary.AstrophysicsAndGeophysics](https://docs.google.com/document/d/1e57uAWRVFcpyyJa0h8BUpPG-0bt0mQoVSLSAkDa_2BI/edit) (Q-271), [99.Planetary.CivilizationAndEconomy](https://docs.google.com/document/d/1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc/edit) (Q-272), [99.Planetary.HazardsAndEncounters](https://docs.google.com/document/d/1S9EDZS3CyhDwgS9Ugdwq0nSyzaKznRh25qFZTJagKlo/edit) (Q-273), [04.00.StarAtlasAndGazetteer](https://docs.google.com/document/d/12T5J3j13FDJra7NRkGy0Uvv83KQMxPSph1W6qiiNOe4/edit) (Q-274), [02 ECONOMY AND WEALTH](https://docs.google.com/document/d/1QJZfIGuVFVzw2VQ5wwwhynybbONCgKce6jNQRUpXSmQ/edit) (Q-251), [99.Tech.Equipment.SystemsAndMastercrafting](https://docs.google.com/document/d/1igDK2495HCmfImsbqG2m9rZJjGEAjT5eI9nwIdPTJ4U/edit) (Q-294), [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (Q-186), [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03), [99.Schema.ArchitectureAndBase](https://docs.google.com/document/d/1c5TiBbawkffBqZMLdcUpw-lZhKEtay4WRd3undXuAeA/edit) (Q-303), [99.Schema.BastionLinterAndValidator](https://docs.google.com/document/d/15-JNKdWYwzc7Kgj2VS-Y-xspd5pVv8XyjAfiLjNhhV4/edit) (Q-305), [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit), and [00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit).  
+* **SSOT Pointer & Compendium Path:** \[SSOT POINTER — LAW-26\] Sub-Module 05 of 06 inside [Tangent SFRP v1.0](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [architect/](https://drive.google.com/drive/folders/1hlVYEu4vN7swtb37fw4ozpDu1d4ZoyAM) / [schemas/](https://drive.google.com/drive/folders/1yXXxaQXTrySFM_9aoUvNY7Q-kNEPshvm), governed by [99\. MODULAR PLANETARY MATRIX](https://docs.google.com/document/d/18_eBLONch6EmCbSWxevCpsYt7QqNVR2LRFyIABk2D1Y/edit), [99.Planetary.AstrophysicsAndGeophysics](https://docs.google.com/document/d/1e57uAWRVFcpyyJa0h8BUpPG-0bt0mQoVSLSAkDa_2BI/edit), [99.Planetary.CivilizationAndEconomy](https://docs.google.com/document/d/1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc/edit), [99.Planetary.HazardsAndEncounters](https://docs.google.com/document/d/1S9EDZS3CyhDwgS9Ugdwq0nSyzaKznRh25qFZTJagKlo/edit), [04.00.StarAtlasAndGazetteer](https://docs.google.com/document/d/12T5J3j13FDJra7NRkGy0Uvv83KQMxPSph1W6qiiNOe4/edit), and [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit).  
+* **Related Compendium Modules:** [99\. MODULAR PLANETARY MATRIX](https://docs.google.com/document/d/18_eBLONch6EmCbSWxevCpsYt7QqNVR2LRFyIABk2D1Y/edit) (Q-270), [99.Planetary.AstrophysicsAndGeophysics](https://docs.google.com/document/d/1e57uAWRVFcpyyJa0h8BUpPG-0bt0mQoVSLSAkDa_2BI/edit) (Q-271), [99.Planetary.CivilizationAndEconomy](https://docs.google.com/document/d/1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc/edit) (Q-272), [99.Planetary.HazardsAndEncounters](https://docs.google.com/document/d/1S9EDZS3CyhDwgS9Ugdwq0nSyzaKznRh25qFZTJagKlo/edit) (Q-273), [04.00.StarAtlasAndGazetteer](https://docs.google.com/document/d/12T5J3j13FDJra7NRkGy0Uvv83KQMxPSph1W6qiiNOe4/edit) (Q-274), [02 ECONOMY AND WEALTH](https://docs.google.com/document/d/1QJZfIGuVFVzw2VQ5wwwhynybbONCgKce6jNQRUpXSmQ/edit) (Q-251), [99.Tech.Equipment.SystemsAndMastercrafting](https://docs.google.com/document/d/1igDK2495HCmfImsbqG2m9rZJjGEAjT5eI9nwIdPTJ4U/edit) (Q-294), [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (Q-186), [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03), [99.Schema.ArchitectureAndBase](https://docs.google.com/document/d/1c5TiBbawkffBqZMLdcUpw-lZhKEtay4WRd3undXuAeA/edit) (Q-303), [99.Schema.BastionLinterAndValidator](https://docs.google.com/document/d/15-JNKdWYwzc7Kgj2VS-Y-xspd5pVv8XyjAfiLjNhhV4/edit) (Q-305), [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit), and [00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit).  
 * **Canonical Authorities Reconciled:** [Source A (99.Schema.PlanetarySystem.md)](https://drive.google.com/file/d/1FczkrRBSkI2UCK2P7B1LIhgHkr-IZ6gG/view?usp=drivesdk), [99\. MODULAR PLANETARY MATRIX](https://docs.google.com/document/d/18_eBLONch6EmCbSWxevCpsYt7QqNVR2LRFyIABk2D1Y/edit), [99.Planetary.AstrophysicsAndGeophysics](https://docs.google.com/document/d/1e57uAWRVFcpyyJa0h8BUpPG-0bt0mQoVSLSAkDa_2BI/edit), [99.Planetary.CivilizationAndEconomy](https://docs.google.com/document/d/1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc/edit), [99.Planetary.HazardsAndEncounters](https://docs.google.com/document/d/1S9EDZS3CyhDwgS9Ugdwq0nSyzaKznRh25qFZTJagKlo/edit), [04.00.StarAtlasAndGazetteer](https://docs.google.com/document/d/12T5J3j13FDJra7NRkGy0Uvv83KQMxPSph1W6qiiNOe4/edit), and [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit).
 
-# **I. Purpose, Architectural Role & Planetary Invariants**
+# ***I. PURPOSE, ARCHITECTURAL ROLE & PLANETARY INVARIANTS***
 
 This specification defines Sub-Module 05 of 06 in the BASTION JSON Validation Suite (planetary\_system.schema.json, JSON Schema Draft 2020-12 serialized in 100 percent plain-text meta-keys "schema\_uri" and "schema\_id") governing procedural and canonical Star Systems, 9-Position Tangent World Profile (TWP) encodings, Starport Classes, 19-Tag Macroeconomic Trade Classifications, 12-Polity Cultural Overlays, Progenitor Ruin Strata, and Environmental Protection Rating (EPR 0–5) / Attribute-Drain Hazards across the Tangent Star Atlas ([99\. MODULAR PLANETARY MATRIX](https://docs.google.com/document/d/18_eBLONch6EmCbSWxevCpsYt7QqNVR2LRFyIABk2D1Y/edit) and [04.00.StarAtlasAndGazetteer](https://docs.google.com/document/d/12T5J3j13FDJra7NRkGy0Uvv83KQMxPSph1W6qiiNOe4/edit)). Every BASTION sector export or virtual tabletop starmap node validated against this schema enforces five system-wide invariants:
 
@@ -64,7 +68,7 @@ This specification defines Sub-Module 05 of 06 in the BASTION JSON Validation Su
 | **EPR 4 (Degree 4-5 Severe)** | Corrosive Vapor (Atmos 7), Insidious Super-Critical Atmosphere (Atmos 12), Super-Dense Abyssal Pressure, Inner-Zone Flare | Per-round Fortitude CR 25 (1d6 to 4d10 Corrosive/Pyro trauma; degrades unsealed Armor DR by \-1/min; defeats basic seals in 1d6 hr) | Reactive TL 4 Adaptive Smart Suit (CR 20, 2,560 Cr, EPR 4\) or Heavy Reinforced Sealed Exo-Armor (DR 15+, Rank 6+ Engineer upkeep) |
 | **EPR 5 (Degree 5 Apex / ML 6\)** | Stellar Corona, Energetic Aetherite Crucible Core, Active ML 6 Reality Rift | Per-round Fortitude / Willpower CR 30-35 (4 STA Drain / 3 STR secondary \+ 6d10 Radiant/Resonance burn; 0 KP per LAW-20) | TL 5 Polymatter / Aetherite-Warded Dreadnought Hull or Citadel Omnishield (MP \= 5 x Field DR x Scale) |
 
-# **II. Canonical JSON Schema (planetary\_system.schema.json)**
+# ***II. CANONICAL JSON SCHEMA (PLANETARY\_SYSTEM.SCHEMA.JSON)***
 
 `{`  
   `"schema_uri": "https://json-schema.org/draft/2020-12/schema",`  
@@ -268,7 +272,7 @@ This specification defines Sub-Module 05 of 06 in the BASTION JSON Validation Su
           `"type": "string",`  
           `"enum": [`  
             `"1. The Ila (Luminous Architects — White Psycholith ML 6 Spires)",`  
-            `"2. The U'Nonn (Astral Gate-Builders — Astral Lapis & Void Black Basalt Ziggurats)",`  
+            `"2. The U'Nonn (Astral Gate-Builders — Astral Lapis & void black Basalt Ziggurats)",`  
             `"3. The Mondi (Crystalline Consciousness Archives)"`  
           `]`  
         `},`  
@@ -276,23 +280,24 @@ This specification defines Sub-Module 05 of 06 in the BASTION JSON Validation Su
         `"activation_mechanics": { "type": "string" }`  
       `}`  
     `},`  
-    `"hi_fi_chroma_visuals": {`  
+    `"hi_fi_visuals": {`  
       `"type": "object",`  
-      `"description": "LAW-42 & LAW-55 Layer-1 and Layer-2 planetary skyline/biome descriptors routed to 00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE (FORM 4 Establishing Shot or FORM 6 Interior Space)",`  
-      `"required": ["content_prompt", "guidance_prompt", "atmosphere", "max_resolution"],`  
+      `"description": "LAW-42 Rev. 2 Layer-1 and Layer-2 planetary skyline/biome descriptors routed to 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE (Tri-Modal: HI-FI INK default Graphic Novel General Art, optional HI-FI SKETCH Technical Line Art, optional HI-FI CHROMA Painted Realism Cover Art; ARCHITECTURAL ESTABLISHING SHOT or INTERIOR SPACE; LAW-55 retired — zero resolution tokens)",`  
+      `"required": ["content_prompt", "guidance_prompt", "atmosphere"],`  
       `"properties": {`  
         `"content_prompt": { "type": "string" },`  
         `"guidance_prompt": { "type": "string" },`  
         `"atmosphere": { "type": "string" },`  
-        `"max_resolution": { "type": "string", "const": "4k" }`  
+        `"visual_mode": { "type": "string", "enum": ["HI-FI INK", "HI-FI SKETCH", "HI-FI CHROMA"], "default": "HI-FI INK" },`  
+        `"form_template": { "type": "string", "enum": ["MASTER", "CLOSE-UP", "CHARACTER CONCEPT SHEET", "ARCHITECTURAL ESTABLISHING SHOT", "VEHICLE / MECH DESIGN", "INTERIOR SPACE"], "default": "ARCHITECTURAL ESTABLISHING SHOT" }`  
       `}`  
     `}`  
   `}`  
 `}`
 
-# **III. Validated Canonical Exemplars (3 Reconciled Gazetteer & Frontier World Proofs)**
+# ***III. VALIDATED CANONICAL EXEMPLARS (3 RECONCILED GAZETTEER & FRONTIER WORLD PROOFS)***
 
-## **3.1 Exemplar A: Syndicate Corporate Capital (Premius — A:8:5:6:10:1:7:4:2, EPR 0, Class A, Market Cap CR 30, Synced with Q-274)**
+## ***3.1 EXEMPLAR A: SYNDICATE CORPORATE CAPITAL (PREMIUS — A:8:5:6:10:1:7:4:2, EPR 0, CLASS A, MARKET CAP CR 30, SYNCED WITH Q-274)***
 
 `{`  
   `"world_name": "Premius",`  
@@ -322,7 +327,7 @@ This specification defines Sub-Module 05 of 06 in the BASTION JSON Validation Su
     `"tech_level": 4,`  
     `"meta_level": 2,`  
     `"market_availability_cap_cr": 30,`  
-    `"faction_overlay_tag": "The Grid (+4 Computers in corporate network nodes; Subscription Reality: +2 Knowledge/Vocation for active subscribers, -2 Knowledge [Navigation] & Streetwise if unsubscribed; secular Conservatory Pavilion of the Lady per LAW-37)",`  
+    `"faction_overlay_tag": "The Grid (+4 Knowledge (Computers) in corporate network nodes; Subscription Reality: +2 Knowledge/Vocation for active subscribers, -2 Knowledge [Navigation] & Streetwise if unsubscribed; secular Conservatory Pavilion of the Lady per LAW-37)",`  
     `"trade_codes": ["Hi", "Ht", "In", "Ri"]`  
   `},`  
   `"hazards_and_encounters": {`  
@@ -330,19 +335,20 @@ This specification defines Sub-Module 05 of 06 in the BASTION JSON Validation Su
     `"hazard_severity_degree": "Degree 0: Benign Shirt-Sleeve (Atmos 4 Standard)",`  
     `"environmental_save_cr": 10,`  
     `"signature_hazards": [`  
-      `"Subscription Reality Mesh Grid (CR 25 Computers check to spoof unsubscribed telemetry; -2 Knowledge [Navigation] & Streetwise offline)",`  
+      `"Subscription Reality Mesh Grid (CR 25 Knowledge (Computers) check to spoof unsubscribed telemetry; -2 Knowledge [Navigation] & Streetwise offline)",`  
       `"Rapid Vertical Spire Ascent (Atmos 5 Decompression Discipline — Fortitude CR 15 against biological bends on unpressurized speeder climbs)"`  
     `]`  
   `},`  
-  `"hi_fi_chroma_visuals": {`  
+  `"hi_fi_visuals": {`  
     `"content_prompt": "Three gleaming 500-story white nanocarbon arcology needles rising out of an unbroken emerald canopy preserve beneath a luminous orbital Halo shipyard ring",`  
     `"guidance_prompt": "Clean-room matte-white Syndicate composites, cyan holographic transit ribbons, and sunlit botanical terraces contrasted against upper-orbital void black",`  
     `"atmosphere": "Clear high-oxygen golden-hour daylight with silent contragravity shuttle streams ascending toward the Halo",`  
-    `"max_resolution": "4k"`  
+    `"visual_mode": "HI-FI INK",`  
+    `"form_template": "ARCHITECTURAL ESTABLISHING SHOT"`  
   `}`  
 `}`
 
-## **3.2 Exemplar B: Agrarian Breadbasket Hub (Sentaris — B:7:4:7:7:4:3:3:1, EPR 0, Class B, Market Cap CR 25, Synced with Q-272 & Q-274)**
+## ***3.2 EXEMPLAR B: AGRARIAN BREADBASKET HUB (SENTARIS — B:7:4:7:7:4:3:3:1, EPR 0, CLASS B, MARKET CAP CR 25, SYNCED WITH Q-272 & Q-274)***
 
 `{`  
   `"world_name": "Sentaris",`  
@@ -384,15 +390,16 @@ This specification defines Sub-Module 05 of 06 in the BASTION JSON Validation Su
       `"Food Chain Blockade Raids (Privateer interdiction targeting bulk grain freighters bound for Braken and Premius)"`  
     `]`  
   `},`  
-  `"hi_fi_chroma_visuals": {`  
+  `"hi_fi_visuals": {`  
     `"content_prompt": "Vast golden steppe grasslands crossed by magnetic grain-levitation rail viaducts, hexapod harvester rigs, and nomadic mounted outriders approaching a Class B agri-port spire",`  
     `"guidance_prompt": "Warm amber harvest sunlight, weathered Coalition alloy silos, and Dracon heraldic wind-banners contrasted against deep void black shadow beneath rail gantries",`  
     `"atmosphere": "Sweeping wind-rippled horizon under cumulus skies with orbital grain-lifters climbing at dusk",`  
-    `"max_resolution": "4k"`  
+    `"visual_mode": "HI-FI INK",`  
+    `"form_template": "ARCHITECTURAL ESTABLISHING SHOT"`  
   `}`  
 `}`
 
-## **3.3 Exemplar C: High-Gravity Corrosive Aetherite Crucible (Pyrrhus-IX — D:8:7:1:5:1:3:3:4, EPR 4, 1.6g, Market Cap CR 25\)**
+## ***3.3 EXEMPLAR C: HIGH-GRAVITY CORROSIVE AETHERITE CRUCIBLE (PYRRHUS-IX — D:8:7:1:5:1:3:3:4, EPR 4, 1.6G, MARKET CAP CR 25\)***
 
 `{`  
   `"world_name": "Pyrrhus-IX",`  
@@ -441,14 +448,15 @@ This specification defines Sub-Module 05 of 06 in the BASTION JSON Validation Su
     `]`  
   `},`  
   `"progenitor_ruin_profile": {`  
-    `"lineage": "2. The U'Nonn (Astral Gate-Builders — Astral Lapis & Void Black Basalt Ziggurats)",`  
+    `"lineage": "2. The U'Nonn (Astral Gate-Builders — Astral Lapis & void black Basalt Ziggurats)",`  
     `"substrate_and_palette": "Subducted astral lapis and void black basalt gravity-anchor ziggurat exposed along Caldera Trench Nine with cerulean force-lattice glyphs",`  
     `"activation_mechanics": "Generates a localized 1.0g gravitic stabilization bubble and Matrix Point barrier (MP = 5 x Field DR per LAW-51) when keyed via Attune CR 25"`  
   `},`  
-  `"hi_fi_chroma_visuals": {`  
+  `"hi_fi_visuals": {`  
     `"content_prompt": "Hexapod Outworlds mining walkers and ward-shielded Aetherite refinery domes clinging to a fractured obsidian caldera ridge above a partially unearthed U'Nonn basalt ziggurat",`  
     `"guidance_prompt": "Harsh crimson Class-M flare glare, caustic yellow-green sulfur-fluoride clouds, and violet-gold Aetherite crystal veins contrasted against void black basalt stone",`  
     `"atmosphere": "Turbulent hyper-volcanic ash squall lashed by magnetar aurora ribbons and shimmering dome shields",`  
-    `"max_resolution": "4k"`  
+    `"visual_mode": "HI-FI INK",`  
+    `"form_template": "ARCHITECTURAL ESTABLISHING SHOT"`  
   `}`  
 `}`

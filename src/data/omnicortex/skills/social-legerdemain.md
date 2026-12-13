@@ -8,16 +8,16 @@ category: skills
 governing_attribute: "Agility (AGI)"
 description: "Sleight of hand and trickery. Legerdemain (Expression: Legerdemain, the canonical Tangent skill superseding legacy Sleight of Hand across all Archetypes, Origins, Occupations, and Features per LAW-43) is the skill of performing sleight of hand tricks and illusions. It reflects a character's ability to use misdirection and other techniques to deceive others. Legerdemain is used whenever a character needs to deceive or entertain others such as switching items, stealing or performing a stage or table magic show. Sleight of hand, stage magic, and manual agility. While often used for entertainment, it is the primary skill for pickpocketing, palming small objects, and concealing weapons."
 specialties:
-  - "1. Pickpocketing: Slitting purse strings, slipping wallets from coats, and lifting keycards unnoticed."
-  - "2. Palming & Small Item Concealment: Hiding daggers, datachips, coins, or vials in the palm or sleeve seamlessly."
-  - "3. Card & Coin Manipulation: Executing flawless shuffles, coin-rolls, false cuts, and close-up stage magic tricks."
-  - "4. Stage Illusions & Escapology: Slipping out of padlocked chains, straitjackets, and water tanks before an audience."
-  - "5. Quick-Draw Palming: Snapping a hidden compact holdout pistol or holdout blade from a sleeve straight into a firing grip."
-  - "6. Item Swapping: Switching an authentic relic or keycard with an exact fake right before an inspector's eyes."
-  - "7. Shell Game & Three-Card Sleight: Manipulating cups, shells, and cards so fast that onlookers cannot track the prize."
-  - "8. Wax Impression Key Duplication: Pressing a guard's physical security key into soft wax in a single casual handshake."
-  - "9. Distraction Flairs: Snapping fingers, dropping coins, or generating sparks with one hand while the other steals."
-  - "10. Planting Evidence: Slipping hot contraband, tracking bugs, or stolen narcotics into an unsuspecting mark's pocket."
+  - "Pickpocketing: Slitting purse strings, slipping wallets from coats, and lifting keycards unnoticed."
+  - "Palming & Small Item Concealment: Hiding daggers, datachips, coins, or vials in the palm or sleeve seamlessly."
+  - "Card & Coin Manipulation: Executing flawless shuffles, coin-rolls, false cuts, and close-up stage magic tricks."
+  - "Stage Illusions & Escapology: Slipping out of padlocked chains, straitjackets, and water tanks before an audience."
+  - "Quick-Draw Palming: Snapping a hidden compact holdout pistol or holdout blade from a sleeve straight into a firing grip."
+  - "Item Swapping: Switching an authentic relic or keycard with an exact fake right before an inspector's eyes."
+  - "Shell Game & Three-Card Sleight: Manipulating cups, shells, and cards so fast that onlookers cannot track the prize."
+  - "Wax Impression Key Duplication: Pressing a guard's physical security key into soft wax in a single casual handshake."
+  - "Distraction Flairs: Snapping fingers, dropping coins, or generating sparks with one hand while the other steals."
+  - "Planting Evidence: Slipping hot contraband, tracking bugs, or stolen narcotics into an unsuspecting mark's pocket."
 keywords: "legerdemain, social, agility, interaction, diplomacy, influence"
 negative_keywords: "isolated, anti-social, inarticulate"
 ---
@@ -35,13 +35,13 @@ negative_keywords: "isolated, anti-social, inarticulate"
   - Manual Sleight vs. Causal System Sabotage (LAW-46): Legerdemain governs physical palming, #6 Item Swapping, #8 Wax Impression Key Duplication, and #10 Planting Evidence on a person, whereas neutralizing locks, security sensors, traps, and mechanical/electronic systems by modeling their causal failure chains belongs to standalone Knowledge (Sabotage) ([1.07.Mental.Knowledge.N_T Q-197; AGI Transposed Base).
   - Mid-Combat Palming & Quick-Draw (LAW-45): Snapping a hidden weapon into grip via #5 Quick-Draw Palming, tossing #9 Distraction Flairs, or executing mid-scuffle #1/#10 pocket lifts couples directly into Ballistic, Energy, Melee, or Ranged strikes along the LAW-45 7-action successive penalty line (1st +0, ungated 2nd -5, 3rd -10 at Effective Rank 10+ across all coupled skills, up to 7th -30 at 30). Supported by Nimble Fingers (+2 Legerdemain & Knowledge [Sabotage]), Stealthy (+2 Legerdemain & Stealth), Quick Draw, and 1.06.Criminal (Q-177) / 1.06.Entertainer (Q-179) backgrounds (1.08.SkillFeatures.M_Z).
 - **Canonical Specialties (10):**
-  1. **1. Pickpocketing:** Slitting purse strings, slipping wallets from coats, and lifting keycards unnoticed.
-  2. **2. Palming & Small Item Concealment:** Hiding daggers, datachips, coins, or vials in the palm or sleeve seamlessly.
-  3. **3. Card & Coin Manipulation:** Executing flawless shuffles, coin-rolls, false cuts, and close-up stage magic tricks.
-  4. **4. Stage Illusions & Escapology:** Slipping out of padlocked chains, straitjackets, and water tanks before an audience.
-  5. **5. Quick-Draw Palming:** Snapping a hidden compact holdout pistol or holdout blade from a sleeve straight into a firing grip.
-  6. **6. Item Swapping:** Switching an authentic relic or keycard with an exact fake right before an inspector's eyes.
-  7. **7. Shell Game & Three-Card Sleight:** Manipulating cups, shells, and cards so fast that onlookers cannot track the prize.
-  8. **8. Wax Impression Key Duplication:** Pressing a guard's physical security key into soft wax in a single casual handshake.
-  9. **9. Distraction Flairs:** Snapping fingers, dropping coins, or generating sparks with one hand while the other steals.
-  10. **10. Planting Evidence:** Slipping hot contraband, tracking bugs, or stolen narcotics into an unsuspecting mark's pocket.
+  1. **Pickpocketing:** Slitting purse strings, slipping wallets from coats, and lifting keycards unnoticed.
+  2. **Palming & Small Item Concealment:** Hiding daggers, datachips, coins, or vials in the palm or sleeve seamlessly.
+  3. **Card & Coin Manipulation:** Executing flawless shuffles, coin-rolls, false cuts, and close-up stage magic tricks.
+  4. **Stage Illusions & Escapology:** Slipping out of padlocked chains, straitjackets, and water tanks before an audience.
+  5. **Quick-Draw Palming:** Snapping a hidden compact holdout pistol or holdout blade from a sleeve straight into a firing grip.
+  6. **Item Swapping:** Switching an authentic relic or keycard with an exact fake right before an inspector's eyes.
+  7. **Shell Game & Three-Card Sleight:** Manipulating cups, shells, and cards so fast that onlookers cannot track the prize.
+  8. **Wax Impression Key Duplication:** Pressing a guard's physical security key into soft wax in a single casual handshake.
+  9. **Distraction Flairs:** Snapping fingers, dropping coins, or generating sparks with one hand while the other steals.
+  10. **Planting Evidence:** Slipping hot contraband, tracking bugs, or stolen narcotics into an unsuspecting mark's pocket.

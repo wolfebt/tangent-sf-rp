@@ -159,8 +159,32 @@ export function extractAllCanonicalSpeciesTraitsFromDoc(entry) {
   }
 
   // Section III: Advanced Species Traits (58 entries, 2 CP)
-  const advTraits = parseFlattenedAdvancedSection(raw);
-  traits.push(...advTraits);
+  const sec3 = ast.sections.find((s) => /III\.\s*ADVANCED SPECIES TRAITS/i.test(s.heading));
+  const tbl3 = sec3?.blocks.find((b) => b.type === 'table')?.table;
+  if (tbl3 && tbl3.rows.length > 0) {
+    for (const { record } of tbl3.rows) {
+      const rank = parseInt(String(record['#'] || '').replace(/\D+/g, ''), 10);
+      const name = cleanTraitText(record['Trait Name'] || '');
+      if (!name) continue;
+      const mechClean = scrubLegacyTraitTerms(
+        cleanTraitText(record['Mechanical Description & Prerequisites (LAW-25 Dual Units)'] || '')
+      );
+      const catClean = cleanTraitText(record.Category || 'Physical');
+
+      traits.push({
+        rank,
+        name,
+        tier: 'Advanced',
+        cp: 2,
+        classification: catClean || 'Physical',
+        mechanic: mechClean,
+        description: mechClean,
+      });
+    }
+  } else {
+    const advTraits = parseFlattenedAdvancedSection(raw);
+    traits.push(...advTraits);
+  }
 
   // Section IV: Elite Species Traits (24 entries, 4 CP)
   const sec4 = ast.sections.find((s) => /IV\.\s*ELITE SPECIES TRAITS/i.test(s.heading));

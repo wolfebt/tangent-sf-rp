@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","features","1.08.combatfeatures.d_w","mechanics"]
-updatedAt: "2026-12-01T21:51:54.467Z"
+updatedAt: "2026-12-13T11:10:31.118Z"
 costs:
   bp: 0
   credits: 0
@@ -38,9 +38,13 @@ sockets:
   allocated: []
 ---
 
-# **1.08.CombatFeatures.D\_W — Combat Features Compendium (Part II: D through W — Dodge to Weapon Improvisation)**
 
-* **Compendium Classification:** Queue Item **Q-210** (FEATURE MODULE 03 of 10 — CLEAN EDITION) — Volume I: The Operator's Manual, Chapter [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes \| 232 Canonical Features)  
+
+# ***1.08.COMBATFEATURES.D\_W***
+
+## ***COMBAT FEATURES COMPENDIUM (PART II: D THROUGH W — DODGE TO WEAPON IMPROVISATION)***
+
+* **Compendium Classification:** Queue Item **Q-210** (FEATURE MODULE 03 of 10 — CLEAN EDITION) — Volume I: The Operator's Manual, Chapter [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetype Packages (LAW-58) \| 232 Canonical Features)  
 * **Parent Chapter & Companion Feature Modules:** [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) (Q-207), [1.08.CombatFeatures](https://docs.google.com/document/d/1EVVITcnpyDTn-zFQ3ZSxIRLyBvWfu7vHrIxf6dMtrMw/edit) (Q-209: Combat Features Part I: A through S — 25 Features & 46-Feature Master Table), and [1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit) (Q-211)  
 * **Companion Combat & Movement Hubs:** [1.07.Combat](https://docs.google.com/document/d/1V-dpa2FipqAYWAg9FtwxIdg41uCMNX-VxyVj_5a9_zw/edit) (Q-205), [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit) (Q-012), and [3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit)  
 * **Canonical Mechanical Authority:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), Source A ([rules\_archive/1.08.CombatFeatures.D\_W.md](https://drive.google.com/file/d/1oqXCe-sWObfnoT79rtha6KI2kS9uGCus/view)), and [operator/features/1.08.CombatFeatures.D\_W.md](https://drive.google.com/file/d/1ilvWFqTSUb4dMUaTH-yM9ccbA2A8Jr9z/view)  
@@ -49,9 +53,11 @@ sockets:
 * **Focus Statement:** Complete unabridged rules and summary matrices for the remaining 21 canonical Combat Features (Part II: D through W — *Dodge* through *Weapon Improvisation*, completing all 46 Combat Features alongside the 25 Part I entries in [1.08.CombatFeatures](https://docs.google.com/document/d/1EVVITcnpyDTn-zFQ3ZSxIRLyBvWfu7vHrIxf6dMtrMw/edit) Q-209), governing evasive footwork against Reactive Strikes, dual-wielding offense and Shield parrying, *Power Attack*, the feature-gated **Single-Action** *Precision Strike* (2x/3x/4x) consolidation chain, 23-type *Weapon Focus* perks, and *Weapon Specialization* bonus dice.  
 * **Mechanical Governance (LAW-26):** \[SSOT POINTER\] Opposed combat attacks resolve via 2d10 \+ Combat Skill Rank \+ Governing Attribute Modifier \+ Situational Modifiers vs. Target Defense (Defender Wins All Ties per LAW-06 in [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit)). Combat timing uses four clean action modes across LAW-45, LAW-47, and LAW-48: (1) **7-Action Successive Line** (1st \+0, ungated 2nd \-5, 3rd \-10 at Effective Rank 10+, 4th \-15 at 15+, 5th \-20 at 20+, 6th \-25 at 25+, 7th Max \-30 at 30 across all coupled skills); (2) **Single-Action** techniques (*Precision Strike* 2x/3x/4x, plus *Channel Smite* and *Crushing Blow* in Q-209), executing one primary \+0 strike in place of iterative flurries while remaining compatible with *Blitz Attack*'s 1 unpenalized 1x Base Speed combat move action; (3) **Full-Round Commitments** (*Whirlwind Attack* and LAW-22 Accelerated Movement paces); and (4) **Reactive Strikes** (resolved off-line at \+0 without tracking on the 7-action line; max 1 Reactive Strike per triggering attack/provocation and 1 per round baseline, expanded by \+Agility Score additional Reactive Strikes per round with *Combat Reflexes*). Standard Features cost 3 CP; Recommended Features cost 2 CP (1 CP floor across two independent pillars per LAW-04 and LAW-26).
 
-## **Part I — Combat Features Part II Summary & Stacking Matrices**
+## ***PART I — COMBAT FEATURES PART II SUMMARY & STACKING MATRICES***
 
-### **Table 1.08.03-A — Combat Features Part II Summary Matrix (21 Features; Master 46-Feature Table in Q-209)**
+### ***TABLE 1.08.03-A — COMBAT FEATURES PART II SUMMARY MATRIX (21 FEATURES; MASTER 46-FEATURE TABLE IN Q-209)***
+
+* 
 
 | Feature Name | Prerequisite | Benefit / Effect | Special / Notes |
 | :---- | :---- | :---- | :---- |
@@ -79,14 +85,14 @@ sockets:
 
 * Special: Multiple. Applies to the specific weapon type upgraded from Weapon Specialization and may be purchased separately for other qualifying weapons; bonus dice remain unmultiplied on Precision Strike and Critical Hits.
 
-### **Greater Weapon Specialization**
+### ***GREATER WEAPON SPECIALIZATION***
 
 * Description: Peerless master-tier lethality with a signature arm.  
 * Prerequisite: Improved Weapon Specialization (in the chosen weapon), Combat Skill 16 (Master)  
 * Benefit: Gain \+3 Dice of Bonus Damage (+3d total, replacing the \+2d from Improved Weapon Specialization) with the chosen weapon.  
 * Special: Multiple. Applies to the specific weapon type upgraded from Improved Weapon Specialization and may be purchased separately for other qualifying weapons; bonus dice remain unmultiplied on Precision Strike and Critical Hits.
 
-### **Weapon Improvisation**
+### ***WEAPON IMPROVISATION***
 
 * Description: The character is dangerous with anything within arm's reach—a broken bottle, a hydrospanner, a barstool, a conduit pipe, or a jagged rock.  
 * Prerequisite: None  

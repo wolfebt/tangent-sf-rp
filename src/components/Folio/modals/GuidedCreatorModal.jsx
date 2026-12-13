@@ -1240,7 +1240,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
 
       return next;
     });
-    setBastionNotice('Auto-distributed canonical foundation packages (20 Origin SP, 20 Faction SP, 20 Occupation SP) and background traits.');
+    setBastionNotice('Auto-distributed canonical foundation packages (20 Origin SR, 20 Faction SR, 20 Occupation SR) and background traits.');
   };
 
   // ------------------- ALLOCATION & PROPERTY HELPERS -------------------

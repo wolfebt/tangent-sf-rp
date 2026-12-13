@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.humans.base","mechanics"]
-updatedAt: "2026-12-09T06:47:28.847Z"
+updatedAt: "2026-12-13T11:10:30.708Z"
 costs:
   bp: 0
   credits: 0
@@ -38,23 +38,27 @@ sockets:
   allocated: []
 ---
 
-# **1.03.Humans.Base — BASELINE HUMANS**
+
+
+# ***1.03.HUMANS.BASE***
+
+## ***BASELINE HUMANS***
 
 * **Consolidation Queue ID:** `Q-044` (`[SPECIES ENTRY 18 OF 83 — CLEAN EDITION]`)  
-* **Parent Lineage Hub:** [1.03.Humans (Human Base Heritage & Offshoot Overview)](https://docs.google.com/document/d/1NHP3XngDY03HkAmVbZ99IHLc0KWavByyLJnFgyj-3pU/edit) (`Q-043, [LINEAGE HUB #05 OF 11]`)  
-* **Compendium Path:** [`TANGENT_RP_CONSOLIDATED_COMPENDIUM/operator/species/human/`](https://drive.google.com/drive/folders/1nMHLcB4QYMoa68Qs8tPGCBuq_rGqmFd1) \-\> `1.03.Humans.Base`  
+* **Parent Lineage Hub:** [1.03.Humans (Human Base Heritage & Offshoot Overview)](https://docs.google.com/document/d/1NHP3XngDY03HkAmVbZ99IHLc0KWavByyLJnFgyj-3pU/edit) (`Q-043, [LINEAGE HUB #05 OF 12])`  
+* **Compendium Path:** [`Tangent SFRP v1.0/operator/species/human/`](https://drive.google.com/drive/folders/1nMHLcB4QYMoa68Qs8tPGCBuq_rGqmFd1) \-\> `1.03.Humans.Base`  
 * **Parent Species Catalog & Canonical Authorities:** [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (`Q-022`), [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (`Q-001`), and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
 * **Primary Human Polities:** [1.04.Major.DraconDynasty](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit) (`Q-119`), [1.04.Major.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) (`Q-124`), [1.04.Impyrium.Dominion](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit) & [1.04.Impyrium.Radiant](https://docs.google.com/document/d/1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M/edit), [1.04.Major.Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) (`Q-118`), and [1.04.Major.Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) (`Q-123`)
 
-# **I. Straight-CP Package Breakdown Matrix**
+# ***I. STRAIGHT-CP PACKAGE BREAKDOWN MATRIX***
 
 | Species / Subspecies | Chassis (Cost) | Attribute Modifiers (+5 CP / \-5 CP) | Species Skills (1 CP / Rank) | Species Features & Traits | Stigma / Diplomatic Reciprocity | Net CP Cost |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | **Humans (Base)** (`Q-044`, `[18 of 83]`) | Humanoid (`0 CP`) | `+0` Baseline (`-`) | `+10` Any Skills `[10 CP]` | `+2` Recommended Features of Choice `[2 CP each = 4 CP]` ([Karma Features](https://docs.google.com/document/d/12_sILRWMfyyu4z_Om2C8CNAYMdFJtnPKSO2ujZLpji0/edit) & adaptable [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)) | `None (0 CP)` *(0 Alien Mind Factor in human space; bidirectional LAW-26 Stigma social penalties & anti-Impyrium friction in non-human space)* | **`14 CP`** |
 
-# **II. Complete Unabridged Species Profile & Rules Entry**
+# ***II. COMPLETE UNABRIDGED SPECIES PROFILE & RULES ENTRY***
 
-## **BASE HUMANS**
+## ***BASE HUMANS***
 
 * **CP Cost:** **`14 CP`** *(+10 Any Skills \[10 CP\] \+ \+2 Recommended Features of Choice \[2 CP each \= 4 CP\])*  
 * **Ancestral Lineage:** Baseline Humanity (Core Un-Engineered Human Stock)  
@@ -71,12 +75,12 @@ sockets:
 * **Species Features:** \+2 Recommended Features of Choice \[2 CP each \= 4 CP\] *(Typical Humans do not possess innate biological Species Traits)*  
 * **Recommended Features:** Any [Karma Feature](https://docs.google.com/document/d/12_sILRWMfyyu4z_Om2C8CNAYMdFJtnPKSO2ujZLpji0/edit) (*Beginner's Luck, Believer, Charmed, Devout, Inspiration, Karmic Blessing, Seize Initiative, Surge, True Faith, Ultimate Effort* — \[2 CP\] as Species-Recommended; \[1 CP\] minimum floor when stacked with a [Faction](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit), [Origin](https://docs.google.com/document/d/1CxQeyI45PA0vQwKumNbuXvg8U1TM-sL7W8xQCcMwGwY/edit), or [Occupation](https://docs.google.com/document/d/1IRv2Ea-aMXJGoEmF9cjZVSYbSCswlG2X8soDG_f-OO4/edit) recommendation per LAW-04)
 
-### **Description & Galactic Presence**
+### ***DESCRIPTION & GALACTIC PRESENCE***
 
 Baseline Humans are the most populous and widely dispersed un-engineered humanoid lineage across the known territories—found throughout the [Dracon Dynasty](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit), the [Incorporated Planetary Syndication (Syndicate)](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit), the [Impyrium](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit) (also rendered as *Imperium* in older frontier registries), the [Coalition of Independent Worlds](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit), and the [Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit).  
 Among most non-human civilizations encountered across the Reach and core sectors, Humans are widely regarded as trouble at best; social and diplomatic suspicion toward baseline Humans is common—ranging from minor wariness to severe institutional stigma—chiefly because of deep historical grievances surrounding the Impyrium's aggressive territorial expansion and colonizing campaigns. Mechanically, while Stigma values in [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) are indexed from the human-majority viewpoint (giving Baseline Humans **`0 CP`** innate creation Stigma in human space), those Stigma tiers apply reciprocally from the non-human perspective so that the social penalty aligns consistently across both parties when Humans operate in xeno-governed territories.
 
-### **Mechanical Package Breakdown (14 CP Canonical Package)**
+### ***MECHANICAL PACKAGE BREAKDOWN (14 CP CANONICAL PACKAGE)***
 
 * **Attribute Modifiers (`0 CP`):**  
   * **Baseline Human Adaptability (`+0` All Attributes):** Baseline Humans apply no mandatory species attribute bonuses or penalties, leaving all `70 CP` of Operator customization completely flexible across `Strength`, `Agility`, `Stamina`, `Intellect`, `Wisdom`, and `Charisma`.  
@@ -87,16 +91,16 @@ Among most non-human civilizations encountered across the Reach and core sectors
 * **Recommended Features (Baseline Human):**  
   * **All 10 Karma Features** ([1.08.KarmaFeatures](https://docs.google.com/document/d/12_sILRWMfyyu4z_Om2C8CNAYMdFJtnPKSO2ujZLpji0/edit) — **`2 CP`** each when purchased beyond the 2 bundled features, or **`1 CP`** minimum floor when stacked with a Faction, Origin, or Occupation recommendation): *Beginner's Luck, Believer, Charmed, Devout, Inspiration, Karmic Blessing* (+2 Max KP per LAW-19), *Seize Initiative, Surge, True Faith*, and *Ultimate Effort*.
 
-# **III. Common Operator Personas, Appearance Profile Unit (APU) & HI-FI INK Visual Synthesis**
+# ***III. COMMON OPERATOR PERSONAS, APPEARANCE PROFILE UNIT (APU) & TRI-MODAL HI-FI VISUAL SYNTHESIS***
 
-## **1\. Common Baseline Human Operator Personas**
+## ***1\. COMMON BASELINE HUMAN OPERATOR PERSONAS***
 
 * **1\. Coalition Frontier Marshal** ([1.04.Major.Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) \| Sentinel / Operative in [1.02 ARCHETYPES](https://docs.google.com/document/d/1iBQfvuKzAmL7JBWbYlK6MgLV8a41R9nJnTornzRSvAI/edit)): Hard-bitten *Copia* circuit enforcer pairing \+10 Species Ranks across *Ballistic*, *Insight*, and *Knowledge (Survival)* with *Seize Initiative* and *Karmic Blessing* to hold lawless outer-rim jurisdictions together.  
 * **2\. Dracon Dynasty Banner-Retainer** ([1.04.Major.DraconDynasty](https://docs.google.com/document/d/1wOmCFCtmc8qciar6M4zUSnpa4X6a9de5gnPeA2MRriE/edit) \| Sentinel / Visionary): Oath-sworn house retainer trained in thermal-forged *Melee* dueling, *Etiquette*, and *Attune* (ML 3 Resonance), leveraging *Surge* and *Believer* alongside lacquered dragon-plate heraldry.  
-* **3\. Syndicate Grey-Market Fixer** ([1.04.Major.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) \| Savant / Operative): Arcology broker and data-runner investing \+10 Species Ranks into *Computers*, *Diplomacy*, and *Knowledge (Appraisal)* while leaning on *Beginner's Luck* and *Charmed* when corporate extractions go sideways.  
+* **3\. Syndicate Grey-Market Fixer** ([1.04.Major.Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) \| Savant / Operative): Arcology broker and data-runner investing \+10 Species Ranks into *Knowledge (Computers)*, *Diplomacy*, and *Knowledge (Appraisal)* while leaning on *Beginner's Luck* and *Charmed* when corporate extractions go sideways.  
 * **4\. Outworld Salvage Navigator** ([1.04.Major.Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) \| Operative / Savant): Diaspora voidfarer crewing patched tramp freighters across non-human border sectors, pairing *Piloting* and *Vocation (Engineer)* with *Ultimate Effort (Vocation: Engineer)* and *Inspiration* while navigating reciprocal xeno suspicion.
 
-## **2\. Appearance Profile Unit (APU) Extract (Synced with [\-BASE HUMANS](https://docs.google.com/document/d/1xcY6lQC0F6ypu40jGxBSVviV8n9-KkvxNo7EQIs6340/edit))**
+## ***2\. APPEARANCE PROFILE UNIT (APU) EXTRACT (SYNCED WITH [\-BASE HUMANS](https://docs.google.com/document/d/1xcY6lQC0F6ypu40jGxBSVviV8n9-KkvxNo7EQIs6340/edit))***
 
 *(For polity-specific wardrobe, armor, and lighting skins across Dynasty, Syndicate, Coalition, Impyrium, Entari/Ascendancy, and Outworld Operators, pair this anatomical baseline with [1.03.Humans](https://docs.google.com/document/d/1NHP3XngDY03HkAmVbZ99IHLc0KWavByyLJnFgyj-3pU/edit) Section IV.)*
 
@@ -105,21 +109,21 @@ Among most non-human civilizations encountered across the Reach and core sectors
 * **Sensory/Facial Features:** Standard rounded ears flush against the sides of the skull. Circular pupils displaying a wide spectrum of natural iris pigmentations (brown, hazel, blue, green), completely lacking internal luminescence, iridescence, or specialized tapetum lucidum. Flat, uniform dental layout lacking pronounced predatory fangs.  
 * **Materiality & Gear:** Tech Level 3 standard utilitarian frontier configuration. Layered, scuffed ballistic-weave fabrics, rugged carbon-polymer load-bearing utility vests, modular storage pouches, and thick leather or synthetic planetary tracking boots. Carrying mechanical or kinetic weapon implements heavily marked by scuffs, scratches, and friction wear.
 
-## **3\. Production Image Synthesis Prompt (HI-FI INK 5-Panel Reference Array)**
+## ***3\. PRODUCTION IMAGE SYNTHESIS PROMPT (HI-FI CHROMA — OPTIONAL PAINTED REALISM / COVER ART; DEFAULT: HI-FI INK — 5-PANEL REFERENCE ARRAY)***
 
-### **\[CONTENT PROMPT\]**
+### ***\[CONTENT PROMPT\]***
 
 **SUBJECT:** Baseline Human survivor from the scattered galactic diaspora, operating as a rugged frontier traveler or independent operator within the outer rim territories. A medium-sized humanoid standing 5.9 feet (1.80 m) tall with a lean, weathered, and athletic frame, displaying a gritty, highly alert, and street-smart facial expression etched with the fatigue of long-term interstellar travel. **NARRATIVE:** Standing in a tense, low-profile defensive posture on a rusted steel-grating industrial catwalk. The subject is manually cycling the slide of a rugged kinetic projectile sidearm, eyes scanning the dark perimeter, embodying the hard-bitten resourcefulness and historical unpredictability that makes humanity a volatile wildcard across the star systems.
 
-### **\[GUIDANCE PROMPT\]**
+### ***\[GUIDANCE PROMPT\]***
 
 **SETTING STYLE:** Fluid Noir meets Gritty Industrial Utilitarianism. The Frontier Outcast aesthetic. **CONTEXT:** Galactic Diaspora, Frontier Colonizers, High Unpredictability, Gritty Interstellar Adapters. **ARCHITECTURE/GEAR:** Heavy industrial starship corridors, weathered metal bulkheads, functional blast shields, carbon-fiber armor vests, modular storage packs, tool-belts, and hard-worn kinetic gear entirely devoid of smooth alien biomorphic forms or elegant crystalline spires. **ATMOSPHERE:** Tense, shadow-drenched, and oil-hazed environment. A single point-source yellow light piercing a smoky corridor, casting deep chiaroscuro transitions and casting long, dramatic cast shadows across the floor plating. **PALETTE:** Weathered Khaki, Matte Charcoal, Oil Stains, Corroded Steel Grey, offset cleanly by localized industrial amber sensor flickers, transitioning into deep indigo shadows and rich blacks.
 
-### **\[RENDERING PROMPT\]**
+### ***\[RENDERING PROMPT\]***
 
-**RENDERING (HI-FI INK):** High-definition digital ink, lineless graphic novel aesthetic, HI-FI INK graphic novel art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, cinematic composition, rule of thirds, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. **NEGATIVE PROMPT:** photorealism, photography, raw photo, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
+**RENDERING (HI-FI CHROMA):** Photorealistic Cinematic Art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading. **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles. **NEGATIVE PROMPT:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, alien eyes, glowing skin patterns, feline ears, pointed ears, horns, fur, scales, fangs, tails, digitigrade legs, hooves, biomorphic organic armor, pristine high-fantasy crystal spires, holophotonic hard-light arrays.
 
-## **BASTION Socratic Co-Design Prompts (1.03.Humans.Base)**
+## ***BASTION SOCRATIC CO-DESIGN PROMPTS (1.03.HUMANS.BASE)***
 
 1. *How will we allocate our unrestricted **`+10 Species Skill Ranks [10 CP]`** and **`+2 Recommended Features of Choice [4 CP]`** within our fixed **`14 CP`** Baseline Human package inside the 150-CP Professional baseline?*  
 2. *When operating inside Auluran, Asi, Aeld, or frontier xeno jurisdictions where Stigma social penalties apply reciprocally across both parties alongside historical anti-Impyrium grievances, how does our crew signal good faith—or lean into frontier notoriety—during diplomatic contact?*

@@ -234,7 +234,7 @@ const CoreStatsTab = () => {
 
   const basePerception = intellectTotal + wisdomTotal;
   const alertPerception = basePerception + alertnessBonus;
-  const metaPerception = basePerception + attuneBonus;
+  const metaPerception = wisdomTotal + attuneBonus;
   const socialPerception = basePerception + awarenessBonus;
   const techPerception = basePerception + techBonus;
 
@@ -441,19 +441,19 @@ const CoreStatsTab = () => {
       showToast({
         type: 'success',
         title: 'Wealth Cycle Rollover — Debt Paid Off',
-        text: `Settled ${result.totalPaidCr.toLocaleString()} Cr of debt (${result.remainingDebtCr.toLocaleString()} Cr remaining).`
+        text: `Settled ${result.totalPaidCr.toLocaleString()} Ꞓ of debt (${result.remainingDebtCr.toLocaleString()} Ꞓ remaining).`
       });
     } else if (mode === 'rollover' || mode === 'partial') {
       showToast({
         type: 'info',
         title: 'Wealth Cycle Rollover — Partial / WS Settlement',
-        text: `Applied ${result.totalPaidCr.toLocaleString()} Cr from WS rollover capacity (${result.remainingDebtCr.toLocaleString()} Cr remaining for next cycle).`
+        text: `Applied ${result.totalPaidCr.toLocaleString()} Ꞓ from WS rollover capacity (${result.remainingDebtCr.toLocaleString()} Ꞓ remaining for next cycle).`
       });
     } else if (mode === 'unpaid' || mode === 'issue') {
       showToast({
         type: 'warning',
         title: 'Cycle Debt Unpaid — Repercussions Active',
-        text: `Debt (${result.remainingDebtCr.toLocaleString()} Cr) remains unpaid on ledger. Delinquent status imposes -2 WS and creditor escalation.`
+        text: `Debt (${result.remainingDebtCr.toLocaleString()} Ꞓ) remains unpaid on ledger. Delinquent status imposes -2 WS and creditor escalation.`
       });
     }
   };
@@ -691,9 +691,9 @@ const CoreStatsTab = () => {
                   title="Perception Sub-Ability"
                   badge="Sensory Acuity"
                   badgeColor="cyan"
-                  description="Reflects overall awareness and sensory discernment. Combined with specialized skills for all detection checks."
-                  formula="Base Perception = Intellect + Wisdom"
-                  tags={['Intellect', 'Wisdom', 'Detection']}
+                  description="Reflects overall awareness and sensory discernment. Default, Social, and Tech derive from Intellect + Wisdom; Meta (Attune) uses Wisdom only (LAW-44)."
+                  formula="Base Perception = Intellect + Wisdom (Meta = Wisdom only)"
+                  tags={['Intellect', 'Wisdom', 'Detection', 'LAW-44']}
                   showInfoIcon={true}
                 >
                   <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400 hover:text-cyan-300 transition-colors">
@@ -762,9 +762,9 @@ const CoreStatsTab = () => {
                   title="Metaphysical Perception"
                   badge="Etheric Detection"
                   badgeColor="amber"
-                  description="Sensing active psionic energy, spatial distortions, dimensional rifts, invisible spirits, and metaphysical resonance."
-                  formula="Meta = Base Perception + Attune (Rank + Mod)"
-                  tags={['Attune', 'Psionics', 'Magic']}
+                  description="Sensing active psionic energy, spatial distortions, dimensional rifts, invisible spirits, and metaphysical resonance. Excludes Intellect (LAW-44)."
+                  formula="Meta = Wisdom + Attune (Rank + Mod)"
+                  tags={['Attune', 'Wisdom', 'Psionics', 'Magic']}
                 >
                   <div className="flex flex-col justify-between bg-slate-800/50 p-1.5 rounded border border-amber-700/60 text-center w-full hover:border-amber-400 transition-colors">
                     <div>

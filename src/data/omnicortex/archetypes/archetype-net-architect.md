@@ -38,7 +38,7 @@ faction_subdivisions:
 essential_skills:
   - Knowledge (Computers)
   - Vocation (Engineer)
-  - Knowledge (Technology)
+  - Technology
   - Knowledge (Logistics)
 supporting_skills:
   - Academics
@@ -59,7 +59,7 @@ signature_traits: *ref_0
 traits: *ref_0
 signature_features_detail:
   - name: Automation Expert
-    prerequisite: Knowledge (Technology) 6
+    prerequisite: Technology 6
     benefit: >-
       Autonomous drones, turrets, and Companion constructs calibrated by you
       gain +2 to Strike rolls.
@@ -118,7 +118,7 @@ The high-level systems engineer who designs and manages the data infrastructures
 
 - **Core Concept:** Tech / Logistics / Support
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Agility (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Computers), Vocation (Engineer), Knowledge (Technology), Knowledge (Logistics)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Computers), Vocation (Engineer), Technology, Knowledge (Logistics)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Academics, Knowledge (Investigation), Vocation (Electrician), Vocation (Administrator), Knowledge (Physics), Insight
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Automation Expert, Master Builder
 - **Recommended Occupations:** Specialist, Builder
@@ -129,7 +129,7 @@ The high-level systems engineer who designs and manages the data infrastructures
 ## Recommended Signature Features (1.02.SignatureFeatures)
 
 ### Automation Expert (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 6
+- **Prerequisite:** Technology 6
 - **Classification:** Skill
 - **Benefit / Effect:** Autonomous drones, turrets, and Companion constructs calibrated by you gain +2 to Strike rolls.
 

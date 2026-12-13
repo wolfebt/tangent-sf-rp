@@ -36,7 +36,7 @@ faction_subdivisions:
   - Impyrium (Legionnaires)
   - Mekan (Siege Units)
 essential_skills:
-  - Knowledge (Technology)
+  - Technology
   - Vocation (Demolitionist)
   - Athletics
   - Heavy Weapons or Heavy Energy
@@ -66,7 +66,7 @@ signature_features_detail:
       Weapons or Heavy Energy platforms.
     notes: Combat
   - name: Explosive Expertise
-    prerequisite: Knowledge (Technology) 1 or Vocation (Demolitionist) 1
+    prerequisite: Technology 1 or Vocation (Demolitionist) 1
     benefit: >-
       +5 ft (1.5 m) radius to Blast weapons and +2 flat demolition/explosive
       damage.
@@ -113,7 +113,7 @@ Expert in operating heavy weaponry like machine guns and rocket launchers. Provi
 
 - **Core Concept:** DPS / Area Denial
 - **Key Attributes (25 CP):** Strength (+3 Primary — 15 CP), Agility (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Technology), Vocation (Demolitionist), Athletics, Heavy Weapons or Heavy Energy
+- **Essential Skills (4 at Rank 6 — 24 CP):** Technology, Vocation (Demolitionist), Athletics, Heavy Weapons or Heavy Energy
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Engineer), Intimidate, Knowledge (Survival), Alertness, Ballistic, Knowledge (Tactics)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Heavy Weapon Mastery, Explosive Expertise
 - **Recommended Occupations:** Soldier
@@ -129,6 +129,6 @@ Expert in operating heavy weaponry like machine guns and rocket launchers. Provi
 - **Benefit / Effect:** Negate -2 Mobility and -10 ft Movement Speed penalties when wielding Heavy Weapons or Heavy Energy platforms.
 
 ### Explosive Expertise (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 1 or Vocation (Demolitionist) 1
+- **Prerequisite:** Technology 1 or Vocation (Demolitionist) 1
 - **Classification:** Combat
 - **Benefit / Effect:** +5 ft (1.5 m) radius to Blast weapons and +2 flat demolition/explosive damage.

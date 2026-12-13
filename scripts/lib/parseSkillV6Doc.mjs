@@ -124,7 +124,7 @@ export function normalizeCanonicalSkillName(rawTitle = '') {
 
   if (/^Knowledge\s*:/i.test(inner)) {
     const subRaw = inner.replace(/^Knowledge\s*:\s*/i, '').split('/')[0].trim();
-    const shortName = subRaw || outerName;
+    const shortName = titleCaseWord(subRaw || outerName);
     return {
       canonicalName: `Knowledge (${shortName})`,
       shortName,
@@ -134,7 +134,7 @@ export function normalizeCanonicalSkillName(rawTitle = '') {
 
   if (/^Vocation\s*:/i.test(inner)) {
     const subRaw = inner.replace(/^Vocation\s*:\s*/i, '').split('/')[0].trim();
-    const shortName = subRaw || outerName;
+    const shortName = titleCaseWord(subRaw || outerName);
     return {
       canonicalName: `Vocation (${shortName})`,
       shortName,
@@ -143,9 +143,10 @@ export function normalizeCanonicalSkillName(rawTitle = '') {
   }
 
   if (/^(Combat|Expression|Manipulation)\s*:/i.test(inner)) {
+    const titled = titleCaseWord(outerName);
     return {
-      canonicalName: outerName,
-      shortName: outerName,
+      canonicalName: titled,
+      shortName: titled,
       rawHeading: cleanTitle,
     };
   }
@@ -195,7 +196,7 @@ export function extractSkillDetailsFromBlocks(blocks = [], displayTitle = '', fa
 
     // 1. Governing Ability / Attribute line (handles both "* **Governing Ability:** AGI" and "* **Governing Ability: AGI** — ...")
     const govMatch = trimmed.match(
-      /^[*-]\s+\*\*([^*]*(?:Governing Ability|Governing Attribute|Default Governing Attribute|Key Ability|Primary Attribute|Ability)[^*]*)\*\*:?\s*(.*)$/i
+      /^[*-]\s+\*{2,3}([^*]*(?:Governing Ability|Governing Attribute|Default Governing Attribute|Key Ability|Primary Attribute|Ability)[^*]*)\*{2,3}:?\s*(.*)$/i
     );
     if (govMatch && !rawGovLine) {
       const labelPart = govMatch[1].replace(/^(?:Default\s+)?(?:Governing Ability|Governing Attribute|Key Ability|Primary Attribute|Ability)[^:]*:?\s*/i, '').trim();
@@ -206,7 +207,7 @@ export function extractSkillDetailsFromBlocks(blocks = [], displayTitle = '', fa
     }
 
     // 2. Description line
-    const descMatch = trimmed.match(/^[*-]\s+\*\*Description:?\*\*:?\s*(.+)$/i);
+    const descMatch = trimmed.match(/^[*-]\s+\*{2,3}Description:?\*{2,3}:?\s*(.+)$/i);
     if (descMatch && !description) {
       description = stripInlineMarkdown(descMatch[1]).trim();
       mode = null;
@@ -214,7 +215,7 @@ export function extractSkillDetailsFromBlocks(blocks = [], displayTitle = '', fa
     }
 
     // 3. Core Mechanics / Function header
-    const mechStart = trimmed.match(/^[*-]\s+\*\*(?:Core Mechanics|Mechanics|Function|Check|Damage|Mitigation|Resolution)[^*]*\*\*:?\s*(.*)$/i);
+    const mechStart = trimmed.match(/^[*-]\s+\*{2,3}(?:Core Mechanics|Mechanics|Function|Check|Damage|Mitigation|Resolution)[^*]*\*{2,3}:?\s*(.*)$/i);
     if (mechStart) {
       mode = 'mechanics';
       const inline = stripInlineMarkdown(mechStart[1]).trim();
@@ -223,13 +224,15 @@ export function extractSkillDetailsFromBlocks(blocks = [], displayTitle = '', fa
     }
 
     // 4. Canonical Specialties header
-    if (/^[*-]\s+\*\*(?:Canonical\s+)?Specialties[^*]*\*\*:?\s*$/i.test(trimmed)) {
+    if (/^[*-]\s+\*{2,3}(?:Canonical\s+)?Specialties[^*]*\*{2,3}:?\s*$/i.test(trimmed)) {
       mode = 'specialties';
       continue;
     }
 
-    // 5. Numbered Specialty item (e.g. "1. **Tumbling:** Executing...")
-    const specMatch = trimmed.match(/^\d+\.\s+\*\*([^:*]+?):?\*\*:?\s*(.+)$/);
+    // 5. Numbered OR bulleted Specialty item (e.g. "1. **Tumbling:** ..." or "* **Tumbling:** ...")
+    const specMatch =
+      trimmed.match(/^\d+\.\s+\*{2,3}([^:*]+?):?\*{2,3}:?\s*(.+)$/) ||
+      (mode === 'specialties' ? trimmed.match(/^[*-]\s+\*{2,3}([^:*]+?):?\*{2,3}:?\s*(.+)$/) : null);
     if (specMatch) {
       mode = 'specialties';
       const sName = stripInlineMarkdown(specMatch[1]).replace(/:$/, '').trim();
@@ -317,7 +320,7 @@ function resolveLegacySkill(legacyByName, canonicalName, shortName) {
 function parseDisciplineFociFromRaw(discBodyMd = '', parentDisciplineName = '') {
   const unescaped = unescapeGdocMarkdown(discBodyMd);
   const foci = [];
-  const re = /^####\s+\*\*([^*\n]+?)\s+Focus\*\*([\s\S]*?)(?=^####\s+\*\*|(?![\s\S]))/gm;
+  const re = /^####\s+\*{0,3}([^*\n]+)\s+Focus\*{0,3}\s*\r?\n([\s\S]*?)(?=^####\s+\*{0,3}|(?![\s\S]))/gim;
   let m;
   while ((m = re.exec(unescaped)) !== null) {
     const focusName = titleCaseWord(stripInlineMarkdown(m[1]).trim());
@@ -502,9 +505,9 @@ export function extractCanonicalSkillsFromDoc(entry, legacyByName = new Map()) {
 
     // Parse Section B Disciplines using raw heading slices so nested #### Focus headings stay grouped under their ### Discipline
     const unescaped = unescapeGdocMarkdown(rawMd);
-    const secBMatch = unescaped.match(/^##\s+\*\*Section B\b[\s\S]*?(?=^##\s+\*\*Section C\b|(?![\s\S]))/im);
+    const secBMatch = unescaped.match(/^##\s+\*{0,3}Section B\b[\s\S]*?(?=^##\s+\*{0,3}Section C\b|(?![\s\S]))/im);
     const secBText = secBMatch ? secBMatch[0] : unescaped;
-    const discRe = /^###\s+\*\*(\d+)\.\s+([^*\n]+?)\*\*([\s\S]*?)(?=^###\s+\*\*\d+\.|(?![\s\S]))/gm;
+    const discRe = /^###\s+\*{0,3}(\d+)\.\s+([^*\n]+)\*{0,3}\s*\r?\n([\s\S]*?)(?=^###\s+\*{0,3}\d+\.|(?![\s\S]))/gm;
     let dm;
     while ((dm = discRe.exec(secBText)) !== null) {
       const discTitle = titleCaseWord(stripInlineMarkdown(dm[2]).trim());
@@ -601,9 +604,9 @@ export function extractMetaphysicsFociFromDoc(entry) {
   if (!rawMd) return [];
 
   const unescaped = unescapeGdocMarkdown(rawMd);
-  const secBMatch = unescaped.match(/^##\s+\*\*Section B\b[\s\S]*?(?=^##\s+\*\*Section C\b|(?![\s\S]))/im);
+  const secBMatch = unescaped.match(/^##\s+\*{0,3}Section B\b[\s\S]*?(?=^##\s+\*{0,3}Section C\b|(?![\s\S]))/im);
   const secBText = secBMatch ? secBMatch[0] : unescaped;
-  const discRe = /^###\s+\*\*(\d+)\.\s+([^*\n]+?)\*\*([\s\S]*?)(?=^###\s+\*\*\d+\.|(?![\s\S]))/gm;
+  const discRe = /^###\s+\*{0,3}(\d+)\.\s+([^*\n]+)\*{0,3}\s*\r?\n([\s\S]*?)(?=^###\s+\*{0,3}\d+\.|(?![\s\S]))/gm;
 
   const out = [];
   let dm;

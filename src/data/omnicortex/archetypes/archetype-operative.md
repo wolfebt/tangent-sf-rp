@@ -39,7 +39,7 @@ faction_subdivisions:
 essential_skills:
   - Stealth
   - Bluff
-  - Knowledge (Technology)
+  - Technology
   - Ballistic or Energy
 supporting_skills:
   - Knowledge (Computers)
@@ -68,10 +68,10 @@ signature_features_detail:
       Disadvantage.
     notes: Skill
   - name: Security Expertise
-    prerequisite: Knowledge (Computers) 1 or Knowledge (Technology) 1
+    prerequisite: Knowledge (Computers) 1 or Technology 1
     benefit: >-
-      Roll Knowledge (Technology) and Knowledge (Computers) checks with
-      Advantage when bypassing physical or electronic locks.
+      Roll Technology and Knowledge (Computers) checks with Advantage when
+      bypassing physical or electronic locks.
     notes: Skill
 recommended_features:
   - skill-stealthy
@@ -117,7 +117,7 @@ A skilled agent who carries out dirty work. Expert in infiltration and sabotage.
 
 - **Core Concept:** Stealth / Sabotage / Utility
 - **Key Attributes (25 CP):** Agility (+3 Primary — 15 CP), Intellect (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Stealth, Bluff, Knowledge (Technology), Ballistic or Energy
+- **Essential Skills (4 at Rank 6 — 24 CP):** Stealth, Bluff, Technology, Ballistic or Energy
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Computers), Knowledge (Investigation), Streetwise, Disguise, Insight, Alertness
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Undercover Operations, Security Expertise
 - **Recommended Occupations:** Agent, Criminal
@@ -133,6 +133,6 @@ A skilled agent who carries out dirty work. Expert in infiltration and sabotage.
 - **Benefit / Effect:** NPCs of lower Tier cannot pierce your cover identity via passive Insight and roll active Insight checks against your Bluff/Disguise with Disadvantage.
 
 ### Security Expertise (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Computers) 1 or Knowledge (Technology) 1
+- **Prerequisite:** Knowledge (Computers) 1 or Technology 1
 - **Classification:** Skill
-- **Benefit / Effect:** Roll Knowledge (Technology) and Knowledge (Computers) checks with Advantage when bypassing physical or electronic locks.
+- **Benefit / Effect:** Roll Technology and Knowledge (Computers) checks with Advantage when bypassing physical or electronic locks.

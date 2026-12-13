@@ -44,7 +44,7 @@ supporting_skills:
   - Intimidate
   - Vocation (Celebrity)
   - Vocation (Mechanic)
-  - Knowledge (Medicine)
+  - Medicine
   - Defense
 recommended_skills:
   - Athletics
@@ -110,7 +110,7 @@ Excels in extreme sports and high-risk maneuvers.
 - **Core Concept:** Mobility / Risk / Action
 - **Key Attributes (25 CP):** Agility (+3 Primary — 15 CP), Stamina (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Athletics, Acrobatics, Knowledge (Survival), Alertness
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Piloting, Intimidate, Vocation (Celebrity), Vocation (Mechanic), Knowledge (Medicine), Defense
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Piloting, Intimidate, Vocation (Celebrity), Vocation (Mechanic), Medicine, Defense
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Peak Physical Condition, Fearless
 - **Recommended Occupations:** Specialist, Entertainer
 - **Recommended Origins:** Leisure, Spacer, Urban

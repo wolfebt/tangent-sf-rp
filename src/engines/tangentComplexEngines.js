@@ -179,7 +179,8 @@ export function calculateAugmentationBP({
   customBP = null,
   tl = 3,
   isFBC = false,
-  fbcPackage = 'Civilian'
+  fbcPackage = 'Civilian',
+  isHighTierActiveTl5 = false
 } = {}) {
   if (isFBC && FBC_PACKAGES[fbcPackage]) {
     return FBC_PACKAGES[fbcPackage].cpCost ?? FBC_PACKAGES[fbcPackage].bpCost;
@@ -187,7 +188,8 @@ export function calculateAugmentationBP({
 
   const userCost = customCP !== null && customCP !== undefined ? customCP : customBP;
   if (userCost !== null && userCost !== undefined && !isNaN(userCost)) {
-    return Number(userCost);
+    const raw = Number(userCost);
+    return isHighTierActiveTl5 ? Math.max(2, raw) : raw;
   }
 
   if (category === 'fashionware' || category === 'pseudo' || category === 'synth_limb') {
@@ -195,14 +197,15 @@ export function calculateAugmentationBP({
   }
 
   if (category === 'hand_foot' || category === 'limb_upgrade') {
-    return 1;
+    return isHighTierActiveTl5 ? 2 : 1;
   }
 
   if (category === 'tl5_nanotech') {
-    return 1; // 1/2 BP rounded up, min 1
+    return isHighTierActiveTl5 ? 2 : 1; // LAW-60: 2 CP floor on high-tier active/stealth/gravity/dimensional TL 5 implants
   }
 
-  return AUGMENTATION_CATEGORIES[category]?.defaultCP ?? AUGMENTATION_CATEGORIES[category]?.defaultBP ?? 2;
+  const fallback = AUGMENTATION_CATEGORIES[category]?.defaultCP ?? AUGMENTATION_CATEGORIES[category]?.defaultBP ?? 2;
+  return isHighTierActiveTl5 ? Math.max(2, fallback) : fallback;
 }
 
 export const calculateAugmentationCP = calculateAugmentationBP;
@@ -1052,6 +1055,38 @@ export function calculateAutomataStatsFromPR(pr = 0) {
 }
 
 /**
+ * LAW-60 / RIP-102: 0 CP Wealth-purchased Automata Command Bandwidth.
+ * Capped at 1 + max(0, INT) simultaneously directed units without a dedicated Drone Command Console.
+ */
+export function calculateAutomataCommandBandwidth({ operatorInt = 0, hasDroneCommandConsole = false } = {}) {
+  if (hasDroneCommandConsole) {
+    return { maxUnits: Infinity, unlimited: true, requiresConsole: false };
+  }
+  const intScore = Math.max(0, Number(operatorInt) || 0);
+  return { maxUnits: 1 + intScore, unlimited: false, requiresConsole: false };
+}
+
+/**
+ * LAW-60 / RIP-102: Meta-Tech Scale CR Floor for Tier 2 Mounts and Tier 3 Modules.
+ * Enforces Final Imbuement CR = max(15 + Rank + TL Mod, Host Chassis Base CR),
+ * with minimum +5 CR (Tier 2 Mounts) and +10 CR (Tier 3 Modules) above Tier 1 personal devices.
+ */
+export function calculateMetaTechScaleCR({
+  invocationRank = 1,
+  tlMod = 0,
+  hostChassisBaseCr = 15,
+  tier = 'personal'
+} = {}) {
+  const rank = Math.max(1, Number(invocationRank) || 1);
+  const baseMetaCr = 15 + rank + (Number(tlMod) || 0);
+  const normalizedTier = String(tier || 'personal').toLowerCase();
+  const tierFloorOffset = normalizedTier === 'module' || normalizedTier === 'architecture' || normalizedTier === 'tier3'
+    ? 10
+    : (normalizedTier === 'mount' || normalizedTier === 'mecha' || normalizedTier === 'vehicle' || normalizedTier === 'tier2' ? 5 : 0);
+  return Math.max(baseMetaCr + tierFloorOffset, Number(hostChassisBaseCr) || 0);
+}
+
+/**
  * Calculates Mount displacement and capacity budget for Mecha.
  * Preserves fractional sub-Medium scaleMult and applies VFT -10% Mount penalty per extra form.
  */
@@ -1388,6 +1423,7 @@ export function calculateArchitectureModules({
   stories: storiesParam = null,
   frame = 'Standard',
   isMobile = false,
+  mobileTaxMode = 'integral',
   mastercraftBonus = 0,
   vftMode = 'None',
   extraForms,
@@ -1406,9 +1442,12 @@ export function calculateArchitectureModules({
   const frameModMult = frameDef.moduleMult ?? 1.0;
   const rawModules = footprintDef.baseModules * stories * frameModMult + Number(mastercraftBonus || 0);
 
-  // 20% Chassis Tax for Mobile Structures (min 1 Module if total >= 1, or 20% of capacity)
-  const mobileTax = isMobile 
-    ? (rawModules >= 1 ? Math.max(1, Math.ceil(rawModules * 0.20)) : Number((rawModules * 0.20).toFixed(3)))
+  // LAW-60 Mutually Exclusive 20% Mobile Structure Tax:
+  // 'integral' reserves ceil(20%) Modules (or max(0.05 Mod, 20%) < 1.0 Mod) with 0 Credit surcharge;
+  // 'retrofit' (Civil Undercarriage Retrofit) preserves 100% interior Modules and applies +20% Credit surcharge instead.
+  const isRetrofit = String(mobileTaxMode || 'integral').toLowerCase().includes('retrofit');
+  const mobileTax = isMobile && !isRetrofit
+    ? (rawModules >= 1 ? Math.max(1, Math.ceil(rawModules * 0.20)) : Math.max(0.05, Number((rawModules * 0.20).toFixed(3))))
     : 0;
 
   // Architectural VFT: -10% Modules per extra form
@@ -1877,12 +1916,14 @@ export function computeArchitectureStats(formData = {}) {
     skin
   });
 
+  const mobileTaxMode = formData.mobile_tax_mode || 'integral';
   const moduleCalc = calculateArchitectureModules({
     footprint,
     heightClass,
     customStories: formData.stories,
     frame,
     isMobile: !!formData.is_mobile,
+    mobileTaxMode,
     mastercraftBonus: formData.mastercraft_bonus || 0,
     vftMode,
     extraForms: formData.extra_forms ?? formData.extraForms,
@@ -2012,7 +2053,9 @@ export function computeArchitectureStats(formData = {}) {
   }
 
   const shellCreditValue = Math.round(calculateCreditValue(shellDC, formData.micro_mods ?? formData.microMods ?? 0) * costMult);
-  const adjustedCreditValue = shellCreditValue + Math.round(moduleCredits * costMult);
+  const isMobileRetrofit = !!formData.is_mobile && moduleCalc.mobileTax === 0;
+  const mobileRetrofitCredits = isMobileRetrofit ? Math.round(shellCreditValue * 0.20) : 0;
+  const adjustedCreditValue = shellCreditValue + mobileRetrofitCredits + Math.round(moduleCredits * costMult);
   const materialCost = calculateMaterialCost(adjustedCreditValue);
 
   const cooperativeTimeline = calculateCooperativeConstructionDays({

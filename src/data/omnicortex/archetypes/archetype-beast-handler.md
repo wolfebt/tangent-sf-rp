@@ -42,7 +42,7 @@ essential_skills:
   - Insight
 supporting_skills:
   - Alertness
-  - Knowledge (Medicine)
+  - Medicine
   - Knowledge (Nature)
   - Stealth
   - Intimidate
@@ -118,7 +118,7 @@ The rugged specialist who trains and directs animals and xeno-fauna for work and
 - **Core Concept:** Pet Master / Utility / Scout
 - **Key Attributes (25 CP):** Charisma (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Vocation (Handler), Knowledge (Survival), Athletics, Insight
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Alertness, Knowledge (Medicine), Knowledge (Nature), Stealth, Intimidate, Ranged or Melee
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Alertness, Medicine, Knowledge (Nature), Stealth, Intimidate, Ranged or Melee
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Animal Affinity, Spirit Walker
 - **Recommended Occupations:** Scout, Drifter
 - **Recommended Origins:** Agricultural, Hostile, Colony

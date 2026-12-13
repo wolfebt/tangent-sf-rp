@@ -1,7 +1,8 @@
 /**
  * @file artistHubFramework.js
- * @description Canonical Image Prompt Framework for ADE Artist Hub (00.03 HI-FI INK SSOT v6.309).
- * Aligns exclusively with HI-FI INK (lineless graphic novel digital ink, lowercase void black, <4,000 chars)
+ * @description Canonical Image Prompt Framework for ADE Artist Hub (00.03 Tri-Modal HI-FI SSOT v6.309).
+ * Exposes all three canonical 00.03 engines — HI-FI INK (Default General Art), HI-FI SKETCH (Technical Line Art),
+ * and HI-FI CHROMA (Painted Realism Cover Art) — with lowercase void black, <4,000 chars,
  * and the 6 verified 00.03 Shot FORM Templates: MASTER, CLOSE-UP, CHARACTER CONCEPT SHEET,
  * ARCHITECTURAL ESTABLISHING SHOT, VEHICLE / MECH DESIGN, INTERIOR SPACE.
  */
@@ -10,6 +11,12 @@ import {
   HIFI_INK_BASE_RENDERING,
   HIFI_INK_BASE_NEGATIVE,
   HIFI_INK_FORMS,
+  HIFI_SKETCH_BASE_RENDERING,
+  HIFI_SKETCH_BASE_NEGATIVE,
+  HIFI_SKETCH_FORMS,
+  HIFI_CHROMA_PAINTED_BASE_RENDERING,
+  HIFI_CHROMA_PAINTED_BASE_NEGATIVE,
+  HIFI_CHROMA_PAINTED_FORMS,
   HIFI_INK_MAX_PROMPT_CHARS,
   sanitizeHiFiInkText
 } from './hifiChromaCompiler.ts';
@@ -18,8 +25,8 @@ export const ARTIST_STYLE_OPTIONS = [
   {
     id: 'hifi_ink',
     name: 'HI-FI INK',
-    subtitle: 'Lineless Graphic Novel Digital Ink (00.03 SSOT)',
-    desc: 'Exclusive Tangent SF RP visual engine: high-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, stark chiaroscuro, deep color blocking, and lowercase void black contrast.',
+    subtitle: 'Graphic Novel — General Art (00.03 Default)',
+    desc: 'Default Tangent SF RP visual engine: high-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, stark chiaroscuro, deep color blocking, and lowercase void black contrast.',
     aiStyleGuidance:
       'Emphasize tactile surface materials, stark chiaroscuro graphic contrast, pure black merged shadows, lowercase void black recesses, vivid ink colors, sharp planar forms, and zero Earth/brand touchstones or photography terms.',
     renderingTokens: HIFI_INK_BASE_RENDERING,
@@ -31,6 +38,42 @@ export const ARTIST_STYLE_OPTIONS = [
       architectural: HIFI_INK_FORMS.ARCHITECTURAL_ESTABLISHING_SHOT.formTokens,
       vehicle: HIFI_INK_FORMS.VEHICLE_MECH_DESIGN.formTokens,
       interior: HIFI_INK_FORMS.INTERIOR_SPACE.formTokens
+    }
+  },
+  {
+    id: 'hifi_sketch',
+    name: 'HI-FI SKETCH',
+    subtitle: 'Line Art — Technical Art (00.03 Option)',
+    desc: 'Technical line-art illustrations, drafting plates, schematics, forensic composites, architectural blueprints, and sketchbook turnarounds rendered with micron pen cross-hatching and stipple shading.',
+    aiStyleGuidance:
+      'Emphasize fine micron pen contours, architectural precision, intricate cross-hatching, stipple shading, monochrome clean paper contrast, selective marker accents, and zero photography or 3d render terms.',
+    renderingTokens: HIFI_SKETCH_BASE_RENDERING,
+    negativeTokens: HIFI_SKETCH_BASE_NEGATIVE,
+    formModifiers: {
+      master: '',
+      closeup: HIFI_SKETCH_FORMS.CLOSE_UP.formTokens,
+      character_concept: HIFI_SKETCH_FORMS.CHARACTER_CONCEPT_SHEET.formTokens,
+      architectural: HIFI_SKETCH_FORMS.ARCHITECTURAL_ESTABLISHING_SHOT.formTokens,
+      vehicle: HIFI_SKETCH_FORMS.VEHICLE_MECH_DESIGN.formTokens,
+      interior: HIFI_SKETCH_FORMS.INTERIOR_SPACE.formTokens
+    }
+  },
+  {
+    id: 'hifi_chroma',
+    name: 'HI-FI CHROMA',
+    subtitle: 'Painted Realism — Cover Art (00.03 Option)',
+    desc: 'Painted realism cover art, chapter-opening masterwork plates, and lineless wet-on-dry ink digital paintings with micro fine brush strokes and dense pigment blocking.',
+    aiStyleGuidance:
+      'Emphasize painterly realism, micro fine brush strokes, wet-on-dry ink blending, crisp planar forms, dramatic low-key chiaroscuro, lowercase void black recesses, and zero contour lines or photography terms.',
+    renderingTokens: HIFI_CHROMA_PAINTED_BASE_RENDERING,
+    negativeTokens: HIFI_CHROMA_PAINTED_BASE_NEGATIVE,
+    formModifiers: {
+      master: '',
+      closeup: HIFI_CHROMA_PAINTED_FORMS.CLOSE_UP.formTokens,
+      character_concept: HIFI_CHROMA_PAINTED_FORMS.CHARACTER_CONCEPT_SHEET.formTokens,
+      architectural: HIFI_CHROMA_PAINTED_FORMS.ARCHITECTURAL_ESTABLISHING_SHOT.formTokens,
+      vehicle: HIFI_CHROMA_PAINTED_FORMS.VEHICLE_MECH_DESIGN.formTokens,
+      interior: HIFI_CHROMA_PAINTED_FORMS.INTERIOR_SPACE.formTokens
     }
   }
 ];
@@ -114,8 +157,14 @@ export const ASPECT_RATIOS = [
 export function getArtistStyleById(styleIdOrName) {
   if (!styleIdOrName) return ARTIST_STYLE_OPTIONS[0];
   const normalized = String(styleIdOrName).trim().toLowerCase().replace(/[-\s]+/g, '_');
-  if (normalized === 'hifi_sketch' || normalized === 'hifi_chroma' || normalized === 'hifi_ink') {
+  if (normalized === 'crisp' || normalized === 'hifi_ink' || normalized === 'hi_fi_ink') {
     return ARTIST_STYLE_OPTIONS[0];
+  }
+  if (normalized === 'hifi_sketch' || normalized === 'hi_fi_sketch') {
+    return ARTIST_STYLE_OPTIONS[1];
+  }
+  if (normalized === 'hifi_chroma' || normalized === 'hi_fi_chroma') {
+    return ARTIST_STYLE_OPTIONS[2];
   }
   return (
     ARTIST_STYLE_OPTIONS.find(

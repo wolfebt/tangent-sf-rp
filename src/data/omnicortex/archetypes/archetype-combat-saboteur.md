@@ -36,7 +36,7 @@ faction_subdivisions:
   - Coalition (Rebels)
   - Syndicate (Demolitions)
 essential_skills:
-  - Knowledge (Technology)
+  - Technology
   - Knowledge (Tactics)
   - Athletics
   - Heavy Weapons or Heavy Energy
@@ -60,7 +60,7 @@ signature_traits: *ref_0
 traits: *ref_0
 signature_features_detail:
   - name: Demolitionist
-    prerequisite: Knowledge (Technology) 1 or Vocation (Demolitionist) 1
+    prerequisite: Technology 1 or Vocation (Demolitionist) 1
     benefit: >-
       Rig, arm, or disarm complex shaped charges and timed breaching explosives
       as 1 Minor Action.
@@ -118,7 +118,7 @@ The frontline demolitionist who uses chaos and high explosives to restructure th
 
 - **Core Concept:** Area Damage / Demolition / Utility
 - **Key Attributes (25 CP):** Strength (+3 Primary — 15 CP), Intellect (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Technology), Knowledge (Tactics), Athletics, Heavy Weapons or Heavy Energy
+- **Essential Skills (4 at Rank 6 — 24 CP):** Technology, Knowledge (Tactics), Athletics, Heavy Weapons or Heavy Energy
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Demolitionist), Vocation (Engineer), Stealth, Knowledge (Survival), Alertness, Ballistic
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Demolitionist, Heavy Weapon Mastery
 - **Recommended Occupations:** Soldier, Builder
@@ -129,7 +129,7 @@ The frontline demolitionist who uses chaos and high explosives to restructure th
 ## Recommended Signature Features (1.02.SignatureFeatures)
 
 ### Demolitionist (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 1 or Vocation (Demolitionist) 1
+- **Prerequisite:** Technology 1 or Vocation (Demolitionist) 1
 - **Classification:** Skill
 - **Benefit / Effect:** Rig, arm, or disarm complex shaped charges and timed breaching explosives as 1 Minor Action.
 

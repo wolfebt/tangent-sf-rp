@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","technology","99.tech.architecture.forgeprotocol","matrix"]
-updatedAt: "2026-12-09T06:47:28.334Z"
+updatedAt: "2026-12-13T11:10:31.277Z"
 costs:
   bp: 0
   credits: 0
@@ -38,17 +38,21 @@ sockets:
   allocated: []
 ---
 
-# **99.Tech.Architecture.ForgeProtocol — Architectural Matrix: UDU Taxonomy, Footprint Scaling & 5-Step Forge Protocol**
+
+
+# ***99.TECH.ARCHITECTURE.FORGEPROTOCOL***
+
+## ***ARCHITECTURAL MATRIX: UDU TAXONOMY, FOOTPRINT SCALING & 5-STEP FORGE PROTOCOL***
 
 * **Compendium Classification:** Queue Item Q-284 (\[ARCHITECTURAL MATRIX SUB-MODULE 01 OF 04 — OPENS ARCHITECTURAL MATRIX SUITE — CLEAN EDITION\]) — Volume II: The Architect's Matrix, Architectural Engineering & Fortifications Suite  
-* **Compendium Root & Volume II Folders:** [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) \| [architect/](https://drive.google.com/drive/folders/1hlVYEu4vN7swtb37fw4ozpDu1d4ZoyAM) \| [technology/](https://drive.google.com/drive/folders/1zIwJJzqe8zVUaiypjD_R-4RgOmxp_KUH) \| [architecture/](https://drive.google.com/drive/folders/1xZYiSYsAHbQu5jKh_SaVf_UDfswnra9w) (Parent Hub: Q-279 [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) \| Volume I Civil Catalog Partner: Q-235 [2.00.Architecture](https://docs.google.com/document/d/1XfAnQVNyGR1icDV6l-1esY40pOmPcav1YEoAOV3s4Qg/edit) \| Architectural Suite Siblings: Q-285 [99.Tech.Architecture.ComponentCatalog](https://docs.google.com/document/d/1gLi3qVQtOu-hiAYWBOo29byxAE-MOT-AiIzvIGuEBUM/edit), Q-286 [99.Tech.Architecture.MobileAndVFT](https://docs.google.com/document/d/10Q5ZlHY96VIDW1LVB1sxdNz0QYAS0GFQwlY8EXh0XQI/edit), Q-287 [99.Tech.Architecture.ExamplesAndSkins](https://docs.google.com/document/d/1-5DApf0swrHZ-MHAyBZvWpQuUtoGwEeWJvb6Vrz71jo/edit), & Q-302 [99.Schema.ArchitectureAndBase](https://docs.google.com/document/d/1c5TiBbawkffBqZMLdcUpw-lZhKEtay4WRd3undXuAeA/edit))  
-* **SSOT Mechanical & Governance Pointer (LAW-26):** \[SSOT POINTER\] Inherits all 2d10 against Challenge Rating (CR) resolution (Defender wins all opposed combat ties; Critical Hit \= Rolled Dice \+ 10 \+ 2x Base Weapon Damage Dice \+ Critical Effect with zero automatic Vitality-to-Health bypass; Fumble \= flat \-10 \+ Complication per LAW-01 & LAW-06), 150 CP Operator creation & Award Points (AP) advancement (MP \= Force Field Matrix Points; Weapon Penetration written in full per LAW-02 & LAW-51), Base\_5\_CR \= floor(CR / 5\) x 5 \+ Linear Micro-Modifiers (+1 x1.30, \+2 x1.75, \+3 x2.30, \+4 x3.00, \-1 Flaw x0.75) aligned to LAW-56 (RIP-098) Skill-Stage EUFT Complexity Tiers & Civil Labor Pools (LAW-08 & LAW-56), Trained Vocation (Engineer / Architect) Rank 6+ structural siege repair (LAW-12), Cross-Domain Diminishing Returns Armor Stacking for Operators inside structures alongside Layer 2 Force Field MP mitigation (LAW-03, LAW-51, & LAW-53), 10:1 Universal Displacement Unit (UDU) scaling & RIP-070 Small/Tiny stature access, and HI-FI INK visual prompt delegation (LAW-42 & LAW-55) from [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit), [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit), [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit), and [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit).
+* **Compendium Root & Volume II Folders:** [Tangent SFRP v1.0](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) \| [architect/](https://drive.google.com/drive/folders/1hlVYEu4vN7swtb37fw4ozpDu1d4ZoyAM) \| [technology/](https://drive.google.com/drive/folders/1zIwJJzqe8zVUaiypjD_R-4RgOmxp_KUH) \| [architecture/](https://drive.google.com/drive/folders/1xZYiSYsAHbQu5jKh_SaVf_UDfswnra9w) (Parent Hub: Q-279 [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit) \| Volume I Civil Catalog Partner: Q-235 [2.00.Architecture](https://docs.google.com/document/d/1XfAnQVNyGR1icDV6l-1esY40pOmPcav1YEoAOV3s4Qg/edit) \| Architectural Suite Siblings: Q-285 [99.Tech.Architecture.ComponentCatalog](https://docs.google.com/document/d/1gLi3qVQtOu-hiAYWBOo29byxAE-MOT-AiIzvIGuEBUM/edit), Q-286 [99.Tech.Architecture.MobileAndVFT](https://docs.google.com/document/d/10Q5ZlHY96VIDW1LVB1sxdNz0QYAS0GFQwlY8EXh0XQI/edit), Q-287 [99.Tech.Architecture.ExamplesAndSkins](https://docs.google.com/document/d/1-5DApf0swrHZ-MHAyBZvWpQuUtoGwEeWJvb6Vrz71jo/edit), & Q-302 [99.Schema.ArchitectureAndBase](https://docs.google.com/document/d/1c5TiBbawkffBqZMLdcUpw-lZhKEtay4WRd3undXuAeA/edit))  
+* **SSOT Mechanical & Governance Pointer (LAW-26):** \[SSOT POINTER\] Inherits all 2d10 against Challenge Rating (CR) resolution (Defender wins all opposed combat ties; Critical Hit \= Rolled Dice \+ 10 \+ 2x Base Weapon Damage Dice \+ Critical Effect with zero automatic Vitality-to-Health bypass; Fumble \= flat \-10 \+ Complication per LAW-01 & LAW-06), 150 CP Operator creation & Award Points (AP) advancement (MP \= Force Field Matrix Points; Weapon Penetration written in full per LAW-02 & LAW-51), Base\_5\_CR \= floor(CR / 5\) x 5 \+ Linear Micro-Modifiers (+1 x1.30, \+2 x1.75, \+3 x2.30, \+4 x3.00, \-1 Flaw x0.75) aligned to LAW-56 (RIP-098) Skill-Stage EUFT Complexity Tiers & Civil Labor Pools (LAW-08 & LAW-56), Trained Vocation (Engineer / Architect) Rank 6+ structural siege repair (LAW-12), Cross-Domain Diminishing Returns Armor Stacking for Operators inside structures alongside Layer 2 Force Field MP mitigation (LAW-03, LAW-51, & LAW-53), 10:1 Universal Displacement Unit (UDU) scaling & RIP-070 Small/Tiny stature access, and Tri-Modal HI-FI visual prompt delegation (LAW-42 Rev. 2: HI-FI INK default Graphic Novel General Art, optional HI-FI SKETCH Technical Line Art, optional HI-FI CHROMA Painted Realism Cover Art; LAW-55 retired — zero resolution tokens) from [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit), [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit), [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit), and [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit).
 
-## **INTRODUCTION — ARCHITECTURAL SEMIOTICS, FACTION DOCTRINES & CIVIL ECONOMICS**
+## ***INTRODUCTION — ARCHITECTURAL SEMIOTICS, FACTION DOCTRINES & CIVIL ECONOMICS***
 
 Constructing a coherent science-fantasy cosmos requires a deterministic synthesis of cultural philosophy, visual semiotics, and tactical engineering. In Tangent, architecture operates not as passive scenery, but as a silent narrator of a polity's **Tech Level (TL)**, resource distribution, and siege doctrine—from the gilded-monolith "Gilded Cage" citadels of the [Impyrium Ascendancy](https://docs.google.com/document/d/1EZJc2ItPdlWMY5tXK9gY1-7aSuvArVYqCPhIBgNU26U/edit), fortified custodial bastions of the [Impyrium Dominion](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit), and luminous white-and-gold harmonic spires of the [Radiant Impyrium](https://docs.google.com/document/d/1uTaQ2aTh3vPRFR2BiL0J4JDsLRoQnDPrcj8zhPGIf1M/edit) (LAW-40) to the high-density "Visual Noise" of an [Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) salvage scrap-hab. Every building functions as a static tactical unit defined by its **Structure Points (SP)**, **Damage Resistance (DR)**, **Force Field Matrix Points (MP)**, internal **Module / Mount** capacity, and combat cover profile.
 
-### **The Tangent Construction System & EUFT Civil Economics (LAW-08, LAW-35, & LAW-56)**
+### ***THE TANGENT CONSTRUCTION SYSTEM & EUFT CIVIL ECONOMICS (LAW-08, LAW-35, & LAW-56)***
 
 The Tangent Construction System engineers, prices, and maintains installations spanning frontier sheds to planetary arcologies across three compounding axes: **Footprint** (Base Ground Size), **Verticality** (Height Class / Stories), and **Materials** (Tech Level). In alignment with [02.Economy.UnifiedFieldTheory](https://docs.google.com/document/d/1wveSU7YM7HTNlzRPaNPbCs4_W5BonTgc0QjWT87-E4g/edit) and [2.00.CraftingAndValuation](https://docs.google.com/document/d/17dcfU-XlDvwObMmSB5K3NIOFsqFt5Q7M4BFGyIhUDKk/edit) (Section 5), a structure's **Crafting Challenge Rating (CR)** establishes its raw construction and material cost:
 
@@ -56,15 +60,17 @@ The Tangent Construction System engineers, prices, and maintains installations s
 * **Auto-Buy WS, Sovereign Sector Ceiling & Real Estate Separation:** Standalone buildings carry **Auto-Buy Wealth Score (WS) \= Construction CR** up to the canonical playable **Sovereign Sector ceiling (WS 60 / CR 60 \= 167,772,160 Cr)**. Multi-district megacities and orbital plates above CR 60 partition into playable CR 60 Sovereign Sectors or operate as plot-scale civil infrastructure. Construction Value reflects physical structure and materials only; planetary **Land / Real Estate Value** applies separately based on Population and Law Level in [99.Planetary.CivilizationAndEconomy](https://docs.google.com/document/d/1qMspnUZ8SebzjAiV2FVLWcagKGO9YkmWHTGJs8g8Ppc/edit).  
 * **Disconnected Modules, Mobile Chassis Tax, Upkeep & Clean TL 2 Builds:** Adding mundane interior rooms, fences, or outbuildings uses **Disconnected Module Valuation** (Total Added Cost \= Sum of Individual Module Values without exponentially inflating the main building's Chassis CR). Mounting a structure onto treads, walkers, repulsors, or thrusters (Q-286) adds a **\+20 percent Mobile Structure Chassis Tax**; annual civil maintenance equals **2 percent** of total Credit Value (50 percent Pristine Material feedstock; 10 percent Scavenged Scrap value requiring 5x raw scrap mass); and clean **TL 2** industrial builds apply **\-2 Crafting CR** with zero structural flaw (**LAW-35**).
 
-## **I. THE UNIVERSAL SCALE — MODULES CONTRASTED WITH MOUNTS (10:1 UDU HIERARCHY)**
+## ***I. THE UNIVERSAL SCALE — MODULES CONTRASTED WITH MOUNTS (10:1 UDU HIERARCHY)***
 
-### **A. Macro-Scale Modules, Sub-Scale Mounts & The 10:1 Integration Rule**
+### ***A. MACRO-SCALE MODULES, SUB-SCALE MOUNTS & THE 10:1 INTEGRATION RULE***
 
 To maintain deterministic parity across personal inventory, cybernetics, mecha, starships, and fortifications, architectural engineering uses the **Universal Displacement Unit (UDU)** hierarchy:
 
-1. **1\. Tier 3 — The Module (Rooms & Macro-Facilities):** Baseline architectural volume representing approximately **400 sq ft / 37 sq m** (**20 x 20 ft / 6 x 6 m** floor plan, up to **11 short tons / 10 metric tons** maximum displacement). A Module houses a complete functional facility—such as a fusion reactor chamber, barracks, surgical theater, laboratory, or hangar bay (subdivided into 4 interior 10 x 10 ft / 3 x 3 m room sub-blocks in Volume I civil floorplans).  
-2. **2\. Tier 2 — The Mount (Hardpoints & Sub-Scale Emplacements):** Sub-scale structural hardpoint (up to **220 lb / 100 kg** displacement) used for functional emplacements that do not require an entire room—including exterior structural armor layers, Force Field projectors, point-defense turrets, sensor dishes, and utility nodes.  
-3. **3\. The 10:1 Integration Rule:** Every UDU tier enforces a strict **10:1** usable engineering conversion ratio accounting for structural framing, power conduits, and access clearance: **1 Module \= 10 Usable Mounts \= 100 Usable Sockets \= 1,000 Usable Nodes**. Unspent interior Modules may be partitioned freely into **10 Mounts** each to install exterior armor, shields, sensors, and weapon batteries.
+1. **Tier 3 — The Module (Rooms & Macro-Facilities):** Baseline architectural volume representing approximately **400 sq ft / 37 sq m** (**20 x 20 ft / 6 x 6 m** floor plan, up to **11 short tons / 10 metric tons** maximum displacement). A Module houses a complete functional facility—such as a fusion reactor chamber, barracks, surgical theater, laboratory, or hangar bay (subdivided into 4 interior 10 x 10 ft / 3 x 3 m room sub-blocks in Volume I civil floorplans).  
+2. **Tier 2 — The Mount (Hardpoints & Sub-Scale Emplacements):** Sub-scale structural hardpoint (up to **220 lb / 100 kg** displacement) used for functional emplacements that do not require an entire room—including exterior structural armor layers, Force Field projectors, point-defense turrets, sensor dishes, and utility nodes.  
+3. **The 10:1 Integration Rule:** Every UDU tier enforces a strict **10:1** usable engineering conversion ratio accounting for structural framing, power conduits, and access clearance: **1 Module \= 10 Usable Mounts \= 100 Usable Sockets \= 1,000 Usable Nodes**. Unspent interior Modules may be partitioned freely into **10 Mounts** each to install exterior armor, shields, sensors, and weapon batteries.
+
+* 
 
 | UDU Scale Category | Architectural & Cross-Scale Application (LAW-25) | Canonical 10:1 Integration Ratio |
 | :---- | :---- | :---- |
@@ -73,11 +79,11 @@ To maintain deterministic parity across personal inventory, cybernetics, mecha, 
 | **Tier 2: Mount** | Structural hardpoints: Armor layers, Turrets, Force Fields, Sensors (up to 220 lb / 100 kg). | 10 Usable Mounts \= 1 Module |
 | **Tier 3: Module** | Macro-facilities: Rooms, Hangars, Reactor Cores, Barracks (400 sq ft / 37 sq m; up to 11 short tons / 10 metric tons). | Baseline Architectural Unit |
 
-* 
-
-### **B. Dimensional Footprint & Base Agnostic Chassis Complexity (LAW-56)**
+### ***B. DIMENSIONAL FOOTPRINT & BASE AGNOSTIC CHASSIS COMPLEXITY (LAW-56)***
 
 Every discrete piece of equipment or structural emplacement carries a Size Category establishing its unflavored **Agnostic Chassis** Structure Points (SP), UDU capacity, and **LAW-56** Skill-Stage Crafting CR:
+
+* 
 
 | Size Category | Common Reference Examples | Typical Mass (LAW-25) | UDU Capacity | Base Integrity | Base Crafting CR (LAW-56) |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -91,7 +97,7 @@ Every discrete piece of equipment or structural emplacement carries a Size Categ
 
 * **Fine Negligible-Mass Note:** Fine-scale items possess negligible mass that consumes 0 personal inventory Sockets when carried loose (2 Nodes when hardwired), while retaining 2 SP durability if targeted directly.
 
-### **C. Garaging Mecha & Vehicles & Stature Access (1 Mount \= 1x Scale Multiplier & RIP-070)**
+### ***C. GARAGING MECHA & VEHICLES & STATURE ACCESS (1 MOUNT \= 1X SCALE MULTIPLIER & RIP-070)***
 
 Per [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit) and [2.00.Mecha](https://docs.google.com/document/d/1nAG779rGcOpiszGQaJgPqsGPrO3uiCZ0sH4OXks0Dd0/edit), vehicle and mecha size-table SP is **pre-calculated** (never multiplied again by Scale Multiplier), and stowing vehicles inside architectural hangars or capital ships follows **1 Mount \= 1x Vehicle Scale Multiplier** (**10 Mounts \= 1 Module**):
 
@@ -103,11 +109,13 @@ Per [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764V
 * **Colossal (x20 Scale, under 128 ft / 39 m — Super-Heavy Striders & Corvettes):** Requires **20 Mounts (2 Full Modules)** Launch Gantry per unit.  
 * **Small & Tiny Operator Architectural Stature Rules (RIP-070 & LAW-32):** **Tiny** Operators (1–2 ft / 30–60 cm) traverse standard **6–12 in / 15–30 cm** structural HVAC and utility conduits without squeezing; dedicated **Small/Tiny micro-habitation** quarters apply **\-1 CR (x0.75)** interior fixture cost and quadruple occupant berthing density (**4x occupants** per residential Module).
 
-## **II. BASE ARCHITECTURE — GROUND FOOTPRINT, VERTICALITY & VOLUME I CROSS-INDEX**
+## ***II. BASE ARCHITECTURE — GROUND FOOTPRINT, VERTICALITY & VOLUME I CROSS-INDEX***
 
-### **A. Ground Footprint & Scale (TL 3 Single-Story Baseline)**
+### ***A. GROUND FOOTPRINT & SCALE (TL 3 SINGLE-STORY BASELINE)***
 
 A structure's **Footprint Size** measures its ground-floor map area (**1 Architectural Forge Module \= 400 sq ft / 37 sq m**), establishing ground-floor Base Modules, foundational Base SP, and single-story **TL 3** Base Craft CR:
+
+* 
 
 | Universal Footprint Size (Q-235 Civil Equivalent) | Architectural Examples | Ground Dimensions (Imperial / Metric) | Area (Sq. Ft / Sq. M) | Base Modules (1 Floor) | Base SP | Base Craft CR (LAW-56) | Exact EUFT Value (Archival Rounded) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -128,12 +136,13 @@ A structure's **Footprint Size** measures its ground-floor map area (**1 Archite
 
 * **Volume I Civil Catalog Cross-Index & Siege Targeting** ([2.00.Architecture](https://docs.google.com/document/d/1XfAnQVNyGR1icDV6l-1esY40pOmPcav1YEoAOV3s4Qg/edit) & [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit)): Volume I's six ready-made Civil Building Footprints (Tiny Building through Gargantuan District) map 1-for-1 in physical dimensions and Base SP (100 SP to 50,000 SP) to Universal Sizes Large through Titanic above (using rounded civil floorplan room-block counts where Large 20 x 20 ft subdivides into 4 interior room blocks). Stationary structures carry **Static Defense CR 5** (modified by Range), suffer **2x Siege Damage** from Heavy Explosive, Concussive artillery, and Heavy Energy ordnance, and **structurally collapse** if driven to **\-50 percent of maximum SP**.
 
-### **B. Verticality (Height Class Scaling & Civil Shorthand Cross-Walk)**
+### ***B. VERTICALITY (HEIGHT CLASS SCALING & CIVIL SHORTHAND CROSS-WALK)***
 
 Multi-story towers multiply ground-floor capacity and structural integrity while adding load-bearing engineering complexity:
 
 * **Exact Architectural Forge Linear Scaling (Custom Blueprints): Total Modules \= Base Footprint Modules x Number of Stories**; **Total Base SP \= Base Footprint SP x Number of Stories** (subsequently multiplied by the Tech Level SP Multiplier); **Height-Adjusted Craft CR \= Base Footprint CR \+ Height Class Craft Modifier**.  
-* **Volume I Civil Catalog Bracket Shorthand:** When pulling rapid pre-generated urban blocks from Volume I (Q-235 Table 0.1) without counting exact floors, Architects may apply the parenthetical Civil Bracket Multipliers shown in the rightmost column below.
+* **Volume I Civil Catalog Bracket Shorthand:** When pulling rapid pre-generated urban blocks from Volume I (Q-235 Table 0.1) without counting exact floors, Architects may apply the parenthetical Civil Bracket Multipliers shown in the rightmost column below.  
+* 
 
 | Height Class | Story Count | Architectural Examples | Forge Craft CR Modifier | Q-235 Civil Catalog Bracket Shorthand |
 | :---- | :---- | :---- | :---- | :---- |
@@ -146,9 +155,11 @@ Multi-story towers multiply ground-floor capacity and structural integrity while
 
 * 
 
-## **III. ERA MATERIALS, FORCE FIELD MP & TECHNOLOGICAL SUB-STRATA (TL 0 – TL 5\)**
+## ***III. ERA MATERIALS, FORCE FIELD MP & TECHNOLOGICAL SUB-STRATA (TL 0 – TL 5\)***
 
 A structure's **Tech Level (TL)** governs its hull durability, SP multiplier, passive utility traits, and shield integration:
+
+* 
 
 | Tech Level | Era & Primary Structural Materials | Fortified Frame DR (Q-235 Unarmored Civil Shell DR) | SP Multiplier | Base CR Mod | Passive Structural Traits, Force Field MP & Capabilities |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -161,7 +172,7 @@ A structure's **Tech Level (TL)** governs its hull durability, SP multiplier, pa
 
 * **Bulwark Fortification Upgrade:** Any chassis may sacrifice **\-10 percent of Base Modules** for reinforced structural bulkheads granting **\+20 percent Base SP** and **\+5 Hull DR**.
 
-## **IV. PLANETARY & ENVIRONMENTAL CONSTRUCTION MODIFIERS**
+## ***IV. PLANETARY & ENVIRONMENTAL CONSTRUCTION MODIFIERS***
 
 Local planetary conditions ([99.Planetary.AstrophysicsAndGeophysics](https://docs.google.com/document/d/1e57uAWRVFcpyyJa0h8BUpPG-0bt0mQoVSLSAkDa_2BI/edit) & world physics) directly modify design and construction checks:
 
@@ -170,13 +181,13 @@ Local planetary conditions ([99.Planetary.AstrophysicsAndGeophysics](https://doc
 * **Vacuum / Toxic / Corrosive Atmosphere:** Requires an explicit **Life Support Module**; on **TL 0–TL 2** builds, total construction Credit cost increases by **\+20 percent** for airlocks and chemical/pressure gaskets (included standard at **\+0 percent** on all **TL 3+** hermetic plasteel structures).  
 * **Submerged / Aquatic (Liquid Pressure Environment):** Requires **Pressure Hull** reinforcement, adding **\+5 CR** and increasing total construction Credit cost by **\+50 percent**.
 
-## **V. STRUCTURAL MODIFICATION, HIGHEST COMPLEXITY, SIEGE REPAIR & MASTERCRAFTING**
+## ***V. STRUCTURAL MODIFICATION, HIGHEST COMPLEXITY, SIEGE REPAIR & MASTERCRAFTING***
 
-### **A. Highest Complexity Rule Contrasted with Disconnected Module Valuation**
+### ***A. HIGHEST COMPLEXITY RULE CONTRASTED WITH DISCONNECTED MODULE VALUATION***
 
 Mundane interior facilities (barracks, cargo holds, mess halls, basic generators) **never** add cumulative CR onto a building's Footprint/Height CR—their complexity is absorbed into the chassis budget (and post-construction mundane additions pay simple additive **Disconnected Module Valuation**). However, installing a specialized high-CR component whose individual CR exceeds the building's adjusted CR (such as a **CR 35 Pinnacle** Holodeck or **CR 30 Grand Master** Aetherite Core inside a **CR 22** house) raises the host structure's overall Base CR to match the **single highest-CR installed component**.
 
-### **B. Mastercrafting, Spatial UDU Compression & LAW-12 Siege Repair**
+### ***B. MASTERCRAFTING, SPATIAL UDU COMPRESSION & LAW-12 SIEGE REPAIR***
 
 * **Mastercrafting (Bonus UDU Capacity):** For every **5 full points** by which a Crafting or Acquisition check exceeds the structure's Base CR, the building gains **\+1 Bonus UDU Slot** (+1 Bonus Module or \+10 Bonus Mounts, capped at **1 Bonus Slot per Tech Level** of the structure).  
 * **UDU Spatial Compression Modifiers:**  
@@ -185,9 +196,11 @@ Mundane interior facilities (barracks, cargo holds, mess halls, basic generators
   * **Integrated (+5 CR):** Consumes **0 UDU Capacity** (permanently fused into foundation/walls; cannot be removed or swapped later).  
 * **Structural Siege Repair (LAW-12):** Mending damaged mechanical/plasteel SP requires **Trained Vocation (Engineer)** or **Vocation (Architect) (Rank 6+)** against **CR \= 15 \+ Area Structure Damage Taken** (**Vocation \[Mechanic\]** handles routine upkeep and CR 20 temporary shoring; **TL 4+** nanocarbon and Polymatter frames self-repair **1 SP per hour** automatically).
 
-## **VI. STRUCTURAL META-TECH INTEGRATION — UNIFIED RESONANCE ENGINEERING & ESSENCE PARITY**
+## ***VI. STRUCTURAL META-TECH INTEGRATION — UNIFIED RESONANCE ENGINEERING & ESSENCE PARITY***
 
 In accordance with [99.Metaphysics.MetaTechMatrix](https://docs.google.com/document/d/1gyJr69SwPgwk4K7lyKF7oEshj36EDDTa4xUixws9lcA/edit), whether framed through secular **Unified Resonance Engineering** or contemplative arcane and psionic traditions (**LAW-37**), reality-warping Invocations ([4.00 METAPHYSICS](https://docs.google.com/document/d/1O6xCWxVOQKsvJMwpFPY6v_e7R7vGEFX4TJJaPu1mCMY/edit)) can be engineered into architectural Sockets, Mounts, and Modules (requiring a **50 percent Refined Aetherite / exotic Resonance material substrate** and channeling **Essence / reactor power only — 0 Karma Points spent per LAW-20**):
+
+* 
 
 | Physical UDU Unit | Operational Scale (LAW-25) | Maximum Invocation Capacity |
 | :---- | :---- | :---- |
@@ -196,36 +209,36 @@ In accordance with [99.Metaphysics.MetaTechMatrix](https://docs.google.com/docum
 | **1 Mount** | Vehicular / Structural Hardpoint (up to 220 lb / 100 kg) | Holds any Invocation up to **Rank 30** (Pinnacle — Stage 6\) |
 | **1 Module** | Strategic Facility Scale (400 sq ft / 37 sq m; up to 11 short tons / 10 metric tons) | Holds any Invocation up to **Rank 30** (Strategic Facility Scale) |
 
-* **The Principle of Scale:** An Invocation\&apos;s area, mass throughput, or range scales with its host chassis: whereas a Rank 10 Teleport in 1 personal Socket displaces one Operator **5 mi / 8 km** and in 1 Mecha Mount displaces an **11-short-ton / 10-metric-ton** walker **25 mi / 40 km**, the identical Rank 10 Teleport wired into an Architectural Module taps the facility\&apos;s reactor grid to displace an entire outpost or bastion wing.  
+* **The Principle of Scale:** An Invocation's area, mass throughput, or range scales with its host chassis: whereas a Rank 10 Teleport in 1 personal Socket displaces one Operator **5 mi / 8 km** and in 1 Mecha Mount displaces an **11-short-ton / 10-metric-ton** walker **25 mi / 40 km**, the identical Rank 10 Teleport wired into an Architectural Module taps the facility's reactor grid to displace an entire outpost or bastion wing.  
 * **Three Architectural Meta-Tech Engineering Modes:**  
-  1. **1\. Enhancement (Passive Always-On):** Continuous structural reinforcement or ward; each allocated UDU increases structural Crafting CR by **\+5 CR**.  
-  2. **2\. Imbuement (Active Console-Triggered):** Hard-codes an Invocation into the command mainframe for operator activation (**Crafting CR \= 15 \+ Invocation Rank \+ TL Modifier \[TL 3: \+0, TL 4: \+2, TL 5: \+5\]**).  
-  3. **3\. Interface (Symbiotic Resonance Amplifier):** Multiplies an Awakened Overseer\&apos;s channeled Invocation output by the **Structure\&apos;s Chassis Scale Multiplier** (such as **x20** output when channeled through a Colossal spire).
+  1. **Enhancement (Passive Always-On):** Continuous structural reinforcement or ward; each allocated UDU increases structural Crafting CR by **\+5 CR**.  
+  2. **Imbuement (Active Console-Triggered):** Hard-codes an Invocation into the command mainframe for operator activation (**Crafting CR \= 15 \+ Invocation Rank \+ TL Modifier \[TL 3: \+0, TL 4: \+2, TL 5: \+5\]**).  
+  3. **Interface (Symbiotic Resonance Amplifier):** Multiplies an Awakened Overseer's channeled Invocation output by the **Structure's Chassis Scale Multiplier** (such as **x20** output when channeled through a Colossal spire).
 
-## **VII. SPECIALIZED STRUCTURAL ECOSYSTEMS — GROWN BIOTECH & PICOTECH FOUNDATIONS**
+## ***VII. SPECIALIZED STRUCTURAL ECOSYSTEMS — GROWN BIOTECH & PICOTECH FOUNDATIONS***
 
-### **A. Advanced Grown Architecture (Auluran, Thorn & Kitin Biotech Protocols)**
+### ***A. ADVANCED GROWN ARCHITECTURE (AULURAN, THORN & KITIN BIOTECH PROTOCOLS)***
 
 Polities cultivating living biological architecture—principally the [Auluran Clans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) (including the **Thorn** sylvan bio-architectural tradition) and the [Kitin Collective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit)—replace inert power grids with three living protocols:
 
-4. **1\. Symbiosis (Bio-Electric Bonding):** Living structures bio-electrically bond with a designated Overseer over a **24-hour** attunement cycle.  
-5. **2\. Sustenance (Weekly Nutrient Irrigation):** Heavy defensive bio-emplacements must be irrigated with Nutrient Solution **once per week** or degrade into the Starving / Dilapidated condition.  
-6. **3\. Bio-Repair (Canonical 1.07 Skills):** Living structural trauma is healed via standalone **Medicine**, **Knowledge (Science — Xenobiology)**, or **Vocation (Doctor)** ([1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit)) rather than mechanical engineering; a healthy bonded Overseer sustains automatic regeneration of **1 SP per hour**.  
+1. **Symbiosis (Bio-Electric Bonding):** Living structures bio-electrically bond with a designated Overseer over a **24-hour** attunement cycle.  
+2. **Sustenance (Weekly Nutrient Irrigation):** Heavy defensive bio-emplacements must be irrigated with Nutrient Solution **once per week** or degrade into the Starving / Dilapidated condition.  
+3. **Bio-Repair (Canonical 1.07 Skills):** Living structural trauma is healed via **Medicine**, **Knowledge (Nature)**, or **Knowledge (Science — Xenobiology)** ([1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit)) rather than mechanical engineering; a healthy bonded Overseer sustains automatic regeneration of **1 SP per hour**.  
 * **Signature Factional Bio-Architectural & Crystalline Innovations:**  
   * **Empathic Walls (Auluran Clans):** Reactive living dermis adapts when struck by directed energy, granting **\+5 DR** to the exterior hull against that specific energy damage type for the remainder of the Scene or Siege.  
   * **Chorist Hub (Auluran Clans):** Grown neural-graft transceiver module enabling the bonded Overseer to maintain Telepathy across a **10 mi / 16 km radius** (LAW-25).  
   * **Sunglass Canopies (**[Alterian Enclave](https://docs.google.com/document/d/17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I/edit)): Crystalline roofs grown from fused silica and coherent light acting as a high-yield solar/Resonance capacitor that recharges internal energy reserves automatically.  
   * **Hive-Resin (Kitin Collective):** Secreted organic bio-resin lighter than plasteel (2.5x organic bio-structure scaling on dedicated Hive spires) and self-sealing; acoustic dampening grants **\+2 to Stealth** for occupants operating inside.
 
-### **B. Structural Programmable Matter (TL 4 Picotech Foundations — CR 25 Master)**
+### ***B. STRUCTURAL PROGRAMMABLE MATTER (TL 4 PICOTECH FOUNDATIONS — CR 25 MASTER)***
 
 Reservoirs of picotech smart-sand or superatomic fluid metal ([06.PolyMatterAndPicotech](https://docs.google.com/document/d/1tLFg8RxtNezcMYgzMuXzUtd3v_Gl12evW-nOsJVA8QE/edit)) integrated into a **TL 4+** foundation (**CR 25 Master**, 10,240 Cr per unit) allow command consoles to reshape interior corridors, seal hull breaches, deploy interior tactical cover, or extrude Untrained \[Simple\] tools directly from interior walls.
 
-## **VIII. THE 5-STEP ARCHITECTURAL FORGE PROTOCOL**
+## ***VIII. THE 5-STEP ARCHITECTURAL FORGE PROTOCOL***
 
 * **Operational Scope (Who, What, When & Why):** Designed for Architects building world assets and Operators engaging in civil engineering or base construction during pre-session prep or downtime crafting, binding physical footprint, verticality, era materials, and facility utility deterministically to **Wealth Score (WS)**, **Credit Value**, and **Productivity Build Time**.  
-7. **1\. Step 1 — Footprint & Verticality:** Select ground **Footprint Size** (Miniscule to Mega Colossal) and **Height Class** (Single to Skyscraper) from Section II to establish **Total Modules \= Base Footprint Modules x Stories**, **Base SP x Stories**, and **Height-Adjusted CR**.  
-8. **2\. Step 2 — Frame Type & Silhouette Configuration:** Apply one structural silhouette modifier to Crafting CR (plus Module/SP adjustments where noted):
+1. **Step 1 — Footprint & Verticality:** Select ground **Footprint Size** (Miniscule to Mega Colossal) and **Height Class** (Single to Skyscraper) from Section II to establish **Total Modules \= Base Footprint Modules x Stories**, **Base SP x Stories**, and **Height-Adjusted CR**.  
+2. **Step 2 — Frame Type & Silhouette Configuration:** Apply one structural silhouette modifier to Crafting CR (plus Module/SP adjustments where noted):
 
 | Frame Configuration | Typical Installations | Structural Capacity & Integrity Modifiers | Complexity Mod |
 | :---- | :---- | :---- | :---- |
@@ -238,14 +251,13 @@ Reservoirs of picotech smart-sand or superatomic fluid metal ([06.PolyMatterAndP
 | **Dynamic** | [Mekan Collective](https://docs.google.com/document/d/1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA/edit) fractal geometry | Modularly shifting rooms, corridors, and magnetic lock-nodes | **\+5 CR** |
 | **Palatial** | Dynastic keeps, megacorp headquarters | Fortified luxury, ceremonial halls, and redundant utility grids | **\+8 CR** |
 
-*   
-9. **3\. Step 3 — Core Infrastructure (0 UDU Free Baseline):** Every building automatically includes **Primary Foundation** (slab, deep pilings, or grav-anchors), **Basic Access** (corridors, stairs, standard doors, and 6–12 in / 15–30 cm utility ducts), and **Basic Utility Grid** (ambient lighting, HVAC climate control, plumbing; plus free hermetic seals at **TL 3+**) at **0 Module cost**.  
-10. **4\. Step 4 — Facilities, Hardpoints & Mitigation Order (LAW-03, LAW-51, & LAW-53):** Allocate Total Modules to room-scale Facilities (from [99.Tech.Architecture.ComponentCatalog](https://docs.google.com/document/d/1gLi3qVQtOu-hiAYWBOo29byxAE-MOT-AiIzvIGuEBUM/edit)) and partition remaining Modules (**1 Module \= 10 Mounts**) into Structural Armor, Force Field Emitters, Defense Turrets, and Sensors. Active architectural **Layer 2 Force Fields** absorb raw incoming damage in **Matrix Points (MP \= 5 x Field DR)** ahead of physical hull plating; overlapping physical hull plates on the same structural shell apply only the **highest individual hull plate DR**, whereas Operators fighting inside structures apply personal **Cross-Domain Diminishing Returns Armor Stacking** (**Effective Stacked DR \= Highest\_Domain\_DR \+ sum\[ceil(Additional\_Domain\_DR / 5)\]**).  
-11. **5\. Step 5 — Finalization, Base\_5\_CR Valuation & Civil Productivity Engine (LAW-08 & LAW-56):**  
-    * **Final Craft CR:** **Max(Footprint CR \+ Height Mod \+ TL CR Mod \+ Frame Mod \+ Environment Mod \+ Compression/Meta Mods, Highest Installed Component CR)** (mundane interior additions use additive Disconnected Module Valuation).  
-    * **Final Structure Points (SP):** **Base Footprint SP x Stories x Frame SP Mod x Tech Level SP Multiplier** (+20 percent Base SP if Bulwark-upgraded).  
-    * **Credit Value & Target Productivity Points (PP):** **Base\_5\_CR \= floor(Final CR / 5\) x 5**; **Target PP \= Credit Value \= round(10 x 4^\[Base\_5\_CR / 5\] x MicroMod)** (50 percent Pristine Materials; 10 percent Scavenged Scrap requiring 5x raw scrap mass; \+20 percent Mobile Chassis Tax if mobile; 2 percent annual upkeep).  
-    * **Daily Construction Progress (PP) & Labor Pools:** **Daily Progress (PP) \= (Craft Check Result \- 10\) x Tool Tier Multiplier x Crew Size** via **Vocation (Architect)** or **Vocation (Engineer)**. Solitary crafters working without an industrial crew are capped at **Vocation Skill Rank x 100 PP/day**, whereas organized civil construction crews unlock full industrial multipliers once minimum crew thresholds (**10 workers** at Tier 3; **100 workers** at Tier 5\) are met:
+3. **Step 3 — Core Infrastructure (0 UDU Free Baseline):** Every building automatically includes **Primary Foundation** (slab, deep pilings, or grav-anchors), **Basic Access** (corridors, stairs, standard doors, and 6–12 in / 15–30 cm utility ducts), and **Basic Utility Grid** (ambient lighting, HVAC climate control, plumbing; plus free hermetic seals at **TL 3+**) at **0 Module cost**.  
+4. **Step 4 — Facilities, Hardpoints & Mitigation Order (LAW-03, LAW-51, & LAW-53):** Allocate Total Modules to room-scale Facilities (from [99.Tech.Architecture.ComponentCatalog](https://docs.google.com/document/d/1gLi3qVQtOu-hiAYWBOo29byxAE-MOT-AiIzvIGuEBUM/edit)) and partition remaining Modules (**1 Module \= 10 Mounts**) into Structural Armor, Force Field Emitters, Defense Turrets, and Sensors. Active architectural **Layer 2 Force Fields** absorb raw incoming damage in **Matrix Points (MP \= 5 x Field DR)** ahead of physical hull plating; overlapping physical hull plates on the same structural shell apply only the **highest individual hull plate DR**, whereas Operators fighting inside structures apply personal **Cross-Domain Diminishing Returns Armor Stacking** (**Effective Stacked DR \= Highest\_Domain\_DR \+ sum\[ceil(Additional\_Domain\_DR / 5)\]**).  
+5. **Step 5 — Finalization, Base\_5\_CR Valuation & Civil Productivity Engine (LAW-08 & LAW-56):**  
+   * **Final Craft CR:** **Max(Footprint CR \+ Height Mod \+ TL CR Mod \+ Frame Mod \+ Environment Mod \+ Compression/Meta Mods, Highest Installed Component CR)** (mundane interior additions use additive Disconnected Module Valuation).  
+   * **Final Structure Points (SP):** **Base Footprint SP x Stories x Frame SP Mod x Tech Level SP Multiplier** (+20 percent Base SP if Bulwark-upgraded).  
+   * **Credit Value & Target Productivity Points (PP):** **Base\_5\_CR \= floor(Final CR / 5\) x 5**; **Target PP \= Credit Value \= round(10 x 4^\[Base\_5\_CR / 5\] x MicroMod)** (50 percent Pristine Materials; 10 percent Scavenged Scrap requiring 5x raw scrap mass; \+20 percent Mobile Chassis Tax if mobile; 2 percent annual upkeep).  
+   * **Daily Construction Progress (PP) & Labor Pools:** **Daily Progress (PP) \= (Craft Check Result \- 10\) x Tool Tier Multiplier x Crew Size** via **Vocation (Architect)** or **Vocation (Engineer)**. Solitary crafters working without an industrial crew are capped at **Vocation Skill Rank x 100 PP/day**, whereas organized civil construction crews unlock full industrial multipliers once minimum crew thresholds (**10 workers** at Tier 3; **100 workers** at Tier 5\) are met:
 
 | Tech Tier | Tools & Civil Labor Pool Required | PP Multiplier | Narrative & Operational Equivalent |
 | :---- | :---- | :---- | :---- |
@@ -257,7 +269,7 @@ Reservoirs of picotech smart-sand or superatomic fluid metal ([06.PolyMatterAndP
 | **Bio** | Bio-Cultivation Vat (Crew; **Medicine**, **Knowledge \[Nature\]**, & **Vocation \[Engineer\]**) | **x1,000** | Hyper-growth nutrient vats for Auluran, Thorn, and Kitin living bastions. |
 | **Tier 5** | Genesis Loom (Min **100-worker** pool) | **x5,000** | Thought-responsive Polymatter looms and Resonance-stabilized megastructure fabrication. |
 
-## **IX. ARCHITECTURAL SILHOUETTE & MATERIAL SEMIOTICS (HI-FI INK ROUTING — LAW-42 & LAW-55)**
+## ***IX. ARCHITECTURAL SILHOUETTE & MATERIAL SEMIOTICS (TRI-MODAL HI-FI ROUTING — LAW-42 REV. 2\)***
 
-* **Layer 1 — Structural Silhouette & Era Material Blueprint (\[CONTENT PROMPT\]):** Specify exact Footprint/Verticality geometry (single-story hexagonal TL 3 plasteel frontier prefabs, multi-story cantilevered stilt outposts, subterranean blast vaults, grown bioluminescent Auluran/Kitin spires, or 500-story Quantum Wellstone arcology needles), paired with visible hardpoint Mounts (faceted Force Field emitter domes, point-defense turrets, or Sunglass Canopies) and faction surface textures detailed in [99.Tech.Architecture.ExamplesAndSkins](https://docs.google.com/document/d/1-5DApf0swrHZ-MHAyBZvWpQuUtoGwEeWJvb6Vrz71jo/edit) (Q-287).  
-* **Layer 2 & Layer 3 Delegation (4k Max via 00.03):** Contrast sunlit, neon-washed, or orbital hull facades against **void black** vacuum backdrops or deep structural shadow recesses (lowercase "void black" per LAW-36) inside \[GUIDANCE PROMPT\], and delegate Layer-3 rendering (**FORM: 4\. ARCHITECTURAL ESTABLISHING SHOT** for exterior structures and megastructures, or **FORM: 6\. INTERIOR SPACE** for Module facilities, reactor cores, and hangar bays) exclusively to [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) capped strictly at **4k maximum resolution** ("HI-FI INK graphic novel art" — replaces higher legacy resolution tags).
+* **Layer 1 — Structural Silhouette & Era Material Blueprint (**\[CONTENT PROMPT\]): Specify exact Footprint/Verticality geometry (single-story hexagonal TL 3 plasteel frontier prefabs, multi-story cantilevered stilt outposts, subterranean blast vaults, grown bioluminescent Auluran/Kitin spires, or 500-story Quantum Wellstone arcology needles), paired with visible hardpoint Mounts (faceted Force Field emitter domes, point-defense turrets, or Sunglass Canopies) and faction surface textures detailed in [99.Tech.Architecture.ExamplesAndSkins](https://docs.google.com/document/d/1-5DApf0swrHZ-MHAyBZvWpQuUtoGwEeWJvb6Vrz71jo/edit) (Q-287).  
+* **Layer 2 & Layer 3 Delegation (via 00.03):** Contrast sunlit, neon-washed, or orbital hull facades against **void black** vacuum backdrops or deep structural shadow recesses (lowercase "void black" per LAW-36) inside \[GUIDANCE PROMPT\], and delegate Layer-3 rendering (**FORM: 4\. ARCHITECTURAL ESTABLISHING SHOT** for exterior structures and megastructures, or **FORM: 6\. INTERIOR SPACE** for Module facilities, reactor cores, and hangar bays) exclusively to [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (HI-FI INK default, optional HI-FI SKETCH or HI-FI CHROMA; zero resolution tokens).

@@ -36,7 +36,7 @@ faction_subdivisions:
 essential_skills:
   - Piloting
   - Acrobatics
-  - Knowledge (Technology)
+  - Technology
   - Alertness
 supporting_skills:
   - Vocation (Mechanic)
@@ -110,7 +110,7 @@ Skilled in piloting high-speed vehicles in competitive or dangerous environments
 
 - **Core Concept:** Speed / Transport / Evasion
 - **Key Attributes (25 CP):** Agility (+3 Primary — 15 CP), Intellect (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Piloting, Acrobatics, Knowledge (Technology), Alertness
+- **Essential Skills (4 at Rank 6 — 24 CP):** Piloting, Acrobatics, Technology, Alertness
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Mechanic), Vocation (Engineer), Knowledge (Computers), Knowledge (Navigation), Vocation (Celebrity), Athletics
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Speed Demon, Adrenaline Rush
 - **Recommended Occupations:** Specialist, Entertainer

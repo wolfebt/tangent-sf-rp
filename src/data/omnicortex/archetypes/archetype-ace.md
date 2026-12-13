@@ -35,7 +35,7 @@ faction_subdivisions:
   - Ascendancy (Test Pilots)
   - Syndicate (Interceptors)
 essential_skills:
-  - Knowledge (Technology)
+  - Technology
   - Piloting
   - Alertness
   - Heavy Weapons or Heavy Energy
@@ -112,7 +112,7 @@ Navigates starships through asteroids and blockades. Master of the stick.
 
 - **Core Concept:** Vehicle Specialist / Transport
 - **Key Attributes (25 CP):** Agility (+3 Primary — 15 CP), Intellect (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Technology), Piloting, Alertness, Heavy Weapons or Heavy Energy
+- **Essential Skills (4 at Rank 6 — 24 CP):** Technology, Piloting, Alertness, Heavy Weapons or Heavy Energy
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Computers), Vocation (Engineer), Vocation (Mechanic), Acrobatics, Knowledge (Navigation), Knowledge (Tactics)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Evasive Maneuvers, Quick Reflexes
 - **Recommended Occupations:** Drifter, Specialist

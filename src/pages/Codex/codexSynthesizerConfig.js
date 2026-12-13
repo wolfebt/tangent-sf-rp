@@ -2978,7 +2978,7 @@ export const CODEX_SYNTHESIZER_PROFILES = {
     ],
     directivesLabel: '3. Function Packages, Handler Commands & Scaling Directives (Optional)',
     directivesPlaceholder: 'E.g., Specify Function Packages (Recon, Guardian, Striker, Support, Mount), action economy with handler, and Owner Tier scaling...',
-    quickDirectives: ['15 CP Form / 25 CP Function Math', 'Handler Command Economy', 'Owner Tier Scaling', 'Sensor & Attack Profile']
+    quickDirectives: ['40 CP x Stage LAW-59 Capacity Math', 'Handler Command Economy', 'Owner Tier Scaling', 'Sensor & Attack Profile']
   },
 
   // ─────────────────────────────────────────────────────────────────────────────

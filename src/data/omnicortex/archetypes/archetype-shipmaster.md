@@ -36,7 +36,7 @@ faction_subdivisions:
   - Outworlds (Freighters)
   - Entari Combine (Trade Fleet)
 essential_skills:
-  - Knowledge (Technology)
+  - Technology
   - Leadership
   - Diplomacy
   - Knowledge (Trade)
@@ -110,7 +110,7 @@ A seasoned starship captain who commands a vessel and crew with expertise in tra
 
 - **Core Concept:** Logistics / Transport / Leadership
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Charisma (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Technology), Leadership, Diplomacy, Knowledge (Trade)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Technology, Leadership, Diplomacy, Knowledge (Trade)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Piloting, Knowledge (Navigation), Vocation (Administrator), Intimidate, Knowledge (Logistics), Vocation (Transporter)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Naval Expertise, Commanding Presence
 - **Recommended Occupations:** Merchant, Drifter

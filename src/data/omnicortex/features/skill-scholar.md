@@ -21,10 +21,10 @@ description: >-
   The character is an academic polymath with a broad base of formal and
   self-directed learning.
 benefit: >-
-  Gain a +2 Bonus to ALL 21 Knowledge Skills (1.07.Mental.Knowledge A–M and
+  Gain a +2 Bonus to ALL 19 Knowledge Skills (1.07.Mental.Knowledge A–M and
   1.07.Mental.Knowledge.N_T N–T per LAW-46, stacking cleanly with Educated in
   1.08.SkillFeatures Q-215).
-effect: +2 bonus to all 21 Knowledge Skills (LAW-46)
+effect: +2 bonus to all 19 Knowledge Skills (LAW-46)
 costs:
   cp: 3
   bp: 3
@@ -43,7 +43,7 @@ modifiers:
 keywords: 'scholar, skill, special-feature, academic, learning'
 negative_keywords: 'incompetent, untrained, vulnerable'
 mechanic: >-
-  Gain a **+2 Bonus** to **ALL 21 Knowledge Skills** (1.07.Mental.Knowledge A–M
+  Gain a **+2 Bonus** to **ALL 19 Knowledge Skills** (1.07.Mental.Knowledge A–M
   and 1.07.Mental.Knowledge.N_T N–T per **LAW-46**, stacking cleanly with
   *Educated* in 1.08.SkillFeatures Q-215).
 source_doc: operator/features/1.08.SkillFeatures
@@ -59,4 +59,4 @@ schema_version: v6.309
 The character is an academic polymath with a broad base of formal and self-directed learning.
 
 ## Mechanics & Benefit
-Gain a **+2 Bonus** to **ALL 21 Knowledge Skills** (1.07.Mental.Knowledge A–M and 1.07.Mental.Knowledge.N_T N–T per **LAW-46**, stacking cleanly with *Educated* in 1.08.SkillFeatures Q-215).
+Gain a **+2 Bonus** to **ALL 19 Knowledge Skills** (1.07.Mental.Knowledge A–M and 1.07.Mental.Knowledge.N_T N–T per **LAW-46**, stacking cleanly with *Educated* in 1.08.SkillFeatures Q-215).

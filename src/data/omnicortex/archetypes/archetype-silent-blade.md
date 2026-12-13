@@ -16,7 +16,8 @@ primary_attribute: Agility
 secondary_attribute: Wisdom
 key_attributes: >-
   Agility (+3 Primary — 15 CP), Wisdom or Intellect (+2 Secondary — 10 CP,
-  raising Perception Base)
+  bolstering the WIS Perception Track (Alertness, Insight, and Technology per
+  LAW-44))
 recommended_occupations:
   - Criminal
   - Agent
@@ -120,7 +121,7 @@ A professional killer taking contracts to eliminate specific targets via long-ra
 ## 80-CP Archetype Chassis (Operatives — Operatives (The Artisans))
 
 - **Core Concept:** Stealth / Burst Damage
-- **Key Attributes (25 CP):** Agility (+3 Primary — 15 CP), Wisdom or Intellect (+2 Secondary — 10 CP, raising Perception Base)
+- **Key Attributes (25 CP):** Agility (+3 Primary — 15 CP), Wisdom or Intellect (+2 Secondary — 10 CP, bolstering the WIS Perception Track (Alertness, Insight, and Technology per LAW-44))
 - **Essential Skills (4 at Rank 6 — 24 CP):** Stealth, Acrobatics, Athletics, Ballistic or Energy (or Melee)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Alertness, Disguise, Knowledge (Investigation), Streetwise, Defense, Legerdemain
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Silent Killer, Master of Disguise

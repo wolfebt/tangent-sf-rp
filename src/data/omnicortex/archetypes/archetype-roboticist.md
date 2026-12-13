@@ -36,7 +36,7 @@ faction_subdivisions:
   - Mekan (Self-Study)
   - Syndicate (Drone Works)
 essential_skills:
-  - Knowledge (Technology)
+  - Technology
   - Vocation (Engineer)
   - Knowledge (Computers)
   - Knowledge (Science)
@@ -59,13 +59,13 @@ signature_traits: *ref_0
 traits: *ref_0
 signature_features_detail:
   - name: Robotic Affinity
-    prerequisite: Knowledge (Technology) 1
+    prerequisite: Technology 1
     benefit: >-
       +4 to Diplomacy and Insight checks when negotiating or interfacing with
       unshackled Synthetics, Automata Cores, and AI minds.
     notes: Skill
   - name: Automation Expert
-    prerequisite: Knowledge (Technology) 6
+    prerequisite: Technology 6
     benefit: >-
       Autonomous drones, turrets, and Companion constructs calibrated by you
       gain +2 to Strike rolls.
@@ -112,7 +112,7 @@ A scholar who specializes in the study, design, and development of robots.
 
 - **Core Concept:** Crafter / Drone Master / Tech
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Technology), Vocation (Engineer), Knowledge (Computers), Knowledge (Science)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Technology, Vocation (Engineer), Knowledge (Computers), Knowledge (Science)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Mechanic), Vocation (Electrician), Academics, Knowledge (Investigation), Vocation (Artificer), Alertness
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Robotic Affinity, Automation Expert
 - **Recommended Occupations:** Builder, Scholar
@@ -123,11 +123,11 @@ A scholar who specializes in the study, design, and development of robots.
 ## Recommended Signature Features (1.02.SignatureFeatures)
 
 ### Robotic Affinity (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 1
+- **Prerequisite:** Technology 1
 - **Classification:** Skill
 - **Benefit / Effect:** +4 to Diplomacy and Insight checks when negotiating or interfacing with unshackled Synthetics, Automata Cores, and AI minds.
 
 ### Automation Expert (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 6
+- **Prerequisite:** Technology 6
 - **Classification:** Skill
 - **Benefit / Effect:** Autonomous drones, turrets, and Companion constructs calibrated by you gain +2 to Strike rolls.

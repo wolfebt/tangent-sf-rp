@@ -37,7 +37,7 @@ faction_subdivisions:
   - Mekan (Stealth Units)
 essential_skills:
   - Stealth
-  - Knowledge (Technology)
+  - Technology
   - Acrobatics
   - Ballistic or Energy
 supporting_skills:
@@ -60,7 +60,7 @@ signature_traits: *ref_0
 traits: *ref_0
 signature_features_detail:
   - name: Technological Prowess
-    prerequisite: Knowledge (Technology) 1
+    prerequisite: Technology 1
     benefit: >-
       Identify and operate unfamiliar TL 4–TL 5 devices without standard Tech
       Level unfamiliarity penalties (LAW-11).
@@ -117,7 +117,7 @@ Equipped with advanced enhancements to blend in and infiltrate high-security are
 
 - **Core Concept:** Stealth / Tech / Combat
 - **Key Attributes (25 CP):** Agility (+3 Primary — 15 CP), Intellect (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Stealth, Knowledge (Technology), Acrobatics, Ballistic or Energy
+- **Essential Skills (4 at Rank 6 — 24 CP):** Stealth, Technology, Acrobatics, Ballistic or Energy
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Computers), Vocation (Engineer), Alertness, Athletics, Disguise, Defense
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Technological Prowess, Adaptive Camouflage
 - **Recommended Occupations:** Agent, Soldier
@@ -128,7 +128,7 @@ Equipped with advanced enhancements to blend in and infiltrate high-security are
 ## Recommended Signature Features (1.02.SignatureFeatures)
 
 ### Technological Prowess (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 1
+- **Prerequisite:** Technology 1
 - **Classification:** Skill
 - **Benefit / Effect:** Identify and operate unfamiliar TL 4–TL 5 devices without standard Tech Level unfamiliarity penalties (LAW-11).
 

@@ -37,7 +37,7 @@ faction_subdivisions:
   - Auluran (Healer Caste)
   - Outworlds (Sawbones)
 essential_skills:
-  - Knowledge (Medicine)
+  - Medicine
   - Athletics
   - Alertness
   - Ballistic or Energy
@@ -61,14 +61,14 @@ signature_traits: *ref_0
 traits: *ref_0
 signature_features_detail:
   - name: Field Triage
-    prerequisite: Knowledge (Medicine) 1
+    prerequisite: Medicine 1
     benefit: >-
-      1 Major Action (CR 15 Knowledge [Medicine]): stabilize adjacent ally,
-      restore 1 Health if at 0 Health, and restore 5 x Wisdom Vitality (min 5)
-      without provoking Opportunity Attacks. (See Section III.5.)
+      1 Major Action (CR 15 Medicine): stabilize adjacent ally, restore 1 Health
+      if at 0 Health, and restore 5 x Wisdom Vitality (min 5) without provoking
+      Opportunity Attacks. (See Section III.5.)
     notes: Skill
   - name: Combat Medic
-    prerequisite: Knowledge (Medicine) 6
+    prerequisite: Medicine 6
     benefit: >-
       Perform field stabilization or non-lethal Vitality treatment as 1 Minor
       Action.
@@ -115,7 +115,7 @@ Provides emergency medical care under fire. Proficient in both combat and medici
 
 - **Core Concept:** Healer / Light Infantry
 - **Key Attributes (25 CP):** Wisdom (+3 Primary — 15 CP), Agility (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Medicine), Athletics, Alertness, Ballistic or Energy
+- **Essential Skills (4 at Rank 6 — 24 CP):** Medicine, Athletics, Alertness, Ballistic or Energy
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Science), Knowledge (Survival), Insight, Defense, Acrobatics, Stealth
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Field Triage, Combat Medic
 - **Recommended Occupations:** Soldier, Specialist
@@ -126,11 +126,11 @@ Provides emergency medical care under fire. Proficient in both combat and medici
 ## Recommended Signature Features (1.02.SignatureFeatures)
 
 ### Field Triage (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Medicine) 1
+- **Prerequisite:** Medicine 1
 - **Classification:** Skill
-- **Benefit / Effect:** 1 Major Action (CR 15 Knowledge [Medicine]): stabilize adjacent ally, restore 1 Health if at 0 Health, and restore 5 x Wisdom Vitality (min 5) without provoking Opportunity Attacks. (See Section III.5.)
+- **Benefit / Effect:** 1 Major Action (CR 15 Medicine): stabilize adjacent ally, restore 1 Health if at 0 Health, and restore 5 x Wisdom Vitality (min 5) without provoking Opportunity Attacks. (See Section III.5.)
 
 ### Combat Medic (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Medicine) 6
+- **Prerequisite:** Medicine 6
 - **Classification:** Skill
 - **Benefit / Effect:** Perform field stabilization or non-lethal Vitality treatment as 1 Minor Action.

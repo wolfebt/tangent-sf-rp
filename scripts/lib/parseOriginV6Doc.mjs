@@ -149,13 +149,23 @@ function cleanSocietySkillCell(rawCell = '') {
     return results;
   }
 
-  // Handle "Knowledge (A, B, C)"
+  // Handle "Knowledge (A, B, C)" (and any trailing ", Technology" / "and Medicine")
   const km = text.match(/^Knowledge\s*\(([^)]+)\)/i);
   if (km) {
     const inner = km[1].replace(/\s*[\u2014\-]+\s*or\s+Knowledge:\s*Any/i, '').trim();
     const subs = inner.split(',').map((s) => s.trim()).filter(Boolean);
     for (const sub of subs) {
       pushUnique(`Knowledge (${sub})`);
+    }
+    const rest = text
+      .slice(km[0].length)
+      .replace(/\s*[\u2014\-]+\s*or\s+Knowledge[\s\S]*$/i, '')
+      .replace(/^\s*(?:,|&|\band\b)\s*/i, '')
+      .trim();
+    if (rest) {
+      for (const extra of cleanSocietySkillCell(rest)) {
+        pushUnique(extra);
+      }
     }
     return results;
   }
@@ -166,7 +176,7 @@ function cleanSocietySkillCell(rawCell = '') {
 
 function extractSocietySkillsFromText(cleanText) {
   const secMatch = cleanText.match(
-    /^#{2,3}\s+\*{0,2}2\.?\s+Canonical Society Skills[\s\S]*?(?=\r?\n#{2,3}\s+\*{0,2}3\.?\s+Curated Origin Recommended Features|(?![\s\S]))/im
+    /^#{2,3}\s+\*{0,3}2\.?\s+Canonical Society Skills[\s\S]*?(?=\r?\n#{2,3}\s+\*{0,3}3\.?\s+Curated Origin Recommended Features|(?![\s\S]))/im
   );
   if (!secMatch) return [];
 
@@ -235,7 +245,7 @@ function cleanRecommendedFeatureCell(rawCell = '') {
 
 function extractRecommendedFeaturesFromText(cleanText) {
   const secMatch = cleanText.match(
-    /^#{2,3}\s+\*{0,2}3\.?\s+Curated Origin Recommended Features[\s\S]*?(?=\r?\n#{2,3}\s+\*{0,2}4\.?\s+Typical Playable Archetypes|(?![\s\S]))/im
+    /^#{2,3}\s+\*{0,3}3\.?\s+Curated Origin Recommended Features[\s\S]*?(?=\r?\n#{2,3}\s+\*{0,3}4\.?\s+Typical Playable Archetypes|(?![\s\S]))/im
   );
   if (!secMatch) return [];
 
@@ -253,6 +263,13 @@ function extractRecommendedFeaturesFromText(cleanText) {
   return features;
 }
 
+const ORIGIN_TRAIT_MINOR_WORDS = new Set([
+  'a', 'an', 'and', 'as', 'at', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'with'
+]);
+const ORIGIN_TRAIT_ACRONYMS = new Set([
+  'AI', 'EMP', 'EVA', 'FTL', 'HUD', 'IP', 'PR', 'SP', 'SR', 'TL', 'ML', 'WS', 'CP', 'CR', 'UDU', 'VI', 'VIP'
+]);
+
 function cleanOriginTraitHeading(rawHeading = '') {
   let title = stripInlineMarkdown(rawHeading)
     .replace(/^[\*\#\-\d\.\\\s]+/, '')
@@ -261,17 +278,35 @@ function cleanOriginTraitHeading(rawHeading = '') {
     .replace(/:$/, '')
     .replace(/\s{2,}/g, ' ')
     .trim();
+  if (title === title.toUpperCase() && /[A-Z]/.test(title)) {
+    const words = title.split(/\s+/);
+    title = words
+      .map((w, idx) => {
+        if (ORIGIN_TRAIT_ACRONYMS.has(w)) return w;
+        const lower = w.toLowerCase();
+        if (idx > 0 && ORIGIN_TRAIT_MINOR_WORDS.has(lower)) return lower;
+        return lower
+          .split('-')
+          .map((seg, sIdx) => {
+            if (!seg) return seg;
+            if ((idx > 0 || sIdx > 0) && ORIGIN_TRAIT_MINOR_WORDS.has(seg)) return seg;
+            return seg.replace(/(^|[/])([a-z])/g, (_, sep, ch) => `${sep}${ch.toUpperCase()}`);
+          })
+          .join('-');
+      })
+      .join(' ');
+  }
   return title;
 }
 
 function extractTraitsFromPartIII(cleanText) {
   const partMatch = cleanText.match(
-    /^#{1,2}\s+\*{0,2}Part\s+III[^\n]*\r?\n([\s\S]*?)(?=\r?\n#{1,2}\s+\*{0,2}Part\s+IV|(?![\s\S]))/im
+    /^#{1,2}\s+\*{0,3}Part\s+III[^\n]*\r?\n([\s\S]*?)(?=\r?\n#{1,2}\s+\*{0,3}Part\s+IV|(?![\s\S]))/im
   );
   if (!partMatch) return { traits: [], traits_detail: [] };
 
   const block = partMatch[1];
-  const headingMatches = [...block.matchAll(/^#{2,3}\s+\*{0,2}(.+?)\*{0,2}\s*$/gm)];
+  const headingMatches = [...block.matchAll(/^#{2,3}\s+\*{0,3}(.+?)\*{0,3}\s*$/gm)];
   const traits = [];
   const traitsDetail = [];
 
@@ -288,10 +323,10 @@ function extractTraitsFromPartIII(cleanText) {
     const sectionBody = block.slice(startIdx, endIdx);
 
     const descMatch = sectionBody.match(
-      /^(?:\*|\d+\.)\s+\*{0,2}Narrative Upbringing:\*{0,2}\s*(.+)$/im
+      /^(?:\*|\d+\.)\s+\*{0,3}Narrative Upbringing:\*{0,3}\s*(.+)$/im
     );
     const mechMatch = sectionBody.match(
-      /^(?:\*|\d+\.)\s+\*{0,2}Canonical Mechanical Benefit:\*{0,2}\s*(.+)$/im
+      /^(?:\*|\d+\.)\s+\*{0,3}Canonical Mechanical Benefit:\*{0,3}\s*(.+)$/im
     );
 
     const description = descMatch ? stripInlineMarkdown(descMatch[1]).trim() : '';
@@ -320,7 +355,7 @@ function extractTraitsFromPartIII(cleanText) {
 
 function extractWsTextFromHeader(cleanText) {
   const lineMatch = cleanText.match(
-    /^\*\s+\*\*EUFT Starting Wealth Score Modifier:\s*\*{0,2}\s*([^\n]+)/im
+    /^\*\s+\*\*EUFT Starting Wealth Score Modifier:\s*\*{0,3}\s*([^\n]+)/im
   );
   if (!lineMatch) return '';
   const cleaned = stripInlineMarkdown(lineMatch[1]).trim();

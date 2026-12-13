@@ -18,7 +18,7 @@ acquisition_type: Basic
 feature_mode: Basic
 prerequisites: >-
   Knowledge (Science) (Biology specialty), Knowledge (Nature) (Botany
-  specialty), or Knowledge (Medicine) at Rank 11.
+  specialty), or Medicine at Rank 11.
 description: >-
   The character is an expert and master in the manipulation of living tissue,
   symbiotic grafts, and grown organic technology.
@@ -64,7 +64,7 @@ schema_version: v6.309
 
 **Category**: Skill Features  
 **Cost**: 3 CP (2 CP if Suggested Feature, minimum 1 CP)  
-**Prerequisite**: Knowledge (Science) (Biology specialty), Knowledge (Nature) (Botany specialty), or Knowledge (Medicine) at Rank 11.
+**Prerequisite**: Knowledge (Science) (Biology specialty), Knowledge (Nature) (Botany specialty), or Medicine at Rank 11.
 
 ## Description
 The character is an expert and master in the manipulation of living tissue, symbiotic grafts, and grown organic technology.

@@ -8330,10 +8330,10 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
   {
     "id": "society_education_lvl_0",
     "category": "society_education",
-    "name": "Education (Level 0: Oral Tradition & Kinship Apprenticeship (+10 SP Civilizational Baseline))",
+    "name": "Education (Level 0: Oral Tradition & Kinship Apprenticeship (+10 SR Civilizational Baseline — 5 Skills +2))",
     "level": 0,
     "sphere_key": "society_education",
-    "description": "Level 0 (Oral Tradition & Kinship Apprenticeship (+10 SP Civilizational Baseline)) in Education: Hands-on survival mentoring, elders' oral lore, and rite-of-passage trials.",
+    "description": "Level 0 (Oral Tradition & Kinship Apprenticeship (+10 SR Civilizational Baseline — 5 Skills +2)) in Education: Hands-on survival mentoring, elders' oral lore, and rite-of-passage trials.",
     "costs": {
       "cp": 0,
       "bp": 0,
@@ -8358,7 +8358,7 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Education (Level 0: Oral Tradition & Kinship Apprenticeship (+10 SP Civilizational Baseline))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Oral Tradition & Kinship Apprenticeship (+10 SP Civilizational Baseline)) in Education: Hands-on survival mentoring, elders' oral lore, and rite-of-passage trials.",
+    "body": "# Education (Level 0: Oral Tradition & Kinship Apprenticeship (+10 SR Civilizational Baseline — 5 Skills +2))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 0 (Stone Age (Primitive / Pre-Industrial)) | Max Native Domain Item: CR 10 Novice (160 Cr) | Production Tier: Tier 0 Handmade Tools (x1 PP)\n\n## Progression Details\nLevel 0 (Oral Tradition & Kinship Apprenticeship (+10 SR Civilizational Baseline — 5 Skills +2)) in Education: Hands-on survival mentoring, elders' oral lore, and rite-of-passage trials.",
     "domain_label": "Education",
     "tech_level": 0,
     "max_domain_cr": 10,
@@ -8369,10 +8369,10 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
   {
     "id": "society_education_lvl_1",
     "category": "society_education",
-    "name": "Education (Level 1: Guild Apprenticeships, Civic Academies & Print Universities (+12 SP Civilizational Baseline))",
+    "name": "Education (Level 1: Guild Apprenticeships, Civic Academies & Print Universities (+10 SR Civilizational Baseline — 5 Skills +2))",
     "level": 1,
     "sphere_key": "society_education",
-    "description": "Level 1 (Guild Apprenticeships, Civic Academies & Print Universities (+12 SP Civilizational Baseline)) in Education: Craft guilds, secular civic academies alongside classical and monastic universities (LAW-37), printed textbooks, and public literacy campaigns.",
+    "description": "Level 1 (Guild Apprenticeships, Civic Academies & Print Universities (+10 SR Civilizational Baseline — 5 Skills +2)) in Education: Craft guilds, secular civic academies alongside classical and monastic universities (LAW-37), printed textbooks, and public literacy campaigns.",
     "costs": {
       "cp": 0,
       "bp": 0,
@@ -8397,7 +8397,7 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Education (Level 1: Guild Apprenticeships, Civic Academies & Print Universities (+12 SP Civilizational Baseline))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Guild Apprenticeships, Civic Academies & Print Universities (+12 SP Civilizational Baseline)) in Education: Craft guilds, secular civic academies alongside classical and monastic universities (LAW-37), printed textbooks, and public literacy campaigns.",
+    "body": "# Education (Level 1: Guild Apprenticeships, Civic Academies & Print Universities (+10 SR Civilizational Baseline — 5 Skills +2))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 1 (Metal Age (Industrial / Mechanical)) | Max Native Domain Item: CR 15 Trained (640 Cr) | Production Tier: Tier 1 Foundry & Lathe Tools (x10 PP)\n\n## Progression Details\nLevel 1 (Guild Apprenticeships, Civic Academies & Print Universities (+10 SR Civilizational Baseline — 5 Skills +2)) in Education: Craft guilds, secular civic academies alongside classical and monastic universities (LAW-37), printed textbooks, and public literacy campaigns.",
     "domain_label": "Education",
     "tech_level": 1,
     "max_domain_cr": 15,
@@ -8408,10 +8408,10 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
   {
     "id": "society_education_lvl_2",
     "category": "society_education",
-    "name": "Education (Level 2: Universal Public Schooling & Digital Universities (+20 SP Civilizational Baseline))",
+    "name": "Education (Level 2: Universal Public Schooling & Digital Universities (+20 SR Civilizational Baseline — 10 Skills +2))",
     "level": 2,
     "sphere_key": "society_education",
-    "description": "Level 2 (Universal Public Schooling & Digital Universities (+20 SP Civilizational Baseline)) in Education: Standardized primary and secondary curricula, research universities, and planetary digital e-learning.",
+    "description": "Level 2 (Universal Public Schooling & Digital Universities (+20 SR Civilizational Baseline — 10 Skills +2)) in Education: Standardized primary and secondary curricula, research universities, and planetary digital e-learning.",
     "costs": {
       "cp": 0,
       "bp": 0,
@@ -8436,7 +8436,7 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Education (Level 2: Universal Public Schooling & Digital Universities (+20 SP Civilizational Baseline))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Universal Public Schooling & Digital Universities (+20 SP Civilizational Baseline)) in Education: Standardized primary and secondary curricula, research universities, and planetary digital e-learning.",
+    "body": "# Education (Level 2: Universal Public Schooling & Digital Universities (+20 SR Civilizational Baseline — 10 Skills +2))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 2 (Data Age (Digital / Information)) | Max Native Domain Item: CR 20 Expert (2,560 Cr) | Production Tier: Tier 2 Robotic & 3D Print Tools (x50 PP)\n\n## Progression Details\nLevel 2 (Universal Public Schooling & Digital Universities (+20 SR Civilizational Baseline — 10 Skills +2)) in Education: Standardized primary and secondary curricula, research universities, and planetary digital e-learning.",
     "domain_label": "Education",
     "tech_level": 2,
     "max_domain_cr": 20,
@@ -8447,10 +8447,10 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
   {
     "id": "society_education_lvl_3",
     "category": "society_education",
-    "name": "Education (Level 3: Interstellar Holo-Academies & Sim-Rigs (+30 SP Civilizational Baseline))",
+    "name": "Education (Level 3: Interstellar Holo-Academies & Sim-Rigs (+30 SR Civilizational Baseline — 10 Skills +3))",
     "level": 3,
     "sphere_key": "society_education",
-    "description": "Level 3 (Interstellar Holo-Academies & Sim-Rigs (+30 SP Civilizational Baseline)) in Education: Immersive AR/VR flight and technical simulators, cross-species linguistic databases, and zero baseline skill-category restrictions.",
+    "description": "Level 3 (Interstellar Holo-Academies & Sim-Rigs (+30 SR Civilizational Baseline — 10 Skills +3)) in Education: Immersive AR/VR flight and technical simulators, cross-species linguistic databases, and zero baseline skill-category restrictions.",
     "costs": {
       "cp": 0,
       "bp": 0,
@@ -8475,7 +8475,7 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Education (Level 3: Interstellar Holo-Academies & Sim-Rigs (+30 SP Civilizational Baseline))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Interstellar Holo-Academies & Sim-Rigs (+30 SP Civilizational Baseline)) in Education: Immersive AR/VR flight and technical simulators, cross-species linguistic databases, and zero baseline skill-category restrictions.",
+    "body": "# Education (Level 3: Interstellar Holo-Academies & Sim-Rigs (+30 SR Civilizational Baseline — 10 Skills +3))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 3 (Space Age (Stellar / Gate Era)) | Max Native Domain Item: CR 25 Master (10,240 Cr) | Production Tier: Tier 3 Automated Factories (x200 PP; 10-worker pool)\n\n## Progression Details\nLevel 3 (Interstellar Holo-Academies & Sim-Rigs (+30 SR Civilizational Baseline — 10 Skills +3)) in Education: Immersive AR/VR flight and technical simulators, cross-species linguistic databases, and zero baseline skill-category restrictions.",
     "domain_label": "Education",
     "tech_level": 3,
     "max_domain_cr": 25,
@@ -8486,10 +8486,10 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
   {
     "id": "society_education_lvl_4",
     "category": "society_education",
-    "name": "Education (Level 4: AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SP Civilizational Baseline))",
+    "name": "Education (Level 4: AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SR Civilizational Baseline — 10 Skills +4))",
     "level": 4,
     "sphere_key": "society_education",
-    "description": "Level 4 (AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SP Civilizational Baseline)) in Education: Personalized non-sapient PR 2 Heuristic AI tutors (and PR 3 AGI academic savants per RIP-095), holophotonic training chambers, and mnemonic neural-pathway conditioning.",
+    "description": "Level 4 (AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SR Civilizational Baseline — 10 Skills +4)) in Education: Personalized non-sapient PR 2 Heuristic AI tutors (and PR 3 AGI academic savants per RIP-095), holophotonic training chambers, and mnemonic neural-pathway conditioning.",
     "costs": {
       "cp": 0,
       "bp": 0,
@@ -8514,7 +8514,7 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Education (Level 4: AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SP Civilizational Baseline))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SP Civilizational Baseline)) in Education: Personalized non-sapient PR 2 Heuristic AI tutors (and PR 3 AGI academic savants per RIP-095), holophotonic training chambers, and mnemonic neural-pathway conditioning.",
+    "body": "# Education (Level 4: AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SR Civilizational Baseline — 10 Skills +4))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 4 (Stellar Age (Galactic / Warp Era)) | Max Native Domain Item: CR 30 Grand Master (40,960 Cr) | Production Tier: Tier 4 Nanoforges & Bio-Vats (x1,000 PP)\n\n## Progression Details\nLevel 4 (AI-Tutored & Mnemonic Accelerated Pedagogy (+40 SR Civilizational Baseline — 10 Skills +4)) in Education: Personalized non-sapient PR 2 Heuristic AI tutors (and PR 3 AGI academic savants per RIP-095), holophotonic training chambers, and mnemonic neural-pathway conditioning.",
     "domain_label": "Education",
     "tech_level": 4,
     "max_domain_cr": 30,
@@ -8525,10 +8525,10 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
   {
     "id": "society_education_lvl_5",
     "category": "society_education",
-    "name": "Education (Level 5: Direct Cognitive Matrix Synthesis (+50 SP Civilizational Baseline))",
+    "name": "Education (Level 5: Direct Cognitive Matrix Synthesis (+50 SR Civilizational Baseline — 10 Skills +5))",
     "level": 5,
     "sphere_key": "society_education",
-    "description": "Level 5 (Direct Cognitive Matrix Synthesis (+50 SP Civilizational Baseline)) in Education: Instantaneous skill-schema comprehension and shared collective archives (BASTION and Mekan Collective consensus lattices).",
+    "description": "Level 5 (Direct Cognitive Matrix Synthesis (+50 SR Civilizational Baseline — 10 Skills +5)) in Education: Instantaneous skill-schema comprehension and shared collective archives (BASTION and Mekan Collective consensus lattices).",
     "costs": {
       "cp": 0,
       "bp": 0,
@@ -8553,7 +8553,7 @@ export const DEFAULT_SOCIETAL_ENTRIES = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Education (Level 5: Direct Cognitive Matrix Synthesis (+50 SP Civilizational Baseline))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Direct Cognitive Matrix Synthesis (+50 SP Civilizational Baseline)) in Education: Instantaneous skill-schema comprehension and shared collective archives (BASTION and Mekan Collective consensus lattices).",
+    "body": "# Education (Level 5: Direct Cognitive Matrix Synthesis (+50 SR Civilizational Baseline — 10 Skills +5))\n\n**Category:** SOCIETY EDUCATION\n**Tech Level Ceiling:** TL 5 (Galactic Age (Cosmic / Singularity)) | Max Native Domain Item: CR 35+ Pinnacle (163,840+ Cr) | Production Tier: Tier 5 Genesis Looms (x5,000 PP; 100-worker pool)\n\n## Progression Details\nLevel 5 (Direct Cognitive Matrix Synthesis (+50 SR Civilizational Baseline — 10 Skills +5)) in Education: Instantaneous skill-schema comprehension and shared collective archives (BASTION and Mekan Collective consensus lattices).",
     "domain_label": "Education",
     "tech_level": 5,
     "max_domain_cr": 35,

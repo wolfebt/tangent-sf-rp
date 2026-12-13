@@ -19,6 +19,8 @@ export interface CanonLintDiagnostic {
     | 'NO_RETIRED_SKILLS'
     | 'NO_LEGACY_VISUAL_TERMS'
     | 'NO_LATEX_OR_DOLLAR'
+    | 'NO_LEGACY_COMPANION_SPLIT'
+    | 'NO_LEGACY_FORGE_MATH'
     | 'SYNTHETIC_STRUCTURE_CANON'
     | 'ORGANIC_BASELINE_VITALS'
     | 'TECH_LEVEL_BOUNDS'
@@ -144,34 +146,60 @@ export function lintCanonContent(input: CanonLintInput): CanonLintDiagnostic[] {
       ruleCode: 'NO_RETIRED_SKILLS',
       severity: 'warning',
       message: `Detected retired skill "${retiredSkillMatch[0]}". Use canonical 1.07 SKILLS tracks.`,
-      suggestion: 'Use Profession (Animal Trainer) / Survival, Stealth / Persuasion (Deception), or Sleight of Hand / Engineering (Security).',
+      suggestion: 'Use Vocation (Handler) / Knowledge (Survival), Stealth / Bluff, or Legerdemain / Knowledge (Sabotage) alongside Core Mental Medicine & Technology.',
       matchText: retiredSkillMatch[0]
     });
   }
 
-  // 2g. Legacy Visual Tokens -> 00.03 HI-FI INK
-  const visualMatch = plainText.match(/\b(?:CRISP|HI-?FI\s+CHROMA|HI-?FI\s+SKETCH|photorealistic|hyper-realistic|8k|16k)\b/i);
+  // 2g. Legacy Visual Tokens -> 00.03 Tri-Modal HI-FI (LAW-42 Rev. 2, LAW-55 retired)
+  const visualMatch = plainText.match(/\b(?:CRISP|photorealistic|hyper-realistic|4k\s+raw\s+imagery|8k|16k)\b/i);
   if (visualMatch) {
     diagnostics.push({
       id: `lint_visual_${diagnostics.length}`,
       ruleCode: 'NO_LEGACY_VISUAL_TERMS',
       severity: 'warning',
-      message: `Detected legacy visual directive "${visualMatch[0]}". Use 00.03 HI-FI INK standards.`,
-      suggestion: 'Replace legacy visual labels with HI-FI INK (lineless graphic novel digital ink) and lowercase void black.',
+      message: `Detected retired visual directive "${visualMatch[0]}". Use 00.03 Tri-Modal HI-FI (HI-FI INK default, HI-FI SKETCH, HI-FI CHROMA).`,
+      suggestion: 'Replace retired CRISP or 4k/8k/16k resolution tags with HI-FI INK / HI-FI SKETCH / HI-FI CHROMA and lowercase void black.',
       matchText: visualMatch[0]
     });
   }
 
-  // 2h. LaTeX delimiters or $ currency -> Plain-text Markdown & Cr / Credits
+  // 2h. LaTeX delimiters or $ currency -> Plain-text Markdown & Credits (Ꞓ)
   const latexOrDollarMatch = plainText.match(/\$\$|\\text\{|\$\d+/);
   if (latexOrDollarMatch) {
     diagnostics.push({
       id: `lint_latex_${diagnostics.length}`,
       ruleCode: 'NO_LATEX_OR_DOLLAR',
       severity: 'warning',
-      message: `Detected LaTeX delimiter or $ currency symbol ("${latexOrDollarMatch[0]}"). Tangent docs require 100% plain-text Markdown and Cr / Credits.`,
-      suggestion: 'Convert LaTeX formulas to plain text and replace $ currency with Cr / Credits.',
+      message: `Detected LaTeX delimiter or $ currency symbol ("${latexOrDollarMatch[0]}"). Tangent docs require 100% plain-text Markdown and Credits (Ꞓ).`,
+      suggestion: 'Convert LaTeX formulas to plain text and replace $ currency with Credits (Ꞓ) / Ꞓ / MꞒ / BꞒ.',
       matchText: latexOrDollarMatch[0]
+    });
+  }
+
+  // 2i. Rule 13 / LAW-59 Retired Companion Split & Drifted Size Names
+  const legacyCompanionMatch = plainText.match(/\b(?:15\s+CP\s+Form\s*\+\s*25\s+CP\s+Function|Super\s+Colossal)\b/i);
+  if (legacyCompanionMatch) {
+    diagnostics.push({
+      id: `lint_law59_${diagnostics.length}`,
+      ruleCode: 'NO_LEGACY_COMPANION_SPLIT',
+      severity: 'warning',
+      message: `Detected retired LAW-59 phrase "${legacyCompanionMatch[0]}". Companions use 40 CP x Stage Companion Capacity on the Unified Species Engine (and "Super Gargantuan" / "Mega Colossal" sizes).`,
+      suggestion: 'Use 40 CP x Stage Companion Capacity and canonical 14-tier Size names (Super Gargantuan / Mega Colossal).',
+      matchText: legacyCompanionMatch[0]
+    });
+  }
+
+  // 2j. Rule 14 / LAW-60 Retired Shield MP (2x Field DR) & TL X
+  const legacyForgeMatch = plainText.match(/\b(?:2\s*[x×*]\s*Field\s*DR|TL\s*X)\b/i);
+  if (legacyForgeMatch) {
+    diagnostics.push({
+      id: `lint_law60_${diagnostics.length}`,
+      ruleCode: 'NO_LEGACY_FORGE_MATH',
+      severity: 'warning',
+      message: `Detected retired LAW-60 token "${legacyForgeMatch[0]}". Force Fields strictly use MP = 5 x Field DR and Precursor Tech uses TL 6.`,
+      suggestion: 'Replace 2x Field DR with MP = 5 x Field DR and replace TL X with TL 6.',
+      matchText: legacyForgeMatch[0]
     });
   }
 

@@ -42,7 +42,7 @@ essential_skills:
 supporting_skills:
   - Oratory
   - Knowledge (Culture)
-  - Knowledge (Medicine)
+  - Medicine
   - Attune
   - Leadership
   - Academics
@@ -114,7 +114,7 @@ A devout servant of a state religion, maintaining morale and conducting ceremoni
 - **Core Concept:** Support / Leader / Face
 - **Key Attributes (25 CP):** Wisdom (+3 Primary — 15 CP), Charisma (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Diplomacy, Insight, Knowledge (History), Knowledge (Religion)
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Oratory, Knowledge (Culture), Knowledge (Medicine), Attune, Leadership, Academics
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Oratory, Knowledge (Culture), Medicine, Attune, Leadership, Academics
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Religious Authority, Spiritual Guidance
 - **Recommended Occupations:** Adept, Representative
 - **Recommended Origins:** Enlightened, Urban, Colony

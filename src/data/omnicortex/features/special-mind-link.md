@@ -19,14 +19,15 @@ feature_mode: Basic
 prerequisites: Familiar or Bonded
 description: The empathic bond deepens into an instantaneous two-way mental highway.
 benefit: >-
-  Your Companion gains +10 Character Points (+10 CP) added to its Cohort
-  construction budget, and you maintain a full Telepathic Link with your
-  bond-mate or companion. You may freely share all 21 Knowledge Skills and known
-  Knowledge (Language) tongues—if either partner knows a fact, cipher, or
-  language, the other can access and apply it instantaneously.
+  Your Companion gains +10 Character Points (+10 CP) added to your Companion
+  Capacity (expanding either pullable Bestiary creature CP or Union Surplus CP),
+  and you maintain a full Telepathic Link with your bond-mate or companion. You
+  may freely share all 19 Knowledge Skills and known Knowledge (Language)
+  tongues—if either partner knows a fact, cipher, or language, the other can
+  access and apply it instantaneously.
 effect: >-
-  Full Telepathic Link with Companion (+10 CP added to Companion budget); share
-  all 21 Knowledge skills and languages instantaneously
+  Full Telepathic Link with Companion (+10 CP added to Companion Capacity);
+  share all 19 Knowledge skills and languages instantaneously
 costs:
   cp: 3
   bp: 3
@@ -45,11 +46,12 @@ modifiers:
 keywords: 'mind link, special, special-feature, feature:, telepathic, skills/knowledge'
 negative_keywords: 'incompetent, untrained, vulnerable'
 mechanic: >-
-  Your *Companion* gains **+10 Character Points (+10 CP)** added to its Cohort
-  construction budget, and you maintain a full **Telepathic Link** with your
-  bond-mate or companion. You may freely share all **21 Knowledge Skills** and
-  known **Knowledge (Language)** tongues—if either partner knows a fact, cipher,
-  or language, the other can access and apply it instantaneously.
+  Your *Companion* gains **+10 Character Points (+10 CP)** added to your
+  Companion Capacity (expanding either pullable Bestiary creature CP or Union
+  Surplus CP), and you maintain a full **Telepathic Link** with your bond-mate
+  or companion. You may freely share all **19 Knowledge Skills** and known
+  **Knowledge (Language)** tongues—if either partner knows a fact, cipher, or
+  language, the other can access and apply it instantaneously.
 source_doc: operator/features/1.08.SpecialFeatures
 schema_version: v6.309
 ---
@@ -63,4 +65,4 @@ schema_version: v6.309
 The empathic bond deepens into an instantaneous two-way mental highway.
 
 ## Mechanics & Benefit
-Your *Companion* gains **+10 Character Points (+10 CP)** added to its Cohort construction budget, and you maintain a full **Telepathic Link** with your bond-mate or companion. You may freely share all **21 Knowledge Skills** and known **Knowledge (Language)** tongues—if either partner knows a fact, cipher, or language, the other can access and apply it instantaneously.
+Your *Companion* gains **+10 Character Points (+10 CP)** added to your Companion Capacity (expanding either pullable Bestiary creature CP or Union Surplus CP), and you maintain a full **Telepathic Link** with your bond-mate or companion. You may freely share all **19 Knowledge Skills** and known **Knowledge (Language)** tongues—if either partner knows a fact, cipher, or language, the other can access and apply it instantaneously.

@@ -70,8 +70,7 @@ signature_features_detail:
     benefit: >-
       Identify operational functions, activation keys, and containment hazards
       of ancient precursor (TL 5–TL 6) relics via Knowledge (History) or
-      Knowledge (Technology) without triggering passive traps on a non-fumble
-      fail.
+      Technology without triggering passive traps on a non-fumble fail.
     notes: Skill
 recommended_features:
   - general-lightning-calculator
@@ -136,4 +135,4 @@ Unveils the secrets of ancient ruins and artifacts, reconstructing chronicles of
 ### Artifact Analyst (2 CP Recommended / 3 CP Standard)
 - **Prerequisite:** Intellect 2
 - **Classification:** Skill
-- **Benefit / Effect:** Identify operational functions, activation keys, and containment hazards of ancient precursor (TL 5–TL 6) relics via Knowledge (History) or Knowledge (Technology) without triggering passive traps on a non-fumble fail.
+- **Benefit / Effect:** Identify operational functions, activation keys, and containment hazards of ancient precursor (TL 5–TL 6) relics via Knowledge (History) or Technology without triggering passive traps on a non-fumble fail.

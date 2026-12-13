@@ -205,7 +205,7 @@ describe('compendiumSeed.json — Real-Dataset Authority Block Audit', () => {
   it('keeps 1.00 INTRODUCTION unchanged and strips Mechanical Authority blocks from all other 309 articles (37 changed)', () => {
     const intro = seed.find((a) => a.id === 'doc-operator-1-00-introduction');
     expect(intro).toBeTruthy();
-    expect(intro.description).toContain('# **Overview & Mechanical Authority Block**');
+    expect(intro.description).toContain('# ***OVERVIEW & MECHANICAL AUTHORITY BLOCK***');
     expect(stripMechanicalAuthorityBlock(intro.description, intro)).toBe(intro.description);
 
     let changedCount = 0;
@@ -233,17 +233,17 @@ describe('compendiumSeed.json — Real-Dataset Authority Block Audit', () => {
 
   it('preserves unique chapter metadata, subheadings, and intro prose across all key Operator and Architect hubs', () => {
     const expectations = [
-      { id: 'doc-operator-1-00-glossary', mustContain: ['# **Part I — Alignment & Summary Matrix Table (50 Canonical Terms)**', '| Core Roll | Resolution |'] },
-      { id: 'doc-operator-1-03-species', mustContain: ['## **1.03 Species Catalog Overview & Straight-CP Package Valuation Rules**', 'Player Operators can choose from 83 playable species'] },
-      { id: 'doc-operator-1-04-factions', mustContain: ['* **Queue ID & Roster Classification:**', '* **Primary Authorities Integrated:**', '* **Focus Statement:**', '## **Part I — Alignment & Summary Matrix Table**'] },
-      { id: 'doc-operator-1-05-origins', mustContain: ['* **Queue ID & Roster Classification:**', '* **Primary Authorities Integrated:**', '* **Focus Statement:**', '# **Part I — Alignment & Summary Matrix Table**'] },
-      { id: 'doc-operator-1-06-occupations', mustContain: ['* **Queue ID & Roster Classification:', '* **Primary Authorities Integrated:**', '* **Focus Statement:**', '# **Part I — Alignment & Summary Matrix Table**'] },
-      { id: 'doc-operator-1-07-skills', mustContain: ['* **Queue ID & Roster Classification:**', '* **Primary Authorities Integrated:**', '* **Focus Statement:**', '# **Part I — Alignment & Summary Matrix Table**'] },
+      { id: 'doc-operator-1-00-glossary', mustContain: ['# ***PART I — ALIGNMENT & SUMMARY MATRIX TABLE (50 CANONICAL TERMS)***', '| Core Roll | Resolution |'] },
+      { id: 'doc-operator-1-03-species', mustContain: ['## ***1.03 SPECIES CATALOG OVERVIEW & STRAIGHT-CP PACKAGE VALUATION RULES***', 'Player Operators can choose from 83 playable species'] },
+      { id: 'doc-operator-1-04-factions', mustContain: ['* **Queue ID & Roster Classification:**', '* **Primary Authorities Integrated:**', '* **Focus Statement:**', '## ***PART I — ALIGNMENT & SUMMARY MATRIX TABLE***'] },
+      { id: 'doc-operator-1-05-origins', mustContain: ['* **Queue ID & Roster Classification:**', '* **Primary Authorities Integrated:**', '* **Focus Statement:**', '# ***PART I — ALIGNMENT & SUMMARY MATRIX TABLE***'] },
+      { id: 'doc-operator-1-06-occupations', mustContain: ['Queue ID & Roster Classification:', '* **Primary Authorities Integrated:**', '* **Focus Statement:**', '# ***PART I — ALIGNMENT & SUMMARY MATRIX TABLE***'] },
+      { id: 'doc-operator-1-07-skills', mustContain: ['* **Queue ID & Roster Classification:**', '* **Primary Authorities Integrated:**', '* **Focus Statement:**', '# ***PART I — ALIGNMENT & SUMMARY MATRIX TABLE***'] },
       { id: 'doc-operator-3-00-combat', mustContain: ['The Tangent combat system employs a deterministic, bell-curved **2d10 resolution engine**', 'Character skills stand at the center of Tangent\'s combat architecture'] },
       { id: 'doc-architect-00-00-gm-guidelines', mustContain: ['The **Architect** (Game Master) arbitrates the physical, economic, and metaphysical laws of the Tangent universe'] },
-      { id: 'doc-architect-00-00-master-codex-index', mustContain: ['**Tangent SF RP** is a deterministic, modular science-fantasy tabletop role-playing system', '## **The Six Primary Attributes & Saving Throws**'] },
-      { id: 'doc-architect-00-00-readme', mustContain: ['### **The Six Primary Attributes & Saving Throws**', '## **III. Complete Synchronized Compendium Directory'] },
-      { id: 'doc-architect-00-01-bastion-system-prompt-routing-manifest', mustContain: ['**BASTION** serves as the deterministic rules arbiter', '## **Part I — Dual-Archive Alignment & Summary Routing Matrix'] },
+      { id: 'doc-architect-00-00-master-codex-index', mustContain: ['**Tangent SF RP** is a deterministic, modular science-fantasy tabletop role-playing system', '## ***THE SIX PRIMARY ATTRIBUTES & SAVING THROWS***'] },
+      { id: 'doc-architect-00-00-readme', mustContain: ['## ***THE SIX PRIMARY ATTRIBUTES & SAVING THROWS***', '# ***III. COMPLETE SYNCHRONIZED COMPENDIUM DIRECTORY & REPOSITORY ARCHITECTURE'] },
+      { id: 'doc-architect-00-01-bastion-system-prompt-routing-manifest', mustContain: ['**BASTION** serves as the deterministic rules arbiter', '# ***PART I — DUAL-ARCHIVE ALIGNMENT & SUMMARY ROUTING MATRIX'] },
       { id: 'doc-architect-99-modular-companion-matrix', mustContain: ['In the Tangent universe, a **Companion** is far more than a mascot or cosmetic pet'] }
     ];
 

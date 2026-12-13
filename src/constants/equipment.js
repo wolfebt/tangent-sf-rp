@@ -113,13 +113,13 @@ export const UDU_TIERS = {
 // ═══════════════════════════════════════════════════════════
 
 export const TOOL_TIERS = [
-  { id: 'improvised', name: 'TL 0 — Improvised', multiplier: 1, description: 'Bare hands, stone tools' },
-  { id: 'basic', name: 'TL 1 — Basic', multiplier: 10, description: 'Handheld tools, garage kit' },
-  { id: 'advanced', name: 'TL 2 — Advanced', multiplier: 50, description: 'Professional shop, alchemist lab' },
-  { id: 'industrial', name: 'TL 3 — Industrial', multiplier: 200, description: 'Automated factory, magical circle' },
-  { id: 'nanoforge', name: 'TL 4 — Nanoforge', multiplier: 1000, description: 'Molecular assemblers, swarm fab' },
-  { id: 'bioCultivation', name: 'Bio — Cultivation', multiplier: 1000, description: 'Hyper-growth vats (Medicine + Eng)' },
-  { id: 'genesis', name: 'TL 5 — Genesis', multiplier: 5000, description: 'Polymatter loom, holophotonics' }
+  { id: 'improvised', name: 'TL 0 — Improvised', multiplier: 1, minCrew: 1, description: 'Bare hands, stone tools (Solo+)' },
+  { id: 'basic', name: 'TL 1 — Basic', multiplier: 10, minCrew: 1, description: 'Handheld tools, garage kit (Solo+)' },
+  { id: 'advanced', name: 'TL 2 — Advanced', multiplier: 50, minCrew: 1, description: 'Professional shop, alchemist lab (Solo+)' },
+  { id: 'industrial', name: 'TL 3 — Industrial', multiplier: 200, minCrew: 10, description: 'Automated factory, magical circle (10+ worker min)' },
+  { id: 'nanoforge', name: 'TL 4 — Nanoforge', multiplier: 1000, minCrew: 1, description: 'Molecular assemblers, swarm fab (Solo+ per LAW-60)' },
+  { id: 'bioCultivation', name: 'Bio — Cultivation', multiplier: 1000, minCrew: 1, description: 'Hyper-growth vats (Medicine + Eng, Solo+ per LAW-60)' },
+  { id: 'genesis', name: 'TL 5 — Genesis', multiplier: 5000, minCrew: 100, description: 'Polymatter loom, holophotonics (100+ worker min)' }
 ];
 
 // ═══════════════════════════════════════════════════════════
@@ -401,19 +401,20 @@ export const SCHEMATIC_RARITY = {
 // ═══════════════════════════════════════════════════════════
 
 export const COMPLEXITY_TIERS = [
-  { dc: 0, label: 'Scrap' },
-  { dc: 5, label: 'Simple' },
-  { dc: 10, label: 'Standard' },
-  { dc: 15, label: 'Expert' },
-  { dc: 20, label: 'Advanced' },
-  { dc: 25, label: 'Master' },
-  { dc: 30, label: 'Grandmaster' },
-  { dc: 35, label: 'Heroic' },
-  { dc: 40, label: 'Legendary' },
-  { dc: 45, label: 'Mythic' },
-  { dc: 50, label: 'Transcendent' },
-  { dc: 60, label: 'Precursor Artifact' },
-  { dc: 80, label: 'Faction / Megastructure' }
+  { dc: 0, cr: 0, label: 'Scrap' },
+  { dc: 5, cr: 5, label: 'Simple' },
+  { dc: 10, cr: 10, label: 'Novice' },
+  { dc: 15, cr: 15, label: 'Trained' },
+  { dc: 20, cr: 20, label: 'Expert' },
+  { dc: 25, cr: 25, label: 'Master' },
+  { dc: 30, cr: 30, label: 'Grand Master' },
+  { dc: 35, cr: 35, label: 'Pinnacle' },
+  { dc: 40, cr: 40, label: 'Legendary' },
+  { dc: 45, cr: 45, label: 'Mythic' },
+  { dc: 50, cr: 50, label: 'Transcendent' },
+  { dc: 55, cr: 55, label: 'Ascendant (Apex / Super-Capital)' },
+  { dc: 60, cr: 60, label: 'Sovereign Playable Ceiling' },
+  { dc: 80, cr: 80, label: 'Plot-Scale Megastructure' }
 ];
 
 // ═══════════════════════════════════════════════════════════
@@ -595,7 +596,7 @@ export const ARMOR_MODULES = [
   { id: 'holo_distortion', name: 'Holo-Distortion Blur', sockets: 1, tl: 4, dcMod: 10, effect: 'Ranged attacks against wearer suffer 20% miss chance' },
   { id: 'picotech_canister', name: 'Picotech Canister', sockets: 1, tl: 4, dcMod: 15, effect: 'Programmable Matter reshapes into any simple tool (DC 25)' },
   { id: 'portable_nurse', name: 'Portable Nurse Unit', sockets: 1, tl: 3, dcMod: 5, effect: '+2 Medicine check bonus and auto-stabilization' },
-  { id: 'shield_generator', name: 'Personal Shield Generator', sockets: 2, tl: 4, dcMod: 10, effect: 'Projects 20 Ablative Points (AP) buffer (Recharges 5 AP/rnd)' }
+  { id: 'shield_generator', name: 'Personal Shield Generator', sockets: 2, tl: 4, dcMod: 10, effect: 'Projects Force Field Matrix Points (MP = 5 x Field DR strictly per LAW-51/LAW-60; e.g., DR 4 = 20 MP; recharges 5 MP/rnd at TL 4+)' }
 ];
 
 export const CARRIED_SHIELDS = {
@@ -615,13 +616,30 @@ export const MANUFACTURER_SKINS = {
   Impyrium: { id: 'Impyrium', name: 'The Impyrium', title: 'Heirloom Industrial', aesthetic: 'Celestial Neo-Sumerian brutalism, gold filigree, polished marble', trait: 'Archeotech (+2 DR, +2 Hardness, Relic Sockets only)', dcMod: 0 },
   Dracon: { id: 'Dracon', name: 'The Dracon Dynasty', title: 'Feudal Protection', aesthetic: 'High-Fantasy Industrial, dragon scale motifs, castle silhouettes', trait: 'Bulwark (+20% SP, +1 inherent DR, favors kinetic/thermal)', dcMod: 0 },
   Ascendancy: { id: 'Ascendancy', name: 'The Ascendancy', title: 'Enlightened Innovation', aesthetic: 'Smart City Solarpunk, clean curves, glass canopies, white hulls', trait: 'Adaptive Progress (Precision, agility, native non-lethal modes)', dcMod: 0 },
-  Coalition: { id: 'Coalition', name: 'The Coalition & Outworlds', title: 'Scrappy Industrial', aesthetic: 'Space Western Noir, scavenged parts, exposed wiring, hazard stripes', trait: 'Jury-Rigged (-5 DC discount; breaks or deals 1d4 fire on natural 1)', dcMod: -5 },
+  Coalition: { id: 'Coalition', name: 'The Coalition & Outworlds', title: 'Scrappy Industrial', aesthetic: 'Space Western Noir, scavenged parts, exposed wiring, hazard stripes', trait: 'Jury-Rigged (-5 CR Outworlds Flaw; breaks or deals 1d4 fire on Natural 2 Fumble per LAW-60)', dcMod: -5, crMod: -5 },
   Alterian: { id: 'Alterian', name: 'The Alterian Enclave', title: 'Botanical Engineering', aesthetic: 'Interstellar Art Nouveau, white ceramic fused with living wood', trait: 'Photosynthesis (Recharges in sunlight) & Naturalist (+2 Nature/Survival)', dcMod: 0 },
   Auluran: { id: 'Auluran', name: 'The Auluran', title: 'Symbiotic Growth', aesthetic: 'Bioluminescent Jungle, chitinous hulls, vascular corridors', trait: 'Regeneration (Heals 2 SP/round) & Symbiosis (1 Karma adapt hazard)', dcMod: 0 },
   Mekan: { id: 'Mekan', name: 'The Mekan', title: 'Mechanical Perfection', aesthetic: 'Fractal Perfection, geometric liquid metal, magnetic suspension', trait: 'Integrated Tools (TL5 Polymatter free-action morph; +2 Vocation)', dcMod: 0 },
   Entari: { id: 'Entari', name: 'The Entari Combine', title: 'Cosmopolitan Trade', aesthetic: 'Galactic Senate luxury eco-finish, nanoweave, silent operation', trait: 'Ethical Efficiency (Concealed weaponry until drawn; 1-hr socket swaps)', dcMod: 0 },
   Thorn: { id: 'Thorn', name: 'The Thorn', title: 'Primal Growth', aesthetic: 'Bark-plate, vine-wrapped tech, glowing chlorophyll veins', trait: 'Rooted (+2 vs Trip/Bull Rush) & Camouflage (+2 Wilderness Stealth)', dcMod: 0 },
   Kitin: { id: 'Kitin', name: 'The Kitin', title: 'Hive-Resin', aesthetic: 'Hive-resin composites, organic structures, green vein-piping', trait: 'Hive-Link (Telepathic integration) & Lightweight (-1 armor weight category)', dcMod: 0 }
+};
+
+export const REGIONAL_ENGINEERING_PACKAGES = {
+  PureCulturalSkin: { id: 'PureCulturalSkin', name: 'Pure Layer-2 Cultural Skin (LAW-42 / LAW-60)', crMod: 0, statChange: false, description: 'Purely visual/ergonomic Layer-2 polity styling (+0 CR, 0 stat change).' },
+  Syndicate: { id: 'Syndicate', name: 'Syndicate Mesh-Link Package', crMod: 1, statChange: true, description: '+1 CR regional engineering: Integrated Mesh HUD / Knowledge (Computers) interface.' },
+  Impyrium: { id: 'Impyrium', name: 'Impyrium Heirloom Archeotech Package', crMod: 2, statChange: true, description: '+2 CR regional engineering: Heirloom reinforced plating (+2 DR / +2 Hardness).' },
+  Dracon: { id: 'Dracon', name: 'Dracon Void-Castle Bulwark Package', crMod: 2, statChange: true, description: '+2 CR regional engineering: Bulwark structural bracing (+20% SP / +1 DR).' },
+  Ascendancy: { id: 'Ascendancy', name: 'Ascendancy Harmonic Precision Package', crMod: 1, statChange: true, description: '+1 CR regional engineering: Tuned adaptive precision & non-lethal modes.' },
+  Outworlds: { id: 'Outworlds', name: 'Outworlds Jury-Rigged Flaw (LAW-60)', crMod: -5, statChange: true, description: '-5 CR Jury-Rigged regional flaw; malfunctions or sparks on Natural 2 Fumble.' },
+  Coalition: { id: 'Coalition', name: 'Coalition Field-Patch Package', crMod: 1, statChange: true, description: '+1 CR regional engineering: Standardized field-patchable modular latches.' },
+  Alterian: { id: 'Alterian', name: 'Alterian Solar-Crystal Package', crMod: 2, statChange: true, description: '+2 CR regional engineering: Solar capacitor weave & ambient trickle recharge.' },
+  Auluran: { id: 'Auluran', name: 'Auluran Symbiotic Biopolymer Package', crMod: 2, statChange: true, description: '+2 CR regional engineering: Living cellular self-repair.' },
+  Mekan: { id: 'Mekan', name: 'Mekan Fractal-Tolerance Package', crMod: 2, statChange: true, description: '+2 CR regional engineering: Ultra-tight fractal mechanical tolerances.' },
+  Entari: { id: 'Entari', name: 'Entari Concealed-Efficiency Package', crMod: 1, statChange: true, description: '+1 CR regional engineering: Low-signature cosmopolitan concealment.' },
+  Thorn: { id: 'Thorn', name: 'Thorn Rooted Bio-Weave Package', crMod: 1, statChange: true, description: '+1 CR regional engineering: Rooted stability & natural camouflage.' },
+  Kitin: { id: 'Kitin', name: 'Kitin Hive-Resin Package', crMod: 1, statChange: true, description: '+1 CR regional engineering: Hive-Link resonance & lightweight resin.' },
+  RadiantImpyrium: { id: 'RadiantImpyrium', name: 'Radiant Impyrium Crimson-Aether Package', crMod: 2, statChange: true, description: '+2 CR regional engineering: Crimson Star fleet-spec hardened frame.' }
 };
 
 // ═══════════════════════════════════════════════════════════

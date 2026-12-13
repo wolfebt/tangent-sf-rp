@@ -53,7 +53,7 @@ mechanic: >-
   feature, *Attune*, or the parent Discipline Focus skill to manifest this
   specific power.
     * The chosen Invocation functions as its own **standalone Skill** (governed by your appropriate Key Ability: STA, INT, WIS, or CHA as approved at selection), advancing at 1 CP / 1 AP per Rank across all 6 canonical Skill Stages (*Novice* 1–5 through *Master* 16–20, or *Pinnacle* 26–30 if specialized) to govern both its Save CR (2d10 + Standalone Invocation Rank + Key Ability) and its Severity/Effect Dice.
-    * Fueled strictly by **Essence** (Sum of All 6 Permanent Attributes if lacking *Attune*, **0 KP** ever spent per LAW-20; Overchannel Burn = 2 direct Health damage per overchanneled Essence point).
+    * Fueled strictly by **Essence** (Sum of All 6 Permanent Attributes if lacking *Attune*, **0 KP** ever spent per LAW-20; Overchannel Burn = 2 Vitality damage per overchanneled Essence point (LAW-54)).
 rules: >-
   This feature is **`[Multiple]`**; it may be purchased multiple times to
   acquire distinct standalone powers.
@@ -78,7 +78,7 @@ You unlock **one specific Invocation** starting at **Rank 1** (selected from the
 
 **Mechanics (LAW-05 & LAW-20):** * You do **not** require the *Awakened* feature, *Attune*, or the parent Discipline Focus skill to manifest this specific power.
   * The chosen Invocation functions as its own **standalone Skill** (governed by your appropriate Key Ability: STA, INT, WIS, or CHA as approved at selection), advancing at 1 CP / 1 AP per Rank across all 6 canonical Skill Stages (*Novice* 1–5 through *Master* 16–20, or *Pinnacle* 26–30 if specialized) to govern both its Save CR (2d10 + Standalone Invocation Rank + Key Ability) and its Severity/Effect Dice.
-  * Fueled strictly by **Essence** (Sum of All 6 Permanent Attributes if lacking *Attune*, **0 KP** ever spent per LAW-20; Overchannel Burn = 2 direct Health damage per overchanneled Essence point).
+  * Fueled strictly by **Essence** (Sum of All 6 Permanent Attributes if lacking *Attune*, **0 KP** ever spent per LAW-20; Overchannel Burn = 2 Vitality damage per overchanneled Essence point (LAW-54)).
 
 ## Special Rules
 This feature is **`[Multiple]`**; it may be purchased multiple times to acquire distinct standalone powers.

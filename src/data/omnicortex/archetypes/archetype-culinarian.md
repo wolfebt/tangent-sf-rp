@@ -38,7 +38,7 @@ faction_subdivisions:
 essential_skills:
   - Vocation (Culinarian)
   - Knowledge (Nature)
-  - Knowledge (Medicine)
+  - Medicine
   - Insight
 supporting_skills:
   - Diplomacy
@@ -115,7 +115,7 @@ The essential provider of nutrition and morale, transforming scarce resources in
 
 - **Core Concept:** Support / Morale / Survival
 - **Key Attributes (25 CP):** Wisdom (+3 Primary — 15 CP), Charisma (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Vocation (Culinarian), Knowledge (Nature), Knowledge (Medicine), Insight
+- **Essential Skills (4 at Rank 6 — 24 CP):** Vocation (Culinarian), Knowledge (Nature), Medicine, Insight
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Diplomacy, Knowledge (Culture), Knowledge (Survival), Barter, Knowledge (Science), Vocation (Alchemist)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Self-Sufficiency, Resourceful
 - **Recommended Occupations:** Citizen, Drifter

@@ -45,7 +45,7 @@ supporting_skills:
   - Knowledge (Survival)
   - Knowledge (Religion)
   - Knowledge (Metaphysics)
-  - Knowledge (Medicine)
+  - Medicine
   - Stealth
 recommended_skills:
   - Order
@@ -117,7 +117,7 @@ The conduit between the material plane and the spiritual realms, interpreting th
 - **Core Concept:** Medium / Scout / Utility
 - **Key Attributes (25 CP):** Wisdom (+3 Primary — 15 CP), Stamina (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Discipline: Entropy (Order), Insight, Alertness, Knowledge (Nature)
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Attune, Knowledge (Survival), Knowledge (Religion), Knowledge (Metaphysics), Knowledge (Medicine), Stealth
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Attune, Knowledge (Survival), Knowledge (Religion), Knowledge (Metaphysics), Medicine, Stealth
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Spirit Walker, Spiritual Attunement
 - **Recommended Occupations:** Adept, Scout
 - **Recommended Origins:** Enlightened, Agricultural, Hostile

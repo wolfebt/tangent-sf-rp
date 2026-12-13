@@ -72,8 +72,7 @@ rules: >-
   itself obeys the standard Rank 11 Creation Cap). All Invocations draw strictly
   from your **Essence Pool** (Sum of All 6 Permanent Attributes + Attune Rank;
   **0 Karma [KP]** may ever be spent on Metaphysics per LAW-20, and Overchannel
-  Burn inflicts 2 direct Health damage per overchanneled Essence point per
-  LAW-09).
+  Burn inflicts 2 Vitality damage per overchanneled Essence point per LAW-54).
 
 
   **Multiple:** Purchasing *Awakened* an additional time awakens another
@@ -101,7 +100,7 @@ You unlock training access to the universal **Attune** skill (1.07.Metaphysics) 
   * *Example:* Selecting *Awakened (Energy)* grants training access to *Attune*, *Elemental*, and *Force* (plus Energy Invocations purchased at 1 CP / 1 AP per Rank).
 
 ## Special Rules
-**Starting Focus Cap & Essence Rule (LAW-15 & LAW-20):** During Character Creation, ranks in any awakened Discipline Focus Skill cannot exceed **2 x Personal Metafocus Level (ML)** (Rank 6 at Universal Baseline ML 3, Rank 8 at ML 4, Rank 10 at Playable Operator Cap ML 5 per LAW-11 and LAW-34; *Attune* itself obeys the standard Rank 11 Creation Cap). All Invocations draw strictly from your **Essence Pool** (Sum of All 6 Permanent Attributes + Attune Rank; **0 Karma [KP]** may ever be spent on Metaphysics per LAW-20, and Overchannel Burn inflicts 2 direct Health damage per overchanneled Essence point per LAW-09).
+**Starting Focus Cap & Essence Rule (LAW-15 & LAW-20):** During Character Creation, ranks in any awakened Discipline Focus Skill cannot exceed **2 x Personal Metafocus Level (ML)** (Rank 6 at Universal Baseline ML 3, Rank 8 at ML 4, Rank 10 at Playable Operator Cap ML 5 per LAW-11 and LAW-34; *Attune* itself obeys the standard Rank 11 Creation Cap). All Invocations draw strictly from your **Essence Pool** (Sum of All 6 Permanent Attributes + Attune Rank; **0 Karma [KP]** may ever be spent on Metaphysics per LAW-20, and Overchannel Burn inflicts 2 Vitality damage per overchanneled Essence point per LAW-54).
 
 **Multiple:** Purchasing *Awakened* an additional time awakens another Metafocus Discipline (for example, adding *Entropy* [*Chaos, Order*] to an Operator who already holds *Energy*), unlocking that Discipline's two Focus skills.
 

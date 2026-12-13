@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","schemas","99.schema.mechaandautomata","matrix"]
-updatedAt: "2026-12-09T06:47:28.310Z"
+updatedAt: "2026-12-13T11:10:31.303Z"
 costs:
   bp: 0
   credits: 0
@@ -38,36 +38,40 @@ sockets:
   allocated: []
 ---
 
-# **99.Schema.MechaAndAutomata — Tier 2 Vehicle, Mecha, VFT & PR 0–2 Automata JSON Schema**
+
+
+# ***99.SCHEMA.MECHAANDAUTOMATA***
+
+## ***TIER 2 VEHICLE, MECHA, VFT & PR 0–2 AUTOMATA JSON SCHEMA***
 
 * **Consolidation Queue ID & Sub-Module Role:** Q-302 (\[CLEAN-EDITION SUB-MODULE 03 OF 06 IN SCHEMAS\])  
-* **SSOT Pointer & Compendium Path:** \[SSOT POINTER — LAW-26\] Sub-Module 03 of 06 inside [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [architect/](https://drive.google.com/drive/folders/1hlVYEu4vN7swtb37fw4ozpDu1d4ZoyAM) / [schemas/](https://drive.google.com/drive/folders/1yXXxaQXTrySFM_9aoUvNY7Q-kNEPshvm), governed by [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit), [99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit), [99.Tech.Mecha.ComponentsAndWeapons](https://docs.google.com/document/d/1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY/edit), [99.Tech.Mecha.AutomataAndGear](https://docs.google.com/document/d/1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU/edit), and [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit).  
-* **Related Compendium Modules:** [99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit) (Q-295), [99.Tech.Mecha.ComponentsAndWeapons](https://docs.google.com/document/d/1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY/edit) (Q-296), [99.Tech.Mecha.AutomataAndGear](https://docs.google.com/document/d/1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU/edit) (Q-297), [99.Tech.Weaponry.ForgeProtocol](https://docs.google.com/document/d/1xEIg2SsUDRPCyTLxVeovyQakecAq9sbsbx9O1AMufWQ/edit) (Q-298), [1.03.Synthetics.IntellectConstruct](https://docs.google.com/document/d/1s65yN772JKpSytkNqLg1ykffAQZ5vLdtm9g3NDV-XKA/edit) (Q-087), [1.03.Synthetics.SentientMachine](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit) (Q-088), [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit) (Q-276), [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03), [99.Schema.OperatorCharacter](https://docs.google.com/document/d/1S4sXTSi-EYWoXTRovItgRvItq571dhki7UadWGjHxso/edit) (Q-300), [99.Schema.EquipmentAndWeaponry](https://docs.google.com/document/d/1ln97GscJSJ_pNtCTpKzA3_hevt7pBj2aDWhPKD2FwHs/edit) (Q-301), [99.Schema.ArchitectureAndBase](https://docs.google.com/document/d/1c5TiBbawkffBqZMLdcUpw-lZhKEtay4WRd3undXuAeA/edit) (Q-303), [99.Schema.BastionLinterAndValidator](https://docs.google.com/document/d/15-JNKdWYwzc7Kgj2VS-Y-xspd5pVv8XyjAfiLjNhhV4/edit) (Q-305), [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit), and [00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit).  
+* **SSOT Pointer & Compendium Path:** \[SSOT POINTER — LAW-26\] Sub-Module 03 of 06 inside [Tangent SFRP v1.0](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [architect/](https://drive.google.com/drive/folders/1hlVYEu4vN7swtb37fw4ozpDu1d4ZoyAM) / [schemas/](https://drive.google.com/drive/folders/1yXXxaQXTrySFM_9aoUvNY7Q-kNEPshvm), governed by [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit), [99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit), [99.Tech.Mecha.ComponentsAndWeapons](https://docs.google.com/document/d/1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY/edit), [99.Tech.Mecha.AutomataAndGear](https://docs.google.com/document/d/1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU/edit), and [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit).  
+* **Related Compendium Modules:** [99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit) (Q-295), [99.Tech.Mecha.ComponentsAndWeapons](https://docs.google.com/document/d/1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY/edit) (Q-296), [99.Tech.Mecha.AutomataAndGear](https://docs.google.com/document/d/1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU/edit) (Q-297), [99.Tech.Weaponry.ForgeProtocol](https://docs.google.com/document/d/1xEIg2SsUDRPCyTLxVeovyQakecAq9sbsbx9O1AMufWQ/edit) (Q-298), [1.03.Synthetics.IntellectConstruct](https://docs.google.com/document/d/1s65yN772JKpSytkNqLg1ykffAQZ5vLdtm9g3NDV-XKA/edit) (Q-087), [1.03.Synthetics.SentientMachine](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit) (Q-088), [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit) (Q-276), [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03), [99.Schema.OperatorCharacter](https://docs.google.com/document/d/1S4sXTSi-EYWoXTRovItgRvItq571dhki7UadWGjHxso/edit) (Q-300), [99.Schema.EquipmentAndWeaponry](https://docs.google.com/document/d/1ln97GscJSJ_pNtCTpKzA3_hevt7pBj2aDWhPKD2FwHs/edit) (Q-301), [99.Schema.ArchitectureAndBase](https://docs.google.com/document/d/1c5TiBbawkffBqZMLdcUpw-lZhKEtay4WRd3undXuAeA/edit) (Q-303), [99.Schema.BastionLinterAndValidator](https://docs.google.com/document/d/15-JNKdWYwzc7Kgj2VS-Y-xspd5pVv8XyjAfiLjNhhV4/edit) (Q-305), [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit), and [00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit).  
 * **Canonical Authorities Reconciled:** [Source A (99.Schema.MechaAndAutomata.md)](https://drive.google.com/file/d/1rln4IJi6ed4IWUnVlKmskLp-xB-ymrOX/view?usp=drivesdk), [99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit), [99.Tech.Mecha.ComponentsAndWeapons](https://docs.google.com/document/d/1kzjVs6-oY65qxW6myL4KvwQ_MosO9SZJVuil9-V45CY/edit), [99.Tech.Mecha.AutomataAndGear](https://docs.google.com/document/d/1sZdJYmbnbmg839308LTbrMdUV1BI6iPPfEOv_HvxzgU/edit), and [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit).
 
-# **I. Purpose, Architectural Role & Deterministic Invariants**
+# ***I. PURPOSE, ARCHITECTURAL ROLE & DETERMINISTIC INVARIANTS***
 
 This specification defines Sub-Module 03 of 06 in the BASTION JSON Validation Suite (mecha\_automata.schema.json, JSON Schema Draft 2020-12 serialized in 100 percent plain-text meta-keys "schema\_uri" and "schema\_id") governing all Tier 2 Mecha, Ground/Aero/Aquatic Vehicles, Starships, Variable Form Technology (VFT) Chassises, and Non-Sapient PR 0–2 AI Automata (playable craft cap at TL 5 / ML 5 per LAW-11, with TL 6 / ML 6 reserved for Architect-Controlled Precursor/Sovereign hulls and 0 KP Resonance/Aether-Cell power on vehicular Meta-Tech per LAW-20). Every BASTION build and virtual tabletop vehicle record validated against this schema enforces six mathematical invariants:
 
-1. **Pre-Calculated Hull Structure Points (SP), Regime 1 vs Regime 2 Mitigation & LAW-12 Repair:** table\_base\_sp\_precalculated comes directly from the 14-tier Chassis Size Table (Miniscule 5 SP through Mega Colossal 20,000 SP in [99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit)) and is never multiplied a second time by the Scale Multiplier (final\_sp \= round\[table\_base\_sp\_precalculated x tl\_sp\_multiplier\]). Regime 1 (Suit-Scale Exosuits / Power Armor) integrates with wearable operator mitigation, whereas Regime 2 (Hull-Scale Vehicles, Mecha & Starships) tracks Outer Vehicular Force Fields (shield\_dr \+ shield\_mp \= 50 to 100 x Scale MP per LAW-51 & LAW-53, blocking Called Shots and Critical System Failures while MP remains at least 1), Primary Hull DR reduced by LAW-02 Weapon Penetration, 50 percent SP System Failure rolls (2d10 on the Vehicular System Failure Table), 0 SP Disabled status, and \-50 percent Max SP complete hull destruction. Permanent SP restoration requires Trained Rank 6+ Vocation \[Engineer\] ([1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit)) against Repair CR \= 15 \+ Area Structure Damage (LAW-12).  
+1. **Pre-Calculated Hull Structure Points (SP), Regime 1 vs Regime 2 Mitigation & LAW-12 Repair:** table\_base\_sp\_precalculated comes directly from the 14-tier Chassis Size Table (Miniscule 5 SP through Mega Colossal 20,000 SP in [99.Tech.Mecha.ForgeProtocol](https://docs.google.com/document/d/1VAILAyTXiIxm0gcOHoiZ2PHXCKCyPBsSkAG_Fm2RSOU/edit)) and is never multiplied a second time by the Scale Multiplier (final\_sp \= round\[table\_base\_sp\_precalculated x tl\_sp\_multiplier\]). Regime 1 (Suit-Scale Exosuits / Power Armor) integrates with wearable operator mitigation and serves as the sole canonical single-track authority for Powered Exoskeleton Battlesuits under LAW-60 (superseding duplicate power armor build tracks in personal armor or augmentation catalogs), whereas Regime 2 (Hull-Scale Vehicles, Mecha & Starships) tracks Outer Vehicular Force Fields (shield\_dr \+ shield\_mp \= 50 to 100 x Scale MP per LAW-51 & LAW-53, blocking Called Shots and Critical System Failures while MP remains at least 1), Primary Hull DR reduced by LAW-02 Weapon Penetration, 50 percent SP System Failure rolls (2d10 on the Vehicular System Failure Table), 0 SP Disabled status, and \-50 percent Max SP complete hull destruction. Permanent SP restoration requires Trained Rank 6+ Vocation \[Engineer\] ([1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit)) against Repair CR \= 15 \+ Area Structure Damage (LAW-12).  
 2. **Active Scale Multiplier & LAW-57 / RIP-099 Two-Class Tier 2 Mount Allocation:** scale\_multiplier multiplies weapon damage dice, tactical movement speed (scaled\_tactical\_speed\_ft \= base\_speed\_ft x scale\_multiplier and scaled\_tactical\_speed\_m \= base\_speed\_m x scale\_multiplier for Medium+ frames per LAW-25), blast radii, and weapon ranges. Every Medium+ vehicle chassis provides Usable Chassis Mounts \= 5 x Scale Multiplier (Medium 5M, Large 10M, Huge 25M, Gargantuan 50M, Colossal 100M, Enormous 200M, Titanic 400M, Super Gargantuan 800M, Mega Colossal 1,600M, plus up to \+1 Mastercraft Bonus Mount per TL), partitioned strictly into Class A Hull-Envelope Systems (k x Scale: Armor Plating 1x–4x, Force Fields 2x–3x, Psionic Ward 1x, Surface Coatings 0M, Starship FTL Drive 0.5x, VFT Multi-Form Tax \-0.5x per extra form, and unautomated Multi-Crew Duty Consoles \[Scale \- 1\] Mounts on Large+ multi-crew hulls where each 1M PR 2 AI Core offsets 5 stations) and Class B Discrete Hardpoint Systems (flat Mounts: Step 3 Primary Manual Cockpit/Saddle or PR 0–2 Core, Primary Engine, and Baseline Locomotion \= 0M; Armored Trans-Neural Link Pod or Secondary Co-Pilot Bridge \= 2M; Ejection \= 1M/cockpit; Sealed Life Support \= 1M per 5 crew; Passenger Seating \= 0.5M Jump-Seat / 1M Crash-Couch / 2M Sleeper; Upgraded or Extra Propulsion \= 1–3M; Aux Core/Shield Capacitor \= 2M; Servos/Myomer/Gyros \= 1M; Weapons \= 1M Pintle, 1–2M Light, 3–6M Heavy, 10–12M Titan, 2x Spinal, 0M Handheld 1–3M/hand \+ 1M holster; Ammunition \= 0M Energy/Melee and 0M 10-action / 4-salvo Ready Drum on Ballistic/Missile weapons, \+1M Extra Ammo Bin \[2M Titan\], \+0M/+2 CR CASE Blowout Panels; Unallocated Locker \= 100 kg / 100 Sockets per Mount contrasted with Dedicated Cargo Bay \= 100 kg x Scale per Mount; Carrier Sub-Craft Berth \= Carried\_Scale Mounts at Host Size \- 2 internal or Host Size \- 1 external clamp).  
 3. **14-Tier Hangar Garaging & Micro-Drone Locker Conversion (Q-295):** Miniscule through Tiny micro-drones (1/12 to 1/2 Scale, under 4 ft / 1.2 m) stow inside personal or utility lockers (Miniscule under 1 Node, Fine 1 Node, Diminutive 2 Nodes, Tiny 5 Nodes / 0.5 Socket; garaging\_mounts\_required \= 0). Small craft (x0.5 Scale) require 0.5 Mounts (0.05 Modules \= 20 craft per 1.0 Module bay), and Medium+ frames require 1 Mount per 1x Scale Multiplier (garaging\_modules\_required \= garaging\_mounts\_required / 10: Medium 1M / 0.1 Mod, Large 2M / 0.2 Mod, Huge 5M / 0.5 Mod, Gargantuan 10M / 1.0 Mod, Colossal 20M / 2.0 Mod, up to Mega Colossal 320M / 32.0 Mod).  
 4. **Variable Form Technology (VFT) Mount Tax, TL 3–5 Action Economy & Differential Costing (LAW-45 & LAW-48):** Multi-mode vehicles deduct \-10 percent usable Mount capacity (-0.5 x Scale, rounded up) per extra transformation mode (vft\_extra\_forms), shift modes by Tech Level (TL 3 Hard Shift \= Full-Round Action at \-2 Defense CR; TL 4 Fluid Shift \= Move Action with 0 penalty; TL 5 State Shift \= once-per-round Free Action), and price total build value via VFT Differential Costing: 100 percent of the single most expensive form \+ 80 percent (-20 percent discount) of each additional form.  
-5. **Non-Sapient PR 0–2 Automata Core Contrasted with 29 CP Playable Synthetics (RIP-095 & LAW-33):** Whenever automata\_core.is\_automata is true, processor\_rating is bounded strictly to PR 0, PR 1, or PR 2 (Step 3 0M integral core, physical Stamina omitted with construct immunity, hard-coded total\_skill\_ranks \= \[PR \+ 1\] x 5 \= 5 / 10 / 15, max\_skill\_rank\_cap \= max\[5, PR x 3\] \= 5 / 5 / 6, and Initiative \= 2d10 \+ AGI \+ Alertness \+ processor\_rating). Fully sapient PR 3+ machine minds are personas rather than Tier 2 hardware and validate exclusively under [99.Schema.OperatorCharacter](https://docs.google.com/document/d/1S4sXTSi-EYWoXTRovItgRvItq571dhki7UadWGjHxso/edit) (Q-300) using the 29 CP Combined Playable Synthetic Foundation (14 CP [1.03.Synthetics.IntellectConstruct](https://docs.google.com/document/d/1s65yN772JKpSytkNqLg1ykffAQZ5vLdtm9g3NDV-XKA/edit) or [1.03.Synthetics.SentientMachine](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit) \+ 15 CP Synthetic Chassis in [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit), granting RIP-095 Mental Save Advantage and Machine Link).  
-6. **Base-5 EUFT Complexity Tiers, Shipyard Pools, Secular Skins & HI-FI INK (LAW-08, LAW-36, LAW-37, LAW-42, LAW-55 & LAW-56):** Enforces Base\_5\_CR EUFT valuation from the 8 Cr CR 0 Flaw floor through CR 60 Sovereign Playable Ceiling (167,772,160 Cr) and Plot-Scale CR 80 (42,949,672,960 Cr), 2 percent annual fleet upkeep, Q-225 Shipyard Labor Pool minimums (10+ workers on Huge–Colossal, 100+ specialists on Enormous+), canonical weapon and damage nomenclature (such as Rotary Autocannon-Minigun, Piercing, Radiant, and Weapon Penetration), secular polity skins, and optional 4k hi\_fi\_chroma\_visuals delegated to [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit).
+5. **Non-Sapient PR 0–2 Automata Core Contrasted with 29 CP Playable Synthetics (RIP-095 & LAW-33):** Whenever automata\_core.is\_automata is true, processor\_rating is bounded strictly to PR 0, PR 1, or PR 2 (Step 3 0M integral core, physical Stamina omitted with construct immunity, hard-coded total\_skill\_ranks \= \[PR \+ 1\] x 5 \= 5 / 10 / 15, max\_skill\_rank\_cap \= max\[5, PR x 3\] \= 5 / 5 / 6, and Initiative \= 2d10 \+ AGI \+ Alertness \+ processor\_rating). Enforces LAW-60 0 CP Automata Command Bandwidth & Vulnerability Guardrails: active simultaneously commanded units cap at 1 \+ max(0, operator\_int) without a dedicated Drone Command Console; 0 CP Automata remain vulnerable to EW, Knowledge \[Computers\] intrusion, and Machine Link hijacking, and never gain Companion Union Aspects or MCM Tier Sync. Fully sapient PR 3+ machine minds are personas rather than Tier 2 hardware and validate exclusively under [99.Schema.OperatorCharacter](https://docs.google.com/document/d/1S4sXTSi-EYWoXTRovItgRvItq571dhki7UadWGjHxso/edit) (Q-300) using the 29 CP Combined Playable Synthetic Foundation (14 CP [1.03.Synthetics.IntellectConstruct](https://docs.google.com/document/d/1s65yN772JKpSytkNqLg1ykffAQZ5vLdtm9g3NDV-XKA/edit) or [1.03.Synthetics.SentientMachine](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit) \+ 15 CP Synthetic Chassis in [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit), granting RIP-095 Mental Save Advantage and Machine Link).  
+6. **Base-5 EUFT Complexity Tiers, Shipyard Pools, Secular Skins & Tri-Modal HI-FI (LAW-08, LAW-36, LAW-37, LAW-42 Rev. 2 & LAW-56):** Enforces Base\_5\_CR EUFT valuation from the 8 Cr CR 0 Flaw floor through CR 60 Sovereign Playable Ceiling (167,772,160 Cr) and Plot-Scale CR 80 (42,949,672,960 Cr), incorporating LAW-60 Highest-Complexity \+ Disconnected Component Credit Summation across modular installations, 2 percent annual fleet upkeep, Q-225 Shipyard Labor Pool minimums (1+ Solitary or Tier 4 Nanoforge Solo+ \[1+ worker, x1,000 throughput per LAW-60\], 10+ workers on Huge–Colossal, 100+ specialists on Enormous+), canonical weapon and damage nomenclature (such as Rotary Autocannon-Minigun, Piercing, Radiant, and Weapon Penetration), secular polity skins, and optional hi\_fi\_visuals (defaulting to HI-FI INK, with optional HI-FI SKETCH and HI-FI CHROMA; LAW-55 retired — zero resolution tokens) delegated to [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit).
 
-### **Sub-Schema Field Engineering Matrix**
+### ***SUB-SCHEMA FIELD ENGINEERING MATRIX***
 
 | Schema Object | Required Fields | Deterministic Audit Formula |
 | :---- | :---- | :---- |
 | **size\_and\_scale** | size\_category (14 tiers), scale\_multiplier, garaging\_mode, garaging\_mounts\_required, garaging\_modules\_required | Miniscule-Tiny \= 0.5-5 locker Nodes (0M); Small \= 0.5M (0.05 Mod); Medium+ garaging\_mounts\_required \== scale\_multiplier and garaging\_modules\_required \== garaging\_mounts\_required / 10.0 |
 | **structure\_and\_defense** | table\_base\_sp\_precalculated, tl\_sp\_multiplier, final\_sp, system\_failure\_threshold\_50pct, destroyed\_threshold\_neg\_50pct, armor\_dr, shield\_dr, shield\_mp, defense\_cr | final\_sp \== round(table\_base\_sp\_precalculated x tl\_sp\_multiplier); shield\_mp \= 50 to 100 x Scale MP on shielded hulls; defense\_cr \= 10 \+ AGI \+ Size Mod \+ Handling \+ Bonuses |
 | **udu\_mounts** | total\_mounts\_capacity, vft\_extra\_forms, usable\_mounts\_after\_vft\_tax, class\_a\_envelope\_mounts, class\_b\_discrete\_mounts, mounts\_allocated, reserve\_mounts\_remaining | total\_mounts\_capacity \= 5 x Scale (+ Mastercraft); usable \= total \- ceil(0.5 x Scale x vft\_extra\_forms); mounts\_allocated \= class\_a \+ class\_b at or below usable (LAW-57) |
-| **economics** | pricing\_mode, final\_crafting\_cr, complexity\_tier, credit\_value, pristine\_material\_cost\_50pct, scrap\_mass\_value\_required\_5x, annual\_upkeep\_2pct | Standard EUFT(final\_crafting\_cr) OR VFT Differential (100% primary\_form\_value\_cr \+ 80% alternate forms); pristine \= 50%; scrap\_mass \= 5x; upkeep \= 2% (LAW-08 & LAW-56) |
+| **economics** | pricing\_mode, final\_crafting\_cr, complexity\_tier, credit\_value, pristine\_material\_cost\_50pct, scrap\_mass\_value\_required\_5x, annual\_upkeep\_2pct | Standard EUFT (final\_crafting\_cr) OR VFT Differential (100% primary\_form\_value\_cr \+ 80% alternate forms); pristine \= 50%; scrap\_mass \= 5x; upkeep \= 2% (LAW-08 & LAW-56) |
 | **propulsion & loadout** | system\_type, base\_speed\_ft/m, scaled\_tactical\_speed\_ft/m, handling\_mod ; loadout\[name, mount\_class, mounts\_used, base\_damage, scaled\_damage, range\_dual\] | scaled\_tactical\_speed \== base\_speed x scale\_multiplier (ft and m per LAW-25); canonical 23 damage types, LAW-02 Weapon Penetration, and 0M Ready Drum ammo rules |
 | **automata\_core** | is\_automata, processor\_rating (0, 1, 2), total\_skill\_ranks (5, 10, 15), max\_skill\_rank\_cap (5, 6), initiative\_formula | Strictly PR 0-2 non-sapient Automata (RIP-095 & LAW-33; PR 3+ routes to Q-300); total\_skill\_ranks \== (PR \+ 1\) x 5; max\_skill\_rank\_cap \== max(5, PR x 3); 2d10 \+ AGI \+ Alertness \+ PR |
 
-# **II. Canonical JSON Schema (mecha\_automata.schema.json)**
+# ***II. CANONICAL JSON SCHEMA (MECHA\_AUTOMATA.SCHEMA.JSON)***
 
 {  
   "schema\_uri": "https\://json-schema.org/draft/2020-12/schema",  
@@ -95,7 +99,7 @@ This specification defines Sub-Module 03 of 06 in the BASTION JSON Validation Su
     "mitigation\_regime": {  
       "type": "string",  
       "enum": \["Regime 1: Suit-Scale Exosuit / Power Armor", "Regime 2: Hull-Scale Vehicle, Mecha & Starship"\],  
-      "description": "Regime 1 binds to wearable operator mitigation; Regime 2 uses pre-calculated hull SP, 50-100 x Scale Shield MP, 50% SP System Failure checks, and \-50% Max SP complete hull destruction"  
+      "description": "Regime 1 binds to wearable operator mitigation and serves as the sole canonical single-track authority for Powered Exoskeleton Battlesuits under LAW-60; Regime 2 uses pre-calculated hull SP, 50-100 x Scale Shield MP, 50% SP System Failure checks, and \-50% Max SP complete hull destruction"  
     },  
     "tech\_level": {  
       "type": "integer",  
@@ -306,7 +310,7 @@ This specification defines Sub-Module 03 of 06 in the BASTION JSON Validation Su
             "Legendary (CR 40)",  
             "Mythic (CR 45)",  
             "Transcendent (CR 50)",  
-            "Apex Sovereign (CR 55)",  
+            "Ascendant (Apex / Super-Capital) (CR 55)",  
             "Sovereign Playable Ceiling (CR 60)",  
             "Plot-Scale Megastructure (CR 65-80)"  
           \]  
@@ -315,9 +319,10 @@ This specification defines Sub-Module 03 of 06 in the BASTION JSON Validation Su
         "pristine\_material\_cost\_50pct": { "type": "number", "minimum": 4 },  
         "scrap\_mass\_value\_required\_5x": { "type": "number", "minimum": 40 },  
         "annual\_upkeep\_2pct": { "type": "number", "minimum": 0 },  
+        "disconnected\_systems\_credit\_value": { "type": "number", "minimum": 0, "description": "LAW-60 credit summation for modular disconnected sub-systems and components" },  
         "shipyard\_labor\_pool\_min": {  
           "type": "string",  
-          "description": "Q-225 Shipyard Labor Pool: 1+ Solitary (Miniscule-Large), 10+ Workers Tier 3 Industrial (Huge-Colossal), 100+ Specialists Tier 5 Genesis (Enormous+)"  
+          "description": "Q-225 Shipyard Labor Pool: 1+ Solitary (Miniscule-Large) or Tier 4 Nanoforge Solo+ (1+ worker, x1,000 throughput per LAW-60), 10+ Workers Tier 3 Industrial Shipyard (Huge-Colossal), 100+ Specialists Tier 5 Genesis Orbital Shipyard (Enormous+)"  
         }  
       }  
     },  
@@ -359,6 +364,17 @@ This specification defines Sub-Module 03 of 06 in the BASTION JSON Validation Su
           "items": { "type": "string" }  
         },  
         "initiative\_formula": { "type": "string", "description": "2d10 \+ AGI \+ Alertness \+ processor\_rating" }  
+        "command\_bandwidth\_units": {  
+          "type": "integer",  
+          "minimum": 1,  
+          "description": "Active 0 CP Automata units commanded simultaneously; capped at 1 \+ max(0, operator\_int) without a Drone Command Console per LAW-60"  
+        },  
+        "has\_drone\_command\_console": { "type": "boolean", "default": false },  
+        "ew\_vulnerable": {  
+          "type": "boolean",  
+          "default": true,  
+          "description": "LAW-60: 0 CP Automata remain vulnerable to EW, Knowledge \[Computers\] intrusion, and Machine Link hijacking, and never gain Companion Union Aspects or MCM Tier Sync"  
+        },  
       }  
     },  
     "loadout": {  
@@ -382,25 +398,26 @@ This specification defines Sub-Module 03 of 06 in the BASTION JSON Validation Su
         }  
       }  
     },  
-    "hi\_fi\_chroma\_visuals": {  
+    "hi\_fi\_visuals": {  
       "type": "object",  
-      "description": "LAW-42 & LAW-55 Layer-1 and Layer-2 visual descriptors routed to 00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE",  
-      "required": \["content\_prompt", "guidance\_prompt", "atmosphere", "max\_resolution"\],  
+      "description": "LAW-42 Rev. 2 Layer-1 and Layer-2 visual descriptors routed to 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE (Tri-Modal: HI-FI INK default Graphic Novel General Art, optional HI-FI SKETCH Technical Line Art, optional HI-FI CHROMA Painted Realism Cover Art; LAW-55 retired — zero resolution tokens)",  
+      "required": \["content\_prompt", "guidance\_prompt", "atmosphere"\],  
       "properties": {  
         "content\_prompt": { "type": "string" },  
         "guidance\_prompt": { "type": "string" },  
         "atmosphere": { "type": "string" },  
-        "max\_resolution": { "type": "string", "const": "4k" }  
+        "visual\_mode": { "type": "string", "enum": \["HI-FI INK", "HI-FI SKETCH", "HI-FI CHROMA"\], "default": "HI-FI INK" },  
+        "form\_template": { "type": "string", "enum": \["MASTER", "CLOSE-UP", "CHARACTER CONCEPT SHEET", "ARCHITECTURAL ESTABLISHING SHOT", "VEHICLE / MECH DESIGN", "INTERIOR SPACE"\], "default": "VEHICLE / MECH DESIGN" }  
       }  
     }  
   }  
 }
 
-# **III. Validated Canonical Exemplars (2 Complete Chassis Proofs)**
+# ***III. VALIDATED CANONICAL EXEMPLARS (2 COMPLETE CHASSIS PROOFS)***
 
-## **3.1 Exemplar A: Autonomous Heavy Walker (Aegis-V Automated Siege Walker — Huge x5, CR 30 Grand Master \[40,960 Cr\], Synced with Q-297)**
+## ***3.1 EXEMPLAR A: AUTONOMOUS HEAVY WALKER (AEGIS-V AUTOMATED SIEGE WALKER — HUGE X5, CR 30 GRAND MASTER \[40,960 CR\], SYNCED WITH Q-297)***
 
-7. **LAW-57 Mount, Shield MP & PR 2 Automata Proof:** Huge (x5 Scale \= 25 Usable Mounts): Class A Envelope \= 5M Nanocarbon Weave (1 x 5\) \+ 10M Kinetic Barrier (2 x 5, Field DR 15 \+ 250 MP \[50 x 5\], 25 MP/rd TL 4 regen) \= 15M; Class B Discrete \= 0M Step 3 PR 2 Core & Fusion Plant \+ 2M Reverse-Joint Myomer \+ 4M Heavy Railgun (20d10 Piercing, Weapon Penetration 10, 0M Ready Drum) \+ 1M Rotary Autocannon-Minigun (10d10 Piercing, 0M Ready Drum) \= 7M; Total \= 22 / 25 Mounts (3M reserve \= 300 kg / 660 lb locker or 1,500 kg / 3,300 lb Dedicated Cargo Bay); Hangar Garaging \= 5 Mounts (0.5 Modules); PR 2 Automata \= 15 Ranks (Cap 6), Initiative \= 2d10 \+ 2 (AGI) \+ 6 (Alertness) \+ 2 (PR) \= 2d10 \+ 10; Defense CR \= 10 \+ 2 (AGI) \- 4 (Huge) \+ 2 (Handling) \+ 2 (Mesh Telemetry) \= 12\.
+* **LAW-57 Mount, Shield MP & PR 2 Automata Proof:** Huge (x5 Scale \= 25 Usable Mounts): Class A Envelope \= 5M Nanocarbon Weave (1 x 5\) \+ 10M Kinetic Barrier (2 x 5, Field DR 15 \+ 250 MP \[50 x 5\], 25 MP/rd TL 4 regen) \= 15M; Class B Discrete \= 0M Step 3 PR 2 Core & Fusion Plant \+ 2M Reverse-Joint Myomer \+ 4M Heavy Railgun (20d10 Piercing, Weapon Penetration 10, 0M Ready Drum) \+ 1M Rotary Autocannon-Minigun (10d10 Piercing, 0M Ready Drum) \= 7M; Total \= 22 / 25 Mounts (3M reserve \= 300 kg / 660 lb locker or 1,500 kg / 3,300 lb Dedicated Cargo Bay); Hangar Garaging \= 5 Mounts (0.5 Modules); PR 2 Automata \= 15 Ranks (Cap 6), Initiative \= 2d10 \+ 2 (AGI) \+ 6 (Alertness) \+ 2 (PR) \= 2d10 \+ 10; Defense CR \= 10 \+ 2 (AGI) \- 4 (Huge) \+ 2 (Handling) \+ 2 (Mesh Telemetry) \= 12\.
 
 {  
   "designation": "Aegis-V Automated Siege Walker",  
@@ -534,17 +551,18 @@ This specification defines Sub-Module 03 of 06 in the BASTION JSON Validation Su
       "notes": "Auto-Fire Point Defense suppression (LAW-36 normalized)"  
     }  
   \],  
-  "hi\_fi\_chroma\_visuals": {  
+  "hi\_fi\_visuals": {  
     "content\_prompt": "24-foot (7.3-meter) Huge bipedal reverse-jointed autonomous siege walker with dorsal linear railgun spine, chin rotary six-barrel autocannon, and hexagonal shield-emitter shoulders, zero pilot canopy",  
     "guidance\_prompt": "Seamless matte-white Syndicate nanocarbon carapace contrasted with void black sensor apertures and recessed cyan telemetry ribbons",  
     "atmosphere": "Diffuse clean-room corporate hangar gantry with faint hexagonal kinetic-barrier refraction",  
-    "max\_resolution": "4k"  
+    "visual\_mode": "HI-FI INK",  
+    "form\_template": "VEHICLE / MECH DESIGN"  
   }  
 }
 
-## **3.2 Exemplar B: Piloted VFT Dual-Mode Aero-Mecha (Ascendancy VF-9 Sky-Lancer — Large x2, 1 Extra VFT Form, Synced with Q-296)**
+## ***3.2 EXEMPLAR B: PILOTED VFT DUAL-MODE AERO-MECHA (ASCENDANCY VF-9 SKY-LANCER — LARGE X2, 1 EXTRA VFT FORM, SYNCED WITH Q-296)***
 
-8. **LAW-57 Mount, VFT Tax & Differential Pricing Proof:** Large (x2 Scale \= 10 Base Mounts) with vft\_extra\_forms \= 1 (TL 4 Fluid Move-Action shift between Aero-Interceptor and Humanoid Strike Mode) deducts \-10 percent (-0.5 x 2 \= \-1 Mount) Class A VFT transformation tax \= 9 Usable Mounts: Class A Envelope \= 2M Nanocarbon Weave (1 x 2\) \= 2M; Class B Discrete \= 2M Anti-Gravity Repulsorlift/Vectored Drive \+ 2M Armored Trans-Neural Link Pod \+ 1M Pulse Laser Battery (4d8 Radiant) \+ 2M Mecha Beam Saber (10d8 Radiant, Weapon Penetration 10\) \= 7M; Total \= 9 / 9 Usable Mounts exact. VFT Differential Costing: Primary Form (CR 35 Pinnacle \= 163,840 Cr) \+ 80 percent of Alternate Form (0.80 x CR 30 \[40,960 Cr\] \= 32,768 Cr) \= 196,608 Cr (98,304 Cr Pristine Materials; 3,932.16 Cr Annual 2% Upkeep).
+* **LAW-57 Mount, VFT Tax & Differential Pricing Proof:** Large (x2 Scale \= 10 Base Mounts) with vft\_extra\_forms \= 1 (TL 4 Fluid Move-Action shift between Aero-Interceptor and Humanoid Strike Mode) deducts \-10 percent (-0.5 x 2 \= \-1 Mount) Class A VFT transformation tax \= 9 Usable Mounts: Class A Envelope \= 2M Nanocarbon Weave (1 x 2\) \= 2M; Class B Discrete \= 2M Anti-Gravity Repulsorlift/Vectored Drive \+ 2M Armored Trans-Neural Link Pod \+ 1M Pulse Laser Battery (4d8 Radiant) \+ 2M Mecha Beam Saber (10d8 Radiant, Weapon Penetration 10\) \= 7M; Total \= 9 / 9 Usable Mounts exact. VFT Differential Costing: Primary Form (CR 35 Pinnacle \= 163,840 Cr) \+ 80 percent of Alternate Form (0.80 x CR 30 \[40,960 Cr\] \= 32,768 Cr) \= 196,608 Cr (98,304 Cr Pristine Materials; 3,932.16 Cr Annual 2% Upkeep).
 
 {  
   "designation": "Ascendancy VF-9 Sky-Lancer",  
@@ -665,10 +683,11 @@ This specification defines Sub-Module 03 of 06 in the BASTION JSON Validation Su
       "notes": "Humanoid Mode; LAW-02 Weapon Penetration 10"  
     }  
   \],  
-  "hi\_fi\_chroma\_visuals": {  
+  "hi\_fi\_visuals": {  
     "content\_prompt": "15-foot (4.6-meter) Large swept-wing variable-geometry aero-mecha mid-shift into humanoid strike stance, ignited radiant plasma beam saber in right manipulator and wing-root pulse laser pods",  
     "guidance\_prompt": "Solar-gold and alabaster Ascendancy composite hull plating with cobalt thruster plumes",  
     "atmosphere": "High-stratosphere carrier flight deck above sunlit orbital cloudbanks against upper-atmosphere void black",  
-    "max\_resolution": "4k"  
+    "visual\_mode": "HI-FI INK",  
+    "form\_template": "VEHICLE / MECH DESIGN"  
   }  
 }

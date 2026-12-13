@@ -372,7 +372,7 @@ const PerceptionEssenceMovementModal = ({
   const alertPerception = basePerception + alertnessRank + alertnessMod;
   const attuneRank = getNum('skill-meta-attune-rank');
   const attuneMod = getNum('skill-meta-attune-mod');
-  const metaPerception = basePerception + attuneRank + attuneMod;
+  const metaPerception = wisdomTotal + attuneRank + attuneMod;
   const insightRank = getNum('skill-social-insight-rank');
   const insightMod = getNum('skill-social-insight-mod');
   const socialPerception = basePerception + insightRank + insightMod;
@@ -1283,7 +1283,7 @@ const PerceptionEssenceMovementModal = ({
                 <div className="bg-slate-900/80 p-2.5 rounded-lg border border-amber-600/60 shadow-[0_0_10px_rgba(245,158,11,0.1)]">
                   <div className="text-[10px] uppercase font-bold text-amber-400">Meta (Attune)</div>
                   <div className="text-lg font-black text-amber-300">{metaPerception}</div>
-                  <div className="text-[9px] text-amber-400/80">Base + {attuneRank + attuneMod} Attune</div>
+                  <div className="text-[9px] text-amber-400/80">WIS ({wisdomTotal}) + {attuneRank + attuneMod} Attune</div>
                 </div>
 
                 <div className="bg-slate-900/80 p-2.5 rounded-lg border border-emerald-600/60 shadow-[0_0_10px_rgba(16,185,129,0.1)]">
@@ -1293,7 +1293,7 @@ const PerceptionEssenceMovementModal = ({
                 </div>
 
                 <div className="bg-slate-900/80 p-2.5 rounded-lg border border-blue-600/60 shadow-[0_0_10px_rgba(59,130,246,0.1)] col-span-2 sm:col-span-1">
-                  <div className="text-[10px] uppercase font-bold text-blue-400">Tech (Knowledge)</div>
+                  <div className="text-[10px] uppercase font-bold text-blue-400">Tech (Technology)</div>
                   <div className="text-lg font-black text-blue-300">{techPerception}</div>
                   <div className="text-[9px] text-blue-400/80">Base + {techRank + techMod} Tech</div>
                 </div>
@@ -1341,7 +1341,7 @@ const PerceptionEssenceMovementModal = ({
                     <span>🔮</span> Attune — Metaphysical &amp; Psionic Detection
                   </span>
                   <span className="text-[10px] font-mono font-bold text-amber-400 bg-amber-950 px-2 py-0.5 rounded border border-amber-700/50">
-                    Base + Attune
+                    Wisdom + Attune
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-300 leading-relaxed">

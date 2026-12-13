@@ -84,8 +84,8 @@ export const CompanionsTab = () => {
   const activeFunction = FUNCTION_PACKAGES.find(f => f.id === selectedFunctionId) || FUNCTION_PACKAGES[0];
   const activeChassis = CHASSIS_TYPES[activeForm.category] || CHASSIS_TYPES.biological;
 
-  // Budget calculations: Rank 1 = 40 CP, Rank 2+ = +10 CP per rank
-  const cpBudget = 40 + Math.max(0, (rank - 1) * 10);
+  // Budget calculations: LAW-59 / RIP-101 Companion Capacity = 40 CP * Stage
+  const cpBudget = 40 * Math.max(1, Number(rank) || 1);
   const cpSpent = (activeForm.bpCost || activeForm.cpCost || 15) + (activeFunction.bpCost || activeFunction.cpCost || 25);
   const bpBudget = cpBudget;
   const bpSpent = cpSpent;

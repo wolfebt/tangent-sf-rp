@@ -47,7 +47,7 @@ export const CostEconomyWidget = ({
             <Coins size={14} className="text-amber-400 shrink-0" />
             <div>
               <span className="block text-[9px] text-slate-500 uppercase">Credits</span>
-              <span className="text-amber-300 font-bold">{currentCosts.credits.toLocaleString()} Cr</span>
+              <span className="text-amber-300 font-bold">{currentCosts.credits.toLocaleString()} Ꞓ</span>
             </div>
           </div>
         )}
@@ -64,7 +64,7 @@ export const CostEconomyWidget = ({
           <div className="bg-slate-950 p-2 rounded-lg border border-emerald-500/30 flex items-center gap-2">
             <Activity size={14} className="text-emerald-400 shrink-0" />
             <div>
-              <span className="block text-[9px] text-slate-500 uppercase">Action Points</span>
+              <span className="block text-[9px] text-slate-500 uppercase">Award Points</span>
               <span className="text-emerald-300 font-bold">{currentCosts.ap} AP</span>
             </div>
           </div>
@@ -124,7 +124,7 @@ export const CostEconomyWidget = ({
         <div className="space-y-1">
           <label className="block text-[10px] font-bold text-slate-400 uppercase flex items-center gap-1">
             <Coins size={11} className="text-amber-400" />
-            <span>Credits (Cr)</span>
+            <span>Credits (Ꞓ)</span>
           </label>
           <input
             type="number"

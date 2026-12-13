@@ -16,7 +16,8 @@ import {
   ARMOR_MATERIALS,
   ARMOR_MODULES,
   ARMOR_DOWNGRADES,
-  MANUFACTURER_SKINS
+  MANUFACTURER_SKINS,
+  REGIONAL_ENGINEERING_PACKAGES
 } from './tangentConstants.js';
 import { 
   calculateCreditValue, 
@@ -38,6 +39,29 @@ export {
   resolveItemCostDC,
   calculateScrapMassRequired
 };
+
+/**
+ * LAW-51 / LAW-60 Force Field Matrix Points (MP):
+ * Strictly MP = 5 * Field DR (or 5 * Field DR * Scale on vehicles/structures), retiring legacy 2x personal tables.
+ */
+export function calculatePersonalShieldMP(fieldDr = 0, scaleMultiplier = 1) {
+  const dr = Math.max(0, Number(fieldDr) || 0);
+  const scale = Math.max(0.01, Number(scaleMultiplier) || 1);
+  return Math.round(5 * dr * scale);
+}
+
+function resolveRegionalSkinCrMod(skin, { pureCulturalSkin = false, regionalEngineering = null } = {}) {
+  if (pureCulturalSkin) return 0;
+  if (regionalEngineering) {
+    if (typeof regionalEngineering === 'number') return regionalEngineering;
+    const pkg = REGIONAL_ENGINEERING_PACKAGES?.[regionalEngineering];
+    if (pkg) return pkg.crMod || 0;
+  }
+  if (skin && MANUFACTURER_SKINS[skin]) {
+    return MANUFACTURER_SKINS[skin].dcMod || 0;
+  }
+  return 0;
+}
 
 /**
  * Diminishing Returns Armor Stacking:
@@ -113,7 +137,9 @@ export function calculateEquipmentDC({
   eprRating = 0,
   skin,
   metaSockets = 0,
-  isRare = false
+  isRare = false,
+  pureCulturalSkin = false,
+  regionalEngineering = null
 } = {}) {
   const sizeDef = EQUIPMENT_SIZES[size] || EQUIPMENT_SIZES.Small;
   const hasComputerPR = computerPR !== undefined && computerPR !== null && computerPR !== '';
@@ -156,10 +182,8 @@ export function calculateEquipmentDC({
     dc += Number(metaSockets) * 5;
   }
 
-  // Manufacturer Cultural Skin DC modifier (e.g. Coalition -5)
-  if (skin && MANUFACTURER_SKINS[skin]) {
-    dc += MANUFACTURER_SKINS[skin].dcMod;
-  }
+  // Manufacturer Cultural Skin / LAW-60 Regional Engineering CR modifier
+  dc += resolveRegionalSkinCrMod(skin, { pureCulturalSkin, regionalEngineering });
 
   // Regional rarity
   if (isRare) {
@@ -253,7 +277,9 @@ export function calculateWeaponDC({
   skin,
   metaRanks = 0,
   tl = 3,
-  isRare = false
+  isRare = false,
+  pureCulturalSkin = false,
+  regionalEngineering = null
 } = {}) {
   let dc = (baseDC !== undefined && baseDC !== null && baseDC !== '' && !Number.isNaN(Number(baseDC)))
     ? Number(baseDC)
@@ -298,10 +324,8 @@ export function calculateWeaponDC({
     dc = Math.max(dc, metaCR) + (dc > 15 ? dc - 15 : 0);
   }
 
-  // Manufacturer Cultural Skin DC modifier
-  if (skin && MANUFACTURER_SKINS[skin]) {
-    dc += MANUFACTURER_SKINS[skin].dcMod;
-  }
+  // Manufacturer Cultural Skin / LAW-60 Regional Engineering CR modifier
+  dc += resolveRegionalSkinCrMod(skin, { pureCulturalSkin, regionalEngineering });
 
   // Regional rarity
   if (isRare) {
@@ -516,7 +540,9 @@ export function calculateArmorDC({
   modules = [],
   downgrades = [],
   skin,
-  isRare = false
+  isRare = false,
+  pureCulturalSkin = false,
+  regionalEngineering = null
 } = {}) {
   let dc = 15;
   if (baseDC !== undefined && baseDC !== null && !isNaN(baseDC)) {
@@ -560,10 +586,8 @@ export function calculateArmorDC({
     });
   }
 
-  // Manufacturer Cultural Skin DC modifier
-  if (skin && MANUFACTURER_SKINS[skin]) {
-    dc += MANUFACTURER_SKINS[skin].dcMod;
-  }
+  // Manufacturer Cultural Skin / LAW-60 Regional Engineering CR modifier
+  dc += resolveRegionalSkinCrMod(skin, { pureCulturalSkin, regionalEngineering });
 
   // Regional rarity
   if (isRare) {

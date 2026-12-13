@@ -53,7 +53,8 @@ export const COMPLEXITY_TIERS_V6 = Object.freeze([
   { minCr: 35, maxCr: 39, label: 'Pinnacle / Vanguard Prototype', benchmarkCr: 35, benchmarkCredits: 163840 },
   { minCr: 40, maxCr: 44, label: 'Legendary / Polity Flagship', benchmarkCr: 40, benchmarkCredits: 655360 },
   { minCr: 45, maxCr: 49, label: 'Mythic / Precursor Relic', benchmarkCr: 45, benchmarkCredits: 2621440 },
-  { minCr: 50, maxCr: 59, label: 'Transcendent / Citadel Asset', benchmarkCr: 50, benchmarkCredits: 10485760 },
+  { minCr: 50, maxCr: 54, label: 'Transcendent / Citadel Asset', benchmarkCr: 50, benchmarkCredits: 10485760 },
+  { minCr: 55, maxCr: 59, label: 'Ascendant (Apex / Super-Capital)', benchmarkCr: 55, benchmarkCredits: 41943040 },
   { minCr: 60, maxCr: 79, label: 'Sovereign Playable Ceiling', benchmarkCr: 60, benchmarkCredits: 167772160 },
   { minCr: 80, maxCr: 999, label: 'Plot-Scale Megastructure', benchmarkCr: 80, benchmarkCredits: 42949672960 }
 ]);
@@ -1117,5 +1118,99 @@ export function validateAssetValuation(enteredCR, enteredCost, microMods = 0) {
     wealthScoreRequired: dc,
     financialStatusTier: wsStatus?.name || 'Standard'
   };
+}
+
+/**
+ * LAW-60 / RIP-102 Unified Cross-Forge Valuation (Highest-Complexity + Disconnected Component Credit Summation).
+ * Replaces additive +CR module stacking across all 7 crafting frameworks.
+ * @param {object} params
+ * @param {number} [params.hostBaseCr=10] - Base chassis/frame Crafting CR
+ * @param {Array<number>} [params.integratedComponentCrs=[]] - CRs of components integrated into the chassis complexity
+ * @param {Array<number|{ cr: number, creditValue?: number, count?: number }>} [params.disconnectedComponents=[]] - External/socketed/modular components summed at 100% standalone Credit Value
+ * @param {Array<number|{ cr: number, creditValue?: number, count?: number }>} [params.zeroSocketComponents=[]] - Hard-wired 0-socket components carrying +25% Integration Credit Surcharge on standalone value
+ * @param {boolean} [params.isMultiFormVft=false] - Multi-Form VFT pricing (100% highest form + 80% each additional form + shared disconnected once)
+ * @param {Array<number>} [params.additionalFormHostCrs=[]] - Additional VFT form chassis CRs
+ * @param {number} [params.regionalEngineeringCrMod=0] - Optional LAW-60 Regional Engineering Package CR modifier (+1/+2 CR or -5 CR Outworlds Jury-Rigged)
+ * @returns {object}
+ */
+export function calculateCrossForgeValuation({
+  hostBaseCr = 10,
+  integratedComponentCrs = [],
+  disconnectedComponents = [],
+  zeroSocketComponents = [],
+  isMultiFormVft = false,
+  additionalFormHostCrs = [],
+  regionalEngineeringCrMod = 0
+} = {}) {
+  const allHostCrs = [Number(hostBaseCr) || 0, ...(Array.isArray(integratedComponentCrs) ? integratedComponentCrs.map(Number) : [])].filter(Number.isFinite);
+  const maxHostCr = Math.max(0, ...allHostCrs);
+  const hostComplexityCr = Math.max(0, Math.round(maxHostCr + (Number(regionalEngineeringCrMod) || 0)));
+
+  let hostCreditValue = calculateCreditValue(hostComplexityCr);
+  let vftAdditionalFormsValue = 0;
+
+  if (isMultiFormVft && Array.isArray(additionalFormHostCrs) && additionalFormHostCrs.length > 0) {
+    const formValues = [
+      hostCreditValue,
+      ...additionalFormHostCrs.map((cr) => calculateCreditValue(Math.max(0, Math.round((Number(cr) || 0) + (Number(regionalEngineeringCrMod) || 0)))))
+    ].sort((a, b) => b - a);
+    hostCreditValue = formValues[0];
+    vftAdditionalFormsValue = formValues.slice(1).reduce((sum, v) => sum + Math.round(v * 0.8), 0);
+  }
+
+  const resolveItemCredits = (item) => {
+    if (typeof item === 'number') return calculateCreditValue(item);
+    if (item && typeof item === 'object') {
+      const count = Math.max(1, Number(item.count) || 1);
+      const unitVal = item.creditValue !== undefined ? Number(item.creditValue) : calculateCreditValue(item.cr ?? item.craft_cr ?? 0);
+      return unitVal * count;
+    }
+    return 0;
+  };
+
+  const disconnectedCreditValue = (Array.isArray(disconnectedComponents) ? disconnectedComponents : [])
+    .reduce((sum, item) => sum + resolveItemCredits(item), 0);
+
+  const zeroSocketCreditValue = (Array.isArray(zeroSocketComponents) ? zeroSocketComponents : [])
+    .reduce((sum, item) => sum + Math.round(resolveItemCredits(item) * 1.25), 0);
+
+  const totalCreditValue = Math.round(hostCreditValue + vftAdditionalFormsValue + disconnectedCreditValue + zeroSocketCreditValue);
+
+  return {
+    hostComplexityCr,
+    hostCreditValue,
+    vftAdditionalFormsValue,
+    disconnectedCreditValue,
+    zeroSocketCreditValue,
+    totalCreditValue,
+    complexityTier: getComplexityTierV6(hostComplexityCr),
+    pristineMaterialCost: calculateMaterialCost(totalCreditValue),
+    scrapMassRequired: calculateScrapMassRequired(totalCreditValue)
+  };
+}
+
+/**
+ * LAW-60 Operational Complexity Gate mapping Item CR 1-for-1 to LAW-56 Skill-Stage Tiers.
+ * @param {number} itemCr
+ * @returns {{ cr: number, stage: string, requiredSkillRank: number }}
+ */
+export function getOperationalComplexityGate(itemCr = 0) {
+  const cr = Math.max(0, Math.round(Number(itemCr) || 0));
+  if (cr < 15) {
+    return { cr, stage: cr < 5 ? 'Scrap' : cr < 10 ? 'Untrained' : 'Novice', requiredSkillRank: 0 };
+  }
+  if (cr <= 19) {
+    return { cr, stage: 'Trained', requiredSkillRank: 6 };
+  }
+  if (cr <= 24) {
+    return { cr, stage: 'Expert', requiredSkillRank: 11 };
+  }
+  if (cr <= 29) {
+    return { cr, stage: 'Master', requiredSkillRank: 16 };
+  }
+  if (cr <= 34) {
+    return { cr, stage: 'Grand Master', requiredSkillRank: 21 };
+  }
+  return { cr, stage: 'Pinnacle+', requiredSkillRank: 26 };
 }
 

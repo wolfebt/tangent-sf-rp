@@ -37,7 +37,7 @@ faction_subdivisions:
   - Impyrium (Logistics)
   - Syndicate (Supply)
 essential_skills:
-  - Knowledge (Technology)
+  - Technology
   - Knowledge (Appraisal)
   - Knowledge (Logistics)
   - Barter
@@ -112,7 +112,7 @@ A resourceful individual who manages supplies, equipment, and finances.
 
 - **Core Concept:** Economy / Support / Logistics
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Technology), Knowledge (Appraisal), Knowledge (Logistics), Barter
+- **Essential Skills (4 at Rank 6 — 24 CP):** Technology, Knowledge (Appraisal), Knowledge (Logistics), Barter
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Administrator), Vocation (Transporter), Knowledge (Computers), Diplomacy, Knowledge (Trade), Vocation (Salvager)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Resourceful, Master of Logistics
 - **Recommended Occupations:** Merchant, Soldier

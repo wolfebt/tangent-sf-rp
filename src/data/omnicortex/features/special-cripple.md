@@ -24,10 +24,10 @@ benefit: >-
   When landing a Sneak Attack, you may forgo rolling your bonus Sneak Attack
   damage dice (retaining weapon damage and your +Intellect Modifier precision
   bonus) to either force the target to drop their held weapon or disable one of
-  their arms / manipulators until clinically treated (CR 15 Knowledge
-  [Medicine]), repaired (Vocation [Mechanic / Engineer]), or restored via
-  Metaphysics (targets with Unbreakable Skeleton in 1.08.GeneralFeatures.N_Z are
-  immune to bone-fracture limb disablement).
+  their arms / manipulators until clinically treated (CR 15 Medicine), repaired
+  (Vocation [Mechanic / Engineer]), or restored via Metaphysics (targets with
+  Unbreakable Skeleton in 1.08.GeneralFeatures.N_Z are immune to bone-fracture
+  limb disablement).
 effect: >-
   Trade Sneak Attack bonus damage dice to force weapon drop or disable one
   target arm or manipulator until treated or repaired
@@ -47,8 +47,8 @@ mechanic: >-
   When landing a *Sneak Attack*, you may forgo rolling your bonus *Sneak Attack*
   damage dice (retaining weapon damage and your +Intellect Modifier precision
   bonus) to either force the target to **drop their held weapon** or **disable
-  one of their arms / manipulators** until clinically treated (**CR 15 Knowledge
-  [Medicine]**), repaired (**Vocation [Mechanic / Engineer]**), or restored via
+  one of their arms / manipulators** until clinically treated (**CR 15
+  Medicine**), repaired (**Vocation [Mechanic / Engineer]**), or restored via
   Metaphysics (targets with **Unbreakable Skeleton** in 1.08.GeneralFeatures.N_Z
   are immune to bone-fracture limb disablement).
 source_doc: operator/features/1.08.SpecialFeatures
@@ -64,4 +64,4 @@ schema_version: v6.309
 A debilitating strike aimed at wrist tendons, weapon grips, or limb actuator servos.
 
 ## Mechanics & Benefit
-When landing a *Sneak Attack*, you may forgo rolling your bonus *Sneak Attack* damage dice (retaining weapon damage and your +Intellect Modifier precision bonus) to either force the target to **drop their held weapon** or **disable one of their arms / manipulators** until clinically treated (**CR 15 Knowledge [Medicine]**), repaired (**Vocation [Mechanic / Engineer]**), or restored via Metaphysics (targets with **Unbreakable Skeleton** in 1.08.GeneralFeatures.N_Z are immune to bone-fracture limb disablement).
+When landing a *Sneak Attack*, you may forgo rolling your bonus *Sneak Attack* damage dice (retaining weapon damage and your +Intellect Modifier precision bonus) to either force the target to **drop their held weapon** or **disable one of their arms / manipulators** until clinically treated (**CR 15 Medicine**), repaired (**Vocation [Mechanic / Engineer]**), or restored via Metaphysics (targets with **Unbreakable Skeleton** in 1.08.GeneralFeatures.N_Z are immune to bone-fracture limb disablement).

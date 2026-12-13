@@ -43,7 +43,7 @@ essential_skills:
   - 'Discipline: Entropy (Order)'
 supporting_skills:
   - Alertness
-  - Knowledge (Medicine)
+  - Medicine
   - Vocation (Handler)
   - Knowledge (Nature)
   - Attune
@@ -118,7 +118,7 @@ A protector of forests and natural habitats, skilled in both magic and combat to
 - **Core Concept:** Hybrid (Magic/Melee) / Defender
 - **Key Attributes (25 CP):** Wisdom (+3 Primary — 15 CP), Strength or Agility (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Athletics, Stealth, Knowledge (Survival), Discipline: Entropy (Order)
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Alertness, Knowledge (Medicine), Vocation (Handler), Knowledge (Nature), Attune, Melee
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Alertness, Medicine, Vocation (Handler), Knowledge (Nature), Attune, Melee
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Guardian's Ward, Nature's Wrath
 - **Recommended Occupations:** Adept, Scout
 - **Recommended Origins:** Agricultural, Enlightened, Hostile

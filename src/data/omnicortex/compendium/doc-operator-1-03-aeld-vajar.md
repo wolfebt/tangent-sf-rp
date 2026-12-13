@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.aeld.vajar (wilder)","mechanics"]
-updatedAt: "2026-12-09T06:47:28.808Z"
+updatedAt: "2026-12-13T11:10:30.678Z"
 costs:
   bp: 0
   credits: 0
@@ -38,20 +38,24 @@ sockets:
   allocated: []
 ---
 
-# **1.03.Aeld.Vajar — VAJAR (WILDER AELD)**
+
+
+# ***1.03.AELD.VAJAR***
+
+## ***VAJAR (WILDER AELD)***
 
 * **Consolidation Queue ID:** Q-028 (\[SPECIES ENTRY 05 OF 83 — CLEAN EDITION\] \| Catalog Tag: `*`)  
-* **Compendium Path:** [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM/operator/species/aeld/](https://drive.google.com/drive/folders/1odAGS6mnqkjfM0hww6ZNqw8EUV8hhhTU) \-\> 1.03.Aeld.Vajar (Wilder)  
+* **Compendium Path:** [Tangent SFRP v1.0/operator/species/aeld/](https://drive.google.com/drive/folders/1odAGS6mnqkjfM0hww6ZNqw8EUV8hhhTU) \-\> 1.03.Aeld.Vajar (Wilder)  
 * **Parent Lineage Hub & Canonical Authorities:** [1.03.Aeld (Aeld Base Heritage)](https://docs.google.com/document/d/18xvlW8VnXFsJgk7fO7u2LjTscgL7zpDvg9JVF9OEUMc/edit) (Q-023), [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022), [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
 * **Tribal Polity & Ecological Cross-References:** [1.04.AeldProvidence.VajarTribes](https://docs.google.com/document/d/1ni1TpHBSQOkqOe7jhb9PUjn1Qh18Obm4l17TaEFIakI/edit) (Q-132, \+0 WS, [1.04.AeldProvidence](https://docs.google.com/document/d/1MilKb-HWRGnlS1HgiCz9ymmCnsqPYXAQU6v5-y7RuYw/edit)), [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit), and [4.00 METAPHYSICS](https://docs.google.com/document/d/1O6xCWxVOQKsvJMwpFPY6v_e7R7vGEFX4TJJaPu1mCMY/edit)
 
-## **I. Wilder Aeld Straight-CP Package Breakdown Matrix**
+# ***I. WILDER AELD STRAIGHT-CP PACKAGE BREAKDOWN MATRIX***
 
 | Species / Subspecies Build | Chassis (Cost) | Attribute Modifiers (+5 CP per \+1) | Species Skills (1 CP / Rank) | Lineage Features & Traits | Stigma / Flaws | Net CP Cost |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | **Vajar — Wilder Aeld** (Q-028, \[05 of 83\]) | Humanoid (0 CP) | \+2 Any Attributes \[10 CP\] | \+10 Any Skills \[10 CP\] *(Creation Cap Rank 11\)* | *Awakened (Nature, Charisma)* \[2 CP\], *Ageless* \[2 CP\], *Sleepless (and Immune to Sleep Effects)* \[2 CP\], *Alternate Forms (Advanced Animal — Special Ability)* \[2 CP\], *Mutation (Animalistic)* \[3 CP\] | Feral (-4 CP), Xeno (-2 CP) | **25 CP** |
 
-## **II. Narrative Overview**
+# ***II. NARRATIVE OVERVIEW***
 
 The Wild Aeld represent an ancient, untamed line of the Aeld people, originating from the far side of the Reach. Separated for millennia from their more settled cousins, these Aeld have maintained a deep, almost instinctual connection to the raw forces of nature, which permeates every aspect of their society and physiology.
 
@@ -59,7 +63,7 @@ A defining characteristic of this lineage is their natural, powerful affinity fo
 
 Even in their humanoid form, the Wild Aeld are never entirely free from their bestial connection. Each member of this ancient line permanently possesses at least one physical animal trait. This mark is a constant, subtle reminder of their shifting nature, often taking the form of heightened senses (such as the sharp, amber eyes of a predator), small but distinct physical features (like tufted ears or a fine coat of fur along the forearms), or unique physiological adaptations (such as enhanced musculature for leaping or slightly elongated teeth). This permanent trait is typically present from birth and helps to classify a Wilder Aeld's primary affinity, often guiding their role within the tribe and influencing the animal forms they most frequently adopt.
 
-## **III. Core Identity, Primal Pack Sociology, Dual Primal & Geothermal Traditions & Totemic Naming**
+# ***III. CORE IDENTITY, PRIMAL PACK SOCIOLOGY, DUAL PRIMAL & GEOTHERMAL TRADITIONS & TOTEMIC NAMING***
 
 * **Official Designation & Colloquialisms:** [The Vajar Primalcy / The Vajar Tribes](https://docs.google.com/document/d/1ni1TpHBSQOkqOe7jhb9PUjn1Qh18Obm4l17TaEFIakI/edit) (*Wilder Aeld / The Wild Hunt / Skin-Walkers*)  
 * **Archetype:** Theocratic Tribalism, Primal Meritocracy, & Nomadic Pack Chiefdoms  
@@ -70,7 +74,7 @@ Even in their humanoid form, the Wild Aeld are never entirely free from their be
 * **Dual Bioluminescent Canopy & Geothermal Rune-Iron Material Traditions (TL 1 Narrative Baseline & LAW-32 / LAW-34 / LAW-35 Calibration):** Across their primeval worlds, Wilder packs express two complementary TL 1 material traditions unified by ML 4 Metaphysics ([1.04.AeldProvidence.VajarTribes](https://docs.google.com/document/d/1ni1TpHBSQOkqOe7jhb9PUjn1Qh18Obm4l17TaEFIakI/edit) Q-132): deep-canopy packs shun metallurgy to hand-craft weapons, tools, and shelters from living ironwood, obsidian, flint, bone, cured hides, woven plant fibers, and natural biotoxins, while *Vea'Sura* Iron-Circle runesmiths fold naturally surfaced volcanic-vent ores and shed bone over geothermal magma into rune-etched *Alchemical Steel* and morphic *Shifter's Plate* without industrial strip-mining. Under **LAW-32**, **LAW-34**, and **LAW-35**, playable Vajar Operators enter play at the universal **personal TL 3 / ML 3** baseline at **0 CP** (wielding lower-TL **TL 1** primal and rune-forged gear with **0 unfamiliarity penalty** per **LAW-35**), receive an **Operator Upgrade Suggestion** for **High Meta (+10 CP \-\> personal ML 4, Rank 8 Focus cap)**, and may voluntarily claim **Technologically Impaired / Low Tech (+20 CP at personal TL 1, or \+10 CP at TL 2\)** from the **Species & Faction TL / ML Choice Bank**, which is **100% exempt** from the \+10 CP Personal Hindrance Cap (**LAW-34**).  
 * **Totemic & Rite-of-Passage Naming:** Vajar pair primal sylvan birth names with natal bestial-affinity markers and Rite-of-Passage hunt epithets earned upon mastering their first full animal shift (*Apex Stalker*, *Grove-Singer*, *Skin-Dancer*, *Canopy Scout*, *Fang-Bearer*).
 
-## **IV. 13-Field Compact Species Stat Block & Mechanics**
+# ***IV. 13-FIELD COMPACT SPECIES STAT BLOCK & MECHANICS***
 
 * **CP Cost:** **25 CP**  
 * **Description:** Ancient, untamed primal Aeld originating beyond the Reach, replacing settled Aeld arcane heritage with innate Charisma-governed Nature metaphysics, biological immortality, sleepless vigilance, rite-of-passage animal shapeshifting, and a permanent natal animalistic mutation.  
@@ -95,14 +99,14 @@ Even in their humanoid form, the Wild Aeld are never entirely free from their be
 * **Recommended Features (-1 CP Species Discount \-\> 2 CP instead of 3 CP, stacking with Faction, Origin, and Occupation discounts down to a 1 CP minimum floor; [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)):**  
   * Acute Sense (*Acute Senses*; [1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Adapted (Arboreal) ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), Companion (*Animal Companion*; [1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Camouflage ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), Combat Reflexes ([1.08.CombatFeatures](https://docs.google.com/document/d/1EVVITcnpyDTn-zFQ3ZSxIRLyBvWfu7vHrIxf6dMtrMw/edit)), Danger Sense ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Natural Weapons (Claws/Bite) ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Regeneration ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Wild Speech (*Speak with Animals*; [1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Naturalist / Self Sufficient (*Survival Expertise*; [1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit)), Tracker (*Track*; [1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit)), Nimble Moves (*Wilderness Stride*; [1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit)).
 
-## **V. Aesthetic Profile: The Primitive Shifters (HI-FI INK & HI-FI INK)**
+# ***V. AESTHETIC PROFILE: THE PRIMITIVE SHIFTERS (CRISP & TRI-MODAL HI-FI)***
 
-### **1\. Core Design Philosophy**
+## ***1\. CORE DESIGN PHILOSOPHY***
 
 * **The Structure:** Graceful yet rugged, 6+ ft / 1.83+ m tall. Enhanced musculature, slight fur patches, or slit pupils.  
 * **The Motif:** True Primal Existence. Tech Level 1\. A deep, instinctual bond with nature that rejects civilization and technology entirely.
 
-### **2\. Setting Style Description (HI-FI INK — \[CONTENT PROMPT\])**
+## ***2\. SETTING STYLE DESCRIPTION (CRISP — \[CONTENT PROMPT\])***
 
 * **Context:** Dense Primeval Forests, Tribal Encampments, Ancient Groves. A Vajar hunter stalking through undergrowth.  
 * **Intent:** To portray a genuinely primitive species with powerful magical shapeshifting; no hidden tech.  
@@ -110,22 +114,22 @@ Even in their humanoid form, the Wild Aeld are never entirely free from their be
 * **Palette:** Deep Forest Greens, Earth Tones (Mud, Bark, Stone, Living Wood, Bone), Autumnal Oranges, disrupted only by the natural glow of magic or bioluminescence (Glowing Runes).  
 * **Philosophy:** "Nature is the Machine." Enhancing simple materials with high-level metaphysics.
 
-### **3\. Guidance & Atmosphere Tokens (\[GUIDANCE PROMPT\])**
+## ***3\. GUIDANCE & ATMOSPHERE TOKENS (\[GUIDANCE PROMPT\])***
 
 * **Atmosphere:** Untamed, Primal, Glowing Forest, Ancient Nature Power, Bioluminescent flora, Mist-shrouded canopy.  
 * **Lighting:** Dappled sunlight filtering through leaves, firelight from campfires, bioluminescent neon glow from flora, deep shadows.  
 * **Architecture / Tech:** Primitive Tech Level 1\. Weapons are hand-crafted from ironwood, bone, obsidian, and flint. Simple leather bindings. Shelters are natural caves or woven living branches. Deep-canopy packs eschew metalworking in favor of living wood and volcanic glass, while Vea'Sura Iron-Circle hearths shape geothermal rune-iron without industrial furnaces.  
 * **Fashion:** Real furs, cured leathers, woven plant fibers. Ornaments of bone, feathers, and carved wood. War paint using natural pigments.
 
-### **4\. Rendering & Visual Direction (\[RENDERING PROMPT\] — HI-FI INK Protocol)**
+## ***4\. RENDERING & VISUAL DIRECTION (\[RENDERING PROMPT\] — HI-FI CHROMA OPTIONAL PAINTED REALISM / COVER ART; DEFAULT: HI-FI INK)***
 
-*(This block governs the photorealistic HI-FI INK visual style for Wilder Aeld concepts; for companion HI-FI INK and HI-FI INK turnaround suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section IV and* [1.04.AeldProvidence.VajarTribes](https://docs.google.com/document/d/1ni1TpHBSQOkqOe7jhb9PUjn1Qh18Obm4l17TaEFIakI/edit) *Section VIII. Do not add conflicting rendering tokens in sub-prompts.)*
+*(This block governs the optional HI-FI CHROMA (Painted Realism / Cover Art) visual style (default visual mode is HI-FI INK per 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE) for Wilder Aeld concepts; for companion HI-FI INK (Default) and HI-FI SKETCH (Optional) turnaround suites, see* [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) *Section IV and* [1.04.AeldProvidence.VajarTribes](https://docs.google.com/document/d/1ni1TpHBSQOkqOe7jhb9PUjn1Qh18Obm4l17TaEFIakI/edit) *Section VIII. Do not add conflicting rendering tokens in sub-prompts.)*
 
-* **Rendering:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
-* **Negative Prompt:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
+* **Rendering:** Photorealistic Cinematic Art, high-fidelity physically based rendering, lineless rendering, volumetric dappled canopy sunlight, bioluminescent flora glow, organic fur, cured leather, and living-wood micro-textures, realistic anatomy, detailed musculature, chiaroscuro, low-key lighting, rich **void black** shadows, soft shadow transitions, deep indigo and emerald rim lighting, subsurface scattering, cinematic composition, rule of thirds.  
+* **Negative Prompt:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.  
 * **Subject-Specific Negative Tokens (Bioluminescent Primal Lore Guardrails):** blasters, plasma rifles, cybernetic implants, holoscreens, synthetic polymers, mechanized industrial armor, concrete urban skylines, exposed wires, low resolution, pixelated.
 
-## **VI. Common Personas**
+# ***VI. COMMON PERSONAS***
 
 * **The Apex Stalker:** A hunter whose animalistic traits dominate their humanoid form. Possesses slit pupils and tufted ears, wearing real furs and wielding a jagged obsidian spear.  
 * **The Grove-Singer:** A spiritual guide deeply connected to the forest's metaphysics. Adorned in living wood, autumn leaves, and war paint made from bioluminescent natural pigments.  

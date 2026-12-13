@@ -39,7 +39,7 @@ faction_subdivisions:
 essential_skills:
   - Vocation (Architect)
   - Vocation (Engineer)
-  - Knowledge (Technology)
+  - Technology
   - Knowledge (Physics)
 supporting_skills:
   - Knowledge (Computers)
@@ -60,7 +60,7 @@ signature_traits: *ref_0
 traits: *ref_0
 signature_features_detail:
   - name: Macro-Engineering
-    prerequisite: 'Knowledge (Technology) 6, Vocation (Architect or Engineer) 6'
+    prerequisite: 'Technology 6, Vocation (Architect or Engineer) 6'
     benefit: >-
       Halve construction timelines (2x build speed) and reduce structural
       material Wealth CR by 2 on planetary bases, habitats, and capital hulls.
@@ -110,7 +110,7 @@ Skilled in the design and upkeep of infrastructure.
 
 - **Core Concept:** Builder / Support / Utility
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Vocation (Architect), Vocation (Engineer), Knowledge (Technology), Knowledge (Physics)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Vocation (Architect), Vocation (Engineer), Technology, Knowledge (Physics)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Computers), Knowledge (Culture), Knowledge (Logistics), Academics, Vocation (Administrator), Knowledge (Nature)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Macro-Engineering, Coordination
 - **Recommended Occupations:** Builder, Scholar
@@ -121,7 +121,7 @@ Skilled in the design and upkeep of infrastructure.
 ## Recommended Signature Features (1.02.SignatureFeatures)
 
 ### Macro-Engineering (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 6, Vocation (Architect or Engineer) 6
+- **Prerequisite:** Technology 6, Vocation (Architect or Engineer) 6
 - **Classification:** General
 - **Benefit / Effect:** Halve construction timelines (2x build speed) and reduce structural material Wealth CR by 2 on planetary bases, habitats, and capital hulls.
 

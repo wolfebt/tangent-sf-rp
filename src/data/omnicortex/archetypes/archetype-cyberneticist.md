@@ -36,8 +36,8 @@ faction_subdivisions:
   - Syndicate (Augmentation Clinics)
   - Mekan (Integration)
 essential_skills:
-  - Knowledge (Medicine)
-  - Knowledge (Technology)
+  - Medicine
+  - Technology
   - Knowledge (Science — Biology Specialty)
   - Vocation (Engineer)
 supporting_skills:
@@ -59,13 +59,13 @@ signature_traits: *ref_0
 traits: *ref_0
 signature_features_detail:
   - name: Cybernetic Enhancement
-    prerequisite: Knowledge (Technology) 1
+    prerequisite: Technology 1
     benefit: >-
       Reduce hardware acquisition and surgical installation Wealth CR for
       personal and squad Augmentations by 5 (LAW-13).
     notes: General
   - name: Biomechanical Integration
-    prerequisite: Knowledge (Technology) 1
+    prerequisite: Technology 1
     benefit: >-
       Installed cybernetic implants reduce Augmentation Stigma social/attunement
       penalties by 2 points and never penalize metaphysical healing received
@@ -111,7 +111,7 @@ Specialist in creating, repairing, and modifying cybernetic enhancements.
 
 - **Core Concept:** Healer / Crafter / Buffer
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Agility (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Medicine), Knowledge (Technology), Knowledge (Science — Biology Specialty), Vocation (Engineer)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Medicine, Technology, Knowledge (Science — Biology Specialty), Vocation (Engineer)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Computers), Vocation (Electrician), Vocation (Mechanic), Academics, Knowledge (Investigation), Insight
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Cybernetic Enhancement, Biomechanical Integration
 - **Recommended Occupations:** Specialist, Builder
@@ -122,11 +122,11 @@ Specialist in creating, repairing, and modifying cybernetic enhancements.
 ## Recommended Signature Features (1.02.SignatureFeatures)
 
 ### Cybernetic Enhancement (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 1
+- **Prerequisite:** Technology 1
 - **Classification:** General
 - **Benefit / Effect:** Reduce hardware acquisition and surgical installation Wealth CR for personal and squad Augmentations by 5 (LAW-13).
 
 ### Biomechanical Integration (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 1
+- **Prerequisite:** Technology 1
 - **Classification:** General
 - **Benefit / Effect:** Installed cybernetic implants reduce Augmentation Stigma social/attunement penalties by 2 points and never penalize metaphysical healing received (LAW-13).

@@ -33,8 +33,8 @@ benefit: >-
   Augmentation Stigma/rejection penalties by -2 steps.
 effect: >-
   Surgical conditioning for military/industrial Heavy Augmentations (+50
-  cumulative Node tolerance & -2 Stigma steps; straight CP + mandatory EUFT
-  Cr/WS per LAW-13)
+  cumulative Node tolerance & -2 Stigma steps; straight CP + mandatory EUFT Ꞓ/WS
+  per LAW-13)
 costs:
   cp: 3
   bp: 3
@@ -63,7 +63,7 @@ mechanic: >-
 rules: >-
   **Special (LAW-13 Straight-CP & Mandatory EUFT Hardware Cost):** All installed
   Heavy Augmentations require their full **Straight CP Build Cost** for
-  permanent capability upgrades alongside their mandatory **EUFT Credit (Cr) /
+  permanent capability upgrades alongside their mandatory **EUFT Credits (Ꞓ) /
   Wealth Score (WS)** hardware and surgical cost (zero free CP allotments).
 source_doc: operator/features/1.08.SpecialFeatures
 schema_version: v6.309
@@ -81,4 +81,4 @@ The character has conditioned their skeletal frame and central nervous system to
 You are physiologically compatible with military and industrial **Heavy-class Augmentations** in 2.00.Augmentations (unlocking high-load subdermal Cybernetic Domain Armor DR, heavy myomer Strength actuators, and multi-Socket integrated ordnance, though visible heavy chrome may impose social stigma or Disguise penalties in anti-cybernetic jurisdictions). Your safe implantation tolerance expands to **+50 cumulative Anatomical Nodes** (5 Sockets) and reduces Augmentation Stigma/rejection penalties by **-2 steps**.
 
 ## Special Rules
-**Special (LAW-13 Straight-CP & Mandatory EUFT Hardware Cost):** All installed Heavy Augmentations require their full **Straight CP Build Cost** for permanent capability upgrades alongside their mandatory **EUFT Credit (Cr) / Wealth Score (WS)** hardware and surgical cost (zero free CP allotments).
+**Special (LAW-13 Straight-CP & Mandatory EUFT Hardware Cost):** All installed Heavy Augmentations require their full **Straight CP Build Cost** for permanent capability upgrades alongside their mandatory **EUFT Credits (Ꞓ) / Wealth Score (WS)** hardware and surgical cost (zero free CP allotments).

@@ -21,12 +21,13 @@ description: >-
   The companion is no mere pet or service drone, but an attuned metaphysical
   extension of the character's own will and aura.
 benefit: >-
-  Your Companion gains +20 Character Points (+20 CP) added to its Cohort
-  construction budget, and you intuitively know the exact compass direction and
-  distance to your familiar at all times while on the same plane of existence.
+  Your Companion gains +20 Character Points (+20 CP) added to your Companion
+  Capacity (expanding either pullable Bestiary creature CP or Union Surplus CP),
+  and you intuitively know the exact compass direction and distance to your
+  familiar at all times while on the same plane of existence.
 effect: >-
-  Empathically linked Companion (+20 CP added to Companion budget); intuitively
-  know exact compass direction and distance on same plane
+  Empathically linked Companion (+20 CP added to Companion Capacity);
+  intuitively know exact compass direction and distance on same plane
 costs:
   cp: 3
   bp: 3
@@ -45,9 +46,10 @@ modifiers:
 keywords: 'familiar, special, special-feature, feature:, empathically, linked'
 negative_keywords: 'incompetent, untrained, vulnerable'
 mechanic: >-
-  Your *Companion* gains **+20 Character Points (+20 CP)** added to its Cohort
-  construction budget, and you intuitively know the exact compass direction and
-  distance to your familiar at all times while on the same plane of existence.
+  Your *Companion* gains **+20 Character Points (+20 CP)** added to your
+  Companion Capacity (expanding either pullable Bestiary creature CP or Union
+  Surplus CP), and you intuitively know the exact compass direction and distance
+  to your familiar at all times while on the same plane of existence.
 source_doc: operator/features/1.08.SpecialFeatures
 schema_version: v6.309
 ---
@@ -61,4 +63,4 @@ schema_version: v6.309
 The companion is no mere pet or service drone, but an attuned metaphysical extension of the character's own will and aura.
 
 ## Mechanics & Benefit
-Your *Companion* gains **+20 Character Points (+20 CP)** added to its Cohort construction budget, and you intuitively know the exact compass direction and distance to your familiar at all times while on the same plane of existence.
+Your *Companion* gains **+20 Character Points (+20 CP)** added to your Companion Capacity (expanding either pullable Bestiary creature CP or Union Surplus CP), and you intuitively know the exact compass direction and distance to your familiar at all times while on the same plane of existence.

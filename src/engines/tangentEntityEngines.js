@@ -1509,8 +1509,20 @@ export function computeModularCharacterStats(formData) {
 // ═══════════════════════════════════════════════════════════
 
 /**
- * Calculates BP usage for a Companion based on packages and custom allocations.
+ * Calculates CP/BP usage and LAW-59 / RIP-101 Companion Capacity (40 CP x Stage + Bond Sub-Features).
  */
+const COMPANION_SIZE_ORDER = [
+  'Miniscule', 'Fine', 'Diminutive', 'Tiny', 'Small', 'Medium',
+  'Large', 'Huge', 'Gargantuan', 'Colossal', 'Enormous', 'Titanic',
+  'Super Gargantuan', 'Mega Colossal'
+];
+
+export function getCompanionStageMaxSize(stage = 1) {
+  const s = Math.max(1, Math.round(Number(stage) || 1));
+  const maxIdx = s <= 2 ? 6 : Math.min(COMPANION_SIZE_ORDER.length - 1, 4 + s);
+  return COMPANION_SIZE_ORDER[maxIdx];
+}
+
 export function calculateCompanionBP({
   form = 'canine',
   functions = ['guardian_attack'],
@@ -1518,38 +1530,45 @@ export function calculateCompanionBP({
   extraFeatures = [],
   bonds = [],
   size = 'Medium',
-  companionRank = 1
+  companionRank = 1,
+  companionStage,
+  baseCreatureCp = null,
+  unionSurplusCp = null
 } = {}) {
   let bpTotal = 0;
   let bondBonusCP = 0;
 
-  // Base Budget: Rank 1 = 40 BP, +10 BP per additional rank
-  const rank = Math.max(1, Number(companionRank || 1));
-  const baseBudget = 40 + (rank - 1) * 10;
+  // LAW-59 / RIP-101: Companion Capacity = 40 CP x Stage (plus Bond Sub-Features)
+  const rank = Math.max(1, Number(companionStage ?? companionRank ?? 1));
+  const baseBudget = 40 * rank;
 
-  // 1. Form Package BP
-  const formDef = COMPANION_FORM_PACKAGES.find(f => f.id === form) || COMPANION_FORM_PACKAGES[0];
-  bpTotal += Number(formDef.bpCost ?? formDef.cpCost ?? formDef.baseBP ?? 15);
+  if (baseCreatureCp !== null && baseCreatureCp !== undefined && Number.isFinite(Number(baseCreatureCp))) {
+    bpTotal = Number(baseCreatureCp) + Math.max(0, Number(unionSurplusCp || 0));
+  } else {
+    // 1. Quick-Template / Form Package CP
+    const formDef = COMPANION_FORM_PACKAGES.find(f => f.id === form) || COMPANION_FORM_PACKAGES[0];
+    bpTotal += Number(formDef.cpCost ?? formDef.bpCost ?? formDef.baseBP ?? 15);
 
-  // 2. Function Packages BP
-  if (Array.isArray(functions)) {
-    for (const funcId of functions) {
-      const funcDef = COMPANION_FUNCTION_PACKAGES.find(f => f.id === funcId);
-      if (funcDef) {
-        bpTotal += Number(funcDef.bpCost ?? funcDef.cpCost ?? 10);
+    // 2. Modular Union Aspect Kits / Function Packages CP
+    if (Array.isArray(functions)) {
+      for (const funcId of functions) {
+        const funcDef = COMPANION_FUNCTION_PACKAGES.find(f => f.id === funcId);
+        if (funcDef) {
+          bpTotal += Number(funcDef.cpCost ?? funcDef.bpCost ?? 10);
+        }
+      }
+    }
+
+    // 3. Custom Attributes (5 CP per +1)
+    if (attributes && typeof attributes === 'object') {
+      for (const attr of ['str', 'agi', 'sta', 'int', 'wis', 'cha']) {
+        const val = Number(attributes[attr] || 0);
+        bpTotal += val * 5;
       }
     }
   }
 
-  // 3. Custom Attributes (5 BP per +1)
-  if (attributes && typeof attributes === 'object') {
-    for (const attr of ['str', 'agi', 'sta', 'int', 'wis', 'cha']) {
-      const val = Number(attributes[attr] || 0);
-      bpTotal += val * 5;
-    }
-  }
-
-  // 4. Bond Features (Familiar +20 CP, Mind Link +10 CP, Shared Senses +10 CP add to 40 CP base budget) & Extra Sub-features
+  // 4. Bond Features (Familiar +20 CP, Mind Link +10 CP, Shared Senses +10 CP add to Companion Capacity) & Extra Sub-features
   const combinedFeatures = [
     ...(Array.isArray(extraFeatures) ? extraFeatures : []),
     ...(Array.isArray(bonds) ? bonds : [])
@@ -1569,25 +1588,32 @@ export function calculateCompanionBP({
       if (bonus > 0) {
         bondBonusCP += bonus;
       } else {
-        bpTotal += Number(featDef.bpCost || 3);
+        bpTotal += Number(featDef.cpCost ?? featDef.bpCost ?? 3);
       }
     } else if (typeof feat === 'object') {
       const bonus = Number(feat.bonusCP ?? feat.bonusBP ?? (Number(feat.bpCost) < 0 ? Math.abs(Number(feat.bpCost)) : 0));
       if (bonus > 0) {
         bondBonusCP += bonus;
-      } else if (feat.bpCost) {
-        bpTotal += Number(feat.bpCost);
+      } else if (feat.bpCost || feat.cpCost) {
+        bpTotal += Number(feat.cpCost ?? feat.bpCost);
       }
     }
   }
 
-  // 5. Size Modifier BP (Small/Tiny = 2 BP, Large = 2 BP)
-  if (size === 'Small' || size === 'Tiny' || size === 'Large') {
-    bpTotal += 2;
+  // 5. Size Modifier CP (+2 CP per step from Medium per Q-276 / LAW-59)
+  if (baseCreatureCp === null || baseCreatureCp === undefined) {
+    const sizeDef = SPECIES_SIZES[size];
+    if (sizeDef && Number(sizeDef.cp ?? sizeDef.bp ?? 0) > 0) {
+      bpTotal += Number(sizeDef.cp ?? sizeDef.bp);
+    }
   }
 
   const maxBP = baseBudget + bondBonusCP;
   const bpRemaining = maxBP - bpTotal;
+  const stagedMaxSize = getCompanionStageMaxSize(rank);
+  const sizeIdx = COMPANION_SIZE_ORDER.indexOf(size);
+  const maxSizeIdx = COMPANION_SIZE_ORDER.indexOf(stagedMaxSize);
+  const isSizeGateValid = sizeIdx === -1 ? true : sizeIdx <= maxSizeIdx;
   const isOverBudget = bpTotal > maxBP;
 
   return {
@@ -1595,10 +1621,14 @@ export function calculateCompanionBP({
     totalCPUsed: bpTotal,
     bpRemaining,
     cpRemaining: bpRemaining,
+    unionSurplusCp: Math.max(0, bpRemaining),
     baseBudget,
     bondBonusCP,
     maxBudget: maxBP,
     companionRank: rank,
+    companionStage: rank,
+    stagedMaxSize,
+    isSizeGateValid,
     isOverBudget
   };
 }
@@ -1644,10 +1674,11 @@ export function calculateCompanionStats({
   // Attack Bonus = Form Str/Agi + Owner Tier Primary Skill Rank / 2
   const attackBonus = Math.max(str, agi) + Math.round(chassis.primarySkill / 2);
 
-  // Defense CR = 10 + Agi + Chassis DR baseline
+  // Defense CR = 12 + Agi + Size Mod; Tier Sync Inherited Base DR takes max(Tier Sync DR, innate Natural Armor DR) without stacking (LAW-59)
   const sizeMods = calculateSpeciesCombatModifiers(size);
   const defenseDC = 10 + agi + sizeMods.defMod;
-  const dr = chassis.dr + (size === 'Large' ? 2 : 0);
+  const innateNaturalDr = Number(formDef.armorDr ?? (size === 'Large' ? 2 : 0));
+  const dr = Math.max(Number(chassis.dr || 0), innateNaturalDr);
 
   // Sockets / Mounts
   const hardpoints = size === 'Large' ? { tier: 'Mount', count: 1 } : { tier: 'Socket', count: size === 'Medium' ? 2 : 1 };

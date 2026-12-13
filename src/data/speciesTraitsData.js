@@ -4100,8 +4100,8 @@ export const SPECIES_TRAITS_ADVANCED = [
     "is_ranked": false,
     "desc": "Accelerated cellular repair recovers 10 + STA Vitality (min 5) plus 5 + STA Health (min 1) during a single 1-hour Light Rest, repeatable across multiple Light Rests per day (biological frames only per LAW-12 & LAW-23).",
     "description": "Accelerated cellular repair recovers 10 + STA Vitality (min 5) plus 5 + STA Health (min 1) during a single 1-hour Light Rest, repeatable across multiple Light Rests per day (biological frames only per LAW-12 & LAW-23).",
-    "mechanics": "Your natural biological healing rate during Light Rest and Full Rest is **doubled (2x)**—recovering twice the normal **Vitality and Health** per rest period (1.01.RestAndDying Q-013; stacks cleanly with supervised *Knowledge [Medicine]* CR 15 Long-Term Care).",
-    "mechanic": "Your natural biological healing rate during Light Rest and Full Rest is **doubled (2x)**—recovering twice the normal **Vitality and Health** per rest period (1.01.RestAndDying Q-013; stacks cleanly with supervised *Knowledge [Medicine]* CR 15 Long-Term Care).",
+    "mechanics": "Your natural biological healing rate during Light Rest and Full Rest is **doubled (2x)**—recovering twice the normal **Vitality and Health** per rest period (1.01.RestAndDying Q-013; stacks cleanly with supervised *Medicine* CR 15 Long-Term Care).",
+    "mechanic": "Your natural biological healing rate during Light Rest and Full Rest is **doubled (2x)**—recovering twice the normal **Vitality and Health** per rest period (1.01.RestAndDying Q-013; stacks cleanly with supervised *Medicine* CR 15 Long-Term Care).",
     "rules": "Advanced Species Trait (2 CP).",
     "special_rules": "Advanced Species Trait (2 CP).",
     "modifiers": [],
@@ -15856,12 +15856,12 @@ export const ARCHETYPE_TRAITS = [
       "max_skills": 1,
       "value": 2
     },
-    "notes": "[Modifier] +2 to Technology\n[Skill Group Choice] Pick up to 1 skills (+2)\n[Rule] Signature Trait (1 CP) — The Geneticist (Savant).\n[Prerequisite] Knowledge (Science) (Biology specialty), Knowledge (Nature) (Botany specialty), or Knowledge (Medicine) at Rank 11.",
+    "notes": "[Modifier] +2 to Technology\n[Skill Group Choice] Pick up to 1 skills (+2)\n[Rule] Signature Trait (1 CP) — The Geneticist (Savant).\n[Prerequisite] Knowledge (Science) (Biology specialty), Knowledge (Nature) (Botany specialty), or Medicine at Rank 11.",
     "notesList": [
       "[Modifier] +2 to Technology",
       "[Skill Group Choice] Pick up to 1 skills (+2)",
       "[Rule] Signature Trait (1 CP) — The Geneticist (Savant).",
-      "[Prerequisite] Knowledge (Science) (Biology specialty), Knowledge (Nature) (Botany specialty), or Knowledge (Medicine) at Rank 11."
+      "[Prerequisite] Knowledge (Science) (Biology specialty), Knowledge (Nature) (Botany specialty), or Medicine at Rank 11."
     ]
   },
   {

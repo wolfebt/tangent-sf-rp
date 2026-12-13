@@ -1,18 +1,21 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://tangent-rpg.bastion/schemas/mecha_automata.schema.json",
-  "title": "Tangent Tier 2 Mecha, Vehicle & Automata Stat Block",
+  "title": "Tangent Tier 2 Mecha, Vehicle, VFT & PR 0-2 Automata Stat Block Schema (Clean Edition)",
   "type": "object",
   "required": [
     "designation",
     "classification",
+    "mitigation_regime",
     "tech_level",
+    "meta_level",
     "faction_skin",
     "size_and_scale",
     "structure_and_defense",
     "udu_mounts",
     "economics",
     "propulsion",
+    "automata_core",
     "loadout"
   ],
   "properties": {
@@ -22,24 +25,36 @@
     "classification": {
       "type": "string"
     },
+    "mitigation_regime": {
+      "type": "string",
+      "enum": [
+        "Regime 1: Suit-Scale Exosuit / Power Armor",
+        "Regime 2: Hull-Scale Vehicle, Mecha & Starship"
+      ],
+      "description": "Regime 1 binds to wearable operator mitigation and serves as the sole canonical single-track authority for Powered Exoskeleton Battlesuits under LAW-60; Regime 2 uses pre-calculated hull SP, 50-100 x Scale Shield MP, 50% SP System Failure checks, and -50% Max SP complete hull destruction"
+    },
     "tech_level": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 5
+      "maximum": 6,
+      "description": "Playable Operator craft cap strictly at TL 5 per LAW-11; TL 6 is restricted to Architect-Controlled Precursor/Sovereign vessels"
     },
     "meta_level": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 6
+      "maximum": 6,
+      "description": "Playable Operator Meta-Tech craft cap strictly at ML 5 per LAW-11 (0 KP Resonance/Aether-Cell power per LAW-20); ML 6 is Non-Player Cosmic/Precursor only"
     },
     "faction_skin": {
-      "type": "string"
+      "type": "string",
+      "description": "Canonical secular or cultural polity paradigm (LAW-36 & LAW-37)"
     },
     "size_and_scale": {
       "type": "object",
       "required": [
         "size_category",
         "scale_multiplier",
+        "garaging_mode",
         "garaging_mounts_required",
         "garaging_modules_required"
       ],
@@ -47,6 +62,10 @@
         "size_category": {
           "type": "string",
           "enum": [
+            "Miniscule",
+            "Fine",
+            "Diminutive",
+            "Tiny",
             "Small",
             "Medium",
             "Large",
@@ -61,26 +80,30 @@
         },
         "scale_multiplier": {
           "type": "number",
+          "minimum": 0.08,
+          "description": "1/12 (0.0833) Miniscule to 320 Mega Colossal; multiplies weapon damage dice, tactical speed, blast radius, and weapon range only"
+        },
+        "garaging_mode": {
+          "type": "string",
           "enum": [
-            0.5,
-            1,
-            2,
-            5,
-            10,
-            20,
-            40,
-            80,
-            160,
-            320
+            "Personal / Utility Locker (Miniscule-Tiny: 0.5-5 Nodes)",
+            "Hangar Bay Berth (Small+: 1 Mount per 1x Scale Multiplier)"
           ]
+        },
+        "locker_nodes_required": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Miniscule (under 1 Node), Fine (1 Node), Diminutive (2 Nodes), Tiny (5 Nodes / 0.5 Socket); 0 for Small+ hangar craft"
         },
         "garaging_mounts_required": {
           "type": "number",
-          "description": "Equals scale_multiplier (1 Mount = 1x Scale Multiplier)"
+          "minimum": 0,
+          "description": "0 for locker-stowed Miniscule-Tiny drones; 0.5 Mounts for Small; equals scale_multiplier for Medium+ (1 to 320 Mounts)"
         },
         "garaging_modules_required": {
           "type": "number",
-          "description": "garaging_mounts_required / 10"
+          "minimum": 0,
+          "description": "garaging_mounts_required / 10 (10 Mounts = 1.0 Architectural Module)"
         }
       }
     },
@@ -90,14 +113,18 @@
         "table_base_sp_precalculated",
         "tl_sp_multiplier",
         "final_sp",
+        "system_failure_threshold_50pct",
+        "destroyed_threshold_neg_50pct",
         "armor_dr",
+        "shield_dr",
+        "shield_mp",
         "defense_cr"
       ],
       "properties": {
         "table_base_sp_precalculated": {
           "type": "integer",
           "minimum": 1,
-          "description": "Pre-calculated SP from Size Table; never multiply by scale_multiplier"
+          "description": "Pre-calculated SP from 14-tier Chassis Size Table (5 SP Miniscule to 20,000 SP Mega Colossal); never multiplied by scale_multiplier"
         },
         "tl_sp_multiplier": {
           "type": "number",
@@ -105,7 +132,18 @@
         },
         "final_sp": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "round(table_base_sp_precalculated x tl_sp_multiplier); permanent field repair requires Rank 6+ Vocation [Engineer] vs CR = 15 + Area Structure Damage per LAW-12"
+        },
+        "system_failure_threshold_50pct": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "50% of final_sp; triggers 2d10 Vehicular System Failure roll"
+        },
+        "destroyed_threshold_neg_50pct": {
+          "type": "integer",
+          "maximum": 0,
+          "description": "-50% of final_sp; complete Regime 2 hull destruction threshold"
         },
         "armor_dr": {
           "type": "integer",
@@ -113,53 +151,161 @@
         },
         "shield_dr": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Outer Vehicular Force Field Pre-Matrix DR (LAW-51)"
+        },
+        "shield_mp": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "LAW-51 & LAW-53 Vehicular Shield Matrix Points (50 to 100 x Scale MP on shielded craft; 0 if unshielded)"
         },
         "defense_cr": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "10 + Pilot/AI AGI + Size Combat Mod + Handling Mod + System Bonuses (Defender Wins Ties per LAW-06)"
         }
       }
     },
     "udu_mounts": {
       "type": "object",
+      "description": "LAW-57 / RIP-099 Two-Class Tier 2 Mount Allocation Ledger (5 x Scale Usable Chassis Mounts on Medium+ hulls)",
       "required": [
         "total_mounts_capacity",
+        "vft_extra_forms",
+        "usable_mounts_after_vft_tax",
+        "class_a_envelope_mounts",
+        "class_b_discrete_mounts",
         "mounts_allocated",
-        "vft_extra_forms"
+        "reserve_mounts_remaining"
       ],
       "properties": {
         "total_mounts_capacity": {
           "type": "number",
-          "minimum": 0.5
-        },
-        "mounts_allocated": {
-          "type": "number",
-          "minimum": 0
+          "minimum": 0.05,
+          "description": "5 x Scale Multiplier on Medium+ frames (+ up to 1 Bonus Mastercraft Mount per TL)"
         },
         "vft_extra_forms": {
           "type": "integer",
           "minimum": 0,
-          "description": "-10% Mount capacity per extra Variable Form Technology mode"
+          "description": "Class A VFT Multi-Form Tax: -10% (-0.5 x Scale, rounded up) per extra transformation mode"
+        },
+        "vft_shift_action": {
+          "type": "string",
+          "enum": [
+            "None (Single-Form Chassis)",
+            "TL 3 Mechanical Hard Shift (Full-Round Action, -2 Defense CR)",
+            "TL 4 Smart-Matter Fluid Shift (Move Action, 0 Penalty)",
+            "TL 5 Polymatter State Shift (Free Action 1/Round)"
+          ]
+        },
+        "usable_mounts_after_vft_tax": {
+          "type": "number",
+          "minimum": 0.05
+        },
+        "class_a_envelope_mounts": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Sum of Class A Hull-Envelope Mounts (k x Scale: Armor 1x-4x, Shields 2x-3x, Psionic Ward 1x, FTL 0.5x, Multi-Crew Consoles [Scale - 1]M)"
+        },
+        "multi_crew_console_mounts": {
+          "type": "number",
+          "minimum": 0,
+          "description": "0M on single-pilot/autonomous craft; (Scale - 1) Mounts on Large+ multi-crew hulls (each 1M PR 2 AI Core offsets up to 5 stations)"
+        },
+        "class_b_discrete_mounts": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Sum of Class B Discrete Hardpoint Mounts (0M Step 3 primary cockpit/core/engine/drive & 10-action Ready Drums; flat Mounts on Neural Pod 2M, Upgraded/Extra Drives 1-3M, Weapons 1-12M, Extra Ammo Bins 1-2M)"
+        },
+        "mounts_allocated": {
+          "type": "number",
+          "minimum": 0,
+          "description": "class_a_envelope_mounts + class_b_discrete_mounts at or below usable_mounts_after_vft_tax"
+        },
+        "reserve_mounts_remaining": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Unallocated Locker = 100 kg (220 lb) / 100 Sockets per Mount, contrasted with Dedicated Cargo Bay = 100 kg x Scale per Mount"
         }
       }
     },
     "economics": {
       "type": "object",
       "required": [
+        "pricing_mode",
         "final_crafting_cr",
+        "complexity_tier",
         "credit_value",
         "pristine_material_cost_50pct",
-        "scrap_mass_value_required_5x"
+        "scrap_mass_value_required_5x",
+        "annual_upkeep_2pct"
       ],
       "properties": {
+        "pricing_mode": {
+          "type": "string",
+          "enum": [
+            "Standard Single-Form EUFT",
+            "VFT Differential (100% Primary + 80% Alternate)"
+          ]
+        },
         "final_crafting_cr": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 80
+        },
+        "vft_differential_pricing": {
+          "type": "object",
+          "required": [
+            "primary_form_cr",
+            "primary_form_value_cr",
+            "alternate_forms_cr",
+            "alternate_forms_discounted_80pct_cr"
+          ],
+          "properties": {
+            "primary_form_cr": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "primary_form_value_cr": {
+              "type": "integer",
+              "minimum": 8
+            },
+            "alternate_forms_cr": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "alternate_forms_discounted_80pct_cr": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "complexity_tier": {
+          "type": "string",
+          "enum": [
+            "Scrap / Trivial (CR 0)",
+            "Simple (CR 5)",
+            "Novice (CR 10)",
+            "Trained (CR 15)",
+            "Expert (CR 20)",
+            "Master (CR 25)",
+            "Grand Master (CR 30)",
+            "Pinnacle (CR 35)",
+            "Legendary (CR 40)",
+            "Mythic (CR 45)",
+            "Transcendent (CR 50)",
+            "Ascendant (Apex / Super-Capital) (CR 55)",
+            "Sovereign Playable Ceiling (CR 60)",
+            "Plot-Scale Megastructure (CR 65-80)"
+          ]
         },
         "credit_value": {
           "type": "integer",
-          "minimum": 8
+          "minimum": 8,
+          "description": "8 Cr floor accommodates CR 0 with -1 CR Flaw (10 x 0.75 = 8 Cr rounded)"
         },
         "pristine_material_cost_50pct": {
           "type": "number",
@@ -168,6 +314,19 @@
         "scrap_mass_value_required_5x": {
           "type": "number",
           "minimum": 40
+        },
+        "annual_upkeep_2pct": {
+          "type": "number",
+          "minimum": 0
+        },
+        "disconnected_systems_credit_value": {
+          "type": "number",
+          "minimum": 0,
+          "description": "LAW-60 credit summation for modular disconnected sub-systems and components"
+        },
+        "shipyard_labor_pool_min": {
+          "type": "string",
+          "description": "Q-225 Shipyard Labor Pool: 1+ Solitary (Miniscule-Large) or Tier 4 Nanoforge Solo+ (1+ worker, x1,000 throughput per LAW-60), 10+ Workers Tier 3 Industrial Shipyard (Huge-Colossal), 100+ Specialists Tier 5 Genesis Orbital Shipyard (Enormous+)"
         }
       }
     },
@@ -176,7 +335,9 @@
       "required": [
         "system_type",
         "base_speed_ft",
+        "base_speed_m",
         "scaled_tactical_speed_ft",
+        "scaled_tactical_speed_m",
         "handling_mod"
       ],
       "properties": {
@@ -187,9 +348,19 @@
           "type": "number",
           "minimum": 0
         },
+        "base_speed_m": {
+          "type": "number",
+          "minimum": 0,
+          "description": "LAW-25 metric base speed parity"
+        },
         "scaled_tactical_speed_ft": {
           "type": "number",
           "minimum": 0
+        },
+        "scaled_tactical_speed_m": {
+          "type": "number",
+          "minimum": 0,
+          "description": "LAW-25 metric scaled tactical speed parity"
         },
         "handling_mod": {
           "type": "integer"
@@ -198,6 +369,7 @@
     },
     "automata_core": {
       "type": "object",
+      "description": "RIP-095 & LAW-33 Non-Sapient PR 0-2 Automata Core (Step 3 0M integral; STA omitted; PR 3+ sapient Synthetics route to Q-300 29 CP Playable Synthetic Foundation)",
       "required": [
         "is_automata"
       ],
@@ -210,19 +382,52 @@
           "enum": [
             0,
             1,
-            2,
-            3,
-            4
-          ]
+            2
+          ],
+          "description": "Strictly PR 0-2 for non-sapient Automata (PR 0 = 5 ranks/cap 5, PR 1 = 10 ranks/cap 5, PR 2 = 15 ranks/cap 6); PR 3+ sapient AI uses Q-300 OperatorCharacter"
+        },
+        "construct_stamina_null": {
+          "type": "boolean",
+          "description": "True when is_automata is true (inorganic construct immunity)"
         },
         "total_skill_ranks": {
-          "type": "integer"
+          "type": "integer",
+          "enum": [
+            5,
+            10,
+            15
+          ]
         },
         "max_skill_rank_cap": {
-          "type": "integer"
+          "type": "integer",
+          "enum": [
+            5,
+            6
+          ]
+        },
+        "hard_coded_skills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "initiative_formula": {
-          "type": "string"
+          "type": "string",
+          "description": "2d10 + AGI + Alertness + processor_rating"
+        },
+        "command_bandwidth_units": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Active 0 CP Automata units commanded simultaneously; capped at 1 + max(0, operator_int) without a Drone Command Console per LAW-60"
+        },
+        "has_drone_command_console": {
+          "type": "boolean",
+          "default": false
+        },
+        "ew_vulnerable": {
+          "type": "boolean",
+          "default": true,
+          "description": "LAW-60: 0 CP Automata remain vulnerable to EW, Knowledge [Computers] intrusion, and Machine Link hijacking, and never gain Companion Union Aspects or MCM Tier Sync"
         }
       }
     },
@@ -232,13 +437,22 @@
         "type": "object",
         "required": [
           "name",
+          "mount_class",
           "mounts_used",
           "base_damage",
-          "scaled_damage"
+          "scaled_damage",
+          "range_dual"
         ],
         "properties": {
           "name": {
             "type": "string"
+          },
+          "mount_class": {
+            "type": "string",
+            "enum": [
+              "Class A Envelope (k x Scale)",
+              "Class B Discrete (Flat Mounts)"
+            ]
           },
           "mounts_used": {
             "type": "number",
@@ -250,12 +464,63 @@
           "scaled_damage": {
             "type": "string"
           },
-          "range": {
-            "type": "string"
+          "weapon_penetration": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "LAW-02 Weapon Penetration (never abbreviated AP)"
+          },
+          "range_dual": {
+            "type": "string",
+            "description": "LAW-25 dual imperial and metric range (for example, 10 miles / 16 km or Self)"
+          },
+          "ammo_protocol": {
+            "type": "string",
+            "description": "LAW-57: Reactor-Fed (0M), 0M Ready Drum (10 actions / 4 salvoes), or +1M/+2M Extra Ammo Bin (+0M/+2 CR CASE)"
           },
           "notes": {
             "type": "string"
           }
+        }
+      }
+    },
+    "hi_fi_visuals": {
+      "type": "object",
+      "description": "LAW-42 Rev. 2 Layer-1 and Layer-2 visual descriptors routed to 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE (Tri-Modal: HI-FI INK default Graphic Novel General Art, optional HI-FI SKETCH Technical Line Art, optional HI-FI CHROMA Painted Realism Cover Art; LAW-55 retired — zero resolution tokens)",
+      "required": [
+        "content_prompt",
+        "guidance_prompt",
+        "atmosphere"
+      ],
+      "properties": {
+        "content_prompt": {
+          "type": "string"
+        },
+        "guidance_prompt": {
+          "type": "string"
+        },
+        "atmosphere": {
+          "type": "string"
+        },
+        "visual_mode": {
+          "type": "string",
+          "enum": [
+            "HI-FI INK",
+            "HI-FI SKETCH",
+            "HI-FI CHROMA"
+          ],
+          "default": "HI-FI INK"
+        },
+        "form_template": {
+          "type": "string",
+          "enum": [
+            "MASTER",
+            "CLOSE-UP",
+            "CHARACTER CONCEPT SHEET",
+            "ARCHITECTURAL ESTABLISHING SHOT",
+            "VEHICLE / MECH DESIGN",
+            "INTERIOR SPACE"
+          ],
+          "default": "VEHICLE / MECH DESIGN"
         }
       }
     }

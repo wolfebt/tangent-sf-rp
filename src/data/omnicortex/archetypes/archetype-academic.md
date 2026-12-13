@@ -38,7 +38,7 @@ faction_subdivisions:
 essential_skills:
   - Academics
   - Knowledge (Investigation)
-  - Knowledge (Technology)
+  - Technology
   - Knowledge (Science)
 supporting_skills:
   - Vocation (Researcher)
@@ -112,7 +112,7 @@ Conducts research to further knowledge. Systematically gathers evidence and test
 
 - **Core Concept:** Research / Utility / Crafter
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Academics, Knowledge (Investigation), Knowledge (Technology), Knowledge (Science)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Academics, Knowledge (Investigation), Technology, Knowledge (Science)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Researcher), Knowledge (History), Knowledge (Culture), Knowledge (Computers), Knowledge (Physics), Oratory
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Scientific Method, Inquisitive Mind
 - **Recommended Occupations:** Scholar, Specialist

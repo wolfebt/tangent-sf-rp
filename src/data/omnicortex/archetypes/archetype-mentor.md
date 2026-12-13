@@ -43,7 +43,7 @@ essential_skills:
 supporting_skills:
   - Knowledge (History)
   - Knowledge (Culture)
-  - Knowledge (Medicine)
+  - Medicine
   - Vocation (Researcher)
   - Oratory
   - Alertness
@@ -114,7 +114,7 @@ The experienced instructor who guides the growth of others, identifying potentia
 - **Core Concept:** Buffer / Support / Teacher
 - **Key Attributes (25 CP):** Wisdom (+3 Primary — 15 CP), Intellect (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Diplomacy, Academics, Insight, Leadership
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (History), Knowledge (Culture), Knowledge (Medicine), Vocation (Researcher), Oratory, Alertness
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (History), Knowledge (Culture), Medicine, Vocation (Researcher), Oratory, Alertness
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Shared Wisdom, Mentorship
 - **Recommended Occupations:** Scholar, Representative
 - **Recommended Origins:** Research, Urban, Enlightened

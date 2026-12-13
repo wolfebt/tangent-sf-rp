@@ -16,9 +16,7 @@ multi: true
 repeatable: true
 acquisition_type: Multiple
 feature_mode: Multiple
-prerequisites: >-
-  Intellect 3, Knowledge (Technology) 11 (Expert Stage;
-  1.07.Mental.Knowledge.N_T)
+prerequisites: 'Intellect 3, Technology 11 (Expert Stage; 1.07.Mental.Knowledge.N_T)'
 description: >-
   The character is a generational innovator working ahead of their
   civilization's curve, comprehending scientific principles and prototypes a
@@ -141,7 +139,7 @@ schema_version: v6.309
 
 **Category**: Special Features  
 **Cost**: 3 CP (2 CP if Suggested Feature, minimum 1 CP)  
-**Prerequisite**: Intellect 3, Knowledge (Technology) 11 (Expert Stage; 1.07.Mental.Knowledge.N_T)
+**Prerequisite**: Intellect 3, Technology 11 (Expert Stage; 1.07.Mental.Knowledge.N_T)
 
 ## Description
 The character is a generational innovator working ahead of their civilization's curve, comprehending scientific principles and prototypes a full era beyond standard manufacturing. For a character to permanently advance their overall personal Tech Level (TL) across the board through field study, they must master multiple distinct disciplines—selecting Technologist across a minimum of five (5+) fields of study.

@@ -12,12 +12,24 @@ import {
 } from './tangentConstants.js';
 
 /**
- * Get full definition metadata for a given Tech Level (0-5).
- * @param {number} tl - Tech Level index (0-5)
+ * Get full definition metadata for a given Tech Level (0-5 playable; 6 Non-Player Precursor).
+ * @param {number} tl - Tech Level index (0-6)
  * @returns {typeof TECH_LEVELS[0]} Tech level descriptor
  */
 export function getTechLevelDef(tl) {
-  const level = Math.max(0, Math.min(5, Number(tl) || 0));
+  const num = Number(tl) || 0;
+  if (num >= 6) {
+    return {
+      id: 6,
+      era: 'Precursor / Relic (Non-Player)',
+      name: 'TL 6 — Precursor / Sovereign',
+      educationBonus: 50,
+      restrictedSkills: [],
+      playable: false,
+      description: 'Non-player Precursor/Relic ceiling (retires legacy TL X).'
+    };
+  }
+  const level = Math.max(0, Math.min(5, num));
   return TECH_LEVELS[level] || TECH_LEVELS[2];
 }
 

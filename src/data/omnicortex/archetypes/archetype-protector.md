@@ -16,7 +16,8 @@ primary_attribute: Stamina
 secondary_attribute: Wisdom
 key_attributes: >-
   Stamina (+3 Primary — 15 CP), Wisdom or Intellect (+2 Secondary — 10 CP,
-  raising Perception Base)
+  bolstering the WIS Perception Track (Alertness, Insight, and Technology per
+  LAW-44))
 recommended_occupations:
   - Soldier
   - Drifter
@@ -46,7 +47,7 @@ essential_skills:
 supporting_skills:
   - Defense
   - Insight
-  - Knowledge (Medicine)
+  - Medicine
   - Unarmed
   - Energy
   - Vocation (Constable)
@@ -117,9 +118,9 @@ Protects high-profile individuals or cargo. Experienced in personal security and
 ## 80-CP Archetype Chassis (Sentinels — Sentinels (The Stabilizers))
 
 - **Core Concept:** Tank / Defender / Interceptor
-- **Key Attributes (25 CP):** Stamina (+3 Primary — 15 CP), Wisdom or Intellect (+2 Secondary — 10 CP, raising Perception Base)
+- **Key Attributes (25 CP):** Stamina (+3 Primary — 15 CP), Wisdom or Intellect (+2 Secondary — 10 CP, bolstering the WIS Perception Track (Alertness, Insight, and Technology per LAW-44))
 - **Essential Skills (4 at Rank 6 — 24 CP):** Athletics, Alertness, Intimidate, Melee or Ballistic
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Defense, Insight, Knowledge (Medicine), Unarmed, Energy, Vocation (Constable)
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Defense, Insight, Medicine, Unarmed, Energy, Vocation (Constable)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Protective Stance, Situational Alertness
 - **Recommended Occupations:** Soldier, Drifter
 - **Recommended Origins:** Urban, Militaristic, Leisure

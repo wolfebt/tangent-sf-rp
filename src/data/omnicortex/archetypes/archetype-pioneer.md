@@ -41,7 +41,7 @@ essential_skills:
   - Alertness
 supporting_skills:
   - Athletics
-  - Knowledge (Medicine)
+  - Medicine
   - Knowledge (Nature)
   - Piloting
   - Stealth
@@ -115,7 +115,7 @@ Charts new territories and uncovers the mysteries of the universe. Thirsts for d
 - **Core Concept:** Scout / Knowledge / Survival
 - **Key Attributes (25 CP):** Wisdom (+3 Primary — 15 CP), Stamina (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Survival), Knowledge (Navigation), Knowledge (History), Alertness
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Athletics, Knowledge (Medicine), Knowledge (Nature), Piloting, Stealth, Vocation (Researcher)
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Athletics, Medicine, Knowledge (Nature), Piloting, Stealth, Vocation (Researcher)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Pathfinder, Cartographer
 - **Recommended Occupations:** Scout, Drifter
 - **Recommended Origins:** Colony, Spacer, Research

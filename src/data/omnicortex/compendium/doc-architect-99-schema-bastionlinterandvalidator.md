@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","source-of-truth","schemas","99.schema.bastionlinterandvalidator","matrix"]
-updatedAt: "2026-12-09T06:48:37.839Z"
+updatedAt: "2026-12-13T11:10:31.308Z"
 costs:
   bp: 0
   credits: 0
@@ -38,54 +38,60 @@ sockets:
   allocated: []
 ---
 
-# **99.Schema.BastionLinterAndValidator — Automated BASTION Archival Regression, 5-Schema Dispatcher & EUFT Math Suite**
+
+
+# ***99.SCHEMA.BASTIONLINTERANDVALIDATOR***
+
+## ***AUTOMATED BASTION ARCHIVAL REGRESSION, 5-SCHEMA DISPATCHER & EUFT MATH SUITE***
 
 * **Consolidation Queue ID & Sub-Module Role:** Q-305 (\[CLEAN-EDITION SUB-MODULE 06 OF 06 IN SCHEMAS — CLOSES BASTION JSON SCHEMAS SUITE & VOLUME II ARCHITECT'S MATRIX\])  
-* **SSOT Pointer & Compendium Path:** \[SSOT POINTER — LAW-26\] Sub-Module 06 of 06 inside [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [architect/](https://drive.google.com/drive/folders/1hlVYEu4vN7swtb37fw4ozpDu1d4ZoyAM) / [schemas/](https://drive.google.com/drive/folders/1yXXxaQXTrySFM_9aoUvNY7Q-kNEPshvm), governed by [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit), [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit), and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit).  
+* **SSOT Pointer & Compendium Path:** \[SSOT POINTER — LAW-26\] Sub-Module 06 of 06 inside [Tangent SFRP v1.0](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [architect/](https://drive.google.com/drive/folders/1hlVYEu4vN7swtb37fw4ozpDu1d4ZoyAM) / [schemas/](https://drive.google.com/drive/folders/1yXXxaQXTrySFM_9aoUvNY7Q-kNEPshvm), governed by [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit), [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit), and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit).  
 * **Companion Schema Suite & Forward Root Handoff:** [99.Schema.OperatorCharacter](https://docs.google.com/document/d/1S4sXTSi-EYWoXTRovItgRvItq571dhki7UadWGjHxso/edit) (Q-300), [99.Schema.EquipmentAndWeaponry](https://docs.google.com/document/d/1ln97GscJSJ_pNtCTpKzA3_hevt7pBj2aDWhPKD2FwHs/edit) (Q-301), [99.Schema.MechaAndAutomata](https://docs.google.com/document/d/1LPrz5MOqKywjtJye7WanB-BOlDWvMYOh9NBxu7vcsrw/edit) (Q-302), [99.Schema.ArchitectureAndBase](https://docs.google.com/document/d/1c5TiBbawkffBqZMLdcUpw-lZhKEtay4WRd3undXuAeA/edit) (Q-303), [99.Schema.PlanetarySystem](https://docs.google.com/document/d/1flTJxjblcq3l4Fn6nzDJ-TYVsuR-yQse-3SD_P1QaZU/edit) (Q-304), [00.00 MASTER CODEX INDEX](https://docs.google.com/document/d/1uFzab8NA5Lsvr1PgyLC77YZIBjF8mjMbLWe0kVwYIkw/edit) (Q-306), and [00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit).  
 * **Canonical Authorities Reconciled:** [Source A (99.Schema.BastionLinterAndValidator.md)](https://drive.google.com/file/d/1kGTElk1T5yM55cKVpKd2xYb-CbmWBLeb/view?usp=drivesdk), [99.Schema.OperatorCharacter](https://docs.google.com/document/d/1S4sXTSi-EYWoXTRovItgRvItq571dhki7UadWGjHxso/edit) through [99.Schema.PlanetarySystem](https://docs.google.com/document/d/1flTJxjblcq3l4Fn6nzDJ-TYVsuR-yQse-3SD_P1QaZU/edit), and [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit).
 
-# **I. Purpose, Operational Scope & 6-Layer Verification Architecture**
+# ***I. PURPOSE, OPERATIONAL SCOPE & 6-LAYER VERIFICATION ARCHITECTURE***
 
-This module houses the standalone zero-dependency Python 3 regression, JSON schema dispatcher, tabular spreadsheet auditor, and CLI mathematical verification suite (bastion\_validator.py) closing the 6-module BASTION JSON Schemas Suite across all 309 Active Native Google Docs in [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3). Running bastion\_validator.py against any Markdown file, Google Docs plain-text export, JSON stat block, or TSV/CSV spreadsheet deterministically audits six enforcement layers:
+This module houses the standalone zero-dependency Python 3 regression, JSON schema dispatcher, tabular spreadsheet auditor, and CLI mathematical verification suite (bastion\_validator.py) closing the 6-module BASTION JSON Schemas Suite across all 309 Active Native Google Docs in [Tangent SFRP v1.0](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3). Running bastion\_validator.py against any Markdown file, Google Docs plain-text export, JSON stat block, or TSV/CSV spreadsheet deterministically audits six enforcement layers:
 
-1. **Zero Legacy Terminology, LAW-36/42/55 Guardrails & Plain-Text Formatting Drift:** Scans prose, tables, and spreadsheets to enforce all 12 Mandatory Mechanical Normalization Rules and Compendium Laws LAW-01 through LAW-58 (Never use 1d20, Never use d20, Never use 2d20, Never use Difficulty Class, Never use DC as a difficulty target while permitting direct current \[DC\] electricity physics context, Never use Build Point, Never use BP, Never use \-5 XP Debt, Never use Dexterity, Never use Constitution, Never use Awareness, Never use Sense Motive, Never use Linguistics, Never use Animal Handling, Never use FirstAid, Never use Bonus Features, Never use Rolling with Hindrance, Never use book\_and\_page, Never use Vanta Black or trademarked rotary cannon names or Earth planetary touchstones, and Never use retired visual prompt acronyms or 8k/16k resolution tags) alongside zero ASCII codepoint 36 currency sigils (ord\[ch\] \!= 36), zero Private Use Area export glyphs, and zero truncation placeholders.  
+1. **Zero Legacy Terminology, LAW-36/42 Guardrails & Plain-Text Formatting Drift:** Scans prose, tables, and spreadsheets to enforce all 12 Mandatory Mechanical Normalization Rules and Compendium Laws LAW-01 through LAW-60 (Never use 1d20, Never use d20, Never use 2d20, Never use Difficulty Class, Never use DC as a difficulty target while permitting direct current \[DC\] electricity physics context, Never use Build Point, Never use BP, Never use \-5 XP Debt, Never use Dexterity, Never use Constitution, Never use Awareness, Never use Sense Motive, Never use Linguistics, Never use Animal Handling, Never use FirstAid, Never use Bonus Features, Never use Rolling with Hindrance, Never use book\_and\_page, Never use Vanta Black or trademarked rotary cannon names or Earth planetary touchstones, and Never use retired CRISP visual prompt acronyms or retired 4k/8k/16k raw resolution tags) alongside zero ASCII codepoint 36 currency sigils (ord\[ch\] \!= 36), zero Private Use Area export glyphs, and zero truncation placeholders.  
 2. **Deterministic Base-5 EUFT Valuation, LAW-56 Complexity Tiers & Salvage Math:** Verifies exact Credit Values (Base\_5\_CR \= floor\[CR / 5\] x 5; Base\_5\_Value \= 10 x 4^\[Base\_5\_CR / 5\]), Linear Micro-Modifiers (+1 CR \= x1.30, \+2 CR \= x1.75, \+3 CR \= x2.30, \+4 CR \= x3.00, \-1 CR Flaw \= x0.75 down to the 8 Cr CR 0 floor, \-2 CR \= x0.575 clean TL 2 industrial/architectural rule per LAW-35, \-5 CR \= x0.25), LAW-56 Skill-Stage Complexity Tiers (CR 0 Scrap through CR 60 Sovereign Playable Ceiling \[167,772,160 Cr\] and CR 80 Plot-Scale \[42,949,672,960 Cr\]), 50 percent Pristine Material Cost, 10 percent Scavenged Scrap Resale, and 5x Item Credit Value unrefined scrap mass requirements.  
-3. **Zero-Stamina-Scaling Operator, Optional Archetype Guidance & 6-Layer Mitigation Validation (Q-300 & Q-301):** Confirms biological Vitality and Health start at Base 30 / 30 (Base 60 SP for Synthetics/Constructs and Non-Corporeal Cosmic Entities, or 320 SP Full-Body Conversion per LAW-33 & RIP-095) and scale strictly at \+5 points per 1 CP spent, Base Toughness \== STA (WIS Metaphysical Toughness and WIS \+ 5 Stability for 25 CP Net Cosmic Entities), Stability Points \== STA \+ 5, LAW-58 Optional Suggested Archetype Guidance (archetype\_guidance\_cp 0 to 80 CP or archetype: null Free-Build), LAW-04 6 Free Background Traits (2 Faction \+ 2 Origin \+ 2 Occupation) & 60 SP background pools, LAW-34 Choice-Bank exemption, personal\_hindrance\_cp\_gained \<= 10 (Species Disadvantages and Stigmas exempt), 40 CP Companion Cohorts (15 Form \+ 25 Function), and LAW-51/53 Layer 2 Force Field MP (5 x Field DR) \+ Layer 4 Cross-Domain Diminishing Returns Armor Stacking (Effective Stacked DR \= Highest\_Domain\_DR \+ sum\[ceil(Additional\_Domain\_DR / 5)\] minus LAW-02 Weapon Penetration, rejecting retired non-stacking armor keys).  
+3. **Zero-Stamina-Scaling Operator, Optional Archetype Guidance & 6-Layer Mitigation Validation (Q-300 & Q-301):** Confirms biological Vitality and Health start at Base 30 / 30 (Base 60 SP for Synthetics/Constructs and Non-Corporeal Cosmic Entities, or 320 SP Full-Body Conversion per LAW-33 & RIP-095) and scale strictly at \+5 points per 1 CP spent, Base Toughness \== STA (WIS Metaphysical Toughness and WIS \+ 5 Stability for 25 CP Net Cosmic Entities), Stability Points \== STA \+ 5, LAW-58 Optional Suggested Archetype Guidance (archetype\_guidance\_cp 0 to 80 CP or archetype: null Free-Build), LAW-04 6 Free Background Traits (2 Faction \+ 2 Origin \+ 2 Occupation) & 60 SR background pools, LAW-34 Choice-Bank exemption, personal\_hindrance\_cp\_gained \<= 10 (Species Disadvantages and Stigmas exempt), LAW-59 / RIP-101 Unified Species-Rooted Creatures and 40 CP per Stage Companion Capacity Cohorts (Base Creature Build CP \<= Capacity, Union Surplus CP, 14 canonical Q-222 Size Tiers at \+2 CP/step, 0 CP feral/wild stigma enforcement, 6 CP Light Construct / Drone sub-chassis, and Tier Sync DR non-stacking), and LAW-51/53 Layer 2 Force Field MP (5 x Field DR) \+ Layer 4 Cross-Domain Diminishing Returns Armor Stacking (Effective Stacked DR \= Highest\_Domain\_DR \+ sum\[ceil(Additional\_Domain\_DR / 5)\] minus LAW-02 Weapon Penetration, rejecting retired non-stacking armor keys).  
 4. **Tier 2 Mecha, 14-Tier Garaging, LAW-57 Mounts & PR 0–2 Automata Validation (Q-302):** Verifies pre-calculated Size Table SP (never double-multiplied by Scale), Miniscule–Tiny micro-drone locker stowage (0 hangar Mounts, 0.5–5 Nodes) alongside Small 0.5-Mount (0.05 Module) and Medium+ 1 Mount \= 1x Scale Multiplier garaging, LAW-57 / RIP-099 Class A Envelope \+ Class B Discrete Mount allocation within usable VFT-taxed capacity, VFT Differential Costing (100 percent primary \+ 80 percent alternate), and strictly non-sapient PR 0–2 Automata cores ((PR \+ 1\) x 5 skill ranks, caps 5 / 5 / 6, 2d10 \+ AGI \+ Alertness \+ PR initiative).  
 5. **Tier 3 Architecture 10:1 Partitioning, Two-Tier Mobile Chassis Tax & Shield MP Validation (Q-303):** Verifies Sub-Module max(0.5 Mounts, 20 percent Mounts) propulsion tax below 1.0 Module alongside ceil(0.20 x Modules) at 1.0+ Modules (plus \+20 percent Civil Undercarriage Retrofit surcharge and Disconnected Module Valuation), 1 Module \== 10 Mounts partitioning (mobile\_chassis\_tax\_modules \+ vft\_loss \+ Modules \+ Mounts/10 \<= total\_modules\_capacity), and Structural Force Field Matrix Points (shield\_mp \== 5 x shield\_dr x scale\_multiplier).  
 6. **Planetary System 9-Digit TWP, Law 0–15, ML 0–6, Market Cap & 19-Tag Trade Validation (Q-304):** Verifies 9-position twp\_string (Starport:Size:Atmosphere:Hydrography:Population:Government:Law:TL:ML) digit parity across 0–15 astrometric/Law bounds and 0–6 TL/ML bounds, Pop 0 \-\> Starport X / Gov 0 / Law 0 Barren override, Open Market Availability Cap CR \= (TL x 5\) \+ 10, and the reconciled 19-Tag Macroeconomic Trade Engine.
 
-## **Summary Table of Automated Linter & Validator Rules (Rule 1 – Rule 12 & LAW-01 – LAW-58)**
+## ***SUMMARY TABLE OF AUTOMATED LINTER & VALIDATOR RULES (RULE 1 – RULE 14 & LAW-01 – LAW-60)***
 
 | Rule ID | Prohibited Legacy Pattern | Required Canonical Replacement | Governing Authority |
 | :---- | :---- | :---- | :---- |
-| **Rule 1** | 4 background traits, legacy free feature labels, or discounted bundles | 2d10 bell-curve resolution (Defender wins all opposed combat ties per LAW-06) | 00.02 Rule 01 & LAW-06 |
+| **Rule 1** | 1d20 / d20 / 2d20 dice-pool systems | 2d10 bell-curve resolution (Defender wins all opposed combat ties per LAW-06) | 00.02 Rule 01 & LAW-06 |
 | **Rule 2** | Legacy target number acronym | Challenge Rating (CR) (preserving direct current electricity physics context) | 00.02 Rule 02 |
 | **Rule 3** | Legacy hindrance dice-pool phrase | Advantage / Disadvantage (+1d10 keep highest or lowest 2; cancel 1-for-1) | 00.02 Rule 03 |
 | **Rule 4** | Natural 1 fumble or automatic crit Vitality bypass | Natural 2 Fumble (-10) / Natural 20 Crit (Rolled \+ 10 \+ 2x Base Dice; zero automatic Vitality-to-Health bypass per LAW-06) | 00.02 Rule 04 & 3.00 COMBAT |
 | **Rule 5** | Legacy build currency, XP debt, or forced archetype | Character Points (CP) & Award Points (AP) (-5 AP Revivification Debt; LAW-58 optional 0-80 CP Archetype Guidance) | 00.02 Rule 05 & LAW-58 |
-| **Rule 6** | 4 background traits, legacy free feature labels, or discounted bundles | Straight CP (+5/+1 Attr, 1 CP/Rank), 60 SP \+ 6 Free Background Traits (LAW-04), Recommended Features (-1 CP, min 1 CP) | 00.02 Rule 06 & LAW-04 |
+| **Rule 6** | 4 background traits, legacy free feature labels, or discounted bundles | Straight CP (+5/+1 Attr, 1 CP/Rank), 60 SR \+ 6 Free Background Traits (LAW-04), Recommended Features (-1 CP, min 1 CP) | 00.02 Rule 06 & LAW-04 |
 | **Rule 7** | Legacy physical agility or endurance attribute names | Strength (STR), Agility (AGI), Stamina (STA), Intellect (INT), Wisdom (WIS), Charisma (CHA) | 00.02 Rule 07 |
 | **Rule 8** | Stamina-multiplied Vitality or Health pools | Base 30/30 (Base 60 SP Construct / 320 SP FBC), \+5 per 1 CP; STA \= Base Toughness, Stability \= STA \+ 5 (WIS \+ 5 Cosmic) | 00.02 Rule 08 & LAW-33 |
 | **Rule 9** | Non-stacking single-domain armor cap keys | LAW-51/53 Layer 2 Shield MP (5 x Field DR) \+ Layer 4 Cross-Domain Diminishing Returns (Highest \+ sum\[ceil(Other / 5)\]) | 00.02 LAW-51/53 & Q-301 |
 | **Rule 10** | \+15 Hindrance cap or capped Species/Choice-Bank flaws | \+10 CP Personal Hindrance Cap (Species Disadvantages, Stigmas & LAW-34 TL/ML Choice-Bank Exempt) | 00.02 Rule 10 & LAW-34 |
 | **Rule 11** | Legacy perception, social, animal, or unspaced first-aid skill IDs | 88 Canonical 1.07 Skills (Alertness, Insight, Knowledge \[Language\], Vocation \[Handler\], Medicine, Energy, Unarmed) | 1.07 SKILLS & Q-300 |
-| **Rule 12** | Fractional exponents, double SP mult, or retired visual tags | Base\_5\_CR Linear Micro-Mods (LAW-56), LAW-57 Tier 2 Mounts, Two-Tier Mobile Tax (Q-286), 19 Trade Tags, HI-FI INK (00.03) | 00.02, 00.03 & Q-302-Q-304 |
+| **Rule 12** | Fractional exponents, double SP mult, or retired visual tags | Base\_5\_CR Linear Micro-Mods (LAW-56), LAW-57 Tier 2 Mounts, Two-Tier Mobile Tax (Q-286), 19 Trade Tags, Tri-Modal HI-FI Engine: HI-FI INK Default, HI-FI SKETCH & HI-FI CHROMA (00.03) | 00.02, 00.03 & Q-302-Q-304 |
+| **Rule 13 (LAW-59)** | Legacy 15/25 CP Companion split, drifted Size names (Minute / Super Colossal), feral mental CP refunds, or wild stigma discounts | Unified Species-Engine Creature & Companion Capacity (40 CP × Stage, 14 canonical Q-222 sizes at \+2 CP/step, 0 CP feral/wild stigma, 6 CP Light Construct / Drone, Tier Sync DR replacement) | 00.02 LAW-59 / RIP-101 & Q-265–Q-276 |
+| **Rule 14 (LAW-60)** | Additive \+5/+10 CR component stacking, 2× Field DR MP pools, duplicate Power Armor tracks, 1 CP apex TL 5 active implants, double-charged Mobile Structure Taxes, or uncapped 0 CP Automata swarms | Highest-Complexity \+ Disconnected Component Credit Summation (+25% Integration Credit Surcharge), MP \= 5 × Field DR, Single-Track Regime 1 Power Armor (Q-295), 2 CP TL 5 active floor, Mutually Exclusive Mobile Tax, Meta-Tech Scale CR Floor, and 0 CP Automata Bandwidth (1 \+ max\[0, INT\] without Console) | 00.02 LAW-60 / RIP-102 & Q-225–Q-305 |
 
-# **II. Executable Python Verification Suite (bastion\_validator.py)**
+# ***II. EXECUTABLE PYTHON VERIFICATION SUITE (BASTION\_VALIDATOR.PY)***
 
 \#\!/usr/bin/env python3  
 """  
 BASTION Deterministic Archival Linter, 5-Schema Dispatcher & Mathematical Validator (Q-305 Clean Edition)  
 Validates:  
 1\. Markdown & Plain-Text Compendium exports against all 12 Mandatory Mechanical Normalization Rules,  
-   LAW-01 through LAW-58 guardrails, and the Zero-ASCII-36 / Zero-Truncation Plain-Text Law.  
+   LAW-01 through LAW-60 guardrails, and the Zero-ASCII-36 / Zero-Truncation Plain-Text Law.  
 2\. Base-5 EUFT Credit Valuation, Linear Micro-Modifiers (+1/+2/+3/+4/-1/-2/-5 CR), LAW-56 Complexity Tiers,  
    50% Pristine Material Feedstock, 10% Scrap Resale, and 5x Unrefined Scrap Mass.  
 3\. Operator & Modular NPC stat blocks (Q-300: LAW-58 Optional Archetype Guidance 0-80 CP, LAW-04 6 Free  
-   Background Traits & 60 SP, LAW-34 Choice-Bank Exemption, WS 60 Cap, LAW-33 29 CP Synthetics, Zero-STA HP).  
-4\. Tier 1 Equipment, Weaponry, Cross-Domain Diminishing Returns Armor Stacking (LAW-51/53), 40 CP Companions,  
+   Background Traits & 60 SR, LAW-34 Choice-Bank Exemption, WS 60 Cap, LAW-33 29 CP Synthetics, Zero-STA HP).  
+4\. Tier 1 Equipment, Weaponry, Cross-Domain Diminishing Returns Armor Stacking (LAW-51/53), 40 CP/Stage Companion Capacity & LAW-59 Creature Validation,  
    and 25 CP Net Cosmic Entities (Q-301).  
 5\. Tier 2 Mecha Pre-Calculated SP, 14-Tier Garaging (0M Micro-Drone Locker, 0.5M Small, 1M \= 1x Scale),  
    LAW-57 Two-Class Mount Allocation, VFT Differential Costing, and PR 0-2 Non-Sapient Automata (Q-302).  
@@ -122,8 +128,9 @@ PROHIBITED\_PATTERNS: List\[Tuple\[str, re.Pattern\]\] \= \[
     ("Rule 6/LAW-04 (Bonus Features \-\> use Recommended Features)", re.compile(r"\\bBonus Features\\b", re.I)),  
     ("Directory Topology (book\_and\_page \-\> use operator/)", re.compile(r"book\_and\_page", re.I)),  
     ("LAW-36 (Trademarked Vanta Black / Vulcan / Earth Touchstones)", re.compile(r"\\b(?:Vanta\\s\*Black\|Vulcan\\s+(?:Cannon\|Autocannon\|Point-Defense\|Minigun)\|Sol-Analogue\|Venusian)\\b", re.I)),  
-    ("LAW-42/55 (Retired CRISP / HI-FI CHROMA / HI-FI SKETCH / 8k-16k Visual Tags)", re.compile(r"\\b(?:CRISP\|HI-FI\\s+CHROMA\|HI-FI\\s+SKETCH\|8k\\s+raw\|16k\\s+raw)\\b")),  
+    ("LAW-42 Rev. 2 (Retired CRISP / Photorealistic 4k-8k-16k Raw Resolution Visual Tags)", re.compile(r"\\b(?:CRISP\|4k\\s+raw\\s+imagery\|8k\\s+raw\|16k\\s+raw)\\b")),  
     ("Plain-Text Truncation (\[REDACTED\]/TBD/Ellipsis)", re.compile(r"\\\[REDACTED\\\]\|\\bTBD\\b\|\\.{3}")),  
+    ("Rule 13/LAW-59 (Retired 15/25 CP Companion Split or Drifted Bestiary Size)", re.compile(r"\\b(?:15\\s+CP\\s+Form\\s\*\\+\\s\*25\\s+CP\\s+Function\|Super\\s+Colossal)\\b", re.I)),  
 \]
 
 LINEAR\_MICRO\_MODS: Dict\[int, float\] \= {  
@@ -140,7 +147,17 @@ LINEAR\_MICRO\_MODS: Dict\[int, float\] \= {
 CANONICAL\_TRADE\_CODES \= {  
     "Ag", "As", "Ba", "De", "Fl", "Ga", "Hi", "Ht", "Ic",  
     "In", "Lo", "Lt", "Mi", "Na", "Ni", "Po", "Ri", "Va", "Wa",  
-}
+}  
+CANONICAL\_SIZE\_TIERS: Dict\[str, int\] \= {  
+    "Miniscule": 10, "Fine": 8, "Diminutive": 6, "Tiny": 4, "Small": 2,  
+    "Medium": 0, "Large": 2, "Huge": 4, "Gargantuan": 6, "Colossal": 8,  
+    "Enormous": 10, "Titanic": 12, "Super Gargantuan": 14, "Mega Colossal": 16,  
+}  
+SIZE\_ORDER: List\[str\] \= \[  
+    "Miniscule", "Fine", "Diminutive", "Tiny", "Small", "Medium",  
+    "Large", "Huge", "Gargantuan", "Colossal", "Enormous", "Titanic",  
+    "Super Gargantuan", "Mega Colossal",  
+\]
 
 TWP\_REGEX \= re.compile(  
     r"^\[A-EX\]:(\[0-9\]\|1\[0-5\]):(\[0-9\]\|1\[0-5\]):(\[0-9\]\|1\[0-5\]):(\[0-9\]\|1\[0-5\]):(\[0-9\]\|1\[0-5\]):(\[0-9\]\|1\[0-5\]):(\[0-6\]):(\[0-6\])\\Z"  
@@ -161,7 +178,7 @@ def get\_law56\_complexity\_tier(cr: int) \-\> str:
         (44, "Legendary (CR 40-44)"),  
         (49, "Mythic (CR 45-49)"),  
         (54, "Transcendent (CR 50-54)"),  
-        (59, "Apex Sovereign (CR 55-59)"),  
+        (59, "Ascendant (Apex / Super-Capital) (CR 55-59)"),  
         (60, "Sovereign Playable Ceiling (CR 60)"),  
     \]  
     for upper, name in tiers:  
@@ -328,15 +345,46 @@ def validate\_equipment\_entity\_sheet(data: Dict\[str, Any\], label: str \= "Eq
             eff\_field \= alp.get("effective\_stacked\_dr")  
             actual\_dr \= eff\_field.get("primary\_domain\_dr") if isinstance(eff\_field, dict) else eff\_field  
             if actual\_dr \!= calc\_dr:  
+            if alp.get("force\_field\_dr", 0\) \> 0 and alp.get("force\_field\_mp") \!= alp\["force\_field\_dr"\] \* 5:  
+                errors.append(f"{label}: LAW-60 Shield MP Violation — force\_field\_mp ({alp.get('force\_field\_mp')}) \!= 5 \* force\_field\_dr ({alp\['force\_field\_dr'\] \* 5}).")  
                 errors.append(f"{label}: LAW-53 Violation — effective\_stacked\_dr ({actual\_dr}) \!= {calc\_dr}.")
+
+    if "augmentation\_profile" in data:  
+        aug \= data\["augmentation\_profile"\]  
+        if aug.get("is\_high\_tier\_active\_tl5") and aug.get("cp\_cost", 0\) \< 2:  
+            errors.append(f"{label}: LAW-60 TL 5 Floor Violation — high-tier active/stealth/gravity/dimensional TL 5 implant cp\_cost ({aug.get('cp\_cost')}) must be \>= 2 CP.")
 
     if "companion\_cohort\_profile" in data:  
         comp \= data\["companion\_cohort\_profile"\]  
-        ranks \= comp.get("companion\_feature\_ranks", 1\)  
-        expected\_budget \= 40 \+ (ranks \- 1\) \* 10  
-        actual\_cp \= comp.get("total\_cohort\_cp", comp.get("total\_cp\_budget", expected\_budget))  
-        if actual\_cp \!= expected\_budget:  
-            errors.append(f"{label}: Companion Violation — cohort CP ({actual\_cp}) \!= {expected\_budget} CP.")
+        stages \= comp.get("companion\_feature\_stages", comp.get("companion\_feature\_ranks", 1))  
+        bond\_cp \= comp.get("bond\_subfeature\_capacity\_cp", 0\)  
+        ap\_tithe \= comp.get("ap\_tithe\_cp", 0\)  
+        expected\_cap \= (40 \* stages) \+ bond\_cp  
+        base\_cp \= comp.get("base\_creature\_cp")  
+        surplus\_cp \= comp.get("union\_surplus\_cp", 0\)  
+        if base\_cp is not None:  
+            if base\_cp \> expected\_cap:  
+                errors.append(f"{label}: LAW-59 Companion Violation — base\_creature\_cp ({base\_cp}) exceeds Capacity ({expected\_cap} CP).")  
+            if base\_cp \+ surplus\_cp \> expected\_cap \+ ap\_tithe:  
+                errors.append(f"{label}: LAW-59 Companion Violation — base \+ union\_surplus ({base\_cp \+ surplus\_cp}) exceeds Capacity \+ AP ({expected\_cap \+ ap\_tithe} CP).")  
+        else:  
+            actual\_cp \= comp.get("total\_cohort\_cp", comp.get("total\_cp\_budget", expected\_cap))  
+            if actual\_cp \!= expected\_cap \+ ap\_tithe:  
+                errors.append(f"{label}: LAW-59 Companion Violation — cohort CP ({actual\_cp}) \!= {expected\_cap \+ ap\_tithe} CP.")  
+        sz \= comp.get("size\_category")  
+        if sz is not None and sz not in CANONICAL\_SIZE\_TIERS:  
+            errors.append(f"{label}: LAW-59 Size Violation — non-canonical size\_category ({sz}); must match 14-tier Q-222 scale.")  
+        elif sz is not None:  
+            max\_idx \= 6 if stages \<= 2 else min(len(SIZE\_ORDER) \- 1, 4 \+ stages)  
+            if SIZE\_ORDER.index(sz) \> max\_idx:  
+                errors.append(f"{label}: LAW-59 Stage Size Gate Violation — Stage {stages} Companion max Size is {SIZE\_ORDER\[max\_idx\]} (got {sz}).")  
+        if comp.get("is\_non\_sapient", True):  
+            if comp.get("feral\_mental\_cp\_refund", 0\) \!= 0:  
+                errors.append(f"{label}: LAW-59 Cognitive Violation — non-sapient feral\_mental\_cp\_refund must equal 0.")  
+            if comp.get("wild\_stigma\_cp\_refund", 0\) \!= 0:  
+                errors.append(f"{label}: LAW-59 Stigma Violation — non-sapient wild\_stigma\_cp\_refund must equal 0.")  
+        if comp.get("tier\_sync\_dr\_stacked", False):  
+            errors.append(f"{label}: LAW-59 Tier Sync Violation — Inherited Base DR replaces (never stacks with) lower innate Natural Armor DR.")
 
     if "cosmic\_entity\_profile" in data:  
         ce \= data\["cosmic\_entity\_profile"\]  
@@ -388,6 +436,10 @@ def validate\_mecha\_sheet(data: Dict\[str, Any\], label: str \= "Mecha") \-\> L
                 errors.append(f"{label}: Automata Violation — total\_skill\_ranks \!= (PR \+ 1\) \* 5.")  
             if ai.get("max\_skill\_rank\_cap") \!= max(5, pr \* 3):  
                 errors.append(f"{label}: Automata Violation — max\_skill\_rank\_cap \!= max(5, PR \* 3).")  
+            op\_int \= ai.get("operator\_int", 0\)  
+            cmd\_units \= ai.get("command\_bandwidth\_units", 1\)  
+            if not ai.get("has\_drone\_command\_console", False) and cmd\_units \> 1 \+ max(0, op\_int):  
+                errors.append(f"{label}: LAW-60 Automata Bandwidth Violation — {cmd\_units} active units exceeds 1 \+ max(0, INT) ({1 \+ max(0, op\_int)}) without Drone Command Console.")  
     return errors
 
 def validate\_architecture\_sheet(data: Dict\[str, Any\], label: str \= "Architecture") \-\> List\[str\]:  
@@ -431,6 +483,8 @@ def validate\_architecture\_sheet(data: Dict\[str, Any\], label: str \= "Archite
         base\_val \= calculate\_euft\_value(shell\_cr)\["credit\_value"\]  
         extra\_val \= econ.get("disconnected\_modules\_credit\_value", 0\)  
         mob\_cr \= econ.get("mobile\_chassis\_tax\_20pct\_credits", round(base\_val \* 0.20) if (is\_mobile and tax \== 0\) else 0\)  
+        if is\_mobile and tax \> 0 and econ.get("mobile\_chassis\_tax\_20pct\_credits", 0\) \> 0:  
+            errors.append(f"{label}: LAW-60 Mobile Tax Violation — mobile\_chassis\_tax\_modules and mobile\_chassis\_tax\_20pct\_credits are mutually exclusive; never charge both.")  
         expected\_val \= round(base\_val \+ extra\_val \+ mob\_cr)  
         if econ.get("credit\_value") \!= expected\_val:  
             errors.append(f"{label}: EUFT Architecture Violation — credit\_value ({econ.get('credit\_value')}) \!= {expected\_val} Cr.")  
@@ -477,6 +531,27 @@ def validate\_planetary\_sheet(data: Dict\[str, Any\], label: str \= "Planetary"
         errors.append(f"{label}: Trade Code Violation — non-canonical codes {bad\_codes} (must sit in 19-Tag Engine).")  
     return errors
 
+def validate\_creature\_statblock(data: Dict\[str, Any\], label: str \= "Creature") \-\> List\[str\]:  
+    """Validates LAW-59 / RIP-101 Unified Species-Rooted Creatures and Bestiary profiles."""  
+    errors: List\[str\] \= \[\]  
+    sz \= data.get("size\_category")  
+    if sz is not None:  
+        if sz not in CANONICAL\_SIZE\_TIERS:  
+            errors.append(f"{label}: LAW-59 Size Violation — non-canonical size\_category ({sz}); must match 14-tier Q-222 scale.")  
+        elif "size\_cp\_cost" in data and data\["size\_cp\_cost"\] \!= CANONICAL\_SIZE\_TIERS\[sz\]:  
+            errors.append(f"{label}: LAW-59 Size CP Violation — size\_cp\_cost ({data\['size\_cp\_cost'\]}) \!= expected ({CANONICAL\_SIZE\_TIERS\[sz\]} CP).")  
+    if data.get("is\_non\_sapient", False):  
+        if data.get("feral\_mental\_cp\_refund", 0\) \!= 0:  
+            errors.append(f"{label}: LAW-59 Cognitive Violation — non-sapient feral\_mental\_cp\_refund must equal 0.")  
+        if data.get("wild\_stigma\_cp\_refund", 0\) \!= 0:  
+            errors.append(f"{label}: LAW-59 Stigma Violation — non-sapient wild\_stigma\_cp\_refund must equal 0.")  
+    if data.get("chassis\_type") \== "Light Construct / Drone":  
+        if data.get("chassis\_cp") \!= 6:  
+            errors.append(f"{label}: LAW-59 Drone Violation — Light Construct / Drone chassis\_cp must equal 6.")  
+        if data.get("structural\_dr\_innate", 0\) \!= 0:  
+            errors.append(f"{label}: LAW-59 Drone Violation — Light Construct / Drone structural\_dr\_innate must equal 0.")  
+    return errors
+
 def dispatch\_json\_payload(data: Any, label: str) \-\> List\[str\]:  
     """Routes parsed JSON stat blocks automatically to Q-300 through Q-304 validators."""  
     if isinstance(data, list):  
@@ -496,6 +571,8 @@ def dispatch\_json\_payload(data: Any, label: str) \-\> List\[str\]:
         return validate\_architecture\_sheet(data, label)  
     if "astrophysics" in data and "civilization" in data:  
         return validate\_planetary\_sheet(data, label)  
+    if "creature\_profile" in data or "bestiary\_profile" in data:  
+        return validate\_creature\_statblock(data.get("creature\_profile", data.get("bestiary\_profile", data)), label)  
     return \[\]
 
 def audit\_markdown\_file(filepath: str, check\_embedded\_json: bool \= True) \-\> List\[str\]:  
@@ -558,16 +635,53 @@ def audit\_tabular\_file(filepath: str) \-\> List\[str\]:
                         findings.append(f"{filepath} row {row\_num}: CR {cr\_int} Credit Value {val\_int} \!= {expected} Cr")  
     return findings
 
+def run\_law60\_self\_tests() \-\> int:  
+    """Executes deterministic Tier 0-3 LAW-60 / RIP-102 self-test assertions (4 positive, 4 negative)."""  
+    \# Tier 0: TL 5 Active Floor (Positive & Negative)  
+    pos\_t0 \= {"asset\_category": "Implant", "augmentation\_profile": {"is\_high\_tier\_active\_tl5": True, "cp\_cost": 2}}  
+    assert len(validate\_equipment\_entity\_sheet(pos\_t0, "Tier0\_Pos")) \== 0, "Tier 0 positive assertion failed"  
+    neg\_t0 \= {"asset\_category": "Implant", "augmentation\_profile": {"is\_high\_tier\_active\_tl5": True, "cp\_cost": 1}}  
+    errs\_t0 \= validate\_equipment\_entity\_sheet(neg\_t0, "Tier0\_Neg")  
+    assert any("LAW-60 TL 5 Floor Violation" in e for e in errs\_t0), "Tier 0 negative assertion failed"
+
+    \# Tier 1: Shield MP 5x Ratio & Diminishing Returns Armor (Positive & Negative)  
+    layers \= \[{"armor\_domain": "Biological", "layer\_dr": 8}, {"armor\_domain": "Cybernetic", "layer\_dr": 10}, {"armor\_domain": "Wearable", "layer\_dr": 10}\]  
+    pos\_t1 \= {"asset\_category": "Armor", "armor\_layering\_profile": {"layers\_worn": layers, "effective\_stacked\_dr": 14, "force\_field\_dr": 10, "force\_field\_mp": 50}}  
+    assert len(validate\_equipment\_entity\_sheet(pos\_t1, "Tier1\_Pos")) \== 0, "Tier 1 positive assertion failed"  
+    neg\_t1 \= {"asset\_category": "Armor", "armor\_layering\_profile": {"layers\_worn": layers, "effective\_stacked\_dr": 14, "force\_field\_dr": 10, "force\_field\_mp": 20}}  
+    errs\_t1 \= validate\_equipment\_entity\_sheet(neg\_t1, "Tier1\_Neg")  
+    assert any("LAW-60 Shield MP Violation" in e for e in errs\_t1), "Tier 1 negative assertion failed"
+
+    \# Tier 2: Automata Bandwidth Limit (Positive & Negative)  
+    pos\_t2 \= {"size\_and\_scale": {"size\_category": "Huge", "scale\_multiplier": 5, "garaging\_mounts\_required": 5, "garaging\_modules\_required": 0.5}, "structure\_and\_defense": {"table\_base\_sp\_precalculated": 500, "tl\_sp\_multiplier": 1.0, "final\_sp": 500}, "udu\_mounts": {"total\_mounts\_capacity": 5, "usable\_mounts\_after\_vft\_tax": 5, "class\_a\_envelope\_mounts": 0, "class\_b\_discrete\_mounts": 5, "mounts\_allocated": 5}, "loadout": \[{"mounts\_used": 5}\], "automata\_core": {"is\_automata": True, "processor\_rating": 2, "total\_skill\_ranks": 15, "max\_skill\_rank\_cap": 6, "operator\_int": 2, "command\_bandwidth\_units": 3, "has\_drone\_command\_console": False}}  
+    assert len(validate\_mecha\_sheet(pos\_t2, "Tier2\_Pos")) \== 0, "Tier 2 positive assertion failed"  
+    neg\_t2 \= {"size\_and\_scale": {"size\_category": "Huge", "scale\_multiplier": 5, "garaging\_mounts\_required": 5, "garaging\_modules\_required": 0.5}, "structure\_and\_defense": {"table\_base\_sp\_precalculated": 500, "tl\_sp\_multiplier": 1.0, "final\_sp": 500}, "udu\_mounts": {"total\_mounts\_capacity": 5, "usable\_mounts\_after\_vft\_tax": 5, "class\_a\_envelope\_mounts": 0, "class\_b\_discrete\_mounts": 5, "mounts\_allocated": 5}, "loadout": \[{"mounts\_used": 5}\], "automata\_core": {"is\_automata": True, "processor\_rating": 2, "total\_skill\_ranks": 15, "max\_skill\_rank\_cap": 6, "operator\_int": 2, "command\_bandwidth\_units": 4, "has\_drone\_command\_console": False}}  
+    errs\_t2 \= validate\_mecha\_sheet(neg\_t2, "Tier2\_Neg")  
+    assert any("LAW-60 Automata Bandwidth Violation" in e for e in errs\_t2), "Tier 2 negative assertion failed"
+
+    \# Tier 3: Mobile Structure Mutually Exclusive Tax (Positive & Negative)  
+    pos\_t3 \= {"statistics": {"total\_modules\_capacity": 10.0, "is\_mobile\_structure": True, "mobile\_chassis\_tax\_modules": 2.0}, "module\_configuration": \[{"udu\_type": "Module", "capacity\_used": 8.0}\], "economics": {"shell\_crafting\_cr": 40, "disconnected\_modules\_credit\_value": 10690560, "mobile\_chassis\_tax\_20pct\_credits": 0, "credit\_value": 11345920}}  
+    assert len(validate\_architecture\_sheet(pos\_t3, "Tier3\_Pos")) \== 0, "Tier 3 positive assertion failed"  
+    neg\_t3 \= {"statistics": {"total\_modules\_capacity": 10.0, "is\_mobile\_structure": True, "mobile\_chassis\_tax\_modules": 2.0}, "module\_configuration": \[{"udu\_type": "Module", "capacity\_used": 8.0}\], "economics": {"shell\_crafting\_cr": 40, "disconnected\_modules\_credit\_value": 10690560, "mobile\_chassis\_tax\_20pct\_credits": 131072, "credit\_value": 11476992}}  
+    errs\_t3 \= validate\_architecture\_sheet(neg\_t3, "Tier3\_Neg")  
+    assert any("LAW-60 Mobile Tax Violation" in e for e in errs\_t3), "Tier 3 negative assertion failed"
+
+    print("BASTION LAW-60 Self-Test Suite PASSED: 8/8 deterministic Tier 0-3 assertions verified (4 positive, 4 negative).")  
+    return 0
+
 def main() \-\> int:  
     parser \= argparse.ArgumentParser(description="BASTION Deterministic Compendium Linter & 5-Schema Validator")  
     parser.add\_argument("target", nargs="?", default=".", help="File or directory path to audit")  
     parser.add\_argument("--ssot", action="store\_true", help="Enable SSOT Compendium Markdown & embedded JSON mode")  
+    parser.add\_argument("--self-test", action="store\_true", help="Run deterministic LAW-60 Tier 0-3 self-test assertions")  
     parser.add\_argument("--calc-euft", type=int, default=None, help="Compute EUFT Credit Value for a target CR")  
     parser.add\_argument("--calc-armor", type=str, default=None, help="Comma-separated cross-domain DRs (for example 20,8,4)")  
     parser.add\_argument("--pen", type=int, default=0, help="Weapon Penetration value for \--calc-armor")  
     parser.add\_argument("--sta", type=int, default=0, help="STA or WIS Toughness modifier for \--calc-armor")  
     parser.add\_argument("--raw", type=int, default=0, help="Incoming raw damage for \--calc-armor")  
-    args \= parser.parse\_args()
+    args \= parser.parse\_args()  
+    if args.self\_test:  
+        return run\_law60\_self\_tests()
 
     if args.calc\_euft is not None:  
         print(json.dumps(calculate\_euft\_value(args.calc\_euft), indent=2))  
@@ -607,8 +721,9 @@ def main() \-\> int:
 if \_\_name\_\_ \== "\_\_main\_\_":  
     sys.exit(main())
 
-# **III. CLI Usage & Deterministic Self-Validation Benchmarks**
+# ***III. CLI USAGE & DETERMINISTIC SELF-VALIDATION BENCHMARKS***
 
 * **Full 309-Module Compendium Audit:** Running python3 bastion\_validator.py \--ssot /path/to/compendium\_exports scans all 309 Active Native Google Document exports, embedded JSON exemplars across Q-300 through Q-304, and tabular spreadsheets, exiting with code 0 (0 violations found).  
 * **Interactive EUFT Calculator Proof (CR 32 Impyrium Dominion Bunker):** Running python3 bastion\_validator.py \--calc-euft 32 outputs {"cr": 32, "base\_5\_cr": 30, "linear\_multiplier": 1.75, "complexity\_tier": "Grand Master (CR 30-34)", "credit\_value": 71680, "pristine\_material\_cost\_50pct": 35840.0, "scrap\_resale\_10pct": 7168.0, "unrefined\_scrap\_mass\_required\_5x": 358400}, matching Exemplar A in [99.Schema.ArchitectureAndBase](https://docs.google.com/document/d/1c5TiBbawkffBqZMLdcUpw-lZhKEtay4WRd3undXuAeA/edit) (Q-303).  
-* **Interactive 6-Layer Armor Mitigation Proof (Dragoon Heavy Assault Panoply):** Running python3 bastion\_validator.py \--calc-armor 20,8,4 \--pen 5 \--sta 3 \--raw 35 outputs {"effective\_stacked\_dr": 23, "net\_armor\_after\_penetration": 18, "remaining\_shield\_mp": 0, "final\_penetrating\_damage": 14}, matching Exemplar B in [99.Schema.EquipmentAndWeaponry](https://docs.google.com/document/d/1ln97GscJSJ_pNtCTpKzA3_hevt7pBj2aDWhPKD2FwHs/edit) (Q-301).
+* **Interactive 6-Layer Armor Mitigation Proof (Dragoon Heavy Assault Panoply):** Running python3 bastion\_validator.py \--calc-armor 20,8,4 \--pen 5 \--sta 3 \--raw 35 outputs {"effective\_stacked\_dr": 23, "net\_armor\_after\_penetration": 18, "remaining\_shield\_mp": 0, "final\_penetrating\_damage": 14}, matching Exemplar B in [99.Schema.EquipmentAndWeaponry](https://docs.google.com/document/d/1ln97GscJSJ_pNtCTpKzA3_hevt7pBj2aDWhPKD2FwHs/edit) (Q-301).  
+* **Deterministic LAW-60 Tier 0-3 Self-Test Suite:** Running python3 bastion\_validator.py \--self-test executes all 8 deterministic Tier 0–3 LAW-60 / RIP-102 positive and negative assertions (TL 5 2 CP floor, MP \= 5 × Field DR, 1 \+ max\[0, INT\] Automata bandwidth, and mutually exclusive Mobile Structure Tax), outputting confirmation and exiting with code 0\.

@@ -60,10 +60,10 @@ mechanic: >-
 rules: >-
   Governed strictly by **Essence** under LAW-20 and LAW-09 (1.07.Metaphysics —
   **0 Karma [KP]** may ever be spent to fuel, empower, or discount the
-  Invocation; Overchannel Burn inflicts 2 direct Health damage per overchanneled
-  Essence point). The Invocation's Essence cost is committed upon declaration;
-  if the melee Strike misses, the channeled Invocation energy dissipates
-  harmlessly and is lost.
+  Invocation; Overchannel Burn inflicts 2 Vitality damage per overchanneled
+  Essence point (LAW-54)). The Invocation's Essence cost is committed upon
+  declaration; if the melee Strike misses, the channeled Invocation energy
+  dissipates harmlessly and is lost.
 source_doc: operator/features/1.08.CombatFeatures
 schema_version: v6.309
 ---
@@ -80,4 +80,4 @@ A signature technique practiced by Awakened martial adepts, resonance templars, 
 As a **Single-Action** (forfeiting iterative 2nd through 7th attacks on the LAW-45 action line, though compatible with your free 1x Base Speed move if holding *Blitz Attack*), you may cast a touch-range Invocation and deliver it simultaneously through a single melee weapon Strike at +0. If the melee Strike strictly exceeds target Defense (LAW-06), the target suffers full melee weapon damage **plus** the full effect of the channeled Invocation.
 
 ## Special Rules
-Governed strictly by **Essence** under LAW-20 and LAW-09 (1.07.Metaphysics — **0 Karma [KP]** may ever be spent to fuel, empower, or discount the Invocation; Overchannel Burn inflicts 2 direct Health damage per overchanneled Essence point). The Invocation's Essence cost is committed upon declaration; if the melee Strike misses, the channeled Invocation energy dissipates harmlessly and is lost.
+Governed strictly by **Essence** under LAW-20 and LAW-09 (1.07.Metaphysics — **0 Karma [KP]** may ever be spent to fuel, empower, or discount the Invocation; Overchannel Burn inflicts 2 Vitality damage per overchanneled Essence point (LAW-54)). The Invocation's Essence cost is committed upon declaration; if the melee Strike misses, the channeled Invocation energy dissipates harmlessly and is lost.

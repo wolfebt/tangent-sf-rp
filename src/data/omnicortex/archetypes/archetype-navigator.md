@@ -38,7 +38,7 @@ faction_subdivisions:
 essential_skills:
   - Knowledge (Navigation)
   - Piloting
-  - Knowledge (Technology)
+  - Technology
   - Alertness
 supporting_skills:
   - Knowledge (Computers)
@@ -110,7 +110,7 @@ A skilled pilot and navigator who charts the course for ships.
 
 - **Core Concept:** Transport / Support / Explorer
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Navigation), Piloting, Knowledge (Technology), Alertness
+- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Navigation), Piloting, Technology, Alertness
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Computers), Knowledge (Survival), Knowledge (Science — Astrophysics Specialty), Knowledge (Physics), Vocation (Transporter), Knowledge (Logistics)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Cartographer, Ace Pilot
 - **Recommended Occupations:** Drifter, Specialist

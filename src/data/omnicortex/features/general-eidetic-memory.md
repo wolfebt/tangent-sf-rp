@@ -22,10 +22,10 @@ description: >-
   remarkable archival clarity.
 benefit: >-
   Gain a +4 bonus on all Memory recall checks (Reason checks made to recall past
-  details). In addition, you may attempt any of the 21 Knowledge Skills
+  details). In addition, you may attempt any of the 19 Knowledge Skills
   Untrained (ignoring Trained-Only restrictions), drawing upon fragments of data
   encountered in the past.
-effect: +4 Memory recall checks and attempt any of the 21 Knowledge skills Untrained
+effect: +4 Memory recall checks and attempt any of the 19 Knowledge skills Untrained
 costs:
   cp: 3
   bp: 3
@@ -45,7 +45,7 @@ keywords: 'eidetic memory, general, special-feature, remembers, everything, accu
 negative_keywords: 'incompetent, untrained, vulnerable'
 mechanic: >-
   Gain a **+4 bonus** on all Memory recall checks (Reason checks made to recall
-  past details). In addition, you may attempt any of the **21 Knowledge Skills**
+  past details). In addition, you may attempt any of the **19 Knowledge Skills**
   Untrained (ignoring Trained-Only restrictions), drawing upon fragments of data
   encountered in the past.
 source_doc: operator/features/1.08.GeneralFeatures
@@ -61,4 +61,4 @@ schema_version: v6.309
 The character retains nearly everything they see, hear, or read with remarkable archival clarity.
 
 ## Mechanics & Benefit
-Gain a **+4 bonus** on all Memory recall checks (Reason checks made to recall past details). In addition, you may attempt any of the **21 Knowledge Skills** Untrained (ignoring Trained-Only restrictions), drawing upon fragments of data encountered in the past.
+Gain a **+4 bonus** on all Memory recall checks (Reason checks made to recall past details). In addition, you may attempt any of the **19 Knowledge Skills** Untrained (ignoring Trained-Only restrictions), drawing upon fragments of data encountered in the past.

@@ -39,7 +39,7 @@ faction_subdivisions:
 essential_skills:
   - Diplomacy
   - Insight
-  - Knowledge (Technology)
+  - Technology
   - Streetwise
 supporting_skills:
   - Vocation (Armorer)
@@ -115,7 +115,7 @@ Focuses on the trade of weapons and military equipment. They have access to cutt
 
 - **Core Concept:** Merchant / Tech / Heavy Support
 - **Key Attributes (25 CP):** Charisma (+3 Primary — 15 CP), Intellect (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Diplomacy, Insight, Knowledge (Technology), Streetwise
+- **Essential Skills (4 at Rank 6 — 24 CP):** Diplomacy, Insight, Technology, Streetwise
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Armorer), Vocation (Weaponsmith), Bluff, Barter, Knowledge (Appraisal), Knowledge (Trade)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Weapons Expert, Black Market Connections
 - **Recommended Occupations:** Merchant, Criminal

@@ -21,14 +21,14 @@ description: >-
   The character has an intuitive understanding and instinctive feel for
   machinery, engines, actuators, power conduits, and mechanical systems.
 benefit: >-
-  Gain a +2 Bonus to all mechanical-based Knowledge (Technology)
+  Gain a +2 Bonus to all mechanical-based Technology
   (1.07.Mental.Knowledge.N_T), Operation, and Repair checks (including Vocation
   [Mechanic] and Vocation [Engineer] vehicle, drivetrain, and LAW-12 Synthetic /
   Construct Structure Point [SP] repair checks vs. CR = 15 + Area Structure
   Damage).
 effect: >-
-  +2 bonus to all mechanical Knowledge (Technology), Vocation (Mechanic /
-  Engineer) operation, and Repair checks
+  +2 bonus to all mechanical Technology, Vocation (Mechanic / Engineer)
+  operation, and Repair checks
 costs:
   cp: 3
   bp: 3
@@ -57,7 +57,7 @@ modifiers:
 keywords: 'gearhead, skill, special-feature, intuitive, understanding, machinery'
 negative_keywords: 'incompetent, untrained, vulnerable'
 mechanic: >-
-  Gain a **+2 Bonus** to all mechanical-based **Knowledge (Technology)**
+  Gain a **+2 Bonus** to all mechanical-based **Technology**
   (1.07.Mental.Knowledge.N_T), **Operation**, and **Repair** checks (including
   *Vocation [Mechanic]* and *Vocation [Engineer]* vehicle, drivetrain, and
   **LAW-12** Synthetic / Construct Structure Point [SP] repair checks vs. CR =
@@ -75,4 +75,4 @@ schema_version: v6.309
 The character has an intuitive understanding and instinctive feel for machinery, engines, actuators, power conduits, and mechanical systems.
 
 ## Mechanics & Benefit
-Gain a **+2 Bonus** to all mechanical-based **Knowledge (Technology)** (1.07.Mental.Knowledge.N_T), **Operation**, and **Repair** checks (including *Vocation [Mechanic]* and *Vocation [Engineer]* vehicle, drivetrain, and **LAW-12** Synthetic / Construct Structure Point [SP] repair checks vs. CR = 15 + Area Structure Damage).
+Gain a **+2 Bonus** to all mechanical-based **Technology** (1.07.Mental.Knowledge.N_T), **Operation**, and **Repair** checks (including *Vocation [Mechanic]* and *Vocation [Engineer]* vehicle, drivetrain, and **LAW-12** Synthetic / Construct Structure Point [SP] repair checks vs. CR = 15 + Area Structure Damage).

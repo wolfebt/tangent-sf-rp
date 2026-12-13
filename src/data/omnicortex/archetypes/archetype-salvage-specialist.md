@@ -37,7 +37,7 @@ faction_subdivisions:
   - Mekan (Resource Converters)
 essential_skills:
   - Vocation (Salvager)
-  - Knowledge (Technology)
+  - Technology
   - Vocation (Engineer)
   - Knowledge (Investigation)
 supporting_skills:
@@ -65,7 +65,7 @@ signature_features_detail:
       materials (-2 material Wealth CR).
     notes: Skill
   - name: Technical Expertise
-    prerequisite: Knowledge (Technology) 1
+    prerequisite: Technology 1
     benefit: >-
       +2 competence bonus to Vocation (Engineer), Vocation (Mechanic), and
       Knowledge (Computers) checks.
@@ -118,7 +118,7 @@ The high-risk recovery expert who ventures into derelict hulls and unstable ruin
 
 - **Core Concept:** Scavenging / Utility / Tech
 - **Key Attributes (25 CP):** Strength (+3 Primary — 15 CP), Intellect (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Vocation (Salvager), Knowledge (Technology), Vocation (Engineer), Knowledge (Investigation)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Vocation (Salvager), Technology, Vocation (Engineer), Knowledge (Investigation)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Athletics, Knowledge (Appraisal), Vocation (Mechanic), Alertness, Knowledge (Survival), Piloting
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Junk Whisperer, Technical Expertise
 - **Recommended Occupations:** Drifter, Specialist
@@ -134,6 +134,6 @@ The high-risk recovery expert who ventures into derelict hulls and unstable ruin
 - **Benefit / Effect:** Field-repair damaged gear, hulls, and machinery using 50% fewer raw spare materials (-2 material Wealth CR).
 
 ### Technical Expertise (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 1
+- **Prerequisite:** Technology 1
 - **Classification:** Skill
 - **Benefit / Effect:** +2 competence bonus to Vocation (Engineer), Vocation (Mechanic), and Knowledge (Computers) checks.

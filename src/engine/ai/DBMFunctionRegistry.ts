@@ -163,7 +163,7 @@ export class DBMFunctionRegistryService {
         name: 'audit_operator_cp_ledger',
         allowedRoles: ['operator', 'architect'],
         description:
-          'Deterministically audits a character build against the 150-CP budget (Optional 80-CP Archetype Guidance + 70 CP or 150-CP Free-Build per LAW-58; post-creation Award Points / AP), 60 Free Background SP, Base Skill (0-20, Creation Cap 11) + Specialization (1-10) rules, LAW-04 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation) + -1 CP on ALL Recommended Features, +10 CP Personal Hindrance cap, and cap-exempt +/-10 CP TL/ML Choice Bank (LAW-11/34).',
+          'Deterministically audits a character build against the 150-CP budget (Optional 80-CP Archetype Guidance + 70 CP or 150-CP Free-Build per LAW-58; post-creation Award Points / AP), 60 Free Skill Ranks (60 SR), Base Skill (0-20, Creation Cap 11) + Specialization (1-10) rules, LAW-04 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation) + -1 CP on ALL Recommended Features, +10 CP Personal Hindrance cap, cap-exempt +/-10 CP TL/ML Choice Bank (LAW-11/34), and LAW-59 Companion Capacity (40 CP * Stage).',
         parameters: {
           type: 'object',
           properties: {
@@ -203,7 +203,7 @@ export class DBMFunctionRegistryService {
               },
               description: 'Optional list of Specializations (Rank 1-10, requires parent Base Skill >= 6)'
             },
-            freeBackgroundSpUsed: { type: 'integer', description: 'Free Background SP allocated (max 60: 20 Faction + 20 Origin + 20 Occupation)' },
+            freeBackgroundSpUsed: { type: 'integer', description: 'Free Skill Ranks allocated (60 SR max: 20 Faction + 20 Origin + 20 Occupation)' },
             recommendedFeatureCount: { type: 'integer', description: 'Count of pillar Recommended Features purchased at 2 CP each (-1 CP discount on ALL per LAW-04)' },
             standardFeatureRanks: { type: 'integer', description: 'Total standard Feature ranks at 3 CP each' },
             extraTraitCount: { type: 'integer', description: 'Traits beyond free background traits (1 CP each)' },
@@ -225,7 +225,7 @@ export class DBMFunctionRegistryService {
         name: 'evaluate_economatrix_acquisition',
         allowedRoles: ['operator', 'architect'],
         description:
-          'Evaluates Economatrix (EUFT / LAW-56) credit value with linear micro-modifiers (-5, -2, -1, 0..+4), Complexity Tier label (CR 0 Scrap to CR 80 Plot-Scale), WS 60 playable ceiling, Auto-Buy eligibility (CR <= WS), Liquidity Gap, Pristine Material cost (50%), and Scrap value (10%).',
+          'Evaluates Economatrix (EUFT / LAW-56 & LAW-60) credit value with linear micro-modifiers (-5, -2, -1, 0..+4), Complexity Tier label (CR 0 Scrap to CR 55 Ascendant to CR 80 Plot-Scale), WS 60 playable ceiling, Auto-Buy eligibility (CR <= WS), Liquidity Gap, Pristine Material cost (50%), and Scrap value (10%).',
         parameters: {
           type: 'object',
           properties: {

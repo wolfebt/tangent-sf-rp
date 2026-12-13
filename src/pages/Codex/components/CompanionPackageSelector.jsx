@@ -61,7 +61,7 @@ export const CompanionPackageSelector = ({ formData = {}, onChange, stepSection 
     });
 
     const rank = Math.max(1, Number(companionRank || 1));
-    const baseBudget = 40 + (rank - 1) * 10;
+    const baseBudget = 40 * rank;
 
     const hasFamiliar = selectedBonds.includes('familiar') || selectedBonds.includes('familiar_link');
     const hasMindLink = selectedBonds.includes('mind_link');

@@ -55,7 +55,7 @@ test('Plan 17: Equipment Matrix Engine - Sockets and Full Stats', () => {
   assert.equal(computed.credit_value, 40960);
   assert.equal(computed.material_cost, 20480);
   assert.equal(computed.ws_threshold, 30);
-  assert.equal(computed.complexity_tier, 'Grandmaster');
+  assert.equal(computed.complexity_tier, 'Grand Master');
 });
 
 test('Plan 18: Weaponry Matrix Engine - Mod Stacking & Downgrades', () => {

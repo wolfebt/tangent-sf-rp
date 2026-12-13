@@ -47,10 +47,13 @@ PROHIBITED_PATTERNS: List[Tuple[str, re.Pattern]] = [
         "Rule 12 (Legacy Non-Stacking Armor Cap -> use Diminishing Returns Armor Stacking)",
         re.compile(r"\b(?:Armor Layering Cap|DR\s+(?:never|does\s+not)\s+stack|single\s+highest\s+domain\s+DR)\b", re.I),
     ),
-    ("Directory Topology (book_and_page -> use operator/)", re.compile(r"book_and_page", re.I)),
-    ("Legacy Terminology (Bonus Features -> use Recommended Features)", re.compile(r"Bonus Features", re.I)),
-    ("Redaction / Placeholder ([REDACTED]/TBD/...)", re.compile(r"\[REDACTED\]|\bTBD\b|\.\.\.")),
-    ("ASCII Tree Diagram", re.compile(r"[├└│]")),
+     ("Directory Topology (book_and_page -> use operator/)", re.compile(r"book_and_page", re.I)),
+     ("Legacy Terminology (Bonus Features -> use Recommended Features)", re.compile(r"Bonus Features", re.I)),
+     ("LAW-42 Rev. 2 (Retired CRISP / 4k-8k-16k Raw Resolution Visual Tags)", re.compile(r"(?:\bCRISP\b|\b(?:4k|8k|16k)\s+raw(?:\s+imagery)?\b)")),
+     ("Rule 13/LAW-59 (Retired 15/25 CP Companion Split or Super Colossal)", re.compile(r"\b(?:15\s+CP\s+Form\s*\+\s*25\s+CP\s+Function|Super\s+Colossal)\b", re.I)),
+     ("LAW-36 (Trademarked Vanta Black / Vulcan / Earth Touchstones)", re.compile(r"\b(?:Vanta\s*Black|Vulcan\s+(?:Cannon|Autocannon|Point-Defense|Minigun)|Sol-Analogue|Venusian)\b", re.I)),
+     ("Redaction / Placeholder ([REDACTED]/TBD/...)", re.compile(r"\[REDACTED\]|\bTBD\b|\.\.\.")),
+     ("ASCII Tree Diagram", re.compile(r"[├└│]")),
 ]
 
 NEGATIVE_INSTRUCTION_SCRUBBERS: List[re.Pattern] = [
@@ -91,6 +94,47 @@ CANONICAL_MECHA_SCALES: Dict[str, float] = {
     "Super Gargantuan": 160,
     "Mega Colossal": 320,
 }
+
+CANONICAL_TRADE_CODES = {
+    "Ag", "As", "Ba", "De", "Fl", "Ga", "Hi", "Ht", "Ic",
+    "In", "Lo", "Lt", "Mi", "Na", "Ni", "Po", "Ri", "Va", "Wa",
+}
+
+CANONICAL_SIZE_TIERS: Dict[str, int] = {
+    "Miniscule": 10, "Fine": 8, "Diminutive": 6, "Tiny": 4, "Small": 2,
+    "Medium": 0, "Large": 2, "Huge": 4, "Gargantuan": 6, "Colossal": 8,
+    "Enormous": 10, "Titanic": 12, "Super Gargantuan": 14, "Mega Colossal": 16,
+}
+
+SIZE_ORDER: List[str] = [
+    "Miniscule", "Fine", "Diminutive", "Tiny", "Small", "Medium",
+    "Large", "Huge", "Gargantuan", "Colossal", "Enormous", "Titanic",
+    "Super Gargantuan", "Mega Colossal",
+]
+
+
+def get_law56_complexity_tier(cr: int) -> str:
+    """Maps Crafting CR to its LAW-56 Skill-Stage Complexity Tier."""
+    if cr < 5:
+        return "Scrap / Trivial (CR 0-4)"
+    tiers = [
+        (9, "Untrained / Simple (CR 5-9)"),
+        (14, "Novice (CR 10-14)"),
+        (19, "Trained (CR 15-19)"),
+        (24, "Expert (CR 20-24)"),
+        (29, "Master (CR 25-29)"),
+        (34, "Grand Master (CR 30-34)"),
+        (39, "Pinnacle (CR 35-39)"),
+        (44, "Legendary (CR 40-44)"),
+        (49, "Mythic (CR 45-49)"),
+        (54, "Transcendent (CR 50-54)"),
+        (59, "Ascendant (Apex / Super-Capital) (CR 55-59)"),
+        (60, "Sovereign Playable Ceiling (CR 60)"),
+    ]
+    for upper, name in tiers:
+        if cr <= upper:
+            return name
+    return "Plot-Scale Megastructure (CR 61-85)"
 
 
 # ============================================================================
@@ -276,14 +320,35 @@ def validate_operator_math(data: Dict[str, Any], label: str) -> List[str]:
         errors.append(f"{label}: Rule 10 Violation — personal_hindrance_cp_gained exceeds +10 CP cap.")
 
     ap_earned = cp.get("award_points_earned", 0)
-    expected_total = (
-        cp.get("archetype_chassis_cp", 80)
-        + cp.get("customization_cp_spent", 0)
-        - cp.get("personal_hindrance_cp_gained", 0)
-        - cp.get("species_disadvantage_cp_refund", 0)
-        - cp.get("tl_ml_choice_bank_cp", 0)
+    has_q300_fields = any(
+        k in cp
+        for k in ("species_package_cp", "archetype_guidance_cp", "choice_bank_cp_exempt", "free_background_traits_count", "net_cp_total")
     )
-    budget_target = cp.get("total_cp_budget", 150) + ap_earned
+    if has_q300_fields:
+        arch_cp = cp.get("archetype_guidance_cp", cp.get("archetype_chassis_cp", 0))
+        if not (0 <= arch_cp <= 80):
+            errors.append(f"{label}: LAW-58 Violation — archetype_guidance_cp ({arch_cp}) must sit within 0-80 CP.")
+        if "free_background_traits_count" in cp and cp.get("free_background_traits_count") != 6:
+            errors.append(f"{label}: LAW-04 Violation — free_background_traits_count must equal 6.")
+        expected_total = (
+            cp.get("species_package_cp", 0)
+            + arch_cp
+            + cp.get("customization_cp_spent", 0)
+            + cp.get("choice_bank_cp_exempt", 0)
+            - cp.get("personal_hindrance_cp_gained", 0)
+            - cp.get("species_disadvantage_cp_refund", 0)
+            - cp.get("tl_ml_choice_bank_cp", 0)
+        )
+        budget_target = cp.get("net_cp_total", cp.get("total_cp_budget", 150)) + ap_earned
+    else:
+        expected_total = (
+            cp.get("archetype_chassis_cp", 80)
+            + cp.get("customization_cp_spent", 0)
+            - cp.get("personal_hindrance_cp_gained", 0)
+            - cp.get("species_disadvantage_cp_refund", 0)
+            - cp.get("tl_ml_choice_bank_cp", 0)
+        )
+        budget_target = cp.get("total_cp_budget", 150) + ap_earned
     if expected_total != budget_target:
         errors.append(
             f"{label}: Rule 5 Violation — CP+AP ledger ({expected_total}) does not equal budget ({budget_target})."
@@ -291,16 +356,18 @@ def validate_operator_math(data: Dict[str, Any], label: str) -> List[str]:
 
     attrs = data.get("attributes", {})
     pools = data.get("pools", {})
+    mit = data.get("mitigation_profile", {})
     sta = attrs.get("STA", 0)
 
-    if "armor_dr_highest_domain" in pools:
+    if "armor_dr_highest_domain" in pools or "armor_dr_highest_domain" in mit or "dr_stacking_prohibited" in mit:
         errors.append(
             f"{label}: Legacy Schema Drift — replace 'armor_dr_highest_domain' with 'effective_stacked_armor_dr' (Diminishing Returns Armor Stacking)."
         )
 
-    if pools.get("base_toughness_from_sta") != sta:
+    bt = pools.get("base_toughness_from_sta", mit.get("base_toughness_from_sta"))
+    if bt != sta:
         errors.append(
-            f"{label}: Rule 8 Violation — base_toughness_from_sta ({pools.get('base_toughness_from_sta')}) must equal STA ({sta})."
+            f"{label}: Rule 8 Violation — base_toughness_from_sta ({bt}) must equal STA ({sta})."
         )
     if pools.get("stability_points_max") != sta + 5:
         errors.append(
@@ -317,28 +384,38 @@ def validate_operator_math(data: Dict[str, Any], label: str) -> List[str]:
             )
         if pools.get("structure_max", 0) != 0:
             errors.append(f"{label}: Rule 8 Violation — Biological character must have structure_max == 0.")
-    elif bio == "Synthetic/Construct":
-        added_sp = pools.get("structure_max", 60) - 60
+    elif bio in ("Synthetic/Construct", "Non-Corporeal"):
+        base_sp = 320 if pools.get("is_full_body_conversion_320_sp") else 60
+        added_sp = pools.get("structure_max", base_sp) - base_sp
         if added_sp != cp_pools * 5:
             errors.append(
-                f"{label}: Rule 8 Violation — Construct SP increase ({added_sp} SP) must equal 5 * cp_spent_on_pools ({cp_pools * 5})."
+                f"{label}: Rule 8/LAW-33 Violation — Construct SP increase ({added_sp} SP) must equal 5 * cp_spent_on_pools ({cp_pools * 5})."
             )
         if pools.get("vitality_max", 0) != 0 or pools.get("health_max", 0) != 0:
             errors.append(f"{label}: Rule 8 Violation — Synthetic/Construct must have vitality_max == 0 and health_max == 0.")
 
-    if "armor_domains" in pools and "effective_stacked_armor_dr" in pools:
-        doms = pools["armor_domains"]
-        calc_dr = calculate_cross_domain_armor_dr(
-            [
+    if mit.get("force_field_dr", 0) > 0 and mit.get("force_field_mp") != mit["force_field_dr"] * 5:
+        errors.append(f"{label}: LAW-51 Violation — personal force_field_mp must equal 5 * force_field_dr.")
+
+    armor_container = mit if "armor_domains" in mit else pools
+    if "armor_domains" in armor_container and (
+        "effective_stacked_armor_dr" in armor_container or "effective_cross_domain_dr" in armor_container
+    ):
+        doms = armor_container["armor_domains"]
+        if isinstance(doms, dict):
+            drs = [
                 doms.get("biological_dr", 0),
                 doms.get("cybernetic_dr", 0),
                 doms.get("metaphysical_dr", 0),
                 doms.get("wearable_dr", 0),
             ]
-        )["effective_stacked_dr"]
-        if pools["effective_stacked_armor_dr"] != calc_dr:
+        else:
+            drs = [d.get("dr", 0) for d in doms if isinstance(d, dict)]
+        calc_dr = calculate_cross_domain_armor_dr(drs)["effective_stacked_dr"]
+        actual_dr = armor_container.get("effective_stacked_armor_dr", armor_container.get("effective_cross_domain_dr"))
+        if actual_dr != calc_dr:
             errors.append(
-                f"{label}: Rule 12 Violation — effective_stacked_armor_dr ({pools['effective_stacked_armor_dr']}) != Diminishing Returns calculation ({calc_dr})."
+                f"{label}: Rule 12 Violation — effective_stacked_armor_dr ({actual_dr}) != Diminishing Returns calculation ({calc_dr})."
             )
 
     saves = data.get("saves", {})
@@ -398,14 +475,20 @@ def validate_mecha_math(data: Dict[str, Any], label: str) -> List[str]:
         errors.append(
             f"{label}: Rule 12 Violation — Size '{cat}' must use scale_multiplier {CANONICAL_MECHA_SCALES[cat]} (got {mult})."
         )
-    if ss.get("garaging_mounts_required") != mult:
-        errors.append(
-            f"{label}: Rule 12 Garaging Violation — garaging_mounts_required ({ss.get('garaging_mounts_required')}) must equal scale_multiplier ({mult})."
-        )
-    if abs(ss.get("garaging_modules_required", 0) - (mult / 10.0)) > 1e-6:
-        errors.append(
-            f"{label}: Rule 12 Garaging Violation — garaging_modules_required ({ss.get('garaging_modules_required')}) must equal {mult / 10.0}."
-        )
+    if cat in ("Miniscule", "Fine", "Diminutive", "Tiny"):
+        if ss.get("garaging_mounts_required", 0) != 0:
+            errors.append(
+                f"{label}: Micro-Drone Garaging Violation — {cat} locker drone must use 0 hangar Mounts."
+            )
+    else:
+        if ss.get("garaging_mounts_required") != mult:
+            errors.append(
+                f"{label}: Rule 12 Garaging Violation — garaging_mounts_required ({ss.get('garaging_mounts_required')}) must equal scale_multiplier ({mult})."
+            )
+        if abs(ss.get("garaging_modules_required", 0) - (mult / 10.0)) > 1e-6:
+            errors.append(
+                f"{label}: Rule 12 Garaging Violation — garaging_modules_required ({ss.get('garaging_modules_required')}) must equal {mult / 10.0}."
+            )
 
     sd = data.get("structure_and_defense", {})
     expected_sp = round(sd.get("table_base_sp_precalculated", 0) * sd.get("tl_sp_multiplier", 1.0))
@@ -415,33 +498,52 @@ def validate_mecha_math(data: Dict[str, Any], label: str) -> List[str]:
         )
 
     mounts = data.get("udu_mounts", {})
+    vft_tax = math.ceil(0.5 * mult * mounts.get("vft_extra_forms", 0)) if mounts.get("vft_extra_forms", 0) > 0 else 0
+    if "usable_mounts_after_vft_tax" in mounts and abs(mounts.get("usable_mounts_after_vft_tax", 0) - (mounts.get("total_mounts_capacity", 0) - vft_tax)) > 1e-6:
+        errors.append(f"{label}: LAW-57 VFT Mount Tax Violation — usable_mounts_after_vft_tax mismatch.")
     if mounts.get("mounts_allocated", 0) > mounts.get("total_mounts_capacity", 0):
         errors.append(f"{label}: UDU Violation — mounts_allocated exceeds total_mounts_capacity.")
+    if "class_a_envelope_mounts" in mounts or "class_b_discrete_mounts" in mounts:
+        alloc = mounts.get("class_a_envelope_mounts", 0) + mounts.get("class_b_discrete_mounts", 0)
+        usable = mounts.get("usable_mounts_after_vft_tax", mounts.get("total_mounts_capacity", 0))
+        if abs(alloc - mounts.get("mounts_allocated", alloc)) > 1e-6 or mounts.get("mounts_allocated", 0) > usable + 1e-6:
+            errors.append(f"{label}: LAW-57 Mount Allocation Violation — Class A + Class B exceeds usable Mounts.")
 
-    prop = data.get("propulsion", {})
-    if abs(prop.get("scaled_tactical_speed_ft", 0) - prop.get("base_speed_ft", 0) * mult) > 1e-6:
-        errors.append(
-            f"{label}: Scale Speed Violation — scaled_tactical_speed_ft ({prop.get('scaled_tactical_speed_ft')}) != base_speed_ft * scale_multiplier ({prop.get('base_speed_ft', 0) * mult})."
-        )
+    if "propulsion" in data:
+        prop = data.get("propulsion", {})
+        if abs(prop.get("scaled_tactical_speed_ft", 0) - prop.get("base_speed_ft", 0) * mult) > 1e-6:
+            errors.append(
+                f"{label}: Scale Speed Violation — scaled_tactical_speed_ft ({prop.get('scaled_tactical_speed_ft')}) != base_speed_ft * scale_multiplier ({prop.get('base_speed_ft', 0) * mult})."
+            )
 
-    econ = data.get("economics", {})
-    euft = calculate_euft_value(econ.get("final_crafting_cr", 0))
-    if econ.get("credit_value") != euft["credit_value"]:
-        errors.append(
-            f"{label}: EUFT Violation — CR {econ.get('final_crafting_cr')} credit_value ({econ.get('credit_value')}) != {euft['credit_value']}."
-        )
-    if abs(econ.get("pristine_material_cost_50pct", 0) - euft["pristine_material_cost_50pct"]) > 0.5:
-        errors.append(f"{label}: EUFT Violation — pristine_material_cost_50pct must equal 50% ({euft['pristine_material_cost_50pct']}).")
-    if econ.get("scrap_mass_value_required_5x") != euft["unrefined_scrap_mass_required_5x"]:
-        errors.append(f"{label}: EUFT Violation — scrap_mass_value_required_5x must equal 5x ({euft['unrefined_scrap_mass_required_5x']}).")
+    if "economics" in data:
+        econ = data.get("economics", {})
+        euft = calculate_euft_value(econ.get("final_crafting_cr", 0))
+        if econ.get("credit_value") != euft["credit_value"]:
+            errors.append(
+                f"{label}: EUFT Violation — CR {econ.get('final_crafting_cr')} credit_value ({econ.get('credit_value')}) != {euft['credit_value']}."
+            )
+        if abs(econ.get("pristine_material_cost_50pct", 0) - euft["pristine_material_cost_50pct"]) > 0.5:
+            errors.append(f"{label}: EUFT Violation — pristine_material_cost_50pct must equal 50% ({euft['pristine_material_cost_50pct']}).")
+        if econ.get("scrap_mass_value_required_5x") != euft["unrefined_scrap_mass_required_5x"]:
+            errors.append(f"{label}: EUFT Violation — scrap_mass_value_required_5x must equal 5x ({euft['unrefined_scrap_mass_required_5x']}).")
 
     auto = data.get("automata_core", {})
     if auto.get("is_automata"):
         pr = auto.get("processor_rating", 0)
-        if auto.get("total_skill_ranks") != (pr + 1) * 5:
-            errors.append(f"{label}: Automata Violation — total_skill_ranks must equal (PR + 1) * 5 = {(pr + 1) * 5}.")
-        if auto.get("max_skill_rank_cap") != max(5, pr * 3):
-            errors.append(f"{label}: Automata Violation — max_skill_rank_cap must equal max(5, PR * 3) = {max(5, pr * 3)}.")
+        if pr not in (0, 1, 2):
+            errors.append(f"{label}: RIP-095 Violation — Tier 2 non-sapient Automata PR ({pr}) must be 0, 1, or 2.")
+        else:
+            if auto.get("total_skill_ranks") != (pr + 1) * 5:
+                errors.append(f"{label}: Automata Violation — total_skill_ranks must equal (PR + 1) * 5 = {(pr + 1) * 5}.")
+            if auto.get("max_skill_rank_cap") != max(5, pr * 3):
+                errors.append(f"{label}: Automata Violation — max_skill_rank_cap must equal max(5, PR * 3) = {max(5, pr * 3)}.")
+            op_int = auto.get("operator_int", 0)
+            cmd_units = auto.get("command_bandwidth_units", 1)
+            if not auto.get("has_drone_command_console", False) and cmd_units > 1 + max(0, op_int):
+                errors.append(
+                    f"{label}: LAW-60 Automata Bandwidth Violation — {cmd_units} active units exceeds 1 + max(0, INT) ({1 + max(0, op_int)}) without Drone Command Console."
+                )
 
     return errors
 
@@ -452,14 +554,32 @@ def validate_architecture_math(data: Dict[str, Any], label: str) -> List[str]:
     cap = stats.get("total_modules_capacity", 0)
     is_mobile = stats.get("is_mobile_structure", False)
     tax = stats.get("mobile_chassis_tax_modules", 0)
-    if is_mobile:
-        expected_tax = math.ceil(0.20 * cap)
-        if tax < expected_tax:
+    tax_mode = stats.get("mobile_tax_mode", "")
+    if is_mobile and "Civil Undercarriage Retrofit" not in tax_mode:
+        if cap < 1.0:
+            expected_tax = max(0.05, round(0.20 * cap, 4))
+        else:
+            expected_tax = float(math.ceil(0.20 * cap))
+        if abs(tax - expected_tax) > 1e-4:
             errors.append(
-                f"{label}: Mobile Architecture Violation — mobile_chassis_tax_modules ({tax}) < ceil(20% * {cap}) = {expected_tax}."
+                f"{label}: Q-286 Mobile Tax Violation — mobile_chassis_tax_modules ({tax}) != {expected_tax}."
+            )
+    elif not is_mobile and tax != 0:
+        errors.append(f"{label}: Static Architecture Violation — mobile_chassis_tax_modules must equal 0.")
+
+    if stats.get("shield_dr", 0) > 0 and "scale_multiplier" in data:
+        expected_mp = round(5 * stats["shield_dr"] * data["scale_multiplier"])
+        if stats.get("shield_mp") != expected_mp:
+            errors.append(
+                f"{label}: LAW-51 Structural Shield MP Violation — shield_mp ({stats.get('shield_mp')}) != {expected_mp}."
             )
 
-    used_modules = tax
+    vft_loss = 0.0
+    if "vft_architecture_profile" in data:
+        vft = data["vft_architecture_profile"]
+        vft_loss = vft.get("extra_forms_count", 0) * vft.get("capacity_loss_modules_10pct_each", 0.0)
+
+    used_modules = tax + vft_loss
     for mod in data.get("module_configuration", []):
         c_used = mod.get("capacity_used", 0)
         used_modules += c_used if mod.get("udu_type") == "Module" else (c_used / 10.0)
@@ -469,21 +589,30 @@ def validate_architecture_math(data: Dict[str, Any], label: str) -> List[str]:
         )
 
     econ = data.get("economics", {})
-    shell_cr = econ.get("shell_crafting_cr", econ.get("final_crafting_cr", 0))
-    base_val = calculate_euft_value(shell_cr)["credit_value"]
-    extra_mods_val = econ.get("disconnected_modules_credit_value", 0)
-    mobile_tax_cr = econ.get("mobile_chassis_tax_20pct_credits", round(base_val * 0.20) if is_mobile else 0)
-    expected_val = round(base_val + extra_mods_val + (mobile_tax_cr if is_mobile else 0))
+    if econ.get("pricing_mode", "Highest Complexity Initial Build") != "VFT Differential Costing (100% Most Expensive Form + 80% Additional Forms)":
+        shell_cr = econ.get("shell_crafting_cr", econ.get("final_crafting_cr", 0))
+        base_val = calculate_euft_value(shell_cr)["credit_value"]
+        extra_mods_val = econ.get("disconnected_modules_credit_value", 0)
+        if is_mobile and tax > 0 and econ.get("mobile_chassis_tax_20pct_credits", 0) > 0:
+            errors.append(
+                f"{label}: LAW-60 Mobile Tax Violation — mobile_chassis_tax_modules and mobile_chassis_tax_20pct_credits are mutually exclusive; never charge both."
+            )
+        mobile_tax_cr = econ.get(
+            "mobile_chassis_tax_20pct_credits",
+            round(base_val * 0.20) if (is_mobile and tax == 0) else 0,
+        )
+        expected_val = round(base_val + extra_mods_val + mobile_tax_cr)
 
-    if econ.get("credit_value") != expected_val:
-        errors.append(
-            f"{label}: EUFT Architecture Violation — credit_value ({econ.get('credit_value')}) != expected {expected_val} Cr."
-        )
-    expected_upkeep = round(expected_val * 0.02, 2)
-    if abs(econ.get("annual_upkeep_2pct", 0) - expected_upkeep) > 1.0:
-        errors.append(
-            f"{label}: Architecture Upkeep Violation — annual_upkeep_2pct ({econ.get('annual_upkeep_2pct')}) != 2% ({expected_upkeep})."
-        )
+        if econ.get("credit_value") != expected_val:
+            errors.append(
+                f"{label}: EUFT Architecture Violation — credit_value ({econ.get('credit_value')}) != expected {expected_val} Cr."
+            )
+        if "annual_upkeep_2pct" in econ:
+            expected_upkeep = round(expected_val * 0.02, 2)
+            if abs(econ.get("annual_upkeep_2pct", 0) - expected_upkeep) > 1.0:
+                errors.append(
+                    f"{label}: Architecture Upkeep Violation — annual_upkeep_2pct ({econ.get('annual_upkeep_2pct')}) != 2% ({expected_upkeep})."
+                )
 
     return errors
 
@@ -535,44 +664,84 @@ def validate_equipment_entity_math(data: Dict[str, Any], label: str) -> List[str
             by_domain_prim: Dict[str, int] = {}
             by_domain_sec: Dict[str, int] = {}
             for lyr in layers:
-                stype = lyr.get("source_type", "Wearable Garment")
+                stype = lyr.get("armor_domain", lyr.get("source_type", "Wearable Garment"))
                 dom_key = "Wearable" if stype in ("Wearable Garment", "Powered Exosuit") else stype
-                by_domain_prim[dom_key] = max(by_domain_prim.get(dom_key, 0), lyr.get("primary_dr", 0))
+                by_domain_prim[dom_key] = max(by_domain_prim.get(dom_key, 0), lyr.get("layer_dr", lyr.get("primary_dr", 0)))
                 by_domain_sec[dom_key] = max(by_domain_sec.get(dom_key, 0), lyr.get("secondary_dr", 0))
 
             prim_calc = calculate_cross_domain_armor_dr(list(by_domain_prim.values()))
             sec_calc = calculate_cross_domain_armor_dr(list(by_domain_sec.values()))
             eff = alp.get("effective_stacked_dr", {})
-            if eff.get("primary_domain_dr") != prim_calc["effective_stacked_dr"]:
+            actual_prim = eff.get("primary_domain_dr") if isinstance(eff, dict) else eff
+            if actual_prim != prim_calc["effective_stacked_dr"]:
                 errors.append(
-                    f"{label}: Diminishing Returns Armor Violation — primary_domain_dr ({eff.get('primary_domain_dr')}) != {prim_calc['effective_stacked_dr']}."
+                    f"{label}: Diminishing Returns Armor Violation — primary_domain_dr ({actual_prim}) != {prim_calc['effective_stacked_dr']}."
                 )
-            if eff.get("secondary_domain_dr") != sec_calc["effective_stacked_dr"]:
+            if isinstance(eff, dict) and eff.get("secondary_domain_dr") != sec_calc["effective_stacked_dr"]:
                 errors.append(
                     f"{label}: Diminishing Returns Armor Violation — secondary_domain_dr ({eff.get('secondary_domain_dr')}) != {sec_calc['effective_stacked_dr']}."
                 )
-            expected_mit = prim_calc["effective_stacked_dr"] + alp.get("stamina_base_toughness", 0)
-            if alp.get("total_damage_mitigation") != expected_mit:
+            if "total_damage_mitigation" in alp:
+                expected_mit = prim_calc["effective_stacked_dr"] + alp.get("stamina_base_toughness", 0)
+                if alp.get("total_damage_mitigation") != expected_mit:
+                    errors.append(
+                        f"{label}: Armor Mitigation Violation — total_damage_mitigation ({alp.get('total_damage_mitigation')}) != Stacked Primary DR ({prim_calc['effective_stacked_dr']}) + STA ({alp.get('stamina_base_toughness', 0)}) = {expected_mit}."
+                    )
+            if alp.get("force_field_dr", 0) > 0 and alp.get("force_field_mp") != alp["force_field_dr"] * 5:
                 errors.append(
-                    f"{label}: Armor Mitigation Violation — total_damage_mitigation ({alp.get('total_damage_mitigation')}) != Stacked Primary DR ({prim_calc['effective_stacked_dr']}) + STA ({alp.get('stamina_base_toughness', 0)}) = {expected_mit}."
+                    f"{label}: LAW-60 Shield MP Violation — force_field_mp ({alp.get('force_field_mp')}) != 5 * force_field_dr ({alp['force_field_dr'] * 5})."
                 )
+
+    if "augmentation_profile" in data:
+        aug = data["augmentation_profile"]
+        if aug.get("is_high_tier_active_tl5") and aug.get("cp_cost", 0) < 2:
+            errors.append(
+                f"{label}: LAW-60 TL 5 Floor Violation — high-tier active/stealth/gravity/dimensional TL 5 implant cp_cost ({aug.get('cp_cost')}) must be >= 2 CP."
+            )
 
     if "companion_cohort_profile" in data:
         comp = data["companion_cohort_profile"]
-        expected_cohort = comp.get("form_package_cp", 15) + comp.get("function_package_cp", 25) + comp.get("extra_rank_upgrades_cp", 0)
-        if comp.get("total_cohort_cp") != expected_cohort:
-            errors.append(
-                f"{label}: Companion Budget Violation — total_cohort_cp ({comp.get('total_cohort_cp')}) != 15 + 25 + extra ({expected_cohort})."
-            )
-        cpools = comp.get("pools", {})
-        if comp.get("chassis_biology") == "Biological":
-            added = (cpools.get("vitality_max", 30) - 30) + (cpools.get("health_max", 30) - 30)
-            if added != cpools.get("cp_spent_on_pools", 0) * 5:
-                errors.append(f"{label}: Companion Rule 8 Violation — Biological pool scaling mismatch.")
+        stages = comp.get("companion_feature_stages", comp.get("companion_feature_ranks", 1))
+        bond_cp = comp.get("bond_subfeature_capacity_cp", 0)
+        ap_tithe = comp.get("ap_tithe_cp", 0)
+        expected_cap = (40 * stages) + bond_cp
+        base_cp = comp.get("base_creature_cp")
+        surplus_cp = comp.get("union_surplus_cp", 0)
+        if base_cp is not None:
+            if base_cp > expected_cap:
+                errors.append(f"{label}: LAW-59 Companion Violation — base_creature_cp ({base_cp}) exceeds Capacity ({expected_cap} CP).")
+            if base_cp + surplus_cp > expected_cap + ap_tithe:
+                errors.append(f"{label}: LAW-59 Companion Violation — base + union_surplus ({base_cp + surplus_cp}) exceeds Capacity + AP ({expected_cap + ap_tithe} CP).")
         else:
-            added = cpools.get("structure_max", 60) - 60
-            if added != cpools.get("cp_spent_on_pools", 0) * 5:
-                errors.append(f"{label}: Companion Rule 8 Violation — Synthetic SP scaling mismatch.")
+            actual_cp = comp.get("total_cohort_cp", comp.get("total_cp_budget", expected_cap))
+            if actual_cp != expected_cap + ap_tithe:
+                errors.append(
+                    f"{label}: LAW-59 Companion Violation — cohort CP ({actual_cp}) != {expected_cap + ap_tithe} CP."
+                )
+        sz = comp.get("size_category")
+        if sz is not None and sz not in CANONICAL_SIZE_TIERS:
+            errors.append(f"{label}: LAW-59 Size Violation — non-canonical size_category ({sz}); must match 14-tier Q-222 scale.")
+        elif sz is not None:
+            max_idx = 6 if stages <= 2 else min(len(SIZE_ORDER) - 1, 4 + stages)
+            if SIZE_ORDER.index(sz) > max_idx:
+                errors.append(f"{label}: LAW-59 Stage Size Gate Violation — Stage {stages} Companion max Size is {SIZE_ORDER[max_idx]} (got {sz}).")
+        if comp.get("is_non_sapient", True):
+            if comp.get("feral_mental_cp_refund", 0) != 0:
+                errors.append(f"{label}: LAW-59 Cognitive Violation — non-sapient feral_mental_cp_refund must equal 0.")
+            if comp.get("wild_stigma_cp_refund", 0) != 0:
+                errors.append(f"{label}: LAW-59 Stigma Violation — non-sapient wild_stigma_cp_refund must equal 0.")
+        if comp.get("tier_sync_dr_stacked", False):
+            errors.append(f"{label}: LAW-59 Tier Sync Violation — Inherited Base DR replaces (never stacks with) lower innate Natural Armor DR.")
+        cpools = comp.get("pools", {})
+        if cpools:
+            if comp.get("chassis_biology") == "Biological":
+                added = (cpools.get("vitality_max", 30) - 30) + (cpools.get("health_max", 30) - 30)
+                if added != cpools.get("cp_spent_on_pools", 0) * 5:
+                    errors.append(f"{label}: Companion Rule 8 Violation — Biological pool scaling mismatch.")
+            else:
+                added = cpools.get("structure_max", 60) - 60
+                if added != cpools.get("cp_spent_on_pools", 0) * 5:
+                    errors.append(f"{label}: Companion Rule 8 Violation — Synthetic SP scaling mismatch.")
 
     if "cosmic_entity_profile" in data:
         ce = data["cosmic_entity_profile"]
@@ -599,6 +768,28 @@ def validate_equipment_entity_math(data: Dict[str, Any], label: str) -> List[str
         if npools.get("stability_points_wis_plus_5") != (c_attrs.get("WIS") or 0) + 5:
             errors.append(f"{label}: Cosmic Entity Stability Violation — stability_points_wis_plus_5 must equal WIS + 5.")
 
+    return errors
+
+
+def validate_creature_statblock(data: Dict[str, Any], label: str = "Creature") -> List[str]:
+    """Validates LAW-59 / RIP-101 Unified Species-Rooted Creatures and Bestiary profiles."""
+    errors: List[str] = []
+    sz = data.get("size_category")
+    if sz is not None:
+        if sz not in CANONICAL_SIZE_TIERS:
+            errors.append(f"{label}: LAW-59 Size Violation — non-canonical size_category ({sz}); must match 14-tier Q-222 scale.")
+        elif "size_cp_cost" in data and data["size_cp_cost"] != CANONICAL_SIZE_TIERS[sz]:
+            errors.append(f"{label}: LAW-59 Size CP Violation — size_cp_cost ({data['size_cp_cost']}) != expected ({CANONICAL_SIZE_TIERS[sz]} CP).")
+    if data.get("is_non_sapient", False):
+        if data.get("feral_mental_cp_refund", 0) != 0:
+            errors.append(f"{label}: LAW-59 Cognitive Violation — non-sapient feral_mental_cp_refund must equal 0.")
+        if data.get("wild_stigma_cp_refund", 0) != 0:
+            errors.append(f"{label}: LAW-59 Stigma Violation — non-sapient wild_stigma_cp_refund must equal 0.")
+    if data.get("chassis_type") == "Light Construct / Drone":
+        if data.get("chassis_cp") != 6:
+            errors.append(f"{label}: LAW-59 Drone Violation — Light Construct / Drone chassis_cp must equal 6.")
+        if data.get("structural_dr_innate", 0) != 0:
+            errors.append(f"{label}: LAW-59 Drone Violation — Light Construct / Drone structural_dr_innate must equal 0.")
     return errors
 
 
@@ -912,7 +1103,7 @@ def audit_codex_staging_dir(target_dir: str, schemas_path: str = DEFAULT_SCHEMAS
                         findings.append(f"{lbl} ({rid}): Archetype must carry cp=80 and is_optional_guidance=true")
                 elif ds_key in ("factions", "origins", "occupations"):
                     if rec.get("free_skill_ranks") != 20 or rec.get("free_background_traits") != 2 or rec.get("recommended_feature_discount_cp") != 1:
-                        findings.append(f"{lbl} ({rid}): LAW-04 pillar grants mismatch (20 SP / 2 traits / -1 CP)")
+                        findings.append(f"{lbl} ({rid}): LAW-04 pillar grants mismatch (20 SR / 2 traits / -1 CP)")
                 elif ds_key == "invocations":
                     if rec.get("karma_cost") != 0 or rec.get("overchannel_burn_per_essence") != 2:
                         findings.append(f"{lbl} ({rid}): LAW-20/54 Invocation must carry karma_cost=0 and overchannel_burn_per_essence=2")
@@ -946,11 +1137,17 @@ def audit_codex_staging_dir(target_dir: str, schemas_path: str = DEFAULT_SCHEMAS
 
 
 def _parse_number(val: str) -> Optional[float]:
-    cleaned = re.sub(r"[,_\s$]|Cr(?:edits?)?\b", "", str(val or ""), flags=re.I).strip()
+    raw = str(val or "").strip()
+    scale = 1.0
+    if re.search(r"(?:MꞒ|MCr)\b", raw, flags=re.I):
+        scale = 1_000_000.0
+    elif re.search(r"(?:BꞒ|BCr)\b", raw, flags=re.I):
+        scale = 1_000_000_000.0
+    cleaned = re.sub(r"[,_\s$Ꞓ]|(?:MꞒ|BꞒ|MCr|BCr|Cr(?:edits?)?)\b", "", raw, flags=re.I).strip()
     if not cleaned:
         return None
     m = re.match(r"^(?:CR\s*)?(-?\d+(?:\.\d+)?)$", cleaned, re.I)
-    return float(m.group(1)) if m else None
+    return float(m.group(1)) * scale if m else None
 
 
 def audit_tabular_file(filepath: str) -> List[str]:
@@ -999,6 +1196,60 @@ def audit_tabular_file(filepath: str) -> List[str]:
 # 5. CLI ENTRY POINT
 # ============================================================================
 
+def run_law60_self_tests() -> int:
+    """Executes deterministic Tier 0-3 LAW-60 / RIP-102 self-test assertions (4 positive, 4 negative)."""
+    pos_t0 = {"asset_category": "Implant", "augmentation_profile": {"is_high_tier_active_tl5": True, "cp_cost": 2}}
+    assert len(validate_equipment_entity_math(pos_t0, "Tier0_Pos")) == 0, "Tier 0 positive assertion failed"
+    neg_t0 = {"asset_category": "Implant", "augmentation_profile": {"is_high_tier_active_tl5": True, "cp_cost": 1}}
+    errs_t0 = validate_equipment_entity_math(neg_t0, "Tier0_Neg")
+    assert any("LAW-60 TL 5 Floor Violation" in e for e in errs_t0), "Tier 0 negative assertion failed"
+
+    layers = [
+        {"armor_domain": "Biological", "layer_dr": 8},
+        {"armor_domain": "Cybernetic", "layer_dr": 10},
+        {"armor_domain": "Wearable", "layer_dr": 10},
+    ]
+    pos_t1 = {"asset_category": "Armor", "armor_layering_profile": {"layers_worn": layers, "effective_stacked_dr": 14, "force_field_dr": 10, "force_field_mp": 50}}
+    assert len(validate_equipment_entity_math(pos_t1, "Tier1_Pos")) == 0, f"Tier 1 positive failed: {validate_equipment_entity_math(pos_t1, 'Tier1_Pos')}"
+    neg_t1 = {"asset_category": "Armor", "armor_layering_profile": {"layers_worn": layers, "effective_stacked_dr": 14, "force_field_dr": 10, "force_field_mp": 20}}
+    errs_t1 = validate_equipment_entity_math(neg_t1, "Tier1_Neg")
+    assert any("LAW-60 Shield MP Violation" in e for e in errs_t1), "Tier 1 negative assertion failed"
+
+    pos_t2 = {
+        "size_and_scale": {"size_category": "Huge", "scale_multiplier": 5, "garaging_mounts_required": 5, "garaging_modules_required": 0.5},
+        "structure_and_defense": {"table_base_sp_precalculated": 500, "tl_sp_multiplier": 1.0, "final_sp": 500},
+        "udu_mounts": {"total_mounts_capacity": 5, "usable_mounts_after_vft_tax": 5, "class_a_envelope_mounts": 0, "class_b_discrete_mounts": 5, "mounts_allocated": 5},
+        "automata_core": {"is_automata": True, "processor_rating": 2, "total_skill_ranks": 15, "max_skill_rank_cap": 6, "operator_int": 2, "command_bandwidth_units": 3, "has_drone_command_console": False},
+    }
+    assert len(validate_mecha_math(pos_t2, "Tier2_Pos")) == 0, f"Tier 2 positive failed: {validate_mecha_math(pos_t2, 'Tier2_Pos')}"
+    neg_t2 = {
+        "size_and_scale": {"size_category": "Huge", "scale_multiplier": 5, "garaging_mounts_required": 5, "garaging_modules_required": 0.5},
+        "structure_and_defense": {"table_base_sp_precalculated": 500, "tl_sp_multiplier": 1.0, "final_sp": 500},
+        "udu_mounts": {"total_mounts_capacity": 5, "usable_mounts_after_vft_tax": 5, "class_a_envelope_mounts": 0, "class_b_discrete_mounts": 5, "mounts_allocated": 5},
+        "automata_core": {"is_automata": True, "processor_rating": 2, "total_skill_ranks": 15, "max_skill_rank_cap": 6, "operator_int": 2, "command_bandwidth_units": 4, "has_drone_command_console": False},
+    }
+    errs_t2 = validate_mecha_math(neg_t2, "Tier2_Neg")
+    assert any("LAW-60 Automata Bandwidth Violation" in e for e in errs_t2), "Tier 2 negative assertion failed"
+
+    pos_t3 = {
+        "statistics": {"total_modules_capacity": 10.0, "is_mobile_structure": True, "mobile_chassis_tax_modules": 2.0},
+        "module_configuration": [{"udu_type": "Module", "capacity_used": 8.0}],
+        "economics": {"shell_crafting_cr": 40, "disconnected_modules_credit_value": 10690560, "mobile_chassis_tax_20pct_credits": 0, "credit_value": 11345920},
+    }
+    assert len(validate_architecture_math(pos_t3, "Tier3_Pos")) == 0, f"Tier 3 positive failed: {validate_architecture_math(pos_t3, 'Tier3_Pos')}"
+    neg_t3 = {
+        "statistics": {"total_modules_capacity": 10.0, "is_mobile_structure": True, "mobile_chassis_tax_modules": 2.0},
+        "module_configuration": [{"udu_type": "Module", "capacity_used": 8.0}],
+        "economics": {"shell_crafting_cr": 40, "disconnected_modules_credit_value": 10690560, "mobile_chassis_tax_20pct_credits": 131072, "credit_value": 11476992},
+    }
+    errs_t3 = validate_architecture_math(neg_t3, "Tier3_Neg")
+    assert any("LAW-60 Mobile Tax Violation" in e for e in errs_t3), "Tier 3 negative assertion failed"
+
+    assert get_law56_complexity_tier(55) == "Ascendant (Apex / Super-Capital) (CR 55-59)"
+    print("BASTION LAW-60 Self-Test Suite PASSED: 8/8 deterministic Tier 0-3 assertions verified (4 positive, 4 negative) + CR 55 Ascendant.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="BASTION Deterministic Archival Linter, Schema Validator & EUFT/Armor Math Engine"
@@ -1008,6 +1259,7 @@ def main() -> int:
     parser.add_argument("--schema", default=None, help="Explicit schema name for JSON validation")
     parser.add_argument("--strict", action="store_true", help="Enable strict SSOT v6.309 prose & invariant checks on staged Codex payloads")
     parser.add_argument("--ssot", action="store_true", help="Enforce Two-Tier /game_rules Hub & Leaf structural checks on .md files")
+    parser.add_argument("--self-test", action="store_true", help="Run deterministic LAW-60 Tier 0-3 self-test assertions")
     parser.add_argument("--calc-euft", type=int, default=None, metavar="CR", help="Calculate canonical EUFT valuation for a Crafting CR")
     parser.add_argument("--flaw", action="store_true", help="Apply -1 CR Flaw (x0.75) to --calc-euft")
     parser.add_argument("--ws", type=int, default=None, help="Character Wealth Score (WS) for Liquidity Gap calculation")
@@ -1018,6 +1270,9 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="Apply Force Pulse half-DR rule to --calc-armor")
 
     args = parser.parse_args()
+
+    if args.self_test:
+        return run_law60_self_tests()
 
     if args.calc_euft is not None:
         print(json.dumps(calculate_euft_value(args.calc_euft, has_flaw=args.flaw, wealth_score=args.ws), indent=2))

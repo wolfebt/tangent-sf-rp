@@ -339,50 +339,49 @@ addMechanic({
   title: '150 Character Points & Foundational Backgrounds (LAW-04)',
   category: 'character_creation',
   citation: 'docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-04, LAW-58 & docs/game_rules/operator/1.01 CHARACTER CREATION.md',
-  summary: 'Characters start with 150 CP (Character Points), plus free Faction, Origin, and Occupation backgrounds granting 60 skill ranks (SP), 6 Free Background Traits (2+2+2), and -1 CP discount on Recommended Features.',
-  mechanic_formula: 'Total Budget = 150 CP (+ Optional 80 CP Chassis LAW-58) | Attributes: 5 CP/+1 (-5 CP/-1) | Skills: 1 CP/rank | Free BG: 60 SP + 6 Traits',
+  summary: 'Characters start with 150 CP (Character Points), plus free Faction, Origin, and Occupation backgrounds granting 60 Free Skill Ranks (60 SR), 6 Free Background Traits (2+2+2), and -1 CP discount on Recommended Features.',
+  mechanic_formula: 'Total Budget = 150 CP (+ Optional 80 CP Chassis LAW-58) | Attributes: 5 CP/+1 (-5 CP/-1) | Skills: 1 CP/SR | Free BG: 60 SR + 6 Traits',
   rules_text: `Operative creation is governed by strict mathematical allocation:
 - 150 Character Points (CP) starting budget (can optionally anchor an 80-CP Archetype Chassis leaving 70 CP free per LAW-58).
 - Universal Straight Build Cost (Zero Package Discount): Across Character Creation, Species Packages, Companion Packages, and Bestiary Point-Buy, +1 Attribute = 5 CP (-1 Attribute Penalty = -5 CP refund) and 1 Skill Rank = 1 CP (5 Skill Ranks = 5 CP).
 - 6 Core Attributes: STR, AGI, STA, INT, WIS, CHA. Starting base 0, cost 5 CP per +1 (-5 CP refund per -1), soft cap +4 at creation.
-- Skills & Specializations: Base Skill Ranks span 0-20 at 1 CP (1 SP) per rank universally (Creation cap Rank 11; Base max Rank 20). Specializations add 1-10 ranks (1 CP/SP each, prereq Base Rank 6+) to unlock effective Ranks 21-30.
+- Skills & Specializations: Base Skill Ranks span 0-20 at 1 CP (1 SR) per rank universally (Creation cap Rank 11; Base max Rank 20). Specializations add 1-10 ranks (1 CP/SR each, prereq Base Rank 6+) to unlock effective Ranks 21-30.
 - Features & Traits: Base cost 3 CP (Recommended Feature: 2 CP / -1 CP discount, minimum 1 CP). Species Traits: Basic 1 CP, Advanced 2 CP, Elite 4 CP.
-- Foundational Backgrounds (LAW-04 — Faction, Origin, Occupation): Free (0 CP). In total, they grant 60 Skill Points (20 Faction + 20 Origin + 20 Occupation), 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation), and -1 CP cost reduction on all Recommended Features.
+- Foundational Backgrounds (LAW-04 — Faction, Origin, Occupation): Free (0 CP). In total, they grant 60 Free Skill Ranks (20 SR Faction + 20 SR Origin + 20 SR Occupation), 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation), and -1 CP cost reduction on all Recommended Features.
 - Award Points (AP): Progression points earned during play, spent 1-for-1 like CP (1 AP = 1 CP) to advance the character.`,
   examples: [
-    'Operative invests 45 CP into attributes (+3 STR, +3 AGI, +3 STA), 20 CP into extra skills, 12 CP into features, and applies 60 free background SP + 6 Free Background Traits from Faction, Origin, and Occupation.'
+    'Operative invests 45 CP into attributes (+3 STR, +3 AGI, +3 STA), 20 CP into extra skills, 12 CP into features, and applies 60 Free Background SR + 6 Free Background Traits from Faction, Origin, and Occupation.'
   ],
   tags: ['150 cp', 'law-04', '6 free background traits', 'character creation', 'character points', 'award points', 'attributes', 'skills', 'features', 'backgrounds']
 });
 
 /* =========================================================================
-   6. MODULAR COMPANIONS: COMPANION FEATURE UNLOCK & 40 CP ARCHITECTURE
+   6. MODULAR COMPANIONS: LAW-59 UNIFIED SPECIES-ENGINE & 40 CP x STAGE
    ========================================================================= */
 
 addMechanic({
   id: 'mech-companion-40cp-formula',
-  title: 'Companion Feature Unlock & Modular 40 CP Architecture',
+  title: 'Companion Feature Unlock & LAW-59 Unified 40 CP x Stage Capacity',
   category: 'companions',
-  citation: 'docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md § Acquisition & Construction',
-  summary: 'Companions must be unlocked by purchasing the COMPANION feature (3 CP, Cha 1). May purchase multiple times for additional cohorts or +10 CP build budget.',
-  mechanic_formula: 'Companion Feature = 3 CP (Cha 1) | Cohort Budget = Form (15 CP) + Function (25 CP) = 40 CP Base | +10 CP per Rank above Rank 1',
-  rules_text: `Access and construction of loyal cohorts follow strict modular rules:
-- Unlocking the Companion Feature:
-  * Just as Metaphysics requires the Awakened feature and Augmentations require the Augmented feature, access to Companions must be unlocked by purchasing the Companion feature (3 CP, Prerequisite: Charisma 1).
-  * Ranked & Multiple: Taking this feature again allows either purchasing an additional 40 CP companion OR granting +10 CP to an existing companion's build budget (Rank 1: 40 CP, Rank 2: 50 CP, Rank 3: 60 CP, etc.).
-- Modular Construction Matrix:
-  * Form Package: 15 CP (Anatomy, size, speed, base vitals).
-  * Function Package: 25 CP (Role, attribute bonuses, skills, protocols).
-  * Base Companion: 40 CP total at Rank 1.
-- Chassis Typologies:
-  * Biological: Uses Vitality + Health. Recovers via natural sleep and Medicine.
-  * Synthetic: Uses Structure Points (SP = VP + HP). Zero Vitality. Immune to non-lethal damage, poison, disease, fatigue. Requires Engineering repair.
-  * Metaphysical: Uses Essence as health. Grappling immunity if incorporeal. Attunement recovery.`,
+  citation: 'docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-59 / RIP-101 & docs/game_rules/architect/99. MODULAR COMPANION MATRIX.md',
+  summary: 'Companions unlock via the COMPANION feature (3 CP, CHA 1+). LAW-59 / RIP-101 sets Companion Capacity = 40 CP x Stage (+ Bond Sub-Features), bonding unified Species-Engine creatures whose remaining Capacity becomes Union Surplus CP.',
+  mechanic_formula: 'Companion Capacity = (40 CP x Stage) + Bond (+20 Familiar / +10 Mind Link / +10 Shared Senses) | Base Creature Build CP + Union Surplus CP = Capacity | Staged Size Gate: S1-2 <= Large, S3 Huge, S4 Gargantuan',
+  rules_text: `Access and construction of bonded cohorts follow LAW-59 / RIP-101 Unified Species-Engine rules:
+- Unlocking the Companion feature & Linear Capacity Scaling:
+  * Unlocking the Companion feature costs 3 CP (2 CP Recommended, Prerequisite: Charisma 1+). Each Stage adds +40 CP linearly: Capacity = 40 CP x Stage (Stage 1: 40 CP, Stage 2: 80 CP, Stage 3: 120 CP, plus Bond Sub-Features Familiar +20 CP, Mind Link +10 CP, Shared Senses +10 CP), splittable across multiple creatures.
+- Unified Species-Engine Creature Chassis (0 CP Feral Cognitive Baseline):
+  * Select any Bestiary creature (Q-265) or Quick-Template Base Creature Blueprint (Q-267: 16-24 CP) or custom-build via 99.Species.ChassisAndMovement & 1.10 SCALING (14 canonical sizes at +2 CP/step: Miniscule 10, Fine 8, Diminutive 6 [-12 Stability], Tiny 4, Small 2, Medium 0, Large 2, Huge 4, Gargantuan 6, Colossal 8, Enormous 10, Titanic 12, Super Gargantuan 14, Mega Colossal 16).
+  * Non-sapient creatures carry 0 CP feral cognitive baseline, 0 CP wild Stigmas, and 0 free background SR/Traits/WS. Remaining Capacity becomes Union Surplus CP spent on Modular Union Aspect Kits (Q-268).
+- Tier Sync & Staged Size Gate:
+  * Inherited Base DR replaces (never stacks with) lower innate Natural Armor DR. Light Construct / Drone = 6 CP chassis with 0 innate Structural DR.
+  * Companion Size is gated by Stage: Stage 1-2 max Large (<= 2 Mounts), Stage 3 Huge (5 Mounts), Stage 4 Gargantuan (10 Mounts), Stage 5+ +1 step per Stage.
+- Chassis Typologies & Owner-Granted Assets:
+  * Biological uses Vitality + Health (natural rest/Medicine). Synthetic PR 0-2 uses Structure Points (repaired via Trained Rank 6+ Vocation [Engineer]). Owner-Granted Tech gear/barding and Essence buffs are funded by Operator EUFT Credits (Ꞓ) / Essence (0 KP).`,
   examples: [
-    'Operative purchases Companion feature (3 CP), assembling a 40 CP Biological War Hound: Predator Form (15 CP) + Guardian Function (25 CP).',
-    'Operative purchases Companion feature a 2nd time: chooses to unlock a 2nd companion (a 40 CP Sky-Eye Recon Drone) or upgrade the War Hound to Rank 2 (50 CP budget).'
+    'Operative bonds Predator Base (16 CP) + Guardian Union Surplus Kit (24 CP) = 40 CP Exact Stage 1 Cohort.',
+    'At Stage 3 Companion (120 CP Capacity), the Staged Size Gate unlocks up to Huge (5 Mounts) creatures.'
   ],
-  tags: ['companions', 'companion feature', 'unlock', '40 cp', 'form package', 'function package', 'chassis', 'biological', 'synthetic', 'metaphysical']
+  tags: ['companions', 'law-59', 'rip-101', 'companion capacity', '40 cp x stage', 'union surplus', 'staged size gate', 'diminutive -12', 'tier sync']
 });
 
 /* =========================================================================
@@ -510,24 +509,44 @@ addMechanic({
   mechanic_formula: 'Value = 10 * 4^(Base_5_CR/5) * MicroMod (+1:x1.30, +2:x1.75, +3:x2.30, +4:x3.00, -1:x0.75) | Gap = Value(Item CR) - Value(WS) | Daily PP = (Check - 10) * ToolMult * Crew',
   rules_text: `Economic Unified Field Theory (EUFT) deterministic valuation, purchasing, salvage, and fabrication rules:
 - Linear Micro-Modifiers (Offset from Base Multiple of 5 CR):
-  * -1 CR Flaw Offset: x0.75 (-25% of Base 5-CR Value)
-  * +0 CR Base Interval: x1.00 (10 * 4^[CR/5]; extends up to CR 50 = 10,485,760 Cr and CR 60 = 167,772,160 Cr; 1 MCr = 1,000,000 Cr)
+  * -5 CR Clean Down-Tier: x0.25 | -2 CR Clean TL 2: x0.575 | -1 CR Flaw: x0.75 (8 Ꞓ floor)
+  * +0 CR Base Interval: x1.00 (10 * 4^[CR/5]; extends through CR 50 = 10,485,760 Ꞓ, CR 55 Ascendant = 41,943,040 Ꞓ, and CR 60 Sovereign Playable Ceiling = 167,772,160 Ꞓ; 1 MꞒ = 1,000,000 Ꞓ)
   * +1 CR Upgrade Offset: x1.30
   * +2 CR Upgrade Offset: x1.75
   * +3 CR Upgrade Offset: x2.30
   * +4 CR Upgrade Offset: x3.00
-- Wealth Score (WS 0 Indebted [-5 CP] to WS 80+ Faction Ruler [160 CP]) & Liquidity Gap:
+- Wealth Score (WS 0 Indebted [-5 CP] to WS 60 Playable Cap / WS 80+ Ruler) & Liquidity Gap:
   * Auto-Buy: Item CR <= Character WS costs 0 liquid Credits. Operators may pool liquid Credits, NEVER Wealth Scores.
   * Liquidity Gap: Liquid Cost = Value(Item CR) - Value(Character WS). Permanent WS Upgrade Cost = Value(Target WS) - Value(Current WS).
 - Liquidity Drag & Fence Rate:
   * Legal Goods / Real Estate sell at 50% Value; Pristine Materials cost 50% Value; Black Market sells at 20%-25%; Unrefined Scrap retains 10% Value (requires 5x target item Value in scrap mass). Bulk Saturation buyer checks: 1 unit CR 10, 10 units CR 20, 100 units CR 40.
 - Productivity Engine & Architecture Taxes:
   * Target PP = Credit Value. Tool Tier Multipliers: Tier 0 Improvised (x1), Tier 1 Basic (x10), Tier 2 Advanced (x50), Tier 3 Industrial (x200, min 10 crew), Tier 4 Nanoforge / Bio Cultivation (x1,000), Tier 5 Genesis (x5,000, min 100 crew). Solitary Crafter on Tier 3/5 without crew is capped at Vocation Rank * 100 PP/day.
-  * Disconnected Module Rule: Price Structural Shell CR separately from internal specialized Modules. Mobile Structure Chassis Tax adds +20% to base structural value.`,
+  * Disconnected Module Rule & Mutually Exclusive Mobile Tax (LAW-60): Price Structural Shell CR (plus any Disconnected Component Credit Summation and +25% 0-Socket Integration Credit Surcharge) cleanly. Two-tier 20% Mobile Structure Tax charges EITHER mobile_chassis_tax_modules OR mobile_chassis_tax_20pct_credits, never both.`,
   examples: [
-    'CR 18 Stealth Suit = CR 15 Base (640 Cr) * x2.30 (+3 CR offset) = 1,472 Credits. An Affluent Operator (WS 15 = 640 Cr) pays a Liquidity Gap of 1,472 - 640 = 832 Credits.'
+    'CR 18 Stealth Suit = CR 15 Base (640 Ꞓ) * x2.30 (+3 CR offset) = 1,472 Credits. An Affluent Operator (WS 15 = 640 Ꞓ) pays a Liquidity Gap of 1,472 - 640 = 832 Credits.'
   ],
-  tags: ['euft', 'micro-modifiers', 'liquidity gap', 'fence rate', 'productivity points', 'tool tier', 'disconnected module', 'mobile chassis tax', 'wealth score']
+  tags: ['euft', 'cr 55 ascendant', 'micro-modifiers', 'liquidity gap', 'fence rate', 'productivity points', 'tool tier', 'disconnected module', 'mobile chassis tax', 'wealth score']
+});
+
+addMechanic({
+  id: 'mech-law60-cross-forge-guardrails',
+  title: 'LAW-60 Cross-Forge Guardrails & LAW-01..LAW-60 Parity',
+  category: 'technology',
+  citation: 'docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-60 / RIP-102',
+  summary: 'Enforces LAW-60 / RIP-102 cross-forge parity: Highest-Complexity Assembly CR + Disconnected Components (+25% 0-Socket surcharge), Shield MP = 5 x Field DR, 2 CP active TL 5 implant floor, +0 CR Cultural Skins, Meta-Tech Scale CR Floor, and Automata Command Bandwidth.',
+  mechanic_formula: 'Shield MP = 5 x Field DR | TL 5 Active Floor >= 2 CP | Meta-Tech CR >= max(15+Rank+TLMod, HostBaseCR) + 5/10 | Automata Limit = 1 + max(0, INT)',
+  rules_text: `All Tier 0 through Tier 3 crafting and validation follows LAW-60 / RIP-102 across LAW-01 through LAW-60:
+- Cross-Forge Valuation: Complex assemblies use Highest-Complexity Assembly CR plus Disconnected Component Credit Summation (applying a +25% 0-Socket Integration Credit Surcharge on standalone component value). CR 55 represents Ascendant (Apex / Super-Capital) at 41,943,040 Ꞓ.
+- Force Field Capacity & Armor: Personal Force Field Matrix Points equal 5 x Field DR (vehicular/structural = 5 x Field DR x Scale); Power Armor runs under Single-Track Regime 1 in Q-295.
+- Augmentations & Aesthetics: High-tier active, stealth, gravity, or dimensional TL 5 implants enforce a minimum 2 CP floor. Pure Cultural Aesthetic Skins carry +0 CR (+0% Cost), separate from +1 CR / +2 CR Regional Engineering Packages.
+- Meta-Tech Scale CR Floor & UDU Mass: Mounted/structural Meta-Tech enforces CR Floor = max(15 + Rank + TL Mod, Host Chassis Base CR) with +5 CR for Mounts and +10 CR for Modules. UDU mass ceilings step 100:1 per tier (1 Metric Ton = 0.1 Module).
+- Automata Command Bandwidth: An Operator without a Drone Command Console controls at most 1 + max(0, INT) simultaneous 0 CP non-sapient Automata (PR 0-2).`,
+  examples: [
+    'A Shield DR 10 emitter holds 50 Matrix Points (5 x 10 = 50 MP).',
+    'An Operator with INT +2 and no Drone Command Console can coordinate up to 3 active Automata units concurrently.'
+  ],
+  tags: ['law-60', 'rip-102', 'shield mp', 'tl 5', 'cultural skin', 'regional engineering', 'meta-tech scale cr', 'automata bandwidth', 'cr 55']
 });
 
 /* =========================================================================

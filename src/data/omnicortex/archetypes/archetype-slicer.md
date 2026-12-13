@@ -16,8 +16,9 @@ primary_attribute: Intellect
 secondary_attribute: Agility
 key_attributes: >-
   Intellect (+3 Primary — 15 CP), Agility or Wisdom (+2 Secondary — 10 CP;
-  Agility for infiltration reflexes or Wisdom for +5 Perception Base on
-  Knowledge (Technology))
+  Agility for infiltration reflexes or Wisdom for +5 combined WIS + INT bonus on
+  the WIS Perception Track (Alertness, Insight, and standalone Technology per
+  LAW-44))
 recommended_occupations:
   - Specialist
   - Criminal
@@ -39,7 +40,7 @@ faction_subdivisions:
   - Syndicate (Deckers)
   - Mekan (Code-Weavers)
 essential_skills:
-  - Knowledge (Technology)
+  - Technology
   - Knowledge (Computers)
   - Knowledge (Investigation)
   - Streetwise
@@ -112,8 +113,8 @@ A master of cyberspace, skilled in infiltrating networks and stealing data.
 ## 80-CP Archetype Chassis (Operatives — Operatives (The Artisans))
 
 - **Core Concept:** Hacking / Intel / Support
-- **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Agility or Wisdom (+2 Secondary — 10 CP; Agility for infiltration reflexes or Wisdom for +5 Perception Base on Knowledge (Technology))
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Technology), Knowledge (Computers), Knowledge (Investigation), Streetwise
+- **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Agility or Wisdom (+2 Secondary — 10 CP; Agility for infiltration reflexes or Wisdom for +5 combined WIS + INT bonus on the WIS Perception Track (Alertness, Insight, and standalone Technology per LAW-44))
+- **Essential Skills (4 at Rank 6 — 24 CP):** Technology, Knowledge (Computers), Knowledge (Investigation), Streetwise
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Engineer), Vocation (Electrician), Stealth, Bluff, Knowledge (Culture), Keyboard
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Digital Ghost, Cyber Intrusion
 - **Recommended Occupations:** Specialist, Criminal

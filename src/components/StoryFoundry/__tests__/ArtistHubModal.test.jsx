@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { render, screen, within, fireEvent, cleanup } from '@testing-library/react';
 import { ArtistHubModal } from '../ArtistHubModal.jsx';
 
 vi.mock('../../../context/ToastContext', () => ({
@@ -27,7 +27,7 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
     cleanup();
   });
 
-  it('renders exclusive 00.03 HI-FI INK style and all 6 canonical Templates, updating the compiled prompt live on selection', () => {
+  it('renders 00.03 Tri-Modal HI-FI styles (INK, SKETCH, CHROMA) and all 6 canonical Templates, updating the compiled prompt live on selection', () => {
     render(
       <ArtistHubModal
         isOpen={true}
@@ -37,17 +37,22 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
       />
     );
 
-    // Style option present (exclusive 00.03 HI-FI INK)
+    // All 3 Tri-Modal HI-FI style options present, defaulting to HI-FI INK
     const inkRadio = screen.getByRole('radio', { name: /HI-FI INK/i });
+    const sketchRadio = screen.getByRole('radio', { name: /HI-FI SKETCH/i });
+    const chromaRadio = screen.getByRole('radio', { name: /HI-FI CHROMA/i });
     expect(inkRadio.getAttribute('aria-checked')).toBe('true');
+    expect(sketchRadio.getAttribute('aria-checked')).toBe('false');
+    expect(chromaRadio.getAttribute('aria-checked')).toBe('false');
 
     // All 6 template options present; Persona context auto-selects Character Concept
-    const masterBtn = screen.getByRole('radio', { name: /Master/i });
-    const closeupBtn = screen.getByRole('radio', { name: /Close-Up/i });
-    const conceptBtn = screen.getByRole('radio', { name: /Character Concept/i });
-    const archBtn = screen.getByRole('radio', { name: /Architectural/i });
-    const vehicleBtn = screen.getByRole('radio', { name: /Vehicle/i });
-    const interiorBtn = screen.getByRole('radio', { name: /^Interior/i });
+    const templateGroup = screen.getByRole('radiogroup', { name: /Template Selector/i });
+    const masterBtn = within(templateGroup).getByRole('radio', { name: /Master/i });
+    const closeupBtn = within(templateGroup).getByRole('radio', { name: /Close-Up/i });
+    const conceptBtn = within(templateGroup).getByRole('radio', { name: /Character Concept/i });
+    const archBtn = within(templateGroup).getByRole('radio', { name: /Architectural/i });
+    const vehicleBtn = within(templateGroup).getByRole('radio', { name: /Vehicle/i });
+    const interiorBtn = within(templateGroup).getByRole('radio', { name: /^Interior/i });
 
     expect(conceptBtn.getAttribute('aria-checked')).toBe('true');
     expect(masterBtn).toBeTruthy();
@@ -71,7 +76,7 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
     expect(document.body.textContent).not.toContain('FORM:\n');
   });
 
-  it('normalizes legacy hifi_sketch and hifi_chroma props safely to canonical hifi_ink and passes compiled prompt to onApplyAsset', () => {
+  it('supports hifi_sketch and passes compiled Tri-Modal HI-FI SKETCH prompt to onApplyAsset', () => {
     const onApplyAsset = vi.fn();
     const onClose = vi.fn();
 
@@ -91,14 +96,14 @@ describe('ArtistHubModal — Style & Template Selectors', () => {
 
     expect(onApplyAsset).toHaveBeenCalledTimes(1);
     const payload = onApplyAsset.mock.calls[0][0];
-    expect(payload.styleId).toBe('hifi_ink');
-    expect(payload.style).toBe('HI-FI INK');
+    expect(payload.styleId).toBe('hifi_sketch');
+    expect(payload.style).toBe('HI-FI SKETCH');
     expect(payload.templateId).toBe('vehicle');
     expect(payload.template).toBe('VEHICLE / MECH DESIGN');
     expect(payload.prompt).toContain('[CONTENT PROMPT]');
     expect(payload.prompt).toContain('[GUIDANCE PROMPT]');
     expect(payload.prompt).toContain('[RENDERING PROMPT]');
-    expect(payload.prompt).toContain('High-definition digital ink');
+    expect(payload.prompt).toContain('Hyper-detailed ink sketch');
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

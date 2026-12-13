@@ -24,8 +24,8 @@ description: >-
 benefit: >-
   Your natural biological healing rate during Light Rest and Full Rest is
   doubled (2x)—recovering twice the normal Vitality and Health per rest period
-  (1.01.RestAndDying Q-013; stacks cleanly with supervised Knowledge [Medicine]
-  CR 15 Long-Term Care).
+  (1.01.RestAndDying Q-013; stacks cleanly with supervised Medicine CR 15
+  Long-Term Care).
 effect: >-
   Double (2x) natural biological Vitality & Health rest recovery (+1x per extra
   rank up to STA; excludes Synthetic SP)
@@ -44,8 +44,8 @@ negative_keywords: 'incompetent, untrained, vulnerable'
 mechanic: >-
   Your natural biological healing rate during Light Rest and Full Rest is
   **doubled (2x)**—recovering twice the normal **Vitality and Health** per rest
-  period (1.01.RestAndDying Q-013; stacks cleanly with supervised *Knowledge
-  [Medicine]* CR 15 Long-Term Care).
+  period (1.01.RestAndDying Q-013; stacks cleanly with supervised *Medicine* CR
+  15 Long-Term Care).
 rules: >-
   **Special (Ranked (Stamina)):** Rank 1 = **2x** natural rest recovery, Rank 2
   = **3x** natural rest recovery, Rank 3 = **4x** natural rest recovery, up to a
@@ -66,7 +66,7 @@ schema_version: v6.309
 The character's cellular metabolism repairs damaged biological tissue and restores stamina reserves at an accelerated rate.
 
 ## Mechanics & Benefit
-Your natural biological healing rate during Light Rest and Full Rest is **doubled (2x)**—recovering twice the normal **Vitality and Health** per rest period (1.01.RestAndDying Q-013; stacks cleanly with supervised *Knowledge [Medicine]* CR 15 Long-Term Care).
+Your natural biological healing rate during Light Rest and Full Rest is **doubled (2x)**—recovering twice the normal **Vitality and Health** per rest period (1.01.RestAndDying Q-013; stacks cleanly with supervised *Medicine* CR 15 Long-Term Care).
 
 ## Special Rules
 **Special (Ranked (Stamina)):** Rank 1 = **2x** natural rest recovery, Rank 2 = **3x** natural rest recovery, Rank 3 = **4x** natural rest recovery, up to a maximum rank equal to your permanent Stamina score. Applies strictly to biological Vitality and Health pools; Synthetic and Construct **Structure Points (SP)** require Rank 6+ *Vocation (Engineer)* mechanical repair under LAW-12 (1.01.VitalityHealthStructure Q-010).

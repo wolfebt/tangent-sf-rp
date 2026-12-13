@@ -1,10 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://tangent-rpg.bastion/schemas/planetary_system.schema.json",
-  "title": "Tangent Planetary System & World Profile",
+  "title": "Tangent Planetary System, 9-Digit TWP & World Dossier Schema (Clean Edition)",
   "type": "object",
   "required": [
     "world_name",
+    "twp_string",
     "sector",
     "controlling_faction",
     "astrophysics",
@@ -15,31 +16,81 @@
     "world_name": {
       "type": "string"
     },
+    "twp_string": {
+      "type": "string",
+      "pattern": "^[A-EX]:([0-9]|1[0-5]):([0-9]|1[0-5]):([0-9]|1[0-5]):([0-9]|1[0-5]):([0-9]|1[0-5]):([0-9]|1[0-5]):[0-6]:[0-6](?![\\s\\S])",
+      "description": "9-position Tangent World Profile: Starport:Size:Atmosphere:Hydrography:Population:Government:Law:TL:ML (Q-270 Section III; end-anchored with zero ASCII-36 glyph)"
+    },
     "sector": {
-      "type": "string"
+      "type": "string",
+      "description": "Tangent sector and system coordinates (zero external Earth/Sol astronomy touchstones per LAW-36)"
     },
     "controlling_faction": {
-      "type": "string"
+      "type": "string",
+      "description": "Canonical controlling polity, shared charter, or contested border alignment (12 Major & Schism Polities per Q-270 Step 4)"
     },
     "astrophysics": {
       "type": "object",
       "required": [
         "stellar_class",
+        "orbital_zone",
+        "size_code",
         "gravity_g",
+        "gravity_tier",
+        "atmosphere_code",
         "atmosphere_type",
+        "hydrosphere_code",
         "hydrosphere_pct",
         "climate_band"
       ],
       "properties": {
         "stellar_class": {
-          "type": "string"
+          "type": "string",
+          "description": "Morgan-Keenan Class O, B, A, F, G, K, M, D White Dwarf, Neutron Pulsar, or Black-Hole Accretion Zone"
+        },
+        "orbital_zone": {
+          "type": "string",
+          "enum": [
+            "Inner Zone (The Furnace)",
+            "Bio-Zone (Ecosphere)",
+            "Outer Zone (Deep / Cold Zone)"
+          ]
+        },
+        "size_code": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "diameter_dual": {
+          "type": "string",
+          "description": "LAW-25 dual metric and imperial diameter (for example, 12,000 km / 7,456 mi)"
         },
         "gravity_g": {
           "type": "number",
           "minimum": 0
         },
+        "gravity_tier": {
+          "type": "string",
+          "enum": [
+            "Zero-G / Micro-G (<0.1g: Inertial Fly, x10 Carry, -4 Strike unacclimated)",
+            "Low Gravity (0.1-0.7g: +5 ft / +1.5 m Speed, x2 Carry, -2 Strike, 1d4/10 ft fall)",
+            "Standard Gravity (0.8-1.2g: 30 ft / 10 m Baseline, x1 Carry, 1d6/10 ft fall)",
+            "High Gravity (1.21-2.0g: -5 ft / -1.5 m Speed, x0.5 Carry, -2 Strike, 1d8/10 ft fall)",
+            "Extreme Gravity (>2.0g: x0.5 Speed, x0.25 Carry, -4 Physical/Strike, 1d10/10 ft fall)"
+          ]
+        },
+        "atmosphere_code": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
         "atmosphere_type": {
           "type": "string"
+        },
+        "hydrosphere_code": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
         },
         "hydrosphere_pct": {
           "type": "integer",
@@ -48,23 +99,44 @@
         },
         "climate_band": {
           "type": "string"
+        },
+        "anomalous_geography": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Mandatory on ML 4-6 worlds: levitating landmasses, Ley-Line confluences, raw Essence squalls, or Psycholith veins"
         }
       }
     },
     "civilization": {
       "type": "object",
       "required": [
+        "population_code",
         "population_tier",
+        "government_code",
         "government_type",
         "law_level",
         "starport_class",
         "tech_level",
         "meta_level",
+        "market_availability_cap_cr",
         "trade_codes"
       ],
       "properties": {
+        "population_code": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15,
+          "description": "Base-10 logarithmic 10^P population scale (Pop 0 triggers Starport X, Gov 0, Law 0 Barren override)"
+        },
         "population_tier": {
           "type": "string"
+        },
+        "government_code": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
         },
         "government_type": {
           "type": "string"
@@ -72,7 +144,8 @@
         "law_level": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 15
+          "maximum": 15,
+          "description": "0 Lawless Frontier through 15 Absolute Consensus / Totalitarian Suppression (Q-270 & Q-272)"
         },
         "starport_class": {
           "type": "string",
@@ -88,26 +161,52 @@
         "tech_level": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 6
+          "maximum": 6,
+          "description": "0-5 standard inhabited civilizations (LAW-11); TL 6 reserved for Non-Player Precursor vaults"
         },
         "meta_level": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 6
+          "maximum": 6,
+          "description": "0 Null Zone to 5 Integrated; ML 6 designates a Non-Player Deific / Progenitor Reality Nexus (Q-254 & Q-270)"
+        },
+        "market_availability_cap_cr": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 40,
+          "description": "Max Native Open-Market Item CR = (tech_level x 5) + 10; items above cap cost 2x as Imported or Contraband"
+        },
+        "faction_overlay_tag": {
+          "type": "string",
+          "description": "12-Polity Architectural & Economic Bonus Tag (The Grid, The Bulwark, The Rig, Scrap-Punk, The Resonant, The Utopia, The Fortress, The Citadel Halo, The Circuit, The Husk, The Hive-Spire, or The Operator; strictly secular doctrines per LAW-37)"
         },
         "trade_codes": {
           "type": "array",
           "items": {
-            "type": "string"
-          }
-        },
-        "twp_string": {
-          "type": "string",
-          "description": "9-Digit Tangent World Profile Sp:S:A:H:P:G:L:TL:ML"
-        },
-        "market_availability_cap_cr": {
-          "type": "integer",
-          "minimum": 10
+            "type": "string",
+            "enum": [
+              "Ag",
+              "As",
+              "Ba",
+              "De",
+              "Fl",
+              "Ga",
+              "Hi",
+              "Ht",
+              "Ic",
+              "In",
+              "Lo",
+              "Lt",
+              "Mi",
+              "Na",
+              "Ni",
+              "Po",
+              "Ri",
+              "Va",
+              "Wa"
+            ]
+          },
+          "description": "Reconciled 19-Tag Macroeconomic Trade Engine (Q-270 Section 10.3 & Q-272 Section 5.1; bulk cargo in metric tons = 1,000 kg / 2,200 lb = 0.1 UDU Module)"
         }
       }
     },
@@ -115,6 +214,7 @@
       "type": "object",
       "required": [
         "required_epr",
+        "hazard_severity_degree",
         "environmental_save_cr",
         "signature_hazards"
       ],
@@ -124,15 +224,96 @@
           "minimum": 0,
           "maximum": 5
         },
+        "hazard_severity_degree": {
+          "type": "string",
+          "enum": [
+            "Degree 0: Benign Shirt-Sleeve (Atmos 4 Standard)",
+            "Degree 1: Mild (Fortitude CR 12 — 1 STA / 1 STR Drain)",
+            "Degree 2: Low (Fortitude CR 15 — 2 STA / 1 STR Drain)",
+            "Degree 3: Moderate (Fortitude CR 18 — 2 STA / 1 STR Drain)",
+            "Degree 4: High (Fortitude CR 22 — 3 STA / 2 STR Drain)",
+            "Degree 5: Severe / Apex (Fortitude CR 25-35 — 4 STA / 3 STR Drain + Elemental Trauma)"
+          ]
+        },
         "environmental_save_cr": {
           "type": "integer",
           "minimum": 5
+        },
+        "megafauna_scale_note": {
+          "type": "string",
+          "description": "Rule 12 Boundary: High-G and Water World biological Mega-Fauna scale Damage Dice and Vitality/Health/SP by x2-x10, whereas vehicle/building SP stays pre-calculated"
         },
         "signature_hazards": {
           "type": "array",
           "items": {
             "type": "string"
           }
+        }
+      }
+    },
+    "progenitor_ruin_profile": {
+      "type": "object",
+      "description": "Optional Q-271 Section 3.3 Progenitor archaeological stratum",
+      "required": [
+        "lineage",
+        "substrate_and_palette",
+        "activation_mechanics"
+      ],
+      "properties": {
+        "lineage": {
+          "type": "string",
+          "enum": [
+            "1. The Ila (Luminous Architects — White Psycholith ML 6 Spires)",
+            "2. The U'Nonn (Astral Gate-Builders — Astral Lapis & void black Basalt Ziggurats)",
+            "3. The Mondi (Crystalline Consciousness Archives)"
+          ]
+        },
+        "substrate_and_palette": {
+          "type": "string"
+        },
+        "activation_mechanics": {
+          "type": "string"
+        }
+      }
+    },
+    "hi_fi_visuals": {
+      "type": "object",
+      "description": "LAW-42 Rev. 2 Layer-1 and Layer-2 planetary skyline/biome descriptors routed to 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE (Tri-Modal: HI-FI INK default Graphic Novel General Art, optional HI-FI SKETCH Technical Line Art, optional HI-FI CHROMA Painted Realism Cover Art; ARCHITECTURAL ESTABLISHING SHOT or INTERIOR SPACE; LAW-55 retired — zero resolution tokens)",
+      "required": [
+        "content_prompt",
+        "guidance_prompt",
+        "atmosphere"
+      ],
+      "properties": {
+        "content_prompt": {
+          "type": "string"
+        },
+        "guidance_prompt": {
+          "type": "string"
+        },
+        "atmosphere": {
+          "type": "string"
+        },
+        "visual_mode": {
+          "type": "string",
+          "enum": [
+            "HI-FI INK",
+            "HI-FI SKETCH",
+            "HI-FI CHROMA"
+          ],
+          "default": "HI-FI INK"
+        },
+        "form_template": {
+          "type": "string",
+          "enum": [
+            "MASTER",
+            "CLOSE-UP",
+            "CHARACTER CONCEPT SHEET",
+            "ARCHITECTURAL ESTABLISHING SHOT",
+            "VEHICLE / MECH DESIGN",
+            "INTERIOR SPACE"
+          ],
+          "default": "ARCHITECTURAL ESTABLISHING SHOT"
         }
       }
     }

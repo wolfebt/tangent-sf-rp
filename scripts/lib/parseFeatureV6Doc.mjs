@@ -52,7 +52,7 @@ export const FEATURE_CANONICAL_TO_LEGACY_ALIASES = Object.freeze({
 });
 
 const BOGUS_MODIFIER_TARGET_RE =
-  /^(?:you|your|and|the|a|an|unless|d\s+(?:from|bonus)|cp\s+added|melee\s+strike|versatile\s+source)\b/i;
+  /^(?:you|your|and|the|a|an|unless|d\s+(?:from|bonus)|cp\s+added|melee\s+strike|versatile\s+source|for\s+transport|starships|interior\s+access)\b/i;
 
 /**
  * Filters out prose sentence fragments accidentally extracted as modifier targets while keeping
@@ -89,6 +89,8 @@ export function normalizeFeatureLookupKey(rawName = '') {
 export function cleanFeatureText(raw = '', { preserveFormatting = false } = {}) {
   let text = unescapeGdocMarkdown(String(raw || ''))
     .replace(/&nbsp;/gi, ' ')
+    .replace(/\\</g, '<')
+    .replace(/\\>/g, '>')
     .replace(/\[([^\]]+)\]\((?:https?:\/\/|mailto:|\/)[^)]+\)/g, '$1')
     .replace(/(\*Rank\s+\d+:\*)\*\*/gi, '$1 **')
     .replace(/[ \t]+\n/g, '\n');
@@ -385,7 +387,9 @@ function inferFeatureAcquisitionFlags({ name = '', rules = '', specialNotes = ''
   // Extract explicit max rank if stated (e.g. "Ranks 1–4", "Rank 1..4", "Attune Stages 1-6")
   let maxRank = legacy?.max_rank;
   const rangeMatch = combined.match(/\b(?:Ranks?|Stages?)\s+1\s*[–—-]\s*(\d+)\b/i);
-  if (rangeMatch) {
+  if (/^companion$/i.test(name.trim())) {
+    maxRank = 5;
+  } else if (rangeMatch) {
     maxRank = Number(rangeMatch[1]) || maxRank;
   } else if (/max(?:imum)?\s*rank\s*(?:is|=|:)?\s*(\d+)/i.test(combined)) {
     maxRank = Number(combined.match(/max(?:imum)?\s*rank\s*(?:is|=|:)?\s*(\d+)/i)[1]) || maxRank;

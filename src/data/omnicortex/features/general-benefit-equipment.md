@@ -27,10 +27,10 @@ benefit: >-
   your personal Wealth Score or incur personal Liquidity Gap debt (Ranked, Ranks
   1–4). Add +4 per rank to your effective Wealth Score (WS) strictly for
   requisitioning issued personal and mission hardware under EUFT Auto-Buy (Item
-  Crafting CR at or below Effective Requisition WS = 0 personal Cr; 00.02
-  BASTION CORE FORMULAS & ERRATA ENGINE). Issued assets remain organizational
-  property, cannot be pooled with squadmates' WS, and carry 0 legal resale right
-  (fencing issued kit constitutes theft/treason):
+  Crafting CR at or below Effective Requisition WS = 0 personal Ꞓ; 00.02 BASTION
+  CORE FORMULAS & ERRATA ENGINE). Issued assets remain organizational property,
+  cannot be pooled with squadmates' WS, and carry 0 legal resale right (fencing
+  issued kit constitutes theft/treason):
    Rank 1 (+4 Requisition WS):Standard Kit (Personal field gear, survival kit, and vocational tools).
    Rank 2 (+8 Requisition WS):Tactical Package (Service weapons, comms, and combat armor).
    Rank 3 (+12 Requisition WS):Mobility Package (Personal ground/atmospheric vehicle and heavy ordnance).
@@ -78,7 +78,7 @@ mechanic: >-
   Ranks 1–4). Add **+4 per rank** to your **effective Wealth Score (WS)**
   strictly for requisitioning issued personal and mission hardware under EUFT
   Auto-Buy (Item Crafting CR at or below Effective Requisition WS = 0 personal
-  Cr; 00.02 BASTION CORE FORMULAS & ERRATA ENGINE). Issued assets remain
+  Ꞓ; 00.02 BASTION CORE FORMULAS & ERRATA ENGINE). Issued assets remain
   organizational property, cannot be pooled with squadmates' WS, and carry 0
   legal resale right (fencing issued kit constitutes theft/treason):
     * *Rank 1 (+4 Requisition WS):***Standard Kit** (Personal field gear, survival kit, and vocational tools).
@@ -98,7 +98,7 @@ schema_version: v6.309
 The character is sponsored by an institution that issues operational hardware directly from organizational armories and motor pools, rather than requiring out-of-pocket personal purchase.
 
 ## Mechanics & Benefit
-You are issued an organizational equipment package that does not count against your personal Wealth Score or incur personal Liquidity Gap debt (**Ranked**, Ranks 1–4). Add **+4 per rank** to your **effective Wealth Score (WS)** strictly for requisitioning issued personal and mission hardware under EUFT Auto-Buy (Item Crafting CR at or below Effective Requisition WS = 0 personal Cr; 00.02 BASTION CORE FORMULAS & ERRATA ENGINE). Issued assets remain organizational property, cannot be pooled with squadmates' WS, and carry 0 legal resale right (fencing issued kit constitutes theft/treason):
+You are issued an organizational equipment package that does not count against your personal Wealth Score or incur personal Liquidity Gap debt (**Ranked**, Ranks 1–4). Add **+4 per rank** to your **effective Wealth Score (WS)** strictly for requisitioning issued personal and mission hardware under EUFT Auto-Buy (Item Crafting CR at or below Effective Requisition WS = 0 personal Ꞓ; 00.02 BASTION CORE FORMULAS & ERRATA ENGINE). Issued assets remain organizational property, cannot be pooled with squadmates' WS, and carry 0 legal resale right (fencing issued kit constitutes theft/treason):
   * *Rank 1 (+4 Requisition WS):***Standard Kit** (Personal field gear, survival kit, and vocational tools).
   * *Rank 2 (+8 Requisition WS):***Tactical Package** (Service weapons, comms, and combat armor).
   * *Rank 3 (+12 Requisition WS):***Mobility Package** (Personal ground/atmospheric vehicle and heavy ordnance).

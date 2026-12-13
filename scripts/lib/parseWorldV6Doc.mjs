@@ -259,17 +259,17 @@ function deriveWorldType(name = '', biome = '', tradeTags = [], sizeCode = 6) {
 
 function parseSection3Capitals(rawText = '') {
   const normalized = cleanWorldTextKeepStructure(rawText);
-  const start = normalized.indexOf('## **III. DETAILED PLANETARY PROFILES');
-  const end = normalized.indexOf('## **IV. COMPLETE WORLDS OF TANGENT');
-  if (start === -1 || end === -1) return new Map();
+  const startMatch = normalized.match(/^#{1,3}\s+\*{0,3}III\.\s+DETAILED PLANETARY PROFILES/im);
+  const endMatch = normalized.match(/^#{1,3}\s+\*{0,3}IV\.\s+COMPLETE WORLDS OF TANGENT/im);
+  if (!startMatch || !endMatch || endMatch.index <= startMatch.index) return new Map();
 
-  const sec3 = normalized.slice(start, end);
+  const sec3 = normalized.slice(startMatch.index, endMatch.index);
   const capitals = new Map();
   const lines = sec3.split('\n');
   let current = null;
 
   for (const line of lines) {
-    const h3 = line.match(/^###\s+\*{0,2}\d+\.?\s+(.+?)\*{0,2}\s*$/);
+    const h3 = line.match(/^###\s+\*{0,3}\d+\.?\s+(.+?)\*{0,3}\s*$/);
     if (h3) {
       const fullTitle = cleanWorldText(h3[1]);
       const paren = fullTitle.match(/^([^(]+?)\s*\(([^)]+)\)\s*$/);
@@ -323,11 +323,14 @@ function cleanWorldTextKeepStructure(rawText = '') {
 
 function parseSection4Gazetteers(rawText = '', knownWorldLookup = new Map()) {
   const normalized = cleanWorldTextKeepStructure(rawText);
-  const start = normalized.indexOf('## **IV. COMPLETE WORLDS OF TANGENT');
-  const end = normalized.indexOf('## **V. FTL PHASE DRIVES');
-  if (start === -1) return { dossiers: new Map(), factionContextByName: new Map(), syndicateUniversalTrait: '' };
+  const startMatch = normalized.match(/^#{1,3}\s+\*{0,3}IV\.\s+COMPLETE WORLDS OF TANGENT/im);
+  const endMatch = normalized.match(/^#{1,3}\s+\*{0,3}V\.\s+FTL PHASE DRIVES/im);
+  if (!startMatch) return { dossiers: new Map(), factionContextByName: new Map(), syndicateUniversalTrait: '' };
 
-  const sec4 = normalized.slice(start, end === -1 ? normalized.length : end);
+  const sec4 = normalized.slice(
+    startMatch.index,
+    endMatch && endMatch.index > startMatch.index ? endMatch.index : normalized.length
+  );
   const lines = sec4.split('\n');
 
   const dossiers = new Map();
@@ -370,7 +373,7 @@ function parseSection4Gazetteers(rawText = '', knownWorldLookup = new Map()) {
   };
 
   for (const line of lines) {
-    const h3 = line.match(/^###\s+\*{0,2}\d+\.?\s+(.+?)\*{0,2}\s*$/);
+    const h3 = line.match(/^###\s+\*{0,3}\d+\.?\s+(.+?)\*{0,3}\s*$/);
     if (h3) {
       commitFactionIntro();
       currentWorld = null;

@@ -36,7 +36,7 @@ faction_subdivisions:
   - Outworlds (Mechanics)
   - Coalition (Techs)
 essential_skills:
-  - Knowledge (Technology)
+  - Technology
   - Vocation (Mechanic)
   - Vocation (Electrician)
   - Knowledge (Investigation)
@@ -59,7 +59,7 @@ signature_traits: *ref_0
 traits: *ref_0
 signature_features_detail:
   - name: Technical Expertise
-    prerequisite: Knowledge (Technology) 1
+    prerequisite: Technology 1
     benefit: >-
       +2 competence bonus to Vocation (Engineer), Vocation (Mechanic), and
       Knowledge (Computers) checks.
@@ -68,8 +68,7 @@ signature_features_detail:
     prerequisite: Intellect 2
     benefit: >-
       Spend 1 KP (mundane technical Karma) to immediately reroll a failed
-      Knowledge (Technology), Knowledge (Computers), or Engineering Vocation
-      check.
+      Technology, Knowledge (Computers), or Engineering Vocation check.
     notes: General
 recommended_features:
   - general-lightning-calculator
@@ -113,7 +112,7 @@ A skilled worker who maintains and repairs complex machinery.
 
 - **Core Concept:** Support / Utility / Repair
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Agility (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Technology), Vocation (Mechanic), Vocation (Electrician), Knowledge (Investigation)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Technology, Vocation (Mechanic), Vocation (Electrician), Knowledge (Investigation)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Engineer), Knowledge (Computers), Legerdemain, Vocation (Salvager), Piloting, Alertness
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Technical Expertise, Problem Solver
 - **Recommended Occupations:** Builder, Drifter
@@ -124,11 +123,11 @@ A skilled worker who maintains and repairs complex machinery.
 ## Recommended Signature Features (1.02.SignatureFeatures)
 
 ### Technical Expertise (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 1
+- **Prerequisite:** Technology 1
 - **Classification:** Skill
 - **Benefit / Effect:** +2 competence bonus to Vocation (Engineer), Vocation (Mechanic), and Knowledge (Computers) checks.
 
 ### Problem Solver (2 CP Recommended / 3 CP Standard)
 - **Prerequisite:** Intellect 2
 - **Classification:** General
-- **Benefit / Effect:** Spend 1 KP (mundane technical Karma) to immediately reroll a failed Knowledge (Technology), Knowledge (Computers), or Engineering Vocation check.
+- **Benefit / Effect:** Spend 1 KP (mundane technical Karma) to immediately reroll a failed Technology, Knowledge (Computers), or Engineering Vocation check.

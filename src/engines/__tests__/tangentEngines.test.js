@@ -118,8 +118,8 @@ test('Financial Status & WS Lookup', () => {
 test('Complexity Tiers', () => {
   assert.equal(getComplexityTier(0), 'Scrap');
   assert.equal(getComplexityTier(5), 'Simple');
-  assert.equal(getComplexityTier(20), 'Advanced');
-  assert.equal(getComplexityTier(30), 'Grandmaster');
+  assert.equal(getComplexityTier(20), 'Expert');
+  assert.equal(getComplexityTier(30), 'Grand Master');
   assert.equal(getComplexityTier(45), 'Mythic');
 });
 

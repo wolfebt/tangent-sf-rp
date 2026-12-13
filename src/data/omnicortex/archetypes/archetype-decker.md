@@ -37,7 +37,7 @@ faction_subdivisions:
   - Mekan (The Code)
 essential_skills:
   - Knowledge (Computers)
-  - Knowledge (Technology)
+  - Technology
   - Knowledge (Investigation)
   - Stealth
 supporting_skills:
@@ -62,9 +62,9 @@ signature_features_detail:
     prerequisite: Knowledge (Computers) 6
     benefit: >-
       1 Major Action (60 ft [20 m] or network range, Knowledge [Computers] or
-      Knowledge [Technology] vs. CR 10 + [2 x Target TL]): seize 3-round control
-      of target electronic system, turret, drone, or disable cyber-implant. (See
-      Section III.8; 2 CP for #82 & #43.)
+      Technology vs. CR 10 + [2 x Target TL]): seize 3-round control of target
+      electronic system, turret, drone, or disable cyber-implant. (See Section
+      III.8; 2 CP for #82 & #43.)
     notes: Combat
   - name: Digital Ghost
     prerequisite: Knowledge (Computers) 1
@@ -115,7 +115,7 @@ A master of cyberspace who infiltrates networks, manipulates data, and exploits 
 
 - **Core Concept:** Tech / Stealth / Intel
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Agility (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Computers), Knowledge (Technology), Knowledge (Investigation), Stealth
+- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Computers), Technology, Knowledge (Investigation), Stealth
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Engineer), Vocation (Electrician), Streetwise, Bluff, Alertness, Legerdemain
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Cyber Warfare, Digital Ghost
 - **Recommended Occupations:** Specialist, Criminal
@@ -128,7 +128,7 @@ A master of cyberspace who infiltrates networks, manipulates data, and exploits 
 ### Cyber Warfare (2 CP Recommended / 3 CP Standard)
 - **Prerequisite:** Knowledge (Computers) 6
 - **Classification:** Combat
-- **Benefit / Effect:** 1 Major Action (60 ft [20 m] or network range, Knowledge [Computers] or Knowledge [Technology] vs. CR 10 + [2 x Target TL]): seize 3-round control of target electronic system, turret, drone, or disable cyber-implant. (See Section III.8; 2 CP for #82 & #43.)
+- **Benefit / Effect:** 1 Major Action (60 ft [20 m] or network range, Knowledge [Computers] or Technology vs. CR 10 + [2 x Target TL]): seize 3-round control of target electronic system, turret, drone, or disable cyber-implant. (See Section III.8; 2 CP for #82 & #43.)
 
 ### Digital Ghost (2 CP Recommended / 3 CP Standard)
 - **Prerequisite:** Knowledge (Computers) 1

@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.asi.whisper","mechanics"]
-updatedAt: "2026-12-09T06:48:15.131Z"
+updatedAt: "2026-12-13T11:10:30.698Z"
 costs:
   bp: 0
   credits: 0
@@ -38,45 +38,47 @@ sockets:
   allocated: []
 ---
 
-# **1.03.Asi.Whisper — WHISPER (LUMINOUS WISP SHIFTER ASI)**
+
+
+# ***1.03.ASI.WHISPER***
+
+## ***WHISPER (LUMINOUS WISP SHIFTER ASI)***
 
 * **Consolidation Queue ID:** `Q-036` (`[SPECIES ENTRY 12 OF 83 — CLEAN EDITION]` \| Catalog Tag: \*)  
-* **Compendium Path:** [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM/operator/species/asi/](https://drive.google.com/drive/folders/10LR4oAq-ACABM8s_JpcvkzOmLAlfb2kJ) \-\> `1.03.Asi.Whisper`  
+* **Compendium Path:** [Tangent SFRP v1.0/operator/species/asi/](https://drive.google.com/drive/folders/10LR4oAq-ACABM8s_JpcvkzOmLAlfb2kJ) \-\> `1.03.Asi.Whisper`  
 * **Parent Lineage Hub & Canonical Authorities:** [1.03.Asi (Asi Base Heritage)](https://docs.google.com/document/d/1DY8N_bCJAnasZIzGSr88ILG3MKTkwTsyik27K-bdQzA/edit) (`Q-029`), [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (`Q-022`), [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (`Q-001`), and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
 * **Allied Polity, Movement & Trait Cross-References:** [1.04.Major.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) (`Q-118`, `+2 WS`), [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit) (`Q-012`), [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit), [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit), and [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)
 
-# **I. Whisper Asi Straight-CP Package Breakdown Matrix**
-
-* 
+# ***I. WHISPER ASI STRAIGHT-CP PACKAGE BREAKDOWN MATRIX***
 
 | Species / Subspecies Build | Chassis (Cost) | Attribute Modifiers (+5 CP per \+1) | Species Skills (1 CP / Rank) | Lineage Features & Traits | Stigma / Flaws | Net CP Cost |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | **Whisper — Luminous Wisp Shifter Asi** (Q-036, \[12 of 83\], Catalog Tag: \*) | Asi (Shapechanger) / Shifter Fey Subtype Chassis (3 CP) | \+1 CHA \[5 CP\] | \+10 Any Skills \[10 CP\] | [Asi Base Heritage](https://docs.google.com/document/d/1DY8N_bCJAnasZIzGSr88ILG3MKTkwTsyik27K-bdQzA/edit) \[8 CP\], *Size: Medium / Fine* \[0 CP\], *Alter Form (Choose 1 Category)* \[2 CP\] \+ *Alternate Form (Luminous Wisp — Fine)* \[2 CP\], *Awakened (Nature — Charisma)* \[2 CP\], *Silent* \[2 CP\], *Flight (30 ft / 10 m, Good Hover)* \[4 CP\] | Fey (-2 CP) | **36 CP** |
 
-# **II. Taxonomic Aspect Embodiment & Narrative Overview**
+# ***II. TAXONOMIC ASPECT EMBODIMENT & NARRATIVE OVERVIEW***
 
-## **1\. Taxonomic & Aspect Embodiment Capsule**
+## ***1\. TAXONOMIC & ASPECT EMBODIMENT CAPSULE***
 
 * **Updated Classification:** Asi (Shapechanger) *(3 CP Shifter Fey Subtype Chassis; Master List: Shifter Fey; legacy profile header: Fey)*  
 * **Primary Aspect Embodiment:** Liminality, Atmospheric Twilight, and Identity Mimicry  
 * **Aspect Embodiment Narrative:** *The Liminality of Twilight.* Whispers embody the transitional state between light and shadow, form and void. They coalesce in the quiet boundaries of primeval forests or planar rifts, existing natively as a faint, hovering mote of ethereal luminescence known as a Wisp. When interacting with external sentience, they assume an enchanting yet uncanny adolescent Elven form. This form is marked by an unnatural stillness and an eerie, detached grace, signaling that their physical presence is merely a projection of a deeper, fluid identity capable of shifting into any observed form or shadow.
 
-## **2\. Narrative Description**
+## ***2\. NARRATIVE DESCRIPTION***
 
 The Fey creature known as Whisper possesses a deeply enigmatic nature, evidenced by its capacity to manifest in two strikingly distinct primary forms. The first is its **Wisp form**: a small mote of ethereal light, characterized by its faint, shimmering luminescence. In this state, Whisper is barely visible, often mistaken for a stray spirit or an unusual atmospheric phenomenon, and is highly mobile. It is its most elusive and true-to-nature manifestation, reflecting its primal connection to the subtle energies of the Feywild.  
 The second primary manifestation is the Elven form. This presentation is that of an enchanting, though subtly unsettling, elf. Its appearance is typically perceived as being in the liminal phase of a young adult or adolescent, yet with an indefinable quality that makes the viewer instinctively feel that something is "off"—a slight unnaturalness to its movements, the depth of its eyes, or the unnatural stillness of its expression. This form is used for interaction and observation, allowing Whisper to walk among other sentient beings. It retains the enchanting allure characteristic of many Fey, but its beauty is laced with a cold, ethereal detachment.  
 Crucially, Whisper is not limited to these two forms. Its true power lies in its unparalleled ability to learn and adopt many other forms. This transformative aptitude means Whisper is constantly evolving its guise, absorbing the physical and often behavioral nuances of creatures it encounters. It can mimic specific individuals, take on the shape of mundane animals, or even assume forms of pure shadow or elemental energy. This constant shapeshifting serves a dual purpose: to observe the world undetected and to retain its own mystery, preventing any single identity from being truly pinned down by those who would seek to understand or control it.
 
-# **III. Core Identity, Bioluminescent Twilight Sociology, TL 1 Shadow-Silk Materiality & Naming**
+# ***III. CORE IDENTITY, BIOLUMINESCENT TWILIGHT SOCIOLOGY, TL 1 SHADOW-SILK MATERIALITY & NAMING***
 
 * **Taxonomic Designation & Colloquialisms:** **Whisper** (*Luminous Wisp Shifter Asi / Twilight Motes / Liminal Walkers / Still-Faced Fey*)  
 * **Catalog Governance Tag (\*):** Designated under [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) Section II.2 as a **Powerful Species (\*, \>20 CP)** due to their dual Medium / Fine biform states, 30 ft / 10 m silent hover flight, \+10 versatile Species Skill Ranks, and adaptive shapeshifting mimicry.  
 * **Ecological & Social Archetype:** Liminal Planar-Boundary Observers, Ethereal Wisp Infiltrators, & Adaptive Identity Mimics  
 * **Homeworlds & Sanctuaries:** **Bioluminescent Twilight Worlds** — primeval twilight forest margins, perpetual dusk biospheres, and quiet planar-rift boundary layers where light, shadow, and raw Resonance meet.  
-* **TL 1 Twilight-Silk Materiality & Tech Rejection:** Operating natively at **Tech Level 1** and **Meta Level 4**, Whispers eschew heavy machinery, industrial armor plating, and visible technological hardware. In their adolescent Elven manifestation, they drape themselves in minimalist, fluid robes woven from translucent twilight silks and semi-corporeal shadow threads that dissolve seamlessly at the edges when shifting into Wisp form and reinforce absolute acoustic silence (playable Whisper Operators still receive the full **60-SP** 3-Pillar Background baseline per [1.01.PipelineCapabilities](https://docs.google.com/document/d/1MJgNuVrcFnze0aIZ-VHl2H7yMuZZ4XJm5tEVdbzUuIw/edit), and may raise personal TL at \+10 CP per \+1 TL per [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit)).  
+* **TL 1 Twilight-Silk Materiality & Tech Rejection:** Operating natively at civilizational **Tech Level 1** and **Meta Level 4**, Whispers eschew heavy machinery, industrial armor plating, and visible technological hardware. In their adolescent Elven manifestation, they drape themselves in minimalist, fluid robes woven from translucent twilight silks and semi-corporeal shadow threads that dissolve seamlessly at the edges when shifting into Wisp form and reinforce absolute acoustic silence (playable Whisper Operators default to personal TL 3 / ML 3 at 0 CP and receive the full **60-SR** 3-Pillar Background baseline per [1.01.PipelineCapabilities](https://docs.google.com/document/d/1MJgNuVrcFnze0aIZ-VHl2H7yMuZZ4XJm5tEVdbzUuIw/edit); personal ML 4 is available as an optional Upgrade Suggestion via High Meta at \+10 CP per LAW-32, while voluntary downward personal Low Tech refunds provide \+10 CP per \-1 step below TL 3, down to TL 1, 100% exempt from the \+10 CP Personal Hindrance Cap per LAW-34 and [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit)).  
 * **Ephemeral Echo Naming:** Whispers rarely maintain a single fixed personal name across decades; among fellow Asi they answer to soft sibilant twilight impressions (*Vesper-Mote*, *Hush-Gleam*, *Pale-Threshold*, *Still-Echo*), while adopting transient local names matched to whichever persona or observed guise they currently inhabit.
 
-# **IV. 13-Field Compact Species Stat Block & Mechanics**
+# ***IV. 13-FIELD COMPACT SPECIES STAT BLOCK & MECHANICS***
 
 * **CP Cost:** **36 CP**  
 * **Description:** Enigmatic biform Shapechanger Asi manifesting natively as a **Fine (1 to 6 in / 2.5 to 15.2 cm)** hovering mote of shimmering luminescence (**Wisp form**) and interacting with sapient societies through an enchanting yet uncanny **Medium (\~5.0 to 5.8 ft / 1.52 to 1.77 m)** adolescent Elven guise, backed by \+10 Species Skill Ranks, ML 4 Charisma-keyed Nature Resonance, soundless movement, and adaptive mimicry.  
@@ -84,8 +86,8 @@ Crucially, Whisper is not limited to these two forms. Its true power lies in its
 * **Size:** **Medium** *(Adolescent Elven Form: exact stature **\~5.0 to 5.8 ft / 1.52 to 1.77 m**)* / **Fine** *(Luminous Wisp Form: **1 to 6 in / 2.5 to 15.2 cm** mote, \< 1/8 lb / \< 57 g, 1 Node displacement; [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit))* — **0 CP net**  
 * **Tactical Movement:** **30 ft / 10 m Groundspeed** *(Elven / corporeal forms)* & **30 ft / 10 m Flightspeed (Good Hover)** *(Wisp / twilight drift; simplified 3 ft \= 1 yd \= 1 m tactical scale, overland travel in miles and kilometers per [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit))*  
 * **Base Integrity Pools:** Biological **Base 30 Vitality** and **Base 30 Health** (+5 points per 1 CP spent, zero Stamina pool scaling; Stamina Modifier \= **Base Toughness** after Armor DR; Mortality **Stability Points \= STA \+ 5** per [1.01.VitalityHealthStructure](https://docs.google.com/document/d/1Lc0Ss-SZLnwu29d23cx89NXtzux5YLjzxdU0ONnRS5Q/edit))  
-* **Tech Level:** TL 1 (Pre-Industrial / Twilight-Silk Weaving — translucent twilight silks and semi-corporeal shadow textiles; \+10 CP per \+1 personal TL shift if upgrading for space-age technical vocations, while playable Operators receive the standard 60-SP 3-Pillar Background baseline per [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit))  
-* **Meta Level:** ML 4 (High Meta — planar boundary luminescence, Nature Resonance, and fluid identity projection; starting Metaphysical Discipline Focus Skills capped at 2 x Personal ML \= **Rank 8** at creation, while Attune may reach the Rank 11 Creation Cap per [1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit))  
+* **Tech Level:** Civilizational TL 1 (Pre-Industrial / Twilight-Silk Weaving — translucent twilight silks and semi-corporeal shadow textiles). Playable Operators default to personal TL 3 at 0 CP and receive the standard 60-SR 3-Pillar Background baseline per [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit); voluntary downward personal Low Tech refunds grant \+10 CP per \-1 step below TL 3 down to TL 1, 100% exempt from the \+10 CP Personal Hindrance Cap per LAW-34.  
+* **Meta Level:** Civilizational ML 4 (High Meta — planar boundary luminescence, Nature Resonance, and fluid identity projection). Playable Operators default to personal ML 3 at 0 CP with starting Metaphysical Discipline Focus Skills capped at 2 x Personal ML \= **Rank 6** per LAW-32 (Attune remains capped at Rank 11 per [1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit)); ML 4 is available as an optional Upgrade Suggestion via High Meta (+10 CP \-\> Rank 8 Focus cap).  
 * **Homeworld:** Bioluminescent Twilight Worlds *(primeval forest boundaries and planar rift thresholds)*  
 * **Stigma:** **Fey (-2 CP)** — Typical Step 2 Stigma on the Unified 5-Step Stigma Ladder ([1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) & [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), reflecting the subtle, cold detachment and unnatural stillness of their Elven guise (-2 Alien Mind Factor and \-2 social reaction friction when closely scrutinized by superstitious or xenophobic observers; 100% exempt from the \+10 CP personal Hindrance cap)  
 * **Attribute Modifiers (5 CP total):**  
@@ -107,36 +109,36 @@ Crucially, Whisper is not limited to these two forms. Its true power lies in its
 * **Recommended Features (-1 CP Species Discount \-\> 2 CP instead of 3 CP, stacking with Faction, Origin, and Occupation discounts down to a 1 CP minimum floor; [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)):**  
   * Alter Form *(Additional Category or Elite)* ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), Alternate Form ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), Stealthy ([1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit)), Deceitful *(Bluff & Disguise)* ([1.08.SkillFeatures](https://docs.google.com/document/d/10z8d-5oDhSyhKaf8zKKaCTtbjuVczBt9ibAGr0u-FdM/edit)), Perceptive ([1.08.SkillFeatures.M\_Z](https://docs.google.com/document/d/1dJl4FISXuR4gb6auduhCajv7gz97lwz564QFdYJW8IA/edit)), Advanced Sense ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), Ethersight ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), Soar ([1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit)), Awakened *(Illusion / Shadow or Mental)* ([1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)), Immortal ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)).
 
-# **V. Aesthetic Profile: Atmospheric Twilight & Liminality of Twilight (HI-FI INK & HI-FI INK)**
+# ***V. AESTHETIC PROFILE: ATMOSPHERIC TWILIGHT & LIMINALITY OF TWILIGHT (TRI-MODAL HI-FI)***
 
-## **1\. Morphological & Materiality Breakdown**
+## ***1\. MORPHOLOGICAL & MATERIALITY BREAKDOWN***
 
 * **Physical Chassis:** Medium/Fine-sized biform shapechanger capable of shifting dynamically between two primary manifestations. Its true native state is a Wisp form: a small, highly mobile, fine-sized mote of faint, shimmering ethereal luminescence. Its secondary manifestation is an enchanting adolescent Elven guise used to walk among and observe other sentient races. Possesses an unparalleled transformative aptitude to fluidly assume many other forms, mimicking specific individuals, mundane animals, or shapes of pure shadow and elemental energy.  
 * **Surface Textures:** In its Elven guise, the skin has a flawless but cold, ethereal detachment. Portions of its silhouette appear deeply unstable, shifting seamlessly into atmospheric twilight or dissolving into soft smoke.  
 * **Sensory/Facial Features:** The face possesses an enchanting, beautiful elven architecture laced with an indefinable quality that makes viewers instinctively feel something is "off"—characterized by an unnatural stillness of expression, eerie detached grace, and bottomless, deep eyes.  
 * **Materiality & Gear:** Operating at Tech Level 1 and Meta Level 4\. Explicitly rejects physical technology, heavy machinery, or metallic industrial armor plating. Outfitted in highly fluid, minimalist robes woven from translucent twilight silks or semi-corporeal shadow threads that actively mask their physical orientation and allow for absolute silence.
 
-## **2\. Setting Style Description (\[CONTENT PROMPT\])**
+## ***2\. SETTING STYLE DESCRIPTION (\[CONTENT PROMPT\])***
 
 * **SUBJECT:** Whisper Asi chassis in its enchanting adolescent Elven form, a slender humanoid figure displaying an eerie detached grace, pale smooth skin, bottomless dark eyes with an unnatural stillness, and fluid robes woven from translucent twilight silk.  
 * **NARRATIVE:** Standing in an uncanny, perfectly motionless posture, with the trailing edges of its garments and silhouette fluidly dissolving into faint, hovering motes of shimmering ethereal light as it transitions into its native wisp form.
 
-## **3\. Guidance & Atmosphere Tokens (\[GUIDANCE PROMPT\])**
+## ***3\. GUIDANCE & ATMOSPHERE TOKENS (\[GUIDANCE PROMPT\])***
 
 * **SETTING STYLE:** Atmospheric Twilight / Fluid Sci-Fi. Liminality of Twilight aesthetic.  
 * **CONTEXT:** Liminal Shapechanger, Ethereal Luminescence, Shadow Projection, Uncanny Elven Guise.  
 * **ARCHITECTURE/GEAR:** Semi-corporeal shadow textiles, woven twilight fabrics, boundary layers of reality, set against planar rifts and primeval forest limits, completely devoid of hard mechanical lines.  
 * **ATMOSPHERE:** Enigmatic, silent, and shadow-drenched; a perpetual twilight landscape where faint silver light blooms transition into deep, void-like contrast with soft ambient glowing energies casting deep indigo shadows.
 
-## **4\. Rendering & Visual Direction (\[RENDERING PROMPT\] — HI-FI INK Protocol)**
+## ***4\. RENDERING & VISUAL DIRECTION (\[RENDERING PROMPT\] — HI-FI CHROMA OPTIONAL PAINTED REALISM / COVER ART; DEFAULT: HI-FI INK)***
 
-(This block governs the photorealistic HI-FI INK visual style for Whisper Asi concepts; for companion HI-FI INK and HI-FI INK turnaround suites, see [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) Section IV. Do not add conflicting rendering tokens in sub-prompts.)
+(This block governs the optional HI-FI CHROMA (Painted Realism / Cover Art) visual style (default visual mode is HI-FI INK per 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE) for Whisper Asi concepts; for companion HI-FI INK (Default) and HI-FI SKETCH (Optional) turnaround suites, see [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) Section IV. Do not add conflicting rendering tokens in sub-prompts.)
 
-* **RENDERING:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
-* **FORM:** Graphic novel character turnaround sheet showing five distinct views: (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8). The five images should be presented as a clean, highly detailed array on a single sheet, with a minimal flat or graphic gradient background for clarity.
-* **NEGATIVE PROMPT:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
+* **RENDERING:** Photorealistic Cinematic Art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.  
+* **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles.  
+* **NEGATIVE PROMPT:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, bright neon lasers, blasters, firearms, cybernetic implants, mechanical gears, blocky concrete architecture, industrial smoke, steam, wires, cheerful expressions, normal human ears.
 
-# **VI. Common Personas**
+# ***VI. COMMON PERSONAS***
 
 * The Uncanny Courtier: An eerily poised observer draped in translucent twilight silk who moves soundlessly through diplomatic salons in adolescent Elven form, absorbing the vocal cadences and micro-expressions of high officials before vanishing as a faint Wisp mote through a ventilation slit.  
 * The Rift-Threshold Watcher: A silent planar scout native to bioluminescent twilight borders who drifts as an almost invisible Fine mote (+16 Stealth, Silent \+2, Obfuscate) across unstable anomaly zones where physical sensors fail.  

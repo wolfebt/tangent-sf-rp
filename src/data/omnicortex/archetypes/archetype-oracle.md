@@ -46,7 +46,7 @@ supporting_skills:
   - Knowledge (Religion)
   - Knowledge (Metaphysics)
   - Knowledge (Culture)
-  - Knowledge (Medicine)
+  - Medicine
 recommended_skills:
   - Insight
   - Diplomacy
@@ -117,7 +117,7 @@ Possesses innate mental powers or spiritual connection. Seers, telepaths, and pr
 - **Core Concept:** Caster / Sensor / Controller
 - **Key Attributes (25 CP):** Wisdom (+3 Primary — 15 CP), Stamina (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Insight, Diplomacy, Attune, Discipline: Mental (Sense)
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Discipline: Mental (Projection), Alertness, Knowledge (Religion), Knowledge (Metaphysics), Knowledge (Culture), Knowledge (Medicine)
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Discipline: Mental (Projection), Alertness, Knowledge (Religion), Knowledge (Metaphysics), Knowledge (Culture), Medicine
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Prophetic Visions, Spiritual Advisor
 - **Recommended Occupations:** Adept
 - **Recommended Origins:** Enlightened, Research, Leisure

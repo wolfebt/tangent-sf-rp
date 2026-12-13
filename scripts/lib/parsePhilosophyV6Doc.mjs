@@ -108,11 +108,11 @@ function extractAdherentFactionsList(adherentsStr = '') {
 
 function parseUnabridgedProfilesSection(rawText = '') {
   const normalized = decodeHtmlEntitiesAndEscapes(rawText);
-  const startMatch = normalized.match(/###\s+\*{0,2}2\.2\.2\.[^\n]*\n/);
+  const startMatch = normalized.match(/###\s+\*{0,3}2\.2\.2\.[^\n]*\n/);
   if (!startMatch) return new Map();
 
   const afterStart = normalized.slice(startMatch.index + startMatch[0].length);
-  const endMatch = afterStart.match(/\n#\s+\*{0,2}Part III:/i);
+  const endMatch = afterStart.match(/\n#\s+\*{0,3}Part III:/i);
   const sectionText = endMatch ? afterStart.slice(0, endMatch.index) : afterStart;
 
   const lines = sectionText.split('\n');
@@ -120,7 +120,7 @@ function parseUnabridgedProfilesSection(rawText = '') {
   let current = null;
 
   for (const line of lines) {
-    const headerMatch = line.match(/^\s*(\d+)\.\s+\*{0,2}\d+\.?\s+(.+?):?\*{0,2}\s*$/);
+    const headerMatch = line.match(/^\s*(\d+)\.\s+\*{0,3}(?:\d+\.?\s+)?(.+?):?\*{0,3}\s*$/);
     if (headerMatch) {
       const rank = parseInt(headerMatch[1], 10);
       const rawTitle = stripInlineMarkdown(headerMatch[2].replace(/:$/, ''));
@@ -135,7 +135,7 @@ function parseUnabridgedProfilesSection(rawText = '') {
 
     if (!current) continue;
 
-    const bulletMatch = line.match(/^\s*[-*]\s+\*{0,2}([^:*]+?):\*{0,2}\s*(.+)$/);
+    const bulletMatch = line.match(/^\s*[-*]\s+\*{0,3}([^:*]+?):\*{0,3}\s*(.+)$/);
     if (bulletMatch) {
       const label = stripInlineMarkdown(bulletMatch[1]).trim();
       const value = cleanPhilosophyText(bulletMatch[2]);

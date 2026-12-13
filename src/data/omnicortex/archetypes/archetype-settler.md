@@ -37,7 +37,7 @@ essential_skills:
 supporting_skills:
   - Vocation (Architect)
   - Vocation (Engineer)
-  - Knowledge (Medicine)
+  - Medicine
   - Alertness
   - Vocation (Farmer)
   - Knowledge (Nature)
@@ -105,7 +105,7 @@ A hardy individual who builds and maintains settlements in untamed worlds.
 - **Core Concept:** Builder / Defender / Survivor
 - **Key Attributes (25 CP):** Stamina (+3 Primary — 15 CP), Strength (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Vocation (Laborer), Knowledge (Survival), Athletics, Ballistic or Energy
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Architect), Vocation (Engineer), Knowledge (Medicine), Alertness, Vocation (Farmer), Knowledge (Nature)
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Architect), Vocation (Engineer), Medicine, Alertness, Vocation (Farmer), Knowledge (Nature)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Construction, Frontier Resilience
 - **Recommended Occupations:** Citizen, Builder
 - **Recommended Origins:** Colony, Agricultural, Hostile

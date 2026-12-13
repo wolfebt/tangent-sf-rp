@@ -109,14 +109,20 @@ for (const groupKey of Object.keys(DEFAULT_SKILLS)) {
         delete skill.alternate_attributes;
       }
       skill.trained_only = Boolean(v6.trained_only);
-      skill.description = v6.description;
-      skill.mechanic = v6.mechanic;
+      const normalizeLaw59SkillProse = (txt) => (typeof txt === 'string'
+        ? txt.replace(
+            /\(40 CP = 15 CP Form \+ 25 CP Function, \+10 CP per extra rank in 99\.Companion\.FormPackages and 1\.08\.GeneralFeatures\)/g,
+            '(Capacity = 40 CP x Stage per LAW-59 in 99. MODULAR COMPANION MATRIX, 99.Companion.FormPackages Q-267, and 1.08.SpecialFeatures)'
+          )
+        : txt);
+      skill.description = normalizeLaw59SkillProse(v6.description);
+      skill.mechanic = normalizeLaw59SkillProse(v6.mechanic);
       skill.cr_benchmarks = v6.cr_benchmarks || {};
       skill.specialties = v6.specialties;
       skill.specializations = v6.specializations || v6.specialties;
       skill.specialty_details = v6.specialty_details;
-      skill.body = v6.body || v6.full_text;
-      skill.full_text = v6.full_text;
+      skill.body = normalizeLaw59SkillProse(v6.body || v6.full_text);
+      skill.full_text = normalizeLaw59SkillProse(v6.full_text);
       if (v6.parentDiscipline) skill.parent_discipline = v6.parentDiscipline;
       if (v6.queue_id) skill.queue_id = v6.queue_id;
     }

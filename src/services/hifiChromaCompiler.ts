@@ -1,9 +1,10 @@
 /**
  * @file hifiChromaCompiler.ts
- * @description Centralized 00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE (SSOT v6.309).
+ * @description Centralized 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE (SSOT v6.309).
  * Implements LAW-36 (in-universe purity & lowercase 'void black'), LAW-37 (12 secular polities + Thorn),
- * LAW-42 (exclusive HI-FI INK replacing CRISP/HI-FI CHROMA/HI-FI SKETCH), and LAW-55 (zero 8k/16k/photorealism, <4,000 chars).
- * Keeps backwards-compatible HI-FI CHROMA export aliases pointing to the canonical HI-FI INK definitions.
+ * and LAW-42 Rev. 2 Tri-Modal HI-FI synthesis (HI-FI INK default General Art, HI-FI SKETCH Technical Line Art,
+ * HI-FI CHROMA Painted Realism Cover Art; LAW-55 resolution tokens retired, <4,000 chars).
+ * Keeps backwards-compatible HI-FI CHROMA export aliases pointing to the canonical HI-FI INK default definitions.
  */
 
 export const HIFI_INK_BASE_RENDERING =
@@ -13,6 +14,20 @@ export const HIFI_INK_BASE_NEGATIVE =
   'photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.';
 
 export const HIFI_INK_MAX_PROMPT_CHARS = 3950;
+
+export type HiFiEngineMode = 'HI_FI_INK' | 'HI_FI_SKETCH' | 'HI_FI_CHROMA';
+
+export const HIFI_SKETCH_BASE_RENDERING =
+  'Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, precise contour lines, intricate cross-hatching, stipple shading, dynamic line weight, mostly monochrome, black ink on clean paper, subtle selective color accents, architectural precision, traditional media aesthetic, highly detailed draftsmanship, volumetric cross-hatching, expressive ink strokes, clean negative space, technical illustration qualities, crisp line execution.';
+
+export const HIFI_SKETCH_BASE_NEGATIVE =
+  'photorealism, photography, raw photo, 3d render, CGI, oil painting, watercolor, lineless, soft shading, airbrushed, blurred, depth of field, out of focus, gradient mesh, flat colors, heavy block shading, smudged, messy lines, scratchy, poorly drawn contours, text, watermark, anime, comic book coloring, cinematic lighting.';
+
+export const HIFI_CHROMA_PAINTED_BASE_RENDERING =
+  'Hyper-detailed painted ink, painterly realism, micro fine brush strokes, sharp edges, pure lineless rendering, volumetric form, rich ink medium, dense pigment blocking, striking chiaroscuro, wet-on-dry ink blending, crisp planar forms, vivid color washes, meticulous brushwork, cinematic composition, rule of thirds, dramatic low key lighting, intense rim lighting, sharp texture definition, intricate material layering, deep shadow recesses, mixed media digital painting.';
+
+export const HIFI_CHROMA_PAINTED_BASE_NEGATIVE =
+  'outlines, border lines, contour lines, black lines, line art, line weight, hatching, cross-hatching, pen strokes, sketch, cartoon, anime, comic book coloring, 3d render, CGI, photorealism, raw photo, airbrushed, blurred, fuzzy, soft edges, flat colors, heavy block shading, smudged, messy, watermark, text.';
 
 export interface HiFiInkFormSpec {
   id: 'MASTER' | 'CLOSE_UP' | 'CHARACTER_CONCEPT_SHEET' | 'ARCHITECTURAL_ESTABLISHING_SHOT' | 'VEHICLE_MECH_DESIGN' | 'INTERIOR_SPACE';
@@ -46,7 +61,7 @@ export const HIFI_INK_FORMS: Record<HiFiInkFormSpec['id'], HiFiInkFormSpec> = Ob
     label: 'CHARACTER CONCEPT SHEET',
     description: 'Designed for asset creation, production pipelines, and character design turnarounds.',
     formTokens:
-      'Graphic novel character turnaround sheet showing five distinct views: (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8). The five images should be presented as a clean, highly detailed array on a single sheet, with a minimal flat or graphic gradient background for clarity.',
+      'Graphic novel character turnaround sheet showing five distinct views: (full body front view:1.5), (full body back view:1.5), (full body profile side view:1.5), and a detailed (face close-up profile:1.8). The five images should be presented as a clean, highly detailed array on a single sheet, with a minimal flat or graphic gradient background for clarity.',
   },
   ARCHITECTURAL_ESTABLISHING_SHOT: {
     id: 'ARCHITECTURAL_ESTABLISHING_SHOT',
@@ -70,7 +85,134 @@ export const HIFI_INK_FORMS: Record<HiFiInkFormSpec['id'], HiFiInkFormSpec> = Ob
     label: 'INTERIOR SPACE',
     description: 'Excellent for showcasing small rooms, environmental clutter, and localized environmental storytelling.',
     formTokens:
-      'Dramatic interior panel setting, stark light shafts, graphic dust motes, heavy cast shadows sweeping across room, complex planar occlusion, ambient color blocking, narrative clutter rendered in high contrast, deep ink recesses in corners, claustrophobic or expansive framing (select one).',
+      'Dramatic interior panel setting, stark light shafts, graphic dust motes, heavy cast shadows sweeping across room, complex planar occlusion, ambient color blocking, narrative clutter rendered in high contrast, deep ink recesses in corners, expansive framing (select one).',
+  },
+});
+
+export const HIFI_SKETCH_FORMS: Record<HiFiInkFormSpec['id'], HiFiInkFormSpec> = Object.freeze({
+  MASTER: {
+    id: 'MASTER',
+    legacyPresetKey: 'A',
+    label: 'MASTER',
+    description: 'Best for standard character-in-environment scenes and narrative keyframes.',
+    formTokens: '',
+  },
+  CLOSE_UP: {
+    id: 'CLOSE_UP',
+    legacyPresetKey: 'B',
+    label: 'CLOSE-UP',
+    description: 'Optimized for technical macro facial cross-hatching, fine-liner weights, and stippled details.',
+    formTokens:
+      'Extreme macro ink details, highly visible pen strokes, intricate facial cross-hatching, dense stippling for core shadows, sharp ink contours, distinct fine-liner weights, detailed eye shading using only lines, subtle single-color marker accent on focal point.',
+  },
+  CHARACTER_CONCEPT_SHEET: {
+    id: 'CHARACTER_CONCEPT_SHEET',
+    legacyPresetKey: 'C',
+    label: 'CHARACTER CONCEPT SHEET',
+    description: 'Designed for sketchbook turnaround plates and anatomical line-art draftsmanship.',
+    formTokens:
+      'Character design sketchbook page, precise anatomical draftsmanship, turnaround views: (front view ink sketch:1.5), (back view ink sketch:1.5), (side profile ink sketch:1.5), faint construction lines visible, clean white paper background, highly detailed costume line art, organized sketch array.',
+  },
+  ARCHITECTURAL_ESTABLISHING_SHOT: {
+    id: 'ARCHITECTURAL_ESTABLISHING_SHOT',
+    legacyPresetKey: 'D',
+    label: 'ARCHITECTURAL ESTABLISHING SHOT',
+    description: 'Ideal for multi-point perspective architectural drafting plates.',
+    formTokens:
+      'Architectural ink rendering, traditional multi-point perspective drafting, precise vanishing points, technical drawing style, dense structural cross-hatching, faint wireframe accents, intricate masonry line art, monumental scale conveyed through line density, pure white background.',
+  },
+  VEHICLE_MECH_DESIGN: {
+    id: 'VEHICLE_MECH_DESIGN',
+    legacyPresetKey: 'E',
+    label: 'VEHICLE / MECH DESIGN',
+    description: 'Engineered for industrial pen schematics, wireframe construction, and exploded assemblies.',
+    formTokens:
+      'Industrial design sketch, technical pen illustration, dynamic perspective, wireframe construction lines, high-contrast mechanical hatching, metallic reflections rendered purely in ink lines, exploded view accents, subtle design marker accent colors (e.g., Copic marker splash).',
+  },
+  INTERIOR_SPACE: {
+    id: 'INTERIOR_SPACE',
+    legacyPresetKey: 'F',
+    label: 'INTERIOR SPACE',
+    description: 'Excellent for spatial perspective line-art interiors and architectural drafting.',
+    formTokens:
+      'Environmental perspective sketch, complex spatial line art, diegetic lighting rendered via varying hatching density, architectural interior drafting, detailed clutter rendered in pure line work, varying line thickness to simulate depth and atmospheric perspective.',
+  },
+});
+
+export const HIFI_CHROMA_PAINTED_FORMS: Record<HiFiInkFormSpec['id'], HiFiInkFormSpec> = Object.freeze({
+  MASTER: {
+    id: 'MASTER',
+    legacyPresetKey: 'A',
+    label: 'MASTER',
+    description: 'Best for painted realism cover art and chapter-opening plates.',
+    formTokens: '',
+  },
+  CLOSE_UP: {
+    id: 'CLOSE_UP',
+    legacyPresetKey: 'B',
+    label: 'CLOSE-UP',
+    description: 'Optimized for macro brushwork, wet-on-dry ink washes, and crisp painted textures.',
+    formTokens:
+      'Extreme macro painting details, highly visible micro fine brush strokes, sharp planar facial structure, stark lighting contrasts, crisp transitions between ink washes, rich pigment density in core shadows, detailed iris color blocking, sharp painted eye catchlight, intricate material textures rendered without lines.',
+  },
+  CHARACTER_CONCEPT_SHEET: {
+    id: 'CHARACTER_CONCEPT_SHEET',
+    legacyPresetKey: 'C',
+    label: 'CHARACTER CONCEPT SHEET',
+    description: 'Designed for painted realism character turnaround plates.',
+    formTokens:
+      'Painterly character turnaround sheet, precise anatomical proportions, five distinct views: (full body front view:1.5), (full body back view:1.5), (full body profile side view:1.5), and a detailed (face close-up profile:1.8). The five images should be presented as a clean, highly detailed array on a single sheet, with a minimal flat background for clarity.',
+  },
+  ARCHITECTURAL_ESTABLISHING_SHOT: {
+    id: 'ARCHITECTURAL_ESTABLISHING_SHOT',
+    legacyPresetKey: 'D',
+    label: 'ARCHITECTURAL ESTABLISHING SHOT',
+    description: 'Ideal for painted cover-art landscapes and monumental cityscapes.',
+    formTokens:
+      'Wide establishing environment painting, dynamic multi-point perspective, sharp architectural geometry, monumental scale, pure painted edges, crisp light and shadow separation, intricate painted masonry and facade details, pure ink wash skies, extreme depth achieved through atmospheric color blocking, hyper-detailed environmental realism.',
+  },
+  VEHICLE_MECH_DESIGN: {
+    id: 'VEHICLE_MECH_DESIGN',
+    legacyPresetKey: 'E',
+    label: 'VEHICLE / MECH DESIGN',
+    description: 'Engineered for lineless painted industrial designs and mecha cover plates.',
+    formTokens:
+      'Dynamic industrial design painting, hard-edged metallic reflections rendered purely with sharp brush strokes, extreme foreshortening, striking high-contrast surface rendering, dense black recesses, painted structural panels without contour lines, highly detailed functional realism, sharp glossy highlights, painted grime and wear.',
+  },
+  INTERIOR_SPACE: {
+    id: 'INTERIOR_SPACE',
+    legacyPresetKey: 'F',
+    label: 'INTERIOR SPACE',
+    description: 'Excellent for painted atmospheric interior plates without contour lines.',
+    formTokens:
+      'Dramatic interior setting, complex spatial painting, sharp light shafts piercing shadows, crisp diegetic lighting, sharp edge occlusion, heavy cast shadows, rich ambient color blocking, expansive framing, hyper-detailed narrative clutter rendered entirely through painterly brushwork and form rather than line.',
+  },
+});
+
+export const HIFI_ENGINE_MODES = Object.freeze({
+  HI_FI_INK: {
+    id: 'HI_FI_INK' as HiFiEngineMode,
+    label: 'HI-FI INK',
+    subtitle: 'Graphic Novel — General Art (00.03 Default)',
+    baseRendering: HIFI_INK_BASE_RENDERING,
+    baseNegative: HIFI_INK_BASE_NEGATIVE,
+    forms: HIFI_INK_FORMS,
+  },
+  HI_FI_SKETCH: {
+    id: 'HI_FI_SKETCH' as HiFiEngineMode,
+    label: 'HI-FI SKETCH',
+    subtitle: 'Line Art — Technical Art (00.03 Option)',
+    baseRendering: HIFI_SKETCH_BASE_RENDERING,
+    baseNegative: HIFI_SKETCH_BASE_NEGATIVE,
+    forms: HIFI_SKETCH_FORMS,
+  },
+  HI_FI_CHROMA: {
+    id: 'HI_FI_CHROMA' as HiFiEngineMode,
+    label: 'HI-FI CHROMA',
+    subtitle: 'Painted Realism — Cover Art (00.03 Option)',
+    baseRendering: HIFI_CHROMA_PAINTED_BASE_RENDERING,
+    baseNegative: HIFI_CHROMA_PAINTED_BASE_NEGATIVE,
+    forms: HIFI_CHROMA_PAINTED_FORMS,
   },
 });
 
@@ -208,20 +350,28 @@ export const CANONICAL_POLITY_STYLES: Record<string, PolityStyleSpec> = Object.f
 });
 
 /**
- * Enforces LAW-36, LAW-42 & LAW-55 hygiene across arbitrary input text before compiling.
+ * Enforces LAW-36, LAW-42 Rev. 2 & retired LAW-55 hygiene across arbitrary input text before compiling.
+ * Preserves canonical Tri-Modal HI-FI mode labels (HI-FI INK, HI-FI SKETCH, HI-FI CHROMA).
  */
 export function sanitizeHiFiInkText(input: string): string {
   return String(input || '')
     .replace(/\bvanta\s*black\b/gi, 'void black')
     .replace(/\bvoid\s+black\b/gi, 'void black')
     .replace(/\b(?:4k|8k|16k|32k)\s+raw\s+imagery\b/gi, 'HI-FI INK graphic novel art')
-    .replace(/\b(?:8k|16k|32k)\b/gi, '')
+    .replace(/\b(?:4k|8k|16k|32k)\b/gi, '')
     .replace(/\bphotorealistic\s+cinematic\s+art\b/gi, 'lineless graphic novel digital ink')
     .replace(/\braw\s+photography\b/gi, 'lineless graphic novel art')
     .replace(/\bunreal\s+engine\s*5?\b/gi, '')
-    .replace(/\b(?:hi-?fi\s+chroma|hi-?fi\s+sketch|crisp)\b/gi, 'HI-FI INK')
+    .replace(/\bcrisp\b/gi, 'HI-FI INK')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+export function resolveHiFiEngineMode(modeOrName?: string): HiFiEngineMode {
+  const norm = String(modeOrName || '').trim().toUpperCase().replace(/[-\s]+/g, '_');
+  if (norm === 'HI_FI_SKETCH' || norm === 'HIFI_SKETCH' || norm === 'SKETCH') return 'HI_FI_SKETCH';
+  if (norm === 'HI_FI_CHROMA' || norm === 'HIFI_CHROMA' || norm === 'CHROMA') return 'HI_FI_CHROMA';
+  return 'HI_FI_INK';
 }
 
 export function resolveHiFiInkForm(formOrPresetKey?: string, contextText = ''): HiFiInkFormSpec {
@@ -314,6 +464,7 @@ export interface CompileHiFiInkInput {
   palette?: string;
   archTech?: string;
   formKey?: string;
+  engineMode?: HiFiEngineMode | string;
   polityKey?: string;
   polityNegativeTokens?: string;
   omitMasterFormLine?: boolean;
@@ -324,6 +475,8 @@ export type CompileHiFiChromaInput = CompileHiFiInkInput;
 
 export interface CompileHiFiInkResult {
   prompt: string;
+  engineMode: HiFiEngineMode;
+  engineLabel: string;
   form: HiFiInkFormSpec;
   formKey: HiFiInkFormSpec['id'];
   formLabel: string;
@@ -337,16 +490,20 @@ export interface CompileHiFiInkResult {
 export type CompileHiFiChromaResult = CompileHiFiInkResult;
 
 /**
- * Deterministically compiles a canonical 00.03 HI-FI INK visual prompt capped safely below 4,000 characters.
+ * Deterministically compiles a canonical 00.03 Tri-Modal HI-FI visual prompt (defaulting to HI-FI INK)
+ * capped safely below 4,000 characters.
  */
 export function compileHiFiInkPrompt(input: CompileHiFiInkInput): CompileHiFiInkResult {
   const maxChars = Math.max(800, Math.min(HIFI_INK_MAX_PROMPT_CHARS, Number(input.maxChars) || HIFI_INK_MAX_PROMPT_CHARS));
-  const form = resolveHiFiInkForm(input.formKey, `${input.subject || ''} ${input.narrative || ''}`);
+  const engineMode = resolveHiFiEngineMode(input.engineMode);
+  const modeSpec = HIFI_ENGINE_MODES[engineMode];
+  const baseForm = resolveHiFiInkForm(input.formKey, `${input.subject || ''} ${input.narrative || ''}`);
+  const form = modeSpec.forms[baseForm.id] || baseForm;
   const polity = resolvePolityStyle(input.polityKey, `${input.settingStyle || ''} ${input.subject || ''}`);
 
   const neg = [
     sanitizeHiFiInkText(input.polityNegativeTokens || polity.negativeTokens || ''),
-    HIFI_INK_BASE_NEGATIVE,
+    modeSpec.baseNegative,
   ]
     .filter(Boolean)
     .join(', ');
@@ -354,7 +511,7 @@ export function compileHiFiInkPrompt(input: CompileHiFiInkInput): CompileHiFiInk
   const formLine = !form.formTokens ? '' : `\nFORM: ${form.formTokens}`;
 
   const renderingBlock = `[RENDERING PROMPT]
-RENDERING: ${HIFI_INK_BASE_RENDERING}${formLine}
+RENDERING: ${modeSpec.baseRendering}${formLine}
 NEGATIVE PROMPT: ${neg}`;
 
   let subject = sanitizeHiFiInkText(input.subject || `${polity.name} tactical asset`);
@@ -415,6 +572,8 @@ ${renderingBlock}`;
 
   return {
     prompt: compiled,
+    engineMode,
+    engineLabel: modeSpec.label,
     form,
     formKey: form.id,
     formLabel: form.label,

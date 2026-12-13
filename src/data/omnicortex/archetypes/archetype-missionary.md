@@ -42,7 +42,7 @@ essential_skills:
   - Knowledge (Religion)
 supporting_skills:
   - Knowledge (Culture)
-  - Knowledge (Medicine)
+  - Medicine
   - Knowledge (Language)
   - Oratory
   - Piloting
@@ -114,7 +114,7 @@ A zealous preacher who travels the galaxy to spread their faith.
 - **Core Concept:** Face / Healer / Support
 - **Key Attributes (25 CP):** Charisma (+3 Primary — 15 CP), Stamina (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Diplomacy, Insight, Knowledge (Survival), Knowledge (Religion)
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Culture), Knowledge (Medicine), Knowledge (Language), Oratory, Piloting, Attune
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Culture), Medicine, Knowledge (Language), Oratory, Piloting, Attune
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Divine Inspiration, Spiritual Guide
 - **Recommended Occupations:** Adept, Representative
 - **Recommended Origins:** Enlightened, Colony, Spacer

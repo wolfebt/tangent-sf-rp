@@ -486,7 +486,7 @@ describe('Skill & Feature Catalog Filter Completeness (Firestore Compound Types 
     expect(screen.queryByText(/\+ Arcane/i)).toBeNull();
     expect(screen.getByText(/\+ Alertness/i)).toBeTruthy();
     expect(screen.getByText(/\+ Voidcraft Astrogation/i)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: /^Knowledges \(21\)$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Knowledges \(19\)$/i }));
     expect(screen.getByText(/\+ Metaphysics/i)).toBeTruthy();
     expect(screen.getByText(/\+ Sabotage/i)).toBeTruthy();
 

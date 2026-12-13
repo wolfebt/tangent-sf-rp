@@ -45,7 +45,7 @@ supporting_skills:
   - Knowledge (Nature)
   - Knowledge (Tactics)
   - Ballistic or Ranged
-  - Knowledge (Medicine)
+  - Medicine
 recommended_skills:
   - Survival
   - Acrobatics
@@ -115,7 +115,7 @@ Ventures into the unknown, charting territories and assessing threats.
 - **Core Concept:** Stealth / Recon / Survival
 - **Key Attributes (25 CP):** Agility (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Survival), Acrobatics, Alertness, Knowledge (Navigation)
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Stealth, Athletics, Knowledge (Nature), Knowledge (Tactics), Ballistic or Ranged, Knowledge (Medicine)
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Stealth, Athletics, Knowledge (Nature), Knowledge (Tactics), Ballistic or Ranged, Medicine
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Pathfinder, Keen Observer
 - **Recommended Occupations:** Scout, Soldier
 - **Recommended Origins:** Colony, Hostile, Militaristic

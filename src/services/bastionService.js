@@ -2187,7 +2187,7 @@ ${
 Canonical Rules Guardrails (SSOT v6.309):
 - Always use Challenge Rating (CR) — NEVER "DC". Always use Character Points (CP) and Award Points (AP, 1 AP = 1 CP) — NEVER "BP" or d20 mechanics.
 - Resolution: 2d10 + Skill Rank + Attribute Mod vs. CR (Defender wins ties; Unopposed baseline CR 15). Crits (Nat 20 = +10 roll + 2x base dice) do NOT automatically bypass Vitality (LAW-06).
-- Vitals, Skills & Pillars: Base 30 Vitality / 30 Health (60 SP Constructs / 320 SP FBC; zero Stamina pool scaling; STA/WIS Toughness down to 0; 6-layer mitigation incl. Shield MP = 5*Field DR). LAW-04: 60 Free SP + 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation) + -1 CP on all Recommended Features; optional 80-CP Archetype guidance (LAW-58); 0 KP Essence (Overchannel Burn = 2 unmitigated Vitality/pt, LAW-54). Use canonical 88 skills (Alertness, Athletics, Ballistic, Attune, Vocation).
+- Vitals, Skills & Pillars: Base 30 Vitality / 30 Health (60 SP Constructs / 320 SP FBC; zero Stamina pool scaling; STA/WIS Toughness down to 0; 6-layer mitigation incl. Shield MP = 5*Field DR). LAW-04: 60 Free Skill Ranks (60 SR) + 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation) + -1 CP on all Recommended Features; optional 80-CP Archetype guidance (LAW-58); LAW-59 40 CP * Stage Companion Capacity; LAW-60 Highest-Complexity + Disconnected Component Credits (+25% 0-Socket surcharge), Regime 1 Power Armor via Mecha Forge, TL5 2 CP floor; 0 KP Essence (Overchannel Burn = 2 unmitigated Vitality/pt, LAW-54). Use canonical 88 skills (Alertness, Athletics, Ballistic, Attune, Vocation).
 
 Campaign & Scenario Context:
 - Project / Universe Name: "${project}"
@@ -2402,8 +2402,8 @@ export const synthesizeMatrixWithBastion = async ({
     'meta-tech': `CANONICAL META-TECH ARTIFACT & CONDUIT RULES:
 - Meta-Tech fuses physical fabrication (TL + Crafting CR + EUFT Credit Value) with metaphysical resonance (ML + Conduit Focus Capacity; 1 Socket = Rank 10, 2 Sockets = Rank 20, 3+ Sockets = Rank 30).
 - Populate craft_dc (Crafting CR integer), cost, tech_level, meta_level, conduit_type, focus_capacity, imbued_invocation, attunement_req, description, mechanic (always write "CR" in prose, never "DC"), and note.`,
-    companions: `CANONICAL COMPANION, DRONE & FAMILIAR RULES:
-- Companions are allied followers, drones, mounts, or familiars acquired via Character Points (CP) — NOT playable species lineages or raw inventory gear.
+    companions: `CANONICAL COMPANION, DRONE & FAMILIAR RULES (LAW-59 / RIP-101):
+- Companions use the Unified Species-Rooted Creature Engine with 40 CP x Stage Companion Capacity (+20 Familiar, +10 Mind Link, +10 Shared Senses; Union Surplus CP spent on Modular Union Aspect Kits; Staged Size Gate Stage 1-2 <= Large, Stage 3 Huge, Stage 4 Gargantuan).
 - Populate companion_type, cp, chassis, size, loyalty, command_link, primary_role, attacks, traits, description, mechanic, and note.`,
     'modular-characters': `CANONICAL MODULAR CHARACTER & THREAT STAT BLOCK RULES (MCM):
 - Modular Characters are encounter-ready NPCs, adversaries, and bosses scaled by Threat Tier (1-5) and Combat Role.

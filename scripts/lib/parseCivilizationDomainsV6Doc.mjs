@@ -217,9 +217,9 @@ export function extractAllCanonicalSocietySpheresFromDoc(rawText = null) {
 
   for (const rawLine of lines) {
     const line = rawLine.trim();
-    if (/^#\s+\*{0,2}III\./i.test(line)) break;
+    if (/^#\s+\*{0,3}III\./i.test(line)) break;
 
-    const domainMatch = line.match(/^##\s+\*{0,2}(\d+)\\?\.\s+(.+?)\*{0,2}$/);
+    const domainMatch = line.match(/^##\s+\*{0,3}(\d+)\\?\.\s+(.+?)\*{0,3}$/);
     if (domainMatch) {
       flushDomain();
       const num = Number(domainMatch[1]);

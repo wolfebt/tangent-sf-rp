@@ -26,8 +26,8 @@ benefit: >-
   strikes Health directly (or Structure Points [SP] on constructs/vehicles whose
   hydraulic or fluid lines are ruptured), bypassing Armor DR and Stamina Base
   Toughness at the start of each of the target's turns until staunched via a
-  successful CR 15 Knowledge (Medicine) check (or Vocation [Mechanic / Engineer]
-  Repair check on constructs) or restorative Metaphysics.
+  successful CR 15 Medicine check (or Vocation [Mechanic / Engineer] Repair
+  check on constructs) or restorative Metaphysics.
 effect: >-
   Sneak Attacks inflict 1 point of ongoing direct Health (or SP) Bleed damage
   per Sneak Attack die each round (bypassing DR & STA) until treated
@@ -49,8 +49,8 @@ mechanic: >-
   **Bleed** strikes **Health** directly (or **Structure Points [SP]** on
   constructs/vehicles whose hydraulic or fluid lines are ruptured), bypassing
   Armor DR and Stamina Base Toughness at the start of each of the target's turns
-  until staunched via a successful **CR 15 Knowledge (Medicine)** check (or
-  **Vocation [Mechanic / Engineer]** Repair check on constructs) or restorative
+  until staunched via a successful **CR 15 Medicine** check (or **Vocation
+  [Mechanic / Engineer]** Repair check on constructs) or restorative
   Metaphysics.
 source_doc: operator/features/1.08.SpecialFeatures
 schema_version: v6.309
@@ -65,4 +65,4 @@ schema_version: v6.309
 A ruthless strike technique that opens major arteries, ruptures hydraulic lines, or vents pressurized coolant conduits.
 
 ## Mechanics & Benefit
-Whenever you deal *Sneak Attack* damage, the target also suffers **1 point of ongoing Bleed damage per Sneak Attack die** (3.00.StatusEffects). Ongoing **Bleed** strikes **Health** directly (or **Structure Points [SP]** on constructs/vehicles whose hydraulic or fluid lines are ruptured), bypassing Armor DR and Stamina Base Toughness at the start of each of the target's turns until staunched via a successful **CR 15 Knowledge (Medicine)** check (or **Vocation [Mechanic / Engineer]** Repair check on constructs) or restorative Metaphysics.
+Whenever you deal *Sneak Attack* damage, the target also suffers **1 point of ongoing Bleed damage per Sneak Attack die** (3.00.StatusEffects). Ongoing **Bleed** strikes **Health** directly (or **Structure Points [SP]** on constructs/vehicles whose hydraulic or fluid lines are ruptured), bypassing Armor DR and Stamina Base Toughness at the start of each of the target's turns until staunched via a successful **CR 15 Medicine** check (or **Vocation [Mechanic / Engineer]** Repair check on constructs) or restorative Metaphysics.

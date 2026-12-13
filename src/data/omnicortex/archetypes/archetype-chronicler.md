@@ -67,7 +67,7 @@ signature_features_detail:
   - name: World Builder
     prerequisite: Intellect 2
     benefit: >-
-      Perfectly recall studied planetary maps, trade corridors, and political
+      Recipe-recall studied planetary maps, trade corridors, and political
       borders (+4 Knowledge [History] and Knowledge [Culture] cartographic
       recall).
     notes: Skill
@@ -134,4 +134,4 @@ Weaver of words and tales, captivating audiences with immersive narratives and t
 ### World Builder (2 CP Recommended / 3 CP Standard)
 - **Prerequisite:** Intellect 2
 - **Classification:** Skill
-- **Benefit / Effect:** Perfectly recall studied planetary maps, trade corridors, and political borders (+4 Knowledge [History] and Knowledge [Culture] cartographic recall).
+- **Benefit / Effect:** Recipe-recall studied planetary maps, trade corridors, and political borders (+4 Knowledge [History] and Knowledge [Culture] cartographic recall).

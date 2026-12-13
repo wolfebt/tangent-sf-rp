@@ -45,7 +45,7 @@ supporting_skills:
   - Alertness
   - Bluff
   - Disguise
-  - Knowledge (Technology)
+  - Technology
   - Athletics
 recommended_skills:
   - Acrobatics
@@ -115,7 +115,7 @@ The master of extraction and evasion who specializes in getting out of "impossib
 - **Core Concept:** Evasion / Utility / Mobility
 - **Key Attributes (25 CP):** Agility (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Acrobatics, Legerdemain, Stealth, Knowledge (Investigation)
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Insight, Alertness, Bluff, Disguise, Knowledge (Technology), Athletics
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Insight, Alertness, Bluff, Disguise, Technology, Athletics
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Daredevil, Evasive Maneuvers
 - **Recommended Occupations:** Criminal, Entertainer
 - **Recommended Origins:** Urban, Leisure, Spacer

@@ -10,20 +10,20 @@ import { enrichItemWithModifiers } from '../../../engines/tangentModifierEngine'
 import { getEffectiveSkillBonus, calculateDefaultAttackScore, isConventionalWeaponItem } from '../../../utils/combatUtils';
 
 const DEFAULT_PHYSICAL_SKILLS = ['Acrobatics', 'Athletics', 'Piloting', 'Stealth'];
-const DEFAULT_MENTAL_SKILLS = ['Alertness', 'Academics'];
+const DEFAULT_MENTAL_SKILLS = ['Alertness', 'Academics', 'Medicine', 'Technology'];
 const DEFAULT_KNOWLEDGE_SKILLS = [
-  'Appraisal', 'Computers', 'Culture', 'History', 'Investigation',
-  'Language', 'Medicine', 'Nature', 'Navigation', 'Nobility',
-  'Physics', 'Religion', 'Science', 'Survival', 'Tactics', 'Technology'
+  'Appraisal', 'Business', 'Computers', 'Culture', 'History', 'Investigation',
+  'Language', 'Logistics', 'Metaphysics', 'Nature', 'Navigation', 'Nobility',
+  'Physics', 'Religion', 'Sabotage', 'Science', 'Survival', 'Tactics', 'Trade'
 ];
 const DEFAULT_VOCATION_SKILLS = [
   'Administrator', 'Alchemist', 'Ambassador', 'Architect', 'Archivist',
   'Armorer', 'Artist', 'Artificer', 'Broker', 'Celebrity', 'Constable',
   'Courtesan', 'Culinarian', 'Demolitionist', 'Electrician', 'Engineer',
-  'Groundskeeper', 'Handler', 'Laborer', 'Mechanic', 'Researcher',
+  'Farmer', 'Groundskeeper', 'Handler', 'Laborer', 'Mechanic', 'Researcher',
   'Salvager', 'Soldier', 'Tailor', 'Transporter', 'Weaponsmith'
 ];
-const DEFAULT_MANIPULATION_SKILLS = ['Awareness', 'Bluff', 'Diplomacy', 'Intimidate', 'Streetwise'];
+const DEFAULT_MANIPULATION_SKILLS = ['Insight', 'Barter', 'Bluff', 'Diplomacy', 'Intimidate', 'Leadership', 'Streetwise'];
 const DEFAULT_EXPRESSION_SKILLS = [
   'Acting', 'Comedy', 'Dancing', 'Disguise', 'Keyboard',
   'Legerdemain', 'Oratory', 'Percussion', 'Singing', 'String', 'Style', 'Wind'
@@ -102,7 +102,7 @@ const PrintFolio = ({ characterData, isScreenPreview = false }) => {
 
   const basePerception = intTotal + wisTotal;
   const alertPerception = basePerception + alertnessBonus;
-  const metaPerception = basePerception + attuneBonus;
+  const metaPerception = wisTotal + attuneBonus;
   const socialPerception = basePerception + awarenessBonus;
   const techPerception = basePerception + techBonus;
 

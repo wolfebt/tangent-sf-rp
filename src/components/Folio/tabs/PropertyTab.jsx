@@ -267,7 +267,7 @@ export const PropertyTab = ({
                           badge={config.title}
                           badgeColor={config.color === 'emerald' ? 'emerald' : config.color === 'amber' ? 'amber' : config.color === 'purple' ? 'purple' : 'cyan'}
                           description={item.description || item.desc || item.summary || 'No description provided.'}
-                          cost={`${(parseInt(cost, 10) || 0).toLocaleString()} Cr`}
+                          cost={`${(parseInt(cost, 10) || 0).toLocaleString()} Ꞓ`}
                           modifiers={[
                             { label: 'Craft/Buy DC', value: `DC ${itemDC}` },
                             ...(damage ? [{ label: 'Damage', value: damage }] : []),
@@ -382,9 +382,9 @@ export const PropertyTab = ({
                           updated[idx] = target;
                           updateField(config.key, updated);
                         }}
-                        placeholder="Cr"
+                        placeholder="Ꞓ"
                         className="w-16 bg-slate-900 border border-slate-700 focus:border-amber-400 rounded px-1 py-0.5 text-center text-amber-300 font-semibold"
-                        title="Cost in Credits (Cr)"
+                        title="Cost in Credits (Ꞓ)"
                       />
                     </div>
                   </div>

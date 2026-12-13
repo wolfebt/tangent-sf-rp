@@ -37,7 +37,7 @@ faction_subdivisions:
 essential_skills:
   - Stealth
   - Acrobatics
-  - Knowledge (Technology)
+  - Technology
   - Vocation (Demolitionist)
 supporting_skills:
   - Vocation (Engineer)
@@ -58,7 +58,7 @@ signature_traits: *ref_0
 traits: *ref_0
 signature_features_detail:
   - name: Demolitionist
-    prerequisite: Knowledge (Technology) 1 or Vocation (Demolitionist) 1
+    prerequisite: Technology 1 or Vocation (Demolitionist) 1
     benefit: >-
       Rig, arm, or disarm complex shaped charges and timed breaching explosives
       as 1 Minor Action.
@@ -109,7 +109,7 @@ A skilled operative who infiltrates to destroy or disrupt.
 
 - **Core Concept:** Stealth / Tech / Debuff
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Agility (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Stealth, Acrobatics, Knowledge (Technology), Vocation (Demolitionist)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Stealth, Acrobatics, Technology, Vocation (Demolitionist)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Engineer), Knowledge (Computers), Legerdemain, Disguise, Alertness, Knowledge (Tactics)
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Demolitionist, Infiltrator
 - **Recommended Occupations:** Agent, Specialist
@@ -120,7 +120,7 @@ A skilled operative who infiltrates to destroy or disrupt.
 ## Recommended Signature Features (1.02.SignatureFeatures)
 
 ### Demolitionist (2 CP Recommended / 3 CP Standard)
-- **Prerequisite:** Knowledge (Technology) 1 or Vocation (Demolitionist) 1
+- **Prerequisite:** Technology 1 or Vocation (Demolitionist) 1
 - **Classification:** Skill
 - **Benefit / Effect:** Rig, arm, or disarm complex shaped charges and timed breaching explosives as 1 Minor Action.
 

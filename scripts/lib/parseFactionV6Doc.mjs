@@ -125,7 +125,7 @@ function splitTopLevelCommas(str = '') {
 
 function sumSkillPackageSP(pkg = []) {
   return pkg.reduce((acc, item) => {
-    const m = String(item).match(/\(\s*\+?(\d+)\s*(?:SP)?\s*\)/i);
+    const m = String(item).match(/\(\s*\+?(\d+)\s*(?:S[PR])?\s*\)/i);
     return acc + (m ? Number(m[1]) : 0);
   }, 0);
 }
@@ -192,7 +192,7 @@ function extractSkillPackageFromText(ast, cleanText, queueId) {
       'Athletics (+4)',
       'Diplomacy (+4)',
       'Combat: Melee / Energy / Ranged (+3)',
-      'Knowledge: Technology (+2)',
+      'Technology (+2)',
       'Vocation: Architect / Forge-Master / Soldier (+2)',
     ];
   }
@@ -210,7 +210,7 @@ function extractSkillPackageFromText(ast, cleanText, queueId) {
 
       const parsed = [];
       for (const ch of chunks) {
-        if (/^4\s*SP\s*allocated\s*freely/i.test(ch) || /\*\*4\s*SP\*\*\s*allocated/i.test(ch)) {
+        if (/^4\s*S[PR]\s*allocated\s*freely/i.test(ch) || /\*\*4\s*S[PR]\*\*\s*allocated/i.test(ch)) {
           parsed.push('Combat or Utility Choice (+4)');
           continue;
         }
@@ -223,7 +223,7 @@ function extractSkillPackageFromText(ast, cleanText, queueId) {
           parsed.push(`${skName} (+${mPlus[2]})`);
           continue;
         }
-        const mSp = ch.match(/(\d+)\s*SP\s+allocated/i);
+        const mSp = ch.match(/(\d+)\s*S[PR]\s+allocated/i);
         if (mSp) {
           parsed.push(`Combat or Utility Choice (+${mSp[1]})`);
         }
@@ -242,7 +242,7 @@ function extractSkillPackageFromText(ast, cleanText, queueId) {
   const presetIdx = secBody.search(/(?:\*\*|\b)(?:Preset\s+A|Track\s+A|Mode\s+A)\s*[—:-]/i);
   if (presetIdx !== -1) {
     let slice = secBody.slice(presetIdx);
-    const stopIdx = slice.slice(10).search(/(?:Preset\s+B|Track\s+B|Mode\s+B|Open\s+(?:20-SP|[A-Z][\w &]+\s+20-SP)\s+Choice-Bank)/i);
+    const stopIdx = slice.slice(10).search(/(?:Preset\s+B|Track\s+B|Mode\s+B|Open\s+(?:20-S[PR]|[A-Z][\w &]+\s+20-S[PR])\s+Choice-Bank)/i);
     if (stopIdx !== -1) {
       slice = slice.slice(0, stopIdx + 10);
     }
@@ -283,13 +283,13 @@ function extractFactionTraitsFromText(cleanText, queueId) {
 
   // Case A: Section heading (`Free Faction Background Traits`) followed by `* 1. Trait Name: description`
   const secMatch = cleanText.match(
-    /^#{2,3}\s+\*{0,2}[\d.\\]*\s*Free Faction(?: Background)? Traits[^\n]*\n([\s\S]{0,2500}?)(?=\n#{2,3}\s|\n#\s|(?![\s\S]))/im
+    /^#{2,3}\s+\*{0,3}[\d.\\]*\s*Free Faction(?: Background)? Traits[^\n]*\n([\s\S]{0,2500}?)(?=\n#{2,3}\s|\n#\s|(?![\s\S]))/im
   );
   if (secMatch) {
     const names = [];
     for (const line of secMatch[1].split('\n')) {
       const trimmed = line.trim();
-      if (!/^(?:(?:\*|\d+\\?\.)\s+|\*{0,2}\d+\\?\.\s+)/.test(trimmed)) continue;
+      if (!/^(?:(?:\*|\d+\\?\.)\s+|\*{0,3}\d+\\?\.\s+)/.test(trimmed)) continue;
       const strippedLead = trimmed.replace(/^(?:\*+\s*|\d+\\?\.\s*)+/, '');
       const cleaned = stripInlineMarkdown(strippedLead)
         .replace(/^(?:\*+\s*|\d+\\?\.\s*)+/, '')
@@ -517,7 +517,7 @@ export function extractCanonicalFactionV6(entry, legacyMeta = null) {
   const military_doctrine =
     extractLabeledField(cleanText, /^Warfare Doctrine|^Military Doctrine/i) || '';
   const design_language =
-    extractLabeledField(cleanText, /^(?:Dual\s+)?CRISP Visual Semiotics|^HI-FI CHROMA Aesthetic Key$/i) || '';
+    extractLabeledField(cleanText, /^(?:Dual\s+)?CRISP Visual Semiotics|^HI-FI(?:\s+(?:INK|CHROMA|SKETCH))?\s+Aesthetic Key$/i) || '';
 
   const skill_package = extractSkillPackageFromText(ast, cleanText, entry.meta.queue_id);
   if (sumSkillPackageSP(skill_package) !== 20) {

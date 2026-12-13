@@ -1,46 +1,62 @@
 {
   "OperatorCharacter": {
     "name": "Xy'larra",
+    "persona_mode": "Operator",
     "power_tier": "Tier 1: Operative (150-199 CP)",
     "cp_budget": {
       "total_cp_budget": 150,
-      "archetype_chassis_cp": 80,
-      "customization_cp_spent": 80,
-      "personal_hindrance_cp_gained": 10,
+      "species_package_cp": 34,
+      "archetype_guidance_cp": 0,
+      "customization_cp_spent": 119,
+      "personal_hindrance_cp_gained": 3,
+      "choice_bank_cp_exempt": 0,
       "species_disadvantage_cp_refund": 0,
       "award_points_earned": 0,
       "ap_debt": 0,
-      "background_trait_policy": "faction_2_origin_2_occupation_2",
+      "free_background_traits_count": 6,
       "net_cp_balanced": true
     },
     "identity": {
-      "species": "Alterian",
-      "archetype": "The Ghost (Infiltrator)",
-      "faction": "Alterian Enclave (20 SP)",
-      "origin": "Urban Core Spire (20 SP)",
-      "occupation": "Scout / Operative (20 SP)",
-      "mbti_profile": "INTJ"
+      "concept": "Explorative Alterian Clan Diplomat & Resonance Envoy",
+      "species": "Alterian — Celestine (34 CP Standard Package)",
+      "archetype": null,
+      "faction": "Alterian Enclave (20 SP + 2 Traits)",
+      "origin": "Spacer (20 SP + 2 Traits)",
+      "secondary_origin": "Enlightened (Unlocked Skill & Trait Access)",
+      "occupation": "Representative (20 SP + 2 Traits)",
+      "tech_level": 3,
+      "meta_level": 4,
+      "mbti_profile": "ENFJ",
+      "biometrics": {
+        "age": "118 Galactic Standard Cycles",
+        "gender": "Female",
+        "height_dual": "5 ft 11 in / 1.80 m",
+        "weight_dual": "138 lb / 62.6 kg",
+        "movement_walk_dual": "30 ft / 9 m per round (Swim 15 ft / 4.5 m; Climb 15 ft / 4.5 m)",
+        "personality_motive": "Curious, patient, and cosmopolitan; seeks harmonic alliances across frontier sectors while safeguarding her young ward Marla",
+        "description_style": "Lansmarr-lineage silver hair, luminous pale eyes, tailored Enclave crystalline-weave envoy coat over subtle light-weave armor"
+      }
     },
     "attributes": {
-      "STR": 1,
-      "AGI": 4,
-      "STA": 2,
+      "STR": 0,
+      "AGI": 2,
+      "STA": 1,
       "INT": 3,
       "WIS": 2,
-      "CHA": 2
+      "CHA": 3
     },
     "saves": {
       "might": {
-        "active_bonus": 4,
-        "passive_cr": 14
+        "active_bonus": 2,
+        "passive_cr": 12
       },
       "reflex": {
-        "active_bonus": 10,
-        "passive_cr": 20
-      },
-      "fortitude": {
         "active_bonus": 6,
         "passive_cr": 16
+      },
+      "fortitude": {
+        "active_bonus": 4,
+        "passive_cr": 14
       },
       "reason": {
         "active_bonus": 8,
@@ -51,163 +67,275 @@
         "passive_cr": 16
       },
       "etiquette": {
-        "active_bonus": 6,
-        "passive_cr": 16
-      }
+        "active_bonus": 8,
+        "passive_cr": 18
+      },
+      "synthetic_mental_save_advantage": false
     },
     "pools": {
       "chassis_biology": "Biological",
-      "vitality_max": 40,
-      "health_max": 35,
+      "synthetic_foundation_29cp": false,
+      "vitality_max": 45,
+      "health_max": 45,
       "structure_max": 0,
-      "cp_spent_on_pools": 3,
-      "base_toughness_from_sta": 2,
+      "cp_spent_on_pools": 6,
+      "stability_points_max": 6,
+      "karma_max": 3,
+      "essence_max": 18
+    },
+    "mitigation_profile": {
+      "aura_resistance_dr": 0,
+      "force_field_dr": 0,
+      "force_field_mp": 0,
+      "barrier_protection_dr": 0,
       "armor_domains": {
         "biological_dr": 0,
-        "cybernetic_dr": 5,
+        "cybernetic_dr": 0,
         "metaphysical_dr": 0,
-        "wearable_dr": 10
+        "wearable_dr": 5
       },
-      "effective_stacked_armor_dr": 11,
-      "stability_points_max": 7,
-      "karma_max": 3,
-      "essence_max": 20
+      "effective_stacked_armor_dr": 5,
+      "corpus_dr": 0,
+      "base_toughness_from_sta": 1,
+      "metaphysical_toughness_from_wis": 0
     },
     "skills": {
-      "background_sp_allocated": 60,
-      "customization_sp_allocated": 28,
+      "background_sr_allocated": 60,
+      "species_sr_allocated": 20,
+      "customization_sr_allocated": 46,
       "entries": [
         {
-          "skill_name": "Stealth",
-          "rank": 10,
+          "skill_name": "Piloting",
+          "rank": 5,
           "governing_attribute": "AGI",
-          "specializations": [
-            {
-              "name": "Shadowing & Optical Camouflage",
-              "rank": 2
-            }
-          ],
           "specialties": [
-            "Shadowing",
-            "Silent Movement"
+            "Star Yachts"
           ],
-          "total_modifier": 16
+          "total_modifier": 7
         },
         {
           "skill_name": "Alertness",
-          "rank": 10,
+          "rank": 5,
           "governing_attribute": "WIS",
           "specialties": [
             "Visual"
           ],
-          "total_modifier": 12
+          "total_modifier": 7
         },
         {
-          "skill_name": "Energy",
-          "rank": 10,
-          "governing_attribute": "AGI",
-          "specialties": [
-            "Laser Pistols & Carbines"
-          ],
-          "total_modifier": 14
-        },
-        {
-          "skill_name": "Computers",
+          "skill_name": "Academics",
           "rank": 10,
           "governing_attribute": "INT",
           "specialties": [
-            "Intrusion"
+            "Galactic Diplomacy"
           ],
           "total_modifier": 13
+        },
+        {
+          "skill_name": "Knowledge (Metaphysics)",
+          "rank": 5,
+          "governing_attribute": "INT",
+          "specialties": [
+            "Arcane Harmonics"
+          ],
+          "total_modifier": 8
+        },
+        {
+          "skill_name": "Knowledge (Culture)",
+          "rank": 5,
+          "governing_attribute": "INT",
+          "specialties": [
+            "Xeno Protocol"
+          ],
+          "total_modifier": 8
+        },
+        {
+          "skill_name": "Knowledge (History)",
+          "rank": 5,
+          "governing_attribute": "INT",
+          "specialties": [
+            "Elder Cycles"
+          ],
+          "total_modifier": 8
+        },
+        {
+          "skill_name": "Knowledge (Navigation)",
+          "rank": 5,
+          "governing_attribute": "INT",
+          "specialties": [
+            "Tangent Astrogation"
+          ],
+          "total_modifier": 8
+        },
+        {
+          "skill_name": "Vocation (Ambassador)",
+          "rank": 5,
+          "governing_attribute": "CHA",
+          "specialties": [
+            "Treaty Mediation"
+          ],
+          "total_modifier": 8
         },
         {
           "skill_name": "Insight",
           "rank": 10,
           "governing_attribute": "WIS",
-          "specialties": [],
+          "specialties": [
+            "Read Motive"
+          ],
           "total_modifier": 12
         },
         {
-          "skill_name": "Athletics",
+          "skill_name": "Bluff",
           "rank": 10,
-          "governing_attribute": "STR",
+          "governing_attribute": "CHA",
           "specialties": [
-            "Rock & Hull Climbing"
+            "Diplomatic Misdirection"
           ],
-          "total_modifier": 11
+          "total_modifier": 13
         },
         {
-          "skill_name": "Acrobatics",
+          "skill_name": "Diplomacy",
           "rank": 10,
+          "governing_attribute": "CHA",
+          "specialties": [
+            "Coalition Statecraft"
+          ],
+          "total_modifier": 13
+        },
+        {
+          "skill_name": "Defense",
+          "rank": 5,
+          "governing_attribute": "AGI",
+          "specialties": [],
+          "total_modifier": 7
+        },
+        {
+          "skill_name": "Melee",
+          "rank": 5,
           "governing_attribute": "AGI",
           "specialties": [
-            "Tumbling"
-          ],
-          "total_modifier": 14
-        },
-        {
-          "skill_name": "Attune",
-          "rank": 6,
-          "governing_attribute": "INT",
-          "specialties": [
-            "Dimension"
-          ],
-          "total_modifier": 9
-        },
-        {
-          "skill_name": "Knowledge (Language)",
-          "rank": 4,
-          "governing_attribute": "INT",
-          "specialties": [
-            "Trade Cant"
+            "Dueling Foil"
           ],
           "total_modifier": 7
         },
         {
-          "skill_name": "Knowledge (Technology)",
+          "skill_name": "Unarmed",
+          "rank": 5,
+          "governing_attribute": "AGI",
+          "specialties": [],
+          "total_modifier": 7
+        },
+        {
+          "skill_name": "Attune",
+          "rank": 6,
+          "governing_attribute": "WIS",
+          "specialties": [
+            "Arcane Resonance"
+          ],
+          "total_modifier": 8
+        },
+        {
+          "skill_name": "Mental (Sense)",
+          "rank": 8,
+          "governing_attribute": "INT",
+          "specialties": [],
+          "total_modifier": 11
+        },
+        {
+          "skill_name": "Mental (Projection)",
           "rank": 6,
           "governing_attribute": "INT",
-          "specialties": [
-            "Security Systems"
+          "specializations": [
+            {
+              "name": "Telepathy",
+              "rank": 1
+            }
           ],
-          "total_modifier": 9
+          "specialties": [],
+          "total_modifier": 10
+        },
+        {
+          "skill_name": "Dimension (Teleport)",
+          "rank": 6,
+          "governing_attribute": "INT",
+          "specializations": [
+            {
+              "name": "Measure",
+              "rank": 1
+            },
+            {
+              "name": "Blink",
+              "rank": 1
+            }
+          ],
+          "specialties": [],
+          "total_modifier": 10
+        },
+        {
+          "skill_name": "Entropy (Order)",
+          "rank": 6,
+          "governing_attribute": "INT",
+          "specializations": [
+            {
+              "name": "Vital Sight",
+              "rank": 1
+            }
+          ],
+          "specialties": [],
+          "total_modifier": 10
         }
       ]
     },
     "features": [
-      "Awakened (Dimension)",
-      "Precision Strike",
-      "Keen Sight",
-      "Skill Mastery (Stealth)"
+      "Awakened: Mental (Innate Alterian Heritage)",
+      "Sleepless (Innate Alterian Heritage)",
+      "Longevity 600+ (Innate Alterian Heritage)",
+      "Attractive [3 CP Standard]",
+      "Educated [2 CP Recommended]",
+      "Awakened: Entropy [2 CP Recommended]",
+      "Awakened: Dimension [2 CP Recommended]",
+      "Benefit: Enclave Scout-Class Star Yacht [3 CP Standard]"
     ],
     "traits": [
-      "Enclave Harmonic Lineage",
-      "Aether-Lattice Literacy",
-      "Spire-Born Acute",
-      "Grid-Literate",
-      "Reconnaissance Protocol",
-      "Silent Step"
+      "Shared Wisdom (Faction Free Trait 1)",
+      "Spiritual Alertness (Faction Free Trait 2)",
+      "Open-Mindedness (Origin Free Trait 1)",
+      "Empathy (Origin Free Trait 2)",
+      "Conflict Resolution (Occupation Free Trait 1)",
+      "Emotional Intelligence (Occupation Free Trait 2)"
     ],
     "hindrances": [
-      "Code of Honor (Enclave Vow) [+5 CP]",
-      "Wanted (Syndicate) [+5 CP]"
+      "Minor Xeno Stigma (Innate Alterian Species Package — Cap-Exempt)",
+      "Dependent: Marla (Capable Young Cousin) [+3 CP]"
     ],
     "equipment_udu": {
-      "wealth_score": 15,
-      "liquid_credits": 640,
-      "sockets_used": 6,
-      "sockets_max": 12
+      "wealth_score": 14,
+      "liquid_credits": 480,
+      "augmentations_nodes_used": 0,
+      "sockets_used": 4.5,
+      "sockets_max": 10.0
+    },
+    "hi_fi_visuals": {
+      "content_prompt": "Tall silver-haired Alterian envoy woman in an ivory-and-cobalt crystalline-weave diplomatic longcoat, carrying a sleek morphic multi-device at her hip",
+      "guidance_prompt": "Alterian Enclave harmonic magi-tech elegance, clean filigree geometry, subtle translucent aetherite trim",
+      "atmosphere": "Warm star-yacht observation lounge overlooking an orbital spire ring against void black space",
+      "visual_mode": "HI-FI INK",
+      "form_template": "MASTER"
     }
   },
   "MechaAndAutomata": {
     "designation": "Aegis-V Automated Siege Walker",
-    "classification": "Heavy Autonomous Walker",
+    "classification": "Heavy Autonomous Reverse-Joint Battle Walker",
+    "mitigation_regime": "Regime 2: Hull-Scale Vehicle, Mecha & Starship",
     "tech_level": 4,
     "meta_level": 0,
     "faction_skin": "The Syndicate",
     "size_and_scale": {
       "size_category": "Huge",
       "scale_multiplier": 5,
+      "garaging_mode": "Hangar Bay Berth (Small+: 1 Mount per 1x Scale Multiplier)",
+      "locker_nodes_required": 0,
       "garaging_mounts_required": 5,
       "garaging_modules_required": 0.5
     },
@@ -215,150 +343,236 @@
       "table_base_sp_precalculated": 250,
       "tl_sp_multiplier": 3.0,
       "final_sp": 750,
+      "system_failure_threshold_50pct": 375,
+      "destroyed_threshold_neg_50pct": -375,
       "armor_dr": 15,
       "shield_dr": 15,
+      "shield_mp": 250,
       "defense_cr": 12
     },
     "udu_mounts": {
       "total_mounts_capacity": 25,
+      "vft_extra_forms": 0,
+      "vft_shift_action": "None (Single-Form Chassis)",
+      "usable_mounts_after_vft_tax": 25,
+      "class_a_envelope_mounts": 15,
+      "multi_crew_console_mounts": 0,
+      "class_b_discrete_mounts": 7,
       "mounts_allocated": 22,
-      "vft_extra_forms": 0
+      "reserve_mounts_remaining": 3
     },
     "economics": {
+      "pricing_mode": "Standard Single-Form EUFT",
       "final_crafting_cr": 30,
+      "complexity_tier": "Grand Master (CR 30)",
       "credit_value": 40960,
       "pristine_material_cost_50pct": 20480,
-      "scrap_mass_value_required_5x": 204800
+      "scrap_mass_value_required_5x": 204800,
+      "annual_upkeep_2pct": 819.2,
+      "shipyard_labor_pool_min": "Minimum 10-Worker Tier 3 Industrial Shipyard or Tier 4 Nanoforge"
     },
     "propulsion": {
-      "system_type": "Reverse-Joint Myomer (TL 4)",
+      "system_type": "Reverse-Joint Myomer Actuators (TL 4)",
       "base_speed_ft": 40,
+      "base_speed_m": 12.2,
       "scaled_tactical_speed_ft": 200,
+      "scaled_tactical_speed_m": 61.0,
       "handling_mod": 2
     },
     "automata_core": {
       "is_automata": true,
       "processor_rating": 2,
+      "construct_stamina_null": true,
       "total_skill_ranks": 15,
       "max_skill_rank_cap": 6,
+      "hard_coded_skills": [
+        "Heavy Weapons 6",
+        "Alertness 6",
+        "Piloting 3"
+      ],
       "initiative_formula": "2d10 + 2 (AGI) + 6 (Alertness) + 2 (PR) = 2d10 + 10"
     },
     "loadout": [
       {
-        "name": "Reverse-Joint Myomer Actuators (TL 4 Propulsion)",
-        "mounts_used": 2,
+        "name": "PR 2 Heuristic Automata Core & Primary Fusion Plant (Step 3 Integral)",
+        "mount_class": "Class B Discrete (Flat Mounts)",
+        "mounts_used": 0,
         "base_damage": "N/A",
-        "scaled_damage": "Speed 200 ft/rnd (40 ft x 5 Scale)",
-        "range": "Self",
-        "notes": "+10 ft Base Speed, +2 Jump checks"
+        "scaled_damage": "Autonomous Triage (15 Ranks, Cap 6)",
+        "weapon_penetration": 0,
+        "range_dual": "Self",
+        "ammo_protocol": "Reactor-Fed (0M)",
+        "notes": "Step 3 baseline core and reactor occupy 0 Mounts per LAW-57"
       },
       {
-        "name": "Nanocarbon Weave Plating",
+        "name": "Reverse-Joint Myomer Actuators (TL 4 Upgraded Propulsion)",
+        "mount_class": "Class B Discrete (Flat Mounts)",
+        "mounts_used": 2,
+        "base_damage": "N/A",
+        "scaled_damage": "Speed 200 ft / 61 m per round (40 ft / 12.2 m x 5 Scale)",
+        "weapon_penetration": 0,
+        "range_dual": "Self",
+        "ammo_protocol": "Reactor-Fed (0M)",
+        "notes": "+10 ft / 3 m Base Speed, +2 Athletics (Jump) checks, bundled Myomer"
+      },
+      {
+        "name": "Nanocarbon Weave Hull Plating",
+        "mount_class": "Class A Envelope (k x Scale)",
         "mounts_used": 5,
         "base_damage": "N/A",
-        "scaled_damage": "DR 15",
-        "range": "Self",
+        "scaled_damage": "Primary Hull DR 15 (Self-Repairing 1 SP/hr)",
+        "weapon_penetration": 0,
+        "range_dual": "Self",
+        "ammo_protocol": "Passive Envelope (0M)",
         "notes": "1 x Scale Multiplier (5 Mounts)"
       },
       {
         "name": "Kinetic Barrier Generator",
+        "mount_class": "Class A Envelope (k x Scale)",
         "mounts_used": 10,
         "base_damage": "N/A",
-        "scaled_damage": "Shield DR 15",
-        "range": "Self",
-        "notes": "2 x Scale Multiplier (10 Mounts)"
+        "scaled_damage": "Outer Field DR 15 + 250 MP (50 x 5 Scale; 25 MP/rd TL 4 regen)",
+        "weapon_penetration": 0,
+        "range_dual": "Self",
+        "ammo_protocol": "Reactor-Fed (0M)",
+        "notes": "2 x Scale Multiplier (10 Mounts); blocks Called Shots & Critical System Failures while MP at least 1"
       },
       {
         "name": "Heavy Railgun (Linear Cannon)",
+        "mount_class": "Class B Discrete (Flat Mounts)",
         "mounts_used": 4,
         "base_damage": "4d10 Piercing",
         "scaled_damage": "20d10 Piercing",
-        "range": "10 Miles (2 Miles x 5 Scale)",
-        "notes": "Penetration 10"
+        "weapon_penetration": 10,
+        "range_dual": "10 miles / 16 km (2 miles / 3.2 km x 5 Scale)",
+        "ammo_protocol": "0M Integral 10-Action Ready Drum",
+        "notes": "LAW-02 Weapon Penetration 10"
       },
       {
-        "name": "Rotary Gattler Point-Defense Cannon",
+        "name": "Rotary Autocannon-Minigun",
+        "mount_class": "Class B Discrete (Flat Mounts)",
         "mounts_used": 1,
         "base_damage": "2d10 Piercing",
         "scaled_damage": "10d10 Piercing",
-        "range": "10,000 ft (2,000 ft x 5 Scale)",
-        "notes": "Auto-Fire Point Defense"
+        "weapon_penetration": 0,
+        "range_dual": "10,000 ft / 3,048 m (2,000 ft / 610 m x 5 Scale)",
+        "ammo_protocol": "0M Integral 10-Action Ready Drum",
+        "notes": "Auto-Fire Point Defense suppression (LAW-36 normalized)"
       }
-    ]
+    ],
+    "hi_fi_visuals": {
+      "content_prompt": "24-foot (7.3-meter) Huge bipedal reverse-jointed autonomous siege walker with dorsal linear railgun spine, chin rotary six-barrel autocannon, and hexagonal shield-emitter shoulders, zero pilot canopy",
+      "guidance_prompt": "Seamless matte-white Syndicate nanocarbon carapace contrasted with void black sensor apertures and recessed cyan telemetry ribbons",
+      "atmosphere": "Diffuse clean-room corporate hangar gantry with faint hexagonal kinetic-barrier refraction",
+      "visual_mode": "HI-FI INK",
+      "form_template": "VEHICLE / MECH DESIGN"
+    }
   },
   "ArchitectureAndBase": {
-    "model_name": "Impyrium Forward Command Bunker",
-    "footprint_size": "Gargantuan (80x80 ft / 6,400 sq. ft)",
+    "model_name": "Impyrium Dominion Forward Command Bunker",
+    "footprint_size": "Gargantuan",
+    "footprint_dimensions_dual": "80 x 80 ft / 24 x 24 m (6,400 sq ft / 595 sq m)",
+    "scale_multiplier": 10,
     "height_class": "Single",
     "stories": 1,
     "tech_level": 3,
+    "meta_level": 0,
     "frame_type": "Subterranean",
-    "faction_style": "The Radiant Impyrium",
+    "faction_style": "Impyrium Dominion / Custodial Heirloom Brutalism",
     "statistics": {
       "structure_points_sp": 1600,
+      "wall_breach_sp_10pct_base": 80,
+      "disabled_ruin_sp": 0,
+      "catastrophic_collapse_neg_50pct_sp": -800,
       "damage_resistance_dr": 25,
+      "shield_dr": 10,
+      "shield_mp": 500,
+      "static_or_active_defense_cr": 5,
       "total_modules_capacity": 16,
       "is_mobile_structure": false,
-      "mobile_chassis_tax_modules": 0
+      "mobile_tax_mode": "Static Foundation (0 Tax)",
+      "mobile_chassis_tax_modules": 0,
+      "mobile_chassis_tax_mounts": 0,
+      "tactical_speed_ft": 0,
+      "tactical_speed_m": 0
     },
     "economics": {
+      "pricing_mode": "Highest Complexity Initial Build",
       "final_crafting_cr": 32,
+      "complexity_tier": "Grand Master (CR 30-34)",
       "credit_value": 71680,
       "pristine_material_cost_50pct": 35840,
       "scrap_mass_value_required_5x": 358400,
-      "annual_upkeep_2pct": 1433.6
+      "annual_upkeep_2pct": 1433.6,
+      "civil_labor_pool_min": "Minimum 10-Worker Tier 3 Industrial Auto-Factory Crew (x200 PP)"
     },
     "module_configuration": [
       {
-        "name": "Command Center",
+        "name": "Command Center (Grand Strategium)",
         "udu_type": "Module",
         "capacity_used": 4,
         "component_cr": 10,
-        "role": "Tactical oversight and planetary comms hub"
+        "role": "Theater-wide tactical hololith and encrypted planetary legion comms hub"
       },
       {
-        "name": "Barracks",
+        "name": "Legion Barracks",
         "udu_type": "Module",
         "capacity_used": 4,
         "component_cr": 12,
-        "role": "High-density bunks supporting 24 legionnaires"
+        "role": "Double-capacity armored bunks supporting 24 to 40 legionnaires"
       },
       {
         "name": "Micro-Fusion Core & Deflector Screen",
         "udu_type": "Module",
         "capacity_used": 4,
         "component_cr": 22,
-        "role": "Continuous power grid + DR 10 Ray Shield"
+        "role": "Armored reactor vault powering Scale x10 Deflector Screen (Field DR 10 against Energy, 500 MP, 0 MP/round TL 3 combat regen)"
       },
       {
-        "name": "Rotary Gattler Point-Defense Battery (40 Mounts)",
+        "name": "Rotary Autocannon-Minigun Point-Defense Batteries (40 Mounts)",
         "udu_type": "Mount",
         "capacity_used": 40,
         "component_cr": 15,
-        "role": "4 Modules partitioned into 40 Mounts for overlapping auto-fire turrets"
+        "role": "4 Modules partitioned into 40 Mounts for interlocking Scale x10 automated kinetic casemates"
       }
-    ]
+    ],
+    "hi_fi_visuals": {
+      "content_prompt": "80-foot (24-meter) Gargantuan sunken subterranean duranium siege bastion with sloped blast glacis, central faceted deflector emitter dome, and four corner rotary six-barrel autocannon casemates",
+      "guidance_prompt": "Monumental Impyrium Dominion relief-cast duranium and weathered white-and-gold custodial trim contrasted against void black orbital bombardment smoke",
+      "atmosphere": "Contested frontier beachhead trench line illuminated by amber perimeter floodlights and shimmering deflector refraction",
+      "visual_mode": "HI-FI INK",
+      "form_template": "ARCHITECTURAL ESTABLISHING SHOT"
+    }
   },
   "PlanetarySystem": {
     "world_name": "Premius",
-    "sector": "Core Worlds Sector (Syndicate Capital)",
+    "twp_string": "A:8:5:6:10:1:7:4:2",
+    "sector": "Syndicate Core System (Premius System)",
     "controlling_faction": "The Syndicate",
     "astrophysics": {
-      "stellar_class": "G2V (Yellow Main Sequence)",
-      "gravity_g": 1.0,
-      "atmosphere_type": "Standard Breathable (Nitrogen-Oxygen, Code 5)",
+      "stellar_class": "Class G (G2V Golden Yellow Main Sequence)",
+      "orbital_zone": "Bio-Zone (Ecosphere)",
+      "size_code": 8,
+      "diameter_dual": "13,500 km / 8,390 mi (Large Heavy Terrestrial)",
+      "gravity_g": 1.1,
+      "gravity_tier": "Standard Gravity (0.8-1.2g: 30 ft / 10 m Baseline, x1 Carry, 1d6/10 ft fall)",
+      "atmosphere_code": 5,
+      "atmosphere_type": "Dense Managed Breathable Preserve (1.55 atm Nitrogen-Oxygen; +4 atmospheric Piloting lift)",
+      "hydrosphere_code": 6,
       "hydrosphere_pct": 60,
-      "climate_band": "Temperate Urban-Ecumenopolis"
+      "climate_band": "Temperate Preserve (80% emerald biosphere preserve, 20% 500-story Megacities Alpha/Beta/Gamma + Orbital Halo)"
     },
     "civilization": {
-      "twp_string": "A:8:5:6:10:1:7:4:2",
-      "population_tier": "Tens of Billions (Pop 10 = 10^10)",
-      "government_type": "Corporate Hegemony / Secular Civic Directorate (Code 1)",
+      "population_code": 10,
+      "population_tier": "High Population (10+ Billion)",
+      "government_code": 1,
+      "government_type": "Secular Corporate Republic / Syndicate Board of Directors",
       "law_level": 7,
       "starport_class": "Class A",
       "tech_level": 4,
       "meta_level": 2,
       "market_availability_cap_cr": 30,
+      "faction_overlay_tag": "The Grid (+4 Knowledge (Computers) in corporate network nodes; Subscription Reality: +2 Knowledge/Vocation for active subscribers, -2 Knowledge [Navigation] & Streetwise if unsubscribed; secular Conservatory Pavilion of the Lady per LAW-37)",
       "trade_codes": [
         "Hi",
         "Ht",
@@ -368,11 +582,19 @@
     },
     "hazards_and_encounters": {
       "required_epr": 0,
+      "hazard_severity_degree": "Degree 0: Benign Shirt-Sleeve (Atmos 4 Standard)",
       "environmental_save_cr": 10,
       "signature_hazards": [
-        "Mesh Surveillance Grid (CR 25 Computers to spoof)",
-        "Lower-Spire Industrial Thermal Plumes (EPR 1 in Sub-Sector Foundries)"
+        "Subscription Reality Mesh Grid (CR 25 Knowledge (Computers) check to spoof unsubscribed telemetry; -2 Knowledge [Navigation] & Streetwise offline)",
+        "Rapid Vertical Spire Ascent (Atmos 5 Decompression Discipline — Fortitude CR 15 against biological bends on unpressurized speeder climbs)"
       ]
+    },
+    "hi_fi_visuals": {
+      "content_prompt": "Three gleaming 500-story white nanocarbon arcology needles rising out of an unbroken emerald canopy preserve beneath a luminous orbital Halo shipyard ring",
+      "guidance_prompt": "Clean-room matte-white Syndicate composites, cyan holographic transit ribbons, and sunlit botanical terraces contrasted against upper-orbital void black",
+      "atmosphere": "Clear high-oxygen golden-hour daylight with silent contragravity shuttle streams ascending toward the Halo",
+      "visual_mode": "HI-FI INK",
+      "form_template": "ARCHITECTURAL ESTABLISHING SHOT"
     }
   },
   "WeaponExemplar": {
@@ -391,13 +613,14 @@
       "micro_modifier_delta": 2,
       "micro_multiplier": 1.75,
       "final_item_cr": 22,
+      "complexity_tier": "Expert (CR 20)",
       "credit_value": 4480,
       "pristine_material_cost_50pct": 2240,
       "scrap_salvage_value_10pct": 448,
       "scrap_mass_value_required_5x": 22400
     },
     "weapon_profile": {
-      "weapon_class": "Two-Handed Energy Carbine",
+      "weapon_class": "Two-Handed Directed-Energy Carbine",
       "governing_skill": "Energy",
       "damage_dice": "3d10+4",
       "damage_domain": "Pyro / Fire",
@@ -406,24 +629,32 @@
         "natural_trigger_min": 20,
         "score_bonus": 10,
         "base_dice_multiplier": 2,
-        "critical_effect": "6d10+4 Pyro / Fire (routes through Layer 2 Shield MP and Vitality first per LAW-06) + Ignite (1/2 dmg for 2 rnds, Fortitude Save CR 16)"
+        "critical_effect": "6d10+4 Pyro / Fire direct to Health + Ignite (half damage for 2 rounds, Fortitude Save CR 16)"
       },
       "fumble_protocol": {
         "natural_trigger_max": 2,
         "replaced_dice_value": -10,
-        "complication": "Magnetic containment vent lock; requires 1 Action (CR 15 Knowledge [Technology]) to cycle"
+        "complication": "Magnetic containment vent lock; requires 1 Action (CR 15 Technology) to cycle"
       },
       "range_increment_ft": 300,
+      "range_increment_m": 90,
       "magazine_capacity": 30,
       "modifications": [
         "Smart-Link Telemetry Optic (+1 Socket)",
         "Double-Capacity Power Cell (+2 CR = x1.75 Base Cost)"
       ]
+    },
+    "hi_fi_visuals": {
+      "content_prompt": "Sleek bullpup directed-energy phase carbine with vented magnetic containment rails and holographic smart-link sight",
+      "guidance_prompt": "Void black Syndicate carbon-chrome chassis with crisp cyan telemetry indicators and zero exposed wiring",
+      "atmosphere": "Sterile corporate armory test bay with volumetric target projections",
+      "visual_mode": "HI-FI INK",
+      "form_template": "VEHICLE / MECH DESIGN"
     }
   },
   "ArmorExemplar": {
     "asset_category": "Tier 1 Armor Loadout",
-    "designation": "Draconis Dragoon Powered Assault Loadout",
+    "designation": "Draconis Dragoon Heavy Assault Panoply Loadout",
     "tech_level": 4,
     "meta_level": 2,
     "faction_skin": "The Dracon Dynasty",
@@ -437,12 +668,15 @@
       "micro_modifier_delta": 0,
       "micro_multiplier": 1.0,
       "final_item_cr": 35,
+      "complexity_tier": "Pinnacle (CR 35)",
       "credit_value": 163840,
       "pristine_material_cost_50pct": 81920,
       "scrap_salvage_value_10pct": 16384,
       "scrap_mass_value_required_5x": 819200
     },
     "armor_layering_profile": {
+      "force_field_dr": 10,
+      "force_field_mp": 50,
       "layers_worn": [
         {
           "layer_name": "Natural Draconian Scales",
@@ -459,25 +693,33 @@
           "agility_penalty": 0
         },
         {
-          "layer_name": "Dragoon Powered Assault Armor",
+          "layer_name": "Dragoon Heavy Assault Panoply (Integral Flexible Weave)",
           "source_type": "Powered Exosuit",
-          "primary_dr": 18,
-          "secondary_dr": 15,
-          "agility_penalty": -1
+          "primary_dr": 20,
+          "secondary_dr": 20,
+          "agility_penalty": 0
         }
       ],
       "stacking_model": "diminishing_returns",
       "effective_stacked_dr": {
-        "primary_domain_dr": 21,
-        "secondary_domain_dr": 18,
-        "highest_base_primary_dr": 18,
+        "primary_domain_dr": 23,
+        "secondary_domain_dr": 23,
+        "highest_base_primary_dr": 20,
         "diminishing_returns_bonus_primary_dr": 3
       },
       "stamina_base_toughness": 3,
-      "total_damage_mitigation": 24,
-      "cumulative_agility_penalty": -1,
+      "total_damage_mitigation": 26,
+      "cumulative_agility_penalty": 0,
       "cumulative_speed_penalty_ft": 0,
-      "suit_structure_points": 120
+      "cumulative_speed_penalty_m": 0,
+      "suit_structure_points": 60
+    },
+    "hi_fi_visuals": {
+      "content_prompt": "Full-coverage Catafractarii knight battlesuit of overlapping triangular plasteel-aether scales with crested dragon-snout visor",
+      "guidance_prompt": "Kiln-blued Dracon Dynasty bronze-steel trim, glowing Red-Lapis visor slit, noble house heraldry",
+      "atmosphere": "Orbital magma-kiln armory illuminated by amber forge-glow against void black viewport glass",
+      "visual_mode": "HI-FI INK",
+      "form_template": "VEHICLE / MECH DESIGN"
     }
   },
   "CompanionExemplar": {
@@ -496,6 +738,7 @@
       "micro_modifier_delta": 0,
       "micro_multiplier": 1.0,
       "final_item_cr": 15,
+      "complexity_tier": "Trained (CR 15)",
       "credit_value": 640,
       "pristine_material_cost_50pct": 320,
       "scrap_salvage_value_10pct": 64,
@@ -503,9 +746,19 @@
     },
     "companion_cohort_profile": {
       "companion_feature_cp_paid": 3,
-      "form_package_name": "Synthetic Quadruped Drone (15 CP)",
+      "companion_feature_stages": 1,
+      "bond_subfeature_capacity_cp": 0,
+      "base_creature_cp": 30,
+      "union_surplus_cp": 10,
+      "ap_tithe_cp": 0,
+      "size_category": "Medium",
+      "is_non_sapient": true,
+      "feral_mental_cp_refund": 0,
+      "wild_stigma_cp_refund": 0,
+      "tier_sync_dr_stacked": false,
+      "form_package_name": "Species-Engine Quadruped Chassis (Medium, 0 CP Size + 6 CP Light Construct Drone)",
       "form_package_cp": 15,
-      "function_package_name": "Reconnaissance & Point-Tracker (25 CP)",
+      "function_package_name": "Reconnaissance & Point-Tracker Union Kit (40 CP Stage-1 Capacity)",
       "function_package_cp": 25,
       "extra_rank_upgrades_cp": 0,
       "total_cohort_cp": 40,
@@ -517,14 +770,21 @@
         "cp_spent_on_pools": 2,
         "base_toughness_from_sta": 1
       }
+    },
+    "hi_fi_visuals": {
+      "content_prompt": "Articulated quadruped Mekan reconnaissance drone with multi-spectral sensor mast and silent myomer paws",
+      "guidance_prompt": "Brushed titanium Mekan Collective industrial geometry with warm amber optic lenses",
+      "atmosphere": "Misty frontier canyon perimeter at dusk",
+      "visual_mode": "HI-FI INK",
+      "form_template": "VEHICLE / MECH DESIGN"
     }
   },
   "CosmicEntityExemplar": {
     "asset_category": "Cosmic Entity Profile",
     "designation": "The Entity (Luminous Resonance Sovereign)",
     "tech_level": 5,
-    "meta_level": 5,
-    "faction_skin": "The Radiant Impyrium",
+    "meta_level": 6,
+    "faction_skin": "The Radiant Impyrium (Secular Resonance Phenomenology)",
     "udu_allocation": {
       "tier_0_nodes": 0,
       "tier_1_sockets": 0,
@@ -535,20 +795,21 @@
       "micro_modifier_delta": 0,
       "micro_multiplier": 1.0,
       "final_item_cr": 30,
+      "complexity_tier": "Grand Master (CR 30)",
       "credit_value": 40960,
       "pristine_material_cost_50pct": 20480,
       "scrap_salvage_value_10pct": 4096,
       "scrap_mass_value_required_5x": 204800
     },
     "cosmic_entity_profile": {
-      "ontological_classification": "Non-Corporeal Sentient Resonance Phenomenon (05.00.CosmicEntities.md)",
+      "ontological_classification": "Non-Corporeal Sentient Resonance Phenomenon (05.00.CosmicEntities Q-254 — Architect-Controlled ML 6)",
       "cp_package_audit": {
         "mental_attributes_cp": 50,
         "innate_skills_cp": 20,
-        "innate_features_cp": 18,
+        "innate_features_cp": 30,
         "species_hindrance_refund_cp": -75,
         "personal_hindrance_cap_exempt": true,
-        "net_species_cp": 13
+        "net_species_cp": 25
       },
       "attributes": {
         "STR": 0,
@@ -563,6 +824,8 @@
         "cp_spent_on_sp": 6,
         "total_sp": 90,
         "stability_points_wis_plus_5": 9,
+        "metaphysical_toughness_from_wis": 4,
+        "cp_spent_on_essence": 6,
         "essence_max": 50
       },
       "aetherite_avatar_projection": {
@@ -570,6 +833,13 @@
         "max_avatar_size": "Huge (5x)",
         "projected_sp": 250
       }
+    },
+    "hi_fi_visuals": {
+      "content_prompt": "Non-Euclidean Huge avatar of interlocking prism-rings and luminous harmonic standing waves suspended around a 1-Mount Aetherite core",
+      "guidance_prompt": "Secular Radiant Impyrium golden geometric lattice refracting across translucent resonance harmonics",
+      "atmosphere": "Deep-space cathedral observatory bathed in auroral Aetherium light against void black",
+      "visual_mode": "HI-FI INK",
+      "form_template": "MASTER"
     }
   }
 }

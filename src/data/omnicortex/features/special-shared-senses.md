@@ -21,17 +21,17 @@ description: >-
   The character can project their active sensory consciousness directly into
   their bond-mate's or companion's body.
 benefit: >-
-  Your Companion gains +10 Character Points (+10 CP) added to its Cohort
-  construction budget. Concentrating as a Single-Action along the LAW-45
-  7-action line (LAW-48), you shift your sensory input to perceive directly
-  through your companion's eyes, ears, and specialized sensory organs
-  (benefiting from any Low Light Vision, Darksight, Scent, or Acute Sense the
-  companion possesses). While projecting your senses in this way, your own
-  physical body is Blinded and Deafened (3.00.StatusEffects) to its immediate
-  surroundings.
+  Your Companion gains +10 Character Points (+10 CP) added to your Companion
+  Capacity (expanding either pullable Bestiary creature CP or Union Surplus CP).
+  Concentrating as a Single-Action along the LAW-45 7-action line (LAW-48), you
+  shift your sensory input to perceive directly through your companion's eyes,
+  ears, and specialized sensory organs (benefiting from any Low Light Vision,
+  Darksight, Scent, or Acute Sense the companion possesses). While projecting
+  your senses in this way, your own physical body is Blinded and Deafened
+  (3.00.StatusEffects) to its immediate surroundings.
 effect: >-
   Single-Action concentration (LAW-48): perceive through Companion's senses
-  while own body is Blinded and Deafened (+10 CP added to Companion budget)
+  while own body is Blinded and Deafened (+10 CP added to Companion Capacity)
 costs:
   cp: 3
   bp: 3
@@ -50,14 +50,15 @@ modifiers:
 keywords: 'shared senses, special, special-feature, shared, senses, feature:'
 negative_keywords: 'incompetent, untrained, vulnerable'
 mechanic: >-
-  Your *Companion* gains **+10 Character Points (+10 CP)** added to its Cohort
-  construction budget. Concentrating as a **Single-Action** along the LAW-45
-  7-action line (LAW-48), you shift your sensory input to perceive directly
-  through your companion's eyes, ears, and specialized sensory organs
-  (benefiting from any *Low Light Vision*, *Darksight*, *Scent*, or *Acute
-  Sense* the companion possesses). While projecting your senses in this way,
-  your own physical body is **Blinded** and **Deafened** (3.00.StatusEffects) to
-  its immediate surroundings.
+  Your *Companion* gains **+10 Character Points (+10 CP)** added to your
+  Companion Capacity (expanding either pullable Bestiary creature CP or Union
+  Surplus CP). Concentrating as a **Single-Action** along the LAW-45 7-action
+  line (LAW-48), you shift your sensory input to perceive directly through your
+  companion's eyes, ears, and specialized sensory organs (benefiting from any
+  *Low Light Vision*, *Darksight*, *Scent*, or *Acute Sense* the companion
+  possesses). While projecting your senses in this way, your own physical body
+  is **Blinded** and **Deafened** (3.00.StatusEffects) to its immediate
+  surroundings.
 source_doc: operator/features/1.08.SpecialFeatures
 schema_version: v6.309
 ---
@@ -71,4 +72,4 @@ schema_version: v6.309
 The character can project their active sensory consciousness directly into their bond-mate's or companion's body.
 
 ## Mechanics & Benefit
-Your *Companion* gains **+10 Character Points (+10 CP)** added to its Cohort construction budget. Concentrating as a **Single-Action** along the LAW-45 7-action line (LAW-48), you shift your sensory input to perceive directly through your companion's eyes, ears, and specialized sensory organs (benefiting from any *Low Light Vision*, *Darksight*, *Scent*, or *Acute Sense* the companion possesses). While projecting your senses in this way, your own physical body is **Blinded** and **Deafened** (3.00.StatusEffects) to its immediate surroundings.
+Your *Companion* gains **+10 Character Points (+10 CP)** added to your Companion Capacity (expanding either pullable Bestiary creature CP or Union Surplus CP). Concentrating as a **Single-Action** along the LAW-45 7-action line (LAW-48), you shift your sensory input to perceive directly through your companion's eyes, ears, and specialized sensory organs (benefiting from any *Low Light Vision*, *Darksight*, *Scent*, or *Acute Sense* the companion possesses). While projecting your senses in this way, your own physical body is **Blinded** and **Deafened** (3.00.StatusEffects) to its immediate surroundings.

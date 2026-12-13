@@ -216,7 +216,7 @@ COMPETENCY_ROLES.BiochemistCombatMedic = COMPETENCY_ROLES.biochemist_combat_medi
 export const DESIGNATIONS = {
   Adversary: { id: 'Adversary', name: 'Adversary (Enemy)', description: 'Built to actively oppose players using full combat mechanics' },
   Ally: { id: 'Ally', name: 'Ally (Independent)', description: 'Aids players autonomously on own initiative with full tier scaling' },
-  Companion: { id: 'Companion', name: 'Companion (Operator-Bound)', description: 'Bound directly to operator character via 40 CP budget system' },
+  Companion: { id: 'Companion', name: 'Companion (Operator-Bound)', description: 'Bound directly to operator character via LAW-59 40 CP x Stage Companion Capacity unified Species Engine' },
   Neutral: { id: 'Neutral', name: 'Neutral (Civilian / Bystander)', description: 'Managed via narrative block; full health pool with untrained combat triggers' }
 };
 
@@ -262,7 +262,7 @@ export const COMPANION_FORM_PACKAGES = [
   { id: 'symbiote', name: 'Bio-Symbiote / Living Graft', type: 'Biological', size: 'Tiny', baseBP: 15, bpCost: 15, cpCost: 15, bonusFeatures: ['Shared Physiology', 'Fast Heal', 'Chameleon', 'Toxin Filter'], stats: { str: -2, agi: 2, sta: 2, int: 0, wis: 2, cha: -1 } },
   { id: 'recon_drone', name: 'Recon Drone (Quad-Rotor)', type: 'Synthetic', size: 'Tiny', baseBP: 15, bpCost: 15, cpCost: 15, bonusFeatures: ['Flight (Hover/Prop 40ft)', 'Thermal Optics', 'Audio/Video Sensor Link', 'Silent Operation'], stats: { str: -3, agi: 3, sta: 0, int: 0, wis: 2, cha: -3 } },
   { id: 'security_bot', name: 'Security Automaton (Biped)', type: 'Synthetic', size: 'Medium', baseBP: 15, bpCost: 15, cpCost: 15, bonusFeatures: ['Armor Plating (DR 5)', 'Integrated Stun Taser', 'Hardened Logic', 'Guard Protocol'], stats: { str: 3, agi: 0, sta: 2, int: 0, wis: 0, cha: -2 } },
-  { id: 'combat_drone', name: 'Combat Gun-Drone (Hover)', type: 'Synthetic', size: 'Small', baseBP: 15, bpCost: 15, cpCost: 15, bonusFeatures: ['Repulsor Hover (30ft)', 'Weapon Hardpoint (1 Socket)', 'Targeting Computer (+1 Atk)', 'Energy Shield (10 AP)'], stats: { str: 0, agi: 2, sta: 1, int: 0, wis: 1, cha: -3 } },
+  { id: 'combat_drone', name: 'Combat Gun-Drone (Hover)', type: 'Synthetic', size: 'Small', baseBP: 15, bpCost: 15, cpCost: 15, bonusFeatures: ['Repulsor Hover (30ft)', 'Weapon Hardpoint (1 Socket)', 'Targeting Computer (+1 Atk)', 'Energy Shield (MP = 5 x Field DR)'], stats: { str: 0, agi: 2, sta: 1, int: 0, wis: 1, cha: -3 } },
   { id: 'elemental_spirit', name: 'Elemental Wisp / Familiar', type: 'Metaphysical', size: 'Tiny', baseBP: 15, bpCost: 15, cpCost: 15, bonusFeatures: ['Incorporeal Movement', 'Energy Bolt (1d6)', 'Darksight & Ether Sight', 'Empathic Bond'], stats: { str: -4, agi: 2, sta: 0, int: 1, wis: 2, cha: 1 } }
 ];
 

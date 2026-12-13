@@ -41,7 +41,7 @@ essential_skills:
 supporting_skills:
   - Defense
   - Intimidate
-  - Knowledge (Medicine)
+  - Medicine
   - Streetwise
   - Vocation (Constable)
   - Alertness
@@ -111,7 +111,7 @@ A protector of the innocent and champion of peace, using force and words.
 - **Core Concept:** Tank / Diplomat / Controller
 - **Key Attributes (25 CP):** Charisma (+3 Primary — 15 CP), Stamina (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Athletics, Diplomacy, Insight, Unarmed or Melee
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Defense, Intimidate, Knowledge (Medicine), Streetwise, Vocation (Constable), Alertness
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Defense, Intimidate, Medicine, Streetwise, Vocation (Constable), Alertness
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Pacifying Presence, Defensive Stance
 - **Recommended Occupations:** Soldier, Representative
 - **Recommended Origins:** Urban, Colony, Enlightened

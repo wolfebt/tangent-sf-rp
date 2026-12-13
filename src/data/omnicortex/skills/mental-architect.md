@@ -8,16 +8,16 @@ category: skills
 governing_attribute: "Intellect (INT)"
 description: "Architect is the skill of designing and building structures. It reflects a character's ability to create and design buildings and other structures, design blueprints, create models, and oversee construction. Architect is used whenever a character needs to create a structure, whether it's a house, a castle, or a city. This can include things like designing layouts, creating blueprints, and managing construction crews. Across starfaring civilizations, it serves as the structural and spatial engineering profession of designing fortifications, starship hull frames, orbital habitats, and planetary arcologies—drafting load-path blueprints and diagnosing structural shear points in existing installations (designating the in-universe structural engineering trade, distinct from the meta-game Game Master role of Architect)."
 specialties:
-  - "1. Arcology Design: Engineering self-contained mega-structures housing millions with integrated air and waste loops."
-  - "2. Starship Naval Architecture: Designing structural bulkheads, internal frame load paths, and compartmental layouts."
-  - "3. Bunkers & Fortifications: Calculating reinforced blast wall thickness, subterranean depths, and bunker hardening."
-  - "4. Orbital Station Design: Designing modular docking rings, centrifuge spin hubs, and microgravity stress joints."
-  - "5. Hostile-Environment Habitats: Designing dome colonies resilient to magma, crushing oceanic depths, or toxic air."
-  - "6. Acoustic & Sightline Layouts: Structuring amphitheaters, auditoriums, and security plazas for optimal line-of-sight."
-  - "7. Structural Weakness Assessment: Identifying load-bearing pillars, shear points, and design flaws in enemy installations."
-  - "8. Modular Prefab Structures: Creating rapidly deployable, flat-pack buildings for frontier forward bases."
-  - "9. Urban Transit Design: Integrating subways, skybridges, and vehicle traffic arteries into city blueprints."
-  - "10. Historic Restoration Architecture: Reconstructing ancient ruins and historic structures using original techniques."
+  - "Arcology Design: Engineering self-contained mega-structures housing millions with integrated air and waste loops."
+  - "Starship Naval Architecture: Designing structural bulkheads, internal frame load paths, and compartmental layouts."
+  - "Bunkers & Fortifications: Calculating reinforced blast wall thickness, subterranean depths, and bunker hardening."
+  - "Orbital Station Design: Designing modular docking rings, centrifuge spin hubs, and microgravity stress joints."
+  - "Hostile-Environment Habitats: Designing dome colonies resilient to magma, crushing oceanic depths, or toxic air."
+  - "Acoustic & Sightline Layouts: Structuring amphitheaters, auditoriums, and security plazas for optimal line-of-sight."
+  - "Structural Weakness Assessment: Identifying load-bearing pillars, shear points, and design flaws in enemy installations."
+  - "Modular Prefab Structures: Creating rapidly deployable, flat-pack buildings for frontier forward bases."
+  - "Urban Transit Design: Integrating subways, skybridges, and vehicle traffic arteries into city blueprints."
+  - "Historic Restoration Architecture: Reconstructing ancient ruins and historic structures using original techniques."
 keywords: "architect, mental, intellect, cognitive, expertise, designing"
 negative_keywords: "mindless, instinct-only, illiterate"
 ---
@@ -31,13 +31,13 @@ negative_keywords: "mindless, instinct-only, illiterate"
   - Assess Structural Weakness (LAW-16 & LAW-46 Synergy): CR 20 to locate a structural weak point, load-bearing pillar, or shear flaw in a building, bunker, or hull—granting LAW-16 Skill Synergy (+2 at 5–9 Ranks, +4 at 10+ Ranks, or Active CR 10 +1 per +5) both to Vocation (Demolitionist) (1.07.Mental.Vocation.C_G Q-200) for physical breaching/implosion charges and to Knowledge (Sabotage) (1.07.Mental.Knowledge.N_T Q-197) when modeling purposeful systemic collapse and downstream structural causality (LAW-46).
   - Domain Boundaries & Feature Hooks (LAW-43 & 1.08): Pairs with Vocation (Engineer / Laborer) and theoretical Knowledge (Physics / Science) (LAW-43), and is enhanced by Master Craftsman, Eidetic Constructor (blueprint recall without physical plans), and Lightning Calculator (1.08.GeneralFeatures / 1.08.SkillFeatures.M_Z).
 - **Canonical Specialties (10):**
-  1. **1. Arcology Design:** Engineering self-contained mega-structures housing millions with integrated air and waste loops.
-  2. **2. Starship Naval Architecture:** Designing structural bulkheads, internal frame load paths, and compartmental layouts.
-  3. **3. Bunkers & Fortifications:** Calculating reinforced blast wall thickness, subterranean depths, and bunker hardening.
-  4. **4. Orbital Station Design:** Designing modular docking rings, centrifuge spin hubs, and microgravity stress joints.
-  5. **5. Hostile-Environment Habitats:** Designing dome colonies resilient to magma, crushing oceanic depths, or toxic air.
-  6. **6. Acoustic & Sightline Layouts:** Structuring amphitheaters, auditoriums, and security plazas for optimal line-of-sight.
-  7. **7. Structural Weakness Assessment:** Identifying load-bearing pillars, shear points, and design flaws in enemy installations.
-  8. **8. Modular Prefab Structures:** Creating rapidly deployable, flat-pack buildings for frontier forward bases.
-  9. **9. Urban Transit Design:** Integrating subways, skybridges, and vehicle traffic arteries into city blueprints.
-  10. **10. Historic Restoration Architecture:** Reconstructing ancient ruins and historic structures using original techniques.
+  1. **Arcology Design:** Engineering self-contained mega-structures housing millions with integrated air and waste loops.
+  2. **Starship Naval Architecture:** Designing structural bulkheads, internal frame load paths, and compartmental layouts.
+  3. **Bunkers & Fortifications:** Calculating reinforced blast wall thickness, subterranean depths, and bunker hardening.
+  4. **Orbital Station Design:** Designing modular docking rings, centrifuge spin hubs, and microgravity stress joints.
+  5. **Hostile-Environment Habitats:** Designing dome colonies resilient to magma, crushing oceanic depths, or toxic air.
+  6. **Acoustic & Sightline Layouts:** Structuring amphitheaters, auditoriums, and security plazas for optimal line-of-sight.
+  7. **Structural Weakness Assessment:** Identifying load-bearing pillars, shear points, and design flaws in enemy installations.
+  8. **Modular Prefab Structures:** Creating rapidly deployable, flat-pack buildings for frontier forward bases.
+  9. **Urban Transit Design:** Integrating subways, skybridges, and vehicle traffic arteries into city blueprints.
+  10. **Historic Restoration Architecture:** Reconstructing ancient ruins and historic structures using original techniques.

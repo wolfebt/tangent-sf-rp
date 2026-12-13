@@ -2432,8 +2432,8 @@ Output ONLY a JSON array of Movement Mode objects with keys: name, classificatio
     targetCollection: 'companions',
     icon: Users,
     color: '#fb923c',
-    description: 'Parse biological beasts, synthetic drones, metaphysical familiars, symbionts, and mounts with Form & Function packages.',
-    promptText: `# SYSTEM INSTRUCTIONS: OMNICORTEX COMPANIONS PARSER
+    description: 'Parse biological beasts, synthetic drones, metaphysical familiars, symbionts, and mounts under LAW-59 (40 CP x Stage Companion Capacity on Unified Species Engine + Union Aspect Kits).',
+    promptText: `# SYSTEM INSTRUCTIONS: OMNICORTEX COMPANIONS PARSER (LAW-59 / RIP-101)
 Output ONLY a JSON array of Companion objects with keys: name, companion_type, form_package, function_packages, size, owner_tier, companion_rank, cp, description, mechanic.`,
     expectedKeys: ['name', 'companion_type', 'form_package', 'function_packages', 'size', 'cp', 'description', 'mechanic'],
     sampleItem: {

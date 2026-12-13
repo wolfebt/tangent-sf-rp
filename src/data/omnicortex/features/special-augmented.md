@@ -30,7 +30,7 @@ benefit: >-
 effect: >-
   Surgical conditioning for invasive Standard Augmentations (+25 Anatomical Node
   tolerance & -1 Augmentation Stigma step; implants cost straight CP + mandatory
-  EUFT Cr/WS per LAW-13)
+  EUFT Ꞓ/WS per LAW-13)
 costs:
   cp: 3
   bp: 3
@@ -63,7 +63,7 @@ rules: >-
   DR, or integrated weapons) must be paid at its **Straight CP Build Cost** (at
   creation or via post-creation Award Points [AP]), while the physical implant
   hardware, surgical installation, and vat-cultivation carry their mandatory
-  **EUFT Credit (Cr) / Wealth Score (WS)** cost (Value = 10 x 4^[Base_5_CR / 5]
+  **EUFT Credits (Ꞓ) / Wealth Score (WS)** cost (Value = 10 x 4^[Base_5_CR / 5]
   in 2.00 ECONOMATRIX). Purely cosmetic prosthetics or 1-for-1 medical
   limb/organ restorations that confer zero net stat bonus above species baseline
   cost EUFT Credits / WS only (0 CP).
@@ -83,4 +83,4 @@ The character has undergone invasive surgery, neural lacing, or bio-grafting to 
 You are physiologically and neurally conditioned for invasive **Standard Augmentations**, expanding your body's safe cybernetic implantation tolerance by **+25 Anatomical Nodes** (2.5 Sockets on the 10:1 UDU hierarchy) and reducing social/medical Augmentation Stigma penalties by **-1 step**.
 
 ## Special Rules
-**Special (LAW-13 Straight-CP & Mandatory EUFT Hardware Cost):** Under LAW-13 (00.02 BASTION CORE FORMULAS & ERRATA ENGINE), *Augmented* confers physiological tolerance and surgical compatibility only—it grants **zero free Character Point (CP) implant pools**, and liquid Credits can never substitute for CP. Every permanent capability upgrade granted by an installed augmentation (such as permanent Attribute boosts, subdermal Cybernetic Domain DR, or integrated weapons) must be paid at its **Straight CP Build Cost** (at creation or via post-creation Award Points [AP]), while the physical implant hardware, surgical installation, and vat-cultivation carry their mandatory **EUFT Credit (Cr) / Wealth Score (WS)** cost (Value = 10 x 4^[Base_5_CR / 5] in 2.00 ECONOMATRIX). Purely cosmetic prosthetics or 1-for-1 medical limb/organ restorations that confer zero net stat bonus above species baseline cost EUFT Credits / WS only (0 CP).
+**Special (LAW-13 Straight-CP & Mandatory EUFT Hardware Cost):** Under LAW-13 (00.02 BASTION CORE FORMULAS & ERRATA ENGINE), *Augmented* confers physiological tolerance and surgical compatibility only—it grants **zero free Character Point (CP) implant pools**, and liquid Credits can never substitute for CP. Every permanent capability upgrade granted by an installed augmentation (such as permanent Attribute boosts, subdermal Cybernetic Domain DR, or integrated weapons) must be paid at its **Straight CP Build Cost** (at creation or via post-creation Award Points [AP]), while the physical implant hardware, surgical installation, and vat-cultivation carry their mandatory **EUFT Credits (Ꞓ) / Wealth Score (WS)** cost (Value = 10 x 4^[Base_5_CR / 5] in 2.00 ECONOMATRIX). Purely cosmetic prosthetics or 1-for-1 medical limb/organ restorations that confer zero net stat bonus above species baseline cost EUFT Credits / WS only (0 CP).

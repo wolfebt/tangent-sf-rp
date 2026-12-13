@@ -161,7 +161,14 @@ test('Skills v6.309: Zero primary Governing Attribute ordering mismatches across
   assert.equal(localById.get('meta-attune')?.baseAttr, 'attr-wisdom');
   assert.deepEqual(localById.get('meta-attune')?.allowed_attributes, ['attr-wisdom', 'attr-intellect', 'attr-charisma']);
   assert.equal(localById.get('mental-alertness')?.governing_attribute, 'Wisdom (WIS)');
-  assert.equal(localById.get('mental-medicine')?.governing_attribute, 'Wisdom (WIS)');
+  assert.equal(localById.get('mental-medicine')?.governing_attribute, 'Intellect (INT)');
+  assert.equal(localById.get('mental-medicine')?.subtype, 'core');
+  assert.equal(localById.get('mental-medicine')?.skill_category, 'Mental (Core)');
+  assert.equal(localById.get('mental-medicine')?.v6_id, 'skill_medicine');
+  assert.equal(localById.get('mental-technology')?.governing_attribute, 'Intellect (INT)');
+  assert.equal(localById.get('mental-technology')?.subtype, 'core');
+  assert.equal(localById.get('mental-technology')?.skill_category, 'Mental (Core)');
+  assert.equal(localById.get('mental-technology')?.v6_id, 'skill_technology');
   assert.equal(localById.get('mental-sabotage')?.governing_attribute, 'Intellect (INT)');
   assert.equal(localById.get('social-diplomacy')?.governing_attribute, 'Charisma (CHA)');
   assert.equal(localById.get('social-wind')?.governing_attribute, 'Charisma (CHA)');

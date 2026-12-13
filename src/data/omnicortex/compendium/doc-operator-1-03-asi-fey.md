@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.asi.fey","mechanics"]
-updatedAt: "2026-12-09T06:48:15.124Z"
+updatedAt: "2026-12-13T11:10:30.688Z"
 costs:
   bp: 0
   credits: 0
@@ -38,32 +38,36 @@ sockets:
   allocated: []
 ---
 
-# **1.03.Asi.Fey — FEY (DIMINUTIVE ANTHROPOMORPHIC ASI)**
+
+
+# ***1.03.ASI.FEY***
+
+## ***FEY (DIMINUTIVE ANTHROPOMORPHIC ASI)***
 
 * **Consolidation Queue ID:** Q-031 (\[SPECIES ENTRY 07 OF 83 — CLEAN EDITION\] \| Catalog Tag: \*)  
-* **Compendium Path:** [TANGENT\_RP\_CONSOLIDATED\_COMPENDIUM/operator/species/asi/](https://drive.google.com/drive/folders/10LR4oAq-ACABM8s_JpcvkzOmLAlfb2kJ) \-\> 1.03.Asi.Fey  
+* **Compendium Path:** [Tangent SFRP v1.0/operator/species/asi/](https://drive.google.com/drive/folders/10LR4oAq-ACABM8s_JpcvkzOmLAlfb2kJ) \-\> 1.03.Asi.Fey  
 * **Parent Lineage Hub & Canonical Authorities:** [1.03.Asi (Asi Base Heritage)](https://docs.google.com/document/d/1DY8N_bCJAnasZIzGSr88ILG3MKTkwTsyik27K-bdQzA/edit) (Q-029), [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022), [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
 * **Allied Polity, Scaling & Movement Cross-References:** [1.04.Major.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) (Q-118, \+2 WS), [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit) (Q-012), [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit), [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit), and [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)
 
-# **I. Fey Asi Straight-CP Package Breakdown Matrix**
+# ***I. FEY ASI STRAIGHT-CP PACKAGE BREAKDOWN MATRIX***
 
 | Species / Subspecies Build | Chassis (Cost) | Attribute Modifiers (+5 CP per \+1) | Species Skills (1 CP / Rank) | Lineage Features & Traits | Stigma / Flaws | Net CP Cost |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | **Fey — Diminutive Anthropomorphic Asi** (Q-031, \[07 of 83\]) | Diminutive Asi / Fey Subtype Chassis (3 CP) | \+1 CHA \[5 CP\] | \+10 Any Skills \[10 CP\] *(Creation Cap Rank 11\)* | [Asi Base Heritage](https://docs.google.com/document/d/1DY8N_bCJAnasZIzGSr88ILG3MKTkwTsyik27K-bdQzA/edit) \[8 CP\], *Size: Diminutive (max 5 in / 12.7 cm)* \[6 CP\], *Awakened (Nature — Charisma)* \[2 CP\], *Flight (Gossamer Dragonfly Wings — 30 ft / 10 m, Good)* \[4 CP\] | Xeno (-2 CP), Fae (-2 CP) | **34 CP** |
 
-# **II. Taxonomic Aspect Embodiment & Narrative Overview**
+# ***II. TAXONOMIC ASPECT EMBODIMENT & NARRATIVE OVERVIEW***
 
-## **1\. Taxonomic & Aspect Embodiment Capsule**
+## ***1\. TAXONOMIC & ASPECT EMBODIMENT CAPSULE***
 
 * **Updated Classification:** Diminutive Asi *(Species Name: Fey; 3 CP Asi / Fey Subtype Chassis; legacy profile header: Fey)*  
 * **Primary Aspect Embodiment:** Macro-Scale Flora, Micro-Ecosystems, and Ageless Wonder  
 * **Aspect Embodiment Narrative:** *Micro-Scale Vitality and Ageless Nature.* This lineage represents the classic, historical baseline that preserves the traditional species title of **Fey**. Standing no taller than five inches, these anthropomorphic, ethereal humanoids are the direct embodiment of micro-scale organic life, hidden fungal networks, and the delicate vitality of budding flora. Propelled by shimmering, gossamer wings structurally identical to those of a dragonfly, they inhabit pocket dimensions and hidden macro-environments where hollowed roots and woven silk serve as advanced infrastructure, existing in a state of ageless, sleepless attunement to the planet's life cycle.
 
-## **2\. Narrative Description**
+## ***2\. NARRATIVE DESCRIPTION***
 
 Fey, or Fairies, are mystical humanoids, diminutive in size, yet legendary in their mythic presence. These anthropomorphic, often ethereal beings are a common feature in folklore and fantasy across various cultures. Typically, they are described as being incredibly small, reaching a maximum height of only five inches. A key visual trait is the presence of delicate, often iridescent wings, similar in structure and appearance to those of a dragonfly, which allow them to navigate the air with swift, fluttering movements. These characteristics contribute to their common perception as creatures of magic, nature, and wonder, residing in hidden, enchanted pockets of the world.
 
-# **III. Core Identity, Pocket-Dimension Sociology, TL 1 Woven-Silk Infrastructure & Naming**
+# ***III. CORE IDENTITY, POCKET-DIMENSION SOCIOLOGY, TL 1 WOVEN-SILK INFRASTRUCTURE & NAMING***
 
 * **Taxonomic Designation & Colloquialisms:** **Fey** (*Diminutive Asi of the Fey Lineage / Fairies / Gossamer-Folk / Root-Weavers*) — under the **Taxon Separation Protocol** ([1.03.Asi](https://docs.google.com/document/d/1DY8N_bCJAnasZIzGSr88ILG3MKTkwTsyik27K-bdQzA/edit)), *Asi / Aos / Ayz* serves as the systemic macro-classification while **Fey** is preserved exclusively as the proper species name of this classic five-inch (12.7 cm) dragonfly-winged humanoid lineage.  
 * **Ecological Archetype:** Biomorphic Micro-Solarpunk Custodians, Fungal-Network Conduits, & Pocket-Dimension Stewards  
@@ -72,7 +76,7 @@ Fey, or Fairies, are mystical humanoids, diminutive in size, yet legendary in th
 * **TL 1 Woven-Silk Materiality & Diminutive Scale Ergonomics:** Fey spin ultra-fine woven silk fibers, organic micro-tools, and natural botanical textiles free of hard industrial edges. Because Diminutive Operators stand at most 5 inches (12.7 cm) tall, personal gear, rations, and micro-scale interfaces are custom-crafted for Diminutive proportions (requiring Architect campaign clearance or adapted perching and comms harnesses when operating aboard Medium-scale starships per [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit)).  
 * **Lyrical Botanical & Luminescent Naming:** Fey favor melodious, vowel-rich personal names paired with micro-botanical, dew, spore, or refracted-light epithets (*Dew-Gossamer*, *Spore-Weaver*, *Root-Lantern*, *Petal-Drift*).
 
-# **IV. 13-Field Compact Species Stat Block & Mechanics**
+# ***IV. 13-FIELD COMPACT SPECIES STAT BLOCK & MECHANICS***
 
 * **CP Cost:** **34 CP**  
 * **Description:** Mystical, ethereal Diminutive Asi humanoids (maximum height 5 in / 12.7 cm) propelled by iridescent dragonfly wings with weightless hover flight, ageless sleepless vitality, and ML 5 Charisma-based Nature attunement.  
@@ -80,8 +84,8 @@ Fey, or Fairies, are mystical humanoids, diminutive in size, yet legendary in th
 * **Size:** **Diminutive** (maximum persona height **5 inches / 12.7 cm** exact conversion; [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit))  
 * **Tactical Movement:** **30 ft / 10 m Flyspeed** (**Good** Maneuverability — free 0 ft hover in place & \+2 aerial Acrobatics), **10 ft / 3 m Groundspeed** (simplified 3 ft \= 1 yd \= 1 m tactical scale; overland travel uses miles and kilometers per [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit))  
 * **Base Integrity Pools:** Biological **Base 30 Vitality** and **Base 30 Health** (+5 points per 1 CP spent, zero Stamina pool scaling; Stamina Modifier \= **Base Toughness** after Armor DR; Mortality **Stability Points \= STA \+ 5**, modified by Diminutive \-16 Stability vs. forced movement and grapples per [1.01.VitalityHealthStructure](https://docs.google.com/document/d/1Lc0Ss-SZLnwu29d23cx89NXtzux5YLjzxdU0ONnRS5Q/edit) & [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit))  
-* **Tech Level:** TL 1 (Pre-Industrial Micro-Solarpunk — ultra-fine woven silk textiles, hollowed-root chambers, and organic micro-tools)  
-* **Meta Level:** ML 5 (Maximum Playable Meta — deep macro-ecosystem and pocket-dimension Resonance synthesis; starting Metaphysical Discipline Focus Skills capped at 2 x Personal ML \= **Rank 10** at creation, while Attune may reach the Rank 11 Creation Cap per [1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit))  
+* **Tech Level:** TL 1 (Pre-Industrial Micro-Solarpunk — ultra-fine woven silk textiles, hollowed-root chambers, and organic micro-tools civilizational baseline; playable Operators default to standard personal **TL 3 at 0 CP**, with voluntary downward personal Low Tech refunds \[+10 CP per \-1 step below TL 3, down to TL 1\] 100% exempt from the \+10 CP Personal Hindrance Cap per LAW-34)  
+* **Meta Level:** ML 5 (Maximum Playable Meta — deep macro-ecosystem and pocket-dimension Resonance synthesis civilizational ceiling; playable Operators default to personal **ML 3 at 0 CP** with starting Metaphysical Discipline Focus Skills capped at 2 x Personal ML \= **Rank 6** at creation per LAW-32 \[while Attune may reach the Rank 11 Creation Cap per [1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit)\], with ML 4–5 available as optional Upgrade Suggestions via High Meta \[+10 CP per \+1 step \-\> Rank 8/10 Focus cap\])  
 * **Homeworld:** Verdant Meta-Attuned Sanctuaries & Hidden Pocket-Dimension Enclaves  
 * **Stigma:** **Xeno (-2 CP)** & **Fae (-2 CP)** — **\-4 CP total** (deducted strictly once via additive multi-tag stacking across Typical Step 2 tags on the Unified 5-Step Stigma Ladder in [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), governing cross-cultural reaction modifiers and **Alien Mind Factor** (100% exempt from the \+10 CP personal Hindrance cap)  
 * **Attribute Modifiers (5 CP total):**  
@@ -100,36 +104,36 @@ Fey, or Fairies, are mystical humanoids, diminutive in size, yet legendary in th
 * **Recommended Features (-1 CP Species Discount \-\> 2 CP instead of 3 CP, stacking with Faction, Origin, and Occupation discounts down to a 1 CP minimum floor; [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)):**  
   * Discipline Features ([1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)), Fast Heal ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Immortal ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), Regeneration ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Wild Speech ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), **ANY 2 Nature-oriented Features of choice** *(select up to 2 additional Nature-aligned Features from [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) to receive the \-1 CP Species Recommended discount, down to the 1 CP minimum floor)*.
 
-# **V. Aesthetic Profile: Biomorphic Micro-Solarpunk & Ageless Wonder (HI-FI INK & HI-FI INK)**
+# ***V. AESTHETIC PROFILE: BIOMORPHIC MICRO-SOLARPUNK & AGELESS WONDER (CRISP & TRI-MODAL HI-FI)***
 
-## **1\. Morphological & Materiality Breakdown**
+## ***1\. MORPHOLOGICAL & MATERIALITY BREAKDOWN***
 
 * **Physical Chassis:** Anthropomorphic, ethereal humanoid morphology classified as a diminutive Asi of the traditional Fey lineage. Extremely small in scale, reaching a maximum height of only five inches. Propelled dynamically through the air by a pair of delicate, shimmering, iridescent insect wings identical in structure and appearance to those of a dragonfly.  
 * **Surface Textures:** Ethereal, luminous skin that radiates a sense of ageless wonder and pristine vitality. Displays a physical baseline defined by a sleepless, timeless attunement to natural cycles.  
 * **Sensory/Facial Features:** Highly delicate, minuscule anthropomorphic facial architecture reflecting deep metaphysical alignment with macro-scale flora and micro-ecosystems.  
 * **Materiality & Gear:** Operating at Tech Level 1 and Meta Level 5\. Outfitted in garments crafted from ultra-fine woven silk fibers and natural organic textiles. Utilizes specialized micro-scale infrastructure built within pocket dimensions, hidden fungal networks, and hollowed planetary roots.
 
-## **2\. Setting Style Description (\[CONTENT PROMPT\])**
+## ***2\. SETTING STYLE DESCRIPTION (\[CONTENT PROMPT\])***
 
 * **SUBJECT:** Asi Fey chassis of the traditional fairy lineage, a minuscule and ethereal anthropomorphic humanoid standing exactly five inches tall with delicate features, luminous skin, and translucent, iridescent dragonfly wings.  
 * **NARRATIVE:** Suspended in a weightless, fluttering hover inside a hidden pocket dimension, using its innate nature attunement to align the metaphysical flow of an ancient fungal network.
 
-## **3\. Guidance & Atmosphere Tokens (\[GUIDANCE PROMPT\])**
+## ***3\. GUIDANCE & ATMOSPHERE TOKENS (\[GUIDANCE PROMPT\])***
 
 * **SETTING STYLE:** Biomorphic Micro-Solarpunk / Macro-Naturalism. Ageless Wonder aesthetic.  
 * **CONTEXT:** Micro-Scale Vitality, Hidden Fungal Networks, Macro-Ecosystem Distribution, Planar Anomaly.  
 * **ARCHITECTURE/GEAR:** Advanced woven silk infrastructure, hollowed root chambers, macro-scale floral paths, pocket dimension boundary rings, and organic micro-tools entirely free of hard industrial edges.  
 * **ATMOSPHERE:** Ancient, quiet, and enchanted; a hyper-detailed macro-environment with thick volumetric fog where sharp shafts of soft golden sunlight illuminate floating spores, glistening dew drops, and deep indigo shadows.
 
-## **4\. Rendering & Visual Direction (\[RENDERING PROMPT\] — HI-FI INK Protocol)**
+## ***4\. RENDERING & VISUAL DIRECTION (\[RENDERING PROMPT\] — HI-FI CHROMA OPTIONAL PAINTED REALISM / COVER ART; DEFAULT: HI-FI INK)***
 
-*(This block governs the photorealistic HI-FI INK visual style for Fey Asi concepts; for companion HI-FI INK and HI-FI INK turnaround suites, see [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) Section IV. Do not add conflicting rendering tokens in sub-prompts.)*
+*(This block governs the optional HI-FI CHROMA (Painted Realism / Cover Art) visual style (default visual mode is HI-FI INK per 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE) for Fey Asi concepts; for companion HI-FI INK (Default) and HI-FI SKETCH (Optional) turnaround suites, see [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) Section IV. Do not add conflicting rendering tokens in sub-prompts.)*
 
-* **RENDERING:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.
-* **FORM:** Graphic novel character turnaround sheet showing five distinct views: (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8). The five images should be presented as a clean, highly detailed array on a single sheet, with a minimal flat or graphic gradient background for clarity.
-* **NEGATIVE PROMPT:** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.
+* **RENDERING:** Photorealistic Cinematic Art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.  
+* **FORM:** Multi-angle character reference, cinematic studio lighting, deep neutral gray backdrop with soft spotlighting, five-paneled array, (full body front view:1.5), (full body back view:1.5), (full body right side view:1.5), (full body left side view:1.5), and a detailed (face close-up profile:1.8), seamless blending between panels, maintaining consistent chiaroscuro and volumetric form across all angles.  
+* **NEGATIVE PROMPT:** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like, human-scale dimensions, mechanical gears, blocky concrete architecture, industrial smoke, riveted metal, high-tech lasers, clumsy robotic movement.
 
-# **VI. Common Personas**
+# ***VI. COMMON PERSONAS***
 
 * **The Pocket-Sanctuary Weaver:** An ageless micro-architect clad in iridescent woven silk who maintains hollowed-root vaults and planar boundary rings inside hidden forest folds.  
 * **The Spore-Network Conduit:** A weightlessly hovering ML 5 Nature channeler who aligns mycological nutrient currents and biochemical warning pulses across miles of old-growth woodland.  

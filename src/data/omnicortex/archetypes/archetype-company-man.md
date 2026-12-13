@@ -62,7 +62,7 @@ signature_features_detail:
     prerequisite: Special (Corporate Faction/Occupation)
     benefit: >-
       Requisition 1 piece of mission-appropriate TL 4 organizational gear once
-      per mission at 0 Cr upfront cost.
+      per mission at 0 Ꞓ upfront cost.
     notes: General
   - name: Business Acumen
     prerequisite: Intellect 1
@@ -128,7 +128,7 @@ Represents the company's interests, securing deals and resolving disputes. Backe
 ### Corporate Backing (2 CP Recommended / 3 CP Standard)
 - **Prerequisite:** Special (Corporate Faction/Occupation)
 - **Classification:** General
-- **Benefit / Effect:** Requisition 1 piece of mission-appropriate TL 4 organizational gear once per mission at 0 Cr upfront cost.
+- **Benefit / Effect:** Requisition 1 piece of mission-appropriate TL 4 organizational gear once per mission at 0 Ꞓ upfront cost.
 
 ### Business Acumen (2 CP Recommended / 3 CP Standard)
 - **Prerequisite:** Intellect 1

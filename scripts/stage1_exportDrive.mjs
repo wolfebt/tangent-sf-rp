@@ -31,6 +31,7 @@ const WINDOWS_GDRIVE_CMD =
 const GOVERNANCE_LEDGER_NAMES = new Set([
   '00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER',
   '00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER',
+  'Tangent SF RP — Complete Google Gemini Rules, Skills & Compendium Compilation (SSOT v6)',
 ]);
 
 const FOLDER_MIME = 'application/vnd.google-apps.folder';

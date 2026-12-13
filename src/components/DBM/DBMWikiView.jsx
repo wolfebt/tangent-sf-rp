@@ -47,23 +47,23 @@ import { UserGuideView } from '../Guide/UserGuideView';
  */
 export const stripDiscrepancyLedger = (text) => {
   if (!text) return '';
-  return text.split(/^#{2,3}\s+(?:\*{0,2}(?:Part\s+(?:III|[0-9]+)|Stage\s+[0-9]+)\s*[—:-]\s*\*{0,2})?(?:Discrepancy|Errata)\s*&?\s*(?:Restoration|Errata|Matrix|Entries)?\s*(?:Ledger|Matrix|Entries)?/im)[0].trimEnd();
+  return text.split(/^#{2,3}\s+(?:\*{0,3}(?:Part\s+(?:III|[0-9]+)|Stage\s+[0-9]+)\s*[—:-]\s*\*{0,3})?(?:Discrepancy|Errata)\s*&?\s*(?:Restoration|Errata|Matrix|Entries)?\s*(?:Ledger|Matrix|Entries)?/im)[0].trimEnd();
 };
 
 const MECHANICAL_AUTHORITY_HEADING_RE =
-  /^#{1,3}\s+\*{0,2}(?:(?:I{1,3}|[0-9]+)\.\s+)?(?:(?:Overview\s*(?:&|and)\s*Mechanical\s+Authority\s+Block)|(?:Core\s+System\s+Axioms\s*(?:&|and)\s*Mechanical\s+Authority\s+Block(?:\s*\([^)]*\))?)|(?:Mechanical\s+Authority\s*(?:&|and)\s*Canonical\s+Rules\s+Block)|(?:Canonical\s+Mechanical\s+Authority\b[^\n]*))\*{0,2}\s*:?\s*$/i;
+  /^#{1,3}\s+\*{0,3}(?:(?:I{1,3}|[0-9]+)\.\s+)?(?:(?:Overview\s*(?:&|and)\s*Mechanical\s+Authority\s+Block)|(?:Core\s+System\s+Axioms\s*(?:&|and)\s*Mechanical\s+Authority\s+Block(?:\s*\([^)]*\))?)|(?:Mechanical\s+Authority\s*(?:&|and)\s*Canonical\s+Rules\s+Block)|(?:Canonical\s+Mechanical\s+Authority\b[^\n]*))\*{0,3}\s*:?\s*$/i;
 
 const AUTHORITY_HEADER_META_BULLET_RE =
-  /^\s*\*\s+\*\*(?:Queue ID|Compendium Path|Primary Authorities Integrated|Focus Statement|Document Classification|Subtitle|Compendium Volume|Pinned Cross-References|Compendium Classification|Compendium Root|Master Queue|Volume I|Upstream Archival|Primary Consolidated|Governing Cross-References|Module Scope)/i;
+  /^\s*\*\s+\*{2,3}(?:Queue ID|Compendium Path|Primary Authorities Integrated|Focus Statement|Document Classification|Subtitle|Compendium Volume|Pinned Cross-References|Compendium Classification|Compendium Root|Master Queue|Volume I|Upstream Archival|Primary Consolidated|Governing Cross-References|Module Scope)/i;
 
 const AUTHORITY_CANON_SUB_BULLET_RE =
-  /^\s*\*\s+\*\*Canonical Mechanical Authority\b/i;
+  /^\s*\*\s+\*{2,3}Canonical Mechanical Authority\b/i;
 
 const AUTHORITY_BOILERPLATE_LEADIN_RE =
-  /^(?:Every\s+(?:term|rule|calculation|document|BASTION\s+adjudication|native\s+Google\s+Document|species\s+profile)\b|\*\*PINNED\s+MEMORY\s+REFERENCE:\*\*)/i;
+  /^(?:Every\s+(?:term|rule|calculation|document|BASTION\s+adjudication|native\s+Google\s+Document|species\s+profile)\b|\*{2,3}PINNED\s+MEMORY\s+REFERENCE:\*{2,3})/i;
 
 const AUTHORITY_BOLD_LAW_LINE_RE =
-  /^\s*\*\*(?:Core\s+Resolution|Character\s+Point|Symmetrical\s+60-SP|Universal\s+Straight|Dual-Track\s+Integrity|Personal\s+Hindrance|Advantage\s*&|Critical\s+Hit|Fumble|Vitality,|Economic\s+Unified|Feature\s+Pricing|Saving\s+Throws|Resonance\s+Essence|6-Layer|Mecha\s+Scale|Pre-Calculated|10:1\s+UDU|Persona\s+Scale|Base\s+5-CR|Pristine\s+Materials|Down-Tier|Strict\s+10:1|7-Action|Operator\s+Creation|Post-Creation|Core\s+2d10)/i;
+  /^\s*\*{2,3}(?:Core\s+Resolution|Character\s+Point|Symmetrical\s+60-S[PR]|Universal\s+Straight|Dual-Track\s+Integrity|Personal\s+Hindrance|Advantage\s*&|Critical\s+Hit|Fumble|Vitality,|Economic\s+Unified|Feature\s+Pricing|Saving\s+Throws|Resonance\s+Essence|6-Layer|Mecha\s+Scale|Pre-Calculated|10:1\s+UDU|Persona\s+Scale|Base\s+5-CR|Pristine\s+Materials|Down-Tier|Strict\s+10:1|7-Action|Operator\s+Creation|Post-Creation|Core\s+2d10)/i;
 
 /**
  * Returns true when the article is the canonical 1.00 INTRODUCTION hub,

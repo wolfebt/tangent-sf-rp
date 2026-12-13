@@ -324,10 +324,15 @@ export function parseMarkdownAst(rawMdText = '') {
     // Paragraph block
     const paraLines = [];
     while (i < lines.length) {
-      const curTrim = lines[i].trim();
-      if (!curTrim || /^(?:#{1,6}\s+|\||```|>|(?:[\*\-]|\d+\.)\s+)/.test(curTrim)) {
+      const curRaw = lines[i];
+      const curTrim = curRaw.trim();
+      if (!curTrim || /^#{1,6}\s+/.test(curRaw) || /^(?:\||```|>|(?:[\*\-]|\d+\.)\s+)/.test(curTrim)) {
         break;
       }
+      paraLines.push(curRaw);
+      i++;
+    }
+    if (paraLines.length === 0) {
       paraLines.push(lines[i]);
       i++;
     }

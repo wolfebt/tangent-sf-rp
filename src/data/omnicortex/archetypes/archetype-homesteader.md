@@ -44,7 +44,7 @@ essential_skills:
 supporting_skills:
   - Vocation (Laborer)
   - Athletics
-  - Knowledge (Medicine)
+  - Medicine
   - Alertness
   - Vocation (Mechanic)
   - Ranged or Ballistic
@@ -115,7 +115,7 @@ A hardworking and resourceful individual determined to build a life on the front
 - **Core Concept:** Survival / Crafter / Base Builder
 - **Key Attributes (25 CP):** Stamina (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Survival), Vocation (Farmer), Vocation (Handler), Knowledge (Nature)
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Laborer), Athletics, Knowledge (Medicine), Alertness, Vocation (Mechanic), Ranged or Ballistic
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Laborer), Athletics, Medicine, Alertness, Vocation (Mechanic), Ranged or Ballistic
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Self-Sufficiency, Resourceful
 - **Recommended Occupations:** Citizen, Scout
 - **Recommended Origins:** Agricultural, Colony, Hostile

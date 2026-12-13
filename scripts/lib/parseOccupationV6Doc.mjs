@@ -79,7 +79,7 @@ function cleanProfSkillCell(rawCell = '') {
   let text = stripInlineMarkdown(rawCell)
     .replace(/`/g, '')
     .replace(/\(\s*LAW-\d+[^)]*\)/gi, '')
-    .replace(/\(\s*(?:Core Mental Skill|7 Canonical Skills|20 Theoretical Domains|27 Practiced Careers|Optional)[^)]*\)/gi, '')
+    .replace(/\(\s*(?:Core Mental Skill|7 Canonical Skills|(?:19|20) Theoretical Domains|27 Practiced Careers|Optional)[^)]*\)/gi, '')
     .replace(/\(\s*(?:[\d.]+\s*[^\)]*)\)/g, '')
     .replace(/\[incl\.\s*([^\]]+)\]/gi, '')
     .replace(/\(\s*\)/g, '')
@@ -115,8 +115,15 @@ function cleanProfSkillCell(rawCell = '') {
     pushUnique('Vocation (Any)');
     return results;
   }
-  if (/^Core\s+Mental\s*&\s*\d+\s*Canonical\s+Knowledges/i.test(text) || /^All\s+20\s+Knowledge\s+Skills/i.test(text) || /^Knowledge\s+Skills/i.test(text)) {
+  if (/^Core\s+Mental\s*&\s*\d+\s*Canonical\s+Knowledges/i.test(text) || /^All\s+(?:\d+\s+)?Knowledge\s+Skills/i.test(text) || /^Knowledge\s+Skills/i.test(text)) {
     pushUnique('Knowledge (Any)');
+    if (/\bMedicine\b/i.test(text)) pushUnique('Medicine');
+    if (/\bTechnology\b/i.test(text)) pushUnique('Technology');
+    return results;
+  }
+  if (/^Standalone\s+(Medicine|Technology)$/i.test(text)) {
+    const m = text.match(/^Standalone\s+(Medicine|Technology)$/i);
+    pushUnique(m[1][0].toUpperCase() + m[1].slice(1).toLowerCase());
     return results;
   }
   if (/^Social Manipulation\s*&\s*Expression/i.test(text)) {
@@ -194,7 +201,7 @@ function extractProfSkillsFromText(cleanText, queueId) {
   }
 
   const secMatch = cleanText.match(
-    /^#{2,3}\s+\*{0,2}2\.?\s+[^\n]*Professional Skills[\s\S]*?(?=\r?\n#{2,3}\s+\*{0,2}3\.?\s+|(?![\s\S]))/im
+    /^#{2,3}\s+\*{0,3}2\.?\s+[^\n]*Professional Skills[\s\S]*?(?=\r?\n#{2,3}\s+\*{0,3}3\.?\s+|(?![\s\S]))/im
   );
   if (!secMatch) return [];
 
@@ -250,7 +257,7 @@ function cleanRecommendedFeatureCell(rawCell = '') {
 
 function extractRecommendedFeaturesFromText(cleanText, categoryName) {
   const secMatch = cleanText.match(
-    /^#{2,3}\s+\*{0,2}3\.?\s+Dual-Access Recommended Features[\s\S]*?(?=\r?\n#{2,3}\s+\*{0,2}4\.?\s+|(?![\s\S]))/im
+    /^#{2,3}\s+\*{0,3}3\.?\s+Dual-Access Recommended Features[\s\S]*?(?=\r?\n#{2,3}\s+\*{0,3}4\.?\s+|(?![\s\S]))/im
   );
   const features = categoryName ? [categoryName] : [];
   if (!secMatch) return features;
@@ -268,6 +275,13 @@ function extractRecommendedFeaturesFromText(cleanText, categoryName) {
   return features;
 }
 
+const OCCUPATION_TRAIT_MINOR_WORDS = new Set([
+  'a', 'an', 'and', 'as', 'at', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'with'
+]);
+const OCCUPATION_TRAIT_ACRONYMS = new Set([
+  'AI', 'EMP', 'EVA', 'FTL', 'HUD', 'IP', 'PR', 'SP', 'SR', 'TL', 'ML', 'WS', 'CP', 'CR', 'UDU', 'VI', 'VIP'
+]);
+
 function cleanOccupationTraitTitle(rawTitle = '') {
   let title = stripInlineMarkdown(rawTitle)
     .replace(/`/g, '')
@@ -277,6 +291,17 @@ function cleanOccupationTraitTitle(rawTitle = '') {
     .replace(/:$/, '')
     .replace(/\s{2,}/g, ' ')
     .trim();
+  if (title === title.toUpperCase() && /[A-Z]/.test(title)) {
+    const words = title.split(/\s+/);
+    title = words
+      .map((w, idx) => {
+        if (OCCUPATION_TRAIT_ACRONYMS.has(w)) return w;
+        const lower = w.toLowerCase();
+        if (idx > 0 && OCCUPATION_TRAIT_MINOR_WORDS.has(lower)) return lower;
+        return lower.replace(/(^|[-/])([a-z])/g, (_, sep, ch) => `${sep}${ch.toUpperCase()}`);
+      })
+      .join(' ');
+  }
   return title;
 }
 
@@ -288,13 +313,13 @@ function isNonTraitSectionTitle(title = '') {
 
 function extractTraitsFromPartIII(cleanText) {
   const partMatch = cleanText.match(
-    /^#{1,2}\s+\*{0,2}Part\s+III[^\n]*\r?\n([\s\S]*?)(?=\r?\n#{1,2}\s+\*{0,2}Part\s+IV|(?![\s\S]))/im
+    /^#{1,2}\s+\*{0,3}Part\s+III[^\n]*\r?\n([\s\S]*?)(?=\r?\n#{1,2}\s+\*{0,3}Part\s+IV|(?![\s\S]))/im
   );
   if (!partMatch) return { traits: [], traits_detail: [] };
 
   let block = partMatch[1];
   // Cut off trailing EUFT Equipment table section in Part III
-  const euftCutoff = block.search(/^#{2,3}\s+\*{0,2}(?:\d+\.?\s+)?(?:[^\n]*(?:EUFT|Equipment Reference))/im);
+  const euftCutoff = block.search(/^#{2,3}\s+\*{0,3}(?:\d+\.?\s+)?(?:[^\n]*(?:EUFT|Equipment Reference))/im);
   if (euftCutoff >= 0) {
     block = block.slice(0, euftCutoff);
   }
@@ -308,7 +333,7 @@ function extractTraitsFromPartIII(cleanText) {
     if (!trimmed) continue;
 
     // Format A: Heading `## **1. Background (...) **` or `### **1. Background (...) **`
-    const headingMatch = trimmed.match(/^#{2,3}\s+\*{0,2}(\d+\.?\s+.+?)\*{0,2}\s*$/);
+    const headingMatch = trimmed.match(/^#{2,3}\s+\*{0,3}(\d+\.?\s+.+?)\*{0,3}\s*$/);
     if (headingMatch) {
       const candidate = cleanOccupationTraitTitle(headingMatch[1]);
       if (candidate && !isNonTraitSectionTitle(candidate)) {
@@ -342,10 +367,10 @@ function extractTraitsFromPartIII(cleanText) {
     const sliceText = lines.slice(idx + 1, endIdx).join('\n');
 
     const descMatch = sliceText.match(
-      /(?:\*|\d+\.)\s+\*{0,2}(?:Unabridged Career Description|Career Context)[^:]*:\*{0,2}\s*(.+)$/im
+      /(?:\*|\d+\.)\s+\*{0,3}(?:Unabridged Career Description|Career Context)[^:]*:\*{0,3}\s*(.+)$/im
     );
     const mechMatch = sliceText.match(
-      /(?:\*|\d+\.)\s+\*{0,2}Canonical Mechanical Benefit[^:]*:\*{0,2}\s*(.+)$/im
+      /(?:\*|\d+\.)\s+\*{0,3}Canonical Mechanical Benefit[^:]*:\*{0,3}\s*(.+)$/im
     );
 
     const description = descMatch ? stripInlineMarkdown(descMatch[1]).replace(/`/g, '').trim() : '';
@@ -374,7 +399,7 @@ function extractTraitsFromPartIII(cleanText) {
 
 function extractBaseWsTextFromHeader(cleanText) {
   const lineMatch = cleanText.match(
-    /^\*\s+\*\*EUFT Base Wealth Score:\s*\*{0,2}\s*([^\n]+)/im
+    /^\*\s+\*\*EUFT Base Wealth Score:\s*\*{0,3}\s*([^\n]+)/im
   );
   if (!lineMatch) return '';
   const cleaned = stripInlineMarkdown(lineMatch[1]).replace(/`/g, '').trim();

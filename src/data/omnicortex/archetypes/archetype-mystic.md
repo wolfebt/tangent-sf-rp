@@ -16,7 +16,9 @@ primary_attribute: Wisdom
 secondary_attribute: Intellect
 key_attributes: >-
   Wisdom (+3 Primary — 15 CP), Intellect or Charisma (+2 Secondary — 10 CP;
-  Intellect for +5 Perception Base on Insight & Attune, or Charisma for counsel)
+  Intellect for +5 combined WIS + INT bonus on the WIS Perception Track
+  (Alertness, Insight, and standalone Technology per LAW-44), or Charisma for
+  counsel)
 recommended_occupations:
   - Adept
   - Scholar
@@ -43,7 +45,7 @@ supporting_skills:
   - Alertness
   - Knowledge (Metaphysics)
   - Knowledge (Religion)
-  - Knowledge (Medicine)
+  - Medicine
   - Knowledge (Survival)
   - Oratory
 recommended_skills:
@@ -112,9 +114,9 @@ A wise and insightful individual who perceives glimpses of the future and offers
 ## 80-CP Archetype Chassis (Visionaries — Visionaries (The Idealists))
 
 - **Core Concept:** Diviner / Support / Advisor
-- **Key Attributes (25 CP):** Wisdom (+3 Primary — 15 CP), Intellect or Charisma (+2 Secondary — 10 CP; Intellect for +5 Perception Base on Insight & Attune, or Charisma for counsel)
+- **Key Attributes (25 CP):** Wisdom (+3 Primary — 15 CP), Intellect or Charisma (+2 Secondary — 10 CP; Intellect for +5 combined WIS + INT bonus on the WIS Perception Track (Alertness, Insight, and standalone Technology per LAW-44), or Charisma for counsel)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Insight, Diplomacy, Attune, Discipline: Mental (Sense)
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Alertness, Knowledge (Metaphysics), Knowledge (Religion), Knowledge (Medicine), Knowledge (Survival), Oratory
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Alertness, Knowledge (Metaphysics), Knowledge (Religion), Medicine, Knowledge (Survival), Oratory
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Prophetic Visions, Spiritual Advisor
 - **Recommended Occupations:** Adept, Scholar
 - **Recommended Origins:** Enlightened, Research, Leisure

@@ -1,7 +1,7 @@
 {
   "ssot_version": "6.309",
   "source_folder_id": "1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3",
-  "generated_at": "2026-11-30T17:15:14.930Z",
+  "generated_at": "2026-12-13T11:06:33.723Z",
   "total_active_docs": 309,
   "docs": [
     {
@@ -16,19 +16,19 @@
         "mechanics"
       ],
       "cache_rel_path": "00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md",
-      "modifiedTime": "2026-11-30T07:59:03.977Z"
+      "modifiedTime": "2026-12-12T15:36:04.333Z"
     },
     {
       "queue_id": "00.03",
       "gdoc_id": "1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo",
-      "name": "00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE",
-      "canonical_path": "00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE",
+      "name": "00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE",
+      "canonical_path": "00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE",
       "volume": "root",
       "plane_a_category": "aesthetics",
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
-      "cache_rel_path": "00.03 AESTHETICS — HI-FI CHROMA IMAGE PROMPT ENGINE.md",
-      "modifiedTime": "2026-11-29T10:02:12.239Z"
+      "cache_rel_path": "00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE.md",
+      "modifiedTime": "2026-12-11T15:13:40.184Z"
     },
     {
       "queue_id": "Q-002",
@@ -43,7 +43,7 @@
         "universe"
       ],
       "cache_rel_path": "operator/1.00 INTRODUCTION.md",
-      "modifiedTime": "2026-11-18T12:10:23.348Z"
+      "modifiedTime": "2026-12-11T16:01:05.040Z"
     },
     {
       "queue_id": "Q-003",
@@ -58,7 +58,7 @@
         "universe"
       ],
       "cache_rel_path": "operator/introduction/1.00.Glossary.md",
-      "modifiedTime": "2026-11-18T14:18:18.951Z"
+      "modifiedTime": "2026-12-11T16:04:40.889Z"
     },
     {
       "queue_id": "Q-004",
@@ -73,7 +73,7 @@
         "traits"
       ],
       "cache_rel_path": "operator/1.01 CHARACTER CREATION.md",
-      "modifiedTime": "2026-11-18T14:53:13.110Z"
+      "modifiedTime": "2026-12-11T16:09:19.293Z"
     },
     {
       "queue_id": "Q-005",
@@ -88,7 +88,7 @@
         "traits"
       ],
       "cache_rel_path": "operator/character_creation/1.01.PipelineIdentity.md",
-      "modifiedTime": "2026-11-18T16:33:18.265Z"
+      "modifiedTime": "2026-12-11T16:11:21.178Z"
     },
     {
       "queue_id": "Q-006",
@@ -103,7 +103,7 @@
         "traits"
       ],
       "cache_rel_path": "operator/character_creation/1.01.PipelineCapabilities.md",
-      "modifiedTime": "2026-11-18T16:33:46.063Z"
+      "modifiedTime": "2026-12-11T16:14:26.252Z"
     },
     {
       "queue_id": "Q-007",
@@ -118,7 +118,7 @@
         "traits"
       ],
       "cache_rel_path": "operator/character_creation/1.01.StartingWealthAndMeta.md",
-      "modifiedTime": "2026-11-18T16:32:47.820Z"
+      "modifiedTime": "2026-12-11T16:17:24.297Z"
     },
     {
       "queue_id": "Q-008",
@@ -133,7 +133,7 @@
         "traits"
       ],
       "cache_rel_path": "operator/character_creation/1.01.Attributes.md",
-      "modifiedTime": "2026-11-18T17:34:06.738Z"
+      "modifiedTime": "2026-12-11T16:20:46.981Z"
     },
     {
       "queue_id": "Q-009",
@@ -148,7 +148,7 @@
         "traits"
       ],
       "cache_rel_path": "operator/character_creation/1.01.Perception.md",
-      "modifiedTime": "2026-11-26T11:26:08.471Z"
+      "modifiedTime": "2026-12-11T16:23:00.935Z"
     },
     {
       "queue_id": "Q-010",
@@ -163,7 +163,7 @@
         "traits"
       ],
       "cache_rel_path": "operator/character_creation/1.01.VitalityHealthStructure.md",
-      "modifiedTime": "2026-11-28T07:30:58.844Z"
+      "modifiedTime": "2026-12-11T16:25:26.608Z"
     },
     {
       "queue_id": "Q-011",
@@ -178,7 +178,7 @@
         "traits"
       ],
       "cache_rel_path": "operator/character_creation/1.01.Karma.md",
-      "modifiedTime": "2026-11-18T20:29:45.193Z"
+      "modifiedTime": "2026-12-11T16:30:27.614Z"
     },
     {
       "queue_id": "Q-012",
@@ -193,7 +193,7 @@
         "traits"
       ],
       "cache_rel_path": "operator/character_creation/1.01.Movement.md",
-      "modifiedTime": "2026-11-26T12:40:24.901Z"
+      "modifiedTime": "2026-12-11T16:42:23.638Z"
     },
     {
       "queue_id": "Q-013",
@@ -208,7 +208,7 @@
         "traits"
       ],
       "cache_rel_path": "operator/character_creation/1.01.RestAndDying.md",
-      "modifiedTime": "2026-11-19T03:24:57.885Z"
+      "modifiedTime": "2026-12-11T16:28:54.098Z"
     },
     {
       "queue_id": "Q-014",
@@ -223,7 +223,7 @@
         "traits"
       ],
       "cache_rel_path": "operator/character_creation/1.01.Experience.md",
-      "modifiedTime": "2026-11-19T04:06:30.549Z"
+      "modifiedTime": "2026-12-11T16:55:11.488Z"
     },
     {
       "queue_id": "Q-015",
@@ -237,7 +237,7 @@
         "archetypes"
       ],
       "cache_rel_path": "operator/1.02 ARCHETYPES.md",
-      "modifiedTime": "2026-11-19T06:09:29.079Z"
+      "modifiedTime": "2026-12-11T16:59:03.228Z"
     },
     {
       "queue_id": "Q-016",
@@ -251,7 +251,7 @@
         "archetypes"
       ],
       "cache_rel_path": "operator/archetypes/1.02.Sentinels.md",
-      "modifiedTime": "2026-11-19T06:37:11.143Z"
+      "modifiedTime": "2026-12-11T17:01:31.631Z"
     },
     {
       "queue_id": "Q-017",
@@ -265,7 +265,7 @@
         "archetypes"
       ],
       "cache_rel_path": "operator/archetypes/1.02.Operatives.md",
-      "modifiedTime": "2026-11-19T07:01:19.884Z"
+      "modifiedTime": "2026-12-11T17:04:13.778Z"
     },
     {
       "queue_id": "Q-018",
@@ -279,7 +279,7 @@
         "archetypes"
       ],
       "cache_rel_path": "operator/archetypes/1.02.Visionaries.md",
-      "modifiedTime": "2026-11-19T07:17:08.624Z"
+      "modifiedTime": "2026-12-11T20:18:26.035Z"
     },
     {
       "queue_id": "Q-019",
@@ -293,7 +293,7 @@
         "archetypes"
       ],
       "cache_rel_path": "operator/archetypes/1.02.Savants.md",
-      "modifiedTime": "2026-11-19T07:40:18.975Z"
+      "modifiedTime": "2026-12-11T20:26:02.176Z"
     },
     {
       "queue_id": "Q-020",
@@ -308,7 +308,7 @@
         "archetypes"
       ],
       "cache_rel_path": "operator/archetypes/1.02.SignatureFeatures.md",
-      "modifiedTime": "2026-11-19T07:57:17.317Z"
+      "modifiedTime": "2026-12-11T22:07:27.221Z"
     },
     {
       "queue_id": "Q-021",
@@ -322,7 +322,7 @@
         "archetypes"
       ],
       "cache_rel_path": "operator/archetypes/1.02.MBTIMapping.md",
-      "modifiedTime": "2026-11-19T08:10:22.815Z"
+      "modifiedTime": "2026-12-11T22:11:01.431Z"
     },
     {
       "queue_id": "Q-022",
@@ -337,7 +337,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/1.03 SPECIES.md",
-      "modifiedTime": "2026-11-23T07:29:38.635Z"
+      "modifiedTime": "2026-12-11T22:12:53.880Z"
     },
     {
       "queue_id": "Q-023",
@@ -352,7 +352,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/aeld/1.03.Aeld (Aeld Base Heritage).md",
-      "modifiedTime": "2026-11-21T04:57:27.246Z"
+      "modifiedTime": "2026-12-11T22:20:52.240Z"
     },
     {
       "queue_id": "Q-024",
@@ -367,7 +367,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/aeld/1.03.Aeld.Alterian (Celestine).md",
-      "modifiedTime": "2026-11-21T05:18:53.561Z"
+      "modifiedTime": "2026-12-11T22:22:10.175Z"
     },
     {
       "queue_id": "Q-025",
@@ -382,7 +382,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/aeld/1.03.Aeld.Doppelganger (Silvermoon).md",
-      "modifiedTime": "2026-11-24T04:35:12.842Z"
+      "modifiedTime": "2026-12-11T22:22:31.804Z"
     },
     {
       "queue_id": "Q-026",
@@ -397,7 +397,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/aeld/1.03.Aeld.Draconian (Scaled).md",
-      "modifiedTime": "2026-11-21T06:15:57.040Z"
+      "modifiedTime": "2026-12-11T22:22:57.697Z"
     },
     {
       "queue_id": "Q-027",
@@ -412,7 +412,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/aeld/1.03.Aeld.Kovian (Nocturne).md",
-      "modifiedTime": "2026-11-21T05:15:30.778Z"
+      "modifiedTime": "2026-12-11T22:23:07.716Z"
     },
     {
       "queue_id": "Q-028",
@@ -427,7 +427,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/aeld/1.03.Aeld.Vajar (Wilder).md",
-      "modifiedTime": "2026-11-24T05:15:17.291Z"
+      "modifiedTime": "2026-12-11T22:23:17.882Z"
     },
     {
       "queue_id": "Q-029",
@@ -442,7 +442,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/asi/1.03.Asi (Asi Base Heritage).md",
-      "modifiedTime": "2026-11-19T15:18:05.968Z"
+      "modifiedTime": "2026-12-11T22:24:03.585Z"
     },
     {
       "queue_id": "Q-030",
@@ -457,7 +457,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/asi/1.03.Asi.Ferren.md",
-      "modifiedTime": "2026-11-19T14:49:41.420Z"
+      "modifiedTime": "2026-12-11T22:24:23.935Z"
     },
     {
       "queue_id": "Q-031",
@@ -472,7 +472,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/asi/1.03.Asi.Fey.md",
-      "modifiedTime": "2026-11-19T13:13:38.429Z"
+      "modifiedTime": "2026-12-11T22:24:40.719Z"
     },
     {
       "queue_id": "Q-032",
@@ -487,7 +487,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/asi/1.03.Asi.Frellin.md",
-      "modifiedTime": "2026-11-19T13:34:48.599Z"
+      "modifiedTime": "2026-12-11T22:24:54.676Z"
     },
     {
       "queue_id": "Q-033",
@@ -502,7 +502,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/asi/1.03.Asi.Koban.md",
-      "modifiedTime": "2026-11-19T14:52:01.004Z"
+      "modifiedTime": "2026-12-11T22:25:18.361Z"
     },
     {
       "queue_id": "Q-034",
@@ -517,7 +517,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/asi/1.03.Asi.Sigal.md",
-      "modifiedTime": "2026-11-19T14:23:31.332Z"
+      "modifiedTime": "2026-12-11T22:25:41.471Z"
     },
     {
       "queue_id": "Q-035",
@@ -532,7 +532,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/asi/1.03.Asi.Tozen.md",
-      "modifiedTime": "2026-11-19T14:50:44.914Z"
+      "modifiedTime": "2026-12-11T22:26:04.779Z"
     },
     {
       "queue_id": "Q-036",
@@ -547,7 +547,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/asi/1.03.Asi.Whisper.md",
-      "modifiedTime": "2026-11-19T15:28:09.704Z"
+      "modifiedTime": "2026-12-11T22:26:28.938Z"
     },
     {
       "queue_id": "Q-037",
@@ -562,7 +562,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/asi/1.03.Asi.Wildling.md",
-      "modifiedTime": "2026-11-19T15:58:59.584Z"
+      "modifiedTime": "2026-12-11T22:26:54.325Z"
     },
     {
       "queue_id": "Q-038",
@@ -577,7 +577,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/auluran/1.03.Aulurans (Auluran Base Heritage).md",
-      "modifiedTime": "2026-11-20T07:13:44.218Z"
+      "modifiedTime": "2026-12-11T22:27:29.154Z"
     },
     {
       "queue_id": "Q-039",
@@ -592,7 +592,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/auluran/1.03.Aulurans.Dar.md",
-      "modifiedTime": "2026-11-19T17:37:54.721Z"
+      "modifiedTime": "2026-12-11T22:27:56.494Z"
     },
     {
       "queue_id": "Q-040",
@@ -607,7 +607,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/auluran/1.03.Aulurans.Graa.md",
-      "modifiedTime": "2026-11-19T22:56:11.717Z"
+      "modifiedTime": "2026-12-11T22:28:20.640Z"
     },
     {
       "queue_id": "Q-041",
@@ -622,7 +622,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/auluran/1.03.Aulurans.Koda.md",
-      "modifiedTime": "2026-11-20T06:47:55.135Z"
+      "modifiedTime": "2026-12-11T22:28:50.665Z"
     },
     {
       "queue_id": "Q-042",
@@ -637,7 +637,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/auluran/1.03.Aulurans.Prokos.md",
-      "modifiedTime": "2026-11-20T07:27:52.172Z"
+      "modifiedTime": "2026-12-11T22:29:11.237Z"
     },
     {
       "queue_id": "Q-043",
@@ -652,7 +652,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans (Human Base Heritage & Offshoot Overview).md",
-      "modifiedTime": "2026-11-24T05:57:03.248Z"
+      "modifiedTime": "2026-12-11T22:30:37.118Z"
     },
     {
       "queue_id": "Q-044",
@@ -667,7 +667,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Base.md",
-      "modifiedTime": "2026-11-21T05:35:12.873Z"
+      "modifiedTime": "2026-12-11T22:30:54.066Z"
     },
     {
       "queue_id": "Q-045",
@@ -682,7 +682,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Aquarian.md",
-      "modifiedTime": "2026-11-21T05:35:51.528Z"
+      "modifiedTime": "2026-12-11T22:31:11.033Z"
     },
     {
       "queue_id": "Q-046",
@@ -697,7 +697,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Argynt.md",
-      "modifiedTime": "2026-11-21T05:19:11.358Z"
+      "modifiedTime": "2026-12-11T22:31:41.882Z"
     },
     {
       "queue_id": "Q-047",
@@ -712,7 +712,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.BDren.md",
-      "modifiedTime": "2026-11-21T05:16:30.633Z"
+      "modifiedTime": "2026-12-11T22:32:14.202Z"
     },
     {
       "queue_id": "Q-048",
@@ -727,7 +727,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Brae.md",
-      "modifiedTime": "2026-11-21T05:20:16.911Z"
+      "modifiedTime": "2026-12-11T22:51:03.944Z"
     },
     {
       "queue_id": "Q-049",
@@ -742,7 +742,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Changeling.md",
-      "modifiedTime": "2026-11-21T05:20:34.763Z"
+      "modifiedTime": "2026-12-11T22:51:39.351Z"
     },
     {
       "queue_id": "Q-050",
@@ -757,7 +757,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Cyberform.md",
-      "modifiedTime": "2026-11-21T05:21:31.689Z"
+      "modifiedTime": "2026-12-11T22:52:41.883Z"
     },
     {
       "queue_id": "Q-051",
@@ -772,7 +772,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Danai.md",
-      "modifiedTime": "2026-11-21T05:55:52.702Z"
+      "modifiedTime": "2026-12-11T22:53:21.711Z"
     },
     {
       "queue_id": "Q-052",
@@ -787,7 +787,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Draconic.md",
-      "modifiedTime": "2026-11-21T06:15:04.833Z"
+      "modifiedTime": "2026-12-11T22:53:47.369Z"
     },
     {
       "queue_id": "Q-053",
@@ -802,7 +802,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Dwerg.md",
-      "modifiedTime": "2026-11-21T09:33:06.500Z"
+      "modifiedTime": "2026-12-11T22:54:15.625Z"
     },
     {
       "queue_id": "Q-054",
@@ -817,7 +817,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Kheen.md",
-      "modifiedTime": "2026-11-21T09:56:06.067Z"
+      "modifiedTime": "2026-12-11T22:54:39.971Z"
     },
     {
       "queue_id": "Q-055",
@@ -832,7 +832,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Lin.md",
-      "modifiedTime": "2026-11-21T10:16:07.948Z"
+      "modifiedTime": "2026-12-11T22:55:22.777Z"
     },
     {
       "queue_id": "Q-056",
@@ -847,7 +847,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Nian.md",
-      "modifiedTime": "2026-11-21T11:42:32.016Z"
+      "modifiedTime": "2026-12-11T22:55:47.725Z"
     },
     {
       "queue_id": "Q-057",
@@ -862,7 +862,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Premian.md",
-      "modifiedTime": "2026-11-23T20:35:02.653Z"
+      "modifiedTime": "2026-12-11T22:56:22.746Z"
     },
     {
       "queue_id": "Q-058",
@@ -877,7 +877,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Rautha.md",
-      "modifiedTime": "2026-11-21T12:35:10.138Z"
+      "modifiedTime": "2026-12-11T22:56:45.660Z"
     },
     {
       "queue_id": "Q-059",
@@ -892,7 +892,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Risakin.md",
-      "modifiedTime": "2026-11-21T13:23:59.624Z"
+      "modifiedTime": "2026-12-11T22:57:12.686Z"
     },
     {
       "queue_id": "Q-060",
@@ -907,7 +907,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Varen.md",
-      "modifiedTime": "2026-11-21T13:46:33.072Z"
+      "modifiedTime": "2026-12-11T22:57:46.818Z"
     },
     {
       "queue_id": "Q-061",
@@ -922,7 +922,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.GenE (Engineered Human Base Heritage).md",
-      "modifiedTime": "2026-11-24T06:00:39.496Z"
+      "modifiedTime": "2026-12-11T22:58:23.973Z"
     },
     {
       "queue_id": "Q-062",
@@ -937,7 +937,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Aquatican.md",
-      "modifiedTime": "2026-11-21T14:36:58.814Z"
+      "modifiedTime": "2026-12-11T22:58:46.772Z"
     },
     {
       "queue_id": "Q-063",
@@ -952,7 +952,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Chimera.md",
-      "modifiedTime": "2026-11-21T15:02:58.870Z"
+      "modifiedTime": "2026-12-11T22:59:12.581Z"
     },
     {
       "queue_id": "Q-064",
@@ -967,7 +967,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Davae.md",
-      "modifiedTime": "2026-11-21T15:32:31.540Z"
+      "modifiedTime": "2026-12-11T23:00:04.606Z"
     },
     {
       "queue_id": "Q-065",
@@ -982,7 +982,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Digon.md",
-      "modifiedTime": "2026-11-21T15:51:44.480Z"
+      "modifiedTime": "2026-12-11T23:00:52.051Z"
     },
     {
       "queue_id": "Q-066",
@@ -997,7 +997,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.ImpyriumPsion.md",
-      "modifiedTime": "2026-11-24T05:38:59.066Z"
+      "modifiedTime": "2026-12-11T23:01:25.865Z"
     },
     {
       "queue_id": "Q-067",
@@ -1012,7 +1012,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.ImpyriumRegi.md",
-      "modifiedTime": "2026-11-24T05:43:29.003Z"
+      "modifiedTime": "2026-12-11T23:02:19.766Z"
     },
     {
       "queue_id": "Q-068",
@@ -1027,7 +1027,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Janissary.md",
-      "modifiedTime": "2026-11-21T18:50:54.263Z"
+      "modifiedTime": "2026-12-11T23:04:46.546Z"
     },
     {
       "queue_id": "Q-069",
@@ -1042,7 +1042,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/kitin/1.03.Kitin (Kitin Base Heritage).md",
-      "modifiedTime": "2026-11-22T03:11:05.795Z"
+      "modifiedTime": "2026-12-11T23:05:41.731Z"
     },
     {
       "queue_id": "Q-070",
@@ -1057,7 +1057,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/kitin/1.03.Kitin.Maantene.md",
-      "modifiedTime": "2026-11-21T20:22:26.337Z"
+      "modifiedTime": "2026-12-11T23:06:36.644Z"
     },
     {
       "queue_id": "Q-071",
@@ -1072,7 +1072,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/kitin/1.03.Kitin.Manelli.md",
-      "modifiedTime": "2026-11-22T01:55:57.349Z"
+      "modifiedTime": "2026-12-11T23:07:15.124Z"
     },
     {
       "queue_id": "Q-072",
@@ -1087,7 +1087,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/kitin/1.03.Kitin.Murex.md",
-      "modifiedTime": "2026-11-22T01:54:06.652Z"
+      "modifiedTime": "2026-12-11T23:07:53.903Z"
     },
     {
       "queue_id": "Q-073",
@@ -1102,7 +1102,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/kitin/1.03.Kitin.Rakne.md",
-      "modifiedTime": "2026-11-22T02:18:37.637Z"
+      "modifiedTime": "2026-12-11T23:08:33.028Z"
     },
     {
       "queue_id": "Q-074",
@@ -1117,7 +1117,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/kitin/1.03.Kitin.Riezen.md",
-      "modifiedTime": "2026-11-22T02:38:09.483Z"
+      "modifiedTime": "2026-12-11T23:09:04.198Z"
     },
     {
       "queue_id": "Q-075",
@@ -1132,7 +1132,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/kitin/1.03.Kitin.Syndess.md",
-      "modifiedTime": "2026-11-22T03:10:32.473Z"
+      "modifiedTime": "2026-12-11T23:09:40.448Z"
     },
     {
       "queue_id": "Q-076",
@@ -1147,7 +1147,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/orll/1.03.Orll (Orll Base Heritage).md",
-      "modifiedTime": "2026-11-22T03:58:52.366Z"
+      "modifiedTime": "2026-12-11T23:10:05.763Z"
     },
     {
       "queue_id": "Q-077",
@@ -1162,7 +1162,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/orll/1.03.Orll.Base.md",
-      "modifiedTime": "2026-11-22T04:15:11.839Z"
+      "modifiedTime": "2026-12-11T23:11:17.708Z"
     },
     {
       "queue_id": "Q-078",
@@ -1177,7 +1177,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/orll/1.03.Orll.GraOr.md",
-      "modifiedTime": "2026-11-22T04:42:43.581Z"
+      "modifiedTime": "2026-12-11T23:12:38.522Z"
     },
     {
       "queue_id": "Q-079",
@@ -1192,7 +1192,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/progenitor/1.03.Progenitors (Progenitor Base Heritage).md",
-      "modifiedTime": "2026-11-22T05:45:43.792Z"
+      "modifiedTime": "2026-12-11T23:13:06.038Z"
     },
     {
       "queue_id": "Q-080",
@@ -1207,7 +1207,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/progenitor/1.03.Progenitors.Ila.md",
-      "modifiedTime": "2026-11-22T13:19:35.392Z"
+      "modifiedTime": "2026-12-11T23:13:47.000Z"
     },
     {
       "queue_id": "Q-081",
@@ -1222,7 +1222,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/progenitor/1.03.Progenitors.UNonn.md",
-      "modifiedTime": "2026-11-22T12:03:53.147Z"
+      "modifiedTime": "2026-12-11T23:14:34.519Z"
     },
     {
       "queue_id": "Q-082",
@@ -1237,7 +1237,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/shanor/1.03.ShaNor (Sha'Nor Base Heritage).md",
-      "modifiedTime": "2026-11-22T06:12:15.893Z"
+      "modifiedTime": "2026-12-11T23:14:54.236Z"
     },
     {
       "queue_id": "Q-083",
@@ -1252,7 +1252,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/shanor/1.03.ShaNor.Base.md",
-      "modifiedTime": "2026-11-22T06:33:12.177Z"
+      "modifiedTime": "2026-12-11T23:16:58.196Z"
     },
     {
       "queue_id": "Q-084",
@@ -1267,7 +1267,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/shanor/1.03.ShaNor.Tenen.md",
-      "modifiedTime": "2026-11-22T06:41:09.751Z"
+      "modifiedTime": "2026-12-11T23:18:00.231Z"
     },
     {
       "queue_id": "Q-085",
@@ -1282,7 +1282,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/shanor/1.03.ShaNor.Eakren.md",
-      "modifiedTime": "2026-11-22T07:13:24.013Z"
+      "modifiedTime": "2026-12-11T23:19:49.772Z"
     },
     {
       "queue_id": "Q-086",
@@ -1297,7 +1297,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics (Synthetic Base Heritage).md",
-      "modifiedTime": "2026-11-22T12:27:45.845Z"
+      "modifiedTime": "2026-12-11T23:20:27.757Z"
     },
     {
       "queue_id": "Q-087",
@@ -1312,7 +1312,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Aetherion.md",
-      "modifiedTime": "2026-11-22T12:02:48.046Z"
+      "modifiedTime": "2026-12-11T23:21:26.141Z"
     },
     {
       "queue_id": "Q-088",
@@ -1327,7 +1327,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Android.md",
-      "modifiedTime": "2026-11-22T12:25:52.908Z"
+      "modifiedTime": "2026-12-11T23:22:04.964Z"
     },
     {
       "queue_id": "Q-089",
@@ -1342,7 +1342,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Biomechanical.md",
-      "modifiedTime": "2026-11-22T12:51:31.351Z"
+      "modifiedTime": "2026-12-11T23:22:53.059Z"
     },
     {
       "queue_id": "Q-090",
@@ -1357,7 +1357,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Eidolon.md",
-      "modifiedTime": "2026-11-22T13:18:09.093Z"
+      "modifiedTime": "2026-12-11T23:24:00.578Z"
     },
     {
       "queue_id": "Q-091",
@@ -1372,7 +1372,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Golem.md",
-      "modifiedTime": "2026-11-22T13:49:34.669Z"
+      "modifiedTime": "2026-12-11T23:25:14.674Z"
     },
     {
       "queue_id": "Q-092",
@@ -1387,7 +1387,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.IntellectConstruct.md",
-      "modifiedTime": "2026-11-22T14:43:28.722Z"
+      "modifiedTime": "2026-12-11T23:26:15.031Z"
     },
     {
       "queue_id": "Q-093",
@@ -1402,7 +1402,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Mekan.md",
-      "modifiedTime": "2026-11-22T15:16:38.143Z"
+      "modifiedTime": "2026-12-11T23:27:01.417Z"
     },
     {
       "queue_id": "Q-094",
@@ -1417,7 +1417,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Protocol.md",
-      "modifiedTime": "2026-11-22T17:59:48.267Z"
+      "modifiedTime": "2026-12-11T23:27:38.663Z"
     },
     {
       "queue_id": "Q-095",
@@ -1432,7 +1432,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Scraps.md",
-      "modifiedTime": "2026-11-22T18:18:22.877Z"
+      "modifiedTime": "2026-12-11T23:28:30.585Z"
     },
     {
       "queue_id": "Q-096",
@@ -1447,7 +1447,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.SentientMachine.md",
-      "modifiedTime": "2026-11-22T18:38:26.634Z"
+      "modifiedTime": "2026-12-11T23:29:00.239Z"
     },
     {
       "queue_id": "Q-097",
@@ -1462,7 +1462,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Shell.md",
-      "modifiedTime": "2026-11-22T19:01:12.173Z"
+      "modifiedTime": "2026-12-11T23:29:57.379Z"
     },
     {
       "queue_id": "Q-098",
@@ -1477,7 +1477,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Skins.md",
-      "modifiedTime": "2026-11-22T19:23:36.142Z"
+      "modifiedTime": "2026-12-11T23:30:42.825Z"
     },
     {
       "queue_id": "Q-099",
@@ -1492,7 +1492,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.Swarm.md",
-      "modifiedTime": "2026-11-22T19:42:16.141Z"
+      "modifiedTime": "2026-12-11T23:31:33.406Z"
     },
     {
       "queue_id": "Q-100",
@@ -1507,7 +1507,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.AwakenedAnimal.md",
-      "modifiedTime": "2026-11-22T20:15:27.757Z"
+      "modifiedTime": "2026-12-11T23:35:10.739Z"
     },
     {
       "queue_id": "Q-101",
@@ -1522,7 +1522,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.Caprian.md",
-      "modifiedTime": "2026-11-22T20:38:09.704Z"
+      "modifiedTime": "2026-12-11T23:35:52.116Z"
     },
     {
       "queue_id": "Q-102",
@@ -1537,7 +1537,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.Jorni.md",
-      "modifiedTime": "2026-11-22T20:55:37.799Z"
+      "modifiedTime": "2026-12-11T23:36:32.351Z"
     },
     {
       "queue_id": "Q-103",
@@ -1552,7 +1552,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/kannid/1.03.Kannid (Kannid Base Heritage).md",
-      "modifiedTime": "2026-11-22T21:20:35.406Z"
+      "modifiedTime": "2026-12-11T23:32:12.909Z"
     },
     {
       "queue_id": "Q-104",
@@ -1567,7 +1567,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/kannid/1.03.Kannid.Lupan.md",
-      "modifiedTime": "2026-11-22T21:41:19.711Z"
+      "modifiedTime": "2026-12-11T23:33:17.286Z"
     },
     {
       "queue_id": "Q-105",
@@ -1582,7 +1582,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/kannid/1.03.Kannid.Kizen.md",
-      "modifiedTime": "2026-11-22T21:54:10.714Z"
+      "modifiedTime": "2026-12-11T23:34:31.220Z"
     },
     {
       "queue_id": "Q-106",
@@ -1597,7 +1597,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.Kongi.md",
-      "modifiedTime": "2026-11-22T23:38:31.256Z"
+      "modifiedTime": "2026-12-11T23:37:32.909Z"
     },
     {
       "queue_id": "Q-107",
@@ -1612,7 +1612,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.Mobula.md",
-      "modifiedTime": "2026-11-22T23:51:26.642Z"
+      "modifiedTime": "2026-12-11T23:38:21.648Z"
     },
     {
       "queue_id": "Q-108",
@@ -1627,7 +1627,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.Mondi.md",
-      "modifiedTime": "2026-11-23T00:17:34.828Z"
+      "modifiedTime": "2026-12-11T23:39:13.418Z"
     },
     {
       "queue_id": "Q-109",
@@ -1642,7 +1642,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.Plasm.md",
-      "modifiedTime": "2026-11-23T01:11:24.831Z"
+      "modifiedTime": "2026-12-11T23:40:02.403Z"
     },
     {
       "queue_id": "Q-110",
@@ -1657,7 +1657,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.Praeti.md",
-      "modifiedTime": "2026-11-23T05:43:05.594Z"
+      "modifiedTime": "2026-12-11T23:41:15.300Z"
     },
     {
       "queue_id": "Q-111",
@@ -1672,7 +1672,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.Qeric.md",
-      "modifiedTime": "2026-11-23T05:56:10.191Z"
+      "modifiedTime": "2026-12-11T23:42:13.115Z"
     },
     {
       "queue_id": "Q-112",
@@ -1687,7 +1687,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.Sefalin.md",
-      "modifiedTime": "2026-11-23T06:15:58.140Z"
+      "modifiedTime": "2026-12-11T23:43:06.404Z"
     },
     {
       "queue_id": "Q-113",
@@ -1702,7 +1702,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.Thorn.md",
-      "modifiedTime": "2026-11-23T06:34:17.689Z"
+      "modifiedTime": "2026-12-11T23:44:31.357Z"
     },
     {
       "queue_id": "Q-114",
@@ -1717,7 +1717,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.Truldan.md",
-      "modifiedTime": "2026-11-23T06:48:38.775Z"
+      "modifiedTime": "2026-12-11T23:45:21.754Z"
     },
     {
       "queue_id": "Q-115",
@@ -1732,7 +1732,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.Vassoth.md",
-      "modifiedTime": "2026-11-23T07:02:13.513Z"
+      "modifiedTime": "2026-12-11T23:46:15.595Z"
     },
     {
       "queue_id": "Q-116",
@@ -1747,7 +1747,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/xeno/1.03.Weti.md",
-      "modifiedTime": "2026-11-23T07:27:59.041Z"
+      "modifiedTime": "2026-12-11T23:47:26.839Z"
     },
     {
       "queue_id": "Q-117",
@@ -1762,7 +1762,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/1.04 FACTIONS.md",
-      "modifiedTime": "2026-11-25T15:26:12.350Z"
+      "modifiedTime": "2026-12-12T05:26:49.033Z"
     },
     {
       "queue_id": "Q-118",
@@ -1777,7 +1777,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.Impyrium.Ascendancy.md",
-      "modifiedTime": "2026-11-24T05:45:45.017Z"
+      "modifiedTime": "2026-12-12T05:28:55.292Z"
     },
     {
       "queue_id": "Q-119",
@@ -1792,7 +1792,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.AuluranClans.md",
-      "modifiedTime": "2026-11-24T05:34:33.896Z"
+      "modifiedTime": "2026-12-12T05:30:57.928Z"
     },
     {
       "queue_id": "Q-120",
@@ -1807,7 +1807,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.Coalition.md",
-      "modifiedTime": "2026-11-24T05:34:33.889Z"
+      "modifiedTime": "2026-12-12T05:34:13.112Z"
     },
     {
       "queue_id": "Q-121",
@@ -1822,7 +1822,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.DraconDynasty.md",
-      "modifiedTime": "2026-11-24T05:34:33.882Z"
+      "modifiedTime": "2026-12-12T05:37:31.253Z"
     },
     {
       "queue_id": "Q-122",
@@ -1837,7 +1837,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.EntariCombine.md",
-      "modifiedTime": "2026-11-25T15:27:54.947Z"
+      "modifiedTime": "2026-12-12T05:40:49.505Z"
     },
     {
       "queue_id": "Q-123",
@@ -1852,7 +1852,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.KitinCollective.md",
-      "modifiedTime": "2026-11-24T05:34:33.927Z"
+      "modifiedTime": "2026-12-12T05:43:10.177Z"
     },
     {
       "queue_id": "Q-124",
@@ -1867,7 +1867,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.MekanCollective.md",
-      "modifiedTime": "2026-11-24T05:34:33.884Z"
+      "modifiedTime": "2026-12-12T05:44:38.214Z"
     },
     {
       "queue_id": "Q-125",
@@ -1882,7 +1882,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.Outworlds.md",
-      "modifiedTime": "2026-11-24T05:34:33.898Z"
+      "modifiedTime": "2026-12-12T05:46:52.652Z"
     },
     {
       "queue_id": "Q-126",
@@ -1897,7 +1897,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.Syndicate.md",
-      "modifiedTime": "2026-11-24T05:34:34.063Z"
+      "modifiedTime": "2026-12-12T05:48:41.787Z"
     },
     {
       "queue_id": "Q-127",
@@ -1912,7 +1912,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.AeldProvidence.md",
-      "modifiedTime": "2026-11-24T05:20:10.688Z"
+      "modifiedTime": "2026-12-12T05:49:57.323Z"
     },
     {
       "queue_id": "Q-128",
@@ -1927,7 +1927,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.AeldProvidence.AlterianEnclave.md",
-      "modifiedTime": "2026-11-23T22:25:44.930Z"
+      "modifiedTime": "2026-12-12T05:51:22.275Z"
     },
     {
       "queue_id": "Q-129",
@@ -1942,7 +1942,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.AeldProvidence.DraconianOrder.md",
-      "modifiedTime": "2026-11-23T23:34:18.603Z"
+      "modifiedTime": "2026-12-12T05:52:53.858Z"
     },
     {
       "queue_id": "Q-130",
@@ -1957,7 +1957,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.AeldProvidence.KovianTribunal.md",
-      "modifiedTime": "2026-11-24T03:59:57.041Z"
+      "modifiedTime": "2026-12-12T05:54:42.409Z"
     },
     {
       "queue_id": "Q-131",
@@ -1972,7 +1972,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.AeldProvidence.SilvermoonVanguard.md",
-      "modifiedTime": "2026-11-24T04:36:06.131Z"
+      "modifiedTime": "2026-12-12T05:56:25.487Z"
     },
     {
       "queue_id": "Q-132",
@@ -1987,7 +1987,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.AeldProvidence.VajarTribes.md",
-      "modifiedTime": "2026-11-24T05:19:33.349Z"
+      "modifiedTime": "2026-12-12T05:58:58.502Z"
     },
     {
       "queue_id": "Q-133",
@@ -2002,7 +2002,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.Impyrium.Dominion.md",
-      "modifiedTime": "2026-11-24T06:44:24.434Z"
+      "modifiedTime": "2026-12-12T06:00:27.923Z"
     },
     {
       "queue_id": "Q-134",
@@ -2017,7 +2017,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.Impyrium.Radiant.md",
-      "modifiedTime": "2026-11-24T07:51:14.318Z"
+      "modifiedTime": "2026-12-12T06:01:49.238Z"
     },
     {
       "queue_id": "Q-135",
@@ -2032,7 +2032,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.Alien.md",
-      "modifiedTime": "2026-11-24T08:39:07.918Z"
+      "modifiedTime": "2026-12-12T06:03:05.432Z"
     },
     {
       "queue_id": "Q-136",
@@ -2047,7 +2047,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.ArtificialLife.md",
-      "modifiedTime": "2026-11-24T09:03:54.002Z"
+      "modifiedTime": "2026-12-12T06:04:28.254Z"
     },
     {
       "queue_id": "Q-137",
@@ -2062,7 +2062,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.Corporate.md",
-      "modifiedTime": "2026-11-24T09:28:59.676Z"
+      "modifiedTime": "2026-12-12T06:08:31.199Z"
     },
     {
       "queue_id": "Q-138",
@@ -2077,7 +2077,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.Criminal.md",
-      "modifiedTime": "2026-11-24T09:59:56.674Z"
+      "modifiedTime": "2026-12-12T06:09:37.988Z"
     },
     {
       "queue_id": "Q-139",
@@ -2092,7 +2092,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.CosmicJustice.md",
-      "modifiedTime": "2026-11-24T10:37:28.108Z"
+      "modifiedTime": "2026-12-12T06:10:50.429Z"
     },
     {
       "queue_id": "Q-140",
@@ -2107,7 +2107,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.CosmicHorror.md",
-      "modifiedTime": "2026-11-24T10:58:31.759Z"
+      "modifiedTime": "2026-12-12T06:12:21.043Z"
     },
     {
       "queue_id": "Q-141",
@@ -2122,7 +2122,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.Environmental.md",
-      "modifiedTime": "2026-11-24T11:16:04.301Z"
+      "modifiedTime": "2026-12-12T06:13:43.102Z"
     },
     {
       "queue_id": "Q-142",
@@ -2137,7 +2137,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.GeneticEngineering.md",
-      "modifiedTime": "2026-11-24T11:37:20.819Z"
+      "modifiedTime": "2026-12-12T06:15:09.342Z"
     },
     {
       "queue_id": "Q-143",
@@ -2152,7 +2152,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.HiveMind.md",
-      "modifiedTime": "2026-11-24T12:01:12.527Z"
+      "modifiedTime": "2026-12-12T06:16:16.982Z"
     },
     {
       "queue_id": "Q-144",
@@ -2167,7 +2167,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.InterstellarDiplomats.md",
-      "modifiedTime": "2026-11-24T12:21:03.575Z"
+      "modifiedTime": "2026-12-12T06:17:26.828Z"
     },
     {
       "queue_id": "Q-145",
@@ -2182,7 +2182,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.Mercenary.md",
-      "modifiedTime": "2026-11-24T12:35:37.847Z"
+      "modifiedTime": "2026-12-12T06:18:41.215Z"
     },
     {
       "queue_id": "Q-146",
@@ -2197,7 +2197,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.Military.md",
-      "modifiedTime": "2026-11-24T13:44:40.657Z"
+      "modifiedTime": "2026-12-12T06:19:49.054Z"
     },
     {
       "queue_id": "Q-147",
@@ -2212,7 +2212,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.Mutant.md",
-      "modifiedTime": "2026-11-24T14:05:12.484Z"
+      "modifiedTime": "2026-12-12T06:21:09.005Z"
     },
     {
       "queue_id": "Q-148",
@@ -2227,7 +2227,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.Planetary.md",
-      "modifiedTime": "2026-11-24T14:23:27.016Z"
+      "modifiedTime": "2026-12-12T06:22:29.705Z"
     },
     {
       "queue_id": "Q-149",
@@ -2242,7 +2242,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.Political.md",
-      "modifiedTime": "2026-11-24T14:44:30.568Z"
+      "modifiedTime": "2026-12-12T06:23:39.155Z"
     },
     {
       "queue_id": "Q-150",
@@ -2257,7 +2257,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.PostApocalyptic.md",
-      "modifiedTime": "2026-11-24T15:16:17.069Z"
+      "modifiedTime": "2026-12-12T06:24:56.902Z"
     },
     {
       "queue_id": "Q-151",
@@ -2272,7 +2272,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.Rebel.md",
-      "modifiedTime": "2026-11-24T15:42:49.006Z"
+      "modifiedTime": "2026-12-12T06:26:01.057Z"
     },
     {
       "queue_id": "Q-152",
@@ -2287,7 +2287,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.ReligiousCult.md",
-      "modifiedTime": "2026-11-24T16:10:58.844Z"
+      "modifiedTime": "2026-12-12T06:27:08.376Z"
     },
     {
       "queue_id": "Q-153",
@@ -2302,7 +2302,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.SentientIntelligence.md",
-      "modifiedTime": "2026-11-24T16:50:11.170Z"
+      "modifiedTime": "2026-12-12T06:28:24.183Z"
     },
     {
       "queue_id": "Q-154",
@@ -2317,7 +2317,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.SpaceExploration.md",
-      "modifiedTime": "2026-11-24T17:13:11.246Z"
+      "modifiedTime": "2026-12-12T06:29:52.832Z"
     },
     {
       "queue_id": "Q-155",
@@ -2332,7 +2332,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.SpacePirate.md",
-      "modifiedTime": "2026-11-24T17:35:06.504Z"
+      "modifiedTime": "2026-12-12T06:31:14.280Z"
     },
     {
       "queue_id": "Q-156",
@@ -2347,7 +2347,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.SpaceReligion.md",
-      "modifiedTime": "2026-11-24T18:01:09.227Z"
+      "modifiedTime": "2026-12-12T06:32:43.390Z"
     },
     {
       "queue_id": "Q-157",
@@ -2362,7 +2362,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.SpaceTourism.md",
-      "modifiedTime": "2026-11-24T18:41:05.583Z"
+      "modifiedTime": "2026-12-12T06:34:19.306Z"
     },
     {
       "queue_id": "Q-158",
@@ -2377,7 +2377,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.Supernatural.md",
-      "modifiedTime": "2026-11-24T19:17:13.304Z"
+      "modifiedTime": "2026-12-12T06:36:09.457Z"
     },
     {
       "queue_id": "Q-159",
@@ -2392,7 +2392,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.Technological.md",
-      "modifiedTime": "2026-11-25T15:29:16.772Z"
+      "modifiedTime": "2026-12-12T06:37:38.598Z"
     },
     {
       "queue_id": "Q-160",
@@ -2407,7 +2407,7 @@
         "setting"
       ],
       "cache_rel_path": "operator/1.05 ORIGINS.md",
-      "modifiedTime": "2026-11-25T15:30:00.599Z"
+      "modifiedTime": "2026-12-12T09:46:14.647Z"
     },
     {
       "queue_id": "Q-161",
@@ -2422,7 +2422,7 @@
         "setting"
       ],
       "cache_rel_path": "operator/origins/1.05.Agricultural.md",
-      "modifiedTime": "2026-11-25T04:30:47.632Z"
+      "modifiedTime": "2026-12-12T09:47:28.474Z"
     },
     {
       "queue_id": "Q-162",
@@ -2437,7 +2437,7 @@
         "setting"
       ],
       "cache_rel_path": "operator/origins/1.05.Aquatic.md",
-      "modifiedTime": "2026-11-25T04:50:42.876Z"
+      "modifiedTime": "2026-12-12T09:48:45.523Z"
     },
     {
       "queue_id": "Q-163",
@@ -2452,7 +2452,7 @@
         "setting"
       ],
       "cache_rel_path": "operator/origins/1.05.Colony.md",
-      "modifiedTime": "2026-11-25T05:04:29.068Z"
+      "modifiedTime": "2026-12-12T09:49:54.506Z"
     },
     {
       "queue_id": "Q-164",
@@ -2467,7 +2467,7 @@
         "setting"
       ],
       "cache_rel_path": "operator/origins/1.05.Enlightened.md",
-      "modifiedTime": "2026-11-25T05:32:33.726Z"
+      "modifiedTime": "2026-12-12T09:51:26.949Z"
     },
     {
       "queue_id": "Q-165",
@@ -2482,7 +2482,7 @@
         "setting"
       ],
       "cache_rel_path": "operator/origins/1.05.Hostile.md",
-      "modifiedTime": "2026-11-25T05:53:54.363Z"
+      "modifiedTime": "2026-12-12T09:52:33.623Z"
     },
     {
       "queue_id": "Q-166",
@@ -2497,7 +2497,7 @@
         "setting"
       ],
       "cache_rel_path": "operator/origins/1.05.Industrial.md",
-      "modifiedTime": "2026-11-25T15:30:45.342Z"
+      "modifiedTime": "2026-12-12T09:53:53.506Z"
     },
     {
       "queue_id": "Q-167",
@@ -2512,7 +2512,7 @@
         "setting"
       ],
       "cache_rel_path": "operator/origins/1.05.Leisure.md",
-      "modifiedTime": "2026-11-25T07:27:17.277Z"
+      "modifiedTime": "2026-12-12T09:54:53.643Z"
     },
     {
       "queue_id": "Q-168",
@@ -2527,7 +2527,7 @@
         "setting"
       ],
       "cache_rel_path": "operator/origins/1.05.Militaristic.md",
-      "modifiedTime": "2026-11-25T07:53:14.454Z"
+      "modifiedTime": "2026-12-12T09:55:58.719Z"
     },
     {
       "queue_id": "Q-169",
@@ -2542,7 +2542,7 @@
         "setting"
       ],
       "cache_rel_path": "operator/origins/1.05.Research.md",
-      "modifiedTime": "2026-11-25T11:31:30.843Z"
+      "modifiedTime": "2026-12-12T09:57:19.609Z"
     },
     {
       "queue_id": "Q-170",
@@ -2557,7 +2557,7 @@
         "setting"
       ],
       "cache_rel_path": "operator/origins/1.05.Spacer.md",
-      "modifiedTime": "2026-11-25T11:50:41.328Z"
+      "modifiedTime": "2026-12-12T09:58:40.225Z"
     },
     {
       "queue_id": "Q-171",
@@ -2572,7 +2572,7 @@
         "setting"
       ],
       "cache_rel_path": "operator/origins/1.05.Urban.md",
-      "modifiedTime": "2026-11-25T12:14:49.115Z"
+      "modifiedTime": "2026-12-12T09:59:55.683Z"
     },
     {
       "queue_id": "Q-172",
@@ -2586,7 +2586,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/1.06 OCCUPATIONS.md",
-      "modifiedTime": "2026-11-25T19:06:58.924Z"
+      "modifiedTime": "2026-12-12T10:13:40.192Z"
     },
     {
       "queue_id": "Q-173",
@@ -2600,7 +2600,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/occupations/1.06.Adept.md",
-      "modifiedTime": "2026-11-25T13:36:17.751Z"
+      "modifiedTime": "2026-12-12T10:15:14.815Z"
     },
     {
       "queue_id": "Q-174",
@@ -2614,7 +2614,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/occupations/1.06.Agent.md",
-      "modifiedTime": "2026-11-25T15:48:29.791Z"
+      "modifiedTime": "2026-12-12T10:16:50.743Z"
     },
     {
       "queue_id": "Q-175",
@@ -2628,7 +2628,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/occupations/1.06.Builder.md",
-      "modifiedTime": "2026-11-25T15:49:33.085Z"
+      "modifiedTime": "2026-12-12T10:18:39.400Z"
     },
     {
       "queue_id": "Q-176",
@@ -2642,7 +2642,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/occupations/1.06.Citizen.md",
-      "modifiedTime": "2026-11-25T16:05:42.518Z"
+      "modifiedTime": "2026-12-12T10:20:17.586Z"
     },
     {
       "queue_id": "Q-177",
@@ -2656,7 +2656,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/occupations/1.06.Criminal.md",
-      "modifiedTime": "2026-11-25T16:33:17.885Z"
+      "modifiedTime": "2026-12-12T10:21:55.275Z"
     },
     {
       "queue_id": "Q-178",
@@ -2670,7 +2670,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/occupations/1.06.Drifter.md",
-      "modifiedTime": "2026-11-25T16:55:59.807Z"
+      "modifiedTime": "2026-12-12T10:23:11.247Z"
     },
     {
       "queue_id": "Q-179",
@@ -2684,7 +2684,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/occupations/1.06.Entertainer.md",
-      "modifiedTime": "2026-11-25T17:11:27.236Z"
+      "modifiedTime": "2026-12-12T10:24:43.223Z"
     },
     {
       "queue_id": "Q-180",
@@ -2698,7 +2698,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/occupations/1.06.Merchant.md",
-      "modifiedTime": "2026-11-25T17:26:08.607Z"
+      "modifiedTime": "2026-12-12T10:26:33.861Z"
     },
     {
       "queue_id": "Q-181",
@@ -2712,7 +2712,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/occupations/1.06.Representative.md",
-      "modifiedTime": "2026-11-25T17:39:35.757Z"
+      "modifiedTime": "2026-12-12T10:28:15.824Z"
     },
     {
       "queue_id": "Q-182",
@@ -2726,7 +2726,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/occupations/1.06.Scholar.md",
-      "modifiedTime": "2026-11-25T17:54:28.318Z"
+      "modifiedTime": "2026-12-12T10:30:08.988Z"
     },
     {
       "queue_id": "Q-183",
@@ -2740,7 +2740,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/occupations/1.06.Scout.md",
-      "modifiedTime": "2026-11-25T18:12:00.672Z"
+      "modifiedTime": "2026-12-12T10:32:08.942Z"
     },
     {
       "queue_id": "Q-184",
@@ -2754,7 +2754,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/occupations/1.06.Soldier.md",
-      "modifiedTime": "2026-11-25T19:08:18.394Z"
+      "modifiedTime": "2026-12-12T10:34:13.157Z"
     },
     {
       "queue_id": "Q-185",
@@ -2768,7 +2768,7 @@
         "occupations"
       ],
       "cache_rel_path": "operator/occupations/1.06.Specialist.md",
-      "modifiedTime": "2026-11-25T19:23:12.776Z"
+      "modifiedTime": "2026-12-12T10:35:55.373Z"
     },
     {
       "queue_id": "Q-186",
@@ -2782,7 +2782,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/1.07 SKILLS.md",
-      "modifiedTime": "2026-11-26T14:26:56.474Z"
+      "modifiedTime": "2026-12-12T10:40:19.845Z"
     },
     {
       "queue_id": "Q-187",
@@ -2796,7 +2796,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mechanics.SkillChecks.md",
-      "modifiedTime": "2026-11-26T12:33:22.319Z"
+      "modifiedTime": "2026-12-12T10:41:22.232Z"
     },
     {
       "queue_id": "Q-188",
@@ -2810,7 +2810,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mechanics.SkillUse.md",
-      "modifiedTime": "2026-11-26T12:33:58.940Z"
+      "modifiedTime": "2026-12-12T10:41:59.322Z"
     },
     {
       "queue_id": "Q-189",
@@ -2824,7 +2824,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mechanics.SkillGroups.md",
-      "modifiedTime": "2026-11-26T12:41:17.464Z"
+      "modifiedTime": "2026-12-12T10:42:53.325Z"
     },
     {
       "queue_id": "Q-190",
@@ -2838,7 +2838,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mechanics.Specialization.md",
-      "modifiedTime": "2026-11-27T13:26:04.020Z"
+      "modifiedTime": "2026-12-12T10:43:54.784Z"
     },
     {
       "queue_id": "Q-191",
@@ -2852,7 +2852,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mechanics.Learning.md",
-      "modifiedTime": "2026-11-26T10:42:20.612Z"
+      "modifiedTime": "2026-12-12T10:44:50.409Z"
     },
     {
       "queue_id": "Q-192",
@@ -2866,7 +2866,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mechanics.SynergyAndAdvantage.md",
-      "modifiedTime": "2026-11-26T12:42:47.871Z"
+      "modifiedTime": "2026-12-12T10:45:35.519Z"
     },
     {
       "queue_id": "Q-193",
@@ -2880,7 +2880,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mechanics.TimeAndFocus.md",
-      "modifiedTime": "2026-11-26T12:43:27.568Z"
+      "modifiedTime": "2026-12-12T10:45:57.266Z"
     },
     {
       "queue_id": "Q-194",
@@ -2894,7 +2894,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Physical.md",
-      "modifiedTime": "2026-11-26T13:10:54.043Z"
+      "modifiedTime": "2026-12-12T11:03:17.498Z"
     },
     {
       "queue_id": "Q-195",
@@ -2908,7 +2908,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mental.Core.md",
-      "modifiedTime": "2026-11-26T13:29:58.655Z"
+      "modifiedTime": "2026-12-12T11:03:32.346Z"
     },
     {
       "queue_id": "Q-196",
@@ -2922,7 +2922,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mental.Knowledge.md",
-      "modifiedTime": "2026-11-26T14:30:53.155Z"
+      "modifiedTime": "2026-12-12T11:04:24.321Z"
     },
     {
       "queue_id": "Q-197",
@@ -2936,7 +2936,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mental.Knowledge.N_T.md",
-      "modifiedTime": "2026-11-26T14:50:34.469Z"
+      "modifiedTime": "2026-12-12T11:05:00.717Z"
     },
     {
       "queue_id": "Q-198",
@@ -2950,7 +2950,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mental.Vocation.md",
-      "modifiedTime": "2026-11-26T15:36:35.339Z"
+      "modifiedTime": "2026-12-12T10:54:19.576Z"
     },
     {
       "queue_id": "Q-199",
@@ -2964,7 +2964,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mental.Vocation.A_C.md",
-      "modifiedTime": "2026-11-26T15:53:57.646Z"
+      "modifiedTime": "2026-12-12T11:06:27.697Z"
     },
     {
       "queue_id": "Q-200",
@@ -2978,7 +2978,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mental.Vocation.C_G.md",
-      "modifiedTime": "2026-11-26T16:15:09.723Z"
+      "modifiedTime": "2026-12-12T11:06:55.433Z"
     },
     {
       "queue_id": "Q-201",
@@ -2992,7 +2992,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mental.Vocation.H_W.md",
-      "modifiedTime": "2026-11-26T16:40:55.592Z"
+      "modifiedTime": "2026-12-12T11:07:28.558Z"
     },
     {
       "queue_id": "Q-202",
@@ -3006,7 +3006,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Social.Expression.md",
-      "modifiedTime": "2026-11-26T17:07:38.391Z"
+      "modifiedTime": "2026-12-12T11:08:30.979Z"
     },
     {
       "queue_id": "Q-203",
@@ -3020,7 +3020,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Social.Expression.O_W.md",
-      "modifiedTime": "2026-11-26T17:30:53.375Z"
+      "modifiedTime": "2026-12-12T11:08:55.405Z"
     },
     {
       "queue_id": "Q-204",
@@ -3034,7 +3034,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Social.Manipulation.md",
-      "modifiedTime": "2026-11-26T18:34:34.428Z"
+      "modifiedTime": "2026-12-12T11:09:22.464Z"
     },
     {
       "queue_id": "Q-205",
@@ -3048,7 +3048,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Combat.md",
-      "modifiedTime": "2026-11-26T19:06:39.133Z"
+      "modifiedTime": "2026-12-12T11:09:49.791Z"
     },
     {
       "queue_id": "Q-206",
@@ -3062,7 +3062,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Metaphysics.md",
-      "modifiedTime": "2026-11-28T22:53:00.102Z"
+      "modifiedTime": "2026-12-12T11:10:14.919Z"
     },
     {
       "queue_id": "Q-207",
@@ -3076,7 +3076,7 @@
         "features"
       ],
       "cache_rel_path": "operator/1.08 FEATURES.md",
-      "modifiedTime": "2026-11-27T14:12:20.590Z"
+      "modifiedTime": "2026-12-12T11:13:15.451Z"
     },
     {
       "queue_id": "Q-208",
@@ -3090,7 +3090,7 @@
         "features"
       ],
       "cache_rel_path": "operator/features/1.08.AbilityFeatures.md",
-      "modifiedTime": "2026-11-26T23:59:38.726Z"
+      "modifiedTime": "2026-12-12T11:13:49.560Z"
     },
     {
       "queue_id": "Q-209",
@@ -3104,7 +3104,7 @@
         "features"
       ],
       "cache_rel_path": "operator/features/1.08.CombatFeatures.md",
-      "modifiedTime": "2026-11-27T10:20:12.998Z"
+      "modifiedTime": "2026-12-12T11:14:13.258Z"
     },
     {
       "queue_id": "Q-210",
@@ -3118,7 +3118,7 @@
         "features"
       ],
       "cache_rel_path": "operator/features/1.08.CombatFeatures.D_W.md",
-      "modifiedTime": "2026-11-27T10:19:23.496Z"
+      "modifiedTime": "2026-12-12T11:14:27.257Z"
     },
     {
       "queue_id": "Q-211",
@@ -3132,7 +3132,7 @@
         "features"
       ],
       "cache_rel_path": "operator/features/1.08.DisciplineFeatures.md",
-      "modifiedTime": "2026-11-27T10:37:06.935Z"
+      "modifiedTime": "2026-12-12T11:14:48.677Z"
     },
     {
       "queue_id": "Q-212",
@@ -3146,7 +3146,7 @@
         "features"
       ],
       "cache_rel_path": "operator/features/1.08.GeneralFeatures.md",
-      "modifiedTime": "2026-11-27T11:03:21.147Z"
+      "modifiedTime": "2026-12-12T11:15:24.769Z"
     },
     {
       "queue_id": "Q-213",
@@ -3160,7 +3160,7 @@
         "features"
       ],
       "cache_rel_path": "operator/features/1.08.GeneralFeatures.N_Z.md",
-      "modifiedTime": "2026-11-27T11:59:53.644Z"
+      "modifiedTime": "2026-12-12T11:15:47.314Z"
     },
     {
       "queue_id": "Q-214",
@@ -3174,7 +3174,7 @@
         "features"
       ],
       "cache_rel_path": "operator/features/1.08.KarmaFeatures.md",
-      "modifiedTime": "2026-11-27T12:43:16.639Z"
+      "modifiedTime": "2026-12-12T11:16:00.352Z"
     },
     {
       "queue_id": "Q-215",
@@ -3188,7 +3188,7 @@
         "features"
       ],
       "cache_rel_path": "operator/features/1.08.SkillFeatures.md",
-      "modifiedTime": "2026-11-27T13:23:59.244Z"
+      "modifiedTime": "2026-12-12T11:16:40.118Z"
     },
     {
       "queue_id": "Q-216",
@@ -3202,7 +3202,7 @@
         "features"
       ],
       "cache_rel_path": "operator/features/1.08.SkillFeatures.M_Z.md",
-      "modifiedTime": "2026-11-27T13:23:20.064Z"
+      "modifiedTime": "2026-12-12T11:17:10.020Z"
     },
     {
       "queue_id": "Q-217",
@@ -3216,7 +3216,7 @@
         "features"
       ],
       "cache_rel_path": "operator/features/1.08.SpecialFeatures.md",
-      "modifiedTime": "2026-11-27T14:05:28.229Z"
+      "modifiedTime": "2026-12-12T15:35:11.203Z"
     },
     {
       "queue_id": "Q-218",
@@ -3230,7 +3230,7 @@
         "disadvantages"
       ],
       "cache_rel_path": "operator/1.09 HINDRANCES.md",
-      "modifiedTime": "2026-11-27T14:49:46.849Z"
+      "modifiedTime": "2026-12-12T11:20:46.769Z"
     },
     {
       "queue_id": "Q-219",
@@ -3244,7 +3244,7 @@
         "disadvantages"
       ],
       "cache_rel_path": "operator/hindrances/1.09.Physical.md",
-      "modifiedTime": "2026-11-27T15:01:20.134Z"
+      "modifiedTime": "2026-12-12T11:21:28.921Z"
     },
     {
       "queue_id": "Q-220",
@@ -3258,7 +3258,7 @@
         "disadvantages"
       ],
       "cache_rel_path": "operator/hindrances/1.09.MentalAndPsychological.md",
-      "modifiedTime": "2026-11-27T16:22:46.291Z"
+      "modifiedTime": "2026-12-12T11:21:59.723Z"
     },
     {
       "queue_id": "Q-221",
@@ -3272,7 +3272,7 @@
         "disadvantages"
       ],
       "cache_rel_path": "operator/hindrances/1.09.SocialAndBackground.md",
-      "modifiedTime": "2026-11-27T16:49:05.400Z"
+      "modifiedTime": "2026-12-12T11:22:25.594Z"
     },
     {
       "queue_id": "Q-222",
@@ -3287,7 +3287,7 @@
         "mechanics"
       ],
       "cache_rel_path": "operator/1.10 SCALING.md",
-      "modifiedTime": "2026-11-27T17:12:21.712Z"
+      "modifiedTime": "2026-12-12T11:34:27.172Z"
     },
     {
       "queue_id": "Q-223",
@@ -3307,7 +3307,7 @@
         "other"
       ],
       "cache_rel_path": "operator/2.00 ECONOMATRIX.md",
-      "modifiedTime": "2026-11-27T17:56:50.963Z"
+      "modifiedTime": "2026-12-12T11:38:03.600Z"
     },
     {
       "queue_id": "Q-224",
@@ -3327,7 +3327,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.WealthAndLiquidity.md",
-      "modifiedTime": "2026-11-27T18:14:24.305Z"
+      "modifiedTime": "2026-12-12T11:39:15.212Z"
     },
     {
       "queue_id": "Q-225",
@@ -3347,7 +3347,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.CraftingAndValuation.md",
-      "modifiedTime": "2026-11-27T18:37:18.089Z"
+      "modifiedTime": "2026-12-12T15:10:40.685Z"
     },
     {
       "queue_id": "Q-226",
@@ -3367,7 +3367,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.InterstellarTrade.md",
-      "modifiedTime": "2026-11-27T18:56:55.228Z"
+      "modifiedTime": "2026-12-12T11:48:12.025Z"
     },
     {
       "queue_id": "Q-227",
@@ -3387,7 +3387,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.Equipment.md",
-      "modifiedTime": "2026-11-27T19:16:02.692Z"
+      "modifiedTime": "2026-12-12T11:50:29.860Z"
     },
     {
       "queue_id": "Q-228",
@@ -3407,7 +3407,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.WeaponModifications.md",
-      "modifiedTime": "2026-11-27T19:33:44.780Z"
+      "modifiedTime": "2026-12-12T15:18:54.717Z"
     },
     {
       "queue_id": "Q-229",
@@ -3427,7 +3427,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.Armor.md",
-      "modifiedTime": "2026-11-28T07:31:31.718Z"
+      "modifiedTime": "2026-12-12T15:18:15.938Z"
     },
     {
       "queue_id": "Q-230",
@@ -3447,7 +3447,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.Augmentations.md",
-      "modifiedTime": "2026-11-27T20:48:16.862Z"
+      "modifiedTime": "2026-12-12T15:19:19.119Z"
     },
     {
       "queue_id": "Q-231",
@@ -3467,7 +3467,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.Augmentations.AdvancedAndFBC.md",
-      "modifiedTime": "2026-11-27T22:17:09.395Z"
+      "modifiedTime": "2026-12-12T15:19:56.929Z"
     },
     {
       "queue_id": "Q-232",
@@ -3487,7 +3487,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.Mecha.md",
-      "modifiedTime": "2026-11-27T22:57:46.040Z"
+      "modifiedTime": "2026-12-12T15:20:31.291Z"
     },
     {
       "queue_id": "Q-233",
@@ -3507,7 +3507,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.Mecha.MilitaryAndAerospace.md",
-      "modifiedTime": "2026-11-27T23:36:31.103Z"
+      "modifiedTime": "2026-12-12T12:00:54.178Z"
     },
     {
       "queue_id": "Q-234",
@@ -3527,7 +3527,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.Mecha.NauticalAndWalkers.md",
-      "modifiedTime": "2026-11-28T05:36:29.909Z"
+      "modifiedTime": "2026-12-12T12:02:32.712Z"
     },
     {
       "queue_id": "Q-235",
@@ -3547,7 +3547,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.Architecture.md",
-      "modifiedTime": "2026-11-28T06:12:12.859Z"
+      "modifiedTime": "2026-12-12T12:03:36.512Z"
     },
     {
       "queue_id": "Q-236",
@@ -3561,7 +3561,7 @@
         "mechanics"
       ],
       "cache_rel_path": "operator/3.00 COMBAT.md",
-      "modifiedTime": "2026-11-28T07:32:17.438Z"
+      "modifiedTime": "2026-12-12T13:08:18.547Z"
     },
     {
       "queue_id": "Q-237",
@@ -3575,7 +3575,7 @@
         "mechanics"
       ],
       "cache_rel_path": "operator/combat/3.00.Edge.md",
-      "modifiedTime": "2026-11-28T07:32:54.482Z"
+      "modifiedTime": "2026-12-12T13:08:41.795Z"
     },
     {
       "queue_id": "Q-238",
@@ -3589,7 +3589,7 @@
         "mechanics"
       ],
       "cache_rel_path": "operator/combat/3.00.DamageAndLocations.md",
-      "modifiedTime": "2026-11-28T14:17:05.596Z"
+      "modifiedTime": "2026-12-12T13:09:38.220Z"
     },
     {
       "queue_id": "Q-239",
@@ -3603,7 +3603,7 @@
         "mechanics"
       ],
       "cache_rel_path": "operator/combat/3.00.DamageTypes.md",
-      "modifiedTime": "2026-11-28T08:17:06.563Z"
+      "modifiedTime": "2026-12-12T13:10:29.132Z"
     },
     {
       "queue_id": "Q-240",
@@ -3617,7 +3617,7 @@
         "mechanics"
       ],
       "cache_rel_path": "operator/combat/3.00.StatusEffects.md",
-      "modifiedTime": "2026-11-28T14:50:27.559Z"
+      "modifiedTime": "2026-12-12T13:11:40.894Z"
     },
     {
       "queue_id": "Q-241",
@@ -3631,7 +3631,7 @@
         "mechanics"
       ],
       "cache_rel_path": "operator/combat/3.00.VehicularCombat.md",
-      "modifiedTime": "2026-11-28T09:00:03.404Z"
+      "modifiedTime": "2026-12-12T13:12:32.359Z"
     },
     {
       "queue_id": "Q-242",
@@ -3646,7 +3646,7 @@
         "disciplines"
       ],
       "cache_rel_path": "operator/4.00 METAPHYSICS.md",
-      "modifiedTime": "2026-11-28T22:52:37.249Z"
+      "modifiedTime": "2026-12-12T13:27:51.330Z"
     },
     {
       "queue_id": "Q-243",
@@ -3661,7 +3661,7 @@
         "disciplines"
       ],
       "cache_rel_path": "operator/metaphysics/4.00.SensoryManifestations.md",
-      "modifiedTime": "2026-11-28T10:34:20.337Z"
+      "modifiedTime": "2026-12-12T13:28:08.121Z"
     },
     {
       "queue_id": "Q-244",
@@ -3676,7 +3676,7 @@
         "disciplines"
       ],
       "cache_rel_path": "operator/metaphysics/4.00.Dimension.md",
-      "modifiedTime": "2026-11-28T12:22:39.923Z"
+      "modifiedTime": "2026-12-12T13:28:48.103Z"
     },
     {
       "queue_id": "Q-245",
@@ -3691,7 +3691,7 @@
         "disciplines"
       ],
       "cache_rel_path": "operator/metaphysics/4.00.Energy.md",
-      "modifiedTime": "2026-11-28T12:21:49.696Z"
+      "modifiedTime": "2026-12-10T21:25:07.272Z"
     },
     {
       "queue_id": "Q-246",
@@ -3706,7 +3706,7 @@
         "disciplines"
       ],
       "cache_rel_path": "operator/metaphysics/4.00.Entropy.md",
-      "modifiedTime": "2026-11-28T12:54:59.410Z"
+      "modifiedTime": "2026-12-12T13:29:44.930Z"
     },
     {
       "queue_id": "Q-247",
@@ -3721,7 +3721,7 @@
         "disciplines"
       ],
       "cache_rel_path": "operator/metaphysics/4.00.Illusion.md",
-      "modifiedTime": "2026-11-28T13:11:31.120Z"
+      "modifiedTime": "2026-12-12T13:30:30.930Z"
     },
     {
       "queue_id": "Q-248",
@@ -3736,7 +3736,7 @@
         "disciplines"
       ],
       "cache_rel_path": "operator/metaphysics/4.00.Matter.md",
-      "modifiedTime": "2026-11-28T14:14:31.191Z"
+      "modifiedTime": "2026-12-12T13:31:21.660Z"
     },
     {
       "queue_id": "Q-249",
@@ -3751,7 +3751,7 @@
         "disciplines"
       ],
       "cache_rel_path": "operator/metaphysics/4.00.Mental.md",
-      "modifiedTime": "2026-11-28T14:48:51.659Z"
+      "modifiedTime": "2026-12-12T13:31:48.411Z"
     },
     {
       "queue_id": "Q-250",
@@ -3766,7 +3766,7 @@
         "scene"
       ],
       "cache_rel_path": "architect/00.00 GM GUIDELINES.md",
-      "modifiedTime": "2026-11-28T22:54:00.365Z"
+      "modifiedTime": "2026-12-11T08:58:15.110Z"
     },
     {
       "queue_id": "Q-251",
@@ -3781,7 +3781,7 @@
         "universe"
       ],
       "cache_rel_path": "architect/02 ECONOMY AND WEALTH.md",
-      "modifiedTime": "2026-11-28T16:12:18.898Z"
+      "modifiedTime": "2026-12-11T08:58:39.346Z"
     },
     {
       "queue_id": "Q-252",
@@ -3795,7 +3795,7 @@
         "mechanics"
       ],
       "cache_rel_path": "architect/economy/02.Economy.UnifiedFieldTheory.md",
-      "modifiedTime": "2026-11-29T11:28:03.446Z"
+      "modifiedTime": "2026-12-11T09:12:14.437Z"
     },
     {
       "queue_id": "Q-253",
@@ -3810,7 +3810,7 @@
         "universe"
       ],
       "cache_rel_path": "architect/economy/02.Economy.InterstellarTrade.md",
-      "modifiedTime": "2026-11-28T18:36:44.161Z"
+      "modifiedTime": "2026-12-11T09:13:54.716Z"
     },
     {
       "queue_id": "Q-254",
@@ -3825,7 +3825,7 @@
         "universe"
       ],
       "cache_rel_path": "architect/05.00.CosmicEntities.md",
-      "modifiedTime": "2026-11-28T20:41:44.432Z"
+      "modifiedTime": "2026-12-11T08:58:46.682Z"
     },
     {
       "queue_id": "Q-255",
@@ -3841,7 +3841,7 @@
         "mechanics"
       ],
       "cache_rel_path": "architect/99. METAPHYSICS.md",
-      "modifiedTime": "2026-11-28T22:53:21.821Z"
+      "modifiedTime": "2026-12-11T08:59:06.510Z"
     },
     {
       "queue_id": "Q-256",
@@ -3856,7 +3856,7 @@
         "mechanics"
       ],
       "cache_rel_path": "architect/metaphysics/04.TheResonance.md",
-      "modifiedTime": "2026-11-28T22:53:43.607Z"
+      "modifiedTime": "2026-12-11T09:25:32.246Z"
     },
     {
       "queue_id": "Q-257",
@@ -3871,7 +3871,7 @@
         "invocations"
       ],
       "cache_rel_path": "architect/metaphysics/99.Metaphysics.InvocationMatrix.md",
-      "modifiedTime": "2026-11-28T22:50:26.833Z"
+      "modifiedTime": "2026-12-11T09:47:47.807Z"
     },
     {
       "queue_id": "Q-258",
@@ -3886,7 +3886,7 @@
         "meta-tech"
       ],
       "cache_rel_path": "architect/metaphysics/99.Metaphysics.MetaTechMatrix.md",
-      "modifiedTime": "2026-11-28T23:11:42.097Z"
+      "modifiedTime": "2026-12-12T15:13:51.303Z"
     },
     {
       "queue_id": "Q-259",
@@ -3901,7 +3901,7 @@
         "special_abilities"
       ],
       "cache_rel_path": "architect/99. MODULAR CHARACTER MATRIX.md",
-      "modifiedTime": "2026-11-29T00:12:56.682Z"
+      "modifiedTime": "2026-12-11T08:59:35.917Z"
     },
     {
       "queue_id": "Q-260",
@@ -3916,7 +3916,7 @@
         "special_abilities"
       ],
       "cache_rel_path": "architect/characters/99.Character.ModuleA.TierChassis.md",
-      "modifiedTime": "2026-11-29T01:18:40.201Z"
+      "modifiedTime": "2026-12-11T09:54:58.336Z"
     },
     {
       "queue_id": "Q-261",
@@ -3931,7 +3931,7 @@
         "special_abilities"
       ],
       "cache_rel_path": "architect/characters/99.Character.ModuleB.CompetencyRoles.md",
-      "modifiedTime": "2026-11-29T01:37:12.492Z"
+      "modifiedTime": "2026-12-11T09:57:27.399Z"
     },
     {
       "queue_id": "Q-262",
@@ -3946,7 +3946,7 @@
         "special_abilities"
       ],
       "cache_rel_path": "architect/characters/99.Character.ModuleC_E.BiologySoulLifepath.md",
-      "modifiedTime": "2026-11-29T01:52:55.517Z"
+      "modifiedTime": "2026-12-11T09:59:42.239Z"
     },
     {
       "queue_id": "Q-263",
@@ -3961,7 +3961,7 @@
         "special_abilities"
       ],
       "cache_rel_path": "architect/characters/99.Character.ModuleE.LifepathSchema.md",
-      "modifiedTime": "2026-11-29T02:04:53.140Z"
+      "modifiedTime": "2026-12-11T10:02:04.335Z"
     },
     {
       "queue_id": "Q-264",
@@ -3976,7 +3976,7 @@
         "special_abilities"
       ],
       "cache_rel_path": "architect/characters/99.Character.ModuleF_G.GenreAndVisuals.md",
-      "modifiedTime": "2026-11-29T08:21:20.850Z"
+      "modifiedTime": "2026-12-11T10:09:34.187Z"
     },
     {
       "queue_id": "Q-265",
@@ -3991,7 +3991,7 @@
         "special_abilities"
       ],
       "cache_rel_path": "architect/characters/04.03.BestiaryAndXenofauna.md",
-      "modifiedTime": "2026-11-29T08:45:23.514Z"
+      "modifiedTime": "2026-12-12T14:49:52.186Z"
     },
     {
       "queue_id": "Q-266",
@@ -4005,7 +4005,7 @@
         "companions"
       ],
       "cache_rel_path": "architect/99. MODULAR COMPANION MATRIX.md",
-      "modifiedTime": "2026-11-29T08:59:22.321Z"
+      "modifiedTime": "2026-12-12T15:35:26.977Z"
     },
     {
       "queue_id": "Q-267",
@@ -4019,7 +4019,7 @@
         "companions"
       ],
       "cache_rel_path": "architect/companions/99.Companion.FormPackages.md",
-      "modifiedTime": "2026-11-29T09:12:12.715Z"
+      "modifiedTime": "2026-12-12T14:52:09.530Z"
     },
     {
       "queue_id": "Q-268",
@@ -4033,7 +4033,7 @@
         "companions"
       ],
       "cache_rel_path": "architect/companions/99.Companion.FunctionAndExamples.md",
-      "modifiedTime": "2026-11-29T09:38:35.097Z"
+      "modifiedTime": "2026-12-12T14:53:08.565Z"
     },
     {
       "queue_id": "Q-269",
@@ -4048,7 +4048,7 @@
         "societies"
       ],
       "cache_rel_path": "architect/99. MODULAR FACTION MATRIX.md",
-      "modifiedTime": "2026-11-29T10:07:30.850Z"
+      "modifiedTime": "2026-12-11T09:00:38.859Z"
     },
     {
       "queue_id": "Q-270",
@@ -4064,7 +4064,7 @@
         "setting"
       ],
       "cache_rel_path": "architect/99. MODULAR PLANETARY MATRIX.md",
-      "modifiedTime": "2026-11-29T10:34:43.366Z"
+      "modifiedTime": "2026-12-11T09:00:59.418Z"
     },
     {
       "queue_id": "Q-271",
@@ -4080,7 +4080,7 @@
         "setting"
       ],
       "cache_rel_path": "architect/planetary/99.Planetary.AstrophysicsAndGeophysics.md",
-      "modifiedTime": "2026-11-29T10:50:05.666Z"
+      "modifiedTime": "2026-12-11T10:23:07.176Z"
     },
     {
       "queue_id": "Q-272",
@@ -4096,7 +4096,7 @@
         "setting"
       ],
       "cache_rel_path": "architect/planetary/99.Planetary.CivilizationAndEconomy.md",
-      "modifiedTime": "2026-11-29T11:26:09.816Z"
+      "modifiedTime": "2026-12-11T10:28:53.440Z"
     },
     {
       "queue_id": "Q-273",
@@ -4112,7 +4112,7 @@
         "setting"
       ],
       "cache_rel_path": "architect/planetary/99.Planetary.HazardsAndEncounters.md",
-      "modifiedTime": "2026-11-29T11:43:26.964Z"
+      "modifiedTime": "2026-12-11T10:30:54.422Z"
     },
     {
       "queue_id": "Q-274",
@@ -4128,7 +4128,7 @@
         "setting"
       ],
       "cache_rel_path": "architect/planetary/04.00.StarAtlasAndGazetteer.md",
-      "modifiedTime": "2026-11-29T12:07:39.940Z"
+      "modifiedTime": "2026-12-11T10:35:22.682Z"
     },
     {
       "queue_id": "Q-275",
@@ -4145,7 +4145,7 @@
         "species"
       ],
       "cache_rel_path": "architect/99. MODULAR SPECIES MATRIX.md",
-      "modifiedTime": "2026-11-29T12:33:50.716Z"
+      "modifiedTime": "2026-12-12T14:48:41.004Z"
     },
     {
       "queue_id": "Q-276",
@@ -4160,7 +4160,7 @@
         "species_movement"
       ],
       "cache_rel_path": "architect/species/99.Species.ChassisAndMovement.md",
-      "modifiedTime": "2026-11-29T12:49:23.554Z"
+      "modifiedTime": "2026-12-12T14:48:12.495Z"
     },
     {
       "queue_id": "Q-277",
@@ -4174,7 +4174,7 @@
         "trait"
       ],
       "cache_rel_path": "architect/species/99.Species.TraitsAndDisadvantages.md",
-      "modifiedTime": "2026-11-29T15:48:48.148Z"
+      "modifiedTime": "2026-12-11T10:41:08.876Z"
     },
     {
       "queue_id": "Q-278",
@@ -4189,7 +4189,7 @@
         "species"
       ],
       "cache_rel_path": "architect/species/04.03.01.DragonsCodex.md",
-      "modifiedTime": "2026-11-29T16:07:56.329Z"
+      "modifiedTime": "2026-12-11T10:43:06.745Z"
     },
     {
       "queue_id": "Q-279",
@@ -4209,7 +4209,7 @@
         "mechanics"
       ],
       "cache_rel_path": "architect/99. TECHNOLOGY.md",
-      "modifiedTime": "2026-11-29T17:43:15.964Z"
+      "modifiedTime": "2026-12-12T15:10:13.827Z"
     },
     {
       "queue_id": "Q-280",
@@ -4223,7 +4223,7 @@
         "mechanics"
       ],
       "cache_rel_path": "architect/technology/core/99.Tech.Levels.md",
-      "modifiedTime": "2026-11-29T18:34:40.040Z"
+      "modifiedTime": "2026-12-11T10:57:35.600Z"
     },
     {
       "queue_id": "Q-281",
@@ -4237,7 +4237,7 @@
         "mechanics"
       ],
       "cache_rel_path": "architect/technology/core/99.Tech.CivilizationDomains.md",
-      "modifiedTime": "2026-11-29T19:18:56.273Z"
+      "modifiedTime": "2026-12-11T11:01:07.969Z"
     },
     {
       "queue_id": "Q-282",
@@ -4251,7 +4251,7 @@
         "mechanics"
       ],
       "cache_rel_path": "architect/technology/core/06.AetheriumAndAetherite.md",
-      "modifiedTime": "2026-11-29T19:50:39.614Z"
+      "modifiedTime": "2026-12-11T11:03:23.347Z"
     },
     {
       "queue_id": "Q-283",
@@ -4265,7 +4265,7 @@
         "mechanics"
       ],
       "cache_rel_path": "architect/technology/core/06.PolyMatterAndPicotech.md",
-      "modifiedTime": "2026-11-29T20:03:47.347Z"
+      "modifiedTime": "2026-12-11T11:05:16.341Z"
     },
     {
       "queue_id": "Q-284",
@@ -4279,7 +4279,7 @@
         "architecture"
       ],
       "cache_rel_path": "architect/technology/architecture/99.Tech.Architecture.ForgeProtocol.md",
-      "modifiedTime": "2026-11-29T20:27:04.410Z"
+      "modifiedTime": "2026-12-11T11:06:50.713Z"
     },
     {
       "queue_id": "Q-285",
@@ -4293,7 +4293,7 @@
         "architecture"
       ],
       "cache_rel_path": "architect/technology/architecture/99.Tech.Architecture.ComponentCatalog.md",
-      "modifiedTime": "2026-11-29T20:42:08.320Z"
+      "modifiedTime": "2026-12-11T15:55:52.459Z"
     },
     {
       "queue_id": "Q-286",
@@ -4307,7 +4307,7 @@
         "architecture"
       ],
       "cache_rel_path": "architect/technology/architecture/99.Tech.Architecture.MobileAndVFT.md",
-      "modifiedTime": "2026-11-29T20:54:40.536Z"
+      "modifiedTime": "2026-12-12T15:11:06.695Z"
     },
     {
       "queue_id": "Q-287",
@@ -4321,7 +4321,7 @@
         "architecture"
       ],
       "cache_rel_path": "architect/technology/architecture/99.Tech.Architecture.ExamplesAndSkins.md",
-      "modifiedTime": "2026-11-29T21:29:45.538Z"
+      "modifiedTime": "2026-12-11T16:03:34.186Z"
     },
     {
       "queue_id": "Q-288",
@@ -4335,7 +4335,7 @@
         "armoring"
       ],
       "cache_rel_path": "architect/technology/armor/99.Tech.Armor.DesignAndCatalog.md",
-      "modifiedTime": "2026-11-29T23:27:02.161Z"
+      "modifiedTime": "2026-12-12T15:02:52.368Z"
     },
     {
       "queue_id": "Q-289",
@@ -4349,7 +4349,7 @@
         "armoring"
       ],
       "cache_rel_path": "architect/technology/armor/99.Tech.Armor.EconomyAndExemplars.md",
-      "modifiedTime": "2026-11-29T23:43:40.192Z"
+      "modifiedTime": "2026-12-11T16:33:48.316Z"
     },
     {
       "queue_id": "Q-290",
@@ -4363,7 +4363,7 @@
         "augmentations"
       ],
       "cache_rel_path": "architect/technology/augmentations/99.Tech.Augmentations.Cybernetic.md",
-      "modifiedTime": "2026-11-30T00:06:45.780Z"
+      "modifiedTime": "2026-12-12T15:11:51.558Z"
     },
     {
       "queue_id": "Q-291",
@@ -4377,7 +4377,7 @@
         "augmentations"
       ],
       "cache_rel_path": "architect/technology/augmentations/99.Tech.Augmentations.Biological.md",
-      "modifiedTime": "2026-11-30T00:28:05.319Z"
+      "modifiedTime": "2026-12-12T15:12:12.185Z"
     },
     {
       "queue_id": "Q-292",
@@ -4391,7 +4391,7 @@
         "augmentations"
       ],
       "cache_rel_path": "architect/technology/augmentations/99.Tech.Augmentations.Metaphysical.md",
-      "modifiedTime": "2026-11-30T03:32:36.844Z"
+      "modifiedTime": "2026-12-11T17:14:24.351Z"
     },
     {
       "queue_id": "Q-293",
@@ -4405,7 +4405,7 @@
         "gear"
       ],
       "cache_rel_path": "architect/technology/equipment/99.Tech.Equipment.Framework.md",
-      "modifiedTime": "2026-11-30T03:55:38.071Z"
+      "modifiedTime": "2026-12-12T15:08:39.167Z"
     },
     {
       "queue_id": "Q-294",
@@ -4419,7 +4419,7 @@
         "gear"
       ],
       "cache_rel_path": "architect/technology/equipment/99.Tech.Equipment.SystemsAndMastercrafting.md",
-      "modifiedTime": "2026-11-30T04:20:52.118Z"
+      "modifiedTime": "2026-12-12T15:09:27.982Z"
     },
     {
       "queue_id": "Q-295",
@@ -4433,7 +4433,7 @@
         "mecha"
       ],
       "cache_rel_path": "architect/technology/mecha/99.Tech.Mecha.ForgeProtocol.md",
-      "modifiedTime": "2026-11-30T05:22:17.564Z"
+      "modifiedTime": "2026-12-12T15:12:43.614Z"
     },
     {
       "queue_id": "Q-296",
@@ -4447,7 +4447,7 @@
         "mecha"
       ],
       "cache_rel_path": "architect/technology/mecha/99.Tech.Mecha.ComponentsAndWeapons.md",
-      "modifiedTime": "2026-11-30T05:41:41.504Z"
+      "modifiedTime": "2026-12-11T20:37:57.850Z"
     },
     {
       "queue_id": "Q-297",
@@ -4461,7 +4461,7 @@
         "mecha"
       ],
       "cache_rel_path": "architect/technology/mecha/99.Tech.Mecha.AutomataAndGear.md",
-      "modifiedTime": "2026-11-30T06:07:49.836Z"
+      "modifiedTime": "2026-12-12T15:13:11.197Z"
     },
     {
       "queue_id": "Q-298",
@@ -4475,7 +4475,7 @@
         "weaponry"
       ],
       "cache_rel_path": "architect/technology/weaponry/99.Tech.Weaponry.ForgeProtocol.md",
-      "modifiedTime": "2026-11-30T06:34:56.209Z"
+      "modifiedTime": "2026-12-12T15:04:39.516Z"
     },
     {
       "queue_id": "Q-299",
@@ -4489,7 +4489,7 @@
         "weaponry"
       ],
       "cache_rel_path": "architect/technology/weaponry/99.Tech.Weaponry.Catalog.md",
-      "modifiedTime": "2026-11-30T07:17:23.738Z"
+      "modifiedTime": "2026-12-11T21:29:00.384Z"
     },
     {
       "queue_id": "Q-300",
@@ -4501,7 +4501,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "architect/schemas/99.Schema.OperatorCharacter.md",
-      "modifiedTime": "2026-11-30T08:02:23.794Z"
+      "modifiedTime": "2026-12-11T14:25:18.457Z"
     },
     {
       "queue_id": "Q-301",
@@ -4513,7 +4513,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "architect/schemas/99.Schema.EquipmentAndWeaponry.md",
-      "modifiedTime": "2026-11-30T08:24:08.129Z"
+      "modifiedTime": "2026-12-12T15:21:00.683Z"
     },
     {
       "queue_id": "Q-302",
@@ -4525,7 +4525,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "architect/schemas/99.Schema.MechaAndAutomata.md",
-      "modifiedTime": "2026-11-30T08:41:22.264Z"
+      "modifiedTime": "2026-12-12T15:21:39.252Z"
     },
     {
       "queue_id": "Q-303",
@@ -4537,7 +4537,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "architect/schemas/99.Schema.ArchitectureAndBase.md",
-      "modifiedTime": "2026-11-30T12:57:57.038Z"
+      "modifiedTime": "2026-12-11T14:32:49.866Z"
     },
     {
       "queue_id": "Q-304",
@@ -4549,7 +4549,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "architect/schemas/99.Schema.PlanetarySystem.md",
-      "modifiedTime": "2026-11-30T13:10:32.996Z"
+      "modifiedTime": "2026-12-11T14:33:46.604Z"
     },
     {
       "queue_id": "Q-305",
@@ -4561,7 +4561,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "architect/schemas/99.Schema.BastionLinterAndValidator.md",
-      "modifiedTime": "2026-11-30T13:39:41.196Z"
+      "modifiedTime": "2026-12-12T15:41:17.836Z"
     },
     {
       "queue_id": "Q-306",
@@ -4573,7 +4573,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "00.00 MASTER CODEX INDEX.md",
-      "modifiedTime": "2026-11-30T14:13:55.797Z"
+      "modifiedTime": "2026-12-12T18:43:38.078Z"
     },
     {
       "queue_id": "Q-307",
@@ -4585,7 +4585,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "00.01 BASTION SYSTEM PROMPT & ROUTING MANIFEST.md",
-      "modifiedTime": "2026-11-30T15:11:41.695Z"
+      "modifiedTime": "2026-12-12T18:40:23.225Z"
     },
     {
       "queue_id": "Q-308",
@@ -4597,7 +4597,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "00.00 README.md",
-      "modifiedTime": "2026-11-30T15:34:22.264Z"
+      "modifiedTime": "2026-12-12T18:41:06.790Z"
     }
   ]
 }

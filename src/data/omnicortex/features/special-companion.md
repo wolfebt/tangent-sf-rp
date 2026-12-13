@@ -23,13 +23,24 @@ description: >-
   beast, synthetic service drone, or bonded mount (99. MODULAR COMPANION
   MATRIX).
 benefit: >-
-  You gain a loyal NPC Cohort ally constructed on a 40 Character Point (40 CP)
-  point-buy budget (15 CP Form Package + 25 CP Function Package in 99. MODULAR
-  COMPANION MATRIX).
+  You gain 40 Character Points (40 CP) of Companion Capacity per Stage (Capacity
+  = 40 CP × Stage) governed by 99. MODULAR COMPANION MATRIX (Q-266) and LAW-59 /
+  RIP-101. Bond any creature from 04.03.BestiaryAndXenofauna (Q-265),
+  99.Companion.FormPackages (Q-267 Quick-Template Bestiary Annex), or
+  custom-built via 99. MODULAR SPECIES MATRIX (Q-275/Q-276) + the NPC & Creature
+  Adjustment Table whose Base Build CP <= Companion Capacity. Any unspent
+  Capacity (Union Surplus CP = Capacity - Creature Base Build CP) may be spent
+  at Universal Straight CP rates on Union Aspects (extra Skills, Attributes,
+  Features, or Union Aspect Kits in Q-268). Operators may also outfit or empower
+  their Companion with external Owner-Granted Assets: technological
+  gear/cyberware funded via Operator EUFT Credits (Ꞓ) / WS within creature UDU
+  Slot limits (LAW-13), and metaphysical buffs/tethers funded via the Operator's
+  Essence Pool (0 KP per LAW-20).
 effect: >-
-  Gain a loyal biological, synthetic, or tech Companion Cohort built on 40 CP
-  (15 CP Form + 25 CP Function; +10 CP upgrade or extra 40 CP Companion per
-  extra rank)
+  Gain 40 CP of Companion Capacity per Stage (Capacity = 40 CP × Stage) to bond
+  Bestiary or Species-Engine creatures (Base Build CP <= Capacity); unspent
+  Capacity becomes Union Surplus CP for training and bond aspects, plus
+  owner-granted Tech/Meta assets (LAW-59 / RIP-101)
 costs:
   cp: 3
   bp: 3
@@ -43,15 +54,33 @@ modifiers: []
 keywords: 'companion, special, special-feature, unlocked, access, bio-construct'
 negative_keywords: 'incompetent, untrained, vulnerable'
 mechanic: >-
-  You gain a loyal NPC Cohort ally constructed on a **40 Character Point (40
-  CP)** point-buy budget (**15 CP Form Package + 25 CP Function Package** in 99.
-  MODULAR COMPANION MATRIX).
+  You gain **40 Character Points (40 CP) of Companion Capacity** per Stage
+  (**Capacity = 40 CP × Stage**) governed by 99. MODULAR COMPANION MATRIX
+  (Q-266) and LAW-59 / RIP-101. Bond any creature from
+  04.03.BestiaryAndXenofauna (Q-265), 99.Companion.FormPackages (Q-267
+  Quick-Template Bestiary Annex), or custom-built via 99. MODULAR SPECIES MATRIX
+  (Q-275/Q-276) + the NPC & Creature Adjustment Table whose **Base Build CP <=
+  Companion Capacity**. Any unspent Capacity (**Union Surplus CP = Capacity -
+  Creature Base Build CP**) may be spent at Universal Straight CP rates on
+  **Union Aspects** (extra Skills, Attributes, Features, or Union Aspect Kits in
+  Q-268). Operators may also outfit or empower their Companion with external
+  **Owner-Granted Assets**: technological gear/cyberware funded via Operator
+  EUFT Credits (Ꞓ) / WS within creature UDU Slot limits (LAW-13), and
+  metaphysical buffs/tethers funded via the Operator's Essence Pool (0 KP per
+  LAW-20).
 rules: >-
-  **Ranked & Multiple:** Selecting *Companion* additional times may either
-  **upgrade an existing Companion's Cohort budget by +10 CP per extra rank**
-  (matching 00.02 BASTION CORE FORMULAS & ERRATA ENGINE and 99. MODULAR
-  COMPANION MATRIX, stacking with the +20 CP / +10 CP / +10 CP bond upgrades
-  below) OR grant **an additional independent 40 CP Companion**.
+  **Ranked & Multiple:** Each additional Stage purchased in *Companion* adds
+  **+40 CP** linearly to your **Companion Capacity** (Stage 2 = 80 CP, Stage 3 =
+  120 CP, etc.), which may be invested in a single higher-CP creature, expanded
+  Union Surplus CP, or split across multiple smaller creatures whose combined
+  Base Build CP + Union Surplus CP does not exceed your total Capacity. **Staged
+  Size Gate & Garaging Governance (LAW-59):** All creatures and mecha obey
+  canonical 14-tier Garaging Rules (1.10 SCALING / LAW-57) for transport,
+  starships, and interior access. Companion Size is additionally gated by
+  Feature Stage: **Stage 1–2** allows up to **Large** (<= 2 Mounts), **Stage 3**
+  unlocks **Huge** (5 Mounts), **Stage 4** unlocks **Gargantuan** (10 Mounts / 1
+  Module), and **Stage 5+** unlocks +1 Size Step per Stage (Colossal at Stage 5,
+  etc., subject to Architect hangar and campaign clearance).
 source_doc: operator/features/1.08.SpecialFeatures
 schema_version: v6.309
 ---
@@ -65,7 +94,7 @@ schema_version: v6.309
 The character is accompanied by a fiercely loyal follower, tamed xenofauna beast, synthetic service drone, or bonded mount (99. MODULAR COMPANION MATRIX).
 
 ## Mechanics & Benefit
-You gain a loyal NPC Cohort ally constructed on a **40 Character Point (40 CP)** point-buy budget (**15 CP Form Package + 25 CP Function Package** in 99. MODULAR COMPANION MATRIX).
+You gain **40 Character Points (40 CP) of Companion Capacity** per Stage (**Capacity = 40 CP × Stage**) governed by 99. MODULAR COMPANION MATRIX (Q-266) and LAW-59 / RIP-101. Bond any creature from 04.03.BestiaryAndXenofauna (Q-265), 99.Companion.FormPackages (Q-267 Quick-Template Bestiary Annex), or custom-built via 99. MODULAR SPECIES MATRIX (Q-275/Q-276) + the NPC & Creature Adjustment Table whose **Base Build CP <= Companion Capacity**. Any unspent Capacity (**Union Surplus CP = Capacity - Creature Base Build CP**) may be spent at Universal Straight CP rates on **Union Aspects** (extra Skills, Attributes, Features, or Union Aspect Kits in Q-268). Operators may also outfit or empower their Companion with external **Owner-Granted Assets**: technological gear/cyberware funded via Operator EUFT Credits (Ꞓ) / WS within creature UDU Slot limits (LAW-13), and metaphysical buffs/tethers funded via the Operator's Essence Pool (0 KP per LAW-20).
 
 ## Special Rules
-**Ranked & Multiple:** Selecting *Companion* additional times may either **upgrade an existing Companion's Cohort budget by +10 CP per extra rank** (matching 00.02 BASTION CORE FORMULAS & ERRATA ENGINE and 99. MODULAR COMPANION MATRIX, stacking with the +20 CP / +10 CP / +10 CP bond upgrades below) OR grant **an additional independent 40 CP Companion**.
+**Ranked & Multiple:** Each additional Stage purchased in *Companion* adds **+40 CP** linearly to your **Companion Capacity** (Stage 2 = 80 CP, Stage 3 = 120 CP, etc.), which may be invested in a single higher-CP creature, expanded Union Surplus CP, or split across multiple smaller creatures whose combined Base Build CP + Union Surplus CP does not exceed your total Capacity. **Staged Size Gate & Garaging Governance (LAW-59):** All creatures and mecha obey canonical 14-tier Garaging Rules (1.10 SCALING / LAW-57) for transport, starships, and interior access. Companion Size is additionally gated by Feature Stage: **Stage 1–2** allows up to **Large** (<= 2 Mounts), **Stage 3** unlocks **Huge** (5 Mounts), **Stage 4** unlocks **Gargantuan** (10 Mounts / 1 Module), and **Stage 5+** unlocks +1 Size Step per Stage (Colossal at Stage 5, etc., subject to Architect hangar and campaign clearance).

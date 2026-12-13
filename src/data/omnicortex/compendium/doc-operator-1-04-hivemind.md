@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","factions","1.04.hivemind","mechanics"]
-updatedAt: "2026-12-09T06:47:28.619Z"
+updatedAt: "2026-12-13T11:10:30.948Z"
 costs:
   bp: 0
   credits: 0
@@ -38,20 +38,22 @@ sockets:
   allocated: []
 ---
 
-# **1.04.HiveMind — Secondary Faction 09: Hive Mind Collective (+2 WS)**
+
+
+# ***1.04.HIVEMIND***
+
+## ***SECONDARY FACTION 09: HIVE MIND COLLECTIVE (+2 WS)***
 
 **Compendium Navigation & Canonical Authority**
 
 * **Document Classification:** Q-143 — \[SECONDARY FACTION MODULE 09 OF 25 — FACTION MODULE 26 OF 42 — CLEAN EDITION\]  
 * **Parent Chapter Hub, Gestalt Contrasts & Subfolder Scope:** [1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit) (Q-117) \| **Sovereign Steered Star-Hive Contrast:** [1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit) (Q-123) \| **Synthetic Machine Gestalt Contrasts:** [1.04.MekanCollective](https://docs.google.com/document/d/1fOplQ-PhzgrZxUFrZayxa0YyUwmHoXHZndp5h044wUA/edit) (Q-124) & [1.04.SentientIntelligence](https://docs.google.com/document/d/1wUTvG-XovAP2PXegLG9x43w_2c8CJVLTUzdpIPRp7sM/edit) (Q-153) \| **Symbiotic Empathic Contrast:** [1.04.AuluranClans](https://docs.google.com/document/d/1SdnBpewbJl5vpFN3LlJW0XsvwO4RAs9QhIBVgmEj69M/edit) (Q-119) \| **Compendium Directory:** [operator/factions/secondary/](https://drive.google.com/drive/folders/1BB9GdihzlSpYexL8NXP01HtxIOBiWVfL)  
-* **Canonical Mechanical, Species & Forge Authorities:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) \| [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) \| [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit) \| [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit) \| [1.02 ARCHETYPES](https://docs.google.com/document/d/1iBQfvuKzAmL7JBWbYlK6MgLV8a41R9nJnTornzRSvAI/edit) \| [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022) \| [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) \| [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) \| [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit) \| [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit) \| [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit) \| [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit)  
-* **Scope & Authority Reference:** All core resolution mechanics (2d10 \+ Skill Rank \+ Attribute Modifier \+ Situational Modifiers vs. CR, Defender Wins All Opposed Combat Ties, Natural 2 Fumble \= Base Score \- 10), 150 CP Operator creation (80-CP Archetype Chassis \+ 70-CP Customization Budget), 60 SP 0-CP Background Skill allocations (20 SP Faction \+ 20 SP Origin \+ 20 SP Occupation; Base Skill Creation Cap Rank 11), 6 Free Background Traits (2 Faction \+ 2 Origin \+ 2 Occupation at 0 CP; extra traits 1 CP each), 4 \-1 CP Recommended Features (2 CP instead of 3 CP, minimum 1 CP), biological Base 30 Vitality / Base 30 Health and Construct Base 60 Structure Points (SP) (+5 per 1 CP, zero Stamina scaling; Stamina Base Toughness to a 0 floor), Essence-only metaphysical channeling (0 KP Karma spent on Metaphysics per LAW-20), Cross-Domain Diminishing Returns Armor Stacking (Highest\_DR \+ sum(ceil(Additional\_Layer\_DR / 5))), EUFT Credit valuation, and centralized HI-FI INK visual prompt assembly follow [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) and [1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit) Section I without duplication.
+* **Canonical Mechanical, Species & Forge Authorities:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) \| [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) \| [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit) \| [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit) \| [1.02 ARCHETYPES](https://docs.google.com/document/d/1iBQfvuKzAmL7JBWbYlK6MgLV8a41R9nJnTornzRSvAI/edit) \| [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022) \| [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) \| [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) \| [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit) \| [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit) \| [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit) \| [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit)  
+* **Scope & Authority Reference:** All core resolution mechanics (2d10 \+ Skill Rank \+ Attribute Modifier \+ Situational Modifiers vs. CR, Defender Wins All Opposed Combat Ties, Natural 2 Fumble \= Base Score \- 10), 150 CP Operator creation (Optional 80-CP Suggested Archetype Guidance Package \[LAW-58\] \+ 70-CP Customization Budget, or 150 CP Concept-Driven Free-Build), 60 SR 0-CP Background Skill allocations (20 SR Faction \+ 20 SR Origin \+ 20 SR Occupation; Base Skill Creation Cap Rank 11), 6 Free Background Traits (2 Faction \+ 2 Origin \+ 2 Occupation at 0 CP; extra traits 1 CP each), 4 \-1 CP Recommended Features (2 CP instead of 3 CP, minimum 1 CP), biological Base 30 Vitality / Base 30 Health and Construct Base 60 Structure Points (SP) (+5 per 1 CP, zero Stamina scaling; Stamina Base Toughness to a 0 floor), Essence-only metaphysical channeling (0 KP Karma spent on Metaphysics per LAW-20), Cross-Domain Diminishing Returns Armor Stacking (Highest\_DR \+ sum(ceil(Additional\_Layer\_DR / 5))), EUFT Credits (Ꞓ) valuation, and centralized Tri-Modal HI-FI visual prompt assembly follow [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) and [1.04 FACTIONS](https://docs.google.com/document/d/1m_ex978znpLv89vwV3UIhMGnWCRrZcUNsaTgFFc8OCA/edit) Section I without duplication.
 
-# **I. Executive Summary & Canonical Operational Matrix**
+# ***I. EXECUTIVE SUMMARY & CANONICAL OPERATIONAL MATRIX***
 
 **1.04.HiveMind** defines the modular **Secondary Faction** framework for biological Overmind swarms, telepathic synapse broods, localized eusocial moons, and severed-drone or envoy-caste Operators—relentless collective super-organisms where thousands of bodies act as cells of a single unified consciousness.
-
-* 
 
 | Operational Parameter | Canonical Hive Mind Collective Baseline & Customization Scope |
 | :---- | :---- |
@@ -62,18 +64,18 @@ sockets:
 | **Prominent Species (LAW-33)** | Insectoid, Eusocial, or Biologically/Psionically Assimilated clades across [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Riezen feral swarms, splinter Kitin broods, Davae & Danai gestalts, Synthetic Swarms, Plasm/Eakren hosts, and eusocial Qeric/Weti colonies; see Section II.4 Lineage Matrix) |
 | **Capital / Key World** | Variable (Entirely assimilated hive-worlds, hollowed-out resin moons, or living organic brood-cruisers) |
 | **Driving Mandate & Motto** | *"Expand the hive, assimilate compatible biomass and genetic traits, eliminate existential threats, and ensure the unbroken survival of the collective consciousness."* \| *"We are one. You will be too."* |
-| **Faction Package (0 CP)** | Dual-Mode **20 SP** Skill Package (Preset A, Preset B, or Open 4–5 Any-Category Bio-Caste Allocation; Rank 11 Creation Cap) \+ **2 Free Faction Traits** (0 CP) \+ **17 Consolidated \-1 CP Recommended Features** (+ Open Caste Slot) \+ **12 Mapped 80-CP Bio-Castes** |
-| **HI-FI INK Aesthetic Key** | Symmetrical hexagonal resin galleries, synchronized multi-limbed chitinous drones, glowing hive-red or eerie psychic-violet eyes, and organic slime-green nutrient veins |
+| **Faction Package (0 CP)** | Dual-Mode **20 SR** Skill Package (Preset A, Preset B, or Open 4–5 Any-Category Bio-Caste Allocation; Rank 11 Creation Cap) \+ **2 Free Faction Traits** (0 CP) \+ **17 Consolidated \-1 CP Recommended Features** (+ Open Caste Slot) \+ **12 Mapped Optional 80-CP Bio-Castes (LAW-58)** |
+| **Tri-Modal HI-FI Aesthetic Key** | Symmetrical hexagonal resin galleries, synchronized multi-limbed chitinous drones, glowing hive-red or eerie psychic-violet eyes, and organic slime-green nutrient veins |
 
-# **II. Unabridged Faction Description, Core Identity, Sociological Profile & Swarm Lineage Matrix**
+# ***II. UNABRIDGED FACTION DESCRIPTION, CORE IDENTITY, SOCIOLOGICAL PROFILE & SWARM LINEAGE MATRIX***
 
-## **1\. Detailed Faction Description**
+## ***1\. DETAILED FACTION DESCRIPTION***
 
 * **Overview:** Characterized by an overarching collective consciousness in which individual members are wholly subservient to the gestalt mind's survival, expansion, or assimilation imperatives. Inside an intact swarm, drones possess no independent concept of personal ego, operating as cells of a single, relentless super-organism—while playable Operators typically arise from semi-autonomous scout/envoy bio-castes or drones severed from the Overmind's psychic chorus who now transfer their pack-synapse instincts onto their crew.  
 * **Key Themes:** The Swarm, Loss of Individuality, Relentless Expansion, Biological Assimilation, Severed Gestalt Identity.  
 * **Relationship to Others:** Expanding Hive Minds pose an existential threat to individualistic societies; non-aggressive or localized hives remain inscrutable isolationists communicating only through purpose-grown envoy nodes.
 
-## **2\. Core Identity**
+## ***2\. CORE IDENTITY***
 
 * **Official Designation:** *The Swarm / The Overmind (or custom brood designations such as The Chitinous Chorus, Brood-Cluster Keth, or The Gestalt Lattice)*  
 * **Colloquialisms:** The Bugs / The Collective / The Plague  
@@ -82,7 +84,7 @@ sockets:
 * **Driving Mandate:** Expand the hive, assimilate compatible biomass and genetic traits, eliminate existential threats, and ensure the unbroken survival of the collective consciousness.  
 * **Motto:** *"We are one. You will be too."*
 
-## **3\. Sociological Profile, Strategic Assets & Military Doctrine (TL 3 / ML 4 \| \+2 WS)**
+## ***3\. SOCIOLOGICAL PROFILE, STRATEGIC ASSETS & MILITARY DOCTRINE (TL 3 / ML 4 \| \+2 WS)***
 
 * **Ideology & Culture:** Single-minded, ruthless, ruthlessly efficient, unified, adaptive, and tireless. Individual ambition, vanity, and cowardice simply do not exist inside the link.  
 * **Social Structure:** Specialized biological castes—Queens, Synapse Nodes, Warriors, Architects, Caretakers, Hunters, and Drones—guided seamlessly by a unified telepathic and pheromonal Overmind.  
@@ -101,7 +103,7 @@ sockets:
   * Catastrophic disorientation, feral infighting, or paralysis if a localized Queen or Synapse Node is assassinated or jammed.  
 * **Military Doctrine:** Overwhelming multi-vector attrition, perfectly synchronized swarm encirclements, subterranean tunnel breaches, and complete disregard for individual drone casualties so long as biomass is reclaimed afterward.
 
-## **4\. Sovereign Gestalt Contrasts, Playable Envoy vs. Severed-Node Framing & Swarm Lineage Matrix (LAW-23, LAW-31 & LAW-33)**
+## ***4\. SOVEREIGN GESTALT CONTRASTS, PLAYABLE ENVOY VS. SEVERED-NODE FRAMING & SWARM LINEAGE MATRIX (LAW-23, LAW-31 & LAW-33)***
 
 Per [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (LAW-33), Hive Mind Collective Operators deduct the single fixed Character Point (CP) cost of their chosen clade from the 70-CP Customization Budget:
 
@@ -117,29 +119,29 @@ Per [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJ
 | [1.03.Qeric](https://docs.google.com/document/d/1rburfhltc-UJKBmBL6OcoNsR7ECj-L0Ck1kxD5-NsHE/edit) & [1.03.Weti](https://docs.google.com/document/d/1zRlP8rUyfn9FcCKuhw7xwOXqEkxmFd7t8aicEua4ioE/edit) | **20 CP / 19 CP** | Small 6-limbed patagia gliders with *Uncanny Scent* (Qeric) and Tiny (\~2 ft / 0.61 m, \-2 CR x0.50 gear) eusocial tunnel climbers (Weti). | Pheromone Trail-Scouts, Resin-Gallery Maintenance Workers, and Subterranean Sappers. |
 | Psionically Assimilated [1.03.Humans.Base](https://docs.google.com/document/d/1WjWmIc1AfirUAB7L-cKs-bHLoidLIxWTaVmglLpwPXM/edit) & [1.03.Humans.Chimera](https://docs.google.com/document/d/19cnauNxkBNdPKY5IikF_r0mthrRxnZhBlMpaBJ6kd9w/edit) | **14 CP / 18 CP** | Captured frontier colonists or chitin-spliced hybrids reclaimed from Overmind neural-webbing (*Mutation \[3 CP\]* \+ 2 Bio Features). | Reclaimed Assimilated Hosts, Hybrid Brood-Speakers, and Severed Survivor Operatives. |
 
-# **III. Operator Creation Mechanics (20 SP Package, 2 Free Traits, 17 Features & 12 Bio-Castes)**
+# ***III. OPERATOR CREATION MECHANICS (20 SR PACKAGE, 2 FREE TRAITS, 17 FEATURES & 12 BIO-CASTES)***
 
-## **1\. Dual-Mode Faction Skill Package (20 Skill Points at 0 CP)**
+## ***1\. DUAL-MODE FACTION SKILL PACKAGE (20 SKILL RANKS AT 0 CP)***
 
-Operators originating from **09\. Hive Mind Collective** allocate **20 SP at 0 CP** using **Preset A**, **Preset B**, or the **Open 20-SP Any-Category Bio-Caste Choice-Bank**. Individual background allocations assign 1 to 5 SP per skill, stacking with Origin (20 SP), Occupation (20 SP), and 80-CP Archetype ranks up to the global **Character Creation Cap of Base Skill Rank 11** (LAW-05; Skill Specializations require **Base Skill Rank 6+** at 1 SP/CP per rank):
+Operators originating from **09\. Hive Mind Collective** allocate **20 SR at 0 CP** using **Preset A**, **Preset B**, or the **Open 20-SR Any-Category Bio-Caste Choice-Bank**. Individual background allocations assign 1 to 5 SR per skill, stacking with Origin (20 SR), Occupation (20 SR), and Archetype ranks (or 150 CP Free-Build allocations per LAW-58) up to the global **Character Creation Cap of Base Skill Rank 11** (LAW-05; Skill Specializations require **Base Skill Rank 6+** at 1 SR/CP per rank):
 
-* **Preset A — Psychic Synapse & Gestalt Node (20 SP at 0 CP):**  
-  * **1\. Attune (+5):** Opening and sustaining the hive's telepathic chorus and resisting psionic feedback cascades ([1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit); Perception Base INT \+ WIS per LAW-17, exempt from 2 x ML Focus cap up to Rank 11 per LAW-15).  
+* **Preset A — Psychic Synapse & Gestalt Node (20 SR at 0 CP):**  
+  * **1\. Attune (+5):** Opening and sustaining the hive's telepathic chorus and resisting psionic feedback cascades ([1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit); exempt from 2 x ML Focus cap up to Rank 11 per LAW-15).  
   * **2\. Discipline (Mental) (+5):** Gestalt telepathy, synaptic command relays, mind-link coordination, and psychic suppression *(capped at Rank 6 at default ML 3 or Rank 8 at ML 4 per LAW-15; 0 KP Essence-only per LAW-20)*.  
-  * **3\. Alertness (+4):** Distributed multi-angle threat detection via compound eyes, antennae vibrations, and pheromones *(INT \+ WIS per LAW-17)*.  
+  * **3\. Alertness (+4):** Distributed multi-angle threat detection via compound eyes, antennae vibrations, and pheromones *(WIS \+ Skill Rank \+ INT bonus/penalty per LAW-44 WIS Perception Track)*.  
   * **4\. Athletics (+3):** Tireless resin-wall scaling, tunnel burrowing sprints, and synchronized swarm bounding *(pairs with LAW-22 Climber / Runner)*.  
   * **5\. Unarmed (+3):** Striking seamlessly with mandibles, tearing claws, and forearm chitin blades.  
-* **Preset B — Frontline Warrior & Bio-Hunter (Codex Variant — 20 SP at 0 CP):**  
+* **Preset B — Frontline Warrior & Bio-Hunter (Codex Variant — 20 SR at 0 CP):**  
   * **1\. Athletics (+5):** Relentless overland pursuit, vertical breach climbing, and tireless swarm charges.  
   * **2\. Unarmed or Melee (+5):** Close-quarters slaughter with natural chitinous weaponry or living bone-cleavers *(normalizing legacy Codex Combat)*.  
   * **3\. Knowledge (Survival) (+4):** Tracking prey by chemical spoor, harvesting frontier biomass, and navigating subterranean hive-tunnels *(normalizing legacy Codex Survival)*.  
   * **4\. Alertness (+3):** Catching micro-vibrations, thermal signatures, and alarm pheromones before ambushes land.  
   * **5\. Stealth (+3):** Stalking silently through resin vents, organic webbing, and darkened hull breaches.  
-* **Open 20-SP Bio-Caste Choice-Bank & TL 3 / ML 4 Upgrade Suggestion (LAW-15, LAW-20, LAW-32 & LAW-34):**  
-  * **1\. Open Any-Category Bio-Caste Choice-Bank (Codex Caste Breeding Rule):** Reflecting specialized biological caste genesis, Hive Mind Operators may distribute 20 SP (1–5 SP per skill, up to Creation Cap Rank 11\) across **4 to 5 canonical skills from ANY skill category** suited to their bred caste (such as Vocation \[Architect / Resin-Shaper\], Knowledge \[Science — Biotech\], Knowledge \[Medicine\], Knowledge \[Nature\], Disguise, Bluff, Insight, Ranged \[Bio-Spines\], or Defense).  
+* **Open 20-SR Bio-Caste Choice-Bank & TL 3 / ML 4 Upgrade Suggestion (LAW-15, LAW-20, LAW-32 & LAW-34):**  
+  * **1\. Open Any-Category Bio-Caste Choice-Bank (Codex Caste Breeding Rule):** Reflecting specialized biological caste genesis, Hive Mind Operators may distribute 20 SR (1–5 SR per skill, up to Creation Cap Rank 11\) across **4 to 5 canonical skills from ANY skill category** suited to their bred caste (such as Vocation \[Architect / Resin-Shaper\], Knowledge \[Science — Biotech\], Medicine, Technology, Knowledge \[Nature\], Disguise, Bluff, Insight, Ranged \[Bio-Spines\], or Defense).  
   * **2\. TL 3 / ML 4 Upgrade Suggestion & Feral Low-Tech Option (LAW-15, LAW-20, LAW-32 & LAW-34):** Hive Mind Collectives synthesize **TL 3** organic-equivalent hardware (matching the universal Operator **TL 3** baseline at **0 CP**) paired with **ML 4** gestalt psionics. Synapse, Queen, and Envoy Operators receive an explicit **Upgrade Suggestion** to purchase *High Meta (+1 ML to ML 4\)* (**10 CP** per **LAW-32**), raising their starting Metaphysical Discipline Focus cap from Rank 6 to **Rank 8** (2 x ML 4 per **LAW-15**; 0 KP Essence-only per **LAW-20**). Feral, toolless subterranean broods may optionally elect cap-exempt *Technologically Impaired / Low Tech* refunds (**\+10 CP at TL 2**, **\+20 CP at TL 1** per **LAW-34**).
 
-## **2\. Free Faction Background Traits (2 Traits at 0 CP — LAW-04 & RIP-004)**
+## ***2\. FREE FACTION BACKGROUND TRAITS (2 TRAITS AT 0 CP — LAW-04 & RIP-004)***
 
 Every Hive Mind Collective Operator selects **2 Free Faction Traits at 0 CP** (alongside 2 Origin Traits \+ 2 Occupation Traits \= 6 Free Background Traits total; extra traits cost 1 CP each). Faction Traits are strictly narrative roleplay anchors with zero hidden CP stat inflation:
 
@@ -150,7 +152,7 @@ Every Hive Mind Collective Operator selects **2 Free Faction Traits at 0 CP** (a
 * **5\. Zero-Waste Biomass Pragmatism:** Vanity, luxury hoarding, and ornamental clutter baffle you; every material resource is judged strictly by its caloric or structural utility to the group.  
 * **6\. Ghost-Chorus Hum:** In moments of deep quiet or heavy psionic static, you still feel the phantom vibration of the distant Overmind—a constant reminder of the unity you left behind or represent.
 
-## **3\. Canonical Recommended Features (17 Consolidated \+ Open Caste Slot — \-1 CP Discount)**
+## ***3\. CANONICAL RECOMMENDED FEATURES (17 CONSOLIDATED \+ OPEN CASTE SLOT — \-1 CP DISCOUNT)***
 
 Operators with an **09\. Hive Mind Collective** background may apply their Faction Recommended Feature discount (-1 CP: 2 CP instead of 3 CP, minimum 1 CP floor) to any of the **17 Consolidated Hive Mind Recommended Features** (plus the open Codex Any-Category Bio-Caste Feature slot), mapped directly to [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) and [1.02.SignatureFeatures](https://docs.google.com/document/d/17rFE4JssPFLPLO_CHmzLawFClSCmvAXaBvWhpgqIAjo/edit):
 
@@ -175,9 +177,9 @@ Operators with an **09\. Hive Mind Collective** background may apply their Facti
 | **Uncanny Dodge** | Uncanny Dodge ([1.08.CombatFeatures.D\_W](https://docs.google.com/document/d/1Pb4oi5MvXf80RzyOFjOZFHsq9Xx1Jy9AYE2QtwhpvBk/edit)) | Collective peripheral awareness **retains full Agility bonus to Defense** when Flat-Footed or struck by Invisible attackers (Prereq: AGI 4). |
 | **Open Bio-Caste Feature Slot** | Eligible Any-Category Feature ([1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)) | Honors Codex bio-caste flexibility across any category, such as *Multidextrous*, *Biotechnology*, *Companion (Brood-Drone)*, *Climber*, or *Natural Weapons*. |
 
-## **4\. Twelve Typical Hive Mind Bio-Castes (80-CP Chassis Mapping) & Four Iconic Personas**
+## ***4\. TWELVE TYPICAL HIVE MIND BIO-CASTES (80-CP CHASSIS MAPPING) & FOUR ICONIC PERSONAS***
 
-Uniting all **12 combined Hive Mind bio-castes** (preserving all 10 primary roles plus the legacy Codex *Caretaker* and *Hunter* castes across [1.02.Sentinels](https://docs.google.com/document/d/1Lhq1NSt0G7BlDKkvQ5qsGJgba6hKcvtOZHSUuLY64Gg/edit), [1.02.Operatives](https://docs.google.com/document/d/1wrDqjndXyQuSBSHL5mtS9T28jPeNkYGJIss4ibLOpKk/edit), [1.02.Visionaries](https://docs.google.com/document/d/1Jyb3gyabjhfzwP94FzSk-f3nkb8EdnubCOHvOvtY0o0/edit), and [1.02.Savants](https://docs.google.com/document/d/1lZtpeTt7TKinTLYKuVj1qU7toqCuOFwZQtxuqZBzKTI/edit)):
+Uniting all **12 combined Hive Mind bio-castes** (preserving all 10 primary roles plus the legacy Codex *Caretaker* and *Hunter* castes across [1.02.Sentinels](https://docs.google.com/document/d/1Lhq1NSt0G7BlDKkvQ5qsGJgba6hKcvtOZHSUuLY64Gg/edit), [1.02.Operatives](https://docs.google.com/document/d/1wrDqjndXyQuSBSHL5mtS9T28jPeNkYGJIss4ibLOpKk/edit), [1.02.Visionaries](https://docs.google.com/document/d/1Jyb3gyabjhfzwP94FzSk-f3nkb8EdnubCOHvOvtY0o0/edit), and [1.02.Savants](https://docs.google.com/document/d/1lZtpeTt7TKinTLYKuVj1qU7toqCuOFwZQtxuqZBzKTI/edit); available via Optional 80-CP Suggested Archetype Guidance Packages or 150 CP Concept-Driven Free-Build per LAW-58):
 
 * **1\. The Drone \-\>** *\#81 The Maker* ([1.02.Savants](https://docs.google.com/document/d/1lZtpeTt7TKinTLYKuVj1qU7toqCuOFwZQtxuqZBzKTI/edit)) / *\#23 The Survivor* ([1.02.Sentinels](https://docs.google.com/document/d/1Lhq1NSt0G7BlDKkvQ5qsGJgba6hKcvtOZHSUuLY64Gg/edit)): The tireless, resilient worker backbone of the hive—capable of astonishing endurance and technical labor once emancipated.  
 * **2\. The Warrior \-\>** *\#01 The Juggernaut* / *\#08 The Shock Trooper* ([1.02.Sentinels](https://docs.google.com/document/d/1Lhq1NSt0G7BlDKkvQ5qsGJgba6hKcvtOZHSUuLY64Gg/edit)): A heavily armored chitinous bio-form bred from birth with natural blades and carapace purely for frontline close-quarters slaughter.  
@@ -192,7 +194,7 @@ Uniting all **12 combined Hive Mind bio-castes** (preserving all 10 primary role
 * **11\. The Caretaker (*Brood-Tender*) \-\>** *\#85 The Medic* ([1.02.Savants](https://docs.google.com/document/d/1lZtpeTt7TKinTLYKuVj1qU7toqCuOFwZQtxuqZBzKTI/edit)) / *\#04 The Protector* ([1.02.Sentinels](https://docs.google.com/document/d/1Lhq1NSt0G7BlDKkvQ5qsGJgba6hKcvtOZHSUuLY64Gg/edit)): Dedicated brood-tenders nurturing larval chambers, mending cracked carapaces, and tending living resin nurseries.  
 * **12\. The Hunter (*Apex Pursuit Caste*) \-\>** *\#05 The Ranger* ([1.02.Sentinels](https://docs.google.com/document/d/1Lhq1NSt0G7BlDKkvQ5qsGJgba6hKcvtOZHSUuLY64Gg/edit)) / *\#36 The Bounty Hunter* ([1.02.Operatives](https://docs.google.com/document/d/1wrDqjndXyQuSBSHL5mtS9T28jPeNkYGJIss4ibLOpKk/edit)): Solitary apex pursuit organisms bred to track escaping prey or severed rogue nodes across entire continents.
 
-## **B. Four Iconic Hive Mind Personas & Scene Seeds (Layer-1 \[CONTENT PROMPT\] Inputs — LAW-42)**
+## ***B. FOUR ICONIC HIVE MIND PERSONAS & SCENE SEEDS (LAYER-1 \[CONTENT PROMPT\] INPUTS — LAW-42)***
 
 * **1\. The Chitinous Hive Warrior (*Breach Vanguard*):** A frontline shock bio-form surging across shattered fortifications in lockstep with the brood.  
   * **Visual Description (\[CONTENT PROMPT\] Subject Seed):** Towering multi-limbed Hive Mind Warrior plated in segmented dark chitinous-brown and hardened amber resin carapace, sporting twin serrated forearm scythe-blades and unified glowing hive-red multi-node compound eyes while lunging over a breached concrete frontier wall coated in creeping organic webbing.  
@@ -203,33 +205,33 @@ Uniting all **12 combined Hive Mind bio-castes** (preserving all 10 primary role
 * **4\. The Polymorphic Brood Infiltrator (*Envoy Node*):** A humanoid-mimicking diplomat/spy node grown to parley with or infiltrate individualistic worlds.  
   * **Visual Description (\[CONTENT PROMPT\] Subject Seed):** Uncanny humanoid-proportioned Brood Infiltrator draped in a high-collared frontier travel cloak, revealing subtle hexagonal chitin seams along the temples and synchronized glowing violet eye-clusters beneath a calm, expressionless gaze.
 
-# **IV. Organic Swarm Wargear, Symbiote Bioware, Bio-Skiffs & Resin Hive Spires (LAW-02, LAW-03, LAW-08, LAW-09, LAW-13 & LAW-42)**
+# ***IV. ORGANIC SWARM WARGEAR, SYMBIOTE BIOWARE, BIO-SKIFFS & RESIN HIVE SPIRES (LAW-02, LAW-03, LAW-08, LAW-09, LAW-13 & LAW-42)***
 
-## **1\. Biological-Equivalent Valuation & Chitin-Resin Cross-Domain Armor Stacking**
+## ***1\. BIOLOGICAL-EQUIVALENT VALUATION & CHITIN-RESIN CROSS-DOMAIN ARMOR STACKING***
 
-* **Organic-Equivalent Hardware & Symbiote Valuation (LAW-02 & LAW-13):** Even though Hive Mind Collectives grow acid-spine launchers, scythe-blades, and psionic crest symbiotes organically rather than forging metal, every personal bio-weapon, wearable resin harness, and grafted symbiote carries a deterministic EUFT Credit (Cr) equivalent and Starting Wealth (WS) threshold (+2 WS Swarm resource output baseline). Per **LAW-13**, invasive biological grafts and living symbiotes require straight Character Points alongside mandatory EUFT Credit/WS resource allocation. Any bio-psionic synapse screens track capacity in **Matrix Points (MP)** (LAW-02).  
+* **Organic-Equivalent Hardware & Symbiote Valuation (LAW-02 & LAW-13):** Even though Hive Mind Collectives grow acid-spine launchers, scythe-blades, and psionic crest symbiotes organically rather than forging metal, every personal bio-weapon, wearable resin harness, and grafted symbiote carries a deterministic EUFT Credits (Ꞓ) equivalent and Starting Wealth (WS) threshold (+2 WS Swarm resource output baseline). Per **LAW-13**, invasive biological grafts and living symbiotes require straight Character Points alongside mandatory EUFT Credits (Ꞓ)/WS resource allocation. Any bio-psionic synapse screens track capacity in **Matrix Points (MP)** (LAW-02).  
 * **Swarm Cross-Domain Armor Stacking (LAW-03):** Frontline chitinous castes (such as splinter [1.03.Kitin.Maantene](https://docs.google.com/document/d/12ZcLjWjiWvUszmAUfzv1MWe4Yc4rzvBPjo3Qu5BYmy0/edit) or [1.03.Kitin.Murex](https://docs.google.com/document/d/1eJebBVlpreOCYCcCn6mEwvpakz0Oys-lCfM9OojOIHU/edit) with innate *Biological Domain* DR 15 Chitin) frequently bind *Wearable Domain* Hardened Hex-Resin Carapace Harnesses over their natural plates. Distinct domains stack via **Cross-Domain Diminishing Returns**: Effective Stacked DR \= Highest\_DR \+ sum(ceil(Additional\_Layer\_DR / 5)), followed by **Stamina Base Toughness** down to a 0 damage floor.
 
-## **2\. Deterministic TL 3 / ML 4 Hive Mind Collective Bio-Gear, Symbiote, Bio-Craft & Spire Table**
+## ***2\. DETERMINISTIC TL 3 / ML 4 HIVE MIND COLLECTIVE BIO-GEAR, SYMBIOTE, BIO-CRAFT & SPIRE TABLE***
 
 All Credit valuations follow [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Base\_5 \= floor(CR / 5\) \* 5; Value \= round(10 \* 4^(Base\_5 / 5\) \* MicroMod)), [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit), [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit), and [99\. TECHNOLOGY](https://docs.google.com/document/d/1Gl4Az3WPt2GOnOTxrm1lgWG-iMwW4ygkZFMbHEvw9UI/edit). Bio-craft and spire Structure Points (SP) are **pre-calculated** (LAW-09). Every row carries its standalone **Layer-1 Basic Visual Description** (\[CONTENT PROMPT\] input per LAW-42):
 
 | Hive Mind Collective Asset (TL 3 / ML 4\) | UDU / Scale | Mechanical Profile (2d10 / DR / MP / Penetration) | Craft CR | Exact EUFT Value | Basic Visual Description (\[CONTENT PROMPT\] Layer-1 Input) |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| **Pheromone & Psychic-Hum Brood Relay Gland** | 2 Nodes | Organic comm-symbiote granting silent **300 ft / 100 m** squad pheromone/sub-telepathic tactical pings and **\+2** Coordinated Assist / Alertness against ambushes. | CR 14 | 480 Cr | Compact glistening amber-chitin collar nodule pulsing with faint psychic-violet resonance nodes and microscopic pheromone vents. |
-| **Symbiotic Acid-Spine & Spore Launcher Organ** | 2 Sockets | Living ranged bio-weapon (**2d8** Piercing/Acid, **Penetration 4**, **60 ft / 20 m** range; regenerates 12 chitin spines per Light Rest via metabolic feed). | CR 16 | 832 Cr | Ribbed chitinous forearm pod veined with glowing slime-green acid sacs that fires barbed, glistening resinous spines. |
-| **Grafted Forearm Scythe-Chitin Blade** | 4 Arm Nodes (Bioware) | Invasive **2 CP** living melee symbiote (Stigma \-1 CP Minor; mandatory LAW-13 Cr/WS cost): **2d8 \+ STR** Lethal Slashing (**Penetration 5**, counts as natural/biotech weapon). | CR 18 | 1,472 Cr | Razor-edged curved dark-brown chitinous mantis-blade fused seamlessly into the forearm with hardened amber tendon ridges. |
-| **Hardened Hex-Resin Warrior Carapace Harness** | 2 Sockets | Wearable **DR 11** cured bio-resin plates (requires *Biotechnology* or brood-pheromone imprint). ***Cross-Domain Proof (LAW-03):** Over DR 15 Biological Chitin (Maantene/Murex), Effective Stacked DR \= 15 \+ ceil(11/5) \= **18 DR** (+ STA Base Toughness).* | CR 20 | 2,560 Cr | Interlocking hexagonal hardened-amber and dark-chitin torso plates lashed with living sinew-webbing and glowing red sensor ocelli. |
-| **Synapse-Amplifier Psionic Crest Symbiote** | 4 Head Nodes (Bioware) | Invasive **2 CP** ML 4 bio-psionic graft (Stigma \-2 CP Typical; mandatory LAW-13 Cr/WS cost): **\+2** Attune / Discipline (Mental) checks and doubles *Telepathy* / *Mind Link* range. | CR 22 | 4,480 Cr | Crown-like translucent chitinous neural crest cradling pulsating eerie-violet synaptic ganglia and fine bio-luminescent filaments. |
-| **Winged Brood-Interceptor Bio-Skiff** | Large Bio-Craft (x2 \| 2 Mounts) | **130 SP** (pre-calculated), **DR 14** chitin shell, **60 ft / 20 m** Good-Maneuverability membranous flight, neural-pheromone link, and twin **3d8** acid-ichor sprayers. | CR 25 | 10,240 Cr | Predatory scarab-like flying bio-skiff with translucent veined insectoid wings, segmented brown carapace, and glowing hive-red cluster eyes. |
-| **Subterranean Maw-Tunneler Siege Organism** | Huge Bio-Engine (x8 \| 8 Mounts) | **280 SP** (pre-calculated), **DR 20** calcified bore-carapace, **30 ft / 10 m** solid-rock tunnel breach speed, acid-slurry maw (**4d10** Structure \[SP\] breach), carries 8 warriors. | CR 32 | 71,680 Cr | Massive segmented worm-like siege bio-form crowned with rotating diamond-hard chitin mandibles and dripping green enzymatic acid vents. |
-| **Hexagonal Resin Hive Spire & Synapse Brood-Nexus** | Sovereign Brood-Hold (50 Modules) | **9,500 SP** (pre-calculated), **DR 32** self-mending hardened resin, **100 MP** ML 4 gestalt psychic screen, planetary synapse relay, assimilation pools, and larval nurseries. | CR 46 | 3,407,872 Cr (*3.41 MCr*) | Monumental organic Hive Spire of hardened brown resin, chitin buttresses, and creeping bio-webbing towering into the sky while swarms of winged drones circle its glowing red-and-violet apex. |
+| **Pheromone & Psychic-Hum Brood Relay Gland** | 2 Nodes | Organic comm-symbiote granting silent **300 ft / 100 m** squad pheromone/sub-telepathic tactical pings and **\+2** Coordinated Assist / Alertness against ambushes. | CR 14 | 480 Ꞓ | Compact glistening amber-chitin collar nodule pulsing with faint psychic-violet resonance nodes and microscopic pheromone vents. |
+| **Symbiotic Acid-Spine & Spore Launcher Organ** | 2 Sockets | Living ranged bio-weapon (**2d8** Piercing/Acid, **Penetration 4**, **60 ft / 20 m** range; regenerates 12 chitin spines per Light Rest via metabolic feed). | CR 16 | 832 Ꞓ | Ribbed chitinous forearm pod veined with glowing slime-green acid sacs that fires barbed, glistening resinous spines. |
+| **Grafted Forearm Scythe-Chitin Blade** | 4 Arm Nodes (Bioware) | Invasive **2 CP** living melee symbiote (Stigma \-1 CP Minor; mandatory LAW-13 Ꞓ/WS cost): **2d8 \+ STR** Lethal Slashing (**Penetration 5**, counts as natural/biotech weapon). | CR 18 | 1,472 Ꞓ | Razor-edged curved dark-brown chitinous mantis-blade fused seamlessly into the forearm with hardened amber tendon ridges. |
+| **Hardened Hex-Resin Warrior Carapace Harness** | 2 Sockets | Wearable **DR 11** cured bio-resin plates (requires *Biotechnology* or brood-pheromone imprint). ***Cross-Domain Proof (LAW-03):** Over DR 15 Biological Chitin (Maantene/Murex), Effective Stacked DR \= 15 \+ ceil(11/5) \= **18 DR** (+ STA Base Toughness).* | CR 20 | 2,560 Ꞓ | Interlocking hexagonal hardened-amber and dark-chitin torso plates lashed with living sinew-webbing and glowing red sensor ocelli. |
+| **Synapse-Amplifier Psionic Crest Symbiote** | 4 Head Nodes (Bioware) | Invasive **2 CP** ML 4 bio-psionic graft (Stigma \-2 CP Typical; mandatory LAW-13 Ꞓ/WS cost): **\+2** Attune / Discipline (Mental) checks and doubles *Telepathy* / *Mind Link* range. | CR 22 | 4,480 Ꞓ | Crown-like translucent chitinous neural crest cradling pulsating eerie-violet synaptic ganglia and fine bio-luminescent filaments. |
+| **Winged Brood-Interceptor Bio-Skiff** | Large Bio-Craft (x2 \| 2 Mounts) | **130 SP** (pre-calculated), **DR 14** chitin shell, **60 ft / 20 m** Good-Maneuverability membranous flight, neural-pheromone link, and twin **3d8** acid-ichor sprayers. | CR 25 | 10,240 Ꞓ | Predatory scarab-like flying bio-skiff with translucent veined insectoid wings, segmented brown carapace, and glowing hive-red cluster eyes. |
+| **Subterranean Maw-Tunneler Siege Organism** | Huge Bio-Engine (x8 \| 8 Mounts) | **280 SP** (pre-calculated), **DR 20** calcified bore-carapace, **30 ft / 10 m** solid-rock tunnel breach speed, acid-slurry maw (**4d10** Structure \[SP\] breach), carries 8 warriors. | CR 32 | 71,680 Ꞓ | Massive segmented worm-like siege bio-form crowned with rotating diamond-hard chitin mandibles and dripping green enzymatic acid vents. |
+| **Hexagonal Resin Hive Spire & Synapse Brood-Nexus** | Sovereign Brood-Hold (50 Modules) | **9,500 SP** (pre-calculated), **DR 32** self-mending hardened resin, **100 MP** ML 4 gestalt psychic screen, planetary synapse relay, assimilation pools, and larval nurseries. | CR 46 | 3,407,872 Ꞓ (*3.41 MꞒ*) | Monumental organic Hive Spire of hardened brown resin, chitin buttresses, and creeping bio-webbing towering into the sky while swarms of winged drones circle its glowing red-and-violet apex. |
 
-# **V. HI-FI INK Faction Design Style Descriptors (LAW-36 & LAW-42)**
+# ***V. TRI-MODAL HI-FI FACTION DESIGN STYLE DESCRIPTORS (LAW-36 & LAW-42)***
 
-Per LAW-42, all image synthesis uses [00.03 AESTHETICS — HI-FI INK IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) exclusively. Static RENDERING tokens, the 6 FORM shot templates (MASTER, CLOSE-UP, CHARACTER CONCEPT SHEET, ARCHITECTURAL ESTABLISHING SHOT, VEHICLE / MECH DESIGN, and INTERIOR SPACE), and NEGATIVE PROMPT guardrails reside solely in 00.03. Combine any Layer-1 Asset or Persona Basic Description (Sections III.4.B and IV.2) with the Layer-2 Hive Mind Collective Style Descriptors below before selecting the target FORM in 00.03:
+Per LAW-42, all image synthesis uses [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) exclusively. Static RENDERING tokens, the 6 FORM shot templates (MASTER, CLOSE-UP, CHARACTER CONCEPT SHEET, ARCHITECTURAL ESTABLISHING SHOT, VEHICLE / MECH DESIGN, and INTERIOR SPACE), and NEGATIVE PROMPT guardrails reside solely in 00.03. Combine any Layer-1 Asset or Persona Basic Description (Sections III.4.B and IV.2) with the Layer-2 Hive Mind Collective Style Descriptors below before selecting the target FORM in 00.03:
 
-## **1\. Core Design Directive, Palette & Shape Language**
+## ***1\. CORE DESIGN DIRECTIVE, PALETTE & SHAPE LANGUAGE***
 
 * **Design Directive — "Chitinous, Organic & Overwhelmingly Unified":** Alien biological architecture and multi-limbed eusocial castes moving in terrifying, ego-less synchronization—where every wall, weapon, and warrior is secreted from the same living super-organism.  
 * **Sensory & Visual Palette:**  
@@ -239,14 +241,14 @@ Per LAW-42, all image synthesis uses [00.03 AESTHETICS — HI-FI INK IMAGE PROMP
   * **Hexagonal Symmetry & Creeping Webbing:** Monumental ribbed hive spires, honeycombed resin brood-galleries, and interconnected organic sinew-webbing spreading across conquered stone or steel.  
   * **Multi-Limbed Caste Anatomy:** Segmented insectoid and fungal silhouettes, serrated mantis-scythe forelimbs, mandibles, and glowing cranial synapse crests devoid of personal insignia or individual ornamentation.
 
-## **2\. Composable Layer-2 \[GUIDANCE PROMPT\] & \[ATMOSPHERE\] Descriptors (Feed into 00.03)**
+## ***2\. COMPOSABLE LAYER-2 \[GUIDANCE PROMPT\] & \[ATMOSPHERE\] DESCRIPTORS (FEED INTO 00.03)***
 
 | Swarm Theater Variant | SETTING STYLE Descriptor | CONTEXT Descriptor | ATMOSPHERE (Mood & Lighting) Descriptor | Faction-Specific Material Exclusions (Prepend to 00.03 Negative Prompt) |
 | :---- | :---- | :---- | :---- | :---- |
 | **Variant A: Breached Frontier Wall & Creeping Bio-Web Assault** | Biological Swarm Science-Fiction, chitinous warrior castes, unified collective motion, absence of individuality, creeping organic webbing. | Relentless wave of identical Hive Mind Warriors pouring in fluid unison over a breached concrete defensive wall as organic resin structures spread across the battlefield behind them. | Single-minded, overwhelming, relentless, alien, terrifying, high-contrast battlefield haze pierced by dozens of identical glowing hive-red eye dots and glistening slime-green acid mist. | individualized heraldry, mismatched mercenary clothing, polished chrome cybernetics, cheerful expressions |
 | **Variant B: Hexagonal Resin Hive Spire & Pulsating Synapse Nexus** | Alien Organic Architecture, insectoid and fungal bio-structures, terrifying hexagonal symmetry, hardened resin monoliths. | Towering organic Hive Spire and cavernous subterranean brood-nexus built of cured resin, ribbed chitin, and assimilation pools surrounded by circling winged drones. | Unified, ruthlessly efficient, inscrutable, eerie, monumental scale illuminated by pulsating psychic-violet synapse chambers and warm amber bio-resin translucency against deep cavern shadow. | rectilinear steel skyscrapers, glass office windows, paved asphalt roads, domestic furniture |
 
-# **VI. Architect Socratic Co-Design Prompts**
+# ***VI. ARCHITECT SOCRATIC CO-DESIGN PROMPTS***
 
 * **1\. Envoy Mandate vs. Severed Ego:** Does our Operator walk among individualist crews as an authorized ML 4 Envoy Node reporting back to a localized Overmind, or were you violently severed by [1.03.Kitin.Riezen](https://docs.google.com/document/d/1TKRlTm6inQnD7y2MhDWyHdw6cDN20NxFcAEMDkhcMnc/edit) psionic static—forcing you to navigate newfound free will while hunted as a defective node ([1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit))?  
 * **2\. Star-Hive Diplomacy vs. Existential Quarantine:** When your brood-cluster's resin spires brush against a frontier border, can our squad broker a peaceful containment charter through [1.04.KitinCollective](https://docs.google.com/document/d/16JQ4uNXFqsaasxdAf9VEGJh_a1DC1hwr142Lv0XdDUM/edit) *Syndess* mediators or [1.04.EntariCombine](https://docs.google.com/document/d/1eNw0EYL-aMaGULYp1WQ_RsNa2KePDgwZqLKMpZNHrcc/edit) envoys before panic triggers an orbital purge?

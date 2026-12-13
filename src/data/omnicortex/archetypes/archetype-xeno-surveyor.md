@@ -43,9 +43,9 @@ supporting_skills:
   - Knowledge (Science)
   - Piloting
   - Vocation (Researcher)
-  - Knowledge (Technology)
+  - Technology
   - Athletics
-  - Knowledge (Medicine)
+  - Medicine
 recommended_skills:
   - Survival
   - Navigation
@@ -112,7 +112,7 @@ The meticulous researcher who maps the biological and geological variables of al
 - **Core Concept:** Exploration / Science / Survival
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
 - **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Survival), Knowledge (Navigation), Knowledge (Nature — Geology Specialty), Alertness
-- **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Science), Piloting, Vocation (Researcher), Knowledge (Technology), Athletics, Knowledge (Medicine)
+- **Supporting Skills (6 at Rank 3 — 18 CP):** Knowledge (Science), Piloting, Vocation (Researcher), Technology, Athletics, Medicine
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Cartographer, Planetary Savant
 - **Recommended Occupations:** Scout, Scholar
 - **Recommended Origins:** Colony, Spacer, Research

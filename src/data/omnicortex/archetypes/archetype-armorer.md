@@ -38,7 +38,7 @@ faction_subdivisions:
 essential_skills:
   - Vocation (Armorer)
   - Vocation (Engineer)
-  - Knowledge (Technology)
+  - Technology
   - Knowledge (Appraisal)
 supporting_skills:
   - Vocation (Weaponsmith)
@@ -114,7 +114,7 @@ The specialist who crafts and maintains the protective shells that preserve life
 
 - **Core Concept:** Crafter / Support / Defense
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Strength (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Vocation (Armorer), Vocation (Engineer), Knowledge (Technology), Knowledge (Appraisal)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Vocation (Armorer), Vocation (Engineer), Technology, Knowledge (Appraisal)
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Vocation (Weaponsmith), Athletics, Knowledge (Physics), Vocation (Mechanic), Knowledge (Trade), Defense
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Master Craftsman, Crafter's Insight
 - **Recommended Occupations:** Builder, Soldier

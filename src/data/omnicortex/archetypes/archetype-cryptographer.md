@@ -39,7 +39,7 @@ essential_skills:
   - Knowledge (Computers)
   - Knowledge (Investigation)
   - Knowledge (Language)
-  - Knowledge (Technology)
+  - Technology
 supporting_skills:
   - Academics (Mathematics & Logic Specialties)
   - Insight
@@ -109,7 +109,7 @@ An expert in deciphering codes, languages, and hidden messages.
 
 - **Core Concept:** Intel / Support / Puzzle Solver
 - **Key Attributes (25 CP):** Intellect (+3 Primary — 15 CP), Wisdom (+2 Secondary — 10 CP)
-- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Computers), Knowledge (Investigation), Knowledge (Language), Knowledge (Technology)
+- **Essential Skills (4 at Rank 6 — 24 CP):** Knowledge (Computers), Knowledge (Investigation), Knowledge (Language), Technology
 - **Supporting Skills (6 at Rank 3 — 18 CP):** Academics (Mathematics & Logic Specialties), Insight, Vocation (Engineer), Knowledge (History), Knowledge (Culture), Alertness
 - **Recommended Signature Features (2 CP each in 13-CP Feature & Trait Budget):** Codebreaker, Analytical Mind
 - **Recommended Occupations:** Agent, Scholar
