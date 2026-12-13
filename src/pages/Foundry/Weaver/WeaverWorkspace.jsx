@@ -21,7 +21,7 @@ import StoryWeaver from '../StoryModule/workspaces/StoryWeaver';
 
 const InteractiveStoryStudio = lazyWithRetry(() => import('../StoryModule/workspaces/InteractiveStoryStudio'));
 import BrainstormTab from './tabs/BrainstormTab';
-import ElementsTab from './tabs/ElementsTab';
+import ElementsTab, { stripElementMentionFromContent } from './tabs/ElementsTab';
 import WeaverGraphTab from './tabs/WeaverGraphTab';
 import { useStory } from '../../../context/CampaignContext';
 
@@ -99,17 +99,62 @@ export default function WeaverWorkspace({
           </div>
         )}
 
-        {/* TAB 4: ELEMENTS (World Elements Palette with Drag-and-Drop to Prose) */}
+        {/* TAB 4: ELEMENTS (World Elements Palette with Drag-and-Drop to Prose & Link/Unlink Switch) */}
         {currentTab === 'elements' && (
           <ElementsTab
             activeNode={activeNode}
-            onInsertElementMention={
+            onToggleElementLink={
               updateStory && activeNode?.id
-                ? (elem) => {
-                    if (isStoryReadOnly || !elem?.title) return;
-                    const base = String(activeNode.content || '').trim();
-                    const addition = `<p>[[${elem.title}]]</p>`;
-                    updateStory(activeNode.id, { content: base ? `${base}${addition}` : addition });
+                ? (elem, shouldLink) => {
+                    if (isStoryReadOnly || !elem) return;
+                    const elemIds = [elem.id, elem.moduleElementId].filter(Boolean);
+                    const primaryId = elem.id || elem.moduleElementId;
+                    if (!primaryId) return;
+
+                    const existingLinked = Array.isArray(activeNode.linkedElements) ? activeNode.linkedElements : [];
+                    const existingHub = Array.isArray(activeNode.assetHub) ? activeNode.assetHub : [];
+
+                    if (shouldLink) {
+                      const nextLinked = elemIds.some((id) => existingLinked.includes(id))
+                        ? existingLinked
+                        : [...existingLinked, primaryId];
+                      const alreadyInHub = existingHub.some((entry) => {
+                        const assetId = typeof entry === 'string' ? entry : entry?.assetId;
+                        return assetId && elemIds.includes(assetId);
+                      });
+                      const nextHub = alreadyInHub
+                        ? existingHub
+                        : [
+                            ...existingHub,
+                            {
+                              assetId: primaryId,
+                              assetTitle: elem.title || elem.name || 'Untitled',
+                              assetType: elem.type || 'Element',
+                              importance: 'typical',
+                              annotation: ''
+                            }
+                          ];
+                      updateStory(activeNode.id, {
+                        linkedElements: nextLinked,
+                        assetHub: nextHub
+                      });
+                    } else {
+                      const nextLinked = existingLinked.filter((id) => !elemIds.includes(id));
+                      const nextHub = existingHub.filter((entry) => {
+                        const assetId = typeof entry === 'string' ? entry : entry?.assetId;
+                        return !assetId || !elemIds.includes(assetId);
+                      });
+                      const patch = {
+                        linkedElements: nextLinked,
+                        assetHub: nextHub
+                      };
+                      const currentContent = String(activeNode.content || '');
+                      const strippedContent = stripElementMentionFromContent(currentContent, elem);
+                      if (strippedContent !== currentContent) {
+                        patch.content = strippedContent;
+                      }
+                      updateStory(activeNode.id, patch);
+                    }
                   }
                 : undefined
             }

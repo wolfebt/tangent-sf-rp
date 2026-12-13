@@ -930,7 +930,7 @@ export const ScenarioOutlinerRail = ({
       {/* Outliner Body */}
       {outlinerTab === 'scenarios' ? (
         /* Scenario Tree Feed */
-        <div className="flex-1 overflow-auto py-2 px-1.5 scrollbar-thin">
+        <div className="flex-1 min-h-0 overflow-auto py-2 px-1.5 scrollbar-thin">
           {(!scenarios || scenarios.length === 0) ? (
             <div className="text-slate-500 text-xs text-center italic mt-10 p-4 font-mono">
               No scenarios yet.<br/>Click "+ Add" or "Import" to begin your campaign outline.
@@ -971,82 +971,87 @@ export const ScenarioOutlinerRail = ({
         </div>
       ) : (
         /* World Elements Feed (Wiki Categories Tree or Flat List) */
-        <div className="flex-1 overflow-y-auto p-2 space-y-2 scrollbar-thin flex flex-col font-mono">
-          {(!filteredOutlinerElements || filteredOutlinerElements.length === 0) ? (
-            <div className="text-slate-500 text-xs text-center italic mt-10 p-4">
-              No world elements found.<br/>Click "+ New" or "Import" to add elements.
-            </div>
-          ) : elementsViewMode === 'wiki_tree' ? (
-            /* WIKI CATEGORIES TREE VIEW */
-            WIKI_CATEGORIES.map(cat => {
-              const catElements = filteredOutlinerElements.filter(elem => {
-                const canonicalType = normalizeElementType(elem.type || 'Custom');
-                return cat.types.some(t => t.toLowerCase() === canonicalType.toLowerCase());
-              });
+        <div className="flex-1 min-h-0 flex flex-col overflow-hidden font-mono">
+          <div
+            data-testid="outliner-elements-scroll"
+            className="flex-1 min-h-0 overflow-y-auto p-2 space-y-2 scrollbar-thin"
+          >
+            {(!filteredOutlinerElements || filteredOutlinerElements.length === 0) ? (
+              <div className="text-slate-500 text-xs text-center italic mt-10 p-4">
+                No world elements found.<br/>Click "+ New" or "Import" to add elements.
+              </div>
+            ) : elementsViewMode === 'wiki_tree' ? (
+              /* WIKI CATEGORIES TREE VIEW */
+              WIKI_CATEGORIES.map(cat => {
+                const catElements = filteredOutlinerElements.filter(elem => {
+                  const canonicalType = normalizeElementType(elem.type || 'Custom');
+                  return cat.types.some(t => t.toLowerCase() === canonicalType.toLowerCase());
+                });
 
-              if (catElements.length === 0 && searchFilter) return null;
+                if (catElements.length === 0 && searchFilter) return null;
 
-              const isExpanded = Boolean(expandedCategories[cat.id] ?? (searchFilter && catElements.length > 0));
+                const isExpanded = Boolean(expandedCategories[cat.id] ?? (searchFilter && catElements.length > 0));
 
-              return (
-                <div key={cat.id} className="border border-slate-800/80 rounded-xl overflow-hidden bg-slate-950/40">
-                  {/* Category Header */}
-                  <div 
-                    onClick={() => toggleCategory(cat.id)}
-                    className="px-2.5 py-1.5 flex items-center justify-between bg-slate-900/80 hover:bg-slate-850 cursor-pointer transition-colors text-xs select-none"
-                  >
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="text-slate-400 text-[10px]">
-                        {isExpanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
-                      </span>
-                      <span className="text-xs">{cat.icon}</span>
-                      <span className="font-bold text-slate-200 text-[11px] truncate">{cat.label}</span>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={isStoryReadOnly}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (isStoryReadOnly) return;
-                        setEditingModalElement({
-                          id: uuidv4(),
-                          type: cat.types[0],
-                          title: `New ${cat.label.split('&')[0].trim()}`,
-                          fields: {},
-                          content: ''
-                        });
-                        setIsEditElementModalOpen(true);
-                      }}
-                      className="p-1 text-slate-400 hover:text-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-800 rounded text-[10px] transition-colors"
-                      title={`Add new ${cat.label.split('&')[0].trim()}`}
+                return (
+                  <div key={cat.id} className="shrink-0 border border-slate-800/80 rounded-xl overflow-hidden bg-slate-950/40">
+                    {/* Category Header */}
+                    <div 
+                      onClick={() => toggleCategory(cat.id)}
+                      className="px-2.5 py-1.5 flex items-center justify-between bg-slate-900/80 hover:bg-slate-850 cursor-pointer transition-colors text-xs select-none"
                     >
-                      <Plus size={11} />
-                    </button>
-                  </div>
-
-                  {/* Category Elements Body */}
-                  {isExpanded && (
-                    <div className="p-1.5 space-y-1.5 bg-slate-950/20">
-                      {catElements.length === 0 ? (
-                        <div className="text-[10px] text-slate-600 italic px-2 py-1">
-                          No elements in this category.
-                        </div>
-                      ) : (
-                        catElements.map(elem => renderElementCard(elem))
-                      )}
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="text-slate-400 text-[10px]">
+                          {isExpanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+                        </span>
+                        <span className="text-xs">{cat.icon}</span>
+                        <span className="font-bold text-slate-200 text-[11px] truncate">{cat.label}</span>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={isStoryReadOnly}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (isStoryReadOnly) return;
+                          setEditingModalElement({
+                            id: uuidv4(),
+                            type: cat.types[0],
+                            title: `New ${cat.label.split('&')[0].trim()}`,
+                            fields: {},
+                            content: ''
+                          });
+                          setIsEditElementModalOpen(true);
+                        }}
+                        className="p-1 text-slate-400 hover:text-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-800 rounded text-[10px] transition-colors"
+                        title={`Add new ${cat.label.split('&')[0].trim()}`}
+                      >
+                        <Plus size={11} />
+                      </button>
                     </div>
-                  )}
-                </div>
-              );
-            })
-          ) : (
-            /* FLAT LIST VIEW */
-            filteredOutlinerElements.map(elem => renderElementCard(elem))
-          )}
+
+                    {/* Category Elements Body */}
+                    {isExpanded && (
+                      <div className="p-1.5 space-y-1.5 bg-slate-950/20">
+                        {catElements.length === 0 ? (
+                          <div className="text-[10px] text-slate-600 italic px-2 py-1">
+                            No elements in this category.
+                          </div>
+                        ) : (
+                          catElements.map(elem => renderElementCard(elem))
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })
+            ) : (
+              /* FLAT LIST VIEW */
+              filteredOutlinerElements.map(elem => renderElementCard(elem))
+            )}
+          </div>
 
           {/* Bottom Open Full Forge Launcher */}
           {onSwitchView && (
-            <div className="mt-auto pt-2 shrink-0">
+            <div className="p-2 border-t border-slate-800 bg-slate-950/80 shrink-0">
               <button
                 type="button"
                 onClick={() => {

@@ -116,8 +116,8 @@ export const ADENavRail = ({
       return false;
     }
   });
-  const [isWeaverBranchesOpen, setIsWeaverBranchesOpen] = useState(true);
-  const [isElementsBranchesOpen, setIsElementsBranchesOpen] = useState(true);
+  const [isWeaverBranchesOpen, setIsWeaverBranchesOpen] = useState(false);
+  const [isElementsBranchesOpen, setIsElementsBranchesOpen] = useState(false);
 
   const isExpanded = isPinned || isHovered || isMobileOpen;
   const shouldComputeUnifiedCatalog = isExpanded || activeView === 'elements';
@@ -565,6 +565,7 @@ export const ADENavRail = ({
                         <span
                           role="button"
                           tabIndex={-1}
+                          aria-expanded={isWeaverBranchesOpen}
                           onClick={(e) => {
                             e.stopPropagation();
                             AudioService.playTerminalBeep(1000, 0.02);
@@ -580,6 +581,7 @@ export const ADENavRail = ({
                         <span
                           role="button"
                           tabIndex={-1}
+                          aria-expanded={isElementsBranchesOpen}
                           onClick={(e) => {
                             e.stopPropagation();
                             AudioService.playTerminalBeep(1000, 0.02);

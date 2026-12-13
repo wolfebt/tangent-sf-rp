@@ -456,6 +456,25 @@ describe('Wave 4: UX Consolidation & Chrome De-Bloat', () => {
     );
     expect(screen.getByText('TREE EXPANDED')).toBeInTheDocument();
     expect(screen.getByText('ADE GUIDE')).toBeInTheDocument();
+
+    // Both WEAVER and ELEMENT FORGE menu trees start collapsed by default
+    expect(screen.queryByText('Write & Author')).not.toBeInTheDocument();
+    expect(screen.queryByText('Brainstorm')).not.toBeInTheDocument();
+    expect(screen.queryByText('Persona')).not.toBeInTheDocument();
+    expect(screen.queryByText('Species')).not.toBeInTheDocument();
+
+    const weaverToggle = screen.getByTitle('Expand Weaver Modes');
+    const elementsToggle = screen.getByTitle('Expand Element Categories');
+    expect(weaverToggle).toHaveAttribute('aria-expanded', 'false');
+    expect(elementsToggle).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(weaverToggle);
+    expect(screen.getByText('Write & Author')).toBeInTheDocument();
+    expect(screen.getByTitle('Collapse Weaver Modes')).toHaveAttribute('aria-expanded', 'true');
+
+    fireEvent.click(elementsToggle);
+    expect(screen.getByText('Persona')).toBeInTheDocument();
+    expect(screen.getByTitle('Collapse Element Categories')).toHaveAttribute('aria-expanded', 'true');
     cleanup();
 
     render(

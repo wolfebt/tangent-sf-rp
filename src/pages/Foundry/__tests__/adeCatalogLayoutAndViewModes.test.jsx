@@ -323,11 +323,11 @@ describe('ADE Section Catalogs — Card Name Wrapping, Scrollable Collapsible Fi
     expect(screen.getByRole('table')).toBeInTheDocument();
   });
 
-  it('3. Weaver ElementsTab provides Card/List toggle, collapsible scrollable category filter, and full wrapping card names on top row', () => {
+  it('3. Weaver ElementsTab provides Card/List toggle, collapsible scrollable category filter, Link/Unlink switch, and full wrapping card names on top row', () => {
     render(
       <ElementsTab
         activeNode={hoisted.campaignState.universeState.scenarios[0]}
-        onInsertElementMention={vi.fn()}
+        onToggleElementLink={vi.fn()}
       />
     );
 
@@ -336,6 +336,7 @@ describe('ADE Section Catalogs — Card Name Wrapping, Scrollable Collapsible Fi
     expect(elemHeading).not.toHaveClass('truncate');
     expect(elemHeading.nextElementSibling).toHaveTextContent(/Property/i);
     expect(elemHeading.nextElementSibling).toHaveTextContent(/Linked/i);
+    expect(screen.getByRole('button', { name: /^Unlink$/i })).toHaveAttribute('aria-pressed', 'true');
 
     const scrollArea = screen.getByTestId('weaver-elements-scroll');
     const catToggle = within(scrollArea).getByRole('button', { name: /Category Filter:/i });
@@ -345,6 +346,7 @@ describe('ADE Section Catalogs — Card Name Wrapping, Scrollable Collapsible Fi
 
     fireEvent.click(screen.getByRole('button', { name: /List View/i }));
     expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Unlink$/i })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('4. DashboardCatalogPanel exposes Card/List view toggle and puts full wrapping titles on card top rows across Stories, Elements, Maps, and Folio', () => {

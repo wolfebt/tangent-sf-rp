@@ -14,7 +14,7 @@
 
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, cleanup, within } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 
 const hoisted = vi.hoisted(() => ({
@@ -101,7 +101,7 @@ vi.mock('../../../components/VTT/stage/WaypointPromptChip', () => ({
 import WikiHoverDossierCard from '../StoryModule/workspaces/weaver/WikiHoverDossierCard';
 import RevisionHistoryDrawer from '../StoryModule/workspaces/weaver/RevisionHistoryDrawer';
 import ArchitectIdeationModal from '../StoryModule/workspaces/ArchitectIdeationModal';
-import ElementsTab from '../Weaver/tabs/ElementsTab';
+import ElementsTab, { stripElementMentionFromContent } from '../Weaver/tabs/ElementsTab';
 import BrainstormTab from '../Weaver/tabs/BrainstormTab';
 import { discoverSmartLoreSuggestions } from '../Weaver/tabs/assetGraphUtils';
 import TacticalStageViewport from '../StoryModule/panels/TacticalStageViewport';
@@ -118,6 +118,9 @@ describe('Pillar 2: WEAVER, Outliner, Graph & Interactive Play', () => {
     hoisted.generateContentMock.mockReset();
     hoisted.adeState.perspectiveMode = 'architect';
     hoisted.campaignState.isStoryReadOnly = false;
+    hoisted.campaignState.elementsCatalog = [
+      { id: 'el_npc', title: 'Kaelen Voss', type: 'Persona', fields: { description: 'Ex-Syndic operative' } }
+    ];
   });
 
   afterEach(() => {
@@ -227,28 +230,70 @@ describe('Pillar 2: WEAVER, Outliner, Graph & Interactive Play', () => {
     expect(screen.getByRole('button', { name: /Next: Stakes & Weather/i })).toBeInTheDocument();
   });
 
-  it('4. ElementsTab exposes 1-click Insert Mention and respects isStoryReadOnly', () => {
-    const onInsertElementMention = vi.fn();
+  it('4. ElementsTab exposes Link/Unlink toggle across Card/List views, strips mentions cleanly, and respects isStoryReadOnly', () => {
+    const onToggleElementLink = vi.fn();
     const { rerender } = render(
       <ElementsTab
-        activeNode={{ id: 'sc_1', title: 'Scene 1', content: '' }}
-        onInsertElementMention={onInsertElementMention}
+        activeNode={{ id: 'sc_1', title: 'Scene 1', content: '', linkedElements: [], assetHub: [] }}
+        onToggleElementLink={onToggleElementLink}
       />
     );
 
-    const insertBtn = screen.getByRole('button', { name: /Insert Mention/i });
-    expect(insertBtn).toBeEnabled();
-    fireEvent.click(insertBtn);
-    expect(onInsertElementMention).toHaveBeenCalledWith(expect.objectContaining({ id: 'el_npc', title: 'Kaelen Voss' }));
+    // Unlinked state: shows Link button with aria-pressed="false"
+    const linkBtn = screen.getByRole('button', { name: /^Link$/i });
+    expect(linkBtn).toBeEnabled();
+    expect(linkBtn).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(linkBtn);
+    expect(onToggleElementLink).toHaveBeenCalledWith(expect.objectContaining({ id: 'el_npc', title: 'Kaelen Voss' }), true);
 
+    // Linked via linkedElements: shows Unlink button with aria-pressed="true"
+    rerender(
+      <ElementsTab
+        activeNode={{ id: 'sc_1', title: 'Scene 1', content: '', linkedElements: ['el_npc'], assetHub: [] }}
+        onToggleElementLink={onToggleElementLink}
+      />
+    );
+    const unlinkBtn = screen.getByRole('button', { name: /^Unlink$/i });
+    expect(unlinkBtn).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(unlinkBtn);
+    expect(onToggleElementLink).toHaveBeenCalledWith(expect.objectContaining({ id: 'el_npc', title: 'Kaelen Voss' }), false);
+
+    // Linked via [[Title]] mention in content & works in List View
+    rerender(
+      <ElementsTab
+        activeNode={{ id: 'sc_1', title: 'Scene 1', content: '<p>[[Kaelen Voss]]</p>', linkedElements: [], assetHub: [] }}
+        onToggleElementLink={onToggleElementLink}
+      />
+    );
+    fireEvent.click(screen.getByRole('button', { name: /List View/i }));
+    const listUnlinkBtn = screen.getByRole('button', { name: /^Unlink$/i });
+    expect(listUnlinkBtn).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(listUnlinkBtn);
+    expect(onToggleElementLink).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'el_npc', title: 'Kaelen Voss' }), false);
+
+    // Read-only lock disables Link/Unlink switch
     hoisted.campaignState.isStoryReadOnly = true;
     rerender(
       <ElementsTab
-        activeNode={{ id: 'sc_1', title: 'Scene 1', content: '' }}
-        onInsertElementMention={onInsertElementMention}
+        activeNode={{ id: 'sc_1', title: 'Scene 1', content: '', linkedElements: [], assetHub: [] }}
+        onToggleElementLink={onToggleElementLink}
       />
     );
-    expect(screen.getByRole('button', { name: /Insert Mention/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /^Link$/i })).toBeDisabled();
+
+    // stripElementMentionFromContent strips wiki tokens & regex-special titles while preserving unrelated prose
+    expect(
+      stripElementMentionFromContent(
+        '<p>Briefing starts here.</p><p>[[Gravitic Utility Platform]]</p>',
+        { id: 'el_g', title: 'Gravitic Utility Platform' }
+      )
+    ).toBe('<p>Briefing starts here.</p>');
+    expect(
+      stripElementMentionFromContent(
+        '<p>Docking bay holds [[Wedge-Scout Courier (100-Ton)]] ready.</p>',
+        { id: 'el_w', title: 'Wedge-Scout Courier (100-Ton)' }
+      )
+    ).toBe('<p>Docking bay holds ready.</p>');
   });
 
   it('5. BrainstormTab shows aiError instead of mock cards on failure and respects parsed TYPE when saving element', async () => {
@@ -388,5 +433,88 @@ describe('Pillar 2: WEAVER, Outliner, Graph & Interactive Play', () => {
     );
     expect(screen.queryByTitle('Add Sub-Element')).not.toBeInTheDocument();
     expect(screen.queryByTitle('Delete this element')).not.toBeInTheDocument();
+  });
+
+  it('9. ElementsTab provides Cortex-style collapsible Search & Filters drawer, dynamic facet popover, sort selector, and Active Filter Gems bar', () => {
+    hoisted.campaignState.elementsCatalog = [
+      {
+        id: 'el_npc',
+        title: 'Kaelen Voss',
+        type: 'Persona',
+        tags: ['syndic', '@architect'],
+        fields: { description: 'Ex-Syndic operative', techLevel: '4' }
+      },
+      {
+        id: 'el_rifle',
+        title: 'Plasma Lance Mk II',
+        type: 'Property',
+        propertySubcategory: 'weaponry',
+        isCortexAsset: true,
+        sourceOrigin: 'omnicortex',
+        tags: ['heavy-arms'],
+        fields: { description: 'High-yield plasma rifle', techLevel: '6', metaLevel: '2' }
+      }
+    ];
+
+    render(
+      <ElementsTab
+        activeNode={{ id: 'sc_1', title: 'Scene 1', content: '', linkedElements: ['el_npc'], assetHub: [] }}
+        onToggleElementLink={vi.fn()}
+      />
+    );
+
+    // Search & Filters drawer starts collapsed
+    const searchToggle = screen.getByRole('button', { name: /Search & Filters/i });
+    expect(searchToggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByPlaceholderText('Search elements...')).not.toBeInTheDocument();
+
+    // Open drawer and verify search input, Filters popover button, and Sort selector
+    fireEvent.click(searchToggle);
+    expect(searchToggle).toHaveAttribute('aria-expanded', 'true');
+    const searchInput = screen.getByPlaceholderText('Search elements...');
+    const sortSelect = screen.getByLabelText('Sort elements');
+    const filtersBtn = screen.getByRole('button', { name: /^Filters$/i });
+    expect(searchInput).toBeInTheDocument();
+    expect(sortSelect).toBeInTheDocument();
+    expect(filtersBtn).toHaveAttribute('aria-expanded', 'false');
+
+    // Searching filters cards and renders removable gem in weaver-active-filter-gems
+    fireEvent.change(searchInput, { target: { value: 'Plasma' } });
+    expect(screen.queryByText('Kaelen Voss')).not.toBeInTheDocument();
+    expect(screen.getByText('Plasma Lance Mk II')).toBeInTheDocument();
+
+    const gemsBar = screen.getByTestId('weaver-active-filter-gems');
+    expect(gemsBar).toHaveTextContent('"Plasma"');
+    expect(gemsBar).toHaveTextContent('Showing 1 of 2 elements');
+
+    fireEvent.click(within(gemsBar).getByLabelText('Remove search filter'));
+    expect(screen.getByText('Kaelen Voss')).toBeInTheDocument();
+    expect(screen.getByText('Plasma Lance Mk II')).toBeInTheDocument();
+
+    // Open Filters popover and verify dynamic facets (Link Status, Source, Subtype, TL/ML, Tags)
+    fireEvent.click(filtersBtn);
+    expect(filtersBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('Dynamic Filter Options')).toBeInTheDocument();
+    expect(screen.getByText('Link Status')).toBeInTheDocument();
+    expect(screen.getByText('Source')).toBeInTheDocument();
+    expect(screen.getByText('Subtype / Category')).toBeInTheDocument();
+    expect(screen.getByText('Tech Level (TL)')).toBeInTheDocument();
+    expect(screen.getByText('Meta Level (ML)')).toBeInTheDocument();
+    expect(screen.getByText('Tags & Creators')).toBeInTheDocument();
+
+    // Filter by Linked status -> only Kaelen Voss remains, badge & gem update
+    fireEvent.click(screen.getByRole('button', { name: /^Linked \(1\)$/i }));
+    expect(screen.getByText('Kaelen Voss')).toBeInTheDocument();
+    expect(screen.queryByText('Plasma Lance Mk II')).not.toBeInTheDocument();
+
+    const updatedGemsBar = screen.getByTestId('weaver-active-filter-gems');
+    expect(updatedGemsBar).toHaveTextContent('Linked');
+    expect(updatedGemsBar).toHaveTextContent('Showing 1 of 2 elements');
+
+    // Clear All Gems restores all elements cleanly
+    fireEvent.click(screen.getByRole('button', { name: /Clear All Gems/i }));
+    expect(screen.getByText('Kaelen Voss')).toBeInTheDocument();
+    expect(screen.getByText('Plasma Lance Mk II')).toBeInTheDocument();
+    expect(screen.queryByTestId('weaver-active-filter-gems')).not.toBeInTheDocument();
   });
 });

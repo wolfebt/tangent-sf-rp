@@ -311,4 +311,44 @@ describe('All ADE element cards show complete untruncated names', () => {
     const nodeTitle = screen.getByText(LONG_TITLE);
     assertNoTruncationClasses(nodeTitle);
   });
+
+  it('6. ScenarioOutlinerRail Wiki Tree uses a block scroll container with pinned forge footer and non-shrinking category accordions', () => {
+    render(
+      <ScenarioOutlinerRail
+        isTreeExpanded={true}
+        outlinerTab="elements"
+        setOutlinerTab={vi.fn()}
+        elementsCatalog={hoisted.campaignState.elementsCatalog}
+        activeScenarioId="sc_long_1"
+        setActiveScenarioId={vi.fn()}
+        handleOpenAddModal={vi.fn()}
+        setEditingModalElement={vi.fn()}
+        setIsEditElementModalOpen={vi.fn()}
+        outlinerElementTypeFilter="All"
+        setOutlinerElementTypeFilter={vi.fn()}
+        searchFilter=""
+        setSearchFilter={vi.fn()}
+        scenarios={hoisted.campaignState.universeState.scenarios}
+        handleDeleteElement={vi.fn()}
+        moveStory={vi.fn()}
+        reorderRelativeScenario={vi.fn()}
+        filteredOutlinerElements={hoisted.campaignState.elementsCatalog}
+        activeNode={hoisted.campaignState.universeState.scenarios[0]}
+        handleInsertMention={vi.fn()}
+        handleToggleLinkElement={vi.fn()}
+        onSwitchView={vi.fn()}
+      />
+    );
+
+    const scrollContainer = screen.getByTestId('outliner-elements-scroll');
+    expect(scrollContainer).toHaveClass('overflow-y-auto', 'min-h-0');
+    expect(scrollContainer).not.toHaveClass('flex-col');
+
+    const forgeButton = screen.getByRole('button', { name: /Open Full Element Forge/i });
+    expect(scrollContainer).not.toContainElement(forgeButton);
+
+    const personasLabel = screen.getByText('Personas & NPCs');
+    const categoryWrapper = personasLabel.closest('div.shrink-0');
+    expect(categoryWrapper).toBeInTheDocument();
+  });
 });
