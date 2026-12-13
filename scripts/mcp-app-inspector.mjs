@@ -408,6 +408,38 @@ export const toolHandlers = {
       return count;
     };
 
+    // Count Vitest hook/component tests (matches vitest.config.ts: src/**/__tests__/*.test.{jsx,tsx})
+    const countVitestFiles = (dir) => {
+      if (!fs.existsSync(dir)) return 0;
+      let count = 0;
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory() && entry.name !== "node_modules" && entry.name !== "_archive") {
+          count += countVitestFiles(full);
+        } else if (
+          entry.isFile() &&
+          path.basename(path.dirname(full)) === "__tests__" &&
+          /\.test\.(jsx|tsx)$/.test(entry.name)
+        ) {
+          count++;
+        }
+      }
+      return count;
+    };
+
+    // Count canonical verified rules (matches verifyRulesFidelity.mjs / compendiumSeed.json)
+    let canonicalRuleFiles = 0;
+    const compendiumSeedPath = path.join(rootDir, "src", "data", "compendiumSeed.json");
+    if (fs.existsSync(compendiumSeedPath)) {
+      try {
+        const seedParsed = JSON.parse(fs.readFileSync(compendiumSeedPath, "utf-8"));
+        if (Array.isArray(seedParsed)) canonicalRuleFiles = seedParsed.length;
+      } catch {}
+    }
+    if (!canonicalRuleFiles) {
+      canonicalRuleFiles = countMatchingFiles(path.join(rootDir, "docs", "game_rules"), /\.md$/);
+    }
+
     const testBattery = {
       e2eSpecFiles: playwrightInfo.specFilesCount,
       engineTestFiles:
@@ -415,13 +447,10 @@ export const toolHandlers = {
         countMatchingFiles(path.join(rootDir, "src", "engines", "__tests__"), /\.test\.(js|mjs|ts)$/) +
         countMatchingFiles(path.join(rootDir, "src", "services"), /\.test\.(js|mjs|ts)$/) +
         countMatchingFiles(path.join(rootDir, "src", "schemas"), /\.test\.(js|mjs|ts)$/) +
-        countMatchingFiles(path.join(rootDir, "src", "components", "VTT", "tree"), /\.test\.(js|mjs|ts)$/),
-      hookAndComponentTestFiles:
-        countMatchingFiles(path.join(rootDir, "src", "hooks", "__tests__"), /\.test\.(js|jsx|ts|tsx)$/) +
-        countMatchingFiles(path.join(rootDir, "src", "components"), /\.test\.(js|jsx|ts|tsx)$/) +
-        countMatchingFiles(path.join(rootDir, "src", "utils", "__tests__"), /\.test\.(js|jsx|ts|tsx)$/) +
-        countMatchingFiles(path.join(rootDir, "src", "data", "__tests__"), /\.test\.(js|jsx|ts|tsx)$/),
-      canonicalRuleFiles: countMatchingFiles(path.join(rootDir, "docs", "game_rules"), /\.md$/),
+        countMatchingFiles(path.join(rootDir, "src", "components", "VTT", "tree"), /\.test\.(js|mjs|ts)$/) +
+        countMatchingFiles(path.join(rootDir, "src", "components", "Codex", "GuidedStudio"), /\.test\.(js|mjs|ts)$/),
+      hookAndComponentTestFiles: countVitestFiles(path.join(rootDir, "src")),
+      canonicalRuleFiles,
     };
 
     return {
@@ -861,7 +890,6 @@ export const toolHandlers = {
         window.localStorage.setItem("userHandle", "Inspector Agent");
         window.localStorage.setItem("hasDismissedWelcome", "true");
         window.localStorage.setItem("terran_net_guest_dismissed", "true");
-        window.localStorage.setItem("omnicortex_admin_override", "true");
         window.localStorage.setItem("audioMuted", "true");
       });
 

@@ -115,6 +115,17 @@ test.describe('Tangent SF RP — Fortune 500 Enterprise User Journeys', () => {
     await expect(page.locator('main').first()).toBeVisible({ timeout: 15000 });
     await expect(page.getByText(/Element|Gallery|Forge|Catalog|All/i).first()).toBeVisible({ timeout: 15000 });
 
+    // Exercise Card/List view toggle added in ADE catalog overhaul (74bac5cf) if visible
+    const listToggleBtn = page.getByRole('button', { name: /Table Directory View|List View/i }).first();
+    if ((await listToggleBtn.count()) > 0 && (await listToggleBtn.isVisible())) {
+      await listToggleBtn.click();
+      await page.waitForTimeout(200);
+      const cardToggleBtn = page.getByRole('button', { name: /Card Grid View|Card View/i }).first();
+      if ((await cardToggleBtn.count()) > 0 && (await cardToggleBtn.isVisible())) {
+        await cardToggleBtn.click();
+      }
+    }
+
     expect(pageErrors).toHaveLength(0);
   });
 

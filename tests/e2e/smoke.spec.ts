@@ -125,6 +125,10 @@ test.describe('Tangent SF RP — Enterprise Smoke & Health Suite', () => {
     await page.goto('/codex?matrix=weaponry');
     await expect(page).toHaveURL(/\/dbm\?.*cat=weaponry.*mode=studio|\/dbm\?.*mode=studio.*cat=weaponry/);
 
+    // Verify /codex?matrix=mecha redirects to /dbm with cat=mecha & mode=studio
+    await page.goto('/codex?matrix=mecha');
+    await expect(page).toHaveURL(/\/dbm\?.*cat=mecha.*mode=studio|\/dbm\?.*mode=studio.*cat=mecha/);
+
     // Verify /comms redirects to /network?view=comms
     await page.goto('/comms');
     await expect(page).toHaveURL(/\/network\?.*view=comms/);

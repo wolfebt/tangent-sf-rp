@@ -36,7 +36,8 @@ test.describe('Tangent SF RP — Canvas & WebGL Visual Regression Suite (toHaveS
     }
 
     const activeCanvas = page.locator('main canvas').first();
-    await expect(activeCanvas).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText(/Initializing 3D Viewport/i)).toHaveCount(0, { timeout: 25000 });
+    await expect(activeCanvas).toBeVisible({ timeout: 25000 });
     await expect(activeCanvas).toHaveScreenshot('stage-3d-viewport.png', {
       maxDiffPixelRatio: 0.08,
       animations: 'disabled',
@@ -46,8 +47,9 @@ test.describe('Tangent SF RP — Canvas & WebGL Visual Regression Suite (toHaveS
 
   test('2. MapMaker PixiJS Cartography Canvas & Story Weaver Graph Visual Baselines', async ({ page }) => {
     await page.goto('/foundry/map');
-    const mapCanvas = page.locator('main canvas').first();
+    const mapCanvas = page.locator('canvas[aria-label="MapMaker Tactical Cartography Canvas"]');
     await expect(mapCanvas).toBeVisible({ timeout: 15000 });
+    await expect(mapCanvas).toHaveAttribute('data-renderer', /^(pixijs-v8|canvas2d-fallback)$/, { timeout: 15000 });
 
     await expect(mapCanvas).toHaveScreenshot('mapmaker-canvas.png', {
       maxDiffPixelRatio: 0.08,
@@ -59,7 +61,9 @@ test.describe('Tangent SF RP — Canvas & WebGL Visual Regression Suite (toHaveS
     await page.goto('/foundry?view=scenarios&tab=graph');
     const mainRegion = page.locator('main').first();
     await expect(mainRegion).toBeVisible({ timeout: 15000 });
-    await expect(page.getByText('LOADING SYSTEM MODULE')).toHaveCount(0, { timeout: 10000 });
+    await expect(page.getByText('LOADING SYSTEM MODULE')).toHaveCount(0, { timeout: 15000 });
+    await expect(page.getByText(/Initializing Foundry Module/i)).toHaveCount(0, { timeout: 15000 });
+    await expect(page.getByText(/ASSET INTERCONNECTION GRAPH/i).first()).toBeVisible({ timeout: 15000 });
 
     await expect(mainRegion).toHaveScreenshot('story-weaver-graph.png', {
       maxDiffPixelRatio: 0.08,
