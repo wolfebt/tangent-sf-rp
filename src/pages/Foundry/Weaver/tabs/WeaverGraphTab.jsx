@@ -25,7 +25,9 @@ import {
   ArrowRight,
   ArrowUpDown,
   LayoutGrid,
-  BookOpen
+  BookOpen,
+  RotateCcw,
+  SlidersHorizontal
 } from 'lucide-react';
 import { useStory } from '../../../../context/CampaignContext';
 import { getTypePillStyle } from '../../ElementForge/elementSchemas';
@@ -46,6 +48,19 @@ import {
   computeIntelligentAssetLayout,
   computeAssetGraphBounds
 } from './assetGraphUtils';
+
+const CONNECTED_SCOPE_SOFT_CAP = 36;
+
+/**
+ * Infers a sensible default relationship classification when wiring two nodes directly on canvas.
+ */
+function inferDefaultRelationshipType(sourceNode, targetNode) {
+  if (!sourceNode || !targetNode) return 'allied';
+  if (sourceNode.category === 'Faction' && targetNode.category === 'Location') return 'custodian_of';
+  if (targetNode.category === 'Location') return 'located_in';
+  if (targetNode.category === 'Faction') return 'member_of';
+  return 'allied';
+}
 
 /**
  * Searchable Asset Picker used inside the Establish Connection modal so users can
@@ -180,45 +195,66 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
     isStoryReadOnly = false
   } = useStory();
 
+  // Safely integrate persistent Graph Studio scope & selection with fallback for mocked stores in tests
+  const storyKey = universeState?.id || 'default';
+  const storeGraphScopeMode = useAdeStore((s) => s?.graphScopeMode);
+  const setStoreGraphScopeMode = useAdeStore((s) => s?.setGraphScopeMode);
+  const storeSelectedIdsByStory = useAdeStore((s) => s?.graphSelectedIdsByStory);
+  const setStoreSelectedIdsForStory = useAdeStore((s) => s?.setGraphSelectedIdsForStory);
+
+  const [localScopeMode, setLocalScopeMode] = useState('active_scene');
+  const [localSelectedByStory, setLocalSelectedByStory] = useState({});
+  const [showAllConnectedOverride, setShowAllConnectedOverride] = useState(false);
+
+  const graphScopeMode =
+    storeGraphScopeMode === 'active_scene' ||
+    storeGraphScopeMode === 'connected' ||
+    storeGraphScopeMode === 'selected'
+      ? storeGraphScopeMode
+      : localScopeMode;
+  const setGraphScopeMode = useCallback(
+    (nextMode) => {
+      if (nextMode !== 'connected') {
+        setShowAllConnectedOverride(false);
+      }
+      setLocalScopeMode(nextMode);
+      if (typeof setStoreGraphScopeMode === 'function') {
+        setStoreGraphScopeMode(nextMode);
+      }
+    },
+    [setStoreGraphScopeMode]
+  );
+
+  const selectedGraphIds = useMemo(() => {
+    const hasValidStoreAction = typeof setStoreSelectedIdsForStory === 'function';
+    const storeIds = hasValidStoreAction ? storeSelectedIdsByStory?.[storyKey] : null;
+    if (Array.isArray(storeIds)) return storeIds;
+    return localSelectedByStory[storyKey] || [];
+  }, [storeSelectedIdsByStory, setStoreSelectedIdsForStory, localSelectedByStory, storyKey]);
+
+  const setSelectedGraphIds = useCallback(
+    (updaterOrList) => {
+      const hasValidStoreAction = typeof setStoreSelectedIdsForStory === 'function';
+      const current =
+        (hasValidStoreAction ? storeSelectedIdsByStory?.[storyKey] : null) ??
+        localSelectedByStory[storyKey] ??
+        [];
+      const next =
+        typeof updaterOrList === 'function' ? updaterOrList(current) : updaterOrList;
+      const safeNext = Array.isArray(next) ? next : [];
+      setLocalSelectedByStory((prev) => ({
+        ...prev,
+        [storyKey]: safeNext
+      }));
+      if (typeof setStoreSelectedIdsForStory === 'function') {
+        setStoreSelectedIdsForStory(storyKey, safeNext);
+      }
+    },
+    [storeSelectedIdsByStory, localSelectedByStory, storyKey, setStoreSelectedIdsForStory]
+  );
+
   // ── PRIMARY MODE: ASSET NETWORK vs SCENARIO FLOWCHART ──
   const [graphMode, setGraphMode] = useState('assets'); // 'assets' | 'flowchart'
-
-  // ── MULTISELECT GRAPH SCOPE & ELEMENT PICKER STATE ──
-  const [selectedGraphIds, setSelectedGraphIds] = useState([]);
-  const [isPickerOpen, setIsPickerOpen] = useState(true);
-  const [pickerSearch, setPickerSearch] = useState('');
-  const [pickerCategory, setPickerCategory] = useState('All');
-  const [onlyLinkedInPicker, setOnlyLinkedInPicker] = useState(false);
-  const [isSuggestionsOpen, setIsSuggestionsOpen] = useState(false);
-
-  // ── VIEWPORT & NODE DRAG STATE ──
-  const canvasRef = useRef(null);
-  const [transform, setTransform] = useState({ x: 80, y: 60, zoom: 1 });
-  const [isPanning, setIsPanning] = useState(false);
-  const panStartRef = useRef({ x: 0, y: 0, initX: 0, initY: 0 });
-
-  const [draggingNodeId, setDraggingNodeId] = useState(null);
-  const dragNodeRef = useRef({ startMouseX: 0, startMouseY: 0, initNodeX: 0, initNodeY: 0, moved: false });
-  const [localDragPositions, setLocalDragPositions] = useState({});
-
-  // ── DRAG-TO-CONNECT WIRE STATE ──
-  const [connectingSourceId, setConnectingSourceId] = useState(null);
-  const [connectingCursor, setConnectingCursor] = useState(null);
-
-  // ── SELECTION & INSPECTOR STATE ──
-  const [selectedNodeId, setSelectedNodeId] = useState(null);
-  const [selectedEdgeId, setSelectedEdgeId] = useState(null);
-
-  // ── LINK CREATION MODAL STATE ──
-  const [isCreateLinkOpen, setIsCreateLinkOpen] = useState(false);
-  const [newLinkSource, setNewLinkSource] = useState('');
-  const [newLinkTarget, setNewLinkTarget] = useState('');
-  const [newLinkType, setNewLinkType] = useState('allied');
-  const [newLinkNote, setNewLinkNote] = useState('');
-
-  // ── EDITING EXISTING / PROMOTED EDGE STATE ──
-  const [editingEdgeType, setEditingEdgeType] = useState('allied');
-  const [editingEdgeNote, setEditingEdgeNote] = useState('');
 
   const rawLinks = useMemo(() => universeState?.assetLinks || [], [universeState?.assetLinks]);
   const savedPositions = useMemo(
@@ -256,14 +292,56 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
     [catalogAssets, rawLinks, scenariosFlat]
   );
 
-  // 3. Discover optional high-confidence lore references (never auto-dumped onto canvas)
+  // ── MULTISELECT GRAPH SCOPE, SLIDE-OVER PICKER & LAZY SUGGESTIONS ──
+  const [isPickerOpen, setIsPickerOpen] = useState(false);
+  const [pickerSearch, setPickerSearch] = useState('');
+  const [pickerCategory, setPickerCategory] = useState('All');
+  const [onlyLinkedInPicker, setOnlyLinkedInPicker] = useState(false);
+  const [isSuggestionsOpen, setIsSuggestionsOpen] = useState(false);
+
+  // ── VIEWPORT & NODE DRAG STATE ──
+  const canvasRef = useRef(null);
+  const [transform, setTransform] = useState({ x: 80, y: 60, zoom: 1 });
+  const [isPanning, setIsPanning] = useState(false);
+  const [isSpacePressed, setIsSpacePressed] = useState(false);
+  const isSpacePressedRef = useRef(false);
+  const panStartRef = useRef({ x: 0, y: 0, initX: 0, initY: 0 });
+
+  const [draggingNodeId, setDraggingNodeId] = useState(null);
+  const dragNodeRef = useRef({ startMouseX: 0, startMouseY: 0, initNodeX: 0, initNodeY: 0, moved: false });
+  const [localDragPositions, setLocalDragPositions] = useState({});
+
+  // ── DRAG-TO-CONNECT WIRE STATE ──
+  const [connectingSourceId, setConnectingSourceId] = useState(null);
+  const [connectingCursor, setConnectingCursor] = useState(null);
+
+  // ── SELECTION, INLINE EDGE QUICK-BAR & INSPECTOR STATE ──
+  const [selectedNodeId, setSelectedNodeId] = useState(null);
+  const [selectedEdgeId, setSelectedEdgeId] = useState(null);
+  const [inlineEdgeEditorId, setInlineEdgeEditorId] = useState(null);
+  const [isInspectorOpen, setIsInspectorOpen] = useState(false);
+
+  // ── LINK CREATION MODAL STATE ──
+  const [isCreateLinkOpen, setIsCreateLinkOpen] = useState(false);
+  const [newLinkSource, setNewLinkSource] = useState('');
+  const [newLinkTarget, setNewLinkTarget] = useState('');
+  const [newLinkType, setNewLinkType] = useState('allied');
+  const [newLinkNote, setNewLinkNote] = useState('');
+
+  // ── EDITING EXISTING / PROMOTED EDGE STATE ──
+  const [editingEdgeType, setEditingEdgeType] = useState('allied');
+  const [editingEdgeNote, setEditingEdgeNote] = useState('');
+
+  // 3. Lazy smart lore discovery: run regex scan ONLY when user opens Suggestions drawer
   const suggestedLinks = useMemo(
     () =>
-      discoverSmartLoreSuggestions({
-        catalogAssets,
-        confirmedConnections
-      }),
-    [catalogAssets, confirmedConnections]
+      isSuggestionsOpen
+        ? discoverSmartLoreSuggestions({
+            catalogAssets,
+            confirmedConnections
+          })
+        : [],
+    [isSuggestionsOpen, catalogAssets, confirmedConnections]
   );
 
   const activeSelectedIds = useMemo(
@@ -272,45 +350,6 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
   );
 
   const activeSelectedSet = useMemo(() => new Set(activeSelectedIds), [activeSelectedIds]);
-
-  const toggleGraphElement = useCallback((assetId) => {
-    if (!assetId) return;
-    setSelectedGraphIds((prev) => {
-      const exists = prev.includes(assetId);
-      if (exists) {
-        return prev.filter((id) => id !== assetId);
-      }
-      return [...prev, assetId];
-    });
-    setSelectedNodeId((prevSelected) => (prevSelected === assetId ? null : prevSelected));
-    AudioService.playTerminalBeep(1150, 0.02);
-  }, []);
-
-  const addGraphElements = useCallback(
-    (ids = []) => {
-      const valid = (ids || []).filter((id) => id && catalogById.has(id));
-      if (valid.length === 0) return;
-      setSelectedGraphIds((prev) => {
-        const nextSet = new Set(prev);
-        let changed = false;
-        for (const id of valid) {
-          if (!nextSet.has(id)) {
-            nextSet.add(id);
-            changed = true;
-          }
-        }
-        return changed ? Array.from(nextSet) : prev;
-      });
-    },
-    [catalogById]
-  );
-
-  const clearGraphSelection = useCallback(() => {
-    setSelectedGraphIds([]);
-    setSelectedNodeId(null);
-    setSelectedEdgeId(null);
-    AudioService.playTerminalBeep(850, 0.02);
-  }, []);
 
   const getDirectNeighborIds = useCallback(
     (nodeId) => {
@@ -325,22 +364,171 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
     [confirmedConnections]
   );
 
-  // 4. Filter strictly to elements chosen in the multiselect list
-  const { visibleNodes, visibleLinks, totalDegreeMap } = useMemo(
-    () =>
-      filterVisibleGraph({
+  // 4. Compute visible graph by GraphScopeMode ('active_scene' | 'connected' | 'selected')
+  const {
+    visibleNodes,
+    visibleLinks,
+    totalDegreeMap,
+    totalConnectedNodeCount,
+    isConnectedCapped
+  } = useMemo(() => {
+    if (graphScopeMode === 'selected') {
+      const res = filterVisibleGraph({
         catalogAssets,
         confirmedConnections,
         scopeMode: 'selected',
         selectedNodeIds: activeSelectedIds
-      }),
-    [catalogAssets, confirmedConnections, activeSelectedIds]
+      });
+      return {
+        ...res,
+        totalConnectedNodeCount: res.visibleNodes.length,
+        isConnectedCapped: false
+      };
+    }
+    if (graphScopeMode === 'connected') {
+      const full = filterVisibleGraph({
+        catalogAssets,
+        confirmedConnections,
+        scopeMode: 'connected'
+      });
+      const totalCount = full.visibleNodes.length;
+      if (!showAllConnectedOverride && totalCount > CONNECTED_SCOPE_SOFT_CAP) {
+        const prioritized = [...full.visibleNodes].sort((a, b) => {
+          const aActive = a.id === activeNode?.id ? 1 : 0;
+          const bActive = b.id === activeNode?.id ? 1 : 0;
+          if (aActive !== bActive) return bActive - aActive;
+          const aScen = a.isScenario ? 1 : 0;
+          const bScen = b.isScenario ? 1 : 0;
+          if (aScen !== bScen) return bScen - aScen;
+          return (b.degree || 0) - (a.degree || 0);
+        });
+        const cappedNodes = prioritized.slice(0, CONNECTED_SCOPE_SOFT_CAP);
+        const cappedIds = new Set(cappedNodes.map((n) => n.id));
+        const cappedLinks = full.visibleLinks.filter(
+          (l) => cappedIds.has(l.source) && cappedIds.has(l.target)
+        );
+        return {
+          ...full,
+          visibleNodes: cappedNodes,
+          visibleLinks: cappedLinks,
+          totalConnectedNodeCount: totalCount,
+          isConnectedCapped: true
+        };
+      }
+      return {
+        ...full,
+        totalConnectedNodeCount: totalCount,
+        isConnectedCapped: false
+      };
+    }
+    // 'active_scene': show ONLY the active scenario + its 1-hop neighbors.
+    // Never fall back to dumping all unrelated catalog connections when active scenario has 0 links.
+    const activeHasLinks = Boolean(
+      activeNode?.id &&
+        catalogById.has(activeNode.id) &&
+        confirmedConnections.some((c) => c.source === activeNode.id || c.target === activeNode.id)
+    );
+    if (activeHasLinks) {
+      const res = filterVisibleGraph({
+        catalogAssets,
+        confirmedConnections,
+        scopeMode: 'focus',
+        focusNodeId: activeNode.id,
+        hopDepth: 1
+      });
+      return {
+        ...res,
+        totalConnectedNodeCount: res.visibleNodes.length,
+        isConnectedCapped: false
+      };
+    }
+    const empty = filterVisibleGraph({
+      catalogAssets,
+      confirmedConnections,
+      scopeMode: 'selected',
+      selectedNodeIds: []
+    });
+    return {
+      ...empty,
+      totalConnectedNodeCount: 0,
+      isConnectedCapped: false
+    };
+  }, [
+    catalogAssets,
+    confirmedConnections,
+    graphScopeMode,
+    activeSelectedIds,
+    activeNode?.id,
+    catalogById,
+    showAllConnectedOverride
+  ]);
+
+  const visibleNodeIdSet = useMemo(
+    () => new Set(visibleNodes.map((n) => n.id)),
+    [visibleNodes]
   );
 
+  const toggleGraphElement = useCallback(
+    (assetId) => {
+      if (!assetId) return;
+      const baseIds =
+        graphScopeMode === 'selected'
+          ? selectedGraphIds
+          : visibleNodes.map((n) => n.id);
+      const exists = baseIds.includes(assetId);
+      const next = exists ? baseIds.filter((id) => id !== assetId) : [...baseIds, assetId];
+      if (graphScopeMode !== 'selected') {
+        setGraphScopeMode('selected');
+      }
+      setSelectedGraphIds(next);
+      setSelectedNodeId((prevSelected) => (prevSelected === assetId ? null : prevSelected));
+      AudioService.playTerminalBeep(1150, 0.02);
+    },
+    [graphScopeMode, selectedGraphIds, visibleNodes, setGraphScopeMode, setSelectedGraphIds]
+  );
+
+  const addGraphElements = useCallback(
+    (ids = [], options = {}) => {
+      const valid = (ids || []).filter((id) => id && catalogById.has(id));
+      if (valid.length === 0) return;
+      const currentVisibleIds = visibleNodes.map((n) => n.id);
+      const seedIds =
+        graphScopeMode === 'selected' ? selectedGraphIds : currentVisibleIds;
+      const nextSet = new Set(seedIds);
+      let changed = false;
+      let anyMissingFromVisible = false;
+      for (const id of valid) {
+        if (!nextSet.has(id)) {
+          nextSet.add(id);
+          changed = true;
+        }
+        if (!visibleNodeIdSet.has(id)) {
+          anyMissingFromVisible = true;
+        }
+      }
+      if (changed) {
+        setSelectedGraphIds(Array.from(nextSet));
+      }
+      if (options.forceCustom || (graphScopeMode !== 'selected' && anyMissingFromVisible)) {
+        setGraphScopeMode('selected');
+      }
+    },
+    [catalogById, visibleNodes, visibleNodeIdSet, graphScopeMode, selectedGraphIds, setSelectedGraphIds, setGraphScopeMode]
+  );
+
+  const clearGraphSelection = useCallback(() => {
+    setGraphScopeMode('selected');
+    setSelectedGraphIds([]);
+    setSelectedNodeId(null);
+    setSelectedEdgeId(null);
+    setInlineEdgeEditorId(null);
+    AudioService.playTerminalBeep(850, 0.02);
+  }, [setGraphScopeMode, setSelectedGraphIds]);
+
   const layoutFocalNodeId = useMemo(() => {
-    if (activeNode?.id && activeSelectedSet.has(activeNode.id)) return activeNode.id;
-    return activeSelectedIds[0] || null;
-  }, [activeNode?.id, activeSelectedSet, activeSelectedIds]);
+    if (activeNode?.id && visibleNodeIdSet.has(activeNode.id)) return activeNode.id;
+    return visibleNodes[0]?.id || null;
+  }, [activeNode?.id, visibleNodeIdSet, visibleNodes]);
 
   // 5. Intelligent non-overlapping multi-island radial layout + manual drag overrides
   const computedPositions = useMemo(() => {
@@ -562,13 +750,56 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
     AudioService.playTerminalBeep(1050, 0.02);
   };
 
-  const handleDeleteLink = (linkId) => {
-    if (isStoryReadOnly) return;
-    const next = rawLinks.filter((l) => l.id !== linkId);
-    saveLinksToUniverse(next);
-    if (selectedEdgeId === linkId) setSelectedEdgeId(null);
-    AudioService.playTerminalBeep(700, 0.04);
-  };
+  const handleDeleteLink = useCallback(
+    (linkId) => {
+      if (isStoryReadOnly || !linkId) return;
+      const next = rawLinks.filter((l) => l.id !== linkId);
+      saveLinksToUniverse(next);
+      if (selectedEdgeId === linkId) {
+        setSelectedEdgeId(null);
+        setInlineEdgeEditorId(null);
+      }
+      AudioService.playTerminalBeep(700, 0.04);
+    },
+    [isStoryReadOnly, rawLinks, saveLinksToUniverse, selectedEdgeId]
+  );
+
+  // Precompute Bezier path + HTML midpoint coords for visible edges (avoids SVG <foreignObject>)
+  const edgeRenderData = useMemo(() => {
+    return visibleLinks
+      .map((link) => {
+        const sPos = computedPositions[link.source];
+        const tPos = computedPositions[link.target];
+        if (!sPos || !tPos) return null;
+
+        const meta = getRelationshipMeta(link.type);
+        const strokeColor = meta.color;
+        const dx = tPos.x - sPos.x;
+        const dy = tPos.y - sPos.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const nx = -dy / dist;
+        const ny = dx / dist;
+
+        const startPad = 42;
+        const endPad = 52;
+        const x1 = dist > startPad + endPad ? sPos.x + (dx / dist) * startPad : sPos.x;
+        const y1 = dist > startPad + endPad ? sPos.y + (dy / dist) * startPad : sPos.y;
+        const x2 = dist > startPad + endPad ? tPos.x - (dx / dist) * endPad : tPos.x;
+        const y2 = dist > startPad + endPad ? tPos.y - (dy / dist) * endPad : tPos.y;
+
+        const curvature = link.curveOffset || 18;
+        const ctrlX = (x1 + x2) / 2 + nx * curvature;
+        const ctrlY = (y1 + y2) / 2 + ny * curvature;
+
+        const midX = 0.25 * x1 + 0.5 * ctrlX + 0.25 * x2;
+        const midY = 0.25 * y1 + 0.5 * ctrlY + 0.25 * y2;
+        const pathD = `M ${x1} ${y1} Q ${ctrlX} ${ctrlY} ${x2} ${y2}`;
+        const markerId = `asset-arrow-${strokeColor.replace('#', '')}`;
+
+        return { link, pathD, midX, midY, strokeColor, markerId, meta };
+      })
+      .filter(Boolean);
+  }, [visibleLinks, computedPositions]);
 
   // ── CANVAS INTERACTION: ZOOM, PAN, NODE DRAG & PORT WIRING ──
   const handleZoomByFactor = (factor, clientX, clientY) => {
@@ -603,28 +834,121 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
     return () => el.removeEventListener('wheel', onWheel);
   }, [graphMode]);
 
+  // Unified keyboard shortcuts for Asset Graph Studio
   useEffect(() => {
+    if (graphMode !== 'assets') return undefined;
+
+    const isInputTarget = (target) => {
+      if (!target) return false;
+      const tag = target.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
+    };
+
     const onKeyDown = (e) => {
-      if (e.key !== 'Escape') return;
-      if (isCreateLinkOpen) {
-        setIsCreateLinkOpen(false);
-      } else if (isSuggestionsOpen) {
-        setIsSuggestionsOpen(false);
-      } else if (selectedEdgeId || selectedNodeId) {
-        setSelectedEdgeId(null);
-        setSelectedNodeId(null);
+      if (e.key === 'Escape') {
+        if (connectingSourceId) {
+          setConnectingSourceId(null);
+          setConnectingCursor(null);
+        } else if (isCreateLinkOpen) {
+          setIsCreateLinkOpen(false);
+        } else if (isSuggestionsOpen) {
+          setIsSuggestionsOpen(false);
+        } else if (inlineEdgeEditorId) {
+          setInlineEdgeEditorId(null);
+        } else if (selectedEdgeId || selectedNodeId) {
+          setSelectedEdgeId(null);
+          setSelectedNodeId(null);
+          setIsInspectorOpen(false);
+        } else if (isPickerOpen) {
+          setIsPickerOpen(false);
+        }
+        return;
+      }
+
+      if (isInputTarget(e.target)) return;
+
+      if (e.code === 'Space' || e.key === ' ') {
+        e.preventDefault();
+        if (!isSpacePressedRef.current) {
+          isSpacePressedRef.current = true;
+          setIsSpacePressed(true);
+        }
+        return;
+      }
+
+      if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        handleFitToView();
+        return;
+      }
+
+      if (e.key === '0' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        setTransform({ x: 80, y: 60, zoom: 1 });
+        return;
+      }
+
+      if ((e.key === 'Delete' || e.key === 'Backspace') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (selectedEdge?.isManual && !isStoryReadOnly) {
+          e.preventDefault();
+          handleDeleteLink(selectedEdge.id);
+        } else if (selectedNodeId && graphScopeMode === 'selected') {
+          e.preventDefault();
+          toggleGraphElement(selectedNodeId);
+        }
       }
     };
+
+    const onKeyUp = (e) => {
+      if (e.code === 'Space' || e.key === ' ') {
+        isSpacePressedRef.current = false;
+        setIsSpacePressed(false);
+      }
+    };
+
+    const onWindowBlur = () => {
+      isSpacePressedRef.current = false;
+      setIsSpacePressed(false);
+    };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isCreateLinkOpen, isSuggestionsOpen, selectedEdgeId, selectedNodeId]);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onWindowBlur);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onWindowBlur);
+    };
+  }, [
+    graphMode,
+    connectingSourceId,
+    isCreateLinkOpen,
+    isSuggestionsOpen,
+    inlineEdgeEditorId,
+    selectedEdgeId,
+    selectedNodeId,
+    isPickerOpen,
+    selectedEdge,
+    isStoryReadOnly,
+    graphScopeMode,
+    handleFitToView,
+    handleDeleteLink,
+    toggleGraphElement
+  ]);
 
   const handleCanvasMouseDown = (e) => {
-    if (e.target.closest('.asset-graph-card') || e.target.closest('.asset-edge-pill')) {
+    const forcePan = isSpacePressedRef.current || e.button === 1;
+    if (!forcePan && (e.target.closest('.asset-graph-card') || e.target.closest('.asset-edge-pill'))) {
       return;
     }
-    setSelectedEdgeId(null);
-    setSelectedNodeId(null);
+    if (e.button === 1) {
+      e.preventDefault();
+    }
+    if (!forcePan) {
+      setSelectedEdgeId(null);
+      setSelectedNodeId(null);
+      setInlineEdgeEditorId(null);
+    }
     setIsPanning(true);
     panStartRef.current = {
       x: e.clientX,
@@ -671,7 +995,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
     }
   };
 
-  const handleCanvasMouseUp = () => {
+  const handleCanvasMouseUp = useCallback(() => {
     if (isPanning) setIsPanning(false);
 
     if (draggingNodeId) {
@@ -689,10 +1013,21 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
       setConnectingSourceId(null);
       setConnectingCursor(null);
     }
-  };
+  }, [isPanning, draggingNodeId, localDragPositions, savePositionsToUniverse, savedPositions, connectingSourceId]);
+
+  // Global release guard so pan/drag/wire never sticks if cursor leaves the canvas
+  useEffect(() => {
+    if (!isPanning && !draggingNodeId && !connectingSourceId) return undefined;
+    window.addEventListener('mouseup', handleCanvasMouseUp);
+    window.addEventListener('blur', handleCanvasMouseUp);
+    return () => {
+      window.removeEventListener('mouseup', handleCanvasMouseUp);
+      window.removeEventListener('blur', handleCanvasMouseUp);
+    };
+  }, [isPanning, draggingNodeId, connectingSourceId, handleCanvasMouseUp]);
 
   const handleCardMouseDown = (e, node) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || isSpacePressedRef.current) return;
     e.stopPropagation();
     const pos = computedPositions[node.id] || { x: 0, y: 0 };
     setDraggingNodeId(node.id);
@@ -705,18 +1040,37 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
     };
   };
 
+  // 1-step direct drag-to-connect on card drop (immediately persists link & opens floating inline Quick-Bar)
   const handleCardMouseUp = (e, node) => {
     if (connectingSourceId && connectingSourceId !== node.id) {
       e.stopPropagation();
       const src = connectingSourceId;
       setConnectingSourceId(null);
       setConnectingCursor(null);
-      openConnectModal(src, node.id);
+      if (!isStoryReadOnly) {
+        const srcNode = catalogById.get(src);
+        const inferredType = inferDefaultRelationshipType(srcNode, node);
+        const newLink = {
+          id: uuidv4(),
+          source: src,
+          target: node.id,
+          type: inferredType,
+          createdAt: Date.now()
+        };
+        saveLinksToUniverse([...rawLinks, newLink]);
+        addGraphElements([src, node.id]);
+        setSelectedEdgeId(newLink.id);
+        setSelectedNodeId(null);
+        setInlineEdgeEditorId(newLink.id);
+        AudioService.playCriticalChime(true);
+      }
       return;
     }
     if (!dragNodeRef.current.moved) {
       setSelectedNodeId(node.id);
       setSelectedEdgeId(null);
+      setInlineEdgeEditorId(null);
+      setIsInspectorOpen(true);
     }
   };
 
@@ -746,80 +1100,200 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
 
   return (
     <div className="flex-1 h-full w-full bg-[#070b13] flex flex-col overflow-hidden font-mono text-slate-100 select-none">
-      {/* ── UNIFIED MODE-AWARE STUDIO HEADER ── */}
-      <div className="py-2.5 px-4 bg-[#0a0f1d] border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <div className="flex items-center gap-2.5 min-w-0">
-          {graphMode === 'assets' ? (
-            <div className="p-1.5 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 shrink-0">
-              <Network size={16} />
-            </div>
-          ) : (
-            <div className="p-1.5 rounded-lg bg-cyan-950/80 border border-cyan-500/40 text-cyan-400 shrink-0">
-              <GitBranch size={16} />
-            </div>
-          )}
+      {/* ── SINGLE-ROW UNIFIED GRAPH STUDIO TOOLBAR ── */}
+      <div className="h-11 px-3 bg-[#0a0f1d] border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 z-20 text-xs overflow-x-auto no-scrollbar">
+        {/* Left: Compact Studio Title + Mode Switcher */}
+        <div className="flex items-center gap-2 shrink-0">
+          <div
+            className={`p-1 rounded-lg border shrink-0 ${
+              graphMode === 'assets'
+                ? 'bg-emerald-950/80 border-emerald-500/40 text-emerald-400'
+                : 'bg-cyan-950/80 border-cyan-500/40 text-cyan-400'
+            }`}
+          >
+            {graphMode === 'assets' ? <Network size={14} /> : <GitBranch size={14} />}
+          </div>
 
-          <div className="min-w-0">
-            {graphMode === 'assets' ? (
-              <>
-                <h2 className="text-xs font-bold text-emerald-300 uppercase tracking-wider flex flex-wrap items-center gap-1.5">
-                  <span>Asset Interconnection Graph</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-emerald-950/80 text-emerald-300 border border-emerald-500/30">
-                    {visibleLinks.length} {visibleLinks.length === 1 ? 'Connection' : 'Connections'}
-                  </span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800">
-                    {visibleNodes.length} Selected / {catalogAssets.length} Catalog
-                  </span>
-                </h2>
-                <p className="text-[10px] text-slate-400 truncate">
-                  Select elements from the multiselect list to display and connect only what you need
-                </p>
-              </>
-            ) : (
-              <>
-                <h2 className="text-xs font-bold text-cyan-300 uppercase tracking-wider flex flex-wrap items-center gap-1.5">
-                  <span>Scenario Branching Flowchart</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">
-                    {scenariosFlat.length} {scenariosFlat.length === 1 ? 'Scene' : 'Scenes'}
-                  </span>
-                </h2>
-                <p className="text-[10px] text-slate-400 truncate">
-                  Interactive scene progression, choice branches, walkthrough simulator &amp; AIME continuity
-                </p>
-              </>
-            )}
+          <h2
+            className={`text-[11px] font-bold uppercase tracking-wider whitespace-nowrap ${
+              graphMode === 'assets' ? 'text-emerald-300' : 'text-cyan-300'
+            }`}
+          >
+            {graphMode === 'assets' ? 'Asset Interconnection Graph' : 'Scenario Branching Flowchart'}
+          </h2>
+
+          <div className="flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[10px] font-bold shrink-0">
+            <button
+              type="button"
+              onClick={() => setGraphMode('assets')}
+              className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap ${
+                graphMode === 'assets'
+                  ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40 shadow-xs'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+              title="Asset Interconnection Network (Personas, Factions, Locations, Lore)"
+            >
+              <Network size={11} />
+              <span>Asset Network</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setGraphMode('flowchart')}
+              className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap ${
+                graphMode === 'flowchart'
+                  ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40 shadow-xs'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+              title="Scenario Branching Flowchart, Play Simulator & AIME Continuity Audit"
+            >
+              <GitBranch size={11} />
+              <span>Scenario Flowchart</span>
+            </button>
           </div>
         </div>
 
-        {/* Persistent Mode Switcher */}
-        <div className="flex items-center bg-slate-950 p-0.5 rounded-xl border border-slate-800 text-[10px] font-bold shrink-0">
-          <button
-            type="button"
-            onClick={() => setGraphMode('assets')}
-            className={`px-3 py-1 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
-              graphMode === 'assets'
-                ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40 shadow-xs'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
-            }`}
-            title="Asset Interconnection Network (Personas, Factions, Locations, Lore)"
-          >
-            <Network size={12} />
-            <span>Asset Network</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setGraphMode('flowchart')}
-            className={`px-3 py-1 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
-              graphMode === 'flowchart'
-                ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40 shadow-xs'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
-            }`}
-            title="Scenario Branching Flowchart, Play Simulator & AIME Continuity Audit"
-          >
-            <GitBranch size={12} />
-            <span>Scenario Flowchart</span>
-          </button>
-        </div>
+        {/* Center & Right Controls (Asset Network mode) */}
+        {graphMode === 'assets' ? (
+          <>
+            {/* Scope Filter Pills & Slide-Over Element Picker Toggle */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <div
+                role="group"
+                aria-label="Graph Scope"
+                className="flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[10px] font-bold"
+              >
+                <button
+                  type="button"
+                  onClick={() => setGraphScopeMode('active_scene')}
+                  className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    graphScopeMode === 'active_scene'
+                      ? 'bg-cyan-950 text-cyan-200 border border-cyan-500/40'
+                      : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                  }`}
+                  title="Auto-focus around Active Scenario + 1-hop neighbors"
+                >
+                  Active Scene
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGraphScopeMode('connected')}
+                  className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    graphScopeMode === 'connected'
+                      ? 'bg-emerald-950 text-emerald-200 border border-emerald-500/40'
+                      : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                  }`}
+                  title="Show all interconnected assets across the story"
+                >
+                  All Connected
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (graphScopeMode !== 'selected' && activeSelectedIds.length === 0) {
+                      if (visibleNodes.length > 0) {
+                        setSelectedGraphIds(visibleNodes.map((n) => n.id));
+                      } else {
+                        setIsPickerOpen(true);
+                      }
+                    }
+                    setGraphScopeMode('selected');
+                  }}
+                  className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    graphScopeMode === 'selected'
+                      ? 'bg-purple-950 text-purple-200 border border-purple-500/40'
+                      : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                  }`}
+                  title="Hand-pick exact elements to display"
+                >
+                  Custom ({activeSelectedIds.length})
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsPickerOpen((prev) => !prev)}
+                className={`h-7 px-2 rounded-lg border text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap ${
+                  isPickerOpen
+                    ? 'bg-emerald-950/90 border-emerald-500/60 text-emerald-200'
+                    : 'bg-slate-950/90 hover:bg-slate-900 border-slate-700/80 text-slate-300'
+                }`}
+                title="Toggle slide-over Element Picker"
+              >
+                <Layers size={12} className="text-emerald-400" />
+                <span>Elements ({visibleNodes.length}/{catalogAssets.length})</span>
+              </button>
+
+              {graphScopeMode === 'selected' && activeSelectedIds.length > 0 && (
+                <button
+                  type="button"
+                  onClick={clearGraphSelection}
+                  className="h-7 px-2 rounded-lg bg-slate-950/90 hover:bg-rose-950/50 border border-slate-700/80 hover:border-rose-500/40 text-slate-300 hover:text-rose-200 text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap"
+                  title="Clear all selected elements from the graph"
+                >
+                  <X size={11} />
+                  <span>Clear</span>
+                </button>
+              )}
+            </div>
+
+            {/* Right Actions: Connect, Lazy Suggestions, Organize, Inspector */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                disabled={isStoryReadOnly}
+                onClick={() => openConnectModal()}
+                className="h-7 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-[10px] font-bold uppercase tracking-wide flex items-center gap-1 cursor-pointer shadow-xs transition-colors shrink-0 whitespace-nowrap"
+              >
+                <Plus size={12} />
+                <span>Connect Assets</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsSuggestionsOpen((prev) => !prev)}
+                className={`h-7 px-2 rounded-lg border text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap ${
+                  isSuggestionsOpen
+                    ? 'bg-amber-950 border-amber-400 text-amber-200'
+                    : 'bg-amber-950/40 hover:bg-amber-950/80 border-amber-500/40 text-amber-300'
+                }`}
+                title="Scan catalog for unlinked cross-asset lore references"
+              >
+                <Sparkles size={11} />
+                <span>Suggest Links</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleAutoOrganize}
+                disabled={visibleNodes.length === 0 || isStoryReadOnly}
+                className="h-7 px-2 rounded-lg bg-slate-950/90 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-700/80 text-slate-300 hover:text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap"
+                title="Auto-organize connected clusters into a non-overlapping layout"
+              >
+                <LayoutGrid size={11} className="text-emerald-400" />
+                <span className="hidden xl:inline">Organize</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsInspectorOpen((prev) => !prev)}
+                disabled={!selectedEdge && !selectedNode}
+                className={`h-7 px-2 rounded-lg border text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed ${
+                  isInspectorOpen && (selectedEdge || selectedNode)
+                    ? 'bg-cyan-950/90 border-cyan-500/60 text-cyan-200'
+                    : 'bg-slate-950/90 hover:bg-slate-900 border-slate-700/80 text-slate-300'
+                }`}
+                title="Toggle Asset / Connection Inspector Drawer"
+              >
+                <SlidersHorizontal size={11} />
+                <span className="hidden xl:inline">Inspector</span>
+              </button>
+            </div>
+          </>
+        ) : (
+          <span className="text-[10px] font-bold text-cyan-300/80 uppercase tracking-wider shrink-0 whitespace-nowrap">
+            {scenariosFlat.length} {scenariosFlat.length === 1 ? 'Scene' : 'Scenes'}
+          </span>
+        )}
       </div>
 
       {/* ── MODE 2: SCENARIO FLOWCHART WORKSPACE ── */}
@@ -851,120 +1325,14 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
           </Suspense>
         </div>
       ) : (
-        /* ── MODE 1: INTELLIGENT ASSET INTERCONNECTION NETWORK ── */
+        /* ── MODE 1: FULL-VIEWPORT ASSET INTERCONNECTION NETWORK ── */
         <>
-          {/* Asset Network Cockpit Sub-Toolbar */}
-          <div className="min-h-11 py-1.5 px-3 bg-[#090d16] border-b border-slate-800 flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1.5 shrink-0 z-20 text-xs">
-            {/* Left Cluster: Multiselect Element List Toggle & Clear Selection */}
-            <div className="flex items-center flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => setIsPickerOpen((prev) => !prev)}
-                className={`h-7 px-2.5 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition-colors shrink-0 whitespace-nowrap ${
-                  isPickerOpen
-                    ? 'bg-emerald-950/90 border-emerald-500/60 text-emerald-200'
-                    : 'bg-slate-950/90 hover:bg-slate-900 border-slate-700/80 text-slate-300'
-                }`}
-                title="Toggle multiselect element list"
-              >
-                <Layers size={12} className="text-emerald-400" />
-                <span>Elements ({activeSelectedIds.length}/{catalogAssets.length})</span>
-              </button>
-
-              {activeSelectedIds.length > 0 && (
-                <button
-                  type="button"
-                  onClick={clearGraphSelection}
-                  className="h-7 px-2.5 rounded-lg bg-slate-950/90 hover:bg-rose-950/50 border border-slate-700/80 hover:border-rose-500/40 text-slate-300 hover:text-rose-200 text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap"
-                  title="Clear all selected elements from the graph"
-                >
-                  <X size={11} />
-                  <span>Clear Selection</span>
-                </button>
-              )}
-            </div>
-
-            {/* Right Cluster: Connect, Suggestions, Layout & Viewport */}
-            <div className="flex items-center flex-wrap gap-1.5 ml-auto">
-              <button
-                type="button"
-                disabled={isStoryReadOnly}
-                onClick={() => openConnectModal()}
-                className="h-7 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-[11px] font-bold uppercase tracking-wide flex items-center gap-1 cursor-pointer shadow-xs transition-colors shrink-0 whitespace-nowrap"
-              >
-                <Plus size={12} />
-                <span>Connect Assets</span>
-              </button>
-
-              {suggestedLinks.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setIsSuggestionsOpen((prev) => !prev)}
-                  className={`h-7 px-2.5 rounded-lg border text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap ${
-                    isSuggestionsOpen
-                      ? 'bg-amber-950 border-amber-400 text-amber-200'
-                      : 'bg-amber-950/40 hover:bg-amber-950/80 border-amber-500/40 text-amber-300'
-                  }`}
-                  title="Review high-confidence cross-asset lore references detected in your world catalog"
-                >
-                  <Sparkles size={12} />
-                  <span>Suggestions ({suggestedLinks.length})</span>
-                </button>
-              )}
-
-              <div className="w-px h-4 bg-slate-800 mx-0.5 hidden sm:block shrink-0" />
-
-              <button
-                type="button"
-                onClick={handleAutoOrganize}
-                disabled={visibleNodes.length === 0 || isStoryReadOnly}
-                className="h-7 px-2 rounded-lg bg-slate-950/90 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-700/80 text-slate-300 hover:text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap"
-                title="Auto-organize connected clusters into a non-overlapping layout"
-              >
-                <LayoutGrid size={12} className="text-emerald-400" />
-                <span className="hidden lg:inline">Organize</span>
-              </button>
-
-              {/* Zoom & Fit Controls */}
-              <div className="flex items-center h-7 bg-slate-950/90 border border-slate-700/80 rounded-lg p-0.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handleZoomByFactor(0.85)}
-                  className="h-full px-1.5 rounded text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer flex items-center justify-center"
-                  title="Zoom Out"
-                >
-                  <ZoomOut size={12} />
-                </button>
-                <span className="text-[10px] px-1 font-bold text-slate-300 min-w-9 text-center">
-                  {Math.round(transform.zoom * 100)}%
-                </span>
-                <button
-                  type="button"
-                  onClick={() => handleZoomByFactor(1.18)}
-                  className="h-full px-1.5 rounded text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer flex items-center justify-center"
-                  title="Zoom In"
-                >
-                  <ZoomIn size={12} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleFitToView()}
-                  className="h-full px-1.5 rounded text-slate-300 hover:text-white hover:bg-slate-800 border-l border-slate-800 ml-0.5 cursor-pointer flex items-center justify-center"
-                  title="Fit Connected Graph to View"
-                >
-                  <Maximize2 size={11} />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* ── MAIN GRAPH BODY: MULTISELECT ELEMENT LIST + INTERACTIVE CANVAS + INSPECTOR ── */}
           <div className="flex-1 flex overflow-hidden relative min-h-0">
-            {/* Left Sidebar: Multiselect Element List */}
+            {/* Slide-Over Left Drawer: Multiselect Element List */}
             {isPickerOpen && (
               <aside
                 aria-label="Asset Graph Element Selector"
-                className="w-72 sm:w-80 bg-[#090e1a]/98 border-r border-slate-800 flex flex-col shrink-0 z-20"
+                className="absolute inset-y-0 left-0 w-72 sm:w-80 bg-[#090e1a]/98 border-r border-slate-800 flex flex-col z-30 shadow-2xl backdrop-blur-md"
               >
                 <div className="p-3 border-b border-slate-800 flex items-center justify-between gap-2">
                   <div className="min-w-0">
@@ -1090,7 +1458,10 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                   ) : (
                     filteredPickerItems.map((asset) => {
                       const deg = totalDegreeMap.get(asset.id) || 0;
-                      const isChecked = activeSelectedSet.has(asset.id);
+                      const isChecked =
+                        graphScopeMode === 'selected'
+                          ? activeSelectedSet.has(asset.id)
+                          : visibleNodeIdSet.has(asset.id);
                       return (
                         <label
                           key={asset.id}
@@ -1136,7 +1507,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
             )}
 
             {/* Smart Lore Suggestions Floating Popover */}
-            {isSuggestionsOpen && suggestedLinks.length > 0 && (
+            {isSuggestionsOpen && (
               <div className="absolute top-3 right-4 z-30 w-96 max-w-[calc(100%-2rem)] bg-[#0a1020]/98 border border-amber-500/40 rounded-2xl shadow-2xl overflow-hidden">
                 <div className="p-3 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between gap-2">
                   <div>
@@ -1149,17 +1520,20 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      disabled={isStoryReadOnly}
-                      onClick={handleConfirmAllSuggestions}
-                      className="px-2 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 text-[10px] font-bold uppercase cursor-pointer"
-                    >
-                      Pin All
-                    </button>
+                    {suggestedLinks.length > 0 && (
+                      <button
+                        type="button"
+                        disabled={isStoryReadOnly}
+                        onClick={handleConfirmAllSuggestions}
+                        className="px-2 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 text-[10px] font-bold uppercase cursor-pointer"
+                      >
+                        Pin All
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => setIsSuggestionsOpen(false)}
+                      aria-label="Close lore suggestions"
                       className="p-1 text-slate-400 hover:text-white cursor-pointer"
                     >
                       <X size={14} />
@@ -1167,44 +1541,50 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                   </div>
                 </div>
 
-                <div className="max-h-72 overflow-y-auto p-2.5 space-y-1.5">
-                  {suggestedLinks.map((s) => {
-                    const relMeta = getRelationshipMeta(s.type);
-                    return (
-                      <div
-                        key={s.id}
-                        className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/40 flex items-center justify-between gap-2"
-                      >
-                        <div className="min-w-0 flex-1 space-y-0.5">
-                          <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-100">
-                            <span className="break-words whitespace-normal leading-snug">{s.sourceAsset.title}</span>
-                            <ArrowRight size={11} style={{ color: relMeta.color }} className="shrink-0" />
-                            <span className="break-words whitespace-normal leading-snug">{s.targetAsset.title}</span>
-                          </div>
-                          <div className="text-[10px] text-slate-400 font-sans truncate">
-                            <span
-                              className="uppercase font-mono font-bold text-[9px] mr-1.5"
-                              style={{ color: relMeta.color }}
-                            >
-                              [{relMeta.shortLabel}]
-                            </span>
-                            {s.reason}
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          disabled={isStoryReadOnly}
-                          onClick={() => handleConfirmSuggestion(s)}
-                          className="px-2.5 py-1 rounded-lg bg-emerald-950 hover:bg-emerald-900 disabled:opacity-40 disabled:cursor-not-allowed border border-emerald-500/50 text-emerald-300 text-[10px] font-bold uppercase flex items-center gap-1 cursor-pointer shrink-0"
+                {suggestedLinks.length === 0 ? (
+                  <div className="p-4 text-center text-xs text-slate-400 font-sans">
+                    All detected cross-asset lore references are already connected.
+                  </div>
+                ) : (
+                  <div className="max-h-72 overflow-y-auto p-2.5 space-y-1.5">
+                    {suggestedLinks.map((s) => {
+                      const relMeta = getRelationshipMeta(s.type);
+                      return (
+                        <div
+                          key={s.id}
+                          className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/40 flex items-center justify-between gap-2"
                         >
-                          <Plus size={11} />
-                          <span>Pin</span>
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
+                          <div className="min-w-0 flex-1 space-y-0.5">
+                            <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-100">
+                              <span className="break-words whitespace-normal leading-snug">{s.sourceAsset.title}</span>
+                              <ArrowRight size={11} style={{ color: relMeta.color }} className="shrink-0" />
+                              <span className="break-words whitespace-normal leading-snug">{s.targetAsset.title}</span>
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-sans truncate">
+                              <span
+                                className="uppercase font-mono font-bold text-[9px] mr-1.5"
+                                style={{ color: relMeta.color }}
+                              >
+                                [{relMeta.shortLabel}]
+                              </span>
+                              {s.reason}
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            disabled={isStoryReadOnly}
+                            onClick={() => handleConfirmSuggestion(s)}
+                            className="px-2.5 py-1 rounded-lg bg-emerald-950 hover:bg-emerald-900 disabled:opacity-40 disabled:cursor-not-allowed border border-emerald-500/50 text-emerald-300 text-[10px] font-bold uppercase flex items-center gap-1 cursor-pointer shrink-0"
+                          >
+                            <Plus size={11} />
+                            <span>Pin</span>
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
 
@@ -1215,7 +1595,9 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
               onMouseMove={handleCanvasMouseMove}
               onMouseUp={handleCanvasMouseUp}
               onMouseLeave={handleCanvasMouseUp}
-              className="flex-1 h-full w-full overflow-hidden relative cursor-grab active:cursor-grabbing bg-[#050811]"
+              className={`flex-1 h-full w-full overflow-hidden relative bg-[#050811] ${
+                isPanning || isSpacePressed ? 'cursor-grabbing' : 'cursor-grab active:cursor-grabbing'
+              }`}
               style={{
                 backgroundImage: 'radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px)',
                 backgroundSize: `${30 * transform.zoom}px ${30 * transform.zoom}px`,
@@ -1232,10 +1614,14 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
 
                     <div className="space-y-1.5">
                       <h3 className="text-sm font-bold text-slate-100 uppercase tracking-wider">
-                        Select Elements to Graph
+                        {graphScopeMode === 'active_scene' && activeNode?.title
+                          ? 'No Elements Linked to Active Scene'
+                          : 'Select Elements to Graph'}
                       </h3>
                       <p className="text-xs text-slate-400 font-sans leading-relaxed max-w-md mx-auto">
-                        Only elements checked in the multiselect list ({catalogAssets.length} available in your catalog) are displayed on the canvas, keeping the graph clean and focused.
+                        {graphScopeMode === 'active_scene' && activeNode?.title
+                          ? `"${activeNode.title}" has no linked elements or [[mentions]] yet (${catalogAssets.length} catalog assets available). Link elements below or open the selector to craft your graph.`
+                          : `Only elements checked in the multiselect list (${catalogAssets.length} available in your catalog) are displayed on the canvas, keeping the graph clean and focused.`}
                       </p>
                     </div>
 
@@ -1297,29 +1683,55 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                         <span>Connect Two Assets</span>
                       </button>
 
-                      {suggestedLinks.length > 0 && (
-                        <button
-                          type="button"
-                          onClick={() => setIsSuggestionsOpen(true)}
-                          className="px-3.5 py-2 rounded-xl bg-amber-950/70 hover:bg-amber-900/80 border border-amber-500/50 text-amber-200 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors"
-                        >
-                          <Sparkles size={14} />
-                          <span>Review {suggestedLinks.length} Smart Lore Links</span>
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => setIsSuggestionsOpen(true)}
+                        className="px-3.5 py-2 rounded-xl bg-amber-950/70 hover:bg-amber-900/80 border border-amber-500/50 text-amber-200 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <Sparkles size={14} />
+                        <span>Discover Lore Suggestions</span>
+                      </button>
                     </div>
                   </div>
                 </div>
               ) : (
-                /* TRANSFORM LAYER: CURVED SVG BEZIER WIRES + DRAGGABLE ASSET CARDS */
-                <div
-                  className="absolute top-0 left-0 w-full h-full pointer-events-none origin-top-left"
-                  style={{
-                    transform: `translate(${transform.x}px, ${transform.y}px) scale(${transform.zoom})`
-                  }}
-                >
-                  {/* 1. SVG Wire Layer */}
-                  <svg className="absolute top-0 left-0 overflow-visible w-[6000px] h-[6000px] pointer-events-none z-0">
+                <>
+                  {isConnectedCapped && (
+                    <div
+                      role="status"
+                      onMouseDown={(e) => e.stopPropagation()}
+                      className="absolute top-3 left-1/2 -translate-x-1/2 z-20 px-3 py-1.5 rounded-xl bg-[#090e1a]/95 border border-emerald-500/40 shadow-xl flex flex-wrap items-center gap-2 text-[11px] backdrop-blur-md"
+                    >
+                      <span className="text-slate-200 font-sans">
+                        Showing top <strong className="text-emerald-300">{visibleNodes.length}</strong> of{' '}
+                        <strong className="text-slate-100">{totalConnectedNodeCount}</strong> connected elements
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setIsPickerOpen(true)}
+                        className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-bold uppercase cursor-pointer"
+                      >
+                        Pick Elements
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowAllConnectedOverride(true)}
+                        className="px-2 py-0.5 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/50 text-emerald-200 text-[10px] font-bold uppercase cursor-pointer"
+                      >
+                        Show All ({totalConnectedNodeCount})
+                      </button>
+                    </div>
+                  )}
+
+                  {/* TRANSFORM LAYER: CURVED SVG BEZIER WIRES + HTML MIDPOINT PILLS + DRAGGABLE ASSET CARDS */}
+                  <div
+                    className="absolute top-0 left-0 w-full h-full pointer-events-none origin-top-left"
+                    style={{
+                      transform: `translate(${transform.x}px, ${transform.y}px) scale(${transform.zoom})`
+                    }}
+                  >
+                  {/* 1. Lightweight SVG Wire Layer (No <foreignObject>, overflow-visible on 1x1 origin) */}
+                  <svg className="absolute top-0 left-0 overflow-visible w-px h-px pointer-events-none z-0">
                     <defs>
                       {Object.values({
                         allied: '#10b981',
@@ -1349,39 +1761,8 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                       ))}
                     </defs>
 
-                    {visibleLinks.map((link) => {
-                      const sPos = computedPositions[link.source];
-                      const tPos = computedPositions[link.target];
-                      if (!sPos || !tPos) return null;
-
+                    {edgeRenderData.map(({ link, pathD, strokeColor, markerId, meta }) => {
                       const isSelected = selectedEdgeId === link.id;
-                      const meta = getRelationshipMeta(link.type);
-                      const strokeColor = meta.color;
-
-                      const dx = tPos.x - sPos.x;
-                      const dy = tPos.y - sPos.y;
-                      const dist = Math.hypot(dx, dy) || 1;
-                      const nx = -dy / dist;
-                      const ny = dx / dist;
-
-                      // Trim line endpoints cleanly to card boundary so arrowheads stay visible
-                      const startPad = 42;
-                      const endPad = 52;
-                      const x1 = dist > startPad + endPad ? sPos.x + (dx / dist) * startPad : sPos.x;
-                      const y1 = dist > startPad + endPad ? sPos.y + (dy / dist) * startPad : sPos.y;
-                      const x2 = dist > startPad + endPad ? tPos.x - (dx / dist) * endPad : tPos.x;
-                      const y2 = dist > startPad + endPad ? tPos.y - (dy / dist) * endPad : tPos.y;
-
-                      const curvature = link.curveOffset || 18;
-                      const ctrlX = (x1 + x2) / 2 + nx * curvature;
-                      const ctrlY = (y1 + y2) / 2 + ny * curvature;
-
-                      // Quadratic Bezier midpoint at t = 0.5
-                      const midX = 0.25 * x1 + 0.5 * ctrlX + 0.25 * x2;
-                      const midY = 0.25 * y1 + 0.5 * ctrlY + 0.25 * y2;
-                      const pathD = `M ${x1} ${y1} Q ${ctrlX} ${ctrlY} ${x2} ${y2}`;
-                      const markerId = `asset-arrow-${strokeColor.replace('#', '')}`;
-
                       return (
                         <g key={link.id} className="pointer-events-auto">
                           {/* Wide invisible hit stroke for easy clicking */}
@@ -1394,6 +1775,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                             onClick={(e) => {
                               e.stopPropagation();
                               setSelectedEdgeId(link.id);
+                              setInlineEdgeEditorId(link.id);
                               setSelectedNodeId(null);
                             }}
                           />
@@ -1407,47 +1789,6 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                             markerEnd={`url(#${markerId})`}
                             className="transition-opacity pointer-events-none"
                           />
-
-                          {/* Midpoint Relationship Badge */}
-                          <foreignObject
-                            x={midX - 64}
-                            y={midY - 13}
-                            width="128"
-                            height="26"
-                            className="overflow-visible pointer-events-auto asset-edge-pill"
-                          >
-                            <div className="flex items-center justify-center">
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setSelectedEdgeId(link.id);
-                                  setSelectedNodeId(null);
-                                }}
-                                title={
-                                  link.note
-                                    ? `${meta.label}: "${link.note}"`
-                                    : `${meta.label} (Click to inspect or add note)`
-                                }
-                                className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider border flex items-center gap-1 shadow-md transition-all cursor-pointer ${
-                                  isSelected
-                                    ? 'bg-slate-900 border-white text-white scale-105 shadow-lg'
-                                    : 'bg-[#090e1a]/95 border-slate-700/90 text-slate-200 hover:border-slate-400'
-                                }`}
-                              >
-                                <span
-                                  className="w-1.5 h-1.5 rounded-full shrink-0"
-                                  style={{ backgroundColor: strokeColor }}
-                                />
-                                <span className="truncate max-w-[78px]">{meta.shortLabel}</span>
-                                {link.note && (
-                                  <span className="text-amber-400 shrink-0" title={link.note}>
-                                    📝
-                                  </span>
-                                )}
-                              </button>
-                            </div>
-                          </foreignObject>
                         </g>
                       );
                     })}
@@ -1465,6 +1806,51 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                       />
                     )}
                   </svg>
+
+                  {/* 1b. Native HTML Midpoint Edge Badges */}
+                  <div className="absolute top-0 left-0 w-px h-px pointer-events-none z-[5]">
+                    {edgeRenderData.map(({ link, midX, midY, strokeColor, meta }) => {
+                      const isSelected = selectedEdgeId === link.id;
+                      return (
+                        <button
+                          key={link.id}
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedEdgeId(link.id);
+                            setInlineEdgeEditorId(link.id);
+                            setSelectedNodeId(null);
+                          }}
+                          style={{
+                            left: `${midX}px`,
+                            top: `${midY}px`,
+                            transform: 'translate(-50%, -50%)'
+                          }}
+                          title={
+                            link.note
+                              ? `${meta.label}: "${link.note}"`
+                              : `${meta.label} (Click to inspect or add note)`
+                          }
+                          className={`asset-edge-pill absolute pointer-events-auto px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider border flex items-center gap-1 shadow-md transition-all cursor-pointer whitespace-nowrap ${
+                            isSelected
+                              ? 'bg-slate-900 border-white text-white scale-105 shadow-lg'
+                              : 'bg-[#090e1a]/95 border-slate-700/90 text-slate-200 hover:border-slate-400'
+                          }`}
+                        >
+                          <span
+                            className="w-1.5 h-1.5 rounded-full shrink-0"
+                            style={{ backgroundColor: strokeColor }}
+                          />
+                          <span className="truncate max-w-[84px]">{meta.shortLabel}</span>
+                          {link.note && (
+                            <span className="text-amber-400 shrink-0" title={link.note}>
+                              📝
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
 
                   {/* 2. Draggable Tactical Asset Cards */}
                   {visibleNodes.map((node) => {
@@ -1553,6 +1939,103 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                     );
                   })}
                 </div>
+                </>
+              )}
+
+              {/* Floating Bottom-Center Inline Edge Quick-Bar (1-step wiring / quick edit) */}
+              {selectedEdge && inlineEdgeEditorId === selectedEdge.id && (
+                <div
+                  role="region"
+                  aria-label="Edge Quick-Bar"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  className="asset-edge-pill absolute bottom-14 left-1/2 -translate-x-1/2 z-30 max-w-[94%] bg-[#090e1a]/98 border border-amber-500/50 rounded-2xl px-3 py-2 shadow-2xl flex flex-wrap items-center gap-2 backdrop-blur-md"
+                >
+                  <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-200 shrink-0">
+                    <span className="truncate max-w-[110px] text-cyan-300">
+                      {catalogById.get(selectedEdge.source)?.title || selectedEdge.source}
+                    </span>
+                    <ArrowRight size={11} className="text-amber-400 shrink-0" />
+                    <span className="truncate max-w-[110px] text-emerald-300">
+                      {catalogById.get(selectedEdge.target)?.title || selectedEdge.target}
+                    </span>
+                  </div>
+
+                  <select
+                    aria-label="Quick Relationship Type"
+                    value={editingEdgeType}
+                    disabled={isStoryReadOnly}
+                    onChange={(e) => setEditingEdgeType(e.target.value)}
+                    className="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[10px] text-slate-100 outline-none cursor-pointer"
+                  >
+                    {MANUAL_RELATIONSHIP_OPTIONS.map((opt) => (
+                      <option key={opt.id} value={opt.id}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+
+                  <input
+                    type="text"
+                    aria-label="Quick Edge Note"
+                    value={editingEdgeNote}
+                    readOnly={isStoryReadOnly}
+                    onChange={(e) => setEditingEdgeNote(e.target.value)}
+                    placeholder="Add quick context note..."
+                    className="w-40 sm:w-48 bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-2 py-1 text-[10px] text-slate-100 placeholder-slate-500 font-sans outline-none"
+                  />
+
+                  <button
+                    type="button"
+                    disabled={isStoryReadOnly}
+                    onClick={handleSaveEdgeDetails}
+                    className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-slate-950 text-[10px] font-bold uppercase cursor-pointer"
+                  >
+                    Save
+                  </button>
+
+                  {selectedEdge.isManual && (
+                    <>
+                      <button
+                        type="button"
+                        disabled={isStoryReadOnly}
+                        onClick={handleReverseEdgeDirection}
+                        className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer"
+                        title="Reverse Direction"
+                        aria-label="Reverse Edge Direction"
+                      >
+                        <ArrowUpDown size={11} />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isStoryReadOnly}
+                        onClick={() => handleDeleteLink(selectedEdge.id)}
+                        className="p-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-500/40 text-red-300 cursor-pointer"
+                        title="Sever Link (Delete)"
+                        aria-label="Sever Quick Edge"
+                      >
+                        <Trash2 size={11} />
+                      </button>
+                    </>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setIsInspectorOpen(true)}
+                    className="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 text-[10px] font-bold uppercase cursor-pointer"
+                    title="Open Full Connection Inspector"
+                  >
+                    Inspect
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setInlineEdgeEditorId(null)}
+                    aria-label="Close Edge Quick-Bar"
+                    className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
               )}
 
               {/* Bottom-Left Compact Legend Pill */}
@@ -1573,15 +2056,62 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                   <span className="flex items-center gap-1">
                     <span className="w-2 h-2 rounded-full bg-pink-500" /> Secret
                   </span>
-                  <span className="text-slate-500 hidden md:inline">
-                    • Drag cards to arrange • Drag + port to link
+                  <span className="text-slate-500 hidden lg:inline">
+                    • Drag + port to connect • Space+Drag pan • F fit • 0 reset
                   </span>
                 </div>
               )}
+
+              {/* Bottom-Right Floating Zoom / Fit / Organize HUD */}
+              <div
+                onMouseDown={(e) => e.stopPropagation()}
+                className="absolute bottom-3 right-3 z-20 flex items-center gap-1 bg-[#090e1a]/95 border border-slate-800 rounded-xl p-1 shadow-xl backdrop-blur-md"
+              >
+                <button
+                  type="button"
+                  onClick={() => handleZoomByFactor(0.85)}
+                  className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
+                  title="Zoom Out"
+                  aria-label="Zoom Out"
+                >
+                  <ZoomOut size={12} />
+                </button>
+                <span className="text-[10px] px-1.5 font-bold text-slate-300 min-w-10 text-center">
+                  {Math.round(transform.zoom * 100)}%
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleZoomByFactor(1.18)}
+                  className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
+                  title="Zoom In"
+                  aria-label="Zoom In"
+                >
+                  <ZoomIn size={12} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTransform({ x: 80, y: 60, zoom: 1 })}
+                  className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 border-l border-slate-800 cursor-pointer"
+                  title="Reset Zoom 100% (0)"
+                  aria-label="Reset Zoom"
+                >
+                  <RotateCcw size={12} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleFitToView()}
+                  disabled={visibleNodes.length === 0}
+                  className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
+                  title="Fit Graph to View (F)"
+                  aria-label="Fit Graph"
+                >
+                  <Maximize2 size={12} />
+                </button>
+              </div>
             </div>
 
-            {/* ── RIGHT SIDE: CONNECTION / ASSET INSPECTOR DRAWER ── */}
-            {(selectedEdge || selectedNode) && (
+            {/* ── RIGHT SIDE: CONNECTION / ASSET INSPECTOR DRAWER (Closed Until Requested) ── */}
+            {isInspectorOpen && (selectedEdge || selectedNode) && (
               <aside className="w-80 sm:w-96 bg-[#0a0f1d]/98 border-l border-slate-800 p-4 flex flex-col justify-between shrink-0 shadow-2xl z-30 overflow-y-auto">
                 {selectedEdge ? (
                   /* 1. CONNECTION INSPECTOR */
@@ -1593,7 +2123,8 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                       </span>
                       <button
                         type="button"
-                        onClick={() => setSelectedEdgeId(null)}
+                        onClick={() => setIsInspectorOpen(false)}
+                        aria-label="Close Connection Inspector"
                         className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
                       >
                         <X size={14} />
@@ -1723,7 +2254,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                         (l) => l.source === selectedNode.id || l.target === selectedNode.id
                       );
                       const directNeighborIds = getDirectNeighborIds(selectedNode.id);
-                      const unselectedNeighbors = directNeighborIds.filter((id) => !activeSelectedSet.has(id));
+                      const unselectedNeighbors = directNeighborIds.filter((id) => !visibleNodeIdSet.has(id));
 
                       return (
                         <>
@@ -1733,7 +2264,8 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                             </span>
                             <button
                               type="button"
-                              onClick={() => setSelectedNodeId(null)}
+                              onClick={() => setIsInspectorOpen(false)}
+                              aria-label="Close Asset Dossier"
                               className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
                             >
                               <X size={14} />
@@ -1860,7 +2392,7 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
                                     l.source === selectedNode.id ? l.target : l.source;
                                   const otherNode = catalogById.get(otherId);
                                   const meta = getRelationshipMeta(l.type);
-                                  const isOtherVisible = activeSelectedSet.has(otherId);
+                                  const isOtherVisible = visibleNodeIdSet.has(otherId);
 
                                   return (
                                     <div

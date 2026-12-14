@@ -334,4 +334,53 @@ describe('ModuleMissionControl — ADE Cockpit & Lifecycle', () => {
       expect(mockToast.showSuccess).toHaveBeenCalledWith('Ingested 2 AIME portable asset(s)!');
     });
   });
+
+  it('renders double-size bold module title, moves Roster into FILE, and consolidates Stage & Tools into STUDIO menu', () => {
+    const onOpenCatalog = vi.fn();
+    const onOpenCompiler = vi.fn();
+    const onOpenArtistHub = vi.fn();
+    const onOpenSettings = vi.fn();
+    const onOpenGuide = vi.fn();
+
+    render(
+      <ModuleMissionControl
+        onSwitchView={vi.fn()}
+        onOpenCatalog={onOpenCatalog}
+        onOpenCompiler={onOpenCompiler}
+        onOpenArtistHub={onOpenArtistHub}
+        onOpenSettings={onOpenSettings}
+        onOpenGuide={onOpenGuide}
+      />
+    );
+
+    // Active Module title button uses double-size bold display styling with no visible Active Module badge or AIME button
+    const titleBtn = screen.getByTitle('Click to rename active module');
+    expect(titleBtn).toHaveClass('text-2xl', 'sm:text-3xl', 'font-extrabold');
+    expect(screen.queryByRole('button', { name: /Launch AIME|^AIME$/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Active Module$/i)).not.toBeInTheDocument();
+
+    // Roster is no longer standalone in the action bar; it lives inside FILE
+    expect(screen.queryByRole('button', { name: /^Roster$/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /^FILE$/i }));
+    const rosterItem = screen.getByRole('button', { name: /^Roster$/i });
+    expect(rosterItem).toBeInTheDocument();
+    fireEvent.click(rosterItem);
+    expect(onOpenCatalog).toHaveBeenCalledTimes(1);
+
+    // STAGE & TOOLS button is consolidated into STUDIO
+    expect(screen.queryByRole('button', { name: /STAGE & TOOLS/i })).not.toBeInTheDocument();
+    const studioBtn = screen.getByRole('button', { name: /STUDIO/i });
+    fireEvent.click(studioBtn);
+
+    expect(screen.getByRole('button', { name: /Perspective Mode/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Stage Compiler/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /The Stage VTT \(In-Situ\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Narrative Layers/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Artist Hub/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Studio Settings/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /ADE Studio Guide/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Stage Compiler/i }));
+    expect(onOpenCompiler).toHaveBeenCalledTimes(1);
+  });
 });

@@ -88,7 +88,13 @@ export const GraphToolbar = ({
   const warningCount = orphanTotal + deadEndTotal;
 
   return (
-    <div className="min-h-11 py-1.5 px-3 bg-[#090d16] border-b border-slate-800 flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1.5 shrink-0 z-20 font-mono text-xs select-none">
+    <div
+      className={`bg-[#090d16] border-b border-slate-800 flex items-center justify-between gap-y-1.5 shrink-0 z-20 font-mono text-xs select-none ${
+        embedded
+          ? 'min-h-10 py-1 px-2.5 gap-x-2 overflow-x-auto no-scrollbar'
+          : 'min-h-11 py-1.5 px-3 flex-wrap gap-x-2.5'
+      }`}
+    >
       {/* ── LEFT GROUP: TELEMETRY, SEARCH & FILTERS ── */}
       <div className="flex items-center flex-wrap gap-1.5">
         {!embedded ? (

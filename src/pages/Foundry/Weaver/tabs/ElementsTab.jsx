@@ -6,9 +6,8 @@
  * quick search, type filtering, and direct element editing.
  */
 
-import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useRef, useCallback, useDeferredValue } from 'react';
 import { 
-  Search, 
   Plus, 
   Layers, 
   Edit3, 
@@ -16,75 +15,42 @@ import {
   Move, 
   Sparkles, 
   ExternalLink,
-  Tag,
   CheckCircle2,
   LayoutGrid,
   List,
   ChevronDown,
   Link2,
-  Unlink,
-  SlidersHorizontal,
-  X,
-  Filter
+  Unlink
 } from 'lucide-react';
 import {
   SOURCE_LABELS,
   extractElementsCatalogFacets,
   filterAndSortElements
 } from './elementsCatalogFilters';
+import {
+  AdeCortexSearchToggleButton,
+  AdeCortexSearchFilterDrawer,
+  AdeCortexActiveFilterGems
+} from '../../components/AdeCortexSearchFilterBar';
 import { useStory } from '../../../../context/CampaignContext';
 import { useDBM } from '../../../../context/DBMContext';
 import { useFolio } from '../../../../context/FolioContext';
-import { buildUnifiedAdeCatalog } from '../../../../utils/cortexAdeAssetBridge';
+import { hydrateAdeElement } from '../../../../utils/cortex/cortexToAdeProjector';
+import {
+  useUnifiedAdeCatalog,
+  buildActiveScenarioLinkIndex,
+  isElementLinkedUsingIndex,
+  stripElementMentionFromContent
+} from '../../hooks/useUnifiedAdeCatalog';
 import { showConfirm } from '../../../../context/ConfirmContext';
 import { ELEMENT_TYPES, getTypePillStyle, normalizeElementType } from '../../ElementForge/elementSchemas';
 import { useAdeStore } from '../../store/adeStore';
 import { AudioService } from '../../../../services/audioService';
 import { v4 as uuidv4 } from 'uuid';
 
-function escapeRegExp(str) {
-  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
+export { stripElementMentionFromContent };
 
-export function stripElementMentionFromContent(content, elem) {
-  const original = String(content || '');
-  if (!original || !elem) return original;
-
-  let next = original;
-  const ids = [elem.id, elem.moduleElementId].filter(Boolean);
-  for (const rawId of ids) {
-    const escapedId = escapeRegExp(rawId);
-    const pChipPattern = new RegExp(
-      `<p[^>]*>\\s*<span[^>]*\\bdata-(?:entity|element)-id=["']${escapedId}["'][^>]*>[\\s\\S]*?<\\/span>(?:&nbsp;|\\s)*<\\/p>`,
-      'gi'
-    );
-    const inlineChipPattern = new RegExp(
-      `<span[^>]*\\bdata-(?:entity|element)-id=["']${escapedId}["'][^>]*>[\\s\\S]*?<\\/span>(?:&nbsp;)?`,
-      'gi'
-    );
-    next = next.replace(pChipPattern, '').replace(inlineChipPattern, '');
-  }
-
-  if (elem.title) {
-    const escapedTitle = escapeRegExp(elem.title);
-    const pWikiPattern = new RegExp(
-      `<p[^>]*>\\s*\\[\\[${escapedTitle}\\]\\]\\s*<\\/p>`,
-      'gi'
-    );
-    const inlineWikiPattern = new RegExp(
-      `\\[\\[${escapedTitle}\\]\\]`,
-      'gi'
-    );
-    next = next.replace(pWikiPattern, '').replace(inlineWikiPattern, '');
-  }
-
-  if (next === original) return original;
-
-  return next
-    .replace(/<p[^>]*>(?:&nbsp;|\s|<br\s*\/?>)*<\/p>/gi, '')
-    .replace(/ {2,}/g, ' ')
-    .trim();
-}
+const PAGE_BATCH_SIZE = 36;
 
 export default function ElementsTab({ activeNode, onToggleElementLink }) {
   const { 
@@ -102,35 +68,15 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
   const [search, setSearch] = useState('');
   const [selectedType, setSelectedType] = useState('All');
   const [isSearchDrawerOpen, setIsSearchDrawerOpen] = useState(false);
-  const [isFiltersMenuOpen, setIsFiltersMenuOpen] = useState(false);
-  const [filterSearchTerm, setFilterSearchTerm] = useState('');
   const [linkStatusFilter, setLinkStatusFilter] = useState('all'); // 'all' | 'linked' | 'unlinked'
   const [filterSources, setFilterSources] = useState([]);
   const [filterSubtypes, setFilterSubtypes] = useState([]);
   const [filterTLs, setFilterTLs] = useState([]);
   const [filterMLs, setFilterMLs] = useState([]);
   const [filterTags, setFilterTags] = useState([]);
+  const [filterDirectives, setFilterDirectives] = useState([]);
+  const [filterRailguards, setFilterRailguards] = useState([]);
   const [sortBy, setSortBy] = useState('name_asc');
-  const filtersDropdownRef = useRef(null);
-
-  useEffect(() => {
-    const handlePointerDown = (e) => {
-      if (filtersDropdownRef.current && !filtersDropdownRef.current.contains(e.target)) {
-        setIsFiltersMenuOpen(false);
-      }
-    };
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setIsFiltersMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, []);
   const [viewMode, setViewMode] = useState(() => {
     try {
       return localStorage.getItem('tangent_ade_weaver_elements_view_mode') || 'card';
@@ -161,46 +107,29 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
     });
   };
 
-  const unifiedCatalog = useMemo(() => {
-    return buildUnifiedAdeCatalog({
-      elementsCatalog,
-      dbData,
-      folioRoster: personaRoster,
-      publicPersonas: publicCatalog
-    });
-  }, [elementsCatalog, dbData, personaRoster, publicCatalog]);
+  const unifiedCatalog = useUnifiedAdeCatalog({
+    elementsCatalog,
+    dbData,
+    personaRoster,
+    publicCatalog,
+    targetType: selectedType === 'All' ? null : selectedType,
+    skipSynthesisEnrichment: true
+  });
+
+  const deferredSearch = useDeferredValue(search);
 
   const categories = ['All', ...ELEMENT_TYPES];
 
-  // Check if an element is linked to the active scenario (linkedElements, assetHub, or explicit mention in content)
-  const isElementLinked = useCallback((elem) => {
-    if (!activeNode || !elem) return false;
-    const ids = [elem.id, elem.moduleElementId].filter(Boolean);
-    const linkedIds = Array.isArray(activeNode.linkedElements) ? activeNode.linkedElements : [];
-    if (ids.some((id) => linkedIds.includes(id))) return true;
+  const activeNodeLinkIndex = useMemo(
+    () => buildActiveScenarioLinkIndex(activeNode),
+    [activeNode]
+  );
 
-    const hubEntries = Array.isArray(activeNode.assetHub) ? activeNode.assetHub : [];
-    if (
-      hubEntries.some((entry) => {
-        const assetId = typeof entry === 'string' ? entry : entry?.assetId;
-        return assetId && ids.includes(assetId);
-      })
-    ) {
-      return true;
-    }
-
-    const content = String(activeNode.content || '');
-    if (!content) return false;
-    const lowerContent = content.toLowerCase();
-    if (elem.title && lowerContent.includes(`[[${elem.title.toLowerCase()}]]`)) return true;
-    return ids.some(
-      (id) =>
-        lowerContent.includes(`data-entity-id="${String(id).toLowerCase()}"`) ||
-        lowerContent.includes(`data-entity-id='${String(id).toLowerCase()}'`) ||
-        lowerContent.includes(`data-element-id="${String(id).toLowerCase()}"`) ||
-        lowerContent.includes(`data-element-id='${String(id).toLowerCase()}'`)
-    );
-  }, [activeNode]);
+  // O(1) link check against precomputed scenario link Sets
+  const isElementLinked = useCallback(
+    (elem) => isElementLinkedUsingIndex(elem, activeNodeLinkIndex),
+    [activeNodeLinkIndex]
+  );
 
   const renderLinkToggleButton = (elem, linked, compact = false) => {
     if (typeof onToggleElementLink !== 'function') {
@@ -259,13 +188,15 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
         unifiedCatalog,
         {
           selectedType,
-          search,
+          search: deferredSearch,
           linkStatus: linkStatusFilter,
           filterSources,
           filterSubtypes,
           filterTLs,
           filterMLs,
           filterTags,
+          filterDirectives,
+          filterRailguards,
           sortBy
         },
         isElementLinked
@@ -273,16 +204,60 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
     [
       unifiedCatalog,
       selectedType,
-      search,
+      deferredSearch,
       linkStatusFilter,
       filterSources,
       filterSubtypes,
       filterTLs,
       filterMLs,
       filterTags,
+      filterDirectives,
+      filterRailguards,
       sortBy,
       isElementLinked
     ]
+  );
+
+  // Progressive windowed rendering for large catalogs
+  const [visibleLimit, setVisibleLimit] = useState(PAGE_BATCH_SIZE);
+  const loadMoreRef = useRef(null);
+
+  useEffect(() => {
+    setVisibleLimit(PAGE_BATCH_SIZE);
+  }, [
+    selectedType,
+    deferredSearch,
+    linkStatusFilter,
+    filterSources,
+    filterSubtypes,
+    filterTLs,
+    filterMLs,
+    filterTags,
+    filterDirectives,
+    filterRailguards,
+    sortBy
+  ]);
+
+  useEffect(() => {
+    const node = loadMoreRef.current;
+    if (!node || visibleLimit >= filteredElements.length) return;
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleLimit((prev) => Math.min(prev + PAGE_BATCH_SIZE, filteredElements.length));
+        }
+      },
+      { rootMargin: '320px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [visibleLimit, filteredElements.length]);
+
+  const visibleElements = useMemo(
+    () => (filteredElements.length > visibleLimit ? filteredElements.slice(0, visibleLimit) : filteredElements),
+    [filteredElements, visibleLimit]
   );
 
   const toggleFacetValue = (setter, value) => {
@@ -295,7 +270,9 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
     filterSubtypes.length +
     filterTLs.length +
     filterMLs.length +
-    filterTags.length;
+    filterTags.length +
+    filterDirectives.length +
+    filterRailguards.length;
 
   const totalActiveFilterCount = activeFacetCount + (selectedType !== 'All' ? 1 : 0);
   const hasSearchQuery = Boolean(search.trim());
@@ -310,8 +287,227 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
     setFilterTLs([]);
     setFilterMLs([]);
     setFilterTags([]);
-    setFilterSearchTerm('');
+    setFilterDirectives([]);
+    setFilterRailguards([]);
   };
+
+  const facetSections = useMemo(
+    () => [
+      {
+        id: 'linkStatus',
+        label: 'Link Status',
+        type: 'pills',
+        tone: 'cyan',
+        emptyHidden: false,
+        options: [
+          { id: 'linked', label: 'Linked', pillLabel: `Linked (${facets.linkCounts.linked})`, count: facets.linkCounts.linked },
+          { id: 'unlinked', label: 'Unlinked', pillLabel: `Unlinked (${facets.linkCounts.unlinked})`, count: facets.linkCounts.unlinked }
+        ],
+        selected: linkStatusFilter !== 'all' ? [linkStatusFilter] : [],
+        onToggle: (id) => setLinkStatusFilter((prev) => (prev === id ? 'all' : id)),
+        onClear: () => setLinkStatusFilter('all')
+      },
+      {
+        id: 'sources',
+        label: 'Source',
+        type: 'checkboxes',
+        tone: 'cyan',
+        options: facets.sources,
+        selected: filterSources,
+        onToggle: (id) => toggleFacetValue(setFilterSources, id),
+        onClear: () => setFilterSources([])
+      },
+      {
+        id: 'subtypes',
+        label: 'Subtype / Category',
+        type: 'checkboxes',
+        tone: 'purple',
+        options: facets.subtypes,
+        selected: filterSubtypes,
+        onToggle: (id) => toggleFacetValue(setFilterSubtypes, id),
+        onClear: () => setFilterSubtypes([])
+      },
+      {
+        id: 'techLevels',
+        label: 'Tech Level (TL)',
+        type: 'pills',
+        tone: 'amber',
+        options: facets.techLevels.map((tl) => ({
+          id: tl.id,
+          label: `TL ${tl.id}`,
+          pillLabel: `TL ${tl.id} (${tl.count})`,
+          count: tl.count
+        })),
+        selected: filterTLs,
+        onToggle: (id) => toggleFacetValue(setFilterTLs, id),
+        onClear: () => setFilterTLs([])
+      },
+      {
+        id: 'metaLevels',
+        label: 'Meta Level (ML)',
+        type: 'pills',
+        tone: 'purple',
+        options: facets.metaLevels.map((ml) => ({
+          id: ml.id,
+          label: `ML ${ml.id}`,
+          pillLabel: `ML ${ml.id} (${ml.count})`,
+          count: ml.count
+        })),
+        selected: filterMLs,
+        onToggle: (id) => toggleFacetValue(setFilterMLs, id),
+        onClear: () => setFilterMLs([])
+      },
+      {
+        id: 'tags',
+        label: 'Tags & Creators',
+        type: 'checkboxes',
+        tone: 'emerald',
+        icon: 'tag',
+        options: facets.tags,
+        selected: filterTags,
+        onToggle: (id) => toggleFacetValue(setFilterTags, id),
+        onClear: () => setFilterTags([])
+      },
+      {
+        id: 'directives',
+        label: 'Directives (+Keywords)',
+        type: 'checkboxes',
+        tone: 'amber',
+        options: facets.directives || [],
+        selected: filterDirectives,
+        onToggle: (id) => toggleFacetValue(setFilterDirectives, id),
+        onClear: () => setFilterDirectives([])
+      },
+      {
+        id: 'railguards',
+        label: 'Railguards (-Keywords)',
+        type: 'checkboxes',
+        tone: 'rose',
+        options: facets.railguards || [],
+        selected: filterRailguards,
+        onToggle: (id) => toggleFacetValue(setFilterRailguards, id),
+        onClear: () => setFilterRailguards([])
+      }
+    ],
+    [
+      facets,
+      linkStatusFilter,
+      filterSources,
+      filterSubtypes,
+      filterTLs,
+      filterMLs,
+      filterTags,
+      filterDirectives,
+      filterRailguards
+    ]
+  );
+
+  const activeFilterGems = useMemo(() => {
+    const list = [];
+    if (hasSearchQuery) {
+      list.push({
+        key: 'search',
+        label: `"${search.trim()}"`,
+        tone: 'slate',
+        removeAriaLabel: 'Remove search filter',
+        onRemove: () => setSearch('')
+      });
+    }
+    if (selectedType !== 'All') {
+      list.push({
+        key: 'selectedType',
+        label: selectedType,
+        tone: 'cyan',
+        removeAriaLabel: 'Remove category filter',
+        onRemove: () => setSelectedType('All')
+      });
+    }
+    if (linkStatusFilter !== 'all') {
+      list.push({
+        key: 'linkStatus',
+        label: linkStatusFilter === 'linked' ? 'Linked' : 'Unlinked',
+        tone: 'cyan',
+        removeAriaLabel: 'Remove link status filter',
+        onRemove: () => setLinkStatusFilter('all')
+      });
+    }
+    filterSources.forEach((src) => {
+      list.push({
+        key: `src_${src}`,
+        label: SOURCE_LABELS[src] || src,
+        tone: 'cyan',
+        removeAriaLabel: `Remove source filter ${SOURCE_LABELS[src] || src}`,
+        onRemove: () => toggleFacetValue(setFilterSources, src)
+      });
+    });
+    filterSubtypes.forEach((sub) => {
+      list.push({
+        key: `sub_${sub}`,
+        label: sub,
+        tone: 'purple',
+        removeAriaLabel: `Remove subtype filter ${sub}`,
+        onRemove: () => toggleFacetValue(setFilterSubtypes, sub)
+      });
+    });
+    filterTLs.forEach((tl) => {
+      list.push({
+        key: `tl_${tl}`,
+        label: `TL ${tl}`,
+        tone: 'amber',
+        removeAriaLabel: `Remove TL ${tl} filter`,
+        onRemove: () => toggleFacetValue(setFilterTLs, tl)
+      });
+    });
+    filterMLs.forEach((ml) => {
+      list.push({
+        key: `ml_${ml}`,
+        label: `ML ${ml}`,
+        tone: 'purple',
+        removeAriaLabel: `Remove ML ${ml} filter`,
+        onRemove: () => toggleFacetValue(setFilterMLs, ml)
+      });
+    });
+    filterTags.forEach((tag) => {
+      list.push({
+        key: `tag_${tag}`,
+        label: tag,
+        tone: 'emerald',
+        removeAriaLabel: `Remove tag filter ${tag}`,
+        onRemove: () => toggleFacetValue(setFilterTags, tag)
+      });
+    });
+    filterDirectives.forEach((kw) => {
+      list.push({
+        key: `dir_${kw}`,
+        label: `+${kw}`,
+        tone: 'amber',
+        removeAriaLabel: `Remove directive filter ${kw}`,
+        onRemove: () => toggleFacetValue(setFilterDirectives, kw)
+      });
+    });
+    filterRailguards.forEach((kw) => {
+      list.push({
+        key: `rg_${kw}`,
+        label: `-${kw}`,
+        tone: 'rose',
+        removeAriaLabel: `Remove railguard filter ${kw}`,
+        onRemove: () => toggleFacetValue(setFilterRailguards, kw)
+      });
+    });
+    return list;
+  }, [
+    hasSearchQuery,
+    search,
+    selectedType,
+    linkStatusFilter,
+    filterSources,
+    filterSubtypes,
+    filterTLs,
+    filterMLs,
+    filterTags,
+    filterDirectives,
+    filterRailguards
+  ]);
 
   const handleDragStart = (e, elem) => {
     AudioService.playTerminalBeep(940, 0.02);
@@ -366,34 +562,13 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Consolidated Search & Filters Collapsible Drawer Toggle */}
-          <button
-            type="button"
-            onClick={() => {
-              setIsSearchDrawerOpen((prev) => !prev);
-              setIsFiltersMenuOpen(false);
-            }}
-            aria-expanded={isSearchDrawerOpen}
-            aria-controls="weaver-elements-search-drawer"
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider border transition-all flex items-center gap-1.5 cursor-pointer ${
-              isSearchDrawerOpen || isAnyFilterActive
-                ? 'bg-cyan-950/90 text-cyan-300 border-cyan-500/70 shadow-[0_0_10px_rgba(34,211,238,0.2)]'
-                : 'bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-700'
-            }`}
-            title="Toggle Search & Filters drawer"
-          >
-            <Search size={13} aria-hidden="true" />
-            <span>Search &amp; Filters</span>
-            {isAnyFilterActive && (
-              <span className="px-1.5 py-0.2 bg-amber-900/80 text-amber-200 border border-amber-500/50 rounded-full text-[10px] font-mono font-bold">
-                {totalActiveFilterCount + (hasSearchQuery ? 1 : 0)}
-              </span>
-            )}
-            <ChevronDown
-              size={12}
-              aria-hidden="true"
-              className={`transition-transform duration-150 ${isSearchDrawerOpen ? 'rotate-180' : ''}`}
-            />
-          </button>
+          <AdeCortexSearchToggleButton
+            isOpen={isSearchDrawerOpen}
+            onToggle={() => setIsSearchDrawerOpen((prev) => !prev)}
+            activeFilterCount={totalActiveFilterCount + (hasSearchQuery ? 1 : 0)}
+            accent="cyan"
+            controlsId="weaver-elements-search-drawer"
+          />
 
           <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
             <button
@@ -440,483 +615,41 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
       </div>
 
       {/* Collapsible Cortex-Style Search & Filters Drawer */}
-      {isSearchDrawerOpen && (
-        <div
-          id="weaver-elements-search-drawer"
-          className="px-4 py-2.5 bg-slate-950/95 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2.5 relative z-30 shrink-0 shadow-lg"
-        >
-          <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
-            {/* Search Box */}
-            <div className="relative w-full sm:w-64">
-              <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search elements..."
-                className="bg-slate-900 border border-slate-700 text-white pl-8 pr-7 py-1.5 rounded-lg text-xs outline-none focus:border-cyan-500 w-full shadow-inner font-mono"
-              />
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => setSearch('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-xs px-1 cursor-pointer"
-                  title="Clear search"
-                  aria-label="Clear search"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-
-            {/* Dynamic Multi-Select Filters Pulldown */}
-            <div className="relative" ref={filtersDropdownRef}>
-              <button
-                type="button"
-                onClick={() => setIsFiltersMenuOpen((prev) => !prev)}
-                aria-expanded={isFiltersMenuOpen}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider border transition-all flex items-center gap-1.5 cursor-pointer ${
-                  activeFacetCount > 0
-                    ? 'bg-amber-950/80 text-amber-300 border-amber-500/70 shadow-[0_0_10px_rgba(245,158,11,0.25)]'
-                    : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
-                }`}
-                title="Open dynamic multi-select filter options"
-              >
-                <SlidersHorizontal size={12} aria-hidden="true" />
-                <span>Filters</span>
-                {activeFacetCount > 0 && (
-                  <span className="px-1.5 py-0.2 bg-amber-900/80 text-amber-200 border border-amber-500/50 rounded-full text-[10px] font-mono font-bold">
-                    {activeFacetCount}
-                  </span>
-                )}
-                <ChevronDown
-                  size={11}
-                  aria-hidden="true"
-                  className={`transition-transform duration-150 ${isFiltersMenuOpen ? 'rotate-180' : ''}`}
-                />
-              </button>
-
-              {isFiltersMenuOpen && (
-                <div className="max-sm:fixed max-sm:inset-x-3 max-sm:top-36 max-sm:w-auto sm:absolute sm:left-0 mt-2 w-72 sm:w-84 bg-slate-900 border-2 border-amber-500/60 rounded-xl shadow-2xl z-50 p-3 flex flex-col gap-3 backdrop-blur-xl">
-                  <div className="flex justify-between items-center pb-2 border-b border-slate-800">
-                    <span className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                      <Filter size={12} aria-hidden="true" />
-                      <span>Dynamic Filter Options</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setIsFiltersMenuOpen(false)}
-                      className="text-slate-400 hover:text-white text-xs px-1 cursor-pointer"
-                      aria-label="Close filter options"
-                    >
-                      ✕
-                    </button>
-                  </div>
-
-                  {/* Search within filter options */}
-                  <input
-                    type="text"
-                    placeholder="Search filter options..."
-                    value={filterSearchTerm}
-                    onChange={(e) => setFilterSearchTerm(e.target.value)}
-                    className="bg-slate-950 border border-slate-700 text-white px-2.5 py-1.5 rounded-lg text-xs outline-none focus:border-amber-500 font-mono"
-                  />
-
-                  <div className="max-h-72 overflow-y-auto space-y-3 pr-1 scrollbar-thin">
-                    {/* 1. Link Status */}
-                    <div>
-                      <div className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider mb-1.5 flex justify-between items-center">
-                        <span>Link Status</span>
-                        {linkStatusFilter !== 'all' && (
-                          <button
-                            type="button"
-                            onClick={() => setLinkStatusFilter('all')}
-                            className="text-[10px] text-slate-500 hover:text-slate-300 lowercase cursor-pointer"
-                          >
-                            clear
-                          </button>
-                        )}
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {[
-                          { id: 'linked', label: `Linked (${facets.linkCounts.linked})` },
-                          { id: 'unlinked', label: `Unlinked (${facets.linkCounts.unlinked})` }
-                        ].map((opt) => {
-                          const active = linkStatusFilter === opt.id;
-                          return (
-                            <button
-                              key={opt.id}
-                              type="button"
-                              onClick={() => setLinkStatusFilter(active ? 'all' : opt.id)}
-                              className={`px-2 py-0.5 rounded text-xs font-mono font-bold border transition-colors cursor-pointer ${
-                                active
-                                  ? 'bg-cyan-950 text-cyan-300 border-cyan-500/70 shadow-sm'
-                                  : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700'
-                              }`}
-                            >
-                              {opt.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* 2. Source */}
-                    {facets.sources.length > 0 && (
-                      <div>
-                        <div className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider mb-1.5 flex justify-between items-center">
-                          <span>Source</span>
-                          {filterSources.length > 0 && (
-                            <button
-                              type="button"
-                              onClick={() => setFilterSources([])}
-                              className="text-[10px] text-slate-500 hover:text-slate-300 lowercase cursor-pointer"
-                            >
-                              clear
-                            </button>
-                          )}
-                        </div>
-                        <div className="space-y-1">
-                          {facets.sources
-                            .filter((src) => !filterSearchTerm || src.label.toLowerCase().includes(filterSearchTerm.toLowerCase()))
-                            .map((src) => {
-                              const checked = filterSources.includes(src.id);
-                              return (
-                                <label
-                                  key={src.id}
-                                  className={`flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer select-none transition-colors ${
-                                    checked ? 'bg-cyan-950/60 text-cyan-300 border border-cyan-500/40' : 'bg-slate-950/40 text-slate-300 hover:bg-slate-800'
-                                  }`}
-                                >
-                                  <div className="flex items-center gap-2 truncate">
-                                    <input
-                                      type="checkbox"
-                                      checked={checked}
-                                      onChange={() => toggleFacetValue(setFilterSources, src.id)}
-                                      className="rounded border-slate-700 text-cyan-500 focus:ring-0 cursor-pointer accent-cyan-500"
-                                    />
-                                    <span className="truncate">{src.label}</span>
-                                  </div>
-                                  <span className="text-[10px] text-slate-500 font-mono ml-2">({src.count})</span>
-                                </label>
-                              );
-                            })}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* 3. Subtype / Category */}
-                    {facets.subtypes.length > 0 && (
-                      <div>
-                        <div className="text-[10px] font-bold text-purple-400 uppercase tracking-wider mb-1.5 flex justify-between items-center">
-                          <span>Subtype / Category</span>
-                          {filterSubtypes.length > 0 && (
-                            <button
-                              type="button"
-                              onClick={() => setFilterSubtypes([])}
-                              className="text-[10px] text-slate-500 hover:text-slate-300 lowercase cursor-pointer"
-                            >
-                              clear
-                            </button>
-                          )}
-                        </div>
-                        <div className="space-y-1">
-                          {facets.subtypes
-                            .filter((sub) => !filterSearchTerm || sub.label.toLowerCase().includes(filterSearchTerm.toLowerCase()))
-                            .map((sub) => {
-                              const checked = filterSubtypes.includes(sub.id);
-                              return (
-                                <label
-                                  key={sub.id}
-                                  className={`flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer select-none transition-colors ${
-                                    checked ? 'bg-purple-950/70 text-purple-200 border border-purple-500/50' : 'bg-slate-950/40 text-slate-300 hover:bg-slate-800'
-                                  }`}
-                                >
-                                  <div className="flex items-center gap-2 truncate">
-                                    <input
-                                      type="checkbox"
-                                      checked={checked}
-                                      onChange={() => toggleFacetValue(setFilterSubtypes, sub.id)}
-                                      className="rounded border-slate-700 text-purple-500 focus:ring-0 cursor-pointer accent-purple-500"
-                                    />
-                                    <span className="truncate">{sub.label}</span>
-                                  </div>
-                                  <span className="text-[10px] text-slate-500 font-mono ml-2">({sub.count})</span>
-                                </label>
-                              );
-                            })}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* 4. Tech Level (TL) & Meta Level (ML) */}
-                    {(facets.techLevels.length > 0 || facets.metaLevels.length > 0) && (
-                      <div className="space-y-2">
-                        {facets.techLevels.length > 0 && (
-                          <div>
-                            <div className="text-[10px] font-bold text-amber-400 uppercase tracking-wider mb-1 flex justify-between items-center">
-                              <span>Tech Level (TL)</span>
-                              {filterTLs.length > 0 && (
-                                <button
-                                  type="button"
-                                  onClick={() => setFilterTLs([])}
-                                  className="text-[10px] text-slate-500 hover:text-slate-300 lowercase cursor-pointer"
-                                >
-                                  clear
-                                </button>
-                              )}
-                            </div>
-                            <div className="flex flex-wrap gap-1.5">
-                              {facets.techLevels.map((tl) => {
-                                const checked = filterTLs.includes(tl.id);
-                                return (
-                                  <button
-                                    key={tl.id}
-                                    type="button"
-                                    onClick={() => toggleFacetValue(setFilterTLs, tl.id)}
-                                    className={`px-2 py-0.5 rounded text-xs font-mono font-bold border transition-colors cursor-pointer ${
-                                      checked
-                                        ? 'bg-amber-950 text-amber-300 border-amber-500/70 shadow-sm'
-                                        : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700'
-                                    }`}
-                                  >
-                                    TL {tl.id} ({tl.count})
-                                  </button>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        )}
-
-                        {facets.metaLevels.length > 0 && (
-                          <div>
-                            <div className="text-[10px] font-bold text-purple-400 uppercase tracking-wider mb-1 flex justify-between items-center">
-                              <span>Meta Level (ML)</span>
-                              {filterMLs.length > 0 && (
-                                <button
-                                  type="button"
-                                  onClick={() => setFilterMLs([])}
-                                  className="text-[10px] text-slate-500 hover:text-slate-300 lowercase cursor-pointer"
-                                >
-                                  clear
-                                </button>
-                              )}
-                            </div>
-                            <div className="flex flex-wrap gap-1.5">
-                              {facets.metaLevels.map((ml) => {
-                                const checked = filterMLs.includes(ml.id);
-                                return (
-                                  <button
-                                    key={ml.id}
-                                    type="button"
-                                    onClick={() => toggleFacetValue(setFilterMLs, ml.id)}
-                                    className={`px-2 py-0.5 rounded text-xs font-mono font-bold border transition-colors cursor-pointer ${
-                                      checked
-                                        ? 'bg-purple-950 text-purple-300 border-purple-500/70 shadow-sm'
-                                        : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700'
-                                    }`}
-                                  >
-                                    ML {ml.id} ({ml.count})
-                                  </button>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-                    {/* 5. Tags & Creators */}
-                    {facets.tags.length > 0 && (
-                      <div>
-                        <div className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-1.5 flex justify-between items-center">
-                          <span className="flex items-center gap-1">
-                            <Tag size={10} aria-hidden="true" />
-                            <span>Tags &amp; Creators</span>
-                          </span>
-                          {filterTags.length > 0 && (
-                            <button
-                              type="button"
-                              onClick={() => setFilterTags([])}
-                              className="text-[10px] text-slate-500 hover:text-slate-300 lowercase cursor-pointer"
-                            >
-                              clear
-                            </button>
-                          )}
-                        </div>
-                        <div className="space-y-1">
-                          {facets.tags
-                            .filter((tag) => !filterSearchTerm || tag.label.toLowerCase().includes(filterSearchTerm.toLowerCase()))
-                            .map((tag) => {
-                              const checked = filterTags.includes(tag.id);
-                              return (
-                                <label
-                                  key={tag.id}
-                                  className={`flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer select-none transition-colors ${
-                                    checked ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/40' : 'bg-slate-950/40 text-slate-300 hover:bg-slate-800'
-                                  }`}
-                                >
-                                  <div className="flex items-center gap-2 truncate">
-                                    <input
-                                      type="checkbox"
-                                      checked={checked}
-                                      onChange={() => toggleFacetValue(setFilterTags, tag.id)}
-                                      className="rounded border-slate-700 text-emerald-500 focus:ring-0 cursor-pointer accent-emerald-500"
-                                    />
-                                    <span className={`truncate ${tag.label.startsWith('@') ? 'font-mono text-cyan-400' : ''}`}>
-                                      {tag.label}
-                                    </span>
-                                  </div>
-                                  <span className="text-[10px] text-slate-500 font-mono ml-2">({tag.count})</span>
-                                </label>
-                              );
-                            })}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Popover Footer */}
-                  <div className="pt-2 border-t border-slate-800 flex justify-between items-center">
-                    <button
-                      type="button"
-                      onClick={clearAllFilters}
-                      className="text-xs font-bold text-rose-400 hover:text-rose-300 transition-colors cursor-pointer"
-                    >
-                      ✕ Clear All
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setIsFiltersMenuOpen(false)}
-                      className="px-3.5 py-1 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
-                    >
-                      Apply
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Sort Order */}
-            <select
-              aria-label="Sort elements"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="bg-slate-900 border border-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg text-xs font-mono outline-none focus:border-cyan-500 cursor-pointer"
-            >
-              <option value="name_asc">Name (A–Z)</option>
-              <option value="name_desc">Name (Z–A)</option>
-              <option value="type_asc">Type</option>
-              <option value="linked_first">Linked First</option>
-            </select>
-          </div>
-
-          <div className="flex items-center gap-2 ml-auto">
-            {isAnyFilterActive && (
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                className="px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-500/40 transition-colors cursor-pointer"
-                title="Clear search and all active filters"
-              >
-                ✕ Reset
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                setIsSearchDrawerOpen(false);
-                setIsFiltersMenuOpen(false);
-              }}
-              className="p-1 text-slate-400 hover:text-white text-xs cursor-pointer"
-              title="Collapse Search & Filters Drawer"
-              aria-label="Collapse Search & Filters Drawer"
-            >
-              <X size={14} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      )}
+      <AdeCortexSearchFilterDrawer
+        id="weaver-elements-search-drawer"
+        isOpen={isSearchDrawerOpen}
+        onClose={() => setIsSearchDrawerOpen(false)}
+        searchTerm={search}
+        onSearchChange={setSearch}
+        searchPlaceholder="Search elements..."
+        clearSearchAriaLabel="Clear search"
+        facetSections={facetSections}
+        activePopoverFilterCount={activeFacetCount}
+        onClearAllFilters={clearAllFilters}
+        onResetAll={clearAllFilters}
+        hasAnyActiveFilter={isAnyFilterActive}
+        sortBy={sortBy}
+        onSortChange={setSortBy}
+        sortAriaLabel="Sort elements"
+        sortOptions={[
+          { value: 'name_asc', label: 'Name (A–Z)' },
+          { value: 'name_desc', label: 'Name (Z–A)' },
+          { value: 'type_asc', label: 'Type' },
+          { value: 'linked_first', label: 'Linked First' }
+        ]}
+        accent="cyan"
+      />
 
       {/* Active Filter Gems Bar */}
-      {isAnyFilterActive && (
-        <div
-          data-testid="weaver-active-filter-gems"
-          className="flex flex-wrap items-center gap-1.5 px-4 py-1.5 bg-slate-950/85 border-b border-slate-800/90 shrink-0 shadow-inner"
-        >
-          <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest mr-1 font-mono">
-            ACTIVE GEMS:
-          </span>
-
-          {hasSearchQuery && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-slate-900 text-cyan-300 border border-cyan-500/50 rounded-full text-xs font-mono shadow-[0_0_8px_rgba(34,211,238,0.2)]">
-              <span>&quot;{search.trim()}&quot;</span>
-              <button type="button" onClick={() => setSearch('')} className="hover:text-white ml-0.5 text-[11px] font-bold cursor-pointer" aria-label="Remove search filter">✕</button>
-            </span>
-          )}
-
-          {selectedType !== 'All' && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-cyan-950/90 text-cyan-300 border border-cyan-500/60 rounded-full text-xs font-mono font-medium">
-              <span>{selectedType}</span>
-              <button type="button" onClick={() => setSelectedType('All')} className="hover:text-white ml-0.5 text-[11px] font-bold cursor-pointer" aria-label="Remove category filter">✕</button>
-            </span>
-          )}
-
-          {linkStatusFilter !== 'all' && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-cyan-950/90 text-cyan-300 border border-cyan-500/60 rounded-full text-xs font-mono font-medium">
-              <span>{linkStatusFilter === 'linked' ? 'Linked' : 'Unlinked'}</span>
-              <button type="button" onClick={() => setLinkStatusFilter('all')} className="hover:text-white ml-0.5 text-[11px] font-bold cursor-pointer" aria-label="Remove link status filter">✕</button>
-            </span>
-          )}
-
-          {filterSources.map((src) => (
-            <span key={src} className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-cyan-950/90 text-cyan-300 border border-cyan-500/60 rounded-full text-xs font-mono font-medium">
-              <span>{SOURCE_LABELS[src] || src}</span>
-              <button type="button" onClick={() => toggleFacetValue(setFilterSources, src)} className="hover:text-white ml-0.5 text-[11px] font-bold cursor-pointer" aria-label={`Remove source filter ${SOURCE_LABELS[src] || src}`}>✕</button>
-            </span>
-          ))}
-
-          {filterSubtypes.map((sub) => (
-            <span key={sub} className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-purple-950/90 text-purple-200 border border-purple-500/60 rounded-full text-xs font-mono font-medium">
-              <span>{sub}</span>
-              <button type="button" onClick={() => toggleFacetValue(setFilterSubtypes, sub)} className="hover:text-white ml-0.5 text-[11px] font-bold cursor-pointer" aria-label={`Remove subtype filter ${sub}`}>✕</button>
-            </span>
-          ))}
-
-          {filterTLs.map((tl) => (
-            <span key={tl} className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-amber-950/90 text-amber-300 border border-amber-500/60 rounded-full text-xs font-mono font-medium">
-              <span>TL {tl}</span>
-              <button type="button" onClick={() => toggleFacetValue(setFilterTLs, tl)} className="hover:text-white ml-0.5 text-[11px] font-bold cursor-pointer" aria-label={`Remove TL ${tl} filter`}>✕</button>
-            </span>
-          ))}
-
-          {filterMLs.map((ml) => (
-            <span key={ml} className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-purple-950/90 text-purple-300 border border-purple-500/60 rounded-full text-xs font-mono font-medium">
-              <span>ML {ml}</span>
-              <button type="button" onClick={() => toggleFacetValue(setFilterMLs, ml)} className="hover:text-white ml-0.5 text-[11px] font-bold cursor-pointer" aria-label={`Remove ML ${ml} filter`}>✕</button>
-            </span>
-          ))}
-
-          {filterTags.map((tag) => (
-            <span key={tag} className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-emerald-950/90 text-emerald-300 border border-emerald-500/60 rounded-full text-xs font-mono font-medium">
-              <span>{tag}</span>
-              <button type="button" onClick={() => toggleFacetValue(setFilterTags, tag)} className="hover:text-white ml-0.5 text-[11px] font-bold cursor-pointer" aria-label={`Remove tag filter ${tag}`}>✕</button>
-            </span>
-          ))}
-
-          <button
-            type="button"
-            onClick={clearAllFilters}
-            className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-950/80 text-rose-300 border border-rose-500/50 hover:bg-rose-900 transition-colors ml-1 cursor-pointer"
-          >
-            ✕ Clear All Gems
-          </button>
-
-          <span className="text-[10px] text-slate-500 ml-auto font-mono">
-            Showing {filteredElements.length} of {(unifiedCatalog || []).length} elements
-          </span>
-        </div>
-      )}
+      <AdeCortexActiveFilterGems
+        testId="weaver-active-filter-gems"
+        gems={activeFilterGems}
+        filteredCount={filteredElements.length}
+        totalCount={(unifiedCatalog || []).length}
+        itemLabel="elements"
+        onClearAll={clearAllFilters}
+        clearAllLabel="✕ Clear All Gems"
+      />
 
       {/* Scrollable Catalog Area (Collapsible Filter Block + Elements Grid/List) */}
       <div
@@ -1002,7 +735,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/60">
-                  {filteredElements.map((elem) => {
+                  {visibleElements.map((elem, idx) => {
                     const pill = getTypePillStyle(elem.type || 'Custom');
                     const pillClasses = typeof pill === 'string' ? pill : `${pill?.bg || ''} ${pill?.border || ''} ${pill?.text || ''}`;
                     const linked = isElementLinked(elem);
@@ -1014,7 +747,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
                         onDragStart={(e) => handleDragStart(e, elem)}
                         className={`transition-colors cursor-grab active:cursor-grabbing ${
                           linked ? 'bg-cyan-950/20 hover:bg-cyan-950/35' : 'hover:bg-slate-800/40'
-                        }`}
+                        } ${idx >= 16 ? 'ade-row-deferred' : ''}`}
                         title="Drag this element into the story canvas to insert a live wiki mention"
                       >
                         <td className="py-3 px-4 font-bold text-slate-100 min-w-[160px]">
@@ -1072,7 +805,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                useAdeStore.getState().setEditingElement(elem);
+                                useAdeStore.getState().setEditingElement(hydrateAdeElement(elem, dbData) || elem);
                               }}
                               className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
                               title={elem.isInheritedReadOnly ? 'Edit as Local Layer Override' : 'Edit in Element Forge'}
@@ -1140,7 +873,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-            {filteredElements.map((elem) => {
+            {visibleElements.map((elem, idx) => {
               const pill = getTypePillStyle(elem.type || 'Custom');
               const pillClasses = typeof pill === 'string' ? pill : `${pill?.bg || ''} ${pill?.border || ''} ${pill?.text || ''}`;
               const linked = isElementLinked(elem);
@@ -1154,7 +887,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
                     linked
                       ? 'bg-slate-900/80 border-cyan-500/50 shadow-cyan-950/20'
                       : 'bg-slate-900/40 border-slate-800 hover:border-slate-700 hover:bg-slate-900/70'
-                  }`}
+                  } ${idx >= 12 ? 'ade-card-deferred' : ''}`}
                   title="Drag this element into the story canvas to insert a live wiki mention"
                 >
                   <div className="space-y-1.5">
@@ -1218,7 +951,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          useAdeStore.getState().setEditingElement(elem);
+                          useAdeStore.getState().setEditingElement(hydrateAdeElement(elem, dbData) || elem);
                         }}
                         className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
                         title={elem.isInheritedReadOnly ? 'Edit as Local Layer Override' : 'Edit in Element Forge'}
@@ -1281,6 +1014,17 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
                 </div>
               );
             })}
+          </div>
+        )}
+        {filteredElements.length > 0 && visibleLimit < filteredElements.length && (
+          <div ref={loadMoreRef} className="flex justify-center pb-6 pt-2">
+            <button
+              type="button"
+              onClick={() => setVisibleLimit((prev) => Math.min(prev + PAGE_BATCH_SIZE, filteredElements.length))}
+              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-xs font-mono font-bold text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer"
+            >
+              Show More ({filteredElements.length - visibleElements.length} remaining)
+            </button>
           </div>
         )}
       </div>

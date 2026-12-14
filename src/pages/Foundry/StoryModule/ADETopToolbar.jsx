@@ -16,13 +16,20 @@ import {
   Palette,
   FileText,
   Settings,
-  Compass
+  Compass,
+  PenTool,
+  Lightbulb,
+  Network,
+  Wrench,
+  Sparkles,
+  ExternalLink
 } from 'lucide-react';
 import { useStory } from '../../../context/CampaignContext';
 import { useAdeStore } from '../store/adeStore';
 import { useShallow } from 'zustand/react/shallow';
 import ToolbarBreadcrumb from './toolbar/ToolbarBreadcrumb';
 import ToolbarQuickActions from './toolbar/ToolbarQuickActions';
+import ToolbarProjectMenu from './toolbar/ToolbarProjectMenu';
 import { useModuleHealth } from './toolbar/useModuleHealth';
 import { AudioService } from '../../../services/audioService';
 
@@ -136,11 +143,26 @@ export default function ADETopToolbar({
   const hasNarrativeItems = Boolean(setModal || onToggleCronicle || onToggleArtistHub);
   const hasExportItems = Boolean((activeNode && (onExportMarkdown || onExportPDF)) || onTogglePrintModal);
   const hasHelpItems = Boolean(onToggleSettings || onToggleGuide);
+  const normalizedWeaverTab =
+    scenarioWorkspaceTab === 'brainstorm' || scenarioWorkspaceTab === 'gems'
+      ? 'brainstorm'
+      : scenarioWorkspaceTab === 'play' || scenarioWorkspaceTab === 'interactive'
+      ? 'play'
+      : 'write';
 
   return (
-    <header className="relative z-40 bg-slate-950/98 border-b border-cyan-500/30 px-2 sm:px-3 py-1.5 flex items-center justify-between gap-1.5 sm:gap-3 select-none shadow-xl backdrop-blur-2xl font-mono shrink-0 h-12 overflow-visible">
-      {/* ── ZONE 1: CONSOLIDATED STUDIO DROPDOWN MENU ── */}
-      <div className="relative flex items-center shrink-0" ref={studioMenuRef}>
+    <header className="relative z-40 bg-slate-950/98 border-b border-cyan-500/30 px-2 sm:px-3 py-1.5 flex items-center justify-between gap-1.5 sm:gap-2.5 select-none shadow-xl backdrop-blur-2xl font-mono shrink-0 h-12 overflow-visible">
+      {/* ── ZONE 1: PROJECT SWITCHER + STUDIO MENU ── */}
+      <div className="relative flex items-center gap-1.5 shrink-0" ref={studioMenuRef}>
+        <ToolbarProjectMenu
+          activeView={activeView}
+          onExportMarkdown={onExportMarkdown}
+          onTogglePrintModal={onTogglePrintModal}
+          onToggleCatalog={() => setModal?.('catalog', true)}
+          onToggleGuide={onToggleGuide}
+          onToggleSettings={onToggleSettings}
+          onOpenCompiler={onToggleCompiler}
+        />
         <button
           type="button"
           onClick={() => {
@@ -180,8 +202,90 @@ export default function ADETopToolbar({
           <div
             role="menu"
             aria-label="Studio Actions"
-            className="absolute left-0 top-full mt-1.5 w-64 bg-[#0b101b]/98 backdrop-blur-2xl border border-cyan-500/40 rounded-2xl shadow-[0_18px_45px_rgba(0,0,0,0.95)] py-1.5 z-50 text-xs font-mono divide-y divide-slate-800/80"
+            className="absolute left-0 top-full mt-1.5 w-68 max-w-[calc(100vw-2rem)] max-h-[75vh] overflow-y-auto custom-scrollbar bg-[#0b101b]/98 backdrop-blur-2xl border border-cyan-500/40 rounded-2xl shadow-[0_18px_45px_rgba(0,0,0,0.95)] py-1.5 z-50 text-xs font-mono divide-y divide-slate-800/80"
           >
+            {togglePerspectiveMode && (
+              <div className="py-1">
+                <div className="px-3 py-1 text-[9.5px] uppercase font-bold text-cyan-400/80 tracking-wider">
+                  Perspective Mode
+                </div>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    AudioService.playTerminalBeep(perspectiveMode === 'architect' ? 1400 : 900, 0.03);
+                    togglePerspectiveMode();
+                  }}
+                  className="w-full text-left px-3 py-1.5 hover:bg-slate-800/80 flex items-center justify-between gap-2 cursor-pointer"
+                >
+                  <span className="flex items-center gap-2 text-slate-200">
+                    <span>{perspectiveMode === 'operator' ? '🎮' : '📐'}</span>
+                    <span>Perspective Mode</span>
+                  </span>
+                  <span
+                    className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border ${
+                      perspectiveMode === 'operator'
+                        ? 'bg-amber-950/80 border-amber-400 text-amber-300'
+                        : 'bg-indigo-950/80 border-indigo-400 text-indigo-300'
+                    }`}
+                  >
+                    {perspectiveMode === 'operator' ? 'OPERATOR' : 'ARCHITECT'}
+                  </span>
+                </button>
+              </div>
+            )}
+
+            <div className="py-1">
+              <div className="px-3 py-1 text-[9.5px] uppercase font-bold text-cyan-400/80 tracking-wider">
+                Stage VTT &amp; Deployment
+              </div>
+              {onToggleCompiler && (
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    AudioService.playTerminalBeep(1100, 0.05);
+                    setIsStudioMenuOpen(false);
+                    onToggleCompiler(true);
+                  }}
+                  className="w-full text-left px-3 py-1.5 hover:bg-cyan-950/60 text-cyan-300 hover:text-white flex items-center gap-2 cursor-pointer"
+                >
+                  <Wrench size={12} className="text-cyan-400" />
+                  <span>Stage Compiler</span>
+                </button>
+              )}
+              {onSwitchView && (
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    AudioService.playTerminalBeep(1400, 0.05);
+                    setIsStudioMenuOpen(false);
+                    onSwitchView('stage', 'run');
+                  }}
+                  className="w-full text-left px-3 py-1.5 hover:bg-purple-950/60 text-purple-300 hover:text-white flex items-center gap-2 cursor-pointer font-bold"
+                >
+                  <Sparkles size={12} className="text-purple-400" />
+                  <span>The Stage VTT (In-Situ)</span>
+                </button>
+              )}
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  AudioService.playTerminalBeep(1400, 0.05);
+                  setIsStudioMenuOpen(false);
+                  const targetSc = activeNode?.id || universeState?.scenarios?.[0]?.id || '';
+                  const targetMp = activeNode?.mapId || universeState?.maps?.[0]?.id || '';
+                  window.open(`/stage?mapId=${encodeURIComponent(targetMp)}&scenarioId=${encodeURIComponent(targetSc)}`, '_blank');
+                }}
+                className="w-full text-left px-3 py-1.5 hover:bg-cyan-950/60 text-slate-200 hover:text-cyan-300 flex items-center gap-2 cursor-pointer"
+              >
+                <ExternalLink size={12} className="text-cyan-400" />
+                <span>Standalone VTT (New Tab)</span>
+              </button>
+            </div>
+
             {hasNarrativeItems && (
               <div className="py-1">
                 <div className="px-3 py-1 text-[9.5px] uppercase font-bold text-cyan-400/80 tracking-wider">
@@ -349,8 +453,8 @@ export default function ADETopToolbar({
         )}
       </div>
 
-      {/* ── ZONE 2: INTERACTIVE BREADCRUMB & HIERARCHY NAVIGATION (Center) ── */}
-      <div className="flex-1 flex items-center justify-start md:justify-center min-w-0 px-0.5 sm:px-2">
+      {/* ── ZONE 2: INTERACTIVE BREADCRUMB & IN-BAR WEAVER MODE SWITCHER (Center) ── */}
+      <div className="flex-1 flex items-center justify-start md:justify-center gap-2 min-w-0 px-0.5 sm:px-2">
         <ToolbarBreadcrumb
           activeView={activeView}
           scenarioWorkspaceTab={scenarioWorkspaceTab}
@@ -369,6 +473,62 @@ export default function ADETopToolbar({
           isTreeExpanded={isTreeExpanded}
           onToggleTreeExpanded={() => setIsTreeExpanded(!isTreeExpanded)}
         />
+        {activeView === 'scenarios' && onSelectScenarioWorkspaceTab && (
+          <div
+            role="tablist"
+            aria-label="Weaver Mode Switcher"
+            className="hidden lg:flex items-center gap-0.5 bg-slate-900/95 border border-slate-800 rounded-xl p-0.5 shrink-0"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={normalizedWeaverTab === 'write'}
+              onClick={() => {
+                AudioService.playTerminalBeep(1100, 0.02);
+                onSelectScenarioWorkspaceTab('write');
+              }}
+              className={`px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors ${
+                normalizedWeaverTab === 'write'
+                  ? 'bg-cyan-950/90 text-cyan-200 border border-cyan-500/50'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+            >
+              <PenTool size={10} />
+              <span>Write</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={normalizedWeaverTab === 'brainstorm'}
+              onClick={() => {
+                AudioService.playTerminalBeep(1100, 0.02);
+                onSelectScenarioWorkspaceTab('brainstorm');
+              }}
+              className={`px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors ${
+                normalizedWeaverTab === 'brainstorm'
+                  ? 'bg-amber-950/90 text-amber-200 border border-amber-500/50'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+            >
+              <Lightbulb size={10} />
+              <span>Brainstorm</span>
+            </button>
+            {onSwitchView && (
+              <button
+                type="button"
+                onClick={() => {
+                  AudioService.playTerminalBeep(1120, 0.02);
+                  onSwitchView('graph');
+                }}
+                className="px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors text-emerald-300/90 hover:text-emerald-200 hover:bg-emerald-950/50 border border-transparent"
+                title="Open Full-Viewport Graph Studio"
+              >
+                <Network size={10} />
+                <span>Graph</span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* ── ZONE 3: QUICK ACTIONS & COCKPIT DOCK CONTROLS (Right) ── */}

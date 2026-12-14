@@ -4,7 +4,7 @@
  * Features clickable links to open items, folder filtering, and custom sorting.
  */
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
   BookOpen, 
@@ -13,7 +13,6 @@ import {
   User, 
   Activity, 
   Folder, 
-  Search, 
   ExternalLink, 
   Plus, 
   ChevronDown, 
@@ -33,6 +32,16 @@ import { useConfirm } from '../../../context/ConfirmContext';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 import { buildUnifiedAdeCatalog } from '../../../utils/cortexAdeAssetBridge';
 import { getTypePillStyle } from '../ElementForge/elementSchemas';
+import {
+  SOURCE_LABELS,
+  extractElementsCatalogFacets,
+  filterAndSortElements
+} from '../Weaver/tabs/elementsCatalogFilters';
+import {
+  AdeCortexSearchToggleButton,
+  AdeCortexSearchFilterDrawer,
+  AdeCortexActiveFilterGems
+} from '../components/AdeCortexSearchFilterBar';
 import { 
   getFolders, 
   getItemFolderAssignments, 
@@ -67,11 +76,60 @@ export const DashboardCatalogPanel = () => {
   // Active Tab: 'stories' | 'elements' | 'maps' | 'vtt' | 'personas' | 'activity'
   const [activeTab, setActiveTab] = useState('stories');
 
-  // Search and Sort states
+  // Search, Sort, and Cortex Multi-Select Facet states
+  const [isSearchDrawerOpen, setIsSearchDrawerOpen] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState('recent'); // 'custom' | 'recent' | 'name_asc' | 'name_desc'
+  const [sortBy, setSortBy] = useState('recent'); // 'custom' | 'recent' | 'name_asc' | 'name_desc' | 'tl_desc' | 'tl_asc' | 'ml_desc' | 'ml_asc' | 'type_asc'
   const [activeFolderId, setActiveFolderId] = useState('all'); // 'unfiled' | folderId | 'all'
   const [elementsLimit, setElementsLimit] = useState(80);
+
+  // Tab-aware Cortex facet states
+  const [filterTypes, setFilterTypes] = useState([]);
+  const [filterSources, setFilterSources] = useState([]);
+  const [filterSubtypes, setFilterSubtypes] = useState([]);
+  const [filterTLs, setFilterTLs] = useState([]);
+  const [filterMLs, setFilterMLs] = useState([]);
+  const [filterTags, setFilterTags] = useState([]);
+  const [filterDirectives, setFilterDirectives] = useState([]);
+  const [filterRailguards, setFilterRailguards] = useState([]);
+  const [filterStoryStatus, setFilterStoryStatus] = useState([]);
+  const [filterGridTypes, setFilterGridTypes] = useState([]);
+  const [filterVttEntryTypes, setFilterVttEntryTypes] = useState([]);
+  const [filterPersonaSpecies, setFilterPersonaSpecies] = useState([]);
+  const [filterPersonaRoles, setFilterPersonaRoles] = useState([]);
+
+  const toggleFacetValue = useCallback((setter, value) => {
+    setter((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
+  }, []);
+
+  const clearTabFacets = useCallback(() => {
+    setFilterTypes([]);
+    setFilterSources([]);
+    setFilterSubtypes([]);
+    setFilterTLs([]);
+    setFilterMLs([]);
+    setFilterTags([]);
+    setFilterDirectives([]);
+    setFilterRailguards([]);
+    setFilterStoryStatus([]);
+    setFilterGridTypes([]);
+    setFilterVttEntryTypes([]);
+    setFilterPersonaSpecies([]);
+    setFilterPersonaRoles([]);
+  }, []);
+
+  const clearAllFilters = useCallback(() => {
+    setSearchQuery('');
+    setActiveFolderId('all');
+    clearTabFacets();
+  }, [clearTabFacets]);
+
+  useEffect(() => {
+    clearTabFacets();
+    if (activeTab !== 'elements' && ['tl_desc', 'tl_asc', 'ml_desc', 'ml_asc', 'type_asc'].includes(sortBy)) {
+      setSortBy('recent');
+    }
+  }, [activeTab, clearTabFacets, sortBy]);
   const [viewMode, setViewMode] = useState(() => {
     try {
       return localStorage.getItem('tangent_ade_dashboard_catalog_view_mode') || 'card';
@@ -122,72 +180,137 @@ export const DashboardCatalogPanel = () => {
   }, []);
 
   // ── 1. STORY ITEMS ──
-  const processedStories = useMemo(() => {
-    let list = [...(storyCatalog || [])];
-    // Ensure active story is included if not in catalog
-    if (universeState?.id && !list.some(s => s.id === universeState.id)) {
+  const allStoriesList = useMemo(() => {
+    const list = [...(storyCatalog || [])];
+    if (universeState?.id && !list.some((s) => s.id === universeState.id)) {
       list.unshift(universeState);
     }
+    return list;
+  }, [storyCatalog, universeState]);
+
+  const storyFacets = useMemo(() => {
+    let activeCount = 0;
+    let populatedCount = 0;
+    let emptyCount = 0;
+    for (const s of allStoriesList) {
+      if (s?.id === universeState?.id) activeCount += 1;
+      const scCount = Array.isArray(s?.scenarios) ? s.scenarios.length : (s?.scenarioCount || 0);
+      if (scCount > 0) populatedCount += 1;
+      else emptyCount += 1;
+    }
+    return [
+      { id: 'active', label: 'Active Module', count: activeCount },
+      { id: 'has_scenarios', label: 'Has Scenarios', count: populatedCount },
+      { id: 'empty', label: 'Empty Module', count: emptyCount }
+    ].filter((opt) => opt.count > 0);
+  }, [allStoriesList, universeState?.id]);
+
+  const processedStories = useMemo(() => {
+    let list = [...allStoriesList];
 
     // Folder filtering
     if (activeFolderId === 'unfiled') {
-      list = list.filter(s => !assignments[s.id]);
+      list = list.filter((s) => !assignments[s.id]);
     } else if (activeFolderId !== 'all') {
-      list = list.filter(s => assignments[s.id] === activeFolderId);
+      list = list.filter((s) => assignments[s.id] === activeFolderId);
+    }
+
+    // Story status multi-select facets
+    if (filterStoryStatus.length > 0) {
+      list = list.filter((s) => {
+        const scCount = Array.isArray(s?.scenarios) ? s.scenarios.length : (s?.scenarioCount || 0);
+        const matchesActive = filterStoryStatus.includes('active') && s?.id === universeState?.id;
+        const matchesPop = filterStoryStatus.includes('has_scenarios') && scCount > 0;
+        const matchesEmpty = filterStoryStatus.includes('empty') && scCount === 0;
+        return matchesActive || matchesPop || matchesEmpty;
+      });
     }
 
     // Keyword search
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
-      list = list.filter(s => 
-        (s.projectName && s.projectName.toLowerCase().includes(q)) ||
-        (s.description && s.description.toLowerCase().includes(q))
+      list = list.filter(
+        (s) =>
+          (s.projectName && s.projectName.toLowerCase().includes(q)) ||
+          (s.description && s.description.toLowerCase().includes(q))
       );
     }
 
     return sortContentItems(list, sortBy, activeFolderId, 'id');
-  }, [storyCatalog, universeState, assignments, activeFolderId, searchQuery, sortBy]);
+  }, [allStoriesList, assignments, activeFolderId, filterStoryStatus, universeState?.id, searchQuery, sortBy]);
 
   // ── 1B. ELEMENTS ITEMS (Lazy-built only when Elements tab is active) ──
-  const processedElements = useMemo(() => {
+  const allUnifiedElements = useMemo(() => {
     if (activeTab !== 'elements') return [];
-    let list = buildUnifiedAdeCatalog({
+    return buildUnifiedAdeCatalog({
       elementsCatalog: elementsCatalog || [],
       dbData: dbData || {},
       folioRoster: personaRoster
     });
+  }, [activeTab, elementsCatalog, dbData, personaRoster]);
 
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
-      list = list.filter((el) =>
-        (el.title || el.name || '').toLowerCase().includes(q) ||
-        (el.type || '').toLowerCase().includes(q) ||
-        (el.fields?.summary || '').toLowerCase().includes(q)
-      );
-    }
+  const elementsFacets = useMemo(
+    () => (activeTab === 'elements' ? extractElementsCatalogFacets(allUnifiedElements) : null),
+    [activeTab, allUnifiedElements]
+  );
 
-    list = [...list].sort((a, b) => {
-      const aName = a.title || a.name || '';
-      const bName = b.title || b.name || '';
-      if (sortBy === 'name_asc') return aName.localeCompare(bName);
-      if (sortBy === 'name_desc') return bName.localeCompare(aName);
-      return new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0);
+  const processedElements = useMemo(() => {
+    if (activeTab !== 'elements') return [];
+    return filterAndSortElements(allUnifiedElements, {
+      search: searchQuery,
+      filterTypes,
+      filterSources,
+      filterSubtypes,
+      filterTLs,
+      filterMLs,
+      filterTags,
+      filterDirectives,
+      filterRailguards,
+      sortBy
     });
-
-    return list;
-  }, [activeTab, elementsCatalog, dbData, personaRoster, searchQuery, sortBy]);
+  }, [
+    activeTab,
+    allUnifiedElements,
+    searchQuery,
+    filterTypes,
+    filterSources,
+    filterSubtypes,
+    filterTLs,
+    filterMLs,
+    filterTags,
+    filterDirectives,
+    filterRailguards,
+    sortBy
+  ]);
 
   // ── 2. MAP ITEMS ──
-  const processedMaps = useMemo(() => {
-    const combined = [
+  const combinedMapsList = useMemo(
+    () => [
       ...(mapsCatalog || []),
-      ...((universeState?.maps || []).filter(m => !(mapsCatalog || []).some(catM => catM.id === m.id)))
-    ];
+      ...((universeState?.maps || []).filter((m) => !(mapsCatalog || []).some((catM) => catM.id === m.id)))
+    ],
+    [mapsCatalog, universeState?.maps]
+  );
 
-    let list = combined;
+  const mapGridTypeOptions = useMemo(() => {
+    const counts = new globalThis.Map();
+    for (const m of combinedMapsList) {
+      const gt = String(m?.gridType || m?.gridMode || 'Hex');
+      counts.set(gt, (counts.get(gt) || 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .map(([id, count]) => ({ id, label: id, count }))
+      .sort((a, b) => a.label.localeCompare(b.label));
+  }, [combinedMapsList]);
+
+  const processedMaps = useMemo(() => {
+    let list = [...combinedMapsList];
+    if (filterGridTypes.length > 0) {
+      list = list.filter((m) => filterGridTypes.includes(String(m?.gridType || m?.gridMode || 'Hex')));
+    }
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
-      list = list.filter(m => (m.name || m.title || '').toLowerCase().includes(q));
+      list = list.filter((m) => (m.name || m.title || '').toLowerCase().includes(q));
     }
 
     list.sort((a, b) => {
@@ -197,24 +320,28 @@ export const DashboardCatalogPanel = () => {
     });
 
     return list;
-  }, [mapsCatalog, universeState?.maps, searchQuery, sortBy]);
+  }, [combinedMapsList, filterGridTypes, searchQuery, sortBy]);
 
   // ── 3. VTT SESSIONS ──
   const processedVttSessions = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     const manifestRows = Array.isArray(universeState?.stageManifests)
-      ? universeState.stageManifests.filter(Boolean).map((m) => ({
-          id: `stage_${m.id}`,
-          stageId: m.id,
-          mapId: m.mapId || '',
-          title: m.title || 'Stage Manifest',
-          isStageManifest: true,
-          anchorCount: Array.isArray(m.anchors) ? m.anchors.length : 0,
-          triggerCount: Array.isArray(m.triggers) ? m.triggers.length : 0,
-          updatedAt: m.updatedAt
-        }))
+      ? universeState.stageManifests
+          .filter(Boolean)
+          .filter((m) => !q || (m.title || 'Stage Manifest').toLowerCase().includes(q))
+          .map((m) => ({
+            id: `stage_${m.id}`,
+            stageId: m.id,
+            mapId: m.mapId || '',
+            title: m.title || 'Stage Manifest',
+            isStageManifest: true,
+            anchorCount: Array.isArray(m.anchors) ? m.anchors.length : 0,
+            triggerCount: Array.isArray(m.triggers) ? m.triggers.length : 0,
+            updatedAt: m.updatedAt
+          }))
       : [];
 
-    const mapRows = processedMaps.map(m => ({
+    const mapRows = processedMaps.map((m) => ({
       id: m.id,
       mapId: m.id,
       title: m.name || m.title || 'Sector Recon Encounter',
@@ -225,32 +352,498 @@ export const DashboardCatalogPanel = () => {
       isTacticalReady: true
     }));
 
-    return [...manifestRows, ...mapRows];
-  }, [universeState?.stageManifests, processedMaps]);
+    const combined = [...manifestRows, ...mapRows];
+    if (filterVttEntryTypes.length === 0) return combined;
+    return combined.filter((row) => {
+      const kind = row.isStageManifest ? 'manifest' : 'map';
+      return filterVttEntryTypes.includes(kind);
+    });
+  }, [universeState?.stageManifests, processedMaps, searchQuery, filterVttEntryTypes]);
 
   // ── 4. PERSONA ITEMS ──
+  const personaFacets = useMemo(() => {
+    const speciesCounts = new globalThis.Map();
+    const roleCounts = new globalThis.Map();
+    for (const p of personaRoster || []) {
+      const sp = String(p?.['char-species'] || '').trim();
+      const occ = String(p?.['char-occu'] || '').trim();
+      if (sp) speciesCounts.set(sp, (speciesCounts.get(sp) || 0) + 1);
+      if (occ) roleCounts.set(occ, (roleCounts.get(occ) || 0) + 1);
+    }
+    const toOpts = (m) =>
+      Array.from(m.entries())
+        .map(([id, count]) => ({ id, label: id, count }))
+        .sort((a, b) => a.label.localeCompare(b.label));
+    return { species: toOpts(speciesCounts), roles: toOpts(roleCounts) };
+  }, [personaRoster]);
+
   const processedPersonas = useMemo(() => {
     let list = [...personaRoster];
 
     // Folder filtering
     if (activeFolderId === 'unfiled') {
-      list = list.filter(p => !assignments[p['character-doc-id'] || p.id]);
+      list = list.filter((p) => !assignments[p['character-doc-id'] || p.id]);
     } else if (activeFolderId !== 'all') {
-      list = list.filter(p => assignments[p['character-doc-id'] || p.id] === activeFolderId);
+      list = list.filter((p) => assignments[p['character-doc-id'] || p.id] === activeFolderId);
+    }
+
+    if (filterPersonaSpecies.length > 0) {
+      list = list.filter((p) => filterPersonaSpecies.includes(String(p?.['char-species'] || '').trim()));
+    }
+    if (filterPersonaRoles.length > 0) {
+      list = list.filter((p) => filterPersonaRoles.includes(String(p?.['char-occu'] || '').trim()));
     }
 
     // Keyword search
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
-      list = list.filter(p => 
-        (p['char-name'] && p['char-name'].toLowerCase().includes(q)) ||
-        (p['char-species'] && p['char-species'].toLowerCase().includes(q)) ||
-        (p['char-occu'] && p['char-occu'].toLowerCase().includes(q))
+      list = list.filter(
+        (p) =>
+          (p['char-name'] && p['char-name'].toLowerCase().includes(q)) ||
+          (p['char-species'] && p['char-species'].toLowerCase().includes(q)) ||
+          (p['char-occu'] && p['char-occu'].toLowerCase().includes(q))
       );
     }
 
     return sortContentItems(list, sortBy, activeFolderId, 'character-doc-id');
-  }, [personaRoster, assignments, activeFolderId, searchQuery, sortBy]);
+  }, [personaRoster, assignments, activeFolderId, filterPersonaSpecies, filterPersonaRoles, searchQuery, sortBy]);
+
+  const dashboardFacetSections = useMemo(() => {
+    if (activeTab === 'stories') {
+      return [
+        {
+          id: 'storyStatus',
+          label: 'Module Status',
+          type: 'checkboxes',
+          tone: 'purple',
+          options: storyFacets,
+          selected: filterStoryStatus,
+          onToggle: (id) => toggleFacetValue(setFilterStoryStatus, id),
+          onClear: () => setFilterStoryStatus([])
+        }
+      ];
+    }
+    if (activeTab === 'elements' && elementsFacets) {
+      return [
+        {
+          id: 'types',
+          label: 'Element Type',
+          type: 'checkboxes',
+          tone: 'cyan',
+          options: elementsFacets.types || [],
+          selected: filterTypes,
+          onToggle: (id) => toggleFacetValue(setFilterTypes, id),
+          onClear: () => setFilterTypes([])
+        },
+        {
+          id: 'sources',
+          label: 'Source',
+          type: 'checkboxes',
+          tone: 'cyan',
+          options: elementsFacets.sources || [],
+          selected: filterSources,
+          onToggle: (id) => toggleFacetValue(setFilterSources, id),
+          onClear: () => setFilterSources([])
+        },
+        {
+          id: 'subtypes',
+          label: 'Subtype / Category',
+          type: 'checkboxes',
+          tone: 'purple',
+          options: elementsFacets.subtypes || [],
+          selected: filterSubtypes,
+          onToggle: (id) => toggleFacetValue(setFilterSubtypes, id),
+          onClear: () => setFilterSubtypes([])
+        },
+        {
+          id: 'techLevels',
+          label: 'Tech Level (TL)',
+          type: 'pills',
+          tone: 'amber',
+          options: (elementsFacets.techLevels || []).map((tl) => ({
+            id: tl.id,
+            label: `TL ${tl.id}`,
+            pillLabel: `TL ${tl.id} (${tl.count})`,
+            count: tl.count
+          })),
+          selected: filterTLs,
+          onToggle: (id) => toggleFacetValue(setFilterTLs, id),
+          onClear: () => setFilterTLs([])
+        },
+        {
+          id: 'metaLevels',
+          label: 'Meta Level (ML)',
+          type: 'pills',
+          tone: 'purple',
+          options: (elementsFacets.metaLevels || []).map((ml) => ({
+            id: ml.id,
+            label: `ML ${ml.id}`,
+            pillLabel: `ML ${ml.id} (${ml.count})`,
+            count: ml.count
+          })),
+          selected: filterMLs,
+          onToggle: (id) => toggleFacetValue(setFilterMLs, id),
+          onClear: () => setFilterMLs([])
+        },
+        {
+          id: 'tags',
+          label: 'Tags & Creators',
+          type: 'checkboxes',
+          tone: 'emerald',
+          icon: 'tag',
+          options: elementsFacets.tags || [],
+          selected: filterTags,
+          onToggle: (id) => toggleFacetValue(setFilterTags, id),
+          onClear: () => setFilterTags([])
+        },
+        {
+          id: 'directives',
+          label: 'Directives (+Keywords)',
+          type: 'checkboxes',
+          tone: 'amber',
+          options: elementsFacets.directives || [],
+          selected: filterDirectives,
+          onToggle: (id) => toggleFacetValue(setFilterDirectives, id),
+          onClear: () => setFilterDirectives([])
+        },
+        {
+          id: 'railguards',
+          label: 'Railguards (-Keywords)',
+          type: 'checkboxes',
+          tone: 'rose',
+          options: elementsFacets.railguards || [],
+          selected: filterRailguards,
+          onToggle: (id) => toggleFacetValue(setFilterRailguards, id),
+          onClear: () => setFilterRailguards([])
+        }
+      ];
+    }
+    if (activeTab === 'maps') {
+      return [
+        {
+          id: 'gridTypes',
+          label: 'Grid Type',
+          type: 'checkboxes',
+          tone: 'cyan',
+          options: mapGridTypeOptions,
+          selected: filterGridTypes,
+          onToggle: (id) => toggleFacetValue(setFilterGridTypes, id),
+          onClear: () => setFilterGridTypes([])
+        }
+      ];
+    }
+    if (activeTab === 'vtt') {
+      return [
+        {
+          id: 'vttEntryTypes',
+          label: 'Session Type',
+          type: 'pills',
+          tone: 'amber',
+          options: [
+            {
+              id: 'manifest',
+              label: 'Stage Manifest',
+              count: Array.isArray(universeState?.stageManifests) ? universeState.stageManifests.filter(Boolean).length : 0
+            },
+            {
+              id: 'map',
+              label: 'Tactical Map',
+              count: processedMaps.length
+            }
+          ].filter((o) => o.count > 0),
+          selected: filterVttEntryTypes,
+          onToggle: (id) => toggleFacetValue(setFilterVttEntryTypes, id),
+          onClear: () => setFilterVttEntryTypes([])
+        },
+        {
+          id: 'gridTypes',
+          label: 'Grid Type',
+          type: 'checkboxes',
+          tone: 'cyan',
+          options: mapGridTypeOptions,
+          selected: filterGridTypes,
+          onToggle: (id) => toggleFacetValue(setFilterGridTypes, id),
+          onClear: () => setFilterGridTypes([])
+        }
+      ];
+    }
+    if (activeTab === 'personas') {
+      return [
+        {
+          id: 'species',
+          label: 'Species',
+          type: 'checkboxes',
+          tone: 'emerald',
+          options: personaFacets.species,
+          selected: filterPersonaSpecies,
+          onToggle: (id) => toggleFacetValue(setFilterPersonaSpecies, id),
+          onClear: () => setFilterPersonaSpecies([])
+        },
+        {
+          id: 'roles',
+          label: 'Occupation / Role',
+          type: 'checkboxes',
+          tone: 'cyan',
+          options: personaFacets.roles,
+          selected: filterPersonaRoles,
+          onToggle: (id) => toggleFacetValue(setFilterPersonaRoles, id),
+          onClear: () => setFilterPersonaRoles([])
+        }
+      ];
+    }
+    return [];
+  }, [
+    activeTab,
+    storyFacets,
+    filterStoryStatus,
+    elementsFacets,
+    filterTypes,
+    filterSources,
+    filterSubtypes,
+    filterTLs,
+    filterMLs,
+    filterTags,
+    filterDirectives,
+    filterRailguards,
+    mapGridTypeOptions,
+    filterGridTypes,
+    universeState?.stageManifests,
+    processedMaps.length,
+    filterVttEntryTypes,
+    personaFacets,
+    filterPersonaSpecies,
+    filterPersonaRoles,
+    toggleFacetValue
+  ]);
+
+  const activePopoverFacetCount =
+    filterTypes.length +
+    filterSources.length +
+    filterSubtypes.length +
+    filterTLs.length +
+    filterMLs.length +
+    filterTags.length +
+    filterDirectives.length +
+    filterRailguards.length +
+    filterStoryStatus.length +
+    filterGridTypes.length +
+    filterVttEntryTypes.length +
+    filterPersonaSpecies.length +
+    filterPersonaRoles.length;
+
+  const hasSearchQuery = Boolean(searchQuery.trim());
+  const folderFilterActive = (activeTab === 'stories' || activeTab === 'personas') && activeFolderId !== 'all';
+  const totalActiveFilterCount = activePopoverFacetCount + (hasSearchQuery ? 1 : 0) + (folderFilterActive ? 1 : 0);
+
+  const dashboardFilterGems = useMemo(() => {
+    const gems = [];
+    if (hasSearchQuery) {
+      gems.push({
+        key: 'search',
+        label: `"${searchQuery.trim()}"`,
+        tone: 'slate',
+        removeAriaLabel: 'Remove search filter',
+        onRemove: () => setSearchQuery('')
+      });
+    }
+    if (folderFilterActive) {
+      const folderLabel =
+        activeFolderId === 'unfiled'
+          ? 'Unfiled'
+          : folders.find((f) => f.id === activeFolderId)?.name || 'Folder';
+      gems.push({
+        key: 'folder',
+        label: `Folder: ${folderLabel}`,
+        tone: 'cyan',
+        removeAriaLabel: 'Remove folder filter',
+        onRemove: () => setActiveFolderId('all')
+      });
+    }
+    filterStoryStatus.forEach((st) => {
+      const label = storyFacets.find((o) => o.id === st)?.label || st;
+      gems.push({
+        key: `st_${st}`,
+        label,
+        tone: 'purple',
+        removeAriaLabel: `Remove status filter ${label}`,
+        onRemove: () => toggleFacetValue(setFilterStoryStatus, st)
+      });
+    });
+    filterTypes.forEach((t) => {
+      gems.push({
+        key: `type_${t}`,
+        label: t,
+        tone: 'cyan',
+        removeAriaLabel: `Remove type filter ${t}`,
+        onRemove: () => toggleFacetValue(setFilterTypes, t)
+      });
+    });
+    filterSources.forEach((src) => {
+      gems.push({
+        key: `src_${src}`,
+        label: SOURCE_LABELS[src] || src,
+        tone: 'cyan',
+        removeAriaLabel: `Remove source filter ${SOURCE_LABELS[src] || src}`,
+        onRemove: () => toggleFacetValue(setFilterSources, src)
+      });
+    });
+    filterSubtypes.forEach((sub) => {
+      gems.push({
+        key: `sub_${sub}`,
+        label: sub,
+        tone: 'purple',
+        removeAriaLabel: `Remove subtype filter ${sub}`,
+        onRemove: () => toggleFacetValue(setFilterSubtypes, sub)
+      });
+    });
+    filterTLs.forEach((tl) => {
+      gems.push({
+        key: `tl_${tl}`,
+        label: `TL ${tl}`,
+        tone: 'amber',
+        removeAriaLabel: `Remove TL ${tl} filter`,
+        onRemove: () => toggleFacetValue(setFilterTLs, tl)
+      });
+    });
+    filterMLs.forEach((ml) => {
+      gems.push({
+        key: `ml_${ml}`,
+        label: `ML ${ml}`,
+        tone: 'purple',
+        removeAriaLabel: `Remove ML ${ml} filter`,
+        onRemove: () => toggleFacetValue(setFilterMLs, ml)
+      });
+    });
+    filterTags.forEach((tag) => {
+      gems.push({
+        key: `tag_${tag}`,
+        label: tag,
+        tone: 'emerald',
+        removeAriaLabel: `Remove tag filter ${tag}`,
+        onRemove: () => toggleFacetValue(setFilterTags, tag)
+      });
+    });
+    filterDirectives.forEach((kw) => {
+      gems.push({
+        key: `dir_${kw}`,
+        label: `+${kw}`,
+        tone: 'amber',
+        removeAriaLabel: `Remove directive filter ${kw}`,
+        onRemove: () => toggleFacetValue(setFilterDirectives, kw)
+      });
+    });
+    filterRailguards.forEach((kw) => {
+      gems.push({
+        key: `rg_${kw}`,
+        label: `-${kw}`,
+        tone: 'rose',
+        removeAriaLabel: `Remove railguard filter ${kw}`,
+        onRemove: () => toggleFacetValue(setFilterRailguards, kw)
+      });
+    });
+    filterGridTypes.forEach((gt) => {
+      gems.push({
+        key: `grid_${gt}`,
+        label: `Grid: ${gt}`,
+        tone: 'cyan',
+        removeAriaLabel: `Remove grid filter ${gt}`,
+        onRemove: () => toggleFacetValue(setFilterGridTypes, gt)
+      });
+    });
+    filterVttEntryTypes.forEach((vt) => {
+      const label = vt === 'manifest' ? 'Stage Manifest' : 'Tactical Map';
+      gems.push({
+        key: `vtt_${vt}`,
+        label,
+        tone: 'amber',
+        removeAriaLabel: `Remove VTT type filter ${label}`,
+        onRemove: () => toggleFacetValue(setFilterVttEntryTypes, vt)
+      });
+    });
+    filterPersonaSpecies.forEach((sp) => {
+      gems.push({
+        key: `sp_${sp}`,
+        label: sp,
+        tone: 'emerald',
+        removeAriaLabel: `Remove species filter ${sp}`,
+        onRemove: () => toggleFacetValue(setFilterPersonaSpecies, sp)
+      });
+    });
+    filterPersonaRoles.forEach((rl) => {
+      gems.push({
+        key: `role_${rl}`,
+        label: rl,
+        tone: 'cyan',
+        removeAriaLabel: `Remove role filter ${rl}`,
+        onRemove: () => toggleFacetValue(setFilterPersonaRoles, rl)
+      });
+    });
+    return gems;
+  }, [
+    hasSearchQuery,
+    searchQuery,
+    folderFilterActive,
+    activeFolderId,
+    folders,
+    filterStoryStatus,
+    storyFacets,
+    filterTypes,
+    filterSources,
+    filterSubtypes,
+    filterTLs,
+    filterMLs,
+    filterTags,
+    filterDirectives,
+    filterRailguards,
+    filterGridTypes,
+    filterVttEntryTypes,
+    filterPersonaSpecies,
+    filterPersonaRoles,
+    toggleFacetValue
+  ]);
+
+  const tabCounts = useMemo(() => {
+    if (activeTab === 'stories') return { filtered: processedStories.length, total: allStoriesList.length, label: 'stories' };
+    if (activeTab === 'elements') return { filtered: processedElements.length, total: allUnifiedElements.length, label: 'elements' };
+    if (activeTab === 'maps') return { filtered: processedMaps.length, total: combinedMapsList.length, label: 'maps' };
+    if (activeTab === 'vtt') {
+      const manifestTotal = Array.isArray(universeState?.stageManifests) ? universeState.stageManifests.filter(Boolean).length : 0;
+      return { filtered: processedVttSessions.length, total: manifestTotal + combinedMapsList.length, label: 'sessions' };
+    }
+    if (activeTab === 'personas') return { filtered: processedPersonas.length, total: personaRoster.length, label: 'personas' };
+    return { filtered: 0, total: 0, label: 'items' };
+  }, [
+    activeTab,
+    processedStories.length,
+    allStoriesList.length,
+    processedElements.length,
+    allUnifiedElements.length,
+    processedMaps.length,
+    combinedMapsList.length,
+    universeState?.stageManifests,
+    processedVttSessions.length,
+    processedPersonas.length,
+    personaRoster.length
+  ]);
+
+  const dashboardSortOptions = useMemo(() => {
+    const base = [
+      { value: 'recent', label: '⏱️ Newest' },
+      { value: 'custom', label: '⚡ Custom Order' },
+      { value: 'name_asc', label: '🔤 Name (A-Z)' },
+      { value: 'name_desc', label: '🔤 Name (Z-A)' }
+    ];
+    if (activeTab === 'elements') {
+      base.push(
+        { value: 'type_asc', label: '🏷️ Type' },
+        { value: 'tl_desc', label: '⚙️ TL (High → Low)' },
+        { value: 'tl_asc', label: '⚙️ TL (Low → High)' },
+        { value: 'ml_desc', label: '✨ ML (High → Low)' },
+        { value: 'ml_asc', label: '✨ ML (Low → High)' }
+      );
+    }
+    return base;
+  }, [activeTab]);
 
   // ── 5. ACTIVITY FEED ──
   const activityData = useMemo(() => {
@@ -379,7 +972,7 @@ export const DashboardCatalogPanel = () => {
       
       {/* Panel Top Header with Tabs */}
       <div className="p-3 bg-[#0c1017] border-b border-slate-800 shrink-0 space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-200 font-mono">
@@ -387,17 +980,64 @@ export const DashboardCatalogPanel = () => {
             </h2>
           </div>
 
-          <button
-            onClick={() => {
-              AudioService.playTerminalBeep(900, 0.02);
-              setIsOrganizerOpen(true);
-            }}
-            className="px-2.5 py-1 bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-500/50 text-cyan-300 rounded-lg text-[11px] font-bold font-mono uppercase flex items-center gap-1.5 transition-all shadow-[0_0_10px_rgba(34,211,238,0.2)] cursor-pointer"
-            title="Manage Custom Folders and Organize Lists"
-          >
-            <Folder size={12} />
-            <span>Folders</span>
-          </button>
+          <div className="flex items-center gap-1.5">
+            {activeTab !== 'activity' && (
+              <>
+                <AdeCortexSearchToggleButton
+                  isOpen={isSearchDrawerOpen}
+                  onToggle={() => setIsSearchDrawerOpen((prev) => !prev)}
+                  activeFilterCount={totalActiveFilterCount}
+                  accent="cyan"
+                  controlsId="dashboard-search-drawer"
+                  compact
+                />
+
+                {/* Card / List View Toggle */}
+                <div className="flex items-center gap-0.5 bg-slate-950 p-0.5 rounded-lg border border-slate-800 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleSetViewMode('card')}
+                    aria-pressed={viewMode === 'card'}
+                    aria-label="Card View"
+                    title="Card View"
+                    className={`p-1 rounded transition-colors cursor-pointer ${
+                      viewMode === 'card'
+                        ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
+                        : 'text-slate-500 hover:text-slate-300'
+                    }`}
+                  >
+                    <LayoutGrid size={12} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSetViewMode('list')}
+                    aria-pressed={viewMode === 'list'}
+                    aria-label="List View"
+                    title="List View"
+                    className={`p-1 rounded transition-colors cursor-pointer ${
+                      viewMode === 'list'
+                        ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
+                        : 'text-slate-500 hover:text-slate-300'
+                    }`}
+                  >
+                    <List size={12} aria-hidden="true" />
+                  </button>
+                </div>
+              </>
+            )}
+
+            <button
+              onClick={() => {
+                AudioService.playTerminalBeep(900, 0.02);
+                setIsOrganizerOpen(true);
+              }}
+              className="px-2.5 py-1 bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-500/50 text-cyan-300 rounded-lg text-[11px] font-bold font-mono uppercase flex items-center gap-1.5 transition-all shadow-[0_0_10px_rgba(34,211,238,0.2)] cursor-pointer"
+              title="Manage Custom Folders and Organize Lists"
+            >
+              <Folder size={12} />
+              <span>Folders</span>
+            </button>
+          </div>
         </div>
 
         {/* Catalog Navigation Tabs */}
@@ -481,69 +1121,43 @@ export const DashboardCatalogPanel = () => {
           </button>
         </div>
 
-        {/* Filter, Sort & View Mode Bar */}
-        {activeTab !== 'activity' && (
-          <div className="space-y-1.5 pt-1">
-            <div className="flex items-center gap-1.5">
-              <div className="relative flex-1 min-w-0">
-                <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
-                <input
-                  type="text"
-                  placeholder={`Filter ${activeTab}...`}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-7 pr-2 py-1 bg-slate-950 border border-slate-800 rounded-lg text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-400 font-mono"
-                />
-              </div>
-
-              {/* Sorting Mode Selector */}
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className="bg-slate-950 border border-slate-800 text-[10px] font-mono text-cyan-300 rounded-lg px-2 py-1 focus:outline-none focus:border-cyan-400 cursor-pointer shrink-0"
-                title="Sort Order"
-              >
-                <option value="recent">⏱️ Newest</option>
-                <option value="custom">⚡ Custom Order</option>
-                <option value="name_asc">🔤 Name (A-Z)</option>
-                <option value="name_desc">🔤 Name (Z-A)</option>
-              </select>
-
-              {/* Card / List View Toggle */}
-              <div className="flex items-center gap-0.5 bg-slate-950 p-0.5 rounded-lg border border-slate-800 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handleSetViewMode('card')}
-                  aria-pressed={viewMode === 'card'}
-                  aria-label="Card View"
-                  title="Card View"
-                  className={`p-1 rounded transition-colors cursor-pointer ${
-                    viewMode === 'card'
-                      ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
-                      : 'text-slate-500 hover:text-slate-300'
-                  }`}
-                >
-                  <LayoutGrid size={12} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSetViewMode('list')}
-                  aria-pressed={viewMode === 'list'}
-                  aria-label="List View"
-                  title="List View"
-                  className={`p-1 rounded transition-colors cursor-pointer ${
-                    viewMode === 'list'
-                      ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
-                      : 'text-slate-500 hover:text-slate-300'
-                  }`}
-                >
-                  <List size={12} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
+
+      {/* Cortex Search & Dynamic Filters Drawer + Active Filter Gems */}
+      {activeTab !== 'activity' && (
+        <div className="shrink-0 relative z-20 empty:hidden">
+          <AdeCortexSearchFilterDrawer
+            id="dashboard-search-drawer"
+            isOpen={isSearchDrawerOpen}
+            onClose={() => setIsSearchDrawerOpen(false)}
+            searchTerm={searchQuery}
+            onSearchChange={setSearchQuery}
+            searchPlaceholder={`Filter ${activeTab}...`}
+            facetSections={dashboardFacetSections}
+            activePopoverFilterCount={activePopoverFacetCount}
+            onClearAllFilters={clearAllFilters}
+            onResetAll={clearAllFilters}
+            hasAnyActiveFilter={totalActiveFilterCount > 0}
+            sortBy={sortBy}
+            onSortChange={setSortBy}
+            sortAriaLabel="Sort catalog items"
+            sortOptions={dashboardSortOptions}
+            compact
+            accent="cyan"
+          />
+
+          <AdeCortexActiveFilterGems
+            testId="dashboard-active-filter-gems"
+            gems={dashboardFilterGems}
+            filteredCount={tabCounts.filtered}
+            totalCount={tabCounts.total}
+            itemLabel={tabCounts.label}
+            onClearAll={clearAllFilters}
+            clearAllLabel="Clear All Filters"
+            className="px-3 py-1.5"
+          />
+        </div>
+      )}
 
       {/* Panel Scrollable Body */}
       <div

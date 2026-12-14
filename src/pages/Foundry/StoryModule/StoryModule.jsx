@@ -19,6 +19,7 @@ import { MobileTacticalBlocker } from '../../../components/StoryFoundry/MobileTa
 import { useIsMobile } from '../../../hooks/useIsMobile';
 const MapMaker = React.lazy(() => import('../MapMaker/MapMaker'));
 const DynamicStoryWorkspace = React.lazy(() => import('../../../components/dynamicStory/DynamicStoryWorkspace'));
+const WeaverGraphTab = React.lazy(() => import('../Weaver/tabs/WeaverGraphTab'));
 import { useStory } from '../../../context/CampaignContext';
 import { useAuth } from '../../../context/AuthContext';
 import { useDBM } from '../../../context/DBMContext';
@@ -325,14 +326,19 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
         setScenarioWorkspaceTab('gems');
       }
       else if (v === 'graph') {
-        resolvedView = 'scenarios';
-        setScenarioWorkspaceTab('graph');
+        resolvedView = 'graph';
       }
       else if (v === 'scenarios' || v === 'weaver' || v === 'story' || v === 'narrative') {
-        resolvedView = 'scenarios';
-        if (tabParam) {
-          const resolvedTab = (tabParam === 'canvas' || tabParam === 'manuscript' || tabParam === 'weaver') ? 'write' : tabParam;
-          setScenarioWorkspaceTab(resolvedTab);
+        if (tabParam === 'graph') {
+          resolvedView = 'graph';
+        } else if (tabParam === 'elements') {
+          resolvedView = 'elements';
+        } else {
+          resolvedView = 'scenarios';
+          if (tabParam) {
+            const resolvedTab = (tabParam === 'canvas' || tabParam === 'manuscript' || tabParam === 'weaver') ? 'write' : tabParam;
+            setScenarioWorkspaceTab(resolvedTab);
+          }
         }
       }
     }
@@ -353,22 +359,24 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
     }
   }, [viewParam, tabParam, defaultWorkspaceTab, setScenarioWorkspaceTab]);
 
-  // Global hotkeys for glass cockpit: ] toggles right dock, [ toggles left outliner
+  // Global hotkeys for glass cockpit: ] toggles right dock (Scenarios only), [ toggles left outliner
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (['INPUT', 'TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable) return;
 
       if (e.key === ']') {
+        if (activeView !== 'scenarios') return;
         e.preventDefault();
         setIsRightDockOpen(prev => !prev);
       } else if (e.key === '[') {
+        if (activeView !== 'scenarios') return;
         e.preventDefault();
         setIsTreeExpanded(prev => !prev);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [activeView, setIsRightDockOpen, setIsTreeExpanded]);
 
   const handleSelectScenarioWorkspaceTab = (tab) => {
     const resolvedTab = (tab === 'canvas' || tab === 'manuscript' || tab === 'weaver') ? 'write' : tab;
@@ -411,8 +419,8 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
       resolvedView = 'scenarios';
       resolvedTargetTab = 'brainstorm';
     } else if (newView === 'graph') {
-      resolvedView = 'scenarios';
-      resolvedTargetTab = 'graph';
+      resolvedView = 'graph';
+      resolvedTargetTab = undefined;
     } else if (newView === 'elements' || newView === 'gallery' || newView === 'assets') {
       resolvedView = 'elements';
     } else if (newView === 'scenarios' || newView === 'weaver' || newView === 'manuscript' || newView === 'aime') {
@@ -522,7 +530,7 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
 
   return (
     <div className="flex flex-col h-full w-full tangent-grid-bg text-slate-100 overflow-hidden font-sans relative select-none">
-      {/* ── UNIFIED 3-ZONE GLASS-COCKPIT ADE TOOLBAR WITH BREADCRUMBS ── */}
+      {/* ── UNIFIED 3-ZONE GLASS-COCKPIT ADE TOOLBAR WITH BREADCRUMBS (All workspaces except Hub, which hosts consolidated pulldowns directly in its Launchpad block) ── */}
       {activeView !== 'mission_control' && (
         <ADETopToolbar
           activeView={activeView}
@@ -597,6 +605,7 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
           mapsCount={universeState?.maps?.length || 0}
           modifiersCount={universeState?.galleryModifiers?.length || 0}
           pendingCronicleCount={cronicle?.pendingDeltas?.length || 0}
+          onOpenLayers={() => setModal('layers', true)}
           onOpenCronicle={() => {
             setCronicleInitialMode('living_memory');
             setIsCronicleOpen(true);
@@ -615,6 +624,8 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
               onSelectPillar={(pillar) => {
                 if (pillar === 'narrative') {
                   handleSwitchView('scenarios');
+                } else if (pillar === 'graph') {
+                  handleSwitchView('graph');
                 } else if (pillar === 'maps') {
                   handleSwitchView('map');
                 } else if (pillar === 'scripts') {
@@ -633,6 +644,7 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
                 setCronicleInitialMode('living_memory');
                 setIsCronicleOpen(true);
               }}
+              onOpenArtistHub={() => setIsArtistHubOpen(true)}
               onOpenPrintModal={() => setIsPrintModalOpen(true)}
               onOpenCatalog={() => setIsCatalogOpen(true)}
               onOpenGuide={() => setIsGuideOpen(true)}
@@ -697,6 +709,25 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
               activeElementType={activeElementType}
               onSelectElementType={setActiveElementType}
             />
+          </div>
+        )}
+
+        {/* VIEW 4B: FULL-VIEWPORT STORY & ASSET GRAPH STUDIO */}
+        {activeView === 'graph' && (
+          <div className="flex-1 min-w-0 h-full overflow-hidden">
+            <React.Suspense
+              fallback={
+                <div className="flex items-center justify-center h-full bg-[#070b13] text-emerald-400 font-mono text-xs">
+                  <span>Loading Story &amp; Asset Graph Studio...</span>
+                </div>
+              }
+            >
+              <WeaverGraphTab
+                activeNode={activeNode}
+                onSelectTab={handleSelectScenarioWorkspaceTab}
+                onSwitchView={handleSwitchView}
+              />
+            </React.Suspense>
           </div>
         )}
 

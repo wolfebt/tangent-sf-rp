@@ -5,7 +5,7 @@
  * element creation modals, and breadcrumb path resolution.
  */
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo, useDeferredValue } from 'react';
 import { 
   Plus, 
   Search, 
@@ -33,6 +33,9 @@ import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 import { batchIngestAimeFiles } from '../../../services/aimeAssetFileService';
 import { AudioService } from '../../../services/audioService';
 import { getBreadcrumbPath } from '../../../utils/scenarioTreeEngine.js';
+import { buildActiveScenarioLinkIndex, isElementLinkedUsingIndex } from '../hooks/useUnifiedAdeCatalog';
+
+const OUTLINER_ELEMENTS_BATCH = 40;
 
 export { getBreadcrumbPath };
 
@@ -427,7 +430,45 @@ export const ScenarioOutlinerRail = ({
 
   const [previewElementId, setPreviewElementId] = useState(null);
   const [isDraggingFilesOverRail, setIsDraggingFilesOverRail] = useState(false);
+  const [outlinerElementsLimit, setOutlinerElementsLimit] = useState(OUTLINER_ELEMENTS_BATCH);
   const fileInputRef = useRef(null);
+  const deferredSearchFilter = useDeferredValue(searchFilter);
+
+  useEffect(() => {
+    setOutlinerElementsLimit(OUTLINER_ELEMENTS_BATCH);
+  }, [deferredSearchFilter, outlinerElementTypeFilter, elementsViewMode]);
+
+  const activeNodeLinkIndex = useMemo(
+    () => buildActiveScenarioLinkIndex(activeNode),
+    [activeNode]
+  );
+
+  // Order linked elements first and apply deferred search filtering for responsive Quick-Insert
+  const orderedOutlinerElements = useMemo(() => {
+    const q = String(deferredSearchFilter || '').trim().toLowerCase();
+    const list = (filteredOutlinerElements || []).filter((el) => {
+      if (!el) return false;
+      if (!q) return true;
+      return (
+        (el.title || '').toLowerCase().includes(q) ||
+        (el.type || '').toLowerCase().includes(q)
+      );
+    });
+    return [...list].sort((a, b) => {
+      const aLinked = isElementLinkedUsingIndex(a, activeNodeLinkIndex) ? 0 : 1;
+      const bLinked = isElementLinkedUsingIndex(b, activeNodeLinkIndex) ? 0 : 1;
+      if (aLinked !== bLinked) return aLinked - bLinked;
+      return String(a.title || '').localeCompare(String(b.title || ''));
+    });
+  }, [filteredOutlinerElements, deferredSearchFilter, activeNodeLinkIndex]);
+
+  const visibleFlatOutlinerElements = useMemo(
+    () =>
+      orderedOutlinerElements.length > outlinerElementsLimit
+        ? orderedOutlinerElements.slice(0, outlinerElementsLimit)
+        : orderedOutlinerElements,
+    [orderedOutlinerElements, outlinerElementsLimit]
+  );
 
   const toggleCategory = (catId) => {
     setExpandedCategories(prev => {
@@ -568,11 +609,7 @@ export const ScenarioOutlinerRail = ({
 
   // Reusable Element Card Renderer
   const renderElementCard = (elem) => {
-    const linkedIds = Array.isArray(activeNode?.linkedElements) ? activeNode.linkedElements : [];
-    const hubIds = Array.isArray(activeNode?.assetHub)
-      ? activeNode.assetHub.map(e => (typeof e === 'string' ? e : e?.assetId)).filter(Boolean)
-      : [];
-    const isLinked = linkedIds.includes(elem.id) || hubIds.includes(elem.id);
+    const isLinked = isElementLinkedUsingIndex(elem, activeNodeLinkIndex);
     const isPreviewing = previewElementId === elem.id;
     const isUnpinnedExternal = (elem.isCortexAsset || elem.isFolioPersona) && !elem.isPinnedToModule;
     const canDeleteElement = !isStoryReadOnly && !isUnpinnedExternal;
@@ -976,21 +1013,24 @@ export const ScenarioOutlinerRail = ({
             data-testid="outliner-elements-scroll"
             className="flex-1 min-h-0 overflow-y-auto p-2 space-y-2 scrollbar-thin"
           >
-            {(!filteredOutlinerElements || filteredOutlinerElements.length === 0) ? (
+            {orderedOutlinerElements.length === 0 ? (
               <div className="text-slate-500 text-xs text-center italic mt-10 p-4">
                 No world elements found.<br/>Click "+ New" or "Import" to add elements.
               </div>
             ) : elementsViewMode === 'wiki_tree' ? (
               /* WIKI CATEGORIES TREE VIEW */
               WIKI_CATEGORIES.map(cat => {
-                const catElements = filteredOutlinerElements.filter(elem => {
+                const catElements = orderedOutlinerElements.filter(elem => {
                   const canonicalType = normalizeElementType(elem.type || 'Custom');
                   return cat.types.some(t => t.toLowerCase() === canonicalType.toLowerCase());
                 });
 
-                if (catElements.length === 0 && searchFilter) return null;
+                if (catElements.length === 0 && deferredSearchFilter) return null;
 
-                const isExpanded = Boolean(expandedCategories[cat.id] ?? (searchFilter && catElements.length > 0));
+                const isExpanded = Boolean(expandedCategories[cat.id] ?? (deferredSearchFilter && catElements.length > 0));
+                const cappedCatElements = catElements.length > outlinerElementsLimit
+                  ? catElements.slice(0, outlinerElementsLimit)
+                  : catElements;
 
                 return (
                   <div key={cat.id} className="shrink-0 border border-slate-800/80 rounded-xl overflow-hidden bg-slate-950/40">
@@ -1005,6 +1045,9 @@ export const ScenarioOutlinerRail = ({
                         </span>
                         <span className="text-xs">{cat.icon}</span>
                         <span className="font-bold text-slate-200 text-[11px] truncate">{cat.label}</span>
+                        {catElements.length > 0 && (
+                          <span className="text-[9px] text-slate-500 font-mono">({catElements.length})</span>
+                        )}
                       </div>
                       <button
                         type="button"
@@ -1036,7 +1079,18 @@ export const ScenarioOutlinerRail = ({
                             No elements in this category.
                           </div>
                         ) : (
-                          catElements.map(elem => renderElementCard(elem))
+                          <>
+                            {cappedCatElements.map(elem => renderElementCard(elem))}
+                            {catElements.length > cappedCatElements.length && (
+                              <button
+                                type="button"
+                                onClick={() => setOutlinerElementsLimit((prev) => prev + OUTLINER_ELEMENTS_BATCH)}
+                                className="w-full py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[10px] text-cyan-300 font-bold uppercase cursor-pointer"
+                              >
+                                Show More ({catElements.length - cappedCatElements.length} remaining)
+                              </button>
+                            )}
+                          </>
                         )}
                       </div>
                     )}
@@ -1045,7 +1099,18 @@ export const ScenarioOutlinerRail = ({
               })
             ) : (
               /* FLAT LIST VIEW */
-              filteredOutlinerElements.map(elem => renderElementCard(elem))
+              <>
+                {visibleFlatOutlinerElements.map(elem => renderElementCard(elem))}
+                {orderedOutlinerElements.length > visibleFlatOutlinerElements.length && (
+                  <button
+                    type="button"
+                    onClick={() => setOutlinerElementsLimit((prev) => prev + OUTLINER_ELEMENTS_BATCH)}
+                    className="w-full py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[10px] text-cyan-300 font-bold uppercase cursor-pointer"
+                  >
+                    Show More ({orderedOutlinerElements.length - visibleFlatOutlinerElements.length} remaining)
+                  </button>
+                )}
+              </>
             )}
           </div>
 

@@ -372,6 +372,10 @@ describe('Wave 4: UX Consolidation & Chrome De-Bloat', () => {
       />
     );
 
+    expect(screen.getByRole('button', { name: 'Inspect' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tactical' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /World/i })).not.toBeInTheDocument();
+
     fireEvent.click(screen.getByRole('button', { name: 'AIME Co-Author' }));
     expect(setDockTab).toHaveBeenCalledWith('aime');
 
@@ -443,6 +447,17 @@ describe('Wave 4: UX Consolidation & Chrome De-Bloat', () => {
       />
     );
     expect(screen.queryByText(/TREE COLLAPSED/i)).not.toBeInTheDocument();
+
+    // Hovering the collapsed rail must NOT expand it into a wide drawer
+    const navRail = screen.getByRole('navigation', { name: /ADE Studio Navigation Rail/i });
+    fireEvent.mouseEnter(navRail);
+    expect(screen.queryByText(/TREE COLLAPSED/i)).not.toBeInTheDocument();
+
+    // Explicit Expand Navigation Rail button toggles expanded state via store/action
+    fireEvent.click(screen.getByRole('button', { name: /Expand Navigation Rail/i }));
+    expect(useAdeStore.getState().isNavRailExpanded).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: /Collapse Navigation Rail/i }));
+    expect(useAdeStore.getState().isNavRailExpanded).toBe(false);
 
     rerender(
       <ADENavRail

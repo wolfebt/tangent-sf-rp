@@ -5,7 +5,7 @@
  * story personas, property, maps, or quick presets, with optional Stage Manifest binding.
  */
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import {
   Sliders,
   Plus,
@@ -24,6 +24,15 @@ import { useFolio } from '../../../../context/FolioContext';
 import { buildUnifiedAdeCatalog } from '../../../../utils/cortexAdeAssetBridge';
 import { AudioService } from '../../../../services/audioService';
 import { ModifierService, MODIFIER_PRESETS } from '../../../../services/modifierService';
+import {
+  extractModifierFacets,
+  filterAndSortModifiers
+} from '../../Weaver/tabs/elementsCatalogFilters';
+import {
+  AdeCortexSearchToggleButton,
+  AdeCortexSearchFilterDrawer,
+  AdeCortexActiveFilterGems
+} from '../../components/AdeCortexSearchFilterBar';
 
 const EMPTY_ARRAY = [];
 const EMPTY_OBJ = {};
@@ -57,6 +66,14 @@ export default function SituationalModifiersManager({
   } = useFolio() || EMPTY_OBJ;
 
   const [modifierFilterCategory, setModifierFilterCategory] = useState('all');
+  const [isSearchDrawerOpen, setIsSearchDrawerOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filterCategories, setFilterCategories] = useState([]);
+  const [filterSourceTypes, setFilterSourceTypes] = useState([]);
+  const [filterStatuses, setFilterStatuses] = useState([]);
+  const [filterDurations, setFilterDurations] = useState([]);
+  const [filterBindings, setFilterBindings] = useState([]);
+  const [sortBy, setSortBy] = useState('name_asc');
   const [isNewModifierModalOpen, setIsNewModifierModalOpen] = useState(false);
 
   const [modifiersViewMode, setModifiersViewMode] = useState(() => {
@@ -152,10 +169,219 @@ export default function SituationalModifiersManager({
     [unifiedElements]
   );
 
+  const boundSet = useMemo(() => new Set(Array.isArray(boundModifierIds) ? boundModifierIds : []), [boundModifierIds]);
+
+  const toggleFacetValue = useCallback((setter, value) => {
+    setter((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
+  }, []);
+
+  const clearAllModifierFilters = useCallback(() => {
+    setModifierFilterCategory('all');
+    setSearchTerm('');
+    setFilterCategories([]);
+    setFilterSourceTypes([]);
+    setFilterStatuses([]);
+    setFilterDurations([]);
+    setFilterBindings([]);
+  }, []);
+
+  const modifierFacets = useMemo(
+    () => extractModifierFacets(galleryModifiers, boundSet),
+    [galleryModifiers, boundSet]
+  );
+
   const filteredModifiers = useMemo(() => {
-    if (modifierFilterCategory === 'all') return galleryModifiers;
-    return galleryModifiers.filter((m) => m.category === modifierFilterCategory);
-  }, [galleryModifiers, modifierFilterCategory]);
+    const baseList =
+      modifierFilterCategory === 'all'
+        ? galleryModifiers
+        : galleryModifiers.filter((m) => String(m.category || '').toLowerCase() === modifierFilterCategory);
+
+    return filterAndSortModifiers(
+      baseList,
+      {
+        searchTerm,
+        filterCategories,
+        filterSourceTypes,
+        filterStatuses,
+        filterDurations,
+        filterBindings,
+        sortBy
+      },
+      boundSet
+    );
+  }, [
+    galleryModifiers,
+    modifierFilterCategory,
+    searchTerm,
+    filterCategories,
+    filterSourceTypes,
+    filterStatuses,
+    filterDurations,
+    filterBindings,
+    sortBy,
+    boundSet
+  ]);
+
+  const modifierFacetSections = useMemo(() => {
+    const sections = [
+      {
+        id: 'categories',
+        label: 'Category',
+        type: 'checkboxes',
+        tone: 'purple',
+        options: modifierFacets.categories,
+        selected: filterCategories,
+        onToggle: (id) => toggleFacetValue(setFilterCategories, id),
+        onClear: () => setFilterCategories([])
+      },
+      {
+        id: 'sourceTypes',
+        label: 'Source Type',
+        type: 'checkboxes',
+        tone: 'cyan',
+        options: modifierFacets.sourceTypes,
+        selected: filterSourceTypes,
+        onToggle: (id) => toggleFacetValue(setFilterSourceTypes, id),
+        onClear: () => setFilterSourceTypes([])
+      },
+      {
+        id: 'statuses',
+        label: 'Status',
+        type: 'pills',
+        tone: 'emerald',
+        options: modifierFacets.statuses,
+        selected: filterStatuses,
+        onToggle: (id) => toggleFacetValue(setFilterStatuses, id),
+        onClear: () => setFilterStatuses([])
+      },
+      {
+        id: 'durations',
+        label: 'Duration',
+        type: 'pills',
+        tone: 'amber',
+        options: modifierFacets.durations,
+        selected: filterDurations,
+        onToggle: (id) => toggleFacetValue(setFilterDurations, id),
+        onClear: () => setFilterDurations([])
+      }
+    ];
+    if (typeof onToggleStageBinding === 'function') {
+      sections.push({
+        id: 'bindings',
+        label: 'Stage Binding',
+        type: 'pills',
+        tone: 'cyan',
+        options: modifierFacets.bindings,
+        selected: filterBindings,
+        onToggle: (id) => toggleFacetValue(setFilterBindings, id),
+        onClear: () => setFilterBindings([])
+      });
+    }
+    return sections;
+  }, [
+    modifierFacets,
+    filterCategories,
+    filterSourceTypes,
+    filterStatuses,
+    filterDurations,
+    filterBindings,
+    onToggleStageBinding,
+    toggleFacetValue
+  ]);
+
+  const activePopoverFacetCount =
+    filterCategories.length +
+    filterSourceTypes.length +
+    filterStatuses.length +
+    filterDurations.length +
+    filterBindings.length;
+  const hasSearchQuery = Boolean(searchTerm.trim());
+  const totalActiveFilterCount =
+    activePopoverFacetCount + (hasSearchQuery ? 1 : 0) + (modifierFilterCategory !== 'all' ? 1 : 0);
+
+  const modifierFilterGems = useMemo(() => {
+    const gems = [];
+    if (hasSearchQuery) {
+      gems.push({
+        key: 'search',
+        label: `"${searchTerm.trim()}"`,
+        tone: 'slate',
+        removeAriaLabel: 'Remove search filter',
+        onRemove: () => setSearchTerm('')
+      });
+    }
+    if (modifierFilterCategory !== 'all') {
+      gems.push({
+        key: 'quickCat',
+        label: `Category: ${modifierFilterCategory}`,
+        tone: 'purple',
+        removeAriaLabel: 'Remove category filter',
+        onRemove: () => setModifierFilterCategory('all')
+      });
+    }
+    filterCategories.forEach((c) => {
+      const label = modifierFacets.categories.find((o) => o.id === c)?.label || c;
+      gems.push({
+        key: `cat_${c}`,
+        label,
+        tone: 'purple',
+        removeAriaLabel: `Remove category filter ${label}`,
+        onRemove: () => toggleFacetValue(setFilterCategories, c)
+      });
+    });
+    filterSourceTypes.forEach((src) => {
+      const label = modifierFacets.sourceTypes.find((o) => o.id === src)?.label || src;
+      gems.push({
+        key: `src_${src}`,
+        label,
+        tone: 'cyan',
+        removeAriaLabel: `Remove source filter ${label}`,
+        onRemove: () => toggleFacetValue(setFilterSourceTypes, src)
+      });
+    });
+    filterStatuses.forEach((st) => {
+      const label = st === 'active' ? 'Active' : 'Inactive';
+      gems.push({
+        key: `st_${st}`,
+        label,
+        tone: 'emerald',
+        removeAriaLabel: `Remove status filter ${label}`,
+        onRemove: () => toggleFacetValue(setFilterStatuses, st)
+      });
+    });
+    filterDurations.forEach((dur) => {
+      const label = dur === 'temporary' ? 'Temporary' : 'Permanent';
+      gems.push({
+        key: `dur_${dur}`,
+        label,
+        tone: 'amber',
+        removeAriaLabel: `Remove duration filter ${label}`,
+        onRemove: () => toggleFacetValue(setFilterDurations, dur)
+      });
+    });
+    filterBindings.forEach((b) => {
+      const label = b === 'bound' ? 'Bound to Stage' : 'Unbound';
+      gems.push({
+        key: `bind_${b}`,
+        label,
+        tone: 'cyan',
+        removeAriaLabel: `Remove binding filter ${label}`,
+        onRemove: () => toggleFacetValue(setFilterBindings, b)
+      });
+    });
+    return gems;
+  }, [
+    hasSearchQuery,
+    searchTerm,
+    modifierFilterCategory,
+    filterCategories,
+    filterSourceTypes,
+    filterStatuses,
+    filterDurations,
+    filterBindings,
+    modifierFacets,
+    toggleFacetValue
+  ]);
 
   const handleApplyPreset = (preset) => {
     AudioService.playTerminalBeep(1200, 0.03);
@@ -269,7 +495,7 @@ export default function SituationalModifiersManager({
     }
   };
 
-  const boundSet = useMemo(() => new Set(Array.isArray(boundModifierIds) ? boundModifierIds : []), [boundModifierIds]);
+  // Modifiers catalog helpers & Stage Binding Set ready above
 
   return (
     <div
@@ -295,7 +521,15 @@ export default function SituationalModifiersManager({
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <AdeCortexSearchToggleButton
+            isOpen={isSearchDrawerOpen}
+            onToggle={() => setIsSearchDrawerOpen((prev) => !prev)}
+            activeFilterCount={totalActiveFilterCount}
+            accent="purple"
+            controlsId="modifiers-search-drawer"
+          />
+
           <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
             <button
               type="button"
@@ -341,6 +575,43 @@ export default function SituationalModifiersManager({
             <span>Add Modifier</span>
           </button>
         </div>
+      </div>
+
+      {/* Collapsible Cortex Search & Dynamic Filters Drawer + Active Gems */}
+      <div className="rounded-xl border border-slate-800/80 relative z-20 empty:hidden">
+        <AdeCortexSearchFilterDrawer
+          id="modifiers-search-drawer"
+          isOpen={isSearchDrawerOpen}
+          onClose={() => setIsSearchDrawerOpen(false)}
+          searchTerm={searchTerm}
+          onSearchChange={setSearchTerm}
+          searchPlaceholder="Search modifiers, sources, rules..."
+          facetSections={modifierFacetSections}
+          activePopoverFilterCount={activePopoverFacetCount}
+          onClearAllFilters={clearAllModifierFilters}
+          onResetAll={clearAllModifierFilters}
+          hasAnyActiveFilter={totalActiveFilterCount > 0}
+          sortBy={sortBy}
+          onSortChange={setSortBy}
+          sortAriaLabel="Sort modifiers"
+          sortOptions={[
+            { value: 'name_asc', label: 'Name (A–Z)' },
+            { value: 'name_desc', label: 'Name (Z–A)' },
+            { value: 'active_first', label: 'Active First' },
+            { value: 'category', label: 'Category' }
+          ]}
+          accent="purple"
+        />
+
+        <AdeCortexActiveFilterGems
+          testId="modifiers-active-filter-gems"
+          gems={modifierFilterGems}
+          filteredCount={filteredModifiers.length}
+          totalCount={galleryModifiers.length}
+          itemLabel="modifiers"
+          onClearAll={clearAllModifierFilters}
+          clearAllLabel="Clear All Filters"
+        />
       </div>
 
       {/* Collapsible Modifier Category Filter Block inside scroll container */}

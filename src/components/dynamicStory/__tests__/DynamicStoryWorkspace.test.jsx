@@ -24,6 +24,7 @@ const hoisted = vi.hoisted(() => ({
   deleteSavedElementMock: vi.fn(),
   adeState: {
     perspectiveMode: 'architect',
+    isNavRailExpanded: true,
     activeElementType: 'Persona',
     activePropertySubcategory: 'all',
     activePersonaSource: 'all',
@@ -157,7 +158,7 @@ describe('ADE Dynamic Story — Navigation & Bicameral Workspace', () => {
     cleanup();
   });
 
-  it('1. ADENavRail orders top-tier workspaces strictly as WEAVER -> ELEMENT FORGE -> DYNAMIC STORY -> MAP -> STAGE without Interactive Play', () => {
+  it('1. ADENavRail orders grouped Build/Run workspaces (WEAVER -> ELEMENTS -> GRAPH -> MAP, STAGE -> DYNAMIC) without Interactive Play', () => {
     const onSwitchView = vi.fn();
     render(
       <MemoryRouter>
@@ -173,19 +174,21 @@ describe('ADE Dynamic Story — Navigation & Bicameral Workspace', () => {
     const fullText = rail.textContent || '';
 
     const idxWeaver = fullText.indexOf('WEAVER');
-    const idxForge = fullText.indexOf('ELEMENT FORGE');
-    const idxDynamic = fullText.indexOf('DYNAMIC STORY');
+    const idxElements = fullText.indexOf('ELEMENTS');
+    const idxGraph = fullText.indexOf('GRAPH');
     const idxMap = fullText.indexOf('MAP');
     const idxStage = fullText.indexOf('STAGE');
+    const idxDynamic = fullText.indexOf('DYNAMIC');
 
     expect(idxWeaver).toBeGreaterThan(-1);
-    expect(idxForge).toBeGreaterThan(idxWeaver);
-    expect(idxDynamic).toBeGreaterThan(idxForge);
-    expect(idxMap).toBeGreaterThan(idxDynamic);
+    expect(idxElements).toBeGreaterThan(idxWeaver);
+    expect(idxGraph).toBeGreaterThan(idxElements);
+    expect(idxMap).toBeGreaterThan(idxGraph);
     expect(idxStage).toBeGreaterThan(idxMap);
+    expect(idxDynamic).toBeGreaterThan(idxStage);
     expect(screen.queryByText('Interactive Play')).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByText('DYNAMIC STORY'));
+    fireEvent.click(screen.getByText('DYNAMIC'));
     expect(onSwitchView).toHaveBeenCalledWith('dynamicStory');
   });
 

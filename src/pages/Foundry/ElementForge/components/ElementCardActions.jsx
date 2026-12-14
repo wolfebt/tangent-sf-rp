@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, ExternalLink, Pin, RefreshCw, Sparkles, Trash2 } from 'lucide-react';
+import { Download, ExternalLink, Link2, Pin, RefreshCw, Sparkles, Trash2, Unlink } from 'lucide-react';
 import { getElementFileExtension } from '../elementSchemas';
 
 /**
@@ -11,6 +11,8 @@ export function ElementCardActions({
   el,
   variant = 'card',
   isStoryReadOnly = false,
+  isLinkedToScenario = false,
+  onToggleScenarioLink,
   onTogglePin,
   onOpenFolio,
   onOpenCodex,
@@ -39,6 +41,32 @@ export function ElementCardActions({
 
   return (
     <div className={`flex items-center ${gapClass}`}>
+      {typeof onToggleScenarioLink === 'function' && (
+        <button
+          type="button"
+          disabled={isStoryReadOnly}
+          aria-pressed={isLinkedToScenario}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (!isStoryReadOnly) onToggleScenarioLink(el, !isLinkedToScenario, e);
+          }}
+          className={`p-1.5 rounded border transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+            isLinkedToScenario
+              ? 'bg-amber-950/80 text-amber-300 border-amber-500/50 hover:bg-rose-950/80 hover:text-rose-200 hover:border-rose-500/50'
+              : 'text-slate-400 hover:text-cyan-300 hover:bg-slate-800 border-slate-700/70'
+          }`}
+          title={
+            isStoryReadOnly
+              ? 'Read-only story'
+              : isLinkedToScenario
+              ? 'Unlink from active scenario'
+              : 'Link to active scenario'
+          }
+          aria-label={isLinkedToScenario ? 'Unlink from active scenario' : 'Link to active scenario'}
+        >
+          {isLinkedToScenario ? <Unlink size={12} /> : <Link2 size={12} />}
+        </button>
+      )}
       {isCortexOrFolio && (
         <button
           type="button"

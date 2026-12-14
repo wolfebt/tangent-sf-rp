@@ -242,24 +242,24 @@ test.describe('Tangent SF RP — ADE Convergence (Pair Author, MapMaker, Stage V
     await page.goto('/foundry');
     await page.waitForLoadState('domcontentloaded');
 
-    const stageToolsBtn = page.getByRole('button', { name: /STAGE & TOOLS/i });
-    await expect(stageToolsBtn).toBeVisible({ timeout: 15000 });
-    await expect(stageToolsBtn).toContainText('ARCHITECT');
+    const studioBtn = page.getByRole('button', { name: /STUDIO/i });
+    await expect(studioBtn).toBeVisible({ timeout: 15000 });
+    await expect(studioBtn).toContainText('ARCHITECT');
 
     const togglePerspectiveFromMenu = async () => {
       const perspectiveMenuItem = page.getByRole('button', { name: /Perspective Mode/i });
       if (!(await perspectiveMenuItem.isVisible())) {
-        await stageToolsBtn.click();
+        await studioBtn.click();
       }
       await expect(perspectiveMenuItem).toBeVisible({ timeout: 5000 });
       await perspectiveMenuItem.click();
     };
 
     await togglePerspectiveFromMenu();
-    await expect(stageToolsBtn).toContainText('OPERATOR', { timeout: 5000 });
+    await expect(studioBtn).toContainText('OPERATOR', { timeout: 5000 });
 
     await togglePerspectiveFromMenu();
-    await expect(stageToolsBtn).toContainText('ARCHITECT', { timeout: 5000 });
+    await expect(studioBtn).toContainText('ARCHITECT', { timeout: 5000 });
 
     expect(filterBenignErrors(pageErrors)).toHaveLength(0);
   });

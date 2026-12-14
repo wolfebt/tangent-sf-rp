@@ -53,7 +53,12 @@ import {
   Check,
   Edit3,
   Feather,
-  Box
+  Box,
+  Network,
+  Menu,
+  Palette,
+  Settings,
+  Search
 } from 'lucide-react';
 import { useCampaign, useStory } from '../../../context/CampaignContext';
 import { useAuth } from '../../../context/AuthContext';
@@ -76,6 +81,7 @@ export default function ModuleMissionControl({
   onSwitchView,
   activeNode,
   onOpenCronicle,
+  onOpenArtistHub,
   onOpenScratchbook,
   onOpenPrintModal,
   onOpenCatalog,
@@ -544,122 +550,19 @@ export default function ModuleMissionControl({
         onChange={handleLoadStoryFile}
       />
 
-      {/* ── SECTION 1: NOTIFICATION TO SELECT OR CREATE A MODULE ── */}
-      {!isNotificationDismissed && (
-        <div className={`mb-5 p-4 rounded-2xl border transition-all shadow-xl relative overflow-hidden backdrop-blur-xl shrink-0 ${
-          isDefaultModuleName
-            ? 'bg-gradient-to-r from-cyan-950/80 via-slate-900/90 to-amber-950/60 border-cyan-500/50 shadow-[0_0_24px_rgba(34,211,238,0.2)]'
-            : 'bg-slate-900/80 border-slate-800 shadow-md'
-        }`}>
-          {/* Subtle Ambient Glow */}
-          <div className="absolute top-0 right-0 -mr-12 -mt-12 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
-            {/* Notification Text & Icon */}
-            <div className="flex items-start gap-3.5">
-              <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border ${
-                isDefaultModuleName 
-                  ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.3)]' 
-                  : 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
-              }`}>
-                {isDefaultModuleName ? (
-                  <Sparkles size={22} className="text-cyan-400 animate-pulse" />
-                ) : (
-                  <CheckCircle2 size={22} className="text-emerald-400" />
-                )}
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider border ${
-                    isDefaultModuleName 
-                      ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 animate-pulse' 
-                      : 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30'
-                  }`}>
-                    {isDefaultModuleName ? 'Action Required' : 'Module Loaded'}
-                  </span>
-                  <h2 className="text-sm sm:text-base font-black uppercase tracking-wider font-mono text-white">
-                    {isDefaultModuleName 
-                      ? 'Select or Create a Story Module' 
-                      : `Active Module: ${universeState?.projectName || 'Untitled Story'}`
-                    }
-                  </h2>
-                </div>
-                <p className="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
-                  {isDefaultModuleName 
-                    ? 'You are currently in the ADE Hub with an unconfigured module. Choose an existing story module from your roster, import a module package (.json), or initialize a new campaign module to begin authoring narrative arcs and battlemaps.'
-                    : `Currently authoring "${universeState?.projectName}". You can switch to another project, initialize a new module, or load external story bundles below.`
-                  }
-                </p>
-              </div>
+      {/* ── COMPACT 2-ROW CAMPAIGN LAUNCHPAD (Row 1: Title & Labels | Row 2: Buttons & Pulldowns) ── */}
+      <div className="relative z-30 mb-4 py-2.5 px-3.5 sm:px-4 rounded-2xl bg-[#0c121e]/95 border border-cyan-500/35 shadow-xl backdrop-blur-xl flex flex-col gap-2 font-mono shrink-0">
+        {/* ROW 1: Active Module Name (No visible badge) + Inline Telemetry Labels */}
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border ${
+              isDefaultModuleName
+                ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.25)]'
+                : 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+            }`}>
+              {isDefaultModuleName ? <Sparkles size={15} className="text-cyan-400" /> : <CheckCircle2 size={15} className="text-emerald-400" />}
             </div>
 
-            {/* Direct Action Controls */}
-            <div className="flex items-center gap-2 flex-wrap shrink-0">
-              {/* Create New Module Button */}
-              <button
-                type="button"
-                onClick={handleCreateNewStory}
-                className="px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 border border-cyan-400 text-white rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-[0_0_12px_rgba(6,182,212,0.3)] cursor-pointer"
-                title="Create a New Adventure Story Module"
-              >
-                <Plus size={14} />
-                <span>Create New</span>
-              </button>
-
-              {/* Import Story File Button */}
-              <button
-                type="button"
-                onClick={() => storyFileInputRef.current?.click()}
-                className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-cyan-400 text-slate-200 hover:text-white rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
-                title="Load a Story Module JSON File"
-              >
-                <Download size={13} className="text-cyan-400" />
-                <span className="hidden sm:inline">Import JSON</span>
-              </button>
-
-              {/* Open Project Roster Modal */}
-              <button
-                type="button"
-                onClick={() => onOpenCatalog?.()}
-                className="px-2.5 py-1.5 bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-amber-400 text-amber-300 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-1 cursor-pointer"
-                title="Open Complete Story Project Roster & Catalog"
-              >
-                <FolderOpen size={13} className="text-amber-400" />
-                <span className="hidden sm:inline">Roster</span>
-              </button>
-
-              {/* Dismiss / Minimize */}
-              {!isDefaultModuleName && (
-                <button
-                  type="button"
-                  onClick={() => setIsNotificationDismissed(true)}
-                  className="p-1.5 text-slate-500 hover:text-slate-300 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
-                  title="Dismiss notification"
-                >
-                  <X size={14} />
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ── SECTION 2: CONSOLIDATED ADE MASTER COCKPIT BAR (Shifted from ADE Studio Bar) ── */}
-      <div className="relative z-40 mb-6 p-3 sm:p-4 rounded-2xl bg-[#0c121e] border border-cyan-500/30 shadow-2xl flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3 font-mono shrink-0">
-        {/* Left Deck: Identity, Title, Project Menu, Cloud Status */}
-        <div className="flex items-center gap-2 flex-wrap">
-          {/* Brand Indicator */}
-          <div className="flex items-center gap-1.5 font-mono shrink-0 mr-1">
-            <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
-            <span className="text-cyan-400 font-black text-xs tracking-widest uppercase">
-              ADE HUB
-            </span>
-          </div>
-
-          {/* Module Title Pill & Inline Editor */}
-          <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-700/80 rounded-xl px-2.5 py-1 shadow-sm">
-            <BookOpen size={13} className="text-cyan-400 shrink-0" />
             {isEditingTitle ? (
               <input
                 type="text"
@@ -674,7 +577,7 @@ export default function ModuleMissionControl({
                     setIsEditingTitle(false);
                   }
                 }}
-                className="bg-slate-950 text-xs font-mono text-cyan-200 border border-cyan-500/50 rounded px-1.5 py-0.5 outline-none max-w-[200px]"
+                className="bg-slate-950 text-xl sm:text-2xl font-mono font-extrabold text-cyan-200 border border-cyan-500/50 rounded px-2.5 py-0.5 outline-none max-w-[320px]"
               />
             ) : (
               <button
@@ -687,351 +590,323 @@ export default function ModuleMissionControl({
                   }
                   setIsEditingTitle(true);
                 }}
-                className="text-xs font-mono text-slate-100 hover:text-cyan-300 font-bold max-w-[180px] sm:max-w-[240px] truncate text-left cursor-pointer flex items-center gap-1 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="text-2xl sm:text-3xl font-extrabold text-white hover:text-cyan-300 leading-none tracking-tight truncate text-left cursor-pointer flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed min-w-0"
                 title={isStoryReadOnly ? 'Read-only story: unlock or clone project to rename' : 'Click to rename active module'}
               >
-                <span>{universeState?.projectName || 'Untitled Story'}</span>
-                <Edit3 size={11} className="text-slate-500 hover:text-cyan-400 opacity-60" />
+                <span className="truncate">
+                  <span className="sr-only">{`Active Module: ${universeState?.projectName || 'Untitled Story'}`}</span>
+                  {universeState?.projectName || 'Untitled Story'}
+                </span>
+                <Edit3 size={14} className="text-slate-500 hover:text-cyan-400 opacity-70 shrink-0" />
               </button>
             )}
           </div>
 
-          {/* Project Actions Dropdown Menu ([PROJECT v]) */}
-          <div className="relative" ref={fileMenuRef}>
+          <div className="flex items-center gap-1.5 flex-wrap text-[11px] font-mono">
+            <div
+              className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-950/90 border border-cyan-500/30 shadow-inner"
+              title={`Module Readiness: ${readinessScore}% Pre-Flight`}
+            >
+              <Activity size={11} className="text-cyan-400 shrink-0" />
+              <span className="text-[10px] uppercase text-cyan-400/80 font-bold hidden sm:inline">Readiness</span>
+              <span className="font-black text-white">{readinessScore}%</span>
+              <div className="w-8 bg-slate-800 h-1.5 rounded-full overflow-hidden shrink-0">
+                <div
+                  className={`h-full transition-all duration-500 ${
+                    readinessScore >= 80 ? 'bg-cyan-400' : readinessScore >= 50 ? 'bg-amber-400' : 'bg-rose-400'
+                  }`}
+                  style={{ width: `${readinessScore}%` }}
+                />
+              </div>
+            </div>
+
+            <div
+              className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-950/90 border border-slate-800"
+              title={`Scenarios & Beats: ${scenarios.length} Nodes (${scenariosWithBeats} with tactical beats, ${scenariosWithMaps} mapped)`}
+            >
+              <BookOpen size={11} className="text-purple-400 shrink-0" />
+              <span className="font-bold text-white">{scenarios.length}</span>
+              <span className="text-[10px] text-slate-400">Nodes</span>
+            </div>
+
+            <div
+              className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-950/90 border border-slate-800"
+              title={`Tactical Sectors: ${maps.length} Maps`}
+            >
+              <Map size={11} className="text-sky-400 shrink-0" />
+              <span className="font-bold text-white">{maps.length}</span>
+              <span className="text-[10px] text-slate-400">Maps</span>
+            </div>
+
+            <div
+              className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-950/90 border border-slate-800"
+              title={`Assets & Scripts: ${elementsCount} Elements (${scriptedNpcsCount} automated NPC routines configured)`}
+            >
+              <Cpu size={11} className="text-amber-400 shrink-0" />
+              <span className="font-bold text-white">{elementsCount}</span>
+              <span className="text-[10px] text-slate-400">Elements</span>
+            </div>
+
             <button
               type="button"
-              onClick={() => {
-                AudioService.playTerminalBeep(1100, 0.02);
-                setIsToolsMenuOpen(false);
-                setIsFileMenuOpen(prev => !prev);
-              }}
-              className={`px-2.5 py-1 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer border ${
-                isFileMenuOpen
-                  ? 'bg-cyan-950 text-cyan-200 border-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.3)]'
-                  : 'bg-slate-900/90 hover:bg-slate-800 text-slate-200 border-slate-700 hover:border-cyan-400'
-              }`}
-              title="Story Module Project Operations (Save, Load, Export, Sync)"
+              onClick={() => setModal?.('layers', true)}
+              className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-950/90 hover:bg-cyan-950/60 border border-slate-800 hover:border-cyan-500/40 transition-colors cursor-pointer"
+              title="Manage Up / Side / Down Narrative Layers & Parallel Realms"
             >
-              <FolderOpen size={13} className="text-cyan-400" />
-              <span>FILE</span>
-              {currentUser && (
-                <span
-                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                    cloudSyncStatus === 'syncing'
-                      ? 'bg-amber-400 animate-spin'
-                      : cloudSyncStatus === 'synced'
-                      ? 'bg-emerald-400 shadow-[0_0_4px_rgba(52,211,153,0.8)]'
-                      : cloudSyncStatus === 'error'
-                      ? 'bg-red-500 animate-pulse'
-                      : 'bg-slate-500'
-                  }`}
-                  title={
-                    cloudSyncStatus === 'syncing'
-                      ? 'Syncing Cloud...'
-                      : cloudSyncStatus === 'synced'
-                      ? lastCloudSavedAt ? `Cloud Synced at ${lastCloudSavedAt}` : 'Cloud Synced'
-                      : cloudSyncStatus === 'error'
-                      ? 'Cloud Sync Error'
-                      : 'Local Mode'
-                  }
-                />
-              )}
-              <ChevronDown size={11} className={`transition-transform duration-200 ${isFileMenuOpen ? 'rotate-180' : ''}`} />
+              <Layers size={11} className="text-cyan-400 shrink-0" />
+              <span className="text-[10px] text-cyan-200 font-bold uppercase">
+                {layerStack?.self?.scaleTier || 'world'}
+              </span>
             </button>
-
-            {isFileMenuOpen && (
-              <div className="absolute top-full left-0 mt-1.5 w-64 bg-[#0b101b] border border-cyan-500/40 rounded-xl shadow-[0_16px_48px_rgba(0,0,0,0.95)] z-50 text-xs font-mono divide-y divide-slate-800/80">
-                {/* Module Creation & Switcher */}
-                <div className="py-1">
-                  <button
-                    onClick={handleCreateNewStory}
-                    className="w-full text-left px-3.5 py-1.5 hover:bg-cyan-950/60 text-slate-200 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <FilePlus size={13} className="text-cyan-400" />
-                    <span>New Story Module...</span>
-                  </button>
-                </div>
-
-                {/* Switch Story Module */}
-                {storyCatalog && storyCatalog.length > 0 && (
-                  <div className="py-1">
-                    <div className="px-3.5 py-1 text-[10px] uppercase font-bold text-cyan-400/70 tracking-wider flex items-center justify-between">
-                      <span>Switch Module</span>
-                      <span className="text-slate-500">{storyCatalog.length}</span>
-                    </div>
-                    <div className="max-h-36 overflow-y-auto custom-scrollbar my-0.5">
-                      {storyCatalog.map(s => {
-                        const isActive = s.id === universeState?.id;
-                        return (
-                          <div
-                            key={s.id}
-                            className={`w-full px-3.5 py-1.5 flex items-center justify-between gap-1.5 text-xs transition-colors ${
-                              isActive
-                                ? 'bg-cyan-950/80 text-cyan-300 font-bold border-l-2 border-cyan-400'
-                                : 'hover:bg-slate-800/70 text-slate-300 hover:text-white'
-                            }`}
-                          >
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                if (s.id && s.id !== universeState?.id && typeof confirmIfDirty === 'function' && !(await confirmIfDirty())) return;
-                                AudioService.playTerminalBeep(1100, 0.02);
-                                if (s.id) openStory(s.id);
-                                setIsFileMenuOpen(false);
-                              }}
-                              className="flex items-center gap-2 truncate flex-1 text-left cursor-pointer"
-                            >
-                              <BookOpen size={12} className={isActive ? 'text-cyan-400 shrink-0' : 'text-slate-500 shrink-0'} />
-                              <span className="truncate">{s.projectName || s.title || 'Untitled Story'}</span>
-                            </button>
-                            <div className="flex items-center gap-1 shrink-0">
-                              {isActive && <Check size={12} className="text-cyan-400 shrink-0" />}
-                              <button
-                                type="button"
-                                onClick={(e) => handleDeleteStoryItem(e, s)}
-                                className="p-1 text-slate-500 hover:text-rose-400 hover:bg-rose-950/60 rounded transition-colors cursor-pointer"
-                                title={`Delete "${s.projectName || s.title || 'Untitled Story'}"`}
-                              >
-                                <Trash2 size={11} />
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* Save, Load & Exports */}
-                <div className="py-1">
-                  <button
-                    onClick={() => {
-                      AudioService.playTerminalBeep(1200, 0.03);
-                      setIsFileMenuOpen(false);
-                      if (handleSaveStory) handleSaveStory();
-                    }}
-                    className="w-full text-left px-3.5 py-1.5 hover:bg-cyan-950/60 text-slate-200 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <Save size={13} className="text-cyan-400" />
-                    <span>Save Story File (.json)</span>
-                  </button>
-                  <button
-                    onClick={() => {
-                      AudioService.playTerminalBeep(1200, 0.03);
-                      setIsFileMenuOpen(false);
-                      storyFileInputRef.current?.click();
-                    }}
-                    className="w-full text-left px-3.5 py-1.5 hover:bg-cyan-950/60 text-slate-200 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <Download size={13} className="text-cyan-400" />
-                    <span>Load Story File (.json)</span>
-                  </button>
-                  <button
-                    onClick={() => {
-                      AudioService.playTerminalBeep(1200, 0.03);
-                      setIsFileMenuOpen(false);
-                      if (onExportMarkdown) onExportMarkdown();
-                    }}
-                    className="w-full text-left px-3.5 py-1.5 hover:bg-cyan-950/60 text-slate-200 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <FileText size={13} className="text-amber-400" />
-                    <span>Export Markdown (.md)</span>
-                  </button>
-                  <button
-                    onClick={() => {
-                      AudioService.playTerminalBeep(1200, 0.03);
-                      setIsFileMenuOpen(false);
-                      if (onOpenPrintModal) onOpenPrintModal();
-                    }}
-                    className="w-full text-left px-3.5 py-1.5 hover:bg-cyan-950/60 text-slate-200 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <Printer size={13} className="text-cyan-300" />
-                    <span>Print & Publish (PDF)</span>
-                  </button>
-                </div>
-
-                {/* Catalogs & Help */}
-                <div className="py-1">
-                  <button
-                    onClick={() => {
-                      AudioService.playTerminalBeep(1200, 0.03);
-                      setIsFileMenuOpen(false);
-                      if (onOpenCatalog) onOpenCatalog();
-                    }}
-                    className="w-full text-left px-3.5 py-1.5 hover:bg-amber-950/60 text-amber-300 hover:text-amber-200 flex items-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <FolderOpen size={13} className="text-amber-400" />
-                    <span>Story Project Roster</span>
-                  </button>
-                  <button
-                    onClick={() => {
-                      AudioService.playTerminalBeep(1200, 0.03);
-                      setIsFileMenuOpen(false);
-                      if (onOpenGuide) onOpenGuide();
-                    }}
-                    className="w-full text-left px-3.5 py-1.5 hover:bg-slate-800 text-slate-200 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <Compass size={13} className="text-cyan-400" />
-                    <span>ADE User Guide & Manual</span>
-                  </button>
-                </div>
-
-                {/* Cloud Synchronization */}
-                {currentUser && (
-                  <div className="py-1">
-                    <button
-                      onClick={() => {
-                        AudioService.playTerminalBeep(1200, 0.03);
-                        setIsFileMenuOpen(false);
-                        pushUniverseToCloud({ showSuccessAlert: true, force: true });
-                      }}
-                      className="w-full text-left px-3.5 py-1.5 hover:bg-sky-950/60 text-sky-300 hover:text-sky-200 flex items-center gap-2 transition-colors cursor-pointer"
-                    >
-                      <Cloud size={13} className="text-sky-400" />
-                      <span>Push to Cloud DB</span>
-                    </button>
-                    <button
-                      onClick={() => {
-                        AudioService.playTerminalBeep(1200, 0.03);
-                        setIsFileMenuOpen(false);
-                        pullUniverseFromCloud();
-                      }}
-                      className="w-full text-left px-3.5 py-1.5 hover:bg-sky-950/60 text-sky-300 hover:text-sky-200 flex items-center gap-2 transition-colors cursor-pointer"
-                    >
-                      <Globe size={13} className="text-sky-400" />
-                      <span>Pull from Cloud DB</span>
-                    </button>
-                  </div>
-                )}
-
-                {/* Danger Zone */}
-                <div className="py-1">
-                  <button
-                    type="button"
-                    disabled={isStoryReadOnly}
-                    onClick={handleDeleteActiveStory}
-                    className="w-full text-left px-3.5 py-1.5 hover:bg-red-950/80 text-rose-400 hover:text-rose-200 flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                  >
-                    <Trash2 size={13} className="text-rose-400" />
-                    <span>Delete Story Module...</span>
-                  </button>
-                  <button
-                    type="button"
-                    disabled={isStoryReadOnly}
-                    onClick={handleClearStoryElements}
-                    className="w-full text-left px-3.5 py-1.5 hover:bg-red-950/80 text-rose-400 hover:text-rose-200 flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                  >
-                    <ShieldAlert size={13} className="text-rose-400" />
-                    <span>Clear All Elements...</span>
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         </div>
 
-        {/* Center Deck: Ultra-Compact Inline Telemetry Strip */}
-        <div className="flex items-center gap-1.5 flex-wrap text-[11px] font-mono">
-          {/* 1. Module Readiness Pill */}
-          <div
-            className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-950/90 border border-cyan-500/30 shadow-inner"
-            title={`Module Readiness: ${readinessScore}% Pre-Flight`}
-          >
-            <Activity size={11} className="text-cyan-400 shrink-0" />
-            <span className="text-[10px] uppercase text-cyan-400/80 font-bold hidden sm:inline">Readiness</span>
-            <span className="font-black text-white">{readinessScore}%</span>
-            <div className="w-8 bg-slate-800 h-1.5 rounded-full overflow-hidden shrink-0">
-              <div
-                className={`h-full transition-all duration-500 ${
-                  readinessScore >= 80 ? 'bg-cyan-400' : readinessScore >= 50 ? 'bg-amber-400' : 'bg-rose-400'
+        {/* ROW 2: Action Buttons & Consolidated Menus (Left: File/Create/Import | Right: Search & STUDIO) */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/70">
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <button
+              type="button"
+              onClick={handleCreateNewStory}
+              title="Create a New Adventure Story Module"
+              className="px-2.5 py-1 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 border border-cyan-400/70 text-white rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all flex items-center gap-1 cursor-pointer shadow-xs"
+            >
+              <Plus size={12} />
+              <span>Create New</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => storyFileInputRef.current?.click()}
+              className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400 text-slate-200 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all flex items-center gap-1 cursor-pointer"
+            >
+              <Download size={11} className="text-cyan-400" />
+              <span>Import JSON</span>
+            </button>
+            <div className="relative" ref={fileMenuRef}>
+              <button
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded={isFileMenuOpen}
+                onClick={() => {
+                  setIsToolsMenuOpen(false);
+                  setIsFileMenuOpen((prev) => !prev);
+                }}
+                className={`px-2.5 py-1 border rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all flex items-center gap-1 cursor-pointer ${
+                  isFileMenuOpen
+                    ? 'bg-cyan-950/90 border-cyan-400 text-cyan-200'
+                    : 'bg-slate-900 hover:bg-slate-800 border-slate-700 hover:border-cyan-400 text-slate-200'
                 }`}
-                style={{ width: `${readinessScore}%` }}
-              />
-            </div>
+                title="Active Story Actions, Module Switcher, Roster & Danger Zone"
+              >
+                <FolderOpen size={11} className="text-cyan-400" />
+                <span>FILE</span>
+                <ChevronDown size={10} className={`text-slate-400 transition-transform ${isFileMenuOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {isFileMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="File Actions"
+                  className="absolute left-0 mt-1.5 w-68 max-w-[calc(100vw-2rem)] bg-[#0b101b] border border-cyan-500/40 rounded-xl shadow-[0_16px_48px_rgba(0,0,0,0.95)] py-1.5 z-50 text-xs font-mono divide-y divide-slate-800/80"
+                  >
+                    {storyCatalog && storyCatalog.length > 0 && (
+                      <div className="py-1">
+                        <div className="px-3 py-1 text-[9.5px] uppercase font-bold text-cyan-400/80 tracking-wider flex items-center justify-between">
+                          <span>Switch Module</span>
+                          <span className="text-slate-500">{storyCatalog.length}</span>
+                        </div>
+                        <div className="max-h-32 overflow-y-auto custom-scrollbar">
+                          {storyCatalog.map((s) => {
+                            const isActive = s.id === universeState?.id;
+                            return (
+                              <div
+                                key={s.id}
+                                className={`px-3 py-1 flex items-center justify-between gap-1.5 ${
+                                  isActive ? 'bg-cyan-950/70 text-cyan-200 font-bold' : 'hover:bg-slate-900 text-slate-300'
+                                }`}
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setIsFileMenuOpen(false);
+                                    if (s.id) openStory?.(s.id);
+                                  }}
+                                  className="flex items-center gap-2 truncate flex-1 text-left cursor-pointer"
+                                >
+                                  <BookOpen size={11} className={isActive ? 'text-cyan-400 shrink-0' : 'text-slate-500 shrink-0'} />
+                                  <span className="truncate">{s.projectName || s.title || 'Untitled Story'}</span>
+                                </button>
+                                <div className="flex items-center gap-1 shrink-0">
+                                  {isActive && <Check size={11} className="text-cyan-400" />}
+                                  <button
+                                    type="button"
+                                    disabled={isStoryReadOnly}
+                                    onClick={(e) => handleDeleteStoryItem(e, s)}
+                                    className="p-0.5 text-slate-500 hover:text-red-400 disabled:opacity-40 cursor-pointer"
+                                    title={`Delete "${s.projectName || s.title || 'Untitled Story'}"`}
+                                  >
+                                    <Trash2 size={10} />
+                                  </button>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="py-1">
+                      <div className="px-3 py-1 text-[9.5px] uppercase font-bold text-cyan-400/80 tracking-wider">
+                        Module &amp; Roster
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleCreateNewStory}
+                        className="w-full text-left px-3 py-1.5 hover:bg-cyan-950/60 text-cyan-200 flex items-center gap-2 cursor-pointer"
+                      >
+                        <FilePlus size={12} className="text-cyan-400" />
+                        <span>New Story Module...</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsFileMenuOpen(false);
+                          onOpenCatalog?.();
+                        }}
+                        className="w-full text-left px-3 py-1.5 hover:bg-amber-950/50 text-amber-300 hover:text-amber-200 flex items-center gap-2 cursor-pointer"
+                        title="Open Story Module Catalog & Folder Roster"
+                      >
+                        <FolderOpen size={12} className="text-amber-400" />
+                        <span>Roster</span>
+                      </button>
+                      {handleSaveStory && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            AudioService.playTerminalBeep(1200, 0.03);
+                            setIsFileMenuOpen(false);
+                            handleSaveStory();
+                          }}
+                          className="w-full text-left px-3 py-1.5 hover:bg-slate-900 text-slate-200 flex items-center gap-2 cursor-pointer"
+                        >
+                          <Save size={12} className="text-cyan-400" />
+                          <span>Save Story File (.json)</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsFileMenuOpen(false);
+                          storyFileInputRef.current?.click();
+                        }}
+                        className="w-full text-left px-3 py-1.5 hover:bg-slate-900 text-slate-200 flex items-center gap-2 cursor-pointer"
+                      >
+                        <Download size={12} className="text-cyan-400" />
+                        <span>Load Module (.json)</span>
+                      </button>
+                    </div>
+
+                    {currentUser && (pushUniverseToCloud || pullUniverseFromCloud) && (
+                      <div className="py-1">
+                        <div className="px-3 py-1 text-[9.5px] uppercase font-bold text-emerald-400/80 tracking-wider flex items-center justify-between">
+                          <span>Cloud Sync</span>
+                          <span className="text-[9px] text-slate-400 capitalize">{cloudSyncStatus || 'local'}</span>
+                        </div>
+                        {pushUniverseToCloud && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsFileMenuOpen(false);
+                              pushUniverseToCloud();
+                            }}
+                            className="w-full text-left px-3 py-1.5 hover:bg-emerald-950/50 text-emerald-300 flex items-center gap-2 cursor-pointer"
+                          >
+                            <Cloud size={12} className="text-emerald-400" />
+                            <span>Push Module to Cloud</span>
+                          </button>
+                        )}
+                        {pullUniverseFromCloud && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsFileMenuOpen(false);
+                              pullUniverseFromCloud();
+                            }}
+                            className="w-full text-left px-3 py-1.5 hover:bg-cyan-950/50 text-cyan-300 flex items-center gap-2 cursor-pointer"
+                          >
+                            <Globe size={12} className="text-cyan-400" />
+                            <span>Pull Module from Cloud</span>
+                          </button>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="py-1">
+                      <button
+                        type="button"
+                        disabled={isStoryReadOnly}
+                        onClick={handleClearStoryElements}
+                        className="w-full text-left px-3 py-1.5 hover:bg-amber-950/50 disabled:opacity-40 disabled:cursor-not-allowed text-amber-300 flex items-center gap-2 cursor-pointer"
+                      >
+                        <AlertTriangle size={12} />
+                        <span>Clear All Elements...</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isStoryReadOnly}
+                        onClick={handleDeleteActiveStory}
+                        className="w-full text-left px-3 py-1.5 hover:bg-red-950/60 disabled:opacity-40 disabled:cursor-not-allowed text-red-400 flex items-center gap-2 cursor-pointer"
+                      >
+                        <Trash2 size={12} />
+                        <span>Delete Story Module...</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
           </div>
 
-          {/* 2. Scenarios & Beats Pill */}
-          <div
-            className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-950/90 border border-slate-800 hover:border-purple-500/40 transition-colors"
-            title={`Scenarios & Beats: ${scenarios.length} Nodes (${scenariosWithBeats} with tactical beats, ${scenariosWithMaps} mapped)`}
-          >
-            <BookOpen size={11} className="text-purple-400 shrink-0" />
-            <span className="font-bold text-white">{scenarios.length}</span>
-            <span className="text-[10px] text-slate-400">Nodes</span>
-            <span className="text-[9px] text-purple-300/80 bg-purple-950/60 px-1 py-0.2 rounded border border-purple-500/20">
-              {scenariosWithBeats}b·{scenariosWithMaps}m
-            </span>
-          </div>
-
-          {/* 3. Tactical Sectors Pill */}
-          <div
-            className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-950/90 border border-slate-800 hover:border-sky-500/40 transition-colors"
-            title={`Tactical Sectors: ${maps.length} Maps (${maps.reduce((acc, m) => acc + (m.walls?.length || 0), 0)} vector wall loops active)`}
-          >
-            <Map size={11} className="text-sky-400 shrink-0" />
-            <span className="font-bold text-white">{maps.length}</span>
-            <span className="text-[10px] text-slate-400">Maps</span>
-            <span className="text-[9px] text-sky-300/80 bg-sky-950/60 px-1 py-0.2 rounded border border-sky-500/20">
-              {maps.reduce((acc, m) => acc + (m.walls?.length || 0), 0)}w
-            </span>
-          </div>
-
-          {/* 4. Assets & Scripts Pill */}
-          <div
-            className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-950/90 border border-slate-800 hover:border-amber-500/40 transition-colors"
-            title={`Assets & Scripts: ${elementsCount} Elements (${scriptedNpcsCount} automated NPC routines configured)`}
-          >
-            <Cpu size={11} className="text-amber-400 shrink-0" />
-            <span className="font-bold text-white">{elementsCount}</span>
-            <span className="text-[10px] text-slate-400">Elements</span>
-            <span className="text-[9px] text-amber-300/80 bg-amber-950/60 px-1 py-0.2 rounded border border-amber-500/20">
-              {scriptedNpcsCount}s
-            </span>
-          </div>
-
-          {/* 5. Narrative Layers Pill */}
+          {/* Right: Search & Consolidated STUDIO Pulldown */}
+          <div className="flex items-center gap-1.5 flex-wrap shrink-0">
           <button
             type="button"
-            onClick={() => setModal?.('layers', true)}
-            className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-950/90 hover:bg-cyan-950/60 border border-slate-800 hover:border-cyan-500/40 transition-colors cursor-pointer"
-            title="Manage Up / Side / Down Narrative Layers & Parallel Realms"
+            onClick={() => {
+              AudioService.playTerminalBeep(1200, 0.02);
+              setModal?.('commandPalette', true);
+            }}
+            className="px-2.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-400/60 text-[10px] font-mono font-bold text-slate-200 hover:text-cyan-200 flex items-center gap-1.5 cursor-pointer transition-colors"
+            title="Quick Jump Command Palette (Ctrl+K / Cmd+K)"
+            aria-label="Search Command Palette"
           >
-            <Layers size={11} className="text-cyan-400 shrink-0" />
-            <span className="text-[10px] text-cyan-200 font-bold uppercase">
-              {layerStack?.self?.scaleTier || 'world'}
-            </span>
-            {((layerStack?.up?.length || 0) + (layerStack?.side?.filter((s) => s.active)?.length || 0) + (layerStack?.down?.length || 0)) > 0 && (
-              <span className="text-[9px] text-cyan-300 bg-cyan-950/80 px-1 py-0.2 rounded border border-cyan-500/30">
-                +{(layerStack?.up?.length || 0) + (layerStack?.side?.filter((s) => s.active)?.length || 0) + (layerStack?.down?.length || 0)}
-              </span>
-            )}
+            <Search size={12} className="text-cyan-400" />
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="px-1 py-0.2 rounded bg-slate-950 border border-slate-700 text-[9px] text-slate-400">
+              ⌘K
+            </kbd>
           </button>
-        </div>
 
-        {/* Right Deck: Consolidated Stage, Diagnostics & Tactical Tools Pulldown */}
-        <div className="flex items-center gap-2 shrink-0">
           <div className="relative" ref={toolsMenuRef}>
             <button
               type="button"
+              aria-haspopup="menu"
+              aria-expanded={isToolsMenuOpen}
               onClick={() => {
                 AudioService.playTerminalBeep(1100, 0.02);
                 setIsFileMenuOpen(false);
                 setIsToolsMenuOpen(prev => !prev);
               }}
-              className={`px-3 py-1 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer border ${
+              className={`px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer border ${
                 isToolsMenuOpen
                   ? 'bg-cyan-950 text-cyan-200 border-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.35)]'
                   : 'bg-slate-900/90 hover:bg-slate-800 text-slate-200 border-slate-700 hover:border-cyan-400 shadow-sm'
               }`}
-              title="Stage VTT Launchers, Compiler, Perspective Mode & Tactical Utilities"
+              title="Studio Tools, Stage VTT, Layers, Exports, Perspective Mode & Settings"
             >
-              {/* Inline Health Indicator */}
               <span
                 className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-950/90 border border-slate-800"
                 title={`Preflight Rule Health: ${effectiveHealth.score}% (${(effectiveHealth.issues || []).length} issues, ${(effectiveHealth.warnings || []).length} warnings)`}
               >
                 <span
-                  className={`w-2 h-2 rounded-full animate-pulse ${
+                  className={`w-2 h-2 rounded-full ${
                     effectiveHealth.score >= 80
                       ? 'bg-emerald-400'
                       : effectiveHealth.score >= 50
@@ -1052,7 +927,6 @@ export default function ModuleMissionControl({
                 </span>
               </span>
 
-              {/* Inline Perspective Indicator */}
               <span
                 className={`text-[10px] px-1.5 py-0.5 rounded-md border ${
                   perspectiveMode === 'operator'
@@ -1064,8 +938,8 @@ export default function ModuleMissionControl({
               </span>
 
               <span className="flex items-center gap-1 text-cyan-300">
-                <Sparkles size={13} className="text-cyan-400" />
-                <span>STAGE & TOOLS</span>
+                <Menu size={13} className="text-cyan-400" />
+                <span>STUDIO</span>
               </span>
 
               <ChevronDown
@@ -1077,14 +951,15 @@ export default function ModuleMissionControl({
             </button>
 
             {isToolsMenuOpen && (
-              <div className="absolute top-full right-0 mt-1.5 w-72 bg-[#0b101b] border border-cyan-500/40 rounded-xl shadow-[0_16px_48px_rgba(0,0,0,0.95)] z-50 text-xs font-mono divide-y divide-slate-800/80">
-                {/* Section 1: Diagnostics & Perspective */}
+              <div
+                role="menu"
+                aria-label="Studio Menu Actions"
+                className="absolute top-full right-0 mt-1.5 w-72 max-w-[calc(100vw-2rem)] max-h-[75vh] overflow-y-auto custom-scrollbar bg-[#0b101b] border border-cyan-500/40 rounded-xl shadow-[0_16px_48px_rgba(0,0,0,0.95)] z-50 text-xs font-mono divide-y divide-slate-800/80"
+              >
                 <div className="py-1.5">
                   <div className="px-3.5 py-1 text-[10px] uppercase font-bold text-cyan-400/70 tracking-wider">
                     Perspective Mode
                   </div>
-
-                  {/* Dual Perspective Mode Toggle: ARCHITECT vs OPERATOR */}
                   <button
                     type="button"
                     onClick={() => {
@@ -1092,11 +967,6 @@ export default function ModuleMissionControl({
                       togglePerspectiveMode();
                     }}
                     className="w-full text-left px-3.5 py-1.5 hover:bg-slate-800/80 flex items-center justify-between gap-2 transition-colors cursor-pointer"
-                    title={
-                      perspectiveMode === 'operator'
-                        ? 'Operator Perspective: Operator-safe session running. Click to switch to Architect.'
-                        : 'Architect Perspective: Full Architect authoring, structuring & secrets. Click to switch to Operator.'
-                    }
                   >
                     <div className="flex items-center gap-2 text-slate-200">
                       <span>{perspectiveMode === 'operator' ? '🎮' : '📐'}</span>
@@ -1114,13 +984,10 @@ export default function ModuleMissionControl({
                   </button>
                 </div>
 
-                {/* Section 2: Stage VTT & Compilation */}
                 <div className="py-1.5">
                   <div className="px-3.5 py-1 text-[10px] uppercase font-bold text-cyan-400/70 tracking-wider">
-                    Stage VTT & Deployment
+                    Stage VTT &amp; Deployment
                   </div>
-
-                  {/* Prep Stage VTT Package / Compiler */}
                   <button
                     type="button"
                     onClick={() => {
@@ -1129,13 +996,10 @@ export default function ModuleMissionControl({
                       onOpenCompiler?.();
                     }}
                     className="w-full text-left px-3.5 py-1.5 hover:bg-cyan-950/60 text-cyan-300 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
-                    title="Compile Story, Maps, and Elements into a prepped Stage VTT package"
                   >
                     <Wrench size={13} className="text-cyan-400 shrink-0" />
                     <span>Stage Compiler</span>
                   </button>
-
-                  {/* The Stage VTT In-Situ Launcher */}
                   <button
                     type="button"
                     onClick={() => {
@@ -1148,13 +1012,10 @@ export default function ModuleMissionControl({
                       }
                     }}
                     className="w-full text-left px-3.5 py-1.5 hover:bg-purple-950/60 text-purple-300 hover:text-white flex items-center gap-2 transition-colors cursor-pointer font-bold"
-                    title="Open in-situ The Stage VTT (Stage Compiler & Live Session Director)"
                   >
                     <Sparkles size={13} className="text-purple-400 shrink-0" />
                     <span>The Stage VTT (In-Situ)</span>
                   </button>
-
-                  {/* Standalone Fullscreen VTT Launcher */}
                   <button
                     type="button"
                     onClick={() => {
@@ -1163,20 +1024,27 @@ export default function ModuleMissionControl({
                       window.open(`/stage?mapId=${encodeURIComponent(targetMapId)}&scenarioId=${encodeURIComponent(targetScenarioId)}`, '_blank');
                     }}
                     className="w-full text-left px-3.5 py-1.5 hover:bg-cyan-950/60 text-slate-200 hover:text-cyan-300 flex items-center gap-2 transition-colors cursor-pointer"
-                    title="Launch standalone full-screen VTT in new window/tab for live play"
                   >
                     <ExternalLink size={13} className="text-cyan-400 shrink-0" />
                     <span>Standalone VTT (New Tab)</span>
                   </button>
                 </div>
 
-                {/* Section 3: Tactical Utilities */}
                 <div className="py-1.5">
                   <div className="px-3.5 py-1 text-[10px] uppercase font-bold text-cyan-400/70 tracking-wider">
-                    Tactical Utilities
+                    Narrative &amp; Studio
                   </div>
-
-                  {/* Cronicle Living Memory & Notes */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsToolsMenuOpen(false);
+                      setModal?.('layers', true);
+                    }}
+                    className="w-full text-left px-3.5 py-1.5 hover:bg-cyan-950/60 text-slate-200 hover:text-cyan-200 flex items-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <Layers size={13} className="text-cyan-400 shrink-0" />
+                    <span>Narrative Layers</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
@@ -1184,13 +1052,22 @@ export default function ModuleMissionControl({
                       onOpenCronicle?.();
                     }}
                     className="w-full text-left px-3.5 py-1.5 hover:bg-purple-950/50 text-purple-300 hover:text-purple-200 flex items-center gap-2 transition-colors cursor-pointer"
-                    title="Open Cronicle Living Memory, Architect Directives & Compiled Dossier"
                   >
                     <span className="w-3.5 text-center shrink-0">📜</span>
                     <span>Cronicle Living Memory &amp; Notes</span>
                   </button>
-
-                  {/* Catalog & Folder Organizer */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsToolsMenuOpen(false);
+                      if (onOpenArtistHub) onOpenArtistHub();
+                      else setModal?.('artistHub', true);
+                    }}
+                    className="w-full text-left px-3.5 py-1.5 hover:bg-purple-950/50 text-slate-200 hover:text-purple-200 flex items-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <Palette size={13} className="text-purple-400 shrink-0" />
+                    <span>Artist Hub</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
@@ -1198,146 +1075,255 @@ export default function ModuleMissionControl({
                       navigate('/foundry/catalog');
                     }}
                     className="w-full text-left px-3.5 py-1.5 hover:bg-slate-800 text-slate-200 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
-                    title="Browse ADE Content Catalog & Custom Folders"
                   >
                     <FolderOpen size={13} className="text-amber-400 shrink-0" />
                     <span>Browse Catalog &amp; Folders</span>
                   </button>
                 </div>
+
+                <div className="py-1.5">
+                  <div className="px-3.5 py-1 text-[10px] uppercase font-bold text-cyan-400/70 tracking-wider">
+                    Export &amp; Print
+                  </div>
+                  {onExportMarkdown && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsToolsMenuOpen(false);
+                        onExportMarkdown();
+                      }}
+                      className="w-full text-left px-3.5 py-1.5 hover:bg-slate-800 text-slate-200 hover:text-cyan-300 flex items-center gap-2 transition-colors cursor-pointer"
+                    >
+                      <FileText size={13} className="text-slate-400 shrink-0" />
+                      <span>Export Markdown (MD)</span>
+                    </button>
+                  )}
+                  {onExportPDF && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsToolsMenuOpen(false);
+                        onExportPDF();
+                      }}
+                      className="w-full text-left px-3.5 py-1.5 hover:bg-slate-800 text-slate-200 hover:text-cyan-300 flex items-center gap-2 transition-colors cursor-pointer"
+                    >
+                      <FileText size={13} className="text-cyan-400 shrink-0" />
+                      <span>Export PDF</span>
+                    </button>
+                  )}
+                  {onOpenPrintModal && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsToolsMenuOpen(false);
+                        onOpenPrintModal();
+                      }}
+                      className="w-full text-left px-3.5 py-1.5 hover:bg-cyan-950/50 text-slate-200 hover:text-cyan-200 flex items-center gap-2 transition-colors cursor-pointer"
+                    >
+                      <Printer size={13} className="text-cyan-400 shrink-0" />
+                      <span>Print &amp; PDF Spread</span>
+                    </button>
+                  )}
+                </div>
+
+                <div className="py-1.5">
+                  <div className="px-3.5 py-1 text-[10px] uppercase font-bold text-cyan-400/70 tracking-wider">
+                    Workspace &amp; Help
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsToolsMenuOpen(false);
+                      if (onOpenSettings) onOpenSettings();
+                      else setModal?.('settings', true);
+                    }}
+                    className="w-full text-left px-3.5 py-1.5 hover:bg-slate-800 text-slate-200 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <Settings size={13} className="text-slate-400 shrink-0" />
+                    <span>Studio Settings</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsToolsMenuOpen(false);
+                      if (onOpenGuide) onOpenGuide();
+                      else setModal?.('guide', true);
+                    }}
+                    className="w-full text-left px-3.5 py-1.5 hover:bg-slate-800 text-slate-200 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <Compass size={13} className="text-cyan-400 shrink-0" />
+                    <span>ADE Studio Guide</span>
+                  </button>
+                </div>
               </div>
             )}
+          </div>
           </div>
         </div>
       </div>
 
-      {/* ── SECTION 4: 4 PILLARS WORKSPACE CARDS ── */}
-      <div className="mb-6 shrink-0">
-        <h2 className="text-xs font-mono font-bold tracking-widest uppercase text-slate-400 mb-3 flex items-center gap-2">
-          <Layers size={14} className="text-cyan-400" />
-          Module Component Workspaces
-        </h2>
+      {/* ── SECTION: BUILD YOUR ADVENTURE (Ordered Authoring Workflow) ── */}
+      <div className="mb-6 shrink-0 space-y-5">
+        <div>
+          <h2 className="text-xs font-mono font-bold tracking-widest uppercase text-slate-400 mb-3 flex items-center gap-2">
+            <Layers size={14} className="text-cyan-400" />
+            <span>Build Your Adventure</span>
+          </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {/* Pillar: Narrative Foundry */}
-          <div 
-            onClick={() => {
-              if (onSwitchView) onSwitchView('scenarios');
-              else handleLaunchPillar('narrative', '/foundry/story');
-            }}
-            className="p-4 rounded-2xl bg-[#0c121e]/90 hover:bg-[#131b2c] border border-purple-500/30 hover:border-purple-400 transition-all cursor-pointer group flex flex-col justify-between shadow-md"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-purple-950/60 border border-purple-500/40 text-purple-300 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
-                <BookOpen size={20} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* 1. Element Forge */}
+            <div
+              onClick={() => {
+                if (onSwitchView) onSwitchView('elements');
+                else handleLaunchPillar('assets', '/foundry/elements');
+              }}
+              className="p-4 rounded-2xl bg-[#0c121e]/90 hover:bg-[#131b2c] border border-emerald-500/30 hover:border-emerald-400 transition-all cursor-pointer group flex flex-col justify-between shadow-md"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                  <Database size={20} />
+                </div>
+                <h3 className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">1. Element Forge</h3>
+                <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                  Forge personas, species, gear, factions, metaphysics &amp; sync with OmniCortex.
+                </p>
               </div>
-              <h3 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">Narrative Foundry</h3>
-              <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                Draft manuscripts, OSR tactical 2-page spreads, branching choice simulators & story webs.
-              </p>
+              <div className="mt-4 pt-3 border-t border-emerald-500/20 flex items-center justify-between gap-2 text-[11px] font-mono text-emerald-400 font-bold">
+                <span>Enter Forge ↗</span>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    AudioService.playTerminalBeep(1220, 0.03);
+                    openGuidedElementCreator?.({ mode: 'guided', seedTab: 'spark' });
+                  }}
+                  className="px-2 py-0.5 rounded-lg bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-400/50 text-emerald-200 text-[10px] uppercase tracking-wider flex items-center gap-1 cursor-pointer"
+                  title="Launch 5-Stage Guided Element Forge directly"
+                >
+                  <Compass size={11} />
+                  <span>+ Guided</span>
+                </button>
+              </div>
             </div>
-            <div className="mt-4 pt-3 border-t border-purple-500/20 flex items-center justify-between text-[11px] font-mono text-purple-400 font-bold">
-              <span>Enter Weaver ↗</span>
+
+            {/* 2. Story Weaver */}
+            <div
+              onClick={() => {
+                if (onSwitchView) onSwitchView('scenarios');
+                else handleLaunchPillar('narrative', '/foundry/story');
+              }}
+              className="p-4 rounded-2xl bg-[#0c121e]/90 hover:bg-[#131b2c] border border-cyan-500/30 hover:border-cyan-400 transition-all cursor-pointer group flex flex-col justify-between shadow-md"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                  <BookOpen size={20} />
+                </div>
+                <h3 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">2. Story Weaver</h3>
+                <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                  Draft manuscripts, brainstorm ideas, manage Guidance Gems &amp; tactical 2-page spreads.
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-cyan-500/20 flex items-center justify-between text-[11px] font-mono text-cyan-400 font-bold">
+                <span>Enter Weaver ↗</span>
+              </div>
+            </div>
+
+            {/* 3. Story & Asset Graph */}
+            <div
+              onClick={() => {
+                if (onSwitchView) onSwitchView('graph');
+                else handleLaunchPillar('narrative', '/foundry/graph');
+              }}
+              className="p-4 rounded-2xl bg-[#0c121e]/90 hover:bg-[#131b2c] border border-emerald-500/30 hover:border-emerald-400 transition-all cursor-pointer group flex flex-col justify-between shadow-md"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                  <Network size={20} />
+                </div>
+                <h3 className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">3. Story &amp; Asset Graph</h3>
+                <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                  Visualize faction webs, drag-connect asset links &amp; map branching scene flowcharts.
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-emerald-500/20 flex items-center justify-between text-[11px] font-mono text-emerald-400 font-bold">
+                <span>Open Graph Studio ↗</span>
+              </div>
+            </div>
+
+            {/* 4. Map Architect */}
+            <div
+              onClick={() => {
+                if (onSwitchView) onSwitchView('map');
+                else handleLaunchPillar('maps', '/foundry/map');
+              }}
+              className="p-4 rounded-2xl bg-[#0c121e]/90 hover:bg-[#131b2c] border border-sky-500/30 hover:border-sky-400 transition-all cursor-pointer group flex flex-col justify-between shadow-md"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-sky-950/60 border border-sky-500/40 text-sky-300 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                  <Map size={20} />
+                </div>
+                <h3 className="text-sm font-bold text-white group-hover:text-sky-300 transition-colors">4. Map Architect</h3>
+                <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                  Design tactical sector grids, line-of-sight walls, dynamic lighting &amp; waypoints.
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-sky-500/20 flex items-center justify-between text-[11px] font-mono text-sky-400 font-bold">
+                <span>Enter Designer ↗</span>
+              </div>
             </div>
           </div>
+        </div>
 
-          {/* Pillar: Element Forge */}
-          <div 
-            onClick={() => {
-              if (onSwitchView) onSwitchView('elements');
-              else handleLaunchPillar('assets', '/foundry/elements');
-            }}
-            className="p-4 rounded-2xl bg-[#0c121e]/90 hover:bg-[#131b2c] border border-emerald-500/30 hover:border-emerald-400 transition-all cursor-pointer group flex flex-col justify-between shadow-md"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
-                <Database size={20} />
-              </div>
-              <h3 className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">Element Forge</h3>
-              <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                Ingest standalone ELEMENTS.md files, manage bestiaries, gear, factions & two-way DBM sync.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-emerald-500/20 flex items-center justify-between gap-2 text-[11px] font-mono text-emerald-400 font-bold">
-              <span>Enter Forge ↗</span>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  AudioService.playTerminalBeep(1220, 0.03);
-                  openGuidedElementCreator?.({ mode: 'guided', seedTab: 'spark' });
-                }}
-                className="px-2 py-0.5 rounded-lg bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-400/50 text-emerald-200 text-[10px] uppercase tracking-wider flex items-center gap-1 cursor-pointer"
-                title="Launch 5-Stage Guided Element Forge directly"
-              >
-                <Compass size={11} />
-                <span>+ Guided</span>
-              </button>
-            </div>
-          </div>
+        {/* ── SECTION: RUN & PLAY ── */}
+        <div>
+          <h2 className="text-xs font-mono font-bold tracking-widest uppercase text-slate-400 mb-3 flex items-center gap-2">
+            <Play size={14} className="text-purple-400" />
+            <span>Run &amp; Play</span>
+          </h2>
 
-          {/* Pillar: Dynamic Story */}
-          <div 
-            onClick={() => {
-              if (onSwitchView) onSwitchView('dynamicStory');
-              else handleLaunchPillar('dynamic_story', '/foundry/dynamic-story');
-            }}
-            className="p-4 rounded-2xl bg-[#0c121e]/90 hover:bg-[#131b2c] border border-purple-500/30 hover:border-purple-400 transition-all cursor-pointer group flex flex-col justify-between shadow-md"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-purple-950/60 border border-purple-500/40 text-purple-300 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
-                <Play size={20} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* The Stage VTT */}
+            <div
+              onClick={() => {
+                if (onSwitchView) onSwitchView('stage');
+                else handleLaunchPillar('stage', '/foundry/stage');
+              }}
+              className="p-4 rounded-2xl bg-[#0c121e]/90 hover:bg-[#131b2c] border border-purple-500/30 hover:border-purple-400 transition-all cursor-pointer group flex flex-col justify-between shadow-md"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-purple-950/60 border border-purple-500/40 text-purple-300 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                  <Sparkles size={20} />
+                </div>
+                <h3 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">The Stage VTT</h3>
+                <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                  Compile stage manifests, bind map anchors, wire trigger flow, and direct live tactical VTT sessions.
+                </p>
               </div>
-              <h3 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">Dynamic Story</h3>
-              <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                Bicameral BASTION/AIME narrative engine with Sticky Elements, Scene Meters &amp; Turn Branching.
-              </p>
+              <div className="mt-4 pt-3 border-t border-purple-500/20 flex items-center justify-between text-[11px] font-mono text-purple-400 font-bold">
+                <span>Enter Stage VTT ↗</span>
+              </div>
             </div>
-            <div className="mt-4 pt-3 border-t border-purple-500/20 flex items-center justify-between text-[11px] font-mono text-purple-400 font-bold">
-              <span>Enter Dynamic Story ↗</span>
-            </div>
-          </div>
 
-          {/* Pillar: Map Architect */}
-          <div 
-            onClick={() => {
-              if (onSwitchView) onSwitchView('map');
-              else handleLaunchPillar('maps', '/foundry/map');
-            }}
-            className="p-4 rounded-2xl bg-[#0c121e]/90 hover:bg-[#131b2c] border border-sky-500/30 hover:border-sky-400 transition-all cursor-pointer group flex flex-col justify-between shadow-md"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-sky-950/60 border border-sky-500/40 text-sky-300 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
-                <Map size={20} />
+            {/* Dynamic Story */}
+            <div
+              onClick={() => {
+                if (onSwitchView) onSwitchView('dynamicStory');
+                else handleLaunchPillar('dynamic_story', '/foundry/dynamic-story');
+              }}
+              className="p-4 rounded-2xl bg-[#0c121e]/90 hover:bg-[#131b2c] border border-purple-500/30 hover:border-purple-400 transition-all cursor-pointer group flex flex-col justify-between shadow-md"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-purple-950/60 border border-purple-500/40 text-purple-300 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                  <Play size={20} />
+                </div>
+                <h3 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">Dynamic Story</h3>
+                <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                  Bicameral BASTION/AIME narrative engine with Sticky Elements, Scene Meters &amp; Turn Branching.
+                </p>
               </div>
-              <h3 className="text-sm font-bold text-white group-hover:text-sky-300 transition-colors">Map Architect</h3>
-              <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                Design tactical sector grids, line-of-sight walls, dynamic lighting & auto-routed waypoints.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-sky-500/20 flex items-center justify-between text-[11px] font-mono text-sky-400 font-bold">
-              <span>Enter Designer ↗</span>
-            </div>
-          </div>
-
-          {/* Pillar: The Stage VTT */}
-          <div 
-            onClick={() => {
-              if (onSwitchView) onSwitchView('stage');
-              else handleLaunchPillar('stage', '/foundry/stage');
-            }}
-            className="p-4 rounded-2xl bg-[#0c121e]/90 hover:bg-[#131b2c] border border-purple-500/30 hover:border-purple-400 transition-all cursor-pointer group flex flex-col justify-between shadow-md"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-purple-950/60 border border-purple-500/40 text-purple-300 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
-                <Sparkles size={20} />
+              <div className="mt-4 pt-3 border-t border-purple-500/20 flex items-center justify-between text-[11px] font-mono text-purple-400 font-bold">
+                <span>Enter Dynamic Story ↗</span>
               </div>
-              <h3 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">The Stage VTT</h3>
-              <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                Compile stage manifests, bind map anchors, wire trigger flow, and direct live tactical VTT sessions.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-purple-500/20 flex items-center justify-between text-[11px] font-mono text-purple-400 font-bold">
-              <span>Enter Stage VTT ↗</span>
             </div>
           </div>
         </div>

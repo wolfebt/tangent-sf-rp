@@ -78,7 +78,7 @@ export const VisualStoryGraph = ({
   const [selectedEdgeId, setSelectedEdgeId] = useState(null);
 
   // ── DISPLAY & WORKSPACE TOGGLES ──
-  const [isInspectorOpen, setIsInspectorOpen] = useState(true);
+  const [isInspectorOpen, setIsInspectorOpen] = useState(false);
   const [isMinimapOpen, setIsMinimapOpen] = useState(true);
   const [density, setDensity] = useState('detailed'); // 'detailed' | 'compact'
   const [showHierarchy, setShowHierarchy] = useState(true);
@@ -743,7 +743,7 @@ export const VisualStoryGraph = ({
           setSelectedNodeId(null);
           setSelectedEdgeId(null);
         }
-      } else if (e.key === ']') {
+      } else if (e.key === ']' && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
         setIsInspectorOpen(prev => !prev);
       }

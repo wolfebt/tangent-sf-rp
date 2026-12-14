@@ -39,7 +39,6 @@ import { ComprehensiveUserGuideModal } from '../UI/ComprehensiveUserGuideModal';
 import { GameGroupModal } from '../Squads/SquadModal';
 import { TwoD10Icon } from '../UI/TwoD10Icon';
 import { BastionStarburstIcon } from '../UI/BastionStarburstIcon';
-import ToolbarProjectMenu from '../../pages/Foundry/StoryModule/toolbar/ToolbarProjectMenu';
 
 const formatSavedTime = (val) => {
   if (!val) return '';
@@ -410,9 +409,6 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
     if (isFoundry) {
       return (
         <div className="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-          {/* ADE Story Module Pulldown */}
-          <ToolbarProjectMenu />
-
           {/* AIME Narrative Co-Pilot Button (Only accessed from ADE section) */}
           <button
             type="button"

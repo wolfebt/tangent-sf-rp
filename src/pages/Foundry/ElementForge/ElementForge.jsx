@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useDeferredValue, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCampaign } from '../../../context/CampaignContext';
 import { useAuth } from '../../../context/AuthContext';
@@ -18,7 +18,17 @@ import EditElementModal from './EditElementModal';
 import { ArtistHubModal } from '../../../components/StoryFoundry/ArtistHubModal';
 import { AimeGuidanceFlyout } from '../../../components/StoryFoundry/AimeGuidanceFlyout';
 import { AudioService } from '../../../services/audioService';
-import { Sparkles, Palette, BookOpen, Plus, Search, Wand2, X, Upload, Download, Database, RefreshCw, ChevronDown, LayoutGrid, List, FileCode2 } from 'lucide-react';
+import { Sparkles, Palette, BookOpen, Plus, Wand2, Upload, Download, Database, RefreshCw, ChevronDown, LayoutGrid, List, FileCode2 } from 'lucide-react';
+import {
+  AdeCortexSearchToggleButton,
+  AdeCortexSearchFilterDrawer,
+  AdeCortexActiveFilterGems
+} from '../components/AdeCortexSearchFilterBar';
+import {
+  SOURCE_LABELS,
+  extractElementsCatalogFacets,
+  filterAndSortElements
+} from '../Weaver/tabs/elementsCatalogFilters';
 import { ElementCardActions } from './components/ElementCardActions';
 import { DbmBulkPinModal } from './components/DbmBulkPinModal';
 import { IngestionFrameworkModal } from './components/IngestionFrameworkModal';
@@ -31,21 +41,30 @@ import { useDBM } from '../../../context/DBMContext';
 import { useFolio } from '../../../context/FolioContext';
 import { pullElementFromOmnicortexDBM } from '../../../utils/storyAssetAdapter.js';
 import {
-  buildUnifiedAdeCatalog,
   ADE_TYPE_TO_CORTEX_COLLECTIONS,
   CORTEX_BACKED_ADE_TYPES,
   projectOmnicortexRecordToAdeElement
 } from '../../../utils/cortexAdeAssetBridge.js';
+import {
+  hydrateAdeElement,
+  yieldToMainThread
+} from '../../../utils/cortex/cortexToAdeProjector.js';
+import {
+  useUnifiedAdeCatalog,
+  buildActiveScenarioLinkIndex,
+  isElementLinkedUsingIndex,
+  stripElementMentionFromContent
+} from '../hooks/useUnifiedAdeCatalog';
 import { persistAdeElement } from '../../../utils/adeElementPersistence.js';
 import { buildArtistConceptPatch } from '../../../services/artistHubFramework';
 
 const EMPTY_ARRAY = [];
 const EMPTY_OBJ = {};
-const PAGE_BATCH_SIZE = 48;
+const PAGE_BATCH_SIZE = 36;
 
 export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSelectType, hideSidebar = false }) => {
   const navigate = useNavigate();
-  const { elementsCatalog, updateSavedElement, batchUpdateSavedElements, deleteSavedElement, toggleElementVisibility, loadPublicElements, universeState, activeScenarioId, isStoryReadOnly = false } = useCampaign();
+  const { elementsCatalog, updateSavedElement, batchUpdateSavedElements, deleteSavedElement, toggleElementVisibility, loadPublicElements, universeState, activeScenarioId, updateStory, isStoryReadOnly = false } = useCampaign();
   const { isAdmin = false } = useAuth() || {};
   const storeActiveElementType = useAdeStore((state) => state.activeElementType);
   const setStoreActiveElementType = useAdeStore((state) => state.setActiveElementType);
@@ -65,6 +84,14 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
     const normalized = normalizeElementType(nextType);
     setLocalActiveType(normalized);
     setSourceFilter('all');
+    setFilterLinkStatus('all');
+    setFilterSources([]);
+    setFilterSubtypes([]);
+    setFilterTLs([]);
+    setFilterMLs([]);
+    setFilterTags([]);
+    setFilterDirectives([]);
+    setFilterRailguards([]);
     if (setStoreActiveElementType) setStoreActiveElementType(normalized);
     if (onSelectType) onSelectType(normalized);
   };
@@ -74,6 +101,15 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
   const [isArtistHubOpen, setIsArtistHubOpen] = useState(false);
   const [selectedElement, setSelectedElement] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
+  const [isSearchDrawerOpen, setIsSearchDrawerOpen] = useState(false);
+  const [filterLinkStatus, setFilterLinkStatus] = useState('all');
+  const [filterSources, setFilterSources] = useState([]);
+  const [filterSubtypes, setFilterSubtypes] = useState([]);
+  const [filterTLs, setFilterTLs] = useState([]);
+  const [filterMLs, setFilterMLs] = useState([]);
+  const [filterTags, setFilterTags] = useState([]);
+  const [filterDirectives, setFilterDirectives] = useState([]);
+  const [filterRailguards, setFilterRailguards] = useState([]);
   const [viewMode, setViewMode] = useState(() => {
     try {
       return localStorage.getItem('tangent_ade_forge_view_mode') || 'card';
@@ -189,6 +225,7 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
         for (const normalizedElem of normalizedElements) {
           const saved = await updateSavedElement(normalizedElem.id, normalizedElem);
           if (saved !== false && saved !== null) count++;
+          if (count % 15 === 0) await yieldToMainThread();
         }
       }
     }
@@ -306,39 +343,42 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
     showToast({ type: 'success', text: `Refreshed ${updatedCount} element(s) with canonical OmniCortex DBM records!` });
   };
 
-  // Unified Cortex + Codex + Folio + MCM + Story Module Catalog
-  const unifiedCatalog = useMemo(
-    () =>
-      buildUnifiedAdeCatalog({
-        elementsCatalog: elementsCatalog || EMPTY_ARRAY,
-        dbData,
-        folioRoster: liveFolioRoster,
-        publicPersonas: livePublicPersonas
-      }),
-    [elementsCatalog, dbData, liveFolioRoster, livePublicPersonas]
+  // Scoped lightweight catalog projection for activeType only (avoids projecting all 1,100+ items on tab/view mount)
+  const typeElements = useUnifiedAdeCatalog({
+    elementsCatalog: elementsCatalog || EMPTY_ARRAY,
+    dbData,
+    folioRoster: liveFolioRoster,
+    publicPersonas: livePublicPersonas,
+    targetType: activeType,
+    skipSynthesisEnrichment: true
+  });
+
+  const deferredSearchTerm = useDeferredValue(searchTerm);
+
+  const activeScenario = useMemo(() => {
+    const list = universeState?.scenarios || [];
+    const targetId = activeScenarioId || universeState?.activeScenarioId;
+    const findNode = (nodes) => {
+      for (const n of nodes || []) {
+        if (n.id === targetId) return n;
+        if (n.children?.length) {
+          const found = findNode(n.children);
+          if (found) return found;
+        }
+      }
+      return null;
+    };
+    return findNode(list) || list[0] || null;
+  }, [universeState, activeScenarioId]);
+
+  const activeScenarioLinkIndex = useMemo(
+    () => buildActiveScenarioLinkIndex(activeScenario),
+    [activeScenario]
   );
 
-  // Pre-group elements by canonical type in a single pass so tab switching is an O(1) Map lookup
-  const elementsByTypeMap = useMemo(() => {
-    const map = new Map();
-    for (const t of ELEMENT_TYPES) {
-      map.set(t, []);
-    }
-    for (const el of unifiedCatalog) {
-      const t = normalizeElementType(el.type);
-      let bucket = map.get(t);
-      if (!bucket) {
-        bucket = [];
-        map.set(t, bucket);
-      }
-      bucket.push(el);
-    }
-    return map;
-  }, [unifiedCatalog]);
-
-  const typeElements = useMemo(
-    () => elementsByTypeMap.get(activeType) || EMPTY_ARRAY,
-    [elementsByTypeMap, activeType]
+  const isForgeElementLinked = useCallback(
+    (elem) => isElementLinkedUsingIndex(elem, activeScenarioLinkIndex),
+    [activeScenarioLinkIndex]
   );
 
   // Precompute source & subcategory counts in a single pass over typeElements
@@ -371,11 +411,61 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
     return { cortex, modulePinned, moduleLocal, publicShared, propertySub, personaSub, metaphysicsSub };
   }, [typeElements, activeType]);
 
-  // Filter & sort elements by source scope, subcategory, search term, and sort order
+  const catalogFacets = useMemo(
+    () => extractElementsCatalogFacets(typeElements, isForgeElementLinked),
+    [typeElements, isForgeElementLinked]
+  );
+
+  const toggleFacetValue = useCallback((setter, value) => {
+    setter((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
+  }, []);
+
+  const clearAllCortexFilters = useCallback(() => {
+    setSearchTerm('');
+    setSourceFilter('all');
+    setFilterLinkStatus('all');
+    setFilterSources([]);
+    setFilterSubtypes([]);
+    setFilterTLs([]);
+    setFilterMLs([]);
+    setFilterTags([]);
+    setFilterDirectives([]);
+    setFilterRailguards([]);
+    if (activeType === 'Property' && setActivePropertySubcategory) setActivePropertySubcategory('all');
+    if (activeType === 'Persona' && setActivePersonaSource) setActivePersonaSource('all');
+    if (activeType === 'Metaphysics' && setActiveMetaphysicsSubcategory) setActiveMetaphysicsSubcategory('all');
+  }, [activeType, setActivePropertySubcategory, setActivePersonaSource, setActiveMetaphysicsSubcategory]);
+
+  const activeSubcategoryFilter =
+    activeType === 'Property'
+      ? activePropertySubcategory
+      : activeType === 'Persona'
+        ? activePersonaSource
+        : activeType === 'Metaphysics'
+          ? activeMetaphysicsSubcategory
+          : 'all';
+
+  const activePopoverFacetCount =
+    (filterLinkStatus !== 'all' ? 1 : 0) +
+    filterSources.length +
+    filterSubtypes.length +
+    filterTLs.length +
+    filterMLs.length +
+    filterTags.length +
+    filterDirectives.length +
+    filterRailguards.length;
+
+  const hasSearchQuery = Boolean(searchTerm.trim());
+  const totalActiveFilterCount =
+    activePopoverFacetCount +
+    (hasSearchQuery ? 1 : 0) +
+    (sourceFilter !== 'all' ? 1 : 0) +
+    (activeSubcategoryFilter !== 'all' ? 1 : 0);
+
+  // Filter & sort elements by source scope, subcategory, Cortex facets, search term, and sort order
   const filteredElements = useMemo(() => {
-    const q = searchTerm.trim().toLowerCase();
     const isCortexType = CORTEX_BACKED_ADE_TYPES.has(activeType);
-    const list = typeElements.filter((el) => {
+    const preScoped = typeElements.filter((el) => {
       if (sourceFilter === 'module') {
         if (isCortexType ? !el.isPinnedToModule : (el.isCortexAsset || el.isFolioPersona)) return false;
       }
@@ -397,53 +487,291 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
         if (mSub !== activeMetaphysicsSubcategory) return false;
       }
 
-      if (q) {
-        const haystack = el.searchHaystack || [
-          el.title,
-          el.name,
-          el.dbmCategory,
-          el.propertySubcategory,
-          el.metaphysicsSubcategory,
-          el.fields?.oneLinePitch,
-          el.fields?.summary,
-          el.fields?.archetype,
-          el.fields?.discipline,
-          el.fields?.faction_type,
-          el.fields?.tags,
-          el.fields?.keywords,
-          el.content
-        ]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
-
       return true;
     });
 
-    if (sortBy === 'name_desc') {
-      return [...list].sort((a, b) => String(b.title || b.name || '').localeCompare(String(a.title || a.name || '')));
-    }
-    if (sortBy === 'updated') {
-      return [...list].sort((a, b) => {
-        const tsA = Date.parse(a.updatedAt || a.createdAt || '') || 0;
-        const tsB = Date.parse(b.updatedAt || b.createdAt || '') || 0;
-        if (tsB !== tsA) return tsB - tsA;
-        return String(a.title || a.name || '').localeCompare(String(b.title || b.name || ''));
+    return filterAndSortElements(
+      preScoped,
+      {
+        search: deferredSearchTerm,
+        linkStatus: filterLinkStatus,
+        filterSources,
+        filterSubtypes,
+        filterTLs,
+        filterMLs,
+        filterTags,
+        filterDirectives,
+        filterRailguards,
+        sortBy
+      },
+      isForgeElementLinked
+    );
+  }, [
+    typeElements,
+    sourceFilter,
+    activeType,
+    activePropertySubcategory,
+    activePersonaSource,
+    activeMetaphysicsSubcategory,
+    deferredSearchTerm,
+    filterLinkStatus,
+    filterSources,
+    filterSubtypes,
+    filterTLs,
+    filterMLs,
+    filterTags,
+    filterDirectives,
+    filterRailguards,
+    sortBy,
+    isForgeElementLinked
+  ]);
+
+  const forgeFacetSections = useMemo(() => {
+    const sections = [];
+    if (activeScenario) {
+      sections.push({
+        id: 'linkStatus',
+        label: 'Link Status',
+        type: 'pills',
+        tone: 'cyan',
+        emptyHidden: false,
+        options: [
+          { id: 'linked', label: 'Linked', pillLabel: `Linked (${catalogFacets.linkCounts.linked})`, count: catalogFacets.linkCounts.linked },
+          { id: 'unlinked', label: 'Unlinked', pillLabel: `Unlinked (${catalogFacets.linkCounts.unlinked})`, count: catalogFacets.linkCounts.unlinked }
+        ],
+        selected: filterLinkStatus !== 'all' ? [filterLinkStatus] : [],
+        onToggle: (id) => setFilterLinkStatus((prev) => (prev === id ? 'all' : id)),
+        onClear: () => setFilterLinkStatus('all')
       });
     }
-    if (sortBy === 'origin') {
-      const originRank = (el) =>
-        el.isPinnedToModule ? 0 : (!el.isCortexAsset && !el.isFolioPersona ? 1 : el.isFolioPersona ? 2 : 3);
-      return [...list].sort((a, b) => {
-        const rankDiff = originRank(a) - originRank(b);
-        if (rankDiff !== 0) return rankDiff;
-        return String(a.title || a.name || '').localeCompare(String(b.title || b.name || ''));
+    sections.push(
+      {
+        id: 'sources',
+        label: 'Source',
+        type: 'checkboxes',
+        tone: 'cyan',
+        options: catalogFacets.sources,
+        selected: filterSources,
+        onToggle: (id) => toggleFacetValue(setFilterSources, id),
+        onClear: () => setFilterSources([])
+      },
+      {
+        id: 'subtypes',
+        label: 'Subtype / Category',
+        type: 'checkboxes',
+        tone: 'purple',
+        options: catalogFacets.subtypes,
+        selected: filterSubtypes,
+        onToggle: (id) => toggleFacetValue(setFilterSubtypes, id),
+        onClear: () => setFilterSubtypes([])
+      },
+      {
+        id: 'techLevels',
+        label: 'Tech Level (TL)',
+        type: 'pills',
+        tone: 'amber',
+        options: catalogFacets.techLevels.map((tl) => ({
+          id: tl.id,
+          label: `TL ${tl.id}`,
+          pillLabel: `TL ${tl.id} (${tl.count})`,
+          count: tl.count
+        })),
+        selected: filterTLs,
+        onToggle: (id) => toggleFacetValue(setFilterTLs, id),
+        onClear: () => setFilterTLs([])
+      },
+      {
+        id: 'metaLevels',
+        label: 'Meta Level (ML)',
+        type: 'pills',
+        tone: 'purple',
+        options: catalogFacets.metaLevels.map((ml) => ({
+          id: ml.id,
+          label: `ML ${ml.id}`,
+          pillLabel: `ML ${ml.id} (${ml.count})`,
+          count: ml.count
+        })),
+        selected: filterMLs,
+        onToggle: (id) => toggleFacetValue(setFilterMLs, id),
+        onClear: () => setFilterMLs([])
+      },
+      {
+        id: 'tags',
+        label: 'Tags & Creators',
+        type: 'checkboxes',
+        tone: 'emerald',
+        icon: 'tag',
+        options: catalogFacets.tags,
+        selected: filterTags,
+        onToggle: (id) => toggleFacetValue(setFilterTags, id),
+        onClear: () => setFilterTags([])
+      },
+      {
+        id: 'directives',
+        label: 'Directives (+Keywords)',
+        type: 'checkboxes',
+        tone: 'amber',
+        options: catalogFacets.directives || [],
+        selected: filterDirectives,
+        onToggle: (id) => toggleFacetValue(setFilterDirectives, id),
+        onClear: () => setFilterDirectives([])
+      },
+      {
+        id: 'railguards',
+        label: 'Railguards (-Keywords)',
+        type: 'checkboxes',
+        tone: 'rose',
+        options: catalogFacets.railguards || [],
+        selected: filterRailguards,
+        onToggle: (id) => toggleFacetValue(setFilterRailguards, id),
+        onClear: () => setFilterRailguards([])
+      }
+    );
+    return sections;
+  }, [
+    activeScenario,
+    catalogFacets,
+    filterLinkStatus,
+    filterSources,
+    filterSubtypes,
+    filterTLs,
+    filterMLs,
+    filterTags,
+    filterDirectives,
+    filterRailguards,
+    toggleFacetValue
+  ]);
+
+  const forgeFilterGems = useMemo(() => {
+    const list = [];
+    if (hasSearchQuery) {
+      list.push({
+        key: 'search',
+        label: `"${searchTerm.trim()}"`,
+        tone: 'slate',
+        removeAriaLabel: 'Remove search filter',
+        onRemove: () => setSearchTerm('')
       });
     }
-    return [...list].sort((a, b) => String(a.title || a.name || '').localeCompare(String(b.title || b.name || '')));
-  }, [typeElements, sourceFilter, activeType, activePropertySubcategory, activePersonaSource, activeMetaphysicsSubcategory, searchTerm, sortBy]);
+    if (sourceFilter !== 'all') {
+      list.push({
+        key: 'sourceScope',
+        label: SOURCE_LABELS[sourceFilter] || sourceFilter,
+        tone: 'cyan',
+        removeAriaLabel: 'Remove quick source filter',
+        onRemove: () => setSourceFilter('all')
+      });
+    }
+    if (activeSubcategoryFilter !== 'all') {
+      const subMatch =
+        PROPERTY_SUBCATEGORIES.find((s) => s.id === activeSubcategoryFilter) ||
+        PERSONA_SUBCATEGORIES.find((s) => s.id === activeSubcategoryFilter) ||
+        METAPHYSICS_SUBCATEGORIES.find((s) => s.id === activeSubcategoryFilter);
+      const subLabel = subMatch?.label || activeSubcategoryFilter;
+      list.push({
+        key: 'subcatScope',
+        label: subLabel,
+        tone: 'amber',
+        removeAriaLabel: 'Remove subcategory filter',
+        onRemove: () => {
+          if (activeType === 'Property' && setActivePropertySubcategory) setActivePropertySubcategory('all');
+          if (activeType === 'Persona' && setActivePersonaSource) setActivePersonaSource('all');
+          if (activeType === 'Metaphysics' && setActiveMetaphysicsSubcategory) setActiveMetaphysicsSubcategory('all');
+        }
+      });
+    }
+    if (filterLinkStatus !== 'all') {
+      list.push({
+        key: 'linkStatus',
+        label: filterLinkStatus === 'linked' ? 'Linked' : 'Unlinked',
+        tone: 'cyan',
+        removeAriaLabel: 'Remove link status filter',
+        onRemove: () => setFilterLinkStatus('all')
+      });
+    }
+    filterSources.forEach((src) => {
+      list.push({
+        key: `src_${src}`,
+        label: SOURCE_LABELS[src] || src,
+        tone: 'cyan',
+        removeAriaLabel: `Remove source filter ${SOURCE_LABELS[src] || src}`,
+        onRemove: () => toggleFacetValue(setFilterSources, src)
+      });
+    });
+    filterSubtypes.forEach((sub) => {
+      list.push({
+        key: `sub_${sub}`,
+        label: sub,
+        tone: 'purple',
+        removeAriaLabel: `Remove subtype filter ${sub}`,
+        onRemove: () => toggleFacetValue(setFilterSubtypes, sub)
+      });
+    });
+    filterTLs.forEach((tl) => {
+      list.push({
+        key: `tl_${tl}`,
+        label: `TL ${tl}`,
+        tone: 'amber',
+        removeAriaLabel: `Remove TL ${tl} filter`,
+        onRemove: () => toggleFacetValue(setFilterTLs, tl)
+      });
+    });
+    filterMLs.forEach((ml) => {
+      list.push({
+        key: `ml_${ml}`,
+        label: `ML ${ml}`,
+        tone: 'purple',
+        removeAriaLabel: `Remove ML ${ml} filter`,
+        onRemove: () => toggleFacetValue(setFilterMLs, ml)
+      });
+    });
+    filterTags.forEach((tag) => {
+      list.push({
+        key: `tag_${tag}`,
+        label: tag,
+        tone: 'emerald',
+        removeAriaLabel: `Remove tag filter ${tag}`,
+        onRemove: () => toggleFacetValue(setFilterTags, tag)
+      });
+    });
+    filterDirectives.forEach((kw) => {
+      list.push({
+        key: `dir_${kw}`,
+        label: `+${kw}`,
+        tone: 'amber',
+        removeAriaLabel: `Remove directive filter ${kw}`,
+        onRemove: () => toggleFacetValue(setFilterDirectives, kw)
+      });
+    });
+    filterRailguards.forEach((kw) => {
+      list.push({
+        key: `rg_${kw}`,
+        label: `-${kw}`,
+        tone: 'rose',
+        removeAriaLabel: `Remove railguard filter ${kw}`,
+        onRemove: () => toggleFacetValue(setFilterRailguards, kw)
+      });
+    });
+    return list;
+  }, [
+    hasSearchQuery,
+    searchTerm,
+    sourceFilter,
+    activeSubcategoryFilter,
+    activeType,
+    filterLinkStatus,
+    filterSources,
+    filterSubtypes,
+    filterTLs,
+    filterMLs,
+    filterTags,
+    filterDirectives,
+    filterRailguards,
+    setActivePropertySubcategory,
+    setActivePersonaSource,
+    setActiveMetaphysicsSubcategory,
+    toggleFacetValue
+  ]);
 
   // Progressive windowed rendering for large catalogs (e.g., Property 800+, Metaphysics 200+)
   const [visibleLimit, setVisibleLimit] = useState(PAGE_BATCH_SIZE);
@@ -452,7 +780,23 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
 
   useEffect(() => {
     setVisibleLimit(PAGE_BATCH_SIZE);
-  }, [activeType, sourceFilter, activePropertySubcategory, activePersonaSource, activeMetaphysicsSubcategory, searchTerm]);
+  }, [
+    activeType,
+    sourceFilter,
+    activePropertySubcategory,
+    activePersonaSource,
+    activeMetaphysicsSubcategory,
+    deferredSearchTerm,
+    filterLinkStatus,
+    filterSources,
+    filterSubtypes,
+    filterTLs,
+    filterMLs,
+    filterTags,
+    filterDirectives,
+    filterRailguards,
+    sortBy
+  ]);
 
   useEffect(() => {
     const node = loadMoreRef.current;
@@ -526,21 +870,62 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
     }
   };
 
-  const activeScenario = useMemo(() => {
-    const list = universeState?.scenarios || [];
-    const targetId = activeScenarioId || universeState?.activeScenarioId;
-    const findNode = (nodes) => {
-      for (const n of nodes || []) {
-        if (n.id === targetId) return n;
-        if (n.children?.length) {
-          const found = findNode(n.children);
-          if (found) return found;
+  const handleToggleScenarioLink = useCallback(
+    (elem, shouldLink) => {
+      if (isStoryReadOnly || typeof updateStory !== 'function' || !activeScenario?.id || !elem) return;
+      const elemIds = [elem.id, elem.moduleElementId].filter(Boolean);
+      const primaryId = elem.id || elem.moduleElementId;
+      if (!primaryId) return;
+
+      const existingLinked = Array.isArray(activeScenario.linkedElements) ? activeScenario.linkedElements : [];
+      const existingHub = Array.isArray(activeScenario.assetHub) ? activeScenario.assetHub : [];
+
+      if (shouldLink) {
+        const nextLinked = elemIds.some((id) => existingLinked.includes(id))
+          ? existingLinked
+          : [...existingLinked, primaryId];
+        const alreadyInHub = existingHub.some((entry) => {
+          const assetId = typeof entry === 'string' ? entry : entry?.assetId;
+          return assetId && elemIds.includes(assetId);
+        });
+        const nextHub = alreadyInHub
+          ? existingHub
+          : [
+              ...existingHub,
+              {
+                assetId: primaryId,
+                assetTitle: elem.title || elem.name || 'Untitled',
+                assetType: elem.type || 'Element',
+                importance: 'typical',
+                annotation: ''
+              }
+            ];
+        updateStory(activeScenario.id, {
+          linkedElements: nextLinked,
+          assetHub: nextHub
+        });
+        showToast({ type: 'success', text: `Linked "${elem.title || elem.name}" to ${activeScenario.title || 'Active Scenario'}` });
+      } else {
+        const nextLinked = existingLinked.filter((id) => !elemIds.includes(id));
+        const nextHub = existingHub.filter((entry) => {
+          const assetId = typeof entry === 'string' ? entry : entry?.assetId;
+          return !assetId || !elemIds.includes(assetId);
+        });
+        const patch = {
+          linkedElements: nextLinked,
+          assetHub: nextHub
+        };
+        const currentContent = String(activeScenario.content || '');
+        const strippedContent = stripElementMentionFromContent(currentContent, elem);
+        if (strippedContent !== currentContent) {
+          patch.content = strippedContent;
         }
+        updateStory(activeScenario.id, patch);
+        showToast({ type: 'info', text: `Unlinked "${elem.title || elem.name}" from ${activeScenario.title || 'Active Scenario'}` });
       }
-      return null;
-    };
-    return findNode(list) || list[0] || null;
-  }, [universeState, activeScenarioId]);
+    },
+    [isStoryReadOnly, updateStory, activeScenario]
+  );
 
   const handleCreateNew = () => {
     if (isStoryReadOnly) {
@@ -611,11 +996,12 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
   };
 
   const handleEdit = (el) => {
+    const hydrated = hydrateAdeElement(el, dbData) || el;
     setModalInitialMode('sheet');
     setModalInitialSeedTab('spark');
     setSelectedElement({
-      ...el,
-      type: normalizeElementType(el.type)
+      ...hydrated,
+      type: normalizeElementType(hydrated.type)
     });
     setIsEditModalOpen(true);
   };
@@ -682,16 +1068,18 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
   };
 
   const handleExportAimeAsset = (el) => {
-    downloadAimeAssetFile(el);
+    const hydrated = hydrateAdeElement(el, dbData) || el;
+    downloadAimeAssetFile(hydrated);
     showToast({
       type: 'success',
-      text: `Exported ${el.title || el.name} as portable ${getElementFileExtension(el.type, el.propertySubcategory)} asset!`
+      text: `Exported ${hydrated.title || hydrated.name} as portable ${getElementFileExtension(hydrated.type, hydrated.propertySubcategory)} asset!`
     });
   };
 
   const handleExportMarkdownAsset = (el) => {
-    downloadElementMarkdownFile({ ...el, name: el.title || el.name });
-    showToast({ type: 'info', text: `Exported ${el.title || el.name} to ELEMENTS.md markdown.` });
+    const hydrated = hydrateAdeElement(el, dbData) || el;
+    downloadElementMarkdownFile({ ...hydrated, name: hydrated.title || hydrated.name });
+    showToast({ type: 'info', text: `Exported ${hydrated.title || hydrated.name} to ELEMENTS.md markdown.` });
   };
 
   const handleDeleteDraftAsset = async (el) => {
@@ -810,28 +1198,15 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
           </div>
 
           <div className="flex flex-wrap gap-2.5 items-center">
-            {/* Search & View Mode Switcher (Folio-style) */}
+            {/* Search & View Mode Switcher */}
             <div className="flex items-center gap-2 self-stretch sm:self-auto min-w-0 flex-wrap sm:flex-nowrap">
-              <div className="relative flex-1 sm:w-64">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-                <input
-                  type="text"
-                  placeholder={`Search ${activeType.toLowerCase()}...`}
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 hover:border-slate-700 focus:border-cyan-500 rounded-xl pl-9 pr-7 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none transition-colors font-mono"
-                />
-                {searchTerm && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchTerm('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 cursor-pointer"
-                    title="Clear search"
-                  >
-                    <X size={12} />
-                  </button>
-                )}
-              </div>
+              <AdeCortexSearchToggleButton
+                isOpen={isSearchDrawerOpen}
+                onToggle={() => setIsSearchDrawerOpen((prev) => !prev)}
+                activeFilterCount={totalActiveFilterCount}
+                accent="amber"
+                controlsId="forge-search-drawer"
+              />
 
               <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
                 <button
@@ -855,19 +1230,6 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                   <List size={14} aria-hidden="true" />
                 </button>
               </div>
-
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                aria-label="Sort elements"
-                className="bg-slate-950 border border-slate-800 hover:border-slate-700 focus:border-cyan-500 rounded-xl px-2.5 py-1.5 text-[11px] font-mono text-slate-300 outline-none cursor-pointer shrink-0"
-                title="Sort elements"
-              >
-                <option value="name_asc">Sort: A → Z</option>
-                <option value="name_desc">Sort: Z → A</option>
-                <option value="updated">Sort: Updated</option>
-                <option value="origin">Sort: Module First</option>
-              </select>
             </div>
 
             {/* Standard Primary Create Button */}
@@ -1077,6 +1439,48 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
               }}
             />
           </div>
+        </div>
+
+        {/* Collapsible OmniCortex Search & Dynamic Multi-Select Filters Drawer */}
+        <div className="mb-3 rounded-2xl border border-slate-800/80 shadow-lg shrink-0 relative z-20 empty:hidden">
+          <AdeCortexSearchFilterDrawer
+            id="forge-search-drawer"
+            isOpen={isSearchDrawerOpen}
+            onClose={() => setIsSearchDrawerOpen(false)}
+            searchTerm={searchTerm}
+            onSearchChange={setSearchTerm}
+            searchPlaceholder={`Search ${activeType.toLowerCase()}...`}
+            facetSections={forgeFacetSections}
+            activePopoverFilterCount={activePopoverFacetCount}
+            onClearAllFilters={clearAllCortexFilters}
+            onResetAll={clearAllCortexFilters}
+            hasAnyActiveFilter={totalActiveFilterCount > 0}
+            sortBy={sortBy}
+            onSortChange={setSortBy}
+            sortAriaLabel="Sort elements"
+            sortOptions={[
+              { value: 'name_asc', label: 'Sort: A → Z' },
+              { value: 'name_desc', label: 'Sort: Z → A' },
+              { value: 'updated', label: 'Sort: Updated' },
+              { value: 'origin', label: 'Sort: Module First' },
+              { value: 'tl_desc', label: 'Tech Level (High → Low)' },
+              { value: 'tl_asc', label: 'Tech Level (Low → High)' },
+              { value: 'ml_desc', label: 'Meta Level (High → Low)' },
+              { value: 'ml_asc', label: 'Meta Level (Low → High)' },
+              { value: 'linked_first', label: 'Linked First' }
+            ]}
+            accent="amber"
+          />
+
+          <AdeCortexActiveFilterGems
+            testId="forge-active-filter-gems"
+            gems={forgeFilterGems}
+            filteredCount={filteredElements.length}
+            totalCount={typeElements.length}
+            itemLabel={`${activeType.toLowerCase()} elements`}
+            onClearAll={clearAllCortexFilters}
+            clearAllLabel="Clear All Filters"
+          />
         </div>
 
         {/* Scrollable Catalog Area (Filters + Assets scroll together) */}
@@ -1409,7 +1813,7 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
             <>
               {viewMode === 'card' ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 auto-rows-max pb-6">
-                  {visibleElements.map(el => {
+                  {visibleElements.map((el, idx) => {
                     const subLabel =
                       el.type === 'Property'
                         ? (el.propertySubcategory || inferPropertySubcategory(el)).toUpperCase()
@@ -1419,11 +1823,14 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                         ? (el.isFolioPersona ? 'FOLIO' : el.dbmCategory === 'modular_characters' ? 'MCM' : 'STORY')
                         : (el.dbmCategory ? el.dbmCategory.toUpperCase() : '');
                     const previewPitch = el.fields?.oneLinePitch || el.fields?.summary || el.previewText || '';
+                    const linkedToScenario = isElementLinkedUsingIndex(el, activeScenarioLinkIndex);
 
                     return (
                     <div 
                       key={el.id} 
-                      className="bg-slate-900/80 border border-slate-700/50 rounded-2xl p-5 hover:border-amber-500/50 hover:bg-slate-800/80 hover:shadow-[0_8px_24px_rgba(245,158,11,0.1)] transition-colors duration-150 flex flex-col justify-between group cursor-pointer"
+                      className={`bg-slate-900/80 border rounded-2xl p-5 hover:border-amber-500/50 hover:bg-slate-800/80 hover:shadow-[0_8px_24px_rgba(245,158,11,0.1)] transition-colors duration-150 flex flex-col justify-between group cursor-pointer ${
+                        linkedToScenario ? 'border-cyan-500/50' : 'border-slate-700/50'
+                      } ${idx >= 12 ? 'ade-card-deferred' : ''}`}
                       onClick={() => handleEdit(el)}
                     >
                       <div>
@@ -1484,6 +1891,8 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                           el={el}
                           variant="card"
                           isStoryReadOnly={isStoryReadOnly}
+                          isLinkedToScenario={linkedToScenario}
+                          onToggleScenarioLink={typeof updateStory === 'function' && activeScenario?.id ? handleToggleScenarioLink : undefined}
                           onTogglePin={handleTogglePinToModule}
                           onOpenFolio={handleOpenFolioAsset}
                           onOpenCodex={handleOpenCodexAsset}
@@ -1514,7 +1923,7 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-800/60">
-                        {visibleElements.map(el => {
+                        {visibleElements.map((el, idx) => {
                           const subLabel =
                             el.type === 'Property'
                               ? (el.propertySubcategory || inferPropertySubcategory(el)).toUpperCase()
@@ -1524,12 +1933,13 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                               ? (el.isFolioPersona ? 'FOLIO' : el.dbmCategory === 'modular_characters' ? 'MCM' : 'STORY')
                               : (el.dbmCategory ? el.dbmCategory.toUpperCase() : (el.type || activeType).toUpperCase());
                           const previewPitch = el.fields?.oneLinePitch || el.fields?.summary || el.previewText || '';
+                          const linkedToScenario = isElementLinkedUsingIndex(el, activeScenarioLinkIndex);
 
                           return (
                             <tr
                               key={el.id}
                               onClick={() => handleEdit(el)}
-                              className="hover:bg-slate-800/40 transition-colors cursor-pointer group"
+                              className={`hover:bg-slate-800/40 transition-colors cursor-pointer group ${idx >= 16 ? 'ade-row-deferred' : ''}`}
                             >
                               <td className="py-3 px-4 font-bold text-white uppercase group-hover:text-amber-300 transition-colors min-w-[180px]">
                                 <div className="flex items-start gap-2">
@@ -1590,6 +2000,8 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
                                   el={el}
                                   variant="table"
                                   isStoryReadOnly={isStoryReadOnly}
+                                  isLinkedToScenario={linkedToScenario}
+                                  onToggleScenarioLink={typeof updateStory === 'function' && activeScenario?.id ? handleToggleScenarioLink : undefined}
                                   onTogglePin={handleTogglePinToModule}
                                   onOpenFolio={handleOpenFolioAsset}
                                   onOpenCodex={handleOpenCodexAsset}

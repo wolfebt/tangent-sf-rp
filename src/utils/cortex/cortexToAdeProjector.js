@@ -19,6 +19,7 @@ import {
   CORTEX_PROPERTY_COLLECTIONS,
   CORTEX_METAPHYSICS_COLLECTIONS,
   COLLECTION_TO_ADE_TYPE,
+  ADE_TYPE_TO_CORTEX_COLLECTIONS,
   COLLECTION_TO_CODEX_MATRIX,
   toText,
   pickLorebookFieldsFromRecord,
@@ -40,13 +41,37 @@ import {
 } from '../omnicortexDisplayResolvers.js';
 
 const projectedCortexWeakCache = new WeakMap();
+const projectedCortexLiteWeakCache = new WeakMap();
 const projectedFolioWeakCache = new WeakMap();
+const projectedFolioLiteWeakCache = new WeakMap();
 const normalizedModuleWeakCache = new WeakMap();
+const normalizedModuleLiteWeakCache = new WeakMap();
 const EMPTY_SYNTH_SENTINEL = Object.freeze([]);
+const EMPTY_SYNTH_DESCRIPTORS = Object.freeze({
+  entries: EMPTY_SYNTH_SENTINEL,
+  markdownSection: '',
+  summaryText: '',
+  architectureText: '',
+  attireText: '',
+  sceneryText: '',
+  characterText: ''
+});
 const CANONICAL_EMPTY_ARRAY = Object.freeze([]);
 const CANONICAL_EMPTY_OBJECT = Object.freeze({});
 const UNIFIED_LRU_LIMIT = 4;
+const SCOPED_LRU_LIMIT = 12;
 const unifiedCatalogLru = [];
+const scopedCatalogLru = [];
+
+/**
+ * Yields control back to the browser main thread for long batch loops (INP protection).
+ */
+export function yieldToMainThread() {
+  if (typeof globalThis !== 'undefined' && globalThis.scheduler && typeof globalThis.scheduler.yield === 'function') {
+    return globalThis.scheduler.yield();
+  }
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
 
 function resolveSynthCacheKey(synthesisCatalog) {
   return Array.isArray(synthesisCatalog) && synthesisCatalog.length > 0
@@ -56,13 +81,16 @@ function resolveSynthCacheKey(synthesisCatalog) {
 
 /**
  * Projects a single OmniCortex / Codex record into a canonical ADE ElementRecord,
- * embedding any matching CRISP Visual Synthesis descriptors directly into the asset's content and fields.
+ * embedding any matching CRISP Visual Synthesis descriptors directly into the asset's content and fields
+ * unless options.skipSynthesisEnrichment is true (lightweight catalog browsing mode).
  */
 export function projectOmnicortexRecordToAdeElement(record, collectionKey, options = {}) {
   if (!record || typeof record !== 'object' || !collectionKey) return null;
 
-  const synthKey = resolveSynthCacheKey(options.synthesisCatalog);
-  let bySynth = projectedCortexWeakCache.get(record);
+  const skipSynthesis = Boolean(options.skipSynthesisEnrichment);
+  const cacheRoot = skipSynthesis ? projectedCortexLiteWeakCache : projectedCortexWeakCache;
+  const synthKey = skipSynthesis ? EMPTY_SYNTH_SENTINEL : resolveSynthCacheKey(options.synthesisCatalog);
+  let bySynth = cacheRoot.get(record);
   let byCol = bySynth?.get(synthKey);
   if (byCol && byCol.has(collectionKey)) {
     return byCol.get(collectionKey);
@@ -75,7 +103,9 @@ export function projectOmnicortexRecordToAdeElement(record, collectionKey, optio
   const title = String(record.name || record.title || 'Untitled Cortex Asset').trim();
   const codexMatrixId = COLLECTION_TO_CODEX_MATRIX[collectionKey] || null;
   const baseLorebook = pickLorebookFieldsFromRecord(record);
-  const synthesis = resolveSynthesisDescriptorsForAsset(record, collectionKey, options.synthesisCatalog);
+  const synthesis = skipSynthesis
+    ? EMPTY_SYNTH_DESCRIPTORS
+    : resolveSynthesisDescriptorsForAsset(record, collectionKey, options.synthesisCatalog);
 
   let fields = {
     ...baseLorebook,
@@ -398,14 +428,15 @@ export function projectOmnicortexRecordToAdeElement(record, collectionKey, optio
       ? record.tags
       : (record.keywords ? String(record.keywords).split(',').map(s => s.trim()).filter(Boolean) : []),
     cortexRaw: record,
-    updatedAt: record.updatedAt || null
+    updatedAt: record.updatedAt || null,
+    ...(skipSynthesis ? { isLightweightProjection: true } : {})
   };
   projected.searchHaystack = buildSearchHaystack(projected);
 
-  let nextBySynth = projectedCortexWeakCache.get(record);
+  let nextBySynth = cacheRoot.get(record);
   if (!nextBySynth) {
     nextBySynth = new WeakMap();
-    projectedCortexWeakCache.set(record, nextBySynth);
+    cacheRoot.set(record, nextBySynth);
   }
   let nextByCol = nextBySynth.get(synthKey);
   if (!nextByCol) {
@@ -419,12 +450,15 @@ export function projectOmnicortexRecordToAdeElement(record, collectionKey, optio
 
 /**
  * Projects a Persona Folio character record into a live ADE Persona element,
- * embedding matching CRISP Visual Synthesis descriptors (occupation, faction attire, origin scenery) into its content and fields.
+ * embedding matching CRISP Visual Synthesis descriptors (occupation, faction attire, origin scenery) into its content and fields
+ * unless options.skipSynthesisEnrichment is true.
  */
 export function projectFolioPersonaToAdeElement(folioChar, options = {}) {
   if (!folioChar || typeof folioChar !== 'object') return null;
-  const synthKey = resolveSynthCacheKey(options.synthesisCatalog);
-  const existingBySynth = projectedFolioWeakCache.get(folioChar);
+  const skipSynthesis = Boolean(options.skipSynthesisEnrichment);
+  const cacheRoot = skipSynthesis ? projectedFolioLiteWeakCache : projectedFolioWeakCache;
+  const synthKey = skipSynthesis ? EMPTY_SYNTH_SENTINEL : resolveSynthCacheKey(options.synthesisCatalog);
+  const existingBySynth = cacheRoot.get(folioChar);
   if (existingBySynth && existingBySynth.has(synthKey)) {
     return existingBySynth.get(synthKey);
   }
@@ -442,7 +476,9 @@ export function projectFolioPersonaToAdeElement(folioChar, options = {}) {
   const faction = folioChar['char-faction'] || '';
   const archetype = folioChar['char-archetype'] || folioChar['char-concept'] || '';
   const autoPitch = [species, occu, faction ? `(${faction})` : ''].filter(Boolean).join(' • ');
-  const synthesis = resolveSynthesisDescriptorsForAsset(folioChar, 'folio', options.synthesisCatalog);
+  const synthesis = skipSynthesis
+    ? EMPTY_SYNTH_DESCRIPTORS
+    : resolveSynthesisDescriptorsForAsset(folioChar, 'folio', options.synthesisCatalog);
   const enrichedContent = appendSynthesisToContent(converted.content || '', synthesis.markdownSection);
   const resolvedPitch = folioChar.summary || folioChar['char-concept'] || autoPitch || 'Persona Folio Character Sheet';
   const vttUnitData = converted.vttUnitData || buildVttUnitFromPersona(folioChar, { uniqueInstance: false });
@@ -476,14 +512,15 @@ export function projectFolioPersonaToAdeElement(folioChar, options = {}) {
       roleInStory: folioChar.role || 'Operative / Protagonist',
       relationships: folioChar.keyRelationships || '',
       ...(synthesis.summaryText ? { visualSynthesis: synthesis.summaryText } : {})
-    }
+    },
+    ...(skipSynthesis ? { isLightweightProjection: true } : {})
   };
   projected.searchHaystack = buildSearchHaystack(projected);
 
-  let nextBySynth = projectedFolioWeakCache.get(folioChar);
+  let nextBySynth = cacheRoot.get(folioChar);
   if (!nextBySynth) {
     nextBySynth = new WeakMap();
-    projectedFolioWeakCache.set(folioChar, nextBySynth);
+    cacheRoot.set(folioChar, nextBySynth);
   }
   nextBySynth.set(synthKey, projected);
 
@@ -492,12 +529,15 @@ export function projectFolioPersonaToAdeElement(folioChar, options = {}) {
 
 /**
  * Normalizes a campaign-local ADE element (e.g. migrating legacy 'Item' or 'Technology' to 'Property'),
- * and embeds any matching CRISP Visual Synthesis descriptors into its content and fields.
+ * and embeds any matching CRISP Visual Synthesis descriptors into its content and fields
+ * unless options.skipSynthesisEnrichment is true.
  */
 export function normalizeStoryModuleElement(el, options = {}) {
   if (!el || typeof el !== 'object') return null;
-  const synthKey = resolveSynthCacheKey(options.synthesisCatalog);
-  const existingBySynth = normalizedModuleWeakCache.get(el);
+  const skipSynthesis = Boolean(options.skipSynthesisEnrichment);
+  const cacheRoot = skipSynthesis ? normalizedModuleLiteWeakCache : normalizedModuleWeakCache;
+  const synthKey = skipSynthesis ? EMPTY_SYNTH_SENTINEL : resolveSynthCacheKey(options.synthesisCatalog);
+  const existingBySynth = cacheRoot.get(el);
   if (existingBySynth && existingBySynth.has(synthKey)) {
     return existingBySynth.get(synthKey);
   }
@@ -560,33 +600,37 @@ export function normalizeStoryModuleElement(el, options = {}) {
     };
   }
 
-  const synthType = next.type || canonicalType;
-  const synthContextKey =
-    synthType === 'Faction'
-      ? 'factions'
-      : synthType === 'Property'
-      ? (next.propertySubcategory || 'gear')
-      : synthType.toLowerCase();
-  const synthesis = resolveSynthesisDescriptorsForAsset(
-    { ...next, ...(next.fields || {}) },
-    synthContextKey,
-    options.synthesisCatalog
-  );
-  if (synthesis.markdownSection) {
-    next.content = appendSynthesisToContent(next.content || '', synthesis.markdownSection);
-    next.fields = {
-      ...(next.fields || {}),
-      visualSynthesis: next.fields?.visualSynthesis || synthesis.summaryText
-    };
+  if (!skipSynthesis) {
+    const synthType = next.type || canonicalType;
+    const synthContextKey =
+      synthType === 'Faction'
+        ? 'factions'
+        : synthType === 'Property'
+        ? (next.propertySubcategory || 'gear')
+        : synthType.toLowerCase();
+    const synthesis = resolveSynthesisDescriptorsForAsset(
+      { ...next, ...(next.fields || {}) },
+      synthContextKey,
+      options.synthesisCatalog
+    );
+    if (synthesis.markdownSection) {
+      next.content = appendSynthesisToContent(next.content || '', synthesis.markdownSection);
+      next.fields = {
+        ...(next.fields || {}),
+        visualSynthesis: next.fields?.visualSynthesis || synthesis.summaryText
+      };
+    }
+  } else {
+    next.isLightweightProjection = true;
   }
 
   next.previewText = next.fields?.oneLinePitch || next.fields?.summary || buildPlainTextPreview(next.content);
   next.searchHaystack = buildSearchHaystack(next);
 
-  let nextBySynth = normalizedModuleWeakCache.get(el);
+  let nextBySynth = cacheRoot.get(el);
   if (!nextBySynth) {
     nextBySynth = new WeakMap();
-    normalizedModuleWeakCache.set(el, nextBySynth);
+    cacheRoot.set(el, nextBySynth);
   }
   nextBySynth.set(synthKey, next);
 
@@ -603,7 +647,8 @@ export function buildUnifiedAdeCatalog({
   elementsCatalog = [],
   dbData = {},
   folioRoster = [],
-  publicPersonas = []
+  publicPersonas = [],
+  skipSynthesisEnrichment = false
 } = {}) {
   const normElements = !Array.isArray(elementsCatalog) || elementsCatalog.length === 0
     ? CANONICAL_EMPTY_ARRAY
@@ -615,6 +660,7 @@ export function buildUnifiedAdeCatalog({
   const normPublic = !Array.isArray(publicPersonas) || publicPersonas.length === 0
     ? CANONICAL_EMPTY_ARRAY
     : publicPersonas;
+  const liteFlag = Boolean(skipSynthesisEnrichment);
 
   for (let i = 0; i < unifiedCatalogLru.length; i++) {
     const entry = unifiedCatalogLru[i];
@@ -622,7 +668,8 @@ export function buildUnifiedAdeCatalog({
       entry.elementsCatalog === normElements &&
       entry.dbData === normDbData &&
       entry.folioRoster === normFolio &&
-      entry.publicPersonas === normPublic
+      entry.publicPersonas === normPublic &&
+      entry.skipSynthesisEnrichment === liteFlag
     ) {
       if (i > 0) {
         unifiedCatalogLru.splice(i, 1);
@@ -632,9 +679,12 @@ export function buildUnifiedAdeCatalog({
     }
   }
 
-  const synthesisCatalog = Array.isArray(normDbData?.synthesis) ? normDbData.synthesis : CANONICAL_EMPTY_ARRAY;
+  const synthesisCatalog = liteFlag
+    ? CANONICAL_EMPTY_ARRAY
+    : (Array.isArray(normDbData?.synthesis) ? normDbData.synthesis : CANONICAL_EMPTY_ARRAY);
+  const projOptions = { synthesisCatalog, skipSynthesisEnrichment: liteFlag };
   const normalizedModuleElements = normElements
-    .map(el => normalizeStoryModuleElement(el, { synthesisCatalog }))
+    .map(el => normalizeStoryModuleElement(el, projOptions))
     .filter(Boolean);
 
   const pinnedByCortexKey = new Map();
@@ -672,7 +722,7 @@ export function buildUnifiedAdeCatalog({
     if (!fKey || seenFolioIds.has(fKey)) continue;
     seenFolioIds.add(fKey);
 
-    const projected = projectFolioPersonaToAdeElement(folioChar, { synthesisCatalog });
+    const projected = projectFolioPersonaToAdeElement(folioChar, projOptions);
     if (!projected) continue;
 
     const pinned = pinnedByFolioId.get(String(projected.folioDocId).toLowerCase()) ||
@@ -715,7 +765,7 @@ export function buildUnifiedAdeCatalog({
   for (const colKey of cortexCollections) {
     const records = Array.isArray(normDbData?.[colKey]) ? normDbData[colKey] : [];
     for (const rec of records) {
-      const projected = projectOmnicortexRecordToAdeElement(rec, colKey, { synthesisCatalog });
+      const projected = projectOmnicortexRecordToAdeElement(rec, colKey, projOptions);
       if (!projected) continue;
 
       const lookupKey = `${colKey.toLowerCase()}:${String(projected.dbmId).toLowerCase()}`;
@@ -778,6 +828,7 @@ export function buildUnifiedAdeCatalog({
     dbData: normDbData,
     folioRoster: normFolio,
     publicPersonas: normPublic,
+    skipSynthesisEnrichment: liteFlag,
     result: unified
   });
   if (unifiedCatalogLru.length > UNIFIED_LRU_LIMIT) {
@@ -785,6 +836,273 @@ export function buildUnifiedAdeCatalog({
   }
 
   return unified;
+}
+
+/**
+ * Builds a scoped, deduplicated ADE asset catalog strictly for a single canonical ADE type
+ * (e.g., 'Persona', 'Property', 'Species', 'Metaphysics').
+ * Avoids projecting all 19 OmniCortex collections when browsing one category.
+ */
+export function buildScopedAdeCatalogByType({
+  adeType,
+  elementsCatalog = [],
+  dbData = {},
+  folioRoster = [],
+  publicPersonas = [],
+  skipSynthesisEnrichment = true
+} = {}) {
+  const canonicalTarget = adeType && adeType !== 'All' ? normalizeElementType(adeType) : null;
+  if (!canonicalTarget) {
+    return buildUnifiedAdeCatalog({
+      elementsCatalog,
+      dbData,
+      folioRoster,
+      publicPersonas,
+      skipSynthesisEnrichment
+    });
+  }
+
+  const normElements = !Array.isArray(elementsCatalog) || elementsCatalog.length === 0
+    ? CANONICAL_EMPTY_ARRAY
+    : elementsCatalog;
+  const normDbData = dbData && typeof dbData === 'object' ? dbData : CANONICAL_EMPTY_OBJECT;
+  const normFolio = canonicalTarget === 'Persona' && Array.isArray(folioRoster) && folioRoster.length > 0
+    ? folioRoster
+    : CANONICAL_EMPTY_ARRAY;
+  const normPublic = canonicalTarget === 'Persona' && Array.isArray(publicPersonas) && publicPersonas.length > 0
+    ? publicPersonas
+    : CANONICAL_EMPTY_ARRAY;
+  const liteFlag = Boolean(skipSynthesisEnrichment);
+
+  for (let i = 0; i < scopedCatalogLru.length; i++) {
+    const entry = scopedCatalogLru[i];
+    if (
+      entry.adeType === canonicalTarget &&
+      entry.elementsCatalog === normElements &&
+      entry.dbData === normDbData &&
+      entry.folioRoster === normFolio &&
+      entry.publicPersonas === normPublic &&
+      entry.skipSynthesisEnrichment === liteFlag
+    ) {
+      if (i > 0) {
+        scopedCatalogLru.splice(i, 1);
+        scopedCatalogLru.unshift(entry);
+      }
+      return entry.result;
+    }
+  }
+
+  const synthesisCatalog = liteFlag
+    ? CANONICAL_EMPTY_ARRAY
+    : (Array.isArray(normDbData?.synthesis) ? normDbData.synthesis : CANONICAL_EMPTY_ARRAY);
+  const projOptions = { synthesisCatalog, skipSynthesisEnrichment: liteFlag };
+
+  const relevantModuleElements = [];
+  for (const el of normElements) {
+    if (!el || typeof el !== 'object') continue;
+    const rawType = el.type || 'Custom';
+    let resolvedType = normalizeElementType(rawType);
+    if (
+      resolvedType === 'Philosophy' &&
+      CORTEX_METAPHYSICS_COLLECTIONS.includes(el.dbmCategory || el.fields?.dbmCategory)
+    ) {
+      resolvedType = 'Metaphysics';
+    }
+    if (resolvedType !== canonicalTarget) continue;
+    const normalized = normalizeStoryModuleElement(el, projOptions);
+    if (normalized && normalized.type === canonicalTarget) {
+      relevantModuleElements.push(normalized);
+    }
+  }
+
+  const pinnedByCortexKey = new Map();
+  const pinnedByFolioId = new Map();
+  const pinnedById = new Map();
+  const consumedModuleIds = new Set();
+
+  for (const modEl of relevantModuleElements) {
+    if (modEl.id) pinnedById.set(modEl.id, modEl);
+    const dbmCat = modEl.dbmCategory || modEl.fields?.dbmCategory;
+    const dbmId = modEl.dbmId || modEl.fields?.dbmId || modEl.fields?.dbmRef || modEl.dbmRef || modEl.fields?.dbmSpeciesRef || modEl.fields?.dbmFactionRef;
+    if (dbmCat && dbmId) {
+      pinnedByCortexKey.set(`${String(dbmCat).toLowerCase()}:${String(dbmId).toLowerCase()}`, modEl);
+    }
+    const fId = modEl.folioDocId || modEl.personaData?.['character-doc-id'];
+    if (fId) {
+      pinnedByFolioId.set(String(fId).toLowerCase(), modEl);
+    }
+  }
+
+  const scoped = [];
+
+  if (canonicalTarget === 'Persona') {
+    const seenFolioIds = new Set();
+    const combinedFolio = [...normFolio, ...normPublic];
+    for (const folioChar of combinedFolio) {
+      if (!folioChar || typeof folioChar !== 'object') continue;
+      const fKey = String(folioChar['character-doc-id'] || folioChar.id || folioChar['char-name'] || '').trim().toLowerCase();
+      if (!fKey || seenFolioIds.has(fKey)) continue;
+      seenFolioIds.add(fKey);
+
+      const projected = projectFolioPersonaToAdeElement(folioChar, projOptions);
+      if (!projected) continue;
+
+      const pinned = pinnedByFolioId.get(String(projected.folioDocId).toLowerCase()) ||
+        pinnedById.get(projected.id);
+
+      if (pinned) {
+        consumedModuleIds.add(pinned.id);
+        const mergedFolio = {
+          ...projected,
+          ...pinned,
+          id: pinned.id,
+          moduleElementId: pinned.id,
+          type: 'Persona',
+          personaSubcategory: 'folio',
+          sourceOrigin: 'folio',
+          isFolioPersona: true,
+          isPinnedToModule: true,
+          folioDocId: projected.folioDocId,
+          personaData: folioChar,
+          content: pinned.content || projected.content,
+          previewText: pinned.previewText || projected.previewText,
+          fields: mergePreferNonEmptyFields(projected.fields, pinned.fields)
+        };
+        mergedFolio.searchHaystack = buildSearchHaystack(mergedFolio);
+        scoped.push(mergedFolio);
+      } else {
+        scoped.push(projected);
+      }
+    }
+  }
+
+  const seenSingletonKeys = new Set();
+  const normalizeSingletonKey = (typeName, item) => {
+    if (typeName !== 'Faction' && typeName !== 'Setting') return '';
+    const titleKey = String(item?.title || item?.name || '').trim().toLowerCase();
+    return titleKey ? `${typeName}:${titleKey}` : '';
+  };
+
+  const targetCollections = ADE_TYPE_TO_CORTEX_COLLECTIONS[canonicalTarget] || [];
+  for (const colKey of targetCollections) {
+    const records = Array.isArray(normDbData?.[colKey]) ? normDbData[colKey] : [];
+    for (const rec of records) {
+      const projected = projectOmnicortexRecordToAdeElement(rec, colKey, projOptions);
+      if (!projected) continue;
+
+      const lookupKey = `${colKey.toLowerCase()}:${String(projected.dbmId).toLowerCase()}`;
+      const pinned = pinnedByCortexKey.get(lookupKey) || pinnedById.get(projected.id);
+
+      const singletonKey = normalizeSingletonKey(projected.type, pinned || projected);
+      if (singletonKey) {
+        if (seenSingletonKeys.has(singletonKey)) {
+          if (pinned) consumedModuleIds.add(pinned.id);
+          continue;
+        }
+        seenSingletonKeys.add(singletonKey);
+      }
+
+      if (pinned) {
+        consumedModuleIds.add(pinned.id);
+        const mergedCortex = {
+          ...projected,
+          ...pinned,
+          id: pinned.id,
+          moduleElementId: pinned.id,
+          type: projected.type,
+          ...(projected.propertySubcategory ? { propertySubcategory: projected.propertySubcategory } : {}),
+          ...(projected.personaSubcategory ? { personaSubcategory: projected.personaSubcategory } : {}),
+          ...(projected.metaphysicsSubcategory ? { metaphysicsSubcategory: projected.metaphysicsSubcategory } : {}),
+          sourceOrigin: projected.sourceOrigin,
+          isCortexAsset: true,
+          isPinnedToModule: true,
+          dbmCategory: colKey,
+          dbmId: projected.dbmId,
+          codexMatrixId: projected.codexMatrixId,
+          cortexRaw: rec,
+          content: pinned.content || projected.content,
+          previewText: pinned.previewText || projected.previewText,
+          fields: mergePreferNonEmptyFields(projected.fields, pinned.fields)
+        };
+        mergedCortex.searchHaystack = buildSearchHaystack(mergedCortex);
+        scoped.push(mergedCortex);
+      } else {
+        scoped.push(projected);
+      }
+    }
+  }
+
+  for (const modEl of relevantModuleElements) {
+    if (!consumedModuleIds.has(modEl.id)) {
+      const singletonKey = normalizeSingletonKey(modEl.type, modEl);
+      if (singletonKey) {
+        if (seenSingletonKeys.has(singletonKey)) continue;
+        seenSingletonKeys.add(singletonKey);
+      }
+      scoped.push(modEl);
+    }
+  }
+
+  scopedCatalogLru.unshift({
+    adeType: canonicalTarget,
+    elementsCatalog: normElements,
+    dbData: normDbData,
+    folioRoster: normFolio,
+    publicPersonas: normPublic,
+    skipSynthesisEnrichment: liteFlag,
+    result: scoped
+  });
+  if (scopedCatalogLru.length > SCOPED_LRU_LIMIT) {
+    scopedCatalogLru.length = SCOPED_LRU_LIMIT;
+  }
+
+  return scoped;
+}
+
+/**
+ * Hydrates a lightweight-projected catalog element with full Visual Synthesis enrichment on demand
+ * when opened for editing or exported.
+ */
+export function hydrateAdeElement(el, dbData = {}) {
+  if (!el || typeof el !== 'object' || !el.isLightweightProjection) {
+    return el;
+  }
+  const synthesisCatalog = Array.isArray(dbData?.synthesis) ? dbData.synthesis : CANONICAL_EMPTY_ARRAY;
+  const fullOptions = { synthesisCatalog, skipSynthesisEnrichment: false };
+
+  if (el.isFolioPersona && el.personaData) {
+    const fullProjected = projectFolioPersonaToAdeElement(el.personaData, fullOptions);
+    if (!fullProjected) return el;
+    if (!el.isPinnedToModule) return fullProjected;
+    return {
+      ...fullProjected,
+      ...el,
+      isLightweightProjection: false,
+      content: el.content || fullProjected.content,
+      previewText: el.previewText || fullProjected.previewText,
+      fields: mergePreferNonEmptyFields(fullProjected.fields, el.fields)
+    };
+  }
+
+  if (el.isCortexAsset && el.cortexRaw && el.dbmCategory) {
+    const fullProjected = projectOmnicortexRecordToAdeElement(el.cortexRaw, el.dbmCategory, fullOptions);
+    if (!fullProjected) return el;
+    if (!el.isPinnedToModule) return fullProjected;
+    return {
+      ...fullProjected,
+      ...el,
+      isLightweightProjection: false,
+      content: el.content || fullProjected.content,
+      previewText: el.previewText || fullProjected.previewText,
+      fields: mergePreferNonEmptyFields(fullProjected.fields, el.fields)
+    };
+  }
+
+  const hydrated = normalizeStoryModuleElement(el, fullOptions);
+  if (!hydrated) return el;
+  const copy = { ...hydrated };
+  delete copy.isLightweightProjection;
+  return copy;
 }
 
 /**

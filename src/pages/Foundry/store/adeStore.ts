@@ -45,6 +45,7 @@ export function derivePillarForView(view: AdeView): AdePillar {
       return 'mission_control';
   }
 }
+export type GraphScopeMode = 'active_scene' | 'connected' | 'selected';
 export type ViewportSplit = 'side_by_side' | 'canvas_only' | 'story_only' | 'story_full' | 'canvas_full';
 export type WeaverWorkspaceTab = 'write' | 'brainstorm' | 'gems' | 'elements' | 'graph' | 'play' | 'weaver' | 'manuscript' | 'outline' | 'genesis' | 'tactical' | 'stage' | 'interactive' | 'gallery';
 export type StoryWorkspaceTab = WeaverWorkspaceTab;
@@ -110,9 +111,12 @@ export interface ADEStoreState {
   viewportSplit: ViewportSplit;
   activeCockpitDeck: CockpitDeck;
   isDrawerOpen: boolean;
+  isNavRailExpanded: boolean;
   isTreeExpanded: boolean;
   isRightDockOpen: boolean;
   isSplitView: boolean;
+  graphScopeMode: GraphScopeMode;
+  graphSelectedIdsByStory: Record<string, string[]>;
   editingElement: AdeElementRecord | null;
   elementEditorMode: GuidedEditorMode;
   elementEditorInitialSeed: ElementSeedTab | null;
@@ -143,12 +147,16 @@ export interface ADEStoreState {
   setActiveCockpitDeck: (deck: CockpitDeck) => void;
   setIsDrawerOpen: (open: boolean | ((prev: boolean) => boolean)) => void;
   toggleDrawer: () => void;
+  setIsNavRailExpanded: (val: boolean | ((prev: boolean) => boolean)) => void;
+  toggleNavRailExpanded: () => void;
   setIsTreeExpanded: (val: boolean | ((prev: boolean) => boolean)) => void;
   toggleTreeExpanded: () => void;
   setIsRightDockOpen: (val: boolean | ((prev: boolean) => boolean)) => void;
   toggleRightDock: () => void;
   setIsSplitView: (val: boolean | ((prev: boolean) => boolean)) => void;
   toggleSplitView: () => void;
+  setGraphScopeMode: (mode: GraphScopeMode) => void;
+  setGraphSelectedIdsForStory: (storyId: string | null | undefined, ids: string[]) => void;
   setEditingElement: (element: AdeElementRecord | null) => void;
   setElementEditorMode: (mode: GuidedEditorMode) => void;
   openGuidedElementCreator: (options?: {
@@ -273,9 +281,12 @@ export const useADEStore = create<ADEStoreState>()(
         viewportSplit: 'side_by_side',
         activeCockpitDeck: 'inspector',
         isDrawerOpen: true,
+        isNavRailExpanded: false,
         isTreeExpanded: true,
         isRightDockOpen: true,
         isSplitView: false,
+        graphScopeMode: 'active_scene',
+        graphSelectedIdsByStory: {},
         editingElement: null,
         elementEditorMode: 'guided',
         elementEditorInitialSeed: null,
@@ -358,6 +369,10 @@ export const useADEStore = create<ADEStoreState>()(
           isDrawerOpen: typeof val === 'function' ? val(state.isDrawerOpen) : val
         })),
         toggleDrawer: () => set((state) => ({ isDrawerOpen: !state.isDrawerOpen })),
+        setIsNavRailExpanded: (val) => set((state) => ({
+          isNavRailExpanded: typeof val === 'function' ? val(state.isNavRailExpanded) : val
+        })),
+        toggleNavRailExpanded: () => set((state) => ({ isNavRailExpanded: !state.isNavRailExpanded })),
         setIsTreeExpanded: (val) => set((state) => ({
           isTreeExpanded: typeof val === 'function' ? val(state.isTreeExpanded) : val
         })),
@@ -370,6 +385,17 @@ export const useADEStore = create<ADEStoreState>()(
           isSplitView: typeof val === 'function' ? val(state.isSplitView) : val
         })),
         toggleSplitView: () => set((state) => ({ isSplitView: !state.isSplitView })),
+        setGraphScopeMode: (mode) => set({ graphScopeMode: mode }),
+        setGraphSelectedIdsForStory: (storyId, ids) => set((state) => {
+          const key = (typeof storyId === 'string' && storyId.trim()) ? storyId.trim() : (state.activeStoryScopeId || 'default');
+          const safeIds = Array.isArray(ids) ? Array.from(new Set(ids.filter(Boolean))) : [];
+          return {
+            graphSelectedIdsByStory: {
+              ...(state.graphSelectedIdsByStory || {}),
+              [key]: safeIds
+            }
+          };
+        }),
         setEditingElement: (element) => set((state) => {
           const isBlank =
             element &&
@@ -555,9 +581,12 @@ export const useADEStore = create<ADEStoreState>()(
         name: STORAGE_KEYS.ADE_LAYOUT_PREFS,
         partialize: (state) => ({
           isDrawerOpen: state.isDrawerOpen,
+          isNavRailExpanded: state.isNavRailExpanded,
           isTreeExpanded: state.isTreeExpanded,
           isRightDockOpen: state.isRightDockOpen,
           isSplitView: state.isSplitView,
+          graphScopeMode: state.graphScopeMode,
+          graphSelectedIdsByStory: state.graphSelectedIdsByStory,
           viewportSplit: state.viewportSplit,
           perspectiveMode: state.perspectiveMode,
           activeCockpitDeck: state.activeCockpitDeck,

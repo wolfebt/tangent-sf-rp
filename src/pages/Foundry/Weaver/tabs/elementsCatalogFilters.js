@@ -59,7 +59,7 @@ export function getElementSources(elem) {
   const sources = [];
   const isCortex = Boolean(elem.isCortexAsset || elem.sourceOrigin === 'omnicortex');
   const isFolio = Boolean(elem.isFolioPersona || elem.sourceOrigin === 'folio');
-  const isPublic = Boolean(elem.isPublicShared);
+  const isPublic = Boolean(elem.isPublicShared || elem.isPublic);
   const layerDir = elem.layerDirection;
   const isInheritedLayer = Boolean(
     elem.isInheritedReadOnly ||
@@ -189,23 +189,65 @@ export function getElementTags(elem) {
 }
 
 /**
- * Case-insensitive search matching title, name, type, descriptions, searchHaystack, subtypes, and tags.
+ * Extracts normalized positive directive keywords (+Keywords) across element sources.
+ */
+export function getElementDirectives(elem) {
+  if (!elem || typeof elem !== 'object') return [];
+  const set = new Set();
+  const sources = [elem.keywords, elem.fields?.keywords, elem.cortexRaw?.keywords];
+  for (const src of sources) {
+    for (const kw of toValueList(src)) {
+      set.add(kw);
+    }
+  }
+  return Array.from(set);
+}
+
+/**
+ * Extracts normalized negative railguard keywords (-Keywords) across element sources.
+ */
+export function getElementRailguards(elem) {
+  if (!elem || typeof elem !== 'object') return [];
+  const set = new Set();
+  const sources = [
+    elem.negative_keywords,
+    elem.fields?.negative_keywords,
+    elem.cortexRaw?.negative_keywords
+  ];
+  for (const src of sources) {
+    for (const kw of toValueList(src)) {
+      set.add(kw);
+    }
+  }
+  return Array.from(set);
+}
+
+/**
+ * Case-insensitive search matching title, name, type, descriptions, searchHaystack, subtypes, tags, directives, and railguards.
  */
 export function matchesElementSearch(elem, searchQuery) {
   const q = String(searchQuery || '').trim().toLowerCase();
   if (!q) return true;
   if (!elem || typeof elem !== 'object') return false;
 
+  if (elem.searchHaystack && String(elem.searchHaystack).toLowerCase().includes(q)) {
+    return true;
+  }
+
   const textCandidates = [
     elem.title,
     elem.name,
     elem.type,
+    elem.summary,
+    elem.description,
+    elem.concept,
     elem.fields?.description,
     elem.fields?.summary,
     elem.fields?.oneLinePitch,
-    elem.searchHaystack,
     ...getElementSubtypes(elem),
-    ...getElementTags(elem)
+    ...getElementTags(elem),
+    ...getElementDirectives(elem),
+    ...getElementRailguards(elem)
   ];
 
   return textCandidates.some((val) => val && String(val).toLowerCase().includes(q));
@@ -221,21 +263,36 @@ function mapToSortedEntries(countMap, labelMap = null) {
     .sort((a, b) => a.label.localeCompare(b.label));
 }
 
+function mapToTopCountEntries(countMap, limit = 40) {
+  return Array.from(countMap.entries())
+    .map(([id, count]) => ({ id, label: id, count }))
+    .sort((a, b) => (b.count !== a.count ? b.count - a.count : a.label.localeCompare(b.label)))
+    .slice(0, limit);
+}
+
 /**
  * Computes dynamic facet lists and counts from a set of elements.
  */
 export function extractElementsCatalogFacets(items = [], isLinkedFn = () => false) {
   const linkCounts = { linked: 0, unlinked: 0 };
+  const typeCounts = new Map();
   const sourceCounts = new Map();
   const subtypeCounts = new Map();
   const tlCounts = new Map();
   const mlCounts = new Map();
   const tagCounts = new Map();
+  const directiveCounts = new Map();
+  const railguardCounts = new Map();
 
   for (const elem of items) {
     if (!elem) continue;
     if (isLinkedFn(elem)) linkCounts.linked += 1;
     else linkCounts.unlinked += 1;
+
+    const canonicalType = normalizeElementType(elem.type || 'Custom');
+    if (canonicalType) {
+      typeCounts.set(canonicalType, (typeCounts.get(canonicalType) || 0) + 1);
+    }
 
     for (const src of getElementSources(elem)) {
       sourceCounts.set(src, (sourceCounts.get(src) || 0) + 1);
@@ -254,6 +311,12 @@ export function extractElementsCatalogFacets(items = [], isLinkedFn = () => fals
     for (const tag of getElementTags(elem)) {
       tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
     }
+    for (const kw of getElementDirectives(elem)) {
+      directiveCounts.set(kw, (directiveCounts.get(kw) || 0) + 1);
+    }
+    for (const nkw of getElementRailguards(elem)) {
+      railguardCounts.set(nkw, (railguardCounts.get(nkw) || 0) + 1);
+    }
   }
 
   const sortNumericLevels = (countMap) =>
@@ -263,11 +326,14 @@ export function extractElementsCatalogFacets(items = [], isLinkedFn = () => fals
 
   return {
     linkCounts,
+    types: mapToSortedEntries(typeCounts),
     sources: mapToSortedEntries(sourceCounts, SOURCE_LABELS),
     subtypes: mapToSortedEntries(subtypeCounts),
     techLevels: sortNumericLevels(tlCounts),
     metaLevels: sortNumericLevels(mlCounts),
-    tags: mapToSortedEntries(tagCounts)
+    tags: mapToSortedEntries(tagCounts),
+    directives: mapToTopCountEntries(directiveCounts, 40),
+    railguards: mapToTopCountEntries(railguardCounts, 40)
   };
 }
 
@@ -277,6 +343,7 @@ export function extractElementsCatalogFacets(items = [], isLinkedFn = () => fals
 export function filterAndSortElements(items = [], filters = {}, isLinkedFn = () => false) {
   const {
     selectedType = 'All',
+    filterTypes = [],
     search = '',
     linkStatus = 'all',
     filterSources = [],
@@ -284,12 +351,16 @@ export function filterAndSortElements(items = [], filters = {}, isLinkedFn = () 
     filterTLs = [],
     filterMLs = [],
     filterTags = [],
+    filterDirectives = [],
+    filterRailguards = [],
     sortBy = 'name_asc'
   } = filters;
 
   const filtered = (items || []).filter((elem) => {
     if (!elem) return false;
-    if (selectedType !== 'All' && normalizeElementType(elem.type) !== selectedType) return false;
+    const normalizedElemType = normalizeElementType(elem.type);
+    if (selectedType !== 'All' && normalizedElemType !== selectedType) return false;
+    if (filterTypes.length > 0 && !filterTypes.includes(normalizedElemType)) return false;
     if (!matchesElementSearch(elem, search)) return false;
 
     if (linkStatus === 'linked' && !isLinkedFn(elem)) return false;
@@ -320,6 +391,16 @@ export function filterAndSortElements(items = [], filters = {}, isLinkedFn = () 
       if (!filterTags.some((tag) => elemTags.includes(tag))) return false;
     }
 
+    if (filterDirectives.length > 0) {
+      const elemDirectives = getElementDirectives(elem);
+      if (!filterDirectives.some((kw) => elemDirectives.includes(kw))) return false;
+    }
+
+    if (filterRailguards.length > 0) {
+      const elemRailguards = getElementRailguards(elem);
+      if (!filterRailguards.some((kw) => elemRailguards.includes(kw))) return false;
+    }
+
     return true;
   });
 
@@ -330,7 +411,7 @@ export function filterAndSortElements(items = [], filters = {}, isLinkedFn = () 
     if (sortBy === 'name_desc') {
       return titleB.localeCompare(titleA);
     }
-    if (sortBy === 'type_asc') {
+    if (sortBy === 'type_asc' || sortBy === 'type') {
       const typeCmp = normalizeElementType(a.type).localeCompare(normalizeElementType(b.type));
       return typeCmp !== 0 ? typeCmp : titleA.localeCompare(titleB);
     }
@@ -339,7 +420,183 @@ export function filterAndSortElements(items = [], filters = {}, isLinkedFn = () 
       const linkedB = isLinkedFn(b) ? 0 : 1;
       return linkedA !== linkedB ? linkedA - linkedB : titleA.localeCompare(titleB);
     }
+    if (sortBy === 'tl_desc' || sortBy === 'tl_asc') {
+      const tlA = Number(getElementTL(a));
+      const tlB = Number(getElementTL(b));
+      const hasA = !Number.isNaN(tlA) && getElementTL(a) !== null;
+      const hasB = !Number.isNaN(tlB) && getElementTL(b) !== null;
+      if (hasA !== hasB) return hasA ? -1 : 1;
+      if (hasA && hasB && tlA !== tlB) {
+        return sortBy === 'tl_desc' ? tlB - tlA : tlA - tlB;
+      }
+      return titleA.localeCompare(titleB);
+    }
+    if (sortBy === 'ml_desc' || sortBy === 'ml_asc') {
+      const mlA = Number(getElementML(a));
+      const mlB = Number(getElementML(b));
+      const hasA = !Number.isNaN(mlA) && getElementML(a) !== null;
+      const hasB = !Number.isNaN(mlB) && getElementML(b) !== null;
+      if (hasA !== hasB) return hasA ? -1 : 1;
+      if (hasA && hasB && mlA !== mlB) {
+        return sortBy === 'ml_desc' ? mlB - mlA : mlA - mlB;
+      }
+      return titleA.localeCompare(titleB);
+    }
+    if (sortBy === 'updated' || sortBy === 'recent') {
+      const tsA = Date.parse(a.updatedAt || a.createdAt || '') || 0;
+      const tsB = Date.parse(b.updatedAt || b.createdAt || '') || 0;
+      if (tsB !== tsA) return tsB - tsA;
+      return titleA.localeCompare(titleB);
+    }
+    if (sortBy === 'origin') {
+      const originRank = (el) =>
+        el.isPinnedToModule ? 0 : (!el.isCortexAsset && !el.isFolioPersona ? 1 : el.isFolioPersona ? 2 : 3);
+      const rankDiff = originRank(a) - originRank(b);
+      if (rankDiff !== 0) return rankDiff;
+      return titleA.localeCompare(titleB);
+    }
     return titleA.localeCompare(titleB);
+  });
+
+  return sorted;
+}
+
+const MODIFIER_CATEGORY_LABELS = {
+  metaphysic: 'Metaphysic',
+  tech: 'Tech',
+  environmental: 'Environmental',
+  tactical: 'Tactical'
+};
+
+const MODIFIER_SOURCE_LABELS = {
+  story: 'Story / Manual',
+  person: 'Persona',
+  item: 'Property / Device',
+  location: 'Location / Map'
+};
+
+/**
+ * Extracts dynamic facets for Situational Modifiers catalog.
+ */
+export function extractModifierFacets(modifiers = [], boundSet = new Set()) {
+  const categoryCounts = new Map();
+  const sourceTypeCounts = new Map();
+  const statusCounts = { active: 0, inactive: 0 };
+  const durationCounts = { permanent: 0, temporary: 0 };
+  const bindingCounts = { bound: 0, unbound: 0 };
+
+  for (const mod of modifiers || []) {
+    if (!mod) continue;
+    const cat = String(mod.category || 'tactical').toLowerCase();
+    categoryCounts.set(cat, (categoryCounts.get(cat) || 0) + 1);
+
+    const src = String(mod.sourceType || 'story').toLowerCase();
+    sourceTypeCounts.set(src, (sourceTypeCounts.get(src) || 0) + 1);
+
+    if (mod.isActive) statusCounts.active += 1;
+    else statusCounts.inactive += 1;
+
+    if (mod.isTemporary) durationCounts.temporary += 1;
+    else durationCounts.permanent += 1;
+
+    if (boundSet && boundSet.has(mod.id)) bindingCounts.bound += 1;
+    else bindingCounts.unbound += 1;
+  }
+
+  return {
+    categories: mapToSortedEntries(categoryCounts, MODIFIER_CATEGORY_LABELS),
+    sourceTypes: mapToSortedEntries(sourceTypeCounts, MODIFIER_SOURCE_LABELS),
+    statuses: [
+      { id: 'active', label: 'Active', count: statusCounts.active },
+      { id: 'inactive', label: 'Inactive', count: statusCounts.inactive }
+    ],
+    durations: [
+      { id: 'permanent', label: 'Permanent', count: durationCounts.permanent },
+      { id: 'temporary', label: 'Temporary', count: durationCounts.temporary }
+    ],
+    bindings: [
+      { id: 'bound', label: 'Bound to Stage', count: bindingCounts.bound },
+      { id: 'unbound', label: 'Unbound', count: bindingCounts.unbound }
+    ]
+  };
+}
+
+/**
+ * Filters and sorts Situational Modifiers using text search and multi-select Cortex facets.
+ */
+export function filterAndSortModifiers(modifiers = [], filters = {}, boundSet = new Set()) {
+  const {
+    searchTerm = '',
+    filterCategories = [],
+    filterSourceTypes = [],
+    filterStatuses = [],
+    filterDurations = [],
+    filterBindings = [],
+    sortBy = 'name_asc'
+  } = filters;
+
+  const q = String(searchTerm || '').trim().toLowerCase();
+
+  const filtered = (modifiers || []).filter((mod) => {
+    if (!mod) return false;
+    if (q) {
+      const haystack = [
+        mod.name,
+        mod.description,
+        mod.sourceName,
+        mod.category,
+        mod.sourceType,
+        mod.effects?.customRuleText
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+
+    if (filterCategories.length > 0) {
+      const cat = String(mod.category || 'tactical').toLowerCase();
+      if (!filterCategories.includes(cat)) return false;
+    }
+
+    if (filterSourceTypes.length > 0) {
+      const src = String(mod.sourceType || 'story').toLowerCase();
+      if (!filterSourceTypes.includes(src)) return false;
+    }
+
+    if (filterStatuses.length > 0) {
+      const st = mod.isActive ? 'active' : 'inactive';
+      if (!filterStatuses.includes(st)) return false;
+    }
+
+    if (filterDurations.length > 0) {
+      const dur = mod.isTemporary ? 'temporary' : 'permanent';
+      if (!filterDurations.includes(dur)) return false;
+    }
+
+    if (filterBindings.length > 0) {
+      const b = boundSet && boundSet.has(mod.id) ? 'bound' : 'unbound';
+      if (!filterBindings.includes(b)) return false;
+    }
+
+    return true;
+  });
+
+  const sorted = [...filtered];
+  sorted.sort((a, b) => {
+    const nameA = String(a.name || '');
+    const nameB = String(b.name || '');
+    if (sortBy === 'name_desc') return nameB.localeCompare(nameA);
+    if (sortBy === 'active_first') {
+      const actA = a.isActive ? 0 : 1;
+      const actB = b.isActive ? 0 : 1;
+      return actA !== actB ? actA - actB : nameA.localeCompare(nameB);
+    }
+    if (sortBy === 'category') {
+      const catCmp = String(a.category || '').localeCompare(String(b.category || ''));
+      return catCmp !== 0 ? catCmp : nameA.localeCompare(nameB);
+    }
+    return nameA.localeCompare(nameB);
   });
 
   return sorted;

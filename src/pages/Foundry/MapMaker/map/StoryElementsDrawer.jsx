@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { useStory } from '../../../../context/CampaignContext';
 import { useDBM } from '../../../../context/DBMContext';
 import { useFolio } from '../../../../context/FolioContext';
@@ -6,11 +6,21 @@ import { buildUnifiedAdeCatalog } from '../../../../utils/cortexAdeAssetBridge';
 import { AudioService } from '../../../../services/audioService';
 import DraggablePanel from './DraggablePanel';
 import { 
-  BookOpen, Search, Sparkles, Plus, ExternalLink, 
+  BookOpen, Search, Sparkles, Plus, 
   MapPin, User, Shield, Swords, Gem, FileText, 
-  Flame, Cpu, Globe, Compass, Eye, X, Move
+  Globe, Compass, Eye, X, Move
 } from 'lucide-react';
-import { ELEMENT_TYPES, getTypePillStyle, normalizeElementType } from '../../ElementForge/elementSchemas';
+import { getTypePillStyle, normalizeElementType } from '../../ElementForge/elementSchemas';
+import {
+  SOURCE_LABELS,
+  extractElementsCatalogFacets,
+  filterAndSortElements
+} from '../../Weaver/tabs/elementsCatalogFilters';
+import {
+  AdeCortexSearchToggleButton,
+  AdeCortexSearchFilterDrawer,
+  AdeCortexActiveFilterGems
+} from '../../components/AdeCortexSearchFilterBar';
 
 export const ADE_ELEMENT_SLOTS = [
   { id: 'Scene', label: 'Scenes & Rooms', icon: MapPin, color: 'text-rose-400', category: 'Scene' },
@@ -46,6 +56,30 @@ export const StoryElementsDrawer = ({
   const { roster: folioRoster = EMPTY_ARRAY, personaRoster = EMPTY_ARRAY, publicPersonas = EMPTY_ARRAY } = useFolio() || EMPTY_OBJ;
   const [activeSlot, setActiveSlot] = useState('Scene');
   const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchDrawerOpen, setIsSearchDrawerOpen] = useState(true);
+  const [filterSources, setFilterSources] = useState([]);
+  const [filterSubtypes, setFilterSubtypes] = useState([]);
+  const [filterTLs, setFilterTLs] = useState([]);
+  const [filterMLs, setFilterMLs] = useState([]);
+  const [filterTags, setFilterTags] = useState([]);
+  const [filterDirectives, setFilterDirectives] = useState([]);
+  const [filterRailguards, setFilterRailguards] = useState([]);
+  const [sortBy, setSortBy] = useState('name_asc');
+
+  const toggleFacetValue = useCallback((setter, value) => {
+    setter((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
+  }, []);
+
+  const clearAllDrawerFilters = useCallback(() => {
+    setSearchQuery('');
+    setFilterSources([]);
+    setFilterSubtypes([]);
+    setFilterTLs([]);
+    setFilterMLs([]);
+    setFilterTags([]);
+    setFilterDirectives([]);
+    setFilterRailguards([]);
+  }, []);
 
   // Collect all elements from unified Cortex + Folio + MCM + Story Module catalog as well as scenarios tree
   const allStoryElements = useMemo(() => {
@@ -101,34 +135,248 @@ export const StoryElementsDrawer = ({
     return counts;
   }, [allStoryElements]);
 
-  // Filtered elements
-  const filteredElements = useMemo(() => {
-    let result = allStoryElements;
+  // Slot-scoped elements (before search & multi-select facets)
+  const slotElements = useMemo(() => {
+    if (activeSlot === 'all') return allStoryElements;
+    const slotType = activeSlot.toLowerCase();
+    return allStoryElements.filter((item) => {
+      const rawType = (item.type || 'Custom').toLowerCase();
+      const canonicalType = normalizeElementType(item.type || 'Custom').toLowerCase();
+      if (slotType === 'hazard') {
+        return rawType.includes('hazard') || rawType.includes('trap');
+      }
+      return canonicalType === slotType || rawType === slotType;
+    });
+  }, [allStoryElements, activeSlot]);
 
-    if (activeSlot !== 'all') {
-      result = result.filter(item => {
-        const rawType = (item.type || 'Custom').toLowerCase();
-        const canonicalType = normalizeElementType(item.type || 'Custom').toLowerCase();
-        const slotType = activeSlot.toLowerCase();
-        if (slotType === 'hazard') {
-          return rawType.includes('hazard') || rawType.includes('trap');
-        }
-        return canonicalType === slotType || rawType === slotType;
+  const drawerFacets = useMemo(
+    () => extractElementsCatalogFacets(slotElements),
+    [slotElements]
+  );
+
+  // Filtered & sorted elements using Cortex multi-select facets
+  const filteredElements = useMemo(
+    () =>
+      filterAndSortElements(slotElements, {
+        search: searchQuery,
+        filterSources,
+        filterSubtypes,
+        filterTLs,
+        filterMLs,
+        filterTags,
+        filterDirectives,
+        filterRailguards,
+        sortBy
+      }),
+    [
+      slotElements,
+      searchQuery,
+      filterSources,
+      filterSubtypes,
+      filterTLs,
+      filterMLs,
+      filterTags,
+      filterDirectives,
+      filterRailguards,
+      sortBy
+    ]
+  );
+
+  const drawerFacetSections = useMemo(
+    () => [
+      {
+        id: 'sources',
+        label: 'Source',
+        type: 'checkboxes',
+        tone: 'cyan',
+        options: drawerFacets.sources,
+        selected: filterSources,
+        onToggle: (id) => toggleFacetValue(setFilterSources, id),
+        onClear: () => setFilterSources([])
+      },
+      {
+        id: 'subtypes',
+        label: 'Subtype / Category',
+        type: 'checkboxes',
+        tone: 'purple',
+        options: drawerFacets.subtypes,
+        selected: filterSubtypes,
+        onToggle: (id) => toggleFacetValue(setFilterSubtypes, id),
+        onClear: () => setFilterSubtypes([])
+      },
+      {
+        id: 'techLevels',
+        label: 'Tech Level (TL)',
+        type: 'pills',
+        tone: 'amber',
+        options: drawerFacets.techLevels.map((tl) => ({
+          id: tl.id,
+          label: `TL ${tl.id}`,
+          pillLabel: `TL ${tl.id} (${tl.count})`,
+          count: tl.count
+        })),
+        selected: filterTLs,
+        onToggle: (id) => toggleFacetValue(setFilterTLs, id),
+        onClear: () => setFilterTLs([])
+      },
+      {
+        id: 'metaLevels',
+        label: 'Meta Level (ML)',
+        type: 'pills',
+        tone: 'purple',
+        options: drawerFacets.metaLevels.map((ml) => ({
+          id: ml.id,
+          label: `ML ${ml.id}`,
+          pillLabel: `ML ${ml.id} (${ml.count})`,
+          count: ml.count
+        })),
+        selected: filterMLs,
+        onToggle: (id) => toggleFacetValue(setFilterMLs, id),
+        onClear: () => setFilterMLs([])
+      },
+      {
+        id: 'tags',
+        label: 'Tags & Creators',
+        type: 'checkboxes',
+        tone: 'emerald',
+        icon: 'tag',
+        options: drawerFacets.tags,
+        selected: filterTags,
+        onToggle: (id) => toggleFacetValue(setFilterTags, id),
+        onClear: () => setFilterTags([])
+      },
+      {
+        id: 'directives',
+        label: 'Directives (+Keywords)',
+        type: 'checkboxes',
+        tone: 'amber',
+        options: drawerFacets.directives || [],
+        selected: filterDirectives,
+        onToggle: (id) => toggleFacetValue(setFilterDirectives, id),
+        onClear: () => setFilterDirectives([])
+      },
+      {
+        id: 'railguards',
+        label: 'Railguards (-Keywords)',
+        type: 'checkboxes',
+        tone: 'rose',
+        options: drawerFacets.railguards || [],
+        selected: filterRailguards,
+        onToggle: (id) => toggleFacetValue(setFilterRailguards, id),
+        onClear: () => setFilterRailguards([])
+      }
+    ],
+    [
+      drawerFacets,
+      filterSources,
+      filterSubtypes,
+      filterTLs,
+      filterMLs,
+      filterTags,
+      filterDirectives,
+      filterRailguards,
+      toggleFacetValue
+    ]
+  );
+
+  const activePopoverFacetCount =
+    filterSources.length +
+    filterSubtypes.length +
+    filterTLs.length +
+    filterMLs.length +
+    filterTags.length +
+    filterDirectives.length +
+    filterRailguards.length;
+  const hasSearchQuery = Boolean(searchQuery.trim());
+  const totalActiveFilterCount = activePopoverFacetCount + (hasSearchQuery ? 1 : 0);
+
+  const drawerFilterGems = useMemo(() => {
+    const gems = [];
+    if (hasSearchQuery) {
+      gems.push({
+        key: 'search',
+        label: `"${searchQuery.trim()}"`,
+        tone: 'slate',
+        removeAriaLabel: 'Remove search filter',
+        onRemove: () => setSearchQuery('')
       });
     }
-
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      result = result.filter(item => {
-        const name = (item.name || item.title || '').toLowerCase();
-        const summary = (item.summary || item.description || item.concept || '').toLowerCase();
-        const tags = (item.tags || '').toLowerCase();
-        return name.includes(q) || summary.includes(q) || tags.includes(q);
+    filterSources.forEach((src) => {
+      gems.push({
+        key: `src_${src}`,
+        label: SOURCE_LABELS[src] || src,
+        tone: 'cyan',
+        removeAriaLabel: `Remove source filter ${SOURCE_LABELS[src] || src}`,
+        onRemove: () => toggleFacetValue(setFilterSources, src)
       });
-    }
-
-    return result;
-  }, [allStoryElements, activeSlot, searchQuery]);
+    });
+    filterSubtypes.forEach((sub) => {
+      gems.push({
+        key: `sub_${sub}`,
+        label: sub,
+        tone: 'purple',
+        removeAriaLabel: `Remove subtype filter ${sub}`,
+        onRemove: () => toggleFacetValue(setFilterSubtypes, sub)
+      });
+    });
+    filterTLs.forEach((tl) => {
+      gems.push({
+        key: `tl_${tl}`,
+        label: `TL ${tl}`,
+        tone: 'amber',
+        removeAriaLabel: `Remove TL ${tl} filter`,
+        onRemove: () => toggleFacetValue(setFilterTLs, tl)
+      });
+    });
+    filterMLs.forEach((ml) => {
+      gems.push({
+        key: `ml_${ml}`,
+        label: `ML ${ml}`,
+        tone: 'purple',
+        removeAriaLabel: `Remove ML ${ml} filter`,
+        onRemove: () => toggleFacetValue(setFilterMLs, ml)
+      });
+    });
+    filterTags.forEach((tag) => {
+      gems.push({
+        key: `tag_${tag}`,
+        label: tag,
+        tone: 'emerald',
+        removeAriaLabel: `Remove tag filter ${tag}`,
+        onRemove: () => toggleFacetValue(setFilterTags, tag)
+      });
+    });
+    filterDirectives.forEach((kw) => {
+      gems.push({
+        key: `dir_${kw}`,
+        label: `+${kw}`,
+        tone: 'amber',
+        removeAriaLabel: `Remove directive filter ${kw}`,
+        onRemove: () => toggleFacetValue(setFilterDirectives, kw)
+      });
+    });
+    filterRailguards.forEach((kw) => {
+      gems.push({
+        key: `rg_${kw}`,
+        label: `-${kw}`,
+        tone: 'rose',
+        removeAriaLabel: `Remove railguard filter ${kw}`,
+        onRemove: () => toggleFacetValue(setFilterRailguards, kw)
+      });
+    });
+    return gems;
+  }, [
+    hasSearchQuery,
+    searchQuery,
+    filterSources,
+    filterSubtypes,
+    filterTLs,
+    filterMLs,
+    filterTags,
+    filterDirectives,
+    filterRailguards,
+    toggleFacetValue
+  ]);
 
   // Quick preset creator for empty slots
   const handleCreateQuickPreset = async (type) => {
@@ -182,37 +430,62 @@ export const StoryElementsDrawer = ({
           </div>
         </div>
         <div className="flex items-center gap-1.5" data-no-drag>
+          <AdeCortexSearchToggleButton
+            isOpen={isSearchDrawerOpen}
+            onToggle={() => setIsSearchDrawerOpen((prev) => !prev)}
+            activeFilterCount={totalActiveFilterCount}
+            accent="cyan"
+            controlsId="map-elements-search-drawer"
+            compact
+          />
           <button
             type="button"
             onClick={() => setShowDrawer(false)}
             className="p-1 hover:bg-slate-800 text-slate-400 hover:text-white rounded-lg transition-colors cursor-pointer"
+            aria-label="Close Story Elements Drawer"
           >
             <X size={15} />
           </button>
         </div>
       </div>
 
-      {/* Search Bar */}
-      <div className="p-3 border-b border-slate-800 bg-slate-900/60" data-no-drag>
-        <div className="relative">
-          <Search size={13} className="absolute left-3 top-2.5 text-slate-400" />
-          <input
-            type="text"
-            placeholder="Search story arcs, personas, scenes, clues..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors font-mono"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-2 text-slate-400 hover:text-white text-xs"
-            >
-              ✕
-            </button>
-          )}
-        </div>
+      {/* Cortex Search & Dynamic Filters Drawer + Active Filter Gems */}
+      <div className="relative z-30 empty:hidden" data-no-drag>
+        <AdeCortexSearchFilterDrawer
+          id="map-elements-search-drawer"
+          isOpen={isSearchDrawerOpen}
+          onClose={() => setIsSearchDrawerOpen(false)}
+          searchTerm={searchQuery}
+          onSearchChange={setSearchQuery}
+          searchPlaceholder="Search story arcs, personas, scenes, clues..."
+          facetSections={drawerFacetSections}
+          activePopoverFilterCount={activePopoverFacetCount}
+          onClearAllFilters={clearAllDrawerFilters}
+          onResetAll={clearAllDrawerFilters}
+          hasAnyActiveFilter={totalActiveFilterCount > 0}
+          sortBy={sortBy}
+          onSortChange={setSortBy}
+          sortAriaLabel="Sort map elements"
+          sortOptions={[
+            { value: 'name_asc', label: 'Name (A–Z)' },
+            { value: 'name_desc', label: 'Name (Z–A)' },
+            { value: 'tl_desc', label: 'TL ↓' },
+            { value: 'ml_desc', label: 'ML ↓' }
+          ]}
+          compact
+          accent="cyan"
+        />
+
+        <AdeCortexActiveFilterGems
+          testId="map-drawer-active-filter-gems"
+          gems={drawerFilterGems}
+          filteredCount={filteredElements.length}
+          totalCount={slotElements.length}
+          itemLabel="elements"
+          onClearAll={clearAllDrawerFilters}
+          clearAllLabel="Clear All Filters"
+          className="px-3 py-1.5"
+        />
       </div>
 
       {/* Element Type Menu Slots Pills (Horizontal Carousel) */}

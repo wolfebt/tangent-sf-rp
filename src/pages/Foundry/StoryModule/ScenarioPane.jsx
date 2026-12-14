@@ -138,7 +138,8 @@ export default function ScenarioPane({
 
   const setIsEditElementModalOpen = (val) => setModal('editElement', val);
 
-  const dockTab = activeCockpitDeck || storeCockpitDeck || 'inspector';
+  const rawDockTab = activeCockpitDeck || storeCockpitDeck || 'inspector';
+  const dockTab = rawDockTab === 'elements' ? 'inspector' : rawDockTab;
   const setDockTab = (tab) => {
     setStoreCockpitDeck(tab);
     if (onSelectCockpitDeck) onSelectCockpitDeck(tab);

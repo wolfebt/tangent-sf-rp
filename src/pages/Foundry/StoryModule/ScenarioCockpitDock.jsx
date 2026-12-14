@@ -560,48 +560,77 @@ export const ScenarioCockpitDockPanel = ({
   if (!isRightDockOpen) return null;
 
   return (
-    <aside className="max-lg:absolute max-lg:inset-y-0 max-lg:right-0 max-lg:z-30 w-80 xl:w-96 max-w-[90vw] flex-shrink-0 bg-slate-900/98 border-l border-slate-800 flex flex-row h-full z-20 backdrop-blur-xl shadow-2xl transition-all">
-      {/* Main Content Column of Right Dock */}
-      <div className="flex-1 min-w-0 flex flex-col h-full overflow-hidden bg-slate-900/90">
-        {/* Dock Content Header */}
-        <div className="relative z-30 p-2 border-b border-slate-800 bg-slate-950/90 flex items-center justify-between gap-1 shrink-0 font-mono">
-          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
-            {dockTab === 'inspector' && (
-              <span className="text-cyan-300 flex items-center gap-1">
-                <FileText size={13} className="text-cyan-400" />
-                <span>Inspector &amp; Fields</span>
-              </span>
-            )}
-            {dockTab === 'tactical' && (
-              <span className="text-amber-300 flex items-center gap-1">
-                <Swords size={13} className="text-amber-400" />
-                <span>Tactical Encounter</span>
-              </span>
-            )}
-            {dockTab === 'elements' && (
-              <span className="text-purple-300 flex items-center gap-1">
-                <Box size={13} className="text-purple-400" />
-                <span>World Elements</span>
-              </span>
-            )}
-            {dockTab === 'aime' && (
-              <span className="text-amber-300 flex items-center gap-1">
-                <Sparkles size={13} className="text-amber-400" />
-                <span>AIME Co-Pilot</span>
-              </span>
-            )}
+    <aside className="max-lg:absolute max-lg:inset-y-0 max-lg:right-0 max-lg:z-30 w-80 xl:w-96 max-w-[90vw] flex-shrink-0 bg-slate-900/98 border-l border-slate-800 flex flex-col h-full z-20 backdrop-blur-xl shadow-2xl transition-all">
+      {/* Unified Horizontal 3-Tab Cockpit Header (Inspect | Tactical | AIME) */}
+      <div className="relative z-30 border-b border-slate-800 bg-slate-950/95 shrink-0 font-mono">
+        <div className="px-2 pt-2 pb-1.5 flex items-center justify-between gap-1">
+          <div aria-label="Cockpit Dock Tabs" className="flex items-center gap-1 bg-slate-900/90 border border-slate-800 rounded-xl p-0.5 flex-1 min-w-0">
+            <button
+              type="button"
+              aria-pressed={dockTab === 'inspector'}
+              onClick={() => {
+                AudioService.playTerminalBeep(1100, 0.02);
+                setDockTab('inspector');
+              }}
+              className={`flex-1 py-1 px-2 rounded-lg text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-colors cursor-pointer ${
+                dockTab === 'inspector'
+                  ? 'bg-cyan-950/90 text-cyan-200 border border-cyan-500/60 shadow-xs'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+              title="Element Fields & Image Inspector"
+            >
+              <FileText size={11} className={dockTab === 'inspector' ? 'text-cyan-300' : 'text-slate-500'} />
+              <span>Inspect</span>
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={dockTab === 'tactical'}
+              onClick={() => {
+                AudioService.playTerminalBeep(1100, 0.02);
+                setDockTab('tactical');
+              }}
+              className={`flex-1 py-1 px-2 rounded-lg text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-colors cursor-pointer ${
+                dockTab === 'tactical'
+                  ? 'bg-amber-950/90 text-amber-200 border border-amber-500/60 shadow-xs'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+              title="Tactical Map & Encounter Integration"
+            >
+              <Swords size={11} className={dockTab === 'tactical' ? 'text-amber-300' : 'text-slate-500'} />
+              <span>Tactical</span>
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={dockTab === 'aime'}
+              onClick={() => {
+                AudioService.playTerminalBeep(1100, 0.02);
+                setDockTab('aime');
+              }}
+              className={`flex-1 py-1 px-2 rounded-lg text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-colors cursor-pointer ${
+                dockTab === 'aime'
+                  ? 'bg-emerald-950/90 text-emerald-200 border border-emerald-500/60 shadow-xs'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+              title="AIME Co-Author"
+              aria-label="AIME Co-Author"
+            >
+              <Sparkles size={11} className={dockTab === 'aime' ? 'text-emerald-300' : 'text-slate-500'} />
+              <span>AIME</span>
+            </button>
           </div>
-          <div className="flex items-center gap-1.5 relative">
+
+          <div className="flex items-center gap-1 relative shrink-0">
             {activeNode && (
               <div className="relative" ref={fileMenuRef}>
                 <button
                   type="button"
                   onClick={() => setIsFileMenuOpen(prev => !prev)}
-                  className="px-2 py-0.5 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80 rounded-lg text-[11px] font-mono font-bold tracking-wider transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-2 py-1 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80 rounded-lg text-[10px] font-mono font-bold tracking-wider transition-colors flex items-center gap-1 cursor-pointer"
                   title="Element File Actions (Export, Edit, Delete)"
                 >
                   <FolderOpen size={11} className="text-cyan-400" />
-                  <span>FILE</span>
                   <ChevronDown size={10} className={`text-slate-400 transition-transform ${isFileMenuOpen ? 'rotate-180' : ''}`} />
                 </button>
 
@@ -655,14 +684,18 @@ export const ScenarioCockpitDockPanel = ({
               <button
                 type="button"
                 onClick={onToggleRightDock}
-                className="p-1 text-slate-500 hover:text-slate-300 hover:bg-slate-850 rounded transition-colors cursor-pointer"
+                className="p-1 text-slate-500 hover:text-slate-300 hover:bg-slate-850 rounded-lg transition-colors cursor-pointer"
                 title="Close Cockpit Dock (])"
               >
-                <X size={13} />
+                <PanelRightClose size={13} />
               </button>
             )}
           </div>
         </div>
+      </div>
+
+      {/* Main Content Column of Right Dock */}
+      <div className="flex-1 min-w-0 flex flex-col overflow-hidden bg-slate-900/90">
 
         {/* DOCK TAB 1: INSPECTOR & FIELDS */}
         {dockTab === 'inspector' && (
@@ -680,10 +713,13 @@ export const ScenarioCockpitDockPanel = ({
                     </span>
                     <button
                       type="button"
-                      onClick={() => setDockTab('elements')}
+                      onClick={() => {
+                        if (onSwitchView) onSwitchView('elements');
+                        else setDockTab('elements');
+                      }}
                       className="text-[10px] text-cyan-400 hover:underline cursor-pointer"
                     >
-                      + Link from Catalog
+                      + Link in Element Forge
                     </button>
                   </div>
 
@@ -1069,114 +1105,6 @@ export const ScenarioCockpitDockPanel = ({
             />
           </div>
         )}
-      </div>
-
-      {/* Dedicated Right-Side Cockpit Navigation Rail */}
-      <div className="w-14 shrink-0 bg-slate-950 border-l border-slate-800 flex flex-col items-center py-2 gap-2 select-none z-10">
-        {/* Top Close / Collapse Indicator */}
-        {onToggleRightDock && (
-          <button
-            type="button"
-            onClick={onToggleRightDock}
-            className="w-10 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-300 hover:bg-slate-850 transition-colors cursor-pointer mb-1"
-            title="Collapse Cockpit Dock (])"
-          >
-            <PanelRightClose size={14} />
-          </button>
-        )}
-
-        {/* TAB 1: Inspector */}
-        <button
-          type="button"
-          onClick={() => {
-            AudioService.playTerminalBeep(1100, 0.02);
-            setDockTab('inspector');
-          }}
-          className={`w-11 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 transition-all group relative cursor-pointer ${
-            dockTab === 'inspector'
-              ? 'bg-cyan-950/80 text-cyan-300 border border-cyan-500/80 shadow-[0_0_12px_rgba(6,182,212,0.25)]'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900 border border-transparent'
-          }`}
-          title="Element Fields & Image Inspector"
-        >
-          {dockTab === 'inspector' && (
-            <span className="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-cyan-400 rounded-l shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
-          )}
-          <FileText size={16} className={dockTab === 'inspector' ? 'text-cyan-300' : 'text-slate-400 group-hover:text-cyan-300'} />
-          <span className="text-[9px] font-bold tracking-tight uppercase leading-none font-mono">
-            Inspect
-          </span>
-        </button>
-
-        {/* TAB 2: Tactical */}
-        <button
-          type="button"
-          onClick={() => {
-            AudioService.playTerminalBeep(1100, 0.02);
-            setDockTab('tactical');
-          }}
-          className={`w-11 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 transition-all group relative cursor-pointer ${
-            dockTab === 'tactical'
-              ? 'bg-amber-950/80 text-amber-300 border border-amber-500/80 shadow-[0_0_12px_rgba(245,158,11,0.25)]'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900 border border-transparent'
-          }`}
-          title="Tactical Map & Encounter Integration"
-        >
-          {dockTab === 'tactical' && (
-            <span className="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-amber-400 rounded-l shadow-[0_0_8px_rgba(245,158,11,0.8)]" />
-          )}
-          <Swords size={16} className={dockTab === 'tactical' ? 'text-amber-300' : 'text-slate-400 group-hover:text-amber-300'} />
-          <span className="text-[9px] font-bold tracking-tight uppercase leading-none font-mono">
-            Tactical
-          </span>
-        </button>
-
-        {/* TAB 3: World Elements */}
-        <button
-          type="button"
-          onClick={() => {
-            AudioService.playTerminalBeep(1100, 0.02);
-            setDockTab('elements');
-          }}
-          className={`w-11 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 transition-all group relative cursor-pointer ${
-            dockTab === 'elements'
-              ? 'bg-purple-950/80 text-purple-300 border border-purple-500/80 shadow-[0_0_12px_rgba(168,85,247,0.25)]'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900 border border-transparent'
-          }`}
-          title="In-Situ Worldbuilding Elements"
-        >
-          {dockTab === 'elements' && (
-            <span className="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-purple-400 rounded-l shadow-[0_0_8px_rgba(168,85,247,0.8)]" />
-          )}
-          <Box size={16} className={dockTab === 'elements' ? 'text-purple-300' : 'text-slate-400 group-hover:text-purple-300'} />
-          <span className="text-[9px] font-bold tracking-tight uppercase leading-none font-mono">
-            World
-          </span>
-        </button>
-
-        {/* TAB 4: AIME Co-Author */}
-        <button
-          type="button"
-          onClick={() => {
-            AudioService.playTerminalBeep(1100, 0.02);
-            setDockTab('aime');
-          }}
-          className={`w-11 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 transition-all group relative cursor-pointer ${
-            dockTab === 'aime'
-              ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/80 shadow-[0_0_12px_rgba(16,185,129,0.25)]'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900 border border-transparent'
-          }`}
-          title="AIME Co-Author"
-          aria-label="AIME Co-Author"
-        >
-          {dockTab === 'aime' && (
-            <span className="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-emerald-400 rounded-l shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-          )}
-          <Sparkles size={16} className={dockTab === 'aime' ? 'text-emerald-300' : 'text-slate-400 group-hover:text-emerald-300'} />
-          <span className="text-[9px] font-bold tracking-tight uppercase leading-none font-mono">
-            AIME
-          </span>
-        </button>
       </div>
     </aside>
   );

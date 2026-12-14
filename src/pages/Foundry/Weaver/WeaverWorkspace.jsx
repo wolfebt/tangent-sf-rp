@@ -14,10 +14,16 @@
 
 import React, { useMemo, Suspense } from 'react';
 import { lazyWithRetry } from '../../../utils/lazyWithRetry';
-import { 
-  ArrowRight
+import {
+  ArrowRight,
+  PenTool,
+  Lightbulb,
+  Network,
+  Box,
+  Play
 } from 'lucide-react';
 import StoryWeaver from '../StoryModule/workspaces/StoryWeaver';
+import { AudioService } from '../../../services/audioService';
 
 const InteractiveStoryStudio = lazyWithRetry(() => import('../StoryModule/workspaces/InteractiveStoryStudio'));
 import BrainstormTab from './tabs/BrainstormTab';
@@ -68,7 +74,89 @@ export default function WeaverWorkspace({
 
   return (
     <div className="flex-1 h-full w-full bg-[#080d16] flex flex-col overflow-hidden font-mono text-slate-100">
-      {/* ── TAB VIEWPORTS (Switched via WEAVER branches in the left Guide Rail) ── */}
+      {/* ── CLEAN IN-WORKSPACE WEAVER MODE BAR ── */}
+      <div className="px-3 py-1.5 bg-[#090d16] border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div
+          role="tablist"
+          aria-label="Weaver Workspace Modes"
+          className="flex items-center gap-1 bg-slate-950/90 border border-slate-800 rounded-xl p-0.5"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={currentTab === 'write'}
+            onClick={() => {
+              AudioService.playTerminalBeep(1100, 0.02);
+              onSelectTab?.('write');
+            }}
+            className={`px-2.5 py-1 rounded-lg text-[10.5px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors ${
+              currentTab === 'write'
+                ? 'bg-cyan-950/90 text-cyan-200 border border-cyan-500/50 shadow-xs'
+                : 'text-slate-400 hover:text-slate-200 border border-transparent'
+            }`}
+          >
+            <PenTool size={11} />
+            <span>Write</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={currentTab === 'brainstorm'}
+            onClick={() => {
+              AudioService.playTerminalBeep(1100, 0.02);
+              onSelectTab?.('brainstorm');
+            }}
+            className={`px-2.5 py-1 rounded-lg text-[10.5px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors ${
+              currentTab === 'brainstorm'
+                ? 'bg-amber-950/90 text-amber-200 border border-amber-500/50 shadow-xs'
+                : 'text-slate-400 hover:text-slate-200 border border-transparent'
+            }`}
+          >
+            <Lightbulb size={11} />
+            <span>Brainstorm</span>
+          </button>
+          {currentTab === 'play' && (
+            <span className="px-2.5 py-1 rounded-lg text-[10.5px] font-bold uppercase tracking-wider flex items-center gap-1.5 bg-purple-950/90 text-purple-200 border border-purple-500/50">
+              <Play size={11} />
+              <span>Interactive Play</span>
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          {onSwitchView && (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  AudioService.playTerminalBeep(1120, 0.02);
+                  onSwitchView('graph');
+                }}
+                className="px-2.5 py-1 rounded-lg bg-emerald-950/50 hover:bg-emerald-900/70 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors"
+                title="Open Full-Viewport Graph Studio"
+              >
+                <Network size={11} />
+                <span>Open Graph</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  AudioService.playTerminalBeep(1120, 0.02);
+                  onSwitchView('elements');
+                }}
+                className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-200 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors"
+                title="Open Unified Element Forge Catalog"
+              >
+                <Box size={11} />
+                <span className="hidden sm:inline">Element Forge</span>
+              </button>
+            </>
+          )}
+          {renderStageHandoff()}
+        </div>
+      </div>
+
+      {/* ── TAB VIEWPORTS ── */}
       <div className="flex-1 flex overflow-hidden min-h-0 relative">
         {/* TAB 1: BRAINSTORM (Dual Scope: Story Scenario & World Elements + Guidance Gems) */}
         {currentTab === 'brainstorm' && (

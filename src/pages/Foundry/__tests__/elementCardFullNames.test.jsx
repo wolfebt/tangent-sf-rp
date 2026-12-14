@@ -287,15 +287,17 @@ describe('All ADE element cards show complete untruncated names', () => {
       <WeaverGraphTab activeNode={hoisted.campaignState.universeState.scenarios[0]} />
     );
 
+    const cards = Array.from(container.querySelectorAll('.asset-graph-card'));
+    const matchingCard = cards.find((c) => Boolean(c.querySelector(`[title="${LONG_ELEMENT_TITLE}"]`)));
+    expect(matchingCard).toBeTruthy();
+    const cardTitle = matchingCard.querySelector(`[title="${LONG_ELEMENT_TITLE}"]`);
+    expect(cardTitle).toBeInTheDocument();
+    assertNoTruncationClasses(cardTitle);
+
+    fireEvent.click(screen.getByRole('button', { name: /Elements/i }));
     const picker = screen.getByRole('complementary', { name: /Asset Graph Element Selector/i });
     const pickerTitle = within(picker).getByText(LONG_ELEMENT_TITLE);
     assertNoTruncationClasses(pickerTitle);
-
-    fireEvent.click(within(picker).getByLabelText(new RegExp(LONG_ELEMENT_TITLE.slice(0, 20))));
-    const canvasCard = container.querySelector('.asset-graph-card');
-    expect(canvasCard).toBeInTheDocument();
-    const cardTitle = within(canvasCard).getByText(LONG_ELEMENT_TITLE);
-    assertNoTruncationClasses(cardTitle);
   });
 
   it('5. GraphNodeCard renders complete scenario node titles without truncation', () => {
