@@ -880,15 +880,15 @@ const EXTENDED_DOMAIN_GUIDANCE = {
   },
   philosophy: {
     id: 'philosophy',
-    title: 'Philosophy, Creed & Mystic Order Framework',
-    subtitle: 'Worldbuilding — Ideologies, Dogmas & Practices',
+    title: 'Philosophy, Civic Creed & Faith Framework',
+    subtitle: 'Worldbuilding — Secular Doctrines, Resonance Schools & Faiths',
     category: 'Worldbuilding & Sociology',
     isProperty: false,
-    overview: 'Codifies religious orders, transhumanist movements, and harmonic traditions shaping character motivations and Metaphysical Disciplines.',
+    overview: 'Codifies secular civic creeds, Resonance methodologies, biomorphic/synthetic ethos, and open interstellar faiths shaping Tangent polities and Operators.',
     canonicalRules: [
-      { id: 'RULE-PHIL-01', title: 'Doctrinal Alignment', summary: 'Links beliefs to favored Skills, Traits, and Metaphysical Disciplines.' }
+      { id: 'RULE-PHIL-01', title: 'Worldview & Secular Parity', summary: 'Distinguishes strictly secular state doctrines from interstellar faiths while linking Skills, Traits, and Disciplines.' }
     ],
-    sections: [{ id: 'phil_core', name: 'Tenets & Practices', description: 'Record core dogma, observances, and schisms.', formula: 'Grants thematic Pillar Trait access' }]
+    sections: [{ id: 'phil_core', name: 'Tenets & Practices', description: 'Record core tenets, daily observances, taboos, and schisms.', formula: 'Grants thematic Pillar Trait access' }]
   },
   scene: {
     id: 'scene',

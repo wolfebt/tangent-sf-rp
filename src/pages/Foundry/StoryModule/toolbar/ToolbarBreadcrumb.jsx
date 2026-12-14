@@ -27,6 +27,7 @@ export default function ToolbarBreadcrumb({
   activeView = 'scenarios',
   scenarioWorkspaceTab = 'write',
   stageWorkspaceTab = 'setup',
+  activeElementType = null,
   activeNode = null,
   activeElement = null,
   storyTitle = null,
@@ -105,11 +106,14 @@ export default function ToolbarBreadcrumb({
     return null;
   };
 
+  const isScenarioBreadcrumbView = activeView === 'scenarios' || activeView === 'dynamicStory';
+  const isElementsBreadcrumbView = activeView === 'elements' || activeView === 'gallery' || activeView === 'assets';
+
   // Compute hierarchical path of scenario nodes if available
   const scenarioNodePath = useMemo(() => {
-    if (!scenarios || !activeNode?.id) return null;
+    if (!isScenarioBreadcrumbView || !scenarios || !activeNode?.id) return null;
     return getBreadcrumbNodePath(scenarios, activeNode.id);
-  }, [scenarios, activeNode?.id]);
+  }, [isScenarioBreadcrumbView, scenarios, activeNode?.id]);
 
   const viewDetails = getViewDetails();
   const tabLabel = getTabLabel();
@@ -236,7 +240,7 @@ export default function ToolbarBreadcrumb({
               if (onSwitchView) onSwitchView(activeView);
             }}
             className={`flex items-center gap-1 transition-colors cursor-pointer font-bold uppercase tracking-wider ${
-              !activeNode && !activeElement && (!tabLabel || tabLabel === 'Manuscript')
+              (!isScenarioBreadcrumbView || !activeNode) && (!isElementsBreadcrumbView || (!activeElement && !activeElementType)) && (!tabLabel || tabLabel === 'Manuscript')
                 ? 'text-cyan-200 font-extrabold'
                 : 'text-slate-400 hover:text-cyan-300'
             }`}
@@ -258,8 +262,8 @@ export default function ToolbarBreadcrumb({
         </>
       )}
 
-      {/* Crumb 5: Scenario Hierarchy or Single Node / Element */}
-      {scenarioNodePath && scenarioNodePath.length > 0 ? (
+      {/* Crumb 5: Scenario Hierarchy (only in scenario/dynamicStory views) */}
+      {isScenarioBreadcrumbView && (scenarioNodePath && scenarioNodePath.length > 0 ? (
         scenarioNodePath.map((item, idx) => {
           const isLeaf = idx === scenarioNodePath.length - 1;
           return (
@@ -294,14 +298,17 @@ export default function ToolbarBreadcrumb({
             <span className="truncate">{activeNode.title || 'Untitled Scenario'}</span>
           </div>
         </>
-      ) : null}
+      ) : null)}
 
-      {activeElement && !activeNode && (
+      {/* Element Forge active element or active category pill */}
+      {isElementsBreadcrumbView && (activeElement || activeElementType) && (
         <>
           <ChevronRight size={10} className="text-slate-600 shrink-0" />
-          <div className="flex items-center gap-1 px-1.5 py-0.2 rounded bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 font-bold text-[11px] truncate max-w-[140px] md:max-w-[200px] shadow-xs">
+          <div className="flex items-center gap-1 px-1.5 py-0.2 rounded bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 font-bold text-[11px] uppercase tracking-wider truncate max-w-[140px] md:max-w-[200px] shadow-xs">
             <Hammer size={10} className="text-emerald-400 shrink-0" />
-            <span className="truncate">{activeElement.title || activeElement.name || 'Untitled Element'}</span>
+            <span className="truncate">
+              {activeElement ? (activeElement.title || activeElement.name || 'Untitled Element') : activeElementType}
+            </span>
           </div>
         </>
       )}

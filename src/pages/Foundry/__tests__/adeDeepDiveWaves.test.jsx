@@ -358,7 +358,7 @@ describe('ADE Deep-Dive Waves D1-D6 Component & Engine Regression Suite', () => 
     expect(spyCal).not.toHaveBeenCalled();
   });
 
-  it('D5.5: ADETopToolbar invokes MD, PDF, Guide, and Settings quick-action callbacks', () => {
+  it('D5.5: ADETopToolbar invokes MD, PDF, Guide, and Settings callbacks via consolidated Studio menu', () => {
     const spyMd = vi.fn();
     const spyPdf = vi.fn();
     const spyGuide = vi.fn();
@@ -375,10 +375,16 @@ describe('ADE Deep-Dive Waves D1-D6 Component & Engine Regression Suite', () => 
       />
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'MD' }));
-    fireEvent.click(screen.getByRole('button', { name: 'PDF' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Guide' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    const openStudio = () => fireEvent.click(screen.getByRole('button', { name: /Studio Menu/i }));
+
+    openStudio();
+    fireEvent.click(screen.getByRole('menuitem', { name: /Export Markdown \(MD\)/i }));
+    openStudio();
+    fireEvent.click(screen.getByRole('menuitem', { name: /Export PDF/i }));
+    openStudio();
+    fireEvent.click(screen.getByRole('menuitem', { name: /ADE Studio Guide/i }));
+    openStudio();
+    fireEvent.click(screen.getByRole('menuitem', { name: /Studio Settings/i }));
 
     expect(spyMd).toHaveBeenCalledTimes(1);
     expect(spyPdf).toHaveBeenCalledTimes(1);

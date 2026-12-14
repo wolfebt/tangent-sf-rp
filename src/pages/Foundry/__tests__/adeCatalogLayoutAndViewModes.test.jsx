@@ -230,6 +230,7 @@ vi.mock('../../../services/customFolderService', () => ({
 
 import { ElementForge } from '../ElementForge/ElementForge';
 import StoryGallery from '../StoryModule/workspaces/StoryGallery';
+import SituationalModifiersManager from '../Stage/components/SituationalModifiersManager';
 import ElementsTab from '../Weaver/tabs/ElementsTab';
 import DashboardCatalogPanel from '../Dashboard/DashboardCatalogPanel';
 import { useADEStore } from '../store/adeStore';
@@ -289,23 +290,14 @@ describe('ADE Section Catalogs — Card Name Wrapping, Scrollable Collapsible Fi
     expect(nameSpan).not.toHaveClass('max-w-[240px]');
   });
 
-  it('2. StoryGallery Tactical Maps & Situational Modifiers provide Card/List toggles, full wrapping card names on top row, and collapsible Modifier filter inside scroll', () => {
+  it('2. StoryGallery renders Element Forge without redundant top tabs, and SituationalModifiersManager provides Card/List toggles, full wrapping card names, and collapsible filter inside scroll', () => {
     render(<StoryGallery />);
+    expect(screen.queryByRole('button', { name: /Tactical Maps/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Situational Modifiers/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Compile VTT Module/i })).not.toBeInTheDocument();
+    cleanup();
 
-    // Tactical Maps tab
-    fireEvent.click(screen.getByRole('button', { name: /Tactical Maps/i }));
-    const mapHeading = screen.getByRole('heading', { level: 4, name: /Amara High-Orbit Relay Platform Deck Seven/i });
-    expect(mapHeading).toHaveClass('break-words');
-    expect(mapHeading).not.toHaveClass('truncate');
-    expect(mapHeading.nextElementSibling).toHaveTextContent(/Hex/i);
-
-    // Toggle Maps to List view
-    fireEvent.click(screen.getByRole('button', { name: /List View/i }));
-    expect(screen.getByRole('table')).toBeInTheDocument();
-    expect(screen.getByText('Amara High-Orbit Relay Platform Deck Seven (Outer Ring)')).toHaveClass('break-words');
-
-    // Situational Modifiers tab
-    fireEvent.click(screen.getByRole('button', { name: /Situational Modifiers/i }));
+    render(<SituationalModifiersManager />);
     const modHeading = screen.getByRole('heading', { level: 4, name: /Coronal Mass Ejection Sensor Interference Field/i });
     expect(modHeading).toHaveClass('break-words');
     expect(modHeading.nextElementSibling).toHaveTextContent(/environmental/i);

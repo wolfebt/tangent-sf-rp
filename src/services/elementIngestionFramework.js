@@ -208,11 +208,11 @@ export const ELEMENT_TYPE_METADATA = {
   },
   Philosophy: {
     family: 'macro',
-    familyLabel: 'Macro-Lore & Doctrines',
+    familyLabel: 'Macro-Lore & Worldviews',
     purpose:
-      'Codifies a religion, philosophical creed, ethical code, or ideological worldview—central guiding question, core tenets, rituals, sacred iconography, epistemology, and societal influence.',
+      'Codifies a secular civic creed, Resonance methodology, philosophical worldview, or interstellar faith—central guiding question, core tenets, practices, symbols, epistemology, and societal influence.',
     whenToUse:
-      'Use for belief systems, religions, moral doctrines, or schools of thought that shape factions and character psychology.',
+      'Use for civic doctrines, philosophical schools, Resonance worldviews, or interstellar faiths that shape Tangent polities, species, and character psychology.',
     whenNotToUse:
       'Do not use for a temporal political/military organization (use Faction) or a mechanical psionic power (use Metaphysics).',
     integrations: [
@@ -223,9 +223,9 @@ export const ELEMENT_TYPE_METADATA = {
     ],
     subcategories: [],
     subcategoryFieldKey: null,
-    sampleTitle: 'The Echo Path',
-    sampleDescription: 'Contemplative creed teaching that memory is the only enduring substance in spacetime.',
-    sampleTags: ['Philosophy', 'Creed', 'Mysticism']
+    sampleTitle: 'Luminism (The Path of Stars)',
+    sampleDescription: 'Ecumenical interstellar faith revering starlight and Conscious Light as living cosmic communion.',
+    sampleTags: ['Philosophy', 'Luminism', 'Resonance']
   },
   'Story Arc': {
     family: 'macro',
@@ -799,7 +799,7 @@ const SAMPLE_VALUES_BY_KEY = {
   demographics: '14M inhabitants: 65% Baseline Human, 25% Alterian Void-Striders, 10% Synthetics.',
   techLevel: '3',
   magic: 'Low-resonance psionic currents concentrated along magnetic fault lines.',
-  pantheons: 'The Echo Path monastic order and deep-trench cargo cults.',
+  pantheons: 'Luminist Star-Synods and Alterian Flow circles.',
   themes: 'Resource scarcity vs. ecological stewardship; corporate sovereignty.',
   inspirations: 'Hard oceanic sci-fi, industrial offshore rigs, pressurized noir.',
 
@@ -910,21 +910,21 @@ const SAMPLE_VALUES_BY_KEY = {
   area: 'Single Target',
   target: 'One sentient creature or psionic construct within range',
   effect: 'Psychic Severance / 3d8 Mental Damage',
-  strainBacklash: 'Costs 3 Focus/Strain; critical failure inflicts 1d6 Feedback Strain to channeler.',
+  strainBacklash: 'Costs 2 Essence at CR 20; pushing past 0 Essence triggers Overchannel Burn (2 unmitigated Vitality per Essence point).',
   manifestationSensory: 'Sudden drop in ambient sound accompanied by a violet Cherenkov flash.',
-  originLore: 'Developed by Meridian Archive scholars to neutralize rogue telepaths.',
+  originLore: 'Developed by Alterian Enclave scholars to neutralize rogue telepaths.',
 
   // Philosophy
-  philosophyName: 'The Echo Path',
-  coreQuestion: 'What endures when physical matter disperses into entropy?',
-  coreTenets: 'Memory is the only true substance of spacetime; preserve every lived record without distortion.',
-  ritualsPractices: 'Twilight mnemonic recitations and glass-crystal memory archiving.',
-  symbolsIconography: 'Concentric silver ripples inside an obsidian ring.',
-  influenceSociety: 'Maintains neutral archival libraries across contested star sectors.',
-  freeWill: 'Choice is real because each decision inscribes an irreversible ripple in cosmic memory.',
-  truthEpistemology: 'Verified multi-witness recall corroborated by physical telemetry.',
-  ethics: 'Truthful witness is sacred; deliberate erasure of history is the highest transgression.',
-  cosmology: 'Consciousness echoes indefinitely through the resonant substrate after bodily death.',
+  philosophyName: 'Luminism (The Path of Stars)',
+  coreQuestion: 'How do mortal minds keep their inner signal clear and merciful across an immense cosmos?',
+  coreTenets: 'The stars are the eyes of the divine. Existence is vibration; thought shapes the echo.',
+  ritualsPractices: 'Morning breath-and-tone tuning, zero-gravity starlight meditation, and sanctuary hospitality oaths.',
+  symbolsIconography: 'The Prism, the Sine Wave, and star-white and gold zero-gravity vestments.',
+  influenceSociety: 'Maintains open zero-gravity star-churches and pilgrimage hospices with zero sovereign state affiliation.',
+  freeWill: 'Reactive agency: every sapient deed leaves either a stabilizing harmonic echo or entropic static.',
+  truthEpistemology: 'Verified through somatic harmonic alignment and reproducible Resonance observation.',
+  ethics: 'Sanctuary hospitality and mercy are sacred; industrial desecration of holy celestial sites is condemned.',
+  cosmology: 'The cosmos breathes in cycles of Condensed Light expansion and eventual contraction.',
 
   // Scene
   sceneName: 'INT. DOCKING BAY 9 - NIGHT',

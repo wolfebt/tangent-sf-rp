@@ -2420,9 +2420,11 @@ export const synthesizeMatrixWithBastion = async ({
     setting: `CANONICAL CAMPAIGN SETTING & SECTOR RULES:
 - Campaign Settings define playable star sectors, flashpoint fronts, faction tensions, and tone directives.
 - Populate sector_coordinates, dominant_factions, threat_rating, tone, key_locations, description, mechanic, and note.`,
-    philosophy: `CANONICAL PHILOSOPHY, CREED & DOCTRINE RULES:
-- Philosophies define ideological creeds, monastic orders, ethical virtues, anathemas, and social resonance.
-- Populate core_tenets, virtues, anathemas, practicing_factions, mechanical_boon, description, mechanic, and note.`,
+    philosophy: `CANONICAL TANGENT PHILOSOPHY, CIVIC CREED & WORLDVIEW RULES:
+- Philosophies define secular civic doctrines, Resonance methodologies, biomorphic/synthetic consensus worldviews, or interstellar faiths—grounded in Tangent's actual polities and species.
+- Enforce strict secular parity on major polities: Impyrium Dominion (Code of the Forefathers / Heirloom Custodianship), Radiant Impyrium (militantly agnostic Secular Transcendence), Impyrium Ascendancy (The Path & The Consensus), and The Syndicate (strictly secular Technical Facilitation + non-deific reverence for 'the Lady') have ZERO state religions. Reserve open interstellar star-faith for Luminism (Path of Stars) and closed/entropic sects for cults.
+- Metaphysics uses Essence only (0 KP ever spent on Metaphysics). Keep prose 100% endogenous (never use Sol Invictus, Imperial Truth, Machine Spirit, Eternal Flame, d20, DC, or BP).
+- Populate name, origin, core_tenet, coreQuestion, coreDogmaTenets, resonance_orientation, cosmologyWorldview, practices, symbolsIconography, moralCodeTaboos, institutionalStructure, freeWill, truthEpistemology, disposition, description, and note.`,
     scene: `CANONICAL TACTICAL & NARRATIVE SCENE RULES:
 - Scenes define encounter environments, lighting/gravity/atmosphere zones, interactive set-pieces, and opposition hooks.
 - Populate scene_type, lighting_condition, gravity_zone, atmosphere_hazard, recommended_threats, loot_tier, description, mechanic, and note.`,

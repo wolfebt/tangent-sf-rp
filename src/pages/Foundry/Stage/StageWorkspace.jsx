@@ -17,6 +17,7 @@
  */
 
 import React, { useEffect, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Compass, 
   MapPin, 
@@ -25,17 +26,18 @@ import {
   ShieldAlert, 
   Code, 
   Play,
-  Sparkles,
-  ArrowRight,
   Copy,
   Trash2,
   AlertTriangle,
-  CheckCircle2
+  CheckCircle2,
+  Cpu
 } from 'lucide-react';
 import { useStageStore } from './stageStore';
+import { useAdeStore } from '../store/adeStore';
 import { useStory } from '../../../context/CampaignContext';
 import { useMapAssets, useStoryAssets } from '../assetContracts';
 import { validateStageManifest } from './vttModuleCompilerService';
+import { useModuleHealth } from '../StoryModule/toolbar/useModuleHealth';
 import { showConfirm } from '../../../context/ConfirmContext';
 import SetupTab from './tabs/SetupTab';
 import AnchorsTab from './tabs/AnchorsTab';
@@ -51,10 +53,12 @@ import { useIsMobile } from '../../../hooks/useIsMobile';
 export default function StageWorkspace({
   initialTab = 'setup',
   onSwitchView,
+  onOpenCompiler,
   boundMapId,
   boundStoryId
 }) {
   const isMobile = useIsMobile();
+  const navigate = useNavigate();
 
   const {
     activeStageTab,
@@ -62,7 +66,7 @@ export default function StageWorkspace({
     activeStoryScopeId,
     manifestsByStory,
     stageManifest,
-    isDirty,
+    isDirty: isStageDirty,
     markClean,
     selectStage,
     createStage,
@@ -70,10 +74,45 @@ export default function StageWorkspace({
     deleteStage,
     updateStageManifest
   } = useStageStore();
-  const { saveStageManifest, universeState } = useStory();
+  const {
+    saveStageManifest,
+    universeState,
+    elementsCatalog = [],
+    isDirty: isStoryDirty = false,
+    triggerStorySave,
+    confirmIfDirty
+  } = useStory() || {};
   const { list: mapsList } = useMapAssets();
   const { list: scenariosList } = useStoryAssets();
   const scopedStages = manifestsByStory?.[activeStoryScopeId || universeState?.id || stageManifest?.storyId || 'default'] || [stageManifest];
+  const moduleHealth = useModuleHealth(universeState, elementsCatalog);
+
+  const handleOpenCompiler = () => {
+    AudioService.playTerminalBeep(1100, 0.05);
+    if (typeof onOpenCompiler === 'function') {
+      onOpenCompiler(true);
+    } else {
+      useAdeStore.getState().setModal?.('compiler', true);
+    }
+  };
+
+  const handleDeployToStage = async () => {
+    AudioService.playTerminalBeep(1400, 0.05);
+    if (isStoryDirty) {
+      if (typeof triggerStorySave === 'function') {
+        await triggerStorySave();
+      } else if (typeof confirmIfDirty === 'function') {
+        const proceed = await confirmIfDirty();
+        if (!proceed) return;
+      }
+    }
+    saveStageManifest?.(stageManifest);
+    const mapId = stageManifest?.mapId || boundMapId || mapsList?.[0]?.id || '';
+    const scenarioId = stageManifest?.storyId || boundStoryId || scenariosList?.[0]?.id || '';
+    navigate(
+      `/stage?mapId=${encodeURIComponent(mapId)}&scenarioId=${encodeURIComponent(scenarioId)}&stageId=${encodeURIComponent(stageManifest?.id || '')}`
+    );
+  };
 
   const validation = useMemo(() => {
     const boundMap = (mapsList || []).find((m) => m.id === stageManifest?.mapId) || null;
@@ -100,13 +139,13 @@ export default function StageWorkspace({
 
   // Auto-persist dirty StageManifest changes back into story stages collection
   useEffect(() => {
-    if (!isDirty || !saveStageManifest || !stageManifest?.id) return undefined;
+    if (!isStageDirty || !saveStageManifest || !stageManifest?.id) return undefined;
     const timer = setTimeout(() => {
       saveStageManifest(stageManifest);
       markClean?.();
     }, 400);
     return () => clearTimeout(timer);
-  }, [isDirty, stageManifest, saveStageManifest, markClean]);
+  }, [isStageDirty, stageManifest, saveStageManifest, markClean]);
 
   if (isMobile) {
     return <MobileTacticalBlocker operation="stage" onBack={() => onSwitchView?.('scenarios')} />;
@@ -248,27 +287,45 @@ export default function StageWorkspace({
                   : 'Valid'}
             </span>
           </button>
-          <span className="text-[11px] text-slate-400 font-bold truncate max-w-xs hidden lg:inline">
-            The Stage VTT: <strong className="text-purple-300">{stageManifest.title || 'Untitled'}</strong>
-          </span>
+          <button
+            type="button"
+            onClick={handleOpenCompiler}
+            className="px-2.5 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/50 hover:border-cyan-400 text-cyan-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all"
+            title={`Compile Story, Maps, Elements, and Modifiers into a VTT Package${moduleHealth ? ` (Module Health: ${moduleHealth.score}%)` : ''}`}
+          >
+            <Cpu size={12} />
+            <span className="hidden xl:inline">Prep VTT Package</span>
+            <span className="xl:hidden">Prep VTT</span>
+            {moduleHealth && (
+              <span className={`px-1.5 py-0.2 rounded text-[9px] border ${moduleHealth.color}`}>
+                {moduleHealth.score}%
+              </span>
+            )}
+          </button>
 
-          {onSwitchView && (
-            <button
-              type="button"
-              onClick={() => onSwitchView('scenarios', 'write')}
-              className="px-2.5 py-1 rounded-lg bg-cyan-950/60 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors shadow-xs"
-              title="Return to Story Weaver"
-            >
-              <span>Story Weaver</span>
-              <ArrowRight size={11} />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={handleDeployToStage}
+            className="px-2.5 py-1 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 border border-cyan-400 text-white text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_12px_rgba(6,182,212,0.35)] cursor-pointer transition-all"
+            title="Deploy consolidated Stage VTT package into standalone Stage"
+          >
+            <span aria-hidden="true">⚔️</span>
+            <span className="hidden xl:inline">Deploy to Stage</span>
+            <span className="xl:hidden">Stage</span>
+          </button>
         </div>
       </div>
 
       {/* ── TAB VIEWPORTS ── */}
       <div className="flex-1 flex overflow-hidden min-h-0 relative">
-        {activeStageTab === 'setup' && <SetupTab />}
+        {activeStageTab === 'setup' && (
+          <SetupTab
+            onOpenCompiler={handleOpenCompiler}
+            onDeployToStage={handleDeployToStage}
+            onSwitchView={onSwitchView}
+            moduleHealth={moduleHealth}
+          />
+        )}
         {activeStageTab === 'anchors' && <AnchorsTab />}
         {activeStageTab === 'flow' && <FlowTab />}
         {activeStageTab === 'environment' && <EnvironmentTab />}

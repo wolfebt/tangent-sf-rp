@@ -24,6 +24,7 @@ import { DEFAULT_OTHER_PROPERTY } from '../data/otherPropertyData.js';
 import { DEFAULT_AUGMENTATIONS } from '../data/augmentationsData.js';
 import { DEFAULT_INVOCATIONS } from '../data/invocationsData.js';
 import { DEFAULT_SYNTHESIS } from '../data/synthesisData.js';
+import { DEFAULT_PHILOSOPHIES, RETIRED_LEGACY_PHILOSOPHY_IDS } from '../data/philosophiesData.js';
 import { DEFAULT_SPECIES_SIZES } from '../data/speciesSizeData.js';
 import { DEFAULT_SPECIES_MOVEMENT } from '../data/speciesMovementData.js';
 import {
@@ -292,6 +293,10 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
   if (catKey === 'species' || catKey === 'char-species') {
     RETIRED_SPECIES_IDS.forEach(retId => removeOmnicortexCustomEntry(catKey, retId));
   }
+  const isPhilosophyCategory = catKey === 'philosophy';
+  if (isPhilosophyCategory) {
+    RETIRED_LEGACY_PHILOSOPHY_IDS.forEach(retId => removeOmnicortexCustomEntry(catKey, retId));
+  }
 
   const deprecatedV5Ids = new Set();
   for (const item of docsList || []) {
@@ -306,6 +311,13 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
     if (catKey === 'species' || catKey === 'char-species') {
       const spId = String(i.id || '').toLowerCase().trim();
       if (RETIRED_SPECIES_IDS.has(spId)) {
+        return false;
+      }
+    }
+    if (isPhilosophyCategory) {
+      const phId = String(i.id || '').toLowerCase().trim();
+      const isCustom = Boolean(i.isCustom || i.is_custom || phId.startsWith('entry_'));
+      if (!isCustom && RETIRED_LEGACY_PHILOSOPHY_IDS.has(phId)) {
         return false;
       }
     }
@@ -355,6 +367,9 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
     if (entry && !isOmnicortexDeleted(entry, currentTombstones)) {
       const entryId = entry.id ? entry.id.toString().toLowerCase().trim() : '';
       if ((catKey === 'species' || catKey === 'char-species') && RETIRED_SPECIES_IDS.has(entryId)) {
+        return;
+      }
+      if (isPhilosophyCategory && !entry.isCustom && !entry.is_custom && RETIRED_LEGACY_PHILOSOPHY_IDS.has(entryId)) {
         return;
       }
       if (isSupersededLegacyCacheEntry(entry)) {
@@ -441,7 +456,7 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
     });
 
     const existingIds = new Set(items.map(i => (i.id || '').toString().toLowerCase().trim()));
-    const hasOfficialV6Docs = items.some(
+    const hasOfficialV6Docs = !isPhilosophyCategory && items.some(
       i => i?._compendium?.source === 'official_compendium' && i?._compendium?.ssot_version === '6.309'
     );
     const missingSeeds = hasOfficialV6Docs
@@ -1151,6 +1166,8 @@ export const getFallbackSeedForCategory = (catK) => {
   }
   if (catK === 'societies') return DEFAULT_MASTER_SOCIETIES;
 
+  if (catK === 'philosophy') return DEFAULT_PHILOSOPHIES;
+
   // Consolidated Cortex Worldbuilding, Narrative & Modular Character Collections
   if (
     catK === 'modular_characters' ||
@@ -1159,7 +1176,6 @@ export const getFallbackSeedForCategory = (catK) => {
     catK === 'universe' ||
     catK === 'world' ||
     catK === 'setting' ||
-    catK === 'philosophy' ||
     catK === 'scene'
   ) {
     return [];

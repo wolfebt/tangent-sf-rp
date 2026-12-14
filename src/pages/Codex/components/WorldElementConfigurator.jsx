@@ -189,31 +189,31 @@ export const WorldElementConfigurator = ({
         <div className="p-4 bg-slate-950/80 border border-amber-500/35 rounded-2xl space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider">
             <BookOpen size={14} />
-            <span>Core Dogma, Practices & Favored Capabilities</span>
+            <span>Core Tenets, Practices & Favored Capabilities</span>
           </div>
 
           {showMechanics && (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[10.5px] font-bold text-slate-300 uppercase">Core Dogma & Tenets</label>
+                  <label className="text-[10.5px] font-bold text-slate-300 uppercase">Core Tenets & Orientation</label>
                   <textarea
                     rows={3}
                     disabled={!isEditMode}
                     value={formData.coreDogmaTenets || formData.core_tenet || ''}
                     onChange={(e) => onChange('coreDogmaTenets', e.target.value)}
-                    placeholder="Foundational truths, ethical imperatives, and taboos..."
+                    placeholder="Foundational motto, civic or Resonance principles, and taboos..."
                     className="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-slate-200"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[10.5px] font-bold text-slate-300 uppercase">Observances & Ritual Practices</label>
+                  <label className="text-[10.5px] font-bold text-slate-300 uppercase">Practices & Observances</label>
                   <textarea
                     rows={3}
                     disabled={!isEditMode}
                     value={formData.practices || formData.ritualsPractices || ''}
                     onChange={(e) => onChange('practices', e.target.value)}
-                    placeholder="Harmonic meditation, neural communion, pilgrimage rites..."
+                    placeholder="Maintenance protocols, Consensus syncs, starlight meditation, or guild oaths..."
                     className="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-slate-200"
                   />
                 </div>

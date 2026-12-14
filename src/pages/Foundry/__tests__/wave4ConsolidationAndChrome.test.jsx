@@ -490,7 +490,7 @@ describe('Wave 4: UX Consolidation & Chrome De-Bloat', () => {
     expect(useAdeStore.getState().modals.floatingAime).toBe(true);
     cleanup();
 
-    // ADETopToolbar must NOT pulse Cronicle badge when only history exists and pendingDeltas is empty
+    // ADETopToolbar must NOT pulse Studio/Cronicle badge when only history exists and pendingDeltas is empty
     hoisted.campaignState.cronicle = { history: [{ id: 'h1' }], pendingDeltas: [] };
     render(
       <ADETopToolbar
@@ -498,8 +498,10 @@ describe('Wave 4: UX Consolidation & Chrome De-Bloat', () => {
         onToggleCronicle={vi.fn()}
       />
     );
-    const cronicleBtn = screen.getByTitle(/Cronicle Living Memory/i);
-    expect(cronicleBtn.querySelector('.animate-pulse')).toBeNull();
+    const studioBtnEmpty = screen.getByRole('button', { name: /Studio Menu/i });
+    expect(studioBtnEmpty.querySelector('.animate-pulse')).toBeNull();
+    fireEvent.click(studioBtnEmpty);
+    expect(screen.getByTitle(/Cronicle Living Memory/i).querySelector('.animate-pulse')).toBeNull();
     cleanup();
 
     hoisted.campaignState.cronicle = { history: [{ id: 'h1' }], pendingDeltas: [{ id: 'd1' }] };
@@ -509,6 +511,9 @@ describe('Wave 4: UX Consolidation & Chrome De-Bloat', () => {
         onToggleCronicle={vi.fn()}
       />
     );
+    const studioBtnActive = screen.getByRole('button', { name: /Studio Menu/i });
+    expect(studioBtnActive.querySelector('.animate-pulse')).not.toBeNull();
+    fireEvent.click(studioBtnActive);
     expect(screen.getByTitle(/Cronicle Living Memory/i).querySelector('.animate-pulse')).not.toBeNull();
   });
 

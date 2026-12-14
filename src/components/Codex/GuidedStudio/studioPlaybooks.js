@@ -1647,10 +1647,10 @@ function buildWorldOrSocietyPlaybook(domainKey) {
       step2Label: 'POIs, Security, Architecture & Hazards'
     },
     philosophy: {
-      title: 'Philosophy, Creed & Mystic Order Studio',
-      subtitle: 'World Design • Core Dogma, Tenets, Ritual Practices & Favored Disciplines',
+      title: 'Philosophy, Civic Creed & Worldview Studio',
+      subtitle: 'World Design • Core Tenets, Practices, Resonance Stance & Polity Ties',
       color: '#eab308',
-      step2Label: 'Dogma, Practices & Favored Capabilities'
+      step2Label: 'Tenets, Practices & Favored Capabilities'
     },
     scene: {
       title: 'Dramatic Scene & Encounter Beat Studio',

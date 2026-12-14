@@ -81,8 +81,8 @@ const SUBITEM_METADATA = {
   philosophy: {
     icon: '⚖️',
     color: 'purple',
-    pill: 'Ideology',
-    tagline: 'Belief systems, religions, dogma, cults, and philosophical orders.'
+    pill: 'Worldview',
+    tagline: 'Secular civic creeds, Resonance methodologies, cultural ethos, and interstellar faiths.'
   },
   factions: {
     icon: '🚩',

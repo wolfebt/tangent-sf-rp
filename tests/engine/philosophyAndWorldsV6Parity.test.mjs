@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evaluateAssetBuildCost } from '../../src/pages/Codex/codexBuildCostValidator.js';
+import { DEFAULT_PHILOSOPHIES, RETIRED_LEGACY_PHILOSOPHY_IDS } from '../../src/data/philosophiesData.js';
+import { projectOmnicortexRecordToAdeElement } from '../../src/utils/cortex/cortexToAdeProjector.js';
+import { consolidateAdeElementToCortexPayload } from '../../src/utils/cortex/adeToCortexConsolidator.js';
+import { mergeSeedsWithDocs } from '../../src/utils/omnicortexPersistence.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -25,82 +29,173 @@ function getUserVisibleProseBlob(record, keys) {
     .join('\n');
 }
 
-test('SSOT v6.309 Philosophy (20) has unabridged prose, clean adherents, and valid validator status', () => {
-  const philosophies = readPlaneB('philosophy');
-  assert.equal(philosophies.length, 20);
+test('SSOT v6.309 Philosophy (24) has canonical Tangent lore, zero drift/rule leaks, valid validator status, and lossless ADE projection', () => {
+  const stagedPhilosophies = readPlaneB('philosophy');
+  assert.equal(stagedPhilosophies.length, 24);
+  assert.equal(DEFAULT_PHILOSOPHIES.length, 24);
 
-  const ids = new Set();
   const proseKeys = [
     'name',
     'origin',
     'adherents',
     'adherent_factions',
     'core_tenet',
+    'coreQuestion',
     'resonance_orientation',
     'description',
     'coreDogmaTenets',
     'cosmologyWorldview',
     'practices',
     'ritualsPractices',
+    'symbolsIconography',
     'moralCodeTaboos',
     'institutionalStructure',
+    'freeWill',
+    'truthEpistemology',
+    'disposition',
     'culturalFrictionSchisms',
     'body',
     'full_text',
     'note',
   ];
 
-  for (const p of philosophies) {
-    assert.ok(p.id.startsWith('philosophy_'), `Expected philosophy_ prefix for ${p.id}`);
-    assert.equal(ids.has(p.id), false, `Duplicate ID: ${p.id}`);
-    ids.add(p.id);
+  const bannedLegacyPatterns = [
+    /\bSol Invictus\b/i,
+    /\bImperial Truth\b/i,
+    /\bEternal Flame\b/i,
+    /\bMachine Spirit\b/i,
+    /\bLAW-\d+\b/i,
+    /\b0\s*KP\b/i,
+    /docs\.google\.com|drive\.google\.com/i,
+    /\b1\.0[34]\./,
+    /\(Q-\d{3}\)/,
+    /&(?:apos|quot|amp);/i,
+    /\\(?:[)+&-])/,
+    /""/,
+    /non-Collective swarms\)/,
+    /\.\.\./,
+  ];
 
-    assert.ok(String(p.name || '').trim().length > 3);
-    assert.ok(String(p.origin || '').trim().length > 3);
-    assert.ok(String(p.adherents || '').trim().length > 3);
-    assert.ok(Array.isArray(p.adherent_factions) && p.adherent_factions.length > 0);
-    assert.ok(String(p.core_tenet || '').trim().length > 8);
-    assert.ok(String(p.coreDogmaTenets || '').trim().length > 8);
-    assert.ok(String(p.resonance_orientation || '').trim().length > 10);
-    assert.ok(String(p.description || '').trim().length >= 60);
-    assert.ok(String(p.cosmologyWorldview || '').trim().length >= 60);
-    assert.ok(String(p.practices || '').trim().length > 20);
-    assert.ok(String(p.ritualsPractices || '').trim().length > 20);
-    assert.ok(String(p.moralCodeTaboos || '').trim().length > 20);
-    assert.ok(String(p.body || '').trim().length >= 150);
-    assert.ok(String(p.full_text || '').trim().length >= 150);
-    assert.equal(p.category, 'philosophy');
+  for (const dataset of [stagedPhilosophies, DEFAULT_PHILOSOPHIES]) {
+    const ids = new Set();
+    for (const p of dataset) {
+      assert.ok(p.id.startsWith('philosophy_'), `Expected philosophy_ prefix for ${p.id}`);
+      assert.equal(ids.has(p.id), false, `Duplicate ID: ${p.id}`);
+      ids.add(p.id);
 
-    const blob = getUserVisibleProseBlob(p, proseKeys);
-    assert.doesNotMatch(blob, /docs\.google\.com|drive\.google\.com/i);
-    assert.doesNotMatch(blob, /\b1\.0[34]\./);
-    assert.doesNotMatch(blob, /\(Q-\d{3}\)/);
-    assert.doesNotMatch(blob, /&(?:apos|quot|amp);/i);
-    assert.doesNotMatch(blob, /\\(?:[)+&-])/);
+      assert.ok(String(p.name || '').trim().length > 3);
+      assert.ok(String(p.origin || '').trim().length > 3);
+      assert.ok(String(p.adherents || '').trim().length > 3);
+      assert.ok(Array.isArray(p.adherent_factions) && p.adherent_factions.length > 0);
+      assert.ok(String(p.core_tenet || '').trim().length > 8);
+      assert.ok(String(p.coreQuestion || '').trim().length > 10);
+      assert.ok(String(p.coreDogmaTenets || '').trim().length > 8);
+      assert.ok(String(p.resonance_orientation || '').trim().length > 10);
+      assert.ok(String(p.description || '').trim().length >= 80);
+      assert.ok(String(p.cosmologyWorldview || '').trim().length >= 80);
+      assert.ok(String(p.practices || '').trim().length > 20);
+      assert.ok(String(p.ritualsPractices || '').trim().length > 20);
+      assert.ok(String(p.symbolsIconography || '').trim().length > 10);
+      assert.ok(String(p.moralCodeTaboos || '').trim().length > 20);
+      assert.ok(String(p.freeWill || '').trim().length > 15);
+      assert.ok(String(p.truthEpistemology || '').trim().length > 15);
+      assert.ok(String(p.disposition || '').trim().length > 2);
+      assert.ok(String(p.body || '').trim().length >= 250);
+      assert.ok(String(p.full_text || '').trim().length >= 250);
+      assert.equal(p.category, 'philosophy');
 
-    const val = evaluateAssetBuildCost(p, 'philosophy');
-    assert.equal(val.status, 'valid');
-    assert.equal(val.statusLabel, '✓ CANONICAL DOCTRINE VALID');
+      const blob = getUserVisibleProseBlob(p, proseKeys);
+      for (const pat of bannedLegacyPatterns) {
+        assert.doesNotMatch(blob, pat, `Unexpected drift/leak (${pat}) in ${p.id}`);
+      }
+
+      const val = evaluateAssetBuildCost(p, 'philosophy');
+      assert.equal(val.status, 'valid');
+      assert.equal(val.statusLabel, '✓ CANONICAL DOCTRINE VALID');
+
+      // Verify all 12 Philosophy Scribe ADE fields project non-empty and consolidate without clobbering origin/description
+      const projected = projectOmnicortexRecordToAdeElement(p, 'philosophy');
+      for (const fieldKey of [
+        'philosophyName',
+        'coreQuestion',
+        'coreTenets',
+        'ritualsPractices',
+        'symbolsIconography',
+        'influenceSociety',
+        'freeWill',
+        'truthEpistemology',
+        'ethics',
+        'cosmology',
+        'disposition',
+      ]) {
+        assert.ok(String(projected.fields?.[fieldKey] || '').trim().length > 0, `Missing projected ADE field ${fieldKey} on ${p.id}`);
+      }
+      const consolidated = consolidateAdeElementToCortexPayload(projected, { targetCollection: 'philosophy' }).payload;
+      assert.equal(consolidated.origin, p.origin);
+      assert.equal(consolidated.description, p.description);
+    }
+
+    const requiredIds = [
+      'philosophy_luminism_path_of_stars',
+      'philosophy_applied_resonance_theory',
+      'philosophy_code_of_the_forefathers',
+      'philosophy_secular_transcendence',
+      'philosophy_the_path_and_the_consensus',
+      'philosophy_technical_facilitation',
+      'philosophy_noblesse_oblige_dragon_covenant',
+      'philosophy_trade_neutrality_and_flow',
+      'philosophy_frontier_liberty_coalition',
+      'philosophy_the_code_prime_algorithm',
+      'philosophy_biomorphic_living_tech',
+      'philosophy_one_genome_star_hive',
+      'philosophy_frontier_self_reliance',
+      'philosophy_the_flow_long_view',
+      'philosophy_code_of_the_vault',
+      'philosophy_the_dark_mirror',
+      'philosophy_the_unseen_vigil',
+      'philosophy_the_primal_cycle',
+      'philosophy_awakened_biosphere',
+      'philosophy_living_consciousness_mandate',
+      'philosophy_crystalline_record',
+      'philosophy_ingenuity_and_holdfast',
+      'philosophy_oath_of_cosmic_justice',
+      'philosophy_umbral_abyss_cults',
+    ];
+    for (const reqId of requiredIds) {
+      assert.ok(ids.has(reqId), `Missing required canonical philosophy ID: ${reqId}`);
+    }
   }
 
-  const imperialTruth = philosophies.find((x) => x.id === 'philosophy_the_imperial_truth_the_sol_invictus');
-  assert.ok(imperialTruth);
-  assert.ok(imperialTruth.adherents.includes('Impyrium Dominion'));
-  assert.ok(imperialTruth.body.includes('LAW-37'));
-  assert.ok(imperialTruth.body.includes('The Great Unwinding'));
+  const syndicatePhil = stagedPhilosophies.find((x) => x.id === 'philosophy_technical_facilitation');
+  assert.ok(syndicatePhil.cosmologyWorldview.includes('the Lady'));
+  assert.ok(syndicatePhil.description.includes('secular'));
 
-  const greatLedger = philosophies.find((x) => x.id === 'philosophy_the_great_ledger_the_invisible_hand');
-  assert.ok(greatLedger);
-  assert.ok(greatLedger.adherents.includes('The Syndicate'));
-  assert.ok(greatLedger.cosmologyWorldview.includes('Egregores'));
+  const auluranPhil = stagedPhilosophies.find((x) => x.id === 'philosophy_biomorphic_living_tech');
+  assert.ok(auluranPhil.description.includes('Biomorphic Fabrication'));
 
-  const mirror = philosophies.find((x) => x.id === 'philosophy_the_mirror_the_reflection');
-  assert.ok(mirror);
-  assert.ok(mirror.description.includes('LAW-38'));
+  const kitinPhil = stagedPhilosophies.find((x) => x.id === 'philosophy_one_genome_star_hive');
+  assert.ok(kitinPhil.core_tenet.includes('One Genome, Infinite Expressions'));
 
-  const goldenExchange = philosophies.find((x) => x.id === 'philosophy_the_golden_exchange_the_peace');
-  assert.ok(goldenExchange);
-  assert.ok(goldenExchange.adherents.includes('Entari Combine'));
+  const progenitorPhil = stagedPhilosophies.find((x) => x.id === 'philosophy_living_consciousness_mandate');
+  assert.ok(progenitorPhil.description.includes('forbids self-aware artificial intelligences'));
+
+  // Verify legacy drifted official records are pruned on merge while custom user entries survive
+  const staleDoc = {
+    id: 'philosophy_the_imperial_truth_the_sol_invictus',
+    name: 'The Imperial Truth (The Sol Invictus)',
+    _compendium: { source: 'official_compendium', ssot_version: '6.309' },
+  };
+  const customDoc = {
+    id: 'entry_user_custom_phil',
+    name: 'Homebrew Star Charter',
+    isCustom: true,
+    origin: 'Custom Sector',
+    description: 'User authored philosophy preserved across canonical updates.',
+  };
+  const merged = mergeSeedsWithDocs([staleDoc, customDoc], 'philosophy', []);
+  assert.equal(merged.some((x) => RETIRED_LEGACY_PHILOSOPHY_IDS.has(String(x.id).toLowerCase())), false);
+  assert.equal(merged.some((x) => x.id === 'entry_user_custom_phil'), true);
+  assert.equal(merged.filter((x) => x.id.startsWith('philosophy_')).length, 24);
 });
 
 test('SSOT v6.309 Worlds (43) have decoded 9-digit TWP telemetry, Section III/IV lore, zero entity leaks, and valid validator status', () => {

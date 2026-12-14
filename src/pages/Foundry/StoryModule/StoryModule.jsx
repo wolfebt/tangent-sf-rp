@@ -528,6 +528,7 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
           activeView={activeView}
           scenarioWorkspaceTab={scenarioWorkspaceTab}
           stageWorkspaceTab={stageWorkspaceTab}
+          activeElementType={activeElementType}
           onSwitchView={handleSwitchView}
           onSelectScenarioWorkspaceTab={handleSelectScenarioWorkspaceTab}
           onSelectScenario={handleSelectScenario}
@@ -681,6 +682,7 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
               <StageWorkspace
                 initialTab={stageWorkspaceTab || 'setup'}
                 onSwitchView={handleSwitchView}
+                onOpenCompiler={() => setIsCompilerOpen(true)}
                 boundMapId={activeMap?.id || activeMapId}
                 boundStoryId={activeNode?.id || activeScenarioId}
               />
@@ -688,12 +690,10 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
           </div>
         )}
 
-        {/* VIEW 4: STORY ELEMENTS (Elements, Maps, Situational Modifiers) */}
+        {/* VIEW 4: STORY ELEMENTS (Element Forge) */}
         {(activeView === 'gallery' || activeView === 'elements') && (
           <div className="flex-1 min-w-0 h-full overflow-hidden">
             <StoryGallery
-              onBackToStory={() => handleSwitchView('scenarios')}
-              onOpenCompiler={() => setIsCompilerOpen(true)}
               activeElementType={activeElementType}
               onSelectElementType={setActiveElementType}
             />

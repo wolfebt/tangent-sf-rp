@@ -52,7 +52,7 @@ export const AIME_CORE_MODULES = [
     ext: '.philosophy',
     icon: '📜',
     pillStyle: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
-    description: 'Codifies religions, belief systems, rituals, iconography, and social influence.'
+    description: 'Codifies philosophies, secular civic creeds, Resonance doctrines, interstellar faiths, practices, and societal influence.'
   },
   {
     type: 'Scene Builder',
@@ -558,19 +558,19 @@ const METAPHYSICS_SCHEMA = [
 
 const PHILOSOPHY_SCRIBE_SCHEMA = [
   // Canonical AIME Core Traits
-  { tab: 'Core Traits', key: 'philosophyName', aliasKeys: ['name', 'title', 'category'], label: 'Belief System / Philosophy Name', type: 'text', placeholder: 'Official or common name of the religion or belief system...' },
-  { tab: 'Core Traits', key: 'coreQuestion', label: 'Central Guiding Question', type: 'textarea', placeholder: 'The existential question this belief system attempts to answer...' },
-  { tab: 'Core Traits', key: 'coreTenets', aliasKeys: ['tenet', 'tenets', 'beliefs'], label: 'Core Tenets & Beliefs', type: 'textarea', placeholder: 'Foundational principles, doctrines, worldview, and ontological truth...' },
-  { tab: 'Core Traits', key: 'ritualsPractices', aliasKeys: ['rituals', 'practices'], label: 'Rituals & Practices', type: 'textarea', placeholder: 'Ceremonies, daily traditions, regular sacraments, and taboos...' },
-  { tab: 'Core Traits', key: 'symbolsIconography', aliasKeys: ['symbols', 'iconography'], label: 'Symbols & Iconography', type: 'textarea', placeholder: 'Key emblems, sacred colors, holy objects, and visual motifs...' },
-  { tab: 'Core Traits', key: 'influenceSociety', aliasKeys: ['society', 'influence'], label: 'Influence & Role in Society', type: 'textarea', placeholder: 'Impact on culture, laws, social hierarchy, and politics...' },
+  { tab: 'Core Traits', key: 'philosophyName', aliasKeys: ['name', 'title', 'category'], label: 'Philosophy / Worldview Name', type: 'text', placeholder: 'Official or common name of the philosophy, civic creed, or interstellar faith...' },
+  { tab: 'Core Traits', key: 'coreQuestion', label: 'Central Guiding Question', type: 'textarea', placeholder: 'The existential, civic, or cosmological question this worldview addresses...' },
+  { tab: 'Core Traits', key: 'coreTenets', aliasKeys: ['tenet', 'tenets', 'beliefs', 'core_tenet', 'coreDogmaTenets'], label: 'Core Tenets & Worldview', type: 'textarea', placeholder: 'Foundational motto, principles, civic/Resonance orientation, and guiding truth...' },
+  { tab: 'Core Traits', key: 'ritualsPractices', aliasKeys: ['rituals', 'practices'], label: 'Practices, Protocols & Observances', type: 'textarea', placeholder: 'Civic maintenance protocols, Consensus syncs, harmonic meditation, or shared traditions...' },
+  { tab: 'Core Traits', key: 'symbolsIconography', aliasKeys: ['symbols', 'iconography'], label: 'Symbols & Aesthetic Semiotics', type: 'textarea', placeholder: 'Key emblems, architectural motifs, civic heraldry, or Resonance visual cues...' },
+  { tab: 'Core Traits', key: 'influenceSociety', aliasKeys: ['society', 'influence', 'institutionalStructure', 'adherents', 'origin'], label: 'Adherents & Influence in Society', type: 'textarea', placeholder: 'Linked polities or species, governance institutions, laws, and cultural standing...' },
   // Extended Ethics & Metaphysics (ELEMENTS.md parity)
-  { tab: 'Ethics & Cosmogony', key: 'freeWill', label: 'Free Will vs Determinism', type: 'textarea', placeholder: 'Stance on agency, predestination, or cosmic algorithms...' },
-  { tab: 'Ethics & Cosmogony', key: 'truthEpistemology', aliasKeys: ['truth'], label: 'Nature of Truth & Knowledge', type: 'textarea', placeholder: 'Empiricism, revelation, neural consensus, or heretical gnosis...' },
-  { tab: 'Ethics & Cosmogony', key: 'ethics', label: 'Moral Compass & Virtues/Vices', type: 'textarea', placeholder: 'Virtues rewarded, sins condemned, handling of outsiders...' },
-  { tab: 'Ethics & Cosmogony', key: 'cosmology', label: 'Deity, Origin & Afterlife', type: 'textarea', placeholder: 'Divine entities, cosmic creation, fate of the soul...' },
-  { tab: 'Ethics & Cosmogony', key: 'disposition', label: 'Default Disposition Toward Outsiders', type: 'text', placeholder: 'Missionary / Secretive / Militant / Open' },
-  { tab: 'Ethics & Cosmogony', key: 'gmNotes', label: 'Architect Confidential Notes', type: 'textarea', placeholder: 'Schisms, heretical sects, hidden patrons...' },
+  { tab: 'Ethics & Cosmogony', key: 'freeWill', label: 'Agency, Duty & Determinism', type: 'textarea', placeholder: 'Stance on personal autonomy, collective Consensus, feudal duty, or Resonance causality...' },
+  { tab: 'Ethics & Cosmogony', key: 'truthEpistemology', aliasKeys: ['truth'], label: 'Nature of Truth & Knowledge', type: 'textarea', placeholder: 'Empirical testing, historical precedent, genetic memory, telemetry, or harmonic intuition...' },
+  { tab: 'Ethics & Cosmogony', key: 'ethics', aliasKeys: ['moralCodeTaboos'], label: 'Moral Compass, Virtues & Taboos', type: 'textarea', placeholder: 'Virtues honored, taboos or civic betrayals condemned, and treatment of outsiders...' },
+  { tab: 'Ethics & Cosmogony', key: 'cosmology', aliasKeys: ['cosmologyWorldview'], label: 'Cosmology, Resonance & Reality Model', type: 'textarea', placeholder: 'View of Conscious Light, Syntropy/Entropy, biological vs synthetic destiny, or cosmic origins...' },
+  { tab: 'Ethics & Cosmogony', key: 'disposition', label: 'Default Disposition Toward Outsiders', type: 'text', placeholder: 'Open / Missionary / Secretive / Militant' },
+  { tab: 'Ethics & Cosmogony', key: 'gmNotes', label: 'Architect Confidential Notes', type: 'textarea', placeholder: 'Factional schisms, hidden contradictions, or story hooks...' },
   ...LOREBOOK_TRIGGER_SCHEMA_FIELDS,
   ...GUIDANCE_DIRECTIVE_SCHEMA_FIELDS
 ];

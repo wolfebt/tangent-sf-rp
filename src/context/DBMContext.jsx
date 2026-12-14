@@ -25,6 +25,7 @@ import { DEFAULT_OTHER_PROPERTY } from '../data/otherPropertyData';
 import { DEFAULT_AUGMENTATIONS } from '../data/augmentationsData';
 import { DEFAULT_INVOCATIONS } from '../data/invocationsData';
 import { DEFAULT_SYNTHESIS } from '../data/synthesisData';
+import { DEFAULT_PHILOSOPHIES } from '../data/philosophiesData';
 import { DEFAULT_SPECIES_SIZES } from '../data/speciesSizeData';
 import { DEFAULT_SPECIES_MOVEMENT } from '../data/speciesMovementData';
 import {
@@ -274,16 +275,7 @@ const CANONICAL_SECTION_FALLBACK_SEEDS = {
       localRulesHazards: 'Law Level 5; concealed sidearms restricted, active neural-scan customs checkpoints.'
     }
   ],
-  philosophy: [
-    {
-      id: 'philosophy-harmonic-convergence',
-      name: 'The Harmonic Convergence',
-      origin: 'Alterian & Aeld Mystic Orders',
-      description: 'Philosophical tradition teaching that technological computation and metaphysical resonance are dual expressions of a single cosmic architecture.',
-      coreDogmaTenets: 'Balance between mind, machine, and the dimensional weave; rejection of reckless entropy.',
-      practices: 'Meditation within harmonic crystal chambers and disciplined Focus attunement.'
-    }
-  ],
+  philosophy: DEFAULT_PHILOSOPHIES,
   scene: [
     {
       id: 'scene-dockyard-ambush',
@@ -459,7 +451,7 @@ export const DBMProvider = ({ children }) => {
       universe: hydrateSectionItemsWithFallback(filterInitialData(CANONICAL_SECTION_FALLBACK_SEEDS.universe, 'universe'), 'universe'),
       world: hydrateSectionItemsWithFallback(filterInitialData(CANONICAL_SECTION_FALLBACK_SEEDS.world, 'world'), 'world'),
       setting: hydrateSectionItemsWithFallback(filterInitialData(CANONICAL_SECTION_FALLBACK_SEEDS.setting, 'setting'), 'setting'),
-      philosophy: hydrateSectionItemsWithFallback(filterInitialData(CANONICAL_SECTION_FALLBACK_SEEDS.philosophy, 'philosophy'), 'philosophy'),
+      philosophy: hydrateSectionItemsWithFallback(filterInitialData(DEFAULT_PHILOSOPHIES, 'philosophy'), 'philosophy'),
       scene: hydrateSectionItemsWithFallback(filterInitialData(CANONICAL_SECTION_FALLBACK_SEEDS.scene, 'scene'), 'scene')
     };
 

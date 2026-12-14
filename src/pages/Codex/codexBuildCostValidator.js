@@ -3020,7 +3020,7 @@ export function evaluateAssetBuildCost(data = {}, categoryOrMatrixId = 'equipmen
       status: isComplete ? 'valid' : 'warning',
       statusLabel: isComplete ? '✓ CANONICAL DOCTRINE VALID' : '⚠ DOCTRINE FIELDS INCOMPLETE',
       summary: isComplete ? '✓ CANONICAL DOCTRINE VALID' : '⚠ DOCTRINE FIELDS INCOMPLETE',
-      formulaSummary: 'Philosophical & Resonance Doctrines anchor worldviews, adoptions, and LAW-37 secular/theological distinction at 0 CP.',
+      formulaSummary: 'Philosophies & Worldviews anchor secular civic creeds, Resonance methodologies, and interstellar faiths at 0 CP.',
       breakdown: [
         {
           label: 'Core Tenet',

@@ -63,7 +63,7 @@ export const PHASE2_CANONICAL_TARGETS = Object.freeze({
   features: 232,
   disadvantages: 26,
   invocations: 131,
-  philosophy: 20,
+  philosophy: 24,
   world: 43,
 });
 
@@ -884,7 +884,7 @@ function extractInvocations(docEntries) {
 function extractPhilosophy(docEntries) {
   const entry = docEntries.find((d) => d.meta.canonical_path === 'architect/metaphysics/04.TheResonance');
   if (!entry || !entry.text) return [];
-  return extractAllCanonicalPhilosophiesFromDoc(entry);
+  return extractAllCanonicalPhilosophiesFromDoc(entry, docEntries);
 }
 
 function extractWorlds(docEntries) {

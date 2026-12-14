@@ -507,7 +507,8 @@ export function consolidateAdeElementToCortexPayload(element, options = {}) {
       payload: {
         ...commonConsolidated,
         coreQuestion: preferField(fields.coreQuestion, rawBase.coreQuestion, ''),
-        description: preferField(fields.coreTenets, rawBase.description, ''),
+        description: preferField(fields.description, rawBase.description, fields.coreTenets || ''),
+        core_tenet: preferField(fields.core_tenet, rawBase.core_tenet, fields.coreTenets || ''),
         coreDogmaTenets: preferField(fields.coreTenets, rawBase.coreDogmaTenets, ''),
         coreTenet: preferField(fields.coreTenets, fields.coreTenet ?? rawBase.coreTenet ?? rawBase.coreDogmaTenets ?? '', ''),
         symbolsIconography: preferField(fields.symbolsIconography, rawBase.symbolsIconography, ''),
@@ -517,7 +518,7 @@ export function consolidateAdeElementToCortexPayload(element, options = {}) {
         freeWill: preferField(fields.freeWill, rawBase.freeWill, ''),
         truthEpistemology: preferField(fields.truthEpistemology, rawBase.truthEpistemology, ''),
         moralCodeTaboos: preferField(fields.ethics, rawBase.moralCodeTaboos, ''),
-        origin: preferField(fields.cosmology, rawBase.origin, ''),
+        origin: preferField(fields.origin, rawBase.origin, fields.influenceSociety || ''),
         cosmologyWorldview: preferField(fields.cosmology, rawBase.cosmologyWorldview, ''),
         ...(fields.disposition !== undefined || rawBase.disposition !== undefined
           ? { disposition: preferField(fields.disposition, rawBase.disposition, '') }

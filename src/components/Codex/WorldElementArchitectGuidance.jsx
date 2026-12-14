@@ -136,12 +136,12 @@ export const WorldElementArchitectGuidance = ({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-1">
-              <span className="text-[10px] font-mono uppercase text-slate-400">Founders & Cultural Origin</span>
-              <div className="text-xs font-mono text-slate-300 line-clamp-2">{formData.origin || 'Ancient Starfarer Traditions'}</div>
+              <span className="text-[10px] font-mono uppercase text-slate-400">Origin Polity / Species</span>
+              <div className="text-xs font-mono text-slate-300 line-clamp-2">{formData.origin || 'Polity, Species, or Star-Synod'}</div>
             </div>
             <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-1">
-              <span className="text-[10px] font-mono uppercase text-slate-400">Key Rituals / Practices</span>
-              <div className="text-xs font-mono text-slate-300 line-clamp-2">{formData.practices || 'Meditative Communion & Guild Oaths'}</div>
+              <span className="text-[10px] font-mono uppercase text-slate-400">Key Practices / Protocols</span>
+              <div className="text-xs font-mono text-slate-300 line-clamp-2">{formData.practices || 'Civic Protocols, Consensus Syncs & Observances'}</div>
             </div>
           </div>
         </div>

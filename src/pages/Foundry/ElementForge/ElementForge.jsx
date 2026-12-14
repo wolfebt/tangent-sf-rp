@@ -771,11 +771,11 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
       )}
 
       {/* Main Content Area */}
-      <main className="flex-1 flex flex-col h-full overflow-hidden p-8 relative z-10">
+      <main className="flex-1 flex flex-col h-full overflow-hidden p-4 md:p-6 relative z-10">
         {/* Header Bar */}
-        <div className="relative z-30 flex flex-wrap justify-between items-center mb-6 shrink-0 bg-slate-900/40 backdrop-blur-md p-5 rounded-2xl border border-slate-800/80 shadow-lg gap-4">
+        <div className="relative z-30 flex flex-wrap justify-between items-center mb-4 shrink-0 bg-slate-900/40 backdrop-blur-md px-4 py-3 rounded-2xl border border-slate-800/80 shadow-lg gap-3">
           <div className="flex items-center gap-3">
-            {onBackToStory && (
+            {onBackToStory && !hideSidebar && (
               <button
                 type="button"
                 onClick={onBackToStory}

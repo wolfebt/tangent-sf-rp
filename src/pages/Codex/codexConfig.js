@@ -2476,13 +2476,13 @@ export const CODEX_MATRICES = [
   {
     id: 'philosophy',
     name: 'PHILOSOPHY',
-    label: 'Philosophy & Religion Matrix',
+    label: 'Philosophy & Worldview Matrix',
     icon: BookOpen,
     color: '#818cf8',
     theme: 'indigo',
     targetCollection: 'philosophy',
     ingestionKey: 'philosophy',
-    description: 'Codify belief systems, philosophical dogmas, metaphysical traditions, and sacred rites.',
+    description: 'Codify secular civic creeds, Resonance methodologies, cultural worldviews, and interstellar faiths.',
     category: 'Cosmology & Worldbuilding',
     badge: 'Philosophy Matrix',
     isProperty: false,
@@ -2499,11 +2499,11 @@ export const CODEX_MATRICES = [
       note: ''
     },
     fields: [
-      { name: 'name', label: 'Belief / Philosophy Name', type: 'text', required: true },
-      { name: 'origin', label: 'Origin & Founders', type: 'text' },
-      { name: 'description', label: 'Core Tenets & Worldview', type: 'textarea', aiEnabled: true },
-      { name: 'coreDogmaTenets', label: 'Core Dogma & Philosophical Tenets', type: 'textarea' },
-      { name: 'practices', label: 'Practices & Rituals', type: 'textarea' },
+      { name: 'name', label: 'Philosophy / Worldview Name', type: 'text', required: true },
+      { name: 'origin', label: 'Origin Polity / Species', type: 'text' },
+      { name: 'description', label: 'Overview & Worldview', type: 'textarea', aiEnabled: true },
+      { name: 'coreDogmaTenets', label: 'Core Tenets & Resonance Orientation', type: 'textarea' },
+      { name: 'practices', label: 'Practices & Observances', type: 'textarea' },
       { name: 'note', label: 'Architect Notes', type: 'textarea' }
     ],
     computedOutputs: [],

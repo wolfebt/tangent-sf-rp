@@ -160,7 +160,7 @@ ADE also ingests single-element Portable AIME JSON files (.world, .persona, .set
 | 6 | **Scene** | Locations & Tactical Stages | None | `.scene` | `scene` | Constructs an actionable narrative or tactical scene with a formal slugline, dramatic polarity shift (Beginning -> Ending state), sensory details, sequential beats, Architect read-aloud text, and optional VTT map pairing. |
 | 7 | **Setting** | Locations & Tactical Stages | None | `.setting` | `setting` | Architects a persistent geographic, orbital, or architectural location (station, district, megacity, facility, or region) including demographics, active conflicts, sensory atmosphere, landmarks, and paired VTT map hooks. |
 | 8 | **World** | Macro-Lore & Doctrines | None | `.world` | `planetary_design`, `world` | Establishes a complete planetary or star-system bible—star system astronomy, continents/biomes, historical cataclysms, baseline Tech/Meta Levels, pantheons, and overarching themes. |
-| 9 | **Philosophy** | Macro-Lore & Doctrines | None | `.philosophy` | `philosophy` | Codifies a religion, philosophical creed, ethical code, or ideological worldview—central guiding question, core tenets, rituals, sacred iconography, epistemology, and societal influence. |
+| 9 | **Philosophy** | Macro-Lore & Worldviews | None | `.philosophy` | `philosophy` | Codifies a secular civic creed, Resonance methodology, philosophical worldview, or interstellar faith—central guiding question, core tenets, practices, symbols, epistemology, and societal influence. |
 | 10 | **Story Arc** | Macro-Lore & Doctrines | None | `.element` | Campaign-local | Outlines a multi-session campaign arc or narrative spine with an overarching goal, key antagonist, linked faction, resolution state, tracked Story Flag key, and countdown clock. |
 | 11 | **Adventure** | Macro-Lore & Doctrines | None | `.element` | Campaign-local | Defines a self-contained mission or adventure module brief—inciting hook, primary objective, stakes, branching resolution, mission timer clock, and baseline Encounter CR. |
 | 12 | **Encounter** | Locations & Tactical Stages | None | `.element` | Campaign-local | Specifies a tactical combat, social, puzzle, or chase encounter with trigger setup, 2d10 mechanics, Challenge Rating, countdown/reinforcement clock, and resolution rewards. |
@@ -697,9 +697,9 @@ TL-4 burst-capacitor carbine engineered to bypass kinetic shields in boarding ac
 | Invocation & Rules | `Target Specification` | `target` | — | Single-line plain text | Self / One Creature / All Entities in Zone Example: `One sentient creature or psionic construct within range` |
 | Invocation & Rules | `Effect Type / Damage Profile` | `effect` | — | Single-line plain text | Force Damage, Telepathic Link, Gravity Control, Ward Example: `Psychic Severance / 3d8 Mental Damage` |
 | Invocation & Rules | `Canonical Rules & Resolution Mechanics` | `mechanic` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | 2d10 check resolution, saving throws, scaling degrees of success, and modifiers Example: `Roll Meta-Dimensional vs. Target Mental Defense (Design CR 18). Success deals 3d8 Mental damage and ends concentration.` |
-| Manifestation & Strain | `Resource Cost, Strain & Overchanneling Backlash` | `strainBacklash` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Focus/Strain expenditure, AP cost, and consequences of critical failure or overchanneling Example: `Costs 3 Focus/Strain; critical failure inflicts 1d6 Feedback Strain to channeler.` |
+| Manifestation & Strain | `Resource Cost, Strain & Overchanneling Backlash` | `strainBacklash` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Focus/Strain expenditure, AP cost, and consequences of critical failure or overchanneling Example: `Costs 2 Essence at CR 20; pushing past 0 Essence triggers Overchannel Burn (2 unmitigated Vitality per Essence point).` |
 | Manifestation & Strain | `Sensory Signature & Visual Keyframe` | `manifestationSensory` | `crisp_prompt` | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Cherenkov halo, ozone crackle, harmonic hum, or visual synthesis prompt Example: `Sudden drop in ambient sound accompanied by a violet Cherenkov flash.` |
-| Manifestation & Strain | `Metaphysical Origin & Practitioners` | `originLore` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Traditions, species, or awakened orders known to wield this phenomenon Example: `Developed by Meridian Archive scholars to neutralize rogue telepaths.` |
+| Manifestation & Strain | `Metaphysical Origin & Practitioners` | `originLore` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Traditions, species, or awakened orders known to wield this phenomenon Example: `Developed by Alterian Enclave scholars to neutralize rogue telepaths.` |
 
 #### Metaphysics — Ready-to-Ingest Markdown Template
 
@@ -744,9 +744,9 @@ tags: ["Metaphysics", "Invocation", "Psionics"]
 
 ### **Manifestation & Strain**
 
-* **Resource Cost, Strain & Overchanneling Backlash:** Costs 3 Focus/Strain; critical failure inflicts 1d6 Feedback Strain to channeler.
+* **Resource Cost, Strain & Overchanneling Backlash:** Costs 2 Essence at CR 20; pushing past 0 Essence triggers Overchannel Burn (2 unmitigated Vitality per Essence point).
 * **Sensory Signature & Visual Keyframe:** Sudden drop in ambient sound accompanied by a violet Cherenkov flash.
-* **Metaphysical Origin & Practitioners:** Developed by Meridian Archive scholars to neutralize rogue telepaths.
+* **Metaphysical Origin & Practitioners:** Developed by Alterian Enclave scholars to neutralize rogue telepaths.
 
 ### **Lorebook & Triggers**
 
@@ -993,7 +993,7 @@ Hollowed-asteroid trade hub suspended at the edge of an unstable accretion corri
 | Culture & Themes | `Sentient Species & Demographics` | `demographics` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Population ratios, dominant lineages, and diaspora hubs Example: `14M inhabitants: 65% Baseline Human, 25% Alterian Void-Striders, 10% Synthetics.` |
 | Culture & Themes | `Baseline Tech Level (TL 0-5)` | `techLevel` | `tech_level` | Integer 0 to 5 (TL 0-5) | Tech tier used by Economatrix valuation and crafting prerequisites. Example: `4` |
 | Culture & Themes | `Metaphysics / Psionics System` | `magic` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | How anomalous or psionic forces manifest in society Example: `Low-resonance psionic currents concentrated along magnetic fault lines.` |
-| Culture & Themes | `Pantheons, Ideologies & Myths` | `pantheons` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Major faiths, legendary figures, and cosmic archetypes Example: `The Echo Path monastic order and deep-trench cargo cults.` |
+| Culture & Themes | `Pantheons, Ideologies & Myths` | `pantheons` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Major faiths, legendary figures, and cosmic archetypes Example: `Luminist Star-Synods and Alterian Flow circles.` |
 | Culture & Themes | `Themes & Central Tensions` | `themes` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Central philosophical themes and recurring dramatic questions Example: `Resource scarcity vs. ecological stewardship; corporate sovereignty.` |
 | Culture & Themes | `Aesthetic & Media Inspirations` | `inspirations` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Touchstone visual styles, architectural tones, and genre influences Example: `Hard oceanic sci-fi, industrial offshore rigs, pressurized noir.` |
 | Tactical & VTT | `Paired Tactical Map ID` | `pairedMapId` | — | Exact map ID string from Tactical Map Maker (e.g. `map_dock9_clinic`) | Links this element directly to a playable VTT grid map. Example: `map_dock9_clinic` |
@@ -1039,7 +1039,7 @@ tags: ["World", "Oceanic", "TL-3"]
 * **Sentient Species & Demographics:** 14M inhabitants: 65% Baseline Human, 25% Alterian Void-Striders, 10% Synthetics.
 * **Baseline Tech Level (TL 0-5):** 3
 * **Metaphysics / Psionics System:** Low-resonance psionic currents concentrated along magnetic fault lines.
-* **Pantheons, Ideologies & Myths:** The Echo Path monastic order and deep-trench cargo cults.
+* **Pantheons, Ideologies & Myths:** Luminist Star-Synods and Alterian Flow circles.
 * **Themes & Central Tensions:** Resource scarcity vs. ecological stewardship; corporate sovereignty.
 * **Aesthetic & Media Inspirations:** Hard oceanic sci-fi, industrial offshore rigs, pressurized noir.
 
@@ -1074,32 +1074,32 @@ Tidally locked ocean world where floating geothermal arcologies harvest abyssal 
 
 ### 5.9 Philosophy
 
-- **Family:** Macro-Lore & Doctrines
+- **Family:** Macro-Lore & Worldviews
 - **File Extension:** `.philosophy`
 - **OmniCortex Collections:** `philosophy`
 - **Accepted Type Aliases:** `Philosophy Scribe`
 - **ADE Integrations:** Element Forge (Philosophy Scribe), OmniCortex DBM (philosophy), Dynamic Lorebook Scanner, Story Weaver WikiLinks
 
-**Purpose:** Codifies a religion, philosophical creed, ethical code, or ideological worldview—central guiding question, core tenets, rituals, sacred iconography, epistemology, and societal influence.
+**Purpose:** Codifies a secular civic creed, Resonance methodology, philosophical worldview, or interstellar faith—central guiding question, core tenets, practices, symbols, epistemology, and societal influence.
 
-- **When to Use:** Use for belief systems, religions, moral doctrines, or schools of thought that shape factions and character psychology.
+- **When to Use:** Use for civic doctrines, philosophical schools, Resonance worldviews, or interstellar faiths that shape Tangent polities, species, and character psychology.
 - **When NOT to Use:** Do not use for a temporal political/military organization (use Faction) or a mechanical psionic power (use Metaphysics).
 
 #### Philosophy — Type-Specific Fields (12 fields; plus the 11 shared Lorebook & Guidance fields in Section 2.5)
 
 | Tab | Exact Markdown Label | Canonical Key | Alias Keys | Format & Allowed Values | Purpose / Example |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Core Traits | `Belief System / Philosophy Name` | `philosophyName` | `name`, `title`, `category` | Single-line plain text | Official or common name of the religion or belief system Example: `The Echo Path` |
-| Core Traits | `Central Guiding Question` | `coreQuestion` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | The existential question this belief system attempts to answer Example: `What endures when physical matter disperses into entropy?` |
-| Core Traits | `Core Tenets & Beliefs` | `coreTenets` | `tenet`, `tenets`, `beliefs` | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Foundational principles, doctrines, worldview, and ontological truth Example: `Memory is the only true substance of spacetime; preserve every lived record without distortion.` |
-| Core Traits | `Rituals & Practices` | `ritualsPractices` | `rituals`, `practices` | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Ceremonies, daily traditions, regular sacraments, and taboos Example: `Twilight mnemonic recitations and glass-crystal memory archiving.` |
-| Core Traits | `Symbols & Iconography` | `symbolsIconography` | `symbols`, `iconography` | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Key emblems, sacred colors, holy objects, and visual motifs Example: `Concentric silver ripples inside an obsidian ring.` |
-| Core Traits | `Influence & Role in Society` | `influenceSociety` | `society`, `influence` | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Impact on culture, laws, social hierarchy, and politics Example: `Maintains neutral archival libraries across contested star sectors.` |
-| Ethics & Cosmogony | `Free Will vs Determinism` | `freeWill` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Stance on agency, predestination, or cosmic algorithms Example: `Choice is real because each decision inscribes an irreversible ripple in cosmic memory.` |
-| Ethics & Cosmogony | `Nature of Truth & Knowledge` | `truthEpistemology` | `truth` | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Empiricism, revelation, neural consensus, or heretical gnosis Example: `Verified multi-witness recall corroborated by physical telemetry.` |
-| Ethics & Cosmogony | `Moral Compass & Virtues/Vices` | `ethics` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Virtues rewarded, sins condemned, handling of outsiders Example: `Truthful witness is sacred; deliberate erasure of history is the highest transgression.` |
-| Ethics & Cosmogony | `Deity, Origin & Afterlife` | `cosmology` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Divine entities, cosmic creation, fate of the soul Example: `Consciousness echoes indefinitely through the resonant substrate after bodily death.` |
-| Ethics & Cosmogony | `Default Disposition Toward Outsiders` | `disposition` | — | Single-line plain text | Missionary / Secretive / Militant / Open Example: `Neutral` |
+| Core Traits | `Philosophy / Worldview Name` | `philosophyName` | `name`, `title`, `category` | Single-line plain text | Official or common name of the philosophy, civic creed, or interstellar faith Example: `Luminism (The Path of Stars)` |
+| Core Traits | `Central Guiding Question` | `coreQuestion` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | The existential, civic, or cosmological question this worldview addresses Example: `How do mortal minds keep their inner signal clear and merciful across an immense cosmos?` |
+| Core Traits | `Core Tenets & Worldview` | `coreTenets` | `tenet`, `tenets`, `beliefs`, `core_tenet`, `coreDogmaTenets` | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Foundational motto, principles, civic/Resonance orientation, and guiding truth Example: `The stars are the eyes of the divine. Existence is vibration; thought shapes the echo.` |
+| Core Traits | `Practices, Protocols & Observances` | `ritualsPractices` | `rituals`, `practices` | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Civic maintenance protocols, Consensus syncs, harmonic meditation, or shared traditions Example: `Morning breath-and-tone tuning, zero-gravity starlight meditation, and sanctuary hospitality oaths.` |
+| Core Traits | `Symbols & Aesthetic Semiotics` | `symbolsIconography` | `symbols`, `iconography` | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Key emblems, architectural motifs, civic heraldry, or Resonance visual cues Example: `The Prism, the Sine Wave, and star-white and gold zero-gravity vestments.` |
+| Core Traits | `Adherents & Influence in Society` | `influenceSociety` | `society`, `influence`, `institutionalStructure`, `adherents`, `origin` | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Linked polities or species, governance institutions, laws, and cultural standing Example: `Maintains open zero-gravity star-churches and pilgrimage hospices with zero sovereign state affiliation.` |
+| Ethics & Cosmogony | `Agency, Duty & Determinism` | `freeWill` | — | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Stance on personal autonomy, collective Consensus, feudal duty, or Resonance causality Example: `Reactive agency: every sapient deed leaves either a stabilizing harmonic echo or entropic static.` |
+| Ethics & Cosmogony | `Nature of Truth & Knowledge` | `truthEpistemology` | `truth` | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Empirical testing, historical precedent, genetic memory, telemetry, or harmonic intuition Example: `Verified through somatic harmonic alignment and reproducible Resonance observation.` |
+| Ethics & Cosmogony | `Moral Compass, Virtues & Taboos` | `ethics` | `moralCodeTaboos` | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | Virtues honored, taboos or civic betrayals condemned, and treatment of outsiders Example: `Sanctuary hospitality and mercy are sacred; industrial desecration of holy celestial sites is condemned.` |
+| Ethics & Cosmogony | `Cosmology, Resonance & Reality Model` | `cosmology` | `cosmologyWorldview` | Plain text or multi-line prose (avoid nested `#` headings or `* **Key:**` lines) | View of Conscious Light, Syntropy/Entropy, biological vs synthetic destiny, or cosmic origins Example: `The cosmos breathes in cycles of Condensed Light expansion and eventual contraction.` |
+| Ethics & Cosmogony | `Default Disposition Toward Outsiders` | `disposition` | — | Single-line plain text | Open / Missionary / Secretive / Militant Example: `Neutral` |
 | Ethics & Cosmogony | `Architect Confidential Notes` | `gmNotes` | — | Plain text (Architect-only; stripped from Operator views by Epistemic Firewall) | Stores secrets, hidden agendas, red herrings, and twist triggers never leaked to players. Example: `Secretly holds the encrypted backup of Station Commander Kaelen's assassination order.` |
 
 #### Philosophy — Ready-to-Ingest Markdown Template
@@ -1107,35 +1107,35 @@ Tidally locked ocean world where floating geothermal arcologies harvest abyssal 
 ````markdown
 ---
 id: "elem_philosophy_001"
-name: "The Echo Path"
+name: "Luminism (The Path of Stars)"
 type: "Philosophy"
 dbmSyncStatus: "standalone"
 imageUrl: ""
 guidanceJson: "{\"genre\":\"Sci-Fi\",\"tone\":\"Serious\",\"pacing\":\"Steady\",\"pov\":\"Third Person Limited\",\"literaryDevices\":[\"Foreshadowing\"],\"structure\":\"Linear\"}"
-tags: ["Philosophy", "Creed", "Mysticism"]
+tags: ["Philosophy", "Luminism", "Resonance"]
 ---
 
 # **Philosophy Development Fields**
 
-## The Echo Path
+## Luminism (The Path of Stars)
 
-*Contemplative creed teaching that memory is the only enduring substance in spacetime.*
+*Ecumenical interstellar faith revering starlight and Conscious Light as living cosmic communion.*
 
 ### **Core Traits**
 
-* **Belief System / Philosophy Name:** The Echo Path
-* **Central Guiding Question:** What endures when physical matter disperses into entropy?
-* **Core Tenets & Beliefs:** Memory is the only true substance of spacetime; preserve every lived record without distortion.
-* **Rituals & Practices:** Twilight mnemonic recitations and glass-crystal memory archiving.
-* **Symbols & Iconography:** Concentric silver ripples inside an obsidian ring.
-* **Influence & Role in Society:** Maintains neutral archival libraries across contested star sectors.
+* **Philosophy / Worldview Name:** Luminism (The Path of Stars)
+* **Central Guiding Question:** How do mortal minds keep their inner signal clear and merciful across an immense cosmos?
+* **Core Tenets & Worldview:** The stars are the eyes of the divine. Existence is vibration; thought shapes the echo.
+* **Practices, Protocols & Observances:** Morning breath-and-tone tuning, zero-gravity starlight meditation, and sanctuary hospitality oaths.
+* **Symbols & Aesthetic Semiotics:** The Prism, the Sine Wave, and star-white and gold zero-gravity vestments.
+* **Adherents & Influence in Society:** Maintains open zero-gravity star-churches and pilgrimage hospices with zero sovereign state affiliation.
 
 ### **Ethics & Cosmogony**
 
-* **Free Will vs Determinism:** Choice is real because each decision inscribes an irreversible ripple in cosmic memory.
-* **Nature of Truth & Knowledge:** Verified multi-witness recall corroborated by physical telemetry.
-* **Moral Compass & Virtues/Vices:** Truthful witness is sacred; deliberate erasure of history is the highest transgression.
-* **Deity, Origin & Afterlife:** Consciousness echoes indefinitely through the resonant substrate after bodily death.
+* **Agency, Duty & Determinism:** Reactive agency: every sapient deed leaves either a stabilizing harmonic echo or entropic static.
+* **Nature of Truth & Knowledge:** Verified through somatic harmonic alignment and reproducible Resonance observation.
+* **Moral Compass, Virtues & Taboos:** Sanctuary hospitality and mercy are sacred; industrial desecration of holy celestial sites is condemned.
+* **Cosmology, Resonance & Reality Model:** The cosmos breathes in cycles of Condensed Light expansion and eventual contraction.
 * **Default Disposition Toward Outsiders:** Neutral
 * **Architect Confidential Notes:** Architect secret: Sub-Level 7 houses an unregistered precursor transponder.
 
@@ -1158,7 +1158,7 @@ tags: ["Philosophy", "Creed", "Mysticism"]
 
 ### **Narrative Prose & Lore**
 
-Contemplative creed teaching that memory is the only enduring substance in spacetime. Detailed background narrative, sensory flavor, and operational context can be authored freely in this section.
+Ecumenical interstellar faith revering starlight and Conscious Light as living cosmic communion. Detailed background narrative, sensory flavor, and operational context can be authored freely in this section.
 ````
 
 ### 5.10 Story Arc

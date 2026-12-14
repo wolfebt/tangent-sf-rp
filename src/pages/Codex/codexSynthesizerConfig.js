@@ -3121,23 +3121,24 @@ export const CODEX_SYNTHESIZER_PROFILES = {
 
   philosophy: {
     id: 'philosophy',
-    synthesizerSubtitle: 'Synthesize creed dogma, tenets & ritual practices',
-    conceptSectionLabel: '1. Philosophical Creed & Religious Tradition',
-    nameField: { label: 'Philosophy / Religion Name', placeholder: 'E.g., Creed of the Sol Invictus, Machine-Logic Accord...' },
+    synthesizerSubtitle: 'Synthesize civic creeds, Resonance worldviews, faiths & practices',
+    conceptSectionLabel: '1. Philosophy, Civic Creed or Interstellar Faith',
+    nameField: { label: 'Philosophy / Worldview Name', placeholder: 'E.g., The Code of the Forefathers, Luminism, The Flow...' },
     parametersSectionLabel: '2. Cultural Tech & Metaphysical Context',
     showTechLevel: false,
     showMetaLevel: true,
     defaultTl: 3,
-    defaultMl: 2,
+    defaultMl: 3,
     parameters: [],
     concepts: [
-      { id: 'solar_theocracy_creed', label: 'Luminous Civic Theocracy', badge: 'Creed • Order & Light', suggestedName: 'Path of the Unbroken Corona', prompt: 'Structured stellar religion venerating cosmic order, truth-oaths, and the purification of void entropy.', presetParams: { ml: 2 } },
-      { id: 'cybernetic_logic_creed', label: 'Transhuman / Machine Logic Philosophy', badge: 'Philosophy • Rationalist', suggestedName: 'The Prime Axiom', prompt: 'Philosophical movement pursuing cognitive clarity, cybernetic synthesis, and freedom from biological impulse.', presetParams: { ml: 0 } },
-      { id: 'void_mystic_order', label: 'Esoteric Void Mysticism', badge: 'Mystic • Awakened', suggestedName: 'Whisperers of the Horizon', prompt: 'Contemplative monastic tradition studying dimensional currents, ego-dissolution, and precognitive harmony.', presetParams: { ml: 3 } }
+      { id: 'secular_civic_doctrine', label: 'Secular Civic Doctrine', badge: 'Creed • Secular Order', suggestedName: 'Charter of the Aurelian Watch', prompt: 'Strictly secular custodial or democratic civic ethos emphasizing institutional duty, technical maintenance, and legal continuity without state religion.', presetParams: { ml: 2 } },
+      { id: 'luminist_star_faith', label: 'Luminist Interstellar Faith', badge: 'Faith • Starlight & Sanctuary', suggestedName: 'Choir of the First Light', prompt: 'Open ecumenical star-faith centered on zero-gravity starlight meditation, sanctuary hospitality, and protecting consecrated nebulae with zero sovereign state ties.', presetParams: { ml: 4 } },
+      { id: 'resonance_methodology', label: 'Empirical Resonance School', badge: 'Philosophy • Harmonic Flow', suggestedName: 'Circle of the Harmonic Flow', prompt: 'Scholarly arcane or psionic tradition treating Conscious Light as measurable unified-field physics mastered through crystal acoustics and disciplined cognitive hygiene.', presetParams: { ml: 3 } },
+      { id: 'biomorphic_synthetic_ethos', label: 'Biomorphic / Synthetic Consensus', badge: 'Ethos • Living Tech or Code', suggestedName: 'Accord of the Living Lattice', prompt: 'Civilizational ethos built around either grown biomorphic habitats or post-biological consensus networks solving cosmic survival at scale.', presetParams: { ml: 4 } }
     ],
-    directivesLabel: '3. Core Dogma, Tenets, Taboos & Ritual Directives (Optional)',
-    directivesPlaceholder: 'E.g., Detail founding origin, 3-5 core tenets, sacred rites/practices, and schisms...',
-    quickDirectives: ['Core Dogma & Tenets', 'Sacred Rites & Practices', 'Taboos & Schisms', 'Faction & Species Ties']
+    directivesLabel: '3. Core Tenets, Practices, Taboos & Polity Ties (Optional)',
+    directivesPlaceholder: 'E.g., Detail origin polity or species, 3-5 core tenets, daily practices, and schisms...',
+    quickDirectives: ['Core Tenets & Worldview', 'Civic or Spiritual Practices', 'Taboos & Schisms', 'Polity & Species Ties']
   },
 
   scene: {

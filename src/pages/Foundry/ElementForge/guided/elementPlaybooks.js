@@ -257,15 +257,15 @@ export const ARCHETYPE_BLUEPRINTS = [
   },
   {
     id: 'bp_philosophy_creed',
-    name: 'Philosophical Order / Creed',
+    name: 'Philosophy / Civic Creed / Faith',
     category: 'Lorebook',
     elementType: 'Philosophy',
     icon: '📜',
-    summary: 'Belief system, machine cult, or civic creed with tenets, rituals, and schisms.',
-    promptTemplate: 'Write a Philosophy Scribe codex for "{title}". Include core tenet, cosmology, moral code, sacred iconography, and political influence.',
+    summary: 'Secular civic creed, Resonance methodology, or interstellar faith with core tenets, practices, and faction ties.',
+    promptTemplate: 'Write a Philosophy Scribe codex for "{title}". Include core tenet, guiding question, cosmology or secular Resonance view, daily practices, visual iconography, ethics/taboos, and faction influence.',
     seedGuidance: { genre: 'Sci-Fi', tone: 'Formal', literaryDevices: ['Symbolism'] },
     seedFields: {},
-    seedTags: 'Philosophy, Creed, Doctrine'
+    seedTags: 'Philosophy, Creed, Resonance'
   },
   {
     id: 'bp_metaphysics_invocation',
@@ -478,14 +478,14 @@ const PLAYBOOK_MAP = {
   },
   Philosophy: {
     family: 'macro',
-    familyLabel: 'Philosophy, Creed & Order',
+    familyLabel: 'Philosophy, Creed & Worldview',
     pitchKey: 'coreTenets',
     pitchLabel: 'Central Tenet / Guiding Truth',
-    pitchPlaceholder: 'e.g. Consciousness is an electromagnetic debt that must be returned to the Void...',
-    stage3Title: 'Tenets, Rituals, Ethics & Iconography',
-    stage3Subtitle: 'Doctrines, daily practices, sacred symbols, cosmology, and societal influence.',
-    stage4Title: 'Doctrinal Scope & Cultural Alignment',
-    stage4Subtitle: 'Set cultural tech/meta context, taboos, and faction alignment hooks.',
+    pitchPlaceholder: 'e.g. Static metal is death; adaptive life is strength — or: The stars are the eyes of the divine...',
+    stage3Title: 'Tenets, Practices, Ethics & Semiotics',
+    stage3Subtitle: 'Worldview tenets, civic or spiritual practices, symbols, Resonance stance, and societal influence.',
+    stage4Title: 'Doctrinal Scope & Polity Alignment',
+    stage4Subtitle: 'Set cultural tech/meta context, taboos, and linked Tangent polity or species hooks.',
     dbmCategories: ['philosophy']
   },
   Metaphysics: {

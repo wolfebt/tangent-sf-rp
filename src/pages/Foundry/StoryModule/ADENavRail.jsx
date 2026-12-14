@@ -252,7 +252,7 @@ export const ADENavRail = ({
       aliasIds: ['gallery', 'elements'],
       label: 'ELEMENT FORGE',
       sublabel: 'Story Elements',
-      description: 'Story Asset & Elements Repository (Personas, Places, Items & Modifiers)',
+      description: 'Story Asset & Elements Repository (Personas, Places, Property, Species, Lore & Metaphysics)',
       icon: Box,
       colorTheme: 'emerald',
       onClick: () => {
@@ -288,7 +288,7 @@ export const ADENavRail = ({
       aliasIds: ['live-studio', 'ade-stage', 'vtt', 'live_director', 'stage_runtime', 'vtt_runtime'],
       label: 'STAGE',
       sublabel: 'The Stage VTT',
-      description: 'Stage Compiler, Map Anchors, Triggers, Flow & Live VTT Session Director',
+      description: 'Consolidate Story, Maps, Modifiers, Anchors, Triggers & Scripts into a VTT Package & Live Director',
       icon: Sparkles,
       colorTheme: 'purple',
       onClick: () => {

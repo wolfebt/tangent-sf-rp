@@ -2635,21 +2635,21 @@ Output ONLY a JSON array of Setting objects with keys: name, world, points_of_in
   {
     key: 'philosophy',
     code: 'PROMPT PH',
-    label: 'Philosophies & Religions',
+    label: 'Philosophies & Worldviews',
     matrixId: 'philosophy',
     targetCollection: 'philosophy',
     icon: BookOpen,
     color: '#818cf8',
-    description: 'Parse belief systems, philosophical dogmas, metaphysical creeds, and sacred rituals.',
-    promptText: `# SYSTEM INSTRUCTIONS: OMNICORTEX PHILOSOPHY & RELIGION PARSER
+    description: 'Parse secular civic creeds, Resonance methodologies, cultural worldviews, and interstellar faiths.',
+    promptText: `# SYSTEM INSTRUCTIONS: OMNICORTEX PHILOSOPHY & WORLDVIEW PARSER
 Output ONLY a JSON array of Philosophy objects with keys: name, origin, coreDogmaTenets, practices, description, note.`,
     expectedKeys: ['name', 'origin', 'coreDogmaTenets', 'practices', 'description'],
     sampleItem: {
-      name: 'Creed of the Sol Invictus',
-      origin: 'Radiant Impyrium Core Worlds',
-      coreDogmaTenets: 'Stellar light is conscious order; entropy and void-corruption must be purified.',
-      practices: 'Dawn solar meditations, plasma-forge consecrations, and truth-oath tribunals.',
-      description: 'State metaphysical creed uniting civic duty with luminous solar mysticism.'
+      name: 'The Path & The Consensus',
+      origin: 'Impyrium Ascendancy — New Aurelia & Seventh Reach',
+      coreDogmaTenets: 'The Mind is the final frontier; unlock sapient potential through psionic ethics and collaborative consensus.',
+      practices: 'Universal civic instruction in cognitive clarity, zero-keystroke Psi-Tech helms, and open policy deliberation.',
+      description: 'Secular progressive philosophy uniting psionic literacy with democratic accountability and scientific optimism.'
     }
   },
   {

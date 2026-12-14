@@ -84,7 +84,10 @@ const hoisted = vi.hoisted(() => ({
     setGalleryModifiers: vi.fn(),
     saveStageManifest: vi.fn(),
     updateCreativeState: vi.fn(),
-    updateCronicle: vi.fn()
+    updateCronicle: vi.fn(),
+    isDirty: false,
+    triggerStorySave: undefined,
+    confirmIfDirty: undefined
   },
   toastState: {
     showToast: vi.fn(),
@@ -187,11 +190,20 @@ vi.mock('../../../components/StoryFoundry/ArtistHubModal', () => ({
   ArtistHubModal: () => null
 }));
 
+vi.mock('../../../context/DBMContext', () => ({
+  useDBM: () => ({ dbData: {} })
+}));
+
+vi.mock('../../../context/FolioContext', () => ({
+  useFolio: () => ({ roster: [], personaRoster: [], publicPersonas: [], publicCatalog: [] })
+}));
+
 import { useAdeStore } from '../store/adeStore';
 import CommandPaletteModal from '../StoryModule/CommandPaletteModal';
 import NewStoryModal from '../StoryModule/toolbar/NewStoryModal';
 import ToolbarProjectMenu from '../StoryModule/toolbar/ToolbarProjectMenu';
 import ToolbarQuickActions from '../StoryModule/toolbar/ToolbarQuickActions';
+import StageWorkspace from '../Stage/StageWorkspace';
 import FoundryModalHost from '../StoryModule/FoundryModalHost';
 
 describe('Pillar 0: ADE Shell, State, Navigation & Core Infrastructure', () => {
@@ -291,53 +303,89 @@ describe('Pillar 0: ADE Shell, State, Navigation & Core Infrastructure', () => {
     expect(hoisted.campaignState.deleteStoryProject).not.toHaveBeenCalled();
   });
 
-  it('4. ToolbarQuickActions flushes/confirms dirty state before DEPLOY TO STAGE and renders mobile overflow menu', async () => {
+  it('4. ToolbarQuickActions scopes mode toggles out of Element Forge, and StageWorkspace consolidates Prep VTT Package & Deploy to Stage with dirty-state guard', async () => {
     const triggerStorySave = vi.fn(async () => {});
-    const onToggleCompiler = vi.fn();
+    const onOpenCompiler = vi.fn();
+    hoisted.campaignState.isDirty = true;
+    hoisted.campaignState.triggerStorySave = triggerStorySave;
+    hoisted.campaignState.confirmIfDirty = undefined;
+
+    // Element Forge view hides scenario/stage clutter (DEV MODE, ARCHITECT, PREP VTT, DEPLOY TO STAGE)
+    render(
+      <ToolbarQuickActions
+        activeView="elements"
+        universeState={hoisted.campaignState.universeState}
+        isDirty={false}
+      />
+    );
+    expect(screen.queryByText(/DEV MODE/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/ARCHITECT/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/PREP VTT/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/DEPLOY TO STAGE/i)).not.toBeInTheDocument();
+    expect(screen.getByTitle(/Open Command Palette/i)).toBeInTheDocument();
+    expect(screen.getByTitle(/Launch AIME Narrative Co-Pilot/i)).toBeInTheDocument();
+    cleanup();
+
+    // Scenarios view keeps mobile mode overflow
+    const setStudioMode = vi.fn();
     render(
       <ToolbarQuickActions
         activeView="scenarios"
+        studioMode="development"
+        setStudioMode={setStudioMode}
+        perspectiveMode="architect"
+        togglePerspectiveMode={vi.fn()}
         universeState={hoisted.campaignState.universeState}
-        activeNode={{ id: 'sc_public' }}
-        targetMapId="map_p0"
-        isDirty={true}
-        triggerStorySave={triggerStorySave}
-        onToggleCompiler={onToggleCompiler}
+      />
+    );
+    fireEvent.click(screen.getByRole('button', { name: /More Mode Actions/i }));
+    const devModeButtons = screen.getAllByRole('button', { name: /DEV MODE/i });
+    fireEvent.click(devModeButtons[devModeButtons.length - 1]);
+    expect(setStudioMode).toHaveBeenCalledWith('live_session');
+    cleanup();
+
+    // StageWorkspace consolidates Prep VTT Package + Deploy to Stage with dirty-state flush/confirm guard
+    render(
+      <StageWorkspace
+        initialTab="setup"
+        onOpenCompiler={onOpenCompiler}
+        boundMapId="map_p0"
+        boundStoryId="sc_public"
       />
     );
 
-    fireEvent.click(screen.getByTitle(/Deploy active scenario/i));
+    const prepButtons = screen.getAllByRole('button', { name: /Prep VTT|Compile VTT Package/i });
+    fireEvent.click(prepButtons[0]);
+    expect(onOpenCompiler).toHaveBeenCalledWith(true);
+
+    const deployButtons = screen.getAllByRole('button', { name: /Deploy to Stage/i });
+    fireEvent.click(deployButtons[0]);
     await waitFor(() => {
       expect(triggerStorySave).toHaveBeenCalledTimes(1);
-      expect(hoisted.navigateMock).toHaveBeenCalledWith('/stage?mapId=map_p0&scenarioId=sc_public');
+      expect(hoisted.navigateMock).toHaveBeenCalledWith(
+        expect.stringMatching(/^\/stage\?mapId=map_p0&scenarioId=sc_public&stageId=/)
+      );
     });
 
     // If only confirmIfDirty is provided and returns false, navigation must abort
     hoisted.navigateMock.mockClear();
     cleanup();
     const confirmDeny = vi.fn(async () => false);
+    hoisted.campaignState.triggerStorySave = undefined;
+    hoisted.campaignState.confirmIfDirty = confirmDeny;
     render(
-      <ToolbarQuickActions
-        activeView="scenarios"
-        universeState={hoisted.campaignState.universeState}
-        activeNode={{ id: 'sc_public' }}
-        targetMapId="map_p0"
-        isDirty={true}
-        confirmIfDirty={confirmDeny}
-        onToggleCompiler={onToggleCompiler}
+      <StageWorkspace
+        initialTab="setup"
+        onOpenCompiler={onOpenCompiler}
+        boundMapId="map_p0"
+        boundStoryId="sc_public"
       />
     );
-    fireEvent.click(screen.getByTitle(/Deploy active scenario/i));
+    fireEvent.click(screen.getAllByRole('button', { name: /Deploy to Stage/i })[0]);
     await waitFor(() => {
       expect(confirmDeny).toHaveBeenCalledTimes(1);
     });
     expect(hoisted.navigateMock).not.toHaveBeenCalled();
-
-    // Mobile overflow menu exposes Prep VTT Module
-    fireEvent.click(screen.getByRole('button', { name: /More Stage & Studio Actions/i }));
-    const prepButtons = screen.getAllByRole('button', { name: /Prep VTT/i });
-    fireEvent.click(prepButtons[prepButtons.length - 1]);
-    expect(onToggleCompiler).toHaveBeenCalledWith(true);
   });
 
   it('5. FoundryModalHost sanitizes activeNode, cronicle, catalog, and scratchbook for AIMEChatBox in Operator mode', async () => {

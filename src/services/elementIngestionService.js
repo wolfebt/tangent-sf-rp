@@ -496,14 +496,31 @@ function mapSchemaAliases(type, lowerLabel, val, fields) {
   }
 
   if (type === 'Philosophy') {
-    if (lowerLabel.includes('core tenet') || lowerLabel.includes('tenet')) fields.tenet = val;
+    if (lowerLabel.includes('guiding question') || lowerLabel.includes('core question')) fields.coreQuestion = val;
+    if (lowerLabel.includes('core tenet') || lowerLabel.includes('tenet')) {
+      fields.coreTenets = val;
+      fields.tenet = val;
+    }
     if (lowerLabel.includes('category')) fields.category = val;
-    if (lowerLabel.includes('cosmology')) fields.cosmology = val;
-    if (lowerLabel.includes('free will')) fields.freeWill = val;
-    if (lowerLabel.includes('truth')) fields.truth = val;
-    if (lowerLabel.includes('ethics')) fields.ethics = val;
-    if (lowerLabel.includes('society')) fields.society = val;
-    if (lowerLabel.includes('rituals')) fields.rituals = val;
+    if (lowerLabel.includes('cosmology') || lowerLabel.includes('reality model')) fields.cosmology = val;
+    if (lowerLabel.includes('free will') || lowerLabel.includes('agency, duty')) fields.freeWill = val;
+    if (lowerLabel.includes('truth')) {
+      fields.truthEpistemology = val;
+      fields.truth = val;
+    }
+    if (lowerLabel.includes('ethics') || lowerLabel.includes('moral compass')) fields.ethics = val;
+    if (lowerLabel.includes('society') || lowerLabel.includes('influence')) {
+      fields.influenceSociety = val;
+      fields.society = val;
+    }
+    if (lowerLabel.includes('rituals') || lowerLabel.includes('observances')) {
+      fields.ritualsPractices = val;
+      fields.rituals = val;
+    }
+    if (lowerLabel.includes('symbols') || lowerLabel.includes('iconography') || lowerLabel.includes('semiotics')) {
+      fields.symbolsIconography = val;
+    }
+    if (lowerLabel.includes('disposition')) fields.disposition = val;
   }
 
   if (type === 'Universe') {

@@ -168,6 +168,7 @@ vi.mock('../store/adeStore', () => ({
 import EditElementModal from '../ElementForge/EditElementModal.jsx';
 import ScenarioCanvasSwitch from '../StoryModule/panels/ScenarioCanvasSwitch.jsx';
 import StoryGallery from '../StoryModule/workspaces/StoryGallery.jsx';
+import SituationalModifiersManager from '../Stage/components/SituationalModifiersManager.jsx';
 
 describe('Elements & Story Foundry Audit Regression Suite', () => {
   beforeEach(() => {
@@ -290,30 +291,30 @@ describe('Elements & Story Foundry Audit Regression Suite', () => {
     expect(screen.queryByRole('button', { name: /Broadcast to Stage/i })).toBeNull();
   });
 
-  it('StoryGallery disables Delete Map and Add Modifier when read-only, and dismisses Create Modifier modal on Escape & backdrop', () => {
-    const { rerender } = render(<StoryGallery />);
+  it('StoryGallery omits redundant Maps/Modifiers tabs, and SituationalModifiersManager disables Add Modifier when read-only and dismisses Create Modifier modal on Escape & backdrop', () => {
+    const { unmount } = render(<StoryGallery />);
+    expect(screen.queryByRole('button', { name: /Tactical Maps/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Situational Modifiers/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Compile VTT Module/i })).toBeNull();
+    unmount();
 
-    fireEvent.click(screen.getByRole('button', { name: /Tactical Maps/i }));
-    expect(screen.getByTitle('Delete Tactical Map').disabled).toBe(true);
-
-    fireEvent.click(screen.getByRole('button', { name: /Situational Modifiers/i }));
+    const { rerender } = render(<SituationalModifiersManager />);
     expect(screen.getByRole('button', { name: /Add Modifier/i }).disabled).toBe(true);
     expect(screen.getByRole('button', { name: /Create First Modifier/i }).disabled).toBe(true);
 
     mockCampaignState.isStoryReadOnly = false;
-    rerender(<StoryGallery key="editable" />);
+    rerender(<SituationalModifiersManager key="editable" />);
 
-    fireEvent.click(screen.getByRole('button', { name: /Situational Modifiers/i }));
     fireEvent.click(screen.getByRole('button', { name: /Add Modifier/i }));
-    const dialog = screen.getByRole('dialog', { name: /Add Story Gallery Situational Modifier/i });
+    const dialog = screen.getByRole('dialog', { name: /Add Situational Modifier/i });
     expect(dialog).toBeTruthy();
 
     fireEvent.keyDown(window, { key: 'Escape' });
-    expect(screen.queryByRole('dialog', { name: /Add Story Gallery Situational Modifier/i })).toBeNull();
+    expect(screen.queryByRole('dialog', { name: /Add Situational Modifier/i })).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: /Add Modifier/i }));
-    const backdrop = screen.getByRole('dialog', { name: /Add Story Gallery Situational Modifier/i }).parentElement;
+    const backdrop = screen.getByRole('dialog', { name: /Add Situational Modifier/i }).parentElement;
     fireEvent.click(backdrop);
-    expect(screen.queryByRole('dialog', { name: /Add Story Gallery Situational Modifier/i })).toBeNull();
+    expect(screen.queryByRole('dialog', { name: /Add Situational Modifier/i })).toBeNull();
   });
 });
