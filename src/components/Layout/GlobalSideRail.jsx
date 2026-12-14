@@ -1,13 +1,13 @@
-import React from 'react';
+import React, { startTransition } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { GuidanceRail } from '../UI/GuidanceRail';
 import { WelcomeBriefing } from '../Hub/WelcomeBriefing';
 import { useFolio } from '../../context/FolioContext';
-import { useDBM, loadCompendiumCatalog } from '../../context/DBMContext';
-import { useStory } from '../../context/CampaignContext';
+import { loadCompendiumCatalog } from '../../context/DBMContext';
 import { useGroup } from '../../context/GroupContext';
 import { useChat } from '../../context/ChatContext';
 import { AudioService } from '../../services/audioService';
+import { prefetchRoute } from '../../utils/routeLoaders';
 import {
   Users,
   BookOpen,
@@ -84,18 +84,25 @@ export const GlobalSideRail = () => {
         : 'Persona Roster & Folios',
       icon: Users,
       colorTheme: 'cyan',
+      onMouseEnter: () => {
+        prefetchRoute('folio');
+      },
       onClick: () => {
         if (isFolio) {
           if (folio?.activeTab === 'catalog') {
             const charId = folio?.characterData?.['character-doc-id'] || folio?.characterData?.id;
-            navigate(charId ? `/folio?tab=identity&char=${encodeURIComponent(charId)}` : '/folio?tab=identity');
+            startTransition(() => {
+              navigate(charId ? `/folio?tab=identity&char=${encodeURIComponent(charId)}` : '/folio?tab=identity');
+            });
             folio.setActiveTab?.('identity');
           } else {
             folio.triggerSave?.();
             window.dispatchEvent(new CustomEvent('open-folio-catalog'));
           }
         } else {
-          navigate('/folio');
+          startTransition(() => {
+            navigate('/folio');
+          });
         }
       }
     },
@@ -106,10 +113,13 @@ export const GlobalSideRail = () => {
       icon: BookOpen,
       colorTheme: 'sky',
       onMouseEnter: () => {
+        prefetchRoute('rules');
         loadCompendiumCatalog();
       },
       onClick: () => {
-        navigate('/compendium');
+        startTransition(() => {
+          navigate('/compendium');
+        });
       }
     },
     {
@@ -119,10 +129,12 @@ export const GlobalSideRail = () => {
       icon: Database,
       colorTheme: 'amber',
       onMouseEnter: () => {
-        loadCompendiumCatalog();
+        prefetchRoute('cortex');
       },
       onClick: () => {
-        navigate('/dbm');
+        startTransition(() => {
+          navigate('/dbm');
+        });
       }
     },
     {
@@ -140,11 +152,16 @@ export const GlobalSideRail = () => {
       badge: totalUnreadCount > 0 ? `${totalUnreadCount}` : undefined,
       pulse: totalUnreadCount > 0,
       pulseClass: 'animate-nav-pulse-amber',
+      onMouseEnter: () => {
+        prefetchRoute('network');
+      },
       onClick: () => {
         if (hasNewOperatorLogins && totalUnreadCount === 0) {
           clearNewOperatorLogins?.();
         }
-        navigate('/network');
+        startTransition(() => {
+          navigate('/network');
+        });
       }
     },
     {
@@ -153,8 +170,13 @@ export const GlobalSideRail = () => {
       sublabel: 'Consolidated Story, Maps & Stage VTT',
       icon: Layers,
       colorTheme: 'purple',
+      onMouseEnter: () => {
+        prefetchRoute('ade');
+      },
       onClick: () => {
-        navigate('/foundry');
+        startTransition(() => {
+          navigate('/foundry');
+        });
       }
     }
   ];

@@ -72,13 +72,28 @@ export const loadCompendiumCatalog = async () => {
 export const TOMBSTONES_KEY = 'omnicortex_deleted_entries';
 export const CUSTOM_ENTRIES_KEY = 'omnicortex_custom_entries_v1';
 
+let cachedCustomRaw = undefined;
+let cachedCustomValue = {};
+let cachedTombstonesRaw = undefined;
+let cachedTombstonesValue = [];
+
 export const getOmnicortexCustomEntries = () => {
   try {
     if (typeof localStorage === 'undefined') return {};
     const raw = localStorage.getItem(CUSTOM_ENTRIES_KEY);
-    if (!raw) return {};
+    if (raw === cachedCustomRaw) {
+      return cachedCustomValue;
+    }
+    if (!raw) {
+      cachedCustomRaw = raw;
+      cachedCustomValue = {};
+      return cachedCustomValue;
+    }
     const parsed = JSON.parse(raw);
-    return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+    const result = (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+    cachedCustomRaw = raw;
+    cachedCustomValue = result;
+    return result;
   } catch (e) {
     return {};
   }
@@ -90,17 +105,23 @@ export const saveOmnicortexCustomEntry = (catKey, item) => {
   if (!docId) return;
 
   try {
-    const all = getOmnicortexCustomEntries();
-    const catMap = all[catKey] || {};
+    const existingAll = getOmnicortexCustomEntries();
+    const all = { ...existingAll };
+    const catMap = { ...(all[catKey] || {}) };
     catMap[docId.toLowerCase()] = item;
     all[catKey] = catMap;
+    cachedCustomRaw = undefined;
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(CUSTOM_ENTRIES_KEY, JSON.stringify(all));
+      const serialized = JSON.stringify(all);
+      localStorage.setItem(CUSTOM_ENTRIES_KEY, serialized);
+      cachedCustomRaw = serialized;
+      cachedCustomValue = all;
     }
     if (typeof StorageService !== 'undefined' && StorageService?.setItem) {
       StorageService.setItem(CUSTOM_ENTRIES_KEY, all);
     }
   } catch (e) {
+    cachedCustomRaw = undefined;
     console.warn('[omnicortexPersistence] Failed to persist custom entry to local storage:', e);
   }
 };
@@ -109,43 +130,77 @@ export const removeOmnicortexCustomEntry = (catKey, docId) => {
   if (!docId) return;
   const idStr = docId.toString().trim().toLowerCase();
   try {
-    const all = getOmnicortexCustomEntries();
-    if (catKey && all[catKey]) {
-      delete all[catKey][idStr];
+    const existingAll = getOmnicortexCustomEntries();
+    let didDelete = false;
+    let all = null;
+    if (catKey) {
+      if (existingAll[catKey] && Object.prototype.hasOwnProperty.call(existingAll[catKey], idStr)) {
+        all = { ...existingAll, [catKey]: { ...existingAll[catKey] } };
+        delete all[catKey][idStr];
+        didDelete = true;
+      }
     } else {
-      Object.keys(all).forEach(k => {
-        if (all[k] && all[k][idStr]) {
+      for (const k of Object.keys(existingAll)) {
+        if (existingAll[k] && Object.prototype.hasOwnProperty.call(existingAll[k], idStr)) {
+          if (!all) all = { ...existingAll };
+          all[k] = { ...existingAll[k] };
           delete all[k][idStr];
+          didDelete = true;
         }
-      });
+      }
     }
+    if (!didDelete || !all) return;
+    cachedCustomRaw = undefined;
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(CUSTOM_ENTRIES_KEY, JSON.stringify(all));
+      const serialized = JSON.stringify(all);
+      localStorage.setItem(CUSTOM_ENTRIES_KEY, serialized);
+      cachedCustomRaw = serialized;
+      cachedCustomValue = all;
     }
     if (typeof StorageService !== 'undefined' && StorageService?.setItem) {
       StorageService.setItem(CUSTOM_ENTRIES_KEY, all);
     }
-  } catch (e) {}
+  } catch (e) {
+    cachedCustomRaw = undefined;
+  }
 };
 
 export const getOmnicortexTombstones = () => {
   try {
     if (typeof localStorage === 'undefined') return [];
     const raw = localStorage.getItem(TOMBSTONES_KEY);
-    if (!raw) return [];
+    if (raw === cachedTombstonesRaw) {
+      return cachedTombstonesValue;
+    }
+    if (!raw) {
+      cachedTombstonesRaw = raw;
+      cachedTombstonesValue = [];
+      return cachedTombstonesValue;
+    }
     let list = JSON.parse(raw);
-    if (!Array.isArray(list)) return [];
+    if (!Array.isArray(list)) {
+      cachedTombstonesRaw = raw;
+      cachedTombstonesValue = [];
+      return cachedTombstonesValue;
+    }
     // Auto-heal: Purge any accidental tombstone for Coalition of Independent Worlds or canonical names
     const purged = list.filter(item => {
       const lower = (item || '').toString().toLowerCase().trim();
       return lower !== 'coalition of independent worlds' && lower !== 'faction-coalition';
     });
     if (purged.length !== list.length) {
-      localStorage.setItem(TOMBSTONES_KEY, JSON.stringify(purged));
+      cachedTombstonesRaw = undefined;
+      const serialized = JSON.stringify(purged);
+      localStorage.setItem(TOMBSTONES_KEY, serialized);
       if (typeof StorageService !== 'undefined' && StorageService?.setItem) {
         StorageService.setItem(TOMBSTONES_KEY, purged);
       }
+      cachedTombstonesRaw = serialized;
+      cachedTombstonesValue = purged;
+      return purged;
     }
+    cachedTombstonesRaw = raw;
+    cachedTombstonesValue = purged;
     return purged;
   } catch (e) {
     return [];
@@ -159,13 +214,19 @@ export const addOmnicortexTombstone = (docId) => {
     const set = new Set(current);
     set.add(docId.toString().toLowerCase().trim());
     const updated = Array.from(set);
+    cachedTombstonesRaw = undefined;
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(TOMBSTONES_KEY, JSON.stringify(updated));
+      const serialized = JSON.stringify(updated);
+      localStorage.setItem(TOMBSTONES_KEY, serialized);
+      cachedTombstonesRaw = serialized;
+      cachedTombstonesValue = updated;
     }
     if (typeof StorageService !== 'undefined' && StorageService?.setItem) {
       StorageService.setItem(TOMBSTONES_KEY, updated);
     }
-  } catch (e) {}
+  } catch (e) {
+    cachedTombstonesRaw = undefined;
+  }
 };
 
 export const removeOmnicortexTombstones = (identifiers) => {
@@ -175,24 +236,34 @@ export const removeOmnicortexTombstones = (identifiers) => {
     if (toRemoveSet.size === 0) return;
     const current = getOmnicortexTombstones();
     const updated = current.filter(item => !toRemoveSet.has((item || '').toString().toLowerCase().trim()));
+    if (updated.length === current.length) return;
+    cachedTombstonesRaw = undefined;
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(TOMBSTONES_KEY, JSON.stringify(updated));
+      const serialized = JSON.stringify(updated);
+      localStorage.setItem(TOMBSTONES_KEY, serialized);
+      cachedTombstonesRaw = serialized;
+      cachedTombstonesValue = updated;
     }
     if (typeof StorageService !== 'undefined' && StorageService?.setItem) {
       StorageService.setItem(TOMBSTONES_KEY, updated);
     }
-  } catch (e) {}
+  } catch (e) {
+    cachedTombstonesRaw = undefined;
+  }
 };
 
 export const clearOmnicortexTombstones = (catKey = null) => {
   try {
     if (!catKey) {
+      cachedTombstonesRaw = undefined;
       if (typeof localStorage !== 'undefined') {
         localStorage.removeItem(TOMBSTONES_KEY);
       }
       if (typeof StorageService !== 'undefined' && StorageService?.removeItem) {
         StorageService.removeItem(TOMBSTONES_KEY);
       }
+      cachedTombstonesRaw = null;
+      cachedTombstonesValue = [];
     } else {
       const seeds = getFallbackSeedForCategory(catKey);
       if (seeds && seeds.length > 0) {
@@ -200,14 +271,22 @@ export const clearOmnicortexTombstones = (catKey = null) => {
         removeOmnicortexTombstones(identifiers);
       }
     }
-  } catch (e) {}
+  } catch (e) {
+    cachedTombstonesRaw = undefined;
+  }
 };
 
 export const isOmnicortexDeleted = (item, tombstones = null) => {
   if (!item) return false;
-  const list = tombstones || getOmnicortexTombstones();
-  if (!list || list.length === 0) return false;
-  const set = new Set(list);
+  let set;
+  if (tombstones instanceof Set) {
+    if (tombstones.size === 0) return false;
+    set = tombstones;
+  } else {
+    const list = tombstones || getOmnicortexTombstones();
+    if (!list || list.length === 0) return false;
+    set = new Set(list);
+  }
   const id = (item.id || '').toString().toLowerCase().trim();
   return Boolean(id && set.has(id));
 };
@@ -242,15 +321,17 @@ export const getActiveSpeciesLineages = (overrideLineages = null) => {
 };
 
 export const filterInitialData = (dataList, catKey = null) => {
-  const tombstones = getOmnicortexTombstones();
+  const tombstoneSet = new Set(getOmnicortexTombstones());
   if (!catKey) {
-    return (dataList || []).filter(item => !isOmnicortexDeleted(item, tombstones));
+    return (dataList || []).filter(item => !isOmnicortexDeleted(item, tombstoneSet));
   }
-  return mergeSeedsWithDocs(dataList, catKey, tombstones);
+  return mergeSeedsWithDocs(dataList, catKey, tombstoneSet);
 };
 
 export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
-  const currentTombstones = tombstones || getOmnicortexTombstones();
+  const currentTombstones = tombstones instanceof Set
+    ? tombstones
+    : new Set(tombstones || getOmnicortexTombstones());
   if (catKey === 'compendium' || catKey === 'rules_codex') {
     const canonicalSeeds = getFallbackSeedForCategory('compendium');
     if (canonicalSeeds && canonicalSeeds.length > 0) {

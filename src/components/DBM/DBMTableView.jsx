@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback, Suspense } from 'react';
 import { VirtualizedList } from './VirtualizedList';
 import { useItemInteractions } from '../../utils/interactionUtils';
 import { useDBM } from '../../context/DBMContext';
@@ -8,8 +8,10 @@ import { getGuidanceForDataset } from '../../pages/Codex/codexDatasetGuidance';
 import { evaluateAssetBuildCost } from '../../pages/Codex/codexBuildCostValidator';
 import { getMatrixIdForAssetKey } from '../../pages/Codex/codexAssetBridge';
 import { getMatrixById } from '../../pages/Codex/codexConfig';
-import { CodexAiSynthesizerModal } from '../../pages/Codex/CodexAiSynthesizerModal';
-import { CodexIngestionModal } from '../../pages/Codex/CodexIngestionModal';
+import { lazyWithRetry } from '../../utils/lazyWithRetry';
+
+const CodexAiSynthesizerModal = lazyWithRetry(() => import('../../pages/Codex/CodexAiSynthesizerModal'));
+const CodexIngestionModal = lazyWithRetry(() => import('../../pages/Codex/CodexIngestionModal'));
 import { calculateCreditValue, calculateMaterialCost } from '../../engines/tangentEconEngine';
 import { isPropertyCategory } from '../../utils/tangentSchemaAdapters';
 import { OmnicortexTooltip, SpeciesBuildCostTooltipCard } from '../Codex/SpeciesStudioTooltips';
@@ -480,32 +482,107 @@ export const DBMTableView = ({
     return [];
   }, [codexGuidance]);
 
-  // Live Build Cost & Value Checking across all entries in the active Cortex catalog
-  const buildCheckByItemKey = useMemo(() => {
-    const map = new Map();
-    (currentItems || []).forEach((item, idx) => {
-      const key = item.id || item.name || idx;
-      map.set(key, evaluateAssetBuildCost(item, currentKey));
-    });
-    return map;
-  }, [currentItems, currentKey]);
+  // Live Build Cost & Value Checking: lazy per-row WeakMap cache + idle-chunked background summary
+  const buildCheckCacheRef = useRef(new Map());
+  const getBuildCheck = useCallback((item) => {
+    if (!item || typeof item !== 'object') return null;
+    const catKey = currentKey || '__default__';
+    let catCache = buildCheckCacheRef.current.get(catKey);
+    if (!catCache) {
+      catCache = new WeakMap();
+      buildCheckCacheRef.current.set(catKey, catCache);
+    }
+    if (catCache.has(item)) {
+      return catCache.get(item);
+    }
+    const result = evaluateAssetBuildCost(item, currentKey);
+    catCache.set(item, result);
+    return result;
+  }, [currentKey]);
 
-  const catalogBuildSummary = useMemo(() => {
+  const [catalogBuildSummary, setCatalogBuildSummary] = useState(() => ({
+    total: (currentItems || []).length,
+    validCount: 0,
+    warningCount: 0,
+    syncableCount: 0,
+    isComplete: (currentItems || []).length === 0
+  }));
+
+  useEffect(() => {
+    const items = currentItems || [];
+    if (items.length === 0) {
+      setCatalogBuildSummary({ total: 0, validCount: 0, warningCount: 0, syncableCount: 0, isComplete: true });
+      return undefined;
+    }
+
+    let cancelled = false;
+    let index = 0;
     let validCount = 0;
     let warningCount = 0;
     let syncableCount = 0;
-    buildCheckByItemKey.forEach((check) => {
-      if (check?.status === 'valid' || check?.status === 'info') validCount += 1;
-      else warningCount += 1;
-      if (check?.syncPatch) syncableCount += 1;
+    let idleHandle = null;
+    let timerHandle = null;
+
+    setCatalogBuildSummary({
+      total: items.length,
+      validCount: 0,
+      warningCount: 0,
+      syncableCount: 0,
+      isComplete: false
     });
-    return {
-      total: (currentItems || []).length,
-      validCount,
-      warningCount,
-      syncableCount
+
+    const CHUNK_SIZE = 16;
+    const scheduleNext = (cb) => {
+      if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+        idleHandle = window.requestIdleCallback(cb, { timeout: 120 });
+      } else {
+        timerHandle = setTimeout(() => cb({ timeRemaining: () => 8 }), 16);
+      }
     };
-  }, [buildCheckByItemKey, currentItems]);
+
+    const runSlice = (deadline) => {
+      if (cancelled) return;
+      let processed = 0;
+      while (
+        index < items.length &&
+        (processed < CHUNK_SIZE || (deadline && typeof deadline.timeRemaining === 'function' && deadline.timeRemaining() > 2))
+      ) {
+        const check = getBuildCheck(items[index]);
+        if (check?.status === 'valid' || check?.status === 'info') validCount += 1;
+        else warningCount += 1;
+        if (check?.syncPatch) syncableCount += 1;
+        index += 1;
+        processed += 1;
+        if (processed >= 64) break;
+      }
+
+      if (index >= items.length) {
+        if (!cancelled) {
+          setCatalogBuildSummary({
+            total: items.length,
+            validCount,
+            warningCount,
+            syncableCount,
+            isComplete: true
+          });
+        }
+      } else {
+        scheduleNext(runSlice);
+      }
+    };
+
+    scheduleNext(runSlice);
+
+    return () => {
+      cancelled = true;
+      if (idleHandle !== null && typeof window !== 'undefined' && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timerHandle !== null) {
+        clearTimeout(timerHandle);
+      }
+    };
+  }, [currentItems, getBuildCheck]);
 
   // Reset warning filter when switching catalogs
   useEffect(() => {
@@ -514,11 +591,11 @@ export const DBMTableView = ({
 
   const displayedItems = useMemo(() => {
     if (!filterOnlyBuildWarnings) return filteredItems;
-    return filteredItems.filter((item, idx) => {
-      const check = buildCheckByItemKey.get(item.id || item.name || idx) || evaluateAssetBuildCost(item, currentKey);
+    return filteredItems.filter((item) => {
+      const check = getBuildCheck(item);
       return check?.status !== 'valid' && check?.status !== 'info';
     });
-  }, [filteredItems, filterOnlyBuildWarnings, buildCheckByItemKey, currentKey]);
+  }, [filteredItems, filterOnlyBuildWarnings, getBuildCheck]);
 
   // Dropdown & Drawer states
   const [isSearchDrawerOpen, setIsSearchDrawerOpen] = useState(false);
@@ -889,8 +966,8 @@ export const DBMTableView = ({
 
   const handleBatchSyncBuildCosts = async () => {
     if (!isAdmin || typeof saveEntry !== 'function') return;
-    const syncTargets = (currentItems || []).filter((item, idx) => {
-      const check = buildCheckByItemKey.get(item.id || item.name || idx) || evaluateAssetBuildCost(item, currentKey);
+    const syncTargets = (currentItems || []).filter((item) => {
+      const check = getBuildCheck(item);
       return Boolean(check?.syncPatch);
     });
     if (syncTargets.length === 0) return;
@@ -978,30 +1055,36 @@ export const DBMTableView = ({
               <button
                 type="button"
                 onClick={() => {
-                  if (catalogBuildSummary.warningCount > 0) {
+                  if (catalogBuildSummary.isComplete && catalogBuildSummary.warningCount > 0) {
                     setFilterOnlyBuildWarnings(prev => !prev);
                   } else {
                     setIsCodexFrameworkOpen(prev => !prev);
                   }
                 }}
                 className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-bold border transition-colors cursor-pointer ${
-                  filterOnlyBuildWarnings
+                  !catalogBuildSummary.isComplete
+                    ? 'bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800'
+                    : filterOnlyBuildWarnings
                     ? 'bg-amber-900/90 text-amber-200 border-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.35)]'
                     : catalogBuildSummary.warningCount === 0
                       ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40 hover:bg-emerald-900/60'
                       : 'bg-amber-950/80 text-amber-300 border-amber-500/40 hover:bg-amber-900/60'
                 }`}
                 title={
-                  catalogBuildSummary.warningCount > 0
+                  !catalogBuildSummary.isComplete
+                    ? 'Auditing catalog entries against Rules Codex build costs...'
+                    : catalogBuildSummary.warningCount > 0
                     ? 'Click to filter entries needing Rules Codex build-cost review'
                     : 'All catalog entries pass Rules Codex build-cost & value checks'
                 }
               >
-                <span>{catalogBuildSummary.warningCount === 0 ? '✓' : '⚠'}</span>
+                <span>{!catalogBuildSummary.isComplete ? '⟳' : catalogBuildSummary.warningCount === 0 ? '✓' : '⚠'}</span>
                 <span>
-                  Build Check: {catalogBuildSummary.validCount}/{catalogBuildSummary.total} Verified
+                  {catalogBuildSummary.isComplete
+                    ? `Build Check: ${catalogBuildSummary.validCount}/${catalogBuildSummary.total} Verified`
+                    : `Build Check: Auditing ${catalogBuildSummary.total}...`}
                 </span>
-                {catalogBuildSummary.warningCount > 0 && (
+                {catalogBuildSummary.isComplete && catalogBuildSummary.warningCount > 0 && (
                   <span className="underline ml-0.5">
                     ({catalogBuildSummary.warningCount} review{filterOnlyBuildWarnings ? ' • active' : ''})
                   </span>
@@ -2546,7 +2629,7 @@ export const DBMTableView = ({
                 isAdmin={isAdmin}
                 handleDuplicateEntry={handleDuplicateEntry}
                 handleDeleteEntry={handleDeleteEntry}
-                buildCheck={buildCheckByItemKey.get(item.id || item.name || idx) || evaluateAssetBuildCost(item, currentKey)}
+                buildCheck={getBuildCheck(item)}
                 speciesLineages={Array.isArray(dbData?.species_lineage) && dbData.species_lineage.length > 0 ? dbData.species_lineage : SPECIES_LINEAGES}
               />
             )}
@@ -2625,7 +2708,7 @@ export const DBMTableView = ({
                     isAdmin={isAdmin}
                     handleDuplicateEntry={handleDuplicateEntry}
                     handleDeleteEntry={handleDeleteEntry}
-                    buildCheck={buildCheckByItemKey.get(item.id || item.name || idx) || evaluateAssetBuildCost(item, currentKey)}
+                    buildCheck={getBuildCheck(item)}
                     speciesLineages={Array.isArray(dbData?.species_lineage) && dbData.species_lineage.length > 0 ? dbData.species_lineage : SPECIES_LINEAGES}
                   />
                 ))}
@@ -2636,31 +2719,37 @@ export const DBMTableView = ({
       </div>
 
       {/* Integrated Rules Codex AI Synthesizer & Ingestion Modals */}
-      <CodexAiSynthesizerModal
-        isOpen={isAiSynthesizerOpen}
-        onClose={() => setIsAiSynthesizerOpen(false)}
-        matrix={activeMatrix}
-        initialDatasetKey={currentKey}
-        onApplyGeneratedData={(generatedData) => {
-          setIsAiSynthesizerOpen(false);
-          handleCreateNew(generatedData);
-        }}
-        onApplyIngestedEntry={(ingestedData) => {
-          setIsAiSynthesizerOpen(false);
-          handleCreateNew(ingestedData);
-        }}
-      />
+      <Suspense fallback={null}>
+        {isAiSynthesizerOpen && (
+          <CodexAiSynthesizerModal
+            isOpen={isAiSynthesizerOpen}
+            onClose={() => setIsAiSynthesizerOpen(false)}
+            matrix={activeMatrix}
+            initialDatasetKey={currentKey}
+            onApplyGeneratedData={(generatedData) => {
+              setIsAiSynthesizerOpen(false);
+              handleCreateNew(generatedData);
+            }}
+            onApplyIngestedEntry={(ingestedData) => {
+              setIsAiSynthesizerOpen(false);
+              handleCreateNew(ingestedData);
+            }}
+          />
+        )}
 
-      <CodexIngestionModal
-        isOpen={isIngestionOpen}
-        onClose={() => setIsIngestionOpen(false)}
-        initialDatasetKey={currentKey}
-        focusedMode={true}
-        onApplyEntry={(ingestedData) => {
-          setIsIngestionOpen(false);
-          handleCreateNew(ingestedData);
-        }}
-      />
+        {isIngestionOpen && (
+          <CodexIngestionModal
+            isOpen={isIngestionOpen}
+            onClose={() => setIsIngestionOpen(false)}
+            initialDatasetKey={currentKey}
+            focusedMode={true}
+            onApplyEntry={(ingestedData) => {
+              setIsIngestionOpen(false);
+              handleCreateNew(ingestedData);
+            }}
+          />
+        )}
+      </Suspense>
     </div>
   );
 };

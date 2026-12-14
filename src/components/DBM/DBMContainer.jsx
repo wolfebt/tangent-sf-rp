@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef, Suspense } from 'react';
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { 
   categoryConfig, 
@@ -18,10 +18,6 @@ import { DBMWikiView } from './DBMWikiView';
 import { DBMGuideView } from './DBMGuideView';
 import { DBMTableView } from './DBMTableView';
 import { DBMLandingView } from './DBMLandingView';
-import { BastionChatModal } from './BastionChatModal';
-import { DBMItemModal } from './DBMItemModal';
-import { ArchitectDevFieldsModal } from './ArchitectDevFieldsModal';
-import { UserSettingsModal } from '../UserSettingsModal';
 import { Toast } from '../UI/Toast';
 import { BreadcrumbNav } from '../UI/BreadcrumbNav';
 
@@ -30,8 +26,12 @@ import { useBastion } from '../../context/BastionContext';
 import { useFirestoreSync } from './hooks/useFirestoreSync';
 import { fetchGeminiContent, getGeminiApiKey, sendBastionChatMessage } from '../../services/bastionService';
 import { SPECIES_LINEAGES, resolveSpeciesLineageName, doesSpeciesMatchLineage } from '../../data/speciesData';
-import { mergeSeedsWithDocs } from '../../utils/omnicortexPersistence';
 import { confirmTypedDeletion } from '../../utils/confirmationUtils';
+import { lazyWithRetry } from '../../utils/lazyWithRetry';
+
+const DBMItemModal = lazyWithRetry(() => import('./DBMItemModal'));
+const ArchitectDevFieldsModal = lazyWithRetry(() => import('./ArchitectDevFieldsModal'));
+const UserSettingsModal = lazyWithRetry(() => import('../UserSettingsModal'));
 
 import { PanelLeftOpen, ChevronRight, Menu, Crown, Bot } from 'lucide-react';
 import { AudioService } from '../../services/audioService';
@@ -149,11 +149,7 @@ export const DBMContainer = () => {
   const clearToast = dbm.clearToast || syncHook.clearToast;
   const showToast = dbm.showToast || syncHook.showToast;
   const currentItems = useMemo(() => {
-    const raw = dbData[currentKey] || [];
-    if (currentKey === 'species') {
-      return mergeSeedsWithDocs(raw, 'species');
-    }
-    return raw;
+    return dbData[currentKey] || [];
   }, [dbData, currentKey]);
 
   const totalAssetsCount = useMemo(() => {
@@ -975,25 +971,33 @@ export const DBMContainer = () => {
 
           {/* VIEW: ASSET STUDIO (IN-PLACE WHEN AN ITEM OR BLUEPRINT IS SELECTED) */}
           {isEntryModalOpen ? (
-            <DBMItemModal
-              isOpen={isEntryModalOpen}
-              onClose={handleCloseItem}
-              isModal={false}
-              isEditMode={isEditMode}
-              setIsEditMode={setIsEditMode}
-              selectedItem={selectedItem}
-              editFormData={editFormData}
-              setEditFormData={setEditFormData}
-              currentConfig={currentConfig}
-              currentKey={currentKey}
-              onSave={handleSaveEntry}
-              onDelete={handleDeleteEntry}
-              onDuplicate={handleDuplicateEntry}
-              dbData={dbData}
-              saveEntry={saveEntry}
-              devMode={true}
-              isAdmin={isAdmin}
-            />
+            <Suspense
+              fallback={
+                <div className="flex-1 flex items-center justify-center text-xs font-mono text-cyan-400">
+                  Loading Asset Studio...
+                </div>
+              }
+            >
+              <DBMItemModal
+                isOpen={isEntryModalOpen}
+                onClose={handleCloseItem}
+                isModal={false}
+                isEditMode={isEditMode}
+                setIsEditMode={setIsEditMode}
+                selectedItem={selectedItem}
+                editFormData={editFormData}
+                setEditFormData={setEditFormData}
+                currentConfig={currentConfig}
+                currentKey={currentKey}
+                onSave={handleSaveEntry}
+                onDelete={handleDeleteEntry}
+                onDuplicate={handleDuplicateEntry}
+                dbData={dbData}
+                saveEntry={saveEntry}
+                devMode={true}
+                isAdmin={isAdmin}
+              />
+            </Suspense>
           ) : (
             <>
               {/* VIEW TYPE: PARENT LANDING PAGE */}
@@ -1075,21 +1079,26 @@ export const DBMContainer = () => {
       </div>
 
       {/* Embedded Dialog Modals */}
+      <Suspense fallback={null}>
+        {isSettingsOpen && (
+          <UserSettingsModal
+            isOpen={isSettingsOpen}
+            onClose={() => setIsSettingsOpen(false)}
+          />
+        )}
 
-      <UserSettingsModal
-        isOpen={isSettingsOpen}
-        onClose={() => setIsSettingsOpen(false)}
-      />
-
-      <ArchitectDevFieldsModal
-        isOpen={isArchitectModalOpen}
-        onClose={() => setIsArchitectModalOpen(false)}
-        dbData={dbData}
-        saveEntry={saveEntry}
-        deleteEntry={deleteEntry}
-        currentUser={currentUser}
-        isAdmin={isAdmin}
-      />
+        {isArchitectModalOpen && (
+          <ArchitectDevFieldsModal
+            isOpen={isArchitectModalOpen}
+            onClose={() => setIsArchitectModalOpen(false)}
+            dbData={dbData}
+            saveEntry={saveEntry}
+            deleteEntry={deleteEntry}
+            currentUser={currentUser}
+            isAdmin={isAdmin}
+          />
+        )}
+      </Suspense>
 
       {/* Global DBM Notifications */}
       <Toast toast={toastMessage} onClose={clearToast} />

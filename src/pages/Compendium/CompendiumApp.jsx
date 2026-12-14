@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, Suspense } from 'react';
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { categoryConfig } from '../../components/DBM/categoryConfig';
 import { useAuth } from '../../context/AuthContext';
@@ -6,8 +6,7 @@ import { useDBM } from '../../context/DBMContext';
 import { useBastion } from '../../context/BastionContext';
 import { useFirestoreSync } from '../../components/DBM/hooks/useFirestoreSync';
 import { DBMWikiView } from '../../components/DBM/DBMWikiView';
-import { DBMItemModal, DBMItemTransferBar } from '../../components/DBM/DBMItemModal';
-import { BastionChatModal } from '../../components/DBM/BastionChatModal';
+import { lazyWithRetry } from '../../utils/lazyWithRetry';
 import { Toast } from '../../components/UI/Toast';
 import { BreadcrumbNav } from '../../components/UI/BreadcrumbNav';
 import { useToast } from '../../context/ToastContext';
@@ -25,6 +24,8 @@ import {
   HelpCircle,
   ArrowLeft
 } from 'lucide-react';
+
+const DBMItemModal = lazyWithRetry(() => import('../../components/DBM/DBMItemModal'));
 
 export const CompendiumApp = () => {
   const navigate = useNavigate();
@@ -57,8 +58,12 @@ export const CompendiumApp = () => {
     }
   };
 
-  // Firestore sync for compendium wiki rules
-  const { dbData: firestoreDbData, saveEntry, deleteEntry, toastMessage, clearToast } = useFirestoreSync(currentRulesKey, currentUser);
+  // Firestore sync for compendium wiki rules (skip duplicate hook init/subscription when global DBMContext is active)
+  const hasGlobalDbm = Boolean(dbm.dbData && Object.keys(dbm.dbData).length > 0);
+  const { dbData: firestoreDbData, saveEntry, deleteEntry, toastMessage, clearToast } = useFirestoreSync(
+    hasGlobalDbm ? null : currentRulesKey,
+    currentUser
+  );
 
   // Consolidate full dbData from DBMContext (with all reference collections & seed fallbacks)
   const fullDbData = dbm.dbData || firestoreDbData || {};
@@ -376,23 +381,27 @@ export const CompendiumApp = () => {
       </div>
 
       {/* Complete Item Detail / Read-Only Dossier Modal */}
-      <DBMItemModal
-        isOpen={isEntryModalOpen}
-        onClose={handleCloseItem}
-        isEditMode={isEditMode}
-        setIsEditMode={setIsEditMode}
-        selectedItem={selectedItem}
-        editFormData={editFormData}
-        setEditFormData={setEditFormData}
-        currentConfig={activeItemConfig}
-        currentKey={activeItemCategoryKey}
-        onSave={handleSaveEntry}
-        onDelete={handleDeleteEntry}
-        dbData={fullDbData}
-        saveEntry={dbm.saveEntry || saveEntry}
-        devMode={isAdmin}
-        isAdmin={isAdmin}
-      />
+      {isEntryModalOpen && (
+        <Suspense fallback={null}>
+          <DBMItemModal
+            isOpen={isEntryModalOpen}
+            onClose={handleCloseItem}
+            isEditMode={isEditMode}
+            setIsEditMode={setIsEditMode}
+            selectedItem={selectedItem}
+            editFormData={editFormData}
+            setEditFormData={setEditFormData}
+            currentConfig={activeItemConfig}
+            currentKey={activeItemCategoryKey}
+            onSave={handleSaveEntry}
+            onDelete={handleDeleteEntry}
+            dbData={fullDbData}
+            saveEntry={dbm.saveEntry || saveEntry}
+            devMode={isAdmin}
+            isAdmin={isAdmin}
+          />
+        </Suspense>
+      )}
 
       {/* Global Toast Alerts */}
       <Toast toast={toastMessage} onClose={clearToast} />

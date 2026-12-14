@@ -134,6 +134,13 @@ export const GuidanceRail = ({
                     item.onMouseEnter();
                   }
                 }}
+                onFocus={() => {
+                  if (typeof item.onFocus === 'function') {
+                    item.onFocus();
+                  } else if (typeof item.onMouseEnter === 'function') {
+                    item.onMouseEnter();
+                  }
+                }}
                 onMouseLeave={() => setHoveredItem(null)}
                 title={item.title || `${item.label}${item.sublabel ? ` • ${item.sublabel}` : ''}`}
                 className={`group relative w-full py-1.5 px-1 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer select-none border min-h-[44px] touch-manipulation ${

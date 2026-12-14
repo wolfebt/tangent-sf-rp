@@ -23,7 +23,8 @@ import {
 
 export const useFirestoreSync = (currentKey, currentUser = auth?.currentUser) => {
   const [dbData, setDbData] = useState(() => {
-    const tombstones = getOmnicortexTombstones();
+    if (!currentKey) return {};
+    const tombstones = new Set(getOmnicortexTombstones());
     const initial = {
       compendium: mergeSeedsWithDocs([], 'compendium', tombstones),
       archetypes: mergeSeedsWithDocs([], 'archetypes', tombstones),
@@ -60,8 +61,9 @@ export const useFirestoreSync = (currentKey, currentUser = auth?.currentUser) =>
   const rawDocsByCategoryRef = useRef({});
 
   useEffect(() => {
+    if (!currentKey) return undefined;
     const refreshCompendiumFromSeed = () => {
-      const tombstones = getOmnicortexTombstones();
+      const tombstones = new Set(getOmnicortexTombstones());
       setDbData(prev => ({
         ...prev,
         compendium: mergeSeedsWithDocs(rawDocsByCategoryRef.current.compendium || [], 'compendium', tombstones),

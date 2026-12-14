@@ -177,6 +177,20 @@ export const stripMechanicalAuthorityBlock = (text, article = null) => {
 export const formatCompendiumArticleBody = (text, article = null) =>
   stripMechanicalAuthorityBlock(stripDiscrepancyLedger(text), article);
 
+const preProcessWikiText = (text, article = null) => {
+  if (!text) return '';
+  const userViewText = formatCompendiumArticleBody(text, article);
+  return userViewText
+    .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, (_, label, target) => `[${label.trim()}](wiki:${target.trim()})`)
+    .replace(/\[\[([^\]]+)\]\]/g, (_, target) => `[${target.trim()}](wiki:${target.trim()})`);
+};
+
+const MemoizedMarkdownBody = React.memo(({ content, components }) => (
+  <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+    {content}
+  </ReactMarkdown>
+));
+
 const LEGACY_DRIVE_TITLE_ALIASES = Object.freeze({
   '1.05 origin guidelines': 'doc-operator-1-05-origins',
   '1.05 origins': 'doc-operator-1-05-origins',
@@ -1704,16 +1718,6 @@ export const DBMWikiView = ({
 
   const [isChapterIndexOpen, setIsChapterIndexOpen] = useState(false);
 
-  // Pre-process inter-wiki links [[Article Name]] and [[Display Label|Target]]
-  // and strip developer-facing Discrepancy & Restoration Ledger and non-introduction Mechanical Authority blocks
-  const preProcessWikiText = (text, article = activeArticle) => {
-    if (!text) return '';
-    const userViewText = formatCompendiumArticleBody(text, article);
-    return userViewText
-      .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, (_, label, target) => `[${label.trim()}](wiki:${target.trim()})`)
-      .replace(/\[\[([^\]]+)\]\]/g, (_, target) => `[${target.trim()}](wiki:${target.trim()})`);
-  };
-
   // Render Inter-Wiki Links for plain text notes / mechanics
   const renderWikiContent = (text) => {
     if (!text) return null;
@@ -1760,135 +1764,156 @@ export const DBMWikiView = ({
     return '';
   }, []);
 
-  const MarkdownComponents = {
-    a: ({ node, href, children, ...props }) => {
-      const targetArticle = resolveMarkdownHrefToArticle(href, extractNodeText(children));
-      if (targetArticle) {
+  const activeArticleSection = resolveArticleSection(activeArticle);
+  const activeArticleTheme = SECTION_THEMES[activeArticleSection] || SECTION_THEMES.operator;
+  const activeTabTheme = SECTION_THEMES[activeTab] || null;
+
+  const processedArticleBody = useMemo(() => {
+    if (!activeArticle) return '';
+    return preProcessWikiText(activeArticle.description || activeArticle.body || '', activeArticle);
+  }, [activeArticle]);
+
+  const markdownHandlersRef = useRef({});
+  markdownHandlersRef.current = {
+    resolveMarkdownHrefToArticle,
+    handleNavigateArticle,
+    handleJumpToArticle
+  };
+
+  const pillPerspective = activeArticle
+    ? activeArticleSection
+    : (COMPENDIUM_TABS.includes(activeTab) ? activeTab : 'guide');
+
+  const MarkdownComponents = useMemo(() => {
+    const pillThemeClasses = SECTION_THEMES[pillPerspective]?.pillThemeClass ||
+      'bg-cyan-950/80 text-cyan-300 border-cyan-500/40 shadow-[0_0_6px_rgba(34,211,238,0.18)]';
+
+    return {
+      a: ({ node, href, children, ...props }) => {
+        const {
+          resolveMarkdownHrefToArticle: resolveHref,
+          handleNavigateArticle: navArticle,
+          handleJumpToArticle: jumpArticle
+        } = markdownHandlersRef.current;
+        const targetArticle = resolveHref(href, extractNodeText(children));
+        if (targetArticle) {
+          return (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                navArticle(targetArticle);
+              }}
+              className="text-cyan-300 hover:text-white font-bold underline px-1.5 py-0.5 bg-cyan-950/60 hover:bg-cyan-900/80 rounded border border-cyan-500/40 transition-all cursor-pointer inline-flex items-center gap-1 shadow-sm"
+              title={`Open Compendium Article: ${targetArticle.name}`}
+            >
+              <span>📖</span>
+              <span>{children}</span>
+            </button>
+          );
+        }
+        if (href && href.startsWith('wiki:')) {
+          const targetName = href.replace('wiki:', '').trim();
+          return (
+            <button
+              type="button"
+              onClick={() => jumpArticle(targetName)}
+              className="text-cyan-400 hover:text-cyan-200 font-bold underline px-1.5 py-0.5 bg-cyan-950/60 rounded border border-cyan-500/40 transition-all cursor-pointer inline-block shadow-sm"
+              title={`Jump to article "${targetName}"`}
+            >
+              📖 {children}
+            </button>
+          );
+        }
+        return <a href={href} className="text-cyan-400 hover:text-cyan-200 underline font-semibold transition-colors" target="_blank" rel="noopener noreferrer" {...props}>{children}</a>;
+      },
+      h1: ({node, ...props}) => <h1 className="text-2xl font-bold text-white mt-6 mb-4 pb-2 border-b border-slate-700/80 uppercase tracking-wide font-sans" {...props} />,
+      h2: ({node, children, ...props}) => {
+        const slug = slugifyHeading(extractNodeText(children));
         return (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavigateArticle(targetArticle);
-            }}
-            className="text-cyan-300 hover:text-white font-bold underline px-1.5 py-0.5 bg-cyan-950/60 hover:bg-cyan-900/80 rounded border border-cyan-500/40 transition-all cursor-pointer inline-flex items-center gap-1 shadow-sm"
-            title={`Open Compendium Article: ${targetArticle.name}`}
+          <h2
+            id={slug ? `sec-${slug}` : undefined}
+            data-heading-slug={slug || undefined}
+            className="text-xl font-bold text-cyan-300 mt-5 mb-3 uppercase tracking-wide scroll-mt-4"
+            {...props}
           >
-            <span>📖</span>
-            <span>{children}</span>
-          </button>
+            {children}
+          </h2>
         );
-      }
-      if (href && href.startsWith('wiki:')) {
-        const targetName = href.replace('wiki:', '').trim();
+      },
+      h3: ({node, children, ...props}) => {
+        const slug = slugifyHeading(extractNodeText(children));
         return (
-          <button
-            type="button"
-            onClick={() => handleJumpToArticle(targetName)}
-            className="text-cyan-400 hover:text-cyan-200 font-bold underline px-1.5 py-0.5 bg-cyan-950/60 rounded border border-cyan-500/40 transition-all cursor-pointer inline-block shadow-sm"
-            title={`Jump to article "${targetName}"`}
+          <h3
+            id={slug ? `sec-${slug}` : undefined}
+            data-heading-slug={slug || undefined}
+            className="text-lg font-bold text-amber-300 mt-4 mb-2 uppercase tracking-wider scroll-mt-4"
+            {...props}
           >
-            📖 {children}
-          </button>
+            {children}
+          </h3>
         );
-      }
-      return <a href={href} className="text-cyan-400 hover:text-cyan-200 underline font-semibold transition-colors" target="_blank" rel="noopener noreferrer" {...props}>{children}</a>;
-    },
-    h1: ({node, ...props}) => <h1 className="text-2xl font-bold text-white mt-6 mb-4 pb-2 border-b border-slate-700/80 uppercase tracking-wide font-sans" {...props} />,
-    h2: ({node, children, ...props}) => {
-      const slug = slugifyHeading(extractNodeText(children));
-      return (
-        <h2
-          id={slug ? `sec-${slug}` : undefined}
-          data-heading-slug={slug || undefined}
-          className="text-xl font-bold text-cyan-300 mt-5 mb-3 uppercase tracking-wide scroll-mt-4"
+      },
+      h4: ({node, ...props}) => <h4 className="text-sm font-bold text-slate-200 mt-3 mb-1 uppercase tracking-wider" {...props} />,
+      ul: ({node, ...props}) => <ul className="list-disc pl-5 my-3 space-y-1.5 text-slate-300" {...props} />,
+      ol: ({node, ...props}) => <ol className="list-decimal pl-5 my-3 space-y-1.5 text-slate-300" {...props} />,
+      li: ({node, ...props}) => <li className="leading-relaxed" {...props} />,
+      p: ({node, ...props}) => <p className="my-3 leading-relaxed text-slate-300" {...props} />,
+      blockquote: ({node, ...props}) => <blockquote className="border-l-4 border-cyan-500/80 bg-cyan-950/30 pl-4 py-2 my-3 italic text-cyan-200 rounded-r" {...props} />,
+      hr: ({node, ...props}) => <hr className="my-6 border-slate-800" {...props} />,
+      table: ({node, ...props}) => (
+        <div className="overflow-x-auto my-4 rounded-lg border border-cyan-900/60 shadow-md">
+          <table className="w-full text-left border-collapse text-xs" {...props} />
+        </div>
+      ),
+      thead: ({node, ...props}) => (
+        <thead className="bg-slate-950 text-cyan-300 uppercase tracking-wider font-mono border-b border-cyan-800/60 text-[11px]" {...props} />
+      ),
+      th: ({node, ...props}) => (
+        <th className="p-2.5 font-bold border-r border-slate-800 last:border-r-0 whitespace-nowrap" {...props} />
+      ),
+      tbody: ({node, ...props}) => (
+        <tbody className="divide-y divide-slate-800/60 bg-slate-900/80" {...props} />
+      ),
+      tr: ({node, ...props}) => (
+        <tr className="hover:bg-slate-800/50 transition-colors even:bg-slate-950/40" {...props} />
+      ),
+      td: ({node, ...props}) => (
+        <td className="p-2.5 text-slate-300 border-r border-slate-800/40 last:border-r-0 font-sans leading-snug" {...props} />
+      ),
+      pre: ({ node, children, ...props }) => (
+        <pre
+          className="bg-slate-950 p-4 rounded-lg border border-cyan-900/50 overflow-x-auto text-xs my-4 font-mono text-amber-200 leading-relaxed shadow-inner"
           {...props}
         >
-          {children}
-        </h2>
-      );
-    },
-    h3: ({node, children, ...props}) => {
-      const slug = slugifyHeading(extractNodeText(children));
-      return (
-        <h3
-          id={slug ? `sec-${slug}` : undefined}
-          data-heading-slug={slug || undefined}
-          className="text-lg font-bold text-amber-300 mt-4 mb-2 uppercase tracking-wider scroll-mt-4"
-          {...props}
-        >
-          {children}
-        </h3>
-      );
-    },
-    h4: ({node, ...props}) => <h4 className="text-sm font-bold text-slate-200 mt-3 mb-1 uppercase tracking-wider" {...props} />,
-    ul: ({node, ...props}) => <ul className="list-disc pl-5 my-3 space-y-1.5 text-slate-300" {...props} />,
-    ol: ({node, ...props}) => <ol className="list-decimal pl-5 my-3 space-y-1.5 text-slate-300" {...props} />,
-    li: ({node, ...props}) => <li className="leading-relaxed" {...props} />,
-    p: ({node, ...props}) => <p className="my-3 leading-relaxed text-slate-300" {...props} />,
-    blockquote: ({node, ...props}) => <blockquote className="border-l-4 border-cyan-500/80 bg-cyan-950/30 pl-4 py-2 my-3 italic text-cyan-200 rounded-r" {...props} />,
-    hr: ({node, ...props}) => <hr className="my-6 border-slate-800" {...props} />,
-    table: ({node, ...props}) => (
-      <div className="overflow-x-auto my-4 rounded-lg border border-cyan-900/60 shadow-md">
-        <table className="w-full text-left border-collapse text-xs" {...props} />
-      </div>
-    ),
-    thead: ({node, ...props}) => (
-      <thead className="bg-slate-950 text-cyan-300 uppercase tracking-wider font-mono border-b border-cyan-800/60 text-[11px]" {...props} />
-    ),
-    th: ({node, ...props}) => (
-      <th className="p-2.5 font-bold border-r border-slate-800 last:border-r-0 whitespace-nowrap" {...props} />
-    ),
-    tbody: ({node, ...props}) => (
-      <tbody className="divide-y divide-slate-800/60 bg-slate-900/80" {...props} />
-    ),
-    tr: ({node, ...props}) => (
-      <tr className="hover:bg-slate-800/50 transition-colors even:bg-slate-950/40" {...props} />
-    ),
-    td: ({node, ...props}) => (
-      <td className="p-2.5 text-slate-300 border-r border-slate-800/40 last:border-r-0 font-sans leading-snug" {...props} />
-    ),
-    pre: ({ node, children, ...props }) => (
-      <pre
-        className="bg-slate-950 p-4 rounded-lg border border-cyan-900/50 overflow-x-auto text-xs my-4 font-mono text-amber-200 leading-relaxed shadow-inner"
-        {...props}
-      >
-        {React.isValidElement(children) ? React.cloneElement(children, { 'data-block-code': 'true' }) : children}
-      </pre>
-    ),
-    code: ({ node, inline, className, children, 'data-block-code': dataBlockCode, ...restProps }) => {
-      const textContent = Array.isArray(children)
-        ? children.join('')
-        : (typeof children === 'string' ? children : '');
-      const isBlock = dataBlockCode === 'true' || inline === false || Boolean(className) || textContent.includes('\n');
-      if (isBlock) {
+          {React.isValidElement(children) ? React.cloneElement(children, { 'data-block-code': 'true' }) : children}
+        </pre>
+      ),
+      code: ({ node, inline, className, children, 'data-block-code': dataBlockCode, ...restProps }) => {
+        const textContent = Array.isArray(children)
+          ? children.join('')
+          : (typeof children === 'string' ? children : '');
+        const isBlock = dataBlockCode === 'true' || inline === false || Boolean(className) || textContent.includes('\n');
+        if (isBlock) {
+          return (
+            <code className={className || 'font-mono text-xs text-amber-200'} {...restProps}>
+              {children}
+            </code>
+          );
+        }
+
         return (
-          <code className={className || 'font-mono text-xs text-amber-200'} {...restProps}>
+          <code
+            className={`inline-block px-2 py-0.5 mx-0.5 rounded-full font-mono text-[11px] sm:text-xs font-semibold border shadow-sm align-baseline transition-colors select-text max-w-full break-words ${pillThemeClasses}`}
+            {...restProps}
+          >
             {children}
           </code>
         );
-      }
-
-      const itemPerspective = activeArticle
-        ? resolveArticleSection(activeArticle)
-        : (COMPENDIUM_TABS.includes(activeTab) ? activeTab : 'guide');
-
-      const pillThemeClasses = SECTION_THEMES[itemPerspective]?.pillThemeClass ||
-        'bg-cyan-950/80 text-cyan-300 border-cyan-500/40 shadow-[0_0_6px_rgba(34,211,238,0.18)]';
-
-      return (
-        <code
-          className={`inline-block px-2 py-0.5 mx-0.5 rounded-full font-mono text-[11px] sm:text-xs font-semibold border shadow-sm align-baseline transition-colors select-text max-w-full break-words ${pillThemeClasses}`}
-          {...restProps}
-        >
-          {children}
-        </code>
-      );
-    },
-    strong: ({node, ...props}) => <strong className="font-bold text-white" {...props} />
-  };
-
-  const articleBodyText = activeArticle ? formatCompendiumArticleBody(activeArticle.description || activeArticle.body || '', activeArticle) : '';
+      },
+      strong: ({node, ...props}) => <strong className="font-bold text-white" {...props} />
+    };
+  }, [pillPerspective, extractNodeText, slugifyHeading]);
 
   const handleScrollToTop = useCallback(() => {
     AudioService?.playTerminalBeep?.(1250, 0.015);
@@ -1901,10 +1926,6 @@ export const DBMWikiView = ({
       }
     });
   }, []);
-
-  const activeTabTheme = SECTION_THEMES[activeTab] || null;
-  const activeArticleSection = resolveArticleSection(activeArticle);
-  const activeArticleTheme = SECTION_THEMES[activeArticleSection] || SECTION_THEMES.operator;
 
   const railTabButtons = [
     {
@@ -2059,10 +2080,8 @@ export const DBMWikiView = ({
 
               <div className="bg-slate-950 border border-slate-800 p-4 sm:p-5 rounded-lg space-y-3 shadow-inner">
                 <div className="text-slate-300 font-sans leading-relaxed">
-                  {articleBodyText ? (
-                    <ReactMarkdown remarkPlugins={[remarkGfm]} components={MarkdownComponents}>
-                      {preProcessWikiText(articleBodyText)}
-                    </ReactMarkdown>
+                  {processedArticleBody ? (
+                    <MemoizedMarkdownBody content={processedArticleBody} components={MarkdownComponents} />
                   ) : <em className="text-slate-500">No article text available.</em>}
                 </div>
               </div>
@@ -2736,10 +2755,8 @@ export const DBMWikiView = ({
               {/* Main Content Body */}
               <div className="bg-slate-950 border border-slate-800/90 p-4 sm:p-6 lg:p-7 rounded-xl text-slate-200 text-sm leading-relaxed shadow-inner">
                 <div className="text-slate-300 font-sans">
-                  {articleBodyText ? (
-                    <ReactMarkdown remarkPlugins={[remarkGfm]} components={MarkdownComponents}>
-                      {preProcessWikiText(articleBodyText)}
-                    </ReactMarkdown>
+                  {processedArticleBody ? (
+                    <MemoizedMarkdownBody content={processedArticleBody} components={MarkdownComponents} />
                   ) : (
                     <div className="p-8 text-center text-slate-500 italic">
                       No article body content available.

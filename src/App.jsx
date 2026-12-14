@@ -18,22 +18,23 @@ import { CommLinkDock } from './components/UI/CommLinkDock';
 import { ErrorBoundary } from './components/UI/ErrorBoundary';
 import { RingedPlanetLogo } from './components/UI/RingedPlanetLogo';
 import { lazyWithRetry } from './utils/lazyWithRetry';
+import { routeLoaders } from './utils/routeLoaders';
 
 const BastionDrawer = lazyWithRetry(() => import('./components/Folio/BastionDrawer'));
 
 // Lazy Loaded Top-Level Routes for Optimal Bundle Performance (Resilient to Deployment Chunk Changes)
-const Dashboard = lazyWithRetry(() => import('./pages/Home'));
+const Dashboard = lazyWithRetry(routeLoaders.home);
 const Home = Dashboard;
-const Compendium = lazyWithRetry(() => import('./pages/Compendium'));
-const DBM = lazyWithRetry(() => import('./pages/DBM'));
-const Folio = lazyWithRetry(() => import('./pages/Folio'));
-const FoundryApp = lazyWithRetry(() => import('./pages/Foundry/FoundryApp'));
-const PlayerSpectatorView = lazyWithRetry(() => import('./pages/Foundry/MapMaker/PlayerSpectatorView'));
-const NetworkPage = lazyWithRetry(() => import('./pages/NetworkPage'));
-const CommsPage = lazyWithRetry(() => import('./pages/CommsPage'));
-const SquadsPage = lazyWithRetry(() => import('./pages/SquadsPage'));
+const Compendium = lazyWithRetry(routeLoaders.compendium);
+const DBM = lazyWithRetry(routeLoaders.dbm);
+const Folio = lazyWithRetry(routeLoaders.folio);
+const FoundryApp = lazyWithRetry(routeLoaders.foundry);
+const PlayerSpectatorView = lazyWithRetry(routeLoaders.spectator);
+const NetworkPage = lazyWithRetry(routeLoaders.network);
+const CommsPage = lazyWithRetry(routeLoaders.comms);
+const SquadsPage = lazyWithRetry(routeLoaders.squads);
 const TeamsPage = SquadsPage;
-const StageView = lazyWithRetry(() => import('./components/VTT/TripartiteStageView'));
+const StageView = lazyWithRetry(routeLoaders.stage);
 
 const CodexToCortexRedirect = () => {
   const location = useLocation();

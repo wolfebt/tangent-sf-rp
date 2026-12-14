@@ -405,13 +405,22 @@ export const ChatProvider = ({ children }) => {
     selectedPersona
   ]);
 
-  // Presence Heartbeat & Window Lifecycle Management (with 90s Tab-Blur Hysteresis)
-  useEffect(() => {
-    if (!currentUser) return;
+  const buildPresencePayload = useCallback(() => {
+    const {
+      userHandle: handle,
+      selectedPersona: selPersona,
+      folioActivePersona: folioPersona,
+      currentUserCharacters: chars,
+      cloudSaveStatus: saveStatus,
+      personaRoster: roster,
+      customStatusMessage: statusMsg,
+      currentActivity: activity,
+      activeChannelGroup: chanGroup,
+      activeGroup: group
+    } = presencePayloadRef.current;
 
-    const currentPersona = selectedPersona || folioActivePersona;
-    const isConfirmedEmpty = cloudSaveStatus === 'saved' && Array.isArray(personaRoster) && personaRoster.length === 0;
-    const personasSummary = currentUserCharacters.map(c => ({
+    const isConfirmedEmpty = saveStatus === 'saved' && Array.isArray(roster) && roster.length === 0;
+    const personasSummary = (chars || []).map(c => ({
       id: c.id,
       'character-doc-id': c.id,
       name: c.name,
@@ -420,41 +429,69 @@ export const ChatProvider = ({ children }) => {
       avatar: c.avatar
     }));
 
-    const buildExtra = () => ({
-      userHandle,
-      activePersona: selectedPersona || folioActivePersona,
+    return {
+      userHandle: handle,
+      activePersona: selPersona || folioPersona,
       personasSummary,
       forceEmptyPersonas: isConfirmedEmpty,
-      statusMessage: customStatusMessage,
-      activity: currentActivity,
-      activeSquadId: activeChannelGroup?.id || activeGroup?.id || null
-    });
+      statusMessage: statusMsg,
+      activity,
+      activeSquadId: chanGroup?.id || group?.id || null
+    };
+  }, []);
 
-    const effectiveStatus = manualPresenceStatus || 'online';
-    ChatService.updateUserPresence(currentUser, effectiveStatus, buildExtra());
+  const presencePayloadRef = useRef({});
+  presencePayloadRef.current = {
+    userHandle,
+    selectedPersona,
+    folioActivePersona,
+    currentUserCharacters,
+    cloudSaveStatus,
+    personaRoster,
+    manualPresenceStatus,
+    customStatusMessage,
+    currentActivity,
+    activeChannelGroup,
+    activeGroup
+  };
+
+  const presenceMountedForUidRef = useRef(null);
+
+  // Presence Heartbeat & Window Lifecycle Management (with 90s Tab-Blur Hysteresis; decoupled from route changes)
+  useEffect(() => {
+    if (!currentUser) {
+      presenceMountedForUidRef.current = null;
+      return undefined;
+    }
+
+    presenceMountedForUidRef.current = currentUser.uid || 'active';
+    const effectiveStatus = presencePayloadRef.current.manualPresenceStatus || 'online';
+    ChatService.updateUserPresence(currentUser, effectiveStatus, buildPresencePayload());
 
     const interval = setInterval(() => {
       const isHidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
-      const statusToSend = manualPresenceStatus !== 'online'
-        ? manualPresenceStatus
+      const manualStatus = presencePayloadRef.current.manualPresenceStatus;
+      const statusToSend = manualStatus !== 'online'
+        ? manualStatus
         : (isHidden ? 'idle' : 'online');
-      ChatService.updateUserPresence(currentUser, statusToSend, buildExtra());
+      ChatService.updateUserPresence(currentUser, statusToSend, buildPresencePayload());
     }, 120000);
 
     const handleVisibilityChange = () => {
       const isVisible = document.visibilityState === 'visible';
+      const manualStatus = presencePayloadRef.current.manualPresenceStatus;
       if (isVisible) {
         if (hiddenIdleTimerRef.current) {
           clearTimeout(hiddenIdleTimerRef.current);
           hiddenIdleTimerRef.current = null;
         }
-        ChatService.updateUserPresence(currentUser, manualPresenceStatus || 'online', buildExtra());
+        ChatService.updateUserPresence(currentUser, manualStatus || 'online', buildPresencePayload());
       } else {
         // 90-second hysteresis before marking tab-blurred operator as 'idle'
         if (hiddenIdleTimerRef.current) clearTimeout(hiddenIdleTimerRef.current);
         hiddenIdleTimerRef.current = setTimeout(() => {
-          if (document.visibilityState === 'hidden' && manualPresenceStatus === 'online') {
-            ChatService.updateUserPresence(currentUser, 'idle', buildExtra());
+          if (document.visibilityState === 'hidden' && presencePayloadRef.current.manualPresenceStatus === 'online') {
+            ChatService.updateUserPresence(currentUser, 'idle', buildPresencePayload());
           }
         }, 90000);
       }
@@ -478,6 +515,24 @@ export const ChatProvider = ({ children }) => {
       window.removeEventListener('pagehide', handleOfflineExit);
       window.removeEventListener('beforeunload', handleOfflineExit);
     };
+  }, [currentUser, buildPresencePayload]);
+
+  // Debounced activity/status presence sync so rapid route switches never spam Firestore writes
+  const presenceSyncReadyRef = useRef(false);
+  useEffect(() => {
+    if (!currentUser) {
+      presenceSyncReadyRef.current = false;
+      return undefined;
+    }
+    if (!presenceSyncReadyRef.current) {
+      presenceSyncReadyRef.current = true;
+      return undefined;
+    }
+    const timer = setTimeout(() => {
+      const effectiveStatus = manualPresenceStatus || 'online';
+      ChatService.updateUserPresence(currentUser, effectiveStatus, buildPresencePayload());
+    }, 1500);
+    return () => clearTimeout(timer);
   }, [
     currentUser,
     userHandle,
@@ -490,7 +545,8 @@ export const ChatProvider = ({ children }) => {
     customStatusMessage,
     currentActivity,
     activeChannelGroup?.id,
-    activeGroup?.id
+    activeGroup?.id,
+    buildPresencePayload
   ]);
 
   // Refs for latest channel/read state to prevent tearing down Firestore channel subscriptions on every click

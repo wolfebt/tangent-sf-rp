@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback, useRef, useEffect, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ContextMenu } from '../components/UI/ContextMenu/ContextMenu';
 import { AiActionModal } from '../components/UI/ContextMenu/AiActionModal';
@@ -417,6 +417,25 @@ export const ContextMenuProvider = ({ children }) => {
   ]);
 
   // 8. Global Context Menu Event Interception
+  // Keep volatile route/context references in a ref so global window listeners mount once
+  const latestContextRef = useRef({
+    pathname: location.pathname,
+    folioContext,
+    dbmContext,
+    campaignContext,
+    openContextMenu: null,
+    closeContextMenu
+  });
+  latestContextRef.current = {
+    pathname: location.pathname,
+    folioContext,
+    dbmContext,
+    campaignContext,
+    openContextMenu,
+    closeContextMenu
+  };
+
+  // Global Right-Click & Long-Press Interceptor (mounted once across route transitions)
   useEffect(() => {
     const handleGlobalContextMenu = (e) => {
       // Developer / Power-User Escape Hatch: Shift + Right Click bypasses custom menu!
@@ -426,6 +445,13 @@ export const ContextMenuProvider = ({ children }) => {
 
       // Suppress native white browser context menu
       e.preventDefault();
+
+      const {
+        pathname: currentPath,
+        folioContext: currentFolio,
+        dbmContext: currentDbm,
+        openContextMenu: openMenu
+      } = latestContextRef.current;
 
       const target = e.target;
       const zoneEl = target.closest('[data-context-zone]');
@@ -445,16 +471,16 @@ export const ContextMenuProvider = ({ children }) => {
       // Determine Subcategory: prioritize explicit subcategory attribute, then category, then route default
       let subcategory = subcategoryEl?.dataset?.contextSubcategory || categoryEl?.dataset?.contextCategory;
       if (!subcategory) {
-        if (location.pathname.startsWith('/folio')) {
-          subcategory = folioContext?.activeTab || 'identity';
-        } else if (location.pathname.startsWith('/dbm')) {
-          subcategory = dbmContext?.activeCategory || 'compendium';
-        } else if (location.pathname.startsWith('/foundry') || location.pathname.startsWith('/ade')) {
+        if (currentPath.startsWith('/folio')) {
+          subcategory = currentFolio?.activeTab || 'identity';
+        } else if (currentPath.startsWith('/dbm')) {
+          subcategory = currentDbm?.activeCategory || 'compendium';
+        } else if (currentPath.startsWith('/foundry') || currentPath.startsWith('/ade')) {
           subcategory = 'story';
         }
       }
 
-      openContextMenu({
+      openMenu({
         x: e.clientX,
         y: e.clientY,
         zone: zoneEl?.dataset?.contextZone,
@@ -465,7 +491,7 @@ export const ContextMenuProvider = ({ children }) => {
         entityTitle: entityEl?.dataset?.contextEntityTitle || parsedEntityData?.name || parsedEntityData?.title,
         entityData: parsedEntityData,
         selectedText: selection,
-        pathname: location.pathname,
+        pathname: currentPath,
         clickCoords: { x: e.clientX, y: e.clientY }
       });
     };
@@ -480,7 +506,7 @@ export const ContextMenuProvider = ({ children }) => {
       ) {
         return;
       }
-      closeContextMenu();
+      latestContextRef.current.closeContextMenu();
     };
 
     // Mobile / Tablet Long-Press Support (500ms hold)
@@ -534,17 +560,26 @@ export const ContextMenuProvider = ({ children }) => {
       window.removeEventListener('touchend', handleTouchEnd);
       if (touchTimerRef.current) clearTimeout(touchTimerRef.current);
     };
-  }, [location.pathname, folioContext, dbmContext, openContextMenu, closeContextMenu]);
+  }, []);
+
+  const contextValue = useMemo(() => ({
+    openContextMenu,
+    closeContextMenu,
+    executeBastionPrompt,
+    executeAimePrompt,
+    openBastionDrawer,
+    openAimeWorkspace
+  }), [
+    openContextMenu,
+    closeContextMenu,
+    executeBastionPrompt,
+    executeAimePrompt,
+    openBastionDrawer,
+    openAimeWorkspace
+  ]);
 
   return (
-    <ContextMenuContext.Provider value={{
-      openContextMenu,
-      closeContextMenu,
-      executeBastionPrompt,
-      executeAimePrompt,
-      openBastionDrawer,
-      openAimeWorkspace
-    }}>
+    <ContextMenuContext.Provider value={contextValue}>
       {children}
 
       {/* Floating Cyberpunk HUD Context Menu */}

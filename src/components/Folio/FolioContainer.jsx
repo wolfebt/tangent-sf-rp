@@ -8,16 +8,7 @@ import { Toast } from '../UI/Toast';
 import { useToast, showToast } from '../../context/ToastContext';
 import { useConfirm } from '../../context/ConfirmContext';
 import { FolioSidebar } from './FolioSidebar';
-import IdentityTab from './tabs/IdentityTab';
-import CoreStatsTab from './tabs/CoreStatsTab';
-import SkillsTab from './tabs/SkillsTab';
-import FeaturesTab from './tabs/FeaturesTab';
-import CombatTab from './tabs/CombatTab';
-import CompanionsTab from './tabs/CompanionsTab';
-import PropertyTab from './tabs/PropertyTab';
-import NarrativeTab from './tabs/NarrativeTab';
 import MediaTab from './tabs/MediaTab';
-import OtherTab from './tabs/OtherTab';
 import AddSkillModal from './modals/AddSkillModal';
 import ConfirmationModal from './modals/ConfirmationModal';
 import { attachCreatorTag } from '../../utils/creatorUtils';
@@ -29,11 +20,20 @@ import { enrichItemWithModifiers } from '../../engines/tangentModifierEngine';
 import { AudioService } from '../../services/audioService';
 import { getFolioTombstones, isFolioPersonaDeleted, isPersonaEmptyTemplate } from '../../utils/personaValidationUtils';
 import RosterCatalogView from './views/RosterCatalogView';
-import TacticalPlayView from './views/TacticalPlayView';
 import { BreadcrumbNav } from '../UI/BreadcrumbNav';
 import { lazyWithRetry } from '../../utils/lazyWithRetry';
 
-// Lazy Loaded Heavy Modals & Drawers (Optimized Cold-Load Code Splitting with Stale Chunk Recovery)
+// Lazy Loaded Folio Tabs, Tactical View, Heavy Modals & Drawers (Optimized Cold-Load Code Splitting with Stale Chunk Recovery)
+const IdentityTab = lazyWithRetry(() => import('./tabs/IdentityTab'));
+const CoreStatsTab = lazyWithRetry(() => import('./tabs/CoreStatsTab'));
+const SkillsTab = lazyWithRetry(() => import('./tabs/SkillsTab'));
+const FeaturesTab = lazyWithRetry(() => import('./tabs/FeaturesTab'));
+const CombatTab = lazyWithRetry(() => import('./tabs/CombatTab'));
+const CompanionsTab = lazyWithRetry(() => import('./tabs/CompanionsTab'));
+const PropertyTab = lazyWithRetry(() => import('./tabs/PropertyTab'));
+const NarrativeTab = lazyWithRetry(() => import('./tabs/NarrativeTab'));
+const OtherTab = lazyWithRetry(() => import('./tabs/OtherTab'));
+const TacticalPlayView = lazyWithRetry(() => import('./views/TacticalPlayView'));
 const CustomSelectorModal = lazyWithRetry(() => import('./modals/CustomSelectorModal'));
 const AssetModal = lazyWithRetry(() => import('./modals/AssetModal'));
 const MetaphysicsModal = lazyWithRetry(() => import('./modals/MetaphysicsModal'));
@@ -148,7 +148,19 @@ const FolioContainer = () => {
   const activeTab = (typeof rawActiveTab === 'string' && rawActiveTab) ? rawActiveTab : 'identity';
 
   const [isTrackedModsOpen, setIsTrackedModsOpen] = useState(false);
+  const [isPrintRequested, setIsPrintRequested] = useState(false);
   const [toast, setToast] = useState(null);
+
+  useEffect(() => {
+    const handleBeforePrint = () => setIsPrintRequested(true);
+    const handleAfterPrint = () => setIsPrintRequested(false);
+    window.addEventListener('beforeprint', handleBeforePrint);
+    window.addEventListener('afterprint', handleAfterPrint);
+    return () => {
+      window.removeEventListener('beforeprint', handleBeforePrint);
+      window.removeEventListener('afterprint', handleAfterPrint);
+    };
+  }, []);
 
   // Synchronize viewMode with Persona Locking lifecycle
   useEffect(() => {
@@ -1176,96 +1188,106 @@ const FolioContainer = () => {
               onSelectPublicPersona={handleInspectPublicPersona}
               onClonePublicPersona={handleClonePublicPersonaFromCatalog}
             />
-          ) : (viewMode === 'play' || viewMode === 'preview') ? (
-            <TacticalPlayView 
-              onSwitchToBuilder={() => setViewMode('builder')} 
-              isPreview={!isLocked}
-              onLockSheet={() => {
-                AudioService.playTerminalBeep(1100, 0.03);
-                if (lockPersona) {
-                  const ok = lockPersona();
-                  if (ok) setViewMode('play');
-                }
-              }}
-            />
           ) : (
-            <>
-              {activeTab === 'identity' && (
-                <IdentityTab
-                  onOpenSelectorModal={handleOpenSelectorModal}
-                  onOpenAssetModal={handleOpenAssetModal}
-                  onReturnToCatalog={handleReturnToCatalog}
+            <React.Suspense
+              fallback={
+                <div className="flex items-center justify-center py-16 text-xs font-mono text-cyan-400 tracking-wider">
+                  Loading Folio Section...
+                </div>
+              }
+            >
+              {(viewMode === 'play' || viewMode === 'preview') ? (
+                <TacticalPlayView 
+                  onSwitchToBuilder={() => setViewMode('builder')} 
+                  isPreview={!isLocked}
+                  onLockSheet={() => {
+                    AudioService.playTerminalBeep(1100, 0.03);
+                    if (lockPersona) {
+                      const ok = lockPersona();
+                      if (ok) setViewMode('play');
+                    }
+                  }}
                 />
+              ) : (
+                <>
+                  {activeTab === 'identity' && (
+                    <IdentityTab
+                      onOpenSelectorModal={handleOpenSelectorModal}
+                      onOpenAssetModal={handleOpenAssetModal}
+                      onReturnToCatalog={handleReturnToCatalog}
+                    />
+                  )}
+                  {activeTab === 'core-stats' && (
+                    <CoreStatsTab />
+                  )}
+                  {activeTab === 'skills' && (
+                    <SkillsTab
+                      onOpenAddSkillModal={handleOpenAddSkillModal}
+                      onOpenSelectorModal={handleOpenSelectorModal}
+                      onOpenAssetModal={handleOpenAssetModal}
+                    />
+                  )}
+                  {(activeTab === 'features' || activeTab?.startsWith('features-') || activeTab === 'abilities') && (
+                    <FeaturesTab
+                      activeSection={
+                        activeTab === 'features' ? 'overview' :
+                        activeTab === 'features-traits' ? 'traits' :
+                        activeTab === 'features-hindrances' ? 'hindrances' :
+                        activeTab === 'features-augmentations' ? 'augmentations' :
+                        activeTab === 'features-metaphysics' || activeTab === 'features-awakened' ? 'metaphysics' :
+                        activeTab === 'features-standard' ? 'features' :
+                        'overview'
+                      }
+                      onBackToHub={() => handleSelectTab('features')}
+                      onNavigate={(tabId) => handleSelectTab(tabId)}
+                      onOpenSelectorModal={handleOpenSelectorModal}
+                      onOpenAssetModal={handleOpenAssetModal}
+                      onOpenMetaphysicsModal={() => setIsMetaphysicsOpen(true)}
+                    />
+                  )}
+                  {activeTab === 'combat' && (
+                    <CombatTab
+                      onOpenSelectorModal={handleOpenSelectorModal}
+                      onOpenAssetModal={handleOpenAssetModal}
+                      onSwitchToTactical={() => setViewMode('play')}
+                    />
+                  )}
+                  {activeTab === 'companions' && (
+                    <CompanionsTab />
+                  )}
+                  {(activeTab === 'property' || activeTab?.startsWith('property-') || activeTab === 'combat-gear') && (
+                    <PropertyTab
+                      activeSection={
+                        activeTab === 'property'
+                          ? 'all'
+                          : activeTab === 'combat-gear'
+                          ? 'gear'
+                          : (activeTab?.replace('property-', '') || 'all')
+                      }
+                      onBackToHub={() => handleSelectTab('property')}
+                      onNavigate={(tabId) => handleSelectTab(tabId)}
+                      onOpenSelectorModal={handleOpenSelectorModal}
+                      onOpenAssetModal={handleOpenAssetModal}
+                    />
+                  )}
+                  {(activeTab === 'narrative' || activeTab === 'scripting' || activeTab === 'narrative-scripting') && (
+                    <NarrativeTab
+                      initialSubTab={
+                        activeTab === 'scripting' || activeTab === 'narrative-scripting'
+                          ? 'scripting'
+                          : null
+                      }
+                    />
+                  )}
+                  {(activeTab === 'media' || activeTab === 'visuals') && (
+                    <MediaTab />
+                  )}
+                  {activeTab === 'other' && (
+                    <OtherTab />
+                  )}
+                </>
               )}
-              {activeTab === 'core-stats' && (
-                <CoreStatsTab />
-              )}
-              {activeTab === 'skills' && (
-                <SkillsTab
-                  onOpenAddSkillModal={handleOpenAddSkillModal}
-                  onOpenSelectorModal={handleOpenSelectorModal}
-                  onOpenAssetModal={handleOpenAssetModal}
-                />
-              )}
-              {(activeTab === 'features' || activeTab?.startsWith('features-') || activeTab === 'abilities') && (
-                <FeaturesTab
-                  activeSection={
-                    activeTab === 'features' ? 'overview' :
-                    activeTab === 'features-traits' ? 'traits' :
-                    activeTab === 'features-hindrances' ? 'hindrances' :
-                    activeTab === 'features-augmentations' ? 'augmentations' :
-                    activeTab === 'features-metaphysics' || activeTab === 'features-awakened' ? 'metaphysics' :
-                    activeTab === 'features-standard' ? 'features' :
-                    'overview'
-                  }
-                  onBackToHub={() => handleSelectTab('features')}
-                  onNavigate={(tabId) => handleSelectTab(tabId)}
-                  onOpenSelectorModal={handleOpenSelectorModal}
-                  onOpenAssetModal={handleOpenAssetModal}
-                  onOpenMetaphysicsModal={() => setIsMetaphysicsOpen(true)}
-                />
-              )}
-              {activeTab === 'combat' && (
-                <CombatTab
-                  onOpenSelectorModal={handleOpenSelectorModal}
-                  onOpenAssetModal={handleOpenAssetModal}
-                  onSwitchToTactical={() => setViewMode('play')}
-                />
-              )}
-              {activeTab === 'companions' && (
-                <CompanionsTab />
-              )}
-              {(activeTab === 'property' || activeTab?.startsWith('property-') || activeTab === 'combat-gear') && (
-                <PropertyTab
-                  activeSection={
-                    activeTab === 'property'
-                      ? 'all'
-                      : activeTab === 'combat-gear'
-                      ? 'gear'
-                      : (activeTab?.replace('property-', '') || 'all')
-                  }
-                  onBackToHub={() => handleSelectTab('property')}
-                  onNavigate={(tabId) => handleSelectTab(tabId)}
-                  onOpenSelectorModal={handleOpenSelectorModal}
-                  onOpenAssetModal={handleOpenAssetModal}
-                />
-              )}
-              {(activeTab === 'narrative' || activeTab === 'scripting' || activeTab === 'narrative-scripting') && (
-                <NarrativeTab
-                  initialSubTab={
-                    activeTab === 'scripting' || activeTab === 'narrative-scripting'
-                      ? 'scripting'
-                      : null
-                  }
-                />
-              )}
-              {(activeTab === 'media' || activeTab === 'visuals') && (
-                <MediaTab />
-              )}
-              {activeTab === 'other' && (
-                <OtherTab />
-              )}
-            </>
+            </React.Suspense>
           )}
         </div>
       </div>
@@ -1431,9 +1453,9 @@ const FolioContainer = () => {
             onRevert={(modId) => revertTrackedModification(modId)}
           />
         )}
-        {/* Print-only Folio Output */}
+        {/* Print-only Folio Output (mounted on demand for browser print) */}
         <div className="hidden print:block">
-          <PrintFolio characterData={characterData} />
+          {isPrintRequested && <PrintFolio characterData={characterData} />}
         </div>
       </React.Suspense>
 

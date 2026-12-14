@@ -283,6 +283,7 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
 
   const displayIdentity = userHandle ? `@${userHandle}` : (currentUser ? `@${getEffectiveUserHandle(currentUser)}` : 'OPERATOR');
   const headerRef = useRef(null);
+  const lastHeaderHeightRef = useRef(0);
   const searchParams = new URLSearchParams(location.search);
   const tabParam = searchParams.get('tab');
   const isFolioCatalog = isFolio && (
@@ -295,6 +296,7 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
 
   useLayoutEffect(() => {
     if (isSpectator) {
+      lastHeaderHeightRef.current = 0;
       document.documentElement.style.setProperty('--header-height', '0px');
       return undefined;
     }
@@ -305,7 +307,8 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
         const height = Math.ceil(
           headerRef.current.getBoundingClientRect().height || headerRef.current.offsetHeight
         );
-        if (height > 0) {
+        if (height > 0 && height !== lastHeaderHeightRef.current) {
+          lastHeaderHeightRef.current = height;
           document.documentElement.style.setProperty('--header-height', `${height}px`);
         }
       }
@@ -331,7 +334,7 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
       if (ro) ro.disconnect();
       window.removeEventListener('resize', updateHeaderHeight);
     };
-  }, [location.pathname, location.search, isFolioOpened, isFoundry, isSpectator]);
+  }, [isSpectator]);
 
   const renderDynamicTabs = () => {
     if (isFolioOpened) {
