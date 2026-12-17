@@ -254,6 +254,13 @@ export const adaptItemToCodexFormData = (item, matrix) => {
     return { ...(resolvedMatrix.defaultValues || {}), id: `codex_${resolvedMatrix.id || 'item'}_${Date.now()}` };
   }
 
+  const isUserCustomized = Boolean(item.userModified || item.isCustom || item.is_custom);
+  const resolveEditableList = (val, fallback) => {
+    if (isUserCustomized && Array.isArray(val)) return val;
+    const parsed = parseListField(val);
+    return parsed.length > 0 ? parsed : parseListField(fallback);
+  };
+
   const isExistingItem = Boolean(
     item.id || item.name || item.title || item.craft_dc !== undefined || item.design_dc !== undefined || item.cost !== undefined || item.credits !== undefined
   );
@@ -349,7 +356,11 @@ export const adaptItemToCodexFormData = (item, matrix) => {
     base.species_size = cleanSize || 'Medium';
 
     // Harmonize Movement Modes (ensure blank species start with [])
-    const rawModes = Array.isArray(item.movement_modes) && item.movement_modes.length > 0
+    const rawModes = (isUserCustomized && Array.isArray(item.movement_modes))
+      ? item.movement_modes
+      : (isUserCustomized && Array.isArray(item.movement))
+      ? item.movement
+      : Array.isArray(item.movement_modes) && item.movement_modes.length > 0
       ? item.movement_modes
       : Array.isArray(item.movement) && item.movement.length > 0
       ? item.movement
@@ -362,7 +373,11 @@ export const adaptItemToCodexFormData = (item, matrix) => {
     base.movement = base.movement_modes;
 
     // Harmonize Traits across traits / trait / species_traits
-    const rawTraits = Array.isArray(item.traits) && item.traits.length > 0
+    const rawTraits = (isUserCustomized && Array.isArray(item.traits))
+      ? item.traits
+      : (isUserCustomized && Array.isArray(item.trait))
+      ? item.trait
+      : Array.isArray(item.traits) && item.traits.length > 0
       ? item.traits
       : Array.isArray(item.trait) && item.trait.length > 0
       ? item.trait
@@ -375,7 +390,9 @@ export const adaptItemToCodexFormData = (item, matrix) => {
 
     // Harmonize Disadvantages / Hindrances & Social Stigma
     const modDisadvantages = modsArray.filter(m => m && m.type === 'disadvantage').map(m => m.target || m.name || m.id).filter(Boolean);
-    const rawDisadvantages = (Array.isArray(item.disadvantages) && item.disadvantages.length > 0)
+    const rawDisadvantages = (isUserCustomized && Array.isArray(item.disadvantages))
+      ? item.disadvantages
+      : (Array.isArray(item.disadvantages) && item.disadvantages.length > 0)
       ? item.disadvantages
       : (Array.isArray(item.hindrances) && item.hindrances.length > 0)
       ? item.hindrances
@@ -473,26 +490,24 @@ export const adaptItemToCodexFormData = (item, matrix) => {
       ?? 0;
     base.bonus_features = Number(resolvedBonusFeatures) || 0;
 
-    const itemRecFactions = parseListField(item.recommended_factions);
-    base.recommended_factions = itemRecFactions.length > 0 ? itemRecFactions : parseListField(seed?.recommended_factions || base.recommended_factions);
+    base.recommended_factions = resolveEditableList(item.recommended_factions, seed?.recommended_factions || base.recommended_factions);
 
-    const itemRecOrigins = parseListField(item.recommended_origins);
-    base.recommended_origins = itemRecOrigins.length > 0 ? itemRecOrigins : parseListField(seed?.recommended_origins || base.recommended_origins);
+    base.recommended_origins = resolveEditableList(item.recommended_origins, seed?.recommended_origins || base.recommended_origins);
 
-    const itemRecOccus = parseListField(item.recommended_occupations);
-    base.recommended_occupations = itemRecOccus.length > 0 ? itemRecOccus : parseListField(seed?.recommended_occupations || base.recommended_occupations);
+    base.recommended_occupations = resolveEditableList(item.recommended_occupations, seed?.recommended_occupations || base.recommended_occupations);
 
-    const itemRecSkills = parseListField(item.recommended_skills);
-    base.recommended_skills = itemRecSkills.length > 0
-      ? itemRecSkills
-      : parseListField(item.bonus_skill_choices || seed?.recommended_skills || seed?.bonus_skill_choices || base.recommended_skills);
+    base.recommended_skills = (isUserCustomized && Array.isArray(item.recommended_skills))
+      ? item.recommended_skills
+      : resolveEditableList(item.recommended_skills, item.bonus_skill_choices || seed?.recommended_skills || seed?.bonus_skill_choices || base.recommended_skills);
 
     const modRecFeatures = modsArray
       .filter(m => m && m.type === 'feature' && m.mode === 'recommended')
       .map(m => m.target || m.name || m.id)
       .filter(Boolean);
     const itemRecFeatures = parseListField(item.recommended_features);
-    base.recommended_features = itemRecFeatures.length > 0
+    base.recommended_features = (isUserCustomized && Array.isArray(item.recommended_features))
+      ? item.recommended_features
+      : itemRecFeatures.length > 0
       ? itemRecFeatures
       : (modRecFeatures.length > 0 ? modRecFeatures : parseListField(seed?.recommended_features || base.recommended_features));
 
@@ -524,25 +539,12 @@ export const adaptItemToCodexFormData = (item, matrix) => {
   // Harmonize Factions Fields
   if (resolvedMatrix.id === 'factions') {
     const seed = findCanonicalSeed(item, DEFAULT_FACTIONS);
-    const itemRecSpecies = parseListField(item.recommended_species);
-    base.recommended_species = itemRecSpecies.length > 0 ? itemRecSpecies : parseListField(seed?.recommended_species || base.recommended_species);
-
-    const itemRecOrigins = parseListField(item.recommended_origins);
-    base.recommended_origins = itemRecOrigins.length > 0 ? itemRecOrigins : parseListField(seed?.recommended_origins || base.recommended_origins);
-
-    const itemRecOccus = parseListField(item.recommended_occupations);
-    base.recommended_occupations = itemRecOccus.length > 0 ? itemRecOccus : parseListField(seed?.recommended_occupations || base.recommended_occupations);
-
-    const itemRecSkills = parseListField(item.recommended_skills);
-    base.recommended_skills = itemRecSkills.length > 0
-      ? itemRecSkills
-      : parseListField(seed?.recommended_skills || item.skill_package || seed?.skill_package || base.recommended_skills);
-
-    const itemRecFeatures = parseListField(item.recommended_features);
-    base.recommended_features = itemRecFeatures.length > 0 ? itemRecFeatures : parseListField(seed?.recommended_features || base.recommended_features);
-
-    const itemTraits = parseListField(item.traits);
-    base.traits = itemTraits.length > 0 ? itemTraits : parseListField(seed?.traits || base.traits);
+    base.recommended_species = resolveEditableList(item.recommended_species, seed?.recommended_species || base.recommended_species);
+    base.recommended_origins = resolveEditableList(item.recommended_origins, seed?.recommended_origins || base.recommended_origins);
+    base.recommended_occupations = resolveEditableList(item.recommended_occupations, seed?.recommended_occupations || base.recommended_occupations);
+    base.recommended_skills = resolveEditableList(item.recommended_skills, seed?.recommended_skills || item.skill_package || seed?.skill_package || base.recommended_skills);
+    base.recommended_features = resolveEditableList(item.recommended_features, seed?.recommended_features || base.recommended_features);
+    base.traits = resolveEditableList(item.traits, seed?.traits || base.traits);
     base.skill_points = 20;
 
     base.keywords = (typeof item.keywords === 'string' && item.keywords.trim())
@@ -562,25 +564,12 @@ export const adaptItemToCodexFormData = (item, matrix) => {
   // Harmonize Origins Fields
   if (resolvedMatrix.id === 'origins') {
     const seed = findCanonicalSeed(item, DEFAULT_ORIGINS);
-    const itemRecSpecies = parseListField(item.recommended_species);
-    base.recommended_species = itemRecSpecies.length > 0 ? itemRecSpecies : parseListField(seed?.recommended_species || base.recommended_species);
-
-    const itemRecFactions = parseListField(item.recommended_factions);
-    base.recommended_factions = itemRecFactions.length > 0 ? itemRecFactions : parseListField(seed?.recommended_factions || base.recommended_factions);
-
-    const itemRecOccus = parseListField(item.recommended_occupations);
-    base.recommended_occupations = itemRecOccus.length > 0 ? itemRecOccus : parseListField(seed?.recommended_occupations || base.recommended_occupations);
-
-    const itemRecSkills = parseListField(item.recommended_skills);
-    base.recommended_skills = itemRecSkills.length > 0
-      ? itemRecSkills
-      : parseListField(seed?.recommended_skills || item.society_skills || seed?.society_skills || base.recommended_skills);
-
-    const itemRecFeatures = parseListField(item.recommended_features);
-    base.recommended_features = itemRecFeatures.length > 0 ? itemRecFeatures : parseListField(seed?.recommended_features || base.recommended_features);
-
-    const itemTraits = parseListField(item.traits);
-    base.traits = itemTraits.length > 0 ? itemTraits : parseListField(seed?.traits || base.traits);
+    base.recommended_species = resolveEditableList(item.recommended_species, seed?.recommended_species || base.recommended_species);
+    base.recommended_factions = resolveEditableList(item.recommended_factions, seed?.recommended_factions || base.recommended_factions);
+    base.recommended_occupations = resolveEditableList(item.recommended_occupations, seed?.recommended_occupations || base.recommended_occupations);
+    base.recommended_skills = resolveEditableList(item.recommended_skills, seed?.recommended_skills || item.society_skills || seed?.society_skills || base.recommended_skills);
+    base.recommended_features = resolveEditableList(item.recommended_features, seed?.recommended_features || base.recommended_features);
+    base.traits = resolveEditableList(item.traits, seed?.traits || base.traits);
     base.skill_points = 20;
 
     base.keywords = (typeof item.keywords === 'string' && item.keywords.trim())
@@ -600,22 +589,11 @@ export const adaptItemToCodexFormData = (item, matrix) => {
   // Harmonize Occupations Fields
   if (resolvedMatrix.id === 'occupations') {
     const seed = findCanonicalSeed(item, DEFAULT_OCCUPATIONS);
-    const itemRecSpecies = parseListField(item.recommended_species);
-    base.recommended_species = itemRecSpecies.length > 0 ? itemRecSpecies : parseListField(seed?.recommended_species || base.recommended_species);
-
-    const itemRecFactions = parseListField(item.recommended_factions);
-    base.recommended_factions = itemRecFactions.length > 0 ? itemRecFactions : parseListField(seed?.recommended_factions || base.recommended_factions);
-
-    const itemRecOrigins = parseListField(item.recommended_origins);
-    base.recommended_origins = itemRecOrigins.length > 0 ? itemRecOrigins : parseListField(seed?.recommended_origins || base.recommended_origins);
-
-    const itemRecSkills = parseListField(item.recommended_skills);
-    base.recommended_skills = itemRecSkills.length > 0
-      ? itemRecSkills
-      : parseListField(seed?.recommended_skills || item.professional_skills || seed?.professional_skills || base.recommended_skills);
-
-    const itemRecFeatures = parseListField(item.recommended_features || item.features);
-    base.recommended_features = itemRecFeatures.length > 0 ? itemRecFeatures : parseListField(seed?.recommended_features || base.recommended_features);
+    base.recommended_species = resolveEditableList(item.recommended_species, seed?.recommended_species || base.recommended_species);
+    base.recommended_factions = resolveEditableList(item.recommended_factions, seed?.recommended_factions || base.recommended_factions);
+    base.recommended_origins = resolveEditableList(item.recommended_origins, seed?.recommended_origins || base.recommended_origins);
+    base.recommended_skills = resolveEditableList(item.recommended_skills, seed?.recommended_skills || item.professional_skills || seed?.professional_skills || base.recommended_skills);
+    base.recommended_features = resolveEditableList(item.recommended_features || item.features, seed?.recommended_features || base.recommended_features);
     base.features = base.recommended_features;
 
     base.keywords = (typeof item.keywords === 'string' && item.keywords.trim())
@@ -918,7 +896,7 @@ export const adaptItemToCodexFormData = (item, matrix) => {
 /**
  * Adapts a completed Codex Matrix output into a canonical Omnicortex normalized document.
  */
-export const adaptCodexToOmnicortexItem = (formData, computedValues, matrix) => {
+export const adaptCodexToOmnicortexItem = (formData, computedValues, matrix, targetCollection = null) => {
   let resolvedMatrix = null;
   let actualComputed = {};
 
@@ -939,17 +917,27 @@ export const adaptCodexToOmnicortexItem = (formData, computedValues, matrix) => 
     resolvedMatrix = { id: 'generic', name: 'Generic' };
   }
 
+  const effectiveCollection = targetCollection || resolvedMatrix.targetCollection || formData.collection || resolvedMatrix.id;
   const exportedClean = exportOmnicortexItem({
     ...formData,
-    category: formData.category || resolvedMatrix.id
-  });
+    collection: effectiveCollection,
+    category: formData.category || effectiveCollection
+  }, effectiveCollection);
+
+  const preservedCategory =
+    typeof formData.category === 'string' && formData.category.trim()
+      ? formData.category.trim()
+      : (typeof exportedClean.category === 'string' && exportedClean.category.trim()
+          ? exportedClean.category.trim()
+          : (resolvedMatrix.name || resolvedMatrix.id));
 
   const payload = {
     ...exportedClean,
     name: (formData.name || formData.title || 'Untitled Blueprint').trim(),
     matrix_id: resolvedMatrix.id,
     matrix_type: resolvedMatrix.id,
-    category: resolvedMatrix.name || resolvedMatrix.id,
+    collection: effectiveCollection,
+    category: preservedCategory,
     keywords: typeof formData.keywords === 'string' ? formData.keywords.trim() : (Array.isArray(formData.keywords) ? formData.keywords.join(', ') : ''),
     negative_keywords: typeof formData.negative_keywords === 'string' ? formData.negative_keywords.trim() : (Array.isArray(formData.negative_keywords) ? formData.negative_keywords.join(', ') : ''),
     _computed: resolvedMatrix.isProperty ? {

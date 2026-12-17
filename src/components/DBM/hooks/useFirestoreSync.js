@@ -14,6 +14,9 @@ import { DEFAULT_SPECIES } from '../../../data/speciesData';
 import { 
   getOmnicortexTombstones, 
   addOmnicortexTombstone, 
+  addScopedOmnicortexTombstone,
+  removeOmnicortexTombstones,
+  removeScopedOmnicortexTombstone,
   isOmnicortexDeleted, 
   getFallbackSeedForCategory, 
   mergeSeedsWithDocs,
@@ -165,8 +168,13 @@ export const useFirestoreSync = (currentKey, currentUser = auth?.currentUser) =>
     // 2. Prepare sanitized entry with updated timestamp
     const sanitizedEntry = sanitizeFirestoreData({
       ...payload,
+      collection: key,
+      userModified: true,
       updatedAt: new Date().toISOString()
     });
+
+    removeOmnicortexTombstones([docId]);
+    removeScopedOmnicortexTombstone(key, docId);
 
     // 2.5 Persist custom entry to local storage so user modifications are never lost
     saveOmnicortexCustomEntry(key, sanitizedEntry);
@@ -211,6 +219,82 @@ export const useFirestoreSync = (currentKey, currentUser = auth?.currentUser) =>
       return true;
     }
   }, [currentKey, currentUser]);
+
+  // Safe Move Entry across collections
+  const moveEntry = useCallback(async (rawPayload, fromKey, toKey) => {
+    if (!rawPayload || !toKey) {
+      setToastMessage({ type: 'error', text: 'Cannot move DBM entry: missing payload or target category.' });
+      return false;
+    }
+    if (!fromKey || fromKey === toKey) {
+      return saveEntry(rawPayload, toKey);
+    }
+
+    const payload = { ...rawPayload };
+    const docId = payload.id || `entry_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    payload.id = docId;
+
+    const validation = validateDbmEntry(toKey, payload);
+    if (!validation.valid) {
+      const errorSummary = validation.errors.join(' ');
+      setToastMessage({
+        type: 'error',
+        title: 'Validation Error',
+        text: errorSummary
+      });
+      return false;
+    }
+
+    const sanitizedEntry = sanitizeFirestoreData({
+      ...payload,
+      id: docId,
+      collection: toKey,
+      userModified: true,
+      updatedAt: new Date().toISOString()
+    });
+
+    removeOmnicortexCustomEntry(fromKey, docId);
+    addScopedOmnicortexTombstone(fromKey, docId);
+    removeScopedOmnicortexTombstone(toKey, docId);
+    removeOmnicortexTombstones([docId]);
+    saveOmnicortexCustomEntry(toKey, sanitizedEntry);
+
+    setDbData(prev => {
+      const sourceList = (prev[fromKey] || []).filter(
+        i => (i.id || '').toString().toLowerCase() !== docId.toString().toLowerCase()
+      );
+      const targetExisting = prev[toKey] || [];
+      const targetIdx = targetExisting.findIndex(
+        i => (i.id || '').toString().toLowerCase() === docId.toString().toLowerCase()
+      );
+      const targetList = targetIdx >= 0
+        ? targetExisting.map((i, idx) => (idx === targetIdx ? sanitizedEntry : i))
+        : [...targetExisting, sanitizedEntry];
+      return {
+        ...prev,
+        [fromKey]: sourceList,
+        [toKey]: targetList
+      };
+    });
+
+    if ((auth?.currentUser || currentUser) && !isFirestoreQuotaExhausted()) {
+      try {
+        await setDoc(doc(db, toKey, docId), sanitizedEntry, { merge: true });
+        try {
+          await deleteDoc(doc(db, fromKey, docId));
+        } catch (_) {}
+      } catch (err) {
+        handleFirestoreQuotaError(err);
+      }
+    }
+
+    setToastMessage({
+      type: 'success',
+      title: 'Category Updated',
+      text: `Moved "${sanitizedEntry.name || sanitizedEntry.title || docId}" successfully.`
+    });
+    return true;
+  }, [saveEntry, currentUser]);
 
   // Safe Delete Entry with Multi-Collection Scan & Tombstone Persistence
   const deleteEntry = useCallback(async (docId, key = currentKey) => {
@@ -407,6 +491,7 @@ export const useFirestoreSync = (currentKey, currentUser = auth?.currentUser) =>
     clearToast,
     showToast,
     saveEntry,
+    moveEntry,
     deleteEntry,
     importJSON
   };

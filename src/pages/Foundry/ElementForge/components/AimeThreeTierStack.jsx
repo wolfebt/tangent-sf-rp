@@ -30,9 +30,10 @@ export default function AimeThreeTierStack({
   availableElements = [],
   currentElementId = null,
   onOpenRelationalSelector = null,
-  onOpenAimeGuidance = null
+  onOpenAimeGuidance = null,
+  isFolioMode = false,
+  folioDerivedStats = null
 }) {
-  const [isRpgSystemsOpen, setIsRpgSystemsOpen] = useState(false);
   const [activeRpgTab, setActiveRpgTab] = useState('Modular Assembly (MCM)');
   const [jsonDrafts, setJsonDrafts] = useState({});
   const [jsonErrors, setJsonErrors] = useState({});
@@ -224,6 +225,7 @@ export default function AimeThreeTierStack({
           guidance={guidance}
           onChangeGuidance={onChangeGuidance}
           isCollapsedByDefault={false}
+          elementType={elementType}
         />
       </section>
 
@@ -251,14 +253,10 @@ export default function AimeThreeTierStack({
           </div>
 
           {rpgTabs.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setIsRpgSystemsOpen(prev => !prev)}
-              className="px-2.5 py-1 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-700 text-slate-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer"
-            >
+            <span className="px-2.5 py-1 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Sliders size={12} className="text-amber-400" />
-              <span>{isRpgSystemsOpen ? 'Hide Systems' : 'Extended Systems & Lorebook'}</span>
-            </button>
+              <span>Extended Systems &amp; Lorebook</span>
+            </span>
           )}
         </div>
 
@@ -268,8 +266,8 @@ export default function AimeThreeTierStack({
             {coreFields.map((f) => renderSchemaField(f, 'core'))}
           </div>
 
-          {/* Optional RPG Systems & Tactical Tray */}
-          {isRpgSystemsOpen && rpgTabs.length > 0 && (
+          {/* Extended RPG Systems & Tactical Tray (Always Expanded by Default) */}
+          {rpgTabs.length > 0 && (
             <div className="mt-4 pt-4 border-t border-slate-800/80 bg-slate-950/50 -mx-4 -mb-4 p-4 rounded-b-2xl space-y-4">
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
                 {rpgTabs.map(tab => (
@@ -302,6 +300,8 @@ export default function AimeThreeTierStack({
                   onBatchFieldChange={onMergeFields}
                   elementTitle={elementTitle || fields.name || fields.title}
                   onOpenAimeGuidance={onOpenAimeGuidance}
+                  isFolioMode={isFolioMode}
+                  folioDerivedStats={folioDerivedStats}
                 />
               )}
 

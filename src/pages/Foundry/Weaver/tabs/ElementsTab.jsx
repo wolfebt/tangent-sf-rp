@@ -25,13 +25,19 @@ import {
 import {
   SOURCE_LABELS,
   extractElementsCatalogFacets,
-  filterAndSortElements
+  filterAndSortElements,
+  getElementSourceCollection,
+  groupElementsBySource
 } from './elementsCatalogFilters';
 import {
   AdeCortexSearchToggleButton,
   AdeCortexSearchFilterDrawer,
   AdeCortexActiveFilterGems
 } from '../../components/AdeCortexSearchFilterBar';
+import {
+  AdeGroupBySourceToggleButton,
+  AdeSourceGroupSection
+} from '../../components/AdeSourceGroupSection';
 import { useStory } from '../../../../context/CampaignContext';
 import { useDBM } from '../../../../context/DBMContext';
 import { useFolio } from '../../../../context/FolioContext';
@@ -70,6 +76,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
   const [isSearchDrawerOpen, setIsSearchDrawerOpen] = useState(false);
   const [linkStatusFilter, setLinkStatusFilter] = useState('all'); // 'all' | 'linked' | 'unlinked'
   const [filterSources, setFilterSources] = useState([]);
+  const [filterSourceCollections, setFilterSourceCollections] = useState([]);
   const [filterSubtypes, setFilterSubtypes] = useState([]);
   const [filterTLs, setFilterTLs] = useState([]);
   const [filterMLs, setFilterMLs] = useState([]);
@@ -77,6 +84,27 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
   const [filterDirectives, setFilterDirectives] = useState([]);
   const [filterRailguards, setFilterRailguards] = useState([]);
   const [sortBy, setSortBy] = useState('name_asc');
+  const [groupBySource, setGroupBySource] = useState(() => {
+    try {
+      return localStorage.getItem('tangent_ade_weaver_group_by_source') === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const handleToggleGroupBySource = () => {
+    setGroupBySource((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('tangent_ade_weaver_group_by_source', String(next));
+      } catch {}
+      return next;
+    });
+  };
+  const [collapsedGroups, setCollapsedGroups] = useState({});
+  const [groupLimits, setGroupLimits] = useState({});
+  const toggleGroupCollapse = useCallback((groupId) => {
+    setCollapsedGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
+  }, []);
   const [viewMode, setViewMode] = useState(() => {
     try {
       return localStorage.getItem('tangent_ade_weaver_elements_view_mode') || 'card';
@@ -191,6 +219,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
           search: deferredSearch,
           linkStatus: linkStatusFilter,
           filterSources,
+          filterSourceCollections,
           filterSubtypes,
           filterTLs,
           filterMLs,
@@ -207,6 +236,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
       deferredSearch,
       linkStatusFilter,
       filterSources,
+      filterSourceCollections,
       filterSubtypes,
       filterTLs,
       filterMLs,
@@ -224,11 +254,13 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
 
   useEffect(() => {
     setVisibleLimit(PAGE_BATCH_SIZE);
+    setGroupLimits({});
   }, [
     selectedType,
     deferredSearch,
     linkStatusFilter,
     filterSources,
+    filterSourceCollections,
     filterSubtypes,
     filterTLs,
     filterMLs,
@@ -260,6 +292,11 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
     [filteredElements, visibleLimit]
   );
 
+  const groupedElements = useMemo(
+    () => (groupBySource ? groupElementsBySource(filteredElements) : []),
+    [groupBySource, filteredElements]
+  );
+
   const toggleFacetValue = (setter, value) => {
     setter((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
   };
@@ -267,6 +304,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
   const activeFacetCount =
     (linkStatusFilter !== 'all' ? 1 : 0) +
     filterSources.length +
+    filterSourceCollections.length +
     filterSubtypes.length +
     filterTLs.length +
     filterMLs.length +
@@ -283,6 +321,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
     setSelectedType('All');
     setLinkStatusFilter('all');
     setFilterSources([]);
+    setFilterSourceCollections([]);
     setFilterSubtypes([]);
     setFilterTLs([]);
     setFilterMLs([]);
@@ -316,6 +355,16 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
         selected: filterSources,
         onToggle: (id) => toggleFacetValue(setFilterSources, id),
         onClear: () => setFilterSources([])
+      },
+      {
+        id: 'sourceCollections',
+        label: 'Source Collection',
+        type: 'checkboxes',
+        tone: 'amber',
+        options: facets.sourceCollections || [],
+        selected: filterSourceCollections,
+        onToggle: (id) => toggleFacetValue(setFilterSourceCollections, id),
+        onClear: () => setFilterSourceCollections([])
       },
       {
         id: 'subtypes',
@@ -393,6 +442,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
       facets,
       linkStatusFilter,
       filterSources,
+      filterSourceCollections,
       filterSubtypes,
       filterTLs,
       filterMLs,
@@ -438,6 +488,15 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
         tone: 'cyan',
         removeAriaLabel: `Remove source filter ${SOURCE_LABELS[src] || src}`,
         onRemove: () => toggleFacetValue(setFilterSources, src)
+      });
+    });
+    filterSourceCollections.forEach((col) => {
+      list.push({
+        key: `col_${col}`,
+        label: col,
+        tone: 'amber',
+        removeAriaLabel: `Remove collection filter ${col}`,
+        onRemove: () => toggleFacetValue(setFilterSourceCollections, col)
       });
     });
     filterSubtypes.forEach((sub) => {
@@ -501,6 +560,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
     selectedType,
     linkStatusFilter,
     filterSources,
+    filterSourceCollections,
     filterSubtypes,
     filterTLs,
     filterMLs,
@@ -570,6 +630,12 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
             controlsId="weaver-elements-search-drawer"
           />
 
+          <AdeGroupBySourceToggleButton
+            isGrouped={groupBySource}
+            onToggle={handleToggleGroupBySource}
+            accent="cyan"
+          />
+
           <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
             <button
               type="button"
@@ -634,6 +700,7 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
         sortOptions={[
           { value: 'name_asc', label: 'Name (A–Z)' },
           { value: 'name_desc', label: 'Name (Z–A)' },
+          { value: 'source_group', label: 'Source Group' },
           { value: 'type_asc', label: 'Type' },
           { value: 'linked_first', label: 'Linked First' }
         ]}
@@ -703,330 +770,431 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
           )}
         </search>
 
-        {filteredElements.length === 0 ? (
-          <div className="p-8 text-center border border-dashed border-slate-800 rounded-2xl bg-slate-900/20 space-y-3">
-            <Layers size={28} className="mx-auto text-slate-700" />
-            <p className="text-xs text-slate-400 font-bold uppercase tracking-wide">
-              No matching elements found.
-            </p>
-            <p className="text-[11px] text-slate-600 max-w-sm mx-auto">
-              Change the search query or active filters, or forge a new element above.
-            </p>
-            {isAnyFilterActive && (
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                className="px-3 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 border border-rose-500/40 text-rose-200 text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors"
+        {(() => {
+          const renderWeaverRow = (elem, idx) => {
+            const pill = getTypePillStyle(elem.type || 'Custom');
+            const pillClasses = typeof pill === 'string' ? pill : `${pill?.bg || ''} ${pill?.border || ''} ${pill?.text || ''}`;
+            const linked = isElementLinked(elem);
+            const sourceCol = getElementSourceCollection(elem);
+
+            return (
+              <tr
+                key={elem.id}
+                draggable
+                onDragStart={(e) => handleDragStart(e, elem)}
+                className={`transition-colors cursor-grab active:cursor-grabbing ${
+                  linked ? 'bg-cyan-950/20 hover:bg-cyan-950/35' : 'hover:bg-slate-800/40'
+                } ${idx >= 16 ? 'ade-row-deferred' : ''}`}
+                title="Drag this element into the story canvas to insert a live wiki mention"
               >
-                Reset Active Filters
-              </button>
-            )}
-          </div>
-        ) : viewMode === 'list' ? (
-          <div className="bg-[#121722]/90 border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left font-mono text-xs text-slate-300">
-                <thead className="bg-slate-950/80 border-b border-slate-800 text-[10px] uppercase text-slate-400 tracking-wider">
-                  <tr>
-                    <th className="py-3 px-4">Element Name</th>
-                    <th className="py-3 px-4">Type &amp; Source</th>
-                    <th className="py-3 px-4">Description</th>
-                    <th className="py-3 px-4 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800/60">
-                  {visibleElements.map((elem, idx) => {
-                    const pill = getTypePillStyle(elem.type || 'Custom');
-                    const pillClasses = typeof pill === 'string' ? pill : `${pill?.bg || ''} ${pill?.border || ''} ${pill?.text || ''}`;
-                    const linked = isElementLinked(elem);
-
-                    return (
-                      <tr
-                        key={elem.id}
-                        draggable
-                        onDragStart={(e) => handleDragStart(e, elem)}
-                        className={`transition-colors cursor-grab active:cursor-grabbing ${
-                          linked ? 'bg-cyan-950/20 hover:bg-cyan-950/35' : 'hover:bg-slate-800/40'
-                        } ${idx >= 16 ? 'ade-row-deferred' : ''}`}
-                        title="Drag this element into the story canvas to insert a live wiki mention"
-                      >
-                        <td className="py-3 px-4 font-bold text-slate-100 min-w-[160px]">
-                          <div className="flex items-start gap-1.5">
-                            <Move size={11} className="text-slate-500 shrink-0 mt-0.5" />
-                            <span className="break-words whitespace-normal leading-snug">
-                              {elem.title || 'Untitled Element'}
-                            </span>
-                          </div>
-                        </td>
-                        <td className="py-3 px-4 whitespace-nowrap">
-                          <div className="flex flex-wrap items-center gap-1">
-                            <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase border ${pillClasses}`}>
-                              {elem.type || 'Asset'}
-                            </span>
-                            {elem.sourceLabel && (
-                              <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-slate-950 border border-slate-700 text-cyan-300 font-bold uppercase">
-                                {elem.sourceLabel}
-                              </span>
-                            )}
-                            {elem.layerDirection && elem.layerDirection !== 'self' && (
-                              <span
-                                className={`text-[8.5px] px-1.5 py-0.5 rounded-full border font-bold uppercase ${
-                                  elem.layerDirection === 'up'
-                                    ? 'bg-sky-950/70 border-sky-500/40 text-sky-300'
-                                    : elem.layerDirection === 'side'
-                                    ? 'bg-fuchsia-950/70 border-fuchsia-500/40 text-fuchsia-300'
-                                    : 'bg-amber-950/70 border-amber-500/40 text-amber-300'
-                                }`}
-                                title={`Inherited from ${elem.sourceLayerTitle || 'mounted layer'}`}
-                              >
-                                {elem.layerDirection.toUpperCase()} · {elem.sourceLayerTitle || elem.sourceLayerScale || 'Layer'}
-                              </span>
-                            )}
-                            {elem.layerSyncStatus === 'local_override' && (
-                              <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold uppercase">
-                                OVERRIDE
-                              </span>
-                            )}
-                            {linked && (
-                              <span className="text-[9px] text-cyan-400 font-bold inline-flex items-center gap-0.5" title="Linked to active scenario">
-                                <CheckCircle2 size={10} />
-                                <span>Linked</span>
-                              </span>
-                            )}
-                          </div>
-                        </td>
-                        <td className="py-3 px-4 text-[11px] text-slate-400 font-sans max-w-sm">
-                          <div className="line-clamp-1">{elem.fields?.description || elem.fields?.oneLinePitch || 'No description provided.'}</div>
-                        </td>
-                        <td className="py-3 px-4 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center gap-1.5">
-                            {renderLinkToggleButton(elem, linked, true)}
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                useAdeStore.getState().setEditingElement(hydrateAdeElement(elem, dbData) || elem);
-                              }}
-                              className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
-                              title={elem.isInheritedReadOnly ? 'Edit as Local Layer Override' : 'Edit in Element Forge'}
-                            >
-                              <Edit3 size={12} />
-                            </button>
-                            {parentLayerTarget && !elem.isInheritedReadOnly && !elem.isCortexAsset && !elem.isFolioPersona && typeof promoteElementToLayer === 'function' && (
-                              <button
-                                type="button"
-                                disabled={isStoryReadOnly}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  promoteElementToLayer(elem.id, parentLayerTarget.storyId);
-                                }}
-                                className="px-1.5 py-0.5 rounded bg-sky-950/60 hover:bg-sky-900/70 disabled:opacity-40 border border-sky-500/40 text-[9px] text-sky-300 font-bold uppercase transition-colors cursor-pointer"
-                                title={`Promote "${elem.title}" to parent layer "${parentLayerTarget.title}"`}
-                              >
-                                Promote
-                              </button>
-                            )}
-                            {elem.isPinnedToModule && (elem.isCortexAsset || elem.isFolioPersona) ? (
-                              <button
-                                type="button"
-                                disabled={isStoryReadOnly}
-                                onClick={async (e) => {
-                                  e.stopPropagation();
-                                  if (isStoryReadOnly || !deleteSavedElement) return;
-                                  await deleteSavedElement(elem.moduleElementId || elem.id);
-                                }}
-                                className="px-1.5 py-0.5 rounded bg-emerald-950/60 hover:bg-emerald-900/60 disabled:opacity-40 border border-emerald-500/40 text-[9px] text-emerald-300 font-bold uppercase transition-colors cursor-pointer"
-                              >
-                                Unpin
-                              </button>
-                            ) : !elem.isInheritedReadOnly && !elem.isCortexAsset && !elem.isFolioPersona && !elem.fields?.dbmRef ? (
-                              <button
-                                type="button"
-                                disabled={isStoryReadOnly}
-                                onClick={async (e) => {
-                                  e.stopPropagation();
-                                  if (isStoryReadOnly || !deleteSavedElement) return;
-                                  const confirmed = await showConfirm({
-                                    title: 'Delete Element',
-                                    message: `Delete "${elem.title}"?`,
-                                    confirmText: 'Delete',
-                                    danger: true
-                                  });
-                                  if (confirmed) {
-                                    deleteSavedElement(elem.id);
-                                  }
-                                }}
-                                className="p-1 rounded hover:bg-red-950/40 disabled:opacity-40 text-slate-500 hover:text-red-400 transition-colors cursor-pointer"
-                                title="Delete Story Module Element"
-                              >
-                                <Trash2 size={12} />
-                              </button>
-                            ) : null}
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-            {visibleElements.map((elem, idx) => {
-              const pill = getTypePillStyle(elem.type || 'Custom');
-              const pillClasses = typeof pill === 'string' ? pill : `${pill?.bg || ''} ${pill?.border || ''} ${pill?.text || ''}`;
-              const linked = isElementLinked(elem);
-
-              return (
-                <div
-                  key={elem.id}
-                  draggable
-                  onDragStart={(e) => handleDragStart(e, elem)}
-                  className={`p-3 rounded-2xl border transition-all flex flex-col justify-between space-y-2.5 group cursor-grab active:cursor-grabbing select-none shadow-md ${
-                    linked
-                      ? 'bg-slate-900/80 border-cyan-500/50 shadow-cyan-950/20'
-                      : 'bg-slate-900/40 border-slate-800 hover:border-slate-700 hover:bg-slate-900/70'
-                  } ${idx >= 12 ? 'ade-card-deferred' : ''}`}
-                  title="Drag this element into the story canvas to insert a live wiki mention"
-                >
-                  <div className="space-y-1.5">
-                    <h4 className="text-xs font-bold text-slate-100 break-words leading-snug group-hover:text-cyan-300 transition-colors">
+                <td className="py-3 px-4 font-bold text-slate-100 min-w-[160px]">
+                  <div className="flex items-start gap-1.5">
+                    <Move size={11} className="text-slate-500 shrink-0 mt-0.5" />
+                    <span className="break-words whitespace-normal leading-snug">
                       {elem.title || 'Untitled Element'}
-                    </h4>
-
-                    {/* Labels & status row beneath the name */}
-                    <div className="flex flex-wrap items-center justify-between gap-1.5">
-                      <div className="flex flex-wrap items-center gap-1">
-                        <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase border ${pillClasses}`}>
-                          {elem.type || 'Asset'}
-                        </span>
-                        {elem.sourceLabel && (
-                          <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-slate-950 border border-slate-700 text-cyan-300 font-bold uppercase">
-                            {elem.sourceLabel}
-                          </span>
-                        )}
-                        {elem.layerDirection && elem.layerDirection !== 'self' && (
-                          <span
-                            className={`text-[8.5px] px-1.5 py-0.5 rounded-full border font-bold uppercase ${
-                              elem.layerDirection === 'up'
-                                ? 'bg-sky-950/70 border-sky-500/40 text-sky-300'
-                                : elem.layerDirection === 'side'
-                                ? 'bg-fuchsia-950/70 border-fuchsia-500/40 text-fuchsia-300'
-                                : 'bg-amber-950/70 border-amber-500/40 text-amber-300'
-                            }`}
-                            title={`Inherited from ${elem.sourceLayerTitle || 'mounted layer'}`}
-                          >
-                            {elem.layerDirection.toUpperCase()} · {elem.sourceLayerTitle || elem.sourceLayerScale || 'Layer'}
-                          </span>
-                        )}
-                        {elem.layerSyncStatus === 'local_override' && (
-                          <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold uppercase">
-                            OVERRIDE
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity shrink-0">
-                        {linked && (
-                          <span className="text-[9px] text-cyan-400 font-bold flex items-center gap-0.5" title="Linked to active scenario">
-                            <CheckCircle2 size={11} />
-                            <span>Linked</span>
-                          </span>
-                        )}
-                        <Move size={11} className="text-slate-500" />
-                      </div>
-                    </div>
-
-                    <p className="text-[11px] text-slate-400 line-clamp-2 font-sans">
-                      {elem.fields?.description || elem.fields?.oneLinePitch || 'No description provided.'}
-                    </p>
+                    </span>
                   </div>
-
-                  {/* Actions footer */}
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[10px]">
-                    {renderLinkToggleButton(elem, linked, false)}
-
-                    <div className="flex items-center gap-1">
+                </td>
+                <td className="py-3 px-4 whitespace-nowrap">
+                  <div className="flex flex-wrap items-center gap-1">
+                    <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase border ${pillClasses}`}>
+                      {elem.type || 'Asset'}
+                    </span>
+                    {sourceCol && (
+                      <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-amber-950/80 border border-amber-500/40 text-amber-300 font-bold">
+                        {sourceCol}
+                      </span>
+                    )}
+                    {elem.sourceLabel && (
+                      <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-slate-950 border border-slate-700 text-cyan-300 font-bold uppercase">
+                        {elem.sourceLabel}
+                      </span>
+                    )}
+                    {elem.layerDirection && elem.layerDirection !== 'self' && (
+                      <span
+                        className={`text-[8.5px] px-1.5 py-0.5 rounded-full border font-bold uppercase ${
+                          elem.layerDirection === 'up'
+                            ? 'bg-sky-950/70 border-sky-500/40 text-sky-300'
+                            : elem.layerDirection === 'side'
+                            ? 'bg-fuchsia-950/70 border-fuchsia-500/40 text-fuchsia-300'
+                            : 'bg-amber-950/70 border-amber-500/40 text-amber-300'
+                        }`}
+                        title={`Inherited from ${elem.sourceLayerTitle || 'mounted layer'}`}
+                      >
+                        {elem.layerDirection.toUpperCase()} · {elem.sourceLayerTitle || elem.sourceLayerScale || 'Layer'}
+                      </span>
+                    )}
+                    {elem.layerSyncStatus === 'local_override' && (
+                      <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold uppercase">
+                        OVERRIDE
+                      </span>
+                    )}
+                    {linked && (
+                      <span className="text-[9px] text-cyan-400 font-bold inline-flex items-center gap-0.5" title="Linked to active scenario">
+                        <CheckCircle2 size={10} />
+                        <span>Linked</span>
+                      </span>
+                    )}
+                  </div>
+                </td>
+                <td className="py-3 px-4 text-[11px] text-slate-400 font-sans max-w-sm">
+                  <div className="line-clamp-1">{elem.fields?.description || elem.fields?.oneLinePitch || 'No description provided.'}</div>
+                </td>
+                <td className="py-3 px-4 text-right whitespace-nowrap">
+                  <div className="inline-flex items-center gap-1.5">
+                    {renderLinkToggleButton(elem, linked, true)}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        useAdeStore.getState().setEditingElement(hydrateAdeElement(elem, dbData) || elem);
+                      }}
+                      className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
+                      title={elem.isInheritedReadOnly ? 'Edit as Local Layer Override' : 'Edit in Element Forge'}
+                    >
+                      <Edit3 size={12} />
+                    </button>
+                    {parentLayerTarget && !elem.isInheritedReadOnly && !elem.isCortexAsset && !elem.isFolioPersona && typeof promoteElementToLayer === 'function' && (
                       <button
                         type="button"
+                        disabled={isStoryReadOnly}
                         onClick={(e) => {
                           e.stopPropagation();
-                          useAdeStore.getState().setEditingElement(hydrateAdeElement(elem, dbData) || elem);
+                          promoteElementToLayer(elem.id, parentLayerTarget.storyId);
                         }}
-                        className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
-                        title={elem.isInheritedReadOnly ? 'Edit as Local Layer Override' : 'Edit in Element Forge'}
+                        className="px-1.5 py-0.5 rounded bg-sky-950/60 hover:bg-sky-900/70 disabled:opacity-40 border border-sky-500/40 text-[9px] text-sky-300 font-bold uppercase transition-colors cursor-pointer"
+                        title={`Promote "${elem.title}" to parent layer "${parentLayerTarget.title}"`}
                       >
-                        <Edit3 size={12} />
+                        Promote
                       </button>
-                      {parentLayerTarget && !elem.isInheritedReadOnly && !elem.isCortexAsset && !elem.isFolioPersona && typeof promoteElementToLayer === 'function' && (
-                        <button
-                          type="button"
-                          disabled={isStoryReadOnly}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            promoteElementToLayer(elem.id, parentLayerTarget.storyId);
-                          }}
-                          className="px-1.5 py-0.5 rounded bg-sky-950/60 hover:bg-sky-900/70 disabled:opacity-40 border border-sky-500/40 text-[9px] text-sky-300 font-bold uppercase transition-colors cursor-pointer"
-                          title={`Promote "${elem.title}" to parent layer "${parentLayerTarget.title}"`}
-                        >
-                          Promote
-                        </button>
+                    )}
+                    {elem.isPinnedToModule && (elem.isCortexAsset || elem.isFolioPersona) ? (
+                      <button
+                        type="button"
+                        disabled={isStoryReadOnly}
+                        onClick={async (e) => {
+                          e.stopPropagation();
+                          if (isStoryReadOnly || !deleteSavedElement) return;
+                          await deleteSavedElement(elem.moduleElementId || elem.id);
+                        }}
+                        className="px-1.5 py-0.5 rounded bg-emerald-950/60 hover:bg-emerald-900/60 disabled:opacity-40 border border-emerald-500/40 text-[9px] text-emerald-300 font-bold uppercase transition-colors cursor-pointer"
+                      >
+                        Unpin
+                      </button>
+                    ) : !elem.isInheritedReadOnly && !elem.isCortexAsset && !elem.isFolioPersona && !elem.fields?.dbmRef ? (
+                      <button
+                        type="button"
+                        disabled={isStoryReadOnly}
+                        onClick={async (e) => {
+                          e.stopPropagation();
+                          if (isStoryReadOnly || !deleteSavedElement) return;
+                          const confirmed = await showConfirm({
+                            title: 'Delete Element',
+                            message: `Delete "${elem.title}"?`,
+                            confirmText: 'Delete',
+                            danger: true
+                          });
+                          if (confirmed) {
+                            deleteSavedElement(elem.id);
+                          }
+                        }}
+                        className="p-1 rounded hover:bg-red-950/40 disabled:opacity-40 text-slate-500 hover:text-red-400 transition-colors cursor-pointer"
+                        title="Delete Story Module Element"
+                      >
+                        <Trash2 size={12} />
+                      </button>
+                    ) : null}
+                  </div>
+                </td>
+              </tr>
+            );
+          };
+
+          const renderWeaverTable = (items) => (
+            <div className="bg-[#121722]/90 border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left font-mono text-xs text-slate-300">
+                  <thead className="bg-slate-950/80 border-b border-slate-800 text-[10px] uppercase text-slate-400 tracking-wider">
+                    <tr>
+                      <th className="py-3 px-4">Element Name</th>
+                      <th className="py-3 px-4">Type &amp; Source</th>
+                      <th className="py-3 px-4">Description</th>
+                      <th className="py-3 px-4 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60">
+                    {items.map((elem, idx) => renderWeaverRow(elem, idx))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          );
+
+          const renderWeaverCard = (elem, idx) => {
+            const pill = getTypePillStyle(elem.type || 'Custom');
+            const pillClasses = typeof pill === 'string' ? pill : `${pill?.bg || ''} ${pill?.border || ''} ${pill?.text || ''}`;
+            const linked = isElementLinked(elem);
+            const sourceCol = getElementSourceCollection(elem);
+
+            return (
+              <div
+                key={elem.id}
+                draggable
+                onDragStart={(e) => handleDragStart(e, elem)}
+                className={`p-3 rounded-2xl border transition-all flex flex-col justify-between space-y-2.5 group cursor-grab active:cursor-grabbing select-none shadow-md ${
+                  linked
+                    ? 'bg-slate-900/80 border-cyan-500/50 shadow-cyan-950/20'
+                    : 'bg-slate-900/40 border-slate-800 hover:border-slate-700 hover:bg-slate-900/70'
+                } ${idx >= 12 ? 'ade-card-deferred' : ''}`}
+                title="Drag this element into the story canvas to insert a live wiki mention"
+              >
+                <div className="space-y-1.5">
+                  <h4 className="text-xs font-bold text-slate-100 break-words leading-snug group-hover:text-cyan-300 transition-colors">
+                    {elem.title || 'Untitled Element'}
+                  </h4>
+
+                  {/* Labels & status row beneath the name */}
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1">
+                      <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase border ${pillClasses}`}>
+                        {elem.type || 'Asset'}
+                      </span>
+                      {sourceCol && (
+                        <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-amber-950/80 border border-amber-500/40 text-amber-300 font-bold">
+                          {sourceCol}
+                        </span>
                       )}
-                      {elem.isPinnedToModule && (elem.isCortexAsset || elem.isFolioPersona) ? (
-                        <button
-                          type="button"
-                          disabled={isStoryReadOnly}
-                          onClick={async (e) => {
-                            e.stopPropagation();
-                            if (isStoryReadOnly || !deleteSavedElement) return;
-                            await deleteSavedElement(elem.moduleElementId || elem.id);
-                          }}
-                          className="px-1.5 py-0.5 rounded bg-emerald-950/60 hover:bg-emerald-900/60 disabled:opacity-40 disabled:cursor-not-allowed border border-emerald-500/40 text-[9px] text-emerald-300 font-bold uppercase transition-colors cursor-pointer"
-                          title={isStoryReadOnly ? 'Read-only story' : 'Unpin from Story Module (canonical record preserved)'}
+                      {elem.sourceLabel && (
+                        <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-slate-950 border border-slate-700 text-cyan-300 font-bold uppercase">
+                          {elem.sourceLabel}
+                        </span>
+                      )}
+                      {elem.layerDirection && elem.layerDirection !== 'self' && (
+                        <span
+                          className={`text-[8.5px] px-1.5 py-0.5 rounded-full border font-bold uppercase ${
+                            elem.layerDirection === 'up'
+                              ? 'bg-sky-950/70 border-sky-500/40 text-sky-300'
+                              : elem.layerDirection === 'side'
+                              ? 'bg-fuchsia-950/70 border-fuchsia-500/40 text-fuchsia-300'
+                              : 'bg-amber-950/70 border-amber-500/40 text-amber-300'
+                          }`}
+                          title={`Inherited from ${elem.sourceLayerTitle || 'mounted layer'}`}
                         >
-                          Unpin
-                        </button>
-                      ) : !elem.isInheritedReadOnly && !elem.isCortexAsset && !elem.isFolioPersona && !elem.fields?.dbmRef ? (
-                        <button
-                          type="button"
-                          disabled={isStoryReadOnly}
-                          onClick={async (e) => {
-                            e.stopPropagation();
-                            if (isStoryReadOnly || !deleteSavedElement) return;
-                            const confirmed = await showConfirm({
-                              title: 'Delete Element',
-                              message: `Delete "${elem.title}"?`,
-                              confirmText: 'Delete',
-                              danger: true
-                            });
-                            if (confirmed) {
-                              deleteSavedElement(elem.id);
-                            }
-                          }}
-                          className="p-1 rounded hover:bg-red-950/40 disabled:opacity-40 disabled:cursor-not-allowed text-slate-500 hover:text-red-400 transition-colors cursor-pointer"
-                          title={isStoryReadOnly ? 'Read-only story' : 'Delete Story Module Element'}
-                        >
-                          <Trash2 size={12} />
-                        </button>
-                      ) : null}
+                          {elem.layerDirection.toUpperCase()} · {elem.sourceLayerTitle || elem.sourceLayerScale || 'Layer'}
+                        </span>
+                      )}
+                      {elem.layerSyncStatus === 'local_override' && (
+                        <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold uppercase">
+                          OVERRIDE
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity shrink-0">
+                      {linked && (
+                        <span className="text-[9px] text-cyan-400 font-bold flex items-center gap-0.5" title="Linked to active scenario">
+                          <CheckCircle2 size={11} />
+                          <span>Linked</span>
+                        </span>
+                      )}
+                      <Move size={11} className="text-slate-500" />
                     </div>
                   </div>
+
+                  <p className="text-[11px] text-slate-400 line-clamp-2 font-sans">
+                    {elem.fields?.description || elem.fields?.oneLinePitch || 'No description provided.'}
+                  </p>
                 </div>
-              );
-            })}
-          </div>
-        )}
-        {filteredElements.length > 0 && visibleLimit < filteredElements.length && (
-          <div ref={loadMoreRef} className="flex justify-center pb-6 pt-2">
-            <button
-              type="button"
-              onClick={() => setVisibleLimit((prev) => Math.min(prev + PAGE_BATCH_SIZE, filteredElements.length))}
-              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-xs font-mono font-bold text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer"
-            >
-              Show More ({filteredElements.length - visibleElements.length} remaining)
-            </button>
-          </div>
-        )}
+
+                {/* Actions footer */}
+                <div className="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[10px]">
+                  {renderLinkToggleButton(elem, linked, false)}
+
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        useAdeStore.getState().setEditingElement(hydrateAdeElement(elem, dbData) || elem);
+                      }}
+                      className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
+                      title={elem.isInheritedReadOnly ? 'Edit as Local Layer Override' : 'Edit in Element Forge'}
+                    >
+                      <Edit3 size={12} />
+                    </button>
+                    {parentLayerTarget && !elem.isInheritedReadOnly && !elem.isCortexAsset && !elem.isFolioPersona && typeof promoteElementToLayer === 'function' && (
+                      <button
+                        type="button"
+                        disabled={isStoryReadOnly}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          promoteElementToLayer(elem.id, parentLayerTarget.storyId);
+                        }}
+                        className="px-1.5 py-0.5 rounded bg-sky-950/60 hover:bg-sky-900/70 disabled:opacity-40 border border-sky-500/40 text-[9px] text-sky-300 font-bold uppercase transition-colors cursor-pointer"
+                        title={`Promote "${elem.title}" to parent layer "${parentLayerTarget.title}"`}
+                      >
+                        Promote
+                      </button>
+                    )}
+                    {elem.isPinnedToModule && (elem.isCortexAsset || elem.isFolioPersona) ? (
+                      <button
+                        type="button"
+                        disabled={isStoryReadOnly}
+                        onClick={async (e) => {
+                          e.stopPropagation();
+                          if (isStoryReadOnly || !deleteSavedElement) return;
+                          await deleteSavedElement(elem.moduleElementId || elem.id);
+                        }}
+                        className="px-1.5 py-0.5 rounded bg-emerald-950/60 hover:bg-emerald-900/60 disabled:opacity-40 disabled:cursor-not-allowed border border-emerald-500/40 text-[9px] text-emerald-300 font-bold uppercase transition-colors cursor-pointer"
+                        title={isStoryReadOnly ? 'Read-only story' : 'Unpin from Story Module (canonical record preserved)'}
+                      >
+                        Unpin
+                      </button>
+                    ) : !elem.isInheritedReadOnly && !elem.isCortexAsset && !elem.isFolioPersona && !elem.fields?.dbmRef ? (
+                      <button
+                        type="button"
+                        disabled={isStoryReadOnly}
+                        onClick={async (e) => {
+                          e.stopPropagation();
+                          if (isStoryReadOnly || !deleteSavedElement) return;
+                          const confirmed = await showConfirm({
+                            title: 'Delete Element',
+                            message: `Delete "${elem.title}"?`,
+                            confirmText: 'Delete',
+                            danger: true
+                          });
+                          if (confirmed) {
+                            deleteSavedElement(elem.id);
+                          }
+                        }}
+                        className="p-1 rounded hover:bg-red-950/40 disabled:opacity-40 disabled:cursor-not-allowed text-slate-500 hover:text-red-400 transition-colors cursor-pointer"
+                        title={isStoryReadOnly ? 'Read-only story' : 'Delete Story Module Element'}
+                      >
+                        <Trash2 size={12} />
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
+            );
+          };
+
+          if (filteredElements.length === 0) {
+            return (
+              <div className="p-8 text-center border border-dashed border-slate-800 rounded-2xl bg-slate-900/20 space-y-3">
+                <Layers size={28} className="mx-auto text-slate-700" />
+                <p className="text-xs text-slate-400 font-bold uppercase tracking-wide">
+                  No matching elements found.
+                </p>
+                <p className="text-[11px] text-slate-600 max-w-sm mx-auto">
+                  Change the search query or active filters, or forge a new element above.
+                </p>
+                {isAnyFilterActive && (
+                  <button
+                    type="button"
+                    onClick={clearAllFilters}
+                    className="px-3 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 border border-rose-500/40 text-rose-200 text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors"
+                  >
+                    Reset Active Filters
+                  </button>
+                )}
+              </div>
+            );
+          }
+
+          if (groupBySource) {
+            return (
+              <div className="space-y-4 pb-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-400">
+                  <span>
+                    Grouped into <strong className="text-cyan-300">{groupedElements.length}</strong> source group{groupedElements.length === 1 ? '' : 's'}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setCollapsedGroups({})}
+                      className="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 uppercase font-bold cursor-pointer"
+                    >
+                      Expand All
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next = {};
+                        for (const grp of groupedElements) next[grp.id] = true;
+                        setCollapsedGroups(next);
+                      }}
+                      className="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 uppercase font-bold cursor-pointer"
+                    >
+                      Collapse All
+                    </button>
+                  </div>
+                </div>
+
+                {groupedElements.map((grp) => {
+                  const isCollapsed = Boolean(collapsedGroups[grp.id]);
+                  const limit = groupLimits[grp.id] || PAGE_BATCH_SIZE;
+                  const visibleGrpItems = grp.items.length > limit ? grp.items.slice(0, limit) : grp.items;
+
+                  return (
+                    <AdeSourceGroupSection
+                      key={grp.id}
+                      group={grp}
+                      isCollapsed={isCollapsed}
+                      onToggleCollapse={() => toggleGroupCollapse(grp.id)}
+                    >
+                      {viewMode === 'list' ? (
+                        renderWeaverTable(visibleGrpItems)
+                      ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                          {visibleGrpItems.map((elem, idx) => renderWeaverCard(elem, idx))}
+                        </div>
+                      )}
+                      {grp.items.length > limit && (
+                        <div className="flex justify-center pt-3">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setGroupLimits((prev) => ({
+                                ...prev,
+                                [grp.id]: Math.min((prev[grp.id] || PAGE_BATCH_SIZE) + PAGE_BATCH_SIZE, grp.items.length)
+                              }))
+                            }
+                            className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-xs font-mono font-bold text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer"
+                          >
+                            Show More in {grp.label} ({grp.items.length - visibleGrpItems.length} remaining)
+                          </button>
+                        </div>
+                      )}
+                    </AdeSourceGroupSection>
+                  );
+                })}
+              </div>
+            );
+          }
+
+          return (
+            <>
+              {viewMode === 'list' ? (
+                renderWeaverTable(visibleElements)
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                  {visibleElements.map((elem, idx) => renderWeaverCard(elem, idx))}
+                </div>
+              )}
+              {filteredElements.length > 0 && visibleLimit < filteredElements.length && (
+                <div ref={loadMoreRef} className="flex justify-center pb-6 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleLimit((prev) => Math.min(prev + PAGE_BATCH_SIZE, filteredElements.length))}
+                    className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-xs font-mono font-bold text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer"
+                  >
+                    Show More ({filteredElements.length - visibleElements.length} remaining)
+                  </button>
+                </div>
+              )}
+            </>
+          );
+        })()}
       </div>
     </div>
   );

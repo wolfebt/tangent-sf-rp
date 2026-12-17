@@ -159,12 +159,13 @@ export const FolioInventorySliceProvider = ({ children }) => {
         }
       }
 
-      return {
+      const nextState = {
         ...prev,
         ...updates
       };
+      triggerSave(nextState);
+      return nextState;
     });
-    triggerSave();
 
     if (financing) {
       if (financing.method === 'credits') {
@@ -296,12 +297,13 @@ export const FolioInventorySliceProvider = ({ children }) => {
         }
       }
 
-      return {
+      const nextState = {
         ...prev,
         ...updates
       };
+      triggerSave(nextState);
+      return nextState;
     });
-    triggerSave();
 
     if (financing) {
       if (financing.method === 'credits') {
@@ -359,12 +361,13 @@ export const FolioInventorySliceProvider = ({ children }) => {
     setCharacterData(prev => {
       const currentList = Array.isArray(prev[targetKey]) ? [...prev[targetKey]] : [];
       currentList.push(normalizedAbility);
-      return {
+      const nextState = {
         ...prev,
         [targetKey]: currentList
       };
+      triggerSave(nextState);
+      return nextState;
     });
-    triggerSave();
   }, [setCharacterData, triggerSave]);
 
   // Update Item Handler (by index)
@@ -376,12 +379,13 @@ export const FolioInventorySliceProvider = ({ children }) => {
       } else {
         currentList.push(item);
       }
-      return {
+      const nextState = {
         ...prev,
         [key]: currentList
       };
+      triggerSave(nextState);
+      return nextState;
     });
-    triggerSave();
   }, [setCharacterData, triggerSave]);
 
   // Delete / Remove Item Handler (by index or predicate/id)
@@ -400,12 +404,13 @@ export const FolioInventorySliceProvider = ({ children }) => {
           return true;
         });
       }
-      return {
+      const nextState = {
         ...prev,
         [key]: nextList
       };
+      triggerSave(nextState);
+      return nextState;
     });
-    triggerSave();
   }, [setCharacterData, triggerSave]);
 
   // Companion and Cohort handlers
@@ -455,57 +460,69 @@ export const FolioInventorySliceProvider = ({ children }) => {
       notes: companion.notes || ''
     };
 
-    setCharacterData(prev => ({
-      ...prev,
-      companions: [...(prev.companions || []), newCompanion]
-    }));
-    triggerSave();
+    setCharacterData(prev => {
+      const nextState = {
+        ...prev,
+        companions: [...(prev.companions || []), newCompanion]
+      };
+      triggerSave(nextState);
+      return nextState;
+    });
   }, [setCharacterData, triggerSave]);
 
   const handleUpdateCompanion = useCallback((companionId, updates) => {
     if (!companionId) return;
-    setCharacterData(prev => ({
-      ...prev,
-      companions: (prev.companions || []).map(comp => 
-        comp.id === companionId ? { ...comp, ...updates } : comp
-      )
-    }));
-    triggerSave();
+    setCharacterData(prev => {
+      const nextState = {
+        ...prev,
+        companions: (prev.companions || []).map(comp => 
+          comp.id === companionId ? { ...comp, ...updates } : comp
+        )
+      };
+      triggerSave(nextState);
+      return nextState;
+    });
   }, [setCharacterData, triggerSave]);
 
   const handleDeleteCompanion = useCallback((companionId) => {
     if (!companionId) return;
-    setCharacterData(prev => ({
-      ...prev,
-      companions: (prev.companions || []).filter(comp => comp.id !== companionId)
-    }));
-    triggerSave();
+    setCharacterData(prev => {
+      const nextState = {
+        ...prev,
+        companions: (prev.companions || []).filter(comp => comp.id !== companionId)
+      };
+      triggerSave(nextState);
+      return nextState;
+    });
   }, [setCharacterData, triggerSave]);
 
   const handleToggleDeployCompanion = useCallback((companionId) => {
     if (!companionId) return;
-    setCharacterData(prev => ({
-      ...prev,
-      companions: (prev.companions || []).map(comp => {
-        if (comp.id === companionId) {
-          const nextDeployed = !comp.is_deployed;
-          if (typeof window !== 'undefined') {
-            window.dispatchEvent(new CustomEvent('companion-deploy-toggle', {
-              detail: {
-                companionId,
-                companion: { ...comp, is_deployed: nextDeployed },
-                parentOperativeId: prev['character-doc-id'] || prev.id,
-                parentOperativeName: prev['char-name'] || 'Operator',
-                is_deployed: nextDeployed
-              }
-            }));
+    setCharacterData(prev => {
+      const nextState = {
+        ...prev,
+        companions: (prev.companions || []).map(comp => {
+          if (comp.id === companionId) {
+            const nextDeployed = !comp.is_deployed;
+            if (typeof window !== 'undefined') {
+              window.dispatchEvent(new CustomEvent('companion-deploy-toggle', {
+                detail: {
+                  companionId,
+                  companion: { ...comp, is_deployed: nextDeployed },
+                  parentOperativeId: prev['character-doc-id'] || prev.id,
+                  parentOperativeName: prev['char-name'] || 'Operator',
+                  is_deployed: nextDeployed
+                }
+              }));
+            }
+            return { ...comp, is_deployed: nextDeployed };
           }
-          return { ...comp, is_deployed: nextDeployed };
-        }
-        return comp;
-      })
-    }));
-    triggerSave();
+          return comp;
+        })
+      };
+      triggerSave(nextState);
+      return nextState;
+    });
   }, [setCharacterData, triggerSave]);
 
   // Public Persona Visibility & Cloning

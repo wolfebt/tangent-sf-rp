@@ -52,6 +52,7 @@ export default function EditElementSheetModeBody({
   handleTypeSelectChange,
   fields,
   element,
+  availableSourceCollections = [],
   handleMergeFields,
   handleFieldChange,
   isUploadingImage,
@@ -229,6 +230,31 @@ export default function EditElementSheetModeBody({
               🗑️
             </button>
           )}
+        </div>
+
+        {/* Source / Collection Grouping Tag */}
+        <div className="md:col-span-3 flex flex-col sm:flex-row sm:items-center gap-2 pt-1 border-t border-slate-800/80">
+          <label
+            htmlFor="edit-element-source-collection"
+            className="text-[11px] font-mono font-bold text-amber-300 uppercase tracking-wider shrink-0"
+          >
+            Source / Collection
+          </label>
+          <input
+            id="edit-element-source-collection"
+            type="text"
+            aria-label="Source Collection"
+            list="ade-source-collections-sheet"
+            value={fields.sourceCollection ?? element?.sourceCollection ?? ''}
+            onChange={(e) => handleFieldChange('sourceCollection', e.target.value)}
+            placeholder="e.g., Amara Collection, Void Crash..."
+            className="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-400 text-amber-200 px-2.5 py-1.5 rounded-lg text-xs font-mono outline-none placeholder-slate-500"
+          />
+          <datalist id="ade-source-collections-sheet">
+            {availableSourceCollections.map((col) => (
+              <option key={col} value={col} />
+            ))}
+          </datalist>
         </div>
       </div>
 

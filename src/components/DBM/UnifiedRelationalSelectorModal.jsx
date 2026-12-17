@@ -4,6 +4,7 @@ import { collection, getDocs, setDoc, doc } from 'firebase/firestore';
 import { categoryConfig } from './categoryConfig';
 import { VirtualizedList } from './VirtualizedList';
 import { useDBM } from '../../context/DBMContext';
+import { mergeSeedsWithDocs, deduplicateOmnicortexItems } from '../../utils/omnicortexPersistence';
 import {
   ALL_CANONICAL_SKILLS,
   CANONICAL_SKILL_GROUP_ITEMS,
@@ -226,11 +227,21 @@ export const UnifiedRelationalSelectorModal = ({
     setIsManageModalOpen(false);
     setManageSelectedItem(null);
     setManageFormData({});
+    setItems([]);
   }, [isOpen, sourceCollection]);
 
-  // Non-blocking background Firestore fetch (never replaces UI body with loading screen)
+  const cortexCollectionItems = activeDbData[sourceCollection] || (
+    sourceCollection === 'species_disadvantages' ? (activeDbData['disadvantages'] || []) : []
+  );
+  const hasCortexItems = Array.isArray(cortexCollectionItems) && cortexCollectionItems.length > 0;
+
+  // Only fetch from Firestore if Cortex dbData does not already hold this collection
   useEffect(() => {
     if (!isOpen || !sourceCollection) return;
+    if (hasCortexItems) {
+      setLoading(false);
+      return;
+    }
     if (selectorFetchedRef.current[sourceCollection]) return;
     selectorFetchedRef.current[sourceCollection] = true;
 
@@ -247,8 +258,9 @@ export const UnifiedRelationalSelectorModal = ({
         
         const snapshot = await Promise.race([fetchPromise, timeoutPromise]);
         const fetched = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
-        if (isMounted && fetched.length > 0) {
-          setItems(fetched);
+        const curated = mergeSeedsWithDocs(fetched, sourceCollection);
+        if (isMounted && curated.length > 0) {
+          setItems(curated);
         }
       } catch (err) {
         // Silently fallback to local state without disrupting UI
@@ -264,7 +276,7 @@ export const UnifiedRelationalSelectorModal = ({
     return () => {
       isMounted = false;
     };
-  }, [isOpen, sourceCollection]);
+  }, [isOpen, sourceCollection, hasCortexItems]);
 
   const handleExplicitCloudSearch = async () => {
     setLoading(true);
@@ -272,7 +284,8 @@ export const UnifiedRelationalSelectorModal = ({
       const colRef = collection(db, sourceCollection);
       const snapshot = await getDocs(colRef);
       const fetched = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
-      setItems(fetched);
+      const curated = mergeSeedsWithDocs(fetched, sourceCollection);
+      setItems(curated);
     } catch (err) {
       console.warn("Explicit cloud search query warning:", err.message);
     } finally {
@@ -282,13 +295,14 @@ export const UnifiedRelationalSelectorModal = ({
 
   if (!isOpen) return null;
 
-  // Use local fallback if cloud snapshot is empty
-  const localFallback = activeDbData[sourceCollection] || (
-    sourceCollection === 'trait' ? ALL_SPECIES_TRAITS :
-    sourceCollection === 'traits' ? ALL_PILLAR_TRAITS :
-    sourceCollection === 'species_disadvantages' ? (activeDbData['disadvantages'] || []) : []
-  );
-  const rawItems = (items.length > 0 ? items : localFallback).filter(i => {
+  // Prefer authoritative Cortex collection items; fallback to canonical traits only if Cortex is unpopulated
+  const localFallback = hasCortexItems
+    ? cortexCollectionItems
+    : (
+      sourceCollection === 'trait' ? ALL_SPECIES_TRAITS :
+      sourceCollection === 'traits' ? ALL_PILLAR_TRAITS : []
+    );
+  const rawItems = deduplicateOmnicortexItems(items.length > 0 ? items : localFallback).filter(i => {
     if (sourceCollection === 'trait') {
       return (i.trait_type === 'Species Trait' || !i.trait_type) && Number(i.cp ?? i.costs?.cp ?? 1) > 0;
     }
@@ -298,7 +312,7 @@ export const UnifiedRelationalSelectorModal = ({
     return true;
   });
 
-  // Build normalized, deduplicated catalog for skills & features; preserve generic merge for other collections
+  // Build normalized, deduplicated catalog for skills & features; use canonical Cortex deduplication for all other collections
   let allAvailableItems = [];
   if (sourceCollection === 'skills') {
     allAvailableItems = buildNormalizedSkillsCatalog(rawItems, { includeSkillGroups: true });
@@ -313,16 +327,7 @@ export const UnifiedRelationalSelectorModal = ({
     } else if (sourceCollection === 'meta_level' || sourceCollection === 'ml') {
       categoryOptions = CANONICAL_META_LEVEL_ITEMS;
     }
-    const existingNames = new Set(categoryOptions.map(c => c.name.toLowerCase()));
-    const nonDuplicateItems = [];
-    for (const item of rawItems) {
-      const key = (item.name || item.id || '').toLowerCase();
-      if (key && !existingNames.has(key)) {
-        existingNames.add(key);
-        nonDuplicateItems.push(item);
-      }
-    }
-    allAvailableItems = [...categoryOptions, ...nonDuplicateItems];
+    allAvailableItems = deduplicateOmnicortexItems([...categoryOptions, ...rawItems]);
   }
 
   if (sourceCollection === 'species_size') {
@@ -440,14 +445,21 @@ export const UnifiedRelationalSelectorModal = ({
     setIsManageModalOpen(true);
   };
 
-  const handleManageSave = async (savedItem) => {
+  const handleManageSave = async (arg1, arg2 = null) => {
+    const savedItem = (arg1 && typeof arg1 === 'object') ? arg1 : (arg2 && typeof arg2 === 'object' ? arg2 : null);
+    if (!savedItem) {
+      setIsManageModalOpen(false);
+      return;
+    }
     const itemToSave = {
       ...savedItem,
-      id: savedItem.id || manageSelectedItem?.id || `custom_${Date.now()}`
+      id: savedItem.id || manageSelectedItem?.id || `custom_${Date.now()}`,
+      userModified: true
     };
 
-    // 1. Update local items list
+    // 1. Update local items list if cloud-fetched override list is active
     setItems(prev => {
+      if (prev.length === 0) return prev;
       const idx = prev.findIndex(i => (i.id && i.id === itemToSave.id) || (i.name && i.name === itemToSave.name));
       if (idx >= 0) {
         const next = [...prev];
@@ -457,9 +469,10 @@ export const UnifiedRelationalSelectorModal = ({
       return [...prev, itemToSave];
     });
 
-    // 2. Update global activeDbData state & local storage
-    if (activeSaveEntry) {
-      await activeSaveEntry(itemToSave, sourceCollection);
+    // 2. Update global activeDbData state & local storage if not already persisted by AssetStudio
+    if (activeSaveEntry && !savedItem.updatedAt) {
+      const savedOk = await activeSaveEntry(itemToSave, sourceCollection);
+      if (savedOk === false) return;
     }
 
     // 3. Notify parent DBMItemModal
@@ -494,11 +507,6 @@ export const UnifiedRelationalSelectorModal = ({
     // 5. Close manage modal and selector modal
     setIsManageModalOpen(false);
     onClose();
-
-    // 6. Non-blocking background Firestore sync
-    setDoc(doc(db, sourceCollection, itemToSave.id), itemToSave).catch(err => {
-      console.warn("Background cloud sync note:", err.message);
-    });
   };
 
   return (

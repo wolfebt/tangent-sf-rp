@@ -62,6 +62,7 @@ export function serializeAimeAsset(element) {
   const subcat = element.propertySubcategory || element.fields?.propertySubcategory;
   const metaphysicsSubcategory = element.metaphysicsSubcategory || element.fields?.metaphysicsSubcategory;
   const personaSubcategory = element.personaSubcategory || element.fields?.personaSubcategory;
+  const sourceCollection = String(element.sourceCollection || element.fields?.sourceCollection || '').trim();
   const fileExtension = getElementFileExtension(assetType, subcat);
   const now = new Date().toISOString();
 
@@ -123,6 +124,7 @@ export function serializeAimeAsset(element) {
     ...(subcat ? { propertySubcategory: subcat } : {}),
     ...(metaphysicsSubcategory ? { metaphysicsSubcategory } : {}),
     ...(personaSubcategory ? { personaSubcategory } : {}),
+    ...(sourceCollection ? { sourceCollection } : {}),
     ...(element.imageUrl ? { imageUrl: element.imageUrl } : {}),
     fileExtension,
     guidance,
@@ -172,22 +174,36 @@ function isElementLikeObject(item) {
   );
 }
 
+export function deriveSourceCollectionFromFilename(fileName = '') {
+  const base = String(fileName || '')
+    .split(/[\\/]/)
+    .pop()
+    .replace(/\.[^.]+$/, '')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!base || /^(elements|assets|bundle|export|import|pack|aime|data)$/i.test(base)) {
+    return '';
+  }
+  return base;
+}
+
 /**
  * Extracts multi-element arrays from AIME bundles (.aime, v12 campaign suites, or JSON arrays).
  * Excludes full Story Foundry module packages (which contain scenarios/maps/meta.format='tangent-module').
  * @param {any} parsedData
- * @returns {{ isBundle: boolean, items: Array<Object>, title: string }}
+ * @returns {{ isBundle: boolean, items: Array<Object>, title: string, explicitTitle: string }}
  */
 export function extractBundleElements(parsedData) {
   if (!parsedData || typeof parsedData !== 'object') {
-    return { isBundle: false, items: [], title: '' };
+    return { isBundle: false, items: [], title: '', explicitTitle: '' };
   }
 
   if (Array.isArray(parsedData)) {
     if (parsedData.length > 0 && parsedData.every((item) => item && typeof item === 'object' && (item.assetType || item.type))) {
-      return { isBundle: true, items: parsedData, title: 'AIME Asset Array' };
+      return { isBundle: true, items: parsedData, title: 'AIME Asset Array', explicitTitle: '' };
     }
-    return { isBundle: false, items: [], title: '' };
+    return { isBundle: false, items: [], title: '', explicitTitle: '' };
   }
 
   if (Array.isArray(parsedData.assets)) {
@@ -197,10 +213,12 @@ export function extractBundleElements(parsedData) {
       Boolean(parsedData.aimeVersion) ||
       parsedData.assets.some(isElementLikeObject);
     if (looksLikeAimeBundle) {
+      const explicitTitle = String(parsedData.campaignTitle || parsedData.bundleTitle || '').trim();
       return {
         isBundle: true,
         items: parsedData.assets,
-        title: parsedData.bundleTitle || parsedData.campaignTitle || 'AIME Asset Bundle'
+        title: explicitTitle || 'AIME Asset Bundle',
+        explicitTitle
       };
     }
   }
@@ -217,28 +235,32 @@ export function extractBundleElements(parsedData) {
       Boolean(parsedData.campaignTitle) ||
       parsedData.elements.some(isElementLikeObject);
     if (hasBundleMarkers) {
+      const explicitTitle = String(parsedData.campaignTitle || parsedData.bundleTitle || '').trim();
       return {
         isBundle: true,
         items: parsedData.elements,
-        title: parsedData.campaignTitle || parsedData.bundleTitle || 'AIME Campaign Suite'
+        title: explicitTitle || 'AIME Campaign Suite',
+        explicitTitle
       };
     }
   }
 
-  return { isBundle: false, items: [], title: '' };
+  return { isBundle: false, items: [], title: '', explicitTitle: '' };
 }
 
 /**
  * Normalizes a parsed AIME JSON object into a standalone Tangent Element draft.
  * @param {Object} data
  * @param {string} [fileName='']
+ * @param {Object} [options={}]
  * @returns {Object}
  */
-export function parseAimeAssetObject(data, fileName = '') {
+export function parseAimeAssetObject(data, fileName = '', options = {}) {
   if (!data || typeof data !== 'object') {
     throw new Error('Parsed asset payload must be a JSON object.');
   }
   const lowerName = fileName.toLowerCase();
+  const defaultCollection = String(options.defaultSourceCollection || '').trim();
 
   // Check if it's an AIME portable asset format
   if (data.aimeVersion || data.$schema?.includes('aime-asset') || data.assetType || data.traits || data.assetHub) {
@@ -257,13 +279,24 @@ export function parseAimeAssetObject(data, fileName = '') {
       data.metaphysicsSubcategory || traits.metaphysicsSubcategory || rpgExt.metaphysicsSubcategory;
     const personaSubcategory =
       data.personaSubcategory || traits.personaSubcategory || rpgExt.personaSubcategory;
+    const sourceCollection = String(
+      data.sourceCollection ||
+        data.source_collection ||
+        data.collection ||
+        data.sourcePack ||
+        traits.sourceCollection ||
+        traits.collection ||
+        defaultCollection ||
+        ''
+    ).trim();
 
     const mergedFields = {
       ...traits,
       ...rpgExt,
       ...(propertySubcategory ? { propertySubcategory } : {}),
       ...(metaphysicsSubcategory ? { metaphysicsSubcategory } : {}),
-      ...(personaSubcategory ? { personaSubcategory } : {})
+      ...(personaSubcategory ? { personaSubcategory } : {}),
+      ...(sourceCollection ? { sourceCollection } : {})
     };
 
     const resolvedId = data.id
@@ -278,6 +311,7 @@ export function parseAimeAssetObject(data, fileName = '') {
       ...(propertySubcategory ? { propertySubcategory } : {}),
       ...(metaphysicsSubcategory ? { metaphysicsSubcategory } : {}),
       ...(personaSubcategory ? { personaSubcategory } : {}),
+      ...(sourceCollection ? { sourceCollection } : {}),
       ...(data.imageUrl ? { imageUrl: data.imageUrl } : {}),
       guidance: data.guidance || {},
       fields: mergedFields,
@@ -294,22 +328,46 @@ export function parseAimeAssetObject(data, fileName = '') {
 
   // Check if standard Tangent JSON export
   if (data.type === 'TangentStoryElement' && data.element) {
+    const inner = data.element;
+    const sourceCollection = String(
+      inner.sourceCollection ||
+        inner.fields?.sourceCollection ||
+        data.sourceCollection ||
+        defaultCollection ||
+        ''
+    ).trim();
     return sanitizeImportedElementDraft({
-      ...data.element,
-      id: data.element.id ? sanitizeElementDocId(data.element.id) : `elem_${Date.now()}`,
-      title: data.element.title || data.element.name || 'Imported Element',
-      name: data.element.title || data.element.name || 'Imported Element'
+      ...inner,
+      id: inner.id ? sanitizeElementDocId(inner.id) : `elem_${Date.now()}`,
+      title: inner.title || inner.name || 'Imported Element',
+      name: inner.title || inner.name || 'Imported Element',
+      ...(sourceCollection ? { sourceCollection, fields: { ...(inner.fields || {}), sourceCollection } } : {})
     });
   }
 
   // Fallback generic JSON element
+  const fallbackFields = { ...(data.fields || data.traits || {}) };
+  const fallbackCollection = String(
+    data.sourceCollection ||
+      data.source_collection ||
+      data.collection ||
+      data.sourcePack ||
+      fallbackFields.sourceCollection ||
+      fallbackFields.collection ||
+      defaultCollection ||
+      ''
+  ).trim();
+  if (fallbackCollection) {
+    fallbackFields.sourceCollection = fallbackCollection;
+  }
   return sanitizeImportedElementDraft({
     id: data.id ? sanitizeElementDocId(data.id) : `elem_${Date.now()}`,
     title: data.title || data.name || 'Imported Asset',
     name: data.title || data.name || 'Imported Asset',
     type: data.type || detectTypeFromExtension(lowerName) || 'Persona',
+    ...(fallbackCollection ? { sourceCollection: fallbackCollection } : {}),
     ...(data.imageUrl ? { imageUrl: data.imageUrl } : {}),
-    fields: data.fields || data.traits || {},
+    fields: fallbackFields,
     guidance: data.guidance || {},
     assetHub: Array.isArray(data.assetHub) ? data.assetHub : [],
     customFields: Array.isArray(data.customFields) ? data.customFields : [],
@@ -444,12 +502,16 @@ function getZipEntryPriority(entryName) {
   return -1;
 }
 
-function pushUniqueBundleItems(items, sourceLabel, results, seenIds) {
+function pushUniqueBundleItems(items, sourceLabel, results, seenIds, defaultSourceCollection = '') {
   for (const rawItem of items) {
     if (!rawItem || typeof rawItem !== 'object') continue;
     try {
       const extHint = rawItem.fileExtension || '.json';
-      const element = parseAimeAssetObject(rawItem, `${rawItem.title || 'asset'}${extHint}`);
+      const element = parseAimeAssetObject(
+        rawItem,
+        `${rawItem.title || 'asset'}${extHint}`,
+        { defaultSourceCollection }
+      );
       if (seenIds && seenIds.has(element.id)) continue;
       if (seenIds) seenIds.add(element.id);
       results.push({
@@ -482,6 +544,7 @@ export async function batchIngestAimeFiles(fileList) {
     try {
       // Case A: ZIP archive ingestion pack (e.g. VOID_CRASH_ELEMENTS_INGESTION_PACK_v12.zip)
       if (isZipFile(file)) {
+        const zipDefaultCollection = deriveSourceCollectionFromFilename(file.name);
         const buffer = await file.arrayBuffer();
         const entries = await extractZipEntries(buffer);
         const candidates = entries
@@ -499,11 +562,27 @@ export async function batchIngestAimeFiles(fileList) {
               const parsed = JSON.parse(trimmed);
               const bundle = extractBundleElements(parsed);
               if (bundle.isBundle) {
-                pushUniqueBundleItems(bundle.items, `${file.name}/${entry.path}`, results, seenIds);
+                pushUniqueBundleItems(
+                  bundle.items,
+                  `${file.name}/${entry.path}`,
+                  results,
+                  seenIds,
+                  bundle.explicitTitle || zipDefaultCollection
+                );
                 continue;
               }
             }
-            const element = parseAimeAssetFile(text, entry.name);
+            const parsedElem = parseAimeAssetFile(text, entry.name);
+            const resolvedCol = String(
+              parsedElem.sourceCollection || parsedElem.fields?.sourceCollection || zipDefaultCollection || ''
+            ).trim();
+            const element = resolvedCol
+              ? {
+                  ...parsedElem,
+                  sourceCollection: resolvedCol,
+                  fields: { ...(parsedElem.fields || {}), sourceCollection: resolvedCol }
+                }
+              : parsedElem;
             if (seenIds.has(element.id)) continue;
             seenIds.add(element.id);
             results.push({
@@ -533,7 +612,7 @@ export async function batchIngestAimeFiles(fileList) {
           const bundle = extractBundleElements(parsed);
           if (bundle.isBundle) {
             const seenIds = new Set();
-            pushUniqueBundleItems(bundle.items, file.name, results, seenIds);
+            pushUniqueBundleItems(bundle.items, file.name, results, seenIds, bundle.explicitTitle);
             continue;
           }
         } catch (_) {

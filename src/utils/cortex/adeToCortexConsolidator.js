@@ -154,6 +154,14 @@ export function consolidateAdeElementToCortexPayload(element, options = {}) {
   for (const k of ['pairedMapId', 'weatherPreset', 'hazardCr', 'clockGoal', 'disposition', 'factionStanding', 'sensoryTag', 'threatLevel']) {
     if (fields[k] === '') delete commonConsolidated[k];
   }
+  const resolvedSourceCollection = String(
+    preferField(fields.sourceCollection ?? element.sourceCollection, rawBase.sourceCollection, '') || ''
+  ).trim();
+  if (resolvedSourceCollection) {
+    commonConsolidated.sourceCollection = resolvedSourceCollection;
+  } else if (fields.sourceCollection === '' || element.sourceCollection === '') {
+    delete commonConsolidated.sourceCollection;
+  }
 
   if (targetCollection === 'species') {
     return {

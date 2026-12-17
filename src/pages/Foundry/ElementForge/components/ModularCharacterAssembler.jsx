@@ -76,7 +76,9 @@ export const ModularCharacterAssembler = ({
   fields = {},
   onFieldChange,
   onBatchFieldChange,
-  elementTitle = ''
+  elementTitle = '',
+  isFolioMode = false,
+  folioDerivedStats = null
 }) => {
   const navigate = useNavigate();
   const { dbData, saveEntry } = useDBM() || { dbData: {} };
@@ -237,6 +239,60 @@ export const ModularCharacterAssembler = ({
     }
   }, [fields.mcmTier, fields.mcmRole, fields.mcmBossType, fields.bossType, fields.mcmDesignation, fields.speciesSize, fields['char-size']]);
 
+  // Keep 5-Pillar identity and primary attributes synced from live Persona Folio state
+  useEffect(() => {
+    if (!isFolioMode) return;
+    let changed = false;
+    const nextSpecies = fields['char-species'] || '';
+    const nextArch = fields['char-archetype'] || '';
+    const nextOcc = fields['char-occu'] || '';
+    const nextOrig = fields['char-origin'] || '';
+    const nextFac = fields['char-faction'] || '';
+
+    if (nextSpecies !== selectedSpecies) { setSelectedSpecies(nextSpecies); changed = true; }
+    if (nextArch !== selectedArchetype) { setSelectedArchetype(nextArch); changed = true; }
+    if (nextOcc !== selectedOccupation) { setSelectedOccupation(nextOcc); changed = true; }
+    if (nextOrig !== selectedOrigin) { setSelectedOrigin(nextOrig); changed = true; }
+    if (nextFac !== selectedFaction) { setSelectedFaction(nextFac); changed = true; }
+
+    const nextAttrs = {
+      str: fields['attr-strength'] ?? customAttrs.str,
+      agi: fields['attr-agility'] ?? customAttrs.agi,
+      sta: fields['attr-stamina'] ?? customAttrs.sta,
+      int: fields['attr-intellect'] ?? customAttrs.int,
+      wis: fields['attr-wisdom'] ?? customAttrs.wis,
+      cha: fields['attr-charisma'] ?? customAttrs.cha
+    };
+    if (
+      nextAttrs.str !== customAttrs.str ||
+      nextAttrs.agi !== customAttrs.agi ||
+      nextAttrs.sta !== customAttrs.sta ||
+      nextAttrs.int !== customAttrs.int ||
+      nextAttrs.wis !== customAttrs.wis ||
+      nextAttrs.cha !== customAttrs.cha
+    ) {
+      setCustomAttrs(nextAttrs);
+      changed = true;
+    }
+
+    if (changed) {
+      skipNextAutoSyncRef.current = true;
+    }
+  }, [
+    isFolioMode,
+    fields['char-species'],
+    fields['char-archetype'],
+    fields['char-occu'],
+    fields['char-origin'],
+    fields['char-faction'],
+    fields['attr-strength'],
+    fields['attr-agility'],
+    fields['attr-stamina'],
+    fields['attr-intellect'],
+    fields['attr-wisdom'],
+    fields['attr-charisma']
+  ]);
+
   const isSyntheticSpecies =
     Boolean(fields.isSynthetic || fields.is_synthetic) ||
     fields.physiology === 'Synthetic' ||
@@ -290,6 +346,25 @@ export const ModularCharacterAssembler = ({
   const calculatedTierTitle = combatBlock.narrativeRank || `Tier ${tier}`;
   const calculatedDefense = combatBlock.defenseDC ?? 10;
   const calculatedAttackBonus = combatBlock.attackBonus ?? 0;
+
+  // In Persona Folio mode, always reflect authoritative Folio derived vitals & defenses
+  const useFolioVitals = Boolean(isFolioMode && folioDerivedStats);
+  const displayIsSynthetic = useFolioVitals ? Boolean(folioDerivedStats.isSynthetic) : isSyntheticSpecies;
+  const displayHealth = useFolioVitals
+    ? (displayIsSynthetic ? (folioDerivedStats.structure ?? 60) : (folioDerivedStats.health ?? 30))
+    : calculatedHealth;
+  const displayVitality = useFolioVitals
+    ? (displayIsSynthetic ? 0 : (folioDerivedStats.vitality ?? 30))
+    : calculatedVitality;
+  const displayDefense = useFolioVitals ? (folioDerivedStats.defenseDC ?? 10) : calculatedDefense;
+  const displayArmorDR = useFolioVitals ? (folioDerivedStats.armorDR ?? 0) : effectiveArmorDR;
+  const displayToughness = useFolioVitals ? (folioDerivedStats.toughness ?? 0) : calculatedToughness;
+  const displayAttackBonus = (useFolioVitals && folioDerivedStats.primaryAttackBonus !== undefined)
+    ? folioDerivedStats.primaryAttackBonus
+    : calculatedAttackBonus;
+  const displayDamageDice = (useFolioVitals && folioDerivedStats.primaryDamageDice)
+    ? folioDerivedStats.primaryDamageDice
+    : calculatedBaseDamageDice;
 
   // Build Complete MCM Payload aligned with Persona Folio
   const buildFullMcmConfig = (overrides = null) => {
@@ -455,7 +530,7 @@ export const ModularCharacterAssembler = ({
     const clearedSlot = overrides?.clearedSlot || null;
 
     const batchPatch = {
-      personaSubcategory: 'mcm',
+      ...(isFolioMode ? {} : { personaSubcategory: 'mcm' }),
       mcmTier: String(tier),
       mcmDesignation: designation,
       mcmChassis: activeChassis.name,
@@ -464,17 +539,27 @@ export const ModularCharacterAssembler = ({
       bossType,
       speciesSize,
       'char-size': speciesSize,
-      physiology: isSyntheticSpecies ? 'Synthetic' : 'Organic',
-      isSynthetic: isSyntheticSpecies,
-      is_synthetic: isSyntheticSpecies,
-      health: String(calculatedHealth),
-      vitality: String(calculatedVitality),
-      structure: String(combatBlock.structurePoints ?? 0),
-      structurePoints: String(combatBlock.structurePoints ?? 0),
-      toughness: String(calculatedToughness),
-      armorDR: String(effectiveArmorDR),
-      defense_dc: String(calculatedDefense),
-      defense: String(calculatedDefense),
+      physiology: displayIsSynthetic ? 'Synthetic' : 'Organic',
+      isSynthetic: displayIsSynthetic,
+      is_synthetic: displayIsSynthetic,
+      ...(isFolioMode && folioDerivedStats ? {
+        health: folioDerivedStats.isSynthetic ? 0 : (folioDerivedStats.health ?? 30),
+        vitality: folioDerivedStats.isSynthetic ? 0 : (folioDerivedStats.vitality ?? 30),
+        structure: folioDerivedStats.structure ?? 60,
+        toughness: folioDerivedStats.toughness ?? 0,
+        armorDR: folioDerivedStats.armorDR ?? 0,
+        defense_dc: folioDerivedStats.defenseDC ?? 10,
+        defense: folioDerivedStats.defenseDC ?? 10
+      } : {
+        health: String(calculatedHealth),
+        vitality: String(calculatedVitality),
+        structure: String(combatBlock.structurePoints ?? 0),
+        structurePoints: String(combatBlock.structurePoints ?? 0),
+        toughness: String(calculatedToughness),
+        armorDR: String(effectiveArmorDR),
+        defense_dc: String(calculatedDefense),
+        defense: String(calculatedDefense)
+      }),
       attack_bonus: String(calculatedAttackBonus),
       attackBonus: String(calculatedAttackBonus),
       actions: String(combatBlock.actionsPerRound ?? 1),
@@ -509,19 +594,21 @@ export const ModularCharacterAssembler = ({
       isReadyForVtt: true
     };
 
-    PRIMARY_ATTR_SCHEMA.forEach(({ attrKey, sub }) => {
-      batchPatch[attrKey] = String(folioPersona[attrKey] ?? 0);
-      batchPatch[sub.attrKey] = String(folioPersona[sub.attrKey] ?? 2);
-      if (sub.attrKey === 'attr-will') {
-        batchPatch['attr-willpower'] = String(folioPersona[sub.attrKey] ?? 2);
-      } else if (sub.attrKey === 'attr-logic') {
-        batchPatch['attr-reason'] = String(folioPersona[sub.attrKey] ?? 2);
-      }
-    });
+    if (!isFolioMode) {
+      PRIMARY_ATTR_SCHEMA.forEach(({ attrKey, sub }) => {
+        batchPatch[attrKey] = String(folioPersona[attrKey] ?? 0);
+        batchPatch[sub.attrKey] = String(folioPersona[sub.attrKey] ?? 2);
+        if (sub.attrKey === 'attr-will') {
+          batchPatch['attr-willpower'] = String(folioPersona[sub.attrKey] ?? 2);
+        } else if (sub.attrKey === 'attr-logic') {
+          batchPatch['attr-reason'] = String(folioPersona[sub.attrKey] ?? 2);
+        }
+      });
 
-    CANONICAL_SKILLS_REGISTRY.forEach((sk) => {
-      batchPatch[`skill-${sk.id}-rank`] = folioPersona[`skill-${sk.id}-rank`] ?? 0;
-    });
+      CANONICAL_SKILLS_REGISTRY.forEach((sk) => {
+        batchPatch[`skill-${sk.id}-rank`] = folioPersona[`skill-${sk.id}-rank`] ?? 0;
+      });
+    }
 
     return { fullConfig, folioPersona, vttUnit, batchPatch };
   };
@@ -1327,21 +1414,26 @@ Respond in JSON format:
       {/* Real-Time Calculated Vitals Strip & Auto-Sync Status */}
       <div className="p-3 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border border-cyan-500/50 rounded-xl flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-4 flex-wrap">
+          {useFolioVitals && (
+            <span className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-cyan-950/90 border border-cyan-500/50 text-cyan-300">
+              Folio Vitals
+            </span>
+          )}
           {/* Health / Structure */}
           <div className="flex items-center gap-1.5">
             <Heart size={14} className="text-rose-400" />
             <span className="text-[10px] font-mono uppercase text-slate-400">
-              {isSyntheticSpecies ? 'Structure:' : 'Health:'}
+              {displayIsSynthetic ? 'Structure:' : 'Health:'}
             </span>
-            <span className="text-xs font-mono font-extrabold text-rose-300">{calculatedHealth}</span>
+            <span className="text-xs font-mono font-extrabold text-rose-300">{displayHealth}</span>
           </div>
 
           {/* Vitality */}
-          {!isSyntheticSpecies && (
+          {!displayIsSynthetic && (
             <div className="flex items-center gap-1.5">
               <Zap size={14} className="text-cyan-400" />
               <span className="text-[10px] font-mono uppercase text-slate-400">Vitality:</span>
-              <span className="text-xs font-mono font-extrabold text-cyan-300">{calculatedVitality}</span>
+              <span className="text-xs font-mono font-extrabold text-cyan-300">{displayVitality}</span>
             </div>
           )}
 
@@ -1349,7 +1441,7 @@ Respond in JSON format:
           <div className="flex items-center gap-1.5">
             <Shield size={14} className="text-amber-400" />
             <span className="text-[10px] font-mono uppercase text-slate-400">Defense DC:</span>
-            <span className="text-xs font-mono font-extrabold text-amber-300">{calculatedDefense}</span>
+            <span className="text-xs font-mono font-extrabold text-amber-300">{displayDefense}</span>
           </div>
 
           {/* Attack Bonus */}
@@ -1357,7 +1449,7 @@ Respond in JSON format:
             <Crosshair size={14} className="text-purple-400" />
             <span className="text-[10px] font-mono uppercase text-slate-400">Atk / Dmg:</span>
             <span className="text-xs font-mono font-extrabold text-purple-300">
-              +{calculatedAttackBonus} ({calculatedBaseDamageDice})
+              +{displayAttackBonus} ({displayDamageDice})
             </span>
           </div>
 
@@ -1366,7 +1458,7 @@ Respond in JSON format:
             <Activity size={14} className="text-emerald-400" />
             <span className="text-[10px] font-mono uppercase text-slate-400">DR / Act:</span>
             <span className="text-xs font-mono font-extrabold text-emerald-300">
-              DR {effectiveArmorDR}+{calculatedToughness} • {combatBlock.actionsPerRound ?? 1} Act
+              DR {displayArmorDR}+{displayToughness} • {combatBlock.actionsPerRound ?? 1} Act
             </span>
           </div>
         </div>

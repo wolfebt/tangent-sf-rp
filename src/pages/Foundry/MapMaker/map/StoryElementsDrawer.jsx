@@ -14,13 +14,19 @@ import { getTypePillStyle, normalizeElementType } from '../../ElementForge/eleme
 import {
   SOURCE_LABELS,
   extractElementsCatalogFacets,
-  filterAndSortElements
+  filterAndSortElements,
+  getElementSourceCollection,
+  groupElementsBySource
 } from '../../Weaver/tabs/elementsCatalogFilters';
 import {
   AdeCortexSearchToggleButton,
   AdeCortexSearchFilterDrawer,
   AdeCortexActiveFilterGems
 } from '../../components/AdeCortexSearchFilterBar';
+import {
+  AdeGroupBySourceToggleButton,
+  AdeSourceGroupSection
+} from '../../components/AdeSourceGroupSection';
 
 export const ADE_ELEMENT_SLOTS = [
   { id: 'Scene', label: 'Scenes & Rooms', icon: MapPin, color: 'text-rose-400', category: 'Scene' },
@@ -58,6 +64,7 @@ export const StoryElementsDrawer = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchDrawerOpen, setIsSearchDrawerOpen] = useState(true);
   const [filterSources, setFilterSources] = useState([]);
+  const [filterSourceCollections, setFilterSourceCollections] = useState([]);
   const [filterSubtypes, setFilterSubtypes] = useState([]);
   const [filterTLs, setFilterTLs] = useState([]);
   const [filterMLs, setFilterMLs] = useState([]);
@@ -65,6 +72,26 @@ export const StoryElementsDrawer = ({
   const [filterDirectives, setFilterDirectives] = useState([]);
   const [filterRailguards, setFilterRailguards] = useState([]);
   const [sortBy, setSortBy] = useState('name_asc');
+  const [groupBySource, setGroupBySource] = useState(() => {
+    try {
+      return localStorage.getItem('tangent_ade_map_elements_group_by_source') === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const handleToggleGroupBySource = () => {
+    setGroupBySource((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('tangent_ade_map_elements_group_by_source', String(next));
+      } catch {}
+      return next;
+    });
+  };
+  const [collapsedGroups, setCollapsedGroups] = useState({});
+  const toggleGroupCollapse = useCallback((groupId) => {
+    setCollapsedGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
+  }, []);
 
   const toggleFacetValue = useCallback((setter, value) => {
     setter((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
@@ -73,6 +100,7 @@ export const StoryElementsDrawer = ({
   const clearAllDrawerFilters = useCallback(() => {
     setSearchQuery('');
     setFilterSources([]);
+    setFilterSourceCollections([]);
     setFilterSubtypes([]);
     setFilterTLs([]);
     setFilterMLs([]);
@@ -160,6 +188,7 @@ export const StoryElementsDrawer = ({
       filterAndSortElements(slotElements, {
         search: searchQuery,
         filterSources,
+        filterSourceCollections,
         filterSubtypes,
         filterTLs,
         filterMLs,
@@ -172,6 +201,7 @@ export const StoryElementsDrawer = ({
       slotElements,
       searchQuery,
       filterSources,
+      filterSourceCollections,
       filterSubtypes,
       filterTLs,
       filterMLs,
@@ -180,6 +210,11 @@ export const StoryElementsDrawer = ({
       filterRailguards,
       sortBy
     ]
+  );
+
+  const groupedElements = useMemo(
+    () => (groupBySource ? groupElementsBySource(filteredElements) : []),
+    [groupBySource, filteredElements]
   );
 
   const drawerFacetSections = useMemo(
@@ -193,6 +228,16 @@ export const StoryElementsDrawer = ({
         selected: filterSources,
         onToggle: (id) => toggleFacetValue(setFilterSources, id),
         onClear: () => setFilterSources([])
+      },
+      {
+        id: 'sourceCollections',
+        label: 'Source Collection',
+        type: 'checkboxes',
+        tone: 'amber',
+        options: drawerFacets.sourceCollections || [],
+        selected: filterSourceCollections,
+        onToggle: (id) => toggleFacetValue(setFilterSourceCollections, id),
+        onClear: () => setFilterSourceCollections([])
       },
       {
         id: 'subtypes',
@@ -269,6 +314,7 @@ export const StoryElementsDrawer = ({
     [
       drawerFacets,
       filterSources,
+      filterSourceCollections,
       filterSubtypes,
       filterTLs,
       filterMLs,
@@ -281,6 +327,7 @@ export const StoryElementsDrawer = ({
 
   const activePopoverFacetCount =
     filterSources.length +
+    filterSourceCollections.length +
     filterSubtypes.length +
     filterTLs.length +
     filterMLs.length +
@@ -308,6 +355,15 @@ export const StoryElementsDrawer = ({
         tone: 'cyan',
         removeAriaLabel: `Remove source filter ${SOURCE_LABELS[src] || src}`,
         onRemove: () => toggleFacetValue(setFilterSources, src)
+      });
+    });
+    filterSourceCollections.forEach((col) => {
+      gems.push({
+        key: `col_${col}`,
+        label: col,
+        tone: 'amber',
+        removeAriaLabel: `Remove collection filter ${col}`,
+        onRemove: () => toggleFacetValue(setFilterSourceCollections, col)
       });
     });
     filterSubtypes.forEach((sub) => {
@@ -369,6 +425,7 @@ export const StoryElementsDrawer = ({
     hasSearchQuery,
     searchQuery,
     filterSources,
+    filterSourceCollections,
     filterSubtypes,
     filterTLs,
     filterMLs,
@@ -438,6 +495,12 @@ export const StoryElementsDrawer = ({
             controlsId="map-elements-search-drawer"
             compact
           />
+          <AdeGroupBySourceToggleButton
+            isGrouped={groupBySource}
+            onToggle={handleToggleGroupBySource}
+            accent="cyan"
+            compact
+          />
           <button
             type="button"
             onClick={() => setShowDrawer(false)}
@@ -469,6 +532,7 @@ export const StoryElementsDrawer = ({
           sortOptions={[
             { value: 'name_asc', label: 'Name (A–Z)' },
             { value: 'name_desc', label: 'Name (Z–A)' },
+            { value: 'source_group', label: 'Source Group' },
             { value: 'tl_desc', label: 'TL ↓' },
             { value: 'ml_desc', label: 'ML ↓' }
           ]}
@@ -521,24 +585,10 @@ export const StoryElementsDrawer = ({
 
       {/* Elements List */}
       <div className="flex-1 overflow-y-auto p-3 space-y-2 max-h-[480px] scrollbar-thin" data-no-drag>
-        {filteredElements.length === 0 ? (
-          <div className="py-8 text-center text-slate-500 font-mono text-xs flex flex-col items-center gap-3">
-            <BookOpen size={24} className="opacity-40 text-cyan-400" />
-            <p>No story elements found in this slot.</p>
-            {activeSlot !== 'all' && (
-              <button
-                type="button"
-                onClick={() => handleCreateQuickPreset(activeSlot)}
-                className="px-3 py-1.5 rounded-xl bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/50 text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer transition-all shadow-md"
-              >
-                <Plus size={13} />
-                <span>Create Preset {activeSlot}</span>
-              </button>
-            )}
-          </div>
-        ) : (
-          filteredElements.map((item) => {
+        {(() => {
+          const renderDrawerCard = (item) => {
             const pillStyle = getTypePillStyle(item.type || 'Custom');
+            const sourceCol = getElementSourceCollection(item);
 
             return (
               <div
@@ -564,10 +614,15 @@ export const StoryElementsDrawer = ({
                     </span>
                   </div>
 
-                  <div className="pl-5">
+                  <div className="pl-5 flex flex-wrap items-center gap-1">
                     <span className={`inline-block text-[10px] px-2 py-0.5 rounded-full border font-mono font-bold uppercase tracking-wider ${pillStyle}`}>
                       {item.type || 'Element'}
                     </span>
+                    {sourceCol && (
+                      <span className="inline-block text-[9px] px-1.5 py-0.5 rounded-full bg-amber-950/80 border border-amber-500/40 text-amber-300 font-mono font-bold">
+                        {sourceCol}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -585,7 +640,6 @@ export const StoryElementsDrawer = ({
                   </span>
 
                   <div className="flex items-center gap-1.5">
-                    {/* Inspect button */}
                     <button
                       type="button"
                       onClick={() => onInspectElement?.(item)}
@@ -596,7 +650,6 @@ export const StoryElementsDrawer = ({
                       <span>Inspect</span>
                     </button>
 
-                    {/* Summon to center */}
                     <button
                       type="button"
                       onClick={() => {
@@ -613,8 +666,49 @@ export const StoryElementsDrawer = ({
                 </div>
               </div>
             );
-          })
-        )}
+          };
+
+          if (filteredElements.length === 0) {
+            return (
+              <div className="py-8 text-center text-slate-500 font-mono text-xs flex flex-col items-center gap-3">
+                <BookOpen size={24} className="opacity-40 text-cyan-400" />
+                <p>No story elements found in this slot.</p>
+                {activeSlot !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => handleCreateQuickPreset(activeSlot)}
+                    className="px-3 py-1.5 rounded-xl bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/50 text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer transition-all shadow-md"
+                  >
+                    <Plus size={13} />
+                    <span>Create Preset {activeSlot}</span>
+                  </button>
+                )}
+              </div>
+            );
+          }
+
+          if (groupBySource) {
+            return (
+              <div className="space-y-2.5">
+                {groupedElements.map((grp) => (
+                  <AdeSourceGroupSection
+                    key={grp.id}
+                    group={grp}
+                    compact
+                    isCollapsed={Boolean(collapsedGroups[grp.id])}
+                    onToggleCollapse={() => toggleGroupCollapse(grp.id)}
+                  >
+                    <div className="space-y-2">
+                      {grp.items.map((item) => renderDrawerCard(item))}
+                    </div>
+                  </AdeSourceGroupSection>
+                ))}
+              </div>
+            );
+          }
+
+          return filteredElements.map((item) => renderDrawerCard(item));
+        })()}
       </div>
 
       {/* Footer Info */}

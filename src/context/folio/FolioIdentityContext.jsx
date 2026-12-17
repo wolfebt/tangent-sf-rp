@@ -493,6 +493,9 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     });
   });
 
+  const characterDataRef = useRef(characterData);
+  characterDataRef.current = characterData;
+
   const [personaRoster, setPersonaRoster] = useState(() => {
     try {
       const tombstones = getFolioTombstones();
@@ -527,6 +530,9 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   // ─────────────────────────────────────────────────────────────
   const isInitialCloudSyncCompleteRef = useRef(false);
   const cloudSaveTimeoutRef = useRef(null);
+  const pendingCloudWritesRef = useRef(new Map());
+  const cloudWriteSeqRef = useRef(0);
+  const [pendingSaveTick, setPendingSaveTick] = useState(0);
 
   // Debounced auto-sync to Firestore for active character edits
   const saveToCloudDebounced = useCallback((targetData) => {
@@ -540,12 +546,18 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       return;
     }
 
+    const seq = ++cloudWriteSeqRef.current;
+    pendingCloudWritesRef.current.set(docId, seq);
+
     if (cloudSaveTimeoutRef.current) {
       clearTimeout(cloudSaveTimeoutRef.current);
     }
 
     cloudSaveTimeoutRef.current = setTimeout(async () => {
       if (isFirestoreQuotaExhausted()) {
+        if (pendingCloudWritesRef.current.get(docId) === seq) {
+          pendingCloudWritesRef.current.delete(docId);
+        }
         setCloudSaveStatus('saved');
         return;
       }
@@ -557,7 +569,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
           'character-doc-id': docId,
           ownerUid: user.uid,
           _cloudSynced: true,
-          updatedAt: new Date().toISOString()
+          updatedAt: targetData.updatedAt || new Date().toISOString()
         }, typeof window !== 'undefined' ? localStorage.getItem('userHandle') : '', user);
         const cloudPayload = packPersonaForCloud(finalized, { docId, ownerUid: user.uid });
         await setDoc(ref, cloudPayload);
@@ -569,6 +581,10 @@ export const FolioIdentitySliceProvider = ({ children }) => {
           return;
         }
         setCloudSaveStatus('error');
+      } finally {
+        if (pendingCloudWritesRef.current.get(docId) === seq) {
+          pendingCloudWritesRef.current.delete(docId);
+        }
       }
     }, 1200);
   }, []);
@@ -664,7 +680,15 @@ export const FolioIdentitySliceProvider = ({ children }) => {
         console.warn('[FolioIdentity] Error reconciling local drafts:', e);
       }
 
-      // D. Update Persona Roster State and persist to local cache
+      // D. Update Persona Roster State and persist to local cache (preserving pending local writes)
+      const activeLocal = characterDataRef.current;
+      const activeLocalId = activeLocal ? (activeLocal['character-doc-id'] || activeLocal.id) : null;
+      if (activeLocalId && pendingCloudWritesRef.current.has(activeLocalId)) {
+        const localIdx = mergedRoster.findIndex(p => p['character-doc-id'] === activeLocalId || p.id === activeLocalId);
+        if (localIdx >= 0) {
+          mergedRoster[localIdx] = { ...mergedRoster[localIdx], ...activeLocal };
+        }
+      }
       setPersonaRoster(mergedRoster);
       StorageService.setItem('personaRoster', mergedRoster);
       try {
@@ -703,8 +727,16 @@ export const FolioIdentitySliceProvider = ({ children }) => {
         }
 
         // If the active character is in the cloud roster, update with latest cloud state
+        // unless a local debounced/in-flight write is pending or cloud snapshot is older than local state.
         const matching = curDocId ? mergedRoster.find(p => p['character-doc-id'] === curDocId || p.id === curDocId) : null;
         if (matching) {
+          const hasPendingLocalWrite = Boolean(curDocId && pendingCloudWritesRef.current.has(curDocId));
+          const curTs = Date.parse(cur?.updatedAt || '');
+          const cloudTs = Date.parse(matching?.updatedAt || '');
+          const isCloudStale = Number.isFinite(curTs) && Number.isFinite(cloudTs) && cloudTs < curTs;
+          if (hasPendingLocalWrite || isCloudStale) {
+            return cur;
+          }
           const merged = sanitizeSubAttributes(sanitizeCharacterSkills({ ...cur, ...matching }));
           StorageService.setItem('personaFolioData', merged);
           try {
@@ -758,34 +790,26 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     };
   }, [currentUser]);
 
-  const triggerSave = useCallback((overrideData = null) => {
-    // Guard against DOM / React Events (e.g. onBlur={triggerSave}) being passed as overrideData
-    const isEvent = Boolean(
-      overrideData && (
-        typeof overrideData.preventDefault === 'function' ||
-        typeof overrideData.stopPropagation === 'function' ||
-        overrideData.nativeEvent !== undefined ||
-        overrideData.target !== undefined ||
-        overrideData._reactName !== undefined
-      )
-    );
-    const target = (!isEvent && overrideData && typeof overrideData === 'object') ? overrideData : characterData;
-    if (!target || typeof target !== 'object' || isEvent) return;
-    if (isReadOnlyRef.current && (!overrideData || isEvent)) return;
-
-    const docId = target['character-doc-id'] || target.id;
+  const performSave = useCallback((rawTarget) => {
+    if (!rawTarget || typeof rawTarget !== 'object') return;
+    const docId = rawTarget['character-doc-id'] || rawTarget.id;
     if (!docId) return;
 
-    // CRITICAL: Block save if target persona is tombstoned / deleted or an empty template
+    // CRITICAL: Block save if target persona is tombstoned / deleted
     const tombstones = getFolioTombstones();
-    if (isFolioPersonaDeleted(target, tombstones) || isFolioPersonaDeleted(docId, tombstones)) {
+    if (isFolioPersonaDeleted(rawTarget, tombstones) || isFolioPersonaDeleted(docId, tombstones)) {
       return;
     }
 
+    const stamped = {
+      ...rawTarget,
+      updatedAt: new Date().toISOString()
+    };
+
     try {
-      StorageService.setItem('personaFolioData', target);
-      localStorage.setItem('personaFolioData', JSON.stringify(target));
-      localStorage.setItem('tangent_folio_character', JSON.stringify(target));
+      StorageService.setItem('personaFolioData', stamped);
+      localStorage.setItem('personaFolioData', JSON.stringify(stamped));
+      localStorage.setItem('tangent_folio_character', JSON.stringify(stamped));
       setLastSavedTime(new Date());
     } catch (e) {
       console.warn('[FolioIdentity] Local save failed:', e);
@@ -798,11 +822,10 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       let next;
       if (idx >= 0) {
         next = [...cleanPrev];
-        next[idx] = { ...cleanPrev[idx], ...target };
+        next[idx] = { ...cleanPrev[idx], ...stamped };
       } else {
-        const hasContent = Boolean(target['char-name'] || target['char-species'] || target['char-archetype'] || target['char-occu']);
-        if (!hasContent || isPersonaEmptyTemplate(target)) return cleanPrev;
-        next = [...cleanPrev, target];
+        if (isPersonaEmptyTemplate(stamped)) return cleanPrev;
+        next = [...cleanPrev, stamped];
       }
       StorageService.setItem('personaRoster', next);
       try {
@@ -812,10 +835,40 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       return next;
     });
 
-    if (!isPersonaEmptyTemplate(target)) {
-      saveToCloudDebounced(target);
+    if (!isPersonaEmptyTemplate(stamped)) {
+      saveToCloudDebounced(stamped);
     }
-  }, [characterData, saveToCloudDebounced]);
+  }, [saveToCloudDebounced]);
+
+  useEffect(() => {
+    if (pendingSaveTick <= 0) return;
+    if (isReadOnlyRef.current) return;
+    performSave(characterDataRef.current);
+  }, [pendingSaveTick, performSave]);
+
+  const triggerSave = useCallback((overrideData = null) => {
+    // Guard against DOM / React Events (e.g. onBlur={triggerSave}) being passed as overrideData
+    const isEvent = Boolean(
+      overrideData && (
+        typeof overrideData.preventDefault === 'function' ||
+        typeof overrideData.stopPropagation === 'function' ||
+        overrideData.nativeEvent !== undefined ||
+        overrideData.target !== undefined ||
+        overrideData._reactName !== undefined
+      )
+    );
+    if (isEvent) return;
+    if (isReadOnlyRef.current && !overrideData) return;
+
+    if (overrideData && typeof overrideData === 'object') {
+      performSave(overrideData);
+      return;
+    }
+
+    // Schedule post-commit save so callers invoking setCharacterData(...) followed by triggerSave()
+    // always persist the latest committed characterData rather than a stale closure.
+    setPendingSaveTick(t => t + 1);
+  }, [performSave]);
 
   // Auto-heal legacy baked species modifiers, residual archetype attributes, polluted skill keys, and corrupted trait slugs/descriptions on live state / HMR reload
   useEffect(() => {
@@ -1059,6 +1112,8 @@ export const FolioIdentitySliceProvider = ({ children }) => {
 
     if (user?.uid) {
       setCloudSaveStatus('saving');
+      const seq = ++cloudWriteSeqRef.current;
+      pendingCloudWritesRef.current.set(docId, seq);
       try {
         const ref = doc(db, 'users', user.uid, 'personas', docId);
         const cloudPayload = packPersonaForCloud(finalized, { docId, ownerUid: user.uid });
@@ -1068,6 +1123,10 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       } catch (err) {
         console.warn('[FolioIdentity] Cloud save error:', err);
         setCloudSaveStatus('error');
+      } finally {
+        if (pendingCloudWritesRef.current.get(docId) === seq) {
+          pendingCloudWritesRef.current.delete(docId);
+        }
       }
     } else {
       setCloudSaveStatus('offline');

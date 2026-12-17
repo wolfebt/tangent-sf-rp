@@ -105,6 +105,8 @@ export const DBMItemModal = ({
   onDuplicate = () => {},
   dbData = {},
   saveEntry = null,
+  moveEntry = null,
+  onCategoryMoved = null,
   devMode = true,
   isAdmin = true
 }) => {
@@ -146,6 +148,8 @@ export const DBMItemModal = ({
       onDuplicate={onDuplicate}
       dbData={dbData}
       saveEntry={saveEntry}
+      moveEntry={moveEntry}
+      onCategoryMoved={onCategoryMoved}
       devMode={devMode}
       isAdmin={isAdmin}
     />

@@ -6,6 +6,7 @@ import { useDBM } from '../../../context/DBMContext';
 import ChatParser from '../../UI/ChatParser';
 import { FOLIO_NARRATIVE_SECTIONS } from '../../../utils/personaBridge';
 import { buildUnifiedAdeCatalog } from '../../../utils/cortexAdeAssetBridge';
+import { getEffectiveSkillBonus } from '../../../utils/combatUtils';
 import AimeThreeTierStack from '../../../pages/Foundry/ElementForge/components/AimeThreeTierStack';
 import { NpcScriptBuilder } from '../../../pages/Foundry/ElementForge/components/NpcScriptBuilder';
 import { AimeGuidanceFlyout } from '../../StoryFoundry/AimeGuidanceFlyout';
@@ -71,7 +72,18 @@ const FOLIO_TO_AIME_KEY_MAP = Object.entries(AIME_TO_FOLIO_KEY_MAP).reduce((acc,
 }, {});
 
 const NarrativeTab = ({ initialSubTab = null }) => {
-  const { characterData, updateField, isLocked, isPlayerOverride, personaRoster, publicCatalog } = useFolio();
+  const {
+    characterData,
+    updateField,
+    updateFields,
+    derivedStats,
+    getAttrTotal,
+    computedModifiers,
+    isLocked,
+    isPlayerOverride,
+    personaRoster,
+    publicCatalog
+  } = useFolio();
   const storyCtx = useStory() || {};
   const dbmCtx = useDBM() || {};
   const isSheetLocked = Boolean(isLocked && !isPlayerOverride);
@@ -118,6 +130,54 @@ const NarrativeTab = ({ initialSubTab = null }) => {
     }
   }, [characterData, updateField]);
 
+  // Canonical Persona Folio derived vitals & defenses for Extended Systems parity
+  const folioDerivedStats = useMemo(() => {
+    const d = characterData || {};
+    const isSynthetic = Boolean(d.isSynthetic ?? d.is_synthetic ?? derivedStats?.isSynthetic ?? false);
+    const agilityTotal = getAttrTotal ? getAttrTotal('attr-agility') : parseInt(d['attr-agility'] || 0, 10);
+    const strengthTotal = getAttrTotal ? getAttrTotal('attr-strength') : parseInt(d['attr-strength'] || 0, 10);
+    const defenseSkillBonus = getEffectiveSkillBonus('combat-defense', d, computedModifiers);
+    const acroSkillBonus = getEffectiveSkillBonus('physical-acrobatics', d, computedModifiers);
+    const meleeSkillBonus = Math.max(
+      getEffectiveSkillBonus('combat-melee', d, computedModifiers),
+      getEffectiveSkillBonus('combat-unarmed', d, computedModifiers),
+      defenseSkillBonus
+    );
+    const combatDefenseMod = (computedModifiers?.combatMods?.['defense-mod'] || 0) + parseInt(d['defense-mod'] || 0, 10);
+    const combatEvasionMod = (computedModifiers?.combatMods?.['evasion-mod'] || 0) + parseInt(d['evasion-mod'] || 0, 10);
+    const defenseDC = 10 + agilityTotal + Math.max(defenseSkillBonus, acroSkillBonus) + combatDefenseMod + combatEvasionMod;
+    const meleeDefense = 10 + Math.max(agilityTotal, strengthTotal) + meleeSkillBonus + combatDefenseMod;
+
+    const health = isSynthetic ? 0 : (derivedStats?.maxHealth ?? parseInt(d.health ?? 30, 10));
+    const vitality = isSynthetic ? 0 : (derivedStats?.maxVitality ?? parseInt(d.vitality ?? 30, 10));
+    const structure = derivedStats?.maxStructure ?? derivedStats?.structure ?? parseInt(d.structure ?? 60, 10);
+    const toughness = derivedStats?.toughness ?? derivedStats?.staminaDR ?? 0;
+    const armorDR = derivedStats?.effectiveArmorRating ?? derivedStats?.armorRating ?? 0;
+    const essence = derivedStats?.maxEssence ?? derivedStats?.calculatedMaxEssence ?? 0;
+    const karma = d.karma ?? derivedStats?.maxKarma ?? 3;
+    const firstAtk = Array.isArray(d.attacks) && d.attacks.length > 0 ? d.attacks[0] : null;
+    const primaryAttackBonus = firstAtk && firstAtk.score !== undefined && firstAtk.score !== ''
+      ? parseInt(String(firstAtk.score).replace(/[^0-9-]/g, ''), 10)
+      : undefined;
+    const primaryDamageDice = firstAtk?.damage || '';
+
+    return {
+      isSynthetic,
+      health,
+      vitality,
+      structure,
+      toughness,
+      armorDR,
+      defenseDC,
+      meleeDefense,
+      essence,
+      karma,
+      maxKarma: derivedStats?.maxKarma ?? 3,
+      primaryAttackBonus: Number.isFinite(primaryAttackBonus) ? primaryAttackBonus : undefined,
+      primaryDamageDice
+    };
+  }, [characterData, derivedStats, getAttrTotal, computedModifiers]);
+
   // Unified fields view for AimeThreeTierStack & NpcScriptBuilder
   const syncedAimeFields = useMemo(() => {
     const d = characterData || {};
@@ -135,9 +195,32 @@ const NarrativeTab = ({ initialSubTab = null }) => {
       relationships: d.keyRelationships || d.relationships || '',
       mcmRole: d.mcmRole || d.competencyRole || 'Tank',
       mcmTier: String(d.mcmTier ?? d.threatTier ?? 3),
-      mcmDesignation: d.mcmDesignation || d.designation || 'Ally'
+      mcmDesignation: d.mcmDesignation || d.designation || 'Ally',
+      'starting-cp': d['starting-cp'] ?? 150,
+      'tech-level': d['tech-level'] ?? d['base-tech-level'] ?? 3,
+      'magic-level': d['magic-level'] ?? d['meta-level'] ?? d['base-meta-level'] ?? 3,
+      'meta-level': d['meta-level'] ?? d['magic-level'] ?? d['base-meta-level'] ?? 3,
+      health: folioDerivedStats.health,
+      vitality: folioDerivedStats.vitality,
+      structure: folioDerivedStats.structure,
+      essence: folioDerivedStats.essence,
+      karma: folioDerivedStats.karma,
+      'plot-points': d['plot-points'] ?? 0,
+      isSynthetic: folioDerivedStats.isSynthetic,
+      toughness: folioDerivedStats.toughness,
+      armorDR: folioDerivedStats.armorDR,
+      defense: folioDerivedStats.defenseDC,
+      defense_dc: folioDerivedStats.defenseDC,
+      ...(getAttrTotal ? {
+        'attr-strength': getAttrTotal('attr-strength'),
+        'attr-agility': getAttrTotal('attr-agility'),
+        'attr-stamina': getAttrTotal('attr-stamina'),
+        'attr-intellect': getAttrTotal('attr-intellect'),
+        'attr-wisdom': getAttrTotal('attr-wisdom'),
+        'attr-charisma': getAttrTotal('attr-charisma')
+      } : {})
     };
-  }, [characterData]);
+  }, [characterData, folioDerivedStats, getAttrTotal]);
 
   // Available ecosystem assets for Layer 3 Asset Hub linking
   const availableElements = useMemo(() => {
@@ -424,6 +507,7 @@ const NarrativeTab = ({ initialSubTab = null }) => {
             elementType="Persona"
             fields={syncedAimeFields}
             onChangeField={handleTextChange}
+            onMergeFields={updateFields}
             guidance={characterData.guidance || {}}
             onChangeGuidance={(nextGuidance) => updateField('guidance', nextGuidance)}
             assetHub={characterData.assetHub || []}
@@ -431,6 +515,8 @@ const NarrativeTab = ({ initialSubTab = null }) => {
             availableElements={availableElements}
             currentElementId={characterData['character-doc-id'] || characterData.id}
             onOpenAimeGuidance={() => setIsAimeGuidanceOpen(true)}
+            isFolioMode={true}
+            folioDerivedStats={folioDerivedStats}
           />
         </div>
       )}

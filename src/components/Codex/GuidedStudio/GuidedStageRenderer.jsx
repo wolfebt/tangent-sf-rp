@@ -87,7 +87,8 @@ export const GuidedStageRenderer = ({
   handleApplySeed,
   onOpenPicker,
   renderFieldControl,
-  renderRelationalGuidance
+  renderRelationalGuidance,
+  collectionSelector = null
 }) => {
   const [showEmbeddedSuite, setShowEmbeddedSuite] = useState(false);
   const [showRawJson, setShowRawJson] = useState(false);
@@ -173,6 +174,8 @@ export const GuidedStageRenderer = ({
             onApplySeed={handleApplySeed}
             isEditMode={isEditMode}
           />
+
+          {collectionSelector}
 
           {specsFields.length > 0 && (
             <div className="p-4 bg-slate-950/70 border border-slate-800 rounded-2xl space-y-4">

@@ -15,7 +15,8 @@ import {
   Flame, 
   Skull,
   ChevronDown,
-  ChevronUp,
+  ChevronRight,
+  SlidersHorizontal,
   Tag,
   Bookmark,
   BookmarkPlus,
@@ -36,12 +37,17 @@ import { useSquad } from '../../context/SquadContext';
 import { PersonaLogService, ACTION_TYPES } from '../../services/personaLogService';
 
 const PRESET_DICE = [
+  { label: 'd2', expr: '1d2' },
+  { label: 'd3', expr: '1d3' },
   { label: 'd4', expr: '1d4' },
+  { label: 'd5', expr: '1d5' },
   { label: 'd6', expr: '1d6' },
   { label: 'd8', expr: '1d8' },
   { label: 'd10', expr: '1d10' },
   { label: 'd12', expr: '1d12' },
   { label: 'd20', expr: '1d20' },
+  { label: 'd50', expr: '1d50' },
+  { label: 'd100', expr: '1d100' },
   { label: '2d10', expr: '2d10' }
 ];
 
@@ -73,7 +79,6 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
   const [fumbleRangeSize, setFumbleRangeSize] = useState(1); // Clamped 1 to 5 (threshold: 1 + fumbleRangeSize)
   const [expandedThreat, setExpandedThreat] = useState(true); // Selected by default: Crit +10 to roll, Fumble = flat -10
   const [targetDC, setTargetDC] = useState('');
-  const [showCustomRollAccordion, setShowCustomRollAccordion] = useState(false);
 
   const STORAGE_KEY_HISTORY = 'tangent_dice_roller_history';
   const STORAGE_KEY_LATEST = 'tangent_dice_roller_latest';
@@ -97,7 +102,8 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
   });
   const outputBlockRef = useRef(null);
   const controlsScrollRef = useRef(null);
-  const savedFormulasRef = useRef(null);
+  const polyhedralDetailsRef = useRef(null);
+  const savedFormulasRef = polyhedralDetailsRef;
   const STORAGE_KEY_POS = 'tangent_dice_roller_pos';
   const STORAGE_KEY_SIZE = 'tangent_dice_roller_size';
 
@@ -669,10 +675,12 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
 
     AudioService.playTerminalBeep(1400, 0.04);
     setSaveNotification(`Saved preset "${newEntry.label}" with all adjustments!`);
-    setShowCustomRollAccordion(true);
+    if (polyhedralDetailsRef.current) {
+      polyhedralDetailsRef.current.open = true;
+    }
 
     setTimeout(() => {
-      savedFormulasRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      polyhedralDetailsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, 60);
 
     if (saveNotificationTimerRef.current) {
@@ -1014,8 +1022,8 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
           </div>
         </div>
 
-        {/* Center: Check Button + Broadcast Pulldown Toggle */}
-        <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center gap-1.5 sm:gap-2 pointer-events-auto">
+        {/* Center: Check Button */}
+        <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-auto">
           <button
             type="button"
             onClick={(e) => {
@@ -1033,22 +1041,30 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
               </span>
             )}
           </button>
+        </div>
 
-          {/* Broadcast Pulldown Toggle (To the right of CHECK) */}
+        {/* Right: Options / Broadcast Pulldown + Window Controls (Maximize/Restore, Close) */}
+        <div className="flex items-center justify-end gap-1.5 pl-2 shrink-0">
           <div className="relative" ref={broadcastMenuRef}>
             <button
               type="button"
               onClick={() => setIsBroadcastMenuOpen(prev => !prev)}
-              className={`h-[32px] sm:h-[34px] px-2 sm:px-2.5 rounded-lg border text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer select-none shrink-0 ${
+              aria-expanded={isBroadcastMenuOpen}
+              aria-haspopup="menu"
+              className={`h-[28px] sm:h-[30px] px-2 sm:px-2.5 rounded-lg border text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer select-none shrink-0 ${
                 broadcastToChat
                   ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/80 shadow-[0_0_12px_rgba(6,182,212,0.4)] hover:bg-cyan-500/30'
-                  : 'bg-slate-900/90 text-slate-400 border-slate-700/80 hover:text-slate-200 hover:border-slate-500 hover:bg-slate-800'
+                  : 'bg-slate-900/90 text-slate-300 border-slate-700/80 hover:text-rose-200 hover:border-slate-500 hover:bg-slate-800'
               }`}
-              title={broadcastToChat ? `Broadcasting: ${selectedChannelName} (Click to open channel selector or mute)` : 'Broadcast is Silent (Click to select channel or enable)'}
+              title={broadcastToChat ? `Broadcasting: ${selectedChannelName} (Click for transmission options)` : 'Options — Transmission mode & channel selector'}
             >
-              <Radio size={13} className={broadcastToChat ? 'text-cyan-400 animate-pulse' : 'text-slate-500'} />
+              {broadcastToChat ? (
+                <Radio size={12} className="text-cyan-400 animate-pulse" />
+              ) : (
+                <SlidersHorizontal size={12} className="text-slate-400" />
+              )}
               <span className="uppercase tracking-wider text-[10px] sm:text-[10.5px]">
-                {broadcastToChat ? 'Broadcast' : 'Silent'}
+                {broadcastToChat ? 'Broadcast' : 'Options'}
               </span>
               <ChevronDown size={12} className={`text-slate-400 transition-transform duration-150 ${isBroadcastMenuOpen ? 'rotate-180 text-cyan-300' : ''}`} />
             </button>
@@ -1056,7 +1072,7 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
             {/* Pulldown Popover */}
             {isBroadcastMenuOpen && (
               <div 
-                className="absolute top-full left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0 mt-1.5 w-72 sm:w-80 max-w-[calc(100vw-32px)] bg-[#0b0f17]/98 border border-cyan-500/40 rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.95),0_0_20px_rgba(6,182,212,0.25)] p-2.5 z-[150] backdrop-blur-xl flex flex-col gap-2 font-sans select-none text-left animate-fade-in"
+                className="absolute top-full right-0 mt-1.5 w-72 sm:w-80 max-w-[calc(100vw-32px)] bg-[#0b0f17]/98 border border-cyan-500/40 rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.95),0_0_20px_rgba(6,182,212,0.25)] p-2.5 z-[150] backdrop-blur-xl flex flex-col gap-2 font-sans select-none text-left animate-fade-in"
               >
                 {/* 1. Transmission Mode: Broadcast / Silent Switch */}
                 <div className="space-y-1">
@@ -1314,10 +1330,7 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
               </div>
             )}
           </div>
-        </div>
 
-        {/* Right: Window Controls (Maximize/Restore, Close) */}
-        <div className="flex items-center justify-end gap-1 pl-2 shrink-0">
           <button 
             type="button"
             onClick={() => setIsMaximized(prev => !prev)} 
@@ -1338,443 +1351,28 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
       </div>
 
       {/* Main Responsive Body:
-          When width is compact (<680px) or on mobile: single-column flex-col with dice roller controls on top (order-1) and output on the bottom (order-2).
-          When width is standard (>=680px): side-by-side flex-row with Output Block on the LEFT (order-1) and Dice Roller on the RIGHT (order-2).
+          When width is compact (<680px) or on mobile: single-column flex-col with Settings on TOP (order-1) and Output on BOTTOM (order-2).
+          When width is standard (>=680px): side-by-side flex-row with Settings on the LEFT (order-1) and Output on the RIGHT (order-2).
       */}
       <div className={`flex flex-1 min-h-0 ${
         isCompactLayout 
           ? 'flex-col overflow-y-auto gap-2' 
           : 'flex-row overflow-hidden gap-3'
       }`}>
-        
-        {/* Attached Output Block: Left side on standard view (order-1), bottom on compact/mobile (order-2) */}
-        <div 
-          ref={outputBlockRef}
-          className={`flex flex-col gap-2.5 ${
-            isCompactLayout
-              ? 'order-2 w-full pt-1.5 border-t border-rose-500/25 shrink-0'
-              : 'order-1 w-[340px] lg:w-[380px] border-r border-rose-500/20 pr-3 h-full min-h-0 shrink-0 overflow-hidden'
-          }`}
-        >
-          {/* Subheader */}
-          <div className="flex items-center justify-between pb-1 border-b border-slate-800 shrink-0">
-            <div className="flex items-center gap-1.5">
-              <Sparkles size={13} className="text-rose-400" />
-              <span className="font-mono font-bold text-xs uppercase tracking-wider text-rose-300">
-                Roll Telemetry & Output
-              </span>
-              {history.length > 0 ? (
-                <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
-                  {history.length} {history.length === 1 ? 'Roll' : 'Rolls'}
-                </span>
-              ) : (
-                <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-cyan-950/60 text-cyan-300 border border-cyan-500/30">
-                  STANDBY
-                </span>
-              )}
-            </div>
 
-            {history.length > 0 && (
-              <button
-                type="button"
-                onClick={handleClearHistory}
-                className="flex items-center gap-1 text-[9px] font-mono text-slate-400 hover:text-rose-400 transition-colors cursor-pointer px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 hover:border-rose-500/40"
-                title="Clear Roll History & Output"
-              >
-                <Trash2 size={11} />
-                <span>Clear</span>
-              </button>
-            )}
-          </div>
-
-          {/* Active / Latest Roll Display - ALWAYS ATTACHED FROM START */}
-          {latestRoll ? (
-            <div className={`p-2.5 rounded-lg border transition-all shrink-0 ${
-              (latestRoll.isCrit || latestRoll.outcome === 'Critical Success')
-                ? 'bg-gradient-to-r from-emerald-950/80 via-slate-950/90 to-slate-950 border-emerald-500/70 shadow-[0_0_15px_rgba(16,185,129,0.25)]'
-                : (latestRoll.isFumble || latestRoll.outcome === 'Critical Failure')
-                ? 'bg-gradient-to-r from-yellow-950/80 via-slate-950/90 to-slate-950 border-yellow-500/70 shadow-[0_0_15px_rgba(234,179,8,0.25)]'
-                : latestRoll.outcome === 'Overwhelming Success'
-                ? 'bg-gradient-to-r from-cyan-950/80 via-slate-950/90 to-slate-950 border-cyan-500/70 shadow-[0_0_15px_rgba(34,211,238,0.2)]'
-                : latestRoll.outcome === 'Catastrophic Failure'
-                ? 'bg-gradient-to-r from-rose-950/80 via-slate-950/90 to-slate-950 border-rose-500/70 shadow-[0_0_15px_rgba(244,63,94,0.2)]'
-                : 'bg-slate-900/90 border-slate-700 text-slate-100'
-            }`}>
-              {/* Header Row: Label + Expression + Outcome Badges Inline */}
-              <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 gap-1.5 mb-1.5 flex-wrap">
-                <div className="flex items-center gap-1.5 truncate">
-                  <span className="font-bold text-slate-200 truncate uppercase">{latestRoll.label || 'Action Check'}</span>
-                  <span className="text-slate-500 text-[9px] font-mono">({latestRoll.expression})</span>
-                </div>
-
-                <div className="flex items-center gap-1 shrink-0">
-                  {latestRoll.advantageDice !== undefined && latestRoll.advantageDice !== 0 && (
-                    <span className={`px-1.5 py-0.2 rounded border text-[9px] font-bold ${
-                      latestRoll.advantageDice > 0
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                        : 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40'
-                    }`}>
-                      {latestRoll.advantageDice > 0 
-                        ? `+${latestRoll.advantageDice} ADV` 
-                        : `${latestRoll.advantageDice} DISADV`}
-                    </span>
-                  )}
-
-                  {/* Flag Extreme Checks 'critical' (green) or 'fumble' (yellow) */}
-                  {(latestRoll.isCrit || latestRoll.outcome === 'Critical Success') ? (
-                    <span className="px-1.5 py-0.2 rounded text-[9px] font-black border bg-emerald-500/20 text-emerald-400 border-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)] animate-pulse">
-                      CRITICAL
-                    </span>
-                  ) : (latestRoll.isFumble || latestRoll.outcome === 'Critical Failure') ? (
-                    <span className="px-1.5 py-0.2 rounded text-[9px] font-black border bg-yellow-500/20 text-yellow-400 border-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.4)] animate-pulse">
-                      FUMBLE
-                    </span>
-                  ) : latestRoll.outcome ? (
-                    <span className={`px-1.5 py-0.2 rounded text-[9px] font-bold border ${
-                      latestRoll.outcome === 'Overwhelming Success'
-                        ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.3)]'
-                        : latestRoll.outcome === 'Catastrophic Failure'
-                        ? 'bg-rose-500/20 text-rose-300 border-rose-400'
-                        : latestRoll.outcome === 'Success'
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                        : 'bg-slate-800 text-slate-300 border-slate-700'
-                    }`}>
-                      {latestRoll.outcome.toUpperCase()}
-                    </span>
-                  ) : null}
-                </div>
-              </div>
-
-              {/* Core Result Row: Score & DC on Left, Dice Pool on Right */}
-              <div className="flex items-center justify-between gap-2.5 py-1 px-2 bg-slate-950/60 rounded border border-slate-800/60 mb-1.5">
-                <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className={`text-2xl font-black font-mono tracking-tight leading-none ${
-                    (latestRoll.isCrit || latestRoll.outcome === 'Critical Success')
-                      ? 'text-emerald-300'
-                      : (latestRoll.isFumble || latestRoll.outcome === 'Critical Failure')
-                      ? 'text-yellow-400'
-                      : 'text-white'
-                  }`}>
-                    {latestRoll.finalTotal ?? latestRoll.total}
-                  </span>
-                  {latestRoll.targetDC !== null && latestRoll.targetDC !== undefined && latestRoll.targetDC !== '' ? (
-                    <div className="flex items-center gap-1.5 font-mono">
-                      <span className="text-[10px] text-slate-400">vs DC {latestRoll.targetDC}</span>
-                      <span className={`px-1.5 py-0.5 rounded font-black uppercase tracking-wider text-[9px] border leading-none ${
-                        (latestRoll.isCrit || latestRoll.outcome === 'Critical Success')
-                          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)] animate-pulse'
-                          : (latestRoll.isFumble || latestRoll.outcome === 'Critical Failure')
-                          ? 'bg-yellow-500/20 text-yellow-400 border-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.4)] animate-pulse'
-                          : (latestRoll.outcome ? latestRoll.outcome.includes('Success') : latestRoll.isSuccess)
-                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                          : 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                      }`}>
-                        {(latestRoll.isCrit || latestRoll.outcome === 'Critical Success')
-                          ? 'CRITICAL' 
-                          : (latestRoll.isFumble || latestRoll.outcome === 'Critical Failure')
-                          ? 'FUMBLE' 
-                          : (latestRoll.outcome ? latestRoll.outcome.includes('Success') : latestRoll.isSuccess) 
-                          ? 'SUCCESS' 
-                          : 'FAILURE'}
-                        {latestRoll.margin !== null && latestRoll.margin !== undefined && (
-                          <span className="opacity-80 ml-1">({latestRoll.margin >= 0 ? `+${latestRoll.margin}` : latestRoll.margin})</span>
-                        )}
-                      </span>
-                    </div>
-                  ) : (
-                    /* When no DC is set, flag extreme checks right beside the score */
-                    ((latestRoll.isCrit || latestRoll.outcome === 'Critical Success') || (latestRoll.isFumble || latestRoll.outcome === 'Critical Failure')) && (
-                      <span className={`px-1.5 py-0.5 rounded font-black uppercase tracking-wider text-[9px] border leading-none ${
-                        (latestRoll.isCrit || latestRoll.outcome === 'Critical Success')
-                          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)] animate-pulse'
-                          : 'bg-yellow-500/20 text-yellow-400 border-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.4)] animate-pulse'
-                      }`}>
-                        {(latestRoll.isCrit || latestRoll.outcome === 'Critical Success') ? 'CRITICAL' : 'FUMBLE'}
-                      </span>
-                    )
-                  )}
-                </div>
-
-                {/* Compact Dice Pool Badges */}
-                {latestRoll.dicePool && latestRoll.dicePool.length > 0 && (
-                  <div className="flex items-center gap-1 flex-wrap justify-end">
-                    <span className="text-[9px] font-mono text-slate-500 uppercase tracking-tight mr-0.5">Pool:</span>
-                    {(() => {
-                      const keptCounts = {};
-                      (latestRoll.keptDice || []).forEach(k => {
-                        keptCounts[k] = (keptCounts[k] || 0) + 1;
-                      });
-
-                      const isCritRoll = latestRoll.isCrit || latestRoll.outcome === 'Critical Success';
-                      const isFumbleRoll = latestRoll.isFumble || latestRoll.outcome === 'Critical Failure';
-
-                      return latestRoll.dicePool.map((val, idx) => {
-                        let isKept = false;
-                        if (keptCounts[val] && keptCounts[val] > 0) {
-                          isKept = true;
-                          keptCounts[val]--;
-                        }
-
-                        return (
-                          <span
-                            key={idx}
-                            className={`px-1.5 py-0.5 rounded text-[11px] font-bold font-mono transition-all border flex items-center gap-0.5 ${
-                              isKept
-                                ? (isCritRoll
-                                    ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200 shadow-[0_0_8px_rgba(16,185,129,0.35)]'
-                                    : isFumbleRoll
-                                    ? 'bg-yellow-500/25 border-yellow-500 text-yellow-200 shadow-[0_0_8px_rgba(234,179,8,0.35)]'
-                                    : 'bg-rose-500/25 border-rose-400 text-rose-200 shadow-[0_0_6px_rgba(244,63,94,0.25)]')
-                                : 'bg-slate-900/60 border-slate-800 text-slate-500 opacity-40 line-through'
-                            }`}
-                            title={isKept ? 'Kept Die' : 'Dropped Die'}
-                          >
-                            <span>{val}</span>
-                            {isKept && latestRoll.dicePool.length > 1 && (
-                              <span className="text-[7.5px] uppercase tracking-tighter opacity-75">K</span>
-                            )}
-                          </span>
-                        );
-                      });
-                    })()}
-                  </div>
-                )}
-              </div>
-
-              {/* Telemetry Breakdown Strip */}
-              <div className="flex items-center justify-center gap-2 text-[9.5px] font-mono text-slate-300 py-0.5 px-2 bg-slate-950/40 rounded border border-slate-800/40 flex-wrap">
-                <span>Natural: <strong className={latestRoll.isCrit ? 'text-emerald-400' : latestRoll.isFumble ? 'text-yellow-400' : 'text-cyan-300'}>{latestRoll.naturalTotal ?? (latestRoll.keptDice ? latestRoll.keptDice[0] + (latestRoll.keptDice[1] || 0) : '-')}</strong></span>
-                <span className="text-slate-600">•</span>
-                <span>Mod: <strong className="text-rose-300">{latestRoll.appliedModifier >= 0 ? `+${latestRoll.appliedModifier}` : latestRoll.appliedModifier}</strong></span>
-                <span className="text-slate-600">•</span>
-                <span>Crit: <strong className="text-emerald-400">&ge;{latestRoll.critThreshold}</strong></span>
-                <span className="text-slate-600">•</span>
-                <span>Fumble: <strong className="text-yellow-400">&le;{latestRoll.fumbleThreshold}</strong></span>
-              </div>
-
-              {/* Roll Odds Telemetry Strip */}
-              {(latestRoll.odds || currentOdds) && (
-                <div className="flex items-center justify-between text-[9px] font-mono py-0.5 px-2 bg-slate-950/60 rounded border border-slate-800/60 text-slate-300">
-                  <span className="text-rose-400 font-bold uppercase tracking-wider flex items-center gap-1">
-                    <Percent size={9} className="text-rose-400" />
-                    <span>Roll Odds:</span>
-                  </span>
-                  <div className="flex items-center gap-2">
-                    {(latestRoll.odds?.hasDC || (latestRoll.targetDC !== null && latestRoll.targetDC !== undefined && latestRoll.targetDC !== '')) && (
-                      <>
-                        <span>Pass: <strong className="text-emerald-400">{latestRoll.odds?.successRate ?? currentOdds.successRate ?? '-'}</strong></span>
-                        <span className="text-slate-600">•</span>
-                      </>
-                    )}
-                    <span>Crit: <strong className="text-emerald-400">{latestRoll.odds?.critRate ?? currentOdds.critRate}</strong></span>
-                    <span className="text-slate-600">•</span>
-                    <span>Fumble: <strong className="text-yellow-400">{latestRoll.odds?.fumbleRate ?? currentOdds.fumbleRate}</strong></span>
-                  </div>
-                </div>
-              )}
-
-              {/* Slim Reroll Button */}
-              <button
-                type="button"
-                onClick={() => handleRoll(latestRoll.expression, latestRoll.advantageDice ?? 0, {
-                  critRangeSize: latestRoll.critRangeSize ?? critRangeSize,
-                  fumbleRangeSize: latestRoll.fumbleRangeSize ?? fumbleRangeSize,
-                  expandedThreat: latestRoll.expandedThreat ?? expandedThreat
-                })}
-                className="mt-1.5 w-full py-1 bg-rose-950/40 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 hover:text-rose-200 rounded text-[9.5px] font-mono font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                title="Reroll this check"
-              >
-                <RotateCcw size={11} />
-                <span>Reroll Check</span>
-              </button>
-            </div>
-          ) : (
-            /* Standby Attached Output Block */
-            <div className="p-3 rounded-lg border border-slate-800 bg-slate-950/70 space-y-2 shrink-0">
-              <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                <div className="flex items-center gap-1.5 truncate">
-                  <span className="font-bold text-slate-200 truncate uppercase">
-                    {checkLabel || 'Action Check'}
-                  </span>
-                  <span className="text-slate-500 text-[9px] font-mono">
-                    ({customExpr || '2d10'})
-                  </span>
-                </div>
-                <span className="px-1.5 py-0.2 rounded text-[9px] font-bold border bg-cyan-950/40 text-cyan-300 border-cyan-500/40">
-                  READY TO ROLL
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between gap-2 py-1 px-2.5 bg-slate-900/60 rounded border border-slate-800/80">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-black font-mono tracking-tight text-slate-600 leading-none">
-                    --
-                  </span>
-                  {targetDC !== '' && (
-                    <span className="text-[10px] font-mono text-rose-300/80">
-                      Target: DC {targetDC}
-                    </span>
-                  )}
-                </div>
-                <span className="text-[10px] font-mono text-slate-400">
-                  Pool: {advantageDice > 0 ? `+${advantageDice} Advantage` : advantageDice < 0 ? `${advantageDice} Disadvantage` : '2d10 Standard'}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-center gap-2 text-[9.5px] font-mono text-slate-400 py-0.5 px-2 bg-slate-900/30 rounded border border-slate-800/40 flex-wrap">
-                <span>Net Mod: <strong className="text-rose-300">{totalCalculatedMod >= 0 ? `+${totalCalculatedMod}` : totalCalculatedMod}</strong></span>
-                <span className="text-slate-600">•</span>
-                <span>Crit: <strong className="text-emerald-400">&ge;{currentCritThreshold}</strong></span>
-                <span className="text-slate-600">•</span>
-                <span>Fumble: <strong className="text-yellow-400">&le;{currentFumbleThreshold}</strong></span>
-              </div>
-
-              {/* Standby Odds Forecast */}
-              <div className="flex items-center justify-between text-[9px] font-mono py-1 px-2 bg-slate-900/60 rounded border border-slate-800/60 text-slate-300">
-                <span className="text-rose-400 font-bold uppercase tracking-wider flex items-center gap-1">
-                  <Percent size={10} className="text-rose-400" />
-                  <span>Forecast:</span>
-                </span>
-                <div className="flex items-center gap-2">
-                  <span>Pass: <strong className={currentOdds.hasDC ? 'text-emerald-400' : 'text-slate-500'}>{currentOdds.hasDC ? currentOdds.successRate : 'Set DC'}</strong></span>
-                  <span className="text-slate-600">•</span>
-                  <span>Crit: <strong className="text-emerald-400">{currentOdds.critRate}</strong></span>
-                  <span className="text-slate-600">•</span>
-                  <span>Fumble: <strong className="text-yellow-400">{currentOdds.fumbleRate}</strong></span>
-                </div>
-              </div>
-
-              <div className="text-[9.5px] font-mono text-slate-500 text-center py-1 bg-slate-900/40 rounded border border-slate-800/60">
-                Awaiting roll execution. Tap <strong className="text-rose-400">CHECK</strong> or use polyhedral dice to roll.
-              </div>
-            </div>
-          )}
-
-          {/* Session Rolls Audit / All Rolls List */}
-          <div className="flex flex-col gap-1.5 flex-1 min-h-0">
-            <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-800/60 shrink-0">
-              <span className="font-bold text-rose-400/90 uppercase tracking-wider">
-                All Rolls ({history.length})
-              </span>
-              <span className="text-[9px] text-slate-500">
-                {history.length > 0 ? 'Click to inspect telemetry' : 'None yet'}
-              </span>
-            </div>
-
-            {history.length === 0 ? (
-              <div className={`rounded-lg border border-dashed border-slate-800/80 bg-slate-950/40 text-center text-[10px] font-mono text-slate-500 ${
-                isCompactLayout ? 'p-2.5' : 'flex-1 min-h-[100px] flex items-center justify-center p-3'
-              }`}>
-                No rolls recorded yet. All executed checks will be displayed and stored here.
-              </div>
-            ) : (
-              <div className={`space-y-1.5 pr-1 ${
-                isCompactLayout 
-                  ? 'h-auto' 
-                  : 'flex-1 min-h-0 overflow-y-auto'
-              }`}>
-                {history.map((h, idx) => {
-                  const isSelected = latestRoll && (latestRoll.id === h.id || latestRoll.timestamp === h.timestamp);
-                  const isCrit = h.isCrit || h.outcome === 'Critical Success';
-                  const isFumble = h.isFumble || h.outcome === 'Critical Failure';
-                  return (
-                    <div
-                      key={h.id || h.timestamp || idx}
-                      onClick={() => setLatestRoll(h)}
-                      className={`p-1.5 rounded border transition-all cursor-pointer text-[10px] font-mono ${
-                        isSelected
-                          ? (isCrit
-                              ? 'bg-emerald-950/30 border-emerald-500/60 shadow-sm ring-1 ring-emerald-500/40'
-                              : isFumble
-                              ? 'bg-yellow-950/30 border-yellow-500/60 shadow-sm ring-1 ring-yellow-500/40'
-                              : 'bg-rose-950/30 border-rose-500/60 shadow-sm ring-1 ring-rose-500/30')
-                          : (isCrit
-                              ? 'bg-emerald-950/15 border-emerald-900/40 hover:border-emerald-700/60'
-                              : isFumble
-                              ? 'bg-yellow-950/15 border-yellow-900/40 hover:border-yellow-700/60'
-                              : 'bg-slate-900/60 hover:bg-slate-900 border-slate-800 hover:border-slate-700')
-                      }`}
-                      title="Click to view full telemetry for this roll"
-                    >
-                      <div className="flex items-center justify-between gap-1 mb-0.5">
-                        <div className="flex items-center gap-1.5 truncate">
-                          <span className="text-[9px] text-slate-500 font-bold shrink-0">
-                            #{history.length - idx}
-                          </span>
-                          <span className="font-bold text-slate-200 truncate">
-                            {h.label || 'Action Check'}
-                          </span>
-                          <span className="text-slate-500 text-[8.5px]">
-                            ({h.expression})
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1 shrink-0">
-                          {isCrit ? (
-                            <span className="px-1 py-0.2 rounded text-[8.5px] font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 shadow-[0_0_6px_rgba(16,185,129,0.3)]">
-                              CRITICAL
-                            </span>
-                          ) : isFumble ? (
-                            <span className="px-1 py-0.2 rounded text-[8.5px] font-black bg-yellow-500/20 text-yellow-400 border border-yellow-500/50 shadow-[0_0_6px_rgba(234,179,8,0.3)]">
-                              FUMBLE
-                            </span>
-                          ) : h.outcome ? (
-                            <span className={`px-1 py-0.2 rounded text-[8.5px] font-bold border ${
-                              h.outcome.includes('Success')
-                                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                                : 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                            }`}>
-                              {h.outcome.includes('Success') ? 'PASS' : 'FAIL'}
-                            </span>
-                          ) : null}
-                          <span className={`text-xs font-black font-mono ml-1 ${
-                            isCrit ? 'text-emerald-300' : isFumble ? 'text-yellow-400' : 'text-white'
-                          }`}>
-                            {h.finalTotal ?? h.total}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center justify-between text-[9px] text-slate-400 gap-1">
-                        <div className="truncate flex items-center gap-1">
-                          <span className="text-slate-500">Dice:</span>
-                          <span className={isCrit ? 'text-emerald-300 font-bold' : isFumble ? 'text-yellow-300 font-bold' : ''}>
-                            [{h.keptDice ? h.keptDice.join(', ') : h.rolls?.map(r => r.value).join(', ')}]
-                          </span>
-                          {h.appliedModifier !== undefined && (
-                            <span className="text-slate-500">
-                              Mod: {h.appliedModifier >= 0 ? `+${h.appliedModifier}` : h.appliedModifier}
-                            </span>
-                          )}
-                        </div>
-                        {h.targetDC !== undefined && h.targetDC !== '' && h.targetDC !== null && (
-                          <span className="text-slate-400 shrink-0">vs DC {h.targetDC}</span>
-                        )}
-                        {h.timestamp && (
-                          <span className="text-slate-600 text-[8px] shrink-0">
-                            {new Date(h.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Dice Roller Controls: Top on compact view (order-1), right side on standard view (order-2) */}
+        {/* LEFT COLUMN (Desktop) / TOP (Compact): Dice Roller Settings */}
         <div
           ref={controlsScrollRef}
+          data-testid="dice-settings-column"
           className={`min-w-0 flex flex-col gap-2.5 ${
             isCompactLayout 
               ? 'order-1 w-full shrink-0' 
-              : 'order-2 flex-1 h-full min-h-0 overflow-y-auto pr-1'
+              : 'order-1 flex-[1.12_1_0%] border-r border-rose-500/20 pr-3 h-full min-h-0 overflow-y-auto'
           }`}
         >
 
-          {/* Check Purpose / Chat Identifier Field (Editable) + Save Formula Button */}
-          <div className="flex items-center gap-2 bg-slate-950/70 p-2 rounded-lg border border-slate-800 shrink-0">
+          {/* 1. Check Purpose / Chat Identifier Field (Editable) + Save Formula Button */}
+          <div data-testid="settings-purpose-block" className="flex items-center gap-2 bg-slate-950/70 p-2 rounded-lg border border-slate-800 shrink-0">
             <span className="text-[10px] font-mono font-bold text-rose-400 uppercase tracking-wider shrink-0 flex items-center gap-1">
               <Tag size={11} className="text-rose-400" />
               <span>Purpose / Chat ID:</span>
@@ -1861,85 +1459,8 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
             </div>
           )}
 
-          {/* 1. Dice Pool Modifier Block (-5 to +5 range with Standard to reset) */}
-          <div className="space-y-1.5 bg-slate-950/70 p-2 rounded-lg border border-slate-800 shrink-0">
-            <div className="flex items-center justify-between text-[10px] font-mono">
-              <span className="font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1">
-                <Scale size={11} className="text-rose-400" />
-                <span>Dice Pool Modifier:</span>
-              </span>
-              <span className={`text-[9.5px] font-bold ${
-                advantageDice > 0 ? 'text-emerald-400' : advantageDice < 0 ? 'text-yellow-400' : 'text-slate-400'
-              }`}>
-                {advantageDice > 0 
-                  ? `ADVANTAGE (+${advantageDice}d10: roll ${2 + advantageDice}, keep 2 highest)`
-                  : advantageDice < 0
-                  ? `DISADVANTAGE (${advantageDice}d10: roll ${2 + Math.abs(advantageDice)}, keep 2 lowest)`
-                  : 'STANDARD (2d10 single check)'}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              {/* Standard Reset Button */}
-              <button
-                type="button"
-                onClick={() => setAdvantageDice(0)}
-                className={`w-28 py-1.5 rounded font-mono text-[10.5px] font-bold transition-all border text-center cursor-pointer shrink-0 ${
-                  advantageDice === 0
-                    ? 'bg-slate-800 text-slate-200 border-slate-600 shadow-sm'
-                    : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
-                }`}
-                title="Reset to Standard (2d10)"
-              >
-                Standard (0)
-              </button>
-
-              {/* Incremental Value Field (-5 to +5) */}
-              <div className="flex items-center gap-1 bg-slate-900/90 border border-slate-700/80 rounded-lg p-0.5 px-2 flex-1 justify-between">
-                <button
-                  type="button"
-                  disabled={advantageDice <= -5}
-                  onClick={() => setAdvantageDice(prev => Math.max(-5, prev - 1))}
-                  className="px-2.5 h-6 flex items-center justify-center rounded bg-slate-800/80 hover:bg-slate-700/90 text-yellow-400 hover:text-yellow-300 border border-slate-700/60 hover:border-yellow-400 disabled:opacity-30 disabled:cursor-not-allowed text-[10px] font-mono font-bold uppercase tracking-wider cursor-pointer transition-all shrink-0"
-                  title="Apply Disadvantage (-1 die pool, min -5)"
-                >
-                  DISADVANTAGE
-                </button>
-
-                <input
-                  type="number"
-                  min={-5}
-                  max={5}
-                  value={advantageDice}
-                  onChange={(e) => {
-                    const val = parseInt(e.target.value, 10);
-                    if (!isNaN(val)) {
-                      setAdvantageDice(Math.max(-5, Math.min(5, val)));
-                    } else if (e.target.value === '' || e.target.value === '-') {
-                      setAdvantageDice(0);
-                    }
-                  }}
-                  className={`w-12 text-center bg-transparent py-0.5 text-xs font-mono font-bold focus:outline-none ${
-                    advantageDice > 0 ? 'text-emerald-300' : advantageDice < 0 ? 'text-yellow-300' : 'text-slate-300'
-                  }`}
-                  title="Advantage / Disadvantage extra dice pool (-5 to +5)"
-                />
-
-                <button
-                  type="button"
-                  disabled={advantageDice >= 5}
-                  onClick={() => setAdvantageDice(prev => Math.min(5, prev + 1))}
-                  className="px-2.5 h-6 flex items-center justify-center rounded bg-slate-800/80 hover:bg-slate-700/90 text-emerald-400 hover:text-emerald-300 border border-slate-700/60 hover:border-emerald-500 disabled:opacity-30 disabled:cursor-not-allowed text-[10px] font-mono font-bold uppercase tracking-wider cursor-pointer transition-all shrink-0"
-                  title="Apply Advantage (+1 die pool, max +5)"
-                >
-                  ADVANTAGE
-                </button>
-              </div>
-            </div>
-          </div>
-
           {/* 2. Modifier Engine Block: Base Score + Ad-Hoc / Situational Mod */}
-          <div className="space-y-1.5 bg-slate-950/70 p-2 rounded-lg border border-slate-800 shrink-0">
+          <div data-testid="settings-modifier-engine" className="space-y-1.5 bg-slate-950/70 p-2 rounded-lg border border-slate-800 shrink-0">
             <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
               <span className="font-bold text-rose-400/90 uppercase tracking-wider">Modifier Engine:</span>
               <span className="text-[9px] text-cyan-300">
@@ -2038,121 +1559,8 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
             </div>
           </div>
 
-          {/* 3. Threat Ranges (Permanently Visible) */}
-          <div className="bg-slate-950/70 p-2 rounded-lg border border-slate-800 space-y-1.5 text-[10px] font-mono shrink-0">
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1">
-                <Sparkles size={11} className="text-rose-400" />
-                <span>Threat Ranges:</span>
-              </span>
-              <span className="text-[9px] text-slate-400 flex items-center gap-1">
-                <span className="text-emerald-400 font-bold">Crit: &ge;{currentCritThreshold}</span>
-                <span className="text-slate-500">({critRangeSize}pt)</span>
-                <span className="text-slate-600">•</span>
-                <span className="text-yellow-400 font-bold">Fumble: &le;{currentFumbleThreshold}</span>
-                <span className="text-slate-500">({fumbleRangeSize}pt)</span>
-              </span>
-            </div>
-
-            {/* Compact Expanded Threat Mode Line */}
-            <div className="flex items-center justify-between pt-1 border-t border-slate-800/80 text-[9.5px]">
-              <label
-                className="inline-flex items-center gap-1.5 cursor-pointer select-none group"
-                title="When selected, a Critical Success adds +10 to the rolled value (making 20 into 30, or +10 to other crit values) and any Fumble replaces the rolled value with a flat -10"
-              >
-                <input
-                  type="radio"
-                  name="threat-range-expanded"
-                  checked={expandedThreat}
-                  onChange={() => {}}
-                  onClick={() => {
-                    setExpandedThreat(prev => !prev);
-                    AudioService.playTerminalBeep(1100, 0.02);
-                  }}
-                  className="w-3 h-3 accent-rose-500 cursor-pointer m-0"
-                />
-                <span className={`font-bold tracking-wide transition-colors ${
-                  expandedThreat ? 'text-rose-300' : 'text-slate-400 group-hover:text-slate-300'
-                }`}>
-                  Expanded
-                </span>
-              </label>
-              <span className="text-[8.5px] text-slate-400 flex items-center gap-1">
-                {expandedThreat ? (
-                  <>
-                    <span className="text-emerald-400/90">Crit: +10 roll</span>
-                    <span className="text-slate-600">•</span>
-                    <span className="text-yellow-400/90">Fumble: flat -10</span>
-                  </>
-                ) : (
-                  <span className="text-slate-500">Standard (Raw roll values)</span>
-                )}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800/80">
-              {/* Crit Threat Range Stepper */}
-              <div className="flex items-center justify-between bg-emerald-950/20 border border-emerald-500/30 hover:border-emerald-500/50 p-1.5 rounded transition-all">
-                <span className="text-emerald-400 font-bold flex items-center gap-1">
-                  <Flame size={11} className="text-emerald-400" />
-                  <span>Crit (&ge;{currentCritThreshold})</span>
-                </span>
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    disabled={critRangeSize <= 1}
-                    onClick={() => setCritRangeSize(prev => Math.max(1, prev - 1))}
-                    className="w-10 h-5 flex items-center justify-center rounded bg-slate-800/80 hover:bg-slate-700/90 text-slate-300 hover:text-white border border-slate-700/60 hover:border-emerald-500/80 disabled:opacity-30 disabled:cursor-not-allowed font-bold cursor-pointer transition-all"
-                    title="Shrink Crit Range (min 1 pt: 20 only)"
-                  >
-                    -
-                  </button>
-                  <span className="w-5 text-center font-bold text-emerald-400">{critRangeSize}</span>
-                  <button
-                    type="button"
-                    disabled={critRangeSize >= 5}
-                    onClick={() => setCritRangeSize(prev => Math.min(5, prev + 1))}
-                    className="w-10 h-5 flex items-center justify-center rounded bg-slate-800/80 hover:bg-slate-700/90 text-slate-300 hover:text-emerald-300 border border-slate-700/60 hover:border-emerald-500/80 disabled:opacity-30 disabled:cursor-not-allowed font-bold cursor-pointer transition-all"
-                    title="Expand Crit Range (max 5 pts: 16-20)"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-
-              {/* Fumble Threat Range Stepper */}
-              <div className="flex items-center justify-between bg-yellow-950/20 border border-yellow-500/30 hover:border-yellow-500/50 p-1.5 rounded transition-all">
-                <span className="text-yellow-400 font-bold flex items-center gap-1">
-                  <Skull size={11} className="text-yellow-400" />
-                  <span>Fumble (&le;{currentFumbleThreshold})</span>
-                </span>
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    disabled={fumbleRangeSize <= 1}
-                    onClick={() => setFumbleRangeSize(prev => Math.max(1, prev - 1))}
-                    className="w-10 h-5 flex items-center justify-center rounded bg-slate-800/80 hover:bg-slate-700/90 text-slate-300 hover:text-white border border-slate-700/60 hover:border-yellow-500/80 disabled:opacity-30 disabled:cursor-not-allowed font-bold cursor-pointer transition-all"
-                    title="Shrink Fumble Range (min 1 pt: 2 only)"
-                  >
-                    -
-                  </button>
-                  <span className="w-5 text-center font-bold text-yellow-400">{fumbleRangeSize}</span>
-                  <button
-                    type="button"
-                    disabled={fumbleRangeSize >= 5}
-                    onClick={() => setFumbleRangeSize(prev => Math.min(5, prev + 1))}
-                    className="w-10 h-5 flex items-center justify-center rounded bg-slate-800/80 hover:bg-slate-700/90 text-slate-300 hover:text-yellow-300 border border-slate-700/60 hover:border-yellow-500/80 disabled:opacity-30 disabled:cursor-not-allowed font-bold cursor-pointer transition-all"
-                    title="Expand Fumble Range (max 5 pts: 2-6)"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* 4. Target Difficulty Class (DC) Presets (Fully Visible Block Grid) */}
-          <div className="space-y-1 bg-slate-950/70 p-2 rounded-lg border border-slate-800 shrink-0">
+          {/* 3. Target Difficulty Class (DC) Presets (3rd Row) */}
+          <div data-testid="settings-target-dc" className="space-y-1 bg-slate-950/70 p-2 rounded-lg border border-slate-800 shrink-0">
             <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-0.5">
               <span className="font-bold text-rose-400/90 uppercase tracking-wider flex items-center gap-1">
                 <Target size={11} className="text-rose-400" />
@@ -2163,7 +1571,7 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
               </span>
             </div>
 
-            {/* 4x2 Grid of all 8 Difficulty Classes (Fully Visible Block) */}
+            {/* 4x2 Grid of all 8 Difficulty Classes */}
             <div className="grid grid-cols-4 gap-1">
               {Object.entries(targetDCs).map(([name, dcVal]) => {
                 const isSelected = String(targetDC) === String(dcVal) || String(targetDC).toLowerCase() === name.toLowerCase();
@@ -2186,8 +1594,489 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
             </div>
           </div>
 
-          {/* 5. Tactical Odds Matrix / Probability Forecast */}
-          <div className="space-y-1.5 bg-slate-950/80 p-2.5 rounded-lg border border-rose-500/40 shadow-[0_0_15px_rgba(244,63,94,0.12)] shrink-0">
+          {/* 4. Dice Pool Modifier Collapsible Accordion (Closed by Default) */}
+          <details
+            data-testid="accordion-dice-pool"
+            className="dice-accordion group bg-slate-950/70 rounded-lg border border-slate-800 shrink-0"
+          >
+            <summary className="p-2 flex items-center justify-between gap-2 text-[10px] font-mono cursor-pointer select-none hover:text-rose-300 transition-colors">
+              <span className="font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1.5 shrink-0">
+                <ChevronRight size={12} className="text-rose-400/80 transition-transform duration-200 group-open:rotate-90 shrink-0" />
+                <Scale size={11} className="text-rose-400" />
+                <span>Dice Pool Modifier</span>
+              </span>
+              <span className={`text-[9.5px] font-bold truncate ${
+                advantageDice > 0 ? 'text-emerald-400' : advantageDice < 0 ? 'text-yellow-400' : 'text-slate-400'
+              }`}>
+                {advantageDice > 0 
+                  ? `ADVANTAGE (+${advantageDice}d10: roll ${2 + advantageDice}, keep 2 highest)`
+                  : advantageDice < 0
+                  ? `DISADVANTAGE (${advantageDice}d10: roll ${2 + Math.abs(advantageDice)}, keep 2 lowest)`
+                  : 'STANDARD (2d10)'}
+              </span>
+            </summary>
+
+            <div className="px-2 pb-2 pt-1.5 border-t border-slate-800/80">
+              <div className="flex items-center gap-2">
+                {/* Standard Reset Button */}
+                <button
+                  type="button"
+                  onClick={() => setAdvantageDice(0)}
+                  className={`w-28 py-1.5 rounded font-mono text-[10.5px] font-bold transition-all border text-center cursor-pointer shrink-0 ${
+                    advantageDice === 0
+                      ? 'bg-slate-800 text-slate-200 border-slate-600 shadow-sm'
+                      : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                  }`}
+                  title="Reset to Standard (2d10)"
+                >
+                  Standard (0)
+                </button>
+
+                {/* Incremental Value Field (-5 to +5) */}
+                <div className="flex items-center gap-1 bg-slate-900/90 border border-slate-700/80 rounded-lg p-0.5 px-2 flex-1 justify-between">
+                  <button
+                    type="button"
+                    disabled={advantageDice <= -5}
+                    onClick={() => setAdvantageDice(prev => Math.max(-5, prev - 1))}
+                    className="px-2.5 h-6 flex items-center justify-center rounded bg-slate-800/80 hover:bg-slate-700/90 text-yellow-400 hover:text-yellow-300 border border-slate-700/60 hover:border-yellow-400 disabled:opacity-30 disabled:cursor-not-allowed text-[10px] font-mono font-bold uppercase tracking-wider cursor-pointer transition-all shrink-0"
+                    title="Apply Disadvantage (-1 die pool, min -5)"
+                  >
+                    DISADVANTAGE
+                  </button>
+
+                  <input
+                    type="number"
+                    min={-5}
+                    max={5}
+                    value={advantageDice}
+                    onChange={(e) => {
+                      const val = parseInt(e.target.value, 10);
+                      if (!isNaN(val)) {
+                        setAdvantageDice(Math.max(-5, Math.min(5, val)));
+                      } else if (e.target.value === '' || e.target.value === '-') {
+                        setAdvantageDice(0);
+                      }
+                    }}
+                    className={`w-12 text-center bg-transparent py-0.5 text-xs font-mono font-bold focus:outline-none ${
+                      advantageDice > 0 ? 'text-emerald-300' : advantageDice < 0 ? 'text-yellow-300' : 'text-slate-300'
+                    }`}
+                    title="Advantage / Disadvantage extra dice pool (-5 to +5)"
+                  />
+
+                  <button
+                    type="button"
+                    disabled={advantageDice >= 5}
+                    onClick={() => setAdvantageDice(prev => Math.min(5, prev + 1))}
+                    className="px-2.5 h-6 flex items-center justify-center rounded bg-slate-800/80 hover:bg-slate-700/90 text-emerald-400 hover:text-emerald-300 border border-slate-700/60 hover:border-emerald-500 disabled:opacity-30 disabled:cursor-not-allowed text-[10px] font-mono font-bold uppercase tracking-wider cursor-pointer transition-all shrink-0"
+                    title="Apply Advantage (+1 die pool, max +5)"
+                  >
+                    ADVANTAGE
+                  </button>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          {/* 5. Threat Ranges Collapsible Accordion (Closed by Default) */}
+          <details
+            data-testid="accordion-threat-ranges"
+            className="dice-accordion group bg-slate-950/70 rounded-lg border border-slate-800 text-[10px] font-mono shrink-0"
+          >
+            <summary className="p-2 flex items-center justify-between gap-2 cursor-pointer select-none hover:text-rose-300 transition-colors">
+              <span className="font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1.5 shrink-0">
+                <ChevronRight size={12} className="text-rose-400/80 transition-transform duration-200 group-open:rotate-90 shrink-0" />
+                <Sparkles size={11} className="text-rose-400" />
+                <span>Threat Ranges</span>
+              </span>
+              <span className="text-[9px] text-slate-400 flex items-center gap-1 shrink-0">
+                <span className="text-emerald-400 font-bold">Crit: &ge;{currentCritThreshold}</span>
+                <span className="text-slate-500">({critRangeSize}pt)</span>
+                <span className="text-slate-600">•</span>
+                <span className="text-yellow-400 font-bold">Fumble: &le;{currentFumbleThreshold}</span>
+                <span className="text-slate-500">({fumbleRangeSize}pt)</span>
+              </span>
+            </summary>
+
+            <div className="px-2 pb-2 pt-1.5 space-y-1.5 border-t border-slate-800/80">
+              {/* Compact Expanded Threat Mode Line */}
+              <div className="flex items-center justify-between text-[9.5px]">
+                <label
+                  className="inline-flex items-center gap-1.5 cursor-pointer select-none group/radio"
+                  title="When selected, a Critical Success adds +10 to the rolled value (making 20 into 30, or +10 to other crit values) and any Fumble replaces the rolled value with a flat -10"
+                >
+                  <input
+                    type="radio"
+                    name="threat-range-expanded"
+                    checked={expandedThreat}
+                    onChange={() => {}}
+                    onClick={() => {
+                      setExpandedThreat(prev => !prev);
+                      AudioService.playTerminalBeep(1100, 0.02);
+                    }}
+                    className="w-3 h-3 accent-rose-500 cursor-pointer m-0"
+                  />
+                  <span className={`font-bold tracking-wide transition-colors ${
+                    expandedThreat ? 'text-rose-300' : 'text-slate-400 group-hover/radio:text-slate-300'
+                  }`}>
+                    Expanded
+                  </span>
+                </label>
+                <span className="text-[8.5px] text-slate-400 flex items-center gap-1">
+                  {expandedThreat ? (
+                    <>
+                      <span className="text-emerald-400/90">Crit: +10 roll</span>
+                      <span className="text-slate-600">•</span>
+                      <span className="text-yellow-400/90">Fumble: flat -10</span>
+                    </>
+                  ) : (
+                    <span className="text-slate-500">Standard (Raw roll values)</span>
+                  )}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800/80">
+                {/* Crit Threat Range Stepper */}
+                <div className="flex items-center justify-between bg-emerald-950/20 border border-emerald-500/30 hover:border-emerald-500/50 p-1.5 rounded transition-all">
+                  <span className="text-emerald-400 font-bold flex items-center gap-1">
+                    <Flame size={11} className="text-emerald-400" />
+                    <span>Crit (&ge;{currentCritThreshold})</span>
+                  </span>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      disabled={critRangeSize <= 1}
+                      onClick={() => setCritRangeSize(prev => Math.max(1, prev - 1))}
+                      className="w-10 h-5 flex items-center justify-center rounded bg-slate-800/80 hover:bg-slate-700/90 text-slate-300 hover:text-white border border-slate-700/60 hover:border-emerald-500/80 disabled:opacity-30 disabled:cursor-not-allowed font-bold cursor-pointer transition-all"
+                      title="Shrink Crit Range (min 1 pt: 20 only)"
+                    >
+                      -
+                    </button>
+                    <span className="w-5 text-center font-bold text-emerald-400">{critRangeSize}</span>
+                    <button
+                      type="button"
+                      disabled={critRangeSize >= 5}
+                      onClick={() => setCritRangeSize(prev => Math.min(5, prev + 1))}
+                      className="w-10 h-5 flex items-center justify-center rounded bg-slate-800/80 hover:bg-slate-700/90 text-slate-300 hover:text-emerald-300 border border-slate-700/60 hover:border-emerald-500/80 disabled:opacity-30 disabled:cursor-not-allowed font-bold cursor-pointer transition-all"
+                      title="Expand Crit Range (max 5 pts: 16-20)"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                {/* Fumble Threat Range Stepper */}
+                <div className="flex items-center justify-between bg-yellow-950/20 border border-yellow-500/30 hover:border-yellow-500/50 p-1.5 rounded transition-all">
+                  <span className="text-yellow-400 font-bold flex items-center gap-1">
+                    <Skull size={11} className="text-yellow-400" />
+                    <span>Fumble (&le;{currentFumbleThreshold})</span>
+                  </span>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      disabled={fumbleRangeSize <= 1}
+                      onClick={() => setFumbleRangeSize(prev => Math.max(1, prev - 1))}
+                      className="w-10 h-5 flex items-center justify-center rounded bg-slate-800/80 hover:bg-slate-700/90 text-slate-300 hover:text-white border border-slate-700/60 hover:border-yellow-500/80 disabled:opacity-30 disabled:cursor-not-allowed font-bold cursor-pointer transition-all"
+                      title="Shrink Fumble Range (min 1 pt: 2 only)"
+                    >
+                      -
+                    </button>
+                    <span className="w-5 text-center font-bold text-yellow-400">{fumbleRangeSize}</span>
+                    <button
+                      type="button"
+                      disabled={fumbleRangeSize >= 5}
+                      onClick={() => setFumbleRangeSize(prev => Math.min(5, prev + 1))}
+                      className="w-10 h-5 flex items-center justify-center rounded bg-slate-800/80 hover:bg-slate-700/90 text-slate-300 hover:text-yellow-300 border border-slate-700/60 hover:border-yellow-500/80 disabled:opacity-30 disabled:cursor-not-allowed font-bold cursor-pointer transition-all"
+                      title="Expand Fumble Range (max 5 pts: 2-6)"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          {/* 6. Reset All Fields Button */}
+          <button
+            type="button"
+            onClick={handleResetAll}
+            className="w-full py-2 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-rose-300 text-xs font-mono font-bold rounded-lg border border-slate-700/80 hover:border-rose-500/50 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.99] shadow-sm shrink-0"
+            title="Reset all fields back to base level score"
+          >
+            <RotateCcw size={13} className="text-rose-400" />
+            <span>RESET</span>
+          </button>
+        </div>
+
+        {/* RIGHT COLUMN (Desktop) / BOTTOM (Compact): Polyhedral Accordion -> Fixed Odds Forecast -> Roll Telemetry & Output */}
+        <div
+          ref={outputBlockRef}
+          data-testid="dice-output-column"
+          className={`min-w-0 flex flex-col gap-2.5 ${
+            isCompactLayout
+              ? 'order-2 w-full pt-1.5 border-t border-rose-500/25 shrink-0'
+              : 'order-2 flex-1 h-full min-h-0 overflow-y-auto pl-0.5'
+          }`}
+        >
+
+          {/* 1. Quick & Custom Polyhedral Rolls Collapsible Accordion (Closed by Default) */}
+          <details
+            ref={polyhedralDetailsRef}
+            data-testid="accordion-polyhedral"
+            className="dice-accordion group bg-slate-950/70 rounded-lg border border-slate-800 shrink-0"
+          >
+            <summary className="p-2 flex items-center justify-between gap-2 text-[10px] font-mono font-bold text-slate-400 hover:text-rose-300 transition-colors cursor-pointer select-none">
+              <span className="flex items-center gap-1.5 uppercase tracking-wider text-rose-400/90">
+                <ChevronRight size={12} className="text-rose-400/80 transition-transform duration-200 group-open:rotate-90 shrink-0" />
+                <Dices size={12} className="text-rose-400" />
+                <span>Quick & Custom Polyhedral Rolls</span>
+              </span>
+              <span className="text-[9px] text-slate-500 font-normal shrink-0">
+                d2–d100 / Custom
+              </span>
+            </summary>
+
+            <div className="p-2 pt-0 space-y-2 border-t border-slate-800/80 max-h-60 overflow-y-auto">
+              {/* Quick Polyhedral Dice Row */}
+              <div className="pt-2">
+                <div className="flex items-center justify-between text-[9.5px] font-mono text-slate-400 mb-1">
+                  <span className="uppercase font-bold text-slate-400">Quick Polyhedral Die:</span>
+                  <span className="text-[9px] text-slate-500">Instant Roll</span>
+                </div>
+                <div className="grid grid-cols-4 sm:grid-cols-6 gap-1">
+                  {PRESET_DICE.map((p) => (
+                    <button
+                      key={p.expr}
+                      type="button"
+                      onClick={() => {
+                        setCustomExpr(p.expr);
+                        handleRoll(p.expr);
+                      }}
+                      className="py-1 px-1 rounded bg-slate-900/90 hover:bg-rose-500/20 border border-slate-800 hover:border-rose-500/40 text-slate-300 hover:text-rose-200 text-[11px] font-mono font-bold text-center transition-all cursor-pointer"
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Custom Formula & Custom Check Button */}
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                <div className="flex-1 min-w-[110px] flex items-center bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1">
+                  <span className="text-slate-500 text-xs font-mono mr-1">Roll:</span>
+                  <input
+                    type="text"
+                    value={customExpr}
+                    onChange={(e) => setCustomExpr(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') handleRoll(customExpr); }}
+                    placeholder="2d10+4"
+                    className="w-full bg-transparent text-xs font-mono text-cyan-300 focus:outline-none"
+                  />
+                </div>
+
+                <div className="w-20 flex items-center bg-slate-900 border border-slate-700 rounded-lg px-2 py-1">
+                  <Target size={12} className="text-slate-500 mr-1 shrink-0" />
+                  <input
+                    type="number"
+                    value={targetDC}
+                    onChange={(e) => setTargetDC(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') handleRoll(customExpr); }}
+                    placeholder="DC"
+                    className="w-full bg-transparent text-xs font-mono text-rose-300 focus:outline-none"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleRoll(customExpr)}
+                  className="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-bold text-xs rounded-lg uppercase tracking-wider transition-all shadow-md shrink-0 cursor-pointer flex items-center gap-1"
+                  title="Roll custom dice formula"
+                >
+                  <Dices size={13} />
+                  <span>Custom Check</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleSaveCustomString}
+                  className="p-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-rose-400/70 text-slate-300 hover:text-rose-300 rounded-lg transition-colors cursor-pointer shrink-0"
+                  title="Save current formula to your saved presets"
+                >
+                  <BookmarkPlus size={14} />
+                </button>
+              </div>
+
+              {/* Saved Custom Strings List with All Adjustments Noted */}
+              {savedDiceStrings.length > 0 && (
+                <div className="pt-2 border-t border-slate-800/80 space-y-2">
+                  <div className="flex items-center justify-between text-[9px] font-mono text-slate-400">
+                    <span className="uppercase font-bold text-rose-400/90 flex items-center gap-1">
+                      <Bookmark size={10} className="text-rose-400" />
+                      <span>Saved Formulas & Noted Adjustments:</span>
+                    </span>
+                    <span className="text-slate-500">{savedDiceStrings.length} saved</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    {savedDiceStrings.map((s) => {
+                      const adv = s.advantageDice !== undefined ? Number(s.advantageDice) || 0 : 0;
+                      const bMod = s.baseModifier !== undefined ? Math.max(0, Math.min(50, Number(s.baseModifier) || 0)) : 0;
+                      const aMod = s.adHocModifier !== undefined ? Math.max(-20, Math.min(20, Number(s.adHocModifier) || 0)) : 0;
+                      const netMod = bMod + aMod;
+                      const critSize = s.critRangeSize !== undefined ? Number(s.critRangeSize) || 1 : 1;
+                      const fumbleSize = s.fumbleRangeSize !== undefined ? Number(s.fumbleRangeSize) || 1 : 1;
+                      const critThresh = 21 - critSize;
+                      const fumbleThresh = 1 + fumbleSize;
+                      const dc = s.targetDC !== undefined && s.targetDC !== null ? String(s.targetDC) : '';
+
+                      const presetOdds = calculateRollOdds(s.expr || '2d10', {
+                        advantageDice: adv,
+                        flatModifier: netMod,
+                        critRangeSize: critSize,
+                        fumbleRangeSize: fumbleSize,
+                        targetDC: dc
+                      });
+
+                      const tooltipParts = [
+                        `Formula: ${s.expr}`,
+                        s.label ? `Purpose: ${s.label}` : null,
+                        adv > 0 ? `Advantage: +${adv} die` : adv < 0 ? `Disadvantage: ${adv} die` : 'Pool: Standard',
+                        `Net Mod: ${netMod >= 0 ? `+${netMod}` : netMod} (Base: ${bMod >= 0 ? `+${bMod}` : bMod}${aMod !== 0 ? `, Ad-Hoc: ${aMod >= 0 ? `+${aMod}` : aMod}` : ''})`,
+                        critSize > 1 ? `Crit: >=${critThresh}` : 'Crit: 20',
+                        fumbleSize > 1 ? `Fumble: <=${fumbleThresh}` : 'Fumble: 2',
+                        dc ? `Target DC: ${dc}` : null,
+                        presetOdds.hasDC ? `Pass: ${presetOdds.successRate}` : null,
+                        `Crit: ${presetOdds.critRate}`,
+                        `Fumble: ${presetOdds.fumbleRate}`
+                      ].filter(Boolean).join(' • ');
+
+                      return (
+                        <div
+                          key={s.id}
+                          className="bg-slate-900/90 hover:bg-slate-850 border border-slate-800 hover:border-rose-500/50 rounded-lg p-2 text-xs font-mono transition-all group/preset flex flex-col justify-between gap-1.5 shadow-sm"
+                        >
+                          {/* Top row: Label, formula, quick roll, and delete */}
+                          <div className="flex items-center justify-between gap-1">
+                            <button
+                              type="button"
+                              onClick={() => handleLoadSavedPreset(s)}
+                              className="flex items-center gap-1.5 text-left min-w-0 flex-1 cursor-pointer group/btn"
+                              title={`Click to load into roller: ${tooltipParts}`}
+                            >
+                              <Bookmark size={11} className="text-rose-400 shrink-0 group-hover/btn:scale-110 transition-transform" />
+                              <span className="font-bold text-slate-200 group-hover/btn:text-rose-300 truncate">
+                                {s.label || s.expr}
+                              </span>
+                              {s.label && s.label !== s.expr && (
+                                <span className="text-[9.5px] text-cyan-400/80 font-bold shrink-0">
+                                  [{s.expr}]
+                                </span>
+                              )}
+                            </button>
+
+                            <div className="flex items-center gap-1 shrink-0">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleLoadSavedPreset(s, true);
+                                }}
+                                className="px-1.5 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-slate-950 border border-rose-500/40 text-[9px] font-bold flex items-center gap-0.5 transition-all cursor-pointer"
+                                title="Quick Roll this preset immediately with all noted adjustments"
+                              >
+                                <Dices size={10} />
+                                <span>ROLL</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleDeleteSavedString(s.id);
+                                }}
+                                className="p-1 text-slate-600 hover:text-rose-400 rounded transition-colors cursor-pointer"
+                                title="Delete saved formula"
+                              >
+                                <X size={11} />
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Noted Adjustments Badges */}
+                          <div
+                            onClick={() => handleLoadSavedPreset(s)}
+                            className="flex items-center gap-1 flex-wrap cursor-pointer text-[8.5px]"
+                            title={`Click to load into roller: ${tooltipParts}`}
+                          >
+                            {/* Advantage / Disadvantage Badge */}
+                            {adv !== 0 ? (
+                              <span className={`px-1.5 py-0.2 rounded font-bold border ${
+                                adv > 0
+                                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                                  : 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40'
+                              }`}>
+                                {adv > 0 ? `+${adv} ADV` : `${adv} DISADV`}
+                              </span>
+                            ) : (
+                              <span className="px-1.5 py-0.2 rounded text-slate-500 bg-slate-950/60 border border-slate-800">
+                                Std Pool
+                              </span>
+                            )}
+
+                            {/* Modifier Badge */}
+                            {netMod !== 0 || bMod !== 0 || aMod !== 0 ? (
+                              <span className="px-1.5 py-0.2 rounded font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                                Mod {netMod >= 0 ? `+${netMod}` : netMod}
+                                {aMod !== 0 && (
+                                  <span className="text-[7.5px] opacity-80 ml-0.5">
+                                    ({bMod >= 0 ? `+${bMod}` : bMod}{aMod > 0 ? `+${aMod}` : aMod})
+                                  </span>
+                                )}
+                              </span>
+                            ) : (
+                              <span className="px-1.5 py-0.2 rounded text-slate-500 bg-slate-950/60 border border-slate-800">
+                                Mod +0
+                              </span>
+                            )}
+
+                            {/* Crit Range Badge */}
+                            {critSize > 1 && (
+                              <span className="px-1.5 py-0.2 rounded font-bold bg-emerald-950/40 text-emerald-400 border border-emerald-500/40">
+                                Crit &ge;{critThresh}
+                              </span>
+                            )}
+
+                            {/* Fumble Range Badge */}
+                            {fumbleSize > 1 && (
+                              <span className="px-1.5 py-0.2 rounded font-bold bg-yellow-950/40 text-yellow-400 border border-yellow-500/40">
+                                Fumble &le;{fumbleThresh}
+                              </span>
+                            )}
+
+                            {/* Target DC Badge */}
+                            {dc !== '' && (
+                              <span className="px-1.5 py-0.2 rounded font-bold bg-cyan-950/50 text-cyan-300 border border-cyan-500/40">
+                                DC {dc}
+                              </span>
+                            )}
+
+                            {/* Calculated Odds Pass Badge */}
+                            {presetOdds.hasDC && (
+                              <span className="px-1.5 py-0.2 rounded font-bold bg-emerald-950/40 text-emerald-300 border border-emerald-500/40">
+                                {presetOdds.successRate} Pass
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          </details>
+
+          {/* 2. Fixed Tactical Odds Forecast (Directly Above Output) */}
+          <div data-testid="tactical-odds-forecast" className="space-y-1.5 bg-slate-950/80 p-2 rounded-lg border border-rose-500/40 shadow-[0_0_15px_rgba(244,63,94,0.12)] shrink-0">
             <div className="flex items-center justify-between text-[10px] font-mono">
               <span className="font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1">
                 <Percent size={11} className="text-rose-400" />
@@ -2208,12 +2097,12 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
             {/* 3-Column Odds Grid */}
             <div className="grid grid-cols-3 gap-1.5 pt-1 border-t border-slate-800/80">
               {/* Success Odds Card */}
-              <div className={`p-2 rounded border flex flex-col justify-between transition-all ${
+              <div className={`p-1.5 rounded border flex flex-col justify-between transition-all ${
                 currentOdds.hasDC 
                   ? 'bg-emerald-950/25 border-emerald-500/40 text-emerald-200 shadow-sm' 
                   : 'bg-slate-900/60 border-slate-800 text-slate-400'
               }`}>
-                <div className="flex items-center justify-between text-[9px] font-mono font-bold uppercase tracking-wider mb-1">
+                <div className="flex items-center justify-between text-[9px] font-mono font-bold uppercase tracking-wider mb-0.5">
                   <span className={currentOdds.hasDC ? 'text-emerald-400' : 'text-slate-400'}>Success</span>
                   {currentOdds.hasDC && (
                     <span className="text-[8px] text-emerald-300/80 font-mono">vs DC {currentOdds.targetDC}</span>
@@ -2247,13 +2136,13 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
                 <span className="text-[8px] font-mono text-slate-400 mt-1 truncate">
                   {currentOdds.hasDC 
                     ? (currentOdds.overwhelmingChance > 0 ? `Overwhelm: ${currentOdds.overwhelmingRate}` : `Fail: ${currentOdds.failureRate}`)
-                    : 'Select DC above'}
+                    : 'Select Target DC'}
                 </span>
               </div>
 
               {/* Critical Odds Card */}
-              <div className="p-2 rounded border bg-emerald-950/20 border-emerald-500/30 text-emerald-200 flex flex-col justify-between">
-                <div className="flex items-center justify-between text-[9px] font-mono font-bold uppercase tracking-wider mb-1">
+              <div className="p-1.5 rounded border bg-emerald-950/20 border-emerald-500/30 text-emerald-200 flex flex-col justify-between">
+                <div className="flex items-center justify-between text-[9px] font-mono font-bold uppercase tracking-wider mb-0.5">
                   <span className="text-emerald-400 flex items-center gap-1">
                     <Flame size={10} className="text-emerald-400" />
                     <span>Critical</span>
@@ -2278,8 +2167,8 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
               </div>
 
               {/* Fumble Odds Card */}
-              <div className="p-2 rounded border bg-yellow-950/20 border-yellow-500/30 text-yellow-200 flex flex-col justify-between">
-                <div className="flex items-center justify-between text-[9px] font-mono font-bold uppercase tracking-wider mb-1">
+              <div className="p-1.5 rounded border bg-yellow-950/20 border-yellow-500/30 text-yellow-200 flex flex-col justify-between">
+                <div className="flex items-center justify-between text-[9px] font-mono font-bold uppercase tracking-wider mb-0.5">
                   <span className="text-yellow-400 flex items-center gap-1">
                     <Skull size={10} className="text-yellow-400" />
                     <span>Fumble</span>
@@ -2305,286 +2194,399 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
             </div>
           </div>
 
-          {/* 6. Quick & Custom Polyhedral Rolls Accordion (Collapsed by Default) */}
-          <div ref={savedFormulasRef} className="bg-slate-950/70 rounded-lg border border-slate-800 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                setShowCustomRollAccordion(prev => {
-                  const next = !prev;
-                  if (next) {
-                    setTimeout(() => {
-                      savedFormulasRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    }, 60);
-                  }
-                  return next;
-                });
-              }}
-              className="w-full p-2 flex items-center justify-between text-[10px] font-mono font-bold text-slate-400 hover:text-rose-300 transition-colors cursor-pointer select-none"
-            >
-              <span className="flex items-center gap-1.5 uppercase tracking-wider text-rose-400/90">
-                <Dices size={12} className="text-rose-400" />
-                <span>Quick & Custom Polyhedral Rolls</span>
-              </span>
-              <span className="flex items-center gap-1 text-[9px] text-slate-500 font-normal">
-                <span>{showCustomRollAccordion ? 'Collapse' : 'Expand'}</span>
-                {showCustomRollAccordion ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-              </span>
-            </button>
+          {/* 3. Roll Telemetry & Output Section */}
+          <div data-testid="roll-telemetry-output" className="flex flex-col gap-2.5 flex-1 min-h-0">
+            {/* Subheader */}
+            <div className="flex items-center justify-between pb-1 border-b border-slate-800 shrink-0">
+              <div className="flex items-center gap-1.5">
+                <Sparkles size={13} className="text-rose-400" />
+                <span className="font-mono font-bold text-xs uppercase tracking-wider text-rose-300">
+                  Roll Telemetry & Output
+                </span>
+                {history.length > 0 ? (
+                  <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                    {history.length} {history.length === 1 ? 'Roll' : 'Rolls'}
+                  </span>
+                ) : (
+                  <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-cyan-950/60 text-cyan-300 border border-cyan-500/30">
+                    STANDBY
+                  </span>
+                )}
+              </div>
 
-            {showCustomRollAccordion && (
-              <div className="p-2 pt-0 space-y-2 border-t border-slate-800/80">
-                {/* Quick Polyhedral Dice Row */}
-                <div className="pt-2">
-                  <div className="flex items-center justify-between text-[9.5px] font-mono text-slate-400 mb-1">
-                    <span className="uppercase font-bold text-slate-400">Quick Polyhedral Die:</span>
-                    <span className="text-[9px] text-slate-500">Instant Roll</span>
-                  </div>
-                  <div className="grid grid-cols-7 gap-1">
-                    {PRESET_DICE.map((p) => (
-                      <button
-                        key={p.expr}
-                        type="button"
-                        onClick={() => {
-                          setCustomExpr(p.expr);
-                          handleRoll(p.expr);
-                        }}
-                        className="py-1 px-1 rounded bg-slate-900/90 hover:bg-rose-500/20 border border-slate-800 hover:border-rose-500/40 text-slate-300 hover:text-rose-200 text-[11px] font-mono font-bold text-center transition-all cursor-pointer"
-                      >
-                        {p.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+              {history.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleClearHistory}
+                  className="flex items-center gap-1 text-[9px] font-mono text-slate-400 hover:text-rose-400 transition-colors cursor-pointer px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 hover:border-rose-500/40"
+                  title="Clear Roll History & Output"
+                >
+                  <Trash2 size={11} />
+                  <span>Clear</span>
+                </button>
+              )}
+            </div>
 
-                {/* Custom Formula & Custom Check Button */}
-                <div className="flex items-center gap-1.5 pt-1">
-                  <div className="flex-1 flex items-center bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1">
-                    <span className="text-slate-500 text-xs font-mono mr-1">Roll:</span>
-                    <input
-                      type="text"
-                      value={customExpr}
-                      onChange={(e) => setCustomExpr(e.target.value)}
-                      onKeyDown={(e) => { if (e.key === 'Enter') handleRoll(customExpr); }}
-                      placeholder="2d10+4"
-                      className="w-full bg-transparent text-xs font-mono text-cyan-300 focus:outline-none"
-                    />
+            {/* Active / Latest Roll Display */}
+            {latestRoll ? (
+              <div className={`p-2.5 rounded-lg border transition-all shrink-0 ${
+                (latestRoll.isCrit || latestRoll.outcome === 'Critical Success')
+                  ? 'bg-gradient-to-r from-emerald-950/80 via-slate-950/90 to-slate-950 border-emerald-500/70 shadow-[0_0_15px_rgba(16,185,129,0.25)]'
+                  : (latestRoll.isFumble || latestRoll.outcome === 'Critical Failure')
+                  ? 'bg-gradient-to-r from-yellow-950/80 via-slate-950/90 to-slate-950 border-yellow-500/70 shadow-[0_0_15px_rgba(234,179,8,0.25)]'
+                  : latestRoll.outcome === 'Overwhelming Success'
+                  ? 'bg-gradient-to-r from-cyan-950/80 via-slate-950/90 to-slate-950 border-cyan-500/70 shadow-[0_0_15px_rgba(34,211,238,0.2)]'
+                  : latestRoll.outcome === 'Catastrophic Failure'
+                  ? 'bg-gradient-to-r from-rose-950/80 via-slate-950/90 to-slate-950 border-rose-500/70 shadow-[0_0_15px_rgba(244,63,94,0.2)]'
+                  : 'bg-slate-900/90 border-slate-700 text-slate-100'
+              }`}>
+                {/* Header Row: Label + Expression + Outcome Badges Inline */}
+                <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 gap-1.5 mb-1.5 flex-wrap">
+                  <div className="flex items-center gap-1.5 truncate">
+                    <span className="font-bold text-slate-200 truncate uppercase">{latestRoll.label || 'Action Check'}</span>
+                    <span className="text-slate-500 text-[9px] font-mono">({latestRoll.expression})</span>
                   </div>
 
-                  <div className="w-20 flex items-center bg-slate-900 border border-slate-700 rounded-lg px-2 py-1">
-                    <Target size={12} className="text-slate-500 mr-1 shrink-0" />
-                    <input
-                      type="number"
-                      value={targetDC}
-                      onChange={(e) => setTargetDC(e.target.value)}
-                      onKeyDown={(e) => { if (e.key === 'Enter') handleRoll(customExpr); }}
-                      placeholder="DC"
-                      className="w-full bg-transparent text-xs font-mono text-rose-300 focus:outline-none"
-                    />
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => handleRoll(customExpr)}
-                    className="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-bold text-xs rounded-lg uppercase tracking-wider transition-all shadow-md shrink-0 cursor-pointer flex items-center gap-1"
-                    title="Roll custom dice formula"
-                  >
-                    <Dices size={13} />
-                    <span>Custom Check</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleSaveCustomString}
-                    className="p-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-rose-400/70 text-slate-300 hover:text-rose-300 rounded-lg transition-colors cursor-pointer shrink-0"
-                    title="Save current formula to your saved presets"
-                  >
-                    <BookmarkPlus size={14} />
-                  </button>
-                </div>
-
-                {/* Saved Custom Strings List with All Adjustments Noted */}
-                {savedDiceStrings.length > 0 && (
-                  <div className="pt-2 border-t border-slate-800/80 space-y-2">
-                    <div className="flex items-center justify-between text-[9px] font-mono text-slate-400">
-                      <span className="uppercase font-bold text-rose-400/90 flex items-center gap-1">
-                        <Bookmark size={10} className="text-rose-400" />
-                        <span>Saved Formulas & Noted Adjustments:</span>
+                  <div className="flex items-center gap-1 shrink-0">
+                    {latestRoll.advantageDice !== undefined && latestRoll.advantageDice !== 0 && (
+                      <span className={`px-1.5 py-0.2 rounded border text-[9px] font-bold ${
+                        latestRoll.advantageDice > 0
+                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                          : 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40'
+                      }`}>
+                        {latestRoll.advantageDice > 0 
+                          ? `+${latestRoll.advantageDice} ADV` 
+                          : `${latestRoll.advantageDice} DISADV`}
                       </span>
-                      <span className="text-slate-500">{savedDiceStrings.length} saved</span>
-                    </div>
+                    )}
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                      {savedDiceStrings.map((s) => {
-                        const adv = s.advantageDice !== undefined ? Number(s.advantageDice) || 0 : 0;
-                        const bMod = s.baseModifier !== undefined ? Math.max(0, Math.min(50, Number(s.baseModifier) || 0)) : 0;
-                        const aMod = s.adHocModifier !== undefined ? Math.max(-20, Math.min(20, Number(s.adHocModifier) || 0)) : 0;
-                        const netMod = bMod + aMod;
-                        const critSize = s.critRangeSize !== undefined ? Number(s.critRangeSize) || 1 : 1;
-                        const fumbleSize = s.fumbleRangeSize !== undefined ? Number(s.fumbleRangeSize) || 1 : 1;
-                        const critThresh = 21 - critSize;
-                        const fumbleThresh = 1 + fumbleSize;
-                        const dc = s.targetDC !== undefined && s.targetDC !== null ? String(s.targetDC) : '';
+                    {/* Flag Extreme Checks 'critical' (green) or 'fumble' (yellow) */}
+                    {(latestRoll.isCrit || latestRoll.outcome === 'Critical Success') ? (
+                      <span className="px-1.5 py-0.2 rounded text-[9px] font-black border bg-emerald-500/20 text-emerald-400 border-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)] animate-pulse">
+                        CRITICAL
+                      </span>
+                    ) : (latestRoll.isFumble || latestRoll.outcome === 'Critical Failure') ? (
+                      <span className="px-1.5 py-0.2 rounded text-[9px] font-black border bg-yellow-500/20 text-yellow-400 border-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.4)] animate-pulse">
+                        FUMBLE
+                      </span>
+                    ) : latestRoll.outcome ? (
+                      <span className={`px-1.5 py-0.2 rounded text-[9px] font-bold border ${
+                        latestRoll.outcome === 'Overwhelming Success'
+                          ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.3)]'
+                          : latestRoll.outcome === 'Catastrophic Failure'
+                          ? 'bg-rose-500/20 text-rose-300 border-rose-400'
+                          : latestRoll.outcome === 'Success'
+                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                          : 'bg-slate-800 text-slate-300 border-slate-700'
+                      }`}>
+                        {latestRoll.outcome.toUpperCase()}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
 
-                        const presetOdds = calculateRollOdds(s.expr || '2d10', {
-                          advantageDice: adv,
-                          flatModifier: netMod,
-                          critRangeSize: critSize,
-                          fumbleRangeSize: fumbleSize,
-                          targetDC: dc
+                {/* Core Result Row: Score & DC on Left, Dice Pool on Right */}
+                <div className="flex items-center justify-between gap-2.5 py-1 px-2 bg-slate-950/60 rounded border border-slate-800/60 mb-1.5">
+                  <div className="flex items-baseline gap-2 flex-wrap">
+                    <span className={`text-2xl font-black font-mono tracking-tight leading-none ${
+                      (latestRoll.isCrit || latestRoll.outcome === 'Critical Success')
+                        ? 'text-emerald-300'
+                        : (latestRoll.isFumble || latestRoll.outcome === 'Critical Failure')
+                        ? 'text-yellow-400'
+                        : 'text-white'
+                    }`}>
+                      {latestRoll.finalTotal ?? latestRoll.total}
+                    </span>
+                    {latestRoll.targetDC !== null && latestRoll.targetDC !== undefined && latestRoll.targetDC !== '' ? (
+                      <div className="flex items-center gap-1.5 font-mono">
+                        <span className="text-[10px] text-slate-400">vs DC {latestRoll.targetDC}</span>
+                        <span className={`px-1.5 py-0.5 rounded font-black uppercase tracking-wider text-[9px] border leading-none ${
+                          (latestRoll.isCrit || latestRoll.outcome === 'Critical Success')
+                            ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)] animate-pulse'
+                            : (latestRoll.isFumble || latestRoll.outcome === 'Critical Failure')
+                            ? 'bg-yellow-500/20 text-yellow-400 border-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.4)] animate-pulse'
+                            : (latestRoll.outcome ? latestRoll.outcome.includes('Success') : latestRoll.isSuccess)
+                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                            : 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                        }`}>
+                          {(latestRoll.isCrit || latestRoll.outcome === 'Critical Success')
+                            ? 'CRITICAL' 
+                            : (latestRoll.isFumble || latestRoll.outcome === 'Critical Failure')
+                            ? 'FUMBLE' 
+                            : (latestRoll.outcome ? latestRoll.outcome.includes('Success') : latestRoll.isSuccess) 
+                            ? 'SUCCESS' 
+                            : 'FAILURE'}
+                          {latestRoll.margin !== null && latestRoll.margin !== undefined && (
+                            <span className="opacity-80 ml-1">({latestRoll.margin >= 0 ? `+${latestRoll.margin}` : latestRoll.margin})</span>
+                          )}
+                        </span>
+                      </div>
+                    ) : (
+                      /* When no DC is set, flag extreme checks right beside the score */
+                      ((latestRoll.isCrit || latestRoll.outcome === 'Critical Success') || (latestRoll.isFumble || latestRoll.outcome === 'Critical Failure')) && (
+                        <span className={`px-1.5 py-0.5 rounded font-black uppercase tracking-wider text-[9px] border leading-none ${
+                          (latestRoll.isCrit || latestRoll.outcome === 'Critical Success')
+                            ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)] animate-pulse'
+                            : 'bg-yellow-500/20 text-yellow-400 border-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.4)] animate-pulse'
+                        }`}>
+                          {(latestRoll.isCrit || latestRoll.outcome === 'Critical Success') ? 'CRITICAL' : 'FUMBLE'}
+                        </span>
+                      )
+                    )}
+                  </div>
+
+                  {/* Compact Dice Pool Badges */}
+                  {latestRoll.dicePool && latestRoll.dicePool.length > 0 && (
+                    <div className="flex items-center gap-1 flex-wrap justify-end">
+                      <span className="text-[9px] font-mono text-slate-500 uppercase tracking-tight mr-0.5">Pool:</span>
+                      {(() => {
+                        const keptCounts = {};
+                        (latestRoll.keptDice || []).forEach(k => {
+                          keptCounts[k] = (keptCounts[k] || 0) + 1;
                         });
 
-                        const tooltipParts = [
-                          `Formula: ${s.expr}`,
-                          s.label ? `Purpose: ${s.label}` : null,
-                          adv > 0 ? `Advantage: +${adv} die` : adv < 0 ? `Disadvantage: ${adv} die` : 'Pool: Standard',
-                          `Net Mod: ${netMod >= 0 ? `+${netMod}` : netMod} (Base: ${bMod >= 0 ? `+${bMod}` : bMod}${aMod !== 0 ? `, Ad-Hoc: ${aMod >= 0 ? `+${aMod}` : aMod}` : ''})`,
-                          critSize > 1 ? `Crit: >=${critThresh}` : 'Crit: 20',
-                          fumbleSize > 1 ? `Fumble: <=${fumbleThresh}` : 'Fumble: 2',
-                          dc ? `Target DC: ${dc}` : null,
-                          presetOdds.hasDC ? `Pass: ${presetOdds.successRate}` : null,
-                          `Crit: ${presetOdds.critRate}`,
-                          `Fumble: ${presetOdds.fumbleRate}`
-                        ].filter(Boolean).join(' • ');
+                        const isCritRoll = latestRoll.isCrit || latestRoll.outcome === 'Critical Success';
+                        const isFumbleRoll = latestRoll.isFumble || latestRoll.outcome === 'Critical Failure';
 
-                        return (
-                          <div
-                            key={s.id}
-                            className="bg-slate-900/90 hover:bg-slate-850 border border-slate-800 hover:border-rose-500/50 rounded-lg p-2 text-xs font-mono transition-all group flex flex-col justify-between gap-1.5 shadow-sm"
-                          >
-                            {/* Top row: Label, formula, quick roll, and delete */}
-                            <div className="flex items-center justify-between gap-1">
-                              <button
-                                type="button"
-                                onClick={() => handleLoadSavedPreset(s)}
-                                className="flex items-center gap-1.5 text-left min-w-0 flex-1 cursor-pointer group/btn"
-                                title={`Click to load into roller: ${tooltipParts}`}
-                              >
-                                <Bookmark size={11} className="text-rose-400 shrink-0 group-hover/btn:scale-110 transition-transform" />
-                                <span className="font-bold text-slate-200 group-hover/btn:text-rose-300 truncate">
-                                  {s.label || s.expr}
-                                </span>
-                                {s.label && s.label !== s.expr && (
-                                  <span className="text-[9.5px] text-cyan-400/80 font-bold shrink-0">
-                                    [{s.expr}]
-                                  </span>
-                                )}
-                              </button>
+                        return latestRoll.dicePool.map((val, idx) => {
+                          let isKept = false;
+                          if (keptCounts[val] && keptCounts[val] > 0) {
+                            isKept = true;
+                            keptCounts[val]--;
+                          }
 
-                              <div className="flex items-center gap-1 shrink-0">
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleLoadSavedPreset(s, true);
-                                  }}
-                                  className="px-1.5 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-slate-950 border border-rose-500/40 text-[9px] font-bold flex items-center gap-0.5 transition-all cursor-pointer"
-                                  title="Quick Roll this preset immediately with all noted adjustments"
-                                >
-                                  <Dices size={10} />
-                                  <span>ROLL</span>
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleDeleteSavedString(s.id);
-                                  }}
-                                  className="p-1 text-slate-600 hover:text-rose-400 rounded transition-colors cursor-pointer"
-                                  title="Delete saved formula"
-                                >
-                                  <X size={11} />
-                                </button>
-                              </div>
-                            </div>
-
-                            {/* Noted Adjustments Badges */}
-                            <div
-                              onClick={() => handleLoadSavedPreset(s)}
-                              className="flex items-center gap-1 flex-wrap cursor-pointer text-[8.5px]"
-                              title={`Click to load into roller: ${tooltipParts}`}
+                          return (
+                            <span
+                              key={idx}
+                              className={`px-1.5 py-0.5 rounded text-[11px] font-bold font-mono transition-all border flex items-center gap-0.5 ${
+                                isKept
+                                  ? (isCritRoll
+                                      ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200 shadow-[0_0_8px_rgba(16,185,129,0.35)]'
+                                      : isFumbleRoll
+                                      ? 'bg-yellow-500/25 border-yellow-500 text-yellow-200 shadow-[0_0_8px_rgba(234,179,8,0.35)]'
+                                      : 'bg-rose-500/25 border-rose-400 text-rose-200 shadow-[0_0_6px_rgba(244,63,94,0.25)]')
+                                  : 'bg-slate-900/60 border-slate-800 text-slate-500 opacity-40 line-through'
+                              }`}
+                              title={isKept ? 'Kept Die' : 'Dropped Die'}
                             >
-                              {/* Advantage / Disadvantage Badge */}
-                              {adv !== 0 ? (
-                                <span className={`px-1.5 py-0.2 rounded font-bold border ${
-                                  adv > 0
-                                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                                    : 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40'
-                                }`}>
-                                  {adv > 0 ? `+${adv} ADV` : `${adv} DISADV`}
-                                </span>
-                              ) : (
-                                <span className="px-1.5 py-0.2 rounded text-slate-500 bg-slate-950/60 border border-slate-800">
-                                  Std Pool
-                                </span>
+                              <span>{val}</span>
+                              {isKept && latestRoll.dicePool.length > 1 && (
+                                <span className="text-[7.5px] uppercase tracking-tighter opacity-75">K</span>
                               )}
+                            </span>
+                          );
+                        });
+                      })()}
+                    </div>
+                  )}
+                </div>
 
-                              {/* Modifier Badge */}
-                              {netMod !== 0 || bMod !== 0 || aMod !== 0 ? (
-                                <span className="px-1.5 py-0.2 rounded font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">
-                                  Mod {netMod >= 0 ? `+${netMod}` : netMod}
-                                  {aMod !== 0 && (
-                                    <span className="text-[7.5px] opacity-80 ml-0.5">
-                                      ({bMod >= 0 ? `+${bMod}` : bMod}{aMod > 0 ? `+${aMod}` : aMod})
-                                    </span>
-                                  )}
-                                </span>
-                              ) : (
-                                <span className="px-1.5 py-0.2 rounded text-slate-500 bg-slate-950/60 border border-slate-800">
-                                  Mod +0
-                                </span>
-                              )}
+                {/* Telemetry Breakdown Strip */}
+                <div className="flex items-center justify-center gap-2 text-[9.5px] font-mono text-slate-300 py-0.5 px-2 bg-slate-950/40 rounded border border-slate-800/40 flex-wrap">
+                  <span>Natural: <strong className={latestRoll.isCrit ? 'text-emerald-400' : latestRoll.isFumble ? 'text-yellow-400' : 'text-cyan-300'}>{latestRoll.naturalTotal ?? (latestRoll.keptDice ? latestRoll.keptDice[0] + (latestRoll.keptDice[1] || 0) : '-')}</strong></span>
+                  <span className="text-slate-600">•</span>
+                  <span>Mod: <strong className="text-rose-300">{latestRoll.appliedModifier >= 0 ? `+${latestRoll.appliedModifier}` : latestRoll.appliedModifier}</strong></span>
+                  <span className="text-slate-600">•</span>
+                  <span>Crit: <strong className="text-emerald-400">&ge;{latestRoll.critThreshold}</strong></span>
+                  <span className="text-slate-600">•</span>
+                  <span>Fumble: <strong className="text-yellow-400">&le;{latestRoll.fumbleThreshold}</strong></span>
+                </div>
 
-                              {/* Crit Range Badge */}
-                              {critSize > 1 && (
-                                <span className="px-1.5 py-0.2 rounded font-bold bg-emerald-950/40 text-emerald-400 border border-emerald-500/40">
-                                  Crit &ge;{critThresh}
-                                </span>
-                              )}
-
-                              {/* Fumble Range Badge */}
-                              {fumbleSize > 1 && (
-                                <span className="px-1.5 py-0.2 rounded font-bold bg-yellow-950/40 text-yellow-400 border border-yellow-500/40">
-                                  Fumble &le;{fumbleThresh}
-                                </span>
-                              )}
-
-                              {/* Target DC Badge */}
-                              {dc !== '' && (
-                                <span className="px-1.5 py-0.2 rounded font-bold bg-cyan-950/50 text-cyan-300 border border-cyan-500/40">
-                                  DC {dc}
-                                </span>
-                              )}
-
-                              {/* Calculated Odds Pass Badge */}
-                              {presetOdds.hasDC && (
-                                <span className="px-1.5 py-0.2 rounded font-bold bg-emerald-950/40 text-emerald-300 border border-emerald-500/40">
-                                  {presetOdds.successRate} Pass
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        );
-                      })}
+                {/* Roll Odds Telemetry Strip */}
+                {(latestRoll.odds || currentOdds) && (
+                  <div className="flex items-center justify-between text-[9px] font-mono py-0.5 px-2 bg-slate-950/60 rounded border border-slate-800/60 text-slate-300">
+                    <span className="text-rose-400 font-bold uppercase tracking-wider flex items-center gap-1">
+                      <Percent size={9} className="text-rose-400" />
+                      <span>Roll Odds:</span>
+                    </span>
+                    <div className="flex items-center gap-2">
+                      {(latestRoll.odds?.hasDC || (latestRoll.targetDC !== null && latestRoll.targetDC !== undefined && latestRoll.targetDC !== '')) && (
+                        <>
+                          <span>Pass: <strong className="text-emerald-400">{latestRoll.odds?.successRate ?? currentOdds.successRate ?? '-'}</strong></span>
+                          <span className="text-slate-600">•</span>
+                        </>
+                      )}
+                      <span>Crit: <strong className="text-emerald-400">{latestRoll.odds?.critRate ?? currentOdds.critRate}</strong></span>
+                      <span className="text-slate-600">•</span>
+                      <span>Fumble: <strong className="text-yellow-400">{latestRoll.odds?.fumbleRate ?? currentOdds.fumbleRate}</strong></span>
                     </div>
                   </div>
                 )}
+
+                {/* Slim Reroll Button */}
+                <button
+                  type="button"
+                  onClick={() => handleRoll(latestRoll.expression, latestRoll.advantageDice ?? 0, {
+                    critRangeSize: latestRoll.critRangeSize ?? critRangeSize,
+                    fumbleRangeSize: latestRoll.fumbleRangeSize ?? fumbleRangeSize,
+                    expandedThreat: latestRoll.expandedThreat ?? expandedThreat
+                  })}
+                  className="mt-1.5 w-full py-1 bg-rose-950/40 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 hover:text-rose-200 rounded text-[9.5px] font-mono font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  title="Reroll this check"
+                >
+                  <RotateCcw size={11} />
+                  <span>Reroll Check</span>
+                </button>
+              </div>
+            ) : (
+              /* Standby Attached Output Block */
+              <div className="p-3 rounded-lg border border-slate-800 bg-slate-950/70 space-y-2 shrink-0">
+                <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                  <div className="flex items-center gap-1.5 truncate">
+                    <span className="font-bold text-slate-200 truncate uppercase">
+                      {checkLabel || 'Action Check'}
+                    </span>
+                    <span className="text-slate-500 text-[9px] font-mono">
+                      ({customExpr || '2d10'})
+                    </span>
+                  </div>
+                  <span className="px-1.5 py-0.2 rounded text-[9px] font-bold border bg-cyan-950/40 text-cyan-300 border-cyan-500/40">
+                    READY TO ROLL
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 py-1 px-2.5 bg-slate-900/60 rounded border border-slate-800/80">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-black font-mono tracking-tight text-slate-600 leading-none">
+                      --
+                    </span>
+                    {targetDC !== '' && (
+                      <span className="text-[10px] font-mono text-rose-300/80">
+                        Target: DC {targetDC}
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-[10px] font-mono text-slate-400">
+                    Pool: {advantageDice > 0 ? `+${advantageDice} Advantage` : advantageDice < 0 ? `${advantageDice} Disadvantage` : '2d10 Standard'}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-center gap-2 text-[9.5px] font-mono text-slate-400 py-0.5 px-2 bg-slate-900/30 rounded border border-slate-800/40 flex-wrap">
+                  <span>Net Mod: <strong className="text-rose-300">{totalCalculatedMod >= 0 ? `+${totalCalculatedMod}` : totalCalculatedMod}</strong></span>
+                  <span className="text-slate-600">•</span>
+                  <span>Crit: <strong className="text-emerald-400">&ge;{currentCritThreshold}</strong></span>
+                  <span className="text-slate-600">•</span>
+                  <span>Fumble: <strong className="text-yellow-400">&le;{currentFumbleThreshold}</strong></span>
+                </div>
+
+                <div className="text-[9.5px] font-mono text-slate-500 text-center py-1 bg-slate-900/40 rounded border border-slate-800/60">
+                  Awaiting roll execution. Tap <strong className="text-rose-400">CHECK</strong> or use polyhedral dice to roll.
+                </div>
               </div>
             )}
+
+            {/* Session Rolls Audit / All Rolls List */}
+            <div className="flex flex-col gap-1.5 flex-1 min-h-0">
+              <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-800/60 shrink-0">
+                <span className="font-bold text-rose-400/90 uppercase tracking-wider">
+                  All Rolls ({history.length})
+                </span>
+                <span className="text-[9px] text-slate-500">
+                  {history.length > 0 ? 'Click to inspect telemetry' : 'None yet'}
+                </span>
+              </div>
+
+              {history.length === 0 ? (
+                <div className={`rounded-lg border border-dashed border-slate-800/80 bg-slate-950/40 text-center text-[10px] font-mono text-slate-500 ${
+                  isCompactLayout ? 'p-2.5' : 'flex-1 min-h-[100px] flex items-center justify-center p-3'
+                }`}>
+                  No rolls recorded yet. All executed checks will be displayed and stored here.
+                </div>
+              ) : (
+                <div className={`space-y-1.5 pr-1 ${
+                  isCompactLayout 
+                    ? 'h-auto' 
+                    : 'flex-1 min-h-[120px] overflow-y-auto'
+                }`}>
+                  {history.map((h, idx) => {
+                    const isSelected = latestRoll && (latestRoll.id === h.id || latestRoll.timestamp === h.timestamp);
+                    const isCrit = h.isCrit || h.outcome === 'Critical Success';
+                    const isFumble = h.isFumble || h.outcome === 'Critical Failure';
+                    return (
+                      <div
+                        key={h.id || h.timestamp || idx}
+                        onClick={() => setLatestRoll(h)}
+                        className={`p-1.5 rounded border transition-all cursor-pointer text-[10px] font-mono ${
+                          isSelected
+                            ? (isCrit
+                                ? 'bg-emerald-950/30 border-emerald-500/60 shadow-sm ring-1 ring-emerald-500/40'
+                                : isFumble
+                                ? 'bg-yellow-950/30 border-yellow-500/60 shadow-sm ring-1 ring-yellow-500/40'
+                                : 'bg-rose-950/30 border-rose-500/60 shadow-sm ring-1 ring-rose-500/30')
+                            : (isCrit
+                                ? 'bg-emerald-950/15 border-emerald-900/40 hover:border-emerald-700/60'
+                                : isFumble
+                                ? 'bg-yellow-950/15 border-yellow-900/40 hover:border-yellow-700/60'
+                                : 'bg-slate-900/60 hover:bg-slate-900 border-slate-800 hover:border-slate-700')
+                        }`}
+                        title="Click to view full telemetry for this roll"
+                      >
+                        <div className="flex items-center justify-between gap-1 mb-0.5">
+                          <div className="flex items-center gap-1.5 truncate">
+                            <span className="text-[9px] text-slate-500 font-bold shrink-0">
+                              #{history.length - idx}
+                            </span>
+                            <span className="font-bold text-slate-200 truncate">
+                              {h.label || 'Action Check'}
+                            </span>
+                            <span className="text-slate-500 text-[8.5px]">
+                              ({h.expression})
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1 shrink-0">
+                            {isCrit ? (
+                              <span className="px-1 py-0.2 rounded text-[8.5px] font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 shadow-[0_0_6px_rgba(16,185,129,0.3)]">
+                                CRITICAL
+                              </span>
+                            ) : isFumble ? (
+                              <span className="px-1 py-0.2 rounded text-[8.5px] font-black bg-yellow-500/20 text-yellow-400 border border-yellow-500/50 shadow-[0_0_6px_rgba(234,179,8,0.3)]">
+                                FUMBLE
+                              </span>
+                            ) : h.outcome ? (
+                              <span className={`px-1 py-0.2 rounded text-[8.5px] font-bold border ${
+                                h.outcome.includes('Success')
+                                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                                  : 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                              }`}>
+                                {h.outcome.includes('Success') ? 'PASS' : 'FAIL'}
+                              </span>
+                            ) : null}
+                            <span className={`text-xs font-black font-mono ml-1 ${
+                              isCrit ? 'text-emerald-300' : isFumble ? 'text-yellow-400' : 'text-white'
+                            }`}>
+                              {h.finalTotal ?? h.total}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between text-[9px] text-slate-400 gap-1">
+                          <div className="truncate flex items-center gap-1">
+                            <span className="text-slate-500">Dice:</span>
+                            <span className={isCrit ? 'text-emerald-300 font-bold' : isFumble ? 'text-yellow-300 font-bold' : ''}>
+                              [{h.keptDice ? h.keptDice.join(', ') : h.rolls?.map(r => r.value).join(', ')}]
+                            </span>
+                            {h.appliedModifier !== undefined && (
+                              <span className="text-slate-500">
+                                Mod: {h.appliedModifier >= 0 ? `+${h.appliedModifier}` : h.appliedModifier}
+                              </span>
+                            )}
+                          </div>
+                          {h.targetDC !== undefined && h.targetDC !== '' && h.targetDC !== null && (
+                            <span className="text-slate-400 shrink-0">vs DC {h.targetDC}</span>
+                          )}
+                          {h.timestamp && (
+                            <span className="text-slate-600 text-[8px] shrink-0">
+                              {new Date(h.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
-
-
-
-          {/* Reset All Fields Button (Moved to Bottom) */}
-          <button
-            type="button"
-            onClick={handleResetAll}
-            className="w-full py-2 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-rose-300 text-xs font-mono font-bold rounded-lg border border-slate-700/80 hover:border-rose-500/50 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.99] shadow-sm shrink-0"
-            title="Reset all fields back to base level score"
-          >
-            <RotateCcw size={13} className="text-rose-400" />
-            <span>RESET</span>
-          </button>
         </div>
       </div>
 

@@ -1517,6 +1517,9 @@ export const FolioStatsSliceProvider = ({ children }) => {
       wealthNetLiquidPosition: wealthData.netLiquidPosition
     };
   }, [
+    characterData?.['attr-strength'],
+    characterData?.['attr-agility'],
+    characterData?.['attr-intellect'],
     characterData?.['attr-stamina'],
     characterData?.['attr-fortitude'],
     characterData?.['attr-wisdom'],
@@ -1539,6 +1542,14 @@ export const FolioStatsSliceProvider = ({ children }) => {
     characterData?.['health'],
     characterData?.['vitality'],
     characterData?.['structure'],
+    characterData?.max_essence,
+    characterData?.essence,
+    characterData?.armor,
+    characterData?.armoring,
+    characterData?.augmentations,
+    characterData?.armor_dr,
+    characterData?.['armor-rating'],
+    characterData?.light_rests_today,
     characterData?.features,
     characterData?.traits,
     characterData?.hindrances,
@@ -1548,6 +1559,7 @@ export const FolioStatsSliceProvider = ({ children }) => {
     characterData?.['pool-origin-traits'],
     characterData?.['pool-species-traits'],
     characterData?.skills,
+    computedModifiers.saveMods,
     getAttrMod,
     getAttrTotal
   ]);
@@ -2129,19 +2141,22 @@ export const FolioStatsSliceProvider = ({ children }) => {
           delete next[`skill-${dupId}-subcategory`];
         }
       });
+      let result;
       if (rankVal > 0) {
-        return updateManualSkillRank(next, targetId, rankVal, effectiveSkills);
-      }
-      const sources = hydrateSkillSources(next, effectiveSkills);
-      if (sources[targetId]?.manual !== undefined) {
-        delete sources[targetId].manual;
-        if (Object.keys(sources[targetId]).length === 0) {
-          delete sources[targetId];
+        result = updateManualSkillRank(next, targetId, rankVal, effectiveSkills);
+      } else {
+        const sources = hydrateSkillSources(next, effectiveSkills);
+        if (sources[targetId]?.manual !== undefined) {
+          delete sources[targetId].manual;
+          if (Object.keys(sources[targetId]).length === 0) {
+            delete sources[targetId];
+          }
         }
+        result = { ...next, skillSources: sources };
       }
-      return { ...next, skillSources: sources };
+      triggerSave(result);
+      return result;
     });
-    triggerSave();
   }, [setCharacterData, triggerSave, dbData.skills]);
 
   // Delete Custom Skill Handler
@@ -2184,9 +2199,9 @@ export const FolioStatsSliceProvider = ({ children }) => {
       if (Array.isArray(next.specializations)) {
         next.specializations = next.specializations.filter(s => !idsToDelete.has(s.baseSkillId));
       }
+      triggerSave(next);
       return next;
     });
-    triggerSave();
   }, [setCharacterData, triggerSave, dbData.skills]);
 
   // Specialization Handlers (max level 10)
@@ -2202,18 +2217,19 @@ export const FolioStatsSliceProvider = ({ children }) => {
     };
     setCharacterData((prev) => {
       const current = Array.isArray(prev.specializations) ? prev.specializations : [];
-      return {
+      const next = {
         ...prev,
         specializations: [...current, newSpec]
       };
+      triggerSave(next);
+      return next;
     });
-    triggerSave();
   }, [setCharacterData, triggerSave]);
 
   const handleUpdateSpecialization = useCallback((specId, field, value) => {
     setCharacterData((prev) => {
       const current = Array.isArray(prev.specializations) ? prev.specializations : [];
-      return {
+      const next = {
         ...prev,
         specializations: current.map((s) => {
           if (s.id === specId) {
@@ -2228,19 +2244,21 @@ export const FolioStatsSliceProvider = ({ children }) => {
           return s;
         })
       };
+      triggerSave(next);
+      return next;
     });
-    triggerSave();
   }, [setCharacterData, triggerSave]);
 
   const handleDeleteSpecialization = useCallback((specId) => {
     setCharacterData((prev) => {
       const current = Array.isArray(prev.specializations) ? prev.specializations : [];
-      return {
+      const next = {
         ...prev,
         specializations: current.filter((s) => s.id !== specId)
       };
+      triggerSave(next);
+      return next;
     });
-    triggerSave();
   }, [setCharacterData, triggerSave]);
 
   const updateTraitSkillSelection = useCallback((traitOrName, selectionPayload = {}) => {

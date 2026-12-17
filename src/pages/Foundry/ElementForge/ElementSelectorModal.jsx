@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import EditElementModal from './EditElementModal';
 import { getTypePillStyle } from './elementSchemas';
+import { getElementSourceCollection } from '../Weaver/tabs/elementsCatalogFilters';
 import { STORAGE_KEYS } from '../../../constants/storageKeys';
 import { persistAdeElement } from '../../../utils/adeElementPersistence.js';
 import { showToast } from '../../../context/ToastContext';
@@ -180,12 +181,14 @@ export const ElementSelectorModal = ({
         const elType = String(el.type || '').toLowerCase();
         const haystack = String(el.searchHaystack || '').toLowerCase();
         const tags = String(el.fields?.tags || el.fields?.keywords || el.fields?.archetype || '').toLowerCase();
+        const sourceCol = getElementSourceCollection(el).toLowerCase();
         if (
           !title.includes(query) &&
           !summary.includes(query) &&
           !elType.includes(query) &&
           !haystack.includes(query) &&
-          !tags.includes(query)
+          !tags.includes(query) &&
+          !sourceCol.includes(query)
         ) {
           return false;
         }
@@ -464,6 +467,11 @@ export const ElementSelectorModal = ({
                                 {item.sourceLabel}
                               </span>
                             )}
+                            {getElementSourceCollection(item) && (
+                              <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 text-amber-300 font-mono font-bold">
+                                {getElementSourceCollection(item)}
+                              </span>
+                            )}
                           </div>
                         </td>
                         <td className="py-3 px-4 text-slate-400 max-w-sm truncate hidden md:table-cell">
@@ -518,6 +526,11 @@ export const ElementSelectorModal = ({
                         {item.sourceLabel && (
                           <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-cyan-300 font-mono font-bold uppercase">
                             {item.sourceLabel}
+                          </span>
+                        )}
+                        {getElementSourceCollection(item) && (
+                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 text-amber-300 font-mono font-bold">
+                            {getElementSourceCollection(item)}
                           </span>
                         )}
                       </div>

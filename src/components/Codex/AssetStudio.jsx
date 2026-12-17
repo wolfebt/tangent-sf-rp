@@ -97,6 +97,7 @@ import { AudioService } from '../../services/audioService';
 import { showToast } from '../../context/ToastContext';
 import { confirmTypedDeletion } from '../../utils/confirmationUtils';
 import { sanitizeFirestoreData } from '../../utils/firestoreUtils';
+import { validateDbmEntry } from '../../utils/dbmValidators';
 
 // Engines & Codex Core
 import { useComputedState } from '../../pages/Codex/hooks/useComputedState';
@@ -751,6 +752,191 @@ export const omnicortexMarkdownComponents = {
   )
 };
 
+const resolveCategoryConfigEntry = (colKey) => {
+  if (!colKey) return null;
+  if (categoryConfig[colKey]) return categoryConfig[colKey];
+  for (const parentKey of Object.keys(categoryConfig)) {
+    const sub = categoryConfig[parentKey]?.subcategories?.[colKey];
+    if (sub) return sub;
+  }
+  return null;
+};
+
+const CORE_PILLAR_KEYS = new Set([
+  'species', 'species_lineage', 'species_type', 'species_size', 'species_movement',
+  'trait', 'traits', 'factions', 'origins', 'occupations', 'archetypes', 'skills', 'features', 'disadvantages'
+]);
+const PROPERTY_COLLECTION_KEYS = new Set([
+  'gear', 'weaponry', 'armoring', 'augmentations', 'mecha', 'architecture', 'other'
+]);
+const METAPHYSICS_COLLECTION_KEYS = new Set(['invocations', 'special_abilities', 'disciplines']);
+const WORLDBUILDING_COLLECTION_KEYS = new Set([
+  'modular_characters', 'companions', 'planetary_design', 'technology', 'economatrix',
+  'universe', 'world', 'setting', 'philosophy', 'scene', 'societies'
+]);
+const COMPENDIUM_RULES_KEYS = new Set(['compendium', 'rules', 'conditions', 'damage_types', 'maneuvers', 'synthesis']);
+
+const getEditableCollectionsGrouped = () => {
+  const groups = [
+    { label: 'Core Character Pillars', items: [] },
+    { label: 'Personal Property & Hardware', items: [] },
+    { label: 'Metaphysics & Invocations', items: [] },
+    { label: 'Worldbuilding & Entities', items: [] },
+    { label: 'Compendium & Rules', items: [] },
+    { label: 'Supporting & Dev Reference Fields', items: [] }
+  ];
+  const seen = new Set();
+
+  const pushEntry = (key, cfg) => {
+    if (!key || !cfg || cfg.isParent || cfg.viewType === 'guide' || seen.has(key)) return;
+    seen.add(key);
+    const entry = { key, label: cfg.label || key.toUpperCase() };
+    if (CORE_PILLAR_KEYS.has(key)) groups[0].items.push(entry);
+    else if (PROPERTY_COLLECTION_KEYS.has(key)) groups[1].items.push(entry);
+    else if (METAPHYSICS_COLLECTION_KEYS.has(key)) groups[2].items.push(entry);
+    else if (WORLDBUILDING_COLLECTION_KEYS.has(key)) groups[3].items.push(entry);
+    else if (COMPENDIUM_RULES_KEYS.has(key)) groups[4].items.push(entry);
+    else groups[5].items.push(entry);
+  };
+
+  Object.entries(categoryConfig).forEach(([key, cfg]) => {
+    pushEntry(key, cfg);
+    if (cfg?.subcategories) {
+      Object.entries(cfg.subcategories).forEach(([subKey, subCfg]) => pushEntry(subKey, subCfg));
+    }
+  });
+
+  return groups.filter(g => g.items.length > 0);
+};
+
+const resolveSelectOptionsForField = (field, currentVal, dbData) => {
+  const list = [];
+  const seen = new Set();
+  const addOpt = (raw) => {
+    const str = raw !== undefined && raw !== null ? String(raw).trim() : '';
+    if (!str) return;
+    const lower = str.toLowerCase();
+    if (seen.has(lower)) return;
+    seen.add(lower);
+    list.push(str);
+  };
+
+  if (Array.isArray(field.options)) {
+    field.options.forEach(addOpt);
+  }
+  if (field.source) {
+    const sourceItems = field.source === 'species_lineage'
+      ? (Array.isArray(dbData?.species_lineage) && dbData.species_lineage.length > 0 ? dbData.species_lineage : SPECIES_LINEAGES)
+      : (Array.isArray(dbData?.[field.source]) ? dbData[field.source] : []);
+    sourceItems.forEach(item => {
+      if (item && typeof item === 'object') {
+        addOpt(item.name || item.title || item.id);
+      } else {
+        addOpt(item);
+      }
+    });
+  }
+  if (currentVal !== undefined && currentVal !== null && String(currentVal).trim() !== '') {
+    addOpt(currentVal);
+  }
+  if (field.name === 'size' || field.name === 'sizeCategory' || field.source === 'species_size') {
+    list.sort((a, b) => getSizeTierIndex(a) - getSizeTierIndex(b));
+  }
+  return list;
+};
+
+const InlineArrayFieldControl = ({
+  field,
+  values,
+  inputBg,
+  onChange,
+  onOpenPicker,
+  formatValue
+}) => {
+  const [draft, setDraft] = useState('');
+  const normalizedList = Array.isArray(values)
+    ? values.map(v => (typeof v === 'object' && v !== null ? (v.name || v.title || v.id || formatValue(v)) : String(v))).map(s => s.trim()).filter(Boolean)
+    : [];
+
+  const handleAdd = () => {
+    const parts = draft.split(',').map(s => s.trim()).filter(Boolean);
+    if (parts.length === 0) return;
+    const next = [...normalizedList];
+    for (const part of parts) {
+      if (!next.some(existing => existing.toLowerCase() === part.toLowerCase())) {
+        next.push(part);
+      }
+    }
+    onChange(next);
+    setDraft('');
+  };
+
+  const handleRemove = (idxToRemove) => {
+    onChange(normalizedList.filter((_, idx) => idx !== idxToRemove));
+  };
+
+  return (
+    <div className={`p-2 ${inputBg} border border-slate-700/80 rounded-xl space-y-2`}>
+      <div className="flex flex-wrap gap-1.5 min-h-[22px]">
+        {normalizedList.length === 0 ? (
+          <span className="text-[11px] text-slate-500 italic font-mono px-1">None specified</span>
+        ) : (
+          normalizedList.map((item, idx) => (
+            <span
+              key={`${item}-${idx}`}
+              className="px-2 py-0.5 rounded-lg bg-slate-800 border border-slate-700 text-cyan-200 text-[10px] font-mono flex items-center gap-1"
+            >
+              <span>{item}</span>
+              <button
+                type="button"
+                onClick={() => handleRemove(idx)}
+                className="text-slate-400 hover:text-red-400 transition-colors cursor-pointer"
+                title={`Remove ${item}`}
+              >
+                <X size={10} />
+              </button>
+            </span>
+          ))
+        )}
+      </div>
+      <div className="flex items-center gap-1.5 pt-1 border-t border-slate-800/70">
+        <input
+          type="text"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleAdd();
+            }
+          }}
+          placeholder={field.placeholder || `Add ${field.label.toLowerCase()}...`}
+          className="flex-1 px-2 py-1 bg-slate-900/90 border border-slate-700/80 rounded-lg text-xs text-slate-200 font-mono focus:outline-none focus:border-amber-400"
+        />
+        <button
+          type="button"
+          onClick={handleAdd}
+          className="p-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 rounded-lg transition-colors cursor-pointer"
+          title={`Add ${field.label}`}
+        >
+          <Plus size={12} />
+        </button>
+        {field.source && onOpenPicker && (
+          <button
+            type="button"
+            onClick={() => onOpenPicker({ source: field.source, target: field.name, label: field.label })}
+            className="px-2 py-1 bg-cyan-950/70 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 rounded-lg text-[10px] font-mono font-bold uppercase flex items-center gap-1 cursor-pointer shrink-0"
+            title={`Browse ${field.source}`}
+          >
+            <Compass size={11} />
+            <span>Browse</span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
+
 /**
  * AssetStudio
  * The singular, authoritative, unified Studio consolidating all manage modals,
@@ -774,10 +960,17 @@ export const AssetStudio = ({
   devMode = true,
   isAdmin: propIsAdmin,
   saveEntry: directSaveEntry = null,
+  moveEntry: directMoveEntry = null,
+  onCategoryMoved = null,
   deleteEntry: directDeleteEntry = null,
   dbData: propDbData = null
 }) => {
-  const { dbData: contextDbData, saveEntry: contextSaveEntry, deleteEntry: contextDeleteEntry } = useDBM() || {};
+  const {
+    dbData: contextDbData,
+    saveEntry: contextSaveEntry,
+    moveEntry: contextMoveEntry,
+    deleteEntry: contextDeleteEntry
+  } = useDBM() || {};
   const { currentUser, isAdmin: authIsAdmin, isGM: authIsGM, userRole } = useAuth() || {};
   const confirm = useConfirm();
   const isAuthorizedRole = Boolean(
@@ -788,43 +981,56 @@ export const AssetStudio = ({
   const isAdmin = isAuthorizedRole;
   const dbData = propDbData || contextDbData || {};
   const saveEntry = directSaveEntry || contextSaveEntry;
+  const moveEntry = directMoveEntry || contextMoveEntry;
   const deleteEntry = directDeleteEntry || contextDeleteEntry;
 
   // Resolve target item and authoritative Omnicortex / Codex domain key
   const activeItem = useMemo(() => initialData || selectedItem || {}, [initialData, selectedItem]);
-  const resolvedKey = useMemo(() => {
+  const initialCollection = useMemo(() => {
     if (currentKey) return currentKey;
     if (propMatrix?.targetCollection || propMatrix?.id) {
       return propMatrix.targetCollection || propMatrix.id;
     }
-    if (activeItem.collection && (categoryConfig[activeItem.collection] || getMatrixIdForAssetKey(activeItem.collection))) {
+    if (activeItem.collection && (resolveCategoryConfigEntry(activeItem.collection) || getMatrixIdForAssetKey(activeItem.collection))) {
       return activeItem.collection;
     }
-    if (activeItem.category && (categoryConfig[activeItem.category] || getMatrixById(activeItem.category))) {
+    if (activeItem.category && (resolveCategoryConfigEntry(activeItem.category) || getMatrixById(activeItem.category))) {
       return activeItem.category;
     }
     return 'species';
   }, [currentKey, propMatrix, activeItem.collection, activeItem.category]);
 
-  // Resolve canonical matrix
-  const resolvedMatrix = useMemo(() => {
-    const mId = getMatrixIdForAssetKey(resolvedKey);
+  const baseMatrix = useMemo(() => {
+    const mId = getMatrixIdForAssetKey(initialCollection);
     if (propMatrix) {
-      // If currentKey explicitly points to a more granular sub-matrix (e.g., species_lineage vs species), honor it
       if (currentKey && mId && propMatrix.id !== mId && propMatrix.targetCollection !== currentKey) {
         return getMatrixById(mId) || propMatrix;
       }
-      if (!isPropertyCategory(resolvedKey) && propMatrix.isProperty && mId) {
+      if (!isPropertyCategory(initialCollection) && propMatrix.isProperty && mId) {
         return getMatrixById(mId) || getMatrixById('features');
       }
       return propMatrix;
     }
     if (mId) return getMatrixById(mId);
-    if (!isPropertyCategory(resolvedKey)) {
-      return getMatrixById('features');
+    return isPropertyCategory(initialCollection) ? getMatrixById('equipment') : getMatrixById('features');
+  }, [propMatrix, initialCollection, currentKey]);
+
+  const [selectedCollection, setSelectedCollection] = useState(initialCollection);
+  useEffect(() => {
+    setSelectedCollection(initialCollection);
+  }, [initialCollection, activeItem?.id]);
+
+  const resolvedKey = selectedCollection || initialCollection;
+
+  // Resolve canonical matrix (reflecting any user-chosen collection reassignment)
+  const resolvedMatrix = useMemo(() => {
+    const mId = getMatrixIdForAssetKey(resolvedKey);
+    if (resolvedKey !== initialCollection) {
+      if (mId) return getMatrixById(mId);
+      return isPropertyCategory(resolvedKey) ? getMatrixById('equipment') : getMatrixById('features');
     }
-    return getMatrixById('equipment');
-  }, [propMatrix, resolvedKey, currentKey]);
+    return baseMatrix;
+  }, [resolvedKey, initialCollection, baseMatrix]);
 
   const matrix = resolvedMatrix || (isPropertyCategory(resolvedKey) ? getMatrixById('equipment') : getMatrixById('features'));
 
@@ -876,8 +1082,13 @@ export const AssetStudio = ({
   );
 
   const activeCategoryConfig = useMemo(() => {
-    return currentConfig || categoryConfig[resolvedKey] || categoryConfig[matrix.targetCollection] || null;
-  }, [currentConfig, resolvedKey, matrix.targetCollection]);
+    if (resolvedKey && resolvedKey !== initialCollection) {
+      return resolveCategoryConfigEntry(resolvedKey) || resolveCategoryConfigEntry(matrix.targetCollection) || null;
+    }
+    return currentConfig || resolveCategoryConfigEntry(resolvedKey) || resolveCategoryConfigEntry(matrix.targetCollection) || null;
+  }, [currentConfig, resolvedKey, initialCollection, matrix.targetCollection]);
+
+  const editableCollectionGroups = useMemo(() => getEditableCollectionsGrouped(), []);
 
   // Extract all specs/identity fields relative to current dataset
   const specsFields = useMemo(() => {
@@ -899,7 +1110,7 @@ export const AssetStudio = ({
     if (matrix?.fields) {
       matrix.fields.forEach(f => {
         if (SPECS_FIELD_NAMES.has(f.name) && !shouldExclude(f.name) && !hasFieldOrAlias(f.name)) {
-          fieldsMap.set(f.name, f);
+          fieldsMap.set(f.name, { ...f });
         }
       });
     }
@@ -908,14 +1119,23 @@ export const AssetStudio = ({
         ? dbData.species_lineage
         : SPECIES_LINEAGES;
       Object.entries(activeCategoryConfig.fields).forEach(([fName, fDef]) => {
-        if (SPECS_FIELD_NAMES.has(fName) && !shouldExclude(fName) && !hasFieldOrAlias(fName)) {
+        if (SPECS_FIELD_NAMES.has(fName) && !shouldExclude(fName)) {
           const resolvedOptions = (fName === 'parent_species' || fDef.source === 'species_lineage')
             ? activeLineages.map(l => l.name).filter(Boolean)
             : fDef.options;
+          if (hasFieldOrAlias(fName)) {
+            const existing = fieldsMap.get(fName);
+            if (existing) {
+              if (!existing.source && fDef.source) existing.source = fDef.source;
+              if (!existing.options && resolvedOptions) existing.options = resolvedOptions;
+            }
+            return;
+          }
           fieldsMap.set(fName, {
             name: fName,
             label: fDef.label || fName.replace(/_/g, ' ').toUpperCase(),
             type: fDef.type || 'text',
+            source: fDef.source,
             options: resolvedOptions,
             min: fDef.min,
             max: fDef.max,
@@ -945,7 +1165,7 @@ export const AssetStudio = ({
     if (matrix?.fields) {
       matrix.fields.forEach(f => {
         if (!shouldExclude(f.name)) {
-          fieldsMap.set(f.name, f);
+          fieldsMap.set(f.name, { ...f });
         }
       });
     }
@@ -953,11 +1173,18 @@ export const AssetStudio = ({
     // 2. Gather from activeCategoryConfig.fields
     if (activeCategoryConfig?.fields) {
       Object.entries(activeCategoryConfig.fields).forEach(([fName, fDef]) => {
-        if (!shouldExclude(fName) && !fieldsMap.has(fName)) {
+        if (!shouldExclude(fName)) {
+          if (fieldsMap.has(fName)) {
+            const existing = fieldsMap.get(fName);
+            if (!existing.source && fDef.source) existing.source = fDef.source;
+            if (!existing.options && fDef.options) existing.options = fDef.options;
+            return;
+          }
           fieldsMap.set(fName, {
             name: fName,
             label: fDef.label || fName.replace(/_/g, ' ').toUpperCase(),
             type: fDef.type || 'text',
+            source: fDef.source,
             options: fDef.options,
             min: fDef.min,
             max: fDef.max,
@@ -1024,19 +1251,54 @@ export const AssetStudio = ({
     };
   }, []);
 
-  // Form Data State
+  // Form Data State (synced only when incoming activeItem or baseMatrix changes, never wiped on user collection switch)
   const [formData, setFormData] = useState(() => {
-    return adaptItemToCodexFormData(activeItem, matrix);
+    return adaptItemToCodexFormData(activeItem, baseMatrix);
   });
 
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  // Synchronize when activeItem or matrix changes
+  // Synchronize when activeItem or baseMatrix changes
   useEffect(() => {
-    setFormData(adaptItemToCodexFormData(activeItem, matrix));
-  }, [activeItem, matrix]);
+    setFormData(adaptItemToCodexFormData(activeItem, baseMatrix));
+    setSaveSuccess(false);
+    setErrorMessage('');
+  }, [activeItem, baseMatrix]);
+
+  const handleCollectionChange = useCallback((nextCollection) => {
+    if (!nextCollection) return;
+    setSelectedCollection(nextCollection);
+    const nextMatrixId = getMatrixIdForAssetKey(nextCollection);
+    const nextMatrix = nextMatrixId ? getMatrixById(nextMatrixId) : null;
+    const nextCatConfig = resolveCategoryConfigEntry(nextCollection);
+
+    setFormData(prev => {
+      const next = { ...prev, collection: nextCollection };
+      if (nextMatrix?.defaultValues) {
+        Object.entries(nextMatrix.defaultValues).forEach(([k, v]) => {
+          if (next[k] === undefined || next[k] === null || next[k] === '') {
+            next[k] = v;
+          }
+        });
+      }
+      if (nextCatConfig?.fields) {
+        Object.entries(nextCatConfig.fields).forEach(([fKey, fDef]) => {
+          if (next[fKey] === undefined || next[fKey] === null || next[fKey] === '') {
+            if (fDef.default !== undefined) {
+              next[fKey] = fDef.default;
+            } else if (fDef.required && Array.isArray(fDef.options) && fDef.options.length > 0) {
+              next[fKey] = fDef.options[0];
+            }
+          }
+        });
+      }
+      return next;
+    });
+    setSaveSuccess(false);
+    setErrorMessage('');
+  }, []);
 
   // Reactive live computed state hook
   const { computedValues, isCalculating } = useComputedState(matrix, formData);
@@ -1226,7 +1488,8 @@ export const AssetStudio = ({
   // Save Handshake
   const handleSave = async (e) => {
     if (e) e.preventDefault();
-    if (!formData.name?.trim()) {
+    const resolvedTitle = (formData.name || formData.title || '').trim();
+    if (!resolvedTitle) {
       setErrorMessage('A valid designation or name is required.');
       AudioService.playErrorSound();
       return;
@@ -1255,32 +1518,58 @@ export const AssetStudio = ({
         ...derivedComputed
       };
 
-      // Create normalized payload
-      const adaptedPayload = adaptCodexToOmnicortexItem(formData, mergedComputed, matrix);
       const isDistinctDBMCollection = Boolean(
         resolvedKey && (
           ['special_abilities', 'world', 'universe', 'setting', 'philosophy', 'scene', 'companions', 'disciplines'].includes(resolvedKey) ||
           isDevelopmentField(resolvedKey) ||
-          Boolean(categoryConfig?.[resolvedKey])
+          Boolean(resolveCategoryConfigEntry(resolvedKey))
         )
       );
-      const targetCol = isDistinctDBMCollection ? resolvedKey : (matrix.targetCollection || resolvedKey);
+      const targetCol = selectedCollection || (isDistinctDBMCollection ? resolvedKey : (matrix.targetCollection || resolvedKey));
+
+      // Create normalized payload preserving user-edited category & collection
+      const adaptedPayload = adaptCodexToOmnicortexItem(
+        { ...formData, name: resolvedTitle, collection: targetCol },
+        mergedComputed,
+        matrix,
+        targetCol
+      );
       const docId = formData.id || activeItem?.id || adaptedPayload.id || `entry_${Date.now()}`;
       adaptedPayload.id = docId;
+      adaptedPayload.collection = targetCol;
+      adaptedPayload.userModified = true;
 
-      // Commit to Omnicortex collection
+      const validation = validateDbmEntry(targetCol, adaptedPayload);
+      if (!validation.valid) {
+        setErrorMessage(validation.errors.join(' '));
+        AudioService.playErrorSound();
+        return;
+      }
+
+      const isMovingCollection = Boolean(
+        isExistingRecord &&
+        initialCollection &&
+        targetCol &&
+        targetCol !== initialCollection &&
+        moveEntry
+      );
+
+      // Commit to Omnicortex collection (or move across collections via scoped tombstones)
       let success = true;
-      if (saveEntry) {
+      if (isMovingCollection) {
+        success = await moveEntry(adaptedPayload, initialCollection, targetCol);
+      } else if (saveEntry) {
         success = await saveEntry(adaptedPayload, targetCol);
       } else {
         try {
           await setDoc(doc(db, targetCol, docId), sanitizeFirestoreData(adaptedPayload), { merge: true });
         } catch (err) {
           console.warn('[AssetStudio] Direct setDoc failed:', err);
+          success = false;
         }
       }
 
-      if (success === false) {
+      if (success === false || (success && typeof success === 'object' && success.ok === false)) {
         setErrorMessage('Failed to commit entry to Omnicortex.');
         AudioService.playErrorSound();
         return;
@@ -1288,12 +1577,21 @@ export const AssetStudio = ({
 
       AudioService.playTerminalBeep(1400, 0.05);
       setSaveSuccess(true);
+      setFormData(prev => ({ ...prev, ...adaptedPayload }));
+      if (!saveEntry && !moveEntry) {
+        showToast({ type: 'success', title: 'Saved', text: `Committed "${adaptedPayload.name}" to Omnicortex.` });
+      }
 
       // Invoke parent handlers cleanly
       if (onSaveComplete) {
         onSaveComplete(adaptedPayload);
       } else if (onSave) {
         onSave(true, adaptedPayload);
+      }
+
+      if (isMovingCollection && onCategoryMoved) {
+        onCategoryMoved(targetCol, adaptedPayload);
+        return;
       }
 
       setTimeout(() => {
@@ -1318,14 +1616,15 @@ export const AssetStudio = ({
 
     if (confirmed) {
       AudioService.playTerminalBeep(700, 0.04);
+      const deleteDomainKey = initialCollection || resolvedKey;
       const isDistinctDBMCollection = Boolean(
-        resolvedKey && (
-          ['special_abilities', 'world', 'universe', 'setting', 'philosophy', 'scene', 'companions', 'disciplines'].includes(resolvedKey) ||
-          isDevelopmentField(resolvedKey) ||
-          Boolean(categoryConfig?.[resolvedKey])
+        deleteDomainKey && (
+          ['special_abilities', 'world', 'universe', 'setting', 'philosophy', 'scene', 'companions', 'disciplines'].includes(deleteDomainKey) ||
+          isDevelopmentField(deleteDomainKey) ||
+          Boolean(resolveCategoryConfigEntry(deleteDomainKey))
         )
       );
-      const targetCol = isDistinctDBMCollection ? resolvedKey : (matrix.targetCollection || resolvedKey);
+      const targetCol = initialCollection || (isDistinctDBMCollection ? resolvedKey : (matrix.targetCollection || resolvedKey));
       const targetId = formData.id || activeItem.id;
 
       if (deleteEntry && targetId) {
@@ -1796,17 +2095,33 @@ export const AssetStudio = ({
         </label>
         {isEditMode ? (
           field.type === 'select' ? (
-            <select
-              value={toScalarSelectValue(val)}
+            (() => {
+              const scalarVal = toScalarSelectValue(val);
+              const selectOptions = resolveSelectOptionsForField(field, scalarVal, dbData);
+              return (
+                <select
+                  aria-label={field.label}
+                  value={scalarVal}
+                  onChange={(e) => handleFieldChange(field.name, e.target.value)}
+                  className={`w-full p-2.5 ${inputBg} border border-slate-700/80 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-amber-400 font-mono`}
+                >
+                  {(scalarVal === '' || !field.required) && (
+                    <option value="">— Select —</option>
+                  )}
+                  {selectOptions.map(opt => (
+                    <option key={opt} value={opt}>{opt}</option>
+                  ))}
+                </select>
+              );
+            })()
+          ) : field.type === 'textarea' ? (
+            <textarea
+              rows={3}
+              value={typeof val === 'object' ? formatFieldValue(val) : val}
               onChange={(e) => handleFieldChange(field.name, e.target.value)}
-              className={`w-full p-2.5 ${inputBg} border border-slate-700/80 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-amber-400 font-mono`}
-            >
-              {(field.name === 'size' || field.name === 'sizeCategory' || field.source === 'species_size'
-                ? [...(field.options || [])].sort((a, b) => getSizeTierIndex(a) - getSizeTierIndex(b))
-                : field.options)?.map(opt => (
-                <option key={opt} value={opt}>{opt}</option>
-              ))}
-            </select>
+              placeholder={field.placeholder || `Enter ${field.label.toLowerCase()}...`}
+              className={`w-full p-2.5 ${inputBg} border border-slate-700/80 rounded-xl text-xs text-slate-200 font-mono focus:outline-none focus:border-amber-400 resize-y leading-relaxed`}
+            />
           ) : field.type === 'number' ? (
             <input
               type="number"
@@ -1826,13 +2141,14 @@ export const AssetStudio = ({
               />
               <span className="text-xs font-mono text-slate-300">{field.label} Active</span>
             </label>
-          ) : Array.isArray(val) ? (
-            <input
-              type="text"
-              value={val.map(formatFieldValue).join(', ')}
-              onChange={(e) => handleFieldChange(field.name, e.target.value.split(',').map(s => s.trim()).filter(Boolean))}
-              placeholder={field.placeholder || `Comma-separated ${field.label.toLowerCase()}...`}
-              className={`w-full p-2.5 ${inputBg} border border-slate-700/80 rounded-xl text-xs text-slate-200 font-mono focus:outline-none focus:border-amber-400`}
+          ) : (field.type === 'multiselect' || Array.isArray(val)) ? (
+            <InlineArrayFieldControl
+              field={field}
+              values={Array.isArray(val) ? val : (val ? [val] : [])}
+              inputBg={inputBg}
+              onChange={(nextArr) => handleFieldChange(field.name, nextArr)}
+              onOpenPicker={handleOpenPicker}
+              formatValue={formatFieldValue}
             />
           ) : (
             <input
@@ -1864,7 +2180,51 @@ export const AssetStudio = ({
         )}
       </div>
     );
-  }, [formData, dbData?.species_lineage, matrix.id, matrix.name, matrix.color, isEditMode, handleFieldChange]);
+  }, [formData, dbData, matrix.id, matrix.name, matrix.color, isEditMode, handleFieldChange, handleOpenPicker]);
+
+  const renderCollectionSelector = useCallback(() => {
+    if (!isEditMode) return null;
+    const isChanged = Boolean(isExistingRecord && initialCollection && resolvedKey && resolvedKey !== initialCollection);
+    const oldLabel = resolveCategoryConfigEntry(initialCollection)?.label || initialCollection;
+    const newLabel = resolveCategoryConfigEntry(resolvedKey)?.label || resolvedKey;
+
+    return (
+      <div className="p-3 bg-slate-950/75 border border-slate-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="min-w-0">
+          <label
+            htmlFor="omnicortex-collection-select"
+            className="block text-[11px] font-mono font-bold text-cyan-300 uppercase tracking-wider"
+          >
+            Omnicortex Category / Collection
+          </label>
+          <p className="text-[10px] font-mono text-slate-400">
+            {isChanged
+              ? `Will move from ${oldLabel} → ${newLabel} on Commit`
+              : 'Assign or reassign which Omnicortex directory stores this asset.'}
+          </p>
+        </div>
+        <select
+          id="omnicortex-collection-select"
+          aria-label="Omnicortex Category / Collection"
+          value={resolvedKey}
+          onChange={(e) => handleCollectionChange(e.target.value)}
+          className={`sm:w-72 p-2 bg-slate-900 border rounded-lg text-xs font-mono text-slate-100 focus:outline-none ${
+            isChanged ? 'border-amber-400 text-amber-200' : 'border-slate-700/80 focus:border-cyan-400'
+          }`}
+        >
+          {editableCollectionGroups.map(group => (
+            <optgroup key={group.label} label={group.label}>
+              {group.items.map(opt => (
+                <option key={opt.key} value={opt.key}>
+                  {opt.label} ({opt.key})
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+    );
+  }, [isEditMode, isExistingRecord, initialCollection, resolvedKey, editableCollectionGroups, handleCollectionChange]);
 
   const renderRelationalGuidance = useCallback(() => {
     const sharedProps = {
@@ -2443,6 +2803,7 @@ export const AssetStudio = ({
                 onOpenPicker={handleOpenPicker}
                 renderFieldControl={renderFieldControl}
                 renderRelationalGuidance={renderRelationalGuidance}
+                collectionSelector={renderCollectionSelector()}
               />
               <StepFooterBar
                 steps={playbook?.steps || []}
@@ -2482,6 +2843,7 @@ export const AssetStudio = ({
             {/* ── TAB 1: GENERAL SPECS ── */}
             {activeStudioTab === 'specs' && (
               <div className="space-y-4 animate-fade-in">
+                {renderCollectionSelector()}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {specsFields.map(field => renderFieldControl(field, 'specs'))}
                 </div>

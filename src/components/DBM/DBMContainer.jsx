@@ -143,6 +143,7 @@ export const DBMContainer = () => {
   const syncHook = useFirestoreSync(hasGlobalDbm ? null : currentKey, currentUser);
   const dbData = useMemo(() => ({ ...(syncHook.dbData || {}), ...(dbm.dbData || {}) }), [syncHook.dbData, dbm.dbData]);
   const saveEntry = dbm.saveEntry || syncHook.saveEntry;
+  const moveEntry = dbm.moveEntry || syncHook.moveEntry;
   const deleteEntry = dbm.deleteEntry || syncHook.deleteEntry;
   const importJSON = dbm.importJSON || syncHook.importJSON;
   const toastMessage = dbm.toastMessage || syncHook.toastMessage;
@@ -994,6 +995,17 @@ export const DBMContainer = () => {
                 onDuplicate={handleDuplicateEntry}
                 dbData={dbData}
                 saveEntry={saveEntry}
+                moveEntry={moveEntry}
+                onCategoryMoved={(newCol) => {
+                  if (newCol && newCol !== currentKey) {
+                    const parentOfNew = categoryConfig[newCol]?.parent;
+                    if (parentOfNew && categoryConfig[parentOfNew]?.subcategories?.[newCol]) {
+                      handleNavigateCategory(parentOfNew, newCol);
+                    } else {
+                      handleNavigateCategory(newCol, null);
+                    }
+                  }
+                }}
                 devMode={true}
                 isAdmin={isAdmin}
               />

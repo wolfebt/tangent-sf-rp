@@ -4,6 +4,7 @@ import zlib from 'node:zlib';
 import { 
   serializeAimeAsset,
   parseAimeAssetFile,
+  parseAimeAssetObject,
   batchIngestAimeFiles,
   extractBundleElements,
   AIME_SCHEMA_URL,
@@ -391,7 +392,26 @@ describe('AIME Portable Asset File Service (The Art of AI Crafting Parity)', () 
 
       assert.equal(results[1].element.propertySubcategory, 'weaponry');
       assert.equal(results[2].element.metaphysicsSubcategory, 'special_abilities');
+      assert.equal(persona.sourceCollection, 'VOID CRASH — Book 1: Amara');
+      assert.equal(persona.fields.sourceCollection, 'VOID CRASH — Book 1: Amara');
+      assert.equal(results[1].element.sourceCollection, 'VOID CRASH — Book 1: Amara');
+      assert.equal(results[2].element.sourceCollection, 'VOID CRASH — Book 1: Amara');
     }
+  });
+
+  test('round-trips sourceCollection across serializeAimeAsset and parseAimeAssetObject', () => {
+    const serialized = serializeAimeAsset({
+      id: 'elem_amara_01',
+      title: 'Amara Relay Node',
+      type: 'Setting',
+      sourceCollection: 'Amara Collection',
+      fields: { summary: 'High-orbit relay platform.' }
+    });
+    assert.equal(serialized.sourceCollection, 'Amara Collection');
+
+    const reparsed = parseAimeAssetObject(serialized, 'amara_relay.setting');
+    assert.equal(reparsed.sourceCollection, 'Amara Collection');
+    assert.equal(reparsed.fields.sourceCollection, 'Amara Collection');
   });
 
   test('ingests deflated/stored .zip ingestion packs, skips index docs, and deduplicates overlapping formats', async () => {
@@ -457,5 +477,11 @@ type: "World"
     assert.equal(sm.fields.triggerRegex, '/\\b(sm[-_ ]?a01)\\b/i');
     assert.equal(sm.fields.triggerLogic, 'OR');
     assert.equal(sm.fields.speakerFilter, 'any');
+    assert.equal(sm.sourceCollection, 'VOID CRASH ELEMENTS INGESTION PACK v12');
+    assert.equal(sm.fields.sourceCollection, 'VOID CRASH ELEMENTS INGESTION PACK v12');
+
+    const infernus = results.find(r => r.element.id === 'elem_world_01_infernus').element;
+    assert.equal(infernus.sourceCollection, 'VOID CRASH ELEMENTS INGESTION PACK v12');
+    assert.equal(infernus.fields.sourceCollection, 'VOID CRASH ELEMENTS INGESTION PACK v12');
   });
 });

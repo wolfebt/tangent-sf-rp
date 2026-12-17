@@ -874,7 +874,7 @@ const FolioContainer = () => {
       const itemObj = attachCreatorTag(rawObj, userHandle, currentUser);
       handleAddItem(key, itemObj);
     }
-  }, [updateField, handleAddItem, handleAddSkill, userHandle, currentUser, applyArchetypeChassis, applyIdentitySelection, applySpeciesAdjustments, confirm, dbData?.skills]);
+  }, [updateField, handleAddItem, handleAddSkill, userHandle, currentUser, applyArchetypeChassis, applyIdentitySelection, applySpeciesAdjustments, confirm, dbData?.skills, characterData?.invocations]);
 
   const onFileChange = (e) => {
     const file = e.target.files?.[0];

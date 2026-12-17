@@ -90,6 +90,7 @@ export default function Stage1SparkAndCanon({
   onAdvanceStage,
   onSwitchToSheet,
   elementsCatalog = [],
+  availableSourceCollections = [],
   customTemplates = [],
   onApplyCustomTemplate,
   onDeleteCustomTemplate
@@ -400,6 +401,31 @@ export default function Stage1SparkAndCanon({
               className="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 text-white p-2.5 rounded-xl text-sm font-semibold outline-none transition-colors"
             />
           </div>
+        </div>
+
+        {/* Optional Source / Collection Tag */}
+        <div>
+          <label
+            htmlFor="guided-element-source-collection"
+            className="block text-[11px] font-mono font-bold text-amber-300 uppercase tracking-wider mb-1.5"
+          >
+            Source / Collection (Optional)
+          </label>
+          <input
+            id="guided-element-source-collection"
+            type="text"
+            aria-label="Source Collection"
+            list="ade-source-collections-guided"
+            value={fields.sourceCollection || ''}
+            onChange={(e) => onChangeField?.('sourceCollection', e.target.value)}
+            placeholder="e.g., Amara Collection, Void Crash..."
+            className="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 text-amber-200 px-3 py-2 rounded-xl text-xs font-mono outline-none transition-colors placeholder-slate-500"
+          />
+          <datalist id="ade-source-collections-guided">
+            {availableSourceCollections.map((col) => (
+              <option key={col} value={col} />
+            ))}
+          </datalist>
         </div>
 
         {/* Saved Custom Blueprint Templates Bar */}

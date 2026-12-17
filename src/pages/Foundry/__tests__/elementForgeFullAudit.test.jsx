@@ -214,7 +214,7 @@ describe('Element Forge Comprehensive Audit Suite', () => {
     expect(onImportSelected).toHaveBeenCalledTimes(1);
   });
 
-  it('3. AimeThreeTierStack deduplicates Lorebook tabs into a single Dynamic Lorebook tab', () => {
+  it('3. AimeThreeTierStack keeps Extended Systems expanded by default and deduplicates Lorebook tabs into Dynamic Lorebook', () => {
     render(
       <AimeThreeTierStack
         elementType="Property"
@@ -225,7 +225,7 @@ describe('Element Forge Comprehensive Audit Suite', () => {
         onChangeAssetHub={vi.fn()}
       />
     );
-    fireEvent.click(screen.getByText('Extended Systems & Lorebook'));
+    expect(screen.queryByText('Hide Systems')).not.toBeInTheDocument();
     expect(screen.getByText('Dynamic Lorebook')).toBeInTheDocument();
     expect(screen.queryByText('Lorebook & Triggers')).not.toBeInTheDocument();
   });

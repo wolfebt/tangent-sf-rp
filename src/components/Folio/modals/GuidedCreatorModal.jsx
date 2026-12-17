@@ -4227,6 +4227,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 title="Additional Traits (1 CP / Trait)"
                 categoryLabel="General Trait"
                 maxSelectable={99}
+                hideCapacityCounter={true}
                 selectedTraits={draft.generalAllocations?.traits || []}
                 recommendedTraits={[]}
                 allTraits={dbData.traits}
@@ -4240,6 +4241,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 title="Additional Features & Perks (3 CP each)"
                 categoryLabel="General Feature"
                 maxSelectable={99}
+                hideCapacityCounter={true}
                 selectedFeatures={draft.generalAllocations?.features || []}
                 recommendedFeatures={[]}
                 allFeatures={dbData.features}

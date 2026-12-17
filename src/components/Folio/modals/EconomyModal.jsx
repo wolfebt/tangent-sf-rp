@@ -1095,57 +1095,122 @@ const EconomyModal = ({ isOpen, onClose, characterData, updateField, economyBrea
             </div>
 
             {/* 5. GENERAL POINT BUY (OPEN CP BUDGET) */}
-            <div className="p-4 rounded-xl border border-cyan-500/40 bg-slate-950/90 space-y-3 shadow-[0_0_15px_rgba(34,211,238,0.06)]">
-              <div className="flex justify-between items-center border-b border-cyan-900/40 pb-2">
-                <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-cyan-400" />
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-cyan-300">
-                    General Point Buy (Open CP Budget)
-                  </h4>
+            {(() => {
+              const sumPoolSP = (pool) => Object.values(pool?.skills || {}).reduce((acc, v) => acc + (parseInt(v, 10) || 0), 0);
+              const occSelected = Boolean(characterData?.['char-occu'] && characterData?.['char-occu'] !== 'Not Selected');
+              const origSelected = Boolean(characterData?.['char-origin'] && characterData?.['char-origin'] !== 'Not Selected');
+              const facSelected = Boolean(characterData?.['char-faction'] && characterData?.['char-faction'] !== 'Not Selected');
+              const specSelected = Boolean(characterData?.['char-species'] && characterData?.['char-species'] !== 'Not Selected');
+              const archSelected = Boolean(characterData?.['char-archetype'] && characterData?.['char-archetype'] !== 'Not Selected');
+
+              const occMaxSP = occSelected ? parseInt(occuObj?.skill_points ?? (extractNameList(occuObj?.professional_skills || occuObj?.skills).length > 0 ? 20 : 0), 10) : 0;
+              const origMaxSP = origSelected ? parseInt(originObj?.skill_points ?? (Array.from(new Set([...extractNameList(originObj?.society_skills), ...extractNameList(secondaryOriginObj?.society_skills)])).length > 0 ? 20 : 0), 10) : 0;
+              const facMaxSP = facSelected ? parseInt(factionObj?.skill_points || (extractNameList(factionObj?.skill_package || factionObj?.skills).length > 0 ? 20 : 0), 10) : 0;
+              const specMaxSP = specSelected ? parseInt(speciesObj?.bonus_skills || speciesObj?.bonus_skill_points || 0, 10) : 0;
+
+              const occSpentSP = sumPoolSP(characterData?.occuAllocations);
+              const origSpentSP = sumPoolSP(characterData?.originAllocations);
+              const facSpentSP = sumPoolSP(characterData?.factionAllocations);
+              const specSpentSP = sumPoolSP(characterData?.speciesAllocations);
+              const archSpentSP = sumPoolSP(characterData?.archetypeAllocations);
+
+              const pillarSPItems = [
+                occSelected && occMaxSP > 0 ? `Occupation (${occSpentSP}/${occMaxSP} SP)` : null,
+                origSelected && origMaxSP > 0 ? `Origin (${origSpentSP}/${origMaxSP} SP)` : null,
+                facSelected && facMaxSP > 0 ? `Faction (${facSpentSP}/${facMaxSP} SP)` : null,
+                specSelected && specMaxSP > 0 ? `Species (${specSpentSP}/${specMaxSP} SP)` : null,
+                archSelected && archSpentSP > 0 ? `Archetype (${archSpentSP} SP)` : null
+              ].filter(Boolean);
+
+              const unspentPillarSP =
+                Math.max(0, occMaxSP - occSpentSP) +
+                Math.max(0, origMaxSP - origSpentSP) +
+                Math.max(0, facMaxSP - facSpentSP) +
+                Math.max(0, specMaxSP - specSpentSP);
+
+              const generalSkillsSpent = sumPoolSP(characterData?.generalAllocations);
+              const maxGeneralSP = Math.max(0, remainingCP + generalSkillsSpent);
+
+              return (
+                <div className="p-4 rounded-xl border border-cyan-500/40 bg-slate-950/90 space-y-3 shadow-[0_0_15px_rgba(34,211,238,0.06)]">
+                  <div className="flex justify-between items-center border-b border-cyan-900/40 pb-2">
+                    <div className="flex items-center gap-2">
+                      <Layers className="w-4 h-4 text-cyan-400" />
+                      <h4 className="font-bold text-xs uppercase tracking-wider text-cyan-300">
+                        General Point Buy (Open CP Budget)
+                      </h4>
+                    </div>
+                    <span className="text-xs font-mono font-bold text-cyan-400">
+                      {remainingCP} CP Remaining
+                    </span>
+                  </div>
+
+                  {/* Explanation of listed Skill Points as Identity Pillars are allotted */}
+                  <div className="rounded-lg bg-cyan-950/30 border border-cyan-800/50 p-2.5 text-[11px] text-slate-300 space-y-1 leading-relaxed">
+                    <div>
+                      <strong className="text-cyan-300 font-mono uppercase text-[10px]">About Listed Skill Points (SP):</strong>{' '}
+                      The <strong>Additional Skill Ranks</strong> pool (<span className="text-cyan-200 font-mono">{generalSkillsSpent} / {maxGeneralSP} SP</span>) draws directly from your <strong>open Remaining CP/AP budget</strong> (1 CP = 1 Skill Rank) and is separate from the dedicated free SP pools granted by your allotted Identity Pillars above.
+                    </div>
+                    <div className="text-slate-400">
+                      As Identity Pillars are allotted or adjusted above (changing pillar CP costs, discounts, or skill packages), your Remaining CP recalculates automatically—shifting how many open-budget Skill Points are available here ({remainingCP} SP left).
+                      {generalSkillsSpent > 0 && (
+                        <> Currently, <span className="text-cyan-200 font-mono">{generalSkillsSpent} SP</span> listed here are open-budget CP ranks purchased beyond your pillar pools.</>
+                      )}
+                    </div>
+                    {pillarSPItems.length > 0 && (
+                      <div className="text-[10px] font-mono text-cyan-200/90 pt-0.5">
+                        Allotted Pillar SP Pools: {pillarSPItems.join(' • ')}
+                      </div>
+                    )}
+                    {unspentPillarSP > 0 && (
+                      <div className="text-[10px] font-mono text-amber-300/90">
+                        Tip: You still have {unspentPillarSP} unspent free Identity Pillar SP above — allocate those before spending open CP here.
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <SkillPoolRankPulldown
+                      title="Additional Skill Ranks (1 CP / Rank)"
+                      categoryLabel="General Skill"
+                      maxSP={maxGeneralSP}
+                      allocatedSkills={characterData?.generalAllocations?.skills || {}}
+                      recommendedSkills={[]}
+                      allSkills={dbData?.skills?.length > 0 ? dbData.skills : ALL_CANONICAL_SKILLS}
+                      onUpdateRank={(sName, newRank, delta) => allocatePoolSkillRank && allocatePoolSkillRank('generalAllocations', sName, newRank, delta, 999)}
+                      onRemoveSkill={(sName) => allocatePoolSkillRank && allocatePoolSkillRank('generalAllocations', sName, 0, 0, 999)}
+                      colorTheme="cyan"
+                    />
+
+                    <TraitMultiselectPulldown
+                      title="Additional Traits (1 CP / Trait)"
+                      categoryLabel="General Trait"
+                      maxSelectable={99}
+                      hideCapacityCounter={true}
+                      selectedTraits={characterData?.generalAllocations?.traits || []}
+                      recommendedTraits={[]}
+                      allTraits={allTraitsMerged}
+                      onToggleTrait={(tName, tObj) => togglePoolTrait && togglePoolTrait('generalAllocations', tName, tObj, 99)}
+                      onRemoveTrait={(tName) => removePoolTrait && removePoolTrait('generalAllocations', tName)}
+                      colorTheme="cyan"
+                    />
+
+                    <FeatureMultiselectPulldown
+                      title="Additional Features & Perks (3 CP each)"
+                      categoryLabel="General Feature"
+                      maxSelectable={99}
+                      hideCapacityCounter={true}
+                      selectedFeatures={characterData?.generalAllocations?.features || []}
+                      recommendedFeatures={[]}
+                      allFeatures={dbData?.features?.length > 0 ? dbData.features : DEFAULT_FEATURES}
+                      onToggleFeature={(fName, fObj) => togglePoolFeature && togglePoolFeature('generalAllocations', fName, fObj, 99)}
+                      onRemoveFeature={(fName) => removePoolFeature && removePoolFeature('generalAllocations', fName)}
+                      colorTheme="cyan"
+                    />
+                  </div>
                 </div>
-                <span className="text-xs font-mono font-bold text-cyan-400">
-                  {remainingCP} CP Remaining
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <SkillPoolRankPulldown
-                  title="Additional Skill Ranks (1 CP / Rank)"
-                  categoryLabel="General Skill"
-                  maxSP={Math.max(0, remainingCP + Object.values(characterData?.generalAllocations?.skills || {}).reduce((a, b) => a + (parseInt(b, 10) || 0), 0))}
-                  allocatedSkills={characterData?.generalAllocations?.skills || {}}
-                  recommendedSkills={[]}
-                  allSkills={dbData?.skills?.length > 0 ? dbData.skills : ALL_CANONICAL_SKILLS}
-                  onUpdateRank={(sName, newRank, delta) => allocatePoolSkillRank && allocatePoolSkillRank('generalAllocations', sName, newRank, delta, 999)}
-                  onRemoveSkill={(sName) => allocatePoolSkillRank && allocatePoolSkillRank('generalAllocations', sName, 0, 0, 999)}
-                  colorTheme="cyan"
-                />
-
-                <TraitMultiselectPulldown
-                  title="Additional Traits (1 CP / Trait)"
-                  categoryLabel="General Trait"
-                  maxSelectable={99}
-                  selectedTraits={characterData?.generalAllocations?.traits || []}
-                  recommendedTraits={[]}
-                  allTraits={allTraitsMerged}
-                  onToggleTrait={(tName, tObj) => togglePoolTrait && togglePoolTrait('generalAllocations', tName, tObj, 99)}
-                  onRemoveTrait={(tName) => removePoolTrait && removePoolTrait('generalAllocations', tName)}
-                  colorTheme="cyan"
-                />
-
-                <FeatureMultiselectPulldown
-                  title="Additional Features & Perks (3 CP each)"
-                  categoryLabel="General Feature"
-                  maxSelectable={99}
-                  selectedFeatures={characterData?.generalAllocations?.features || []}
-                  recommendedFeatures={[]}
-                  allFeatures={dbData?.features?.length > 0 ? dbData.features : DEFAULT_FEATURES}
-                  onToggleFeature={(fName, fObj) => togglePoolFeature && togglePoolFeature('generalAllocations', fName, fObj, 99)}
-                  onRemoveFeature={(fName) => removePoolFeature && removePoolFeature('generalAllocations', fName)}
-                  colorTheme="cyan"
-                />
-              </div>
-            </div>
+              );
+            })()}
           </div>
         )}
 

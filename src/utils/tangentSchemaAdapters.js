@@ -39,7 +39,11 @@ export const isPropertyCategory = (category) => {
  * @returns {object} Normalized item
  */
 export function normalizeOmnicortexItem(item, categoryHint = null) {
-  const isProp = isPropertyCategory(item?.category || item?.collection || categoryHint);
+  const isProp = Boolean(
+    isPropertyCategory(categoryHint) ||
+    isPropertyCategory(item?.collection) ||
+    isPropertyCategory(item?.category)
+  );
 
   if (!item || typeof item !== 'object') {
     if (isProp) {
@@ -343,20 +347,24 @@ export function normalizeOmnicortexItem(item, categoryHint = null) {
  * @param {object} formData - Form state from the modal or editor
  * @returns {object} Clean sanitized document payload
  */
-export function exportOmnicortexItem(formData) {
+export function exportOmnicortexItem(formData, categoryHint = null) {
   if (!formData || typeof formData !== 'object') return {};
 
-  const isProp = isPropertyCategory(formData.category || formData.collection);
-  const normalized = normalizeOmnicortexItem(formData);
+  const resolvedHint = categoryHint || formData.collection || formData.category;
+  const isProp = Boolean(
+    isPropertyCategory(categoryHint) ||
+    isPropertyCategory(formData.collection) ||
+    isPropertyCategory(formData.category)
+  );
+  const normalized = normalizeOmnicortexItem(formData, resolvedHint);
   const clean = { ...normalized };
 
-  // Strip redundant legacy top-level keys to prevent query clutter
+  // Strip redundant legacy top-level keys to prevent query clutter while preserving active canonical fields
   const legacyKeysToRemove = [
     'tl',
     'ml',
     'techLevel',
     'metaLevel',
-    'cp_cost',
     'cost_cp',
     'cost_credits',
     'node_cost',
@@ -365,18 +373,6 @@ export function exportOmnicortexItem(formData) {
     'strain_cost',
     'focus_cost',
     'ap_cost',
-    'inherent_attribute_modifiers',
-    'bonus_attribute_points',
-    'specific_skill_bonuses',
-    'bonus_skills',
-    'bonus_skill_choices',
-    'inherent_features',
-    'bonus_features',
-    'bonus_feature_choices',
-    'recommended_features',
-    'wealth_modifier',
-    'bonus_disciplines',
-    'bonus_special_abilities',
     'weapon_downgrades',
     'weapon_upgrades',
     'armor_downgrades',

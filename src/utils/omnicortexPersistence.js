@@ -74,11 +74,15 @@ export const CUSTOM_ENTRIES_KEY = 'omnicortex_custom_entries_v1';
 
 let cachedCustomRaw = undefined;
 let cachedCustomValue = {};
+let hasInMemoryCustomFallback = false;
 let cachedTombstonesRaw = undefined;
 let cachedTombstonesValue = [];
 
 export const getOmnicortexCustomEntries = () => {
   try {
+    if (hasInMemoryCustomFallback) {
+      return cachedCustomValue;
+    }
     if (typeof localStorage === 'undefined') return {};
     const raw = localStorage.getItem(CUSTOM_ENTRIES_KEY);
     if (raw === cachedCustomRaw) {
@@ -95,8 +99,27 @@ export const getOmnicortexCustomEntries = () => {
     cachedCustomValue = result;
     return result;
   } catch (e) {
-    return {};
+    return hasInMemoryCustomFallback ? cachedCustomValue : {};
   }
+};
+
+const compactCustomEntriesForStorage = (allEntries) => {
+  const compacted = {};
+  for (const [cat, map] of Object.entries(allEntries || {})) {
+    if (!map || typeof map !== 'object') continue;
+    const nextMap = {};
+    for (const [idKey, entry] of Object.entries(map)) {
+      if (!entry || typeof entry !== 'object') continue;
+      if (typeof entry.full_text === 'string' && typeof entry.body === 'string' && entry.full_text === entry.body) {
+        const { full_text, ...rest } = entry;
+        nextMap[idKey] = rest;
+      } else {
+        nextMap[idKey] = entry;
+      }
+    }
+    compacted[cat] = nextMap;
+  }
+  return compacted;
 };
 
 export const saveOmnicortexCustomEntry = (catKey, item) => {
@@ -104,25 +127,41 @@ export const saveOmnicortexCustomEntry = (catKey, item) => {
   const docId = (item.id || '').toString().trim();
   if (!docId) return;
 
+  const existingAll = getOmnicortexCustomEntries();
+  const all = { ...existingAll };
+  const catMap = { ...(all[catKey] || {}) };
+  catMap[docId.toLowerCase()] = item;
+  all[catKey] = catMap;
+  cachedCustomValue = all;
+  cachedCustomRaw = undefined;
+
   try {
-    const existingAll = getOmnicortexCustomEntries();
-    const all = { ...existingAll };
-    const catMap = { ...(all[catKey] || {}) };
-    catMap[docId.toLowerCase()] = item;
-    all[catKey] = catMap;
-    cachedCustomRaw = undefined;
     if (typeof localStorage !== 'undefined') {
       const serialized = JSON.stringify(all);
       localStorage.setItem(CUSTOM_ENTRIES_KEY, serialized);
       cachedCustomRaw = serialized;
-      cachedCustomValue = all;
+      hasInMemoryCustomFallback = false;
     }
     if (typeof StorageService !== 'undefined' && StorageService?.setItem) {
       StorageService.setItem(CUSTOM_ENTRIES_KEY, all);
     }
   } catch (e) {
-    cachedCustomRaw = undefined;
-    console.warn('[omnicortexPersistence] Failed to persist custom entry to local storage:', e);
+    try {
+      const compacted = compactCustomEntriesForStorage(all);
+      if (typeof localStorage !== 'undefined') {
+        const serializedCompact = JSON.stringify(compacted);
+        localStorage.setItem(CUSTOM_ENTRIES_KEY, serializedCompact);
+        cachedCustomRaw = serializedCompact;
+        hasInMemoryCustomFallback = false;
+      }
+      if (typeof StorageService !== 'undefined' && StorageService?.setItem) {
+        StorageService.setItem(CUSTOM_ENTRIES_KEY, compacted);
+      }
+    } catch (compactErr) {
+      hasInMemoryCustomFallback = true;
+      cachedCustomRaw = undefined;
+      console.warn('[omnicortexPersistence] Failed to persist custom entry to local storage; retained in memory:', compactErr);
+    }
   }
 };
 
@@ -276,7 +315,23 @@ export const clearOmnicortexTombstones = (catKey = null) => {
   }
 };
 
-export const isOmnicortexDeleted = (item, tombstones = null) => {
+export const makeScopedTombstoneKey = (catKey, docId) => {
+  const c = (catKey || '').toString().toLowerCase().trim();
+  const id = (docId || '').toString().toLowerCase().trim();
+  return (c && id) ? `${c}::${id}` : '';
+};
+
+export const addScopedOmnicortexTombstone = (catKey, docId) => {
+  const scoped = makeScopedTombstoneKey(catKey, docId);
+  if (scoped) addOmnicortexTombstone(scoped);
+};
+
+export const removeScopedOmnicortexTombstone = (catKey, docId) => {
+  const scoped = makeScopedTombstoneKey(catKey, docId);
+  if (scoped) removeOmnicortexTombstones([scoped]);
+};
+
+export const isOmnicortexDeleted = (item, tombstones = null, catKey = null) => {
   if (!item) return false;
   let set;
   if (tombstones instanceof Set) {
@@ -288,7 +343,13 @@ export const isOmnicortexDeleted = (item, tombstones = null) => {
     set = new Set(list);
   }
   const id = (item.id || '').toString().toLowerCase().trim();
-  return Boolean(id && set.has(id));
+  if (!id) return false;
+  if (set.has(id)) return true;
+  if (catKey) {
+    const scoped = makeScopedTombstoneKey(catKey, id);
+    if (scoped && set.has(scoped)) return true;
+  }
+  return false;
 };
 
 export const getActiveSpeciesLineages = (overrideLineages = null) => {
@@ -320,6 +381,82 @@ export const getActiveSpeciesLineages = (overrideLineages = null) => {
   return baseLineages;
 };
 
+export const deduplicateOmnicortexItems = (items = []) => {
+  if (!Array.isArray(items) || items.length === 0) return [];
+
+  const parseMs = (ts) => {
+    if (!ts) return 0;
+    const ms = new Date(ts).getTime();
+    return Number.isFinite(ms) ? ms : 0;
+  };
+
+  const scoreItem = (item) => {
+    if (!item || typeof item !== 'object') return -1;
+    let score = 0;
+    if (item.userModified || item.isCustom || item.is_custom) score += 1000;
+    if (item._compendium?.ssot_version === '6.309') score += 100;
+    if (item._compendium?.source === 'official_compendium') score += 50;
+    return score;
+  };
+
+  const shouldReplace = (existing, candidate) => {
+    const sExist = scoreItem(existing);
+    const sCand = scoreItem(candidate);
+    if (sCand !== sExist) return sCand > sExist;
+    const tExist = Math.max(parseMs(existing?.updatedAt), parseMs(existing?._compendium?.synced_at));
+    const tCand = Math.max(parseMs(candidate?.updatedAt), parseMs(candidate?._compendium?.synced_at));
+    return tCand > tExist;
+  };
+
+  const out = [];
+  const keyToIndex = new Map();
+
+  const collectKeys = (item) => {
+    const keys = [];
+    const id = (item.id || '').toString().toLowerCase().trim();
+    const v5Id = (item.v5_id || '').toString().toLowerCase().trim();
+    const v6Id = (item.v6_id || '').toString().toLowerCase().trim();
+    const name = (item.name || item.title || '').toString().toLowerCase().trim();
+    const traitType = (item.trait_type || '').toString().toLowerCase().trim();
+    if (id) keys.push(`id:${id}`);
+    if (v5Id) keys.push(`id:${v5Id}`);
+    if (v6Id) keys.push(`id:${v6Id}`);
+    if (name) keys.push(`name:${traitType}:${name}`);
+    return keys;
+  };
+
+  const setKeysForIndex = (item, idx) => {
+    for (const k of collectKeys(item)) {
+      keyToIndex.set(k, idx);
+    }
+  };
+
+  for (const item of items) {
+    if (!item || typeof item !== 'object') continue;
+    if (item.status === 'deprecated_v5') continue;
+    const keys = collectKeys(item);
+    let existingIdx = -1;
+    for (const k of keys) {
+      if (keyToIndex.has(k)) {
+        existingIdx = keyToIndex.get(k);
+        break;
+      }
+    }
+    if (existingIdx >= 0) {
+      if (shouldReplace(out[existingIdx], item)) {
+        out[existingIdx] = item;
+        setKeysForIndex(item, existingIdx);
+      }
+    } else {
+      const idx = out.length;
+      out.push(item);
+      setKeysForIndex(item, idx);
+    }
+  }
+
+  return out;
+};
+
 export const filterInitialData = (dataList, catKey = null) => {
   const tombstoneSet = new Set(getOmnicortexTombstones());
   if (!catKey) {
@@ -338,12 +475,12 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
       const customEntries = getOmnicortexCustomEntries()[catKey] || getOmnicortexCustomEntries()['compendium'] || {};
       const customById = new Map();
       Object.values(customEntries).forEach(entry => {
-        if (entry && entry.id && !isOmnicortexDeleted(entry, currentTombstones)) {
+        if (entry && entry.id && !isOmnicortexDeleted(entry, currentTombstones, catKey)) {
           customById.set(entry.id.toString().toLowerCase().trim(), entry);
         }
       });
       (docsList || []).forEach(doc => {
-        if (doc && doc.id && (doc.isCustom || doc.is_custom || String(doc.id).startsWith('entry_')) && !isOmnicortexDeleted(doc, currentTombstones)) {
+        if (doc && doc.id && (doc.userModified || doc.isCustom || doc.is_custom || String(doc.id).startsWith('entry_')) && !isOmnicortexDeleted(doc, currentTombstones, catKey)) {
           const dId = doc.id.toString().toLowerCase().trim();
           if (!customById.has(dId)) {
             customById.set(dId, doc);
@@ -353,7 +490,7 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
 
       const seedIds = new Set();
       const mergedSeeds = canonicalSeeds
-        .filter(seed => !isOmnicortexDeleted(seed, currentTombstones))
+        .filter(seed => !isOmnicortexDeleted(seed, currentTombstones, catKey))
         .map(seed => {
           const sId = (seed.id || '').toString().toLowerCase().trim();
           if (sId) seedIds.add(sId);
@@ -367,7 +504,7 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
         }
       });
 
-      return [...mergedSeeds, ...appendedCustom];
+      return deduplicateOmnicortexItems([...mergedSeeds, ...appendedCustom]);
     }
   }
   const RETIRED_SPECIES_IDS = new Set(['species-aeld-celestine', 'species-aeld-nocturne']);
@@ -388,7 +525,7 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
 
   let items = (docsList || []).filter(i => {
     if (!i || i.status === 'deprecated_v5') return false;
-    if (isOmnicortexDeleted(i, currentTombstones)) return false;
+    if (isOmnicortexDeleted(i, currentTombstones, catKey)) return false;
     if (catKey === 'species' || catKey === 'char-species') {
       const spId = String(i.id || '').toLowerCase().trim();
       if (RETIRED_SPECIES_IDS.has(spId)) {
@@ -423,11 +560,18 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
       supersededV5Ids.add(String(item.v5_id).toLowerCase().trim());
     }
   }
+  if (supersededV5Ids.size > 0) {
+    items = items.filter(item => {
+      const id = (item?.id || '').toString().toLowerCase().trim();
+      const isCustom = Boolean(item?.userModified || item?.isCustom || item?.is_custom || id.startsWith('entry_'));
+      return isCustom || !supersededV5Ids.has(id);
+    });
+  }
 
   const isSupersededLegacyCacheEntry = (entry) => {
     const entryId = (entry?.id || '').toString().toLowerCase().trim();
     const isExplicitHomebrew = Boolean(
-      entry?.isCustom || entry?.is_custom || entry?.homebrew || entryId.startsWith('entry_')
+      entry?.userModified || entry?.isCustom || entry?.is_custom || entry?.homebrew || entryId.startsWith('entry_')
     );
     return !isExplicitHomebrew && Boolean(
       entry?.status === 'deprecated_v5' ||
@@ -445,7 +589,7 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
   const customEntries = catKey ? (getOmnicortexCustomEntries()[catKey] || {}) : {};
   const customEntryMap = new Map();
   Object.values(customEntries).forEach(entry => {
-    if (entry && !isOmnicortexDeleted(entry, currentTombstones)) {
+    if (entry && !isOmnicortexDeleted(entry, currentTombstones, catKey)) {
       const entryId = entry.id ? entry.id.toString().toLowerCase().trim() : '';
       if ((catKey === 'species' || catKey === 'char-species') && RETIRED_SPECIES_IDS.has(entryId)) {
         return;
@@ -536,16 +680,28 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
       }
     });
 
-    const existingIds = new Set(items.map(i => (i.id || '').toString().toLowerCase().trim()));
+    const existingIds = new Set();
+    items.forEach(i => {
+      const iId = (i?.id || '').toString().toLowerCase().trim();
+      const iv5 = (i?.v5_id || '').toString().toLowerCase().trim();
+      const iv6 = (i?.v6_id || '').toString().toLowerCase().trim();
+      if (iId) existingIds.add(iId);
+      if (iv5) existingIds.add(iv5);
+      if (iv6) existingIds.add(iv6);
+    });
     const hasOfficialV6Docs = !isPhilosophyCategory && items.some(
       i => i?._compendium?.source === 'official_compendium' && i?._compendium?.ssot_version === '6.309'
     );
     const missingSeeds = hasOfficialV6Docs
       ? []
       : fallbackSeeds.filter(seed => {
-      if (isOmnicortexDeleted(seed, currentTombstones)) return false;
+      if (isOmnicortexDeleted(seed, currentTombstones, catKey)) return false;
       const sId = (seed.id || '').toString().toLowerCase().trim();
-      if (sId && existingIds.has(sId)) return false;
+      const sv6Id = (seed.v6_id || '').toString().toLowerCase().trim();
+      const sv5Id = (seed.v5_id || '').toString().toLowerCase().trim();
+      if ((sId && existingIds.has(sId)) || (sv6Id && existingIds.has(sv6Id)) || (sv5Id && existingIds.has(sv5Id))) {
+        return false;
+      }
       return true;
     }).map(seed => {
       const sId = (seed.id || '').toString().toLowerCase().trim();
@@ -569,8 +725,8 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
       const docId = (doc.id || '').toString().toLowerCase().trim();
       const docName = (doc.name || '').toString().toLowerCase().trim();
       const docTitle = (doc.title || '').toString().toLowerCase().trim();
-      // If doc is a local custom entry or explicitly flagged custom, preserve user's exact customized content without seed backfills
-      if ((docId && customEntryMap.has(docId)) || (docName && customEntryMap.has(docName)) || doc.isCustom || doc.is_custom) {
+      // If doc is a local custom entry or explicitly flagged user-modified, preserve user's exact customized content without seed backfills
+      if ((docId && customEntryMap.has(docId)) || (docName && customEntryMap.has(docName)) || doc.userModified || doc.isCustom || doc.is_custom) {
         return doc;
       }
 
@@ -1119,7 +1275,7 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
   // Any custom entries that were not in docsList or seeds (e.g. brand new custom species created by user)
   const allCurrentIds = new Set(items.map(i => (i.id || '').toString().toLowerCase().trim()));
   Object.values(customEntries).forEach(entry => {
-    if (!entry || isOmnicortexDeleted(entry, currentTombstones)) return;
+    if (!entry || isOmnicortexDeleted(entry, currentTombstones, catKey)) return;
     const entryId = (entry.id || '').toString().toLowerCase().trim();
     if ((catKey === 'species' || catKey === 'char-species') && RETIRED_SPECIES_IDS.has(entryId)) return;
     if (isSupersededLegacyCacheEntry(entry)) {
@@ -1184,7 +1340,7 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
     });
   }
 
-  return items;
+  return deduplicateOmnicortexItems(items);
 };
 
 export const getFallbackSeedForCategory = (catK) => {

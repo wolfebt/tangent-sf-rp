@@ -146,6 +146,9 @@ export function buildSearchHaystack(el) {
   return [
     el.title,
     el.name,
+    el.sourceCollection,
+    el.fields?.sourceCollection,
+    el.sourceLayerTitle,
     el.dbmCategory,
     el.propertySubcategory,
     el.metaphysicsSubcategory,

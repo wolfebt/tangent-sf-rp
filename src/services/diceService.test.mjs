@@ -377,5 +377,21 @@ for (let i = 0; i < 200; i++) {
   assert(r.finalTotal === r.rawNaturalTotal + 15, `Unexpanded roll finalTotal must be ${r.rawNaturalTotal + 15}, got ${r.finalTotal}`);
 }
 
+// Test 10d: New polyhedral dice presets (d2, d3, d5, d50, d100)
+for (const sides of [2, 3, 5, 50, 100]) {
+  const expr = `1d${sides}`;
+  for (let i = 0; i < 15; i++) {
+    const r = rollDice(expr, { expandedThreat: false });
+    assert(r.count === 1, `${expr} count must be 1`);
+    assert(r.sides === sides, `${expr} sides must be ${sides}`);
+    assert(r.rawNaturalTotal >= 1 && r.rawNaturalTotal <= sides, `${expr} roll out of bounds [1, ${sides}]: ${r.rawNaturalTotal}`);
+    assert(r.odds && !Number.isNaN(r.odds.critChance) && !Number.isNaN(r.odds.fumbleChance), `${expr} odds must not contain NaN`);
+  }
+  const odds = calculateRollOdds(expr, { targetDC: Math.ceil(sides / 2) });
+  assert(odds.count === 1 && odds.sides === sides, `${expr} calculateRollOdds dimensions mismatch`);
+  assert(odds.critChance > 0 && odds.fumbleChance > 0, `${expr} crit/fumble chances must be positive`);
+  assert(odds.successChance !== null && !Number.isNaN(odds.successChance), `${expr} successChance must be numeric`);
+}
+
 console.log('✅ All clamped dice engine, odds calculation, and target DC tests passed!');
 

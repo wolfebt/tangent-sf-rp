@@ -30,13 +30,16 @@ import {
   removeOmnicortexCustomEntry,
   getOmnicortexTombstones,
   addOmnicortexTombstone,
+  addScopedOmnicortexTombstone,
   removeOmnicortexTombstones,
+  removeScopedOmnicortexTombstone,
   clearOmnicortexTombstones,
   mergeSeedsWithDocs,
   getFallbackSeedForCategory,
   CUSTOM_ENTRIES_KEY,
   TOMBSTONES_KEY
 } from '../../src/utils/omnicortexPersistence.js';
+import { adaptCodexToOmnicortexItem } from '../../src/pages/Codex/codexAssetBridge.js';
 
 test('Omnicortex Persistence: Custom Species modification is saved and retrieved locally', () => {
   mockStorage.clear();
@@ -281,4 +284,117 @@ test('Omnicortex Persistence: Official v6 docs with newer _compendium.synced_at 
   assert.ok(auluran);
   assert.equal(auluran.name, 'The Auluran Clans / The Auluran Collective');
   assert.equal(auluran.traits.length, 2);
+});
+
+test('Omnicortex Persistence: mergeSeedsWithDocs deduplicates v5 + v6 faction pairs even when v5 lacks deprecated_v5 status', () => {
+  mockStorage.clear();
+
+  const docsFromFirestore = [
+    {
+      id: 'faction-auluran-clans',
+      v6_id: 'faction_1_04_auluranclans',
+      name: 'Auluran Clans',
+      description: 'Legacy v5 record without deprecated_v5 marker.'
+    },
+    {
+      id: 'faction_1_04_auluranclans',
+      v5_id: 'faction-auluran-clans',
+      name: 'The Auluran Clans / The Auluran Collective',
+      description: 'Canonical v6 record.',
+      _compendium: {
+        source: 'official_compendium',
+        ssot_version: '6.309',
+        synced_at: '2026-12-02T10:28:00.000Z'
+      }
+    }
+  ];
+
+  const merged = mergeSeedsWithDocs(docsFromFirestore, 'factions');
+  const auluranMatches = merged.filter(
+    f => f.id === 'faction-auluran-clans' || f.id === 'faction_1_04_auluranclans'
+  );
+  assert.equal(auluranMatches.length, 1, 'v5 and v6 faction pair must collapse to a single canonical Cortex entry');
+  assert.equal(auluranMatches[0].id, 'faction_1_04_auluranclans');
+});
+
+test('Omnicortex Persistence: mergeSeedsWithDocs preserves userModified edits over matchingSeed fields', () => {
+  mockStorage.clear();
+
+  const editedGear = {
+    id: 'gear-medkit',
+    name: 'Field Medkit',
+    category: 'Tactical Utility',
+    description: 'User customized medical/tactical field kit.',
+    userModified: true,
+    updatedAt: '2026-12-17T12:00:00.000Z'
+  };
+
+  const merged = mergeSeedsWithDocs([editedGear], 'gear');
+  const found = merged.find(g => g.id === 'gear-medkit');
+  assert.ok(found);
+  assert.equal(found.category, 'Tactical Utility');
+  assert.equal(found.description, 'User customized medical/tactical field kit.');
+});
+
+test('Omnicortex Persistence: Scoped tombstones hide moved items in source collection without hiding them in destination', () => {
+  mockStorage.clear();
+
+  const movedAsset = {
+    id: 'gear-portable-beacon',
+    name: 'Portable Subspace Beacon',
+    category: 'Valuables & Relics',
+    collection: 'other',
+    userModified: true,
+    updatedAt: '2026-12-17T12:00:00.000Z'
+  };
+
+  addScopedOmnicortexTombstone('gear', movedAsset.id);
+  saveOmnicortexCustomEntry('other', movedAsset);
+
+  const gearList = mergeSeedsWithDocs([movedAsset], 'gear');
+  const otherList = mergeSeedsWithDocs([], 'other');
+
+  assert.equal(gearList.find(i => i.id === movedAsset.id), undefined, 'Moved item must stay hidden in source collection');
+  assert.ok(otherList.find(i => i.id === movedAsset.id), 'Moved item must remain visible in destination collection');
+
+  removeScopedOmnicortexTombstone('gear', movedAsset.id);
+});
+
+test('Codex Bridge: adaptCodexToOmnicortexItem preserves user-modified sub-category and property fields', () => {
+  const formData = {
+    id: 'gear-custom-scanner',
+    name: 'Custom Tactical Scanner',
+    category: 'Tactical Utility',
+    tech_level: 3,
+    meta_level: 0,
+    craft_dc: 18,
+    costs: { credits: 1600, bp: 0 },
+    sockets: { max: 2, used: 1, tier: 'Socket', allocated: [] }
+  };
+
+  const exportedGear = adaptCodexToOmnicortexItem(formData, { credit_value: 1600 }, 'equipment', 'gear');
+  assert.equal(exportedGear.category, 'Tactical Utility');
+  assert.equal(exportedGear.collection, 'gear');
+  assert.equal(exportedGear.craft_dc, 18);
+  assert.equal(exportedGear.costs.credits, 1600);
+  assert.equal(exportedGear.sockets.max, 2);
+
+  const exportedArmor = adaptCodexToOmnicortexItem(
+    { ...formData, id: 'armor-custom-plate', category: 'Heavyweight' },
+    { credit_value: 2560 },
+    'armor',
+    'armoring'
+  );
+  assert.equal(exportedArmor.category, 'Heavyweight');
+  assert.equal(exportedArmor.collection, 'armoring');
+  assert.equal(exportedArmor.costs.credits, 1600);
+
+  const exportedFeature = adaptCodexToOmnicortexItem(
+    { id: 'feat-custom-1', name: 'Tactical Surge', category: 'Combat', cp: 3 },
+    {},
+    'features',
+    'features'
+  );
+  assert.equal(exportedFeature.category, 'Combat');
+  assert.equal(exportedFeature.collection, 'features');
 });

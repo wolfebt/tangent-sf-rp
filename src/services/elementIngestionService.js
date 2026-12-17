@@ -287,6 +287,17 @@ export function parseElementMarkdown(markdownContent, fileName = '') {
   const resolvedPropertySubcategory = metadata.propertySubcategory || extractedFields.propertySubcategory;
   const resolvedMetaphysicsSubcategory = metadata.metaphysicsSubcategory || extractedFields.metaphysicsSubcategory;
   const resolvedPersonaSubcategory = metadata.personaSubcategory || extractedFields.personaSubcategory;
+  const resolvedSourceCollection = String(
+    metadata.sourceCollection ||
+      metadata.source_collection ||
+      metadata.collection ||
+      metadata.campaignTitle ||
+      metadata.campaign ||
+      metadata.sourcePack ||
+      extractedFields.sourceCollection ||
+      extractedFields.collection ||
+      ''
+  ).trim();
 
   if (resolvedPropertySubcategory && !extractedFields.propertySubcategory) {
     extractedFields.propertySubcategory = resolvedPropertySubcategory;
@@ -296,6 +307,9 @@ export function parseElementMarkdown(markdownContent, fileName = '') {
   }
   if (resolvedPersonaSubcategory && !extractedFields.personaSubcategory) {
     extractedFields.personaSubcategory = resolvedPersonaSubcategory;
+  }
+  if (resolvedSourceCollection && !extractedFields.sourceCollection) {
+    extractedFields.sourceCollection = resolvedSourceCollection;
   }
 
   const normalizedFields = normalizeLorebookFields(extractedFields);
@@ -309,6 +323,7 @@ export function parseElementMarkdown(markdownContent, fileName = '') {
     ...(resolvedPropertySubcategory ? { propertySubcategory: resolvedPropertySubcategory } : {}),
     ...(resolvedMetaphysicsSubcategory ? { metaphysicsSubcategory: resolvedMetaphysicsSubcategory } : {}),
     ...(resolvedPersonaSubcategory ? { personaSubcategory: resolvedPersonaSubcategory } : {}),
+    ...(resolvedSourceCollection ? { sourceCollection: resolvedSourceCollection } : {}),
     description: resolvedDescription,
     content: extractedContent || resolvedDescription || '',
     fields: normalizedFields,
@@ -574,6 +589,13 @@ function mapSchemaAliases(type, lowerLabel, val, fields) {
   if (lowerLabel.includes('flag suppression') || lowerLabel.includes('suppress condition')) fields.loreSuppressCondition = val;
   if (lowerLabel.includes('guidance keywords') || lowerLabel.includes('positive directives')) fields.keywords = val;
   if (lowerLabel.includes('negative keywords') || lowerLabel.includes('railguards')) fields.negative_keywords = val;
+  if (
+    lowerLabel.includes('source collection') ||
+    lowerLabel.includes('asset collection') ||
+    lowerLabel.includes('source pack')
+  ) {
+    fields.sourceCollection = val;
+  }
 }
 
 /**
@@ -605,6 +627,8 @@ export function exportElementToMarkdown(element) {
   if (element.propertySubcategory) lines.push(`propertySubcategory: "${escYaml(element.propertySubcategory)}"`);
   if (element.metaphysicsSubcategory) lines.push(`metaphysicsSubcategory: "${escYaml(element.metaphysicsSubcategory)}"`);
   if (element.personaSubcategory) lines.push(`personaSubcategory: "${escYaml(element.personaSubcategory)}"`);
+  const resolvedSourceCollection = String(element.sourceCollection || fields.sourceCollection || '').trim();
+  if (resolvedSourceCollection) lines.push(`sourceCollection: "${escYaml(resolvedSourceCollection)}"`);
   if (guidance && typeof guidance === 'object' && Object.keys(guidance).length > 0) {
     lines.push(`guidanceJson: "${escYaml(JSON.stringify(guidance))}"`);
   }

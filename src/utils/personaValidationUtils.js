@@ -128,6 +128,24 @@ export const isPersonaEmptyTemplate = (char) => {
   const hasSkills = Object.keys(char).some(k => k.startsWith('skill-') && k.endsWith('-rank') && parseInt(char[k], 10) > 0);
   const hasAttacks = Array.isArray(char.attacks) && char.attacks.length > 0;
   const hasFeatures = Array.isArray(char.features) && char.features.length > 0;
+  const hasCustomArrays = [
+    'traits',
+    'hindrances',
+    'disadvantages',
+    'augmentations',
+    'invocations',
+    'special_abilities',
+    'awakened',
+    'weapons',
+    'weaponry',
+    'armoring',
+    'armor',
+    'gear',
+    'mecha',
+    'architecture',
+    'other',
+    'companions'
+  ].some(k => Array.isArray(char[k]) && char[k].length > 0);
 
   const hasAllocations = Boolean(
     (char.speciesAllocations && (
@@ -158,7 +176,7 @@ export const isPersonaEmptyTemplate = (char) => {
     ))
   );
 
-  if (isDefaultName && !hasConcept && !hasArchetype && !hasSpecies && !hasOccu && !hasFaction && !hasOrigin && !hasBackstory && !hasMotive && !hasAttrAlloc && !hasSkills && !hasAttacks && !hasFeatures && !hasAllocations) {
+  if (isDefaultName && !hasConcept && !hasArchetype && !hasSpecies && !hasOccu && !hasFaction && !hasOrigin && !hasBackstory && !hasMotive && !hasAttrAlloc && !hasSkills && !hasAttacks && !hasFeatures && !hasCustomArrays && !hasAllocations) {
     return true;
   }
   return false;

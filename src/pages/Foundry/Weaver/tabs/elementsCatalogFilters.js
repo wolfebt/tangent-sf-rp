@@ -86,6 +86,147 @@ export function getElementSources(elem) {
 }
 
 /**
+ * Resolves the explicit Source / Collection name for an element (e.g. "Amara Collection"), or ''.
+ */
+export function getElementSourceCollection(elem) {
+  if (!elem || typeof elem !== 'object') return '';
+  const candidates = [
+    elem.sourceCollection,
+    elem.fields?.sourceCollection,
+    elem.sourcePack,
+    elem.fields?.sourcePack,
+    elem.bundleTitle,
+    elem.campaignTitle,
+    elem.fields?.collection,
+    elem.cortexRaw?.sourceCollection,
+    elem.cortexRaw?.source_collection
+  ];
+  for (const raw of candidates) {
+    const str = String(raw || '').trim();
+    if (str) return str;
+  }
+  return '';
+}
+
+/**
+ * Resolves the canonical Source Group descriptor for an ADE element so catalogs can group
+ * elements by their source collection (e.g., "Amara Collection"), Story Module, Mounted Layer,
+ * Persona Folio, OmniCortex / Codex, or Public / Shared.
+ */
+export function resolveElementSourceGroup(elem) {
+  const collection = getElementSourceCollection(elem);
+  if (collection) {
+    return {
+      id: `col:${collection.toLowerCase()}`,
+      label: collection,
+      kind: 'collection',
+      priority: 0,
+      tone: 'amber'
+    };
+  }
+
+  const layerDir = elem?.layerDirection;
+  const isInheritedLayer = Boolean(
+    elem &&
+    (elem.isInheritedReadOnly || (layerDir && layerDir !== 'self'))
+  );
+  if (isInheritedLayer) {
+    const dir = layerDir === 'up' || layerDir === 'side' || layerDir === 'down' ? layerDir : 'up';
+    const label = elem.sourceLayerTitle || SOURCE_LABELS[`layer_${dir}`] || 'Mounted Layer';
+    const tone = dir === 'up' ? 'sky' : dir === 'side' ? 'purple' : 'amber';
+    return {
+      id: `layer:${elem.sourceLayerId || label.toLowerCase()}`,
+      label,
+      kind: 'layer',
+      priority: 2,
+      tone,
+      layerDirection: dir
+    };
+  }
+
+  const isCortex = Boolean(
+    elem &&
+    (elem.isCortexAsset || elem.sourceOrigin === 'omnicortex' || elem.sourceOrigin === 'mcm')
+  );
+  const isFolio = Boolean(elem && (elem.isFolioPersona || elem.sourceOrigin === 'folio'));
+  const isPublic = Boolean(elem && (elem.isPublicShared || elem.isPublic));
+  const isPinned = Boolean(elem?.isPinnedToModule);
+
+  if (isPublic && !isPinned && !isCortex && !isFolio) {
+    return {
+      id: 'public',
+      label: 'Public / Shared',
+      kind: 'public',
+      priority: 5,
+      tone: 'emerald'
+    };
+  }
+
+  if (isPinned || (!isCortex && !isFolio)) {
+    return {
+      id: 'module',
+      label: 'Story Module',
+      kind: 'module',
+      priority: 1,
+      tone: 'slate'
+    };
+  }
+
+  if (isFolio) {
+    return {
+      id: 'folio',
+      label: 'Persona Folio',
+      kind: 'folio',
+      priority: 3,
+      tone: 'purple'
+    };
+  }
+
+  if (isCortex) {
+    return {
+      id: 'cortex',
+      label: 'OmniCortex / Codex',
+      kind: 'cortex',
+      priority: 4,
+      tone: 'cyan'
+    };
+  }
+
+  return {
+    id: 'module',
+    label: 'Story Module',
+    kind: 'module',
+    priority: 1,
+    tone: 'slate'
+  };
+}
+
+/**
+ * Groups an already filtered/sorted array of elements by their resolved source group,
+ * preserving item order within each group and sorting groups by priority then label.
+ */
+export function groupElementsBySource(items = []) {
+  const groupMap = new Map();
+  for (const elem of items || []) {
+    if (!elem) continue;
+    const meta = resolveElementSourceGroup(elem);
+    let bucket = groupMap.get(meta.id);
+    if (!bucket) {
+      bucket = {
+        ...meta,
+        items: []
+      };
+      groupMap.set(meta.id, bucket);
+    }
+    bucket.items.push(elem);
+  }
+  return Array.from(groupMap.values()).sort((a, b) => {
+    if (a.priority !== b.priority) return a.priority - b.priority;
+    return a.label.localeCompare(b.label);
+  });
+}
+
+/**
  * Extracts unique human-readable subtype / subcategory labels for an element.
  */
 export function getElementSubtypes(elem) {
@@ -244,6 +385,8 @@ export function matchesElementSearch(elem, searchQuery) {
     elem.fields?.description,
     elem.fields?.summary,
     elem.fields?.oneLinePitch,
+    getElementSourceCollection(elem),
+    elem.sourceLayerTitle,
     ...getElementSubtypes(elem),
     ...getElementTags(elem),
     ...getElementDirectives(elem),
@@ -277,6 +420,7 @@ export function extractElementsCatalogFacets(items = [], isLinkedFn = () => fals
   const linkCounts = { linked: 0, unlinked: 0 };
   const typeCounts = new Map();
   const sourceCounts = new Map();
+  const sourceCollectionCounts = new Map();
   const subtypeCounts = new Map();
   const tlCounts = new Map();
   const mlCounts = new Map();
@@ -296,6 +440,16 @@ export function extractElementsCatalogFacets(items = [], isLinkedFn = () => fals
 
     for (const src of getElementSources(elem)) {
       sourceCounts.set(src, (sourceCounts.get(src) || 0) + 1);
+    }
+    const srcCollection = getElementSourceCollection(elem);
+    if (srcCollection) {
+      const colKey = srcCollection.toLowerCase();
+      const existing = sourceCollectionCounts.get(colKey);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        sourceCollectionCounts.set(colKey, { id: srcCollection, label: srcCollection, count: 1 });
+      }
     }
     for (const sub of getElementSubtypes(elem)) {
       subtypeCounts.set(sub, (subtypeCounts.get(sub) || 0) + 1);
@@ -328,6 +482,7 @@ export function extractElementsCatalogFacets(items = [], isLinkedFn = () => fals
     linkCounts,
     types: mapToSortedEntries(typeCounts),
     sources: mapToSortedEntries(sourceCounts, SOURCE_LABELS),
+    sourceCollections: Array.from(sourceCollectionCounts.values()).sort((a, b) => a.label.localeCompare(b.label)),
     subtypes: mapToSortedEntries(subtypeCounts),
     techLevels: sortNumericLevels(tlCounts),
     metaLevels: sortNumericLevels(mlCounts),
@@ -347,6 +502,7 @@ export function filterAndSortElements(items = [], filters = {}, isLinkedFn = () 
     search = '',
     linkStatus = 'all',
     filterSources = [],
+    filterSourceCollections = [],
     filterSubtypes = [],
     filterTLs = [],
     filterMLs = [],
@@ -369,6 +525,13 @@ export function filterAndSortElements(items = [], filters = {}, isLinkedFn = () 
     if (filterSources.length > 0) {
       const elemSources = getElementSources(elem);
       if (!filterSources.some((src) => elemSources.includes(src))) return false;
+    }
+
+    if (filterSourceCollections.length > 0) {
+      const elemCollection = getElementSourceCollection(elem).toLowerCase();
+      if (!elemCollection || !filterSourceCollections.some((fc) => String(fc || '').trim().toLowerCase() === elemCollection)) {
+        return false;
+      }
     }
 
     if (filterSubtypes.length > 0) {
@@ -453,6 +616,14 @@ export function filterAndSortElements(items = [], filters = {}, isLinkedFn = () 
         el.isPinnedToModule ? 0 : (!el.isCortexAsset && !el.isFolioPersona ? 1 : el.isFolioPersona ? 2 : 3);
       const rankDiff = originRank(a) - originRank(b);
       if (rankDiff !== 0) return rankDiff;
+      return titleA.localeCompare(titleB);
+    }
+    if (sortBy === 'source_group') {
+      const grpA = resolveElementSourceGroup(a);
+      const grpB = resolveElementSourceGroup(b);
+      if (grpA.priority !== grpB.priority) return grpA.priority - grpB.priority;
+      const lblDiff = grpA.label.localeCompare(grpB.label);
+      if (lblDiff !== 0) return lblDiff;
       return titleA.localeCompare(titleB);
     }
     return titleA.localeCompare(titleB);

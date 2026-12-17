@@ -166,6 +166,7 @@ export interface AdeElementRecord {
   updatedAt?: string | number;
   authorId?: string;
   tags?: string[];
+  sourceCollection?: string;
   imageUrl?: string | null;
   overridesElementId?: string | null;
   inheritedFromStoryId?: string | null;

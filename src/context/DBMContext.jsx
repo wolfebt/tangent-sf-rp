@@ -75,7 +75,9 @@ export {
   removeOmnicortexCustomEntry,
   getOmnicortexTombstones,
   addOmnicortexTombstone,
+  addScopedOmnicortexTombstone,
   removeOmnicortexTombstones,
+  removeScopedOmnicortexTombstone,
   clearOmnicortexTombstones,
   isOmnicortexDeleted,
   filterInitialData,
@@ -92,7 +94,9 @@ import {
   removeOmnicortexCustomEntry,
   getOmnicortexTombstones,
   addOmnicortexTombstone,
+  addScopedOmnicortexTombstone,
   removeOmnicortexTombstones,
+  removeScopedOmnicortexTombstone,
   clearOmnicortexTombstones,
   isOmnicortexDeleted,
   filterInitialData,
@@ -763,11 +767,24 @@ export const DBMProvider = ({ children }) => {
       ]).filter(Boolean);
       removeOmnicortexTombstones(canonicalIdentifiers);
 
-      // Immediately ensure all canonical factions are present in local state
+      // Immediately ensure all canonical factions are present in local state without duplicating v5/v6 pairs
       setDbData(prev => {
         const existing = prev['factions'] || [];
-        const existingIds = new Set(existing.map(i => (i.id || '').toString().toLowerCase().trim()));
-        const missing = DEFAULT_FACTIONS.filter(f => !existingIds.has((f.id || '').toString().toLowerCase().trim()));
+        const existingIds = new Set();
+        existing.forEach(i => {
+          const iId = (i?.id || '').toString().toLowerCase().trim();
+          const iv5 = (i?.v5_id || '').toString().toLowerCase().trim();
+          const iv6 = (i?.v6_id || '').toString().toLowerCase().trim();
+          if (iId) existingIds.add(iId);
+          if (iv5) existingIds.add(iv5);
+          if (iv6) existingIds.add(iv6);
+        });
+        const missing = DEFAULT_FACTIONS.filter(f => {
+          const fId = (f.id || '').toString().toLowerCase().trim();
+          const fv6 = (f.v6_id || '').toString().toLowerCase().trim();
+          const fv5 = (f.v5_id || '').toString().toLowerCase().trim();
+          return !(fId && existingIds.has(fId)) && !(fv6 && existingIds.has(fv6)) && !(fv5 && existingIds.has(fv5));
+        });
         return {
           ...prev,
           factions: [...existing, ...missing]
@@ -1072,8 +1089,14 @@ export const DBMProvider = ({ children }) => {
 
     const sanitizedEntry = {
       ...payload,
+      collection: key,
+      userModified: true,
       updatedAt: new Date().toISOString()
     };
+
+    // Clear any tombstones for this entry in the target collection
+    removeOmnicortexTombstones([docId]);
+    removeScopedOmnicortexTombstone(key, docId);
 
     // 2. Persist locally to storage immediately so edits are NEVER lost
     saveOmnicortexCustomEntry(key, sanitizedEntry);
@@ -1131,7 +1154,13 @@ export const DBMProvider = ({ children }) => {
       }
     }
 
+    const displayTitle = sanitizedEntry.name || sanitizedEntry.title || docId;
     if (permissionDenied) {
+      setToastMessage({
+        type: 'info',
+        title: 'Saved Locally',
+        text: `"${displayTitle}" saved locally.`
+      });
       return {
         ok: true,
         id: docId,
@@ -1141,8 +1170,92 @@ export const DBMProvider = ({ children }) => {
       };
     }
 
+    setToastMessage({
+      type: 'success',
+      title: cloudSynced ? 'Saved' : 'Saved Locally',
+      text: `"${displayTitle}" successfully saved${cloudSynced ? '' : ' locally'}.`
+    });
     return true;
   }, [currentUser]);
+
+  // Safe Move Entry across OmniCortex collections using scoped tombstones so the target record stays visible
+  const moveEntry = useCallback(async (rawPayload, fromKey, toKey) => {
+    if (!rawPayload || !toKey) {
+      setToastMessage({ type: 'error', text: 'Cannot move DBM entry: missing payload or target category.' });
+      return false;
+    }
+    if (!fromKey || fromKey === toKey) {
+      return saveEntry(rawPayload, toKey);
+    }
+
+    const payload = { ...rawPayload };
+    const docId = payload.id || `entry_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    payload.id = docId;
+
+    const validation = validateDbmEntry(toKey, payload);
+    if (!validation.valid) {
+      const errorSummary = validation.errors.join(' ');
+      console.warn(`[DBMContext] Move validation failed for "${docId}" -> "${toKey}":`, errorSummary);
+      setToastMessage({
+        type: 'error',
+        title: 'Validation Error',
+        text: errorSummary
+      });
+      return false;
+    }
+
+    const sanitizedEntry = {
+      ...payload,
+      id: docId,
+      collection: toKey,
+      userModified: true,
+      updatedAt: new Date().toISOString()
+    };
+
+    // Scope-tombstone in source collection only; clear any tombstones in target collection
+    removeOmnicortexCustomEntry(fromKey, docId);
+    addScopedOmnicortexTombstone(fromKey, docId);
+    removeScopedOmnicortexTombstone(toKey, docId);
+    removeOmnicortexTombstones([docId]);
+    saveOmnicortexCustomEntry(toKey, sanitizedEntry);
+
+    setDbData(prev => {
+      const sourceList = (prev[fromKey] || []).filter(
+        i => (i.id || '').toString().toLowerCase() !== docId.toString().toLowerCase()
+      );
+      const targetExisting = prev[toKey] || [];
+      const targetIdx = targetExisting.findIndex(
+        i => (i.id || '').toString().toLowerCase() === docId.toString().toLowerCase()
+      );
+      const targetList = targetIdx >= 0
+        ? targetExisting.map((i, idx) => (idx === targetIdx ? sanitizedEntry : i))
+        : [...targetExisting, sanitizedEntry];
+      return {
+        ...prev,
+        [fromKey]: sourceList,
+        [toKey]: targetList
+      };
+    });
+
+    if ((auth.currentUser || currentUser) && !isFirestoreQuotaExhausted()) {
+      try {
+        await setDoc(doc(db, toKey, docId), sanitizeFirestoreData(sanitizedEntry), { merge: true });
+        try {
+          await deleteDoc(doc(db, fromKey, docId));
+        } catch (_) {}
+      } catch (err) {
+        handleFirestoreQuotaError(err);
+      }
+    }
+
+    const toLabel = categoryConfig[toKey]?.label || toKey;
+    setToastMessage({
+      type: 'success',
+      title: 'Category Updated',
+      text: `Moved "${sanitizedEntry.name || sanitizedEntry.title || docId}" to ${toLabel}.`
+    });
+    return true;
+  }, [saveEntry, currentUser]);
 
   // Backward-compatible alias supporting saveItem(key, rawPayload) signature used by ADE bridge callers
   const saveItem = useCallback(async (key, rawPayload) => {
@@ -1480,6 +1593,7 @@ export const DBMProvider = ({ children }) => {
     clearToast,
     showToast,
     saveEntry,
+    moveEntry,
     saveItem,
     deleteEntry,
     importJSON,
@@ -1521,6 +1635,7 @@ export const DBMProvider = ({ children }) => {
     clearToast,
     showToast,
     saveEntry,
+    moveEntry,
     saveItem,
     deleteEntry,
     importJSON,

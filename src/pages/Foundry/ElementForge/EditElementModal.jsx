@@ -18,6 +18,7 @@ import { useDBM } from '../../../context/DBMContext';
 import { useFolio } from '../../../context/FolioContext';
 import { useAuth } from '../../../context/AuthContext';
 import { buildUnifiedAdeCatalog, resolveTargetCortexCollection } from '../../../utils/cortexAdeAssetBridge';
+import { getElementSourceCollection } from '../Weaver/tabs/elementsCatalogFilters';
 import { uploadAdeImageAsset } from '../../../services/adeMediaStorageService';
 import GuidedForgeShell from '../../../components/StoryFoundry/GuidedForge/GuidedForgeShell';
 import EditElementModalHeader from './components/EditElementModalHeader';
@@ -249,13 +250,18 @@ const EditElementModal = ({
 
     const normalizedType = normalizeElementType(element.type || 'Persona');
     const incomingFields = element.fields || {};
+    const resolvedCollection = String(element.sourceCollection || incomingFields.sourceCollection || '').trim();
+    const hydratedFields =
+      resolvedCollection && incomingFields.sourceCollection === undefined
+        ? { ...incomingFields, sourceCollection: resolvedCollection }
+        : incomingFields;
     const DEFAULT_SEED_KEYS = new Set([
       'propertySubcategory',
       'itemCategory',
       'personaSubcategory',
       'metaphysicsSubcategory'
     ]);
-    const hasMeaningfulIncomingFields = Object.entries(incomingFields).some(
+    const hasMeaningfulIncomingFields = Object.entries(hydratedFields).some(
       ([k, v]) => !DEFAULT_SEED_KEYS.has(k) && v !== undefined && v !== null && String(v).trim() !== ''
     );
     const isBlankElement =
@@ -267,7 +273,7 @@ const EditElementModal = ({
     setTitle(element.title || '');
     setContent(element.content || '');
     setImageUrl(element.imageUrl || '');
-    setFields(incomingFields);
+    setFields(hydratedFields);
     setCustomFields(Array.isArray(element.customFields) ? element.customFields : []);
     setGuidance(element.guidance || {});
     setAssetHub(element.assetHub || element.linkedElements || []);
@@ -289,13 +295,20 @@ const EditElementModal = ({
 
   const isDirty = useMemo(() => {
     if (!element) return false;
+    const normFieldsForDirty = (f) => {
+      const copy = { ...(f || {}) };
+      if (element.sourceCollection && copy.sourceCollection === undefined) {
+        copy.sourceCollection = element.sourceCollection;
+      }
+      return copy;
+    };
     return (
       (title || '') !== (element.title || '') ||
       normalizeElementType(type || 'Persona') !== normalizeElementType(element.type || 'Persona') ||
       (content || '') !== (element.content || '') ||
       (imageUrl || '') !== (element.imageUrl || '') ||
       Boolean(isPublicElement) !== Boolean(element.isPublic) ||
-      JSON.stringify(fields || {}) !== JSON.stringify(element.fields || {}) ||
+      JSON.stringify(normFieldsForDirty(fields)) !== JSON.stringify(normFieldsForDirty(element.fields)) ||
       JSON.stringify(customFields || []) !== JSON.stringify(element.customFields || []) ||
       JSON.stringify(guidance || {}) !== JSON.stringify(element.guidance || {}) ||
       JSON.stringify(assetHub || []) !== JSON.stringify(element.assetHub || element.linkedElements || [])
@@ -410,6 +423,21 @@ const EditElementModal = ({
     });
   }, [elementsCatalog, dbData, folioRoster, personaRoster, publicPersonas, publicCatalog]);
 
+  const availableSourceCollections = useMemo(() => {
+    const seen = new Set();
+    const out = [];
+    for (const item of unifiedAssetCatalog || []) {
+      const col = getElementSourceCollection(item);
+      if (!col) continue;
+      const key = col.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        out.push(col);
+      }
+    }
+    return out.sort((a, b) => a.localeCompare(b));
+  }, [unifiedAssetCatalog]);
+
   const explicitPersonaTrack = fields?.personaSubcategory;
   const isFolioOrigin = Boolean(
     !typeChangedFromOrigin &&
@@ -491,11 +519,19 @@ const EditElementModal = ({
       clonedFields.personaSubcategory = 'story';
     }
 
+    const dupCollection = String(clonedFields.sourceCollection ?? element?.sourceCollection ?? '').trim();
+    if (dupCollection) {
+      clonedFields.sourceCollection = dupCollection;
+    } else {
+      delete clonedFields.sourceCollection;
+    }
+
     const cloned = {
       ...element,
       id: `elem_${Date.now()}_${uuidv4().slice(0, 6)}`,
       title: `${title || element.title || 'Untitled'} (Copy)`,
       type,
+      ...(dupCollection ? { sourceCollection: dupCollection } : {}),
       fields: clonedFields,
       content,
       customFields: deepClone(customFields, []),
@@ -591,6 +627,7 @@ const EditElementModal = ({
 
   const UNIVERSAL_CROSS_TYPE_KEYS = [
     'summary',
+    'sourceCollection',
     'tags',
     'keywords',
     'negative_keywords',
@@ -832,10 +869,19 @@ const EditElementModal = ({
           })()
         : { ...element };
 
+    const cleanSourceCollection = String(cleanedFields.sourceCollection ?? baseElement.sourceCollection ?? '').trim();
+    if (cleanSourceCollection) {
+      cleanedFields.sourceCollection = cleanSourceCollection;
+    } else {
+      delete cleanedFields.sourceCollection;
+      delete baseElement.sourceCollection;
+    }
+
     const rawUpdatedElement = {
       ...baseElement,
       id: resolvedId,
       type,
+      ...(cleanSourceCollection ? { sourceCollection: cleanSourceCollection } : {}),
       ...(type === 'Property'
         ? { propertySubcategory: cleanedFields.propertySubcategory || baseElement.propertySubcategory || 'gear' }
         : {}),
@@ -1190,6 +1236,7 @@ const EditElementModal = ({
                   setActiveTabIdx(1); // Open Narrative Prose & Lore directly after Markdown Dump
                 }}
                 elementsCatalog={unifiedAssetCatalog}
+                availableSourceCollections={availableSourceCollections}
                 customTemplates={savedTemplates}
                 onApplyCustomTemplate={handleApplyCustomTemplate}
                 onDeleteCustomTemplate={handleDeleteCustomTemplate}
@@ -1276,6 +1323,7 @@ const EditElementModal = ({
             handleTypeSelectChange={handleTypeSelectChange}
             fields={fields}
             element={element}
+            availableSourceCollections={availableSourceCollections}
             handleMergeFields={handleMergeFields}
             handleFieldChange={handleFieldChange}
             isUploadingImage={isUploadingImage}

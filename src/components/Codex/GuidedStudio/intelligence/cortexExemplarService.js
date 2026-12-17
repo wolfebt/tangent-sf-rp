@@ -12,6 +12,7 @@ import { DEFAULT_FEATURES, buildNormalizedFeaturesCatalog } from '../../../../da
 import { ALL_PILLAR_TRAITS, ALL_SPECIES_TRAITS } from '../../../../data/speciesTraitsData.js';
 import { DEFAULT_ARCHETYPES } from '../../../../data/archetypesData.js';
 import { DEFAULT_GEAR } from '../../../../data/gearData.js';
+import { deduplicateOmnicortexItems } from '../../../../utils/omnicortexPersistence.js';
 
 const CANONICAL_DOMAIN_FALLBACKS = {
   skills: ALL_CANONICAL_SKILLS,
@@ -149,7 +150,8 @@ export function resolveCatalogForDomain(rawKey, dbData = {}) {
   if (key === 'features') {
     return buildNormalizedFeaturesCatalog(liveItems, { includeFeatureGroups: true });
   }
-  return liveItems.length > 0 ? liveItems : canonicalFallback;
+  const resolved = liveItems.length > 0 ? liveItems : canonicalFallback;
+  return deduplicateOmnicortexItems(resolved);
 }
 
 /**

@@ -21,13 +21,29 @@ import { resolveFeatureDisplayName } from '../../utils/omnicortexDisplayResolver
 /**
  * Normalizes input list into an array of clean string labels.
  */
+const dedupeCaseInsensitive = (list) => {
+  const seen = new Set();
+  const out = [];
+  for (const item of list) {
+    const clean = String(item || '').trim();
+    if (!clean) continue;
+    const lower = clean.toLowerCase();
+    if (seen.has(lower)) continue;
+    seen.add(lower);
+    out.push(clean);
+  }
+  return out;
+};
+
 const normalizeList = (val) => {
   if (!val) return [];
   if (Array.isArray(val)) {
-    return val.map(item => (typeof item === 'object' && item !== null ? (item.name || item.title || item.id) : String(item))).filter(Boolean);
+    return dedupeCaseInsensitive(
+      val.map(item => (typeof item === 'object' && item !== null ? (item.name || item.title || item.id) : String(item))).filter(Boolean)
+    );
   }
   if (typeof val === 'string') {
-    return val.split(',').map(s => s.trim()).filter(Boolean);
+    return dedupeCaseInsensitive(val.split(',').map(s => s.trim()).filter(Boolean));
   }
   return [];
 };
@@ -79,39 +95,59 @@ export const SpeciesArchitectGuidance = ({
     }) || null;
   }, [formData.id, formData.name, formData.title, dbData?.species]);
 
-  const rawRecFactions = normalizeList(formData.recommended_factions);
   const recommendedFactions = useMemo(() => {
-    if (rawRecFactions.length > 0) return rawRecFactions;
-    return normalizeList(canonicalSeed?.recommended_factions);
-  }, [rawRecFactions, canonicalSeed]);
+    if (Array.isArray(formData.recommended_factions)) return normalizeList(formData.recommended_factions);
+    const rawRec = normalizeList(formData.recommended_factions);
+    if (rawRec.length > 0) return rawRec;
+    if (formData.recommended_factions === undefined || formData.recommended_factions === null) {
+      return normalizeList(canonicalSeed?.recommended_factions);
+    }
+    return [];
+  }, [formData.recommended_factions, canonicalSeed]);
 
-  const rawRecOrigins = normalizeList(formData.recommended_origins);
   const recommendedOrigins = useMemo(() => {
-    if (rawRecOrigins.length > 0) return rawRecOrigins;
-    return normalizeList(canonicalSeed?.recommended_origins);
-  }, [rawRecOrigins, canonicalSeed]);
+    if (Array.isArray(formData.recommended_origins)) return normalizeList(formData.recommended_origins);
+    const rawRec = normalizeList(formData.recommended_origins);
+    if (rawRec.length > 0) return rawRec;
+    if (formData.recommended_origins === undefined || formData.recommended_origins === null) {
+      return normalizeList(canonicalSeed?.recommended_origins);
+    }
+    return [];
+  }, [formData.recommended_origins, canonicalSeed]);
 
-  const rawRecOccupations = normalizeList(formData.recommended_occupations);
   const recommendedOccupations = useMemo(() => {
-    if (rawRecOccupations.length > 0) return rawRecOccupations;
-    return normalizeList(canonicalSeed?.recommended_occupations);
-  }, [rawRecOccupations, canonicalSeed]);
+    if (Array.isArray(formData.recommended_occupations)) return normalizeList(formData.recommended_occupations);
+    const rawRec = normalizeList(formData.recommended_occupations);
+    if (rawRec.length > 0) return rawRec;
+    if (formData.recommended_occupations === undefined || formData.recommended_occupations === null) {
+      return normalizeList(canonicalSeed?.recommended_occupations);
+    }
+    return [];
+  }, [formData.recommended_occupations, canonicalSeed]);
 
-  const rawRecSkills = normalizeList(formData.recommended_skills);
-  const rawBonusSkillChoices = normalizeList(formData.bonus_skill_choices);
   const recommendedSkills = useMemo(() => {
+    if (Array.isArray(formData.recommended_skills)) return normalizeList(formData.recommended_skills);
+    const rawRecSkills = normalizeList(formData.recommended_skills);
     if (rawRecSkills.length > 0) return rawRecSkills;
+    const rawBonusSkillChoices = normalizeList(formData.bonus_skill_choices);
     if (rawBonusSkillChoices.length > 0) return rawBonusSkillChoices;
-    const seedRec = normalizeList(canonicalSeed?.recommended_skills);
-    if (seedRec.length > 0) return seedRec;
-    return normalizeList(canonicalSeed?.bonus_skill_choices);
-  }, [rawRecSkills, rawBonusSkillChoices, canonicalSeed]);
+    if (formData.recommended_skills === undefined || formData.recommended_skills === null) {
+      const seedRec = normalizeList(canonicalSeed?.recommended_skills);
+      if (seedRec.length > 0) return seedRec;
+      return normalizeList(canonicalSeed?.bonus_skill_choices);
+    }
+    return [];
+  }, [formData.recommended_skills, formData.bonus_skill_choices, canonicalSeed]);
 
-  const rawRecFeatures = normalizeList(formData.recommended_features);
   const recommendedFeatures = useMemo(() => {
-    if (rawRecFeatures.length > 0) return rawRecFeatures;
-    return normalizeList(canonicalSeed?.recommended_features);
-  }, [rawRecFeatures, canonicalSeed]);
+    if (Array.isArray(formData.recommended_features)) return normalizeList(formData.recommended_features);
+    const rawRec = normalizeList(formData.recommended_features);
+    if (rawRec.length > 0) return rawRec;
+    if (formData.recommended_features === undefined || formData.recommended_features === null) {
+      return normalizeList(canonicalSeed?.recommended_features);
+    }
+    return [];
+  }, [formData.recommended_features, canonicalSeed]);
 
   const handleAddFaction = (e) => {
     if (e) e.preventDefault();
@@ -204,21 +240,19 @@ export const SpeciesArchitectGuidance = ({
   };
 
   const keywordsList = useMemo(() => {
-    const raw = (formData.keywords && ((typeof formData.keywords === 'string' && formData.keywords.trim()) || Array.isArray(formData.keywords)))
-      ? formData.keywords
-      : (canonicalSeed?.keywords || []);
+    const hasExplicit = formData.keywords !== undefined && formData.keywords !== null;
+    const raw = hasExplicit ? formData.keywords : (canonicalSeed?.keywords || []);
     if (!raw) return [];
-    if (Array.isArray(raw)) return raw.map(k => String(k).trim().replace(/^#+/, '')).filter(Boolean);
-    return String(raw).split(/[,;\n]+/).map(k => k.trim().replace(/^#+/, '')).filter(Boolean);
+    if (Array.isArray(raw)) return dedupeCaseInsensitive(raw.map(k => String(k).trim().replace(/^#+/, '')).filter(Boolean));
+    return dedupeCaseInsensitive(String(raw).split(/[,;\n]+/).map(k => k.trim().replace(/^#+/, '')).filter(Boolean));
   }, [formData.keywords, canonicalSeed]);
 
   const negativeKeywordsList = useMemo(() => {
-    const raw = (formData.negative_keywords && ((typeof formData.negative_keywords === 'string' && formData.negative_keywords.trim()) || Array.isArray(formData.negative_keywords)))
-      ? formData.negative_keywords
-      : (canonicalSeed?.negative_keywords || []);
+    const hasExplicit = formData.negative_keywords !== undefined && formData.negative_keywords !== null;
+    const raw = hasExplicit ? formData.negative_keywords : (canonicalSeed?.negative_keywords || []);
     if (!raw) return [];
-    if (Array.isArray(raw)) return raw.map(k => String(k).trim().replace(/^#+/, '')).filter(Boolean);
-    return String(raw).split(/[,;\n]+/).map(k => k.trim().replace(/^#+/, '')).filter(Boolean);
+    if (Array.isArray(raw)) return dedupeCaseInsensitive(raw.map(k => String(k).trim().replace(/^#+/, '')).filter(Boolean));
+    return dedupeCaseInsensitive(String(raw).split(/[,;\n]+/).map(k => k.trim().replace(/^#+/, '')).filter(Boolean));
   }, [formData.negative_keywords, canonicalSeed]);
 
   // Backward compatibility aliases

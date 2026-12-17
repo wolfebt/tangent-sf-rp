@@ -121,6 +121,119 @@ export const EXTENDED_GEMS = {
 };
 
 /**
+ * Character-Scripting Guidance Gems tailored for Persona Folio & NPC/Ally Scripting (Layer 1: The 'How').
+ * Replaces prose/story-level controls (Genre, Pacing, POV, Structure) with actionable character voice,
+ * demeanor, response rhythm, interaction stance, roleplay habits, and decision instincts.
+ */
+export const PERSONA_SCRIPT_GEMS = {
+  "Voice & Cadence": [
+    "Crisp & Tactical",
+    "Formal & Aristocratic",
+    "Streetwise & Slang",
+    "Scholarly & Clinical",
+    "Warm & Conversational",
+    "Terse & Stoic",
+    "Sardonic & Witty",
+    "Mystic & Cryptic",
+    "Theatrical & Poetic",
+    "Synthetic & Literal"
+  ],
+  "Demeanor & Attitude": [
+    "Composed & Professional",
+    "Guarded & Suspicious",
+    "Bold & Confident",
+    "Empathetic & Protective",
+    "Cynical & World-Weary",
+    "Curious & Playful",
+    "Intense & Driven",
+    "Aloof & Detached",
+    "Charming & Diplomatic",
+    "Volatile & Impulsive"
+  ],
+  "Response Rhythm": [
+    "Punchy & Direct",
+    "Measured & Deliberate",
+    "Rapid-Fire Banter",
+    "Verbose & Analytical",
+    "Sparse & Subtext-Heavy",
+    "Reactive & Adaptive"
+  ],
+  "Interaction Stance": [
+    "Deferential / Respectful",
+    "Peer / Collaborative",
+    "Commanding / Authoritative",
+    "Transactional / Pragmatic",
+    "Antagonistic / Challenging",
+    "Manipulative / Indirect",
+    "Mentoring / Guiding"
+  ],
+  "Roleplay Habits & Cues": [
+    "Uses Jargon / Tech-Speak",
+    "Quotes Doctrine or Lore",
+    "Checks Exits & Threats",
+    "Dry Sarcasm / Understatement",
+    "Physical Emotes & Gestures",
+    "Asks Probing Questions",
+    "Deflects Personal Topics",
+    "Calls Allies by Callsign",
+    "Speaks in Metaphors",
+    "Calculates Odds Aloud"
+  ],
+  "Decision & Tactical Instinct": [
+    "Mission-First Pragmatism",
+    "Protect Allies at All Costs",
+    "Self-Preservation & Exit Plans",
+    "Honor & Personal Code",
+    "Profit & Leverage",
+    "Curiosity & Discovery",
+    "Escalation & Dominance",
+    "De-escalation & Negotiation"
+  ]
+};
+
+/**
+ * Extended Character Scripting Gems for deeper psychological & tactical roleplay nuance.
+ */
+export const PERSONA_EXTENDED_GEMS = {
+  "Stress Response": [
+    "Cold Compartmentalization",
+    "Gallows Humor",
+    "Hyper-Vigilant Control",
+    "Aggressive Pushback",
+    "Quiet Withdrawal",
+    "Protective Overdrive",
+    "Improvisational Gamble"
+  ],
+  "Moral Compass": [
+    "Principled Idealist",
+    "Loyal to Crew Over Law",
+    "Utilitarian Realist",
+    "Mercenary Neutral",
+    "Faction Zealot",
+    "Reformed Outlaw",
+    "Machiavellian Schemer"
+  ],
+  "Combat Disposition": [
+    "Hold the Line / Shield",
+    "Flank & Ambush",
+    "Suppress from Range",
+    "Control & Support",
+    "High-Risk Duelist",
+    "Avoid Fight / Non-Lethal",
+    "Metaphysical Overwhelm"
+  ],
+  "Secret & Vulnerability": [
+    "Hides True Allegiance",
+    "Haunted by Past Failure",
+    "Protects a Vulnerable Dependent",
+    "Running from Debt or Bounty",
+    "Conceals Augmentation / Meta Nature",
+    "Distrusts Authority Figures",
+    "Seeks Quiet Redemption"
+  ]
+};
+
+/**
  * Combined Guidance Gems taxonomy, with the 6 Canonical AIME Gems positioned first.
  * Aliases "POV" to "Point of View" for backwards compatibility.
  */
@@ -170,7 +283,7 @@ export const formatGemsPrompt = (activeGems = []) => {
 };
 
 /**
- * Formats canonical 6 AIME gems into an explicit directorial instruction block for LLM prompts.
+ * Formats canonical 6 AIME gems (or Persona Character Script gems) into an explicit directorial instruction block for LLM prompts.
  */
 export const formatAimeGuidanceDirective = (guidance = {}) => {
   if (!guidance || typeof guidance !== 'object') return '';
@@ -187,6 +300,18 @@ export const formatAimeGuidanceDirective = (guidance = {}) => {
   const conflict = guidance.Conflict || guidance.conflict;
   const settingStyle = guidance["Setting Style"] || guidance.settingStyle;
 
+  // Persona Character Script Gems
+  const voiceRegister = guidance.voiceRegister || guidance["Voice & Cadence"];
+  const demeanor = guidance.demeanor || guidance["Demeanor & Attitude"];
+  const dialoguePacing = guidance.dialoguePacing || guidance["Response Rhythm"];
+  const socialStance = guidance.socialStance || guidance["Interaction Stance"];
+  const behavioralTics = guidance.behavioralTics || guidance["Roleplay Habits & Cues"];
+  const decisionDrive = guidance.decisionDrive || guidance["Decision & Tactical Instinct"];
+  const stressResponse = guidance["Stress Response"] || guidance.stressResponse;
+  const moralCompass = guidance["Moral Compass"] || guidance.moralCompass;
+  const combatDisposition = guidance["Combat Disposition"] || guidance.combatDisposition;
+  const secretVulnerability = guidance["Secret & Vulnerability"] || guidance.secretVulnerability;
+
   if (genre) lines.push(`- Genre: ${Array.isArray(genre) ? genre.join(', ') : genre}`);
   if (tone) lines.push(`- Tone: ${Array.isArray(tone) ? tone.join(', ') : tone}`);
   if (pacing) lines.push(`- Pacing: ${Array.isArray(pacing) ? pacing.join(', ') : pacing}`);
@@ -197,6 +322,17 @@ export const formatAimeGuidanceDirective = (guidance = {}) => {
   if (theme) lines.push(`- Theme: ${Array.isArray(theme) ? theme.join(', ') : theme}`);
   if (conflict) lines.push(`- Conflict Focus: ${Array.isArray(conflict) ? conflict.join(', ') : conflict}`);
   if (settingStyle) lines.push(`- Setting Style: ${Array.isArray(settingStyle) ? settingStyle.join(', ') : settingStyle}`);
+
+  if (voiceRegister) lines.push(`- Voice & Cadence: ${Array.isArray(voiceRegister) ? voiceRegister.join(', ') : voiceRegister}`);
+  if (demeanor) lines.push(`- Demeanor & Attitude: ${Array.isArray(demeanor) ? demeanor.join(', ') : demeanor}`);
+  if (dialoguePacing) lines.push(`- Response Rhythm: ${Array.isArray(dialoguePacing) ? dialoguePacing.join(', ') : dialoguePacing}`);
+  if (socialStance) lines.push(`- Interaction Stance: ${Array.isArray(socialStance) ? socialStance.join(', ') : socialStance}`);
+  if (behavioralTics && behavioralTics.length > 0) lines.push(`- Roleplay Habits & Cues: ${Array.isArray(behavioralTics) ? behavioralTics.join(', ') : behavioralTics}`);
+  if (decisionDrive) lines.push(`- Decision & Tactical Instinct: ${Array.isArray(decisionDrive) ? decisionDrive.join(', ') : decisionDrive}`);
+  if (stressResponse) lines.push(`- Stress Response: ${Array.isArray(stressResponse) ? stressResponse.join(', ') : stressResponse}`);
+  if (moralCompass) lines.push(`- Moral Compass: ${Array.isArray(moralCompass) ? moralCompass.join(', ') : moralCompass}`);
+  if (combatDisposition) lines.push(`- Combat Disposition: ${Array.isArray(combatDisposition) ? combatDisposition.join(', ') : combatDisposition}`);
+  if (secretVulnerability) lines.push(`- Secret & Vulnerability: ${Array.isArray(secretVulnerability) ? secretVulnerability.join(', ') : secretVulnerability}`);
 
   return lines.length > 0 ? lines.join('\n') : '';
 };

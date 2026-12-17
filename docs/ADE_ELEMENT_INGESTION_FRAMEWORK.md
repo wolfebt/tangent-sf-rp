@@ -186,7 +186,7 @@ ADE also ingests single-element Portable AIME JSON files (.world, .persona, .set
 - **When to Use:** Use for any distinct individual (ally, fixer, patron, villain, boss, or recruitable NPC) with personal motivations, appearance, or combat stats.
 - **When NOT to Use:** Do not use for an entire biological lineage (use Species) or an organization/group (use Faction).
 
-#### Persona — Type-Specific Fields (36 fields; plus the 11 shared Lorebook & Guidance fields in Section 2.5)
+#### Persona — Type-Specific Fields (38 fields; plus the 11 shared Lorebook & Guidance fields in Section 2.5)
 
 | Tab | Exact Markdown Label | Canonical Key | Alias Keys | Format & Allowed Values | Purpose / Example |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -211,9 +211,11 @@ ADE also ingests single-element Portable AIME JSON files (.world, .persona, .set
 | Relations & Scripting | `Autonomous VTT Script (JSON)` | `vttScript` | — | Valid JSON Object string (`{"type":"patrol",...}`) | Serialized autonomous VTT routine (patrol/sentry/ambush/dialogue_bark, visionRangePx, waypoints). Example: `{"type":"sentry","behaviorProfile":"tactical","visionRangePx":250,"detectionDc":14}` |
 | Mechanics: Vitals | `Starting CP` | `starting-cp` | — | Integer Character Points (baseline 150) | Canonical Tangent CP build budget. Example: `150` |
 | Mechanics: Vitals | `Tech Level` | `tech-level` | — | Integer 0 to 5 (TL 0-5; galactic baseline 3) | Determines character/entity baseline Technology Level. Example: `3` |
-| Mechanics: Vitals | `Magic Level` | `magic-level` | — | Integer 0 to 5 (ML 0-5; 0 = mundane, 1-5 = awakened) | Determines character baseline Meta/Psionics Level. Example: `1` |
-| Mechanics: Vitals | `Health (Physical)` | `health` | — | Positive integer (Organic baseline 30 HP; Synthetic uses 60+ SP) | Physical Health / Structure pool on VTT tokens and Folio. Example: `30` |
-| Mechanics: Vitals | `Vitality (Mental)` | `vitality` | — | Non-negative integer (Organic baseline 30 VP; Synthetic 0) | Mental/Strain Vitality pool (0 for Synthetic constructs). Example: `30` |
+| Mechanics: Vitals | `Meta / Magic Level` | `magic-level` | `meta-level` | Integer 0 to 5 (ML 0-5; 0 = mundane, 1-5 = awakened) | Determines character baseline Meta/Psionics Level. Example: `1` |
+| Mechanics: Vitals | `Health (Physical Wounds)` | `health` | — | Positive integer (Organic baseline 30 HP; Synthetic uses 60+ SP) | Physical Health / Structure pool on VTT tokens and Folio. Example: `30` |
+| Mechanics: Vitals | `Vitality (Endurance / Guard)` | `vitality` | — | Non-negative integer (Organic baseline 30 VP; Synthetic 0) | Mental/Strain Vitality pool (0 for Synthetic constructs). Example: `30` |
+| Mechanics: Vitals | `Structure (Synthetic SP)` | `structure` | — | Single-line plain text | 60 Example: `Sample Structure (Synthetic SP)` |
+| Mechanics: Vitals | `Essence Pool` | `essence` | `max_essence` | Single-line plain text | 0 Example: `Sample Essence Pool` |
 | Mechanics: Vitals | `Karma` | `karma` | — | Integer (baseline 3) | Canonical Karma resource pool. Example: `3` |
 | Mechanics: Vitals | `Plot Points` | `plot-points` | — | Non-negative integer (baseline 0) | Narrative Plot Points pool. Example: `0` |
 | Mechanics: JSON | `Features (JSON)` | `features` | — | Valid JSON Array (`[...]`) of feature objects or strings | Character positive features/perks imported into MCM/Folio. Example: `[{"name":"Field Trauma Specialist","cp":10}]` |
@@ -279,9 +281,11 @@ tags: ["Operative", "Medic", "Dock 9"]
 
 * **Starting CP:** 150
 * **Tech Level:** 3
-* **Magic Level:** 1
-* **Health (Physical):** 30
-* **Vitality (Mental):** 30
+* **Meta / Magic Level:** 1
+* **Health (Physical Wounds):** 30
+* **Vitality (Endurance / Guard):** 30
+* **Structure (Synthetic SP):** Sample Structure (Synthetic SP)
+* **Essence Pool:** Sample Essence Pool
 * **Karma:** 3
 * **Plot Points:** 1
 

@@ -1198,7 +1198,8 @@ export const FeatureMultiselectPulldown = ({
   colorTheme = 'amber',
   subtitle = '',
   characterData = null,
-  presentation = 'inline'
+  presentation = 'inline',
+  hideCapacityCounter = false
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -1325,6 +1326,8 @@ export const FeatureMultiselectPulldown = ({
   if (!hasFeatureOptions && (!selectedFeatures || selectedFeatures.length === 0) && maxSelectable < 50) {
     return null;
   }
+
+  const shouldHideCounter = Boolean(hideCapacityCounter || maxSelectable >= 99);
 
   const capacityBadge = (
     <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
@@ -1547,7 +1550,7 @@ export const FeatureMultiselectPulldown = ({
           {subtitle && <span className="text-slate-500 font-normal">({subtitle})</span>}
         </span>
         <div className="flex items-center gap-2 shrink-0">
-          {capacityBadge}
+          {!shouldHideCounter && capacityBadge}
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
@@ -1567,7 +1570,9 @@ export const FeatureMultiselectPulldown = ({
       <div className="flex flex-wrap gap-1.5 min-h-[26px]">
         {sortedSelectedFeatures.length === 0 ? (
           <span className="text-[10px] text-slate-500 italic py-0.5">
-            No features selected in this pool yet (Choose up to {maxSelectable}).
+            {shouldHideCounter
+              ? 'No additional features selected yet.'
+              : `No features selected in this pool yet (Choose up to ${maxSelectable}).`}
           </span>
         ) : (
           sortedSelectedFeatures.map((feat) => {
@@ -1623,8 +1628,8 @@ export const FeatureMultiselectPulldown = ({
           isOpen={isOpen}
           onClose={() => setIsOpen(false)}
           title={title}
-          subtitle={subtitle || `Select up to ${maxSelectable} ${categoryLabel.toLowerCase()}s`}
-          badgeContent={capacityBadge}
+          subtitle={subtitle || (shouldHideCounter ? `Select additional ${categoryLabel.toLowerCase()}s (open CP budget)` : `Select up to ${maxSelectable} ${categoryLabel.toLowerCase()}s`)}
+          badgeContent={shouldHideCounter ? null : capacityBadge}
           theme={theme}
         >
           {selectionTrayBody}
@@ -1657,7 +1662,8 @@ export const TraitMultiselectPulldown = ({
   subtitle = '',
   allowExtraWithCpCost = false,
   extraCpCost = 1,
-  presentation = 'inline'
+  presentation = 'inline',
+  hideCapacityCounter = false
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -1860,6 +1866,8 @@ export const TraitMultiselectPulldown = ({
   if (!hasTraitOptions && (!selectedTraits || selectedTraits.length === 0) && maxSelectable < 50) {
     return null;
   }
+
+  const shouldHideCounter = Boolean(hideCapacityCounter || maxSelectable >= 99);
 
   const capacityBadge = (
     <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
@@ -2091,7 +2099,7 @@ export const TraitMultiselectPulldown = ({
           {subtitle && <span className="text-slate-500 font-normal">({subtitle})</span>}
         </span>
         <div className="flex items-center gap-2 shrink-0">
-          {capacityBadge}
+          {!shouldHideCounter && capacityBadge}
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
@@ -2111,9 +2119,11 @@ export const TraitMultiselectPulldown = ({
       <div className="space-y-1.5 min-h-[26px]">
         {sortedSelectedTraitsWithCostFlag.length === 0 ? (
           <span className="text-[10px] text-slate-500 italic py-0.5 block">
-            {allowExtraWithCpCost 
+            {allowExtraWithCpCost
               ? `No traits selected in this pool yet (Choose ${maxSelectable} free, +${extraCpCost} CP each for extra).`
-              : `No traits selected in this pool yet (Choose up to ${maxSelectable}).`}
+              : shouldHideCounter
+                ? 'No additional traits selected yet.'
+                : `No traits selected in this pool yet (Choose up to ${maxSelectable}).`}
           </span>
         ) : (
           sortedSelectedTraitsWithCostFlag.map(({ trait, isExtraPaid }) => {
@@ -2185,8 +2195,8 @@ export const TraitMultiselectPulldown = ({
           isOpen={isOpen}
           onClose={() => setIsOpen(false)}
           title={title}
-          subtitle={subtitle || `Choose ${allowExtraWithCpCost ? `${maxSelectable} free (+${extraCpCost} CP extra)` : `up to ${maxSelectable}`}`}
-          badgeContent={capacityBadge}
+          subtitle={subtitle || (shouldHideCounter ? `Select additional ${categoryLabel.toLowerCase()}s (open CP budget)` : `Choose ${allowExtraWithCpCost ? `${maxSelectable} free (+${extraCpCost} CP extra)` : `up to ${maxSelectable}`}`)}
+          badgeContent={shouldHideCounter ? null : capacityBadge}
           theme={theme}
         >
           {selectionTrayBody}

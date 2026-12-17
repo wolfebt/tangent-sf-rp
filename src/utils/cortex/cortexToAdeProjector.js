@@ -107,10 +107,12 @@ export function projectOmnicortexRecordToAdeElement(record, collectionKey, optio
     ? EMPTY_SYNTH_DESCRIPTORS
     : resolveSynthesisDescriptorsForAsset(record, collectionKey, options.synthesisCatalog);
 
+  const sourceCollection = String(record.sourceCollection || record.source_collection || record.collection || '').trim();
   let fields = {
     ...baseLorebook,
     dbmCategory: collectionKey,
     dbmId: rawId,
+    ...(sourceCollection ? { sourceCollection } : {}),
     ...(synthesis.summaryText ? { visualSynthesis: synthesis.summaryText } : {})
   };
 
@@ -394,6 +396,7 @@ export function projectOmnicortexRecordToAdeElement(record, collectionKey, optio
     ...(personaSubcategory ? { personaSubcategory } : {}),
     ...(metaphysicsSubcategory ? { metaphysicsSubcategory } : {}),
     sourceOrigin,
+    ...(sourceCollection ? { sourceCollection } : {}),
     isCortexAsset: true,
     isMcmPersona: isMcmCollection,
     isLockedForVtt: isMcmCollection ? true : false,
@@ -544,10 +547,12 @@ export function normalizeStoryModuleElement(el, options = {}) {
   const rawType = el.type || 'Custom';
   const canonicalType = normalizeElementType(rawType);
   const isInheritedLayer = Boolean(el.isInheritedReadOnly || (el.layerDirection && el.layerDirection !== 'self'));
+  const resolvedCollection = String(el.sourceCollection || el.fields?.sourceCollection || '').trim();
   const next = {
     ...el,
     originalType: el.originalType || rawType,
     type: canonicalType,
+    ...(resolvedCollection ? { sourceCollection: resolvedCollection } : {}),
     sourceOrigin: el.sourceOrigin || (isInheritedLayer && el.layerDirection ? `layer_${el.layerDirection}` : 'module'),
     isPinnedToModule: isInheritedLayer ? false : true,
     ...(el.layerDirection !== undefined ? { layerDirection: el.layerDirection } : {}),
@@ -597,6 +602,13 @@ export function normalizeStoryModuleElement(el, options = {}) {
     next.fields = {
       ...(el.fields || {}),
       metaphysicsSubcategory: metaSub
+    };
+  }
+
+  if (resolvedCollection) {
+    next.fields = {
+      ...(next.fields || el.fields || {}),
+      sourceCollection: resolvedCollection
     };
   }
 
@@ -730,6 +742,7 @@ export function buildUnifiedAdeCatalog({
 
     if (pinned) {
       consumedModuleIds.add(pinned.id);
+      const resolvedCol = String(pinned.sourceCollection || pinned.fields?.sourceCollection || projected.sourceCollection || '').trim();
       const mergedFolio = {
         ...projected,
         ...pinned,
@@ -738,6 +751,7 @@ export function buildUnifiedAdeCatalog({
         type: 'Persona',
         personaSubcategory: 'folio',
         sourceOrigin: 'folio',
+        ...(resolvedCol ? { sourceCollection: resolvedCol } : {}),
         isFolioPersona: true,
         isPinnedToModule: true,
         folioDocId: projected.folioDocId,
@@ -783,6 +797,7 @@ export function buildUnifiedAdeCatalog({
 
       if (pinned) {
         consumedModuleIds.add(pinned.id);
+        const resolvedCol = String(pinned.sourceCollection || pinned.fields?.sourceCollection || projected.sourceCollection || '').trim();
         const mergedCortex = {
           ...projected,
           ...pinned,
@@ -793,6 +808,7 @@ export function buildUnifiedAdeCatalog({
           ...(projected.personaSubcategory ? { personaSubcategory: projected.personaSubcategory } : {}),
           ...(projected.metaphysicsSubcategory ? { metaphysicsSubcategory: projected.metaphysicsSubcategory } : {}),
           sourceOrigin: projected.sourceOrigin,
+          ...(resolvedCol ? { sourceCollection: resolvedCol } : {}),
           isCortexAsset: true,
           isPinnedToModule: true,
           dbmCategory: colKey,
@@ -952,6 +968,7 @@ export function buildScopedAdeCatalogByType({
 
       if (pinned) {
         consumedModuleIds.add(pinned.id);
+        const resolvedCol = String(pinned.sourceCollection || pinned.fields?.sourceCollection || projected.sourceCollection || '').trim();
         const mergedFolio = {
           ...projected,
           ...pinned,
@@ -960,6 +977,7 @@ export function buildScopedAdeCatalogByType({
           type: 'Persona',
           personaSubcategory: 'folio',
           sourceOrigin: 'folio',
+          ...(resolvedCol ? { sourceCollection: resolvedCol } : {}),
           isFolioPersona: true,
           isPinnedToModule: true,
           folioDocId: projected.folioDocId,
@@ -1004,6 +1022,7 @@ export function buildScopedAdeCatalogByType({
 
       if (pinned) {
         consumedModuleIds.add(pinned.id);
+        const resolvedCol = String(pinned.sourceCollection || pinned.fields?.sourceCollection || projected.sourceCollection || '').trim();
         const mergedCortex = {
           ...projected,
           ...pinned,
@@ -1014,6 +1033,7 @@ export function buildScopedAdeCatalogByType({
           ...(projected.personaSubcategory ? { personaSubcategory: projected.personaSubcategory } : {}),
           ...(projected.metaphysicsSubcategory ? { metaphysicsSubcategory: projected.metaphysicsSubcategory } : {}),
           sourceOrigin: projected.sourceOrigin,
+          ...(resolvedCol ? { sourceCollection: resolvedCol } : {}),
           isCortexAsset: true,
           isPinnedToModule: true,
           dbmCategory: colKey,
