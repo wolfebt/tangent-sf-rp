@@ -1,7 +1,13 @@
 import React, { createContext, useContext, useMemo, useCallback, useEffect } from 'react';
 import { useDBM } from '../DBMContext';
 import { useFolioIdentity, DEFAULT_CHARACTER } from './FolioIdentityContext';
-import { ALL_CANONICAL_SKILLS, resolveCanonicalSkillAlias } from '../../data/skillsData';
+import { ALL_CANONICAL_SKILLS, resolveCanonicalSkillAlias, resolveCanonicalOrCortexSkill, resolveAllCortexSkillsFromSpec, BANNED_SKILL_CATEGORY_TOKENS } from '../../data/skillsData';
+import {
+  POOL_KEY_TO_SKILL_SOURCE,
+  hydrateSkillSources,
+  reconcileCharacterSkillRanks,
+  updateManualSkillRank
+} from '../../engines/tangentIdentityEngine';
 import { 
   enrichItemWithModifiers, 
   parseModifiersFromText,
@@ -1650,13 +1656,18 @@ export const FolioStatsSliceProvider = ({ children }) => {
     if (!skillName || !poolKey) return;
     const sNameLower = skillName.trim().toLowerCase();
 
-    const CATEGORY_NAMES = new Set([
-      'knowledge', 'knowledges', 'vocation', 'vocations', 'discipline', 'disciplines', 'metafocus',
-      'skill', 'skills', 'general', 'physical', 'mental', 'social', 'combat', 'meta'
-    ]);
-    if (CATEGORY_NAMES.has(sNameLower)) {
+    if (BANNED_SKILL_CATEGORY_TOKENS.has(sNameLower)) {
       return;
     }
+
+    const effectiveSkills = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+    const FOUNDATION_POOL_KEYS = new Set([
+      'archetypeAllocations',
+      'speciesAllocations',
+      'originAllocations',
+      'factionAllocations',
+      'occuAllocations'
+    ]);
 
     let innerName = skillName;
     const parenMatch = skillName.match(/^([^(]+)\(([^)]+)\)$/);
@@ -1665,45 +1676,62 @@ export const FolioStatsSliceProvider = ({ children }) => {
     } else {
       innerName = skillName.replace(/^(knowledge|vocation|discipline|metafocus)\s*[-:]?\s*/i, '').trim();
     }
-    const cleanId = skillName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-    const innerCleanId = innerName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-    const innerNameLower = innerName.toLowerCase();
-    const aliasResolvedObj = resolveCanonicalSkillAlias(cleanId) || resolveCanonicalSkillAlias(innerCleanId);
-    const aliasResolvedId = aliasResolvedObj?.id || null;
-    
-    const canonSkill = ALL_CANONICAL_SKILLS.find(s => {
-      const n = (s.name || '').toLowerCase();
-      const idWithoutPrefix = (s.id || '').replace(/^[a-z]+-/, '');
-      return (aliasResolvedId && s.id === aliasResolvedId) ||
-             n === sNameLower || s.id === cleanId || idWithoutPrefix === cleanId ||
-             n === innerNameLower || s.id === innerCleanId || idWithoutPrefix === innerCleanId;
-    });
+    const cleanId = skillName.toLowerCase().replace(/^skill[-_]/i, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const innerCleanId = innerName.toLowerCase().replace(/^skill[-_]/i, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const canonSkill =
+      resolveCanonicalOrCortexSkill(skillName, effectiveSkills, { allowOrSplit: true }) ||
+      resolveAllCortexSkillsFromSpec(skillName, effectiveSkills)[0] ||
+      null;
 
-    const canonicalId = canonSkill?.id || innerCleanId || cleanId;
-    const canonRankKey = `skill-${canonicalId}-rank`;
-    const canonBaseKey = `skill-${canonicalId}-base`;
-    const canonGroupKey = `skill-${canonicalId}-group`;
-    const canonSubKey = `skill-${canonicalId}-subcategory`;
-    const canonNameKey = `skill-${canonicalId}-name`;
+    const targetRankInPool = Math.max(0, parseInt(newRank, 10) || 0);
+    if (FOUNDATION_POOL_KEYS.has(poolKey) && !canonSkill && targetRankInPool > 0) {
+      return;
+    }
 
-    const legacyRankKey = `skill-${cleanId}-rank`;
-    const legacyNameKey = `skill-${cleanId}-name`;
+    const canonicalId = String(canonSkill?.id || innerCleanId || cleanId).replace(/^skill[-_]/i, '');
+    if (!canonicalId || BANNED_SKILL_CATEGORY_TOKENS.has(canonicalId.toLowerCase())) {
+      return;
+    }
 
     setCharacterData(prev => {
       const pool = prev[poolKey] || { skills: {}, features: [] };
       const currentSkills = { ...(pool.skills || {}) };
-      const currentRankInPool = parseInt(currentSkills[skillName] || 0, 10);
-      const targetRankInPool = Math.max(0, parseInt(newRank, 10) || 0);
-      const actualDelta = targetRankInPool - currentRankInPool;
+      const normalizedSkillKey = canonSkill?.name || skillName;
+
+      // Remove any stale aliased/duplicate key pointing to the same canonical skill ID
+      Object.keys(currentSkills).forEach((existingKey) => {
+        if (existingKey === normalizedSkillKey || existingKey.toLowerCase() === normalizedSkillKey.toLowerCase()) {
+          delete currentSkills[existingKey];
+          return;
+        }
+        const existingResolved =
+          resolveCanonicalOrCortexSkill(existingKey, effectiveSkills, { allowOrSplit: true }) ||
+          resolveAllCortexSkillsFromSpec(existingKey, effectiveSkills)[0];
+        const existingId = String(existingResolved?.id || existingKey)
+          .replace(/^skill[-_]/i, '')
+          .toLowerCase();
+        if (existingId === canonicalId.toLowerCase()) {
+          delete currentSkills[existingKey];
+        }
+      });
 
       if (targetRankInPool > 0) {
-        currentSkills[skillName] = targetRankInPool;
-      } else {
-        delete currentSkills[skillName];
+        currentSkills[normalizedSkillKey] = targetRankInPool;
       }
 
-      const currentGlobalRank = parseInt(prev[canonRankKey] ?? prev[legacyRankKey] ?? 0, 10);
-      const newGlobalRank = Math.min(30, Math.max(0, currentGlobalRank + actualDelta));
+      const sources = hydrateSkillSources(prev, effectiveSkills);
+      const sourceSlot = POOL_KEY_TO_SKILL_SOURCE[poolKey];
+      if (sourceSlot) {
+        const entry = sources[canonicalId] || (sources[canonicalId] = {});
+        if (targetRankInPool > 0) {
+          entry[sourceSlot] = targetRankInPool;
+        } else {
+          delete entry[sourceSlot];
+          if (Object.keys(entry).length === 0) {
+            delete sources[canonicalId];
+          }
+        }
+      }
 
       const updates = {
         ...prev,
@@ -1713,44 +1741,23 @@ export const FolioStatsSliceProvider = ({ children }) => {
         }
       };
 
-      if (newGlobalRank > 0) {
-        updates[canonRankKey] = newGlobalRank;
-        updates[canonNameKey] = canonSkill?.name || prev[canonNameKey] || innerName || skillName;
-        updates[legacyRankKey] = newGlobalRank;
-        updates[legacyNameKey] = canonSkill?.name || prev[legacyNameKey] || innerName || skillName;
-
-        if (canonSkill?.baseAttr && !prev[canonBaseKey]) {
-          updates[canonBaseKey] = canonSkill.baseAttr;
+      const reconciled = reconcileCharacterSkillRanks(updates, effectiveSkills, { explicitSources: sources });
+      if (canonSkill && reconciled[`skill-${canonicalId}-rank`] > 0) {
+        if (canonSkill.baseAttr && !reconciled[`skill-${canonicalId}-base`]) {
+          reconciled[`skill-${canonicalId}-base`] = canonSkill.baseAttr;
         }
-        if (canonSkill?.group && !prev[canonGroupKey]) {
-          updates[canonGroupKey] = canonSkill.group;
+        if (canonSkill.group && !reconciled[`skill-${canonicalId}-group`]) {
+          reconciled[`skill-${canonicalId}-group`] = canonSkill.group;
         }
-        if (canonSkill?.subcategory && !prev[canonSubKey]) {
-          updates[canonSubKey] = canonSkill.subcategory;
+        if (canonSkill.subcategory && !reconciled[`skill-${canonicalId}-subcategory`]) {
+          reconciled[`skill-${canonicalId}-subcategory`] = canonSkill.subcategory;
         }
-      } else {
-        const idCandidates = new Set([
-          canonicalId,
-          cleanId,
-          canonicalId.replace(/^[a-z]+-/, ''),
-          cleanId.replace(/^[a-z]+-/, ''),
-          innerCleanId
-        ].filter(Boolean));
-
-        idCandidates.forEach(cid => {
-          delete updates[`skill-${cid}-rank`];
-          delete updates[`skill-${cid}-base`];
-          delete updates[`skill-${cid}-mod`];
-          delete updates[`skill-${cid}-name`];
-          delete updates[`skill-${cid}-group`];
-          delete updates[`skill-${cid}-subcategory`];
-        });
       }
 
-      triggerSave?.(updates);
-      return updates;
+      triggerSave?.(reconciled);
+      return reconciled;
     });
-  }, [setCharacterData, triggerSave]);
+  }, [setCharacterData, triggerSave, dbData.skills]);
 
   const togglePoolTrait = useCallback((poolKey, traitName, traitDetail = {}, maxTraits = 2) => {
     if (!traitName || !poolKey) return;
@@ -2096,35 +2103,91 @@ export const FolioStatsSliceProvider = ({ children }) => {
 
   // Add Custom Skill Handler (max level 30 Stage 6 Pinnacle)
   const handleAddSkill = useCallback((skill) => {
-    const rankVal = Math.min(30, Math.max(0, parseInt(skill.rank ?? 1, 10)));
-    setCharacterData((prev) => ({
-      ...prev,
-      [`skill-${skill.id}-name`]: skill.name,
-      [`skill-${skill.id}-rank`]: rankVal,
-      [`skill-${skill.id}-base`]: skill.baseAttr,
-      [`skill-${skill.id}-group`]: skill.group,
-      [`skill-${skill.id}-subcategory`]: skill.subcategory || 'General'
-    }));
+    const rankVal = Math.min(30, Math.max(0, parseInt(skill?.rank ?? 1, 10)));
+    const effectiveSkills = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+    const resolved = resolveCanonicalOrCortexSkill(skill, effectiveSkills);
+    const targetId = String(resolved?.id || skill?.id || '').replace(/^skill[-_]/i, '');
+    if (!targetId || BANNED_SKILL_CATEGORY_TOKENS.has(targetId.toLowerCase())) return;
+
+    const rawId = skill?.id ? String(skill.id).replace(/^skill[-_]/i, '') : '';
+    setCharacterData((prev) => {
+      const next = {
+        ...prev,
+        [`skill-${targetId}-name`]: resolved?.name || skill.name,
+        [`skill-${targetId}-rank`]: rankVal,
+        [`skill-${targetId}-base`]: skill.baseAttr || resolved?.baseAttr || prev[`skill-${targetId}-base`] || 'attr-intellect',
+        [`skill-${targetId}-group`]: resolved?.group || skill.group || 'mental',
+        [`skill-${targetId}-subcategory`]: resolved?.subcategory || skill.subcategory || 'General'
+      };
+      [skill?.id, rawId, resolved?.v6_id].filter(Boolean).forEach((dupId) => {
+        if (dupId !== targetId) {
+          delete next[`skill-${dupId}-rank`];
+          delete next[`skill-${dupId}-base`];
+          delete next[`skill-${dupId}-mod`];
+          delete next[`skill-${dupId}-name`];
+          delete next[`skill-${dupId}-group`];
+          delete next[`skill-${dupId}-subcategory`];
+        }
+      });
+      if (rankVal > 0) {
+        return updateManualSkillRank(next, targetId, rankVal, effectiveSkills);
+      }
+      const sources = hydrateSkillSources(next, effectiveSkills);
+      if (sources[targetId]?.manual !== undefined) {
+        delete sources[targetId].manual;
+        if (Object.keys(sources[targetId]).length === 0) {
+          delete sources[targetId];
+        }
+      }
+      return { ...next, skillSources: sources };
+    });
     triggerSave();
-  }, [setCharacterData, triggerSave]);
+  }, [setCharacterData, triggerSave, dbData.skills]);
 
   // Delete Custom Skill Handler
   const handleDeleteSkill = useCallback((skillId) => {
+    const effectiveSkills = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
     setCharacterData((prev) => {
       const next = { ...prev };
-      delete next[`skill-${skillId}-rank`];
-      delete next[`skill-${skillId}-base`];
-      delete next[`skill-${skillId}-mod`];
-      delete next[`skill-${skillId}-name`];
-      delete next[`skill-${skillId}-group`];
-      delete next[`skill-${skillId}-subcategory`];
+      const canon = resolveCanonicalOrCortexSkill(skillId, effectiveSkills);
+      const idsToDelete = new Set([
+        skillId,
+        String(skillId || '').replace(/^skill[-_]/i, ''),
+        canon?.id ? String(canon.id).replace(/^skill[-_]/i, '') : ''
+      ].filter(Boolean));
+
+      idsToDelete.forEach((idToDel) => {
+        delete next[`skill-${idToDel}-rank`];
+        delete next[`skill-${idToDel}-base`];
+        delete next[`skill-${idToDel}-mod`];
+        delete next[`skill-${idToDel}-name`];
+        delete next[`skill-${idToDel}-group`];
+        delete next[`skill-${idToDel}-subcategory`];
+        delete next[`skill-${idToDel}-description`];
+        delete next[`skill-${idToDel}-desc`];
+      });
+
+      if (next.skillSources && typeof next.skillSources === 'object') {
+        const nextSources = { ...next.skillSources };
+        idsToDelete.forEach(idToDel => delete nextSources[idToDel]);
+        next.skillSources = nextSources;
+      }
+
+      if (Array.isArray(next.skills)) {
+        const lowerSet = new Set(Array.from(idsToDelete).map(id => id.toLowerCase()));
+        next.skills = next.skills.filter((s) => {
+          const sid = String(typeof s === 'object' ? (s.id || s.name || '') : s).replace(/^skill[-_]/i, '').toLowerCase();
+          return !lowerSet.has(sid);
+        });
+      }
+
       if (Array.isArray(next.specializations)) {
-        next.specializations = next.specializations.filter(s => s.baseSkillId !== skillId);
+        next.specializations = next.specializations.filter(s => !idsToDelete.has(s.baseSkillId));
       }
       return next;
     });
     triggerSave();
-  }, [setCharacterData, triggerSave]);
+  }, [setCharacterData, triggerSave, dbData.skills]);
 
   // Specialization Handlers (max level 10)
   const handleAddSpecialization = useCallback((spec) => {

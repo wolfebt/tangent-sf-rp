@@ -288,10 +288,12 @@ export const convertMcmToFolioPersona = (mcmInput = {}, options = {}) => {
   const sizeCategory = rawRecord.size_category || rawRecord.sizeCategory || rawRecord['char-size'] || rawRecord.size || fields['char-size'] || fields.sizeCategory || fields.size || attachedPersona['char-size'] || 'Medium';
 
   const speciesName = rawRecord['char-species'] || rawRecord.species || fields['char-species'] || fields.species || attachedPersona['char-species'] || (rawRecord.is_synthetic || rawRecord.isSynthetic ? 'Synthetic' : 'Human');
-  const archetypeName = rawRecord['char-archetype'] || rawRecord.archetype || fields['char-archetype'] || fields.archetype || attachedPersona['char-archetype'] || 'Everyman';
+  const rawArchetype = rawRecord['char-archetype'] ?? rawRecord.archetype ?? fields['char-archetype'] ?? fields.archetype ?? attachedPersona['char-archetype'];
+  const archetypeName = rawArchetype !== undefined ? rawArchetype : 'Everyman';
   const originName = rawRecord['char-origin'] || rawRecord.origin || fields['char-origin'] || fields.origin || attachedPersona['char-origin'] || '';
   const secondaryOriginName = rawRecord['char-secondary-origin'] || rawRecord.secondaryOrigin || fields['char-secondary-origin'] || attachedPersona['char-secondary-origin'] || '';
-  const occuName = rawRecord['char-occu'] || rawRecord.occupation || rawRecord.occu || fields['char-occu'] || fields.occupation || attachedPersona['char-occu'] || roleDef.name.replace(/^The\s+/i, '').replace(/\s*\(.*\)/, '');
+  const rawOccu = rawRecord['char-occu'] ?? rawRecord.occupation ?? rawRecord.occu ?? fields['char-occu'] ?? fields.occupation ?? attachedPersona['char-occu'];
+  const occuName = rawOccu !== undefined ? rawOccu : roleDef.name.replace(/^The\s+/i, '').replace(/\s*\(.*\)/, '');
   const secondaryOccuName = rawRecord['char-secondary-occu'] || rawRecord.secondaryOccupation || fields['char-secondary-occu'] || attachedPersona['char-secondary-occu'] || '';
   const factionName = rawRecord['char-faction'] || rawRecord.faction || fields['char-faction'] || fields.faction || attachedPersona['char-faction'] || '';
 

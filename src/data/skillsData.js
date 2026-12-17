@@ -8565,6 +8565,11 @@ export const SKILL_CATEGORY_SECTIONS = [
  * Canonical skill migration aliases (Rule 11 of 00.02 BASTION CORE FORMULAS & ERRATA ENGINE).
  * Maps deprecated skill names and IDs from legacy personas/templates to canonical 1.07 SKILLS entries.
  */
+export const BANNED_SKILL_CATEGORY_TOKENS = new Set([
+  'knowledge', 'knowledges', 'vocation', 'vocations', 'discipline', 'disciplines', 'metafocus',
+  'skill', 'skills', 'general', 'physical', 'mental', 'social', 'combat', 'meta', 'any', 'all', 'none'
+]);
+
 export const LEGACY_SKILL_ALIASES = {
   'endurance': 'Athletics',
   'physical-endurance': 'physical-athletics',
@@ -8595,25 +8600,38 @@ export const LEGACY_SKILL_ALIASES = {
   'mental-first-aid': 'mental-medicine',
   'disable device': 'Sabotage',
   'disable-device': 'mental-sabotage',
-  'knowledge (sabotage)': 'Sabotage'
+  'knowledge (sabotage)': 'Sabotage',
+  'ballistic weapons': 'Ballistic',
+  'ballistic-weapons': 'combat-ballistic',
+  'energy weapons': 'Energy',
+  'energy-weapons': 'combat-energy',
+  'melee weapons': 'Melee',
+  'melee-weapons': 'combat-melee',
+  'ranged weapons': 'Ranged',
+  'ranged-weapons': 'combat-ranged',
+  'unarmed combat': 'Unarmed',
+  'unarmed-combat': 'combat-unarmed',
+  'close combat': 'Melee',
+  'close-combat': 'combat-melee',
+  'mechanics': 'Mechanic',
+  'mental-mechanics': 'mental-mechanic',
+  'finance': 'Business',
+  'mental-finance': 'mental-business',
+  'manufacturing': 'Artificer',
+  'vocation (manufacturing)': 'Artificer',
+  'vocation-manufacturing': 'mental-artificer',
+  'forge-master': 'Armorer',
+  'forgemaster': 'Armorer',
+  'hospitality': 'Courtesan',
+  'disorder': 'Chaos',
+  'disorder / chaos': 'Chaos'
 };
 
 /**
  * Resolves a legacy or canonical skill identifier/name to its canonical skill entry in ALL_CANONICAL_SKILLS.
  */
 export const resolveCanonicalSkillAlias = (idOrName) => {
-  if (!idOrName) return null;
-  const raw = String(idOrName).trim();
-  const lower = raw.toLowerCase();
-  const mapped = LEGACY_SKILL_ALIASES[lower] || raw;
-  const mappedLower = mapped.toLowerCase();
-  const cleanLower = mappedLower.replace(/^[a-z]+-/, '');
-  return ALL_CANONICAL_SKILLS.find((s) => {
-    const sId = (s.id || '').toLowerCase();
-    const sName = (s.name || '').toLowerCase();
-    const sCleanId = sId.replace(/^[a-z]+-/, '');
-    return sId === mappedLower || sName === mappedLower || sCleanId === cleanLower;
-  }) || null;
+  return resolveCanonicalOrCortexSkill(idOrName, []);
 };
 
 const NON_SKILL_DISCIPLINE_STUB_NAMES = new Set([
@@ -8897,4 +8915,357 @@ export const buildNormalizedSkillsCatalog = (dbSkills = [], { includeSkillGroups
   }
 
   return result;
+};
+
+const CANONICAL_SKILL_BY_ID = new Map();
+const CANONICAL_SKILL_BY_SHORT_ID = new Map();
+const CANONICAL_SKILL_BY_NAME = new Map();
+const CANONICAL_SKILL_BY_ALNUM = new Map();
+
+for (const s of ALL_CANONICAL_SKILLS) {
+  if (!s || !s.id) continue;
+  const sId = String(s.id).toLowerCase();
+  const sShort = sId.replace(/^[a-z]+-/, '');
+  const sName = String(s.name || '').toLowerCase().trim();
+  const sAlnumName = sName.replace(/[^a-z0-9]/g, '');
+  const sAlnumShort = sShort.replace(/[^a-z0-9]/g, '');
+  CANONICAL_SKILL_BY_ID.set(sId, s);
+  if (s.v6_id) CANONICAL_SKILL_BY_ID.set(String(s.v6_id).toLowerCase(), s);
+  if (sShort && !CANONICAL_SKILL_BY_SHORT_ID.has(sShort)) CANONICAL_SKILL_BY_SHORT_ID.set(sShort, s);
+  if (sName && !CANONICAL_SKILL_BY_NAME.has(sName)) CANONICAL_SKILL_BY_NAME.set(sName, s);
+  if (sAlnumName && !CANONICAL_SKILL_BY_ALNUM.has(sAlnumName)) CANONICAL_SKILL_BY_ALNUM.set(sAlnumName, s);
+  if (sAlnumShort && !CANONICAL_SKILL_BY_ALNUM.has(sAlnumShort)) CANONICAL_SKILL_BY_ALNUM.set(sAlnumShort, s);
+}
+
+const stripSkillBonusSuffix = (str) =>
+  String(str || '')
+    .replace(/^(?:and\/)?or\s+/i, '')
+    .replace(/\s*\(\s*(?:[+-]\d+[^)]*|\d+\s*(?:sp|sr|ranks?)?)\s*\)\s*$/ig, '')
+    .replace(/:\s*[+-]?\d+.*$/g, '')
+    .replace(/\s*\(\s*\d+\s+or\s+\d+\s+(?:meta[-\s]*)?skills?\s*\)/ig, '')
+    .trim();
+
+const extractSkillCandidateTokens = (rawStr) => {
+  const cleaned = stripSkillBonusSuffix(rawStr);
+  if (!cleaned) return [];
+
+  const tokens = [];
+  const seen = new Set();
+  const push = (val, metaOnly = false) => {
+    const t = String(val || '').trim().toLowerCase();
+    if (!t) return;
+    const key = `${metaOnly ? 'M:' : 'A:'}${t}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      tokens.push({ token: t, metaOnly });
+    }
+  };
+
+  const lower = cleaned.toLowerCase();
+  const isDisciplineStr = /^(?:discipline|disciplines|metafocus)(?:[-_:\s(]|$)/i.test(lower);
+  const parenMatch = cleaned.match(/^([^(]+?)\s*\(([^)]+)\)\s*$/);
+
+  if (parenMatch) {
+    const outer = parenMatch[1].trim();
+    const inner = parenMatch[2].trim();
+    if (inner && !/^(?:any|all|choose|pick|one|none)$/i.test(inner)) {
+      const innerMetaOnly = isDisciplineStr || /^(?:discipline|disciplines|metafocus)\b/i.test(outer);
+      if (/[—–]|\s-\s/.test(inner)) {
+        const parts = inner.split(/\s*[—–]\s*|\s+-\s+/).map(p => p.trim()).filter(Boolean);
+        if (innerMetaOnly) {
+          // For Discipline wrappers like "Discipline (Entropy — Order)", focus skill is on the right
+          if (parts.length > 1) push(parts.slice(1).join(' '), true);
+          if (parts[0]) push(parts[0], true);
+        } else {
+          // For Knowledge/Vocation wrappers like "Knowledge (Nature — Biology)", skill is on the left
+          if (parts[0]) push(parts[0], false);
+        }
+      }
+      push(inner, innerMetaOnly);
+      const innerDash = inner.toLowerCase().replace(/\s+/g, '-');
+      push(innerDash, innerMetaOnly);
+    }
+    if (outer) {
+      const outerClean = outer.replace(/^(?:knowledge|knowledges|vocation|vocations|discipline|disciplines|metafocus|expression|manipulation|combat|physical|social)[-:\s]+/i, '').trim();
+      if (outerClean && outerClean.toLowerCase() !== outer.toLowerCase()) {
+        push(outerClean, isDisciplineStr);
+      }
+      push(outer, isDisciplineStr);
+    }
+  }
+
+  if (isDisciplineStr && (/[—–]|\s-\s/.test(cleaned))) {
+    const parts = cleaned.split(/\s*[—–]\s*|\s+-\s+/).map(p => p.trim()).filter(Boolean);
+    if (parts.length > 1) {
+      push(parts.slice(1).join(' '), true);
+    }
+  }
+
+  push(lower, isDisciplineStr);
+
+  // Strip leading `skill-` or `skill_` prefixes (one or more)
+  const noSkillPref = lower.replace(/^(?:skill[-_])+/i, '').trim();
+  if (noSkillPref && noSkillPref !== lower) {
+    const isPrefDisc = /^(?:discipline|disciplines|metafocus)(?:[-_:\s]|$)/i.test(noSkillPref);
+    push(noSkillPref, isPrefDisc);
+    push(noSkillPref.replace(/_/g, '-'), isPrefDisc);
+  }
+
+  // Strip category / subcategory wrappers like `knowledge-history`, `Expression: Disguise`, `Combat: Melee`
+  const subStripMatch = noSkillPref.match(/^(?:mental[-_:\s]+)?(?:knowledges?|vocations?|disciplines?|metafocus|expression|manipulation|combat|physical|social)[-:\s]+(.+)$/i);
+  if (subStripMatch && subStripMatch[1]) {
+    const wrapperWord = noSkillPref.slice(0, noSkillPref.length - subStripMatch[1].length).toLowerCase();
+    const discWrapped = wrapperWord.includes('discipline') || wrapperWord.includes('metafocus');
+    const rest = subStripMatch[1].trim();
+    push(rest, discWrapped);
+    push(rest.replace(/_/g, '-'), discWrapped);
+  }
+
+  // Strip group prefix like `physical-acrobatics` or `mental_alertness`
+  const grpStripMatch = noSkillPref.replace(/_/g, '-').match(/^(?:physical|mental|social|combat|meta)-(.+)$/i);
+  if (grpStripMatch && grpStripMatch[1]) {
+    const isMetaGrp = noSkillPref.toLowerCase().startsWith('meta');
+    push(grpStripMatch[1].trim(), false);
+    const grpSubStrip = grpStripMatch[1].trim().match(/^(?:knowledges?|vocations?|disciplines?|metafocus|expression|manipulation)[-_:\s]+(.+)$/i);
+    if (grpSubStrip && grpSubStrip[1]) {
+      push(grpSubStrip[1].trim(), isMetaGrp || grpSubStrip[0].toLowerCase().startsWith('discipline'));
+    }
+  }
+
+  return tokens;
+};
+
+const matchTokenInCanonical = (token, metaOnly) => {
+  if (!token || BANNED_SKILL_CATEGORY_TOKENS.has(token)) return null;
+  const aliasTarget = LEGACY_SKILL_ALIASES[token];
+  if (aliasTarget) {
+    const aLower = aliasTarget.toLowerCase();
+    const found = CANONICAL_SKILL_BY_ID.get(aLower) || CANONICAL_SKILL_BY_NAME.get(aLower);
+    if (found && (!metaOnly || found.group === 'meta')) return found;
+  }
+
+  const normalizedUnderscore = token.replace(/_/g, '-');
+  const direct =
+    CANONICAL_SKILL_BY_ID.get(token) ||
+    CANONICAL_SKILL_BY_ID.get(normalizedUnderscore) ||
+    CANONICAL_SKILL_BY_NAME.get(token) ||
+    CANONICAL_SKILL_BY_SHORT_ID.get(token) ||
+    CANONICAL_SKILL_BY_SHORT_ID.get(normalizedUnderscore);
+  if (direct && (!metaOnly || direct.group === 'meta')) return direct;
+
+  const alnum = token.replace(/[^a-z0-9]/g, '');
+  if (alnum && !BANNED_SKILL_CATEGORY_TOKENS.has(alnum)) {
+    const byAlnum = CANONICAL_SKILL_BY_ALNUM.get(alnum);
+    if (byAlnum && (!metaOnly || byAlnum.group === 'meta')) return byAlnum;
+  }
+  return null;
+};
+
+/**
+ * Resolves any skill identifier, Firestore `v6_id` (`skill_acrobatics`), wrapped name
+ * (`Vocation (Armorer)`, `Knowledge (Nature — Biology) (+5)`), legacy alias, or extra
+ * Omnicortex skill into its canonical/Cortex skill record.
+ */
+export const resolveCanonicalOrCortexSkill = (skillInput, dbSkills = [], { allowOrSplit = false } = {}) => {
+  if (!skillInput) return null;
+
+  if (typeof skillInput === 'object') {
+    if (skillInput.isSkillGroup || skillInput.type === 'Skill Group' || skillInput.group === 'groups') {
+      return null;
+    }
+    const objSources = [skillInput.id, skillInput.v6_id, skillInput.v5_id, skillInput.name, skillInput.title].filter(Boolean);
+    for (const src of objSources) {
+      const resolved = resolveCanonicalOrCortexSkill(src, dbSkills, { allowOrSplit: false });
+      if (resolved) return resolved;
+    }
+    return null;
+  }
+
+  const raw = String(skillInput).trim();
+  if (!raw) return null;
+
+  if (allowOrSplit && /\s+or\s+/i.test(raw)) {
+    const cleanedFull = stripSkillBonusSuffix(raw);
+    const segments = cleanedFull.split(/\s+or\s+/i).map(s => s.trim()).filter(Boolean);
+    for (const seg of segments) {
+      const resolved = resolveCanonicalOrCortexSkill(seg, dbSkills, { allowOrSplit: false });
+      if (resolved) return resolved;
+    }
+  }
+
+  const candidates = extractSkillCandidateTokens(raw);
+  if (candidates.length === 0) return null;
+
+  // 1. Check authoritative 94 ALL_CANONICAL_SKILLS first (always preserving canonical group-slug IDs)
+  for (const { token, metaOnly } of candidates) {
+    const match = matchTokenInCanonical(token, metaOnly);
+    if (match) return match;
+  }
+
+  // 2. Check extra non-group skills in live Omnicortex dbSkills
+  if (Array.isArray(dbSkills) && dbSkills.length > 0) {
+    const extraCatalog = buildNormalizedSkillsCatalog(dbSkills, { includeSkillGroups: false });
+    const extraSkills = extraCatalog.filter(s => s && !CANONICAL_SKILL_BY_ID.has(String(s.id || '').toLowerCase()));
+    if (extraSkills.length > 0) {
+      for (const { token, metaOnly } of candidates) {
+        if (!token || BANNED_SKILL_CATEGORY_TOKENS.has(token)) continue;
+        const normToken = token.replace(/_/g, '-');
+        const alnumToken = token.replace(/[^a-z0-9]/g, '');
+        if (BANNED_SKILL_CATEGORY_TOKENS.has(alnumToken)) continue;
+
+        const match = extraSkills.find((s) => {
+          if (metaOnly && s.group !== 'meta') return false;
+          const sId = String(s.id || '').toLowerCase();
+          const sV6 = String(s.v6_id || '').toLowerCase();
+          const sShort = sId.replace(/^[a-z]+-/, '');
+          const sName = String(s.name || '').toLowerCase().trim();
+          const sAlnumName = sName.replace(/[^a-z0-9]/g, '');
+          const sAlnumShort = sShort.replace(/[^a-z0-9]/g, '');
+          return sId === token ||
+            sId === normToken ||
+            (sV6 && sV6 === token) ||
+            sName === token ||
+            sShort === token ||
+            sShort === normToken ||
+            (alnumToken && (sAlnumName === alnumToken || sAlnumShort === alnumToken));
+        });
+        if (match) return match;
+      }
+    }
+  }
+
+  return null;
+};
+
+const DISCIPLINE_EXPANSION_MAP = {
+  dimension: ['meta-summoning', 'meta-teleport'],
+  energy: ['meta-elemental', 'meta-force'],
+  entropy: ['meta-chaos', 'meta-order'],
+  illusion: ['meta-phantasm', 'meta-shadow'],
+  matter: ['meta-enhancement', 'meta-transmutation'],
+  mental: ['meta-projection', 'meta-sense']
+};
+
+/**
+ * Expands a single or compound pillar skill specification string (e.g.
+ * "Vocation: Architect / Forge-Master / Soldier (+2)",
+ * "Combat (1 or 2 Skills: Ballistic, Energy, or Melee)",
+ * "Discipline (Entropy — Disorder / Chaos) (+4)",
+ * "Discipline: Energy or* Discipline: Matter (+2)")
+ * into all matching canonical / Omnicortex skill records without ever fabricating custom skills.
+ */
+export const resolveAllCortexSkillsFromSpec = (rawSpec, dbSkills = []) => {
+  if (!rawSpec) return [];
+  const results = [];
+  const seenIds = new Set();
+  const addResult = (skill) => {
+    if (!skill || !skill.id || seenIds.has(skill.id)) return;
+    seenIds.add(skill.id);
+    results.push(skill);
+  };
+
+  if (typeof rawSpec === 'object') {
+    const single = resolveCanonicalOrCortexSkill(rawSpec, dbSkills);
+    if (single) addResult(single);
+    return results;
+  }
+
+  let working = stripSkillBonusSuffix(rawSpec);
+  if (!working) return [];
+
+  // Unwrap outer group qualifiers like "Combat (1 or 2 Skills: Ballistic, Energy, or Melee)" or "Vocation (Courtesan / Hospitality)"
+  const hasDisciplineContext = /^(?:discipline|disciplines|metafocus)\b/i.test(working);
+  let activePrefix = '';
+  const outerQuantParen = working.match(/^([^(]+?)\s*\(\s*(?:\d+(?:\s+or\s+\d+)?\s+(?:meta[-\s]*)?skills?\s*:\s*)([^)]+)\)\s*$/i);
+  if (outerQuantParen) {
+    working = outerQuantParen[2].trim();
+  } else {
+    const discParen = working.match(/^discipline\s*\(([^()]+)\)\s*$/i);
+    if (discParen) {
+      const inner = discParen[1].trim();
+      if (/[—–]|\s-\s/.test(inner)) {
+        const parts = inner.split(/\s*[—–]\s*|\s+-\s+/).map(p => p.trim()).filter(Boolean);
+        activePrefix = 'Discipline: ';
+        working = parts.slice(1).join(' ').trim() || parts[0];
+      } else {
+        activePrefix = 'Discipline: ';
+        working = inner;
+      }
+    } else {
+      const singleOuterParen = working.match(/^([^(]+?)\s*\(([^()]+)\)\s*$/i);
+      if (singleOuterParen) {
+        const directSingle = resolveCanonicalOrCortexSkill(working, dbSkills);
+        if (directSingle) {
+          addResult(directSingle);
+          return results;
+        }
+        if (/^(knowledge|vocation|expression|manipulation|combat|physical|social)$/i.test(singleOuterParen[1].trim())) {
+          activePrefix = `${singleOuterParen[1].trim()}: `;
+          working = singleOuterParen[2].trim();
+        }
+      } else {
+        const colonWrap = working.match(/^(combat|vocation|knowledge|expression|manipulation|physical|social|discipline)\s*:\s*(.+)$/i);
+        if (colonWrap) {
+          activePrefix = `${colonWrap[1]}: `;
+          const inner = colonWrap[2].trim();
+          if (colonWrap[1].toLowerCase() === 'discipline' && (/[—–]|\s-\s/.test(inner)) && !/\bor\b/i.test(inner)) {
+            const parts = inner.split(/\s*[—–]\s*|\s+-\s+/).map(p => p.trim()).filter(Boolean);
+            working = parts.slice(1).join(' ').trim() || parts[0];
+          } else {
+            working = inner;
+          }
+        }
+      }
+    }
+  }
+
+  // Split compound expressions on `and/or`, `or`, `or*`, `/`, and `,`
+  const segments = working
+    .replace(/\b(?:and\/)?or\*?\b/gi, '|')
+    .split(/[|/,]+/)
+    .map(s => s.trim().replace(/^(?:and\/)?or\*?\s+/i, '').trim())
+    .filter(Boolean);
+
+  for (const seg of segments) {
+    // Strip leading discipline prefix cleanly if active or inline
+    const candidate = (activePrefix && !/^(?:discipline|vocation|knowledge|expression|manipulation|combat|physical|social)/i.test(seg))
+      ? `${activePrefix}${seg}`
+      : seg;
+
+    // 1. Direct or prefixed skill resolution first (preserves Discipline prefix for Meta disambiguation)
+    const prefixedDirect = resolveCanonicalOrCortexSkill(candidate, dbSkills);
+    if (prefixedDirect) {
+      addResult(prefixedDirect);
+      continue;
+    }
+
+    // 2. If segment names a Metaphysical Discipline container (e.g. "Discipline: Energy" or "Illusion" after "Discipline: Entropy or Illusion"),
+    //    expand its concrete Discipline Focus skills before stripping prefix (avoiding "Discipline: Energy" -> combat-energy)
+    const lowerSeg = candidate.toLowerCase().trim();
+    const isMetaContext = hasDisciplineContext ||
+      activePrefix.toLowerCase().startsWith('discipline') ||
+      /\b(?:discipline|metafocus)\b/i.test(lowerSeg);
+    if (isMetaContext) {
+      const bareDisc = lowerSeg
+        .replace(/^(?:discipline|disciplines|metafocus)[-:\s]+/i, '')
+        .replace(/[()]/g, '')
+        .trim();
+      if (DISCIPLINE_EXPANSION_MAP[bareDisc]) {
+        DISCIPLINE_EXPANSION_MAP[bareDisc].forEach((focusId) => {
+          const focusSkill = CANONICAL_SKILL_BY_ID.get(focusId);
+          if (focusSkill) addResult(focusSkill);
+        });
+        continue;
+      }
+    }
+
+    // 3. Fall back to prefix-stripped segment resolution (including aliases like Mechanics -> Mechanic, Disorder -> Chaos)
+    const strippedDirect = candidate !== seg ? resolveCanonicalOrCortexSkill(seg, dbSkills) : null;
+    if (strippedDirect) {
+      addResult(strippedDirect);
+      continue;
+    }
+  }
+
+  return results;
 };

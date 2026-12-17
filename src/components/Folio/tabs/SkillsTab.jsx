@@ -2,9 +2,16 @@ import React, { useState, useMemo, useCallback } from 'react';
 import { useFolio } from '../../../context/FolioContext';
 import { useDice } from '../../../context/DiceContext';
 import { useAuth } from '../../../context/AuthContext';
+import { useDBM } from '../../../context/DBMContext';
 import { Dices, Zap, Plus, Lock, Sparkles, ChevronDown, ChevronUp, Edit3, Database } from 'lucide-react';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
-import { DEFAULT_SKILLS, getEnrichedSkillData } from '../../../data/skillsData';
+import {
+  DEFAULT_SKILLS,
+  getEnrichedSkillData,
+  buildNormalizedSkillsCatalog,
+  resolveCanonicalOrCortexSkill,
+  BANNED_SKILL_CATEGORY_TOKENS
+} from '../../../data/skillsData';
 import { DEFAULT_INVOCATIONS, getEnrichedInvocationData } from '../../../data/invocationsData';
 import { DEFAULT_ARCHETYPES } from '../../../data/archetypesData';
 import { DEFAULT_SPECIES } from '../../../data/speciesData';
@@ -128,6 +135,7 @@ const TABS_CONFIG = [
 
 const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal }) => {
   const { isAdmin } = useAuth() || {};
+  const { dbData } = useDBM() || {};
   const {
     characterData,
     updateField,
@@ -429,6 +437,11 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
     };
 
     return {
+      archetype: {
+        name: characterData?.['char-archetype'] || 'Archetype',
+        allocated: calcPoolSP(characterData?.archetypeAllocations?.skills),
+        skills: characterData?.archetypeAllocations?.skills || {}
+      },
       species: {
         name: characterData?.['char-species'] || 'Species',
         allocated: calcPoolSP(characterData?.speciesAllocations?.skills),
@@ -455,6 +468,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
   // Calculate total granted skills count
   const totalGrantedCount = useMemo(() => {
     let count = 0;
+    count += Object.keys(identityPoolsBreakdown.archetype.skills).length;
     count += Object.keys(identityPoolsBreakdown.species.skills).length;
     count += Object.keys(identityPoolsBreakdown.occupation.skills).length;
     count += Object.keys(identityPoolsBreakdown.origin.skills).length;
@@ -492,6 +506,13 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
     // 1. Direct canonical key (e.g. skill-physical-acrobatics-rank)
     if (characterData[`skill-${sId}-rank`] !== undefined) {
       const val = parseInt(characterData[`skill-${sId}-rank`], 10);
+      if (!isNaN(val) && val > 0) return Math.min(20, Math.max(0, val));
+    }
+
+    // 1b. Firestore v6_id fallback (e.g. skill-skill_acrobatics-rank)
+    const v6Id = typeof skill === 'object' ? skill.v6_id : null;
+    if (v6Id && characterData[`skill-${v6Id}-rank`] !== undefined) {
+      const val = parseInt(characterData[`skill-${v6Id}-rank`], 10);
       if (!isNaN(val) && val > 0) return Math.min(20, Math.max(0, val));
     }
 
@@ -592,26 +613,68 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
     return rank + baseAttrVal + mod;
   }, [characterData, getNum, getSkillRank, getSkillMod, getSkillBreakdown]);
 
-  // Collect default skill IDs set to detect custom skills
-  const defaultSkillIds = useMemo(() => {
-    const ids = new Set();
-    Object.values(DEFAULT_SKILLS).forEach((groups) => {
-      groups.forEach((g) => {
-        g.skills.forEach((s) => ids.add(s.id));
+  // Merge static DEFAULT_SKILLS with live Omnicortex dbData.skills (excluding skill groups & duplicates)
+  const catalogByCategory = useMemo(() => {
+    const map = {};
+    const seenIds = new Set();
+    const seenNames = new Set();
+
+    Object.keys(DEFAULT_SKILLS).forEach((catKey) => {
+      map[catKey] = DEFAULT_SKILLS[catKey].map((g) => {
+        const clonedSkills = g.skills.map((s) => {
+          seenIds.add(s.id);
+          if (s.name) seenNames.add(s.name.toLowerCase().trim());
+          return s;
+        });
+        return { ...g, skills: clonedSkills };
       });
     });
-    return ids;
-  }, []);
+
+    const liveDbSkills = dbData?.skills || [];
+    if (Array.isArray(liveDbSkills) && liveDbSkills.length > 0) {
+      const normalizedCortex = buildNormalizedSkillsCatalog(liveDbSkills, { includeSkillGroups: false });
+      normalizedCortex.forEach((s) => {
+        if (!s || s.isSkillGroup || s.type === 'Skill Group' || s.group === 'groups') return;
+        const sNameLower = String(s.name || '').toLowerCase().trim();
+        if (!sNameLower || BANNED_SKILL_CATEGORY_TOKENS.has(sNameLower)) return;
+        if (seenIds.has(s.id) || seenNames.has(sNameLower)) return;
+
+        const catKey = ['physical', 'mental', 'social', 'combat', 'meta'].includes(s.group) ? s.group : 'mental';
+        if (!map[catKey]) map[catKey] = [];
+        const subTitle = s.subcategory || 'General';
+        let targetSection = map[catKey].find((g) => (g.title || 'General').toLowerCase() === subTitle.toLowerCase());
+        if (!targetSection) {
+          targetSection = { title: subTitle === 'General' && catKey === 'physical' ? null : subTitle, skills: [] };
+          map[catKey].push(targetSection);
+        }
+        targetSection.skills.push(s);
+        seenIds.add(s.id);
+        seenNames.add(sNameLower);
+      });
+    }
+
+    return map;
+  }, [dbData?.skills]);
+
+  // Collect catalog skill IDs & normalized names to detect genuinely custom skills without duplicating Cortex skills
+  const { defaultSkillIds, catalogSkillNames } = useMemo(() => {
+    const ids = new Set();
+    const names = new Set();
+    Object.values(catalogByCategory).forEach((groups) => {
+      groups.forEach((g) => {
+        g.skills.forEach((s) => {
+          if (s.id) ids.add(s.id);
+          if (s.name) names.add(s.name.toLowerCase().replace(/[^a-z0-9]/g, ''));
+        });
+      });
+    });
+    return { defaultSkillIds: ids, catalogSkillNames: names };
+  }, [catalogByCategory]);
 
   // Dynamically map custom skills added by user by group and subcategory
   const customSkillsBySubcategory = useMemo(() => {
     const result = {};
     if (!characterData || typeof characterData !== 'object') return result;
-
-    const BANNED_CUSTOM_IDS = new Set([
-      'knowledge', 'knowledges', 'vocation', 'vocations', 'discipline', 'disciplines', 'metafocus',
-      'skill', 'skills', 'general', 'physical', 'mental', 'social', 'combat', 'meta'
-    ]);
 
     const META_DISCIPLINE_KEYS = {
       dimension: 'Dimension',
@@ -625,15 +688,38 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
 
     Object.keys(characterData).forEach((key) => {
       if (key.startsWith('skill-') && key.endsWith('-rank')) {
-        const id = key.replace('skill-', '').replace('-rank', '');
+        const id = key.slice(6, -5);
         const cleanIdLower = id.toLowerCase();
 
         // 1. Exclude bare category header names
-        if (BANNED_CUSTOM_IDS.has(cleanIdLower)) return;
+        if (!cleanIdLower || BANNED_SKILL_CATEGORY_TOKENS.has(cleanIdLower)) return;
 
-        // 2. Check if this is a canonical skill or legacy stripped ID
-        const isCanonicalOrLegacy = defaultSkillIds.has(id) || Array.from(defaultSkillIds).some(did => did.replace(/^[a-z]+-/, '') === id);
+        // 2. Check if this is a canonical, Cortex, wrapper, alias, or legacy stripped ID
+        const isCanonicalOrLegacy =
+          defaultSkillIds.has(id) ||
+          Array.from(defaultSkillIds).some(did => did.replace(/^[a-z]+-/, '') === id);
         if (isCanonicalOrLegacy) return;
+
+        const resolvedById = resolveCanonicalOrCortexSkill(id, dbData?.skills);
+        if (resolvedById) {
+          const rAlnum = String(resolvedById.name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (defaultSkillIds.has(resolvedById.id) || (rAlnum && catalogSkillNames.has(rAlnum))) {
+            return;
+          }
+        }
+
+        const storedName = characterData[`skill-${id}-name`];
+        if (storedName) {
+          const storedLower = String(storedName).toLowerCase().trim();
+          const storedAlnum = storedLower.replace(/[^a-z0-9]/g, '');
+          if (BANNED_SKILL_CATEGORY_TOKENS.has(storedLower) || (storedAlnum && catalogSkillNames.has(storedAlnum))) {
+            return;
+          }
+          const resolvedByName = resolveCanonicalOrCortexSkill(storedName, dbData?.skills);
+          if (resolvedByName && defaultSkillIds.has(resolvedByName.id)) {
+            return;
+          }
+        }
 
         // 3. Determine Group & Subcategory
         const parts = id.split('-');
@@ -674,11 +760,10 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
           subcategory = META_DISCIPLINE_KEYS[cleanIdLower] || 'General';
         }
 
-        const storedName = characterData[`skill-${id}-name`];
         const name = storedName || parts.slice(1).map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(' ') || id;
         
         // Final sanity check: if the name is literally a category name, exclude it
-        if (BANNED_CUSTOM_IDS.has(name.toLowerCase().trim())) return;
+        if (BANNED_SKILL_CATEGORY_TOKENS.has(name.toLowerCase().trim())) return;
 
         const mapKey = `${group}|${subcategory}`;
         if (!result[mapKey]) result[mapKey] = [];
@@ -686,13 +771,13 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
       }
     });
     return result;
-  }, [characterData, defaultSkillIds]);
+  }, [characterData, defaultSkillIds, catalogSkillNames, dbData?.skills]);
 
-  // Master list of all skills (default + custom) with current total scores for specialization pickers
+  // Master list of all skills (canonical + Cortex + custom) with current total scores for specialization pickers
   const allAvailableSkills = useMemo(() => {
     const list = [];
-    Object.keys(DEFAULT_SKILLS).forEach((catKey) => {
-      DEFAULT_SKILLS[catKey].forEach((group) => {
+    Object.keys(catalogByCategory).forEach((catKey) => {
+      catalogByCategory[catKey].forEach((group) => {
         group.skills.forEach((s) => {
           list.push({
             id: s.id,
@@ -720,7 +805,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
       });
     });
     return list;
-  }, [customSkillsBySubcategory, getSkillTotal, getSkillRank, characterData]);
+  }, [catalogByCategory, customSkillsBySubcategory, getSkillTotal, getSkillRank, characterData]);
 
   // Lookup map for skill names and totals by ID
   const skillLookup = useMemo(() => {
@@ -832,7 +917,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
     const q = searchQuery.trim().toLowerCase();
 
     ['physical', 'mental', 'social', 'combat', 'meta'].forEach((catKey) => {
-      const groupList = DEFAULT_SKILLS[catKey] || [];
+      const groupList = catalogByCategory[catKey] || [];
       const standardSubcategoryTitles = new Set(groupList.map(g => g.title || 'General'));
       if (catKey === 'meta') {
         ['Disciplines', 'Dimension', 'Energy', 'Entropy', 'Illusion', 'Matter', 'Mental'].forEach(t => standardSubcategoryTitles.add(t));
@@ -887,7 +972,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
     });
 
     return counts;
-  }, [searchQuery, customSkillsBySubcategory, specializationsByBaseSkill, showTrainedOnly, getSkillRank]);
+  }, [catalogByCategory, searchQuery, customSkillsBySubcategory, specializationsByBaseSkill, showTrainedOnly, getSkillRank]);
 
   // Set of unlocked Metafocus discipline names (lowercase) from purchased features/awakened items
   const unlockedDisciplines = useMemo(() => {
@@ -994,7 +1079,6 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
     const handleBaseAttrChange = (nextAttr) => {
       if (isDisciplineLocked || isStatsLocked) return;
       updateField(`skill-${skill.id}-base`, nextAttr);
-      if (cleanId !== skill.id) updateField(`skill-${cleanId}-base`, nextAttr);
       if (isAttune) updateField('meta_key_ability', nextAttr);
     };
     const baseSkillTotal = breakdown?.score ?? getSkillTotal(skill);
@@ -1004,6 +1088,24 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
     const groupName = skill.group ? skill.group.charAt(0).toUpperCase() + skill.group.slice(1) : 'General';
     const badgeColor = isDisciplineSkill ? 'purple' : (CATEGORY_CONFIG_MAP[skill.group]?.key === 'physical' ? 'emerald' : CATEGORY_CONFIG_MAP[skill.group]?.key === 'mental' ? 'blue' : CATEGORY_CONFIG_MAP[skill.group]?.key === 'social' ? 'cyan' : CATEGORY_CONFIG_MAP[skill.group]?.key === 'combat' ? 'amber' : 'purple');
     const skillDesc = characterData?.[`skill-${skill.id}-description`] || characterData?.[`skill-${skill.id}-desc`] || skill.description || 'Core persona skill.';
+    const sourceEntry = characterData?.skillSources?.[skill.id] || characterData?.skillSources?.[cleanId] || null;
+    const sourceLabels = sourceEntry
+      ? [
+          ['archetype', 'Archetype'],
+          ['species', 'Species'],
+          ['origin', 'Origin'],
+          ['faction', 'Faction'],
+          ['occupation', 'Occupation'],
+          ['general', 'General'],
+          ['manual', 'Manual']
+        ]
+          .map(([slot, label]) => {
+            const val = parseInt(sourceEntry[slot], 10) || 0;
+            return val !== 0 ? `${label} ${val > 0 ? `+${val}` : val}` : null;
+          })
+          .filter(Boolean)
+      : [];
+    const sourceSummary = sourceLabels.length > 0 ? `Sources: ${sourceLabels.join(', ')}` : null;
 
     return (
       <div key={skill.id} className="space-y-1.5">
@@ -1033,7 +1135,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
                 formula={breakdown?.formula || `Total (${baseSkillTotal}) = Rank (${rank}) + Base ${baseAttrLabel} + Mod (${mod})`}
                 skillBreakdown={breakdown}
                 associatedEquipment={breakdown?.equipment}
-                tags={['Max Rank: 20', `Base: ${baseAttrLabel}`, groupName.toUpperCase(), ...pillarRecs.map(p => `${p.name}: ${p.detail}`)]}
+                tags={['Max Rank: 20', `Base: ${baseAttrLabel}`, groupName.toUpperCase(), ...(sourceSummary ? [sourceSummary] : []), ...pillarRecs.map(p => `${p.name}: ${p.detail}`)]}
                 adminAction={isAdmin ? { label: 'View / Edit Dataset', onClick: () => handleOpenSkillDataset(skill) } : null}
                 showInfoIcon={true}
               >
@@ -1122,9 +1224,8 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
                 if (isDisciplineLocked || isStatsLocked) return;
                 const val = Math.min(20, Math.max(0, parseInt(e.target.value, 10) || 0));
                 updateField(`skill-${skill.id}-rank`, val);
-                if (cleanId !== skill.id) updateField(`skill-${cleanId}-rank`, val);
               }}
-              title={isStatsLocked ? 'Skill rank locked during active game session. Request Architect AP update.' : isDisciplineLocked ? lockMessage : undefined}
+              title={isStatsLocked ? 'Skill rank locked during active game session. Request Architect AP update.' : isDisciplineLocked ? lockMessage : (sourceSummary || undefined)}
               className={`col-span-2 text-center bg-slate-950 border ${
                 isDisciplineLocked || isStatsLocked 
                   ? 'border-slate-800 text-slate-600 cursor-not-allowed opacity-75' 
@@ -1247,7 +1348,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
                 formula={breakdown?.formula || `Total (${baseSkillTotal}) = Rank (${rank}) + Base ${baseAttrLabel} + Mod (${mod})`}
                 skillBreakdown={breakdown}
                 associatedEquipment={breakdown?.equipment}
-                tags={['Max Rank: 20', `Base: ${baseAttrLabel}`, groupName.toUpperCase(), ...pillarRecs.map(p => `${p.name}: ${p.detail}`)]}
+                tags={['Max Rank: 20', `Base: ${baseAttrLabel}`, groupName.toUpperCase(), ...(sourceSummary ? [sourceSummary] : []), ...pillarRecs.map(p => `${p.name}: ${p.detail}`)]}
                 adminAction={isAdmin ? { label: 'View / Edit Dataset', onClick: () => handleOpenSkillDataset(skill) } : null}
                 showInfoIcon={true}
               >
@@ -1356,7 +1457,6 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
                     if (isDisciplineLocked || isStatsLocked) return;
                     const val = Math.min(20, Math.max(0, parseInt(e.target.value, 10) || 0));
                     updateField(`skill-${skill.id}-rank`, val);
-                    if (cleanId !== skill.id) updateField(`skill-${cleanId}-rank`, val);
                   }}
                   className={`w-12 text-center bg-slate-950 border ${
                     isDisciplineLocked || isStatsLocked 
@@ -1852,7 +1952,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
   };
 
   const renderCategorySection = (cat) => {
-    const groupList = DEFAULT_SKILLS[cat.key] || [];
+    const groupList = catalogByCategory[cat.key] || [];
     const q = searchQuery.trim().toLowerCase();
 
     // Track standard subcategory titles for this category
@@ -2027,6 +2127,18 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
   // ----------------------------------------------------------------------------------
   const renderGrantedSkillsPane = () => {
     const pillars = [
+      {
+        id: 'archetype',
+        label: 'Archetype Essential Skills',
+        icon: '⚡',
+        name: identityPoolsBreakdown.archetype.name,
+        allocated: identityPoolsBreakdown.archetype.allocated,
+        skills: identityPoolsBreakdown.archetype.skills,
+        color: 'text-amber-400',
+        border: 'border-amber-500/40',
+        bg: 'bg-amber-950/20',
+        badgeBg: 'bg-amber-950 text-amber-300 border-amber-500/50'
+      },
       {
         id: 'species',
         label: 'Species Lineage Skills',

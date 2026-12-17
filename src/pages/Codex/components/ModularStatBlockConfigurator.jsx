@@ -663,7 +663,9 @@ export const ModularStatBlockConfigurator = ({ formData = {}, onChange, stepSect
               Competency Role ({combatBlock.role})
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
-              {Object.keys(COMPETENCY_ROLES).map(roleKey => {
+              {Object.keys(COMPETENCY_ROLES)
+                .filter(roleKey => COMPETENCY_ROLES[roleKey] && COMPETENCY_ROLES[roleKey].id === roleKey)
+                .map(roleKey => {
                 const role = COMPETENCY_ROLES[roleKey];
                 const isSelected = selectedRole === roleKey || selectedRole === role.name;
                 return (

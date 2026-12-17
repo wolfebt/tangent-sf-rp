@@ -609,12 +609,12 @@ export function calculateSpeciesBP(params = {}) {
         });
       }
 
-      // 3. Substring / Prefix match (prefer longest name match to prevent 'Tail' swallowing 'Prehensile Tail')
+      // 3. Structured parenthetical prefix match (prevent unrelated substring collisions across traits)
       if (!found) {
         const candidates = allTraits.filter(item => {
           if (!item || !item.name) return false;
           const itemName = item.name.toLowerCase();
-          return itemName.includes(rawQuery) || rawQuery.includes(itemName);
+          return itemName.startsWith(`${rawQuery} (`) || rawQuery.startsWith(`${itemName} (`);
         });
         if (candidates.length > 0) {
           candidates.sort((a, b) => (b.name?.length || 0) - (a.name?.length || 0));
@@ -764,12 +764,12 @@ export function calculateSpeciesBP(params = {}) {
         });
       }
 
-      // 3. Substring match
+      // 3. Structured parenthetical prefix match
       if (!found) {
         const candidates = allDisadvantagesCatalog.filter(item => {
           if (!item || !item.name) return false;
           const itemName = item.name.toLowerCase();
-          return itemName.includes(rawQuery) || rawQuery.includes(itemName);
+          return itemName.startsWith(`${rawQuery} (`) || rawQuery.startsWith(`${itemName} (`);
         });
         if (candidates.length > 0) {
           candidates.sort((a, b) => (b.name?.length || 0) - (a.name?.length || 0));

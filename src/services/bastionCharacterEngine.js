@@ -22,7 +22,7 @@ import { DEFAULT_SPECIES } from '../data/speciesData.js';
 import { DEFAULT_FACTIONS } from '../data/factionsData.js';
 import { DEFAULT_ORIGINS } from '../data/originsData.js';
 import { DEFAULT_OCCUPATIONS } from '../data/occupationsData.js';
-import { ALL_CANONICAL_SKILLS, resolveCanonicalSkillAlias } from '../data/skillsData.js';
+import { ALL_CANONICAL_SKILLS, resolveCanonicalSkillAlias, resolveCanonicalOrCortexSkill, resolveAllCortexSkillsFromSpec, BANNED_SKILL_CATEGORY_TOKENS } from '../data/skillsData.js';
 import { DEFAULT_FEATURES } from '../data/featuresData.js';
 import { ALL_CANONICAL_TRAITS } from '../data/speciesTraitsData.js';
 import { DEFAULT_WEAPONRY } from '../data/weaponryData.js';
@@ -32,7 +32,8 @@ import { DEFAULT_AUGMENTATIONS } from '../data/augmentationsData.js';
 import { DEFAULT_MECHA } from '../data/mechaData.js';
 import { DEFAULT_ARCHITECTURE } from '../data/architectureData.js';
 import { DEFAULT_OTHER_PROPERTY } from '../data/otherPropertyData.js';
-import { syncIdentitySettingLevels } from '../engines/tangentIdentityEngine.js';
+import { syncIdentitySettingLevels, reconcileCharacterSkillRanks } from '../engines/tangentIdentityEngine.js';
+import { getInherentSpeciesTraits, formatSpeciesTrait } from '../utils/speciesDisplayUtils.js';
 
 /**
  * Standard string normalization for token comparisons
@@ -1339,37 +1340,76 @@ export const derivePillarSkills = ({
   techLevel,
   metaLevel
 }) => {
+  const archetypeAllocations = { skills: {} };
   const factionAllocations = { skills: {} };
   const originAllocations = { skills: {} };
   const occuAllocations = { skills: {} };
   const speciesAllocations = { skills: {} };
   const generalAllocations = { skills: {} };
 
-  // Helper to find canonical skill by name or substring
+  // Helper to find canonical or Cortex skill while preserving canonical group-slug IDs
   const findCanonicalSkill = (rawName) => {
     if (!rawName) return null;
-    const rawStr = String(rawName).trim();
-    const aliasObj = resolveCanonicalSkillAlias(rawStr);
-    if (aliasObj) {
-      const directMatch = skillsList.find(
-        s => s.id === aliasObj.id || (s.name || '').toLowerCase() === (aliasObj.name || '').toLowerCase()
+    const rawStr = typeof rawName === 'object' ? (rawName.name || rawName.title || rawName.skill || rawName.id || '') : String(rawName).trim();
+    const resolved =
+      resolveCanonicalOrCortexSkill(rawName, skillsList, { allowOrSplit: true }) ||
+      resolveAllCortexSkillsFromSpec(rawStr, skillsList)[0] ||
+      null;
+    if (resolved) {
+      const dbMeta = skillsList.find(s =>
+        s && (
+          String(s.id || '').toLowerCase() === String(resolved.id || '').toLowerCase() ||
+          String(s.v6_id || '').toLowerCase() === String(resolved.id || '').toLowerCase() ||
+          String(s.name || '').toLowerCase() === String(resolved.name || '').toLowerCase()
+        )
       );
-      if (directMatch) return directMatch;
+      return dbMeta
+        ? {
+            ...resolved,
+            recommended_tl: resolved.recommended_tl?.length ? resolved.recommended_tl : dbMeta.recommended_tl,
+            recommended_ml: resolved.recommended_ml?.length ? resolved.recommended_ml : dbMeta.recommended_ml,
+            keywords: resolved.keywords || dbMeta.keywords,
+            negative_keywords: resolved.negative_keywords || dbMeta.negative_keywords,
+            tech_level: resolved.tech_level ?? dbMeta.tech_level,
+            meta_level: resolved.meta_level ?? dbMeta.meta_level
+          }
+        : resolved;
     }
-    const clean = aliasObj?.name || rawStr;
-    const cleanLower = clean.toLowerCase();
-    const stripped = rawStr
+
+    const stripped = String(rawStr)
       .replace(/^(knowledge|vocation|discipline|metafocus)\s*[-:]?\s*/i, '')
       .replace(/[()]/g, '')
-      .trim();
-    const innerAliasObj = resolveCanonicalSkillAlias(stripped);
-    const innerClean = (innerAliasObj?.name || stripped).toLowerCase();
+      .trim()
+      .toLowerCase();
+    if (!stripped || BANNED_SKILL_CATEGORY_TOKENS.has(stripped)) return null;
 
-    return skillsList.find(s => {
+    const exactFallback = skillsList.find(s => {
       const sName = (s.name || '').toLowerCase();
-      return sName === cleanLower || sName === innerClean ||
-             sName.includes(innerClean) || innerClean.includes(sName);
-    }) || null;
+      return sName === stripped || sName === String(rawStr).toLowerCase();
+    });
+    if (exactFallback) return exactFallback;
+
+    if (stripped.length >= 4) {
+      return skillsList.find(s => {
+        const sName = (s.name || '').toLowerCase();
+        return sName && (sName.includes(stripped) || stripped.includes(sName));
+      }) || null;
+    }
+    return null;
+  };
+
+  // Track cumulative creation rank per skill across all pools so reconciled totals respect creation ceiling <= 11
+  const CREATION_SKILL_RANK_CAP = 11;
+  const cumulativeSkillRanks = {};
+  const addPoolSkillCapped = (allocationTarget, canonName, desiredAdd) => {
+    const addAmt = parseInt(desiredAdd, 10) || 0;
+    if (!canonName || addAmt <= 0) return 0;
+    const room = Math.max(0, CREATION_SKILL_RANK_CAP - (cumulativeSkillRanks[canonName] || 0));
+    const actualAdd = Math.min(addAmt, room);
+    if (actualAdd <= 0) return 0;
+    allocationTarget.skills[canonName] = (allocationTarget.skills[canonName] || 0) + actualAdd;
+    cumulativeSkillRanks[canonName] = (cumulativeSkillRanks[canonName] || 0) + actualAdd;
+    return actualAdd;
   };
 
   // Helper to distribute 20 points across an array of skill names (max 6 ranks per skill at creation)
@@ -1417,8 +1457,8 @@ export const derivePillarSkills = ({
         const desiredRank = i === count - 1 ? pointsLeft : Math.min(baseRank + scoreBonus, pointsLeft);
         const allocRank = Math.max(1, Math.min(desiredRank, scoreCap, pointsLeft));
 
-        allocationTarget.skills[canon.name] = (allocationTarget.skills[canon.name] || 0) + allocRank;
-        pointsLeft -= allocRank;
+        const added = addPoolSkillCapped(allocationTarget, canon.name, allocRank);
+        pointsLeft -= added;
       }
     }
   };
@@ -1446,7 +1486,7 @@ export const derivePillarSkills = ({
     species.specific_skill_bonuses.forEach(sb => {
       const canon = findCanonicalSkill(sb.skill);
       if (canon) {
-        speciesAllocations.skills[canon.name] = (speciesAllocations.skills[canon.name] || 0) + (sb.bonus || 2);
+        addPoolSkillCapped(speciesAllocations, canon.name, sb.bonus || 2);
       }
     });
   }
@@ -1455,7 +1495,7 @@ export const derivePillarSkills = ({
       const rawName = typeof sk === 'object' ? (sk.name || sk.id) : sk;
       const canon = findCanonicalSkill(rawName);
       if (canon) {
-        speciesAllocations.skills[canon.name] = (speciesAllocations.skills[canon.name] || 0) + 2;
+        addPoolSkillCapped(speciesAllocations, canon.name, 2);
       }
     });
   }
@@ -1466,7 +1506,7 @@ export const derivePillarSkills = ({
       const rawName = typeof sk === 'object' ? (sk.name || sk.id) : sk;
       const canon = findCanonicalSkill(rawName);
       if (canon) {
-        factionAllocations.skills[canon.name] = (factionAllocations.skills[canon.name] || 0) + 2;
+        addPoolSkillCapped(factionAllocations, canon.name, 2);
       }
     });
   }
@@ -1477,7 +1517,7 @@ export const derivePillarSkills = ({
       const rawName = typeof sk === 'object' ? (sk.name || sk.id) : sk;
       const canon = findCanonicalSkill(rawName);
       if (canon) {
-        originAllocations.skills[canon.name] = (originAllocations.skills[canon.name] || 0) + 2;
+        addPoolSkillCapped(originAllocations, canon.name, 2);
       }
     });
   }
@@ -1488,7 +1528,7 @@ export const derivePillarSkills = ({
       const rawName = typeof sk === 'object' ? (sk.name || sk.id) : sk;
       const canon = findCanonicalSkill(rawName);
       if (canon) {
-        occuAllocations.skills[canon.name] = (occuAllocations.skills[canon.name] || 0) + 2;
+        addPoolSkillCapped(occuAllocations, canon.name, 2);
       }
     });
   }
@@ -1499,7 +1539,8 @@ export const derivePillarSkills = ({
       const canon = findCanonicalSkill(sk);
       if (canon) {
         const r = idx < 2 ? 5 : 3;
-        generalAllocations.skills[canon.name] = Math.max(generalAllocations.skills[canon.name] || 0, r);
+        const delta = Math.max(0, r - (archetypeAllocations.skills[canon.name] || 0));
+        addPoolSkillCapped(archetypeAllocations, canon.name, delta);
       }
     });
   }
@@ -1512,6 +1553,7 @@ export const derivePillarSkills = ({
     });
   };
 
+  mergeToCombined(archetypeAllocations);
   mergeToCombined(factionAllocations);
   mergeToCombined(originAllocations);
   mergeToCombined(occuAllocations);
@@ -1522,17 +1564,24 @@ export const derivePillarSkills = ({
   const finalSkillsList = [];
   const flatBindings = {};
 
-  Object.entries(combined).forEach(([name, rank], i) => {
+  Object.entries(combined).forEach(([name, rank]) => {
+    const cleanRawLower = String(name || '').trim().toLowerCase();
+    if (!cleanRawLower || BANNED_SKILL_CATEGORY_TOKENS.has(cleanRawLower)) return;
+
     const canon = findCanonicalSkill(name) || {
       name,
-      id: `skill-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      id: name.toLowerCase().replace(/^skill[-_]/i, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''),
       baseAttr: 'attr-intellect'
     };
 
+    const cleanId = (canon.id || name.toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/^skill[-_]/i, '');
+    if (!cleanId || BANNED_SKILL_CATEGORY_TOKENS.has(cleanId.toLowerCase())) return;
+
+    const resolvedName = canon.name || name;
     const cappedRank = Math.min(11, Math.max(1, rank)); // Hard cap 11 at creation
     finalSkillsList.push({
-      id: `skill_${i}_${name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
-      name,
+      id: cleanId,
+      name: resolvedName,
       rank: cappedRank,
       baseAttr: canon.baseAttr || 'attr-intellect',
       recommended_tl: canon.recommended_tl || [],
@@ -1543,16 +1592,16 @@ export const derivePillarSkills = ({
       meta_level: canon.meta_level ?? 0
     });
 
-    const cleanId = (canon.id || `skill-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`).replace(/^skill-/, '');
     flatBindings[`skill-${cleanId}-rank`] = cappedRank;
     flatBindings[`skill-${cleanId}-base`] = canon.baseAttr || 'attr-intellect';
     flatBindings[`skill-${cleanId}-mod`] = 0;
-    flatBindings[`skill-${cleanId}-name`] = name;
+    flatBindings[`skill-${cleanId}-name`] = resolvedName;
     if (canon.group) flatBindings[`skill-${cleanId}-group`] = canon.group;
     if (canon.subcategory) flatBindings[`skill-${cleanId}-subcategory`] = canon.subcategory;
   });
 
   return {
+    archetypeAllocations,
     factionAllocations,
     originAllocations,
     occuAllocations,
@@ -1679,23 +1728,34 @@ export const derivePillarTraitsAndFeatures = ({
     return sorted[0];
   };
 
-  const addTrait = (name, source, category, bp = 0, isGranted = true) => {
-    if (!name) return false;
-    const cleanName = String(name).replace(/^trait-/i, '').replace(/[-_]/g, ' ').trim();
-    const lookup = cleanName.toLowerCase();
-    if (seenTraits.has(lookup)) return false;
-    seenTraits.add(lookup);
+  const addTrait = (nameOrObj, source, category, bp = 0, isGranted = true, pillarCtx = null) => {
+    if (!nameOrObj) return false;
+    const rawStr = typeof nameOrObj === 'object' ? (nameOrObj.id || nameOrObj.name || nameOrObj.title || '') : String(nameOrObj);
+    if (!rawStr) return false;
+    const formatted = formatSpeciesTrait(nameOrObj, pillarCtx);
+    const lookupRaw = String(rawStr).trim().toLowerCase();
+    const cleanName = String(rawStr).replace(/^trait-/i, '').replace(/[-_]/g, ' ').trim();
+    const detail = traitsList.find(t => {
+      const tId = (t.id || '').toLowerCase();
+      const tName = (t.name || '').toLowerCase();
+      return tId === lookupRaw || tName === lookupRaw || tName === cleanName.toLowerCase();
+    }) || {};
+    const resolvedName = detail.name || formatted?.name || cleanName.replace(/\b\w/g, c => c.toUpperCase());
+    const dedupeKey = resolvedName.toLowerCase();
+    if (seenTraits.has(dedupeKey)) return false;
+    seenTraits.add(dedupeKey);
 
-    const detail = traitsList.find(t => (t.name || t.id || '').toLowerCase() === lookup) || {};
     finalTraits.push({
-      id: detail.id || `trait_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      name: detail.name || cleanName.replace(/\b\w/g, c => c.toUpperCase()),
+      id: detail.id || formatted?.id || `trait_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+      name: resolvedName,
       category: detail.category || category || 'General',
-      trait_type: detail.trait_type || category || 'General',
+      trait_type: detail.trait_type || formatted?.category || category || 'General',
       source,
+      isInherent: source === 'species' && isGranted,
       bp: isGranted ? 0 : (detail.bp || 1),
       isGranted,
-      description: detail.description || detail.mechanics || `Trait granted by ${source}.`
+      mechanic: detail.mechanic || formatted?.mechanic || '',
+      description: detail.description || detail.mechanics || formatted?.description || `Trait granted by ${source}.`
     });
     return true;
   };
@@ -1726,18 +1786,55 @@ export const derivePillarTraitsAndFeatures = ({
     });
   };
 
-  // 1. Species Inherent Traits & Features
-  if (species && Array.isArray(species.inherent_features)) {
-    species.inherent_features.forEach(f => {
-      const str = typeof f === 'object' ? (f.name || f.id) : String(f);
-      addTrait(str, 'species', 'Species Inherent', 0, true);
+  // 1. Species Inherent Traits & Granted Bonus Features
+  if (species) {
+    getInherentSpeciesTraits(species).forEach(traitItem => {
+      addTrait(traitItem, 'species', 'Species Inherent', 0, true, species);
     });
-  }
-  if (species && Array.isArray(species.recommended_features)) {
-    species.recommended_features.forEach(feat => {
-      const str = typeof feat === 'object' ? (feat.name || feat.id) : String(feat);
-      addFeature(str, 'species', 'Species Feature', 2, true);
-    });
+    const hasExplicitFeatureBudget =
+      species.bonus_features !== undefined ||
+      species.bonus_recommended_features !== undefined;
+    if (hasExplicitFeatureBudget) {
+      const grantedFeatSlots = Math.max(
+        0,
+        Number(species.bonus_features || 0) + Number(species.bonus_recommended_features || 0)
+      );
+      if (grantedFeatSlots > 0) {
+        const candidateFeats = [
+          ...(Array.isArray(species.bonus_feature_choices) ? species.bonus_feature_choices : []),
+          ...(Array.isArray(species.recommended_features) ? species.recommended_features : [])
+        ].filter((rawFeat) => {
+          const s = typeof rawFeat === 'object' ? (rawFeat.id || rawFeat.name || '') : String(rawFeat || '');
+          const clean = s.trim().toLowerCase();
+          return clean && !clean.startsWith('cat_') && !/features?$/i.test(clean);
+        });
+        const rankedCandidates = [...candidateFeats].sort((a, b) => scoreFeature(b) - scoreFeature(a));
+        let addedCount = 0;
+        for (const featCandidate of rankedCandidates) {
+          if (addedCount >= grantedFeatSlots) break;
+          const rawStr = typeof featCandidate === 'object' ? (featCandidate.name || featCandidate.id) : String(featCandidate);
+          const featDetail = featuresList.find(f =>
+            (f.id || '').toLowerCase() === rawStr.toLowerCase() ||
+            (f.name || '').toLowerCase() === rawStr.toLowerCase()
+          );
+          if (featDetail) {
+            addFeature(featDetail.name || featDetail.id, 'species', 'Species Feature', featDetail.cp ?? 2, true);
+            addedCount++;
+          }
+        }
+      }
+    } else if (Array.isArray(species.recommended_features)) {
+      species.recommended_features.forEach((rawFeat) => {
+        const rawStr = typeof rawFeat === 'object' ? (rawFeat.name || rawFeat.id || '') : String(rawFeat || '');
+        const clean = rawStr.trim().toLowerCase();
+        if (!clean || clean.startsWith('cat_') || /features?$/i.test(clean)) return;
+        const featDetail = featuresList.find(f =>
+          (f.id || '').toLowerCase() === clean ||
+          (f.name || '').toLowerCase() === clean
+        );
+        addFeature(featDetail?.name || rawStr, 'species', 'Species Feature', featDetail?.cp ?? 2, true);
+      });
+    }
   }
 
   // 2. Origin Traits (Default: 2 Free Origin Traits; governed by activeTraitPolicy)
@@ -1761,11 +1858,15 @@ export const derivePillarTraitsAndFeatures = ({
           ? faction.recommended_traits
           : [];
     let factionPicks = rawFactionTraits.slice(0, activeTraitPolicy.factionFreeTraits);
-    // Fallback to grounded canonical traitsList when a Faction catalog entry has not yet been populated with explicit .traits
+    // Fallback to grounded non-species pillar traits when a Faction catalog entry has not yet been populated with explicit .traits
     if (factionPicks.length < activeTraitPolicy.factionFreeTraits && Array.isArray(traitsList) && traitsList.length > 0) {
       const facKeywords = String(faction.keywords || faction.name || '').toLowerCase();
       const unseenCanonical = traitsList.filter(t => {
-        const nm = String(t?.name || t?.id || '').toLowerCase();
+        if (!t) return false;
+        const tType = String(t.trait_type || t.category || '');
+        const tId = String(t.id || '').toLowerCase();
+        if (tType === 'Species Trait' || (tId.startsWith('trait-') && tType !== 'Faction Trait')) return false;
+        const nm = String(t.name || t.id || '').toLowerCase();
         return nm && !seenTraits.has(nm);
       });
       unseenCanonical.sort((a, b) => {
@@ -2997,7 +3098,7 @@ export const synthesizeCharacterWithBastion = ({
     // Skill Allocations & Bindings
     archetypeAllocations: {
       attributes: { ...(attrData.archetypeRawAttrs || {}) },
-      skills: {},
+      skills: { ...(skillData.archetypeAllocations?.skills || {}) },
       features: traitFeatData.features.filter(f => f.source === 'archetype').map(f => f.name)
     },
     speciesAllocations: enrichedSpeciesAllocations,
@@ -3022,7 +3123,9 @@ export const synthesizeCharacterWithBastion = ({
     notes: [{ text: `[BASTION SYNTHESIS PROTOCOL]\nGenerated via 5 Canonical Pillars:\n- Archetype: ${archetype.name}\n- Species: ${species.name}\n- Faction: ${faction.name}\n- Origin: ${origin.name}\n- Occupation: ${occupation.name}\n\n${narrativeData.backstory}` }]
   };
 
-  const syncedCharacterPayload = syncIdentitySettingLevels(characterPayload, dbData);
+  const effectiveSkills = (Array.isArray(dbData?.skills) && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+  const reconciledCharacterPayload = reconcileCharacterSkillRanks(characterPayload, effectiveSkills);
+  const syncedCharacterPayload = syncIdentitySettingLevels(reconciledCharacterPayload, dbData);
 
   return {
     success: true,

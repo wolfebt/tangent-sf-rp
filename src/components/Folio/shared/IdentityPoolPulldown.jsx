@@ -1,8 +1,8 @@
-import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { ChevronDown, ChevronUp, Check, Plus, Minus, X, Search, Sparkles, Layers, Info, Shield, Dna, BookOpen, Filter, Lock } from 'lucide-react';
+import React, { useState, useMemo, useRef, useEffect, useId } from 'react';
+import { ChevronDown, ChevronUp, Check, Plus, Minus, X, Search, Sparkles, Layers, Info, Shield, Dna, BookOpen, Filter, Lock, ArrowUpDown } from 'lucide-react';
 import { ALL_CANONICAL_TRAITS } from '../../../data/speciesTraitsData';
 import { DEFAULT_FEATURES, FEATURE_CATEGORIES } from '../../../data/featuresData';
-import { ALL_CANONICAL_SKILLS } from '../../../data/skillsData';
+import { ALL_CANONICAL_SKILLS, buildNormalizedSkillsCatalog, resolveAllCortexSkillsFromSpec } from '../../../data/skillsData';
 import { checkPrerequisite } from '../../../utils/prerequisiteEvaluator';
 import { enrichItemWithModifiers } from '../../../engines/tangentModifierEngine';
 import {
@@ -39,6 +39,120 @@ export const normalizeTraitName = (trait) => {
   return cleaned.replace(/\b\w/g, c => c.toUpperCase());
 };
 
+const identityCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+
+/**
+ * Accessible native <dialog> modal wrapper used by Step 7/8 multi-select pools in Guided Creator.
+ */
+export const PoolMultiSelectDialog = ({
+  isOpen,
+  onClose,
+  title,
+  subtitle = '',
+  badgeContent = null,
+  theme = {},
+  children
+}) => {
+  const titleId = useId();
+  const dialogRef = useRef(null);
+  const pressedOutsideRef = useRef(false);
+
+  useEffect(() => {
+    const el = dialogRef.current;
+    if (!el) return;
+    if (isOpen) {
+      if (typeof el.showModal === 'function') {
+        if (!el.open) el.showModal();
+      } else {
+        el.setAttribute('open', '');
+      }
+    } else if (typeof el.close === 'function') {
+      if (el.open) el.close();
+    } else {
+      el.removeAttribute('open');
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    const el = dialogRef.current;
+    if (!el) return;
+    const handleNativeClose = () => {
+      if (isOpen && onClose) onClose();
+    };
+    const isOutsideDialog = (e) => {
+      const r = el.getBoundingClientRect();
+      if (!r || (r.width === 0 && r.height === 0)) return false;
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    const handlePointerDown = (e) => {
+      pressedOutsideRef.current = isOutsideDialog(e);
+    };
+    const handlePointerUp = (e) => {
+      if (pressedOutsideRef.current && isOutsideDialog(e)) {
+        if (onClose) onClose();
+      }
+      pressedOutsideRef.current = false;
+    };
+    el.addEventListener('close', handleNativeClose);
+    el.addEventListener('pointerdown', handlePointerDown);
+    el.addEventListener('pointerup', handlePointerUp);
+    return () => {
+      el.removeEventListener('close', handleNativeClose);
+      el.removeEventListener('pointerdown', handlePointerDown);
+      el.removeEventListener('pointerup', handlePointerUp);
+    };
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      className="m-auto w-[95vw] max-w-3xl max-h-[85dvh] rounded-xl border border-slate-700 bg-slate-950 text-slate-100 shadow-2xl p-0 open:flex open:flex-col overflow-hidden"
+    >
+      <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-800 bg-slate-900/95 shrink-0">
+        <div className="min-w-0">
+          <h1 id={titleId} className={`text-sm font-bold uppercase tracking-wider truncate ${theme.text || 'text-cyan-300'}`}>
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="text-[11px] text-slate-400 truncate mt-0.5">{subtitle}</p>
+          )}
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          {badgeContent}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            <X size={16} />
+          </button>
+        </div>
+      </div>
+
+      <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-3">
+        {children}
+      </div>
+
+      <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-slate-800 bg-slate-900/95 shrink-0">
+        <span className="text-[11px] font-mono text-slate-400">
+          Click rows to multi-select, then click Done.
+        </span>
+        <button
+          type="button"
+          onClick={onClose}
+          className={`px-4 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${theme.btn || 'bg-cyan-600 hover:bg-cyan-500 text-white border-cyan-500'}`}
+        >
+          Done
+        </button>
+      </div>
+    </dialog>
+  );
+};
+
 /**
  * Intelligent Skill Pattern Expander: Expands group patterns (e.g. "Vocations", "Any Social Skills",
  * "Disciplines (Attune or any known Metafocus Skill)", "Stealth and one Social or Vocation Skill")
@@ -65,7 +179,7 @@ export const normalizeSkillRecord = (s) => {
 
 export const expandSkillGroupPatterns = (recommendedSkills = [], allSkills = ALL_CANONICAL_SKILLS) => {
   const rawCatalog = allSkills?.length > 0 ? allSkills : ALL_CANONICAL_SKILLS;
-  const catalog = rawCatalog.map(normalizeSkillRecord);
+  const catalog = buildNormalizedSkillsCatalog(rawCatalog, { includeSkillGroups: false }).map(normalizeSkillRecord);
   
   const nameToSkillMap = new Map();
   const groupToSkillsMap = new Map();
@@ -161,41 +275,28 @@ export const expandSkillGroupPatterns = (recommendedSkills = [], allSkills = ALL
       lower === 'vocation'
     );
 
-    // 1. Direct Skill Match (Only if not explicitly a category group pattern)
-    if (!isCategoryPattern) {
-      const strippedStr = cleanStr
-        .replace(/\s*\([+-]?\d+[^)]*\)/g, '')
-        .replace(/:\s*\+?\d+.*/, '')
-        .replace(/:\s*[A-Za-z0-9\s/'-]+$/, '')
-        .trim();
-      const strippedLower = strippedStr.toLowerCase();
-
-      let directSkill = nameToSkillMap.get(lower) || nameToSkillMap.get(strippedLower);
-      if (!directSkill) {
-        const match = strippedStr.match(/^([^(]+)\(([^)]+)\)$/);
-        if (match) {
-          const outer = match[1].trim().toLowerCase();
-          const inner = match[2].trim().toLowerCase();
-          if (nameToSkillMap.has(outer)) {
-            directSkill = nameToSkillMap.get(outer);
-          } else if (nameToSkillMap.has(inner)) {
-            directSkill = nameToSkillMap.get(inner);
+    // 1. Resolve single, compound, wrapped, or discipline-specific Cortex specs (when not an unrestricted "any"/"utility" wildcard)
+    if (!isCategoryPattern && !/\b(?:any|all|utility|choice)\b/i.test(lower)) {
+      const specMatches = resolveAllCortexSkillsFromSpec(cleanStr, catalog);
+      if (specMatches.length > 0) {
+        if (specMatches.length > 1 || /\([^)]*\)|:|\bor\b|\band\/or\b|\d+\s+or\s+\d+/i.test(cleanStr)) {
+          if (/\bor\b|\band\/or\b|\d+|choice|specialty/i.test(cleanStr)) {
+            packageNotes.push(cleanStr);
           }
         }
-      }
-
-      if (directSkill) {
-        const sName = directSkill.name || directSkill.title;
-        const grp = directSkill.subcategory || directSkill.group || 'Specific';
-        if (!expandedItemsMap.has(sName.toLowerCase())) {
-          expandedItemsMap.set(sName.toLowerCase(), {
-            ...directSkill,
-            name: sName,
-            groupLabel: grp,
-            sourceTag: 'Specific'
-          });
-          groupFiltersFound.add('Specific');
-        }
+        specMatches.forEach((directSkill) => {
+          const sName = directSkill.name || directSkill.title;
+          const grp = directSkill.subcategory || directSkill.group || 'Specific';
+          if (sName && !expandedItemsMap.has(sName.toLowerCase())) {
+            expandedItemsMap.set(sName.toLowerCase(), {
+              ...directSkill,
+              name: sName,
+              groupLabel: grp,
+              sourceTag: 'Specific'
+            });
+            groupFiltersFound.add('Specific');
+          }
+        });
         return;
       }
     }
@@ -458,18 +559,19 @@ export const expandSkillGroupPatterns = (recommendedSkills = [], allSkills = ALL
       packageNotes.push(cleanStr);
       groupFiltersFound.add('Metafocus');
 
-      // Check if specific discipline is requested
-      let disciplineFilter = null;
-      if (lower.includes('dimension')) disciplineFilter = 'Dimension';
-      else if (lower.includes('energy')) disciplineFilter = 'Energy';
-      else if (lower.includes('entropy')) disciplineFilter = 'Entropy';
-      else if (lower.includes('illusion')) disciplineFilter = 'Illusion';
-      else if (lower.includes('matter')) disciplineFilter = 'Matter';
-      else if (lower.includes('mental')) disciplineFilter = 'Mental';
+      // Check if one or more specific disciplines are named (e.g. "Discipline: Entropy or Illusion")
+      const disciplineFilters = new Set();
+      if (lower.includes('dimension')) disciplineFilters.add('dimension');
+      if (lower.includes('energy')) disciplineFilters.add('energy');
+      if (lower.includes('entropy')) disciplineFilters.add('entropy');
+      if (lower.includes('illusion')) disciplineFilters.add('illusion');
+      if (lower.includes('matter')) disciplineFilters.add('matter');
+      if (lower.includes('mental')) disciplineFilters.add('mental');
 
       const metaSkills = groupToSkillsMap.get('meta') || [];
       metaSkills.forEach(s => {
-        if (disciplineFilter && s.discipline && s.discipline.toLowerCase() !== disciplineFilter.toLowerCase()) {
+        const sDisc = String(s.discipline || s.subcategory || '').toLowerCase();
+        if (disciplineFilters.size > 0 && !disciplineFilters.has(sDisc)) {
           return;
         }
         const sName = s.name || s.title;
@@ -477,8 +579,27 @@ export const expandSkillGroupPatterns = (recommendedSkills = [], allSkills = ALL
           expandedItemsMap.set(sName.toLowerCase(), {
             ...s,
             name: sName,
-            groupLabel: s.discipline ? `Discipline: ${s.discipline}` : (s.subcategory || 'Metafocus'),
+            groupLabel: s.discipline || s.subcategory ? `Discipline: ${s.discipline || s.subcategory}` : 'Metafocus',
             sourceTag: 'Metafocus'
+          });
+        }
+      });
+    }
+
+    // Utility Choice (e.g. "Combat or Utility Choice (+4)")
+    if (lower.includes('utility')) {
+      matchedGroup = true;
+      packageNotes.push(cleanStr);
+      groupFiltersFound.add('Physical');
+      groupFiltersFound.add('Mental');
+      [...(groupToSkillsMap.get('physical') || []), ...(groupToSkillsMap.get('mental') || [])].forEach(s => {
+        const sName = s.name || s.title;
+        if (sName && !expandedItemsMap.has(sName.toLowerCase())) {
+          expandedItemsMap.set(sName.toLowerCase(), {
+            ...s,
+            name: sName,
+            groupLabel: s.subcategory ? `${s.group === 'physical' ? 'Physical' : 'Mental'} - ${s.subcategory}` : (s.group || 'Utility'),
+            sourceTag: 'Utility'
           });
         }
       });
@@ -560,14 +681,8 @@ export const expandSkillGroupPatterns = (recommendedSkills = [], allSkills = ALL
     }
 
     if (!matchedGroup && expandedItemsMap.size === 0 && !CATEGORY_TERMS.has(lower)) {
-      expandedItemsMap.set(cleanStr.toLowerCase(), {
-        id: `skill_${cleanStr.toLowerCase().replace(/\s+/g, '_')}`,
-        name: cleanStr,
-        group: 'Skill',
-        baseAttr: 'attr-intellect',
-        groupLabel: 'Custom',
-        sourceTag: 'Custom'
-      });
+      // Never fabricate custom skills from pillar package specs; keep guidance text in packageNotes only.
+      packageNotes.push(cleanStr);
     }
   });
 
@@ -1082,7 +1197,8 @@ export const FeatureMultiselectPulldown = ({
   onRemoveFeature,
   colorTheme = 'amber',
   subtitle = '',
-  characterData = null
+  characterData = null,
+  presentation = 'inline'
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -1090,6 +1206,7 @@ export const FeatureMultiselectPulldown = ({
     return (recommendedFeatures && recommendedFeatures.length > 0) ? 'recommended' : 'all';
   });
   const [activeGroupFilter, setActiveGroupFilter] = useState('All');
+  const [sortBy, setSortBy] = useState('name-asc');
   const theme = THEME_STYLES[colorTheme] || THEME_STYLES.amber;
   const dropdownRef = useRef(null);
 
@@ -1161,11 +1278,33 @@ export const FeatureMultiselectPulldown = ({
         recTl.includes(query) ||
         recMl.includes(query)
       );
+    }).sort((a, b) => {
+      const aName = normalizeTraitName(a.name || a.title || a.id);
+      const bName = normalizeTraitName(b.name || b.title || b.id);
+      if (sortBy === 'name-desc') return identityCollator.compare(bName, aName);
+      if (sortBy === 'category') {
+        const cCmp = identityCollator.compare(a.category || a.groupLabel || '', b.category || b.groupLabel || '');
+        if (cCmp !== 0) return cCmp;
+      } else if (sortBy === 'selected') {
+        const aSel = selectedNormSet.has(aName.toLowerCase()) || selectedNormSet.has(String(a.name || '').toLowerCase()) ? 1 : 0;
+        const bSel = selectedNormSet.has(bName.toLowerCase()) || selectedNormSet.has(String(b.name || '').toLowerCase()) ? 1 : 0;
+        if (aSel !== bSel) return bSel - aSel;
+      }
+      return identityCollator.compare(aName, bName);
     });
-  }, [viewMode, recommendedItems, featCatalog, searchQuery, activeGroupFilter]);
+  }, [viewMode, recommendedItems, featCatalog, searchQuery, activeGroupFilter, sortBy, selectedNormSet]);
 
-  // Click outside to close
+  const sortedSelectedFeatures = useMemo(() => {
+    return [...selectedFeatures].sort((a, b) => {
+      const aName = normalizeTraitName(typeof a === 'object' ? (a.name || a.title || a.id) : a);
+      const bName = normalizeTraitName(typeof b === 'object' ? (b.name || b.title || b.id) : b);
+      return identityCollator.compare(aName, bName);
+    });
+  }, [selectedFeatures]);
+
+  // Click outside to close inline popover tray
   useEffect(() => {
+    if (presentation === 'modal') return undefined;
     const handleClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setIsOpen(false);
@@ -1175,7 +1314,7 @@ export const FeatureMultiselectPulldown = ({
       document.addEventListener('mousedown', handleClickOutside);
     }
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isOpen]);
+  }, [isOpen, presentation]);
 
   // If maxSelectable is 0 or nil and nothing is selected, do not render
   if ((!maxSelectable || maxSelectable <= 0) && (!selectedFeatures || selectedFeatures.length === 0)) {
@@ -1187,45 +1326,251 @@ export const FeatureMultiselectPulldown = ({
     return null;
   }
 
+  const capacityBadge = (
+    <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
+      selectedCount === maxSelectable
+        ? 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300'
+        : selectedCount > maxSelectable
+          ? 'bg-red-950/80 border-red-500/50 text-red-300'
+          : 'bg-slate-900 border-slate-700 text-amber-300'
+    }`}>
+      {selectedCount} / {maxSelectable} Selected
+    </span>
+  );
+
+  const selectionTrayBody = (
+    <>
+      {packageNotes.length > 0 && (
+        <div className="p-2 rounded-lg bg-amber-950/40 border border-amber-500/40 flex items-start gap-2 text-xs text-amber-200">
+          <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <span className="font-bold text-[10px] uppercase tracking-wider text-amber-300 block">
+              Package Group Selection:
+            </span>
+            <p className="text-[11px] text-slate-300">
+              {packageNotes.join(' • ')}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Header Controls: Search, Mode Switch, Sort */}
+      <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="relative flex-1 min-w-[180px]">
+          <input
+            type="text"
+            autoFocus={presentation === 'modal'}
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            placeholder={viewMode === 'recommended' ? `Search ${recommendedItems.length} candidate features...` : 'Search all features...'}
+            className="w-full bg-slate-900 border border-slate-700 rounded px-7 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 outline-none font-mono"
+          />
+          <Search size={12} className="absolute left-2.5 top-2.5 text-slate-500" />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="absolute right-2 top-2 text-slate-500 hover:text-white text-xs cursor-pointer"
+            >✕</button>
+          )}
+        </div>
+
+        <label className="flex items-center gap-1 text-[10px] font-mono text-slate-400">
+          <ArrowUpDown size={11} className="text-slate-500" />
+          <select
+            value={sortBy}
+            onChange={e => setSortBy(e.target.value)}
+            aria-label="Sort features"
+            className="bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-[10px] text-slate-200 font-mono outline-none"
+          >
+            <option value="name-asc">Name (A-Z)</option>
+            <option value="name-desc">Name (Z-A)</option>
+            <option value="category">Category</option>
+            <option value="selected">Selected First</option>
+          </select>
+        </label>
+
+        {/* Mode Switcher */}
+        <div className="flex border border-slate-800 rounded bg-slate-900 p-0.5 shrink-0 text-[10px] font-mono">
+          <button
+            type="button"
+            onClick={() => { setViewMode('recommended'); setActiveGroupFilter('All'); }}
+            className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+              viewMode === 'recommended' ? 'bg-amber-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            Recommended ({recommendedItems.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => { setViewMode('all'); setActiveGroupFilter('All'); }}
+            className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+              viewMode === 'all' ? 'bg-amber-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            All ({featCatalog.length})
+          </button>
+        </div>
+      </div>
+
+      {/* Group Filter Chips */}
+      {featureCategoryChips.length > 1 && (
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-[10px] font-mono no-scrollbar shrink-0">
+          <Filter size={11} className="text-slate-500 shrink-0" />
+          {featureCategoryChips.map(grp => {
+            const grpPillars = pillarFeatureSets ? getPillarFeatureRecommendations(grp, pillarFeatureSets, characterData) : [];
+            return (
+              <button
+                key={grp}
+                type="button"
+                onClick={() => setActiveGroupFilter(grp)}
+                className={`px-2 py-0.5 rounded-full border transition-all shrink-0 cursor-pointer flex items-center gap-1 ${
+                  activeGroupFilter === grp
+                    ? 'bg-amber-500/30 border-amber-400 text-amber-200 font-bold shadow-[0_0_8px_rgba(245,158,11,0.3)]'
+                    : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                }`}
+              >
+                <span>{grp}</span>
+                {grpPillars.length > 0 && <PillarMarkerDots recommendations={grpPillars} />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Feature List */}
+      <div className="space-y-1.5 flex-1">
+        {displayedItems.length === 0 ? (
+          <div className="p-4 text-center text-xs text-slate-500 font-mono">
+            No matching features found.
+          </div>
+        ) : (
+          displayedItems.map((rawFeat) => {
+            const feat = enrichItemWithModifiers(rawFeat);
+            const fName = typeof feat === 'object' ? (feat.name || feat.title || feat.id) : String(feat);
+            const cleanTitle = normalizeTraitName(fName);
+            const isSelected = selectedNormSet.has(cleanTitle.toLowerCase()) || selectedNormSet.has(fName.toLowerCase());
+            const desc = typeof feat === 'object' ? (feat.description || feat.mechanic || '') : '';
+            const cat = typeof feat === 'object' ? (feat.category || feat.groupLabel || categoryLabel) : categoryLabel;
+            const featMods = Array.isArray(feat?.modifiers) ? feat.modifiers : [];
+            const featPillars = pillarFeatureSets ? getPillarFeatureRecommendations(feat, pillarFeatureSets, characterData) : [];
+
+            const prereqResult = checkPrerequisite(feat, characterData, 'features');
+            const isPrereqUnmet = prereqResult.hasPrerequisite && !prereqResult.isPossessed;
+
+            return (
+              <div
+                key={cleanTitle || fName}
+                onClick={() => {
+                  if (isSelected) {
+                    onRemoveFeature && onRemoveFeature(fName);
+                  } else {
+                    if (isAtCapacity) {
+                      showToast({
+                        type: 'warn',
+                        title: 'Capacity Reached',
+                        text: `You have already selected the maximum of ${maxSelectable} features in this pool. Remove one first to swap.`
+                      });
+                      return;
+                    }
+                    onToggleFeature && onToggleFeature(cleanTitle, feat);
+                  }
+                }}
+                className={`px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer transition-all flex items-center justify-between gap-2 ${
+                  isSelected
+                    ? 'bg-amber-950/60 border-amber-400/80 text-amber-100 shadow-[0_0_10px_rgba(245,158,11,0.15)]'
+                    : isPrereqUnmet
+                      ? 'bg-slate-950/70 border-dashed border-rose-900/60 opacity-60 grayscale-[70%] text-slate-400 hover:opacity-100 hover:grayscale-0'
+                      : isAtCapacity
+                      ? 'bg-slate-900/40 border-slate-800/80 text-slate-400 hover:border-slate-700'
+                      : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:bg-slate-800/70'
+                }`}
+              >
+                <div className="flex items-center gap-1.5 flex-1 min-w-0">
+                  <span className={`font-bold truncate ${isSelected ? 'text-amber-200' : isPrereqUnmet ? 'text-slate-400' : 'text-slate-200'}`}>
+                    {cleanTitle}
+                  </span>
+                  <FolioTooltip
+                    title={cleanTitle}
+                    badge={cat || 'Feature'}
+                    badgeColor="amber"
+                    description={desc || 'No description provided.'}
+                    cost={typeof feat === 'object' && feat.cp !== undefined ? `${feat.cp} CP` : undefined}
+                    modifiers={featMods}
+                    prerequisites={typeof feat === 'object' ? feat.prerequisite : undefined}
+                    prerequisiteMet={!isPrereqUnmet}
+                    prerequisiteUnmetReasons={prereqResult?.unmetReasons}
+                    rules={typeof feat === 'object' ? (feat.rules || feat.rule) : undefined}
+                    notes={typeof feat === 'object' ? (feat.notes || feat.note) : undefined}
+                    asWrapper={false}
+                  />
+
+                  <PillarMarkerDots recommendations={featPillars} />
+
+                  {cat && (
+                    <span className="text-[9px] px-1.5 py-0.2 rounded font-mono bg-slate-950 border border-slate-800 text-slate-400 shrink-0 hidden sm:inline-block">
+                      {cat}
+                    </span>
+                  )}
+
+                  {isPrereqUnmet && (
+                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[8.5px] font-mono uppercase bg-rose-950/90 border border-rose-800 text-rose-300 shrink-0">
+                      <Lock className="w-2.5 h-2.5" />
+                      <span>Prereq</span>
+                    </span>
+                  )}
+                </div>
+
+                <div className="shrink-0 flex items-center">
+                  <div className={`w-4 h-4 rounded flex items-center justify-center border transition-colors ${
+                    isSelected
+                      ? 'bg-amber-500 border-amber-400 text-slate-950'
+                      : 'bg-slate-950 border-slate-700 text-transparent'
+                  }`}>
+                    <Check size={12} strokeWidth={3} />
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+    </>
+  );
+
   return (
     <div className="space-y-1.5" ref={dropdownRef}>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
           <Sparkles size={12} className={theme.text} />
           <span>{title}</span>
           {subtitle && <span className="text-slate-500 font-normal">({subtitle})</span>}
         </span>
-        <div className="flex items-center gap-2">
-          <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
-            selectedCount === maxSelectable
-              ? 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300'
-              : selectedCount > maxSelectable
-                ? 'bg-red-950/80 border-red-500/50 text-red-300'
-                : 'bg-slate-900 border-slate-700 text-amber-300'
-          }`}>
-            {selectedCount} / {maxSelectable} Selected
-          </span>
+        <div className="flex items-center gap-2 shrink-0">
+          {capacityBadge}
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase font-bold border transition-all flex items-center gap-1 cursor-pointer ${
-              isOpen ? 'bg-slate-800 border-slate-600 text-white' : `${theme.bg} ${theme.border} ${theme.text} hover:text-white`
+            className={`px-2.5 py-0.5 rounded text-[10px] font-mono uppercase font-bold border transition-all flex items-center gap-1 cursor-pointer ${
+              isOpen && presentation !== 'modal'
+                ? 'bg-slate-800 border-slate-600 text-white'
+                : `${theme.bg} ${theme.border} ${theme.text} hover:text-white`
             }`}
           >
-            <span>{isOpen ? 'Close' : 'Choose'}</span>
-            {isOpen ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+            <span>{presentation === 'modal' ? 'Select Features' : (isOpen ? 'Close' : 'Choose')}</span>
+            {presentation === 'modal' ? <Plus size={11} /> : (isOpen ? <ChevronUp size={12} /> : <ChevronDown size={12} />)}
           </button>
         </div>
       </div>
 
       {/* Selected Features Chips */}
       <div className="flex flex-wrap gap-1.5 min-h-[26px]">
-        {selectedFeatures.length === 0 ? (
+        {sortedSelectedFeatures.length === 0 ? (
           <span className="text-[10px] text-slate-500 italic py-0.5">
             No features selected in this pool yet (Choose up to {maxSelectable}).
           </span>
         ) : (
-          selectedFeatures.map((feat) => {
+          sortedSelectedFeatures.map((feat) => {
             const fName = typeof feat === 'object' ? (feat.name || feat.title || feat.id) : String(feat);
             const enrichedFeat = enrichItemWithModifiers(feat) || feat;
             const cleanTitle = normalizeTraitName(enrichedFeat?.name || fName);
@@ -1260,7 +1605,7 @@ export const FeatureMultiselectPulldown = ({
                   <button
                     type="button"
                     onClick={() => onRemoveFeature && onRemoveFeature(fName)}
-                    className="text-slate-400 hover:text-red-400 font-bold ml-0.5 shrink-0"
+                    className="text-slate-400 hover:text-red-400 font-bold ml-0.5 shrink-0 cursor-pointer"
                     title="Remove feature"
                   >
                     <X size={10} />
@@ -1273,190 +1618,23 @@ export const FeatureMultiselectPulldown = ({
         )}
       </div>
 
-      {/* Pulldown Tray */}
-      {isOpen && (
-        <div className="p-3 bg-slate-950 border border-slate-700 rounded-lg space-y-2.5 shadow-2xl animate-in fade-in-50 duration-100 mt-1 flex flex-col">
-          {/* Package Requirement Banner */}
-          {packageNotes.length > 0 && (
-            <div className="p-2 rounded-lg bg-amber-950/40 border border-amber-500/40 flex items-start gap-2 text-xs text-amber-200">
-              <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-              <div className="space-y-0.5">
-                <span className="font-bold text-[10px] uppercase tracking-wider text-amber-300 block">
-                  Package Group Selection:
-                </span>
-                <p className="text-[11px] text-slate-300">
-                  {packageNotes.join(' • ')}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* Header Controls: Search & Mode Switch */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="relative flex-1">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                placeholder={viewMode === 'recommended' ? `Search ${recommendedItems.length} candidate features...` : 'Search all features...'}
-                className="w-full bg-slate-900 border border-slate-700 rounded px-7 py-1 text-xs text-white placeholder-slate-500 focus:border-amber-400 outline-none font-mono"
-              />
-              <Search size={12} className="absolute left-2.5 top-2 text-slate-500" />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2 top-1.5 text-slate-500 hover:text-white text-xs"
-                >✕</button>
-              )}
-            </div>
-
-            {/* Mode Switcher */}
-            <div className="flex border border-slate-800 rounded bg-slate-900 p-0.5 shrink-0 text-[10px] font-mono">
-              <button
-                type="button"
-                onClick={() => { setViewMode('recommended'); setActiveGroupFilter('All'); }}
-                className={`px-2 py-0.5 rounded transition-colors ${
-                  viewMode === 'recommended' ? 'bg-amber-600 text-white font-bold' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Recommended ({recommendedItems.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => { setViewMode('all'); setActiveGroupFilter('All'); }}
-                className={`px-2 py-0.5 rounded transition-colors ${
-                  viewMode === 'all' ? 'bg-amber-600 text-white font-bold' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                All ({featCatalog.length})
-              </button>
-            </div>
+      {presentation === 'modal' ? (
+        <PoolMultiSelectDialog
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+          title={title}
+          subtitle={subtitle || `Select up to ${maxSelectable} ${categoryLabel.toLowerCase()}s`}
+          badgeContent={capacityBadge}
+          theme={theme}
+        >
+          {selectionTrayBody}
+        </PoolMultiSelectDialog>
+      ) : (
+        isOpen && (
+          <div className="p-3 bg-slate-950 border border-slate-700 rounded-lg space-y-2.5 shadow-2xl animate-in fade-in-50 duration-100 mt-1 flex flex-col">
+            {selectionTrayBody}
           </div>
-
-          {/* Group Filter Chips */}
-          {featureCategoryChips.length > 1 && (
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-[10px] font-mono no-scrollbar shrink-0">
-              <Filter size={11} className="text-slate-500 shrink-0" />
-              {featureCategoryChips.map(grp => {
-                const grpPillars = pillarFeatureSets ? getPillarFeatureRecommendations(grp, pillarFeatureSets, characterData) : [];
-                return (
-                  <button
-                    key={grp}
-                    type="button"
-                    onClick={() => setActiveGroupFilter(grp)}
-                    className={`px-2 py-0.5 rounded-full border transition-all shrink-0 cursor-pointer flex items-center gap-1 ${
-                      activeGroupFilter === grp
-                        ? 'bg-amber-500/30 border-amber-400 text-amber-200 font-bold shadow-[0_0_8px_rgba(245,158,11,0.3)]'
-                        : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
-                    }`}
-                  >
-                    <span>{grp}</span>
-                    {grpPillars.length > 0 && <PillarMarkerDots recommendations={grpPillars} />}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
-          {/* Feature List */}
-          <div className="space-y-1.5 flex-1">
-            {displayedItems.length === 0 ? (
-              <div className="p-4 text-center text-xs text-slate-500 font-mono">
-                No matching features found.
-              </div>
-            ) : (
-              displayedItems.map((rawFeat) => {
-                const feat = enrichItemWithModifiers(rawFeat);
-                const fName = typeof feat === 'object' ? (feat.name || feat.title || feat.id) : String(feat);
-                const cleanTitle = normalizeTraitName(fName);
-                const isSelected = selectedNormSet.has(cleanTitle.toLowerCase()) || selectedNormSet.has(fName.toLowerCase());
-                const desc = typeof feat === 'object' ? (feat.description || feat.mechanic || '') : '';
-                const cat = typeof feat === 'object' ? (feat.category || feat.groupLabel || categoryLabel) : categoryLabel;
-                const featMods = Array.isArray(feat?.modifiers) ? feat.modifiers : [];
-                const featPillars = pillarFeatureSets ? getPillarFeatureRecommendations(feat, pillarFeatureSets, characterData) : [];
-
-                const prereqResult = checkPrerequisite(feat, characterData, 'features');
-                const isPrereqUnmet = prereqResult.hasPrerequisite && !prereqResult.isPossessed;
-
-                return (
-                  <div
-                    key={cleanTitle || fName}
-                    onClick={() => {
-                      if (isSelected) {
-                        onRemoveFeature && onRemoveFeature(fName);
-                      } else {
-                        if (isAtCapacity) {
-                          showToast({
-                            type: 'warn',
-                            title: 'Capacity Reached',
-                            text: `You have already selected the maximum of ${maxSelectable} features in this pool. Remove one first to swap.`
-                          });
-                          return;
-                        }
-                        onToggleFeature && onToggleFeature(cleanTitle, feat);
-                      }
-                    }}
-                    className={`px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer transition-all flex items-center justify-between gap-2 ${
-                      isSelected
-                        ? 'bg-amber-950/60 border-amber-400/80 text-amber-100 shadow-[0_0_10px_rgba(245,158,11,0.15)]'
-                        : isPrereqUnmet
-                          ? 'bg-slate-950/70 border-dashed border-rose-900/60 opacity-60 grayscale-[70%] text-slate-400 hover:opacity-100 hover:grayscale-0'
-                          : isAtCapacity
-                          ? 'bg-slate-900/40 border-slate-800/80 text-slate-400 hover:border-slate-700'
-                          : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:bg-slate-800/70'
-                    }`}
-                  >
-                    <div className="flex items-center gap-1.5 flex-1 min-w-0">
-                      <FolioTooltip
-                        title={cleanTitle}
-                        badge={cat || 'Feature'}
-                        badgeColor="amber"
-                        description={desc || 'No description provided.'}
-                        cost={typeof feat === 'object' && feat.cp !== undefined ? `${feat.cp} CP` : undefined}
-                        modifiers={featMods}
-                        prerequisites={typeof feat === 'object' ? feat.prerequisite : undefined}
-                        prerequisiteMet={!isPrereqUnmet}
-                        prerequisiteUnmetReasons={prereqResult?.unmetReasons}
-                        rules={typeof feat === 'object' ? (feat.rules || feat.rule) : undefined}
-                        notes={typeof feat === 'object' ? (feat.notes || feat.note) : undefined}
-                        showInfoIcon={true}
-                      >
-                        <span className={`font-bold truncate ${isSelected ? 'text-amber-200' : isPrereqUnmet ? 'text-slate-400' : 'text-slate-200'}`}>
-                          {cleanTitle}
-                        </span>
-                      </FolioTooltip>
-
-                      <PillarMarkerDots recommendations={featPillars} />
-
-                      {cat && (
-                        <span className="text-[9px] px-1.5 py-0.2 rounded font-mono bg-slate-950 border border-slate-800 text-slate-400 shrink-0 hidden sm:inline-block">
-                          {cat}
-                        </span>
-                      )}
-
-                      {isPrereqUnmet && (
-                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[8.5px] font-mono uppercase bg-rose-950/90 border border-rose-800 text-rose-300 shrink-0">
-                          <Lock className="w-2.5 h-2.5" />
-                          <span>Prereq</span>
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="shrink-0 flex items-center">
-                      <div className={`w-4 h-4 rounded flex items-center justify-center border transition-colors ${
-                        isSelected
-                          ? 'bg-amber-500 border-amber-400 text-slate-950'
-                          : 'bg-slate-950 border-slate-700 text-transparent'
-                      }`}>
-                        <Check size={12} strokeWidth={3} />
-                      </div>
-                    </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </div>
+        )
       )}
     </div>
   );
@@ -1478,7 +1656,8 @@ export const TraitMultiselectPulldown = ({
   colorTheme = 'emerald',
   subtitle = '',
   allowExtraWithCpCost = false,
-  extraCpCost = 1
+  extraCpCost = 1,
+  presentation = 'inline'
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -1486,6 +1665,7 @@ export const TraitMultiselectPulldown = ({
     return (recommendedTraits && recommendedTraits.length > 0) ? 'recommended' : 'all';
   });
   const [activeGroupFilter, setActiveGroupFilter] = useState('All');
+  const [sortBy, setSortBy] = useState('name-asc');
   const theme = THEME_STYLES[colorTheme] || THEME_STYLES.emerald;
   const dropdownRef = useRef(null);
 
@@ -1634,11 +1814,33 @@ export const TraitMultiselectPulldown = ({
         recTl.includes(query) ||
         recMl.includes(query)
       );
+    }).sort((a, b) => {
+      if (sortBy === 'name-desc') return identityCollator.compare(b.name, a.name);
+      if (sortBy === 'category') {
+        const cCmp = identityCollator.compare(a.classification || a.tier || '', b.classification || b.tier || '');
+        if (cCmp !== 0) return cCmp;
+      } else if (sortBy === 'selected') {
+        const aSel = selectedNormSet.has(a.name.toLowerCase()) || selectedNormSet.has(a.rawName.toLowerCase()) ? 1 : 0;
+        const bSel = selectedNormSet.has(b.name.toLowerCase()) || selectedNormSet.has(b.rawName.toLowerCase()) ? 1 : 0;
+        if (aSel !== bSel) return bSel - aSel;
+      }
+      return identityCollator.compare(a.name, b.name);
     });
-  }, [viewMode, recommendedItems, traitCatalog, searchQuery, activeGroupFilter, categoryLabel]);
+  }, [viewMode, recommendedItems, traitCatalog, searchQuery, activeGroupFilter, categoryLabel, sortBy, selectedNormSet]);
 
-  // Click outside to close
+  const sortedSelectedTraitsWithCostFlag = useMemo(() => {
+    return selectedTraits
+      .map((trait, idx) => ({
+        trait,
+        isExtraPaid: allowExtraWithCpCost && idx >= maxSelectable,
+        sortKey: normalizeTraitName(typeof trait === 'object' ? (trait.name || trait.title || trait.id) : trait)
+      }))
+      .sort((a, b) => identityCollator.compare(a.sortKey, b.sortKey));
+  }, [selectedTraits, allowExtraWithCpCost, maxSelectable]);
+
+  // Click outside to close inline tray
   useEffect(() => {
+    if (presentation === 'modal') return undefined;
     const handleClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setIsOpen(false);
@@ -1648,7 +1850,7 @@ export const TraitMultiselectPulldown = ({
       document.addEventListener('mousedown', handleClickOutside);
     }
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isOpen]);
+  }, [isOpen, presentation]);
 
   // If maxSelectable is 0 or nil and nothing is selected, do not render
   if ((!maxSelectable || maxSelectable <= 0) && (!selectedTraits || selectedTraits.length === 0)) {
@@ -1659,56 +1861,262 @@ export const TraitMultiselectPulldown = ({
     return null;
   }
 
+  const capacityBadge = (
+    <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
+      allowExtraWithCpCost
+        ? selectedCount >= maxSelectable
+          ? 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300'
+          : 'bg-slate-900 border-slate-700 text-amber-300'
+        : selectedCount === maxSelectable
+          ? 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300'
+          : selectedCount > maxSelectable
+            ? 'bg-red-950/80 border-red-500/50 text-red-300'
+            : 'bg-slate-900 border-slate-700 text-amber-300'
+    }`}>
+      {allowExtraWithCpCost
+        ? selectedCount <= maxSelectable
+          ? `${selectedCount} / ${maxSelectable} Free Selected`
+          : `${maxSelectable} Free + ${selectedCount - maxSelectable} Purchased (${extraCpCost} CP each)`
+        : `${selectedCount} / ${maxSelectable} Selected`
+      }
+    </span>
+  );
+
+  const selectionTrayBody = (
+    <>
+      {packageNotes.length > 0 && (
+        <div className="p-2 rounded-lg bg-emerald-950/40 border border-emerald-500/40 flex items-start gap-2 text-xs text-emerald-200">
+          <Info className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <span className="font-bold text-[10px] uppercase tracking-wider text-emerald-300 block">
+              Trait Group Package:
+            </span>
+            <p className="text-[11px] text-slate-300">
+              {packageNotes.join(' • ')}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Header Controls: Search, Mode Switch, Sort */}
+      <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="relative flex-1 min-w-[180px]">
+          <input
+            type="text"
+            autoFocus={presentation === 'modal'}
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            placeholder={viewMode === 'recommended' ? `Search ${recommendedItems.length} candidate traits...` : `Search all ${traitCatalog.length} traits...`}
+            className="w-full bg-slate-900 border border-slate-700 rounded px-7 py-1.5 text-xs text-white placeholder-slate-500 focus:border-emerald-400 outline-none font-mono"
+          />
+          <Search size={12} className="absolute left-2.5 top-2.5 text-slate-500" />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="absolute right-2 top-2 text-slate-500 hover:text-white text-xs cursor-pointer"
+            >✕</button>
+          )}
+        </div>
+
+        <label className="flex items-center gap-1 text-[10px] font-mono text-slate-400">
+          <ArrowUpDown size={11} className="text-slate-500" />
+          <select
+            value={sortBy}
+            onChange={e => setSortBy(e.target.value)}
+            aria-label="Sort traits"
+            className="bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-[10px] text-slate-200 font-mono outline-none"
+          >
+            <option value="name-asc">Name (A-Z)</option>
+            <option value="name-desc">Name (Z-A)</option>
+            <option value="category">Classification</option>
+            <option value="selected">Selected First</option>
+          </select>
+        </label>
+
+        {/* Mode Switcher */}
+        <div className="flex border border-slate-800 rounded bg-slate-900 p-0.5 shrink-0 text-[10px] font-mono">
+          <button
+            type="button"
+            onClick={() => { setViewMode('recommended'); setActiveGroupFilter('All'); }}
+            className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+              viewMode === 'recommended' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            Recommended ({recommendedItems.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => { setViewMode('all'); setActiveGroupFilter('All'); }}
+            className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+              viewMode === 'all' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            All Catalog ({traitCatalog.length})
+          </button>
+        </div>
+      </div>
+
+      {/* Group Classification Filter Badges */}
+      {traitCategoryChips.length > 1 && (
+        <div className="flex flex-wrap gap-1 shrink-0 pb-1 border-b border-slate-800">
+          {traitCategoryChips.map(gf => (
+            <button
+              key={gf}
+              type="button"
+              onClick={() => setActiveGroupFilter(gf)}
+              className={`px-2 py-0.5 rounded text-[9px] font-mono border transition-all cursor-pointer ${
+                activeGroupFilter === gf
+                  ? 'bg-emerald-700/80 border-emerald-400 text-white font-bold'
+                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
+              }`}
+            >
+              {gf}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Trait Selection List */}
+      <div className="space-y-1.5 divide-y divide-slate-800/40">
+        {displayedItems.length === 0 ? (
+          <div className="p-4 text-center text-xs text-slate-500 italic">
+            No matching traits found for &quot;{searchQuery}&quot;.
+          </div>
+        ) : (
+          displayedItems.map(trait => {
+            const isSelected = selectedNormSet.has(trait.name.toLowerCase()) || selectedNormSet.has(trait.rawName.toLowerCase());
+            const tierColor = trait.tier === 'Elite'
+              ? 'bg-purple-950 text-purple-300 border-purple-800'
+              : trait.tier === 'Advanced'
+                ? 'bg-sky-950 text-sky-300 border-sky-800'
+                : 'bg-slate-900 text-slate-400 border-slate-800';
+            const traitMods = Array.isArray(trait?.modifiers) ? trait.modifiers : [];
+
+            return (
+              <div
+                key={trait.id || trait.name}
+                onClick={() => {
+                  if (isSelected) {
+                    onRemoveTrait && onRemoveTrait(trait.name);
+                  } else {
+                    if (isAtCapacity && !allowExtraWithCpCost) {
+                      showToast({
+                        type: 'warn',
+                        title: 'Capacity Reached',
+                        text: `You have already selected the maximum of ${maxSelectable} traits in this pool. Remove one first to swap.`
+                      });
+                      return;
+                    }
+                    onToggleTrait && onToggleTrait(trait.name, trait, maxSelectable);
+                  }
+                }}
+                className={`px-2.5 py-2 rounded-lg border text-xs cursor-pointer transition-all flex items-start justify-between gap-2 ${
+                  isSelected
+                    ? 'bg-emerald-950/60 border-emerald-400/80 text-emerald-100 shadow-[0_0_10px_rgba(16,185,129,0.15)]'
+                    : isAtCapacity && !allowExtraWithCpCost
+                      ? 'bg-slate-900/40 border-slate-800/80 text-slate-400 hover:border-slate-700'
+                      : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:bg-slate-800/70'
+                }`}
+              >
+                <div className="flex flex-col gap-0.5 flex-1 min-w-0">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className={`font-bold ${isSelected ? 'text-emerald-200' : 'text-slate-100'}`}>
+                      {trait.name}
+                    </span>
+                    <FolioTooltip
+                      title={trait.name}
+                      badge={trait.tier || trait.classification || 'Trait'}
+                      badgeColor={trait.tier === 'Elite' ? 'purple' : trait.tier === 'Advanced' ? 'sky' : 'emerald'}
+                      description={trait.description || 'No description provided.'}
+                      formula={trait.mechanic ? `[${trait.mechanic}]` : undefined}
+                      modifiers={traitMods}
+                      rules={trait.rules || trait.rule}
+                      notes={trait.notes || trait.note}
+                      asWrapper={false}
+                    />
+
+                    <span className={`text-[9px] px-1.5 py-0.2 rounded font-mono border shrink-0 ${tierColor}`}>
+                      {trait.tier}
+                    </span>
+
+                    {trait.classification && (
+                      <span className="text-[9px] px-1.5 py-0.2 rounded font-mono bg-slate-950 border border-slate-800 text-slate-400 shrink-0 hidden sm:inline-block">
+                        {trait.classification}
+                      </span>
+                    )}
+
+                    {allowExtraWithCpCost && !isSelected && selectedCount >= maxSelectable && (
+                      <span className="text-[9px] px-1.5 py-0.2 rounded font-mono bg-amber-950/80 border border-amber-500/60 text-amber-300 font-bold shrink-0">
+                        +{extraCpCost} CP
+                      </span>
+                    )}
+                  </div>
+
+                  {trait.description && (
+                    <p className="text-[11px] text-slate-300 leading-snug">
+                      {trait.description}
+                    </p>
+                  )}
+                  {trait.mechanic && (
+                    <p className="text-[10px] font-mono text-emerald-400/90 leading-snug">
+                      [{trait.mechanic}]
+                    </p>
+                  )}
+                </div>
+
+                <div className="shrink-0 flex items-center pt-0.5">
+                  <div className={`w-4 h-4 rounded flex items-center justify-center border transition-colors ${
+                    isSelected
+                      ? 'bg-emerald-500 border-emerald-400 text-slate-950'
+                      : 'bg-slate-950 border-slate-700 text-transparent'
+                  }`}>
+                    <Check size={12} strokeWidth={3} />
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+    </>
+  );
+
   return (
     <div className="space-y-1.5" ref={dropdownRef}>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
           <Sparkles size={12} className={theme.text} />
           <span>{title}</span>
           {subtitle && <span className="text-slate-500 font-normal">({subtitle})</span>}
         </span>
-        <div className="flex items-center gap-2">
-          <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
-            allowExtraWithCpCost
-              ? selectedCount >= maxSelectable
-                ? 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300'
-                : 'bg-slate-900 border-slate-700 text-amber-300'
-              : selectedCount === maxSelectable
-                ? 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300'
-                : selectedCount > maxSelectable
-                  ? 'bg-red-950/80 border-red-500/50 text-red-300'
-                  : 'bg-slate-900 border-slate-700 text-amber-300'
-          }`}>
-            {allowExtraWithCpCost
-              ? selectedCount <= maxSelectable
-                ? `${selectedCount} / ${maxSelectable} Free Selected`
-                : `${maxSelectable} Free + ${selectedCount - maxSelectable} Purchased (${extraCpCost} CP each)`
-              : `${selectedCount} / ${maxSelectable} Selected`
-            }
-          </span>
+        <div className="flex items-center gap-2 shrink-0">
+          {capacityBadge}
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase font-bold border transition-all flex items-center gap-1 cursor-pointer ${
-              isOpen ? 'bg-slate-800 border-slate-600 text-white' : `${theme.bg} ${theme.border} ${theme.text} hover:text-white`
+            className={`px-2.5 py-0.5 rounded text-[10px] font-mono uppercase font-bold border transition-all flex items-center gap-1 cursor-pointer ${
+              isOpen && presentation !== 'modal'
+                ? 'bg-slate-800 border-slate-600 text-white'
+                : `${theme.bg} ${theme.border} ${theme.text} hover:text-white`
             }`}
           >
-            <span>{isOpen ? 'Close' : 'Choose'}</span>
-            {isOpen ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+            <span>{presentation === 'modal' ? 'Select Traits' : (isOpen ? 'Close' : 'Choose')}</span>
+            {presentation === 'modal' ? <Plus size={11} /> : (isOpen ? <ChevronUp size={12} /> : <ChevronDown size={12} />)}
           </button>
         </div>
       </div>
 
       {/* Selected Traits Cards */}
       <div className="space-y-1.5 min-h-[26px]">
-        {selectedTraits.length === 0 ? (
+        {sortedSelectedTraitsWithCostFlag.length === 0 ? (
           <span className="text-[10px] text-slate-500 italic py-0.5 block">
             {allowExtraWithCpCost 
               ? `No traits selected in this pool yet (Choose ${maxSelectable} free, +${extraCpCost} CP each for extra).`
               : `No traits selected in this pool yet (Choose up to ${maxSelectable}).`}
           </span>
         ) : (
-          selectedTraits.map((trait, idx) => {
+          sortedSelectedTraitsWithCostFlag.map(({ trait, isExtraPaid }) => {
             const tName = typeof trait === 'object' ? (trait.name || trait.title || trait.id) : String(trait);
             const resolved = resolveTraitRecord(trait);
             const cleanTitle = normalizeTraitName(resolved?.name || tName);
@@ -1718,7 +2126,6 @@ export const TraitMultiselectPulldown = ({
             const tier = resolved?.trait_tier || resolved?.tier;
             const cat = resolved?.classification;
             const traitMods = Array.isArray(resolved?.modifiers) ? resolved.modifiers : [];
-            const isExtraPaid = allowExtraWithCpCost && idx >= maxSelectable;
             return (
               <div
                 key={cleanTitle || tName}
@@ -1748,7 +2155,7 @@ export const TraitMultiselectPulldown = ({
                   <button
                     type="button"
                     onClick={() => onRemoveTrait && onRemoveTrait(tName)}
-                    className="text-slate-400 hover:text-red-400 font-bold ml-1 shrink-0 p-0.5"
+                    className="text-slate-400 hover:text-red-400 font-bold ml-1 shrink-0 p-0.5 cursor-pointer"
                     title="Remove trait"
                   >
                     <X size={11} />
@@ -1773,190 +2180,23 @@ export const TraitMultiselectPulldown = ({
         )}
       </div>
 
-      {/* Pulldown Tray */}
-      {isOpen && (
-        <div className="p-3 bg-slate-950 border border-slate-700 rounded-lg space-y-2.5 shadow-2xl animate-in fade-in-50 duration-100 mt-1 flex flex-col">
-          {/* Package Requirement Banner */}
-          {packageNotes.length > 0 && (
-            <div className="p-2 rounded-lg bg-emerald-950/40 border border-emerald-500/40 flex items-start gap-2 text-xs text-emerald-200">
-              <Info className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              <div className="space-y-0.5">
-                <span className="font-bold text-[10px] uppercase tracking-wider text-emerald-300 block">
-                  Trait Group Package:
-                </span>
-                <p className="text-[11px] text-slate-300">
-                  {packageNotes.join(' • ')}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* Header Controls: Search & Mode Switch */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="relative flex-1">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                placeholder={viewMode === 'recommended' ? `Search ${recommendedItems.length} candidate traits...` : `Search all ${traitCatalog.length} traits...`}
-                className="w-full bg-slate-900 border border-slate-700 rounded px-7 py-1 text-xs text-white placeholder-slate-500 focus:border-emerald-400 outline-none font-mono"
-              />
-              <Search size={12} className="absolute left-2.5 top-2 text-slate-500" />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2 top-1.5 text-slate-500 hover:text-white text-xs"
-                >✕</button>
-              )}
-            </div>
-
-            {/* Mode Switcher */}
-            <div className="flex border border-slate-800 rounded bg-slate-900 p-0.5 shrink-0 text-[10px] font-mono">
-              <button
-                type="button"
-                onClick={() => { setViewMode('recommended'); setActiveGroupFilter('All'); }}
-                className={`px-2 py-0.5 rounded transition-colors ${
-                  viewMode === 'recommended' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Recommended ({recommendedItems.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => { setViewMode('all'); setActiveGroupFilter('All'); }}
-                className={`px-2 py-0.5 rounded transition-colors ${
-                  viewMode === 'all' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                All Catalog ({traitCatalog.length})
-              </button>
-            </div>
+      {presentation === 'modal' ? (
+        <PoolMultiSelectDialog
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+          title={title}
+          subtitle={subtitle || `Choose ${allowExtraWithCpCost ? `${maxSelectable} free (+${extraCpCost} CP extra)` : `up to ${maxSelectable}`}`}
+          badgeContent={capacityBadge}
+          theme={theme}
+        >
+          {selectionTrayBody}
+        </PoolMultiSelectDialog>
+      ) : (
+        isOpen && (
+          <div className="p-3 bg-slate-950 border border-slate-700 rounded-lg space-y-2.5 shadow-2xl animate-in fade-in-50 duration-100 mt-1 flex flex-col">
+            {selectionTrayBody}
           </div>
-
-          {/* Group Classification Filter Badges */}
-          {traitCategoryChips.length > 1 && (
-            <div className="flex flex-wrap gap-1 shrink-0 pb-1 border-b border-slate-800">
-              {traitCategoryChips.map(gf => (
-                <button
-                  key={gf}
-                  type="button"
-                  onClick={() => setActiveGroupFilter(gf)}
-                  className={`px-2 py-0.5 rounded text-[9px] font-mono border transition-all cursor-pointer ${
-                    activeGroupFilter === gf
-                      ? 'bg-emerald-700/80 border-emerald-400 text-white font-bold'
-                      : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
-                  }`}
-                >
-                  {gf}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Trait Selection List */}
-          <div className="space-y-1.5 divide-y divide-slate-800/40">
-            {displayedItems.length === 0 ? (
-              <div className="p-4 text-center text-xs text-slate-500 italic">
-                No matching traits found for &quot;{searchQuery}&quot;.
-              </div>
-            ) : (
-              displayedItems.map(trait => {
-                const isSelected = selectedNormSet.has(trait.name.toLowerCase()) || selectedNormSet.has(trait.rawName.toLowerCase());
-                const tierColor = trait.tier === 'Elite'
-                  ? 'bg-purple-950 text-purple-300 border-purple-800'
-                  : trait.tier === 'Advanced'
-                    ? 'bg-sky-950 text-sky-300 border-sky-800'
-                    : 'bg-slate-900 text-slate-400 border-slate-800';
-                const traitMods = Array.isArray(trait?.modifiers) ? trait.modifiers : [];
-
-                return (
-                  <div
-                    key={trait.id || trait.name}
-                    onClick={() => {
-                      if (isSelected) {
-                        onRemoveTrait && onRemoveTrait(trait.name);
-                      } else {
-                        if (isAtCapacity && !allowExtraWithCpCost) {
-                          showToast({
-                            type: 'warn',
-                            title: 'Capacity Reached',
-                            text: `You have already selected the maximum of ${maxSelectable} traits in this pool. Remove one first to swap.`
-                          });
-                          return;
-                        }
-                        onToggleTrait && onToggleTrait(trait.name, trait, maxSelectable);
-                      }
-                    }}
-                    className={`px-2.5 py-2 rounded-lg border text-xs cursor-pointer transition-all flex items-start justify-between gap-2 ${
-                      isSelected
-                        ? 'bg-emerald-950/60 border-emerald-400/80 text-emerald-100 shadow-[0_0_10px_rgba(16,185,129,0.15)]'
-                        : isAtCapacity && !allowExtraWithCpCost
-                          ? 'bg-slate-900/40 border-slate-800/80 text-slate-400 hover:border-slate-700'
-                          : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:bg-slate-800/70'
-                    }`}
-                  >
-                    <div className="flex flex-col gap-0.5 flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <FolioTooltip
-                          title={trait.name}
-                          badge={trait.tier || trait.classification || 'Trait'}
-                          badgeColor={trait.tier === 'Elite' ? 'purple' : trait.tier === 'Advanced' ? 'sky' : 'emerald'}
-                          description={trait.description || 'No description provided.'}
-                          formula={trait.mechanic ? `[${trait.mechanic}]` : undefined}
-                          modifiers={traitMods}
-                          rules={trait.rules || trait.rule}
-                          notes={trait.notes || trait.note}
-                          showInfoIcon={true}
-                        >
-                          <span className={`font-bold ${isSelected ? 'text-emerald-200' : 'text-slate-100'}`}>
-                            {trait.name}
-                          </span>
-                        </FolioTooltip>
-
-                        <span className={`text-[9px] px-1.5 py-0.2 rounded font-mono border shrink-0 ${tierColor}`}>
-                          {trait.tier}
-                        </span>
-
-                        {trait.classification && (
-                          <span className="text-[9px] px-1.5 py-0.2 rounded font-mono bg-slate-950 border border-slate-800 text-slate-400 shrink-0 hidden sm:inline-block">
-                            {trait.classification}
-                          </span>
-                        )}
-
-                        {allowExtraWithCpCost && !isSelected && selectedCount >= maxSelectable && (
-                          <span className="text-[9px] px-1.5 py-0.2 rounded font-mono bg-amber-950/80 border border-amber-500/60 text-amber-300 font-bold shrink-0">
-                            +{extraCpCost} CP
-                          </span>
-                        )}
-                      </div>
-
-                      {trait.description && (
-                        <p className="text-[11px] text-slate-300 leading-snug">
-                          {trait.description}
-                        </p>
-                      )}
-                      {trait.mechanic && (
-                        <p className="text-[10px] font-mono text-emerald-400/90 leading-snug">
-                          [{trait.mechanic}]
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="shrink-0 flex items-center pt-0.5">
-                      <div className={`w-4 h-4 rounded flex items-center justify-center border transition-colors ${
-                        isSelected
-                          ? 'bg-emerald-500 border-emerald-400 text-slate-950'
-                          : 'bg-slate-950 border-slate-700 text-transparent'
-                      }`}>
-                        <Check size={12} strokeWidth={3} />
-                      </div>
-                    </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </div>
+        )
       )}
     </div>
   );
@@ -1975,10 +2215,12 @@ export const SkillPoolRankPulldown = ({
   onUpdateRank,
   onRemoveSkill,
   colorTheme = 'emerald',
-  subtitle = ''
+  subtitle = '',
+  presentation = 'inline'
 }) => {
-  // Start open if there are remaining SP to allocate
+  // Start collapsed for modal presentation; inline expands automatically when SP remains
   const [isOpen, setIsOpen] = useState(() => {
+    if (presentation === 'modal') return false;
     const initialSpent = Object.values(allocatedSkills || {}).reduce((acc, rank) => acc + (parseInt(rank, 10) || 0), 0);
     return initialSpent < maxSP;
   });
@@ -1987,12 +2229,13 @@ export const SkillPoolRankPulldown = ({
     return (recommendedSkills && recommendedSkills.length > 0) ? 'recommended' : 'all';
   });
   const [activeGroupFilter, setActiveGroupFilter] = useState('All');
+  const [sortBy, setSortBy] = useState('name-asc');
   const theme = THEME_STYLES[colorTheme] || THEME_STYLES.emerald;
   const dropdownRef = useRef(null);
 
   const skillCatalog = useMemo(() => {
     const raw = allSkills?.length > 0 ? allSkills : ALL_CANONICAL_SKILLS;
-    return raw.map(normalizeSkillRecord);
+    return buildNormalizedSkillsCatalog(raw, { includeSkillGroups: false }).map(normalizeSkillRecord);
   }, [allSkills]);
 
   // Calculate total spent SP
@@ -2053,11 +2296,31 @@ export const SkillPoolRankPulldown = ({
         recMl.includes(query) ||
         (item.description && item.description.toLowerCase().includes(query))
       );
+    }).sort((a, b) => {
+      const aName = a.name || a.title || '';
+      const bName = b.name || b.title || '';
+      if (sortBy === 'name-desc') return identityCollator.compare(bName, aName);
+      if (sortBy === 'group') {
+        const gCmp = identityCollator.compare(a.groupLabel || a.group || '', b.groupLabel || b.group || '');
+        if (gCmp !== 0) return gCmp;
+      } else if (sortBy === 'allocated') {
+        const aRank = parseInt(allocatedSkills[aName], 10) || 0;
+        const bRank = parseInt(allocatedSkills[bName], 10) || 0;
+        if (aRank !== bRank) return bRank - aRank;
+      }
+      return identityCollator.compare(aName, bName);
     });
-  }, [viewMode, recommendedItems, skillCatalog, searchQuery, activeGroupFilter]);
+  }, [viewMode, recommendedItems, skillCatalog, searchQuery, activeGroupFilter, sortBy, allocatedSkills]);
 
-  // Click outside to close
+  const sortedAllocatedEntries = useMemo(() => {
+    return Object.entries(allocatedSkills || {})
+      .filter(([_, rank]) => (parseInt(rank, 10) || 0) > 0)
+      .sort(([aName], [bName]) => identityCollator.compare(aName, bName));
+  }, [allocatedSkills]);
+
+  // Click outside to close inline tray
   useEffect(() => {
+    if (presentation === 'modal') return undefined;
     const handleClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setIsOpen(false);
@@ -2067,50 +2330,278 @@ export const SkillPoolRankPulldown = ({
       document.addEventListener('mousedown', handleClickOutside);
     }
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isOpen]);
+  }, [isOpen, presentation]);
 
   // If maxSP is 0 or nil and nothing is allocated, do not render
   if ((!maxSP || maxSP <= 0) && (!allocatedSkills || Object.keys(allocatedSkills).length === 0)) {
     return null;
   }
 
+  const spBadge = (
+    <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
+      spRemaining === 0
+        ? 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300'
+        : 'bg-slate-900 border-slate-700 text-cyan-300'
+    }`}>
+      {spentSP} / {maxSP} SP Spent ({spRemaining} SP Left)
+    </span>
+  );
+
+  const skillTrayBody = (
+    <>
+      {packageNotes.length > 0 && (
+        <div className="p-2 rounded-lg bg-sky-950/40 border border-sky-500/40 flex items-start gap-2 text-xs text-sky-200">
+          <Layers className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <span className="font-bold text-[10px] uppercase tracking-wider text-sky-300 block">
+              Package Group Requirements:
+            </span>
+            <p className="text-[11px] text-slate-300">
+              {packageNotes.join(' • ')}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Header Controls: Search, Mode Switch, Sort */}
+      <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="relative flex-1 min-w-[180px]">
+          <input
+            type="text"
+            autoFocus={presentation === 'modal'}
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            placeholder={viewMode === 'recommended' ? `Search ${recommendedItems.length} candidate skills...` : 'Search all skills...'}
+            className="w-full bg-slate-900 border border-slate-700 rounded px-7 py-1.5 text-xs text-white placeholder-slate-500 focus:border-emerald-400 outline-none font-mono"
+          />
+          <Search size={12} className="absolute left-2.5 top-2.5 text-slate-500" />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="absolute right-2 top-2 text-slate-500 hover:text-white text-xs cursor-pointer"
+            >✕</button>
+          )}
+        </div>
+
+        <label className="flex items-center gap-1 text-[10px] font-mono text-slate-400">
+          <ArrowUpDown size={11} className="text-slate-500" />
+          <select
+            value={sortBy}
+            onChange={e => setSortBy(e.target.value)}
+            aria-label="Sort skills"
+            className="bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-[10px] text-slate-200 font-mono outline-none"
+          >
+            <option value="name-asc">Name (A-Z)</option>
+            <option value="name-desc">Name (Z-A)</option>
+            <option value="group">Category</option>
+            <option value="allocated">Allocated First</option>
+          </select>
+        </label>
+
+        {/* Mode Switcher */}
+        <div className="flex border border-slate-800 rounded bg-slate-900 p-0.5 shrink-0 text-[10px] font-mono">
+          <button
+            type="button"
+            onClick={() => { setViewMode('recommended'); setActiveGroupFilter('All'); }}
+            className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+              viewMode === 'recommended' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            Recommended ({recommendedItems.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => { setViewMode('all'); setActiveGroupFilter('All'); }}
+            className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+              viewMode === 'all' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            All Skills ({skillCatalog.length})
+          </button>
+        </div>
+      </div>
+
+      {/* Group Filter Chips */}
+      {skillCategoryChips.length > 1 && (
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-[10px] font-mono no-scrollbar shrink-0">
+          <Filter size={11} className="text-slate-500 shrink-0" />
+          {skillCategoryChips.map(grp => (
+            <button
+              key={grp}
+              type="button"
+              onClick={() => setActiveGroupFilter(grp)}
+              className={`px-2 py-0.5 rounded-full border transition-all shrink-0 cursor-pointer ${
+                activeGroupFilter === grp
+                  ? 'bg-emerald-500/30 border-emerald-400 text-emerald-200 font-bold shadow-[0_0_8px_rgba(16,185,129,0.3)]'
+                  : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+              }`}
+            >
+              {grp}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Skill Items List */}
+      <div className="space-y-1.5 flex-1">
+        {displayedItems.length === 0 ? (
+          <div className="p-4 text-center text-xs text-slate-500 font-mono">
+            No matching skills found.
+          </div>
+        ) : (
+          displayedItems.map((sk) => {
+            const sName = sk.name || sk.title;
+            const allocatedRank = parseInt(allocatedSkills[sName], 10) || 0;
+            const canAdd = spRemaining > 0 && allocatedRank < 11;
+            const canSub = allocatedRank > 0;
+            const grpBadge = sk.groupLabel || sk.subcategory || sk.group;
+
+            return (
+              <div
+                key={sName}
+                className={`p-2 rounded-lg border text-xs transition-all flex items-center justify-between gap-2 ${
+                  allocatedRank > 0
+                    ? 'bg-emerald-950/60 border-emerald-400/80 text-emerald-100 shadow-[0_0_10px_rgba(16,185,129,0.15)]'
+                    : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:bg-slate-800/70'
+                }`}
+              >
+                <div className="flex items-start gap-2 flex-1 min-w-0">
+                  {presentation === 'modal' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (allocatedRank > 0) {
+                          onRemoveSkill && onRemoveSkill(sName);
+                        } else if (spRemaining > 0) {
+                          onUpdateRank && onUpdateRank(sName, 1, 1);
+                        }
+                      }}
+                      disabled={allocatedRank === 0 && spRemaining <= 0}
+                      aria-label={allocatedRank > 0 ? `Remove ${sName}` : `Select ${sName}`}
+                      className={`mt-0.5 w-4 h-4 rounded flex items-center justify-center border shrink-0 transition-colors cursor-pointer disabled:opacity-40 ${
+                        allocatedRank > 0
+                          ? 'bg-emerald-500 border-emerald-400 text-slate-950'
+                          : 'bg-slate-950 border-slate-700 text-transparent hover:border-emerald-500/60'
+                      }`}
+                    >
+                      <Check size={12} strokeWidth={3} />
+                    </button>
+                  )}
+
+                  <div className="space-y-0.5 flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className={`font-bold truncate ${allocatedRank > 0 ? 'text-emerald-200' : 'text-slate-200'}`}>
+                        {sName}
+                      </span>
+                      {grpBadge && (
+                        <span className="text-[9px] px-1.5 py-0.2 rounded font-mono bg-slate-950 border border-slate-800 text-slate-400">
+                          {grpBadge}
+                        </span>
+                      )}
+                      {allocatedRank > 6 && (
+                        <span
+                          className="text-[9px] px-1 py-0.2 rounded bg-amber-950/70 border border-amber-500/50 text-amber-300 font-mono"
+                          title="Recommended creation limit is Rank 6 (Trained/Professional). Rank 7-11 allowed for specialized persona concept."
+                        >
+                          Specialized (R{allocatedRank})
+                        </span>
+                      )}
+                    </div>
+                    {sk.description && (
+                      <p className="text-[10px] text-slate-400 line-clamp-1 leading-relaxed">
+                        {sk.description}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Rank Stepper Controls */}
+                <div className="flex items-center gap-1 shrink-0">
+                  {spRemaining >= 5 && (allocatedRank + 5 <= 11) && (
+                    <button
+                      type="button"
+                      onClick={() => onUpdateRank && onUpdateRank(sName, allocatedRank + 5, 5)}
+                      className="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-emerald-700 text-[9px] font-mono text-emerald-300 font-bold border border-slate-700 transition-colors cursor-pointer"
+                      title="Allocate +5 SP"
+                    >
+                      +5
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    disabled={!canSub}
+                    onClick={() => {
+                      if (allocatedRank > 1) {
+                        onUpdateRank && onUpdateRank(sName, allocatedRank - 1, -1);
+                      } else {
+                        onRemoveSkill && onRemoveSkill(sName);
+                      }
+                    }}
+                    className="w-5 h-5 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-30 disabled:cursor-not-allowed text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs cursor-pointer"
+                    title="Reduce 1 rank"
+                  >
+                    <Minus size={10} />
+                  </button>
+
+                  <span className="w-6 text-center font-mono font-bold text-xs text-emerald-300">
+                    {allocatedRank > 0 ? `+${allocatedRank}` : '0'}
+                  </span>
+
+                  <button
+                    type="button"
+                    disabled={!canAdd}
+                    onClick={() => onUpdateRank && onUpdateRank(sName, allocatedRank + 1, 1)}
+                    className={`w-5 h-5 rounded disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center font-bold text-xs cursor-pointer ${
+                      canAdd ? theme.btn : 'bg-slate-800 text-slate-500'
+                    }`}
+                    title={allocatedRank >= 11 ? "Creation Cap reached (Max Rank 11)" : "Add 1 rank"}
+                  >
+                    <Plus size={10} />
+                  </button>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+    </>
+  );
+
   return (
     <div className="space-y-1.5" ref={dropdownRef}>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
           <BookOpen size={12} className={theme.text} />
           <span>{title}</span>
           {subtitle && <span className="text-slate-500 font-normal">({subtitle})</span>}
         </span>
-        <div className="flex items-center gap-2">
-          <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
-            spRemaining === 0
-              ? 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300'
-              : 'bg-slate-900 border-slate-700 text-cyan-300'
-          }`}>
-            {spentSP} / {maxSP} SP Spent ({spRemaining} SP Left)
-          </span>
+        <div className="flex items-center gap-2 shrink-0">
+          {spBadge}
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase font-bold border transition-all flex items-center gap-1 cursor-pointer ${
-              isOpen ? 'bg-slate-800 border-slate-600 text-white' : `${theme.bg} ${theme.border} ${theme.text} hover:text-white`
+            className={`px-2.5 py-0.5 rounded text-[10px] font-mono uppercase font-bold border transition-all flex items-center gap-1 cursor-pointer ${
+              isOpen && presentation !== 'modal'
+                ? 'bg-slate-800 border-slate-600 text-white'
+                : `${theme.bg} ${theme.border} ${theme.text} hover:text-white`
             }`}
           >
-            <span>{isOpen ? 'Close' : 'Allocate'}</span>
-            {isOpen ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+            <span>{presentation === 'modal' ? 'Allocate Skills' : (isOpen ? 'Close' : 'Allocate')}</span>
+            {presentation === 'modal' ? <Plus size={11} /> : (isOpen ? <ChevronUp size={12} /> : <ChevronDown size={12} />)}
           </button>
         </div>
       </div>
 
       {/* Allocated Skills Display */}
       <div className="flex flex-wrap gap-1.5 min-h-[26px]">
-        {Object.entries(allocatedSkills).filter(([_, rank]) => (parseInt(rank, 10) || 0) > 0).length === 0 ? (
+        {sortedAllocatedEntries.length === 0 ? (
           <span className="text-[10px] text-slate-500 italic py-0.5">
             No skill ranks allocated yet ({maxSP} SP pool available).
           </span>
         ) : (
-          Object.entries(allocatedSkills).filter(([_, rank]) => (parseInt(rank, 10) || 0) > 0).map(([sName, rank]) => {
+          sortedAllocatedEntries.map(([sName, rank]) => {
             const numRank = parseInt(rank, 10) || 0;
             return (
               <div
@@ -2124,7 +2615,7 @@ export const SkillPoolRankPulldown = ({
                     type="button"
                     disabled={spRemaining < 1 || numRank >= 11}
                     onClick={() => onUpdateRank && onUpdateRank(sName, numRank + 1, 1)}
-                    className="text-cyan-400 hover:text-cyan-200 disabled:opacity-30 disabled:cursor-not-allowed font-bold px-0.5"
+                    className="text-cyan-400 hover:text-cyan-200 disabled:opacity-30 disabled:cursor-not-allowed font-bold px-0.5 cursor-pointer"
                     title={numRank >= 11 ? "Creation cap reached (Rank 11)" : "Add 1 rank"}
                   >
                     +
@@ -2138,7 +2629,7 @@ export const SkillPoolRankPulldown = ({
                         onRemoveSkill && onRemoveSkill(sName);
                       }
                     }}
-                    className="text-red-400 hover:text-red-200 font-bold px-0.5"
+                    className="text-red-400 hover:text-red-200 font-bold px-0.5 cursor-pointer"
                     title="Reduce 1 rank"
                   >
                     -
@@ -2146,7 +2637,7 @@ export const SkillPoolRankPulldown = ({
                   <button
                     type="button"
                     onClick={() => onRemoveSkill && onRemoveSkill(sName)}
-                    className="text-slate-500 hover:text-red-400 font-bold ml-0.5"
+                    className="text-slate-500 hover:text-red-400 font-bold ml-0.5 cursor-pointer"
                     title="Remove skill"
                   >
                     <X size={10} />
@@ -2158,188 +2649,23 @@ export const SkillPoolRankPulldown = ({
         )}
       </div>
 
-      {/* Pulldown Tray */}
-      {isOpen && (
-        <div className="p-3 bg-slate-950 border border-slate-700 rounded-lg space-y-2.5 shadow-2xl animate-in fade-in-50 duration-100 mt-1 flex flex-col">
-          {/* Package Requirement Banner */}
-          {packageNotes.length > 0 && (
-            <div className="p-2 rounded-lg bg-sky-950/40 border border-sky-500/40 flex items-start gap-2 text-xs text-sky-200">
-              <Layers className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-              <div className="space-y-0.5">
-                <span className="font-bold text-[10px] uppercase tracking-wider text-sky-300 block">
-                  Package Group Requirements:
-                </span>
-                <p className="text-[11px] text-slate-300">
-                  {packageNotes.join(' • ')}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* Header Controls: Search & Mode Switch */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="relative flex-1">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                placeholder={viewMode === 'recommended' ? `Search ${recommendedItems.length} candidate skills...` : 'Search all skills...'}
-                className="w-full bg-slate-900 border border-slate-700 rounded px-7 py-1 text-xs text-white placeholder-slate-500 focus:border-emerald-400 outline-none font-mono"
-              />
-              <Search size={12} className="absolute left-2.5 top-2 text-slate-500" />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2 top-1.5 text-slate-500 hover:text-white text-xs"
-                >✕</button>
-              )}
-            </div>
-
-            {/* Mode Switcher */}
-            <div className="flex border border-slate-800 rounded bg-slate-900 p-0.5 shrink-0 text-[10px] font-mono">
-              <button
-                type="button"
-                onClick={() => { setViewMode('recommended'); setActiveGroupFilter('All'); }}
-                className={`px-2 py-0.5 rounded transition-colors ${
-                  viewMode === 'recommended' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Recommended ({recommendedItems.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => { setViewMode('all'); setActiveGroupFilter('All'); }}
-                className={`px-2 py-0.5 rounded transition-colors ${
-                  viewMode === 'all' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                All Skills ({skillCatalog.length})
-              </button>
-            </div>
+      {presentation === 'modal' ? (
+        <PoolMultiSelectDialog
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+          title={title}
+          subtitle={subtitle || `${maxSP} SP pool available • Rank 11 creation cap`}
+          badgeContent={spBadge}
+          theme={theme}
+        >
+          {skillTrayBody}
+        </PoolMultiSelectDialog>
+      ) : (
+        isOpen && (
+          <div className="p-3 bg-slate-950 border border-slate-700 rounded-lg space-y-2.5 shadow-2xl animate-in fade-in-50 duration-100 mt-1 flex flex-col">
+            {skillTrayBody}
           </div>
-
-          {/* Group Filter Chips */}
-          {skillCategoryChips.length > 1 && (
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-[10px] font-mono no-scrollbar shrink-0">
-              <Filter size={11} className="text-slate-500 shrink-0" />
-              {skillCategoryChips.map(grp => (
-                <button
-                  key={grp}
-                  type="button"
-                  onClick={() => setActiveGroupFilter(grp)}
-                  className={`px-2 py-0.5 rounded-full border transition-all shrink-0 cursor-pointer ${
-                    activeGroupFilter === grp
-                      ? 'bg-emerald-500/30 border-emerald-400 text-emerald-200 font-bold shadow-[0_0_8px_rgba(16,185,129,0.3)]'
-                      : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
-                  }`}
-                >
-                  {grp}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Skill Items List */}
-          <div className="space-y-1.5 flex-1">
-            {displayedItems.length === 0 ? (
-              <div className="p-4 text-center text-xs text-slate-500 font-mono">
-                No matching skills found.
-              </div>
-            ) : (
-              displayedItems.map((sk) => {
-                const sName = sk.name || sk.title;
-                const allocatedRank = parseInt(allocatedSkills[sName], 10) || 0;
-                const canAdd = spRemaining > 0 && allocatedRank < 11;
-                const canSub = allocatedRank > 0;
-                const grpBadge = sk.groupLabel || sk.subcategory || sk.group;
-
-                return (
-                  <div
-                    key={sName}
-                    className={`p-2 rounded-lg border text-xs transition-all flex items-center justify-between gap-2 ${
-                      allocatedRank > 0
-                        ? 'bg-emerald-950/60 border-emerald-400/80 text-emerald-100 shadow-[0_0_10px_rgba(16,185,129,0.15)]'
-                        : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:bg-slate-800/70'
-                    }`}
-                  >
-                    <div className="space-y-0.5 flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className={`font-bold truncate ${allocatedRank > 0 ? 'text-emerald-200' : 'text-slate-200'}`}>
-                          {sName}
-                        </span>
-                        {grpBadge && (
-                          <span className="text-[9px] px-1.5 py-0.2 rounded font-mono bg-slate-950 border border-slate-800 text-slate-400">
-                            {grpBadge}
-                          </span>
-                        )}
-                        {allocatedRank > 6 && (
-                          <span
-                            className="text-[9px] px-1 py-0.2 rounded bg-amber-950/70 border border-amber-500/50 text-amber-300 font-mono"
-                            title="Recommended creation limit is Rank 6 (Trained/Professional). Rank 7-11 allowed for specialized persona concept."
-                          >
-                            Specialized (R{allocatedRank})
-                          </span>
-                        )}
-                      </div>
-                      {sk.description && (
-                        <p className="text-[10px] text-slate-400 line-clamp-1 leading-relaxed">
-                          {sk.description}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Rank Stepper Controls */}
-                    <div className="flex items-center gap-1 shrink-0">
-                      {/* Quick +5 button if enough SP and under Rank 11 cap */}
-                      {spRemaining >= 5 && (allocatedRank + 5 <= 11) && (
-                        <button
-                          type="button"
-                          onClick={() => onUpdateRank && onUpdateRank(sName, allocatedRank + 5, 5)}
-                          className="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-emerald-700 text-[9px] font-mono text-emerald-300 font-bold border border-slate-700 transition-colors cursor-pointer"
-                          title="Allocate +5 SP"
-                        >
-                          +5
-                        </button>
-                      )}
-
-                      <button
-                        type="button"
-                        disabled={!canSub}
-                        onClick={() => {
-                          if (allocatedRank > 1) {
-                            onUpdateRank && onUpdateRank(sName, allocatedRank - 1, -1);
-                          } else {
-                            onRemoveSkill && onRemoveSkill(sName);
-                          }
-                        }}
-                        className="w-5 h-5 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-30 disabled:cursor-not-allowed text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs cursor-pointer"
-                        title="Reduce 1 rank"
-                      >
-                        <Minus size={10} />
-                      </button>
-
-                      <span className="w-6 text-center font-mono font-bold text-xs text-emerald-300">
-                        {allocatedRank > 0 ? `+${allocatedRank}` : '0'}
-                      </span>
-
-                      <button
-                        type="button"
-                        disabled={!canAdd}
-                        onClick={() => onUpdateRank && onUpdateRank(sName, allocatedRank + 1, 1)}
-                        className={`w-5 h-5 rounded disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center font-bold text-xs cursor-pointer ${
-                          canAdd ? theme.btn : 'bg-slate-800 text-slate-500'
-                        }`}
-                        title={allocatedRank >= 11 ? "Creation Cap reached (Max Rank 11)" : "Add 1 rank"}
-                      >
-                        <Plus size={10} />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </div>
+        )
       )}
     </div>
   );

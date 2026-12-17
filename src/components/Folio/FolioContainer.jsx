@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useDBM } from '../../context/DBMContext';
 import { useFolio } from '../../context/FolioContext';
+import { resolveCanonicalOrCortexSkill } from '../../data/skillsData';
 import { useDice } from '../../context/DiceContext';
 import { Lock, Unlock, Copy, AlertTriangle, ShieldCheck, FileText, CheckCircle2, Save, PanelLeftOpen, PanelLeftClose } from 'lucide-react';
 import { Toast } from '../UI/Toast';
@@ -52,6 +54,7 @@ const FolioContainer = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { currentUser, userHandle, confirmLogout, loginWithGoogle } = useAuth();
+  const { dbData } = useDBM() || {};
   const confirm = useConfirm();
   const { openDiceRoller, isDiceOpen, closeDiceRoller } = useDice();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -494,28 +497,31 @@ const FolioContainer = () => {
         updateField(key, name);
       }
     } else if (key === 'skills' || key === 'skill') {
-      const cleanName = typeof taggedData === 'object' ? (taggedData.name || taggedData.title || '') : taggedData;
-      const skillGroup = taggedData.group || taggedData.type || 'physical';
-      const id = taggedData.id || `${skillGroup}-${cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+      const resolved = resolveCanonicalOrCortexSkill(taggedData, dbData?.skills);
+      const cleanName = resolved?.name || (typeof taggedData === 'object' ? (taggedData.name || taggedData.title || '') : taggedData);
+      const skillGroup = resolved?.group || taggedData.group || taggedData.type || 'physical';
+      const id = String(resolved?.id || taggedData.id || `${skillGroup}-${cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`).replace(/^skill[-_]/i, '');
       const cleanId = id.replace(/^[a-z]+-/, '');
-      const existingRank = characterData?.[`skill-${id}-rank`] !== undefined 
-        ? characterData[`skill-${id}-rank`] 
-        : (characterData?.[`skill-${cleanId}-rank`] !== undefined 
-          ? characterData[`skill-${cleanId}-rank`] 
-          : (taggedData.rank !== undefined ? parseInt(taggedData.rank, 10) : 1));
+      const v6Id = resolved?.v6_id || taggedData.v6_id;
+      const existingRank = characterData?.[`skill-${id}-rank`] !== undefined
+        ? characterData[`skill-${id}-rank`]
+        : (v6Id && characterData?.[`skill-${v6Id}-rank`] !== undefined
+          ? characterData[`skill-${v6Id}-rank`]
+          : (characterData?.[`skill-${cleanId}-rank`] !== undefined
+            ? characterData[`skill-${cleanId}-rank`]
+            : (taggedData.rank !== undefined ? parseInt(taggedData.rank, 10) : 1)));
 
       handleAddSkill({
         name: cleanName,
         id,
         group: skillGroup,
-        subcategory: taggedData.subcategory || taggedData.subtype || 'General',
-        baseAttr: taggedData.baseAttr || characterData?.[`skill-${id}-base`] || characterData?.[`skill-${cleanId}-base`] || 'attr-strength',
+        subcategory: resolved?.subcategory || taggedData.subcategory || taggedData.subtype || 'General',
+        baseAttr: taggedData.baseAttr || resolved?.baseAttr || characterData?.[`skill-${id}-base`] || characterData?.[`skill-${cleanId}-base`] || 'attr-strength',
         rank: existingRank
       });
 
       if (taggedData.description) {
         updateField(`skill-${id}-description`, taggedData.description);
-        if (cleanId !== id) updateField(`skill-${cleanId}-description`, taggedData.description);
       }
 
       showToast({
@@ -733,7 +739,7 @@ const FolioContainer = () => {
     } else {
       handleAddItem(key, taggedData);
     }
-  }, [updateField, handleAddItem, handleUpdateItem, handleAddSkill, userHandle, currentUser, applyArchetypeChassis, applySpeciesAdjustments, characterData]);
+  }, [updateField, handleAddItem, handleUpdateItem, handleAddSkill, userHandle, currentUser, applyArchetypeChassis, applySpeciesAdjustments, characterData, dbData?.skills]);
 
   // Handle Delete from Asset Modal
   const handleDeleteAssetItem = useCallback((key, index = null, itemData = null) => {
@@ -808,15 +814,16 @@ const FolioContainer = () => {
         updateField(key, name);
       }
     } else if (key === 'skills' || key === 'skill') {
-      const cleanName = typeof value === 'object' ? (value.name || value.title || '') : value;
-      const skillGroup = value.group || value.type || 'physical';
-      const id = value.id || `${skillGroup}-${cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+      const resolved = resolveCanonicalOrCortexSkill(value, dbData?.skills);
+      const cleanName = resolved?.name || (typeof value === 'object' ? (value.name || value.title || '') : value);
+      const skillGroup = resolved?.group || value.group || value.type || 'physical';
+      const id = String(resolved?.id || value.id || `${skillGroup}-${cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`).replace(/^skill[-_]/i, '');
       handleAddSkill({
         name: cleanName,
         id,
         group: skillGroup,
-        subcategory: value.subcategory || value.subtype || 'General',
-        baseAttr: value.baseAttr || 'attr-strength',
+        subcategory: resolved?.subcategory || value.subcategory || value.subtype || 'General',
+        baseAttr: value.baseAttr || resolved?.baseAttr || 'attr-strength',
         rank: parseInt(value.rank, 10) || 1
       });
     } else if (key === 'disciplines' || key === 'awakened') {
@@ -867,7 +874,7 @@ const FolioContainer = () => {
       const itemObj = attachCreatorTag(rawObj, userHandle, currentUser);
       handleAddItem(key, itemObj);
     }
-  }, [updateField, handleAddItem, handleAddSkill, userHandle, currentUser, applyArchetypeChassis, applyIdentitySelection, applySpeciesAdjustments, confirm]);
+  }, [updateField, handleAddItem, handleAddSkill, userHandle, currentUser, applyArchetypeChassis, applyIdentitySelection, applySpeciesAdjustments, confirm, dbData?.skills]);
 
   const onFileChange = (e) => {
     const file = e.target.files?.[0];

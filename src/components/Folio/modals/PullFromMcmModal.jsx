@@ -11,6 +11,12 @@ import {
   DESIGNATIONS,
   SPECIES_SIZES
 } from '../../../constants';
+import { DEFAULT_SPECIES, SPECIES_LINEAGES, resolveSpeciesLineageName } from '../../../data/speciesData';
+import { DEFAULT_ARCHETYPES } from '../../../data/archetypesData';
+import { DEFAULT_OCCUPATIONS } from '../../../data/occupationsData';
+import { DEFAULT_ORIGINS } from '../../../data/originsData';
+import { DEFAULT_FACTIONS } from '../../../data/factionsData';
+import { findCanonicalCatalogItem } from '../../../engines/tangentIdentityEngine';
 import { calculateNPCCombatBlock } from '../../../engines/tangentEntityEngines';
 import {
   convertMcmToFolioPersona,
@@ -23,6 +29,73 @@ import {
   Search, Shield, Zap, Heart, Crosshair, Activity,
   UserCheck, Sparkles, Lock, Edit3, Plus, UploadCloud, Cpu
 } from 'lucide-react';
+
+const mcmCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+
+const dedupeAndSortCatalog = (defaultItems = [], liveItems = []) => {
+  const entries = new Set();
+  const byId = new Map();
+  const byNormName = new Map();
+
+  const register = (item, preferName = false) => {
+    if (!item || typeof item !== 'object' || item.status === 'deprecated_v5') return;
+    const rawName = String(item.name || item.title || item.id || '').trim();
+    const normName = rawName.toLowerCase().replace(/\s+/g, ' ');
+    const ids = [item.id, item.v6_id, item.v5_id]
+      .filter(Boolean)
+      .map(v => String(v).trim().toLowerCase());
+    if (!normName && ids.length === 0) return;
+
+    let existing = normName ? byNormName.get(normName) : null;
+    if (!existing) {
+      for (const idKey of ids) {
+        if (byId.has(idKey)) {
+          existing = byId.get(idKey);
+          break;
+        }
+      }
+    }
+
+    if (!existing) {
+      const next = { ...item, name: rawName };
+      entries.add(next);
+      if (normName) byNormName.set(normName, next);
+      ids.forEach(idKey => byId.set(idKey, next));
+      return;
+    }
+
+    const merged = {
+      ...existing,
+      ...item,
+      name: preferName ? (rawName || existing.name) : (existing.name || rawName)
+    };
+    entries.delete(existing);
+    entries.add(merged);
+    if (normName) byNormName.set(normName, merged);
+    const oldNorm = String(existing.name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    if (oldNorm) byNormName.set(oldNorm, merged);
+    [existing.id, existing.v6_id, existing.v5_id, ...ids]
+      .filter(Boolean)
+      .forEach(idKey => byId.set(String(idKey).trim().toLowerCase(), merged));
+  };
+
+  (Array.isArray(defaultItems) ? defaultItems : []).forEach(i => register(i, false));
+  (Array.isArray(liveItems) ? liveItems : []).forEach(i => register(i, true));
+
+  return Array.from(entries).sort((a, b) =>
+    mcmCollator.compare(a.name || a.title || a.id || '', b.name || b.title || b.id || '')
+  );
+};
+
+const groupCatalogBy = (items = [], getGroup) => {
+  const groups = new Map();
+  items.forEach((item) => {
+    const grp = getGroup(item) || 'General';
+    if (!groups.has(grp)) groups.set(grp, []);
+    groups.get(grp).push(item);
+  });
+  return Array.from(groups.entries()).sort(([a], [b]) => mcmCollator.compare(a, b));
+};
 
 export const PullFromMcmModal = ({
   isOpen,
@@ -43,20 +116,77 @@ export const PullFromMcmModal = ({
   const [designationFilter, setDesignationFilter] = useState('ALL');
   const [selectedId, setSelectedId] = useState(null);
 
-  // Quick-Forge state
+  // Deduplicated canonical Competency Roles (excludes PascalCase backward-compat alias properties)
+  const canonicalCompetencyRoles = useMemo(
+    () => Object.entries(COMPETENCY_ROLES).filter(([k, r]) => r && r.id === k),
+    []
+  );
+
+  // Live Omnicortex catalogs for the 5 Identity Pillars
+  const speciesCatalog = useMemo(
+    () => dedupeAndSortCatalog(DEFAULT_SPECIES, dbData?.species),
+    [dbData?.species]
+  );
+  const archetypesCatalog = useMemo(
+    () => dedupeAndSortCatalog(DEFAULT_ARCHETYPES, dbData?.archetypes),
+    [dbData?.archetypes]
+  );
+  const occupationsCatalog = useMemo(
+    () => dedupeAndSortCatalog(DEFAULT_OCCUPATIONS, dbData?.occupations),
+    [dbData?.occupations]
+  );
+  const originsCatalog = useMemo(
+    () => dedupeAndSortCatalog(DEFAULT_ORIGINS, dbData?.origins),
+    [dbData?.origins]
+  );
+  const factionsCatalog = useMemo(
+    () => dedupeAndSortCatalog(DEFAULT_FACTIONS, dbData?.factions),
+    [dbData?.factions]
+  );
+
+  const activeLineages = dbData?.species_lineage?.length ? dbData.species_lineage : SPECIES_LINEAGES;
+
+  const groupedSpecies = useMemo(
+    () => groupCatalogBy(speciesCatalog, s => resolveSpeciesLineageName(s, activeLineages) || s.parent_species || s.lineage || 'Independent Xenotypes'),
+    [speciesCatalog, activeLineages]
+  );
+  const groupedArchetypes = useMemo(
+    () => groupCatalogBy(archetypesCatalog, a => a.sphere || 'Archetypes'),
+    [archetypesCatalog]
+  );
+  const groupedOccupations = useMemo(
+    () => groupCatalogBy(occupationsCatalog, o => o.field || o.category_type || 'General Careers'),
+    [occupationsCatalog]
+  );
+  const groupedOrigins = useMemo(
+    () => groupCatalogBy(originsCatalog, o => o.habitat || o.origin_type || o.environment_type || 'Homeworlds'),
+    [originsCatalog]
+  );
+  const groupedFactions = useMemo(
+    () => groupCatalogBy(factionsCatalog, f => f.faction_classification || f.faction_type || 'Factions & Organizations'),
+    [factionsCatalog]
+  );
+
+  // Quick-Forge state (defaults aligned to live Cortex assets & valid COMPETENCY_ROLES/BOSS_TYPES keys)
   const [qfName, setQfName] = useState('Vanguard Operative');
   const [qfTier, setQfTier] = useState(2);
   const [qfDesignation, setQfDesignation] = useState('Adversary');
-  const [qfRole, setQfRole] = useState('SOLDIER');
-  const [qfBossType, setQfBossType] = useState('STANDARD');
-  const [qfSize, setQfSize] = useState('Medium');
-  const [qfSpecies, setQfSpecies] = useState('Human');
-  const [qfArchetype, setQfArchetype] = useState('Warrior');
-  const [qfOccupation, setQfOccupation] = useState('Mercenary');
-  const [qfOrigin, setQfOrigin] = useState('Frontier Colony');
-  const [qfFaction, setQfFaction] = useState('Independent');
-  const [qfWeapon, setQfWeapon] = useState('');
-  const [qfArmor, setQfArmor] = useState('');
+  const [qfRole, setQfRole] = useState('Tank');
+  const [qfBossType, setQfBossType] = useState('Standard');
+  const [qfSize] = useState('Medium');
+  const [qfSpecies, setQfSpecies] = useState(
+    () => findCanonicalCatalogItem('species', 'Human (Base)', { species: DEFAULT_SPECIES })?.name || DEFAULT_SPECIES[0]?.name || ''
+  );
+  const [qfArchetype, setQfArchetype] = useState('');
+  const [qfOccupation, setQfOccupation] = useState(
+    () => findCanonicalCatalogItem('occupations', 'Soldier', { occupations: DEFAULT_OCCUPATIONS })?.name || DEFAULT_OCCUPATIONS[0]?.name || ''
+  );
+  const [qfOrigin, setQfOrigin] = useState(
+    () => findCanonicalCatalogItem('origins', 'Colony', { origins: DEFAULT_ORIGINS })?.name || DEFAULT_ORIGINS[0]?.name || ''
+  );
+  const [qfFaction, setQfFaction] = useState('');
+  const [qfWeapon] = useState('');
+  const [qfArmor] = useState('');
 
   // Combine Omnicortex modular_characters + Story MCM Personas
   const mcmCatalog = useMemo(() => {
@@ -102,7 +232,7 @@ export const PullFromMcmModal = ({
         id,
         name: item.name || item.title || 'MCM Template',
         threatTier: Number(item.threatTier ?? item.threat_tier ?? 1) || 1,
-        competencyRole: resolveCompetencyRoleKey(item.competencyRole || item.role || 'SKIRMISHER'),
+        competencyRole: resolveCompetencyRoleKey(item.competencyRole || item.role || 'Tank'),
         designation: resolveDesignationKey(item.designation || 'Adversary'),
         _sourceLabel: 'MCM'
       });
@@ -144,15 +274,54 @@ export const PullFromMcmModal = ({
   }, [filteredList, selectedId]);
 
   // Quick Forge synthesized MCM record
+  const resolvedQfSpeciesObj = useMemo(
+    () => (qfSpecies ? findCanonicalCatalogItem('species', qfSpecies, { species: speciesCatalog }) : null),
+    [qfSpecies, speciesCatalog]
+  );
+  const resolvedQfArchetypeObj = useMemo(
+    () => (qfArchetype ? findCanonicalCatalogItem('archetypes', qfArchetype, { archetypes: archetypesCatalog }) : null),
+    [qfArchetype, archetypesCatalog]
+  );
+  const resolvedQfOccupationObj = useMemo(
+    () => (qfOccupation ? findCanonicalCatalogItem('occupations', qfOccupation, { occupations: occupationsCatalog }) : null),
+    [qfOccupation, occupationsCatalog]
+  );
+  const resolvedQfOriginObj = useMemo(
+    () => (qfOrigin ? findCanonicalCatalogItem('origins', qfOrigin, { origins: originsCatalog }) : null),
+    [qfOrigin, originsCatalog]
+  );
+  const resolvedQfFactionObj = useMemo(
+    () => (qfFaction ? findCanonicalCatalogItem('factions', qfFaction, { factions: factionsCatalog }) : null),
+    [qfFaction, factionsCatalog]
+  );
+
+  const effectiveQfSpecies = resolvedQfSpeciesObj?.name || qfSpecies || '';
+  const effectiveQfArchetype = resolvedQfArchetypeObj?.name || qfArchetype || '';
+  const effectiveQfOccupation = resolvedQfOccupationObj?.name || qfOccupation || '';
+  const effectiveQfOrigin = resolvedQfOriginObj?.name || qfOrigin || '';
+  const effectiveQfFaction = resolvedQfFactionObj?.name || qfFaction || '';
+
   const quickForgeRecord = useMemo(() => {
-    const isSynth = String(qfSpecies || '').toLowerCase().includes('synthetic');
+    const synthPoolText = [
+      effectiveQfSpecies,
+      resolvedQfSpeciesObj?.parent_species,
+      resolvedQfSpeciesObj?.type,
+      resolvedQfSpeciesObj?.species_type
+    ].filter(Boolean).join(' ').toLowerCase();
+    const isSynth = (
+      synthPoolText.includes('synthetic') ||
+      synthPoolText.includes('construct') ||
+      synthPoolText.includes('mekan') ||
+      synthPoolText.includes('golem') ||
+      synthPoolText.includes('android')
+    );
+
     const block = calculateNPCCombatBlock({
-      name: qfName || 'MCM Operative',
-      threatTier: qfTier,
-      competencyRoleKey: qfRole,
-      bossTypeKey: qfBossType,
-      designationKey: qfDesignation,
-      sizeKey: qfSize,
+      tier: qfTier,
+      role: qfRole,
+      bossType: qfBossType,
+      size: qfSize,
+      designation: qfDesignation,
       isSynthetic: isSynth
     });
 
@@ -165,29 +334,44 @@ export const PullFromMcmModal = ({
       designation: qfDesignation,
       speciesSize: qfSize,
       isSynthetic: isSynth,
-      species: qfSpecies,
-      archetype: qfArchetype,
-      occupation: qfOccupation,
-      origin: qfOrigin,
-      faction: qfFaction,
-      vitalityPoints: block.vitalityPoints,
-      healthPoints: block.healthPoints,
-      structurePoints: block.structurePoints,
-      armorDR: block.armorDR,
-      staminaDR: block.staminaDR,
+      species: effectiveQfSpecies,
+      archetype: effectiveQfArchetype,
+      occupation: effectiveQfOccupation,
+      origin: effectiveQfOrigin,
+      faction: effectiveQfFaction,
+      vitalityPoints: block.vitalityPoints ?? block.vitality,
+      healthPoints: block.healthPoints ?? block.health,
+      structurePoints: block.structurePoints ?? block.structure ?? 0,
+      armorDR: block.armorDR ?? 0,
+      staminaDR: block.staminaDR ?? 0,
       defenseDC: block.defenseDC,
       attackBonus: block.attackBonus,
       actionsPerRound: block.actionsPerRound,
       weapons: qfWeapon
-        ? [{ id: 'wpn_qf', name: qfWeapon, damage: block.baseDamageDice, range: 'Medium', type: 'Tactical' }]
-        : [{ id: 'wpn_default', name: `${COMPETENCY_ROLES[qfRole]?.name || 'Standard'} Armament`, damage: block.baseDamageDice, range: 'Medium', type: 'Tactical' }],
+        ? [{ id: 'wpn_qf', name: qfWeapon, damage: block.baseDamageDice || '2d8', range: 'Medium', type: 'Tactical' }]
+        : [{ id: 'wpn_default', name: `${COMPETENCY_ROLES[qfRole]?.name || 'Standard'} Armament`, damage: block.baseDamageDice || '2d8', range: 'Medium', type: 'Tactical' }],
       armor: qfArmor
         ? [{ id: 'arm_qf', name: qfArmor, dr: block.armorDR, equipped: true }]
-        : block.armorDR > 0
+        : (block.armorDR || 0) > 0
           ? [{ id: 'arm_default', name: 'Tactical Plating', dr: block.armorDR, equipped: true }]
           : []
     };
-  }, [qfName, qfTier, qfRole, qfBossType, qfDesignation, qfSize, qfSpecies, qfArchetype, qfOccupation, qfOrigin, qfFaction, qfWeapon, qfArmor]);
+  }, [
+    qfName,
+    qfTier,
+    qfRole,
+    qfBossType,
+    qfDesignation,
+    qfSize,
+    effectiveQfSpecies,
+    effectiveQfArchetype,
+    effectiveQfOccupation,
+    effectiveQfOrigin,
+    effectiveQfFaction,
+    resolvedQfSpeciesObj,
+    qfWeapon,
+    qfArmor
+  ]);
 
   const targetSource = modeTab === 'library' ? activeLibraryItem : quickForgeRecord;
 
@@ -216,7 +400,7 @@ export const PullFromMcmModal = ({
       }
     }
 
-    const hydrated = importMcmCharacterToFolio(targetSource, {
+    const hydrated = await importMcmCharacterToFolio(targetSource, {
       lockForVtt,
       createCopy: true
     });
@@ -381,7 +565,7 @@ export const PullFromMcmModal = ({
                   ) : (
                     filteredList.map((item) => {
                       const isSelected = activeLibraryItem && String(activeLibraryItem.id) === String(item.id);
-                      const roleObj = COMPETENCY_ROLES[item.competencyRole] || COMPETENCY_ROLES.SKIRMISHER;
+                      const roleObj = COMPETENCY_ROLES[item.competencyRole] || COMPETENCY_ROLES.Tank;
                       return (
                         <div
                           key={item.id}
@@ -460,21 +644,23 @@ export const PullFromMcmModal = ({
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-bold uppercase text-cyan-400 block mb-1">Competency Role</label>
+                    <label htmlFor="qf-role" className="text-[10px] font-bold uppercase text-cyan-400 block mb-1">Competency Role</label>
                     <select
+                      id="qf-role"
                       value={qfRole}
                       onChange={(e) => setQfRole(e.target.value)}
                       className="w-full bg-slate-900 border border-slate-700 rounded-lg p-1.5 text-purple-300"
                     >
-                      {Object.entries(COMPETENCY_ROLES).map(([k, r]) => (
+                      {canonicalCompetencyRoles.map(([k, r]) => (
                         <option key={k} value={k}>{r.name}</option>
                       ))}
                     </select>
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-bold uppercase text-cyan-400 block mb-1">Boss Scale</label>
+                    <label htmlFor="qf-boss-type" className="text-[10px] font-bold uppercase text-cyan-400 block mb-1">Boss Scale</label>
                     <select
+                      id="qf-boss-type"
                       value={qfBossType}
                       onChange={(e) => setQfBossType(e.target.value)}
                       className="w-full bg-slate-900 border border-slate-700 rounded-lg p-1.5 text-amber-300"
@@ -487,52 +673,107 @@ export const PullFromMcmModal = ({
                 </div>
 
                 <div className="pt-2 border-t border-slate-800">
-                  <div className="text-[10px] font-bold uppercase text-slate-400 mb-2">5-Pillar Identity</div>
+                  <div className="text-[10px] font-bold uppercase text-slate-400 mb-2">5-Pillar Identity (Cortex Assets)</div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-[9px] text-slate-400 block">Species</label>
-                      <input
-                        type="text"
-                        value={qfSpecies}
+                      <label htmlFor="qf-species" className="text-[9px] text-slate-400 block mb-0.5">Species</label>
+                      <select
+                        id="qf-species"
+                        value={effectiveQfSpecies}
                         onChange={(e) => setQfSpecies(e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs"
-                      />
+                        className="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-cyan-200"
+                      >
+                        <option value="">-- Select Species --</option>
+                        {groupedSpecies.map(([lineage, list]) => (
+                          <optgroup key={lineage} label={lineage} className="bg-slate-950 text-slate-200">
+                            {list.map((sp) => (
+                              <option key={sp.id || sp.name} value={sp.name}>
+                                {sp.name}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ))}
+                      </select>
                     </div>
                     <div>
-                      <label className="text-[9px] text-slate-400 block">Archetype</label>
-                      <input
-                        type="text"
-                        value={qfArchetype}
+                      <label htmlFor="qf-archetype" className="text-[9px] text-slate-400 block mb-0.5">Archetype</label>
+                      <select
+                        id="qf-archetype"
+                        value={effectiveQfArchetype}
                         onChange={(e) => setQfArchetype(e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs"
-                      />
+                        className="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-amber-200"
+                      >
+                        <option value="">-- None (Optional) --</option>
+                        {groupedArchetypes.map(([sphere, list]) => (
+                          <optgroup key={sphere} label={sphere} className="bg-slate-950 text-slate-200">
+                            {list.map((arch) => (
+                              <option key={arch.id || arch.name} value={arch.name}>
+                                {arch.name}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ))}
+                      </select>
                     </div>
                     <div>
-                      <label className="text-[9px] text-slate-400 block">Occupation</label>
-                      <input
-                        type="text"
-                        value={qfOccupation}
+                      <label htmlFor="qf-occupation" className="text-[9px] text-slate-400 block mb-0.5">Occupation</label>
+                      <select
+                        id="qf-occupation"
+                        value={effectiveQfOccupation}
                         onChange={(e) => setQfOccupation(e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs"
-                      />
+                        className="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-sky-200"
+                      >
+                        <option value="">-- None (Optional) --</option>
+                        {groupedOccupations.map(([field, list]) => (
+                          <optgroup key={field} label={field} className="bg-slate-950 text-slate-200">
+                            {list.map((occ) => (
+                              <option key={occ.id || occ.name} value={occ.name}>
+                                {occ.name}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ))}
+                      </select>
                     </div>
                     <div>
-                      <label className="text-[9px] text-slate-400 block">Origin</label>
-                      <input
-                        type="text"
-                        value={qfOrigin}
+                      <label htmlFor="qf-origin" className="text-[9px] text-slate-400 block mb-0.5">Origin</label>
+                      <select
+                        id="qf-origin"
+                        value={effectiveQfOrigin}
                         onChange={(e) => setQfOrigin(e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs"
-                      />
+                        className="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-emerald-200"
+                      >
+                        <option value="">-- None (Optional) --</option>
+                        {groupedOrigins.map(([habitat, list]) => (
+                          <optgroup key={habitat} label={habitat} className="bg-slate-950 text-slate-200">
+                            {list.map((orig) => (
+                              <option key={orig.id || orig.name} value={orig.name}>
+                                {orig.name}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ))}
+                      </select>
                     </div>
                     <div className="col-span-2">
-                      <label className="text-[9px] text-slate-400 block">Faction</label>
-                      <input
-                        type="text"
-                        value={qfFaction}
+                      <label htmlFor="qf-faction" className="text-[9px] text-slate-400 block mb-0.5">Faction</label>
+                      <select
+                        id="qf-faction"
+                        value={effectiveQfFaction}
                         onChange={(e) => setQfFaction(e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs"
-                      />
+                        className="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-purple-200"
+                      >
+                        <option value="">-- None / Independent --</option>
+                        {groupedFactions.map(([cls, list]) => (
+                          <optgroup key={cls} label={cls} className="bg-slate-950 text-slate-200">
+                            {list.map((fac) => (
+                              <option key={fac.id || fac.name} value={fac.name}>
+                                {fac.name}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ))}
+                      </select>
                     </div>
                   </div>
                 </div>

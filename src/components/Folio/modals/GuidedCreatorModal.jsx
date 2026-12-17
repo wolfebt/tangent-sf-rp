@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useFolio } from '../../../context/FolioContext';
 import { useAuth } from '../../../context/AuthContext';
+import { useDBM } from '../../../context/DBMContext';
 import { showToast } from '../../../context/ToastContext';
 import { db } from '../../../firebase';
 import { collection, getDocs } from 'firebase/firestore';
@@ -10,11 +11,13 @@ import {
   Briefcase, Sword, Package, Boxes, Scale, Trash2, Minus, Building2,
   Tag, AlertTriangle, Info, CheckCircle2, Sliders, HelpCircle, Cloud, CloudOff
 } from 'lucide-react';
-import { DEFAULT_SKILLS } from '../../../data/skillsData';
+import { DEFAULT_SKILLS, resolveCanonicalOrCortexSkill, resolveAllCortexSkillsFromSpec, BANNED_SKILL_CATEGORY_TOKENS } from '../../../data/skillsData';
 import { DEFAULT_FEATURES, FEATURE_CATEGORIES, getEnrichedFeatureData } from '../../../data/featuresData';
 import { ALL_CANONICAL_TRAITS, getEnrichedTraitData } from '../../../data/speciesTraitsData';
 import { DEFAULT_ARCHETYPES, ARCHETYPE_SPHERES, getGroupedArchetypes } from '../../../data/archetypesData';
 import { DEFAULT_SPECIES, SPECIES_LINEAGES, resolveSpeciesLineageName, doesSpeciesMatchLineage } from '../../../data/speciesData';
+import { DEFAULT_ORIGINS } from '../../../data/originsData';
+import { DEFAULT_FACTIONS } from '../../../data/factionsData';
 import { DEFAULT_OCCUPATIONS, COMMON_OCCUPATIONAL_TRAITS } from '../../../data/occupationsData';
 import { DEFAULT_WEAPONRY } from '../../../data/weaponryData';
 import { DEFAULT_ARMORING } from '../../../data/armoringData';
@@ -37,14 +40,18 @@ import {
   syncIdentitySettingLevels,
   parseSettingLevel,
   applyGuidedDraftPillarChange,
-  applyGuidedArchetypeChassis
+  applyGuidedArchetypeChassis,
+  reconcileCharacterSkillRanks,
+  findCanonicalCatalogItem
 } from '../../../engines/tangentIdentityEngine';
 import {
   AttributePoolPulldown,
   FeatureMultiselectPulldown,
   TraitMultiselectPulldown,
-  SkillPoolRankPulldown
+  SkillPoolRankPulldown,
+  expandSkillGroupPatterns
 } from '../shared/IdentityPoolPulldown';
+import { SortablePillarList, formatNonBaselineTierTags } from '../shared/SortablePillarList';
 import {
   formatHeightWithConversion,
   getHeightConversion,
@@ -223,6 +230,114 @@ const INITIAL_DRAFT = {
   generalAllocations: { skills: {}, traits: [], features: [] }
 };
 
+const guidedCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+
+/**
+ * Merges canonical default pillar entries with optional cloud/DBM records and removes duplicate
+ * entries that share the same canonical ID or normalized display name, returning an alphabetically
+ * sorted catalog.
+ */
+export const mergeAndDeduplicateCatalog = (defaultItems = [], cloudItems = [], options = {}) => {
+  const { preferIncomingName = false } = options || {};
+  const byNormName = new Map();
+  const byId = new Map();
+  const entries = new Set();
+
+  const normalizeNameKey = (item) => {
+    if (!item || typeof item !== 'object') return '';
+    return String(item.name || item.title || item.id || '')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ');
+  };
+
+  const getItemIds = (item) =>
+    [item?.id, item?.v6_id, item?.v5_id]
+      .filter(Boolean)
+      .map(v => String(v).trim().toLowerCase());
+
+  const isNonEmptyValue = (val) => {
+    if (Array.isArray(val)) return val.length > 0;
+    if (val === undefined || val === null || val === '') return false;
+    return true;
+  };
+
+  const mergeEntry = (item, isCloud = false) => {
+    if (!item || typeof item !== 'object' || item.status === 'deprecated_v5') return;
+    const key = normalizeNameKey(item);
+    const itemIds = getItemIds(item);
+    if (!key && itemIds.length === 0) return;
+
+    let existing = (key ? byNormName.get(key) : null) || null;
+    if (!existing) {
+      for (const idKey of itemIds) {
+        if (byId.has(idKey)) {
+          existing = byId.get(idKey);
+          break;
+        }
+      }
+    }
+
+    if (!existing) {
+      const created = {
+        ...item,
+        name: String(item.name || item.title || item.id || '').trim()
+      };
+      entries.add(created);
+      if (key) byNormName.set(key, created);
+      itemIds.forEach(idKey => byId.set(idKey, created));
+      return;
+    }
+
+    const merged = { ...existing, ...item };
+    const preserveIfEmptyFields = [
+      'professional_skills',
+      'society_skills',
+      'skill_package',
+      'skills',
+      'recommended_skills',
+      'traits',
+      'trait',
+      'features',
+      'bonus_features',
+      'benefits',
+      'essential_skills',
+      'signature_traits',
+      'inherent_attribute_modifiers',
+      'tech_level',
+      'meta_level',
+      'description'
+    ];
+    preserveIfEmptyFields.forEach((field) => {
+      if (!isNonEmptyValue(merged[field]) && isNonEmptyValue(existing[field])) {
+        merged[field] = existing[field];
+      }
+    });
+    merged.name = (preferIncomingName && isCloud)
+      ? String(item.name || item.title || existing.name || existing.title || '').trim()
+      : String(existing.name || existing.title || item.name || item.title || '').trim();
+    if (!merged.id && existing.id) merged.id = existing.id;
+    if (!isCloud && existing.id && !merged.id) merged.id = existing.id;
+
+    entries.delete(existing);
+    entries.add(merged);
+    if (key) byNormName.set(key, merged);
+    const prevKey = normalizeNameKey(existing);
+    if (prevKey) byNormName.set(prevKey, merged);
+    const mergedNormKey = normalizeNameKey(merged);
+    if (mergedNormKey) byNormName.set(mergedNormKey, merged);
+    getItemIds(existing).forEach(idKey => byId.set(idKey, merged));
+    getItemIds(merged).forEach(idKey => byId.set(idKey, merged));
+  };
+
+  (Array.isArray(defaultItems) ? defaultItems : []).forEach(item => mergeEntry(item, false));
+  (Array.isArray(cloudItems) ? cloudItems : []).forEach(item => mergeEntry(item, true));
+
+  return Array.from(entries).sort((a, b) =>
+    guidedCollator.compare(a.name || a.title || a.id || '', b.name || b.title || b.id || '')
+  );
+};
+
 // Flatten canonical skills with structured category names
 const ALL_CANONICAL_SKILLS = Object.entries(DEFAULT_SKILLS).flatMap(([groupKey, groupList]) =>
   groupList.flatMap(subgroup =>
@@ -266,6 +381,12 @@ const fetchCollectionWithFallback = async (primaryPath, fallbackPath) => {
 const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
   const { applyGuidedCharacter } = useFolio();
   const { currentUser, userHandle, loginWithGoogle } = useAuth();
+  const dbm = useDBM();
+  const hasLiveDbmData = Boolean(
+    dbm?.dbData &&
+    Array.isArray(dbm.dbData.species) &&
+    dbm.dbData.species.length > 0
+  );
   const [currentStep, setCurrentStep] = useState(0);
   const [draft, setDraft] = useState(INITIAL_DRAFT);
   const [bpRemaining, setBpRemaining] = useState(150);
@@ -311,13 +432,13 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
     negative_keywords: ''
   });
 
-  // Data Caches
-  const [dbData, setDbData] = useState({
-    archetypes: DEFAULT_ARCHETYPES,
-    species: DEFAULT_SPECIES,
-    origins: [],
-    factions: [],
-    occupations: [],
+  // Data Caches (populated synchronously from live DBMContext when available, else local defaults + Firestore fallback)
+  const [fallbackDbData, setFallbackDbData] = useState({
+    archetypes: mergeAndDeduplicateCatalog(DEFAULT_ARCHETYPES, []),
+    species: mergeAndDeduplicateCatalog(DEFAULT_SPECIES, []),
+    origins: mergeAndDeduplicateCatalog(DEFAULT_ORIGINS, []),
+    factions: mergeAndDeduplicateCatalog(DEFAULT_FACTIONS, []),
+    occupations: mergeAndDeduplicateCatalog(DEFAULT_OCCUPATIONS, []),
     skills: ALL_CANONICAL_SKILLS,
     traits: ALL_CANONICAL_TRAITS,
     features: DEFAULT_FEATURES,
@@ -330,31 +451,89 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
   });
   const [isLoadingData, setIsLoadingData] = useState(false);
 
-  // Selected object tracking
-  const [selectedSpeciesObj, setSelectedSpeciesObj] = useState(null);
-  const [selectedArchetypeObj, setSelectedArchetypeObj] = useState(null);
+  const dbData = useMemo(() => {
+    if (!hasLiveDbmData) return fallbackDbData;
+    const live = dbm.dbData || {};
+
+    const skillMap = new Map();
+    ALL_CANONICAL_SKILLS.forEach(s => skillMap.set(s.name.toLowerCase(), s));
+    (live.skills || []).forEach(s => {
+      const name = s?.name || s?.title;
+      if (name) skillMap.set(name.toLowerCase(), { ...s, name });
+    });
+
+    const traitMap = new Map();
+    ALL_CANONICAL_TRAITS.forEach(t => traitMap.set((t.name || t.id).toLowerCase(), t));
+    [...(live.trait || []), ...(live.traits || [])].forEach(t => {
+      const name = t?.name || t?.title;
+      if (name) traitMap.set(name.toLowerCase(), { ...t, name });
+    });
+
+    const featureMap = new Map();
+    DEFAULT_FEATURES.forEach(f => featureMap.set(f.name.toLowerCase(), f));
+    (live.features || []).forEach(f => {
+      const name = f?.name || f?.title;
+      if (name) featureMap.set(name.toLowerCase(), { ...f, name, cp: f.cp ?? 3 });
+    });
+
+    return {
+      archetypes: mergeAndDeduplicateCatalog(DEFAULT_ARCHETYPES, live.archetypes || [], { preferIncomingName: true }),
+      species: mergeAndDeduplicateCatalog(DEFAULT_SPECIES, live.species || [], { preferIncomingName: true }),
+      species_lineage: (live.species_lineage && live.species_lineage.length > 0) ? live.species_lineage : SPECIES_LINEAGES,
+      origins: mergeAndDeduplicateCatalog(DEFAULT_ORIGINS, live.origins || [], { preferIncomingName: true }),
+      factions: mergeAndDeduplicateCatalog(DEFAULT_FACTIONS, live.factions || [], { preferIncomingName: true }),
+      occupations: mergeAndDeduplicateCatalog(DEFAULT_OCCUPATIONS, live.occupations || [], { preferIncomingName: true }),
+      skills: Array.from(skillMap.values()).sort((a, b) => (a.name || '').localeCompare(b.name || '')),
+      traits: Array.from(traitMap.values()).sort((a, b) => (a.name || '').localeCompare(b.name || '')),
+      features: Array.from(featureMap.values()).sort((a, b) => (a.name || '').localeCompare(b.name || '')),
+      weapons: (live.weaponry && live.weaponry.length > 0) ? live.weaponry : DEFAULT_WEAPONRY,
+      armor: (live.armoring && live.armoring.length > 0) ? live.armoring : DEFAULT_ARMORING,
+      gear: (live.gear && live.gear.length > 0) ? live.gear : DEFAULT_GEAR,
+      mecha: (live.mecha && live.mecha.length > 0) ? live.mecha : DEFAULT_MECHA,
+      architecture: (live.architecture && live.architecture.length > 0) ? live.architecture : DEFAULT_ARCHITECTURE,
+      other: (live.other && live.other.length > 0) ? live.other : DEFAULT_OTHER_PROPERTY
+    };
+  }, [hasLiveDbmData, dbm?.dbData, fallbackDbData]);
+
+  // Derived selected object tracking (always synced with live dbData + draft)
   const [archetypeSphereFilter, setArchetypeSphereFilter] = useState('Sentinels');
   const [chassisApplied, setChassisApplied] = useState(false);
+  const [tierOverrideMode, setTierOverrideMode] = useState('par'); // 'par' | 'baseline' | 'custom'
+
+  const selectedArchetypeObj = useMemo(() => {
+    if (!draft['char-archetype']) return null;
+    return findCanonicalCatalogItem('archetypes', draft['char-archetype'], dbData);
+  }, [dbData, draft['char-archetype']]);
+
+  const selectedSpeciesObj = useMemo(() => {
+    if (!draft['char-species']) return null;
+    return findCanonicalCatalogItem('species', draft['char-species'], dbData);
+  }, [dbData, draft['char-species']]);
 
   const selectedOriginObj = useMemo(() => {
-    return (dbData.origins || []).find(o => (o.name || o.title || o.id) === draft['char-origin']);
-  }, [dbData.origins, draft['char-origin']]);
+    if (!draft['char-origin']) return null;
+    return findCanonicalCatalogItem('origins', draft['char-origin'], dbData);
+  }, [dbData, draft['char-origin']]);
 
   const selectedSecondaryOriginObj = useMemo(() => {
-    return (dbData.origins || []).find(o => (o.name || o.title || o.id) === draft['char-secondary-origin']);
-  }, [dbData.origins, draft['char-secondary-origin']]);
+    if (!draft['char-secondary-origin']) return null;
+    return findCanonicalCatalogItem('origins', draft['char-secondary-origin'], dbData);
+  }, [dbData, draft['char-secondary-origin']]);
 
   const selectedFactionObj = useMemo(() => {
-    return (dbData.factions || []).find(f => (f.name || f.title || f.id) === draft['char-faction']);
-  }, [dbData.factions, draft['char-faction']]);
+    if (!draft['char-faction']) return null;
+    return findCanonicalCatalogItem('factions', draft['char-faction'], dbData);
+  }, [dbData, draft['char-faction']]);
 
   const selectedOccupationObj = useMemo(() => {
-    return (dbData.occupations || []).find(oc => (oc.name || oc.title || oc.id) === draft['char-occu']);
-  }, [dbData.occupations, draft['char-occu']]);
+    if (!draft['char-occu']) return null;
+    return findCanonicalCatalogItem('occupations', draft['char-occu'], dbData);
+  }, [dbData, draft['char-occu']]);
 
   const selectedSecondaryOccupationObj = useMemo(() => {
-    return (dbData.occupations || []).find(oc => (oc.name || oc.title || oc.id) === draft['char-secondary-occu']);
-  }, [dbData.occupations, draft['char-secondary-occu']]);
+    if (!draft['char-secondary-occu']) return null;
+    return findCanonicalCatalogItem('occupations', draft['char-secondary-occu'], dbData);
+  }, [dbData, draft['char-secondary-occu']]);
 
   // Staged BASTION Recommendations Computations
   const stagedArchetypeRecs = useMemo(() => {
@@ -377,7 +556,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
     return getOccupationRecommendations(selectedArchetypeObj, draft['char-concept'] || bastionPrompt || '', dbData.occupations, 6, selectedSpeciesObj, selectedFactionObj, selectedOriginObj);
   }, [selectedArchetypeObj, draft['char-concept'], bastionPrompt, dbData.occupations, selectedSpeciesObj, selectedFactionObj, selectedOriginObj]);
 
-  // Derive Setting Levels specifically from Species or Faction
+  // Derive Setting Levels across all selected Identity Pillars (individually highest TL & ML)
   const speciesSettingLevels = useMemo(() => {
     if (!selectedSpeciesObj) return { tl: null, ml: null };
     return {
@@ -394,59 +573,60 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
     };
   }, [selectedFactionObj]);
 
-  const pillarSettingLevels = useMemo(() => {
-    const sTL = speciesSettingLevels.tl;
-    const sML = speciesSettingLevels.ml;
-    const fTL = factionSettingLevels.tl;
-    const fML = factionSettingLevels.ml;
+  const pillarSettingLevels = useMemo(
+    () => resolveIdentityPillarsSettingLevels(draft, dbData),
+    [
+      draft['char-species'],
+      draft['char-faction'],
+      draft['char-archetype'],
+      draft['char-occu'],
+      draft['char-secondary-occu'],
+      draft['char-origin'],
+      draft['char-secondary-origin'],
+      dbData
+    ]
+  );
 
-    const tlList = [sTL, fTL].filter(v => v !== null);
-    const mlList = [sML, fML].filter(v => v !== null);
-
-    const baseTechLevel = tlList.length > 0 ? Math.max(...tlList) : 3;
-    const baseMetaLevel = mlList.length > 0 ? Math.max(...mlList) : 3;
-
-    return {
-      baseTechLevel,
-      baseMetaLevel,
-      speciesTL: sTL,
-      speciesML: sML,
-      factionTL: fTL,
-      factionML: fML,
-      highestTLSource: sTL !== null && sTL >= (fTL ?? -1)
-        ? { pillar: 'Species', name: draft['char-species'] || 'Species', value: sTL }
-        : (fTL !== null ? { pillar: 'Faction', name: draft['char-faction'] || 'Faction', value: fTL } : null),
-      highestMLSource: sML !== null && sML >= (fML ?? -1)
-        ? { pillar: 'Species', name: draft['char-species'] || 'Species', value: sML }
-        : (fML !== null ? { pillar: 'Faction', name: draft['char-faction'] || 'Faction', value: fML } : null)
-    };
-  }, [speciesSettingLevels, factionSettingLevels, draft['char-species'], draft['char-faction']]);
-
-  // Synchronize draft setting levels with species or faction pillar bases
+  // Keep draft defaulted to highest combined TL / ML across pillars unless operator chose Baseline or Custom
   useEffect(() => {
     setDraft(prev => {
+      const baseTL = pillarSettingLevels.baseTechLevel ?? 3;
+      const baseML = pillarSettingLevels.baseMetaLevel ?? 3;
       let changed = false;
       const next = { ...prev };
-      if (prev.baseTechLevel !== pillarSettingLevels.baseTechLevel) {
-        next.baseTechLevel = pillarSettingLevels.baseTechLevel;
-        if (prev.technologyLevel === undefined || prev.technologyLevel === null || prev.technologyLevel === (prev.baseTechLevel ?? 3)) {
-          next.technologyLevel = pillarSettingLevels.baseTechLevel;
-        }
+      if (prev.baseTechLevel !== baseTL) {
+        next.baseTechLevel = baseTL;
         changed = true;
       }
-      if (prev.baseMetaLevel !== pillarSettingLevels.baseMetaLevel) {
-        next.baseMetaLevel = pillarSettingLevels.baseMetaLevel;
-        if (prev.metaLevel === undefined || prev.metaLevel === null || prev.metaLevel === (prev.baseMetaLevel ?? 3)) {
-          next.metaLevel = pillarSettingLevels.baseMetaLevel;
-        }
+      if (prev.baseMetaLevel !== baseML) {
+        next.baseMetaLevel = baseML;
         changed = true;
+      }
+      if (tierOverrideMode === 'par') {
+        if (prev.technologyLevel !== baseTL) {
+          next.technologyLevel = baseTL;
+          changed = true;
+        }
+        if (prev.metaLevel !== baseML) {
+          next.metaLevel = baseML;
+          changed = true;
+        }
+      } else if (tierOverrideMode === 'baseline') {
+        if (prev.technologyLevel !== 3) {
+          next.technologyLevel = 3;
+          changed = true;
+        }
+        if (prev.metaLevel !== 3) {
+          next.metaLevel = 3;
+          changed = true;
+        }
       }
       return changed ? next : prev;
     });
-  }, [pillarSettingLevels.baseTechLevel, pillarSettingLevels.baseMetaLevel]);
+  }, [pillarSettingLevels.baseTechLevel, pillarSettingLevels.baseMetaLevel, tierOverrideMode]);
 
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && !hasLiveDbmData) {
       setIsLoadingData(true);
       Promise.all([
         fetchCollectionWithFallback('species', 'omnicortex/species/items'),
@@ -483,23 +663,6 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
           if (name) featureMap.set(name.toLowerCase(), { ...f, name, cp: f.cp || 3 });
         });
 
-        // Merge cloud archetypes with canonical defaults
-        const archetypeMap = new Map();
-        DEFAULT_ARCHETYPES.forEach(a => archetypeMap.set(a.name.toLowerCase(), a));
-        cloudArchetypes.forEach(a => {
-          const name = a.name || a.title;
-          if (name) archetypeMap.set(name.toLowerCase(), { ...a, name });
-        });
-
-        // Merge cloud species with canonical defaults
-        const speciesMap = new Map();
-        DEFAULT_SPECIES.forEach(sp => speciesMap.set((sp.id || sp.name).toLowerCase(), sp));
-        species.forEach(sp => {
-          const name = sp.name || sp.title;
-          const key = (sp.id || name || '').toLowerCase();
-          if (key) speciesMap.set(key, { ...sp, name: name || key });
-        });
-
         // Merge cloud other property with canonical defaults
         const otherMap = new Map();
         DEFAULT_OTHER_PROPERTY.forEach(o => otherMap.set((o.id || o.name).toLowerCase(), o));
@@ -509,12 +672,12 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
           if (key) otherMap.set(key, { ...o, name: name || key, category: 'other' });
         });
 
-        setDbData({
-          archetypes: Array.from(archetypeMap.values()),
-          species: Array.from(speciesMap.values()),
-          origins: origins.length > 0 ? origins : [],
-          factions: factions.length > 0 ? factions : [],
-          occupations: occupations.length > 0 ? occupations : [],
+        setFallbackDbData({
+          archetypes: mergeAndDeduplicateCatalog(DEFAULT_ARCHETYPES, cloudArchetypes, { preferIncomingName: true }),
+          species: mergeAndDeduplicateCatalog(DEFAULT_SPECIES, species, { preferIncomingName: true }),
+          origins: mergeAndDeduplicateCatalog(DEFAULT_ORIGINS, origins, { preferIncomingName: true }),
+          factions: mergeAndDeduplicateCatalog(DEFAULT_FACTIONS, factions, { preferIncomingName: true }),
+          occupations: mergeAndDeduplicateCatalog(DEFAULT_OCCUPATIONS, occupations, { preferIncomingName: true }),
           skills: Array.from(skillMap.values()).sort((a, b) => (a.name || '').localeCompare(b.name || '')),
           traits: Array.from(traitMap.values()).sort((a, b) => (a.name || '').localeCompare(b.name || '')),
           features: Array.from(featureMap.values()).sort((a, b) => (a.name || '').localeCompare(b.name || '')),
@@ -531,7 +694,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
         setIsLoadingData(false);
       });
     }
-  }, [isOpen]);
+  }, [isOpen, hasLiveDbmData]);
 
   // Recalculate remaining CP
   useEffect(() => {
@@ -614,31 +777,118 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
   };
 
   const handleFinish = async () => {
-    // Combine all allocated skill ranks
-    const combinedSkills = {};
-    const skillAttrMap = {};
+    const effectiveSkills = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
 
-    dbData.skills.forEach(s => {
-      if (s.name) skillAttrMap[s.name] = s.baseAttr || 'attr-intellect';
+    const normalizeFoundationPoolSkills = (pool) => {
+      const clean = {};
+      Object.entries(pool?.skills || {}).forEach(([sName, sRank]) => {
+        const parsedRank = parseInt(sRank, 10) || 0;
+        if (parsedRank <= 0) return;
+        const resolved =
+          resolveCanonicalOrCortexSkill(sName, effectiveSkills, { allowOrSplit: true }) ||
+          resolveAllCortexSkillsFromSpec(sName, effectiveSkills)[0] ||
+          null;
+        if (!resolved?.name) return;
+        clean[resolved.name] = (clean[resolved.name] || 0) + parsedRank;
+      });
+      return clean;
+    };
+
+    const normalizeGeneralPoolSkills = (pool) => {
+      const clean = {};
+      Object.entries(pool?.skills || {}).forEach(([sName, sRank]) => {
+        const parsedRank = parseInt(sRank, 10) || 0;
+        if (parsedRank <= 0) return;
+        const cleanRaw = String(sName || '').trim();
+        const lowerRaw = cleanRaw.toLowerCase();
+        if (!cleanRaw || BANNED_SKILL_CATEGORY_TOKENS.has(lowerRaw)) return;
+        const resolved = resolveCanonicalOrCortexSkill(cleanRaw, effectiveSkills, { allowOrSplit: true });
+        const key = resolved?.name || cleanRaw;
+        clean[key] = (clean[key] || 0) + parsedRank;
+      });
+      return clean;
+    };
+
+    const cleanArchSkills = normalizeFoundationPoolSkills(draft.archetypeAllocations);
+    const cleanSpeciesSkills = normalizeFoundationPoolSkills(draft.speciesAllocations);
+    const cleanOriginSkills = normalizeFoundationPoolSkills(draft.originAllocations);
+    const cleanFactionSkills = normalizeFoundationPoolSkills(draft.factionAllocations);
+    const cleanOccuSkills = normalizeFoundationPoolSkills(draft.occuAllocations);
+    const cleanGeneralSkills = normalizeGeneralPoolSkills(draft.generalAllocations);
+
+    // Deduplicate Archetype essential skills mirrored into generalAllocations during draft chassis preview
+    Object.entries(cleanArchSkills).forEach(([archName, archRank]) => {
+      const archResolved = resolveCanonicalOrCortexSkill(archName, effectiveSkills, { allowOrSplit: true });
+      const archId = archResolved?.id || archName.toLowerCase();
+      const matchGenKey = Object.keys(cleanGeneralSkills).find((gk) => {
+        if (gk.toLowerCase() === archName.toLowerCase()) return true;
+        const gkResolved = resolveCanonicalOrCortexSkill(gk, effectiveSkills, { allowOrSplit: true });
+        return Boolean(gkResolved?.id && gkResolved.id === archId);
+      });
+      if (matchGenKey) {
+        const remaining = (parseInt(cleanGeneralSkills[matchGenKey], 10) || 0) - archRank;
+        if (remaining > 0) cleanGeneralSkills[matchGenKey] = remaining;
+        else delete cleanGeneralSkills[matchGenKey];
+      }
     });
 
-    const aggregatePoolSkills = (pool) => {
-      Object.entries(pool?.skills || {}).forEach(([sName, sRank]) => {
-        combinedSkills[sName] = (combinedSkills[sName] || 0) + (parseInt(sRank, 10) || 0);
+    // Combine all allocated skill ranks across disjoint pools
+    const combinedByCanonId = {};
+    const aggregatePoolSkills = (poolSkills) => {
+      Object.entries(poolSkills || {}).forEach(([sName, sRank]) => {
+        const parsedRank = parseInt(sRank, 10) || 0;
+        if (parsedRank <= 0) return;
+
+        const resolved = resolveCanonicalOrCortexSkill(sName, effectiveSkills, { allowOrSplit: true });
+        if (resolved) {
+          const canonId = String(resolved.id).replace(/^skill[-_]/i, '');
+          if (!combinedByCanonId[canonId]) {
+            combinedByCanonId[canonId] = {
+              id: canonId,
+              name: resolved.name || sName,
+              rank: 0,
+              baseAttr: resolved.baseAttr || 'attr-intellect',
+              group: resolved.group || 'mental',
+              subcategory: resolved.subcategory || 'General'
+            };
+          }
+          combinedByCanonId[canonId].rank += parsedRank;
+          return;
+        }
+
+        const cleanRaw = String(sName || '').trim().toLowerCase();
+        const fallbackId = cleanRaw.replace(/^skill[-_]/i, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        if (!cleanRaw || BANNED_SKILL_CATEGORY_TOKENS.has(cleanRaw) || BANNED_SKILL_CATEGORY_TOKENS.has(fallbackId)) {
+          return;
+        }
+        if (!combinedByCanonId[fallbackId]) {
+          combinedByCanonId[fallbackId] = {
+            id: fallbackId,
+            name: String(sName).trim(),
+            rank: 0,
+            baseAttr: 'attr-intellect',
+            group: 'mental',
+            subcategory: 'General'
+          };
+        }
+        combinedByCanonId[fallbackId].rank += parsedRank;
       });
     };
 
-    aggregatePoolSkills(draft.speciesAllocations);
-    aggregatePoolSkills(draft.originAllocations);
-    aggregatePoolSkills(draft.factionAllocations);
-    aggregatePoolSkills(draft.occuAllocations);
-    aggregatePoolSkills(draft.generalAllocations);
+    aggregatePoolSkills(cleanArchSkills);
+    aggregatePoolSkills(cleanSpeciesSkills);
+    aggregatePoolSkills(cleanOriginSkills);
+    aggregatePoolSkills(cleanFactionSkills);
+    aggregatePoolSkills(cleanOccuSkills);
+    aggregatePoolSkills(cleanGeneralSkills);
 
-    const finalSkillsList = Object.entries(combinedSkills).map(([name, rank], i) => ({
-      id: `skill_${i}_${name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
-      name,
-      rank: Math.min(20, Math.max(0, rank)),
-      baseAttr: skillAttrMap[name] || 'attr-intellect'
+    const finalSkillsList = Object.values(combinedByCanonId).map((entry) => ({
+      id: entry.id,
+      name: entry.name,
+      rank: Math.min(20, Math.max(0, entry.rank)),
+      baseAttr: entry.baseAttr,
+      group: entry.group,
+      subcategory: entry.subcategory
     }));
 
     // Combine all unique traits
@@ -716,11 +966,12 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
       });
     };
 
-    addTraitsFromPool(draft.speciesAllocations, 'Species Trait', true, 'species');
-    addTraitsFromPool(draft.originAllocations, 'Origin Trait', true, 'origin');
-    addTraitsFromPool(draft.factionAllocations, 'Faction Trait', true, 'faction');
-    addTraitsFromPool(draft.occuAllocations, 'Occupation Trait', true, 'occupation');
-    addTraitsFromPool(draft.archetypeAllocations, 'Archetype Trait', false, 'archetype');
+    const emptyPool = { skills: {}, traits: [], features: [] };
+    if (selectedSpeciesObj) addTraitsFromPool(draft.speciesAllocations, 'Species Trait', true, 'species');
+    if (selectedOriginObj) addTraitsFromPool(draft.originAllocations, 'Origin Trait', true, 'origin');
+    if (selectedFactionObj) addTraitsFromPool(draft.factionAllocations, 'Faction Trait', true, 'faction');
+    if (selectedOccupationObj) addTraitsFromPool(draft.occuAllocations, 'Occupation Trait', true, 'occupation');
+    if (selectedArchetypeObj) addTraitsFromPool(draft.archetypeAllocations, 'Archetype Trait', false, 'archetype');
     addTraitsFromPool(draft.generalAllocations, 'General Trait', false, 'general');
 
     // Add Inherent Species Traits if present
@@ -794,11 +1045,11 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
       });
     };
 
-    addFeatsFromPool(draft.speciesAllocations, 'Species Feature', true, 'species');
-    addFeatsFromPool(draft.originAllocations, 'Origin Feature', true, 'origin');
-    addFeatsFromPool(draft.factionAllocations, 'Faction Feature', true, 'faction');
-    addFeatsFromPool(draft.occuAllocations, 'Occupation Feature', true, 'occupation');
-    addFeatsFromPool(draft.archetypeAllocations, 'Archetype Feature', false, 'archetype');
+    if (selectedSpeciesObj) addFeatsFromPool(draft.speciesAllocations, 'Species Feature', true, 'species');
+    if (selectedOriginObj) addFeatsFromPool(draft.originAllocations, 'Origin Feature', true, 'origin');
+    if (selectedFactionObj) addFeatsFromPool(draft.factionAllocations, 'Faction Feature', true, 'faction');
+    if (selectedOccupationObj) addFeatsFromPool(draft.occuAllocations, 'Occupation Feature', true, 'occupation');
+    if (selectedArchetypeObj) addFeatsFromPool(draft.archetypeAllocations, 'Archetype Feature', false, 'archetype');
     addFeatsFromPool(draft.generalAllocations, 'General Feature', false, 'general');
 
     const finalFeaturesList = Array.from(combinedFeaturesMap.values());
@@ -820,19 +1071,28 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
     const willScore = (finalWis * 2) + 2 + parseInt(draft.speciesAllocations?.attributes?.['attr-will'] || 0, 10);
     const etiqScore = (finalCha * 2) + 2 + parseInt(draft.speciesAllocations?.attributes?.['attr-etiquette'] || 0, 10);
 
+    // Snap identity pillar names strictly to their matched Cortex records (preserving custom string if explicitly entered)
+    const canonicalArchName = selectedArchetypeObj?.name || selectedArchetypeObj?.title || draft['char-archetype'] || '';
+    const canonicalSpeciesName = selectedSpeciesObj?.name || selectedSpeciesObj?.title || draft['char-species'] || '';
+    const canonicalOriginName = selectedOriginObj?.name || selectedOriginObj?.title || draft['char-origin'] || '';
+    const canonicalSecOriginName = selectedSecondaryOriginObj?.name || selectedSecondaryOriginObj?.title || draft['char-secondary-origin'] || '';
+    const canonicalFactionName = selectedFactionObj?.name || selectedFactionObj?.title || draft['char-faction'] || '';
+    const canonicalOccuName = selectedOccupationObj?.name || selectedOccupationObj?.title || draft['char-occu'] || '';
+    const canonicalSecOccuName = selectedSecondaryOccupationObj?.name || selectedSecondaryOccupationObj?.title || draft['char-secondary-occu'] || '';
+
     // Generate fully normalized sheet payload for the Persona Folio
     const payload = {
       'character-doc-id': docId,
       // Basic Identity Fields
       'char-name': draft['char-name']?.trim() || 'Unnamed Persona',
       'char-concept': draft['char-concept']?.trim() || '',
-      'char-archetype': draft['char-archetype'] || '',
-      'char-species': draft['char-species'] || '',
-      'char-origin': draft['char-origin'] || '',
-      'char-secondary-origin': draft['char-secondary-origin'] || '',
-      'char-faction': draft['char-faction'] || '',
-      'char-occu': draft['char-occu'] || '',
-      'char-secondary-occu': draft['char-secondary-occu'] || '',
+      'char-archetype': canonicalArchName,
+      'char-species': canonicalSpeciesName,
+      'char-origin': canonicalOriginName,
+      'char-secondary-origin': canonicalSecOriginName,
+      'char-faction': canonicalFactionName,
+      'char-occu': canonicalOccuName,
+      'char-secondary-occu': canonicalSecOccuName,
       'char-age': draft['char-age'] || '',
       'char-gender': draft['char-gender'] || '',
       'char-height': draft['char-height'] || '',
@@ -868,13 +1128,13 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
       'attr-charisma': finalCha,
       'attr-etiquette': etiqScore,
 
-      // Allocations metadata
-      archetypeAllocations: draft.archetypeAllocations || { attributes: {}, skills: {}, traits: [], features: [] },
-      speciesAllocations: draft.speciesAllocations || { skills: {}, traits: [], features: [], attributes: {} },
-      originAllocations: draft.originAllocations || { skills: {}, traits: [], features: [] },
-      factionAllocations: draft.factionAllocations || { skills: {}, traits: [], features: [] },
-      occuAllocations: draft.occuAllocations || { skills: {}, traits: [], features: [] },
-      generalAllocations: draft.generalAllocations || { skills: {}, traits: [], features: [] },
+      // Allocations metadata (never emit pillar allocations for unselected pillars)
+      archetypeAllocations: selectedArchetypeObj ? { attributes: {}, traits: [], features: [], ...(draft.archetypeAllocations || {}), skills: cleanArchSkills } : { attributes: {}, ...emptyPool },
+      speciesAllocations: selectedSpeciesObj ? { traits: [], features: [], attributes: {}, ...(draft.speciesAllocations || {}), skills: cleanSpeciesSkills } : { attributes: {}, ...emptyPool },
+      originAllocations: selectedOriginObj ? { traits: [], features: [], ...(draft.originAllocations || {}), skills: cleanOriginSkills } : { ...emptyPool },
+      factionAllocations: selectedFactionObj ? { traits: [], features: [], ...(draft.factionAllocations || {}), skills: cleanFactionSkills } : { ...emptyPool },
+      occuAllocations: selectedOccupationObj ? { traits: [], features: [], ...(draft.occuAllocations || {}), skills: cleanOccuSkills } : { ...emptyPool },
+      generalAllocations: { traits: [], features: [], ...(draft.generalAllocations || {}), skills: cleanGeneralSkills },
 
       // Structured Arrays
       traits: finalTraitsList,
@@ -898,24 +1158,32 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
     };
 
     // Flat Skill Key Bindings for high-performance reactivity across all Folio tabs
-    Object.entries(combinedSkills).forEach(([sName, sRank]) => {
-      const skObj = dbData.skills.find(s => (s.name || '').toLowerCase() === sName.toLowerCase());
-      const skillId = skObj?.id || `skill-${sName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-      const cleanId = skillId.startsWith('skill-') ? skillId.replace('skill-', '') : skillId;
-      const baseAttr = skObj?.baseAttr || 'attr-intellect';
-
-      payload[`skill-${cleanId}-rank`] = Math.min(20, Math.max(0, parseInt(sRank, 10) || 0));
-      payload[`skill-${cleanId}-base`] = baseAttr;
+    finalSkillsList.forEach((entry) => {
+      const cleanId = String(entry.id || '').replace(/^skill[-_]/i, '');
+      if (!cleanId) return;
+      payload[`skill-${cleanId}-rank`] = Math.min(20, Math.max(0, parseInt(entry.rank, 10) || 0));
+      payload[`skill-${cleanId}-base`] = entry.baseAttr || 'attr-intellect';
       payload[`skill-${cleanId}-mod`] = 0;
-      if (skObj?.group) payload[`skill-${cleanId}-group`] = skObj.group;
-      if (skObj?.subcategory) payload[`skill-${cleanId}-subcategory`] = skObj.subcategory;
-      payload[`skill-${cleanId}-name`] = sName;
+      if (entry.group) payload[`skill-${cleanId}-group`] = entry.group;
+      if (entry.subcategory) payload[`skill-${cleanId}-subcategory`] = entry.subcategory;
+      payload[`skill-${cleanId}-name`] = entry.name;
     });
 
     setIsFinalizing(true);
     try {
-      const syncedPayload = syncIdentitySettingLevels(payload, dbData);
-      const success = await applyGuidedCharacter(syncedPayload);
+      const reconciledPayload = reconcileCharacterSkillRanks(payload, effectiveSkills);
+      const syncedPayload = syncIdentitySettingLevels(reconciledPayload, dbData);
+      const chosenTL = Math.min(5, Math.max(0, parseInt(draft.technologyLevel ?? syncedPayload['tech-level'] ?? 3, 10) || 0));
+      const chosenML = Math.min(5, Math.max(0, parseInt(draft.metaLevel ?? syncedPayload['meta-level'] ?? 3, 10) || 0));
+      const finalizedPayload = {
+        ...syncedPayload,
+        'base-tech-level': pillarSettingLevels.baseTechLevel ?? syncedPayload['base-tech-level'] ?? 3,
+        'base-meta-level': pillarSettingLevels.baseMetaLevel ?? syncedPayload['base-meta-level'] ?? 3,
+        'tech-level': chosenTL,
+        'magic-level': chosenML,
+        'meta-level': chosenML
+      };
+      const success = await applyGuidedCharacter(finalizedPayload);
       if (success) {
         onClose();
         if (onCharacterCreated) {
@@ -924,8 +1192,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
         setTimeout(() => {
           setCurrentStep(0);
           setDraft(INITIAL_DRAFT);
-          setSelectedSpeciesObj(null);
-          setSelectedArchetypeObj(null);
+          setTierOverrideMode('par');
           setChassisApplied(false);
           setBastionSynthesisReport(null);
         }, 300);
@@ -955,7 +1222,6 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
   const applyArchetypeChassis = (arch) => {
     if (!arch) return;
     setDraft(prev => applyGuidedArchetypeChassis(prev, arch, dbData));
-    setSelectedArchetypeObj(arch);
     setChassisApplied(true);
   };
 
@@ -1021,8 +1287,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
           notes: character.notes || []
         }));
 
-        if (pillars.species) setSelectedSpeciesObj(pillars.species);
-        if (pillars.archetype) setSelectedArchetypeObj(pillars.archetype);
+        setTierOverrideMode('par');
         setChassisApplied(true);
         setBastionSynthesisReport({
           pillars,
@@ -1086,14 +1351,9 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
       notes: data.notes || []
     }));
 
-    if (data['char-species']) {
-      const sp = (dbData.species || []).find(s => (s.name || s.id || '').toLowerCase() === data['char-species'].toLowerCase());
-      if (sp) setSelectedSpeciesObj(sp);
-    }
     if (data['char-archetype']) {
-      const arch = (dbData.archetypes || []).find(a => (a.name || a.id || '').toLowerCase() === data['char-archetype'].toLowerCase());
+      const arch = findCanonicalCatalogItem('archetypes', data['char-archetype'], dbData);
       if (arch) {
-        setSelectedArchetypeObj(arch);
         setChassisApplied(true);
       }
     }
@@ -1158,56 +1418,66 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
   };
 
   const handleAutoDistributeFoundation = () => {
+    const expandCortexSkillNames = (rawEntries) => {
+      const expanded = expandSkillGroupPatterns(rawEntries, dbData.skills);
+      const names = [];
+      const seen = new Set();
+      (expanded.items || []).forEach((item) => {
+        const resolved = resolveCanonicalOrCortexSkill(item, dbData.skills);
+        const sName = resolved?.name || item?.name;
+        if (!sName) return;
+        const key = sName.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          names.push(sName);
+        }
+      });
+      return names;
+    };
+
+    const distributeToSlice = (skillNames, maxTotal = 20) => {
+      const allocMap = {};
+      if (!skillNames || skillNames.length === 0) return allocMap;
+      let remainingSP = maxTotal;
+      const slice = skillNames.slice(0, 5);
+      slice.forEach((sk, idx) => {
+        const r = (idx === 0)
+          ? Math.min(6, remainingSP - (Math.min(5, slice.length - 1) * 3))
+          : Math.min(6, Math.floor(remainingSP / (slice.length - idx)));
+        const alloc = Math.max(0, Math.min(r, remainingSP));
+        if (alloc > 0) {
+          allocMap[sk] = alloc;
+          remainingSP -= alloc;
+        }
+      });
+      if (remainingSP > 0 && slice[0]) {
+        allocMap[slice[0]] = Math.min(6, (allocMap[slice[0]] || 0) + remainingSP);
+      }
+      return allocMap;
+    };
+
     setDraft(prev => {
       const next = { ...prev };
 
       // 1. Origin Foundation: 20 SP across society skills + 2 traits
       if (selectedOriginObj) {
-        const oSkills = extractNameList(selectedOriginObj.society_skills);
+        const oSkills = expandCortexSkillNames(extractNameList(selectedOriginObj.society_skills || selectedOriginObj.skills));
         const oTraits = extractNameList(selectedOriginObj.traits || selectedOriginObj.trait);
-        const originAllocSkills = {};
-        if (oSkills.length > 0) {
-          let remainingSP = 20;
-          const slice = oSkills.slice(0, 5);
-          slice.forEach((sk, idx) => {
-            const r = (idx === 0) ? Math.min(6, remainingSP - (Math.min(5, slice.length - 1) * 3)) : Math.min(6, Math.floor(remainingSP / (slice.length - idx)));
-            const alloc = Math.min(r, remainingSP);
-            originAllocSkills[sk] = alloc;
-            remainingSP -= alloc;
-          });
-          if (remainingSP > 0 && slice[0]) {
-            originAllocSkills[slice[0]] = Math.min(6, (originAllocSkills[slice[0]] || 0) + remainingSP);
-          }
-        }
         next.originAllocations = {
           ...next.originAllocations,
-          skills: originAllocSkills,
+          skills: distributeToSlice(oSkills, 20),
           traits: oTraits.slice(0, 2)
         };
       }
 
       // 2. Faction Foundation: 20 SP across faction skills + 2 benefits/traits/features
       if (selectedFactionObj) {
-        const fSkills = extractNameList(selectedFactionObj.skill_package || selectedFactionObj.skills);
+        const fSkills = expandCortexSkillNames(extractNameList(selectedFactionObj.skill_package || selectedFactionObj.skills));
         const fTraits = extractNameList(selectedFactionObj.traits || selectedFactionObj.trait);
         const fFeats = extractNameList(selectedFactionObj.features || selectedFactionObj.bonus_features || selectedFactionObj.benefits);
-        const factionAllocSkills = {};
-        if (fSkills.length > 0) {
-          let remainingSP = 20;
-          const slice = fSkills.slice(0, 5);
-          slice.forEach((sk, idx) => {
-            const r = (idx === 0) ? Math.min(6, remainingSP - (Math.min(5, slice.length - 1) * 3)) : Math.min(6, Math.floor(remainingSP / (slice.length - idx)));
-            const alloc = Math.min(r, remainingSP);
-            factionAllocSkills[sk] = alloc;
-            remainingSP -= alloc;
-          });
-          if (remainingSP > 0 && slice[0]) {
-            factionAllocSkills[slice[0]] = Math.min(6, (factionAllocSkills[slice[0]] || 0) + remainingSP);
-          }
-        }
         next.factionAllocations = {
           ...next.factionAllocations,
-          skills: factionAllocSkills,
+          skills: distributeToSlice(fSkills, 20),
           traits: fTraits.slice(0, 2),
           features: fFeats.slice(0, 1)
         };
@@ -1215,25 +1485,11 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
 
       // 3. Occupation Foundation: 20 SP across professional skills + 2 traits
       if (selectedOccupationObj) {
-        const occSkillsList = extractNameList(selectedOccupationObj.professional_skills || selectedOccupationObj.skills);
+        const occSkillsList = expandCortexSkillNames(extractNameList(selectedOccupationObj.professional_skills || selectedOccupationObj.skills));
         const occTraitsList = extractNameList(selectedOccupationObj.traits || selectedOccupationObj.trait);
-        const occAllocSkills = {};
-        if (occSkillsList.length > 0) {
-          let remainingSP = 20;
-          const slice = occSkillsList.slice(0, 5);
-          slice.forEach((sk, idx) => {
-            const r = (idx === 0) ? Math.min(6, remainingSP - (Math.min(5, slice.length - 1) * 3)) : Math.min(6, Math.floor(remainingSP / (slice.length - idx)));
-            const alloc = Math.min(r, remainingSP);
-            occAllocSkills[sk] = alloc;
-            remainingSP -= alloc;
-          });
-          if (remainingSP > 0 && slice[0]) {
-            occAllocSkills[slice[0]] = Math.min(6, (occAllocSkills[slice[0]] || 0) + remainingSP);
-          }
-        }
         next.occuAllocations = {
           ...next.occuAllocations,
-          skills: occAllocSkills,
+          skills: distributeToSlice(occSkillsList, 20),
           traits: occTraitsList.slice(0, 2)
         };
       }
@@ -1245,13 +1501,23 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
 
   // ------------------- ALLOCATION & PROPERTY HELPERS -------------------
   const updatePoolSkillRank = (poolKey, skillName, newRank, delta, maxSP, isGeneral = false) => {
+    const isFoundationPool = ['speciesAllocations', 'originAllocations', 'factionAllocations', 'occuAllocations', 'archetypeAllocations'].includes(poolKey);
+    const resolved = resolveCanonicalOrCortexSkill(skillName, dbData.skills, { allowOrSplit: true });
+    if (isFoundationPool && !resolved && parseInt(newRank, 10) > 0) {
+      return;
+    }
+    const targetSkillKey = resolved?.name || skillName;
+
     setDraft(prev => {
       const pool = prev[poolKey] || { skills: {}, traits: [], features: [] };
       const currentSkills = { ...(pool.skills || {}) };
-      if (newRank > 0) {
-        currentSkills[skillName] = newRank;
-      } else {
+      if (targetSkillKey !== skillName && skillName in currentSkills) {
         delete currentSkills[skillName];
+      }
+      if (newRank > 0) {
+        currentSkills[targetSkillKey] = newRank;
+      } else {
+        delete currentSkills[targetSkillKey];
       }
       return {
         ...prev,
@@ -1782,39 +2048,116 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
               })}
             </div>
 
-            {/* Archetype Select Dropdown */}
-            <div>
-              <select
-                value={draft['char-archetype'] || ''}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  updateDraft('char-archetype', val);
-                  const found = (dbData.archetypes || []).find(a => a.name === val || a.id === val);
-                  setSelectedArchetypeObj(found || null);
-                  setChassisApplied(false);
-                }}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-white text-xs focus:border-cyan-500 outline-none"
-              >
-                <option value="">-- No Archetype (Custom Open Point-Buy) --</option>
-                {archetypeSphereFilter === 'All' && !archetypeSearchQuery.trim() ? (
-                  groupedArchetypesForSelect.map(([sphereName, list]) => (
-                    <optgroup key={sphereName} label={`─── ${sphereName.toUpperCase()} ───`} className="bg-slate-950 text-cyan-400 font-bold font-mono">
-                      {list.map(a => (
-                        <option key={a.id || a.name} value={a.name} className="bg-slate-900 text-slate-100 font-normal font-sans">
-                          {a.name} — {a.core_concept || `${a.primary_attribute} / ${a.secondary_attribute}`}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))
-                ) : (
-                  filteredArchetypes.map(a => (
-                    <option key={a.id || a.name} value={a.name}>
-                      {a.name} ({a.sphere?.split(' ')[0] || 'Archetype'}) — {a.core_concept || `${a.primary_attribute} / ${a.secondary_attribute}`}
-                    </option>
-                  ))
-                )}
-              </select>
-            </div>
+            {/* Archetype Sortable List */}
+            {draft['char-archetype'] && (
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateDraft('char-archetype', '');
+                    setSelectedArchetypeObj(null);
+                    setChassisApplied(false);
+                  }}
+                  className="text-[11px] font-mono text-slate-400 hover:text-rose-400 underline cursor-pointer"
+                >
+                  Clear Archetype (Use Open Point-Buy)
+                </button>
+              </div>
+            )}
+            <SortablePillarList
+              caption="Archetype Blueprints"
+              items={filteredArchetypes}
+              getRowKey={(a) => a.id || a.name}
+              isRowSelected={(a) => draft['char-archetype'] === a.name}
+              onSelectRow={(a) => {
+                updateDraft('char-archetype', a.name);
+                setChassisApplied(false);
+              }}
+              maxHeightClass="max-h-[260px]"
+              accentTheme="cyan"
+              emptyMessage="No matching archetypes found."
+              columns={[
+                {
+                  key: 'name',
+                  label: 'Archetype',
+                  sortValue: (a) => a.name || '',
+                  render: (a, isSelected) => (
+                    <div className="flex flex-col">
+                      <span className={isSelected ? 'text-cyan-300 font-bold' : 'text-slate-100'}>{a.name}</span>
+                      {a.core_concept && (
+                        <span className="text-[10px] text-slate-400 truncate max-w-[220px] font-normal">{a.core_concept}</span>
+                      )}
+                    </div>
+                  )
+                },
+                {
+                  key: 'sphere',
+                  label: 'Sphere',
+                  sortValue: (a) => a.sphere || '',
+                  render: (a) => (
+                    <span className="text-[10px] font-mono text-slate-300">{a.sphere?.split(' ')[0] || 'General'}</span>
+                  )
+                },
+                {
+                  key: 'attrs',
+                  label: 'Key Attrs',
+                  sortValue: (a) => `${a.primary_attribute || ''} ${a.secondary_attribute || ''}`,
+                  render: (a) => (
+                    <span className="text-[10px] font-mono text-cyan-300">
+                      +3 {a.primary_attribute || '—'} / +2 {a.secondary_attribute || '—'}
+                    </span>
+                  )
+                },
+                {
+                  key: 'tier',
+                  label: 'Tier',
+                  sortValue: (a) => {
+                    const { tl, ml } = formatNonBaselineTierTags(a);
+                    return `${tl ?? 3}-${ml ?? 3}`;
+                  },
+                  render: (a) => {
+                    const { tags } = formatNonBaselineTierTags(a);
+                    if (tags.length === 0) return <span className="text-[10px] text-slate-600 font-mono">—</span>;
+                    return (
+                      <div className="flex flex-wrap gap-1">
+                        {tags.map(tag => (
+                          <span
+                            key={tag.axis}
+                            className={`text-[9px] px-1.5 py-0.2 rounded font-mono font-bold border ${
+                              tag.axis === 'TL'
+                                ? 'bg-cyan-950/80 text-cyan-300 border-cyan-500/40'
+                                : 'bg-purple-950/80 text-purple-300 border-purple-500/40'
+                            }`}
+                          >
+                            {tag.axis}{tag.value}
+                          </span>
+                        ))}
+                      </div>
+                    );
+                  }
+                },
+                {
+                  key: 'synergy',
+                  label: 'Synergy',
+                  type: 'number',
+                  align: 'right',
+                  sortValue: (a) => {
+                    const rec = (stagedArchetypeRecs || []).find(r =>
+                      (r.archetype?.name || r.name || '').toLowerCase() === (a.name || '').toLowerCase()
+                    );
+                    return rec ? rec.score : 0;
+                  },
+                  render: (a) => {
+                    const rec = (stagedArchetypeRecs || []).find(r =>
+                      (r.archetype?.name || r.name || '').toLowerCase() === (a.name || '').toLowerCase()
+                    );
+                    return rec ? (
+                      <span className="text-[10px] font-mono text-cyan-300 font-bold">{rec.score} pts</span>
+                    ) : <span className="text-[10px] text-slate-600 font-mono">—</span>;
+                  }
+                }
+              ]}
+            />
 
             {/* Archetype Details Card */}
             {selectedArchetypeObj && (
@@ -2165,183 +2508,211 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
           })}
         </div>
 
-        {/* Species Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 pb-4">
-          {filteredSpecies.map(sp => {
-            const isSelected = draft['char-species'] === sp.name || draft['char-species'] === sp.title || draft['char-species'] === sp.id;
-            const bpCost = parseInt(sp.cp_cost ?? sp.cp ?? 10, 10);
-            const inherentMods = Array.isArray(sp.inherent_attribute_modifiers) ? sp.inherent_attribute_modifiers : [];
-            const inherentFeats = getInherentSpeciesTraits(sp);
-
-            // BASTION recommendation lookup
-            const bastionRec = (stagedSpeciesRecs || []).find(r => 
-              (r.species?.name || r.species?.id || r.name || r.id || '').toLowerCase() === (sp.name || sp.id || '').toLowerCase()
-            );
-
-            // Recommended TL / ML tags & compatibility
-            const recTlList = normalizeChipList(sp.recommended_tl || (sp.tech_level !== undefined ? [sp.tech_level] : []));
-            const recMlList = normalizeChipList(sp.recommended_ml || (sp.meta_level !== undefined ? [sp.meta_level] : []));
-            const personaTl = draft.technologyLevel ?? 3;
-            const personaMl = draft.metaLevel ?? 3;
-            const tlMatches = recTlList.length === 0 || recTlList.some(t => String(t).includes(String(personaTl)));
-            const mlMatches = recMlList.length === 0 || recMlList.some(m => String(m).includes(String(personaMl)));
-
-            // Keywords & Railguards
-            const resonantKeywords = getResonantKeywords(sp.keywords, draft);
-            const railguardConflicts = getRailguardConflicts(sp.negative_keywords, draft);
-            const allKeywords = normalizeChipList(sp.keywords);
-            const allNegativeKeywords = normalizeChipList(sp.negative_keywords);
-
-            return (
-              <div
-                key={sp.id || sp.name}
-                onClick={() => {
-                  updateDraft('char-species', sp.name || sp.title || sp.id);
-                  setSelectedSpeciesObj(sp);
-                }}
-                className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between gap-2.5 ${
-                  isSelected
-                    ? 'bg-cyan-950/40 border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.25)] ring-1 ring-cyan-500/40'
-                    : railguardConflicts.length > 0
-                      ? 'bg-slate-900/60 border-amber-800/60 hover:border-amber-600'
-                      : 'bg-slate-900/60 border-slate-800 hover:border-slate-600 hover:bg-slate-800/80'
-                }`}
-              >
-                <div>
-                  <div className="flex justify-between items-start mb-1.5 gap-2">
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className={`font-bold text-sm ${isSelected ? 'text-cyan-300' : 'text-white'}`}>
-                          {sp.name}
-                        </h4>
-                        {bastionRec && (
-                          <span className="px-2 py-0.5 rounded-full bg-cyan-950 border border-cyan-400 text-cyan-300 text-[10px] font-bold flex items-center gap-1 font-mono shadow-sm">
-                            <Bot size={11} className="text-cyan-400" />
-                            <span>BASTION Synergy ({bastionRec.score} pts)</span>
-                          </span>
-                        )}
-                      </div>
-                      {sp.parent_species && (
-                        <span className="text-[10px] text-purple-300 font-mono flex items-center gap-1 mt-0.5">
-                          <span>🧬</span> {resolveSpeciesLineageName(sp, activeLineages) || sp.parent_species}
-                        </span>
-                      )}
-                    </div>
-                    <span className="text-xs font-bold bg-slate-950 px-2.5 py-1 rounded text-amber-400 border border-amber-500/30 font-mono shrink-0">
-                      {bpCost} CP
-                    </span>
+        {/* Sortable Species List */}
+        <SortablePillarList
+          caption="Species & Transhuman Lineages"
+          items={filteredSpecies}
+          getRowKey={(sp) => sp.id || sp.name}
+          isRowSelected={(sp) => draft['char-species'] === sp.name || draft['char-species'] === sp.title || draft['char-species'] === sp.id}
+          onSelectRow={(sp) => {
+            updateDraft('char-species', sp.name || sp.title || sp.id);
+          }}
+          maxHeightClass="max-h-[300px]"
+          accentTheme="cyan"
+          emptyMessage="No matching species found."
+          columns={[
+            {
+              key: 'name',
+              label: 'Species',
+              sortValue: (sp) => sp.name || sp.title || '',
+              render: (sp, isSelected) => {
+                const railguardConflicts = getRailguardConflicts(sp.negative_keywords, draft);
+                return (
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className={isSelected ? 'text-cyan-300 font-bold' : 'text-white font-semibold'}>{sp.name}</span>
+                    {railguardConflicts.length > 0 && (
+                      <span className="text-[9px] px-1 py-0.2 rounded bg-rose-950 text-rose-300 border border-rose-500/50 font-mono">
+                        ⚠️ Clash
+                      </span>
+                    )}
                   </div>
-
-                  <p className="text-xs text-slate-300 line-clamp-2 mb-2">{sp.description || 'Canonical species baseline.'}</p>
-
-                  {/* Attribute & Biology Tags */}
-                  <div className="flex flex-wrap gap-1 mb-2">
-                    {inherentMods.map((m, i) => {
+                );
+              }
+            },
+            {
+              key: 'lineage',
+              label: 'Lineage',
+              sortValue: (sp) => resolveSpeciesLineageName(sp, activeLineages) || sp.parent_species || '',
+              render: (sp) => (
+                <span className="text-[10px] text-purple-300 font-mono">
+                  {resolveSpeciesLineageName(sp, activeLineages) || sp.parent_species || '—'}
+                </span>
+              )
+            },
+            {
+              key: 'cp_cost',
+              label: 'Cost',
+              type: 'number',
+              align: 'right',
+              sortValue: (sp) => parseInt(sp.cp_cost ?? sp.cp ?? 10, 10) || 0,
+              render: (sp) => (
+                <span className="text-[11px] font-mono font-bold text-amber-400">
+                  {parseInt(sp.cp_cost ?? sp.cp ?? 10, 10)} CP
+                </span>
+              )
+            },
+            {
+              key: 'tier',
+              label: 'Tier',
+              sortValue: (sp) => {
+                const { tl, ml } = formatNonBaselineTierTags(sp);
+                return `${tl ?? 3}-${ml ?? 3}`;
+              },
+              render: (sp) => {
+                const { tags } = formatNonBaselineTierTags(sp);
+                if (tags.length === 0) return <span className="text-[10px] text-slate-600 font-mono">—</span>;
+                return (
+                  <div className="flex flex-wrap gap-1">
+                    {tags.map(tag => (
+                      <span
+                        key={tag.axis}
+                        className={`text-[9px] px-1.5 py-0.2 rounded font-mono font-bold border ${
+                          tag.axis === 'TL'
+                            ? 'bg-cyan-950/90 text-cyan-300 border-cyan-500/40'
+                            : 'bg-purple-950/90 text-purple-300 border-purple-500/40'
+                        }`}
+                      >
+                        {tag.axis}{tag.value}
+                      </span>
+                    ))}
+                  </div>
+                );
+              }
+            },
+            {
+              key: 'modifiers',
+              label: 'Inherent Attrs',
+              sortable: false,
+              render: (sp) => {
+                const mods = Array.isArray(sp.inherent_attribute_modifiers) ? sp.inherent_attribute_modifiers : [];
+                if (mods.length === 0) return <span className="text-[10px] text-slate-600 font-mono">—</span>;
+                return (
+                  <div className="flex flex-wrap gap-1">
+                    {mods.slice(0, 3).map((m, idx) => {
                       const aName = typeof m === 'object' ? (m.attribute || m.name) : String(m);
                       const aVal = typeof m === 'object' ? (m.bonus ?? m.value ?? 1) : 1;
                       return (
-                        <span key={i} className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/40 font-mono font-bold">
+                        <span key={idx} className="text-[9px] px-1 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/30 font-mono">
                           {aName} {aVal >= 0 ? `+${aVal}` : aVal}
                         </span>
                       );
                     })}
-                    {sp.stigma && sp.stigma !== 'None' && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-500/30 font-mono">
-                        ⚠️ {sp.stigma}
-                      </span>
-                    )}
-                    {sp.homeworld && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-950/80 text-blue-300 border border-blue-500/30 font-mono">
-                        🪐 {sp.homeworld.split('(')[0].trim()}
-                      </span>
-                    )}
                   </div>
+                );
+              }
+            },
+            {
+              key: 'synergy',
+              label: 'Synergy',
+              type: 'number',
+              align: 'right',
+              sortValue: (sp) => {
+                const rec = (stagedSpeciesRecs || []).find(r =>
+                  (r.species?.name || r.species?.id || r.name || r.id || '').toLowerCase() === (sp.name || sp.id || '').toLowerCase()
+                );
+                return rec ? rec.score : 0;
+              },
+              render: (sp) => {
+                const rec = (stagedSpeciesRecs || []).find(r =>
+                  (r.species?.name || r.species?.id || r.name || r.id || '').toLowerCase() === (sp.name || sp.id || '').toLowerCase()
+                );
+                return rec ? (
+                  <span className="text-[10px] font-mono text-cyan-300 font-bold">{rec.score} pts</span>
+                ) : <span className="text-[10px] text-slate-600 font-mono">—</span>;
+              }
+            }
+          ]}
+        />
 
-                  {/* Setting Tiers: Recommended TL & ML */}
-                  <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                    {recTlList.length > 0 && (
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold border flex items-center gap-1 ${
-                        tlMatches 
-                          ? 'bg-cyan-950/90 text-cyan-300 border-cyan-500/40' 
-                          : 'bg-slate-950 text-slate-400 border-slate-700'
-                      }`}>
-                        <span>TL: {recTlList.join(', ')}</span>
-                        {tlMatches && <span className="text-[9px] text-emerald-400">✓</span>}
-                      </span>
-                    )}
-                    {recMlList.length > 0 && (
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold border flex items-center gap-1 ${
-                        mlMatches 
-                          ? 'bg-purple-950/90 text-purple-300 border-purple-500/40' 
-                          : 'bg-slate-950 text-slate-400 border-slate-700'
-                      }`}>
-                        <span>ML: {recMlList.join(', ')}</span>
-                        {mlMatches && <span className="text-[9px] text-purple-400">✓</span>}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Positive Keywords & Railguards */}
-                  {(allKeywords.length > 0 || allNegativeKeywords.length > 0) && (
-                    <div className="space-y-1 mb-2 pt-1 border-t border-slate-800/60">
-                      {allKeywords.length > 0 && (
-                        <div className="flex flex-wrap gap-1 items-center">
-                          <span className="text-[9px] font-mono text-emerald-400 uppercase tracking-wider font-bold">Directives:</span>
-                          {allKeywords.slice(0, 4).map((kw, i) => {
-                            const isResonant = resonantKeywords.some(rk => rk.toLowerCase() === kw.toLowerCase());
-                            return (
-                              <span
-                                key={i}
-                                className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${
-                                  isResonant
-                                    ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/60 font-bold shadow-[0_0_8px_rgba(16,185,129,0.2)]'
-                                    : 'bg-slate-950 text-slate-400 border border-slate-800'
-                                }`}
-                              >
-                                +{kw}
-                              </span>
-                            );
-                          })}
-                        </div>
-                      )}
-
-                      {allNegativeKeywords.length > 0 && (
-                        <div className="flex flex-wrap gap-1 items-center">
-                          <span className="text-[9px] font-mono text-rose-400 uppercase tracking-wider font-bold">Railguards:</span>
-                          {allNegativeKeywords.slice(0, 3).map((nk, i) => {
-                            const isClash = railguardConflicts.some(rc => rc.toLowerCase() === nk.toLowerCase());
-                            return (
-                              <span
-                                key={i}
-                                className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${
-                                  isClash
-                                    ? 'bg-red-950 text-red-300 border border-red-500/80 font-bold animate-pulse'
-                                    : 'bg-slate-950 text-rose-400/80 border border-rose-900/40'
-                                }`}
-                              >
-                                ⚠️ {nk}
-                              </span>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
+        {/* Compact Selected Species Inspector */}
+        {selectedSpeciesObj && (() => {
+          const sp = selectedSpeciesObj;
+          const bpCost = parseInt(sp.cp_cost ?? sp.cp ?? 10, 10);
+          const inherentMods = Array.isArray(sp.inherent_attribute_modifiers) ? sp.inherent_attribute_modifiers : [];
+          const inherentFeats = getInherentSpeciesTraits(sp);
+          const { tags: tierTags } = formatNonBaselineTierTags(sp);
+          const resonantKeywords = getResonantKeywords(sp.keywords, draft);
+          const railguardConflicts = getRailguardConflicts(sp.negative_keywords, draft);
+          const allKeywords = normalizeChipList(sp.keywords);
+          const allNegativeKeywords = normalizeChipList(sp.negative_keywords);
+          return (
+            <div className="p-3.5 rounded-xl border border-cyan-500/40 bg-slate-900/80 space-y-2 shadow-md">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-bold text-sm text-cyan-300">{sp.name}</span>
+                  {sp.parent_species && (
+                    <span className="text-[10px] text-purple-300 font-mono">
+                      🧬 {resolveSpeciesLineageName(sp, activeLineages) || sp.parent_species}
+                    </span>
+                  )}
+                  {tierTags.map(tag => (
+                    <span key={tag.axis} className="text-[10px] px-1.5 py-0.2 rounded font-mono font-bold bg-slate-950 text-cyan-300 border border-cyan-500/40">
+                      {tag.axis}{tag.value}
+                    </span>
+                  ))}
+                  {sp.homeworld && (
+                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-blue-950/80 text-blue-300 border border-blue-500/30 font-mono">
+                      🪐 {sp.homeworld.split('(')[0].trim()}
+                    </span>
                   )}
                 </div>
-
-                {inherentFeats.length > 0 && (
-                  <div className="pt-2 border-t border-slate-800/80 text-[11px] text-slate-400">
-                    <span className="text-slate-500 font-semibold">Inherent: </span>
-                    <span>
-                      {inherentFeats.slice(0, 3).map(f => formatSpeciesTrait(f, sp).label).join(', ')}
-                      {inherentFeats.length > 3 ? ` +${inherentFeats.length - 3} more` : ''}
-                    </span>
-                  </div>
-                )}
+                <span className="text-xs font-mono font-bold text-amber-400 bg-slate-950 px-2 py-0.5 rounded border border-amber-500/30">
+                  {bpCost} CP
+                </span>
               </div>
-            );
-          })}
-        </div>
+              <p className="text-xs text-slate-300">{sp.description || 'Canonical species baseline.'}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {inherentMods.map((m, i) => {
+                  const aName = typeof m === 'object' ? (m.attribute || m.name) : String(m);
+                  const aVal = typeof m === 'object' ? (m.bonus ?? m.value ?? 1) : 1;
+                  return (
+                    <span key={i} className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/40 font-mono font-bold">
+                      {aName} {aVal >= 0 ? `+${aVal}` : aVal}
+                    </span>
+                  );
+                })}
+                {sp.stigma && sp.stigma !== 'None' && (
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-500/30 font-mono">
+                    ⚠️ {sp.stigma}
+                  </span>
+                )}
+                {inherentFeats.slice(0, 4).map((f, i) => (
+                  <span key={i} className="text-[10px] px-1.5 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-700 font-mono">
+                    {formatSpeciesTrait(f, sp).label}
+                  </span>
+                ))}
+              </div>
+              {(allKeywords.length > 0 || allNegativeKeywords.length > 0) && (
+                <div className="flex flex-wrap gap-1 pt-1 border-t border-slate-800/70">
+                  {allKeywords.slice(0, 4).map((kw, i) => (
+                    <span key={i} className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${
+                      resonantKeywords.some(rk => rk.toLowerCase() === kw.toLowerCase())
+                        ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/60 font-bold'
+                        : 'bg-slate-950 text-slate-400 border border-slate-800'
+                    }`}>+{kw}</span>
+                  ))}
+                  {allNegativeKeywords.slice(0, 3).map((nk, i) => (
+                    <span key={i} className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${
+                      railguardConflicts.some(rc => rc.toLowerCase() === nk.toLowerCase())
+                        ? 'bg-red-950 text-red-300 border border-red-500 font-bold'
+                        : 'bg-slate-950 text-rose-400/80 border border-rose-900/40'
+                    }`}>⚠️ {nk}</span>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })()}
       </div>
     );
   };
@@ -2444,93 +2815,100 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 />
               </div>
             ) : (
-              <div className="space-y-2 flex-1">
-                {filteredOrigins.map(org => {
-                  const name = org.name || org.title || org.id;
-                  const isSelected = draft['char-origin'] === name;
-
-                  // BASTION recommendation lookup
-                  const bastionRec = (stagedOriginRecs || []).find(r => 
-                    (r.origin?.name || r.origin?.id || r.name || r.id || '').toLowerCase() === name.toLowerCase()
-                  );
-
-                  const recTlList = normalizeChipList(org.recommended_tl || (org.tech_level !== undefined ? [org.tech_level] : []));
-                  const recMlList = normalizeChipList(org.recommended_ml || (org.meta_level !== undefined ? [org.meta_level] : []));
-                  const resonantKeywords = getResonantKeywords(org.keywords, draft);
-                  const railguardConflicts = getRailguardConflicts(org.negative_keywords, draft);
-                  const allKeywords = normalizeChipList(org.keywords);
-                  const allNegativeKeywords = normalizeChipList(org.negative_keywords);
-
-                  return (
-                    <div 
-                      key={org.id || name} onClick={() => updateDraft('char-origin', name)}
-                      className={`p-3 rounded-lg border text-sm cursor-pointer transition-all flex flex-col gap-1.5 ${
-                        isSelected
-                          ? 'bg-amber-950/40 border-amber-500 text-amber-200 shadow-sm ring-1 ring-amber-500/30'
-                          : railguardConflicts.length > 0
-                            ? 'bg-slate-800/80 border-rose-900/60 text-slate-300 hover:border-rose-500'
-                            : 'bg-slate-800/80 border-slate-700/80 text-slate-300 hover:border-slate-500'
-                      }`}
-                    >
-                      <div className="font-bold text-xs flex justify-between items-center gap-2">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span>{name}</span>
-                          {bastionRec && (
-                            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-amber-950 border border-amber-500/50 text-amber-300 font-bold flex items-center gap-0.5">
-                              <Bot size={10} />
-                              <span>BASTION Synergy</span>
-                            </span>
-                          )}
-                        </div>
-                        {isSelected && <span className="text-[10px] text-amber-400 font-mono font-bold">PRIMARY</span>}
-                      </div>
-
-                      {org.description && <p className="text-[10px] text-slate-400 line-clamp-2">{org.description}</p>}
-
-                      {/* TL / ML Chips */}
-                      {(recTlList.length > 0 || recMlList.length > 0) && (
-                        <div className="flex flex-wrap gap-1 text-[9px] font-mono">
-                          {recTlList.length > 0 && (
-                            <span className="px-1.5 py-0.2 rounded bg-slate-950 text-cyan-300 border border-slate-700">
-                              TL: {recTlList.join(', ')}
-                            </span>
-                          )}
-                          {recMlList.length > 0 && (
-                            <span className="px-1.5 py-0.2 rounded bg-slate-950 text-purple-300 border border-slate-700">
-                              ML: {recMlList.join(', ')}
-                            </span>
-                          )}
-                        </div>
-                      )}
-
-                      {/* Keywords & Railguards */}
-                      {(allKeywords.length > 0 || allNegativeKeywords.length > 0) && (
-                        <div className="flex flex-wrap gap-1 pt-1 border-t border-slate-800/50">
-                          {allKeywords.slice(0, 3).map((kw, i) => {
-                            const isResonant = resonantKeywords.some(rk => rk.toLowerCase() === kw.toLowerCase());
-                            return (
+              <div className="space-y-2.5 flex-1">
+                <SortablePillarList
+                  caption="Origin Homeworlds"
+                  items={filteredOrigins}
+                  getRowKey={(org) => org.id || org.name || org.title}
+                  isRowSelected={(org) => draft['char-origin'] === (org.name || org.title || org.id)}
+                  onSelectRow={(org) => updateDraft('char-origin', org.name || org.title || org.id)}
+                  maxHeightClass="max-h-[260px]"
+                  accentTheme="amber"
+                  emptyMessage="No matching origins found."
+                  columns={[
+                    {
+                      key: 'name',
+                      label: 'Origin',
+                      sortValue: (org) => org.name || org.title || '',
+                      render: (org, isSelected) => (
+                        <span className={isSelected ? 'text-amber-300 font-bold' : 'text-slate-200'}>
+                          {org.name || org.title || org.id}
+                        </span>
+                      )
+                    },
+                    {
+                      key: 'tier',
+                      label: 'Tier',
+                      sortValue: (org) => {
+                        const { tl, ml } = formatNonBaselineTierTags(org);
+                        return `${tl ?? 3}-${ml ?? 3}`;
+                      },
+                      render: (org) => {
+                        const { tags } = formatNonBaselineTierTags(org);
+                        if (tags.length === 0) return <span className="text-[10px] text-slate-600 font-mono">—</span>;
+                        return (
+                          <div className="flex flex-wrap gap-1">
+                            {tags.map(tag => (
                               <span
-                                key={i}
-                                className={`text-[8.5px] px-1 py-0.2 rounded font-mono ${
-                                  isResonant
-                                    ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/50 font-bold'
-                                    : 'bg-slate-950 text-slate-400 border border-slate-800'
+                                key={tag.axis}
+                                className={`text-[9px] px-1 py-0.2 rounded font-mono font-bold border ${
+                                  tag.axis === 'TL'
+                                    ? 'bg-cyan-950/90 text-cyan-300 border-cyan-500/40'
+                                    : 'bg-purple-950/90 text-purple-300 border-purple-500/40'
                                 }`}
                               >
-                                +{kw}
+                                {tag.axis}{tag.value}
                               </span>
-                            );
-                          })}
-                          {allNegativeKeywords.slice(0, 2).map((nk, i) => (
-                            <span key={i} className="text-[8.5px] px-1 py-0.2 rounded font-mono bg-slate-950 text-rose-400 border border-rose-900/40">
-                              ⚠️ {nk}
-                            </span>
-                          ))}
-                        </div>
-                      )}
+                            ))}
+                          </div>
+                        );
+                      }
+                    },
+                    {
+                      key: 'skills',
+                      label: 'Society Skills',
+                      sortable: false,
+                      render: (org) => {
+                        const sk = extractNameList(org.society_skills);
+                        return <span className="text-[10px] text-slate-400">{sk.slice(0, 3).join(', ') || '—'}</span>;
+                      }
+                    },
+                    {
+                      key: 'synergy',
+                      label: 'Synergy',
+                      type: 'number',
+                      align: 'right',
+                      sortValue: (org) => {
+                        const oName = (org.name || org.title || org.id || '').toLowerCase();
+                        const rec = (stagedOriginRecs || []).find(r =>
+                          (r.origin?.name || r.origin?.id || r.name || r.id || '').toLowerCase() === oName
+                        );
+                        return rec ? rec.score : 0;
+                      },
+                      render: (org) => {
+                        const oName = (org.name || org.title || org.id || '').toLowerCase();
+                        const rec = (stagedOriginRecs || []).find(r =>
+                          (r.origin?.name || r.origin?.id || r.name || r.id || '').toLowerCase() === oName
+                        );
+                        return rec ? (
+                          <span className="text-[10px] font-mono text-amber-300 font-bold">{rec.score} pts</span>
+                        ) : <span className="text-[10px] text-slate-600 font-mono">—</span>;
+                      }
+                    }
+                  ]}
+                />
+
+                {selectedOriginObj && (
+                  <div className="p-2.5 rounded-lg bg-slate-950/80 border border-amber-500/30 text-[11px] space-y-1">
+                    <div className="font-bold text-amber-300">{selectedOriginObj.name}</div>
+                    {selectedOriginObj.description && (
+                      <p className="text-slate-300 line-clamp-2">{selectedOriginObj.description}</p>
+                    )}
+                    <div className="text-[10px] text-slate-400 font-mono">
+                      Traits: {extractNameList(selectedOriginObj.traits || selectedOriginObj.trait).join(', ') || 'Choice'}
                     </div>
-                  );
-                })}
+                  </div>
+                )}
               </div>
             )}
 
@@ -2615,93 +2993,100 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 />
               </div>
             ) : (
-              <div className="space-y-2 flex-1">
-                {filteredFactions.map(fac => {
-                  const name = fac.name || fac.title || fac.id;
-                  const isSelected = draft['char-faction'] === name;
-
-                  // BASTION recommendation lookup
-                  const bastionRec = (stagedFactionRecs || []).find(r => 
-                    (r.faction?.name || r.faction?.id || r.name || r.id || '').toLowerCase() === name.toLowerCase()
-                  );
-
-                  const recTlList = normalizeChipList(fac.recommended_tl || (fac.tech_level !== undefined ? [fac.tech_level] : []));
-                  const recMlList = normalizeChipList(fac.recommended_ml || (fac.meta_level !== undefined ? [fac.meta_level] : []));
-                  const resonantKeywords = getResonantKeywords(fac.keywords, draft);
-                  const railguardConflicts = getRailguardConflicts(fac.negative_keywords, draft);
-                  const allKeywords = normalizeChipList(fac.keywords);
-                  const allNegativeKeywords = normalizeChipList(fac.negative_keywords);
-
-                  return (
-                    <div 
-                      key={fac.id || name} onClick={() => updateDraft('char-faction', name)}
-                      className={`p-3 rounded-lg border text-sm cursor-pointer transition-all flex flex-col gap-1.5 ${
-                        isSelected
-                          ? 'bg-emerald-950/40 border-emerald-500 text-emerald-200 shadow-sm ring-1 ring-emerald-500/30'
-                          : railguardConflicts.length > 0
-                            ? 'bg-slate-800 border-rose-900/60 text-slate-300 hover:border-rose-500'
-                            : 'bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500'
-                      }`}
-                    >
-                      <div className="font-bold flex justify-between items-center gap-2">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span>{name}</span>
-                          {bastionRec && (
-                            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-950 border border-emerald-500/50 text-emerald-300 font-bold flex items-center gap-0.5">
-                              <Bot size={10} />
-                              <span>BASTION Synergy</span>
-                            </span>
-                          )}
-                        </div>
-                        {isSelected && <span className="text-[10px] text-emerald-400 font-mono font-bold">ACTIVE</span>}
-                      </div>
-
-                      {fac.description && <p className="text-[11px] text-slate-400 line-clamp-2">{fac.description}</p>}
-
-                      {/* TL / ML Chips */}
-                      {(recTlList.length > 0 || recMlList.length > 0) && (
-                        <div className="flex flex-wrap gap-1 text-[9px] font-mono">
-                          {recTlList.length > 0 && (
-                            <span className="px-1.5 py-0.2 rounded bg-slate-950 text-cyan-300 border border-slate-700">
-                              TL: {recTlList.join(', ')}
-                            </span>
-                          )}
-                          {recMlList.length > 0 && (
-                            <span className="px-1.5 py-0.2 rounded bg-slate-950 text-purple-300 border border-slate-700">
-                              ML: {recMlList.join(', ')}
-                            </span>
-                          )}
-                        </div>
-                      )}
-
-                      {/* Keywords & Railguards */}
-                      {(allKeywords.length > 0 || allNegativeKeywords.length > 0) && (
-                        <div className="flex flex-wrap gap-1 pt-1 border-t border-slate-800/50">
-                          {allKeywords.slice(0, 3).map((kw, i) => {
-                            const isResonant = resonantKeywords.some(rk => rk.toLowerCase() === kw.toLowerCase());
-                            return (
+              <div className="space-y-2.5 flex-1">
+                <SortablePillarList
+                  caption="Faction Allegiances"
+                  items={filteredFactions}
+                  getRowKey={(fac) => fac.id || fac.name || fac.title}
+                  isRowSelected={(fac) => draft['char-faction'] === (fac.name || fac.title || fac.id)}
+                  onSelectRow={(fac) => updateDraft('char-faction', fac.name || fac.title || fac.id)}
+                  maxHeightClass="max-h-[260px]"
+                  accentTheme="emerald"
+                  emptyMessage="No matching factions found."
+                  columns={[
+                    {
+                      key: 'name',
+                      label: 'Faction',
+                      sortValue: (fac) => fac.name || fac.title || '',
+                      render: (fac, isSelected) => (
+                        <span className={isSelected ? 'text-emerald-300 font-bold' : 'text-slate-200'}>
+                          {fac.name || fac.title || fac.id}
+                        </span>
+                      )
+                    },
+                    {
+                      key: 'tier',
+                      label: 'Tier',
+                      sortValue: (fac) => {
+                        const { tl, ml } = formatNonBaselineTierTags(fac);
+                        return `${tl ?? 3}-${ml ?? 3}`;
+                      },
+                      render: (fac) => {
+                        const { tags } = formatNonBaselineTierTags(fac);
+                        if (tags.length === 0) return <span className="text-[10px] text-slate-600 font-mono">—</span>;
+                        return (
+                          <div className="flex flex-wrap gap-1">
+                            {tags.map(tag => (
                               <span
-                                key={i}
-                                className={`text-[8.5px] px-1 py-0.2 rounded font-mono ${
-                                  isResonant
-                                    ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/50 font-bold'
-                                    : 'bg-slate-950 text-slate-400 border border-slate-800'
+                                key={tag.axis}
+                                className={`text-[9px] px-1 py-0.2 rounded font-mono font-bold border ${
+                                  tag.axis === 'TL'
+                                    ? 'bg-cyan-950/90 text-cyan-300 border-cyan-500/40'
+                                    : 'bg-purple-950/90 text-purple-300 border-purple-500/40'
                                 }`}
                               >
-                                +{kw}
+                                {tag.axis}{tag.value}
                               </span>
-                            );
-                          })}
-                          {allNegativeKeywords.slice(0, 2).map((nk, i) => (
-                            <span key={i} className="text-[8.5px] px-1 py-0.2 rounded font-mono bg-slate-950 text-rose-400 border border-rose-900/40">
-                              ⚠️ {nk}
-                            </span>
-                          ))}
-                        </div>
-                      )}
+                            ))}
+                          </div>
+                        );
+                      }
+                    },
+                    {
+                      key: 'package',
+                      label: 'Skill Package',
+                      sortable: false,
+                      render: (fac) => {
+                        const sk = extractNameList(fac.skill_package || fac.skills);
+                        return <span className="text-[10px] text-slate-400">{sk.slice(0, 3).join(', ') || '—'}</span>;
+                      }
+                    },
+                    {
+                      key: 'synergy',
+                      label: 'Synergy',
+                      type: 'number',
+                      align: 'right',
+                      sortValue: (fac) => {
+                        const fName = (fac.name || fac.title || fac.id || '').toLowerCase();
+                        const rec = (stagedFactionRecs || []).find(r =>
+                          (r.faction?.name || r.faction?.id || r.name || r.id || '').toLowerCase() === fName
+                        );
+                        return rec ? rec.score : 0;
+                      },
+                      render: (fac) => {
+                        const fName = (fac.name || fac.title || fac.id || '').toLowerCase();
+                        const rec = (stagedFactionRecs || []).find(r =>
+                          (r.faction?.name || r.faction?.id || r.name || r.id || '').toLowerCase() === fName
+                        );
+                        return rec ? (
+                          <span className="text-[10px] font-mono text-emerald-300 font-bold">{rec.score} pts</span>
+                        ) : <span className="text-[10px] text-slate-600 font-mono">—</span>;
+                      }
+                    }
+                  ]}
+                />
+
+                {selectedFactionObj && (
+                  <div className="p-2.5 rounded-lg bg-slate-950/80 border border-emerald-500/30 text-[11px] space-y-1">
+                    <div className="font-bold text-emerald-300">{selectedFactionObj.name}</div>
+                    {selectedFactionObj.description && (
+                      <p className="text-slate-300 line-clamp-2">{selectedFactionObj.description}</p>
+                    )}
+                    <div className="text-[10px] text-slate-400 font-mono">
+                      Benefits: {extractNameList(selectedFactionObj.bonus_features || selectedFactionObj.benefits || selectedFactionObj.features).join(', ') || 'Organizational'}
                     </div>
-                  );
-                })}
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -2766,148 +3151,139 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
           </div>
         </div>
 
-        {/* Occupations Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 pb-2">
-          {filteredOccupations.map(occ => {
-            const name = occ.name || occ.title || occ.id;
-            const isSelected = draft['char-occu'] === name;
-
-            // BASTION recommendation lookup
-            const bastionRec = (stagedOccupationRecs || []).find(r => 
-              (r.occupation?.name || r.occupation?.id || r.name || r.id || '').toLowerCase() === name.toLowerCase()
-            );
-
-            const recTlList = normalizeChipList(occ.recommended_tl || (occ.tech_level !== undefined ? [occ.tech_level] : []));
-            const recMlList = normalizeChipList(occ.recommended_ml || (occ.meta_level !== undefined ? [occ.meta_level] : []));
-            const personaTl = draft.technologyLevel ?? 3;
-            const personaMl = draft.metaLevel ?? 3;
-            const tlMatches = recTlList.length === 0 || recTlList.some(t => String(t).includes(String(personaTl)));
-            const mlMatches = recMlList.length === 0 || recMlList.some(m => String(m).includes(String(personaMl)));
-
-            const resonantKeywords = getResonantKeywords(occ.keywords, draft);
-            const railguardConflicts = getRailguardConflicts(occ.negative_keywords, draft);
-            const allKeywords = normalizeChipList(occ.keywords);
-            const allNegativeKeywords = normalizeChipList(occ.negative_keywords);
-
-            const skillsList = extractNameList(occ.professional_skills || occ.skills);
-            const traitsList = extractNameList(occ.traits || occ.trait);
-
-            return (
-              <div 
-                key={occ.id || name} 
-                onClick={() => updateDraft('char-occu', name)}
-                className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between gap-2 ${
-                  isSelected 
-                    ? 'bg-cyan-950/40 border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.25)] ring-1 ring-cyan-500/40' 
-                    : railguardConflicts.length > 0
-                      ? 'bg-slate-800/40 border-amber-900/60 hover:border-amber-600'
-                      : 'bg-slate-800/40 border-slate-700 hover:border-slate-500 hover:bg-slate-800/80'
-                }`}
-              >
-                <div>
-                  <div className="flex justify-between items-start mb-1.5 gap-2">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className={`font-bold flex items-center gap-1.5 ${isSelected ? 'text-cyan-300' : 'text-slate-200'}`}>
-                        <Briefcase size={14} className="text-cyan-400" />
-                        <span>{name}</span>
-                      </h4>
-                      {bastionRec && (
-                        <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-cyan-950 border border-cyan-400 text-cyan-300 font-bold flex items-center gap-1 shadow-sm">
-                          <Bot size={10} />
-                          <span>BASTION Synergy ({bastionRec.score} pts)</span>
-                        </span>
-                      )}
-                    </div>
-                    {isSelected && <span className="text-[10px] text-cyan-400 font-mono font-bold">SELECTED</span>}
+        {/* Sortable Occupations List */}
+        <SortablePillarList
+          caption="Occupations & Professional Careers"
+          items={filteredOccupations}
+          getRowKey={(occ) => occ.id || occ.name || occ.title}
+          isRowSelected={(occ) => draft['char-occu'] === (occ.name || occ.title || occ.id)}
+          onSelectRow={(occ) => updateDraft('char-occu', occ.name || occ.title || occ.id)}
+          maxHeightClass="max-h-[300px]"
+          accentTheme="sky"
+          emptyMessage="No matching careers found."
+          columns={[
+            {
+              key: 'name',
+              label: 'Occupation',
+              sortValue: (occ) => occ.name || occ.title || '',
+              render: (occ, isSelected) => {
+                const name = occ.name || occ.title || occ.id;
+                const railguardConflicts = getRailguardConflicts(occ.negative_keywords, draft);
+                return (
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className={isSelected ? 'text-sky-300 font-bold' : 'text-slate-100 font-semibold'}>
+                      {name}
+                    </span>
+                    {railguardConflicts.length > 0 && (
+                      <span className="text-[9px] px-1 py-0.2 rounded bg-rose-950 text-rose-300 border border-rose-500/50 font-mono">
+                        ⚠️ Clash
+                      </span>
+                    )}
                   </div>
+                );
+              }
+            },
+            {
+              key: 'skills',
+              label: 'Core Skills',
+              sortValue: (occ) => extractNameList(occ.professional_skills || occ.skills).join(', '),
+              render: (occ) => {
+                const skillsList = extractNameList(occ.professional_skills || occ.skills);
+                return (
+                  <span className="text-[11px] text-slate-300">
+                    {skillsList.slice(0, 4).join(', ')}
+                    {skillsList.length > 4 ? ` +${skillsList.length - 4}` : ''}
+                  </span>
+                );
+              }
+            },
+            {
+              key: 'tier',
+              label: 'Tier',
+              sortValue: (occ) => {
+                const { tl, ml } = formatNonBaselineTierTags(occ);
+                return `${tl ?? 3}-${ml ?? 3}`;
+              },
+              render: (occ) => {
+                const { tags } = formatNonBaselineTierTags(occ);
+                if (tags.length === 0) return <span className="text-[10px] text-slate-600 font-mono">—</span>;
+                return (
+                  <div className="flex flex-wrap gap-1">
+                    {tags.map(tag => (
+                      <span
+                        key={tag.axis}
+                        className={`text-[9px] px-1.5 py-0.2 rounded font-mono font-bold border ${
+                          tag.axis === 'TL'
+                            ? 'bg-cyan-950/90 text-cyan-300 border-cyan-500/40'
+                            : 'bg-purple-950/90 text-purple-300 border-purple-500/40'
+                        }`}
+                      >
+                        {tag.axis}{tag.value}
+                      </span>
+                    ))}
+                  </div>
+                );
+              }
+            },
+            {
+              key: 'synergy',
+              label: 'Synergy',
+              type: 'number',
+              align: 'right',
+              sortValue: (occ) => {
+                const name = (occ.name || occ.title || occ.id || '').toLowerCase();
+                const rec = (stagedOccupationRecs || []).find(r =>
+                  (r.occupation?.name || r.occupation?.id || r.name || r.id || '').toLowerCase() === name
+                );
+                return rec ? rec.score : 0;
+              },
+              render: (occ) => {
+                const name = (occ.name || occ.title || occ.id || '').toLowerCase();
+                const rec = (stagedOccupationRecs || []).find(r =>
+                  (r.occupation?.name || r.occupation?.id || r.name || r.id || '').toLowerCase() === name
+                );
+                return rec ? (
+                  <span className="text-[10px] font-mono text-sky-300 font-bold">{rec.score} pts</span>
+                ) : <span className="text-[10px] text-slate-600 font-mono">—</span>;
+              }
+            }
+          ]}
+        />
 
-                  <p className="text-xs text-slate-400 line-clamp-2 mb-2">{occ.description || 'Professional career training.'}</p>
-
-                  {/* Skills & Traits Summary */}
-                  {skillsList.length > 0 && (
-                    <div className="text-[11px] text-slate-300 mb-1.5">
-                      <span className="text-slate-500 font-semibold font-mono text-[10px] uppercase">Core Skills: </span>
-                      <span>{skillsList.slice(0, 4).join(', ')}{skillsList.length > 4 ? ` +${skillsList.length - 4}` : ''}</span>
-                    </div>
-                  )}
-
-                  {/* Setting Tiers: Recommended TL & ML */}
-                  {(recTlList.length > 0 || recMlList.length > 0) && (
-                    <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                      {recTlList.length > 0 && (
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold border flex items-center gap-1 ${
-                          tlMatches 
-                            ? 'bg-cyan-950/90 text-cyan-300 border-cyan-500/40' 
-                            : 'bg-slate-950 text-slate-400 border-slate-700'
-                        }`}>
-                          <span>TL: {recTlList.join(', ')}</span>
-                          {tlMatches && <span className="text-[9px] text-emerald-400">✓</span>}
-                        </span>
-                      )}
-                      {recMlList.length > 0 && (
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold border flex items-center gap-1 ${
-                          mlMatches 
-                            ? 'bg-purple-950/90 text-purple-300 border-purple-500/40' 
-                            : 'bg-slate-950 text-slate-400 border-slate-700'
-                        }`}>
-                          <span>ML: {recMlList.join(', ')}</span>
-                          {mlMatches && <span className="text-[9px] text-purple-400">✓</span>}
-                        </span>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Keywords & Railguards */}
-                  {(allKeywords.length > 0 || allNegativeKeywords.length > 0) && (
-                    <div className="space-y-1 pt-1 border-t border-slate-800/60">
-                      {allKeywords.length > 0 && (
-                        <div className="flex flex-wrap gap-1 items-center">
-                          <span className="text-[8.5px] font-mono text-emerald-400 uppercase tracking-wider font-bold">Directives:</span>
-                          {allKeywords.slice(0, 4).map((kw, i) => {
-                            const isResonant = resonantKeywords.some(rk => rk.toLowerCase() === kw.toLowerCase());
-                            return (
-                              <span
-                                key={i}
-                                className={`text-[8.5px] px-1.5 py-0.2 rounded font-mono ${
-                                  isResonant
-                                    ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/60 font-bold'
-                                    : 'bg-slate-950 text-slate-400 border border-slate-800'
-                                }`}
-                              >
-                                +{kw}
-                              </span>
-                            );
-                          })}
-                        </div>
-                      )}
-
-                      {allNegativeKeywords.length > 0 && (
-                        <div className="flex flex-wrap gap-1 items-center">
-                          <span className="text-[8.5px] font-mono text-rose-400 uppercase tracking-wider font-bold">Railguards:</span>
-                          {allNegativeKeywords.slice(0, 3).map((nk, i) => {
-                            const isClash = railguardConflicts.some(rc => rc.toLowerCase() === nk.toLowerCase());
-                            return (
-                              <span
-                                key={i}
-                                className={`text-[8.5px] px-1.5 py-0.2 rounded font-mono ${
-                                  isClash
-                                    ? 'bg-red-950 text-red-300 border border-red-500 font-bold animate-pulse'
-                                    : 'bg-slate-950 text-rose-400/80 border border-rose-900/40'
-                                }`}
-                              >
-                                ⚠️ {nk}
-                              </span>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  )}
+        {/* Selected Occupation Inspector */}
+        {selectedOccupationObj && (() => {
+          const occ = selectedOccupationObj;
+          const skillsList = extractNameList(occ.professional_skills || occ.skills);
+          const traitsList = extractNameList(occ.traits || occ.trait);
+          const { tags: tierTags } = formatNonBaselineTierTags(occ);
+          return (
+            <div className="p-3.5 rounded-xl border border-sky-500/40 bg-slate-900/80 space-y-2 shadow-md">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <Briefcase size={15} className="text-sky-400" />
+                  <span className="font-bold text-sm text-sky-300">{occ.name || occ.title}</span>
+                  {tierTags.map(tag => (
+                    <span key={tag.axis} className="text-[10px] px-1.5 py-0.2 rounded font-mono font-bold bg-slate-950 text-sky-300 border border-sky-500/40">
+                      {tag.axis}{tag.value}
+                    </span>
+                  ))}
+                </div>
+                <span className="text-[10px] font-mono font-bold text-sky-400">20 SP • 2 Traits</span>
+              </div>
+              {occ.description && <p className="text-xs text-slate-300">{occ.description}</p>}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-mono">
+                <div className="text-slate-300">
+                  <span className="text-slate-500 uppercase text-[10px]">Skills: </span>
+                  {skillsList.join(', ') || '—'}
+                </div>
+                <div className="text-slate-300">
+                  <span className="text-slate-500 uppercase text-[10px]">Traits: </span>
+                  {traitsList.join(', ') || '—'}
                 </div>
               </div>
-            );
-          })}
-        </div>
+            </div>
+          );
+        })()}
 
         {/* Optional Background Occupation (via Background Trait) */}
         <div className="bg-slate-900/60 border border-sky-900/50 p-3.5 rounded-xl space-y-2 shrink-0">
@@ -3036,8 +3412,8 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
   );
 
   const renderTechLevel = () => {
-    const currentTL = Math.min(5, Math.max(0, parseInt(draft.technologyLevel ?? 3, 10) || 3));
-    const currentML = Math.min(5, Math.max(0, parseInt(draft.metaLevel ?? 3, 10) || 3));
+    const currentTL = Math.min(5, Math.max(0, parseInt(draft.technologyLevel ?? 3, 10) || 0));
+    const currentML = Math.min(5, Math.max(0, parseInt(draft.metaLevel ?? 3, 10) || 0));
     const baseTL = pillarSettingLevels.baseTechLevel ?? 3;
     const baseML = pillarSettingLevels.baseMetaLevel ?? 3;
     const speciesTL = speciesSettingLevels.tl;
@@ -3047,9 +3423,37 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
     const tlDelta = (currentTL - 3) * 10;
     const mlDelta = (currentML - 3) * 10;
 
+    const tlSources = pillarSettingLevels.tlSources || [];
+    const mlSources = pillarSettingLevels.mlSources || [];
+    const tlParDeltaFromBaseline = (baseTL - 3) * 10;
+    const mlParDeltaFromBaseline = (baseML - 3) * 10;
+    const combinedParCostFromBaseline = tlParDeltaFromBaseline + mlParDeltaFromBaseline;
+
     const isMatchingSpecies = speciesTL !== null && speciesML !== null && currentTL === speciesTL && currentML === speciesML;
     const isMatchingFaction = factionTL !== null && factionML !== null && currentTL === factionTL && currentML === factionML;
     const isMatchingHighest = currentTL === baseTL && currentML === baseML;
+    const isAtBaseline3 = currentTL === 3 && currentML === 3;
+    const hasNonBaselinePar = baseTL !== 3 || baseML !== 3;
+
+    const setTierAxis = (axisKey, level) => {
+      const nextTL = axisKey === 'technologyLevel' ? level : currentTL;
+      const nextML = axisKey === 'metaLevel' ? level : currentML;
+      if (nextTL === baseTL && nextML === baseML) {
+        setTierOverrideMode('par');
+      } else if (nextTL === 3 && nextML === 3) {
+        setTierOverrideMode('baseline');
+      } else {
+        setTierOverrideMode('custom');
+      }
+      updateDraft(axisKey, level);
+    };
+
+    const setBothTiers = (targetTL, targetML, mode = 'custom', notice = null) => {
+      setTierOverrideMode(mode);
+      updateDraft('technologyLevel', targetTL);
+      updateDraft('metaLevel', targetML);
+      if (notice) setBastionNotice(notice);
+    };
 
     const tlOptions = [
       { level: 0, label: 'TL0 - Stone Age', desc: 'Pre-metal stone tool cultures. Grants +30 CP award.', cost: -30 },
@@ -3081,20 +3485,20 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
             </div>
           </div>
           <p className="text-sm text-slate-400 mt-1">
-            Establish your persona's technology and metaphysics setting tiers. Scores under 3 award <strong className="text-emerald-400">+10 CP per level difference</strong>. Increases over 3 cost <strong className="text-amber-400">10 CP per level</strong>.
+            By rule, the highest individual <strong className="text-cyan-300">TL</strong> and highest individual <strong className="text-purple-300">ML</strong> across your selected pillars form your default setting par. Baseline is TL3 / ML3 (0 CP); scores below 3 award <strong className="text-emerald-400">+10 CP per level</strong> and scores above 3 cost <strong className="text-amber-400">10 CP per level</strong>.
           </p>
 
-          {/* Setting Tiers from Species & Faction Baseline Panel */}
+          {/* Highest Combined Setting Tiers & Operator Parity Choice */}
           <div className="mt-4 p-4 bg-slate-900/90 border border-cyan-500/40 rounded-xl space-y-3 shadow-lg">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
               <div className="flex items-center gap-2">
                 <span className="text-lg">🏛️</span>
                 <div>
                   <span className="font-bold text-cyan-300 uppercase tracking-wider text-xs block">
-                    Establish TL &amp; ML From Species or Faction
+                    Highest Combined Setting Tiers Across Active Pillars
                   </span>
                   <span className="text-[11px] text-slate-400">
-                    Apply canonical civilization tiers directly from your chosen species lineage or faction allegiance.
+                    Individually takes the highest TL ({baseTL}) and highest ML ({baseML}) from all selected pillars.
                   </span>
                 </div>
               </div>
@@ -3105,6 +3509,81 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 </span>
               </div>
             </div>
+
+            {/* Active Pillar Tier Breakdown */}
+            {(tlSources.length > 0 || mlSources.length > 0) && (
+              <div className="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                {Array.from(new Set([...tlSources.map(s => `${s.pillar}:${s.name}`), ...mlSources.map(s => `${s.pillar}:${s.name}`)])).map((key) => {
+                  const tlEntry = tlSources.find(s => `${s.pillar}:${s.name}` === key);
+                  const mlEntry = mlSources.find(s => `${s.pillar}:${s.name}` === key);
+                  const label = tlEntry ? `${tlEntry.pillar}: ${tlEntry.name}` : `${mlEntry.pillar}: ${mlEntry.name}`;
+                  const tlVal = tlEntry?.value;
+                  const mlVal = mlEntry?.value;
+                  return (
+                    <span key={key} className="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300 flex items-center gap-1.5">
+                      <span className="font-semibold text-slate-200">{label}</span>
+                      {tlVal !== undefined && (
+                        <span className={tlVal === baseTL ? 'text-cyan-300 font-bold' : 'text-slate-400'}>TL{tlVal}</span>
+                      )}
+                      {mlVal !== undefined && (
+                        <span className={mlVal === baseML ? 'text-purple-300 font-bold' : 'text-slate-400'}>ML{mlVal}</span>
+                      )}
+                    </span>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Upgrades / Shifts from Base TL3 / ML3 Notice with Remain at Par vs Downgrade to Baseline */}
+            {hasNonBaselinePar && (
+              <div className="p-3 rounded-lg bg-amber-950/30 border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                    <Sparkles size={14} className="text-amber-400" />
+                    <span>Pillar Shifts from Baseline (TL3 / ML3)</span>
+                  </div>
+                  <div className="flex flex-wrap gap-2 text-[11px] font-mono">
+                    {baseTL !== 3 && (
+                      <span className="px-2 py-0.5 rounded bg-slate-950 border border-cyan-500/40 text-cyan-200">
+                        TL: Baseline 3 → Par {baseTL} ({pillarSettingLevels.highestTLSource?.pillar || 'Pillar'}) · {tlParDeltaFromBaseline > 0 ? `-${tlParDeltaFromBaseline} CP` : `+${Math.abs(tlParDeltaFromBaseline)} CP`}
+                      </span>
+                    )}
+                    {baseML !== 3 && (
+                      <span className="px-2 py-0.5 rounded bg-slate-950 border border-purple-500/40 text-purple-200">
+                        ML: Baseline 3 → Par {baseML} ({pillarSettingLevels.highestMLSource?.pillar || 'Pillar'}) · {mlParDeltaFromBaseline > 0 ? `-${mlParDeltaFromBaseline} CP` : `+${Math.abs(mlParDeltaFromBaseline)} CP`}
+                      </span>
+                    )}
+                    <span className="text-slate-400 self-center">
+                      Combined Par Delta: {combinedParCostFromBaseline > 0 ? `-${combinedParCostFromBaseline} CP` : combinedParCostFromBaseline < 0 ? `+${Math.abs(combinedParCostFromBaseline)} CP` : '0 CP'}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setBothTiers(baseTL, baseML, 'par', `Remaining at pillar par: TL${baseTL} / ML${baseML}`)}
+                    className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                      isMatchingHighest
+                        ? 'bg-cyan-600 border-cyan-400 text-white shadow'
+                        : 'bg-slate-950 hover:bg-cyan-950/60 border-cyan-500/40 text-cyan-300'
+                    }`}
+                  >
+                    Remain at Par (TL{baseTL} / ML{baseML})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setBothTiers(3, 3, 'baseline', 'Downgraded setting tiers to standard Baseline (TL3 / ML3 · 0 CP)')}
+                    className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                      isAtBaseline3
+                        ? 'bg-emerald-600 border-emerald-400 text-white shadow'
+                        : 'bg-slate-950 hover:bg-emerald-950/60 border-emerald-500/40 text-emerald-300'
+                    }`}
+                  >
+                    Downgrade to Baseline (TL3 / ML3)
+                  </button>
+                </div>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {/* Species Card */}
@@ -3135,9 +3614,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                   onClick={() => {
                     const targetTL = speciesTL ?? 3;
                     const targetML = speciesML ?? 3;
-                    updateDraft('technologyLevel', targetTL);
-                    updateDraft('metaLevel', targetML);
-                    setBastionNotice(`Set TL & ML from Species (${draft['char-species'] || 'Species'}): TL${targetTL} / ML${targetML}`);
+                    setBothTiers(targetTL, targetML, targetTL === baseTL && targetML === baseML ? 'par' : 'custom', `Set TL & ML from Species (${draft['char-species'] || 'Species'}): TL${targetTL} / ML${targetML}`);
                   }}
                   className="mt-2.5 w-full py-1.5 px-2 bg-cyan-900/60 hover:bg-cyan-800 text-cyan-200 border border-cyan-500/40 rounded text-[11px] font-bold transition-all cursor-pointer text-center"
                 >
@@ -3173,9 +3650,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                   onClick={() => {
                     const targetTL = factionTL ?? 3;
                     const targetML = factionML ?? 3;
-                    updateDraft('technologyLevel', targetTL);
-                    updateDraft('metaLevel', targetML);
-                    setBastionNotice(`Set TL & ML from Faction (${draft['char-faction'] || 'Faction'}): TL${targetTL} / ML${targetML}`);
+                    setBothTiers(targetTL, targetML, targetTL === baseTL && targetML === baseML ? 'par' : 'custom', `Set TL & ML from Faction (${draft['char-faction'] || 'Faction'}): TL${targetTL} / ML${targetML}`);
                   }}
                   className="mt-2.5 w-full py-1.5 px-2 bg-purple-900/60 hover:bg-purple-800 text-purple-200 border border-purple-500/40 rounded text-[11px] font-bold transition-all cursor-pointer text-center"
                 >
@@ -3193,14 +3668,14 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-blue-300 flex items-center gap-1.5">
                       <Zap size={14} className="text-blue-400" />
-                      <span>Highest Combined</span>
+                      <span>Highest Combined Par</span>
                     </span>
                     {isMatchingHighest && (
                       <span className="text-[9px] bg-blue-500 text-slate-950 font-black px-1.5 py-0.2 rounded">ACTIVE</span>
                     )}
                   </div>
                   <div className="text-xs text-slate-300 font-semibold mt-1">
-                    Combined Baseline
+                    Combined Individual Max
                   </div>
                   <div className="text-[11px] text-slate-400 font-mono mt-1">
                     TL{baseTL} ({pillarSettingLevels.highestTLSource?.pillar || 'Base'}) • ML{baseML} ({pillarSettingLevels.highestMLSource?.pillar || 'Base'})
@@ -3208,14 +3683,10 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 </div>
                 <button
                   type="button"
-                  onClick={() => {
-                    updateDraft('technologyLevel', baseTL);
-                    updateDraft('metaLevel', baseML);
-                    setBastionNotice(`Applied highest combined setting tiers: TL${baseTL} / ML${baseML}`);
-                  }}
+                  onClick={() => setBothTiers(baseTL, baseML, 'par', `Applied highest combined setting tiers: TL${baseTL} / ML${baseML}`)}
                   className="mt-2.5 w-full py-1.5 px-2 bg-blue-900/60 hover:bg-blue-800 text-blue-200 border border-blue-500/40 rounded text-[11px] font-bold transition-all cursor-pointer text-center"
                 >
-                  Apply Highest Base (TL{baseTL} / ML{baseML})
+                  Remain at Par (TL{baseTL} / ML{baseML})
                 </button>
               </div>
             </div>
@@ -3232,11 +3703,22 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                   Technology Level (TL 0–5)
                 </h4>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 flex-wrap justify-end">
+                {baseTL !== 3 && (
+                  <button
+                    type="button"
+                    onClick={() => setTierAxis('technologyLevel', 3)}
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer ${
+                      currentTL === 3 ? 'bg-emerald-500 text-slate-950 shadow' : 'bg-slate-800 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800'
+                    }`}
+                  >
+                    Baseline TL3
+                  </button>
+                )}
                 {speciesTL !== null && (
                   <button
                     type="button"
-                    onClick={() => updateDraft('technologyLevel', speciesTL)}
+                    onClick={() => setTierAxis('technologyLevel', speciesTL)}
                     className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer ${
                       currentTL === speciesTL ? 'bg-cyan-500 text-slate-950 shadow' : 'bg-slate-800 hover:bg-cyan-900/60 text-cyan-300 border border-cyan-800'
                     }`}
@@ -3248,7 +3730,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 {factionTL !== null && (
                   <button
                     type="button"
-                    onClick={() => updateDraft('technologyLevel', factionTL)}
+                    onClick={() => setTierAxis('technologyLevel', factionTL)}
                     className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer ${
                       currentTL === factionTL ? 'bg-purple-500 text-slate-950 shadow' : 'bg-slate-800 hover:bg-purple-900/60 text-purple-300 border border-purple-800'
                     }`}
@@ -3270,7 +3752,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 return (
                   <div
                     key={tl.level}
-                    onClick={() => updateDraft('technologyLevel', tl.level)}
+                    onClick={() => setTierAxis('technologyLevel', tl.level)}
                     className={`p-3 rounded-lg border cursor-pointer flex justify-between items-center transition-all ${
                       isSelected
                         ? 'bg-cyan-950/50 border-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.25)] ring-1 ring-cyan-400/40'
@@ -3284,12 +3766,17 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                         </span>
                         {isBase && (
                           <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-cyan-900/80 text-cyan-200 border border-cyan-500/40">
-                            Pillar Base
+                            Highest Par
                           </span>
                         )}
                         {isSelected && currentTL > baseTL && (
                           <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-amber-950/80 text-amber-300 border border-amber-500/40">
                             +{currentTL - baseTL} Upgraded
+                          </span>
+                        )}
+                        {isSelected && currentTL === 3 && baseTL > 3 && (
+                          <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
+                            Baseline (0 CP)
                           </span>
                         )}
                       </div>
@@ -3313,11 +3800,22 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                   Meta Level (ML 0–5)
                 </h4>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 flex-wrap justify-end">
+                {baseML !== 3 && (
+                  <button
+                    type="button"
+                    onClick={() => setTierAxis('metaLevel', 3)}
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer ${
+                      currentML === 3 ? 'bg-emerald-500 text-slate-950 shadow' : 'bg-slate-800 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800'
+                    }`}
+                  >
+                    Baseline ML3
+                  </button>
+                )}
                 {speciesML !== null && (
                   <button
                     type="button"
-                    onClick={() => updateDraft('metaLevel', speciesML)}
+                    onClick={() => setTierAxis('metaLevel', speciesML)}
                     className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer ${
                       currentML === speciesML ? 'bg-cyan-500 text-slate-950 shadow' : 'bg-slate-800 hover:bg-cyan-900/60 text-cyan-300 border border-cyan-800'
                     }`}
@@ -3329,7 +3827,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 {factionML !== null && (
                   <button
                     type="button"
-                    onClick={() => updateDraft('metaLevel', factionML)}
+                    onClick={() => setTierAxis('metaLevel', factionML)}
                     className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer ${
                       currentML === factionML ? 'bg-purple-500 text-slate-950 shadow' : 'bg-slate-800 hover:bg-purple-900/60 text-purple-300 border border-purple-800'
                     }`}
@@ -3351,7 +3849,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 return (
                   <div
                     key={ml.level}
-                    onClick={() => updateDraft('metaLevel', ml.level)}
+                    onClick={() => setTierAxis('metaLevel', ml.level)}
                     className={`p-3 rounded-lg border cursor-pointer flex justify-between items-center transition-all ${
                       isSelected
                         ? 'bg-purple-950/50 border-purple-400 shadow-[0_0_12px_rgba(168,85,247,0.25)] ring-1 ring-purple-400/40'
@@ -3365,12 +3863,17 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                         </span>
                         {isBase && (
                           <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-purple-900/80 text-purple-200 border border-purple-500/40">
-                            Pillar Base
+                            Highest Par
                           </span>
                         )}
                         {isSelected && currentML > baseML && (
                           <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-amber-950/80 text-amber-300 border border-amber-500/40">
                             +{currentML - baseML} Upgraded
+                          </span>
+                        )}
+                        {isSelected && currentML === 3 && baseML > 3 && (
+                          <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
+                            Baseline (0 CP)
                           </span>
                         )}
                       </div>
@@ -3391,32 +3894,46 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
 
   const renderTraitsAndFeatures = () => {
     const primaryOrigTraits = selectedOriginObj ? extractNameList(selectedOriginObj.traits || selectedOriginObj.trait) : [];
-    const secondaryOrigTraits = selectedSecondaryOriginObj ? extractNameList(selectedSecondaryOriginObj.traits || selectedSecondaryOriginObj.trait) : [];
-    const origTraits = Array.from(new Set([...primaryOrigTraits, ...secondaryOrigTraits]));
-    const origMaxTraits = parseInt(selectedOriginObj?.bonus_traits || selectedOriginObj?.bonus_features || 2, 10);
+    const secondaryOrigTraits = (selectedOriginObj && selectedSecondaryOriginObj)
+      ? extractNameList(selectedSecondaryOriginObj.traits || selectedSecondaryOriginObj.trait)
+      : [];
+    const origTraits = Array.from(new Set([...primaryOrigTraits, ...secondaryOrigTraits])).sort(guidedCollator.compare);
+    const origMaxTraits = selectedOriginObj ? parseInt(selectedOriginObj.bonus_traits || selectedOriginObj.bonus_features || 2, 10) : 0;
 
-    const facFeats = selectedFactionObj ? extractNameList(selectedFactionObj.features || selectedFactionObj.bonus_features || selectedFactionObj.benefits) : [];
-    const facTraits = selectedFactionObj ? extractNameList(selectedFactionObj.traits || selectedFactionObj.trait) : [];
-    const facMaxFeats = parseInt(selectedFactionObj?.bonus_features || (facFeats.length > 0 ? 1 : 0), 10);
-    const facMaxTraits = parseInt(selectedFactionObj?.bonus_traits || (facTraits.length > 0 ? 1 : 0), 10);
+    const facFeats = selectedFactionObj
+      ? extractNameList(selectedFactionObj.features || selectedFactionObj.bonus_features || selectedFactionObj.benefits).sort(guidedCollator.compare)
+      : [];
+    const facTraits = selectedFactionObj
+      ? extractNameList(selectedFactionObj.traits || selectedFactionObj.trait).sort(guidedCollator.compare)
+      : [];
+    const facMaxFeats = selectedFactionObj ? parseInt(selectedFactionObj.bonus_features || (facFeats.length > 0 ? 1 : 0), 10) : 0;
+    const facMaxTraits = selectedFactionObj ? parseInt(selectedFactionObj.bonus_traits || (facTraits.length > 0 ? 1 : 0), 10) : 0;
 
     const commonOccTraitNames = COMMON_OCCUPATIONAL_TRAITS.map(t => t.name);
     const primaryOccTraits = selectedOccupationObj ? extractNameList(selectedOccupationObj.traits || selectedOccupationObj.trait) : [];
-    const secondaryOccTraits = selectedSecondaryOccupationObj ? extractNameList(selectedSecondaryOccupationObj.traits || selectedSecondaryOccupationObj.trait) : [];
-    const occTraits = Array.from(new Set([...primaryOccTraits, ...commonOccTraitNames, ...secondaryOccTraits]));
-    const occMaxTraits = parseInt(selectedOccupationObj?.bonus_traits || selectedOccupationObj?.bonus_features || 2, 10);
+    const secondaryOccTraits = (selectedOccupationObj && selectedSecondaryOccupationObj)
+      ? extractNameList(selectedSecondaryOccupationObj.traits || selectedSecondaryOccupationObj.trait)
+      : [];
+    const occTraits = selectedOccupationObj
+      ? Array.from(new Set([...primaryOccTraits, ...commonOccTraitNames, ...secondaryOccTraits])).sort(guidedCollator.compare)
+      : [];
+    const occMaxTraits = selectedOccupationObj ? parseInt(selectedOccupationObj.bonus_traits || selectedOccupationObj.bonus_features || 2, 10) : 0;
 
     const specAttrs = selectedSpeciesObj?.bonus_attribute_points || selectedSpeciesObj?.bonus_attribute_choices || 0;
     const rawSpecFeatPool = (Array.isArray(selectedSpeciesObj?.bonus_feature_choices) && selectedSpeciesObj.bonus_feature_choices.length > 0)
       ? selectedSpeciesObj.bonus_feature_choices
       : selectedSpeciesObj?.recommended_features;
-    const specFeats = selectedSpeciesObj ? extractNameList(rawSpecFeatPool) : [];
-    const specTraits = selectedSpeciesObj ? extractNameList(selectedSpeciesObj.bonus_trait_choices) : [];
-    const recommendedSpeciesTraits = selectedSpeciesObj ? extractNameList(selectedSpeciesObj.recommended_traits) : [];
+    const specFeats = selectedSpeciesObj ? extractNameList(rawSpecFeatPool).sort(guidedCollator.compare) : [];
+    const specTraits = selectedSpeciesObj ? extractNameList(selectedSpeciesObj.bonus_trait_choices).sort(guidedCollator.compare) : [];
+    const recommendedSpeciesTraits = selectedSpeciesObj ? extractNameList(selectedSpeciesObj.recommended_traits).sort(guidedCollator.compare) : [];
     const specMaxTraits = parseInt(selectedSpeciesObj?.bonus_traits || 0, 10);
     const specMaxFeats = parseInt(selectedSpeciesObj?.bonus_features || 0, 10) + parseInt(selectedSpeciesObj?.bonus_recommended_features || 0, 10);
 
-    const inherentSpeciesTraits = getInherentSpeciesTraits(selectedSpeciesObj);
+    const inherentSpeciesTraits = [...getInherentSpeciesTraits(selectedSpeciesObj)].sort((a, b) => {
+      const aLabel = formatSpeciesTrait(a, selectedSpeciesObj).label || '';
+      const bLabel = formatSpeciesTrait(b, selectedSpeciesObj).label || '';
+      return guidedCollator.compare(aLabel, bLabel);
+    });
 
     return (
       <div className="space-y-6 max-w-4xl mx-auto h-full flex flex-col">
@@ -3444,13 +3961,19 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
               <div className="flex items-center gap-2">
                 <Dna size={18} className="text-cyan-400" />
                 <h4 className="font-bold text-sm uppercase tracking-wider text-cyan-300">
-                  Species Lineage Traits: {draft['char-species'] || 'Selected Species'}
+                  Species Lineage Traits: {selectedSpeciesObj ? (selectedSpeciesObj.name || draft['char-species']) : (draft['char-species'] || 'No Species Selected')}
                 </h4>
               </div>
               <span className="text-[10px] font-mono text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded border border-cyan-800">
                 Physiological Baseline
               </span>
             </div>
+
+            {!selectedSpeciesObj && (
+              <p className="text-xs text-slate-400 italic">
+                No species selected — select a Species in Step 2 to unlock lineage traits and pools.
+              </p>
+            )}
 
             {/* Inherent species traits summary badges */}
             {inherentSpeciesTraits.length > 0 && (
@@ -3508,6 +4031,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 onToggleTrait={(tName, tObj) => togglePoolTrait('speciesAllocations', tName, tObj, specMaxTraits)}
                 onRemoveTrait={(tName) => removePoolTrait('speciesAllocations', tName)}
                 colorTheme="cyan"
+                presentation="modal"
               />
             )}
 
@@ -3522,6 +4046,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 onToggleFeature={(fName, fObj) => togglePoolFeature('speciesAllocations', fName, fObj, specMaxFeats)}
                 onRemoveFeature={(fName) => removePoolFeature('speciesAllocations', fName)}
                 colorTheme="cyan"
+                presentation="modal"
               />
             )}
 
@@ -3570,11 +4095,17 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
             <div className="flex items-center gap-2 border-b border-emerald-900/40 pb-2">
               <BookOpen size={18} className="text-emerald-400" />
               <h4 className="font-bold text-sm uppercase tracking-wider text-emerald-300">
-                Origin Homeworld Traits: {draft['char-origin'] || 'General Origin'}
+                Origin Homeworld Traits: {selectedOriginObj ? (selectedOriginObj.name || draft['char-origin']) : (draft['char-origin'] || 'No Origin Selected')}
               </h4>
             </div>
 
-            {origMaxTraits > 0 && (
+            {!selectedOriginObj && (
+              <p className="text-xs text-slate-400 italic">
+                No origin selected — select an Origin in Step 3 to unlock homeworld traits.
+              </p>
+            )}
+
+            {selectedOriginObj && origMaxTraits > 0 && (
               <TraitMultiselectPulldown
                 title="Origin Homeworld Traits Pool"
                 categoryLabel="Origin Trait"
@@ -3592,6 +4123,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 allowExtraWithCpCost={true}
                 extraCpCost={1}
                 subtitle="2 Free Traits • +1 CP each for additional"
+                presentation="modal"
               />
             )}
           </div>
@@ -3601,11 +4133,17 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
             <div className="flex items-center gap-2 border-b border-purple-900/40 pb-2">
               <Shield size={18} className="text-purple-400" />
               <h4 className="font-bold text-sm uppercase tracking-wider text-purple-300">
-                Faction Allegiance Benefits &amp; Traits: {draft['char-faction'] || 'General Faction'}
+                Faction Allegiance Benefits &amp; Traits: {selectedFactionObj ? (selectedFactionObj.name || draft['char-faction']) : (draft['char-faction'] || 'No Faction Selected')}
               </h4>
             </div>
 
-            {(facFeats.length > 0 && facMaxFeats > 0) && (
+            {!selectedFactionObj && (
+              <p className="text-xs text-slate-400 italic">
+                No faction selected — select a Faction in Step 3 to unlock organizational benefits and traits.
+              </p>
+            )}
+
+            {(selectedFactionObj && facFeats.length > 0 && facMaxFeats > 0) && (
               <FeatureMultiselectPulldown
                 title="Faction Features & Benefits Pool"
                 categoryLabel="Faction Feature"
@@ -3616,6 +4154,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 onToggleFeature={(fName, fObj) => togglePoolFeature('factionAllocations', fName, fObj, facMaxFeats)}
                 onRemoveFeature={(fName) => removePoolFeature('factionAllocations', fName)}
                 colorTheme="purple"
+                presentation="modal"
               />
             )}
 
@@ -3630,6 +4169,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 onToggleTrait={(tName, tObj) => togglePoolTrait('factionAllocations', tName, tObj, facMaxTraits)}
                 onRemoveTrait={(tName) => removePoolTrait('factionAllocations', tName)}
                 colorTheme="purple"
+                presentation="modal"
               />
             )}
           </div>
@@ -3639,10 +4179,15 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
             <div className="flex items-center gap-2 border-b border-sky-900/40 pb-2">
               <Briefcase size={18} className="text-sky-400" />
               <h4 className="font-bold text-sm uppercase tracking-wider text-sky-300">
-                Occupation Career Traits: {draft['char-occu'] || 'General Occupation'}
+                Occupation Career Traits: {selectedOccupationObj ? (selectedOccupationObj.name || draft['char-occu']) : (draft['char-occu'] || 'No Occupation Selected')}
               </h4>
             </div>
 
+            {!selectedOccupationObj ? (
+              <p className="text-xs text-slate-400 italic">
+                No occupation selected — select an Occupation in Step 4 to unlock career traits.
+              </p>
+            ) : (
             <TraitMultiselectPulldown
               title={`Occupation Career Traits Pool${draft['char-secondary-occu'] ? ' (Combined with Background)' : ''}`}
               categoryLabel="Occupational Trait"
@@ -3658,7 +4203,9 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
               onToggleTrait={(tName, tObj) => togglePoolTrait('occuAllocations', tName, tObj, occMaxTraits)}
               onRemoveTrait={(tName) => removePoolTrait('occuAllocations', tName)}
               colorTheme="sky"
+              presentation="modal"
             />
+            )}
           </div>
 
           {/* 5. General Point Buy Traits & Features */}
@@ -3686,6 +4233,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 onToggleTrait={(tName, tObj) => togglePoolTrait('generalAllocations', tName, tObj, 99, true)}
                 onRemoveTrait={(tName) => removePoolTrait('generalAllocations', tName)}
                 colorTheme="cyan"
+                presentation="modal"
               />
 
               <FeatureMultiselectPulldown
@@ -3698,6 +4246,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 onToggleFeature={(fName, fObj) => togglePoolFeature('generalAllocations', fName, fObj, 99, true)}
                 onRemoveFeature={(fName) => removePoolFeature('generalAllocations', fName)}
                 colorTheme="cyan"
+                presentation="modal"
               />
             </div>
           </div>
@@ -3832,6 +4381,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
                 onUpdateRank={(sName, newRank, delta) => updatePoolSkillRank('speciesAllocations', sName, newRank, delta, specSP)}
                 onRemoveSkill={(sName) => updatePoolSkillRank('speciesAllocations', sName, 0, 0, specSP)}
                 colorTheme="cyan"
+                presentation="modal"
               />
             </div>
           )}
@@ -3854,6 +4404,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
               onUpdateRank={(sName, newRank, delta) => updatePoolSkillRank('originAllocations', sName, newRank, delta, origSP || 20)}
               onRemoveSkill={(sName) => updatePoolSkillRank('originAllocations', sName, 0, 0, origSP || 20)}
               colorTheme="emerald"
+              presentation="modal"
             />
           </div>
 
@@ -3875,6 +4426,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
               onUpdateRank={(sName, newRank, delta) => updatePoolSkillRank('factionAllocations', sName, newRank, delta, facSP || 20)}
               onRemoveSkill={(sName) => updatePoolSkillRank('factionAllocations', sName, 0, 0, facSP || 20)}
               colorTheme="purple"
+              presentation="modal"
             />
           </div>
 
@@ -3897,6 +4449,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
               onUpdateRank={(sName, newRank, delta) => updatePoolSkillRank('occuAllocations', sName, newRank, delta, occuSP || 20)}
               onRemoveSkill={(sName) => updatePoolSkillRank('occuAllocations', sName, 0, 0, occuSP || 20)}
               colorTheme="sky"
+              presentation="modal"
             />
           </div>
 
@@ -3923,6 +4476,7 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
               onUpdateRank={(sName, newRank, delta) => updatePoolSkillRank('generalAllocations', sName, newRank, delta, 999, true)}
               onRemoveSkill={(sName) => updatePoolSkillRank('generalAllocations', sName, 0, 0, 999, true)}
               colorTheme="cyan"
+              presentation="modal"
             />
           </div>
         </div>
@@ -4791,8 +5345,12 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="font-mono font-bold text-cyan-400 text-base">TL{draft.technologyLevel ?? 3}</span>
                 <span className="text-[11px] text-slate-400 font-mono">
-                  (Base {draft.baseTechLevel ?? pillarSettingLevels.baseTechLevel ?? 3}
-                  {(draft.technologyLevel ?? 3) > (draft.baseTechLevel ?? pillarSettingLevels.baseTechLevel ?? 3) ? ` +${(draft.technologyLevel ?? 3) - (draft.baseTechLevel ?? pillarSettingLevels.baseTechLevel ?? 3)} Upgraded` : ''})
+                  (Par {draft.baseTechLevel ?? pillarSettingLevels.baseTechLevel ?? 3}
+                  {(draft.technologyLevel ?? 3) > (draft.baseTechLevel ?? pillarSettingLevels.baseTechLevel ?? 3)
+                    ? ` +${(draft.technologyLevel ?? 3) - (draft.baseTechLevel ?? pillarSettingLevels.baseTechLevel ?? 3)} Upgraded`
+                    : (draft.technologyLevel ?? 3) === 3 && (draft.baseTechLevel ?? pillarSettingLevels.baseTechLevel ?? 3) > 3
+                      ? ' · Downgraded to Baseline'
+                      : ''})
                 </span>
               </div>
             </div>
@@ -4801,8 +5359,12 @@ const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="font-mono font-bold text-purple-400 text-base">ML{draft.metaLevel ?? 3}</span>
                 <span className="text-[11px] text-slate-400 font-mono">
-                  (Base {draft.baseMetaLevel ?? pillarSettingLevels.baseMetaLevel ?? 3}
-                  {(draft.metaLevel ?? 3) > (draft.baseMetaLevel ?? pillarSettingLevels.baseMetaLevel ?? 3) ? ` +${(draft.metaLevel ?? 3) - (draft.baseMetaLevel ?? pillarSettingLevels.baseMetaLevel ?? 3)} Upgraded` : ''})
+                  (Par {draft.baseMetaLevel ?? pillarSettingLevels.baseMetaLevel ?? 3}
+                  {(draft.metaLevel ?? 3) > (draft.baseMetaLevel ?? pillarSettingLevels.baseMetaLevel ?? 3)
+                    ? ` +${(draft.metaLevel ?? 3) - (draft.baseMetaLevel ?? pillarSettingLevels.baseMetaLevel ?? 3)} Upgraded`
+                    : (draft.metaLevel ?? 3) === 3 && (draft.baseMetaLevel ?? pillarSettingLevels.baseMetaLevel ?? 3) > 3
+                      ? ' · Downgraded to Baseline'
+                      : ''})
                 </span>
               </div>
             </div>

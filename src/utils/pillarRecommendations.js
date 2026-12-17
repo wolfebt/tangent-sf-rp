@@ -3,7 +3,7 @@ import { DEFAULT_SPECIES } from '../data/speciesData.js';
 import { DEFAULT_OCCUPATIONS } from '../data/occupationsData.js';
 import { DEFAULT_ORIGINS } from '../data/originsData.js';
 import { DEFAULT_FACTIONS } from '../data/factionsData.js';
-import { resolveCatalogItem } from '../engines/tangentIdentityEngine.js';
+import { findCanonicalCatalogItem } from '../engines/tangentIdentityEngine.js';
 
 /**
  * Canonical visual theme tokens for the 5 Identity Pillars
@@ -148,8 +148,7 @@ export const FEATURE_SYNONYMS = {
   'unshakable mind': ['iron will', 'indomitable will'],
   'clandestine network': ['connected', 'sneak attack'],
   'alien physiology': ['tough', 'fast heal'],
-  'environmental adaptation': ['tolerance', 'self sufficient'],
-  'toxic resistance': ['tolerance', 'toxic blood'],
+  'environmental adaptation': ['self sufficient'],
   'pheromone control': ['silver tongue', 'sense'],
   'networked': ['mind link', 'tech interface'],
   'modular chassis': ['augmented', 'benefit (equipment)'],
@@ -263,7 +262,7 @@ const addEntryToPillarSet = (featSet, catSet, rawItem) => {
 /**
  * Extracts recommended feature sets and category group sets for all 5 Identity Pillars
  */
-export const extractPillarFeatureSets = (characterData) => {
+export const extractPillarFeatureSets = (characterData, dbData = {}) => {
   if (!characterData) {
     return {
       archetype: { features: new Set(), categories: new Set(), source: '' },
@@ -279,7 +278,7 @@ export const extractPillarFeatureSets = (characterData) => {
   const archCategories = new Set();
   const archName = characterData['char-archetype'];
   if (archName) {
-    const arch = resolveCatalogItem('archetypes', archName) || DEFAULT_ARCHETYPES.find(a => (a.name || a.id || '').toLowerCase() === String(archName).toLowerCase());
+    const arch = findCanonicalCatalogItem('archetypes', archName, dbData);
     if (arch) {
       if (Array.isArray(arch.signature_traits)) {
         arch.signature_traits.forEach(f => addEntryToPillarSet(archFeatures, archCategories, f));
@@ -301,7 +300,7 @@ export const extractPillarFeatureSets = (characterData) => {
   const specCategories = new Set();
   const specName = characterData['char-species'];
   if (specName) {
-    const spec = resolveCatalogItem('species', specName) || DEFAULT_SPECIES.find(s => (s.name || s.title || s.id || '').toLowerCase() === String(specName).toLowerCase());
+    const spec = findCanonicalCatalogItem('species', specName, dbData);
     if (spec) {
       if (Array.isArray(spec.inherent_features)) {
         spec.inherent_features.forEach(f => addEntryToPillarSet(specFeatures, specCategories, f));
@@ -337,7 +336,7 @@ export const extractPillarFeatureSets = (characterData) => {
   const occuCategories = new Set();
   const occuName = characterData['char-occu'];
   if (occuName) {
-    const occu = resolveCatalogItem('occupations', occuName) || DEFAULT_OCCUPATIONS.find(o => (o.name || o.id || '').toLowerCase() === String(occuName).toLowerCase());
+    const occu = findCanonicalCatalogItem('occupations', occuName, dbData);
     if (occu) {
       if (Array.isArray(occu.recommended_features)) {
         occu.recommended_features.forEach(f => addEntryToPillarSet(occuFeatures, occuCategories, f));
@@ -364,7 +363,7 @@ export const extractPillarFeatureSets = (characterData) => {
   const origCategories = new Set();
   const origName = characterData['char-origin'];
   if (origName) {
-    const orig = resolveCatalogItem('origins', origName) || DEFAULT_ORIGINS.find(o => (o.name || o.id || '').toLowerCase() === String(origName).toLowerCase());
+    const orig = findCanonicalCatalogItem('origins', origName, dbData);
     if (orig) {
       if (Array.isArray(orig.recommended_features)) {
         orig.recommended_features.forEach(f => addEntryToPillarSet(origFeatures, origCategories, f));
@@ -391,7 +390,7 @@ export const extractPillarFeatureSets = (characterData) => {
   const facCategories = new Set();
   const facName = characterData['char-faction'];
   if (facName) {
-    const fac = resolveCatalogItem('factions', facName) || DEFAULT_FACTIONS.find(f => (f.name || f.id || '').toLowerCase().includes(String(facName).toLowerCase()) || String(facName).toLowerCase().includes((f.name || f.id || '').toLowerCase()));
+    const fac = findCanonicalCatalogItem('factions', facName, dbData);
     if (fac) {
       if (Array.isArray(fac.recommended_features)) {
         fac.recommended_features.forEach(f => addEntryToPillarSet(facFeatures, facCategories, f));
@@ -469,16 +468,6 @@ export const checkItemMatchesPillar = (pillarData, itemOrGroup, returnDetails = 
       }
     }
 
-    if (!matched) {
-      for (const f of features) {
-        if (f.length >= 4 && (sClean.includes(f) || f.includes(sClean))) {
-          matched = true;
-          reasons.push('fuzzy_feature');
-          break;
-        }
-      }
-    }
-
     if (returnDetails) {
       return { matches: matched, count: reasons.length > 0 ? 1 : 0, reasons };
     }
@@ -499,6 +488,16 @@ export const checkItemMatchesPillar = (pillarData, itemOrGroup, returnDetails = 
     reasons.push('individual_exact');
   }
 
+  // Parenthetical base match (e.g., "Discipline Focus (Entropy)" matches "Discipline Focus")
+  if (!hasIndividualMatch && cleanName.includes('(')) {
+    const cleanBase = cleanName.replace(/\s*\([^)]*\)/g, '').trim();
+    const cleanBaseNoSpace = cleanBase.replace(/\s+/g, '');
+    if (cleanBase && (features.has(cleanBase) || features.has(cleanBaseNoSpace))) {
+      hasIndividualMatch = true;
+      reasons.push('individual_parenthetical');
+    }
+  }
+
   // Check synonyms
   if (!hasIndividualMatch) {
     const synonyms = FEATURE_SYNONYMS[cleanName] || [];
@@ -507,19 +506,6 @@ export const checkItemMatchesPillar = (pillarData, itemOrGroup, returnDetails = 
         hasIndividualMatch = true;
         reasons.push('individual_synonym');
         break;
-      }
-    }
-  }
-
-  // Substring fuzzy match
-  if (!hasIndividualMatch) {
-    for (const f of features) {
-      if (f.length >= 4) {
-        if (cleanName === f || (cleanName.startsWith(f) && f.length >= 4) || (f.startsWith(cleanName) && cleanName.length >= 4)) {
-          hasIndividualMatch = true;
-          reasons.push('individual_fuzzy');
-          break;
-        }
       }
     }
   }

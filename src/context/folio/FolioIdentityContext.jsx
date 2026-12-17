@@ -26,6 +26,7 @@ import {
   applyFactionTransition,
   applyIdentityFieldTransition
 } from '../../engines/tangentEntityEngines';
+import { findCanonicalCatalogItem, updateManualSkillRank } from '../../engines/tangentIdentityEngine';
 import { 
   FOLIO_TOMBSTONES_KEY, 
   getFolioTombstones, 
@@ -34,7 +35,7 @@ import {
   isPersonaEmptyTemplate,
   getEffectiveUserHandle 
 } from '../../utils/personaValidationUtils';
-import { ALL_CANONICAL_SKILLS } from '../../data/skillsData';
+import { ALL_CANONICAL_SKILLS, resolveCanonicalOrCortexSkill, resolveAllCortexSkillsFromSpec, BANNED_SKILL_CATEGORY_TOKENS } from '../../data/skillsData';
 import { getEnrichedTraitData } from '../../data/speciesTraitsData';
 import { getEnrichedFeatureData } from '../../data/featuresData';
 import {
@@ -133,9 +134,10 @@ export const DEFAULT_CHARACTER = {
   factionAllocations: { skills: {}, traits: [], features: [] }
 };
 
-export const sanitizeCharacterSkills = (charData) => {
+export const sanitizeCharacterSkills = (charData, dbSkills = []) => {
   if (!charData || typeof charData !== 'object') return charData;
   const result = { ...unpackPersonaFromCloud(charData) };
+  const effectiveSkills = (Array.isArray(dbSkills) && dbSkills.length > 0) ? dbSkills : ALL_CANONICAL_SKILLS;
 
   const PHANTOM_KEYS = [
     'skill-knowledge-rank', 'skill-knowledge-name', 'skill-knowledge-base', 'skill-knowledge-mod', 'skill-knowledge-group', 'skill-knowledge-subcategory',
@@ -157,34 +159,138 @@ export const sanitizeCharacterSkills = (charData) => {
     delete result[k];
   });
 
+  const SKILL_FIELD_SUFFIXES = ['-rank', '-name', '-base', '-mod', '-group', '-subcategory', '-description', '-desc'];
+  const deleteSkillKeyFamily = (skillId) => {
+    SKILL_FIELD_SUFFIXES.forEach((suf) => {
+      delete result[`skill-${skillId}${suf}`];
+    });
+  };
+
+  const repointMap = new Map();
+
   Object.keys(result).forEach(key => {
     if (key.startsWith('skill-') && key.endsWith('-rank')) {
-      const rawId = key.replace('skill-', '').replace('-rank', '');
-      if (rawId.startsWith('knowledge-') || rawId.startsWith('vocation-')) {
-        const innerName = rawId.replace(/^(knowledge|vocation)-/, '');
-        const canon = ALL_CANONICAL_SKILLS.find(s => {
-          const n = (s.name || '').toLowerCase();
-          const clean = n.replace(/[^a-z0-9]/g, '');
-          const idClean = (s.id || '').replace(/^[a-z]+-/, '').replace(/[^a-z0-9]/g, '');
-          const innerClean = innerName.replace(/[^a-z0-9]/g, '');
-          return clean === innerClean || idClean === innerClean;
-        });
+      const rawId = key.slice(6, -5);
+      const rawIdLower = rawId.toLowerCase();
+      const storedName = String(result[`skill-${rawId}-name`] || '').trim();
+      const storedNameLower = storedName.toLowerCase();
 
-        if (canon) {
-          const rankVal = parseInt(result[key], 10) || 0;
-          if (rankVal > 0 && !result[`skill-${canon.id}-rank`]) {
-            result[`skill-${canon.id}-rank`] = rankVal;
-          }
-          delete result[key];
-          delete result[`skill-${rawId}-name`];
-          delete result[`skill-${rawId}-base`];
-          delete result[`skill-${rawId}-mod`];
-          delete result[`skill-${rawId}-group`];
-          delete result[`skill-${rawId}-subcategory`];
+      if (
+        !rawId ||
+        BANNED_SKILL_CATEGORY_TOKENS.has(rawIdLower) ||
+        (storedNameLower && BANNED_SKILL_CATEGORY_TOKENS.has(storedNameLower))
+      ) {
+        deleteSkillKeyFamily(rawId);
+        return;
+      }
+
+      const canon =
+        resolveCanonicalOrCortexSkill(rawId, effectiveSkills) ||
+        (storedName ? resolveCanonicalOrCortexSkill(storedName, effectiveSkills) : null);
+
+      if (canon && canon.id && rawId !== canon.id) {
+        const rankVal = parseInt(result[key], 10) || 0;
+        const existingCanonRank = parseInt(result[`skill-${canon.id}-rank`], 10) || 0;
+        const mergedRank = Math.max(existingCanonRank, rankVal);
+
+        if (mergedRank > 0) {
+          result[`skill-${canon.id}-rank`] = mergedRank;
         }
+        result[`skill-${canon.id}-name`] = result[`skill-${canon.id}-name`] || canon.name;
+        if (!result[`skill-${canon.id}-base`] && (result[`skill-${rawId}-base`] || canon.baseAttr)) {
+          result[`skill-${canon.id}-base`] = result[`skill-${rawId}-base`] || canon.baseAttr;
+        }
+        if (result[`skill-${canon.id}-mod`] === undefined && result[`skill-${rawId}-mod`] !== undefined) {
+          result[`skill-${canon.id}-mod`] = result[`skill-${rawId}-mod`];
+        }
+        if (!result[`skill-${canon.id}-group`] && (canon.group || result[`skill-${rawId}-group`])) {
+          result[`skill-${canon.id}-group`] = canon.group || result[`skill-${rawId}-group`];
+        }
+        if (!result[`skill-${canon.id}-subcategory`] && (canon.subcategory || result[`skill-${rawId}-subcategory`])) {
+          result[`skill-${canon.id}-subcategory`] = canon.subcategory || result[`skill-${rawId}-subcategory`];
+        }
+        if (!result[`skill-${canon.id}-description`] && result[`skill-${rawId}-description`]) {
+          result[`skill-${canon.id}-description`] = result[`skill-${rawId}-description`];
+        }
+        if (!result[`skill-${canon.id}-desc`] && result[`skill-${rawId}-desc`]) {
+          result[`skill-${canon.id}-desc`] = result[`skill-${rawId}-desc`];
+        }
+
+        deleteSkillKeyFamily(rawId);
+        repointMap.set(rawId, canon.id);
       }
     }
   });
+
+  if (repointMap.size > 0 && Array.isArray(result.specializations)) {
+    result.specializations = result.specializations.map((spec) => {
+      if (spec && typeof spec === 'object' && spec.baseSkillId && repointMap.has(spec.baseSkillId)) {
+        return { ...spec, baseSkillId: repointMap.get(spec.baseSkillId) };
+      }
+      return spec;
+    });
+  }
+
+  // Normalize foundation pool skill maps (Cortex-only) and generalAllocations (resolve aliases, drop banned tokens)
+  ['archetypeAllocations', 'speciesAllocations', 'originAllocations', 'factionAllocations', 'occuAllocations'].forEach((poolKey) => {
+    const poolSkills = result[poolKey]?.skills;
+    if (!poolSkills || typeof poolSkills !== 'object') return;
+    const cleanPoolSkills = {};
+    Object.entries(poolSkills).forEach(([rawSk, rawVal]) => {
+      const rank = parseInt(rawVal, 10) || 0;
+      if (rank <= 0) return;
+      const trimRaw = String(rawSk || '').trim();
+      if (!trimRaw || BANNED_SKILL_CATEGORY_TOKENS.has(trimRaw.toLowerCase())) return;
+      const canon =
+        resolveCanonicalOrCortexSkill(trimRaw, effectiveSkills, { allowOrSplit: true }) ||
+        resolveAllCortexSkillsFromSpec(trimRaw, effectiveSkills)[0] ||
+        null;
+      if (canon?.name) {
+        cleanPoolSkills[canon.name] = (cleanPoolSkills[canon.name] || 0) + rank;
+      }
+    });
+    result[poolKey] = { ...result[poolKey], skills: cleanPoolSkills };
+  });
+
+  if (result.generalAllocations?.skills && typeof result.generalAllocations.skills === 'object') {
+    const cleanGenSkills = {};
+    Object.entries(result.generalAllocations.skills).forEach(([rawSk, rawVal]) => {
+      const rank = parseInt(rawVal, 10) || 0;
+      if (rank <= 0) return;
+      const trimRaw = String(rawSk || '').trim();
+      if (!trimRaw || BANNED_SKILL_CATEGORY_TOKENS.has(trimRaw.toLowerCase())) return;
+      const canon = resolveCanonicalOrCortexSkill(trimRaw, effectiveSkills, { allowOrSplit: true });
+      const targetKey = canon?.name || trimRaw;
+      cleanGenSkills[targetKey] = (cleanGenSkills[targetKey] || 0) + rank;
+    });
+    result.generalAllocations = { ...result.generalAllocations, skills: cleanGenSkills };
+  }
+
+  if (result.skillSources && typeof result.skillSources === 'object') {
+    const cleanSources = {};
+    Object.entries(result.skillSources).forEach(([rawKey, slotMap]) => {
+      if (!slotMap || typeof slotMap !== 'object') return;
+      const trimKey = String(rawKey || '').trim();
+      if (!trimKey || BANNED_SKILL_CATEGORY_TOKENS.has(trimKey.toLowerCase())) return;
+      const canon = resolveCanonicalOrCortexSkill(trimKey, effectiveSkills, { allowOrSplit: true });
+      const targetId = String(
+        canon?.id ||
+        trimKey.toLowerCase().replace(/^skill[-_]/i, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+      ).replace(/^skill[-_]/i, '');
+      if (!targetId || BANNED_SKILL_CATEGORY_TOKENS.has(targetId.toLowerCase())) return;
+      const targetEntry = cleanSources[targetId] || (cleanSources[targetId] = {});
+      Object.entries(slotMap).forEach(([slot, rawSlotVal]) => {
+        const val = parseInt(rawSlotVal, 10) || 0;
+        if (val !== 0) {
+          targetEntry[slot] = (targetEntry[slot] || 0) + val;
+        }
+      });
+      if (Object.keys(targetEntry).length === 0) {
+        delete cleanSources[targetId];
+      }
+    });
+    result.skillSources = cleanSources;
+  }
 
   const healTraitOrFeatureEntry = (item, isTraitArray = true) => {
     if (!item || typeof item !== 'object') return item;
@@ -711,31 +817,33 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     }
   }, [characterData, saveToCloudDebounced]);
 
-  // Auto-heal legacy baked species modifiers, residual archetype attributes, and corrupted trait slugs/descriptions on live state / HMR reload
+  // Auto-heal legacy baked species modifiers, residual archetype attributes, polluted skill keys, and corrupted trait slugs/descriptions on live state / HMR reload
   useEffect(() => {
     if (!characterData) return;
     if (characterData._needsCloudHealSave) {
-      const { _needsCloudHealSave, ...cleanHealed } = sanitizeCharacterSkills(characterData);
-      const finalized = { ...cleanHealed, _attrHealedV3: true, _traitsHealedV1: true };
+      const { _needsCloudHealSave, ...cleanHealed } = sanitizeCharacterSkills(characterData, dbData?.skills);
+      const finalized = { ...cleanHealed, _attrHealedV3: true, _traitsHealedV1: true, _skillsCanonicalizedV1: true };
       setCharacterData(finalized);
       triggerSave(finalized);
       return;
     }
-    if (!characterData._attrHealedV3 || !characterData._traitsHealedV1) {
-      const traitSanitized = sanitizeCharacterSkills(characterData);
+    if (!characterData._attrHealedV3 || !characterData._traitsHealedV1 || !characterData._skillsCanonicalizedV1) {
+      const traitSanitized = sanitizeCharacterSkills(characterData, dbData?.skills);
       const healed = sanitizeSubAttributes(traitSanitized);
       const traitsChanged = JSON.stringify(traitSanitized.traits) !== JSON.stringify(characterData.traits) ||
                             JSON.stringify(traitSanitized.features) !== JSON.stringify(characterData.features);
-      if (healed !== traitSanitized || traitsChanged || !characterData._traitsHealedV1) {
+      const skillsChanged = Object.keys(traitSanitized).some(k => k.startsWith('skill-') && traitSanitized[k] !== characterData[k]) ||
+                            Object.keys(characterData).some(k => k.startsWith('skill-') && traitSanitized[k] !== characterData[k]);
+      if (healed !== traitSanitized || traitsChanged || skillsChanged || !characterData._traitsHealedV1 || !characterData._skillsCanonicalizedV1) {
         const { _needsCloudHealSave, ...cleanHealed } = healed;
-        const finalized = { ...cleanHealed, _attrHealedV3: true, _traitsHealedV1: true };
+        const finalized = { ...cleanHealed, _attrHealedV3: true, _traitsHealedV1: true, _skillsCanonicalizedV1: true };
         setCharacterData(finalized);
-        if (_needsCloudHealSave || traitsChanged) {
+        if (_needsCloudHealSave || traitsChanged || skillsChanged) {
           triggerSave(finalized);
         }
       }
     }
-  }, [characterData, triggerSave]);
+  }, [characterData, triggerSave, dbData?.skills]);
 
   const updateField = useCallback((field, value) => {
     if (isReadOnlyRef.current) return;
@@ -748,10 +856,11 @@ export const FolioIdentitySliceProvider = ({ children }) => {
         return transitioned;
       }
 
-      // 2. If updating skill rank, clamp to 20
+      // 2. If updating skill rank, clamp to 20 and update tracked manual delta in skillSources
       if (typeof field === 'string' && field.startsWith('skill-') && field.endsWith('-rank')) {
         const clampedVal = Math.min(20, Math.max(0, parseInt(value, 10) || 0));
-        const updated = { ...prev, [field]: clampedVal };
+        const effectiveSkills = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+        const updated = updateManualSkillRank(prev, field.slice(6, -5), clampedVal, effectiveSkills);
         triggerSave(updated);
         return updated;
       }
@@ -840,7 +949,8 @@ export const FolioIdentitySliceProvider = ({ children }) => {
         }
       });
 
-      // 2. Apply all remaining non-pillar fields
+      // 2. Apply all remaining non-pillar fields (applying non-rank metadata before skill rank reconciliation)
+      const pendingSkillRankUpdates = [];
       Object.entries(updates).forEach(([k, v]) => {
         if (PILLAR_ORDER.includes(k)) return;
         if (k === 'attr-wisdom') {
@@ -852,11 +962,18 @@ export const FolioIdentitySliceProvider = ({ children }) => {
         } else if (k === 'tech-level') {
           next['tech-level'] = Math.min(5, Math.max(0, parseInt(v, 10) || 0));
         } else if (typeof k === 'string' && k.startsWith('skill-') && k.endsWith('-rank')) {
-          next[k] = Math.min(20, Math.max(0, parseInt(v, 10) || 0));
+          pendingSkillRankUpdates.push([k, v]);
         } else {
           next[k] = v;
         }
       });
+      if (pendingSkillRankUpdates.length > 0) {
+        const effectiveSkills = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+        pendingSkillRankUpdates.forEach(([k, v]) => {
+          const clampedRank = Math.min(20, Math.max(0, parseInt(v, 10) || 0));
+          next = updateManualSkillRank(next, k.slice(6, -5), clampedRank, effectiveSkills);
+        });
+      }
       if (updates['attr-will'] !== undefined && updates['attr-willpower'] === undefined) {
         next['attr-willpower'] = updates['attr-will'];
       } else if (updates['attr-willpower'] !== undefined && updates['attr-will'] === undefined) {
@@ -1006,7 +1123,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       } catch (e) {}
     }
     if (!found) return;
-    const sanitized = sanitizeSubAttributes(sanitizeCharacterSkills(found));
+    const sanitized = sanitizeSubAttributes(sanitizeCharacterSkills(found, dbData?.skills));
     setIsReadOnly(false);
     setCharacterData(sanitized);
     StorageService.setItem('personaFolioData', sanitized);
@@ -1016,7 +1133,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     } catch (e) {}
     setActiveTab(prev => (prev === 'catalog' ? 'identity' : prev));
     AudioService.playTerminalBeep(1200, 0.02);
-  }, [personaRoster, characterData]);
+  }, [personaRoster, characterData, dbData?.skills]);
 
   const deleteRosterCharacter = useCallback(async (docIdOrChar) => {
     if (!docIdOrChar) return;
@@ -1617,12 +1734,35 @@ export const FolioIdentitySliceProvider = ({ children }) => {
 
   const applyGuidedCharacter = useCallback(async (draft) => {
     if (!draft) return null;
-    const sanitized = sanitizeSubAttributes(sanitizeCharacterSkills(draft));
+    const canonicalizedDraft = { ...draft };
+    const canonicalPillarFields = [
+      { field: 'char-species', col: 'species' },
+      { field: 'char-faction', col: 'factions' },
+      { field: 'char-origin', col: 'origins' },
+      { field: 'char-secondary-origin', col: 'origins' },
+      { field: 'char-occu', col: 'occupations' },
+      { field: 'char-secondary-occu', col: 'occupations' },
+      { field: 'char-archetype', col: 'archetypes' }
+    ];
+    canonicalPillarFields.forEach(({ field, col }) => {
+      const rawVal = canonicalizedDraft[field];
+      if (!rawVal || typeof rawVal !== 'string' || !rawVal.trim()) {
+        canonicalizedDraft[field] = '';
+        return;
+      }
+      const match = findCanonicalCatalogItem(col, rawVal, dbData);
+      if (match) {
+        canonicalizedDraft[field] = match.name || match.title || rawVal.trim();
+      } else {
+        canonicalizedDraft[field] = rawVal.trim();
+      }
+    });
+    const sanitized = sanitizeSubAttributes(sanitizeCharacterSkills(canonicalizedDraft, dbData?.skills));
     setIsReadOnly(false);
     setCharacterData(sanitized);
     const saved = await saveCurrentToRoster(sanitized);
     return saved;
-  }, [saveCurrentToRoster, setIsReadOnly]);
+  }, [saveCurrentToRoster, setIsReadOnly, dbData]);
 
   const importMcmCharacterToFolio = useCallback(async (mcmEntry, options = {}) => {
     if (!mcmEntry) return null;
@@ -1642,7 +1782,27 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       updatedAt: new Date().toISOString()
     };
 
-    const sanitized = sanitizeSubAttributes(sanitizeCharacterSkills(hydrated));
+    [
+      { field: 'char-species', col: 'species' },
+      { field: 'char-archetype', col: 'archetypes' },
+      { field: 'char-occu', col: 'occupations' },
+      { field: 'char-origin', col: 'origins' },
+      { field: 'char-faction', col: 'factions' }
+    ].forEach(({ field, col }) => {
+      const rawVal = hydrated[field];
+      if (!rawVal || typeof rawVal !== 'string' || !rawVal.trim()) {
+        hydrated[field] = '';
+        return;
+      }
+      const match = findCanonicalCatalogItem(col, rawVal, dbData);
+      if (match) {
+        hydrated[field] = match.name || match.title || rawVal.trim();
+      } else {
+        hydrated[field] = rawVal.trim();
+      }
+    });
+
+    const sanitized = sanitizeSubAttributes(sanitizeCharacterSkills(hydrated, dbData?.skills));
     setIsReadOnly(false);
     setCharacterData(sanitized);
     setIsCharacterSelected(true);
@@ -1655,7 +1815,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
 
     const saved = await saveCurrentToRoster(sanitized);
     return saved;
-  }, [saveCurrentToRoster, activeTab]);
+  }, [saveCurrentToRoster, activeTab, dbData]);
 
   const exportCurrentCharacterToMcm = useCallback(() => {
     return convertFolioToMcmRecord(characterData);

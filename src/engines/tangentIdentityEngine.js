@@ -14,7 +14,13 @@ import { DEFAULT_ARCHETYPES } from '../data/archetypesData.js';
 import { DEFAULT_OCCUPATIONS } from '../data/occupationsData.js';
 import { DEFAULT_ORIGINS } from '../data/originsData.js';
 import { DEFAULT_FACTIONS } from '../data/factionsData.js';
-import { ALL_CANONICAL_SKILLS, resolveCanonicalSkillAlias } from '../data/skillsData.js';
+import {
+  ALL_CANONICAL_SKILLS,
+  resolveCanonicalSkillAlias,
+  resolveCanonicalOrCortexSkill,
+  resolveAllCortexSkillsFromSpec,
+  BANNED_SKILL_CATEGORY_TOKENS
+} from '../data/skillsData.js';
 import { DEFAULT_FEATURES } from '../data/featuresData.js';
 import { 
   ALL_CANONICAL_TRAITS,
@@ -172,7 +178,7 @@ const resolveSkillMatchInfo = (skillNameOrId, canonicalSkillsList = ALL_CANONICA
   const aliasResolvedObj = resolveCanonicalSkillAlias(cleanId) || resolveCanonicalSkillAlias(innerCleanId);
   const aliasResolvedId = aliasResolvedObj?.id || null;
 
-  const canonSkill = canonicalSkillsList.find(s => {
+  const canonSkill = resolveCanonicalOrCortexSkill(rawStr, canonicalSkillsList) || canonicalSkillsList.find(s => {
     const n = (s.name || '').toLowerCase();
     const idWithoutPrefix = (s.id || '').replace(/^[a-z]+-/, '');
     return (aliasResolvedId && s.id === aliasResolvedId) ||
@@ -180,9 +186,9 @@ const resolveSkillMatchInfo = (skillNameOrId, canonicalSkillsList = ALL_CANONICA
            n === innerNameLower || s.id === innerCleanId || idWithoutPrefix === innerCleanId;
   });
 
-  const canonicalId = (canonSkill?.id || innerCleanId || cleanId).replace(/^skill-/, '');
+  const canonicalId = (canonSkill?.id || innerCleanId || cleanId).replace(/^skill[-_]/i, '');
   const shortId = canonicalId.replace(/^[a-z]+-/, '');
-  const legacyId = cleanId.replace(/^skill-/, '');
+  const legacyId = cleanId.replace(/^skill[-_]/i, '');
   const cleanShortId = legacyId.replace(/^[a-z]+-/, '');
   const subSlug = canonSkill?.subcategory
     ? String(canonSkill.subcategory).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
@@ -197,6 +203,8 @@ const resolveSkillMatchInfo = (skillNameOrId, canonicalSkillsList = ALL_CANONICA
     legacyId,
     cleanShortId,
     innerCleanId,
+    canonSkill?.v6_id ? String(canonSkill.v6_id).toLowerCase() : '',
+    shortId ? `skill_${shortId.replace(/-/g, '_')}` : '',
     subPrefixedId,
     subSingularPrefixedId
   ].filter(Boolean));
@@ -255,6 +263,399 @@ const upsertSkillsArrayRank = (characterData, matchInfo, finalSkillName, newRank
   } else {
     characterData.skills = [...characterData.skills, nextEntry];
   }
+};
+
+export const SKILL_SOURCE_SLOTS = ['archetype', 'species', 'origin', 'faction', 'occupation', 'general', 'manual'];
+
+export const POOL_KEY_TO_SKILL_SOURCE = {
+  archetypeAllocations: 'archetype',
+  speciesAllocations: 'species',
+  originAllocations: 'origin',
+  factionAllocations: 'faction',
+  occuAllocations: 'occupation',
+  generalAllocations: 'general'
+};
+
+const SKILL_POOL_SLOTS = ['archetype', 'species', 'origin', 'faction', 'occupation', 'general'];
+
+const deleteSkillFlatRankFamily = (obj, cid) => {
+  if (!cid) return;
+  delete obj[`skill-${cid}-rank`];
+  delete obj[`skill-${cid}-name`];
+  delete obj[`skill-${cid}-base`];
+  delete obj[`skill-${cid}-group`];
+  delete obj[`skill-${cid}-subcategory`];
+  delete obj[`skill-${cid}-description`];
+  delete obj[`skill-${cid}-desc`];
+};
+
+const zeroSkillSourceSlot = (sources, slot) => {
+  if (!sources || !slot) return;
+  Object.keys(sources).forEach((skillId) => {
+    if (sources[skillId] && typeof sources[skillId] === 'object') {
+      delete sources[skillId][slot];
+    }
+  });
+};
+
+const normalizePoolSkillsObject = (rawSkillsObj, canonicalSkillsList = ALL_CANONICAL_SKILLS, allowCustom = false) => {
+  if (!rawSkillsObj || typeof rawSkillsObj !== 'object') return {};
+  const cleaned = {};
+  Object.entries(rawSkillsObj).forEach(([rawKey, rawVal]) => {
+    const rank = parseInt(rawVal, 10) || 0;
+    if (rank <= 0) return;
+    const rawTrim = String(rawKey || '').trim();
+    if (!rawTrim || BANNED_SKILL_CATEGORY_TOKENS.has(rawTrim.toLowerCase())) return;
+    const resolved = resolveCanonicalOrCortexSkill(rawTrim, canonicalSkillsList, { allowOrSplit: true });
+    if (resolved) {
+      const targetName = resolved.name || rawTrim;
+      cleaned[targetName] = (cleaned[targetName] || 0) + rank;
+    } else if (allowCustom) {
+      const rawSlug = rawTrim.toLowerCase().replace(/^skill[-_]/i, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      if (rawSlug && !BANNED_SKILL_CATEGORY_TOKENS.has(rawSlug)) {
+        cleaned[rawTrim] = (cleaned[rawTrim] || 0) + rank;
+      }
+    }
+  });
+  return cleaned;
+};
+
+/**
+ * Builds an authoritative per-source skill rank breakdown (`{ [canonicalSkillId]: { archetype, species, origin, faction, occupation, general, manual } }`)
+ * from the active pool allocations, pre-existing `skillSources`, and any flat/array skill ranks on characterData.
+ */
+export const hydrateSkillSources = (characterData, canonicalSkillsList = ALL_CANONICAL_SKILLS) => {
+  const sources = {};
+  const matchInfoById = new Map();
+
+  const ensureEntry = (rawSkillKey) => {
+    const info = resolveSkillMatchInfo(rawSkillKey, canonicalSkillsList);
+    const id = info.canonicalId;
+    if (!id || BANNED_SKILL_CATEGORY_TOKENS.has(id.toLowerCase())) return null;
+    if (!sources[id]) sources[id] = {};
+    if (!matchInfoById.has(id)) matchInfoById.set(id, info);
+    return { id, entry: sources[id], info };
+  };
+
+  const rawStoredSources = (characterData?.skillSources && typeof characterData.skillSources === 'object')
+    ? characterData.skillSources
+    : null;
+  const storedCanonicalKeys = new Set();
+
+  if (rawStoredSources) {
+    Object.entries(rawStoredSources).forEach(([rawId, slotMap]) => {
+      if (!slotMap || typeof slotMap !== 'object') return;
+      const ensured = ensureEntry(rawId);
+      if (!ensured) return;
+      storedCanonicalKeys.add(ensured.id);
+      const manualVal = parseInt(slotMap.manual, 10) || 0;
+      if (manualVal !== 0) {
+        ensured.entry.manual = (ensured.entry.manual || 0) + manualVal;
+      }
+    });
+  }
+
+  // Always derive the 6 pool slots authoritatively from `*Allocations.skills`
+  Object.entries(POOL_KEY_TO_SKILL_SOURCE).forEach(([poolKey, slot]) => {
+    const poolSkills = characterData?.[poolKey]?.skills;
+    if (!poolSkills || typeof poolSkills !== 'object') return;
+    Object.entries(poolSkills).forEach(([skName, rawRank]) => {
+      const rank = parseInt(rawRank, 10) || 0;
+      if (rank <= 0) return;
+      const ensured = ensureEntry(skName);
+      if (!ensured) return;
+      ensured.entry[slot] = (ensured.entry[slot] || 0) + rank;
+    });
+  });
+
+  // Map every alias/slug/v6_id candidate of tracked skills back to the canonical tracked ID
+  const candidateToTrackedId = new Map();
+  matchInfoById.forEach((info, trackedId) => {
+    candidateToTrackedId.set(trackedId, trackedId);
+    info.idCandidates.forEach((cid) => {
+      if (!candidateToTrackedId.has(cid)) {
+        candidateToTrackedId.set(cid, trackedId);
+      }
+    });
+  });
+
+  // Collect max observed rank per canonical skill from flat `skill-*-rank` keys and `characterData.skills[]`
+  const maxObservedById = new Map();
+  if (characterData && typeof characterData === 'object') {
+    Object.entries(characterData).forEach(([k, v]) => {
+      if (k.startsWith('skill-') && k.endsWith('-rank')) {
+        const rawId = k.slice(6, -5);
+        const val = parseInt(v, 10) || 0;
+        if (val <= 0) return;
+        const storedName = characterData[`skill-${rawId}-name`];
+        const info = resolveSkillMatchInfo(storedName || rawId, canonicalSkillsList);
+        const id = info.canonicalId;
+        if (!id || BANNED_SKILL_CATEGORY_TOKENS.has(id.toLowerCase())) return;
+        const trackedId =
+          candidateToTrackedId.get(id) ||
+          [...info.idCandidates].map(c => candidateToTrackedId.get(c)).find(Boolean) ||
+          id;
+        if (!matchInfoById.has(trackedId)) matchInfoById.set(trackedId, info);
+        if (val > (maxObservedById.get(trackedId) || 0)) {
+          maxObservedById.set(trackedId, val);
+        }
+      }
+    });
+    if (Array.isArray(characterData.skills)) {
+      characterData.skills.forEach((entry) => {
+        if (!entry) return;
+        const rawRef = typeof entry === 'object' ? (entry.id || entry.name || entry.title) : String(entry);
+        const val = typeof entry === 'object' ? (parseInt(entry.rank ?? entry.value ?? 0, 10) || 0) : 1;
+        if (!rawRef || val <= 0) return;
+        const info = resolveSkillMatchInfo(rawRef, canonicalSkillsList);
+        const id = info.canonicalId;
+        if (!id || BANNED_SKILL_CATEGORY_TOKENS.has(id.toLowerCase())) return;
+        const trackedId =
+          candidateToTrackedId.get(id) ||
+          [...info.idCandidates].map(c => candidateToTrackedId.get(c)).find(Boolean) ||
+          id;
+        if (!matchInfoById.has(trackedId)) matchInfoById.set(trackedId, info);
+        if (val > (maxObservedById.get(trackedId) || 0)) {
+          maxObservedById.set(trackedId, val);
+        }
+      });
+    }
+  }
+
+  // Deduplicate legacy Guided Creator overlap where `archetypeAllocations.skills` was also mirrored in `generalAllocations.skills`
+  if (!rawStoredSources) {
+    Object.entries(sources).forEach(([id, entry]) => {
+      if ((entry.archetype || 0) > 0 && (entry.general || 0) > 0) {
+        const observed = maxObservedById.get(id) || 0;
+        const poolTotal = SKILL_POOL_SLOTS.reduce((sum, s) => sum + (entry[s] || 0), 0);
+        if (observed > 0 && observed < poolTotal) {
+          const reducedGeneral = Math.max(0, entry.general - entry.archetype);
+          if (reducedGeneral > 0) entry.general = reducedGeneral;
+          else delete entry.general;
+        }
+      }
+    });
+  }
+
+  // Preserve any untracked/manual rank delta (e.g. legacy characters or direct skill edits)
+  maxObservedById.forEach((observedRank, id) => {
+    const entry = sources[id] || (sources[id] = {});
+    const poolSum = SKILL_POOL_SLOTS.reduce((sum, s) => sum + (entry[s] || 0), 0);
+    if (!rawStoredSources || !storedCanonicalKeys.has(id)) {
+      const diff = observedRank - poolSum;
+      if (diff > 0) {
+        entry.manual = diff;
+      }
+    }
+  });
+
+  return sources;
+};
+
+/**
+ * Deterministically reconciles flat `skill-*` keys, `characterData.skills[]`, `*Allocations.skills`,
+ * and `characterData.skillSources` so total ranks always equal the exact sum of active sources
+ * and skills whose total drops to 0 are cleanly removed from every storage representation.
+ */
+export const reconcileCharacterSkillRanks = (
+  characterData,
+  canonicalSkillsList = ALL_CANONICAL_SKILLS,
+  { explicitSources = null } = {}
+) => {
+  if (!characterData || typeof characterData !== 'object') return characterData;
+  const sources = explicitSources
+    ? JSON.parse(JSON.stringify(explicitSources))
+    : hydrateSkillSources(characterData, canonicalSkillsList);
+
+  const updated = { ...characterData };
+
+  // Normalize pool skill maps so wrapped/aliased keys unify under canonical Cortex skill names
+  ['archetypeAllocations', 'speciesAllocations', 'originAllocations', 'factionAllocations', 'occuAllocations'].forEach((poolKey) => {
+    if (updated[poolKey] && typeof updated[poolKey] === 'object') {
+      updated[poolKey] = {
+        ...updated[poolKey],
+        skills: normalizePoolSkillsObject(updated[poolKey].skills, canonicalSkillsList, false)
+      };
+    }
+  });
+  if (updated.generalAllocations && typeof updated.generalAllocations === 'object') {
+    updated.generalAllocations = {
+      ...updated.generalAllocations,
+      skills: normalizePoolSkillsObject(updated.generalAllocations.skills, canonicalSkillsList, true)
+    };
+  }
+
+  // Collect all skill IDs referenced anywhere on characterData or in sources
+  const allSkillRefs = new Map(); // canonicalId -> matchInfo
+  const registerRef = (rawRef) => {
+    if (!rawRef) return;
+    const info = resolveSkillMatchInfo(rawRef, canonicalSkillsList);
+    if (info.canonicalId && !BANNED_SKILL_CATEGORY_TOKENS.has(info.canonicalId.toLowerCase())) {
+      if (!allSkillRefs.has(info.canonicalId)) {
+        allSkillRefs.set(info.canonicalId, info);
+      }
+    }
+  };
+
+  Object.keys(sources).forEach(registerRef);
+  Object.keys(updated).forEach((k) => {
+    if (k.startsWith('skill-') && k.endsWith('-rank')) {
+      const rawId = k.slice(6, -5);
+      const storedName = updated[`skill-${rawId}-name`];
+      registerRef(storedName || rawId);
+    }
+  });
+  if (Array.isArray(updated.skills)) {
+    updated.skills.forEach((entry) => {
+      if (!entry) return;
+      const ref = typeof entry === 'object' ? (entry.id || entry.name || entry.title) : String(entry);
+      registerRef(ref);
+    });
+  }
+
+  // Delete all existing `skill-*-rank` / metadata keys for tracked refs before re-emitting canonical ones cleanly
+  const preserveMetaById = new Map();
+  allSkillRefs.forEach((info, canonicalId) => {
+    const preserved = {};
+    for (const cid of info.idCandidates) {
+      if (!preserved.name && updated[`skill-${cid}-name`] && !BANNED_SKILL_CATEGORY_TOKENS.has(String(updated[`skill-${cid}-name`]).toLowerCase().trim())) {
+        preserved.name = updated[`skill-${cid}-name`];
+      }
+      if (!preserved.base && updated[`skill-${cid}-base`]) preserved.base = updated[`skill-${cid}-base`];
+      if (!preserved.group && updated[`skill-${cid}-group`]) preserved.group = updated[`skill-${cid}-group`];
+      if (!preserved.subcategory && updated[`skill-${cid}-subcategory`]) preserved.subcategory = updated[`skill-${cid}-subcategory`];
+      if (!preserved.description && (updated[`skill-${cid}-description`] || updated[`skill-${cid}-desc`])) {
+        preserved.description = updated[`skill-${cid}-description`] || updated[`skill-${cid}-desc`];
+      }
+      deleteSkillFlatRankFamily(updated, cid);
+    }
+    deleteSkillFlatRankFamily(updated, canonicalId);
+    preserveMetaById.set(canonicalId, preserved);
+  });
+
+  const cleanSkillSources = {};
+  const existingSkillsOrder = [];
+  const existingSkillEntriesById = new Map();
+  const hasSkillsArray = Array.isArray(updated.skills);
+  if (hasSkillsArray) {
+    updated.skills.forEach((entry) => {
+      if (!entry) return;
+      for (const [cid, info] of allSkillRefs.entries()) {
+        if (doesSkillEntryMatch(entry, info)) {
+          if (!existingSkillEntriesById.has(cid)) {
+            existingSkillEntriesById.set(cid, entry);
+            existingSkillsOrder.push(cid);
+          }
+          break;
+        }
+      }
+    });
+  }
+
+  const nextSkillsById = new Map();
+
+  allSkillRefs.forEach((info, canonicalId) => {
+    const rawEntry = sources[canonicalId] || {};
+    const entry = {};
+    let pillarSum = 0;
+
+    SKILL_POOL_SLOTS.forEach((slot) => {
+      const val = parseInt(rawEntry[slot], 10) || 0;
+      if (val > 0) {
+        entry[slot] = val;
+        pillarSum += val;
+      }
+    });
+
+    let manualVal = parseInt(rawEntry.manual, 10) || 0;
+    if (pillarSum === 0 && manualVal < 0) {
+      manualVal = 0;
+    }
+    if (manualVal !== 0) {
+      entry.manual = manualVal;
+    }
+
+    const totalRank = Math.min(30, Math.max(0, pillarSum + manualVal));
+    if (totalRank > 0) {
+      const canon = info.canonSkill;
+      const preserved = preserveMetaById.get(canonicalId) || {};
+      const finalName = canon?.name || preserved.name || info.rawStr;
+      const finalBase = canon?.baseAttr || preserved.base || 'attr-intellect';
+      const finalGroup = canon?.group || preserved.group;
+      const finalSub = canon?.subcategory || preserved.subcategory;
+
+      updated[`skill-${canonicalId}-rank`] = totalRank;
+      updated[`skill-${canonicalId}-name`] = finalName;
+      if (finalBase) updated[`skill-${canonicalId}-base`] = finalBase;
+      if (finalGroup) updated[`skill-${canonicalId}-group`] = finalGroup;
+      if (finalSub) updated[`skill-${canonicalId}-subcategory`] = finalSub;
+      if (preserved.description) updated[`skill-${canonicalId}-description`] = preserved.description;
+
+      if (Object.keys(entry).length > 0) {
+        cleanSkillSources[canonicalId] = entry;
+      }
+
+      if (hasSkillsArray) {
+        const existingEntry = existingSkillEntriesById.get(canonicalId);
+        if (existingEntry && typeof existingEntry === 'object') {
+          const prevEntryRank = parseInt(existingEntry.rank ?? existingEntry.value ?? 0, 10) || 0;
+          nextSkillsById.set(
+            canonicalId,
+            prevEntryRank === totalRank ? existingEntry : { ...existingEntry, rank: totalRank }
+          );
+        } else {
+          nextSkillsById.set(canonicalId, {
+            id: canon?.id || canonicalId,
+            name: finalName,
+            rank: totalRank,
+            base: finalBase,
+            ...(finalGroup ? { group: finalGroup } : {}),
+            ...(finalSub ? { subcategory: finalSub } : {})
+          });
+        }
+      }
+    }
+  });
+
+  if (hasSkillsArray) {
+    const orderedIds = [
+      ...existingSkillsOrder.filter(cid => nextSkillsById.has(cid)),
+      ...Array.from(nextSkillsById.keys()).filter(cid => !existingSkillsOrder.includes(cid))
+    ];
+    updated.skills = orderedIds.map(cid => nextSkillsById.get(cid));
+  }
+  updated.skillSources = cleanSkillSources;
+  return updated;
+};
+
+/**
+ * Updates a manual skill rank while preserving all tracked pillar pool contributions in `skillSources`.
+ */
+export const updateManualSkillRank = (
+  characterData,
+  skillIdOrName,
+  newRank,
+  canonicalSkillsList = ALL_CANONICAL_SKILLS
+) => {
+  if (!characterData || typeof characterData !== 'object' || !skillIdOrName) return characterData;
+  const clampedTarget = Math.min(30, Math.max(0, parseInt(newRank, 10) || 0));
+  const sources = hydrateSkillSources(characterData, canonicalSkillsList);
+  const info = resolveSkillMatchInfo(skillIdOrName, canonicalSkillsList);
+  const canonicalId = info.canonicalId;
+  if (!canonicalId || BANNED_SKILL_CATEGORY_TOKENS.has(canonicalId.toLowerCase())) {
+    return characterData;
+  }
+
+  const entry = sources[canonicalId] || (sources[canonicalId] = {});
+  const pillarSum = SKILL_POOL_SLOTS.reduce((sum, s) => sum + (parseInt(entry[s], 10) || 0), 0);
+  const manualDelta = clampedTarget - pillarSum;
+  if (manualDelta !== 0) {
+    entry.manual = manualDelta;
+  } else {
+    delete entry.manual;
+  }
+
+  return reconcileCharacterSkillRanks(characterData, canonicalSkillsList, { explicitSources: sources });
 };
 
 export const mapToAttrKey = (name) => {
@@ -331,16 +732,22 @@ export const removeOrDecrementSkill = (characterData, skillNameOrId, rankToDeduc
     }
   } else {
     for (const cid of idCandidates) {
-      const keysToDelete = [
-        `skill-${cid}-rank`,
-        `skill-${cid}-base`,
-        `skill-${cid}-mod`,
-        `skill-${cid}-name`,
-        `skill-${cid}-group`,
-        `skill-${cid}-subcategory`
-      ];
-      keysToDelete.forEach(k => delete updated[k]);
+      deleteSkillFlatRankFamily(updated, cid);
     }
+  }
+
+  if (updated.skillSources && typeof updated.skillSources === 'object' && updated.skillSources[canonicalId]) {
+    const nextSources = { ...updated.skillSources };
+    const slotMap = { ...(nextSources[canonicalId] || {}) };
+    if (newRank === 0) {
+      delete nextSources[canonicalId];
+    } else if ((slotMap.manual || 0) > 0) {
+      const nextManual = slotMap.manual - deduct;
+      if (nextManual !== 0) slotMap.manual = nextManual;
+      else delete slotMap.manual;
+      nextSources[canonicalId] = slotMap;
+    }
+    updated.skillSources = nextSources;
   }
 
   if (Array.isArray(updated.skills)) {
@@ -394,67 +801,218 @@ export const removeOrDecrementAttribute = (characterData, attrNameOrKey, pointsT
   return updated;
 };
 
+const GENERIC_PAREN_QUALIFIERS = new Set([
+  'base',
+  'standard',
+  'template',
+  'synthetic',
+  'synthetics',
+  'gen-e',
+  'human',
+  'humans',
+  'aeld',
+  'asi',
+  'auluran',
+  'kitin'
+]);
+
+const stripCatalogParens = (str) =>
+  String(str || '')
+    .toLowerCase()
+    .replace(/\s*\([^)]*\)\s*/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const extractCatalogParenAliases = (str) => {
+  const aliases = [];
+  const matches = String(str || '').matchAll(/\(([^)]+)\)/g);
+  for (const m of matches) {
+    const inner = String(m[1] || '');
+    inner.split('/').forEach((part) => {
+      const clean = part.trim().toLowerCase().replace(/\s+/g, ' ');
+      if (clean && clean.length > 2 && !GENERIC_PAREN_QUALIFIERS.has(clean)) {
+        aliases.push(clean);
+      }
+    });
+  }
+  return aliases;
+};
+
+const getCatalogListForKey = (colKey, dbData = {}) => {
+  switch (colKey) {
+    case 'species':
+      return (dbData.species && dbData.species.length > 0) ? dbData.species : DEFAULT_SPECIES;
+    case 'archetypes':
+    case 'archetype':
+      return (dbData.archetypes && dbData.archetypes.length > 0) ? dbData.archetypes : DEFAULT_ARCHETYPES;
+    case 'occupations':
+    case 'occupation':
+      return (dbData.occupations && dbData.occupations.length > 0) ? dbData.occupations : DEFAULT_OCCUPATIONS;
+    case 'origins':
+    case 'origin':
+      return (dbData.origins && dbData.origins.length > 0) ? dbData.origins : DEFAULT_ORIGINS;
+    case 'factions':
+    case 'faction':
+      return (dbData.factions && dbData.factions.length > 0) ? dbData.factions : DEFAULT_FACTIONS;
+    default:
+      return dbData[colKey] || [];
+  }
+};
+
+/**
+ * Strictly finds a canonical catalog entry from the active database cache or default catalog.
+ * Returns null if no canonical match exists (avoiding loose arbitrary substring collisions).
+ */
+export const findCanonicalCatalogItem = (colKey, itemInput, dbData = {}) => {
+  if (!itemInput) return null;
+  const list = getCatalogListForKey(colKey, dbData);
+
+  if (typeof itemInput === 'object' && itemInput !== null) {
+    const objId = String(itemInput.id || '').trim().toLowerCase();
+    const objV5Id = String(itemInput.v5_id || '').trim().toLowerCase();
+    const objV6Id = String(itemInput.v6_id || '').trim().toLowerCase();
+    const objName = String(itemInput.name || '').trim().toLowerCase();
+    const objTitle = String(itemInput.title || '').trim().toLowerCase();
+    const objV6Name = String(itemInput.v6_name || '').trim().toLowerCase();
+
+    if (objId || objV5Id || objV6Id || objName || objTitle || objV6Name) {
+      const liveMatch = list.find((item) => {
+        if (!item) return false;
+        const itemId = String(item.id || '').trim().toLowerCase();
+        const itemV5Id = String(item.v5_id || '').trim().toLowerCase();
+        const itemV6Id = String(item.v6_id || '').trim().toLowerCase();
+        const itemName = String(item.name || '').trim().toLowerCase();
+        const itemTitle = String(item.title || '').trim().toLowerCase();
+        const itemV6Name = String(item.v6_name || '').trim().toLowerCase();
+
+        return (
+          (objId && (itemId === objId || itemV5Id === objId || itemV6Id === objId)) ||
+          (objV5Id && (itemId === objV5Id || itemV5Id === objV5Id)) ||
+          (objV6Id && (itemId === objV6Id || itemV6Id === objV6Id)) ||
+          (objName && (itemName === objName || itemTitle === objName || itemV6Name === objName)) ||
+          (objTitle && (itemName === objTitle || itemTitle === objTitle || itemV6Name === objTitle)) ||
+          (objV6Name && (itemName === objV6Name || itemTitle === objV6Name || itemV6Name === objV6Name))
+        );
+      });
+      if (liveMatch) return liveMatch;
+    }
+
+    return (itemInput.name || itemInput.title || itemInput.id) ? itemInput : null;
+  }
+
+  const queryStr = String(itemInput).trim().toLowerCase().replace(/\s+/g, ' ');
+  if (!queryStr) return null;
+
+  const isFactionCol = colKey === 'factions' || colKey === 'faction';
+
+  // Pass 1: Exact match by name, title, v6_name, id, v5_id, v6_id, prefix-stripped id, or alias
+  const exactMatch = list.find((item) => {
+    if (!item) return false;
+    const name = String(item.name || '').trim().toLowerCase();
+    const title = String(item.title || '').trim().toLowerCase();
+    const v6Name = String(item.v6_name || '').trim().toLowerCase();
+    const id = String(item.id || '').trim().toLowerCase();
+    const v5Id = String(item.v5_id || '').trim().toLowerCase();
+    const v6Id = String(item.v6_id || '').trim().toLowerCase();
+    const strippedId = id.replace(/^(?:species|faction|origin|occupation|archetype|template)[-_]/i, '');
+    const aliases = Array.isArray(item.aliases) ? item.aliases.map(a => String(a || '').trim().toLowerCase()) : [];
+
+    return (
+      name === queryStr ||
+      title === queryStr ||
+      v6Name === queryStr ||
+      id === queryStr ||
+      v5Id === queryStr ||
+      v6Id === queryStr ||
+      strippedId === queryStr ||
+      aliases.includes(queryStr) ||
+      (queryStr.includes('celestine') && (id.includes('alterian') || name.includes('alterian'))) ||
+      (queryStr.includes('nocturne') && (id.includes('kovian') || name.includes('kovian')))
+    );
+  });
+  if (exactMatch) return exactMatch;
+
+  // Pass 2: Structured parenthetical & faction template match (no arbitrary substring inclusions)
+  const pickBestBaseMatch = (candidates) => {
+    if (candidates.length === 0) return null;
+    if (candidates.length === 1) return candidates[0];
+    const baseHit = candidates.find(c => String(c.name || '').toLowerCase().includes('(base)'));
+    if (baseHit) return baseHit;
+    return [...candidates].sort((a, b) => String(a.name || '').length - String(b.name || '').length)[0];
+  };
+
+  const baseMatches = list.filter((item) => {
+    if (!item) return false;
+    return (
+      stripCatalogParens(item.name) === queryStr ||
+      stripCatalogParens(item.title) === queryStr ||
+      stripCatalogParens(item.v6_name) === queryStr
+    );
+  });
+  const bestBase = pickBestBaseMatch(baseMatches);
+  if (bestBase) return bestBase;
+
+  const parenAliasMatch = list.find((item) => {
+    if (!item) return false;
+    const parenAliases = [
+      ...extractCatalogParenAliases(item.name),
+      ...extractCatalogParenAliases(item.v6_name)
+    ];
+    return parenAliases.includes(queryStr);
+  });
+  if (parenAliasMatch) return parenAliasMatch;
+
+  if (isFactionCol) {
+    const templateTarget = `${queryStr} faction template`;
+    const templateMatch = list.find((item) => String(item?.name || '').trim().toLowerCase() === templateTarget);
+    if (templateMatch) return templateMatch;
+  }
+
+  if (queryStr.includes('(')) {
+    const queryBase = stripCatalogParens(queryStr);
+    if (queryBase) {
+      const queryBaseMatch = list.find((item) => {
+        if (!item) return false;
+        const name = String(item.name || '').trim().toLowerCase();
+        const title = String(item.title || '').trim().toLowerCase();
+        const v6Name = String(item.v6_name || '').trim().toLowerCase();
+        return name === queryBase || title === queryBase || v6Name === queryBase;
+      });
+      if (queryBaseMatch) return queryBaseMatch;
+    }
+  }
+
+  // Pass 3: Cross-seed canonical bridge when live dbData renamed an entry whose canonical seed matches the query
+  const defaultList = getCatalogListForKey(colKey, {});
+  if (list !== defaultList && defaultList.length > 0) {
+    const seedMatch = findCanonicalCatalogItem(colKey, itemInput, {});
+    if (seedMatch?.id) {
+      const seedIds = new Set(
+        [seedMatch.id, seedMatch.v6_id, seedMatch.v5_id]
+          .filter(Boolean)
+          .map(v => String(v).trim().toLowerCase())
+      );
+      const bridged = list.find((item) =>
+        [item?.id, item?.v6_id, item?.v5_id]
+          .filter(Boolean)
+          .some(v => seedIds.has(String(v).trim().toLowerCase()))
+      );
+      if (bridged) return bridged;
+    }
+  }
+
+  return null;
+};
+
 /**
  * Resolves an item from either the active database cache or the canonical default catalog.
  */
-export const resolveCatalogItem = (colKey, itemInput, dbData = {}) => {
+export const resolveCatalogItem = (colKey, itemInput, dbData = {}, options = {}) => {
   if (!itemInput) return null;
-  if (typeof itemInput === 'object' && itemInput !== null && (itemInput.name || itemInput.title || itemInput.id)) {
-    return itemInput;
-  }
-
-  const queryStr = String(itemInput).trim().toLowerCase();
-  if (!queryStr) return null;
-
-  const getCatalog = () => {
-    switch (colKey) {
-      case 'species':
-        return (dbData.species && dbData.species.length > 0) ? dbData.species : DEFAULT_SPECIES;
-      case 'archetypes':
-      case 'archetype':
-        return (dbData.archetypes && dbData.archetypes.length > 0) ? dbData.archetypes : DEFAULT_ARCHETYPES;
-      case 'occupations':
-      case 'occupation':
-        return (dbData.occupations && dbData.occupations.length > 0) ? dbData.occupations : DEFAULT_OCCUPATIONS;
-      case 'origins':
-      case 'origin':
-        return (dbData.origins && dbData.origins.length > 0) ? dbData.origins : DEFAULT_ORIGINS;
-      case 'factions':
-      case 'faction':
-        return (dbData.factions && dbData.factions.length > 0) ? dbData.factions : DEFAULT_FACTIONS;
-      default:
-        return dbData[colKey] || [];
-    }
-  };
-
-  const list = getCatalog();
-  // 1. Exact match by name, title, id, or alias
-  let found = list.find(item => {
-    const name = (item.name || '').toLowerCase();
-    const title = (item.title || '').toLowerCase();
-    const id = (item.id || '').toLowerCase();
-    const aliases = Array.isArray(item.aliases) ? item.aliases.map(a => a.toLowerCase()) : [];
-    return name === queryStr || 
-           title === queryStr || 
-           id === queryStr || 
-           id.replace(/^[a-z]+-/, '') === queryStr ||
-           aliases.includes(queryStr) ||
-           (queryStr.includes('celestine') && (id.includes('alterian') || name.includes('alterian'))) ||
-           (queryStr.includes('nocturne') && (id.includes('kovian') || name.includes('kovian')));
-  });
-
-  // 2. Prefix or substring match (e.g. "Human" -> "Human (Base)")
-  if (!found) {
-    found = list.find(item => {
-      const name = (item.name || '').toLowerCase();
-      const title = (item.title || '').toLowerCase();
-      return name.startsWith(`${queryStr} `) || name.startsWith(`${queryStr}(`) || title.startsWith(`${queryStr} `) || title.startsWith(`${queryStr}(`) ||
-             queryStr.startsWith(`${name} `) || queryStr.startsWith(`${name}(`) ||
-             (name.length > 3 && queryStr.includes(name));
-    });
-  }
-
-  return found || { name: String(itemInput) };
+  const found = findCanonicalCatalogItem(colKey, itemInput, dbData);
+  if (found) return found;
+  if (options?.strict) return null;
+  return typeof itemInput === 'object' ? itemInput : { name: String(itemInput) };
 };
 
 /**
@@ -491,7 +1049,7 @@ export const resolveIdentityPillarsSettingLevels = (characterData = {}, dbData =
   pillarDefs.forEach(({ type, key, label, alias }) => {
     const rawVal = characterData[key] || (alias ? characterData[alias] : null);
     if (!rawVal) return;
-    const itemObj = resolveCatalogItem(type, rawVal, dbData);
+    const itemObj = findCanonicalCatalogItem(type, rawVal, dbData);
     if (!itemObj || typeof itemObj !== 'object') return;
 
     const tl = parseSettingLevel(itemObj.tech_level ?? itemObj.techLevel, null);
@@ -608,9 +1166,11 @@ export const syncIdentitySettingLevels = (characterData = {}, dbData = {}) => {
  */
 export const applySpeciesTransition = (characterData, newSpeciesInput, dbData = {}) => {
   const currentSpeciesName = characterData['char-species'] || '';
-  const prevSpeciesObj = resolveCatalogItem('species', currentSpeciesName, dbData);
-  const newSpeciesObj = newSpeciesInput ? resolveCatalogItem('species', newSpeciesInput, dbData) : null;
-  const newSpeciesName = newSpeciesObj ? (newSpeciesObj.name || newSpeciesObj.title || String(newSpeciesInput)) : '';
+  const prevSpeciesObj = findCanonicalCatalogItem('species', currentSpeciesName, dbData);
+  const newSpeciesObj = newSpeciesInput ? findCanonicalCatalogItem('species', newSpeciesInput, dbData) : null;
+  const newSpeciesName = newSpeciesObj
+    ? (newSpeciesObj.name || newSpeciesObj.title || String(newSpeciesInput))
+    : (newSpeciesInput ? String(newSpeciesInput).trim() : '');
 
   if (currentSpeciesName && newSpeciesName && currentSpeciesName.trim().toLowerCase() === newSpeciesName.trim().toLowerCase()) {
     return syncIdentitySettingLevels(characterData, dbData);
@@ -618,11 +1178,12 @@ export const applySpeciesTransition = (characterData, newSpeciesInput, dbData = 
 
   let updated = { ...characterData, 'char-species': newSpeciesName };
   const allSkillsList = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+  const sources = hydrateSkillSources(updated, allSkillsList);
 
   // 1. Species inherent attribute modifiers are evaluated dynamically as modifiers in FolioStatsContext
   // and must NOT be baked into purchased base attributes (updated['attr-*']).
 
-  // 2. Revert previous speciesAllocations (attributes & skills)
+  // 2. Revert previous speciesAllocations (attributes & skills via per-source ledger)
   if (characterData.speciesAllocations) {
     const prevAlloc = characterData.speciesAllocations;
     if (prevAlloc.attributes) {
@@ -630,12 +1191,8 @@ export const applySpeciesTransition = (characterData, newSpeciesInput, dbData = 
         updated = removeOrDecrementAttribute(updated, attrKey, pts);
       });
     }
-    if (prevAlloc.skills) {
-      Object.entries(prevAlloc.skills).forEach(([skName, rank]) => {
-        updated = removeOrDecrementSkill(updated, skName, rank, allSkillsList);
-      });
-    }
   }
+  zeroSkillSourceSlot(sources, 'species');
 
   // 3. Collect names/identifiers of old species traits to clean up
   const oldSpeciesTraitNames = new Set();
@@ -698,12 +1255,7 @@ export const applySpeciesTransition = (characterData, newSpeciesInput, dbData = 
       const sBonus = typeof b === 'object' ? (b.bonus ?? b.value ?? 1) : 1;
       if (sName) {
         const cleanId = sName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        const sNameLower = sName.trim().toLowerCase();
-        const canonSkill = ALL_CANONICAL_SKILLS.find(s => {
-          const n = (s.name || '').toLowerCase();
-          const idWithoutPrefix = (s.id || '').replace(/^[a-z]+-/, '');
-          return n === sNameLower || s.id === cleanId || idWithoutPrefix === cleanId;
-        });
+        const canonSkill = resolveCanonicalOrCortexSkill(sName, allSkillsList);
         const canonicalId = canonSkill?.id || cleanId;
         const canonKey = `skill-${canonicalId}-mod`;
         const legacyKey = `skill-${cleanId}-mod`;
@@ -825,21 +1377,10 @@ export const applySpeciesTransition = (characterData, newSpeciesInput, dbData = 
         const sName = typeof b === 'object' ? (b.skill || b.name || '') : String(b).split(/[:+(]/)[0].trim();
         const sBonus = typeof b === 'object' ? (b.bonus ?? b.value ?? 1) : 1;
         if (sName) {
-          const cleanId = sName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-          const sNameLower = sName.trim().toLowerCase();
-          const canonSkill = ALL_CANONICAL_SKILLS.find(s => {
-            const n = (s.name || '').toLowerCase();
-            const idWithoutPrefix = (s.id || '').replace(/^[a-z]+-/, '');
-            return n === sNameLower || s.id === cleanId || idWithoutPrefix === cleanId;
-          });
-          const canonicalId = canonSkill?.id || cleanId;
+          const canonSkill = resolveCanonicalOrCortexSkill(sName, allSkillsList);
+          const canonicalId = canonSkill?.id || sName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           const canonKey = `skill-${canonicalId}-mod`;
-          const legacyKey = `skill-${cleanId}-mod`;
-
           updated[canonKey] = (parseInt(updated[canonKey] || 0, 10)) + sBonus;
-          if (canonKey !== legacyKey) {
-            updated[legacyKey] = (parseInt(updated[legacyKey] || 0, 10)) + sBonus;
-          }
         }
       });
     }
@@ -859,6 +1400,8 @@ export const applySpeciesTransition = (characterData, newSpeciesInput, dbData = 
     updated['move-flicker'] = 0;
   }
 
+  updated = reconcileCharacterSkillRanks(updated, allSkillsList, { explicitSources: sources });
+
   // Setting Tiers: Tech Level & Meta Level resolved across all active pillars (Species, Factions, etc.)
   updated = syncIdentitySettingLevels(updated, dbData);
 
@@ -872,9 +1415,11 @@ export const applySpeciesTransition = (characterData, newSpeciesInput, dbData = 
  */
 export const applyArchetypeTransition = (characterData, newArchetypeInput, dbData = {}, options = {}) => {
   const currentArchetypeName = characterData['char-archetype'] || '';
-  const prevArchetypeObj = resolveCatalogItem('archetypes', currentArchetypeName, dbData);
-  const newArchetypeObj = newArchetypeInput ? resolveCatalogItem('archetypes', newArchetypeInput, dbData) : null;
-  const newArchetypeName = newArchetypeObj ? (newArchetypeObj.name || newArchetypeObj.title || String(newArchetypeInput)) : '';
+  const prevArchetypeObj = findCanonicalCatalogItem('archetypes', currentArchetypeName, dbData);
+  const newArchetypeObj = newArchetypeInput ? findCanonicalCatalogItem('archetypes', newArchetypeInput, dbData) : null;
+  const newArchetypeName = newArchetypeObj
+    ? (newArchetypeObj.name || newArchetypeObj.title || String(newArchetypeInput))
+    : (newArchetypeInput ? String(newArchetypeInput).trim() : '');
 
   if (currentArchetypeName && newArchetypeName && currentArchetypeName.trim().toLowerCase() === newArchetypeName.trim().toLowerCase() && !options.applyPreBuild) {
     return syncIdentitySettingLevels(characterData, dbData);
@@ -882,18 +1427,32 @@ export const applyArchetypeTransition = (characterData, newArchetypeInput, dbDat
 
   let updated = { ...characterData, 'char-archetype': newArchetypeName };
   const allSkillsList = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+  const sources = hydrateSkillSources(updated, allSkillsList);
 
-  // 1. Revert previous Archetype skills
+  // 1. Revert previous Archetype skills via per-source ledger (with fallback for legacy untagged characters)
   const prevArchAlloc = characterData.archetypeAllocations;
   const hasAllocSkills = prevArchAlloc?.skills && Object.keys(prevArchAlloc.skills).length > 0;
-  if (hasAllocSkills) {
-    Object.entries(prevArchAlloc.skills).forEach(([skName, rank]) => {
-      updated = removeOrDecrementSkill(updated, skName, rank, allSkillsList);
-    });
-  } else if (prevArchetypeObj && Array.isArray(prevArchetypeObj.essential_skills)) {
+  zeroSkillSourceSlot(sources, 'archetype');
+  if (!hasAllocSkills && prevArchetypeObj && Array.isArray(prevArchetypeObj.essential_skills)) {
     prevArchetypeObj.essential_skills.forEach((skNameRaw, idx) => {
       const defaultRank = idx < 4 ? 6 : 3;
-      updated = removeOrDecrementSkill(updated, skNameRaw, defaultRank, allSkillsList);
+      const resolved = resolveCanonicalOrCortexSkill(skNameRaw, allSkillsList, { allowOrSplit: true }) ||
+        resolveAllCortexSkillsFromSpec(skNameRaw, allSkillsList)[0];
+      const targetId = resolved?.id || resolveSkillMatchInfo(skNameRaw, allSkillsList).canonicalId;
+      const entry = targetId ? sources[targetId] : null;
+      if (!entry) return;
+      let rem = defaultRank;
+      if ((entry.manual || 0) > 0) {
+        const ded = Math.min(entry.manual, rem);
+        entry.manual -= ded;
+        if (entry.manual <= 0) delete entry.manual;
+        rem -= ded;
+      }
+      if (rem > 0 && (entry.general || 0) > 0) {
+        const ded = Math.min(entry.general, rem);
+        entry.general -= ded;
+        if (entry.general <= 0) delete entry.general;
+      }
     });
   }
 
@@ -954,11 +1513,21 @@ export const applyArchetypeTransition = (characterData, newArchetypeInput, dbDat
       Object.entries(prevArchAlloc.skills).forEach(([skName, rank]) => {
         const deduct = parseInt(rank, 10) || 0;
         if (!deduct) return;
-        const matchKey = Object.keys(nextGenSkills).find(k => k.toLowerCase() === skName.toLowerCase());
+        const targetInfo = resolveSkillMatchInfo(skName, allSkillsList);
+        const matchKey = Object.keys(nextGenSkills).find(k => {
+          if (k.toLowerCase() === skName.toLowerCase()) return true;
+          const kInfo = resolveSkillMatchInfo(k, allSkillsList);
+          return kInfo.canonicalId === targetInfo.canonicalId;
+        });
         if (matchKey) {
           const nextRank = (parseInt(nextGenSkills[matchKey], 10) || 0) - deduct;
           if (nextRank > 0) nextGenSkills[matchKey] = nextRank;
           else delete nextGenSkills[matchKey];
+          if (sources[targetInfo.canonicalId]?.general) {
+            const nextSrcGen = Math.max(0, sources[targetInfo.canonicalId].general - deduct);
+            if (nextSrcGen > 0) sources[targetInfo.canonicalId].general = nextSrcGen;
+            else delete sources[targetInfo.canonicalId].general;
+          }
         }
       });
     }
@@ -1048,51 +1617,31 @@ export const applyArchetypeTransition = (characterData, newArchetypeInput, dbDat
         updated['char-motive'] = newArchetypeObj.tactical_role || '';
       }
 
-      // Essential Skills
+      // Essential Skills (strictly resolved to Cortex skills & tracked in both archetypeAllocations and skillSources)
       const essentialSkills = Array.isArray(newArchetypeObj.essential_skills) ? newArchetypeObj.essential_skills : [];
       essentialSkills.forEach((skNameRaw, idx) => {
         const rawStr = String(skNameRaw).trim();
-        const lowerRaw = rawStr.toLowerCase();
-        const candidatePrefix = rawStr.replace(/\s*\(.*\)/, '').trim().toLowerCase();
-        const aliasResolvedObj = resolveCanonicalSkillAlias(rawStr) || resolveCanonicalSkillAlias(candidatePrefix);
-        const aliasResolvedId = aliasResolvedObj?.id || null;
+        const skObj = resolveCanonicalOrCortexSkill(rawStr, allSkillsList, { allowOrSplit: true }) ||
+          resolveAllCortexSkillsFromSpec(rawStr, allSkillsList)[0] ||
+          null;
+        if (!skObj) return;
 
-        const skObj = allSkillsList.find(s => {
-          const sName = (s.name || '').toLowerCase();
-          return (aliasResolvedId && s.id === aliasResolvedId) || sName === lowerRaw || sName === candidatePrefix;
-        });
-
-        const finalSkillName = skObj?.name || rawStr;
-        const cleanId = (skObj?.id || `skill-${finalSkillName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`).replace(/^skill-/, '');
+        const finalSkillName = skObj.name || rawStr;
+        const cleanId = String(skObj.id).replace(/^skill[-_]/i, '');
+        if (!cleanId || BANNED_SKILL_CATEGORY_TOKENS.has(cleanId.toLowerCase())) return;
         const rank = idx < 4 ? 6 : 3;
-        const baseAttr = skObj?.baseAttr || primKey;
 
-        const matchInfo = resolveSkillMatchInfo(finalSkillName, allSkillsList);
-        const canonRankKey = `skill-${cleanId}-rank`;
-        let currentRank = parseInt(updated[canonRankKey] || 0, 10);
-        if (currentRank === 0 && Array.isArray(updated.skills)) {
-          const existingArrEntry = updated.skills.find(entry => doesSkillEntryMatch(entry, matchInfo));
-          if (existingArrEntry && typeof existingArrEntry === 'object') {
-            currentRank = parseInt(existingArrEntry.rank || 0, 10) || 0;
-          }
-        }
+        const existingEntry = sources[cleanId] || {};
+        const currentRank = SKILL_SOURCE_SLOTS.reduce((sum, s) => sum + (parseInt(existingEntry[s], 10) || 0), 0);
         const nextRank = Math.min(11, Math.max(rank, currentRank + rank)); // Creation Skill Rank Cap 11 per 1.00 CHARACTER CREATION.md
         const addedRank = Math.max(0, nextRank - currentRank);
 
-        updated[`skill-${cleanId}-rank`] = nextRank;
-        updated[`skill-${cleanId}-base`] = baseAttr;
-        updated[`skill-${cleanId}-name`] = finalSkillName;
-        if (skObj?.group) updated[`skill-${cleanId}-group`] = skObj.group;
-        if (skObj?.subcategory) updated[`skill-${cleanId}-subcategory`] = skObj.subcategory;
-
-        upsertSkillsArrayRank(updated, matchInfo, finalSkillName, nextRank, {
-          baseAttr,
-          group: skObj?.group,
-          subcategory: skObj?.subcategory
-        });
-
         if (addedRank > 0) {
-          newArchAlloc.skills[finalSkillName] = addedRank;
+          newArchAlloc.skills[finalSkillName] = (newArchAlloc.skills[finalSkillName] || 0) + addedRank;
+          sources[cleanId] = {
+            ...existingEntry,
+            archetype: (existingEntry.archetype || 0) + addedRank
+          };
         }
       });
     }
@@ -1136,6 +1685,7 @@ export const applyArchetypeTransition = (characterData, newArchetypeInput, dbDat
     updated.archetypeAllocations = newArchAlloc;
   }
 
+  updated = reconcileCharacterSkillRanks(updated, allSkillsList, { explicitSources: sources });
   updated = syncIdentitySettingLevels(updated, dbData);
 
   return updated;
@@ -1181,6 +1731,15 @@ const collectPillarSkillIds = (pillarObj, canonicalSkillsList = ALL_CANONICAL_SK
       if (info.canonicalId) ids.add(info.canonicalId);
       info.idCandidates.forEach(cid => ids.add(cid));
       if (info.canonSkill?.name) ids.add(info.canonSkill.name.toLowerCase());
+      const expanded = resolveAllCortexSkillsFromSpec(rawName, canonicalSkillsList);
+      expanded.forEach(canonSkill => {
+        if (!canonSkill) return;
+        const canonInfo = resolveSkillMatchInfo(canonSkill.id || canonSkill.name, canonicalSkillsList);
+        if (canonInfo.canonicalId) ids.add(canonInfo.canonicalId);
+        canonInfo.idCandidates.forEach(cid => ids.add(cid));
+        if (canonSkill.id) ids.add(String(canonSkill.id).toLowerCase());
+        if (canonSkill.name) ids.add(String(canonSkill.name).toLowerCase());
+      });
     });
   });
   return ids;
@@ -1262,9 +1821,9 @@ const applySecondaryPillarTransition = (
 
   const allSkillsList = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
   const primaryName = updated[primaryField] || '';
-  const primaryObj = primaryName ? resolveCatalogItem(catalogKey, primaryName, dbData) : null;
-  const prevSecObj = resolveCatalogItem(catalogKey, prevSecName, dbData);
-  const newSecObj = nextSecStr ? resolveCatalogItem(catalogKey, nextSecStr, dbData) : null;
+  const primaryObj = primaryName ? findCanonicalCatalogItem(catalogKey, primaryName, dbData) : null;
+  const prevSecObj = findCanonicalCatalogItem(catalogKey, prevSecName, dbData);
+  const newSecObj = nextSecStr ? findCanonicalCatalogItem(catalogKey, nextSecStr, dbData) : null;
 
   const keepTraitNames = new Set([
     ...collectPillarAssetNames(primaryObj, traitExtraFields),
@@ -1320,17 +1879,37 @@ const applySecondaryPillarTransition = (
     );
 
     if (oldSecOnlySkillIds.size > 0) {
+      const sources = hydrateSkillSources(characterData, allSkillsList);
+      const sourceSlot = POOL_KEY_TO_SKILL_SOURCE[allocKey];
       const nextPoolSkills = { ...nextUpdated[allocKey].skills };
+      let removedAnySkill = false;
       Object.entries(nextUpdated[allocKey].skills).forEach(([skName, rank]) => {
         if (doesKeyMatchSkillSet(skName, oldSecOnlySkillIds, allSkillsList)) {
-          nextUpdated = removeOrDecrementSkill(nextUpdated, skName, rank, allSkillsList);
+          const info = resolveSkillMatchInfo(skName, allSkillsList);
+          const canonicalId = info.canonSkill?.id || info.canonicalId;
+          if (canonicalId && sourceSlot && sources[canonicalId]) {
+            const currentSlotRank = parseInt(sources[canonicalId][sourceSlot], 10) || 0;
+            const remainingSlotRank = Math.max(0, currentSlotRank - (parseInt(rank, 10) || 0));
+            if (remainingSlotRank > 0) {
+              sources[canonicalId][sourceSlot] = remainingSlotRank;
+            } else {
+              delete sources[canonicalId][sourceSlot];
+              if (Object.keys(sources[canonicalId]).length === 0) {
+                delete sources[canonicalId];
+              }
+            }
+          }
           delete nextPoolSkills[skName];
+          removedAnySkill = true;
         }
       });
       nextUpdated[allocKey] = {
         ...(nextUpdated[allocKey] || {}),
         skills: nextPoolSkills
       };
+      if (removedAnySkill) {
+        nextUpdated = reconcileCharacterSkillRanks(nextUpdated, allSkillsList, { explicitSources: sources });
+      }
     }
   }
 
@@ -1343,9 +1922,11 @@ const applySecondaryPillarTransition = (
  */
 export const applyOccupationTransition = (characterData, newOccupationInput, dbData = {}) => {
   const currentOccuName = characterData['char-occu'] || '';
-  const prevOccuObj = resolveCatalogItem('occupations', currentOccuName, dbData);
-  const newOccuObj = newOccupationInput ? resolveCatalogItem('occupations', newOccupationInput, dbData) : null;
-  const newOccuName = newOccuObj ? (newOccuObj.name || newOccuObj.title || String(newOccupationInput)) : '';
+  const prevOccuObj = findCanonicalCatalogItem('occupations', currentOccuName, dbData);
+  const newOccuObj = newOccupationInput ? findCanonicalCatalogItem('occupations', newOccupationInput, dbData) : null;
+  const newOccuName = newOccuObj
+    ? (newOccuObj.name || newOccuObj.title || String(newOccupationInput))
+    : (newOccupationInput ? String(newOccupationInput).trim() : '');
 
   if (currentOccuName && newOccuName && currentOccuName.trim().toLowerCase() === newOccuName.trim().toLowerCase()) {
     return syncIdentitySettingLevels(characterData, dbData);
@@ -1353,6 +1934,7 @@ export const applyOccupationTransition = (characterData, newOccupationInput, dbD
 
   let updated = { ...characterData, 'char-occu': newOccuName };
   const allSkillsList = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+  const sources = hydrateSkillSources(characterData, allSkillsList);
   const prevSecOccuName = characterData['char-secondary-occu'] || characterData['char-background-occu'] || characterData['char-occu-secondary'] || '';
 
   // If primary occupation is removed, automatically remove any secondary occupation choices
@@ -1366,17 +1948,13 @@ export const applyOccupationTransition = (characterData, newOccupationInput, dbD
     if ('char-occu-secondary' in updated) updated['char-occu-secondary'] = '';
   }
 
-  // 1. Revert previous occupation allocated attributes & skills
+  // 1. Revert previous occupation allocated attributes & zero occupation skill source slot
   if (characterData.occuAllocations?.attributes) {
     Object.entries(characterData.occuAllocations.attributes).forEach(([attrKey, pts]) => {
       updated = removeOrDecrementAttribute(updated, attrKey, pts);
     });
   }
-  if (characterData.occuAllocations?.skills) {
-    Object.entries(characterData.occuAllocations.skills).forEach(([skName, rank]) => {
-      updated = removeOrDecrementSkill(updated, skName, rank, allSkillsList);
-    });
-  }
+  zeroSkillSourceSlot(sources, 'occupation');
 
   // 2. Old Occupation Trait names
   const oldOccuTraitNames = new Set();
@@ -1389,7 +1967,7 @@ export const applyOccupationTransition = (characterData, newOccupationInput, dbD
     collectPillarAssetNames(prevOccuObj, ['occu_traits', 'occupation_traits']).forEach(n => oldOccuTraitNames.add(n));
   }
   if ((!newOccupationInput || (newOccuName && prevSecOccuName && prevSecOccuName.trim().toLowerCase() === newOccuName.trim().toLowerCase())) && prevSecOccuName) {
-    const prevSecOccuObj = resolveCatalogItem('occupations', prevSecOccuName, dbData);
+    const prevSecOccuObj = findCanonicalCatalogItem('occupations', prevSecOccuName, dbData);
     if (prevSecOccuObj) {
       collectPillarAssetNames(prevSecOccuObj, ['occu_traits', 'occupation_traits']).forEach(n => oldOccuTraitNames.add(n));
     }
@@ -1418,6 +1996,7 @@ export const applyOccupationTransition = (characterData, newOccupationInput, dbD
   updated.occu_traits = [];
   updated.occuAllocations = { skills: {}, traits: [], features: [] };
 
+  updated = reconcileCharacterSkillRanks(updated, allSkillsList, { explicitSources: sources });
   updated = syncIdentitySettingLevels(updated, dbData);
 
   return updated;
@@ -1429,9 +2008,11 @@ export const applyOccupationTransition = (characterData, newOccupationInput, dbD
  */
 export const applyOriginTransition = (characterData, newOriginInput, dbData = {}) => {
   const currentOriginName = characterData['char-origin'] || '';
-  const prevOriginObj = resolveCatalogItem('origins', currentOriginName, dbData);
-  const newOriginObj = newOriginInput ? resolveCatalogItem('origins', newOriginInput, dbData) : null;
-  const newOriginName = newOriginObj ? (newOriginObj.name || newOriginObj.title || String(newOriginInput)) : '';
+  const prevOriginObj = findCanonicalCatalogItem('origins', currentOriginName, dbData);
+  const newOriginObj = newOriginInput ? findCanonicalCatalogItem('origins', newOriginInput, dbData) : null;
+  const newOriginName = newOriginObj
+    ? (newOriginObj.name || newOriginObj.title || String(newOriginInput))
+    : (newOriginInput ? String(newOriginInput).trim() : '');
 
   if (currentOriginName && newOriginName && currentOriginName.trim().toLowerCase() === newOriginName.trim().toLowerCase()) {
     return syncIdentitySettingLevels(characterData, dbData);
@@ -1439,6 +2020,7 @@ export const applyOriginTransition = (characterData, newOriginInput, dbData = {}
 
   let updated = { ...characterData, 'char-origin': newOriginName };
   const allSkillsList = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+  const sources = hydrateSkillSources(characterData, allSkillsList);
   const prevSecOriginName = characterData['char-secondary-origin'] || characterData['char-origin-secondary'] || '';
 
   // If primary origin is removed, automatically remove any secondary origin choices
@@ -1450,17 +2032,13 @@ export const applyOriginTransition = (characterData, newOriginInput, dbData = {}
     if ('char-origin-secondary' in updated) updated['char-origin-secondary'] = '';
   }
 
-  // 1. Revert previous origin allocated attributes & skills
+  // 1. Revert previous origin allocated attributes & zero origin skill source slot
   if (characterData.originAllocations?.attributes) {
     Object.entries(characterData.originAllocations.attributes).forEach(([attrKey, pts]) => {
       updated = removeOrDecrementAttribute(updated, attrKey, pts);
     });
   }
-  if (characterData.originAllocations?.skills) {
-    Object.entries(characterData.originAllocations.skills).forEach(([skName, rank]) => {
-      updated = removeOrDecrementSkill(updated, skName, rank, allSkillsList);
-    });
-  }
+  zeroSkillSourceSlot(sources, 'origin');
 
   // 2. Old Origin Trait names
   const oldOriginTraitNames = new Set();
@@ -1473,7 +2051,7 @@ export const applyOriginTransition = (characterData, newOriginInput, dbData = {}
     collectPillarAssetNames(prevOriginObj, ['origin_traits']).forEach(n => oldOriginTraitNames.add(n));
   }
   if ((!newOriginInput || (newOriginName && prevSecOriginName && prevSecOriginName.trim().toLowerCase() === newOriginName.trim().toLowerCase())) && prevSecOriginName) {
-    const prevSecOriginObj = resolveCatalogItem('origins', prevSecOriginName, dbData);
+    const prevSecOriginObj = findCanonicalCatalogItem('origins', prevSecOriginName, dbData);
     if (prevSecOriginObj) {
       collectPillarAssetNames(prevSecOriginObj, ['origin_traits']).forEach(n => oldOriginTraitNames.add(n));
     }
@@ -1502,6 +2080,7 @@ export const applyOriginTransition = (characterData, newOriginInput, dbData = {}
   updated.origin_traits = [];
   updated.originAllocations = { skills: {}, traits: [], features: [] };
 
+  updated = reconcileCharacterSkillRanks(updated, allSkillsList, { explicitSources: sources });
   updated = syncIdentitySettingLevels(updated, dbData);
 
   return updated;
@@ -1514,9 +2093,17 @@ export const applyOriginTransition = (characterData, newOriginInput, dbData = {}
  */
 export const applyFactionTransition = (characterData, newFactionInput, dbData = {}) => {
   const currentFactionName = characterData['char-faction'] || '';
-  const prevFactionObj = resolveCatalogItem('factions', currentFactionName, dbData);
-  const newFactionObj = newFactionInput ? resolveCatalogItem('factions', newFactionInput, dbData) : null;
-  const newFactionName = newFactionObj ? (newFactionObj.name || newFactionObj.title || String(newFactionInput)) : '';
+  const prevFactionObj = findCanonicalCatalogItem('factions', currentFactionName, dbData);
+  const newFactionObj = newFactionInput ? findCanonicalCatalogItem('factions', newFactionInput, dbData) : null;
+  const trimmedInput = typeof newFactionInput === 'string' ? newFactionInput.trim() : '';
+  const matchesV6Alias = Boolean(
+    trimmedInput &&
+    newFactionObj?.v6_name &&
+    String(newFactionObj.v6_name).trim().toLowerCase() === trimmedInput.toLowerCase()
+  );
+  const newFactionName = newFactionObj
+    ? (matchesV6Alias ? newFactionObj.v6_name : (newFactionObj.name || newFactionObj.title || String(newFactionInput)))
+    : trimmedInput;
 
   if (currentFactionName && newFactionName && currentFactionName.trim().toLowerCase() === newFactionName.trim().toLowerCase()) {
     return syncIdentitySettingLevels(characterData, dbData);
@@ -1524,18 +2111,15 @@ export const applyFactionTransition = (characterData, newFactionInput, dbData = 
 
   let updated = { ...characterData, 'char-faction': newFactionName };
   const allSkillsList = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
+  const sources = hydrateSkillSources(characterData, allSkillsList);
 
-  // 1. Revert previous faction allocated attributes & skills
+  // 1. Revert previous faction allocated attributes & zero faction skill source slot
   if (characterData.factionAllocations?.attributes) {
     Object.entries(characterData.factionAllocations.attributes).forEach(([attrKey, pts]) => {
       updated = removeOrDecrementAttribute(updated, attrKey, pts);
     });
   }
-  if (characterData.factionAllocations?.skills) {
-    Object.entries(characterData.factionAllocations.skills).forEach(([skName, rank]) => {
-      updated = removeOrDecrementSkill(updated, skName, rank, allSkillsList);
-    });
-  }
+  zeroSkillSourceSlot(sources, 'faction');
 
   // 2. Old Faction Benefit, Trait & Hindrance names
   const oldFactionBenefits = new Set();
@@ -1633,6 +2217,8 @@ export const applyFactionTransition = (characterData, newFactionInput, dbData = 
   updated.disadvantages = [...updated.disadvantages, ...newDisadvantagesToAdd];
   updated.factionAllocations = { skills: {}, traits: [], features: [] };
 
+  updated = reconcileCharacterSkillRanks(updated, allSkillsList, { explicitSources: sources });
+
   // Setting Tiers: Tech Level & Meta Level resolved across all active pillars (Species, Factions, etc.)
   updated = syncIdentitySettingLevels(updated, dbData);
 
@@ -1700,7 +2286,7 @@ const mapAttrKeyToDraftField = (attrKey) => {
 export const revertGuidedArchetypeFromDraft = (prevDraft, dbData = {}) => {
   const prevArchAlloc = prevDraft?.archetypeAllocations || {};
   const prevArchName = prevDraft?.['char-archetype'] || '';
-  const prevArchObj = prevArchName ? resolveCatalogItem('archetypes', prevArchName, dbData) : null;
+  const prevArchObj = prevArchName ? findCanonicalCatalogItem('archetypes', prevArchName, dbData) : null;
 
   const next = { ...prevDraft };
 
@@ -1716,12 +2302,18 @@ export const revertGuidedArchetypeFromDraft = (prevDraft, dbData = {}) => {
   }
 
   // 2. Revert archetype-owned skills, traits, and features from generalAllocations
+  const allSkillsList = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
   const nextGenSkills = { ...(prevDraft?.generalAllocations?.skills || {}) };
   if (prevArchAlloc.skills && typeof prevArchAlloc.skills === 'object') {
     Object.entries(prevArchAlloc.skills).forEach(([skName, rank]) => {
       const deduct = parseInt(rank, 10) || 0;
       if (!deduct) return;
-      const matchKey = Object.keys(nextGenSkills).find(k => k.toLowerCase() === skName.toLowerCase());
+      const archInfo = resolveSkillMatchInfo(skName, allSkillsList);
+      const matchKey = Object.keys(nextGenSkills).find(k => {
+        if (k.toLowerCase() === skName.toLowerCase()) return true;
+        const kInfo = resolveSkillMatchInfo(k, allSkillsList);
+        return Boolean(archInfo.canonicalId && kInfo.canonicalId === archInfo.canonicalId);
+      });
       if (matchKey) {
         const updatedRank = (parseInt(nextGenSkills[matchKey], 10) || 0) - deduct;
         if (updatedRank > 0) nextGenSkills[matchKey] = updatedRank;
@@ -1816,7 +2408,11 @@ export const applyGuidedArchetypeChassis = (prevDraft, arch, dbData = {}) => {
   const currentSkills = { ...(next.generalAllocations?.skills || {}) };
   const newArchSkills = {};
   (arch.essential_skills || []).forEach((skName, idx) => {
-    const clean = String(skName).replace(/\s*\(.*\)/, '').trim();
+    const resolved =
+      resolveCanonicalOrCortexSkill(skName, dbData.skills, { allowOrSplit: true }) ||
+      resolveAllCortexSkillsFromSpec(skName, dbData.skills)[0] ||
+      null;
+    const clean = resolved?.name || '';
     if (!clean) return;
     const targetRank = idx < 4 ? 6 : 3;
     const prevRank = parseInt(currentSkills[clean] || 0, 10) || 0;
@@ -1859,6 +2455,31 @@ export const applyGuidedArchetypeChassis = (prevDraft, arch, dbData = {}) => {
   return next;
 };
 
+const stripSkillsFromDraftArray = (draftObj, removedSkillsObj, canonicalSkillsList = ALL_CANONICAL_SKILLS) => {
+  if (!Array.isArray(draftObj?.skills) || draftObj.skills.length === 0) return draftObj?.skills;
+  if (!removedSkillsObj || typeof removedSkillsObj !== 'object') return draftObj.skills;
+  const entries = Object.entries(removedSkillsObj).filter(([, r]) => (parseInt(r, 10) || 0) > 0);
+  if (entries.length === 0) return draftObj.skills;
+
+  const nextSkills = [...draftObj.skills];
+  entries.forEach(([skName, rank]) => {
+    const deduct = parseInt(rank, 10) || 0;
+    const matchInfo = resolveSkillMatchInfo(skName, canonicalSkillsList);
+    const idx = nextSkills.findIndex(item => doesSkillEntryMatch(item, matchInfo));
+    if (idx !== -1) {
+      const existing = nextSkills[idx];
+      const curRank = typeof existing === 'object' ? (parseInt(existing.rank ?? existing.value ?? 0, 10) || 0) : 1;
+      const remaining = curRank - deduct;
+      if (remaining > 0 && typeof existing === 'object') {
+        nextSkills[idx] = { ...existing, rank: remaining };
+      } else {
+        nextSkills.splice(idx, 1);
+      }
+    }
+  });
+  return nextSkills;
+};
+
 /**
  * Updates a Guided Creator draft field and cleans all residual pool allocations / attributes /
  * skills / traits whenever an identity pillar changes.
@@ -1875,7 +2496,8 @@ export const applyGuidedDraftPillarChange = (prevDraft, key, value, dbData = {})
       return {
         ...prevDraft,
         'char-species': nextValStr,
-        speciesAllocations: { skills: {}, traits: [], features: [], attributes: {} }
+        speciesAllocations: { skills: {}, traits: [], features: [], attributes: {} },
+        ...(Array.isArray(prevDraft?.skills) ? { skills: stripSkillsFromDraftArray(prevDraft, prevDraft?.speciesAllocations?.skills, allSkillsList) } : {})
       };
 
     case 'char-origin': {
@@ -1886,7 +2508,8 @@ export const applyGuidedDraftPillarChange = (prevDraft, key, value, dbData = {})
         ...prevDraft,
         'char-origin': nextValStr,
         'char-secondary-origin': nextSec,
-        originAllocations: { skills: {}, traits: [], features: [] }
+        originAllocations: { skills: {}, traits: [], features: [] },
+        ...(Array.isArray(prevDraft?.skills) ? { skills: stripSkillsFromDraftArray(prevDraft, prevDraft?.originAllocations?.skills, allSkillsList) } : {})
       };
     }
 
@@ -1894,9 +2517,9 @@ export const applyGuidedDraftPillarChange = (prevDraft, key, value, dbData = {})
       const prevSecName = prevDraft?.['char-secondary-origin'] || '';
       const next = { ...prevDraft, 'char-secondary-origin': nextValStr };
       if (prevSecName && prevSecName.trim().toLowerCase() !== nextValStr.trim().toLowerCase()) {
-        const primaryObj = prevDraft['char-origin'] ? resolveCatalogItem('origins', prevDraft['char-origin'], dbData) : null;
-        const prevSecObj = resolveCatalogItem('origins', prevSecName, dbData);
-        const newSecObj = nextValStr ? resolveCatalogItem('origins', nextValStr, dbData) : null;
+        const primaryObj = prevDraft['char-origin'] ? findCanonicalCatalogItem('origins', prevDraft['char-origin'], dbData) : null;
+        const prevSecObj = findCanonicalCatalogItem('origins', prevSecName, dbData);
+        const newSecObj = nextValStr ? findCanonicalCatalogItem('origins', nextValStr, dbData) : null;
 
         const keepTraits = new Set([
           ...collectPillarAssetNames(primaryObj, ['origin_traits']),
@@ -1916,8 +2539,12 @@ export const applyGuidedDraftPillarChange = (prevDraft, key, value, dbData = {})
 
         const prevAlloc = prevDraft.originAllocations || { skills: {}, traits: [], features: [] };
         const nextSkills = { ...(prevAlloc.skills || {}) };
+        const removedOnlySkills = {};
         Object.keys(nextSkills).forEach(sk => {
-          if (doesKeyMatchSkillSet(sk, oldOnlySkills, allSkillsList)) delete nextSkills[sk];
+          if (doesKeyMatchSkillSet(sk, oldOnlySkills, allSkillsList)) {
+            removedOnlySkills[sk] = nextSkills[sk];
+            delete nextSkills[sk];
+          }
         });
 
         next.originAllocations = {
@@ -1925,6 +2552,9 @@ export const applyGuidedDraftPillarChange = (prevDraft, key, value, dbData = {})
           traits: (prevAlloc.traits || []).filter(t => !oldOnlyTraits.has(String(t).trim().toLowerCase()) && !oldOnlyTraits.has(normalizeTraitString(t).toLowerCase())),
           features: (prevAlloc.features || []).filter(f => !oldOnlyTraits.has(String(f).trim().toLowerCase()) && !oldOnlyTraits.has(normalizeTraitString(f).toLowerCase()))
         };
+        if (Array.isArray(prevDraft?.skills)) {
+          next.skills = stripSkillsFromDraftArray(next, removedOnlySkills, allSkillsList);
+        }
       }
       return next;
     }
@@ -1933,7 +2563,8 @@ export const applyGuidedDraftPillarChange = (prevDraft, key, value, dbData = {})
       return {
         ...prevDraft,
         'char-faction': nextValStr,
-        factionAllocations: { skills: {}, traits: [], features: [] }
+        factionAllocations: { skills: {}, traits: [], features: [] },
+        ...(Array.isArray(prevDraft?.skills) ? { skills: stripSkillsFromDraftArray(prevDraft, prevDraft?.factionAllocations?.skills, allSkillsList) } : {})
       };
 
     case 'char-occu': {
@@ -1944,7 +2575,8 @@ export const applyGuidedDraftPillarChange = (prevDraft, key, value, dbData = {})
         ...prevDraft,
         'char-occu': nextValStr,
         'char-secondary-occu': nextSec,
-        occuAllocations: { skills: {}, traits: [], features: [] }
+        occuAllocations: { skills: {}, traits: [], features: [] },
+        ...(Array.isArray(prevDraft?.skills) ? { skills: stripSkillsFromDraftArray(prevDraft, prevDraft?.occuAllocations?.skills, allSkillsList) } : {})
       };
     }
 
@@ -1952,9 +2584,9 @@ export const applyGuidedDraftPillarChange = (prevDraft, key, value, dbData = {})
       const prevSecName = prevDraft?.['char-secondary-occu'] || '';
       const next = { ...prevDraft, 'char-secondary-occu': nextValStr };
       if (prevSecName && prevSecName.trim().toLowerCase() !== nextValStr.trim().toLowerCase()) {
-        const primaryObj = prevDraft['char-occu'] ? resolveCatalogItem('occupations', prevDraft['char-occu'], dbData) : null;
-        const prevSecObj = resolveCatalogItem('occupations', prevSecName, dbData);
-        const newSecObj = nextValStr ? resolveCatalogItem('occupations', nextValStr, dbData) : null;
+        const primaryObj = prevDraft['char-occu'] ? findCanonicalCatalogItem('occupations', prevDraft['char-occu'], dbData) : null;
+        const prevSecObj = findCanonicalCatalogItem('occupations', prevSecName, dbData);
+        const newSecObj = nextValStr ? findCanonicalCatalogItem('occupations', nextValStr, dbData) : null;
 
         const keepTraits = new Set([
           ...collectPillarAssetNames(primaryObj, ['occu_traits', 'occupation_traits']),
@@ -1974,8 +2606,12 @@ export const applyGuidedDraftPillarChange = (prevDraft, key, value, dbData = {})
 
         const prevAlloc = prevDraft.occuAllocations || { skills: {}, traits: [], features: [] };
         const nextSkills = { ...(prevAlloc.skills || {}) };
+        const removedOnlySkills = {};
         Object.keys(nextSkills).forEach(sk => {
-          if (doesKeyMatchSkillSet(sk, oldOnlySkills, allSkillsList)) delete nextSkills[sk];
+          if (doesKeyMatchSkillSet(sk, oldOnlySkills, allSkillsList)) {
+            removedOnlySkills[sk] = nextSkills[sk];
+            delete nextSkills[sk];
+          }
         });
 
         next.occuAllocations = {
@@ -1983,6 +2619,9 @@ export const applyGuidedDraftPillarChange = (prevDraft, key, value, dbData = {})
           traits: (prevAlloc.traits || []).filter(t => !oldOnlyTraits.has(String(t).trim().toLowerCase()) && !oldOnlyTraits.has(normalizeTraitString(t).toLowerCase())),
           features: (prevAlloc.features || []).filter(f => !oldOnlyTraits.has(String(f).trim().toLowerCase()) && !oldOnlyTraits.has(normalizeTraitString(f).toLowerCase()))
         };
+        if (Array.isArray(prevDraft?.skills)) {
+          next.skills = stripSkillsFromDraftArray(next, removedOnlySkills, allSkillsList);
+        }
       }
       return next;
     }
@@ -1991,7 +2630,8 @@ export const applyGuidedDraftPillarChange = (prevDraft, key, value, dbData = {})
       const reverted = revertGuidedArchetypeFromDraft(prevDraft, dbData);
       return {
         ...reverted,
-        'char-archetype': nextValStr
+        'char-archetype': nextValStr,
+        ...(Array.isArray(prevDraft?.skills) ? { skills: stripSkillsFromDraftArray(reverted, prevDraft?.archetypeAllocations?.skills, allSkillsList) } : {})
       };
     }
 

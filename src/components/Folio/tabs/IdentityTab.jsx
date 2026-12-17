@@ -15,7 +15,7 @@ import { DEFAULT_ORIGINS } from '../../../data/originsData';
 import { DEFAULT_FACTIONS } from '../../../data/factionsData';
 import { DEFAULT_FEATURES } from '../../../data/featuresData';
 import { ALL_CANONICAL_TRAITS } from '../../../data/speciesTraitsData';
-import { ALL_CANONICAL_SKILLS } from '../../../data/skillsData';
+import { ALL_CANONICAL_SKILLS, resolveCanonicalOrCortexSkill } from '../../../data/skillsData';
 import {
   AttributePoolPulldown,
   FeatureMultiselectPulldown,
@@ -61,6 +61,7 @@ import {
   formatWeightWithConversion,
   getWeightConversion
 } from '../../../engines/tangentMeasurementEngine';
+import { findCanonicalCatalogItem } from '../../../engines/tangentIdentityEngine';
 
 const normalizeTraitName = (trait) => {
   if (!trait) return '';
@@ -225,6 +226,21 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
     trait: dbm?.dbData?.trait || ALL_CANONICAL_TRAITS
   }), [dbm?.dbData]);
   const [manualMode, setManualMode] = useState({});
+  const userManualOverrideRef = useRef({});
+
+  const toggleManualMode = (fieldId, currentVal) => {
+    const activeDocId = characterData['character-doc-id'] || '';
+    const nextManual = !manualMode[fieldId];
+    if (nextManual) {
+      userManualOverrideRef.current[fieldId] = {
+        docId: activeDocId,
+        value: String(currentVal || '')
+      };
+    } else {
+      delete userManualOverrideRef.current[fieldId];
+    }
+    setManualMode(prev => ({ ...prev, [fieldId]: nextManual }));
+  };
   const [expandedCards, setExpandedCards] = useState({
     archetype: true,
     species: true,
@@ -471,21 +487,37 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
   // Reference catalog options are provided synchronously by DBMContext (dbOptions memo above)
 
   useEffect(() => {
-    // Automatically set manual mode if value doesn't match dbOptions
+    // Synchronize manual mode against live Cortex dbOptions (and clear stale manual locks when matched)
     if (Object.keys(dbOptions).length > 0) {
+      const activeDocId = characterData['character-doc-id'] || '';
       let changed = false;
 
       setManualMode((prev) => {
         const newManualModes = { ...prev };
         const checkField = (id, browsePath) => {
           const val = characterData[id];
-          if (val && typeof val === 'string' && val.trim() !== '') {
-             const options = dbOptions[browsePath] || [];
-             const matches = options.some(opt => opt.name === val);
-             if (!matches && !newManualModes[id]) {
-               newManualModes[id] = true;
-               changed = true;
-             }
+          if (!val || typeof val !== 'string' || !val.trim()) {
+            if (newManualModes[id]) {
+              newManualModes[id] = false;
+              changed = true;
+            }
+            return;
+          }
+          const matched = Boolean(findCanonicalCatalogItem(browsePath, val, dbOptions));
+          const userOverride = userManualOverrideRef.current[id];
+          const hasUserOverride = Boolean(
+            userOverride &&
+            userOverride.docId === activeDocId &&
+            userOverride.value === val
+          );
+          if (matched) {
+            if (newManualModes[id] && !hasUserOverride) {
+              newManualModes[id] = false;
+              changed = true;
+            }
+          } else if (!newManualModes[id]) {
+            newManualModes[id] = true;
+            changed = true;
           }
         };
 
@@ -595,56 +627,49 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
   const selectedArchetype = useMemo(() => {
     const raw = characterData['char-archetype'];
     if (!raw) return null;
-    const archName = typeof raw === 'object' ? (raw.name || raw.title || raw.id || '') : String(raw);
-    return archetypesCatalog.find(a => (a.name || a.id || '').toLowerCase() === archName.toLowerCase()) || null;
+    return findCanonicalCatalogItem('archetypes', raw, { archetypes: archetypesCatalog });
   }, [characterData['char-archetype'], archetypesCatalog]);
 
   // Selected Species Object lookup
   const selectedSpecies = useMemo(() => {
     const raw = characterData['char-species'];
     if (!raw) return null;
-    const spName = typeof raw === 'object' ? (raw.name || raw.title || raw.id || '') : String(raw);
-    return speciesCatalog.find(s => (s.name || s.title || s.id || '').toLowerCase() === spName.toLowerCase()) || null;
+    return findCanonicalCatalogItem('species', raw, { species: speciesCatalog });
   }, [characterData['char-species'], speciesCatalog]);
 
   // Selected Occupation Object lookup
   const selectedOccupation = useMemo(() => {
     const raw = characterData['char-occu'];
     if (!raw) return null;
-    const occName = typeof raw === 'object' ? (raw.name || raw.title || raw.id || '') : String(raw);
-    return occupationsCatalog.find(o => (o.name || o.title || o.id || '').toLowerCase() === occName.toLowerCase()) || null;
+    return findCanonicalCatalogItem('occupations', raw, { occupations: occupationsCatalog });
   }, [characterData['char-occu'], occupationsCatalog]);
 
   // Selected Secondary / Background Occupation lookup (via Background Trait)
   const selectedSecondaryOccupation = useMemo(() => {
     const raw = characterData['char-secondary-occu'] || characterData['char-background-occu'] || characterData['char-occu-secondary'];
     if (!raw) return null;
-    const secOccName = typeof raw === 'object' ? (raw.name || raw.title || raw.id || '') : String(raw);
-    return occupationsCatalog.find(o => (o.name || o.title || o.id || '').toLowerCase() === secOccName.toLowerCase()) || null;
+    return findCanonicalCatalogItem('occupations', raw, { occupations: occupationsCatalog });
   }, [characterData['char-secondary-occu'], characterData['char-background-occu'], characterData['char-occu-secondary'], occupationsCatalog]);
 
   // Selected Origin Object lookup
   const selectedOrigin = useMemo(() => {
     const raw = characterData['char-origin'];
     if (!raw) return null;
-    const origName = typeof raw === 'object' ? (raw.name || raw.title || raw.id || '') : String(raw);
-    return originsCatalog.find(o => (o.name || o.title || o.id || '').toLowerCase() === origName.toLowerCase()) || null;
+    return findCanonicalCatalogItem('origins', raw, { origins: originsCatalog });
   }, [characterData['char-origin'], originsCatalog]);
 
   // Selected Secondary Origin Object lookup (expands skill and trait options without adding points)
   const selectedSecondaryOrigin = useMemo(() => {
     const raw = characterData['char-secondary-origin'] || characterData['char-origin-secondary'];
     if (!raw) return null;
-    const secName = typeof raw === 'object' ? (raw.name || raw.title || raw.id || '') : String(raw);
-    return originsCatalog.find(o => (o.name || o.title || o.id || '').toLowerCase() === secName.toLowerCase()) || null;
+    return findCanonicalCatalogItem('origins', raw, { origins: originsCatalog });
   }, [characterData['char-secondary-origin'], characterData['char-origin-secondary'], originsCatalog]);
 
   // Selected Faction Object lookup
   const selectedFaction = useMemo(() => {
     const raw = characterData['char-faction'];
     if (!raw) return null;
-    const facName = typeof raw === 'object' ? (raw.name || raw.title || raw.id || '') : String(raw);
-    return factionsCatalog.find(f => (f.name || f.title || f.id || '').toLowerCase() === facName.toLowerCase()) || null;
+    return findCanonicalCatalogItem('factions', raw, { factions: factionsCatalog });
   }, [characterData['char-faction'], factionsCatalog]);
 
   // Combined catalogs for identity setting levels resolution (TL/ML)
@@ -975,6 +1000,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
       await handleRemovePillarChoice('species');
       return;
     }
+    delete userManualOverrideRef.current['char-species'];
     updateField('char-species', value);
   };
 
@@ -991,6 +1017,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
       await handleRemovePillarChoice('occupation');
       return;
     }
+    delete userManualOverrideRef.current['char-occu'];
     updateField('char-occu', value);
   };
 
@@ -999,6 +1026,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
       await handleRemovePillarChoice('origin');
       return;
     }
+    delete userManualOverrideRef.current['char-origin'];
     updateField('char-origin', value);
   };
 
@@ -1007,6 +1035,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
       await handleRemovePillarChoice('faction');
       return;
     }
+    delete userManualOverrideRef.current['char-faction'];
     updateField('char-faction', value);
   };
 
@@ -1861,7 +1890,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
             {!isSheetLocked && !isManual && (
               <div className="relative">
                 <select
-                  value={val}
+                  value={selectedSpecies?.name || selectedSpecies?.id || val}
                   onChange={(e) => {
                     handleSpeciesChange(e.target.value);
                     if (e.target.value) setSubTab('species', 'allocations');
@@ -1905,7 +1934,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
             {!isSheetLocked && (
               <button
                 type="button"
-                onClick={() => setManualMode(prev => ({ ...prev, [fieldId]: !prev[fieldId] }))}
+                onClick={() => toggleManualMode(fieldId, val)}
                 className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded border transition-colors cursor-pointer ${
                   isManual ? 'bg-slate-800 border-cyan-500 text-cyan-300' : 'bg-transparent border-slate-800 text-slate-500 hover:text-slate-400'
                 }`}
@@ -2591,7 +2620,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
             {!isSheetLocked && !isManual && (
               <div className="relative">
                 <select
-                  value={val}
+                  value={selectedOccupation?.name || selectedOccupation?.id || val}
                   onChange={(e) => {
                     handleOccupationChange(e.target.value);
                     if (e.target.value) setSubTab('occupation', 'allocations');
@@ -2635,7 +2664,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
             {!isSheetLocked && (
               <button
                 type="button"
-                onClick={() => setManualMode(prev => ({ ...prev, [fieldId]: !prev[fieldId] }))}
+                onClick={() => toggleManualMode(fieldId, val)}
                 className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded border transition-colors cursor-pointer ${
                   isManual ? 'bg-slate-800 border-sky-500 text-sky-300' : 'bg-transparent border-slate-800 text-slate-500 hover:text-slate-400'
                 }`}
@@ -3120,7 +3149,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
             {!isSheetLocked && !isManual && (
               <div className="relative">
                 <select
-                  value={val}
+                  value={selectedOrigin?.name || selectedOrigin?.id || val}
                   onChange={(e) => {
                     handleOriginChange(e.target.value);
                     if (e.target.value) setSubTab('origin', 'allocations');
@@ -3164,7 +3193,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
             {!isSheetLocked && (
               <button
                 type="button"
-                onClick={() => setManualMode(prev => ({ ...prev, [fieldId]: !prev[fieldId] }))}
+                onClick={() => toggleManualMode(fieldId, val)}
                 className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded border transition-colors cursor-pointer ${
                   isManual ? 'bg-slate-800 border-emerald-500 text-emerald-300' : 'bg-transparent border-slate-800 text-slate-500 hover:text-slate-400'
                 }`}
@@ -3605,9 +3634,9 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
           }
         }
         str = str.replace(/\s*\(\s*\d+\s+or\s+\d+\s+skills?\s*\)/i, '').trim();
-        const skillName = str;
-        if (skillName && rank > 0) {
-          allocatePoolSkillRank('factionAllocations', skillName, rank, rank, facSP);
+        const resolved = resolveCanonicalOrCortexSkill(str, dbOptions.skills, { allowOrSplit: true });
+        if (resolved && rank > 0) {
+          allocatePoolSkillRank('factionAllocations', resolved.name, rank, rank, facSP);
         }
       });
     };
@@ -3658,7 +3687,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
             {!isSheetLocked && !isManual && (
               <div className="relative">
                 <select
-                  value={val}
+                  value={selectedFaction?.name || selectedFaction?.id || val}
                   onChange={(e) => {
                     handleFactionChange(e.target.value);
                     if (e.target.value) setSubTab('faction', 'allocations');
@@ -3714,7 +3743,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
             {!isSheetLocked && (
               <button
                 type="button"
-                onClick={() => setManualMode(prev => ({ ...prev, [fieldId]: !prev[fieldId] }))}
+                onClick={() => toggleManualMode(fieldId, val)}
                 className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded border transition-colors cursor-pointer ${
                   isManual ? 'bg-slate-800 border-purple-500 text-purple-300' : 'bg-transparent border-slate-800 text-slate-500 hover:text-slate-400'
                 }`}

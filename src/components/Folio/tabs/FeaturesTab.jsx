@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useFolio } from '../../../context/FolioContext';
 import { useAuth } from '../../../context/AuthContext';
+import { useDBM } from '../../../context/DBMContext';
 import { useDice } from '../../../context/DiceContext';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 import { AudioService } from '../../../services/audioService';
@@ -65,7 +66,7 @@ import {
   cleanTraitName
 } from '../../../utils/speciesDisplayUtils';
 import { METAPHYSICAL_DISCIPLINES, SKILL_CATEGORY_SECTIONS } from '../../../data/skillsData';
-import { resolveCatalogItem } from '../../../engines/tangentIdentityEngine';
+import { findCanonicalCatalogItem } from '../../../engines/tangentIdentityEngine';
 import { getCanonicalTraitCost, formatGrantedCost } from '../../../engines/tangentEntityEngines';
 import { determineAugmentationStage } from '../../../engines/tangentComplexEngines';
 import {
@@ -248,6 +249,7 @@ export const FeaturesTab = ({
 }) => {
   const { characterData, updateField, handleAddItem, handleUpdateItem, handleDeleteItem } = useFolio();
   const { isAdmin } = useAuth() || {};
+  const { dbData } = useDBM() || {};
   const { openDiceRoller } = useDice();
   
   const handleOpenFeatureDataset = useCallback((feat, itemIndex = null) => {
@@ -481,7 +483,7 @@ export const FeaturesTab = ({
 
   // Pillar Feature Sets for Recommendations and Discounts
   const pillarFeatureSets = useMemo(() => {
-    return extractPillarFeatureSets(characterData);
+    return extractPillarFeatureSets(characterData, dbData || {});
   }, [
     characterData?.['char-archetype'],
     characterData?.['char-species'],
@@ -491,7 +493,8 @@ export const FeaturesTab = ({
     characterData?.speciesAllocations,
     characterData?.occuAllocations,
     characterData?.originAllocations,
-    characterData?.factionAllocations
+    characterData?.factionAllocations,
+    dbData
   ]);
 
   const isFeatureAcquired = (featName) => {
@@ -904,33 +907,34 @@ export const FeaturesTab = ({
 
   // Resolved Column Definitions (Primary + Secondary choices)
   const columnsData = useMemo(() => {
+    const activeDb = dbData || {};
     // A. Species Column
     const specName = characterData['char-species'];
-    const specObj = specName ? (resolveCatalogItem('species', specName) || DEFAULT_SPECIES.find(s => (s.name || s.id || '').toLowerCase() === String(specName).toLowerCase())) : null;
+    const specObj = specName ? findCanonicalCatalogItem('species', specName, activeDb) : null;
     const subSpecName = characterData['char-subspecies'] || characterData['char-species-sub'];
-    const subSpecObj = subSpecName ? (resolveCatalogItem('species', subSpecName) || DEFAULT_SPECIES.find(s => (s.name || s.id || '').toLowerCase() === String(subSpecName).toLowerCase())) : null;
+    const subSpecObj = subSpecName ? findCanonicalCatalogItem('species', subSpecName, activeDb) : null;
 
     // B. Origin Column (Primary + Secondary)
     const origName = characterData['char-origin'];
-    const origObj = origName ? (resolveCatalogItem('origins', origName) || DEFAULT_ORIGINS.find(o => (o.name || o.id || '').toLowerCase() === String(origName).toLowerCase())) : null;
+    const origObj = origName ? findCanonicalCatalogItem('origins', origName, activeDb) : null;
     const secOrigName = characterData['char-secondary-origin'] || characterData['char-origin-secondary'];
-    const secOrigObj = secOrigName ? (resolveCatalogItem('origins', secOrigName) || DEFAULT_ORIGINS.find(o => (o.name || o.id || '').toLowerCase() === String(secOrigName).toLowerCase())) : null;
+    const secOrigObj = secOrigName ? findCanonicalCatalogItem('origins', secOrigName, activeDb) : null;
 
     // C. Occupation Column (Primary + Secondary)
     const occuName = characterData['char-occu'];
-    const occuObj = occuName ? (resolveCatalogItem('occupations', occuName) || DEFAULT_OCCUPATIONS.find(o => (o.name || o.id || '').toLowerCase() === String(occuName).toLowerCase())) : null;
+    const occuObj = occuName ? findCanonicalCatalogItem('occupations', occuName, activeDb) : null;
     const secOccuName = characterData['char-secondary-occu'] || characterData['char-occu-secondary'];
-    const secOccuObj = secOccuName ? (resolveCatalogItem('occupations', secOccuName) || DEFAULT_OCCUPATIONS.find(o => (o.name || o.id || '').toLowerCase() === String(secOccuName).toLowerCase())) : null;
+    const secOccuObj = secOccuName ? findCanonicalCatalogItem('occupations', secOccuName, activeDb) : null;
 
     // D. Faction Column (Primary + Secondary)
     const facName = characterData['char-faction'];
-    const facObj = facName ? (resolveCatalogItem('factions', facName) || DEFAULT_FACTIONS.find(f => (f.name || f.id || '').toLowerCase() === String(facName).toLowerCase())) : null;
+    const facObj = facName ? findCanonicalCatalogItem('factions', facName, activeDb) : null;
     const secFacName = characterData['char-secondary-faction'] || characterData['char-faction-secondary'];
-    const secFacObj = secFacName ? (resolveCatalogItem('factions', secFacName) || DEFAULT_FACTIONS.find(f => (f.name || f.id || '').toLowerCase() === String(secFacName).toLowerCase())) : null;
+    const secFacObj = secFacName ? findCanonicalCatalogItem('factions', secFacName, activeDb) : null;
 
     // E. Archetype Column (Signature Traits — 1 CP)
     const archName = characterData['char-archetype'];
-    const archObj = archName ? (resolveCatalogItem('archetypes', archName) || DEFAULT_ARCHETYPES.find(a => (a.name || a.id || '').toLowerCase() === String(archName).toLowerCase())) : null;
+    const archObj = archName ? findCanonicalCatalogItem('archetypes', archName, activeDb) : null;
 
     return {
       species: { name: specName, obj: specObj, subName: subSpecName, subObj: subSpecObj },
@@ -952,7 +956,8 @@ export const FeaturesTab = ({
     characterData['char-faction'],
     characterData['char-secondary-faction'],
     characterData['char-faction-secondary'],
-    characterData['char-archetype']
+    characterData['char-archetype'],
+    dbData
   ]);
 
   // Acquired Traits on Character
