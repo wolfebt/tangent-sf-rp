@@ -55,7 +55,7 @@ rules: >-
   checks, directly boosting **RIP-081** EUFT Performance and Busking check
   totals in Q-202).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Entertaining
 

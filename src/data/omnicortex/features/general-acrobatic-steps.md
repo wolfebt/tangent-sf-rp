@@ -46,7 +46,7 @@ mechanic: >-
   Moves*), and you may move at **full speed** without penalty while balancing
   along narrow ledges, beams, or catwalks. Unlocks *Perfect Balance*.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Acrobatic Steps
 

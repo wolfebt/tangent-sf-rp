@@ -76,7 +76,7 @@ async function main() {
 
   const readLegacy = (await db.collection('species').doc(legacyV5Doc.id).get()).data();
   assert.equal(readLegacy.status, 'deprecated_v5', 'Legacy v5 official doc must be soft-archived');
-  assert.equal(readLegacy._compendium.deprecated_by_version, '6.309');
+  assert.equal(readLegacy._compendium.deprecated_by_version, '6.310');
 
   const archetypesSnap = await db.collection('archetypes').get();
   const factionsSnap = await db.collection('factions').get();

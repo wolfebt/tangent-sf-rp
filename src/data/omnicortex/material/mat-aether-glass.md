@@ -2,6 +2,11 @@
 id: mat-aether-glass
 name: Aether-Infused Glass
 tl: 4
+i_dr: 1.8
+i_s: 1.15
+density_ratio_rha: 0.7
+arch_base_plating_dr: 9
+mat_weapon_pen: 3
 drPercent: 110
 spMult: 1.8
 description: >-

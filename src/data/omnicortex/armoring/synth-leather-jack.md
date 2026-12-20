@@ -20,7 +20,7 @@ sockets:
   tier: Socket
   allocated: []
 description: >-
-  A textured bodysuit or jacket made from chemically treated synthetic leather.
+  A textured bodysuit or jacket made from chemically treated synthetic hide.
   Common among spacers and urban youth.
 mechanic: >-
   Civilian Grade (Legal in all jurisdictions). DR 5, SP 10. No mobility
@@ -52,6 +52,6 @@ mobility_penalty: 0
 craft_cr: 10
 design_cr: 10
 ---
-A textured bodysuit or jacket made from chemically treated synthetic leather. Common among spacers and urban youth.
+A textured bodysuit or jacket made from chemically treated synthetic hide. Common among spacers and urban youth.
 
 **Mechanics:** Civilian Grade (Legal in all jurisdictions). DR 5, SP 10. No mobility penalties.

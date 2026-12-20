@@ -63,7 +63,7 @@ duration: Instantaneous
 mechanic: >-
   Accelerates local entropy across centuries, corroding durasteel plating to
   dust in seconds.
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Accelerated Decay (Composite Invocation)
 

@@ -112,7 +112,7 @@ scaling: >-
   * **Tactile Integrity:** At **Stage 3 and higher**, illusory fabric, holsters,
   and contours feel solid to casual physical brush or pat-down inspection.
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Disguise
 

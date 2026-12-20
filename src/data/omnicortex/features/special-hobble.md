@@ -46,7 +46,7 @@ mechanic: >-
   already hobbled target **immobilizes** them (**0 ft / 0 m** movement speed)
   until clinically treated, repaired, or restored via Metaphysics.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Hobble
 

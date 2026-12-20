@@ -73,13 +73,13 @@ negative_keywords: 'acid proof, pristine chrome, non-reactive polymer, restorati
 description: >-
   Projects a concentrated stream of entropic molecular dissolution that pits
   armor plates, dissolves weapon barrels, and eats into synthetic SP hulls
-  (Vocation [Engineer] synergy against constructs/armor; Knowledge [Medicine]
-  synergy against biological carapace/flesh).
+  (Vocation [Engineer] synergy against constructs/armor; Medicine synergy
+  against biological carapace/flesh).
 mechanic: >-
   Projects a concentrated stream of entropic molecular dissolution that pits
   armor plates, dissolves weapon barrels, and eats into synthetic SP hulls
-  (Vocation [Engineer] synergy against constructs/armor; Knowledge [Medicine]
-  synergy against biological carapace/flesh).
+  (Vocation [Engineer] synergy against constructs/armor; Medicine synergy
+  against biological carapace/flesh).
 
 
   * **Potential Damage:** **1d8 + 1d8 per Base Entropy Stage (2d8–5d8) + 1d8 per
@@ -98,7 +98,7 @@ scaling: >-
   Object/Vehicle Structural Hardness per Stage** once outer 1+ MP Force Fields
   are collapsed (3.00.DamageTypes Q-239).
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Corrosion
 
@@ -112,7 +112,7 @@ schema_version: v6.309
 **Resistance**: Reflex Save (2d10 + 2 + 2 x AGI against caster's Attune Save CR, Half Damage)
 
 ## Effect Description
-Projects a concentrated stream of entropic molecular dissolution that pits armor plates, dissolves weapon barrels, and eats into synthetic SP hulls (Vocation [Engineer] synergy against constructs/armor; Knowledge [Medicine] synergy against biological carapace/flesh).
+Projects a concentrated stream of entropic molecular dissolution that pits armor plates, dissolves weapon barrels, and eats into synthetic SP hulls (Vocation [Engineer] synergy against constructs/armor; Medicine synergy against biological carapace/flesh).
 
 ## Scaling & Tactical Mechanics
 * **Potential Damage:** **1d8 + 1d8 per Base Entropy Stage (2d8–5d8) + 1d8 per learned Corrosion Invocation Rank** Corrosive / Entropic damage (voluntarily down-powerable per LAW-52).

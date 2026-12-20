@@ -2,6 +2,11 @@
 id: mat-polymatter
 name: Polymatter & Hard-Light (TL 5)
 tl: 5
+i_dr: 4.5
+i_s: 2
+density_ratio_rha: 1
+arch_base_plating_dr: 23
+mat_weapon_pen: 7
 drPercent: 150
 spMult: 2.5
 description: >-

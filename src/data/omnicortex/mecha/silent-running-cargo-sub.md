@@ -55,7 +55,7 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   A massive underwater merchant freighter (Colossal 1,000 SP, 20 Mounts / 2.0
-  Modules pen; WS 45 / CR 45 \= 2,621,440 Cr, matching the 200-ton commercial
+  Modules pen; WS 45 / CR 45 \= 2,621,440 Ꞓ, matching the 200-ton commercial
   trade benchmark) propelled by a bladeless magnetohydrodynamic (MHD) silent
   channel drive (+4 Acoustic Stealth with zero cavitating propeller screws).
   Gliding beneath surface blockades and orbital optical sweeps in near-total
@@ -68,7 +68,7 @@ mechanic: >-
   Cr)
 canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-A massive underwater merchant freighter (Colossal 1,000 SP, 20 Mounts / 2.0 Modules pen; WS 45 / CR 45 \= 2,621,440 Cr, matching the 200-ton commercial trade benchmark) propelled by a bladeless magnetohydrodynamic (MHD) silent channel drive (+4 Acoustic Stealth with zero cavitating propeller screws). Gliding beneath surface blockades and orbital optical sweeps in near-total silence, it transports high-value cargo, bullion, and prototypes without risk of surface piracy.
+A massive underwater merchant freighter (Colossal 1,000 SP, 20 Mounts / 2.0 Modules pen; WS 45 / CR 45 \= 2,621,440 Ꞓ, matching the 200-ton commercial trade benchmark) propelled by a bladeless magnetohydrodynamic (MHD) silent channel drive (+4 Acoustic Stealth with zero cavitating propeller screws). Gliding beneath surface blockades and orbital optical sweeps in near-total silence, it transports high-value cargo, bullion, and prototypes without risk of surface piracy.
 
 
 

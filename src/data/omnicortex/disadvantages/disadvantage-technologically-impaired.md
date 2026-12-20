@@ -1,9 +1,9 @@
 ---
 id: disadvantage-technologically-impaired
 v6_id: hindrance_technologically_impaired_low_tech
-name: Technologically Impaired (Low Tech)
+name: TECHNOLOGICALLY IMPAIRED (LOW TECH)
 aliases:
-  - Technologically Impaired
+  - TECHNOLOGICALLY IMPAIRED
 category: disadvantages
 disadvantage_type: Choice-Bank Hindrance (Cap-Exempt)
 domain: Mental & Psychological
@@ -132,9 +132,9 @@ modifiers:
 keywords: 'technologically impaired, hindrance, penalty, general, baffled, modern'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.MentalAndPsychological
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Technologically Impaired (Low Tech)
+# TECHNOLOGICALLY IMPAIRED (LOW TECH)
 
 **Category**: Hindrances & Disadvantages (Mental & Psychological)  
 **Disadvantage Type**: Choice-Bank Hindrance (Cap-Exempt)  

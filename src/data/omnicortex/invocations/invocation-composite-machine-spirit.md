@@ -63,7 +63,7 @@ duration: Instantaneous
 mechanic: >-
   Psychic-electronic interface commanding computer matrices and shipboard AI
   directly through pure thought.
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Machine Spirit Interface (Composite Invocation)
 

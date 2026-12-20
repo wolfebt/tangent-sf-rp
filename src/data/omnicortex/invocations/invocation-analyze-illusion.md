@@ -90,7 +90,7 @@ mechanic: >-
   anomaly to test phase coherence and determine whether its sensory signature is
   false.
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Analyze Illusion
 

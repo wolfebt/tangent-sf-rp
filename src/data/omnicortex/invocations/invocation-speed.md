@@ -96,7 +96,7 @@ scaling: >-
   * **Reflexive Edge:** Grants **+1 Enhancement bonus to Initiative checks per
   Stage**.
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Speed
 

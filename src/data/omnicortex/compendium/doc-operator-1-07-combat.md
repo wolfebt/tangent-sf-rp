@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","skills","1.07.combat","mechanics"]
-updatedAt: "2026-12-20T07:56:34.887Z"
+updatedAt: "2026-12-20T10:55:49.258Z"
 costs:
   bp: 0
   credits: 0
@@ -43,7 +43,7 @@ sockets:
 
 ***COMBAT SKILLS: ARCHAIC, MODERN & ADVANCED COMPENDIUM (DEFENSE, MELEE, RANGED, UNARMED, BALLISTIC, HEAVY WEAPONS, ENERGY & HEAVY ENERGY)***
 
-* **Compendium Classification:** Queue Item `Q-205` (SKILL DIRECTORY MODULE — CLEAN EDITION) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes \| 81 Base Skills (810 Specialties) / 88 Canonical Skills / 94 Foci-Expanded Skill Tracks)  
+* **Compendium Classification:** Queue Item `Q-205` (SKILL DIRECTORY MODULE — CLEAN EDITION) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes \| 81 Base Skills (810 Specialties) / 88 Canonical Skills / 94 Foci-Expanded Skill Tracks)  
 * **Parent Chapter & Companion Skill Hubs:** [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (Q-186), [1.07.Mechanics.SkillGroups](https://docs.google.com/document/d/1NvRg937Asu-cz5ubKoovmrW22zsBMS--ZBqUJVYv2gk/edit) (Q-189), [1.07.Social.Manipulation](https://docs.google.com/document/d/1SFFQ7RpAnRG06xeQoKpzYScmyFn2D3EWvKHDSvFCOAM/edit) (Q-204), and [1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit) (Q-206)  
 * **Companion Combat, Scaling & Arsenal Hubs:** [3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit), [1.01.VitalityHealthStructure](https://docs.google.com/document/d/1Lc0Ss-SZLnwu29d23cx89NXtzux5YLjzxdU0ONnRS5Q/edit) (Q-010 — Dual-Track Vitality/Health & 50/50 Concussive Split), [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit) (Q-012 — LAW-45 Movement), [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit), [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit), [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit), and [2.00.Armor](https://docs.google.com/document/d/1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y/edit)  
 * **Canonical Mechanical Authority:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) and Source A ([1.07.Combat.md](https://drive.google.com/file/d/1sGNv4i2R-Kt4ZZEXR6vT8z3NucjWbGpc/view))  

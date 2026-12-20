@@ -74,15 +74,15 @@ keywords: >-
   cellular resilience, protective aura
 negative_keywords: 'necrotic rot, cellular decay, acid damage, curse infliction, brutal violence'
 description: >-
-  Bolsters a target's bio-energetic or structural reserve (Knowledge [Medicine]
-  or Vocation [Engineer] Synergy), granting an ablative cushion of Temporary
-  Vitality (or Temporary SP on Synthetics; per LAW-09 & LAW-10, never inflates
-  permanent maximum Health).
+  Bolsters a target's bio-energetic or structural reserve (Medicine or Vocation
+  [Engineer] Synergy), granting an ablative cushion of Temporary Vitality (or
+  Temporary SP on Synthetics; per LAW-09 & LAW-10, never inflates permanent
+  maximum Health).
 mechanic: >-
-  Bolsters a target's bio-energetic or structural reserve (Knowledge [Medicine]
-  or Vocation [Engineer] Synergy), granting an ablative cushion of **Temporary
-  Vitality** (or **Temporary SP** on Synthetics; per LAW-09 & LAW-10, never
-  inflates permanent maximum Health).
+  Bolsters a target's bio-energetic or structural reserve (Medicine or Vocation
+  [Engineer] Synergy), granting an ablative cushion of **Temporary Vitality**
+  (or **Temporary SP** on Synthetics; per LAW-09 & LAW-10, never inflates
+  permanent maximum Health).
 
 
   * **Temporary Vitality Buffer:** Grants **1d8 + 1d8 per Base Entropy Stage
@@ -101,7 +101,7 @@ scaling: >-
   * **Combat Resolve:** At **Stage 3 and higher**, also confers a **+1 Morale
   bonus to Attack Rolls** while Temporary Vitality remains.
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Aid
 
@@ -115,7 +115,7 @@ schema_version: v6.309
 **Resistance**: None
 
 ## Effect Description
-Bolsters a target's bio-energetic or structural reserve (Knowledge [Medicine] or Vocation [Engineer] Synergy), granting an ablative cushion of **Temporary Vitality** (or **Temporary SP** on Synthetics; per LAW-09 & LAW-10, never inflates permanent maximum Health).
+Bolsters a target's bio-energetic or structural reserve (Medicine or Vocation [Engineer] Synergy), granting an ablative cushion of **Temporary Vitality** (or **Temporary SP** on Synthetics; per LAW-09 & LAW-10, never inflates permanent maximum Health).
 
 ## Scaling & Tactical Mechanics
 * **Temporary Vitality Buffer:** Grants **1d8 + 1d8 per Base Entropy Stage (2d8–5d8) + 1d8 per learned Aid Invocation Rank** **Temporary Vitality** (voluntarily down-powerable per LAW-52; Temporary Vitality from repeated casts overlaps rather than self-stacking).

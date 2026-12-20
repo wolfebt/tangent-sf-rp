@@ -66,7 +66,7 @@ mechanic: >-
   camouflage netting against living foliage, forged document pigments, or subtle
   dermal capillary shifts caused by toxins or shapeshifters).
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Tetrachromacy
 

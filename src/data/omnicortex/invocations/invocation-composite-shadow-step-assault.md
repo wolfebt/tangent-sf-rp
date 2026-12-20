@@ -63,7 +63,7 @@ duration: Instantaneous
 mechanic: >-
   Teleports through umbral rifts while leaving behind decoy phantasms to strike
   enemies from behind.
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Shadow Step Assault (Composite Invocation)
 

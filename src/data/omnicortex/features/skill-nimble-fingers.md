@@ -63,7 +63,7 @@ mechanic: >-
   (1.07.Mental.Knowledge.N_T Q-197 — security lock bypassing, trap disarmament,
   and purposeful mechanical or electronic disruption).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Nimble Fingers
 

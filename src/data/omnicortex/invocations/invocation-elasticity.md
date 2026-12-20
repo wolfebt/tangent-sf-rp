@@ -103,7 +103,7 @@ mechanic: >-
   Stage** (+1 point per learned *Elasticity* Rank) at Layer 5 Corpus (takes best
   single value alongside *Stoneskin*, *Tough*, or *Unbreakable Skeleton*).
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Elasticity
 

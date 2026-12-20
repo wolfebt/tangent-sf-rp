@@ -41,12 +41,12 @@ saving_throw: >-
   Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Negates
   each round; non-respiring Synthetics, sealed-suit targets with internal air
   supply unless cellular respiration is targeted at Stage 3+, and CO2-respiring
-  1.03.Thorn unless tailored via Knowledge [Medicine] are unaffected)
+  1.03.Thorn unless tailored via Medicine are unaffected)
 resistance: >-
   Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Negates
   each round; non-respiring Synthetics, sealed-suit targets with internal air
   supply unless cellular respiration is targeted at Stage 3+, and CO2-respiring
-  1.03.Thorn unless tailored via Knowledge [Medicine] are unaffected)
+  1.03.Thorn unless tailored via Medicine are unaffected)
 costs:
   cp: 1
   bp: 1
@@ -80,11 +80,11 @@ keywords: >-
 negative_keywords: 'fresh air, hyperbaric oxygen, scuba life support, deep breathing'
 description: >-
   Evacuates oxygen from the target's lungs and stalls cellular gas exchange
-  (Knowledge [Medicine] synergy), choking them unconscious and then lethal
+  (Medicine synergy), choking them unconscious and then lethal
   (3.00.StatusEffects Q-240).
 mechanic: >-
   Evacuates oxygen from the target's lungs and stalls cellular gas exchange
-  (Knowledge [Medicine] synergy), choking them unconscious and then lethal
+  (Medicine synergy), choking them unconscious and then lethal
   (3.00.StatusEffects Q-240).
 
 
@@ -106,7 +106,7 @@ scaling: >-
   * **Autonomous Grip:** Continues choking for **1 Round per Stage** after
   Concentration ends unless broken by a successful Fortitude Save.
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Suffocate
 
@@ -117,10 +117,10 @@ schema_version: v6.309
 **Range**: Close (25 ft [7.5 m] + 5 ft [1.5 m] per 2 Ranks)  
 **Area**: Single Respiring Creature (Direct)  
 **Duration**: Concentration + 1 Round per Stage autonomous persistence  
-**Resistance**: Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Negates each round; non-respiring Synthetics, sealed-suit targets with internal air supply unless cellular respiration is targeted at Stage 3+, and CO2-respiring 1.03.Thorn unless tailored via Knowledge [Medicine] are unaffected)
+**Resistance**: Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Negates each round; non-respiring Synthetics, sealed-suit targets with internal air supply unless cellular respiration is targeted at Stage 3+, and CO2-respiring 1.03.Thorn unless tailored via Medicine are unaffected)
 
 ## Effect Description
-Evacuates oxygen from the target's lungs and stalls cellular gas exchange (Knowledge [Medicine] synergy), choking them unconscious and then lethal (3.00.StatusEffects Q-240).
+Evacuates oxygen from the target's lungs and stalls cellular gas exchange (Medicine synergy), choking them unconscious and then lethal (3.00.StatusEffects Q-240).
 
 ## Scaling & Tactical Mechanics
 * **Per-Round Asphyxiation Damage:** Inflicts **1d8 + 1d8 per Base Entropy Stage (2d8–5d8) + 1d8 per learned Suffocate Invocation Rank** Non-Lethal **Vitality** damage per round, overflowing point-for-point directly into Lethal **Health** damage once Vitality reaches 0 (LAW-10; down-powerable for non-lethal capture).

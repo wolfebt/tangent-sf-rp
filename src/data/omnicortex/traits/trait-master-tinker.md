@@ -33,7 +33,7 @@ classification: Trained
 **CP Cost**: 2
 
 ## Description
-Innate mechanical intuition grants a +2 species bonus on Knowledge (Technology — Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).
+Innate mechanical intuition grants a +2 species bonus on Technology (Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).
 
 ## Mechanics & Benefit
-Innate mechanical intuition grants a +2 species bonus on Knowledge (Technology — Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).
+Innate mechanical intuition grants a +2 species bonus on Technology (Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).

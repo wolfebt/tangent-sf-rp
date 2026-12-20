@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","technology","99.tech.architecture.mobileandvft","matrix"]
-updatedAt: "2026-12-20T07:56:35.026Z"
+updatedAt: "2026-12-20T10:35:07.313Z"
 costs:
   bp: 0
   credits: 0

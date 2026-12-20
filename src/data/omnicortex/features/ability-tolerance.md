@@ -56,7 +56,7 @@ rules: >-
   prerequisite is met. Does not alter per-turn Stability bleed-out on the 0
   Health Mortality State track (1.01.RestAndDying).
 source_doc: operator/features/1.08.AbilityFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Tolerance
 

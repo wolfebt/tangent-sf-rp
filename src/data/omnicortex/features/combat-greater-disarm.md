@@ -48,7 +48,7 @@ mechanic: >-
   than dropping directly at the opponent's feet where it could be recovered
   easily.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Greater Disarm
 

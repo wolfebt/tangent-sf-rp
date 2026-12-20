@@ -64,7 +64,7 @@ mechanic: >-
   *Expression [Acting / Vocal]*), or acoustic lock/resonator bypass via
   **Knowledge (Sabotage)** (LAW-46 in 1.07.Mental.Knowledge.N_T Q-197).
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Absolute Pitch
 

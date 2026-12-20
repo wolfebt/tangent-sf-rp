@@ -1,6 +1,6 @@
 /**
  * @file artistHubFramework.js
- * @description Canonical Image Prompt Framework for ADE Artist Hub (00.03 Tri-Modal HI-FI SSOT v6.309).
+ * @description Canonical Image Prompt Framework for ADE Artist Hub (00.03 Tri-Modal HI-FI SSOT v6.310).
  * Exposes all three canonical 00.03 engines — HI-FI INK (Default General Art), HI-FI SKETCH (Technical Line Art),
  * and HI-FI CHROMA (Painted Realism Cover Art) — with lowercase void black, <4,000 chars,
  * and the 6 verified 00.03 Shot FORM Templates: MASTER, CLOSE-UP, CHARACTER CONCEPT SHEET,

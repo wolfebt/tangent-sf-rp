@@ -1,7 +1,7 @@
 ---
 id: disadvantage-hatred
 v6_id: hindrance_hatred
-name: Hatred
+name: HATRED
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Mental & Psychological
@@ -88,9 +88,9 @@ modifiers:
 keywords: 'hatred, hindrance, penalty, general, prejudice, visceral'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.MentalAndPsychological
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Hatred
+# HATRED
 
 **Category**: Hindrances & Disadvantages (Mental & Psychological)  
 **Disadvantage Type**: Personal Hindrance  

@@ -99,7 +99,7 @@ mechanic: >-
   Armor is affected**—preventing blocked damage from degrading or penetrating
   worn, cybernetic, or biological armor!
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Protection
 

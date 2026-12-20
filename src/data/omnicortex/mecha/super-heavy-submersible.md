@@ -55,7 +55,7 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   A leviathan carrier submarine (Titanic x80 scale, 5,000 SP, 400 internal
-  Mounts, 80 Mounts / 8.0 Modules abyssal pen; WS 60 / CR 60 \= 167,772,160 Cr,
+  Mounts, 80 Mounts / 8.0 Modules abyssal pen; WS 60 / CR 60 \= 167,772,160 Ꞓ,
   requiring a 100+ worker Naval Shipyard pool) displacing as much tonnage as a
   fleet aircraft carrier. Operating as a mobile, untraceable underwater base, it
   launches strike fighters, aerial drones, and smaller submersibles from flooded
@@ -68,7 +68,7 @@ mechanic: >-
   Cr)
 canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-A leviathan carrier submarine (Titanic x80 scale, 5,000 SP, 400 internal Mounts, 80 Mounts / 8.0 Modules abyssal pen; WS 60 / CR 60 \= 167,772,160 Cr, requiring a 100+ worker Naval Shipyard pool) displacing as much tonnage as a fleet aircraft carrier. Operating as a mobile, untraceable underwater base, it launches strike fighters, aerial drones, and smaller submersibles from flooded and pressurized dorsal bays and uses twin naval fission or fusion reactors (Ra-D shielded) to remain continuously submerged for years.
+A leviathan carrier submarine (Titanic x80 scale, 5,000 SP, 400 internal Mounts, 80 Mounts / 8.0 Modules abyssal pen; WS 60 / CR 60 \= 167,772,160 Ꞓ, requiring a 100+ worker Naval Shipyard pool) displacing as much tonnage as a fleet aircraft carrier. Operating as a mobile, untraceable underwater base, it launches strike fighters, aerial drones, and smaller submersibles from flooded and pressurized dorsal bays and uses twin naval fission or fusion reactors (Ra-D shielded) to remain continuously submerged for years.
 
 
 

@@ -56,7 +56,7 @@ rules: >-
   round with *Blitz Attack* movement, since *Dead Aim* requires remaining
   completely stationary.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Dead Aim
 

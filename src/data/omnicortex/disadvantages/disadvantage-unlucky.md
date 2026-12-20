@@ -1,7 +1,7 @@
 ---
 id: disadvantage-unlucky
 v6_id: hindrance_unlucky
-name: Unlucky
+name: UNLUCKY
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Mental & Psychological
@@ -108,9 +108,9 @@ modifiers:
 keywords: 'unlucky, hindrance, penalty, general, profound, cosmic'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.MentalAndPsychological
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Unlucky
+# UNLUCKY
 
 **Category**: Hindrances & Disadvantages (Mental & Psychological)  
 **Disadvantage Type**: Personal Hindrance  

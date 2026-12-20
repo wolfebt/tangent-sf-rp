@@ -59,7 +59,7 @@ rules: >-
   psionics, or arcane weaving without requiring high-stage mastery across every
   discipline.
 source_doc: operator/features/1.08.DisciplineFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Aptitude
 

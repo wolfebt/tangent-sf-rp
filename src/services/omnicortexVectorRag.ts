@@ -97,7 +97,7 @@ Base Value (Credits) = 10 * 4^(floor(CR / 5)) * Micro-Modifier (+0 CR = x1.00, +
     text: `Tech Levels (TL 0–5) define equipment sophistication and visual/sound aesthetics:
 - TL 0 (Primitive / Archaic): Forged metals, ballistic gunpowder, mechanical springs, raw ceramics.
 - TL 1 (Industrial / Mechanical): Combustion engines, standard rifling, heavy hydraulic plating.
-- TL 2 (Advanced Electronic): Micro-circuitry, early railguns, optical HUDs, Kevlar/Titanium weaves.
+- TL 2 (Advanced Electronic): Micro-circuitry, early railguns, optical HUDs, Aramid Ballistic Weave/Titanium composites.
 - TL 3 (Interstellar / Cybernetic): Standard galactic baseline. Plasma accelerators, cyber-implants, shields, neural jacks.
 - TL 4 (Nanotech / Hard-Light): Photonic mandalas, shape-memory smart-matter, quantum repeaters, cold fusion cells.
 - TL 5 (Progenitor / Precursor): Dimensional folding, dark energy manipulation, self-repairing monoliths.`
@@ -247,6 +247,36 @@ Base Value (Credits) = 10 * 4^(floor(CR / 5)) * Micro-Modifier (+0 CR = x1.00, +
 - Metaphysics (LAW-20 / LAW-52): Universal 1d8 scaling (d6 Small AoE, d4 Large AoE), Essence pool (Sum of 6 Attrs + Perm Attune), 0 Karma Points.
 - Economic Unified Field Theory (EUFT / LAW-56) & LAW-60/61/62: Base Value = 10 * 4^(floor(CR / 5)) * MicroMod. LAW-61: Hull DR, Field DR, Regen & Weapon Pen scale linearly by Scale Multiplier (Thermal Lance Pen 10; Bare Civil Walls 2-25; Architecture Shield MP = 5 * Scaled Field DR * Stories; Class A credits * Envelope Scale). LAW-62 (99.Tech.Materials Q-309): RHA Steel anchor DR_RHA = 20 (alpha = 0.75), Arch Base Plating = round(5 * I_DR), S_RHA = 20 SP (beta = gamma = 1/3), Hyper-Dense +2 Pen >= 1.90x RHA, max(Total_Mat_Pen, Edge_Upgrade_Pen) cap, 59 structural materials + 32 weapon substrates (Aramid Ballistic Weave).
 - Economy & Creation: 150 CP Free-Build or optional 80 CP Archetype + 70 CP Customization (LAW-58), 6 Free Background Traits (LAW-04), Award Points (AP) = 1 CP, HI-FI INK visual pipeline with lowercase void black.`
+  },
+  {
+    id: 'mech-law61-linear-scale-envelopes',
+    category: 'scaling',
+    visibility: 'public',
+    status: 'approved',
+    title: 'LAW-61 / RIP-103 Linear Scale Propagation & Multi-Story Envelope Economics',
+    citation: '00.02 BASTION CORE FORMULAS & ERRATA ENGINE; 2.00.Mecha; 2.00.Architecture (SSOT v6.310)',
+    formula: 'Scaled_Hull_DR = Base_DR * Scale; Mecha_Shield_MP = 5 * Scaled_Field_DR; Arch_Shield_MP = 5 * Scaled_Field_DR * Stories; Envelope_Scale = Footprint_Scale * Stories; Scaled_Pen = Base_Pen * Scale',
+    tags: ['law-61', 'rip-103', 'scale multiplier', 'envelope scale', 'multi-story', 'shield mp', 'thermal lance', 'bare civil walls', 'class a credits'],
+    text: `LAW-61 / RIP-103 governs unified linear scale propagation across Mecha, Vehicles, and Architecture:
+- Hull DR, Field DR, Shield Regen, and Weapon Penetration scale linearly with Scale Multiplier (Medium 1x Power Armor stays 1x; sub-Medium rounds min 1 if Base DR > 0). Thermal Lance is unified to Base Pen 10.
+- Bare Civil Walls retain flat TL 0-5 DR (2 / 6 / 8 / 12 / 18 / 25), whereas Military Armor Plating scales by Footprint Scale (Bulwark adds +5 * Footprint Scale).
+- Multi-Story Architecture (Stories > 1): Hull DR and Field DR scale by Footprint Scale; Envelope Mounts, Shield MP (5 * Scaled Field DR * Stories), Regen, and Class A Credits multiply by Envelope Scale = Footprint Scale * Stories.
+- Class A Hull-Envelope systems add Standalone 1x EUFT Value * Envelope Scale on initial builds and retrofits (Class B discrete hardpoints add 1x).`
+  },
+  {
+    id: 'mech-law62-special-materials-rha',
+    category: 'materials',
+    visibility: 'public',
+    status: 'approved',
+    title: 'LAW-62 / RIP-104 Canonical Special Materials & RHA Structural Scaling (Q-309)',
+    citation: '99.Tech.Materials (Q-309); 00.02 BASTION CORE FORMULAS & ERRATA ENGINE (SSOT v6.310)',
+    formula: 'DR_Tangent(t) = round(20 * I_DR * t^0.75); Arch_Base_Plating = round(5 * I_DR); SP_Homogeneous = round(20 * I_S * (A/10)^(1/3) * t^(1/3)); Total_Pen = Innate + max(Total_Mat_Pen, Edge_Upgrade_Pen) + Ammo',
+    tags: ['law-62', 'rip-104', 'q-309', 'rha', 'materials', 'hyper-dense', 'superdense', 'aramid ballistic weave', '59 structural', '32 weapon substrates'],
+    text: `LAW-62 / RIP-104 anchors all Tangent materials physics to 1.00 in (25.4 mm) RHA Hard Steel (7.85 g/cm3, I_DR = 1.00, I_S = 1.00, DR_RHA = 20, S_RHA = 20 SP at 10 sq ft):
+- Thickness Power Law (alpha = 0.75): DR_Tangent(t) = round(20 * I_DR * t^0.75); Architectural Military Base Plating = round(5 * I_DR) (x Footprint Scale per LAW-61).
+- Structural Points (beta = gamma = 1/3): SP_Homogeneous(A, t) = round(20 * I_S * (A / 10)^(1/3) * t^(1/3)); SP_Unliving = 0.50x; Broken_Threshold = floor(0.50 * Max_SP) halves effective DR; Cover_DR_Penetration = DR_Tangent + floor(SP_Panel / 4); Weapon SP = round(Base_Chassis_SP * I_S).
+- Penetration & Stacking Cap: Base_Mat_Pen = max(0, round(3 * log2(I_DR))); Hyper-Dense +2 Pen at >= 1.90x RHA (15.0+ g/cm3). Total_Pen = Innate_Type_Pen (+1 Piercing) + max(Total_Mat_Pen, Edge_Upgrade_Pen) + Ammo_Pen (x Scale at Tier 2; Layer 2 shields immune per LAW-51).
+- Establishes 59 structural materials and 32 weapon/ammunition substrates (Aramid Ballistic Weave replacing legacy Kevlar per LAW-36).`
   }
 ];
 
@@ -849,7 +879,7 @@ recomputeEmbeddings();
 let compendiumSeedPromise: Promise<void> | null = null;
 let isCompendiumSeedLoaded = false;
 
-// Stage 4 Sparse v6.309 Seed Index (kept isolated from dense CANONICAL_RULES_COMPENDIUM so existing dense invariants & RAM stay clean)
+// Stage 4 Sparse v6.310 Seed Index (kept isolated from dense CANONICAL_RULES_COMPENDIUM so existing dense invariants & RAM stay clean)
 export const V6_RULES_COMPENDIUM: RuleChunk[] = [];
 let V6_VOCABULARY: string[] = [];
 let V6_VOCABULARY_INDEX: Map<string, number> = new Map();
@@ -864,7 +894,7 @@ export interface CompendiumSeedV6Bundle {
 }
 
 /**
- * Ingests a compiled Stage 4 v6.309 seed bundle into the sparse v6 vector index.
+ * Ingests a compiled Stage 4 v6.310 seed bundle into the sparse v6 vector index.
  */
 export function ingestCompendiumSeedV6(bundle: CompendiumSeedV6Bundle | null | undefined): number {
   if (!bundle || !Array.isArray(bundle.chunks) || bundle.chunks.length === 0) {

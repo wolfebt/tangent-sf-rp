@@ -48,7 +48,7 @@ mechanic: >-
   **60 ft / 20 m**, replacing the +20 ft / +6 m from *Quicker*) and **+3 total
   to Initiative** (LAW-29).
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Quickest
 

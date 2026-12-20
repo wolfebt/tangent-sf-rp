@@ -50,7 +50,7 @@ rules: >-
   Points [SP] under LAW-12 unless paired with an explicit living bio-synthetic
   Species trait).
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Regeneration
 

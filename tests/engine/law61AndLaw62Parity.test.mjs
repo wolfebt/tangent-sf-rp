@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,6 +29,8 @@ import {
 } from '../../src/engines/tangentMaterialsEngine.js';
 import { DBMFunctionRegistry } from '../../src/engine/ai/DBMFunctionRegistry.ts';
 import { lintCanonContent } from '../../src/services/canonRulesLinterService.ts';
+import { CANONICAL_RULES_COMPENDIUM } from '../../src/services/omnicortexVectorRag.ts';
+import { DEFAULT_MATERIALS } from '../../src/data/supportingCatalogsData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -242,5 +245,66 @@ describe('LAW-61 / RIP-103 & LAW-62 / RIP-104 Canonical Engine, Material & Valid
       { cwd: PROJECT_ROOT, encoding: 'utf8', windowsHide: true }
     );
     assert.ok(exOut.includes('0 violations found'));
+  });
+
+  it('9. DBMFunctionRegistry exposes calculate_scaled_vehicle_architecture for Mecha & Multi-Story Architecture', async () => {
+    const mecha = await DBMFunctionRegistry.executeToolCall({
+      name: 'calculate_scaled_vehicle_architecture',
+      args: { basePlatingDr: 15, baseFieldDr: 10, scaleMultiplier: 5, stories: 1, baseRegen: 5, baseWeaponPen: 10 },
+    });
+    assert.equal(mecha.scaledHullDr, 75);
+    assert.equal(mecha.scaledFieldDr, 50);
+    assert.equal(mecha.shieldMp, 250);
+    assert.equal(mecha.shieldRegen, 25);
+    assert.equal(mecha.envelopeScale, 5);
+    assert.equal(mecha.scaledWeaponPen, 50);
+
+    const arch = await DBMFunctionRegistry.executeToolCall({
+      name: 'calculate_scaled_vehicle_architecture',
+      args: { basePlatingDr: 10, baseFieldDr: 10, scaleMultiplier: 10, stories: 3, baseRegen: 5, baseWeaponPen: 10 },
+    });
+    assert.equal(arch.scaledHullDr, 100);
+    assert.equal(arch.scaledFieldDr, 100);
+    assert.equal(arch.shieldMp, 1500);
+    assert.equal(arch.shieldRegen, 150);
+    assert.equal(arch.envelopeScale, 30);
+    assert.equal(arch.scaledWeaponPen, 100);
+  });
+
+  it('10. Omnicortex RAG, Specialized Rules, Catalog Chunks, Materials & Compendium Seed carry SSOT v6.310 LAW-59..62 parity', () => {
+    assert.ok(CANONICAL_RULES_COMPENDIUM.some((c) => c.id === 'mech-law61-linear-scale-envelopes'));
+    assert.ok(CANONICAL_RULES_COMPENDIUM.some((c) => c.id === 'mech-law62-special-materials-rha'));
+
+    const specRules = JSON.parse(
+      fs.readFileSync(path.join(PROJECT_ROOT, 'src', 'data', 'omnicortexSpecializedRules.json'), 'utf8')
+    );
+    const specIds = new Set(specRules.map((r) => r.id));
+    for (const id of [
+      'rule-law59-unified-companions',
+      'rule-law60-cross-forge-guardrails',
+      'rule-law61-linear-scale-envelopes',
+      'rule-law62-special-materials-rha',
+    ]) {
+      assert.ok(specIds.has(id), `Missing ${id} in omnicortexSpecializedRules.json`);
+    }
+
+    const catalogChunksRaw = fs.readFileSync(
+      path.join(PROJECT_ROOT, 'src', 'data', 'bastionCatalogChunks.json'),
+      'utf8'
+    );
+    assert.ok(!/\bkevlar\b/i.test(catalogChunksRaw), 'bastionCatalogChunks.json must contain zero Kevlar references');
+    const catalogChunks = JSON.parse(catalogChunksRaw);
+    assert.ok(catalogChunks.some((c) => c.id === 'rule-law61-01'));
+    assert.ok(catalogChunks.some((c) => c.id === 'rule-law62-01'));
+
+    assert.equal(DEFAULT_MATERIALS.length, 10);
+    for (const mat of DEFAULT_MATERIALS) {
+      assert.equal(typeof mat.i_dr, 'number', `Material ${mat.id} missing numeric i_dr`);
+      assert.equal(typeof mat.i_s, 'number', `Material ${mat.id} missing numeric i_s`);
+    }
+
+    const seed = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'src', 'data', 'compendiumSeed.json'), 'utf8'));
+    assert.ok(seed.length === 311);
+    assert.ok(seed.every((a) => a.ssot_version === '6.310'), 'Every compendiumSeed.json article must carry ssot_version 6.310');
   });
 });

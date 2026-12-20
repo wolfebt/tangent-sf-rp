@@ -160,7 +160,7 @@ const CRITICAL_FAILURE_EFFECTS = [
 const MATERIALS = [
   { id: 'mat-hide-bone', name: 'Hide & Bone (TL 0)', tl: 0, drPercent: 25, spMult: 0.25, description: 'Primitive natural hides, cured sinew, and carved bone plating. Degrades under sustained impact.' },
   { id: 'mat-steel', name: 'Iron & Steel Plate (TL 1)', tl: 1, drPercent: 50, spMult: 0.5, description: 'Forged high-carbon steel plates. Heavy mass imposes minor agility check penalties.' },
-  { id: 'mat-kevlar-ceramic', name: 'Kevlar & Ceramic Alloy (TL 2)', tl: 2, drPercent: 75, spMult: 1.0, description: 'Modern ballistic synthetic weave with strike-face ceramic tiles. Standard kinetic resistance.' },
+  { id: 'mat-kevlar-ceramic', name: 'Aramid Ballistic Weave & Ceramic Alloy (TL 2)', tl: 2, drPercent: 75, spMult: 1.0, description: 'Modern ballistic synthetic weave with strike-face ceramic tiles. Standard kinetic resistance.' },
   { id: 'mat-plasteel', name: 'Plasteel & Impact Gel (TL 3)', tl: 3, drPercent: 100, spMult: 1.5, description: 'Standard space-age composite. Lightweight, hermetically sealed, with non-Newtonian impact gel buffers.' },
   { id: 'mat-nanocarbon', name: 'Nanocarbon & Phase-Shift (TL 4)', tl: 4, drPercent: 125, spMult: 2.0, description: 'Molecularly aligned carbon nanotubes with self-repairing lattice (regenerates 1 SP/hour).' },
   { id: 'mat-polymatter', name: 'Polymatter & Hard-Light (TL 5)', tl: 5, drPercent: 150, spMult: 2.5, description: 'Precursor programmable matter and solid photonic lattices. Weightless and morphic.' },
@@ -427,7 +427,7 @@ const SPHERE_DEFS = [
     levels: [
       { title: 'Natural Materials', desc: 'Unworked stone, bone, wood, animal hides, and early bronze/iron (25% DR, x0.25 SP).' },
       { title: 'Synthetic & Steel Alloys', desc: 'High-carbon steel, wrought iron, and early industrial plastics (50% DR, x0.5 SP).' },
-      { title: 'Advanced Composites', desc: 'Ballistic kevlar weaves, strike-face ceramics, and titanium alloys (75% DR, x1.0 SP).' },
+      { title: 'Advanced Composites', desc: 'Aramid ballistic weaves, strike-face ceramics, and titanium alloys (75% DR, x1.0 SP).' },
       { title: 'Metamaterials & Plasteel', desc: 'Space-age plasteel, impact gel, Kitin hive-resin, and biomaterials (100% DR, x1.5 SP).' },
       { title: 'Nanotechnology', desc: 'Self-repairing nanocarbon, phase-shift alloys, and Alterian sunglass laminates (125% DR, x2.0 SP).' },
       { title: 'Polymatter & Hard-Light', desc: 'Morphic liquid-metal Polymatter and weightless Holophotonic lattices (150% DR, x2.5 SP).' }
@@ -543,7 +543,7 @@ const TECHNOLOGY_LEVELS = [
     power_sources: ['Advanced Hydrocarbons', 'Fission', 'Renewables'],
     species: ['Brae Human', 'Dwerg Human', 'Prokos (Auluran Biform)', 'Qeric', 'Human (Base)'],
     factions: [],
-    description: 'TL 2 is comparable to Modern Earth through early solar system colonization. Defined by global digital networks, silicon micro-processing, roller vehicles, orbital rocketry, genetic sequencing, and ballistic kevlar/ceramic armor.',
+    description: 'TL 2 is comparable to Modern Earth through early solar system colonization. Defined by global digital networks, silicon micro-processing, roller vehicles, orbital rocketry, genetic sequencing, and aramid ballistic weave/ceramic armor.',
     mechanic: 'Education Bonus: +20 Skill Points (Modern Education System). Base Cost Modifier: -5 CR. Protective gear features the Ballistic Weave trait.',
     note: 'Associated Species: Brae Human, Dwerg Human, Prokos (Auluran Biform), Qeric, Human (Base).'
   },

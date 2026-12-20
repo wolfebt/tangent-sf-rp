@@ -20,6 +20,11 @@ import {
 } from '../../engines/tangentEconEngine.js';
 import { calculateRhaMaterial } from '../../engines/tangentMaterialsEngine.js';
 import {
+  calculateScaledHullDR,
+  calculateScaledShieldProfile,
+  calculateScaledWeaponPenetration
+} from '../../engines/tangentComplexEngines.js';
+import {
   compute2d10HitOdds,
   calculateDamageMitigation,
   routePoolDamage
@@ -272,6 +277,23 @@ export class DBMFunctionRegistryService {
             scaleMultiplier: { type: 'number', description: 'Tier 2 scale multiplier for Scaled Penetration (default 1)' }
           },
           required: ['iDr']
+        }
+      },
+      {
+        name: 'calculate_scaled_vehicle_architecture',
+        allowedRoles: ['operator', 'architect'],
+        description:
+          'Calculates LAW-61 / RIP-103 linear scale propagation for Mecha, Vehicles, and Multi-Story Architecture: Scaled Hull DR, Scaled Field DR, Shield MP (5 * Scaled Field DR * Stories), Shield Regen, Envelope Scale (Footprint Scale * Stories), and Scaled Weapon Penetration (Thermal Lance Base Pen 10).',
+        parameters: {
+          type: 'object',
+          properties: {
+            basePlatingDr: { type: 'number', description: 'Unscaled hull/plating base DR (default 0)' },
+            baseFieldDr: { type: 'number', description: 'Unscaled shield field base DR (default 0)' },
+            scaleMultiplier: { type: 'number', description: 'Size/footprint scale multiplier (default 1)' },
+            stories: { type: 'integer', description: 'Number of architectural stories (default 1 for Mecha/single-story)' },
+            baseRegen: { type: 'number', description: 'Base shield MP regen per round (default 5)' },
+            baseWeaponPen: { type: 'number', description: 'Unscaled weapon base penetration (default 0; Thermal Lance = 10)' }
+          }
         }
       },
       {
@@ -905,6 +927,33 @@ export class DBMFunctionRegistryService {
 
       case 'calculate_rha_material': {
         return calculateRhaMaterial(tool.args || {});
+      }
+
+      case 'calculate_scaled_vehicle_architecture': {
+        const {
+          basePlatingDr = 0,
+          baseFieldDr = 0,
+          scaleMultiplier = 1,
+          stories = 1,
+          baseRegen = 5,
+          baseWeaponPen = 0
+        } = tool.args || {};
+        const scaledHullDr = calculateScaledHullDR(basePlatingDr, scaleMultiplier);
+        const shield = calculateScaledShieldProfile({
+          baseFieldDr,
+          scaleMultiplier,
+          stories,
+          baseRegen
+        });
+        const scaledWeaponPen = calculateScaledWeaponPenetration(baseWeaponPen, scaleMultiplier);
+        return {
+          scaledHullDr,
+          scaledFieldDr: shield.scaledFieldDr,
+          shieldMp: shield.shieldMp,
+          shieldRegen: shield.shieldRegen,
+          envelopeScale: shield.envelopeScale,
+          scaledWeaponPen
+        };
       }
 
       case 'evaluate_multi_group_encounter': {

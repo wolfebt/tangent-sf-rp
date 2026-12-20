@@ -65,7 +65,7 @@ rules: >-
   pay their full **Straight CP Build Cost** + **EUFT Ꞓ / WS** hardware cost
   (zero free CP allotments).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Extreme Augmentations
 

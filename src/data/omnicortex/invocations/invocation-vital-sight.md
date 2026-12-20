@@ -74,13 +74,13 @@ negative_keywords: 'blind scan, technological thermal optic, mechanical sonar, b
 description: >-
   Perceives the bio-energetic or structural coherence of a subject within
   sight—instantly reading living presence, physical trauma, internal bleeding,
-  toxins, pathogens, allergies, or synthetic core/servo fault states (Knowledge
-  [Medicine] or Vocation [Engineer] diagnostic synergy).
+  toxins, pathogens, allergies, or synthetic core/servo fault states (Medicine
+  or Vocation [Engineer] diagnostic synergy).
 mechanic: >-
   Perceives the bio-energetic or structural coherence of a subject within
   sight—instantly reading living presence, physical trauma, internal bleeding,
-  toxins, pathogens, allergies, or synthetic core/servo fault states (Knowledge
-  [Medicine] or Vocation [Engineer] diagnostic synergy).
+  toxins, pathogens, allergies, or synthetic core/servo fault states (Medicine
+  or Vocation [Engineer] diagnostic synergy).
 
 
   * **Diagnostic Granularity:** **Stage 1** confirms living/active status and
@@ -95,7 +95,7 @@ scaling: >-
   Health / Stability** (or **SP / MP**) totals and identify specific toxin,
   pathogen, or radiation strains.
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Vital Sight
 
@@ -109,7 +109,7 @@ schema_version: v6.309
 **Resistance**: None
 
 ## Effect Description
-Perceives the bio-energetic or structural coherence of a subject within sight—instantly reading living presence, physical trauma, internal bleeding, toxins, pathogens, allergies, or synthetic core/servo fault states (Knowledge [Medicine] or Vocation [Engineer] diagnostic synergy).
+Perceives the bio-energetic or structural coherence of a subject within sight—instantly reading living presence, physical trauma, internal bleeding, toxins, pathogens, allergies, or synthetic core/servo fault states (Medicine or Vocation [Engineer] diagnostic synergy).
 
 ## Scaling & Tactical Mechanics
 * **Diagnostic Granularity:** **Stage 1** confirms living/active status and broad trauma state; **Stage 2** pinpoints wounded hit locations and active conditions; and **Stage 3 and higher** reveal exact remaining **Vitality / Health / Stability** (or **SP / MP**) totals and identify specific toxin, pathogen, or radiation strains.

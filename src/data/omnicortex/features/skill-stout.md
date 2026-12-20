@@ -58,7 +58,7 @@ mechanic: >-
   Stamina provides Base Toughness damage mitigation and Fortitude resilience and
   never inflates Vitality or Health pools.
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Stout
 

@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","character_creation","1.01.startingwealthandmeta","mechanics"]
-updatedAt: "2026-12-20T07:56:34.511Z"
+updatedAt: "2026-12-20T10:55:49.228Z"
 costs:
   bp: 0
   credits: 0
@@ -45,7 +45,7 @@ sockets:
 ## ***PROPERTY, STARTING WEALTH & META (1.01.STARTINGWEALTHANDMETA)***
 
 * **Queue ID & Roster Tag:** Q-007 \| \[CORE MODULE — CLEAN EDITION\]  
-* **Compendium Location:**[Tangent SFRP v1.0](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [operator/](https://drive.google.com/drive/folders/109K_I7o5DR2hs828GwaiDMdxCcEPpr0m) / [character\_creation/](https://drive.google.com/drive/folders/1BHoc07oUDNnTeNg_Ij-y2Mu9cPZahDia) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetypes)  
+* **Compendium Location:**[Tangent SFRP v1.0](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [operator/](https://drive.google.com/drive/folders/109K_I7o5DR2hs828GwaiDMdxCcEPpr0m) / [character\_creation/](https://drive.google.com/drive/folders/1BHoc07oUDNnTeNg_Ij-y2Mu9cPZahDia) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetypes)  
 * **Parent Chapter Hub & Preceding Pipeline Stages:**[1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit) (Q-004) \| [1.01.PipelineIdentity](https://docs.google.com/document/d/1VbbE0iTE7svdiHpk3NFC4kKhHbUR_bgrzj81L9qWA3w/edit) (Q-005) \| [1.01.PipelineCapabilities](https://docs.google.com/document/d/1MJgNuVrcFnze0aIZ-VHl2H7yMuZZ4XJm5tEVdbzUuIw/edit) (Q-006) \| [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) \| [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
 * **Focus Statement:** Step-by-step Operator creation rules for **Property & Equipment Acquisition**, **Starting Wealth Score (WS) Calculation**, **The Golden Rule (Item CR \<= WS)**, **The Liquidity Gap & Cycle Debt Financing**, **The 12-Tier Financial Status Hierarchy**, and **Metaphysical Capabilities (Awakened, Disciplines, Invocations, Essence)**, closing with Xy'larra's complete 153 / 153 CP Operator walkthrough.
 

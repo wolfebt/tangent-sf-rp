@@ -87,7 +87,7 @@ mechanic: >-
   *Elasticity*, or *Tough*) apply against an incoming strike, only the single
   best individual value is taken.
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Stoneskin
 

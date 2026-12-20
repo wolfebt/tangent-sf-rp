@@ -56,7 +56,7 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   A colossal four-legged line-breaker walker (Colossal x20 scale, 1,000 SP, 20
-  Mounts / 2.0 Modules gantry; WS 50 / CR 50 \= 10,485,760 Cr, +4 quadrupedal
+  Mounts / 2.0 Modules gantry; WS 50 / CR 50 \= 10,485,760 Ꞓ, +4 quadrupedal
   knockdown stability) operated from an armored multi-crew command bridge or
   unmanned PR 2 Automata fire-control core. Advancing steadily across contested
   battlefields, it mounts capital-ship-grade heavy beam cannons (Heavy Energy,
@@ -70,7 +70,7 @@ mechanic: >-
   Quadrupedal | Crew: 1 | Craft CR: 50 (10,485,760 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-A colossal four-legged line-breaker walker (Colossal x20 scale, 1,000 SP, 20 Mounts / 2.0 Modules gantry; WS 50 / CR 50 \= 10,485,760 Cr, +4 quadrupedal knockdown stability) operated from an armored multi-crew command bridge or unmanned PR 2 Automata fire-control core. Advancing steadily across contested battlefields, it mounts capital-ship-grade heavy beam cannons (Heavy Energy, 2x Siege Damage against fortifications) and 100+ MP dorsal deflector projectors (LAW-02) engineered to breach heavily fortified planetary defensive lines.
+A colossal four-legged line-breaker walker (Colossal x20 scale, 1,000 SP, 20 Mounts / 2.0 Modules gantry; WS 50 / CR 50 \= 10,485,760 Ꞓ, +4 quadrupedal knockdown stability) operated from an armored multi-crew command bridge or unmanned PR 2 Automata fire-control core. Advancing steadily across contested battlefields, it mounts capital-ship-grade heavy beam cannons (Heavy Energy, 2x Siege Damage against fortifications) and 100+ MP dorsal deflector projectors (LAW-02) engineered to breach heavily fortified planetary defensive lines.
 
 
 

@@ -76,18 +76,18 @@ keywords: >-
 negative_keywords: 'violent slaughter, reckless destruction, necrotic rot, cybernetic replacement'
 description: >-
   Bridges bio-energetic or core-matrix conduits between the practitioner and a
-  target (Knowledge [Medicine] or Vocation [Engineer] Synergy), transferring
-  Health or Vitality (typically drawing wounds onto the practitioner's own pool
-  to rapidly restore a critically endangered ally, or siphoning reserves from an
-  unwilling target who fails a Willpower Save). Never raises any pool above its
-  permanent maximum.
+  target (Medicine or Vocation [Engineer] Synergy), transferring Health or
+  Vitality (typically drawing wounds onto the practitioner's own pool to rapidly
+  restore a critically endangered ally, or siphoning reserves from an unwilling
+  target who fails a Willpower Save). Never raises any pool above its permanent
+  maximum.
 mechanic: >-
   Bridges bio-energetic or core-matrix conduits between the practitioner and a
-  target (Knowledge [Medicine] or Vocation [Engineer] Synergy), transferring
-  **Health** or **Vitality** (typically drawing wounds onto the practitioner's
-  own pool to rapidly restore a critically endangered ally, or siphoning
-  reserves from an unwilling target who fails a Willpower Save). Never raises
-  any pool above its permanent maximum.
+  target (Medicine or Vocation [Engineer] Synergy), transferring **Health** or
+  **Vitality** (typically drawing wounds onto the practitioner's own pool to
+  rapidly restore a critically endangered ally, or siphoning reserves from an
+  unwilling target who fails a Willpower Save). Never raises any pool above its
+  permanent maximum.
 
 
   * **Transfer Rate:** Moves up to **5 Health or Vitality points x Stage** (+2
@@ -104,7 +104,7 @@ scaling: >-
   per round of transfer; at **Stage 3 and higher**, transfer achieves **1:1
   lossless efficiency**.
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Life Control
 
@@ -118,7 +118,7 @@ schema_version: v6.309
 **Resistance**: Willpower Save (2d10 + 2 + 2 x WIS against caster's Attune Save CR, Negates if unwilling)
 
 ## Effect Description
-Bridges bio-energetic or core-matrix conduits between the practitioner and a target (Knowledge [Medicine] or Vocation [Engineer] Synergy), transferring **Health** or **Vitality** (typically drawing wounds onto the practitioner's own pool to rapidly restore a critically endangered ally, or siphoning reserves from an unwilling target who fails a Willpower Save). Never raises any pool above its permanent maximum.
+Bridges bio-energetic or core-matrix conduits between the practitioner and a target (Medicine or Vocation [Engineer] Synergy), transferring **Health** or **Vitality** (typically drawing wounds onto the practitioner's own pool to rapidly restore a critically endangered ally, or siphoning reserves from an unwilling target who fails a Willpower Save). Never raises any pool above its permanent maximum.
 
 ## Scaling & Tactical Mechanics
 * **Transfer Rate:** Moves up to **5 Health or Vitality points x Stage** (+2 per Invocation Rank) per round.

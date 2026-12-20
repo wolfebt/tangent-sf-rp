@@ -51,7 +51,7 @@ mechanic: >-
   you (though secondary physical knockback, grapple restraint, or
   electromagnetic pulse [EMP] effects against electronics still apply normally).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Non-Lethal Immunity
 

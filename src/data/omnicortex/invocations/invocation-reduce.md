@@ -104,7 +104,7 @@ scaling: >-
   Size Category decreased, while stepping melee weapon damage dice down by **-1
   die step** and Strength leverage by -2 per Category.
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Reduce
 

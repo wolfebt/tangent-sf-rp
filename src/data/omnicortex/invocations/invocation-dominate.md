@@ -112,7 +112,7 @@ scaling: >-
   dominate **Non-Humanoids, Beasts, and Xenos** (offsetting Alien Mind Factor
   penalties).
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Dominate
 

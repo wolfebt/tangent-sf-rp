@@ -1,6 +1,6 @@
 /**
  * @file compendiumAdapter.js
- * @description Dual-key backward-compatible adapter for SSOT v6.309 Codex records & Folio items.
+ * @description Dual-key backward-compatible adapter for SSOT v6.310 Codex records & Folio items.
  * Ensures legacy readers (costs.bp, craft_dc, stats.ap, stats.max_dex, uwp) and canonical v6 keys
  * (cp, craft_cr, stats.penetration, stats.max_agi, stats.shield_mp, twp) coexist seamlessly.
  */
@@ -15,7 +15,7 @@ function cloneRecord(record) {
 }
 
 /**
- * Attaches dual-key backward-compatible aliases and SSOT v6.309 provenance metadata non-destructively.
+ * Attaches dual-key backward-compatible aliases and SSOT v6.310 provenance metadata non-destructively.
  */
 export function attachDualKeyAliases(record, datasetKey = '') {
   if (!record || typeof record !== 'object') return record;

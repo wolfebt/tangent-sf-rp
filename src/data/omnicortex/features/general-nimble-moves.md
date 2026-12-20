@@ -42,7 +42,7 @@ mechanic: >-
   You ignore the first **10 ft (3 m)** of difficult terrain movement penalties
   during your movement each round. Unlocks *Acrobatic Steps*.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Nimble Moves
 

@@ -64,7 +64,7 @@ mechanic: >-
   checks in 1.07.Mental.Knowledge.N_T (pairing naturally with *Zero G Training*
   in 1.08.GeneralFeatures.N_Z Q-213).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Spacer
 

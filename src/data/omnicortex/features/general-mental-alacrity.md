@@ -53,7 +53,7 @@ mechanic: >-
   your first action, while total actions in the 6-second round remain subject to
   the universal LAW-45 7-action ceiling).
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Mental Alacrity
 

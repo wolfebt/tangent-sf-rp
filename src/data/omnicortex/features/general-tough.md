@@ -56,7 +56,7 @@ mechanic: >-
   Health, or Structure pools. Unlocks *Pain Tolerance* and *Unbreakable
   Skeleton*.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Tough
 

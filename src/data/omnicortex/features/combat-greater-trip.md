@@ -49,7 +49,7 @@ mechanic: >-
   one **free Reactive Strike** from you at +0 (resolved outside your on-turn
   LAW-45 iterative action line as they drop Prone).
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Greater Trip
 

@@ -4,6 +4,9 @@ name: Aramid Ballistic Weave & Ceramic Alloy (TL 2)
 tl: 2
 i_dr: 0.45
 i_s: 0.55
+density_ratio_rha: 0.18
+arch_base_plating_dr: 2
+mat_weapon_pen: 0
 drPercent: 75
 spMult: 1
 description: >-

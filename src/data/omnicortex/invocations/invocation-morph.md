@@ -110,7 +110,7 @@ scaling: >-
   Stage** (such as *Uncanny Sense: Scent*, *Swimmer*, *Climber*, or *Flight*) up
   to the **5 CP per Stage** cap (LAW-05).
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Morph
 

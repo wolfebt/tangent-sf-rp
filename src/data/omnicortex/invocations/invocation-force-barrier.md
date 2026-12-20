@@ -104,7 +104,7 @@ mechanic: >-
   Invocation Rank up to **130 MP** per panel; 0 MP/round passive regen, or spend
   a track action + 1 Essence while at 1+ MP to restore 5 MP x Stage).
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Force Barrier
 

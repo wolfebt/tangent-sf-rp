@@ -50,7 +50,7 @@ rules: >-
   damage dealt while grappling is still calculated using Strength unless another
   feature specifically modifies melee damage.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Agile Wrestling
 

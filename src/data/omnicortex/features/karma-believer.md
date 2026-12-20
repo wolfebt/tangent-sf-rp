@@ -58,7 +58,7 @@ rules: >-
   Non-Combat Skill Check reroll per day, up to a maximum rank equal to your
   permanent **Wisdom** score.
 source_doc: operator/features/1.08.KarmaFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Believer
 

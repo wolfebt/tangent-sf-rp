@@ -53,7 +53,7 @@ mechanic: >-
   **Knowledge (Language)** tongues—if either partner knows a fact, cipher, or
   language, the other can access and apply it instantaneously.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Mind Link
 

@@ -86,7 +86,7 @@ mechanic: >-
     * *Rank 3 (+12 Requisition WS):***Mobility Package** (Personal ground/atmospheric vehicle and heavy ordnance).
     * *Rank 4 (+16 Requisition WS):***Command Package** (Assigned patrol starship or operational base of operations).
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Benefit (Equipment)
 

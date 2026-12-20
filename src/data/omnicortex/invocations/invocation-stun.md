@@ -113,7 +113,7 @@ scaling: >-
   Psychic damage (overflowing into Health only once Vitality reaches 0 per
   LAW-10; voluntarily down-powerable per LAW-52).
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Stun (Mind Blast)
 

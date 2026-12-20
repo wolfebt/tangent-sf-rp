@@ -56,7 +56,7 @@ rules: >-
 
   **Notes:** Stacks with Inspiring Personality
 source_doc: operator/features/1.08.AbilityFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Motivating Persona
 

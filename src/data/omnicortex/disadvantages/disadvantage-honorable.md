@@ -1,7 +1,7 @@
 ---
 id: disadvantage-honorable
 v6_id: hindrance_honorable
-name: Honorable
+name: HONORABLE
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Mental & Psychological
@@ -89,9 +89,9 @@ modifiers:
 keywords: 'honorable, hindrance, penalty, general, inflexible, chivalry'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.MentalAndPsychological
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Honorable
+# HONORABLE
 
 **Category**: Hindrances & Disadvantages (Mental & Psychological)  
 **Disadvantage Type**: Personal Hindrance  

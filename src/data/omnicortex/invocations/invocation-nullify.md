@@ -97,7 +97,7 @@ scaling: >-
   * **Area Unraveling:** At **Stage 3 and higher**, can unravel active effects
   across a **10 ft (3 m) Radius** zone simultaneously.
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Nullify
 

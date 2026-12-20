@@ -133,7 +133,7 @@ rules: >-
   tier, though *Technologist* at personal TL 5 grants a **+2 insight bonus**
   when studying recovered TL 6 Precursor relics in that field).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Technologist
 

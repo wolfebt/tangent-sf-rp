@@ -51,7 +51,7 @@ mechanic: >-
   starvation, thirst, or hot/cold environmental exposure, and you can **hold
   your breath twice (2x)** as long as normal.
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Endurance
 

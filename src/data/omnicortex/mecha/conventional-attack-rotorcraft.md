@@ -54,9 +54,9 @@ negative_keywords: 'infantry-only, unmounted'
 description: >-
   A tandem-seat attack helicopter gunship sculpted with radar-absorbent stealth
   faceting (+4 Stealth against radar sensors). Significantly cheaper to
-  fabricate (WS 30 / 40,960 Cr, with LAW-35 -5 CR TL 2 conventional rotorcraft
-  variants at CR 25 \= 10,240 Cr) and acoustically quieter at tree-top hover
-  than roaring jet VTOLs, it excels at surprise anti-armor ambushes and frontier
+  fabricate (WS 30 / 40,960 Ꞓ, with LAW-35 -5 CR TL 2 conventional rotorcraft
+  variants at CR 25 \= 10,240 Ꞓ) and acoustically quieter at tree-top hover than
+  roaring jet VTOLs, it excels at surprise anti-armor ambushes and frontier
   counter-insurgency operations with guided missiles and a helmet-slaved
   chin-turret.
 mechanic: >-
@@ -65,7 +65,7 @@ mechanic: >-
   Tail Rotor | Crew: 2 | Craft CR: 30 (40,960 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.MilitaryAndAerospace
 ---
-A tandem-seat attack helicopter gunship sculpted with radar-absorbent stealth faceting (+4 Stealth against radar sensors). Significantly cheaper to fabricate (WS 30 / 40,960 Cr, with LAW-35 -5 CR TL 2 conventional rotorcraft variants at CR 25 \= 10,240 Cr) and acoustically quieter at tree-top hover than roaring jet VTOLs, it excels at surprise anti-armor ambushes and frontier counter-insurgency operations with guided missiles and a helmet-slaved chin-turret.
+A tandem-seat attack helicopter gunship sculpted with radar-absorbent stealth faceting (+4 Stealth against radar sensors). Significantly cheaper to fabricate (WS 30 / 40,960 Ꞓ, with LAW-35 -5 CR TL 2 conventional rotorcraft variants at CR 25 \= 10,240 Ꞓ) and acoustically quieter at tree-top hover than roaring jet VTOLs, it excels at surprise anti-armor ambushes and frontier counter-insurgency operations with guided missiles and a helmet-slaved chin-turret.
 
 
 

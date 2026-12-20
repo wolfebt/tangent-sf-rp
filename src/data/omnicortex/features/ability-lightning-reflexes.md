@@ -56,7 +56,7 @@ rules: >-
   bonuses stack (+2 per rank). Satisfies the base Save Feature prerequisite for
   *Superb Reflexes* and *Evasiveness (Reflex)*.
 source_doc: operator/features/1.08.AbilityFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Lightning Reflexes
 

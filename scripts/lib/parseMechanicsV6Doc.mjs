@@ -1,6 +1,6 @@
 /**
  * @file parseMechanicsV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for the 12 Mandatory Mechanical Normalization Rules
+ * @description Deterministic SSOT v6.310 parser for the 12 Mandatory Mechanical Normalization Rules
  * in `docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md` (queue Q-001).
  *
  * Joins Part I (Alignment & Summary Matrix Table, Rule 01–Rule 12) with Part II Section I

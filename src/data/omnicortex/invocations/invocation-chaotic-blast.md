@@ -73,12 +73,12 @@ keywords: >-
 negative_keywords: 'ordered shielding, precision calibration, sterile cleanroom, lawful restraint'
 description: >-
   Detonates a violent sphere of multicolored, discordant Cthonic/entropic energy
-  affecting biologicals and synthetics alike (Knowledge [Medicine] or Vocation
-  [Engineer] synergy when focused on a uniform target group).
+  affecting biologicals and synthetics alike (Medicine or Vocation [Engineer]
+  synergy when focused on a uniform target group).
 mechanic: >-
   Detonates a violent sphere of multicolored, discordant Cthonic/entropic energy
-  affecting biologicals and synthetics alike (Knowledge [Medicine] or Vocation
-  [Engineer] synergy when focused on a uniform target group).
+  affecting biologicals and synthetics alike (Medicine or Vocation [Engineer]
+  synergy when focused on a uniform target group).
 
 
   * **Potential Damage:** At full 20 ft (6 m) radius, deals **1d4 + 1d4 per Base
@@ -103,7 +103,7 @@ scaling: >-
   Round**, **5–6 = +1 extra Chaos damage die** (+1d4 or +1d6 matching burst
   area).
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Chaotic Blast
 
@@ -117,7 +117,7 @@ schema_version: v6.309
 **Resistance**: Reflex Save (2d10 + 2 + 2 x AGI against caster's Attune Save CR, Half Damage)
 
 ## Effect Description
-Detonates a violent sphere of multicolored, discordant Cthonic/entropic energy affecting biologicals and synthetics alike (Knowledge [Medicine] or Vocation [Engineer] synergy when focused on a uniform target group).
+Detonates a violent sphere of multicolored, discordant Cthonic/entropic energy affecting biologicals and synthetics alike (Medicine or Vocation [Engineer] synergy when focused on a uniform target group).
 
 ## Scaling & Tactical Mechanics
 * **Potential Damage:** At full 20 ft (6 m) radius, deals **1d4 + 1d4 per Base Entropy Stage (2d4–5d4) + 1d4 per learned Chaotic Blast Invocation Rank** Entropic / Chaos damage (or **1d6 + 1d6/Stage + 1d6/Rank** if voluntarily choked down to a 10–15 ft [3–4.5 m] **Small Area** burst).

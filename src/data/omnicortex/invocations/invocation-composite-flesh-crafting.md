@@ -63,7 +63,7 @@ duration: Instantaneous
 mechanic: >-
   Surgically and metaphysically reshapes biological tissues, adding gills, armor
   plating, or extra eyes.
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Flesh Crafting (Composite Invocation)
 

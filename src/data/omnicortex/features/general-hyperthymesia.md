@@ -47,7 +47,7 @@ mechanic: >-
   gaslighting as well as metaphysical memory alteration (such as *Mental —
   Memory Edit*) attempting to erase or rewrite your lived history.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Hyperthymesia
 

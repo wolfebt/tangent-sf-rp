@@ -93,7 +93,7 @@ mechanic: >-
   per Effective Rank** of raw stone, metal, timber, or composite bulk (*Matter
   Manipulation* in 1.07.Metaphysics Q-206).
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Versatile Item
 

@@ -110,7 +110,7 @@ scaling: >-
   restores corroded physical Armor DR at 1 DR per 5 SP mended up to original
   factory rating).
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Repair
 

@@ -51,7 +51,7 @@ mechanic: >-
   (1.07.Mechanics.TimeAndFocus Q-193) is improved by +1 per step.
     * **Mechanics (4-Step Meticulous Progression):** For every **+50% time** added to a non-rushed task, you gain a **+3 Bonus** (instead of the standard +2). Across all four canonical Meticulous time-extension steps in 1.07.Mechanics.TimeAndFocus, this scales cleanly as **+3 at +50% time (1.5x duration)**, **+6 at +100% time (2x duration)**, **+9 at +150% time (2.5x duration)**, and **+12 maximum at +200% time (3x duration)** (compared to the baseline +2 / +4 / +6 / +8 cap).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Meticulous
 

@@ -1,6 +1,6 @@
 /**
  * @file parseFactionV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for Chapter 1.04 Faction modules (`Q-118..Q-159`).
+ * @description Deterministic SSOT v6.310 parser for Chapter 1.04 Faction modules (`Q-118..Q-159`).
  * Extracts clean TL/ML/WS calibration, 20-SP skill packages, Free Faction Traits,
  * Recommended Features (-1 CP), full sociological profiles, and unabridged v6 Markdown bodies.
  */
@@ -453,7 +453,7 @@ function deriveRecommendedSkillsFromPackage(pkg = []) {
 }
 
 /**
- * Extracts a complete canonical SSOT v6.309 Faction record from a cached compendium doc entry.
+ * Extracts a complete canonical SSOT v6.310 Faction record from a cached compendium doc entry.
  */
 export function extractCanonicalFactionV6(entry, legacyMeta = null) {
   const cleanText = unescapeGdocMarkdown(entry.text || '');

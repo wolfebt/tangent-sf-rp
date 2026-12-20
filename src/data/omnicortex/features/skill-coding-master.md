@@ -51,7 +51,7 @@ mechanic: >-
   keep highest 2, stacking with *Computer Specialist*'s +2 bonus and *Digital
   Expert*'s halved execution time).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Coding Master
 

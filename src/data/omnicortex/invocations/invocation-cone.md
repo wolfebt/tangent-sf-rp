@@ -100,7 +100,7 @@ scaling: >-
   (18 m) cone footprint in **Difficult Terrain** (slick cryo-rime, slag embers,
   or acidic foam) for **1 Round per Stage**.
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Cone
 

@@ -53,7 +53,7 @@ rules: >-
   tissue damage from environmental hazards (such as standing on a superheated
   deckplate or leaking corrosive coolant).
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Nociceptor Dampening
 

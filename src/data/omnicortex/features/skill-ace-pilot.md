@@ -49,7 +49,7 @@ mechanic: >-
   pilot (superseding and replacing *Crack Pilot*'s +4 and +20% values rather
   than stacking cumulatively).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Ace Pilot
 

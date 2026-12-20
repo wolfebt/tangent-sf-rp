@@ -106,7 +106,7 @@ scaling: >-
   Stage** achieved (**+1 additional meal per learned Invocation Rank**;
   practitioners may voluntarily manifest fewer meals at base CR 10 per LAW-52).
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Conjure Sustenance
 

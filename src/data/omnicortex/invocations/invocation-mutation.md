@@ -39,10 +39,10 @@ area_text: Single Biological Creature
 duration: 1 Minute per Stage
 saving_throw: >-
   Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Negates if
-  unwilling; Knowledge [Medicine] Synergy applies)
+  unwilling; Medicine [Q-195] Synergy applies)
 resistance: >-
   Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Negates if
-  unwilling; Knowledge [Medicine] Synergy applies)
+  unwilling; Medicine [Q-195] Synergy applies)
 costs:
   cp: 1
   bp: 1
@@ -111,7 +111,7 @@ scaling: >-
   standard 1d6 + STR when allocating 2 CP of the Stage budget to a secondary
   natural weapon alongside utility adaptations).
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Mutation
 
@@ -122,7 +122,7 @@ schema_version: v6.309
 **Range**: Touch (5 ft / 1.5 m)  
 **Area**: Single Biological Creature  
 **Duration**: 1 Minute per Stage  
-**Resistance**: Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Negates if unwilling; Knowledge [Medicine] Synergy applies)
+**Resistance**: Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Negates if unwilling; Medicine [Q-195] Synergy applies)
 
 ## Effect Description
 Rapidly rewrites somatic tissue to sprout functional biological adaptations—such as aquatic gills, webbed digits, prehensile tails, climbing pads, or calcified bone-blades/claws.

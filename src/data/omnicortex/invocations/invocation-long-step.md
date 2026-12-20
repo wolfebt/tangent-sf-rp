@@ -106,7 +106,7 @@ scaling: >-
   Stage** (**+5 ft [1.5 m] per learned Long Step Invocation Rank**;
   down-powerable to a compact 15–30 ft [4.5–9 m] hop per LAW-52).
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Long Step
 

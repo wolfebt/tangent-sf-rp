@@ -99,7 +99,7 @@ scaling: |-
   * **Duration:** **1 Round per Stage**.
   * **Save CR Escalation:** Willpower Save CR increases by **+1 per Stage**.
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Confusion
 

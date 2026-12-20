@@ -16,7 +16,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["gear","core-rules","source-of-truth","augmentations","2.00.augmentations","mechanics"]
-updatedAt: "2026-12-20T07:56:34.928Z"
+updatedAt: "2026-12-20T10:35:07.212Z"
 costs:
   bp: 0
   credits: 0

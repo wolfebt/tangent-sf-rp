@@ -55,7 +55,7 @@ rules: >-
   prerequisite for the *Disarm*, *Feint*, *Trip*, and *Whirlwind Attack*
   tactical chains.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Combat Expertise
 

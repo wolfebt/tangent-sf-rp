@@ -52,7 +52,7 @@ rules: >-
   Save category (Reflex, Fortitude, or Willpower) in which the character already
   possesses Evasiveness, and may be purchased once per qualifying category.
 source_doc: operator/features/1.08.AbilityFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Improved Evasiveness
 

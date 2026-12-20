@@ -1,7 +1,7 @@
 ---
 id: disadvantage-humorless
 v6_id: hindrance_humorless
-name: Humorless
+name: HUMORLESS
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Social & Background
@@ -66,9 +66,9 @@ modifiers:
 keywords: 'humorless, hindrance, penalty, general, statement, literally'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.SocialAndBackground
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Humorless
+# HUMORLESS
 
 **Category**: Hindrances & Disadvantages (Social & Background)  
 **Disadvantage Type**: Personal Hindrance  

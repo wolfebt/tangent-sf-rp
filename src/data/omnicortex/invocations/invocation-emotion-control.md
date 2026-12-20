@@ -104,7 +104,7 @@ scaling: >-
   * **Morale Shift:** Imposes **+1 or -1 Morale modifier per Stage** to Attacks,
   Saves against fear/compulsion, and Social attitude checks.
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Emotion Control
 

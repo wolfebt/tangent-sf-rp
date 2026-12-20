@@ -54,7 +54,7 @@ rules: >-
   This feature acts as a **[Multiple]** selection. You must purchase it
   separately for Reflex, Fortitude, or Will.
 source_doc: operator/features/1.08.AbilityFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Evasiveness
 

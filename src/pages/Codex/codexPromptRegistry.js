@@ -31,13 +31,13 @@ import {
 import { TANGENT_AXIOMS_FULL, SSOT_VERSION } from '../../constants/tangentCanonicalAxioms.ts';
 
 /**
- * Shared immutable KV-cached system preamble for all 35 Codex dataset ingestion prompts (SSOT v6.309).
+ * Shared immutable KV-cached system preamble for all 35 Codex dataset ingestion prompts (SSOT v6.310).
  */
 export const CODEX_INGESTION_SYSTEM_PREAMBLE = `${TANGENT_AXIOMS_FULL}
 
 [CODEX INGESTION & DUAL-KEY COMPATIBILITY RULES (SSOT v${SSOT_VERSION})]:
 - Output strictly valid raw JSON with zero conversational wrappers, zero LaTeX ($...$), and zero ASCII-36 currency symbols (write Credits, Cr, MCr, BCr).
-- Emit canonical v6.309 field names alongside dual-key read aliases where requested: cp + costs.bp, craft_cr + craft_dc, penetration + ap, max_agi + max_dex, armor_domain + field_dr + shield_mp, and 9-digit twp + uwp.
+- Emit canonical v6.310 field names alongside dual-key read aliases where requested: cp + costs.bp, craft_cr + craft_dc, penetration + ap, max_agi + max_dex, armor_domain + field_dr + shield_mp, and 9-digit twp + uwp.
 - Visual prompts must adhere exclusively to 00.03 HI-FI INK (<4,000 chars, lowercase void black, zero 8k/16k/photorealism outside negative_keywords).`;
 
 /**
@@ -789,7 +789,7 @@ export const OMNICORTEX_DATASETS = [
     description: 'Parse raw psionics, metaphysics, invocations, and special abilities into structured JSON documents with 0-KP Essence cost, manifestation CR, and LAW-54 Overchannel Burn.',
     promptText: `# SYSTEM INSTRUCTIONS: OMNICORTEX INVOCATION PARSER
 
-**ROLE:** You are an expert data engineer and RPG rules architect for Tangent SF RP. Your task is to parse raw metaphysical and invocation documentation into strict JSON documents for the OMNICORTEX database (SSOT v6.309).
+**ROLE:** You are an expert data engineer and RPG rules architect for Tangent SF RP. Your task is to parse raw metaphysical and invocation documentation into strict JSON documents for the OMNICORTEX database (SSOT v6.310).
 
 **TASK:** Parse the provided text into a JSON array of objects adhering strictly to the schema below.
 
@@ -1263,7 +1263,7 @@ export const OMNICORTEX_DATASETS = [
 
 **PARSING HEURISTICS & RULES:**
 1. **Discrete Mechanical Fields:** Never combine damage and damage type into one string. damage is the canonical dice string (e.g. 2d10 or 2d6), damage_type is one of the 23 Canonical Damage Types.
-2. **Penetration & Dual-Key Compatibility:** Store Penetration rating in both penetration and ap; store Crafting CR in craft_cr, craft_dc, and design_dc; verify EUFT price via LAW-56.
+2. **Penetration, Dual-Key Compatibility & LAW-62 Material Calibration:** Store Penetration rating in both penetration and ap; store Crafting CR in craft_cr, craft_dc, and design_dc; verify EUFT price via LAW-56. When a LAW-62 material_profile is present, enforce Total_Pen = Innate_Type_Pen + max(Total_Mat_Pen, Edge_Upgrade_Pen) + Ammo_Pen with Hyper-Dense +2 at >= 1.90x RHA (15.0+ g/cm3) and Thermal Lance Base Pen 10.
 3. **No LaTeX:** Use plain text formulas.
 4. **Output Requirement:** Output ONLY the valid JSON block.
 
@@ -1435,7 +1435,7 @@ export const OMNICORTEX_DATASETS = [
 ]
 
 **PARSING HEURISTICS & RULES:**
-1. **Agility Limits & Shield MP (LAW-51):** max_agi (mirrored to max_dex) and mobility_penalty MUST be numbers. When field_dr > 0, compute shield_mp = 5 * field_dr * scale (1+ MP blocks Called Shot/Precision/Sneak/Crit riders).
+1. **Agility Limits, Shield MP (LAW-51) & LAW-62 RHA Calibration:** max_agi (mirrored to max_dex) and mobility_penalty MUST be numbers. When field_dr > 0, compute shield_mp = 5 * field_dr * scale (1+ MP blocks Called Shot/Precision/Sneak/Crit riders). For material_profile (99.Tech.Materials Q-309), anchor DR_RHA = 20 (alpha = 0.75), S_RHA = 20 SP (Unliving 0.5x, Broken <50% SP halves DR), and use Aramid Ballistic Weave (never Kevlar per LAW-36).
 2. **Exact Coverage & Armor Domain:** coverage must be Partial, Standard, Sealed, Reinforced, or Bulwark; armor_domain must be Bio, Cyber, Meta, or Wearable (Cross-Domain Diminishing Returns = Highest + ceil(Other/5)).
 3. **Output Requirement:** Output ONLY the valid JSON block.
 
@@ -1586,7 +1586,7 @@ export const OMNICORTEX_DATASETS = [
 
 **PARSING HEURISTICS & RULES:**
 1. **LAW-57 Two-Class Tier 2 Mounts & 14-Tier Garaging:** Mecha usable mounts = 5 * Scale split between Class A Hull-Envelope (k * Scale) and Class B Discrete (0M core/cockpit/drive & 0M Ready Drums). Garaging footprint follows 14-tier scaling (0M locker, 0.5M Small, 1M = 1x Scale Medium to Mega Colossal 320M). Keep sockets.tier = 'Hardpoint' for UI compatibility.
-2. **Pre-Calculated Durability:** Structure Points (sp) and Damage Resistance (dr) are pre-calculated table numbers (never double-multiply).
+2. **Pre-Calculated SP & LAW-61 Linear Scale DR/Shield/Pen:** Structure Points (sp) are pre-calculated table numbers (never double-multiply). Per LAW-61, armor_dr = Base Plating DR * Scale (sub-Medium min 1 if Base > 0), shield_dr = Base Field DR * Scale, shield_mp = 5 * Scaled Field DR, shield_regen = Base Regen * Scale, and weapon_penetration = Base Pen * Scale (Thermal Lance Base Pen 10). Class A Hull-Envelope systems add Standalone EUFT * Scale (Class B hardpoints add 1x).
 3. **Output Requirement:** Output ONLY the valid JSON block.
 
 **INPUT TEXT:**
@@ -1710,7 +1710,7 @@ export const OMNICORTEX_DATASETS = [
 ]
 
 **PARSING HEURISTICS & RULES:**
-1. **Module Capacity & Two-Tier 20% Mobile Architecture Tax (Q-303):** Facility modules are counted in sockets.max with tier 'Module'. Mobile architectures apply max(0.5 Mounts [0.05 Modules], 20%) below 1.0 Module vs ceil(20% Modules, min 1.0 Module) at 1.0+ Modules, plus 2% annual upkeep; Disconnected Modules price separately from Shell CR.
+1. **Module Capacity, LAW-60 Mobile Tax & LAW-61 Multi-Story Envelopes (Q-303):** Facility modules are counted in sockets.max with tier 'Module'. Bare Civil Walls retain flat TL 0-5 DR (2/6/8/12/18/25), while Military Armor Plating scales by Footprint Scale (Bulwark +5 * Footprint Scale). On Multi-Story structures (stories > 1), Envelope Scale = Footprint Scale * Stories multiplies Envelope Mounts, shield_mp (5 * Scaled Field DR * Stories), Regen, and Class A Credits. Mobile architectures apply mutually exclusive 20% Mobile Tax (max(0.5 Mounts [0.05 Modules], 20%) below 1.0 Module vs ceil(20% Modules, min 1.0 Module) at 1.0+ Modules OR +20% Civil Undercarriage credits, never both), plus 2% annual upkeep; Disconnected Modules price separately from Shell CR.
 2. **Output Requirement:** Output ONLY the valid JSON block.
 
 **INPUT TEXT:**

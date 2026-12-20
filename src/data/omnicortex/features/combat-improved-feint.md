@@ -63,7 +63,7 @@ rules: >-
   to Defense against your next strike—and still execute your primary strike at
   +0 (plus any eligible follow-up iterative strikes) in the very same round.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Improved Feint
 

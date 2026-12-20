@@ -102,7 +102,7 @@ scaling: >-
   **10 ft (3 m) Radius Null-Resonance (Anti-Meta) Zone** (ML 0 suppression) for
   **1 Round** (+1 Round at Stage 6).
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Dispel Meta (Dispel Magic)
 

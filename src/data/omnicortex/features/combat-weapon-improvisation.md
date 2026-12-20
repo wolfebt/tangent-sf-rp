@@ -56,7 +56,7 @@ rules: >-
   workshop/shipboard clutter into effective weaponry without dedicated
   weapon-group kit when disarmed, undercover, or stripped of standard arms.
 source_doc: operator/features/1.08.CombatFeatures.D_W
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Weapon Improvisation
 

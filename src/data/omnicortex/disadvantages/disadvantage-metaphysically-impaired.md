@@ -1,9 +1,9 @@
 ---
 id: disadvantage-metaphysically-impaired
 v6_id: hindrance_metaphysically_impaired_low_meta
-name: Metaphysically Impaired (Low Meta)
+name: METAPHYSICALLY IMPAIRED (LOW META)
 aliases:
-  - Metaphysically Impaired
+  - METAPHYSICALLY IMPAIRED
 category: disadvantages
 disadvantage_type: Choice-Bank Hindrance (Cap-Exempt)
 domain: Mental & Psychological
@@ -109,9 +109,9 @@ keywords: >-
   psychological, metaphysically, impaired, meta
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.MentalAndPsychological
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Metaphysically Impaired (Low Meta)
+# METAPHYSICALLY IMPAIRED (LOW META)
 
 **Category**: Hindrances & Disadvantages (Mental & Psychological)  
 **Disadvantage Type**: Choice-Bank Hindrance (Cap-Exempt)  

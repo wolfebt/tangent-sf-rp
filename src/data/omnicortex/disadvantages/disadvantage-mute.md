@@ -1,7 +1,7 @@
 ---
 id: disadvantage-mute
 v6_id: hindrance_mute
-name: Mute
+name: MUTE
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Physical
@@ -44,7 +44,7 @@ buyoff_rule: >-
   Telepathy (3 CP Special Feature in Q-217, 100–500 ft [30–150 m] mental speech
   to aware, willing minds) enables silent mental communication with teammates,
   though Vocal Invocation components (Q-206) remain barred unless vocal
-  synthesis/regeneration is bought off (EUFT Cr/WS + 2 AP per LAW-13).
+  synthesis/regeneration is bought off (EUFT Ꞓ/WS + 2 AP per LAW-13).
 rules: >-
   LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP
   cumulative creation bonus (+15 CP solely in tragic campaigns); post-creation
@@ -60,7 +60,7 @@ rules: >-
   100–500 ft [30–150 m] mental speech to aware, willing minds) enables silent
   mental communication with teammates, though Vocal Invocation components
   (Q-206) remain barred unless vocal synthesis/regeneration is bought off (EUFT
-  Cr/WS + 2 AP per LAW-13).
+  Ꞓ/WS + 2 AP per LAW-13).
 modifiers:
   - target: Communicate with allies
     type: skill
@@ -72,17 +72,12 @@ modifiers:
     value: -217
     mode: penalty
     description: '-217 to NPCs'
-  - target: CP solely in tragic campaigns
-    type: skill
-    value: 15
-    mode: inherent
-    description: +15 to CP solely in tragic campaigns
 keywords: 'mute, hindrance, penalty, general, lacking, biological'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.Physical
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Mute
+# MUTE
 
 **Category**: Hindrances & Disadvantages (Physical)  
 **Disadvantage Type**: Personal Hindrance  
@@ -100,4 +95,4 @@ LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP cumulative 
 
 **Field Mitigation:** Line-of-sight tactical hand-signaling or one-handed wrist-datapad text entry (consumes an action on the LAW-45 7-action successive line during combat).
 
-**Permanent Buy-Off (LAW-24):** Telepathy (3 CP Special Feature in Q-217, 100–500 ft [30–150 m] mental speech to aware, willing minds) enables silent mental communication with teammates, though Vocal Invocation components (Q-206) remain barred unless vocal synthesis/regeneration is bought off (EUFT Cr/WS + 2 AP per LAW-13).
+**Permanent Buy-Off (LAW-24):** Telepathy (3 CP Special Feature in Q-217, 100–500 ft [30–150 m] mental speech to aware, willing minds) enables silent mental communication with teammates, though Vocal Invocation components (Q-206) remain barred unless vocal synthesis/regeneration is bought off (EUFT Ꞓ/WS + 2 AP per LAW-13).

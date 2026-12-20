@@ -49,7 +49,7 @@ mechanic: >-
   You may make all Bluff and Diplomacy checks with Advantage (rolling 2d10 +
   1d10 and keeping the highest 2 dice).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Platinum Personality
 

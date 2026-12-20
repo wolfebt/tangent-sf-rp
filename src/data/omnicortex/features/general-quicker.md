@@ -51,7 +51,7 @@ mechanic: >-
   / 16 m**, replacing the +10 ft / +3 m from *Quick*) and **+2 total to
   Initiative** (LAW-29). Unlocks *Quickest*.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Quicker
 

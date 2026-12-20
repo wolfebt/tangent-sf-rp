@@ -63,7 +63,7 @@ mechanic: >-
   and **Expression (Legerdemain)** checks (1.07.Social.Expression), and gain a
   **+4 Bonus** to **Stealth** checks (1.07.Physical).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Stealthy
 

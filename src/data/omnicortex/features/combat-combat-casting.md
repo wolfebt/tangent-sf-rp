@@ -60,7 +60,7 @@ mechanic: >-
   (2d10 + WIS + Attune Rank + 4 per LAW-44 and 1.07.Metaphysics) made to
   maintain sustained Invocations or prevent disruption when taking damage.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Combat Casting
 

@@ -68,7 +68,7 @@ mechanic: >-
   with your normal Static or Active Defense (with Defender Winning All Ties per
   LAW-06).
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Defensive Combat Training
 

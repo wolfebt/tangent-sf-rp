@@ -95,7 +95,7 @@ scaling: >-
   at Stage 1, 20% at Stage 2, 25% at Stage 3, 30% at Stage 4, capped at **35% at
   Stage 5 and higher**; does not stack with Total Concealment).
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Blur
 

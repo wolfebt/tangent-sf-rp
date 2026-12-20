@@ -51,7 +51,7 @@ mechanic: >-
   Movement Speed with 0 penalty** (eliminating the standard -5 check penalty or
   1/2 speed reduction normally imposed for active tracking on the move).
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Tracker
 

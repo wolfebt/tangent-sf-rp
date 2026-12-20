@@ -1,7 +1,7 @@
 ---
 id: disadvantage-obligation
 v6_id: hindrance_obligation
-name: Obligation
+name: OBLIGATION
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Social & Background
@@ -89,9 +89,9 @@ modifiers:
 keywords: 'obligation, hindrance, penalty, general, contractual, feudal'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.SocialAndBackground
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Obligation
+# OBLIGATION
 
 **Category**: Hindrances & Disadvantages (Social & Background)  
 **Disadvantage Type**: Personal Hindrance  

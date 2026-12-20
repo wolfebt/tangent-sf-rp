@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.humans.danai","mechanics"]
-updatedAt: "2026-12-20T07:56:34.587Z"
+updatedAt: "2026-12-20T10:35:06.877Z"
 costs:
   bp: 0
   credits: 0

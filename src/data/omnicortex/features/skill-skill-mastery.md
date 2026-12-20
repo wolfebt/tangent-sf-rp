@@ -57,7 +57,7 @@ mechanic: >-
   combat (1.07.Mechanics.TimeAndFocus Q-193).
     * **LAW-06 & LAW-45 Combat Calibration:** Applies to non-attack technical, traversal, perception, medical, and operational skill checks performed during combat (still applying any applicable **LAW-45** -5 to -30 successive action penalty if coupled as a 2nd through 7th action in the round); opposed combat Attack (Strike) rolls and Active Defense rolls are always rolled dynamically on 2d10.
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Skill Mastery
 

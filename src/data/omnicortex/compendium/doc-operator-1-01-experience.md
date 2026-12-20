@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","character_creation","1.01.experience","mechanics"]
-updatedAt: "2026-12-20T07:56:34.523Z"
+updatedAt: "2026-12-20T10:55:49.225Z"
 costs:
   bp: 0
   credits: 0
@@ -44,7 +44,7 @@ sockets:
 
 * **Consolidation Queue ID:** Q-014 (`[CORE MODULE — CLEAN EDITION]` — `Tangent SFRP v1.0/operator/character_creation/1.01.Experience`)  
 * **Parent Chapter Hub:** [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit)  
-* **Canonical Formula & Errata Authority:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetypes)  
+* **Canonical Formula & Errata Authority:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetypes)  
 * **Companion Cross-References:** [1.01.Attributes](https://docs.google.com/document/d/1a3Yn21-bvpa1EH6uMJODTaIQ79A6YTkZlfpeE9ZSIFc/edit) · [1.01.VitalityHealthStructure](https://docs.google.com/document/d/1Lc0Ss-SZLnwu29d23cx89NXtzux5YLjzxdU0ONnRS5Q/edit) · [1.01.Karma](https://docs.google.com/document/d/17L3kQWg1uSY7PW81_1PbQHsH2Kq2DFm8ftDwdarUMnc/edit) · [1.01.RestAndDying](https://docs.google.com/document/d/1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA/edit) · [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) · [1.07.Mechanics.Specialization](https://docs.google.com/document/d/17eBeZumKO-iLADA-ULiT74NWRQMXr96pq2kdTDK1afM/edit) · [1.07.Mechanics.Learning](https://docs.google.com/document/d/1SwyIvn0Hs_HhRUtWe_MAoVPC6m6CpDp-3gJ7dbMBdDw/edit) · [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) · [99\. MODULAR CHARACTER MATRIX](https://docs.google.com/document/d/1MleFCRMsm2K2wolfasOz7aJDduDK124m4WUgw8h-aNc/edit) · [99.Character.ModuleA.TierChassis](https://docs.google.com/document/d/1NAaSiijXqoawBd7jWFOQLvga7S6FFLX2AfKEqG5fgbk/edit)  
 * **Focus Statement:** Complete campaign progression rules for **Award Points (`1 AP = 1 CP`)**, the **`+1` Increment & AP Banking Rule**, **Downtime Study Period Integration**, **Story Awards (Chapter Completion & Worthy Goals/Villains)**, **Session Awards (Focused on Game & Roleplaying in Character)**, **Epic Actions (1–5 AP)**, and the **Unified 21-Tier (Tiers 0–20) Power Scale & Tier Chassis Table (Under 50 CP to 525+ CP, Tier 5 Operator Baseline at 150 CP, Tier 9 Vanguard at 250 CP)**.
 

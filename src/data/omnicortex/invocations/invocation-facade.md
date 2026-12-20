@@ -91,7 +91,7 @@ mechanic: >-
   and does not hold up to physical or tactile inspection (automatic disbelief
   upon direct touch).
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Facade
 

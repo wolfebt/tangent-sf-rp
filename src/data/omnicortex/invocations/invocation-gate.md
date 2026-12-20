@@ -114,7 +114,7 @@ scaling: >-
   Stage** (accommodating Large through Gargantuan vehicles or squads per 1.10
   SCALING Q-222).
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Gate
 

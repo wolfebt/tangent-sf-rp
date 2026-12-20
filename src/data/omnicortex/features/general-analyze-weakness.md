@@ -64,7 +64,7 @@ rules: >-
   This bonus persists for the duration of the encounter or until the target
   successfully breaks your line of sight for more than 1 minute.
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Analyze Weakness
 

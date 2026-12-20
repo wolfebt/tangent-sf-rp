@@ -1,7 +1,7 @@
 ---
 id: disadvantage-adversary
 v6_id: hindrance_adversary
-name: Adversary
+name: ADVERSARY
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Social & Background
@@ -136,9 +136,9 @@ modifiers:
 keywords: 'adversary, hindrance, penalty, general, individual, powerful'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.SocialAndBackground
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Adversary
+# ADVERSARY
 
 **Category**: Hindrances & Disadvantages (Social & Background)  
 **Disadvantage Type**: Personal Hindrance  

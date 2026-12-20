@@ -102,7 +102,7 @@ scaling: >-
   * **Structural Hardness:** Grants the sealed barrier **+10 Structural Hardness
   / DR per Stage**.
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Molecular Seal (Arcane Lock)
 

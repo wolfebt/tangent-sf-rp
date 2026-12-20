@@ -55,8 +55,8 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   An advanced military Special Operations interceptor submarine (Huge 250 SP, WS
-  40 / 655,360 Cr) that ejects high-pressure gas from its nosecone to envelop
-  the entire hull inside a low-friction supercavitation gas bubble, rocketing
+  40 / 655,360 Ꞓ) that ejects high-pressure gas from its nosecone to envelop the
+  entire hull inside a low-friction supercavitation gas bubble, rocketing
   underwater at aircraft velocities (60 ft / 20 m base x 5 Huge scale \= 300 ft
   / 100 m combat pace, or supersonic transit dash). Because the roaring gas
   bubble deafens external hydrophones, the vessel is completely sonar-blind
@@ -69,7 +69,7 @@ mechanic: >-
   (655,360 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-An advanced military Special Operations interceptor submarine (Huge 250 SP, WS 40 / 655,360 Cr) that ejects high-pressure gas from its nosecone to envelop the entire hull inside a low-friction supercavitation gas bubble, rocketing underwater at aircraft velocities (60 ft / 20 m base x 5 Huge scale \= 300 ft / 100 m combat pace, or supersonic transit dash). Because the roaring gas bubble deafens external hydrophones, the vessel is completely sonar-blind while moving at supercavitating speed and must throttle down to stationary or conventional cruise to reacquire sonar bearings (Tech Perception).
+An advanced military Special Operations interceptor submarine (Huge 250 SP, WS 40 / 655,360 Ꞓ) that ejects high-pressure gas from its nosecone to envelop the entire hull inside a low-friction supercavitation gas bubble, rocketing underwater at aircraft velocities (60 ft / 20 m base x 5 Huge scale \= 300 ft / 100 m combat pace, or supersonic transit dash). Because the roaring gas bubble deafens external hydrophones, the vessel is completely sonar-blind while moving at supercavitating speed and must throttle down to stationary or conventional cruise to reacquire sonar bearings (Tech Perception).
 
 
 

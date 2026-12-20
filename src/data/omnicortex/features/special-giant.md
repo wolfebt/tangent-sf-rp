@@ -77,7 +77,7 @@ mechanic: >-
   **-2 Size Combat Modifier** to **Defense** and **Strike**, and **-4 Size
   Penalty** to **Stealth**.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Giant
 

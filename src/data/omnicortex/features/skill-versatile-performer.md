@@ -62,7 +62,7 @@ mechanic: >-
   your qualifying Rank 6+ Performance skill.
     * **Sheet & Ledger Governance (LAW-50):** All chosen Virtual Performance mediums are noted **strictly under the *Versatile Performer* Feature entry** without changing your actual 1.07 SKILLS skill listings (conferring 0 additional **RIP-081** Secondary Trade Synergy Starting Wealth bonuses and never satisfying permanent Base Skill Rank prerequisites).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Versatile Performer
 

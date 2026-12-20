@@ -57,7 +57,7 @@ rules: >-
   broader institutional sway; may be held separately across distinct
   organizations.
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Benefit (Status)
 

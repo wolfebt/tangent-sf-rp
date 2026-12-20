@@ -101,7 +101,7 @@ scaling: >-
   * **Duration:** Persists during active Concentration plus **1 additional Round
   per Stage** (+1 Round per 2 Invocation Ranks) after ending Concentration.
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Storm
 

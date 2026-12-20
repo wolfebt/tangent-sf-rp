@@ -104,7 +104,7 @@ scaling: >-
   potency tier and identifies the specific **Metafocus Discipline and
   Specialization** (Dimension, Energy, Entropy, Illusion, Matter, or Mental).
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Detection
 

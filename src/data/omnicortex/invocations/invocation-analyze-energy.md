@@ -90,7 +90,7 @@ scaling: >-
   output/MP/capacitor magnitude, and **Stage 3 and higher** trace the emitter
   origin, harmonic modulation signature, and remaining duration.
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Analyze Energy
 

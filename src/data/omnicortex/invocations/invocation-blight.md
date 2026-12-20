@@ -88,15 +88,15 @@ description: >-
   non-sentient plant cover, rots unsealed organic rations, and fouls open water.
   Playable sentient botanical Thorn (1.03.Thorn) Operators (Q-113, RIP-067) and
   biomorphic Auluran gear are never automatically destroyed like mundane
-  brush—they roll standard Fortitude Saves against the pulse (Knowledge
-  [Medicine] synergy applies).
+  brush—they roll standard Fortitude Saves against the pulse (Medicine synergy
+  applies).
 mechanic: >-
   Radiates a gray-green wave of entropic desiccation that instantly withers
   non-sentient plant cover, rots unsealed organic rations, and fouls open water.
   Playable sentient botanical **Thorn** (1.03.Thorn) Operators (Q-113, RIP-067)
   and biomorphic Auluran gear are **never** automatically destroyed like mundane
-  brush—they roll standard **Fortitude Saves** against the pulse (Knowledge
-  [Medicine] synergy applies).
+  brush—they roll standard **Fortitude Saves** against the pulse (Medicine
+  synergy applies).
 
 
   * **Area:** Radius expands to **20 ft (6 m) x Stage** (or may be voluntarily
@@ -117,7 +117,7 @@ scaling: >-
   living biological and sentient botanical creatures in the zone (or **1d6 +
   1d6/Stage + 1d6/Rank** when choked to up to 15 ft / 4.5 m).
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Blight
 
@@ -131,7 +131,7 @@ schema_version: v6.309
 **Resistance**: Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Half Damage; negates ration/water spoilage in sealed containers)
 
 ## Effect Description
-Radiates a gray-green wave of entropic desiccation that instantly withers non-sentient plant cover, rots unsealed organic rations, and fouls open water. Playable sentient botanical **Thorn** (1.03.Thorn) Operators (Q-113, RIP-067) and biomorphic Auluran gear are **never** automatically destroyed like mundane brush—they roll standard **Fortitude Saves** against the pulse (Knowledge [Medicine] synergy applies).
+Radiates a gray-green wave of entropic desiccation that instantly withers non-sentient plant cover, rots unsealed organic rations, and fouls open water. Playable sentient botanical **Thorn** (1.03.Thorn) Operators (Q-113, RIP-067) and biomorphic Auluran gear are **never** automatically destroyed like mundane brush—they roll standard **Fortitude Saves** against the pulse (Medicine synergy applies).
 
 ## Scaling & Tactical Mechanics
 * **Area:** Radius expands to **20 ft (6 m) x Stage** (or may be voluntarily choked down to 10–15 ft [3–4.5 m] **Small Area** for **d6** dice and precision control).

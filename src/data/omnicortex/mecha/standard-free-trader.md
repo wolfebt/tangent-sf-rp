@@ -55,7 +55,7 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   A blocky, slab-sided 200-metric-ton (220-short-ton, Colossal 1,000 SP)
-  utilitarian merchant hull (WS 45 / CR 45 \= 2,621,440 Cr canonical shipyard
+  utilitarian merchant hull (WS 45 / CR 45 \= 2,621,440 Ꞓ canonical shipyard
   baseline) engineered around standardized external and internal 10-ton Cargo
   Modules (Vocation [Transporter] & Knowledge [Logistics]). Slow in sublight
   maneuvers and lightly armed or unshielded in stock trim, it relies on
@@ -67,7 +67,7 @@ mechanic: >-
   Maneuver | Crew: 1 | Craft CR: 45 (2,621,440 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.MilitaryAndAerospace
 ---
-A blocky, slab-sided 200-metric-ton (220-short-ton, Colossal 1,000 SP) utilitarian merchant hull (WS 45 / CR 45 \= 2,621,440 Cr canonical shipyard baseline) engineered around standardized external and internal 10-ton Cargo Modules (Vocation [Transporter] & Knowledge [Logistics]). Slow in sublight maneuvers and lightly armed or unshielded in stock trim, it relies on patrolled core-world trade lanes and serves as the ubiquitous heavy long-haul freight rig of interstellar commerce.
+A blocky, slab-sided 200-metric-ton (220-short-ton, Colossal 1,000 SP) utilitarian merchant hull (WS 45 / CR 45 \= 2,621,440 Ꞓ canonical shipyard baseline) engineered around standardized external and internal 10-ton Cargo Modules (Vocation [Transporter] & Knowledge [Logistics]). Slow in sublight maneuvers and lightly armed or unshielded in stock trim, it relies on patrolled core-world trade lanes and serves as the ubiquitous heavy long-haul freight rig of interstellar commerce.
 
 
 

@@ -57,7 +57,7 @@ rules: >-
   executing *Precision Strike* (2x/3x/4x in 1.08.CombatFeatures.D_W) or scoring
   a 2x Critical Hit.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Combat Specialist
 

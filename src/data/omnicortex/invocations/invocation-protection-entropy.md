@@ -97,7 +97,7 @@ scaling: >-
 
   * **Duration:** **10 Minutes per Stage** (+5 Minutes per Invocation Rank).
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Protection
 

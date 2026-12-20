@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","source-of-truth","1.08 features","mechanics"]
-updatedAt: "2026-12-20T07:56:34.890Z"
+updatedAt: "2026-12-20T10:55:49.220Z"
 costs:
   bp: 0
   credits: 0
@@ -43,7 +43,7 @@ sockets:
 # ***1.08 FEATURES***
 
 * **Compendium Classification:** Queue Item Q-207 (`[CHAPTER HUB — CLEAN EDITION]`) — Volume I: The Operator's Manual, Chapter 1.08 FEATURES  
-* **Compendium Root:**[Tangent SFRP v1.0](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| Optional 80-CP Suggested Archetype Guidance Package (LAW-58) \[+ 70 CP Customization\] OR 150 CP Concept-Driven Free-Build)  
+* **Compendium Root:**[Tangent SFRP v1.0](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| Optional 80-CP Suggested Archetype Guidance Package (LAW-58) \[+ 70 CP Customization\] OR 150 CP Concept-Driven Free-Build)  
 * **Pinned Mechanical & Aesthetic Authorities:**[00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) \| [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03) \| Source A ([1.08 FEATURES.md](https://drive.google.com/file/d/15a9HgwhxMTZVf1vR3ovie2IMu4Uf_dHp/view)) \| Source B ([Codex 1.08 FEATURES](https://docs.google.com/document/d/1sSXybfCpspSaGg1DpaYNoBTEeCGvCyEAuIC-EAPSxiM/edit))  
 * **Master Queue & Errata Reference:**[00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit) and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
 * **Volume I Companion Hubs:**[1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit) (Q-004) \| [1.02 ARCHETYPES](https://docs.google.com/document/d/1iBQfvuKzAmL7JBWbYlK6MgLV8a41R9nJnTornzRSvAI/edit) (Q-015) \| [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (Q-186) \| [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit) (Q-218)  

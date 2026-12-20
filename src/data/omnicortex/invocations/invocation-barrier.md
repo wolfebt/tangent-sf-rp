@@ -110,7 +110,7 @@ scaling: >-
   * **Size:** Total contiguous wall length increases by **+10 ft (3 m) per
   Stage**.
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Barrier
 

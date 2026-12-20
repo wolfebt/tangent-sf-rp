@@ -54,7 +54,7 @@ mechanic: >-
   *Awakened* requirement for *Attune* and the 12 *Discipline Focus* skills in
   1.08.DisciplineFeatures Q-211).
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Jack-of-all-trades
 

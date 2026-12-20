@@ -1,7 +1,7 @@
 ---
 id: disadvantage-social-issues
 v6_id: hindrance_social_issues
-name: Social Issues
+name: SOCIAL ISSUES
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Social & Background
@@ -141,9 +141,9 @@ modifiers:
 keywords: 'social issues, hindrance, penalty, general, severe, social'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.SocialAndBackground
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Social Issues
+# SOCIAL ISSUES
 
 **Category**: Hindrances & Disadvantages (Social & Background)  
 **Disadvantage Type**: Personal Hindrance  

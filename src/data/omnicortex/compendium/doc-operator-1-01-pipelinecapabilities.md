@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","character_creation","1.01.pipelinecapabilities","mechanics"]
-updatedAt: "2026-12-20T07:56:34.510Z"
+updatedAt: "2026-12-20T10:55:49.227Z"
 costs:
   bp: 0
   credits: 0
@@ -45,7 +45,7 @@ sockets:
 ## ***CAPABILITIES, VITALITY & LOADOUT (1.01.PIPELINECAPABILITIES)***
 
 * **Queue ID & Roster Tag:** Q-006 \| \[CORE MODULE — CLEAN EDITION\]  
-* **Compendium Location:** [Tangent SFRP v1.0](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [operator/](https://drive.google.com/drive/folders/109K_I7o5DR2hs828GwaiDMdxCcEPpr0m) / [character\_creation/](https://drive.google.com/drive/folders/1BHoc07oUDNnTeNg_Ij-y2Mu9cPZahDia) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetypes)  
+* **Compendium Location:** [Tangent SFRP v1.0](https://drive.google.com/drive/folders/1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3) / [operator/](https://drive.google.com/drive/folders/109K_I7o5DR2hs828GwaiDMdxCcEPpr0m) / [character\_creation/](https://drive.google.com/drive/folders/1BHoc07oUDNnTeNg_Ij-y2Mu9cPZahDia) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetypes)  
 * **Parent Chapter Hub & Baseline Authority:** [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit) (Q-004) \| [1.01.PipelineIdentity](https://docs.google.com/document/d/1VbbE0iTE7svdiHpk3NFC4kKhHbUR_bgrzj81L9qWA3w/edit) (Q-005) \| [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) \| [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  
 * **Focus Statement:** Step-by-step Operator creation rules for **Technology & Metafocus Levels (Baseline TL 3 & ML 3, Max Playable Cap TL 5 & ML 5\)**, **Dual-Track Vitality vs. Health & Synthetic Structure (SP) Pools (Base 30 / 60 SP, \+5/CP, Zero Stamina Scaling)**, **Personal Hindrances (+10 CP Cap)**, **Recommended Features (3 CP / 2 CP)**, **Skills (1 CP per Rank, Creation Cap Rank 11\)**, and **Augmentations (LAW-13 Straight CP \+ Mandatory Credit/Wealth Cost)**, complete with the Xy'larra capabilities walkthrough.
 

@@ -98,11 +98,10 @@ mechanic: >-
   5 per Base Dimension Stage achieved** (plus **+1 CR micro-step per 2 learned
   Invocation Ranks**). Under canonical EUFT Base 5-CR Valuation (Value = 10 x
   4^[CR / 5] in 2.00 ECONOMATRIX Q-223), maximum single-object value scales
-  deterministically as: **Stage 1 (CR 5) = 40 Credits**, **Stage 2 (CR 10) = 160
-  Credits**, **Stage 3 (CR 15) = 640 Credits**, **Stage 4 (CR 20) = 2,560
-  Credits**, **Stage 5 (CR 25) = 10,240 Credits**, and **Stage 6 (CR 30) =
-  40,960 Credits** (with voluntary down-powering to lower Stage ceilings per
-  LAW-52).
+  deterministically as: **Stage 1 (CR 5) = 40 Ꞓ**, **Stage 2 (CR 10) = 160 Ꞓ**,
+  **Stage 3 (CR 15) = 640 Ꞓ**, **Stage 4 (CR 20) = 2,560 Ꞓ**, **Stage 5 (CR 25)
+  = 10,240 Ꞓ**, and **Stage 6 (CR 30) = 40,960 Ꞓ** (with voluntary down-powering
+  to lower Stage ceilings per LAW-52).
 
   * **Tech Level (TL) & Craft Familiarity:** Conjured objects default to at or
   below the practitioner's **Personal Tech Level (TL)**
@@ -110,20 +109,19 @@ mechanic: >-
   CR per TL step above Personal TL). Simple solid tools (crowbars, rope, wedges,
   shields) require no technical skill, whereas articulated electronics, weapons,
   medical instruments, or chemical compounds (TL 3+) require matching
-  1.07.Mental.Knowledge.N_T (*Knowledge [Technology]*, Q-197) or **Vocation**
-  craft familiarity to manifest as working devices rather than inert solid
-  mockups. Temporary dimensional matter evaporates cleanly at expiration and
-  carries 0 Cr resale value.
+  1.07.Mental.Core (Technology, Q-195) or **Vocation** craft familiarity to
+  manifest as working devices rather than inert solid mockups. Temporary
+  dimensional matter evaporates cleanly at expiration and carries 0 Ꞓ resale
+  value.
 scaling: >-
   * **EUFT Valuation Ceiling:** Maximum Item Craft/Purchase CR Equivalent = **CR
   5 per Base Dimension Stage achieved** (plus **+1 CR micro-step per 2 learned
   Invocation Ranks**). Under canonical EUFT Base 5-CR Valuation (Value = 10 x
   4^[CR / 5] in 2.00 ECONOMATRIX Q-223), maximum single-object value scales
-  deterministically as: **Stage 1 (CR 5) = 40 Credits**, **Stage 2 (CR 10) = 160
-  Credits**, **Stage 3 (CR 15) = 640 Credits**, **Stage 4 (CR 20) = 2,560
-  Credits**, **Stage 5 (CR 25) = 10,240 Credits**, and **Stage 6 (CR 30) =
-  40,960 Credits** (with voluntary down-powering to lower Stage ceilings per
-  LAW-52).
+  deterministically as: **Stage 1 (CR 5) = 40 Ꞓ**, **Stage 2 (CR 10) = 160 Ꞓ**,
+  **Stage 3 (CR 15) = 640 Ꞓ**, **Stage 4 (CR 20) = 2,560 Ꞓ**, **Stage 5 (CR 25)
+  = 10,240 Ꞓ**, and **Stage 6 (CR 30) = 40,960 Ꞓ** (with voluntary down-powering
+  to lower Stage ceilings per LAW-52).
 
   * **Tech Level (TL) & Craft Familiarity:** Conjured objects default to at or
   below the practitioner's **Personal Tech Level (TL)**
@@ -131,12 +129,12 @@ scaling: >-
   CR per TL step above Personal TL). Simple solid tools (crowbars, rope, wedges,
   shields) require no technical skill, whereas articulated electronics, weapons,
   medical instruments, or chemical compounds (TL 3+) require matching
-  1.07.Mental.Knowledge.N_T (*Knowledge [Technology]*, Q-197) or **Vocation**
-  craft familiarity to manifest as working devices rather than inert solid
-  mockups. Temporary dimensional matter evaporates cleanly at expiration and
-  carries 0 Cr resale value.
+  1.07.Mental.Core (Technology, Q-195) or **Vocation** craft familiarity to
+  manifest as working devices rather than inert solid mockups. Temporary
+  dimensional matter evaporates cleanly at expiration and carries 0 Ꞓ resale
+  value.
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Create Object
 
@@ -153,5 +151,5 @@ schema_version: v6.309
 Manifests functional equipment, tools, structural gear, or raw materials out of condensed dimensional matter—or retrieves a matching template from a pre-attuned dimensional storage cache.
 
 ## Scaling & Tactical Mechanics
-* **EUFT Valuation Ceiling:** Maximum Item Craft/Purchase CR Equivalent = **CR 5 per Base Dimension Stage achieved** (plus **+1 CR micro-step per 2 learned Invocation Ranks**). Under canonical EUFT Base 5-CR Valuation (Value = 10 x 4^[CR / 5] in 2.00 ECONOMATRIX Q-223), maximum single-object value scales deterministically as: **Stage 1 (CR 5) = 40 Credits**, **Stage 2 (CR 10) = 160 Credits**, **Stage 3 (CR 15) = 640 Credits**, **Stage 4 (CR 20) = 2,560 Credits**, **Stage 5 (CR 25) = 10,240 Credits**, and **Stage 6 (CR 30) = 40,960 Credits** (with voluntary down-powering to lower Stage ceilings per LAW-52).
-* **Tech Level (TL) & Craft Familiarity:** Conjured objects default to at or below the practitioner's **Personal Tech Level (TL)** (1.01.StartingWealthAndMeta Q-007; attempting higher-TL schematics incurs +5 CR per TL step above Personal TL). Simple solid tools (crowbars, rope, wedges, shields) require no technical skill, whereas articulated electronics, weapons, medical instruments, or chemical compounds (TL 3+) require matching 1.07.Mental.Knowledge.N_T (*Knowledge [Technology]*, Q-197) or **Vocation** craft familiarity to manifest as working devices rather than inert solid mockups. Temporary dimensional matter evaporates cleanly at expiration and carries 0 Cr resale value.
+* **EUFT Valuation Ceiling:** Maximum Item Craft/Purchase CR Equivalent = **CR 5 per Base Dimension Stage achieved** (plus **+1 CR micro-step per 2 learned Invocation Ranks**). Under canonical EUFT Base 5-CR Valuation (Value = 10 x 4^[CR / 5] in 2.00 ECONOMATRIX Q-223), maximum single-object value scales deterministically as: **Stage 1 (CR 5) = 40 Ꞓ**, **Stage 2 (CR 10) = 160 Ꞓ**, **Stage 3 (CR 15) = 640 Ꞓ**, **Stage 4 (CR 20) = 2,560 Ꞓ**, **Stage 5 (CR 25) = 10,240 Ꞓ**, and **Stage 6 (CR 30) = 40,960 Ꞓ** (with voluntary down-powering to lower Stage ceilings per LAW-52).
+* **Tech Level (TL) & Craft Familiarity:** Conjured objects default to at or below the practitioner's **Personal Tech Level (TL)** (1.01.StartingWealthAndMeta Q-007; attempting higher-TL schematics incurs +5 CR per TL step above Personal TL). Simple solid tools (crowbars, rope, wedges, shields) require no technical skill, whereas articulated electronics, weapons, medical instruments, or chemical compounds (TL 3+) require matching 1.07.Mental.Core (Technology, Q-195) or **Vocation** craft familiarity to manifest as working devices rather than inert solid mockups. Temporary dimensional matter evaporates cleanly at expiration and carries 0 Ꞓ resale value.

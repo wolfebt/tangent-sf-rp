@@ -53,7 +53,7 @@ rules: >-
   dual-wielding features for the round; you resolve exactly one +0 melee strike
   against each reachable foe.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Whirlwind Attack
 

@@ -52,7 +52,7 @@ mechanic: >-
   **Advantage** (2d10 + 1d10, keep highest 2 dice; stacks with the +2 bonus from
   *Acute Sense*).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Uncanny Sense
 

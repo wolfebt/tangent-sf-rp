@@ -77,20 +77,20 @@ keywords: >-
 negative_keywords: 'irreversible death, rigor mortis, body disintegration, organ harvesting'
 description: >-
   Reignites cellular bio-resonance in a recently slain biological creature whose
-  vital organs and brain remain structurally intact (Knowledge [Medicine]
-  Synergy applies to the CR 30 check). Per LAW-09 (00.02 BASTION CORE FORMULAS &
-  ERRATA ENGINE Q-001 & 1.01.RestAndDying Q-013), crossing back from clinical
-  death immediately drains the revived character's current Karma Pool to 0 KP
+  vital organs and brain remain structurally intact (Medicine Synergy applies to
+  the CR 30 check). Per LAW-09 (00.02 BASTION CORE FORMULAS & ERRATA ENGINE
+  Q-001 & 1.01.RestAndDying Q-013), crossing back from clinical death
+  immediately drains the revived character's current Karma Pool to 0 KP
   (1.01.Karma Q-011) and inflicts -5 Award Points (AP) Debt (LAW-02, paid off
   from future session AP awards).
 mechanic: >-
   Reignites cellular bio-resonance in a recently slain biological creature whose
-  vital organs and brain remain structurally intact (Knowledge [Medicine]
-  Synergy applies to the CR 30 check). Per **LAW-09** (00.02 BASTION CORE
-  FORMULAS & ERRATA ENGINE Q-001 & 1.01.RestAndDying Q-013), crossing back from
-  clinical death **immediately drains the revived character's current Karma Pool
-  to 0 KP** (1.01.Karma Q-011) and **inflicts -5 Award Points (AP) Debt**
-  (LAW-02, paid off from future session AP awards).
+  vital organs and brain remain structurally intact (Medicine Synergy applies to
+  the CR 30 check). Per **LAW-09** (00.02 BASTION CORE FORMULAS & ERRATA ENGINE
+  Q-001 & 1.01.RestAndDying Q-013), crossing back from clinical death
+  **immediately drains the revived character's current Karma Pool to 0 KP**
+  (1.01.Karma Q-011) and **inflicts -5 Award Points (AP) Debt** (LAW-02, paid
+  off from future session AP awards).
 
 
   * **Clinical Death Window:** Maximum elapsed time since clinical death (0
@@ -107,7 +107,7 @@ scaling: >-
   * **Returned Health:** Subject stabilizes and regains consciousness at **1
   Health per Stage** (+1 Health per Invocation Rank) and 1 Vitality per Stage.
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Revivify
 
@@ -121,7 +121,7 @@ schema_version: v6.309
 **Resistance**: None (Mandatory LAW-09 Revivification Toll Applies)
 
 ## Effect Description
-Reignites cellular bio-resonance in a recently slain biological creature whose vital organs and brain remain structurally intact (Knowledge [Medicine] Synergy applies to the CR 30 check). Per **LAW-09** (00.02 BASTION CORE FORMULAS & ERRATA ENGINE Q-001 & 1.01.RestAndDying Q-013), crossing back from clinical death **immediately drains the revived character's current Karma Pool to 0 KP** (1.01.Karma Q-011) and **inflicts -5 Award Points (AP) Debt** (LAW-02, paid off from future session AP awards).
+Reignites cellular bio-resonance in a recently slain biological creature whose vital organs and brain remain structurally intact (Medicine Synergy applies to the CR 30 check). Per **LAW-09** (00.02 BASTION CORE FORMULAS & ERRATA ENGINE Q-001 & 1.01.RestAndDying Q-013), crossing back from clinical death **immediately drains the revived character's current Karma Pool to 0 KP** (1.01.Karma Q-011) and **inflicts -5 Award Points (AP) Debt** (LAW-02, paid off from future session AP awards).
 
 ## Scaling & Tactical Mechanics
 * **Clinical Death Window:** Maximum elapsed time since clinical death (0 Stability) equals **1 Round per Stage** (+1 Round per 2 learned Invocation Ranks).

@@ -48,7 +48,7 @@ mechanic: >-
   cap)
 rules: '**Notes:** Expert dual cadence'
 source_doc: operator/features/1.08.CombatFeatures.D_W
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Greater Two-Weapon Fighting
 

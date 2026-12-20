@@ -52,7 +52,7 @@ mechanic: >-
   Saving Throw** (2d10 + 2 + [2 x WIS] + Iron Will; Defender Wins Ties per
   LAW-06).
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Distract
 

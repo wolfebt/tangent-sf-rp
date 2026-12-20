@@ -108,7 +108,7 @@ scaling: >-
   Critical Effect** on a Natural 20 (or expanded threat) when unshielded or when
   collapsing the target's Force Field to 0 MP (LAW-51).
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Blast
 

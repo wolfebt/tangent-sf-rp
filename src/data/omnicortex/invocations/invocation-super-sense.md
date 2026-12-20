@@ -97,7 +97,7 @@ scaling: >-
 
   * **Duration:** **10 Minutes per Stage**.
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Super-Sense
 

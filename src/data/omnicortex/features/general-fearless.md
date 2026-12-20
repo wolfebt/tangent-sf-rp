@@ -42,7 +42,7 @@ mechanic: >-
   You are completely **Immune to Fear effects**—whether mundane (*Intimidate*
   demoralization), psionic, chemical, or metaphysical.
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Fearless
 

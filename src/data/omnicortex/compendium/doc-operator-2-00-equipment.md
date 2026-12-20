@@ -16,7 +16,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["gear","core-rules","source-of-truth","equipment","2.00.equipment","mechanics"]
-updatedAt: "2026-12-20T07:56:34.923Z"
+updatedAt: "2026-12-20T10:35:07.206Z"
 costs:
   bp: 0
   credits: 0

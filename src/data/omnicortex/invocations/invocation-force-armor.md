@@ -108,7 +108,7 @@ mechanic: >-
   ceil(Secondary_Field_DR / 5) ahead of worn/biological/cybernetic physical
   armor).
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Force Armor
 

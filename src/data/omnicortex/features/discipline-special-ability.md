@@ -62,7 +62,7 @@ rules: >-
   **Multiple:** May be purchased multiple times, each time unlocking a different
   standalone Invocation at Rank 1.
 source_doc: operator/features/1.08.DisciplineFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Special Ability
 

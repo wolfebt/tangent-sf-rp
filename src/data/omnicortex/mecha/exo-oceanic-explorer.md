@@ -54,7 +54,7 @@ keywords: >-
   submersible, tl-4
 negative_keywords: 'infantry-only, unmounted'
 description: >-
-  A specialized universal deep-submersible (Huge 250 SP, WS 35 / 163,840 Cr)
+  A specialized universal deep-submersible (Huge 250 SP, WS 35 / 163,840 Ꞓ)
   engineered expressly for non-water alien seas—such as cryogenic hydrocarbon
   exo-moons with lakes of liquid methane or ethane and caustic worlds awash in
   liquid ammonia. Triple-redundant thermal insulation and chemically inert seals
@@ -66,7 +66,7 @@ mechanic: >-
   30 | Propulsion: Standard | Crew: 1 | Craft CR: 35 (163,840 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-A specialized universal deep-submersible (Huge 250 SP, WS 35 / 163,840 Cr) engineered expressly for non-water alien seas—such as cryogenic hydrocarbon exo-moons with lakes of liquid methane or ethane and caustic worlds awash in liquid ammonia. Triple-redundant thermal insulation and chemically inert seals grant hull immunity to extreme ambient Cryo cold and Corrosive solvent degradation (Damage Types).
+A specialized universal deep-submersible (Huge 250 SP, WS 35 / 163,840 Ꞓ) engineered expressly for non-water alien seas—such as cryogenic hydrocarbon exo-moons with lakes of liquid methane or ethane and caustic worlds awash in liquid ammonia. Triple-redundant thermal insulation and chemically inert seals grant hull immunity to extreme ambient Cryo cold and Corrosive solvent degradation (Damage Types).
 
 
 

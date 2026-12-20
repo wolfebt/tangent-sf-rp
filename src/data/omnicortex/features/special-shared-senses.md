@@ -60,7 +60,7 @@ mechanic: >-
   is **Blinded** and **Deafened** (3.00.StatusEffects) to its immediate
   surroundings.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Shared Senses
 

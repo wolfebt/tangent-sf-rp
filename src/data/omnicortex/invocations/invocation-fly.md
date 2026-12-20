@@ -102,7 +102,7 @@ scaling: >-
   Heavy Load); **Stages 3–4** achieve **Good (+4)**; and **Stage 5 and higher**
   achieve **Perfect (+8, effortless hover)**.
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Fly
 

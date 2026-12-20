@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","factions","1.04.impyrium.radiant","mechanics"]
-updatedAt: "2026-12-20T07:56:34.757Z"
+updatedAt: "2026-12-20T10:35:07.029Z"
 costs:
   bp: 0
   credits: 0

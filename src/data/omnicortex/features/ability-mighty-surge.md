@@ -49,7 +49,7 @@ rules: >-
   stacked *Potent Might* bonus directly to the kept two-die total on Active
   rolls.
 source_doc: operator/features/1.08.AbilityFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Mighty Surge
 

@@ -54,7 +54,7 @@ mechanic: >-
     * *Rank 3:* **Sanctioned Operative** (Authorized to commit major felonies, espionage, and sabotage within active mission parameters).
     * *Rank 4:* **License to Kill** (Authorized to execute designated state or corporate targets at personal operational discretion).
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Benefit (Immunity)
 

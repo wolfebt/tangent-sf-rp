@@ -116,7 +116,7 @@ mechanic: >-
   * **Autonomous Persistence:** Holds for **1 Minute per Stage** without
   Concentration once anchored.
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Force Field
 

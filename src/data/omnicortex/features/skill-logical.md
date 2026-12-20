@@ -61,7 +61,7 @@ mechanic: >-
   1.08.AbilityFeatures *Insightful Reason*), and you may **Take 10** on **Reason
   (Logic)** checks even while under active stress.
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Logical
 

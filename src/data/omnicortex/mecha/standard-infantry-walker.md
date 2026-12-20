@@ -56,7 +56,7 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   The ubiquitous, mass-produced medium line-walker (Huge x5 scale, 250 SP, 5
-  Mounts / 0.5 Module; WS 35 / CR 35 \= 163,840 Cr, ejection-seat torso cockpit
+  Mounts / 0.5 Module; WS 35 / CR 35 \= 163,840 Ꞓ, ejection-seat torso cockpit
   or PR 1–2 Automata squad-support core)—the dependable workhorse of mechanized
   ground forces. Reliable, versatile, and easy to service in forward depots, it
   fields a standardized combined-arms loadout pairing a handheld mech-scale
@@ -69,7 +69,7 @@ mechanic: >-
   Crew: 1 | Craft CR: 35 (163,840 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-The ubiquitous, mass-produced medium line-walker (Huge x5 scale, 250 SP, 5 Mounts / 0.5 Module; WS 35 / CR 35 \= 163,840 Cr, ejection-seat torso cockpit or PR 1–2 Automata squad-support core)—the dependable workhorse of mechanized ground forces. Reliable, versatile, and easy to service in forward depots, it fields a standardized combined-arms loadout pairing a handheld mech-scale rifle and under-barrel grenade launcher with integrated torso Laser emitters and short-range Concussive missile packs.
+The ubiquitous, mass-produced medium line-walker (Huge x5 scale, 250 SP, 5 Mounts / 0.5 Module; WS 35 / CR 35 \= 163,840 Ꞓ, ejection-seat torso cockpit or PR 1–2 Automata squad-support core)—the dependable workhorse of mechanized ground forces. Reliable, versatile, and easy to service in forward depots, it fields a standardized combined-arms loadout pairing a handheld mech-scale rifle and under-barrel grenade launcher with integrated torso Laser emitters and short-range Concussive missile packs.
 
 
 

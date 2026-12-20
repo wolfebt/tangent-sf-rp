@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","character_creation","1.01.movement","mechanics"]
-updatedAt: "2026-12-20T07:56:34.520Z"
+updatedAt: "2026-12-20T10:55:49.226Z"
 costs:
   bp: 0
   credits: 0
@@ -44,7 +44,7 @@ sockets:
 
 * **Consolidation Queue ID:** Q-012 (\[CORE MODULE — CLEAN EDITION\] — Tangent SFRP v1.0/operator/character\_creation/1.01.Movement)  
 * **Parent Chapter Hub:** [1.01 CHARACTER CREATION](https://docs.google.com/document/d/1pBZB68jbqne-1P7HE6oJznIuBbsHoJzqpZr2jaQDtlM/edit)  
-* **Canonical Formula & Errata Authority:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetypes)  
+* **Canonical Formula & Errata Authority:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetypes)  
 * **Companion Cross-References:** [1.01.RestAndDying](https://docs.google.com/document/d/1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA/edit) · [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) · [1.07.Physical](https://docs.google.com/document/d/13xcJNetHCVda9_cmYDlqwTcEiLtzjcrM5jCO5v_dPTc/edit) · [1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit) · [1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit) · [3.00 COMBAT](https://docs.google.com/document/d/1AAzeqnC2sjISentMrVmij0L4fpakQVwJ5LrCLrkWV14/edit) · [3.00.Edge](https://docs.google.com/document/d/1FVlWHcDfXX0eQb2PWLZkd84X8tJmrQFwqbjJcF95kRk/edit)  
 * **Focus Statement:** Complete tactical and overland rules for all six movement modes (**Ground**, **Flying**, **Swimming**, **Climbing**, **Burrowing**, and **Flicker**), including pace multipliers, subtlety penalties, unified movement Feature upgrades (**Quick / Quicker / Quickest**, **Runner**, **Soar**, **Swimmer**, **Climber**), the 5-tier **Aerial Maneuverability Scale**, aerial ramming velocity damage, two-tier **Movement Fatigue Rules** (CR 15 Fortitude burst/forced-march save and 1-minute sustained maneuvering strain), and commitment-based movement actions with Athletics-checked intertwined move actions along the 7-action successive line (LAW-45).
 

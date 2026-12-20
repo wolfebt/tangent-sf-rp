@@ -60,7 +60,7 @@ mechanic: >-
   restrictions.
     * **Sheet & Ledger Governance (LAW-50):** All chosen Virtual Knowledge skills are recorded **strictly under the *Versatile Curator* Feature entry** (for example, Versatile Curator [Knowledge: History, Knowledge: Physics]) and **never alter, add ranks to, or appear as purchased ranks in your actual** 1.07 SKILLS **listings** (conferring 0 Starting Wealth bonuses and never satisfying permanent Base Skill Rank prerequisites for Features or Specializations).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Versatile Curator
 

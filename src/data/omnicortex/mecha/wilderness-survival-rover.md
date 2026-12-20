@@ -53,7 +53,7 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   A hardened off-grid exploration vehicle engineered for post-collapse wasteland
-  crossings and long-range survivalist expeditions (WS 28 / CR 28 \= 23,552 Cr).
+  crossings and long-range survivalist expeditions (WS 28 / CR 28 \= 23,552 Ꞓ).
   Combining independent multi-axle suspension, closed-loop air filtration, water
   reclamation, dorsal weapon pintles, and armored blast shutters over every
   viewing port, it sustains a six-person expedition team indefinitely in the
@@ -64,7 +64,7 @@ mechanic: >-
   DR: 20 | Propulsion: Wheels / Tracks | Crew: 6 | Craft CR: 28 (23,552 Cr)
 canonical_path: operator/economatrix/2.00.Mecha
 ---
-A hardened off-grid exploration vehicle engineered for post-collapse wasteland crossings and long-range survivalist expeditions (WS 28 / CR 28 \= 23,552 Cr). Combining independent multi-axle suspension, closed-loop air filtration, water reclamation, dorsal weapon pintles, and armored blast shutters over every viewing port, it sustains a six-person expedition team indefinitely in the wild.
+A hardened off-grid exploration vehicle engineered for post-collapse wasteland crossings and long-range survivalist expeditions (WS 28 / CR 28 \= 23,552 Ꞓ). Combining independent multi-axle suspension, closed-loop air filtration, water reclamation, dorsal weapon pintles, and armored blast shutters over every viewing port, it sustains a six-person expedition team indefinitely in the wild.
 
 
 

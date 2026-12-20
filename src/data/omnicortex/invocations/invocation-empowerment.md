@@ -91,7 +91,7 @@ scaling: >-
   * **Straight-CP Feature Budget (LAW-05):** Grants up to **5 Character Points
   (5 CP) worth of qualifying physical Features or Species Traits per Stage**.
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Empowerment
 

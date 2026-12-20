@@ -2780,7 +2780,7 @@ export const DEFAULT_ARMORING = [
       "tier": "Socket",
       "allocated": []
     },
-    "description": "A semi-rigid vest made of ceramic plates over a kevlar weave. Standard issue for police and private security.",
+    "description": "A semi-rigid vest made of ceramic plates over a Aramid Ballistic Weave. Standard issue for police and private security.",
     "mechanic": "Hardened (Immune to Critical Hits from small arms). DR 10, SP 20.",
     "costs": {
       "cp": 0,
@@ -2810,7 +2810,7 @@ export const DEFAULT_ARMORING = [
     "mobility_penalty": 0,
     "craft_cr": 10,
     "design_cr": 10,
-    "body": "A semi-rigid vest made of ceramic plates over a kevlar weave. Standard issue for police and private security.\n\n**Mechanics:** Hardened (Immune to Critical Hits from small arms). DR 10, SP 20.",
+    "body": "A semi-rigid vest made of ceramic plates over a Aramid Ballistic Weave. Standard issue for police and private security.\n\n**Mechanics:** Hardened (Immune to Critical Hits from small arms). DR 10, SP 20.",
     "recommended_tl": [
       "TL 3"
     ],
@@ -3097,7 +3097,7 @@ export const DEFAULT_ARMORING = [
       "tier": "Socket",
       "allocated": []
     },
-    "description": "A textured bodysuit or jacket made from chemically treated synthetic leather. Common among spacers and urban youth.",
+    "description": "A textured bodysuit or jacket made from chemically treated synthetic hide. Common among spacers and urban youth.",
     "mechanic": "Civilian Grade (Legal in all jurisdictions). DR 5, SP 10. No mobility penalties.",
     "costs": {
       "cp": 0,
@@ -3127,7 +3127,7 @@ export const DEFAULT_ARMORING = [
     "mobility_penalty": 0,
     "craft_cr": 10,
     "design_cr": 10,
-    "body": "A textured bodysuit or jacket made from chemically treated synthetic leather. Common among spacers and urban youth.\n\n**Mechanics:** Civilian Grade (Legal in all jurisdictions). DR 5, SP 10. No mobility penalties.",
+    "body": "A textured bodysuit or jacket made from chemically treated synthetic hide. Common among spacers and urban youth.\n\n**Mechanics:** Civilian Grade (Legal in all jurisdictions). DR 5, SP 10. No mobility penalties.",
     "recommended_tl": [
       "TL 2"
     ],

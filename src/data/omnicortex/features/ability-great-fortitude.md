@@ -57,7 +57,7 @@ rules: >-
   base Save Feature prerequisite for *Incredible Fortitude* and *Evasiveness
   (Fortitude)*.
 source_doc: operator/features/1.08.AbilityFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Great Fortitude
 

@@ -1,8 +1,8 @@
 /**
  * @file parsePhilosophyV6Doc.mjs
- * @description Deterministic SSOT v6.309 compiler for all 24 canonical Tangent SF RP
+ * @description Deterministic SSOT v6.310 compiler for all 24 canonical Tangent SF RP
  * Philosophy, Civic Creed & Resonance Doctrine entries (`src/data/philosophiesData.js`),
- * enriching provenance metadata from the locked 309-document Compendium cache
+ * enriching provenance metadata from the locked 310-document Compendium cache
  * (`1.04.*` Factions, `1.03.*` Species, and `04.TheResonance`).
  */
 
@@ -39,7 +39,7 @@ export function cleanPhilosophyText(raw = '') {
 }
 
 /**
- * Produces all 24 canonical SSOT v6.309 Philosophy entries hydrated with Compendium provenance.
+ * Produces all 24 canonical SSOT v6.310 Philosophy entries hydrated with Compendium provenance.
  */
 export function extractAllCanonicalPhilosophiesFromDoc(entry, docEntries = []) {
   const byPath = new Map();

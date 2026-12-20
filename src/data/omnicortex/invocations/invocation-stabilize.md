@@ -91,7 +91,7 @@ scaling: >-
   * **Ranged Triage:** At **Stage 3 and higher**, *Stabilize* projects across
   **Close Range (25 ft / 7.5 m+)** without requiring physical touch.
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Stabilize
 

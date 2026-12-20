@@ -140,7 +140,7 @@ scaling: >-
   | **Unknown** | Blind fold to conjectured coordinates with zero prior direct
   or recorded observation | **CR 25** | 3 Essence |
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Teleport
 

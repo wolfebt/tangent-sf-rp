@@ -56,7 +56,7 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   A 100-metric-ton (110-short-ton, Gargantuan x10 scale, 500 SP, 10 Mounts / 1.0
-  Module; WS 45 / CR 45 \= 2,621,440 Cr) heavy frontline command walker piloted
+  Module; WS 45 / CR 45 \= 2,621,440 Ꞓ) heavy frontline command walker piloted
   from a heavily reinforced torso cockpit (or remote / PR 2 Automata tactical
   core) and engineered to draw and survive concentrated enemy fire. Clad in
   thick sloped ablative composite armor (DR 25–30) and carrying a high-caliber
@@ -70,7 +70,7 @@ mechanic: >-
   Bipedal | Crew: 1 | Craft CR: 45 (2,621,440 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-A 100-metric-ton (110-short-ton, Gargantuan x10 scale, 500 SP, 10 Mounts / 1.0 Module; WS 45 / CR 45 \= 2,621,440 Cr) heavy frontline command walker piloted from a heavily reinforced torso cockpit (or remote / PR 2 Automata tactical core) and engineered to draw and survive concentrated enemy fire. Clad in thick sloped ablative composite armor (DR 25–30) and carrying a high-caliber rotary siege autocannon plus secondary missile pods capable of suppressing fortified defensive sectors, it serves as the anchor of a mechanized battle line.
+A 100-metric-ton (110-short-ton, Gargantuan x10 scale, 500 SP, 10 Mounts / 1.0 Module; WS 45 / CR 45 \= 2,621,440 Ꞓ) heavy frontline command walker piloted from a heavily reinforced torso cockpit (or remote / PR 2 Automata tactical core) and engineered to draw and survive concentrated enemy fire. Clad in thick sloped ablative composite armor (DR 25–30) and carrying a high-caliber rotary siege autocannon plus secondary missile pods capable of suppressing fortified defensive sectors, it serves as the anchor of a mechanized battle line.
 
 
 

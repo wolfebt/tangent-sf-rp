@@ -44,7 +44,7 @@ negative_keywords: 'incompetent, untrained, vulnerable'
 mechanic: Your bonus to **Attune Checks** increases to **+4**.
 rules: This upgrade **replaces** (does not stack with) the +2 bonus from *Centering*.
 source_doc: operator/features/1.08.DisciplineFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Centering Expert
 

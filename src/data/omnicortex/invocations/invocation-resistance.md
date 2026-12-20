@@ -94,7 +94,7 @@ mechanic: >-
   **outside any Protective Force Fields**—reducing qualifying damage *before* it
   strikes or drains Tech or Meta Force Field MP!
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Resistance
 

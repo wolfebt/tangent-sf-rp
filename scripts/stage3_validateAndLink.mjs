@@ -2,7 +2,7 @@
 /**
  * @file stage3_validateAndLink.mjs
  * @description Phase 3 Stage 3 — Global Cross-Link Dictionary, Internal Codex Hyperlink
- * Hydration, Entity Reference Resolution, and Compile-Time SSOT v6.309 Prose Hygiene.
+ * Hydration, Entity Reference Resolution, and Compile-Time SSOT v6.310 Prose Hygiene.
  */
 
 import fs from 'node:fs/promises';
@@ -190,7 +190,7 @@ export function buildCrossLinkIndex(manifestDocs = [], planeBDatasets = {}) {
 }
 
 /**
- * Compile-time prose hygiene aligning staged payloads with SSOT v6.309 without mutating raw cache or /docs/game_rules.
+ * Compile-time prose hygiene aligning staged payloads with SSOT v6.310 without mutating raw cache or /docs/game_rules.
  */
 export function sanitizeStagedProse(text = '') {
   if (!text) return { text: '', normalizations: 0 };
@@ -332,7 +332,7 @@ export function hydrateCrossLinksInText(text = '', linkIndex, contextId = '') {
       stats.totalLinksScanned++;
       const cleanLabel = stripInlineMarkdown(label);
 
-      // 1. Direct active 309-doc match by Google Doc ID
+      // 1. Direct active 310-doc match by Google Doc ID
       const byId = linkIndex.byGdocId[gdocId];
       if (byId) {
         stats.resolvedByGdocId++;
@@ -362,7 +362,7 @@ export function hydrateCrossLinksInText(text = '', linkIndex, contextId = '') {
         return `[${label}](${ledger.route})`;
       }
 
-      // 3. Fallback by label against 309 active docs or Plane B entity names (repairs truncated/typo IDs)
+      // 3. Fallback by label against 310 active docs or Plane B entity names (repairs truncated/typo IDs)
       const normLbl = normalizeLookupKey(cleanLabel);
       const docFallback = normLbl ? linkIndex.byDocName.get(normLbl) : null;
       if (docFallback) {
@@ -475,7 +475,7 @@ export async function resolveLinksAndAliases(
   const linkIndex = buildCrossLinkIndex(manifestDocs, planeBDatasets);
 
   const report = {
-    ssot_version: '6.309',
+    ssot_version: '6.310',
     audited_at: new Date().toISOString(),
     totalDocsIndexed: linkIndex.totalDocsIndexed,
     totalEntitiesIndexed: linkIndex.totalEntitiesIndexed,
@@ -599,7 +599,7 @@ export async function resolveLinksAndAliases(
   }
 
   const serializableIndex = {
-    ssot_version: '6.309',
+    ssot_version: '6.310',
     totalDocs: linkIndex.totalDocsIndexed,
     totalEntities: linkIndex.totalEntitiesIndexed,
     docsByGdocId: linkIndex.byGdocId,

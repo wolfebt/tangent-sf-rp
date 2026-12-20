@@ -55,7 +55,7 @@ rules: >-
   Speed combat move action under **LAW-47 *Blitz Attack*** (1.08.CombatFeatures
   Q-209). Unlocks *Quicker*.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Quick
 

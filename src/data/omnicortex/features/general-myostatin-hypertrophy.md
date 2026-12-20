@@ -60,7 +60,7 @@ mechanic: >-
   objects**—without altering your physical footprint or incurring the
   Defense/Stealth size penalties of a larger Size Category.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Myostatin Hypertrophy
 

@@ -59,7 +59,7 @@ mechanic: >-
   bonus** on Reason/Willpower saves to disbelieve visual *Illusion* effects due
   to cross-sensory anomaly detection.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Synesthetic Savant
 

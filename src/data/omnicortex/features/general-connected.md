@@ -53,7 +53,7 @@ mechanic: >-
   *Connected* synergy as adjudicated) to call in a favor; target CR scales with
   the credit value, danger, and urgency of the request.
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Connected
 

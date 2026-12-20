@@ -115,7 +115,7 @@ scaling: >-
   walls, bulkheads, and armor plating up to **5 ft (1.5 m) thick per Stage**
   (active Force Fields and Metaphysical Wards halt passage).
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Etherealness
 

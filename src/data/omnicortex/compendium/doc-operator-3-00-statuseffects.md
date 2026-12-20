@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","combat","3.00.statuseffects","mechanics"]
-updatedAt: "2026-12-20T07:56:34.945Z"
+updatedAt: "2026-12-20T10:35:07.230Z"
 costs:
   bp: 0
   credits: 0

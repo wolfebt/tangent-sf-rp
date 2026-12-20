@@ -106,7 +106,7 @@ scaling: >-
   Initiative roll or a single Active Defense or Saving Throw check before the
   start of the caster's next turn.
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Visions
 

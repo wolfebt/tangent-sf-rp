@@ -56,7 +56,7 @@ mechanic: >-
   **+2 bonus** to *Athletics* checks made for running endurance and forced
   overland paces.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Runner
 

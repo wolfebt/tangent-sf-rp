@@ -1,6 +1,6 @@
 /**
  * @file parseInvocationV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for all 6 Chapter 4.00 Discipline Grimoires:
+ * @description Deterministic SSOT v6.310 parser for all 6 Chapter 4.00 Discipline Grimoires:
  *   - 4.00.Dimension.md (Dimension: Summoning 8, Teleport 8 = 16)
  *   - 4.00.Energy.md (Energy: Elemental 13, Force 12 = 25)
  *   - 4.00.Entropy.md (Entropy: Chaos 11, Order 13 = 24)
@@ -561,7 +561,7 @@ export function extractAllCanonicalInvocationsFromDocs(docEntries = null, legacy
         source_gdoc_id: entry.meta?.gdoc_id,
         canonical_path: canonicalPath,
         source_doc: canonicalPath,
-        schema_version: 'v6.309',
+        schema_version: 'v6.310',
         visibility: 'public',
       };
 

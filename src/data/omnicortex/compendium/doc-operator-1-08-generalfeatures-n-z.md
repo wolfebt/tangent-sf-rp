@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","features","1.08.generalfeatures.n_z","mechanics"]
-updatedAt: "2026-12-20T07:56:34.899Z"
+updatedAt: "2026-12-20T10:55:49.246Z"
 costs:
   bp: 0
   credits: 0
@@ -44,7 +44,7 @@ sockets:
 
 ## ***GENERAL FEATURES COMPENDIUM (PART II: N THROUGH Z & 15 SUPERHUMAN MUTATIONS)***
 
-* **Compendium Classification:** Queue Item **Q-213** (FEATURE MODULE 06 of 10 — CLEAN EDITION) — Volume I: The Operator's Manual, Chapter [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetype Packages (LAW-58) \| 232 Canonical Features)  
+* **Compendium Classification:** Queue Item **Q-213** (FEATURE MODULE 06 of 10 — CLEAN EDITION) — Volume I: The Operator's Manual, Chapter [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetype Packages (LAW-58) \| 232 Canonical Features)  
 * **Parent Chapter & Companion Feature Modules:** [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) (Q-207), [1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit) (Q-212: General Features Part I: A through M — 29 Features & 58-Feature Master Table), and [1.08.KarmaFeatures](https://docs.google.com/document/d/12_sILRWMfyyu4z_Om2C8CNAYMdFJtnPKSO2ujZLpji0/edit) (Q-214)  
 * **Companion Movement, Vitality, Rest & Hindrance Hubs:** [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit) (Q-012), [1.01.VitalityHealthStructure](https://docs.google.com/document/d/1Lc0Ss-SZLnwu29d23cx89NXtzux5YLjzxdU0ONnRS5Q/edit) (Q-010), [1.01.RestAndDying](https://docs.google.com/document/d/1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA/edit) (Q-013), [1.07.Mental.Knowledge.N\_T](https://docs.google.com/document/d/1AmOuk-CL7Qr8MNy0nv7e_E1DX7Qf4PY7RQbPipmlbEE/edit) (Q-197), [1.07.Social.Expression](https://docs.google.com/document/d/1mJbUSNe8oIMs5VHG1IuysXGxhK5ZZ7vZscQLBM370bo/edit) (Q-202), and [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit)  
 * **Canonical Mechanical Authority:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), Source A ([rules\_archive/1.08.GeneralFeatures.N\_Z.md](https://drive.google.com/file/d/1JtjcLoJVeW5OeeaeC3unGFkdArE_-0_o/view)), and [operator/features/1.08.GeneralFeatures.N\_Z.md](https://drive.google.com/file/d/1LnG2TE7XewPtLwEzW0Tml4vg1QvHDjU9/view)  

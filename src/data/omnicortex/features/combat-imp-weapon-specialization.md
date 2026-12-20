@@ -37,7 +37,7 @@ negative_keywords: 'pacifist, feeble, untrained-civilian'
 mechanic: +2d bonus weapon damage (total) with chosen weapon type
 rules: '**Notes:** Multiple (matching chosen weapon)'
 source_doc: operator/features/1.08.CombatFeatures.D_W
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Improved Weapon Specialization
 

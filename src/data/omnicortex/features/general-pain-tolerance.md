@@ -54,7 +54,7 @@ mechanic: >-
   normally unless also holding *Extreme Endurance*). Unlocks *Nociceptor
   Dampening*.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Pain Tolerance
 

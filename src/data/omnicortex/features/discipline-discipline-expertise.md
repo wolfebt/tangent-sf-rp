@@ -53,7 +53,7 @@ rules: >-
   *Discipline Focus*, and may be purchased separately for other qualifying Focus
   skills.
 source_doc: operator/features/1.08.DisciplineFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Discipline Expertise
 

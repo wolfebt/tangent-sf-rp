@@ -60,7 +60,7 @@ rules: >-
   rank per Skill Stage in parity with 1.08 FEATURES Q-207: Rank 1 grants +2,
   Rank 2 grants +4, Rank 3 grants +6, up to permanent Charisma x 2).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Attractive
 

@@ -1,6 +1,6 @@
 /**
  * @file parseWorldV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for all 43 canonical Worlds & Megastructures
+ * @description Deterministic SSOT v6.310 parser for all 43 canonical Worlds & Megastructures
  * in `docs/game_rules/architect/planetary/04.00.StarAtlasAndGazetteer.md` (queue Q-274).
  *
  * Joins Section II (Master 43-World TWP Gazetteer table), Section III (5 Primary Sector Capital Hubs),
@@ -526,7 +526,7 @@ function extractKeyLocationsFromSec3(socProfile = '', worldName = '') {
 }
 
 /**
- * Extracts all 43 canonical SSOT v6.309 World records from `04.00.StarAtlasAndGazetteer.md`.
+ * Extracts all 43 canonical SSOT v6.310 World records from `04.00.StarAtlasAndGazetteer.md`.
  */
 export function extractAllCanonicalWorldsFromDoc(entry) {
   if (!entry || !entry.text) return [];

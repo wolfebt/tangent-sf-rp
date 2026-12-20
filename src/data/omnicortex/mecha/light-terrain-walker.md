@@ -56,11 +56,11 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   An inexpensive, roll-caged frontier patrol walker (Large x2 scale, 100 SP, 2
-  Mounts / 0.2 Module; WS 24 / CR 24 \= 7,680 Cr, with LAW-35 -5 CR TL 2
-  colonial militia builds at CR 19 \= 1,920 Cr, piloted manually or fitted with
-  a PR 1 Algorithmic Automata patrol core) fielded by colonial rangers, survey
-  teams, and planetary militias. Economical, rugged, and mounting a stabilized
-  medium pulse laser or light rotary autocannon (plus modular Pyro thermal
+  Mounts / 0.2 Module; WS 24 / CR 24 \= 7,680 Ꞓ, with LAW-35 -5 CR TL 2 colonial
+  militia builds at CR 19 \= 1,920 Ꞓ, piloted manually or fitted with a PR 1
+  Algorithmic Automata patrol core) fielded by colonial rangers, survey teams,
+  and planetary militias. Economical, rugged, and mounting a stabilized medium
+  pulse laser or light rotary autocannon (plus modular Pyro thermal
   brush-cutters for frontier forestry), its narrow bipedal stride navigates
   dense forests, mangrove swamps, and boulder canyons where wheeled or tracked
   vehicles bog down (though an unsealed roll-cage allows -5 Strike Called Shots
@@ -72,7 +72,7 @@ mechanic: >-
   1 | Craft CR: 24 (7,680 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-An inexpensive, roll-caged frontier patrol walker (Large x2 scale, 100 SP, 2 Mounts / 0.2 Module; WS 24 / CR 24 \= 7,680 Cr, with LAW-35 -5 CR TL 2 colonial militia builds at CR 19 \= 1,920 Cr, piloted manually or fitted with a PR 1 Algorithmic Automata patrol core) fielded by colonial rangers, survey teams, and planetary militias. Economical, rugged, and mounting a stabilized medium pulse laser or light rotary autocannon (plus modular Pyro thermal brush-cutters for frontier forestry), its narrow bipedal stride navigates dense forests, mangrove swamps, and boulder canyons where wheeled or tracked vehicles bog down (though an unsealed roll-cage allows -5 Strike Called Shots against a human pilot's personal LAW-03 armor DR).
+An inexpensive, roll-caged frontier patrol walker (Large x2 scale, 100 SP, 2 Mounts / 0.2 Module; WS 24 / CR 24 \= 7,680 Ꞓ, with LAW-35 -5 CR TL 2 colonial militia builds at CR 19 \= 1,920 Ꞓ, piloted manually or fitted with a PR 1 Algorithmic Automata patrol core) fielded by colonial rangers, survey teams, and planetary militias. Economical, rugged, and mounting a stabilized medium pulse laser or light rotary autocannon (plus modular Pyro thermal brush-cutters for frontier forestry), its narrow bipedal stride navigates dense forests, mangrove swamps, and boulder canyons where wheeled or tracked vehicles bog down (though an unsealed roll-cage allows -5 Strike Called Shots against a human pilot's personal LAW-03 armor DR).
 
 
 

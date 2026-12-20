@@ -54,7 +54,7 @@ rules: >-
   **Purpose:** Allows Operators to evaluate whether a confrontation is winnable
   before Initiative is rolled, and unlocks *Analyze Weakness*.
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Assessment
 

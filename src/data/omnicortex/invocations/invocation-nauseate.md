@@ -73,11 +73,11 @@ keywords: >-
   cellular disruption, debilitating vertigo
 negative_keywords: 'athletic vigor, iron stomach, clean oxygen, vital health'
 description: >-
-  Scrambles inner-ear and metabolic equilibrium (Knowledge [Medicine] synergy),
-  inducing debilitating visceral sickness (3.00.StatusEffects Q-240).
+  Scrambles inner-ear and metabolic equilibrium (Medicine synergy), inducing
+  debilitating visceral sickness (3.00.StatusEffects Q-240).
 mechanic: >-
-  Scrambles inner-ear and metabolic equilibrium (Knowledge [Medicine] synergy),
-  inducing debilitating visceral sickness (3.00.StatusEffects Q-240).
+  Scrambles inner-ear and metabolic equilibrium (Medicine synergy), inducing
+  debilitating visceral sickness (3.00.StatusEffects Q-240).
 
 
   * **Condition Escalation:** **Stages 1–2** inflict **Sickened** (-2 penalty to
@@ -94,7 +94,7 @@ scaling: >-
 
   * **Duration:** **1 Round per Stage**.
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Nauseate
 
@@ -108,7 +108,7 @@ schema_version: v6.309
 **Resistance**: Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Negates; non-biological Synthetics and Poison-immune 1.03.Thorn chassis are immune)
 
 ## Effect Description
-Scrambles inner-ear and metabolic equilibrium (Knowledge [Medicine] synergy), inducing debilitating visceral sickness (3.00.StatusEffects Q-240).
+Scrambles inner-ear and metabolic equilibrium (Medicine synergy), inducing debilitating visceral sickness (3.00.StatusEffects Q-240).
 
 ## Scaling & Tactical Mechanics
 * **Condition Escalation:** **Stages 1–2** inflict **Sickened** (-2 penalty to Attacks, Damage, Saves, and Skills); **Stage 3 and higher** inflict **Nauseated** (target cannot attack, cast Invocations, or concentrate—restricted to a single 1x Base Speed movement action per round).

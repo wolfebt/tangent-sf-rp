@@ -101,7 +101,7 @@ scaling: >-
   Stage** (+1 Minute per learned *Memory Edit* Rank; up to 1 Hour per Stage when
   performed as an undivided 10-Minute Ritual).
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Memory Edit
 

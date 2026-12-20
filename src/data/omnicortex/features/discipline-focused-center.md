@@ -63,7 +63,7 @@ rules: >-
   trained Focus also acquires *Discipline Focus* at Rank 6+ (untouched Rank 0
   awakened Foci do not suspend equilibrium until trained to Rank 1+).
 source_doc: operator/features/1.08.DisciplineFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Focused Center
 

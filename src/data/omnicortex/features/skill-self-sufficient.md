@@ -52,7 +52,7 @@ mechanic: >-
   (1.07.Mental.Knowledge.N_T) and a **+1 Bonus** to **Fortitude** sub-attribute
   checks and Saving Throws (2d10 + 2 + 2 x STA in 1.01.Attributes).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Self Sufficient
 

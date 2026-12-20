@@ -62,7 +62,7 @@ mechanic: >-
   counter-attack** at your full +0 *Ranged* Strike bonus (or retain/drop it at
   your feet).
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Snatch Arrows
 

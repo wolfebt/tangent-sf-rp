@@ -55,7 +55,7 @@ mechanic: >-
   as well as a **+1 Bonus** to **Reflex** sub-attribute checks and Saving Throws
   (2d10 + 2 + 2 x AGI in 1.01.Attributes).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Graceful
 

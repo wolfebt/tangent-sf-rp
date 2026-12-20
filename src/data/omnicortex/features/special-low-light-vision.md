@@ -46,7 +46,7 @@ mechanic: >-
   color perception. You still cannot see in absolute, pitch-black darkness
   without at least a trace ambient light source.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Low Light Vision
 

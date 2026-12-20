@@ -1,6 +1,6 @@
 /**
  * @file parseOriginV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for Chapter 1.05 Origin modules (`Q-161..Q-171`).
+ * @description Deterministic SSOT v6.310 parser for Chapter 1.05 Origin modules (`Q-161..Q-171`).
  * Extracts calibrated EUFT WS modifiers, habitats, 20-SP Society Skills, 10 Curated
  * Recommended Features (-1 CP), full unified Source A + Source B Origin Traits
  * (narrative + mechanics), and unabridged v6 Markdown bodies.
@@ -364,7 +364,7 @@ function extractWsTextFromHeader(cleanText) {
 }
 
 /**
- * Extracts a canonical v6.309 Origin record from a parsed Stage 1 entry
+ * Extracts a canonical v6.310 Origin record from a parsed Stage 1 entry
  * (`Q-161`–`Q-171`) merged with relational metadata from `legacyMeta`.
  */
 export function extractCanonicalOriginV6(entry, legacyMeta = {}) {

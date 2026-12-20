@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","skills","1.07.mental.core","mechanics"]
-updatedAt: "2026-12-20T07:56:34.870Z"
+updatedAt: "2026-12-20T10:55:49.260Z"
 costs:
   bp: 0
   credits: 0
@@ -43,7 +43,7 @@ sockets:
 
 ***CORE MENTAL SKILLS COMPENDIUM (ALERTNESS, ACADEMICS, MEDICINE & TECHNOLOGY)***
 
-* **Compendium Classification:** Queue Item **Q-195** (`[SKILL DIRECTORY MODULE — CLEAN EDITION]`) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes)  
+* **Compendium Classification:** Queue Item **Q-195** (`[SKILL DIRECTORY MODULE — CLEAN EDITION]`) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes)  
 * **Parent Chapter Hub:** [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (Q-186)  
 * **Canonical Mechanical Authority:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) (Q-009), and Source A ([1.07.Mental.Core.md](https://drive.google.com/file/d/1Zn8wnAHLISW1TEXVNl1Nx-xvPJtIskMK/view))  
 * **Codex Source Authority:** Source B ([Codex 1.07 SKILLS](https://docs.google.com/document/d/1mjixv5rlRqd68R0LWOG806G_b3kWx-ofhkxDNhk-ZCE/edit) — II. MENTAL SKILLS: Core Mental Skills — Alertness & Academics)  

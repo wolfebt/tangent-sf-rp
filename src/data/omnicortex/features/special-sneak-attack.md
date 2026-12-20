@@ -53,7 +53,7 @@ rules: >-
   **Ranked:** Each additional rank of *Sneak Attack* adds **+1d6** to the Sneak
   Attack bonus damage pool (+2d6 at Rank 2, +3d6 at Rank 3, and upward).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Sneak Attack
 

@@ -77,18 +77,17 @@ negative_keywords: >-
   amputation, permanent necrosis, irreversible decay, cybernetic limb
   replacement
 description: >-
-  Hyper-accelerates cellular mitosis and tissue reconstruction (Knowledge
-  [Medicine] Synergy)—or self-knitting nanomaterial/biomorphic chassis
-  reconstruction (Vocation [Engineer] Synergy)—continuously restoring Health (or
-  SP) each round and reknitting or regrowing Disabled / Severed biological limbs
-  and ruptured organs (1.01.RestAndDying Q-013 & 3.00.DamageAndLocations Q-238).
+  Hyper-accelerates cellular mitosis and tissue reconstruction (Medicine
+  Synergy)—or self-knitting nanomaterial/biomorphic chassis reconstruction
+  (Vocation [Engineer] Synergy)—continuously restoring Health (or SP) each round
+  and reknitting or regrowing Disabled / Severed biological limbs and ruptured
+  organs (1.01.RestAndDying Q-013 & 3.00.DamageAndLocations Q-238).
 mechanic: >-
-  Hyper-accelerates cellular mitosis and tissue reconstruction (Knowledge
-  [Medicine] Synergy)—or self-knitting nanomaterial/biomorphic chassis
-  reconstruction (Vocation [Engineer] Synergy)—continuously restoring Health (or
-  SP) each round and **reknitting or regrowing Disabled / Severed biological
-  limbs and ruptured organs** (1.01.RestAndDying Q-013 & 3.00.DamageAndLocations
-  Q-238).
+  Hyper-accelerates cellular mitosis and tissue reconstruction (Medicine
+  Synergy)—or self-knitting nanomaterial/biomorphic chassis reconstruction
+  (Vocation [Engineer] Synergy)—continuously restoring Health (or SP) each round
+  and **reknitting or regrowing Disabled / Severed biological limbs and ruptured
+  organs** (1.01.RestAndDying Q-013 & 3.00.DamageAndLocations Q-238).
 
 
   * **Fast Healing Throughput:** Restores **2 Health (or 2 SP) per round per
@@ -107,7 +106,7 @@ scaling: >-
   1 round, or regrows a destroyed organ/limb outright across the Invocation's
   duration as Health returns.
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Regenerate
 
@@ -121,7 +120,7 @@ schema_version: v6.309
 **Resistance**: None
 
 ## Effect Description
-Hyper-accelerates cellular mitosis and tissue reconstruction (Knowledge [Medicine] Synergy)—or self-knitting nanomaterial/biomorphic chassis reconstruction (Vocation [Engineer] Synergy)—continuously restoring Health (or SP) each round and **reknitting or regrowing Disabled / Severed biological limbs and ruptured organs** (1.01.RestAndDying Q-013 & 3.00.DamageAndLocations Q-238).
+Hyper-accelerates cellular mitosis and tissue reconstruction (Medicine Synergy)—or self-knitting nanomaterial/biomorphic chassis reconstruction (Vocation [Engineer] Synergy)—continuously restoring Health (or SP) each round and **reknitting or regrowing Disabled / Severed biological limbs and ruptured organs** (1.01.RestAndDying Q-013 & 3.00.DamageAndLocations Q-238).
 
 ## Scaling & Tactical Mechanics
 * **Fast Healing Throughput:** Restores **2 Health (or 2 SP) per round per Stage** (+1/round per 2 Invocation Ranks) at the start of each of the subject's turns.

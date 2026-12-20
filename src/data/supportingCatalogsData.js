@@ -3072,7 +3072,12 @@ export const DEFAULT_MATERIALS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Hide & Bone (TL 0)\n\n**Category**: MATERIAL\n\n## Description\nPrimitive natural hides, cured sinew, and carved bone plating. Degrades under sustained impact."
+    "body": "# Hide & Bone (TL 0)\n\n**Category**: MATERIAL\n\n## Description\nPrimitive natural hides, cured sinew, and carved bone plating. Degrades under sustained impact.",
+    "i_dr": 0.033,
+    "i_s": 0.4,
+    "density_ratio_rha": 0.13,
+    "arch_base_plating_dr": 1,
+    "mat_weapon_pen": 0
   },
   {
     "id": "mat-steel",
@@ -3105,7 +3110,12 @@ export const DEFAULT_MATERIALS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Iron & Steel Plate (TL 1)\n\n**Category**: MATERIAL\n\n## Description\nForged high-carbon steel plates. Heavy mass imposes minor agility check penalties."
+    "body": "# Iron & Steel Plate (TL 1)\n\n**Category**: MATERIAL\n\n## Description\nForged high-carbon steel plates. Heavy mass imposes minor agility check penalties.",
+    "i_dr": 0.8,
+    "i_s": 1,
+    "density_ratio_rha": 1,
+    "arch_base_plating_dr": 4,
+    "mat_weapon_pen": 0
   },
   {
     "id": "mat-kevlar-ceramic",
@@ -3140,7 +3150,10 @@ export const DEFAULT_MATERIALS = [
     },
     "body": "# Aramid Ballistic Weave & Ceramic Alloy (TL 2)\n\n**Category**: MATERIAL\n\n## Description\nModern aramid ballistic synthetic weave with strike-face ceramic tiles (LAW-36 / LAW-62 RHA I_DR 0.45, I_S 0.55). Standard kinetic resistance.",
     "i_dr": 0.45,
-    "i_s": 0.55
+    "i_s": 0.55,
+    "density_ratio_rha": 0.18,
+    "arch_base_plating_dr": 2,
+    "mat_weapon_pen": 0
   },
   {
     "id": "mat-plasteel",
@@ -3173,7 +3186,12 @@ export const DEFAULT_MATERIALS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Plasteel & Impact Gel (TL 3)\n\n**Category**: MATERIAL\n\n## Description\nStandard space-age composite. Lightweight, hermetically sealed, with non-Newtonian impact gel buffers."
+    "body": "# Plasteel & Impact Gel (TL 3)\n\n**Category**: MATERIAL\n\n## Description\nStandard space-age composite. Lightweight, hermetically sealed, with non-Newtonian impact gel buffers.",
+    "i_dr": 1.75,
+    "i_s": 1.3,
+    "density_ratio_rha": 0.7,
+    "arch_base_plating_dr": 9,
+    "mat_weapon_pen": 2
   },
   {
     "id": "mat-nanocarbon",
@@ -3206,7 +3224,12 @@ export const DEFAULT_MATERIALS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Nanocarbon & Phase-Shift (TL 4)\n\n**Category**: MATERIAL\n\n## Description\nMolecularly aligned carbon nanotubes with self-repairing lattice (regenerates 1 SP/hour)."
+    "body": "# Nanocarbon & Phase-Shift (TL 4)\n\n**Category**: MATERIAL\n\n## Description\nMolecularly aligned carbon nanotubes with self-repairing lattice (regenerates 1 SP/hour).",
+    "i_dr": 2.25,
+    "i_s": 1.5,
+    "density_ratio_rha": 0.4,
+    "arch_base_plating_dr": 11,
+    "mat_weapon_pen": 4
   },
   {
     "id": "mat-polymatter",
@@ -3239,7 +3262,12 @@ export const DEFAULT_MATERIALS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Polymatter & Hard-Light (TL 5)\n\n**Category**: MATERIAL\n\n## Description\nPrecursor programmable matter and solid photonic lattices. Weightless and morphic."
+    "body": "# Polymatter & Hard-Light (TL 5)\n\n**Category**: MATERIAL\n\n## Description\nPrecursor programmable matter and solid photonic lattices. Weightless and morphic.",
+    "i_dr": 4.5,
+    "i_s": 2,
+    "density_ratio_rha": 1,
+    "arch_base_plating_dr": 23,
+    "mat_weapon_pen": 7
   },
   {
     "id": "mat-aether-glass",
@@ -3272,7 +3300,12 @@ export const DEFAULT_MATERIALS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Aether-Infused Glass\n\n**Category**: MATERIAL\n\n## Description\nResonant crystalline silica that conducts metaphysical energies and deflects psychic trauma."
+    "body": "# Aether-Infused Glass\n\n**Category**: MATERIAL\n\n## Description\nResonant crystalline silica that conducts metaphysical energies and deflects psychic trauma.",
+    "i_dr": 1.8,
+    "i_s": 1.15,
+    "density_ratio_rha": 0.7,
+    "arch_base_plating_dr": 9,
+    "mat_weapon_pen": 3
   },
   {
     "id": "mat-chitin-composite",
@@ -3305,7 +3338,12 @@ export const DEFAULT_MATERIALS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Chitin Composite\n\n**Category**: MATERIAL\n\n## Description\nKitin-inspired bio-ceramic exoskeleton plating with self-knitting biological fibers."
+    "body": "# Chitin Composite\n\n**Category**: MATERIAL\n\n## Description\nKitin-inspired bio-ceramic exoskeleton plating with self-knitting biological fibers.",
+    "i_dr": 2,
+    "i_s": 1.2,
+    "density_ratio_rha": 0.5,
+    "arch_base_plating_dr": 10,
+    "mat_weapon_pen": 3
   },
   {
     "id": "mat-void-titanium",
@@ -3338,7 +3376,12 @@ export const DEFAULT_MATERIALS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Void-Toughened Titanium\n\n**Category**: MATERIAL\n\n## Description\nTempered in the high-gravity vacuum of deep space void rifts, highly resistant to radiation."
+    "body": "# Void-Toughened Titanium\n\n**Category**: MATERIAL\n\n## Description\nTempered in the high-gravity vacuum of deep space void rifts, highly resistant to radiation.",
+    "i_dr": 0.86,
+    "i_s": 0.83,
+    "density_ratio_rha": 0.56,
+    "arch_base_plating_dr": 4,
+    "mat_weapon_pen": 0
   },
   {
     "id": "mat-adamantine",
@@ -3371,7 +3414,12 @@ export const DEFAULT_MATERIALS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Adamantine Alloy\n\n**Category**: MATERIAL\n\n## Description\nUltra-dense celestial metal that renders armor impervious to critical sundering."
+    "body": "# Adamantine Alloy\n\n**Category**: MATERIAL\n\n## Description\nUltra-dense celestial metal that renders armor impervious to critical sundering.",
+    "i_dr": 2.25,
+    "i_s": 1.5,
+    "density_ratio_rha": 1.5,
+    "arch_base_plating_dr": 11,
+    "mat_weapon_pen": 4
   }
 ];
 

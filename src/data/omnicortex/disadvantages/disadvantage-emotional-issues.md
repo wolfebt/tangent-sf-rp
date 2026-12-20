@@ -1,7 +1,7 @@
 ---
 id: disadvantage-emotional-issues
 v6_id: hindrance_emotional_issues
-name: Emotional Issues
+name: EMOTIONAL ISSUES
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Mental & Psychological
@@ -111,9 +111,9 @@ mitigation: >-
   1 KP "Shake it Off" reduces Stunned / Panicked condition severity by 1 stage;
   ally monitoring stabilizes Severe (12 CP) episodes out of combat.
 buyoff_rule: >-
-  Long-term psychological or telepathic trauma therapy (EUFT Cr/WS clinical
-  cost) plus 3, 6, 9, or 10 AP (cap-adjusted on 12 CP Severe; 12 AP under a 15
-  CP tragic cap).
+  Long-term psychological or telepathic trauma therapy (EUFT Ꞓ/WS clinical cost)
+  plus 3, 6, 9, or 10 AP (cap-adjusted on 12 CP Severe; 12 AP under a 15 CP
+  tragic cap).
 rules: >-
   LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP
   cumulative creation bonus (+15 CP solely in tragic campaigns); post-creation
@@ -126,7 +126,7 @@ rules: >-
 
 
   **Permanent Buy-Off (LAW-24):** Long-term psychological or telepathic trauma
-  therapy (EUFT Cr/WS clinical cost) plus 3, 6, 9, or 10 AP (cap-adjusted on 12
+  therapy (EUFT Ꞓ/WS clinical cost) plus 3, 6, 9, or 10 AP (cap-adjusted on 12
   CP Severe; 12 AP under a 15 CP tragic cap).
 modifiers:
   - target: Will
@@ -142,9 +142,9 @@ modifiers:
 keywords: 'emotional issues, hindrance, penalty, general, severe, emotional'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.MentalAndPsychological
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Emotional Issues
+# EMOTIONAL ISSUES
 
 **Category**: Hindrances & Disadvantages (Mental & Psychological)  
 **Disadvantage Type**: Personal Hindrance  
@@ -166,4 +166,4 @@ LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP cumulative 
 
 **Field Mitigation:** 1 KP "Shake it Off" reduces Stunned / Panicked condition severity by 1 stage; ally monitoring stabilizes Severe (12 CP) episodes out of combat.
 
-**Permanent Buy-Off (LAW-24):** Long-term psychological or telepathic trauma therapy (EUFT Cr/WS clinical cost) plus 3, 6, 9, or 10 AP (cap-adjusted on 12 CP Severe; 12 AP under a 15 CP tragic cap).
+**Permanent Buy-Off (LAW-24):** Long-term psychological or telepathic trauma therapy (EUFT Ꞓ/WS clinical cost) plus 3, 6, 9, or 10 AP (cap-adjusted on 12 CP Severe; 12 AP under a 15 CP tragic cap).

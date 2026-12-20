@@ -58,7 +58,7 @@ mechanic: >-
   **0 multi-tasking or LAW-45 -5 successive-action penalty** on that paired
   mental task.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Dual-Hemispheric Processing
 

@@ -114,7 +114,7 @@ scaling: >-
   * **Expulsion Pressure:** Possessor's Willpower Save CR increases by **+1 per
   Stage** on each consecutive maintained Full-Round Commitment until expelled.
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Exorcism
 

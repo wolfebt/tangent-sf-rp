@@ -18,7 +18,7 @@ sockets:
   tier: Socket
   allocated: []
 description: >-
-  A semi-rigid vest made of ceramic plates over a kevlar weave. Standard issue
+  A semi-rigid vest made of ceramic plates over a Aramid Ballistic Weave. Standard issue
   for police and private security.
 mechanic: 'Hardened (Immune to Critical Hits from small arms). DR 10, SP 20.'
 costs:
@@ -48,6 +48,6 @@ mobility_penalty: 0
 craft_cr: 10
 design_cr: 10
 ---
-A semi-rigid vest made of ceramic plates over a kevlar weave. Standard issue for police and private security.
+A semi-rigid vest made of ceramic plates over a Aramid Ballistic Weave. Standard issue for police and private security.
 
 **Mechanics:** Hardened (Immune to Critical Hits from small arms). DR 10, SP 20.

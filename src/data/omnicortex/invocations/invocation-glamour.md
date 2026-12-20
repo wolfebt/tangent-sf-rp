@@ -105,7 +105,7 @@ scaling: >-
   * **Believability Tightening:** Disbelief Willpower Save CR increases by **+1
   per Stage** (+1 per 2 learned Invocation Ranks).
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Glamour
 

@@ -1,13 +1,13 @@
 /**
  * @file parseSpeciesTraitsV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for all 124 canonical Species Traits
+ * @description Deterministic SSOT v6.310 parser for all 124 canonical Species Traits
  * in `docs/game_rules/architect/species/99.Species.TraitsAndDisadvantages.md` (queue Q-277):
  *   - 42 Basic Traits (1 CP)
  *   - 58 Advanced Traits (2 CP) — handles the flattened Section III block cleanly
  *   - 24 Elite Traits (4 CP)
  *
  * Also builds Plane B `trait` (234 Species Traits) and `traits` (346 Pillar Traits) datasets
- * with official_compendium v6.309 provenance, zero legacy terminology leaks, and clean alias mapping.
+ * with official_compendium v6.310 provenance, zero legacy terminology leaks, and clean alias mapping.
  */
 
 import { attachDualKeyAliases } from '../../src/utils/compendiumAdapter.js';
@@ -216,7 +216,7 @@ export function extractAllCanonicalSpeciesTraitsFromDoc(entry) {
 
 /**
  * Builds Plane B `trait` (Species Traits) and `traits` (Pillar Traits) datasets from hydrated local seeds
- * tagged with SSOT v6.309 provenance.
+ * tagged with SSOT v6.310 provenance.
  */
 export function buildCanonicalTraitDatasets(docEntries = [], speciesTraits = [], pillarTraits = []) {
   const traitsDoc = docEntries.find(

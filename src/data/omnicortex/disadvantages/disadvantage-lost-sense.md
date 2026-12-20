@@ -1,7 +1,7 @@
 ---
 id: disadvantage-lost-sense
 v6_id: hindrance_lost_sense
-name: Lost Sense
+name: LOST SENSE
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Physical
@@ -105,7 +105,7 @@ buyoff_rule: >-
   melee/close-range targeting penalties within that sense's radius (typically
   20–30 ft [6–9 m]), while long-range visual targeting, reading screens, and
   color recognition remain impossible unless Lost Sense is bought off (3 / 6 / 9
-  AP + EUFT Cr/WS implant or cloned organ per LAW-13).
+  AP + EUFT Ꞓ/WS implant or cloned organ per LAW-13).
 rules: >-
   LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP
   cumulative creation bonus (+15 CP solely in tragic campaigns); post-creation
@@ -122,8 +122,8 @@ rules: >-
   Sense (Life) (Q-217) mitigates melee/close-range targeting penalties within
   that sense's radius (typically 20–30 ft [6–9 m]), while long-range visual
   targeting, reading screens, and color recognition remain impossible unless
-  Lost Sense is bought off (3 / 6 / 9 AP + EUFT Cr/WS implant or cloned organ
-  per LAW-13).
+  Lost Sense is bought off (3 / 6 / 9 AP + EUFT Ꞓ/WS implant or cloned organ per
+  LAW-13).
 modifiers:
   - target: Fine Agility if Numb
     type: skill
@@ -138,9 +138,9 @@ modifiers:
 keywords: 'lost sense, hindrance, penalty, general, complete, biological'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.Physical
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Lost Sense
+# LOST SENSE
 
 **Category**: Hindrances & Disadvantages (Physical)  
 **Disadvantage Type**: Personal Hindrance  
@@ -165,4 +165,4 @@ LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP cumulative 
 
 **Field Mitigation:** Trained guide companions (Q-217), tactile canes, lip-reading, or audio-ping beacons assist non-combat navigation (still at 1/2 unfamiliar speed on Blindness).
 
-**Permanent Buy-Off (LAW-24):** Compensating for Blindness via Echolocation, Blindsight, Tremorsense, Uncanny Sense (Hearing/Scent), Shared Senses, or Sense (Life) (Q-217) mitigates melee/close-range targeting penalties within that sense's radius (typically 20–30 ft [6–9 m]), while long-range visual targeting, reading screens, and color recognition remain impossible unless Lost Sense is bought off (3 / 6 / 9 AP + EUFT Cr/WS implant or cloned organ per LAW-13).
+**Permanent Buy-Off (LAW-24):** Compensating for Blindness via Echolocation, Blindsight, Tremorsense, Uncanny Sense (Hearing/Scent), Shared Senses, or Sense (Life) (Q-217) mitigates melee/close-range targeting penalties within that sense's radius (typically 20–30 ft [6–9 m]), while long-range visual targeting, reading screens, and color recognition remain impossible unless Lost Sense is bought off (3 / 6 / 9 AP + EUFT Ꞓ/WS implant or cloned organ per LAW-13).

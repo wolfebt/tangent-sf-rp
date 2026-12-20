@@ -519,7 +519,7 @@
     "domain": "economatrix & technology",
     "citation": "`docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.01`; `99. TECHNOLOGY.md`",
     "formula": "",
-    "text": "[RULE-ECO-04] Tech Level (TL 0–5) Classifications\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.01`; `99. TECHNOLOGY.md`\n- **Domain:** Economatrix & Technology\n- **Citation:** `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.01`; `99. TECHNOLOGY.md`\n- **The 6 Tech Eras:** - **TL 0 (Primitive / Archaic):** Forged iron, black powder, bows, mechanical gears. - **TL 1 (Industrial / Mechanical):** Combustion engines, rifled ballistics, hydraulic steel plating. - **TL 2 (Advanced Electronic / Modern):** Microchips, Kevlar, early railguns, titanium alloys. - **TL 3 (Interstellar / Cybernetic - Baseline):** Plasma accelerators, neural cyberware, deflector shields, FTL warp drives. - **TL 4 (Nanotech / Hard-Light):** Programmable smart-matter, photonic barriers, cold fusion, bio-synthetic clones. - **TL 5 (Precursor / Singularity):** Dimensional folding, dark energy manipulation, self-repairing chronomet",
+    "text": "[RULE-ECO-04] Tech Level (TL 0–5) Classifications\nCitation: `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.01`; `99. TECHNOLOGY.md`\n- **Domain:** Economatrix & Technology\n- **Citation:** `docs/game_rules/operator/2.00 ECONOMATRIX.md § 2.01`; `99. TECHNOLOGY.md`\n- **The 6 Tech Eras:** - **TL 0 (Primitive / Archaic):** Forged iron, black powder, bows, mechanical gears. - **TL 1 (Industrial / Mechanical):** Combustion engines, rifled ballistics, hydraulic steel plating. - **TL 2 (Advanced Electronic / Modern):** Microchips, Aramid Ballistic Weave, early railguns, titanium alloys. - **TL 3 (Interstellar / Cybernetic - Baseline):** Plasma accelerators, neural cyberware, deflector shields, FTL warp drives. - **TL 4 (Nanotech / Hard-Light):** Programmable smart-matter, photonic barriers, cold fusion, bio-synthetic clones. - **TL 5 (Precursor / Singularity):** Dimensional folding, dark energy manipulation, self-repairing chronomet",
     "tags": [
       "rule-eco-04",
       "tech",
@@ -727,6 +727,42 @@
       "status",
       "conditions",
       "matrix"
+    ]
+  },
+  {
+    "id": "rule-law61-01",
+    "title": "LAW-61 / RIP-103 Linear Scale Propagation & Multi-Story Envelopes",
+    "domain": "combat, mecha & architecture scaling",
+    "citation": "00.02 BASTION CORE FORMULAS & ERRATA ENGINE; 2.00.Mecha; 2.00.Architecture",
+    "formula": "Scaled_Hull_DR = Base_DR * Scale; Mecha_Shield_MP = 5 * Scaled_Field_DR; Arch_Shield_MP = 5 * Scaled_Field_DR * Stories; Envelope_Scale = Footprint_Scale * Stories; Scaled_Pen = Base_Pen * Scale",
+    "text": "[RULE-LAW61-01] LAW-61 / RIP-103 Linear Scale Propagation & Multi-Story Envelopes\nHull DR, Field DR, Shield Regen, and Weapon Penetration scale linearly with Scale Multiplier (Medium 1x Power Armor stays 1x; sub-Medium rounds min 1 if Base DR > 0; Thermal Lance Base Pen 10). Bare Civil Walls retain flat TL 0-5 DR (2/6/8/12/18/25), while Military Plating scales by Footprint Scale (Bulwark +5 * Footprint Scale). Multi-Story Architecture (Stories > 1): Envelope Scale = Footprint Scale * Stories multiplies Envelope Mounts, Shield MP (5 * Scaled Field DR * Stories), Regen, and Class A Hull-Envelope credits (Class B hardpoints add 1x).",
+    "tags": [
+      "rule-law61-01",
+      "law-61",
+      "rip-103",
+      "scale multiplier",
+      "envelope scale",
+      "shield mp",
+      "thermal lance",
+      "bare civil walls"
+    ]
+  },
+  {
+    "id": "rule-law62-01",
+    "title": "LAW-62 / RIP-104 Canonical Special Materials & RHA Structural Scaling (Q-309)",
+    "domain": "materials physics & equipment engineering",
+    "citation": "99.Tech.Materials (Q-309); 00.02 BASTION CORE FORMULAS & ERRATA ENGINE",
+    "formula": "DR_Tangent(t) = round(20 * I_DR * t^0.75); Arch_Base_Plating = round(5 * I_DR); SP_Homogeneous = round(20 * I_S * (A/10)^(1/3) * t^(1/3)); Total_Pen = Innate + max(Total_Mat_Pen, Edge_Upgrade_Pen) + Ammo",
+    "text": "[RULE-LAW62-01] LAW-62 / RIP-104 Canonical Special Materials & RHA Structural Scaling\nAnchored to 1.00 in (25.4 mm) RHA Hard Steel (7.85 g/cm3, I_DR = 1.00, I_S = 1.00, DR_RHA = 20, S_RHA = 20 SP at 10 sq ft). alpha = 0.75 thickness law; beta = gamma = 1/3 SP law (Unliving 0.50x, Broken <50% SP halves DR, Cover_DR_Pen = DR_Tangent + floor(SP/4), Weapon SP = round(Base_Chassis_SP * I_S)). Base_Mat_Pen = max(0, round(3 * log2(I_DR))); Hyper-Dense +2 Pen >= 1.90x RHA (15.0+ g/cm3). Stacking Cap: Total_Pen = Innate_Type_Pen + max(Total_Mat_Pen, Edge_Upgrade_Pen) + Ammo_Pen. 59 structural materials + 32 weapon substrates (Aramid Ballistic Weave per LAW-36).",
+    "tags": [
+      "rule-law62-01",
+      "law-62",
+      "rip-104",
+      "q-309",
+      "rha",
+      "materials",
+      "hyper-dense",
+      "aramid ballistic weave"
     ]
   }
 ]

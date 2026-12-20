@@ -63,7 +63,7 @@ rules: >-
   access under LAW-31), adding +2 Maximum KP each time up to your **LAW-19**
   ceiling. All KP resets at session start rather than via rest.
 source_doc: operator/features/1.08.KarmaFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Karmic Blessing
 

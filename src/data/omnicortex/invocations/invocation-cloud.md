@@ -105,7 +105,7 @@ scaling: >-
   impose **Total Concealment** (-6 blind-fire penalty to optical sight per
   3.00.Edge Q-237).
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Cloud
 

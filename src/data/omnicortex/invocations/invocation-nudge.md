@@ -92,7 +92,7 @@ scaling: >-
   * **Reach & Finesse:** Effective reach increases by **+5 ft (1.5 m) per
   Stage**, with fine keycard/tumbler manipulation improving per Stage.
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Nudge
 

@@ -55,7 +55,7 @@ rules: >-
   This feature is **Ranked**. It may be purchased multiple times, up to a
   maximum rank equal to the character's Wisdom score.
 source_doc: operator/features/1.08.AbilityFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Iron Will
 

@@ -52,7 +52,7 @@ mechanic: >-
   fighting, working, or maneuvering in Zero Gravity (0 G), and you gain a **+2
   bonus** to *Acrobatics* checks made in microgravity or freefall environments.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Zero G Training
 

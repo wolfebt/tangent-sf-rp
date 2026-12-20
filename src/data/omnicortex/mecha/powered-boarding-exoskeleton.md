@@ -54,7 +54,7 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   An articulated zero-G naval EVA breaching exoskeleton (Medium Regime 1, 1
-  Mount / 0.1 Module; WS 30 / CR 30 \= 40,960 Cr, stacking via LAW-03
+  Mount / 0.1 Module; WS 30 / CR 30 \= 40,960 Ꞓ, stacking via LAW-03
   Cross-Domain DR) engineered specifically for starship boarding and orbital
   salvage inside tight corridors and hard vacuum. Outfitted with hull-locking
   electromagnetic deck boots, shaped bulkhead-cutting charges (Concussive 2x
@@ -68,7 +68,7 @@ mechanic: >-
   Craft CR: 30 (40,960 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-An articulated zero-G naval EVA breaching exoskeleton (Medium Regime 1, 1 Mount / 0.1 Module; WS 30 / CR 30 \= 40,960 Cr, stacking via LAW-03 Cross-Domain DR) engineered specifically for starship boarding and orbital salvage inside tight corridors and hard vacuum. Outfitted with hull-locking electromagnetic deck boots, shaped bulkhead-cutting charges (Concussive 2x Siege), 40 MP personal deflector shielding (LAW-02), and a compact Pyro plasma breaching cutter paired with a close-quarters carbine, it protects naval boarding teams against corridor crossfire.
+An articulated zero-G naval EVA breaching exoskeleton (Medium Regime 1, 1 Mount / 0.1 Module; WS 30 / CR 30 \= 40,960 Ꞓ, stacking via LAW-03 Cross-Domain DR) engineered specifically for starship boarding and orbital salvage inside tight corridors and hard vacuum. Outfitted with hull-locking electromagnetic deck boots, shaped bulkhead-cutting charges (Concussive 2x Siege), 40 MP personal deflector shielding (LAW-02), and a compact Pyro plasma breaching cutter paired with a close-quarters carbine, it protects naval boarding teams against corridor crossfire.
 
 
 

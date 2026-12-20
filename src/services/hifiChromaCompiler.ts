@@ -1,6 +1,6 @@
 /**
  * @file hifiChromaCompiler.ts
- * @description Centralized 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE (SSOT v6.309).
+ * @description Centralized 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE (SSOT v6.310).
  * Implements LAW-36 (in-universe purity & lowercase 'void black'), LAW-37 (12 secular polities + Thorn),
  * and LAW-42 Rev. 2 Tri-Modal HI-FI synthesis (HI-FI INK default General Art, HI-FI SKETCH Technical Line Art,
  * HI-FI CHROMA Painted Realism Cover Art; LAW-55 resolution tokens retired, <4,000 chars).

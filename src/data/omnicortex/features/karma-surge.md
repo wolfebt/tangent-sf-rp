@@ -70,7 +70,7 @@ rules: >-
   action cost**) during your active combat turn (limit 1 *Surge* per turn unless
   the Architect rules otherwise in a mythic crisis).
 source_doc: operator/features/1.08.KarmaFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Surge
 

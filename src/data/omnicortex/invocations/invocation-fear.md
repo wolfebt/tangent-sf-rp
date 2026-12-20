@@ -100,7 +100,7 @@ scaling: >-
 
   * **Duration:** **1 Round per Stage** (+1 Round per 2 Invocation Ranks).
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Fear
 

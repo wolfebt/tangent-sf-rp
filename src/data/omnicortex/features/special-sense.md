@@ -53,7 +53,7 @@ rules: >-
   **Multiple:** May be selected multiple times, attuning to a distinct aura
   category each time.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Sense
 

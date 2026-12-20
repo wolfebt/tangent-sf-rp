@@ -85,10 +85,10 @@ negative_keywords: 'static purist, pure energy, unalterable dogma, ethereal inco
 description: >-
   Molecularly and biologically fuses a cloned/donor limb, xenobiological organ,
   biotech symbiote, or cybernetic/prosthetic implant cleanly onto a living body
-  without requiring a conventional hospital surgical bay (Knowledge [Medicine]
-  Q-196 and Vocation [Artificer / Engineer] Q-199/Q-200 Synergy apply). Per
-  LAW-13 (2.00.Augmentations Q-230 & 3.00.DamageAndLocations Q-238), reattaching
-  a subject's own severed natural limb or installing a 0-CP civilian replacement
+  without requiring a conventional hospital surgical bay (Medicine Q-195 and
+  Vocation [Artificer / Engineer] Q-199/Q-200 Synergy apply). Per LAW-13
+  (2.00.Augmentations Q-230 & 3.00.DamageAndLocations Q-238), reattaching a
+  subject's own severed natural limb or installing a 0-CP civilian replacement
   restores baseline function at 0 CP, whereas permanently grafting invasive
   cyberware, bioware, or performance-enhancing xenobiology still occupies
   standard Anatomical Body Nodes, Augmentation Stigma thresholds, Straight-CP /
@@ -96,14 +96,14 @@ description: >-
 mechanic: >-
   Molecularly and biologically fuses a cloned/donor limb, xenobiological organ,
   biotech symbiote, or cybernetic/prosthetic implant cleanly onto a living body
-  without requiring a conventional hospital surgical bay (**Knowledge
-  [Medicine]** Q-196 and **Vocation [Artificer / Engineer]** Q-199/Q-200 Synergy
-  apply). Per **LAW-13** (2.00.Augmentations Q-230 & 3.00.DamageAndLocations
-  Q-238), reattaching a subject's own severed natural limb or installing a 0-CP
-  civilian replacement restores baseline function at 0 CP, whereas **permanently
-  grafting invasive cyberware, bioware, or performance-enhancing xenobiology
-  still occupies standard Anatomical Body Nodes, Augmentation Stigma thresholds,
-  Straight-CP / AP cost, and EUFT Credit / WS hardware sourcing**.
+  without requiring a conventional hospital surgical bay (**Medicine** Q-195 and
+  **Vocation [Artificer / Engineer]** Q-199/Q-200 Synergy apply). Per **LAW-13**
+  (2.00.Augmentations Q-230 & 3.00.DamageAndLocations Q-238), reattaching a
+  subject's own severed natural limb or installing a 0-CP civilian replacement
+  restores baseline function at 0 CP, whereas **permanently grafting invasive
+  cyberware, bioware, or performance-enhancing xenobiology still occupies
+  standard Anatomical Body Nodes, Augmentation Stigma thresholds, Straight-CP /
+  AP cost, and EUFT Credit / WS hardware sourcing**.
 
 
   * **Surgical Trauma & Rejection Reduction:** Reduces surgical graft rejection
@@ -120,7 +120,7 @@ scaling: >-
   nerve-and-lattice integration up to **TL 3 at Stages 1–2**, **TL 4 at Stages
   3–4**, and **TL 5 apex hardware at Stage 5 and higher**.
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Grafting
 
@@ -134,7 +134,7 @@ schema_version: v6.309
 **Resistance**: Fortitude Save (2d10 + 2 + 2 x STA, Negates if unwilling)
 
 ## Effect Description
-Molecularly and biologically fuses a cloned/donor limb, xenobiological organ, biotech symbiote, or cybernetic/prosthetic implant cleanly onto a living body without requiring a conventional hospital surgical bay (**Knowledge [Medicine]** Q-196 and **Vocation [Artificer / Engineer]** Q-199/Q-200 Synergy apply). Per **LAW-13** (2.00.Augmentations Q-230 & 3.00.DamageAndLocations Q-238), reattaching a subject's own severed natural limb or installing a 0-CP civilian replacement restores baseline function at 0 CP, whereas **permanently grafting invasive cyberware, bioware, or performance-enhancing xenobiology still occupies standard Anatomical Body Nodes, Augmentation Stigma thresholds, Straight-CP / AP cost, and EUFT Credit / WS hardware sourcing**.
+Molecularly and biologically fuses a cloned/donor limb, xenobiological organ, biotech symbiote, or cybernetic/prosthetic implant cleanly onto a living body without requiring a conventional hospital surgical bay (**Medicine** Q-195 and **Vocation [Artificer / Engineer]** Q-199/Q-200 Synergy apply). Per **LAW-13** (2.00.Augmentations Q-230 & 3.00.DamageAndLocations Q-238), reattaching a subject's own severed natural limb or installing a 0-CP civilian replacement restores baseline function at 0 CP, whereas **permanently grafting invasive cyberware, bioware, or performance-enhancing xenobiology still occupies standard Anatomical Body Nodes, Augmentation Stigma thresholds, Straight-CP / AP cost, and EUFT Credit / WS hardware sourcing**.
 
 ## Scaling & Tactical Mechanics
 * **Surgical Trauma & Rejection Reduction:** Reduces surgical graft rejection penalties and post-operative Health trauma by **2 points per Stage**.

@@ -94,7 +94,7 @@ scaling: >-
   * **Squad Capacity:** Affects up to **1 Ally per Stage** (+1 Ally per 2
   Invocation Ranks).
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Blessing
 

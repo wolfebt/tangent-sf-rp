@@ -1,6 +1,6 @@
 /**
  * @file parseSkillV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for all 12 Chapter 1.07 Skill Directory modules
+ * @description Deterministic SSOT v6.310 parser for all 12 Chapter 1.07 Skill Directory modules
  * (`1.07.Physical`, `1.07.Mental.Core`, `1.07.Mental.Knowledge[.N_T]`, `1.07.Mental.Vocation.*`,
  * `1.07.Social.Manipulation`, `1.07.Social.Expression[.O_W]`, `1.07.Combat`, and `1.07.Metaphysics`).
  *

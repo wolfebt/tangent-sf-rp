@@ -53,7 +53,7 @@ mechanic: >-
   *Vocation [Architect]* in 1.07.Mental.Vocation per **LAW-43**). Gain a
   permanent **+2 Bonus** to both chosen skills.
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Artistic
 

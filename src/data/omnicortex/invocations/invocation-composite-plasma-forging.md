@@ -63,7 +63,7 @@ duration: Instantaneous
 mechanic: >-
   Solidifies superheated plasma into razor-sharp, durable melee weaponry and
   armor plating.
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Plasma Forging (Composite Invocation)
 

@@ -61,7 +61,7 @@ rules: >-
   **Ranked:** Additional ranks grant extra daily/encounter Rage uses or
   heightened adrenal thresholds per campaign tier.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Rage
 

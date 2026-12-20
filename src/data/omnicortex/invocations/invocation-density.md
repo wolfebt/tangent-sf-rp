@@ -102,7 +102,7 @@ scaling: >-
   directly onto the subject's Unarmed and Melee weapon hits (and increases an
   unwilling unbraced creature's encumbrance load accordingly).
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Density
 

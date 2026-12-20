@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","source-of-truth","3.00 combat","mechanics"]
-updatedAt: "2026-12-20T07:56:34.938Z"
+updatedAt: "2026-12-20T10:35:07.223Z"
 costs:
   bp: 0
   credits: 0

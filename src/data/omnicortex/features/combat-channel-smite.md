@@ -65,7 +65,7 @@ rules: >-
   declaration; if the melee Strike misses, the channeled Invocation energy
   dissipates harmlessly and is lost.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Channel Smite
 

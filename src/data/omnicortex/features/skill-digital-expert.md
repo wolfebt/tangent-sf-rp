@@ -49,7 +49,7 @@ mechanic: >-
   typical time**.
     * **Usage (LAW-45 & LAW-48 Single-Action Slicing):** Allows a hacker or slicer to crack an electronic security lock or firewall node in **3 seconds (1 Single-Action** tracked on the **LAW-45** 7-action successive line, leaving room to move or fire in the same round) rather than **6 seconds (1 Full-Round Commitment)**, or to compile and write complex software or decrypt archives in hours instead of days (1.07.Mechanics.TimeAndFocus).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Digital Expert
 

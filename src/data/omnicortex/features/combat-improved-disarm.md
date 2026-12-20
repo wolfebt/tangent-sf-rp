@@ -51,7 +51,7 @@ mechanic: >-
   Wins Ties per LAW-06). Attempting to Disarm an opponent does not provoke a
   Reactive Strike.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Improved Disarm
 

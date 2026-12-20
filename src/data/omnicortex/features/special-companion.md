@@ -82,7 +82,7 @@ rules: >-
   Module), and **Stage 5+** unlocks +1 Size Step per Stage (Colossal at Stage 5,
   etc., subject to Architect hangar and campaign clearance).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Companion
 

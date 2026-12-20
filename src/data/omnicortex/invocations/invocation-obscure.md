@@ -100,7 +100,7 @@ scaling: >-
   exotic biological or technological senses (**Radar, Sonar, Thermographic /
   Infrared, Echolocation, or Tremorsense**).
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Obscure
 

@@ -42,7 +42,7 @@ classification: Physical
 **CP Cost**: 1
 
 ## Description
-Once per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 5 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.
+Once per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 6 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.
 
 ## Mechanics & Benefit
-Once per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 5 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.
+Once per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 6 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.

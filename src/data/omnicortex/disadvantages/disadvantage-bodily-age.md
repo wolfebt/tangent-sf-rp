@@ -1,7 +1,7 @@
 ---
 id: disadvantage-bodily-age
 v6_id: hindrance_bodily_age
-name: Bodily Age
+name: BODILY AGE
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Physical
@@ -107,7 +107,7 @@ mitigation: >-
 buyoff_rule: >-
   Chronological maturation (Child to Teen for 5 AP; Teen to Prime Adult for 5
   AP) across campaign time-skips, or clinical longevity/anagathic rejuvenation
-  (Old or Venerable, paying EUFT Cr/WS treatment cost + 5 AP or 10 AP buy-off),
+  (Old or Venerable, paying EUFT Ꞓ/WS treatment cost + 5 AP or 10 AP buy-off),
   restores the penalized Physical Attribute(s).
 rules: >-
   LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP
@@ -122,9 +122,8 @@ rules: >-
 
   **Permanent Buy-Off (LAW-24):** Chronological maturation (Child to Teen for 5
   AP; Teen to Prime Adult for 5 AP) across campaign time-skips, or clinical
-  longevity/anagathic rejuvenation (Old or Venerable, paying EUFT Cr/WS
-  treatment cost + 5 AP or 10 AP buy-off), restores the penalized Physical
-  Attribute(s).
+  longevity/anagathic rejuvenation (Old or Venerable, paying EUFT Ꞓ/WS treatment
+  cost + 5 AP or 10 AP buy-off), restores the penalized Physical Attribute(s).
 modifiers:
   - target: 'Physical Attribute (Strength, Agility, or Stamina)'
     type: attribute
@@ -136,9 +135,9 @@ modifiers:
 keywords: 'bodily age, hindrance, penalty, general, outside, physical'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.Physical
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Bodily Age
+# BODILY AGE
 
 **Category**: Hindrances & Disadvantages (Physical)  
 **Disadvantage Type**: Personal Hindrance  
@@ -164,4 +163,4 @@ LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP cumulative 
 
 **Field Mitigation:** Ergonomic exo-braces, low-recoil weapons, or tactical support roles help offset reduced physical scores without removing the -1 / -2 Physical Attribute modifiers.
 
-**Permanent Buy-Off (LAW-24):** Chronological maturation (Child to Teen for 5 AP; Teen to Prime Adult for 5 AP) across campaign time-skips, or clinical longevity/anagathic rejuvenation (Old or Venerable, paying EUFT Cr/WS treatment cost + 5 AP or 10 AP buy-off), restores the penalized Physical Attribute(s).
+**Permanent Buy-Off (LAW-24):** Chronological maturation (Child to Teen for 5 AP; Teen to Prime Adult for 5 AP) across campaign time-skips, or clinical longevity/anagathic rejuvenation (Old or Venerable, paying EUFT Ꞓ/WS treatment cost + 5 AP or 10 AP buy-off), restores the penalized Physical Attribute(s).

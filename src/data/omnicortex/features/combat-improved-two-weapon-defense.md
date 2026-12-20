@@ -42,7 +42,7 @@ negative_keywords: 'pacifist, feeble, untrained-civilian'
 mechanic: +2 Shield bonus to Defense while wielding two weapons
 rules: '**Notes:** Replaces Two-Weapon Defense'
 source_doc: operator/features/1.08.CombatFeatures.D_W
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Improved Two-Weapon Defense
 

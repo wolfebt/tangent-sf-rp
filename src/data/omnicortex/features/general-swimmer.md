@@ -60,7 +60,7 @@ mechanic: >-
   permanent Stamina score in extra combat rounds** (minimum +3 rounds) to your
   underwater breath-holding capacity.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Swimmer
 

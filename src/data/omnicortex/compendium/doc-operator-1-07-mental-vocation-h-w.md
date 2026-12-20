@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","skills","1.07.mental.vocation.h_w","mechanics"]
-updatedAt: "2026-12-20T07:56:34.880Z"
+updatedAt: "2026-12-20T10:55:49.262Z"
 costs:
   bp: 0
   credits: 0
@@ -44,7 +44,7 @@ sockets:
 
 ## ***MENTAL SKILLS: VOCATIONS COMPENDIUM (H – W: HANDLER TO WEAPONSMITH)***
 
-* **Compendium Classification:** Queue Item **Q-201** (`[SKILL DIRECTORY MODULE — CLEAN EDITION]`) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes \| 81 Base Skills \[810 Specialties\] / 88 Canonical Skills / 94 Foci-Expanded Skill Tracks)  
+* **Compendium Classification:** Queue Item **Q-201** (`[SKILL DIRECTORY MODULE — CLEAN EDITION]`) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes \| 81 Base Skills \[810 Specialties\] / 88 Canonical Skills / 94 Foci-Expanded Skill Tracks)  
 * **Parent Chapter & Vocation Framework Hubs:** [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (Q-186) and [1.07.Mental.Vocation](https://docs.google.com/document/d/1gLrQDkVme84NiMA8QZD7SjrX_f-8aqVDjuWF8G3Cl-w/edit) (Q-198 — Vocation Stages `+1` to `+6 WS` & EUFT `CR 0–60` Crafting Engine)  
 * **Companion Vocation Sub-Modules:** [1.07.Mental.Vocation.A\_C](https://docs.google.com/document/d/1QFkKvXFiokZEcxZjnF4qQuNBrq1IZBHGFH7y2Bzeqb0/edit) (Q-199 — Administrator to Celebrity) and [1.07.Mental.Vocation.C\_G](https://docs.google.com/document/d/1czZfi4ACMaGlLhGsxT02msnfBEl2IUBHikODsRDklAA/edit) (Q-200 — Constable to Groundskeeper)  
 * **Canonical Mechanical Authority:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit), [2.00.CraftingAndValuation](https://docs.google.com/document/d/17dcfU-XlDvwObMmSB5K3NIOFsqFt5Q7M4BFGyIhUDKk/edit), [2.00.Armor](https://docs.google.com/document/d/1U1DNATMtHXhL0z1CBo6QmpLAxhG17vclxYWT--5w_9Y/edit), [99.Companion.FormPackages](https://docs.google.com/document/d/11Biw6yB_oZ0-6m7VKy6A9gpgEos2APVr1PQaNovlIOk/edit), [99.Tech.Equipment.Framework](https://docs.google.com/document/d/1_Al-m81YEiUeUvSIFXJ2Uqj8_yj59oigZZPIBuenJ2M/edit), and Source A ([1.07.Mental.Vocation.H\_W.md](https://drive.google.com/file/d/1rRxAMN03kRRusPfIjr0J1phRva52TDR5/view))  

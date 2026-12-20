@@ -118,7 +118,7 @@ scaling: >-
   Stage**; per **LAW-51**, an active outer **Force Field with 1+ MP** disperses
   the clinging tendrils harmlessly while the screen holds.
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Shadow Assault
 

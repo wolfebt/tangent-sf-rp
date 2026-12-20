@@ -57,7 +57,7 @@ mechanic: >-
   1.07.Mental.Knowledge.N_T) to identify chemical substances, assess material
   integrity, or analyze physical clues.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Analytical Sense
 

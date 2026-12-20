@@ -112,7 +112,7 @@ scaling: >-
   Defense by 5 points or fewer—**1 duplicate image shatters and dissipates**,
   reducing the remaining Miss Chance by 10%.
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Projected Image
 

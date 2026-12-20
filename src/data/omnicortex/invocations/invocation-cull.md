@@ -94,7 +94,7 @@ scaling: >-
   damage** (+1 per Stage) when applied against a target already at 0 Vitality,
   suffering **Bleeding**, or making Mortality Stability checks.
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Cull
 

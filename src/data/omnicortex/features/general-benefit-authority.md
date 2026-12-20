@@ -66,7 +66,7 @@ mechanic: >-
   with law-abiding citizens, local authorities, or lower-ranking personnel
   within your recognized jurisdiction.
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Benefit (Authority)
 

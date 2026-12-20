@@ -1,7 +1,7 @@
 ---
 id: disadvantage-impaired-sense
 v6_id: hindrance_impaired_sense
-name: Impaired Sense
+name: IMPAIRED SENSE
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Physical
@@ -47,8 +47,8 @@ mitigation: >-
   grapples immediately re-impose Disadvantage on WIS-based Alertness checks.
 buyoff_rule: >-
   Cybernetic optical/auditory implants, cloned sensory tissue, or regenerative
-  surgery permanently remove Impaired Sense only when both EUFT Cr/WS
-  clinical/hardware costs and4 AP are paid (LAW-13). Cannot take Uncanny Sense
+  surgery permanently remove Impaired Sense only when both EUFT Ꞓ/WS
+  clinical/hardware costs and 4 AP are paid (LAW-13). Cannot take Uncanny Sense
   or LAW-28 Advanced Sense in the exact same sense until bought off.
 rules: >-
   LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP
@@ -64,7 +64,7 @@ rules: >-
 
   **Permanent Buy-Off (LAW-24):** Cybernetic optical/auditory implants, cloned
   sensory tissue, or regenerative surgery permanently remove Impaired Sense only
-  when both EUFT Cr/WS clinical/hardware costs and4 AP are paid (LAW-13). Cannot
+  when both EUFT Ꞓ/WS clinical/hardware costs and 4 AP are paid (LAW-13). Cannot
   take Uncanny Sense or LAW-28 Advanced Sense in the exact same sense until
   bought off.
 modifiers:
@@ -78,17 +78,12 @@ modifiers:
     value: -9
     mode: penalty
     description: '-9 to Sensory detection'
-  - target: CP solely in tragic campaigns
-    type: skill
-    value: 15
-    mode: inherent
-    description: +15 to CP solely in tragic campaigns
 keywords: 'impaired sense, hindrance, penalty, general, primary, sensory'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.Physical
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Impaired Sense
+# IMPAIRED SENSE
 
 **Category**: Hindrances & Disadvantages (Physical)  
 **Disadvantage Type**: Personal Hindrance  
@@ -106,4 +101,4 @@ LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP cumulative 
 
 **Field Mitigation:** Corrective spectacles, civilian visors, or basic ear-amplifiers permit routine non-combat tasks while intact, but combat blasts, submersion, smoke, EMP, or grapples immediately re-impose Disadvantage on WIS-based Alertness checks.
 
-**Permanent Buy-Off (LAW-24):** Cybernetic optical/auditory implants, cloned sensory tissue, or regenerative surgery permanently remove Impaired Sense only when both EUFT Cr/WS clinical/hardware costs and4 AP are paid (LAW-13). Cannot take Uncanny Sense or LAW-28 Advanced Sense in the exact same sense until bought off.
+**Permanent Buy-Off (LAW-24):** Cybernetic optical/auditory implants, cloned sensory tissue, or regenerative surgery permanently remove Impaired Sense only when both EUFT Ꞓ/WS clinical/hardware costs and 4 AP are paid (LAW-13). Cannot take Uncanny Sense or LAW-28 Advanced Sense in the exact same sense until bought off.

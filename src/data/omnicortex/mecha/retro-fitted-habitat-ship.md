@@ -56,7 +56,7 @@ description: >-
   generations into a self-sustaining mobile colony ark for a nomadic spacer clan
   (Super Gargantuan [Colossus-Class naval designation], x160 scale, 10,000 SP,
   800 internal Mounts, 160 Mounts / 16.0 Modules berth; WS 58 / CR 58 \=
-  96,468,992 Cr). Driven by solar sails and industrial fusion torches, its
+  96,468,992 Ꞓ). Driven by solar sails and industrial fusion torches, its
   asymmetrical exterior is a living patchwork of welded habitation modules,
   rotating hydroponic greenhouse drums, salvage foundries, and clan commons.
 mechanic: >-
@@ -65,7 +65,7 @@ mechanic: >-
   Industrial Fusion | Crew: 1 | Craft CR: 58 (96,468,992 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.MilitaryAndAerospace
 ---
-A retired bulk ore-carrier or hollowed asteroid mining barge converted across generations into a self-sustaining mobile colony ark for a nomadic spacer clan (Super Gargantuan [Colossus-Class naval designation], x160 scale, 10,000 SP, 800 internal Mounts, 160 Mounts / 16.0 Modules berth; WS 58 / CR 58 \= 96,468,992 Cr). Driven by solar sails and industrial fusion torches, its asymmetrical exterior is a living patchwork of welded habitation modules, rotating hydroponic greenhouse drums, salvage foundries, and clan commons.
+A retired bulk ore-carrier or hollowed asteroid mining barge converted across generations into a self-sustaining mobile colony ark for a nomadic spacer clan (Super Gargantuan [Colossus-Class naval designation], x160 scale, 10,000 SP, 800 internal Mounts, 160 Mounts / 16.0 Modules berth; WS 58 / CR 58 \= 96,468,992 Ꞓ). Driven by solar sails and industrial fusion torches, its asymmetrical exterior is a living patchwork of welded habitation modules, rotating hydroponic greenhouse drums, salvage foundries, and clan commons.
 
 
 

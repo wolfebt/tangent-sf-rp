@@ -101,7 +101,7 @@ scaling: |-
   * **Target Capacity:** Affects up to **1 creature per Stage**.
   * **Compulsion Severity:** Willpower Save CR increases by **+1 per Stage**.
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Command
 

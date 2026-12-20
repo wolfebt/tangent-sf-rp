@@ -51,7 +51,7 @@ mechanic: >-
   spending a Karma Point (**0 KP**).
     * **Mechanics:** Acts as a free **0 KP** daily "safety net" against catastrophic failure, canceling both the flat **-10** Fumble dice replacement (Base Score - 10) and the accompanying Situational Complication in favor of the new 2d10 roll (which must be accepted). Refreshes after completing a **Full Rest** (maximum 1 Full Rest per 24-hour day per LAW-23).
 source_doc: operator/features/1.08.KarmaFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Charmed
 

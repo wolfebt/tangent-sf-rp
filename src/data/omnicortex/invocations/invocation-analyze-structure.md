@@ -89,7 +89,7 @@ mechanic: >-
   / Armorer / Salvager]** or **Knowledge [Sabotage]** check against that
   structure).
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Analyze Structure
 

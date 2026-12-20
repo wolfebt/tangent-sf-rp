@@ -1,7 +1,7 @@
 ---
 id: disadvantage-dependent
 v6_id: hindrance_dependent
-name: Dependent
+name: DEPENDENT
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Social & Background
@@ -100,9 +100,9 @@ modifiers:
 keywords: 'dependent, hindrance, penalty, general, responsible, continuous'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.SocialAndBackground
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Dependent
+# DEPENDENT
 
 **Category**: Hindrances & Disadvantages (Social & Background)  
 **Disadvantage Type**: Personal Hindrance  

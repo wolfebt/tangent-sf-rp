@@ -120,7 +120,7 @@ scaling: >-
   **1 mile (1.5 km) per Stage** (+0.5 miles [0.75 km] per learned Invocation
   Rank).
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Find Familiar
 

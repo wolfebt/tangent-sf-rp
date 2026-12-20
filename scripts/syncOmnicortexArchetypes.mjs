@@ -137,7 +137,7 @@ function hydrateMarkdownFilesFromV6(existingByName) {
     updatedCount++;
   }
 
-  console.log(`Hydrated ${updatedCount} archetype markdown files from v6.309 SSOT.`);
+  console.log(`Hydrated ${updatedCount} archetype markdown files from v6.310 SSOT.`);
 }
 
 function syncArchetypes() {

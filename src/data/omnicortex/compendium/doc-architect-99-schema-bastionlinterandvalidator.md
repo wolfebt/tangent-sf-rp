@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","source-of-truth","schemas","99.schema.bastionlinterandvalidator","matrix"]
-updatedAt: "2026-12-20T07:56:35.052Z"
+updatedAt: "2026-12-20T10:35:07.350Z"
 costs:
   bp: 0
   credits: 0

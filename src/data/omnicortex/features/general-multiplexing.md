@@ -55,7 +55,7 @@ rules: >-
   **Special (Ranked (Intellect)):** Maximum purchasable rank equals your
   permanent Intellect score.
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Multiplexing
 

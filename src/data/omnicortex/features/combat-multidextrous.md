@@ -47,7 +47,7 @@ mechanic: >-
   standard off-hand Strike penalties (successive attacks across the round still
   follow the LAW-45 7-action line or Two-Weapon Fighting progression).
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Multidextrous
 

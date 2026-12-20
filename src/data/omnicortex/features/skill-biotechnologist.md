@@ -58,7 +58,7 @@ rules: >-
   **Kitin** hive-grown chitinous bio-craft in 1.03 SPECIES and Bio Cultivation
   x1,000 EUFT vats in 2.00.CraftingAndValuation).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Biotechnologist
 

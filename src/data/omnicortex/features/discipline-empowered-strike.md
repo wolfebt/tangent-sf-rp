@@ -80,7 +80,7 @@ rules: >-
   ranks** (**+6 Strike / +6 Damage maximum**) at Stage 6 *Pinnacle* (Effective
   Ranks 26–30 via Specialization).
 source_doc: operator/features/1.08.DisciplineFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Empowered Strike
 

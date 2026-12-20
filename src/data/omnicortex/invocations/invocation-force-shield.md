@@ -103,7 +103,7 @@ mechanic: >-
   Active Block +4 + 1/Stage alongside an existing *Force Armor* sheath without
   double-stacking two Meta fields).
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Force Shield
 

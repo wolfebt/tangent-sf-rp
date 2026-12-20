@@ -54,7 +54,7 @@ negative_keywords: 'infantry-only, unmounted'
 description: >-
   An Enormous industrial strip-mine and mobile refinery the size of a
   multi-story office block (2,500 SP, 40 Mounts / 4.0 Modules, CR 45 \=
-  2,621,440 Cr; requires a 100-worker heavy foundry pool per). Crawling on
+  2,621,440 Ꞓ; requires a 100-worker heavy foundry pool per). Crawling on
   massive caterpillar tracks with an onboard crew of 20+ technicians, it
   consumes raw rock and regolith through a rotary front maw, smelts and refines
   ingots internally, and extrudes compacted slag tailings behind it.
@@ -65,7 +65,7 @@ mechanic: >-
   (2,621,440 Cr)
 canonical_path: operator/economatrix/2.00.Mecha
 ---
-An Enormous industrial strip-mine and mobile refinery the size of a multi-story office block (2,500 SP, 40 Mounts / 4.0 Modules, CR 45 \= 2,621,440 Cr; requires a 100-worker heavy foundry pool per). Crawling on massive caterpillar tracks with an onboard crew of 20+ technicians, it consumes raw rock and regolith through a rotary front maw, smelts and refines ingots internally, and extrudes compacted slag tailings behind it.
+An Enormous industrial strip-mine and mobile refinery the size of a multi-story office block (2,500 SP, 40 Mounts / 4.0 Modules, CR 45 \= 2,621,440 Ꞓ; requires a 100-worker heavy foundry pool per). Crawling on massive caterpillar tracks with an onboard crew of 20+ technicians, it consumes raw rock and regolith through a rotary front maw, smelts and refines ingots internally, and extrudes compacted slag tailings behind it.
 
 
 

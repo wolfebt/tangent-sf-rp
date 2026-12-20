@@ -48,7 +48,7 @@ mechanic: >-
   Gain a **+2 Bonus** to **Knowledge (Nature)** and **Knowledge (Survival)**
   checks (1.07.Mental.Knowledge.N_T Q-197).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Naturalist
 

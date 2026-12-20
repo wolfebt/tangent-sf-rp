@@ -18,7 +18,7 @@ Technology Levels (**TL**) define the scientific development, industrial manufac
 | :---: | :--- | :--- | :--- | :--- |
 | **TL 0** | **Primitive** | Muscle, fire, early watermills | Bows, iron blades, hide armor | Herbalism, natural splints |
 | **TL 1** | **Industrial** | Steam, coal, fossil fuels | Chemical firearms, steel plate | Early surgery, sterile medicine |
-| **TL 2** | **Atomic / Digital** | Nuclear fission, solar arrays | Assault rifles, Kevlar, early lasers | Organ transplants, prosthetics |
+| **TL 2** | **Atomic / Digital** | Nuclear fission, solar arrays | Assault rifles, Aramid Ballistic Weave, early lasers | Organ transplants, prosthetics |
 | **TL 3** | **Interstellar (Standard)** | Fusion reactors, antimatter cells | Plasma blasters, powered armor, railguns | Biosynthetic limbs, clone tissue |
 | **TL 4** | **Advanced / Cybernetic** | Graviton cores, zero-point cells | Hard-light sabers, smart-rifles, cloaks| Full-body cyborg conversion, neural stacks |
 | **TL 5** | **Hyper-Tech / Exotic** | Singularity drives, chronal taps | Reality-disruptor beams, nanotech morph| Biological immortality, consciousness uploads |

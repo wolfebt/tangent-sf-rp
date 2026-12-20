@@ -1,6 +1,6 @@
 /**
  * @file parseMechaV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for all 90 canonical Mecha & Vehicle platforms
+ * @description Deterministic SSOT v6.310 parser for all 90 canonical Mecha & Vehicle platforms
  * across `docs/game_rules/operator/economatrix/2.00.Mecha.md` (30),
  * `2.00.Mecha.MilitaryAndAerospace.md` (36), and `2.00.Mecha.NauticalAndWalkers.md` (24).
  */
@@ -45,7 +45,7 @@ export const MECHA_RULE12_SIZE_TABLE = {
   'Mega Colossal': { size: 'Mega Colossal', scale: 'x320', scaleMult: 320, sp: 20000, internalMounts: 1600, garagingMounts: 320, defaultCr: 80 },
 };
 
-// Explicit 1-to-1 alias map linking SSOT v6.309 table model names to existing local Omnicortex IDs
+// Explicit 1-to-1 alias map linking SSOT v6.310 table model names to existing local Omnicortex IDs
 export const SSOT_MECHA_NAME_TO_LOCAL_ID = {
   cycle: 'cycle-rugged-frame',
   'self-balancing gyro-pod': 'segway-gyro-pod',
@@ -353,7 +353,7 @@ function resolveMechaDocInputs(docEntries = []) {
 }
 
 /**
- * Extracts all 90 canonical SSOT v6.309 Mecha records, preserving existing IDs
+ * Extracts all 90 canonical SSOT v6.310 Mecha records, preserving existing IDs
  * and non-overlapping UI metadata where helpful while strictly enforcing SSOT
  * CR, EUFT Credits, Size, Rule-12 SP, Mounts, and unabridged descriptions.
  */

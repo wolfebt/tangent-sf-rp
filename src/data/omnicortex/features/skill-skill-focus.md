@@ -56,7 +56,7 @@ rules: >-
     * **Stage 5 — Grand Master (Total Effective Ranks 21–25, via Specialization):** Max Rank 5 (**+10**)
     * **Stage 6 — Pinnacle (Total Effective Ranks 26–30, via Specialization):** Max Rank 6 (**+12 maximum**)
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Skill Focus
 

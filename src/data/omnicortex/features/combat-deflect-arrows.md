@@ -61,7 +61,7 @@ rules: >-
   Weapons* ordnance unless specifically upgraded by an appropriate metaphysical
   Discipline Focus or high-TL cybernetic/force-field deflection system.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Deflect Arrows
 

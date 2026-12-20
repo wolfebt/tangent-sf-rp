@@ -92,7 +92,7 @@ scaling: >-
   harmless simultaneous micro-interactions (1 per Stage) increases with mastery
   while remaining a controlled 1-point [Minor] [Rote] effect.
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Spark
 

@@ -131,7 +131,7 @@ scaling: >-
   * **Telekinetic Velocity:** Moves the held mass up to **20 ft (6 m) x Stage
   per round**.
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Telekinesis
 

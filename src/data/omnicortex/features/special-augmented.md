@@ -68,7 +68,7 @@ rules: >-
   limb/organ restorations that confer zero net stat bonus above species baseline
   cost EUFT Credits / WS only (0 CP).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Augmented
 

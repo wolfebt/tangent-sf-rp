@@ -66,7 +66,7 @@ rules: >-
   3rd through 7th action gates. May also be purchased separately (**Multiple**)
   for different Combat Skills.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Combat Skill Focus
 

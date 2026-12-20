@@ -1,6 +1,6 @@
 /**
  * @file parseSpeciesSizeV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for all 14 Universal Size Categories
+ * @description Deterministic SSOT v6.310 parser for all 14 Universal Size Categories
  * joining `docs/game_rules/operator/1.10 SCALING.md` (queue Q-222),
  * `docs/game_rules/architect/species/99.Species.ChassisAndMovement.md` (queue Q-276),
  * and `DEFAULT_SPECIES_SIZES` baseline descriptions.

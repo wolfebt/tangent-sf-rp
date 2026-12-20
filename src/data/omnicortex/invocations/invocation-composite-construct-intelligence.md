@@ -63,7 +63,7 @@ duration: Instantaneous
 mechanic: >-
   Imbues an inanimate computer network or robotic chassis with an awakened
   pseudo-sentient spirit.
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Construct Intelligence (Composite Invocation)
 

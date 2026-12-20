@@ -51,7 +51,7 @@ mechanic: >-
   Surplus CP), and you intuitively know the exact compass direction and distance
   to your familiar at all times while on the same plane of existence.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Familiar
 

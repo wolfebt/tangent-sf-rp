@@ -120,7 +120,7 @@ scaling: >-
   * **Dreamscape Fidelity:** Architectural complexity and lucid sensory realism
   scale upward per Stage.
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Dream Manipulation
 

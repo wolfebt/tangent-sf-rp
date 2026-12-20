@@ -94,7 +94,7 @@ scaling: >-
   * **Illumination Shift:** Shifts ambient light intensity upward or downward by
   **30% per Skill Stage**.
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Light Manipulation
 

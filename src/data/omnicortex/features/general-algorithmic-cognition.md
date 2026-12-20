@@ -56,7 +56,7 @@ mechanic: >-
   checks involving mathematics or codebreaking with **Advantage** (+1d10 keeping
   the highest 2 dice).
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Algorithmic Cognition
 

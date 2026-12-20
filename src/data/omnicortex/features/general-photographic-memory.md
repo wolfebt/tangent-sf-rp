@@ -52,7 +52,7 @@ mechanic: >-
   **1 week per AP** when self-taught instead of 2 weeks per AP; standard 1 AP =
   1 CP point cost and CR 10 study check still apply).
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Photographic Memory
 

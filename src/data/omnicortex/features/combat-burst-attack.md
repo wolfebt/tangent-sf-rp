@@ -52,7 +52,7 @@ rules: >-
   Applies across any automatic-capable weapon governed by *Ballistic*, *Energy*,
   or *Heavy Weapons* (1.07.Combat) in which the Operator holds at least Rank 2.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Burst Attack
 

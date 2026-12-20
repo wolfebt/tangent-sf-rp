@@ -119,7 +119,7 @@ scaling: >-
   40% Stage 2, 60% Stage 3, 80% Stage 4, and **100% fully real at Stage 5 and
   higher**).
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Shadow Conjuring
 

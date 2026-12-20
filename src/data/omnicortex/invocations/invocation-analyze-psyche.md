@@ -94,7 +94,7 @@ mechanic: >-
   trauma (1.09.MentalAndPsychological Q-220; grants +2 Synergy with **Insight**
   in Q-204).
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Analyze Psyche
 

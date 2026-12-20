@@ -408,10 +408,18 @@ function hydrateLocalInvocationsFromV6() {
       aliases.add(legacyName);
     }
 
+    const isAllCaps = (s) => typeof s === 'string' && s.length > 1 && s === s.toUpperCase() && /[A-Z]/.test(s);
+    const preferredName = (isAllCaps(inv.name) && legacyName && !isAllCaps(legacyName) && legacyName.toLowerCase() === inv.name.toLowerCase())
+      ? legacyName
+      : inv.name;
+    const finalBody = preferredName !== inv.name
+      ? inv.body.replace(/^#\s+[^\n]+/, `# ${preferredName}`)
+      : inv.body;
+
     const frontmatter = {
       id: target.record.id,
       v6_id: inv.id,
-      name: inv.name,
+      name: preferredName,
       ...(aliases.size > 0 ? { aliases: [...aliases] } : {}),
       category: 'invocations',
       invocation_type: inv.invocation_type,
@@ -455,10 +463,10 @@ function hydrateLocalInvocationsFromV6() {
       mechanic: inv.mechanic,
       ...(inv.scaling ? { scaling: inv.scaling } : {}),
       source_doc: inv.source_doc,
-      schema_version: 'v6.309',
+      schema_version: 'v6.310',
     };
 
-    fs.writeFileSync(target.fullPath, matter.stringify(`${inv.body}\n`, frontmatter), 'utf8');
+    fs.writeFileSync(target.fullPath, matter.stringify(`${finalBody}\n`, frontmatter), 'utf8');
     if (isNew) created++;
     else updated++;
   }
@@ -500,13 +508,13 @@ function hydrateLocalInvocationsFromV6() {
         focus: essCost,
         ap: e.data?.costs?.ap ?? 2,
       },
-      schema_version: 'v6.309',
+      schema_version: 'v6.310',
     };
     fs.writeFileSync(e.fullPath, matter.stringify(`${e.body}\n`, fm), 'utf8');
     compositesHydrated++;
   }
 
-  console.log(`Hydrated ${updated} canonical, ${compositesHydrated} composite, and created ${created} new invocation markdown files from SSOT v6.309.`);
+  console.log(`Hydrated ${updated} canonical, ${compositesHydrated} composite, and created ${created} new invocation markdown files from SSOT v6.310.`);
 }
 
 // 4. Invocations Sync & Cost Backfill
@@ -895,7 +903,7 @@ function hydrateLocalMechaFromV6() {
     else updated++;
   }
 
-  console.log(`Hydrated ${canonical.length} canonical mecha markdown files from SSOT v6.309 (updated=${updated}, created=${created})`);
+  console.log(`Hydrated ${canonical.length} canonical mecha markdown files from SSOT v6.310 (updated=${updated}, created=${created})`);
 }
 
 function syncMecha() {

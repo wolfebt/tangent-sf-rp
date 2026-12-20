@@ -58,7 +58,7 @@ rules: >-
   round; Synthetic and Construct Structure Point [SP] damage remains governed by
   *Vocation [Engineer]* Rank 6+ under **LAW-12**).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Medic
 

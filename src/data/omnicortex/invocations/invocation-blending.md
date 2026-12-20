@@ -96,7 +96,7 @@ scaling: >-
   **Partial Concealment (-2 Attack penalty per [3.00.Edge]** (3.00.Edge
   Q-237)**)** and permits hiding even while actively moving across open ground.
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Blending
 

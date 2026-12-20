@@ -78,14 +78,14 @@ keywords: >-
 negative_keywords: 'touch of life, healing warmth, vital spark, defibrillation'
 description: >-
   Drives a catastrophic spike of pure entropic collapse directly into a target's
-  vital core (Knowledge [Medicine] synergy on biologicals; Vocation [Engineer]
-  synergy to short-out central core SP on synthetics), attempting to sever their
-  life force or core matrix outright.
+  vital core (Medicine synergy on biologicals; Vocation [Engineer] synergy to
+  short-out central core SP on synthetics), attempting to sever their life force
+  or core matrix outright.
 mechanic: >-
   Drives a catastrophic spike of pure entropic collapse directly into a target's
-  vital core (Knowledge [Medicine] synergy on biologicals; Vocation [Engineer]
-  synergy to short-out central core SP on synthetics), attempting to sever their
-  life force or core matrix outright.
+  vital core (Medicine synergy on biologicals; Vocation [Engineer] synergy to
+  short-out central core SP on synthetics), attempting to sever their life force
+  or core matrix outright.
 
 
   * **Potential Damage:** **1d8 + 1d8 per Base Entropy Stage (2d8–5d8) + 1d8 per
@@ -112,7 +112,7 @@ scaling: >-
   0 Health and 0 Stability (clinical death; a successful Fortitude Save negates
   instant death and suffers the rolled d8 damage instead).
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Touch of Death
 
@@ -126,7 +126,7 @@ schema_version: v6.309
 **Resistance**: Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR — Partial / Negates Instant Termination; requires Attune Melee Touch strike first against Active Defense)
 
 ## Effect Description
-Drives a catastrophic spike of pure entropic collapse directly into a target's vital core (Knowledge [Medicine] synergy on biologicals; Vocation [Engineer] synergy to short-out central core SP on synthetics), attempting to sever their life force or core matrix outright.
+Drives a catastrophic spike of pure entropic collapse directly into a target's vital core (Medicine synergy on biologicals; Vocation [Engineer] synergy to short-out central core SP on synthetics), attempting to sever their life force or core matrix outright.
 
 ## Scaling & Tactical Mechanics
 * **Potential Damage:** **1d8 + 1d8 per Base Entropy Stage (2d8–5d8) + 1d8 per learned Touch of Death Invocation Rank** Negative Energy / Entropic damage (applied on a successful save, or if the target's remaining Health/SP exceeds the Death Threshold below; voluntarily down-powerable per LAW-52).

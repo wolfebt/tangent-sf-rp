@@ -98,7 +98,7 @@ scaling: >-
   * **Knockback:** Targets failing their Fortitude Save are driven backward **5
   ft (1.5 m) per Stage** (+5 ft [1.5 m] at Invocation Rank 5+).
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Force Wave
 

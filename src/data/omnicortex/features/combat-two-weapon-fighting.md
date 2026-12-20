@@ -42,7 +42,7 @@ negative_keywords: 'incompetent, untrained, vulnerable'
 mechanic: Reduces off-hand weapon Strike penalty from -4 to -2 (0 with Ambidextrous)
 rules: '**Notes:** Unlocks dual-wielding chains'
 source_doc: operator/features/1.08.CombatFeatures.D_W
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Two-Weapon Fighting
 

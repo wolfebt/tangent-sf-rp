@@ -80,17 +80,17 @@ keywords: >-
   blindness removal, full biological restoration, homeostasis
 negative_keywords: 'toxic poisoning, nerve destruction, debilitating paralysis, permanent blind'
 description: >-
-  Rebuilds deep systemic equilibrium (Knowledge [Medicine] Synergy on
-  biologicals; Vocation [Engineer] Synergy on corrupted/degraded synthetic
-  subsystems), purging severe physiological conditions such as temporary
-  Attribute Score Damage, Blinded, Deafened, Exhausted, radiation sickness, or
-  virulent Disease (3.00.StatusEffects Q-240).
+  Rebuilds deep systemic equilibrium (Medicine Synergy on biologicals; Vocation
+  [Engineer] Synergy on corrupted/degraded synthetic subsystems), purging severe
+  physiological conditions such as temporary Attribute Score Damage, Blinded,
+  Deafened, Exhausted, radiation sickness, or virulent Disease
+  (3.00.StatusEffects Q-240).
 mechanic: >-
-  Rebuilds deep systemic equilibrium (Knowledge [Medicine] Synergy on
-  biologicals; Vocation [Engineer] Synergy on corrupted/degraded synthetic
-  subsystems), purging severe physiological conditions such as temporary
-  **Attribute Score Damage**, **Blinded**, **Deafened**, **Exhausted**,
-  radiation sickness, or virulent **Disease** (3.00.StatusEffects Q-240).
+  Rebuilds deep systemic equilibrium (Medicine Synergy on biologicals; Vocation
+  [Engineer] Synergy on corrupted/degraded synthetic subsystems), purging severe
+  physiological conditions such as temporary **Attribute Score Damage**,
+  **Blinded**, **Deafened**, **Exhausted**, radiation sickness, or virulent
+  **Disease** (3.00.StatusEffects Q-240).
 
 
   * **Condition Severity Ceiling:** Removes debilitating conditions of
@@ -107,7 +107,7 @@ scaling: >-
   damage per Stage** (+1 point per 2 learned Invocation Ranks; never removes -5
   AP Revivification Debt).
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Restoration
 
@@ -121,7 +121,7 @@ schema_version: v6.309
 **Resistance**: None
 
 ## Effect Description
-Rebuilds deep systemic equilibrium (Knowledge [Medicine] Synergy on biologicals; Vocation [Engineer] Synergy on corrupted/degraded synthetic subsystems), purging severe physiological conditions such as temporary **Attribute Score Damage**, **Blinded**, **Deafened**, **Exhausted**, radiation sickness, or virulent **Disease** (3.00.StatusEffects Q-240).
+Rebuilds deep systemic equilibrium (Medicine Synergy on biologicals; Vocation [Engineer] Synergy on corrupted/degraded synthetic subsystems), purging severe physiological conditions such as temporary **Attribute Score Damage**, **Blinded**, **Deafened**, **Exhausted**, radiation sickness, or virulent **Disease** (3.00.StatusEffects Q-240).
 
 ## Scaling & Tactical Mechanics
 * **Condition Severity Ceiling:** Removes debilitating conditions of **Severity Tier up to Stage achieved**.

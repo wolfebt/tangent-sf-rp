@@ -330,7 +330,7 @@ export interface DamageMitigationResult {
 const MENTAL_PLANAR_TYPES = new Set(['psyche', 'psionic', 'mental', 'dimensional']);
 
 /**
- * Canonical 6-layer post-hit damage mitigation pipeline (SSOT v6.309 LAW-53):
+ * Canonical 6-layer post-hit damage mitigation pipeline (SSOT v6.310 LAW-53):
  * 1) Layer 1 Aura (pre-fields, best single value)
  * 2) Layer 2 Fields (max 1 Tech + 1 Meta Force Field via Diminishing Returns; MP = 5 * Field DR * Scale; Voltic x2 vs MP; Disruptor collapse -> Concussive; 1+ MP blocks pinpoint riders)
  * 3) Layer 3 Barrier (post-fields, pre-armor, best single value)
@@ -554,7 +554,7 @@ export interface PoolRoutingResult {
 
 /**
  * Routes net post-mitigation damage into Synthetic Structure or Organic Health / Vitality -> Mortality State.
- * SSOT v6.309 LAW-06, LAW-10, LAW-18 & LAW-54:
+ * SSOT v6.310 LAW-06, LAW-10, LAW-18 & LAW-54:
  * - Lethal weapon strikes & lethal Critical Hits route directly to Health (zero Vitality buffering).
  * - Non-lethal strikes (isLethal === false, including non-lethal crits) & Overchannel Burn (isOverchannelBurn) route to Vitality first, overflowing to Health only at 0 Vitality.
  * - Concussive impacts automatically split 50/50 between Vitality and Health on biologicals (odd point to Vitality first, overflowing to Health at 0 Vitality).

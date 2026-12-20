@@ -114,7 +114,7 @@ scaling: >-
   * **Deep Engram Access:** At **Stage 3 (Expert) and higher**, unlocks full
   access to the host's stored memories, languages, and trained Skill Ranks.
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Possession
 

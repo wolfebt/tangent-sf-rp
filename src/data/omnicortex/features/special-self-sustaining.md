@@ -46,7 +46,7 @@ mechanic: >-
   metaphysical resonance draw depending on your physiology, you are completely
   immune to **starvation** and **dehydration** mechanics (1.01.RestAndDying).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Self-Sustaining
 

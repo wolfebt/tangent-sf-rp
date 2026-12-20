@@ -67,7 +67,7 @@ mechanic: >-
   Small-scaled gear for EUFT Credits (Ꞓ) and Wealth Score (WS) cost
   determination.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Dwarfism
 

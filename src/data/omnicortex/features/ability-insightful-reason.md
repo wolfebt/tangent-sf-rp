@@ -55,7 +55,7 @@ rules: >-
   to a maximum rank equal to the character's permanent Intellect score. The
   bonuses stack (+2 per rank). Satisfies the prerequisite for *Inspired Reason*.
 source_doc: operator/features/1.08.AbilityFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Insightful Reason
 

@@ -119,7 +119,7 @@ scaling: >-
   trauma to **1d8**—or **0 damage** by accepting a **-5** restraint penalty on
   the Attune check—to avoid knocking the subject unconscious).
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Mind Probe
 

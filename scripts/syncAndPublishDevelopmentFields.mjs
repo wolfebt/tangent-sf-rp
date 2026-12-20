@@ -3,7 +3,7 @@
  * @file syncAndPublishDevelopmentFields.mjs
  * @description Stages and optionally publishes all 51 non-Plane-B Omnicortex Development Fields
  * (all keys in DEVELOPMENT_FIELDS_REGISTRY except `species_lineage` and `species_size`, which
- * are compiled & published by `compileCompendiumToCodex.mjs`) into SSOT v6.309 Firestore.
+ * are compiled & published by `compileCompendiumToCodex.mjs`) into SSOT v6.310 Firestore.
  *
  * Usage:
  *   node scripts/syncAndPublishDevelopmentFields.mjs --dry-run
@@ -142,13 +142,13 @@ async function main() {
   });
 
   const receiptPayload = {
-    ssot_version: '6.309',
+    ssot_version: '6.310',
     published_at: new Date().toISOString(),
     target,
     ...receipt,
   };
   await fs.writeFile(
-    path.join(staged.stagingDir, 'dev_fields_receipt_v6_309.json'),
+    path.join(staged.stagingDir, 'dev_fields_receipt_v6_310.json'),
     JSON.stringify(receiptPayload, null, 2) + '\n',
     'utf8'
   );

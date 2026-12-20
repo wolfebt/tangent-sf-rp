@@ -52,7 +52,7 @@ mechanic: >-
   Metaphysics (targets with **Unbreakable Skeleton** in 1.08.GeneralFeatures.N_Z
   are immune to bone-fracture limb disablement).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Cripple
 

@@ -2,6 +2,11 @@
 id: mat-hide-bone
 name: Hide & Bone (TL 0)
 tl: 0
+i_dr: 0.033
+i_s: 0.4
+density_ratio_rha: 0.13
+arch_base_plating_dr: 1
+mat_weapon_pen: 0
 drPercent: 25
 spMult: 0.25
 description: >-

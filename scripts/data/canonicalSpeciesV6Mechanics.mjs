@@ -1,5 +1,5 @@
 /**
- * Deterministic Canonical SSOT v6.309 Mechanics & Metadata Registry
+ * Deterministic Canonical SSOT v6.310 Mechanics & Metadata Registry
  * Covers all 83 Playable Species (Q-024..Q-116) and all 12 Lineage Hubs (Q-022..Q-103).
  *
  * Used by:

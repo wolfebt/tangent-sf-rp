@@ -109,7 +109,7 @@ scaling: >-
   * **Cone Reach:** Cone length extends to **15 ft (4.5 m) + 5 ft (1.5 m) per
   Stage**.
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Color Blast
 

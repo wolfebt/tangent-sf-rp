@@ -61,7 +61,7 @@ rules: >-
   emergency when the squad's dedicated specialist is absent or incapacitated,
   even if they lack the formal background for it.
 source_doc: operator/features/1.08.KarmaFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Beginner's Luck
 

@@ -54,7 +54,7 @@ rules: >-
   stabilization rules (Stability Points = STA + 5, -1 per turn, CR 10 + 1 per
   round in 1.01.RestAndDying).
 source_doc: operator/features/1.08.AbilityFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Improved Tolerance
 

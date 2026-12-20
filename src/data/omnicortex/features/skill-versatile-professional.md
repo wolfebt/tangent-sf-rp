@@ -57,7 +57,7 @@ mechanic: >-
   Rank 1** (Trained proficiency) without spending Character Points (CP).
     * **Example & Sheet Governance (LAW-50):** A character with *Vocation (Soldier)* 6 and **Intellect +2** may gain Virtual Ranks in both *Vocation (Armorer)* and *Vocation (Demolitionist)*. Both Virtual Vocations are recorded **strictly under the *Versatile Professional* Feature entry** (Versatile Professional [Vocation: Armorer, Vocation: Demolitionist]) and **never alter or modify the character's actual** 1.07 SKILLS **listings** (conferring 0 **LAW-15** Starting Wealth Score bonuses and never satisfying permanent Base Skill Rank 6+ crafting or Feature prerequisites).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Versatile Professional
 

@@ -63,7 +63,7 @@ duration: Instantaneous
 mechanic: >-
   Bends local dimensions into an infinite, shifting sensory maze from which
   enemies cannot escape.
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Spatial Labyrinth (Composite Invocation)
 

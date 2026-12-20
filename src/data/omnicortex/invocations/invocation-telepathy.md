@@ -102,7 +102,7 @@ mechanic: >-
   functions strictly as two-way **Telepathy** and confers zero motor or
   executive control.
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Telepathy
 

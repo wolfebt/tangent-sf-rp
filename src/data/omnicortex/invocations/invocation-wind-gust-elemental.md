@@ -99,7 +99,7 @@ scaling: >-
   and **Stage 5 and higher** affect **Huge** creatures/vehicles (1.10 SCALING
   Q-222).
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Wind Gust (Elemental)
 

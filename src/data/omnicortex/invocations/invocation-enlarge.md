@@ -106,7 +106,7 @@ scaling: >-
   **+4 Size Knockdown/Grapple Stability per Category** (applying standard Q-222
   relative Attack/Defense/Stealth size adjustments).
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Enlarge
 

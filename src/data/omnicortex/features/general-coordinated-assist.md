@@ -60,7 +60,7 @@ rules: >-
   to your permanent Intellect score (Rank 1 adds +1 extra, Rank 2 adds +2 extra,
   Rank 3 adds +3 extra, up to your permanent Intellect score).
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Coordinated Assist
 

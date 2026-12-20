@@ -49,7 +49,7 @@ mechanic: >-
   pilot (superseding and replacing *Gifted Pilot*'s +2 and +10% values rather
   than stacking cumulatively).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Crack Pilot
 

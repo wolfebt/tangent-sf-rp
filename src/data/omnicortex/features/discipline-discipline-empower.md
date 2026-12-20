@@ -81,7 +81,7 @@ rules: >-
   committed Essence (**0 KP** may ever be spent to fuel or stabilize *Discipline
   Empower* per LAW-20).
 source_doc: operator/features/1.08.DisciplineFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Discipline Empower
 

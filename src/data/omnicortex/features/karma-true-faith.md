@@ -50,7 +50,7 @@ mechanic: >-
   (2x)**.
     * **Mechanics, Non-Combat Parity & LAW-20 Essence Boundary (LAW-20 & LAW-49):** Following the non-combat scope of the *Believer* and *Devout* line (matching *Not What I Meant* in 1.01.Karma Q-011), *True Faith* applies exclusively to **non-combat mundane and heroic KP expenditures**: if a qualifying non-combat Karma spend (such as *By Will Alone*) would normally grant a +5 flat bonus, *True Faith* increases it to +10; if the Architect adjudicates a non-combat Karma spend that restores non-lethal vitality (such as out-of-combat *Second Wind* restoring 2 x [10 + STA] Vitality, minimum 10, while still restoring 0 lethal Health and 0 physical SP per LAW-10 and LAW-12) or reduces non-combat task completion time, that numerical value is likewise doubled. *True Faith* never applies to combat attack, active defense, or weapon damage rolls, does **not** double the number of bonus dice rolled when spending 1 KP for Advantage (*I Got This* still rolls +1d10 and keeps the highest 2 dice), and—under **LAW-20**—never interacts with Metaphysic Disciplines or Invocations, because **0 KP** is ever spent on Metaphysics (all metaphysical amplifications spend **Essence** in 4.00 METAPHYSICS).
 source_doc: operator/features/1.08.KarmaFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # True Faith
 

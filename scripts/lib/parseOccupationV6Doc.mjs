@@ -1,6 +1,6 @@
 /**
  * @file parseOccupationV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for Chapter 1.06 Occupation modules (`Q-173..Q-185`).
+ * @description Deterministic SSOT v6.310 parser for Chapter 1.06 Occupation modules (`Q-173..Q-185`).
  * Extracts calibrated EUFT Base WS, career field, 20-SP Professional Skills, Dual-Access
  * Recommended Features (canonical Feature Category + curated 1.08 Signature Features),
  * unified Universal + Career-Specific Occupational Traits, and unabridged v6 Markdown bodies.
@@ -408,7 +408,7 @@ function extractBaseWsTextFromHeader(cleanText) {
 }
 
 /**
- * Extracts a canonical v6.309 Occupation record from a parsed Stage 1 entry
+ * Extracts a canonical v6.310 Occupation record from a parsed Stage 1 entry
  * (`Q-173`–`Q-185`) merged with relational metadata from `legacyMeta`.
  */
 export function extractCanonicalOccupationV6(entry, legacyMeta = {}) {

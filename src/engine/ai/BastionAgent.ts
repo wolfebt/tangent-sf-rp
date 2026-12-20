@@ -138,7 +138,7 @@ export class BastionRulesAgent {
 
   /**
    * Generates a fully compliant Tangent character statblock grounded in the 5-Pillar Character Engine
-   * with structured output and 150 CP validation middleware (SSOT v6.309).
+   * with structured output and 150 CP validation middleware (SSOT v6.310).
    */
   public async generateStatblock(
     concept: string,
@@ -156,7 +156,7 @@ export class BastionRulesAgent {
     const synthPillars: any = pillarSynth?.pillars;
 
     const prompt = `
-Generate a canonical Tangent SFF RPG character conforming strictly to 150 Character Points (CP) (SSOT v6.309).
+Generate a canonical Tangent SFF RPG character conforming strictly to 150 Character Points (CP) (SSOT v6.310).
 Concept: "${concept}"
 Species: "${synthPillars?.species?.name || species}"
 Optional Archetype Guidance: "${synthPillars?.archetype?.name || 'The Operative'}"
@@ -173,6 +173,8 @@ Rules:
 - LAW-04: 6 Background Traits are free (2 Faction + 2 Origin + 2 Occupation at 0 CP); extra traits cost 1 CP. ALL Recommended Features listed on chosen pillars receive -1 CP discount (2 CP each, min 1 CP; standard Features 3 CP).
 - LAW-58 & LAW-59: 80-CP Archetypes are optional suggested guidance alongside 150-CP Free-Build; Companions use 40 CP * Stage Capacity on the Unified Species Engine.
 - LAW-60: Highest-Complexity + Disconnected Component Credit Summation (+25% 0-Socket surcharge), MP = 5 * Field DR, Tier 4 Nanoforge Solo+, Regime 1 Power Armor via Mecha Forge, TL 5 2-CP active implant floor, and 0 CP Automata Command Bandwidth 1 + max(0, INT).
+- LAW-61: Hull DR, Field DR, Shield MP (5 * Scaled Field DR; * Stories on multi-story Architecture), Shield Regen, and Weapon Penetration scale linearly with Scale Multiplier (Thermal Lance Base Pen 10). Bare Civil Walls stay flat TL 0-5 DR (2/6/8/12/18/25); Class A Hull-Envelope credits multiply by Envelope Scale (Footprint Scale * Stories).
+- LAW-62 (99.Tech.Materials Q-309): RHA Steel anchor DR_RHA = 20 (alpha = 0.75), Arch Base Plating = round(5 * I_DR), S_RHA = 20 SP (beta = gamma = 1/3), Hyper-Dense +2 Pen >= 1.90x RHA, max(Total_Mat_Pen, Edge_Upgrade_Pen) cap, 59 structural / 32 weapon substrates (Aramid Ballistic Weave replacing Kevlar per LAW-36).
 - Base Vitals & LAW-53 6-Layer Mitigation: 30 Vitality, 30 Health (60 Structure for Synthetics/Cosmic Entities; 320 SP FBC; 1 CP = +5 points). Lethal strikes target Health directly; non-lethal strikes target Vitality first (zero automatic Crit Vitality bypass per LAW-06). Mitigation flows (1) Aura -> (2) Fields -> (3) Barrier -> (4) Armor Layers (Highest DR + ceil[Other Layer DR / 5]) -> (5) Corpus -> (6) Stamina Toughness DR down to 0.
 - Total net CP spent must equal 150 CP (post-creation advancement uses Award Points [AP] at 1 AP = 1 CP).
 `;

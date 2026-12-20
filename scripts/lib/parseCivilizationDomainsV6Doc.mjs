@@ -1,9 +1,9 @@
 /**
  * @file parseCivilizationDomainsV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for all 17 Canonical Civilization Domains (TL 0-5)
+ * @description Deterministic SSOT v6.310 parser for all 17 Canonical Civilization Domains (TL 0-5)
  * in `docs/game_rules/architect/technology/core/99.Tech.CivilizationDomains.md` (queue Q-281),
  * plus aligned TL 0-5 companion progression spheres (`society_computation`, `society_synthetics`)
- * so all 19 `society_*` Development Fields have 100% populated SSOT v6.309 records (19 x 6 = 114).
+ * so all 19 `society_*` Development Fields have 100% populated SSOT v6.310 records (19 x 6 = 114).
  */
 
 import fs from 'node:fs';

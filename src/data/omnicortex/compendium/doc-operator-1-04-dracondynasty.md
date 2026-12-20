@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","factions","1.04.dracondynasty","mechanics"]
-updatedAt: "2026-12-20T08:39:16.527Z"
+updatedAt: "2026-12-20T10:35:07.000Z"
 costs:
   bp: 0
   credits: 0
@@ -168,7 +168,7 @@ The Dracon Dynasty is standardized at **Narrative Tech Level 3 (Space Age — Fe
 | Personnel Designation | Imperial Role & Caste Function | Canonical Armor, Attire & Visual Silhouette | Primary & Secondary Armament |
 | :---- | :---- | :---- | :---- |
 | **1\. The Syncretic Guard** (Elite Soldier) | Imperial Citadel Defense & Phalanx Shock Infantry | **Muscle-Cuirass (Lorica):** Sculpted burnished bronze with micro-etched dragon-scale texture; plumed/crested helmets with full-face bronze **Immortal** masks featuring swept-back horn vents. | **Primary:** Gladius-style vibro short swords with talon-shaped bone-white hilt guards. — **Secondary:** Composite recurve energy bows and Mag-Rail muskets/rifles. |
-| **2\. Magister-Architects** (Scholar / Noble) | Sanctioned Tech-Priests, Battle-Mages & Civic Planners | **Barrier-Robes:** Kinetic-dampening silk-and-Scalar weaves (synthetic scale-patterned, flexible, resilient material) in Tyrian Purple and Marble White embroidered with glowing gold-thread **Girih** circuitry; cranial neural implants shaped like golden laurel wreaths. | **Primary:** **Calculation Staves** emitting hard-light geometric focus beams and elemental Invocations. — **Secondary:** Architectural nano-repair / construction drone swarms. |
+| **2\. Magister-Architects** (Scholar / Noble) | Sanctioned Tech-Priests, Battle-Mages & Civic Planners | **Barrier-Robes:** Kinetic-dampening silk-and-Scalar weaves in Tyrian Purple and Marble White embroidered with glowing gold-thread **Girih** circuitry; cranial neural implants shaped like golden laurel wreaths. | **Primary:** **Calculation Staves** emitting hard-light geometric focus beams and elemental Invocations. — **Secondary:** Architectural nano-repair / construction drone swarms. |
 | **3\. Catafractarii** (Dragoon Knight) | Heavy Void-Cavalry, Walker Cavaliers & Breach Vanguards | **Cataphract / Dragon-Plate:** Bulky, servo-assisted full-body interlocking scale-mail alloy blazoned with Progenitor House crests, holographic/velvet tabards, spinal power cabling, and crested snout-visored dragon helms. | **Primary:** Long-reach **Thermal-Lances / Power Lances** and plasma-forged **Vibro-Greatswords**. — **Secondary:** Heavy kinetic/energy **Projection Tower Shields** inlaid with Red Lapis generators. |
 | **4\. High Satraps** (Noble / Diplomat) | Regional System Governors, Grand Assembly Proxies & Ruling Peers | **Ceremonial Ballistic Weave:** Structural, tailored bulletproof silk layers in Saffron, Turquoise, and Deep Court Velvet adorned with heavy auric jewelry modeled after dragon vertebrae, claws, and fangs. | **Primary:** Ornamental court daggers concealing mono-molecular vibro-edges. — **Secondary:** Personal defensive shield-drone escorts and diplomatic seals. |
 | **5\. Shadow-Walkers** (Spymaster / Silent Blade) | Crown Counter-Espionage, Bloodline Security & Sealed-Writ Assassins | **Dynastic Stealth-Suit:** Matte-black acoustic-dampening bodysuits with bone-white trim, silent soles, hooded cloaks, and smooth faceless masks of polished **Red Lapis** volcanic glass. | **Primary:** Wrist-mounted retractable mono-vibro blades. — **Secondary:** Silent pneumatic toxin/tranquilizer dart-casters. |

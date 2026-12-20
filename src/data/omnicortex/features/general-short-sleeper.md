@@ -54,7 +54,7 @@ mechanic: >-
   addition, you roll all saving throws against chemical sedatives or
   metaphysical sleep effects with **Advantage**.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Short Sleeper
 

@@ -50,7 +50,7 @@ mechanic: >-
   Gain a **+2 Bonus** to **Diplomacy** and **Intimidate** checks
   (1.07.Social.Manipulation Q-204).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Persuasive
 

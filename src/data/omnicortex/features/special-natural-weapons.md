@@ -64,7 +64,7 @@ rules: >-
   to 1d12 to 2d6), and stacks die-step upgrades cleanly with **LAW-30 *Martial
   Arts*** (Part III below).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Natural Weapons
 

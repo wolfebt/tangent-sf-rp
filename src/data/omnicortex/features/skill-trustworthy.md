@@ -54,7 +54,7 @@ mechanic: >-
   1.07.Social.Manipulation Q-204) and a **+1 Bonus** to **Knowledge (Culture)**
   checks (1.07.Mental.Knowledge Q-196 — fitting in and observing local customs).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Trustworthy
 

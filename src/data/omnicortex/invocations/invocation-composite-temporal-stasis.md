@@ -63,7 +63,7 @@ duration: Instantaneous
 mechanic: >-
   Locks a target or zone in absolute time freeze, halting all physical
   degradation, bleeding, and chemical reactions.
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Temporal Stasis (Composite Invocation)
 

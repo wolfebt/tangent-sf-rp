@@ -60,7 +60,7 @@ mechanic: >-
   2.00.CraftingAndValuation EUFT Linear Micro-Modifier curve (+1 CR = x1.30, +2
   CR = x1.75, +3 CR = x2.30, +4 CR = x3.00 over Base_5_CR).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Master Craftsman
 

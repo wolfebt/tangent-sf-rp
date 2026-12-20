@@ -63,7 +63,7 @@ duration: Instantaneous
 mechanic: >-
   Weaves solid physical mass and energy plasma into an autonomous living
   elemental minion.
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Living Spell Construct (Composite Invocation)
 

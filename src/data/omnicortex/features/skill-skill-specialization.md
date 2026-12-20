@@ -64,7 +64,7 @@ rules: >-
   **Multiple:** — Can be taken multiple times for different Rank 6+ parent
   skills or for distinct specialty sub-categories within the same parent skill.
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Skill Specialization
 

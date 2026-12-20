@@ -2,6 +2,11 @@
 id: mat-plasteel
 name: Plasteel & Impact Gel (TL 3)
 tl: 3
+i_dr: 1.75
+i_s: 1.3
+density_ratio_rha: 0.7
+arch_base_plating_dr: 9
+mat_weapon_pen: 2
 drPercent: 100
 spMult: 1.5
 description: >-

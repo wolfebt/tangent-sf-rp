@@ -52,7 +52,7 @@ rules: >-
   **Multiple:** May apply to multiple distinct aura categories if dictated by
   Species or Origin traits.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Sense, Uncontrolled
 

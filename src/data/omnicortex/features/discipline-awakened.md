@@ -84,7 +84,7 @@ rules: >-
   **Purpose:** Serves as the universal entry point for psycho-physicists,
   psions, resonance weavers, battle-adepts, and super-powered Operators.
 source_doc: operator/features/1.08.DisciplineFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Awakened
 

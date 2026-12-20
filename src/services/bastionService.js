@@ -2431,11 +2431,11 @@ export const synthesizeMatrixWithBastion = async ({
     societies: `CANONICAL SOCIETY SPHERE & GOVERNANCE INDEX RULES:
 - Society entries define governance structures, legal codes, economic indices, and citizen rights.
 - Populate sphere, index_rating, uwp_code, enforcement_agency, citizen_rights, restricted_tech, cultural_taboos, description, mechanic, and note.`,
-    weaponry: `CANONICAL WEAPONRY & ARMAMENT RULES (LAW-56 EUFT & 23 DAMAGE TYPES):
-- Weaponry uses Crafting CR (craft_cr mirrored to craft_dc) to set EUFT Credit Value = round(10 * 4^(floor(CR/5)) * MicroModifier) where MicroModifier = {-5: 0.25, -2: 0.575, -1: 0.75, 0: 1.00, +1: 1.30, +2: 1.75, +3: 2.30, +4: 3.00} (CR 0 Flaw = 8 Cr floor). Use 23 Canonical Damage Types (8 Energy, 5 Kinetic, 6 Elemental, 4 Planar/Mind) and d10/d6 dice. Always write "CR" in prose, never "DC".
+    weaponry: `CANONICAL WEAPONRY & ARMAMENT RULES (LAW-56 EUFT, LAW-61/62 & 23 DAMAGE TYPES):
+- Weaponry uses Crafting CR (craft_cr mirrored to craft_dc) to set EUFT Credit Value = round(10 * 4^(floor(CR/5)) * MicroModifier) where MicroModifier = {-5: 0.25, -2: 0.575, -1: 0.75, 0: 1.00, +1: 1.30, +2: 1.75, +3: 2.30, +4: 3.00} (CR 0 Flaw = 8 Cr floor). Use 23 Canonical Damage Types (8 Energy, 5 Kinetic, 6 Elemental, 4 Planar/Mind) and d10/d6 dice. LAW-62: Total_Pen = Innate_Type_Pen + max(Total_Mat_Pen, Edge_Upgrade_Pen) + Ammo_Pen (Hyper-Dense +2 Pen >= 1.90x RHA; Thermal Lance Base Pen 10; Weapon SP = round(Base_SP * I_S)). Always write "CR" in prose, never "DC".
 - Populate weapon_category, damage, damage_type, penetration, range, rof, magazine, hands, weight, sockets, craft_cr, craft_dc, cost, description, mechanic, and note.`,
-    armor: `CANONICAL ARMOR & SHIELD MATRIX RULES (LAW-51 & LAW-56):
-- Armor uses Crafting CR (craft_cr mirrored to craft_dc), armor_domain (Bio/Cyber/Meta/Wearable) with Cross-Domain Diminishing Returns (Highest + ceil(Other/5)), Penetration reduction, and Energy Shield MP = 5 * Field DR (* Scale vehicular; 1+ MP blocks Called Shot/Precision/Sneak/Crit riders). Always write "CR" in prose, never "DC".
+    armor: `CANONICAL ARMOR & SHIELD MATRIX RULES (LAW-51, LAW-56 & LAW-62):
+- Armor uses Crafting CR (craft_cr mirrored to craft_dc), armor_domain (Bio/Cyber/Meta/Wearable) with Cross-Domain Diminishing Returns (Highest + ceil(Other/5)), Penetration reduction, and Energy Shield MP = 5 * Field DR (* Scale vehicular; 1+ MP blocks Called Shot/Precision/Sneak/Crit riders). LAW-62: RHA Steel anchor DR_RHA = 20 (alpha = 0.75), S_RHA = 20 SP (Unliving 0.5x, Broken <50% SP halves DR), use Aramid Ballistic Weave (never Kevlar per LAW-36). Always write "CR" in prose, never "DC".
 - Populate armor_category, armor_domain, dr_kinetic, dr_energy, dr_exotic, field_dr, shield_mp, coverage, max_agi, armor_check_penalty, weight, sockets, craft_cr, craft_dc, cost, description, mechanic, and note.`,
     augmentations: `CANONICAL AUGMENTATION, CYBERWARE & BIOWARE RULES:
 - Augmentations combine Crafting CR / EUFT Credit Cost with Body-Alteration Tiers (<20%, <50%, >50% FBC; no max strain) and UDU 10:1 Node/Socket installation.
@@ -2443,12 +2443,12 @@ export const synthesizeMatrixWithBastion = async ({
     equipment: `CANONICAL TACTICAL HARDWARE & GEAR RULES (EUFT / TSC):
 - Tactical Gear uses Crafting CR (stored in craft_dc) to set EUFT Credit Value = round(10 * 4^(floor(CR/5)) * MicroModifier[CR mod 5]). Always write "CR" in prose, never "DC".
 - Populate gear_category, power_source, duration, weight, udu_slots, craft_dc, cost, description, mechanic (exact 2d10 skill bonuses or utility rules), and note.`,
-    mecha: `CANONICAL MECHA, VEHICLE & STARSHIP CHASSIS RULES:
-- Heavy frames and vessels scale Structure Points, Armor DR, Propulsion, Crew, Hardpoints, and TSC Capital Valuation.
-- Populate chassis_class, size, crew, structure_points, armor_dr, speed, hardpoints, sensor_rating, craft_dc, cost, description, mechanic, and note.`,
-    architecture: `CANONICAL ARCHITECTURE, FACILITY & STATION RULES:
-- Structural facilities define UDU capacity, power grid output, security rating, garrison/staffing, and construction valuation.
-- Populate facility_type, footprint, udu_capacity, power_output, security_rating, modules, craft_dc, cost, description, mechanic, and note.`,
+    mecha: `CANONICAL MECHA, VEHICLE & STARSHIP CHASSIS RULES (LAW-57, LAW-60 & LAW-61):
+- Pre-calculated table SP (never double-multiply). Per LAW-61, Hull DR = Base Plating DR * Scale (sub-Medium min 1 if Base > 0), Field DR = Base Field DR * Scale, Shield MP = 5 * Scaled Field DR, Shield Regen = Base Regen * Scale, and Weapon Penetration = Base Pen * Scale (Thermal Lance Base Pen 10). Class A Hull-Envelope systems add Standalone EUFT Value * Scale (Class B hardpoints add 1x).
+- Populate chassis_class, size, crew, structure_points, armor_dr, shield_dr, shield_mp, speed, hardpoints, sensor_rating, craft_dc, cost, description, mechanic, and note.`,
+    architecture: `CANONICAL ARCHITECTURE, FACILITY & STATION RULES (LAW-57, LAW-60 & LAW-61):
+- Bare Civil Walls retain flat TL 0-5 DR (2/6/8/12/18/25); Military Armor Plating scales by Footprint Scale (Bulwark +5 * Footprint Scale). On Multi-Story structures (Stories > 1), Envelope Scale = Footprint Scale * Stories multiplies Envelope Mounts, Shield MP (5 * Scaled Field DR * Stories), Regen, and Class A Credits. 20% Mobile Tax is mutually exclusive between reserved Modules and +20% Civil Undercarriage credits.
+- Populate facility_type, footprint, stories, udu_capacity, power_output, security_rating, modules, shield_dr, shield_mp, craft_dc, cost, description, mechanic, and note.`,
     other: `CANONICAL TRADE COMMODITY & EXOTIC PROPERTY RULES:
 - Trade goods, reagents, and curiosities define cargo tonnage, legality class, containment requirements, and TSC market value.
 - Populate property_subtype, trade_code, legality, containment_class, cargo_units, craft_dc, cost, description, mechanic, and note.`

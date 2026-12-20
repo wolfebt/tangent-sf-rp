@@ -51,7 +51,7 @@ rules: >-
   **Purpose:** Essential for characters wishing to fight effectively with either
   hand or dual-wield without suffering off-hand accuracy penalties.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Ambidextrous
 

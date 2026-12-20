@@ -1,7 +1,7 @@
 ---
 id: disadvantage-minority
 v6_id: hindrance_minority
-name: Minority
+name: MINORITY
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Social & Background
@@ -80,17 +80,12 @@ modifiers:
     value: -212
     mode: penalty
     description: '-212 to Diplomatic Immunity'
-  - target: CP solely in tragic campaigns
-    type: skill
-    value: 15
-    mode: inherent
-    description: +15 to CP solely in tragic campaigns
 keywords: 'minority, hindrance, penalty, general, belonging, oppressed'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.SocialAndBackground
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Minority
+# MINORITY
 
 **Category**: Hindrances & Disadvantages (Social & Background)  
 **Disadvantage Type**: Personal Hindrance  

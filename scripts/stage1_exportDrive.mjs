@@ -2,7 +2,7 @@
 /**
  * @file stage1_exportDrive.mjs
  * @description Phase 2 Stage 1 — Manifest-driven Google Drive readonly exporter
- * and SHA-256 delta cache for the 309 Active Clean-Edition Compendium modules.
+ * and SHA-256 delta cache for the 310 Active Clean-Edition Compendium modules.
  *
  * Strictly uses `gdrive readonly` CLI commands (NEVER mutates Google Drive).
  */

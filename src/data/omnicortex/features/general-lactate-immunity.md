@@ -45,7 +45,7 @@ mechanic: >-
   or sustained aerobic exertion—capable of running cross-country for days on end
   without rest so long as you remain calorically fueled and hydrated.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Lactate Immunity
 

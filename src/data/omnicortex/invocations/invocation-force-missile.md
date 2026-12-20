@@ -114,7 +114,7 @@ scaling: >-
   Stage** (+1 target per 2 Invocation Ranks) within Medium range with +0 CR
   divided-potency surcharge (4.00 METAPHYSICS Q-242 Section 5.2).
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Force Missile
 

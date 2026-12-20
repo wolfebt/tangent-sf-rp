@@ -66,7 +66,7 @@ mechanic: >-
   soldering and power-conduit repair remain governed by *Vocation [Electrician /
   Engineer]* unless diagnosing firmware).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Computer Specialist
 

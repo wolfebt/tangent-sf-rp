@@ -101,7 +101,7 @@ scaling: >-
   * **Radius:** Expands to **20 ft (6 m) per Stage** (voluntarily chokeable down
   to 10–20 ft / 3–6 m for squad breaching).
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Darkness
 

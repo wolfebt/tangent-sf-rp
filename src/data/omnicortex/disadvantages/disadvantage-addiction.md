@@ -1,7 +1,7 @@
 ---
 id: disadvantage-addiction
 v6_id: hindrance_addiction
-name: Addiction
+name: ADDICTION
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Mental & Psychological
@@ -92,7 +92,7 @@ mitigation: >-
   Carrying sufficient doses or indulging on schedule suppresses withdrawal
   penalties at ongoing Credit upkeep and supply vulnerability.
 buyoff_rule: >-
-  Supervised clinical detox or bio-purging (2.00 ECONOMATRIX EUFT Cr/WS medical
+  Supervised clinical detox or bio-purging (2.00 ECONOMATRIX EUFT Ꞓ/WS medical
   care) plus 3, 6, or 9 AP permanently buys off or steps down Addiction.
 rules: >-
   LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP
@@ -106,8 +106,8 @@ rules: >-
 
 
   **Permanent Buy-Off (LAW-24):** Supervised clinical detox or bio-purging (2.00
-  ECONOMATRIX EUFT Cr/WS medical care) plus 3, 6, or 9 AP permanently buys off
-  or steps down Addiction.
+  ECONOMATRIX EUFT Ꞓ/WS medical care) plus 3, 6, or 9 AP permanently buys off or
+  steps down Addiction.
 modifiers:
   - target: Will
     type: save
@@ -127,9 +127,9 @@ modifiers:
 keywords: 'addiction, hindrance, penalty, general, chemical, biological'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.MentalAndPsychological
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Addiction
+# ADDICTION
 
 **Category**: Hindrances & Disadvantages (Mental & Psychological)  
 **Disadvantage Type**: Personal Hindrance  
@@ -150,4 +150,4 @@ LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP cumulative 
 
 **Field Mitigation:** Carrying sufficient doses or indulging on schedule suppresses withdrawal penalties at ongoing Credit upkeep and supply vulnerability.
 
-**Permanent Buy-Off (LAW-24):** Supervised clinical detox or bio-purging (2.00 ECONOMATRIX EUFT Cr/WS medical care) plus 3, 6, or 9 AP permanently buys off or steps down Addiction.
+**Permanent Buy-Off (LAW-24):** Supervised clinical detox or bio-purging (2.00 ECONOMATRIX EUFT Ꞓ/WS medical care) plus 3, 6, or 9 AP permanently buys off or steps down Addiction.

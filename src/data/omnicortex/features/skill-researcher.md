@@ -54,7 +54,7 @@ mechanic: >-
   **Vocation (Archivist)** / **Vocation (Researcher)** checks
   (1.07.Mental.Vocation.A_C Q-199 and 1.07.Mental.Vocation.H_W Q-201).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Researcher
 

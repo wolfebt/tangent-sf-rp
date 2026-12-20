@@ -177,7 +177,7 @@ function hydrateLocalMarkdownFromV6() {
         mechanic: feat.mechanic || '',
         ...(feat.rules ? { rules: feat.rules } : {}),
         ...(feat.source_doc ? { source_doc: feat.source_doc } : {}),
-        schema_version: 'v6.309',
+        schema_version: 'v6.310',
       };
 
       const fileContent = matter.stringify(`${body}\n`, frontmatter);
@@ -187,7 +187,7 @@ function hydrateLocalMarkdownFromV6() {
     }
   }
 
-  console.log(`Hydrated ${updatedCount} existing and created ${createdCount} new feature markdown files from SSOT v6.309.`);
+  console.log(`Hydrated ${updatedCount} existing and created ${createdCount} new feature markdown files from SSOT v6.310.`);
 }
 
 function syncFeatures() {

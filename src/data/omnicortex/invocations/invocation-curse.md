@@ -92,7 +92,7 @@ scaling: >-
   * **Binding Tenacity:** Opposed *Remove Curse* CR equals **Caster's Attune
   Save CR + 2 per Stage**.
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Curse
 

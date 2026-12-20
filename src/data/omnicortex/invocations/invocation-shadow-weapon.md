@@ -121,7 +121,7 @@ scaling: >-
   Stage** (+5% per Invocation Rank, max 100%) real physical Cold/Cryo damage
   (minimum 1 point before DR).
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Shadow Weapon
 

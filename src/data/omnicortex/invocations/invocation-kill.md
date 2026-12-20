@@ -85,14 +85,14 @@ negative_keywords: >-
   force
 description: >-
   Drives a surgical telepathic spike directly into the brainstem and cardiac
-  autonomic nodes (Knowledge [Medicine] Synergy applies), attempting to arrest
-  heart or brain function outright while bypassing Layer 2 kinetic Force Fields
-  and Layer 4 mundane physical Armor.
+  autonomic nodes (Medicine Synergy applies), attempting to arrest heart or
+  brain function outright while bypassing Layer 2 kinetic Force Fields and Layer
+  4 mundane physical Armor.
 mechanic: >-
   Drives a surgical telepathic spike directly into the brainstem and cardiac
-  autonomic nodes (Knowledge [Medicine] Synergy applies), attempting to arrest
-  heart or brain function outright while bypassing Layer 2 kinetic Force Fields
-  and Layer 4 mundane physical Armor.
+  autonomic nodes (Medicine Synergy applies), attempting to arrest heart or
+  brain function outright while bypassing Layer 2 kinetic Force Fields and Layer
+  4 mundane physical Armor.
 
 
   * **Potential Direct Lethal Damage:** **1d8 + 1d8 per Base Mental Stage
@@ -117,7 +117,7 @@ scaling: >-
   Stability; **#25 Second Heart** or **#4 Internal Defibrillator** in Q-231
   triggers automatic stabilization per Q-240).
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Kill
 
@@ -131,7 +131,7 @@ schema_version: v6.309
 **Resistance**: Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR — Negates Instant Autonomic Arrest, Half Damage on success; non-biological Synthetics, Constructs, and 1.03.Thorn are immune)
 
 ## Effect Description
-Drives a surgical telepathic spike directly into the brainstem and cardiac autonomic nodes (Knowledge [Medicine] Synergy applies), attempting to arrest heart or brain function outright while bypassing Layer 2 kinetic Force Fields and Layer 4 mundane physical Armor.
+Drives a surgical telepathic spike directly into the brainstem and cardiac autonomic nodes (Medicine Synergy applies), attempting to arrest heart or brain function outright while bypassing Layer 2 kinetic Force Fields and Layer 4 mundane physical Armor.
 
 ## Scaling & Tactical Mechanics
 * **Potential Direct Lethal Damage:** **1d8 + 1d8 per Base Mental Stage (2d8–5d8) + 1d8 per learned Kill Invocation Rank** Direct Lethal **Health** Psychic damage (mitigated only by Layer 3 *Mind Barrier* and Layer 6 actual Stamina per LAW-53; voluntarily down-powerable per LAW-52).

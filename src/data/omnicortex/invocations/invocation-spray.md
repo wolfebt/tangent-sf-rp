@@ -112,7 +112,7 @@ scaling: >-
   dispersed waveform steps down to **d4** Larger Area dice (holding the cone at
   15 ft / 4.5 m preserves d6).
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Spray
 

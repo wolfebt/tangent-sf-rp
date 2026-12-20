@@ -41,7 +41,7 @@ mechanic: >-
   rolls
 rules: '**Notes:** Off-hand melee power'
 source_doc: operator/features/1.08.CombatFeatures.D_W
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Double Slice
 

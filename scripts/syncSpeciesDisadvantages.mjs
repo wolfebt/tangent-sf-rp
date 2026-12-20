@@ -153,7 +153,7 @@ function hydrateLocalHindrancesFromV6() {
       keywords: target.data?.keywords || item.keywords,
       negative_keywords: target.data?.negative_keywords || item.negative_keywords,
       source_doc: item.source_doc,
-      schema_version: 'v6.309',
+      schema_version: 'v6.310',
     };
 
     fs.writeFileSync(target.fullPath, matter.stringify(`${item.body}\n`, frontmatter), 'utf8');
@@ -161,7 +161,7 @@ function hydrateLocalHindrancesFromV6() {
     else updated++;
   }
 
-  console.log(`Hydrated ${updated} existing and created ${created} new hindrance markdown files from SSOT v6.309.`);
+  console.log(`Hydrated ${updated} existing and created ${created} new hindrance markdown files from SSOT v6.310.`);
 }
 
 function syncDisadvantages() {

@@ -109,7 +109,7 @@ scaling: >-
   Invocation Rank** Blunt / Kinetic damage (voluntarily down-powerable per
   LAW-52).
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Animate Object
 

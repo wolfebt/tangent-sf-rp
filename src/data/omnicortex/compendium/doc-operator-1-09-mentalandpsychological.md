@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","hindrances","1.09.mentalandpsychological","mechanics"]
-updatedAt: "2026-12-20T07:56:34.910Z"
+updatedAt: "2026-12-20T10:55:49.249Z"
 costs:
   bp: 0
   credits: 0
@@ -44,7 +44,7 @@ sockets:
 
 ## ***MENTAL, PSYCHOLOGICAL & METAPHYSICAL HINDRANCES***
 
-* **Compendium Classification:** Queue Item **Q-220** (\[HINDRANCE DIRECTORY MODULE 02 OF 03 — CLEAN EDITION\]) — Volume I: The Operator's Manual, Chapter [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit) (1.09.02 Mental, Psychological & Metaphysical Hindrances \| 309 Active Compendium Modules \| 11 Canonical Hindrance Families Across 11 Summary Rows)  
+* **Compendium Classification:** Queue Item **Q-220** (\[HINDRANCE DIRECTORY MODULE 02 OF 03 — CLEAN EDITION\]) — Volume I: The Operator's Manual, Chapter [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit) (1.09.02 Mental, Psychological & Metaphysical Hindrances \| 310 Active Compendium Modules \| 11 Canonical Hindrance Families Across 11 Summary Rows)  
 * **Parent Chapter Hub & Sibling Hindrance Modules:** [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit) (Q-218 — Master Hindrance Hub), [1.09.Physical](https://docs.google.com/document/d/175uKLCR2rtcP3yHD97SJUpKfNCwRNej_0RSzPH8sqas/edit) (Q-219), and [1.09.SocialAndBackground](https://docs.google.com/document/d/1-koWN5pdANHFYDpt3sAhD3BXo4lZWMq7PhQU-e5l3E0/edit) (Q-221)  
 * **Canonical Formula & Source Authorities:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) \| [00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE](https://docs.google.com/document/d/1ZuRsdYdxH0oFXR5A2gQ4IYqWJoHAvczmoVt4gmItVUo/edit) (00.03) \| Source A ([rules\_archive/1.09.MentalAndPsychological.md](https://drive.google.com/file/d/1gQe6LTuBMV-8wZ0roNdrJHA-Fc5AYcDR/view) & [operator/hindrances/1.09.MentalAndPsychological.md](https://drive.google.com/file/d/1jG0ZaxwMZx0AR8fXZ-EM5YQKgln_fK3E/view)) \| Source B ([Codex 1.09 HINDRANCES](https://docs.google.com/document/d/1QY4SZC5bIcn78ls9ApkKyTOm6vFMCvI_0TL9mIQzw7s/edit) — Mental, Psychological & Metaphysical Entries)  
 * **Master Queue & Errata Reference:** [00.99 MASTER CONSOLIDATION QUEUE & AUDIT TRACKER](https://docs.google.com/document/d/15deu1Goxz2ByASwLlsUnj1l-05IBzkQ37kLSozb-yGM/edit) (Q-220, shifted \+2 from baseline Q-218) and [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit)  

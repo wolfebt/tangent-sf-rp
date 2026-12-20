@@ -1,6 +1,6 @@
 /**
  * @file parseArchetypeV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for Chapter 1.02 Archetype division modules
+ * @description Deterministic SSOT v6.310 parser for Chapter 1.02 Archetype division modules
  * (`1.02.Sentinels`, `1.02.Operatives`, `1.02.Visionaries`, `1.02.Savants`) and `1.02.SignatureFeatures`.
  * Combines Part I Matrix Chassis data (Primary/Secondary attributes, 4 Essential @ Rank 6,
  * 6 Supporting @ Rank 3, 2 Recommended Signature Features), Part II Unabridged Profile prose
@@ -341,7 +341,7 @@ function buildArchetypeMarkdownBody({
 }
 
 /**
- * Extract all 25 canonical archetypes from a v6.309 1.02 Division Markdown doc entry.
+ * Extract all 25 canonical archetypes from a v6.310 1.02 Division Markdown doc entry.
  */
 export function extractCanonicalArchetypesFromDivision(
   entry,

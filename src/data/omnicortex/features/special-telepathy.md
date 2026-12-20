@@ -44,7 +44,7 @@ mechanic: >-
   (typically **100 feet / 30 meters** or greater, scaling with psionic potency
   or innate Species traits per LAW-25).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Telepathy
 

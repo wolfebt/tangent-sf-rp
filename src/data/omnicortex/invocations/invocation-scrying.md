@@ -113,7 +113,7 @@ scaling: >-
   *Darkvision*, *Detection*, and *Super-Sense* modes operate directly through
   the remote sensor.
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Scrying
 

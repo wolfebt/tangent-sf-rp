@@ -61,7 +61,7 @@ mechanic: >-
   highest 2 dice; cancels Disadvantage stacks 1-for-1 per LAW-06) for both Save
   CR (*Attune*) and Severity/Potency (*Discipline Focus*).
 source_doc: operator/features/1.08.DisciplineFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Harmonious Center
 

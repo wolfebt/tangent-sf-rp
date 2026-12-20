@@ -1062,6 +1062,54 @@
     "body": "# Transposed Skill Base While every skill has a default governing Ability Score, unique character concepts, cybernetic interfaces, or psionic disciplines may justify swapping the base attribute. ## Guidelines & Architect Approval\n- **Permanent Transposition**: Reflects innate biological traits or heavy cybernetic links (e.g., using *Intellect* instead of *Agility* for Piloting via a neural direct-feed).\n- **Situational Transposition**: Reflects specific techniques (e.g., using *Agility* instead of *Strength* for Melee with a rapier via Weapon Finesse).\n- **Game Balance**: Must make narrative sense and cannot be used solely to min-max without corresponding character investment."
   },
   {
+    "id": "rule-law59-unified-companions",
+    "name": "LAW-59 / RIP-101 — Unified Species-Engine Companions & Creatures",
+    "category": "rules",
+    "description": "Companion Capacity = (40 CP x Stage) + Bond Sub-Feature Capacity built directly on the 14-tier Species Engine with Staged Size Gate, Union Surplus CP, and non-stacking Tier Sync DR.",
+    "costs": {
+      "cp": 3,
+      "bp": 0
+    },
+    "modifiers": [],
+    "body": "# LAW-59 / RIP-101 — Unified Species-Engine Companions & Creatures\n**Category**: Character Options & Companions\n**Core Reference**: `00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md`, `99. MODULAR COMPANION MATRIX.md`, `99.Species.ChassisAndMovement.md`\n\n1. **Companion Capacity Formula:** `Companion Capacity = (40 CP x Stage) + Bond Sub-Feature Capacity` via the `3 CP` Companion Feature (`+20 Familiar`, `+10 Mind Link`, `+10 Shared Senses`). Retires the legacy `15 CP Form + 25 CP Function` split.\n2. **Unified 14-Tier Species Engine:** Built directly on `99.Species.ChassisAndMovement` and `1.10 SCALING` across all `14` canonical sizes (`Miniscule: +10 CP` .. `Medium: 0 CP` .. `Mega Colossal: +16 CP` at `+2 CP/step`; never `Super Colossal`).\n3. **Non-Sapient Creature Baseline:** `0 CP` feral cognitive baseline, `0 CP` wild Stigmas, `0` free background SR/Traits/WS, and `Diminutive -12` Stability.\n4. **Staged Size Gate:** Stages 1–2 cap maximum size at `Large`; each additional Stage `3+` unlocks `+1` size tier (`Stage 3 Huge`, `Stage 4 Gargantuan`, `Stage 5 Colossal`).\n5. **Union Surplus & Tier Sync DR:** Remaining Capacity becomes `Union Surplus CP` spent on Modular Union Aspect Kits (`AP` tithes only add above Union Surplus). Tier Sync Inherited Base DR replaces rather than stacks with lower innate Natural Armor DR. Light Construct/Drone = `6 CP` chassis, `0` innate Structural DR."
+  },
+  {
+    "id": "rule-law60-cross-forge-guardrails",
+    "name": "LAW-60 / RIP-102 — Cross-Forge Valuation, Shield MP & Automata Guardrails",
+    "category": "rules",
+    "description": "Highest-Complexity CR + Disconnected Component Credit Summation (+25% 0-Socket), 5x Shield MP, mutually exclusive 20% Mobile Tax, Single-Track Power Armor, TL 5 2-CP implant floor, Meta-Tech Scale CR Floor, and Automata Command Bandwidth.",
+    "costs": {
+      "cp": 0,
+      "bp": 0
+    },
+    "modifiers": [],
+    "body": "# LAW-60 / RIP-102 — Cross-Forge Valuation, Shield MP & Automata Guardrails\n**Category**: Economatrix & Forge Engineering\n**Core Reference**: `00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md`, `02.Economy.UnifiedFieldTheory.md`, `99.Tech.Mecha.ForgeProtocol.md`, `99.Tech.Architecture.ForgeProtocol.md`\n\n1. **Cross-Forge Valuation:** Multi-component systems use `Highest-Complexity Assembly CR + Disconnected Component Credit Summation` (`+25%` 0-Socket Integration Credit Surcharge on standalone component value; never additive CR inflation across disconnected subsystems). `CR 55` is canonicalized as `Ascendant` (`Apex / Super-Capital`, `41,943,040 Ꞓ`).\n2. **Shield MP:** Force Fields provide `MP = 5 x Field DR` (`x Scale` on vehicular/architectural envelopes; retires `2x Field DR`).\n3. **Mutually Exclusive 20% Mobile Structure Tax:** Either reserve `ceil(20%)` Modules (`min 0.5M <1.0 Mod`) at `0` Credit surcharge, OR pay `+20%` Civil Undercarriage Credit Surcharge without sacrificing rooms (never both).\n4. **Operational Complexity Gates & Labor:** Complexity gates align 1:1 with `LAW-56` Skill Ranks. Tier 4 Nanoforges & Bio-Cultivation Vats operate Solo+ (`1+` worker); labor minimums apply to Tier 3 Industrial (`10`) and Tier 5 Genesis (`100`).\n5. **Cross-Domain Locks:** Powered Exoskeleton Battlesuits (Regime 1) route exclusively via Tier 2 Mecha Forge (`99.Tech.Mecha.ForgeProtocol`). High-tier active/stealth/gravity/dimensional `TL 5` implants enforce a `2 CP` floor. Pure Layer-2 Cultural Skins apply `+0 CR` vs `+1/+2 CR` Regional Engineering Packages. Meta-Tech enforces Scale CR Floor `max(15 + Rank + TL Mod, Host Base CR)` (`+5 CR` Mount, `+10 CR` Module). `0 CP` Automata Command Bandwidth caps at `1 + max(0, INT)` active units without a Drone Command Console."
+  },
+  {
+    "id": "rule-law61-linear-scale-envelopes",
+    "name": "LAW-61 / RIP-103 — Unified Linear Scale Propagation & Multi-Story Envelopes",
+    "category": "rules",
+    "description": "Linear Scale Multiplier scaling for Hull DR, Field DR, Shield MP (5 x Scaled Field DR; x Stories on multi-story structures), Shield Regen, and Weapon Penetration (Thermal Lance Base Pen 10), plus Bare Civil Walls and Envelope Scale.",
+    "costs": {
+      "cp": 0,
+      "bp": 0
+    },
+    "modifiers": [],
+    "body": "# LAW-61 / RIP-103 — Unified Linear Scale Propagation & Multi-Story Envelopes\n**Category**: Combat, Mecha & Architecture Scaling\n**Core Reference**: `00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md`, `2.00.Mecha.md`, `2.00.Architecture.md`, `99.Tech.Mecha.ForgeProtocol.md`, `99.Tech.Architecture.ForgeProtocol.md`\n\n1. **Linear Scale Multiplier Scaling:** `Scaled Hull DR = Base Plating DR x Scale` (Medium `1x` Power Armor stays `1x`; sub-Medium rounds min `1` if Base DR > `0`), `Scaled Field DR = Base Field DR x Scale`, `Mecha Shield MP = 5 x Scaled Field DR`, `Shield Regen = Base Regen x Scale`, and `Scaled Weapon Penetration = Base Pen x Scale` (`Thermal Lance` unified to Base Pen `10`). DR-shredding and hull-breaching modifiers scale linearly.\n2. **Bare Civil Walls vs Military Armor Plating:** Bare Civil Walls retain flat `TL 0–5` DR (`2 / 6 / 8 / 12 / 18 / 25`), whereas Architectural Military Armor Plating scales by `Footprint Scale` (`Base Plating DR x Footprint Scale`). Bulwark hardening adds `+5 x Footprint Scale`.\n3. **Multi-Story Architecture Envelope Scale:** When `Stories > 1`, Hull DR and Field DR scale by `Footprint Scale`, while Envelope Mounts, Shield MP (`5 x Scaled Field DR x Stories`), Shield Regen, and Class A Credits multiply by `Envelope Scale = Footprint Scale x Stories`.\n4. **Class A vs Class B Credit Scaling:** Class A Hull-Envelope systems add `Standalone 1x EUFT Value x Envelope Scale` on both initial builds and retrofits; Class B discrete hardpoints add `1x`."
+  },
+  {
+    "id": "rule-law62-special-materials-rha",
+    "name": "LAW-62 / RIP-104 — Canonical Special Materials & RHA Structural Scaling",
+    "category": "rules",
+    "description": "RHA Steel anchor (DR_RHA = 20, alpha = 0.75, S_RHA = 20 SP, beta = gamma = 1/3), Architectural Base Plating DR, Broken Threshold, Cover DR Penetration, Hyper-Dense +2 Pen >= 1.90x RHA, stacking cap, and 59/32 Master Catalogs.",
+    "costs": {
+      "cp": 0,
+      "bp": 0
+    },
+    "modifiers": [],
+    "body": "# LAW-62 / RIP-104 — Canonical Special Materials & RHA Structural Scaling\n**Category**: Materials Physics & Equipment Engineering\n**Core Reference**: `99.Tech.Materials.md`, `00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md`\n\n1. **RHA Anchor & Thickness Power Law (alpha = 0.75):** `DR_RHA = 20` for `1.00 in` (`25.4 mm`) Rolled Homogeneous Armor (RHA) Steel (`7.80–7.85 g/cm3`, `I_DR = 1.00`, `I_S = 1.00`). `DR_Tangent(t) = round(20 x I_DR x t^0.75)`. Architectural Military Base Plating = `round(5 x I_DR)` (`x Footprint Scale` per `LAW-61`).\n2. **Structural Points, Broken Threshold & Cover Penetration (beta = gamma = 1/3):** `SP_Homogeneous(A, t) = round(20 x I_S x (A / 10)^(1/3) x t^(1/3))` (`SP_Unliving = 0.50x`). `Broken_Threshold = floor(0.50 x Max_SP)` halves effective DR. `Cover_DR_Penetration = DR_Tangent(t) + floor(SP_Panel / 4)`. Weapon SP = `round(Base_Chassis_SP x I_S)`.\n3. **Material Penetration & Stacking Cap:** `Base_Mat_Pen = max(0, round(3 x log2(I_DR)))`. Unified Hyper-Dense bonus: `+2 Pen` at `>= 1.90x RHA` (`15.0+ g/cm3`, e.g., Superdense `2.00x [+8/+10]`, Bonded Superdense `2.25x [+11/+13]`, Neutronium `10.00x+ [+14/+16]`). Stacking Cap: `Total_Pen = Innate_Type_Pen (+1 Piercing) + max(Total_Mat_Pen, Edge_Upgrade_Pen [Mono/Vibro]) + Ammo_Pen` (`x Scale` at Tier 2; Layer 2 Force Fields remain immune per `LAW-51`).\n4. **Master Catalogs & Endogenous Naming (`LAW-36`):** Establishes the `59`-Material Master Structural Catalog and `32`-Substrate Weapon & Ammunition Catalog, replacing Earth armor trademarks with `Aramid Ballistic Weave`."
+  },
+  {
     "id": "condition-bleeding-out",
     "name": "Bleeding Out",
     "category": "conditions",

@@ -57,7 +57,7 @@ rules: >-
   **Multiple:** You may purchase this feature multiple times, applying it to a
   different sense each time.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Acute Sense
 

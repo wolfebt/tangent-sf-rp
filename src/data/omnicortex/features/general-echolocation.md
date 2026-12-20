@@ -50,7 +50,7 @@ rules: >-
   **Acoustic Limitation:** *Echolocation* relies on sound propagation and ceases
   to function in hard vacuum or inside an active acoustic *Silence* field.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Echolocation
 

@@ -61,7 +61,7 @@ rules: >-
   typically Rank 5+ / Resistance 25+). It may also be purchased separately for
   different energy types.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Energy Resistance
 

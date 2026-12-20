@@ -88,7 +88,7 @@ scaling: >-
   solutions (granting LAW-16 CR 10 synergy to a coupled ranged or piloting check
   when woven on the action track).
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Analyze Momentum
 

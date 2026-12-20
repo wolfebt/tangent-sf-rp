@@ -102,7 +102,7 @@ scaling: >-
   * **Status Duration:** Failed Fortitude Save inflicts **Blinded** for **1
   Round per Stage** (+1 Round per 2 learned Invocation Ranks).
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Sunburst
 

@@ -75,13 +75,13 @@ keywords: >-
   blood rot, lingering trauma
 negative_keywords: 'wound closure, surgical suture, first aid bandage, cellular regeneration'
 description: >-
-  Accelerates localized cellular necrosis and tissue rupture (Knowledge
-  [Medicine] synergy)—or micro-fractures hydraulic lines and structural seams on
-  synthetics (Vocation [Engineer] synergy)—tearing open ragged wounds.
+  Accelerates localized cellular necrosis and tissue rupture (Medicine
+  synergy)—or micro-fractures hydraulic lines and structural seams on synthetics
+  (Vocation [Engineer] synergy)—tearing open ragged wounds.
 mechanic: >-
-  Accelerates localized cellular necrosis and tissue rupture (Knowledge
-  [Medicine] synergy)—or micro-fractures hydraulic lines and structural seams on
-  synthetics (Vocation [Engineer] synergy)—tearing open ragged wounds.
+  Accelerates localized cellular necrosis and tissue rupture (Medicine
+  synergy)—or micro-fractures hydraulic lines and structural seams on synthetics
+  (Vocation [Engineer] synergy)—tearing open ragged wounds.
 
 
   * **Potential Damage:** **1d8 + 1d8 per Base Entropy Stage (2d8–5d8) + 1d8 per
@@ -91,7 +91,7 @@ mechanic: >-
   * **Hemorrhage Rider:** Failed Fortitude Save inflicts **Bleeding**
   (3.00.StatusEffects Q-240: **1 point of ongoing Health [or fluid-leak SP]
   damage per round per Stage** until halted via *Stabilize*, *Cure*, or CR 15
-  Knowledge [Medicine] / Vocation [Engineer]).
+  Medicine / Vocation [Engineer]).
 scaling: >-
   * **Potential Damage:** **1d8 + 1d8 per Base Entropy Stage (2d8–5d8) + 1d8 per
   learned Wound Invocation Rank** Negative Energy / Entropic damage (bypassing
@@ -100,9 +100,9 @@ scaling: >-
   * **Hemorrhage Rider:** Failed Fortitude Save inflicts **Bleeding**
   (3.00.StatusEffects Q-240: **1 point of ongoing Health [or fluid-leak SP]
   damage per round per Stage** until halted via *Stabilize*, *Cure*, or CR 15
-  Knowledge [Medicine] / Vocation [Engineer]).
+  Medicine / Vocation [Engineer]).
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Wound
 
@@ -116,8 +116,8 @@ schema_version: v6.309
 **Resistance**: Fortitude Save (2d10 + 2 + 2 x STA against caster's Attune Save CR, Half Damage and negates Bleed)
 
 ## Effect Description
-Accelerates localized cellular necrosis and tissue rupture (Knowledge [Medicine] synergy)—or micro-fractures hydraulic lines and structural seams on synthetics (Vocation [Engineer] synergy)—tearing open ragged wounds.
+Accelerates localized cellular necrosis and tissue rupture (Medicine synergy)—or micro-fractures hydraulic lines and structural seams on synthetics (Vocation [Engineer] synergy)—tearing open ragged wounds.
 
 ## Scaling & Tactical Mechanics
 * **Potential Damage:** **1d8 + 1d8 per Base Entropy Stage (2d8–5d8) + 1d8 per learned Wound Invocation Rank** Negative Energy / Entropic damage (bypassing unshielded mundane physical armor DR; voluntarily down-powerable per LAW-52).
-* **Hemorrhage Rider:** Failed Fortitude Save inflicts **Bleeding** (3.00.StatusEffects Q-240: **1 point of ongoing Health [or fluid-leak SP] damage per round per Stage** until halted via *Stabilize*, *Cure*, or CR 15 Knowledge [Medicine] / Vocation [Engineer]).
+* **Hemorrhage Rider:** Failed Fortitude Save inflicts **Bleeding** (3.00.StatusEffects Q-240: **1 point of ongoing Health [or fluid-leak SP] damage per round per Stage** until halted via *Stabilize*, *Cure*, or CR 15 Medicine / Vocation [Engineer]).

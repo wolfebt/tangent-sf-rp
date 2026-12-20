@@ -102,7 +102,7 @@ scaling: >-
   * **Line Length:** Coherent beam length extends by **+20 ft (6 m) per Stage**
   out to Long range.
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Bolt
 

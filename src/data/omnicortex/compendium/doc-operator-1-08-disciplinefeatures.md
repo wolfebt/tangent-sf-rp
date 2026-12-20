@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","features","1.08.disciplinefeatures","mechanics"]
-updatedAt: "2026-12-20T07:56:34.896Z"
+updatedAt: "2026-12-20T10:55:49.245Z"
 costs:
   bp: 0
   credits: 0
@@ -43,7 +43,7 @@ sockets:
 
 ***DISCIPLINE FEATURES COMPENDIUM (AWAKENED, CENTERING, DISCIPLINE FOCUS, EQUILIBRIUM & META-TECH INTERFACE)***
 
-* **Compendium Classification:** Queue Item **Q-211** (FEATURE MODULE 04 of 10 — CLEAN EDITION) — Volume I: The Operator's Manual, Chapter [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetype Packages (LAW-58) \| 232 Canonical Features)  
+* **Compendium Classification:** Queue Item **Q-211** (FEATURE MODULE 04 of 10 — CLEAN EDITION) — Volume I: The Operator's Manual, Chapter [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetype Packages (LAW-58) \| 232 Canonical Features)  
 * **Parent Chapter & Companion Feature Modules:**[1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) (Q-207), [1.08.CombatFeatures.D\_W](https://docs.google.com/document/d/1Pb4oi5MvXf80RzyOFjOZFHsq9Xx1Jy9AYE2QtwhpvBk/edit) (Q-210), and [1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit) (Q-212)  
 * **Companion Metaphysics, Perception & Combat Hubs:**[1.07.Metaphysics](https://docs.google.com/document/d/1-eH-k69QEo-yrA8YljpoBAKFOiPkEFniH_FgzO4y9IY/edit) (Q-206), [4.00 METAPHYSICS](https://docs.google.com/document/d/1O6xCWxVOQKsvJMwpFPY6v_e7R7vGEFX4TJJaPu1mCMY/edit), [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) (Q-009), [1.07.Mental.Core](https://docs.google.com/document/d/1F9LzwzE3o2NZQdcicAAVj3XeRMWFsklQN1LJ8cH52Vk/edit) (Q-195), [1.07.Mechanics.SkillGroups](https://docs.google.com/document/d/1NvRg937Asu-cz5ubKoovmrW22zsBMS--ZBqUJVYv2gk/edit) (Q-189), and [1.08.CombatFeatures](https://docs.google.com/document/d/1EVVITcnpyDTn-zFQ3ZSxIRLyBvWfu7vHrIxf6dMtrMw/edit) (Q-209)  
 * **Canonical Mechanical Authority:**[00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), Source A ([rules\_archive/1.08.DisciplineFeatures.md](https://drive.google.com/file/d/11xfyCxnrV0opTsv5mD88v_MrhBTXoZVG/view)), and [operator/features/1.08.DisciplineFeatures.md](https://drive.google.com/file/d/1fcs9VpA7Y1895b5r8XIDwtfCbN8l70MK/view)  

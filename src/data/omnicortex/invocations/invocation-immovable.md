@@ -96,7 +96,7 @@ scaling: >-
   * **Maintained Lock:** Can be maintained while remaining on the anchored spot
   for **1 additional Round per Stage**.
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Immovable
 

@@ -111,7 +111,7 @@ scaling: >-
   * **Persistence:** Persists autonomously for **1 Hour per Stage** (+1 Hour per
   2 Invocation Ranks) after active Concentration ends.
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Mirage
 

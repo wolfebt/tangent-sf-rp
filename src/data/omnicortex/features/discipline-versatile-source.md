@@ -70,7 +70,7 @@ rules: >-
 
   **Notes:** Secondary mental conduit
 source_doc: operator/features/1.08.DisciplineFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Versatile Source
 

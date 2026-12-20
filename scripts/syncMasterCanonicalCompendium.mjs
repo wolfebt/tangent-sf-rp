@@ -402,7 +402,7 @@ const CUSTOM_SUBARTICLE_ORDER = [
   '1.03.Truldan.md',
   '1.03.Vassoth.md',
   '1.03.Weti.md',
-  // 1.04 Factions (SSOT v6.309)
+  // 1.04 Factions (SSOT v6.310)
   '1.04.DraconDynasty.md',
   '1.04.Syndicate.md',
   '1.04.EntariCombine.md',
@@ -1379,7 +1379,7 @@ export function syncCanonicalCompendium({ silent = false } = {}) {
       mechanic: '',
       guide: '',
       note: '',
-      ssot_version: '6.309',
+      ssot_version: '6.310',
       updatedAt: stats.mtime.toISOString()
     };
 

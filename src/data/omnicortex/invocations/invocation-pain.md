@@ -111,7 +111,7 @@ scaling: >-
   down-powerable to 1d8–2d8 for low-Essence interrogation/suppression per
   LAW-52).
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Pain
 

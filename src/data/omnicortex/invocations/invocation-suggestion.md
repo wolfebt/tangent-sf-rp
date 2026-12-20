@@ -105,7 +105,7 @@ scaling: >-
   suggestion can be unreasonable or contrary to standing orders/duty, though
   never overtly self-destructive or suicidal.
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Suggestion
 

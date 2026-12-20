@@ -52,7 +52,7 @@ mechanic: >-
   result (Defender Wins Ties per **LAW-06**) to realize that a threat was even
   made.
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Veiled Threat
 

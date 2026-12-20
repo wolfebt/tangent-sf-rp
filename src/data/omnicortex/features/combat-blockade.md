@@ -50,7 +50,7 @@ mechanic: >-
   Ties per LAW-06). If the moving enemy fails to strictly exceed your Might
   check total, their movement ends immediately in the space adjacent to you.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Blockade
 

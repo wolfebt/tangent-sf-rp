@@ -127,7 +127,7 @@ scaling: >-
   * **Area:** Radius expands by **+10 ft (3 m) per Stage** (optional; may be
   kept tight at 30 ft / 9 m or smaller to avoid hitting allies).
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Spatial Control
 

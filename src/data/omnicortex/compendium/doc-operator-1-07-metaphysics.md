@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","skills","1.07.metaphysics","mechanics"]
-updatedAt: "2026-12-20T07:56:34.888Z"
+updatedAt: "2026-12-20T10:55:49.263Z"
 costs:
   bp: 0
   credits: 0
@@ -43,7 +43,7 @@ sockets:
 
 ***METAPHYSICS & DISCIPLINE SKILLS: ATTUNE, SIX DISCIPLINES, TWELVE FOCI & INVOCATIONS***
 
-* **Compendium Classification:** Queue Item **Q-206** (SKILL DIRECTORY MODULE — CLEAN EDITION — FINAL CHAPTER 1.07 MODULE) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes \| 81 Base Skills (810 Specialties) / 88 Canonical Skills / 94 Foci-Expanded Skill Tracks)  
+* **Compendium Classification:** Queue Item **Q-206** (SKILL DIRECTORY MODULE — CLEAN EDITION — FINAL CHAPTER 1.07 MODULE) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes \| 81 Base Skills (810 Specialties) / 88 Canonical Skills / 94 Foci-Expanded Skill Tracks)  
 * **Parent Chapter & Companion Skill Hubs:** [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (Q-186), [1.07.Mechanics.SkillGroups](https://docs.google.com/document/d/1NvRg937Asu-cz5ubKoovmrW22zsBMS--ZBqUJVYv2gk/edit) (Q-189), [1.07.Mechanics.Specialization](https://docs.google.com/document/d/17eBeZumKO-iLADA-ULiT74NWRQMXr96pq2kdTDK1afM/edit) (Q-190), [1.07.Mechanics.SynergyAndAdvantage](https://docs.google.com/document/d/1DBNZ_dwGuDiOqxAHWoUE9uBwqh86MNF0Q4-KQw3F-RQ/edit) (Q-192), [1.07.Mechanics.TimeAndFocus](https://docs.google.com/document/d/1roCsGGlpQGo-Czpxv8SzjRZ_WXnmuQdF8Kut58QU3nM/edit) (Q-193), and [1.07.Combat](https://docs.google.com/document/d/1V-dpa2FipqAYWAg9FtwxIdg41uCMNX-VxyVj_5a9_zw/edit) (Q-205)  
 * **Companion Metaphysics, Perception & Feature Hubs:** [4.00 METAPHYSICS](https://docs.google.com/document/d/1O6xCWxVOQKsvJMwpFPY6v_e7R7vGEFX4TJJaPu1mCMY/edit), [1.01.StartingWealthAndMeta](https://docs.google.com/document/d/1W8WflPtBjsKAcWcFCaqSj215mFKUnTMdWUlYyfDjocQ/edit) (Q-007 — LAW-15 Essence & 2 x Personal ML Focus Cap), [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) (Q-009 — LAW-44 Meta Perception), [1.01.Karma](https://docs.google.com/document/d/17L3kQWg1uSY7PW81_1PbQHsH2Kq2DFm8ftDwdarUMnc/edit) (Q-011 — LAW-20 Zero-Karma Essence Rule), [1.01.RestAndDying](https://docs.google.com/document/d/1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA/edit) (Q-013 — LAW-23 Light Rest Essence), [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) (Q-207), and [1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit) (Q-211)  
 * **Canonical Mechanical Authority:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001) and Source A ([1.07.Metaphysics.md](https://drive.google.com/file/d/16O9SpT8EfMVScWBuiMZ04zbIYd5-HTme/view))  

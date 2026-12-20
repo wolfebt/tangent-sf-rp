@@ -56,7 +56,7 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   A heavily armored close-quarters breaching walker (Huge x5 scale, 250 SP, 5
-  Mounts / 0.5 Module; WS 40 / CR 40 \= 655,360 Cr) operated either from a
+  Mounts / 0.5 Module; WS 40 / CR 40 \= 655,360 Ꞓ) operated either from a
   reinforced single-seat neural-sync cockpit (interfacing with a pilot's
   standard reversible Mech Link or Smart Link rig for +2 Initiative and Piloting
   with zero permanent pilot modification, allowing normal embarkation and
@@ -73,7 +73,7 @@ mechanic: >-
   Propulsion: Heavy Bipedal | Crew: 1 | Craft CR: 40 (655,360 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-A heavily armored close-quarters breaching walker (Huge x5 scale, 250 SP, 5 Mounts / 0.5 Module; WS 40 / CR 40 \= 655,360 Cr) operated either from a reinforced single-seat neural-sync cockpit (interfacing with a pilot's standard reversible Mech Link or Smart Link rig for +2 Initiative and Piloting with zero permanent pilot modification, allowing normal embarkation and emergency ejection) or unmanned via a TL 4 PR 2 Heuristic Combat Automata core (Automata & Gear Reference). Engineered for urban breakthroughs, industrial hazard clearance, and armored vanguard assaults, it closes distance behind sloped composite plating to clear fortifications and enemy armor with articulated hydraulic breaching claws (Melee) and dual short-range rotary assault cannons (Heavy Weapons).
+A heavily armored close-quarters breaching walker (Huge x5 scale, 250 SP, 5 Mounts / 0.5 Module; WS 40 / CR 40 \= 655,360 Ꞓ) operated either from a reinforced single-seat neural-sync cockpit (interfacing with a pilot's standard reversible Mech Link or Smart Link rig for +2 Initiative and Piloting with zero permanent pilot modification, allowing normal embarkation and emergency ejection) or unmanned via a TL 4 PR 2 Heuristic Combat Automata core (Automata & Gear Reference). Engineered for urban breakthroughs, industrial hazard clearance, and armored vanguard assaults, it closes distance behind sloped composite plating to clear fortifications and enemy armor with articulated hydraulic breaching claws (Melee) and dual short-range rotary assault cannons (Heavy Weapons).
 
 
 

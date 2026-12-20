@@ -94,7 +94,7 @@ scaling: >-
   * **Quantity:** Manifests up to **1 independently directable light orb per
   Stage** (+1 orb per 2 Invocation Ranks).
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Lights
 

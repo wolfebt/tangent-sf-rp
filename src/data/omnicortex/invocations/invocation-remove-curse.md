@@ -93,7 +93,7 @@ scaling: >-
   * **Cleanse Bonus:** Grants **+2 per Stage** bonus to the opposed check
   against the Curse's CR.
 source_doc: operator/metaphysics/4.00.Entropy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Remove Curse
 

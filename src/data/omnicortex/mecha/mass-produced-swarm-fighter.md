@@ -55,18 +55,17 @@ negative_keywords: 'infantry-only, unmounted'
 description: >-
   An austere, expendable short-range single-seat interceptor (Large 100 SP / 2
   Mounts ultralight pod or Huge 250 SP / 5 Mounts frame; WS 30 / CR 30 \= 40,960
-  Cr) stripped of FTL drives, MP deflector shields (0 MP), and cabin
-  life-support luxuries (Piloting relies directly on the pilot's sealed flight
-  suit). Deployed by the hundreds from fleet hive-carriers or orbital bastions,
-  swarm wings overwhelm superior capital warships through sheer saturation
-  geometry.
+  Ꞓ) stripped of FTL drives, MP deflector shields (0 MP), and cabin life-support
+  luxuries (Piloting relies directly on the pilot's sealed flight suit).
+  Deployed by the hundreds from fleet hive-carriers or orbital bastions, swarm
+  wings overwhelm superior capital warships through sheer saturation geometry.
 mechanic: >-
   Role: Carrier Swarm Attack / Patrol | Size: Large (x2, 100 SP, 10 Internal
   Mounts, 2 Garaging Mounts) | DR: 15 | Propulsion: Short-Burn Ion Engines |
   Crew: 1 | Craft CR: 30 (40,960 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.MilitaryAndAerospace
 ---
-An austere, expendable short-range single-seat interceptor (Large 100 SP / 2 Mounts ultralight pod or Huge 250 SP / 5 Mounts frame; WS 30 / CR 30 \= 40,960 Cr) stripped of FTL drives, MP deflector shields (0 MP), and cabin life-support luxuries (Piloting relies directly on the pilot's sealed flight suit). Deployed by the hundreds from fleet hive-carriers or orbital bastions, swarm wings overwhelm superior capital warships through sheer saturation geometry.
+An austere, expendable short-range single-seat interceptor (Large 100 SP / 2 Mounts ultralight pod or Huge 250 SP / 5 Mounts frame; WS 30 / CR 30 \= 40,960 Ꞓ) stripped of FTL drives, MP deflector shields (0 MP), and cabin life-support luxuries (Piloting relies directly on the pilot's sealed flight suit). Deployed by the hundreds from fleet hive-carriers or orbital bastions, swarm wings overwhelm superior capital warships through sheer saturation geometry.
 
 
 

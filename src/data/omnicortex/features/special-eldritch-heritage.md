@@ -57,7 +57,7 @@ mechanic: >-
   invocations are fueled strictly by physiology or **Essence** (**0 Karma
   Points** are ever expended on metaphysical abilities).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Eldritch Heritage
 

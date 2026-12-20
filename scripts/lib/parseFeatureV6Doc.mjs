@@ -1,6 +1,6 @@
 /**
  * @file parseFeatureV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for all 10 Chapter 1.08 Feature Compendium modules:
+ * @description Deterministic SSOT v6.310 parser for all 10 Chapter 1.08 Feature Compendium modules:
  *   - 1.08.AbilityFeatures.md (16 Ability Features)
  *   - 1.08.CombatFeatures.md + 1.08.CombatFeatures.D_W.md (46 Combat Features)
  *   - 1.08.DisciplineFeatures.md (16 Discipline Features)
@@ -40,7 +40,7 @@ export const FEATURE_V6_DOC_FILES = Object.freeze([
 ]);
 
 /**
- * Legacy v5/local ID & name aliases for renamed or consolidated v6.309 canonical features.
+ * Legacy v5/local ID & name aliases for renamed or consolidated v6.310 canonical features.
  */
 export const FEATURE_CANONICAL_TO_LEGACY_ALIASES = Object.freeze({
   'improved weapon specialization': ['imp. weapon specialization', 'combat-imp-weapon-specialization'],
@@ -674,7 +674,7 @@ export function extractAllCanonicalFeaturesFromDocs(docEntries = null, legacyFea
         source_gdoc_id: entry.meta?.gdoc_id,
         canonical_path: sup?.canonicalPath || cfg.canonicalPath,
         source_doc: sup?.canonicalPath || cfg.canonicalPath,
-        schema_version: 'v6.309',
+        schema_version: 'v6.310',
         visibility: 'public',
       };
 

@@ -56,7 +56,7 @@ negative_keywords: 'infantry-only, unmounted'
 description: >-
   A towering, vertical-landing heavy company dropship (1,000+ metric tons,
   Enormous x40 scale, 2,500 SP, 40 Mounts / 4.0 Modules berth; WS 50 / CR 50 \=
-  10,485,760 Cr, requiring a 100+ worker Shipyard Labor Pool) engineered to land
+  10,485,760 Ꞓ, requiring a 100+ worker Shipyard Labor Pool) engineered to land
   an entire combined-arms company of bipedal battle-walkers and main battle
   tanks directly onto a planetary surface. Essentially a fortified flying
   building on heavy fusion rockets (1/10 Enormous+ Proximity Splash per LAW-18),
@@ -68,7 +68,7 @@ mechanic: >-
   Rocket | Crew: 1 | Craft CR: 50 (10,485,760 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.MilitaryAndAerospace
 ---
-A towering, vertical-landing heavy company dropship (1,000+ metric tons, Enormous x40 scale, 2,500 SP, 40 Mounts / 4.0 Modules berth; WS 50 / CR 50 \= 10,485,760 Cr, requiring a 100+ worker Shipyard Labor Pool) engineered to land an entire combined-arms company of bipedal battle-walkers and main battle tanks directly onto a planetary surface. Essentially a fortified flying building on heavy fusion rockets (1/10 Enormous+ Proximity Splash per LAW-18), its grounded hull anchors an instant forward operating base while mechanized ramps deploy its army.
+A towering, vertical-landing heavy company dropship (1,000+ metric tons, Enormous x40 scale, 2,500 SP, 40 Mounts / 4.0 Modules berth; WS 50 / CR 50 \= 10,485,760 Ꞓ, requiring a 100+ worker Shipyard Labor Pool) engineered to land an entire combined-arms company of bipedal battle-walkers and main battle tanks directly onto a planetary surface. Essentially a fortified flying building on heavy fusion rockets (1/10 Enormous+ Proximity Splash per LAW-18), its grounded hull anchors an instant forward operating base while mechanized ramps deploy its army.
 
 
 

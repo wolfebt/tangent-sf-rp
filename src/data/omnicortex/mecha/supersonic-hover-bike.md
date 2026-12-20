@@ -53,8 +53,8 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   Barely more than an afterburning micro-turbojet strapped to an exposed rider
-  saddle (Large 100 SP, 2 Mounts rack; Small -1 CR \= 7,680 Cr and Tiny -2 CR \=
-  5,120 Cr tailored saddles per RIP-070). Hovering on a magnetic ground-cushion
+  saddle (Large 100 SP, 2 Mounts rack; Small -1 CR \= 7,680 Ꞓ and Tiny -2 CR \=
+  5,120 Ꞓ tailored saddles per RIP-070). Hovering on a magnetic ground-cushion
   field while the turbojet delivers extreme straight-line velocity and cheek
   pods launch micro-missiles, it offers zero enclosed hull protection—demanding
   elite Piloting reflexes (LAW-18 crash mitigation; rider uses personal LAW-03
@@ -66,7 +66,7 @@ mechanic: >-
   Mag-Hover / Turbojet | Crew: 1 | Craft CR: 25 (10,240 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.MilitaryAndAerospace
 ---
-Barely more than an afterburning micro-turbojet strapped to an exposed rider saddle (Large 100 SP, 2 Mounts rack; Small -1 CR \= 7,680 Cr and Tiny -2 CR \= 5,120 Cr tailored saddles per RIP-070). Hovering on a magnetic ground-cushion field while the turbojet delivers extreme straight-line velocity and cheek pods launch micro-missiles, it offers zero enclosed hull protection—demanding elite Piloting reflexes (LAW-18 crash mitigation; rider uses personal LAW-03 armor DR against direct hits) and attracting daring forward scouts and high-speed interceptors.
+Barely more than an afterburning micro-turbojet strapped to an exposed rider saddle (Large 100 SP, 2 Mounts rack; Small -1 CR \= 7,680 Ꞓ and Tiny -2 CR \= 5,120 Ꞓ tailored saddles per RIP-070). Hovering on a magnetic ground-cushion field while the turbojet delivers extreme straight-line velocity and cheek pods launch micro-missiles, it offers zero enclosed hull protection—demanding elite Piloting reflexes (LAW-18 crash mitigation; rider uses personal LAW-03 armor DR against direct hits) and attracting daring forward scouts and high-speed interceptors.
 
 
 

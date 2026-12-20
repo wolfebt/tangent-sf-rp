@@ -54,7 +54,7 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   A light, high-speed scout walker (Large x2 scale, 100 SP, 2 Mounts / 0.2
-  Module; WS 26 / CR 26 \= 13,312 Cr, single-seat canopy or PR 1 Automata scout
+  Module; WS 26 / CR 26 \= 13,312 Ꞓ, single-seat canopy or PR 1 Automata scout
   configuration) standing on avian reverse-joint ("chicken-leg") actuators for
   rapid sprint acceleration across broken ground. Outfitted with advanced mast
   sensors (+2 Alertness & Tech Perception) and light chin-mounted defensive
@@ -67,7 +67,7 @@ mechanic: >-
   | Crew: 1 | Craft CR: 26 (13,312 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-A light, high-speed scout walker (Large x2 scale, 100 SP, 2 Mounts / 0.2 Module; WS 26 / CR 26 \= 13,312 Cr, single-seat canopy or PR 1 Automata scout configuration) standing on avian reverse-joint ("chicken-leg") actuators for rapid sprint acceleration across broken ground. Outfitted with advanced mast sensors (+2 Alertness & Tech Perception) and light chin-mounted defensive energy blasters, its tactical mandate is spotting enemy formations, relaying artillery coordinates, and sprinting clear before heavy fire lands.
+A light, high-speed scout walker (Large x2 scale, 100 SP, 2 Mounts / 0.2 Module; WS 26 / CR 26 \= 13,312 Ꞓ, single-seat canopy or PR 1 Automata scout configuration) standing on avian reverse-joint ("chicken-leg") actuators for rapid sprint acceleration across broken ground. Outfitted with advanced mast sensors (+2 Alertness & Tech Perception) and light chin-mounted defensive energy blasters, its tactical mandate is spotting enemy formations, relaying artillery coordinates, and sprinting clear before heavy fire lands.
 
 
 

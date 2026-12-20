@@ -2,6 +2,11 @@
 id: mat-chitin-composite
 name: Chitin Composite
 tl: 3
+i_dr: 2
+i_s: 1.2
+density_ratio_rha: 0.5
+arch_base_plating_dr: 10
+mat_weapon_pen: 3
 drPercent: 105
 spMult: 1.6
 description: >-

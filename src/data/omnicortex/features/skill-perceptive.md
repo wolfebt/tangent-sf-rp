@@ -58,7 +58,7 @@ mechanic: >-
   **Insight** checks (1.07.Social.Manipulation Q-204 — Social Perception: 2d10 +
   WIS + Insight Rank + INT Mod + 1, raising Passive Social Perception CR by +1).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Perceptive
 

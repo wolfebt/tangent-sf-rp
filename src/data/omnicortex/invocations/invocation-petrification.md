@@ -108,7 +108,7 @@ scaling: >-
   completion round to throw off full stone lock); at **Stage 4 and higher**,
   petrification is **instantaneous** upon a failed Fortitude Save.
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Petrification
 

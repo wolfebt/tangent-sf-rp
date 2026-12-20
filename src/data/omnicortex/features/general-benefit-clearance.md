@@ -52,7 +52,7 @@ mechanic: >-
     * *Rank 3:* **Top Secret** (Strategic fleet movements, state secrets, or executive R&D).
     * *Rank 4:* **Black Badge** (Existential threats, Precursor artifacts, and unacknowledged Black Ops files).
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Benefit (Clearance)
 

@@ -44,7 +44,7 @@ const docPaths = [...Object.keys(BASE_SKILL_DOC_CONFIG), 'operator/skills/1.07.M
 for (const canonicalPath of docPaths) {
   const fullPath = path.join(gameRulesDir, `${canonicalPath}.md`);
   if (!fs.existsSync(fullPath)) {
-    throw new Error(`Missing SSOT v6.309 skill module: ${fullPath}`);
+    throw new Error(`Missing SSOT v6.310 skill module: ${fullPath}`);
   }
   const entry = {
     meta: {
@@ -87,7 +87,7 @@ for (const groupKey of Object.keys(DEFAULT_SKILLS)) {
       const lookupKey = String(skill.name || '').toLowerCase().trim();
       const v6 = v6ByShortName.get(lookupKey);
       if (!v6) {
-        throw new Error(`No SSOT v6.309 match found for canonical skill '${skill.name}' (${skill.id})`);
+        throw new Error(`No SSOT v6.310 match found for canonical skill '${skill.name}' (${skill.id})`);
       }
 
       matchedCount++;
@@ -129,7 +129,7 @@ for (const groupKey of Object.keys(DEFAULT_SKILLS)) {
   }
 }
 
-console.log(`Matched and hydrated ${matchedCount} / ${totalCanonicalCount} canonical skill tracks from v6.309 SSOT.`);
+console.log(`Matched and hydrated ${matchedCount} / ${totalCanonicalCount} canonical skill tracks from v6.310 SSOT.`);
 
 // Rewrite src/data/skillsData.js preserving all exports and helper functions
 const currentSkillsFile = fs.readFileSync(skillsDataPath, 'utf8');

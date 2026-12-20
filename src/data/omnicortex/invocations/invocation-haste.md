@@ -100,7 +100,7 @@ scaling: >-
   * **Active Defense:** Grants **+1 Dodge Bonus per Stage** to Active Defense
   checks (2d10 + AGI + Defense Rank) and Reflex Saves while mobile.
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Haste
 

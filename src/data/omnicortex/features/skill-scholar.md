@@ -47,7 +47,7 @@ mechanic: >-
   and 1.07.Mental.Knowledge.N_T N–T per **LAW-46**, stacking cleanly with
   *Educated* in 1.08.SkillFeatures Q-215).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Scholar
 

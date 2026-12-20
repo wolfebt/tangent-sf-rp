@@ -57,7 +57,7 @@ mechanic: >-
   are rolled with **Advantage** (2d10 + 1d10 keep highest 2).
     * **Mechanics (EUFT & LAW-20 Essence Imbuement):** Drastically reduces the risk of ruining or wasting expensive 50% pristine EUFT feedstock, rare reagents, or exotic alloys (2.00.CraftingAndValuation) when enchanting or prototyping high-CR UDU Socket/Mount artifacts. In accordance with **LAW-20**, imbuing Invocations into Meta-Tech matrices draws strictly upon the artificer's **Essence Pool** (**0 Karma Points** ever spent on Metaphysics).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Artificer
 

@@ -146,7 +146,7 @@ scaling: >-
   recycling, thermal regulation, ambient lighting, and artificial 0.0 G to 1.0 G
   gravity comfort scale upward per Stage.
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Demiplane
 

@@ -34,7 +34,7 @@ const normalizeList = (val) => {
 const CANONICAL_TL_QUICK_OPTIONS = [
   { level: 0, label: 'TL 0', title: 'Stone Age / Hides & Primitive Bone' },
   { level: 1, label: 'TL 1', title: 'Metal Age / Plate & Mail / Early Industrial' },
-  { level: 2, label: 'TL 2', title: 'Data Age / Ballistic Kevlar & Tactical Flak' },
+  { level: 2, label: 'TL 2', title: 'Data Age / Aramid Ballistic Weave & Tactical Flak' },
   { level: 3, label: 'TL 3', title: 'Space Age / Plasteel Carapace & Sealed Vac-Suits' },
   { level: 4, label: 'TL 4', title: 'Stellar Age / Powered Exosuits & Deflector Mesh' },
   { level: 5, label: 'TL 5', title: 'Cosmological / Phase-Shields & Nanite Carapace' }

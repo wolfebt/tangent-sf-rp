@@ -1045,7 +1045,7 @@ export async function parseDocsToPlanes(
   }
 
   const summary = {
-    ssot_version: '6.309',
+    ssot_version: '6.310',
     compiled_at: new Date().toISOString(),
     totalDocs: loadedEntries.length,
     planeAChunkCount: planeAChunks.length,

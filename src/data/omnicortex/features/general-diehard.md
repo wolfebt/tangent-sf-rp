@@ -65,7 +65,7 @@ mechanic: >-
   lethal damage while at 0 Health immediately deducts **1 Stability Point**
   (killing you if Stability Points reach 0).
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Diehard
 

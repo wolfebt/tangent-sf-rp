@@ -638,8 +638,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Once per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 5 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.",
-    "description": "Once per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 5 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.",
+    "desc": "Once per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 6 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.",
+    "description": "Once per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 6 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.",
     "mechanics": "1/day when taking damage, enter frenzy for 1 minute (+2 Sta/Str, -2 Defense)",
     "mechanic": "1/day when taking damage, enter frenzy for 1 minute (+2 Sta/Str, -2 Defense)",
     "rules": "Basic Species Trait (1 CP).",
@@ -671,7 +671,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Frenzy\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nOnce per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 5 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.\n\n## Mechanics & Benefit\nOnce per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 5 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.",
+    "body": "# Frenzy\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nOnce per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 6 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.\n\n## Mechanics & Benefit\nOnce per day, immediately upon taking Vitality or Health damage, may enter an adrenal frenzy for 1 minute (10 rounds): gains +2 Strength, +2 Stamina (+2 Layer 6 Base Toughness, +2 0-Health Stability Points, and +4 Fortitude Save; zero Vitality/Health inflation), and -2 Defense.",
     "notes": "[Modifier] +2 Strength during Frenzy\n[Modifier] +2 Stamina during Frenzy\n[Penalty] -2 Defense during Frenzy\n[Rule] Basic Species Trait (1 CP).",
     "notesList": [
       "[Modifier] +2 Strength during Frenzy",
@@ -1264,8 +1264,8 @@ export const SPECIES_TRAITS_BASIC = [
       "bp": 1
     },
     "is_ranked": false,
-    "desc": "Olfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Knowledge (Medicine) olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).",
-    "description": "Olfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Knowledge (Medicine) olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).",
+    "desc": "Olfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Medicine olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).",
+    "description": "Olfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Medicine olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).",
     "mechanics": "You automatically detect approaching or concealed opponents within **30 feet (10 meters)** by sense of smell (doubled to **60 ft / 20 m** when the target is upwind, halved to **15 ft / 5 m** when downwind; underwater scent applies only for aquatic predators), and you may track creatures across surfaces by scent trail using **Knowledge (Survival)** checks (1.07.Mental.Knowledge.N_T).",
     "mechanic": "You automatically detect approaching or concealed opponents within **30 feet (10 meters)** by sense of smell (doubled to **60 ft / 20 m** when the target is upwind, halved to **15 ft / 5 m** when downwind; underwater scent applies only for aquatic predators), and you may track creatures across surfaces by scent trail using **Knowledge (Survival)** checks (1.07.Mental.Knowledge.N_T).",
     "rules": "Basic Species Trait (1 CP).",
@@ -1280,7 +1280,7 @@ export const SPECIES_TRAITS_BASIC = [
       }
     ],
     "package_traits": [],
-    "body": "# Scent\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nOlfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Knowledge (Medicine) olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).\n\n## Mechanics & Benefit\nOlfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Knowledge (Medicine) olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).",
+    "body": "# Scent\n\n**Category**: TRAITS  \n**Tier**: Basic  \n**Type**: Species Trait  \n**CP Cost**: 1\n\n## Description\nOlfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Medicine olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).\n\n## Mechanics & Benefit\nOlfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Medicine olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).",
     "modifier_options": {
       "enabled": true,
       "mode": "group_pool",
@@ -4865,8 +4865,8 @@ export const SPECIES_TRAITS_ADVANCED = [
       "bp": 2
     },
     "is_ranked": false,
-    "desc": "Innate mechanical intuition grants a +2 species bonus on Knowledge (Technology — Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).",
-    "description": "Innate mechanical intuition grants a +2 species bonus on Knowledge (Technology — Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).",
+    "desc": "Innate mechanical intuition grants a +2 species bonus on Technology (Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).",
+    "description": "Innate mechanical intuition grants a +2 species bonus on Technology (Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).",
     "mechanics": "+2 bonus on Mechanic and Engineering checks",
     "mechanic": "+2 bonus on Mechanic and Engineering checks",
     "rules": "Advanced Species Trait (2 CP).",
@@ -4888,7 +4888,7 @@ export const SPECIES_TRAITS_ADVANCED = [
       }
     ],
     "package_traits": [],
-    "body": "# Master Tinker\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nInnate mechanical intuition grants a +2 species bonus on Knowledge (Technology — Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).\n\n## Mechanics & Benefit\nInnate mechanical intuition grants a +2 species bonus on Knowledge (Technology — Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).",
+    "body": "# Master Tinker\n\n**Category**: TRAITS  \n**Tier**: Advanced  \n**Type**: Species Trait  \n**CP Cost**: 2\n\n## Description\nInnate mechanical intuition grants a +2 species bonus on Technology (Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).\n\n## Mechanics & Benefit\nInnate mechanical intuition grants a +2 species bonus on Technology (Security Specialty), Vocation (Mechanic), and Vocation (Engineer) checks (1.07 SKILLS).",
     "notes": "[Modifier] +2 to Mechanic\n[Modifier] +2 to Engineering\n[Rule] Advanced Species Trait (2 CP).",
     "notesList": [
       "[Modifier] +2 to Mechanic",

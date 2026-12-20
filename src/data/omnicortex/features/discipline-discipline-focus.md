@@ -54,7 +54,7 @@ rules: >-
   **Multiple:** You may purchase *Discipline Focus* separately for different
   Discipline Focus skills once each reaches Rank 6+.
 source_doc: operator/features/1.08.DisciplineFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Discipline Focus
 

@@ -1,7 +1,7 @@
 ---
 id: disadvantage-clown
 v6_id: hindrance_clown
-name: Clown
+name: CLOWN
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Social & Background
@@ -65,17 +65,12 @@ modifiers:
     value: -202
     mode: penalty
     description: '-202 to Defuse tension'
-  - target: CP solely in tragic campaigns
-    type: skill
-    value: 15
-    mode: inherent
-    description: +15 to CP solely in tragic campaigns
 keywords: 'clown, hindrance, penalty, general, compulsive, jokester'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.SocialAndBackground
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Clown
+# CLOWN
 
 **Category**: Hindrances & Disadvantages (Social & Background)  
 **Disadvantage Type**: Personal Hindrance  

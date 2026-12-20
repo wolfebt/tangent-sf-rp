@@ -1,7 +1,7 @@
 ---
 id: disadvantage-extreme-morality
 v6_id: hindrance_extreme_morality
-name: Extreme Morality
+name: EXTREME MORALITY
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Mental & Psychological
@@ -106,17 +106,12 @@ modifiers:
     value: -37
     mode: penalty
     description: '-37 to Humanitarian'
-  - target: CP solely in tragic campaigns
-    type: skill
-    value: 15
-    mode: inherent
-    description: +15 to CP solely in tragic campaigns
 keywords: 'extreme morality, hindrance, penalty, general, unshakeable, aligned'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.MentalAndPsychological
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Extreme Morality
+# EXTREME MORALITY
 
 **Category**: Hindrances & Disadvantages (Mental & Psychological)  
 **Disadvantage Type**: Personal Hindrance  

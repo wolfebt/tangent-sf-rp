@@ -70,7 +70,7 @@ rules: >-
   Effort: Strength* in 1.01.Attributes), and you may purchase *Ultimate Effort*
   multiple times to bind additional traits.
 source_doc: operator/features/1.08.KarmaFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Ultimate Effort
 

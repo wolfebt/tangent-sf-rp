@@ -1,7 +1,7 @@
 ---
 id: disadvantage-distinctive-features
 v6_id: hindrance_distinctive_features
-name: Distinctive Features
+name: DISTINCTIVE FEATURES
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Physical
@@ -81,7 +81,7 @@ mitigation: >-
   (Disguise) with Disadvantage and Very Obvious (9 CP) requires active military
   holo-shrouds or Polymorph in crowds.
 buyoff_rule: >-
-  Extensive reconstructive biosculpting or dermal grafting (paying EUFT Cr/WS
+  Extensive reconstructive biosculpting or dermal grafting (paying EUFT Ꞓ/WS
   clinical cost + 3 / 6 / 9 AP buy-off) permanently removes or steps down
   personal Distinctive Features. Passive bonuses from Stealthy (Q-216) do not
   bypass the Very Obvious (9 CP) populated-area restriction.
@@ -98,7 +98,7 @@ rules: >-
 
 
   **Permanent Buy-Off (LAW-24):** Extensive reconstructive biosculpting or
-  dermal grafting (paying EUFT Cr/WS clinical cost + 3 / 6 / 9 AP buy-off)
+  dermal grafting (paying EUFT Ꞓ/WS clinical cost + 3 / 6 / 9 AP buy-off)
   permanently removes or steps down personal Distinctive Features. Passive
   bonuses from Stealthy (Q-216) do not bypass the Very Obvious (9 CP)
   populated-area restriction.
@@ -111,9 +111,9 @@ modifiers:
 keywords: 'distinctive features, hindrance, penalty, general, unmistakable, physical'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.Physical
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Distinctive Features
+# DISTINCTIVE FEATURES
 
 **Category**: Hindrances & Disadvantages (Physical)  
 **Disadvantage Type**: Personal Hindrance  
@@ -134,4 +134,4 @@ LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP cumulative 
 
 **Field Mitigation:** Heavy cloaks, cosmetics (Disguisable 3 CP), or sealed helmets/void suits conceal minor traits, while Not-Disguisable (6 CP) still rolls Expression (Disguise) with Disadvantage and Very Obvious (9 CP) requires active military holo-shrouds or Polymorph in crowds.
 
-**Permanent Buy-Off (LAW-24):** Extensive reconstructive biosculpting or dermal grafting (paying EUFT Cr/WS clinical cost + 3 / 6 / 9 AP buy-off) permanently removes or steps down personal Distinctive Features. Passive bonuses from Stealthy (Q-216) do not bypass the Very Obvious (9 CP) populated-area restriction.
+**Permanent Buy-Off (LAW-24):** Extensive reconstructive biosculpting or dermal grafting (paying EUFT Ꞓ/WS clinical cost + 3 / 6 / 9 AP buy-off) permanently removes or steps down personal Distinctive Features. Passive bonuses from Stealthy (Q-216) do not bypass the Very Obvious (9 CP) populated-area restriction.

@@ -529,7 +529,7 @@ const armoringEntries = [
     category: 'Mediumweight',
     component_slots: 2,
     sockets: 2,
-    description: 'A semi-rigid vest made of ceramic plates over a kevlar weave. Standard issue for police and private security.',
+    description: 'A semi-rigid vest made of ceramic plates over an Aramid Ballistic Weave. Standard issue for police and private security.',
     mechanic: 'Hardened (Immune to Critical Hits from small arms). DR 10, SP 20.'
   },
   {

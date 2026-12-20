@@ -226,7 +226,7 @@ export function lintCanonContent(input: CanonLintInput): CanonLintDiagnostic[] {
       ruleCode: 'NO_LEGACY_LAW62_MATERIALS',
       severity: 'warning',
       message: `Detected trademarked term "${legacyLaw62Match[0]}" prohibited under LAW-36 / LAW-62.`,
-      suggestion: 'Replace Kevlar with Aramid Ballistic Weave and Vulcan Minigun with Rotary Autocannon.',
+      suggestion: 'Replace Kevlar with Aramid Ballistic Weave, Scalar (Dracon Dynasty layered mini-scales), or Nanofiber (Syndicate micro-hexagon overlapping scale weave), and Vulcan Minigun with Rotary Autocannon.',
       matchText: legacyLaw62Match[0]
     });
   }

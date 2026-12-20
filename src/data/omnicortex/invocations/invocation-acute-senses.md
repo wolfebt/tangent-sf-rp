@@ -94,7 +94,7 @@ scaling: >-
   + WIS + Alertness + INT Mod on the LAW-44 Perception Track in 1.01.Perception
   Q-009 & 1.07.Mental.Core Q-195).
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Acute Senses
 

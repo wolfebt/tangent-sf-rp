@@ -95,7 +95,7 @@ mechanic: >-
   Q-206), **expanding the weapon's 2d10 Critical Threat range by +1 step** (for
   example, Natural 20 expands to 19–20 per LAW-06).
 source_doc: operator/metaphysics/4.00.Matter
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Reinforced Item
 

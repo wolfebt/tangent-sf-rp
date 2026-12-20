@@ -54,7 +54,7 @@ rules: >-
   rolls (static Passive Fortitude CR retains the numerical *Great Fortitude*
   bonus without Advantage dice).
 source_doc: operator/features/1.08.AbilityFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Incredible Fortitude
 

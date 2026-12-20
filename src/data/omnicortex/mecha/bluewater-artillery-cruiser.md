@@ -53,7 +53,7 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   A deep-ocean surface displacement warship (Enormous x40 scale, 2,500 SP, 40
-  Mounts / 4.0 Modules pier; WS 50 / CR 50 \= 10,485,760 Cr) armed with
+  Mounts / 4.0 Modules pier; WS 50 / CR 50 \= 10,485,760 Ꞓ) armed with
   long-barrel electromagnetic railguns (Heavy Weapons, Penetration 10) and
   vertical-launch Concussive cruise missiles capable of striking targets
   hundreds of miles (hundreds of kilometers) inland (2x Siege Damage against
@@ -66,7 +66,7 @@ mechanic: >-
   (10,485,760 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-A deep-ocean surface displacement warship (Enormous x40 scale, 2,500 SP, 40 Mounts / 4.0 Modules pier; WS 50 / CR 50 \= 10,485,760 Cr) armed with long-barrel electromagnetic railguns (Heavy Weapons, Penetration 10) and vertical-launch Concussive cruise missiles capable of striking targets hundreds of miles (hundreds of kilometers) inland (2x Siege Damage against fortifications; 1/10 Enormous+ Proximity Splash across 16 ft / 5 m per LAW-18). It serves as mobile heavy artillery for coastal beachhead invasions.
+A deep-ocean surface displacement warship (Enormous x40 scale, 2,500 SP, 40 Mounts / 4.0 Modules pier; WS 50 / CR 50 \= 10,485,760 Ꞓ) armed with long-barrel electromagnetic railguns (Heavy Weapons, Penetration 10) and vertical-launch Concussive cruise missiles capable of striking targets hundreds of miles (hundreds of kilometers) inland (2x Siege Damage against fortifications; 1/10 Enormous+ Proximity Splash across 16 ft / 5 m per LAW-18). It serves as mobile heavy artillery for coastal beachhead invasions.
 
 
 

@@ -2,6 +2,11 @@
 id: mat-steel
 name: Iron & Steel Plate (TL 1)
 tl: 1
+i_dr: 0.8
+i_s: 1
+density_ratio_rha: 1
+arch_base_plating_dr: 4
+mat_weapon_pen: 0
 drPercent: 50
 spMult: 0.5
 description: >-

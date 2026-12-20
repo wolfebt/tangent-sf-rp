@@ -58,7 +58,7 @@ rules: >-
   **Note:** This differs from standard d20 systems (where it grants extra AoOs);
   in Tangent, this is a defensive situational awareness feature.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Combat Reflexes
 

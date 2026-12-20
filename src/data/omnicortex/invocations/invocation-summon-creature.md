@@ -128,7 +128,7 @@ scaling: >-
   across multiple smaller summoned creatures (each built cleanly on straight-CP
   Bestiary / Modular Companion math).
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Summon Creature
 

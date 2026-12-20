@@ -112,7 +112,7 @@ scaling: >-
   cm, carbine, briefcase, or toolkit), and **Stage 4+ = Small** (2–4 ft /
   0.6–1.2 m rifle or pack) per 1.10 SCALING (Q-222).
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Vanish Objects
 

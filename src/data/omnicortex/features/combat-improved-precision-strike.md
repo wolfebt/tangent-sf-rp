@@ -39,7 +39,7 @@ negative_keywords: 'pacifist, feeble, untrained-civilian'
 mechanic: 'Single-Action: single strike deals three times (3x) base weapon damage dice'
 rules: '**Notes:** Feature-gated Single-Action'
 source_doc: operator/features/1.08.CombatFeatures.D_W
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Improved Precision Strike
 

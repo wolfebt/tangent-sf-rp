@@ -1,7 +1,7 @@
 ---
 id: disadvantage-poor
 v6_id: hindrance_poor
-name: Poor
+name: POOR
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Social & Background
@@ -43,7 +43,7 @@ severity_tiers:
     text: >-
       Apply **-12 to Starting Wealth Score (WS)**. Whenever *Poor* reduces total
       Wealth Score to **0 or negative**, Auto-Buy purchasing power drops to **0
-      Cr** and negative WS denotes active **Debt** to dangerous creditors,
+      Ꞓ** and negative WS denotes active **Debt** to dangerous creditors,
       syndicate collectors, or loan sharks—meaning any liquid income or salvage
       shares earned in play are immediately garnished until both the EUFT Credit
       principal (Value[Target Restored WS]) and the **3, 6, or 9 AP** Hindrance
@@ -68,7 +68,7 @@ mechanic: >-
 
   - **Major (9 CP):** Apply **-12 to Starting Wealth Score (WS)**. Whenever
   *Poor* reduces total Wealth Score to **0 or negative**, Auto-Buy purchasing
-  power drops to **0 Cr** and negative WS denotes active **Debt** to dangerous
+  power drops to **0 Ꞓ** and negative WS denotes active **Debt** to dangerous
   creditors, syndicate collectors, or loan sharks—meaning any liquid income or
   salvage shares earned in play are immediately garnished until both the EUFT
   Credit principal (Value[Target Restored WS]) and the **3, 6, or 9 AP**
@@ -128,9 +128,9 @@ modifiers:
 keywords: 'poor, hindrance, penalty, general, starting, severe'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.SocialAndBackground
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Poor
+# POOR
 
 **Category**: Hindrances & Disadvantages (Social & Background)  
 **Disadvantage Type**: Personal Hindrance  
@@ -144,7 +144,7 @@ The character enters play with significantly diminished financial leverage, worn
 ### Tiers & Effects
 - **Minor (3 CP):** Apply **-4 to Starting Wealth Score (WS)**. Starts with worn, basic second-hand gear only.
 - **Moderate (6 CP):** Apply **-8 to Starting Wealth Score (WS)**. Impoverished; starts with practically nothing beyond the clothes on their back and minimal personal effects.
-- **Major (9 CP):** Apply **-12 to Starting Wealth Score (WS)**. Whenever *Poor* reduces total Wealth Score to **0 or negative**, Auto-Buy purchasing power drops to **0 Cr** and negative WS denotes active **Debt** to dangerous creditors, syndicate collectors, or loan sharks—meaning any liquid income or salvage shares earned in play are immediately garnished until both the EUFT Credit principal (Value[Target Restored WS]) and the **3, 6, or 9 AP** Hindrance buy-off (**LAW-24**) are satisfied.
+- **Major (9 CP):** Apply **-12 to Starting Wealth Score (WS)**. Whenever *Poor* reduces total Wealth Score to **0 or negative**, Auto-Buy purchasing power drops to **0 Ꞓ** and negative WS denotes active **Debt** to dangerous creditors, syndicate collectors, or loan sharks—meaning any liquid income or salvage shares earned in play are immediately garnished until both the EUFT Credit principal (Value[Target Restored WS]) and the **3, 6, or 9 AP** Hindrance buy-off (**LAW-24**) are satisfied.
 
 ## Special Rules & Buy-Off
 LAW-26 / LAW-24 Governance: Personal Hindrances are capped at +10 CP cumulative creation bonus (+15 CP solely in tragic campaigns); post-creation buy-off costs 1 AP per 1 CP actually gained.

@@ -56,7 +56,7 @@ negative_keywords: 'infantry-only, unmounted'
 description: >-
   A long-endurance 1,200-metric-ton (1,320-short-ton) naval patrol warship
   (Titanic x80 scale, 5,000 SP, 400 internal Mounts, 80 Mounts / 8.0 Modules
-  drydock berth; WS 55 / CR 55 \= 41,943,040 Cr) designed for multi-month
+  drydock berth; WS 55 / CR 55 \= 41,943,040 Ꞓ) designed for multi-month
   autonomous patrols across isolated colonial sectors. Outfitted with oversized
   deuterium fuel bunkers, Tier 3 onboard repair bays (Vocation [Engineer] Rank
   6+ per LAW-12), 1,000+ MP Module-scale deflector arrays, marine boarding
@@ -68,7 +68,7 @@ mechanic: >-
   Drive / Fusion | Crew: 1 | Craft CR: 55 (41,943,040 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.MilitaryAndAerospace
 ---
-A long-endurance 1,200-metric-ton (1,320-short-ton) naval patrol warship (Titanic x80 scale, 5,000 SP, 400 internal Mounts, 80 Mounts / 8.0 Modules drydock berth; WS 55 / CR 55 \= 41,943,040 Cr) designed for multi-month autonomous patrols across isolated colonial sectors. Outfitted with oversized deuterium fuel bunkers, Tier 3 onboard repair bays (Vocation [Engineer] Rank 6+ per LAW-12), 1,000+ MP Module-scale deflector arrays, marine boarding detachments, and spinal/turret batteries (1/10 Proximity Splash across 32 ft / 10 m), it hunts pirate flotillas and enforces customs blockades.
+A long-endurance 1,200-metric-ton (1,320-short-ton) naval patrol warship (Titanic x80 scale, 5,000 SP, 400 internal Mounts, 80 Mounts / 8.0 Modules drydock berth; WS 55 / CR 55 \= 41,943,040 Ꞓ) designed for multi-month autonomous patrols across isolated colonial sectors. Outfitted with oversized deuterium fuel bunkers, Tier 3 onboard repair bays (Vocation [Engineer] Rank 6+ per LAW-12), 1,000+ MP Module-scale deflector arrays, marine boarding detachments, and spinal/turret batteries (1/10 Proximity Splash across 32 ft / 10 m), it hunts pirate flotillas and enforces customs blockades.
 
 
 

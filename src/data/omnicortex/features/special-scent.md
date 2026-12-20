@@ -48,7 +48,7 @@ mechanic: >-
   only for aquatic predators), and you may track creatures across surfaces by
   scent trail using **Knowledge (Survival)** checks (1.07.Mental.Knowledge.N_T).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Scent
 

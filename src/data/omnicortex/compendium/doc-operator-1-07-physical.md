@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","skills","1.07.physical","mechanics"]
-updatedAt: "2026-12-20T07:56:34.868Z"
+updatedAt: "2026-12-20T10:55:49.264Z"
 costs:
   bp: 0
   credits: 0
@@ -44,7 +44,7 @@ sockets:
 
 ## ***PHYSICAL SKILLS COMPENDIUM (ACROBATICS, ATHLETICS, PILOTING & STEALTH)***
 
-* **Compendium Classification:** Queue Item **Q-194** (\[SKILL DIRECTORY MODULE — CLEAN EDITION\]) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes)  
+* **Compendium Classification:** Queue Item **Q-194** (\[SKILL DIRECTORY MODULE — CLEAN EDITION\]) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes)  
 * **Parent Chapter Hub:**[1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (Q-186)  
 * **Canonical Mechanical Authority:**[00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) (Q-009), [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit) (Q-012), and Source A ([1.07.Physical.md](https://drive.google.com/file/d/1etS44snMMc9yD59S7OsWyAH-8TcdQcvg/view))  
 * **Codex Source Authority:** Source B ([Codex 1.07 SKILLS](https://docs.google.com/document/d/1mjixv5rlRqd68R0LWOG806G_b3kWx-ofhkxDNhk-ZCE/edit) — I. PHYSICAL SKILLS Compendium)  

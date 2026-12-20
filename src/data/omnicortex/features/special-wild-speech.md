@@ -46,7 +46,7 @@ mechanic: >-
   (**Diplomacy**, **Bluff**, and **Intimidate** in 1.07.Social.Manipulation)
   directly to beasts with **0 penalty**.
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Wild Speech
 

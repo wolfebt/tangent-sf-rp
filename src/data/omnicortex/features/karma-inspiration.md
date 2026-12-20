@@ -66,7 +66,7 @@ rules: >-
   heavy hitters active, fuel frontline strikers, or rescue endangered teammates
   from bad rolls when their own Karma pools are depleted.
 source_doc: operator/features/1.08.KarmaFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Inspiration
 

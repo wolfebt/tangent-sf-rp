@@ -109,7 +109,7 @@ scaling: >-
   at +5 CR / +2 Essence by an Expert), offensive attacks no longer break the
   light-refraction envelope.
 source_doc: operator/metaphysics/4.00.Illusion
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Invisibility
 

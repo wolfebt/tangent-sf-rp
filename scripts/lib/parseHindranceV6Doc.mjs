@@ -1,6 +1,6 @@
 /**
  * @file parseHindranceV6Doc.mjs
- * @description Deterministic SSOT v6.309 parser for all 3 Chapter 1.09 Hindrance Directory modules:
+ * @description Deterministic SSOT v6.310 parser for all 3 Chapter 1.09 Hindrance Directory modules:
  *   - 1.09.Physical.md (6 Physical & Sensory Hindrance families)
  *   - 1.09.MentalAndPsychological.md (11 Mental, Psychological & Metaphysical Hindrance families)
  *   - 1.09.SocialAndBackground.md (9 Social, Background & Resource Hindrance families)
@@ -514,7 +514,7 @@ export function extractAllCanonicalHindrancesFromDocs(docEntries = null, legacyH
         source_gdoc_id: entry.meta?.gdoc_id,
         canonical_path: cfg.canonicalPath,
         source_doc: cfg.canonicalPath,
-        schema_version: 'v6.309',
+        schema_version: 'v6.310',
         visibility: 'public',
       };
 

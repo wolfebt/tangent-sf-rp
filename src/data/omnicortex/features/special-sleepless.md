@@ -59,7 +59,7 @@ mechanic: >-
   within the same 24-hour cycle resolve strictly as standard **Light Rests** (up
   to 4/day).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Sleepless
 

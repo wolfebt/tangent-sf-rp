@@ -109,7 +109,7 @@ scaling: >-
   possesses **5 Structure Points (SP) per Stage** (+2 SP per learned Invocation
   Rank).
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Web
 

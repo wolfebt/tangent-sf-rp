@@ -110,7 +110,7 @@ scaling: >-
   active, ahead of Layer 5 *Tough* on Non-Lethal Vitality stun and Layer 6
   actual **Stamina** Toughness).
 source_doc: operator/metaphysics/4.00.Mental
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Mind Barrier
 

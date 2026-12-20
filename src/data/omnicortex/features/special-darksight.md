@@ -42,7 +42,7 @@ mechanic: >-
   You can see in total, pitch-black darkness out to **60 feet (20 meters)**
   (LAW-25).
 source_doc: operator/features/1.08.SpecialFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Darksight
 

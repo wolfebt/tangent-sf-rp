@@ -76,7 +76,7 @@ rules: >-
   Reactive Strikes provoked by movement, and satisfies the prerequisite for
   *Whirlwind Attack*.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Blitz Attack
 

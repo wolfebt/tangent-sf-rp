@@ -98,7 +98,7 @@ scaling: >-
   (down-powerable to a non-lethal 0-damage shove or 1d8–2d8 light bump per
   LAW-52).
 source_doc: operator/metaphysics/4.00.Energy
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Wind Gust (Force)
 

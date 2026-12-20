@@ -47,7 +47,7 @@ mechanic: >-
   Your bonus to **Attune Checks** increases to **+6** (replacing the +4 bonus
   from *Centering Expert*).
 source_doc: operator/features/1.08.DisciplineFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Centering Master
 

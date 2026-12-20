@@ -51,7 +51,7 @@ rules: >-
   This does not replace the numerical bonus from *Iron Will*; you add your
   stacked *Iron Will* bonus directly to the kept two-die total on Active rolls.
 source_doc: operator/features/1.08.AbilityFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Indomitable Will
 

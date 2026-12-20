@@ -97,7 +97,7 @@ scaling: >-
   scale upward per Stage (from 100 ft / 30 m at Stage 1 up to 1,000+ ft / 300+ m
   orbital/survey sightlines at Stage 4+).
 source_doc: operator/metaphysics/4.00.Dimension
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Measure
 

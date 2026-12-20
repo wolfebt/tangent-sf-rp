@@ -51,7 +51,7 @@ mechanic: >-
   **Vocation (Broker / Administrator)** actuarial audits, and cryptographic work
   (LAW-43). Unlocks *Mental Alacrity* and *Algorithmic Cognition*.
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Lightning Calculator
 

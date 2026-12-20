@@ -56,8 +56,8 @@ keywords: >-
 negative_keywords: 'infantry-only, unmounted'
 description: >-
   A 10-meter (33-foot) tall, 75-metric-ton (83-short-ton, Gargantuan x10 scale,
-  500 SP, 10 Mounts / 1.0 Module gantry; WS 40 / CR 40 \= 655,360 Cr) bipedal
-  war machine piloted from an enclosed torso cockpit (or automated via a PR 2
+  500 SP, 10 Mounts / 1.0 Module gantry; WS 40 / CR 40 \= 655,360 Ꞓ) bipedal war
+  machine piloted from an enclosed torso cockpit (or automated via a PR 2
   Heuristic Combat AI core) and built around universal modular hardpoints across
   both arms and upper torso. Depot crews (Vocation [Mechanic / Engineer]) can
   rapidly swap weapon pods between long-range Concussive missile racks, heavy
@@ -70,7 +70,7 @@ mechanic: >-
   Propulsion: Bipedal | Crew: 1 | Craft CR: 40 (655,360 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.NauticalAndWalkers
 ---
-A 10-meter (33-foot) tall, 75-metric-ton (83-short-ton, Gargantuan x10 scale, 500 SP, 10 Mounts / 1.0 Module gantry; WS 40 / CR 40 \= 655,360 Cr) bipedal war machine piloted from an enclosed torso cockpit (or automated via a PR 2 Heuristic Combat AI core) and built around universal modular hardpoints across both arms and upper torso. Depot crews (Vocation [Mechanic / Engineer]) can rapidly swap weapon pods between long-range Concussive missile racks, heavy Laser emitters, and rotary Kinetic autocannons depending on the sortie's tactical profile.
+A 10-meter (33-foot) tall, 75-metric-ton (83-short-ton, Gargantuan x10 scale, 500 SP, 10 Mounts / 1.0 Module gantry; WS 40 / CR 40 \= 655,360 Ꞓ) bipedal war machine piloted from an enclosed torso cockpit (or automated via a PR 2 Heuristic Combat AI core) and built around universal modular hardpoints across both arms and upper torso. Depot crews (Vocation [Mechanic / Engineer]) can rapidly swap weapon pods between long-range Concussive missile racks, heavy Laser emitters, and rotary Kinetic autocannons depending on the sortie's tactical profile.
 
 
 

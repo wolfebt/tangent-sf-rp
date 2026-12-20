@@ -54,13 +54,13 @@ negative_keywords: 'infantry-only, unmounted'
 description: >-
   An unmanned remote-piloted or autonomous coaxial rotorcraft roughly the size
   of a heavy motorcycle (Medium 50 SP, 5 internal Mounts, 1 Mount stowage rack;
-  WS 18 / CR 18 \= 1,472 Cr). Governed by a non-sapient PR 1–2 Automata
-  processor (Automata & Gear Reference) or Equipment Catalog Operation Software
-  (Strike 15–20), it carries a high-lumen spotlight, multi-spectrum cameras
-  (Alertness), and modular under-chin weapon pods—swappable between non-lethal
-  tear-gas dispensers (Bio), heavy electro-stun tether leads (Voltic non-lethal
-  Vitality stun), or a light anti-personnel machine gun (Kinetic)—patrolling
-  corporate compounds and prison perimeters tirelessly.
+  WS 18 / CR 18 \= 1,472 Ꞓ). Governed by a non-sapient PR 1–2 Automata processor
+  (Automata & Gear Reference) or Equipment Catalog Operation Software (Strike
+  15–20), it carries a high-lumen spotlight, multi-spectrum cameras (Alertness),
+  and modular under-chin weapon pods—swappable between non-lethal tear-gas
+  dispensers (Bio), heavy electro-stun tether leads (Voltic non-lethal Vitality
+  stun), or a light anti-personnel machine gun (Kinetic)—patrolling corporate
+  compounds and prison perimeters tirelessly.
 mechanic: >-
   VTOL, spotlight, modular gas (Bio) / electro-stun tether (Voltic) / light MG
   pod. | Size: Medium (x1, 50 SP, 5 Internal Mounts, 1 Garaging Mounts) | DR: 10
@@ -68,7 +68,7 @@ mechanic: >-
   (1,472 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.MilitaryAndAerospace
 ---
-An unmanned remote-piloted or autonomous coaxial rotorcraft roughly the size of a heavy motorcycle (Medium 50 SP, 5 internal Mounts, 1 Mount stowage rack; WS 18 / CR 18 \= 1,472 Cr). Governed by a non-sapient PR 1–2 Automata processor (Automata & Gear Reference) or Equipment Catalog Operation Software (Strike 15–20), it carries a high-lumen spotlight, multi-spectrum cameras (Alertness), and modular under-chin weapon pods—swappable between non-lethal tear-gas dispensers (Bio), heavy electro-stun tether leads (Voltic non-lethal Vitality stun), or a light anti-personnel machine gun (Kinetic)—patrolling corporate compounds and prison perimeters tirelessly.
+An unmanned remote-piloted or autonomous coaxial rotorcraft roughly the size of a heavy motorcycle (Medium 50 SP, 5 internal Mounts, 1 Mount stowage rack; WS 18 / CR 18 \= 1,472 Ꞓ). Governed by a non-sapient PR 1–2 Automata processor (Automata & Gear Reference) or Equipment Catalog Operation Software (Strike 15–20), it carries a high-lumen spotlight, multi-spectrum cameras (Alertness), and modular under-chin weapon pods—swappable between non-lethal tear-gas dispensers (Bio), heavy electro-stun tether leads (Voltic non-lethal Vitality stun), or a light anti-personnel machine gun (Kinetic)—patrolling corporate compounds and prison perimeters tirelessly.
 
 
 

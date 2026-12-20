@@ -75,7 +75,7 @@ rules: >-
   beneath *Power Attack* in 1.08.CombatFeatures.D_W (Q-210). Multiple *Crushing
   Blow* hits do not stack the -2 Defense penalty with themselves beyond -2.
 source_doc: operator/features/1.08.CombatFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Crushing Blow
 

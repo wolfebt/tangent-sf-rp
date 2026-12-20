@@ -571,7 +571,7 @@ export const ARMOR_COVERAGE = {
 export const ARMOR_MATERIALS = {
   0: { tl: 0, name: 'Hide & Bone', era: 'Stone Age', drPercent: 25, spMult: 0.25, passive: 'Degrading: Breaks easily under sustained stress' },
   1: { tl: 1, name: 'Iron & Steel Plate', era: 'Metal Age', drPercent: 50, spMult: 0.5, passive: 'Heavy: Imposes -1 check penalty' },
-  2: { tl: 2, name: 'Kevlar & Ceramic Alloy', era: 'Data Age', drPercent: 75, spMult: 1.0, passive: 'Ballistic Weave: Resists piercing kinetic trauma' },
+  2: { tl: 2, name: 'Aramid Ballistic Weave & Ceramic Alloy', era: 'Data Age', drPercent: 75, spMult: 1.0, passive: 'Ballistic Weave: Resists piercing kinetic trauma' },
   3: { tl: 3, name: 'Plasteel & Impact Gel', era: 'Space Age', drPercent: 100, spMult: 1.5, passive: 'Modular: Universal ports; vacuum-ready hermetic seals' },
   4: { tl: 4, name: 'Nanocarbon & Phase-Shift', era: 'Stellar Age', drPercent: 125, spMult: 2.0, passive: 'Self-Repairing: Regenerates 1 SP/hour' },
   5: { tl: 5, name: 'Polymatter & Hard-Light', era: 'Galactic Age', drPercent: 150, spMult: 2.5, passive: 'Morphic / Weightless: Instant reconfiguration, 0 bulk' }

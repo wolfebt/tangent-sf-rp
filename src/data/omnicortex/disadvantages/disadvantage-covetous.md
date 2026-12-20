@@ -1,7 +1,7 @@
 ---
 id: disadvantage-covetous
 v6_id: hindrance_covetous
-name: Covetous
+name: COVETOUS
 category: disadvantages
 disadvantage_type: Personal Hindrance
 domain: Mental & Psychological
@@ -89,9 +89,9 @@ modifiers:
 keywords: 'covetous, hindrance, penalty, general, overwhelming, compulsion'
 negative_keywords: 'perfection, flawless, unyielding, invulnerable'
 source_doc: operator/hindrances/1.09.MentalAndPsychological
-schema_version: v6.309
+schema_version: v6.310
 ---
-# Covetous
+# COVETOUS
 
 **Category**: Hindrances & Disadvantages (Mental & Psychological)  
 **Disadvantage Type**: Personal Hindrance  

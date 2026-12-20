@@ -161,7 +161,7 @@ export async function requestUserCuedStepSynthesis({
     TANGENT_AXIOMS_COMPACT,
     `The user explicitly requested assistance on Step ${step?.stepNumber || 1} ("${step?.label || 'Configuration'}") of "${playbook?.title || key}".`,
     `Output ONLY a valid JSON object containing suggested values for these step fields: ${targetFields.join(', ')}.`,
-    `Enforce SSOT v6.309: Challenge Rating (CR, never DC), Creation Points (CP, never BP), zero automatic Crit Vitality bypass (LAW-06), Overchannel Burn = 2 unmitigated Vitality per 1 Essence past 0 (LAW-54), and HI-FI INK visual phrasing (LAW-42/LAW-55, zero 8k/16k/photorealism). Do NOT use LaTeX dollar math inside string values.`
+    `Enforce SSOT v6.310: Challenge Rating (CR, never DC), Creation Points (CP, never BP), zero automatic Crit Vitality bypass (LAW-06), Overchannel Burn = 2 unmitigated Vitality per 1 Essence past 0 (LAW-54), LAW-61 linear Scale DR/Field/Shield MP/Pen (Thermal Lance Base Pen 10; Bare Civil Walls 2-25; Multi-Story Shield MP = 5 * Scaled Field DR * Stories), LAW-62 RHA materials (DR_RHA=20, Aramid Ballistic Weave never Kevlar), and HI-FI INK visual phrasing (LAW-42/LAW-55, zero 8k/16k/photorealism). Do NOT use LaTeX dollar math inside string values.`
   ].join('\n\n');
 
   const userPayload = [

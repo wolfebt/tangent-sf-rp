@@ -47,7 +47,7 @@ mechanic: >-
   Prepare 1 hour (Reason check vs. CR 10): each point over CR 10 enters a shared
   ally Strike/Skill Bonus Pool
 source_doc: operator/features/1.08.GeneralFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Master Plan
 

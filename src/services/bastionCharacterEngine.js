@@ -1613,7 +1613,7 @@ export const derivePillarSkills = ({
 };
 
 /**
- * Configurable Background Free Trait Policies (SSOT v6.309).
+ * Configurable Background Free Trait Policies (SSOT v6.310).
  * - Default ('faction_2_origin_2_occupation_2' — LAW-04): 2 Faction + 2 Origin + 2 Occupation = 6 Free Background Traits at 0 CP.
  * - Legacy / Compatibility Policies preserved ('origin_2_occupation_2', etc.) via traitPolicy or localStorage.
  */
@@ -2805,7 +2805,7 @@ export const calculateRulesLedger = ({
     validationErrors.push(`Personal Hindrance rebate (${rawHindranceRebate} CP) exceeds maximum +10 CP cap.`);
   }
 
-  // CP Costs according to compendium SSOT v6.309 (LAW-11/34: +/-10 CP TL/ML Choice-Bank shifts are cap-exempt)
+  // CP Costs according to compendium SSOT v6.310 (LAW-11/34: +/-10 CP TL/ML Choice-Bank shifts are cap-exempt)
   const attrBPCost = totalRawAttrPoints * 5;
   const speciesBPCost = Number(species?.cp ?? species?.costs?.bp ?? 0) || 0;
   const tlBPCost = (tl - 3) * 10;

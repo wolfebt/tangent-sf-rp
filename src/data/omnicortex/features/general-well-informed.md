@@ -48,7 +48,7 @@ mechanic: >-
   and 0 action cost) to learn baseline local news, active rumors, and the
   dominant institutional or syndicate power structure.
 source_doc: operator/features/1.08.GeneralFeatures.N_Z
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Well Informed
 

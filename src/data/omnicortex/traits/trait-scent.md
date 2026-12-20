@@ -35,7 +35,7 @@ classification: Sensory / Physical
 **CP Cost**: 1
 
 ## Description
-Olfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Knowledge (Medicine) olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).
+Olfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Medicine olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).
 
 ## Mechanics & Benefit
-Olfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Knowledge (Medicine) olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).
+Olfactory epithelium identifies individuals and substances by odor within 30 ft / 10 m (doubled upwind, halved downwind), granting +4 to Track via Knowledge (Survival) and +4 to Medicine olfactory diagnosis (functions as Analytical Sense of Smell; upgradeable via Advanced Sense [2 CP] per LAW-28).

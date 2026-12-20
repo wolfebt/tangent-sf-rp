@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","skills","1.07.mental.knowledge","mechanics"]
-updatedAt: "2026-12-20T07:56:34.871Z"
+updatedAt: "2026-12-20T10:55:49.260Z"
 costs:
   bp: 0
   credits: 0
@@ -44,7 +44,7 @@ sockets:
 
 ## ***MENTAL SKILLS: KNOWLEDGE COMPENDIUM (A – M: APPRAISAL TO METAPHYSICS)***
 
-* **Compendium Classification:** Queue Item **Q-196** (`[SKILL DIRECTORY MODULE — CLEAN EDITION]`) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes)  
+* **Compendium Classification:** Queue Item **Q-196** (`[SKILL DIRECTORY MODULE — CLEAN EDITION]`) — Volume I: The Operator's Manual, Chapter [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Canonical 80-CP Archetypes)  
 * **Parent Chapter Hub & Core Mental Predecessor:**[1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit) (Q-186) and [1.07.Mental.Core](https://docs.google.com/document/d/1F9LzwzE3o2NZQdcicAAVj3XeRMWFsklQN1LJ8cH52Vk/edit) (Q-195)  
 * **Companion Knowledge Module (N – T):**[1.07.Mental.Knowledge.N\_T](https://docs.google.com/document/d/1AmOuk-CL7Qr8MNy0nv7e_E1DX7Qf4PY7RQbPipmlbEE/edit) (Q-197 — 10 Knowledge Skills N–T including **Knowledge \[Sabotage\]**; Source A: [1.07.Mental.Knowledge.N\_T.md](https://drive.google.com/file/d/10gUwYJSpQKSpcUg2BP0tcwif57bLQ9-k/view))  
 * **Canonical Mechanical Authority:**[00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [1.01.StartingWealthAndMeta](https://docs.google.com/document/d/1W8WflPtBjsKAcWcFCaqSj215mFKUnTMdWUlYyfDjocQ/edit) (Q-007), [1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit) (Q-009), [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022), and Source A ([1.07.Mental.Knowledge.md](https://drive.google.com/file/d/16NcBah50nEny-4FWCtumGTCe8z5S3SNY/view))  

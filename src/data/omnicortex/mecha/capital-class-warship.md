@@ -57,12 +57,12 @@ description: >-
   A city-sized fleet heavy cruiser or sector dreadnought (Mega Colossal
   [Behemoth-Class naval designation], x320 scale, 20,000 SP, 1,600 internal
   Mounts, 320 Mounts / 32.0 Modules orbital drydock; WS 60 / CR 60 \=
-  167,772,160 Cr, constructed by 100 to 1,000+ shipyard workers ; larger x640+
+  167,772,160 Ꞓ, constructed by 100 to 1,000+ shipyard workers ; larger x640+
   Leviathan world-ships operate as plot-scale campaign environments) powered by
   antimatter annihilation torches. Carrying multiple wings of starfighters,
   embarked marine battalions, thousands of crew (INT bridge Transposed Piloting
-  & Knowledge [Tactics]), multi-thousand-MP layered capital shields, and a
-  spinal-mount main gun (1/10 Proximity Splash across 128 ft / 39 m), its
+  & Knowledge [Tactics] foreign), multi-thousand-MP layered capital shields, and
+  a spinal-mount main gun (1/10 Proximity Splash across 128 ft / 39 m), its
   orbital bombardment batteries can shatter stations or crack planetary tectonic
   plates.
 mechanic: >-
@@ -71,7 +71,7 @@ mechanic: >-
   Antimatter Torch | Crew: 1 | Craft CR: 60 (167,772,160 Cr)
 canonical_path: operator/economatrix/2.00.Mecha.MilitaryAndAerospace
 ---
-A city-sized fleet heavy cruiser or sector dreadnought (Mega Colossal [Behemoth-Class naval designation], x320 scale, 20,000 SP, 1,600 internal Mounts, 320 Mounts / 32.0 Modules orbital drydock; WS 60 / CR 60 \= 167,772,160 Cr, constructed by 100 to 1,000+ shipyard workers ; larger x640+ Leviathan world-ships operate as plot-scale campaign environments) powered by antimatter annihilation torches. Carrying multiple wings of starfighters, embarked marine battalions, thousands of crew (INT bridge Transposed Piloting & Knowledge [Tactics]), multi-thousand-MP layered capital shields, and a spinal-mount main gun (1/10 Proximity Splash across 128 ft / 39 m), its orbital bombardment batteries can shatter stations or crack planetary tectonic plates.
+A city-sized fleet heavy cruiser or sector dreadnought (Mega Colossal [Behemoth-Class naval designation], x320 scale, 20,000 SP, 1,600 internal Mounts, 320 Mounts / 32.0 Modules orbital drydock; WS 60 / CR 60 \= 167,772,160 Ꞓ, constructed by 100 to 1,000+ shipyard workers ; larger x640+ Leviathan world-ships operate as plot-scale campaign environments) powered by antimatter annihilation torches. Carrying multiple wings of starfighters, embarked marine battalions, thousands of crew (INT bridge Transposed Piloting & Knowledge [Tactics] foreign), multi-thousand-MP layered capital shields, and a spinal-mount main gun (1/10 Proximity Splash across 128 ft / 39 m), its orbital bombardment batteries can shatter stations or crack planetary tectonic plates.
 
 
 

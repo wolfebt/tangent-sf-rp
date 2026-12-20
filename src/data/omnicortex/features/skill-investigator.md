@@ -54,7 +54,7 @@ mechanic: >-
   (1.07.Mental.Knowledge) and **Gather Information** (**Streetwise** or
   **Diplomacy** checks in 1.07.Social.Manipulation).
 source_doc: operator/features/1.08.SkillFeatures
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Investigator
 

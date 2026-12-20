@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","features","1.08.abilityfeatures","mechanics"]
-updatedAt: "2026-12-20T07:56:34.891Z"
+updatedAt: "2026-12-20T10:55:49.244Z"
 costs:
   bp: 0
   credits: 0
@@ -44,7 +44,7 @@ sockets:
 
 ## ***ABILITY FEATURES COMPENDIUM (FORTITUDE, REFLEX, MIGHT, ETIQUETTE, WILLPOWER, REASON, EVASIVENESS & TOLERANCE)***
 
-* **Compendium Classification:** Queue Item **Q-208** (FEATURE MODULE 01 of 10 — CLEAN EDITION) — Volume I: The Operator's Manual, Chapter [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) (309 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetype Packages (LAW-58) \| 232 Canonical Features)  
+* **Compendium Classification:** Queue Item **Q-208** (FEATURE MODULE 01 of 10 — CLEAN EDITION) — Volume I: The Operator's Manual, Chapter [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) (310 Active Compendium Modules \| 83 Playable Species \+ 12 Lineage Hubs \| 100 Optional 80-CP Suggested Archetype Packages (LAW-58) \| 232 Canonical Features)  
 * **Parent Chapter & Companion Feature Modules:** [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) (Q-207) and [1.08.CombatFeatures](https://docs.google.com/document/d/1EVVITcnpyDTn-zFQ3ZSxIRLyBvWfu7vHrIxf6dMtrMw/edit) (Q-209)  
 * **Companion Attribute, Mortality & Progression Hubs:** [1.01.Attributes](https://docs.google.com/document/d/1a3Yn21-bvpa1EH6uMJODTaIQ79A6YTkZlfpeE9ZSIFc/edit) (Q-008), [1.01.VitalityHealthStructure](https://docs.google.com/document/d/1Lc0Ss-SZLnwu29d23cx89NXtzux5YLjzxdU0ONnRS5Q/edit) (Q-010), [1.01.RestAndDying](https://docs.google.com/document/d/1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA/edit) (Q-013), [1.01.Experience](https://docs.google.com/document/d/1PbEsE6e45XxDinb2L7x-W3DK4cD9JBuklv2BM2sg-uU/edit) (Q-014), [1.02 ARCHETYPES](https://docs.google.com/document/d/1iBQfvuKzAmL7JBWbYlK6MgLV8a41R9nJnTornzRSvAI/edit) (Q-015), [1.07.Mechanics.Learning](https://docs.google.com/document/d/1SwyIvn0Hs_HhRUtWe_MAoVPC6m6CpDp-3gJ7dbMBdDw/edit) (Q-191), and [1.07.Mechanics.SynergyAndAdvantage](https://docs.google.com/document/d/1DBNZ_dwGuDiOqxAHWoUE9uBwqh86MNF0Q4-KQw3F-RQ/edit) (Q-192)  
 * **Canonical Mechanical Authority:** [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), Source A ([rules\_archive/1.08.AbilityFeatures.md](https://drive.google.com/file/d/15XqgcnIGpD1INA8CKy4bXwINiRq3WXhb/view)), and [operator/features/1.08.AbilityFeatures.md](https://drive.google.com/file/d/1OF1077ujjEYazkqUKyoRLWmRtrsuwyRP/view)  

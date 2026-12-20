@@ -63,7 +63,7 @@ duration: Instantaneous
 mechanic: >-
   Siphons organic health and vitality from a target to immediately repair wounds
   on another ally.
-schema_version: v6.309
+schema_version: v6.310
 ---
 # Life Transfer (Composite Invocation)
 
