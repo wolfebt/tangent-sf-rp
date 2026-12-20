@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","source-of-truth","99. modular planetary matrix","matrix"]
-updatedAt: "2026-12-13T11:10:31.248Z"
+updatedAt: "2026-12-20T07:56:34.993Z"
 costs:
   bp: 0
   credits: 0

@@ -345,8 +345,8 @@
       "final_sp": 750,
       "system_failure_threshold_50pct": 375,
       "destroyed_threshold_neg_50pct": -375,
-      "armor_dr": 15,
-      "shield_dr": 15,
+      "armor_dr": 75,
+      "shield_dr": 50,
       "shield_mp": 250,
       "defense_cr": 12
     },
@@ -420,7 +420,7 @@
         "mount_class": "Class A Envelope (k x Scale)",
         "mounts_used": 5,
         "base_damage": "N/A",
-        "scaled_damage": "Primary Hull DR 15 (Self-Repairing 1 SP/hr)",
+        "scaled_damage": "Primary Hull DR 75 (15 x 5 Scale; Self-Repairing 1 SP/hr)",
         "weapon_penetration": 0,
         "range_dual": "Self",
         "ammo_protocol": "Passive Envelope (0M)",
@@ -431,7 +431,7 @@
         "mount_class": "Class A Envelope (k x Scale)",
         "mounts_used": 10,
         "base_damage": "N/A",
-        "scaled_damage": "Outer Field DR 15 + 250 MP (50 x 5 Scale; 25 MP/rd TL 4 regen)",
+        "scaled_damage": "Outer Field DR 50 (10 x 5 Scale) + 250 MP (5 x 50; 25 MP/rd TL 4 regen)",
         "weapon_penetration": 0,
         "range_dual": "Self",
         "ammo_protocol": "Reactor-Fed (0M)",
@@ -443,10 +443,10 @@
         "mounts_used": 4,
         "base_damage": "4d10 Piercing",
         "scaled_damage": "20d10 Piercing",
-        "weapon_penetration": 10,
+        "weapon_penetration": 50,
         "range_dual": "10 miles / 16 km (2 miles / 3.2 km x 5 Scale)",
         "ammo_protocol": "0M Integral 10-Action Ready Drum",
-        "notes": "LAW-02 Weapon Penetration 10"
+        "notes": "LAW-61 Linear Scaled Weapon Penetration 50 (10 x 5 Scale)"
       },
       {
         "name": "Rotary Autocannon-Minigun",
@@ -485,7 +485,7 @@
       "disabled_ruin_sp": 0,
       "catastrophic_collapse_neg_50pct_sp": -800,
       "damage_resistance_dr": 25,
-      "shield_dr": 10,
+      "shield_dr": 100,
       "shield_mp": 500,
       "static_or_active_defense_cr": 5,
       "total_modules_capacity": 16,
@@ -526,7 +526,7 @@
         "udu_type": "Module",
         "capacity_used": 4,
         "component_cr": 22,
-        "role": "Armored reactor vault powering Scale x10 Deflector Screen (Field DR 10 against Energy, 500 MP, 0 MP/round TL 3 combat regen)"
+        "role": "Armored reactor vault powering Scale x10 Deflector Screen (Field DR 100 against Energy [10 x 10 Scale], 500 MP, 0 MP/round TL 3 combat regen)"
       },
       {
         "name": "Rotary Autocannon-Minigun Point-Defense Batteries (40 Mounts)",
@@ -840,6 +840,56 @@
       "atmosphere": "Deep-space cathedral observatory bathed in auroral Aetherium light against void black",
       "visual_mode": "HI-FI INK",
       "form_template": "MASTER"
+    }
+  },
+  "MaterialExemplar": {
+    "asset_category": "Tier 1 Equipment",
+    "designation": "Superdense Monoblade Substrate & RHA Reference Plate (LAW-62 / Q-309)",
+    "tech_level": 5,
+    "meta_level": 0,
+    "faction_skin": "The Ascendancy",
+    "udu_allocation": {
+      "tier_0_nodes": 10,
+      "tier_1_sockets": 1.0,
+      "tier_2_mounts": 0.1
+    },
+    "euft_economics": {
+      "base_cr_tier": 25,
+      "micro_modifier_delta": 0,
+      "micro_multiplier": 1.0,
+      "final_item_cr": 25,
+      "complexity_tier": "Master (CR 25)",
+      "credit_value": 10240,
+      "pristine_material_cost_50pct": 5120,
+      "scrap_salvage_value_10pct": 1024,
+      "scrap_mass_value_required_5x": 51200
+    },
+    "material_profile": {
+      "i_dr": 7.0,
+      "i_s": 2.0,
+      "thickness_in": 1.0,
+      "area_sqft": 10.0,
+      "density_ratio_rha": 2.0,
+      "dr_tangent": 140,
+      "arch_base_plating_dr": 35,
+      "sp_homogeneous": 40,
+      "sp_unliving": 20,
+      "broken_threshold_sp": 20,
+      "cover_dr_penetration": 150,
+      "base_mat_pen": 8,
+      "density_pen_bonus": 2,
+      "total_mat_pen": 10,
+      "edge_upgrade_pen": 4,
+      "innate_type_pen": 1,
+      "ammo_pen": 0,
+      "total_pen": 11
+    },
+    "hi_fi_visuals": {
+      "content_prompt": "Precision-cut reference swatch of matte-dark superdense alloy beside a calibrated rolled homogeneous steel test plate showing laser-etched density lines",
+      "guidance_prompt": "Clinical Ascendancy materials-metrology bench with polyhedral gauge calipers and void black contrast mat",
+      "atmosphere": "Focused cool-spectrum laboratory overhead strip illuminating subtle micro-machined bevels",
+      "visual_mode": "HI-FI SKETCH",
+      "form_template": "CLOSE-UP"
     }
   }
 }

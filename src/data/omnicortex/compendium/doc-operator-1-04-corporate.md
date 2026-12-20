@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","factions","1.04.corporate","mechanics"]
-updatedAt: "2026-12-13T11:10:30.938Z"
+updatedAt: "2026-12-20T07:56:34.763Z"
 costs:
   bp: 0
   credits: 0

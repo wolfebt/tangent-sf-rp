@@ -1,8 +1,8 @@
 {
-  "ssot_version": "6.309",
+  "ssot_version": "6.310",
   "source_folder_id": "1aix5ttJaEf4txu8R_wq-FPEpSI2E4vJ3",
-  "generated_at": "2026-12-13T11:06:33.723Z",
-  "total_active_docs": 309,
+  "generated_at": "2026-12-20T07:54:40.302Z",
+  "total_active_docs": 310,
   "docs": [
     {
       "queue_id": "Q-001",
@@ -16,7 +16,7 @@
         "mechanics"
       ],
       "cache_rel_path": "00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md",
-      "modifiedTime": "2026-12-12T15:36:04.333Z"
+      "modifiedTime": "2026-12-19T12:25:45.232Z"
     },
     {
       "queue_id": "00.03",
@@ -472,7 +472,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/asi/1.03.Asi.Fey.md",
-      "modifiedTime": "2026-12-11T22:24:40.719Z"
+      "modifiedTime": "2026-12-13T11:51:25.952Z"
     },
     {
       "queue_id": "Q-032",
@@ -757,7 +757,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/human/1.03.Humans.Cyberform.md",
-      "modifiedTime": "2026-12-11T22:52:41.883Z"
+      "modifiedTime": "2026-12-13T11:53:45.857Z"
     },
     {
       "queue_id": "Q-051",
@@ -1222,7 +1222,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/progenitor/1.03.Progenitors.UNonn.md",
-      "modifiedTime": "2026-12-11T23:14:34.519Z"
+      "modifiedTime": "2026-12-13T11:53:54.439Z"
     },
     {
       "queue_id": "Q-082",
@@ -1387,7 +1387,7 @@
         "species_lineage"
       ],
       "cache_rel_path": "operator/species/synthetic/1.03.Synthetics.IntellectConstruct.md",
-      "modifiedTime": "2026-12-11T23:26:15.031Z"
+      "modifiedTime": "2026-12-13T11:54:12.251Z"
     },
     {
       "queue_id": "Q-093",
@@ -1942,7 +1942,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.AeldProvidence.DraconianOrder.md",
-      "modifiedTime": "2026-12-12T05:52:53.858Z"
+      "modifiedTime": "2026-12-13T11:54:30.467Z"
     },
     {
       "queue_id": "Q-130",
@@ -1987,7 +1987,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/1.04.AeldProvidence.VajarTribes.md",
-      "modifiedTime": "2026-12-12T05:58:58.502Z"
+      "modifiedTime": "2026-12-13T11:54:43.299Z"
     },
     {
       "queue_id": "Q-133",
@@ -2122,7 +2122,7 @@
         "societies"
       ],
       "cache_rel_path": "operator/factions/secondary/1.04.Environmental.md",
-      "modifiedTime": "2026-12-12T06:13:43.102Z"
+      "modifiedTime": "2026-12-13T11:54:36.238Z"
     },
     {
       "queue_id": "Q-142",
@@ -2992,7 +2992,7 @@
         "skills"
       ],
       "cache_rel_path": "operator/skills/1.07.Mental.Vocation.H_W.md",
-      "modifiedTime": "2026-12-12T11:07:28.558Z"
+      "modifiedTime": "2026-12-13T11:53:13.379Z"
     },
     {
       "queue_id": "Q-202",
@@ -3076,7 +3076,7 @@
         "features"
       ],
       "cache_rel_path": "operator/1.08 FEATURES.md",
-      "modifiedTime": "2026-12-12T11:13:15.451Z"
+      "modifiedTime": "2026-12-13T11:52:06.680Z"
     },
     {
       "queue_id": "Q-208",
@@ -3287,7 +3287,7 @@
         "mechanics"
       ],
       "cache_rel_path": "operator/1.10 SCALING.md",
-      "modifiedTime": "2026-12-12T11:34:27.172Z"
+      "modifiedTime": "2026-12-18T12:18:15.668Z"
     },
     {
       "queue_id": "Q-223",
@@ -3487,7 +3487,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.Mecha.md",
-      "modifiedTime": "2026-12-12T15:20:31.291Z"
+      "modifiedTime": "2026-12-18T12:26:01.840Z"
     },
     {
       "queue_id": "Q-233",
@@ -3547,7 +3547,7 @@
         "other"
       ],
       "cache_rel_path": "operator/economatrix/2.00.Architecture.md",
-      "modifiedTime": "2026-12-12T12:03:36.512Z"
+      "modifiedTime": "2026-12-18T12:26:18.760Z"
     },
     {
       "queue_id": "Q-236",
@@ -3751,7 +3751,7 @@
         "disciplines"
       ],
       "cache_rel_path": "operator/metaphysics/4.00.Mental.md",
-      "modifiedTime": "2026-12-12T13:31:48.411Z"
+      "modifiedTime": "2026-12-15T12:32:16.978Z"
     },
     {
       "queue_id": "Q-250",
@@ -3766,7 +3766,7 @@
         "scene"
       ],
       "cache_rel_path": "architect/00.00 GM GUIDELINES.md",
-      "modifiedTime": "2026-12-11T08:58:15.110Z"
+      "modifiedTime": "2026-12-13T11:52:18.971Z"
     },
     {
       "queue_id": "Q-251",
@@ -3841,7 +3841,7 @@
         "mechanics"
       ],
       "cache_rel_path": "architect/99. METAPHYSICS.md",
-      "modifiedTime": "2026-12-11T08:59:06.510Z"
+      "modifiedTime": "2026-12-14T04:46:24.045Z"
     },
     {
       "queue_id": "Q-256",
@@ -3856,7 +3856,7 @@
         "mechanics"
       ],
       "cache_rel_path": "architect/metaphysics/04.TheResonance.md",
-      "modifiedTime": "2026-12-11T09:25:32.246Z"
+      "modifiedTime": "2026-12-14T04:47:04.823Z"
     },
     {
       "queue_id": "Q-257",
@@ -4019,7 +4019,7 @@
         "companions"
       ],
       "cache_rel_path": "architect/companions/99.Companion.FormPackages.md",
-      "modifiedTime": "2026-12-12T14:52:09.530Z"
+      "modifiedTime": "2026-12-13T11:52:13.854Z"
     },
     {
       "queue_id": "Q-268",
@@ -4189,7 +4189,7 @@
         "species"
       ],
       "cache_rel_path": "architect/species/04.03.01.DragonsCodex.md",
-      "modifiedTime": "2026-12-11T10:43:06.745Z"
+      "modifiedTime": "2026-12-13T11:52:48.577Z"
     },
     {
       "queue_id": "Q-279",
@@ -4209,7 +4209,7 @@
         "mechanics"
       ],
       "cache_rel_path": "architect/99. TECHNOLOGY.md",
-      "modifiedTime": "2026-12-12T15:10:13.827Z"
+      "modifiedTime": "2026-12-19T12:19:40.285Z"
     },
     {
       "queue_id": "Q-280",
@@ -4223,7 +4223,7 @@
         "mechanics"
       ],
       "cache_rel_path": "architect/technology/core/99.Tech.Levels.md",
-      "modifiedTime": "2026-12-11T10:57:35.600Z"
+      "modifiedTime": "2026-12-13T11:51:40.950Z"
     },
     {
       "queue_id": "Q-281",
@@ -4251,7 +4251,7 @@
         "mechanics"
       ],
       "cache_rel_path": "architect/technology/core/06.AetheriumAndAetherite.md",
-      "modifiedTime": "2026-12-11T11:03:23.347Z"
+      "modifiedTime": "2026-12-13T11:51:48.901Z"
     },
     {
       "queue_id": "Q-283",
@@ -4279,7 +4279,7 @@
         "architecture"
       ],
       "cache_rel_path": "architect/technology/architecture/99.Tech.Architecture.ForgeProtocol.md",
-      "modifiedTime": "2026-12-11T11:06:50.713Z"
+      "modifiedTime": "2026-12-18T12:20:01.196Z"
     },
     {
       "queue_id": "Q-285",
@@ -4293,7 +4293,7 @@
         "architecture"
       ],
       "cache_rel_path": "architect/technology/architecture/99.Tech.Architecture.ComponentCatalog.md",
-      "modifiedTime": "2026-12-11T15:55:52.459Z"
+      "modifiedTime": "2026-12-18T12:21:57.685Z"
     },
     {
       "queue_id": "Q-286",
@@ -4307,7 +4307,7 @@
         "architecture"
       ],
       "cache_rel_path": "architect/technology/architecture/99.Tech.Architecture.MobileAndVFT.md",
-      "modifiedTime": "2026-12-12T15:11:06.695Z"
+      "modifiedTime": "2026-12-18T12:26:37.984Z"
     },
     {
       "queue_id": "Q-287",
@@ -4321,7 +4321,7 @@
         "architecture"
       ],
       "cache_rel_path": "architect/technology/architecture/99.Tech.Architecture.ExamplesAndSkins.md",
-      "modifiedTime": "2026-12-11T16:03:34.186Z"
+      "modifiedTime": "2026-12-18T12:27:48.355Z"
     },
     {
       "queue_id": "Q-288",
@@ -4335,7 +4335,7 @@
         "armoring"
       ],
       "cache_rel_path": "architect/technology/armor/99.Tech.Armor.DesignAndCatalog.md",
-      "modifiedTime": "2026-12-12T15:02:52.368Z"
+      "modifiedTime": "2026-12-19T13:01:13.259Z"
     },
     {
       "queue_id": "Q-289",
@@ -4433,7 +4433,7 @@
         "mecha"
       ],
       "cache_rel_path": "architect/technology/mecha/99.Tech.Mecha.ForgeProtocol.md",
-      "modifiedTime": "2026-12-12T15:12:43.614Z"
+      "modifiedTime": "2026-12-18T12:19:16.156Z"
     },
     {
       "queue_id": "Q-296",
@@ -4447,7 +4447,7 @@
         "mecha"
       ],
       "cache_rel_path": "architect/technology/mecha/99.Tech.Mecha.ComponentsAndWeapons.md",
-      "modifiedTime": "2026-12-11T20:37:57.850Z"
+      "modifiedTime": "2026-12-18T12:18:52.561Z"
     },
     {
       "queue_id": "Q-297",
@@ -4461,7 +4461,7 @@
         "mecha"
       ],
       "cache_rel_path": "architect/technology/mecha/99.Tech.Mecha.AutomataAndGear.md",
-      "modifiedTime": "2026-12-12T15:13:11.197Z"
+      "modifiedTime": "2026-12-13T11:52:58.271Z"
     },
     {
       "queue_id": "Q-298",
@@ -4475,7 +4475,7 @@
         "weaponry"
       ],
       "cache_rel_path": "architect/technology/weaponry/99.Tech.Weaponry.ForgeProtocol.md",
-      "modifiedTime": "2026-12-12T15:04:39.516Z"
+      "modifiedTime": "2026-12-19T13:19:34.406Z"
     },
     {
       "queue_id": "Q-299",
@@ -4513,7 +4513,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "architect/schemas/99.Schema.EquipmentAndWeaponry.md",
-      "modifiedTime": "2026-12-12T15:21:00.683Z"
+      "modifiedTime": "2026-12-13T11:55:07.495Z"
     },
     {
       "queue_id": "Q-302",
@@ -4525,7 +4525,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "architect/schemas/99.Schema.MechaAndAutomata.md",
-      "modifiedTime": "2026-12-12T15:21:39.252Z"
+      "modifiedTime": "2026-12-18T12:27:37.560Z"
     },
     {
       "queue_id": "Q-303",
@@ -4537,7 +4537,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "architect/schemas/99.Schema.ArchitectureAndBase.md",
-      "modifiedTime": "2026-12-11T14:32:49.866Z"
+      "modifiedTime": "2026-12-18T12:28:18.253Z"
     },
     {
       "queue_id": "Q-304",
@@ -4561,7 +4561,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "architect/schemas/99.Schema.BastionLinterAndValidator.md",
-      "modifiedTime": "2026-12-12T15:41:17.836Z"
+      "modifiedTime": "2026-12-19T12:28:05.727Z"
     },
     {
       "queue_id": "Q-306",
@@ -4573,7 +4573,7 @@
       "plane_a_visibility": "public",
       "plane_b_datasets": [],
       "cache_rel_path": "00.00 MASTER CODEX INDEX.md",
-      "modifiedTime": "2026-12-12T18:43:38.078Z"
+      "modifiedTime": "2026-12-19T12:20:06.026Z"
     },
     {
       "queue_id": "Q-307",
@@ -4598,6 +4598,20 @@
       "plane_b_datasets": [],
       "cache_rel_path": "00.00 README.md",
       "modifiedTime": "2026-12-12T18:41:06.790Z"
+    },
+    {
+      "queue_id": "Q-309",
+      "gdoc_id": "1QMAmFnRAZSKxAeq-nckUQ4i7jLcnD_0FB1jTB7eMvYg",
+      "name": "99.Tech.Materials",
+      "canonical_path": "architect/technology/core/99.Tech.Materials",
+      "volume": "architect",
+      "plane_a_category": "technology-forge",
+      "plane_a_visibility": "public",
+      "plane_b_datasets": [
+        "mechanics"
+      ],
+      "cache_rel_path": "architect/technology/core/99.Tech.Materials.md",
+      "modifiedTime": "2026-12-19T13:14:02.541Z"
     }
   ]
 }

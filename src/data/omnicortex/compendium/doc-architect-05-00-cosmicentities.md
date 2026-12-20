@@ -16,7 +16,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["gazetteer","core-rules","source-of-truth","bestiary","05.00.cosmicentities","mechanics"]
-updatedAt: "2026-12-13T11:10:31.213Z"
+updatedAt: "2026-12-20T07:56:34.968Z"
 costs:
   bp: 0
   credits: 0

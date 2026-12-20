@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","planetary","99.planetary.hazardsandencounters","matrix"]
-updatedAt: "2026-12-13T11:10:31.255Z"
+updatedAt: "2026-12-20T07:56:34.998Z"
 costs:
   bp: 0
   credits: 0

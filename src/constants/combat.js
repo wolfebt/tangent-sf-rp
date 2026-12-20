@@ -310,10 +310,10 @@ export const MECHA_PROPULSION = [
 
 export const MECHA_WEAPONS = [
   // Kinetic (Ballistic / Missile)
-  { id: 'vulcan_minigun', name: 'Vulcan Minigun', category: 'Kinetic', tl: 3, dc: 15, dcMod: 15, mounts: 1, baseDamage: '2d10', damageType: 'Ballistic', baseRange: '2,000 ft', notes: 'Auto-Fire, Anti-Infantry' },
+  { id: 'vulcan_minigun', name: 'Rotary Autocannon (Light)', category: 'Kinetic', tl: 3, dc: 15, dcMod: 15, mounts: 1, baseDamage: '2d10', damageType: 'Ballistic', baseRange: '2,000 ft', notes: 'Auto-Fire, Anti-Infantry' },
   { id: 'light_autocannon', name: 'Light Autocannon', category: 'Kinetic', tl: 3, dc: 18, dcMod: 18, mounts: 2, baseDamage: '3d10', damageType: 'Ballistic', baseRange: '3,000 ft', notes: 'Burst Fire' },
   { id: 'atgm_pod', name: 'ATGM Missile Pod', category: 'Kinetic', tl: 3, dc: 18, dcMod: 18, mounts: 2, baseDamage: '4d8', damageType: 'Explosive', baseRange: '1 Mile', notes: 'Homing, Ammo: 4' },
-  { id: 'heavy_railgun', name: 'Heavy Railgun', category: 'Kinetic', tl: 3, dc: 25, dcMod: 25, mounts: 4, baseDamage: '4d10', damageType: 'Kinetic', baseRange: '2 Miles', notes: 'Penetration (Ignores 10 DR)' },
+  { id: 'heavy_railgun', name: 'Heavy Railgun', category: 'Kinetic', tl: 3, dc: 25, dcMod: 25, mounts: 4, baseDamage: '4d10', damageType: 'Kinetic', baseRange: '2 Miles', basePenetration: 10, notes: 'Penetration (Base Pen 10 x Scale)' },
   { id: 'siege_howitzer', name: 'Siege Howitzer', category: 'Kinetic', tl: 2, dc: 20, dcMod: 20, mounts: 5, baseDamage: '5d10', damageType: 'Explosive', baseRange: '5 Miles', notes: 'Arcing Fire (Indirect)' },
   { id: 'mac_cannon', name: 'MAC Cannon', category: 'Kinetic', tl: 4, dc: 30, dcMod: 30, mounts: 6, baseDamage: '6d10', damageType: 'Kinetic', baseRange: 'Line of Sight', notes: 'Structure Killer' },
   { id: 'mass_driver', name: 'Mass Driver (Titan)', category: 'Kinetic', tl: 4, dc: 40, dcMod: 40, mounts: 10, baseDamage: '10d10', damageType: 'Kinetic', baseRange: 'Orbital', notes: 'Capital / Orbital Siege' },
@@ -329,25 +329,25 @@ export const MECHA_WEAPONS = [
   { id: 'hydraulic_ram', name: 'Hydraulic Siege Ram', category: 'Melee', tl: 2, dc: 12, dcMod: 12, mounts: 1, baseDamage: '2d8', damageType: 'Bludgeon', baseRange: 'Touch', notes: 'Knockback, x2 dmg to structures' },
   { id: 'harvester_saw', name: 'Industrial Harvester Saw', category: 'Melee', tl: 2, dc: 15, dcMod: 15, mounts: 2, baseDamage: '3d10', damageType: 'Slashing', baseRange: 'Touch', notes: 'Sundering (Destroys Armor)' },
   { id: 'vibro_cleaver', name: 'Vibro-Cleaver', category: 'Melee', tl: 3, dc: 20, dcMod: 20, mounts: 2, baseDamage: '4d8', damageType: 'Slashing', baseRange: 'Reach', notes: 'High Crit Range (19-20)' },
-  { id: 'thermal_lance', name: 'Thermal Lance (Pile Bunker)', category: 'Melee', tl: 3, dc: 22, dcMod: 22, mounts: 2, baseDamage: '5d10', damageType: 'Piercing', baseRange: 'Touch', notes: 'Single Shot spike, penetration' },
+  { id: 'thermal_lance', name: 'Thermal Lance (Pile Bunker)', category: 'Melee', tl: 3, dc: 22, dcMod: 22, mounts: 2, baseDamage: '5d10', damageType: 'Piercing', baseRange: 'Touch', basePenetration: 10, notes: 'Single Shot spike, Penetration (Base Pen 10 x Scale)' },
   { id: 'arc_whip', name: 'Arc-Whip', category: 'Melee', tl: 4, dc: 25, dcMod: 25, mounts: 1, baseDamage: '3d8', damageType: 'Slashing', baseRange: '30 ft', notes: 'Entangle / Trip vehicles' },
-  { id: 'plasma_saber', name: 'Plasma Beam Saber', category: 'Melee', tl: 4, dc: 28, dcMod: 28, mounts: 2, baseDamage: '5d8', damageType: 'Energy', baseRange: 'Reach', notes: 'Penetrating (Ignores 10 DR)' },
+  { id: 'plasma_saber', name: 'Plasma Beam Saber', category: 'Melee', tl: 4, dc: 28, dcMod: 28, mounts: 2, baseDamage: '5d8', damageType: 'Energy', baseRange: 'Reach', basePenetration: 10, notes: 'Penetrating (Base Pen 10 x Scale)' },
   { id: 'grav_hammer', name: 'Grav-Hammer', category: 'Melee', tl: 5, dc: 35, dcMod: 35, mounts: 3, baseDamage: '6d10', damageType: 'Force', baseRange: 'Reach', notes: 'Knockback and AoE Shockwave' }
 ];
 
 export const MECHA_ARMOR_TYPES = [
-  { id: 'steel_plate', name: 'Industrial Steel Plate', category: 'Physical', tl: 2, dcMod: 2, baseMountMult: 1, dr: 5, effect: 'DR 5' },
-  { id: 'ceramic_comp', name: 'Ceramic Composite Plating', category: 'Physical', tl: 3, dcMod: 8, baseMountMult: 2, dr: 10, effect: 'DR 10' },
-  { id: 'reactive_armor', name: 'Reactive Explosive Armor', category: 'Physical', tl: 3, dcMod: 10, baseMountMult: 1, dr: 15, effect: 'DR 15 (Ablative vs Kinetic)' },
-  { id: 'nanocarbon_weave', name: 'Nanocarbon Weave Armor', category: 'Physical', tl: 4, dcMod: 15, baseMountMult: 1, dr: 15, effect: 'DR 15 (Lightweight)' },
-  { id: 'adamantine_plate', name: 'Adamantine / Neutronium Plate', category: 'Physical', tl: 5, dcMod: 25, baseMountMult: 4, dr: 30, effect: 'DR 30 (Superheavy)' },
-  { id: 'deflector_screen', name: 'Deflector Screen (Ray Shield)', category: 'Shield', tl: 3, dcMod: 12, baseMountMult: 2, dr: 10, effect: 'DR 10 vs Energy only' },
-  { id: 'kinetic_barrier', name: 'Kinetic Barrier Shield', category: 'Shield', tl: 4, dcMod: 15, baseMountMult: 2, dr: 10, effect: 'DR 10 vs Physical only' },
-  { id: 'omnishield', name: 'Omnishield Generator', category: 'Shield', tl: 4, dcMod: 20, baseMountMult: 3, dr: 15, effect: 'DR 15 vs All damage types' },
-  { id: 'hardlight_hex', name: 'Hard-Light Hex Shield', category: 'Shield', tl: 5, dcMod: 25, baseMountMult: 3, dr: 20, effect: 'DR 20 + Regenerates each turn' },
+  { id: 'steel_plate', name: 'Industrial Steel Plate', category: 'Physical', tl: 2, dcMod: 2, baseMountMult: 1, dr: 5, isClassAEnvelope: true, effect: 'DR 5 x Scale' },
+  { id: 'ceramic_comp', name: 'Ceramic Composite Plating', category: 'Physical', tl: 3, dcMod: 8, baseMountMult: 2, dr: 10, isClassAEnvelope: true, effect: 'DR 10 x Scale' },
+  { id: 'reactive_armor', name: 'Reactive Explosive Armor', category: 'Physical', tl: 3, dcMod: 10, baseMountMult: 1, dr: 15, isClassAEnvelope: true, effect: 'DR 15 x Scale (Ablative vs Kinetic)' },
+  { id: 'nanocarbon_weave', name: 'Nanocarbon Weave Armor', category: 'Physical', tl: 4, dcMod: 15, baseMountMult: 1, dr: 15, isClassAEnvelope: true, effect: 'DR 15 x Scale (Lightweight)' },
+  { id: 'adamantine_plate', name: 'Adamantine / Neutronium Plate', category: 'Physical', tl: 5, dcMod: 25, baseMountMult: 4, dr: 30, isClassAEnvelope: true, effect: 'DR 30 x Scale (Superheavy)' },
+  { id: 'deflector_screen', name: 'Deflector Screen (Ray Shield)', category: 'Shield', tl: 3, dcMod: 12, baseMountMult: 2, dr: 10, isClassAEnvelope: true, effect: 'DR 10 x Scale vs Energy only (MP = 5 x Scaled DR)' },
+  { id: 'kinetic_barrier', name: 'Kinetic Barrier Shield', category: 'Shield', tl: 4, dcMod: 15, baseMountMult: 2, dr: 10, isClassAEnvelope: true, effect: 'DR 10 x Scale vs Physical only (MP = 5 x Scaled DR)' },
+  { id: 'omnishield', name: 'Omnishield Generator', category: 'Shield', tl: 4, dcMod: 20, baseMountMult: 3, dr: 15, isClassAEnvelope: true, effect: 'DR 15 x Scale vs All damage types (MP = 5 x Scaled DR)' },
+  { id: 'hardlight_hex', name: 'Hard-Light Hex Shield', category: 'Shield', tl: 5, dcMod: 25, baseMountMult: 3, dr: 20, isClassAEnvelope: true, effect: 'DR 20 x Scale + Regenerates each turn (MP = 5 x Scaled DR)' },
   { id: 'stealth_coat', name: 'Radar-Absorbent Stealth Coating', category: 'Specialty', tl: 3, dcMod: 10, baseMountMult: 0, dr: 0, effect: '+4 Stealth vs radar/sensors' },
   { id: 'thermal_dispersion', name: 'Thermal Dispersion Coating', category: 'Specialty', tl: 3, dcMod: 8, baseMountMult: 0, dr: 0, effect: '+4 Stealth vs IR/thermal scans' },
-  { id: 'psionic_ward', name: 'Psionic Ward Lattice', category: 'Specialty', tl: 4, dcMod: 18, baseMountMult: 1, dr: 10, effect: 'DR 10 vs Psionic and Magic attacks' }
+  { id: 'psionic_ward', name: 'Psionic Ward Lattice', category: 'Specialty', tl: 4, dcMod: 18, baseMountMult: 1, dr: 10, isClassAEnvelope: true, effect: 'DR 10 x Scale vs Psionic and Magic attacks' }
 ];
 
 export const MECHA_MODULES = [

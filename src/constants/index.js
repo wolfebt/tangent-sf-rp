@@ -8,3 +8,4 @@ export * from './vehicles.js';
 export * from './species.js';
 export * from './combat.js';
 export * from './worldbuilding.js';
+export * from './materials.js';

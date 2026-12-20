@@ -806,6 +806,110 @@
           "default": "MASTER"
         }
       }
+    },
+    "material_profile": {
+      "type": "object",
+      "description": "LAW-62 / RIP-104 RHA Structural Material Calibration, Geometric Scaling & Weapon Substrate Profile (99.Tech.Materials Q-309)",
+      "required": [
+        "i_dr"
+      ],
+      "properties": {
+        "material_name": {
+          "type": "string"
+        },
+        "i_dr": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Normalized Penetration Index relative to 1.00 in / 25.4 mm RHA Hard Steel (1.00)"
+        },
+        "i_s": {
+          "type": "number",
+          "minimum": 0,
+          "default": 1.0,
+          "description": "Normalized Structure Index relative to 1.00 in x 10 sq ft RHA Hard Steel panel (1.00)"
+        },
+        "thickness_in": {
+          "type": "number",
+          "minimum": 0,
+          "default": 1.0
+        },
+        "area_sqft": {
+          "type": "number",
+          "minimum": 0,
+          "default": 10.0
+        },
+        "density_ratio_rha": {
+          "type": "number",
+          "minimum": 0,
+          "default": 1.0,
+          "description": "Material density relative to RHA Steel (7.85 g/cm3 = 1.00x); >= 1.90x grants +2 Density_Pen_Bonus"
+        },
+        "dr_tangent": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "round(20 x I_DR x t^0.75)"
+        },
+        "arch_base_plating_dr": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "round(5 x I_DR) before Footprint Scale Multiplier (LAW-61)"
+        },
+        "sp_homogeneous": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "round(20 x I_S x (A / 10)^(1/3) x t^(1/3))"
+        },
+        "sp_unliving": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "round(0.50 x sp_homogeneous)"
+        },
+        "broken_threshold_sp": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "floor(0.50 x max SP); below this threshold effective DR is halved"
+        },
+        "cover_dr_penetration": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "dr_tangent + floor(sp_homogeneous / 4)"
+        },
+        "base_mat_pen": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "max(0, round(3 x log2(I_DR)))"
+        },
+        "density_pen_bonus": {
+          "type": "integer",
+          "enum": [0, 2],
+          "description": "+2 if density_ratio_rha >= 1.90 (15.0+ g/cm3)"
+        },
+        "total_mat_pen": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "base_mat_pen + density_pen_bonus"
+        },
+        "edge_upgrade_pen": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "innate_type_pen": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "ammo_pen": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "total_pen": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "innate_type_pen + max(total_mat_pen, edge_upgrade_pen) + ammo_pen"
+        }
+      }
     }
   }
 }

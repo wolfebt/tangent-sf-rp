@@ -8,14 +8,14 @@ isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 35
+order: 36
 perspective: "architect"
 entry_type: "Tech Matrix (equipment)"
 tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","technology","99.tech.equipment.framework","matrix"]
-updatedAt: "2026-12-13T11:10:31.288Z"
+updatedAt: "2026-12-20T07:56:35.036Z"
 costs:
   bp: 0
   credits: 0

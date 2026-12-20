@@ -8,14 +8,14 @@ isMasterDoc: false
 masterDocId: "doc-architect-99-technology"
 category: "architect_matrix"
 parent: "doc-architect-99-technology"
-order: 40
+order: 41
 perspective: "architect"
 entry_type: "Tech Matrix (architecture)"
 tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","technology","99.tech.architecture.forgeprotocol","matrix"]
-updatedAt: "2026-12-13T11:10:31.277Z"
+updatedAt: "2026-12-20T07:56:35.023Z"
 costs:
   bp: 0
   credits: 0
@@ -157,7 +157,7 @@ Multi-story towers multiply ground-floor capacity and structural integrity while
 
 ## ***III. ERA MATERIALS, FORCE FIELD MP & TECHNOLOGICAL SUB-STRATA (TL 0 – TL 5\)***
 
-A structure's **Tech Level (TL)** governs its hull durability, SP multiplier, passive utility traits, and shield integration:
+A structure's **Tech Level (TL)** governs its hull durability, SP multiplier, passive utility traits, and shield integration. In alignment with **LAW-61 (RIP-103)**, bare unarmored civil architecture is clearly distinguished from military fortification: bare building walls use flat unscaled **Bare Civil Shell DR** (TL 0: DR 2, TL 1: DR 6, TL 2: DR 8, TL 3: DR 12, TL 4: DR 18, TL 5: DR 25—designed to stop personal small arms), whereas installing military Physical Hull Plating from [99.Tech.Architecture.ComponentCatalog](https://docs.google.com/document/d/1gLi3qVQtOu-hiAYWBOo29byxAE-MOT-AiIzvIGuEBUM/edit) (Q-285, Section II.A) grants **Scaled Hull DR \= Base Plating DR x Footprint Scale Multiplier** (replacing flat Civil Shell DR whenever higher). Under **Multi-Story Surface-Area Envelope Scaling (Stories \> 1\)**, wall and shield thickness (Scaled Hull DR and Scaled Field DR) scales strictly by Footprint Scale Multiplier (taller buildings do not gain thicker walls), whereas Envelope Mount Cost, Shield MP, Shield Regen, and Class A Envelope Credit Cost multiply by Stories (**Envelope Scale \= Footprint Scale x Stories**), keeping Mount utilization, Credit cost, and Shield MP proportional to multi-story SP (**Footprint Base SP x Stories x Frame x TL Mult**):
 
 * 
 
@@ -170,7 +170,7 @@ A structure's **Tech Level (TL)** governs its hull durability, SP multiplier, pa
 | **TL 4** | **Stellar Age** (Nanocarbon, smart-fabrics, sintered [Psycholith](https://docs.google.com/document/d/1lOBcTRMX_juF9AZLIsj9xHv8h8CDf5sMwxWXDjJJpJ8/edit)) | **DR 30** (Civil Smart-Glass DR 18\) | **x3.00** | **\+5 CR** | **Self-Repairing (1 SP/hour)**, repulsorlift foundations, and Force Field mastery (**MP \= 5 x Field DR**; 30 MP brig, 100+ MP/Mount, 1,000+ MP/Module; **5 MP/round** default TL 4+ unbreached regen per LAW-51). |
 | **TL 5** | **Galactic Age** ([Quantum Wellstone Polymatter](https://docs.google.com/document/d/1tLFg8RxtNezcMYgzMuXzUtd3v_Gl12evW-nOsJVA8QE/edit), Hard-Light) | **DR 50+** (Civil Psycho-Crystal DR 25 Adaptive) | **x5.00** | **\+10 CR** | **Morphic / Weightless:** Free-Action interior geometry shifts, mass projection, and dimensional compression. |
 
-* **Bulwark Fortification Upgrade:** Any chassis may sacrifice **\-10 percent of Base Modules** for reinforced structural bulkheads granting **\+20 percent Base SP** and **\+5 Hull DR**.
+* **Bulwark Fortification Upgrade:** Any chassis may sacrifice **\-10 percent of Base Modules** for reinforced structural bulkheads granting **\+20 percent Base SP** and **\+5 x Footprint Scale Hull DR**.
 
 ## ***IV. PLANETARY & ENVIRONMENTAL CONSTRUCTION MODIFIERS***
 
@@ -185,7 +185,7 @@ Local planetary conditions ([99.Planetary.AstrophysicsAndGeophysics](https://doc
 
 ### ***A. HIGHEST COMPLEXITY RULE CONTRASTED WITH DISCONNECTED MODULE VALUATION***
 
-Mundane interior facilities (barracks, cargo holds, mess halls, basic generators) **never** add cumulative CR onto a building's Footprint/Height CR—their complexity is absorbed into the chassis budget (and post-construction mundane additions pay simple additive **Disconnected Module Valuation**). However, installing a specialized high-CR component whose individual CR exceeds the building's adjusted CR (such as a **CR 35 Pinnacle** Holodeck or **CR 30 Grand Master** Aetherite Core inside a **CR 22** house) raises the host structure's overall Base CR to match the **single highest-CR installed component**.
+Under **LAW-60** and **LAW-61 Unified Cross-Forge Valuation**, the legacy pre-LAW-60 "Initial Build Absorption" rule is retired: initial blueprints and post-construction retrofits follow identical deterministic accounting. The physical host structure establishes its overall chassis complexity via **Host Shell CR \= max(Adjusted Shell CR, Highest Installed Component CR)**, paired with **Disconnected Component Credit Summation**. **Class A Hull-Envelope systems** (Physical Hull Plating, Energy Shields, Psionic Ward Lattices, and Starship FTL Drives) sum onto Host Shell Value at **Standalone x1 EUFT Credit Value x Envelope Scale (Footprint Scale x Stories)**, while **Class B** discrete hardpoints (weapons, sensors, active countermeasures) and **Disconnected Interior Modules** (mundane rooms, clinics, laboratories, barracks) sum at **1x Standalone EUFT Credit Value** on both initial builds and retrofits.
 
 ### ***B. MASTERCRAFTING, SPATIAL UDU COMPRESSION & LAW-12 SIEGE REPAIR***
 
@@ -225,7 +225,7 @@ Polities cultivating living biological architecture—principally the [Auluran C
 2. **Sustenance (Weekly Nutrient Irrigation):** Heavy defensive bio-emplacements must be irrigated with Nutrient Solution **once per week** or degrade into the Starving / Dilapidated condition.  
 3. **Bio-Repair (Canonical 1.07 Skills):** Living structural trauma is healed via **Medicine**, **Knowledge (Nature)**, or **Knowledge (Science — Xenobiology)** ([1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit)) rather than mechanical engineering; a healthy bonded Overseer sustains automatic regeneration of **1 SP per hour**.  
 * **Signature Factional Bio-Architectural & Crystalline Innovations:**  
-  * **Empathic Walls (Auluran Clans):** Reactive living dermis adapts when struck by directed energy, granting **\+5 DR** to the exterior hull against that specific energy damage type for the remainder of the Scene or Siege.  
+  * **Empathic Walls (Auluran Clans):** Reactive living dermis adapts when struck by directed energy, granting **\+5 x Footprint Scale DR** to the exterior hull against that specific energy damage type for the remainder of the Scene or Siege.  
   * **Chorist Hub (Auluran Clans):** Grown neural-graft transceiver module enabling the bonded Overseer to maintain Telepathy across a **10 mi / 16 km radius** (LAW-25).  
   * **Sunglass Canopies (**[Alterian Enclave](https://docs.google.com/document/d/17-CTQxml7oAbm1H0yNez1RvcUBWjI9PoEZppXBXcv8I/edit)): Crystalline roofs grown from fused silica and coherent light acting as a high-yield solar/Resonance capacitor that recharges internal energy reserves automatically.  
   * **Hive-Resin (Kitin Collective):** Secreted organic bio-resin lighter than plasteel (2.5x organic bio-structure scaling on dedicated Hive spires) and self-sealing; acoustic dampening grants **\+2 to Stealth** for occupants operating inside.
@@ -252,11 +252,11 @@ Reservoirs of picotech smart-sand or superatomic fluid metal ([06.PolyMatterAndP
 | **Palatial** | Dynastic keeps, megacorp headquarters | Fortified luxury, ceremonial halls, and redundant utility grids | **\+8 CR** |
 
 3. **Step 3 — Core Infrastructure (0 UDU Free Baseline):** Every building automatically includes **Primary Foundation** (slab, deep pilings, or grav-anchors), **Basic Access** (corridors, stairs, standard doors, and 6–12 in / 15–30 cm utility ducts), and **Basic Utility Grid** (ambient lighting, HVAC climate control, plumbing; plus free hermetic seals at **TL 3+**) at **0 Module cost**.  
-4. **Step 4 — Facilities, Hardpoints & Mitigation Order (LAW-03, LAW-51, & LAW-53):** Allocate Total Modules to room-scale Facilities (from [99.Tech.Architecture.ComponentCatalog](https://docs.google.com/document/d/1gLi3qVQtOu-hiAYWBOo29byxAE-MOT-AiIzvIGuEBUM/edit)) and partition remaining Modules (**1 Module \= 10 Mounts**) into Structural Armor, Force Field Emitters, Defense Turrets, and Sensors. Active architectural **Layer 2 Force Fields** absorb raw incoming damage in **Matrix Points (MP \= 5 x Field DR)** ahead of physical hull plating; overlapping physical hull plates on the same structural shell apply only the **highest individual hull plate DR**, whereas Operators fighting inside structures apply personal **Cross-Domain Diminishing Returns Armor Stacking** (**Effective Stacked DR \= Highest\_Domain\_DR \+ sum\[ceil(Additional\_Domain\_DR / 5)\]**).  
+4. **Step 4 — Facilities, Hardpoints & Mitigation Order (LAW-03, LAW-51, LAW-53, & LAW-61):** Allocate Total Modules to room-scale Facilities (from [99.Tech.Architecture.ComponentCatalog](https://docs.google.com/document/d/1gLi3qVQtOu-hiAYWBOo29byxAE-MOT-AiIzvIGuEBUM/edit)) and partition remaining Modules (**1 Module \= 10 Mounts**) into Structural Armor, Force Field Emitters, Defense Turrets, and Sensors. Exterior shells utilize either flat **Bare Civil Shell DR (DR 2–25)** or military **Scaled Hull DR \= Base Plating DR x Footprint Scale**. Active architectural **Layer 2 Force Fields** absorb raw incoming damage in **Matrix Points (MP \= 5 x Scaled Field DR x Stories \= 5 x Base Field DR x Footprint Scale x Stories)**, where **Scaled Field DR \= Base Field DR x Footprint Scale** and **Shield Regen \= Base Regen x Footprint Scale x Stories** ahead of physical hull plating; overlapping physical hull plates on the same structural shell apply only the **highest individual hull plate DR**, whereas Operators fighting inside structures apply personal **Cross-Domain Diminishing Returns Armor Stacking** (**Effective Stacked DR \= Highest\_Domain\_DR \+ sum\[ceil(Additional\_Domain\_DR / 5)\]**).  
 5. **Step 5 — Finalization, Base\_5\_CR Valuation & Civil Productivity Engine (LAW-08 & LAW-56):**  
    * **Final Craft CR:** **Max(Footprint CR \+ Height Mod \+ TL CR Mod \+ Frame Mod \+ Environment Mod \+ Compression/Meta Mods, Highest Installed Component CR)** (mundane interior additions use additive Disconnected Module Valuation).  
    * **Final Structure Points (SP):** **Base Footprint SP x Stories x Frame SP Mod x Tech Level SP Multiplier** (+20 percent Base SP if Bulwark-upgraded).  
-   * **Credit Value & Target Productivity Points (PP):** **Base\_5\_CR \= floor(Final CR / 5\) x 5**; **Target PP \= Credit Value \= round(10 x 4^\[Base\_5\_CR / 5\] x MicroMod)** (50 percent Pristine Materials; 10 percent Scavenged Scrap requiring 5x raw scrap mass; \+20 percent Mobile Chassis Tax if mobile; 2 percent annual upkeep).  
+   * **Credit Value & Target Productivity Points (PP) (LAW-60 & LAW-61 Unified Cross-Forge Valuation):** **Base\_5\_CR \= floor(Host Shell CR / 5\) x 5**; **Host Shell Credit Value \= round(10 x 4^\[Base\_5\_CR / 5\] x MicroMod)**; **Total Building Credit Value \= Host Shell Value \+ sum(Class B & Disconnected Modules at 1x Standalone Value) \+ sum(Class A Hull-Envelope Systems at 1x Standalone Value x Footprint Scale x Stories)**; **Target PP \= Total Building Credit Value** (50 percent Pristine Materials; 10 percent Scavenged Scrap requiring 5x raw scrap mass; \+20 percent Mobile Chassis Tax if mobile; 2 percent annual upkeep).  
    * **Daily Construction Progress (PP) & Labor Pools:** **Daily Progress (PP) \= (Craft Check Result \- 10\) x Tool Tier Multiplier x Crew Size** via **Vocation (Architect)** or **Vocation (Engineer)**. Solitary crafters working without an industrial crew are capped at **Vocation Skill Rank x 100 PP/day**, whereas organized civil construction crews unlock full industrial multipliers once minimum crew thresholds (**10 workers** at Tier 3; **100 workers** at Tier 5\) are met:
 
 | Tech Tier | Tools & Civil Labor Pool Required | PP Multiplier | Narrative & Operational Equivalent |

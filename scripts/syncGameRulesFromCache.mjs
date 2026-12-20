@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * @file syncGameRulesFromCache.mjs
- * @description Synchronizes all 309 active SSOT v6.309 Markdown documents from
+ * @description Synchronizes all 310 active SSOT v6.310 Markdown documents from
  * `.cache/compendium_raw/` (driven by `scripts/compendiumManifest.json`) into
  * `docs/game_rules/**`, purges obsolete pre-v6 Markdown files, refreshes vendored
  * schema validators in `docs/game_rules/architect/schemas/`, and optionally
@@ -23,7 +23,7 @@ export const MANIFEST_PATH = path.join(PROJECT_ROOT, 'scripts', 'compendiumManif
 export const CACHE_DIR = path.join(PROJECT_ROOT, '.cache', 'compendium_raw');
 export const GAME_RULES_DIR = path.join(PROJECT_ROOT, 'docs', 'game_rules');
 export const COMPENDIUM_SEED_PATH = path.join(PROJECT_ROOT, 'src', 'data', 'compendiumSeed.json');
-export const SSOT_VERSION = '6.309';
+export const SSOT_VERSION = '6.310';
 
 async function listMarkdownFilesRecursive(dir, base = dir) {
   const results = [];
@@ -236,7 +236,7 @@ async function main() {
   const publishFirestore = args.has('--publish-compendium-firestore');
 
   if (!publishFirestore) {
-    console.log('[1/2] Syncing 309 cached SSOT v6.309 docs into docs/game_rules/**...');
+    console.log('[1/2] Syncing 310 cached SSOT v6.310 docs into docs/game_rules/**...');
     const res = await syncGameRulesFromCache();
     console.log(
       `[COMPLETE] Wrote ${res.written} active .md files, removed ${res.removedCount} obsolete pre-v6 .md files, refreshed 2 schema files.`

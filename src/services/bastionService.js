@@ -196,7 +196,7 @@ export const getActiveAiTransportInfo = (explicitApiKey = '') => {
 };
 
 /**
- * Layer 0: Static Canonical SSOT v6.309 Physics, Modern Minimalist Voice & Strict Halt Prefix (KV-cache friendly, role-neutral).
+ * Layer 0: Static Canonical SSOT v6.310 Physics, Modern Minimalist Voice & Strict Halt Prefix (KV-cache friendly, role-neutral).
  */
 export const BASTION_STATIC_AXIOMS_PREFIX = TANGENT_AXIOMS_FULL;
 
@@ -2184,7 +2184,7 @@ ${
     ? 'Frame any player-facing guidance in direct 2nd-person ("you" / "your").'
     : 'Frame any Architect notes in partnered plural ("we" / "our").'
 }
-Canonical Rules Guardrails (SSOT v6.309):
+Canonical Rules Guardrails (SSOT v6.310):
 - Always use Challenge Rating (CR) — NEVER "DC". Always use Character Points (CP) and Award Points (AP, 1 AP = 1 CP) — NEVER "BP" or d20 mechanics.
 - Resolution: 2d10 + Skill Rank + Attribute Mod vs. CR (Defender wins ties; Unopposed baseline CR 15). Crits (Nat 20 = +10 roll + 2x base dice) do NOT automatically bypass Vitality (LAW-06).
 - Vitals, Skills & Pillars: Base 30 Vitality / 30 Health (60 SP Constructs / 320 SP FBC; zero Stamina pool scaling; STA/WIS Toughness down to 0; 6-layer mitigation incl. Shield MP = 5*Field DR). LAW-04: 60 Free Skill Ranks (60 SR) + 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation) + -1 CP on all Recommended Features; optional 80-CP Archetype guidance (LAW-58); LAW-59 40 CP * Stage Companion Capacity; LAW-60 Highest-Complexity + Disconnected Component Credits (+25% 0-Socket surcharge), Regime 1 Power Armor via Mecha Forge, TL5 2 CP floor; 0 KP Essence (Overchannel Burn = 2 unmitigated Vitality/pt, LAW-54). Use canonical 88 skills (Alertness, Athletics, Ballistic, Attune, Vocation).

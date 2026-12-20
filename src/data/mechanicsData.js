@@ -3,7 +3,7 @@
  * @description 100% CANONICAL Tangent SF RP BASTION Mechanics Rules Dataset
  * Strictly grounded in: docs/game_rules/operator/ (3.00 COMBAT.md, 1.00, 1.01, 1.10, 2.00, 4.00)
  * and docs/game_rules/architect/
- * Total Rules: 21
+ * Total Rules: 23
  */
 
 export const BASTION_MECHANICS_DATASET = [
@@ -34,7 +34,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.860Z"
+    "updatedAt": "2026-12-20T08:41:20.784Z"
   },
   {
     "id": "mech-combat-actions-by-skill-tier",
@@ -68,7 +68,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.861Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-combat-initiative",
@@ -92,7 +92,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.861Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-combat-edge-system",
@@ -125,7 +125,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.861Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-combat-damage-calculation",
@@ -157,7 +157,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.861Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-combat-called-shots-locations",
@@ -190,7 +190,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.861Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-combat-disabled-destroyed-thresholds",
@@ -218,7 +218,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.861Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-combat-mortality-state",
@@ -246,7 +246,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-scaling-14-tiers",
@@ -273,7 +273,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-economatrix-standard-curve",
@@ -299,7 +299,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-metaphysics-triad-casting",
@@ -331,7 +331,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-character-150cp-creation",
@@ -361,7 +361,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-companion-40cp-formula",
@@ -390,7 +390,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-vitals-30-30-60",
@@ -421,7 +421,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-karma-spending-actions",
@@ -452,7 +452,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-augmentations-body-alteration-tiers",
@@ -482,7 +482,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-mecha-vehicles-all-sorts",
@@ -514,7 +514,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-euft-micro-modifiers-productivity",
@@ -544,7 +544,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-law60-cross-forge-guardrails",
@@ -574,7 +574,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-udu-hierarchy-compression-garaging",
@@ -603,7 +603,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
   },
   {
     "id": "mech-archetype-80cp-chassis-and-cosmic-entities",
@@ -633,7 +633,68 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-13T11:29:37.862Z"
+    "updatedAt": "2026-12-20T08:41:20.786Z"
+  },
+  {
+    "id": "mech-law61-linear-scale-envelopes",
+    "title": "LAW-61 Linear Scale Multipliers & Multi-Story Architectural Envelopes (RIP-103)",
+    "category": "technology",
+    "citation": "docs/game_rules/00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-61 & docs/game_rules/architect/technology/architecture/99.Tech.Architecture.ForgeProtocol.md",
+    "summary": "Hull DR, Field DR, Shield MP, Regen, and Weapon Penetration scale linearly with Scale Multiplier (Thermal Lance Base Pen 10); multi-story structures scale Envelope Mounts, Shield MP, Regen, and Class A Credits by Footprint Scale x Stories.",
+    "mechanic_formula": "Scaled Hull/Field DR = Base DR * Scale | Mecha Shield MP = 5 * Scaled Field DR | Arch Shield MP = 5 * Scaled Field DR * Stories | Envelope Scale = Footprint Scale * Stories | Scaled Pen = Base Pen * Scale",
+    "rules_text": "Canonical LAW-61 / RIP-103 linear scaling rules across Tier 2 Mecha and Tier 3 Architecture:\n- Linear Armor, Shield & Penetration Scaling: Scaled Hull DR = Base Plating DR * Scale Multiplier (Medium x1 Power Armor stays 1x; sub-Medium drones round min 1 if Base DR > 0). Scaled Field DR = Base Field DR * Scale Multiplier; Mecha Shield MP = 5 * Scaled Field DR; Shield Regen = Base Regen * Scale Multiplier; Scaled Weapon Penetration = Base Pen * Scale Multiplier (Thermal Lance unified to Base Pen 10).\n- DR-shredding & Hull Buff Modifiers scale linearly (Heavy Particle Beam -2*Scale, Harvester Saw -2*Scale, Bulwark +5*Scale, Psionic Ward Lattice 10*Scale DR, VFT Bastion Mode +100% Scaled Hull DR).\n- Bare Civil Walls vs Military Plating: Bare unarmored building walls stay flat unscaled TL 0-5 Civil Shell DR (2 / 6 / 8 / 12 / 18 / 25); installed military Physical Hull Plating applies Base Plating DR * Footprint Scale whenever higher.\n- Multi-Story Envelope Scaling (Stories > 1): Wall and shield thickness scale strictly by Footprint Scale; Envelope Mounts, Shield MP (5 * Scaled Field DR * Stories), Regen, and Class A Envelope Credits multiply by Envelope Scale = Footprint Scale * Stories. Class A systems sum at Standalone EUFT * Envelope Scale on both initial builds and retrofits (Class B discrete hardpoints sum at 1x).",
+    "examples": [
+      "Huge (x5) Mecha with Nanocarbon Weave (Base DR 15) and Kinetic Barrier (Base DR 10): Hull DR 75, Shield DR 50, Shield MP 250, Heavy Railgun (Base Pen 10) Scaled Pen 50.",
+      "3-Story Gargantuan (x10) Citadel with Omnishield (Base DR 15): Shield DR 150, Envelope Scale 30, Shield MP = 5 * 150 * 3 = 2,250."
+    ],
+    "tags": [
+      "law-61",
+      "rip-103",
+      "scale multiplier",
+      "envelope scale",
+      "multi-story",
+      "shield mp",
+      "thermal lance",
+      "bare civil walls",
+      "class a credits",
+      "technology",
+      "rules",
+      "mechanics",
+      "bastion"
+    ],
+    "status": "approved",
+    "updatedAt": "2026-12-20T08:41:20.787Z"
+  },
+  {
+    "id": "mech-law62-special-materials-rha",
+    "title": "LAW-62 RHA Structural Calibration, Geometric Scaling & Special Weapon Substrates (Q-309)",
+    "category": "technology",
+    "citation": "docs/game_rules/architect/technology/core/99.Tech.Materials.md § I–V (Q-309) & 00.02 BASTION CORE FORMULAS & ERRATA ENGINE.md § LAW-62",
+    "summary": "All 59 structural materials and 32 weapon/ammo substrates anchor to 1.00 in (25.4 mm) RHA Hard Steel (DR_RHA = 20, alpha = 0.75, Arch Base Plating = round(5 * I_DR), S_RHA = 20 SP, beta = gamma = 1/3, Hyper-Dense +2 Pen >= 1.90x RHA).",
+    "mechanic_formula": "DR_Tangent(t) = round(20 * I_DR * t^0.75) | Arch Base Plating = round(5 * I_DR) | SP_Hom(A,t) = round(20 * I_S * (A/10)^(1/3) * t^(1/3)) | Total_Mat_Pen = max(0, round(3*log2(I_DR))) + (+2 if density >= 1.90x RHA) | Total_Pen = Innate + max(Total_Mat_Pen, Edge_Upgrade_Pen) + Ammo",
+    "rules_text": "Canonical LAW-62 / RIP-104 special materials physics anchored in 99.Tech.Materials (Q-309):\n- RHA Rosetta Stone: 1.00 in (25.4 mm) RHA Hard Steel (7.80-7.85 g/cm3) anchors I_DR = 1.00, I_S = 1.00, DR_RHA = 20, Arch Base Plating = 5 * I_DR (x Footprint Scale per LAW-61), and S_RHA = 20 SP per 10 sq ft panel.\n- Geometric Scaling: DR_Tangent(t) = round(20 * I_DR * t^0.75). SP_Homogeneous(A,t) = round(20 * I_S * (A/10)^(1/3) * t^(1/3)); SP_Unliving = round(0.50 * SP_Homogeneous). Broken Threshold = floor(0.50 * Max SP) halves DR. Cover_DR_Penetration = DR_Tangent(t) + floor(SP_Panel / 4).\n- Composite Synergy: Hard ceramic strike-face + ductile backing cancels Brittle/Ablative/Shatter tags without additive same-domain DR (LAW-03/53). Mosaic 50 x 50 mm tiling arrests crack propagation.\n- Weapon Penetration & Hyper-Dense Threshold: Base_Mat_Pen = max(0, round(3 * log2(I_DR))). Unified Hyper-Dense +2 Density_Pen_Bonus applies at >= 1.90x RHA (15.0+ g/cm3: Tungsten Carbide 1.99x, DU 2.43x, Superdense 2.00x [+8/+10], Bonded Superdense 2.25x [+11/+13], Neutronium 10.00x+ [+14/+16]). Stacking Cap: Total_Pen = Innate_Type_Pen + max(Total_Mat_Pen, Edge_Upgrade_Pen) + Ammo_Pen (x Scale at Tier 2; Force Fields remain immune per LAW-51).\n- Master Catalogs: 59 Structural Materials and 32 Weapon & Ammunition Substrates; LAW-36 Aramid Ballistic Weave replaces Earth trademark Kevlar.",
+    "examples": [
+      "1.00 in RHA Steel (I_DR=1.0, I_S=1.0, 10 sq ft): DR 20, Arch Base Plating 5, SP 20 (Unliving 10), Broken <10 SP, Cover_DR_Pen 25.",
+      "Superdense blade (I_DR=7.0, density 2.00x RHA, Edge_Upgrade_Pen 4, Innate 1, Ammo 2): Base_Mat_Pen 8 + Hyper-Dense 2 = 10; Total_Pen = 1 + max(10, 4) + 2 = 13."
+    ],
+    "tags": [
+      "law-62",
+      "rip-104",
+      "q-309",
+      "rha",
+      "special materials",
+      "hyper-dense",
+      "penetration stacking",
+      "aramid ballistic weave",
+      "59 materials",
+      "32 substrates",
+      "technology",
+      "rules",
+      "mechanics",
+      "bastion"
+    ],
+    "status": "approved",
+    "updatedAt": "2026-12-20T08:41:20.787Z"
   }
 ];
 

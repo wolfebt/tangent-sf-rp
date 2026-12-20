@@ -40,12 +40,12 @@ export const ARCHITECTURE_FRAME_TYPES = {
 };
 
 export const ARCHITECTURE_MATERIALS = {
-  0: { tl: 0, name: 'TL0: Wood, Stone & Hide (Stone Age)', dr: 5, spMult: 0.5, dcMod: -10, passive: 'Degrading: Hardness/DR 5, x0.50 SP Multiplier' },
-  1: { tl: 1, name: 'TL1: Brick & Iron-Beam Framing (Metal Age)', dr: 10, spMult: 0.75, dcMod: -5, passive: 'Steam/Coal power: Hardness/DR 10, x0.75 SP Multiplier' },
-  2: { tl: 2, name: 'TL2: Steel-Reinforced Concrete & Glass (Data Age)', dr: 15, spMult: 1.0, dcMod: -2, passive: 'Hydrocarbon/fission power: Hardness/DR 15, x1.0 SP Multiplier' },
-  3: { tl: 3, name: 'TL3: Plasteel & Duranium (Space Age)', dr: 20, spMult: 2.0, dcMod: 0, passive: 'Modular: Universal ports, fusion power, hermetic seals standard (DR 20, x2.0 SP)' },
-  4: { tl: 4, name: 'TL4: Smart-Fabric & Nanocarbon (Stellar Age)', dr: 30, spMult: 3.0, dcMod: 5, passive: 'Self-Repairing: Regens 1 SP/hour, repulsorlift foundations (DR 30, x3.0 SP)' },
-  5: { tl: 5, name: 'TL5: Polymatter & Hard-Light (Galactic Age)', dr: 50, spMult: 5.0, dcMod: 10, passive: 'Morphic / Weightless: Instant reconfiguration, dimensional compression (DR 50+, x5.0 SP)' }
+  0: { tl: 0, name: 'TL0: Wood, Stone & Hide (Stone Age)', dr: 5, bareCivilDr: 2, spMult: 0.5, dcMod: -10, passive: 'Degrading: Frame DR 5 (Bare Civil Wall DR 2), x0.50 SP Multiplier' },
+  1: { tl: 1, name: 'TL1: Brick & Iron-Beam Framing (Metal Age)', dr: 10, bareCivilDr: 6, spMult: 0.75, dcMod: -5, passive: 'Steam/Coal power: Frame DR 10 (Bare Civil Wall DR 6), x0.75 SP Multiplier' },
+  2: { tl: 2, name: 'TL2: Steel-Reinforced Concrete & Glass (Data Age)', dr: 15, bareCivilDr: 8, spMult: 1.0, dcMod: -2, passive: 'Hydrocarbon/fission power: Frame DR 15 (Bare Civil Wall DR 8), x1.0 SP Multiplier' },
+  3: { tl: 3, name: 'TL3: Plasteel & Duranium (Space Age)', dr: 20, bareCivilDr: 12, spMult: 2.0, dcMod: 0, passive: 'Modular: Universal ports, fusion power, hermetic seals standard (Frame DR 20, Bare Civil Wall DR 12, x2.0 SP)' },
+  4: { tl: 4, name: 'TL4: Smart-Fabric & Nanocarbon (Stellar Age)', dr: 30, bareCivilDr: 18, spMult: 3.0, dcMod: 5, passive: 'Self-Repairing: Regens 1 SP/hour, repulsorlift foundations (Frame DR 30, Bare Civil Wall DR 18, x3.0 SP)' },
+  5: { tl: 5, name: 'TL5: Polymatter & Hard-Light (Galactic Age)', dr: 50, bareCivilDr: 25, spMult: 5.0, dcMod: 10, passive: 'Morphic / Weightless: Instant reconfiguration, dimensional compression (Frame DR 50+, Bare Civil Wall DR 25, x5.0 SP)' }
 };
 
 export const ENVIRONMENTAL_MODIFIERS = {
@@ -67,26 +67,26 @@ export const MECHA_GARAGING_RULES = {
 // 9.1 Hardpoints: Armor Plating & Shields (Uses MOUNTS)
 export const ARCHITECTURE_HARDPOINTS_ARMOR = [
   // Physical Plating
-  { id: 'steel_plate', name: 'Industrial Steel Plate', category: 'Physical Plating', tl: 2, dc: 12, dr: 5, effect: 'DR 5', mountBaseMult: 1, description: '1 x Scale Modifier Mounts per layer' },
-  { id: 'ceramic_comp', name: 'Ceramic Composite Plating', category: 'Physical Plating', tl: 3, dc: 18, dr: 10, effect: 'DR 10', mountBaseMult: 2, description: '2 x Scale Modifier Mounts per layer' },
-  { id: 'reactive_armor', name: 'Reactive Armor (Explosive)', category: 'Physical Plating', tl: 3, dc: 20, dr: 15, effect: 'DR 15 (Single Use vs Kinetic)', mountBaseMult: 1, description: '1 x Scale Modifier Mounts per layer' },
-  { id: 'nanocarbon_weave', name: 'Nanocarbon Weave', category: 'Physical Plating', tl: 4, dc: 25, dr: 15, effect: 'DR 15 (Lightweight)', mountBaseMult: 1, description: '1 x Scale Modifier Mounts per layer' },
-  { id: 'adamantine_plate', name: 'Adamantine / Neutronium', category: 'Physical Plating', tl: 5, dc: 35, dr: 30, effect: 'DR 30 (Heavy)', mountBaseMult: 4, description: '4 x Scale Modifier Mounts per layer' },
+  { id: 'steel_plate', name: 'Industrial Steel Plate', category: 'Physical Plating', tl: 2, dc: 12, dr: 5, mountBaseMult: 1, isClassAEnvelope: true, effect: 'DR 5 x Scale', description: '1 x Envelope Scale Mounts per layer' },
+  { id: 'ceramic_comp', name: 'Ceramic Composite Plating', category: 'Physical Plating', tl: 3, dc: 18, dr: 10, mountBaseMult: 2, isClassAEnvelope: true, effect: 'DR 10 x Scale', description: '2 x Envelope Scale Mounts per layer' },
+  { id: 'reactive_armor', name: 'Reactive Armor (Explosive)', category: 'Physical Plating', tl: 3, dc: 20, dr: 15, mountBaseMult: 1, isClassAEnvelope: true, effect: 'DR 15 x Scale (Single Use vs Kinetic)', description: '1 x Envelope Scale Mounts per layer' },
+  { id: 'nanocarbon_weave', name: 'Nanocarbon Weave', category: 'Physical Plating', tl: 4, dc: 25, dr: 15, mountBaseMult: 1, isClassAEnvelope: true, effect: 'DR 15 x Scale (Lightweight)', description: '1 x Envelope Scale Mounts per layer' },
+  { id: 'adamantine_plate', name: 'Adamantine / Neutronium', category: 'Physical Plating', tl: 5, dc: 35, dr: 30, mountBaseMult: 4, isClassAEnvelope: true, effect: 'DR 30 x Scale (Heavy)', description: '4 x Envelope Scale Mounts per layer' },
   // Energy Shields
-  { id: 'deflector_screen', name: 'Deflector Screen (Ray Shield)', category: 'Energy Shield', tl: 3, dc: 22, dr: 10, effect: 'DR 10 vs Energy only', mountBaseMult: 2, description: '2 x Scale Modifier Mounts' },
-  { id: 'kinetic_barrier', name: 'Kinetic Barrier', category: 'Energy Shield', tl: 4, dc: 25, dr: 10, effect: 'DR 10 vs Physical only', mountBaseMult: 2, description: '2 x Scale Modifier Mounts' },
-  { id: 'omnishield', name: 'Omnishield Generator', category: 'Energy Shield', tl: 4, dc: 30, dr: 15, effect: 'DR 15 vs All', mountBaseMult: 3, description: '3 x Scale Modifier Mounts' },
-  { id: 'hardlight_hex', name: 'Hard-Light Hex Shield', category: 'Energy Shield', tl: 5, dc: 35, dr: 20, effect: 'DR 20 + Regenerates', mountBaseMult: 3, description: '3 x Scale Modifier Mounts' },
+  { id: 'deflector_screen', name: 'Deflector Screen (Ray Shield)', category: 'Energy Shield', tl: 3, dc: 22, dr: 10, mountBaseMult: 2, isClassAEnvelope: true, effect: 'DR 10 x Scale vs Energy only (MP = 5 x Scaled DR x Stories)', description: '2 x Envelope Scale Mounts' },
+  { id: 'kinetic_barrier', name: 'Kinetic Barrier', category: 'Energy Shield', tl: 4, dc: 25, dr: 10, mountBaseMult: 2, isClassAEnvelope: true, effect: 'DR 10 x Scale vs Physical only (MP = 5 x Scaled DR x Stories)', description: '2 x Envelope Scale Mounts' },
+  { id: 'omnishield', name: 'Omnishield Generator', category: 'Energy Shield', tl: 4, dc: 30, dr: 15, mountBaseMult: 3, isClassAEnvelope: true, effect: 'DR 15 x Scale vs All (MP = 5 x Scaled DR x Stories)', description: '3 x Envelope Scale Mounts' },
+  { id: 'hardlight_hex', name: 'Hard-Light Hex Shield', category: 'Energy Shield', tl: 5, dc: 35, dr: 20, mountBaseMult: 3, isClassAEnvelope: true, effect: 'DR 20 x Scale + Regenerates (MP = 5 x Scaled DR x Stories)', description: '3 x Envelope Scale Mounts' },
   // Specialty Coatings
   { id: 'stealth_coating', name: 'Stealth Coating (Radar Absorbent)', category: 'Specialty Coating', tl: 3, dc: 20, dr: 0, effect: '+4 Stealth vs Sensors', mountBaseMult: 0, mountsFlat: 0, description: '0 Mounts consumed' },
   { id: 'thermal_dispersion', name: 'Thermal Dispersion Coating', category: 'Specialty Coating', tl: 3, dc: 18, dr: 0, effect: '+4 Stealth vs Thermal', mountBaseMult: 0, mountsFlat: 0, description: '0 Mounts consumed' },
-  { id: 'psionic_ward', name: 'Psionic Ward Lattice', category: 'Specialty Coating', tl: 4, ml: 3, dc: 28, dr: 10, effect: 'DR 10 vs Psionic/Magic', mountBaseMult: 1, description: '1 x Scale Modifier Mounts' }
+  { id: 'psionic_ward', name: 'Psionic Ward Lattice', category: 'Specialty Coating', tl: 4, ml: 3, dc: 28, dr: 10, mountBaseMult: 1, isClassAEnvelope: true, effect: 'DR 10 x Scale vs Psionic/Magic', description: '1 x Envelope Scale Mounts' }
 ];
 
 // 9.2 Hardpoints: Structural Weaponry & Defenses (Uses MOUNTS)
 export const ARCHITECTURE_HARDPOINTS_WEAPONS = [
   // Ballistic (Kinetic)
-  { id: 'vulcan_minigun', name: 'Vulcan Minigun (Light)', category: 'Ballistic', tl: 3, dc: 15, mounts: 1, baseDamage: '2d10', damageType: 'Ballistic', baseRange: '2,000 ft', notes: 'Auto-Fire, Anti-Infantry' },
+  { id: 'vulcan_minigun', name: 'Rotary Autocannon (Light)', category: 'Ballistic', tl: 3, dc: 15, mounts: 1, baseDamage: '2d10', damageType: 'Ballistic', baseRange: '2,000 ft', notes: 'Auto-Fire, Anti-Infantry' },
   { id: 'light_autocannon', name: 'Light Autocannon (Light)', category: 'Ballistic', tl: 3, dc: 18, mounts: 2, baseDamage: '3d10', damageType: 'Ballistic', baseRange: '3,000 ft', notes: 'Burst Fire' },
   { id: 'atgm_pod', name: 'ATGM Pod (Light)', category: 'Ballistic', tl: 3, dc: 18, mounts: 2, baseDamage: '4d8', damageType: 'Explosive', baseRange: '1 Mile', notes: 'Homing, Ammo: 4' },
   { id: 'heavy_railgun', name: 'Heavy Railgun (Heavy)', category: 'Ballistic', tl: 3, dc: 25, mounts: 4, baseDamage: '4d10', damageType: 'Kinetic', baseRange: '2 Miles', notes: 'Penetration (Ignores 10 DR)' },
@@ -105,7 +105,7 @@ export const ARCHITECTURE_HARDPOINTS_WEAPONS = [
   { id: 'hydraulic_ram', name: 'Hydraulic Siege Ram', category: 'Close-Proximity', tl: 2, dc: 12, mounts: 1, baseDamage: '2d8', damageType: 'Bludgeon', baseRange: 'Touch', notes: 'Knockback. x2 dmg to structures.' },
   { id: 'harvester_saw', name: 'Industrial Harvester Saw', category: 'Close-Proximity', tl: 2, dc: 15, mounts: 2, baseDamage: '3d10', damageType: 'Slashing', baseRange: 'Touch', notes: 'Sundering (Destroys Armor)' },
   { id: 'vibro_cleaver', name: 'Vibro-Cleaver (Defense Arm)', category: 'Close-Proximity', tl: 3, dc: 20, mounts: 2, baseDamage: '4d8', damageType: 'Slashing', baseRange: 'Reach', notes: 'High Crit Range (19-20)' },
-  { id: 'thermal_lance', name: 'Thermal Lance (Pile Bunker)', category: 'Close-Proximity', tl: 3, dc: 22, mounts: 2, baseDamage: '5d10', damageType: 'Piercing', baseRange: 'Touch', notes: 'Single Shot spike, penetration' },
+  { id: 'thermal_lance', name: 'Thermal Lance (Pile Bunker)', category: 'Close-Proximity', tl: 3, dc: 22, mounts: 2, baseDamage: '5d10', damageType: 'Piercing', baseRange: 'Touch', basePenetration: 10, notes: 'Single Shot spike, Penetration (Base Pen 10 x Scale)' },
   { id: 'arc_whip', name: 'Arc-Whip (Perimeter)', category: 'Close-Proximity', tl: 4, dc: 25, mounts: 1, baseDamage: '3d8', damageType: 'Slashing', baseRange: '30 ft', notes: 'Entangle / Trip intruding vehicles' },
   { id: 'plasma_emitter', name: 'Plasma Beam Emitter', category: 'Close-Proximity', tl: 4, dc: 28, mounts: 2, baseDamage: '5d8', damageType: 'Energy', baseRange: 'Reach', notes: 'Penetrating - Ignores 10 DR' },
   { id: 'grav_hammer_array', name: 'Grav-Hammer Array', category: 'Close-Proximity', tl: 5, dc: 35, mounts: 3, baseDamage: '6d10', damageType: 'Force', baseRange: 'Reach', notes: 'Knockback and AoE Shockwave' }

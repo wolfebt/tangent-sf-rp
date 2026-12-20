@@ -3109,11 +3109,11 @@ export const DEFAULT_MATERIALS = [
   },
   {
     "id": "mat-kevlar-ceramic",
-    "name": "Kevlar & Ceramic Alloy (TL 2)",
+    "name": "Aramid Ballistic Weave & Ceramic Alloy (TL 2)",
     "tl": 2,
     "drPercent": 75,
     "spMult": 1,
-    "description": "Modern ballistic synthetic weave with strike-face ceramic tiles. Standard kinetic resistance.",
+    "description": "Modern aramid ballistic synthetic weave with strike-face ceramic tiles (LAW-36 / LAW-62 RHA I_DR 0.45, I_S 0.55). Standard kinetic resistance.",
     "category": "material",
     "costs": {
       "bp": 0,
@@ -3138,7 +3138,9 @@ export const DEFAULT_MATERIALS = [
       "tier": "Socket",
       "allocated": []
     },
-    "body": "# Kevlar & Ceramic Alloy (TL 2)\n\n**Category**: MATERIAL\n\n## Description\nModern ballistic synthetic weave with strike-face ceramic tiles. Standard kinetic resistance."
+    "body": "# Aramid Ballistic Weave & Ceramic Alloy (TL 2)\n\n**Category**: MATERIAL\n\n## Description\nModern aramid ballistic synthetic weave with strike-face ceramic tiles (LAW-36 / LAW-62 RHA I_DR 0.45, I_S 0.55). Standard kinetic resistance.",
+    "i_dr": 0.45,
+    "i_s": 0.55
   },
   {
     "id": "mat-plasteel",

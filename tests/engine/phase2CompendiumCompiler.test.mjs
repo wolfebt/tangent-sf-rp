@@ -17,7 +17,7 @@ import { classifyCompendiumDoc, extractQueueIdFromMarkdown } from '../../scripts
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, '../..');
 
-test('Phase 2 SSOT v6.309 Manifest, Schemas & Stage 2 Compiler Suite', async (t) => {
+test('Phase 2 SSOT v6.310 Manifest, Schemas & Stage 2 Compiler Suite', async (t) => {
   await t.test('1. Vendored Q-300..Q-304 Draft 2020-12 schemas & bastionSchemasV6.json are valid and complete', () => {
     const schemaFiles = [
       'operatorCharacter.schema.json',
@@ -46,21 +46,21 @@ test('Phase 2 SSOT v6.309 Manifest, Schemas & Stage 2 Compiler Suite', async (t)
     ]);
   });
 
-  await t.test('2. scripts/compendiumManifest.json covers all 309 active docs (Q-001..Q-308 + 00.03) with epistemic routing', () => {
+  await t.test('2. scripts/compendiumManifest.json covers all 310 active docs (Q-001..Q-309 + 00.03) with epistemic routing', () => {
     const manifestPath = path.join(projectRoot, 'scripts', 'compendiumManifest.json');
     assert.ok(fs.existsSync(manifestPath), 'scripts/compendiumManifest.json must exist');
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 
-    assert.equal(manifest.ssot_version, '6.309');
-    assert.equal(manifest.total_active_docs, 309);
-    assert.equal(manifest.docs.length, 309);
+    assert.equal(manifest.ssot_version, '6.310');
+    assert.equal(manifest.total_active_docs, 310);
+    assert.equal(manifest.docs.length, 310);
 
     const expectedQueueIds = new Set(['00.03']);
-    for (let i = 1; i <= 308; i++) {
+    for (let i = 1; i <= 309; i++) {
       expectedQueueIds.add(`Q-${String(i).padStart(3, '0')}`);
     }
     const actualQueueIds = new Set(manifest.docs.map((d) => d.queue_id));
-    assert.equal(actualQueueIds.size, 309);
+    assert.equal(actualQueueIds.size, 310);
     for (const q of expectedQueueIds) {
       assert.ok(actualQueueIds.has(q), `Missing Queue ID ${q} in manifest`);
     }
@@ -138,7 +138,7 @@ test('Phase 2 SSOT v6.309 Manifest, Schemas & Stage 2 Compiler Suite', async (t)
       return;
     }
     const summary = JSON.parse(fs.readFileSync(summaryPath, 'utf8'));
-    assert.equal(summary.totalDocs, 309);
+    assert.equal(summary.totalDocs, 310);
     assert.equal(summary.allTargetsMatched, true);
     for (const [key, expected] of Object.entries(PHASE2_CANONICAL_TARGETS)) {
       assert.equal(

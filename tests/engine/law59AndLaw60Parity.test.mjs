@@ -150,9 +150,9 @@ describe('LAW-59 / RIP-101 & LAW-60 / RIP-102 Canonical Engine & Dataset Parity'
   });
 
   it('5. Prompts, Canon Linter, Companion Matrix, Features & Mechanics Datasets Enforce LAW-59/60', () => {
-    assert.ok(TANGENT_AXIOMS_FULL.includes('LAW-01 THROUGH LAW-60'));
+    assert.ok(TANGENT_AXIOMS_FULL.includes('LAW-01 THROUGH LAW-62'));
     assert.ok(TANGENT_AXIOMS_FULL.includes('CR 55 Ascendant'));
-    assert.ok(TANGENT_AXIOMS_COMPACT.includes('LAW-01..LAW-60'));
+    assert.ok(TANGENT_AXIOMS_COMPACT.includes('LAW-01..LAW-62'));
     assert.ok(TANGENT_AXIOMS_COMPACT.length < 3000, `Compact axioms too long: ${TANGENT_AXIOMS_COMPACT.length}`);
     assert.ok(TANGENT_LEXICON_MAP.bannedLegacyTerms.includes('15 CP Form + 25 CP Function'));
     assert.ok(TANGENT_LEXICON_MAP.bannedLegacyTerms.includes('Super Colossal'));
@@ -183,12 +183,12 @@ describe('LAW-59 / RIP-101 & LAW-60 / RIP-102 Canonical Engine & Dataset Parity'
     assert.ok(law60Rule && law60Rule.rules_text.includes('41,943,040'));
   });
 
-  it('6. scripts/bastion_validator.py --self-test passes 8/8 LAW-60 assertions', () => {
+  it('6. scripts/bastion_validator.py --self-test passes 22/22 LAW-59..LAW-62 assertions', () => {
     const out = execFileSync('python', [path.join(PROJECT_ROOT, 'scripts', 'bastion_validator.py'), '--self-test'], {
       cwd: PROJECT_ROOT,
       encoding: 'utf8',
       windowsHide: true
     });
-    assert.ok(out.includes('PASSED: 8/8 deterministic Tier 0-3 assertions verified'));
+    assert.ok(out.includes('22/22 deterministic LAW-59..LAW-62 assertions verified'));
   });
 });

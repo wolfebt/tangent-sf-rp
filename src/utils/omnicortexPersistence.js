@@ -381,6 +381,8 @@ export const getActiveSpeciesLineages = (overrideLineages = null) => {
   return baseLineages;
 };
 
+const isCanonicalV6Version = (v) => v === '6.310' || v === '6.309';
+
 export const deduplicateOmnicortexItems = (items = []) => {
   if (!Array.isArray(items) || items.length === 0) return [];
 
@@ -394,7 +396,8 @@ export const deduplicateOmnicortexItems = (items = []) => {
     if (!item || typeof item !== 'object') return -1;
     let score = 0;
     if (item.userModified || item.isCustom || item.is_custom) score += 1000;
-    if (item._compendium?.ssot_version === '6.309') score += 100;
+    if (item._compendium?.ssot_version === '6.310') score += 120;
+    else if (item._compendium?.ssot_version === '6.309') score += 100;
     if (item._compendium?.source === 'official_compendium') score += 50;
     return score;
   };
@@ -690,7 +693,7 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
       if (iv6) existingIds.add(iv6);
     });
     const hasOfficialV6Docs = !isPhilosophyCategory && items.some(
-      i => i?._compendium?.source === 'official_compendium' && i?._compendium?.ssot_version === '6.309'
+      i => i?._compendium?.source === 'official_compendium' && isCanonicalV6Version(i?._compendium?.ssot_version)
     );
     const missingSeeds = hasOfficialV6Docs
       ? []

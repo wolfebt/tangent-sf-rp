@@ -211,7 +211,7 @@ Fey, or Fairies, are mystical humanoids, diminutive in size, yet legendary in th
 * **Recommended Features (-1 CP Species Discount \-\> 2 CP instead of 3 CP, stacking with Faction, Origin, and Occupation discounts down to a 1 CP minimum floor; [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)):**  
   * Discipline Features ([1.08.DisciplineFeatures](https://docs.google.com/document/d/1hAHkjJhz7ROlK6A704qTUn_W-3nFtEqDi4VI7rxJY8s/edit)), Fast Heal ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Immortal ([99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit)), Regeneration ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)), Wild Speech ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)), **ANY 2 Nature-oriented Features of choice** *(select up to 2 additional Nature-aligned Features from [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit) to receive the \-1 CP Species Recommended discount, down to the 1 CP minimum floor)*.
 
-# ***V. AESTHETIC PROFILE: BIOMORPHIC MICRO-SOLARPUNK & AGELESS WONDER (CRISP & TRI-MODAL HI-FI)***
+# ***V. AESTHETIC PROFILE: BIOMORPHIC MICRO-SOLARPUNK & AGELESS WONDER (TRI-MODAL HI-FI)***
 
 ## ***1\. MORPHOLOGICAL & MATERIALITY BREAKDOWN***
 

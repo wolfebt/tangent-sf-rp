@@ -18,6 +18,7 @@ import {
   getComplexityTierV6,
   MAX_PLAYABLE_WEALTH_SCORE
 } from '../../engines/tangentEconEngine.js';
+import { calculateRhaMaterial } from '../../engines/tangentMaterialsEngine.js';
 import {
   compute2d10HitOdds,
   calculateDamageMitigation,
@@ -250,6 +251,27 @@ export class DBMFunctionRegistryService {
             topK: { type: 'integer', description: 'Max chunks to return (default 3)' }
           },
           required: ['query']
+        }
+      },
+      {
+        name: 'calculate_rha_material',
+        allowedRoles: ['operator', 'architect'],
+        description:
+          'Calculates LAW-62 / RIP-104 RHA Structural Material DR, Architectural Base Plating DR, Homogeneous/Unliving SP, Broken Threshold, Cover DR Penetration, Hyper-Dense +2 Pen bonus (>= 1.90x RHA), and max(Total_Mat_Pen, Edge_Upgrade_Pen) weapon penetration cap (99.Tech.Materials Q-309).',
+        parameters: {
+          type: 'object',
+          properties: {
+            iDr: { type: 'number', description: 'Normalized Penetration Index vs RHA Hard Steel (1.00)' },
+            iS: { type: 'number', description: 'Normalized Structure Index vs RHA Hard Steel panel (1.00)' },
+            thicknessIn: { type: 'number', description: 'Material thickness in inches (default 1.0)' },
+            areaSqft: { type: 'number', description: 'Panel surface area in sq ft (default 10.0)' },
+            densityRatioRha: { type: 'number', description: 'Density relative to RHA Steel 7.85 g/cm3 (default 1.0; >= 1.90 gives +2 Pen)' },
+            edgeUpgradePen: { type: 'integer', description: 'Mono/Vibro edge upgrade penetration (default 0)' },
+            innateTypePen: { type: 'integer', description: 'Innate damage type penetration (+1 Piercing, default 0)' },
+            ammoPen: { type: 'integer', description: 'Ammunition penetration (AP/Sabot/HEAT, default 0)' },
+            scaleMultiplier: { type: 'number', description: 'Tier 2 scale multiplier for Scaled Penetration (default 1)' }
+          },
+          required: ['iDr']
         }
       },
       {
@@ -879,6 +901,10 @@ export class DBMFunctionRegistryService {
           pacing,
           mutation
         };
+      }
+
+      case 'calculate_rha_material': {
+        return calculateRhaMaterial(tool.args || {});
       }
 
       case 'evaluate_multi_group_encounter': {

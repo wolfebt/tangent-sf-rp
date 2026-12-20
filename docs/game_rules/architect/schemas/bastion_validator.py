@@ -49,9 +49,9 @@ PROHIBITED_PATTERNS: List[Tuple[str, re.Pattern]] = [
     ),
      ("Directory Topology (book_and_page -> use operator/)", re.compile(r"book_and_page", re.I)),
      ("Legacy Terminology (Bonus Features -> use Recommended Features)", re.compile(r"Bonus Features", re.I)),
-     ("LAW-42 Rev. 2 (Retired CRISP / 4k-8k-16k Raw Resolution Visual Tags)", re.compile(r"\b(?:CRISP|4k\s+raw\s+imagery|8k\s+raw|16k\s+raw)\b", re.I)),
+     ("LAW-42 Rev. 2 (Retired CRISP / 4k-8k-16k Raw Resolution Visual Tags)", re.compile(r"(?:\bCRISP\b|\b(?:4k|8k|16k)\s+raw(?:\s+imagery)?\b)")),
      ("Rule 13/LAW-59 (Retired 15/25 CP Companion Split or Super Colossal)", re.compile(r"\b(?:15\s+CP\s+Form\s*\+\s*25\s+CP\s+Function|Super\s+Colossal)\b", re.I)),
-     ("LAW-36 (Trademarked Vanta Black / Vulcan / Earth Touchstones)", re.compile(r"\b(?:Vanta\s*Black|Vulcan\s+(?:Cannon|Autocannon|Point-Defense|Minigun)|Sol-Analogue|Venusian)\b", re.I)),
+     ("LAW-36 (Trademarked Vanta Black / Vulcan / Kevlar / Earth Touchstones)", re.compile(r"\b(?:Vanta\s*Black|Vulcan\s+(?:Cannon|Autocannon|Point-Defense|Minigun)|Kevlar|Sol-Analogue|Venusian)\b", re.I)),
      ("Redaction / Placeholder ([REDACTED]/TBD/...)", re.compile(r"\[REDACTED\]|\bTBD\b|\.\.\.")),
      ("ASCII Tree Diagram", re.compile(r"[├└│]")),
 ]
@@ -234,6 +234,69 @@ def calculate_cross_domain_armor_dr(
         out["final_net_damage_min_0"] = final_damage
 
     return out
+
+
+def calculate_rha_material(
+    i_dr: float,
+    i_s: float = 1.0,
+    thickness_in: float = 1.0,
+    area_sqft: float = 10.0,
+    density_ratio_rha: float = 1.0,
+    edge_upgrade_pen: int = 0,
+    innate_type_pen: int = 0,
+    ammo_pen: int = 0,
+) -> Dict[str, Any]:
+    """Computes LAW-62 / RIP-104 RHA Material Calibration, Base Architecture Plating DR & Weapon Substrates."""
+    dr_tangent = round(20.0 * i_dr * (thickness_in ** 0.75))
+    arch_base_plating_dr = round(5.0 * i_dr)
+    sp_homogeneous = round(20.0 * i_s * ((area_sqft / 10.0) ** (1.0 / 3.0)) * (thickness_in ** (1.0 / 3.0)))
+    sp_unliving = round(sp_homogeneous * 0.50)
+    broken_threshold_sp = math.floor(0.50 * sp_homogeneous)
+    cover_dr_penetration = dr_tangent + math.floor(sp_homogeneous / 4.0)
+    base_mat_pen = max(0, round(3.0 * math.log2(i_dr))) if i_dr > 0 else 0
+    density_pen_bonus = 2 if density_ratio_rha >= 1.90 else 0
+    total_mat_pen = base_mat_pen + density_pen_bonus
+    total_pen = innate_type_pen + max(total_mat_pen, edge_upgrade_pen) + ammo_pen
+    return {
+        "i_dr": i_dr,
+        "i_s": i_s,
+        "thickness_in": thickness_in,
+        "area_sqft": area_sqft,
+        "density_ratio_rha": density_ratio_rha,
+        "dr_tangent": dr_tangent,
+        "arch_base_plating_dr": arch_base_plating_dr,
+        "sp_homogeneous": sp_homogeneous,
+        "sp_unliving": sp_unliving,
+        "broken_threshold_sp": broken_threshold_sp,
+        "cover_dr_penetration": cover_dr_penetration,
+        "base_mat_pen": base_mat_pen,
+        "density_pen_bonus": density_pen_bonus,
+        "total_mat_pen": total_mat_pen,
+        "total_pen": total_pen,
+    }
+
+
+def validate_material_profile(data: Dict[str, Any], label: str = "Material") -> List[str]:
+    """Validates LAW-62 / RIP-104 RHA Material Calibration, SP scaling, and penetration caps."""
+    errors: List[str] = []
+    i_dr = data.get("i_dr", 1.0)
+    i_s = data.get("i_s", 1.0)
+    th = data.get("thickness_in", 1.0)
+    area = data.get("area_sqft", 10.0)
+    dens = data.get("density_ratio_rha", 1.0)
+    edge_up = data.get("edge_upgrade_pen", 0)
+    innate_pen = data.get("innate_type_pen", 0)
+    ammo = data.get("ammo_pen", 0)
+    calc = calculate_rha_material(i_dr, i_s, th, area, dens, edge_up, innate_pen, ammo)
+    if "dr_tangent" in data and data["dr_tangent"] != calc["dr_tangent"]:
+        errors.append(f"{label}: LAW-62 Material DR/SP Violation — dr_tangent ({data['dr_tangent']}) != {calc['dr_tangent']}.")
+    if "sp_homogeneous" in data and data["sp_homogeneous"] != calc["sp_homogeneous"]:
+        errors.append(f"{label}: LAW-62 Material DR/SP Violation — sp_homogeneous ({data['sp_homogeneous']}) != {calc['sp_homogeneous']}.")
+    if "total_mat_pen" in data and data["total_mat_pen"] != calc["total_mat_pen"]:
+        errors.append(f"{label}: LAW-62 Material Penetration Violation — total_mat_pen ({data['total_mat_pen']}) != {calc['total_mat_pen']}.")
+    if "total_pen" in data and data["total_pen"] != calc["total_pen"]:
+        errors.append(f"{label}: LAW-62 Material Penetration Violation — total_pen ({data['total_pen']}) != {calc['total_pen']}.")
+    return errors
 
 
 # ============================================================================
@@ -496,6 +559,10 @@ def validate_mecha_math(data: Dict[str, Any], label: str) -> List[str]:
         errors.append(
             f"{label}: Rule 12 Vehicle SP Violation — final_sp ({sd.get('final_sp')}) must equal round(table_base_sp_precalculated * tl_sp_multiplier) = {expected_sp} (never multiply by scale_multiplier)."
         )
+    if sd.get("shield_dr", 0) > 0 and sd.get("shield_mp") != sd["shield_dr"] * 5:
+        errors.append(
+            f"{label}: LAW-61 Mecha Shield MP Violation — shield_mp ({sd.get('shield_mp')}) != 5 * scaled shield_dr ({sd['shield_dr'] * 5})."
+        )
 
     mounts = data.get("udu_mounts", {})
     vft_tax = math.ceil(0.5 * mult * mounts.get("vft_extra_forms", 0)) if mounts.get("vft_extra_forms", 0) > 0 else 0
@@ -567,11 +634,12 @@ def validate_architecture_math(data: Dict[str, Any], label: str) -> List[str]:
     elif not is_mobile and tax != 0:
         errors.append(f"{label}: Static Architecture Violation — mobile_chassis_tax_modules must equal 0.")
 
-    if stats.get("shield_dr", 0) > 0 and "scale_multiplier" in data:
-        expected_mp = round(5 * stats["shield_dr"] * data["scale_multiplier"])
+    if stats.get("shield_dr", 0) > 0:
+        stories = max(1, int(data.get("stories", 1)))
+        expected_mp = round(5 * stats["shield_dr"] * stories)
         if stats.get("shield_mp") != expected_mp:
             errors.append(
-                f"{label}: LAW-51 Structural Shield MP Violation — shield_mp ({stats.get('shield_mp')}) != {expected_mp}."
+                f"{label}: LAW-61 Structural Shield MP Violation — shield_mp ({stats.get('shield_mp')}) != 5 * scaled shield_dr * stories ({expected_mp})."
             )
 
     vft_loss = 0.0
@@ -768,6 +836,9 @@ def validate_equipment_entity_math(data: Dict[str, Any], label: str) -> List[str
         if npools.get("stability_points_wis_plus_5") != (c_attrs.get("WIS") or 0) + 5:
             errors.append(f"{label}: Cosmic Entity Stability Violation — stability_points_wis_plus_5 must equal WIS + 5.")
 
+    if "material_profile" in data:
+        errors.extend(validate_material_profile(data["material_profile"], label))
+
     return errors
 
 
@@ -873,6 +944,8 @@ def _infer_schema_key(obj: Dict[str, Any]) -> Optional[str]:
         return "PlanetarySystem"
     if "asset_category" in obj:
         return "EquipmentAndWeaponry"
+    if "material_profile" in obj:
+        return "MaterialProfile"
     return None
 
 
@@ -885,6 +958,8 @@ def _validate_single_entity(
     schema_key = forced_schema or _infer_schema_key(entity)
     if schema_key == "__SCHEMA_DEFINITION__":
         return []
+    if schema_key == "MaterialProfile":
+        return validate_material_profile(entity["material_profile"], label)
     if not schema_key or schema_key not in schemas:
         return [
             f"{label}: Could not infer canonical BASTION schema key (expected one of {list(schemas.keys())})."
@@ -1007,8 +1082,8 @@ def audit_codex_staging_dir(target_dir: str, schemas_path: str = DEFAULT_SCHEMAS
             with open(summary_path, "r", encoding="utf-8-sig") as f:
                 summary = json.load(f)
             if summary.get("totalDocs", 0) > 1:
-                if summary.get("totalDocs") != 309:
-                    findings.append(f"{summary_path}: Expected 309 active docs, got {summary.get('totalDocs')}")
+                if summary.get("totalDocs") != 310:
+                    findings.append(f"{summary_path}: Expected 310 active docs, got {summary.get('totalDocs')}")
                 if not summary.get("allTargetsMatched"):
                     findings.append(f"{summary_path}: Canonical Phase 2 target counts did not all match")
         except Exception as exc:
@@ -1090,8 +1165,8 @@ def audit_codex_staging_dir(target_dir: str, schemas_path: str = DEFAULT_SCHEMAS
                     seen_ds_ids.add(rid)
 
                 comp_meta = rec.get("_compendium") or {}
-                if comp_meta.get("ssot_version") != "6.309":
-                    findings.append(f"{lbl} ({rid}): Expected _compendium.ssot_version == '6.309', got {comp_meta.get('ssot_version')!r}")
+                if comp_meta.get("ssot_version") != "6.310":
+                    findings.append(f"{lbl} ({rid}): Expected _compendium.ssot_version == '6.310', got {comp_meta.get('ssot_version')!r}")
 
                 if isinstance(rec.get("cp"), (int, float)):
                     costs = rec.get("costs") or {}
@@ -1197,7 +1272,76 @@ def audit_tabular_file(filepath: str) -> List[str]:
 # ============================================================================
 
 def run_law60_self_tests() -> int:
-    """Executes deterministic Tier 0-3 LAW-60 / RIP-102 self-test assertions (4 positive, 4 negative)."""
+    """Executes deterministic Tier 0-3 LAW-59 through LAW-62 self-test assertions (11 positive, 11 negative)."""
+    # LAW-59 (3 positive, 3 negative): Companion Capacity & Size Gate, Feral 0 CP, Tier Sync DR non-stacking
+    pos_l59_cap = {
+        "asset_category": "Companion",
+        "companion_cohort_profile": {
+            "companion_feature_stages": 2,
+            "bond_subfeature_capacity_cp": 10,
+            "base_creature_cp": 24,
+            "union_surplus_cp": 66,
+            "size_category": "Large",
+            "is_non_sapient": True,
+            "feral_mental_cp_refund": 0,
+            "wild_stigma_cp_refund": 0,
+            "tier_sync_dr_stacked": False,
+        },
+    }
+    assert len(validate_equipment_entity_math(pos_l59_cap, "L59_Cap_Pos")) == 0, "LAW-59 cap positive failed"
+    neg_l59_size = {
+        "asset_category": "Companion",
+        "companion_cohort_profile": {
+            "companion_feature_stages": 2,
+            "base_creature_cp": 24,
+            "union_surplus_cp": 16,
+            "size_category": "Huge",
+        },
+    }
+    errs_l59_size = validate_equipment_entity_math(neg_l59_size, "L59_Size_Neg")
+    assert any("LAW-59 Stage Size Gate Violation" in e for e in errs_l59_size), "LAW-59 size gate negative failed"
+
+    pos_l59_feral = {
+        "size_category": "Diminutive",
+        "size_cp_cost": 6,
+        "is_non_sapient": True,
+        "feral_mental_cp_refund": 0,
+        "wild_stigma_cp_refund": 0,
+    }
+    assert len(validate_creature_statblock(pos_l59_feral, "L59_Feral_Pos")) == 0, "LAW-59 feral positive failed"
+    neg_l59_feral = {
+        "size_category": "Diminutive",
+        "size_cp_cost": 6,
+        "is_non_sapient": True,
+        "feral_mental_cp_refund": 5,
+        "wild_stigma_cp_refund": 2,
+    }
+    errs_l59_feral = validate_creature_statblock(neg_l59_feral, "L59_Feral_Neg")
+    assert any("LAW-59 Cognitive Violation" in e for e in errs_l59_feral), "LAW-59 feral negative failed"
+
+    pos_l59_sync = {
+        "asset_category": "Companion",
+        "companion_cohort_profile": {
+            "companion_feature_stages": 3,
+            "base_creature_cp": 40,
+            "size_category": "Huge",
+            "tier_sync_dr_stacked": False,
+        },
+    }
+    assert len(validate_equipment_entity_math(pos_l59_sync, "L59_Sync_Pos")) == 0, "LAW-59 tier sync positive failed"
+    neg_l59_sync = {
+        "asset_category": "Companion",
+        "companion_cohort_profile": {
+            "companion_feature_stages": 3,
+            "base_creature_cp": 40,
+            "size_category": "Huge",
+            "tier_sync_dr_stacked": True,
+        },
+    }
+    errs_l59_sync = validate_equipment_entity_math(neg_l59_sync, "L59_Sync_Neg")
+    assert any("LAW-59 Tier Sync Violation" in e for e in errs_l59_sync), "LAW-59 tier sync negative failed"
+
+    # LAW-60 (4 positive, 4 negative): TL 5 Floor, Shield MP 5x, Automata Bandwidth, Mutually Exclusive Mobile Tax
     pos_t0 = {"asset_category": "Implant", "augmentation_profile": {"is_high_tier_active_tl5": True, "cp_cost": 2}}
     assert len(validate_equipment_entity_math(pos_t0, "Tier0_Pos")) == 0, "Tier 0 positive assertion failed"
     neg_t0 = {"asset_category": "Implant", "augmentation_profile": {"is_high_tier_active_tl5": True, "cp_cost": 1}}
@@ -1245,8 +1389,48 @@ def run_law60_self_tests() -> int:
     errs_t3 = validate_architecture_math(neg_t3, "Tier3_Neg")
     assert any("LAW-60 Mobile Tax Violation" in e for e in errs_t3), "Tier 3 negative assertion failed"
 
+    # LAW-61 (2 positive, 2 negative): Mecha Scaled Shield MP & Multi-Story Architecture Shield MP
+    pos_mecha_shield = {
+        "size_and_scale": {"size_category": "Huge", "scale_multiplier": 5, "garaging_mounts_required": 5, "garaging_modules_required": 0.5},
+        "structure_and_defense": {"table_base_sp_precalculated": 500, "tl_sp_multiplier": 1.0, "final_sp": 500, "shield_dr": 50, "shield_mp": 250},
+    }
+    assert len(validate_mecha_math(pos_mecha_shield, "MechaShield_Pos")) == 0, f"Mecha Shield positive failed: {validate_mecha_math(pos_mecha_shield, 'MechaShield_Pos')}"
+    neg_mecha_shield = {
+        "size_and_scale": {"size_category": "Huge", "scale_multiplier": 5, "garaging_mounts_required": 5, "garaging_modules_required": 0.5},
+        "structure_and_defense": {"table_base_sp_precalculated": 500, "tl_sp_multiplier": 1.0, "final_sp": 500, "shield_dr": 50, "shield_mp": 50},
+    }
+    errs_ms = validate_mecha_math(neg_mecha_shield, "MechaShield_Neg")
+    assert any("LAW-61 Mecha Shield MP Violation" in e for e in errs_ms), "Mecha Shield negative assertion failed"
+
+    pos_arch_shield = {
+        "stories": 3,
+        "statistics": {"shield_dr": 50, "shield_mp": 750},
+        "economics": {"shell_crafting_cr": 0, "credit_value": 10},
+    }
+    assert len(validate_architecture_math(pos_arch_shield, "ArchShield_Pos")) == 0, f"Architecture Shield positive failed: {validate_architecture_math(pos_arch_shield, 'ArchShield_Pos')}"
+    neg_arch_shield = {
+        "stories": 3,
+        "statistics": {"shield_dr": 50, "shield_mp": 250},
+        "economics": {"shell_crafting_cr": 0, "credit_value": 10},
+    }
+    errs_as = validate_architecture_math(neg_arch_shield, "ArchShield_Neg")
+    assert any("LAW-61 Structural Shield MP Violation" in e for e in errs_as), "Architecture Shield negative assertion failed"
+
+    # LAW-62 (2 positive, 2 negative): RHA DR/SP Calibration & Hyper-Dense Penetration Stacking Cap
+    pos_mat_rha = {"material_profile": {"i_dr": 1.0, "i_s": 1.0, "thickness_in": 1.0, "area_sqft": 10.0, "dr_tangent": 20, "sp_homogeneous": 20}}
+    assert len(validate_equipment_entity_math(pos_mat_rha, "MaterialRHA_Pos")) == 0, "Material RHA positive assertion failed"
+    neg_mat_rha = {"material_profile": {"i_dr": 1.0, "i_s": 1.0, "thickness_in": 1.0, "area_sqft": 10.0, "dr_tangent": 25, "sp_homogeneous": 20}}
+    errs_mr = validate_equipment_entity_math(neg_mat_rha, "MaterialRHA_Neg")
+    assert any("LAW-62 Material DR/SP Violation" in e for e in errs_mr), "Material RHA negative assertion failed"
+
+    pos_mat_pen = {"material_profile": {"i_dr": 6.35, "density_ratio_rha": 2.00, "edge_upgrade_pen": 4, "innate_type_pen": 1, "ammo_pen": 2, "total_mat_pen": 10, "total_pen": 13}}
+    assert len(validate_equipment_entity_math(pos_mat_pen, "MaterialPen_Pos")) == 0, "Material Pen positive assertion failed"
+    neg_mat_pen = {"material_profile": {"i_dr": 6.35, "density_ratio_rha": 2.00, "edge_upgrade_pen": 4, "innate_type_pen": 1, "ammo_pen": 2, "total_mat_pen": 10, "total_pen": 17}}
+    errs_mp = validate_equipment_entity_math(neg_mat_pen, "MaterialPen_Neg")
+    assert any("LAW-62 Material Penetration Violation" in e for e in errs_mp), "Material Pen negative assertion failed"
+
     assert get_law56_complexity_tier(55) == "Ascendant (Apex / Super-Capital) (CR 55-59)"
-    print("BASTION LAW-60 Self-Test Suite PASSED: 8/8 deterministic Tier 0-3 assertions verified (4 positive, 4 negative) + CR 55 Ascendant.")
+    print("BASTION Self-Test Suite PASSED: 22/22 deterministic LAW-59..LAW-62 assertions verified (11 positive, 11 negative) + CR 55 Ascendant.")
     return 0
 
 
@@ -1257,9 +1441,9 @@ def main() -> int:
     parser.add_argument("target", nargs="?", default=".", help="File or directory to audit (.md, .json, .tsv, .csv)")
     parser.add_argument("--schemas", default=DEFAULT_SCHEMAS_PATH, help="Path to schemas.json")
     parser.add_argument("--schema", default=None, help="Explicit schema name for JSON validation")
-    parser.add_argument("--strict", action="store_true", help="Enable strict SSOT v6.309 prose & invariant checks on staged Codex payloads")
+    parser.add_argument("--strict", action="store_true", help="Enable strict SSOT v6.310 prose & invariant checks on staged Codex payloads")
     parser.add_argument("--ssot", action="store_true", help="Enforce Two-Tier /game_rules Hub & Leaf structural checks on .md files")
-    parser.add_argument("--self-test", action="store_true", help="Run deterministic LAW-60 Tier 0-3 self-test assertions")
+    parser.add_argument("--self-test", action="store_true", help="Run deterministic LAW-59..LAW-62 Tier 0-3 self-test assertions (22/22)")
     parser.add_argument("--calc-euft", type=int, default=None, metavar="CR", help="Calculate canonical EUFT valuation for a Crafting CR")
     parser.add_argument("--flaw", action="store_true", help="Apply -1 CR Flaw (x0.75) to --calc-euft")
     parser.add_argument("--ws", type=int, default=None, help="Character Wealth Score (WS) for Liquidity Gap calculation")
@@ -1268,11 +1452,37 @@ def main() -> int:
     parser.add_argument("--sta", type=int, default=0, help="Target Stamina Base Toughness modifier for --calc-armor")
     parser.add_argument("--raw", type=int, default=None, help="Raw incoming damage for --calc-armor")
     parser.add_argument("--force", action="store_true", help="Apply Force Pulse half-DR rule to --calc-armor")
+    parser.add_argument("--calc-material", type=float, default=None, metavar="I_DR", help="Calculate LAW-62 RHA material calibration from Normalized Penetration Index (I_DR)")
+    parser.add_argument("--i-s", type=float, default=1.0, help="Normalized Structure Index (I_S) for --calc-material")
+    parser.add_argument("--thickness", type=float, default=1.0, help="Thickness in inches for --calc-material")
+    parser.add_argument("--area", type=float, default=10.0, help="Panel area in sq ft for --calc-material")
+    parser.add_argument("--density", type=float, default=1.0, help="Density ratio vs RHA Steel (7.85 g/cm3 = 1.0) for --calc-material")
+    parser.add_argument("--edge-pen", type=int, default=0, help="Edge upgrade penetration (Mono/Vibro) for --calc-material")
+    parser.add_argument("--innate-pen", type=int, default=0, help="Innate damage-type penetration (+1 Piercing) for --calc-material")
+    parser.add_argument("--ammo-pen", type=int, default=0, help="Ammunition penetration for --calc-material")
 
     args = parser.parse_args()
 
     if args.self_test:
         return run_law60_self_tests()
+
+    if args.calc_material is not None:
+        print(
+            json.dumps(
+                calculate_rha_material(
+                    i_dr=args.calc_material,
+                    i_s=args.i_s,
+                    thickness_in=args.thickness,
+                    area_sqft=args.area,
+                    density_ratio_rha=args.density,
+                    edge_upgrade_pen=args.edge_pen,
+                    innate_type_pen=args.innate_pen,
+                    ammo_pen=args.ammo_pen,
+                ),
+                indent=2,
+            )
+        )
+        return 0
 
     if args.calc_euft is not None:
         print(json.dumps(calculate_euft_value(args.calc_euft, has_flaw=args.flaw, wealth_score=args.ws), indent=2))

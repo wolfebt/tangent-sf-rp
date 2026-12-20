@@ -325,7 +325,7 @@ Draconian Order Operators purchase Recommended Features from the **12 Core Order
 | [Dwerg (High-Gravity Human)](https://docs.google.com/document/d/1pmJtfGXuW_0r9KvXYZ_sX2A2YybEroiNpjr87wjJM8E/edit) (Q-053) | **23 CP Fixed** | Deep-mantle master metallurgists and geothermal siege-engineers honored under sworn subterranean forge-pacts. |
 | [Vassoth (*Sa-Sa-Si*)](https://docs.google.com/document/d/17rg6DaHy6Xr81-KUMwUX2K4DPKk14vO_FkNawkaEcIk/edit) (Q-115) | **14 CP Fixed** (\*\*) | Scaled reptilian scouts welcomed at outer ruin perimeters through shared cultural reverence for ancient draconic progenitors. |
 | [Alterian Aeld](https://docs.google.com/document/d/1mb92HVgtL3Ssl_gdeRhdQ7AblfDp20NZDhKM1UFqEsI/edit) (Q-024) & Emancipated Vanguards | **34 CP** / **28 CP Fixed** | Accredited *Draconis*\-aligned archival treaty liaisons and rare emancipated Nocturne-bred Draconian initiates who swear *The Code of the Vault*. |
-| **Bonded Wyrms, Drakes & Wyverns** ([04.03.01](https://docs.google.com/document/d/14PfCv4BTVc-qdduuV6f5mYv2qKTtL2mXlqyqmLuMaBg/edit)**)** | **3 CP Feature \-\> 40 CP × Stage** | Ancestral draconic mounts and tunnel-stalkers bonded to *Wyrm-Knights* and *Wyrm-Lancers* (`LAW-59` Unified Species-Engine Capacity: Base Creature CP \+ Union Surplus CP \= 40 CP × Stage). |
+| **Bonded Wyrms, Drakes & Wyverns** ([04.03.01](https://docs.google.com/document/d/14PfCv4BTVc-qdduuV6f5mYv2qKTtL2mXlqyqmLuMaBg/edit)**)** | **3 CP Feature \-\> 40 CP Cohort** | Ancestral draconic mounts and tunnel-stalkers bonded to *Wyrm-Knights* and *Wyrm-Lancers* (40 CP x Stage Capacity \= Base Creature Build CP \+ Union Surplus CP; \+40 CP per extra Stage, LAW-59). |
 
 # ***V. DEEP-CRUST CITADEL ARCHITECTURE & PRE-CALCULATED SP CUSTODIAL WALKERS / HULLS***
 

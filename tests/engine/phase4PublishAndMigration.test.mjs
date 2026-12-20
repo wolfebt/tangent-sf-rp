@@ -1,6 +1,6 @@
 /**
  * @file phase4PublishAndMigration.test.mjs
- * @description Phase 4 SSOT v6.309 Acceptance & Verification Suite:
+ * @description Phase 4 SSOT v6.310 Acceptance & Verification Suite:
  *   1. Plane A `public/data/compendium_seed_v6.json` integrity + `omnicortexVectorRag.ts` epistemic filtering,
  *      Volume II Companion/Forge retrieval, and `+0.45` `mech-*` formula boost.
  *   2. Plane B `stage4_publishCodex.mjs` atomic 500-op WriteBatch chunking, Homebrew protection
@@ -125,14 +125,14 @@ test('Phase 4 — Plane A compendium_seed_v6.json & OmnicortexVectorRAG Epistemi
 
   const bundle = await loadCompendiumSeedV6();
   assert.ok(bundle, 'loadCompendiumSeedV6() should load the v6 seed bundle');
-  assert.equal(bundle.ssot_version, '6.309');
-  assert.equal(bundle.totalChunks, 5716);
-  assert.equal(bundle.publicChunks, 5485);
+  assert.equal(bundle.ssot_version, '6.310');
+  assert.equal(bundle.totalChunks, 5740);
+  assert.equal(bundle.publicChunks, 5509);
   assert.equal(bundle.architectChunks, 231);
   assert.ok(bundle.vocabulary.length > 1000 && bundle.vocabulary.length <= 6000);
 
   ingestCompendiumSeedV6(bundle);
-  assert.equal(V6_RULES_COMPENDIUM.length, 5716);
+  assert.equal(V6_RULES_COMPENDIUM.length, 5740);
 
   // 1. Adversarial Operator queries MUST return 0 architect-restricted chunks
   const adversarialQueries = [
@@ -270,7 +270,7 @@ test('Phase 4 — Plane B Idempotent 500-Doc Batch Sync, Homebrew Protection & D
   const expectedTotal = Object.values(stagedDatasets).reduce((sum, arr) => sum + arr.length, 0);
   assert.ok(expectedTotal >= 1408, `Expected >= 1408 staged entities, got ${expectedTotal}`);
 
-  assert.equal(receipt1.ssot_version, '6.309');
+  assert.equal(receipt1.ssot_version, '6.310');
   assert.equal(receipt1.entityCount, expectedTotal);
   assert.equal(receipt1.protectedHomebrewSkipped, 2);
   assert.equal(receipt1.softArchivedCount, 1);
@@ -291,7 +291,7 @@ test('Phase 4 — Plane B Idempotent 500-Doc Batch Sync, Homebrew Protection & D
   // Verify legacy v5 official doc was soft-archived (not deleted)
   const archived = speciesMap.get('species_legacy_v5_retired');
   assert.equal(archived.status, 'deprecated_v5');
-  assert.equal(archived._compendium.deprecated_by_version, '6.309');
+  assert.equal(archived._compendium.deprecated_by_version, '6.310');
 
   // Verify idempotent second run
   const receipt2 = await syncPlaneBToFirestore(STAGING_DIR, mockDb, {

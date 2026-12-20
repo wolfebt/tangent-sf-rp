@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","source-of-truth","02 economy and wealth","matrix"]
-updatedAt: "2026-12-13T11:10:31.208Z"
+updatedAt: "2026-12-20T07:56:34.963Z"
 costs:
   bp: 0
   credits: 0

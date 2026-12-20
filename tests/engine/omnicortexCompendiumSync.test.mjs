@@ -258,7 +258,7 @@ test('Omnicortex Compendium: No Dummy File-Path Placeholders in Seed or Markdown
 
 test('Omnicortex Compendium: Includes 5 Root SSOT Docs, 6 Architect Schema Docs, 2d10 Analysis, and driveDocId Links', () => {
   const seed = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
-  assert.equal(seed.length, 310, `Expected 310 canonical + supplemental compendium articles, got ${seed.length}`);
+  assert.equal(seed.length, 311, `Expected 311 canonical + supplemental compendium articles, got ${seed.length}`);
 
   const seedById = new Map(seed.map((a) => [a.id, a]));
   const expectedAddedIds = [
@@ -273,6 +273,7 @@ test('Omnicortex Compendium: Includes 5 Root SSOT Docs, 6 Architect Schema Docs,
     'doc-architect-99-schema-mechaandautomata',
     'doc-architect-99-schema-architectureandbase',
     'doc-architect-99-schema-planetarysystem',
+    'doc-architect-99-tech-materials',
     'doc-operator-1-00-2d10-analysis'
   ];
 
@@ -289,7 +290,7 @@ test('Omnicortex Compendium: Includes 5 Root SSOT Docs, 6 Architect Schema Docs,
   }
 
   const driveIdCount = seed.filter((a) => Boolean(a.driveDocId)).length;
-  assert(driveIdCount >= 309, `Expected >= 309 articles with driveDocId, got ${driveIdCount}`);
+  assert(driveIdCount >= 310, `Expected >= 310 articles with driveDocId, got ${driveIdCount}`);
 });
 
 test('Omnicortex Compendium: Gazetteer (Atlas & Bestiary) and Gear Catalogs Separation', () => {

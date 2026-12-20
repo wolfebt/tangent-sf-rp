@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","features","1.08.combatfeatures.d_w","mechanics"]
-updatedAt: "2026-12-13T11:10:31.118Z"
+updatedAt: "2026-12-20T07:56:34.895Z"
 costs:
   bp: 0
   credits: 0

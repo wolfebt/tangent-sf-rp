@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","character_creation","1.01.startingwealthandmeta","mechanics"]
-updatedAt: "2026-12-13T11:10:30.628Z"
+updatedAt: "2026-12-20T07:56:34.511Z"
 costs:
   bp: 0
   credits: 0

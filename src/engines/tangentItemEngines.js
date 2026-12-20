@@ -39,6 +39,13 @@ export {
   resolveItemCostDC,
   calculateScrapMassRequired
 };
+export {
+  calculateRhaMaterial,
+  calculateWeaponMaterialSP,
+  calculateScaledWeaponPenetration,
+  lookupStructuralMaterial,
+  lookupWeaponSubstrate
+} from './tangentMaterialsEngine.js';
 
 /**
  * LAW-51 / LAW-60 Force Field Matrix Points (MP):

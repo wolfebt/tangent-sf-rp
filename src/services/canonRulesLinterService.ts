@@ -21,6 +21,8 @@ export interface CanonLintDiagnostic {
     | 'NO_LATEX_OR_DOLLAR'
     | 'NO_LEGACY_COMPANION_SPLIT'
     | 'NO_LEGACY_FORGE_MATH'
+    | 'NO_LEGACY_LAW61_SCALING'
+    | 'NO_LEGACY_LAW62_MATERIALS'
     | 'SYNTHETIC_STRUCTURE_CANON'
     | 'ORGANIC_BASELINE_VITALS'
     | 'TECH_LEVEL_BOUNDS'
@@ -200,6 +202,32 @@ export function lintCanonContent(input: CanonLintInput): CanonLintDiagnostic[] {
       message: `Detected retired LAW-60 token "${legacyForgeMatch[0]}". Force Fields strictly use MP = 5 x Field DR and Precursor Tech uses TL 6.`,
       suggestion: 'Replace 2x Field DR with MP = 5 x Field DR and replace TL X with TL 6.',
       matchText: legacyForgeMatch[0]
+    });
+  }
+
+  // 2k. Rule 15 / LAW-61 Thermal Lance Base Pen 8 drift
+  const legacyLaw61Match = plainText.match(/Thermal\s+Lance[^.\n]{0,80}\bPen(?:etration)?\s*[:=]?\s*8\b/i);
+  if (legacyLaw61Match) {
+    diagnostics.push({
+      id: `lint_law61_${diagnostics.length}`,
+      ruleCode: 'NO_LEGACY_LAW61_SCALING',
+      severity: 'warning',
+      message: `Detected retired LAW-61 value "${legacyLaw61Match[0]}". Thermal Lance is unified to Base Pen 10 (x Scale Multiplier).`,
+      suggestion: 'Update Thermal Lance Base Penetration to 10 (multiplied linearly by Scale Multiplier on Tier 2 platforms).',
+      matchText: legacyLaw61Match[0]
+    });
+  }
+
+  // 2l. Rule 16 / LAW-62 & LAW-36 Trademarked Kevlar / Vulcan Minigun drift
+  const legacyLaw62Match = plainText.match(/\b(?:Kevlar|Vulcan\s+(?:Minigun|Cannon|Autocannon))\b/i);
+  if (legacyLaw62Match) {
+    diagnostics.push({
+      id: `lint_law62_${diagnostics.length}`,
+      ruleCode: 'NO_LEGACY_LAW62_MATERIALS',
+      severity: 'warning',
+      message: `Detected trademarked term "${legacyLaw62Match[0]}" prohibited under LAW-36 / LAW-62.`,
+      suggestion: 'Replace Kevlar with Aramid Ballistic Weave and Vulcan Minigun with Rotary Autocannon.',
+      matchText: legacyLaw62Match[0]
     });
   }
 

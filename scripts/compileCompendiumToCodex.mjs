@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * @file compileCompendiumToCodex.mjs
- * @description Phases 2–4 CLI Orchestrator for the 309-Document SSOT v6.309 Codex Compiler.
+ * @description Phases 2–4 CLI Orchestrator for the 310-Document SSOT v6.310 Codex Compiler.
  *
  * Usage:
  *   node scripts/compileCompendiumToCodex.mjs --dry-run --from-cache
@@ -63,7 +63,7 @@ async function main() {
   const rebuildSeed = args.has('--rebuild-seed');
   const runStage4 = isPublish || isSeedOnly || isDryRunPublish;
 
-  console.log('[1/4] Checking Stage 1 Drive delta cache against 309-Doc Manifest (Q-306)...');
+  console.log('[1/4] Checking Stage 1 Drive delta cache against 310-Doc Manifest (Q-306)...');
   const exported = await exportChangedCompendiumDocs({
     onlyQueueId,
     force,
@@ -83,7 +83,7 @@ async function main() {
   );
 
   if (!onlyQueueId) {
-    console.log('\n=== Canonical Count Scorecard (SSOT v6.309) ===');
+    console.log('\n=== Canonical Count Scorecard (SSOT v6.310) ===');
     for (const [datasetKey, row] of Object.entries(summary.targetComparison)) {
       const badge = row.match ? 'PASS' : 'MISS';
       console.log(
@@ -144,7 +144,7 @@ async function main() {
   console.log(
     `      Firestore (${receipt.target}): upserted=${receipt.upsertedCount}/${receipt.entityCount}, batches=${receipt.batchesCommitted}, protectedHomebrewSkipped=${receipt.protectedHomebrewSkipped}, softArchived=${receipt.softArchivedCount}`
   );
-  console.log('[STAGE 4 COMPLETE] Wrote build/codex_staging/ingestion_receipt_v6_309.json');
+  console.log('[STAGE 4 COMPLETE] Wrote build/codex_staging/ingestion_receipt_v6_310.json');
 }
 
 main().catch((err) => {

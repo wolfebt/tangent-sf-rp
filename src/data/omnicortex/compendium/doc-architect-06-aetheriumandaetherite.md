@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","technology","06.aetheriumandaetherite","matrix"]
-updatedAt: "2026-12-13T11:10:31.272Z"
+updatedAt: "2026-12-20T07:56:35.019Z"
 costs:
   bp: 0
   credits: 0
@@ -235,7 +235,7 @@ Full mastery of Aetherite catalyzes an industrial singularity while creating a s
 11. **The Star-Touched Prodigy:** A child born beside an unshielded mining seam manifests uncontrolled dimensional rifts, hunted simultaneously by corporate bio-labs, military handlers, and apocalyptic zealots.  
 12. **The Cult of the Void Star:** Esoteric fanatics attempt to detonate raw Aetherium lures inside a black-hole accretion disk to summon a stellar avatar.  
 13. **The Moral Choice of Easy Synthesis:** Operators recover a cheap refinement blueprint whose hidden byproduct induces multi-generational Aether-Sickness across host biospheres, forcing a high-stakes ethical decision over destroying, publishing, or quarantining the schema.  
-14. **Whispers of the Suppressors:** Automated TL 6 (TL X) Progenitor sentinels destroy three consecutive survey ships near a super-vein, forcing Operators to decipher whether the Guardians are saving the sector from an Aetheric Singularity Event or enforcing an ancient quarantine.
+14. **Whispers of the Suppressors:** Automated TL 6 Progenitor sentinels destroy three consecutive survey ships near a super-vein, forcing Operators to decipher whether the Guardians are saving the sector from an Aetheric Singularity Event or enforcing an ancient quarantine.
 
 ### ***D. AETHERIUM, AETHERITE & PSYCHOLITH VISUAL SEMIOTICS (TRI-MODAL HI-FI ROUTING — LAW-42 REV. 2\)***
 

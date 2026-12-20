@@ -1,6 +1,6 @@
 /**
  * @file phase1CompendiumV6Sync.test.mjs
- * @description Phase 1 Regression & Verification Suite for SSOT v6.309 (309 Active Docs).
+ * @description Phase 1 Regression & Verification Suite for SSOT v6.310 (310 Active Docs).
  * Covers: KV-cached axioms, RAG public visibility precedence, AIME role firewall + context hydration,
  * 00.03 4k HI-FI CHROMA compiler, Dual-Key adapter, deterministic engine sync (LAW-04, LAW-06,
  * LAW-51, LAW-53, LAW-54, LAW-56, Called Shots), and Codex registry modernization.
@@ -53,7 +53,7 @@ import {
 import { DBMFunctionRegistry } from '../../src/engine/ai/DBMFunctionRegistry.ts';
 import { getDatasetByKey } from '../../src/pages/Codex/codexPromptRegistry.js';
 
-test('Phase 1 SSOT v6.309 Synchronization & Regression Suite', async (t) => {
+test('Phase 1 SSOT v6.310 Synchronization & Regression Suite', async (t) => {
   await t.test('1. Omnicortex RAG explicit visibility === "public" overrides architect/ citation prefix while sealing visibility === "architect"', () => {
     const publicForgeChunk = {
       id: 'forge-mecha-99',
@@ -96,7 +96,7 @@ test('Phase 1 SSOT v6.309 Synchronization & Regression Suite', async (t) => {
   });
 
   await t.test('2. Static KV-cached axioms, AIME role firewall (operator vs architect), and non-bypassing assembleAimeContext', () => {
-    assert.equal(SSOT_VERSION, '6.309');
+    assert.equal(SSOT_VERSION, '6.310');
     assert.ok(TANGENT_AXIOMS_FULL.includes('DEFENDER WINS ALL TIES'));
     assert.ok(TANGENT_AXIOMS_FULL.includes('lethal attacks & lethal crits strike Health directly'));
     assert.ok(TANGENT_AXIOMS_FULL.includes('6 Free Background Traits'));
@@ -200,7 +200,7 @@ test('Phase 1 SSOT v6.309 Synchronization & Regression Suite', async (t) => {
     assert.equal(adaptedArmor.design_dc, 18);
     assert.equal(adaptedArmor.stats.max_dex, 3);
     assert.equal(adaptedArmor.stats.shield_mp, 40); // 5 * 4 * 2
-    assert.equal(adaptedArmor._compendium.ssot_version, '6.309');
+    assert.equal(adaptedArmor._compendium.ssot_version, '6.310');
     assert.equal(rawArmor.stats.shield_mp, undefined, 'Must not mutate original record');
 
     const adaptedWorld = attachDualKeyAliases({ name: 'Koppar', twp: 'A:7:6:5:8:5:6:3:1' }, 'world');

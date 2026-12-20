@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","metaphysics","4.00.mental","mechanics"]
-updatedAt: "2026-12-13T11:10:31.203Z"
+updatedAt: "2026-12-20T07:56:34.959Z"
 costs:
   bp: 0
   credits: 0

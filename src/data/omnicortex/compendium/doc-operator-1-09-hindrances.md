@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","source-of-truth","1.09 hindrances","mechanics"]
-updatedAt: "2026-12-13T11:10:31.128Z"
+updatedAt: "2026-12-20T07:56:34.907Z"
 costs:
   bp: 0
   credits: 0

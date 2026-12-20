@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","core-engine","00.00 readme","matrix"]
-updatedAt: "2026-12-13T11:10:31.313Z"
+updatedAt: "2026-12-20T07:56:35.057Z"
 costs:
   bp: 0
   credits: 0

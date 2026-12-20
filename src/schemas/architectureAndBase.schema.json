@@ -125,17 +125,18 @@
         },
         "damage_resistance_dr": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "LAW-61: Flat Civil Shell DR (2-25) on bare unarmored shells, or Scaled Hull DR = Base Plating DR x scale_multiplier when military Physical Hull Plating is installed (anchored to Footprint Scale; Bulwark adds +5 x scale_multiplier)"
         },
         "shield_dr": {
           "type": "integer",
           "minimum": 0,
-          "description": "Exterior Layer 2 Force Field DR (LAW-51 & LAW-53)"
+          "description": "Exterior Layer 2 Force Field Scaled Field DR = Base Field DR x scale_multiplier (anchored to Footprint Scale per LAW-51, LAW-53 & LAW-61)"
         },
         "shield_mp": {
           "type": "integer",
           "minimum": 0,
-          "description": "LAW-51 & LAW-53 Structural Force Field Matrix Points (5 x shield_dr x scale_multiplier = 50 to 100 x Scale MP when shielded; 0 when unshielded)"
+          "description": "LAW-51, LAW-53 & LAW-61 Structural Force Field Matrix Points = 5 x shield_dr x stories (equivalently 5 x Base Field DR x scale_multiplier x stories; 0 when unshielded)"
         },
         "static_or_active_defense_cr": {
           "type": "integer",
@@ -213,7 +214,7 @@
         "disconnected_modules_credit_value": {
           "type": "number",
           "minimum": 0,
-          "description": "Additive Credit sum of post-construction mundane or standalone retrofit modules"
+          "description": "LAW-60 & LAW-61 additive Credit sum of Class B hardpoints/Disconnected Interior Modules (1x Standalone EUFT Value) plus Class A Hull-Envelope systems (Standalone x1 EUFT Value x scale_multiplier x stories) on both initial builds and retrofits"
         },
         "mobile_chassis_tax_20pct_credits": {
           "type": "number",

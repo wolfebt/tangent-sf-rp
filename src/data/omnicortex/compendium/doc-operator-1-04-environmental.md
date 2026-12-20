@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","factions","1.04.environmental","mechanics"]
-updatedAt: "2026-12-13T11:10:30.948Z"
+updatedAt: "2026-12-20T07:56:34.769Z"
 costs:
   bp: 0
   credits: 0
@@ -171,7 +171,7 @@ Operators with an **07\. Environmental Wardens** background may apply their Fact
 | **Endurance** | Endurance ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)) | Grants **\+4** on Fortitude/Athletics checks against sustained forced marches, swimming, starvation, thirst, and environmental Vitality fatigue. |
 | **Environmental Resistance** | Adapted / Bonded Terrain / Resistance — Elemental ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit) & [1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)) | Thrives unpenalized across extreme jungle humidity, desert heat, or alpine cold (biome acclimation via *Adapted* \[1 CP\], **\+2** Initiative/Stealth/Survival in chosen biome via *Bonded Terrain*, or elemental DR/save bonus via *Resistance*). |
 | **Tolerance** | Resistance — Poison & Disease / Hardy ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)) | Robust biological tolerance granting **\+4 Fortitude saves** (or *Advantage* via *Hardy*) against natural plant toxins, fungal spores, and predator venoms. |
-| **Companion (Beast)** | Companion — Beast ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)) | Bonds a loyal **40-CP** native apex predator or reconnaissance xeno-beast (**15 CP Form \+ 25 CP Function**, \+10 CP per extra rank). |
+| **Companion (Beast)** | Companion — Beast ([1.08.SpecialFeatures](https://docs.google.com/document/d/1pLY8QKc1mc3TaLAEi2Ox_6UfppOd6OfzgzkMrBKrK7c/edit)) | Bonds a loyal **40-CP Stage 1** native apex predator or reconnaissance xeno-beast (**Base Creature Build CP \+ Union Surplus CP, \+40 CP per extra Stage, LAW-59**). |
 | **Open General Feature Slot** | Eligible General Feature ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit) & [1.08.GeneralFeatures.N\_Z](https://docs.google.com/document/d/1BPR8YQ8wU7Fx0W7UXw-u29SEg4pLSTtOac_Ut6CTppE/edit)) | Honors Codex General Feature category flexibility, such as *Runner*, *Swimmer*, *Quick*, *Fleet*, or *Scrap-Born Improviser*. |
 
 ## ***4\. TWELVE TYPICAL ENVIRONMENTAL WARDEN ARCHETYPES (OPTIONAL 80-CP GUIDANCE MAPPING / LAW-58) & FOUR ICONIC PERSONAS***

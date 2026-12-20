@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","source-of-truth","1.07 skills","mechanics"]
-updatedAt: "2026-12-13T11:10:31.058Z"
+updatedAt: "2026-12-20T07:56:34.857Z"
 costs:
   bp: 0
   credits: 0

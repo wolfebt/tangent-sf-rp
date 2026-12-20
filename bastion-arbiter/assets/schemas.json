@@ -1,582 +1,358 @@
 {
-  "OperatorCharacter": {
+  "ArchitectureAndBase": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://tangent-rpg.bastion/schemas/operator_character.schema.json",
-    "title": "Tangent Operator & Modular NPC Character Sheet Schema (Clean Edition)",
+    "$id": "https://tangent-rpg.bastion/schemas/architecture_base.schema.json",
+    "title": "Tangent Tier 3 Architectural Structure, Mobile Base & VFT Stat Block Schema (Clean Edition)",
     "type": "object",
     "required": [
-      "name",
-      "persona_mode",
-      "power_tier",
-      "cp_budget",
-      "identity",
-      "attributes",
-      "saves",
-      "pools",
-      "mitigation_profile",
-      "skills",
-      "features",
-      "traits",
-      "equipment_udu"
+      "model_name",
+      "footprint_size",
+      "height_class",
+      "stories",
+      "tech_level",
+      "meta_level",
+      "frame_type",
+      "faction_style",
+      "statistics",
+      "economics",
+      "module_configuration"
     ],
     "properties": {
-      "name": {
+      "model_name": {
         "type": "string"
       },
-      "persona_mode": {
+      "footprint_size": {
         "type": "string",
         "enum": [
-          "Operator",
-          "Modular_NPC"
-        ],
-        "description": "Operator enforces 150+ CP starting floor, TL/ML 0-5 cap, and WS 0-60 cap; Modular_NPC unlocks Volume II MCM Tiers 0-20 (0-525+ CP), TL/ML 0-6, and WS 0-80+"
-      },
-      "power_tier": {
-        "type": "string",
-        "enum": [
-          "Tier 1: Operative (150-199 CP)",
-          "Tier 2: Tactical (200-299 CP)",
-          "Tier 3: Strategic (300-449 CP)",
-          "Tier 4: Mythic (450+ CP)",
-          "MCM Tier 0: Civilian / Minion (Under 50 CP)",
-          "MCM Tier 1: Adept (50 CP)",
-          "MCM Tier 2: Militia (75 CP)",
-          "MCM Tier 3: Trooper (100 CP)",
-          "MCM Tier 4: Standard (125 CP)",
-          "MCM Tier 5: Professional (150 CP — Operator Baseline)",
-          "MCM Tier 6: Veteran (175 CP)",
-          "MCM Tier 7: Specialist (200 CP)",
-          "MCM Tier 8: Elite (225 CP)",
-          "MCM Tier 9: Operative (250 CP)",
-          "MCM Tier 10: Champion (275 CP)",
-          "MCM Tier 11: Warlord (300 CP)",
-          "MCM Tier 12: Commander (325 CP)",
-          "MCM Tier 13: General (350 CP)",
-          "MCM Tier 14: Paragon (375 CP)",
-          "MCM Tier 15: High Lord (400 CP)",
-          "MCM Tier 16: Heroic (425 CP)",
-          "MCM Tier 17: Legend (450 CP)",
-          "MCM Tier 18: Ascendant (475 CP)",
-          "MCM Tier 19: Demigod (500 CP)",
-          "MCM Tier 20: Cosmic / Mythic (525+ CP)"
+          "Miniscule",
+          "Fine",
+          "Diminutive",
+          "Tiny",
+          "Small",
+          "Medium",
+          "Large",
+          "Huge",
+          "Gargantuan",
+          "Colossal",
+          "Enormous",
+          "Titanic",
+          "Super Gargantuan",
+          "Mega Colossal"
         ]
       },
-      "cp_budget": {
+      "footprint_dimensions_dual": {
+        "type": "string",
+        "description": "LAW-25 dual imperial and metric ground dimensions and area (for example, 80 x 80 ft / 24 x 24 m [6,400 sq ft / 595 sq m])"
+      },
+      "scale_multiplier": {
+        "type": "number",
+        "minimum": 0.08,
+        "description": "Chassis Scale Multiplier (Small 0.5, Medium 1, Large 2, Huge 5, Gargantuan 10, Colossal 20, Enormous 40, Titanic 80, Super Gargantuan 160, Mega Colossal 320)"
+      },
+      "height_class": {
+        "type": "string",
+        "enum": [
+          "Single",
+          "Duplex",
+          "Multi-Story",
+          "Mid-Rise",
+          "High-Rise",
+          "Skyscraper"
+        ]
+      },
+      "stories": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "tech_level": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 6,
+        "description": "Playable Operator structures cap strictly at TL 5 per LAW-11 (clean TL 2 industrial builds apply -2 CR with zero flaw per LAW-35); TL 6 is Non-Player Precursor/Sovereign only"
+      },
+      "meta_level": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 6,
+        "description": "Playable structural Meta-Tech caps at ML 5 per LAW-11 (50% Refined Aetherite substrate, 0 KP reactor/Essence channeling per LAW-20); ML 6 is Non-Player Cosmic/Precursor only"
+      },
+      "frame_type": {
+        "type": "string",
+        "enum": [
+          "Industrial",
+          "Standard",
+          "Elevated",
+          "Tower",
+          "Subterranean",
+          "Biomimetic",
+          "Dynamic",
+          "Palatial"
+        ]
+      },
+      "faction_style": {
+        "type": "string",
+        "description": "12-Polity secular or cultural architectural skin from Q-287 (Corporate Syndicate, Impyrium Dominion, Impyrium Ascendancy, Radiant Impyrium, Dracon Dynasty, Coalition, Outworlds, Alterian Enclave, Auluran Clans, Mekan Collective, Kitin Collective, and Vajar Tribes / Entari Combine, with Vespera noted as an origin/sub-style; LAW-36, LAW-37 & LAW-40)"
+      },
+      "statistics": {
         "type": "object",
         "required": [
-          "total_cp_budget",
-          "species_package_cp",
-          "archetype_guidance_cp",
-          "customization_cp_spent",
-          "personal_hindrance_cp_gained",
-          "choice_bank_cp_exempt",
-          "free_background_traits_count",
-          "net_cp_balanced"
+          "structure_points_sp",
+          "damage_resistance_dr",
+          "shield_dr",
+          "shield_mp",
+          "total_modules_capacity",
+          "is_mobile_structure",
+          "mobile_chassis_tax_modules"
         ],
         "properties": {
-          "total_cp_budget": {
+          "structure_points_sp": {
             "type": "integer",
-            "minimum": 0,
-            "description": "150 CP baseline for starting Tier 1 / MCM Tier 5 Operators; 0-525+ CP across Volume II MCM Tiers 0-20"
+            "minimum": 1,
+            "description": "Pre-calculated Base Footprint SP x Stories x Frame SP Mod x TL SP Multiplier (+20% Base SP if Bulwark); mechanical siege repair requires Rank 6+ Vocation [Engineer / Architect] vs CR = 15 + Area Structure Damage (LAW-12), or Medicine or Knowledge (Xenobiology) on grown biotech hulls"
           },
-          "species_package_cp": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Straight-CP Species package cost (for example, 0 CP Human, 29 CP Playable Synthetic Foundation per LAW-33, 34 CP Standard Alterian)"
+          "wall_breach_sp_10pct_base": {
+            "type": "number",
+            "minimum": 0.1,
+            "description": "10% of Base SP to breach one 10 x 10 ft / 3 x 3 m wall panel (Q-286 Section III.B)"
           },
-          "archetype_guidance_cp": {
+          "disabled_ruin_sp": {
             "type": "integer",
-            "minimum": 0,
-            "description": "LAW-58 Optional Suggested Archetype Guidance spend: 0 CP for Concept-Driven Free-Build, 80 CP when adopting a full 1.02 Archetype package, or any partial straight-CP subset"
+            "const": 0
           },
-          "customization_cp_spent": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "All remaining CP spent across Attributes, Saves, Pools, TL/ML upgrades, Skills, Features, and Extra Traits"
-          },
-          "personal_hindrance_cp_gained": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 10,
-            "description": "Personal character Hindrance refund capped strictly at +10 CP during creation"
-          },
-          "choice_bank_cp_exempt": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "LAW-11 & LAW-34 Cap-Exempt Personal TL/ML downgrade refunds (+10 CP per -1 step below TL 3 / ML 3)"
-          },
-          "species_disadvantage_cp_refund": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Cap-exempt Species Disadvantages and Augmentation Stigmas when tracked outside species_package_cp"
-          },
-          "award_points_earned": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Post-creation Award Points (AP) spent 1-for-1 (1 AP = 1 CP)"
-          },
-          "ap_debt": {
-            "type": "integer",
+          "catastrophic_collapse_neg_50pct_sp": {
+            "type": "number",
             "maximum": 0,
-            "description": "Revivification Award Points Debt (-5 AP Debt per clinical death revivification)"
+            "description": "-50% of Maximum SP triggers complete load-bearing structural collapse"
           },
-          "free_background_traits_count": {
-            "type": "integer",
-            "enum": [
-              0,
-              6
-            ],
-            "description": "LAW-04 Symmetrical 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation = 6 at 0 CP for Operators; 0 for non-sociological NPCs)"
-          },
-          "net_cp_balanced": {
-            "type": "boolean",
-            "const": true
-          }
-        }
-      },
-      "identity": {
-        "type": "object",
-        "required": [
-          "concept",
-          "species",
-          "faction",
-          "origin",
-          "occupation"
-        ],
-        "properties": {
-          "concept": {
-            "type": "string"
-          },
-          "species": {
-            "type": "string"
-          },
-          "archetype": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Optional suggested character-building guidance template from 1.02 ARCHETYPES (LAW-58); null or omitted for Concept-Driven Free-Build personas"
-          },
-          "faction": {
-            "type": "string"
-          },
-          "origin": {
-            "type": "string"
-          },
-          "secondary_origin": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "occupation": {
-            "type": "string"
-          },
-          "tech_level": {
+          "damage_resistance_dr": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 6,
-            "description": "0-5 playable Operator cap (LAW-11); 6 non-player artifact/cosmic only"
+            "description": "LAW-61: Flat Civil Shell DR (2-25) on bare unarmored shells, or Scaled Hull DR = Base Plating DR x scale_multiplier when military Physical Hull Plating is installed (anchored to Footprint Scale; Bulwark adds +5 x scale_multiplier)"
           },
-          "meta_level": {
+          "shield_dr": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 6,
-            "description": "0-5 playable Operator cap (LAW-11); 6 non-player cosmic only"
+            "description": "Exterior Layer 2 Force Field Scaled Field DR = Base Field DR x scale_multiplier (anchored to Footprint Scale per LAW-51, LAW-53 & LAW-61)"
           },
-          "mbti_profile": {
-            "type": "string"
-          },
-          "biometrics": {
-            "type": "object",
-            "properties": {
-              "age": {
-                "type": "string"
-              },
-              "gender": {
-                "type": "string"
-              },
-              "height_dual": {
-                "type": "string",
-                "description": "Dual imperial/metric height (for example, 5 ft 10 in / 1.78 m per LAW-25)"
-              },
-              "weight_dual": {
-                "type": "string",
-                "description": "Dual imperial/metric weight (for example, 145 lb / 66 kg per LAW-25)"
-              },
-              "movement_walk_dual": {
-                "type": "string",
-                "description": "Dual movement rate (for example, 30 ft / 9 m per round per LAW-25)"
-              },
-              "personality_motive": {
-                "type": "string"
-              },
-              "description_style": {
-                "type": "string"
-              }
-            }
-          }
-        }
-      },
-      "attributes": {
-        "type": "object",
-        "required": [
-          "STR",
-          "AGI",
-          "STA",
-          "INT",
-          "WIS",
-          "CHA"
-        ],
-        "properties": {
-          "STR": {
+          "shield_mp": {
             "type": "integer",
-            "description": "Strength (Might Save)"
+            "minimum": 0,
+            "description": "LAW-51, LAW-53 & LAW-61 Structural Force Field Matrix Points = 5 x shield_dr x stories (equivalently 5 x Base Field DR x scale_multiplier x stories; 0 when unshielded)"
           },
-          "AGI": {
+          "static_or_active_defense_cr": {
             "type": "integer",
-            "description": "Agility (Reflex Save)"
+            "minimum": 1,
+            "description": "Static Defense CR 5 on stationary structures; active Piloting + Handling Defense on mobile platforms (Defender Wins Ties per LAW-06)"
           },
-          "STA": {
-            "type": "integer",
-            "description": "Stamina (Fortitude Save & Layer 6 Base Toughness; never scales Vitality or Health)"
+          "total_modules_capacity": {
+            "type": "number",
+            "minimum": 0.001
           },
-          "INT": {
-            "type": "integer",
-            "description": "Intellect (Reason Save)"
-          },
-          "WIS": {
-            "type": "integer",
-            "description": "Wisdom (Willpower Save, Perception Base per LAW-44, & Non-Corporeal Layer 6 Metaphysical Toughness)"
-          },
-          "CHA": {
-            "type": "integer",
-            "description": "Charisma (Etiquette Save & Karmic Debt Limit CHA + 1)"
-          }
-        }
-      },
-      "saves": {
-        "type": "object",
-        "description": "Active = 2d10 + 2 + (2 x Attr) + Purchased + Feature; Passive CR = 12 + (2 x Attr) + Purchased + Feature; Sentient Synthetics gain Mental Save Advantage per RIP-095",
-        "required": [
-          "might",
-          "reflex",
-          "fortitude",
-          "reason",
-          "willpower",
-          "etiquette"
-        ],
-        "properties": {
-          "might": {
-            "$ref": "#/$defs/save_pair"
-          },
-          "reflex": {
-            "$ref": "#/$defs/save_pair"
-          },
-          "fortitude": {
-            "$ref": "#/$defs/save_pair"
-          },
-          "reason": {
-            "$ref": "#/$defs/save_pair"
-          },
-          "willpower": {
-            "$ref": "#/$defs/save_pair"
-          },
-          "etiquette": {
-            "$ref": "#/$defs/save_pair"
-          },
-          "synthetic_mental_save_advantage": {
+          "is_mobile_structure": {
             "type": "boolean"
-          }
-        }
-      },
-      "pools": {
-        "type": "object",
-        "required": [
-          "chassis_biology",
-          "vitality_max",
-          "health_max",
-          "structure_max",
-          "cp_spent_on_pools",
-          "stability_points_max",
-          "karma_max",
-          "essence_max"
-        ],
-        "properties": {
-          "chassis_biology": {
+          },
+          "mobile_tax_mode": {
             "type": "string",
             "enum": [
-              "Biological",
-              "Synthetic/Construct",
-              "Full-Body Conversion (FBC)",
-              "Non-Corporeal"
+              "Static Foundation (0 Tax)",
+              "Sub-Module 20% Mount Tax (max[0.5 Mounts, 0.20 x Total Mounts] below 1.0 Module)",
+              "Multi-Module 20% Chassis Tax (ceil[0.20 x Modules], min 1.0 Module)",
+              "Civil Undercarriage Retrofit (+20% Credit Surcharge, 0 Interior UDU Lost)"
             ]
           },
-          "synthetic_foundation_29cp": {
-            "type": "boolean",
-            "description": "LAW-33 & RIP-095: True for PR 3+ Playable Synthetics (14 CP Intellect/Sentient + 15 CP Synthetic Chassis = 29 CP Combined Foundation, Base 60 SP)"
-          },
-          "vitality_max": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Base 30 Biological (+5 per 1 CP); absorbs non-lethal trauma, channeling strain, and LAW-54 Vitality Overchannel Burn (2 Vitality per 1 Essence)"
-          },
-          "health_max": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Base 30 Biological (+5 per 1 CP); absorbs direct lethal trauma and 0-Vitality overflow"
-          },
-          "structure_max": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Base 60 SP for Synthetics/Constructs/Entities (+5 SP per 1 CP; 320 SP Base 60 + 260 for FBC; repaired via Rank 6+ Vocation [Engineer] per LAW-12)"
-          },
-          "cp_spent_on_pools": {
-            "type": "integer",
+          "mobile_chassis_tax_modules": {
+            "type": "number",
             "minimum": 0
           },
-          "stability_points_max": {
-            "type": "integer",
-            "description": "STA + 5 for corporeal beings; WIS + 5 for Non-Corporeal Entities"
+          "mobile_chassis_tax_mounts": {
+            "type": "number",
+            "minimum": 0
           },
-          "karma_max": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Base 3 KP; 0 KP may ever be spent on Metaphysics per LAW-20"
+          "propulsion_system": {
+            "type": "string"
           },
-          "essence_max": {
-            "type": "integer",
+          "tactical_speed_ft": {
+            "type": "number",
+            "minimum": 0
+          },
+          "tactical_speed_m": {
+            "type": "number",
             "minimum": 0,
-            "description": "STR + AGI + STA + INT + WIS + CHA + Permanent Attune Skill Rank (+5 Essence per 1 CP direct upgrade)"
+            "description": "LAW-25 metric tactical speed parity"
           }
         }
       },
-      "mitigation_profile": {
-        "type": "object",
-        "description": "LAW-02, LAW-03, LAW-51 & LAW-53 6-Layer Post-Hit Damage Mitigation Cascade",
-        "required": [
-          "force_field_dr",
-          "force_field_mp",
-          "armor_domains",
-          "effective_stacked_armor_dr",
-          "base_toughness_from_sta"
-        ],
-        "properties": {
-          "aura_resistance_dr": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Layer 1: Elemental/Energy Resistance (5 x Stage)"
-          },
-          "force_field_dr": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Layer 2: Pre-Matrix Force Field DR (max 1 Tech + 1 Meta stacked via Diminishing Returns; ignores standard Weapon Penetration)"
-          },
-          "force_field_mp": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Layer 2: Matrix Points (MP = 5 x Field DR per LAW-51)"
-          },
-          "barrier_protection_dr": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Layer 3: Metaphysical Protection / Mind Barrier (5 x Stage)"
-          },
-          "armor_domains": {
-            "type": "object",
-            "required": [
-              "biological_dr",
-              "cybernetic_dr",
-              "metaphysical_dr",
-              "wearable_dr"
-            ],
-            "properties": {
-              "biological_dr": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "cybernetic_dr": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "metaphysical_dr": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "wearable_dr": {
-                "type": "integer",
-                "minimum": 0
-              }
-            }
-          },
-          "effective_stacked_armor_dr": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Layer 4 (LAW-03 & LAW-53): Highest_Domain_DR + sum(ceil(Additional_Domain_DR / 5)), reduced by Weapon Penetration"
-          },
-          "corpus_dr": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Layer 5: Innate/Metaphysical Corpus (Stoneskin, Tough, Elasticity)"
-          },
-          "base_toughness_from_sta": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Layer 6: Current actual STA Attribute Score (min 0) to a 0 minimum damage floor"
-          },
-          "metaphysical_toughness_from_wis": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Layer 6 (Non-Corporeal Entities): Current actual WIS Attribute Score (min 0) against metaphysical/resonant trauma"
-          }
-        }
-      },
-      "skills": {
+      "economics": {
         "type": "object",
         "required": [
-          "background_sr_allocated",
-          "species_sr_allocated",
-          "customization_sr_allocated",
-          "entries"
+          "pricing_mode",
+          "final_crafting_cr",
+          "complexity_tier",
+          "credit_value",
+          "pristine_material_cost_50pct",
+          "scrap_mass_value_required_5x",
+          "annual_upkeep_2pct"
         ],
         "properties": {
-          "background_sr_allocated": {
-            "type": "integer",
+          "pricing_mode": {
+            "type": "string",
             "enum": [
-              0,
-              60
-            ],
-            "description": "60 SR (20 Faction + 20 Origin + 20 Occupation) at 0 CP for Operators"
+              "Highest Complexity Initial Build",
+              "Disconnected Module Valuation (Shell + Additive Modules)",
+              "VFT Differential Costing (100% Most Expensive Form + 80% Additional Forms)"
+            ]
           },
-          "species_sr_allocated": {
+          "final_crafting_cr": {
             "type": "integer",
+            "minimum": 0,
+            "maximum": 85
+          },
+          "shell_crafting_cr": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Optional Structural Shell CR when pricing via Disconnected Module Valuation"
+          },
+          "disconnected_modules_credit_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "LAW-60 & LAW-61 additive Credit sum of Class B hardpoints/Disconnected Interior Modules (1x Standalone EUFT Value) plus Class A Hull-Envelope systems (Standalone x1 EUFT Value x scale_multiplier x stories) on both initial builds and retrofits"
+          },
+          "mobile_chassis_tax_20pct_credits": {
+            "type": "number",
+            "minimum": 0,
+            "description": "0 Cr on initial 5-Step Forge builds paying the 20% UDU Module/Mount tax; +20% of shell value when retrofitting a static civil building onto an external mobile undercarriage"
+          },
+          "complexity_tier": {
+            "type": "string",
+            "enum": [
+              "Scrap / Trivial (CR 0-4)",
+              "Untrained / Simple (CR 5-9)",
+              "Novice (CR 10-14)",
+              "Trained (CR 15-19)",
+              "Expert (CR 20-24)",
+              "Master (CR 25-29)",
+              "Grand Master (CR 30-34)",
+              "Pinnacle (CR 35-39)",
+              "Legendary (CR 40-44)",
+              "Mythic (CR 45-49)",
+              "Transcendent (CR 50-54)",
+              "Apex Sovereign (CR 55-59)",
+              "Sovereign Sector Playable Ceiling (CR 60)",
+              "Multi-Sector Plot Megastructure (CR 61-85)"
+            ]
+          },
+          "credit_value": {
+            "type": "integer",
+            "minimum": 8,
+            "description": "8 Cr floor accommodates CR 0 with -1 CR Flaw (10 x 0.75 = 8 Cr rounded)"
+          },
+          "pristine_material_cost_50pct": {
+            "type": "number",
+            "minimum": 4
+          },
+          "scrap_mass_value_required_5x": {
+            "type": "number",
+            "minimum": 40
+          },
+          "annual_upkeep_2pct": {
+            "type": "number",
             "minimum": 0
           },
-          "customization_sr_allocated": {
+          "civil_labor_pool_min": {
+            "type": "string",
+            "description": "Q-284 Step 5 Civil Labor Pool: Solitary capped at Skill Rank x 100 PP/day; Min 10-worker pool at Tier 3 Industrial Auto-Factory (x200 PP); Min 100-worker pool at Tier 5 Genesis Loom (x5,000 PP)"
+          }
+        }
+      },
+      "vft_architecture_profile": {
+        "type": "object",
+        "description": "Optional Q-286 Section II Variable Form Technology (VFT) profile (LAW-45 & LAW-48)",
+        "required": [
+          "extra_forms_count",
+          "capacity_loss_modules_10pct_each",
+          "shift_action_economy",
+          "active_form_classifications"
+        ],
+        "properties": {
+          "extra_forms_count": {
             "type": "integer",
-            "minimum": 0
+            "minimum": 1
           },
-          "entries": {
+          "capacity_loss_modules_10pct_each": {
+            "type": "number",
+            "minimum": 0.005
+          },
+          "shift_action_economy": {
+            "type": "string",
+            "enum": [
+              "TL 3 Mechanical Hard Shift (Full-Round Action, -4 Defense CR & No Non-PD Fire)",
+              "TL 4 Programmable Matter Fluid Shift (Move Action, 0 Penalty)",
+              "TL 5 Polymatter & Holophotonic State Shift (Free Action 1/Round)"
+            ]
+          },
+          "active_form_classifications": {
             "type": "array",
             "items": {
-              "type": "object",
-              "required": [
-                "skill_name",
-                "rank",
-                "governing_attribute",
-                "total_modifier"
-              ],
-              "properties": {
-                "skill_name": {
-                  "type": "string",
-                  "description": "Canonical 88-Skill / 94-Track identifier from 1.07 SKILLS"
-                },
-                "rank": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 20,
-                  "description": "Base Skill Rank (0-20; Operator Creation Cap = Rank 11, Metafocus Focus Cap = 2 x Personal ML per LAW-15)"
-                },
-                "governing_attribute": {
-                  "type": "string",
-                  "enum": [
-                    "STR",
-                    "AGI",
-                    "STA",
-                    "INT",
-                    "WIS",
-                    "CHA"
-                  ]
-                },
-                "specializations": {
-                  "type": "array",
-                  "description": "Built-up Specialization or Codified Invocation ranks (1-10 at 1 CP/rank; Base Skill Rank 6+ required for secular Specializations, unlocking Effective Ranks 21-30)",
-                  "items": {
-                    "type": "object",
-                    "required": [
-                      "name",
-                      "rank"
-                    ],
-                    "properties": {
-                      "name": {
-                        "type": "string"
-                      },
-                      "rank": {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 10
-                      }
-                    }
-                  }
-                },
-                "specialties": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "total_modifier": {
-                  "type": "integer"
-                }
-              }
+              "type": "string",
+              "enum": [
+                "Form Type A: Structural Integration (Bastion Mode: +100% Hull DR, 0 Speed)",
+                "Form Type B: Biomimetic Configuration (Mecha / Beast Mode: -50% Hull DR, Scaled Stride & Melee)",
+                "Form Type C: Vehicular Configuration (Interceptor Mode: x1.0 Hull DR, +50% Base Speed)"
+              ]
             }
+          },
+          "foundational_primary_form_value_cr": {
+            "type": "number",
+            "minimum": 8
+          },
+          "discounted_secondary_forms_80pct_cr": {
+            "type": "number",
+            "minimum": 0
           }
         }
       },
-      "features": {
+      "module_configuration": {
         "type": "array",
         "items": {
-          "type": "string"
-        }
-      },
-      "traits": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      },
-      "hindrances": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      },
-      "equipment_udu": {
-        "type": "object",
-        "required": [
-          "wealth_score",
-          "sockets_used",
-          "sockets_max"
-        ],
-        "properties": {
-          "wealth_score": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 80,
-            "description": "Playable Operators cap strictly at WS 60 per LAW-13; NPC/Sovereign profiles span WS 0-80"
-          },
-          "liquid_credits": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "augmentations_nodes_used": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 200
-          },
-          "sockets_used": {
-            "type": "number",
-            "minimum": 0
-          },
-          "sockets_max": {
-            "type": "number",
-            "minimum": 0
+          "type": "object",
+          "required": [
+            "name",
+            "udu_type",
+            "capacity_used",
+            "role"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "udu_type": {
+              "type": "string",
+              "enum": [
+                "Module",
+                "Mount"
+              ]
+            },
+            "capacity_used": {
+              "type": "number",
+              "minimum": 0
+            },
+            "component_cr": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "garaged_units": {
+              "type": "string",
+              "description": "Optional vehicle/drone berth manifest obeying 0M locker (Miniscule-Tiny), 0.5M (Small), and 1M = 1x Scale (Medium+)"
+            },
+            "role": {
+              "type": "string"
+            }
           }
         }
       },
       "hi_fi_visuals": {
         "type": "object",
-        "description": "LAW-42 Rev. 2 Layer-1 and Layer-2 visual descriptors routed to 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE (Tri-Modal: HI-FI INK default Graphic Novel General Art, optional HI-FI SKETCH Technical Line Art, optional HI-FI CHROMA Painted Realism Cover Art; Layer-3 rendering centralized in 00.03; LAW-55 retired — zero resolution tokens)",
+        "description": "LAW-42 Rev. 2 Layer-1 and Layer-2 architectural visual descriptors routed to 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE (Tri-Modal: HI-FI INK default Graphic Novel General Art, optional HI-FI SKETCH Technical Line Art, optional HI-FI CHROMA Painted Realism Cover Art; ARCHITECTURAL ESTABLISHING SHOT or INTERIOR SPACE; LAW-55 retired — zero resolution tokens)",
         "required": [
           "content_prompt",
           "guidance_prompt",
@@ -611,24 +387,7 @@
               "VEHICLE / MECH DESIGN",
               "INTERIOR SPACE"
             ],
-            "default": "MASTER"
-          }
-        }
-      }
-    },
-    "$defs": {
-      "save_pair": {
-        "type": "object",
-        "required": [
-          "active_bonus",
-          "passive_cr"
-        ],
-        "properties": {
-          "active_bonus": {
-            "type": "integer"
-          },
-          "passive_cr": {
-            "type": "integer"
+            "default": "ARCHITECTURAL ESTABLISHING SHOT"
           }
         }
       }
@@ -1442,6 +1201,113 @@
             "default": "MASTER"
           }
         }
+      },
+      "material_profile": {
+        "type": "object",
+        "description": "LAW-62 / RIP-104 RHA Structural Material Calibration, Geometric Scaling & Weapon Substrate Profile (99.Tech.Materials Q-309)",
+        "required": [
+          "i_dr"
+        ],
+        "properties": {
+          "material_name": {
+            "type": "string"
+          },
+          "i_dr": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Normalized Penetration Index relative to 1.00 in / 25.4 mm RHA Hard Steel (1.00)"
+          },
+          "i_s": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1,
+            "description": "Normalized Structure Index relative to 1.00 in x 10 sq ft RHA Hard Steel panel (1.00)"
+          },
+          "thickness_in": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1
+          },
+          "area_sqft": {
+            "type": "number",
+            "minimum": 0,
+            "default": 10
+          },
+          "density_ratio_rha": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1,
+            "description": "Material density relative to RHA Steel (7.85 g/cm3 = 1.00x); >= 1.90x grants +2 Density_Pen_Bonus"
+          },
+          "dr_tangent": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "round(20 x I_DR x t^0.75)"
+          },
+          "arch_base_plating_dr": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "round(5 x I_DR) before Footprint Scale Multiplier (LAW-61)"
+          },
+          "sp_homogeneous": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "round(20 x I_S x (A / 10)^(1/3) x t^(1/3))"
+          },
+          "sp_unliving": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "round(0.50 x sp_homogeneous)"
+          },
+          "broken_threshold_sp": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "floor(0.50 x max SP); below this threshold effective DR is halved"
+          },
+          "cover_dr_penetration": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "dr_tangent + floor(sp_homogeneous / 4)"
+          },
+          "base_mat_pen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "max(0, round(3 x log2(I_DR)))"
+          },
+          "density_pen_bonus": {
+            "type": "integer",
+            "enum": [
+              0,
+              2
+            ],
+            "description": "+2 if density_ratio_rha >= 1.90 (15.0+ g/cm3)"
+          },
+          "total_mat_pen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "base_mat_pen + density_pen_bonus"
+          },
+          "edge_upgrade_pen": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "innate_type_pen": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "ammo_pen": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "total_pen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "innate_type_pen + max(total_mat_pen, edge_upgrade_pen) + ammo_pen"
+          }
+        }
       }
     }
   },
@@ -1594,17 +1460,18 @@
           },
           "armor_dr": {
             "type": "integer",
-            "minimum": 0
+            "minimum": 0,
+            "description": "LAW-61: Scaled Hull DR = Base Plating DR x scale_multiplier (Medium x1 Power Armor stays 1x; sub-Medium rounds min 1 if Base DR > 0)"
           },
           "shield_dr": {
             "type": "integer",
             "minimum": 0,
-            "description": "Outer Vehicular Force Field Pre-Matrix DR (LAW-51)"
+            "description": "Outer Vehicular Force Field Scaled Field DR = Base Field DR x scale_multiplier (LAW-51 & LAW-61)"
           },
           "shield_mp": {
             "type": "integer",
             "minimum": 0,
-            "description": "LAW-51 & LAW-53 Vehicular Shield Matrix Points (50 to 100 x Scale MP on shielded craft; 0 if unshielded)"
+            "description": "LAW-51, LAW-53 & LAW-61 Vehicular Shield Matrix Points = 5 x shield_dr (algebraically identical to 5 x Base Field DR x scale_multiplier; 0 if unshielded)"
           },
           "defense_cr": {
             "type": "integer",
@@ -1769,7 +1636,7 @@
           "disconnected_systems_credit_value": {
             "type": "number",
             "minimum": 0,
-            "description": "LAW-60 credit summation for modular disconnected sub-systems and components"
+            "description": "LAW-60 & LAW-61 credit summation: Class A Hull-Envelope systems (Armor, Shields, Psionic Wards, FTL Drives) summed at Standalone x1 EUFT Value x scale_multiplier + Class B discrete hardpoints summed at 1x Standalone EUFT Value"
           },
           "shipyard_labor_pool_min": {
             "type": "string",
@@ -1914,7 +1781,7 @@
             "weapon_penetration": {
               "type": "integer",
               "minimum": 0,
-              "description": "LAW-02 Weapon Penetration (never abbreviated AP)"
+              "description": "LAW-02 & LAW-61 Scaled Weapon Penetration = Base Penetration x scale_multiplier (never abbreviated AP; Thermal Lance unified to Base Pen 10)"
             },
             "range_dual": {
               "type": "string",
@@ -1973,359 +1840,584 @@
       }
     }
   },
-  "ArchitectureAndBase": {
+  "OperatorCharacter": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://tangent-rpg.bastion/schemas/architecture_base.schema.json",
-    "title": "Tangent Tier 3 Architectural Structure, Mobile Base & VFT Stat Block Schema (Clean Edition)",
+    "$id": "https://tangent-rpg.bastion/schemas/operator_character.schema.json",
+    "title": "Tangent Operator & Modular NPC Character Sheet Schema (Clean Edition)",
     "type": "object",
     "required": [
-      "model_name",
-      "footprint_size",
-      "height_class",
-      "stories",
-      "tech_level",
-      "meta_level",
-      "frame_type",
-      "faction_style",
-      "statistics",
-      "economics",
-      "module_configuration"
+      "name",
+      "persona_mode",
+      "power_tier",
+      "cp_budget",
+      "identity",
+      "attributes",
+      "saves",
+      "pools",
+      "mitigation_profile",
+      "skills",
+      "features",
+      "traits",
+      "equipment_udu"
     ],
     "properties": {
-      "model_name": {
+      "name": {
         "type": "string"
       },
-      "footprint_size": {
+      "persona_mode": {
         "type": "string",
         "enum": [
-          "Miniscule",
-          "Fine",
-          "Diminutive",
-          "Tiny",
-          "Small",
-          "Medium",
-          "Large",
-          "Huge",
-          "Gargantuan",
-          "Colossal",
-          "Enormous",
-          "Titanic",
-          "Super Gargantuan",
-          "Mega Colossal"
-        ]
+          "Operator",
+          "Modular_NPC"
+        ],
+        "description": "Operator enforces 150+ CP starting floor, TL/ML 0-5 cap, and WS 0-60 cap; Modular_NPC unlocks Volume II MCM Tiers 0-20 (0-525+ CP), TL/ML 0-6, and WS 0-80+"
       },
-      "footprint_dimensions_dual": {
-        "type": "string",
-        "description": "LAW-25 dual imperial and metric ground dimensions and area (for example, 80 x 80 ft / 24 x 24 m [6,400 sq ft / 595 sq m])"
-      },
-      "scale_multiplier": {
-        "type": "number",
-        "minimum": 0.08,
-        "description": "Chassis Scale Multiplier (Small 0.5, Medium 1, Large 2, Huge 5, Gargantuan 10, Colossal 20, Enormous 40, Titanic 80, Super Gargantuan 160, Mega Colossal 320)"
-      },
-      "height_class": {
+      "power_tier": {
         "type": "string",
         "enum": [
-          "Single",
-          "Duplex",
-          "Multi-Story",
-          "Mid-Rise",
-          "High-Rise",
-          "Skyscraper"
+          "Tier 1: Operative (150-199 CP)",
+          "Tier 2: Tactical (200-299 CP)",
+          "Tier 3: Strategic (300-449 CP)",
+          "Tier 4: Mythic (450+ CP)",
+          "MCM Tier 0: Civilian / Minion (Under 50 CP)",
+          "MCM Tier 1: Adept (50 CP)",
+          "MCM Tier 2: Militia (75 CP)",
+          "MCM Tier 3: Trooper (100 CP)",
+          "MCM Tier 4: Standard (125 CP)",
+          "MCM Tier 5: Professional (150 CP — Operator Baseline)",
+          "MCM Tier 6: Veteran (175 CP)",
+          "MCM Tier 7: Specialist (200 CP)",
+          "MCM Tier 8: Elite (225 CP)",
+          "MCM Tier 9: Operative (250 CP)",
+          "MCM Tier 10: Champion (275 CP)",
+          "MCM Tier 11: Warlord (300 CP)",
+          "MCM Tier 12: Commander (325 CP)",
+          "MCM Tier 13: General (350 CP)",
+          "MCM Tier 14: Paragon (375 CP)",
+          "MCM Tier 15: High Lord (400 CP)",
+          "MCM Tier 16: Heroic (425 CP)",
+          "MCM Tier 17: Legend (450 CP)",
+          "MCM Tier 18: Ascendant (475 CP)",
+          "MCM Tier 19: Demigod (500 CP)",
+          "MCM Tier 20: Cosmic / Mythic (525+ CP)"
         ]
       },
-      "stories": {
-        "type": "integer",
-        "minimum": 1
-      },
-      "tech_level": {
-        "type": "integer",
-        "minimum": 0,
-        "maximum": 6,
-        "description": "Playable Operator structures cap strictly at TL 5 per LAW-11 (clean TL 2 industrial builds apply -2 CR with zero flaw per LAW-35); TL 6 is Non-Player Precursor/Sovereign only"
-      },
-      "meta_level": {
-        "type": "integer",
-        "minimum": 0,
-        "maximum": 6,
-        "description": "Playable structural Meta-Tech caps at ML 5 per LAW-11 (50% Refined Aetherite substrate, 0 KP reactor/Essence channeling per LAW-20); ML 6 is Non-Player Cosmic/Precursor only"
-      },
-      "frame_type": {
-        "type": "string",
-        "enum": [
-          "Industrial",
-          "Standard",
-          "Elevated",
-          "Tower",
-          "Subterranean",
-          "Biomimetic",
-          "Dynamic",
-          "Palatial"
-        ]
-      },
-      "faction_style": {
-        "type": "string",
-        "description": "12-Polity secular or cultural architectural skin from Q-287 (Corporate Syndicate, Impyrium Dominion, Impyrium Ascendancy, Radiant Impyrium, Dracon Dynasty, Coalition, Outworlds, Alterian Enclave, Auluran Clans, Mekan Collective, Kitin Collective, and Vajar Tribes / Entari Combine, with Vespera noted as an origin/sub-style; LAW-36, LAW-37 & LAW-40)"
-      },
-      "statistics": {
+      "cp_budget": {
         "type": "object",
         "required": [
-          "structure_points_sp",
-          "damage_resistance_dr",
-          "shield_dr",
-          "shield_mp",
-          "total_modules_capacity",
-          "is_mobile_structure",
-          "mobile_chassis_tax_modules"
+          "total_cp_budget",
+          "species_package_cp",
+          "archetype_guidance_cp",
+          "customization_cp_spent",
+          "personal_hindrance_cp_gained",
+          "choice_bank_cp_exempt",
+          "free_background_traits_count",
+          "net_cp_balanced"
         ],
         "properties": {
-          "structure_points_sp": {
+          "total_cp_budget": {
             "type": "integer",
-            "minimum": 1,
-            "description": "Pre-calculated Base Footprint SP x Stories x Frame SP Mod x TL SP Multiplier (+20% Base SP if Bulwark); mechanical siege repair requires Rank 6+ Vocation [Engineer / Architect] vs CR = 15 + Area Structure Damage (LAW-12), or Medicine or Knowledge (Xenobiology) on grown biotech hulls"
+            "minimum": 0,
+            "description": "150 CP baseline for starting Tier 1 / MCM Tier 5 Operators; 0-525+ CP across Volume II MCM Tiers 0-20"
           },
-          "wall_breach_sp_10pct_base": {
-            "type": "number",
-            "minimum": 0.1,
-            "description": "10% of Base SP to breach one 10 x 10 ft / 3 x 3 m wall panel (Q-286 Section III.B)"
-          },
-          "disabled_ruin_sp": {
+          "species_package_cp": {
             "type": "integer",
-            "const": 0
+            "minimum": 0,
+            "description": "Straight-CP Species package cost (for example, 0 CP Human, 29 CP Playable Synthetic Foundation per LAW-33, 34 CP Standard Alterian)"
           },
-          "catastrophic_collapse_neg_50pct_sp": {
-            "type": "number",
+          "archetype_guidance_cp": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "LAW-58 Optional Suggested Archetype Guidance spend: 0 CP for Concept-Driven Free-Build, 80 CP when adopting a full 1.02 Archetype package, or any partial straight-CP subset"
+          },
+          "customization_cp_spent": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "All remaining CP spent across Attributes, Saves, Pools, TL/ML upgrades, Skills, Features, and Extra Traits"
+          },
+          "personal_hindrance_cp_gained": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10,
+            "description": "Personal character Hindrance refund capped strictly at +10 CP during creation"
+          },
+          "choice_bank_cp_exempt": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "LAW-11 & LAW-34 Cap-Exempt Personal TL/ML downgrade refunds (+10 CP per -1 step below TL 3 / ML 3)"
+          },
+          "species_disadvantage_cp_refund": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Cap-exempt Species Disadvantages and Augmentation Stigmas when tracked outside species_package_cp"
+          },
+          "award_points_earned": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Post-creation Award Points (AP) spent 1-for-1 (1 AP = 1 CP)"
+          },
+          "ap_debt": {
+            "type": "integer",
             "maximum": 0,
-            "description": "-50% of Maximum SP triggers complete load-bearing structural collapse"
+            "description": "Revivification Award Points Debt (-5 AP Debt per clinical death revivification)"
           },
-          "damage_resistance_dr": {
+          "free_background_traits_count": {
             "type": "integer",
-            "minimum": 0
-          },
-          "shield_dr": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Exterior Layer 2 Force Field DR (LAW-51 & LAW-53)"
-          },
-          "shield_mp": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "LAW-51 & LAW-53 Structural Force Field Matrix Points (5 x shield_dr x scale_multiplier = 50 to 100 x Scale MP when shielded; 0 when unshielded)"
-          },
-          "static_or_active_defense_cr": {
-            "type": "integer",
-            "minimum": 1,
-            "description": "Static Defense CR 5 on stationary structures; active Piloting + Handling Defense on mobile platforms (Defender Wins Ties per LAW-06)"
-          },
-          "total_modules_capacity": {
-            "type": "number",
-            "minimum": 0.001
-          },
-          "is_mobile_structure": {
-            "type": "boolean"
-          },
-          "mobile_tax_mode": {
-            "type": "string",
             "enum": [
-              "Static Foundation (0 Tax)",
-              "Sub-Module 20% Mount Tax (max[0.5 Mounts, 0.20 x Total Mounts] below 1.0 Module)",
-              "Multi-Module 20% Chassis Tax (ceil[0.20 x Modules], min 1.0 Module)",
-              "Civil Undercarriage Retrofit (+20% Credit Surcharge, 0 Interior UDU Lost)"
-            ]
+              0,
+              6
+            ],
+            "description": "LAW-04 Symmetrical 6 Free Background Traits (2 Faction + 2 Origin + 2 Occupation = 6 at 0 CP for Operators; 0 for non-sociological NPCs)"
           },
-          "mobile_chassis_tax_modules": {
-            "type": "number",
-            "minimum": 0
-          },
-          "mobile_chassis_tax_mounts": {
-            "type": "number",
-            "minimum": 0
-          },
-          "propulsion_system": {
+          "net_cp_balanced": {
+            "type": "boolean",
+            "const": true
+          }
+        }
+      },
+      "identity": {
+        "type": "object",
+        "required": [
+          "concept",
+          "species",
+          "faction",
+          "origin",
+          "occupation"
+        ],
+        "properties": {
+          "concept": {
             "type": "string"
           },
-          "tactical_speed_ft": {
-            "type": "number",
-            "minimum": 0
+          "species": {
+            "type": "string"
           },
-          "tactical_speed_m": {
-            "type": "number",
+          "archetype": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional suggested character-building guidance template from 1.02 ARCHETYPES (LAW-58); null or omitted for Concept-Driven Free-Build personas"
+          },
+          "faction": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "secondary_origin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "occupation": {
+            "type": "string"
+          },
+          "tech_level": {
+            "type": "integer",
             "minimum": 0,
-            "description": "LAW-25 metric tactical speed parity"
+            "maximum": 6,
+            "description": "0-5 playable Operator cap (LAW-11); 6 non-player artifact/cosmic only"
+          },
+          "meta_level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6,
+            "description": "0-5 playable Operator cap (LAW-11); 6 non-player cosmic only"
+          },
+          "mbti_profile": {
+            "type": "string"
+          },
+          "biometrics": {
+            "type": "object",
+            "properties": {
+              "age": {
+                "type": "string"
+              },
+              "gender": {
+                "type": "string"
+              },
+              "height_dual": {
+                "type": "string",
+                "description": "Dual imperial/metric height (for example, 5 ft 10 in / 1.78 m per LAW-25)"
+              },
+              "weight_dual": {
+                "type": "string",
+                "description": "Dual imperial/metric weight (for example, 145 lb / 66 kg per LAW-25)"
+              },
+              "movement_walk_dual": {
+                "type": "string",
+                "description": "Dual movement rate (for example, 30 ft / 9 m per round per LAW-25)"
+              },
+              "personality_motive": {
+                "type": "string"
+              },
+              "description_style": {
+                "type": "string"
+              }
+            }
           }
         }
       },
-      "economics": {
+      "attributes": {
         "type": "object",
         "required": [
-          "pricing_mode",
-          "final_crafting_cr",
-          "complexity_tier",
-          "credit_value",
-          "pristine_material_cost_50pct",
-          "scrap_mass_value_required_5x",
-          "annual_upkeep_2pct"
+          "STR",
+          "AGI",
+          "STA",
+          "INT",
+          "WIS",
+          "CHA"
         ],
         "properties": {
-          "pricing_mode": {
-            "type": "string",
-            "enum": [
-              "Highest Complexity Initial Build",
-              "Disconnected Module Valuation (Shell + Additive Modules)",
-              "VFT Differential Costing (100% Most Expensive Form + 80% Additional Forms)"
-            ]
-          },
-          "final_crafting_cr": {
+          "STR": {
             "type": "integer",
-            "minimum": 0,
-            "maximum": 85
+            "description": "Strength (Might Save)"
           },
-          "shell_crafting_cr": {
+          "AGI": {
             "type": "integer",
-            "minimum": 0,
-            "description": "Optional Structural Shell CR when pricing via Disconnected Module Valuation"
+            "description": "Agility (Reflex Save)"
           },
-          "disconnected_modules_credit_value": {
-            "type": "number",
-            "minimum": 0,
-            "description": "Additive Credit sum of post-construction mundane or standalone retrofit modules"
-          },
-          "mobile_chassis_tax_20pct_credits": {
-            "type": "number",
-            "minimum": 0,
-            "description": "0 Cr on initial 5-Step Forge builds paying the 20% UDU Module/Mount tax; +20% of shell value when retrofitting a static civil building onto an external mobile undercarriage"
-          },
-          "complexity_tier": {
-            "type": "string",
-            "enum": [
-              "Scrap / Trivial (CR 0-4)",
-              "Untrained / Simple (CR 5-9)",
-              "Novice (CR 10-14)",
-              "Trained (CR 15-19)",
-              "Expert (CR 20-24)",
-              "Master (CR 25-29)",
-              "Grand Master (CR 30-34)",
-              "Pinnacle (CR 35-39)",
-              "Legendary (CR 40-44)",
-              "Mythic (CR 45-49)",
-              "Transcendent (CR 50-54)",
-              "Apex Sovereign (CR 55-59)",
-              "Sovereign Sector Playable Ceiling (CR 60)",
-              "Multi-Sector Plot Megastructure (CR 61-85)"
-            ]
-          },
-          "credit_value": {
+          "STA": {
             "type": "integer",
-            "minimum": 8,
-            "description": "8 Cr floor accommodates CR 0 with -1 CR Flaw (10 x 0.75 = 8 Cr rounded)"
+            "description": "Stamina (Fortitude Save & Layer 6 Base Toughness; never scales Vitality or Health)"
           },
-          "pristine_material_cost_50pct": {
-            "type": "number",
-            "minimum": 4
+          "INT": {
+            "type": "integer",
+            "description": "Intellect (Reason Save)"
           },
-          "scrap_mass_value_required_5x": {
-            "type": "number",
-            "minimum": 40
+          "WIS": {
+            "type": "integer",
+            "description": "Wisdom (Willpower Save, Perception Base per LAW-44, & Non-Corporeal Layer 6 Metaphysical Toughness)"
           },
-          "annual_upkeep_2pct": {
-            "type": "number",
-            "minimum": 0
-          },
-          "civil_labor_pool_min": {
-            "type": "string",
-            "description": "Q-284 Step 5 Civil Labor Pool: Solitary capped at Skill Rank x 100 PP/day; Min 10-worker pool at Tier 3 Industrial Auto-Factory (x200 PP); Min 100-worker pool at Tier 5 Genesis Loom (x5,000 PP)"
+          "CHA": {
+            "type": "integer",
+            "description": "Charisma (Etiquette Save & Karmic Debt Limit CHA + 1)"
           }
         }
       },
-      "vft_architecture_profile": {
+      "saves": {
         "type": "object",
-        "description": "Optional Q-286 Section II Variable Form Technology (VFT) profile (LAW-45 & LAW-48)",
+        "description": "Active = 2d10 + 2 + (2 x Attr) + Purchased + Feature; Passive CR = 12 + (2 x Attr) + Purchased + Feature; Sentient Synthetics gain Mental Save Advantage per RIP-095",
         "required": [
-          "extra_forms_count",
-          "capacity_loss_modules_10pct_each",
-          "shift_action_economy",
-          "active_form_classifications"
+          "might",
+          "reflex",
+          "fortitude",
+          "reason",
+          "willpower",
+          "etiquette"
         ],
         "properties": {
-          "extra_forms_count": {
-            "type": "integer",
-            "minimum": 1
+          "might": {
+            "$ref": "#/$defs/save_pair"
           },
-          "capacity_loss_modules_10pct_each": {
-            "type": "number",
-            "minimum": 0.005
+          "reflex": {
+            "$ref": "#/$defs/save_pair"
           },
-          "shift_action_economy": {
+          "fortitude": {
+            "$ref": "#/$defs/save_pair"
+          },
+          "reason": {
+            "$ref": "#/$defs/save_pair"
+          },
+          "willpower": {
+            "$ref": "#/$defs/save_pair"
+          },
+          "etiquette": {
+            "$ref": "#/$defs/save_pair"
+          },
+          "synthetic_mental_save_advantage": {
+            "type": "boolean"
+          }
+        }
+      },
+      "pools": {
+        "type": "object",
+        "required": [
+          "chassis_biology",
+          "vitality_max",
+          "health_max",
+          "structure_max",
+          "cp_spent_on_pools",
+          "stability_points_max",
+          "karma_max",
+          "essence_max"
+        ],
+        "properties": {
+          "chassis_biology": {
             "type": "string",
             "enum": [
-              "TL 3 Mechanical Hard Shift (Full-Round Action, -4 Defense CR & No Non-PD Fire)",
-              "TL 4 Programmable Matter Fluid Shift (Move Action, 0 Penalty)",
-              "TL 5 Polymatter & Holophotonic State Shift (Free Action 1/Round)"
+              "Biological",
+              "Synthetic/Construct",
+              "Full-Body Conversion (FBC)",
+              "Non-Corporeal"
             ]
           },
-          "active_form_classifications": {
+          "synthetic_foundation_29cp": {
+            "type": "boolean",
+            "description": "LAW-33 & RIP-095: True for PR 3+ Playable Synthetics (14 CP Intellect/Sentient + 15 CP Synthetic Chassis = 29 CP Combined Foundation, Base 60 SP)"
+          },
+          "vitality_max": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Base 30 Biological (+5 per 1 CP); absorbs non-lethal trauma, channeling strain, and LAW-54 Vitality Overchannel Burn (2 Vitality per 1 Essence)"
+          },
+          "health_max": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Base 30 Biological (+5 per 1 CP); absorbs direct lethal trauma and 0-Vitality overflow"
+          },
+          "structure_max": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Base 60 SP for Synthetics/Constructs/Entities (+5 SP per 1 CP; 320 SP Base 60 + 260 for FBC; repaired via Rank 6+ Vocation [Engineer] per LAW-12)"
+          },
+          "cp_spent_on_pools": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stability_points_max": {
+            "type": "integer",
+            "description": "STA + 5 for corporeal beings; WIS + 5 for Non-Corporeal Entities"
+          },
+          "karma_max": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Base 3 KP; 0 KP may ever be spent on Metaphysics per LAW-20"
+          },
+          "essence_max": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "STR + AGI + STA + INT + WIS + CHA + Permanent Attune Skill Rank (+5 Essence per 1 CP direct upgrade)"
+          }
+        }
+      },
+      "mitigation_profile": {
+        "type": "object",
+        "description": "LAW-02, LAW-03, LAW-51 & LAW-53 6-Layer Post-Hit Damage Mitigation Cascade",
+        "required": [
+          "force_field_dr",
+          "force_field_mp",
+          "armor_domains",
+          "effective_stacked_armor_dr",
+          "base_toughness_from_sta"
+        ],
+        "properties": {
+          "aura_resistance_dr": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Layer 1: Elemental/Energy Resistance (5 x Stage)"
+          },
+          "force_field_dr": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Layer 2: Pre-Matrix Force Field DR (max 1 Tech + 1 Meta stacked via Diminishing Returns; ignores standard Weapon Penetration)"
+          },
+          "force_field_mp": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Layer 2: Matrix Points (MP = 5 x Field DR per LAW-51)"
+          },
+          "barrier_protection_dr": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Layer 3: Metaphysical Protection / Mind Barrier (5 x Stage)"
+          },
+          "armor_domains": {
+            "type": "object",
+            "required": [
+              "biological_dr",
+              "cybernetic_dr",
+              "metaphysical_dr",
+              "wearable_dr"
+            ],
+            "properties": {
+              "biological_dr": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cybernetic_dr": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "metaphysical_dr": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "wearable_dr": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "effective_stacked_armor_dr": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Layer 4 (LAW-03 & LAW-53): Highest_Domain_DR + sum(ceil(Additional_Domain_DR / 5)), reduced by Weapon Penetration"
+          },
+          "corpus_dr": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Layer 5: Innate/Metaphysical Corpus (Stoneskin, Tough, Elasticity)"
+          },
+          "base_toughness_from_sta": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Layer 6: Current actual STA Attribute Score (min 0) to a 0 minimum damage floor"
+          },
+          "metaphysical_toughness_from_wis": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Layer 6 (Non-Corporeal Entities): Current actual WIS Attribute Score (min 0) against metaphysical/resonant trauma"
+          }
+        }
+      },
+      "skills": {
+        "type": "object",
+        "required": [
+          "background_sr_allocated",
+          "species_sr_allocated",
+          "customization_sr_allocated",
+          "entries"
+        ],
+        "properties": {
+          "background_sr_allocated": {
+            "type": "integer",
+            "enum": [
+              0,
+              60
+            ],
+            "description": "60 SR (20 Faction + 20 Origin + 20 Occupation) at 0 CP for Operators"
+          },
+          "species_sr_allocated": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "customization_sr_allocated": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "entries": {
             "type": "array",
             "items": {
-              "type": "string",
-              "enum": [
-                "Form Type A: Structural Integration (Bastion Mode: +100% Hull DR, 0 Speed)",
-                "Form Type B: Biomimetic Configuration (Mecha / Beast Mode: -50% Hull DR, Scaled Stride & Melee)",
-                "Form Type C: Vehicular Configuration (Interceptor Mode: x1.0 Hull DR, +50% Base Speed)"
-              ]
+              "type": "object",
+              "required": [
+                "skill_name",
+                "rank",
+                "governing_attribute",
+                "total_modifier"
+              ],
+              "properties": {
+                "skill_name": {
+                  "type": "string",
+                  "description": "Canonical 88-Skill / 94-Track identifier from 1.07 SKILLS"
+                },
+                "rank": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20,
+                  "description": "Base Skill Rank (0-20; Operator Creation Cap = Rank 11, Metafocus Focus Cap = 2 x Personal ML per LAW-15)"
+                },
+                "governing_attribute": {
+                  "type": "string",
+                  "enum": [
+                    "STR",
+                    "AGI",
+                    "STA",
+                    "INT",
+                    "WIS",
+                    "CHA"
+                  ]
+                },
+                "specializations": {
+                  "type": "array",
+                  "description": "Built-up Specialization or Codified Invocation ranks (1-10 at 1 CP/rank; Base Skill Rank 6+ required for secular Specializations, unlocking Effective Ranks 21-30)",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "rank"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "rank": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 10
+                      }
+                    }
+                  }
+                },
+                "specialties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "total_modifier": {
+                  "type": "integer"
+                }
+              }
             }
-          },
-          "foundational_primary_form_value_cr": {
-            "type": "number",
-            "minimum": 8
-          },
-          "discounted_secondary_forms_80pct_cr": {
-            "type": "number",
-            "minimum": 0
           }
         }
       },
-      "module_configuration": {
+      "features": {
         "type": "array",
         "items": {
-          "type": "object",
-          "required": [
-            "name",
-            "udu_type",
-            "capacity_used",
-            "role"
-          ],
-          "properties": {
-            "name": {
-              "type": "string"
-            },
-            "udu_type": {
-              "type": "string",
-              "enum": [
-                "Module",
-                "Mount"
-              ]
-            },
-            "capacity_used": {
-              "type": "number",
-              "minimum": 0
-            },
-            "component_cr": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "garaged_units": {
-              "type": "string",
-              "description": "Optional vehicle/drone berth manifest obeying 0M locker (Miniscule-Tiny), 0.5M (Small), and 1M = 1x Scale (Medium+)"
-            },
-            "role": {
-              "type": "string"
-            }
+          "type": "string"
+        }
+      },
+      "traits": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "hindrances": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "equipment_udu": {
+        "type": "object",
+        "required": [
+          "wealth_score",
+          "sockets_used",
+          "sockets_max"
+        ],
+        "properties": {
+          "wealth_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 80,
+            "description": "Playable Operators cap strictly at WS 60 per LAW-13; NPC/Sovereign profiles span WS 0-80"
+          },
+          "liquid_credits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "augmentations_nodes_used": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "sockets_used": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sockets_max": {
+            "type": "number",
+            "minimum": 0
           }
         }
       },
       "hi_fi_visuals": {
         "type": "object",
-        "description": "LAW-42 Rev. 2 Layer-1 and Layer-2 architectural visual descriptors routed to 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE (Tri-Modal: HI-FI INK default Graphic Novel General Art, optional HI-FI SKETCH Technical Line Art, optional HI-FI CHROMA Painted Realism Cover Art; ARCHITECTURAL ESTABLISHING SHOT or INTERIOR SPACE; LAW-55 retired — zero resolution tokens)",
+        "description": "LAW-42 Rev. 2 Layer-1 and Layer-2 visual descriptors routed to 00.03 AESTHETICS — HI-FI IMAGE PROMPT ENGINE (Tri-Modal: HI-FI INK default Graphic Novel General Art, optional HI-FI SKETCH Technical Line Art, optional HI-FI CHROMA Painted Realism Cover Art; Layer-3 rendering centralized in 00.03; LAW-55 retired — zero resolution tokens)",
         "required": [
           "content_prompt",
           "guidance_prompt",
@@ -2360,7 +2452,24 @@
               "VEHICLE / MECH DESIGN",
               "INTERIOR SPACE"
             ],
-            "default": "ARCHITECTURAL ESTABLISHING SHOT"
+            "default": "MASTER"
+          }
+        }
+      }
+    },
+    "$defs": {
+      "save_pair": {
+        "type": "object",
+        "required": [
+          "active_bonus",
+          "passive_cr"
+        ],
+        "properties": {
+          "active_bonus": {
+            "type": "integer"
+          },
+          "passive_cr": {
+            "type": "integer"
           }
         }
       }

@@ -147,17 +147,18 @@
         },
         "armor_dr": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "LAW-61: Scaled Hull DR = Base Plating DR x scale_multiplier (Medium x1 Power Armor stays 1x; sub-Medium rounds min 1 if Base DR > 0)"
         },
         "shield_dr": {
           "type": "integer",
           "minimum": 0,
-          "description": "Outer Vehicular Force Field Pre-Matrix DR (LAW-51)"
+          "description": "Outer Vehicular Force Field Scaled Field DR = Base Field DR x scale_multiplier (LAW-51 & LAW-61)"
         },
         "shield_mp": {
           "type": "integer",
           "minimum": 0,
-          "description": "LAW-51 & LAW-53 Vehicular Shield Matrix Points (50 to 100 x Scale MP on shielded craft; 0 if unshielded)"
+          "description": "LAW-51, LAW-53 & LAW-61 Vehicular Shield Matrix Points = 5 x shield_dr (algebraically identical to 5 x Base Field DR x scale_multiplier; 0 if unshielded)"
         },
         "defense_cr": {
           "type": "integer",
@@ -322,7 +323,7 @@
         "disconnected_systems_credit_value": {
           "type": "number",
           "minimum": 0,
-          "description": "LAW-60 credit summation for modular disconnected sub-systems and components"
+          "description": "LAW-60 & LAW-61 credit summation: Class A Hull-Envelope systems (Armor, Shields, Psionic Wards, FTL Drives) summed at Standalone x1 EUFT Value x scale_multiplier + Class B discrete hardpoints summed at 1x Standalone EUFT Value"
         },
         "shipyard_labor_pool_min": {
           "type": "string",
@@ -467,7 +468,7 @@
           "weapon_penetration": {
             "type": "integer",
             "minimum": 0,
-            "description": "LAW-02 Weapon Penetration (never abbreviated AP)"
+            "description": "LAW-02 & LAW-61 Scaled Weapon Penetration = Base Penetration x scale_multiplier (never abbreviated AP; Thermal Lance unified to Base Pen 10)"
           },
           "range_dual": {
             "type": "string",

@@ -8,14 +8,14 @@ isMasterDoc: false
 masterDocId: "doc-architect-99-metaphysics"
 category: "architect_matrix"
 parent: "doc-architect-99-metaphysics"
-order: 46
+order: 47
 perspective: "architect"
 entry_type: "Metaphysics Matrix"
 tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","metaphysics","99.metaphysics.metatechmatrix","matrix"]
-updatedAt: "2026-12-13T11:10:31.223Z"
+updatedAt: "2026-12-20T07:56:34.974Z"
 costs:
   bp: 0
   credits: 0

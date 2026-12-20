@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.synthetics.scraps","mechanics"]
-updatedAt: "2026-12-13T11:10:30.828Z"
+updatedAt: "2026-12-20T07:56:34.677Z"
 costs:
   bp: 0
   credits: 0

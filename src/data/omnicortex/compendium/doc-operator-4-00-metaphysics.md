@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","source-of-truth","4.00 metaphysics","mechanics"]
-updatedAt: "2026-12-13T11:10:31.178Z"
+updatedAt: "2026-12-20T07:56:34.948Z"
 costs:
   bp: 0
   credits: 0

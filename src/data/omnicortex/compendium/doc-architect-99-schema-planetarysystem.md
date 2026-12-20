@@ -8,14 +8,14 @@ isMasterDoc: false
 masterDocId: "doc-architect-99-schema-bastionlinterandvalidator"
 category: "architect_matrix"
 parent: "doc-architect-99-schema-bastionlinterandvalidator"
-order: 52
+order: 53
 perspective: "architect"
 entry_type: "JSON Schema Spec"
 tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","schemas","99.schema.planetarysystem","matrix"]
-updatedAt: "2026-12-13T11:10:31.308Z"
+updatedAt: "2026-12-20T07:56:35.051Z"
 costs:
   bp: 0
   credits: 0

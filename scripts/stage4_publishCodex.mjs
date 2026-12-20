@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * @file stage4_publishCodex.mjs
- * @description Stage 4: Plane A v6 RAG Seed Bundle & Plane B Idempotent Firestore Sync (SSOT v6.309).
+ * @description Stage 4: Plane A v6 RAG Seed Bundle & Plane B Idempotent Firestore Sync (SSOT v6.310).
  *
  * Deliverables:
  *   1. Generates `public/data/compendium_seed_v6.json` with TF-IDF vocabulary (<= 6000 terms)
@@ -10,7 +10,7 @@
  *      with strict Homebrew & Campaign Protection (`_compendium.source !== 'official_compendium'`
  *      or `is_custom === true` are never overwritten or pruned; stale official records are
  *      soft-archived as `status: 'deprecated_v5'`).
- *   3. Emits `build/codex_staging/ingestion_receipt_v6_309.json`.
+ *   3. Emits `build/codex_staging/ingestion_receipt_v6_310.json`.
  */
 
 import fs from 'node:fs/promises';
@@ -21,7 +21,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 export const PROJECT_ROOT = path.resolve(__dirname, '..');
 export const DEFAULT_SEED_OUTPUT_PATH = path.join(PROJECT_ROOT, 'public', 'data', 'compendium_seed_v6.json');
-export const SSOT_VERSION = '6.309';
+export const SSOT_VERSION = '6.310';
 export const MAX_V6_VOCABULARY_DIM = 6000;
 export const FIRESTORE_MAX_BATCH_SIZE = 500;
 
@@ -562,7 +562,7 @@ export async function syncPlaneBToFirestore(stagingDir, db, options = {}) {
 /**
  * Full Stage 4 orchestrator: writes `public/data/compendium_seed_v6.json`,
  * optionally syncs Plane B to Firestore (Emulator or explicit --production),
- * and writes `build/codex_staging/ingestion_receipt_v6_309.json`.
+ * and writes `build/codex_staging/ingestion_receipt_v6_310.json`.
  */
 export async function publishSeedAndFirestore(stagingDir, options = {}) {
   const seedResult = options.skipSeed
@@ -652,7 +652,7 @@ export async function publishSeedAndFirestore(stagingDir, options = {}) {
     ...firestoreResult,
   };
 
-  const receiptPath = path.join(stagingDir, 'ingestion_receipt_v6_309.json');
+  const receiptPath = path.join(stagingDir, 'ingestion_receipt_v6_310.json');
   await fs.writeFile(receiptPath, JSON.stringify(receipt, null, 2), 'utf8');
 
   return receipt;

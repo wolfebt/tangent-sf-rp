@@ -1018,6 +1018,49 @@ export function calculateMechaDC({
 export const calculateMechaCR = calculateMechaDC;
 
 /**
+ * LAW-61 / RIP-103: Linear Hull DR scaling by Scale Multiplier.
+ * Medium x1 Power Armor stays 1x; sub-Medium rounds with min 1 if basePlatingDr > 0.
+ */
+export function calculateScaledHullDR(basePlatingDr = 0, scaleMultiplier = 1) {
+  const base = Math.max(0, Number(basePlatingDr) || 0);
+  if (base === 0) return 0;
+  const scale = Math.max(0, Number(scaleMultiplier) || 1);
+  return Math.max(1, Math.round(base * scale));
+}
+
+/**
+ * LAW-61 / RIP-103: Linear Shield Field DR, Shield MP (5 x Scaled Field DR x Stories),
+ * Regen, and Envelope Scale (Footprint Scale x Stories).
+ */
+export function calculateScaledShieldProfile({
+  baseFieldDr = 0,
+  scaleMultiplier = 1,
+  stories = 1,
+  baseRegen = 5,
+} = {}) {
+  const safeStories = Math.max(1, Math.round(Number(stories) || 1));
+  const safeScale = Math.max(0, Number(scaleMultiplier) || 1);
+  const base = Math.max(0, Number(baseFieldDr) || 0);
+  const envelopeScale = safeScale * safeStories;
+  const scaledFieldDr = base === 0 ? 0 : Math.max(1, Math.round(base * safeScale));
+  const shieldMp = Math.round(5 * scaledFieldDr * safeStories);
+  const shieldRegen = base === 0 ? 0 : Math.round(Math.max(0, Number(baseRegen) || 0) * safeScale * safeStories);
+  return {
+    scaledFieldDr,
+    shieldMp,
+    shieldRegen,
+    envelopeScale,
+  };
+}
+
+/**
+ * LAW-61 / RIP-103: Linear Weapon Penetration scaling by Scale Multiplier.
+ */
+export function calculateScaledWeaponPenetration(basePen = 0, scaleMultiplier = 1) {
+  return Math.round(Math.max(0, Number(basePen) || 0) * Math.max(0, Number(scaleMultiplier) || 1));
+}
+
+/**
  * Calculates Automata Mental Attributes, Skill Ranks, and Maximum Skill Cap from Processing Rating (PR 0–4) (5.05 AUTOMATA.md).
  * - Mental Attributes: INT = PR, WIS = PR - 2, CHA = (PR - 2) * 2
  * - Skill Ranks: (PR + 1) * 5
@@ -1283,13 +1326,33 @@ export function computeMechaStats(formData = {}) {
     }
   }
 
+  const scaleMult = Number(sizeDef.scaleMult) || 1;
+  let maxPhysicalPlatingBaseDr = 0;
+  let maxShieldBaseDr = 0;
   for (const armItem of armorList) {
     const armId = typeof armItem === 'string' ? armItem : armItem?.id;
     const armDef = MECHA_ARMOR_TYPES.find(a => a.id === armId || a.name === armId);
     if (armDef && armDef.dcMod > 0) {
-      componentCreditValue += calculateCreditValue(10 + armDef.dcMod);
+      const unitCredits = calculateCreditValue(10 + armDef.dcMod);
+      componentCreditValue += (armDef.baseMountMult > 0 || armDef.isClassAEnvelope)
+        ? Math.round(unitCredits * scaleMult)
+        : unitCredits;
+    }
+    if (armDef && armDef.dr > 0) {
+      if (armDef.category === 'Shield') {
+        maxShieldBaseDr = Math.max(maxShieldBaseDr, armDef.dr);
+      } else if (armDef.category === 'Physical') {
+        maxPhysicalPlatingBaseDr = Math.max(maxPhysicalPlatingBaseDr, armDef.dr);
+      }
     }
   }
+  const scaledHullDr = calculateScaledHullDR(maxPhysicalPlatingBaseDr, scaleMult);
+  const shieldProfile = calculateScaledShieldProfile({
+    baseFieldDr: maxShieldBaseDr,
+    scaleMultiplier: scaleMult,
+    stories: 1,
+    baseRegen: resolvedTL >= 4 ? 5 : 0,
+  });
 
   for (const modItem of moduleList) {
     const modId = typeof modItem === 'string' ? modItem : modItem?.id;
@@ -1340,6 +1403,10 @@ export function computeMechaStats(formData = {}) {
     complexity_tier: getComplexityTier(finalDC),
     crafting_days: calculateAllCraftingTiers(creditValue),
     total_sp: sizeDef.structure,
+    scaled_hull_dr: scaledHullDr,
+    scaled_field_dr: shieldProfile.scaledFieldDr,
+    shield_mp: shieldProfile.shieldMp,
+    shield_regen: shieldProfile.shieldRegen,
     defense_cr: defenseDC,
     defense_dc: defenseDC,
     handling_mod: frameDef.handlingMod,
@@ -1479,6 +1546,7 @@ export function calculateArchitectureModules({
  */
 export function calculateArchitectureMounts({
   footprint = 'Large',
+  stories = 1,
   totalModules = 1,
   usedModules = 0,
   armorPlating = [],
@@ -1488,6 +1556,8 @@ export function calculateArchitectureMounts({
 } = {}) {
   const footprintDef = ARCHITECTURE_FOOTPRINTS[footprint] || ARCHITECTURE_FOOTPRINTS.Large;
   const scaleMod = footprintDef.scaleMod || 1.0;
+  const safeStories = Math.max(1, Math.round(Number(stories) || 1));
+  const envelopeScale = scaleMod * safeStories;
 
   // Unspent modules converted to mounts (1 Module = 10 Mounts)
   const unspentModules = Math.max(0, totalModules - usedModules);
@@ -1495,26 +1565,26 @@ export function calculateArchitectureMounts({
 
   let usedMounts = 0;
 
-  // Scaled Armor Plating (mountBaseMult * scaleMod)
+  // Scaled Armor Plating (mountBaseMult * envelopeScale per LAW-61)
   if (Array.isArray(armorPlating)) {
     for (const item of armorPlating) {
       const id = typeof item === 'string' ? item : item.id;
       const count = typeof item === 'object' && item.count ? Number(item.count) : 1;
       const def = ARCHITECTURE_HARDPOINTS_ARMOR.find(a => a.id === id || a.name === id);
       if (def) {
-        usedMounts += (def.mountBaseMult * scaleMod) * count;
+        usedMounts += (def.mountBaseMult * envelopeScale) * count;
       }
     }
   }
 
-  // Scaled Energy Shields (mountBaseMult * scaleMod)
+  // Scaled Energy Shields (mountBaseMult * envelopeScale per LAW-61)
   if (Array.isArray(energyShields)) {
     for (const item of energyShields) {
       const id = typeof item === 'string' ? item : item.id;
       const count = typeof item === 'object' && item.count ? Number(item.count) : 1;
       const def = ARCHITECTURE_HARDPOINTS_ARMOR.find(a => a.id === id || a.name === id);
       if (def) {
-        usedMounts += (def.mountBaseMult * scaleMod) * count;
+        usedMounts += (def.mountBaseMult * envelopeScale) * count;
       }
     }
   }
@@ -1761,24 +1831,59 @@ export function calculateArchitectureCombatMetrics({
   totalSP = 100,
   baseSP = 100,
   tl = 3,
+  footprint = 'Large',
+  stories = 1,
   armorPlating = [],
+  energyShields = [],
+  useBareCivilWalls = false,
+  hasBulwark = false,
   creditValue = 1000
 } = {}) {
   const matDef = ARCHITECTURE_MATERIALS[tl] || ARCHITECTURE_MATERIALS[3];
+  const footprintDef = ARCHITECTURE_FOOTPRINTS[footprint] || ARCHITECTURE_FOOTPRINTS.Large;
+  const footprintScale = footprintDef.scaleMod || 1.0;
+  const safeStories = Math.max(1, Math.round(Number(stories) || 1));
+  const bareCivilDr = matDef.bareCivilDr ?? matDef.dr ?? 12;
 
-  // Base Damage Resistance from Material
-  let totalDR = matDef.dr || 20;
-
-  // Additional DR from installed armor plating
+  // Base Damage Resistance: Bare Civil Walls (2-25) vs Frame DR (5-50)
+  const baseShellDr = useBareCivilWalls ? bareCivilDr : (matDef.dr || 20);
+  let maxPlatingBaseDr = 0;
   if (Array.isArray(armorPlating)) {
     for (const arm of armorPlating) {
       const id = typeof arm === 'string' ? arm : arm.id;
       const def = ARCHITECTURE_HARDPOINTS_ARMOR.find(a => a.id === id || a.name === id);
-      if (def && def.dr > 0) {
-        totalDR += def.dr;
+      if (def && def.category === 'Physical Plating' && def.dr > 0) {
+        maxPlatingBaseDr = Math.max(maxPlatingBaseDr, def.dr);
       }
     }
   }
+  const scaledPlatingDr = calculateScaledHullDR(maxPlatingBaseDr, footprintScale);
+  const bulwarkBonusDr = hasBulwark ? Math.round(5 * footprintScale) : 0;
+  const scaledHullDr = Math.max(baseShellDr, scaledPlatingDr) + bulwarkBonusDr;
+  const totalDR = scaledHullDr;
+
+  let maxShieldBaseDr = 0;
+  const shieldSources = [
+    ...(Array.isArray(energyShields) ? energyShields : []),
+    ...(Array.isArray(armorPlating) ? armorPlating.filter((arm) => {
+      const id = typeof arm === 'string' ? arm : arm?.id;
+      const def = ARCHITECTURE_HARDPOINTS_ARMOR.find(a => a.id === id || a.name === id);
+      return def?.category === 'Energy Shield';
+    }) : []),
+  ];
+  for (const sh of shieldSources) {
+    const id = typeof sh === 'string' ? sh : sh?.id;
+    const def = ARCHITECTURE_HARDPOINTS_ARMOR.find(a => a.id === id || a.name === id);
+    if (def && def.dr > 0) {
+      maxShieldBaseDr = Math.max(maxShieldBaseDr, def.dr);
+    }
+  }
+  const shieldProfile = calculateScaledShieldProfile({
+    baseFieldDr: maxShieldBaseDr,
+    scaleMultiplier: footprintScale,
+    stories: safeStories,
+    baseRegen: tl >= 4 ? 5 : 0,
+  });
 
   // Section Integrity: A 10x10ft section of wall has roughly 10% of the Building's Base SP
   const sectionIntegrity = Math.max(1, Math.round(baseSP * 0.10));
@@ -1794,6 +1899,12 @@ export function calculateArchitectureCombatMetrics({
   return {
     total_sp: totalSP,
     total_dr: totalDR,
+    bare_civil_dr: bareCivilDr,
+    scaled_hull_dr: scaledHullDr,
+    scaled_field_dr: shieldProfile.scaledFieldDr,
+    shield_mp: shieldProfile.shieldMp,
+    shield_regen: shieldProfile.shieldRegen,
+    envelope_scale: shieldProfile.envelopeScale,
     section_integrity: sectionIntegrity,
     breach_threshold: breachThreshold,
     annual_upkeep: annualUpkeep,
@@ -1956,12 +2067,20 @@ export function computeArchitectureStats(formData = {}) {
   const generators = formData.generators || formData.power_generators || [];
   const propulsion = formData.propulsion || formData.propulsion_type || null;
 
+  const resolvedStories = (formData.stories !== null && formData.stories !== undefined && formData.stories !== '' && !isNaN(formData.stories))
+    ? Math.max(1, Math.round(Number(formData.stories)))
+    : (HEIGHT_CLASSES[heightClass]?.stories || 1);
+  const envelopeScale = (footprintDef.scaleMod || 1.0) * resolvedStories;
+
   for (const arm of [...(Array.isArray(armorPlating) ? armorPlating : []), ...(Array.isArray(energyShields) ? energyShields : [])]) {
     const armId = typeof arm === 'string' ? arm : arm?.id;
     const count = typeof arm === 'object' && arm?.count ? Number(arm.count) : 1;
     const armDef = ARCHITECTURE_HARDPOINTS_ARMOR.find(a => a.id === armId || a.name === armId);
     if (armDef) {
-      moduleCredits += calculateCreditValue(armDef.dc) * count;
+      const unitCredits = calculateCreditValue(armDef.dc) * count;
+      moduleCredits += (armDef.mountBaseMult > 0 || armDef.isClassAEnvelope)
+        ? Math.round(unitCredits * envelopeScale)
+        : unitCredits;
     }
   }
 
@@ -2007,6 +2126,7 @@ export function computeArchitectureStats(formData = {}) {
 
   const mountCalc = calculateArchitectureMounts({
     footprint,
+    stories: resolvedStories,
     totalModules,
     usedModules,
     armorPlating,
@@ -2069,7 +2189,12 @@ export function computeArchitectureStats(formData = {}) {
     totalSP,
     baseSP: footprintDef.baseSP,
     tl,
+    footprint,
+    stories: resolvedStories,
     armorPlating,
+    energyShields,
+    useBareCivilWalls: !!formData.use_bare_civil_walls,
+    hasBulwark: !!formData.has_bulwark || Number(formData.bulwark_bonus || 0) > 0,
     creditValue: adjustedCreditValue
   });
 
@@ -2104,6 +2229,12 @@ export function computeArchitectureStats(formData = {}) {
     complexity_tier: getComplexityTier(finalDC),
     total_sp: totalSP,
     dr_rating: combatMetrics.total_dr,
+    bare_civil_dr: combatMetrics.bare_civil_dr,
+    scaled_hull_dr: combatMetrics.scaled_hull_dr,
+    scaled_field_dr: combatMetrics.scaled_field_dr,
+    shield_mp: combatMetrics.shield_mp,
+    shield_regen: combatMetrics.shield_regen,
+    envelope_scale: combatMetrics.envelope_scale,
     total_modules: totalModules,
     raw_modules: moduleCalc.rawModules,
     mobile_tax_modules: moduleCalc.mobileTax,

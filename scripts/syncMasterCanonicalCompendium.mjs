@@ -561,6 +561,7 @@ const CUSTOM_SUBARTICLE_ORDER = [
   '99.Tech.CivilizationDomains.md',
   '06.AetheriumAndAetherite.md',
   '06.PolyMatterAndPicotech.md',
+  '99.Tech.Materials.md',
   '99.Tech.Weaponry.ForgeProtocol.md',
   '99.Tech.Weaponry.Catalog.md',
   '99.Tech.Armor.DesignAndCatalog.md',
@@ -739,7 +740,8 @@ const SPECIAL_TOKEN_LABELS = {
   'StarAtlasAndGazetteer': 'Star Atlas & Gazetteer',
   'DragonsCodex': 'Dragons Codex',
   'AetheriumAndAetherite': 'Aetherium & Aetherite',
-  'PolyMatterAndPicotech': 'Poly-Matter & Picotech'
+  'PolyMatterAndPicotech': 'Poly-Matter & Picotech',
+  'Materials': 'Special Materials & RHA Physics'
 };
 
 function humanizeToken(token) {

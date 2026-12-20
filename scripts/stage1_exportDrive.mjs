@@ -706,7 +706,7 @@ export async function exportChangedCompendiumDocs({
         manifestPath,
         JSON.stringify(
           {
-            ssot_version: '6.309',
+            ssot_version: '6.310',
             source_folder_id: COMPENDIUM_ROOT_FOLDER_ID,
             generated_at: new Date().toISOString(),
             total_active_docs: manifestDocs.length,
@@ -802,7 +802,7 @@ export async function exportChangedCompendiumDocs({
         });
 
       const manifestObj = {
-        ssot_version: '6.309',
+        ssot_version: '6.310',
         source_folder_id: COMPENDIUM_ROOT_FOLDER_ID,
         generated_at: new Date().toISOString(),
         total_active_docs: manifestDocs.length,
