@@ -11,7 +11,8 @@ import {
   sanitizeForUnityLaw62,
   slugifyAssetId,
   resolveUnityRouting,
-  build3dForgeBrief
+  build3dForgeBrief,
+  resolve3dAssetForPersona
 } from '../../src/services/forge3dBriefService.js';
 
 const FORBIDDEN_PATTERNS = [
@@ -167,4 +168,51 @@ test('resolveUnityRouting maps organic Kitin/Void species to Tripo -> Blender', 
   const route = resolveUnityRouting('species', { id: 'species-kitin-rakne', name: 'Rakne' });
   assert.equal(route.unityCategory, 'Characters');
   assert.equal(route.recommendedPipeline, 'Tripo -> Blender');
+});
+
+test('resolve3dAssetForPersona matches explicit URL, exact folio doc, species fallback, or none', () => {
+  const manifest = {
+    entries: [
+      {
+        canonicalId: 'folio:doc_vance_01',
+        assetId: 'op_doc_vance_01',
+        displayName: 'Commander Vance',
+        webGlbUrl: '/models-3d/op_doc_vance_01.glb'
+      },
+      {
+        canonicalId: 'omnicortex:species:species-synthetic-android',
+        assetId: 'sp_species_synthetic_android',
+        displayName: 'Synthetic Android',
+        webGlbUrl: '/models-3d/sp_species_synthetic_android.glb'
+      }
+    ]
+  };
+
+  const explicitRes = resolve3dAssetForPersona(
+    { media: { model3dUrl: 'https://cdn.example.com/custom.glb' } },
+    manifest
+  );
+  assert.equal(explicitRes.matched, true);
+  assert.equal(explicitRes.matchType, 'explicit');
+  assert.equal(explicitRes.glbUrl, 'https://cdn.example.com/custom.glb');
+
+  const exactRes = resolve3dAssetForPersona({ 'character-doc-id': 'doc_vance_01' }, manifest);
+  assert.equal(exactRes.matched, true);
+  assert.equal(exactRes.matchType, 'exact');
+  assert.equal(exactRes.glbUrl, '/models-3d/op_doc_vance_01.glb');
+
+  const speciesRes = resolve3dAssetForPersona(
+    { 'character-doc-id': 'new_bot_99', 'char-species': 'Synthetic Android' },
+    manifest
+  );
+  assert.equal(speciesRes.matched, true);
+  assert.equal(speciesRes.matchType, 'species');
+  assert.equal(speciesRes.glbUrl, '/models-3d/sp_species_synthetic_android.glb');
+
+  const noneRes = resolve3dAssetForPersona(
+    { 'character-doc-id': 'unlinked_01', 'char-species': 'Unknown Alien' },
+    manifest
+  );
+  assert.equal(noneRes.matched, false);
+  assert.equal(noneRes.matchType, 'none');
 });

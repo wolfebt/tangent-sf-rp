@@ -4,6 +4,7 @@ import { useAuth } from '../../../context/AuthContext';
 import { auth } from '../../../firebase';
 import { AudioService } from '../../../services/audioService';
 import FolioImageCropModal from '../modals/FolioImageCropModal';
+import Folio3dPreviewCard from '../Folio3dPreviewCard';
 import {
   uploadFolioSlotImage,
   deleteFolioSlotImage,
@@ -481,6 +482,9 @@ export default function MediaTab() {
           </div>
         </div>
       </div>
+
+      {/* 3D MODEL PREVIEW (if available via Forge manifest or custom GLB) */}
+      <Folio3dPreviewCard characterData={characterData} />
 
       {/* SLOT 4: Reference & Mood Gallery */}
       <div className="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 shadow-xl">

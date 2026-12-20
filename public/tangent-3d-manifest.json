@@ -1,8 +1,728 @@
 {
   "schemaVersion": "tangent-3d-bridge-v1",
   "compendiumVersion": "v1.1-LAW-62",
-  "updatedAtUtc": "2026-12-20T14:27:40Z",
+  "updatedAtUtc": "2026-12-20T14:51:16Z",
   "entries": [
+    {
+      "canonicalId": "omnicortex:architecture:armory-module",
+      "assetId": "env_armory_module",
+      "displayName": "Armory Facility Module",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Environment",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_armory_module_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_armory_module_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_armory_module_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_armory_module_LOD2.fbx"
+      ],
+      "lod0Triangles": 220,
+      "webGlbUrl": "/models-3d/env_armory_module.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_armory_module.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:07Z"
+    },
+    {
+      "canonicalId": "omnicortex:architecture:forward-operating-base",
+      "assetId": "env_forward_operating_base",
+      "displayName": "Forward Operating Base (FOB)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Environment",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_forward_operating_base_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_forward_operating_base_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_forward_operating_base_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_forward_operating_base_LOD2.fbx"
+      ],
+      "lod0Triangles": 220,
+      "webGlbUrl": "/models-3d/env_forward_operating_base.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_forward_operating_base.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:07Z"
+    },
+    {
+      "canonicalId": "omnicortex:architecture:med-bay-module",
+      "assetId": "env_med_bay_module",
+      "displayName": "Med-Bay Facility Module",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Environment",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_med_bay_module_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_med_bay_module_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_med_bay_module_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_med_bay_module_LOD2.fbx"
+      ],
+      "lod0Triangles": 220,
+      "webGlbUrl": "/models-3d/env_med_bay_module.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_med_bay_module.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:07Z"
+    },
+    {
+      "canonicalId": "omnicortex:architecture:orbital-habitat",
+      "assetId": "env_orbital_habitat",
+      "displayName": "Orbital Habitat",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Environment",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_orbital_habitat_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_orbital_habitat_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_orbital_habitat_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_orbital_habitat_LOD2.fbx"
+      ],
+      "lod0Triangles": 220,
+      "webGlbUrl": "/models-3d/env_orbital_habitat.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_orbital_habitat.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:08Z"
+    },
+    {
+      "canonicalId": "omnicortex:architecture:orbital-research-station",
+      "assetId": "env_orbital_research_station",
+      "displayName": "Orbital Research Station",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Environment",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_orbital_research_station_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_orbital_research_station_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_orbital_research_station_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_orbital_research_station_LOD2.fbx"
+      ],
+      "lod0Triangles": 220,
+      "webGlbUrl": "/models-3d/env_orbital_research_station.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_orbital_research_station.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:08Z"
+    },
+    {
+      "canonicalId": "omnicortex:architecture:planetary-shield-generator",
+      "assetId": "env_planetary_shield_generator",
+      "displayName": "Planetary Shield Generator",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Environment",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_planetary_shield_generator_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_planetary_shield_generator_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_planetary_shield_generator_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_planetary_shield_generator_LOD2.fbx"
+      ],
+      "lod0Triangles": 220,
+      "webGlbUrl": "/models-3d/env_planetary_shield_generator.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_planetary_shield_generator.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:08Z"
+    },
+    {
+      "canonicalId": "omnicortex:armoring:armored-jacket-heavy",
+      "assetId": "armor_armored_jacket_heavy",
+      "displayName": "Armored Jacket (Heavy)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD2.fbx"
+      ],
+      "lod0Triangles": 88,
+      "webGlbUrl": "/models-3d/armor_armored_jacket_heavy.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_armored_jacket_heavy.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:05Z"
+    },
+    {
+      "canonicalId": "omnicortex:armoring:battle-suit-bulwark",
+      "assetId": "armor_battle_suit_bulwark",
+      "displayName": "Battle Suit (Bulwark)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD2.fbx"
+      ],
+      "lod0Triangles": 88,
+      "webGlbUrl": "/models-3d/armor_battle_suit_bulwark.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_battle_suit_bulwark.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:05Z"
+    },
+    {
+      "canonicalId": "omnicortex:armoring:battle-suit-standard-pa",
+      "assetId": "armor_battle_suit_standard_pa",
+      "displayName": "Battle Suit (Standard Power Armor)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD2.fbx"
+      ],
+      "lod0Triangles": 88,
+      "webGlbUrl": "/models-3d/armor_battle_suit_standard_pa.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_battle_suit_standard_pa.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:06Z"
+    },
+    {
+      "canonicalId": "omnicortex:armoring:heavy-force-field",
+      "assetId": "armor_heavy_force_field",
+      "displayName": "Heavy Force Field (Backpack)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_heavy_force_field_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_heavy_force_field_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_heavy_force_field_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_heavy_force_field_LOD2.fbx"
+      ],
+      "lod0Triangles": 132,
+      "webGlbUrl": "/models-3d/armor_heavy_force_field.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_heavy_force_field.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:06Z"
+    },
+    {
+      "canonicalId": "omnicortex:armoring:heavy-tactical-helmet",
+      "assetId": "headgear_heavy_tactical_helmet",
+      "displayName": "Heavy Tactical Helmet",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "CharacterAttachments",
+      "recommendedPipeline": "Blender Direct",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/CharacterAttachments/headgear_heavy_tactical_helmet_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/CharacterAttachments/headgear_heavy_tactical_helmet_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/CharacterAttachments/headgear_heavy_tactical_helmet_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/CharacterAttachments/headgear_heavy_tactical_helmet_LOD2.fbx"
+      ],
+      "lod0Triangles": 176,
+      "webGlbUrl": "/models-3d/headgear_heavy_tactical_helmet.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/headgear_heavy_tactical_helmet.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:08Z"
+    },
+    {
+      "canonicalId": "omnicortex:armoring:projected-riot-shield",
+      "assetId": "prop_projected_riot_shield",
+      "displayName": "Projected Riot Shield (Hard-Light)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "SceneKit",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_projected_riot_shield_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_projected_riot_shield_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_projected_riot_shield_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_projected_riot_shield_LOD2.fbx"
+      ],
+      "lod0Triangles": 220,
+      "webGlbUrl": "/models-3d/prop_projected_riot_shield.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_projected_riot_shield.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:10Z"
+    },
+    {
+      "canonicalId": "omnicortex:augmentations:blade-fist-claws",
+      "assetId": "aug_blade_fist_claws",
+      "displayName": "Blade Fist / Claws",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_blade_fist_claws_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_blade_fist_claws_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_blade_fist_claws_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_blade_fist_claws_LOD2.fbx"
+      ],
+      "lod0Triangles": 88,
+      "webGlbUrl": "/models-3d/aug_blade_fist_claws.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_blade_fist_claws.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:06Z"
+    },
+    {
+      "canonicalId": "omnicortex:augmentations:dermal-armor",
+      "assetId": "aug_dermal_armor",
+      "displayName": "Dermal Armor",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_dermal_armor_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_dermal_armor_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_dermal_armor_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_dermal_armor_LOD2.fbx"
+      ],
+      "lod0Triangles": 88,
+      "webGlbUrl": "/models-3d/aug_dermal_armor.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_dermal_armor.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:06Z"
+    },
+    {
+      "canonicalId": "omnicortex:augmentations:full-arm-assembly",
+      "assetId": "aug_full_arm_assembly",
+      "displayName": "Full Arm Assembly",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_full_arm_assembly_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_full_arm_assembly_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_full_arm_assembly_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_full_arm_assembly_LOD2.fbx"
+      ],
+      "lod0Triangles": 88,
+      "webGlbUrl": "/models-3d/aug_full_arm_assembly.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_full_arm_assembly.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:06Z"
+    },
+    {
+      "canonicalId": "omnicortex:augmentations:kinetic-shield",
+      "assetId": "aug_kinetic_shield",
+      "displayName": "Kinetic Shield",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD2.fbx"
+      ],
+      "lod0Triangles": 132,
+      "webGlbUrl": "/models-3d/aug_kinetic_shield.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_kinetic_shield.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:06Z"
+    },
+    {
+      "canonicalId": "omnicortex:augmentations:micro-optics",
+      "assetId": "aug_micro_optics",
+      "displayName": "Micro-optics",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_micro_optics_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_micro_optics_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_micro_optics_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_micro_optics_LOD2.fbx"
+      ],
+      "lod0Triangles": 88,
+      "webGlbUrl": "/models-3d/aug_micro_optics.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_micro_optics.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:07Z"
+    },
+    {
+      "canonicalId": "omnicortex:augmentations:neural-processor",
+      "assetId": "aug_neural_processor",
+      "displayName": "Neural Processor",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_neural_processor_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_neural_processor_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_neural_processor_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_neural_processor_LOD2.fbx"
+      ],
+      "lod0Triangles": 88,
+      "webGlbUrl": "/models-3d/aug_neural_processor.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_neural_processor.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:07Z"
+    },
+    {
+      "canonicalId": "omnicortex:factions:faction-coalition",
+      "assetId": "prop_faction_coalition",
+      "displayName": "Coalition of Independent Worlds",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "SceneKit",
+      "recommendedPipeline": "Blender Direct",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_coalition_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_coalition_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_coalition_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_coalition_LOD2.fbx"
+      ],
+      "lod0Triangles": 220,
+      "webGlbUrl": "/models-3d/prop_faction_coalition.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_coalition.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:09Z"
+    },
+    {
+      "canonicalId": "omnicortex:factions:faction-dracon-dynasty",
+      "assetId": "prop_faction_dracon_dynasty",
+      "displayName": "Dracon Dynasty",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "SceneKit",
+      "recommendedPipeline": "Blender Direct",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_dracon_dynasty_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_dracon_dynasty_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_dracon_dynasty_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_dracon_dynasty_LOD2.fbx"
+      ],
+      "lod0Triangles": 220,
+      "webGlbUrl": "/models-3d/prop_faction_dracon_dynasty.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_dracon_dynasty.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:09Z"
+    },
+    {
+      "canonicalId": "omnicortex:factions:faction-impyrium",
+      "assetId": "prop_faction_impyrium",
+      "displayName": "Impyrium Dominion",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "SceneKit",
+      "recommendedPipeline": "Blender Direct",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_impyrium_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_impyrium_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_impyrium_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_impyrium_LOD2.fbx"
+      ],
+      "lod0Triangles": 220,
+      "webGlbUrl": "/models-3d/prop_faction_impyrium.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_impyrium.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:09Z"
+    },
+    {
+      "canonicalId": "omnicortex:factions:faction-kitin-collective",
+      "assetId": "prop_faction_kitin_collective",
+      "displayName": "Kitin Collective (The Star Hive)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "SceneKit",
+      "recommendedPipeline": "Blender Direct",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_kitin_collective_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_kitin_collective_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_kitin_collective_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_kitin_collective_LOD2.fbx"
+      ],
+      "lod0Triangles": 220,
+      "webGlbUrl": "/models-3d/prop_faction_kitin_collective.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_kitin_collective.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:10Z"
+    },
+    {
+      "canonicalId": "omnicortex:factions:faction-mekan",
+      "assetId": "prop_faction_mekan",
+      "displayName": "The Mekan Collective",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "SceneKit",
+      "recommendedPipeline": "Blender Direct",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_mekan_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_mekan_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_mekan_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_mekan_LOD2.fbx"
+      ],
+      "lod0Triangles": 220,
+      "webGlbUrl": "/models-3d/prop_faction_mekan.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_mekan.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:10Z"
+    },
+    {
+      "canonicalId": "omnicortex:factions:faction-syndicate",
+      "assetId": "prop_faction_syndicate",
+      "displayName": "Incorporated Planetary Syndication (The Syndicate)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "SceneKit",
+      "recommendedPipeline": "Blender Direct",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_syndicate_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_syndicate_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_syndicate_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_syndicate_LOD2.fbx"
+      ],
+      "lod0Triangles": 220,
+      "webGlbUrl": "/models-3d/prop_faction_syndicate.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_syndicate.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:10Z"
+    },
+    {
+      "canonicalId": "omnicortex:mecha:armored-grav-gunship",
+      "assetId": "mecha_armored_grav_gunship",
+      "displayName": "Armored Grav-Gunship",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_armored_grav_gunship_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_armored_grav_gunship_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_armored_grav_gunship_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_armored_grav_gunship_LOD2.fbx"
+      ],
+      "lod0Triangles": 308,
+      "webGlbUrl": "/models-3d/mecha_armored_grav_gunship.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_armored_grav_gunship.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:08Z"
+    },
+    {
+      "canonicalId": "omnicortex:mecha:bipedal-recon-walker",
+      "assetId": "mecha_bipedal_recon_walker",
+      "displayName": "Bipedal Recon Walker",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_bipedal_recon_walker_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_bipedal_recon_walker_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_bipedal_recon_walker_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_bipedal_recon_walker_LOD2.fbx"
+      ],
+      "lod0Triangles": 308,
+      "webGlbUrl": "/models-3d/mecha_bipedal_recon_walker.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_bipedal_recon_walker.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:08Z"
+    },
+    {
+      "canonicalId": "omnicortex:mecha:general-purpose-light-mecha",
+      "assetId": "mecha_general_purpose_light_mecha",
+      "displayName": "General Purpose Light Mecha (4m)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD2.fbx"
+      ],
+      "lod0Triangles": 308,
+      "webGlbUrl": "/models-3d/mecha_general_purpose_light_mecha.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_general_purpose_light_mecha.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:09Z"
+    },
+    {
+      "canonicalId": "omnicortex:mecha:heavy-railgun-platform",
+      "assetId": "mecha_heavy_railgun_platform",
+      "displayName": "Heavy Railgun Power Armor",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD2.fbx"
+      ],
+      "lod0Triangles": 308,
+      "webGlbUrl": "/models-3d/mecha_heavy_railgun_platform.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_heavy_railgun_platform.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:09Z"
+    },
+    {
+      "canonicalId": "omnicortex:mecha:modular-heavy-battle-walker",
+      "assetId": "mecha_modular_heavy_battle_walker",
+      "displayName": "Modular Heavy Battle Walker (75-Ton)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Props",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD2.fbx"
+      ],
+      "lod0Triangles": 308,
+      "webGlbUrl": "/models-3d/mecha_modular_heavy_battle_walker.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_modular_heavy_battle_walker.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:09Z"
+    },
+    {
+      "canonicalId": "omnicortex:species:species-aeld-alterian",
+      "assetId": "sp_species_aeld_alterian",
+      "displayName": "Alterian",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Characters",
+      "recommendedPipeline": "Blender Direct",
+      "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_aeld_alterian_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_aeld_alterian_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_aeld_alterian_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_aeld_alterian_LOD2.fbx"
+      ],
+      "lod0Triangles": 3528,
+      "webGlbUrl": "/models-3d/sp_species_aeld_alterian.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_aeld_alterian.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:11Z"
+    },
+    {
+      "canonicalId": "omnicortex:species:species-auluran-koda",
+      "assetId": "sp_species_auluran_koda",
+      "displayName": "Koda (Auluran Worker)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Characters",
+      "recommendedPipeline": "Blender Direct",
+      "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD2.fbx"
+      ],
+      "lod0Triangles": 3528,
+      "webGlbUrl": "/models-3d/sp_species_auluran_koda.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_auluran_koda.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:11Z"
+    },
+    {
+      "canonicalId": "omnicortex:species:species-human-base",
+      "assetId": "sp_species_human_base",
+      "displayName": "Human (Base)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Characters",
+      "recommendedPipeline": "Blender Direct",
+      "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_human_base_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_base_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_base_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_base_LOD2.fbx"
+      ],
+      "lod0Triangles": 3528,
+      "webGlbUrl": "/models-3d/sp_species_human_base.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_human_base.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:12Z"
+    },
+    {
+      "canonicalId": "omnicortex:species:species-human-cyberform",
+      "assetId": "sp_species_human_cyberform",
+      "displayName": "Cyberform Human",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Characters",
+      "recommendedPipeline": "Blender Direct",
+      "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_human_cyberform_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_cyberform_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_cyberform_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_cyberform_LOD2.fbx"
+      ],
+      "lod0Triangles": 3528,
+      "webGlbUrl": "/models-3d/sp_species_human_cyberform.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_human_cyberform.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:12Z"
+    },
+    {
+      "canonicalId": "omnicortex:species:species-kitin-rakne",
+      "assetId": "sp_species_kitin_rakne",
+      "displayName": "Rakne (Infiltration Expression)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Characters",
+      "recommendedPipeline": "Tripo -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_kitin_rakne_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_kitin_rakne_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_kitin_rakne_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_kitin_rakne_LOD2.fbx"
+      ],
+      "lod0Triangles": 3528,
+      "webGlbUrl": "/models-3d/sp_species_kitin_rakne.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_kitin_rakne.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:13Z"
+    },
+    {
+      "canonicalId": "omnicortex:species:species-shanor-base",
+      "assetId": "sp_species_shanor_base",
+      "displayName": "Sha'nor",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Characters",
+      "recommendedPipeline": "Tripo -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_shanor_base_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_shanor_base_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_shanor_base_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_shanor_base_LOD2.fbx"
+      ],
+      "lod0Triangles": 3528,
+      "webGlbUrl": "/models-3d/sp_species_shanor_base.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_shanor_base.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:13Z"
+    },
+    {
+      "canonicalId": "omnicortex:species:species-synthetic-android",
+      "assetId": "sp_species_synthetic_android",
+      "displayName": "Android",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Characters",
+      "recommendedPipeline": "Blender Direct",
+      "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_synthetic_android_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_android_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_android_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_android_LOD2.fbx"
+      ],
+      "lod0Triangles": 3564,
+      "webGlbUrl": "/models-3d/sp_species_synthetic_android.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_synthetic_android.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:14Z"
+    },
+    {
+      "canonicalId": "omnicortex:species:species-synthetic-mekan",
+      "assetId": "sp_species_synthetic_mekan",
+      "displayName": "Mekan (Assimilation Unit)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Characters",
+      "recommendedPipeline": "Blender Direct",
+      "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_synthetic_mekan_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_mekan_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_mekan_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_mekan_LOD2.fbx"
+      ],
+      "lod0Triangles": 3564,
+      "webGlbUrl": "/models-3d/sp_species_synthetic_mekan.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_synthetic_mekan.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:14Z"
+    },
+    {
+      "canonicalId": "omnicortex:weaponry:disrupter-pistol",
+      "assetId": "wpn_disrupter_pistol",
+      "displayName": "Disrupter (Pistol)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Weapons",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD2.fbx"
+      ],
+      "lod0Triangles": 264,
+      "webGlbUrl": "/models-3d/wpn_disrupter_pistol.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_disrupter_pistol.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:14Z"
+    },
+    {
+      "canonicalId": "omnicortex:weaponry:disruptor",
+      "assetId": "wpn_disruptor",
+      "displayName": "Disruptor (Heavy)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Weapons",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD2.fbx"
+      ],
+      "lod0Triangles": 308,
+      "webGlbUrl": "/models-3d/wpn_disruptor.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_disruptor.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:15Z"
+    },
+    {
+      "canonicalId": "omnicortex:weaponry:grav-pulse-pistol",
+      "assetId": "wpn_grav_pulse_pistol",
+      "displayName": "Grav Pulse (Pistol)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Weapons",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD2.fbx"
+      ],
+      "lod0Triangles": 264,
+      "webGlbUrl": "/models-3d/wpn_grav_pulse_pistol.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_grav_pulse_pistol.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:15Z"
+    },
     {
       "canonicalId": "omnicortex:weaponry:grav-pulse-rifle",
       "assetId": "wpn_grav_pulse_rifle",
@@ -17,8 +737,117 @@
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_rifle_LOD2.fbx"
       ],
       "lod0Triangles": 308,
-      "briefPath": "C:/3D_Unity_Inbox/Briefs/wpn_grav_pulse_rifle.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:27:40Z"
+      "webGlbUrl": "/models-3d/wpn_grav_pulse_rifle.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_grav_pulse_rifle.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:15Z"
+    },
+    {
+      "canonicalId": "omnicortex:weaponry:great-sword",
+      "assetId": "wpn_great_sword",
+      "displayName": "Great Sword",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Weapons",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_great_sword_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_great_sword_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_great_sword_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_great_sword_LOD2.fbx"
+      ],
+      "lod0Triangles": 124,
+      "webGlbUrl": "/models-3d/wpn_great_sword.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_great_sword.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:15Z"
+    },
+    {
+      "canonicalId": "omnicortex:weaponry:heavy-laser-rifle",
+      "assetId": "wpn_heavy_laser_rifle",
+      "displayName": "Heavy Laser (Rifle)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Weapons",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD2.fbx"
+      ],
+      "lod0Triangles": 308,
+      "webGlbUrl": "/models-3d/wpn_heavy_laser_rifle.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_heavy_laser_rifle.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:15Z"
+    },
+    {
+      "canonicalId": "omnicortex:weaponry:plasma-pistol",
+      "assetId": "wpn_plasma_pistol",
+      "displayName": "Plasma (Pistol)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Weapons",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD2.fbx"
+      ],
+      "lod0Triangles": 264,
+      "webGlbUrl": "/models-3d/wpn_plasma_pistol.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_plasma_pistol.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:15Z"
+    },
+    {
+      "canonicalId": "omnicortex:weaponry:plasma-rifle",
+      "assetId": "wpn_plasma_rifle",
+      "displayName": "Plasma (Rifle)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Weapons",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_plasma_rifle_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_rifle_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_rifle_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_rifle_LOD2.fbx"
+      ],
+      "lod0Triangles": 308,
+      "webGlbUrl": "/models-3d/wpn_plasma_rifle.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_plasma_rifle.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:16Z"
+    },
+    {
+      "canonicalId": "omnicortex:weaponry:scattergun-shot",
+      "assetId": "wpn_scattergun_shot",
+      "displayName": "Scattergun, Shot",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Weapons",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD2.fbx"
+      ],
+      "lod0Triangles": 308,
+      "webGlbUrl": "/models-3d/wpn_scattergun_shot.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_scattergun_shot.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:16Z"
+    },
+    {
+      "canonicalId": "omnicortex:weaponry:sword",
+      "assetId": "wpn_sword",
+      "displayName": "Sword",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Weapons",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD2.fbx"
+      ],
+      "lod0Triangles": 124,
+      "webGlbUrl": "/models-3d/wpn_sword.glb",
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_sword.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:51:16Z"
     }
   ]
 }
