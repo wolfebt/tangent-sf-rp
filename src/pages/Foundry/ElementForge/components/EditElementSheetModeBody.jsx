@@ -8,6 +8,7 @@ import {
   METAPHYSICS_SUBCATEGORIES
 } from '../elementSchemas';
 import AimeThreeTierStack from './AimeThreeTierStack';
+import UniversalVisualsPanel from '../../../../components/Visuals/UniversalVisualsPanel';
 import { FOLIO_NARRATIVE_SECTIONS } from '../../../../utils/personaBridge';
 
 const AutoExpandingElementTextarea = ({ value, onChange, placeholder, className }) => {
@@ -342,6 +343,24 @@ export default function EditElementSheetModeBody({
               })
             }
             onOpenAimeGuidance={() => setIsAimeGuidanceOpen(true)}
+          />
+        )}
+
+        {/* Tab: Visuals & 3D Concept */}
+        {currentTab === 'Visuals & 3D Concept' && (
+          <UniversalVisualsPanel
+            sourceSystem="ADE"
+            categoryKey={fields?.propertySubcategory || type}
+            record={{ ...element, title, type, content, fields, imageUrl }}
+            visuals={fields?.visuals}
+            readOnly={isStoryReadOnly}
+            onOpenArtistHub={() => setIsArtistHubOpen(true)}
+            onChangeVisuals={(nextVisuals) => {
+              handleFieldChange('visuals', nextVisuals);
+              if (!imageUrl && nextVisuals?.conceptImages?.front?.url) {
+                setImageUrl(nextVisuals.conceptImages.front.url);
+              }
+            }}
           />
         )}
 

@@ -5,6 +5,8 @@ import remarkGfm from 'remark-gfm';
 import { db } from '../../firebase';
 import { doc, setDoc, deleteDoc } from 'firebase/firestore';
 import { build3dForgeBrief, download3dForgeBrief } from '../../services/forge3dBriefService';
+import { isVisualizableCategory } from '../../services/assetVisualsSchema';
+import UniversalVisualsPanel from '../Visuals/UniversalVisualsPanel';
 import { 
   Save, 
   X, 
@@ -1986,6 +1988,19 @@ export const AssetStudio = ({
       activeBorder: (isOrigin ? 'border-emerald-500/60' : isOccu ? 'border-amber-500/60' : isArch ? 'border-purple-500/60' : 'border-purple-500/60')
     });
 
+    if (isVisualizableCategory(resolvedKey || matrix.id, formData)) {
+      items.push({
+        id: 'visuals',
+        label: 'Visuals & 3D Concept',
+        shortLabel: 'VISUALS',
+        sublabel: 'Prompt, Turnaround & 3D',
+        icon: Eye,
+        color: '#10b981',
+        activeBg: 'bg-emerald-950/80',
+        activeBorder: 'border-emerald-500/60'
+      });
+    }
+
     const isSpeciesRel = matrix.id === 'species' || isSpeciesStudio;
     const isInvocationRel = matrix.id === 'invocation' || matrix.id === 'invocations';
     const isOriginsRel = matrix.id === 'origins';
@@ -3041,6 +3056,25 @@ export const AssetStudio = ({
                 onChange={handleFieldChange}
                 isEditMode={isEditMode}
                 computedValues={computedValues}
+              />
+            </div>
+          )}
+
+          {/* ── TAB: VISUALS & 3D CONCEPT ── */}
+          {activeStudioTab === 'visuals' && (
+            <div className="space-y-4 animate-fade-in">
+              <UniversalVisualsPanel
+                sourceSystem="OmniCortex"
+                categoryKey={resolvedKey || matrix.id}
+                record={formData}
+                visuals={formData.visuals}
+                readOnly={!isEditMode}
+                onChangeVisuals={(nextVisuals) => {
+                  handleFieldChange('visuals', nextVisuals);
+                  if (nextVisuals?.descriptivePrompt) {
+                    handleFieldChange('image_prompt', nextVisuals.descriptivePrompt);
+                  }
+                }}
               />
             </div>
           )}

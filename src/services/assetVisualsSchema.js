@@ -1,0 +1,484 @@
+/**
+ * @file assetVisualsSchema.js
+ * @description Universal Visuals & Concept Turnaround Schema for Tangent SFRP.
+ * Pure ES module (browser + Node CLI safe) shared across:
+ *   - OmniCortex DBM / AssetStudio (`formData.visuals`)
+ *   - Story Foundry ADE Element Forge (`fields.visuals`)
+ *   - Persona Folio MediaTab (`media.visuals`)
+ *   - Blender 5.3.1 / Unity 6.7 LTS Forge Briefs (`visualSpec`)
+ */
+
+import { resolveSynthesisDescriptorsForAsset } from '../utils/cortex/cortexSynthesisDescriptors.js';
+import { ARTIST_STYLE_OPTIONS, getArtistStyleById } from './artistHubFramework.js';
+
+export const VISUAL_SLOT_IDS = Object.freeze(['front', 'back', 'side', 'detail']);
+
+export const VISUAL_SLOT_PROFILES = Object.freeze({
+  character_species: {
+    id: 'character_species',
+    label: 'Character / Species Turnaround',
+    slots: [
+      {
+        id: 'front',
+        label: 'Front View',
+        shortLabel: 'FRONT',
+        aspectHint: '3:4',
+        guidance: 'Full-body orthographic front view, neutral A-pose/T-pose, clean background for modeling & rigging.'
+      },
+      {
+        id: 'back',
+        label: 'Back View',
+        shortLabel: 'BACK',
+        aspectHint: '3:4',
+        guidance: 'Full-body orthographic rear view showing spine, armor straps, packs, and silhouette.'
+      },
+      {
+        id: 'side',
+        label: 'Side Profile',
+        shortLabel: 'SIDE',
+        aspectHint: '3:4',
+        guidance: 'Full-body orthographic side profile capturing depth, posture, limbs, and headgear clearance.'
+      },
+      {
+        id: 'detail',
+        label: 'Face / Close Detail',
+        shortLabel: 'DETAIL',
+        aspectHint: '1:1',
+        guidance: 'Macro portrait or close-up detail shot emphasizing face, optics, cybernetics, skin/plating texture.'
+      }
+    ]
+  },
+  equipment_gear: {
+    id: 'equipment_gear',
+    label: 'Equipment / Gear / Weapon / Aug',
+    slots: [
+      {
+        id: 'front',
+        label: 'Front / Hero 3/4',
+        shortLabel: 'HERO',
+        aspectHint: '4:3',
+        guidance: 'Clear 3/4 hero orthographic render establishing overall silhouette, proportions, and materials.'
+      },
+      {
+        id: 'back',
+        label: 'Back / Reverse View',
+        shortLabel: 'BACK',
+        aspectHint: '4:3',
+        guidance: 'Opposite/reverse elevation showing rear housing, mounting points, straps, and power cells.'
+      },
+      {
+        id: 'side',
+        label: 'Side Orthographic Profile',
+        shortLabel: 'SIDE',
+        aspectHint: '16:9',
+        guidance: 'Flat side orthographic schematic suitable for CAD / FreeCAD dimensional tracing.'
+      },
+      {
+        id: 'detail',
+        label: 'Mechanism / Close Detail',
+        shortLabel: 'DETAIL',
+        aspectHint: '1:1',
+        guidance: 'Close-up macro of receiver, optic, emitter, edge geometry, weave texture, or cybernetic interface.'
+      }
+    ]
+  },
+  vehicle_mecha: {
+    id: 'vehicle_mecha',
+    label: 'Vehicle / Mecha / Starship',
+    slots: [
+      {
+        id: 'front',
+        label: 'Front Elevation',
+        shortLabel: 'FRONT',
+        aspectHint: '16:9',
+        guidance: 'Orthographic front elevation emphasizing hull armor, cockpit/sensor face, and stance width.'
+      },
+      {
+        id: 'back',
+        label: 'Rear / Thrusters',
+        shortLabel: 'REAR',
+        aspectHint: '16:9',
+        guidance: 'Orthographic rear elevation detailing thrusters, exhaust vents, reactor housing, and cargo hatches.'
+      },
+      {
+        id: 'side',
+        label: 'Side Profile Elevation',
+        shortLabel: 'SIDE',
+        aspectHint: '16:9',
+        guidance: 'Orthographic side profile showing chassis length, actuators, wheels/legs/wings, and hardpoints.'
+      },
+      {
+        id: 'detail',
+        label: 'Cockpit / Hardpoint Detail',
+        shortLabel: 'DETAIL',
+        aspectHint: '1:1',
+        guidance: 'Close-up industrial detail of cockpit glass, turret mount, plating seams, and decals.'
+      }
+    ]
+  },
+  architecture_area: {
+    id: 'architecture_area',
+    label: 'Architecture / Environment / Area',
+    slots: [
+      {
+        id: 'front',
+        label: 'Establishing Exterior / Keyframe',
+        shortLabel: 'ESTABLISHING',
+        aspectHint: '16:9',
+        guidance: 'Wide establishing vista defining architectural geometry, scale cues, atmosphere, and lighting.'
+      },
+      {
+        id: 'back',
+        label: 'Reverse / Rear Elevation',
+        shortLabel: 'REVERSE',
+        aspectHint: '16:9',
+        guidance: 'Opposite/rear perspective capturing approaches, docks, support buttresses, and perimeter terrain.'
+      },
+      {
+        id: 'side',
+        label: 'Side / Cross-Section / Plan',
+        shortLabel: 'PLAN / SIDE',
+        aspectHint: '16:9',
+        guidance: 'Side elevation, cutaway cross-section, or tactical floorplan aligning modular grid proportions.'
+      },
+      {
+        id: 'detail',
+        label: 'Interior / Focal Detail',
+        shortLabel: 'INTERIOR',
+        aspectHint: '16:9',
+        guidance: 'Close interior or focal-zone keyframe highlighting materials, signage, lighting shafts, and cover props.'
+      }
+    ]
+  }
+});
+
+const NON_VISUAL_CATEGORIES = new Set([
+  'rules',
+  'rule',
+  'skills',
+  'skill',
+  'disadvantages',
+  'disadvantage',
+  'hindrances',
+  'conditions',
+  'condition',
+  'maneuvers',
+  'maneuver',
+  'modifiers',
+  'modifier',
+  'damage_types',
+  'damage_type',
+  'prerequisite',
+  'availability',
+  'critical_effect',
+  'critical_success_effect',
+  'critical_failure_effect',
+  'effect',
+  'range',
+  'resistance',
+  'target',
+  'mode'
+]);
+
+function sanitizeLaw62(value) {
+  if (value === null || value === undefined) return '';
+  return String(value)
+    .replace(/\bDC\s+(\d+)\b/g, 'CR $1')
+    .replace(/\bdc\s+(\d+)\b/g, 'CR $1')
+    .replace(/\bCraft\s+DC\b/gi, 'Craft CR')
+    .replace(/\bDesign\s+DC\b/gi, 'Design CR')
+    .replace(/\b1?d20\b/gi, '2d10')
+    .replace(/\bDexterity\b/g, 'Agility')
+    .replace(/\bdexterity\b/g, 'agility')
+    .replace(/\bDEXTERITY\b/g, 'AGILITY')
+    .replace(/\bConstitution\b/g, 'Stamina')
+    .replace(/\bconstitution\b/g, 'stamina')
+    .replace(/\bCONSTITUTION\b/g, 'STAMINA');
+}
+
+function slugifyToken(raw, prefix = '') {
+  const base = String(raw || 'asset')
+    .trim()
+    .toLowerCase()
+    .replace(/\.3d-brief\.json$/i, '')
+    .replace(/_lod[0-9]+$/i, '')
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '') || 'asset';
+  if (!prefix) return base;
+  const p = String(prefix).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  if (!p || base.startsWith(`${p}_`)) return base;
+  return `${p}_${base}`;
+}
+
+/**
+ * Returns true if the given category / record benefits from visual concept slots & 3D preview.
+ */
+export function isVisualizableCategory(categoryKey, record = null) {
+  const cat = String(categoryKey || record?.fields?.propertySubcategory || record?.category || record?.type || '')
+    .trim()
+    .toLowerCase();
+  if (!cat) return true;
+  if (NON_VISUAL_CATEGORIES.has(cat)) return false;
+  return true;
+}
+
+/**
+ * Maps any OmniCortex category, ADE element type, or Persona Folio record to one of the
+ * 4 canonical visual slot profiles.
+ */
+export function resolveVisualProfileId(categoryKey, record = null) {
+  const cat = [
+    categoryKey,
+    record?.fields?.propertySubcategory,
+    record?.propertySubcategory,
+    record?.category,
+    record?.type
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+  if (
+    /mecha|vehicle|starship|shuttle|gunship|tank|walker|craft|ship|rover|vessel/.test(cat)
+  ) {
+    return 'vehicle_mecha';
+  }
+
+  if (
+    /architecture|setting|location|scene|area|environment|world|planet|station|facility|habitat|faction|district|interior|region|sector|building/.test(cat)
+  ) {
+    return 'architecture_area';
+  }
+
+  if (
+    /weapon|armor|armoring|augment|cyber|gear|equipment|item|tech|technology|shield|device|prop|tool|property|other/.test(cat)
+  ) {
+    return 'equipment_gear';
+  }
+
+  // Default for Persona, Species, NPC, Modular Characters, Bestiary, Companions
+  return 'character_species';
+}
+
+export function getVisualSlotsForAsset(categoryKey, record = null) {
+  const profileId = resolveVisualProfileId(categoryKey, record);
+  return VISUAL_SLOT_PROFILES[profileId] || VISUAL_SLOT_PROFILES.character_species;
+}
+
+/**
+ * Normalizes any raw `visuals` object (partial, missing, or legacy) into the canonical schema.
+ */
+export function normalizeAssetVisuals(rawVisuals, categoryKey, record = null) {
+  const profile = getVisualSlotsForAsset(categoryKey, record);
+  const src = rawVisuals && typeof rawVisuals === 'object' ? rawVisuals : {};
+  const rawConcepts = src.conceptImages && typeof src.conceptImages === 'object' ? src.conceptImages : {};
+  const conceptImages = {};
+
+  for (const slot of profile.slots) {
+    const incoming = rawConcepts[slot.id];
+    const url = typeof incoming === 'string'
+      ? incoming
+      : (incoming && typeof incoming === 'object' ? String(incoming.url || '') : '');
+    const label = incoming && typeof incoming === 'object' && incoming.label
+      ? String(incoming.label)
+      : slot.label;
+    const prompt = incoming && typeof incoming === 'object' && incoming.prompt
+      ? sanitizeLaw62(incoming.prompt)
+      : '';
+    conceptImages[slot.id] = { url: url.trim(), label, prompt };
+  }
+
+  const rawModel = src.model3d && typeof src.model3d === 'object' ? src.model3d : {};
+  return {
+    profile: src.profile && VISUAL_SLOT_PROFILES[src.profile] ? src.profile : profile.id,
+    stylePreset: src.stylePreset === 'hifi_sketch' ? 'hifi_sketch' : 'hifi_chroma',
+    descriptivePrompt: sanitizeLaw62(src.descriptivePrompt || record?.image_prompt || ''),
+    conceptImages,
+    model3d: {
+      assetId: String(rawModel.assetId || '').trim(),
+      glbUrl: String(rawModel.glbUrl || '').trim(),
+      unityFbxPath: String(rawModel.unityFbxPath || '').trim(),
+      lod0Triangles: Number(rawModel.lod0Triangles || 0) || 0
+    }
+  };
+}
+
+/**
+ * Deterministically synthesizes a rich, LAW-62-sanitized descriptive visual prompt for any asset,
+ * grounded in CRISP synthesis descriptors and Artist Hub rendering style tokens.
+ */
+export function buildAssetVisualPrompt({
+  sourceSystem = 'OmniCortex',
+  categoryKey = '',
+  record = {},
+  styleId = 'hifi_chroma'
+} = {}) {
+  const safe = record && typeof record === 'object' ? record : {};
+  const profile = getVisualSlotsForAsset(categoryKey, safe);
+  const styleObj = getArtistStyleById(styleId) || ARTIST_STYLE_OPTIONS[0];
+  const name = sanitizeLaw62(safe.name || safe.title || safe['char-name'] || safe.id || 'Unnamed Asset');
+
+  const rawDesc =
+    safe.description ||
+    safe.summary ||
+    safe.appearance ||
+    safe.fields?.description ||
+    safe.content ||
+    safe.mechanic ||
+    '';
+  const cleanDesc = sanitizeLaw62(
+    String(rawDesc).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  ).slice(0, 320);
+
+  let synthesis = null;
+  try {
+    const colKey = String(sourceSystem).toLowerCase() === 'personafolio'
+      ? 'factions'
+      : String(categoryKey || safe.category || '').toLowerCase();
+    synthesis = resolveSynthesisDescriptorsForAsset(safe, colKey);
+  } catch {
+    synthesis = null;
+  }
+
+  const traits = [];
+  if (safe.weapon_type || safe.classification) traits.push(`Type: ${safe.weapon_type || safe.classification}`);
+  if (safe.wielding) traits.push(`Handling: ${safe.wielding}`);
+  if (safe.frame) traits.push(`Frame: ${safe.frame}`);
+  if (safe.size && typeof safe.size === 'string') traits.push(`Size: ${safe.size}`);
+  if (safe.style) traits.push(`Architectural Style: ${safe.style}`);
+  if (safe.domain) traits.push(`Domain: ${safe.domain}`);
+  if (safe.propulsion) traits.push(`Propulsion: ${safe.propulsion}`);
+  if (safe['char-species']) traits.push(`Species: ${safe['char-species']}`);
+  if (safe.clothing || safe['char-style']) traits.push(`Attire: ${safe.clothing || safe['char-style']}`);
+  if (safe.tech_level || safe.tl) traits.push(`TL ${safe.tech_level || safe.tl}`);
+  if (safe.meta_level || safe.ml) traits.push(`ML ${safe.meta_level || safe.ml}`);
+
+  const synthBits = [
+    synthesis?.summaryText,
+    synthesis?.attireText,
+    synthesis?.architectureText
+  ].filter(Boolean).map((s) => sanitizeLaw62(s));
+
+  const segments = [
+    `${name} — ${profile.label}.`,
+    cleanDesc,
+    traits.length ? `${traits.join(' | ')}.` : '',
+    synthBits.length ? synthBits.join(' ') : '',
+    `Style (${styleObj.name}): ${styleObj.aiStyleGuidance || styleObj.renderingTokens}`
+  ].filter(Boolean);
+
+  return sanitizeLaw62(segments.join(' ').replace(/\s+/g, ' ').trim());
+}
+
+/**
+ * Generates a focused concept-art prompt for a specific turnaround view slot.
+ */
+export function buildSlotConceptPrompt({
+  basePrompt = '',
+  slotId = 'front',
+  categoryKey = '',
+  record = {},
+  styleId = 'hifi_chroma'
+} = {}) {
+  const profile = getVisualSlotsForAsset(categoryKey, record);
+  const slot = profile.slots.find((s) => s.id === slotId) || profile.slots[0];
+  const styleObj = getArtistStyleById(styleId) || ARTIST_STYLE_OPTIONS[0];
+  const core = sanitizeLaw62(
+    String(basePrompt || '').trim() || buildAssetVisualPrompt({ categoryKey, record, styleId })
+  );
+  const framing = `View: ${slot.label} (${slot.aspectHint}). ${slot.guidance}`;
+  return sanitizeLaw62(`${core} ${framing} Rendering: ${styleObj.renderingTokens}`.replace(/\s+/g, ' ').trim());
+}
+
+/**
+ * Universal 3D preview resolver for Persona Folio, OmniCortex records, and ADE elements.
+ * Priority: explicit `visuals.model3d.glbUrl` / `media.model3dUrl` -> exact `canonicalId` ->
+ * exact `assetId` -> Persona species fallback.
+ */
+export function resolve3dAssetForAnyEntity({
+  sourceSystem = 'OmniCortex',
+  categoryKey = '',
+  record = {},
+  manifest = null
+} = {}) {
+  const safe = record && typeof record === 'object' ? record : {};
+  const explicitUrl = String(
+    safe?.visuals?.model3d?.glbUrl ||
+    safe?.fields?.visuals?.model3d?.glbUrl ||
+    safe?.media?.model3dUrl ||
+    safe?.model3dUrl ||
+    ''
+  ).trim();
+
+  if (explicitUrl) {
+    return {
+      matched: true,
+      matchType: 'explicit',
+      entry: null,
+      glbUrl: explicitUrl
+    };
+  }
+
+  const entries = Array.isArray(manifest?.entries) ? manifest.entries : [];
+  if (entries.length === 0) {
+    return { matched: false, matchType: 'none', entry: null, glbUrl: '' };
+  }
+
+  const sysLower = String(sourceSystem || 'OmniCortex').toLowerCase();
+  const isFolio = sysLower === 'personafolio' || sysLower === 'folio';
+  const isAde = sysLower === 'ade' || sysLower === 'storyfoundry';
+  const catLower = String(categoryKey || safe.category || safe.type || '').trim().toLowerCase();
+  const rawId = String(safe['character-doc-id'] || safe.id || safe.slug || '').trim().toLowerCase();
+  const rawName = String(safe['char-name'] || safe.name || safe.title || '').trim().toLowerCase();
+
+  // Build candidate canonical IDs
+  const candidateCanonicalIds = new Set();
+  if (rawId) {
+    if (isFolio) candidateCanonicalIds.add(`folio:${rawId}`);
+    else if (isAde) candidateCanonicalIds.add(`ade:${String(safe.type || catLower || 'element').toLowerCase()}:${rawId}`);
+    else candidateCanonicalIds.add(`omnicortex:${catLower}:${rawId}`);
+  }
+
+  // Exact canonicalId match
+  if (candidateCanonicalIds.size > 0) {
+    const byCanonical = entries.find((e) => candidateCanonicalIds.has(String(e?.canonicalId || '').toLowerCase()));
+    if (byCanonical && byCanonical.webGlbUrl) {
+      return { matched: true, matchType: 'exact', entry: byCanonical, glbUrl: byCanonical.webGlbUrl };
+    }
+  }
+
+  // Asset ID match (supports explicit model3d.assetId or slugged prefixes)
+  const candidateAssetIds = new Set();
+  const explicitAssetId = String(safe?.visuals?.model3d?.assetId || safe?.fields?.visuals?.model3d?.assetId || '').trim().toLowerCase();
+  if (explicitAssetId) candidateAssetIds.add(explicitAssetId);
+  const slugBase = rawId || rawName;
+  if (slugBase) {
+    for (const p of [isFolio ? 'op' : '', 'wpn', 'mecha', 'armor', 'aug', 'sp', 'env', 'headgear', 'prop', 'fac', '']) {
+      candidateAssetIds.add(slugifyToken(slugBase, p));
+    }
+  }
+  const byAssetId = entries.find((e) => candidateAssetIds.has(String(e?.assetId || '').toLowerCase()));
+  if (byAssetId && byAssetId.webGlbUrl) {
+    return { matched: true, matchType: 'exact', entry: byAssetId, glbUrl: byAssetId.webGlbUrl };
+  }
+
+  // Species fallback for Persona Folio characters (and ADE Personas)
+  const rawSpecies = String(
+    safe['char-species'] || safe.species || safe.speciesId || safe.fields?.species || ''
+  ).trim().toLowerCase();
+  if (rawSpecies && (isFolio || catLower === 'persona' || catLower === 'species')) {
+    const tokens = rawSpecies.replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter((t) => t.length >= 3);
+    const bySpecies = entries.find((e) => {
+      const cid = String(e?.canonicalId || '').toLowerCase();
+      if (!cid.startsWith('omnicortex:species:')) return false;
+      const dName = String(e?.displayName || '').toLowerCase();
+      if (cid.includes(rawSpecies.replace(/[^a-z0-9]+/g, '-')) || dName === rawSpecies) return true;
+      return tokens.length > 0 && tokens.every((t) => cid.includes(t) || dName.includes(t));
+    });
+    if (bySpecies && bySpecies.webGlbUrl) {
+      return { matched: true, matchType: 'species', entry: bySpecies, glbUrl: bySpecies.webGlbUrl };
+    }
+  }
+
+  return { matched: false, matchType: 'none', entry: null, glbUrl: '' };
+}

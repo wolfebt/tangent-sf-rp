@@ -476,7 +476,7 @@ const EditElementModal = ({
 
   if (!isOpen || !element) return null;
 
-  const allTabs = ['AIME 3-Tier Architecture', 'Narrative Prose & Lore', 'Custom Fields'];
+  const allTabs = ['AIME 3-Tier Architecture', 'Visuals & 3D Concept', 'Narrative Prose & Lore', 'Custom Fields'];
   const currentTab = allTabs[activeTabIdx] || allTabs[0];
 
   const handleExportElement = () => {

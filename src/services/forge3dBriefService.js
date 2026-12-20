@@ -17,6 +17,14 @@ import {
   getArtistTemplateById,
   inferTemplateFromContext
 } from './artistHubFramework.js';
+import {
+  resolveVisualProfileId,
+  getVisualSlotsForAsset,
+  normalizeAssetVisuals,
+  buildAssetVisualPrompt,
+  buildSlotConceptPrompt,
+  resolve3dAssetForAnyEntity
+} from './assetVisualsSchema.js';
 
 export const FORGE_3D_SCHEMA_VERSION = 'tangent-3d-bridge-v1';
 export const FORGE_3D_COMPENDIUM_VERSION = 'v1.1-LAW-62';
@@ -508,6 +516,41 @@ export function build3dForgeBrief({
           description: summary
         }) || 'master';
 
+  const normalizedVisuals = normalizeAssetVisuals(
+    safeRecord.visuals || safeRecord.fields?.visuals || safeRecord.media?.visuals,
+    sourceCategory,
+    safeRecord
+  );
+  const visualProfile = resolveVisualProfileId(sourceCategory, safeRecord);
+  const profileDef = getVisualSlotsForAsset(sourceCategory, safeRecord);
+  const descriptivePrompt = sanitizeForUnityLaw62(
+    normalizedVisuals.descriptivePrompt ||
+    buildAssetVisualPrompt({
+      sourceSystem: normalizedSystem,
+      categoryKey: sourceCategory,
+      record: safeRecord,
+      styleId: normalizedVisuals.stylePreset || 'hifi_chroma'
+    })
+  );
+  const conceptSlots = {};
+  for (const slotDef of profileDef.slots) {
+    const existingSlot = normalizedVisuals.conceptImages?.[slotDef.id] || {};
+    conceptSlots[slotDef.id] = {
+      label: existingSlot.label || slotDef.label,
+      url: String(existingSlot.url || ''),
+      prompt: sanitizeForUnityLaw62(
+        existingSlot.prompt ||
+        buildSlotConceptPrompt({
+          basePrompt: descriptivePrompt,
+          slotId: slotDef.id,
+          categoryKey: sourceCategory,
+          record: safeRecord,
+          styleId: normalizedVisuals.stylePreset || 'hifi_chroma'
+        })
+      )
+    };
+  }
+
   const brief = {
     schemaVersion: FORGE_3D_SCHEMA_VERSION,
     compendiumVersion: FORGE_3D_COMPENDIUM_VERSION,
@@ -529,6 +572,9 @@ export function build3dForgeBrief({
     triBudget: routing.triBudget,
     hifiStyle: routing.hifiStyle,
     visualSpec: {
+      visualProfile,
+      descriptivePrompt,
+      conceptSlots,
       silhouetteKeywords,
       materialsPalette,
       crispSynthesisSummary: sanitizeForUnityLaw62(synthesis?.summaryText || ''),
@@ -564,55 +610,12 @@ export function build3dForgeBrief({
  * Priority: explicit `media.model3dUrl` -> exact `folio:<docId>` / `op_<slug>` -> species match.
  */
 export function resolve3dAssetForPersona(characterData, manifest) {
-  const safeChar = characterData && typeof characterData === 'object' ? characterData : {};
-  const explicitUrl = String(safeChar?.media?.model3dUrl || safeChar?.model3dUrl || '').trim();
-  if (explicitUrl) {
-    return {
-      matched: true,
-      matchType: 'explicit',
-      entry: null,
-      glbUrl: explicitUrl
-    };
-  }
-
-  const entries = Array.isArray(manifest?.entries) ? manifest.entries : [];
-  if (entries.length === 0) {
-    return { matched: false, matchType: 'none', entry: null, glbUrl: '' };
-  }
-
-  const rawDocId = String(safeChar['character-doc-id'] || safeChar.id || '').trim().toLowerCase();
-  const rawName = String(safeChar['char-name'] || safeChar.name || '').trim().toLowerCase();
-  const expectedAssetId = rawDocId ? slugifyAssetId(rawDocId, 'op') : (rawName ? slugifyAssetId(rawName, 'op') : '');
-
-  // 1. Exact Persona Folio match
-  if (rawDocId) {
-    const exact = entries.find(
-      (e) =>
-        String(e?.canonicalId || '').toLowerCase() === `folio:${rawDocId}` ||
-        (expectedAssetId && String(e?.assetId || '').toLowerCase() === expectedAssetId)
-    );
-    if (exact && exact.webGlbUrl) {
-      return { matched: true, matchType: 'exact', entry: exact, glbUrl: exact.webGlbUrl };
-    }
-  }
-
-  // 2. Species fallback match
-  const rawSpecies = String(safeChar['char-species'] || safeChar.species || safeChar.speciesId || '').trim().toLowerCase();
-  if (rawSpecies) {
-    const speciesTokens = rawSpecies.replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter((t) => t.length >= 3);
-    const bySpecies = entries.find((e) => {
-      const cid = String(e?.canonicalId || '').toLowerCase();
-      if (!cid.startsWith('omnicortex:species:')) return false;
-      const dName = String(e?.displayName || '').toLowerCase();
-      if (cid.includes(rawSpecies.replace(/[^a-z0-9]+/g, '-')) || dName === rawSpecies) return true;
-      return speciesTokens.length > 0 && speciesTokens.every((t) => cid.includes(t) || dName.includes(t));
-    });
-    if (bySpecies && bySpecies.webGlbUrl) {
-      return { matched: true, matchType: 'species', entry: bySpecies, glbUrl: bySpecies.webGlbUrl };
-    }
-  }
-
-  return { matched: false, matchType: 'none', entry: null, glbUrl: '' };
+  return resolve3dAssetForAnyEntity({
+    sourceSystem: 'PersonaFolio',
+    categoryKey: 'Persona',
+    record: characterData,
+    manifest
+  });
 }
 
 /**

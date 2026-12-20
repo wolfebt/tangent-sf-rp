@@ -4,7 +4,7 @@ import { useAuth } from '../../../context/AuthContext';
 import { auth } from '../../../firebase';
 import { AudioService } from '../../../services/audioService';
 import FolioImageCropModal from '../modals/FolioImageCropModal';
-import Folio3dPreviewCard from '../Folio3dPreviewCard';
+import UniversalVisualsPanel from '../../Visuals/UniversalVisualsPanel';
 import {
   uploadFolioSlotImage,
   deleteFolioSlotImage,
@@ -483,8 +483,18 @@ export default function MediaTab() {
         </div>
       </div>
 
-      {/* 3D MODEL PREVIEW (if available via Forge manifest or custom GLB) */}
-      <Folio3dPreviewCard characterData={characterData} />
+      {/* TURNAROUND CONCEPT IMAGES, DESCRIPTIVE PROMPT & 3D PREVIEW */}
+      <UniversalVisualsPanel
+        sourceSystem="PersonaFolio"
+        categoryKey="Persona"
+        record={characterData}
+        visuals={media.visuals}
+        readOnly={isSheetLocked}
+        onChangeVisuals={(nextVisuals) => {
+          updateField('media', { ...media, visuals: nextVisuals });
+          if (triggerSave) triggerSave();
+        }}
+      />
 
       {/* SLOT 4: Reference & Mood Gallery */}
       <div className="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 shadow-xl">
